@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/KidsJourney.tsx
 'use client'
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowLeft, BookOpen, Check, Ear, Mic, Pencil, Sprout, Star, Volume2, X } from 'lucide-react'
 import type { KidsActivity, KidsCourse, KidsProfile } from './contracts'
 import { KidsActivityView } from './Activities'
@@ -115,11 +115,12 @@ export function KidsHoldExit({ onOpen }: { onOpen: () => void }) {
     onClick={event => { if (event.detail === 0) { cancel(); onOpen() } }}><ArrowLeft size={34} /></button><span id={hintId} className="kids-sr">길게 누르거나 Enter 키를 누르면 나가기 확인이 열려요.</span></>
 }
 
-export function KidsBookReplay({ activity, play, onClose, onBookBegin, onBookPage }: { activity: Extract<KidsActivity, { kind: 'book' }>; play: (src: string) => void; onClose: () => void; onBookBegin?: (readId: string) => Promise<void | import('./contracts').KidsBookPosition>; onBookPage?: (readId: string, pageIndex: number) => Promise<void> }) {
+export function KidsBookReplay({ activity, play, onClose, onBookBegin, onBookPage, audioRecovery }: { activity: Extract<KidsActivity, { kind: 'book' }>; play: (src: string) => void; onClose: () => void; onBookBegin?: (readId: string) => Promise<void | import('./contracts').KidsBookPosition>; onBookPage?: (readId: string, pageIndex: number) => Promise<void>; audioRecovery?: ReactNode }) {
   const dialog = useKidsDialog()
   return <dialog ref={dialog} className="kids-book-dialog" aria-label="그림책 다시 읽기" onCancel={onClose}>
     <button type="button" className="kids-button kids-dialog-close" aria-label="그림책 닫기" onClick={onClose}><X /></button>
     <KidsActivityView key={activity.id} activity={activity} play={play} onComplete={onClose} onBookBegin={onBookBegin} onBookPage={onBookPage} />
+    {audioRecovery}
     <p className="kids-sr">다시 읽기는 코스 위치를 바꾸지 않아요.{onBookPage ? ' 같은 책을 끝까지 읽은 별은 하루 한 번이에요.' : ' 완료 별을 바꾸지 않아요.'}</p>
   </dialog>
 }

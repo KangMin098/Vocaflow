@@ -23,6 +23,83 @@ beforeEach(() => { FakeAudio.instances = []; visible = 'visible'; vi.stubGlobal(
 afterEach(async () => { if (root) await act(async () => root!.unmount()); root = null; host?.remove(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('Kids audio lifecycle', () => {
+  it('does nothing on retry before a failure or after successful playback', async () => {
+    await mount()
+    await act(async () => { await api.retry() })
+    expect(FakeAudio.instances).toHaveLength(0)
+    const run = await start('/good.wav')
+    await act(async () => { run.audio.result.resolve(); await run.result; await api.retry() })
+    expect(FakeAudio.instances).toHaveLength(1)
+    expect(api).toMatchObject({ playing: true, activeSrc: '/good.wav', failed: false })
+  })
+  it.each(['reject', 'native-error'])('explicitly retries the last %s source and coalesces taps while native play is pending', async failure => {
+    await mount(); const first = await start('/failed.wav')
+    await act(async () => {
+      if (failure === 'reject') first.audio.result.reject(new Error('decode'))
+      else { first.audio.onerror!(); first.audio.result.resolve() }
+      await first.result
+    })
+    expect(api.failed).toBe(true)
+    expect(FakeAudio.instances).toHaveLength(1)
+    let retry!: Promise<void>, duplicate!: Promise<void>
+    await act(async () => { retry = api.retry(); duplicate = api.retry() })
+    expect(retry).toBe(duplicate)
+    expect(FakeAudio.instances).toHaveLength(2)
+    expect(FakeAudio.instances[1].src).toBe('/failed.wav')
+    expect(FakeAudio.instances[1].play).toHaveBeenCalledOnce()
+    expect(api.failed).toBe(false)
+    await act(async () => { FakeAudio.instances[1].result.resolve(); await retry })
+    expect(api).toMatchObject({ playing: true, activeSrc: '/failed.wav', failed: false })
+  })
+  it('allows a different play during retry and never replaces its failure target with stale callbacks', async () => {
+    await mount(); const first = await start('/first.wav')
+    await act(async () => { first.audio.result.reject(new Error('first')); await first.result })
+    let pending!: Promise<void>
+    await act(async () => { pending = api.retry() })
+    const old = FakeAudio.instances[1], oldError = old.onerror!
+    const next = await start('/new.wav')
+    await act(async () => { next.audio.result.reject(new Error('new')); await next.result; oldError(); old.result.resolve(); await pending })
+    expect(api.failed).toBe(true)
+    await act(async () => { pending = api.retry() })
+    expect(FakeAudio.instances.at(-1)?.src).toBe('/new.wav')
+    await act(async () => { FakeAudio.instances.at(-1)!.result.resolve(); await pending })
+    expect(api).toMatchObject({ playing: true, activeSrc: '/new.wav', failed: false })
+  })
+  it('treats Audio construction failure as retryable without throwing to the caller', async () => {
+    await mount()
+    vi.stubGlobal('Audio', class { constructor() { throw new Error('audio unavailable') } })
+    await act(async () => { await api.play('/constructor.wav') })
+    expect(api).toMatchObject({ failed: true, playing: false, activeSrc: null })
+    vi.stubGlobal('Audio', FakeAudio)
+    let pending!: Promise<void>
+    await act(async () => { pending = api.retry() })
+    expect(FakeAudio.instances[0].src).toBe('/constructor.wav')
+    await act(async () => { FakeAudio.instances[0].result.resolve(); await pending })
+    expect(api.failed).toBe(false)
+  })
+  it('allows another explicit retry after a native error even when its play promise is still pending', async () => {
+    await mount(); const first = await start('/word.wav')
+    await act(async () => { first.audio.onerror!() })
+    let retry!: Promise<void>, again!: Promise<void>
+    await act(async () => { retry = api.retry() })
+    const second = FakeAudio.instances[1]
+    await act(async () => { second.onerror!() })
+    await act(async () => { again = api.retry() })
+    expect(FakeAudio.instances).toHaveLength(3)
+    await act(async () => { first.audio.result.resolve(); second.result.resolve(); FakeAudio.instances[2].result.resolve(); await Promise.all([first.result, retry, again]) })
+    expect(api).toMatchObject({ failed: false, playing: true, activeSrc: '/word.wav' })
+  })
+  it.each(['hidden', 'pagehide', 'unmount'])('does not automatically retry a failure after %s', async event => {
+    await mount(); const first = await start('/failed.wav')
+    await act(async () => { first.audio.result.reject(new Error('decode')); await first.result })
+    await act(async () => {
+      if (event === 'hidden') { visible = 'hidden'; document.dispatchEvent(new Event('visibilitychange')); await api.retry() }
+      else if (event === 'pagehide') window.dispatchEvent(new Event('pagehide'))
+      else { root!.unmount(); root = null; await api.retry() }
+      visible = 'visible'; document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('pageshow'))
+    })
+    expect(FakeAudio.instances).toHaveLength(1)
+  })
   it('calls native play immediately and exposes the requested source before playback resolves', async () => {
     await mount()
     let result!: Promise<void>
@@ -51,7 +128,7 @@ describe('Kids audio lifecycle', () => {
     await act(async () => { run.audio.onended!(); run.audio.result.resolve(); await run.result })
     expect(api).toMatchObject({ activeSrc: null, playing: false, failed: false })
   })
-  it('exposes active playback failure and clears it only when retrying', async () => {
+  it('exposes active playback failure and clears it when replaying', async () => {
     await mount(); const run = await start('/word.wav')
     await act(async () => { run.audio.result.reject(new Error('decode failed')); await run.result })
     expect(api).toMatchObject({ activeSrc: null, playing: false, failed: true })
@@ -94,5 +171,26 @@ describe('Kids audio lifecycle', () => {
     await mount(); const run = await start('/word.wav')
     await act(async () => { api.stop(); run.audio.result.reject(new Error('abort')); await run.result })
     expect(api).toMatchObject({ activeSrc: null, playing: false, failed: false })
+  })
+  it('forgets a failed source on explicit stop and ignores its late error and rejection', async () => {
+    await mount(); const run = await start('/closed-popup.wav'), lateError = run.audio.onerror!
+    await act(async () => { lateError() })
+    expect(api.failed).toBe(true)
+    await act(async () => { api.stop(); await api.retry(); lateError(); run.audio.result.reject(new Error('late decode')); await run.result; await api.retry() })
+    expect(api).toMatchObject({ activeSrc: null, playing: false, failed: false })
+    expect(FakeAudio.instances).toHaveLength(1)
+  })
+  it.each(['pagehide', 'hidden'])('forgets a failed source on %s so return and explicit retry cannot replay it', async event => {
+    await mount(); const run = await start('/closed-view.wav')
+    await act(async () => { run.audio.result.reject(new Error('decode')); await run.result })
+    expect(api.failed).toBe(true)
+    await act(async () => {
+      if (event === 'hidden') { visible = 'hidden'; document.dispatchEvent(new Event('visibilitychange')) }
+      else window.dispatchEvent(new Event('pagehide'))
+      visible = 'visible'; document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('pageshow'))
+      await api.retry()
+    })
+    expect(api).toMatchObject({ activeSrc: null, playing: false, failed: false })
+    expect(FakeAudio.instances).toHaveLength(1)
   })
 })

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { KidsActivityView } from '../../../src/components/kids/Activities'
-import { KidsCoursePlayer, KidsComplete } from '../../../src/components/kids/KidsApp'
+import { KidsCoursePlayer, KidsComplete, KidsHome } from '../../../src/components/kids/KidsApp'
 import { KidsUnitQuiz, KidsQuizSupport } from '../../../src/components/kids/KidsUnitQuiz'
 import { KidsFigure } from '../../../src/components/kids/KidsFigure'
 import { Moru } from '../../../src/components/kids/Moru'
@@ -12,7 +12,7 @@ import type { KidsActivity, KidsAttempt, KidsUnitQuiz as Quiz } from '../../../s
 import { KIDS_COURSES } from '../../../src/app/kids/_data/catalog'
 import { CONTENT_WORDS, OBJECT_WORDS, quizWord } from '../../../src/app/kids/_data/content-words'
 
-type Scene = { kind: 'book' | 'trace' | 'atlas' | 'quiz' | 'support' | 'player' | 'complete'; unit?: string; variant?: boolean; supportIndex?: number }
+type Scene = { kind: 'home' | 'book' | 'trace' | 'atlas' | 'quiz' | 'support' | 'player' | 'complete'; unit?: string; variant?: boolean; supportIndex?: number }
 interface FixtureState { quizzes: Quiz[]; events: { type: string; payload: unknown }[]; audioPlayed: string[]; audioFailed: string[]; media: HTMLMediaElement[]; audioErrors: { path: string; name: string; code: number | null }[]; mount: (scene: Scene) => void }
 declare global { interface Window { kidsCurriculumFixture: FixtureState } }
 const fixture = window.kidsCurriculumFixture
@@ -47,6 +47,7 @@ function SceneView({ scene }: { scene: Scene }) {
     return { correct: !rejected, state: { fixtureOnly: true } }
   }} />
   const course = KIDS_COURSES.find(item => item.id === `${scene.unit ?? 'colors'}-v0-01`)!
+  if (scene.kind === 'home') return <KidsHome availability={{ course, reason: 'ready' }} profiles={[{ id: 'fixture-child', name: '검증', avatar: 'seed' }]} selectedProfileId="fixture-child" initialProgress={0} />
   if (scene.kind === 'player') return <KidsCoursePlayer course={course} initialProgress={0} onProgress={async index => { fixture.events.push({ type: 'activity-saved', payload: index }) }} />
   if (scene.kind === 'complete') return <KidsComplete course={course} />
   const activity = scene.kind === 'trace'

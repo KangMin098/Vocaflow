@@ -59,3 +59,14 @@
 @media (prefers-reduced-motion:reduce) { .kids-guide[data-feedback] .kids-character,.kids-choice-scene[data-state=solved] .kids-next { animation-name:kids-gentle-feedback; } .kids-invitation-book { transform:none; } }
 html[data-reduced-motion=on] .kids-guide[data-feedback] .kids-character,html[data-reduced-motion=on] .kids-choice-scene[data-state=solved] .kids-next { animation-name:kids-gentle-feedback; }
 html[data-reduced-motion=on] .kids-invitation-book { transform:none; }
+
+/* Audio recovery stays at the outer left edge, apart from central next/home controls. */
+.kids-audio-error.kids-audio-recovery { left:24px; bottom:24px; max-width:none; padding:0; border:0; border-radius:26px; background:transparent; }
+.kids-audio-recovery .kids-audio-recovery-button { position:relative; display:grid; place-items:center; width:80px; height:80px; min-width:72px; min-height:72px; padding:12px; color:var(--kids-ink,#173c52); background:var(--bg,#fffaf0); border:3px solid #fffdf1; border-radius:26px; box-shadow:0 6px 0 #255e6b38,0 8px 14px #255e6b18; transition:opacity var(--dur-normal,200ms) var(--ease),filter var(--dur-normal,200ms) var(--ease); }
+.kids-audio-recovery-button:focus-visible { outline:4px solid var(--kids-blue,#246fa8); outline-offset:5px; }
+.kids-audio-recovery-button:not(:disabled):active { filter:brightness(.94); }
+.kids-audio-recovery-button:disabled { opacity:.6; cursor:wait; }
+.kids-audio-recovery-badge { position:absolute; right:-5px; bottom:-5px; display:grid; place-items:center; width:34px; height:34px; border:3px solid #fffdf1; border-radius:50%; background:var(--kids-yellow,#ffd45f); color:var(--kids-ink,#173c52); }
+@media (max-height:650px) { .kids-audio-error.kids-audio-recovery { left:16px; bottom:16px; } .kids-audio-recovery .kids-audio-recovery-button { width:72px; height:72px; } }
+@media (prefers-reduced-motion:reduce) { .kids-audio-recovery .kids-audio-recovery-button { animation:none; transform:none; transition:opacity var(--dur-normal,200ms) var(--ease),filter var(--dur-normal,200ms) var(--ease); } }
+html[data-reduced-motion=on] .kids-audio-recovery .kids-audio-recovery-button { animation:none; transform:none; }

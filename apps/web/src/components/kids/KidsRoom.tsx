@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/KidsRoom.tsx
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, Ear, LoaderCircle, RefreshCw, ShoppingBag, Star, Undo2, X } from 'lucide-react'
 import type { KidsRewardsState, RoomSlot } from '@/app/kids/_data/rewards'
 import type { KidsB5Interaction } from './KidsGuardian'
@@ -17,6 +17,7 @@ export interface KidsRoomProps {
   onClose: () => void
   timeReached?: boolean
   play: (src: string) => void
+  audioRecovery?: ReactNode
   audio: KidsRoomAudio
   onInteraction?: (action: KidsB5Interaction) => void
 }
@@ -29,7 +30,7 @@ function Decoration({ slot }: { slot: RoomSlot }) {
 }
 
 export function KidsRoom(props: KidsRoomProps) { return <RoomDialog key={props.profileId} {...props} /> }
-function RoomDialog({ state, onPurchase, onEquip, onReload, onChange, onClose, play, audio, onInteraction, timeReached = false }: KidsRoomProps) {
+function RoomDialog({ state, onPurchase, onEquip, onReload, onChange, onClose, play, audio, audioRecovery, onInteraction, timeReached = false }: KidsRoomProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [snapshot, setSnapshot] = useState(state)
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -90,5 +91,6 @@ function RoomDialog({ state, onPurchase, onEquip, onReload, onChange, onClose, p
       </div>
     </>}
     {error && <div className="kids-room-notice" role="alert"><RefreshCw aria-hidden="true" /><span className="kids-sr">저장 결과를 확인하지 못했어요. 같은 그림 단추로 다시 시도해 주세요.</span></div>}
+    {audioRecovery}
   </dialog>
 }
