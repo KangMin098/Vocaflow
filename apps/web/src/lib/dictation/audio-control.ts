@@ -166,19 +166,19 @@ export class AudioController {
 
   pause(): void {
     if (typeof window === 'undefined') return;
-    window.speechSynthesis.pause();
+    window.speechSynthesis?.pause();
   }
 
   resume(): void {
     if (typeof window === 'undefined') return;
-    window.speechSynthesis.resume();
+    window.speechSynthesis?.resume();
   }
 
   /** 진행 중이던 발화를 무효화하고 새 세대 번호를 돌려준다. */
   private supersede(): number {
     this.generation += 1;
     if (typeof window !== 'undefined') {
-      window.speechSynthesis.cancel();
+      window.speechSynthesis?.cancel();
       this.utterance = null;
     }
     return this.generation;
@@ -191,12 +191,12 @@ export class AudioController {
 
   isSpeaking(): boolean {
     if (typeof window === 'undefined') return false;
-    return window.speechSynthesis.speaking;
+    return window.speechSynthesis?.speaking ?? false;
   }
 
   isPaused(): boolean {
     if (typeof window === 'undefined') return false;
-    return window.speechSynthesis.paused;
+    return window.speechSynthesis?.paused ?? false;
   }
 
   /**

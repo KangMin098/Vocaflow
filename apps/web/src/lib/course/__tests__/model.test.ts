@@ -1,5 +1,5 @@
 // apps/web/src/lib/course/__tests__/model.test.ts
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { courseBudget, courseTodayPriority, nextCoursePosition, parseCourse, type CourseDefinition, type CourseOutcome } from '../model'
 
 const course: CourseDefinition = { id: 'reading-2', series: 'reading', volume_step: 2, title: 'Reading', units: [
@@ -18,6 +18,17 @@ describe('course navigation', () => {
   it('moves one step after completion, and never uses unrelated course evidence', () => {
     expect(nextCoursePosition(course, [outcome({ status: 'completed' })])?.step.id).toBe('s2')
     expect(nextCoursePosition(course, [outcome({ status: 'completed', course_id: 'other' })])?.step.id).toBe('s1')
+  })
+  it('shows the same next step tomorrow and after a week away without accumulating work', () => {
+    const completed = outcome({ status: 'completed', updated_at: '2026-12-07T03:00:00Z' })
+    vi.useFakeTimers()
+    try {
+      for (const day of ['2026-12-07T04:00:00Z', '2026-12-08T04:00:00Z', '2026-12-15T04:00:00Z']) {
+        vi.setSystemTime(new Date(day))
+        expect(nextCoursePosition(course, [completed])?.step.id).toBe('s2')
+        expect(courseTodayPriority([], new Date(day), true)).toBe('course')
+      }
+    } finally { vi.useRealTimers() }
   })
   it('preserves a skipped gap without labelling it completed', () => {
     const skipped = outcome({ status: 'skipped' })
