@@ -366,7 +366,7 @@ export function pickNext(
 }
 
 /** 합성(테스트) 계정 — 기록을 synthetic 으로 분리한다. 서버 목록 확정 전 잠정 규칙(G2 검토 B5) */
-export const SYNTHETIC_EMAIL_DOMAINS = ['vocaflow.dev', 'vocaflow.local', 'example.com'] as const
+export const SYNTHETIC_EMAIL_DOMAINS = ['vocaflow.dev', 'vocaflow.local', 'example.com', 'example.test'] as const
 export function isSyntheticEmail(email: string | null | undefined): boolean {
   const d = (email ?? '').toLowerCase().split('@')[1] ?? ''
   return (SYNTHETIC_EMAIL_DOMAINS as readonly string[]).includes(d)

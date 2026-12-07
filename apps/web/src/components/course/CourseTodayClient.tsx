@@ -10,6 +10,7 @@ import { gradeCourseItem, openCourseStep, registerCourse, saveCourseOutcome, typ
 import { courseBudget, nextCoursePosition, type CourseBudget, type CourseSnapshot } from '@/lib/course/model'
 import { COURSE_BLOCK_NAME, PRESCRIPTION_BLOCK_NAME } from '@/lib/learner/prescription-blocks'
 import { track } from '@/lib/analytics/client'
+import { CourseUnitCheck } from './CourseUnitCheck'
 
 const BUTTON = 'inline-flex min-h-[44px] items-center justify-center rounded-[var(--r-md)] border border-[var(--bd)] px-4 py-2 text-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-50'
 
@@ -26,6 +27,7 @@ export function CourseTodayClient({ snapshot, priority, clock = () => performanc
   const inFlight = useRef(false)
   const [error, setError] = useState<string | null>(null)
   const [session, setSession] = useState<Extract<CourseSessionResult, { ok: true }> | null>(null)
+  const [supportVersion, setSupportVersion] = useState(0)
   const startedAt = useRef(0)
   const course = snapshot.courses.find(c => c.id === snapshot.enrollment?.course_id)
   const position = course ? nextCoursePosition(course, snapshot.outcomes) : null
@@ -33,6 +35,9 @@ export function CourseTodayClient({ snapshot, priority, clock = () => performanc
   const owner = snapshot.viewerId
   const viewedOwner = useRef<string | null>(null)
   const enrolled = !!snapshot.enrollment
+  const sessionUnit = course?.units.find(unit => unit.id === session?.outcome.unit_id)
+  const isUnitCheck = !!session && sessionUnit?.steps.at(-1)?.id === session.outcome.step_id
+  const nextIsCheck = position?.unit.steps.at(-1)?.id === position?.step.id
   useEffect(() => {
     if (!owner || status !== 'same' || !snapshot.available || viewedOwner.current === owner) return
     viewedOwner.current = owner
@@ -84,7 +89,7 @@ export function CourseTodayClient({ snapshot, priority, clock = () => performanc
   if (!snapshot.available) return <section aria-label="Course" className="break-keep p-5"><p>과정 기록을 불러오지 못했어요. 기존 학습은 계속할 수 있어요.</p><button type="button" className={BUTTON} onClick={() => router.refresh()}>과정 다시 불러오기</button></section>
 
   return (
-    <section aria-labelledby="course-today-title" className="break-keep rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 md:p-7">
+    <section aria-labelledby="course-today-title" data-course-id={course?.id ?? ''} className="break-keep rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 md:p-7">
       <h2 id="course-today-title" className="font-display text-xl text-[var(--t1)]">{COURSE_BLOCK_NAME}</h2>
       <p className="mt-2 text-sm text-[var(--t2)]">고른 교재를 한 걸음씩 이어가요. 쉰 날의 분량은 쌓이지 않아요.</p>
       {snapshot.courses.length === 0 && <p className="mt-4">발행된 자료로 과정을 준비하고 있어요. <Link href="/library/textbooks" className={BUTTON}>교재 둘러보기</Link></p>}
@@ -114,7 +119,7 @@ export function CourseTodayClient({ snapshot, priority, clock = () => performanc
       {priority === 'unavailable' && <p role="status" className="mt-4">요일별 계획을 확인하지 못했어요. <Link href="/plan" className={BUTTON}>계획 다시 확인</Link></p>}
       {course && !position && <p className="mt-4">이 과정의 걸음을 모두 지나왔어요. 다른 과정이나 자유 학습을 고를 수 있어요.</p>}
       {course && position && !session && <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--bd)] pt-4">
-        <div><h3 className="font-display text-lg">{position.unit.goal}</h3><p className="mt-1 text-sm text-[var(--t2)]">{PRESCRIPTION_BLOCK_NAME[position.step.activity]} · 예상 {position.step.minutes}분{position.outcome ? ' · 중단한 문항에서 이어져요' : ''}</p></div>
+        <div><h3 className="font-display text-lg">{position.unit.goal}</h3><p className="mt-1 text-sm text-[var(--t2)]">{nextIsCheck ? 'Unit Check · ' : ''}{PRESCRIPTION_BLOCK_NAME[position.step.activity]} · 예상 {position.step.minutes}분{position.outcome ? ' · 중단한 문항에서 이어져요' : ''}</p></div>
         <button type="button" className={BUTTON} disabled={busy} onClick={() => void open()}>{position.outcome ? '걸음 이어하기' : '과정 걸음 시작'}</button>
       </div>}
       {course && !session && snapshot.outcomes.filter(o => o.course_id === course.id && o.status === 'skipped').map(o => {
@@ -123,9 +128,10 @@ export function CourseTodayClient({ snapshot, priority, clock = () => performanc
         return unit && step ? <button key={o.attempt_id} type="button" className={`${BUTTON} mt-3`} disabled={busy} onClick={() => void open({ unit, step, outcome: o })}>건너뛴 걸음 다시 보기 · {unit.goal} · {PRESCRIPTION_BLOCK_NAME[step.activity]}</button> : null
       })}
       {session && <div className="mt-5">
-        <p className="mb-3 text-sm">문항 {session.outcome.resume.index + 1} / {session.items.length}</p>
+        <p className="mb-3 text-sm">{isUnitCheck ? 'Unit Check · ' : ''}문항 {session.outcome.resume.index + 1} / {session.items.length}</p>
         <DcpPlayer key={`${session.outcome.attempt_id}:${session.outcome.resume.index}`} items={[session.items[session.outcome.resume.index]]}
-          regionLabel="과정 걸음" backHref="/hub" backCta="오늘로" feedbackFocus
+          regionLabel={isUnitCheck ? '유닛 점검' : '과정 걸음'} backHref="/hub" backCta="오늘로" feedbackFocus
+          causeChips={!isUnitCheck} onGraded={() => setSupportVersion(version => version + 1)}
           grade={async (itemId, answer) => {
             const token = guard.token()
             if (!guard.isCurrent(token)) return { ok: false, error: '로그인 계정이 바뀌었어요.' }
@@ -138,6 +144,7 @@ export function CourseTodayClient({ snapshot, priority, clock = () => performanc
           <button type="button" className={BUTTON} disabled={busy} onClick={() => void checkpoint('skip')}>이 걸음 건너뛰기</button>
         </div>
       </div>}
+      {!session && course?.units.map(unit => <CourseUnitCheck key={`${course.id}:${unit.id}`} owner={owner} courseId={course.id} unitId={unit.id} budget={budget} version={supportVersion} />)}
       {error && <p role="alert" className="mt-3 text-sm text-[var(--t1)]">{error}</p>}
     </section>
   )

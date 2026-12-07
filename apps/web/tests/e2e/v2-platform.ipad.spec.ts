@@ -71,6 +71,7 @@ test('Platform 2.0 stage-zero live route audit (inspect observations; synthetic 
   test.skip(!account.email || !account.password, 'Requires explicitly supplied development test-account credentials')
   test.setTimeout(900_000)
   page.setDefaultTimeout(20_000)
+  page.setDefaultNavigationTimeout(90_000)
   const observations: Observation[] = []
   const receipts: Receipt[] = []
   // Exact route keys, or the base route before its explanatory suffix. Selected-out
@@ -126,6 +127,7 @@ test('Platform 2.0 stage-zero live route audit (inspect observations; synthetic 
       const links = rail.locator('ol a[href]')
       expect(await links.count()).toBeGreaterThan(0)
       await noHorizontalOverflow(page)
+      await page.screenshot({ path: testInfo.outputPath('course-hub.png'), fullPage: true })
       return observation('EXPLORATION_ONLY', 'Actual dynamic Today rail visible; five active blocks and learning completion are not inferred', await links.count())
     })
 

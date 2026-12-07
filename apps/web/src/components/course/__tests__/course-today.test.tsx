@@ -14,6 +14,7 @@ vi.mock('next/link', () => ({ default: ({ children, ...props }: React.AnchorHTML
 vi.mock('@/lib/course/actions', () => ({ registerCourse: mocks.register, openCourseStep: mocks.open, saveCourseOutcome: mocks.save, gradeCourseItem: mocks.grade }))
 vi.mock('@/components/library/story/use-story-auth-guard', () => ({ useStoryAuthGuard: () => ({ status: mocks.status, guard: { token: () => 0, isCurrent: () => mocks.status === 'same' } }) }))
 vi.mock('@/components/practice/DcpPlayer', () => ({ DcpPlayer: ({ items, doneSlot }: { items: { id: string }[]; doneSlot: React.ReactNode }) => <div><p>현재 문항 {items[0].id}</p>{doneSlot}</div> }))
+vi.mock('../CourseUnitCheck', () => ({ CourseUnitCheck: () => <div data-testid="unit-check-integration" /> }))
 
 const snapshot: CourseSnapshot = {
   viewerId: 'owner', available: true, enrollment: { course_id: 'reading-2', active: true, budget_minutes: 20 }, outcomes: [],

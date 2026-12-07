@@ -15,6 +15,13 @@ describe('server-verified account QA provenance', () => {
     expect(isSyntheticAccount({ email, app_metadata: metadata })).toBe(true)
     expect(isSyntheticAccount({ email: null, app_metadata: metadata })).toBe(true)
   })
+  it('classifies the exact development domain example.test without matching arbitrary test domains', () => {
+    expect(isSyntheticAccount({ email: 'learner@example.test' })).toBe(true)
+    expect(isSyntheticEmail('learner@EXAMPLE.TEST')).toBe(true)
+    for (const domain of ['school.test', 'sub.example.test', 'example.test.school.invalid', 'notexample.test']) {
+      expect(isSyntheticAccount({ email: `learner@${domain}` })).toBe(false)
+    }
+  })
   it('ordinary nonreserved accounts stay false', () => {
     expect(isSyntheticAccount({ email, app_metadata: {} })).toBe(false)
     expect(isSyntheticAccount(null)).toBe(false)
