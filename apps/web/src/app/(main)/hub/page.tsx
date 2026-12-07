@@ -49,6 +49,7 @@ import { causeLine, csatTodayLine } from '@/lib/learner/today-blocks'
 import { hubSections } from '@/lib/learner/hub-sections'
 import { buildWayfinder } from '@/lib/learner/wayfinder'
 import { fetchWayfinder } from '@/lib/learner/wayfinder-query'
+import { CourseToday } from '@/components/course/CourseToday'
 
 export const metadata = {
   title: '홈',
@@ -62,6 +63,7 @@ export default async function HubPage() {
     return (
       <Screen width="full" background="bg" padX="none">
         <HubBandScreen data={band} />
+        <CourseToday />
       </Screen>
     )
   }
@@ -127,6 +129,7 @@ export default async function HubPage() {
           </div>
 
           <ProductFrame model={model} books={portal.newBooks} facts={portal.facts} />
+          <CourseToday />
         </div>
 
         {/* 아래 띠는 방문자용 홍보다 — 로그인 학습자에게는 그리지 않는다(act6 #14 · hub-sections.ts). */}

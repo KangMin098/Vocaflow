@@ -478,6 +478,30 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'ipad-webkit-landscape',
+      testMatch: /.*\.ipad\.spec\.ts/,
+      use: {
+        ...devices['iPad Pro 11'],
+        defaultBrowserType: 'webkit',
+        viewport: { width: 1194, height: 834 },
+        screen: { width: 1194, height: 834 },
+        isMobile: true,
+        hasTouch: true,
+      },
+    },
+    {
+      name: 'ipad-webkit-portrait',
+      testMatch: /.*\.ipad\.spec\.ts/,
+      use: {
+        ...devices['iPad Pro 11'],
+        defaultBrowserType: 'webkit',
+        viewport: { width: 834, height: 1194 },
+        screen: { width: 834, height: 1194 },
+        isMobile: true,
+        hasTouch: true,
+      },
+    },
   ],
   // `PLAYWRIGHT_BASE_URL` 을 주면 **서버를 우리가 띄우지 않는다.**
   // 이 워크스페이스는 여러 세션이 공유하므로 3000 의 dev 서버를 함부로 죽이면 남의 실행이 깨진다.

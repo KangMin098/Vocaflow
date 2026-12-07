@@ -1,0 +1,133 @@
+/* apps/web/src/components/kids/kids.css */
+.kids-root { --kids-ink: #183e60; --kids-yellow: #ffd45f; --kids-blue: #246fa8; color-scheme: light; color: var(--kids-ink); background: #d8f2f4; font-family: ui-rounded, 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif; word-break: keep-all; min-height: 100dvh; }
+.kids-root *, .kids-root *::before, .kids-root *::after { box-sizing: border-box; }
+.kids-character { width: 100%; height: auto; object-fit: contain; }
+.kids-root button, .kids-root a, .kids-root input { -webkit-tap-highlight-color: transparent; font: inherit; color: inherit; }
+.kids-root button, .kids-root a { touch-action: manipulation; }
+.kids-root button:focus-visible, .kids-root a:focus-visible, .kids-root input:focus-visible, .kids-root .kids-trace-pad:focus-visible { outline: 5px solid #183e60; outline-offset: 5px; }
+.kids-root button:disabled { opacity: .55; cursor: default; }
+.kids-world { position: relative; width: min(100%, 1366px); min-height: min(100dvh, 1024px); margin: 0 auto; isolation: isolate; overflow: hidden; background: #dcf3f5; }
+.kids-button { display: inline-flex; align-items: center; justify-content: center; min-width: 86px; min-height: 86px; padding: 16px; border: 3px solid #183e60; border-radius: 28px; background: #fffdf2; color: #183e60; box-shadow: 0 7px 0 #183e6030; cursor: pointer; text-decoration: none; flex-shrink: 0; transition: transform var(--dur-fast, 120ms) var(--ease-out, ease), box-shadow var(--dur-fast, 120ms) var(--ease-out, ease); }
+.kids-button:active { transform: translateY(4px); box-shadow: 0 3px 0 #183e6030; }
+.kids-button[aria-pressed=true] { background: #ffd45f; }
+.kids-home { display: flex; flex-direction: column; height: 100dvh; max-height: 1100px; min-height: 650px; background: linear-gradient(#dff5f4 0 65%, #a9dfe2 65% 100%); }
+.kids-home-header { display: flex; align-items: center; justify-content: space-between; padding: 28px 38px; z-index: 3; }
+.kids-brand { font-size: 23px; letter-spacing: -.03em; }
+.kids-brand b { display: inline-block; font-size: 34px; color: #1a725e; margin-left: 6px; }
+.kids-profile { background: #ffe7a3; border-radius: 50%; }
+.kids-cloud { position: absolute; width: 150px; height: 42px; border-radius: 80px; background: #fffdf2; opacity: .8; z-index: -1; }
+.kids-cloud::before, .kids-cloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; width: 70px; height: 70px; top: -30px; left: 25px; }
+.kids-cloud::after { left: 70px; width: 54px; height: 54px; top: -20px; }
+.kids-cloud-one { top: 24%; left: 7%; }
+.kids-cloud-two { top: 20%; right: 8%; transform: scale(.7); }
+.kids-island { position: relative; flex: 1; width: min(90%, 940px); margin: 0 auto; min-height: 400px; }
+.kids-island-ground { position: absolute; inset: 12% 0 0; border-radius: 47% 53% 42% 48%; background: #a6d47b; border-bottom: 24px solid #e1c782; box-shadow: 0 20px 0 #7bc6d4; transform: rotate(-4deg); }
+.kids-island-path { position: absolute; inset: 3% 5% 0; width: 90%; height: 95%; }
+.kids-moru-home { position: absolute; width: clamp(170px, 22vw, 280px); left: 14%; bottom: 11%; transform: rotate(-5deg); }
+.kids-start-wrap { position: absolute; left: 55%; top: 37%; transform: translate(-50%, -50%); text-align: center; }
+.kids-start { width: clamp(144px, 18vw, 210px); height: clamp(144px, 18vw, 210px); border-radius: 50%; background: #ffd45f; border: 5px solid #183e60; box-shadow: 0 12px 0 #b68a35; }
+.kids-start-wrap h1 { font-family: inherit; font-size: clamp(22px, 2.8vw, 36px); line-height: 1.35; white-space: nowrap; margin-top: 28px; font-weight: 800; }
+.kids-map-flower { position: absolute; color: #fff3cc; font-size: 80px; }
+.kids-flower-one { left: 10%; top: 30%; }
+.kids-flower-two { right: 12%; bottom: 12%; font-size: 60px; color: #f99281; }
+.kids-island-tree { position: absolute; right: 6%; top: 0; width: 120px; height: 180px; }
+.kids-island-tree i { position: absolute; left: 52px; bottom: 0; width: 22px; height: 75px; background: #927146; border-radius: 20px; z-index: -1; }
+.kids-island-tree span { display: block; width: 120px; height: 135px; border-radius: 70% 40% 60% 45%; background: #58a57d; transform: rotate(20deg); border-bottom: 10px solid #408f6d; }
+.kids-home-footer { min-height: 115px; display: flex; justify-content: center; gap: 24px; align-items: center; padding: 16px 32px; }
+.kids-small-note { font-size: 18px; }
+.kids-course { height: 100dvh; min-height: 700px; max-height: 1100px; display: flex; flex-direction: column; background: #fff8e8; }
+.kids-course-header { display: grid; grid-template-columns: 86px 1fr 86px; gap: 16px; align-items: center; padding: 24px 30px; }
+.kids-progress { display: flex; justify-content: center; align-items: center; gap: 22px; }
+.kids-progress span { width: 22px; height: 22px; border: 3px solid #d8cfae; background: #eee6d1; border-radius: 50%; display: grid; place-items: center; }
+.kids-progress span[data-active=true] { width: 34px; height: 34px; border-color: #246fa8; background: #ffd45f; }
+.kids-progress span[data-done=true] { background: #93c89b; border-color: #347353; }
+.kids-activity-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 40px 125px; }
+.kids-choice-scene, .kids-trace-scene, .kids-repeat-scene, .kids-book-scene { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.kids-prompt, .kids-picture { background: transparent; border: 0; min-width: 86px; min-height: 86px; cursor: pointer; display: flex; align-items: center; gap: 20px; padding: 8px; }
+.kids-choices { display: flex; justify-content: center; flex-wrap: wrap; gap: 32px; }
+.kids-answer { position: relative; width: clamp(138px, 18vw, 210px); height: clamp(138px, 18vw, 210px); display: grid; place-items: center; border: 4px solid #d9cda5; border-radius: 36px; background: #fff; box-shadow: 0 8px 0 #e2d6b6; cursor: pointer; }
+.kids-answer svg { width: 80%; height: 80%; }
+.kids-letter { font-size: clamp(72px, 8vw, 108px); font-weight: 700; }
+.kids-answer.kids-hint { border-style: dashed; border-color: #246fa8; box-shadow: 0 0 0 8px #cceaf3; }
+.kids-answer .kids-correct { position: absolute; width: 38px; height: 38px; bottom: 4px; right: 4px; background: #c5e8bd; border-radius: 50%; }
+.kids-next { background: #a6d47b; }
+.kids-guide { position: absolute; right: 28px; bottom: 18px; display: flex; align-items: center; gap: 4px; }
+.kids-guide > .kids-character { width: 115px; height: 120px; }
+.kids-tools { display: flex; align-items: center; justify-content: center; gap: 28px; }
+.kids-trace-pad { width: min(480px, 80%); max-height: 38vh; background: white; border: 4px solid #e2d6b6; border-radius: 36px; touch-action: none; }
+.kids-trace-letter { fill: #e0e8df; font-size: 260px; font-family: 'Trebuchet MS', sans-serif; }
+.kids-trace-cursor { visibility: hidden; }
+.kids-trace-pad:focus-visible .kids-trace-cursor { visibility: visible; }
+.kids-record { background: #ffccac; }
+.kids-recording { background: #ef9c8d; }
+.kids-caption { font-size: 20px; margin: 0; }
+.kids-book-picture { position: relative; padding: 0; border: 0; background: transparent; max-width: min(700px, 100%); }
+.kids-book-picture img { display: block; max-width: 100%; max-height: 44vh; width: auto; height: auto; border-radius: 24px; }
+.kids-book-hotspot { position: absolute; display: grid; place-items: center; width: 86px; height: 86px; transform: translate(-50%, -50%); border: 3px solid #183e60; border-radius: 50%; background: #fffdf2e8; box-shadow: 0 5px 0 #183e6030; cursor: pointer; }
+.kids-back-arrow { transform: rotate(180deg); }
+.kids-page-dots { display: flex; gap: 10px; }
+.kids-page-dots i { height: 12px; width: 12px; background: #d9cda5; border-radius: 50%; }
+.kids-page-dots i[data-active=true] { background: #246fa8; }
+.kids-complete, .kids-loading { display: flex; min-height: 100dvh; flex-direction: column; justify-content: center; align-items: center; gap: 20px; padding: 40px; }
+.kids-complete > .kids-character, .kids-loading > .kids-character { width: min(290px, 45vw); }
+.kids-complete h1 { font-size: 44px; font-family: inherit; margin: 0; }
+.kids-complete p { font-size: 26px; margin: 0 0 16px; }
+.kids-complete-sun { background: #ffd45f; border-radius: 50%; padding: 24px; }
+.kids-adult-dialog { color: #183e60; background: #fffdf2; width: min(620px, calc(100% - 36px)); max-height: calc(100dvh - 36px); padding: 36px; border: 4px solid #183e60; border-radius: 32px; font-family: sans-serif; word-break: keep-all; }
+.kids-adult-dialog::backdrop { background: #183e6080; }
+.kids-adult-dialog h2 { font-size: 28px; padding-right: 70px; }
+.kids-adult-dialog h3 { font-size: 22px; margin-top: 24px; }
+.kids-adult-dialog p { font-size: 17px; line-height: 1.65; }
+.kids-dialog-close { position: absolute; right: 20px; top: 20px; }
+.kids-adult-dialog label { display: flex; flex-direction: column; gap: 8px; font-size: 18px; }
+.kids-adult-dialog input { min-height: 64px; border: 2px solid #758595; border-radius: 14px; padding: 12px; background: white; }
+.kids-adult-dialog .kids-consent { flex-direction: row; align-items: center; line-height: 1.5; margin: 18px 0; }
+.kids-consent input { flex-shrink: 0; width: 44px; min-height: 44px; }
+.kids-adult-dialog fieldset { border: 0; padding: 20px 0; }
+.kids-adult-dialog legend { padding-top: 20px; }
+.kids-adult-submit { width: 100%; padding: 20px; border: 2px solid #183e60; border-radius: 20px; background: #ffd45f; min-height: 64px; cursor: pointer; }
+.kids-profile-list { display: flex; flex-wrap: wrap; gap: 20px; }
+.kids-exit-overlay { position: absolute; inset: 0; background: #183e6060; display: grid; place-items: center; z-index: 10; }
+.kids-exit-dialog { border: 4px solid #183e60; color: #183e60; border-radius: 36px; background: #fffdf2; padding: 32px 48px; }
+.kids-exit-dialog::backdrop { background: #183e6060; }
+.kids-exit-dialog > .kids-character { width: 220px; }
+.kids-audio-error { position: absolute; bottom: 12px; left: 20px; max-width: 65%; background: #fff; border: 2px solid #183e60; border-radius: 20px; padding: 12px; display: flex; align-items: center; gap: 12px; font-size: 18px; z-index: 4; }
+.kids-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (orientation: portrait) and (min-width: 650px) {
+  .kids-island { width: 94%; }
+  .kids-island-ground { inset: 8% 7% 0; }
+  .kids-moru-home { width: 250px; left: 13%; bottom: 13%; }
+  .kids-start-wrap { top: 34%; left: 55%; }
+  .kids-start { width: 200px; height: 200px; }
+  .kids-island-tree { right: 10%; top: 4%; }
+  .kids-choices { max-width: 540px; }
+  .kids-answer { width: 200px; height: 200px; }
+  .kids-activity-stage { padding-bottom: 150px; }
+  .kids-trace-pad { width: 560px; max-height: 46vh; }
+  .kids-guide > .kids-character { width: 150px; height: 155px; }
+}
+@media (max-width: 649px) {
+  .kids-home-header { padding: 18px; }
+  .kids-brand { font-size: 16px; }
+  .kids-brand b { font-size: 24px; }
+  .kids-button { min-width: 70px; min-height: 70px; padding: 12px; border-radius: 24px; }
+  .kids-start { border-radius: 50%; }
+  .kids-island-tree { transform: scale(.65); right: 0; }
+  .kids-moru-home { width: 150px; left: 4%; bottom: 4%; }
+  .kids-start-wrap { left: 60%; top: 36%; }
+  .kids-start-wrap h1 { white-space: normal; width: 220px; font-size: 24px; }
+  .kids-map-flower { font-size: 45px; }
+  .kids-course { min-height: 820px; height: auto; }
+  .kids-course-header { grid-template-columns: 70px 1fr; padding: 18px; }
+  .kids-progress { gap: 12px; }
+  .kids-activity-stage { padding: 25px 16px 150px; }
+  .kids-answer { width: 140px; height: 140px; }
+  .kids-choices { gap: 24px; }
+  .kids-guide { right: 16px; }
+  .kids-tools { gap: 24px; }
+  .kids-adult-dialog { padding: 24px; }
+  .kids-complete h1 { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .kids-root .kids-button { transition-property: opacity; } .kids-root .kids-button:active { transform: none; } }
+html[data-reduced-motion=on] .kids-root .kids-button { transition-property: opacity; }
+html[data-reduced-motion=on] .kids-root .kids-button:active { transform: none; }

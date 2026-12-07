@@ -12,6 +12,9 @@
 
 import { ACTIVITY_BY_ID } from './plan-activities'
 
+/** Optional course navigation. Its completion is separate from the five activity blocks. */
+export const COURSE_BLOCK_NAME = 'Course'
+
 export type PrescriptionBlockId = 'review' | 'listen' | 'read' | 'syntax' | 'check'
 
 /** 처방 블록의 표시 이름 — 영어(이름), 설명 문장은 화면이 한국어로 짓는다. */

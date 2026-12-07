@@ -24,6 +24,10 @@ type LevelValue = 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | null
  * "지문이 샐 수 없다" 의 구조적 근거다.
  */
 export type PublicEvent =
+  | { name: 'course_viewed'; props: { enrolled: boolean; priority: 'plan' | 'course' | 'unavailable' } }
+  | { name: 'course_action'; props: { action: 'register' | 'open' | 'next' | 'pause' | 'skip'; budget: 20 | 40 | 60 } }
+  | { name: 'kids_viewed'; props: { surface: 'home' | 'course' | 'complete' } }
+  | { name: 'kids_action'; props: { action: 'start' | 'resume' | 'listen' | 'answer' | 'advance' | 'exit' | 'adult_open' | 'profile_preview' | 'complete'; activity: 'none' | 'listen' | 'trace' | 'initial' | 'repeat' | 'book' } }
   | { name: 'csat_summary_opened'; props: { evidence_count: number; conditions_count: number } }
   | { name: 'csat_summary_explored'; props: { action: 'stage' | 'evidence' | 'condition'; index: number } }
   /** `/fit` 진입 — 퍼널의 분모 */
@@ -798,6 +802,10 @@ export function trialLinkPropsValid(name: string, props: unknown): boolean | nul
  *    Record 로 적으면 이름을 하나라도 빠뜨렸을 때 **타입 검사가 막는다.**
  */
 const EVENT_REGISTRY: Record<PublicEventName, true> = {
+  kids_viewed: true,
+  course_viewed: true,
+  course_action: true,
+  kids_action: true,
   csat_summary_opened: true,
   csat_summary_explored: true,
   fit_viewed: true,
@@ -961,4 +969,15 @@ export function isSafeProps(props: unknown): boolean {
     return false
   }
   return true
+}
+
+/** Kids/Course events never accept names, profile ids, transcripts or arbitrary strings. */
+export function kidsPropsValid(name: string, props: unknown): boolean | null {
+  if (name !== 'kids_viewed' && name !== 'kids_action' && name !== 'course_viewed' && name !== 'course_action') return null
+  if (!props || typeof props !== 'object' || Array.isArray(props)) return false
+  const values = props as Record<string, unknown>
+  if (name === 'course_viewed') return Object.keys(values).length === 2 && typeof values.enrolled === 'boolean' && typeof values.priority === 'string' && ['plan', 'course', 'unavailable'].includes(values.priority)
+  if (name === 'course_action') return Object.keys(values).length === 2 && typeof values.action === 'string' && ['register', 'open', 'next', 'pause', 'skip'].includes(values.action) && typeof values.budget === 'number' && [20, 40, 60].includes(values.budget)
+  if (name === 'kids_viewed') return Object.keys(values).length === 1 && ['home', 'course', 'complete'].includes(String(values.surface))
+  return Object.keys(values).length === 2 && ['start', 'resume', 'listen', 'answer', 'advance', 'exit', 'adult_open', 'profile_preview', 'complete'].includes(String(values.action)) && ['none', 'listen', 'trace', 'initial', 'repeat', 'book'].includes(String(values.activity))
 }
