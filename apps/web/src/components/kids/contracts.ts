@@ -28,6 +28,7 @@ export interface KidsUnitQuizQuestion { id: string; promptAudio: string; choices
 export interface KidsUnitQuiz { id: string; unitId: string; revision: string; questions: KidsUnitQuizQuestion[] }
 
 export interface KidsProfile { id: string; name: string; avatar: 'seed' | 'shell' | 'leaf' }
+export interface KidsBookPosition { readId: string; pageIndex: number }
 export type KidsAvailability = { course: KidsCourse | null; reason: 'ready' | 'content_pending' | 'source_unavailable' }
 export type KidsAttempt = { activityId: string; kind: KidsActivity['kind']; firstCorrect: boolean | null; assisted: boolean }
 

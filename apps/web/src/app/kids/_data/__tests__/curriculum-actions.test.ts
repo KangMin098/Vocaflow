@@ -6,12 +6,14 @@ import { KIDS_COURSES, KIDS_UNITS } from '../catalog'
 import { KIDS_UNIT_QUIZZES } from '../quiz-catalog'
 import type { CurriculumProgress, CurriculumQuizReceipt, KidsCurriculumState } from '../curriculum'
 
-const mocks = vi.hoisted(() => ({ context: vi.fn(), rpc: vi.fn(), service: vi.fn(), course: vi.fn(), enabled: vi.fn(), revalidate: vi.fn() }))
+const mocks = vi.hoisted(() => ({ context: vi.fn(), rpc: vi.fn(), service: vi.fn(), course: vi.fn(), enabled: vi.fn(), revalidate: vi.fn(), rewardsEnabled: vi.fn(), beginCourse: vi.fn() }))
 vi.mock('server-only', () => ({}))
 vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidate }))
 vi.mock('../curriculum-server', () => ({ CURRICULUM_ERROR: 'curriculum unavailable', kidsCurriculumContext: mocks.context, kidsCurriculumEnabled: mocks.enabled }))
 vi.mock('../load-course', () => ({ loadKidsCourse: mocks.course }))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: mocks.service }))
+vi.mock('../rewards-server', () => ({ kidsRewardsEnabled: mocks.rewardsEnabled }))
+vi.mock('../rewards-actions', () => ({ beginKidsCourse: mocks.beginCourse }))
 import { saveKidsProgress, submitKidsQuizSupportStep, submitKidsUnitQuiz } from '../../actions'
 
 const child = '11111111-1111-4111-8111-111111111111'
@@ -26,6 +28,8 @@ describe('Kids curriculum bounded server mutations', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mocks.enabled.mockReturnValue(true)
+    mocks.rewardsEnabled.mockReturnValue(false)
+    mocks.beginCourse.mockResolvedValue(undefined)
     state = { status: 'quiz', unitId: authored.unitId, dayInUnit: 5, courseId: KIDS_UNITS[0].courseIds[4], activityIndex: 5, completedCourseIds: [...KIDS_UNITS[0].courseIds], quizAttemptNo: 1 }
     quizzes = []; progress = []
     mocks.context.mockImplementation(async () => ({ guardianId: 'guardian', state, quizzes, progress }))
@@ -41,6 +45,23 @@ describe('Kids curriculum bounded server mutations', () => {
     mocks.context.mockRejectedValue(new Error('ownership'))
     await expect(submitKidsUnitQuiz(child, authored.unitId, '1', 1, answers)).rejects.toThrow('ownership')
     expect(mocks.service).not.toHaveBeenCalled()
+  })
+  it('checks the raw start/time gate even when a caller invokes progress directly', async () => {
+    state = { ...state, status: 'course', courseId: KIDS_COURSES[0].id, activityIndex: 0 }
+    mocks.rewardsEnabled.mockReturnValue(true)
+    mocks.beginCourse.mockRejectedValueOnce(new Error('time limit'))
+    await expect(saveKidsProgress(child, state.courseId!, '1', 1)).rejects.toThrow('time limit')
+    expect(mocks.service).not.toHaveBeenCalled()
+    await saveKidsProgress(child, state.courseId!, '1', 1)
+    expect(mocks.beginCourse).toHaveBeenLastCalledWith(child, state.courseId, '1')
+    expect(mocks.rpc).toHaveBeenCalledTimes(1)
+  })
+  it('does not reconcile the active completion screen when B5 saves the final cursor', async () => {
+    state = { ...state, status: 'course', courseId: KIDS_COURSES[0].id, activityIndex: 4 }
+    mocks.rewardsEnabled.mockReturnValue(true)
+    await saveKidsProgress(child, state.courseId!, '1', 5)
+    expect(mocks.rpc).toHaveBeenCalledTimes(1)
+    expect(mocks.revalidate).not.toHaveBeenCalled()
   })
   it('keeps new quiz/support writes closed before explicit rollout', async () => {
     mocks.enabled.mockReturnValue(false)

@@ -27,6 +27,35 @@ const fireEvent = {
 }
 
 describe('Kids activity evidence', () => {
+  it('resumes the server-confirmed book page and keeps its original read identity', async () => {
+    const complete = vi.fn(), save = vi.fn().mockResolvedValue(undefined)
+    const page = { image: '/kids/media/test/sun.svg', imageAlt: '해', audio, words: [sun], hotspots: [{ wordIndex: 0, x: 50, y: 50 }] }
+    render(<KidsActivityView activity={{ ...base, kind: 'book', pages: [page, page, page] }} play={vi.fn()} onComplete={complete} onBookBegin={vi.fn().mockResolvedValue({ readId: 'original-read', pageIndex: 2 })} onBookPage={save} />)
+    await act(async () => { await Promise.resolve() })
+    expect(host.querySelector('.kids-book-picture')?.getAttribute('data-page')).toBe('2')
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(save).toHaveBeenCalledWith('original-read', 2)
+    expect(complete).toHaveBeenCalledOnce()
+  })
+  it('saves book pages in order, keeps a stable read id and retries before turning', async () => {
+    const complete = vi.fn(), begin = vi.fn().mockResolvedValue(undefined)
+    const save = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined)
+    const page = { image: '/kids/media/test/sun.svg', imageAlt: '해', audio, words: [sun], hotspots: [{ wordIndex: 0, x: 50, y: 50 }] }
+    render(<KidsActivityView activity={{ ...base, kind: 'book', pages: [page, page] }} play={vi.fn()} onComplete={complete} onBookBegin={begin} onBookPage={save} />)
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(host.querySelector('.kids-book-picture')?.getAttribute('data-page')).toBe('0')
+    expect(complete).not.toHaveBeenCalled()
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(save.mock.calls[1]).toEqual(save.mock.calls[0])
+    expect(host.querySelector('.kids-book-picture')?.getAttribute('data-page')).toBe('1')
+    fireEvent.click(screen.getByRole('button', { name: '앞 장면' }))
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(save).toHaveBeenCalledTimes(2)
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(begin).toHaveBeenCalledTimes(1)
+    expect(save.mock.calls[2]).toEqual([save.mock.calls[0][0], 1])
+    expect(complete).toHaveBeenCalledTimes(1)
+  })
   it('preserves the first incorrect answer after retries and provides a visible hint', () => {
     const complete = vi.fn()
     render(<KidsActivityView activity={{ ...base, kind: 'listen', target: sun, choices: [sun, moon] }} play={vi.fn()} onComplete={complete} />)

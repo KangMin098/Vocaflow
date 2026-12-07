@@ -1,0 +1,78 @@
+/* apps/web/src/components/kids/kids-guardian.css */
+.kids-guardian { color:var(--kids-ink); word-break:keep-all; margin:24px 0; font-size:16px; line-height:1.65; }
+.kids-guardian *, .kids-room-shop * { box-sizing:border-box; }
+.kids-guardian h3, .kids-guardian h4, .kids-guardian p { margin:0; }
+.kids-guardian h3 { font-size:23px; line-height:1.35; }
+.kids-guardian h4 { display:flex; align-items:center; gap:8px; font-size:17px; font-weight:750; line-height:1.5; }
+.kids-guardian h4 svg, .kids-guardian dt svg { width:20px; height:20px; flex:none; }
+.kids-guardian-heading { display:flex; gap:16px; align-items:center; margin-bottom:24px; }
+.kids-guardian-heading p { font-size:14px; color:var(--t2); margin-top:4px; }
+.kids-guardian-symbol { display:grid; place-items:center; width:60px; height:60px; border-radius:21px; background:#d1e9de; flex:none; }
+.kids-guardian-symbol svg { width:32px; height:32px; }
+.kids-guardian-period { display:flex; gap:8px; padding:5px; background:#e8eee7; border-radius:18px; }
+.kids-guardian-period button { flex:1; min-height:48px; border:0; border-radius:14px; background:transparent; padding:10px 16px; font-weight:700; }
+.kids-guardian-period button[aria-pressed=true] { background:#fffdf2; box-shadow:0 2px 5px #173c5212; }
+.kids-guardian .kids-guardian-dates { margin:12px 0 20px; font-size:13px; color:var(--t2); }
+.kids-guardian-evidence { border-left:4px solid #4d9e7c; padding:0 0 0 16px; margin-bottom:24px; }
+.kids-guardian-evidence > p, .kids-guardian-exposure > p { font-size:13px; color:var(--t2); margin-top:12px; }
+.kids-guardian-words { list-style:none; display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:12px 0 0; }
+.kids-guardian-words li { padding:5px 11px; border-radius:10px; background:#edf2e8; font-size:17px; font-weight:600; }
+.kids-guardian .kids-guardian-empty { color:var(--t2); font-size:14px; margin:10px 0; }
+.kids-guardian details { border-top:1px solid #173c5220; border-bottom:1px solid #173c5220; padding:0 4px; }
+.kids-guardian details[open] { padding-bottom:18px; }
+.kids-guardian summary { min-height:52px; padding:14px 4px; cursor:pointer; font-weight:650; }
+.kids-guardian summary span { color:var(--t2); margin-left:8px; font-weight:400; }
+.kids-guardian-upcoming h4 { margin-top:12px; }
+.kids-guardian-records { display:grid; grid-template-columns:1fr 1fr; gap:20px 24px; margin:24px 0 12px; }
+.kids-guardian-records > div { border-bottom:1px solid #173c5218; padding-bottom:12px; }
+.kids-guardian dt { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--t2); }
+.kids-guardian dd { margin:4px 0 0; font-size:25px; font-weight:750; font-variant-numeric:tabular-nums; }
+.kids-guardian .kids-guardian-note { font-size:12px; line-height:1.65; color:var(--t2); margin:12px 0 24px; }
+.kids-guardian-settings { margin-top:24px; padding:20px; background:#edf4ed; border-radius:22px; }
+.kids-guardian-settings > p { margin:8px 0; font-size:14px; color:var(--t2); }
+.kids-guardian-settings fieldset { border:0; padding:0; margin:18px 0; display:flex; gap:12px; }
+.kids-guardian-settings label { position:relative; flex:1; }
+.kids-guardian-settings input { position:absolute; width:1px; height:1px; opacity:0; }
+.kids-guardian-settings label span { display:grid; place-items:center; min-height:52px; padding:8px; border:2px solid #91b6a5; border-radius:15px; background:#fffdf2; font-weight:650; }
+.kids-guardian-settings input:checked + span { border-color:var(--kids-ink); background:#cce5cf; box-shadow:inset 0 0 0 1px var(--kids-ink); }
+.kids-guardian-settings input:focus-visible + span { outline:4px solid var(--kids-ink); outline-offset:3px; }
+.kids-guardian-action { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; border:2px solid #226c64; border-radius:14px; padding:10px 18px; background:#226c64; color:#fffdf2!important; font-weight:700; }
+.kids-guardian button:focus-visible, .kids-guardian summary:focus-visible { outline:4px solid var(--kids-ink); outline-offset:4px; }
+.kids-guardian [role=alert] { color:#923d32; margin:12px 0; font-size:14px; }
+.kids-room-dialog.kids-room-shop { width:min(920px,calc(100vw - 32px)); max-height:calc(100svh - 32px); padding:22px; overflow:auto; overscroll-behavior:contain; }
+.kids-room-topbar { display:grid; grid-template-columns:76px 1fr 76px; gap:24px; align-items:center; margin-bottom:18px; }
+.kids-room-topbar .kids-button { width:76px; height:76px; padding:12px; }
+.kids-room-balance { justify-self:center; display:flex; align-items:center; gap:12px; padding:10px 24px; min-height:64px; border-radius:50px; background:#fff0ba; color:var(--kids-ink); font-size:32px; font-weight:800; font-variant-numeric:tabular-nums; }
+.kids-room-balance svg { width:34px; height:34px; color:#c58b29; }
+.kids-room-interior { position:relative; height:clamp(240px,35svh,390px); overflow:hidden; isolation:isolate; border:4px solid #f7e4bd; border-radius:90px 90px 26px 26px; background:linear-gradient(#d1e9de,#c3e0d0); }
+.kids-room-window { position:absolute; left:17%; top:14%; width:26%; height:40%; border:10px solid #f5d2a0; border-radius:50% 50% 10px 10px; background:linear-gradient(#8bd8e0,#dcf7ee); box-shadow:0 5px 0 #a7805940; overflow:hidden; }
+.kids-room-window::before, .kids-room-window::after { content:''; position:absolute; background:#f5d2a0; }
+.kids-room-window::before { width:7px; inset:0 auto 0 48%; }
+.kids-room-window::after { height:7px; inset:58% 0 auto; }
+.kids-room-window span { position:absolute; width:32px; height:32px; border-radius:50%; background:#ffe392; left:15%; top:20%; }
+.kids-room-floor { position:absolute; inset:66% 0 0; z-index:-1; background:repeating-linear-gradient(0deg,#dfbd8f 0,#dfbd8f 29px,#d5ad7d 30px,#d5ad7d 32px); border-top:8px solid #bd966c; }
+.kids-room-pip { position:absolute; width:25%; height:78%; object-fit:contain; bottom:5%; left:39%; z-index:3; }
+.kids-room-decoration { display:block; width:100%; height:100%; }
+.kids-room-installed { position:absolute; width:24%; height:48%; }
+.kids-room-installed-seat { left:11%; bottom:10%; z-index:2; }
+.kids-room-installed-lamp { right:10%; bottom:14%; z-index:1; }
+.kids-room-installed-rug { width:45%; height:38%; left:29%; bottom:0; z-index:1; }
+.kids-room-catalog { display:flex; align-items:center; justify-content:center; gap:24px; margin:24px 0 12px; }
+.kids-room-item { position:relative; width:clamp(96px,16vw,136px); height:clamp(106px,17vw,148px); min-width:64px; min-height:64px; padding:8px 12px 24px; border:4px solid #fffdf2; border-radius:26px; background:#e5edce; box-shadow:0 5px 0 #a9b599; }
+.kids-room-item:nth-child(2) { background:#f6dfbb; box-shadow:0 5px 0 #d3b387; }
+.kids-room-item:nth-child(3) { background:#c9e6e8; box-shadow:0 5px 0 #9ebfc5; }
+.kids-room-item[aria-pressed=true] { border-color:#236c70; outline:3px solid #fffdf2; outline-offset:2px; }
+.kids-room-price { position:absolute; bottom:2px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:4px; background:#fff7d5; border-radius:12px; padding:1px 10px; font-size:20px; font-weight:750; }
+.kids-room-price svg { width:20px; height:20px; color:#b77c26; }
+.kids-room-owned { position:absolute; right:-8px; bottom:-8px; width:32px; height:32px; padding:4px; border:3px solid white; border-radius:50%; background:#4d9e7c; color:white; }
+.kids-room-action-area { display:flex; min-height:80px; justify-content:center; align-items:center; gap:24px; padding-top:8px; }
+.kids-room-cost { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; max-width:150px; color:#bc842c; }
+.kids-room-cost svg { width:24px; height:24px; fill:#ffd45f; }
+.kids-room-confirm { min-width:80px; min-height:72px; background:#b9df84; }
+.kids-room-notice { display:flex; align-items:center; justify-content:center; gap:24px; min-height:80px; color:var(--kids-ink); }
+.kids-room-notice > svg { width:42px; height:42px; }
+.kids-room-shop button:focus-visible { outline:5px solid var(--kids-ink); outline-offset:5px; }
+@media (max-width:600px) { .kids-guardian-records { gap:16px; } .kids-guardian-settings { padding:16px; } .kids-room-dialog.kids-room-shop { padding:16px; } .kids-room-topbar { grid-template-columns:64px 1fr 64px; gap:24px; } .kids-room-topbar .kids-button { width:64px; height:64px; min-width:64px; min-height:64px; padding:10px; } .kids-room-balance { min-height:56px; padding:8px 12px; font-size:26px; } .kids-room-catalog { gap:24px; } .kids-room-item { width:80px; height:100px; padding:4px 5px 24px; } }
+@media (prefers-reduced-motion:reduce) { .kids-room-shop .kids-button { transition:opacity var(--dur-fast,120ms); } .kids-room-shop .kids-button:active { transform:none; } }
+.kids-wallet { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:64px; padding:10px 22px; border:3px solid #fffdf2; border-radius:999px; background:#fff3ce; box-shadow:0 4px 0 #dbcfa6; color:var(--kids-ink); font-size:28px; font-weight:800; line-height:1; }
+.kids-wallet svg { width:40px; height:40px; color:#b47c24; fill:#ffd45f; }

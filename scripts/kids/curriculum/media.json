@@ -591,6 +591,36 @@
     "id": "animals-page-5",
     "lang": "en",
     "text": "Red. Blue."
-  }
+  },
+    {
+      "lang": "ko",
+      "id": "room-intro",
+      "text": "핍의 방이야! 그림을 누르면 물건을 골라. 별 단추로 데려오고, 손 단추로 놓아 줘."
+    },
+    {
+      "lang": "ko",
+      "id": "room-buy",
+      "text": "새 친구 물건이 왔어! 방에 놓아 볼까?"
+    },
+    {
+      "lang": "ko",
+      "id": "room-equipped",
+      "text": "멋지다! 우리 방이 더 포근해졌어."
+    },
+    {
+      "lang": "ko",
+      "id": "room-error",
+      "text": "아직 저장하지 못했어. 동그란 화살표를 눌러 다시 해 보자."
+    },
+    {
+      "lang": "ko",
+      "id": "room-short-stars",
+      "text": "별을 조금 더 모아 보자. 오늘 코스를 마치면 별 세 개야."
+    },
+    {
+      "lang": "ko",
+      "id": "time-goodbye",
+      "text": "오늘은 여기까지! 하던 코스는 끝까지 해도 좋아. 내일 또 만나!"
+    }
   ]
 }

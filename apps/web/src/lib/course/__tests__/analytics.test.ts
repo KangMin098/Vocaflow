@@ -18,6 +18,8 @@ it('allows course entry and action only with closed properties', () => {
 it('preserves Kids validation and ignores unrelated events', () => {
   expect(kidsPropsValid('kids_viewed', { surface: 'home' })).toBe(true)
   expect(kidsPropsValid('kids_action', { action: 'listen', activity: 'book' })).toBe(true)
+  for (const action of ['room_open', 'room_buy', 'room_equip', 'guardian_report', 'guardian_limit']) expect(kidsPropsValid('kids_action', { action, activity: 'none' })).toBe(true)
+  expect(kidsPropsValid('kids_action', { action: 'room_buy', activity: 'none', childId: 'private' })).toBe(false)
   expect(kidsPropsValid('kids_action', { action: 'listen', activity: 'book', name: 'child' })).toBe(false)
   expect(kidsPropsValid('hub_viewed', {})).toBeNull()
 })

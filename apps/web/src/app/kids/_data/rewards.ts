@@ -1,0 +1,119 @@
+// apps/web/src/app/kids/_data/rewards.ts
+import type { KidsCourse } from '@/components/kids/contracts'
+import { activityWords } from '@/components/kids/contracts'
+import { kstDate, type CurriculumProgress, type CurriculumQuizReceipt, type KidsCurriculumState } from './curriculum'
+
+export const ROOM_ITEMS = [
+  { id: 'shell-seat', title: '조개 의자', slot: 'seat', price: 3 },
+  { id: 'leaf-lamp', title: '나뭇잎 등', slot: 'lamp', price: 5 },
+  { id: 'star-rug', title: '별 깔개', slot: 'rug', price: 8 },
+] as const
+export type RoomSlot = typeof ROOM_ITEMS[number]['slot']
+export type DailyLimit = 15 | 30 | 45
+export interface KidsCourseStart { course_id: string; revision: string; started_at: string }
+export interface KidsBookReceipt { read_id: string; course_id: string; revision: string; book_id: string; page_count: number; page_receipts: { page: number; at: string }[]; opened_at: string; completed_at: string | null }
+export interface KidsPurchaseReceipt { item_id: string; price: number; purchased_at: string }
+export interface KidsUsageReceipt { session_id: string; sequence: number; active: boolean; received_at: string; interval_start: string | null; interval_end: string | null }
+export interface KidsGuardianSettings { daily_limit: DailyLimit; equipped: Partial<Record<RoomSlot, string>> }
+export interface KidsTimeBudget { limitMinutes: DailyLimit; usedSeconds: number; remainingSeconds: number; limitReached: boolean; mayStartCourse: boolean; mayContinueCourse: boolean; mayStartFreeActivity: boolean }
+export interface KidsReportPeriod { from: string; to: string; activeSeconds: number; completedCourses: number; finishedBooks: number; unitPasses: number; exposedWords: string[]; independentCorrectWords: string[] }
+export interface KidsGuardianReport { today: KidsReportPeriod; lastWeek: KidsReportPeriod; currentWords: string[]; nextWords: string[]; exposureOnly: true }
+export interface KidsRewardsState { available: boolean; earnedStars: number; spentStars: number; balance: number; purchasedItemIds: string[]; equipped: Partial<Record<RoomSlot, string>>; items: typeof ROOM_ITEMS; timeBudget: KidsTimeBudget; report: KidsGuardianReport }
+export interface KidsRewardInput { courses: readonly KidsCourse[]; progress: readonly CurriculumProgress[]; quizzes: readonly CurriculumQuizReceipt[]; books: readonly KidsBookReceipt[]; purchases: readonly KidsPurchaseReceipt[]; usage: readonly KidsUsageReceipt[]; starts: readonly KidsCourseStart[]; settings: KidsGuardianSettings | null; curriculum: KidsCurriculumState; quizKeys: readonly { unitId: string; questions: readonly { id: string; answer: string }[] }[] }
+
+const DAY_MS = 86400000
+const KST_MS = 9 * 3600000
+const instant = (value: string) => { const ms = Date.parse(value); if (!Number.isFinite(ms)) throw new Error('Invalid receipt time'); return ms }
+const dateStart = (value: string) => instant(`${value}T00:00:00+09:00`)
+const words = (course: KidsCourse | undefined): string[] => course ? [...new Set(course.activities.flatMap(activityWords).map(word => word.word))] : []
+
+/** Several course IDs can contain the same book. Rewards follow the book, not its entry route. */
+export function kidsBookIdentity(course: KidsCourse): { bookId: string; pages: number } {
+  const book = course.activities.find(activity => activity.kind === 'book')
+  const unit = course.unitId
+  const bookId = course.id === 'sun-moon-v0-01' ? 'sun-moon' : unit && ['sky-things', 'colors', 'numbers', 'animals'].includes(unit) ? unit : null
+  if (!bookId || !book || ![1, 5].includes(book.pages.length)) throw new Error('Unknown Kids book')
+  return { bookId, pages: book.pages.length }
+}
+
+export function previousKstWeek(now: Date): { from: string; to: string } {
+  const day = kstDate(now), dayStart = dateStart(day)
+  const weekday = new Date(dayStart + KST_MS).getUTCDay()
+  const thisMonday = dayStart - ((weekday + 6) % 7) * DAY_MS
+  return { from: kstDate(new Date(thisMonday - 7 * DAY_MS)), to: kstDate(new Date(thisMonday - DAY_MS)) }
+}
+
+/** Defensively union raw server intervals so replay/parallel tabs cannot multiply reported time. */
+export function usageSeconds(rows: readonly KidsUsageReceipt[], from: string, to: string): number {
+  const start = dateStart(from), end = dateStart(to) + DAY_MS
+  const intervals: [number, number][] = []
+  for (const row of rows) {
+    if ((row.interval_start === null) !== (row.interval_end === null)) throw new Error('Incomplete usage interval')
+    if (row.interval_start === null || row.interval_end === null) continue
+    const a = instant(row.interval_start), b = instant(row.interval_end)
+    if (!row.active || b < a || b - a > 30000 || b > instant(row.received_at)) throw new Error('Invalid usage interval')
+    const left = Math.max(start, a), right = Math.min(end, b)
+    if (right > left) intervals.push([left, right])
+  }
+  intervals.sort((a, b) => a[0] - b[0])
+  let total = 0, left = 0, right = 0
+  for (const [a, b] of intervals) {
+    if (a > right) { total += right - left; left = a; right = b }
+    else right = Math.max(right, b)
+  }
+  return Math.floor((total + right - left) / 1000)
+}
+
+/** Mirrors the SQL interval bounds for deterministic boundary tests; DB clock is authoritative. */
+export function boundedUsageInterval(previousAt: string, latestCreditedEnd: string | null, now: Date, active: boolean): { start: string; end: string } | null {
+  const end = now.getTime(), previous = instant(previousAt)
+  if (!active || end <= previous || end - previous > 45000) return null
+  const start = Math.max(previous, end - 30000, latestCreditedEnd ? instant(latestCreditedEnd) : previous)
+  return start < end ? { start: new Date(start).toISOString(), end: now.toISOString() } : null
+}
+
+export function projectKidsRewards(input: KidsRewardInput, now: Date): KidsRewardsState {
+  const { courses, progress, quizzes, books, purchases, usage, curriculum } = input
+  const today = kstDate(now), week = previousKstWeek(now)
+  const limit = input.settings?.daily_limit ?? 30
+  if (![15, 30, 45].includes(limit)) throw new Error('Invalid guardian limit')
+  const completed = progress.filter(row => row.completed_at !== null)
+  const firstPass = new Map<string, CurriculumQuizReceipt>()
+  for (const row of [...quizzes].sort((a, b) => a.attempt_no - b.attempt_no)) if (row.score >= 4 && !firstPass.has(row.unit_id)) firstPass.set(row.unit_id, row)
+  const finishedBooks = new Map<string, KidsBookReceipt>()
+  for (const row of books) if (row.completed_at) finishedBooks.set(`${row.book_id}:${kstDate(row.completed_at)}`, row)
+  const earnedStars = new Set(completed.map(row => row.course_id)).size * 3 + firstPass.size * 5 + finishedBooks.size
+  const purchasedItemIds = purchases.map(row => row.item_id)
+  if (new Set(purchasedItemIds).size !== purchasedItemIds.length || purchases.some(row => ROOM_ITEMS.find(item => item.id === row.item_id)?.price !== row.price)) throw new Error('Invalid purchase receipt')
+  const spentStars = purchases.reduce((sum, row) => sum + row.price, 0)
+  if (spentStars > earnedStars) throw new Error('Invalid reward balance')
+  const equipped = input.settings?.equipped ?? {}
+  for (const [slot, itemId] of Object.entries(equipped)) if (!purchasedItemIds.includes(itemId) || !ROOM_ITEMS.some(item => item.id === itemId && item.slot === slot)) throw new Error('Invalid equipment')
+  const usedSeconds = usageSeconds(usage, today, today), limitReached = usedSeconds >= limit * 60
+  const currentCourse = courses.find(course => course.id === curriculum.courseId)
+  const hasStarted = input.starts.some(row => row.course_id === currentCourse?.id && row.revision === currentCourse.revision)
+  const timeBudget: KidsTimeBudget = { limitMinutes: limit, usedSeconds, remainingSeconds: Math.max(0, limit * 60 - usedSeconds), limitReached, mayStartCourse: !limitReached, mayContinueCourse: !limitReached || (curriculum.status === 'course' && (curriculum.activityIndex > 0 || hasStarted)) || ['quiz', 'support'].includes(curriculum.status), mayStartFreeActivity: !limitReached }
+  function period(from: string, to: string): KidsReportPeriod {
+    const included = (at: string | null) => at !== null && kstDate(at) >= from && kstDate(at) <= to
+    const courseRows = completed.filter(row => included(row.completed_at))
+    const bookRows = [...finishedBooks.values()].filter(row => included(row.completed_at))
+    const bookWords = bookRows.flatMap(row => courses.find(course => course.id === row.course_id)?.activities.filter(activity => activity.kind === 'book').flatMap(activityWords).map(word => word.word) ?? [])
+    const exposedWords = [...new Set([...courseRows.flatMap(row => words(courses.find(course => course.id === row.course_id))), ...bookWords])]
+    const independentCorrectWords = [...new Set(quizzes.filter(row => row.attempt_no === 1 && row.assisted === false && included(row.submitted_at)).flatMap(row => {
+      const keys = input.quizKeys.find(quiz => quiz.unitId === row.unit_id)?.questions ?? []
+      return row.answers.flatMap(answer => keys.some(key => key.id === answer.questionId && key.answer === answer.choiceWord) ? [answer.choiceWord] : [])
+    }))]
+    return { from, to, activeSeconds: usageSeconds(usage, from, to), completedCourses: new Set(courseRows.map(row => row.course_id)).size, finishedBooks: bookRows.length, unitPasses: [...firstPass.values()].filter(row => included(row.submitted_at)).length, exposedWords, independentCorrectWords }
+  }
+  const index = courses.findIndex(course => course.id === curriculum.courseId)
+  return { available: true, earnedStars, spentStars, balance: earnedStars - spentStars, purchasedItemIds, equipped, items: ROOM_ITEMS, timeBudget,
+    report: { today: period(today, today), lastWeek: period(week.from, week.to), currentWords: words(courses[index]), nextWords: index >= 0 ? words(courses[index + 1]) : [], exposureOnly: true } }
+}
+
+export function unavailableKidsRewards(now: Date): KidsRewardsState {
+  const today = kstDate(now), week = previousKstWeek(now)
+  const empty = (from: string, to: string): KidsReportPeriod => ({ from, to, activeSeconds: 0, completedCourses: 0, finishedBooks: 0, unitPasses: 0, exposedWords: [], independentCorrectWords: [] })
+  return { available: false, earnedStars: 0, spentStars: 0, balance: 0, purchasedItemIds: [], equipped: {}, items: ROOM_ITEMS,
+    timeBudget: { limitMinutes: 30, usedSeconds: 0, remainingSeconds: 0, limitReached: false, mayStartCourse: false, mayContinueCourse: true, mayStartFreeActivity: false },
+    report: { today: empty(today, today), lastWeek: empty(week.from, week.to), currentWords: [], nextWords: [], exposureOnly: true } }
+}

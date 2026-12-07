@@ -6,6 +6,8 @@ import { loadKidsAccount } from '../_data/profiles'
 import { loadKidsProgress, submitKidsQuizSupportStep, saveKidsProgress, submitKidsUnitQuiz } from '../actions'
 import { kidsCurriculumEnabled, loadKidsCurriculum } from '../_data/curriculum-server'
 import { redirect } from 'next/navigation'
+import { kidsRewardsEnabled } from '../_data/rewards-server'
+import { beginKidsBookRead, beginKidsCourse, recordKidsBookPage } from '../_data/rewards-actions'
 
 export default async function KidsCoursePage() {
   const account = await loadKidsAccount()
@@ -22,6 +24,7 @@ export default async function KidsCoursePage() {
   const availability = state.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(state.courseId ?? undefined)
   if (!availability.course) return <KidsHome availability={availability} curriculum={state} />
   const course = availability.course
-  if (state.status === 'done_today' || state.status === 'complete') return <KidsComplete course={course} />
-  return <KidsCoursePlayer course={course} initialProgress={state.activityIndex} onProgress={saveKidsProgress.bind(null, account.selectedId, course.id, course.revision)} />
+  const book = kidsRewardsEnabled() ? { onBookBegin: beginKidsBookRead.bind(null, account.selectedId, course.id, course.revision), onBookPage: recordKidsBookPage.bind(null, account.selectedId, course.id, course.revision) } : {}
+  if (state.status === 'done_today' || state.status === 'complete') return <KidsComplete course={course} {...book} />
+  return <KidsCoursePlayer course={course} initialProgress={state.activityIndex} onProgress={saveKidsProgress.bind(null, account.selectedId, course.id, course.revision)} {...book} onCourseBegin={kidsRewardsEnabled() ? beginKidsCourse.bind(null, account.selectedId, course.id, course.revision) : undefined} />
 }

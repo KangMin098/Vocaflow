@@ -11,6 +11,8 @@ import { KIDS_UNITS } from './_data/catalog'
 import { KIDS_UNIT_QUIZZES } from './_data/quiz-catalog'
 import { CURRICULUM_ERROR, kidsCurriculumContext, kidsCurriculumEnabled } from './_data/curriculum-server'
 import { gradeKidsQuiz, type KidsCurriculumState, type QuizAnswer } from './_data/curriculum'
+import { kidsRewardsEnabled } from './_data/rewards-server'
+import { beginKidsCourse } from './_data/rewards-actions'
 
 export async function createKidsProfile(input: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }): Promise<void> {
   const { db } = await guardianClient()
@@ -61,13 +63,14 @@ export async function saveKidsProgress(childId: string, courseId: string, revisi
   const previous = progress.find(row => row.course_id === courseId)
   if (previous && previous.revision === revision && activityIndex <= previous.activity_index) return
   if (state.status !== 'course' || state.courseId !== courseId || activityIndex !== state.activityIndex + 1) throw new Error(CURRICULUM_ERROR)
+  if (kidsRewardsEnabled()) await beginKidsCourse(childId, courseId, revision)
   const ordinal = KIDS_UNITS.flatMap(unit => unit.courseIds).indexOf(courseId)
   // Bounded learner writer: normal cookie auth + owned child + canonical current course above.
   const service = createAdminClient() as unknown as SupabaseClient
   const { error } = await service.rpc('kids_curriculum_write', { p_guardian: guardianId, p_child: childId, p_operation: 'course', p_ordinal: ordinal, p_revision: revision, p_activity_index: activityIndex })
   if (error) throw new Error('이어할 위치를 저장하지 못했습니다.')
   // Refresh the home after completion, without remounting the next activity mid-play.
-  if (activityIndex === course.activities.length) revalidatePath('/kids', 'page')
+  if (activityIndex === course.activities.length && !kidsRewardsEnabled()) revalidatePath('/kids', 'page')
 }
 
 export async function submitKidsUnitQuiz(childId: string, unitId: string, revision: string, attemptNo: number, answers: QuizAnswer[]): Promise<KidsCurriculumState> {

@@ -27,7 +27,7 @@ export type PublicEvent =
   | { name: 'course_viewed'; props: { enrolled: boolean; priority: 'plan' | 'course' | 'unavailable' } }
   | { name: 'course_action'; props: { action: 'register' | 'open' | 'next' | 'pause' | 'skip'; budget: 20 | 40 | 60 } }
   | { name: 'kids_viewed'; props: { surface: 'home' | 'course' | 'complete' } }
-  | { name: 'kids_action'; props: { action: 'start' | 'resume' | 'listen' | 'answer' | 'advance' | 'exit' | 'adult_open' | 'profile_preview' | 'complete'; activity: 'none' | 'listen' | 'trace' | 'initial' | 'repeat' | 'book' } }
+  | { name: 'kids_action'; props: { action: 'start' | 'resume' | 'listen' | 'answer' | 'advance' | 'exit' | 'adult_open' | 'profile_preview' | 'complete' | 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit'; activity: 'none' | 'listen' | 'trace' | 'initial' | 'repeat' | 'book' } }
   | { name: 'csat_summary_opened'; props: { evidence_count: number; conditions_count: number } }
   | { name: 'csat_summary_explored'; props: { action: 'stage' | 'evidence' | 'condition'; index: number } }
   /** `/fit` 진입 — 퍼널의 분모 */
@@ -979,5 +979,5 @@ export function kidsPropsValid(name: string, props: unknown): boolean | null {
   if (name === 'course_viewed') return Object.keys(values).length === 2 && typeof values.enrolled === 'boolean' && typeof values.priority === 'string' && ['plan', 'course', 'unavailable'].includes(values.priority)
   if (name === 'course_action') return Object.keys(values).length === 2 && typeof values.action === 'string' && ['register', 'open', 'next', 'pause', 'skip'].includes(values.action) && typeof values.budget === 'number' && [20, 40, 60].includes(values.budget)
   if (name === 'kids_viewed') return Object.keys(values).length === 1 && ['home', 'course', 'complete'].includes(String(values.surface))
-  return Object.keys(values).length === 2 && ['start', 'resume', 'listen', 'answer', 'advance', 'exit', 'adult_open', 'profile_preview', 'complete'].includes(String(values.action)) && ['none', 'listen', 'trace', 'initial', 'repeat', 'book'].includes(String(values.activity))
+  return Object.keys(values).length === 2 && ['start', 'resume', 'listen', 'answer', 'advance', 'exit', 'adult_open', 'profile_preview', 'complete', 'room_open', 'room_buy', 'room_equip', 'guardian_report', 'guardian_limit'].includes(String(values.action)) && ['none', 'listen', 'trace', 'initial', 'repeat', 'book'].includes(String(values.activity))
 }

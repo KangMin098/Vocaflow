@@ -3,7 +3,7 @@
 import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { KidsComplete, KidsHome } from '../KidsApp'
+import { KidsComplete, KidsCoursePlayer, KidsHome } from '../KidsApp'
 import { journeyState, KidsHoldExit } from '../KidsJourney'
 import type { KidsCourse, KidsWord } from '../contracts'
 
@@ -59,6 +59,16 @@ beforeEach(() => {
 afterEach(async () => { if (root) await act(async () => root?.unmount()); root = null; host?.remove(); vi.restoreAllMocks(); vi.useRealTimers() })
 
 describe('Kids island journey', () => {
+  it('keeps the active activity when a server response recreates the same course props', async () => {
+    const begin = vi.fn().mockResolvedValue(undefined), save = vi.fn().mockResolvedValue(undefined)
+    await render(<KidsCoursePlayer course={course} initialProgress={1} onCourseBegin={begin} onProgress={save} />)
+    await click('안내 듣고 활동 시작')
+    expect(host.querySelector('[role="application"]')).not.toBeNull()
+    await render(<KidsCoursePlayer course={{ ...course }} initialProgress={1} onCourseBegin={begin} onProgress={save} />)
+    expect(host.querySelector('[role="application"]')).not.toBeNull()
+    expect(host.querySelector('.kids-start')).toBeNull()
+    expect(begin).toHaveBeenCalledTimes(1)
+  })
   it('derives a fixed course-completion reward only from a valid completed cursor', () => {
     expect(journeyState(course, 4)).toMatchObject({ complete: false, stars: 0 })
     expect(journeyState(course, 5)).toMatchObject({ complete: true, stars: 3 })
