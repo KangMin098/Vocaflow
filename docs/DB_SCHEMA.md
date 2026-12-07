@@ -2339,3 +2339,12 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 | [20261205220000](../supabase/migrations/20261205220000_segment_supply_age_band_audit.sql) | 단어장 `set_v_level`(P75)·`set_v_min/max`·`age_band` · 도서·글·만화 `age_band` · 만화 읽히는 칸 컬럼 · `shared_dictionary.kid_safe` · `dictionary_exam_frequency` · `curriculum_supply()` · `audit_logs`+`log_audit()` |
 
 적용됨(검수 세션 `execute_sql` · `schema_migrations` 미등록): 위 `20261205220000` · `20261205210000`(curriculum_rungs.can_do_by_area · readiness 키) · `20261205230000`(단어장 `set_learn_v` 배울 칸 P50·`set_v_hist` 칸별 수 — 학습자·추천·공급 지도는 이것을 쓴다). 승인 대기(파일만): `20261205233000`(funnel_events 이벤트 3종). 칸 정의는 코드 `apps/web/src/lib/library/readable-level.ts` 한 곳. 측정 근거 [V_LEVEL_KR_BASELINES](./V_LEVEL_KR_BASELINES.md).
+
+## Kids 20일 과정 영수증 (2026-12-07 · 개발 DB 승인 적용)
+
+- [SQL 정본](../supabase/migrations/20261207200000_kids_curriculum.sql) · 승인 SHA-256 `02bcfed243c469c56e81b181e9478d9cdb33be5a1ae040e74d1fee03221ed042` · MCP `apply_migration` 적용. `shared_dictionary.kid_safe`의 검토된 V0 31개 미판정 값만 true로 채웠다. 기존 true/false를 보존한다.
+- `kids_curriculum_progress`: 자녀·보호자 복합 FK, 0~19 코스 순서, 실제 활동 커서 1~5, 완료 시각. 자녀·한국 날짜의 완료 고유 인덱스로 하루 한 코스만 완료한다. 계산된 낱말 단계·기억 상태는 없다.
+- `kids_curriculum_quiz_receipts`: 유닛·개정·시도 번호, 다섯 원응답과 서버 평가 점수, 도움 여부, 제출 시각, 순서대로 검증한 지원 응답과 완료 시각. 첫 시도는 불변이고 재시도는 항상 assisted다. 통과 여부는 점수 4/5에서 계산하며 FSRS·숙달에 쓰지 않는다.
+- 두 표 모두 RLS 본인 조회만 허용한다. authenticated/anon 직접 쓰기와 RPC 실행은 불가하다. `kids_curriculum_write`는 service_role 전용이며 정상 쿠키 인증·자녀 소유권·안전 콘텐츠·정답 검증을 통과한 서버 액션만 호출한다. 자녀 행 잠금으로 진행·시도·지원 순서를 직렬화한다.
+- 적용 시 기존 `kids_course_progress` 19행을 새 원장에 한 번 보존 복사했다. 원본 19행과 프로필 26행은 적용 전후 동일했다. 날짜 경과는 진행을 증가시키지 않는다. 실패한 퀴즈 뒤에는 지원 응답 다섯 개를 마쳐야 재시도할 수 있다. 실제 청취 여부를 서버에서 입증하는 계약은 아니다.
+- `KIDS_CURRICULUM_ENABLED=1`인 환경에서만 새 원장을 쓴다. 기본 OFF는 기존 첫 코스 경로다. ON에서 오류가 나면 준비 상태로 닫고 옛 원장으로 자동 우회하지 않는다. 복구는 기능 비활성화이며 신규·기존 기록을 삭제하지 않는다.

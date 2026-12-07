@@ -3,11 +3,17 @@ import { KidsComplete, KidsCompletionRoute } from '@/components/kids/KidsApp'
 import { loadKidsCourse } from '../_data/load-course'
 import { loadKidsAccount } from '../_data/profiles'
 import { loadKidsProgress } from '../actions'
+import { kidsCurriculumEnabled, loadKidsCurriculum } from '../_data/curriculum-server'
 
 export default async function KidsCompletePage() {
-  const { course } = await loadKidsCourse()
-  if (!course) return <KidsCompletionRoute course={null} />
   const account = await loadKidsAccount()
-  if (account.selectedId && await loadKidsProgress(account.selectedId, course.id, course.revision) === course.activities.length) return <KidsComplete course={course} />
+  if (!kidsCurriculumEnabled()) {
+    const { course } = await loadKidsCourse('sun-moon-v0-01')
+    return course && account.selectedId && await loadKidsProgress(account.selectedId, course.id, course.revision) === course.activities.length ? <KidsComplete course={course} /> : <KidsCompletionRoute course={null} />
+  }
+  const state = account.selectedId ? await loadKidsCurriculum(account.selectedId) : null
+  const completedId = state?.completedCourseIds.at(-1)
+  const { course } = completedId ? await loadKidsCourse(completedId) : { course: null }
+  if (course) return <KidsComplete course={course} />
   return <KidsCompletionRoute course={null} />
 }

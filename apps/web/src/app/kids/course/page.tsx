@@ -1,16 +1,27 @@
 // apps/web/src/app/kids/course/page.tsx
-import { KidsCoursePlayer, KidsHome } from '@/components/kids/KidsApp'
+import { KidsComplete, KidsCoursePlayer, KidsHome } from '@/components/kids/KidsApp'
+import { KidsQuizSupport, KidsUnitQuiz } from '@/components/kids/KidsUnitQuiz'
 import { loadKidsCourse } from '../_data/load-course'
 import { loadKidsAccount } from '../_data/profiles'
-import { loadKidsProgress, saveKidsProgress } from '../actions'
+import { loadKidsProgress, submitKidsQuizSupportStep, saveKidsProgress, submitKidsUnitQuiz } from '../actions'
+import { kidsCurriculumEnabled, loadKidsCurriculum } from '../_data/curriculum-server'
 import { redirect } from 'next/navigation'
 
 export default async function KidsCoursePage() {
-  const availability = await loadKidsCourse()
-  if (!availability.course) return <KidsHome availability={availability} />
   const account = await loadKidsAccount()
   if (!account.selectedId) redirect('/kids')
+  if (!kidsCurriculumEnabled()) {
+    const availability = await loadKidsCourse('sun-moon-v0-01')
+    if (!availability.course) return <KidsHome availability={availability} />
+    const course = availability.course
+    return <KidsCoursePlayer course={course} initialProgress={await loadKidsProgress(account.selectedId, course.id, course.revision)} onProgress={saveKidsProgress.bind(null, account.selectedId, course.id, course.revision)} />
+  }
+  const state = await loadKidsCurriculum(account.selectedId)
+  if (state.status === 'quiz' && state.quiz) return <KidsUnitQuiz key={`${state.quiz.id}:${state.quizAttemptNo}`} quiz={state.quiz} onSubmit={submitKidsUnitQuiz.bind(null, account.selectedId, state.quiz.unitId, state.quiz.revision, state.quizAttemptNo)} />
+  if (state.status === 'support' && state.quiz && state.lastQuiz) return <KidsQuizSupport key={state.lastQuiz.attemptId} quiz={state.quiz} supportIndex={state.supportIndex} lastQuiz={state.lastQuiz} onContinue={submitKidsQuizSupportStep.bind(null, account.selectedId, state.quiz.unitId, state.lastQuiz.attemptId)} />
+  const availability = state.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(state.courseId ?? undefined)
+  if (!availability.course) return <KidsHome availability={availability} curriculum={state} />
   const course = availability.course
-  const initialProgress = await loadKidsProgress(account.selectedId, course.id, course.revision)
-  return <KidsCoursePlayer course={course} initialProgress={initialProgress} onProgress={saveKidsProgress.bind(null, account.selectedId, course.id, course.revision)} />
+  if (state.status === 'done_today' || state.status === 'complete') return <KidsComplete course={course} />
+  return <KidsCoursePlayer course={course} initialProgress={state.activityIndex} onProgress={saveKidsProgress.bind(null, account.selectedId, course.id, course.revision)} />
 }

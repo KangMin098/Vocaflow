@@ -1,0 +1,54 @@
+{
+  "process": "Built-in image_gen, lossless original retained; WebP encoding only.",
+  "review": "AI authored educational assets, independent assessment artwork; no commercial character reference.",
+  "images": [
+    {
+      "id": "objects",
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-a8fe8186-e389-43ee-816e-7ad3d6a46a54.png",
+      "retainedSource": "output/kids/curriculum/objects.png",
+      "asset": "apps/web/public/kids/media/curriculum/objects.webp",
+      "prompt": "Use case illustration-story. Production picture atlas for an original preschool English tablet app. Exactly 4 columns by 4 rows, 16 equal square cells on plain warm cream background, no visible dividing lines. Each object centered with generous padding wholly inside its cell, clean tactile clay/paper craft, bold rounded silhouette readable at 150 pixels. Row1: golden round sun with rays; pale crescent moon on navy round backing; golden five-point star; blue rain cloud with drops. Row2: open teal book; coral drinking cup with handle; green explorer hat; white egg. Row3: friendly brown bear head; small yellow bird full body; orange cat face with pointy ears; black-white cow head. Row4: friendly brown dog face floppy ears; turquoise fish full body; leave last two cells blank. Equal scale. No letters, numbers, words, characters from commercial media, UI controls, borders or logos. All objects must be distinct and correct. Landscape square atlas.",
+      "sha256": "396f3a9a567f0e16421b824b3881fc5ced46eb978cdfb658e95bcdaf83b55df9"
+    },
+    {
+      "id": "quiz-objects",
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-e8f4c31f-67fd-4bb3-8ae2-1a23a0f5aa45.png",
+      "retainedSource": "output/kids/curriculum/quiz-objects.png",
+      "asset": "apps/web/public/kids/media/curriculum/quiz-objects.webp",
+      "prompt": "Use case illustration-story. An independent assessment picture atlas for preschool English. Exactly4 columns and4rows,16equal square cells, generous padding. Original cut-paper watercolor style, distinct from clay training cards, warm white background, no dividers. Row1: orange sun with triangular rays; silver crescent moon on blue backing; orange fivepoint star; gray rainy cloud blue drops. Row2: closed red book viewed slightly sideways; blue cup with handle; orange explorer hat; cream egg with subtle speckles. Row3: friendly golden-brown bear head turned slightly; bluebird full body sideways; gray cat head pointy ears; white cow head with brown patches. Row4: friendly black-and-white floppy-eared dog; orange fish fullbody facing left; lasttwo cellsblank. Each object wholly insideequalcell, clear silhouette recognizable at150px. No letters,numbers,words,brands,logos,commercialcharacters,UI.",
+      "sha256": "fd73733ebb7e115fd1afd4ef43ae3805cc7f1b1b85c86a6a67deac7fbc658867"
+    },
+    {
+      "id": "colors",
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-75c65d6a-7d4e-47c7-aec2-401d7b1bd265.png",
+      "retainedSource": "output/kids/curriculum/colors.png",
+      "asset": "apps/web/public/kids/media/curriculum/colors.webp",
+      "prompt": "Use case illustration-story. One full-page original preschool picture book illustration, landscape3:2. An inviting sunny island craft garden with nine large open paint pots in a clear arc across foreground: red blue yellow green orange pink brown black white. Their paint colors obvious, nothing written. Tiny original friendly pink axolotl explorer wearing teal hat yellowvest (own character, not commercial) gazes at a rainbow kite in back. Soft handmade paper andclay texture, warm cream/pale turquoise, rounded toys, simple uncluttered child-readable forms. No words,numbers,logos,UI. Do not imply a gradedcount.",
+      "sha256": "491338c122d89ec66e315fc9af1c20d7917c7250cb3469e601add9702dcf00e9"
+    },
+    {
+      "id": "numbers",
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-4a77f524-c25e-4cdc-bcd1-5e200d434859.png",
+      "retainedSource": "output/kids/curriculum/numbers.png",
+      "asset": "apps/web/public/kids/media/curriculum/numbers.webp",
+      "prompt": "Use case illustration-story. Original preschool storybook scene, landscape3:2. Tiny coral-pink axolotl explorer withtealhat yellowvest prepares a gentle picnic ongreenisland bycalm lagoon. A spacious cream picnic blanket occupies central70percent ofpage, EMPTY for code-rendered exact countgroups; a few closedbaskets andteacups aroundedge, softgreenfoliage atcorners. Tactile papercraft illustration, bright calmroundedforms. No numerals,letters,words,logos,commercialcharacters,printedquantities,UI.",
+      "sha256": "c606cfc781f6e068d1d6a04495c3b6947df701499d117a65172174e2555c7e74"
+    },
+    {
+      "id": "things",
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-0812b0ce-773d-4617-b5f6-da741b588bea.png",
+      "retainedSource": "output/kids/curriculum/things.png",
+      "asset": "apps/web/public/kids/media/curriculum/things.webp",
+      "prompt": "Use case illustration-story. Original preschool English picturebook landscape3:2. On a simple island a small pink axolotl explorer in tealhat yellowvest watches a gentle day-to-night sky with sun atleft moon at right andsmallstar, araincloud harmless inback. Foreground cozy picnic blanket with a veryclear openbook, drinkingcup, greenhat and whiteegg, generouslyspaced. Tactile claypapercraft style, warmroundedsilhouettes, brightyellowtealcoral, entirelyoriginal. No text,letters,numbers,labels,commercialcharacters,UI.",
+      "sha256": "773eb5c939ff186d128cf5debdfdc27185959b292e52b282a5b4ae2bab4ad61a"
+    },
+    {
+      "id": "animals",
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-c2c9d96f-7d80-40e2-b2a6-d8e9d4ef408b.png",
+      "retainedSource": "output/kids/curriculum/animals.png",
+      "asset": "apps/web/public/kids/media/curriculum/animals.webp",
+      "prompt": "Use case illustration-story. Original preschool picturebook landscape3:2. Peaceful islandfarm visits six friendlyanimals: brown bear sits underlefttree; yellowbird onbranch; orangecat by basket; blackwhitecow behind lowfence; floppy-eared browndog nearpath; turquoisefish inclearpond atbottomright. Eachanimal clearlydistinct visible andunobstructed; small coralpink axolotlexplorer in tealhat yellowvest waves incenter. Tactile handmadeclay/paper texture, brightroundedforms, warmfriendlymood. No words,letters,numbers,brands,commercialcharacters,UI.",
+      "sha256": "0fb8066c394d6f700145f9d199339fb9986c1108eb57cd0c9056c3745bc5d47f"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 // apps/web/src/components/kids/__tests__/kids-contracts.test.ts
 import { describe, expect, it, vi } from 'vitest'
-import { isCourseReady, isKidsAsset, type KidsCourse, type KidsWord } from '../contracts'
-import { selectSafeCourse } from '@/app/kids/_data/load-course'
+import { courseAssets, isCourseReady, isKidsAsset, isKidsWordReady, isQuizReady, type KidsCourse, type KidsUnitQuiz, type KidsWord } from '../contracts'
+import { loadKidsCourse, loadKidsUnitQuiz, selectSafeCourse, selectSafeQuiz } from '@/app/kids/_data/load-course'
+import { createClient } from '@/lib/supabase/server'
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
@@ -52,5 +53,48 @@ describe('reviewed Kids course boundary', () => {
     expect(await selectSafeCourse(source, [])).toEqual({ course: null, reason: 'content_pending' })
     expect(source.from).not.toHaveBeenCalled()
     expect(await selectSafeCourse(source, [course])).toEqual({ course: null, reason: 'source_unavailable' })
+  })
+  it('gates atlas URLs and tile bounds and includes atlas files in required course assets', () => {
+    const illustrated = structuredClone(course)
+    const listen = illustrated.activities.find(activity => activity.kind === 'listen')!
+    if (listen.kind !== 'listen') throw new Error('Missing listen')
+    listen.target.picture = { src: '/kids/media/test/objects.webp', x: 0, y: 3, columns: 4, rows: 4 }
+    expect(isCourseReady(illustrated, new Set(['sun', 'moon']))).toBe(true)
+    expect(courseAssets(illustrated)).toContain('/kids/media/test/objects.webp')
+    listen.target.picture.x = 4
+    expect(isCourseReady(illustrated, new Set(['sun', 'moon']))).toBe(false)
+    listen.target.picture.x = 0
+    listen.target.picture.src = 'https://example.com/objects.webp'
+    expect(isCourseReady(illustrated, new Set(['sun', 'moon']))).toBe(false)
+  })
+  it('does not display an unknown object as the generic Figure box when its art is missing', () => {
+    const cat: KidsWord = { word: 'cat', ko: '고양이', kind: 'shape', value: 'cat', audio }
+    expect(isKidsWordReady(cat, new Set(['cat']))).toBe(false)
+    expect(isKidsWordReady({ ...cat, picture: { src: '/kids/media/test/objects.webp', x: 2, y: 2, columns: 4, rows: 4 } }, new Set(['cat']))).toBe(true)
+  })
+  it('requires all five quiz questions and every distractor approval, never leaking server answers', async () => {
+    const quiz = { id: 'test-quiz', unitId: 'test-unit', revision: '1', questions: Array.from({ length: 5 }, (_, index) => ({ id: `q-${index}`, promptAudio: audio, choices: [sun, moon], answer: 'sun' })) }
+    expect(isQuizReady(quiz, new Set(['sun']))).toBe(false)
+    expect(isQuizReady({ ...quiz, questions: quiz.questions.slice(1) }, new Set(['sun', 'moon']))).toBe(false)
+    const eq = vi.fn()
+    const source = { from: (table: string) => ({ select: () => ({ eq: (column: string, value: number | boolean) => { eq(table, column, value); return { in: async () => ({ data: table === 'dictionary_kid_core' ? [{ word: 'sun' }, { word: 'moon' }] : [{ word: 'sun', kid_safe: true }, { word: 'moon', kid_safe: true }], error: null }) } } }) }) }
+    const result = await selectSafeQuiz(source, quiz)
+    expect(result.reason).toBe('ready')
+    expect(result.quiz?.questions.every(question => !('answer' in question))).toBe(true)
+    expect(eq).toHaveBeenCalledWith('shared_dictionary', 'kid_safe', true)
+    const unavailable = { from: vi.fn(() => { throw new Error('unavailable') }) }
+    expect(await selectSafeQuiz(unavailable, quiz)).toEqual({ quiz: null, reason: 'source_unavailable' })
+  })
+  it('fails closed when a quiz query returns a NULL-approved distractor despite its filter', async () => {
+    const quiz: KidsUnitQuiz = { id: 'test-quiz', unitId: 'test-unit', revision: '1', questions: Array.from({ length: 5 }, (_, index) => ({ id: `q-${index}`, promptAudio: audio, choices: [sun, moon] })) }
+    const source = { from: (table: string) => ({ select: () => ({ eq: () => ({ in: async () => ({ data: table === 'dictionary_kid_core' ? [{ word: 'sun' }, { word: 'moon' }] : [{ word: 'sun', kid_safe: true }, { word: 'moon', kid_safe: null }], error: null }) }) }) }) }
+    expect(await selectSafeQuiz(source, quiz)).toEqual({ quiz: null, reason: 'content_pending' })
+  })
+  it('does not fall back to another course or quiz for unknown or empty selected IDs', async () => {
+    vi.mocked(createClient).mockClear()
+    expect(await loadKidsCourse('unknown-course')).toEqual({ course: null, reason: 'content_pending' })
+    expect(await loadKidsCourse('')).toEqual({ course: null, reason: 'content_pending' })
+    expect(await loadKidsUnitQuiz('unknown-unit')).toEqual({ quiz: null, reason: 'content_pending' })
+    expect(createClient).not.toHaveBeenCalled()
   })
 })

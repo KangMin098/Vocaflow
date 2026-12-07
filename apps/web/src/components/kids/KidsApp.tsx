@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Check, Ear, Home, Leaf, LockKeyhole, Play, Sprout, Star, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
 import type { KidsAvailability, KidsAttempt, KidsCourse, KidsProfile } from './contracts'
+import type { KidsCurriculumState } from '@/app/kids/_data/curriculum'
 import { KidsActivityView } from './Activities'
 import { Moru } from './Moru'
 import { useKidsAudio } from './useKidsAudio'
@@ -69,7 +70,7 @@ function AdultDialog({ profiles, onClose, onSelect, onCreate, reason }: { profil
   </dialog>
 }
 
-export function KidsHome({ availability, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress }: { availability: KidsAvailability; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<void>; initialProgress?: number }) {
+export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress }: { availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<void>; initialProgress?: number }) {
   const [adult, setAdult] = useState(false)
   const [gate, setGate] = useState(false)
   const [bookOpen, setBookOpen] = useState(false)
@@ -77,6 +78,8 @@ export function KidsHome({ availability, profiles = [], selectedProfileId, onSel
   const { play, stop, failed } = useKidsAudio()
   const course = availability.course
   const { known, cursor, complete, stars } = journeyState(course, initialProgress)
+  const quizReady = curriculum?.status === 'quiz' || curriculum?.status === 'support'
+  const canPlay = quizReady || (!!course && !complete && known && (!curriculum || curriculum.status === 'course'))
   const profile = profiles.find(item => item.id === selectedProfileId)
   const book = course?.activities.find(activity => activity.kind === 'book')
   useEffect(() => { track({ name: 'kids_viewed', props: { surface: 'home' } }) }, [])
@@ -89,7 +92,7 @@ export function KidsHome({ availability, profiles = [], selectedProfileId, onSel
       {course && <KidsJourney course={course} cursor={cursor} known={known} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />}
       <div className="kids-moru-home"><Moru mood={complete ? 'happy' : 'welcome'} />{course && <button className="kids-button kids-home-ear" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</div>
       <div className="kids-start-wrap">
-        {course && !complete && known ? <Link className="kids-button kids-start" href="/kids/course" aria-label={cursor ? '오늘 코스 이어하기' : '오늘 코스 시작'} onClick={() => { track({ name: 'kids_action', props: { action: cursor ? 'resume' : 'start', activity: 'none' } }) }}><Play fill="currentColor" size={65} /></Link> : complete ? <button className="kids-button kids-start" aria-label="오늘 코스를 마쳤어요. 그림책 다시 읽기" onClick={openBook}><Check size={70} /></button> : <button className="kids-button kids-start" aria-label={course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'} onClick={openAdult}>{course ? <Play fill="currentColor" size={65} /> : <Sprout size={70} />}</button>}
+        {canPlay ? <Link className="kids-button kids-start" href="/kids/course" aria-label={quizReady ? curriculum.status === 'support' ? '소리 함께 다시 만나기' : '유닛 소리 찾기' : cursor ? '오늘 코스 이어하기' : '오늘 코스 시작'} onClick={() => { track({ name: 'kids_action', props: { action: cursor ? 'resume' : 'start', activity: 'none' } }) }}><Play fill="currentColor" size={65} /></Link> : complete ? <button className="kids-button kids-start" aria-label="오늘 코스를 마쳤어요. 그림책 다시 읽기" onClick={openBook}><Check size={70} /></button> : <button className="kids-button kids-start" aria-label={course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'} onClick={openAdult}>{course ? <Play fill="currentColor" size={65} /> : <Sprout size={70} />}</button>}
         <h1 className="kids-sr">{complete ? '오늘도 반가웠어!' : course ? '소리 섬으로 출발!' : '핍이 준비하고 있어요'}</h1>
       </div>
     </section>

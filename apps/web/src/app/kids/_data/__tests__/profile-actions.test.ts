@@ -1,19 +1,32 @@
 // apps/web/src/app/kids/_data/__tests__/profile-actions.test.ts
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { ALLOWED_EVENTS, kidsPropsValid } from '@/lib/analytics/events'
 
-const mocks = vi.hoisted(() => ({ getUser: vi.fn(), from: vi.fn(), rpc: vi.fn(), cookies: vi.fn(), revalidate: vi.fn() }))
+const mocks = vi.hoisted(() => ({ getUser: vi.fn(), from: vi.fn(), rpc: vi.fn(), cookies: vi.fn(), revalidate: vi.fn(), course: vi.fn() }))
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/supabase/server', () => ({ createClient: async () => ({ auth: { getUser: mocks.getUser }, from: mocks.from, rpc: mocks.rpc }) }))
 vi.mock('next/headers', () => ({ cookies: mocks.cookies }))
 vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidate }))
-vi.mock('../load-course', () => ({ loadKidsCourse: async () => ({ course: null, reason: 'content_pending' }) }))
-import { createKidsProfile, selectKidsProfile, saveKidsProgress } from '../../actions'
+vi.mock('../load-course', () => ({ loadKidsCourse: mocks.course }))
+import { createKidsProfile, loadKidsProgress, selectKidsProfile, saveKidsProgress } from '../../actions'
 
 describe('guardian account boundary', () => {
-  beforeEach(() => { vi.clearAllMocks(); mocks.getUser.mockResolvedValue({ data: { user: { id: 'guardian' } }, error: null }) })
+  beforeEach(() => { vi.clearAllMocks(); vi.stubEnv('KIDS_CURRICULUM_ENABLED', ''); mocks.course.mockResolvedValue({ course: null, reason: 'content_pending' }); mocks.getUser.mockResolvedValue({ data: { user: { id: 'guardian' } }, error: null }) })
+  afterEach(() => { vi.unstubAllEnvs() })
+  it('preserves original legacy resume/write before rollout and never opens later courses', async () => {
+    const query = { select: vi.fn(), eq: vi.fn(), maybeSingle: vi.fn().mockResolvedValue({ data: { id: 'child', activity_index: 2 }, error: null }), upsert: vi.fn().mockResolvedValue({ error: null }) }
+    query.select.mockReturnValue(query); query.eq.mockReturnValue(query); mocks.from.mockReturnValue(query)
+    mocks.course.mockResolvedValue({ course: { id: 'sun-moon-v0-01', revision: '1', activities: Array(5) } })
+    const child = '11111111-1111-4111-8111-111111111111'
+    expect(await loadKidsProgress(child, 'sun-moon-v0-01', '1')).toBe(2)
+    await saveKidsProgress(child, 'sun-moon-v0-01', '1', 3)
+    expect(query.upsert).toHaveBeenCalledWith(expect.objectContaining({ course_id: 'sun-moon-v0-01', activity_index: 3 }), expect.anything())
+    await expect(saveKidsProgress(child, 'sky-things-v0-02', '1', 1)).rejects.toThrow()
+    expect(mocks.from.mock.calls.every(([table]) => ['kids_child_profiles','kids_course_progress'].includes(table))).toBe(true)
+    expect(mocks.rpc).not.toHaveBeenCalled()
+  })
   it('rejects unauthenticated writes before reading or writing profiles', async () => {
     mocks.getUser.mockResolvedValue({ data: { user: null }, error: null })
     await expect(createKidsProfile({ name: '아이', avatar: 'seed', guardianConsent: true })).rejects.toThrow('로그인')

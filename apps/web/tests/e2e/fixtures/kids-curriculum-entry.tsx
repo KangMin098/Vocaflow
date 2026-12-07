@@ -1,0 +1,61 @@
+// apps/web/tests/e2e/fixtures/kids-curriculum-entry.tsx
+// Real client surfaces, local UI callbacks only: no auth, server action, or DB completion.
+import { useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { KidsActivityView } from '../../../src/components/kids/Activities'
+import { KidsUnitQuiz, KidsQuizSupport } from '../../../src/components/kids/KidsUnitQuiz'
+import { KidsFigure } from '../../../src/components/kids/KidsFigure'
+import { Moru } from '../../../src/components/kids/Moru'
+import { useKidsAudio } from '../../../src/components/kids/useKidsAudio'
+import type { KidsActivity, KidsAttempt, KidsUnitQuiz as Quiz } from '../../../src/components/kids/contracts'
+import { KIDS_COURSES } from '../../../src/app/kids/_data/catalog'
+import { CONTENT_WORDS, OBJECT_WORDS, quizWord } from '../../../src/app/kids/_data/content-words'
+
+type Scene = { kind: 'book' | 'trace' | 'atlas' | 'quiz' | 'support'; unit?: string; variant?: boolean; supportIndex?: number }
+interface FixtureState { quizzes: Quiz[]; events: { type: string; payload: unknown }[]; audioPlayed: string[]; audioFailed: string[]; media: HTMLMediaElement[]; audioErrors: { path: string; name: string; code: number | null }[]; mount: (scene: Scene) => void }
+declare global { interface Window { kidsCurriculumFixture: FixtureState } }
+const fixture = window.kidsCurriculumFixture
+fixture.media = []; fixture.audioErrors = []
+// Observe the real browser decoder/play result; do not replace audio with a fake successful promise.
+const nativePlay = HTMLMediaElement.prototype.play
+HTMLMediaElement.prototype.play = function () {
+  const src = this.currentSrc || this.src
+  fixture.media.push(this)
+  return nativePlay.call(this).then(() => { fixture.audioPlayed.push(new URL(src, location.href).pathname) }, error => {
+    const path = new URL(src, location.href).pathname
+    fixture.audioFailed.push(path)
+    fixture.audioErrors.push({ path, name: error instanceof Error || error instanceof DOMException ? error.name : 'UnknownError', code: this.error?.code ?? null })
+    throw error
+  })
+}
+window.addEventListener('kids-fixture-refresh', () => fixture.events.push({ type: 'refresh', payload: null }))
+
+function ActivitySurface({ activity }: { activity: KidsActivity }) {
+  const { play } = useKidsAudio()
+  return <main className="kids-world kids-course" aria-label="UI fixture activity"><header className="kids-course-header"><span /><div className="kids-progress">{[0, 1, 2, 3, 4].map(index => <span key={index} data-active={index === 0} />)}</div><span /></header><section className="kids-activity-stage"><KidsActivityView activity={activity} play={src => void play(src)} onComplete={(attempt: KidsAttempt) => fixture.events.push({ type: 'activity-complete', payload: attempt })} /></section><aside className="kids-guide"><Moru mood="welcome" /></aside></main>
+}
+
+function SceneView({ scene }: { scene: Scene }) {
+  if (scene.kind === 'atlas') return <main className="kids-world" aria-label="Original atlas inspection fixture"><div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 145px)', gap: 24, justifyContent: 'center', padding: 24 }}>{OBJECT_WORDS.map(word => <div key={word} data-object-word={word}><KidsFigure word={scene.variant ? quizWord(word) : CONTENT_WORDS[word]} /></div>)}</div></main>
+  const quiz = fixture.quizzes.find(item => item.unitId === (scene.unit ?? 'colors'))!
+  if (scene.kind === 'quiz') return <KidsUnitQuiz quiz={quiz} onSubmit={async answers => { fixture.events.push({ type: 'quiz-submit', payload: answers }) }} />
+  if (scene.kind === 'support') return <KidsQuizSupport quiz={quiz} supportIndex={scene.supportIndex} onContinue={async (questionId, choiceWord) => {
+    // Exercise one supportive false-result transition, then acceptance. This is NOT server grading.
+    const rejected = !fixture.events.some(event => event.type === 'support-local-response')
+    fixture.events.push({ type: 'support-local-response', payload: { questionId, choiceWord, correct: !rejected } })
+    return { correct: !rejected, state: { fixtureOnly: true } }
+  }} />
+  const course = KIDS_COURSES.find(item => item.id === `${scene.unit ?? 'colors'}-v0-01`)!
+  const activity = scene.kind === 'trace'
+    ? KIDS_COURSES.flatMap(item => item.activities).find(item => item.kind === 'trace' && item.letter === 'E')!
+    : course.activities.find(item => item.kind === 'book')!
+  return <ActivitySurface activity={activity} />
+}
+
+function Fixture() {
+  const [scene, setScene] = useState<Scene>({ kind: 'book', unit: 'colors' })
+  const [version, setVersion] = useState(0)
+  fixture.mount = next => { fixture.events = []; fixture.audioPlayed = []; fixture.audioFailed = []; setScene(next); setVersion(value => value + 1) }
+  return <div className="kids-root" data-fixture-only="no-db" data-fixture-scene={`${scene.kind}:${scene.unit ?? ''}:${scene.variant ?? false}:${scene.supportIndex ?? 0}`}><SceneView key={version} scene={scene} /></div>
+}
+createRoot(document.getElementById('root')!).render(<Fixture />)

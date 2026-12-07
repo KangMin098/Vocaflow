@@ -157,3 +157,15 @@
 @media (prefers-reduced-motion:reduce) { .kids-root .kids-answer { transition-property:opacity; } .kids-root .kids-answer[data-choice-state=retry] { transform:none; } }
 html[data-reduced-motion=on] .kids-root .kids-answer { transition-property:opacity; }
 html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=retry] { transform:none; }
+.kids-word-picture { display:inline-block; flex-shrink:0; background-repeat:no-repeat; border-radius:18px; }
+.kids-book-hotspot.kids-book-word-card { width:180px; height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; background:#fffdf6; border-radius:28px; }
+.kids-book-word-card .kids-word-picture { border-radius:16px; }
+.kids-answer[data-selected=true] { border-color:#227f88; outline:5px solid #ffd45f; outline-offset:6px; }
+.kids-answer[data-selected=true]:disabled { opacity:1; }
+.kids-quiz-figure { display:inline-block; transform:rotate(-12deg); }
+.kids-unit-quiz .kids-choice-scene, .kids-quiz-support .kids-choice-scene { gap:20px; }
+.kids-unit-quiz .kids-answer, .kids-quiz-support .kids-answer { width:clamp(150px,23vw,200px); height:clamp(150px,23vw,200px); }
+.kids-word-art { display:inline-flex; align-items:center; justify-content:center; }
+.kids-answer:has([data-kids-word-kind=color]) { background:#fffdf6; }
+@media (orientation:portrait) { .kids-book-hotspot.kids-book-word-card { width:164px; height:180px; } }
+@media (prefers-reduced-motion:reduce) { .kids-quiz-figure { transform:none; } }

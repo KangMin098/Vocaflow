@@ -2,7 +2,8 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, Ear, Mic, Play, RotateCcw, Square, Volume2 } from 'lucide-react'
-import { Figure } from '@/components/play-kid/Figure'
+import { KidsFigure as Figure } from './KidsFigure'
+import { TRACE_GUIDES } from './trace-guides'
 import type { KidsActivity, KidsAttempt } from './contracts'
 
 type Props = { activity: KidsActivity; play: (src: string) => void; onComplete: (attempt: KidsAttempt) => void }
@@ -51,12 +52,10 @@ function ChoiceActivity({ activity, play, onComplete }: Props & { activity: OfKi
   </div>
 }
 
-// An authored guide for the currently published S activity; no guessed stroke order for other letters.
-const S_GUIDE = 'M272 70 C250 42 153 40 126 82 C84 146 260 139 270 205 C278 263 159 282 123 231'
-
 function TraceActivity({ activity, play, onComplete }: Props & { activity: OfKind<'trace'> }) {
   const [paths, setPaths] = useState<string[]>([])
-  const start = activity.letter === 'S' ? { x: 272, y: 70 } : { x: 200, y: 150 }
+  const guide = TRACE_GUIDES[activity.letter]
+  const start = guide ? { x: guide.x, y: guide.y } : { x: 200, y: 150 }
   const [cursor, setCursor] = useState(start)
   const drawing = useRef(false)
   const hasInput = paths.some(path => path.includes('L'))
@@ -81,11 +80,11 @@ function TraceActivity({ activity, play, onComplete }: Props & { activity: OfKin
       onPointerDown={event => { if (!event.isPrimary && event.pointerType !== 'mouse') return; const position = point(event); if (!position) return; drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); setCursor(position); setPaths(previous => [...previous, `M${position.x},${position.y}`]) }}
       onPointerMove={event => { if (!drawing.current) return; const next = point(event); if (!next) return; setCursor(next); setPaths(previous => previous.map((path, index) => index === previous.length - 1 ? `${path} L${next.x},${next.y}` : path)) }}
       onPointerUp={() => { drawing.current = false }} onPointerCancel={() => { drawing.current = false }}>
-      {activity.letter === 'S' ? <g className="kids-trace-guide" aria-hidden="true">
-        <path className="kids-trace-guide-road" d={S_GUIDE} fill="none" stroke="#e0e8df" strokeWidth={48} strokeLinecap="round" />
-        <path className="kids-trace-guide-direction" d={S_GUIDE} fill="none" stroke="#749789" strokeWidth={3} strokeDasharray="7 10" strokeLinecap="round" />
-        <circle className="kids-trace-guide-start" cx={272} cy={70} r={13} fill="#ffd45f" stroke="#183e60" strokeWidth={3} />
-        <path className="kids-trace-guide-arrow" d="M249 48 L237 56 L251 62" fill="none" stroke="#183e60" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+      {guide ? <g className="kids-trace-guide" aria-hidden="true">
+        <path className="kids-trace-guide-road" d={guide.path} fill="none" stroke="#e0e8df" strokeWidth={48} strokeLinecap="round" />
+        <path className="kids-trace-guide-direction" d={guide.path} fill="none" stroke="#749789" strokeWidth={3} strokeDasharray="7 10" strokeLinecap="round" />
+        <circle className="kids-trace-guide-start" cx={guide.x} cy={guide.y} r={13} fill="#ffd45f" stroke="#183e60" strokeWidth={3} />
+        {activity.letter === 'S' && <path className="kids-trace-guide-arrow" d="M249 48 L237 56 L251 62" fill="none" stroke="#183e60" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />}
       </g> : <text x="200" y="240" textAnchor="middle" className="kids-trace-letter">{activity.letter}</text>}
       {paths.map((path, index) => <path className="kids-trace-ink" key={index} d={path} fill="none" stroke="#246fa8" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />)}
       <circle className="kids-trace-cursor" cx={cursor.x} cy={cursor.y} r={9} fill="#ffd45f" stroke="#183e60" strokeWidth={3} aria-hidden="true" />
@@ -94,7 +93,7 @@ function TraceActivity({ activity, play, onComplete }: Props & { activity: OfKin
       <button className="kids-button" aria-label="글자 소리 듣기" onClick={() => play(activity.letterAudio)}><Volume2 size={36} /></button>
       <button className="kids-button" aria-label="지우고 다시 그리기" onClick={() => { drawing.current = false; setPaths([]); setCursor(start) }}><RotateCcw size={36} /></button>
     </div>
-    <p className="kids-sr" role="status">{hasInput ? '그린 선이 남았어요. 더 그리거나 다음 활동으로 가요.' : activity.letter === 'S' ? '동그란 점에서 화살표 방향으로 길을 따라 그려요.' : activity.instruction}</p>
+    <p className="kids-sr" role="status">{hasInput ? '그린 선이 남았어요. 더 그리거나 다음 활동으로 가요.' : guide ? '동그란 점에서 점선을 따라 그려요.' : activity.instruction}</p>
     <div className="kids-response-dock">{hasInput && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'trace', firstCorrect: null, assisted: false })} />}</div>
   </div>
 }
@@ -157,7 +156,7 @@ function BookActivity({ activity, play, onComplete }: Props & { activity: OfKind
       {/* Authored local illustrations keep their intrinsic ratio. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={current.image} alt={current.imageAlt} />
-      {current.hotspots.map((spot, index) => <button key={index} className="kids-book-hotspot" data-active={activeWord === index} style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => { setActiveWord(index); play(current.words[spot.wordIndex].audio) }} aria-label={`${current.words[spot.wordIndex].word} 듣기`}><Volume2 size={34} aria-hidden="true" /></button>)}
+      {current.hotspots.map((spot, index) => <button key={index} className={`kids-book-hotspot ${current.wordArt ? 'kids-book-word-card' : ''}`} data-active={activeWord === index} style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => { setActiveWord(index); play(current.words[spot.wordIndex].audio) }} aria-label={`${current.words[spot.wordIndex].word} 듣기`}>{current.wordArt && <Figure word={current.words[spot.wordIndex]} size={128} />}<Volume2 size={34} aria-hidden="true" /></button>)}
     </div></div>
     <div className="kids-tools"><button className="kids-button" disabled={page === 0} aria-label="앞 장면" onClick={() => turnPage(page - 1)}><ArrowRight className="kids-back-arrow" size={36} /></button><button className="kids-button" aria-label="이 장면 읽어 주기" onClick={() => { setActiveWord(null); play(current.audio) }}><Ear size={36} /></button><span className="kids-page-dots" aria-label={`${activity.pages.length}장 중 ${page + 1}장`}>{activity.pages.map((_, index) => <i key={index} data-active={index === page} />)}</span>
       <Next onClick={() => page < activity.pages.length - 1 ? turnPage(page + 1) : onComplete({ activityId: activity.id, kind: 'book', firstCorrect: null, assisted: false })} />
