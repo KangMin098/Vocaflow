@@ -327,4 +327,9 @@ test('Kids live five-activity course survives closing its tab and completes with
   })
   if (unloadOnly.length) await testInfo.attach('observed-webkit-unload-cancellations', { body: JSON.stringify({ count: unloadOnly.length, cancelled: cancelled.filter(item => new URL(item.url).pathname === '/api/kids/usage'), pagehide: lifecycle.filter(item => item.event === 'pagehide'), subsequentSuccessfulUsage: usageSuccess.length }), contentType: 'application/json' })
   expect(pageErrors.filter(error => !unloadOnly.includes(error)), 'Unresolved browser runtime errors').toEqual([])
+  // Close the remaining page before context teardown; Windows WebKit may otherwise
+  // leave its page/network cleanup waiting on each other after a navigation-heavy run.
+  console.info('everyen-play-qa: learning assertions complete')
+  await test.step('close the completed learning page', async () => { await resumed.close({ runBeforeUnload: false }) })
+  console.info('everyen-play-qa: completed page closed')
 })

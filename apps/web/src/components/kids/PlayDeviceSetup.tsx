@@ -48,7 +48,7 @@ function DeviceChecks({ sampleAudio }: { sampleAudio: string }) {
     audio.stop(); setVoicePlayed(false); setVoiceConfirmed(false)
     report('device_record'); void voice.start()
   }
-  const capturing = voice.status === 'recording' || voice.status === 'requesting'
+  const capturing = voice.status === 'recording' || voice.status === 'requesting' || voice.status === 'finalizing'
   return <div id="play-device-checks" className="play-device-checks">
     <p className="play-device-intro">보호자가 먼저 확인해 주세요. 확인 결과와 목소리는 저장하거나 전송하지 않습니다.</p>
     <section aria-labelledby="play-device-sound">
@@ -65,7 +65,7 @@ function DeviceChecks({ sampleAudio }: { sampleAudio: string }) {
       <div className="play-device-actions">
         {voice.status === 'recording'
           ? <button type="button" onClick={voice.stopRecording}><Square aria-hidden />녹음 멈추기</button>
-          : <button type="button" disabled={voice.status === 'requesting'} onClick={record}><Mic aria-hidden />{voice.status === 'requesting' ? '마이크 허용 기다리는 중' : voice.recording ? '다시 녹음하기' : '녹음하기'}</button>}
+          : <button type="button" disabled={voice.status === 'requesting' || voice.status === 'finalizing'} onClick={record}><Mic aria-hidden />{voice.status === 'finalizing' ? '녹음 준비 중' : voice.status === 'requesting' ? '마이크 허용 기다리는 중' : voice.recording ? '다시 녹음하기' : '녹음하기'}</button>}
         {capturing && <button type="button" onClick={voice.cancel}><X aria-hidden />녹음 취소</button>}
         {voice.recording && !capturing && <button type="button" onClick={() => { report('device_replay'); void audio.play(voice.recording!) }}><Play aria-hidden />녹음 다시 듣기</button>}
         {voicePlayed && !capturing && <button type="button" aria-pressed={voiceConfirmed} onClick={() => setVoiceConfirmed(value => !value)}><Check aria-hidden />내 목소리가 들려요</button>}

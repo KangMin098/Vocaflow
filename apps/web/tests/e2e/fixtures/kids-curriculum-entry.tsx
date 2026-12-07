@@ -12,9 +12,9 @@ import type { KidsActivity, KidsAttempt, KidsUnitQuiz as Quiz } from '../../../s
 import { KIDS_COURSES } from '../../../src/app/kids/_data/catalog'
 import { CONTENT_WORDS, OBJECT_WORDS, quizWord } from '../../../src/app/kids/_data/content-words'
 
-type Scene = { kind: 'home' | 'book' | 'trace' | 'atlas' | 'quiz' | 'support' | 'player' | 'complete'; unit?: string; variant?: boolean; supportIndex?: number }
+type Scene = { kind: 'home' | 'book' | 'book-save' | 'repeat' | 'trace' | 'atlas' | 'quiz' | 'support' | 'player' | 'complete'; unit?: string; variant?: boolean; supportIndex?: number }
 interface FixtureState { quizzes: Quiz[]; events: { type: string; payload: unknown }[]; audioPlayed: string[]; audioFailed: string[]; media: HTMLMediaElement[]; audioErrors: { path: string; name: string; code: number | null }[]; mount: (scene: Scene) => void }
-declare global { interface Window { kidsCurriculumFixture: FixtureState } }
+declare global { interface Window { kidsCurriculumFixture: FixtureState; releaseBookSave?: () => void } }
 const fixture = window.kidsCurriculumFixture
 fixture.media = []; fixture.audioErrors = []
 // Observe the real browser decoder/play result; do not replace audio with a fake successful promise.
@@ -31,9 +31,9 @@ HTMLMediaElement.prototype.play = function () {
 }
 window.addEventListener('kids-fixture-refresh', () => fixture.events.push({ type: 'refresh', payload: null }))
 
-function ActivitySurface({ activity }: { activity: KidsActivity }) {
-  const { play } = useKidsAudio()
-  return <main className="kids-world kids-course" aria-label="UI fixture activity"><header className="kids-course-header"><span /><div className="kids-progress">{[0, 1, 2, 3, 4].map(index => <span key={index} data-active={index === 0} />)}</div><span /></header><section className="kids-activity-stage"><KidsActivityView activity={activity} play={src => void play(src)} onComplete={(attempt: KidsAttempt) => { fixture.events.push({ type: 'activity-complete', payload: attempt }) }} /></section><aside className="kids-guide"><Moru mood="welcome" /></aside></main>
+function ActivitySurface({ activity, deferred = false }: { activity: KidsActivity; deferred?: boolean }) {
+  const { play, stop, playing, activeSrc } = useKidsAudio()
+  return <main className="kids-world kids-course" aria-label="UI fixture activity"><header className="kids-course-header"><span /><div className="kids-progress">{[0, 1, 2, 3, 4].map(index => <span key={index} data-active={index === 0} />)}</div><span /></header><section className="kids-activity-stage"><KidsActivityView activity={activity} play={src => void play(src)} stopAudio={stop} playingAudio={playing ? activeSrc : null} onBookBegin={deferred ? async () => ({ readId: 'fixture-read', pageIndex: 1 }) : undefined} onBookPage={deferred ? async (_, page) => { fixture.events.push({ type: 'book-save', payload: page }); await new Promise<void>(yes => { window.releaseBookSave = yes }) } : undefined} onComplete={(attempt: KidsAttempt) => { fixture.events.push({ type: 'activity-complete', payload: attempt }) }} /></section><aside className="kids-guide"><Moru mood="welcome" /></aside></main>
 }
 
 function SceneView({ scene }: { scene: Scene }) {
@@ -52,8 +52,8 @@ function SceneView({ scene }: { scene: Scene }) {
   if (scene.kind === 'complete') return <KidsComplete course={course} />
   const activity = scene.kind === 'trace'
     ? KIDS_COURSES.flatMap(item => item.activities).find(item => item.kind === 'trace' && item.letter === 'E')!
-    : course.activities.find(item => item.kind === 'book')!
-  return <ActivitySurface activity={activity} />
+    : course.activities.find(item => item.kind === (scene.kind === 'repeat' ? 'repeat' : 'book'))!
+  return <ActivitySurface activity={activity} deferred={scene.kind === 'book-save'} />
 }
 
 function Fixture() {

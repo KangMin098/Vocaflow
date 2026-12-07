@@ -2,7 +2,7 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-export type VoiceRecorderStatus = 'idle' | 'requesting' | 'recording' | 'ready' | 'unavailable'
+export type VoiceRecorderStatus = 'idle' | 'requesting' | 'recording' | 'finalizing' | 'ready' | 'unavailable'
 
 /** Local-only, fifteen-second capture. No recording or transcript leaves this hook. */
 export function useVoiceRecorder() {
@@ -51,7 +51,7 @@ export function useVoiceRecorder() {
   const stopRecording = useCallback(() => {
     clearTimer()
     const media = stream.current
-    try { if (recorder.current?.state === 'recording') recorder.current.stop() }
+    try { if (recorder.current?.state === 'recording') { setStatus('finalizing'); recorder.current.stop() } }
     catch { cancelCapture(); if (alive.current) { setUnavailableReason('capture'); setStatus('unavailable') } }
     finally { media?.getTracks().forEach(track => track.stop()) }
   }, [cancelCapture, clearTimer])

@@ -29,18 +29,39 @@ describe('foreground Kids use estimation', () => {
     expect(host.querySelector('button')?.dataset.failed).toBe('false')
     expect(fetch.mock.calls.some(([, options]) => JSON.parse(String(options?.body)).operation === 'tick')).toBe(true)
   })
-  it('explicitly aborts a pending heartbeat on pagehide before WebKit unloads', async () => {
-    let signal: AbortSignal | undefined
-    vi.spyOn(globalThis, 'fetch').mockImplementation((_url, options) => new Promise((_resolve, reject) => {
-      signal = options?.signal ?? undefined
-      signal?.addEventListener('abort', () => reject(new DOMException('Page closing', 'AbortError')))
-    }))
+  it('finishes only the pending bounded receipt at pagehide and retries the same sequence on return', async () => {
+    vi.useFakeTimers()
+    let release!: (response: Response) => void
+    const fetch = vi.spyOn(globalThis, 'fetch').mockImplementationOnce(() => new Promise<Response>(yes => { release = yes })).mockResolvedValue(new Response(JSON.stringify(budget)))
     root = createRoot(host)
     await act(async () => { root?.render(<KidsUsageSession childId="child" initialBudget={budget}><State /></KidsUsageSession>) })
-    expect(signal?.aborted).toBe(false)
+    expect(fetch.mock.calls[0][1]?.keepalive).toBe(true)
+    expect(fetch.mock.calls[0][1]?.signal).toBeUndefined()
     await act(async () => { window.dispatchEvent(new Event('pagehide')) })
-    expect(signal?.aborted).toBe(true)
-    expect(host.querySelector('button')?.dataset.failed).toBe('true')
+    const original = JSON.parse(String(fetch.mock.calls[0][1]?.body))
+    await act(async () => release(new Response(JSON.stringify({ sessionId: original.sessionId, nextSequence: 1 }))))
+    expect(fetch).toHaveBeenCalledOnce()
+    expect(host.querySelector('button')?.dataset.failed).toBe('false')
+    await act(async () => { window.dispatchEvent(new Event('pageshow')); await vi.advanceTimersByTimeAsync(KIDS_USAGE_HEARTBEAT_MS) })
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(JSON.parse(String(fetch.mock.calls[1][1]?.body))).toEqual({ childId: 'child', operation: 'tick', sessionId: original.sessionId, sequence: 1, active: false })
+    expect(host.querySelector('button')?.dataset.failed).toBe('false')
+  })
+  it('does not count a pagehide/pageshow gap without a visibilitychange event', async () => {
+    vi.useFakeTimers()
+    expect(document.visibilityState).toBe('visible')
+    const begin = vi.fn().mockResolvedValue({ sessionId: 'session', nextSequence: 1 }), record = vi.fn().mockResolvedValue(budget)
+    root = createRoot(host)
+    await act(async () => { root?.render(<KidsUsageProvider initialBudget={budget} begin={begin} record={record}><State /></KidsUsageProvider>) })
+    await flush()
+    await act(async () => { await vi.advanceTimersByTimeAsync(KIDS_USAGE_HEARTBEAT_MS) })
+    expect(record.mock.calls[1]).toEqual(['session', 2, true])
+    await act(async () => { window.dispatchEvent(new Event('pagehide')); await vi.advanceTimersByTimeAsync(10_000) })
+    expect(record).toHaveBeenCalledTimes(2)
+    await act(async () => { window.dispatchEvent(new Event('pageshow')); await vi.advanceTimersByTimeAsync(KIDS_USAGE_HEARTBEAT_MS) })
+    expect(record.mock.calls[2]).toEqual(['session', 3, false])
+    await act(async () => { await vi.advanceTimersByTimeAsync(KIDS_USAGE_HEARTBEAT_MS) })
+    expect(record.mock.calls[3]).toEqual(['session', 4, true])
   })
   it('excludes background, guardian, idle and negative clock intervals', () => {
     expect(kidsUsageActive(true, false, 100, 60_100)).toBe(true)

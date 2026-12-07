@@ -16,11 +16,12 @@ export const useKidsUsage = () => useContext(Usage)
 
 /** Heartbeats use an ordinary endpoint so their responses never reconcile the active RSC tree. */
 export function KidsUsageSession({ childId, initialBudget, children }: { childId: string; initialBudget: KidsTimeBudget | null; children: ReactNode }) {
-  const cancellation = useRef<AbortController | null>(null)
   const closing = useRef(false)
   useEffect(() => {
-    const hide = () => { closing.current = true; cancellation.current?.abort() }
-    const show = () => { closing.current = false; cancellation.current = null }
+    // Finish the already-issued bounded receipt across navigation. Aborting it on
+    // pagehide produces WebKit unload errors even when the server saved it.
+    const hide = () => { closing.current = true }
+    const show = () => { closing.current = false }
     window.addEventListener('pagehide', hide); window.addEventListener('pageshow', show)
     // React's development effect replay is not a page unload. In-flight owner-bound
     // receipts may finish after component disposal; Provider ignores their UI result.
@@ -28,8 +29,7 @@ export function KidsUsageSession({ childId, initialBudget, children }: { childId
   }, [])
   async function send<T>(payload: Record<string, unknown>): Promise<T> {
     if (closing.current) throw new DOMException('Page is closing', 'AbortError')
-    cancellation.current ??= new AbortController()
-    const response = await fetch('/api/kids/usage', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ childId, ...payload }), cache: 'no-store', signal: cancellation.current.signal })
+    const response = await fetch('/api/kids/usage', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ childId, ...payload }), cache: 'no-store', keepalive: true })
     if (!response.ok) throw new Error('Usage receipt unavailable')
     return response.json() as Promise<T>
   }
@@ -55,18 +55,19 @@ export function KidsUsageProvider({ children, initialBudget, begin, record }: {
   const callbacks = useRef({ begin, record })
   callbacks.current = { begin, record }
   useEffect(() => {
-    let disposed = false, busy = false
+    let disposed = false, busy = false, suspended = false
     let session: { sessionId: string; nextSequence: number } | null = null
     let pending: { sequence: number; active: boolean } | null = null
     const sessionId = crypto.randomUUID()
     let lastInteraction = performance.now()
     const interact = () => { lastInteraction = performance.now() }
+    const hidden = () => document.visibilityState === 'hidden'
     async function tick() {
-      if (disposed || busy) return
+      if (disposed || busy || suspended || hidden()) return
       busy = true
       try {
         if (!session) session = await callbacks.current.begin(sessionId)
-        if (disposed) return
+        if (disposed || suspended || hidden()) return
         // Preserve the exact sequence/payload when a response is lost.
         if (!pending) {
           pending = { sequence: session.nextSequence, active: !resetInterval.current && kidsUsageActive(document.visibilityState === 'visible', paused.current, lastInteraction, performance.now()) }
@@ -79,9 +80,12 @@ export function KidsUsageProvider({ children, initialBudget, begin, record }: {
       finally { busy = false }
     }
     const visibility = () => { resetInterval.current = true; void tick() }
+    const hide = () => { suspended = true; resetInterval.current = true }
+    const show = () => { suspended = false; resetInterval.current = true }
     window.addEventListener('pointerdown', interact, true)
     window.addEventListener('keydown', interact, true)
     document.addEventListener('visibilitychange', visibility)
+    window.addEventListener('pagehide', hide); window.addEventListener('pageshow', show)
     const timer = window.setInterval(() => { void tick() }, KIDS_USAGE_HEARTBEAT_MS)
     void tick()
     return () => {
@@ -89,6 +93,7 @@ export function KidsUsageProvider({ children, initialBudget, begin, record }: {
       window.removeEventListener('pointerdown', interact, true)
       window.removeEventListener('keydown', interact, true)
       document.removeEventListener('visibilitychange', visibility)
+      window.removeEventListener('pagehide', hide); window.removeEventListener('pageshow', show)
     }
   }, [])
   return <Usage.Provider value={{ enabled: true, budget, failed, pause, update: setBudget }}>{children}</Usage.Provider>
