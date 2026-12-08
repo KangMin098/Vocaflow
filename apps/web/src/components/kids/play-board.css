@@ -33,3 +33,29 @@
 /* 보드 밖 오른쪽 도구 줄 — 머리띠 DAY 와 겹치지 않게 */
 .kids-home.play-board .play-world-tools{top:auto;bottom:auto;right:12px;top:200px;flex-direction:column;max-width:64px}
 @media(orientation:portrait){.kids-home.play-board .play-world-tools{flex-direction:row;top:110px;max-width:none}.kids-home.play-board .kids-start-wrap{left:auto;right:18px;top:auto;bottom:18px;transform:none}}
+
+/* 평면 색 타일(2026-12-09 사용자 지시: 초등 게임형 평면 스타일). 펠트 원화 대신 단색 타일 + 굵은 제목 + 흰 실루엣 기호. */
+.kids-home.play-board{background:#2c2a4a}
+.kids-home.play-board .kids-home-header,.kids-home.play-board .kids-brand{color:#fff}
+.kids-home.play-board .kids-island{background:#3a3760;box-shadow:none;border-radius:22px}
+.kids-home.play-board .play-board-band{background:#1fb5c9}
+.kids-home.play-board .kids-course-card button{border-radius:14px;box-shadow:none}
+.kids-home.play-board .play-expansion-dock{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:min(1060px,94vw)}
+.kids-home.play-board .play-expansion-dock .play-dock-place{position:relative;height:118px;border-radius:14px!important;background-image:none!important;box-shadow:none!important;color:#fff!important;overflow:hidden;display:block;text-align:left}
+.kids-home.play-board .play-expansion-dock .play-dock-place>svg.play-tile-mark{visibility:visible;position:absolute;right:-6px;bottom:-8px;width:72px;height:72px;opacity:.35;stroke-width:1.6}
+.kids-home.play-board .play-place-ground,.kids-home.play-board .play-place-name{display:none}
+.play-tile-title{position:absolute;left:12px;top:10px;display:flex;flex-direction:column;font:900 clamp(17px,1.8vw,23px)/1.1 ui-rounded,'Arial Rounded MT Bold',sans-serif;word-break:keep-all}
+.play-tile-title small{margin-top:3px;font-size:.62em;font-weight:800;opacity:.75}
+.kids-home.play-board .play-dock-place[data-place="0"]{background:#ff4f8b!important}
+.kids-home.play-board .play-dock-place[data-place="1"]{background:#ff8a1f!important}
+.kids-home.play-board .play-dock-place[data-place="2"]{background:#7b3fe4!important}
+.kids-home.play-board .play-dock-place[data-place="3"]{background:#22b573!important}
+.kids-home.play-board .play-dock-place[data-place="4"]{background:#2f80ed!important}
+.kids-home.play-board .play-dock-place[data-place="5"]{background:#5b5f7a!important}
+.kids-home.play-board .play-dock-place:disabled{filter:saturate(.4);opacity:.6}
+.kids-home.play-board .play-practice-launchers .kids-button,.kids-home.play-board .play-world-tools .kids-button{border-radius:999px 0 0 999px;background:#5a4fcf;color:#fff;box-shadow:none}
+.kids-home.play-board .play-world-tools .kids-button:nth-child(2n){background:#1f9bd1}
+.kids-home.play-board .kids-wallet,.kids-home.play-board .kids-profile{box-shadow:none}
+@media(orientation:portrait){.kids-home.play-board .play-expansion-dock{grid-template-columns:repeat(3,minmax(0,1fr))}.kids-home.play-board .play-expansion-dock .play-dock-place{height:104px;aspect-ratio:auto}}
+.kids-home.play-board .play-expansion-dock .play-dock-place,.kids-home.play-board .play-practice-launchers .kids-button,.kids-home.play-board .play-world-tools .kids-button{border:0!important}
+.kids-home.play-board .kids-card-thumb{background:#ffffff}
