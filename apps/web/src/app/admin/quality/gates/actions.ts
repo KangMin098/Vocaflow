@@ -25,6 +25,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { runPlayQualityGates } from '@/lib/play-factory/server'
+import { runStoryweaverQualityGates } from '@/lib/library/storyweaver-gates'
 
 export interface GateRow {
   pipeline: string
@@ -51,6 +52,12 @@ export async function runGlobalGates(): Promise<GlobalGatesResult> {
     // 실패를 빈 표로 바꾸지 않는다 — "불변식이 하나도 없다" 와 "못 쟀다" 는 다른 말이다.
     return { ok: false, error: error.message || '(오류 메시지 없음 — 시간초과일 수 있다)' }
   }
-  try { return { ok: true, rows: [...(data ?? []) as GateRow[], ...await runPlayQualityGates()], tookMs } }
+  let play: GateRow[]
+  try { play = await runPlayQualityGates() }
   catch { return { ok: false, error: '기존 관문은 응답했지만 Play 원천을 읽지 못했습니다. Play 결과를 통과로 처리하지 않습니다.' } }
+  // StoryWeaver 공급 토대(출처·외부 음성·삽화 보관) — 못 읽으면 통과로 처리하지 않는다.
+  try {
+    const storyweaver = await runStoryweaverQualityGates(supabase, new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').origin)
+    return { ok: true, rows: [...(data ?? []) as GateRow[], ...play, ...storyweaver], tookMs }
+  } catch { return { ok: false, error: '기존 관문은 응답했지만 StoryWeaver 책을 읽지 못했습니다. StoryWeaver 결과를 통과로 처리하지 않습니다.' } }
 }

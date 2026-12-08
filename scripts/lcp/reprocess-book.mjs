@@ -149,8 +149,19 @@ const { error: upErr } = await db
   .eq('id', bookId)
 if (upErr) { console.error('meta update failed:', upErr.message); process.exit(1) }
 
+// 그림책 자산 — /api/lcp/process 와 같은 규칙(StoryWeaver 는 삽화 자체 보관·낭독 미저장). 실패하면 멈춘다.
+{
+  const { ARCHIVED_IMAGE_SOURCES, pictureBookAssetColumns, storageUploader } = await import('../../apps/web/src/lib/library/picture-book-assets.ts')
+  if (ARCHIVED_IMAGE_SOURCES.has(raw.source) || raw.illustrations || raw.cover_image_url || raw.audio_url) {
+    const assets = await pictureBookAssetColumns(raw, storageUploader(db))
+    const { error } = Object.keys(assets).length ? await db.from('library_books').update(assets).eq('id', bookId) : { error: null }
+    if (error) { console.error('assets update failed:', error.message); process.exit(1) }
+    console.log(`[assets] ${Array.isArray(assets.illustrations) ? assets.illustrations.length : 0} pages${assets.cover_image_url ? ' + cover' : ''}`)
+  }
+}
+
 // 그림책 소스 표기 — curation_metadata.attribution 키 하나만 더한다(기존 키 보존)
-if (raw.attribution) {
+if (raw.attribution || raw.publication_attribution) {
   const { data: cm } = await db.from('library_books').select('curation_metadata').eq('id', bookId).single()
   const merged = mergeAttributionMetadata(cm?.curation_metadata, raw)
   const { error } = merged ? await db.from('library_books').update({ curation_metadata: merged }).eq('id', bookId) : { error: null }

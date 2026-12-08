@@ -57,7 +57,7 @@ async function swFetchJson(url: string): Promise<unknown> {
   }
 }
 
-interface SWBook {
+export interface SWBook {
   id: number
   title: string
   language: string
@@ -103,6 +103,35 @@ function pickCover(b: SWBook): string | null {
   return typeof url === 'string' && /^https?:\/\//.test(url) ? url : null
 }
 
+/** 검색 결과 한 권 → 카탈로그 행. rank 는 1부터(검색 정렬 순서 = 관련/인기 proxy). sw-sync 도 같은 매핑을 쓴다. */
+export function storyweaverSeedRow(b: SWBook, rank: number): SeedRow {
+  return {
+    source: 'storyweaver',
+    source_id: b.slug || String(b.id),
+    title: b.title,
+    author: b.authors?.[0]?.name?.trim() || null,
+    author_birth_year: null,
+    author_death_year: null,
+    language: 'en',
+    genre: b.level ? `Level ${b.level}` : null,
+    subjects: ['storyweaver', 'picture-book', ...(b.level ? [`level-${b.level}`] : [])],
+    popularity_rank: rank,
+    cover_url: pickCover(b),
+    source_url: `https://storyweaver.org.in/stories/${b.slug || b.id}`,
+    published_year: null,
+    word_count: null,
+    description: null,
+    reading_time_minutes: null,
+    enriched_at: null,
+    // 레벨은 신뢰 가능한 난이도 신호 → fetch 시점에 est_v_level 설정 (난이도 밴드 필터용).
+    est_v_level: levelToEstV(b.level),
+    signals: {
+      ...(typeof b.readsCount === 'number' ? { storyweaver_reads: b.readsCount } : {}),
+      ...(typeof b.likesCount === 'number' ? { storyweaver_likes: b.likesCount } : {}),
+    },
+  }
+}
+
 export const storyweaverFetcher: SourceFetcher = {
   getOptions(): SourceOptions {
     return {
@@ -131,10 +160,11 @@ export const storyweaverFetcher: SourceFetcher = {
     const page = Math.floor(offset / perPage) + 1
 
     const qs = new URLSearchParams()
-    qs.set('language', 'English')
+    // 실제 필터 인자는 languages[] · levels[] (2026-12-08 실측 — language · reading_levels[] 는 무시돼 레벨 필터가 걸리지 않았다).
+    qs.append('languages[]', 'English')
     qs.set('per_page', String(perPage))
     qs.set('page', String(page))
-    if (genre && /^[1-4]$/.test(genre)) qs.append('reading_levels[]', genre)
+    if (genre && /^[1-4]$/.test(genre)) qs.append('levels[]', genre)
     if (search && search.trim()) qs.set('query', search.trim())
     // 'most_read' → API 의 「Most Read」 정렬(readsCount 내림차순). 기본은 관련/추천순.
     if (params.sort === 'most_read') qs.set('sort', 'Most Read')
@@ -148,31 +178,7 @@ export const storyweaverFetcher: SourceFetcher = {
 
     const fetched: SeedRow[] = data
       .filter((b) => b && b.slug)
-      .map((b, i) => ({
-        source: 'storyweaver',
-        source_id: b.slug || String(b.id),
-        title: b.title,
-        author: b.authors?.[0]?.name?.trim() || null,
-        author_birth_year: null,
-        author_death_year: null,
-        language: 'en',
-        genre: b.level ? `Level ${b.level}` : null,
-        subjects: ['storyweaver', 'picture-book', ...(b.level ? [`level-${b.level}`] : [])],
-        popularity_rank: offset + i + 1, // API 기본 정렬 = 관련/인기 proxy
-        cover_url: pickCover(b),
-        source_url: `https://storyweaver.org.in/stories/${b.slug || b.id}`,
-        published_year: null,
-        word_count: null,
-        description: null,
-        reading_time_minutes: null,
-        enriched_at: null,
-        // 레벨은 신뢰 가능한 난이도 신호 → fetch 시점에 est_v_level 설정 (난이도 밴드 필터용).
-        est_v_level: levelToEstV(b.level),
-        signals: {
-          ...(typeof b.readsCount === 'number' ? { storyweaver_reads: b.readsCount } : {}),
-          ...(typeof b.likesCount === 'number' ? { storyweaver_likes: b.likesCount } : {}),
-        },
-      }))
+      .map((b, i) => storyweaverSeedRow(b, offset + i + 1))
 
     const total = json.metadata?.hits ?? null
     const nextOffset = data.length === perPage ? offset + data.length : null

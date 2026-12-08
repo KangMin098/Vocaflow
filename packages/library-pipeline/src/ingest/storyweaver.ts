@@ -2,7 +2,7 @@
 // LCP — StoryWeaver (Pratham Books) ingester
 //
 // 다국어 그림책(책마다 라이선스가 뒷장에 있다 — 대개 CC BY 4.0 이지만 **책마다 읽는다**).
-// API: /api/v1/stories/{id|slug}/read (server-side fetch 가능).
+// API: /api/v1/stories/{id|slug}/read?embed=true (embed 없으면 401).
 // 그림책 구조: FrontCoverPage | StoryPage×N | BackCoverPage.
 //   - StoryPage = 1 페이지 = 1 문단(짧은 문장) + 1 삽화(coverImage.sizes 최대).
 //   - 본문 = StoryPage 텍스트 '\n\n' join → 문단 인덱스 == 페이지 순서.
@@ -242,7 +242,8 @@ export async function ingestFromStoryWeaver(sourceId: string): Promise<RawBook> 
   const key = sourceId.trim().replace(/^storyweaver:/, '')
   if (!key) throw new Error('StoryWeaver: empty source_id')
 
-  const url = `${API}/stories/${encodeURIComponent(key)}/read`
+  // `?embed=true` 필수 — 없으면 401(상류 로그인 게이팅, 기사 적재기 2026-09-24 실측과 같다). 응답 모양은 같다.
+  const url = `${API}/stories/${encodeURIComponent(key)}/read?embed=true`
   const json = (await swFetchJson(url)) as SWRead
   const d = json?.data
   if (!d || !Array.isArray(d.pages) || d.pages.length === 0) {
