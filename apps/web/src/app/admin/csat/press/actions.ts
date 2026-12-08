@@ -49,6 +49,7 @@ export async function decideVolumeAction(
 ): Promise<PublishResult> {
   const admin = await requireAdmin('/admin/csat/press')
   const by = admin?.email ?? 'admin'
+  if (series === 'everyen-play' && band !== 0) return { ok: false, says: 'Play 워크시트 발행·철회 대상은 V0 한 권입니다.' }
 
   const db = createAdminClient() as unknown as SupabaseClient
   const { data, error } = await db
@@ -98,6 +99,26 @@ export async function decideVolumeAction(
     return { ok: false, says: `승인할 수 없다 — ${why}` }
   }
 
+  // The 30-unit colophon exceeds URL limits. Keep exact JSONB CAS in a POST body,
+  // and commit approval/status atomically rather than leaving a partial approval.
+  if (series === 'everyen-play') {
+    const result = await db.rpc('set_play_worksheet_publication', {
+      p_expected_colophon: r.colophon,
+      p_brand: r.brand_fingerprint,
+      p_auto_passed: r.auto_passed,
+      p_auto_total: r.auto_total,
+      p_decision: decision,
+      p_by: by,
+      p_reason: reason?.trim() || null,
+      p_at: new Date().toISOString(),
+      p_evidence: { blockers: verdict.blockers, unmeasured: verdict.unmeasured },
+    })
+    if (result.error) return { ok: false, says: '워크시트 발행을 저장하지 못했습니다. 발행 저장 함수의 적용 상태와 서버 연결을 확인하세요.' }
+    if (result.data !== true) return { ok: false, says: '워크시트 원문이나 규격이 검사 뒤 바뀌어 승인과 발행 상태를 저장하지 않았습니다. 현재 개정을 다시 확인하세요.' }
+    revalidatePath('/admin/csat/press')
+    return { ok: true, says: `${decision === 'approved' ? '발행했다' : '내렸다'} — ${r.volume_title ?? `${series} V${band}`}` }
+  }
+
   const rec = await recordApproval({
     stage: 'press',
     subjectKind: 'volume',
@@ -138,12 +159,7 @@ export async function decideVolumeAction(
     .update(patch)
     .eq('series', series)
     .eq('band', band)
-  const casUpdate = series === 'everyen-play'
-    ? updateQuery.eq('colophon', JSON.stringify(r.colophon)).eq('brand_fingerprint', r.brand_fingerprint)
-    : updateQuery
-  const upd = series === 'everyen-play'
-    ? await (decision === 'approved' ? casUpdate.eq('failed_checks', '{}').eq('auto_passed', r.auto_passed).eq('auto_total', r.auto_total) : casUpdate).select('series,band')
-    : await casUpdate
+  const upd = await updateQuery
 
   if (upd.error) {
     // 승인 기록은 남았는데 상태가 안 바뀐 상태다 — **그 사실을 숨기지 않는다.**
@@ -152,10 +168,6 @@ export async function decideVolumeAction(
       says: `승인은 기록됐는데 조판 기록을 못 고쳤다: ${upd.error.message}. 마이그레이션 20260923060200 이 적용됐는지 본다`,
     }
   }
-  if (series === 'everyen-play' && (!Array.isArray(upd.data) || upd.data.length !== 1)) {
-    return { ok: false, says: '승인 기록은 남았지만 워크시트 원문이나 규격이 검사 뒤 바뀌어 발행 상태를 바꾸지 않았습니다. 현재 개정을 다시 확인하세요.' }
-  }
-
   revalidatePath('/admin/csat/press')
   return {
     ok: true,
