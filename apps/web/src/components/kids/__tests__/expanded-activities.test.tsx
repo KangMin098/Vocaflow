@@ -89,6 +89,49 @@ describe('published activity registry and real interactions', () => {
     render({ ...base, kind: 'sound-compare', pair: [sun, sun] }); click('같은 소리'); await next()
     expect(complete.mock.calls[0][0]).toMatchObject({ firstResponse: ['same'], firstCorrect: true })
   })
+  it('keeps each search picture unique and marks only the found object', async () => {
+    render(variants.find(item => item.kind === 'listen-find')!)
+    expect(host.querySelectorAll('.play-search-object')).toHaveLength(2)
+    expect(host.querySelectorAll('[data-found=true]')).toHaveLength(0)
+    click('해')
+    expect(host.querySelectorAll('[data-found=true]')).toHaveLength(1)
+    expect(button('해').getAttribute('aria-pressed')).toBe('true')
+    expect(button('달').getAttribute('aria-pressed')).toBe('false')
+    await next()
+    expect(complete.mock.calls[0][0]).toMatchObject({ firstResponse: ['sun'], firstCorrect: true })
+  })
+  it('search retries show help only after two misses and retain first evidence', async () => {
+    render(variants.find(item => item.kind === 'listen-find')!)
+    click('달'); expect(host.querySelector('.kids-hint')).toBeNull()
+    click('달'); expect(button('해').classList.contains('kids-hint')).toBe(true)
+    click('해'); await next()
+    expect(complete.mock.calls[0][0]).toMatchObject({ firstResponse: ['moon'], firstCorrect: false, assisted: true })
+  })
+  it('uses a neutral search ground when colors are answer choices', () => {
+    const red: KidsWord = { word: 'red', ko: '빨강', kind: 'color', value: '#c8423a', audio }
+    const blue: KidsWord = { word: 'blue', ko: '파랑', kind: 'color', value: '#3a6bc8', audio }
+    render({ ...base, kind: 'listen-find', target: red, choices: [blue, red] })
+    expect(host.querySelector('.play-search-world')?.getAttribute('data-color-task')).toBe('true')
+    expect(host.querySelectorAll('.play-search-object')).toHaveLength(2)
+  })
+  it('paints the selected color without prematurely showing the answer or finishing a retry', async () => {
+    render(color)
+    const paper = () => host.querySelector('.play-paint-paper')!
+    expect(paper().getAttribute('data-painted')).toBe('false')
+    expect(host.querySelectorAll('.play-paint-pot[aria-pressed=true]')).toHaveLength(0)
+    click('파랑 물감')
+    expect(paper().getAttribute('data-paint-id')).toBe('blue')
+    expect(host.querySelector('.play-paper-strokes g')?.getAttribute('stroke')).toBe('#3377cc')
+    expect(host.querySelector('.play-paper-complete')).toBeNull()
+    expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
+    click('노랑 물감'); await next()
+    expect(complete.mock.calls[0][0]).toMatchObject({ firstResponse: ['blue'], firstCorrect: false, assisted: false })
+  })
+  it('a new paint activity clears the previous selection and paper', () => {
+    render(color); click('파랑 물감'); render({ ...color, id: 'new-paper' })
+    expect(host.querySelector('.play-paint-paper')?.getAttribute('data-painted')).toBe('false')
+    expect(host.querySelectorAll('.play-paint-pot[aria-pressed=true]')).toHaveLength(0)
+  })
   it('shows only the child-selected cargo, never the unheard answer order', () => {
     render(variants.find(item => item.kind === 'listen-order')!)
     const cargo = () => host.querySelector('.play-cargo-sequence')!

@@ -71,6 +71,70 @@ test('fifteen activity templates: real interactions, local envelopes and tablet 
   expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
   await page.close({ runBeforeUnload: false })
 })
+test('search and paint scenes: four choices, honest retry feedback and keyboard', async ({ page }, info) => {
+  const observation = await setup(page)
+  async function ready(kind: string) {
+    await mount(page, { activity: kind })
+    await expect(page.locator('main[data-fixture-activity]')).toHaveAttribute('data-fixture-activity', kind)
+    await page.evaluate(async () => {
+      const sources = [...document.querySelectorAll<HTMLElement>('.kids-word-picture')].map(element => element.style.backgroundImage.slice(5, -2))
+      await Promise.all([...new Set(sources)].map(src => { const image = new Image(); image.src = src; return image.decode() }))
+    })
+  }
+  async function allButtonsFit() {
+    for (const button of await page.getByRole('button').all()) {
+      if (!await button.isVisible()) continue
+      const bounds = await button.boundingBox()
+      expect(bounds!.width).toBeGreaterThanOrEqual(64); expect(bounds!.height).toBeGreaterThanOrEqual(64)
+      expect(bounds!.x).toBeGreaterThanOrEqual(0); expect(bounds!.y).toBeGreaterThanOrEqual(0)
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(page.viewportSize()!.width)
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(page.viewportSize()!.height)
+    }
+  }
+  await ready('listen-find')
+  const objects = page.locator('.play-search-object')
+  await expect(objects).toHaveCount(4)
+  const positions = await objects.evaluateAll(nodes => nodes.map(node => { const r = node.getBoundingClientRect(); return { x: r.x, y: r.y, right: r.right, bottom: r.bottom } }))
+  for (let a = 0; a < positions.length; a++) for (let b = a + 1; b < positions.length; b++) {
+    const first = positions[a], second = positions[b]
+    expect(Math.max(second.x - first.right, first.x - second.right, second.y - first.bottom, first.y - second.bottom)).toBeGreaterThanOrEqual(24)
+  }
+  await allButtonsFit(); await page.screenshot({ path: info.outputPath('find-ready.png') })
+  await page.getByRole('button', { name: '달', exact: true }).click()
+  await expect(page.locator('.kids-hint')).toHaveCount(0)
+  await page.getByRole('button', { name: '달', exact: true }).click()
+  await expect(page.getByRole('button', { name: '해', exact: true })).toHaveClass(/kids-hint/)
+  await expect(page.getByRole('button', { name: '해', exact: true })).toHaveCSS('border-top-style', 'dashed')
+  await page.getByRole('button', { name: '해', exact: true }).focus(); await page.keyboard.press('Enter')
+  await expect(page.locator('[data-found=true]')).toHaveCount(1)
+  await expect(page.locator('.play-search-object[data-found=true]')).toHaveCSS('opacity', '1')
+  await expect(page.locator('.play-search-object.kids-hint')).toHaveCount(0)
+  await allButtonsFit(); await page.screenshot({ path: info.outputPath('find-found.png') })
+  await page.getByRole('button', { name: '다음 활동', exact: true }).click()
+  await ready('listen-color')
+  await expect(page.locator('.play-paint-pot')).toHaveCount(4)
+  await expect(page.locator('.play-paint-paper')).toHaveAttribute('data-painted', 'false')
+  await allButtonsFit(); await page.screenshot({ path: info.outputPath('paint-ready.png') })
+  await page.getByRole('button', { name: '파랑 물감', exact: true }).click()
+  await expect(page.locator('.play-paint-paper')).toHaveAttribute('data-paint-id', 'blue')
+  await expect(page.locator('.play-paper-complete')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '다음 활동', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: '파랑 물감', exact: true }).click()
+  await expect(page.getByRole('button', { name: '노랑 물감', exact: true })).toHaveCSS('border-top-style', 'dashed')
+  await page.getByRole('button', { name: '노랑 물감', exact: true }).focus(); await page.keyboard.press('Space')
+  await expect(page.locator('.play-paint-paper')).toHaveAttribute('data-paint-id', 'yellow')
+  await expect(page.getByRole('button', { name: '노랑 물감', exact: true })).toHaveCSS('opacity', '1')
+  await expect(page.locator('.play-paper-strokes g')).toHaveAttribute('stroke', '#ffd54f')
+  await allButtonsFit(); await page.screenshot({ path: info.outputPath('paint-applied.png') })
+  await page.getByRole('button', { name: '다음 활동', exact: true }).click()
+  const attempts = await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts)
+  expect(attempts).toMatchObject([{ kind: 'listen-find', firstResponse: ['moon'], firstCorrect: false, assisted: true }, { kind: 'listen-color', firstResponse: ['blue'], firstCorrect: false, assisted: true }])
+  expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.screenshot({ path: info.outputPath('paint-reduced-motion.png') })
+  await page.close({ runBeforeUnload: false })
+})
+
 test('six spaces: authored content, three separate games and home return', async ({ page }, info) => {
   test.setTimeout(120_000)
   const observation = await setup(page)

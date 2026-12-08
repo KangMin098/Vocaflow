@@ -1,12 +1,14 @@
 // apps/web/src/components/kids/activities/ExpandedActivity.tsx
 'use client'
 import { useRef, useState } from 'react'
-import { Check, Ear, Equal, Music2, Paintbrush, RefreshCw, Ship, Volume2 } from 'lucide-react'
+import { Check, Ear, Equal, Music2, RefreshCw, Ship, Volume2 } from 'lucide-react'
 import { KidsFigure } from '../KidsFigure'
 import { expectedActivityResponse, type KidsAttempt } from '../contracts'
 import type { KidsActivityProps } from './types'
 import { Next } from './Next'
 import { ListenMoveScene } from './ListenMoveScene'
+import { ListenFindScene } from './ListenFindScene'
+import { ListenColorScene } from './ListenColorScene'
 
 type Expanded = Exclude<KidsActivityProps['activity'], { kind: 'listen' | 'initial' | 'trace' | 'repeat' | 'book' }>
 
@@ -53,11 +55,12 @@ export function ExpandedActivity({ activity, play, onComplete, onFeedback }: Kid
       </span>
     })}</div>}
     {activity.kind === 'listen-order' && <div className="play-sound-sequence">{activity.sequence.map((word, index) => <button key={word.word} className="kids-button" aria-label={`${index + 1}번째 소리 듣기`} onClick={() => play(word.audio)}><Ear /><span aria-hidden="true">{index + 1}</span></button>)}</div>}
-    {'choices' in activity && activity.kind !== 'listen-move' && <div className={activity.kind === 'listen-find' ? 'play-find-scene' : activity.kind === 'word-bingo' ? 'play-bingo-grid' : 'kids-choices'}>{activity.choices.map(word => <button key={word.word} className={`kids-answer ${mistakes >= 2 && expected?.[response.length] === word.word ? 'kids-hint' : ''}`} data-choice-state={solved && expected?.includes(word.word) ? 'solved' : response.includes(word.word) ? 'picked' : 'idle'} disabled={solved || response.includes(word.word)} aria-label={word.ko} onClick={() => { choose(word.word); if (activity.kind === 'picture-match' || activity.kind === 'word-bingo' || activity.kind === 'word-find') play(word.audio) }}>
+    {'choices' in activity && activity.kind !== 'listen-move' && activity.kind !== 'listen-find' && <div className={activity.kind === 'word-bingo' ? 'play-bingo-grid' : 'kids-choices'}>{activity.choices.map(word => <button key={word.word} className={`kids-answer ${mistakes >= 2 && expected?.[response.length] === word.word ? 'kids-hint' : ''}`} data-choice-state={solved && expected?.includes(word.word) ? 'solved' : response.includes(word.word) ? 'picked' : 'idle'} disabled={solved || response.includes(word.word)} aria-label={word.ko} onClick={() => { choose(word.word); if (activity.kind === 'picture-match' || activity.kind === 'word-bingo' || activity.kind === 'word-find') play(word.audio) }}>
       <span className="kids-card-art" aria-hidden="true"><KidsFigure word={word} size={125} /></span>{(solved || response.includes(word.word)) && <Check aria-hidden="true" />}
     </button>)}</div>}
     {activity.kind === 'listen-move' && <ListenMoveScene choices={activity.choices} solved={solved} hint={mistakes >= 2 ? expected?.[0] ?? null : null} onChoose={choose} />}
-    {activity.kind === 'listen-color' && <><div className="play-color-canvas" style={{ backgroundColor: color ?? '#fffdf1' }} data-painted={!!color} aria-hidden="true"><KidsFigure word={activity.target} size={165} /><Paintbrush size={40} /></div><div className="kids-choices">{activity.palette.map((paint, index) => <button key={paint.id} className={`kids-answer play-paint ${mistakes >= 2 && paint.id === activity.answer ? 'kids-hint' : ''}`} style={{ backgroundColor: paint.color }} disabled={solved} aria-label={`${paint.ko} 물감`} onClick={() => { setColor(paint.color); choose(paint.id) }}><Paintbrush size={48} /><span className="play-paint-mark" aria-hidden="true">{Array.from({ length: index + 1 }, (_, mark) => <i key={mark} />)}</span></button>)}</div></>}
+    {activity.kind === 'listen-find' && <ListenFindScene choices={activity.choices} selected={active} solved={solved} hint={!solved && mistakes >= 2 ? expected?.[0] ?? null : null} onChoose={choose} />}
+    {activity.kind === 'listen-color' && <ListenColorScene activity={activity} selected={color} solved={solved} hint={!solved && mistakes >= 2 ? activity.answer : null} onChoose={id => { if (!solvedRef.current) { setColor(id); choose(id) } }} />}
     {activity.kind === 'sound-compare' && <><div className="play-sound-pair">{activity.pair.map((word, index) => <button key={index} className="kids-button" aria-label={`${index + 1}번째 소리 듣기`} onClick={() => play(word.audio)}><Ear size={46} /><span aria-hidden="true">{index + 1}</span></button>)}</div><div className="kids-choices"><button className="kids-answer" aria-label="같은 소리" disabled={solved} onClick={() => choose('same')}><Equal size={70} /><span aria-hidden="true">● ●</span></button><button className="kids-answer" aria-label="다른 소리" disabled={solved} onClick={() => choose('different')}><RefreshCw size={70} /><span aria-hidden="true">● ▲</span></button></div></>}
     {exposure && <div className="play-exposure-cards" role="list" aria-label={activity.kind === 'chant' ? '박자에 맞춰 낱말 말하기' : '그림 낱말 만나기'}>{activity.words.map(word => <button key={word.word} role="listitem" className="kids-answer" data-active={active === word.word} data-visited={visited.includes(word.word)} aria-label={`${word.ko} 듣기`} onClick={() => visit(word)}><span className="kids-card-art" aria-hidden="true">{activity.kind === 'picture-card' && active === word.word ? <span className="play-card-word">{word.word}</span> : <KidsFigure word={word} size={140} />}</span>{activity.kind === 'chant' ? <Music2 aria-hidden="true" /> : <Volume2 aria-hidden="true" />}{visited.includes(word.word) && <Check aria-hidden="true" />}</button>)}</div>}
     {activity.kind === 'chant' && <button className="kids-button play-chant-beat" aria-label="박자에 맞춰 다음 낱말 듣기" onClick={() => { visit(activity.words[beat.current % activity.words.length]); beat.current += 1 }}><Music2 size={42} /></button>}
