@@ -157,7 +157,7 @@ export function storyweaverBookLicense(pages: ReadonlyArray<{ pageType: string; 
     .join(' ')
   if (!back.trim()) return null
   if (/all rights reserved/i.test(back)) return null
-  const story = back.match(/Story Attribution:([\s\S]*?)(?=\b[A-Z][a-z]+ Attribution:|$)/)?.[1]
+  const story = back.match(/Story Attribution:([\s\S]*?)(?=\b(?:[A-Z][a-z]+ Attributions?|Other Credits):|$)/)?.[1]
   if (!story) return null
   // 라이선스를 말하는 문장 단위로 본다 — "4.0" 의 점에서 자르지 않도록 「점 + 공백」 에서만 끊는다
   // 한 문장에 언급이 여럿이면(「…CC BY 4.0 license; illustrations released under CC BY-NC…」) 언급마다 따로 본다 —
@@ -198,22 +198,38 @@ export function storyweaverAttribution(
     .filter((p) => p.pageType !== 'StoryPage')
     .map((p) => storyweaverPageText(p.html ?? ''))
     .join(' ')
-  const story = back.match(/Story Attribution:([\s\S]*?)(?=\b[A-Z][a-z]+ Attribution:|$)/)?.[1] ?? ''
-  const illustration = back.match(/Illustration Attribution:([\s\S]*?)(?=\b(?:Disclaimer|Some rights reserved\. This book is CC)|$)/)?.[1] ?? ''
+  const story = back.match(/Story Attribution:([\s\S]*?)(?=\b(?:[A-Z][a-z]+ Attributions?|Other Credits):|$)/)?.[1] ?? ''
+  const illustration = back.match(/(?:Illustration|Images) Attributions?:([\s\S]*?)(?=\b(?:Disclaimer|Some rights reserved\. This book is CC)|$)/)?.[1] ?? ''
   // 이름 사이 구분은 쉼표와 낱말 「and」만 — \b 없이 쓰면 Alexander 같은 이름이 잘린다.
   const names = (value: string) => value.split(/\s*,\s*|\s+and\s+/)
-  const authors = uniq(
-    [...story.matchAll(/\bis (?:written|retold|adapted) by\s+(.+?)\s*\.?\s*©/g)].flatMap((m) => names(m[1]!)),
+  const written = uniq(
+    [...story.matchAll(/\bis (?:written|retold|adapted) by\s+(.+?)\s*\.?\s*(?:©|The ©)/g)].flatMap((m) => names(m[1]!)),
   )
-  const publisher = story.match(/©\s*([^,©]+?)\s*,\s*\d{4}/)?.[1]?.trim() ?? null
+  // 번역본: "is translated by <번역> . The © for this translation lies with <출판사> , 2007." + "Based on Original story: '<원제>' , by <원작> . ©"
+  const translators = uniq(
+    [...story.matchAll(/\bis translated by\s+(.+?)\s*\.?\s*(?:©|The ©)/g)].flatMap((m) => names(m[1]!)),
+  )
+  const original = story.match(/Based on Original story:\s*'\s*(.+?)\s*'\s*,\s*by\s+(.+?)\s*\.?\s*©/)
+  const originalAuthors = original ? uniq(names(original[2]!)) : []
+  const authors = uniq([...written, ...originalAuthors])
+  const publisher = story.match(/©(?:\s*for this \w+ lies with)?\s*([^,©]+?)\s*,\s*\d{4}/)?.[1]?.trim() ?? null
+  // 이름은 마침표·콜론 없이 짧게 — 안내 문구("made possible by Pratham Books' StoryWeaver platform. …")를 이름으로 잡지 않는다.
   const illustrators = uniq(
-    [...illustration.matchAll(/\bby\s+([^©]+?)\s*©/g)].flatMap((m) => names(m[1]!)),
+    [...illustration.matchAll(/\bby\s+([^©.:]{1,80}?)\s*©/g)].flatMap((m) => names(m[1]!)),
   )
-  const donors = uniq([...back.matchAll(/\b(?:supported|funded|sponsored|made possible) by\s+([^.]{2,120})\./gi)].map((m) => m[1]!))
+  const donors = uniq(
+    [...back.matchAll(/\b(?:supported|funded|sponsored|made possible) by\s+([^.]{2,120})\./gi)]
+      .map((m) => m[1]!)
+      .filter((d) => !/StoryWeaver platform/i.test(d)),
+  )
   if (authors.length === 0 || !publisher) return null
+  const byline =
+    translators.length && original
+      ? `translated by ${translators.join(', ')} from the original story '${original[1]}' by ${originalAuthors.join(', ')}`
+      : `written by ${authors.join(', ')}`
   const parts = [
     `${book.title} (English)`,
-    `written by ${authors.join(', ')}`,
+    byline,
     ...(illustrators.length ? [`illustrated by ${illustrators.join(', ')}`] : []),
     `published by ${publisher}`,
     `under a ${book.license} license`,
@@ -226,6 +242,7 @@ export function storyweaverAttribution(
     changes: 'No changes to the text. Illustrations are stored by everyEN for display.',
     sources: [{ title: book.title, url: book.sourceUrl }],
     authors,
+    ...(translators.length ? { translators } : {}),
     illustrators,
     publisher,
     donors,

@@ -86,6 +86,7 @@ export interface BookPublicationAttribution {
   changes: string
   sources: { title: string; url: string }[]
   authors: string[]
+  translators?: string[]
   illustrators: string[]
   publisher: string | null
   donors: string[]

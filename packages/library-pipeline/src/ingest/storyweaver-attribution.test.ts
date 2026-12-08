@@ -71,3 +71,19 @@ describe('ingestFromStoryWeaver — notice and readalong', () => {
     await expect(ingestFromStoryWeaver('62772-tell-me-what-is-a-drone')).rejects.toThrow(/출처를 만들 수 없다/)
   })
 })
+
+describe('storyweaverAttribution — translated edition (2026-12 back-page format)', () => {
+  const pages = [
+    { pageType: 'BackInnerCoverPage', html: "<p>This book was made possible by Pratham Books' StoryWeaver platform. Content under Creative Commons licenses can be downloaded. Story Attribution: This story: Smile Please! is translated by Manisha Chaudhry . The © for this translation lies with Pratham Books , 2007. Some rights reserved. Released under CC BY 4.0 license. Based on Original story: ' वह हँस दिया ' , by Sanjiv Jaiswal 'Sanjay' . © Pratham Books , 2007. Some rights reserved. Released under CC BY 4.0 license. Other Credits: This book has been published on StoryWeaver by Pratham Books. Images Attributions: Cover page: Fawn running , by Ajit Narayan © Pratham Books, 2007. Released under CC BY 4.0 license.</p>" },
+    { pageType: 'BackInnerCoverPage', html: "<p>This book was made possible by Pratham Books' StoryWeaver platform. Images Attributions: Page 11: Mother and fawn , by Ajit Narayan © Pratham Books, 2007. Released under CC BY 4.0 license. Disclaimer: https://www.storyweaver.org.in/terms_and_conditions</p>" },
+  ]
+  it('credits translator, original author, illustrator and publisher without boilerplate names', () => {
+    const a = storyweaverAttribution(pages, { title: 'Smile Please!', license: 'CC BY 4.0', sourceUrl: 'https://storyweaver.org.in/stories/2-smile-please' })!
+    expect(a.translators).toEqual(['Manisha Chaudhry'])
+    expect(a.authors).toEqual(["Sanjiv Jaiswal 'Sanjay'"])
+    expect(a.illustrators).toEqual(['Ajit Narayan'])
+    expect(a.publisher).toBe('Pratham Books')
+    expect(a.donors).toEqual([])
+    expect(a.credit).toBe("Smile Please! (English), translated by Manisha Chaudhry from the original story 'वह हँस दिया' by Sanjiv Jaiswal 'Sanjay', illustrated by Ajit Narayan, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.")
+  })
+})
