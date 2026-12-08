@@ -1455,6 +1455,7 @@ export const CSAT_HELP: HelpRegistry = {
         },
       ],
       fields: [
+        { label: 'everyEn Play V0 · 두 장 워크시트', detail: '기존 교재 공장의 native Play 어댑터로 비공개 HTML 초안을 만듭니다. scripts/textbook/play-worksheet.mts preview --unit sky-things --revision <새 개정>은 같은 바이트 재실행만 안전하며 기존 파일이 다르면 거절합니다. 실제 두 A4 쪽·그림 의미·유일한 잇기 정답·보호자 안내를 독립 AI가 검토해야 합니다. verify --entry <검토 완료 JSON>으로 결속을 확인합니다. 이 화면의 발행 승인이 현재 유닛 지문·V0 핵심·kid_safe·원문 바이트·검수 해시를 다시 확인합니다. 성인 문항 수나 3인 페르소나 수를 만들어 통과시키지 않습니다. 인쇄·색칠은 숙달로 기록하지 않습니다. 재제작은 새 개정·재검수·재승인이 필요합니다.' },
         {
           label: '학령 사다리 띠',
           detail:

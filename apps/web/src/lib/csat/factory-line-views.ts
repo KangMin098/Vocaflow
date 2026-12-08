@@ -26,6 +26,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 import { seriesHasContents } from '@/lib/textbook/volume-contents'
+import { inspectPlayWorksheetPress } from '@/lib/play-worksheets/press-server'
 
 import { inventoryFreshnessNote, loadDcpInventory } from './item-count'
 import { loadItemState } from './item-state'
@@ -303,7 +304,7 @@ export async function loadPressView(scope: FactoryScope = { kind: 'all' }): Prom
       'band, series, volume_title, step, school_band, units, items, explained_batch, explained_rule, ' +
         'auto_passed, auto_total, ' +
         'type_mix_fit, distinct_volumes, articles_with_items, articles_idle, ' +
-        'brand_fingerprint, render_count, rendered_at, out_path, colophon',
+        'brand_fingerprint, render_count, rendered_at, out_path, colophon, failed_checks',
     )
     .order('band')
   if (scope.kind === 'volume') renderQuery = renderQuery.eq('series', scope.series).eq('step', scope.step)
@@ -331,6 +332,7 @@ export async function loadPressView(scope: FactoryScope = { kind: 'all' }): Prom
     render_count: number
     rendered_at: string | null
     out_path: string | null
+    failed_checks?: unknown
   }[]
 
   const volumes: PressVolumeRow[] = rows.map((r) => ({
@@ -360,6 +362,10 @@ export async function loadPressView(scope: FactoryScope = { kind: 'all' }): Prom
     outPath: r.out_path,
   }))
 
+  for (const [index, row] of rows.entries()) if (row.series === 'everyen-play') {
+    volumes[index].worksheet = { ...await inspectPlayWorksheetPress(row.colophon), failedChecks: row.failed_checks }
+    volumes[index].reach = { href: null, hasContents: Array.isArray((row.colophon as {playWorksheet?:{units?:unknown[]}}|null)?.playWorksheet?.units) }
+  }
   return {
     volumes,
     rungs: scope.kind === 'volume' ? 1 : SERIES_SPINE.length,

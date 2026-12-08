@@ -63,6 +63,7 @@ const PUBLISH_KO: Record<string, string> = {
  */
 export function verdictOf(v: PressVolumeRow): PressGateVerdict {
   return judgePressGate({
+    worksheet: v.worksheet,
     series: v.series,
     band: v.band,
     items: v.items,

@@ -4,6 +4,8 @@ Play 공용 어드민 연계(2026-12-08): 기존 `/admin/curriculum`·`/admin/cu
 
 everyEn Play 확장(2026-12-08): `/everyen/play/assessment?kind=placement|promotion&level=<content-position>`는 보호자 인증·선택한 자녀의 서버 평가를 제공한다. `/admin/play`는 활성 admin/curator 전용 명세·조립·검토·발행 작업대, `/admin/play/preview/[id]`는 같은 권한의 5일·퀴즈 미리보기다. `POST /api/admin/play`와 `POST /api/admin/play/preview`는 같은 Origin·역할·개정·내용/미디어 해시를 확인한다. 미리보기는 학습 기록·별·숙달을 쓰지 않는다. 홈의 지도·도서관·극장·챈트·단어·놀이터·스티커·우편함은 같은 Play 셸 안에서 열린다. DB 발행 전환은 `PLAY_BUNDLES_ENABLED`로 분리한다.
 
+Play 워크시트: `GET /everyen/play/worksheets/[id]?childId=<UUID>`는 보호자 로그인·자녀 소유권과 발행 꾸러미의 자료 연결, 교재 발행 상태·현재 규격·검수·원천 개정·실제 HTML 해시를 다시 확인하는 읽기 전용 전달 경로다. `download=1`은 같은 검증 뒤 인쇄용 HTML 첨부 파일을 내려준다. 비공개 원본은 public 아래에 두지 않으며 스크립트 실행·외부 전송·학습 기록 저장을 허용하지 않는다. 보호자 화면의 미리보기에서 인쇄를 실행한다.
+
 everyEn A4(2026-12-07): `/curriculum`은 로그인한 학습자의 활성 과정 경로를, `/dashboard`는 같은 진행 계산과 실제 유닛 점검/지원 근거를 읽는다. 유닛 탐색은 기록을 쓰지 않으며 과정 실행은 `/hub`로 이어진다. 기존 깃발 뒤 `/guardian`의 자녀 과정 요약은 매 조회에서 active 보호자 연결과 과정 적격성을 검증하고 진행 수만 제공한다. 새 라우트·DB 쓰기 권한은 없다. 상세 수용 범위는 [PROGRESS](./vocaflow-2.0/PROGRESS.md).
 
 도서 팝업 미리보기(2026-11-30): `GET /api/library/books/[bookId]/preview`는 호출자 RLS로 `published`·`copyright_safe_in_kr=true`를 확인한 도서의 목차·첫 장·본문 해시에 결속된 삽화만 반환한다(`private, no-store`). 개인 text ID·장 지정은 받지 않고 등록·진도·단어 쓰기를 실행하지 않는다. RLS에 본문이 가려지면 명시적으로 배포한 《주홍색 연구》 첫 장 공개 샘플판만 `edition=public-sample`로 제공하며 화면에 판본·원문 출처를 표시한다. 그 밖의 책은 본문 준비 불가를 안내한다. 숨겨진 DB 본문을 권한 상승으로 조회하지 않는다. 목록/상세의 ‘본문 미리보기’에서 열며 닫으면 원래 상세와 초점으로 돌아온다.

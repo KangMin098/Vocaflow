@@ -32,7 +32,7 @@ export const LEVEL_SCALE: readonly LevelScaleRow[] = snapshot.rows
 
 export const LEVEL_SCALE_MEASURED_ON: string = snapshot.measuredOn
 
-export const LEVEL_SCALE_MIN = 1
+export const LEVEL_SCALE_MIN = 0
 export const LEVEL_SCALE_MAX = 8
 
 export function levelRow(v: number): LevelScaleRow {

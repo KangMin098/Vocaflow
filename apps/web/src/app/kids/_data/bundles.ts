@@ -5,8 +5,9 @@ import type { AuthoredKidsQuiz } from './quiz-catalog'
 /** Display positions are content addresses, never an alternative mastery scale. */
 export interface PlayLevel { id: string; title: string; order: number; vLevel: 0 | 1 | 2; unitIds: string[] }
 export interface PlayIsland { id: string; title: string; vLevel: 0 | 1 | 2; levels: PlayLevel[] }
-export interface PlayBundle { schemaVersion: 1; id: string; revision: string; islands: PlayIsland[]; units: KidsUnit[]; courses: KidsCourse[]; quizzes: AuthoredKidsQuiz[] }
-export interface PlayCatalog { units: readonly KidsUnit[]; courses: readonly KidsCourse[]; quizzes: readonly AuthoredKidsQuiz[]; islands: readonly PlayIsland[]; bundle?: { id: string; revision: string }; history?: readonly PlayBundle[] }
+export interface PlayBundleSourceRef { kind: 'book' | 'word_set' | 'compose' | 'comic' | 'video' | 'worksheet'; id: string; unitId: string }
+export interface PlayBundle { schemaVersion: 1; id: string; revision: string; islands: PlayIsland[]; units: KidsUnit[]; courses: KidsCourse[]; quizzes: AuthoredKidsQuiz[]; sourceRefs?: PlayBundleSourceRef[] }
+export interface PlayCatalog { units: readonly KidsUnit[]; courses: readonly KidsCourse[]; quizzes: readonly AuthoredKidsQuiz[]; islands: readonly PlayIsland[]; sourceRefs?: readonly PlayBundleSourceRef[]; bundle?: { id: string; revision: string }; history?: readonly PlayBundle[] }
 const address = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$/.test(value)
 
 /** Structural gate before media/dictionary gates. Reject dangling, duplicate or reordered nodes. */
@@ -34,6 +35,7 @@ export function validatePlayBundle(input: unknown): PlayBundle {
     if (!quiz || !address(quiz.revision) || !Array.isArray(quiz.questions) || quiz.questions.length !== 5 || !ids(quiz.questions) || quiz.questions.some(question => !Array.isArray(question.choices) || question.choices.filter(choice => choice.word === question.answer).length !== 1)) throw new Error('Invalid Play quiz')
   }
   if (bundle.quizzes.length !== bundle.units.length) throw new Error('Unbound Play quiz')
+  if (bundle.sourceRefs !== undefined && (!Array.isArray(bundle.sourceRefs) || bundle.sourceRefs.some(ref => !ref || !['book','word_set','compose','comic','video','worksheet'].includes(ref.kind) || typeof ref.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,179}$/.test(ref.id) || !bundle.units.some(unit => unit.id === ref.unitId)) || new Set(bundle.sourceRefs.map(ref => `${ref.unitId}:${ref.kind}:${ref.id}`)).size !== bundle.sourceRefs.length)) throw new Error('Invalid Play source references')
   return bundle
 }
 

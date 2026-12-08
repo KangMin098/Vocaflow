@@ -10,6 +10,7 @@ import { PLAY_APP_PATH } from '@/lib/brand'
 import { PlayLearningPlan } from './PlayLearningPlan'
 import { PlayCurriculumPreview } from './PlayCurriculumPreview'
 import { PlayAccessibilitySettings } from './PlayAccessibilitySettings'
+import { PlayGuardianWorksheets } from './PlayGuardianWorksheets'
 import './play-guardian-planning.css'
 
 /** Every report is projected from server receipts; none is a stored mastery summary. */
@@ -23,6 +24,7 @@ export function PlayGuardianExpansion({bindings,rewards}: {bindings:PlayExpansio
     <PlayAccessibilitySettings />
     <PlayLearningPlan state={bindings.learningSchedule} onSave={bindings.onSaveSchedule}/>
     <PlayCurriculumPreview preview={bindings.curriculumPreview} currentUnitId={bindings.currentUnitId}/>
+    <PlayGuardianWorksheets key={bindings.childId} childId={bindings.childId} state={bindings.worksheets} onReload={bindings.onReloadWorksheets}/>
     <section><h3>이번 달 소리 발자국</h3>{month?<><p>{month.from} – {month.to} · 한국 시간</p><p>첫 퀴즈에서 스스로 고른 낱말 {month.independentCorrectWords.length}개 · 코스 {month.completedCourses}개 · 끝까지 읽은 책 {month.finishedBooks}권</p><p>보거나 재생한 기록은 독립 정답과 합산하지 않습니다.</p></>:<p>월간 기록을 아직 확인하지 못했습니다.</p>}</section>
     <section><h3>학습 달력</h3><ul className="play-month-calendar">{calendar.map(day=><li key={day.date}><time dateTime={day.date}>{day.date.slice(-2)}일</time><br/>코스 {day.completedCourses}<br/>책 {day.finishedBooks}</li>)}</ul>{!calendar.length&&<p>확인된 날짜 기록이 없습니다.</p>}</section>
     <section><h3>그림 낱말과 첫 응답</h3><ul>{bindings.words.map(word=><li key={word.word}><span lang="en">{word.word}</span> · {word.ko} · {independentlySelected.has(word.word)?'이달·지난주 첫 퀴즈에서 스스로 고름':'그림과 소리로 만나는 낱말'}</li>)}</ul><p>철자 정답·기억 상태의 근거가 없는 낱말은 그 상태를 추정해 표시하지 않습니다.</p></section>

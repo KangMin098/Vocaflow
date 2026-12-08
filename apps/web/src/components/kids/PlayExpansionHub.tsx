@@ -14,6 +14,7 @@ import { track } from '@/lib/analytics/client'
 import './PlayExpansionHub.css'
 import type { PlayGuardianPreview } from '@/lib/play-content/guardian-preview'
 import type { PlayLearningSchedule, PlayLearningScheduleState } from '@/app/kids/_data/learning-schedule'
+import type { PlayWorksheetState } from '@/app/kids/_data/worksheets-server'
 
 export interface PlayExpansionBindings {
   childId: string
@@ -26,6 +27,8 @@ export interface PlayExpansionBindings {
   curriculumPreview?: PlayGuardianPreview[]
   learningSchedule?: PlayLearningScheduleState
   onSaveSchedule?: (input: PlayLearningSchedule) => Promise<PlayLearningScheduleState>
+  worksheets?: PlayWorksheetState
+  onReloadWorksheets?: () => Promise<PlayWorksheetState>
   onFavorite: (id: string, favorite: boolean) => Promise<PlayExpansionState>
   onPraise: (kind: 'sun'|'heart'|'hug', requestId: string) => Promise<PlayExpansionState>
   onOpenPraise: (id: string) => Promise<PlayExpansionState>

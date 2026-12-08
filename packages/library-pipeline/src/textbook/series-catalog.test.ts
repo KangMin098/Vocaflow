@@ -101,7 +101,11 @@ describe('계단이 정본 눈금을 벗어나지 않는다', () => {
   it('모든 단이 유형을 하나 이상 갖는다 — 빈 단은 빈 권이 된다', () => {
     for (const s of SERIES_CATALOG) {
       for (const r of s.rungs) {
-        expect(r.types.length, `${s.brand} ${r.step}단에 유형이 없다`).toBeGreaterThan(0)
+        if (s.id === 'everyen-play') {
+          // Native tracing/matching sheets are not bank questions; never invent bank inventory.
+          expect(r.vLevels).toEqual([0])
+          expect(r.types).toEqual([])
+        } else expect(r.types.length, `${s.brand} ${r.step}단에 유형이 없다`).toBeGreaterThan(0)
       }
     }
   })

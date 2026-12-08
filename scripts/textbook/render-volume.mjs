@@ -32,6 +32,10 @@ const arg = (n) => {
 const BAND = Number(arg('band') ?? 5)
 // 어느 시리즈의 권인가. 기본은 독해 — 옛 명령이 그대로 돈다.
 const SERIES = arg('series') ?? 'reading'
+if (SERIES === 'everyen-play') {
+  console.error('Play V0는 문항 은행 조판 대신 기존 교재 공장의 두 장 어댑터를 사용합니다: tsx --tsconfig apps/web/tsconfig.json scripts/textbook/play-worksheet.mts preview --unit sky-things. 검수·발행은 /admin/csat/press 에서 합니다.')
+  process.exit(1)
+}
 const OUT = arg('out') ?? `volume-v${BAND}.html`
 // ⚠️ **기본값이 false 여야 게이트다.** 해설이 빠졌거나 자동 검수가 떨어진 권은 조판물을
 //   내지 않는다(실측 2026-09-12 이전에는 전부 그냥 나왔다). 그래도 내야 할 때만 이 플래그로

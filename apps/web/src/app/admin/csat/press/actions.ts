@@ -27,6 +27,7 @@ import { requireAdmin } from '@/lib/auth/require-admin'
 import { recordApproval } from '@/lib/csat/approvals'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { seriesHasContents } from '@/lib/textbook/volume-contents'
+import { inspectPlayWorksheetPress } from '@/lib/play-worksheets/press-server'
 
 export interface PublishResult {
   ok: boolean
@@ -54,7 +55,7 @@ export async function decideVolumeAction(
     .from('textbook_volume_renders')
     .select(
       'band, series, volume_title, items, auto_passed, auto_total, ' +
-        'explained_batch, explained_rule, brand_fingerprint, colophon',
+      'explained_batch, explained_rule, brand_fingerprint, colophon, failed_checks',
     )
     .eq('series', series)
     .eq('band', band)
@@ -70,6 +71,7 @@ export async function decideVolumeAction(
     ?.review?.personaReview ?? null
 
   const verdict = judgePressGate({
+    ...(series === 'everyen-play' ? { worksheet: { ...await inspectPlayWorksheetPress(r.colophon), failedChecks: r.failed_checks } } : {}),
     series,
     band,
     items,
@@ -81,7 +83,7 @@ export async function decideVolumeAction(
     autoPassed: Number(r.auto_passed ?? 0),
     autoTotal: Number(r.auto_total ?? 0),
     brandCurrent: r.brand_fingerprint === brandFingerprint(),
-    hasContents: seriesHasContents(series),
+    hasContents: series === 'everyen-play' ? Array.isArray((r.colophon as {playWorksheet?:{units?:unknown[]}}|null)?.playWorksheet?.units) : seriesHasContents(series),
     publishStatus: null,
   })
 
@@ -131,11 +133,17 @@ export async function decideVolumeAction(
   }
   if (decision === 'approved') patch.published_at = new Date().toISOString()
 
-  const upd = await db
+  const updateQuery = db
     .from('textbook_volume_renders')
     .update(patch)
     .eq('series', series)
     .eq('band', band)
+  const casUpdate = series === 'everyen-play'
+    ? updateQuery.eq('colophon', JSON.stringify(r.colophon)).eq('brand_fingerprint', r.brand_fingerprint)
+    : updateQuery
+  const upd = series === 'everyen-play'
+    ? await (decision === 'approved' ? casUpdate.eq('failed_checks', '{}').eq('auto_passed', r.auto_passed).eq('auto_total', r.auto_total) : casUpdate).select('series,band')
+    : await casUpdate
 
   if (upd.error) {
     // 승인 기록은 남았는데 상태가 안 바뀐 상태다 — **그 사실을 숨기지 않는다.**
@@ -143,6 +151,9 @@ export async function decideVolumeAction(
       ok: false,
       says: `승인은 기록됐는데 조판 기록을 못 고쳤다: ${upd.error.message}. 마이그레이션 20260923060200 이 적용됐는지 본다`,
     }
+  }
+  if (series === 'everyen-play' && (!Array.isArray(upd.data) || upd.data.length !== 1)) {
+    return { ok: false, says: '승인 기록은 남았지만 워크시트 원문이나 규격이 검사 뒤 바뀌어 발행 상태를 바꾸지 않았습니다. 현재 개정을 다시 확인하세요.' }
   }
 
   revalidatePath('/admin/csat/press')

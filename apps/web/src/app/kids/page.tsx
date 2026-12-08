@@ -13,6 +13,8 @@ import { activityWords } from '@/components/kids/contracts'
 import { projectGuardianPreview } from '@/lib/play-content/guardian-preview'
 import { loadPlayLearningSchedule } from './_data/learning-schedule-server'
 import { savePlayLearningSchedule } from './_data/learning-schedule-actions'
+import { loadPlayWorksheets } from './_data/worksheets-server'
+import { reloadPlayWorksheets } from './_data/worksheets-actions'
 
 export default async function KidsPage() {
   const account = await loadKidsAccount()
@@ -35,6 +37,7 @@ export default async function KidsPage() {
     currentUnitId: curriculum?.unitId ?? null,
     curriculumPreview: previewCourses.length ? projectGuardianPreview({ ...publicCatalog, courses: previewCourses }) : [],
     learningSchedule: await loadPlayLearningSchedule(child), onSaveSchedule: savePlayLearningSchedule.bind(null, child),
+    worksheets: await loadPlayWorksheets(child), onReloadWorksheets: reloadPlayWorksheets.bind(null, child),
     onFavorite: setPlayBookFavorite.bind(null,child), onPraise: sendPlayPraise.bind(null,child), onOpenPraise: openPlayPraise.bind(null,child),
     onLoadAssessment: loadPlayAssessment.bind(null,child), onSubmitAssessment: submitPlayAssessment.bind(null,child), onLevel: setPlayLevel.bind(null,child),
   } : undefined

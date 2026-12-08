@@ -17,6 +17,8 @@
 
 /** 한 권의 조판 게이트 입력. 어디서 읽었는지는 호출자 몫이다. */
 export interface PressGateInput {
+  /** Play uses actual sheet/guide/print checks, never fabricated question/persona totals. */
+  worksheet?: { valid: boolean; issues: string[]; failedChecks?: unknown }
   series: string
   band: number
   /** 지면에 실릴 문항 수. */
@@ -62,6 +64,18 @@ export interface PressGateVerdict {
 export function judgePressGate(v: PressGateInput): PressGateVerdict {
   const blockers: string[] = []
   const unmeasured: string[] = []
+  if (v.series === 'everyen-play') {
+    if (v.band !== 0) blockers.push('Play 워크시트는 V0만 발행합니다')
+    if (!v.worksheet) unmeasured.push('Play 워크시트 원문·검수 결속 미확인')
+    else if (!v.worksheet.valid || v.worksheet.issues.length) blockers.push(...(v.worksheet.issues.length ? v.worksheet.issues : ['Play 워크시트 검수 실패']))
+    if (!Array.isArray(v.worksheet?.failedChecks) || v.worksheet.failedChecks.length !== 0) blockers.push('워크시트 자동 검사 실패 기록 또는 미확인')
+    if (!Number.isInteger(v.autoTotal) || v.autoTotal <= 0) unmeasured.push('자동 검사 안 돎')
+    else if (!Number.isInteger(v.autoPassed) || v.autoPassed < 0 || v.autoPassed !== v.autoTotal) blockers.push(`자동 검사 ${v.autoPassed}/${v.autoTotal}`)
+    if (!v.brandCurrent) blockers.push('옛 규격으로 찍힘')
+    if (!v.hasContents) blockers.push('워크시트 유닛 목차 없음')
+    if (v.publishStatus === 'withdrawn') blockers.push('사람이 내린 권')
+    return { blockers, unmeasured, approvable: blockers.length === 0 && unmeasured.length === 0 }
+  }
 
   if (v.missingExplanations > 0) blockers.push(`해설 없는 문항 ${v.missingExplanations}`)
 

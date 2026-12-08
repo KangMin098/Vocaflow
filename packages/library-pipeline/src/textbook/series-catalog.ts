@@ -20,6 +20,8 @@
 //   말한 뒤 조판이 빈 권을 낸다 — 이 저장소가 이미 겪은 사고다.
 
 import type { BrandId } from './brand-catalog'
+import { colorsLight } from '@vocaflow/design-tokens'
+import { audienceRung } from './series-defs/rung'
 import { MARKET_SURVEY_TOTAL } from './market-survey'
 import { SERIES_BRAND, SERIES_SPINE, type SeriesItemType, type SeriesRung } from './series'
 import type { NewSeriesId } from './series-defs/accents'
@@ -36,7 +38,7 @@ import type { SeriesIntent, SeriesOrigin } from './series-lifecycle'
 const ITEMS_PER_VOLUME = 60
 
 /** 기존 세 시리즈 + 브랜드 포트폴리오 28 시리즈(2026-12-05, `series-defs/`). */
-export type SeriesId = 'reading' | 'vocab' | 'syntax' | NewSeriesId
+export type SeriesId = 'reading' | 'vocab' | 'syntax' | 'everyen-play' | NewSeriesId
 
 export interface SeriesDef {
   id: SeriesId
@@ -242,6 +244,12 @@ export const SERIES_CATALOG: readonly SeriesDef[] = [
   ...MIDDLE_SERIES,
   ...HIGH_SERIES,
   ...CSAT_SERIES,
+  {
+    id: 'everyen-play', brand: 'everyEn Play', brandId: 'vocaflow', short: 'PLAY', kind: 'vocab',
+    question: '그림과 낱말을 손으로 연결하는가', marketSeries: null, marketExamples: [],
+    rungs: [audienceRung(1, 0, 'everyEn Play', [], '발행한 Play V0 유닛의 따라 쓰기·그림 잇기 두 장. 문항 은행 재고와 숙달 점수를 만들지 않는다.')],
+    accent: colorsLight.p, intent: 'active', origin: { trigger: 'segment', evidence: 'docs/vocaflow-2.0/PLAY_EXPANSION_DESIGN.md 워크시트 · 유닛당 2장', since: '2026-12-08' }, retiredWhy: null,
+  },
 ] as const
 
 /**
