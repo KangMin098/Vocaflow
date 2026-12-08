@@ -108,6 +108,8 @@ pnpm --filter web exec playwright test tests/e2e/play-expansion.ipad.spec.ts --g
 
 ## 보호자 워크시트 — 기존 교재 공장의 두 쪽 원본
 
+2026-12-08 최종 개발 상태: 정확한 SQL/SHA 승인 후 원자 발행 함수(version `20261208090037`)를 적용하고 기존 UI를 1회 재시도해 30유닛·60쪽을 발행했다. `--expect-published` 실제 보호자 검사에서 30개 원본 SHA/보안 헤더와 세 접근 경계를 통과했다. 과거 실패 승인 1건과 성공 승인 1건은 보존했다. 필요 시 철회/실행 비활성화는 미실행이며 아래의 승인 대기·미실행 문구는 준비 당시 이력이다. 완료된 발행을 반복하지 않는다.
+
 - 30개 메타를 URL의 `.eq(colophon, ...)` 조건에 넣으면 개발 서버 앞단이 HTTP414로 거절한다. `20261208190000_play_worksheet_publication.sql`은 서버 전용 POST RPC에서 전체 JSONB를 비교하고 승인/발행을 원자 저장하는 보정안이다. 새 정확한 SQL/SHA 승인 전 미적용이며 함수가 없으면 UI는 기록을 추가하지 않고 실패한다. 최초 승인 UI 1회에서 남은 승인 1건·rendered 상태는 보존했다. 새 적용 승인 범위에는 기존 UI 1회 재시도(성공 승인 1건 추가)와 체크포인트를 포함한다. 실패 시 기존 UI 철회를 먼저 하고 `worksheet-publication-disable.sql`로 새 함수 실행만 비활성화할 수 있다. 함수·자료·학습 기록은 삭제하지 않는다.
 
 - 읽기 전용 실제 전달 수용은 로컬 서버에서 `node scripts/kids/expansion/live-worksheet-acceptance.cjs --expect-rendered`로 미발행 30개 차단을 확인한다. 별도 승인된 기존 어드민 발행 뒤에는 `--expect-published`로 30개 원본 SHA·비공개 캐시/스크립트 금지·내려받기 헤더를 확인한다. 두 모드 모두 기존 정상 보호자 로그인과 소유 프로필·익명/비소유 경계를 사용하며 발행·학습/프로필 저장은 하지 않는다. Auth 세션 기록은 발생할 수 있다. 계정·쿠키·트레이스를 산출물로 쓰지 않는다. loopback 앱과 개발 프로젝트만 허용하고 `PLAY_ACCEPTANCE_BASE`로 로컬 포트만 바꾼다. 발행 모드는 아직 실행하지 않았다.

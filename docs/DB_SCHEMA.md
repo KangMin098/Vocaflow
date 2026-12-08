@@ -2371,6 +2371,12 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 - `play-expansion-20261208` 전후 체크포인트를 적용 직전·직후 기록했다. 프로필 84행·기존 코스 진행 19행·과정 진행 68행·퀴즈 0행의 기존 열 내용 지문이 같았다. 새 `activity_count`는 기존 행에 모두 5다. 이후 합성 수용 계정 기록은 별도로 추가·보존한다. 신규 표 8개 모두 RLS를 켰고 익명 노출은 없으며, 의도적으로 정책 없는 서버 전용 정답 표는 `no_policy` 진단 수에 포함된다.
 - 활성화는 `PLAY_BUNDLES_ENABLED=1`이며 기본 OFF다. 켠 환경의 DB 실패를 코드 카탈로그로 우회하지 않는다. 관리자 조립은 학습자 전환 플래그와 무관하게 실제 활성 꾸러미를 이어 붙인다. 복구는 새 진입 비활성화·검증한 코드/개정 복귀이며 발행과 학습 기록을 삭제하지 않는다. 낱말 단계·기억 상태·숙달 합계·별 잔액은 저장하지 않는다.
 
+## everyEn Play 워크시트 원자 발행 (2026-12-08 · 개발 DB 승인 적용)
+
+- `20261208190000_play_worksheet_publication.sql` SHA-256 `e25a39568afa259d924bcb7e1690608ba8533fc596afa05c1808ef0368046101`을 정확한 대화 승인 후 MCP `apply_migration`으로 적용했다. 실제 원장 version `20261208090037`, name `play_worksheet_publication`이다.
+- `set_play_worksheet_publication(jsonb,text,integer,integer,text,text,text,timestamptz,jsonb)`은 SECURITY INVOKER·고정 search_path·service_role 전용이다. 기존 표 권한은 확대하지 않는다. 서버 액션의 관리자·현재 파일/원천 검사를 거친 뒤 POST 본문으로 전체 colophon을 보내며, 고정 `everyen-play:0` 행 잠금과 JSONB/브랜드/자동 검사 비교로 동시 변경을 거절한다. 승인 시 빈 실패 배열과 양의 전체 통과를 요구하고 철회 사유는 10자 이상이다. 승인 기록과 상태/colophon.publish 변경은 같은 트랜잭션이므로 실패 시 둘 다 남지 않는다. 기존 history·다른 메타·학습 기록은 보존한다.
+- 실제 개발 발행 후 워크시트 30개는 published, 기본 번들은 `sound-island-launch:3`이다. HTTP414로 남았던 과거 승인 1건과 원자 성공 승인 1건을 보존했다. 정상 보호자 30개 원본 해시/보안 헤더와 익명·비소유 차단을 검증했다. 필요한 복구는 기존 UI 철회 후 승인된 `worksheet-publication-disable.sql`로 새 함수 실행을 비활성화하며 자료·기록·함수는 삭제하지 않는다. 이번에는 복구를 실행하지 않았다.
+
 ## everyEn Play 보호자 학습 계획 (2026-12-08 · 개발 DB 승인 적용)
 
 - 승인 SQL `20261208160000_play_learning_schedule.sql`, SHA-256 `d7b6950d8b00c9e87b6f70889b0e65efee9d12713a6ab7375bc90dbc4d2b33b7`을 MCP `apply_migration`으로 한 번 적용했다. 실제 원장 version `20261208014953`, name `play_learning_schedule`이다. SQL 머리말의 PROPOSED는 승인 전 원문이며 승인 바이트를 보존한다.
