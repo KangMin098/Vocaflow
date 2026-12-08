@@ -12,13 +12,18 @@ import { KIDS_COURSES } from '../../../src/app/kids/_data/catalog'
 import type { PlayExpansionBindings } from '../../../src/components/kids/PlayExpansionHub'
 import { PLAY_PICNIC_STORY } from '../../../src/lib/play-content/stories'
 import { CONTENT_WORDS } from '../../../src/app/kids/_data/content-words'
+import islandOne from '../../../../../scripts/kids/expansion/island-one.bundle.json'
+import { validatePlayBundle } from '../../../src/app/kids/_data/bundles'
+import { activityWords } from '../../../src/components/kids/contracts'
 import { projectKidsRewards } from '../../../src/app/kids/_data/rewards'
 import { projectPlayMagazine } from '../../../src/app/kids/_data/magazine'
 import type { KidsActivity, KidsAttempt, KidsCourse, KidsUnitQuiz as PublicQuiz } from '../../../src/components/kids/contracts'
 
-type Scene = { activity: string } | { space: PlaySpaceKind } | { home: true; missionDays?: number; missionToday?: boolean } | { factory: true }
+type Scene = { activity: string } | { space: PlaySpaceKind; unitChants?: boolean } | { home: true; missionDays?: number; missionToday?: boolean } | { factory: true }
 type Fixture = { attempts: KidsAttempt[]; played: string[]; errors: string[]; closed: number; media?: { src: string; state: string; ready: number }[]; factory?: { courses: KidsCourse[]; quiz: PublicQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: Scene) => void }
 declare global { interface Window { playExpansionFixture: Fixture } }
+const chantBundle = validatePlayBundle(islandOne)
+const chantWords = [...new Map(chantBundle.courses.flatMap(course => course.activities.flatMap(activityWords)).map(word => [word.word, word])).values()]
 const fixture = window.playExpansionFixture
 const nativePlay = HTMLMediaElement.prototype.play
 HTMLMediaElement.prototype.play = function () { const src = this.currentSrc || this.src; const media = { src: new URL(src, location.href).pathname, state: 'requested', ready: this.readyState }; (fixture.media ??= []).push(media); this.addEventListener('pause', () => { media.state = 'paused'; media.ready = this.readyState }); return nativePlay.call(this).then(() => { media.state = 'playing'; media.ready = this.readyState; fixture.played.push(new URL(src, location.href).pathname) }, error => { media.state = error.name; media.ready = this.readyState; if (!(error instanceof Error || error instanceof DOMException) || error.name !== 'AbortError') fixture.errors.push(`${new URL(src, location.href).pathname}:${error.name}`); throw error }) }
@@ -60,7 +65,7 @@ function SceneView({ scene }: { scene: Scene }) {
     const rewards = rewardState ? { state: rewardState, onReload: async () => rewardState, onPurchase: async () => rewardState, onEquip: async () => rewardState, onSetLimit: async () => rewardState } : undefined
     return <KidsHome availability={{ course, reason: 'ready' }} profiles={[{ id: 'fixture-child', name: '검증', avatar: 'seed' }]} selectedProfileId="fixture-child" initialProgress={scene.missionToday ? course.activities.length : 0} curriculum={scene.missionDays === undefined ? undefined : curriculum} rewards={rewards} expansion={bindings} library={magazineBooks} />
   }
-  return <main className="kids-world"><PlaySpaces kind={scene.space} words={scene.space === 'theater' ? reviewedFixtureWords : [sun, moon]} books={[{ courseId: KIDS_COURSES[0].id, revision: KIDS_COURSES[0].revision, activity: KIDS_COURSES[0].activities.find(activity => activity.kind === 'book')! }]} completedUnitIds={['unit-1', 'unit-2']} praise={[{ id: 'fixture-praise', kind: 'heart', createdAt: '2026-12-08T00:00:00Z', openedAt: null }]} play={say} stop={stop} onClose={() => { fixture.closed += 1; setClosed(true) }} onOpenPraise={async () => {}} audioRecovery={recovery} /></main>
+  return <main className="kids-world"><PlaySpaces kind={scene.space} units={scene.unitChants ? chantBundle.units : undefined} currentUnitId={scene.unitChants ? 'my-room' : undefined} words={scene.unitChants ? chantWords : scene.space === 'theater' ? reviewedFixtureWords : [sun, moon]} books={[{ courseId: KIDS_COURSES[0].id, revision: KIDS_COURSES[0].revision, activity: KIDS_COURSES[0].activities.find(activity => activity.kind === 'book')! }]} completedUnitIds={['unit-1', 'unit-2']} praise={[{ id: 'fixture-praise', kind: 'heart', createdAt: '2026-12-08T00:00:00Z', openedAt: null }]} play={say} stop={stop} onClose={() => { fixture.closed += 1; setClosed(true) }} onOpenPraise={async () => {}} audioRecovery={recovery} /></main>
 }
 
 /** This traverses five authored days immediately for UI QA, never the real daily progress gate. */

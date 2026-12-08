@@ -15,8 +15,8 @@ let origin: string, server: Server
 let script: string, css: string
 test.use({ trace: 'off', video: 'off', screenshot: 'only-on-failure' })
 type HomeScene = { home: true; missionDays?: number; missionToday?: boolean }
-type Observation = { attempts: { kind: string; activityId: string }[]; played: string[]; errors: string[]; closed: number; factory?: { courses: KidsCourse[]; quiz: KidsUnitQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: { activity: string } | { space: string } | HomeScene | { factory: true }) => void }
-async function mount(page: Page, scene: { activity: string } | { space: string } | HomeScene | { factory: true }) { await page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.mount(value), scene) }
+type Observation = { attempts: { kind: string; activityId: string }[]; played: string[]; errors: string[]; closed: number; factory?: { courses: KidsCourse[]; quiz: KidsUnitQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: { activity: string } | { space: string; unitChants?: boolean } | HomeScene | { factory: true }) => void }
+async function mount(page: Page, scene: { activity: string } | { space: string; unitChants?: boolean } | HomeScene | { factory: true }) { await page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.mount(value), scene) }
 test.beforeAll(async () => {
   // Native WebKit media requests need a real HTTP source, including byte ranges.
   // Only committed public child media is exposed on an ephemeral loopback port.
@@ -169,11 +169,55 @@ test('six spaces: authored content, three separate games and home return', async
     if (space === 'games') for (const label of ['짝 뒤집기 놀이', '낱말 낚시 놀이', '그림 빙고 놀이']) { await page.getByRole('button', { name: label }).click(); await expect(page.locator('.play-game-board')).toBeVisible(); await page.getByRole('button', { name: '목록으로' }).click() }
     if (space === 'inbox') { await page.getByRole('button', { name: '새 칭찬 편지' }).click(); await expect(page.locator('[data-opened=true]')).toHaveCount(1) }
     await expect(page.getByRole('button', { name: '홈으로', exact: true })).toBeInViewport()
-    if (space === 'games' || space === 'theater') await page.screenshot({ path: info.outputPath(`space-${space}.png`) })
+    if (space === 'games' || space === 'theater' || space === 'chant') await page.screenshot({ path: info.outputPath(`space-${space}.png`) })
     await page.getByRole('button', { name: '홈으로', exact: true }).click(); await expect(page.locator('dialog')).toHaveCount(0)
   }
   expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.errors)).toEqual([])
   expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.close({ runBeforeUnload: false })
+})
+
+test('unit chant shelf: all 30 topics, complete word groups, keyboard and no learning writes', async ({ page }, info) => {
+  const observation = await setup(page)
+  await mount(page, { space: 'chant', unitChants: true })
+  await expect(page.getByRole('list', { name: '박자에 맞춰 낱말 말하기' })).toBeVisible()
+  await expect(page.getByRole('listitem', { name: '가방 듣기', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: '박자에 맞춰 다음 낱말 듣기' }).click()
+  await expect(page.locator('[data-visited=true]')).toHaveCount(1)
+  await page.getByRole('button', { name: '다음 낱말 묶음', exact: true }).click()
+  await expect(page.locator('[data-visited=true]')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '박자에 맞춰 다음 낱말 듣기' })).toBeFocused()
+  await page.getByRole('button', { name: '다른 유닛 챈트 고르기' }).click()
+  const seen = new Set<string>()
+  for (let index = 0; index < 5; index++) {
+    await expect(page.locator('.play-chant-record')).toHaveCount(6)
+    for (const id of await page.locator('.play-chant-record').evaluateAll(elements => elements.map(element => element.getAttribute('data-unit')!))) seen.add(id)
+    for (const control of await page.locator('.play-chant-library button').all()) {
+      await expect(control).toBeInViewport()
+      const bounds = await control.boundingBox(); expect(bounds!.width).toBeGreaterThanOrEqual(64); expect(bounds!.height).toBeGreaterThanOrEqual(64)
+    }
+    if (index === 0) {
+      await page.evaluate(async () => { const urls = [...document.querySelectorAll<HTMLElement>('.kids-word-picture')].map(element => element.style.backgroundImage.slice(5, -2)); await Promise.all([...new Set(urls)].map(src => { const picture = new Image(); picture.src = src; return picture.decode() })) })
+      await page.screenshot({ path: info.outputPath('chant-topic-shelf.png') })
+    }
+    if (index < 4) await page.getByRole('button', { name: '다음 챈트 선반' }).click()
+  }
+  expect(seen.size).toBe(30)
+  const last = page.getByRole('button', { name: '소리 섬 되짚기 챈트 듣기' })
+  await last.focus(); await page.keyboard.press('Enter')
+  await expect(page.getByRole('button', { name: '박자에 맞춰 다음 낱말 듣기' })).toBeFocused()
+  await page.getByRole('button', { name: '다음 낱말 묶음' }).click()
+  for (let index = 0; index < 3; index++) await page.getByRole('button', { name: '박자에 맞춰 다음 낱말 듣기' }).click()
+  await expect(page.getByRole('button', { name: '다음 활동', exact: true })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { playExpansionFixture: Observation & { media: { state: string }[] } }).playExpansionFixture.media.filter(item => item.state === 'playing').length)).toBeGreaterThan(0)
+  await page.screenshot({ path: info.outputPath('chant-unit-player.png') })
+  await page.getByRole('button', { name: '다음 활동', exact: true }).click()
+  await expect(page.locator('.play-chant-record')).toHaveCount(6)
+  await expect(page.getByRole('button', { name: '소리 섬 되짚기 챈트 듣기' })).toBeFocused()
+  expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts)).toEqual([])
+  expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.getByRole('button', { name: '홈으로', exact: true }).click()
+  await expect(page.locator('dialog')).toHaveCount(0)
   await page.close({ runBeforeUnload: false })
 })
 

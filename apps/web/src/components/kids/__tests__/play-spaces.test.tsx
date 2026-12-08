@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ExposureGame, PlaySpaces, type PlaySpacesProps } from '../PlaySpaces'
 import type { KidsWord } from '../contracts'
 import { PLAY_PICNIC_STORY } from '@/lib/play-content/stories'
+vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
 
 const audio = '/kids/media/test/word.wav'
 const words: KidsWord[] = [{ word: 'sun', ko: '해', kind: 'shape', value: 'sun', audio }, { word: 'moon', ko: '달', kind: 'shape', value: 'moon', audio }, { word: 'star', ko: '별', kind: 'shape', value: 'star', audio }, { word: 'box', ko: '상자', kind: 'shape', value: 'box', audio }]
@@ -19,6 +20,19 @@ function button(label: string) { const element = Array.from(host.querySelectorAl
 function click(label: string) { act(() => button(label).click()) }
 
 describe('separate learning spaces', () => {
+  it('uses the current source unit for free chants instead of the global first words', () => {
+    const units = [{ id: 'first', title: 'first', courseIds: [], quizId: 'first-q', wordIds: ['sun','moon'] }, { id: 'current', title: 'current', courseIds: [], quizId: 'current-q', wordIds: ['star','box'] }]
+    render(<PlaySpaces {...props} kind="chant" units={units} currentUnitId="current" />)
+    expect(button('별 듣기')).toBeTruthy(); expect(button('상자 듣기')).toBeTruthy()
+    expect(host.querySelector('[aria-label="해 듣기"]')).toBeNull()
+    click('다른 유닛 챈트 고르기'); expect(button('first 챈트 듣기')).toBeTruthy()
+  })
+  it('never substitutes global words for an explicit empty or wholly unsafe unit list', () => {
+    render(<PlaySpaces {...props} kind="chant" units={[]} />)
+    expect(host.querySelector('.play-exposure-cards')).toBeNull(); expect(host.querySelector('[role=status]')).toBeTruthy()
+    render(<PlaySpaces {...props} kind="chant" units={[{ id: 'unsafe', title: 'unsafe', courseIds: [], quizId: 'unsafe-q', wordIds: ['sun','missing'] }]} />)
+    expect(host.querySelector('.play-exposure-cards')).toBeNull()
+  })
   it.each(['theater', 'chant', 'words', 'games', 'stickers', 'inbox'] as const)('%s opens an accessible nonempty space with gesture audio and home', kind => {
     render(<PlaySpaces {...props} kind={kind} audioRecovery={<button aria-label="소리 다시 준비">소리</button>} />)
     expect(host.querySelector('dialog')?.open).toBe(true)
