@@ -1,0 +1,55 @@
+{
+  "unitId": "big-small",
+  "unitRevision": "unit-d1b36543c5ace63b65eb6376",
+  "artifactRevision": "s1-r2",
+  "specSha256": "8365d20a386ac331acb449fcf911a83367266a341085a43c3171259403d89ec9",
+  "htmlSha256": "49cf6708bdbb1b758dbbed0a4e0418e49363393351d141fe097578466c2c2445",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/big-small-s1-r2.html",
+  "parentGuide": "첫 장은 big, small의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: big–큰, small–작은, tree–나무. 안내: 좋아하는 것을 크게 하나 그려 봐요. / 같은 것을 작게 하나 그리고 크기를 이야기해요. / 큰 나무나 작은 나무를 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "big-small",
+    "unitRevision": "unit-d1b36543c5ace63b65eb6376",
+    "artifactRevision": "s1-r2",
+    "title": "크고 작은 세상 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "big",
+      "small",
+      "tree"
+    ],
+    "traceWords": [
+      "big",
+      "small"
+    ],
+    "matchWords": [],
+    "labels": {
+      "big": "큰",
+      "small": "작은",
+      "tree": "나무"
+    },
+    "createPrompts": [
+      "좋아하는 것을 크게 하나 그려 봐요.",
+      "같은 것을 작게 하나 그리고 크기를 이야기해요.",
+      "큰 나무나 작은 나무를 자유롭게 그려 봐요."
+    ]
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/offline_contract_audit",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "실제 PDF 두 쪽에서 big·small 모델과 각각 두 번의 점선·자유 줄을 확인했다. 둘째 장은 먼저 크게 그린 것과 같은 것을 작게 그리도록 해 비교 기준이 있고 나무는 자유 크기로 그리므로 정해진 외형을 답으로 강요하지 않는다. unique_match는 잇기 정답 없이 세 그림 자유 창작·무채점으로 확인한 해당 없음 검토다. small 점선 끝·한글 지시·세 칸·푸터에 잘림이 없었다. big·small·tree는 원본 V0 및 2026-12-08 읽기 전용 kid_safe 참 증거와 일치한다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+    "specSha256": "8365d20a386ac331acb449fcf911a83367266a341085a43c3171259403d89ec9",
+    "htmlSha256": "49cf6708bdbb1b758dbbed0a4e0418e49363393351d141fe097578466c2c2445"
+  }
+}

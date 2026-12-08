@@ -1,0 +1,55 @@
+{
+  "unitId": "family-trip",
+  "unitRevision": "unit-05228a901ea483a29f196876",
+  "artifactRevision": "s1-r2",
+  "specSha256": "57f94c3b33b1e130a813384bc1aeabbaad176821ae01f9873af0fb2fa6542eb3",
+  "htmlSha256": "e67be14e3b38d1dc42012d5d602fdcc84a830435437104b358d8b9e7a99016bb",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/family-trip-s1-r2.html",
+  "parentGuide": "첫 장은 family, mom의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: family–가족, mom–엄마, dad–아빠. 안내: 함께 나들이하고 싶은 실제나 상상 속 사람을 그려요. / 엄마라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요. / 아빠라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "family-trip",
+    "unitRevision": "unit-05228a901ea483a29f196876",
+    "artifactRevision": "s1-r2",
+    "title": "가족 나들이 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "family",
+      "mom",
+      "dad"
+    ],
+    "traceWords": [
+      "family",
+      "mom"
+    ],
+    "matchWords": [],
+    "labels": {
+      "family": "가족",
+      "mom": "엄마",
+      "dad": "아빠"
+    },
+    "createPrompts": [
+      "함께 나들이하고 싶은 실제나 상상 속 사람을 그려요.",
+      "엄마라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요.",
+      "아빠라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요."
+    ]
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/worksheet_content_review_b",
+    "specSha256": "57f94c3b33b1e130a813384bc1aeabbaad176821ae01f9873af0fb2fa6542eb3",
+    "htmlSha256": "e67be14e3b38d1dc42012d5d602fdcc84a830435437104b358d8b9e7a99016bb",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "The family task allows real or imagined people for an outing. The mom and dad tasks ask children to say the word and draw a destination, explicitly allowing them not to draw a particular person. The activity does not require two parents or disclosure of actual family members. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+  }
+}

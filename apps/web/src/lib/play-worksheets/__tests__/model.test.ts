@@ -38,6 +38,7 @@ describe('native Play worksheets in the textbook admission path',()=>{
   expect(()=>validatePlayWorksheetEntry({...entry,review:{...entry.review,reviewerId:entry.review.producerId}})).toThrow('review')
   expect(()=>validatePlayWorksheetEntry({...entry,review:{...entry.review,htmlSha256:'0'.repeat(64)}})).toThrow('review')
   expect(()=>validatePlayWorksheetEntry({...entry,review:{...entry.review,checks:{...entry.review.checks,print_layout:false}}})).toThrow('review')
+  for(const notes of ['broken ??? unreadable review evidence','broken \uFFFD unreadable review evidence'])expect(()=>validatePlayWorksheetEntry({...entry,review:{...entry.review,notes}})).toThrow('review')
   expect(()=>validatePlayWorksheetEntry({...entry,parentGuide:''})).toThrow('guide')
   expect(()=>validatePlayWorksheetEntry({...entry,parentGuide:entry.parentGuide.replace('sun–해','sun–달')})).toThrow('guide')
   expect(playWorksheetParentGuide({...entry.spec,traceWords:['star','moon']})).toContain('star, moon')

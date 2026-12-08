@@ -8,6 +8,31 @@ import { playWorksheetUnitRevision, worksheetHash, validatePlayWorksheetEntry, v
 import { validatePlayBundle } from '../../apps/web/src/app/kids/_data/bundles'
 import { buildPlayWorksheetDraft, type PlayWorksheetPlan } from '../../apps/web/src/lib/play-worksheets/drafts'
 const args=process.argv.slice(2)
+if(args[0]==='reviewed'){
+ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),directory=path.join(root,'apps/web/content/play-worksheets')
+ const at=args.indexOf('--revision'),revision=at<0?'s1-r2':args[at+1]
+ if(typeof revision!=='string'||!/^[a-z0-9][a-z0-9-]{0,39}$/.test(revision))throw new Error('--revision requires a valid artifact revision')
+ const reviewPaths=args.flatMap((arg,index)=>arg==='--reviews'?[args[index+1]]:[])
+ if(!reviewPaths.length||reviewPaths.some(file=>!file||file.startsWith('--')))throw new Error('--reviews <independent.json> required')
+ const reviews=reviewPaths.flatMap(file=>{const document=JSON.parse(readFileSync(path.resolve(file),'utf8'));if(!Array.isArray(document.entries))throw new Error('Review entries missing');return document.entries}) as {unitId:string;review:unknown}[]
+ const bundle=validatePlayBundle(JSON.parse(readFileSync(path.join(root,'scripts/kids/expansion/island-one.bundle.json'),'utf8')))
+ if(reviews.length!==bundle.units.length||new Set(reviews.map(row=>row.unitId)).size!==reviews.length||reviews.some(row=>!bundle.units.some(unit=>unit.id===row.unitId)))throw new Error('Exactly one independent review per source unit required')
+ const entries=bundle.units.map(unit=>{
+  const draft=JSON.parse(readFileSync(path.join(directory,`${unit.id}-${revision}.draft.json`),'utf8'))
+  const entry=validatePlayWorksheetEntry({...draft,review:reviews.find(row=>row.unitId===unit.id)!.review})
+  const quiz=bundle.quizzes.find(quiz=>quiz.id===unit.quizId)!
+  if(entry.unitRevision!==playWorksheetUnitRevision(unit,bundle.courses,quiz)||entry.spec.words.some(word=>!unit.wordIds.includes(word)))throw new Error('Reviewed source changed')
+  validatePlayWorksheetHtml(entry,readFileSync(path.join(directory,path.basename(entry.htmlPath)),'utf8'))
+  return entry
+ })
+ const files=entries.map(entry=>[path.join(directory,`${entry.unitId}-${revision}.reviewed.json`),JSON.stringify(entry,null,2)+'\n'])
+ files.push([path.join(directory,`island-one-${revision}.reviewed.json`),JSON.stringify({bundle:{id:bundle.id,revision:bundle.revision,sha256:worksheetHash(bundle)},playWorksheet:{schemaVersion:1,units:entries},published:false},null,2)+'\n'])
+ const withoutNotes=(value:string)=>worksheetHash(JSON.parse(value,(key,item)=>key==='notes'?'':item))
+ for(const [file,content] of files)if(existsSync(file)&&readFileSync(file,'utf8')!==content&&(!args.includes('--refresh-review-notes')||withoutNotes(readFileSync(file,'utf8'))!==withoutNotes(content)))throw new Error(`Existing review bytes differ: ${path.basename(file)}`)
+ for(const [file,content] of files){if(!existsSync(file))writeFileSync(file,content,{flag:'wx'});else if(readFileSync(file,'utf8')!==content)writeFileSync(file,content,'utf8')}
+ console.log(JSON.stringify({status:'ai-reviewed-local',units:entries.length,files:files.length,published:false,dbWrites:'not_performed'}))
+ process.exit(0)
+}
 if(args[0]==='batch'){
  const at=args.indexOf('--revision'),revision=at<0?'s1-r2':args[at+1]
  if(typeof revision!=='string'||! /^[a-z0-9][a-z0-9-]{0,39}$/.test(revision))throw new Error('--revision requires a valid artifact revision')

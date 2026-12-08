@@ -1,0 +1,55 @@
+{
+  "unitId": "animal-homes",
+  "unitRevision": "unit-19deddcf5b8d9e717e47a16c",
+  "artifactRevision": "s1-r2",
+  "specSha256": "0890a6040e28876054216723ba7d9005df02a88969150b58c044846ae02a4084",
+  "htmlSha256": "76a3fef037fb4c6a1c91a7c29f28b7bda03fe8f417201330e8f1faf46580a67b",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/animal-homes-s1-r2.html",
+  "parentGuide": "첫 장은 horse, mouse의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: horse–말, mouse–생쥐, cat–고양이. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "animal-homes",
+    "unitRevision": "unit-19deddcf5b8d9e717e47a16c",
+    "artifactRevision": "s1-r2",
+    "title": "동물의 집 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "horse",
+      "mouse",
+      "cat"
+    ],
+    "traceWords": [
+      "horse",
+      "mouse"
+    ],
+    "matchWords": [
+      "mouse",
+      "cat",
+      "horse"
+    ],
+    "labels": {
+      "horse": "말",
+      "mouse": "생쥐",
+      "cat": "고양이"
+    },
+    "createPrompts": []
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/offline_contract_audit",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "실제 PDF 두 쪽에서 horse·mouse의 점선이 각각 두 번이고 자유 줄도 있음을 확인했다. 긴 주둥이·갈기의 말, 둥근 귀와 가는 수염·꼬리의 생쥐, 뾰족한 귀의 고양이는 구별되며 둘째 장 생쥐·고양이·말 순서의 답이 유일하다. horse와 mouse의 두 번째 점선도 잘리지 않고 한글 지시·여백·푸터가 유지된다. 세 단어는 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거의 승인어다. 노출 활동 안내와 무숙달 채점 계약을 확인했다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증과 구별한다.",
+    "specSha256": "0890a6040e28876054216723ba7d9005df02a88969150b58c044846ae02a4084",
+    "htmlSha256": "76a3fef037fb4c6a1c91a7c29f28b7bda03fe8f417201330e8f1faf46580a67b"
+  }
+}

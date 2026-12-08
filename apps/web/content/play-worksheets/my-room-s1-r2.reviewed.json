@@ -1,0 +1,55 @@
+{
+  "unitId": "my-room",
+  "unitRevision": "unit-2991631a25d05ac2e998620b",
+  "artifactRevision": "s1-r2",
+  "specSha256": "76c5f92f8a58e2cf16e81f035183dc641e635a299d14d72dbacabdad0ee76a88",
+  "htmlSha256": "47becb24261020a477aa280d6a7bd0940c12249310b4a36d3c53205b462ec4a4",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/my-room-s1-r2.html",
+  "parentGuide": "첫 장은 bag, bed의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bag–가방, bed–침대, box–상자. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "my-room",
+    "unitRevision": "unit-2991631a25d05ac2e998620b",
+    "artifactRevision": "s1-r2",
+    "title": "내 방에서 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "bag",
+      "bed",
+      "box"
+    ],
+    "traceWords": [
+      "bag",
+      "bed"
+    ],
+    "matchWords": [
+      "bed",
+      "box",
+      "bag"
+    ],
+    "labels": {
+      "bag": "가방",
+      "bed": "침대",
+      "box": "상자"
+    },
+    "createPrompts": []
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/offline_contract_audit",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "실제 PDF 두 쪽에서 bag·bed 점선이 각각 두 번이며 자유 줄도 따로 있고 영문·한글 뜻이 대응함을 확인했다. 손잡이 달린 가방·침대·닫힌 상자 그림은 구별되며 둘째 장 침대·상자·가방의 비정렬 배치라 답이 유일하다. 연결 점·그림·하단 지시·푸터에 잘림이 없다. 세 단어는 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거의 승인어다. 활동을 노출로 설명하고 숙달 점수로 저장하지 않는 보호자 안내를 읽었다. 이것은 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증이 아니다.",
+    "specSha256": "76c5f92f8a58e2cf16e81f035183dc641e635a299d14d72dbacabdad0ee76a88",
+    "htmlSha256": "47becb24261020a477aa280d6a7bd0940c12249310b4a36d3c53205b462ec4a4"
+  }
+}
