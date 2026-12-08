@@ -6,6 +6,12 @@ import { createClient } from '@/lib/supabase/server'
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn() }))
+// This contract test owns its reviewed catalog, regardless of the local DB rollout flag.
+vi.mock('@/app/kids/_data/bundle-server', async () => {
+  const { KIDS_COURSES, KIDS_UNITS } = await import('@/app/kids/_data/catalog')
+  const { KIDS_UNIT_QUIZZES } = await import('@/app/kids/_data/quiz-catalog')
+  return { loadPlayCatalog: vi.fn().mockResolvedValue({ courses: KIDS_COURSES, units: KIDS_UNITS, quizzes: KIDS_UNIT_QUIZZES, islands: [] }) }
+})
 
 const audio = '/kids/media/test/audio.mp3'
 const sun: KidsWord = { word: 'sun', ko: '해', kind: 'shape', value: 'sun', audio }

@@ -1,6 +1,6 @@
 // apps/web/src/app/kids/page.tsx
 import { KidsHome } from '@/components/kids/KidsApp'
-import { loadKidsCourse } from './_data/load-course'
+import { loadKidsCourse, loadKidsCourses } from './_data/load-course'
 import { loadKidsAccount } from './_data/profiles'
 import { createKidsProfile, loadKidsProgress, selectKidsProfile } from './actions'
 import { kidsCurriculumEnabled, loadKidsCurriculum } from './_data/curriculum-server'
@@ -10,6 +10,9 @@ import { loadKidsLibrary } from './_data/library'
 import { playBundlesEnabled, loadPlayCatalog } from './_data/bundle-server'
 import { loadPlayExpansion, loadPlayAssessment, submitPlayAssessment, setPlayBookFavorite, sendPlayPraise, openPlayPraise, setPlayLevel } from './_data/expansion-actions'
 import { activityWords } from '@/components/kids/contracts'
+import { projectGuardianPreview } from '@/lib/play-content/guardian-preview'
+import { loadPlayLearningSchedule } from './_data/learning-schedule-server'
+import { savePlayLearningSchedule } from './_data/learning-schedule-actions'
 
 export default async function KidsPage() {
   const account = await loadKidsAccount()
@@ -24,11 +27,14 @@ export default async function KidsPage() {
   const books = curriculum && child ? await loadKidsLibrary(curriculum) : []
   const expansionState = playBundlesEnabled() && child ? await loadPlayExpansion(child) : null
   const publicCatalog = expansionState?.available ? await loadPlayCatalog() : null
+  const previewCourses = publicCatalog ? await loadKidsCourses(publicCatalog.courses.map(course => course.id)) : []
   const expansion = child && expansionState?.available && publicCatalog ? {
     childId: child, state: expansionState, islands: [...publicCatalog.islands], units: [...publicCatalog.units],
     words: Array.from(new Map(books.flatMap(book => activityWords(book.activity)).map(word => [word.word, word])).values()),
     completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
     currentUnitId: curriculum?.unitId ?? null,
+    curriculumPreview: previewCourses.length ? projectGuardianPreview({ ...publicCatalog, courses: previewCourses }) : [],
+    learningSchedule: await loadPlayLearningSchedule(child), onSaveSchedule: savePlayLearningSchedule.bind(null, child),
     onFavorite: setPlayBookFavorite.bind(null,child), onPraise: sendPlayPraise.bind(null,child), onOpenPraise: openPlayPraise.bind(null,child),
     onLoadAssessment: loadPlayAssessment.bind(null,child), onSubmitAssessment: submitPlayAssessment.bind(null,child), onLevel: setPlayLevel.bind(null,child),
   } : undefined

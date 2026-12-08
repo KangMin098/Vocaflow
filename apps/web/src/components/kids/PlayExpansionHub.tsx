@@ -12,6 +12,8 @@ import { KidsFigure } from './KidsFigure'
 import { PlaySpaces, type PlaySpaceKind } from './PlaySpaces'
 import { track } from '@/lib/analytics/client'
 import './PlayExpansionHub.css'
+import type { PlayGuardianPreview } from '@/lib/play-content/guardian-preview'
+import type { PlayLearningSchedule, PlayLearningScheduleState } from '@/app/kids/_data/learning-schedule'
 
 export interface PlayExpansionBindings {
   childId: string
@@ -21,6 +23,9 @@ export interface PlayExpansionBindings {
   words: KidsWord[]
   completedUnitIds: string[]
   currentUnitId: string | null
+  curriculumPreview?: PlayGuardianPreview[]
+  learningSchedule?: PlayLearningScheduleState
+  onSaveSchedule?: (input: PlayLearningSchedule) => Promise<PlayLearningScheduleState>
   onFavorite: (id: string, favorite: boolean) => Promise<PlayExpansionState>
   onPraise: (kind: 'sun'|'heart'|'hug', requestId: string) => Promise<PlayExpansionState>
   onOpenPraise: (id: string) => Promise<PlayExpansionState>

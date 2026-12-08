@@ -1,0 +1,19 @@
+/* apps/web/src/components/kids/play-guardian-planning.css */
+.play-guardian-expansion .play-learning-plan,.play-guardian-expansion .play-curriculum-preview{break-inside:avoid;overflow-wrap:anywhere;word-break:keep-all}
+.play-learning-plan fieldset{border:0;padding:0;margin:16px 0;min-width:0}
+.play-learning-plan legend{font-weight:700;margin-bottom:8px}
+.play-plan-days{display:flex;flex-wrap:wrap;gap:8px}
+.play-plan-days label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #a7b7aa;border-radius:12px;background:#fffdf4;cursor:pointer}
+.play-plan-days label:has(input:checked){background:#dcebcf;border-color:#426e59}
+.play-plan-days input{width:20px;height:20px;accent-color:#426e59}
+.play-plan-time{display:flex;align-items:end;flex-wrap:wrap;gap:12px}
+.play-plan-time label,.play-curriculum-preview>label{display:grid;gap:6px}
+.play-plan-time input{font:inherit;min-height:44px;padding:8px;border:1px solid #a7b7aa;border-radius:12px;max-width:100%;color:inherit;background:#fffdf4}
+.play-preview-units{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.play-preview-units button[aria-pressed=true]{background:#dcebcf;border:2px solid #426e59;font-weight:700}
+.play-preview-detail{padding:12px;border-radius:12px;background:#fffdf4}
+.play-preview-words{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.play-preview-words li{padding:4px 8px;border-radius:8px;background:#e6efe1}
+.play-learning-plan input:focus-visible,.play-curriculum-preview select:focus-visible{outline:3px solid #426e9d;outline-offset:3px}
+.play-learning-plan [role=alert]{border-left:4px solid #9c3a30;padding-left:10px}
+.play-curriculum-preview select{width:100%;max-width:100%;font:inherit}
