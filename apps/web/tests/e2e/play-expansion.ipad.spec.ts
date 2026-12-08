@@ -119,6 +119,46 @@ test('actual Play home: six-place dock, world map and five-question placement UI
   await page.close({ runBeforeUnload: false })
 })
 
+test('tablet touch and rotation preserve the first choice and keep home destinations reachable', async ({ page, hasTouch }, info) => {
+  test.skip(!hasTouch, 'Requires an emulated touch tablet; desktop regression is covered separately')
+  const observation = await setup(page)
+  const original = page.viewportSize()!
+  const rotated = { width: original.height, height: original.width }
+  const tap = async (name: string) => {
+    const control = page.getByRole('button', { name, exact: true })
+    await expect(control).toBeVisible()
+    const box = await control.boundingBox()
+    expect(box).not.toBeNull()
+    await page.touchscreen.tap(box!.x + box!.width / 2, box!.y + box!.height / 2)
+  }
+  await mount(page, { activity: 'listen-order' })
+  await tap('해')
+  await expect(page.locator('.play-sequence [data-filled="true"]')).toHaveCount(1)
+  await page.setViewportSize(rotated)
+  await expect(page.locator('.play-sequence [data-filled="true"]')).toHaveCount(1)
+  await expect(page.getByRole('button', { name: '해', exact: true })).toBeDisabled()
+  await tap('달')
+  await tap('다음 활동')
+  await expect.poll(() => page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts.length)).toBe(1)
+  await mount(page, { home: true })
+  for (const size of [rotated, original]) {
+    await page.setViewportSize(size)
+    const dock = page.locator('.play-expansion-dock button')
+    await expect(dock).toHaveCount(6)
+    await expect.poll(() => dock.evaluateAll(buttons => buttons.every(button => {
+      const bounds = button.getBoundingClientRect()
+      return bounds.width >= 64 && bounds.height >= 64 && bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth + 1 && bounds.bottom <= innerHeight + 1
+    }))).toBe(true)
+    await tap('그림 이야기 극장')
+    await expect(page.locator('.play-space')).toBeVisible()
+    await tap('홈으로')
+  }
+  await page.screenshot({ path: info.outputPath('touch-rotation-home.png') })
+  expect(observation.errors).toEqual([])
+  expect(observation.unexpected).toEqual([])
+  await page.close({ runBeforeUnload: false })
+})
+
 async function performAuthoredActivity(page: Page, activity: KidsActivity) {
   switch (activity.kind) {
     case 'listen': case 'listen-find': case 'listen-move': case 'word-find': await page.getByRole('button', { name: activity.target.ko, exact: true }).click(); break

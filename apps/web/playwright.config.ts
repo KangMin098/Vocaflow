@@ -479,6 +479,16 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     {
+      name: 'galaxy-tab-chromium-landscape',
+      testMatch: /(?:kids|play)-.*\.ipad\.spec\.ts/,
+      use: { ...devices['Galaxy Tab S9 landscape'] },
+    },
+    {
+      name: 'galaxy-tab-chromium-portrait',
+      testMatch: /(?:kids|play)-.*\.ipad\.spec\.ts/,
+      use: { ...devices['Galaxy Tab S9'] },
+    },
+    {
       name: 'ipad-webkit-landscape',
       testMatch: /.*\.ipad\.spec\.ts/,
       use: {

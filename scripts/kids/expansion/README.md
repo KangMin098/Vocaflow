@@ -38,3 +38,43 @@ node scripts/kids/expansion/build-seed.cjs
 - `node scripts/kids/expansion/live-learner-ui.cjs --run-dev-write`: 정상 로그인·보호자 입력·배치·실제 활동·새 탭 이어하기를 Chrome과 WebKit 두 방향에서 확인한다.
 
 계정 값은 중앙 비공개 개발 설정에서만 읽으며 출력·추적 파일·브라우저 인증 파일에 남기지 않는다. 합성 프로필·영수증·초안은 삭제하지 않는다. 드라이버 재실행은 합성 기록을 추가하므로 읽기 전용이 아니다. 인증 정리는 현재 세션에 한정한다.
+
+## 4단계 패드 수용 준비
+
+Playwright의 `galaxy-tab-chromium-landscape`·`galaxy-tab-chromium-portrait`는 설치된 Playwright의 Galaxy Tab S9 장치 정의를 쓴다. Android 실기기 결과로 표시하지 않는다. 새 프로젝트는 Play 전용 `kids-*.ipad.spec.ts`·`play-*.ipad.spec.ts`만 선택한다.
+
+로컬 앱의 정적 미디어를 제공하는 서버를 `PLAYWRIGHT_BASE_URL`로 지정한 뒤 실행한다. 아래 UI 전용 검사는 앱 화면을 자체 fixture로 대체하고 `/kids/` 미디어 GET만 허용한다. 실제 로그인·DB 저장·실제 날짜 경과를 검증하는 명령은 아니다.
+
+```powershell
+$env:PLAYWRIGHT_BASE_URL='http://localhost:3000'
+pnpm --filter web exec playwright test tests/e2e/play-expansion.ipad.spec.ts tests/e2e/play-activity-safety.ipad.spec.ts tests/e2e/kids-audio-recovery.ipad.spec.ts --project=galaxy-tab-chromium-landscape --project=galaxy-tab-chromium-portrait --workers=1
+pnpm --filter web exec playwright test tests/e2e/play-expansion.ipad.spec.ts --grep 'tablet touch and rotation' --project=ipad-webkit-landscape --project=ipad-webkit-portrait --workers=1
+```
+
+새 회전 검사는 마우스 click 대신 브라우저의 실제 touchscreen 입력으로 첫 그림을 고르고 방향을 바꾼다. 선택 유지·중복 선택 차단·단일 완료 응답, 두 방향의 64px 이상 홈 그림 메뉴와 터치 복귀를 확인한다.
+
+### 실물 기기에서 남은 확인
+
+실물 iPad Safari·갤럭시탭 Chrome에서 각각 기기/OS/브라우저 버전과 아래 결과를 남긴다. 에뮬레이션이나 가짜 마이크를 실물 수용으로 표시하지 않는다.
+
+- 첫 재생 단추 후 실제 스피커로 안내·낱말·책 음원이 들리는지, 이어폰을 바꿔도 복구되는지.
+- 기존 보호자 패드 준비에서 실제 마이크 허용·거절·재시도, 기기 녹음과 다시 듣기. 아이 목소리는 서버에 전송하지 않는다.
+- 홈 화면 설치 후 실행, 홈 버튼/앱 전환 뒤 복귀, 화면 잠금 뒤 복귀 시 이전 음원·녹음이 겹치지 않는지.
+- 코스 도중 방향 전환, 실제 손가락/펜 따라 쓰기, 브라우저 탭 종료 후 같은 활동 이어하기.
+- 실제 다음 날 다음 코스 하나만 나타나는지. 쉰 날 뒤에도 밀린 코스가 쌓이지 않는지.
+
+### 어린이 1주 관찰 순서
+
+보호자 설정·동의는 기존 흐름으로 먼저 끝낸다. 이후 5~8세가 도움 없이 다음 행동을 찾는지 본다. 정답을 알려 주거나 단추를 대신 누르기 전에 멈춘 화면과 도움 횟수를 기록한다. 실제 참여자가 없으면 아래 결과는 미실행으로 둔다.
+
+| 날 | 관찰 장면 |
+| --- | --- |
+| 1 | 배치 평가 → 홈 → 오늘 코스 → 끝 화면 |
+| 2 | 활동 중 닫기 → 다시 열어 같은 활동 이어하기 |
+| 3 | 오답·소리 다시 듣기·복구 단추를 스스로 찾기 |
+| 4 | 방향을 바꾸고 따라 쓰기·말하기 계속하기 |
+| 5 | 유닛 퀴즈와 필요할 때 보충 흐름 |
+| 6 | 그림책·나의 방·새 공간에서 홈으로 돌아오기 |
+| 7 | 원하는 공간을 스스로 고르기·다시 하고 싶은지 관찰 |
+
+기록은 익명 참여 코드, 날, 기기/방향, 멈춘 화면, 어른 도움 횟수, 완료/이어하기 여부, 관찰 메모로 한정한다. 이름·생년월일·얼굴 사진·목소리 파일을 테스트 산출물이나 저장소에 넣지 않는다. 7일 관찰과 실물 두 기기 확인을 마친 뒤에만 4단계 완료 여부를 판정한다. 섬 2~6 대량 생산은 이 수용 뒤 진행한다.
