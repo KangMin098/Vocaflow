@@ -1,5 +1,5 @@
 // apps/web/src/app/kids/_data/__tests__/library.test.ts
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { KIDS_COURSES } from '../catalog'
 import { CONTENT_WORDS } from '../content-words'
 import type { KidsCurriculumState } from '../curriculum'
@@ -15,6 +15,7 @@ let safe: Set<string>
 let core: Set<string>
 let failed: boolean
 beforeEach(() => {
+  vi.stubEnv('PLAY_BUNDLES_ENABLED', '')
   vi.clearAllMocks()
   safe = new Set(Object.keys(CONTENT_WORDS)); core = new Set(safe); failed = false
   mocks.exists.mockReturnValue(true)
@@ -24,6 +25,7 @@ beforeEach(() => {
     return { in: (_column: string, words: string[]) => Promise.resolve({ error: failed ? new Error('offline') : null, data: words.filter(word => (table === 'dictionary_kid_core' ? core : safe).has(word)).map(word => ({ word, kid_safe: true })) }) }
   } }) }))
 })
+afterEach(() => { vi.unstubAllEnvs() })
 
 describe('owner curriculum book shelf projection', () => {
   it('includes only completed and current books in authored order using two batched approval reads', async () => {

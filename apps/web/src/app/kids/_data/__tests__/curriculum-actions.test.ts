@@ -28,6 +28,7 @@ const receipt = (score = 3): CurriculumQuizReceipt => ({ id: 'receipt', unit_id:
 describe('Kids curriculum bounded server mutations', () => {
   afterEach(()=>{vi.unstubAllEnvs()})
   beforeEach(() => {
+    vi.stubEnv('PLAY_BUNDLES_ENABLED', '')
     vi.clearAllMocks()
     mocks.enabled.mockReturnValue(true)
     mocks.rewardsEnabled.mockReturnValue(false)

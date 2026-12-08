@@ -30,6 +30,7 @@ function failedReceipt() {
 
 describe('Kids curriculum authenticated snapshot', () => {
   beforeEach(() => {
+    vi.stubEnv('PLAY_BUNDLES_ENABLED', '')
     vi.stubEnv('KIDS_CURRICULUM_ENABLED', '1')
     vi.clearAllMocks(); progress = []; receipts = []; errors = {}; missingCount = false
     mocks.guardian.mockResolvedValue({ db: { from: mocks.from }, guardianId: guardian })

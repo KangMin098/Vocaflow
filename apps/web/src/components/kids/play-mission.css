@@ -1,0 +1,15 @@
+/* apps/web/src/components/kids/play-mission.css */
+.play-home-heading { display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; }
+.play-mission { display:flex; align-items:center; justify-content:center; gap:10px; padding:5px 10px; border:2px solid #fffdf1; border-radius:24px; background:#fff5d9; color:#56766e; }
+.play-mission-today { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#ffe097; }
+.play-mission-today[data-complete=true] { background:#cfe7bd; color:#2e7d5a; }
+.play-mission-steps { display:flex; gap:5px; }
+.play-mission-steps>span { display:grid; place-items:center; width:27px; height:30px; border:1px dashed #9cab9d; border-radius:12px; background:#fffdf1; }
+.play-mission-steps>span[data-earned=true] { color:#2e7d5a; border:2px solid #6e9c73; background:#d5ebc7; }
+.play-guardian-mission { padding:16px 0; }
+.play-guardian-mission>summary { display:flex; align-items:center; min-height:64px; cursor:pointer; font-weight:700; list-style:disclosure-closed; }
+.play-guardian-mission>summary::after { content:'펼치기'; margin-left:auto; padding-left:12px; font-size:16px; }
+.play-guardian-mission[open]>summary::after { content:'접기'; }
+.play-guardian-mission>summary:focus-visible { outline:4px solid #173c52; outline-offset:4px; border-radius:12px; }
+.play-guardian-mission .play-mission { justify-content:flex-start; width:fit-content; }
+@media (max-width:560px) { .play-home-heading .play-mission { gap:6px; padding:4px 6px; } .play-home-heading .play-mission-steps { gap:2px; } .play-home-heading .play-mission-steps>span { width:22px; } }

@@ -13,6 +13,16 @@ const book = (courseIndex: number, at: string, id: string): KidsBookReceipt => {
 function fullLimit(): KidsUsageReceipt[] { return Array.from({ length: 60 }, (_, i) => usage(new Date(now.getTime() - (60 - i) * 30000).toISOString(), new Date(now.getTime() - (59 - i) * 30000).toISOString(), i + 1)) }
 
 describe('Kids raw reward and guardian projections', () => {
+  it('projects mission footprints without adding stars, mastery or stored counters', () => {
+    const data = input()
+    data.progress = [{ course_id: KIDS_COURSES[0].id, revision: '1', ordinal: 0, activity_index: 5, completed_at: now.toISOString() }]
+    const state = projectKidsRewards(data, now)
+    expect(state.mission).toMatchObject({ available: true, todayComplete: true, completedDays: ['2026-12-07'], targetDays: 5 })
+    expect(state.earnedStars).toBe(3)
+    expect(state.balance).toBe(3)
+    expect(state.report.exposureOnly).toBe(true)
+    expect(unavailableKidsRewards(now).mission).toEqual({ available: false })
+  })
   it('projects KST month/calendar and actual read count without multiplying stars',()=>{
     const data=input();data.books=[book(0,'2026-11-30T15:00:00Z','a'),book(0,'2026-12-07T00:00:00Z','b'),book(0,'2026-12-07T01:00:00Z','c')]
     data.usage=[usage('2026-11-30T14:59:50Z','2026-11-30T15:00:10Z')]

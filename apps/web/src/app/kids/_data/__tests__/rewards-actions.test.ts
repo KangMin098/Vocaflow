@@ -26,6 +26,7 @@ let initial: ReturnType<typeof context>, actual: ReturnType<typeof context>
 describe('Kids reward mutations', () => {
   afterEach(()=>{vi.unstubAllEnvs()})
   beforeEach(() => {
+    vi.stubEnv('PLAY_BUNDLES_ENABLED', '')
     vi.clearAllMocks(); initial = context(); actual = context()
     mocks.context.mockImplementation(async () => initial); mocks.load.mockResolvedValue(initial.state); mocks.enabled.mockReturnValue(true)
     mocks.guardian.mockResolvedValue({ db: { from: mocks.from }, guardianId: guardian }); mocks.owned.mockResolvedValue(undefined)

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Check, Clock3, Ear, RefreshCw, Settings2 } from 'lucide-react'
 import { PlayGuardianNotifications } from './PlayGuardianNotifications'
+import { PlayGuardianMission } from './PlayMission'
 import type { KidsRewardsState } from '@/app/kids/_data/rewards'
 
 export type KidsB5Interaction = 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit'
@@ -59,6 +60,7 @@ function GuardianPanel({ profileName, state, onSetLimit, onReload, onChange, onI
   const selected = report[period]
   return <section className="kids-guardian" aria-label={`${profileName}의 학습 기록`} aria-busy={busy}>
     <header className="kids-guardian-heading"><span className="kids-guardian-symbol"><Ear aria-hidden="true" /></span><div><h3>{profileName}의 소리 발자국</h3><p>스스로 고른 낱말과 함께 만난 낱말</p></div></header>
+    <PlayGuardianMission mission={snapshot.mission} />
     <PlayGuardianNotifications feed={snapshot.notifications} refreshing={busy} onReload={onReload ? async () => {
       const next = await update('reload')
       if (!next?.notifications?.available) throw new Error('Unavailable notification receipt')

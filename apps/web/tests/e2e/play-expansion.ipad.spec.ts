@@ -12,8 +12,9 @@ const requireTool = createRequire(path.join(web, 'package.json'))
 const origin = new URL(process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3215').origin
 let script: string, css: string
 test.use({ trace: 'off', video: 'off', screenshot: 'only-on-failure' })
-type Observation = { attempts: { kind: string; activityId: string }[]; played: string[]; errors: string[]; closed: number; factory?: { courses: KidsCourse[]; quiz: KidsUnitQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: { activity: string } | { space: string } | { home: true } | { factory: true }) => void }
-async function mount(page: Page, scene: { activity: string } | { space: string } | { home: true } | { factory: true }) { await page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.mount(value), scene) }
+type HomeScene = { home: true; missionDays?: number; missionToday?: boolean }
+type Observation = { attempts: { kind: string; activityId: string }[]; played: string[]; errors: string[]; closed: number; factory?: { courses: KidsCourse[]; quiz: KidsUnitQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: { activity: string } | { space: string } | HomeScene | { factory: true }) => void }
+async function mount(page: Page, scene: { activity: string } | { space: string } | HomeScene | { factory: true }) { await page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.mount(value), scene) }
 test.beforeAll(async () => {
   const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] })) as { build: (options: Record<string, unknown>) => Promise<{ outputFiles: { text: string; path: string }[] }> }
   const shim = path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx')
@@ -214,6 +215,44 @@ test('listening scenes: selected cargo, canceled drag, delivery and keyboard evi
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.screenshot({ path: info.outputPath('move-reduced-motion.png') })
+  await page.close({ runBeforeUnload: false })
+})
+
+test('daily mission and five weekly footprints preserve the home actions', async ({ page }, info) => {
+  const observation = await setup(page)
+  await mount(page, { home: true, missionDays: 2 })
+  await expect(page.locator('.play-mission-steps>span')).toHaveCount(5)
+  await expect(page.locator('.play-mission-steps>[data-earned=true]')).toHaveCount(2)
+  await expect(page.getByRole('link', { name: '오늘 코스 시작', exact: true })).toBeVisible()
+  await expect.poll(() => page.locator('main img').evaluateAll(images => images.length > 0 && images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true)
+  for (const control of await page.locator('.kids-home-header button,.play-expansion-dock button').all()) await expect(control).toBeInViewport()
+  await page.screenshot({ path: info.outputPath('mission-home-two-days.png') })
+  await page.getByRole('button', { name: '보호자와 프로필 보기', exact: true }).click()
+  const gateWords = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉']
+  const instruction = await page.getByTestId('kids-gate-instruction').innerText()
+  for (const word of instruction.split(' 순서로')[0].split(', ')) await page.getByRole('button', { name: `숫자 ${gateWords.indexOf(word)}`, exact: true }).click()
+  const parent = page.locator('.kids-adult-dialog:not(.kids-parent-gate)')
+  await expect(parent).toBeVisible()
+  await expect(parent.locator('.play-guardian-mission')).not.toHaveAttribute('open', '')
+  await parent.locator('.play-guardian-mission>summary').focus(); await page.keyboard.press('Enter')
+  await expect(parent.locator('.play-guardian-mission')).toHaveAttribute('open', '')
+  await expect(parent.locator('.play-mission-steps>[data-earned=true]')).toHaveCount(2)
+  await expect(parent.locator('.play-guardian-mission')).toContainText('숙달로 세지 않아요')
+  await page.screenshot({ path: info.outputPath('mission-guardian.png') })
+  await parent.getByRole('button', { name: '닫기', exact: true }).click()
+  await mount(page, { home: true, missionDays: 5, missionToday: true })
+  await expect(page.locator('.play-mission-steps>[data-earned=true]')).toHaveCount(5)
+  await expect(page.locator('.play-mission-today')).toHaveAttribute('data-complete', 'true')
+  await expect(page.getByRole('link', { name: '오늘 코스 시작', exact: true })).toHaveCount(0)
+  await expect(page.locator('.play-expansion-dock button')).toHaveCount(6)
+  await page.screenshot({ path: info.outputPath('mission-home-five-days.png') })
+  await mount(page, { home: true, missionDays: 0 })
+  await expect(page.locator('.play-mission-steps>[data-earned=true]')).toHaveCount(0)
+  await expect(page.locator('.play-mission-today')).toHaveAttribute('data-complete', 'false')
+  await mount(page, { home: true })
+  await expect(page.locator('.play-mission')).toHaveCount(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+  expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
   await page.close({ runBeforeUnload: false })
 })
 
