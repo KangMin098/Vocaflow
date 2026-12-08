@@ -1,0 +1,1412 @@
+{
+  "id": "colors-race-01",
+  "title": "색깔 경주 그림책",
+  "islandId": "sound-island",
+  "levelId": "sound-level-1",
+  "levelOrder": 5,
+  "vLevel": 0,
+  "sourceUnitId": "colors",
+  "words": [
+    "red",
+    "blue",
+    "yellow",
+    "green",
+    "orange",
+    "pink",
+    "brown",
+    "black",
+    "white",
+    "star",
+    "dog"
+  ],
+  "sourceRefs": [
+    {
+      "kind": "book",
+      "id": "b0cfe86a-9950-41d5-a574-729bf69e4221"
+    }
+  ],
+  "dayPlans": [
+    {
+      "objective": "색깔 정원 · 빨강과 파랑 대비, 분홍 소리 만나기 · 그림책 「The Race」 듣기",
+      "activities": [
+        {
+          "id": "colors-v0-01-listen",
+          "instruction": "소리를 듣고 맞는 그림을 골라요.",
+          "instructionAudio": "/kids/media/curriculum/listen.wav",
+          "kind": "listen",
+          "target": {
+            "word": "red",
+            "ko": "빨강",
+            "kind": "color",
+            "value": "#C8423A",
+            "audio": "/kids/media/curriculum/red.wav"
+          },
+          "choices": [
+            {
+              "word": "red",
+              "ko": "빨강",
+              "kind": "color",
+              "value": "#C8423A",
+              "audio": "/kids/media/curriculum/red.wav"
+            },
+            {
+              "word": "blue",
+              "ko": "파랑",
+              "kind": "color",
+              "value": "#3A6BC8",
+              "audio": "/kids/media/curriculum/blue.wav"
+            }
+          ]
+        },
+        {
+          "id": "colors-v0-01-trace",
+          "instruction": "소리를 듣고 글자를 따라 그려요.",
+          "instructionAudio": "/kids/media/curriculum/trace.wav",
+          "kind": "trace",
+          "letter": "R",
+          "letterAudio": "/kids/media/curriculum/letter-r.wav"
+        },
+        {
+          "id": "colors-v0-01-initial",
+          "instruction": "낱말 소리를 듣고 첫 글자를 골라요.",
+          "instructionAudio": "/kids/media/curriculum/initial.wav",
+          "kind": "initial",
+          "target": {
+            "word": "red",
+            "ko": "빨강",
+            "kind": "color",
+            "value": "#C8423A",
+            "audio": "/kids/media/curriculum/red.wav"
+          },
+          "answer": "R",
+          "choices": [
+            {
+              "letter": "B",
+              "audio": "/kids/media/curriculum/letter-b.wav"
+            },
+            {
+              "letter": "R",
+              "audio": "/kids/media/curriculum/letter-r.wav"
+            }
+          ]
+        },
+        {
+          "id": "colors-v0-01-repeat",
+          "instruction": "소리를 듣고 따라 말해요.",
+          "instructionAudio": "/kids/media/curriculum/repeat.wav",
+          "kind": "repeat",
+          "target": {
+            "word": "pink",
+            "ko": "분홍",
+            "kind": "color",
+            "value": "#E89AB4",
+            "audio": "/kids/media/curriculum/pink.wav"
+          }
+        },
+        {
+          "id": "the-race-b0cfe86a-book",
+          "kind": "book",
+          "ageBand": "kids",
+          "credit": {
+            "text": "The Race (English), written by Kanchan Bannerjee, illustrated by Natasha Mehra, Kavya Singh, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+            "license": "CC BY 4.0"
+          },
+          "instruction": "그림을 보며 이야기를 들어요. 그림 속 낱말을 눌러 봐요.",
+          "instructionAudio": "/kids/media/curriculum/guide-book.wav",
+          "pages": [
+            {
+              "image": "/kids/media/books/the-race-b0cfe86a/page-01.webp",
+              "imageAlt": "Four friends want to have a race with their toys.",
+              "audio": "/kids/media/books/the-race-b0cfe86a/page-01.wav",
+              "words": [
+                {
+                  "word": "green",
+                  "ko": "초록",
+                  "kind": "color",
+                  "value": "#3E8E5A",
+                  "audio": "/kids/media/curriculum/green.wav"
+                },
+                {
+                  "word": "red",
+                  "ko": "빨강",
+                  "kind": "color",
+                  "value": "#C8423A",
+                  "audio": "/kids/media/curriculum/red.wav"
+                },
+                {
+                  "word": "yellow",
+                  "ko": "노랑",
+                  "kind": "color",
+                  "value": "#E6C23A",
+                  "audio": "/kids/media/curriculum/yellow.wav"
+                },
+                {
+                  "word": "blue",
+                  "ko": "파랑",
+                  "kind": "color",
+                  "value": "#3A6BC8",
+                  "audio": "/kids/media/curriculum/blue.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 19,
+                  "y": 58
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 40,
+                  "y": 55
+                },
+                {
+                  "wordIndex": 2,
+                  "x": 58,
+                  "y": 60
+                },
+                {
+                  "wordIndex": 3,
+                  "x": 79,
+                  "y": 60
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/books/the-race-b0cfe86a/page-02.webp",
+              "imageAlt": "Veena has a green car. Meena has a yellow auto.",
+              "audio": "/kids/media/books/the-race-b0cfe86a/page-02.wav",
+              "words": [
+                {
+                  "word": "green",
+                  "ko": "초록",
+                  "kind": "color",
+                  "value": "#3E8E5A",
+                  "audio": "/kids/media/curriculum/green.wav"
+                },
+                {
+                  "word": "yellow",
+                  "ko": "노랑",
+                  "kind": "color",
+                  "value": "#E6C23A",
+                  "audio": "/kids/media/curriculum/yellow.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 11,
+                  "y": 33
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 88,
+                  "y": 88
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/books/the-race-b0cfe86a/page-03.webp",
+              "imageAlt": "Sanju has a red bus. Manju has a blue lorry.",
+              "audio": "/kids/media/books/the-race-b0cfe86a/page-03.wav",
+              "words": [
+                {
+                  "word": "red",
+                  "ko": "빨강",
+                  "kind": "color",
+                  "value": "#C8423A",
+                  "audio": "/kids/media/curriculum/red.wav"
+                },
+                {
+                  "word": "blue",
+                  "ko": "파랑",
+                  "kind": "color",
+                  "value": "#3A6BC8",
+                  "audio": "/kids/media/curriculum/blue.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 11,
+                  "y": 10
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 76,
+                  "y": 89
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/books/the-race-b0cfe86a/page-04.webp",
+              "imageAlt": "Ready 1-2-3, GO! Here comes Lucky. Ha-ha, Lucky has joined the race.",
+              "audio": "/kids/media/books/the-race-b0cfe86a/page-04.wav",
+              "words": [
+                {
+                  "word": "dog",
+                  "ko": "개",
+                  "kind": "shape",
+                  "value": "dog",
+                  "audio": "/kids/media/curriculum/dog.wav",
+                  "picture": {
+                    "src": "/kids/media/curriculum/objects.webp",
+                    "x": 0,
+                    "y": 3,
+                    "columns": 4,
+                    "rows": 4
+                  }
+                },
+                {
+                  "word": "red",
+                  "ko": "빨강",
+                  "kind": "color",
+                  "value": "#C8423A",
+                  "audio": "/kids/media/curriculum/red.wav"
+                },
+                {
+                  "word": "green",
+                  "ko": "초록",
+                  "kind": "color",
+                  "value": "#3E8E5A",
+                  "audio": "/kids/media/curriculum/green.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 19,
+                  "y": 16
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 84,
+                  "y": 66
+                },
+                {
+                  "wordIndex": 2,
+                  "x": 90,
+                  "y": 41
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/books/the-race-b0cfe86a/page-05.webp",
+              "imageAlt": "Look, look! Lucky is the fastest of them all. Lucky wins the race.",
+              "audio": "/kids/media/books/the-race-b0cfe86a/page-05.wav",
+              "words": [
+                {
+                  "word": "dog",
+                  "ko": "개",
+                  "kind": "shape",
+                  "value": "dog",
+                  "audio": "/kids/media/curriculum/dog.wav",
+                  "picture": {
+                    "src": "/kids/media/curriculum/objects.webp",
+                    "x": 0,
+                    "y": 3,
+                    "columns": 4,
+                    "rows": 4
+                  }
+                },
+                {
+                  "word": "red",
+                  "ko": "빨강",
+                  "kind": "color",
+                  "value": "#C8423A",
+                  "audio": "/kids/media/curriculum/red.wav"
+                },
+                {
+                  "word": "green",
+                  "ko": "초록",
+                  "kind": "color",
+                  "value": "#3E8E5A",
+                  "audio": "/kids/media/curriculum/green.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 29,
+                  "y": 68
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 10,
+                  "y": 65
+                },
+                {
+                  "wordIndex": 2,
+                  "x": 17,
+                  "y": 40
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objective": "색깔 정원 · 파랑과 초록 대비, 갈색 소리 만나기",
+      "activities": [
+        {
+          "id": "colors-v0-02-listen",
+          "instruction": "소리를 듣고 맞는 그림을 골라요.",
+          "instructionAudio": "/kids/media/curriculum/listen.wav",
+          "kind": "listen",
+          "target": {
+            "word": "blue",
+            "ko": "파랑",
+            "kind": "color",
+            "value": "#3A6BC8",
+            "audio": "/kids/media/curriculum/blue.wav"
+          },
+          "choices": [
+            {
+              "word": "green",
+              "ko": "초록",
+              "kind": "color",
+              "value": "#3E8E5A",
+              "audio": "/kids/media/curriculum/green.wav"
+            },
+            {
+              "word": "blue",
+              "ko": "파랑",
+              "kind": "color",
+              "value": "#3A6BC8",
+              "audio": "/kids/media/curriculum/blue.wav"
+            }
+          ]
+        },
+        {
+          "id": "colors-v0-02-trace",
+          "instruction": "소리를 듣고 글자를 따라 그려요.",
+          "instructionAudio": "/kids/media/curriculum/trace.wav",
+          "kind": "trace",
+          "letter": "B",
+          "letterAudio": "/kids/media/curriculum/letter-b.wav"
+        },
+        {
+          "id": "colors-v0-02-initial",
+          "instruction": "낱말 소리를 듣고 첫 글자를 골라요.",
+          "instructionAudio": "/kids/media/curriculum/initial.wav",
+          "kind": "initial",
+          "target": {
+            "word": "blue",
+            "ko": "파랑",
+            "kind": "color",
+            "value": "#3A6BC8",
+            "audio": "/kids/media/curriculum/blue.wav"
+          },
+          "answer": "B",
+          "choices": [
+            {
+              "letter": "B",
+              "audio": "/kids/media/curriculum/letter-b.wav"
+            },
+            {
+              "letter": "G",
+              "audio": "/kids/media/curriculum/letter-g.wav"
+            }
+          ]
+        },
+        {
+          "id": "colors-v0-02-repeat",
+          "instruction": "소리를 듣고 따라 말해요.",
+          "instructionAudio": "/kids/media/curriculum/repeat.wav",
+          "kind": "repeat",
+          "target": {
+            "word": "brown",
+            "ko": "갈색",
+            "kind": "color",
+            "value": "#7A5233",
+            "audio": "/kids/media/curriculum/brown.wav"
+          }
+        },
+        {
+          "id": "colors-v0-02-book",
+          "instruction": "그림을 누르며 소리를 들어요.",
+          "instructionAudio": "/kids/media/curriculum/guide-book.wav",
+          "kind": "book",
+          "pages": [
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-1.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "red",
+                  "ko": "빨강",
+                  "kind": "color",
+                  "value": "#C8423A",
+                  "audio": "/kids/media/curriculum/red.wav"
+                },
+                {
+                  "word": "blue",
+                  "ko": "파랑",
+                  "kind": "color",
+                  "value": "#3A6BC8",
+                  "audio": "/kids/media/curriculum/blue.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-2.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "yellow",
+                  "ko": "노랑",
+                  "kind": "color",
+                  "value": "#E6C23A",
+                  "audio": "/kids/media/curriculum/yellow.wav"
+                },
+                {
+                  "word": "green",
+                  "ko": "초록",
+                  "kind": "color",
+                  "value": "#3E8E5A",
+                  "audio": "/kids/media/curriculum/green.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-3.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "orange",
+                  "ko": "주황",
+                  "kind": "color",
+                  "value": "#E08A33",
+                  "audio": "/kids/media/curriculum/orange.wav"
+                },
+                {
+                  "word": "pink",
+                  "ko": "분홍",
+                  "kind": "color",
+                  "value": "#E89AB4",
+                  "audio": "/kids/media/curriculum/pink.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-4.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "brown",
+                  "ko": "갈색",
+                  "kind": "color",
+                  "value": "#7A5233",
+                  "audio": "/kids/media/curriculum/brown.wav"
+                },
+                {
+                  "word": "black",
+                  "ko": "검정",
+                  "kind": "color",
+                  "value": "#222222",
+                  "audio": "/kids/media/curriculum/black.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-5.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "white",
+                  "ko": "하양",
+                  "kind": "color",
+                  "value": "#FFFFFF",
+                  "audio": "/kids/media/curriculum/white.wav"
+                },
+                {
+                  "word": "star",
+                  "ko": "별",
+                  "kind": "shape",
+                  "value": "star",
+                  "audio": "/kids/media/curriculum/star.wav",
+                  "picture": {
+                    "src": "/kids/media/curriculum/objects.webp",
+                    "x": 2,
+                    "y": 0,
+                    "columns": 4,
+                    "rows": 4
+                  }
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objective": "색깔 정원 · 노랑과 주황 구별, 검정 소리 만나기",
+      "activities": [
+        {
+          "id": "colors-v0-03-listen",
+          "instruction": "소리를 듣고 맞는 그림을 골라요.",
+          "instructionAudio": "/kids/media/curriculum/listen.wav",
+          "kind": "listen",
+          "target": {
+            "word": "yellow",
+            "ko": "노랑",
+            "kind": "color",
+            "value": "#E6C23A",
+            "audio": "/kids/media/curriculum/yellow.wav"
+          },
+          "choices": [
+            {
+              "word": "yellow",
+              "ko": "노랑",
+              "kind": "color",
+              "value": "#E6C23A",
+              "audio": "/kids/media/curriculum/yellow.wav"
+            },
+            {
+              "word": "orange",
+              "ko": "주황",
+              "kind": "color",
+              "value": "#E08A33",
+              "audio": "/kids/media/curriculum/orange.wav"
+            }
+          ]
+        },
+        {
+          "id": "colors-v0-03-trace",
+          "instruction": "소리를 듣고 글자를 따라 그려요.",
+          "instructionAudio": "/kids/media/curriculum/trace.wav",
+          "kind": "trace",
+          "letter": "Y",
+          "letterAudio": "/kids/media/curriculum/letter-y.wav"
+        },
+        {
+          "id": "colors-v0-03-initial",
+          "instruction": "낱말 소리를 듣고 첫 글자를 골라요.",
+          "instructionAudio": "/kids/media/curriculum/initial.wav",
+          "kind": "initial",
+          "target": {
+            "word": "yellow",
+            "ko": "노랑",
+            "kind": "color",
+            "value": "#E6C23A",
+            "audio": "/kids/media/curriculum/yellow.wav"
+          },
+          "answer": "Y",
+          "choices": [
+            {
+              "letter": "O",
+              "audio": "/kids/media/curriculum/letter-o.wav"
+            },
+            {
+              "letter": "Y",
+              "audio": "/kids/media/curriculum/letter-y.wav"
+            }
+          ]
+        },
+        {
+          "id": "colors-v0-03-repeat",
+          "instruction": "소리를 듣고 따라 말해요.",
+          "instructionAudio": "/kids/media/curriculum/repeat.wav",
+          "kind": "repeat",
+          "target": {
+            "word": "black",
+            "ko": "검정",
+            "kind": "color",
+            "value": "#222222",
+            "audio": "/kids/media/curriculum/black.wav"
+          }
+        },
+        {
+          "id": "colors-v0-03-book",
+          "instruction": "그림을 누르며 소리를 들어요.",
+          "instructionAudio": "/kids/media/curriculum/guide-book.wav",
+          "kind": "book",
+          "pages": [
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-1.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "red",
+                  "ko": "빨강",
+                  "kind": "color",
+                  "value": "#C8423A",
+                  "audio": "/kids/media/curriculum/red.wav"
+                },
+                {
+                  "word": "blue",
+                  "ko": "파랑",
+                  "kind": "color",
+                  "value": "#3A6BC8",
+                  "audio": "/kids/media/curriculum/blue.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-2.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "yellow",
+                  "ko": "노랑",
+                  "kind": "color",
+                  "value": "#E6C23A",
+                  "audio": "/kids/media/curriculum/yellow.wav"
+                },
+                {
+                  "word": "green",
+                  "ko": "초록",
+                  "kind": "color",
+                  "value": "#3E8E5A",
+                  "audio": "/kids/media/curriculum/green.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-3.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "orange",
+                  "ko": "주황",
+                  "kind": "color",
+                  "value": "#E08A33",
+                  "audio": "/kids/media/curriculum/orange.wav"
+                },
+                {
+                  "word": "pink",
+                  "ko": "분홍",
+                  "kind": "color",
+                  "value": "#E89AB4",
+                  "audio": "/kids/media/curriculum/pink.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-4.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "brown",
+                  "ko": "갈색",
+                  "kind": "color",
+                  "value": "#7A5233",
+                  "audio": "/kids/media/curriculum/brown.wav"
+                },
+                {
+                  "word": "black",
+                  "ko": "검정",
+                  "kind": "color",
+                  "value": "#222222",
+                  "audio": "/kids/media/curriculum/black.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-5.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "white",
+                  "ko": "하양",
+                  "kind": "color",
+                  "value": "#FFFFFF",
+                  "audio": "/kids/media/curriculum/white.wav"
+                },
+                {
+                  "word": "star",
+                  "ko": "별",
+                  "kind": "shape",
+                  "value": "star",
+                  "audio": "/kids/media/curriculum/star.wav",
+                  "picture": {
+                    "src": "/kids/media/curriculum/objects.webp",
+                    "x": 2,
+                    "y": 0,
+                    "columns": 4,
+                    "rows": 4
+                  }
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objective": "색깔 정원 · 초록과 갈색 구별, 하양 소리 만나기",
+      "activities": [
+        {
+          "id": "colors-v0-04-listen",
+          "instruction": "소리를 듣고 맞는 그림을 골라요.",
+          "instructionAudio": "/kids/media/curriculum/listen.wav",
+          "kind": "listen",
+          "target": {
+            "word": "green",
+            "ko": "초록",
+            "kind": "color",
+            "value": "#3E8E5A",
+            "audio": "/kids/media/curriculum/green.wav"
+          },
+          "choices": [
+            {
+              "word": "brown",
+              "ko": "갈색",
+              "kind": "color",
+              "value": "#7A5233",
+              "audio": "/kids/media/curriculum/brown.wav"
+            },
+            {
+              "word": "green",
+              "ko": "초록",
+              "kind": "color",
+              "value": "#3E8E5A",
+              "audio": "/kids/media/curriculum/green.wav"
+            }
+          ]
+        },
+        {
+          "id": "colors-v0-04-trace",
+          "instruction": "소리를 듣고 글자를 따라 그려요.",
+          "instructionAudio": "/kids/media/curriculum/trace.wav",
+          "kind": "trace",
+          "letter": "G",
+          "letterAudio": "/kids/media/curriculum/letter-g.wav"
+        },
+        {
+          "id": "colors-v0-04-initial",
+          "instruction": "낱말 소리를 듣고 첫 글자를 골라요.",
+          "instructionAudio": "/kids/media/curriculum/initial.wav",
+          "kind": "initial",
+          "target": {
+            "word": "green",
+            "ko": "초록",
+            "kind": "color",
+            "value": "#3E8E5A",
+            "audio": "/kids/media/curriculum/green.wav"
+          },
+          "answer": "G",
+          "choices": [
+            {
+              "letter": "G",
+              "audio": "/kids/media/curriculum/letter-g.wav"
+            },
+            {
+              "letter": "B",
+              "audio": "/kids/media/curriculum/letter-b.wav"
+            }
+          ]
+        },
+        {
+          "id": "colors-v0-04-repeat",
+          "instruction": "소리를 듣고 따라 말해요.",
+          "instructionAudio": "/kids/media/curriculum/repeat.wav",
+          "kind": "repeat",
+          "target": {
+            "word": "white",
+            "ko": "하양",
+            "kind": "color",
+            "value": "#FFFFFF",
+            "audio": "/kids/media/curriculum/white.wav"
+          }
+        },
+        {
+          "id": "colors-v0-04-book",
+          "instruction": "그림을 누르며 소리를 들어요.",
+          "instructionAudio": "/kids/media/curriculum/guide-book.wav",
+          "kind": "book",
+          "pages": [
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-1.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "red",
+                  "ko": "빨강",
+                  "kind": "color",
+                  "value": "#C8423A",
+                  "audio": "/kids/media/curriculum/red.wav"
+                },
+                {
+                  "word": "blue",
+                  "ko": "파랑",
+                  "kind": "color",
+                  "value": "#3A6BC8",
+                  "audio": "/kids/media/curriculum/blue.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-2.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "yellow",
+                  "ko": "노랑",
+                  "kind": "color",
+                  "value": "#E6C23A",
+                  "audio": "/kids/media/curriculum/yellow.wav"
+                },
+                {
+                  "word": "green",
+                  "ko": "초록",
+                  "kind": "color",
+                  "value": "#3E8E5A",
+                  "audio": "/kids/media/curriculum/green.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-3.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "orange",
+                  "ko": "주황",
+                  "kind": "color",
+                  "value": "#E08A33",
+                  "audio": "/kids/media/curriculum/orange.wav"
+                },
+                {
+                  "word": "pink",
+                  "ko": "분홍",
+                  "kind": "color",
+                  "value": "#E89AB4",
+                  "audio": "/kids/media/curriculum/pink.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-4.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "brown",
+                  "ko": "갈색",
+                  "kind": "color",
+                  "value": "#7A5233",
+                  "audio": "/kids/media/curriculum/brown.wav"
+                },
+                {
+                  "word": "black",
+                  "ko": "검정",
+                  "kind": "color",
+                  "value": "#222222",
+                  "audio": "/kids/media/curriculum/black.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-5.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "white",
+                  "ko": "하양",
+                  "kind": "color",
+                  "value": "#FFFFFF",
+                  "audio": "/kids/media/curriculum/white.wav"
+                },
+                {
+                  "word": "star",
+                  "ko": "별",
+                  "kind": "shape",
+                  "value": "star",
+                  "audio": "/kids/media/curriculum/star.wav",
+                  "picture": {
+                    "src": "/kids/media/curriculum/objects.webp",
+                    "x": 2,
+                    "y": 0,
+                    "columns": 4,
+                    "rows": 4
+                  }
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objective": "색깔 정원 · 주황과 분홍 다시 구별, 색과 모양의 말 구분",
+      "activities": [
+        {
+          "id": "colors-v0-05-listen",
+          "instruction": "소리를 듣고 맞는 그림을 골라요.",
+          "instructionAudio": "/kids/media/curriculum/listen.wav",
+          "kind": "listen",
+          "target": {
+            "word": "orange",
+            "ko": "주황",
+            "kind": "color",
+            "value": "#E08A33",
+            "audio": "/kids/media/curriculum/orange.wav"
+          },
+          "choices": [
+            {
+              "word": "orange",
+              "ko": "주황",
+              "kind": "color",
+              "value": "#E08A33",
+              "audio": "/kids/media/curriculum/orange.wav"
+            },
+            {
+              "word": "pink",
+              "ko": "분홍",
+              "kind": "color",
+              "value": "#E89AB4",
+              "audio": "/kids/media/curriculum/pink.wav"
+            }
+          ]
+        },
+        {
+          "id": "colors-v0-05-trace",
+          "instruction": "소리를 듣고 글자를 따라 그려요.",
+          "instructionAudio": "/kids/media/curriculum/trace.wav",
+          "kind": "trace",
+          "letter": "O",
+          "letterAudio": "/kids/media/curriculum/letter-o.wav"
+        },
+        {
+          "id": "colors-v0-05-initial",
+          "instruction": "낱말 소리를 듣고 첫 글자를 골라요.",
+          "instructionAudio": "/kids/media/curriculum/initial.wav",
+          "kind": "initial",
+          "target": {
+            "word": "orange",
+            "ko": "주황",
+            "kind": "color",
+            "value": "#E08A33",
+            "audio": "/kids/media/curriculum/orange.wav"
+          },
+          "answer": "O",
+          "choices": [
+            {
+              "letter": "P",
+              "audio": "/kids/media/curriculum/letter-p.wav"
+            },
+            {
+              "letter": "O",
+              "audio": "/kids/media/curriculum/letter-o.wav"
+            }
+          ]
+        },
+        {
+          "id": "colors-v0-05-repeat",
+          "instruction": "소리를 듣고 따라 말해요.",
+          "instructionAudio": "/kids/media/curriculum/repeat.wav",
+          "kind": "repeat",
+          "target": {
+            "word": "star",
+            "ko": "별",
+            "kind": "shape",
+            "value": "star",
+            "audio": "/kids/media/curriculum/star.wav",
+            "picture": {
+              "src": "/kids/media/curriculum/objects.webp",
+              "x": 2,
+              "y": 0,
+              "columns": 4,
+              "rows": 4
+            }
+          }
+        },
+        {
+          "id": "colors-v0-05-book",
+          "instruction": "그림을 누르며 소리를 들어요.",
+          "instructionAudio": "/kids/media/curriculum/guide-book.wav",
+          "kind": "book",
+          "pages": [
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-1.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "red",
+                  "ko": "빨강",
+                  "kind": "color",
+                  "value": "#C8423A",
+                  "audio": "/kids/media/curriculum/red.wav"
+                },
+                {
+                  "word": "blue",
+                  "ko": "파랑",
+                  "kind": "color",
+                  "value": "#3A6BC8",
+                  "audio": "/kids/media/curriculum/blue.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-2.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "yellow",
+                  "ko": "노랑",
+                  "kind": "color",
+                  "value": "#E6C23A",
+                  "audio": "/kids/media/curriculum/yellow.wav"
+                },
+                {
+                  "word": "green",
+                  "ko": "초록",
+                  "kind": "color",
+                  "value": "#3E8E5A",
+                  "audio": "/kids/media/curriculum/green.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-3.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "orange",
+                  "ko": "주황",
+                  "kind": "color",
+                  "value": "#E08A33",
+                  "audio": "/kids/media/curriculum/orange.wav"
+                },
+                {
+                  "word": "pink",
+                  "ko": "분홍",
+                  "kind": "color",
+                  "value": "#E89AB4",
+                  "audio": "/kids/media/curriculum/pink.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-4.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "brown",
+                  "ko": "갈색",
+                  "kind": "color",
+                  "value": "#7A5233",
+                  "audio": "/kids/media/curriculum/brown.wav"
+                },
+                {
+                  "word": "black",
+                  "ko": "검정",
+                  "kind": "color",
+                  "value": "#222222",
+                  "audio": "/kids/media/curriculum/black.wav"
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            },
+            {
+              "image": "/kids/media/curriculum/colors.webp",
+              "imageAlt": "색깔 정원에서 핍과 함께 그림 두 장을 보는 장면",
+              "audio": "/kids/media/curriculum/colors-page-5.wav",
+              "wordArt": true,
+              "words": [
+                {
+                  "word": "white",
+                  "ko": "하양",
+                  "kind": "color",
+                  "value": "#FFFFFF",
+                  "audio": "/kids/media/curriculum/white.wav"
+                },
+                {
+                  "word": "star",
+                  "ko": "별",
+                  "kind": "shape",
+                  "value": "star",
+                  "audio": "/kids/media/curriculum/star.wav",
+                  "picture": {
+                    "src": "/kids/media/curriculum/objects.webp",
+                    "x": 2,
+                    "y": 0,
+                    "columns": 4,
+                    "rows": 4
+                  }
+                }
+              ],
+              "hotspots": [
+                {
+                  "wordIndex": 0,
+                  "x": 25,
+                  "y": 50
+                },
+                {
+                  "wordIndex": 1,
+                  "x": 75,
+                  "y": 50
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
