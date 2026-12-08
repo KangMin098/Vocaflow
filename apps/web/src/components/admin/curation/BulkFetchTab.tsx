@@ -88,7 +88,9 @@ export function BulkFetchTab() {
   // Fetch state
   const [fetching, setFetching] = useState(false)
   const [fetchOffset, setFetchOffset] = useState(0)
-  const [lastResult, setLastResult] = useState<{ inserted: number; skipped: number; total_available: number | null; next_offset: number | null } | null>(null)
+  const [lastResult, setLastResult] = useState<{ inserted: number; skipped: number; total_available: number | null; next_offset: number | null; fetched_ids?: string[] } | null>(null)
+  // 방금 가져온 배치만 보기(null = 전체 카탈로그)
+  const [batchView, setBatchView] = useState<{ source: string; ids: string[] } | null>(null)
   const [fetchError, setFetchError] = useState<string | null>(null)
 
   // Catalog list state
@@ -137,7 +139,8 @@ export function BulkFetchTab() {
     const vb = V_BANDS.find((b) => b.value === filterVBand) ?? V_BANDS[0]
     const ab = AGE_BUCKETS.find((b) => b.value === filterAge) ?? AGE_BUCKETS[0]
     const { rows, total } = await listSeedCatalog(client, {
-      source: filterSource === 'all' ? null : filterSource,
+      source: batchView ? batchView.source : filterSource === 'all' ? null : filterSource,
+      sourceIds: batchView?.ids ?? null,
       genreKeyword: filterGenre || null,
       search: search || null,
       importedOnly: filterImported === 'imported',
@@ -149,13 +152,13 @@ export function BulkFetchTab() {
       offset: listOffset,
       sort: 'popularity',
       preferStandardEbooks: !showShadowed,
-      dupState: filterDup,
+      dupState: batchView ? 'all' : filterDup,
     })
     setRows(rows)
     setTotal(total)
     const s = await getCatalogStats(client)
     setStats(s)
-  }, [filterSource, filterGenre, filterVBand, filterAge, filterImported, filterDup, search, listOffset, showShadowed])
+  }, [filterSource, filterGenre, filterVBand, filterAge, filterImported, filterDup, search, listOffset, showShadowed, batchView])
 
   useEffect(() => { void loadList() }, [loadList])
 
@@ -186,7 +189,9 @@ export function BulkFetchTab() {
       }
       setLastResult(data)
       setFetchOffset(data.next_offset ?? offset + batchSize)
-      await loadList()
+      // 결과 목록을 이 배치로 좁힌다 — 전부 「중복」이어도 아래에서 바로 큐 등록할 수 있다
+      setListOffset(0)
+      setBatchView(Array.isArray(data.fetched_ids) && data.fetched_ids.length ? { source, ids: data.fetched_ids } : null)
     } catch (e) {
       setFetchError(e instanceof Error ? e.message : 'fetch 실패')
     } finally {
@@ -482,11 +487,18 @@ export function BulkFetchTab() {
               <>
                 <CheckCircle2 size={12} className="text-[var(--learn-known-ink)]" />
                 신규 <strong className="text-[var(--learn-known-ink)]">{lastResult.inserted}</strong>건 ·
-                중복 <span className="text-[var(--t2)]">{lastResult.skipped}</span>건
+                이미 카탈로그 <span className="text-[var(--t2)]">{lastResult.skipped}</span>건
+                {batchView && <span>· 아래 목록은 이번 배치 {batchView.ids.length}권(카탈로그에 있던 책 포함) — 바로 큐 등록 가능</span>}
                 {lastResult.total_available != null && (
                   <span>· 소스 전체 ~{lastResult.total_available.toLocaleString()}권</span>
                 )}
               </>
+            )}
+            {batchView && (
+              <button type="button" onClick={() => { setBatchView(null); setListOffset(0) }}
+                className="min-h-[44px] inline-flex items-center rounded-[var(--r-sm)] border border-[var(--bd)] px-3 py-1 font-display text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">
+                전체 카탈로그 보기
+              </button>
             )}
             {lastResult.next_offset != null && (
               <button type="button" onClick={() => handleFetch(true)} disabled={fetching}
