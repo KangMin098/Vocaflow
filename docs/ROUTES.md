@@ -1,5 +1,7 @@
 # Routes Map
 
+Play 오프라인(2026-12-08): `/everyen/play/offline`은 계정 데이터가 없는 공개 정적 셸이며, 보호자가 기기 암호를 입력해야 암호화 IndexedDB의 코스·응답을 연다. `GET /everyen/play/offline-data?childId=<UUID>`는 보호자 로그인·자녀 소유권과 기존 V0/kid_safe·개정·시간/평가 관문을 통과한 오늘 코스 및 같은 유닛 다음 코스의 공개 자산 SHA-256/크기를 반환한다. `POST /everyen/play/offline-sync`는 같은 Origin·JSON 16KiB·계정/자녀 결속·순차 응답 7개 이하를 검사하고 기존 저장 함수로 서버 재채점한다. 저장 전후 원시 첫 응답이 정확히 같아야 확인한다. 두 API는 private/no-store이며 서비스 워커가 캐시하지 않는다. `/everyen-play-sw.js`는 보호자 준비 시에만 `/everyen/play` 범위로 등록하고 공개 셸·허용된 미디어·Next 정적 파일만 전달한다. 다른 기기 응답과 충돌할 때의 암호화 보관·내려받기는 기기 안에서만 동작하며 서버 기록을 바꾸지 않는다.
+
 Play 공용 어드민 연계(2026-12-08): 기존 `/admin/curriculum`·`/admin/curriculum/rungs`·`/admin/curriculum/age-band?asset=play`에 같은 유닛/개정의 공급과 적합성 작업을 표시한다. `/admin/quality/gates`·`/admin/quality/judge?draft=<id>`에서 처리한 판정을 `/admin/play?draft=<id>` 조립·발행이 다시 확인한다. 기존 낱말·도서·재저작·장면·영상·교재 공정에는 Play 초안과 원천 ID를 표시한다. `/admin/users`·`/admin/users/guardians`·`/admin/users/consents`는 보호자 확인 원기록을, `/admin/analytics`는 노출과 평가 시도를 구분한 실측을 제공한다. `/admin/reports`는 설정 화면으로 넘기던 경로에서 읽기 전용 Play 원기록 집계 보고서로 전환한다. 조회 실패는 0이 아니다.
 
 everyEn Play 확장(2026-12-08): `/everyen/play/assessment?kind=placement|promotion&level=<content-position>`는 보호자 인증·선택한 자녀의 서버 평가를 제공한다. `/admin/play`는 활성 admin/curator 전용 명세·조립·검토·발행 작업대, `/admin/play/preview/[id]`는 같은 권한의 5일·퀴즈 미리보기다. `POST /api/admin/play`와 `POST /api/admin/play/preview`는 같은 Origin·역할·개정·내용/미디어 해시를 확인한다. 미리보기는 학습 기록·별·숙달을 쓰지 않는다. 홈의 지도·도서관·극장·챈트·단어·놀이터·스티커·우편함은 같은 Play 셸 안에서 열린다. DB 발행 전환은 `PLAY_BUNDLES_ENABLED`로 분리한다.

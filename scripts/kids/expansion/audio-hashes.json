@@ -992,6 +992,26 @@
                       "bytes":  70800
                   },
                   {
+                      "sha256":  "a2ecf71a7cf78a72db4bc70bbb4819a68a34843c093f7e08ccb5f6920a91d49b",
+                      "asset":  "/kids/media/expansion/offline-connect-v1.wav",
+                      "bytes":  332434
+                  },
+                  {
+                      "sha256":  "dab47959ca118f0e3ef62029bcbd4a0e6d0e64e4c46111483ba659d3d7602bd3",
+                      "asset":  "/kids/media/expansion/offline-error-v1.wav",
+                      "bytes":  370658
+                  },
+                  {
+                      "sha256":  "4cb1aac7790f14cbb78b00860594735547dee2a3336be04a2f9cc37b962cbe80",
+                      "asset":  "/kids/media/expansion/offline-pending-v1.wav",
+                      "bytes":  466104
+                  },
+                  {
+                      "sha256":  "6b95c5ba3be025a7974eedcc53cd4a16827a1810269b33de2cca316bb624bbcb",
+                      "asset":  "/kids/media/expansion/offline-start-v1.wav",
+                      "bytes":  354046
+                  },
+                  {
                       "sha256":  "edaf61e23d0aef6cd4b1f395aaa36727bee29d26e036c960c58fd4b12b333508",
                       "asset":  "/kids/media/expansion/one.wav",
                       "bytes":  71020

@@ -6,6 +6,10 @@
   },
   "process": "Prerecorded installed SAPI voices; quiz voice differs from training; no uploaded child audio; original chants without music.",
   "clips": [
+    {"id":"offline-start-v1","lang":"ko","text":"연결 없이도 그림과 소리로 놀이할 수 있어. 큰 재생 단추를 눌러 봐."},
+    {"id":"offline-pending-v1","lang":"ko","text":"놀이 응답을 이 기기에 담아 두었어. 어른과 함께 연결하고 구름 화살표를 누르면 기록을 보낼 수 있어."},
+    {"id":"offline-error-v1","lang":"ko","text":"기록을 보관하지 못했어. 어른과 함께 확인하고 같은 단추로 다시 해 보자."},
+    {"id":"offline-connect-v1","lang":"ko","text":"어른과 함께 인터넷에 연결해 줘. 다음 놀이는 온라인 홈에서 만날 수 있어."},
     { "id": "magazine-sky-v1", "lang": "ko", "text": "이번 주에는 하늘을 만나요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },
     { "id": "magazine-family-v1", "lang": "ko", "text": "이번 주에는 함께 소풍을 떠나요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },
     { "id": "magazine-colors-v1", "lang": "ko", "text": "이번 주에는 알록달록 그림 여행을 떠나요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },

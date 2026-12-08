@@ -6,6 +6,7 @@ import { Heart, Sparkles, Sun } from 'lucide-react'
 import type { KidsRewardsState } from '@/app/kids/_data/rewards'
 import type { PlayExpansionBindings } from './PlayExpansionHub'
 import { PlayLocalRecordingPanel } from './PlayLocalRecordings'
+import { PlayOfflinePreparationPanel } from './PlayOffline'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import { PlayLearningPlan } from './PlayLearningPlan'
 import { PlayCurriculumPreview } from './PlayCurriculumPreview'
@@ -22,6 +23,7 @@ export function PlayGuardianExpansion({bindings,rewards}: {bindings:PlayExpansio
   const independentlySelected=new Set([...(month?.independentCorrectWords??[]),...(rewards?.report.lastWeek.independentCorrectWords??[])])
   return <div className="play-guardian-expansion" aria-label="보호자 추가 관리">
     <PlayAccessibilitySettings />
+    <PlayOfflinePreparationPanel key={`offline-${bindings.childId}`} childId={bindings.childId}/>
     <PlayLearningPlan state={bindings.learningSchedule} onSave={bindings.onSaveSchedule}/>
     <PlayCurriculumPreview preview={bindings.curriculumPreview} currentUnitId={bindings.currentUnitId}/>
     <section aria-label="이번 주 매거진 안내"><h3>이번 주 매거진</h3>{bindings.magazine?.available ? <><p>{bindings.magazine.from} – {bindings.magazine.to} · {bindings.magazine.title}</p><p>이번 주 주제에 맞춰 이야기와 책을 다시 만나고, 낱말 챈트로 함께 소리 내어 말해 보세요.</p><p>{bindings.magazine.worksheetStatus === 'ready' ? `인쇄 놀이: ${bindings.magazine.worksheet?.title}. 아래 워크시트에서 열어 주세요.` : bindings.magazine.worksheetStatus === 'preparing' ? '이 묶음의 인쇄 놀이는 준비 중이에요. 아래 워크시트에서 준비 상태를 확인해 주세요.' : '인쇄 자료 상태를 확인하지 못했어요. 아래 워크시트에서 다시 불러와 주세요.'}</p><p>열기·이야기·챈트는 코스 진행·숙달·별을 더하지 않아요. 책 읽기 기록과 보상은 기존 하루 한 번 규칙을 유지해요.</p></> : <p>검토된 서로 다른 책 두 권과 소리가 준비되면 우편함에 표시해요.</p>}</section>
