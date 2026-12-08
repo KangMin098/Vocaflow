@@ -76,3 +76,5 @@ export { ATTESTATION_SCHEMA, ATTESTATION_VALIDATOR, buildValidationAttestation, 
 export type { AttestationBinding, AttestationResult, AttestationStage, ValidationAttestation } from './attest'
 export { measureStoryEdition, storyMeasurementWords } from './measure'
 export type { StoryCoverage, StoryDictionaryRow, StoryMeasurement, StoryWordFrequency } from './measure'
+export { PLAY_EDITION_PROFILES, PLAY_EDITION_SCHEMA, checkPlayEdition, playAdaptationAllowed, playEditionSha256 } from './play-profiles'
+export type { PlayEditionArtifact, PlayEditionCheck, PlayEditionKind, PlayEditionPage, PlayEditionProfile } from './play-profiles'

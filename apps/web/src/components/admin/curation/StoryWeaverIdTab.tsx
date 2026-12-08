@@ -22,10 +22,12 @@ export interface StoryWeaverPreview {
 
 interface StoryWeaverIdTabProps {
   onPickPreview: (preview: StoryWeaverPreview) => void
+  /** 도서 선반(/admin/play)에서 넘어온 id/slug — 입력 칸에 미리 채운다(조회는 작업자가 누른다). */
+  initialId?: string
 }
 
-export function StoryWeaverIdTab({ onPickPreview }: StoryWeaverIdTabProps) {
-  const [idInput, setIdInput] = useState('')
+export function StoryWeaverIdTab({ onPickPreview, initialId = '' }: StoryWeaverIdTabProps) {
+  const [idInput, setIdInput] = useState(initialId)
   const [preview, setPreview] = useState<StoryWeaverPreview | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()

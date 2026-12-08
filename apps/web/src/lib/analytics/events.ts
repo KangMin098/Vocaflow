@@ -692,7 +692,7 @@ export type PublicEvent =
         group: 'main' | 'app'
         /** 목록에 있는 화면인가 — `'other'` 비율이 오르면 레지스트리가 낡은 것이다 */
         known: boolean
-        adminInteraction?: 'save' | 'assemble' | 'review' | 'preview' | 'publish' | 'withdraw' | 'media_requests' | 'age_band' | 'story_request' | 'story_intake'
+        adminInteraction?: 'save' | 'assemble' | 'review' | 'preview' | 'publish' | 'withdraw' | 'media_requests' | 'age_band' | 'story_request' | 'story_intake' | 'shelf_search' | 'shelf_measure' | 'check_edition' | 'submit_edition' | 'edition_review'
       }
     }
 
@@ -951,7 +951,7 @@ export function resolvedDecile(resolvedShare: number): number {
  */
 export function isSafeProps(props: unknown): boolean {
   if (props === null || typeof props !== 'object' || Array.isArray(props)) return false
-  if ('adminInteraction' in props && !['save', 'assemble', 'review', 'preview', 'publish', 'withdraw', 'media_requests', 'age_band', 'story_request', 'story_intake'].includes(String((props as Record<string, unknown>).adminInteraction))) return false
+  if ('adminInteraction' in props && !['save', 'assemble', 'review', 'preview', 'publish', 'withdraw', 'media_requests', 'age_band', 'story_request', 'story_intake', 'shelf_search', 'shelf_measure', 'check_edition', 'submit_edition', 'edition_review'].includes(String((props as Record<string, unknown>).adminInteraction))) return false
 
   // ⚠️ 예전에는 `Object.values` 만 봤다 — **키 이름과 개수는 아무도 안 봤다.**
   //    그래서 4MB 짜리 키 하나를 실어 보내면 값 검사를 통과하고 그대로 jsonb 에 저장됐다.
