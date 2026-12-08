@@ -6,12 +6,32 @@ import { createHash } from 'node:crypto'
 import { projectPlayMagazine } from '../magazine'
 import { KIDS_COURSES } from '../catalog'
 import { CONTENT_WORDS } from '../content-words'
-import { PLAY_PICNIC_STORY } from '@/lib/play-content/stories'
+import { PLAY_PICNIC_STORY, PLAY_STORIES } from '@/lib/play-content/stories'
 const books = KIDS_COURSES.flatMap(course => course.activities.flatMap(activity => activity.kind === 'book' ? [{ courseId: course.id, revision: course.revision, activity }] : []))
 const words = [...Object.values(CONTENT_WORDS), ...PLAY_PICNIC_STORY.scenes.flatMap(scene => [...scene.words])]
 const now = new Date('2026-12-08T03:00:00Z')
 const project = (date = now) => projectPlayMagazine(books, words, { available: true, units: [] }, date)
 describe('weekly selection from reviewed Play sources', () => {
+  it('rotates complete reviewed stories on Monday while keeping each week stable', () => {
+    const allWords = [...words, ...PLAY_STORIES.flatMap(story => story.scenes.flatMap(scene => [...scene.words]))]
+    const select = (date: string, source = allWords) => projectPlayMagazine(books, source, undefined, new Date(date))
+    const first = select('2026-12-08T03:00:00Z'), sunday = select('2026-12-13T14:59:59Z'), monday = select('2026-12-13T15:00:00Z')
+    expect(first.available && first.storyId).toBe('pip-picnic')
+    expect(sunday).toEqual(first)
+    expect(monday.available && monday.storyId).toBe('pip-snack')
+    const reversed = select('2026-12-08T03:00:00Z', [...allWords].reverse())
+    expect(reversed.available && reversed.storyId).toBe(first.available && first.storyId)
+    const beforeEpoch = select('2025-12-29T03:00:00Z')
+    expect(beforeEpoch.available && beforeEpoch.storyId).toBe('pip-snack')
+  })
+  it('falls back only to another fully vetted story and omits the story when neither is safe', () => {
+    const allWords = [...words, ...PLAY_STORIES.flatMap(story => story.scenes.flatMap(scene => [...scene.words]))]
+    const missingBread = projectPlayMagazine(books, allWords.filter(word => word.word !== 'bread'), undefined, new Date('2026-12-14T03:00:00Z'))
+    expect(missingBread.available && missingBread.storyId).toBe('pip-picnic')
+    const missingFamily = projectPlayMagazine(books, allWords.filter(word => word.word !== 'family'), undefined, now)
+    expect(missingFamily.available && missingFamily.storyId).toBeNull()
+    expect(missingFamily.available && missingFamily.story).toBe(false)
+  })
   it('selects two distinct existing books and reviewed chant words without changing source data', () => {
     const before = JSON.stringify(books), issue = project()
     expect(issue.available).toBe(true); if (!issue.available) return

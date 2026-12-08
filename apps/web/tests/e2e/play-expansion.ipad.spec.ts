@@ -4,7 +4,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { createRequire } from 'node:module'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { createServer, type Server } from 'node:http'
-import type { AddressInfo } from 'node:net'
+import type { AddressInfo, Socket } from 'node:net'
 import path from 'node:path'
 import type { KidsActivity, KidsCourse, KidsUnitQuiz } from '../../src/components/kids/contracts'
 import type { PlayBundle } from '../../src/app/kids/_data/bundles'
@@ -12,12 +12,15 @@ import type { PlayBundle } from '../../src/app/kids/_data/bundles'
 const web = path.resolve(__dirname, '../..'), root = path.resolve(web, '../..')
 const requireTool = createRequire(path.join(web, 'package.json'))
 let origin: string, server: Server
+const mediaSockets = new Set<Socket>()
+let closingMedia = false
 let script: string, css: string
 test.use({ trace: 'off', video: 'off', screenshot: 'only-on-failure' })
-type HomeScene = { home: true; missionDays?: number; missionToday?: boolean }
+type HomeScene = { home: true; missionDays?: number; missionToday?: boolean; magazineDate?: string }
 type Observation = { attempts: { kind: string; activityId: string }[]; played: string[]; errors: string[]; closed: number; factory?: { courses: KidsCourse[]; quiz: KidsUnitQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: { activity: string } | { space: string; unitChants?: boolean; storyShelf?: boolean } | HomeScene | { factory: true }) => void }
 async function mount(page: Page, scene: { activity: string } | { space: string; unitChants?: boolean; storyShelf?: boolean } | HomeScene | { factory: true }) { await page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.mount(value), scene) }
 test.beforeAll(async () => {
+  closingMedia = false
   // Native WebKit media requests need a real HTTP source, including byte ranges.
   // Only committed public child media is exposed on an ephemeral loopback port.
   server = createServer((request, response) => {
@@ -37,6 +40,10 @@ test.beforeAll(async () => {
       response.writeHead(200, { ...headers, 'Content-Length': bytes.length }); response.end(request.method === 'HEAD' ? undefined : bytes)
     } catch { response.writeHead(404); response.end() }
   })
+  server.on('connection', socket => {
+    if (closingMedia) { socket.destroy(); return }
+    mediaSockets.add(socket); socket.once('close', () => mediaSockets.delete(socket))
+  })
   await new Promise<void>((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve) })
   origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
   const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] })) as { build: (options: Record<string, unknown>) => Promise<{ outputFiles: { text: string; path: string }[] }> }
@@ -47,7 +54,16 @@ test.beforeAll(async () => {
   css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'kids-course-trail.css', 'kids-home-dock.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
   css = tokens + css
 })
-test.afterAll(async () => { if (server) await new Promise<void>(resolve => { server.close(() => resolve()); server.closeAllConnections() }) })
+test.afterAll(async () => {
+  if (!server) return
+  closingMedia = true
+  await new Promise<void>((resolve, reject) => {
+    server.close(error => error ? reject(error) : resolve())
+    // WebKit can preconnect without sending HTTP headers; closeAllConnections misses those sockets.
+    for (const socket of mediaSockets) socket.destroy()
+  })
+  mediaSockets.clear()
+})
 async function setup(page: Page) {
   const errors: string[] = [], unexpected: string[] = []
   page.on('pageerror', error => errors.push(error.message))
@@ -397,6 +413,34 @@ test('weekly magazine uses pictures and sound for story chant books and guardian
   await page.screenshot({ path: info.outputPath('magazine-guardian.png') })
   await parent.getByRole('button', { name: '닫기', exact: true }).click()
   await page.evaluate(async () => { for (const theme of ['sky', 'family', 'colors', 'nature']) { const audio = new Audio(`/kids/media/expansion/magazine-${theme}-v1.wav`); await audio.play(); audio.pause() } })
+  expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts)).toEqual([])
+  expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.close({ runBeforeUnload: false })
+})
+
+test('weekly magazine rotates the vetted story with matching cover scenes sound and return focus', async ({ page }, info) => {
+  const observation = await setup(page)
+  await mount(page, { home: true, magazineDate: '2026-12-14T03:00:00Z' })
+  await page.getByRole('button', { name: '칭찬 우편함 열기', exact: true }).click()
+  await page.getByRole('button', { name: '이번 주 매거진 열기', exact: true }).click()
+  const magazine = page.getByRole('dialog', { name: '이번 주 매거진', exact: true })
+  const cover = magazine.getByRole('button', { name: '이번 주 핍의 간식 나눔 이야기', exact: true })
+  await expect(cover.locator('img')).toHaveAttribute('src', '/kids/media/expansion/story-snack-v1.webp')
+  await expect.poll(() => cover.locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  await expect(cover).toBeInViewport({ ratio: 1 })
+  await page.screenshot({ path: info.outputPath('weekly-snack-cover.png') })
+  await cover.focus(); await page.keyboard.press('Enter')
+  await magazine.getByRole('button', { name: '핍의 간식 나눔 이야기 시작', exact: true }).click()
+  for (let index = 1; index <= 4; index++) {
+    await expect(magazine.locator('.play-story-atlas')).toHaveAttribute('src', '/kids/media/expansion/story-snack-v1.webp')
+    await expect.poll(() => page.evaluate(suffix => (window as unknown as { playExpansionFixture: Observation & { media: { src: string; state: string }[] } }).playExpansionFixture.media.some(item => item.src.endsWith(suffix) && item.state === 'playing'), `story-snack-v1-${index}.wav`)).toBe(true)
+    if (index === 1) await page.screenshot({ path: info.outputPath('weekly-snack-scene.png') })
+    if (index < 4) await magazine.getByRole('button', { name: '다음 이야기 장면', exact: true }).click()
+  }
+  await magazine.getByRole('button', { name: '이야기를 마치고 홈으로', exact: true }).click()
+  await expect(cover).toBeFocused()
+  await expect(cover.locator('img')).toHaveAttribute('src', '/kids/media/expansion/story-snack-v1.webp')
+  await magazine.getByRole('button', { name: '홈으로', exact: true }).click()
   expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts)).toEqual([])
   expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
   await page.close({ runBeforeUnload: false })

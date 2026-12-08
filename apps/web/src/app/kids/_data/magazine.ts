@@ -1,7 +1,7 @@
 // apps/web/src/app/kids/_data/magazine.ts
 import type { PlayLibraryBook } from '@/components/kids/PlayLibrary'
 import type { KidsWord } from '@/components/kids/contracts'
-import { PLAY_PICNIC_STORY } from '@/lib/play-content/stories'
+import { PLAY_STORIES } from '@/lib/play-content/stories'
 import { kstDate } from './curriculum'
 import type { PlayWorksheetState } from './worksheets-server'
 
@@ -13,7 +13,7 @@ const themes = [
 ] as const
 export type PlayMagazine = { available: false } | {
   available: true; id: string; from: string; to: string; theme: string; title: string
-  guideAudio: string; words: KidsWord[]; story: boolean
+  guideAudio: string; words: KidsWord[]; story: boolean; storyId: string | null
   books: { courseId: string; revision: string }[]
   worksheet: { id: string; title: string } | null
   worksheetStatus: 'ready' | 'preparing' | 'unavailable'
@@ -41,10 +41,13 @@ export function projectPlayMagazine(books: readonly PlayLibraryBook[], vettedWor
   const selected = rotated.sort((a, b) => score(b) - score(a)).slice(0, 2)
   if (selected.length < 2 || words.length < 2) return { available: false }
   const worksheet = worksheets?.available ? worksheets.units[0] : undefined
+  // Rotate only complete, currently vetted stories. A missing word never gets a fallback.
+  const stories = PLAY_STORIES.filter(story => story.scenes.every(scene => scene.words.every(word => allowed.has(word.word))))
+  const story = stories.length ? stories[((week % stories.length) + stories.length) % stories.length] : undefined
   return {
     available: true, id: `weekly-${kstDate(new Date(monday))}`, from: kstDate(new Date(monday)), to: kstDate(new Date(monday + 6 * 86400000)), theme: theme.id, title: theme.title,
     guideAudio: `/kids/media/expansion/magazine-${theme.id}-v1.wav`, words,
-    story: PLAY_PICNIC_STORY.scenes.every(scene => scene.words.every(word => allowed.has(word.word))),
+    story: Boolean(story), storyId: story?.id ?? null,
     books: selected.map(book => ({ courseId: book.courseId, revision: book.revision })),
     worksheet: worksheet ? { id: worksheet.id, title: worksheet.title } : null,
     worksheetStatus: !worksheets?.available ? 'unavailable' : worksheet ? 'ready' : 'preparing',
