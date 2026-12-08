@@ -21,6 +21,15 @@
 
 낱말 리듬 64묶음은 창작 노래 64곡으로, 주별 재선정은 원작 매거진 52호로, 코스 낱말 그림책은 독립 집필 그림책으로 합산하지 않는다. 검수 대기 중인 간식 이야기 개정 2는 기존 이야기의 제작 후보이며 새 발행 이야기로 합산하지 않는다. 실제 후보의 독립 내용/발음 검수·양방향 확인·로컬 발행 수용은 최신 사용자 결정에 따라 보류한다. §10의 6단계에는 섬 2~6과 위 수량 잔여가 남는다.
 
+## 2026-12-09 — StoryWeaver 1단계 완료
+
+- 원인: 책 본문 API는 로그인 세션이 필요하다(`{ok:false,errorCode:401}`). 운영자 계정 세션을 `apps/web/.env.local` 의 `STORYWEAVER_SESSION_COOKIE` 로만 받는다(만료되면 401 사유가 그대로 보인다).
+- 번역본 뒷장 형식("is translated by … The © for this translation lies with …", "Based on Original story", "Images Attributions")을 읽는다 — 출처에 번역자·원작자를 함께 적는다.
+- `book-reader-assets` 버킷: webp 전용·2MB → webp·jpeg·png·5MB(복구: `allowed_mime_types=array['image/webp'], file_size_limit=2000000`). GIF는 지시대로 받지 않는다.
+- 완료 기준 충족: 새 책 「The Red Raincoat」(`7599d2a0-…`) 주문→처리 — status ready · 9쪽+표지 모두 자체 저장소·SHA-256 · audio_url 없음 · 출처 「written by Kiran Kasturia, illustrated by Zainab Tambawalla, published by Pratham Books, CC BY 4.0」.
+- 기존 20권: 외부 음성 11권 정리(승인, 백업 `_bak_sw_audio_20261208`) · 19권 출처·삽화 보관 완료 · 「Gappu Can't Dance」1권은 GIF 삽화라 보류.
+- 카탈로그: 19,803권(삽입 19,520 · 갱신 283) · 한국어 판 묶음 864. 검색 API의 `original_authors` 가 비어 번역본도 `original` 로 잡히는 경우가 있다(예: Smile Please!) — 판정은 책 본문 출처로 보정한다.
+
 ## 2026-12-08 — StoryWeaver 1단계 공급 토대 (부분 완료 · 원천 읽기 차단)
 
 정본: `STORYWEAVER_PLATFORM_PLAY_DESIGN.md` · 지시: `CLAUDE_CODE_STORYWEAVER_INSTRUCTION.md`. 커밋 `0aa2e9afd`, `9af6fa755`.

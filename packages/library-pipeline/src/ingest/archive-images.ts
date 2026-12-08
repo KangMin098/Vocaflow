@@ -30,7 +30,7 @@ export async function archiveBookImages(
   raw: Pick<RawBook, 'source' | 'source_id' | 'illustrations' | 'cover_image_url'>,
   deps: { upload: ImageUploader; fetchBytes?: (url: string) => Promise<Uint8Array>; maxBytes?: number },
 ): Promise<ArchivedBookImages> {
-  const maxBytes = deps.maxBytes ?? 2_000_000
+  const maxBytes = deps.maxBytes ?? 5_000_000
   const get =
     deps.fetchBytes ??
     (async (url: string) => {
