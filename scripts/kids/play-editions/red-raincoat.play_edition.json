@@ -1,0 +1,72 @@
+{
+  "schema": "vocaflow/play-edition@1",
+  "kind": "play_edition",
+  "book_id": "7599d2a0-2404-4cad-8826-da6ee0288391",
+  "target_unit": "sky-things",
+  "title": "The Red Raincoat",
+  "pages": [
+    {
+      "illustration": 0,
+      "text": "Look! It is new. It is red. Can I go out now?",
+      "point": [
+        "red"
+      ]
+    },
+    {
+      "illustration": 1,
+      "text": "The sun is up. No rain today.",
+      "point": [
+        "sun"
+      ]
+    },
+    {
+      "illustration": 2,
+      "text": "It is blue up there. No rain today.",
+      "point": [
+        "blue"
+      ]
+    },
+    {
+      "illustration": 3,
+      "text": "The sun is big. Will it rain?",
+      "point": [
+        "sun"
+      ]
+    },
+    {
+      "illustration": 4,
+      "text": "We go out to play. No rain today.",
+      "point": [
+        "sun"
+      ]
+    },
+    {
+      "illustration": 5,
+      "text": "Look up! It is dark. Will it rain now?",
+      "point": [
+        "rain"
+      ]
+    },
+    {
+      "illustration": 6,
+      "text": "Oh! Oh! Is it the rain?",
+      "point": [
+        "rain"
+      ]
+    },
+    {
+      "illustration": 7,
+      "text": "Yes! Rain, rain, rain! I run out. I am happy!",
+      "point": [
+        "rain"
+      ]
+    },
+    {
+      "illustration": 8,
+      "text": "Oh no! Where is the red one?",
+      "point": [
+        "red"
+      ]
+    }
+  ]
+}

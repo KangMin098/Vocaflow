@@ -21,6 +21,17 @@
 
 낱말 리듬 64묶음은 창작 노래 64곡으로, 주별 재선정은 원작 매거진 52호로, 코스 낱말 그림책은 독립 집필 그림책으로 합산하지 않는다. 검수 대기 중인 간식 이야기 개정 2는 기존 이야기의 제작 후보이며 새 발행 이야기로 합산하지 않는다. 실제 후보의 독립 내용/발음 검수·양방향 확인·로컬 발행 수용은 최신 사용자 결정에 따라 보류한다. §10의 6단계에는 섬 2~6과 위 수량 잔여가 남는다.
 
+## 2026-12-09 — StoryWeaver 2단계 완료 (도서 선반과 판)
+
+- `/admin/play` 「도서 선반」(PlayBookShelf): 유닛 → 카탈로그 후보(제목 낱말 겹침 > 주제 분류 > Original > 낮은 레벨 > 읽음 수, Emergent·Level 1·2). 은행에 없는 책은 그림책 주문 화면(`/admin/curation?…&sw=<slug>`, StoryWeaver ID 미리 채움)으로 넘긴다.
+- 수준 측정: 책 내용어를 Play 핵심 낱말 + 사전 V1 이하 kid_safe 와 대조 → 95%↑ 원문 · 60%↑ Play 판 · 그 밖 그림 산책. 조회 때 계산, 저장 없음. CC BY 외(SA·ND·NC)는 개작 추천 안 함.
+- LCP Story `play-profiles.ts`: play_edition(쪽당 14낱말)·picture_walk(8낱말·가리킬 낱말 필수). coverage-gate 토큰화로 범위 밖 낱말 검사, CC BY·kids 만.
+- DB `20261209090000_play_book_editions` 적용(sha256 05793e77…): play_book_editions·play_book_bundles + service_role RPC(제출·검수·꾸러미 저장/검수, 제작자 자기 검수 거부). Play 책 식별자는 이미 text(≤100) — 구조 변경 없음.
+- 공급 보강: 사전 V0~V1 kid_safe 미판정 837어 판정(kid-safe-drain, 서브에이전트 4청크) → true 836 · null 1(kill).
+- 완료 기준 충족: 네 유닛 모두 후보가 나온다(카탈로그 대상 10,834권). 「The Red Raincoat」 연령 검수(kids) 후 Play 판(sky-things, 9쪽·74낱말, 원문 문장 없이 새로 씀)을 검사 통과 → 검수 대기 등록(`aff07ec6…` r1 in_review, 제작 계정 AI development producer).
+- 검증: book-shelf 4 · play-profiles 5 테스트 통과, 변경 범위 타입 검사 통과. 기존 실패 `story-review.test.ts` 3건(로컬 검수 파일 상태)은 이번 변경과 무관.
+- 다음: 3단계 — 판 검수(다른 계정) → 책 꾸러미 7요소 편집 → Play book 활동 어댑터 → 책 끝 출처 → 새 개정 발행 → 패드 미리보기.
+
 ## 2026-12-09 — StoryWeaver 1단계 완료
 
 - 원인: 책 본문 API는 로그인 세션이 필요하다(`{ok:false,errorCode:401}`). 운영자 계정 세션을 `apps/web/.env.local` 의 `STORYWEAVER_SESSION_COOKIE` 로만 받는다(만료되면 401 사유가 그대로 보인다).
