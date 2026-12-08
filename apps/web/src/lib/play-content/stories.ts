@@ -4,7 +4,15 @@ import type { KidsWord } from '@/components/kids/contracts'
 
 export interface PlayStory {
   id: string; title: string; image: string; columns: 2; rows: 2
+  revision?: number; publicationHash?: string; captionWordPlayback?: boolean
+  sourceWords?: readonly string[]
   scenes: readonly { id: string; x: number; y: number; motion: 'sun' | 'rain' | 'door' | 'together' | 'none'; description: string; caption: string; words: readonly KidsWord[]; audio: string }[]
+}
+
+/** Published scene audio never silently substitutes unrelated individual word recordings. */
+export function playStoryWordsAllowed(story: PlayStory, allowed: ReadonlySet<string>): boolean {
+  const words = story.sourceWords ?? story.scenes.flatMap(scene => scene.words.map(word => word.word))
+  return words.length > 0 && words.every(word => allowed.has(word))
 }
 
 /** An authored picture narrative, separate from word-card books and all mastery evidence. */

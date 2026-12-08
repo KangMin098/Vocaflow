@@ -9,18 +9,18 @@ import { KidsActivityView } from './Activities'
 import { KidsBookReplay } from './KidsJourney'
 import { KidsFigure } from './KidsFigure'
 import { PlayStoryTheater } from './PlayStoryTheater'
-import { PLAY_STORIES } from '@/lib/play-content/stories'
+import { PLAY_STORIES, type PlayStory } from '@/lib/play-content/stories'
 import { track } from '@/lib/analytics/client'
 import './play-magazine.css'
 
 const visit = () => track({ name: 'kids_action', props: { action: 'magazine_select', activity: 'none' } })
-export function PlayMagazine({ issue, books, play, stop, onClose, onGuardian, audioRecovery, canStart = true }: { issue: Extract<Magazine, { available: true }>; books: PlayLibraryBook[]; play: (src: string) => void; stop: () => void; onClose: () => void; onGuardian: () => void; audioRecovery?: ReactNode; canStart?: boolean }) {
+export function PlayMagazine({ issue, books, play, stop, onClose, onGuardian, audioRecovery, canStart = true, stories = PLAY_STORIES }: { stories?: readonly PlayStory[]; issue: Extract<Magazine, { available: true }>; books: PlayLibraryBook[]; play: (src: string) => void; stop: () => void; onClose: () => void; onGuardian: () => void; audioRecovery?: ReactNode; canStart?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null), callbacks = useRef({ stop }); callbacks.current = { stop }
   const [selected, setSelected] = useState<'story' | 'chant' | string | null>(null)
   const [capturing, setCapturing] = useState(false), [failedImages, setFailedImages] = useState<string[]>([])
   const capturePending = useRef(false), returnTo = useRef<HTMLButtonElement | null>(null)
   const captureChanged = useCallback((value: boolean) => { capturePending.current = value; setCapturing(value) }, [])
-  const story = issue.story ? PLAY_STORIES.find(item => item.id === issue.storyId) : undefined
+  const story = issue.story ? stories.find(item => item.id === issue.storyId) : undefined
   const selectedBooks = issue.books.flatMap(ref => { const book = books.find(item => item.courseId === ref.courseId && item.revision === ref.revision); return book ? [book] : [] })
   useEffect(() => { const node = dialog.current; node?.showModal(); return () => { callbacks.current.stop(); node?.close() } }, [])
   useEffect(() => {
@@ -47,7 +47,7 @@ export function PlayMagazine({ issue, books, play, stop, onClose, onGuardian, au
         <button className="play-magazine-parent" aria-label="보호자와 인쇄 놀이 확인" onClick={() => { stop(); visit(); onGuardian() }}><Scissors size={48} aria-hidden /><Users size={38} aria-hidden /><span className="kids-sr">{issue.worksheetStatus === 'ready' ? issue.worksheet?.title : '인쇄 자료 준비 상태는 보호자와 확인해요.'}</span></button>
       </div>
     </div>}
-    {selected === 'story' && story && <PlayStoryTheater key={story.id} story={story} play={play} stop={stop} onExit={back} onCaptureChange={captureChanged} />}
+    {selected === 'story' && story && <PlayStoryTheater key={`${story.id}:${story.publicationHash ?? "legacy"}`} story={story} captionWordPlayback={story.captionWordPlayback} play={play} stop={stop} onExit={back} onCaptureChange={captureChanged} />}
     {selected === 'chant' && <section className="play-magazine-activity"><KidsActivityView activity={{ id: `${issue.id}-chant`, kind: 'chant', words: issue.words, instruction: '박자에 맞춰 소리를 따라 말해요.', instructionAudio: '/kids/media/expansion/space-chant.wav' }} play={play} stopAudio={stop} onComplete={back} /></section>}
     {book && <KidsBookReplay key={`${book.courseId}:${book.revision}`} activity={book.activity} play={play} stopAudio={stop} onClose={back} onBookBegin={book.onBegin} onBookPage={book.onPage ? async (readId, page) => { await book.onPage!(readId, page) } : undefined} audioRecovery={audioRecovery} />}
     {!book && audioRecovery}

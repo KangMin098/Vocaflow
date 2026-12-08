@@ -1,7 +1,7 @@
 // apps/web/src/app/kids/_data/magazine.ts
 import type { PlayLibraryBook } from '@/components/kids/PlayLibrary'
 import type { KidsWord } from '@/components/kids/contracts'
-import { PLAY_STORIES } from '@/lib/play-content/stories'
+import { PLAY_STORIES, playStoryWordsAllowed, type PlayStory } from '@/lib/play-content/stories'
 import { kstDate } from './curriculum'
 import type { PlayWorksheetState } from './worksheets-server'
 
@@ -20,7 +20,7 @@ export type PlayMagazine = { available: false } | {
 }
 
 /** Weekly selection of already vetted source references, not new authored issues or learning evidence. */
-export function projectPlayMagazine(books: readonly PlayLibraryBook[], vettedWords: readonly KidsWord[], worksheets: PlayWorksheetState | undefined, now: Date): PlayMagazine {
+export function projectPlayMagazine(books: readonly PlayLibraryBook[], vettedWords: readonly KidsWord[], worksheets: PlayWorksheetState | undefined, now: Date, storySources: readonly PlayStory[] = PLAY_STORIES): PlayMagazine {
   if (!Number.isFinite(now.getTime())) return { available: false }
   const today = kstDate(now), local = Date.parse(`${today}T00:00:00+09:00`)
   const monday = local - ((new Date(local + 9 * 3600000).getUTCDay() + 6) % 7) * 86400000
@@ -42,7 +42,7 @@ export function projectPlayMagazine(books: readonly PlayLibraryBook[], vettedWor
   if (selected.length < 2 || words.length < 2) return { available: false }
   const worksheet = worksheets?.available ? worksheets.units[0] : undefined
   // Rotate only complete, currently vetted stories. A missing word never gets a fallback.
-  const stories = PLAY_STORIES.filter(story => story.scenes.every(scene => scene.words.every(word => allowed.has(word.word))))
+  const stories = storySources.filter(story => playStoryWordsAllowed(story, allowed))
   const story = stories.length ? stories[((week % stories.length) + stories.length) % stories.length] : undefined
   return {
     available: true, id: `weekly-${kstDate(new Date(monday))}`, from: kstDate(new Date(monday)), to: kstDate(new Date(monday + 6 * 86400000)), theme: theme.id, title: theme.title,

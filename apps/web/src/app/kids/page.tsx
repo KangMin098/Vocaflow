@@ -16,6 +16,7 @@ import { savePlayLearningSchedule } from './_data/learning-schedule-actions'
 import { loadPlayWorksheets } from './_data/worksheets-server'
 import { reloadPlayWorksheets } from './_data/worksheets-actions'
 import { projectPlayMagazine } from './_data/magazine'
+import { loadPublishedPlayStories } from './_data/published-stories'
 
 export default async function KidsPage() {
   const account = await loadKidsAccount()
@@ -33,10 +34,11 @@ export default async function KidsPage() {
   const previewCourses = publicCatalog ? await loadKidsCourses(publicCatalog.courses.map(course => course.id)) : []
   const magazineWords = Array.from(new Map(books.flatMap(book => activityWords(book.activity)).map(word => [word.word, word])).values())
   const worksheets = child && expansionState?.available ? await loadPlayWorksheets(child) : undefined
+  const stories = child && expansionState?.available ? await loadPublishedPlayStories(child) : []
   const expansion = child && expansionState?.available && publicCatalog ? {
     childId: child, state: expansionState, islands: [...publicCatalog.islands], units: [...publicCatalog.units],
-    words: magazineWords,
-    magazine: projectPlayMagazine(books, magazineWords, worksheets, new Date()),
+    words: magazineWords, stories,
+    magazine: projectPlayMagazine(books, magazineWords, worksheets, new Date(), stories),
     completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
     currentUnitId: curriculum?.unitId ?? null,
     curriculumPreview: previewCourses.length ? projectGuardianPreview({ ...publicCatalog, courses: previewCourses }) : [],
