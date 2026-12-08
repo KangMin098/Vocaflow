@@ -10,13 +10,16 @@ type Row = Record<string, unknown>
 interface PlatformSourceQuery { eq(column: string, value: string | number): PlatformSourceQuery; maybeSingle(): Promise<{data: unknown; error: unknown}> }
 export interface PlatformSourceDb { from(table: string): { select(columns: string): PlatformSourceQuery } }
 const RULES = {
-  book: {table:'library_books', key:'id', columns:'id,title,status,age_band,book_v_level,copyright_safe_in_kr', v:'book_v_level'},
+  book: {table:'library_books', key:'id', columns:'id,title,status,age_band,book_v_level,copyright_safe_in_kr,source,sw_level:curation_metadata->storyweaver->>level', v:'book_v_level'},
   word_set: {table:'shared_word_sets', key:'id', columns:'id,title,is_published,age_band,set_v_level', v:'set_v_level'},
   compose: {table:'library_articles', key:'id', columns:'id,title,status,age_band,article_v_level,copyright_safe_in_kr,compose_batch_id', v:'article_v_level'},
   comic: {table:'pd_comic_issues', key:'id', columns:'id,title,status,age_band,v_level,pd_basis', v:'v_level'},
   video: {table:'video_jobs', key:'video_id', columns:'video_id,stage,eval_fail,eval_unknown', v:''},
   worksheet: {table:'textbook_volume_renders', key:'band', columns:'brand_fingerprint,volume_title,series,band,status,failed_checks', v:'band'},
 } as const
+
+/** StoryWeaver 레벨 중 Play V0 원천으로 보는 것 — Emergent(카탈로그 '5')·Level 1. */
+export const STORYWEAVER_V0_LEVELS: ReadonlySet<string> = new Set(['5', '1'])
 
 /** Resolve current platform records each time; never copy a source body into the Play draft. */
 export async function resolvePlayPlatformSources(refs: readonly PlaySourceRef[], client: PlatformSourceDb = createAdminClient() as unknown as PlatformSourceDb): Promise<PlayPlatformSource[]> {
@@ -35,7 +38,9 @@ export async function resolvePlayPlatformSources(refs: readonly PlaySourceRef[],
     if (result.error) throw new Error(`${ref.kind} 원천 자료 조회에 실패했습니다.`)
     const row = result.data as Row | null
     const ageBand = typeof row?.age_band === 'string' ? row.age_band : ref.kind === 'worksheet' && row?.series === 'everyen-play' ? 'kids' : null
-    const vLevel = rule.v && typeof row?.[rule.v] === 'number' ? row[rule.v] as number : null
+    // StoryWeaver 책은 StoryWeaver 학습 정보를 그대로 쓴다(2026-12-09 사용자 결정): Emergent('5')·Level 1 이면 Play V0 원천.
+    const storyweaverV0 = ref.kind === 'book' && row?.source === 'storyweaver' && STORYWEAVER_V0_LEVELS.has(String(row?.sw_level ?? ''))
+    const vLevel = storyweaverV0 ? 0 : rule.v && typeof row?.[rule.v] === 'number' ? row[rule.v] as number : null
     const status = String(row?.status ?? row?.stage ?? (row?.is_published === true ? 'published' : 'draft'))
     const issues: string[] = []
     if (!row) issues.push('원천 ID 없음')
