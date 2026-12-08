@@ -27,6 +27,7 @@ import { useToast } from '@/components/ui/Toast'
 import { mapPasswordUpdateError, mapResetRequestError } from '@/lib/auth/errors'
 import { isValidEmail, validatePassword } from '@/lib/auth/validation'
 import { createClient } from '@/lib/supabase/client'
+import { resolveReturnTo } from '@/lib/auth/redirect'
 
 type Mode = 'checking' | 'request' | 'update'
 
@@ -136,7 +137,7 @@ function ResetPasswordInner() {
         return
       }
       toast.success('비밀번호가 변경되었습니다')
-      router.replace('/hub')
+      router.replace(resolveReturnTo(searchParams))
       router.refresh()
     } catch (err) {
       toast.error(mapPasswordUpdateError(err instanceof Error ? err.message : null))

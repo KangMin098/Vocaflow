@@ -1,0 +1,21 @@
+/* apps/web/src/components/kids/play-guardian-account.css */
+.play-guardian-account { margin:24px 0; padding:16px 20px; border:2px solid #91b9b8; border-radius:24px; background:#f6fbf5; color:#183e60; }
+.play-guardian-account summary { min-height:48px; cursor:pointer; font-weight:700; }
+.play-guardian-account > summary { display:flex; align-items:center; gap:12px; }
+.play-guardian-account-body { display:grid; gap:20px; padding-top:16px; }
+.play-guardian-account section { display:grid; gap:14px; }
+.play-guardian-account h3,.play-guardian-account p { margin:0; }
+.play-guardian-account p { font-size:15px; line-height:1.8; }
+.play-guardian-account a,.play-guardian-account button { display:inline-flex; min-height:48px; align-items:center; gap:10px; padding:12px 16px; border:2px solid #789f9e; border-radius:14px; background:#fffdf2; text-decoration:none; line-height:1.5; }
+.play-guardian-account button:disabled { opacity:.55; }
+.play-guardian-account details { border-top:1px solid #a7c2b6; padding-top:14px; }
+.play-guardian-account details > p,.play-guardian-account details > label,.play-guardian-account details > a,.play-guardian-account details > button { margin:12px 0; }
+.play-guardian-account label { display:grid; gap:10px; line-height:1.6; }
+.play-guardian-account select { width:100%; min-height:52px; padding:10px; border:2px solid #789f9e; border-radius:12px; color:#183e60; background:#fff; }
+.play-guardian-account .play-account-check { display:flex; flex-direction:row; gap:12px; align-items:center; }
+.play-account-check input { min-width:44px; min-height:44px; flex-shrink:0; }
+.play-account-links { display:flex; gap:12px; flex-wrap:wrap; }
+.play-account-draft { margin:12px 0; white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; font-size:14px; line-height:1.8; background:#fff; border-radius:14px; padding:16px; }
+.play-account-note { display:flex; gap:10px; align-items:flex-start; }
+.play-account-note svg { flex-shrink:0; margin-top:3px; }
+.play-guardian-account select:focus-visible,.play-guardian-account summary:focus-visible { outline:4px solid #183e60; outline-offset:4px; }

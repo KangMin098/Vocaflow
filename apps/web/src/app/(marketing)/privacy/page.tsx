@@ -2,6 +2,7 @@
 // 개인정보처리방침 — sticky TOC + 8 sections
 
 import { LegalPage, type LegalSection } from '@/components/marketing/LegalPage'
+import { PRIVACY_CONTACT_EMAIL } from '@/lib/legal/contacts'
 
 const SECTIONS: LegalSection[] = [
   {
@@ -113,7 +114,7 @@ const SECTIONS: LegalSection[] = [
     title: '문의 · 책임자',
     paragraphs: [
       '개인정보 보호 책임자: everyEn 개인정보팀',
-      '이메일: privacy@vocaflow.app',
+      `이메일: ${PRIVACY_CONTACT_EMAIL}`,
       '본 방침은 법령·서비스 변경에 따라 갱신되며, 중요한 변경은 시행 7일 전 공지합니다. 변경 이력은 페이지 상단 "버전" 표시로 확인할 수 있습니다.',
     ],
   },

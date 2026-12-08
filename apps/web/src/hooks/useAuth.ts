@@ -19,6 +19,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { loginUrlWithReturn } from '@/lib/auth/redirect'
 
 import type { UserRole } from '@vocaflow/types'
 import { useAuthStore, type UserProfile } from '@/stores/authStore'
@@ -166,7 +167,7 @@ export function useUser(): UseUserResult {
  *   import { signOut } from '@/hooks/useAuth'
  *   <button onClick={() => signOut()}>로그아웃</button>
  */
-export async function signOut(): Promise<{ ok: boolean }> {
+export async function signOut(returnTo?: string): Promise<{ ok: boolean }> {
   // T-0491 — 서버 revoke 가 실패하면({ error } 반환 · 예외) 이 브라우저의 세션이라도 지운다(scope: 'local').
   // R2 — 그 local 정리도 서버를 부른다(auth-js 2.104.1 _signOut: 네트워크 · 500 이면 세션을 지우기 **전에** error 를 돌려준다).
   //   둘 다 실패하면 세션이 그대로 남는다 — 그때 저장소만 비우고 /login 으로 가면 「로그아웃됨」 이라는 거짓말이다.
@@ -195,7 +196,7 @@ export async function signOut(): Promise<{ ok: boolean }> {
   if (!signedOut) return { ok: false }
   useAuthStore.getState().clear()
   if (typeof window !== 'undefined') {
-    window.location.href = '/login'
+    window.location.href = loginUrlWithReturn(returnTo)
   }
   return { ok: true }
 }

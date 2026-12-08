@@ -44,6 +44,13 @@ const localCalls = () => h.calls.filter((c) => (c as { scope?: string } | null)?
 const cleared = () => { const s = useAuthStore.getState(); return s.user === null && s.profile === null }
 
 describe('서버 revoke 실패 → 로컬 세션이라도 지운다', () => {
+  it('preserves a safe Play return after signout without changing revocation behavior', async () => {
+    await expect(signOut('/everyen/play')).resolves.toEqual({ ok: true })
+    expect(loc.href).toBe('/login?next=%2Feveryen%2Fplay'); expect(h.calls).toEqual([null]); expect(cleared()).toBe(true)
+  })
+  it.each(['https://outside.test', '//outside.test', '/login', '/api/private'])('drops unsafe return target %s', async target => {
+    await signOut(target); expect(loc.href).toBe('/login')
+  })
   it('{ error } 반환 → local 1회 · 저장소 비움 · /login', async () => {
     h.global = 'error'
     await signOut()

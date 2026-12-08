@@ -23,6 +23,7 @@ import { KidsRoom } from './KidsRoom'
 import { PlayLibrary, type PlayLibraryBook } from './PlayLibrary'
 import { PlayExpansionHub, type PlayExpansionBindings } from './PlayExpansionHub'
 import { PlayGuardianExpansion } from './PlayGuardianExpansion'
+import { PlayGuardianAccount } from './PlayGuardianAccount'
 import { useKidsUsage } from './KidsUsage'
 import type { DailyLimit, KidsRewardsState, RoomSlot } from '@/app/kids/_data/rewards'
 
@@ -89,6 +90,7 @@ function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }
     <button className="kids-button kids-dialog-close" aria-label="닫기" onClick={onClose}><X /></button>
     <h2>보호자 안내</h2>
     <PlayDeviceSetup sampleAudio="/kids/media/curriculum/welcome.wav" />
+    <PlayGuardianAccount signedIn={Boolean(onCreate)} />
     {guardian}
     <p>{reason === 'source_unavailable' ? '학습 자료를 확인하지 못했습니다. 잠시 뒤 다시 열어 주세요.' : reason === 'content_pending' ? '어린이 적합 판정·그림·녹음 안내가 준비된 코스부터 열립니다.' : '오늘 코스가 준비되어 있습니다.'}</p>
     <p>{onCreate ? '아이 프로필과 코스 위치는 로그인한 보호자 계정에 저장됩니다.' : '지금 코스의 이어하기는 이 탭에만 남습니다. 기기를 바꾸면 이어지지 않습니다.'} 녹음은 서버에 저장하지 않습니다.</p>
