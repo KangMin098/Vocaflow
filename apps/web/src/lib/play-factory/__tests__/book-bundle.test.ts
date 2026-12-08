@@ -1,0 +1,39 @@
+// apps/web/src/lib/play-factory/__tests__/book-bundle.test.ts
+import { describe, expect, it } from 'vitest'
+import { bundleTemplate, checkBookBundle, type PlayBookBundleElements } from '../book-bundle'
+import { bundleSha256 } from '../book-bundle-hash'
+
+const ctx = { pageCount: 5, bookTexts: ['The sun is up.', 'Red rain and a big cat.', 'The cats run.'], allowed: new Set(['sun', 'red', 'rain', 'cat', 'big', 'the', 'is', 'a', 'i', 'see', 'up']), hasApprovedEdition: false }
+const good: PlayBookBundleElements = {
+  ...bundleTemplate(),
+  opening: { illustration: 1, word: 'sun' },
+  words: ['sun', 'rain', 'cat'],
+  questions: [{ prompt_ko: '누가 달렸나요?', choices: [2, 3], answer: 0 }, { prompt_ko: '무엇이 내렸나요?', choices: [1, 4, 0], answer: 1 }],
+  try: { kind: 'repeat', note_ko: '그림을 보며 따라 말해요' },
+  home_mission_ko: '집에서 빨간 물건을 찾아요',
+  talk_card: { question_ko: '무엇을 보았니?', answer_en: 'I see a cat.' },
+}
+
+describe('checkBookBundle', () => {
+  it('passes a complete bundle (plural in book counts)', () => {
+    expect(checkBookBundle(good, ctx)).toEqual({ passed: true, issues: [] })
+  })
+  it('rejects words not in the book or out of Play range', () => {
+    const r = checkBookBundle({ ...good, words: ['sun', 'moon', 'cat'] }, ctx)
+    expect(r.passed).toBe(false)
+    expect(r.issues.join()).toContain('"moon" 는 책에 없는')
+  })
+  it('rejects bad question choices and edition without approval', () => {
+    const r = checkBookBundle({ ...good, story: { source: 'edition' }, questions: [{ prompt_ko: '질문입니다', choices: [9, 9], answer: 3 }] }, ctx)
+    expect(r.issues.join()).toMatch(/2~3개/)
+    expect(r.issues.join()).toMatch(/승인된 판/)
+    expect(r.issues.join()).toMatch(/정답 위치/)
+  })
+  it('flags talk card words outside the range', () => {
+    expect(checkBookBundle({ ...good, talk_card: { question_ko: '무엇을 보았니?', answer_en: 'I see an elephant.' } }, ctx).issues.join()).toContain('elephant')
+  })
+  it('hash ignores key order', () => {
+    const reordered = JSON.parse(JSON.stringify({ talk_card: good.talk_card, ...good }))
+    expect(bundleSha256(reordered)).toBe(bundleSha256(good))
+  })
+})

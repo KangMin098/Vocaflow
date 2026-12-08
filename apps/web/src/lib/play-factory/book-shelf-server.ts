@@ -5,6 +5,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { CONTENT_WORDS, UNIT_WORDS, type CurriculumUnit } from '@/app/kids/_data/content-words'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { checkPlayEdition, playEditionSha256, type PlayEditionArtifact, type PlayEditionCheck, type PlayEditionKind } from '@vocaflow/library-pipeline/story'
+import { bundleSha256 } from './book-bundle-hash'
+import { checkBookBundle, type BundleCheck, type PlayBookBundleElements } from './book-bundle'
 import { PLAY_SHELF_LEVELS, PLAY_SHELF_TOPICS, measureBookFit, rankShelfCandidates, type BookFit, type ShelfCandidate, type ShelfCatalogRow } from './book-shelf'
 
 /** 「그 레벨까지의 낱말」 — Play V0 아이 기준으로 사전 V1 이하 kid_safe 낱말을 함께 안다고 본다. */
@@ -138,4 +140,62 @@ export async function reviewPlayEdition(actor: string, id: string, decision: 'ap
   const { data, error } = await client.rpc('play_book_edition_review', { p_actor: actor, p_id: id, p_decision: decision, p_note: note })
   if (error || !data) throw new Error(`검수를 저장하지 못했다: ${error?.message ?? 'no data'}`)
   return data as EditionRow
+}
+
+// ── 책 꾸러미(설계서 3.1) — 저장·검수는 play_book_bundle_save/review RPC(자기 검수 거부·개정 충돌 검사)
+
+export interface BundleRow {
+  id: string
+  book_id: string
+  edition_id: string | null
+  revision: number
+  status: string
+  elements: PlayBookBundleElements
+  elements_sha256: string
+  created_by: string
+  updated_at: string
+  review_note: string | null
+}
+
+async function bundleContext(bookId: string, elements: PlayBookBundleElements, client: SupabaseClient) {
+  const { data: book, error } = await client.from('library_books').select('id,illustrations').eq('id', bookId).single()
+  if (error || !book) throw new Error('책을 찾지 못했다')
+  const ills = Array.isArray(book.illustrations) ? (book.illustrations as { alt?: string }[]) : []
+  const bookTexts = ills.map((i) => i.alt ?? '')
+  const { count } = await client.from('play_book_editions').select('id', { count: 'exact', head: true }).eq('book_id', bookId).eq('status', 'approved')
+  const allowed = await playAllowedWords([...bookTexts, elements?.talk_card?.answer_en ?? '', elements?.opening?.word ?? '', ...(elements?.words ?? [])], client)
+  return { pageCount: ills.length, bookTexts, allowed, hasApprovedEdition: (count ?? 0) > 0 }
+}
+
+export async function checkBundleAgainstBook(bookId: string, elements: PlayBookBundleElements, client = createAdminClient() as unknown as SupabaseClient): Promise<BundleCheck> {
+  return checkBookBundle(elements, await bundleContext(bookId, elements, client))
+}
+
+/** 검사 통과 시에만 저장. submit=true 면 검수 대기(in_review). expectedRevision 0 = 새 꾸러미. */
+export async function savePlayBundle(actor: string, bookId: string, expectedRevision: number, elements: PlayBookBundleElements, submit: boolean, client = createAdminClient() as unknown as SupabaseClient): Promise<{ bundle: BundleRow | null; check: BundleCheck }> {
+  const check = await checkBundleAgainstBook(bookId, elements, client)
+  if (!check.passed) return { bundle: null, check }
+  const { data, error } = await client.rpc('play_book_bundle_save', { p_actor: actor, p_book: bookId, p_edition: null, p_expected_revision: expectedRevision, p_elements: elements, p_hash: bundleSha256(elements), p_submit: submit })
+  if (error || !data) throw new Error(`꾸러미를 저장하지 못했다: ${error?.message ?? 'no data'}`)
+  return { bundle: data as BundleRow, check }
+}
+
+export async function listPlayBundles(client = createAdminClient() as unknown as SupabaseClient): Promise<(BundleRow & { book_title: string })[]> {
+  const { data, error } = await client.from('play_book_bundles').select('*, book:library_books(title)').order('updated_at', { ascending: false }).limit(100)
+  if (error) throw new Error(`꾸러미 목록을 읽지 못했다: ${error.message}`)
+  return (data ?? []).map((row) => ({ ...(row as unknown as BundleRow), book_title: (row as { book?: { title?: string } }).book?.title ?? '' }))
+}
+
+export async function reviewPlayBundle(actor: string, id: string, revision: number, decision: 'approved' | 'rejected', note: string, client = createAdminClient() as unknown as SupabaseClient): Promise<BundleRow> {
+  const { data, error } = await client.rpc('play_book_bundle_review', { p_actor: actor, p_id: id, p_revision: revision, p_decision: decision, p_note: note })
+  if (error || !data) throw new Error(`꾸러미 검수를 저장하지 못했다: ${error?.message ?? 'no data'}`)
+  return data as BundleRow
+}
+
+/** 꾸러미 편집용 — 책 쪽(보관 삽화 주소·원문 글). 쓰기 없음. */
+export async function loadBundleBook(bookId: string, client = createAdminClient() as unknown as SupabaseClient): Promise<{ id: string; title: string; ageBand: string | null; pages: { image: string; text: string }[] }> {
+  const { data, error } = await client.from('library_books').select('id,title,age_band,illustrations').eq('id', bookId).single()
+  if (error || !data) throw new Error('책을 찾지 못했다')
+  const ills = Array.isArray(data.illustrations) ? (data.illustrations as { url?: string; alt?: string; idx?: number }[]) : []
+  return { id: data.id as string, title: data.title as string, ageBand: (data.age_band as string | null) ?? null, pages: [...ills].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0)).map((i) => ({ image: i.url ?? '', text: i.alt ?? '' })) }
 }

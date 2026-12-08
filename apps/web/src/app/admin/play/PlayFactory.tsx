@@ -10,6 +10,7 @@ import type { FactoryDraft } from '@/lib/play-factory/server'
 import { PlayStoryRequests } from './PlayStoryRequests'
 import { PlayStoryAssetIntake } from './PlayStoryAssetIntake'
 import { PlayBookShelf } from './PlayBookShelf'
+import { PlayBookBundleEditor } from './PlayBookBundleEditor'
 const example = { id: 'sky-review-01', title: '하늘 소리 다시 만나기', islandId: 'sound-island', levelId: 'sound-level-1', levelOrder: 1, vLevel: 0, sourceUnitId: 'sky-things', words: ['sun', 'moon', 'star', 'rain', 'book', 'cup', 'hat', 'egg', 'red', 'blue'] }
 const button = 'min-h-11 rounded-lg border border-[var(--bd)] px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-40'
 export function PlayFactory({ initialDraftId = null }: { initialDraftId?: string | null } = {}) {
@@ -45,6 +46,7 @@ export function PlayFactory({ initialDraftId = null }: { initialDraftId?: string
     <ol className="flex flex-wrap gap-3 text-sm" aria-label="발행 순서">{['명세·낱말 관문', '미디어', '5일·퀴즈 조립', 'AI 검수', '패드 미리보기', '개정 발행'].map((step, i) => <li key={step} className="rounded-full bg-[var(--bg2)] px-3 py-2">{i + 1}. {step}</li>)}</ol>
     <p role="status" className="min-h-6 text-sm text-[var(--t2)]">{notice}</p>
     <PlayBookShelf />
+    <PlayBookBundleEditor />
     <PlayStoryRequests />
     <PlayStoryAssetIntake />
     <nav aria-label="플랫폼 공정" className="flex flex-wrap gap-2">{[['/admin/curriculum?band=preschool','V0 공급'],['/admin/curriculum/age-band?asset=play','아이 적합성'],['/admin/vocabulary','사전'],['/admin/pending-words','사전 누락'],['/admin/vocab/studio','낱말 묶음'],['/admin/curation','그림책'],['/admin/compose','이야기 대본'],['/admin/comic','장면'],['/admin/video','영상'],['/admin/csat/press','워크시트'],['/admin/quality/gates','품질 관문'],['/admin/quality/judge','AI 판정']].map(([href,label])=><Link className={button} key={href} href={`${href}${draft ? `${href.includes('?')?'&':'?'}draft=${draft.id}` : ''}`}>{label}</Link>)}</nav>
