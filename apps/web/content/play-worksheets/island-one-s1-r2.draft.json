@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "bundle": {
+    "id": "sound-island-launch",
+    "revision": "1",
+    "sha256": "40c47676c49b5e4c4b9543b0c489f22e92ca469176fea529d9f4695c3fcbaaae"
+  },
+  "units": [
+    {
+      "unitId": "sky-things",
+      "mode": "trace-match",
+      "htmlSha256": "f12e8987418baf9f7c6c084ed65efaf8d1b5ec0d8e0890101d48553bfb6f49fd",
+      "specSha256": "7a94937f3ee9d637a08c9ea6d86944a2997d9ab5730ca14dd6b43a13133ff689",
+      "htmlPath": "/worksheets/everyen-play/sky-things-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "colors",
+      "mode": "trace-create",
+      "htmlSha256": "c5e29f24733ce35ac266eca223b645e06a49f4af085e1e200c4c6588dffea97c",
+      "specSha256": "7a64f3c3fd944cc66d9b5648b60706388cf002755bb30df9ff07c8eeacd2245c",
+      "htmlPath": "/worksheets/everyen-play/colors-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "numbers",
+      "mode": "trace-create",
+      "htmlSha256": "93d4d2ff3398778ef4b5a21125991e0391c6541e2600a9cdbbf160fd1436334c",
+      "specSha256": "c82f1191282da53bd163c817243b258b25e12a3e6a5b3a94319f5f46ed63358b",
+      "htmlPath": "/worksheets/everyen-play/numbers-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "animals",
+      "mode": "trace-match",
+      "htmlSha256": "b0789716a71bf7158f28cb96211331db4284f90ca557ce28e95213771151c786",
+      "specSha256": "5142699d94b8de5bb2b0a8dd8fcb454ae92f388bcec94f7d3fa3bc1d140c1789",
+      "htmlPath": "/worksheets/everyen-play/animals-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "my-room",
+      "mode": "trace-match",
+      "htmlSha256": "47becb24261020a477aa280d6a7bd0940c12249310b4a36d3c53205b462ec4a4",
+      "specSha256": "76c5f92f8a58e2cf16e81f035183dc641e635a299d14d72dbacabdad0ee76a88",
+      "htmlPath": "/worksheets/everyen-play/my-room-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "first-picnic",
+      "mode": "trace-match",
+      "htmlSha256": "2ade335bce60f12363c4f7a8a4480c801ef4229d8e71dbd76ee94f323128803c",
+      "specSha256": "c73b1eebaba2d48b21c30ad11c784670567a4cdac3899f8c33707a8333f5741c",
+      "htmlPath": "/worksheets/everyen-play/first-picnic-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "body-friends",
+      "mode": "trace-match",
+      "htmlSha256": "1f05c47218f74bd390bfd5c3b20a94fac46c0db263550ef37cdd965c4e7a221b",
+      "specSha256": "908a69975d6a986def705b70feef928223189061ceda0da7c868ce19cdf95a5c",
+      "htmlPath": "/worksheets/everyen-play/body-friends-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "my-family",
+      "mode": "trace-create",
+      "htmlSha256": "edd7c0adffa73dde4777c1b768eee00c7af2a08285dc207bcba5a2df1266cd92",
+      "specSha256": "0c0a16de50a9f66d1067c79ef47499d8317c6522d921d99221f09d803f28f9d0",
+      "htmlPath": "/worksheets/everyen-play/my-family-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "breakfast",
+      "mode": "trace-match",
+      "htmlSha256": "9fdad7b1afc1c5b362c16a1d14663c3c9c913267981c1a94d0ebb25dae6ace48",
+      "specSha256": "f1a22d1456edf39ca84dba4280a53c2e7487dbe7657b823cf255b612b486c550",
+      "htmlPath": "/worksheets/everyen-play/breakfast-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "move-together",
+      "mode": "trace-create",
+      "htmlSha256": "fd92070baaf1f74e50d4e151fc3e55831f22d14b2e7369a9d640ba32714e5a7d",
+      "specSha256": "2363ee0cf412c19cf7137d796eda6fa8c62972a4f8d4b8173bb6c6490267b4a9",
+      "htmlPath": "/worksheets/everyen-play/move-together-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "big-small",
+      "mode": "trace-create",
+      "htmlSha256": "49cf6708bdbb1b758dbbed0a4e0418e49363393351d141fe097578466c2c2445",
+      "specSha256": "8365d20a386ac331acb449fcf911a83367266a341085a43c3171259403d89ec9",
+      "htmlPath": "/worksheets/everyen-play/big-small-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "everyday-review",
+      "mode": "trace-create",
+      "htmlSha256": "13838e5415f7b99e0cab7b8899ebc53d39a5961fd20279fe8f8a2fd46b02de55",
+      "specSha256": "1be02d2824b36ea152876924143eb5177a67e7cc1db818fb400b2c4222b7f5cc",
+      "htmlPath": "/worksheets/everyen-play/everyday-review-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "dress-up",
+      "mode": "trace-match",
+      "htmlSha256": "f1f69f8c21e921339e66caa3b5a8f2d86895d1fb577cfd66028227404feedae7",
+      "specSha256": "fa914ba8a501b2be8f022eb3353e67015c6171fb1339666f44a1795d7a27e81a",
+      "htmlPath": "/worksheets/everyen-play/dress-up-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "animal-homes",
+      "mode": "trace-match",
+      "htmlSha256": "76a3fef037fb4c6a1c91a7c29f28b7bda03fe8f417201330e8f1faf46580a67b",
+      "specSha256": "0890a6040e28876054216723ba7d9005df02a88969150b58c044846ae02a4084",
+      "htmlPath": "/worksheets/everyen-play/animal-homes-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "warm-cold",
+      "mode": "trace-create",
+      "htmlSha256": "ef4a79ba2c16439cbdcc82ce1dd2fddf94a73d06837b276896c2ee93c83ec01c",
+      "specSha256": "80ca92ccc96b9bb15bc6964f99ae7807eec5affa9627acd01a9535b2f8ebc9f9",
+      "htmlPath": "/worksheets/everyen-play/warm-cold-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "feelings",
+      "mode": "trace-create",
+      "htmlSha256": "1678b19d7540611b20b6be1b54946172bcc2a07e1c6db66c19122960015ea7a4",
+      "specSha256": "042ece3c5b2ca8417732b6c17da05142490b450193defd45fa17dd45482ef637",
+      "htmlPath": "/worksheets/everyen-play/feelings-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "garden-trip",
+      "mode": "trace-match",
+      "htmlSha256": "25b0f00e6218c2c3f6b0d10b451e642631bed3d6a270ca057109a5a155e59612",
+      "specSha256": "f6299a22e1c45db36a2cc7b73b259a047236234cfc25ef557a75eb588faa6f11",
+      "htmlPath": "/worksheets/everyen-play/garden-trip-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "outside-review",
+      "mode": "trace-match",
+      "htmlSha256": "26398b27ae018b3a60b6e80f5508b44f351d0ab5e9132d8e3601e34599db4ce9",
+      "specSha256": "be142da36434ccb42a4ed604285ea4fd1bc3f222d283b6372282253059d2199e",
+      "htmlPath": "/worksheets/everyen-play/outside-review-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "hands-help",
+      "mode": "trace-match",
+      "htmlSha256": "9f0fd01b3022ffcac50fc94e50214f0a7bf6934b660f2e325c04eb7244215193",
+      "specSha256": "3fb3b490323d55382662d10ade7b797b8b3daafee7acedf8027d016457e6b2f2",
+      "htmlPath": "/worksheets/everyen-play/hands-help-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "feet-go",
+      "mode": "trace-create",
+      "htmlSha256": "01ca8ffd2dd23f6889064acd9b7dd908082d388fc51c83e32c81ec5bbfbed7e9",
+      "specSha256": "2d2e58baad3c9abfc10b095f8db3a0cf203f1afb3d995d8d68a6608822e37cf8",
+      "htmlPath": "/worksheets/everyen-play/feet-go-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "look-listen",
+      "mode": "trace-match",
+      "htmlSha256": "01407f5521f623a631ebfe13b495af09a0e2fe50690cf1085483ccb32d6b0f7a",
+      "specSha256": "7fdd6e20b885a9f81b4f83f2a473f621846bc19e8e618686d8c175b2867f6075",
+      "htmlPath": "/worksheets/everyen-play/look-listen-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "night-day",
+      "mode": "trace-match",
+      "htmlSha256": "8e9a3de645defb5a4c435a2481a92b53e8191dc5d36ea721cd212eb8cc4a7387",
+      "specSha256": "ab82ad2c9fe69ea1a54de679eebe6714e6d0fd1d569242834e941b1f2018570f",
+      "htmlPath": "/worksheets/everyen-play/night-day-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "snack-party",
+      "mode": "trace-match",
+      "htmlSha256": "07ae5d8deeb9004a57726a44f9e7d9218ba080086e061a27898b7d08933b6512",
+      "specSha256": "2f3b05ae49684c1253549972c161fd8824a217ef800c9fbadaeae2a0bf4db550",
+      "htmlPath": "/worksheets/everyen-play/snack-party-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "together-review",
+      "mode": "trace-match",
+      "htmlSha256": "fe71f6b5ca78bd4de6670aeb2f0e2c7c4ad74361f189bbbabdb2918ac36f3a02",
+      "specSha256": "849d0b44f85c6e58841b123d2f559e3294c80e02fc575504c568febbb1361a31",
+      "htmlPath": "/worksheets/everyen-play/together-review-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "color-room",
+      "mode": "trace-create",
+      "htmlSha256": "8988f2b593a6c9e7faa0ca20664460dddba426064f14667832397504c3fd8e67",
+      "specSha256": "d86e303ec23510202f5e837e9f88b99d96c7fa595bc13cbc91a09bf0ed11a542",
+      "htmlPath": "/worksheets/everyen-play/color-room-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "count-picnic",
+      "mode": "trace-create",
+      "htmlSha256": "4208532fe1470c4cb9ea0dc217e34cc72b2d93d122c1aba2670575d5525d4d0f",
+      "specSha256": "7794b1790ccfce3293d00194537511ba5aa0949a03107067a7100ec5300a987e",
+      "htmlPath": "/worksheets/everyen-play/count-picnic-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "family-trip",
+      "mode": "trace-create",
+      "htmlSha256": "e67be14e3b38d1dc42012d5d602fdcc84a830435437104b358d8b9e7a99016bb",
+      "specSha256": "57f94c3b33b1e130a813384bc1aeabbaad176821ae01f9873af0fb2fa6542eb3",
+      "htmlPath": "/worksheets/everyen-play/family-trip-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "animal-sounds",
+      "mode": "trace-match",
+      "htmlSha256": "60513aeab8c681db66c9b794cba06eb295faabf4487f20d9ce0ed828e4e8ac44",
+      "specSha256": "87ed5169a1afef60bfee0245c3d79273137fc7179e473a81e59366800b6ef0d0",
+      "htmlPath": "/worksheets/everyen-play/animal-sounds-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "opposite-play",
+      "mode": "trace-create",
+      "htmlSha256": "057c2baf2b7598f5b4c7326f48ce407f040ae818cd836905d4029aa0fe9e6695",
+      "specSha256": "5ee1b1a376e18bb5385cd58fb999789847e86e33f7a1cc95c5ec609b3b63136c",
+      "htmlPath": "/worksheets/everyen-play/opposite-play-s1-r2.html",
+      "pages": 2
+    },
+    {
+      "unitId": "island-review",
+      "mode": "trace-create",
+      "htmlSha256": "71514ebecfcd3fb6977fcb66da7bddfc224e2827858d25a8dcba38df264418cf",
+      "specSha256": "1f5ecb77c661a113d4f69e8a0ddd53f47c4b9656eccb66e08a2d14a0a01a0bd7",
+      "htmlPath": "/worksheets/everyen-play/island-review-s1-r2.html",
+      "pages": 2
+    }
+  ],
+  "reviewed": false,
+  "published": false
+}

@@ -1,0 +1,40 @@
+{
+  "unitId": "animal-homes",
+  "unitRevision": "unit-19deddcf5b8d9e717e47a16c",
+  "artifactRevision": "s1-r2",
+  "specSha256": "0890a6040e28876054216723ba7d9005df02a88969150b58c044846ae02a4084",
+  "htmlSha256": "76a3fef037fb4c6a1c91a7c29f28b7bda03fe8f417201330e8f1faf46580a67b",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/animal-homes-s1-r2.html",
+  "parentGuide": "첫 장은 horse, mouse의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: horse–말, mouse–생쥐, cat–고양이. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "animal-homes",
+    "unitRevision": "unit-19deddcf5b8d9e717e47a16c",
+    "artifactRevision": "s1-r2",
+    "title": "동물의 집 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "horse",
+      "mouse",
+      "cat"
+    ],
+    "traceWords": [
+      "horse",
+      "mouse"
+    ],
+    "matchWords": [
+      "mouse",
+      "cat",
+      "horse"
+    ],
+    "labels": {
+      "horse": "말",
+      "mouse": "생쥐",
+      "cat": "고양이"
+    },
+    "createPrompts": []
+  },
+  "review": null
+}

@@ -1,0 +1,40 @@
+{
+  "unitId": "warm-cold",
+  "unitRevision": "unit-7f894e1e76457d40a81203fd",
+  "artifactRevision": "s1-r2",
+  "specSha256": "80ca92ccc96b9bb15bc6964f99ae7807eec5affa9627acd01a9535b2f8ebc9f9",
+  "htmlSha256": "ef4a79ba2c16439cbdcc82ce1dd2fddf94a73d06837b276896c2ee93c83ec01c",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/warm-cold-s1-r2.html",
+  "parentGuide": "첫 장은 hot, cold의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: hot–더운·뜨거운, cold–추운·차가운, water–물. 안내: 덥다고 느끼는 날을 상상해서 그려요. 뜨거운 물건을 만지지는 않아요. / 춥다고 느끼는 날을 상상해서 그려 봐요. / 물로 하고 싶은 일을 그리고 느낌을 이야기해요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "warm-cold",
+    "unitRevision": "unit-7f894e1e76457d40a81203fd",
+    "artifactRevision": "s1-r2",
+    "title": "따뜻하고 시원해 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "hot",
+      "cold",
+      "water"
+    ],
+    "traceWords": [
+      "hot",
+      "cold"
+    ],
+    "matchWords": [],
+    "labels": {
+      "hot": "더운·뜨거운",
+      "cold": "추운·차가운",
+      "water": "물"
+    },
+    "createPrompts": [
+      "덥다고 느끼는 날을 상상해서 그려요. 뜨거운 물건을 만지지는 않아요.",
+      "춥다고 느끼는 날을 상상해서 그려 봐요.",
+      "물로 하고 싶은 일을 그리고 느낌을 이야기해요."
+    ]
+  },
+  "review": null
+}

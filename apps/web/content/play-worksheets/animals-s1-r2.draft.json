@@ -1,0 +1,40 @@
+{
+  "unitId": "animals",
+  "unitRevision": "unit-6d97ee97c39e03ba5f1e73a7",
+  "artifactRevision": "s1-r2",
+  "specSha256": "5142699d94b8de5bb2b0a8dd8fcb454ae92f388bcec94f7d3fa3bc1d140c1789",
+  "htmlSha256": "b0789716a71bf7158f28cb96211331db4284f90ca557ce28e95213771151c786",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/animals-s1-r2.html",
+  "parentGuide": "첫 장은 bear, bird의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bear–곰, bird–새, cat–고양이. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "animals",
+    "unitRevision": "unit-6d97ee97c39e03ba5f1e73a7",
+    "artifactRevision": "s1-r2",
+    "title": "동물 친구들 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "bear",
+      "bird",
+      "cat"
+    ],
+    "traceWords": [
+      "bear",
+      "bird"
+    ],
+    "matchWords": [
+      "bird",
+      "cat",
+      "bear"
+    ],
+    "labels": {
+      "bear": "곰",
+      "bird": "새",
+      "cat": "고양이"
+    },
+    "createPrompts": []
+  },
+  "review": null
+}

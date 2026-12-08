@@ -1455,7 +1455,7 @@ export const CSAT_HELP: HelpRegistry = {
         },
       ],
       fields: [
-        { label: 'everyEn Play V0 · 두 장 워크시트', detail: '기존 교재 공장의 native Play 어댑터로 비공개 HTML 초안을 만듭니다. scripts/textbook/play-worksheet.mts preview --unit sky-things --revision <새 개정>은 같은 바이트 재실행만 안전하며 기존 파일이 다르면 거절합니다. 실제 두 A4 쪽·그림 의미·유일한 잇기 정답·보호자 안내를 독립 AI가 검토해야 합니다. verify --entry <검토 완료 JSON>으로 결속을 확인합니다. 이 화면의 발행 승인이 현재 유닛 지문·V0 핵심·kid_safe·원문 바이트·검수 해시를 다시 확인합니다. 성인 문항 수나 3인 페르소나 수를 만들어 통과시키지 않습니다. 인쇄·색칠은 숙달로 기록하지 않습니다. 재제작은 새 개정·재검수·재승인이 필요합니다.' },
+        { label: 'everyEn Play V0 · 두 장 워크시트', detail: 'native Play 어댑터로 비공개 HTML 초안을 만듭니다. scripts/textbook/play-worksheet.mts의 preview는 기존 대표 유닛을, batch --revision <새 개정>은 섬 1의 30유닛·60쪽을 만듭니다. 전체 바이트를 쓰기 전에 비교하며 동일한 재실행은 안전하고, 달라진 기존 파일은 거절합니다. 그림 잇기·색칠과 정답 없는 주제별 그리기를 구별하며, 실제 두 A4 쪽·그림 의미·잇기 정답 또는 창작 지시·보호자 안내를 독립 AI가 검토합니다. 자동 검사를 검수 승인으로 세지 않습니다. verify --entry <검토 완료 JSON>과 이 화면의 발행 승인이 현재 유닛 지문·V0 핵심·kid_safe·원문 바이트·검수 해시를 다시 확인합니다. 성인 문항·페르소나 수를 만들지 않고 인쇄·그리기를 숙달로 세지 않습니다. 복구는 기존 발행 연결을 보존하며 새 초안을 발행하지 않는 방식입니다. 재제작은 새 개정·재검수·재승인이 필요합니다.' },
         {
           label: '학령 사다리 띠',
           detail:

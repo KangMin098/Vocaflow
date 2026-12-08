@@ -1,0 +1,40 @@
+{
+  "unitId": "snack-party",
+  "unitRevision": "unit-8ebb32bbff74eb3254d84426",
+  "artifactRevision": "s1-r2",
+  "specSha256": "2f3b05ae49684c1253549972c161fd8824a217ef800c9fbadaeae2a0bf4db550",
+  "htmlSha256": "07ae5d8deeb9004a57726a44f9e7d9218ba080086e061a27898b7d08933b6512",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/snack-party-s1-r2.html",
+  "parentGuide": "첫 장은 cake, bread의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: cake–케이크, bread–빵, egg–달걀. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "snack-party",
+    "unitRevision": "unit-8ebb32bbff74eb3254d84426",
+    "artifactRevision": "s1-r2",
+    "title": "간식 잔치 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "cake",
+      "bread",
+      "egg"
+    ],
+    "traceWords": [
+      "cake",
+      "bread"
+    ],
+    "matchWords": [
+      "bread",
+      "egg",
+      "cake"
+    ],
+    "labels": {
+      "cake": "케이크",
+      "bread": "빵",
+      "egg": "달걀"
+    },
+    "createPrompts": []
+  },
+  "review": null
+}

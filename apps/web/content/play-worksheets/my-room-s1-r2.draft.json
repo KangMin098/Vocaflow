@@ -1,0 +1,40 @@
+{
+  "unitId": "my-room",
+  "unitRevision": "unit-2991631a25d05ac2e998620b",
+  "artifactRevision": "s1-r2",
+  "specSha256": "76c5f92f8a58e2cf16e81f035183dc641e635a299d14d72dbacabdad0ee76a88",
+  "htmlSha256": "47becb24261020a477aa280d6a7bd0940c12249310b4a36d3c53205b462ec4a4",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/my-room-s1-r2.html",
+  "parentGuide": "첫 장은 bag, bed의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bag–가방, bed–침대, box–상자. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "my-room",
+    "unitRevision": "unit-2991631a25d05ac2e998620b",
+    "artifactRevision": "s1-r2",
+    "title": "내 방에서 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "bag",
+      "bed",
+      "box"
+    ],
+    "traceWords": [
+      "bag",
+      "bed"
+    ],
+    "matchWords": [
+      "bed",
+      "box",
+      "bag"
+    ],
+    "labels": {
+      "bag": "가방",
+      "bed": "침대",
+      "box": "상자"
+    },
+    "createPrompts": []
+  },
+  "review": null
+}

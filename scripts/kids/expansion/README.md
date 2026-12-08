@@ -108,6 +108,14 @@ pnpm --filter web exec playwright test tests/e2e/play-expansion.ipad.spec.ts --g
 
 ## 보호자 워크시트 — 기존 교재 공장의 두 쪽 원본
 
+### 섬 1의 30유닛 초안 생산
+
+- `pnpm --filter web exec tsx --tsconfig tsconfig.json ../../scripts/textbook/play-worksheet.mts batch --revision s1-r2`는 원천 꾸러미와 `worksheet-plans.json`을 대조해 30유닛·60쪽을 비공개 `content/play-worksheets`에 만든다. 유닛의 V0 위치·낱말 부분집합·순서 있는 코스/퀴즈 개정에 결속한다. 새 SQL·DB 쓰기·발행은 없다. 로컬 명세는 현재 사전 적합성의 증거를 대신하지 않으며 발행 때 다시 확인한다.
+- schema 1 대표 원본과 검수 해시는 유지한다. schema 2는 자체 흑백 선화의 그림 잇기·색칠 16유닛, 보호자와 뜻을 말하고 직접 그리는 창작 14유닛이다. 색·수량·가족 관계·감정·반대말을 모호한 그림의 정답으로 강요하지 않는다. 창작 칸은 아이가 그리는 활동이며 정오표·그림 평가·숙달 기록이 없다.
+- 재실행 안전: 전체 파일을 쓰기 전에 기존 바이트를 비교하며 같은 파일 61개는 재사용한다. 하나라도 다르면 새 개정이 필요하다. 누락된 개정 인자는 쓰기 전에 거절한다. 중단 후에는 같은 명령으로 동일 바이트를 재사용하며 기존 원본을 삭제하지 않는다. 초기 s1-r1은 팔·다리·발의 형태 보정 전 로컬 초안이고 등록·발행 대상이 아니다. 검증 대상은 s1-r2다.
+- 모든 새 항목은 `review:null`, `reviewed:false`, `published:false`다. 자동 검사·인쇄 배치 확인을 독립 내용 검수나 발행 승인으로 바꾸지 않는다. 기존 `verify --entry`와 `/admin/csat/press`가 현재 원문·보호자 안내·독립 검수·V0/kid_safe·유닛 개정·브랜드·빈 실패 배열을 확인한다. 기존 등록 SQL은 대표 r2 한 건만을 위한 승인 범위이므로 이 30건에 재사용하지 않는다.
+- `tests/e2e/play-worksheet-batch.ipad.spec.ts`는 30문서 모두를 Chrome·iPad WebKit 가로/세로에서 인쇄 미디어로 확인한다. 페이지/푸터 겹침·추적 글자 범위·그리기 공간을 검사하고 Chrome에서 30개 PDF를 만든다. 실제 프린터·로그인 전달·DB 발행 검증과 구분한다.
+
 - `pnpm --filter web exec tsx --tsconfig tsconfig.json ../../scripts/textbook/play-worksheet.mts preview --unit sky-things --revision <새 개정>`으로 로컬 초안을 만든다. 이 대표 틀은 해·달·별만 지원한다. 같은 바이트는 재사용하고 다른 바이트의 기존 개정을 덮지 않는다. 일반 독해 조판기로 Play 자료를 대신 만들지 않는다.
 - 초안은 `apps/web/content/play-worksheets`에 보관한다. public 경로가 아니므로 미발행 원본을 URL로 열 수 없다. `verify --entry <검토 완료 JSON>`은 현재 명세·보호자 안내·원본 해시와 두 쪽 렌더 결과의 결속을 확인한다. 생성·검증 CLI는 DB를 읽거나 쓰지 않는다. 로컬 명세만으로 사전 적합성이나 발행을 승인하지 않는다.
 - r2는 첫 장의 낱말 잘림·좁은 쪽번호 간격을 보정했다. 별도 제작 에이전트와 Root의 독립 AI 검토를 구분해 기록했다. 실제 Chromium 인쇄 PDF의 A4 두 쪽과 PDFium 렌더를 직접 확인했다. 사람 검수·어린이 사용성·물리 프린터 수용은 아니다.

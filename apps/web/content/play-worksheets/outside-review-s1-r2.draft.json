@@ -1,0 +1,40 @@
+{
+  "unitId": "outside-review",
+  "unitRevision": "unit-8bd10714d1d00da0ffad9650",
+  "artifactRevision": "s1-r2",
+  "specSha256": "be142da36434ccb42a4ed604285ea4fd1bc3f222d283b6372282253059d2199e",
+  "htmlSha256": "26398b27ae018b3a60b6e80f5508b44f351d0ab5e9132d8e3601e34599db4ce9",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/outside-review-s1-r2.html",
+  "parentGuide": "첫 장은 hat, shoe의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hat–모자, shoe–신발, horse–말. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "outside-review",
+    "unitRevision": "unit-8bd10714d1d00da0ffad9650",
+    "artifactRevision": "s1-r2",
+    "title": "바깥 되짚기 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "hat",
+      "shoe",
+      "horse"
+    ],
+    "traceWords": [
+      "hat",
+      "shoe"
+    ],
+    "matchWords": [
+      "shoe",
+      "horse",
+      "hat"
+    ],
+    "labels": {
+      "hat": "모자",
+      "shoe": "신발",
+      "horse": "말"
+    },
+    "createPrompts": []
+  },
+  "review": null
+}

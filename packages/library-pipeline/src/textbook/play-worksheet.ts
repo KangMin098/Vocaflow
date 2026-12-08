@@ -1,22 +1,28 @@
 // packages/library-pipeline/src/textbook/play-worksheet.ts
 import { VOLUME_FONTS, VOLUME_PALETTE } from './brand'
+import { validatePlayWorksheetV2, playWorksheetV2Guide, renderPlayWorksheetV2, type PlayWorksheetV2Spec } from './play-worksheet-v2'
+export { PLAY_WORKSHEET_ART, PLAY_WORKSHEET_UNSUPPORTED_ART } from './play-worksheet-art'
+export type { PlayWorksheetV2Spec } from './play-worksheet-v2'
 
 export type PlayWorksheetWord = 'sun' | 'moon' | 'star'
-export interface PlayWorksheetSpec {
+export interface PlayWorksheetLegacySpec {
   schemaVersion: 1; unitId: string; unitRevision: string; artifactRevision: string; title: string; vLevel: 0
   words: PlayWorksheetWord[]; traceWords: PlayWorksheetWord[]; matchWords: PlayWorksheetWord[]
 }
+export type PlayWorksheetSpec = PlayWorksheetLegacySpec | PlayWorksheetV2Spec
 export const PLAY_WORKSHEET_PARENT_GUIDE = '첫 장은 해와 달의 그림을 함께 보고 sun, moon을 말한 뒤 점선을 천천히 따라 씁니다. 둘째 장은 왼쪽 낱말과 오른쪽 그림을 선으로 잇고 그림을 색칠합니다. 정답은 sun–해, moon–달, star–별입니다. 따라 쓰기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.'
 const words = ['sun', 'moon', 'star'] as const
 const labels = { sun: '해', moon: '달', star: '별' }
 export function playWorksheetParentGuide(input:PlayWorksheetSpec):string {
   const spec=validatePlayWorksheetSpec(input)
+  if(spec.schemaVersion===2)return playWorksheetV2Guide(spec)
   if(spec.traceWords[0]==='sun'&&spec.traceWords[1]==='moon')return PLAY_WORKSHEET_PARENT_GUIDE
   const [first,second]=spec.traceWords
   return `첫 장은 ${labels[first]} 그림과 ${labels[second]} 그림을 함께 보고 ${first}, ${second}을 말한 뒤 점선을 천천히 따라 씁니다. 둘째 장은 왼쪽 낱말과 오른쪽 그림을 선으로 잇고 그림을 색칠합니다. 정답은 sun–해, moon–달, star–별입니다. 따라 쓰기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.`
 }
 const escape = (value: string) => value.replace(/[&<>"']/g, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[character]!)
 export function validatePlayWorksheetSpec(input: PlayWorksheetSpec): PlayWorksheetSpec {
+  if(input.schemaVersion===2)return validatePlayWorksheetV2(input)
   if (input.schemaVersion !== 1 || input.vLevel !== 0 || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(input.unitId) || !/^[a-zA-Z0-9._-]{1,40}$/.test(input.unitRevision) || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(input.artifactRevision) || !input.title?.trim() || input.title.length > 120) throw new Error('Invalid Play worksheet identity')
   if (!Array.isArray(input.words) || input.words.length !== 3 || new Set(input.words).size !== 3 || input.words.some(word => !words.includes(word))) throw new Error('This worksheet template supports sun, moon and star only')
   if (!Array.isArray(input.traceWords) || input.traceWords.length !== 2 || new Set(input.traceWords).size !== 2 || input.traceWords.some(word => !input.words.includes(word))) throw new Error('Two distinct tracing words required')
@@ -31,6 +37,7 @@ function picture(word: PlayWorksheetWord): string {
 /** Two student sheets, without a cover, answer leaf or extra colophon page. */
 export function renderPlayWorksheetDocument(input: PlayWorksheetSpec): string {
   const spec = validatePlayWorksheetSpec(input)
+  if(spec.schemaVersion===2)return renderPlayWorksheetV2(spec)
   const header = (page: number) => `<header><span>everyEn Play</span><span>소리 섬 · V0</span></header><h1>${escape(spec.title)}</h1><footer>${page} / 2 · everyEn Play · 그림과 소리로 만나요</footer>`
   return `<!doctype html><html lang="ko" data-play-worksheet-id="${escape(`${spec.unitId}-${spec.artifactRevision}`)}" data-play-worksheet-revision="${escape(spec.artifactRevision)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(spec.title)} · everyEn Play</title><style>
 @page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;color:${VOLUME_PALETTE.light.ink};background:white;font-family:${VOLUME_FONTS.body}}.sheet{width:210mm;height:297mm;padding:17mm 19mm;position:relative;break-after:page;overflow:hidden}.sheet:last-child{break-after:auto}header{display:flex;justify-content:space-between;font-size:10pt;border-bottom:1px solid currentColor;padding-bottom:4mm}h1{font-size:22pt;margin:8mm 0 3mm}h2{font-size:17pt;margin:4mm 0}p{font-size:12pt;line-height:1.6;word-break:keep-all}footer{position:absolute;bottom:11mm;left:19mm;font-size:9pt}.trace-row{display:flex;align-items:center;gap:8mm;margin-top:6mm}.trace-row svg{width:28mm;height:28mm}.trace-model{font-size:34pt;font-family:${VOLUME_FONTS.english}}.trace-line{width:100%;height:20mm;margin:4mm 0;border-top:1px solid currentColor;border-bottom:1px solid currentColor;position:relative}.trace-line:before{content:"";position:absolute;top:50%;width:100%;border-top:1px dashed currentColor}.trace-line svg{width:100%;height:100%}.match-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:55mm;margin-top:12mm}.match-column{display:grid;gap:9mm}.match-word{height:43mm;display:flex;align-items:center;justify-content:space-between;font-size:29pt;font-family:${VOLUME_FONTS.english}}.match-picture{height:43mm;display:flex;align-items:center;justify-content:space-between}.match-picture svg{width:40mm;height:40mm}.dot{width:3mm;height:3mm;border:1px solid currentColor;border-radius:50%}.guide{font-size:10pt;margin-top:8mm}@media screen{body{background:${VOLUME_PALETTE.light.bg}}.sheet{background:white;margin:15px auto;box-shadow:0 0 0 1px ${VOLUME_PALETTE.light.line}}}@media print{.sheet{margin:0;box-shadow:none}}

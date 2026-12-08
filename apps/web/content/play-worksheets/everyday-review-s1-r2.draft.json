@@ -1,0 +1,40 @@
+{
+  "unitId": "everyday-review",
+  "unitRevision": "unit-fb591d8fffd9bed1b71fff50",
+  "artifactRevision": "s1-r2",
+  "specSha256": "1be02d2824b36ea152876924143eb5177a67e7cc1db818fb400b2c4222b7f5cc",
+  "htmlSha256": "13838e5415f7b99e0cab7b8899ebc53d39a5961fd20279fe8f8a2fd46b02de55",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/everyday-review-s1-r2.html",
+  "parentGuide": "첫 장은 hand, bread의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: hand–손, bread–빵, run–달리다. 안내: 손으로 하고 싶은 일을 그려 봐요. / 빵을 먹는 실제나 상상 속 장면을 그려 봐요. / 달리고 싶은 곳을 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "everyday-review",
+    "unitRevision": "unit-fb591d8fffd9bed1b71fff50",
+    "artifactRevision": "s1-r2",
+    "title": "하루 되짚기 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "hand",
+      "bread",
+      "run"
+    ],
+    "traceWords": [
+      "hand",
+      "bread"
+    ],
+    "matchWords": [],
+    "labels": {
+      "hand": "손",
+      "bread": "빵",
+      "run": "달리다"
+    },
+    "createPrompts": [
+      "손으로 하고 싶은 일을 그려 봐요.",
+      "빵을 먹는 실제나 상상 속 장면을 그려 봐요.",
+      "달리고 싶은 곳을 자유롭게 그려 봐요."
+    ]
+  },
+  "review": null
+}

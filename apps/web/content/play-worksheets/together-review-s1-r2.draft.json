@@ -1,0 +1,40 @@
+{
+  "unitId": "together-review",
+  "unitRevision": "unit-ad24aa438d747be9f27884c7",
+  "artifactRevision": "s1-r2",
+  "specSha256": "849d0b44f85c6e58841b123d2f559e3294c80e02fc575504c568febbb1361a31",
+  "htmlSha256": "fe71f6b5ca78bd4de6670aeb2f0e2c7c4ad74361f189bbbabdb2918ac36f3a02",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/together-review-s1-r2.html",
+  "parentGuide": "첫 장은 arm, leg의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: arm–팔, leg–다리, eye–눈. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "together-review",
+    "unitRevision": "unit-ad24aa438d747be9f27884c7",
+    "artifactRevision": "s1-r2",
+    "title": "함께 되짚기 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "arm",
+      "leg",
+      "eye"
+    ],
+    "traceWords": [
+      "arm",
+      "leg"
+    ],
+    "matchWords": [
+      "leg",
+      "eye",
+      "arm"
+    ],
+    "labels": {
+      "arm": "팔",
+      "leg": "다리",
+      "eye": "눈"
+    },
+    "createPrompts": []
+  },
+  "review": null
+}

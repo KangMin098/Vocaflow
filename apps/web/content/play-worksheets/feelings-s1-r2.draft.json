@@ -1,0 +1,40 @@
+{
+  "unitId": "feelings",
+  "unitRevision": "unit-661f7b6bb40a6975f116a5a8",
+  "artifactRevision": "s1-r2",
+  "specSha256": "042ece3c5b2ca8417732b6c17da05142490b450193defd45fa17dd45482ef637",
+  "htmlSha256": "1678b19d7540611b20b6be1b54946172bcc2a07e1c6db66c19122960015ea7a4",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/feelings-s1-r2.html",
+  "parentGuide": "첫 장은 happy, sad의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: happy–기쁜, sad–슬픈, family–가족. 안내: 기쁜 마음을 색·선·표정으로 그려 봐요. / 슬픈 마음을 색·선·표정으로 그려요. 이야기하지 않아도 괜찮아요. / 함께 있고 싶은 실제나 상상 속 사람을 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "feelings",
+    "unitRevision": "unit-661f7b6bb40a6975f116a5a8",
+    "artifactRevision": "s1-r2",
+    "title": "마음 날씨 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "happy",
+      "sad",
+      "family"
+    ],
+    "traceWords": [
+      "happy",
+      "sad"
+    ],
+    "matchWords": [],
+    "labels": {
+      "happy": "기쁜",
+      "sad": "슬픈",
+      "family": "가족"
+    },
+    "createPrompts": [
+      "기쁜 마음을 색·선·표정으로 그려 봐요.",
+      "슬픈 마음을 색·선·표정으로 그려요. 이야기하지 않아도 괜찮아요.",
+      "함께 있고 싶은 실제나 상상 속 사람을 자유롭게 그려 봐요."
+    ]
+  },
+  "review": null
+}
