@@ -2,6 +2,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Check, Clock3, Ear, RefreshCw, Settings2 } from 'lucide-react'
+import { PlayGuardianNotifications } from './PlayGuardianNotifications'
 import type { KidsRewardsState } from '@/app/kids/_data/rewards'
 
 export type KidsB5Interaction = 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit'
@@ -38,17 +39,18 @@ function GuardianPanel({ profileName, state, onSetLimit, onReload, onChange, onI
   const mounted = useRef(true)
   useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
   useEffect(() => { setSnapshot(state); if (!dirtyLimit.current) setLimit(state?.available ? state.timeBudget.limitMinutes : null) }, [state])
-  async function update(kind: 'limit' | 'reload') {
-    if (sending.current || (kind === 'reload' && !onReload) || (kind === 'limit' && limit === null)) return
+  async function update(kind: 'limit' | 'reload'): Promise<KidsRewardsState | null> {
+    if (sending.current || (kind === 'reload' && !onReload) || (kind === 'limit' && limit === null)) return null
     sending.current = true; setBusy(true); setError(false); setSaved(false)
     try {
       const next = kind === 'reload' ? await onReload!() : await onSetLimit(limit!)
-      if (!mounted.current) return
+      if (!mounted.current) return null
       if (!next.available) throw new Error('Unavailable receipt')
-      dirtyLimit.current = false
-      setSnapshot(next); setLimit(next.timeBudget.limitMinutes); onChange?.(next)
+      if (kind === 'limit') dirtyLimit.current = false
+      setSnapshot(next); if (!dirtyLimit.current) setLimit(next.timeBudget.limitMinutes); onChange?.(next)
       if (kind === 'limit') { setSaved(true); onInteraction?.('guardian_limit') }
-    } catch { if (mounted.current) setError(true) }
+      return next
+    } catch { if (mounted.current && (kind === 'limit' || !snapshot?.available)) setError(true); return null }
     finally { sending.current = false; if (mounted.current) setBusy(false) }
   }
   if (!snapshot) return <section className="kids-guardian" aria-label="아이 학습 기록" aria-busy="true"><p>아이 기록을 불러오고 있어요.</p></section>
@@ -57,6 +59,10 @@ function GuardianPanel({ profileName, state, onSetLimit, onReload, onChange, onI
   const selected = report[period]
   return <section className="kids-guardian" aria-label={`${profileName}의 학습 기록`} aria-busy={busy}>
     <header className="kids-guardian-heading"><span className="kids-guardian-symbol"><Ear aria-hidden="true" /></span><div><h3>{profileName}의 소리 발자국</h3><p>스스로 고른 낱말과 함께 만난 낱말</p></div></header>
+    <PlayGuardianNotifications feed={snapshot.notifications} refreshing={busy} onReload={onReload ? async () => {
+      const next = await update('reload')
+      if (!next?.notifications?.available) throw new Error('Unavailable notification receipt')
+    } : undefined} />
     <div className="kids-guardian-period" role="group" aria-label="리포트 기간">
       {(['today', 'lastWeek'] as const).map(value => <button key={value} type="button" aria-pressed={period === value} onClick={() => { setPeriod(value); onInteraction?.('guardian_report') }}>{value === 'today' ? '오늘' : '지난주 월–일'}</button>)}
     </div>

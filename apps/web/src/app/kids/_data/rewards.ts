@@ -2,6 +2,7 @@
 import type { KidsCourse } from '@/components/kids/contracts'
 import { activityWords } from '@/components/kids/contracts'
 import { kstDate, type CurriculumProgress, type CurriculumQuizReceipt, type KidsCurriculumState } from './curriculum'
+import { projectGuardianNotifications, unavailableGuardianNotifications, type GuardianNotificationFeed } from './guardian-notifications'
 
 export const ROOM_ITEMS = [
   { id: 'shell-seat', title: '조개 의자', slot: 'seat', price: 3 },
@@ -18,7 +19,7 @@ export interface KidsGuardianSettings { daily_limit: DailyLimit; equipped: Parti
 export interface KidsTimeBudget { limitMinutes: DailyLimit; usedSeconds: number; remainingSeconds: number; limitReached: boolean; mayStartCourse: boolean; mayContinueCourse: boolean; mayStartFreeActivity: boolean }
 export interface KidsReportPeriod { from: string; to: string; activeSeconds: number; completedCourses: number; finishedBooks: number; unitPasses: number; exposedWords: string[]; independentCorrectWords: string[] }
 export interface KidsGuardianReport { today: KidsReportPeriod; lastWeek: KidsReportPeriod; month?: KidsReportPeriod; calendar?: { date: string; completedCourses: number; finishedBooks: number; activeSeconds: number }[]; bookReadCounts?: Record<string,number>; currentWords: string[]; nextWords: string[]; exposureOnly: true }
-export interface KidsRewardsState { available: boolean; earnedStars: number; spentStars: number; balance: number; purchasedItemIds: string[]; equipped: Partial<Record<RoomSlot, string>>; items: typeof ROOM_ITEMS; timeBudget: KidsTimeBudget; report: KidsGuardianReport }
+export interface KidsRewardsState { available: boolean; earnedStars: number; spentStars: number; balance: number; purchasedItemIds: string[]; equipped: Partial<Record<RoomSlot, string>>; items: typeof ROOM_ITEMS; timeBudget: KidsTimeBudget; report: KidsGuardianReport; notifications?: GuardianNotificationFeed }
 export interface KidsRewardInput { courses: readonly KidsCourse[]; progress: readonly CurriculumProgress[]; quizzes: readonly CurriculumQuizReceipt[]; books: readonly KidsBookReceipt[]; purchases: readonly KidsPurchaseReceipt[]; usage: readonly KidsUsageReceipt[]; starts: readonly KidsCourseStart[]; settings: KidsGuardianSettings | null; curriculum: KidsCurriculumState; quizKeys: readonly { unitId: string; revision?: string; questions: readonly { id: string; answer: string }[] }[] }
 
 const DAY_MS = 86400000
@@ -114,8 +115,9 @@ export function projectKidsRewards(input: KidsRewardInput, now: Date): KidsRewar
   const bookReadCounts:Record<string,number>={}
   // Every finished read is counted; stars still deduplicate a book within one KST day.
   for(const row of books) if(row.completed_at) bookReadCounts[row.book_id]=(bookReadCounts[row.book_id]??0)+1
-  return { available: true, earnedStars, spentStars, balance: earnedStars - spentStars, purchasedItemIds, equipped, items: ROOM_ITEMS, timeBudget,
-    report: { today: period(today, today), lastWeek: period(week.from, week.to), month:period(monthStart,today),calendar,bookReadCounts,currentWords: words(courses[index]), nextWords: index >= 0 ? words(courses[index + 1]) : [], exposureOnly: true } }
+  const report: KidsGuardianReport = { today: period(today, today), lastWeek: period(week.from, week.to), month:period(monthStart,today),calendar,bookReadCounts,currentWords: words(courses[index]), nextWords: index >= 0 ? words(courses[index + 1]) : [], exposureOnly: true }
+  return { available: true, earnedStars, spentStars, balance: earnedStars - spentStars, purchasedItemIds, equipped, items: ROOM_ITEMS, timeBudget, report,
+    notifications: projectGuardianNotifications({ courses, starts: input.starts, progress, lastWeek: report.lastWeek }, now) }
 }
 
 export function unavailableKidsRewards(now: Date): KidsRewardsState {
@@ -123,5 +125,5 @@ export function unavailableKidsRewards(now: Date): KidsRewardsState {
   const empty = (from: string, to: string): KidsReportPeriod => ({ from, to, activeSeconds: 0, completedCourses: 0, finishedBooks: 0, unitPasses: 0, exposedWords: [], independentCorrectWords: [] })
   return { available: false, earnedStars: 0, spentStars: 0, balance: 0, purchasedItemIds: [], equipped: {}, items: ROOM_ITEMS,
     timeBudget: { limitMinutes: 30, usedSeconds: 0, remainingSeconds: 0, limitReached: false, mayStartCourse: false, mayContinueCourse: true, mayStartFreeActivity: false },
-    report: { today: empty(today, today), lastWeek: empty(week.from, week.to), currentWords: [], nextWords: [], exposureOnly: true } }
+    report: { today: empty(today, today), lastWeek: empty(week.from, week.to), currentWords: [], nextWords: [], exposureOnly: true }, notifications: unavailableGuardianNotifications(now) }
 }
