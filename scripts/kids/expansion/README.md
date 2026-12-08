@@ -108,6 +108,8 @@ pnpm --filter web exec playwright test tests/e2e/play-expansion.ipad.spec.ts --g
 
 ## 보호자 워크시트 — 기존 교재 공장의 두 쪽 원본
 
+- 읽기 전용 실제 전달 수용은 로컬 서버에서 `node scripts/kids/expansion/live-worksheet-acceptance.cjs --expect-rendered`로 미발행 30개 차단을 확인한다. 별도 승인된 기존 어드민 발행 뒤에는 `--expect-published`로 30개 원본 SHA·비공개 캐시/스크립트 금지·내려받기 헤더를 확인한다. 두 모드 모두 기존 정상 보호자 로그인과 소유 프로필·익명/비소유 경계를 사용하며 발행·학습/프로필 저장은 하지 않는다. Auth 세션 기록은 발생할 수 있다. 계정·쿠키·트레이스를 산출물로 쓰지 않는다. loopback 앱과 개발 프로젝트만 허용하고 `PLAY_ACCEPTANCE_BASE`로 로컬 포트만 바꾼다. 발행 모드는 아직 실행하지 않았다.
+
 ### 섬 1의 30유닛 초안 생산
 
 2026-12-08 개발 DB 상태: 새 등록·체크포인트·필요 시 복구 SQL의 정확한 SHA 대화 승인 후 등록을 적용했다. 현재 기본 번들은 `sound-island-launch:3`, 워크시트 활성 명세는 s1-r2 30건·상태는 **rendered**이며 기존 대표 원본은 이력에 보존했다. 전후 학습 기록 전체 지문은 동일했고 복구는 실행하지 않았다. 아래 SQL 생성 설명의 승인 조건은 유지하며, 기존 적용 SQL을 다시 생성하거나 별도 어드민 발행을 등록 승인으로 대체하지 않는다. SQL 파일의 DRAFT 머리말은 승인 바이트 보존을 위한 제안 당시 기록이다.

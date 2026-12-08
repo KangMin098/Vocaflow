@@ -28,7 +28,7 @@ export async function readPlayWorksheetHtml(entry: PlayWorksheetEntry): Promise<
   validatePlayWorksheetHtml(entry, html)
   return html
 }
-async function documents(childId: string): Promise<WorksheetDocument[]> {
+async function documents(childId: string, requestedId?: string): Promise<WorksheetDocument[]> {
   const { db: guardian, guardianId } = await guardianClient()
   await ownedChild(guardian, guardianId, childId)
   if (!playBundlesEnabled()) return []
@@ -42,19 +42,26 @@ async function documents(childId: string): Promise<WorksheetDocument[]> {
   if (!row.colophon || typeof row.colophon !== 'object' || !('playWorksheet' in row.colophon)) return []
   const entries = parsePlayWorksheetEntries(row.colophon), catalog = await loadPlayCatalog()
   if (!catalog.bundle) throw new Error('Active published release required')
-  const results: WorksheetDocument[] = []
-  for (const entry of entries) {
+  const candidates = entries.flatMap(entry => {
+    if (requestedId && `${entry.unitId}-${entry.artifactRevision}` !== requestedId) return []
     const unit = catalog.units.find(unit => unit.id === entry.unitId)
-    if (!unit || !catalog.sourceRefs?.some(ref => ref.kind === 'worksheet' && ref.id === 'everyen-play:0' && ref.unitId === unit.id)) continue
-    if (!catalog.islands.some(island => island.vLevel === 0 && island.levels.some(level => level.vLevel === 0 && level.unitIds.includes(unit.id)))) continue
+    if (!unit || !catalog.sourceRefs?.some(ref => ref.kind === 'worksheet' && ref.id === 'everyen-play:0' && ref.unitId === unit.id)) return []
+    if (!catalog.islands.some(island => island.vLevel === 0 && island.levels.some(level => level.vLevel === 0 && level.unitIds.includes(unit.id)))) return []
     const quiz = catalog.quizzes.find(quiz => quiz.id === unit.quizId && quiz.unitId === unit.id)
-    if (!quiz || playWorksheetUnitRevision(unit, catalog.courses, quiz) !== entry.unitRevision) continue
-    const words = unit.wordIds
-    const core = await db.from('dictionary_kid_core').select('word', { count: 'exact' }).eq('kid_v_level', 0).in('word', words)
-    const safe = await db.from('shared_dictionary').select('word,kid_safe', { count: 'exact' }).eq('kid_safe', true).in('word', words)
-    if (core.error || safe.error || !Array.isArray(core.data) || !Array.isArray(safe.data) || core.count !== core.data.length || safe.count !== safe.data.length) throw new Error('Worksheet word approval unavailable')
-    if (words.some(word => !core.data.some(item => item.word === word) || !safe.data.some(item => item.word === word && item.kid_safe === true))) continue
-    if (entry.spec.words.some(word => !words.includes(word))) continue
+    if (!quiz || playWorksheetUnitRevision(unit, catalog.courses, quiz) !== entry.unitRevision || entry.spec.words.some(word => !unit.wordIds.includes(word))) return []
+    return [{ entry, unit }]
+  })
+  if (!candidates.length) return []
+  const words = [...new Set(candidates.flatMap(({ unit }) => [...unit.wordIds]))]
+  const [core, safe] = await Promise.all([
+    db.from('dictionary_kid_core').select('word', { count: 'exact' }).eq('kid_v_level', 0).in('word', words),
+    db.from('shared_dictionary').select('word,kid_safe', { count: 'exact' }).eq('kid_safe', true).in('word', words),
+  ])
+  if (core.error || safe.error || !Array.isArray(core.data) || !Array.isArray(safe.data) || core.count !== core.data.length || safe.count !== safe.data.length) throw new Error('Worksheet word approval unavailable')
+  const coreWords = new Set(core.data.map(item => item.word)), safeWords = new Set(safe.data.filter(item => item.kid_safe === true).map(item => item.word))
+  const results: WorksheetDocument[] = []
+  for (const {entry,unit} of candidates) {
+    if (unit.wordIds.some(word => !coreWords.has(word) || !safeWords.has(word))) continue
     const html = await readPlayWorksheetHtml(entry)
     results.push({ summary: { id: `${entry.unitId}-${entry.artifactRevision}`, title: unit.title, unitId: entry.unitId, unitRevision: entry.unitRevision, artifactRevision: entry.artifactRevision, pages: 2, parentGuide: entry.parentGuide.split(/\r?\n/).map(line => line.trim()).filter(Boolean) }, html })
   }
@@ -67,5 +74,5 @@ export async function loadPlayWorksheets(childId: string): Promise<PlayWorksheet
 /** Authenticated GET calls this afresh; a previous listing never grants byte access. */
 export async function readPlayWorksheet(childId: string, id: string): Promise<WorksheetDocument | null> {
   if (!/^[a-z0-9][a-z0-9-]{0,119}$/.test(id)) return null
-  return (await documents(childId)).find(document => document.summary.id === id) ?? null
+  return (await documents(childId, id)).find(document => document.summary.id === id) ?? null
 }
