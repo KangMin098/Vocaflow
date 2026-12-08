@@ -8,9 +8,9 @@ import { useVoiceRecorder } from './useVoiceRecorder'
 import './play-story-theater.css'
 
 type StoryMode = 'listen' | 'captions' | 'repeat'
-export interface PlayStoryTheaterProps { story?: PlayStory; play: (src: string) => void; stop: () => void; onExit: () => void; onFallback?: () => void; onCaptureChange?: (capturing: boolean) => void }
+export interface PlayStoryTheaterProps { story?: PlayStory; play: (src: string) => void; stop: () => void; onExit: () => void; onFallback?: () => void; onCaptureChange?: (capturing: boolean) => void; captionWordPlayback?: boolean; onModeChange?: (mode: StoryMode) => void; onRepeatInteraction?: (kind: 'local_replay' | 'without_microphone') => void; onImageReady?: (ready: boolean) => void }
 /** Picture narrative and local voice exploration only. No attempt, grade, reward or upload. */
-export function PlayStoryTheater({ story = PLAY_PICNIC_STORY, play, stop, onExit, onFallback, onCaptureChange }: PlayStoryTheaterProps) {
+export function PlayStoryTheater({ story = PLAY_PICNIC_STORY, play, stop, onExit, onFallback, onCaptureChange, captionWordPlayback = true, onModeChange, onRepeatInteraction, onImageReady }: PlayStoryTheaterProps) {
   const [sceneIndex, setSceneIndex] = useState(0)
   const [mode, setMode] = useState<StoryMode>('listen')
   const [started, setStarted] = useState(false)
@@ -41,7 +41,7 @@ export function PlayStoryTheater({ story = PLAY_PICNIC_STORY, play, stop, onExit
   }
   function chooseMode(next: StoryMode) {
     if (captureLock.current) return
-    silence(); voice.cancel(); setMode(next); setWordIndex(null)
+    silence(); voice.cancel(); setMode(next); setWordIndex(null); onModeChange?.(next)
   }
   function exit(fallback = false) { if (captureLock.current) return; silence(); voice.cancel(); onCaptureChange?.(false); if (fallback) onFallback?.(); else onExit() }
   async function record() {
@@ -62,18 +62,18 @@ export function PlayStoryTheater({ story = PLAY_PICNIC_STORY, play, stop, onExit
       <button className="kids-button" aria-label="장면을 따라 말하기" aria-pressed={mode === 'repeat'} disabled={busy} onClick={() => chooseMode('repeat')}><Mic size={32} /></button>
     </div>
     <div className="play-story-frame" data-motion={scene.motion} data-started={started}>
-      {!imageFailed ? <><img key={imageAttempt} className="play-story-atlas" src={story.image} alt={scene.description} draggable={false} style={{ left: `${-scene.x * 100}%`, top: `${-scene.y * 100}%` }} onError={() => { silence(); cancelCapture(); setImageFailed(true) }} /><SceneLines motion={scene.motion} />{!started && <button className="kids-button play-story-start" aria-label={`${story.title} 이야기 시작`} onClick={() => { setStarted(true); silence(); play(scene.audio) }}><Play size={65} fill="currentColor" /></button>}</> : <div className="play-story-unavailable" role="status"><BookOpen size={80} /><span className="kids-sr">이야기 그림을 불러오지 못했어요.</span><button className="kids-button" aria-label="이야기 그림 다시 불러오기" onClick={() => { setImageAttempt(i => i + 1); setImageFailed(false) }}><RotateCcw size={38} /></button>{onFallback && <button className="kids-button" aria-label="준비된 다른 그림책 보기" onClick={() => exit(true)}><BookOpen size={38} /></button>}</div>}
+      {!imageFailed ? <><img key={imageAttempt} className="play-story-atlas" src={story.image} alt={scene.description} draggable={false} style={{ left: `${-scene.x * 100}%`, top: `${-scene.y * 100}%` }} onLoad={() => onImageReady?.(true)} onError={() => { silence(); cancelCapture(); setImageFailed(true); onImageReady?.(false) }} /><SceneLines motion={scene.motion} />{!started && <button className="kids-button play-story-start" aria-label={`${story.title} 이야기 시작`} onClick={() => { setStarted(true); silence(); play(scene.audio) }}><Play size={65} fill="currentColor" /></button>}</> : <div className="play-story-unavailable" role="status"><BookOpen size={80} /><span className="kids-sr">이야기 그림을 불러오지 못했어요.</span><button className="kids-button" aria-label="이야기 그림 다시 불러오기" onClick={() => { setImageAttempt(i => i + 1); setImageFailed(false); onImageReady?.(false) }}><RotateCcw size={38} /></button>{onFallback && <button className="kids-button" aria-label="준비된 다른 그림책 보기" onClick={() => exit(true)}><BookOpen size={38} /></button>}</div>}
     </div>
-    {mode === 'captions' && <div className="play-story-captions" aria-label={scene.caption}>{scene.words.map((word, index) => <button key={word.word} aria-label={`${word.word} 소리 듣기`} data-active={index === wordIndex} disabled={busy} onClick={() => { silence(); setWordIndex(index); play(word.audio) }}>{word.word}</button>)}</div>}
+    {mode === 'captions' && <div className="play-story-captions" aria-label={scene.caption}>{captionWordPlayback ? scene.words.map((word, index) => <button key={word.word} aria-label={`${word.word} 소리 듣기`} data-active={index === wordIndex} disabled={busy} onClick={() => { silence(); setWordIndex(index); play(word.audio) }}>{word.word}</button>) : <p>{scene.caption}</p>}</div>}
     {mode === 'repeat' && <div className="play-story-recording">
-      {voice.recording && <audio ref={replay} src={voice.recording} preload="none" aria-label="이 기기에만 있는 내 목소리" />}
+      {voice.recording && <audio ref={replay} src={voice.recording} preload="none" aria-label="이 기기에만 있는 내 목소리" onEnded={() => { if (!captureLock.current) onRepeatInteraction?.('local_replay') }} />}
       {voice.status === 'requesting' || voice.status === 'finalizing' ? <button className="kids-button" aria-label={voice.status === 'requesting' ? '마이크 요청 취소' : '녹음 준비 취소'} onClick={cancelCapture}><X size={38} /></button> : voice.status === 'recording' ? <button className="kids-button play-story-mic" data-recording="true" aria-label="내 목소리 녹음 멈추기" onClick={voice.stopRecording}><Square size={38} fill="currentColor" /></button> : <button className="kids-button play-story-mic" aria-label="장면 속 낱말 내 목소리로 말하기" onClick={() => void record()}><Mic size={38} /></button>}
       {voice.recording && <button className="kids-button" aria-label="내 목소리 다시 듣기" disabled={busy} onClick={() => void hearMyVoice()}><Play size={38} /></button>}
-      {voice.status === 'unavailable' && <><span className="kids-sr" role="status">마이크를 쓰지 않아도 그림을 보며 말하고 다음 장면으로 갈 수 있어요.</span><Ear size={38} aria-hidden="true" /></>}
+      {voice.status === 'unavailable' && <><span className="kids-sr" role="status">마이크를 쓰지 않아도 그림을 보며 말하고 다음 장면으로 갈 수 있어요.</span>{onRepeatInteraction ? <button className="kids-button" aria-label="마이크 없이 따라 말하기 확인" onClick={() => onRepeatInteraction('without_microphone')}><Ear size={38} aria-hidden="true" /></button> : <Ear size={38} aria-hidden="true" />}</>}
       {localReplayError && <button className="kids-button" aria-label="내 목소리 재생 다시 시도" onClick={() => void hearMyVoice()}><RotateCcw size={38} /></button>}
       <span className="kids-sr">녹음은 기기 안에서만 재생하고 장면을 떠나면 지워요. 발음 점수와 숙달 기록은 만들지 않아요.</span>
     </div>}
-    <div className="play-story-controls"><button className="kids-button" aria-label="이전 이야기 장면" disabled={sceneIndex === 0 || busy} onClick={() => move(sceneIndex - 1)}><ArrowLeft size={38} /></button><button className="kids-button" aria-label="이 장면 이야기 다시 듣기" disabled={busy || imageFailed} onClick={() => { silence(); setStarted(true); play(scene.audio) }}><Ear size={40} /></button><div className="play-story-dots" aria-label={`${story.scenes.length}개 장면 중 ${sceneIndex + 1}번째`}>{story.scenes.map((s, index) => <span key={s.id} data-active={index === sceneIndex} />)}</div>{sceneIndex < story.scenes.length - 1 ? <button className="kids-button" aria-label="다음 이야기 장면" disabled={busy || imageFailed} onClick={() => move(sceneIndex + 1)}><ArrowRight size={38} /></button> : <button className="kids-button" aria-label="이야기를 마치고 홈으로" onClick={() => exit()}><Home size={38} /></button>}</div>
+    <div className="play-story-controls"><button className="kids-button" aria-label="이전 이야기 장면" disabled={sceneIndex === 0 || busy} onClick={() => move(sceneIndex - 1)}><ArrowLeft size={38} /></button><button className="kids-button" aria-label="이 장면 이야기 다시 듣기" disabled={busy || imageFailed} onClick={() => { silence(); setStarted(true); play(scene.audio) }}><Ear size={40} /></button><div className="play-story-dots" aria-label={`${story.scenes.length}개 장면 중 ${sceneIndex + 1}번째`}>{story.scenes.map((s, index) => <span key={s.id} data-active={index === sceneIndex} />)}</div>{sceneIndex < story.scenes.length - 1 ? <button className="kids-button" aria-label="다음 이야기 장면" disabled={busy || imageFailed} onClick={() => move(sceneIndex + 1)}><ArrowRight size={38} /></button> : <button className="kids-button" aria-label="이야기를 마치고 홈으로" disabled={busy} onClick={() => exit()}><Home size={38} /></button>}</div>
   </section>
 }
 function SceneLines({ motion }: { motion: PlayStory['scenes'][number]['motion'] }) {

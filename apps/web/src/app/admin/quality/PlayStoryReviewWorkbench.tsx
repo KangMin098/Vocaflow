@@ -65,6 +65,7 @@ export function PlayStoryReviewWorkbench({ initialLocator }: { initialLocator?: 
     {bundle && <div className="space-y-4">
       <h3 className="font-semibold">{bundle.receipt.request.brief.title} · 개정 {bundle.receipt.request.brief.revision}</h3>
       {bundle.gateState && <p className="text-sm">현재 개정의 관문: <strong>{states[bundle.gateState] ?? bundle.gateState}</strong>{bundle.gateState === 'changes_requested' && ' · 수정 필요 판정은 보존됩니다. 수정한 자산은 새 제작 개정으로 입고하세요.'}</p>}
+      {bundle.gateState === 'approved_for_preview' && <a className={`${control} inline-flex items-center`} href={`/admin/play/story-preview?${new URLSearchParams({ id, revision, briefHash })}`}>검수한 개정의 패드 미리보기</a>}
       <p className="break-all text-xs font-mono">현재 영수증 SHA-256 {bundle.receiptHash}</p>
       <img className="h-auto w-full rounded-lg border border-[var(--bd)]" src={`/api/admin/play/story-review?${loadedQuery}&file=image`} alt="실제 입고된 네 장면 원화" />
       <div className="grid gap-3 md:grid-cols-2">{bundle.receipt.request.scenes.map((scene, index) => <section key={scene.id} className="min-w-0 space-y-2 rounded-lg border border-[var(--bd)] p-3"><h4 className="font-semibold">장면 {index + 1} · {scene.caption}</h4><p className="text-sm">{scene.description}</p><p className="text-xs">영어 대본: {scene.audioTranscript}</p><audio aria-label={`${index + 1}장면 실제 음원`} controls preload="none" className="w-full" src={`/api/admin/play/story-review?${loadedQuery}&file=scene-${index + 1}`} /></section>)}</div>

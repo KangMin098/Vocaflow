@@ -13,8 +13,9 @@ const requireTool = createRequire(path.join(web, 'package.json'))
 let html: string
 let intakeServer: Server | undefined
 let reviewServer: Server | undefined
+let previewServer: Server | undefined
 const intakeSockets = new Set<Socket>()
-test.afterAll(async () => { for (const server of [reviewServer, intakeServer]) if (server) await new Promise<void>(resolve => { server.close(() => resolve()); for (const socket of intakeSockets) socket.destroy() }); intakeSockets.clear() })
+test.afterAll(async () => { for (const server of [previewServer, reviewServer, intakeServer]) if (server) await new Promise<void>(resolve => { server.close(() => resolve()); for (const socket of intakeSockets) socket.destroy() }); intakeSockets.clear() })
 test.use({ trace: 'off', video: 'off' })
 test.beforeAll(async () => {
   const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] }))
@@ -23,10 +24,73 @@ test.beforeAll(async () => {
     import {PlayStoryRequests} from './src/app/admin/play/PlayStoryRequests';
     import {PlayStoryAssetIntake} from './src/app/admin/play/PlayStoryAssetIntake';
     import {PlayStoryReviewWorkbench} from './src/app/admin/quality/PlayStoryReviewWorkbench';
-    createRoot(document.getElementById('root')).render(location.search.includes('review=1')?<PlayStoryReviewWorkbench/>:location.search.includes('assets=1')?<PlayStoryAssetIntake/>:<PlayStoryRequests/>);
-  ` }, bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), '@/lib/analytics/client': path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx') }, define: { 'process.env.NODE_ENV': '"development"' } })
-  const css = await adminFixtureCss(web)
-  html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body data-area="admin"><main id="root" style="max-width:1100px;margin:auto;padding:24px"></main><script>${built.outputFiles[0].text}</script></body></html>`
+    import {PlayStoryPreview} from './src/app/admin/play/story-preview/PlayStoryPreview';
+    createRoot(document.getElementById('root')).render(location.search.includes('preview=1')?<PlayStoryPreview locator={{id:'pip-snack',revision:2,briefHash:'5639f1b3c5ad7c01d767148ba3fbcca98229cd14ba109a5c12f4dbf3b8c0d171'}}/>:location.search.includes('review=1')?<PlayStoryReviewWorkbench/>:location.search.includes('assets=1')?<PlayStoryAssetIntake/>:<PlayStoryRequests/>);
+  ` }, outfile: 'story-fixture.js', bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), '@/lib/analytics/client': path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx') }, define: { 'process.env.NODE_ENV': '"development"' } })
+  const css = await adminFixtureCss(web), kidsCss = ['kids.css', 'kids-tablet.css', 'kids-delight.css', 'kids-world.css'].map(file => readFileSync(path.join(web, 'src/components/kids', file), 'utf8')).join('\n')
+  html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${kidsCss}\n${built.outputFiles.filter((file: { path: string }) => file.path.endsWith('.css')).map((file: { text: string }) => file.text).join('\n')}</style></head><body data-area="admin"><main id="root" style="max-width:1100px;margin:auto;padding:24px"></main><script>${built.outputFiles.find((file: { path: string }) => file.path.endsWith('.js')).text}</script></body></html>`
+})
+
+test('private story preview: exact four scenes complete audio repeat recovery and return', async ({ page, browserName }, info) => {
+  const folder = path.join(web, 'content/play-story-assets/pip-snack/r2/5639f1b3c5ad7c01d767148ba3fbcca98229cd14ba109a5c12f4dbf3b8c0d171')
+  const receipt = JSON.parse(readFileSync(path.join(folder, 'receipt.json'), 'utf8'))
+  const errors: string[] = [], unexpected: string[] = [], saved: Record<string, unknown>[] = []
+  let loads = 0
+  previewServer = createServer((request, response) => {
+    const url = new URL(request.url!, 'http://localhost'), file = url.searchParams.get('file')
+    if (url.pathname !== '/api/admin/play/story-review' || !file || !['image', 'scene-1', 'scene-2', 'scene-3', 'scene-4'].includes(file)) { response.writeHead(404); response.end(); return }
+    const bytes = readFileSync(path.join(folder, file === 'image' ? receipt.image.file : `${file}.wav`))
+    const headers = { 'Content-Type': file === 'image' ? 'image/png' : 'audio/wav', 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, no-store' }
+    const match = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? '')
+    if (match && request.method === 'GET') { const first = Number(match[1]), last = Math.min(match[2] ? Number(match[2]) : bytes.length - 1, bytes.length - 1); if (first > last) { response.writeHead(416, { ...headers, 'Content-Range': `bytes */${bytes.length}` }); response.end(); return } response.writeHead(206, { ...headers, 'Content-Length': last - first + 1, 'Content-Range': `bytes ${first}-${last}/${bytes.length}` }); response.end(bytes.subarray(first, last + 1)); return }
+    response.writeHead(200, { ...headers, 'Content-Length': bytes.length }); response.end(request.method === 'HEAD' ? undefined : bytes)
+  })
+  previewServer.on('connection', socket => { intakeSockets.add(socket); socket.once('close', () => intakeSockets.delete(socket)) })
+  await new Promise<void>(resolve => previewServer!.listen(0, '127.0.0.1', resolve))
+  const origin = `http://127.0.0.1:${(previewServer.address() as AddressInfo).port}`
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia: async () => { throw new DOMException('Preview permission denial', 'NotAllowedError') } } }) })
+  page.on('pageerror', error => errors.push(error.message))
+  await page.route('**/*', async route => {
+    const request = route.request(), url = new URL(request.url())
+    if (url.protocol === 'blob:' && url.pathname.startsWith(`${origin}/`)) return route.continue()
+    if (url.pathname === '/story-fixture') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html })
+    if (url.pathname === '/api/admin/play/story-review' && url.searchParams.has('file')) return route.continue()
+    if (url.pathname === '/api/admin/play/story-preview') {
+      if (request.method() === 'GET') { loads++; return loads === 1 ? route.fulfill({ status: 400, json: { error: '독립 내용·발음 검수를 통과해야 합니다.' } }) : route.fulfill({ json: { receipt, receiptHash: 'a'.repeat(64), reviewSetHash: 'b'.repeat(64), previews: [], orientations: { landscape: false, portrait: false } } }) }
+      const body = request.postDataJSON(); saved.push(body)
+      expect(body).toMatchObject({ receiptHash: 'a'.repeat(64), reviewSetHash: 'b'.repeat(64), engine: 'webkit', repeat: true, returned: true, scenes: receipt.request.scenes.map((scene: { id: string }) => scene.id), audio: receipt.request.scenes.map((scene: { id: string }) => scene.id) })
+      expect(body).not.toHaveProperty('actorId')
+      if (saved.length === 1) return route.fulfill({ status: 400, json: { error: '저장 응답 실패 · 같은 확인을 다시 보내세요.' } })
+      return route.fulfill({ json: { replayed: false, orientations: { landscape: body.orientation === 'landscape', portrait: body.orientation === 'portrait' } } })
+    }
+    unexpected.push(`${request.method()} ${url.pathname}`); await route.abort()
+  })
+  await page.goto(`${origin}/story-fixture?preview=1`)
+  const load = page.getByRole('button', { name: '현재 검수와 미리보기 기록 불러오기', exact: true })
+  await load.click(); await expect(page.getByRole('status')).toContainText('검수를 통과'); await expect(page.getByRole('dialog')).toHaveCount(0)
+  await load.click(); await page.getByRole('button', { name: '실제 이야기 미리보기 시작', exact: true }).click()
+  const canvas = page.getByRole('dialog'), start = page.getByRole('button', { name: '핍의 간식 나눔 이야기 시작', exact: true })
+  await expect(canvas).toBeVisible(); await expect(canvas.locator('img')).toHaveJSProperty('naturalWidth', 1774)
+  await page.screenshot({ path: info.outputPath('private-story-first-scene.png') })
+  await start.click(); await expect(page.getByLabel('이번 미리보기 진행')).toContainText('음원 끝까지 1/4')
+  for (let index = 1; index < 4; index++) { await page.getByRole('button', { name: '다음 이야기 장면', exact: true }).click(); await expect(canvas.locator('img')).toHaveAttribute('alt', receipt.request.scenes[index].description); await expect(page.getByLabel('이번 미리보기 진행')).toContainText(`음원 끝까지 ${index + 1}/4`) }
+  const cropOffset = await canvas.locator('img').evaluate(element => Math.abs(parseFloat(getComputedStyle(element).left) + element.parentElement!.clientWidth))
+  expect(cropOffset).toBeLessThan(1)
+  await page.getByRole('button', { name: '낱말 자막과 함께 듣기', exact: true }).click(); await expect(canvas.locator('.play-story-captions')).toHaveText('Happy. Family.'); await expect(canvas.locator('.play-story-captions button')).toHaveCount(0)
+  await page.getByRole('button', { name: '장면을 따라 말하기', exact: true }).click(); await expect(page.getByLabel('이번 미리보기 진행')).toContainText('따라 말하기 대기')
+  await page.getByRole('button', { name: '장면 속 낱말 내 목소리로 말하기', exact: true }).click()
+  await page.getByRole('button', { name: '마이크 없이 따라 말하기 확인', exact: true }).click()
+  await page.screenshot({ path: info.outputPath('private-story-repeat-recovery.png') })
+  const outside = await canvas.locator('button:visible').evaluateAll(buttons => buttons.filter(button => { const rect = button.getBoundingClientRect(); return rect.width < 64 || rect.height < 64 || rect.x < 0 || rect.right > innerWidth || rect.y < 0 || rect.bottom > innerHeight }).length)
+  expect(outside).toBe(0)
+  await page.getByRole('button', { name: '이야기를 마치고 홈으로', exact: true }).click(); await expect(canvas).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '실제 이야기 미리보기 시작', exact: true })).toBeFocused()
+  const save = page.getByRole('button', { name: '현재 방향의 미리보기 확인 저장', exact: true })
+  await expect(save).toBeDisabled(); await page.getByLabel('관찰한 동작·확인 근거', { exact: true }).fill('제어된 검증 경계에서 실제 원화·네 WAV 종료·마이크 거부 복구와 복귀를 자동 확인했습니다.')
+  // Chrome checks the flow only; pad confirmation is exercised only by WebKit projects.
+  if (browserName === 'webkit') { await page.getByRole('checkbox').check(); await save.click(); await expect(page.getByRole('status')).toContainText('저장 응답 실패'); await save.click(); await expect(page.getByRole('status')).toContainText('기록을 보존'); expect(saved).toHaveLength(2) } else expect(saved).toHaveLength(0)
+  expect(errors).toEqual([]); expect(unexpected).toEqual([])
+  await page.close({ runBeforeUnload: false })
 })
 
 test('private story review: unknown producer guard, exact media and honest pending verdict', async ({ page }, info) => {

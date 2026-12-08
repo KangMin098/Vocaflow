@@ -67,6 +67,14 @@ describe('private story content review workbench', () => {
   it('changing locator removes prior assets and receipt binding', async () => {
     await load(); act(() => change('제작 개정', '3')); expect(host.querySelector('img,textarea')).toBeNull()
   })
+  it('links only the approved current receipt to the existing Play preview area', async () => {
+    fetchMock.mockResolvedValueOnce(response({ ...bundle(), gateState: 'approved_for_preview' })); render()
+    await act(async () => button('현재 입고 자료 불러오기').click())
+    const link = host.querySelector<HTMLAnchorElement>('a')!
+    expect(link.textContent).toBe('검수한 개정의 패드 미리보기')
+    expect(link.getAttribute('href')).toBe(`/admin/play/story-preview?id=pip-snack&revision=2&briefHash=${locator.briefHash}`)
+    act(() => change('제작 개정', '3')); expect(host.querySelector('a')).toBeNull()
+  })
   it('aborts lookup on unmount and ignores late results', async () => {
     let resolve!: (result: unknown) => void
     fetchMock.mockImplementationOnce(() => new Promise(done => { resolve = done })); render()
