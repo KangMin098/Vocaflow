@@ -32,9 +32,35 @@ const API = 'https://storyweaver.org.in/api/v1'
  *   Cloudflare 가 Node 의 TLS 핸드셰이크를 핑거프린트 차단하므로(curl 은 통과),
  *   admin/dev 서버 작업인 큐레이션 fetch 는 curl 로 폴백한다.
  */
+/** 책 본문(read) API 는 로그인 세션이 필요하다(2026-12 확인). 운영자 계정 세션 쿠키를 .env 의 STORYWEAVER_SESSION_COOKIE 로만 받는다. */
+function swCookie(): string | null {
+  const v = typeof process !== 'undefined' ? process.env.STORYWEAVER_SESSION_COOKIE?.trim() : undefined
+  return v ? v : null
+}
+
+/** {ok:false, data:{errorCode}} 응답을 사유가 보이는 오류로 바꾼다. */
+export function storyweaverApiError(json: unknown): string | null {
+  const body = json as { ok?: unknown; data?: { errorCode?: unknown; errorMessage?: unknown } } | null
+  if (!body || body.ok !== false) return null
+  const code = body.data?.errorCode
+  const msg = typeof body.data?.errorMessage === 'string' ? body.data.errorMessage : 'request refused'
+  return code === 401
+    ? `StoryWeaver ${code}: ${msg} — 책 본문은 로그인 세션이 필요하다(.env STORYWEAVER_SESSION_COOKIE)`
+    : `StoryWeaver ${String(code ?? '?')}: ${msg}`
+}
+
 async function swFetchJson(url: string): Promise<unknown> {
+  const json = await swFetchRaw(url)
+  const err = storyweaverApiError(json)
+  if (err) throw new Error(err)
+  return json
+}
+
+async function swFetchRaw(url: string): Promise<unknown> {
+  const cookie = swCookie()
+  const headers: Record<string, string> = { 'User-Agent': UA, Accept: 'application/json', ...(cookie ? { Cookie: cookie } : {}) }
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } })
+    const res = await fetch(url, { headers })
     if (res.ok) return await res.json()
   } catch {
     /* 네트워크/TLS 오류 → curl 폴백 */
@@ -45,7 +71,7 @@ async function swFetchJson(url: string): Promise<unknown> {
     const run = promisify(execFile)
     const { stdout } = await run(
       'curl',
-      ['-s', '--max-time', '30', '-H', `User-Agent: ${UA}`, '-H', 'Accept: application/json', url],
+      ['-s', '--max-time', '30', '-H', `User-Agent: ${UA}`, '-H', 'Accept: application/json', ...(cookie ? ['-H', `Cookie: ${cookie}`] : []), url],
       { maxBuffer: 32 * 1024 * 1024 },
     )
     if (stdout && stdout.trim()) return JSON.parse(stdout)

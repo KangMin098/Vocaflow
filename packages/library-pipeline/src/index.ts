@@ -19,7 +19,7 @@ export { ingestFromWikisource } from './ingest/wikisource'
 export { ingestFromLibriVox } from './ingest/librivox'
 export { ingestFromOpenStax } from './ingest/openstax'
 export { ingestFromSimpleWikipedia } from './ingest/simple-wikipedia'
-export { ingestFromStoryWeaver, storyweaverAttribution } from './ingest/storyweaver'
+export { ingestFromStoryWeaver, storyweaverApiError, storyweaverAttribution } from './ingest/storyweaver'
 export { archiveBookImages, type ImageUploader, type ArchivedBookImages } from './ingest/archive-images'
 // LCP T-2 (α) — Pressbooks OA book (OBP 동결 해제 retarget · CC-BY 서버렌더 HTML)
 export { ingestFromPressbooks } from './ingest/pressbooks'
