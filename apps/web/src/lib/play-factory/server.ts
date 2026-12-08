@@ -11,7 +11,7 @@ import { validatePlayBundle } from '@/app/kids/_data/bundles'
 import { assemblePlayUnit, appendFactoryUnit, factoryAssets, gatePlayWords, parsePlayUnitSpec, validateFactoryReview, PLAY_ART_STYLE, type FactoryManifest, type PlayUnitSpec } from './model'
 import { resolvePlayPlatformSources } from './platform-sources'
 import { loadFactoryBase } from './admin-catalog'
-import { parsePlayStoryBrief, storyProductionPlan } from './story-model'
+import { buildStoryProductionRequest } from './story-request'
 
 export interface FactoryDraft { id: string; created_by: string; revision: number; state: 'draft' | 'assembled' | 'reviewed' | 'previewed' | 'published'; spec: PlayUnitSpec; manifest: FactoryManifest | null; manifest_sha256: string | null; review: unknown; preview: unknown; updated_at: string }
 // New schema is deliberately ungenerated until its exact SQL has been approved and applied.
@@ -85,17 +85,9 @@ export async function prepareFactoryMediaRequests(input: unknown) {
 }
 /** Read-only handoff: no queue claim, file generation, review or publication. */
 export async function prepareStoryProductionRequest(input: unknown) {
-  const brief = parsePlayStoryBrief(input)
+  const request = buildStoryProductionRequest(input), brief = request.brief
   await safeGate({ words: [...new Set(brief.scenes.flatMap(scene => scene.words))] })
-  const plan = storyProductionPlan(brief)
-  return {
-    schemaVersion: 1, kind: 'play_picture_story_request', state: 'requested',
-    brief, brief_sha256: manifestHash(brief), layout: { columns: 2, rows: 2, atlasAspectRatio: '2:1' },
-    scenes: plan.scenes.map(scene => ({ ...scene, audioTranscript: scene.caption })),
-    image: { pipeline: 'codex_image_generation', reference: '/kids/pip-guide.png', prompt: plan.prompt, prompt_sha256: createHash('sha256').update(plan.prompt).digest('hex') },
-    audio: { pipeline: 'prerecorded_tts', language: 'en', pronunciationReviewRequired: true },
-    next: ['generate_actual_assets', 'independent_content_review', 'ipad_preview', 'revision_publication_and_binding'],
-  }
+  return request
 }
 async function call(name: string, args: Record<string, unknown>) {
   const result = await db().rpc(name, args)

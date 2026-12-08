@@ -9,3 +9,5 @@ supabase/migrations/20261031111609_csat_map_management.sql -text
 apps/web/content/play-worksheets/*.html -text
 scripts/kids/expansion/worksheet-registration.sql -text
 scripts/kids/expansion/worksheet-registration-rollback.sql -text
+# Private story receipts and media are immutable production bytes across checkouts.
+apps/web/content/play-story-assets/** -text
