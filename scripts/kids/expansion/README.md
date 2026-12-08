@@ -90,3 +90,10 @@ pnpm --filter web exec playwright test tests/e2e/play-expansion.ipad.spec.ts --g
 
 - `--project=desktop-chrome|ipad-webkit-landscape|ipad-webkit-portrait`로 한 환경만 재실행할 수 있다. 프로필 선택 뒤 정상 GET으로 쿠키·레이아웃 갱신을 마친 다음 계획을 편집한다.
 - `--recover-audited-default-ui-values`는 적용 전 체크포인트에서 해당 합성 프로필의 원래 값이 전 요일·미지정 시간임을 확인한 경우에만 쓴다. 중단된 실행의 값을 정상 UI로 먼저 복구하며 일반 재실행의 원본 값을 추정하는 옵션이 아니다. 실패 시 원복 결과도 확인하고, 실패/중단을 통과로 기록하지 않는다.
+
+## 보호자 손 배치·움직임 설정
+
+- 보호자 확인 뒤 「손에 맞는 배치와 움직임」을 연다. 손 배치는 `everyen-play-handedness`의 `left/right`만 읽고, 이 브라우저의 Play 프로필들이 함께 쓴다. 글자·답·획 좌표를 뒤집지 않는다. 저장 차단 시 현재 화면 적용만 유지하고 다시 열 때 확인하도록 알린다.
+- 움직임은 공용 `DevicePreferences`와 같은 저장·표시 계약을 재사용한다. 기기 설정 따르기/더 줄이기를 제공하며 OS 모션 감소와 페이드를 유지한다. 녹음·진행·별·숙달·서버 설정을 저장하지 않는다.
+- UI 회귀는 `tests/e2e/play-accessibility.ipad.spec.ts`를 Chrome·iPad WebKit·Galaxy Tab Chromium 가로/세로에서 실행한다. 실제 활동과 보호자 컴포넌트를 사용하지만 계정/DB 수용은 아니며 실물 기기·어린이 사용성은 별도다.
+- 워크시트 원천은 `everyen-play:0` 같은 `series:band` 주소로 연결한다. 브랜드 지문을 ID로 쓰지 않는다. 실제 발행·V0·Play 시리즈·빈 검수 실패 배열·현재 브랜드를 새로 검사하며, 준비되지 않은 교재를 기기에서 임의 생성해 대체하지 않는다.

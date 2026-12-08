@@ -1,0 +1,22 @@
+/* apps/web/src/components/kids/play-accessibility.css */
+.play-accessibility-scope{display:contents}
+.play-accessibility-settings summary{display:flex;align-items:center;gap:12px;min-height:64px;cursor:pointer;font-weight:700;list-style:disclosure-closed}
+.play-accessibility-settings summary:focus-visible{outline:4px solid #426e9d;outline-offset:4px;border-radius:12px}
+.play-accessibility-disclosure{margin-left:auto;font-size:16px;white-space:nowrap;color:#426e59}
+.play-accessibility-collapse,.play-accessibility-settings details[open] .play-accessibility-expand{display:none}
+.play-accessibility-settings details[open] .play-accessibility-collapse{display:inline}
+.play-accessibility-settings fieldset{border:0;padding:0;margin:18px 0;min-width:0}
+.play-accessibility-settings legend{font-weight:700;margin-bottom:8px}
+.play-accessibility-options{display:flex;flex-wrap:wrap;gap:12px}
+.play-accessibility-options button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1 1 180px;min-height:64px;padding:10px 14px;border:1px solid #a7b7aa;border-radius:12px;background:#fffdf4;color:#315b55}
+.play-accessibility-options button[aria-pressed=true]{background:#dcebcf;border:2px solid #426e59;font-weight:700}
+.play-accessibility-options button:focus-visible{outline:4px solid #426e9d;outline-offset:4px}
+.play-hand-preview{position:relative;display:block;width:60px;height:40px;border:2px solid #718d82;border-radius:10px;flex:none;background:#f6f4df}
+.play-hand-preview i{position:absolute;left:23px;top:8px;width:12px;height:17px;border:2px solid #718d82;border-radius:4px}
+.play-hand-preview b{position:absolute;bottom:3px;width:12px;height:12px;background:#426e59;border-radius:50%}
+.play-hand-preview[data-side=left] b{left:3px}.play-hand-preview[data-side=right] b{right:3px}
+.play-accessibility-scope[data-play-hand=left] .kids-guide{left:24px;right:auto}
+.play-accessibility-scope[data-play-hand=left] .kids-audio-error.kids-audio-recovery{left:auto;right:24px}
+html[data-reduced-motion=on] .play-accessibility-scope .play-map-island,html[data-reduced-motion=on] .play-accessibility-scope .play-dock-place{transform:none!important;transition:opacity var(--dur-fast,120ms)}
+html[data-reduced-motion=on] .play-accessibility-scope .play-story-rain,html[data-reduced-motion=on] .play-accessibility-scope .play-story-cloud{animation-name:play-story-glow}
+html[data-reduced-motion=on] .play-accessibility-scope .play-story-rain,html[data-reduced-motion=on] .play-accessibility-scope .play-story-cloud,html[data-reduced-motion=on] .play-accessibility-scope .play-story-sun,html[data-reduced-motion=on] .play-accessibility-scope .play-story-welcome,html[data-reduced-motion=on] .play-accessibility-scope .play-story-heart{transform:none;animation-duration:var(--dur-loop-slow,6000ms)}

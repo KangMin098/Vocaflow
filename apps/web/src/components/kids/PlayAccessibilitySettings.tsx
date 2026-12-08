@@ -1,0 +1,41 @@
+// apps/web/src/components/kids/PlayAccessibilitySettings.tsx
+'use client'
+import { useEffect, useState } from 'react'
+import { Hand, Sparkles } from 'lucide-react'
+import { applyMotionPreference, readMotionPreference, MOTION_CHANGE_EVENT, MOTION_STORAGE_KEY, type MotionPreference } from '@/components/layout/DevicePreferences'
+import { useReduceMotion } from '@/hooks/useReduceMotion'
+import { track } from '@/lib/analytics/client'
+import { usePlayAccessibility, type PlayHand } from './PlayAccessibility'
+
+/** Rendered only inside the existing guardian gate. Applies immediately and reports storage failures honestly. */
+export function PlayAccessibilitySettings() {
+  const { hand, ready, setHand } = usePlayAccessibility()
+  const [motion, setMotion] = useState<MotionPreference>('system'), [message, setMessage] = useState(''), [error, setError] = useState('')
+  const osReduced = useReduceMotion()
+  useEffect(() => {
+    const sync = () => setMotion(readMotionPreference())
+    const storage = (event: StorageEvent) => { if (event.key === MOTION_STORAGE_KEY || event.key === null) { applyMotionPreference(readMotionPreference()); sync() } }
+    sync(); window.addEventListener(MOTION_CHANGE_EVENT, sync); window.addEventListener('storage', storage)
+    return () => { window.removeEventListener(MOTION_CHANGE_EVENT, sync); window.removeEventListener('storage', storage) }
+  }, [])
+  function feedback(saved: boolean) {
+    setMessage(saved ? '이 기기에 저장하고 바로 적용했어요.' : '')
+    setError(saved ? '' : '지금 화면에는 적용했지만 이 기기에 저장하지 못했어요. 다시 열면 설정을 확인해 주세요.')
+    track({ name: 'kids_action', props: { action: 'guardian_accessibility', activity: 'none' } })
+  }
+  function changeHand(next: PlayHand) { feedback(setHand(next)) }
+  function changeMotion(next: 'system' | 'on') { const saved = applyMotionPreference(next); setMotion(next); feedback(saved) }
+  return <section className="play-accessibility-settings" aria-label="손과 움직임 설정"><details onToggle={event => { if (event.currentTarget.open) track({ name: 'kids_action', props: { action: 'guardian_accessibility', activity: 'none' } }) }}>
+    <summary><Hand aria-hidden /><span>손에 맞는 배치와 움직임</span><span className="play-accessibility-disclosure" aria-hidden><span className="play-accessibility-expand">펼치기</span><span className="play-accessibility-collapse">접기</span></span></summary>
+    <p>이 기기를 함께 쓰는 아이에게 적용됩니다. 글자와 답 그림의 순서는 그대로 두고, 활동의 듣기·도움 단추를 손 가까이 옮깁니다.</p>
+    <fieldset disabled={!ready}><legend>활동에서 편한 손</legend><div className="play-accessibility-options" role="group" aria-label="도움 단추 위치">
+      <button type="button" aria-pressed={hand === 'left'} onClick={() => changeHand('left')}><Hand aria-hidden /><span>왼손 가까이</span><span className="play-hand-preview" data-side="left" aria-hidden><i /><b /></span></button>
+      <button type="button" aria-pressed={hand === 'right'} onClick={() => changeHand('right')}><Hand aria-hidden /><span>오른손 가까이</span><span className="play-hand-preview" data-side="right" aria-hidden><i /><b /></span></button>
+    </div></fieldset>
+    <fieldset disabled={!ready}><legend>화면 움직임</legend><div className="play-accessibility-options" role="group" aria-label="움직임 선택">
+      <button type="button" aria-pressed={motion !== 'on'} onClick={() => changeMotion('system')}>기기 설정 따르기</button>
+      <button type="button" aria-pressed={motion === 'on'} onClick={() => changeMotion('on')}><Sparkles aria-hidden />움직임 더 줄이기</button>
+    </div><p>{motion === 'on' || osReduced ? '이동·회전·확대를 줄이고 부드러운 밝기 변화는 남깁니다.' : '기기의 움직임 줄이기 설정을 따릅니다.'} 움직임 설정은 이 기기의 everyEn 화면에 함께 적용됩니다.</p></fieldset>
+    {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
+  </details></section>
+}
