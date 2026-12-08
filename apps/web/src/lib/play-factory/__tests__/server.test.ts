@@ -56,6 +56,15 @@ describe('Play factory server gates', () => {
   it('reads actual asset bytes before claiming a reusable file hash', async () => { const media = await inspectFactoryMedia(manifest); expect(media.length).toBeGreaterThan(10); expect(media.every(m => m.sha256.length === 64 && m.provenance === 'reviewed_existing_asset')).toBe(true); expect(mocks.read).toHaveBeenCalledTimes(media.length) })
   it('fails closed on missing or empty files', async () => { mocks.read.mockRejectedValue(new Error('ENOENT')); await expect(inspectFactoryMedia(manifest)).rejects.toThrow('준비'); mocks.read.mockResolvedValue(Buffer.alloc(0)); await expect(inspectFactoryMedia(manifest)).rejects.toThrow('빈 미디어') })
   it('does not label an unregistered local image as reviewed or generated', async () => { const changed = structuredClone(manifest); changed.courses[0].welcomeAudio = '/kids/media/unregistered/welcome.wav'; await expect(inspectFactoryMedia(changed)).rejects.toThrow('생성 기록') })
+  it('binds book media to the adapter record hash', async () => {
+    const changed = structuredClone(manifest); changed.courses[0].welcomeAudio = '/kids/media/books/the-race-b0cfe86a/page-01.wav'
+    const bytes = Buffer.from('page audio'); const sha = createHash('sha256').update(bytes).digest('hex')
+    const record = (hash: string) => Buffer.from(JSON.stringify({ assets: { '/kids/media/books/the-race-b0cfe86a/page-01.wav': hash } }))
+    mocks.read.mockImplementation(async (file: string) => String(file).endsWith('the-race-b0cfe86a.json') ? record(sha) : bytes)
+    expect((await inspectFactoryMedia(changed)).find(m => m.path.includes('/books/'))).toMatchObject({ sha256: sha, source: 'scripts/kids/book-adaptations/the-race-b0cfe86a.json' })
+    mocks.read.mockImplementation(async (file: string) => String(file).endsWith('the-race-b0cfe86a.json') ? record('0'.repeat(64)) : bytes)
+    await expect(inspectFactoryMedia(changed)).rejects.toThrow('어댑터 기록과 다릅니다')
+  })
   it('saves only server-checked specs and passes actor and CAS revision to RPC', async () => { await factoryAction('actor', { action: 'save', spec }); expect(mocks.rpc).toHaveBeenCalledWith('play_factory_save', expect.objectContaining({ p_actor: 'actor', p_expected_revision: 0, p_manifest: null, p_hash: null })) })
   it('blocks unsafe words and does not invoke the write RPC', async () => { mocks.from.mockImplementation(() => ({ select: () => ({ in: () => Promise.resolve({ data: [], error: null }) }) })); await expect(factoryAction('actor', { action: 'save', spec })).rejects.toThrow('kid_safe'); expect(mocks.rpc).not.toHaveBeenCalled() })
   it('does not turn DB errors into a successful draft save', async () => { mocks.rpc.mockResolvedValue({ data: null, error: { code: '42883' } }); await expect(factoryAction('actor', { action: 'save', spec })).rejects.toThrow('저장하지') })

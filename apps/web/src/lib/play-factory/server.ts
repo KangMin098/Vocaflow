@@ -68,8 +68,18 @@ export async function inspectFactoryMedia(manifest: FactoryManifest) {
     try { bytes = await readFile(file) } catch { throw new Error(`미디어가 준비되지 않았습니다: ${asset}`) }
     if (!bytes.length) throw new Error(`빈 미디어입니다: ${asset}`)
     const source = asset.includes('/sun-moon/') ? 'scripts/kids/sun-moon/media.json' : asset.includes('/curriculum/') ? 'scripts/kids/curriculum/media.json' : asset.includes('/expansion/') ? `scripts/kids/expansion/${/\.(wav|mp3|m4a)$/.test(asset) ? 'media.json' : 'illustrations.json'}` : null
+    const sha256 = createHash('sha256').update(bytes).digest('hex')
+    // 원문 그림책 자산: 어댑터 기록(scripts/kids/book-adaptations/<slug>.json)의 SHA-256 과 실제 바이트가 같아야 한다.
+    const book = /^\/kids\/media\/books\/([a-z0-9-]{3,60})\//.exec(asset)
+    if (book) {
+      const record = `scripts/kids/book-adaptations/${book[1]}.json`
+      let recorded: unknown
+      try { recorded = (JSON.parse(await readFile(path.resolve(process.cwd(), '../..', record), 'utf8')) as { assets?: Record<string, string> }).assets?.[asset] } catch { throw new Error(`책 어댑터 기록이 없습니다: ${record}`) }
+      if (recorded !== sha256) throw new Error(`책 자산이 어댑터 기록과 다릅니다: ${asset}`)
+      return { path: asset, sha256, provenance: 'reviewed_existing_asset', source: record }
+    }
     if (!source) throw new Error(`미디어 원천·생성 기록을 먼저 등록하세요: ${asset}`)
-    return { path: asset, sha256: createHash('sha256').update(bytes).digest('hex'), provenance: 'reviewed_existing_asset', source }
+    return { path: asset, sha256, provenance: 'reviewed_existing_asset', source }
   }))
 }
 export function generationRequests(spec: PlayUnitSpec) {
