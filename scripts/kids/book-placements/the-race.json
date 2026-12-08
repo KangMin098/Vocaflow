@@ -1,0 +1,105 @@
+{
+  "schema": "vocaflow/play-book-placement@1",
+  "book_id": "b0cfe86a-9950-41d5-a574-729bf69e4221",
+  "bundle_id": "7419994a-9e39-4526-852e-b319c14bcfb5",
+  "bundle_revision": 1,
+  "slug": "the-race-b0cfe86a",
+  "reviewed": true,
+  "pages": [
+    {
+      "page": 0,
+      "spots": [
+        {
+          "word": "green",
+          "x": 19,
+          "y": 58
+        },
+        {
+          "word": "red",
+          "x": 40,
+          "y": 55
+        },
+        {
+          "word": "yellow",
+          "x": 58,
+          "y": 60
+        },
+        {
+          "word": "blue",
+          "x": 79,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "spots": [
+        {
+          "word": "green",
+          "x": 11,
+          "y": 33
+        },
+        {
+          "word": "yellow",
+          "x": 88,
+          "y": 88
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "spots": [
+        {
+          "word": "red",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "word": "blue",
+          "x": 76,
+          "y": 89
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "spots": [
+        {
+          "word": "dog",
+          "x": 19,
+          "y": 16
+        },
+        {
+          "word": "red",
+          "x": 84,
+          "y": 66
+        },
+        {
+          "word": "green",
+          "x": 90,
+          "y": 41
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "spots": [
+        {
+          "word": "dog",
+          "x": 29,
+          "y": 68
+        },
+        {
+          "word": "red",
+          "x": 10,
+          "y": 65
+        },
+        {
+          "word": "green",
+          "x": 17,
+          "y": 40
+        }
+      ]
+    }
+  ]
+}

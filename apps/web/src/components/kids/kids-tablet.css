@@ -170,3 +170,4 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=retry] { 
 @media (orientation:portrait) { .kids-book-hotspot.kids-book-word-card { width:164px; height:180px; } }
 @media (prefers-reduced-motion:reduce) { .kids-quiz-figure { transform:none; } }
 .kids-case-letter { font-size:clamp(96px,11vw,140px); line-height:1; font-weight:800; }
+.kids-book-credit { margin:8px auto 0; max-width:min(100%,900px); padding:8px 12px; border-radius:12px; background:#fffdf1; color:#4a3a24; font-size:13px; line-height:1.4; text-align:center; }
