@@ -36,9 +36,15 @@ const dayPlans = courses.map((c, day) => {
   }
   return { objective: day === 0 ? `${c.title} · 그림책 「${adaptation.title}」 듣기` : c.title, activities }
 })
+// 기존 코스 순서를 지키려면 발행된 기준 꾸러미의 마지막 섬·마지막 레벨에 이어 붙인다.
+const { loadFactoryBase } = await import('../../apps/web/src/lib/play-factory/admin-catalog')
+const base = await loadFactoryBase()
+const lastIsland = base?.islands.at(-1)
+const lastLevel = lastIsland?.levels.at(-1)
+const placement = lastIsland && lastLevel ? { islandId: lastIsland.id, levelId: lastLevel.id, levelOrder: lastLevel.order } : { islandId: 'sound-island', levelId: 'sound-level-1', levelOrder: 1 }
 const words = [...new Set([...unit.wordIds, ...dayPlans.flatMap((d) => d.activities.flatMap(activityWords).map((w) => w.word))])]
 const spec = parsePlayUnitSpec({
-  id: opt('--id'), title: opt('--title'), islandId: 'sound-island', levelId: 'sound-level-1', levelOrder: KIDS_UNITS.length + 1, vLevel: 0,
+  id: opt('--id'), title: opt('--title'), ...placement, vLevel: 0,
   sourceUnitId: unit.id, words, sourceRefs: [{ kind: 'book', id: adaptation.book_id }], dayPlans,
 })
 const out = path.join(repository, 'scripts/kids/book-units', `${spec.id}.json`)
@@ -47,7 +53,10 @@ console.log(`명세: ${out} · 5일 · 낱말 ${words.length}개`)
 if (!args.includes('--commit')) process.exit(0)
 const { factoryAction } = await import('../../apps/web/src/lib/play-factory/server')
 const actor = opt('--actor')
-const saved = await factoryAction(actor, { action: 'save', spec }) as { id: string; revision: number }
+// --draft <uuid> 이면 그 초안의 새 개정으로 저장한다(명세가 바뀌면 적합성 판정은 다시 받는다).
+const draftId = args.includes('--draft') ? opt('--draft') : null
+const prior = draftId ? await (await import('../../apps/web/src/lib/play-factory/server')).getFactoryDraft(draftId) : null
+const saved = await factoryAction(actor, prior ? { action: 'save', id: prior.id, revision: prior.revision, spec } : { action: 'save', spec }) as { id: string; revision: number }
 console.log(`저장: ${saved.id} r${saved.revision}`)
 const assembled = await factoryAction(actor, { action: 'assemble', id: saved.id, revision: saved.revision, spec }) as { id: string; revision: number; state: string; manifest_sha256: string }
 console.log(`조립: ${assembled.id} r${assembled.revision} ${assembled.state} sha ${assembled.manifest_sha256}`)
