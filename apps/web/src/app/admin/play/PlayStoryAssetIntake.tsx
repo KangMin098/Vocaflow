@@ -63,7 +63,7 @@ export function PlayStoryAssetIntake() {
   return <details className="rounded-xl border border-[var(--bd)] p-4 break-keep">
     <summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">그림 이야기 미디어 입고</summary>
     <section aria-label="그림 이야기 미디어 입고" className="mt-3 space-y-4">
-      <p className="text-sm text-[var(--t2)]">제작 요청과 실제 그림·음원 파일을 비공개로 입고합니다. 입고는 검수·발행이 아니며 학습자 화면에 공개되지 않습니다.</p>
+      <p className="text-sm text-[var(--t2)]">제작 요청과 실제 그림·음원 파일을 비공개로 입고합니다. 실제 제작자가 로그인해 입고하며 첫 입고 계정이 제작자로 기록됩니다. 입고는 검수·발행이 아니며 학습자 화면에 공개되지 않습니다.</p>
       <fieldset disabled={busy} className="space-y-4"><legend className="sr-only">미디어 입고 자료</legend>
         <label className="grid gap-1">제작 요청 JSON<input aria-label="입고 제작 요청 JSON" className={`${control} w-full`} type="file" accept="application/json,.json" onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; void importRequest(file) }} /></label>
         {request && <p className="text-sm">{request.brief.title} · 개정 {request.brief.revision} · V0 · 네 장면</p>}
@@ -78,7 +78,7 @@ export function PlayStoryAssetIntake() {
         <button type="button" className={control} onClick={() => void submit()}>미디어 입고·검수 대기</button>
       </fieldset>
       <p role="status" aria-live="polite" className="min-h-6 text-sm">{busy ? '실제 파일과 명세를 확인하고 입고하고 있습니다.' : notice}</p>
-      {result && <div className="space-y-2"><p aria-label="입고 명세 SHA-256" className="break-all font-mono text-xs">SHA-256 {result.receipt.brief_sha256}</p><button type="button" className={control} onClick={downloadReceipt}>입고 영수증 내려받기</button></div>}
+      {result && request && <div className="space-y-2"><p aria-label="입고 명세 SHA-256" className="break-all font-mono text-xs">SHA-256 {result.receipt.brief_sha256}</p><div className="flex flex-wrap gap-2"><button type="button" className={control} onClick={downloadReceipt}>입고 영수증 내려받기</button><a className={control} href={`/admin/quality/judge?${new URLSearchParams({ story: request.brief.id, storyRevision: String(request.brief.revision), storyHash: result.receipt.brief_sha256 })}`}>독립 내용 검수로 이동</a></div></div>}
     </section>
   </details>
 }

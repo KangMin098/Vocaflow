@@ -1,14 +1,17 @@
 // apps/web/src/app/api/admin/play/story-assets/route.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { NextRequest, NextResponse } from 'next/server'
-const mocks = vi.hoisted(() => ({ guard: vi.fn(), prepare: vi.fn(), intake: vi.fn() }))
+const mocks = vi.hoisted(() => ({ guard: vi.fn(), bypass: vi.fn(), prepare: vi.fn(), intake: vi.fn(), producer: vi.fn() }))
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/auth/require-admin-api', () => ({ requireAdminApi: mocks.guard }))
+vi.mock('@/lib/auth/dev-bypass', () => ({ devAdminBypass: mocks.bypass }))
 vi.mock('@/lib/play-factory/server', () => ({ prepareStoryProductionRequest: mocks.prepare }))
 vi.mock('@/lib/play-factory/story-assets', () => ({ intakePlayStoryAssets: mocks.intake }))
+vi.mock('@/lib/play-factory/story-review', async importOriginal => ({ ...await importOriginal<typeof import('@/lib/play-factory/story-review')>(), recordPlayStoryProducer: mocks.producer }))
 import { buildStoryProductionRequest } from '@/lib/play-factory/story-request'
 import { POST } from './route'
 const origin = 'http://localhost:3000'
+const actorId = '11111111-1111-4111-8111-111111111111'
 function production() { return buildStoryProductionRequest({ id: 'pip-api', revision: 1, title: '핍의 컵', vLevel: 0, scenes: Array.from({ length: 4 }, (_, index) => ({ description: `핍과 친구가 컵을 나누는 그림 장면 ${index + 1}`, words: ['cup', 'family'] })) }) }
 function form() {
   const request = production(); const data = new FormData()
@@ -20,7 +23,7 @@ function form() {
 }
 function request(body: FormData, headers: Record<string, string> = {}) { return new NextRequest(`${origin}/api/admin/play/story-assets`, { method: 'POST', body, headers: { origin, ...headers } }) }
 describe('admin-only private story asset intake API', () => {
-  beforeEach(() => { vi.clearAllMocks(); mocks.guard.mockResolvedValue({ id: 'admin' }); mocks.prepare.mockResolvedValue(production()); mocks.intake.mockResolvedValue({ receipt: { state: 'awaiting_review' }, replayed: false }) })
+  beforeEach(() => { vi.clearAllMocks(); mocks.guard.mockResolvedValue({ id: actorId }); mocks.bypass.mockReturnValue(null); mocks.prepare.mockResolvedValue(production()); mocks.intake.mockResolvedValue({ receipt: { state: 'awaiting_review' }, replayed: false }); mocks.producer.mockResolvedValue({ actorId }) })
   it('revalidates live words then forwards actual multipart bytes and all scene metadata', async () => {
     const response = await POST(request(form()))
     expect(response.status).toBe(200); expect(response.headers.get('cache-control')).toBe('private, no-store')
@@ -31,6 +34,8 @@ describe('admin-only private story asset intake API', () => {
     expect(input.audio).toEqual(production().scenes.map((scene, index) => ({ sceneId: scene.id, transcript: scene.audioTranscript, voice: 'Installed Zira en-US', bytes: new Uint8Array([index + 1, 2, 3]) })))
     expect(input.request).toEqual(production())
     expect(mocks.prepare.mock.invocationCallOrder[0]).toBeLessThan(mocks.intake.mock.invocationCallOrder[0])
+    expect(mocks.producer).toHaveBeenCalledWith({ id: production().brief.id, revision: production().brief.revision, briefHash: production().brief_sha256 }, actorId)
+    expect(mocks.intake.mock.invocationCallOrder[0]).toBeLessThan(mocks.producer.mock.invocationCallOrder[0])
   })
   it('reports immutable replay without inventing another publication', async () => {
     mocks.intake.mockResolvedValue({ receipt: { state: 'awaiting_review' }, replayed: true })
@@ -38,7 +43,35 @@ describe('admin-only private story asset intake API', () => {
   })
   it.each([401, 403])('stops a failed admin guard before parsing or intake: %s', async status => {
     mocks.guard.mockResolvedValue(NextResponse.json({ error: 'denied' }, { status }))
-    expect((await POST(request(form()))).status).toBe(status); expect(mocks.prepare).not.toHaveBeenCalled(); expect(mocks.intake).not.toHaveBeenCalled()
+    expect((await POST(request(form()))).status).toBe(status); expect(mocks.prepare).not.toHaveBeenCalled(); expect(mocks.intake).not.toHaveBeenCalled(); expect(mocks.producer).not.toHaveBeenCalled()
+  })
+  it('rejects development bypass even when bound to a valid UUID before intake', async () => {
+    mocks.bypass.mockReturnValue({ id: actorId, role: 'admin' })
+    expect((await POST(request(form()))).status).toBe(403)
+    expect(mocks.prepare).not.toHaveBeenCalled(); expect(mocks.intake).not.toHaveBeenCalled(); expect(mocks.producer).not.toHaveBeenCalled()
+  })
+  it.each(['admin', '', '00000000-0000-0000-0000-000000000000'])('rejects unbound producer identity %s before parsing or private writes', async id => {
+    mocks.guard.mockResolvedValue({ id })
+    const value = request(form()); const reader = vi.spyOn(value.body!, 'getReader')
+    expect((await POST(value)).status).toBe(400)
+    expect(reader).not.toHaveBeenCalled(); expect(mocks.prepare).not.toHaveBeenCalled(); expect(mocks.intake).not.toHaveBeenCalled(); expect(mocks.producer).not.toHaveBeenCalled()
+  })
+  it('does not accept a client-selected producer as a multipart field', async () => {
+    const data = form(); data.set('producerId', '22222222-2222-4222-8222-222222222222')
+    expect((await POST(request(data))).status).toBe(400)
+    expect(mocks.intake).not.toHaveBeenCalled(); expect(mocks.producer).not.toHaveBeenCalled()
+  })
+  it('does not attest a producer after failed private asset intake', async () => {
+    mocks.intake.mockRejectedValue(new Error('Private bytes conflict'))
+    expect((await POST(request(form()))).status).toBe(400)
+    expect(mocks.producer).not.toHaveBeenCalled()
+  })
+  it('keeps a failed producer attestation visible as an unsuccessful intake', async () => {
+    mocks.producer.mockRejectedValue(new Error('Producer identity conflict'))
+    const response = await POST(request(form()))
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ error: 'Producer identity conflict' })
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
   })
   it.each(['https://outside.test', 'null', ''])('rejects cross-site or missing origin %s', async originHeader => {
     expect((await POST(request(form(), { origin: originHeader }))).status).toBe(403); expect(mocks.prepare).not.toHaveBeenCalled(); expect(mocks.intake).not.toHaveBeenCalled()

@@ -91,7 +91,7 @@ export async function inspectPlayStoryAssets(input: PlayStoryAssetIntakeInput): 
     image: { file: `atlas.${format}`, sha256: hash(imageBytes), bytes: imageBytes.length, width: imageMetadata.width!, height: imageMetadata.height!, format, provenance: input.image.provenance, source }, audio,
     review: { content: 'pending', pronunciation: 'pending', provenance: 'operator_supplied_unverified' } }
 }
-async function directoryWithoutLinks(directory: string, create = true) {
+export async function directoryWithoutLinks(directory: string, create = true) {
   const absolute = path.resolve(directory)
   const parsed = path.parse(absolute)
   let current = parsed.root
@@ -103,7 +103,7 @@ async function directoryWithoutLinks(directory: string, create = true) {
   }
   return absolute
 }
-async function existingBytes(file: string): Promise<Buffer | null> {
+export async function existingBytes(file: string): Promise<Buffer | null> {
   try {
     const stat = await lstat(file)
     if (!stat.isFile() || stat.isSymbolicLink()) throw new Error('자산 파일에 링크를 사용할 수 없습니다.')
@@ -111,7 +111,7 @@ async function existingBytes(file: string): Promise<Buffer | null> {
     try { return await handle.readFile() } finally { await handle.close() }
   } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null; throw error }
 }
-async function writeImmutable(file: string, bytes: Buffer) {
+export async function writeImmutable(file: string, bytes: Buffer) {
   const existing = await existingBytes(file)
   if (existing) { if (!existing.equals(bytes)) throw new Error('기존 개정의 자산과 다릅니다. 새 개정을 만드세요.'); return }
   const temporary = path.join(path.dirname(file), `.asset-${randomUUID()}.tmp`)
@@ -153,7 +153,7 @@ export async function intakePlayStoryAssets(input: PlayStoryAssetIntakeInput, op
   return { receipt, replayed: false }
 }
 export interface PlayStoryAssetLocator { id: string; revision: number; briefHash: string }
-async function locateReceipt(locator: PlayStoryAssetLocator, options: { storageRoot?: string }) {
+export async function locateReceipt(locator: PlayStoryAssetLocator, options: { storageRoot?: string }) {
   if (!/^[a-z][a-z0-9-]{1,79}$/.test(locator.id) || !Number.isInteger(locator.revision) || locator.revision < 1 || locator.revision > 9999 || !/^[a-f0-9]{64}$/.test(locator.briefHash)) throw new Error('이야기 입고 위치를 확인하세요.')
   const root = path.resolve(options.storageRoot ?? path.join(process.cwd(), 'content/play-story-assets'))
   const directory = path.resolve(root, locator.id, `r${locator.revision}`, locator.briefHash)

@@ -12,8 +12,9 @@ const web = path.resolve(__dirname, '../..'), root = path.resolve(web, '../..')
 const requireTool = createRequire(path.join(web, 'package.json'))
 let html: string
 let intakeServer: Server | undefined
+let reviewServer: Server | undefined
 const intakeSockets = new Set<Socket>()
-test.afterAll(async () => { if (intakeServer) await new Promise<void>(resolve => { intakeServer!.close(() => resolve()); for (const socket of intakeSockets) socket.destroy() }); intakeSockets.clear() })
+test.afterAll(async () => { for (const server of [reviewServer, intakeServer]) if (server) await new Promise<void>(resolve => { server.close(() => resolve()); for (const socket of intakeSockets) socket.destroy() }); intakeSockets.clear() })
 test.use({ trace: 'off', video: 'off' })
 test.beforeAll(async () => {
   const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] }))
@@ -21,10 +22,82 @@ test.beforeAll(async () => {
     import {createRoot} from 'react-dom/client';
     import {PlayStoryRequests} from './src/app/admin/play/PlayStoryRequests';
     import {PlayStoryAssetIntake} from './src/app/admin/play/PlayStoryAssetIntake';
-    createRoot(document.getElementById('root')).render(location.search.includes('assets=1')?<PlayStoryAssetIntake/>:<PlayStoryRequests/>);
+    import {PlayStoryReviewWorkbench} from './src/app/admin/quality/PlayStoryReviewWorkbench';
+    createRoot(document.getElementById('root')).render(location.search.includes('review=1')?<PlayStoryReviewWorkbench/>:location.search.includes('assets=1')?<PlayStoryAssetIntake/>:<PlayStoryRequests/>);
   ` }, bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), '@/lib/analytics/client': path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx') }, define: { 'process.env.NODE_ENV': '"development"' } })
   const css = await adminFixtureCss(web)
   html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body data-area="admin"><main id="root" style="max-width:1100px;margin:auto;padding:24px"></main><script>${built.outputFiles[0].text}</script></body></html>`
+})
+
+test('private story review: unknown producer guard, exact media and honest pending verdict', async ({ page }, info) => {
+  const folder = path.join(web, 'content/play-story-assets/pip-snack/r2/5639f1b3c5ad7c01d767148ba3fbcca98229cd14ba109a5c12f4dbf3b8c0d171')
+  const receipt = JSON.parse(readFileSync(path.join(folder, 'receipt.json'), 'utf8'))
+  const errors: string[] = [], unexpected: string[] = [], submissions: Record<string, unknown>[] = []
+  let lookups = 0
+  // WebKit's native media loader requires real HTTP, including byte ranges.
+  reviewServer = createServer((request, response) => {
+    const url = new URL(request.url!, 'http://localhost'), file = url.searchParams.get('file')
+    if (url.pathname !== '/api/admin/play/story-review' || !file || !['image', 'scene-1', 'scene-2', 'scene-3', 'scene-4'].includes(file)) { response.writeHead(404); response.end(); return }
+    const bytes = readFileSync(path.join(folder, file === 'image' ? receipt.image.file : `${file}.wav`))
+    const headers = { 'Content-Type': file === 'image' ? 'image/png' : 'audio/wav', 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Accept-Ranges': 'bytes' }
+    const range = request.headers.range
+    if (range) {
+      const match = /^bytes=(\d+)-(\d*)$/.exec(range), start = match ? Number(match[1]) : bytes.length, end = match ? Math.min(match[2] ? Number(match[2]) : bytes.length - 1, bytes.length - 1) : -1
+      if (start > end) { response.writeHead(416, { ...headers, 'Content-Range': `bytes */${bytes.length}` }); response.end(); return }
+      response.writeHead(206, { ...headers, 'Content-Length': end - start + 1, 'Content-Range': `bytes ${start}-${end}/${bytes.length}` }); response.end(request.method === 'HEAD' ? undefined : bytes.subarray(start, end + 1)); return
+    }
+    response.writeHead(200, { ...headers, 'Content-Length': bytes.length }); response.end(request.method === 'HEAD' ? undefined : bytes)
+  })
+  reviewServer.on('connection', socket => { intakeSockets.add(socket); socket.once('close', () => intakeSockets.delete(socket)) })
+  await new Promise<void>(resolve => reviewServer!.listen(0, '127.0.0.1', resolve))
+  const reviewOrigin = `http://127.0.0.1:${(reviewServer.address() as AddressInfo).port}`
+  page.on('pageerror', error => errors.push(error.message))
+  await page.route('**/*', async route => {
+    const request = route.request(), url = new URL(request.url())
+    // Native WebKit controls create same-origin blob resources for their UI.
+    if (url.protocol === 'blob:' && url.pathname.startsWith(`${reviewOrigin}/`)) return route.continue()
+    if (url.pathname === '/story-fixture') return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html })
+    if (url.pathname === '/api/admin/play/story-review') {
+      if (request.method() === 'POST') {
+        const input = request.postDataJSON(); submissions.push(input)
+        expect(input).toMatchObject({ id: 'pip-snack', revision: 2, briefHash: receipt.brief_sha256, receiptHash: 'a'.repeat(64), checks: { pronunciation: 'unknown' } })
+        expect(input).not.toHaveProperty('actorId')
+        return route.fulfill({ json: { review: { ...input, actorId: '22222222-2222-4222-8222-222222222222', reviewHash: 'b'.repeat(64), state: 'pending' }, gateState: 'pending', replayed: submissions.length > 1 } })
+      }
+      if (url.searchParams.has('file')) {
+        const file = url.searchParams.get('file')!
+        if (!['image', 'scene-1', 'scene-2', 'scene-3', 'scene-4'].includes(file)) { unexpected.push(file); return route.abort() }
+        return route.continue()
+      }
+      lookups++
+      return route.fulfill({ json: { receipt, receiptHash: 'a'.repeat(64), producer: lookups > 1 ? { actorId: '11111111-1111-4111-8111-111111111111', attestation: 'operator_supplied_unverified' } : null, reviews: [], gateState: lookups > 1 ? 'pending' : 'awaiting_producer' } })
+    }
+    unexpected.push(`${request.method()} ${url.pathname}`); await route.abort()
+  })
+  await page.goto(`${reviewOrigin}/story-fixture?review=1`)
+  await page.screenshot({ path: info.outputPath('story-review-empty.png') })
+  await page.getByLabel('이야기 입고 ID', { exact: true }).fill('pip-snack')
+  await page.getByLabel('제작 개정', { exact: true }).fill('2')
+  await page.getByLabel('입고 명세 SHA-256', { exact: true }).fill(receipt.brief_sha256)
+  const load = page.getByRole('button', { name: '현재 입고 자료 불러오기', exact: true })
+  await load.click(); await expect(page.getByRole('status')).toContainText('제작자 계정 기록이 없어')
+  await expect(page.getByLabel('직접 확인한 근거·미확인 사유')).toBeDisabled()
+  await load.click(); await expect(page.getByRole('status')).toContainText('독립 판정')
+  const image = page.getByAltText('실제 입고된 네 장면 원화')
+  await expect(image).toBeVisible(); expect(await image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth === 1774)).toBe(true)
+  for (let index = 1; index <= 4; index++) await page.getByLabel(`${index}장면 실제 음원`, { exact: true }).evaluate(async (element: HTMLAudioElement) => { await element.play(); element.pause() })
+  await expect(page.getByLabel('네 음원을 직접 듣고 발음·누락 확인')).toHaveValue('unknown')
+  await page.getByLabel('네 장면의 낱말·그림·대본 일치').selectOption('pass')
+  await page.getByLabel('직접 확인한 근거·미확인 사유').fill('검증 경계의 테스트 판정입니다. 그림과 대본은 비교했으며 실제 발음 평가는 미확인으로 남깁니다.')
+  await page.screenshot({ path: info.outputPath('story-review-media.png'), fullPage: true })
+  const save = page.getByRole('button', { name: '현재 파일의 독립 판정 저장', exact: true })
+  await save.click(); await expect(page.getByRole('status')).toContainText('미확인 항목 있음')
+  await save.click(); await expect(page.getByRole('status')).toContainText('같은 판정')
+  await expect(page.getByLabel('보존한 이야기 판정').locator('li')).toHaveCount(1)
+  await page.getByLabel('제작 개정', { exact: true }).fill('3'); await expect(image).toHaveCount(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+  expect(errors).toEqual([]); expect(unexpected).toEqual([]); expect(submissions).toHaveLength(2)
+  await page.close({ runBeforeUnload: false })
 })
 test('story production brief: prefill retry native request download and import', async ({ page }, info) => {
   const errors: string[] = [], unexpected: string[] = [], requests: Record<string, unknown>[] = []

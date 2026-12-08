@@ -1,9 +1,11 @@
 // apps/web/src/app/api/admin/play/story-assets/route.ts
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
+import { devAdminBypass } from '@/lib/auth/dev-bypass'
 import { prepareStoryProductionRequest } from '@/lib/play-factory/server'
 import { validateStoryProductionRequest } from '@/lib/play-factory/story-request'
 import { intakePlayStoryAssets } from '@/lib/play-factory/story-assets'
+import { recordPlayStoryProducer, validateStoryReviewActor } from '@/lib/play-factory/story-review'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -39,9 +41,11 @@ async function asset(form: FormData, key: string, limit: number) {
 export async function POST(request: NextRequest) {
   const admin = await requireAdminApi()
   if (admin instanceof NextResponse) return admin
+  if (devAdminBypass()) return NextResponse.json({ error: '제작자 기록에는 실제 로그인이 필요합니다.' }, { status: 403, headers })
   if (request.headers.get('origin') !== request.nextUrl.origin) return NextResponse.json({ error: '같은 사이트 요청만 허용합니다.' }, { status: 403, headers })
   if (Number(request.headers.get('content-length')) > MAX_BODY) return NextResponse.json({ error: '자산 요청은 30MiB 이하여야 합니다.' }, { status: 413, headers })
   try {
+    validateStoryReviewActor(admin.id)
     const form = await multipart(request)
     const expected = ['request', 'metadata', 'image', 'audio-1', 'audio-2', 'audio-3', 'audio-4']
     if ([...form.keys()].some(key => !expected.includes(key)) || expected.some(key => form.getAll(key).length !== 1)) throw new Error('제작 요청·메타데이터·그림 하나·음성 네 개가 각각 필요합니다.')
@@ -54,6 +58,7 @@ export async function POST(request: NextRequest) {
       image: { bytes: await asset(form, 'image', 12 * 1024 * 1024), provenance: metadata.image.provenance, source: metadata.image.source },
       audio: await Promise.all(canonical.scenes.map(async (_, index) => ({ sceneId: metadata.audio[index]?.sceneId, transcript: metadata.audio[index]?.transcript, voice: metadata.audio[index]?.voice, bytes: await asset(form, `audio-${index + 1}`, 4 * 1024 * 1024) }))),
     })
+    await recordPlayStoryProducer({ id: canonical.brief.id, revision: canonical.brief.revision, briefHash: canonical.brief_sha256 }, admin.id)
     return NextResponse.json(result, { headers })
   } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : '자산을 입고하지 못했습니다.' }, { status: 400, headers }) }
 }
