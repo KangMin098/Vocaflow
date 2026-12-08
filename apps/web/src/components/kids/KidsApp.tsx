@@ -20,6 +20,8 @@ import { journeyState, KidsAvatar, KidsBookReplay, KidsHoldExit, KidsJourney, Ki
 import { KidsGuardian } from './KidsGuardian'
 import { KidsRoom } from './KidsRoom'
 import { PlayLibrary, type PlayLibraryBook } from './PlayLibrary'
+import { PlayExpansionHub, type PlayExpansionBindings } from './PlayExpansionHub'
+import { PlayGuardianExpansion } from './PlayGuardianExpansion'
 import { useKidsUsage } from './KidsUsage'
 import type { DailyLimit, KidsRewardsState, RoomSlot } from '@/app/kids/_data/rewards'
 
@@ -105,7 +107,7 @@ function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }
   </dialog>
 }
 
-export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress, rewards, library }: { availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<void>; initialProgress?: number; rewards?: KidsRewardBindings; library?: PlayLibraryBook[] }) {
+export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress, rewards, library, expansion }: { availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<void>; initialProgress?: number; rewards?: KidsRewardBindings; library?: PlayLibraryBook[]; expansion?: PlayExpansionBindings }) {
   const [adult, setAdult] = useState(false)
   const [gate, setGate] = useState(false)
   const [bookOpen, setBookOpen] = useState(false)
@@ -120,7 +122,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   const budget = usage.enabled ? usage.budget : rewardState?.timeBudget
   const canFree = !rewards || (!!rewardState?.available && (!usage.enabled || !usage.failed) && !!budget?.mayStartFreeActivity)
   const timeBlocked = !!rewards && (!rewardState?.available || !!budget?.limitReached) && !budget?.mayContinueCourse
-  const canPlay = !timeBlocked && (quizReady || (!!course && !complete && known && (!curriculum || curriculum.status === 'course')))
+  const canPlay = !timeBlocked && (!!curriculum?.promotionLevelId || quizReady || (!!course && !complete && known && (!curriculum || curriculum.status === 'course')))
   const profile = profiles.find(item => item.id === selectedProfileId)
   const book = course?.activities.find(activity => activity.kind === 'book')
   const hasLibrary = !!library?.length && (library.length > 1 || !book)
@@ -142,21 +144,21 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
       {course && <KidsJourney course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />}
       <div className="kids-moru-home"><Moru mood={complete ? 'happy' : playing ? 'wonder' : 'welcome'} />{course && <button className="kids-button kids-home-ear" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</div>
       <div className="kids-start-wrap">
-        {canPlay ? <Link className="kids-button kids-start" href={`${PLAY_APP_PATH}/course`} aria-label={quizReady ? curriculum.status === 'support' ? '소리 함께 다시 만나기' : '유닛 소리 찾기' : cursor ? '오늘 코스 이어하기' : '오늘 코스 시작'} onClick={() => { track({ name: 'kids_action', props: { action: cursor ? 'resume' : 'start', activity: 'none' } }) }}><Play fill="currentColor" size={65} /></Link> : timeBlocked ? <button className="kids-button kids-start" aria-label="오늘은 여기까지. 핍 인사 듣기" onClick={() => void play('/kids/media/curriculum/time-goodbye.wav')}><Moon size={70} /></button> : complete ? <button className="kids-button kids-start" aria-label="오늘 코스를 마쳤어요. 그림책 다시 읽기" onClick={openBook}><Check size={70} /></button> : <button className="kids-button kids-start" aria-label={course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'} onClick={openAdult}>{course ? <Play fill="currentColor" size={65} /> : <Sprout size={70} />}</button>}
+        {canPlay ? <Link className="kids-button kids-start" href={expansion && !expansion.state.assessments.some(item => item.kind === 'placement') ? `${PLAY_APP_PATH}/assessment?kind=placement` : curriculum?.promotionLevelId ? `${PLAY_APP_PATH}/assessment?kind=promotion&level=${encodeURIComponent(curriculum.promotionLevelId)}` : `${PLAY_APP_PATH}/course`} aria-label={quizReady ? curriculum.status === 'support' ? '소리 함께 다시 만나기' : '유닛 소리 찾기' : cursor ? '오늘 코스 이어하기' : '오늘 코스 시작'} onClick={() => { track({ name: 'kids_action', props: { action: cursor ? 'resume' : 'start', activity: 'none' } }) }}><Play fill="currentColor" size={65} /></Link> : timeBlocked ? <button className="kids-button kids-start" aria-label="오늘은 여기까지. 핍 인사 듣기" onClick={() => void play('/kids/media/curriculum/time-goodbye.wav')}><Moon size={70} /></button> : complete ? <button className="kids-button kids-start" aria-label="오늘 코스를 마쳤어요. 그림책 다시 읽기" onClick={openBook}><Check size={70} /></button> : <button className="kids-button kids-start" aria-label={course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'} onClick={openAdult}>{course ? <Play fill="currentColor" size={65} /> : <Sprout size={70} />}</button>}
         <h1 className="kids-sr">{complete ? '오늘도 반가웠어!' : course ? '소리 섬으로 출발!' : '핍이 준비하고 있어요'}</h1>
       </div>
     </section>
-    <footer className="kids-home-footer"><KidsHomeDock course={course} libraryCover={hasLibrary ? library?.[0].activity.pages[0].image : undefined} bookDisabled={!canFree} rewardsEnabled={!!rewards} onBook={openBook} onRoom={() => { stop(); if (canFree) setRoom(true); else void play('/kids/media/curriculum/time-goodbye.wav') }} onAdult={openAdult} /><p className="kids-sr">{course ? known ? '아이 프로필에 이어할 위치가 저장돼요' : '보호자와 프로필을 골라 주세요' : '보호자와 함께 기다려 주세요'}</p></footer>
+    <footer className="kids-home-footer">{expansion ? <PlayExpansionHub key={expansion.childId} bindings={expansion} books={libraryBooks ?? []} play={src => void play(src)} stop={stop} onBook={openBook} onRoom={() => { stop(); if (canFree) setRoom(true) }} onAdult={openAdult} canFree={canFree} audioRecovery={recovery} /> : <KidsHomeDock course={course} libraryCover={hasLibrary ? library?.[0].activity.pages[0].image : undefined} bookDisabled={!canFree} rewardsEnabled={!!rewards} onBook={openBook} onRoom={() => { stop(); if (canFree) setRoom(true); else void play('/kids/media/curriculum/time-goodbye.wav') }} onAdult={openAdult} />}<p className="kids-sr">{course ? known ? '아이 프로필에 이어할 위치가 저장돼요' : '보호자와 프로필을 골라 주세요' : '보호자와 함께 기다려 주세요'}</p></footer>
     {!bookOpen && !room && !libraryOpen && recovery}
-    {libraryOpen && libraryBooks && <PlayLibrary books={libraryBooks} canRead={canFree} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }} stop={stop} onClose={() => { stop(); setLibraryOpen(false) }} audioRecovery={recovery} />}
+    {libraryOpen && libraryBooks && <PlayLibrary expansion={expansion} bookReadCounts={rewardState?.report.bookReadCounts} books={libraryBooks} canRead={canFree} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }} stop={stop} onClose={() => { stop(); setLibraryOpen(false) }} audioRecovery={recovery} />}
     {gate && <KidsParentGate onClose={() => setGate(false)} onPass={() => { setGate(false); setAdult(true); refreshRewards(); track({ name: 'kids_action', props: { action: 'adult_open', activity: 'none' } }) }} />}
-    {adult && <AdultDialog profiles={profiles} onClose={() => setAdult(false)} onSelect={onSelectProfile} onCreate={onCreateProfile} reason={availability.reason} guardian={rewards && profile && <KidsGuardian key={profile.id} profileId={profile.id} profileName={profile.name} state={rewardState ?? null} onSetLimit={rewards.onSetLimit} onReload={rewards.onReload} onChange={changed} onInteraction={familyAction} />} />}
+    {adult && <AdultDialog profiles={profiles} onClose={() => setAdult(false)} onSelect={onSelectProfile} onCreate={onCreateProfile} reason={availability.reason} guardian={<>{rewards && profile && <KidsGuardian key={profile.id} profileId={profile.id} profileName={profile.name} state={rewardState ?? null} onSetLimit={rewards.onSetLimit} onReload={rewards.onReload} onChange={changed} onInteraction={familyAction} />}{expansion && <PlayGuardianExpansion key={expansion.childId} bindings={expansion} rewards={rewardState} />}</>} />}
     {bookOpen && book && <KidsBookReplay stopAudio={stop} audioRecovery={failed ? <AudioRecovery onRetry={retry} /> : null} activity={book} play={src => void play(src)} onClose={() => { stop(); setBookOpen(false) }} onBookBegin={rewards?.onBookBegin} onBookPage={rewards?.onBookPage ? bookPage : undefined} />}
     {room && (rewards && profile ? <KidsRoom audioRecovery={recovery} key={profile.id} profileId={profile.id} timeReached={!!budget?.limitReached} state={rewardState ?? null} onPurchase={rewards.onPurchase} onEquip={rewards.onEquip} onReload={rewards.onReload} onChange={changed} onClose={() => { stop(); setRoom(false) }} play={src => void play(src)} audio={roomAudio} onInteraction={familyAction} /> : <KidsRoomPreview complete={complete} onClose={() => setRoom(false)} />)}
   </main>
 }
 
-export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBegin, onBookPage, onCourseBegin }: { course: KidsCourse; initialProgress?: number; onProgress?: (index: number) => Promise<void>; onCourseBegin?: () => Promise<void> } & BookBindings) {
+export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBegin, onBookPage, onCourseBegin }: { course: KidsCourse; initialProgress?: number; onProgress?: (index: number, attempt?: KidsAttempt) => Promise<void>; onCourseBegin?: () => Promise<void> } & BookBindings) {
   const [session, setSession] = useState<Session>({ courseId: course.id, revision: course.revision, index: 0, attempts: [] })
   const [loaded, setLoaded] = useState(false)
   const [exit, setExit] = useState(false)
@@ -204,7 +206,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     const next = { ...session, index: session.index + 1, attempts: [...session.attempts, attempt] }
     setSaving(true); setSaveError(false)
     try {
-      if (onProgress) await onProgress(next.index); else saveSession(next)
+      if (onProgress) await onProgress(next.index, attempt); else saveSession(next)
       if (token !== generation.current) return
       retryAttempt.current = null; setSession(next); setBegun(false)
       track({ name: 'kids_action', props: { action: 'advance', activity: attempt.kind } })

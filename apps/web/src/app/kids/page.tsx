@@ -7,6 +7,9 @@ import { kidsCurriculumEnabled, loadKidsCurriculum } from './_data/curriculum-se
 import { kidsRewardsEnabled, loadKidsRewards } from './_data/rewards-server'
 import { beginKidsBookRead, equipKidsRoomItem, purchaseKidsRoomItem, recordKidsBookPage, reloadKidsRewards, setKidsDailyLimit } from './_data/rewards-actions'
 import { loadKidsLibrary } from './_data/library'
+import { playBundlesEnabled, loadPlayCatalog } from './_data/bundle-server'
+import { loadPlayExpansion, loadPlayAssessment, submitPlayAssessment, setPlayBookFavorite, sendPlayPraise, openPlayPraise, setPlayLevel } from './_data/expansion-actions'
+import { activityWords } from '@/components/kids/contracts'
 
 export default async function KidsPage() {
   const account = await loadKidsAccount()
@@ -16,9 +19,19 @@ export default async function KidsPage() {
     return <KidsHome availability={availability} profiles={account.profiles} onCreateProfile={account.signedIn ? createKidsProfile : undefined} onSelectProfile={account.signedIn ? selectKidsProfile : undefined} initialProgress={initialProgress} selectedProfileId={account.selectedId} />
   }
   const curriculum = account.selectedId ? await loadKidsCurriculum(account.selectedId) : undefined
-  const availability = curriculum?.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(curriculum?.courseId ?? undefined)
+  const availability = curriculum?.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(curriculum?.courseId ?? undefined, curriculum?.courseRevision)
   const child = account.selectedId
   const books = curriculum && child ? await loadKidsLibrary(curriculum) : []
+  const expansionState = playBundlesEnabled() && child ? await loadPlayExpansion(child) : null
+  const publicCatalog = expansionState?.available ? await loadPlayCatalog() : null
+  const expansion = child && expansionState?.available && publicCatalog ? {
+    childId: child, state: expansionState, islands: [...publicCatalog.islands], units: [...publicCatalog.units],
+    words: Array.from(new Map(books.flatMap(book => activityWords(book.activity)).map(word => [word.word, word])).values()),
+    completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
+    currentUnitId: curriculum?.unitId ?? null,
+    onFavorite: setPlayBookFavorite.bind(null,child), onPraise: sendPlayPraise.bind(null,child), onOpenPraise: openPlayPraise.bind(null,child),
+    onLoadAssessment: loadPlayAssessment.bind(null,child), onSubmitAssessment: submitPlayAssessment.bind(null,child), onLevel: setPlayLevel.bind(null,child),
+  } : undefined
   const library = books.map(book => ({ ...book, ...(kidsRewardsEnabled() && child ? {
     onBegin: beginKidsBookRead.bind(null, child, book.courseId, book.revision),
     onPage: recordKidsBookPage.bind(null, child, book.courseId, book.revision),
@@ -31,6 +44,7 @@ export default async function KidsPage() {
 
   return <KidsHome key={account.selectedId ?? 'none'}
     library={library}
+    expansion={expansion}
     availability={availability}
     curriculum={curriculum}
     profiles={account.profiles}

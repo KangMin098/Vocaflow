@@ -1,0 +1,178 @@
+// apps/web/tests/e2e/play-expansion.ipad.spec.ts
+// UI-only: real components, published media/native decoders and local response callbacks.
+import { test, expect, type Page } from '@playwright/test'
+import { createRequire } from 'node:module'
+import { existsSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+import type { KidsActivity, KidsCourse, KidsUnitQuiz } from '../../src/components/kids/contracts'
+import type { PlayBundle } from '../../src/app/kids/_data/bundles'
+
+const web = path.resolve(__dirname, '../..'), root = path.resolve(web, '../..')
+const requireTool = createRequire(path.join(web, 'package.json'))
+const origin = new URL(process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3215').origin
+let script: string, css: string
+test.use({ trace: 'off', video: 'off', screenshot: 'only-on-failure' })
+type Observation = { attempts: { kind: string; activityId: string }[]; played: string[]; errors: string[]; closed: number; factory?: { courses: KidsCourse[]; quiz: KidsUnitQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: { activity: string } | { space: string } | { home: true } | { factory: true }) => void }
+async function mount(page: Page, scene: { activity: string } | { space: string } | { home: true } | { factory: true }) { await page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.mount(value), scene) }
+test.beforeAll(async () => {
+  const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] })) as { build: (options: Record<string, unknown>) => Promise<{ outputFiles: { text: string; path: string }[] }> }
+  const shim = path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx')
+  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-expansion-entry.tsx')], outfile: 'play-expansion-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
+  const tokens = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8')
+  css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'kids-course-trail.css', 'kids-home-dock.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
+  css = tokens + css
+})
+async function setup(page: Page) {
+  const errors: string[] = [], unexpected: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url())
+    if (route.request().method() !== 'GET' || url.origin !== origin) { unexpected.push(url.pathname); return route.abort() }
+    if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<html></html>' })
+    if (url.pathname === '/favicon.ico') return route.fulfill({ status: 204, body: '' })
+    const file = path.resolve(web, 'public', `.${decodeURIComponent(url.pathname)}`)
+    if (!url.pathname.startsWith('/kids/') || !file.startsWith(path.join(web, 'public') + path.sep) || !existsSync(file)) { unexpected.push(url.pathname); return route.abort() }
+    return route.continue()
+  })
+  await page.goto(origin)
+  await page.setContent(`<html lang="ko"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div></body></html>`)
+  await page.evaluate(() => { (window as unknown as { playExpansionFixture: Partial<Observation> }).playExpansionFixture = { attempts: [], played: [], errors: [], closed: 0 } })
+  await page.addScriptTag({ content: script })
+  return { errors, unexpected }
+}
+test('fifteen activity templates: real interactions, local envelopes and tablet layout', async ({ page }, info) => {
+  test.setTimeout(150_000)
+  const observation = await setup(page)
+  const kinds = ['listen', 'trace', 'initial', 'repeat', 'book', 'listen-order', 'listen-find', 'listen-move', 'word-find', 'picture-match', 'word-bingo', 'listen-color', 'sound-compare', 'picture-card', 'chant']
+  for (const kind of kinds) {
+    await mount(page, { activity: kind })
+    await expect(page.locator('main[data-fixture-activity]')).toHaveAttribute('data-fixture-activity', kind)
+    await expect(page.locator('.kids-activity-board')).toBeVisible()
+    if (kind === 'listen') { const labels = await page.locator('.kids-answer').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))); const target = labels.find(label => label === '빨강') ?? labels[0]!; await page.getByRole('button', { name: target, exact: true }).click(); if (!await page.getByRole('button', { name: '다음 활동', exact: true }).count()) for (const label of labels.slice(1)) { await page.getByRole('button', { name: label!, exact: true }).click(); if (await page.getByRole('button', { name: '다음 활동', exact: true }).count()) break } }
+    else if (kind === 'trace') { await page.getByRole('application').focus(); await page.keyboard.press('ArrowDown') }
+    else if (kind === 'initial') { const buttons = page.locator('.kids-answer'); for (let index = 0; index < await buttons.count(); index++) { await buttons.nth(index).click(); if (await page.getByRole('button', { name: '다음 활동', exact: true }).count()) break } }
+    else if (kind === 'repeat') { await page.getByRole('button', { name: '녹음 없이 소리 내어 말했어요' }).click() }
+    else if (kind === 'book') { for (let index = 0; index < 5; index++) await page.getByRole('button', { name: '다음 활동', exact: true }).click() }
+    else if (['listen-order', 'picture-match', 'word-bingo'].includes(kind)) { await page.getByRole('button', { name: '해', exact: true }).click(); await page.getByRole('button', { name: '달', exact: true }).click() }
+    else if (['listen-find', 'listen-move', 'word-find'].includes(kind)) await page.getByRole('button', { name: '해', exact: true }).click()
+    else if (kind === 'listen-color') await page.getByRole('button', { name: '노랑 물감' }).click()
+    else if (kind === 'sound-compare') { await page.getByRole('button', { name: '1번째 소리 듣기' }).click(); await page.getByRole('button', { name: '다른 소리' }).click() }
+    else { await page.getByRole('listitem', { name: '해 듣기' }).click(); await page.getByRole('listitem', { name: '달 듣기' }).click() }
+    if (kind !== 'repeat' && kind !== 'book') await page.getByRole('button', { name: '다음 활동', exact: true }).click()
+    await expect.poll(() => page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts.some(attempt => attempt.kind === value), kind)).toBe(true)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+    if (kind === 'listen-color' || kind === 'listen-order') await page.screenshot({ path: info.outputPath(`activity-${kind}.png`) })
+  }
+  expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.errors)).toEqual([])
+  expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.close({ runBeforeUnload: false })
+})
+test('six spaces: authored content, three separate games and home return', async ({ page }, info) => {
+  test.setTimeout(120_000)
+  const observation = await setup(page)
+  for (const space of ['theater', 'chant', 'words', 'games', 'stickers', 'inbox']) {
+    await mount(page, { space }); await expect(page.locator(`dialog[data-space="${space}"]`)).toBeVisible()
+    await page.getByRole('button', { name: '이 공간 안내 듣기' }).click()
+    await expect.poll(() => page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.played.includes(`/kids/media/expansion/space-${value}.wav`), space)).toBe(true)
+    if (space === 'theater') { await page.getByRole('button', { name: '핍의 소풍 이야기 시작' }).click(); await expect(page.locator('.play-story-frame')).toBeVisible(); await page.getByRole('button', { name: '낱말 자막과 함께 듣기' }).click(); for (let index = 0; index < 3; index++) await page.getByRole('button', { name: '다음 이야기 장면' }).click(); await expect(page.locator('.play-story-dots')).toHaveAttribute('aria-label', '4개 장면 중 4번째') }
+    if (space === 'words') { await page.getByRole('button', { name: '해 낱말 카드' }).click(); await expect(page.getByRole('button', { name: '내 목소리 녹음' })).toBeVisible(); await page.getByRole('button', { name: '목록으로' }).click() }
+    if (space === 'games') for (const label of ['짝 뒤집기 놀이', '낱말 낚시 놀이', '그림 빙고 놀이']) { await page.getByRole('button', { name: label }).click(); await expect(page.locator('.play-game-board')).toBeVisible(); await page.getByRole('button', { name: '목록으로' }).click() }
+    if (space === 'inbox') { await page.getByRole('button', { name: '새 칭찬 편지' }).click(); await expect(page.locator('[data-opened=true]')).toHaveCount(1) }
+    await expect(page.getByRole('button', { name: '홈으로', exact: true })).toBeInViewport()
+    if (space === 'games' || space === 'theater') await page.screenshot({ path: info.outputPath(`space-${space}.png`) })
+    await page.getByRole('button', { name: '홈으로', exact: true }).click(); await expect(page.locator('dialog')).toHaveCount(0)
+  }
+  expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.errors)).toEqual([])
+  expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.close({ runBeforeUnload: false })
+})
+
+test('actual Play home: six-place dock, world map and five-question placement UI', async ({ page }, info) => {
+  test.setTimeout(120_000)
+  const observation = await setup(page)
+  await mount(page, { home: true })
+  await expect(page.locator('.play-expansion-dock button')).toHaveCount(6)
+  await expect(page.getByRole('link', { name: '오늘 코스 시작', exact: true })).toBeVisible()
+  await expect.poll(() => page.locator('main img').evaluateAll(images => images.length > 0 && images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true)
+  expect(await page.locator('.play-expansion-dock button').evaluateAll(buttons => buttons.every(button => { const bounds = button.getBoundingClientRect(); return bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight && bounds.width >= 64 && bounds.height >= 64 })), 'all six pictured destinations fit fully inside the tablet').toBe(true)
+  await page.screenshot({ path: info.outputPath('actual-home-expansion.png') })
+  for (const label of ['그림 이야기 극장', '내 단어 그림 사전', '놀이터 열기', '낱말 챈트 열기', '스티커북 열기', '칭찬 우편함 열기']) {
+    await page.getByRole('button', { name: label, exact: true }).click()
+    await expect(page.locator('.play-space')).toBeVisible()
+    await page.getByRole('button', { name: '홈으로', exact: true }).click()
+  }
+  await page.getByRole('button', { name: '세계 지도 열기' }).click()
+  await page.getByRole('button', { name: '소리 섬 길 보기' }).click()
+  await expect(page.locator('.play-level-path')).toHaveCount(1)
+  await page.getByRole('button', { name: '홈으로', exact: true }).click()
+  await page.getByRole('button', { name: '처음 소리 여행 시작 위치 찾기' }).click()
+  await page.getByRole('button', { name: '평가 소리 듣기 시작' }).click()
+  for (let question = 0; question < 5; question++) {
+    await page.locator('.play-assessment .kids-answer').first().click()
+    await page.getByRole('button', { name: '다음 평가 소리' }).click()
+  }
+  await expect(page.getByRole('button', { name: '소리 여행 홈으로' })).toBeVisible()
+  await page.getByRole('button', { name: '소리 여행 홈으로' }).click()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+  expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.close({ runBeforeUnload: false })
+})
+
+async function performAuthoredActivity(page: Page, activity: KidsActivity) {
+  switch (activity.kind) {
+    case 'listen': case 'listen-find': case 'listen-move': case 'word-find': await page.getByRole('button', { name: activity.target.ko, exact: true }).click(); break
+    case 'listen-order': case 'picture-match': case 'word-bingo': for (const word of activity.sequence) await page.getByRole('button', { name: word.ko, exact: true }).click(); break
+    case 'listen-color': await page.getByRole('button', { name: `${activity.palette.find(paint => paint.id === activity.answer)!.ko} 물감`, exact: true }).click(); break
+    case 'sound-compare': await page.getByRole('button', { name: activity.pair[0].word === activity.pair[1].word ? '같은 소리' : '다른 소리', exact: true }).click(); break
+    case 'picture-card': case 'chant': for (const word of activity.words) await page.getByRole('listitem', { name: `${word.ko} 듣기`, exact: true }).click(); break
+    case 'initial': await page.getByRole('button', { name: `글자 ${activity.answer}`, exact: true }).click(); break
+    case 'trace': await page.getByRole('application').focus(); await page.keyboard.press('ArrowDown'); break
+    case 'repeat': await page.getByRole('button', { name: '녹음 없이 소리 내어 말했어요', exact: true }).click(); return
+    case 'book': for (let index = 0; index < activity.pages.length; index++) { await page.getByRole('button', { name: '이 장면 읽어 주기', exact: true }).click(); await expect.poll(() => page.evaluate(src => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.played.includes(src), activity.pages[index].audio)).toBe(true); await page.getByRole('button', { name: '다음 활동', exact: true }).click() } return
+  }
+  await page.getByRole('button', { name: '다음 활동', exact: true }).click()
+}
+
+test('factory my-room unit: five authored days, thirty activities and a public five-question quiz', async ({ page }, info) => {
+  test.setTimeout(240_000)
+  // Answer keys stay in this Node-only driver; the browser receives only public quiz fields.
+  const bundle = JSON.parse(readFileSync(path.join(root, 'scripts/kids/expansion/island-one.bundle.json'), 'utf8')) as PlayBundle
+  const unit = bundle.units.find(item => item.id === 'my-room')!
+  const courses = unit.courseIds.map(id => bundle.courses.find(course => course.id === id)!)
+  expect(courses.map(course => course.activities.length)).toEqual([6, 6, 6, 6, 6])
+  const authoredQuiz = bundle.quizzes.find(quiz => quiz.id === unit.quizId)!
+  const quiz: KidsUnitQuiz = { id: authoredQuiz.id, unitId: authoredQuiz.unitId, revision: authoredQuiz.revision, questions: authoredQuiz.questions.map(({ id, promptAudio, choices }) => ({ id, promptAudio, choices })) }
+  expect(JSON.stringify(quiz)).not.toContain('"answer"')
+  const observation = await setup(page)
+  await page.evaluate(value => { (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.factory = value }, { courses, quiz })
+  await mount(page, { factory: true })
+  for (let day = 0; day < courses.length; day++) {
+    const course = courses[day]
+    await expect(page.locator('[data-factory-day]')).toHaveAttribute('data-factory-day', String(day + 1))
+    await page.getByRole('button', { name: '공장 코스 소리로 시작', exact: true }).click()
+    for (const activity of course.activities) {
+      await expect(page.locator('[data-factory-activity]')).toHaveAttribute('data-factory-activity', activity.id)
+      await page.getByRole('button', { name: '공장 활동 안내 듣기', exact: true }).click()
+      await expect.poll(() => page.evaluate(src => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.played.includes(src), activity.instructionAudio)).toBe(true)
+      await performAuthoredActivity(page, activity)
+    }
+    await expect(page.locator('[data-factory-phase]')).toHaveAttribute('data-factory-phase', 'end')
+    await page.getByRole('button', { name: day === courses.length - 1 ? '공장 유닛 소리 찾기로' : '다음 날 공장 코스로', exact: true }).click()
+  }
+  await page.getByRole('button', { name: '소리 찾기 시작', exact: true }).click()
+  for (let index = 0; index < authoredQuiz.questions.length; index++) {
+    const question = authoredQuiz.questions[index]
+    await expect(page.locator('.kids-unit-quiz .kids-progress')).toHaveAttribute('aria-label', `5개 소리 중 ${index + 1}번째`)
+    await expect.poll(() => page.evaluate(src => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.played.includes(src), question.promptAudio)).toBe(true)
+    await page.getByRole('button', { name: question.choices.find(word => word.word === question.answer)!.ko, exact: true }).click()
+    await page.getByRole('button', { name: '다음 소리', exact: true }).click()
+  }
+  await expect(page.getByRole('status', { name: '공장 유닛 화면 검증 끝', exact: true })).toBeVisible()
+  const observed = await page.evaluate(() => { const fixture = (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture; return { attempts: fixture.attempts, quizResponses: fixture.quizResponses, errors: fixture.errors } })
+  expect(observed.attempts.map(attempt => attempt.activityId)).toEqual(courses.flatMap(course => course.activities.map(activity => activity.id)))
+  expect(observed.quizResponses).toEqual(authoredQuiz.questions.map(question => ({ questionId: question.id, choiceWord: question.answer })))
+  expect(observed.errors).toEqual([]); expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.screenshot({ path: info.outputPath('factory-unit-ui-completed.png') })
+  await page.close({ runBeforeUnload: false })
+})

@@ -1,0 +1,27 @@
+// apps/web/src/components/kids/PlayGuardianExpansion.tsx
+'use client'
+import { useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { Heart, Sparkles, Sun } from 'lucide-react'
+import type { KidsRewardsState } from '@/app/kids/_data/rewards'
+import type { PlayExpansionBindings } from './PlayExpansionHub'
+import { PlayLocalRecordingPanel } from './PlayLocalRecordings'
+import { PLAY_APP_PATH } from '@/lib/brand'
+
+/** Every report is projected from server receipts; none is a stored mastery summary. */
+export function PlayGuardianExpansion({bindings,rewards}: {bindings:PlayExpansionBindings;rewards?:KidsRewardsState}) {
+  const router=useRouter(),[level,setLevel]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('')
+  const pending=useRef(false),request=useRef<{kind:string;id:string}|null>(null)
+  const month=rewards?.report.month,calendar=rewards?.report.calendar??[]
+  async function save(kind:string,run:(id:string)=>Promise<unknown>){if(pending.current)return;pending.current=true;setBusy(true);setMessage('');request.current=request.current?.kind===kind?request.current:{kind,id:crypto.randomUUID()};try{await run(request.current.id);request.current=null;setMessage('저장했어요.');router.refresh()}catch{setMessage('저장하지 못했어요. 같은 단추로 다시 시도해 주세요.')}finally{pending.current=false;setBusy(false)}}
+  const independentlySelected=new Set([...(month?.independentCorrectWords??[]),...(rewards?.report.lastWeek.independentCorrectWords??[])])
+  return <div className="play-guardian-expansion" aria-label="보호자 추가 관리">
+    <section><h3>이번 달 소리 발자국</h3>{month?<><p>{month.from} – {month.to} · 한국 시간</p><p>첫 퀴즈에서 스스로 고른 낱말 {month.independentCorrectWords.length}개 · 코스 {month.completedCourses}개 · 끝까지 읽은 책 {month.finishedBooks}권</p><p>보거나 재생한 기록은 독립 정답과 합산하지 않습니다.</p></>:<p>월간 기록을 아직 확인하지 못했습니다.</p>}</section>
+    <section><h3>학습 달력</h3><ul className="play-month-calendar">{calendar.map(day=><li key={day.date}><time dateTime={day.date}>{day.date.slice(-2)}일</time><br/>코스 {day.completedCourses}<br/>책 {day.finishedBooks}</li>)}</ul>{!calendar.length&&<p>확인된 날짜 기록이 없습니다.</p>}</section>
+    <section><h3>그림 낱말과 첫 응답</h3><ul>{bindings.words.map(word=><li key={word.word}><span lang="en">{word.word}</span> · {word.ko} · {independentlySelected.has(word.word)?'이달·지난주 첫 퀴즈에서 스스로 고름':'그림과 소리로 만나는 낱말'}</li>)}</ul><p>철자 정답·기억 상태의 근거가 없는 낱말은 그 상태를 추정해 표시하지 않습니다.</p></section>
+    <section><h3>칭찬 보내기</h3><p>아이의 우편함에 그림과 미리 준비한 음성으로 전달됩니다.</p><div className="play-praise-choices">{([{kind:'sun',Icon:Sun,label:'햇살 응원'},{kind:'heart',Icon:Heart,label:'사랑해'},{kind:'hug',Icon:Sparkles,label:'꼭 안아 줄게'}] as const).map(({kind,Icon,label})=><button key={kind} aria-label={label} disabled={busy} onClick={()=>void save(`praise-${kind}`,id=>bindings.onPraise(kind,id))}><Icon/><span>{label}</span></button>)}</div></section>
+    <section><h3>여행 위치 조정</h3><p>학습 난이도는 V-Level을 따릅니다. 소리 섬 안의 다섯 묶음은 코스 위치입니다. 위치를 옮겨도 이전 응답을 지우거나 완료 기록을 만들지 않습니다.</p><label>시작할 코스 묶음<select value={level} onChange={event=>setLevel(event.target.value)} disabled={busy}><option value="">선택하세요</option>{bindings.islands.flatMap(i=>i.levels).map(item=><option key={item.id} value={item.id}>{item.title} · V{item.vLevel}</option>)}</select></label><button disabled={busy||!level} onClick={()=>void save(`level-${level}`,id=>bindings.onLevel(level,id))}>이 위치에서 이어가기</button><button disabled={busy} onClick={()=>router.push(`${PLAY_APP_PATH}/assessment?kind=placement`)}>배치 소리 찾기 다시 하기</button></section>
+    <PlayLocalRecordingPanel/>
+    {message&&<p role="status">{message}</p>}
+  </div>
+}

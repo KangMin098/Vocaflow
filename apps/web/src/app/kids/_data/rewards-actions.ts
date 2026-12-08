@@ -6,6 +6,7 @@ import { guardianClient, ownedChild, UUID } from './profiles'
 import { kidsRewardsContext, kidsRewardsEnabled, loadKidsRewards, REWARDS_ERROR } from './rewards-server'
 import { loadKidsCourse } from './load-course'
 import { ROOM_ITEMS, kidsBookIdentity, type DailyLimit, type KidsRewardsState, type KidsTimeBudget, type RoomSlot } from './rewards'
+import { playBundlesEnabled } from './bundle-server'
 
 /** Every service invocation is preceded by cookie authentication + owned child validation. */
 async function write(guardianId: string, childId: string, args: Record<string, unknown>) {
@@ -13,7 +14,7 @@ async function write(guardianId: string, childId: string, args: Record<string, u
   if (current !== guardianId) throw new Error(REWARDS_ERROR)
   await ownedChild(db, current, childId)
   const service = createAdminClient() as unknown as SupabaseClient
-  const { data, error } = await service.rpc('kids_rewards_write', { p_guardian: current, p_child: childId, ...args })
+  const { data, error } = await service.rpc(playBundlesEnabled() ? 'play_rewards_write' : 'kids_rewards_write', { p_guardian: current, p_child: childId, ...args })
   if (error) throw new Error('기록을 저장하지 못했어요. 같은 동작으로 다시 확인해 주세요.')
   return data
 }
@@ -27,7 +28,7 @@ export async function reloadKidsRewards(childId: string): Promise<KidsRewardsSta
 
 export async function beginKidsCourse(childId: string, courseId: string, revision: string): Promise<void> {
   const context = await kidsRewardsContext(childId)
-  const { course } = await loadKidsCourse(courseId)
+  const { course } = await loadKidsCourse(courseId, revision)
   if (!course || course.revision !== revision || context.curriculumState.status !== 'course' || context.curriculumState.courseId !== courseId) throw new Error(REWARDS_ERROR)
   if (context.starts.some(row => row.course_id === courseId && row.revision === revision)) return
   if (!context.state.timeBudget.mayContinueCourse) throw new Error(REWARDS_ERROR)
@@ -69,13 +70,13 @@ export async function setKidsDailyLimit(childId: string, minutes: DailyLimit): P
 async function bookContext(childId: string, courseId: string, revision: string, readId: string) {
   if (!UUID.test(readId)) throw new Error(REWARDS_ERROR)
   const context = await kidsRewardsContext(childId)
-  const { course } = await loadKidsCourse(courseId)
+  const { course } = await loadKidsCourse(courseId, revision)
   const progress = context.progress.find(row => row.course_id === courseId && row.revision === revision)
-  if (!course || course.revision !== revision || (context.curriculumState.courseId !== courseId && (!progress || progress.activity_index < 4))) throw new Error(REWARDS_ERROR)
+  if (!course || course.revision !== revision || (!playBundlesEnabled() && context.curriculumState.courseId !== courseId && (!progress || progress.activity_index < course.activities.findIndex(activity => activity.kind === 'book')))) throw new Error(REWARDS_ERROR)
   const identity = kidsBookIdentity(course)
   const existing = context.books.find(row => row.read_id === readId)
   if (existing && (existing.course_id !== courseId || existing.revision !== revision || existing.book_id !== identity.bookId)) throw new Error(REWARDS_ERROR)
-  return { ...context, identity, existing, progress }
+  return { ...context, identity, existing, progress, bookIndex: course.activities.findIndex(activity => activity.kind === 'book') }
 }
 
 export async function beginKidsBookRead(childId: string, courseId: string, revision: string, readId: string): Promise<{ readId: string; pageIndex: number }> {
@@ -85,9 +86,9 @@ export async function beginKidsBookRead(childId: string, courseId: string, revis
   // Exact request replay wins. Otherwise resume the latest unfinished read of this course only.
   // A completed final book can still be waiting for its separate course completion receipt.
   const resume = context.existing ?? matching.find(row => row.completed_at === null)
-    ?? (context.progress?.activity_index === 4 ? matching.find(row => row.completed_at !== null) : undefined)
+    ?? (context.progress?.activity_index === context.bookIndex ? matching.find(row => row.completed_at !== null) : undefined)
   if (resume) return { readId: resume.read_id, pageIndex: Math.min(resume.page_receipts.length, context.identity.pages - 1) }
-  if (context.progress?.activity_index !== 4 && !context.state.timeBudget.mayStartFreeActivity) throw new Error('오늘은 여기까지, 내일 또 만나요.')
+  if (context.progress?.activity_index !== context.bookIndex && !context.state.timeBudget.mayStartFreeActivity) throw new Error('오늘은 여기까지, 내일 또 만나요.')
   await write(context.guardianId, childId, { p_operation: 'book_begin', p_key: courseId, p_revision: revision, p_reference: readId })
   const actual = await confirmed(childId, context.guardianId)
   const saved = actual.books.find(row => row.read_id === readId && row.course_id === courseId && row.revision === revision && row.book_id === context.identity.bookId)

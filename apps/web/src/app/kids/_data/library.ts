@@ -4,12 +4,13 @@ import type { PlayLibraryBook } from '@/components/kids/PlayLibrary'
 import type { KidsCurriculumState } from './curriculum'
 import { loadKidsCourses } from './load-course'
 import { kidsBookIdentity } from './rewards'
+import { loadPlayCatalog, playBundlesEnabled } from './bundle-server'
 
 /** Input is the owner-validated server curriculum, never a client request list. */
 export async function loadKidsLibrary(state: KidsCurriculumState): Promise<PlayLibraryBook[]> {
   if (state.status === 'unavailable') return []
-  const ids = [...new Set([...state.completedCourseIds, ...(state.courseId ? [state.courseId] : [])])]
-  const courses = await loadKidsCourses(ids)
+  const ids = playBundlesEnabled() ? (await loadPlayCatalog()).courses.map(course => course.id) : [...new Set([...state.completedCourseIds, ...(state.courseId ? [state.courseId] : [])])]
+  const courses = await loadKidsCourses(ids, state.courseRevisions ? new Map(Object.entries(state.courseRevisions)) : undefined)
   const seen = new Set<string>()
   return courses.flatMap(course => {
     const activity = course.activities.find(item => item.kind === 'book')

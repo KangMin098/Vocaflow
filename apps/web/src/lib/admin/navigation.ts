@@ -123,6 +123,11 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
     "description": "제작 기준과 실제 조회 범위를 확인하고 공정을 이어갑니다.",
     "workspaces": [
       {
+        "id": "factory.play",
+        "label": "everyEn Play 공장",
+        "href": "/admin/play"
+      },
+      {
         "id": "factory.overview",
         "label": "제작 현황",
         "href": "/admin/csat",

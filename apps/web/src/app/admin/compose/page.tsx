@@ -17,6 +17,7 @@ import {
 } from '@vocaflow/library-pipeline'
 
 import { requireAdmin } from '@/lib/auth/require-admin'
+import { PlayPipelinePanel } from '@/components/admin/PlayPipelinePanel'
 
 import { fetchContentGates } from './actions'
 
@@ -281,6 +282,7 @@ export default async function AdminComposePage() {
   const gateScan = await fetchContentGates(pendingIds)
 
   return (
+    <><PlayPipelinePanel pipeline="compose" />
     <ComposeConsoleClient
       counts={counts}
       contentGates={gateScan.rows}
@@ -300,5 +302,6 @@ export default async function AdminComposePage() {
       acpOverlap={acpOverlap()}
       envMissing={!url || !key}
     />
+    </>
   )
 }

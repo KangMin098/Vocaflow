@@ -29,7 +29,7 @@ export type PublicEvent =
   | { name: 'course_viewed'; props: { enrolled: boolean; priority: 'plan' | 'course' | 'unavailable' } }
   | { name: 'course_action'; props: { action: 'register' | 'open' | 'next' | 'pause' | 'skip'; budget: 20 | 40 | 60 } }
   | { name: 'kids_viewed'; props: { surface: 'home' | 'course' | 'complete' } }
-  | { name: 'kids_action'; props: { action: 'start' | 'resume' | 'listen' | 'answer' | 'advance' | 'exit' | 'adult_open' | 'profile_preview' | 'complete' | 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit' | 'device_open' | 'device_sound' | 'device_record' | 'device_replay' | 'device_install'; activity: 'none' | 'listen' | 'trace' | 'initial' | 'repeat' | 'book' } }
+  | { name: 'kids_action'; props: { action: 'start' | 'resume' | 'listen' | 'answer' | 'advance' | 'exit' | 'adult_open' | 'profile_preview' | 'complete' | 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit' | 'device_open' | 'device_sound' | 'device_record' | 'device_replay' | 'device_install' | 'space_open' | 'map_open' | 'assessment_open'; activity: 'none' | 'listen' | 'trace' | 'initial' | 'repeat' | 'book' | 'listen-order' | 'listen-color' | 'listen-find' | 'sound-compare' | 'listen-move' | 'picture-card' | 'picture-match' | 'word-find' | 'word-bingo' | 'chant' } }
   | { name: 'csat_summary_opened'; props: { evidence_count: number; conditions_count: number } }
   | { name: 'csat_summary_explored'; props: { action: 'stage' | 'evidence' | 'condition'; index: number } }
   /** `/fit` 진입 — 퍼널의 분모 */
@@ -692,6 +692,7 @@ export type PublicEvent =
         group: 'main' | 'app'
         /** 목록에 있는 화면인가 — `'other'` 비율이 오르면 레지스트리가 낡은 것이다 */
         known: boolean
+        adminInteraction?: 'save' | 'assemble' | 'review' | 'preview' | 'publish' | 'media_requests' | 'age_band'
       }
     }
 
@@ -950,6 +951,7 @@ export function resolvedDecile(resolvedShare: number): number {
  */
 export function isSafeProps(props: unknown): boolean {
   if (props === null || typeof props !== 'object' || Array.isArray(props)) return false
+  if ('adminInteraction' in props && !['save', 'assemble', 'review', 'preview', 'publish', 'media_requests', 'age_band'].includes(String((props as Record<string, unknown>).adminInteraction))) return false
 
   // ⚠️ 예전에는 `Object.values` 만 봤다 — **키 이름과 개수는 아무도 안 봤다.**
   //    그래서 4MB 짜리 키 하나를 실어 보내면 값 검사를 통과하고 그대로 jsonb 에 저장됐다.
@@ -983,5 +985,5 @@ export function kidsPropsValid(name: string, props: unknown): boolean | null {
   if (name === 'course_viewed') return Object.keys(values).length === 2 && typeof values.enrolled === 'boolean' && typeof values.priority === 'string' && ['plan', 'course', 'unavailable'].includes(values.priority)
   if (name === 'course_action') return Object.keys(values).length === 2 && typeof values.action === 'string' && ['register', 'open', 'next', 'pause', 'skip'].includes(values.action) && typeof values.budget === 'number' && [20, 40, 60].includes(values.budget)
   if (name === 'kids_viewed') return Object.keys(values).length === 1 && ['home', 'course', 'complete'].includes(String(values.surface))
-  return Object.keys(values).length === 2 && ['start', 'resume', 'listen', 'answer', 'advance', 'exit', 'adult_open', 'profile_preview', 'complete', 'room_open', 'room_buy', 'room_equip', 'guardian_report', 'guardian_limit', 'device_open', 'device_sound', 'device_record', 'device_replay', 'device_install'].includes(String(values.action)) && ['none', 'listen', 'trace', 'initial', 'repeat', 'book'].includes(String(values.activity))
+  return Object.keys(values).length === 2 && ['start', 'resume', 'listen', 'answer', 'advance', 'exit', 'adult_open', 'profile_preview', 'complete', 'room_open', 'room_buy', 'room_equip', 'guardian_report', 'guardian_limit', 'device_open', 'device_sound', 'device_record', 'device_replay', 'device_install', 'space_open', 'map_open', 'assessment_open'].includes(String(values.action)) && ['none', 'listen', 'trace', 'initial', 'repeat', 'book', 'listen-order', 'listen-color', 'listen-find', 'sound-compare', 'listen-move', 'picture-card', 'picture-match', 'word-find', 'word-bingo', 'chant'].includes(String(values.activity))
 }

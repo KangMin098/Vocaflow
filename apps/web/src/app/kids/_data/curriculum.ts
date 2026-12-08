@@ -17,6 +17,9 @@ export interface KidsCurriculumState {
   supportIndex?: number
   quiz?: KidsUnitQuiz
   lastQuiz?: KidsQuizSummary
+  courseRevision?: string
+  courseRevisions?: Record<string,string>
+  promotionLevelId?: string
 }
 export const unavailableCurriculum = (): KidsCurriculumState => ({ status: 'unavailable', unitId: null, dayInUnit: 0, courseId: null, activityIndex: 0, completedCourseIds: [], quizAttemptNo: 1 })
 export function kstDate(instant: string | Date): string {
@@ -26,13 +29,37 @@ export function kstDate(instant: string | Date): string {
 }
 
 /** Calendar days never advance a course: only actual completion receipts do. */
-export function projectCurriculum(units: readonly CurriculumUnit[], progress: readonly CurriculumProgress[], quizzes: readonly CurriculumQuizReceipt[], now: Date): KidsCurriculumState {
+export function projectCurriculum(units: readonly CurriculumUnit[], progress: readonly CurriculumProgress[], quizzes: readonly CurriculumQuizReceipt[], now: Date, activityCounts: ReadonlyMap<string, number> = new Map(), startOrdinal?: number): KidsCurriculumState {
   const courses = units.flatMap(unit => unit.courseIds)
-  if (units.length !== 4 || units.some(u => u.courseIds.length !== 5) || new Set(courses).size !== 20) throw new Error('Invalid curriculum')
+  if (!units.length || new Set(units.map(unit => unit.id)).size !== units.length || units.some(u => u.courseIds.length !== 5) || new Set(courses).size !== courses.length) throw new Error('Invalid curriculum')
+  if (quizzes.some(row => !units.some(unit => unit.id === row.unit_id))) throw new Error('Unknown quiz unit')
+  if (startOrdinal !== undefined) {
+    if (!Number.isInteger(startOrdinal) || startOrdinal < 0 || startOrdinal >= courses.length || startOrdinal % 5 !== 0) throw new Error('Invalid level assignment')
+    for(const row of progress) {
+      const count=activityCounts.get(`${row.course_id}:${row.revision}`)??activityCounts.get(row.course_id)??5
+      if(courses[row.ordinal]!==row.course_id||!Number.isInteger(row.activity_index)||row.activity_index<0||row.activity_index>count||(row.activity_index===count)!==(row.completed_at!==null)) throw new Error('Invalid progress receipt')
+      if(row.completed_at) kstDate(row.completed_at)
+    }
+    const activeUnits=units.slice(startOrdinal/5), activeIds=new Set(activeUnits.map(unit=>unit.id))
+    const shifted=progress.filter(row=>row.ordinal>=startOrdinal).map(row=>({...row,ordinal:row.ordinal-startOrdinal}))
+    let contiguous=0
+    while(shifted.some(row=>row.ordinal===contiguous&&row.completed_at)) contiguous++
+    const state=projectCurriculum(activeUnits,shifted.filter(row=>row.ordinal<=contiguous),quizzes.filter(row=>activeIds.has(row.unit_id)&&activeUnits.findIndex(unit=>unit.id===row.unit_id)*5+5<=contiguous),now,activityCounts)
+    state.completedCourseIds=progress.filter(row=>row.completed_at).map(row=>row.course_id)
+    if(state.status==='course') {
+      const completedToday=progress.filter(row=>row.completed_at&&kstDate(row.completed_at)>=kstDate(now)).at(-1)
+      if(completedToday) {
+        const unit=units[Math.floor(completedToday.ordinal/5)]
+        return {...state,status:'done_today',courseId:completedToday.course_id,unitId:unit.id,dayInUnit:completedToday.ordinal%5+1,activityIndex:completedToday.activity_index}
+      }
+    }
+    return state
+  }
   if (quizzes.some(row => !units.some(unit => unit.id === row.unit_id))) throw new Error('Unknown quiz unit')
   const byOrdinal = new Map<number, CurriculumProgress>()
   for (const row of progress) {
-    if (courses[row.ordinal] !== row.course_id || byOrdinal.has(row.ordinal) || !Number.isInteger(row.activity_index) || row.activity_index < 0 || row.activity_index > 5 || (row.activity_index === 5) !== (row.completed_at !== null)) throw new Error('Invalid progress receipt')
+    const count = activityCounts.get(`${row.course_id}:${row.revision}`) ?? activityCounts.get(row.course_id) ?? 5
+    if (!Number.isInteger(count) || count < 5 || count > 7 || courses[row.ordinal] !== row.course_id || byOrdinal.has(row.ordinal) || !Number.isInteger(row.activity_index) || row.activity_index < 0 || row.activity_index > count || (row.activity_index === count) !== (row.completed_at !== null)) throw new Error('Invalid progress receipt')
     if (row.completed_at) kstDate(row.completed_at)
     byOrdinal.set(row.ordinal, row)
   }
@@ -55,10 +82,10 @@ export function projectCurriculum(units: readonly CurriculumUnit[], progress: re
     const last = rows.at(-1)
     if (!last || last.score < 4) {
       if (completed > (unitIndex + 1) * 5) throw new Error('Course before quiz pass')
-      return { status: last && !last.support_completed_at ? 'support' : 'quiz', unitId: unit.id, dayInUnit: 5, courseId: unit.courseIds[4], activityIndex: 5, completedCourseIds, quizAttemptNo: (last?.attempt_no ?? 0) + 1, ...(last ? { supportIndex: last.support_answers.length, lastQuiz: { attemptId: last.id, score: last.score, passed: false, assisted: last.assisted } } : {}) }
+      return { status: last && !last.support_completed_at ? 'support' : 'quiz', unitId: unit.id, dayInUnit: 5, courseId: unit.courseIds[4], activityIndex: byOrdinal.get(unitIndex * 5 + 4)!.activity_index, completedCourseIds, quizAttemptNo: (last?.attempt_no ?? 0) + 1, ...(last ? { supportIndex: last.support_answers.length, lastQuiz: { attemptId: last.id, score: last.score, passed: false, assisted: last.assisted } } : {}) }
     }
   }
-  return { status: 'complete', unitId: units[3].id, dayInUnit: 5, courseId: courses[19], activityIndex: 5, completedCourseIds, quizAttemptNo: 1 }
+  return { status: 'complete', unitId: units.at(-1)!.id, dayInUnit: 5, courseId: courses.at(-1)!, activityIndex: byOrdinal.get(courses.length - 1)!.activity_index, completedCourseIds, quizAttemptNo: 1 }
 }
 
 export function gradeKidsQuiz(questions: readonly { id: string; answer: string; choices: readonly { word: string }[] }[], input: unknown): { answers: QuizAnswer[]; score: number } {

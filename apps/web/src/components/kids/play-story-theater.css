@@ -1,0 +1,21 @@
+/* apps/web/src/components/kids/play-story-theater.css */
+.play-story-theater{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(100%,960px);margin:auto;padding:8px 12px 24px;color:#183e60}
+.play-story-modes,.play-story-controls,.play-story-recording{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.play-story-modes .kids-button[aria-pressed=true]{background:#ffe39c;box-shadow:0 0 0 3px #183e60}
+.play-story-frame{position:relative;isolation:isolate;overflow:hidden;width:min(100%,840px);aspect-ratio:2/1;border:5px solid #fff9ed;border-radius:28px;background:#fff1d8;box-shadow:0 8px 0 #183e6014}
+.play-story-atlas{position:absolute;display:block;width:200%;height:200%;max-width:none;user-select:none;pointer-events:none}
+.play-story-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#24577ba6}
+.play-story-frame:not([data-started=true]) .play-story-lines{opacity:0}
+.play-story-start{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);width:112px!important;height:112px!important;background:#fff9edf2!important}
+.play-story-rain{animation:play-story-rain var(--dur-loop-short,1800ms) linear infinite}
+.play-story-cloud{animation:play-story-drift var(--dur-loop-slow,6000ms) ease-in-out infinite alternate}
+.play-story-sun,.play-story-welcome,.play-story-heart{animation:play-story-glow var(--dur-loop-medium,3200ms) ease-in-out infinite alternate}
+.play-story-dots{display:flex;gap:8px;padding:8px}.play-story-dots span{width:10px;height:10px;border-radius:50%;background:#183e6033}.play-story-dots span[data-active=true]{background:#183e60;outline:3px solid #ffe39c}
+.play-story-captions{display:flex;justify-content:center;gap:14px;min-height:52px}.play-story-captions button{min-height:48px;min-width:72px;border-radius:14px;padding:4px 16px;border:2px solid #183e60;background:#fff9ed;font:600 24px/1.4 Georgia,serif;color:#183e60;text-transform:capitalize}.play-story-captions button[data-active=true]{background:#ffe39c}
+.play-story-unavailable{display:flex;min-height:100%;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:32px}.play-story-recording audio{display:none}.play-story-mic[data-recording=true]{background:#f4a6a6}
+.play-story-theater button:focus-visible{outline:4px solid #183e60;outline-offset:5px}.play-story-theater button:disabled{opacity:.4;cursor:default}
+@keyframes play-story-rain{from{transform:translateY(-7px);opacity:.35}to{transform:translateY(22px);opacity:.9}}
+@keyframes play-story-drift{from{transform:translateX(-6px)}to{transform:translateX(7px)}}
+@keyframes play-story-glow{from{opacity:.45}to{opacity:1}}
+@media(orientation:landscape) and (max-height:850px){.play-story-frame{width:auto;max-width:100%;height:min(48vh,400px)}.play-story-theater{gap:8px}.play-story-controls .kids-button,.play-story-modes .kids-button{width:56px;height:56px;min-width:48px;min-height:48px}}
+@media(prefers-reduced-motion:reduce){.play-story-rain,.play-story-cloud{animation-name:play-story-glow}.play-story-rain,.play-story-cloud,.play-story-sun,.play-story-welcome,.play-story-heart{transform:none;animation-duration:var(--dur-loop-slow,6000ms)}}

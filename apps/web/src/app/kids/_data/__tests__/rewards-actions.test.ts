@@ -1,5 +1,5 @@
 // apps/web/src/app/kids/_data/__tests__/rewards-actions.test.ts
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { KIDS_COURSES } from '../catalog'
 import { unavailableKidsRewards, type KidsBookReceipt } from '../rewards'
 const mocks = vi.hoisted(() => ({ context: vi.fn(), load: vi.fn(), enabled: vi.fn(), guardian: vi.fn(), owned: vi.fn(), rpc: vi.fn(), admin: vi.fn(), course: vi.fn(), from: vi.fn(), invalidate: vi.fn() }))
@@ -24,6 +24,7 @@ function context() {
 let initial: ReturnType<typeof context>, actual: ReturnType<typeof context>
 
 describe('Kids reward mutations', () => {
+  afterEach(()=>{vi.unstubAllEnvs()})
   beforeEach(() => {
     vi.clearAllMocks(); initial = context(); actual = context()
     mocks.context.mockImplementation(async () => initial); mocks.load.mockResolvedValue(initial.state); mocks.enabled.mockReturnValue(true)
@@ -36,6 +37,15 @@ describe('Kids reward mutations', () => {
     })
   })
   function confirmed() { mocks.context.mockResolvedValueOnce(initial).mockResolvedValueOnce(actual) }
+  it('opens an approved future published book only in the independent library rollout',async()=>{
+    vi.stubEnv('PLAY_BUNDLES_ENABLED','1')
+    const selected=KIDS_COURSES[5]
+    actual.books=[bookRead(5)];confirmed()
+    expect(await beginKidsBookRead(child,selected.id,'1',reference)).toEqual({readId:reference,pageIndex:0})
+    expect(mocks.rpc).toHaveBeenCalledWith('play_rewards_write',expect.objectContaining({p_operation:'book_begin',p_key:selected.id}))
+    initial.state.timeBudget.mayStartFreeActivity=false
+    await expect(beginKidsBookRead(child,selected.id,'1',reference)).rejects.toThrow('내일')
+  })
   it('exports reload action and never remounts active book or room with layout invalidation', async () => {
     expect(await reloadKidsRewards(child)).toBe(initial.state)
     actual.state.purchasedItemIds = ['shell-seat']; confirmed()

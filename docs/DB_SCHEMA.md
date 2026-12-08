@@ -2359,3 +2359,14 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 - 별 잔액·기억 상태·숙달·일별 합계는 저장하지 않는다. 코스 완료 3개, 유닛 첫 통과 5개, 책별 하루 완독 1개에서 실제 구매를 빼서 계산한다. 오늘·지난주 월~일 리포트도 원기록에서 계산하며 독립 첫 정답과 노출을 구분한다.
 - 표 6개 모두 RLS 소유자 SELECT만 허용한다. `kids_rewards_write`는 service_role 전용이며 자녀 행 잠금으로 직렬화한다. 서버 액션은 정상 쿠키 인증·자녀 소유권·정본/영수증을 확인한다. `/api/kids/usage` POST는 같은 Origin·닫힌 JSON·4KB 제한과 동일 인증을 사용한다.
 - `KIDS_REWARDS_ENABLED=1`에서만 활성화하며 기본 OFF다. 복구는 이 플래그를 끄고 모든 기록을 보존한다. 진행 중인 코스·책은 한도 후 마칠 수 있고 새로운 코스·책 진입은 서버에서 한도를 확인한다.
+
+## everyEn Play 발행 꾸러미·확장 원기록 (2026-12-08 · 개발 DB 승인 적용)
+
+- 승인 SQL: `20261208090000_play_expansion.sql` SHA-256 `b9bc46e2bfd952d13e8dd42131c7ec25749799ec541f9d30daf67f3aad0f926d`, `20261208100000_play_word_reviews.sql` SHA-256 `d77bda7a8330f03db86d0ab60e3c67da9aed88a165695bb9b6d164c43cc5ba9c`, `20261208110000_play_island_one_seed.sql` SHA-256 `551b12f50f61a341c61134cac0499fdab3c7c1fc416e2405f085f5642ed60030`를 MCP `apply_migration`으로 적용했다. 실제 개발 원장 version은 각각 `20261208003405`·`20261208003419`·`20261208003433`이다.
+- `play_content_bundles`: 섬·V-Level·콘텐츠 위치·유닛·코스·퀴즈의 개정별 JSON과 내용 해시·AI 검수 원기록. 발행 뒤 변경·삭제는 트리거로 거절한다. 원본 정답을 포함하므로 RLS를 켜고 anon/authenticated의 표 조회를 회수한다. 쿠키 인증을 거친 서버만 읽어 공개 문항에서 정답을 제거한다. `play_bundle_releases`는 현재 `default` 발행 주소다.
+- `play_factory_drafts`: 명세·조립 결과·해시·검수·미리보기·상태·CAS 개정. `play_factory_save/review/preview/publish`는 service_role만 실행하며 내부에서 활성 admin/curator를 재검사한다. 웹 공정은 제작자와 판정자를 분리하고 `/admin/curriculum/age-band`·`/admin/quality`의 현재 명세 판정과 연결한 플랫폼 원천 ID의 최신 관문을 확인한다. 자체 미디어는 외부 원천 연결 없이 조립할 수 있다.
+- 기존 `kids_curriculum_progress`에 `activity_count` 5~7을 추가했다. 고정 20코스 제약을 발행 주소 기반 계약으로 넓혔다. `play_curriculum_write`·`play_rewards_write`·`play_resolve_course`가 시작한 개정·실제 활동 수·하루 한 코스·책 페이지를 검증한다. 쉰 날짜만으로 진행을 증가시키지 않는다. 이전 함수·기록은 보존한다.
+- `play_activity_receipts`는 활동별 첫 원응답·도움 여부의 중복 방지 원장이다. `play_assessment_receipts`는 배치/승급의 다섯 원응답과 서버 판정·시도 식별자를 보존한다. `play_book_favorites`·`play_praise`·`play_level_assignments`는 즐겨찾기·그림 칭찬·콘텐츠 시작 위치 조정의 원기록이다. `play_expansion_write`는 service_role 전용이며 소유권·공개된 정본·중복 시도를 검증한다. 소유자 RLS 외 직접 쓰기는 없다.
+- 최초 발행은 `sound-island-launch/1`, 30유닛·150코스·30퀴즈, 내용 SHA-256 `40c47676c49b5e4c4b9543b0c489f22e92ca469176fea529d9f4695c3fcbaaae`다. V0 낱말 41개의 NULL 판정만 채워 기존 적합 33개와 합계 74개가 됐다. 첫 네 유닛·20코스의 주소·본문은 같다.
+- `play-expansion-20261208` 전후 체크포인트를 적용 직전·직후 기록했다. 프로필 84행·기존 코스 진행 19행·과정 진행 68행·퀴즈 0행의 기존 열 내용 지문이 같았다. 새 `activity_count`는 기존 행에 모두 5다. 이후 합성 수용 계정 기록은 별도로 추가·보존한다. 신규 표 8개 모두 RLS를 켰고 익명 노출은 없으며, 의도적으로 정책 없는 서버 전용 정답 표는 `no_policy` 진단 수에 포함된다.
+- 활성화는 `PLAY_BUNDLES_ENABLED=1`이며 기본 OFF다. 켠 환경의 DB 실패를 코드 카탈로그로 우회하지 않는다. 관리자 조립은 학습자 전환 플래그와 무관하게 실제 활성 꾸러미를 이어 붙인다. 복구는 새 진입 비활성화·검증한 코드/개정 복귀이며 발행과 학습 기록을 삭제하지 않는다. 낱말 단계·기억 상태·숙달 합계·별 잔액은 저장하지 않는다.

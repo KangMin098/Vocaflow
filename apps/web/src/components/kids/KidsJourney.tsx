@@ -1,14 +1,13 @@
 // apps/web/src/components/kids/KidsJourney.tsx
 'use client'
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowLeft, BookOpen, Check, Ear, Mic, Pencil, Sprout, Star, Volume2, X } from 'lucide-react'
+import { ArrowLeft, Check, Sprout, Star, X } from 'lucide-react'
 import type { KidsActivity, KidsCourse, KidsProfile } from './contracts'
 import { KidsActivityView } from './Activities'
 import { Moru } from './Moru'
+import { ACTIVITY_REGISTRY } from './activities/registry'
 
 const STOPS = [[15, 49], [31, 38], [49, 34], [65, 40], [82, 49]] as const
-const NAMES: Record<KidsActivity['kind'], string> = { listen: '듣고 고르기', trace: '글자 그리기', initial: '첫소리 찾기', repeat: '따라 말하기', book: '그림책 읽기' }
-const ICONS = { listen: Ear, trace: Pencil, initial: Volume2, repeat: Mic, book: BookOpen }
 
 /** A display rule for the one supplied course, not a wallet, daily counter or mastery score. */
 export function journeyState(course: KidsCourse | null, index: number | undefined) {
@@ -34,13 +33,14 @@ export function KidsRewardStars({ earned }: { earned: number }) {
 }
 
 export function KidsJourney({ course, cursor, known, play, playingAudio }: { course: KidsCourse; cursor: number; known: boolean; play: (src: string) => void; playingAudio?: string | null }) {
-  return <ol className="kids-journey" aria-label="오늘 코스의 다섯 활동">
+  return <ol className="kids-journey" aria-label={`오늘 코스의 ${course.activities.length}개 활동`}>
     {course.activities.map((activity, index) => {
-      const Icon = ICONS[activity.kind]
+      const { Icon, name } = ACTIVITY_REGISTRY[activity.kind]
       const state = known && index < cursor ? 'done' : known && index === cursor ? 'current' : 'upcoming'
-      const [x, y] = STOPS[index] ?? STOPS[STOPS.length - 1]
+      const ratio = index / Math.max(1, course.activities.length - 1)
+      const [x, y] = course.activities.length === 5 ? STOPS[index] : [15 + 70 * ratio, 49 - 15 * Math.sin(Math.PI * ratio)]
       return <li key={activity.id} className="kids-journey-stop" data-state={state} style={{ '--node-x': `${x}%`, '--node-y': `${y}%` } as CSSProperties}>
-        <button type="button" className="kids-journey-node" data-speaking={playingAudio === activity.instructionAudio} aria-current={state === 'current' ? 'step' : undefined} aria-label={`${NAMES[activity.kind]}${state === 'done' ? ', 지나온 활동' : state === 'current' ? ', 이어할 활동' : ''}, 안내 듣기`} onClick={() => play(activity.instructionAudio)}>
+        <button type="button" className="kids-journey-node" data-speaking={playingAudio === activity.instructionAudio} aria-current={state === 'current' ? 'step' : undefined} aria-label={`${name}${state === 'done' ? ', 지나온 활동' : state === 'current' ? ', 이어할 활동' : ''}, 안내 듣기`} onClick={() => play(activity.instructionAudio)}>
           <Icon size={38} aria-hidden="true" />{state === 'done' && <Check className="kids-journey-check" size={22} aria-hidden="true" />}
           <span className="kids-journey-sound" aria-hidden="true"><i /><i /><i /></span>
         </button>

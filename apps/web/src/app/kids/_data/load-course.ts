@@ -4,8 +4,9 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createClient } from '@/lib/supabase/server'
 import { activityWords, courseAssets, isCourseReady, isKidsAsset, isQuizReady, quizAssets, type KidsAvailability, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
-import { KIDS_COURSES } from './catalog'
-import { KIDS_UNIT_QUIZZES, publicKidsQuiz } from './quiz-catalog'
+import { publicKidsQuiz } from './quiz-catalog'
+import { loadPlayCatalog } from './bundle-server'
+import { catalogCourse, catalogQuiz } from './bundles'
 
 type Rows = { data: { word: string; kid_safe?: boolean | null }[] | null; error: unknown }
 export interface KidsDictionarySource {
@@ -42,18 +43,23 @@ async function selectSafeCourses(source: KidsDictionarySource, courses: readonly
 }
 
 /** A shelf uses the same live approval/media gate in two batched dictionary reads. */
-export async function loadKidsCourses(courseIds: readonly string[]): Promise<KidsCourse[]> {
+export async function loadKidsCourses(courseIds: readonly string[], revisions: ReadonlyMap<string,string> = new Map()): Promise<KidsCourse[]> {
   const requested = new Set(courseIds)
-  const candidates = KIDS_COURSES.filter(course => requested.has(course.id) && courseAssets(course).every(asset => isKidsAsset(asset) && existsSync(join(process.cwd(), 'public', asset))))
-  if (!candidates.length) return []
-  try { return (await selectSafeCourses(await createClient() as unknown as KidsDictionarySource, candidates)).courses }
+  try {
+    const catalog = await loadPlayCatalog()
+    const candidates = catalog.courses.filter(course=>requested.has(course.id)).map(course=>catalogCourse(catalog,course.id,revisions.get(course.id))).filter((course):course is KidsCourse=>!!course).filter(course=>courseAssets(course).every(asset=>isKidsAsset(asset)&&existsSync(join(process.cwd(),'public',asset))))
+    if (!candidates.length) return []
+    return (await selectSafeCourses(await createClient() as unknown as KidsDictionarySource, candidates)).courses
+  }
   catch { return [] }
 }
 
-export async function loadKidsCourse(courseId?: string): Promise<KidsAvailability> {
-  if (KIDS_COURSES.length === 0) return { course: null, reason: 'content_pending' }
+export async function loadKidsCourse(courseId?: string, revision?: string): Promise<KidsAvailability> {
+  if (courseId !== undefined && !courseId) return { course: null, reason: 'content_pending' }
   try {
-    const withMedia = KIDS_COURSES.filter(course => (courseId === undefined || course.id === courseId) && courseAssets(course).every(asset => isKidsAsset(asset) && existsSync(join(process.cwd(), 'public', asset))))
+    const catalog = await loadPlayCatalog()
+    const candidates = courseId ? [catalogCourse(catalog, courseId, revision)].filter((course): course is KidsCourse => !!course) : catalog.courses
+    const withMedia = candidates.filter(course => courseAssets(course).every(asset => isKidsAsset(asset) && existsSync(join(process.cwd(), 'public', asset))))
     if (withMedia.length === 0) return { course: null, reason: 'content_pending' }
     return await selectSafeCourse(await createClient() as unknown as KidsDictionarySource, withMedia)
   } catch {
@@ -78,11 +84,12 @@ export async function selectSafeQuiz(source: KidsDictionarySource, quiz: KidsUni
   } catch { return { quiz: null, reason: 'source_unavailable' } }
 }
 
-export async function loadKidsUnitQuiz(unitId: string): Promise<QuizAvailability> {
-  const authored = KIDS_UNIT_QUIZZES.find(quiz => quiz.unitId === unitId)
+export async function loadKidsUnitQuiz(unitId: string, revision?: string): Promise<QuizAvailability> {
+  try {
+  const authored = catalogQuiz(await loadPlayCatalog(), unitId, revision)
   if (!authored) return { quiz: null, reason: 'content_pending' }
   const quiz = publicKidsQuiz(authored)
   if (!quizAssets(quiz).every(asset => isKidsAsset(asset) && existsSync(join(process.cwd(), 'public', asset)))) return { quiz: null, reason: 'content_pending' }
-  try { return await selectSafeQuiz(await createClient() as unknown as KidsDictionarySource, quiz) }
-  catch { return { quiz: null, reason: 'source_unavailable' } }
+  return await selectSafeQuiz(await createClient() as unknown as KidsDictionarySource, quiz)
+  } catch { return { quiz: null, reason: 'source_unavailable' } }
 }

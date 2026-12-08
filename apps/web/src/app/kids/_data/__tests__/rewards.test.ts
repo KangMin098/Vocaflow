@@ -13,6 +13,16 @@ const book = (courseIndex: number, at: string, id: string): KidsBookReceipt => {
 function fullLimit(): KidsUsageReceipt[] { return Array.from({ length: 60 }, (_, i) => usage(new Date(now.getTime() - (60 - i) * 30000).toISOString(), new Date(now.getTime() - (59 - i) * 30000).toISOString(), i + 1)) }
 
 describe('Kids raw reward and guardian projections', () => {
+  it('projects KST month/calendar and actual read count without multiplying stars',()=>{
+    const data=input();data.books=[book(0,'2026-11-30T15:00:00Z','a'),book(0,'2026-12-07T00:00:00Z','b'),book(0,'2026-12-07T01:00:00Z','c')]
+    data.usage=[usage('2026-11-30T14:59:50Z','2026-11-30T15:00:10Z')]
+    const state=projectKidsRewards(data,now)
+    expect(state.report.month).toMatchObject({from:'2026-12-01',to:'2026-12-07',finishedBooks:2,activeSeconds:10})
+    expect(state.report.calendar).toHaveLength(7)
+    expect(state.report.calendar?.[0]).toMatchObject({date:'2026-12-01',finishedBooks:1,activeSeconds:10})
+    expect(state.report.bookReadCounts).toEqual({'sun-moon':3})
+    expect(state.earnedStars).toBe(2)
+  })
   it('grants course three, first unit pass five, and one per book per KST day', () => {
     const data = input()
     data.progress = [{ course_id: KIDS_COURSES[0].id, revision: '1', ordinal: 0, activity_index: 5, completed_at: now.toISOString() }]
@@ -33,6 +43,12 @@ describe('Kids raw reward and guardian projections', () => {
     expect(state.earnedStars).toBe(5)
     expect(state.report.today.independentCorrectWords).toEqual(['sun'])
     expect(state.report.exposureOnly).toBe(true)
+  })
+  it('uses the receipt revision when an authored quiz key changes later',()=>{
+    const data=input()
+    data.quizKeys=[{unitId:'sky-things',revision:'2',questions:[{id:'q1',answer:'moon'}]},{unitId:'sky-things',revision:'1',questions:[{id:'q1',answer:'sun'}]}]
+    data.quizzes=[{id:'first',unit_id:'sky-things',revision:'1',attempt_no:1,answers:[{questionId:'q1',choiceWord:'sun'}],score:1,assisted:false,submitted_at:now.toISOString(),support_answers:[],support_completed_at:null}]
+    expect(projectKidsRewards(data,now).report.today.independentCorrectWords).toEqual(['sun'])
   })
   it('book-only exposure does not claim every activity word', () => {
     const data = input(); data.books = [book(0, now.toISOString(), 'a')]

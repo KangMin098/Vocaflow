@@ -1,14 +1,14 @@
 // apps/web/src/components/kids/ActivityInvitation.tsx
 import Image from 'next/image'
-import { BookOpen, Ear, Mic, Pencil, Play, Volume2 } from 'lucide-react'
+import { BookOpen, Play } from 'lucide-react'
 import type { KidsActivity } from './contracts'
 import { Moru } from './Moru'
 
-const ICONS = { listen: Ear, trace: Pencil, initial: Volume2, repeat: Mic, book: BookOpen }
+import { ACTIVITY_REGISTRY } from './activities/registry'
 
 /** Preview the action, never the answer of an independent listening question. */
 export function ActivityInvitation({ activity, onStart, busy }: { activity: KidsActivity; onStart: () => void; busy: boolean }) {
-  const Icon = ICONS[activity.kind]
+  const Icon = ACTIVITY_REGISTRY[activity.kind].Icon
   return <div className="kids-invitation" data-kind={activity.kind} data-testid="kids-activity-invitation">
     <div className="kids-invitation-art" aria-hidden="true">
       <span className="kids-invitation-ring" />

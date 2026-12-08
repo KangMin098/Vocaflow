@@ -3,7 +3,7 @@
 import { cookies } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { PLAY_APP_PATH } from '@/lib/brand'
-import type { KidsProfile } from '@/components/kids/contracts'
+import { activityWords, expectedActivityResponse, type KidsAttempt, type KidsProfile } from '@/components/kids/contracts'
 import { guardianClient, KIDS_PROFILE_COOKIE, ownedChild } from './_data/profiles'
 import { loadKidsCourse } from './_data/load-course'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -14,6 +14,8 @@ import { CURRICULUM_ERROR, kidsCurriculumContext, kidsCurriculumEnabled } from '
 import { gradeKidsQuiz, type KidsCurriculumState, type QuizAnswer } from './_data/curriculum'
 import { kidsRewardsEnabled } from './_data/rewards-server'
 import { beginKidsCourse } from './_data/rewards-actions'
+import { playBundlesEnabled } from './_data/bundle-server'
+import { catalogQuiz } from './_data/bundles'
 
 export async function createKidsProfile(input: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }): Promise<void> {
   const { db } = await guardianClient()
@@ -50,7 +52,7 @@ export async function loadKidsProgress(childId: string, courseId: string, revisi
   return row?.activity_index ?? 0
 }
 
-export async function saveKidsProgress(childId: string, courseId: string, revision: string, activityIndex: number): Promise<void> {
+export async function saveKidsProgress(childId: string, courseId: string, revision: string, activityIndex: number, attempt?: KidsAttempt): Promise<void> {
   if (!kidsCurriculumEnabled()) {
     const { db, guardianId } = await guardianClient()
     await ownedChild(db, guardianId, childId)
@@ -60,18 +62,36 @@ export async function saveKidsProgress(childId: string, courseId: string, revisi
     if (error) throw new Error('이어할 위치를 저장하지 못했습니다.')
     return
   }
-  const { guardianId, state, progress } = await kidsCurriculumContext(childId)
-  const { course } = await loadKidsCourse(courseId)
+  const context = await kidsCurriculumContext(childId)
+  const { guardianId, state, progress } = context
+  const { course } = await loadKidsCourse(courseId, revision)
   if (!course || course.id !== courseId || course.revision !== revision || !Number.isInteger(activityIndex) || activityIndex < 0 || activityIndex > course.activities.length) throw new Error('코스와 진행 위치를 확인하지 못했습니다.')
   const previous = progress.find(row => row.course_id === courseId)
   if (previous && previous.revision === revision && activityIndex <= previous.activity_index) return
   if (state.status !== 'course' || state.courseId !== courseId || activityIndex !== state.activityIndex + 1) throw new Error(CURRICULUM_ERROR)
   if (kidsRewardsEnabled()) await beginKidsCourse(childId, courseId, revision)
-  const ordinal = KIDS_UNITS.flatMap(unit => unit.courseIds).indexOf(courseId)
+  if (state.courseRevision && state.courseRevision !== revision) throw new Error(CURRICULUM_ERROR)
+  const ordinal = (context.catalog?.units ?? KIDS_UNITS).flatMap(unit => unit.courseIds).indexOf(courseId)
+  let activityReceipt: Record<string,unknown> | undefined
+  if (playBundlesEnabled()) {
+    const activity=course.activities[activityIndex-1]
+    if (!attempt || attempt.activityId!==activity.id || attempt.kind!==activity.kind || typeof attempt.assisted!=='boolean') throw new Error(CURRICULUM_ERROR)
+    const expected=expectedActivityResponse(activity)
+    if (expected && (!Array.isArray(attempt.firstResponse)||attempt.firstResponse.some(value=>typeof value!=='string'))) throw new Error(CURRICULUM_ERROR)
+    const allowed=new Set(activity.kind==='initial'?activity.choices.map(choice=>choice.letter):activity.kind==='sound-compare'?['same','different']:activity.kind==='listen-color'?activity.palette.map(choice=>choice.id):activityWords(activity).map(word=>word.word))
+    if(attempt.firstResponse&&(attempt.firstResponse.length>7||attempt.firstResponse.some(value=>!allowed.has(value)))) throw new Error(CURRICULUM_ERROR)
+    const exposure=['trace','repeat','book','picture-card','picture-match','word-bingo','chant'].includes(activity.kind)
+    activityReceipt={activityId:activity.id,kind:activity.kind,firstResponse:attempt.firstResponse??null,assisted:attempt.assisted,correct:exposure||!expected?null:expected.length===attempt.firstResponse!.length&&expected.every((value,index)=>value===attempt.firstResponse![index])}
+  }
   // Bounded learner writer: normal cookie auth + owned child + canonical current course above.
   const service = createAdminClient() as unknown as SupabaseClient
-  const { error } = await service.rpc('kids_curriculum_write', { p_guardian: guardianId, p_child: childId, p_operation: 'course', p_ordinal: ordinal, p_revision: revision, p_activity_index: activityIndex })
+  const { error } = await service.rpc(playBundlesEnabled() ? 'play_curriculum_write' : 'kids_curriculum_write', { p_guardian: guardianId, p_child: childId, p_operation: 'course', p_ordinal: ordinal, p_revision: revision, p_activity_index: activityIndex, ...(activityReceipt?{p_answers:activityReceipt}:{}) })
   if (error) throw new Error('이어할 위치를 저장하지 못했습니다.')
+  if(playBundlesEnabled()) {
+    const actual=await kidsCurriculumContext(childId)
+    const saved=actual.progress.find(row=>row.course_id===courseId&&row.revision===revision)
+    if(actual.guardianId!==guardianId||!saved||saved.activity_index<activityIndex) throw new Error('이어할 위치 저장을 다시 확인해 주세요.')
+  }
   // Refresh the home after completion, without remounting the next activity mid-play.
   if (activityIndex === course.activities.length && !kidsRewardsEnabled()) {
     revalidatePath('/kids', 'page')
@@ -82,8 +102,8 @@ export async function saveKidsProgress(childId: string, courseId: string, revisi
 export async function submitKidsUnitQuiz(childId: string, unitId: string, revision: string, attemptNo: number, answers: QuizAnswer[]): Promise<KidsCurriculumState> {
   if (!kidsCurriculumEnabled()) throw new Error(CURRICULUM_ERROR)
   const context = await kidsCurriculumContext(childId)
-  const authored = KIDS_UNIT_QUIZZES.find(quiz => quiz.unitId === unitId)
-  const unitIndex = KIDS_UNITS.findIndex(unit => unit.id === unitId)
+  const authored = context.catalog ? catalogQuiz(context.catalog, unitId, revision) : KIDS_UNIT_QUIZZES.find(quiz => quiz.unitId === unitId)
+  const unitIndex = (context.catalog?.units ?? KIDS_UNITS).findIndex(unit => unit.id === unitId)
   if (!authored || authored.revision !== revision || unitIndex < 0 || !Number.isInteger(attemptNo) || attemptNo < 1) throw new Error(CURRICULUM_ERROR)
   const grade = gradeKidsQuiz(authored.questions, answers)
   const replay = context.quizzes.find(row => row.unit_id === unitId && row.attempt_no === attemptNo)
@@ -93,7 +113,7 @@ export async function submitKidsUnitQuiz(childId: string, unitId: string, revisi
   }
   if (context.state.status !== 'quiz' || context.state.unitId !== unitId || context.state.quizAttemptNo !== attemptNo) throw new Error(CURRICULUM_ERROR)
   const service = createAdminClient() as unknown as SupabaseClient
-  const { error } = await service.rpc('kids_curriculum_write', { p_guardian: context.guardianId, p_child: childId, p_operation: 'quiz', p_ordinal: unitIndex * 5 + 4, p_revision: revision, p_attempt_no: attemptNo, p_answers: grade.answers, p_score: grade.score })
+  const { error } = await service.rpc(playBundlesEnabled() ? 'play_curriculum_write' : 'kids_curriculum_write', { p_guardian: context.guardianId, p_child: childId, p_operation: 'quiz', p_ordinal: unitIndex * 5 + 4, p_revision: revision, p_attempt_no: attemptNo, p_answers: grade.answers, p_score: grade.score })
   if (error) throw new Error('응답을 저장하지 못했어요. 같은 응답으로 다시 확인해 주세요.')
   const actual = await kidsCurriculumContext(childId)
   const saved = actual.quizzes.find(row => row.unit_id === unitId && row.attempt_no === attemptNo)
@@ -106,7 +126,7 @@ export async function submitKidsQuizSupportStep(childId: string, unitId: string,
   const context = await kidsCurriculumContext(childId)
   const receipt = context.quizzes.find(row => row.id === attemptId && row.unit_id === unitId)
   if (!receipt || receipt.score >= 4 || context.state.unitId !== unitId || !['support','quiz'].includes(context.state.status) || context.state.lastQuiz?.attemptId !== attemptId) throw new Error(CURRICULUM_ERROR)
-  const authored = KIDS_UNIT_QUIZZES.find(quiz => quiz.unitId === unitId && quiz.revision === receipt.revision)
+  const authored = context.catalog ? catalogQuiz(context.catalog, unitId, receipt.revision) : KIDS_UNIT_QUIZZES.find(quiz => quiz.unitId === unitId && quiz.revision === receipt.revision)
   const index = authored?.questions.findIndex(question => question.id === questionId) ?? -1
   const question = authored?.questions[index]
   if (!question || !question.choices.some(choice => choice.word === choiceWord) || index > receipt.support_answers.length) throw new Error(CURRICULUM_ERROR)
@@ -117,7 +137,7 @@ export async function submitKidsQuizSupportStep(childId: string, unitId: string,
   }
   if (question.answer !== choiceWord) return { correct: false, state: context.state }
   const service = createAdminClient() as unknown as SupabaseClient
-  const { error } = await service.rpc('kids_curriculum_write', { p_guardian: context.guardianId, p_child: childId, p_operation: 'support', p_ordinal: KIDS_UNITS.findIndex(unit => unit.id === unitId) * 5 + 4, p_revision: receipt.revision, p_attempt_no: receipt.attempt_no, p_activity_index: index + 1, p_answers: { questionId, choiceWord } })
+  const { error } = await service.rpc(playBundlesEnabled() ? 'play_curriculum_write' : 'kids_curriculum_write', { p_guardian: context.guardianId, p_child: childId, p_operation: 'support', p_ordinal: (context.catalog?.units ?? KIDS_UNITS).findIndex(unit => unit.id === unitId) * 5 + 4, p_revision: receipt.revision, p_attempt_no: receipt.attempt_no, p_activity_index: index + 1, p_answers: { questionId, choiceWord } })
   if (error) throw new Error('함께 연습한 기록을 저장하지 못했어요.')
   const actual = await kidsCurriculumContext(childId)
   const saved = actual.quizzes.find(row => row.id === attemptId)?.support_answers[index]

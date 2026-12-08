@@ -124,6 +124,7 @@ export const QUALITY_HELP: HelpRegistry = {
         },
       ],
       fields: [
+        { label: 'everyEn Play · 게시 전 관문', detail: '같은 Play 초안을 골라 V0 핵심·kid_safe, 현재 명세의 연령 판정, 연결한 플랫폼 산출물의 발행·권리·기존 게이트, 실제 꾸러미·파일을 검사합니다. 조회 실패는 FAIL이며 검수 완료를 만들지 않습니다. 전역 검사에도 미발행 Play 초안이 포함됩니다.' },
         {
           label: 'PASS / WARN / FAIL',
           detail:
@@ -214,6 +215,7 @@ export const QUALITY_HELP: HelpRegistry = {
         },
       ],
       fields: [
+        { label: 'everyEn Play · AI 콘텐츠 판정', detail: '실제 AI 에이전트가 현재 초안의 그림·음성·유일 정답·아이 적합성·자체 그림체를 확인하고 항목별 판정과 20자 이상 근거를 제출합니다. JSON 붙여넣기는 없습니다. 서버가 행위자·명세·꾸러미·파일 해시를 결속하며 미통과도 수정 대기에 보존합니다. 자동 관문 통과는 AI 내용 검수의 대체가 아닙니다.' },
         {
           label: '표본 16개',
           detail:

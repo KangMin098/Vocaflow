@@ -233,6 +233,7 @@ const nextConfig = {
       { source: '/everyen/play', destination: '/kids' },
       { source: '/everyen/play/course', destination: '/kids/course' },
       { source: '/everyen/play/complete', destination: '/kids/complete' },
+      { source: '/everyen/play/assessment', destination: '/kids/assessment' },
     ]
   },
   async redirects() {

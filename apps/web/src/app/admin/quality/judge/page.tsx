@@ -14,6 +14,7 @@ import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { createClient } from '@/lib/supabase/server'
 
 import { JudgeClient, type BookOption, type ArticleOption } from './JudgeClient'
+import { PlayQualityWorkbench } from '../PlayQualityWorkbench'
 
 export const metadata = {
   title: '추출 판정 — Admin',
@@ -22,7 +23,7 @@ export const metadata = {
 
 export const dynamic = 'force-dynamic'
 
-export default async function AdminJudgePage() {
+export default async function AdminJudgePage({ searchParams }: { searchParams?: { draft?: string } } = {}) {
   const supabase = (await createClient()) as unknown as SupabaseClient
 
   const [{ data: bookRows }, { data: articleRows }] = await Promise.all([
@@ -57,6 +58,7 @@ export default async function AdminJudgePage() {
       </header>
 
       <AdminScreenHelp screen="quality-judge" className="-mt-4" />
+      <PlayQualityWorkbench mode="judge" initialDraftId={searchParams?.draft ?? null} />
 
       {books.length === 0 && articles.length === 0 ? (
         <section className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-10 text-center">

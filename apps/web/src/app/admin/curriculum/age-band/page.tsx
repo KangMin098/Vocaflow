@@ -8,6 +8,8 @@ import Link from 'next/link'
 
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
+import { PlayAgeBandQueue } from '@/components/admin/PlayAgeBandQueue'
+import { loadAdminPlayPipeline } from '@/lib/admin/play-pipeline'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 
@@ -27,6 +29,10 @@ type Q = ReturnType<ReturnType<SupabaseClient['from']>['select']>
 const CHIP =
   'inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border px-4 font-display text-[12px] font-[600] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]'
 
+function AgeBandTabs({ active }: { active: string }) {
+  return <nav aria-label="자산" className="mb-6 flex flex-wrap gap-2">{[...TABS, { key: 'play', label: 'Play 자산' }].map(tab => <Link key={tab.key} href={`/admin/curriculum/age-band?asset=${tab.key}`} aria-current={tab.key === active ? 'page' : undefined} className={`${CHIP} ${tab.key === active ? 'border-[var(--p)] bg-[var(--p-light)] text-[var(--t1)]' : 'border-[var(--bd)] text-[var(--t2)] hover:bg-[var(--bg2)]'}`}>{tab.label}</Link>)}</nav>
+}
+
 export default async function AdminCurriculumAgeBandPage({
   searchParams,
 }: {
@@ -34,6 +40,10 @@ export default async function AdminCurriculumAgeBandPage({
 } = {}) {
   await requireAdmin('/admin/curriculum/age-band')
   const raw = Array.isArray(searchParams?.asset) ? searchParams?.asset[0] : searchParams?.asset
+  if (raw === 'play') {
+    const play = await loadAdminPlayPipeline(createAdminClient() as unknown as SupabaseClient)
+    return <><AdminPageHeader icon={Baby} title="연령 적합성 판정" description="Play 명세·그림·음성·활동 맥락의 아이 적합성" /><AdminScreenHelp screen="curriculum-age-band" tab="Play 자산" className="-mt-3 mb-6"/><AgeBandTabs active="play"/><PlayAgeBandQueue drafts={play.drafts} available={play.draftsAvailable}/></>
+  }
   const tab = TABS.find((t) => t.key === raw) ?? TABS[0]
   const db = createAdminClient() as unknown as SupabaseClient
 
@@ -66,18 +76,7 @@ export default async function AdminCurriculumAgeBandPage({
     <>
       <AdminPageHeader icon={Baby} title="연령 적합성 판정" description="age_band 미판정(NULL) 대기열 — 자산별 · 조회 전용" />
       <AdminScreenHelp screen="curriculum-age-band" className="-mt-3 mb-6" />
-      <nav aria-label="자산" className="mb-6 flex flex-wrap gap-2">
-        {TABS.map((t) => (
-          <Link
-            key={t.key}
-            href={`/admin/curriculum/age-band?asset=${t.key}`}
-            aria-current={t.key === tab.key ? 'page' : undefined}
-            className={`${CHIP} ${t.key === tab.key ? 'border-[var(--p)] bg-[var(--p-light)] text-[var(--t1)]' : 'border-[var(--bd)] text-[var(--t2)] hover:bg-[var(--bg2)]'}`}
-          >
-            {t.label}
-          </Link>
-        ))}
-      </nav>
+      <AgeBandTabs active={tab.key}/>
 
       {state.kind === 'missing' ? (
         <p className="rounded-[var(--r-md)] border border-dashed border-[var(--bd)] p-5 font-body text-[14px] text-[var(--t2)]">

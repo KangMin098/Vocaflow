@@ -10,6 +10,7 @@ import '@/components/kids/kids-course-trail.css'
 import '@/components/kids/kids-home-dock.css'
 import '@/components/kids/play-library.css'
 import { KidsUsageSession } from '@/components/kids/KidsUsage'
+import { PlayLocalRecordingsProvider } from '@/components/kids/PlayLocalRecordings'
 import { loadKidsAccount } from './_data/profiles'
 import { kidsRewardsEnabled, loadKidsRewards } from './_data/rewards-server'
 
@@ -28,5 +29,5 @@ export default async function KidsLayout({ children }: { children: React.ReactNo
   const account = await loadKidsAccount()
   if (!account.selectedId) return <div className="kids-root">{children}</div>
   const state = await loadKidsRewards(account.selectedId)
-  return <div className="kids-root"><KidsUsageSession key={account.selectedId} childId={account.selectedId} initialBudget={state.available ? state.timeBudget : null}>{children}</KidsUsageSession></div>
+  return <div className="kids-root"><PlayLocalRecordingsProvider key={account.selectedId} childId={account.selectedId}><KidsUsageSession key={account.selectedId} childId={account.selectedId} initialBudget={state.available ? state.timeBudget : null}>{children}</KidsUsageSession></PlayLocalRecordingsProvider></div>
 }

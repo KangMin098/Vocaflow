@@ -1,0 +1,100 @@
+// apps/web/src/components/kids/__tests__/play-spaces.test.tsx
+// @vitest-environment happy-dom
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { ExposureGame, PlaySpaces, type PlaySpacesProps } from '../PlaySpaces'
+import type { KidsWord } from '../contracts'
+import { PLAY_PICNIC_STORY } from '@/lib/play-content/stories'
+
+const audio = '/kids/media/test/word.wav'
+const words: KidsWord[] = [{ word: 'sun', ko: '해', kind: 'shape', value: 'sun', audio }, { word: 'moon', ko: '달', kind: 'shape', value: 'moon', audio }, { word: 'star', ko: '별', kind: 'shape', value: 'star', audio }, { word: 'box', ko: '상자', kind: 'shape', value: 'box', audio }]
+const play = vi.fn(), stop = vi.fn(), close = vi.fn()
+const props: PlaySpacesProps = { kind: 'words', words, books: [{ courseId: 'day-1', revision: '1', activity: { id: 'book', kind: 'book', instruction: '이야기 들어요.', instructionAudio: audio, pages: [{ image: '/kids/media/test/scene.webp', imageAlt: '소리 섬', audio, words: words.slice(0, 2), hotspots: [{ wordIndex: 0, x: 20, y: 40 }] }] } }], completedUnitIds: [], praise: [], play, stop, onClose: close }
+let host: HTMLDivElement, root: Root
+beforeEach(() => { host = document.createElement('div'); document.body.append(host); root = createRoot(host); play.mockClear(); stop.mockClear(); close.mockClear(); Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true }); HTMLDialogElement.prototype.showModal = function () { this.open = true }; HTMLDialogElement.prototype.close = function () { this.open = false } })
+afterEach(() => { act(() => root.unmount()); host.remove() })
+function render(node: React.ReactNode) { act(() => root.render(node)) }
+function button(label: string) { const element = Array.from(host.querySelectorAll<HTMLButtonElement>('button')).find(item => item.getAttribute('aria-label') === label); if (!element) throw new Error(`Missing ${label}`); return element }
+function click(label: string) { act(() => button(label).click()) }
+
+describe('separate learning spaces', () => {
+  it.each(['theater', 'chant', 'words', 'games', 'stickers', 'inbox'] as const)('%s opens an accessible nonempty space with gesture audio and home', kind => {
+    render(<PlaySpaces {...props} kind={kind} audioRecovery={<button aria-label="소리 다시 준비">소리</button>} />)
+    expect(host.querySelector('dialog')?.open).toBe(true)
+    expect(play).not.toHaveBeenCalled()
+    click('이 공간 안내 듣기'); expect(play).toHaveBeenCalledWith(`/kids/media/expansion/space-${kind}.wav`)
+    click('홈으로'); expect(stop).toHaveBeenCalled(); expect(close).toHaveBeenCalledOnce()
+    expect(button('소리 다시 준비')).toBeTruthy()
+  })
+  it('theater plays its authored narrative and opens local speaking without saving a course or book reward', () => {
+    render(<PlaySpaces {...props} words={PLAY_PICNIC_STORY.scenes.flatMap(scene => [...scene.words])} kind="theater" />); click('핍의 소풍 이야기 시작')
+    expect(host.querySelector('.play-story-frame')).toBeTruthy()
+    click('장면을 따라 말하기'); expect(button('장면 속 낱말 내 목소리로 말하기')).toBeTruthy()
+    click('다음 이야기 장면'); expect(host.querySelector('.play-story-dots')?.getAttribute('aria-label')).toBe('4개 장면 중 2번째')
+  })
+  it('does not expose a static narrative until every story word is server-vetted', () => {
+    render(<PlaySpaces {...props} kind="theater" />)
+    expect(host.querySelector('.play-story-theater')).toBeNull()
+    click('소리 섬 이야기 보기'); expect(host.querySelector('.kids-book-picture')).toBeTruthy()
+  })
+  it('dictionary uses approved pictures/audio and local speech, and returns to the same list', () => {
+    render(<PlaySpaces {...props} kind="words" />); click('해 낱말 카드')
+    expect(play).toHaveBeenLastCalledWith(audio)
+    expect(button('내 목소리 녹음')).toBeTruthy()
+    click('목록으로'); expect(button('해 낱말 카드')).toBeTruthy()
+  })
+  it('chant advances through words by rhythm taps without any mastery receipt', async () => {
+    render(<PlaySpaces {...props} kind="chant" />)
+    for (let i = 0; i < words.length; i++) click('박자에 맞춰 다음 낱말 듣기')
+    expect(host.querySelectorAll('[data-visited=true]')).toHaveLength(4)
+    await act(async () => button('다음 활동').click())
+    expect(close).toHaveBeenCalledOnce()
+  })
+  it('sticker count is derived from distinct completed unit ids only', () => {
+    render(<PlaySpaces {...props} kind="stickers" completedUnitIds={['unit-a', 'unit-a', 'unit-b']} />)
+    expect(host.querySelectorAll('[data-unit]')).toHaveLength(2)
+  })
+  it('mail marks opened only after one confirmed write and keeps retry available', async () => {
+    let resolve!: () => void
+    const open = vi.fn().mockRejectedValueOnce(new Error('offline')).mockImplementationOnce(() => new Promise<void>(done => { resolve = done }))
+    render(<PlaySpaces {...props} kind="inbox" praise={[{ id: 'message', kind: 'heart', openedAt: null, createdAt: '2026-12-08T00:00:00Z' }]} onOpenPraise={open} />)
+    await act(async () => button('새 칭찬 편지').click())
+    expect(host.querySelector('[data-opened=true]')).toBeNull()
+    await act(async () => { button('새 칭찬 편지').click(); button('새 칭찬 편지').click() })
+    expect(open).toHaveBeenCalledTimes(2)
+    await act(async () => resolve())
+    expect(host.querySelector('[data-opened=true]')).toBeTruthy()
+  })
+  it('a late mail response after closing plays no stale sound', async () => {
+    let resolve!: () => void
+    render(<PlaySpaces {...props} kind="inbox" praise={[{ id: 'message', kind: 'hug', openedAt: null, createdAt: '2026-12-08T00:00:00Z' }]} onOpenPraise={() => new Promise<void>(done => { resolve = done })} />)
+    click('새 칭찬 편지'); act(() => root.render(null)); await act(async () => resolve())
+    expect(play).not.toHaveBeenCalled()
+  })
+})
+
+describe('three independent exposure games', () => {
+  it('pairs hides unmatched pictures, keeps real pairs and requires all pairs before restart', () => {
+    render(<ExposureGame kind="pairs" words={words.slice(0, 2)} play={play} />)
+    expect(host.querySelectorAll('[data-face-up=false]')).toHaveLength(4)
+    click('1번째 카드'); click('4번째 카드')
+    expect(host.querySelectorAll('[data-matched=true]')).toHaveLength(2)
+    click('2번째 카드'); click('3번째 카드')
+    expect(host.querySelector('[data-finished=true]')).toBeTruthy()
+    click('같은 놀이 다시 하기'); expect(host.querySelectorAll('[data-face-up=false]')).toHaveLength(4)
+  })
+  it('a mismatched pair closes on the next distinct card without false matching', () => {
+    render(<ExposureGame kind="pairs" words={words.slice(0, 2)} play={play} />)
+    click('1번째 카드'); click('2번째 카드'); click('3번째 카드')
+    expect(host.querySelectorAll('[data-face-up=true]')).toHaveLength(1)
+    expect(host.querySelectorAll('[data-matched=true]')).toHaveLength(0)
+  })
+  it.each(['fishing', 'bingo'] as const)('%s uses an audio target and never advances on a wrong picture or repeat tap', kind => {
+    render(<ExposureGame kind={kind} words={words} play={play} />)
+    click('찾을 낱말 듣기'); expect(play).toHaveBeenCalledWith(audio)
+    click('달'); expect(host.querySelectorAll('[data-matched=true]')).toHaveLength(0)
+    click('해'); click('해'); expect(host.querySelectorAll('[data-matched=true]')).toHaveLength(1)
+    click('달'); click('별'); click('상자'); expect(host.querySelector('[data-finished=true]')).toBeTruthy()
+  })
+})

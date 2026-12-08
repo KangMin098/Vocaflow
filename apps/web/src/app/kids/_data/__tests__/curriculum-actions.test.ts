@@ -1,5 +1,5 @@
 // apps/web/src/app/kids/_data/__tests__/curriculum-actions.test.ts
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { LEGACY_PLAY_PATH, PLAY_APP_PATH } from '@/lib/brand'
@@ -26,6 +26,7 @@ let progress: CurriculumProgress[]
 const receipt = (score = 3): CurriculumQuizReceipt => ({ id: 'receipt', unit_id: authored.unitId, revision: authored.revision, attempt_no: 1, answers, score, assisted: false, submitted_at: '2026-12-07T01:00:00Z', support_answers: [], support_completed_at: null })
 
 describe('Kids curriculum bounded server mutations', () => {
+  afterEach(()=>{vi.unstubAllEnvs()})
   beforeEach(() => {
     vi.clearAllMocks()
     mocks.enabled.mockReturnValue(true)
@@ -46,6 +47,25 @@ describe('Kids curriculum bounded server mutations', () => {
     mocks.context.mockRejectedValue(new Error('ownership'))
     await expect(submitKidsUnitQuiz(child, authored.unitId, '1', 1, answers)).rejects.toThrow('ownership')
     expect(mocks.service).not.toHaveBeenCalled()
+  })
+  it('requires canonical raw activity response and server-grades it before atomic expansion progress',async()=>{
+    vi.stubEnv('PLAY_BUNDLES_ENABLED','1')
+    state={...state,status:'course',courseId:KIDS_COURSES[0].id,activityIndex:0}
+    const activity=KIDS_COURSES[0].activities[0]
+    await expect(saveKidsProgress(child,state.courseId!,'1',1)).rejects.toThrow()
+    expect(mocks.service).not.toHaveBeenCalled()
+    mocks.rpc.mockImplementation(async(_name:string,args:Record<string,unknown>)=>{progress=[{course_id:state.courseId!,revision:'1',ordinal:0,activity_index:Number(args.p_activity_index),completed_at:null}];return {error:null}})
+    await saveKidsProgress(child,state.courseId!,'1',1,{activityId:activity.id,kind:'listen',firstCorrect:true,assisted:true,firstResponse:['moon']})
+    expect(mocks.rpc).toHaveBeenCalledWith('play_curriculum_write',expect.objectContaining({p_answers:{activityId:activity.id,kind:'listen',firstResponse:['moon'],assisted:true,correct:false}}))
+  })
+  it('does not accept arbitrary child text or a bare cursor acknowledgement as an activity receipt',async()=>{
+    vi.stubEnv('PLAY_BUNDLES_ENABLED','1')
+    state={...state,status:'course',courseId:KIDS_COURSES[0].id,activityIndex:0}
+    const activity=KIDS_COURSES[0].activities[0]
+    await expect(saveKidsProgress(child,state.courseId!,'1',1,{activityId:activity.id,kind:'listen',firstCorrect:true,assisted:false,firstResponse:['private-free-text']})).rejects.toThrow()
+    expect(mocks.service).not.toHaveBeenCalled()
+    mocks.rpc.mockResolvedValue({error:null})
+    await expect(saveKidsProgress(child,state.courseId!,'1',1,{activityId:activity.id,kind:'listen',firstCorrect:true,assisted:false,firstResponse:['sun']})).rejects.toThrow('다시 확인')
   })
   it('checks the raw start/time gate even when a caller invokes progress directly', async () => {
     state = { ...state, status: 'course', courseId: KIDS_COURSES[0].id, activityIndex: 0 }

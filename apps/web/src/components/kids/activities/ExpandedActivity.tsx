@@ -1,0 +1,61 @@
+// apps/web/src/components/kids/activities/ExpandedActivity.tsx
+'use client'
+import { useRef, useState } from 'react'
+import { ArrowDown, ArrowRight, ArrowUp, Check, Ear, Equal, Music2, Paintbrush, RefreshCw, Volume2 } from 'lucide-react'
+import { KidsFigure } from '../KidsFigure'
+import { expectedActivityResponse, type KidsAttempt } from '../contracts'
+import type { KidsActivityProps } from './types'
+import { Next } from './Next'
+
+type Expanded = Exclude<KidsActivityProps['activity'], { kind: 'listen' | 'initial' | 'trace' | 'repeat' | 'book' }>
+
+/** Practice feedback never replaces server grading of the frozen first response. */
+export function ExpandedActivity({ activity, play, onComplete, onFeedback }: KidsActivityProps & { activity: Expanded }) {
+  const expected = expectedActivityResponse(activity)
+  const [response, setResponse] = useState<string[]>([])
+  const responseRef = useRef<string[]>([])
+  const firstResponse = useRef<string[] | null>(null)
+  const firstCorrect = useRef<boolean | null>(null)
+  const misses = useRef(0)
+  const solvedRef = useRef(false)
+  const [solved, setSolved] = useState(false)
+  const [mistakes, setMistakes] = useState(0)
+  const [visited, setVisited] = useState<string[]>([])
+  const [active, setActive] = useState<string | null>(null)
+  const [color, setColor] = useState<string | null>(null)
+  const beat = useRef(0)
+  const exposure = activity.kind === 'picture-card' || activity.kind === 'chant'
+  function choose(value: string) {
+    if (solvedRef.current || !expected) return
+    const next = [...responseRef.current, value]
+    responseRef.current = next; setResponse(next); setActive(value)
+    // An order question is one complete response, not several independently scored taps.
+    if (next.length < expected.length) return
+    const correct = next.every((entry, index) => entry === expected[index])
+    if (firstResponse.current === null) { firstResponse.current = [...next]; firstCorrect.current = correct }
+    if (correct) { solvedRef.current = true; setSolved(true); onFeedback?.('correct') }
+    else { misses.current += 1; setMistakes(misses.current); responseRef.current = []; setResponse([]); onFeedback?.(misses.current >= 2 ? 'help' : 'retry'); play(activity.instructionAudio) }
+  }
+  function finish() {
+    const attempt: KidsAttempt = { activityId: activity.id, kind: activity.kind, firstCorrect: exposure || activity.kind === 'picture-match' || activity.kind === 'word-bingo' ? null : firstCorrect.current, assisted: misses.current >= 2 }
+    if (firstResponse.current) attempt.firstResponse = [...firstResponse.current]
+    return onComplete(attempt)
+  }
+  function visit(word: { word: string; audio: string }) { setActive(word.word); play(word.audio); setVisited(previous => previous.includes(word.word) ? previous : [...previous, word.word]) }
+  const target = 'target' in activity ? activity.target : 'sequence' in activity ? activity.sequence[Math.min(response.length, activity.sequence.length - 1)] : null
+  return <div className={`kids-activity-board play-expanded play-${activity.kind}`} data-kind={activity.kind} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>
+    {target && <button className="kids-prompt" aria-label="문제 소리 다시 듣기" onClick={() => play(target.audio)}><span className="kids-card-art" aria-hidden="true">{activity.kind === 'picture-match' || activity.kind === 'word-find' ? <KidsFigure word={target} size={140} /> : <Ear size={68} />}</span><Volume2 size={30} /></button>}
+    {'sequence' in activity && <div className="play-sequence" role="list" aria-label="고른 순서">{activity.sequence.map((_, index) => <span key={index} role="listitem" data-filled={index < response.length} aria-label={`${index + 1}번째 ${index < response.length ? '골랐어요' : '기다려요'}`}>{index < response.length ? <Check /> : <i />}</span>)}</div>}
+    {activity.kind === 'listen-order' && <div className="play-sound-sequence">{activity.sequence.map((word, index) => <button key={word.word} className="kids-button" aria-label={`${index + 1}번째 소리 듣기`} onClick={() => play(word.audio)}><Ear /><span aria-hidden="true">{index + 1}</span></button>)}</div>}
+    {'choices' in activity && <div className={activity.kind === 'listen-find' ? 'play-find-scene' : activity.kind === 'word-bingo' ? 'play-bingo-grid' : 'kids-choices'}>{activity.choices.map((word, index) => <button key={word.word} className={`kids-answer ${mistakes >= 2 && expected?.[response.length] === word.word ? 'kids-hint' : ''}`} data-choice-state={solved && expected?.includes(word.word) ? 'solved' : response.includes(word.word) ? 'picked' : 'idle'} disabled={solved || response.includes(word.word)} aria-label={word.ko} onClick={() => { choose(word.word); if (activity.kind === 'picture-match' || activity.kind === 'word-bingo' || activity.kind === 'word-find') play(word.audio) }}>
+      {activity.kind === 'listen-move' && <span className="play-move-direction" aria-hidden="true">{index % 3 === 0 ? <ArrowUp /> : index % 3 === 1 ? <ArrowRight /> : <ArrowDown />}</span>}<span className="kids-card-art" aria-hidden="true"><KidsFigure word={word} size={125} /></span>{(solved || response.includes(word.word)) && <Check aria-hidden="true" />}
+    </button>)}</div>}
+    {activity.kind === 'listen-move' && <div className="play-move-track" aria-hidden="true"><span className="play-moved-token" data-moved={!!active} style={{ left: active ? `${15 + activity.choices.findIndex(word => word.word === active) * (70 / Math.max(1, activity.choices.length - 1))}%` : '50%' }}>{solved ? <Check size={50} /> : <ArrowRight size={50} />}</span></div>}
+    {activity.kind === 'listen-color' && <><div className="play-color-canvas" style={{ backgroundColor: color ?? '#fffdf1' }} data-painted={!!color} aria-hidden="true"><KidsFigure word={activity.target} size={165} /><Paintbrush size={40} /></div><div className="kids-choices">{activity.palette.map((paint, index) => <button key={paint.id} className={`kids-answer play-paint ${mistakes >= 2 && paint.id === activity.answer ? 'kids-hint' : ''}`} style={{ backgroundColor: paint.color }} disabled={solved} aria-label={`${paint.ko} 물감`} onClick={() => { setColor(paint.color); choose(paint.id) }}><Paintbrush size={48} /><span className="play-paint-mark" aria-hidden="true">{Array.from({ length: index + 1 }, (_, mark) => <i key={mark} />)}</span></button>)}</div></>}
+    {activity.kind === 'sound-compare' && <><div className="play-sound-pair">{activity.pair.map((word, index) => <button key={index} className="kids-button" aria-label={`${index + 1}번째 소리 듣기`} onClick={() => play(word.audio)}><Ear size={46} /><span aria-hidden="true">{index + 1}</span></button>)}</div><div className="kids-choices"><button className="kids-answer" aria-label="같은 소리" disabled={solved} onClick={() => choose('same')}><Equal size={70} /><span aria-hidden="true">● ●</span></button><button className="kids-answer" aria-label="다른 소리" disabled={solved} onClick={() => choose('different')}><RefreshCw size={70} /><span aria-hidden="true">● ▲</span></button></div></>}
+    {exposure && <div className="play-exposure-cards" role="list" aria-label={activity.kind === 'chant' ? '박자에 맞춰 낱말 말하기' : '그림 낱말 만나기'}>{activity.words.map(word => <button key={word.word} role="listitem" className="kids-answer" data-active={active === word.word} data-visited={visited.includes(word.word)} aria-label={`${word.ko} 듣기`} onClick={() => visit(word)}><span className="kids-card-art" aria-hidden="true">{activity.kind === 'picture-card' && active === word.word ? <span className="play-card-word">{word.word}</span> : <KidsFigure word={word} size={140} />}</span>{activity.kind === 'chant' ? <Music2 aria-hidden="true" /> : <Volume2 aria-hidden="true" />}{visited.includes(word.word) && <Check aria-hidden="true" />}</button>)}</div>}
+    {activity.kind === 'chant' && <button className="kids-button play-chant-beat" aria-label="박자에 맞춰 다음 낱말 듣기" onClick={() => { visit(activity.words[beat.current % activity.words.length]); beat.current += 1 }}><Music2 size={42} /></button>}
+    <p className="kids-sr" role="status">{solved ? '찾았어요. 다음 화살표를 눌러요.' : mistakes ? '다시 듣고 해 봐요.' : activity.instruction}</p>
+    <div className="kids-response-dock">{(solved || exposure && visited.length === activity.words.length) && <Next onClick={finish} />}</div>
+  </div>
+}

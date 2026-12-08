@@ -342,7 +342,7 @@ export const OPS_HELP: HelpRegistry = {
   users: {
     title: '학습자·보호자 — 계정 목록',
     screen: {
-      summary: '가입 계정을 구간·학년·칸·목적·진단 여부와 함께 훑는 조회 전용 목록. 구간 칩과 검색으로 좁힌다.',
+      summary: '가입 계정을 구간·학년·칸·목적·진단 여부와 함께 훑는 조회 전용 목록. Play 블록은 실제 자녀 프로필과 연결 보호자·가입 시 동의 표시를 별도로 집계한다.',
       fields: [
         {
           label: '구간 칩(전체·미취학·초등·중등·고등·일반)',
@@ -370,6 +370,7 @@ export const OPS_HELP: HelpRegistry = {
           label: '구독·제재 KPI',
           detail: '집계할 테이블이 없어 값 대신 — 로 둔다. 0 이 아니다.',
         },
+        { label: 'everyEn Play 원기록', detail: 'kids_child_profiles 전체를 끝까지 읽어 자녀·고유 보호자·동의 표시 건수를 센다. 내부·테스트 계정을 포함한 수치이며 검증 외부 이용자 지표에 합치지 않는다. 조회 실패는 0명이 아니다.' },
       ],
       cautions: [
         '조회 전용이다 — 제재·플랜 변경·초대 같은 조치는 이 화면에 없다.',
@@ -386,13 +387,13 @@ export const OPS_HELP: HelpRegistry = {
   'users-guardians': {
     title: '보호자 연결',
     screen: {
-      summary: '보호자 계정과 자녀 계정의 연결(guardian_links)을 최신순으로 보는 조회 전용 표.',
+      summary: '기존 계정 연결(guardian_links)과 Play 자녀 프로필의 보호자 연결을 같은 화면에서 각각 확인한다. Play 최근 목록에는 식별자 앞 8자와 생성·동의 표시 시각만 나온다.',
       fields: [
         { label: '상태', detail: '확인 대기 · 확인됨 · 해제됨. «확인됨» 은 확인 절차를 거친 연결만이며 확인 시각이 함께 있다.' },
         { label: '보호자·자녀', detail: '닉네임과 계정 ID 앞 8자. 전체 ID·이메일은 올리지 않는다.' },
       ],
       cautions: [
-        '보호자 가입 흐름이 아직 열리지 않아 비어 있을 수 있다 — 비어 있는 것과 조회 실패는 문구가 다르다.',
+        'Play 프로필은 별도 kids_child_profiles 원기록이다. guardian_links 표가 비어 있어도 Play 가입이 없다는 뜻은 아니다. 가입 시 동의 표시는 법정대리인 신원 확인이 아니다.',
         '열람은 audit_logs 에 남는다(view.guardians).',
       ],
       seeAlso: [{ label: '계정 목록', href: '/admin/users' }],
@@ -401,12 +402,12 @@ export const OPS_HELP: HelpRegistry = {
   'users-consents': {
     title: '동의 기록',
     screen: {
-      summary: '계정별 동의 항목·버전과 철회 시각(user_consents)을 최신순으로 보는 조회 전용 표.',
+      summary: '계정별 동의 이력(user_consents)과 Play 프로필 가입 시 동의 표시를 각각 확인한다. 두 출처를 하나의 법적 동의 증빙으로 합치지 않는다.',
       fields: [
         { label: '동의한 사람', detail: '만 14세 미만은 보호자가 대신 동의하므로 계정과 다를 수 있다.' },
         { label: '철회 시각', detail: '비어 있으면 «유지 중». 철회돼도 행은 지워지지 않고 이력으로 남는다.' },
       ],
-      cautions: ['동의 화면이 아직 열리지 않아 비어 있을 수 있다.', '열람은 audit_logs 에 남는다(view.consents).'],
+      cautions: ['Play guardian_consent_at은 계정 소유자의 동의 표시이며 별도 서명 문서·철회 이력·법정대리인 확인을 뜻하지 않는다.', '열람은 audit_logs 에 남는다(view.consents).'],
       seeAlso: [{ label: '계정 목록', href: '/admin/users' }],
     },
   },
@@ -620,12 +621,22 @@ OPS_HELP.settings = {
 OPS_HELP.analytics = {
   title: '활동 분석',
   screen: {
-    summary: '가입·활동과 리텐션·교사 퍼널을 같은 화면에서 확인합니다. 작업 홈은 요약과 이 화면의 링크만 제공합니다.',
+    summary: '가입·리텐션·교사 퍼널과 Play 종류별 원기록을 확인합니다. Play 누적 영수증은 내부·테스트 계정을 포함하며 검증 외부 학습자 지표와 별도로 표시합니다.',
     when: '공급량과 별개로 실제 학습 이용과 재방문을 살필 때.',
-    fields: [{ label: '조회 실패', detail: '집계를 읽지 못하면 원인을 표시합니다. 미연결·조회 실패를 실측 0으로 바꾸지 않습니다.' }],
+    fields: [{ label: '조회 실패', detail: '집계를 읽지 못하면 원인을 표시합니다. 미연결·조회 실패를 실측 0으로 바꾸지 않습니다.' },{label:'Play 첫 퀴즈·보충·노출',detail:'첫 시도이면서 무도움인 퀴즈와 assisted 재시도를 따로 셉니다. 코스·그림책·게임·이용 구간의 합계를 숙달이나 집중 시간으로 해석하지 않습니다. 새 영수증 표가 미적용이면 그 항목은 조회 실패입니다.'}],
     cautions: ['리텐션의 계정 분류와 최소 분모 조건을 유지합니다. 메뉴 재구성이 외부 학습자 효과를 입증하지는 않습니다.'],
   },
 }
+OPS_HELP.reports = {
+  title:'원기록 리포트',
+  screen:{
+    summary:'Play 보호자·자녀 원기록과 코스·퀴즈·활동·완독·이용·배치·승급 영수증을 누적 건수로 확인하는 조회 화면입니다.',
+    when:'콘텐츠 생산량과 실제 기록의 발생 여부를 대조하고, 도움 없는 평가와 보충·노출을 구별할 때.',
+    fields:[{label:'전체 계정 누적',detail:'내부·합성·미분류 계정이 포함됩니다. 실사용 검증이나 학습 효과의 분모로 쓰지 않습니다.'},{label:'조회 실패',detail:'정확한 count가 없거나 출처를 읽지 못한 칸은 0으로 채우지 않습니다. 나머지 출처는 독립적으로 표시합니다.'}],
+    cautions:['첫 무도움 퀴즈 시도 수는 숙달 낱말 수가 아닙니다. 게임·재생·책 듣기·보충·이용 구간은 노출 원기록입니다.','보호자 동의 표시는 계정 소유자의 가입 시 확인이며 법정대리인 신원·서명 문서 확인과 구별합니다.'],
+    seeAlso:[{label:'보호자·자녀',href:'/admin/users/guardians'},{label:'활동 분석',href:'/admin/analytics'},{label:'Play 콘텐츠 조립',href:'/admin/play'}],
+  },
+}
 OPS_HELP.dashboard.title = '작업 홈'
-OPS_HELP.dashboard.screen.summary = '실패와 검토 대기, 최근 변경을 확인한 뒤 해당 작업면으로 이동합니다. 상세 활동 분석과 연구 자료를 이 화면에 반복하지 않습니다.'
+OPS_HELP.dashboard.screen.summary = '실패와 검토 대기, 최근 변경을 확인한 뒤 해당 작업면으로 이동합니다. Play는 최근 수정 초안 최대 50건의 실제 제목·개정·상태를 보여 주며 아이 적합성 반려는 연령 판정 탭에서 재검토합니다. 조회 실패는 0건으로 표시하지 않습니다. 상세 활동 분석과 연구 자료를 이 화면에 반복하지 않습니다.'
 OPS_HELP.vocabulary.title = '사전'

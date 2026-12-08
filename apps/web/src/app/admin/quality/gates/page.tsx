@@ -17,6 +17,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 
 import { GateCheckClient, type BookOpt, type ArticleOpt } from './GateCheckClient'
 import { GlobalGatesClient } from './GlobalGatesClient'
+import { PlayQualityWorkbench } from '../PlayQualityWorkbench'
 
 export const metadata = {
   title: '품질 게이트 — Admin',
@@ -36,7 +37,7 @@ export const dynamic = 'force-dynamic'
  *    그래서 SSR 에서 아예 뺐다: 전역 게이트는 **버튼을 눌러야** 돈다(`actions.ts`).
  *    덤으로 낭비도 사라졌다 — 콘텐츠별 체크만 하러 온 사람이 매번 50초를 치르지 않는다.
  */
-export default async function AdminGatesPage() {
+export default async function AdminGatesPage({ searchParams }: { searchParams?: { draft?: string } } = {}) {
   // admin 게이트(dev-bypass 처리) 후 service-role 클라이언트로 미발행(ready/queued) 콘텐츠까지 조회
   // — RLS(anyone_read_published_safe)가 dev-bypass anon 세션에서 미발행을 차단하므로.
   await requireAdmin('/admin/quality/gates')
@@ -57,6 +58,7 @@ export default async function AdminGatesPage() {
       <AdminScreenHelp screen="quality-gates" className="-mt-4" />
 
       <GlobalGatesClient />
+      <PlayQualityWorkbench mode="gates" initialDraftId={searchParams?.draft ?? null} />
 
       <Suspense fallback={<ContentCheckSkeleton />}>
         <ContentCheck />

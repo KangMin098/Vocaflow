@@ -4,12 +4,18 @@ import type { KidWord } from '@/lib/play-kid/drawables'
 /** Content is published only after dictionary, illustration and recorded voice review. */
 export type KidsWord = KidWord & { audio: string; picture?: { src: string; x: number; y: number; columns: 4; rows: 4 } }
 type ActivityBase = { id: string; instruction: string; instructionAudio: string }
+type ActivityKinds<K extends string, P> = { [Key in K]: ActivityBase & { kind: Key } & P }[K]
 export type KidsActivity =
   | (ActivityBase & { kind: 'listen'; target: KidsWord; choices: KidsWord[] })
   | (ActivityBase & { kind: 'trace'; letter: string; letterAudio: string })
   | (ActivityBase & { kind: 'initial'; target: KidsWord; choices: { letter: string; audio: string }[]; answer: string })
   | (ActivityBase & { kind: 'repeat'; target: KidsWord })
-  | (ActivityBase & { kind: 'book'; pages: { image: string; imageAlt: string; audio: string; wordArt?: boolean; words: KidsWord[]; hotspots: { wordIndex: number; x: number; y: number }[] }[] })
+  | ActivityKinds<'listen-find' | 'listen-move' | 'word-find', { target: KidsWord; choices: KidsWord[] }>
+  | ActivityKinds<'listen-order' | 'picture-match' | 'word-bingo', { sequence: KidsWord[]; choices: KidsWord[] }>
+  | (ActivityBase & { kind: 'listen-color'; target: KidsWord; palette: { id: string; color: string; audio: string; ko: string }[]; answer: string })
+  | (ActivityBase & { kind: 'sound-compare'; pair: [KidsWord, KidsWord] })
+  | ActivityKinds<'picture-card' | 'chant', { words: KidsWord[] }>
+  | (ActivityBase & { kind: 'book'; ageBand?: 'kids'; pages: { image: string; imageAlt: string; audio: string; wordArt?: boolean; words: KidsWord[]; hotspots: { wordIndex: number; x: number; y: number }[] }[] })
 
 export interface KidsCourse {
   id: string
@@ -30,10 +36,14 @@ export interface KidsUnitQuiz { id: string; unitId: string; revision: string; qu
 export interface KidsProfile { id: string; name: string; avatar: 'seed' | 'shell' | 'leaf' }
 export interface KidsBookPosition { readId: string; pageIndex: number }
 export type KidsAvailability = { course: KidsCourse | null; reason: 'ready' | 'content_pending' | 'source_unavailable' }
-export type KidsAttempt = { activityId: string; kind: KidsActivity['kind']; firstCorrect: boolean | null; assisted: boolean }
+export type KidsAttempt = { activityId: string; kind: KidsActivity['kind']; firstCorrect: boolean | null; assisted: boolean; firstResponse?: string[] }
 
 export function activityWords(activity: KidsActivity): KidsWord[] {
-  if (activity.kind === 'listen') return [activity.target, ...activity.choices]
+  if (activity.kind === 'listen' || activity.kind === 'listen-find' || activity.kind === 'listen-move' || activity.kind === 'word-find') return [activity.target, ...activity.choices]
+  if (activity.kind === 'listen-order' || activity.kind === 'picture-match' || activity.kind === 'word-bingo') return [...activity.sequence, ...activity.choices]
+  if (activity.kind === 'listen-color') return [activity.target]
+  if (activity.kind === 'sound-compare') return activity.pair
+  if (activity.kind === 'picture-card' || activity.kind === 'chant') return activity.words
   if (activity.kind === 'initial' || activity.kind === 'repeat') return [activity.target]
   if (activity.kind === 'book') return activity.pages.flatMap(page => page.words)
   return []
@@ -45,7 +55,7 @@ export function isKidsAsset(value: string): boolean {
 }
 
 export function courseAssets(course: KidsCourse): string[] {
-  return [...new Set([course.welcomeAudio, course.completeAudio, ...course.activities.flatMap(activity => [activity.instructionAudio, ...activityWords(activity).flatMap(word => [word.audio, ...(word.picture ? [word.picture.src] : [])]), ...(activity.kind === 'trace' ? [activity.letterAudio] : activity.kind === 'initial' ? activity.choices.map(choice => choice.audio) : activity.kind === 'book' ? activity.pages.flatMap(page => [page.image, page.audio]) : [])])])]
+  return [...new Set([course.welcomeAudio, course.completeAudio, ...course.activities.flatMap(activity => [activity.instructionAudio, ...activityWords(activity).flatMap(word => [word.audio, ...(word.picture ? [word.picture.src] : [])]), ...(activity.kind === 'trace' ? [activity.letterAudio] : activity.kind === 'initial' ? activity.choices.map(choice => choice.audio) : activity.kind === 'listen-color' ? activity.palette.map(color => color.audio) : activity.kind === 'book' ? activity.pages.flatMap(page => [page.image, page.audio]) : [])])])]
 }
 
 export function isKidsWordReady(word: KidsWord, safeWords: ReadonlySet<string>): boolean {
@@ -64,18 +74,33 @@ export function isQuizReady(quiz: KidsUnitQuiz, safeWords: ReadonlySet<string>):
 }
 
 export function isCourseReady(course: KidsCourse, safeWords: ReadonlySet<string>): boolean {
-  if (!course.id || !course.revision || course.activities.length !== 5) return false
-  const kinds = new Set(course.activities.map(activity => activity.kind))
-  if (kinds.size !== 5 || !isKidsAsset(course.welcomeAudio) || !isKidsAsset(course.completeAudio)) return false
+  if (!course.id || !course.revision || course.activities.length < 5 || course.activities.length > 7 || new Set(course.activities.map(activity => activity.id)).size !== course.activities.length) return false
+  if (!isKidsAsset(course.welcomeAudio) || !isKidsAsset(course.completeAudio)) return false
   return course.activities.every(activity => {
-    if (!isKidsAsset(activity.instructionAudio)) return false
+    if (!activity.id || !isKidsAsset(activity.instructionAudio)) return false
     if (!activityWords(activity).every(word => isKidsWordReady(word, safeWords))) return false
     switch (activity.kind) {
-      case 'listen': return activity.choices.length >= 2 && activity.choices.length <= 4 && new Set(activity.choices.map(word => word.word)).size === activity.choices.length && activity.choices.some(word => word.word === activity.target.word)
+      case 'listen': case 'listen-find': case 'listen-move': case 'word-find': return activity.choices.length >= 2 && activity.choices.length <= 4 && new Set(activity.choices.map(word => word.word)).size === activity.choices.length && activity.choices.some(word => word.word === activity.target.word)
+      case 'listen-order': case 'picture-match': case 'word-bingo': return activity.sequence.length >= 2 && activity.sequence.length <= 4 && new Set(activity.sequence.map(word => word.word)).size === activity.sequence.length && activity.choices.length >= activity.sequence.length && activity.choices.length <= 4 && new Set(activity.choices.map(word => word.word)).size === activity.choices.length && activity.sequence.every(word => activity.choices.some(choice => choice.word === word.word))
+      case 'listen-color': return activity.palette.length >= 2 && activity.palette.length <= 4 && new Set(activity.palette.map(color => color.id)).size === activity.palette.length && activity.palette.some(color => color.id === activity.answer) && activity.palette.every(color => !!color.id && /^#[a-fA-F0-9]{6}$/.test(color.color) && isKidsAsset(color.audio))
+      case 'sound-compare': return activity.pair.length === 2
+      case 'picture-card': case 'chant': return activity.words.length >= 2 && activity.words.length <= 4 && new Set(activity.words.map(word => word.word)).size === activity.words.length
       case 'trace': return /^[A-Z]$/.test(activity.letter) && isKidsAsset(activity.letterAudio)
       case 'initial': return activity.choices.length >= 2 && activity.choices.length <= 4 && activity.answer === activity.target.word[0]?.toUpperCase() && new Set(activity.choices.map(choice => choice.letter)).size === activity.choices.length && activity.choices.some(choice => choice.letter === activity.answer) && activity.choices.every(choice => /^[A-Z]$/.test(choice.letter) && isKidsAsset(choice.audio))
       case 'repeat': return true
       case 'book': return activity.pages.length > 0 && activity.pages.every(page => page.words.length > 0 && isKidsAsset(page.image) && isKidsAsset(page.audio) && page.hotspots.length > 0 && page.hotspots.every(spot => Number.isInteger(spot.wordIndex) && spot.wordIndex >= 0 && spot.wordIndex < page.words.length && Number.isFinite(spot.x) && Number.isFinite(spot.y) && spot.x >= 10 && spot.x <= 90 && spot.y >= 10 && spot.y <= 90))
     }
   })
+}
+
+/** Server grades this against the immutable first response; client feedback is practice only. */
+export function expectedActivityResponse(activity: KidsActivity): string[] | null {
+  switch (activity.kind) {
+    case 'listen': case 'listen-find': case 'listen-move': case 'word-find': return [activity.target.word]
+    case 'initial': return [activity.answer]
+    case 'listen-order': case 'picture-match': case 'word-bingo': return activity.sequence.map(word => word.word)
+    case 'listen-color': return [activity.answer]
+    case 'sound-compare': return [activity.pair[0].word === activity.pair[1].word ? 'same' : 'different']
+    default: return null
+  }
 }

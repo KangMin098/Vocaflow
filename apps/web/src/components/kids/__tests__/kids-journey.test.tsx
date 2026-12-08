@@ -70,6 +70,14 @@ beforeEach(() => {
 afterEach(async () => { if (root) await act(async () => root?.unmount()); root = null; host?.remove(); vi.restoreAllMocks(); vi.useRealTimers() })
 
 describe('Kids island journey', () => {
+  it.each([6, 7])('renders %i different activity positions without overlapping the last two nodes', async count => {
+    const expanded = { ...course, activities: Array.from({ length: count }, (_, index) => ({ ...course.activities[index % course.activities.length], id: `step-${index}` })) }
+    await render(<KidsJourney course={expanded} cursor={count - 1} known play={vi.fn()} />)
+    const nodes = Array.from(host.querySelectorAll<HTMLElement>('.kids-journey-stop'))
+    expect(nodes).toHaveLength(count)
+    expect(new Set(nodes.map(node => node.style.getPropertyValue('--node-x'))).size).toBe(count)
+    expect(host.querySelector('ol')?.getAttribute('aria-label')).toBe(`오늘 코스의 ${count}개 활동`)
+  })
   it('sends one profile creation for batched submits and freezes its fields until acknowledgement', async () => {
     let finish!: () => void
     const create = vi.fn(() => new Promise<void>(resolve => { finish = resolve }))
@@ -222,7 +230,8 @@ describe('Kids island journey', () => {
     expect(control('이어할 위치 다시 저장')).not.toBeNull()
     expect(host.querySelector('.kids-reward-stars')).toBeNull()
     await click('이어할 위치 다시 저장')
-    expect(save.mock.calls).toEqual([[1], [1]])
+    const submitted = { activityId: 'listen', kind: 'listen', firstCorrect: true, assisted: false, firstResponse: ['sun'] }
+    expect(save.mock.calls).toEqual([[1, submitted], [1, submitted]])
     expect(host.querySelector('.kids-progress')?.getAttribute('aria-label')).toBe('5개 활동 중 2번째')
     expect(host.querySelector('[data-testid="kids-activity-invitation"]')?.getAttribute('data-kind')).toBe('trace')
   })

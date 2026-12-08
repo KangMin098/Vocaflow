@@ -33,8 +33,12 @@ import { VRL_HELP } from './vrl'
 import { WORKFLOW_HELP } from './workflow'
 import { LEARNING_MAP_HELP } from './learning-map'
 import { CURRICULUM_HELP } from './curriculum'
+import { PLAY_HELP } from './play'
+import { PLAY_PLATFORM_HELP } from './play-platform'
 
 export const HELP_REGISTRY: HelpRegistry = {
+  ...PLAY_PLATFORM_HELP,
+  ...PLAY_HELP,
   ...LEARNING_MAP_HELP,
   ...CURRICULUM_HELP,
   ...WORKFLOW_HELP,

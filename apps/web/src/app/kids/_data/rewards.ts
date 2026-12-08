@@ -17,9 +17,9 @@ export interface KidsUsageReceipt { session_id: string; sequence: number; active
 export interface KidsGuardianSettings { daily_limit: DailyLimit; equipped: Partial<Record<RoomSlot, string>> }
 export interface KidsTimeBudget { limitMinutes: DailyLimit; usedSeconds: number; remainingSeconds: number; limitReached: boolean; mayStartCourse: boolean; mayContinueCourse: boolean; mayStartFreeActivity: boolean }
 export interface KidsReportPeriod { from: string; to: string; activeSeconds: number; completedCourses: number; finishedBooks: number; unitPasses: number; exposedWords: string[]; independentCorrectWords: string[] }
-export interface KidsGuardianReport { today: KidsReportPeriod; lastWeek: KidsReportPeriod; currentWords: string[]; nextWords: string[]; exposureOnly: true }
+export interface KidsGuardianReport { today: KidsReportPeriod; lastWeek: KidsReportPeriod; month?: KidsReportPeriod; calendar?: { date: string; completedCourses: number; finishedBooks: number; activeSeconds: number }[]; bookReadCounts?: Record<string,number>; currentWords: string[]; nextWords: string[]; exposureOnly: true }
 export interface KidsRewardsState { available: boolean; earnedStars: number; spentStars: number; balance: number; purchasedItemIds: string[]; equipped: Partial<Record<RoomSlot, string>>; items: typeof ROOM_ITEMS; timeBudget: KidsTimeBudget; report: KidsGuardianReport }
-export interface KidsRewardInput { courses: readonly KidsCourse[]; progress: readonly CurriculumProgress[]; quizzes: readonly CurriculumQuizReceipt[]; books: readonly KidsBookReceipt[]; purchases: readonly KidsPurchaseReceipt[]; usage: readonly KidsUsageReceipt[]; starts: readonly KidsCourseStart[]; settings: KidsGuardianSettings | null; curriculum: KidsCurriculumState; quizKeys: readonly { unitId: string; questions: readonly { id: string; answer: string }[] }[] }
+export interface KidsRewardInput { courses: readonly KidsCourse[]; progress: readonly CurriculumProgress[]; quizzes: readonly CurriculumQuizReceipt[]; books: readonly KidsBookReceipt[]; purchases: readonly KidsPurchaseReceipt[]; usage: readonly KidsUsageReceipt[]; starts: readonly KidsCourseStart[]; settings: KidsGuardianSettings | null; curriculum: KidsCurriculumState; quizKeys: readonly { unitId: string; revision?: string; questions: readonly { id: string; answer: string }[] }[] }
 
 const DAY_MS = 86400000
 const KST_MS = 9 * 3600000
@@ -31,8 +31,8 @@ const words = (course: KidsCourse | undefined): string[] => course ? [...new Set
 export function kidsBookIdentity(course: KidsCourse): { bookId: string; pages: number } {
   const book = course.activities.find(activity => activity.kind === 'book')
   const unit = course.unitId
-  const bookId = course.id === 'sun-moon-v0-01' ? 'sun-moon' : unit && ['sky-things', 'colors', 'numbers', 'animals'].includes(unit) ? unit : null
-  if (!bookId || !book || ![1, 5].includes(book.pages.length)) throw new Error('Unknown Kids book')
+  const bookId = course.id === 'sun-moon-v0-01' ? 'sun-moon' : unit && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$/.test(unit) ? unit : null
+  if (!bookId || !book || book.pages.length < 1 || book.pages.length > 100) throw new Error('Unknown Kids book')
   return { bookId, pages: book.pages.length }
 }
 
@@ -100,14 +100,22 @@ export function projectKidsRewards(input: KidsRewardInput, now: Date): KidsRewar
     const bookWords = bookRows.flatMap(row => courses.find(course => course.id === row.course_id)?.activities.filter(activity => activity.kind === 'book').flatMap(activityWords).map(word => word.word) ?? [])
     const exposedWords = [...new Set([...courseRows.flatMap(row => words(courses.find(course => course.id === row.course_id))), ...bookWords])]
     const independentCorrectWords = [...new Set(quizzes.filter(row => row.attempt_no === 1 && row.assisted === false && included(row.submitted_at)).flatMap(row => {
-      const keys = input.quizKeys.find(quiz => quiz.unitId === row.unit_id)?.questions ?? []
+      const keys = input.quizKeys.find(quiz => quiz.unitId === row.unit_id && (!quiz.revision || quiz.revision===row.revision))?.questions ?? []
       return row.answers.flatMap(answer => keys.some(key => key.id === answer.questionId && key.answer === answer.choiceWord) ? [answer.choiceWord] : [])
     }))]
     return { from, to, activeSeconds: usageSeconds(usage, from, to), completedCourses: new Set(courseRows.map(row => row.course_id)).size, finishedBooks: bookRows.length, unitPasses: [...firstPass.values()].filter(row => included(row.submitted_at)).length, exposedWords, independentCorrectWords }
   }
   const index = courses.findIndex(course => course.id === curriculum.courseId)
+  const monthStart=`${today.slice(0,7)}-01`
+  const calendar=Array.from({length:Number(today.slice(-2))},(_,index)=>{
+    const date=`${today.slice(0,7)}-${String(index+1).padStart(2,'0')}`,day=period(date,date)
+    return {date,completedCourses:day.completedCourses,finishedBooks:day.finishedBooks,activeSeconds:day.activeSeconds}
+  })
+  const bookReadCounts:Record<string,number>={}
+  // Every finished read is counted; stars still deduplicate a book within one KST day.
+  for(const row of books) if(row.completed_at) bookReadCounts[row.book_id]=(bookReadCounts[row.book_id]??0)+1
   return { available: true, earnedStars, spentStars, balance: earnedStars - spentStars, purchasedItemIds, equipped, items: ROOM_ITEMS, timeBudget,
-    report: { today: period(today, today), lastWeek: period(week.from, week.to), currentWords: words(courses[index]), nextWords: index >= 0 ? words(courses[index + 1]) : [], exposureOnly: true } }
+    report: { today: period(today, today), lastWeek: period(week.from, week.to), month:period(monthStart,today),calendar,bookReadCounts,currentWords: words(courses[index]), nextWords: index >= 0 ? words(courses[index + 1]) : [], exposureOnly: true } }
 }
 
 export function unavailableKidsRewards(now: Date): KidsRewardsState {

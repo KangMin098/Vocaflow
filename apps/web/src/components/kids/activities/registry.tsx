@@ -1,0 +1,39 @@
+// apps/web/src/components/kids/activities/registry.tsx
+'use client'
+import { BookOpen, Ear, Grid2X2, Hand, Images, Link2, Mic, Music2, Paintbrush, Pencil, Search, Shuffle, Volume2 } from 'lucide-react'
+import type { ComponentType } from 'react'
+import type { KidsActivity } from '../contracts'
+import type { KidsActivityProps } from './types'
+import { ListenActivity } from './ListenActivity'
+import { InitialActivity } from './InitialActivity'
+import { TraceActivity } from './TraceActivity'
+import { RepeatActivity } from './RepeatActivity'
+import { BookActivity } from './BookActivity'
+import { ExpandedActivity } from './ExpandedActivity'
+
+type Entry = { name: string; Icon: typeof Ear; evidence: 'response' | 'exposure'; View: ComponentType<KidsActivityProps> }
+function listen(props: KidsActivityProps) { return props.activity.kind === 'listen' ? <ListenActivity {...props} activity={props.activity} /> : null }
+function initial(props: KidsActivityProps) { return props.activity.kind === 'initial' ? <InitialActivity {...props} activity={props.activity} /> : null }
+function trace(props: KidsActivityProps) { return props.activity.kind === 'trace' ? <TraceActivity {...props} activity={props.activity} /> : null }
+function repeat(props: KidsActivityProps) { return props.activity.kind === 'repeat' ? <RepeatActivity {...props} activity={props.activity} /> : null }
+function book(props: KidsActivityProps) { return props.activity.kind === 'book' ? <BookActivity {...props} activity={props.activity} /> : null }
+function expanded(props: KidsActivityProps) { const activity = props.activity; return activity.kind !== 'listen' && activity.kind !== 'initial' && activity.kind !== 'trace' && activity.kind !== 'repeat' && activity.kind !== 'book' ? <ExpandedActivity {...props} activity={activity} /> : null }
+
+/** Published kinds share their view, preview and trail picture. */
+export const ACTIVITY_REGISTRY: Record<KidsActivity['kind'], Entry> = {
+  listen: { name: '듣고 고르기', Icon: Ear, evidence: 'response', View: listen },
+  trace: { name: '글자 그리기', Icon: Pencil, evidence: 'exposure', View: trace },
+  initial: { name: '첫소리 찾기', Icon: Volume2, evidence: 'response', View: initial },
+  repeat: { name: '따라 말하기', Icon: Mic, evidence: 'exposure', View: repeat },
+  book: { name: '그림책 읽기', Icon: BookOpen, evidence: 'exposure', View: book },
+  'listen-order': { name: '듣고 순서 놓기', Icon: Shuffle, evidence: 'response', View: expanded },
+  'listen-color': { name: '듣고 색칠하기', Icon: Paintbrush, evidence: 'response', View: expanded },
+  'listen-find': { name: '장면 속 낱말 찾기', Icon: Search, evidence: 'response', View: expanded },
+  'sound-compare': { name: '같은 소리 다른 소리', Icon: Volume2, evidence: 'response', View: expanded },
+  'listen-move': { name: '듣고 움직이기', Icon: Hand, evidence: 'response', View: expanded },
+  'picture-card': { name: '그림 낱말 카드', Icon: Images, evidence: 'exposure', View: expanded },
+  'picture-match': { name: '그림 짝 맞추기', Icon: Link2, evidence: 'exposure', View: expanded },
+  'word-find': { name: '그림 사전 찾기', Icon: Search, evidence: 'response', View: expanded },
+  'word-bingo': { name: '낱말 빙고', Icon: Grid2X2, evidence: 'exposure', View: expanded },
+  chant: { name: '낱말 챈트', Icon: Music2, evidence: 'exposure', View: expanded },
+}

@@ -1,0 +1,27 @@
+/* apps/web/src/components/kids/PlaySpaces.css */
+.play-space { box-sizing:border-box; width:min(1120px,96vw); max-width:96vw; height:min(900px,94dvh); max-height:94dvh; margin:auto; padding:clamp(12px,2vw,28px); border:5px solid #fff; border-radius:36px; color:#173e59; background:#fff8df; overflow:auto; }
+.play-space::backdrop { background:rgba(19,49,72,.56); }
+.play-space-header { display:flex; align-items:center; gap:16px; padding-bottom:16px; }
+.play-space-header>button:last-child { margin-left:auto; }
+.play-space-body { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:65%; gap:24px; }
+.play-space-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:24px; width:100%; }
+.play-space-card,.play-game-tile { display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative; min-width:64px; min-height:155px; padding:14px; border:4px solid #fff; border-radius:28px; background:#e8f5f0; color:#173e59; box-shadow:0 7px 0 #8eaaa0; cursor:pointer; }
+.play-space-card:focus-visible,.play-game-tile:focus-visible { outline:5px solid #245d93; outline-offset:5px; }
+.play-space-card:active,.play-game-tile:active { transform:translateY(4px); box-shadow:0 3px 0 #8eaaa0; }
+.play-space-card img { width:100%; max-height:200px; object-fit:contain; border-radius:16px; }
+.play-space-modes { display:flex; gap:24px; }
+.play-space-modes [aria-pressed=true] { outline:4px solid #3f846e; outline-offset:3px; }
+.play-space-sticker { display:grid; place-items:center; min-height:150px; border-radius:40% 45% 35% 30%; background:#ffdb73; border:8px solid #fff; color:#bd533c; transform:rotate(-4deg); }
+.play-space-sticker:nth-child(even) { transform:rotate(5deg); background:#bbe0cc; color:#3a718a; }
+.play-space-empty { display:flex; min-height:220px; align-items:center; justify-content:center; gap:24px; border:4px dashed #9fbaaa; border-radius:30px; padding:24px; }
+.play-mail[data-opened=true] { background:#ffe8ae; }
+.play-exposure-game { display:flex; flex-direction:column; align-items:center; gap:24px; width:100%; }
+.play-game-board { display:grid; grid-template-columns:repeat(4,minmax(90px,155px)); gap:24px; justify-content:center; width:100%; }
+.play-game-bingo .play-game-board { grid-template-columns:repeat(2,minmax(110px,185px)); padding:16px; background:#f9d78d; border-radius:26px; }
+.play-game-tile { min-height:130px; padding:8px; }
+.play-game-tile[data-face-up=false] { background:#63a6bd; color:#fff; }
+.play-game-tile[data-matched=true] { border-color:#4b956e; background:#d8efcc; box-shadow:none; }
+.play-fishing-water { padding:24px; background:linear-gradient(#a8e4f4,#5bbedc); border-radius:30% 28% 18% 20%; }
+.play-game-fishing .play-game-tile { border-radius:45% 30% 40% 30%; background:#fff9db; }
+@media (orientation:portrait) { .play-game-board { grid-template-columns:repeat(2,minmax(100px,180px)); } .play-space { height:94dvh; } }
+@media (prefers-reduced-motion:reduce) { .play-space-sticker,.play-space-sticker:nth-child(even),.play-space-card:active,.play-game-tile:active { transform:none; } }
