@@ -198,6 +198,22 @@ export async function POST(request: Request): Promise<NextResponse> {
       }
     }
 
+    // StoryWeaver 는 아동 도서 플랫폼 — 연령 판정 없이 kids 로 두고, StoryWeaver 가 붙인 학습 정보
+    //   (레벨·카테고리·Emergent·출판사·한국어 판)를 카탈로그에서 그대로 옮긴다(curation_metadata.storyweaver 키 하나만).
+    if (book.source === 'storyweaver') {
+      const [{ data: seed }, { data: cm }] = await Promise.all([
+        client.from('library_seed_catalog').select('curation_meta').eq('source', 'storyweaver').eq('source_id', book.source_id as string).maybeSingle(),
+        client.from('library_books').select('curation_metadata').eq('id', book_id).single(),
+      ])
+      const sw = (seed as { curation_meta?: { storyweaver?: unknown } } | null)?.curation_meta?.storyweaver
+      const current = ((cm as { curation_metadata?: Record<string, unknown> | null } | null)?.curation_metadata ?? {}) as Record<string, unknown>
+      const { error } = await client
+        .from('library_books')
+        .update({ age_band: 'kids', ...(sw ? { curation_metadata: { ...current, storyweaver: sw } } : {}) })
+        .eq('id', book_id)
+      if (error) console.warn(`[lcp/dev-process] StoryWeaver 학습 정보 저장 실패: ${error.message}`)
+    }
+
     // lemma backfill (best-effort) — direct-bind/추출/percentile 정상화 게이트.
     // collect 보다 먼저 실행: 바인딩된 단어는 lemma 채워져 collect 대상에서 제외됨.
     // INSERT 시점 트리거(lbv_fill_lemma_after_insert, v06.120)가 1차 보장 — 여기는 잔여 스윕.

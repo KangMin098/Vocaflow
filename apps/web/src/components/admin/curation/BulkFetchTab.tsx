@@ -270,6 +270,11 @@ export function BulkFetchTab() {
   // 큐레이션 정보(유형·연령·학습도움·추정 V-Level·줄거리) 없는 후보를 인기순 큐잉.
   // 실제 생성은 Claude Code 배치가 curation_status='queued' 행을 drain.
   async function handleQueueCuration() {
+    // StoryWeaver 는 StoryWeaver 의 학습 정보(레벨·카테고리)를 그대로 쓴다 — 큐레이션 메타 생성 대상이 아니다.
+    if (filterSource === 'storyweaver') {
+      alert('StoryWeaver 는 StoryWeaver 학습 정보를 그대로 씁니다. 큐레이션 메타 큐잉이 필요 없어요.')
+      return
+    }
     setQueuingCuration(true)
     try {
       const client = createClient() as unknown as SupabaseClient
