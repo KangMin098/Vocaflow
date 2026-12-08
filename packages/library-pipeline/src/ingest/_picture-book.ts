@@ -243,21 +243,26 @@ export async function parseEpub(buf: Uint8Array): Promise<EpubBook> {
 // ── 표기 보관 ──────────────────────────────────────────────────────────
 
 /**
- * curation_metadata 에 attribution 키 하나만 더한 새 객체. raw.attribution 이 없으면 null(쓰지 않는다).
+ * curation_metadata 에 attribution · publication_attribution 키만 더한 새 객체. 둘 다 없으면 null(쓰지 않는다).
  * 기존 키는 그대로 둔다(통째로 덮으면 다른 단계가 쓴 값이 날아간다).
  */
 export function mergeAttributionMetadata(existing: unknown, raw: RawBook): Record<string, unknown> | null {
-  if (!raw.attribution) return null
+  if (!raw.attribution && !raw.publication_attribution) return null
   const base = existing && typeof existing === 'object' && !Array.isArray(existing) ? (existing as Record<string, unknown>) : {}
   return {
     ...base,
-    attribution: {
-      text: raw.attribution,
-      license: raw.license,
-      source: raw.source,
-      source_url: raw.source_url,
-      fetched_at: raw.fetched_at.toISOString(),
-    },
+    ...(raw.attribution
+      ? {
+          attribution: {
+            text: raw.attribution,
+            license: raw.license,
+            source: raw.source,
+            source_url: raw.source_url,
+            fetched_at: raw.fetched_at.toISOString(),
+          },
+        }
+      : {}),
+    ...(raw.publication_attribution ? { publication_attribution: raw.publication_attribution } : {}),
   }
 }
 

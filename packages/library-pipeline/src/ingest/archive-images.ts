@@ -1,0 +1,65 @@
+// packages/library-pipeline/src/ingest/archive-images.ts
+// 그림책 삽화·표지를 자체 저장소로 옮긴다 — 화면이 원천 저장소(StoryWeaver 등)를 직접 부르지 않게 한다.
+// 키는 내용 주소(SHA-256)라 같은 바이트는 다시 올려도 같은 자리다(재실행 안전).
+// 한 장이라도 실패하면 throw — 외부 주소와 자체 주소가 섞인 책을 은행에 넣지 않는다.
+
+import { createHash } from 'node:crypto'
+import type { BookIllustration, RawBook } from '../types'
+
+/** 저장소 업로드 — 호출자가 Supabase storage 등을 주입한다. 반환값은 공개 URL. */
+export type ImageUploader = (key: string, bytes: Uint8Array, contentType: string) => Promise<string>
+
+export interface ArchivedBookImages {
+  illustrations: BookIllustration[]
+  cover_image_url?: string
+  cover_sha256?: string
+}
+
+const TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }
+
+export function imageKind(bytes: Uint8Array): { type: string; ext: string } | null {
+  const b = bytes
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return { type: 'image/jpeg', ext: 'jpg' }
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return { type: 'image/png', ext: 'png' }
+  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return { type: 'image/webp', ext: 'webp' }
+  if (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46) return { type: 'image/gif', ext: 'gif' }
+  return null
+}
+
+export async function archiveBookImages(
+  raw: Pick<RawBook, 'source' | 'source_id' | 'illustrations' | 'cover_image_url'>,
+  deps: { upload: ImageUploader; fetchBytes?: (url: string) => Promise<Uint8Array>; maxBytes?: number },
+): Promise<ArchivedBookImages> {
+  const maxBytes = deps.maxBytes ?? 2_000_000
+  const get =
+    deps.fetchBytes ??
+    (async (url: string) => {
+      const res = await fetch(url)
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      return new Uint8Array(await res.arrayBuffer())
+    })
+  const folder = `${raw.source}/${raw.source_id.replace(/[^a-zA-Z0-9_-]/g, '_')}`
+  const store = async (url: string) => {
+    let bytes: Uint8Array
+    try {
+      bytes = await get(url)
+    } catch (e) {
+      throw new Error(`삽화 보관 실패(내려받기): ${url} — ${e instanceof Error ? e.message : String(e)}`)
+    }
+    if (bytes.byteLength === 0 || bytes.byteLength > maxBytes) throw new Error(`삽화 보관 실패(크기 ${bytes.byteLength}B): ${url}`)
+    const kind = imageKind(bytes)
+    if (!kind || !TYPES[kind.type]) throw new Error(`삽화 보관 실패(이미지 형식 아님): ${url}`)
+    const sha256 = createHash('sha256').update(bytes).digest('hex')
+    const stored = await deps.upload(`${folder}/${sha256}.${kind.ext}`, bytes, kind.type)
+    return { url: stored, sha256 }
+  }
+  const illustrations: BookIllustration[] = []
+  for (const item of raw.illustrations ?? []) {
+    const original = item.source_url ?? item.url
+    const saved = await store(original)
+    illustrations.push({ ...item, url: saved.url, sha256: saved.sha256, source_url: original })
+  }
+  if (!raw.cover_image_url) return { illustrations }
+  const cover = await store(raw.cover_image_url)
+  return { illustrations, cover_image_url: cover.url, cover_sha256: cover.sha256 }
+}

@@ -72,6 +72,8 @@ interface BookRow {
   illustrations: BookIllustration[] | null;
   /** v06.53 — 단일 스트림 낭독 오디오 (StoryWeaver readalong). */
   audio_url: string | null;
+  /** 원천 — storyweaver 의 audio_url 은 Readalong(CC BY-NC-ND)이라 재생하지 않는다. */
+  source?: string | null;
 }
 
 /** 그림책 삽화 (library_books.illustrations) — 본문 문단 idx 정합 */
@@ -176,7 +178,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       [bookRes, siblingsRes] = (await Promise.all([
       client
         .from('library_books')
-        .select('id, title, author, cefr_level, chapter_count, librivox_audio, illustrations, audio_url, curation_metadata')
+        .select('id, title, author, cefr_level, chapter_count, librivox_audio, illustrations, audio_url, curation_metadata, source')
         .eq('id', text.library_book_id)
         .maybeSingle(),
       client
@@ -214,8 +216,8 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
         book.chapter_count ?? siblings.length,
       );
 
-      // v06.53 — StoryWeaver 등 단일 스트림 낭독: LibriVox 매핑 없을 때 audio_url fallback.
-      if (!chapterAudio && typeof book.audio_url === 'string' && /^https?:\/\//.test(book.audio_url)) {
+      // v06.53 단일 스트림 낭독 fallback. StoryWeaver Readalong 은 CC BY-NC-ND 라 제외(2026-12-08 설계 §5).
+      if (!chapterAudio && book.source !== 'storyweaver' && typeof book.audio_url === 'string' && /^https?:\/\//.test(book.audio_url)) {
         chapterAudio = {
           url: book.audio_url,
           title: book.title,

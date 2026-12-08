@@ -7,10 +7,11 @@
 //   - StoryPage = 1 페이지 = 1 문단(짧은 문장) + 1 삽화(coverImage.sizes 최대).
 //   - 본문 = StoryPage 텍스트 '\n\n' join → 문단 인덱스 == 페이지 순서.
 //   - illustrations = 페이지별 삽화 URL (링크), idx 가 본문 문단과 정합.
-//   - audioPath = readalong mp3 (단일 스트림 낭독 — 워크스페이스 보이스).
+//   - audioPath = readalong mp3 — **CC BY-NC-ND 라 수집하지 않는다**(2026-12-08 설계 §5). 음성은 자체 TTS.
+//   - 뒷장 Story/Illustration Attribution → 구조화 출처(vocaflow/book-attribution@1).
 // UA 필수 (빈 UA → 403). 텍스트는 content div 만 (삽화 div·스크립트·페이지번호 제거).
 
-import type { RawBook, BookIllustration } from '../types'
+import type { RawBook, BookIllustration, BookPublicationAttribution } from '../types'
 import { storyweaverLicense, storyweaverPageText } from '../ingest-article/storyweaver'
 import { licenseClassOf, type LicenseClass } from '../ingest-article/_curation-spec'
 
@@ -73,8 +74,6 @@ interface SWRead {
   data?: {
     pages?: SWPage[]
     authors?: Array<{ name: string }>
-    audioPath?: string | null
-    isAudio?: boolean
     level?: string | null
     slug?: string
     language?: string
@@ -155,6 +154,56 @@ export function storyweaverBookLicense(pages: ReadonlyArray<{ pageType: string; 
   const v = label!.match(/-(\d[\d.]*)$/)?.[1]
   const kind = label!.replace(/-\d[\d.]*$/, '').replace(/^CC-BY/, 'CC BY')
   return v ? `${kind} ${v}` : kind
+}
+
+const uniq = (values: string[]) => [...new Set(values.map((v) => v.replace(/\s+/g, ' ').trim()).filter(Boolean))]
+
+/**
+ * 뒷장 기여자 구간에서 글·그림 작가, 출판사, 후원처를 읽어 표기 문장을 만든다.
+ * 실측 형식: "Story Attribution: This story: <제목> is written by <글> . © <출판사> , 2019. Some rights reserved.
+ *   Released under CC BY 4.0 license. … Illustration Attribution: Cover page: <설명>, by <그림> © <출판사>, 2019. …"
+ * 글 작가나 출판사를 못 읽으면 null — 표기 의무를 채울 수 없으니 호출자가 멈춘다(빈 값으로 채우지 않는다).
+ */
+export function storyweaverAttribution(
+  pages: ReadonlyArray<{ pageType: string; html?: string | null }>,
+  book: { title: string; license: string; sourceUrl: string },
+): BookPublicationAttribution | null {
+  const back = pages
+    .filter((p) => p.pageType !== 'StoryPage')
+    .map((p) => storyweaverPageText(p.html ?? ''))
+    .join(' ')
+  const story = back.match(/Story Attribution:([\s\S]*?)(?=\b[A-Z][a-z]+ Attribution:|$)/)?.[1] ?? ''
+  const illustration = back.match(/Illustration Attribution:([\s\S]*?)(?=\b(?:Disclaimer|Some rights reserved\. This book is CC)|$)/)?.[1] ?? ''
+  // 이름 사이 구분은 쉼표와 낱말 「and」만 — \b 없이 쓰면 Alexander 같은 이름이 잘린다.
+  const names = (value: string) => value.split(/\s*,\s*|\s+and\s+/)
+  const authors = uniq(
+    [...story.matchAll(/\bis (?:written|retold|adapted) by\s+(.+?)\s*\.?\s*©/g)].flatMap((m) => names(m[1]!)),
+  )
+  const publisher = story.match(/©\s*([^,©]+?)\s*,\s*\d{4}/)?.[1]?.trim() ?? null
+  const illustrators = uniq(
+    [...illustration.matchAll(/\bby\s+([^©]+?)\s*©/g)].flatMap((m) => names(m[1]!)),
+  )
+  const donors = uniq([...back.matchAll(/\b(?:supported|funded|sponsored|made possible) by\s+([^.]{2,120})\./gi)].map((m) => m[1]!))
+  if (authors.length === 0 || !publisher) return null
+  const parts = [
+    `${book.title} (English)`,
+    `written by ${authors.join(', ')}`,
+    ...(illustrators.length ? [`illustrated by ${illustrators.join(', ')}`] : []),
+    `published by ${publisher}`,
+    `under a ${book.license} license`,
+    'first released on StoryWeaver.',
+  ]
+  return {
+    schema: 'vocaflow/book-attribution@1',
+    credit: parts.join(', '),
+    license: book.license,
+    changes: 'No changes to the text. Illustrations are stored by everyEN for display.',
+    sources: [{ title: book.title, url: book.sourceUrl }],
+    authors,
+    illustrators,
+    publisher,
+    donors,
+  }
 }
 
 /** StoryWeaver 페이지 html → 순수 본문 텍스트 (삽화 div·스크립트·페이지번호 제거). */
@@ -252,11 +301,7 @@ export async function ingestFromStoryWeaver(sourceId: string): Promise<RawBook> 
   // 표지 — front cover 삽화
   const cover_image_url = front ? largestImage(front) ?? undefined : undefined
 
-  // 낭독 오디오 (readalong) — 단일 스트림
-  const audio_url =
-    d.isAudio && typeof d.audioPath === 'string' && /^https?:\/\//.test(d.audioPath)
-      ? d.audioPath
-      : undefined
+  // 낭독 오디오(readalong)는 CC BY-NC-ND — 응답에 있어도 주소를 남기지 않는다(설계 §5).
 
   const slug = typeof d.slug === 'string' && d.slug ? d.slug : key
 
@@ -268,11 +313,16 @@ export async function ingestFromStoryWeaver(sourceId: string): Promise<RawBook> 
   if (!BOOK_LOADABLE.has(licenseClassOf(license))) {
     throw new Error(`StoryWeaver: 도서로 적재할 수 없는 라이선스(${license} · ${licenseClassOf(license)}) — 검수 필요: ${key}`)
   }
+  const source_url = `https://storyweaver.org.in/stories/${slug}`
+  const publication_attribution = storyweaverAttribution(d.pages, { title, license, sourceUrl: source_url })
+  if (!publication_attribution) {
+    throw new Error(`StoryWeaver: 뒷장에서 글 작가·출판사를 읽지 못해 출처를 만들 수 없다 — 검수 필요: ${key}`)
+  }
 
   return {
     source: 'storyweaver',
     source_id: key,
-    source_url: `https://storyweaver.org.in/stories/${slug}`,
+    source_url,
     title,
     author,
     language: 'en',
@@ -281,7 +331,8 @@ export async function ingestFromStoryWeaver(sourceId: string): Promise<RawBook> 
     fetched_at: new Date(),
     illustrations,
     ...(cover_image_url ? { cover_image_url } : {}),
-    ...(audio_url ? { audio_url } : {}),
+    attribution: publication_attribution.credit,
+    publication_attribution,
     ...(description ? { description } : {}),
   }
 }
