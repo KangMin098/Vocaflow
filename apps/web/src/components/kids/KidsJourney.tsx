@@ -2,7 +2,8 @@
 'use client'
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowLeft, Check, Sprout, Star, X } from 'lucide-react'
-import type { KidsActivity, KidsCourse, KidsProfile } from './contracts'
+import { activityWords, type KidsActivity, type KidsCourse, type KidsProfile } from './contracts'
+import { KidsFigure } from './KidsFigure'
 import { KidsActivityView } from './Activities'
 import { Moru } from './Moru'
 import { ACTIVITY_REGISTRY } from './activities/registry'
@@ -30,6 +31,45 @@ export function KidsRewardStars({ earned }: { earned: number }) {
   return <div className="kids-reward-stars" data-earned={earned} role="img" aria-label={`이 코스 완료 별 ${earned}개`}>
     {[0, 1, 2].map(index => <Star key={index} aria-hidden="true" data-earned={index < earned} size={54} fill={index < earned ? 'currentColor' : 'none'} />)}
   </div>
+}
+
+/** 카드 썸네일 — 책은 첫 쪽 그림, 그 밖은 활동의 첫 그림 낱말(학습 활동 소개용). */
+function ActivityThumb({ activity, avoid }: { activity: KidsActivity; avoid: ReadonlySet<string> }) {
+  if (activity.kind === 'book' && activity.pages[0]) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className="kids-card-thumb-img" src={activity.pages[0].image} alt="" draggable={false} />
+  }
+  const words = activityWords(activity)
+  const word = words.find(item => !avoid.has(item.word)) ?? words[0]
+  if (word) return <KidsFigure word={word} size={96} />
+  const { Icon } = ACTIVITY_REGISTRY[activity.kind]
+  return <Icon size={56} aria-hidden="true" />
+}
+
+/** 학습 보드 — 오늘 코스 활동을 썸네일 카드로. 순서·상태·안내 듣기는 섬 길(KidsJourney)과 같다. */
+export function KidsCourseCards({ course, cursor, known, play, playingAudio }: { course: KidsCourse; cursor: number; known: boolean; play: (src: string) => void; playingAudio?: string | null }) {
+  // 카드마다 다른 낱말 그림을 보이게 앞 카드가 쓴 낱말은 피한다.
+  const used = new Set<string>()
+  const thumbs = course.activities.map(activity => {
+    const avoid = new Set(used)
+    const first = activityWords(activity).find(item => !avoid.has(item.word))
+    if (first) used.add(first.word)
+    return avoid
+  })
+  return <ol className="kids-course-cards" aria-label={`오늘 코스의 ${course.activities.length}개 활동`}>
+    {course.activities.map((activity, index) => {
+      const { Icon, name } = ACTIVITY_REGISTRY[activity.kind]
+      const state = known && index < cursor ? 'done' : known && index === cursor ? 'current' : 'upcoming'
+      return <li key={activity.id} className="kids-course-card" data-state={state} data-kind={activity.kind}>
+        <button type="button" data-speaking={playingAudio === activity.instructionAudio} aria-current={state === 'current' ? 'step' : undefined} aria-label={`${name}${state === 'done' ? ', 지나온 활동' : state === 'current' ? ', 이어할 활동' : ''}, 안내 듣기`} onClick={() => play(activity.instructionAudio)}>
+          <span className="kids-card-thumb" aria-hidden="true"><ActivityThumb activity={activity} avoid={thumbs[index]} /></span>
+          <span className="kids-card-label" aria-hidden="true"><Icon size={20} />{name}</span>
+          <span className="kids-card-order" aria-hidden="true">{index + 1}</span>
+          {state === 'done' && <Check className="kids-card-check" size={26} aria-hidden="true" />}
+        </button>
+      </li>
+    })}
+  </ol>
 }
 
 export function KidsJourney({ course, cursor, known, play, playingAudio }: { course: KidsCourse; cursor: number; known: boolean; play: (src: string) => void; playingAudio?: string | null }) {

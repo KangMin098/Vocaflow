@@ -1,0 +1,35 @@
+/* apps/web/src/components/kids/play-board.css */
+/* 학습 보드(2026-12-09): 초등 저학년 감성 — 진한 보드, 레벨·DAY 머리띠, 썸네일 활동 카드. 자체 색(남색·노랑·산호·청록). */
+.kids-home.play-board{--board:#12304a;--board-2:#1b4566;--accent:#ffc93c;--coral:#ff7a59;--teal:#1fb5a5;--card:#ffffff;--ink:#10263a;background:linear-gradient(180deg,#e8f1f7 0%,#d7e6f0 100%)}
+.kids-home.play-board .kids-home-header{color:var(--ink)}
+.kids-home.play-board .kids-brand{font-weight:800;letter-spacing:-.01em}
+.kids-home.play-board .kids-island{position:relative;display:grid;grid-template-rows:auto 1fr;gap:18px;padding:0 22px 22px;background:var(--board);border-radius:28px;box-shadow:0 10px 0 #0b2133,0 24px 40px #10263a40;overflow:hidden;aspect-ratio:auto;min-height:min(560px,62svh)}
+.kids-home.play-board .kids-island-art{display:none}
+.kids-home.play-board .kids-moru-home{position:absolute;left:14px;bottom:10px;width:clamp(96px,12vw,140px);z-index:2}.kids-home.play-board .kids-home-ear{display:none}
+.play-board-band{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 -22px;padding:14px 22px;background:linear-gradient(90deg,var(--teal),#2a8fc9);color:#fff}
+.play-board-level{display:flex;flex-direction:column;font:800 clamp(20px,2.2vw,28px)/1.15 ui-rounded,'Arial Rounded MT Bold',sans-serif;word-break:keep-all}
+.play-board-level small{font-size:.62em;font-weight:700;opacity:.9}
+.play-board-day{padding:8px 20px;border-radius:16px;background:var(--accent);color:var(--ink);font:900 clamp(24px,2.8vw,36px)/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;box-shadow:0 5px 0 #c9951c;white-space:nowrap}
+.kids-course-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0 0 0 clamp(0px,10vw,140px);list-style:none;align-content:start}
+.kids-course-card:first-child{grid-row:span 2}
+.kids-course-card button{position:relative;display:grid;grid-template-rows:1fr auto;width:100%;height:100%;min-height:150px;padding:0;border:0;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 6px 0 #0b2133;overflow:hidden;cursor:pointer;text-align:left}
+.kids-card-thumb{display:grid;place-items:center;min-height:110px;background:#eef5fa;overflow:hidden}
+.kids-card-thumb-img{width:100%;height:100%;object-fit:cover}
+.kids-card-label{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--coral);color:#fff;font:800 clamp(15px,1.5vw,19px)/1.2 ui-rounded,sans-serif;word-break:keep-all}
+.kids-course-card[data-kind="book"] .kids-card-label{background:#b44fc9}
+.kids-course-card[data-kind="trace"] .kids-card-label,.kids-course-card[data-kind="initial"] .kids-card-label,.kids-course-card[data-kind="final"] .kids-card-label,.kids-course-card[data-kind="case-match"] .kids-card-label{background:#2a8fc9}
+.kids-course-card[data-kind="repeat"] .kids-card-label,.kids-course-card[data-kind="chant"] .kids-card-label{background:var(--teal)}
+.kids-card-order{position:absolute;top:8px;left:8px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--board);color:#fff;font:800 17px ui-rounded,sans-serif}
+.kids-card-check{position:absolute;top:8px;right:8px;padding:4px;border-radius:50%;background:#2fa86a;color:#fff}
+.kids-course-card[data-state="done"] .kids-card-thumb{filter:saturate(.55) brightness(.92)}
+.kids-course-card[data-state="current"] button{outline:5px solid var(--accent);outline-offset:3px}
+.kids-course-card button:focus-visible{outline:5px solid #ffffff;outline-offset:3px}
+.kids-course-card button[data-speaking="true"]{box-shadow:0 6px 0 #0b2133,0 0 0 6px #ffc93c80}
+.kids-home.play-board .kids-start-wrap{position:absolute;left:clamp(14px,2vw,26px);top:100px;transform:none;z-index:3}.kids-home.play-board .kids-island .kids-start{width:clamp(96px,10vw,120px);height:clamp(96px,10vw,120px);border-width:4px}
+.kids-home.play-board .kids-start{background:var(--accent);color:var(--ink);box-shadow:0 8px 0 #c9951c}
+.kids-home.play-board .kids-home-footer{margin-top:16px}
+@media(orientation:portrait){.kids-course-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:0;padding-bottom:110px}.kids-course-card:first-child{grid-column:span 2;grid-row:auto}.kids-home.play-board .kids-moru-home{display:none}}
+@media(prefers-reduced-motion:no-preference){.kids-course-card button{transition:transform var(--dur-fast,150ms) var(--ease,ease)}.kids-course-card button:active{transform:translateY(3px)}}
+/* 보드 밖 오른쪽 도구 줄 — 머리띠 DAY 와 겹치지 않게 */
+.kids-home.play-board .play-world-tools{top:auto;bottom:auto;right:12px;top:200px;flex-direction:column;max-width:64px}
+@media(orientation:portrait){.kids-home.play-board .play-world-tools{flex-direction:row;top:110px;max-width:none}.kids-home.play-board .kids-start-wrap{left:auto;right:18px;top:auto;bottom:18px;transform:none}}

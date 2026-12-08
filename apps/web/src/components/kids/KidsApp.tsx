@@ -16,7 +16,7 @@ import { Moru } from './Moru'
 import { useKidsAudio } from './useKidsAudio'
 import { PlayDeviceSetup } from './PlayDeviceSetup'
 import { AudioRecovery } from './AudioRecovery'
-import { journeyState, KidsAvatar, KidsBookReplay, KidsHoldExit, KidsJourney, KidsParentGate, KidsRewardStars, KidsRoomPreview } from './KidsJourney'
+import { journeyState, KidsAvatar, KidsBookReplay, KidsHoldExit, KidsJourney, KidsCourseCards, KidsParentGate, KidsRewardStars, KidsRoomPreview } from './KidsJourney'
 import { KidsGuardian } from './KidsGuardian'
 import { PlayMission } from './PlayMission'
 import { KidsRoom } from './KidsRoom'
@@ -141,11 +141,16 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   function openAdult() { stop(); setGate(true) }
   function openBook() { if (canFree && hasLibrary) { stop(); setLibraryOpen(true); track({ name: 'kids_action', props: { action: 'start', activity: 'book' } }) } else if (book && canFree) { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) } else if (rewards) void play('/kids/media/curriculum/time-goodbye.wav') }
   const recovery = failed ? <AudioRecovery onRetry={retry} /> : null
-  return <main className="kids-world kids-home" aria-label="핍의 소리 섬">
+  // 학습 보드(확장 허브가 켜진 환경): 레벨·DAY 머리띠와 활동 카드. 섬 길은 기본 화면으로 남긴다.
+  const boardSpot = expansion && curriculum?.unitId ? expansion.islands.flatMap(island => island.levels.map(level => ({ island, level }))).find(entry => entry.level.unitIds.includes(curriculum.unitId!)) : undefined
+  const boardUnit = expansion?.units?.find(unit => unit.id === curriculum?.unitId)
+  const boardDay = quizReady ? '소리 찾기 DAY' : curriculum && curriculum.dayInUnit > 0 ? `DAY ${curriculum.dayInUnit}` : null
+  return <main className={`kids-world kids-home${expansion ? ' play-board' : ''}`} aria-label="핍의 소리 섬">
     <header className="kids-home-header"><button className="kids-button kids-profile" aria-label="보호자와 프로필 보기" onClick={openAdult}><KidsAvatar profile={profile} /></button><div className="play-home-heading"><span className="kids-brand" aria-label={PLAY_APP_NAME}>{BRAND_NAME} <b>Play</b></span>{rewardState?.available && <PlayMission mission={rewardState.mission} />}</div><div className="kids-home-reward">{rewards ? <span className="kids-wallet" aria-label={rewardState?.available ? `남은 별 ${rewardState.balance}개` : '별 기록 확인 중'}><Star fill="currentColor" size={40} /><b>{rewardState?.available ? rewardState.balance : '—'}</b></span> : <KidsRewardStars earned={stars} />}</div></header>
     <section className="kids-island" aria-label="소리 섬 지도">
       <Image className="kids-island-art" src="/kids/media/island/map-v2.webp" alt="" width={1536} height={1024} priority aria-hidden="true" />
-      {course && <KidsJourney course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />}
+      {expansion && (boardSpot || boardDay) && <div className="play-board-band"><span className="play-board-level">{boardSpot ? `${boardSpot.island.title} · 레벨 ${boardSpot.level.order}` : ''}{boardUnit && <small>{boardUnit.title}</small>}</span>{boardDay && <b className="play-board-day">{boardDay}</b>}</div>}
+      {course && (expansion ? <KidsCourseCards course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} /> : <KidsJourney course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />)}
       <div className="kids-moru-home"><Moru mood={complete ? 'happy' : playing ? 'wonder' : 'welcome'} />{course && <button className="kids-button kids-home-ear" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</div>
       <div className="kids-start-wrap">
         {canPlay ? <Link className="kids-button kids-start" href={expansion && !expansion.state.assessments.some(item => item.kind === 'placement') ? `${PLAY_APP_PATH}/assessment?kind=placement` : curriculum?.promotionLevelId ? `${PLAY_APP_PATH}/assessment?kind=promotion&level=${encodeURIComponent(curriculum.promotionLevelId)}` : `${PLAY_APP_PATH}/course`} aria-label={quizReady ? curriculum.status === 'support' ? '소리 함께 다시 만나기' : '유닛 소리 찾기' : cursor ? '오늘 코스 이어하기' : '오늘 코스 시작'} onClick={() => { track({ name: 'kids_action', props: { action: cursor ? 'resume' : 'start', activity: 'none' } }) }}><Play fill="currentColor" size={65} /></Link> : timeBlocked ? <button className="kids-button kids-start" aria-label="오늘은 여기까지. 핍 인사 듣기" onClick={() => void play('/kids/media/curriculum/time-goodbye.wav')}><Moon size={70} /></button> : complete ? <button className="kids-button kids-start" aria-label="오늘 코스를 마쳤어요. 그림책 다시 읽기" onClick={openBook}><Check size={70} /></button> : <button className="kids-button kids-start" aria-label={course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'} onClick={openAdult}>{course ? <Play fill="currentColor" size={65} /> : <Sprout size={70} />}</button>}

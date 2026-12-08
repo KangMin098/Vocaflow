@@ -1,0 +1,20 @@
+/* apps/web/src/components/kids/play-friends.css */
+.play-friends{display:grid;gap:18px;color:#1d4a5c}
+.play-friends-count{display:flex;align-items:center;gap:8px;justify-content:center;font:700 28px ui-rounded,'Arial Rounded MT Bold',sans-serif;margin:0}
+.play-friends-count span{font-size:20px;color:#5c7c86}
+.play-friends-island{padding:14px 16px;border-radius:28px;background:#eaf4df}
+.play-friends-island[data-ready="false"]{background:#f1eee6}
+.play-friends-island h3{margin:0 0 10px;font:700 20px ui-rounded,sans-serif;word-break:keep-all}
+.play-friends-island ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.play-friend{position:relative;display:grid;place-items:center;gap:4px;width:100%;min-height:120px;padding:8px;border:0;border-radius:26px;background:#fffaf0;box-shadow:0 6px 0 #d8c9a8;cursor:pointer}
+.play-friend img{width:100%;max-width:120px;aspect-ratio:1;object-fit:contain}
+.play-friend[data-met="false"]{cursor:default;background:#f6f1e6}
+.play-friend[data-met="false"] img{filter:brightness(0) opacity(.18)}
+.play-friend[data-met="false"] svg{opacity:.25}
+.play-friend[aria-pressed="true"]{outline:4px solid #e49a46;outline-offset:3px}
+.play-friend:focus-visible{outline:4px solid #426e9d;outline-offset:4px}
+.play-friend-name{font:700 16px/1.2 ui-rounded,sans-serif;text-align:center;word-break:keep-all}
+.play-friend-egg{min-height:120px;border-radius:50% 50% 44% 44%/58% 58% 42% 42%;background:repeating-linear-gradient(135deg,#ece6d8 0 10px,#f4efe4 10px 20px);opacity:.8}
+.play-friend-about{margin:0;padding:14px 18px;border-radius:22px;background:#fff3d6;font:600 20px/1.4 ui-rounded,sans-serif;word-break:keep-all;text-align:center}
+@media(orientation:portrait){.play-friends-island ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.play-friend[data-met="true"]{transition:transform var(--dur-fast,150ms) var(--ease,ease)}.play-friend[data-met="true"]:active{transform:scale(.96)}}
