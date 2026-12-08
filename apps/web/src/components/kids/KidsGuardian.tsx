@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Check, Clock3, Ear, RefreshCw, Settings2 } from 'lucide-react'
 import { PlayGuardianNotifications } from './PlayGuardianNotifications'
 import { PlayGuardianMission } from './PlayMission'
+import { PlayGuardianExport } from './PlayGuardianExport'
 import type { KidsRewardsState } from '@/app/kids/_data/rewards'
 
 export type KidsB5Interaction = 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit'
@@ -28,7 +29,7 @@ function WordList({ words, empty }: { words: string[]; empty: string }) {
 
 /** Embedded after the guardian gate. Server receipts supply every report value. */
 export function KidsGuardian(props: KidsGuardianProps) { return <GuardianPanel key={props.profileId} {...props} /> }
-function GuardianPanel({ profileName, state, onSetLimit, onReload, onChange, onInteraction }: KidsGuardianProps) {
+function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, onChange, onInteraction }: KidsGuardianProps) {
   const [snapshot, setSnapshot] = useState(state)
   const [period, setPeriod] = useState<'today' | 'lastWeek'>('today')
   const [limit, setLimit] = useState<15 | 30 | 45 | null>(state?.available ? state.timeBudget.limitMinutes : null)
@@ -54,8 +55,8 @@ function GuardianPanel({ profileName, state, onSetLimit, onReload, onChange, onI
     } catch { if (mounted.current && (kind === 'limit' || !snapshot?.available)) setError(true); return null }
     finally { sending.current = false; if (mounted.current) setBusy(false) }
   }
-  if (!snapshot) return <section className="kids-guardian" aria-label="아이 학습 기록" aria-busy="true"><p>아이 기록을 불러오고 있어요.</p></section>
-  if (!snapshot.available) return <section className="kids-guardian" aria-label="아이 학습 기록"><p role="status">아이 기록을 불러오지 못했어요.</p>{onReload && <button className="kids-guardian-action" disabled={busy} onClick={() => void update('reload')}><RefreshCw aria-hidden="true" />기록 다시 불러오기</button>}{error && <p role="alert">연결을 확인하고 다시 시도해 주세요.</p>}</section>
+  if (!snapshot) return <section className="kids-guardian" aria-label="아이 학습 기록"><p role="status">아이 기록을 불러오고 있어요.</p><PlayGuardianExport childId={profileId} /></section>
+  if (!snapshot.available) return <section className="kids-guardian" aria-label="아이 학습 기록"><p role="status">아이 기록을 불러오지 못했어요.</p>{onReload && <button className="kids-guardian-action" disabled={busy} onClick={() => void update('reload')}><RefreshCw aria-hidden="true" />기록 다시 불러오기</button>}{error && <p role="alert">연결을 확인하고 다시 시도해 주세요.</p>}<PlayGuardianExport childId={profileId} /></section>
   const report = snapshot.report
   const selected = report[period]
   return <section className="kids-guardian" aria-label={`${profileName}의 학습 기록`} aria-busy={busy}>
@@ -91,5 +92,6 @@ function GuardianPanel({ profileName, state, onSetLimit, onReload, onChange, onI
       {error && <p role="alert">저장하지 못했어요. 선택한 시간으로 다시 시도해 주세요.</p>}
     </form>
     <p className="kids-guardian-note">아이의 말하기 녹음은 서버에 저장하지 않아요.</p>
+    <PlayGuardianExport childId={profileId} />
   </section>
 }

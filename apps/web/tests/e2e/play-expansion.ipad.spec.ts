@@ -256,6 +256,38 @@ test('daily mission and five weekly footprints preserve the home actions', async
   await page.close({ runBeforeUnload: false })
 })
 
+test('guardian exports a private record file with retry and native download', async ({ page }, info) => {
+  const observation = await setup(page)
+  let requests = 0
+  await page.route('**/everyen/play/records?*', async route => {
+    requests++
+    if (requests === 1) await route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"Unavailable"}' })
+    else await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ format: 'everyen-play-records', version: 1, records: { profile: [{ display_name: '별이' }] } }) })
+  })
+  await mount(page, { home: true, missionDays: 2 })
+  await page.getByRole('button', { name: '보호자와 프로필 보기', exact: true }).click()
+  const words = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉']
+  const instruction = await page.getByTestId('kids-gate-instruction').innerText()
+  for (const word of instruction.split(' 순서로')[0].split(', ')) await page.getByRole('button', { name: `숫자 ${words.indexOf(word)}`, exact: true }).click()
+  const parent = page.locator('.kids-adult-dialog:not(.kids-parent-gate)')
+  const summary = parent.locator('summary').filter({ hasText: '학습 기록 내려받기' })
+  await expect(summary).toBeVisible(); await summary.focus(); await page.keyboard.press('Enter')
+  const button = parent.getByRole('button', { name: 'JSON 기록 내려받기', exact: true })
+  await button.scrollIntoViewIfNeeded(); await expect(button).toBeInViewport()
+  const bounds = await button.boundingBox(); expect(bounds!.height).toBeGreaterThanOrEqual(44)
+  await button.click(); await expect(parent.getByRole('alert')).toContainText('파일을 만들지 못했어요')
+  const ready = page.waitForEvent('download')
+  await button.focus(); await page.keyboard.press('Enter')
+  const download = await ready
+  expect(download.suggestedFilename()).toBe('everyen-play-records.json')
+  const downloaded = await download.path()
+  expect(JSON.parse(readFileSync(downloaded!, 'utf8')).format).toBe('everyen-play-records')
+  await expect(parent.getByRole('status').filter({ hasText: '다운로드 목록' })).toBeVisible()
+  await page.screenshot({ path: info.outputPath('guardian-record-download.png') })
+  expect(requests).toBe(2); expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.close({ runBeforeUnload: false })
+})
+
 test('actual Play home: six-place dock, world map and five-question placement UI', async ({ page }, info) => {
   test.setTimeout(120_000)
   const observation = await setup(page)

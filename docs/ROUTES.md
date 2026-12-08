@@ -6,6 +6,8 @@ everyEn Play 확장(2026-12-08): `/everyen/play/assessment?kind=placement|promot
 
 Play 워크시트: `GET /everyen/play/worksheets/[id]?childId=<UUID>`는 보호자 로그인·자녀 소유권과 발행 꾸러미의 자료 연결, 교재 발행 상태·현재 규격·검수·원천 개정·실제 HTML 해시를 다시 확인하는 읽기 전용 전달 경로다. `download=1`은 같은 검증 뒤 인쇄용 HTML 첨부 파일을 내려준다. 비공개 원본은 public 아래에 두지 않으며 스크립트 실행·외부 전송·학습 기록 저장을 허용하지 않는다. 보호자 화면의 미리보기에서 인쇄를 실행한다.
 
+Play 기록 내려받기: `GET /everyen/play/records?childId=<UUID>`는 매 요청 보호자 로그인·자녀 소유권을 검사하고 해당 사용자의 RLS 클라이언트로 읽는다. JSON 첨부(`everyen-play-records`, version 1)의 `records`는 프로필·이전/현재 진행·퀴즈·활동 응답·시작·설정·구매·읽기·사용 세션/구간·즐겨찾기·칭찬·평가·과정 배정 15항목의 서버 보관 전체 기간이며 `counts`, `startedAt`, 범위·제외 항목·해석을 함께 제공한다. 기기 녹음/설정·다른 자녀/본 플랫폼 기록·교재 본문/정답표·인증정보는 제외한다. 명시 컬럼·고유 키 순서로 페이지 조회하고 오류·건수 변화·누락·중복·소유권 불일치 시 전체 요청을 실패시킨다. 항목별 순차 조회이며 원자적 DB 스냅샷을 약속하지 않는다. 400 입력/401 미인증/403 소유권/503 조회 실패, 성공·실패 모두 private/no-store, Cookie Vary와 nosniff를 적용한다. DB 쓰기·숙달 합산은 없다.
+
 everyEn A4(2026-12-07): `/curriculum`은 로그인한 학습자의 활성 과정 경로를, `/dashboard`는 같은 진행 계산과 실제 유닛 점검/지원 근거를 읽는다. 유닛 탐색은 기록을 쓰지 않으며 과정 실행은 `/hub`로 이어진다. 기존 깃발 뒤 `/guardian`의 자녀 과정 요약은 매 조회에서 active 보호자 연결과 과정 적격성을 검증하고 진행 수만 제공한다. 새 라우트·DB 쓰기 권한은 없다. 상세 수용 범위는 [PROGRESS](./vocaflow-2.0/PROGRESS.md).
 
 도서 팝업 미리보기(2026-11-30): `GET /api/library/books/[bookId]/preview`는 호출자 RLS로 `published`·`copyright_safe_in_kr=true`를 확인한 도서의 목차·첫 장·본문 해시에 결속된 삽화만 반환한다(`private, no-store`). 개인 text ID·장 지정은 받지 않고 등록·진도·단어 쓰기를 실행하지 않는다. RLS에 본문이 가려지면 명시적으로 배포한 《주홍색 연구》 첫 장 공개 샘플판만 `edition=public-sample`로 제공하며 화면에 판본·원문 출처를 표시한다. 그 밖의 책은 본문 준비 불가를 안내한다. 숨겨진 DB 본문을 권한 상승으로 조회하지 않는다. 목록/상세의 ‘본문 미리보기’에서 열며 닫으면 원래 상세와 초점으로 돌아온다.
