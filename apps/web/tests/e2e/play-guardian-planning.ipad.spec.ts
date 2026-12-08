@@ -40,11 +40,15 @@ test('guardian plan: weekday/time validation, pending duplicate guard, retry and
   const plan = page.getByRole('region', { name: '학습 요일과 시간대' })
   const save = plan.getByRole('button', { name: '학습 계획 저장', exact: true })
   for (const day of ['월요일', '수요일', '금요일']) await expect(plan.getByRole('checkbox', { name: day, exact: true })).toBeChecked()
+  await expect(plan.getByRole('checkbox', { name: '월요일', exact: true })).toHaveCSS('height', '20px')
+  await expect(plan.getByRole('checkbox', { name: '월요일', exact: true })).toHaveCSS('min-height', '20px')
+  await expect(plan.getByRole('checkbox', { name: '월요일', exact: true })).toHaveCSS('padding-top', '0px')
   await expect(plan.getByLabel('시작 시간', { exact: true })).toHaveValue('17:00')
   await expect(plan.getByLabel('마치는 시간', { exact: true })).toHaveValue('18:00')
   await expect(page.locator('.play-preview-words')).toHaveCSS('list-style-type', 'none')
   await expect(page.locator('.play-preview-words li').first()).toHaveCSS('padding-left', '8px')
   for (const label of await plan.locator('.play-plan-days label').all()) {
+    await expect(label).toHaveCSS('flex-direction', 'row')
     const size = await label.boundingBox()
     expect(size!.width).toBeGreaterThanOrEqual(44); expect(size!.height).toBeGreaterThanOrEqual(44)
   }
@@ -87,6 +91,7 @@ test('guardian plan: weekday/time validation, pending duplicate guard, retry and
     }
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+  expect(await page.locator('dialog[open]').evaluate(dialog => dialog.scrollWidth - dialog.clientWidth)).toBeLessThanOrEqual(1)
   await page.evaluate(() => (window as unknown as { playGuardianFixture: BrowserFixture }).playGuardianFixture.mount('unavailable'))
   await expect(page.locator('[data-fixture-mode]')).toHaveAttribute('data-fixture-mode', 'unavailable')
   await expect(plan.getByRole('button', { name: '학습 계획 저장', exact: true })).toBeDisabled()

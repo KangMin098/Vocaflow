@@ -2370,3 +2370,13 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 - 최초 발행은 `sound-island-launch/1`, 30유닛·150코스·30퀴즈, 내용 SHA-256 `40c47676c49b5e4c4b9543b0c489f22e92ca469176fea529d9f4695c3fcbaaae`다. V0 낱말 41개의 NULL 판정만 채워 기존 적합 33개와 합계 74개가 됐다. 첫 네 유닛·20코스의 주소·본문은 같다.
 - `play-expansion-20261208` 전후 체크포인트를 적용 직전·직후 기록했다. 프로필 84행·기존 코스 진행 19행·과정 진행 68행·퀴즈 0행의 기존 열 내용 지문이 같았다. 새 `activity_count`는 기존 행에 모두 5다. 이후 합성 수용 계정 기록은 별도로 추가·보존한다. 신규 표 8개 모두 RLS를 켰고 익명 노출은 없으며, 의도적으로 정책 없는 서버 전용 정답 표는 `no_policy` 진단 수에 포함된다.
 - 활성화는 `PLAY_BUNDLES_ENABLED=1`이며 기본 OFF다. 켠 환경의 DB 실패를 코드 카탈로그로 우회하지 않는다. 관리자 조립은 학습자 전환 플래그와 무관하게 실제 활성 꾸러미를 이어 붙인다. 복구는 새 진입 비활성화·검증한 코드/개정 복귀이며 발행과 학습 기록을 삭제하지 않는다. 낱말 단계·기억 상태·숙달 합계·별 잔액은 저장하지 않는다.
+
+## everyEn Play 보호자 학습 계획 (2026-12-08 · 개발 DB 승인 적용)
+
+- 승인 SQL `20261208160000_play_learning_schedule.sql`, SHA-256 `d7b6950d8b00c9e87b6f70889b0e65efee9d12713a6ab7375bc90dbc4d2b33b7`을 MCP `apply_migration`으로 한 번 적용했다. 실제 원장 version `20261208014953`, name `play_learning_schedule`이다. SQL 머리말의 PROPOSED는 승인 전 원문이며 승인 바이트를 보존한다.
+- `kids_guardian_settings`에 `learning_days integer[]`(ISO 월~일 1~7, 중복 없는 1~7개, 기본 전 요일), `learning_start_minute smallint`, `learning_end_minute smallint`를 추가했다. 시간은 한국 시간의 같은 날 분 단위이며 둘 다 NULL 또는 0~1439 범위에서 시작<마침이다. 선호 계획일 뿐 코스 제한·밀린 학습·알림을 만들지 않는다.
+- `play_learning_days_valid(integer[])`는 불변 검증 함수다. `play_learning_schedule_write(uuid,uuid,integer[],integer,integer)`는 고정 search_path·service_role 전용 실행, 자녀 행 잠금·소유권 확인 후 요일을 정렬해 upsert한다. 기존 daily_limit/equipped는 보존하며 같은 요청의 재실행은 같은 설정을 만든다.
+- 기존 소유자 SELECT RLS를 유지했다. 익명·authenticated의 새 함수 EXECUTE와 authenticated 직접 UPDATE는 불가하며 service_role의 기존 표 권한은 확대되지 않았다. 서버 액션은 Origin·정상 로그인·자녀 소유권과 저장 후 실제 소유자/값을 다시 확인한다. 없는 migration은 빈 설정으로 위장하지 않는다.
+- 적용 직전/직후 `play-learning-schedule-20261208` 체크포인트를 남겼다. 기존 설정 41행의 이전 열 지문 `60207cfb04df008335d1fac333fc14a6`, 자녀 107행 지문 `78a5a2a0e58efe0a3006b8da61672029`가 동일했다. 과정 진행·퀴즈·시작·구매·책·사용 세션·사용 영수증 7표의 건수와 내용 지문도 동일했다. 기존 설정 41행 모두 전 요일/미지정 시간 기본값이다.
+- 복구는 계획 편집 비활성화와 코드 복귀로 한정하고 설정·학습 기록을 삭제하지 않는다. 운영 반영·외부 공개는 하지 않았다.
+- 적용 후 정상 보호자 UI 수용은 Chrome·iPad WebKit 양방향에서 저장·새 탭/리로드 지속·원래 값 복구를 통과했다. 기존 설정 41행의 일정/갱신 시각 외 열 지문은 모두 같고 새 합성 설정 3행은 기본값으로 보존했다. 정상 사용 시간 영수증은 별도로 남는다.

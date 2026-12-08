@@ -21,6 +21,15 @@ function input(label: string) { return [...host.querySelectorAll('label')].find(
 async function value(label: string, text: string) { await act(async () => { const field = input(label); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(field, text); field.dispatchEvent(new Event('input', { bubbles: true })); field.dispatchEvent(new Event('change', { bubbles: true })) }) }
 
 describe('guardian learning preferences', () => {
+  it('initializes a newly available schedule once without replacing an open draft', async () => {
+    const save = vi.fn()
+    await render(<PlayLearningPlan state={{ available: false, schedule: null, reason: 'source_unavailable' }} onSave={save} />)
+    await render(<PlayLearningPlan state={ready()} onSave={save} />)
+    expect(input('시작 시간').value).toBe('17:00')
+    await value('시작 시간', '17:30')
+    await render(<PlayLearningPlan state={ready()} onSave={save} />)
+    expect(input('시작 시간').value).toBe('17:30')
+  })
   it('renders saved weekdays and KST times without imposing an access restriction', async () => {
     await render(<PlayLearningPlan state={ready()} onSave={vi.fn()} />)
     expect([...host.querySelectorAll<HTMLInputElement>('input[type=checkbox]')].filter(item => item.checked)).toHaveLength(3)

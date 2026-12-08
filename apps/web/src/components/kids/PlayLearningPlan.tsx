@@ -14,7 +14,13 @@ export function PlayLearningPlan({ state, onSave }: { state?: PlayLearningSchedu
   const [end, setEnd] = useState(timeText(state?.schedule?.endMinute ?? null))
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [message, setMessage] = useState('')
   const sending = useRef(false), mounted = useRef(true)
+  const initialized = useRef(Boolean(state?.available && state.schedule))
   useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
+  useEffect(() => {
+    if (initialized.current || !state?.available || !state.schedule) return
+    initialized.current = true
+    setDays(state.schedule.days); setStart(timeText(state.schedule.startMinute)); setEnd(timeText(state.schedule.endMinute))
+  }, [state])
   const available = state?.available === true && !!state.schedule && !!onSave
   async function save(event: FormEvent) {
     event.preventDefault()

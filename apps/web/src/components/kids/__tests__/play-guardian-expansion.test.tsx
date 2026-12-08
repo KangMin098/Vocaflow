@@ -5,11 +5,13 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlayGuardianExpansion } from '../PlayGuardianExpansion'
 import type { PlayExpansionBindings } from '../PlayExpansionHub'
+import type { PlayLearningScheduleState } from '@/app/kids/_data/learning-schedule'
 import { KIDS_COURSES, KIDS_UNITS } from '@/app/kids/_data/catalog'
 import { projectCurriculum } from '@/app/kids/_data/curriculum'
 import { projectKidsRewards } from '@/app/kids/_data/rewards'
 const mocks = vi.hoisted(() => ({ refresh: vi.fn(), push: vi.fn() }))
 vi.mock('next/navigation', () => ({ useRouter: () => mocks }))
+vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
 vi.mock('../PlayLocalRecordings', () => ({ PlayLocalRecordingPanel: () => <section aria-label="기기에만 있는 녹음" /> }))
 const state = { available: true, favorites: [], praise: [], assessments: [], adjustments: [] }
 function bindings(): PlayExpansionBindings { return { childId: 'child-a', state, islands: [{ id: 'sound-island', title: '소리 섬', vLevel: 0, levels: [{ id: 'level-one', title: '첫 소리', order: 1, vLevel: 0, unitIds: ['sky-things'] }, { id: 'level-two', title: '다음 소리', order: 2, vLevel: 0, unitIds: ['colors'] }] }], words: [{ word: 'sun', ko: '해', kind: 'shape', value: 'sun', audio: '/kids/media/curriculum/sun.wav' }], currentUnitId: 'sky-things', completedUnitIds: [], onFavorite: vi.fn().mockResolvedValue(state), onPraise: vi.fn().mockResolvedValue(state), onOpenPraise: vi.fn().mockResolvedValue(state), onLoadAssessment: vi.fn().mockResolvedValue(null), onSubmitAssessment: vi.fn().mockResolvedValue(state), onLevel: vi.fn().mockResolvedValue(state) } }
@@ -26,6 +28,20 @@ async function render(b = bindings(), data = rewards()) { await act(async () => 
 function button(label: string) { const b = [...host.querySelectorAll<HTMLButtonElement>('button')].find(b => b.getAttribute('aria-label') === label || b.textContent === label); if (!b) throw new Error(`Missing ${label}`); return b }
 async function click(label: string) { await act(async () => button(label).click()) }
 describe('guardian expansion reports and writes', () => {
+  it('retains save feedback and the open draft across same-child server refreshes', async () => {
+    const b = bindings()
+    b.learningSchedule = { available: true, reason: 'ready', schedule: { days: [1, 2, 3, 4, 5, 6, 7], startMinute: null, endMinute: null } }
+    b.onSaveSchedule = vi.fn(async (schedule): Promise<PlayLearningScheduleState> => ({ available: true, reason: 'ready', schedule }))
+    await render(b)
+    await act(async () => host.querySelectorAll<HTMLInputElement>('.play-plan-days input')[6].click())
+    await act(async () => { host.querySelector('.play-learning-plan form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) })
+    const saved: PlayLearningScheduleState = { ...b.learningSchedule, schedule: { ...b.learningSchedule.schedule!, days: [1, 2, 3, 4, 5, 6] } }
+    await render({ ...b, learningSchedule: saved })
+    expect(host.querySelector('.play-learning-plan [role=status]')?.textContent).toContain('학습 계획을 저장했어요.')
+    await act(async () => host.querySelectorAll<HTMLInputElement>('.play-plan-days input')[0].click())
+    await render({ ...b, learningSchedule: b.learningSchedule })
+    expect([...host.querySelectorAll<HTMLInputElement>('.play-plan-days input')].filter(item => item.checked)).toHaveLength(5)
+  })
   it('renders month and KST calendar from actual projected receipts without treating exposure as known words', async () => {
     const data = rewards(); await render(bindings(), data)
     expect(data.report.month?.completedCourses).toBe(1); expect(data.report.month?.independentCorrectWords).toHaveLength(0)

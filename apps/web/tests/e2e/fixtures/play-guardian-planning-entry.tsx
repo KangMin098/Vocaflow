@@ -1,7 +1,7 @@
 // apps/web/tests/e2e/fixtures/play-guardian-planning-entry.tsx
 // UI-only local callbacks. No Auth, database, schedule RPC or server grading claim.
 import { createRoot } from 'react-dom/client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PlayGuardianExpansion } from '../../../src/components/kids/PlayGuardianExpansion'
 import type { PlayExpansionBindings } from '../../../src/components/kids/PlayExpansionHub'
 import '../../../src/components/kids/PlayExpansionHub.css'
@@ -28,6 +28,8 @@ const bindings: PlayExpansionBindings = {
 }
 function Fixture() {
   const [mode, setMode] = useState<'ready' | 'unavailable'>('ready'), [version, setVersion] = useState(0)
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => { const node = dialog.current; node?.showModal(); return () => node?.close() }, [])
   fixture.mount = next => { fixture.calls = []; complete = null; fail = null; setMode(next); setVersion(value => value + 1) }
   fixture.settle = result => {
     if (result === 'failure') fail?.(new Error('Local UI callback failure; not a database response'))
@@ -39,6 +41,6 @@ function Fixture() {
     learningSchedule: mode === 'ready' ? { available: true, reason: 'ready', schedule: initialSchedule } : { available: false, reason: 'source_unavailable', schedule: null },
     onSaveSchedule: async input => { fixture.calls.push(structuredClone(input)); return new Promise((resolve, reject) => { complete = resolve; fail = reject }) },
   }
-  return <main className="kids-root" style={{ padding: '24px', maxWidth: 1000, margin: 'auto', color: '#315b55', background: '#fff8e9', fontFamily: 'sans-serif' }} data-fixture-only="no-db" data-fixture-mode={mode}><h1>보호자 안내</h1><PlayGuardianExpansion key={version} bindings={currentBindings}/></main>
+  return <main className="kids-root" data-fixture-only="no-db" data-fixture-mode={mode}><dialog ref={dialog} className="kids-adult-dialog" aria-label="보호자 계획 검증"><h2>보호자 안내</h2><PlayGuardianExpansion key={version} bindings={currentBindings}/></dialog></main>
 }
 createRoot(document.getElementById('root')!).render(<Fixture />)
