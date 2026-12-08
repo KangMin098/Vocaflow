@@ -15,8 +15,8 @@ let origin: string, server: Server
 let script: string, css: string
 test.use({ trace: 'off', video: 'off', screenshot: 'only-on-failure' })
 type HomeScene = { home: true; missionDays?: number; missionToday?: boolean }
-type Observation = { attempts: { kind: string; activityId: string }[]; played: string[]; errors: string[]; closed: number; factory?: { courses: KidsCourse[]; quiz: KidsUnitQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: { activity: string } | { space: string; unitChants?: boolean } | HomeScene | { factory: true }) => void }
-async function mount(page: Page, scene: { activity: string } | { space: string; unitChants?: boolean } | HomeScene | { factory: true }) { await page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.mount(value), scene) }
+type Observation = { attempts: { kind: string; activityId: string }[]; played: string[]; errors: string[]; closed: number; factory?: { courses: KidsCourse[]; quiz: KidsUnitQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: { activity: string } | { space: string; unitChants?: boolean; storyShelf?: boolean } | HomeScene | { factory: true }) => void }
+async function mount(page: Page, scene: { activity: string } | { space: string; unitChants?: boolean; storyShelf?: boolean } | HomeScene | { factory: true }) { await page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.mount(value), scene) }
 test.beforeAll(async () => {
   // Native WebKit media requests need a real HTTP source, including byte ranges.
   // Only committed public child media is exposed on an ephemeral loopback port.
@@ -47,7 +47,7 @@ test.beforeAll(async () => {
   css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'kids-course-trail.css', 'kids-home-dock.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
   css = tokens + css
 })
-test.afterAll(async () => { if (server) { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())) } })
+test.afterAll(async () => { if (server) await new Promise<void>(resolve => { server.close(() => resolve()); server.closeAllConnections() }) })
 async function setup(page: Page) {
   const errors: string[] = [], unexpected: string[] = []
   page.on('pageerror', error => errors.push(error.message))
@@ -214,6 +214,41 @@ test('unit chant shelf: all 30 topics, complete word groups, keyboard and no lea
   await page.getByRole('button', { name: '다음 활동', exact: true }).click()
   await expect(page.locator('.play-chant-record')).toHaveCount(6)
   await expect(page.getByRole('button', { name: '소리 섬 되짚기 챈트 듣기' })).toBeFocused()
+  expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts)).toEqual([])
+  expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.getByRole('button', { name: '홈으로', exact: true }).click()
+  await expect(page.locator('dialog')).toHaveCount(0)
+  await page.close({ runBeforeUnload: false })
+})
+
+test('two original stories: picture selection, four snack scenes and safe home return', async ({ page }, info) => {
+  test.setTimeout(90000)
+  const observation = await setup(page)
+  await mount(page, { space: 'theater', storyShelf: true })
+  await expect(page.locator('[data-story-cover]')).toHaveCount(2)
+  const snack = page.getByRole('button', { name: '핍의 간식 나눔 이야기 보기', exact: true })
+  await expect(snack).toBeInViewport()
+  await page.locator('[data-story-cover] img').evaluateAll(async images => { await Promise.all(images.map(image => (image as HTMLImageElement).decode())) })
+  await page.screenshot({ path: info.outputPath('story-picture-shelf.png') })
+  await snack.focus(); await page.keyboard.press('Enter')
+  await page.getByRole('button', { name: '핍의 간식 나눔 이야기 시작', exact: true }).click()
+  for (let index = 0; index < 4; index++) {
+    await expect(page.locator('.play-story-dots')).toHaveAttribute('aria-label', `4개 장면 중 ${index + 1}번째`)
+    await expect.poll(() => page.evaluate(value => (window as unknown as { playExpansionFixture: Observation & { media: { src: string; state: string }[] } }).playExpansionFixture.media.some(item => item.src.endsWith(`story-snack-v1-${value}.wav`) && item.state === 'playing'), index + 1)).toBe(true)
+    await expect(page.locator('.play-story-lines')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: '이 장면 이야기 다시 듣기' })).toBeInViewport()
+    for (const button of await page.locator('.play-story-theater button').all()) {
+      await expect(button).toBeInViewport()
+      const bounds = await button.boundingBox(); expect(bounds!.width).toBeGreaterThanOrEqual(64); expect(bounds!.height).toBeGreaterThanOrEqual(64)
+    }
+    if (index === 0 || index === 3) await page.screenshot({ path: info.outputPath(`snack-scene-${index + 1}.png`) })
+    if (index < 3) await page.getByRole('button', { name: '다음 이야기 장면', exact: true }).click()
+  }
+  await page.getByRole('button', { name: '목록으로', exact: true }).click()
+  await expect(snack).toBeFocused()
+  await page.getByRole('button', { name: '핍의 소풍 이야기 보기', exact: true }).click()
+  await page.getByRole('button', { name: '핍의 소풍 이야기 시작' }).click()
+  await expect(page.locator('.play-story-dots')).toHaveAttribute('aria-label', '4개 장면 중 1번째')
   expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts)).toEqual([])
   expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
   await page.getByRole('button', { name: '홈으로', exact: true }).click()

@@ -5,7 +5,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { PlayStoryTheater } from '../PlayStoryTheater'
-import { PLAY_PICNIC_STORY } from '@/lib/play-content/stories'
+import { PLAY_PICNIC_STORY, PLAY_STORIES } from '@/lib/play-content/stories'
 const mocks = vi.hoisted(() => ({ start: vi.fn(), cancel: vi.fn(), stopRecording: vi.fn(), status: 'idle', recording: null as string | null }))
 vi.mock('../useVoiceRecorder', () => ({ useVoiceRecorder: () => ({ status: mocks.status, recording: mocks.recording, start: mocks.start, cancel: mocks.cancel, stopRecording: mocks.stopRecording }) }))
 let root: Root, host: HTMLDivElement
@@ -17,6 +17,16 @@ async function render() { await act(async () => root.render(<PlayStoryTheater pl
 function button(label: string) { const b = [...host.querySelectorAll<HTMLButtonElement>('button')].find(b => b.getAttribute('aria-label') === label); if (!b) throw new Error(`Missing ${label}`); return b }
 async function click(label: string) { await act(async () => button(label).click()) }
 describe('original picture-story theater is exposure, not a quiz', () => {
+  it('uses the selected story artwork, labels, audio and actual scene count', async () => {
+    const story = { ...PLAY_STORIES[1], scenes: PLAY_STORIES[1].scenes.slice(0, 2) }
+    await act(async () => root.render(<PlayStoryTheater story={story} play={play} stop={stop} onExit={exit} />))
+    expect(host.querySelector('img')?.getAttribute('src')).toBe(story.image)
+    expect(host.querySelector('.play-story-lines')).toBeNull()
+    await click(`${story.title} 이야기 시작`); expect(play).toHaveBeenLastCalledWith(story.scenes[0].audio)
+    await click('다음 이야기 장면')
+    expect(host.querySelector('.play-story-dots')?.getAttribute('aria-label')).toBe('2개 장면 중 2번째')
+    expect(button('이야기를 마치고 홈으로')).toBeTruthy()
+  })
   it('opens the real authored scene without autoplay or visible text in listening mode', async () => {
     await render()
     expect(play).not.toHaveBeenCalled()

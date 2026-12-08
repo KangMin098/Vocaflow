@@ -11,11 +11,11 @@
 .play-story-cloud{animation:play-story-drift var(--dur-loop-slow,6000ms) ease-in-out infinite alternate}
 .play-story-sun,.play-story-welcome,.play-story-heart{animation:play-story-glow var(--dur-loop-medium,3200ms) ease-in-out infinite alternate}
 .play-story-dots{display:flex;gap:8px;padding:8px}.play-story-dots span{width:10px;height:10px;border-radius:50%;background:#183e6033}.play-story-dots span[data-active=true]{background:#183e60;outline:3px solid #ffe39c}
-.play-story-captions{display:flex;justify-content:center;gap:14px;min-height:52px}.play-story-captions button{min-height:48px;min-width:72px;border-radius:14px;padding:4px 16px;border:2px solid #183e60;background:#fff9ed;font:600 24px/1.4 Georgia,serif;color:#183e60;text-transform:capitalize}.play-story-captions button[data-active=true]{background:#ffe39c}
+.play-story-captions{display:flex;justify-content:center;gap:14px;min-height:52px}.play-story-captions button{min-height:64px;min-width:72px;border-radius:14px;padding:4px 16px;border:2px solid #183e60;background:#fff9ed;font:600 24px/1.4 Georgia,serif;color:#183e60;text-transform:capitalize}.play-story-captions button[data-active=true]{background:#ffe39c}
 .play-story-unavailable{display:flex;min-height:100%;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;padding:32px}.play-story-recording audio{display:none}.play-story-mic[data-recording=true]{background:#f4a6a6}
 .play-story-theater button:focus-visible{outline:4px solid #183e60;outline-offset:5px}.play-story-theater button:disabled{opacity:.4;cursor:default}
 @keyframes play-story-rain{from{transform:translateY(-7px);opacity:.35}to{transform:translateY(22px);opacity:.9}}
 @keyframes play-story-drift{from{transform:translateX(-6px)}to{transform:translateX(7px)}}
 @keyframes play-story-glow{from{opacity:.45}to{opacity:1}}
-@media(orientation:landscape) and (max-height:850px){.play-story-frame{width:auto;max-width:100%;height:min(48vh,400px)}.play-story-theater{gap:8px}.play-story-controls .kids-button,.play-story-modes .kids-button{width:56px;height:56px;min-width:48px;min-height:48px}}
+@media(orientation:landscape) and (max-height:850px){.play-story-frame{width:auto;max-width:100%;height:min(48vh,400px)}.play-story-theater{gap:8px}.play-story-controls .kids-button,.play-story-modes .kids-button{width:64px;height:64px;min-width:64px;min-height:64px}}
 @media(prefers-reduced-motion:reduce){.play-story-rain,.play-story-cloud{animation-name:play-story-glow}.play-story-rain,.play-story-cloud,.play-story-sun,.play-story-welcome,.play-story-heart{transform:none;animation-duration:var(--dur-loop-slow,6000ms)}}

@@ -5,15 +5,17 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ExposureGame, PlaySpaces, type PlaySpacesProps } from '../PlaySpaces'
 import type { KidsWord } from '../contracts'
-import { PLAY_PICNIC_STORY } from '@/lib/play-content/stories'
+import { PLAY_PICNIC_STORY, PLAY_STORIES } from '@/lib/play-content/stories'
 vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
+const voice = vi.hoisted(() => ({ status: 'idle', recording: null, start: vi.fn(), cancel: vi.fn(), stopRecording: vi.fn() }))
+vi.mock('../useVoiceRecorder', () => ({ useVoiceRecorder: () => voice }))
 
 const audio = '/kids/media/test/word.wav'
 const words: KidsWord[] = [{ word: 'sun', ko: '해', kind: 'shape', value: 'sun', audio }, { word: 'moon', ko: '달', kind: 'shape', value: 'moon', audio }, { word: 'star', ko: '별', kind: 'shape', value: 'star', audio }, { word: 'box', ko: '상자', kind: 'shape', value: 'box', audio }]
 const play = vi.fn(), stop = vi.fn(), close = vi.fn()
 const props: PlaySpacesProps = { kind: 'words', words, books: [{ courseId: 'day-1', revision: '1', activity: { id: 'book', kind: 'book', instruction: '이야기 들어요.', instructionAudio: audio, pages: [{ image: '/kids/media/test/scene.webp', imageAlt: '소리 섬', audio, words: words.slice(0, 2), hotspots: [{ wordIndex: 0, x: 20, y: 40 }] }] } }], completedUnitIds: [], praise: [], play, stop, onClose: close }
 let host: HTMLDivElement, root: Root
-beforeEach(() => { host = document.createElement('div'); document.body.append(host); root = createRoot(host); play.mockClear(); stop.mockClear(); close.mockClear(); Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true }); HTMLDialogElement.prototype.showModal = function () { this.open = true }; HTMLDialogElement.prototype.close = function () { this.open = false } })
+beforeEach(() => { voice.status = 'idle'; vi.clearAllMocks(); host = document.createElement('div'); document.body.append(host); root = createRoot(host); play.mockClear(); stop.mockClear(); close.mockClear(); Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true }); HTMLDialogElement.prototype.showModal = function () { this.open = true }; HTMLDialogElement.prototype.close = function () { this.open = false } })
 afterEach(() => { act(() => root.unmount()); host.remove() })
 function render(node: React.ReactNode) { act(() => root.render(node)) }
 function button(label: string) { const element = Array.from(host.querySelectorAll<HTMLButtonElement>('button')).find(item => item.getAttribute('aria-label') === label); if (!element) throw new Error(`Missing ${label}`); return element }
@@ -51,6 +53,39 @@ describe('separate learning spaces', () => {
     render(<PlaySpaces {...props} kind="theater" />)
     expect(host.querySelector('.play-story-theater')).toBeNull()
     click('소리 섬 이야기 보기'); expect(host.querySelector('.kids-book-picture')).toBeTruthy()
+  })
+  it('offers vetted picture covers without autoplay and restores the selected cover focus', () => {
+    const allWords = PLAY_STORIES.flatMap(story => story.scenes.flatMap(scene => [...scene.words]))
+    render(<PlaySpaces {...props} words={allWords} kind="theater" />)
+    expect(host.querySelectorAll('[data-story-cover]')).toHaveLength(PLAY_STORIES.length)
+    expect(host.querySelector('.play-story-theater')).toBeNull(); expect(play).not.toHaveBeenCalled()
+    const story = PLAY_STORIES[1]
+    click(`${story.title} 이야기 보기`)
+    expect(host.querySelector('[data-story]')?.getAttribute('data-story')).toBe(story.id)
+    click(`${story.title} 이야기 시작`); expect(play).toHaveBeenLastCalledWith(story.scenes[0].audio)
+    click('다음 이야기 장면'); click('목록으로')
+    expect(document.activeElement).toBe(button(`${story.title} 이야기 보기`))
+    click(`${story.title} 이야기 보기`)
+    expect(host.querySelector('.play-story-dots')?.getAttribute('aria-label')).toContain('1번째')
+  })
+  it('never shows a story cover with even one unvetted word', () => {
+    const allWords = PLAY_STORIES.flatMap(story => story.scenes.flatMap(scene => [...scene.words])).filter(word => word.word !== 'milk')
+    render(<PlaySpaces {...props} words={allWords} kind="theater" />)
+    expect(host.querySelectorAll('[data-story-cover]')).toHaveLength(0)
+    expect(host.querySelector('[data-story]')?.getAttribute('data-story')).toBe(PLAY_PICNIC_STORY.id)
+  })
+  it('blocks shelf, home, guide and Escape during microphone capture, including batched navigation', () => {
+    const allWords = PLAY_STORIES.flatMap(story => story.scenes.flatMap(scene => [...scene.words]))
+    render(<PlaySpaces {...props} words={allWords} kind="theater" />)
+    click(`${PLAY_STORIES[1].title} 이야기 보기`); click('장면을 따라 말하기'); play.mockClear()
+    act(() => { button('장면 속 낱말 내 목소리로 말하기').click(); button('목록으로').click(); button('홈으로').click(); button('이 공간 안내 듣기').click() })
+    expect(voice.start).toHaveBeenCalledOnce(); expect(close).not.toHaveBeenCalled(); expect(play).not.toHaveBeenCalled()
+    voice.status = 'requesting'; render(<PlaySpaces {...props} words={allWords} kind="theater" />)
+    expect(button('목록으로').disabled).toBe(true); expect(button('홈으로').disabled).toBe(true)
+    const cancel = new Event('cancel', { cancelable: true }); act(() => host.querySelector('dialog')!.dispatchEvent(cancel))
+    expect(cancel.defaultPrevented).toBe(true)
+    click('마이크 요청 취소'); voice.status = 'idle'; render(<PlaySpaces {...props} words={allWords} kind="theater" />)
+    click('목록으로'); expect(host.querySelectorAll('[data-story-cover]')).toHaveLength(PLAY_STORIES.length)
   })
   it('dictionary uses approved pictures/audio and local speech, and returns to the same list', () => {
     render(<PlaySpaces {...props} kind="words" />); click('해 낱말 카드')

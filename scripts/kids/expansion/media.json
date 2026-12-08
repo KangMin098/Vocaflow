@@ -6,6 +6,10 @@
   },
   "process": "Prerecorded installed SAPI voices; quiz voice differs from training; no uploaded child audio; original chants without music.",
   "clips": [
+    { "id": "story-snack-v1-1", "lang": "en", "text": "Bread. Cup." },
+    { "id": "story-snack-v1-2", "lang": "en", "text": "Milk. Cup." },
+    { "id": "story-snack-v1-3", "lang": "en", "text": "Bread. Family." },
+    { "id": "story-snack-v1-4", "lang": "en", "text": "Happy. Family." },
     {"id":"offline-start-v1","lang":"ko","text":"연결 없이도 그림과 소리로 놀이할 수 있어. 큰 재생 단추를 눌러 봐."},
     {"id":"offline-pending-v1","lang":"ko","text":"놀이 응답을 이 기기에 담아 두었어. 어른과 함께 연결하고 구름 화살표를 누르면 기록을 보낼 수 있어."},
     {"id":"offline-error-v1","lang":"ko","text":"기록을 보관하지 못했어. 어른과 함께 확인하고 같은 단추로 다시 해 보자."},

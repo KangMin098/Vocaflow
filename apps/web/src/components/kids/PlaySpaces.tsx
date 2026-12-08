@@ -1,15 +1,16 @@
 // apps/web/src/components/kids/PlaySpaces.tsx
 'use client'
 /* eslint-disable @next/next/no-img-element -- Published local story art retains its full authored aspect ratio. */
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, BookOpen, Check, Ear, Fish, Grid2X2, Heart, Images, Mail, Mic, Music2, Newspaper, RotateCcw, Sparkles, Sun, Volume2, X } from 'lucide-react'
 import { KidsFigure } from './KidsFigure'
 import { KidsActivityView } from './Activities'
 import { PlayStoryTheater } from './PlayStoryTheater'
-import { PLAY_PICNIC_STORY } from '@/lib/play-content/stories'
+import { PLAY_STORIES, type PlayStory } from '@/lib/play-content/stories'
 import type { KidsActivity, KidsUnit, KidsWord } from './contracts'
 import { projectPlayChantUnits } from '@/lib/play-content/chants'
 import { PlayChantLibrary } from './PlayChantLibrary'
+import { track } from '@/lib/analytics/client'
 import type { PlayLibraryBook } from './PlayLibrary'
 import type { PlayPraise } from '@/app/kids/_data/expansion'
 import './PlaySpaces.css'
@@ -28,6 +29,8 @@ export function PlaySpaces(props: PlaySpacesProps) {
   const [word, setWord] = useState<KidsWord | null>(null)
   const [storyMode, setStoryMode] = useState<'listen' | 'repeat'>('listen')
   const [storyFallback, setStoryFallback] = useState(false), [capturing, setCapturing] = useState(false)
+  const [selectedStory, setSelectedStory] = useState<PlayStory | null>(null)
+  const capturePending = useRef(false), storyReturn = useRef<HTMLButtonElement | null>(null)
   const [game, setGame] = useState<'pairs' | 'fishing' | 'bingo' | null>(null)
   const [opened, setOpened] = useState<string[]>([])
   const [opening, setOpening] = useState<string | null>(null)
@@ -37,9 +40,12 @@ export function PlaySpaces(props: PlaySpacesProps) {
   useEffect(() => { const element = dialog.current; element?.showModal(); return () => { epoch.current += 1; element?.close(); callbacks.current.stop() } }, [])
   const uniqueWords = Array.from(new Map(words.map(item => [item.word, item])).values())
   const vettedWords = new Set(uniqueWords.map(item => item.word))
-  const storyReady = PLAY_PICNIC_STORY.scenes.every(scene => scene.words.every(item => vettedWords.has(item.word)))
+  const readyStories = PLAY_STORIES.filter(story => story.scenes.every(scene => scene.words.every(item => vettedWords.has(item.word))))
+  const activeStory = selectedStory && readyStories.some(story => story.id === selectedStory.id) ? selectedStory : readyStories.length === 1 ? readyStories[0] : null
+  useEffect(() => { if (!selectedStory) storyReturn.current?.focus() }, [selectedStory])
   const { Icon, label } = SPACE[kind]
-  function back() { stop(); setSelectedBook(null); setWord(null); setGame(null) }
+  function back() { if (capturePending.current) return; stop(); setSelectedBook(null); setSelectedStory(null); setWord(null); setGame(null) }
+  const captureChanged = useCallback((value: boolean) => { capturePending.current = value; setCapturing(value) }, [])
   async function openMail(item: PlayPraise) {
     if (pending.current) return
     const version = epoch.current
@@ -49,12 +55,13 @@ export function PlaySpaces(props: PlaySpacesProps) {
     finally { pending.current = false; if (version === epoch.current) setOpening(null) }
   }
   const replay: KidsActivity | null = selectedBook ? storyMode === 'repeat' ? { id: `${selectedBook.activity.id}-voice`, kind: 'repeat', instruction: '이야기 속 낱말을 말해 봐요.', instructionAudio: guide('theater'), target: selectedBook.activity.pages[0].words[0] } : selectedBook.activity : null
-  return <dialog ref={dialog} className="play-space" data-space={kind} aria-label={label} onCancel={onClose}>
-    <header className="play-space-header"><Icon size={42} aria-hidden="true" /><button className="kids-button" aria-label="이 공간 안내 듣기" disabled={capturing} onClick={() => play(guide(kind))}><Ear size={34} /></button>{(selectedBook || word || game) && <button className="kids-button" aria-label="목록으로" onClick={back}><ArrowLeft size={34} /></button>}<button className="kids-button" aria-label="홈으로" onClick={() => { stop(); onClose() }}><X size={36} /></button></header>
+  return <dialog ref={dialog} className="play-space" data-space={kind} aria-label={label} onCancel={event => { if (capturePending.current) event.preventDefault(); else onClose() }}>
+    <header className="play-space-header"><Icon size={42} aria-hidden="true" /><button className="kids-button" aria-label="이 공간 안내 듣기" disabled={capturing} onClick={() => { if (!capturePending.current) play(guide(kind)) }}><Ear size={34} /></button>{(selectedBook || selectedStory || word || game) && <button className="kids-button" aria-label="목록으로" disabled={capturing} onClick={back}><ArrowLeft size={34} /></button>}<button className="kids-button" aria-label="홈으로" disabled={capturing} onClick={() => { if (capturePending.current) return; stop(); onClose() }}><X size={36} /></button></header>
     <div className="play-space-body">
       {kind === 'inbox' && props.magazine?.available && props.onMagazine && <button className="play-magazine-mail" aria-label="이번 주 매거진 열기" onClick={props.onMagazine}><Newspaper size={70} aria-hidden /><KidsFigure word={props.magazine.words[0]} size={90} /><Music2 size={40} aria-hidden /></button>}
-      {kind === 'theater' && storyReady && !storyFallback && <PlayStoryTheater play={play} stop={stop} onExit={onClose} onCaptureChange={setCapturing} onFallback={books.length ? () => { stop(); setStoryFallback(true) } : undefined} />}
-      {kind === 'theater' && (storyFallback || !storyReady) && !selectedBook && <div className="play-space-cards">{books.map(book => <button className="play-space-card" key={book.activity.id} aria-label={`${book.activity.pages[0].imageAlt} 이야기 보기`} onClick={() => { stop(); setStoryMode('listen'); setSelectedBook(book); play(book.activity.instructionAudio) }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={book.activity.pages[0].image} alt="" /><Images size={34} /></button>)}</div>}
+      {kind === 'theater' && readyStories.length > 1 && !activeStory && !storyFallback && <div className="play-story-shelf" aria-label="그림 이야기 고르기">{readyStories.map(story => <button ref={element => { if (element && storyReturn.current?.dataset.storyCover === story.id) storyReturn.current = element }} className="play-space-card play-story-cover" key={story.id} data-story-cover={story.id} aria-label={`${story.title} 이야기 보기`} onClick={event => { stop(); storyReturn.current = event.currentTarget; setSelectedStory(story); track({ name: 'kids_action', props: { action: 'story_select', activity: 'none' } }) }}><span className="play-story-cover-window"><img src={story.image} alt="" draggable={false} /></span><BookOpen size={40} aria-hidden="true" /></button>)}</div>}
+      {kind === 'theater' && activeStory && !storyFallback && <PlayStoryTheater key={activeStory.id} story={activeStory} play={play} stop={stop} onExit={onClose} onCaptureChange={captureChanged} onFallback={books.length ? () => { stop(); setStoryFallback(true); setSelectedStory(null) } : undefined} />}
+      {kind === 'theater' && (storyFallback || readyStories.length === 0) && !selectedBook && <div className="play-space-cards">{books.map(book => <button className="play-space-card" key={book.activity.id} aria-label={`${book.activity.pages[0].imageAlt} 이야기 보기`} onClick={() => { stop(); setStoryMode('listen'); setSelectedBook(book); play(book.activity.instructionAudio) }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={book.activity.pages[0].image} alt="" /><Images size={34} /></button>)}</div>}
       {kind === 'theater' && selectedBook && replay && <><div className="play-space-modes"><button className="kids-button" aria-label="이야기 듣기" aria-pressed={storyMode === 'listen'} onClick={() => { stop(); setStoryMode('listen') }}><Ear size={32} /></button><button className="kids-button" aria-label="이야기 따라 말하기" aria-pressed={storyMode === 'repeat'} onClick={() => { stop(); setStoryMode('repeat') }}><Mic size={32} /></button></div><KidsActivityView key={`${replay.id}:${storyMode}`} activity={replay} play={play} stopAudio={stop} onComplete={back} /></>}
       {kind === 'chant' && props.units !== undefined && <PlayChantLibrary units={projectPlayChantUnits(props.units, uniqueWords)} currentUnitId={props.currentUnitId} play={play} stop={stop} />}
       {kind === 'chant' && props.units === undefined && uniqueWords.length >= 2 && <KidsActivityView activity={{ id: 'space-chant', kind: 'chant', words: uniqueWords.slice(0, 4), instruction: '박자 단추를 누르고 소리를 따라 말해요.', instructionAudio: guide('chant') }} play={play} stopAudio={stop} onComplete={() => { stop(); onClose() }} />}
@@ -65,7 +72,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
       {kind === 'stickers' && <div className="play-space-cards play-sticker-pages" aria-label="끝낸 유닛에서 받은 스티커">{Array.from(new Set(completedUnitIds)).map((id, index) => <div className="play-space-sticker" key={id} aria-label={`${index + 1}번째 유닛 스티커`} data-unit={id}>{index % 3 === 0 ? <Sun size={85} /> : index % 3 === 1 ? <Heart size={85} /> : <Sparkles size={85} />}</div>)}{completedUnitIds.length === 0 && <div className="play-space-empty" role="status" aria-label="코스를 만나며 스티커를 모아요"><Sparkles size={90} /><span className="kids-sr">아직 받은 유닛 스티커가 없어요.</span></div>}</div>}
       {kind === 'inbox' && <div className="play-space-cards">{praise.map(item => { const seen = !!item.openedAt || opened.includes(item.id); const Picture = item.kind === 'sun' ? Sun : item.kind === 'heart' ? Heart : Sparkles; return <button className="play-space-card play-mail" data-opened={seen} key={item.id} aria-label={`${seen ? '다시 보는' : '새'} 칭찬 편지`} disabled={opening !== null} aria-busy={opening === item.id} onClick={() => void openMail(item)}>{seen ? <Picture size={90} /> : <Mail size={90} />}{seen && <Check size={28} />}</button> })}{praise.length === 0 && <div className="play-space-empty" role="status" aria-label="아직 도착한 편지가 없어요"><Mail size={90} /><Heart size={36} /></div>}{mailError && <p className="kids-sr" role="alert">편지를 열지 못했어요. 같은 편지를 다시 눌러요.</p>}</div>}
       {((kind === 'words' || kind === 'chant' && props.units === undefined || kind === 'games') && uniqueWords.length < 2) && <div className="play-space-empty" role="status"><Ear size={90} /><span className="kids-sr">오늘 코스에서 그림과 소리를 만나고 다시 와요.</span></div>}
-      {kind === 'theater' && !storyReady && books.length === 0 && <div className="play-space-empty" role="status"><Images size={90} /><span className="kids-sr">아이에게 맞는 이야기의 그림과 소리를 준비하고 있어요.</span></div>}
+      {kind === 'theater' && readyStories.length === 0 && books.length === 0 && <div className="play-space-empty" role="status"><Images size={90} /><span className="kids-sr">아이에게 맞는 이야기의 그림과 소리를 준비하고 있어요.</span></div>}
     </div>{audioRecovery}
   </dialog>
 }
