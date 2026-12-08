@@ -10,7 +10,7 @@ describe('Play expansion event privacy boundary', () => {
   it.each(['listen', 'trace', 'initial', 'repeat', 'book', 'listen-order', 'listen-color', 'listen-find', 'sound-compare', 'listen-move', 'picture-card', 'picture-match', 'word-find', 'word-bingo', 'chant'])('accepts the closed published %s activity', activity => {
     expect(kidsPropsValid('kids_action', { action: 'advance', activity })).toBe(true)
   })
-  it.each(['space_open', 'map_open', 'assessment_open', 'guardian_schedule', 'guardian_preview', 'guardian_accessibility', 'guardian_notifications', 'guardian_worksheets', 'guardian_export', 'magazine_open', 'magazine_select', 'chant_select', 'story_select'])('accepts %s without adding child identifiers', action => {
+  it.each(['space_open', 'map_open', 'assessment_open', 'guardian_schedule', 'guardian_preview', 'guardian_accessibility', 'guardian_notifications', 'guardian_worksheets', 'guardian_export', 'magazine_open', 'magazine_select', 'chant_select', 'story_select', 'free_choice_open', 'free_choice_select', 'challenge_open', 'challenge_complete', 'read_aloud_open', 'read_aloud_replay'])('accepts %s without adding child identifiers', action => {
     expect(kidsPropsValid('kids_action', { action, activity: 'none' })).toBe(true)
     expect(kidsPropsValid('kids_action', { action, activity: 'none', childId: 'private' })).toBe(false)
   })

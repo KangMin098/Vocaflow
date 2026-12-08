@@ -37,7 +37,7 @@ export default async function KidsPage() {
   const stories = child && expansionState?.available ? await loadPublishedPlayStories(child) : []
   const expansion = child && expansionState?.available && publicCatalog ? {
     childId: child, state: expansionState, islands: [...publicCatalog.islands], units: [...publicCatalog.units],
-    words: magazineWords, stories,
+    words: magazineWords, stories, practiceCourses: previewCourses,
     magazine: projectPlayMagazine(books, magazineWords, worksheets, new Date(), stories),
     completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
     currentUnitId: curriculum?.unitId ?? null,

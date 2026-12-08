@@ -10,6 +10,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: mocks.refresh }
 vi.mock('@/lib/analytics/client', () => ({ track: mocks.track }))
 vi.mock('../KidsFigure', () => ({ KidsFigure: ({ word }: { word: { word: string } }) => <span data-word={word.word} /> }))
 vi.mock('../PlaySpaces', () => ({ PlaySpaces: ({ kind, onClose }: { kind: string; onClose: () => void }) => <section aria-label={`space-${kind}`}><button aria-label="공간 닫기" onClick={onClose} /></section> }))
+vi.mock('../PlayFreeChoice', () => ({ PlayFreeChoice: ({ courses, currentUnitId, mode, onClose }: { courses: unknown[]; currentUnitId: string; mode: string; onClose: () => void }) => <section data-practice={mode} data-count={courses.length} data-unit={currentUnitId}><button aria-label="자유 연습 닫기" onClick={onClose} /></section> }))
 const words = [{ word: 'sun', ko: '해', kind: 'shape' as const, value: 'sun', audio: '/kids/media/curriculum/sun.wav' }, { word: 'moon', ko: '달', kind: 'shape' as const, value: 'moon', audio: '/kids/media/curriculum/moon.wav' }]
 const state: PlayExpansionState = { available: true, favorites: [], praise: [], assessments: [], adjustments: [] }
 const assessment: PlayAssessment = { id: 'assessment-one', kind: 'placement', levelId: 'level-one', quiz: { id: 'quiz-one', unitId: 'unit-one', revision: '1', questions: Array.from({ length: 5 }, (_, i) => ({ id: `q-${i}`, promptAudio: `/kids/media/curriculum/check-${i}.wav`, choices: words })) } }
@@ -25,6 +26,24 @@ async function click(label: string) { await act(async () => button(label).click(
 function deferred<T>() { let resolve!: (value: T) => void; const promise = new Promise<T>(done => { resolve = done }); return { promise, resolve } }
 async function firstFour() { await click('평가 소리 듣기 시작'); for (let i = 0; i < 4; i++) { await click(i % 2 ? '달' : '해'); await click('다음 평가 소리') } }
 describe('expansion home routes and world content', () => {
+  it.each([['자유 활동 고르기', 'free', 'free_choice_open'], ['세 걸음 소리 도전', 'challenge', 'challenge_open']])('opens %s from server-gated sources without progress callbacks', async (label, mode, action) => {
+    const binding = bindings()
+    binding.practiceCourses = [{ id: 'safe-course', revision: 'r1', title: 'Safe', welcomeAudio: words[0].audio, completeAudio: words[0].audio, unitId: 'unit-one', activities: [] }]
+    await render(<PlayExpansionHub bindings={binding} books={[]} play={play} stop={stop} onBook={vi.fn()} onRoom={vi.fn()} onAdult={vi.fn()} canFree />)
+    await click(label)
+    expect(host.querySelector(`[data-practice="${mode}"]`)?.getAttribute('data-count')).toBe('1')
+    expect(host.querySelector(`[data-practice="${mode}"]`)?.getAttribute('data-unit')).toBe('unit-one')
+    expect(mocks.track).toHaveBeenCalledWith({ name: 'kids_action', props: { action, activity: 'none' } })
+    expect(binding.onSubmitAssessment).not.toHaveBeenCalled()
+    await click('자유 연습 닫기'); expect(host.querySelector('[data-practice]')).toBeNull()
+  })
+  it('revokes practice sources when the daily limit closes', async () => {
+    const binding = bindings(), props = { bindings: binding, books: [], play, stop, onBook: vi.fn(), onRoom: vi.fn(), onAdult: vi.fn() }
+    await render(<PlayExpansionHub {...props} canFree />); await click('자유 활동 고르기')
+    await render(<PlayExpansionHub {...props} canFree={false} />)
+    expect(button('자유 활동 고르기').disabled).toBe(true); expect(button('세 걸음 소리 도전').disabled).toBe(true)
+    expect(host.querySelector('[data-practice]')?.getAttribute('data-count')).toBe('0')
+  })
   it('binds all six primary destinations and returns from each separate space', async () => {
     const book = vi.fn(), room = vi.fn(), adult = vi.fn()
     await render(<PlayExpansionHub bindings={bindings()} books={[]} play={play} stop={stop} onBook={book} onRoom={room} onAdult={adult} canFree />)

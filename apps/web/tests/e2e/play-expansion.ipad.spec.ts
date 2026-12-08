@@ -82,6 +82,28 @@ async function setup(page: Page) {
   await page.addScriptTag({ content: script })
   return { errors, unexpected }
 }
+test('practice home entrances preserve the main course and six destinations', async ({ page }, info) => {
+  const observation = await setup(page)
+  await mount(page, { home: true })
+  await expect(page.locator('.kids-home')).toBeVisible()
+  for (const label of ['자유 활동 고르기', '세 걸음 소리 도전']) {
+    const button = page.getByRole('button', { name: label, exact: true })
+    await expect(button).toBeInViewport(); const box = await button.boundingBox()
+    expect(box!.width).toBeGreaterThanOrEqual(64); expect(box!.height).toBeGreaterThanOrEqual(64)
+  }
+  expect(await page.locator('.play-expansion-dock button').count()).toBe(6)
+  await page.screenshot({ path: info.outputPath('practice-home.png') })
+  await page.getByRole('button', { name: '자유 활동 고르기', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: '자유롭게 골라 하기' })).toBeVisible()
+  await page.getByRole('button', { name: '홈으로', exact: true }).click()
+  await expect(page.getByRole('button', { name: '자유 활동 고르기', exact: true })).toBeFocused()
+  await page.getByRole('button', { name: '세 걸음 소리 도전', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: '세 가지 연습 도전' })).toBeVisible()
+  await page.getByRole('button', { name: '홈으로', exact: true }).click()
+  expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts)).toEqual([])
+  expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+})
+
 test('fifteen activity templates: real interactions, local envelopes and tablet layout', async ({ page }, info) => {
   test.setTimeout(150_000)
   const observation = await setup(page)
