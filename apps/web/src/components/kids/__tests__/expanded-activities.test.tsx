@@ -89,6 +89,63 @@ describe('published activity registry and real interactions', () => {
     render({ ...base, kind: 'sound-compare', pair: [sun, sun] }); click('같은 소리'); await next()
     expect(complete.mock.calls[0][0]).toMatchObject({ firstResponse: ['same'], firstCorrect: true })
   })
+  it('shows only the child-selected cargo, never the unheard answer order', () => {
+    render(variants.find(item => item.kind === 'listen-order')!)
+    const cargo = () => host.querySelector('.play-cargo-sequence')!
+    expect(cargo().querySelectorAll('[data-filled=true]')).toHaveLength(0)
+    click('달')
+    expect(cargo().querySelectorAll('[data-filled=true]')).toHaveLength(1)
+    expect(cargo().querySelector('[data-filled=true] svg')).not.toBeNull()
+    click('해') // Wrong order empties the cargo without replacing first evidence.
+    expect(cargo().querySelectorAll('[data-filled=true]')).toHaveLength(0)
+    expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
+  })
+  function pointer(name: string, type: string, x: number, y: number, id = 1) {
+    const event = new PointerEvent(type, { bubbles: true, pointerId: id, isPrimary: true, button: 0, clientX: x, clientY: y })
+    act(() => button(name).dispatchEvent(event))
+  }
+  function prepareMove() {
+    render(variants.find(item => item.kind === 'listen-move')!)
+    vi.spyOn(host.querySelector('.play-delivery-boat')!, 'getBoundingClientRect').mockReturnValue({ left: 100, top: 200, right: 400, bottom: 350 } as DOMRect)
+  }
+  it('accepts a drop once and suppresses its following browser click', async () => {
+    prepareMove()
+    pointer('해', 'pointerdown', 20, 20); pointer('해', 'pointermove', 150, 250); pointer('해', 'pointerup', 150, 250)
+    act(() => button('해').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
+    expect(host.querySelector('[data-delivered=true]')).not.toBeNull()
+    expect(host.querySelector('.play-delivery-floating')).toBeNull()
+    await next()
+    expect(complete).toHaveBeenCalledTimes(1)
+    expect(complete.mock.calls[0][0]).toMatchObject({ firstResponse: ['sun'], firstCorrect: true, assisted: false })
+  })
+  it('ignores drops outside the boat, other pointers and canceled gestures', async () => {
+    prepareMove()
+    pointer('달', 'pointerdown', 20, 20); pointer('달', 'pointermove', 150, 250, 2); pointer('달', 'pointerup', 150, 250, 2)
+    expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
+    pointer('달', 'pointermove', 40, 80); pointer('달', 'pointerup', 40, 80)
+    act(() => button('달').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
+    pointer('달', 'pointerdown', 20, 20); pointer('달', 'pointermove', 150, 250); pointer('달', 'pointercancel', 150, 250)
+    expect(host.querySelector('.play-delivery-floating')).toBeNull()
+    click('해'); await next()
+    expect(complete.mock.calls[0][0]).toMatchObject({ firstResponse: ['sun'], firstCorrect: true })
+  })
+  it('keeps a wrong delivered choice as first evidence after successful keyboard correction', async () => {
+    prepareMove()
+    pointer('달', 'pointerdown', 20, 20); pointer('달', 'pointermove', 150, 250); pointer('달', 'pointerup', 150, 250)
+    expect(host.querySelector('[data-delivered=true]')).toBeNull()
+    click('해'); await next()
+    expect(complete.mock.calls[0][0]).toMatchObject({ firstResponse: ['moon'], firstCorrect: false, assisted: false })
+  })
+  it('cancels a carried picture when leaving the app without recording an answer', async () => {
+    prepareMove()
+    pointer('달', 'pointerdown', 20, 20); pointer('달', 'pointermove', 150, 250)
+    act(() => window.dispatchEvent(new Event('pagehide')))
+    pointer('달', 'pointerup', 150, 250)
+    act(() => button('달').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
+    expect(host.querySelector('.play-delivery-floating')).toBeNull()
+    click('해'); await next()
+    expect(complete.mock.calls[0][0]).toMatchObject({ firstResponse: ['sun'], firstCorrect: true })
+  })
 })
 
 describe('variable course publication contract', () => {

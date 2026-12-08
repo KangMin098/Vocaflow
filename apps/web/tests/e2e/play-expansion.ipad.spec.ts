@@ -33,7 +33,10 @@ async function setup(page: Page) {
     if (url.pathname === '/favicon.ico') return route.fulfill({ status: 204, body: '' })
     const file = path.resolve(web, 'public', `.${decodeURIComponent(url.pathname)}`)
     if (!url.pathname.startsWith('/kids/') || !file.startsWith(path.join(web, 'public') + path.sep) || !existsSync(file)) { unexpected.push(url.pathname); return route.abort() }
-    return route.continue()
+    // Serve real repository bytes: this component fixture must not silently depend
+    // on an unrelated Next dev listener or pass with empty background artwork.
+    const contentType = file.endsWith('.webp') ? 'image/webp' : file.endsWith('.png') ? 'image/png' : file.endsWith('.wav') ? 'audio/wav' : 'audio/mpeg'
+    return route.fulfill({ contentType, body: readFileSync(file) })
   })
   await page.goto(origin)
   await page.setContent(`<html lang="ko"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div></body></html>`)
@@ -85,6 +88,68 @@ test('six spaces: authored content, three separate games and home return', async
   }
   expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.errors)).toEqual([])
   expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  await page.close({ runBeforeUnload: false })
+})
+
+test('listening scenes: selected cargo, canceled drag, delivery and keyboard evidence', async ({ page }, info) => {
+  const observation = await setup(page)
+  async function artworkReady() {
+    await page.evaluate(async () => {
+      const sources = [...document.querySelectorAll<HTMLElement>('.kids-word-picture')].map(element => element.style.backgroundImage.slice(5, -2))
+      await Promise.all([...new Set(sources)].map(src => { const picture = new Image(); picture.src = src; return picture.decode() }))
+    })
+  }
+  await mount(page, { activity: 'listen-order' })
+  await expect(page.locator('main[data-fixture-activity]')).toHaveAttribute('data-fixture-activity', 'listen-order')
+  await expect(page.locator('.play-cargo-sequence [data-filled=true]')).toHaveCount(0)
+  await page.getByRole('button', { name: '해', exact: true }).click()
+  await expect(page.locator('.play-cargo-sequence [data-filled=true]')).toHaveCount(1)
+  await artworkReady()
+  await page.screenshot({ path: info.outputPath('order-selected-cargo.png') })
+  await page.getByRole('button', { name: '달', exact: true }).click()
+  await page.getByRole('button', { name: '다음 활동', exact: true }).click()
+  await mount(page, { activity: 'listen-move' })
+  await expect(page.locator('main[data-fixture-activity]')).toHaveAttribute('data-fixture-activity', 'listen-move')
+  await expect(page.locator('.play-delivery-boat')).toHaveAttribute('data-delivered', 'false')
+  await artworkReady()
+  const source = page.getByRole('button', { name: '해', exact: true })
+  const bounds = await source.boundingBox(), boat = await page.locator('.play-delivery-boat').boundingBox()
+  expect(bounds).not.toBeNull(); expect(boat).not.toBeNull()
+  const sx = bounds!.x + bounds!.width / 2, sy = bounds!.y + bounds!.height / 2
+  const dx = boat!.x + boat!.width / 2, dy = boat!.y + boat!.height / 2
+  await page.screenshot({ path: info.outputPath('move-ready.png') })
+  await page.mouse.move(sx, sy); await page.mouse.down(); await page.mouse.move(sx + 20, sy - 30, { steps: 4 }); await page.mouse.up()
+  await expect(page.getByRole('button', { name: '다음 활동', exact: true })).toHaveCount(0)
+  await page.mouse.move(sx, sy); await page.mouse.down(); await page.mouse.move(dx, dy, { steps: 10 })
+  await expect(page.locator('.play-delivery-boat')).toHaveAttribute('data-over', 'true')
+  await page.mouse.up()
+  await expect(page.locator('.play-delivery-boat')).toHaveAttribute('data-delivered', 'true')
+  await expect(page.locator('.play-delivery-floating')).toHaveCount(0)
+  await page.screenshot({ path: info.outputPath('move-delivered.png') })
+  for (const button of await page.getByRole('button').all()) {
+    if (!await button.isVisible()) continue
+    const rect = await button.boundingBox()
+    expect(rect!.width).toBeGreaterThanOrEqual(64); expect(rect!.height).toBeGreaterThanOrEqual(64)
+    expect(rect!.y).toBeGreaterThanOrEqual(0); expect(rect!.y + rect!.height).toBeLessThanOrEqual(page.viewportSize()!.height)
+  }
+  await page.getByRole('button', { name: '다음 활동', exact: true }).click()
+  await mount(page, { activity: 'listen-order' })
+  await expect(page.locator('main[data-fixture-activity]')).toHaveAttribute('data-fixture-activity', 'listen-order')
+  await mount(page, { activity: 'listen-move' })
+  await expect(page.locator('main[data-fixture-activity]')).toHaveAttribute('data-fixture-activity', 'listen-move')
+  await page.getByRole('button', { name: '달', exact: true }).focus(); await page.keyboard.press('Enter')
+  await page.getByRole('button', { name: '해', exact: true }).focus(); await page.keyboard.press('Space')
+  await page.getByRole('button', { name: '다음 활동', exact: true }).click()
+  const attempts = await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts)
+  expect(attempts).toMatchObject([
+    { kind: 'listen-order', firstResponse: ['sun', 'moon'], firstCorrect: true },
+    { kind: 'listen-move', firstResponse: ['sun'], firstCorrect: true },
+    { kind: 'listen-move', firstResponse: ['moon'], firstCorrect: false },
+  ])
+  expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.screenshot({ path: info.outputPath('move-reduced-motion.png') })
   await page.close({ runBeforeUnload: false })
 })
 

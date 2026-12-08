@@ -29,7 +29,7 @@ const activities: KidsActivity[] = [
   ...KIDS_COURSES[0].activities,
   { ...base, kind: 'listen-order', sequence: [sun, moon], choices: [moon, sun] },
   { ...base, kind: 'listen-find', target: sun, choices: [moon, sun] },
-  { ...base, kind: 'listen-move', target: sun, choices: [moon, sun] },
+  { ...base, kind: 'listen-move', target: sun, choices: [moon, sun, CONTENT_WORDS.star] },
   { ...base, kind: 'word-find', target: sun, choices: [moon, sun] },
   { ...base, kind: 'picture-match', sequence: [sun, moon], choices: [moon, sun] },
   { ...base, kind: 'word-bingo', sequence: [sun, moon], choices: [moon, sun] },
