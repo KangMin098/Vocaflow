@@ -21,6 +21,7 @@ import { KidsGuardian } from './KidsGuardian'
 import { PlayMission } from './PlayMission'
 import { KidsRoom } from './KidsRoom'
 import { PlayLibrary, type PlayLibraryBook } from './PlayLibrary'
+import type { PlayOriginalBook } from '@/lib/play-content/original-books'
 import { PlayExpansionHub, type PlayExpansionBindings } from './PlayExpansionHub'
 import { PlayGuardianExpansion } from './PlayGuardianExpansion'
 import { PlayGuardianAccount } from './PlayGuardianAccount'
@@ -110,7 +111,7 @@ function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }
   </dialog>
 }
 
-export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress, rewards, library, expansion }: { availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<void>; initialProgress?: number; rewards?: KidsRewardBindings; library?: PlayLibraryBook[]; expansion?: PlayExpansionBindings }) {
+export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress, rewards, library, originals, expansion }: { availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<void>; initialProgress?: number; rewards?: KidsRewardBindings; library?: PlayLibraryBook[]; originals?: PlayOriginalBook[]; expansion?: PlayExpansionBindings }) {
   const [adult, setAdult] = useState(false)
   const [gate, setGate] = useState(false)
   const [bookOpen, setBookOpen] = useState(false)
@@ -153,7 +154,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     </section>
     <footer className="kids-home-footer">{expansion ? <PlayExpansionHub key={expansion.childId} bindings={expansion} books={libraryBooks ?? []} play={src => void play(src)} stop={stop} onBook={openBook} onRoom={() => { stop(); if (canFree) setRoom(true) }} onAdult={openAdult} canFree={canFree} audioRecovery={recovery} /> : <KidsHomeDock course={course} libraryCover={hasLibrary ? library?.[0].activity.pages[0].image : undefined} bookDisabled={!canFree} rewardsEnabled={!!rewards} onBook={openBook} onRoom={() => { stop(); if (canFree) setRoom(true); else void play('/kids/media/curriculum/time-goodbye.wav') }} onAdult={openAdult} />}<p className="kids-sr">{course ? known ? '아이 프로필에 이어할 위치가 저장돼요' : '보호자와 프로필을 골라 주세요' : '보호자와 함께 기다려 주세요'}</p></footer>
     {!bookOpen && !room && !libraryOpen && recovery}
-    {libraryOpen && libraryBooks && <PlayLibrary expansion={expansion} bookReadCounts={rewardState?.report.bookReadCounts} books={libraryBooks} canRead={canFree} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }} stop={stop} onClose={() => { stop(); setLibraryOpen(false) }} audioRecovery={recovery} />}
+    {libraryOpen && libraryBooks && <PlayLibrary originals={originals} expansion={expansion} bookReadCounts={rewardState?.report.bookReadCounts} books={libraryBooks} canRead={canFree} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }} stop={stop} onClose={() => { stop(); setLibraryOpen(false) }} audioRecovery={recovery} />}
     {gate && <KidsParentGate onClose={() => setGate(false)} onPass={() => { setGate(false); setAdult(true); refreshRewards(); track({ name: 'kids_action', props: { action: 'adult_open', activity: 'none' } }) }} />}
     {adult && <AdultDialog profiles={profiles} onClose={() => setAdult(false)} onSelect={onSelectProfile} onCreate={onCreateProfile} reason={availability.reason} guardian={<>{rewards && profile && <KidsGuardian key={profile.id} profileId={profile.id} profileName={profile.name} state={rewardState ?? null} onSetLimit={rewards.onSetLimit} onReload={rewards.onReload} onChange={changed} onInteraction={familyAction} />}{expansion && <PlayGuardianExpansion key={expansion.childId} bindings={expansion} rewards={rewardState} />}</>} />}
     {bookOpen && book && <KidsBookReplay stopAudio={stop} audioRecovery={failed ? <AudioRecovery onRetry={retry} /> : null} activity={book} play={src => void play(src)} onClose={() => { stop(); setBookOpen(false) }} onBookBegin={rewards?.onBookBegin} onBookPage={rewards?.onBookPage ? bookPage : undefined} />}

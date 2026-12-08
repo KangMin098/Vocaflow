@@ -8,6 +8,8 @@ import { KidsBookReplay } from './KidsJourney'
 import type { PlayExpansionBindings } from './PlayExpansionHub'
 import { KidsFigure } from './KidsFigure'
 import { PlayReadAloud } from './PlayReadAloud'
+import { PlayOriginalBooks } from './PlayOriginalBooks'
+import type { PlayOriginalBook } from '@/lib/play-content/original-books'
 import { track } from '@/lib/analytics/client'
 import './play-read-aloud.css'
 
@@ -19,7 +21,7 @@ export interface PlayLibraryBook {
   onPage?: (readId: string, page: number) => Promise<void | KidsRewardsState>
 }
 
-export function PlayLibrary({ books, canRead, play, stop, onClose, audioRecovery, expansion, bookReadCounts = {} }: { books: PlayLibraryBook[]; canRead: boolean; play: (src: string) => void; stop: () => void; onClose: () => void; audioRecovery?: ReactNode; expansion?: PlayExpansionBindings; bookReadCounts?: Record<string,number> }) {
+export function PlayLibrary({ books, originals = [], canRead, play, stop, onClose, audioRecovery, expansion, bookReadCounts = {} }: { books: PlayLibraryBook[]; originals?: PlayOriginalBook[]; canRead: boolean; play: (src: string) => void; stop: () => void; onClose: () => void; audioRecovery?: ReactNode; expansion?: PlayExpansionBindings; bookReadCounts?: Record<string,number> }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [selected, setSelected] = useState<PlayLibraryBook | null>(null)
   const [mode, setMode] = useState<'listen' | 'read_aloud'>('listen')
@@ -51,6 +53,7 @@ export function PlayLibrary({ books, canRead, play, stop, onClose, audioRecovery
         </> : <BookOpen size={72} />}
         {mode === 'listen' ? <Ear size={30} aria-hidden="true" /> : <Mic size={30} aria-hidden="true" />}
       </button>{expansion&&<div className="play-library-record"><button className="kids-button" aria-label={`${book.activity.pages[0].imageAlt} ${favorites.includes(bookId(book))?'즐겨찾기 해제':'즐겨찾기'}`} aria-pressed={favorites.includes(bookId(book))} disabled={saving!==null} onClick={()=>void favorite(book)}><Heart fill={favorites.includes(bookId(book))?'currentColor':'none'}/></button><span aria-label={`끝까지 읽은 횟수 ${bookReadCounts[bookId(book)]??0}번`}><BookOpen size={20}/>{bookReadCounts[bookId(book)]??0}</span></div>}</div>)}</div>
+      {originals.length > 0 && <PlayOriginalBooks books={originals} canRead={canRead} />}
       {visible.length===0&&<div className="play-library-empty" role="status"><BookOpen size={65}/><button className="kids-button" aria-label="모든 책 다시 보기" onClick={()=>{setTopic(null);setFavoriteOnly(false);setQuery('')}}><Search/></button></div>}
       {error&&<p role="alert">즐겨찾기를 저장하지 못했어요. 같은 하트를 다시 눌러요.</p>}
       {!selected && audioRecovery}

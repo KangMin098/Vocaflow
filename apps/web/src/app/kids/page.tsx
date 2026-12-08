@@ -17,6 +17,7 @@ import { loadPlayWorksheets } from './_data/worksheets-server'
 import { reloadPlayWorksheets } from './_data/worksheets-actions'
 import { projectPlayMagazine } from './_data/magazine'
 import { loadPublishedPlayStories } from './_data/published-stories'
+import { loadPlayOriginalBooks } from './_data/original-books'
 
 export default async function KidsPage() {
   const account = await loadKidsAccount()
@@ -47,6 +48,7 @@ export default async function KidsPage() {
     onFavorite: setPlayBookFavorite.bind(null,child), onPraise: sendPlayPraise.bind(null,child), onOpenPraise: openPlayPraise.bind(null,child),
     onLoadAssessment: loadPlayAssessment.bind(null,child), onSubmitAssessment: submitPlayAssessment.bind(null,child), onLevel: setPlayLevel.bind(null,child),
   } : undefined
+  const originals = child ? await loadPlayOriginalBooks() : []
   const library = books.map(book => ({ ...book, ...(kidsRewardsEnabled() && child ? {
     onBegin: beginKidsBookRead.bind(null, child, book.courseId, book.revision),
     onPage: recordKidsBookPage.bind(null, child, book.courseId, book.revision),
@@ -59,6 +61,7 @@ export default async function KidsPage() {
 
   return <KidsHome key={account.selectedId ?? 'none'}
     library={library}
+    originals={originals}
     expansion={expansion}
     availability={availability}
     curriculum={curriculum}
