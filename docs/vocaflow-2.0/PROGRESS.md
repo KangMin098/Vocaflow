@@ -21,6 +21,19 @@
 
 낱말 리듬 64묶음은 창작 노래 64곡으로, 주별 재선정은 원작 매거진 52호로, 코스 낱말 그림책은 독립 집필 그림책으로 합산하지 않는다. 검수 대기 중인 간식 이야기 개정 2는 기존 이야기의 제작 후보이며 새 발행 이야기로 합산하지 않는다. 실제 후보의 독립 내용/발음 검수·양방향 확인·로컬 발행 수용은 최신 사용자 결정에 따라 보류한다. §10의 6단계에는 섬 2~6과 위 수량 잔여가 남는다.
 
+## 2026-12-08 — StoryWeaver 1단계 공급 토대 (부분 완료 · 원천 읽기 차단)
+
+정본: `STORYWEAVER_PLATFORM_PLAY_DESIGN.md` · 지시: `CLAUDE_CODE_STORYWEAVER_INSTRUCTION.md`. 커밋 `0aa2e9afd`, `9af6fa755`.
+
+- 수집기: Readalong 낭독 주소(CC BY-NC-ND)를 저장하지 않는다. 뒷장에서 글·그림 작가, 출판사, 후원처를 읽어 `curation_metadata.publication_attribution`(`vocaflow/book-attribution@1`)과 설계 §5 서식의 표기 문장을 만든다. 글 작가·출판사를 못 읽으면 적재하지 않는다. 삽화·표지는 `book-reader-assets` 버킷에 SHA-256 내용 주소로 복사하고 원천 주소는 `source_url`로만 남긴다. 한 장이라도 실패하면 책 전체를 멈춘다. `/api/lcp/process`·`dev-process`·`reprocess-book.mjs`가 같은 규칙(`picture-book-assets.ts`)을 쓴다.
+- 읽기 화면: `source='storyweaver'` 책의 `audio_url`은 재생하지 않는다.
+- 카탈로그: `catalog.mjs sw-sync` — 영어 레벨 5종(Emergent 포함)·분류 38종·한국어 판을 `curation_meta.storyweaver`에 쓴다. 한국어 판은 같은 표지 삽화 crop id로 묶는다. 6일 응답 캐시, 요청 간 1.1초, 같은 내용은 쓰지 않는다. 실측으로 API 인자가 `languages[]`·`levels[]`·`categories[]`임을 확인했고, 기존 수확기의 `language`·`reading_levels[]`는 **무시되고 있었다**(레벨 필터 미적용) — 함께 고쳤다. Original/Translation/Re-level 필터 인자는 공개 API에서 확인하지 못해 `original_authors` 유무로 `original`/`derived`만 판정한다(번역·재레벨 구분 없음).
+- `/admin/quality`: StoryWeaver 관문 3종(출처 있음·외부 음성 없음·삽화 보관). 못 읽으면 통과로 처리하지 않는다.
+- 기존 책 실측(개발 DB): StoryWeaver 20권 모두 published · 낭독 주소 11권 · 구조화 출처 0권 · 외부 삽화 20권 → 새 관문 기준 세 관문 모두 FAIL 상태다.
+- 검증: 파이프라인 수집기 테스트 611/612 통과(실패 1은 이번 변경과 무관한 기존 `faded-page.test.ts`), web 관련 79개 통과, 변경 파일 ESLint·범위 타입 통과. 카탈로그 1쪽 시범 dry-run 통과(히트: Spotting 180·Wordless 92·Korean 996 — 설계서 조회값과 일치).
+- **차단**: StoryWeaver 책 본문 API(`/api/v1/stories/<slug>/read`)가 `?embed=true`를 붙여도 401(「You are not authorized to read this story.」)을 돌려준다. 기존 20권 보정 dry-run도 0/20. 로그인 없이 본문을 받을 수 없어 **1단계 완료 기준(새 책 1권 적재)과 2·3단계는 진행할 수 없다**. 우회 경로 탐색은 하지 않았다. 필요한 결정: StoryWeaver 계정 사용 여부(약관 확인)·Pratham Books에 대량 이용/접근 요청(설계 §7)·다른 CC BY 그림책 원천 사용.
+- 상태: 수집·화면·카탈로그·관문 코드 CODE_DONE. 카탈로그 전량 수집과 DB 반영, 기존 20권 보정, 낭독 주소 정리(값 제거라 별도 승인)는 남았다.
+
 ## 2026-12-08 — 활동 틀 16·17: 끝소리 찾기·대소문자 짝 (Claude 이어받기)
 
 - Codex 주간 한도 중단 뒤 Claude가 §3 활동 틀 잔여를 이어받았다. 기존 첫소리 찾기와 같은 선택 화면·첫 응답·두 오답 뒤 도움·완료 봉투를 공유하도록 `ChoiceActivity`를 일반화했다. 끝소리 찾기는 그림 낱말을 듣고 마지막 글자를, 대소문자 짝은 큰 글자 소리를 듣고 작은 글자를 고른다. 새 낱말·그림·레벨·DB 구조는 없다. 기존 글자 음원을 재사용한다.
