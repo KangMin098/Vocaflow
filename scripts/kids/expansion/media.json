@@ -6,6 +6,10 @@
   },
   "process": "Prerecorded installed SAPI voices; quiz voice differs from training; no uploaded child audio; original chants without music.",
   "clips": [
+    { "id": "magazine-sky-v1", "lang": "ko", "text": "이번 주에는 하늘을 만나요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },
+    { "id": "magazine-family-v1", "lang": "ko", "text": "이번 주에는 함께 소풍을 떠나요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },
+    { "id": "magazine-colors-v1", "lang": "ko", "text": "이번 주에는 알록달록 그림 여행을 떠나요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },
+    { "id": "magazine-nature-v1", "lang": "ko", "text": "이번 주에는 나무 아래에서 놀아요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },
     {
       "id": "guide-listen",
       "lang": "ko",

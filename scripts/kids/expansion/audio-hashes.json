@@ -1,4 +1,4 @@
-﻿{
+{
     "process":  "Prerecorded installed SAPI voices; quiz voice differs from training; no uploaded child audio; original chants without music.",
     "clips":  [
                   {
@@ -935,6 +935,26 @@
                       "sha256":  "b1261ae4865a3d10a06b111e3e60000071df4faed1b0a3051de001c2ee43946d",
                       "asset":  "/kids/media/expansion/leg.wav",
                       "bytes":  69036
+                  },
+                  {
+                      "sha256":  "f9836d9382dda72476b2321b37152061ef362c3fe2afa6104e51a4dd50034636",
+                      "asset":  "/kids/media/expansion/magazine-colors-v1.wav",
+                      "bytes":  879184
+                  },
+                  {
+                      "sha256":  "490f9978603fffa561eb3e8c8921ff85534880097bf1c08ee46fa239a51aa3a5",
+                      "asset":  "/kids/media/expansion/magazine-family-v1.wav",
+                      "bytes":  851106
+                  },
+                  {
+                      "sha256":  "74d50d357ceed20cddaa8d6fb8c7ee4b7ae50d6ac82c82c1f66c175338957ec5",
+                      "asset":  "/kids/media/expansion/magazine-nature-v1.wav",
+                      "bytes":  841928
+                  },
+                  {
+                      "sha256":  "595ae0f44311ec7740ce22ea15224e554fd2fb05843dfbe16c7ad8c51b70b872",
+                      "asset":  "/kids/media/expansion/magazine-sky-v1.wav",
+                      "bytes":  821650
                   },
                   {
                       "sha256":  "fddf35071100e9761f8607a66ba56ef47f1814e3594501a4b54aac69ce2b5897",

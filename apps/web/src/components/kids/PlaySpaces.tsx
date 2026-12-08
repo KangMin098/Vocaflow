@@ -2,7 +2,7 @@
 'use client'
 /* eslint-disable @next/next/no-img-element -- Published local story art retains its full authored aspect ratio. */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, BookOpen, Check, Ear, Fish, Grid2X2, Heart, Images, Mail, Mic, Music2, RotateCcw, Sparkles, Sun, Volume2, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, Check, Ear, Fish, Grid2X2, Heart, Images, Mail, Mic, Music2, Newspaper, RotateCcw, Sparkles, Sun, Volume2, X } from 'lucide-react'
 import { KidsFigure } from './KidsFigure'
 import { KidsActivityView } from './Activities'
 import { PlayStoryTheater } from './PlayStoryTheater'
@@ -11,9 +11,11 @@ import type { KidsActivity, KidsWord } from './contracts'
 import type { PlayLibraryBook } from './PlayLibrary'
 import type { PlayPraise } from '@/app/kids/_data/expansion'
 import './PlaySpaces.css'
+import type { PlayMagazine } from '@/app/kids/_data/magazine'
+import './play-magazine.css'
 
 export type PlaySpaceKind = 'theater' | 'chant' | 'words' | 'games' | 'stickers' | 'inbox'
-export interface PlaySpacesProps { kind: PlaySpaceKind; words: KidsWord[]; books: PlayLibraryBook[]; completedUnitIds: string[]; praise: PlayPraise[]; play: (src: string) => void; stop: () => void; onClose: () => void; onOpenPraise?: (id: string) => Promise<void>; audioRecovery?: ReactNode }
+export interface PlaySpacesProps { kind: PlaySpaceKind; words: KidsWord[]; books: PlayLibraryBook[]; completedUnitIds: string[]; praise: PlayPraise[]; play: (src: string) => void; stop: () => void; onClose: () => void; onOpenPraise?: (id: string) => Promise<void>; audioRecovery?: ReactNode; magazine?: PlayMagazine; onMagazine?: () => void }
 const SPACE = { theater: { Icon: Images, label: '그림 이야기 극장' }, chant: { Icon: Music2, label: '낱말 챈트' }, words: { Icon: BookOpen, label: '내 단어' }, games: { Icon: Fish, label: '놀이터' }, stickers: { Icon: Sparkles, label: '스티커북' }, inbox: { Icon: Mail, label: '우편함' } }
 const guide = (kind: PlaySpaceKind) => `/kids/media/expansion/space-${kind}.wav`
 
@@ -48,6 +50,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
   return <dialog ref={dialog} className="play-space" data-space={kind} aria-label={label} onCancel={onClose}>
     <header className="play-space-header"><Icon size={42} aria-hidden="true" /><button className="kids-button" aria-label="이 공간 안내 듣기" disabled={capturing} onClick={() => play(guide(kind))}><Ear size={34} /></button>{(selectedBook || word || game) && <button className="kids-button" aria-label="목록으로" onClick={back}><ArrowLeft size={34} /></button>}<button className="kids-button" aria-label="홈으로" onClick={() => { stop(); onClose() }}><X size={36} /></button></header>
     <div className="play-space-body">
+      {kind === 'inbox' && props.magazine?.available && props.onMagazine && <button className="play-magazine-mail" aria-label="이번 주 매거진 열기" onClick={props.onMagazine}><Newspaper size={70} aria-hidden /><KidsFigure word={props.magazine.words[0]} size={90} /><Music2 size={40} aria-hidden /></button>}
       {kind === 'theater' && storyReady && !storyFallback && <PlayStoryTheater play={play} stop={stop} onExit={onClose} onCaptureChange={setCapturing} onFallback={books.length ? () => { stop(); setStoryFallback(true) } : undefined} />}
       {kind === 'theater' && (storyFallback || !storyReady) && !selectedBook && <div className="play-space-cards">{books.map(book => <button className="play-space-card" key={book.activity.id} aria-label={`${book.activity.pages[0].imageAlt} 이야기 보기`} onClick={() => { stop(); setStoryMode('listen'); setSelectedBook(book); play(book.activity.instructionAudio) }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={book.activity.pages[0].image} alt="" /><Images size={34} /></button>)}</div>}
       {kind === 'theater' && selectedBook && replay && <><div className="play-space-modes"><button className="kids-button" aria-label="이야기 듣기" aria-pressed={storyMode === 'listen'} onClick={() => { stop(); setStoryMode('listen') }}><Ear size={32} /></button><button className="kids-button" aria-label="이야기 따라 말하기" aria-pressed={storyMode === 'repeat'} onClick={() => { stop(); setStoryMode('repeat') }}><Mic size={32} /></button></div><KidsActivityView key={`${replay.id}:${storyMode}`} activity={replay} play={play} stopAudio={stop} onComplete={back} /></>}

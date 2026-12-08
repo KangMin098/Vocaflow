@@ -36,5 +36,6 @@ try {
   }
 } finally { $speaker.Dispose() }
 $hashes = Get-ChildItem -LiteralPath $destination -Filter '*.wav' | ForEach-Object { @{ asset = ('/kids/media/expansion/' + $_.Name); bytes = $_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() } }
-@{ process = $manifest.process; clips = @($hashes) } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'audio-hashes.json') -Encoding UTF8
+$registryJson = @{ process = $manifest.process; clips = @($hashes) } | ConvertTo-Json -Depth 5
+[IO.File]::WriteAllText((Join-Path $PSScriptRoot 'audio-hashes.json'), $registryJson + [Environment]::NewLine, (New-Object Text.UTF8Encoding($false)))
 Write-Output ('Encoded and hashed ' + @($hashes).Count + ' prerecorded clips.')

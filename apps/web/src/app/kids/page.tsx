@@ -15,6 +15,7 @@ import { loadPlayLearningSchedule } from './_data/learning-schedule-server'
 import { savePlayLearningSchedule } from './_data/learning-schedule-actions'
 import { loadPlayWorksheets } from './_data/worksheets-server'
 import { reloadPlayWorksheets } from './_data/worksheets-actions'
+import { projectPlayMagazine } from './_data/magazine'
 
 export default async function KidsPage() {
   const account = await loadKidsAccount()
@@ -30,14 +31,17 @@ export default async function KidsPage() {
   const expansionState = playBundlesEnabled() && child ? await loadPlayExpansion(child) : null
   const publicCatalog = expansionState?.available ? await loadPlayCatalog() : null
   const previewCourses = publicCatalog ? await loadKidsCourses(publicCatalog.courses.map(course => course.id)) : []
+  const magazineWords = Array.from(new Map(books.flatMap(book => activityWords(book.activity)).map(word => [word.word, word])).values())
+  const worksheets = child && expansionState?.available ? await loadPlayWorksheets(child) : undefined
   const expansion = child && expansionState?.available && publicCatalog ? {
     childId: child, state: expansionState, islands: [...publicCatalog.islands], units: [...publicCatalog.units],
-    words: Array.from(new Map(books.flatMap(book => activityWords(book.activity)).map(word => [word.word, word])).values()),
+    words: magazineWords,
+    magazine: projectPlayMagazine(books, magazineWords, worksheets, new Date()),
     completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
     currentUnitId: curriculum?.unitId ?? null,
     curriculumPreview: previewCourses.length ? projectGuardianPreview({ ...publicCatalog, courses: previewCourses }) : [],
     learningSchedule: await loadPlayLearningSchedule(child), onSaveSchedule: savePlayLearningSchedule.bind(null, child),
-    worksheets: await loadPlayWorksheets(child), onReloadWorksheets: reloadPlayWorksheets.bind(null, child),
+    worksheets, onReloadWorksheets: reloadPlayWorksheets.bind(null, child),
     onFavorite: setPlayBookFavorite.bind(null,child), onPraise: sendPlayPraise.bind(null,child), onOpenPraise: openPlayPraise.bind(null,child),
     onLoadAssessment: loadPlayAssessment.bind(null,child), onSubmitAssessment: submitPlayAssessment.bind(null,child), onLevel: setPlayLevel.bind(null,child),
   } : undefined
