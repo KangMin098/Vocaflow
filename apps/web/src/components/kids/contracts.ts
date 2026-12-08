@@ -16,7 +16,7 @@ export type KidsActivity =
   | (ActivityBase & { kind: 'listen-color'; target: KidsWord; palette: { id: string; color: string; audio: string; ko: string }[]; answer: string })
   | (ActivityBase & { kind: 'sound-compare'; pair: [KidsWord, KidsWord] })
   | ActivityKinds<'picture-card' | 'chant', { words: KidsWord[] }>
-  | (ActivityBase & { kind: 'book'; ageBand?: 'kids'; credit?: { text: string; license: string }; pages: { image: string; imageAlt: string; audio: string; wordArt?: boolean; words: KidsWord[]; hotspots: { wordIndex: number; x: number; y: number }[] }[] })
+  | (ActivityBase & { kind: 'book'; ageBand?: 'kids'; credit?: { text: string; license: string }; guardian?: { talkKo: string; answerEn: string; missionKo: string }; pages: { image: string; imageAlt: string; audio: string; wordArt?: boolean; words: KidsWord[]; hotspots: { wordIndex: number; x: number; y: number }[] }[] })
 
 export interface KidsCourse {
   id: string

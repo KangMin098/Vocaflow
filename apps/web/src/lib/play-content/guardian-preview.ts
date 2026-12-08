@@ -14,7 +14,7 @@ export interface PlayGuardianPreview {
       title: string
       courseCount: number
       words: { word: string; ko: string }[]
-      books: { courseId: string; title: string; pageCount: number }[]
+      books: { courseId: string; title: string; pageCount: number; credit?: string; talkKo?: string; answerEn?: string; missionKo?: string }[]
     }[]
   }[]
 }
@@ -32,7 +32,7 @@ export function projectGuardianPreview(catalog: PlayCatalog): PlayGuardianPrevie
         if (!unit) return []
         const content = unit.courseIds.flatMap(courseId => courses.get(courseId) ?? [])
         const words = new Map(content.flatMap(course => course.activities.flatMap(activityWords)).map(word => [word.word, { word: word.word, ko: word.ko }]))
-        return [{ id, title: unit.title, courseCount: content.length, words: [...words.values()], books: content.flatMap(course => course.activities.flatMap(activity => activity.kind === 'book' && activity.ageBand === 'kids' ? [{ courseId: course.id, title: course.title, pageCount: activity.pages.length }] : [])) }]
+        return [{ id, title: unit.title, courseCount: content.length, words: [...words.values()], books: content.flatMap(course => course.activities.flatMap(activity => activity.kind === 'book' && activity.ageBand === 'kids' ? [{ courseId: course.id, title: course.title, pageCount: activity.pages.length, ...(activity.credit ? { credit: activity.credit.text } : {}), ...(activity.guardian ? { talkKo: activity.guardian.talkKo, answerEn: activity.guardian.answerEn, missionKo: activity.guardian.missionKo } : {}) }] : [])) }]
       }),
     })),
   }))

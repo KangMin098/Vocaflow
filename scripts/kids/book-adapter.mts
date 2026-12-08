@@ -84,8 +84,9 @@ async function main() {
       const rel = pageAsset(placement.slug, i, 'wav')
       assets[rel] = sha(fs.readFileSync(path.join(repository, 'apps/web/public', rel)))
     }
+    const el = bundle.elements as { talk_card: { question_ko: string; answer_en: string }; home_mission_ko: string }
     const credit = { text: attribution.credit!, license: (attribution as { license?: string }).license ?? 'CC BY 4.0' }
-    const activity = buildBookActivity({ placement, pageTexts: texts, activityId: `${placement.slug}-book`, credit })
+    const activity = buildBookActivity({ placement, pageTexts: texts, activityId: `${placement.slug}-book`, credit, guardian: { talkKo: el.talk_card.question_ko, answerEn: el.talk_card.answer_en, missionKo: el.home_mission_ko } })
     const record = {
       schema: 'vocaflow/play-book-adaptation@1',
       book_id: book.id, title: book.title, bundle_id: bundle.id, bundle_revision: bundle.revision,

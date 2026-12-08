@@ -76,7 +76,7 @@ export function pageAsset(slug: string, page: number, ext: 'webp' | 'wav'): stri
 }
 
 /** 배치(검수 완료) + 원문 글 → book 활동. 활동 계약(activityValid)을 통과하지 못하면 throw. */
-export function buildBookActivity(input: { placement: BookPlacement; pageTexts: readonly string[]; activityId: string; credit?: { text: string; license: string } }): Extract<KidsActivity, { kind: 'book' }> {
+export function buildBookActivity(input: { placement: BookPlacement; pageTexts: readonly string[]; activityId: string; credit?: { text: string; license: string }; guardian?: { talkKo: string; answerEn: string; missionKo: string } }): Extract<KidsActivity, { kind: 'book' }> {
   const issues = checkPlacement(input.placement, input.pageTexts.length)
   if (issues.length) throw new Error(`배치 파일 오류: ${issues.join(' / ')}`)
   const { slug } = input.placement
@@ -85,6 +85,7 @@ export function buildBookActivity(input: { placement: BookPlacement; pageTexts: 
     kind: 'book',
     ageBand: 'kids',
     ...(input.credit ? { credit: { text: input.credit.text, license: input.credit.license } } : {}),
+    ...(input.guardian ? { guardian: { ...input.guardian } } : {}),
     instruction: '그림을 보며 이야기를 들어요. 그림 속 낱말을 눌러 봐요.',
     instructionAudio: BOOK_INSTRUCTION_AUDIO,
     pages: input.placement.pages.map((pg) => {
