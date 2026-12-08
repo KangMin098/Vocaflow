@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { isSafeProps, kidsPropsValid } from '../events'
 
 describe('Play expansion event privacy boundary', () => {
-  it.each(['save', 'assemble', 'review', 'preview', 'publish', 'media_requests', 'age_band'])('accepts closed factory interaction %s under the existing event', adminInteraction => {
+  it.each(['save', 'assemble', 'review', 'preview', 'publish', 'media_requests', 'age_band', 'story_request'])('accepts closed factory interaction %s under the existing event', adminInteraction => {
     expect(isSafeProps({ screen: 'other', group: 'app', known: false, adminInteraction })).toBe(true)
     expect(isSafeProps({ screen: 'other', group: 'app', known: false, adminInteraction: 'private_free_text' })).toBe(false)
   })

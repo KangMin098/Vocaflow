@@ -25,7 +25,7 @@ export function parsePlayUnitSpec(value: unknown): PlayUnitSpec {
   if (s.sourceRefs && (!Array.isArray(s.sourceRefs) || s.sourceRefs.length > 24 || s.sourceRefs.some(r => !r || !['book','word_set','compose','comic','video','worksheet'].includes(r.kind) || typeof r.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,179}$/.test(r.id)) || new Set(s.sourceRefs.map(r => `${r.kind}:${r.id}`)).size !== s.sourceRefs.length)) throw new Error('기존 공정의 중복 없는 자산 ID가 필요합니다.')
   return { id: s.id, title: s.title.trim(), islandId: s.islandId, levelId: s.levelId, levelOrder: s.levelOrder, vLevel: 0, sourceUnitId: s.sourceUnitId, words: [...s.words], ...(s.sourceRefs ? { sourceRefs: s.sourceRefs.map(r => ({ kind: r.kind, id: r.id })) } : {}), ...(s.platformReview ? { platformReview: structuredClone(s.platformReview) } : {}), ...(s.dayPlans ? { dayPlans: structuredClone(s.dayPlans) } : {}), ...(s.quizQuestions ? { quizQuestions: structuredClone(s.quizQuestions) } : {}) }
 }
-export function gatePlayWords(spec: PlayUnitSpec, core: ReadonlySet<string>, safe: ReadonlySet<string>): void {
+export function gatePlayWords(spec: Pick<PlayUnitSpec, 'words'>, core: ReadonlySet<string>, safe: ReadonlySet<string>): void {
   if (spec.words.some(w => !core.has(w) || !safe.has(w))) throw new Error('V0 핵심 사전 및 kid_safe 관문을 통과하지 못한 낱말입니다.')
 }
 /** Reuses reviewed teaching decisions and files explicitly; this never claims new media generation. */

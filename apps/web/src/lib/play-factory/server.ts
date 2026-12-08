@@ -11,6 +11,7 @@ import { validatePlayBundle } from '@/app/kids/_data/bundles'
 import { assemblePlayUnit, appendFactoryUnit, factoryAssets, gatePlayWords, parsePlayUnitSpec, validateFactoryReview, PLAY_ART_STYLE, type FactoryManifest, type PlayUnitSpec } from './model'
 import { resolvePlayPlatformSources } from './platform-sources'
 import { loadFactoryBase } from './admin-catalog'
+import { parsePlayStoryBrief, storyProductionPlan } from './story-model'
 
 export interface FactoryDraft { id: string; created_by: string; revision: number; state: 'draft' | 'assembled' | 'reviewed' | 'previewed' | 'published'; spec: PlayUnitSpec; manifest: FactoryManifest | null; manifest_sha256: string | null; review: unknown; preview: unknown; updated_at: string }
 // New schema is deliberately ungenerated until its exact SQL has been approved and applied.
@@ -49,7 +50,7 @@ export async function getFactoryDraft(id: string): Promise<FactoryDraft> {
   if (r.error || !r.data) throw new Error('초안을 읽지 못했습니다.')
   return r.data as FactoryDraft
 }
-async function safeGate(spec: PlayUnitSpec) {
+async function safeGate(spec: Pick<PlayUnitSpec, 'words'>) {
   const client = db()
   // The core view is V0 gated below; kid_safe remains a separate dictionary decision.
   const [core, safe] = await Promise.all([client.from('dictionary_kid_core').select('word,kid_v_level').in('word', spec.words), client.from('shared_dictionary').select('word,kid_safe').in('word', spec.words)])
@@ -81,6 +82,20 @@ export async function prepareFactoryMediaRequests(input: unknown) {
   const spec = parsePlayUnitSpec(input)
   await safeGate(spec)
   return generationRequests(spec)
+}
+/** Read-only handoff: no queue claim, file generation, review or publication. */
+export async function prepareStoryProductionRequest(input: unknown) {
+  const brief = parsePlayStoryBrief(input)
+  await safeGate({ words: [...new Set(brief.scenes.flatMap(scene => scene.words))] })
+  const plan = storyProductionPlan(brief)
+  return {
+    schemaVersion: 1, kind: 'play_picture_story_request', state: 'requested',
+    brief, brief_sha256: manifestHash(brief), layout: { columns: 2, rows: 2, atlasAspectRatio: '2:1' },
+    scenes: plan.scenes.map(scene => ({ ...scene, audioTranscript: scene.caption })),
+    image: { pipeline: 'codex_image_generation', reference: '/kids/pip-guide.png', prompt: plan.prompt, prompt_sha256: createHash('sha256').update(plan.prompt).digest('hex') },
+    audio: { pipeline: 'prerecorded_tts', language: 'en', pronunciationReviewRequired: true },
+    next: ['generate_actual_assets', 'independent_content_review', 'ipad_preview', 'revision_publication_and_binding'],
+  }
 }
 async function call(name: string, args: Record<string, unknown>) {
   const result = await db().rpc(name, args)

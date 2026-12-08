@@ -4,6 +4,7 @@ import { requireAdmin } from '@/lib/auth/require-admin'
 import { listFactoryDrafts } from '@/lib/play-factory/server'
 import { resolvePlayPlatformSources, type PlaySourceKind, type PlaySourceRef } from '@/lib/play-factory/platform-sources'
 import { AdminScreenHelp } from './AdminScreenHelp'
+import { PlayStoryRequests } from '@/app/admin/play/PlayStoryRequests'
 
 export const PLAY_PIPELINES = {
   vocabulary: {title:'낱말 관문', href:'/admin/vocabulary', kind:null},
@@ -30,6 +31,7 @@ export async function PlayPipelinePanel({pipeline}: {pipeline:keyof typeof PLAY_
     return <section className="break-keep rounded-xl border border-[var(--bd)] p-4" aria-label={`everyEn Play ${rule.title}`}>
       <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold">everyEn Play · {rule.title}</h2><AdminScreenHelp screen="play-platform" /></div>
       <p className="my-2 text-sm text-[var(--t2)]">이 공정에서 판정·발행한 원천 ID를 유닛에 연결합니다. 조립·검수·발행 시 원천 상태를 다시 확인합니다.</p>
+      {pipeline === 'compose' && <PlayStoryRequests />}
       {rows.length === 0 ? <p>연결을 요청한 Play 유닛이 없습니다.</p> : <ul className="divide-y divide-[var(--bd)]">{rows.map(({draft,sources}) => <li key={draft.id} className="py-3">
         <Link className="inline-flex min-h-[44px] items-center underline focus-visible:outline focus-visible:outline-2" href={`/admin/play?draft=${encodeURIComponent(draft.id)}`}>{draft.spec.title}</Link>
         <p className="text-sm">{draft.spec.id} · {draft.state} · V{draft.spec.vLevel}</p>

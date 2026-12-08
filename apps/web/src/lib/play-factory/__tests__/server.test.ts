@@ -1,11 +1,14 @@
 // apps/web/src/lib/play-factory/__tests__/server.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { createHash } from 'node:crypto'
 const mocks = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), read: vi.fn(), sources: vi.fn() }))
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => ({ rpc: mocks.rpc, from: mocks.from }) }))
 vi.mock('node:fs/promises', () => ({ readFile: mocks.read }))
 vi.mock('../platform-sources', () => ({ resolvePlayPlatformSources: mocks.sources }))
-import { factoryAction, factorySubjectHash, factoryAgeBandApproved, generationRequests, prepareFactoryMediaRequests, inspectFactoryMedia, manifestHash, recordFactoryPreview } from '../server'
+import { factoryAction, factorySubjectHash, factoryAgeBandApproved, generationRequests, prepareFactoryMediaRequests, prepareStoryProductionRequest, inspectFactoryMedia, manifestHash, recordFactoryPreview } from '../server'
+import { storyBriefFromExisting } from '../story-model'
+import { PLAY_SNACK_STORY } from '@/lib/play-content/stories'
 import { assemblePlayUnit } from '../model'
 import { KIDS_UNITS, KIDS_COURSES } from '@/app/kids/_data/catalog'
 import { KIDS_UNIT_QUIZZES } from '@/app/kids/_data/quiz-catalog'
@@ -16,6 +19,40 @@ describe('Play factory server gates', () => {
   it('hashes object keys canonically and keeps array order meaningful', () => { expect(manifestHash({ b: 2, a: 1 })).toBe(manifestHash({ a: 1, b: 2 })); expect(manifestHash([1, 2])).not.toBe(manifestHash([2, 1])) })
   it('records generation requests as requested, not generated media', () => { const requests = generationRequests(spec); expect(requests).toHaveLength(10); expect(requests.every(r => r.state === 'requested' && r.image.prompt_sha256.length === 64)).toBe(true); expect(requests[0].audio.pronunciationReviewRequired).toBe(true) })
   it('requires the live word gate before emitting generation requests', async () => { expect(await prepareFactoryMediaRequests(spec)).toHaveLength(10); mocks.from.mockImplementation(() => ({ select: () => ({ in: () => Promise.resolve({ data: [], error: null }) }) })); await expect(prepareFactoryMediaRequests(spec)).rejects.toThrow('kid_safe'); expect(mocks.rpc).not.toHaveBeenCalled() })
+  function storyGate(change: (table: string, words: string[]) => { data: unknown; error: unknown } = (table, words) => ({ data: words.map(word => ({ word, kid_v_level: 0, kid_safe: table === 'shared_dictionary' })), error: null })) {
+    mocks.from.mockImplementation((table: string) => ({ select: () => ({ in: (_column: string, words: string[]) => Promise.resolve(change(table, words)) }) }))
+  }
+  it('prepares a read-only story request with live safe-word checks and independently computed SHA-256', async () => {
+    storyGate()
+    const input = storyBriefFromExisting(PLAY_SNACK_STORY)
+    const before = JSON.stringify(input)
+    const result = await prepareStoryProductionRequest(input)
+    expect(result).toMatchObject({ schemaVersion: 1, kind: 'play_picture_story_request', state: 'requested', layout: { columns: 2, rows: 2, atlasAspectRatio: '2:1' }, image: { pipeline: 'codex_image_generation', reference: '/kids/pip-guide.png' }, audio: { language: 'en', pronunciationReviewRequired: true } })
+    expect(result.image.prompt_sha256).toBe(createHash('sha256').update(result.image.prompt).digest('hex'))
+    const orderedBrief = { id: input.id, revision: input.revision, scenes: input.scenes.map(scene => ({ description: scene.description, words: scene.words })), title: input.title, vLevel: 0 }
+    expect(result.brief_sha256).toBe(createHash('sha256').update(JSON.stringify(orderedBrief)).digest('hex'))
+    expect(result.scenes.map(scene => scene.audioTranscript)).toEqual(['Bread. Cup.', 'Milk. Cup.', 'Bread. Family.', 'Happy. Family.'])
+    expect(result.next).toContain('independent_content_review')
+    expect(mocks.from.mock.calls.map(call => call[0])).toEqual(['dictionary_kid_core', 'shared_dictionary'])
+    expect(mocks.rpc).not.toHaveBeenCalled()
+    expect(mocks.read).not.toHaveBeenCalled()
+    expect(JSON.stringify(input)).toBe(before)
+  })
+  it.each(['missing', 'unsafe', 'not-v0', 'core-error', 'safe-error', 'invalid-data'])('blocks story requests for a failed live word gate: %s', async failure => {
+    storyGate((table, words) => ({
+      data: failure === 'invalid-data' ? null : words.filter((_, index) => failure !== 'missing' || index !== 0).map(word => ({ word, kid_v_level: failure === 'not-v0' ? 1 : 0, kid_safe: failure !== 'unsafe' })),
+      error: (failure === 'core-error' && table === 'dictionary_kid_core') || (failure === 'safe-error' && table === 'shared_dictionary') ? { message: 'query failed' } : null,
+    }))
+    await expect(prepareStoryProductionRequest(storyBriefFromExisting(PLAY_SNACK_STORY))).rejects.toThrow()
+    expect(mocks.rpc).not.toHaveBeenCalled()
+    expect(mocks.read).not.toHaveBeenCalled()
+  })
+  it('rejects malformed story input before querying the dictionary or writing files', async () => {
+    await expect(prepareStoryProductionRequest({ ...storyBriefFromExisting(PLAY_SNACK_STORY), vLevel: 1 })).rejects.toThrow()
+    expect(mocks.from).not.toHaveBeenCalled()
+    expect(mocks.rpc).not.toHaveBeenCalled()
+    expect(mocks.read).not.toHaveBeenCalled()
+  })
   it('reads actual asset bytes before claiming a reusable file hash', async () => { const media = await inspectFactoryMedia(manifest); expect(media.length).toBeGreaterThan(10); expect(media.every(m => m.sha256.length === 64 && m.provenance === 'reviewed_existing_asset')).toBe(true); expect(mocks.read).toHaveBeenCalledTimes(media.length) })
   it('fails closed on missing or empty files', async () => { mocks.read.mockRejectedValue(new Error('ENOENT')); await expect(inspectFactoryMedia(manifest)).rejects.toThrow('준비'); mocks.read.mockResolvedValue(Buffer.alloc(0)); await expect(inspectFactoryMedia(manifest)).rejects.toThrow('빈 미디어') })
   it('does not label an unregistered local image as reviewed or generated', async () => { const changed = structuredClone(manifest); changed.courses[0].welcomeAudio = '/kids/media/unregistered/welcome.wav'; await expect(inspectFactoryMedia(changed)).rejects.toThrow('생성 기록') })
