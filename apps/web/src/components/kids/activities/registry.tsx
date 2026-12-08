@@ -1,11 +1,11 @@
 // apps/web/src/components/kids/activities/registry.tsx
 'use client'
-import { BookOpen, Ear, Grid2X2, Hand, Images, Link2, Mic, Music2, Paintbrush, Pencil, Search, Shuffle, Volume2 } from 'lucide-react'
+import { BookOpen, CaseSensitive, Ear, Grid2X2, Hand, Images, Link2, Mic, Music2, Paintbrush, Pencil, Search, Shuffle, Volume2, Volume1 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import type { KidsActivity } from '../contracts'
 import type { KidsActivityProps } from './types'
 import { ListenActivity } from './ListenActivity'
-import { InitialActivity } from './InitialActivity'
+import { CaseMatchActivity, FinalActivity, InitialActivity } from './InitialActivity'
 import { TraceActivity } from './TraceActivity'
 import { RepeatActivity } from './RepeatActivity'
 import { BookActivity } from './BookActivity'
@@ -14,16 +14,20 @@ import { ExpandedActivity } from './ExpandedActivity'
 type Entry = { name: string; Icon: typeof Ear; evidence: 'response' | 'exposure'; View: ComponentType<KidsActivityProps> }
 function listen(props: KidsActivityProps) { return props.activity.kind === 'listen' ? <ListenActivity {...props} activity={props.activity} /> : null }
 function initial(props: KidsActivityProps) { return props.activity.kind === 'initial' ? <InitialActivity {...props} activity={props.activity} /> : null }
+function final(props: KidsActivityProps) { return props.activity.kind === 'final' ? <FinalActivity {...props} activity={props.activity} /> : null }
+function caseMatch(props: KidsActivityProps) { return props.activity.kind === 'case-match' ? <CaseMatchActivity {...props} activity={props.activity} /> : null }
 function trace(props: KidsActivityProps) { return props.activity.kind === 'trace' ? <TraceActivity {...props} activity={props.activity} /> : null }
 function repeat(props: KidsActivityProps) { return props.activity.kind === 'repeat' ? <RepeatActivity {...props} activity={props.activity} /> : null }
 function book(props: KidsActivityProps) { return props.activity.kind === 'book' ? <BookActivity {...props} activity={props.activity} /> : null }
-function expanded(props: KidsActivityProps) { const activity = props.activity; return activity.kind !== 'listen' && activity.kind !== 'initial' && activity.kind !== 'trace' && activity.kind !== 'repeat' && activity.kind !== 'book' ? <ExpandedActivity {...props} activity={activity} /> : null }
+function expanded(props: KidsActivityProps) { const activity = props.activity; return activity.kind !== 'listen' && activity.kind !== 'initial' && activity.kind !== 'final' && activity.kind !== 'case-match' && activity.kind !== 'trace' && activity.kind !== 'repeat' && activity.kind !== 'book' ? <ExpandedActivity {...props} activity={activity} /> : null }
 
 /** Published kinds share their view, preview and trail picture. */
 export const ACTIVITY_REGISTRY: Record<KidsActivity['kind'], Entry> = {
   listen: { name: '듣고 고르기', Icon: Ear, evidence: 'response', View: listen },
   trace: { name: '글자 그리기', Icon: Pencil, evidence: 'exposure', View: trace },
   initial: { name: '첫소리 찾기', Icon: Volume2, evidence: 'response', View: initial },
+  final: { name: '끝소리 찾기', Icon: Volume1, evidence: 'response', View: final },
+  'case-match': { name: '대소문자 짝', Icon: CaseSensitive, evidence: 'response', View: caseMatch },
   repeat: { name: '따라 말하기', Icon: Mic, evidence: 'exposure', View: repeat },
   book: { name: '그림책 읽기', Icon: BookOpen, evidence: 'exposure', View: book },
   'listen-order': { name: '듣고 순서 놓기', Icon: Shuffle, evidence: 'response', View: expanded },

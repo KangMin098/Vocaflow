@@ -22,7 +22,7 @@ export function offlineReceipt(activity: KidsActivity, attempt: KidsAttempt): Re
   if (!attempt || attempt.activityId !== activity.id || attempt.kind !== activity.kind || typeof attempt.assisted !== 'boolean') throw new PlayOfflineError(400)
   const expected = expectedActivityResponse(activity)
   if (expected && !Array.isArray(attempt.firstResponse)) throw new PlayOfflineError(400)
-  const allowed = new Set(activity.kind === 'initial' ? activity.choices.map(choice => choice.letter) : activity.kind === 'sound-compare' ? ['same', 'different'] : activity.kind === 'listen-color' ? activity.palette.map(choice => choice.id) : activityWords(activity).map(word => word.word))
+  const allowed = new Set(activity.kind === 'initial' || activity.kind === 'final' || activity.kind === 'case-match' ? activity.choices.map(choice => choice.letter) : activity.kind === 'sound-compare' ? ['same', 'different'] : activity.kind === 'listen-color' ? activity.palette.map(choice => choice.id) : activityWords(activity).map(word => word.word))
   if (attempt.firstResponse !== undefined && (!Array.isArray(attempt.firstResponse) || attempt.firstResponse.length > 7 || attempt.firstResponse.some(value => typeof value !== 'string' || !allowed.has(value)))) throw new PlayOfflineError(400)
   const exposure = ['trace', 'repeat', 'book', 'picture-card', 'picture-match', 'word-bingo', 'chant'].includes(activity.kind)
   return { activityId: activity.id, kind: activity.kind, firstResponse: attempt.firstResponse ?? null, assisted: attempt.assisted, correct: exposure || !expected ? null : expected.length === attempt.firstResponse!.length && expected.every((value, index) => value === attempt.firstResponse![index]) }

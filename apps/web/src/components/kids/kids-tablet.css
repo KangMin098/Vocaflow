@@ -169,3 +169,4 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=retry] { 
 .kids-answer:has([data-kids-word-kind=color]) { background:#fffdf6; }
 @media (orientation:portrait) { .kids-book-hotspot.kids-book-word-card { width:164px; height:180px; } }
 @media (prefers-reduced-motion:reduce) { .kids-quiz-figure { transform:none; } }
+.kids-case-letter { font-size:clamp(96px,11vw,140px); line-height:1; font-weight:800; }
