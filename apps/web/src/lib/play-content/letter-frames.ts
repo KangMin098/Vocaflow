@@ -1,4 +1,5 @@
 // apps/web/src/lib/play-content/letter-frames.ts
+import { groupPool, WORD_GROUPS } from './word-groups'
 import { oddKey, rime, sentenceTokens, type KidsActivity, type KidsLetter, type KidsScene, type KidsWord } from '@/components/kids/contracts'
 
 /** 지금 발행된 글자 소리(커리큘럼 letter-*.wav). 없는 글자는 소리 없이 글자만 보인다. */
@@ -161,4 +162,19 @@ export function readMatchActivity(words: readonly KidsWord[], id: string, instru
   if (picked.length < 2) return null
   const shown = picked.length === 3 ? [2, 0, 1] : [1, 0]
   return { id, kind: 'read-match', instruction: '빛나는 낱말을 읽고 그림을 골라 이어요.', instructionAudio, words: picked, shown }
+}
+
+/**
+ * 낱말 분류: 아이가 만난 낱말 중 3개 이상인 묶음 둘(key 로 돌려 고름). 묶음마다 예시 1개 + 나눌 낱말 2개.
+ * 나눌 낱말 4개는 낱말마다 고정 순서. 묶음이 둘 미만이면 null.
+ */
+export function wordSortActivity(pool: readonly KidsWord[], key: string, id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'word-sort' }> | null {
+  const ready = [...groupPool(pool).entries()].filter(([, words]) => words.length >= 3)
+  if (ready.length < 2) return null
+  const start = seed(key) % ready.length
+  const [a, b] = [ready[start], ready[(start + 1) % ready.length]]
+  const ko = (group: string) => WORD_GROUPS.find(item => item.id === group)!.ko
+  const groups = [a, b].map(([group, words]) => ({ id: group, ko: ko(group), example: words[0] }))
+  const items = fixedOrder([...a[1].slice(1, 3).map(word => ({ word, group: a[0] as string })), ...b[1].slice(1, 3).map(word => ({ word, group: b[0] as string }))], item => item.word.word + key)
+  return { id, kind: 'word-sort', instruction: '낱말을 듣고 같은 무리 바구니에 넣어요.', instructionAudio, groups, words: items.map(item => item.word), answer: items.map(item => item.group) }
 }

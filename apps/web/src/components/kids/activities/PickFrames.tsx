@@ -178,3 +178,36 @@ export function ReadMatchActivity({ activity, play, onComplete, onFeedback }: Pr
     <div className="kids-response-dock">{done && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'read-match', firstCorrect: firstPicks.current.every((value, index) => value === activity.words[index].word), assisted: helped.current, firstResponse: firstPicks.current })} />}</div>
   </div>
 }
+
+/**
+ * 낱말 분류: 낱말 카드가 하나씩 나오고(소리와 함께), 같은 무리 바구니를 누른다. 바구니는 예시 그림으로 알아본다.
+ * 낱말마다 첫 선택이 첫 응답이다(모두 맞아야 firstCorrect). 한 낱말에서 두 번 틀리면 맞는 바구니를 비춘다(도움 기록).
+ */
+export function WordSortActivity({ activity, play, onComplete, onFeedback }: Props & { activity: OfKind<'word-sort'> }) {
+  const [current, setCurrent] = useState(0), [misses, setMisses] = useState(0)
+  const firstPicks = useRef<string[]>([]), helped = useRef(false)
+  const done = current >= activity.words.length
+  const word = done ? null : activity.words[current]
+  function drop(group: string) {
+    if (done) return
+    if (firstPicks.current.length === current) firstPicks.current = [...firstPicks.current, group]
+    if (group === activity.answer[current]) {
+      setMisses(0); setCurrent(current + 1); onFeedback?.('correct')
+      if (current + 1 < activity.words.length) play(activity.words[current + 1].audio)
+      return
+    }
+    const next = misses + 1; setMisses(next)
+    if (next >= 2) helped.current = true
+    play(activity.words[current].audio); onFeedback?.(next >= 2 ? 'help' : 'retry')
+  }
+  const hint = !done && misses >= 2 ? activity.answer[current] : null
+  return <div className="kids-choice-scene kids-activity-board kids-word-sort" data-state={done ? 'solved' : misses ? 'retry' : 'listening'}>
+    {word ? <button className="kids-prompt" aria-label={`${word.ko} 낱말 다시 듣기`} onClick={() => play(word.audio)}><span className="kids-card-art" aria-hidden="true"><Figure word={word} size={120} /></span><Volume2 size={30} aria-hidden="true" /></button> : <span className="kids-prompt" aria-hidden="true"><Check size={60} /></span>}
+    <div className="kids-sort-bins">{activity.groups.map(group => <button key={group.id} className={`kids-answer kids-sort-bin ${hint === group.id ? 'kids-hint' : ''}`} data-choice-state={hint === group.id ? 'hint' : 'idle'} aria-label={`${group.ko} 바구니`} disabled={done} onClick={() => drop(group.id)}>
+      <span className="kids-sort-example" aria-hidden="true"><Figure word={group.example} size={70} /></span>
+      <span className="kids-sort-filled" aria-hidden="true">{activity.words.slice(0, current).map((item, index) => activity.answer[index] === group.id ? <Figure key={item.word} word={item} size={44} /> : null)}</span>
+    </button>)}</div>
+    <p className="kids-sr" role="status">{done ? '모두 나눴어요! 다음 화살표를 눌러요.' : hint ? '반짝이는 바구니를 눌러 봐요.' : misses ? '다시 듣고 다른 바구니를 골라 봐요.' : activity.instruction}</p>
+    <div className="kids-response-dock">{done && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'word-sort', firstCorrect: firstPicks.current.every((value, index) => value === activity.answer[index]), assisted: helped.current, firstResponse: firstPicks.current })} />}</div>
+  </div>
+}

@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/activities/registry.tsx
 'use client'
-import { AudioLines, Blocks, Replace, Shapes, Spline, BookOpen, BookType, CaseSensitive, GalleryHorizontal, TextCursorInput, Ear, Grid2X2, Hand, Images, Link2, Mic, Music2, Paintbrush, Pencil, Puzzle, ScanText, Search, Shuffle, SpellCheck, SpellCheck2, Volume2, Volume1 } from 'lucide-react'
+import { AudioLines, Blocks, FolderTree, Replace, Shapes, Spline, BookOpen, BookType, CaseSensitive, GalleryHorizontal, TextCursorInput, Ear, Grid2X2, Hand, Images, Link2, Mic, Music2, Paintbrush, Pencil, Puzzle, ScanText, Search, Shuffle, SpellCheck, SpellCheck2, Volume2, Volume1 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import type { KidsActivity } from '../contracts'
 import type { KidsActivityProps } from './types'
@@ -11,7 +11,7 @@ import { RepeatActivity } from './RepeatActivity'
 import { BookActivity } from './BookActivity'
 import { ExpandedActivity } from './ExpandedActivity'
 import { LetterTilesActivity, MissingLetterActivity } from './LetterFrames'
-import { OddOneOutActivity, ReadMatchActivity, SentenceBuildActivity, WordChangeActivity, ReadPickActivity, RhymeMatchActivity, SceneOrderActivity, SentenceBlankActivity, SentencePictureActivity, SpellPickActivity } from './PickFrames'
+import { OddOneOutActivity, WordSortActivity, ReadMatchActivity, SentenceBuildActivity, WordChangeActivity, ReadPickActivity, RhymeMatchActivity, SceneOrderActivity, SentenceBlankActivity, SentencePictureActivity, SpellPickActivity } from './PickFrames'
 
 type Entry = { name: string; Icon: typeof Ear; evidence: 'response' | 'exposure'; View: ComponentType<KidsActivityProps> }
 function listen(props: KidsActivityProps) { return props.activity.kind === 'listen' ? <ListenActivity {...props} activity={props.activity} /> : null }
@@ -25,6 +25,7 @@ function missingLetter(props: KidsActivityProps) { return props.activity.kind ==
 function letterTiles(props: KidsActivityProps) { return props.activity.kind === 'letter-tiles' ? <LetterTilesActivity {...props} activity={props.activity} /> : null }
 function spellPick(props: KidsActivityProps) { return props.activity.kind === 'spell-pick' ? <SpellPickActivity {...props} activity={props.activity} /> : null }
 function sentencePicture(props: KidsActivityProps) { return props.activity.kind === 'sentence-picture' ? <SentencePictureActivity {...props} activity={props.activity} /> : null }
+function wordSort(props: KidsActivityProps) { return props.activity.kind === 'word-sort' ? <WordSortActivity {...props} activity={props.activity} /> : null }
 function wordChange(props: KidsActivityProps) { return props.activity.kind === 'word-change' ? <WordChangeActivity {...props} activity={props.activity} /> : null }
 function sentenceBuild(props: KidsActivityProps) { return props.activity.kind === 'sentence-build' ? <SentenceBuildActivity {...props} activity={props.activity} /> : null }
 function readMatch(props: KidsActivityProps) { return props.activity.kind === 'read-match' ? <ReadMatchActivity {...props} activity={props.activity} /> : null }
@@ -33,7 +34,7 @@ function rhymeMatch(props: KidsActivityProps) { return props.activity.kind === '
 function readPick(props: KidsActivityProps) { return props.activity.kind === 'read-pick' ? <ReadPickActivity {...props} activity={props.activity} /> : null }
 function sceneOrder(props: KidsActivityProps) { return props.activity.kind === 'scene-order' ? <SceneOrderActivity {...props} activity={props.activity} /> : null }
 function sentenceBlank(props: KidsActivityProps) { return props.activity.kind === 'sentence-blank' ? <SentenceBlankActivity {...props} activity={props.activity} /> : null }
-function expanded(props: KidsActivityProps) { const activity = props.activity; return activity.kind !== 'listen' && activity.kind !== 'initial' && activity.kind !== 'final' && activity.kind !== 'case-match' && activity.kind !== 'trace' && activity.kind !== 'repeat' && activity.kind !== 'book' && activity.kind !== 'missing-letter' && activity.kind !== 'letter-tiles' && activity.kind !== 'spell-pick' && activity.kind !== 'sentence-picture' && activity.kind !== 'rhyme-match' && activity.kind !== 'read-pick' && activity.kind !== 'scene-order' && activity.kind !== 'sentence-blank' && activity.kind !== 'odd-one-out' && activity.kind !== 'word-change' && activity.kind !== 'sentence-build' && activity.kind !== 'read-match' ? <ExpandedActivity {...props} activity={activity} /> : null }
+function expanded(props: KidsActivityProps) { const activity = props.activity; return activity.kind !== 'listen' && activity.kind !== 'initial' && activity.kind !== 'final' && activity.kind !== 'case-match' && activity.kind !== 'trace' && activity.kind !== 'repeat' && activity.kind !== 'book' && activity.kind !== 'missing-letter' && activity.kind !== 'letter-tiles' && activity.kind !== 'spell-pick' && activity.kind !== 'sentence-picture' && activity.kind !== 'rhyme-match' && activity.kind !== 'read-pick' && activity.kind !== 'scene-order' && activity.kind !== 'sentence-blank' && activity.kind !== 'odd-one-out' && activity.kind !== 'word-change' && activity.kind !== 'sentence-build' && activity.kind !== 'read-match' && activity.kind !== 'word-sort' ? <ExpandedActivity {...props} activity={activity} /> : null }
 
 /** Published kinds share their view, preview and trail picture. */
 export const ACTIVITY_REGISTRY: Record<KidsActivity['kind'], Entry> = {
@@ -58,6 +59,7 @@ export const ACTIVITY_REGISTRY: Record<KidsActivity['kind'], Entry> = {
   'letter-tiles': { name: '글자 타일', Icon: Puzzle, evidence: 'response', View: letterTiles },
   'spell-pick': { name: '바른 철자 고르기', Icon: SpellCheck2, evidence: 'response', View: spellPick },
   'sentence-picture': { name: '그림에 맞는 문장', Icon: ScanText, evidence: 'response', View: sentencePicture },
+  'word-sort': { name: '낱말 분류', Icon: FolderTree, evidence: 'response', View: wordSort },
   'word-change': { name: '글자 바꿔 새 낱말', Icon: Replace, evidence: 'response', View: wordChange },
   'sentence-build': { name: '문장 조각', Icon: Blocks, evidence: 'response', View: sentenceBuild },
   'read-match': { name: '읽고 그림 잇기', Icon: Spline, evidence: 'response', View: readMatch },
