@@ -19,3 +19,31 @@
 @keyframes play-story-glow{from{opacity:.45}to{opacity:1}}
 @media(orientation:landscape) and (max-height:850px){.play-story-frame{width:auto;max-width:100%;height:min(48vh,400px)}.play-story-theater{gap:8px}.play-story-controls .kids-button,.play-story-modes .kids-button{width:64px;height:64px;min-width:64px;min-height:64px}}
 @media(prefers-reduced-motion:reduce){.play-story-rain,.play-story-cloud{animation-name:play-story-glow}.play-story-rain,.play-story-cloud,.play-story-sun,.play-story-welcome,.play-story-heart{transform:none;animation-duration:var(--dur-loop-slow,6000ms)}}
+
+/* 신나는 이야기 극장: 장 넘김 반짝, 장면 번호, 천천히 다가가는 그림, The End 도장, 별 점, 살아 있는 단추. */
+.play-story-atlas{transition:left .5s var(--ease-out,ease-out),top .5s var(--ease-out,ease-out)}
+.play-story-frame[data-started=true] .play-story-atlas{animation:play-story-zoom 9s ease-out both}
+.play-story-turn{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent 30%,#fffbea 50%,transparent 70%);background-size:250% 100%;animation:play-story-turn .7s ease-out forwards}
+.play-story-badge{position:absolute;z-index:3;top:12px;left:12px;padding:4px 14px;border-radius:999px;background:#183e60d9;color:#fff;font-weight:900;font-size:1.05rem;letter-spacing:.03em}
+.play-story-end{position:absolute;z-index:3;right:18px;bottom:16px;padding:8px 22px;border:4px solid #ff4f8b;border-radius:16px;background:#fff9ed;color:#ff4f8b;font-family:var(--font-display,inherit);font-size:2rem;font-weight:900;rotate:-8deg;box-shadow:0 6px 0 #b8235a40;animation:play-story-stamp .55s .4s cubic-bezier(.2,1.6,.4,1) backwards}
+.play-story-start{animation:play-story-ring 1.8s ease-out infinite}
+.play-story-dots span{transition:width .25s ease-out,background .25s}
+.play-story-dots span[data-done=true]{background:#ffc83d}
+.play-story-dots span[data-active=true]{width:26px;border-radius:999px}
+.play-story-captions button[data-active=true]{background:#ffe39c;animation:play-story-hop .4s ease-out}
+.play-story-captions button:not(:disabled):hover{translate:0 -3px}
+.play-story-mic{animation:play-story-ring 2.2s ease-out infinite}
+.play-story-mic[data-recording=true]{animation:play-story-rec 1s ease-in-out infinite}
+.play-story-modes .kids-button{transition:translate .15s ease-out}
+.play-story-modes .kids-button:not(:disabled):hover{translate:0 -3px}
+@keyframes play-story-zoom{from{scale:1}to{scale:1.06}}
+@keyframes play-story-turn{from{background-position:120% 0;opacity:1}to{background-position:-30% 0;opacity:0}}
+@keyframes play-story-stamp{0%{scale:2.4;opacity:0}100%{scale:1;opacity:1}}
+@keyframes play-story-ring{0%{box-shadow:0 0 0 0 #ffc83dcc}80%,100%{box-shadow:0 0 0 18px #ffc83d00}}
+@keyframes play-story-rec{0%,100%{box-shadow:0 0 0 0 #e5484dcc}50%{box-shadow:0 0 0 14px #e5484d00}}
+@keyframes play-story-hop{40%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){.play-story-frame[data-started=true] .play-story-atlas,.play-story-turn,.play-story-end,.play-story-start,.play-story-mic,.play-story-captions button[data-active=true]{animation:none!important}.play-story-atlas{transition:none}}
+html[data-reduced-motion=on] :is(.play-story-frame[data-started=true] .play-story-atlas,.play-story-turn,.play-story-end,.play-story-start,.play-story-mic,.play-story-captions button[data-active=true]){animation:none!important}
+.play-story-dots span{background:#ffffff4d}
+.play-story-dots span[data-done=true]{background:#ffc83d}
+.play-story-dots span[data-active=true]{background:#fff;outline:3px solid #ffc83d}
