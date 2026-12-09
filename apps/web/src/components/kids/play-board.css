@@ -59,3 +59,16 @@
 @media(orientation:portrait){.kids-home.play-board .play-expansion-dock{grid-template-columns:repeat(3,minmax(0,1fr))}.kids-home.play-board .play-expansion-dock .play-dock-place{height:104px;aspect-ratio:auto}}
 .kids-home.play-board .play-expansion-dock .play-dock-place,.kids-home.play-board .play-practice-launchers .kids-button,.kids-home.play-board .play-world-tools .kids-button{border:0!important}
 .kids-home.play-board .kids-card-thumb{background:#ffffff}
+
+/* 다듬기 2: 끝낸 카드도 밝게(완료는 체크 배지로), 썸네일은 종류 색의 옅은 단색 바탕, 오늘 미션 줄은 보드 색 */
+.kids-home.play-board .kids-course-card[data-state="done"] .kids-card-thumb{filter:none}
+.kids-home.play-board .kids-card-thumb{background:#ffe3d9}
+.kids-home.play-board .kids-course-card:is([data-kind="trace"],[data-kind="initial"],[data-kind="final"],[data-kind="case-match"]) .kids-card-thumb{background:#dcecfa}
+.kids-home.play-board .kids-course-card:is([data-kind="repeat"],[data-kind="chant"]) .kids-card-thumb{background:#d6f3ef}
+.kids-home.play-board .kids-course-card[data-kind="book"] .kids-card-thumb{background:#f1def6}
+.kids-home.play-board .kids-card-check{background:var(--pb-green,#22b573);box-shadow:0 0 0 3px #fff}
+.kids-home.play-board .play-mission{background:#3a3760;color:#fff;box-shadow:none;border:0}
+.kids-home.play-board .play-mission-steps>span{border:0;background:#ffffff26;color:#fff}
+.kids-home.play-board .play-mission-steps>span[data-earned=true]{background:#22b573;color:#fff;border:0}
+.kids-home.play-board .play-mission-today{background:#ffc93c;color:#22203a}
+.kids-home.play-board .play-home-heading .kids-brand b{color:#ffc93c}
