@@ -713,3 +713,17 @@ html[data-reduced-motion=on] .kids-root .play-game-tile[data-miss="true"],html[d
 @keyframes play-blaze{to{background-position:300% 0}}
 @media (prefers-reduced-motion:reduce){.kids-root :is(.play-gift-shelf-title b,.play-gift-shelf-card[data-playing],.play-gift-shelf-note,.play-gift-shelf-empty svg,.play-combo-count,.play-combo[data-level="blaze"]){animation:none!important}}
 html[data-reduced-motion=on] .kids-root :is(.play-gift-shelf-title b,.play-gift-shelf-card[data-playing],.play-gift-shelf-note,.play-gift-shelf-empty svg,.play-combo-count,.play-combo[data-level="blaze"]){animation:none!important}
+
+/* 칭찬 편지: 열면 그림이 튀어나오고 반짝, 편지 종류마다 색, 안 연 편지는 반짝 테두리. */
+.kids-root .play-mail[data-opened="true"] > svg:first-child{animation:play-mail-pop .55s cubic-bezier(.2,1.6,.4,1) backwards}
+.kids-root .play-mail[data-kind="sun"][data-opened="true"]{background:linear-gradient(160deg,#fff6c8,#ffd23f)}
+.kids-root .play-mail[data-kind="sun"][data-opened="true"] > svg:first-child{color:#e08a00}
+.kids-root .play-mail[data-kind="heart"][data-opened="true"]{background:linear-gradient(160deg,#ffe3ee,#ff9fc0)}
+.kids-root .play-mail[data-kind="heart"][data-opened="true"] > svg:first-child{color:#e0306e}
+.kids-root .play-mail[data-opened="true"]:not([data-kind="sun"]):not([data-kind="heart"]){background:linear-gradient(160deg,#efe6ff,#c3a6ff)}
+.kids-root .play-mail[data-opened="false"]{box-shadow:0 0 0 4px #ffd23f,0 6px 0 #2a2070}
+.kids-root .play-mail:not(:disabled):hover{translate:0 -5px}
+@keyframes play-mail-pop{0%{scale:.2;rotate:-25deg;opacity:0}100%{scale:1;rotate:0deg;opacity:1}}
+@media (prefers-reduced-motion:reduce){.kids-root .play-mail[data-opened="true"] > svg:first-child{animation-name:play-story-fadein}}
+html[data-reduced-motion=on] .kids-root .play-mail[data-opened="true"] > svg:first-child{animation-name:play-story-fadein}
+@keyframes play-story-fadein{from{opacity:0}to{opacity:1}}
