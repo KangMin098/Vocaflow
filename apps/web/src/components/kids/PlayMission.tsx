@@ -9,7 +9,9 @@ export function PlayMission({ mission }: { mission?: Mission }) {
   const steps = Math.min(mission.targetDays, mission.completedDays.length)
   return <div className="play-mission" role="group" aria-label={`오늘의 미션 ${mission.todayComplete ? '코스 완료' : '오늘 코스 만나기'}. 이번 주 ${mission.completedDays.length}일, 목표 ${mission.targetDays}일`}>
     <span className="play-mission-today" data-complete={mission.todayComplete} aria-hidden="true">{mission.todayComplete ? <Check size={22} /> : <Play size={20} />}</span>
+    <span className="play-mission-label" aria-hidden="true">이번 주</span>
     <span className="play-mission-steps" aria-hidden="true">{Array.from({ length: mission.targetDays }, (_, index) => <span key={index} data-earned={index < steps}><Footprints size={22} /></span>)}</span>
+    <span className="play-mission-count" aria-hidden="true">{steps}/{mission.targetDays}</span>
   </div>
 }
 

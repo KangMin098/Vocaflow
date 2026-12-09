@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode 
 import { ArrowLeft, Check, Sprout, Star, X } from 'lucide-react'
 import { activityWords, type KidsActivity, type KidsCourse, type KidsProfile } from './contracts'
 import { KidsFigure } from './KidsFigure'
+import { PLAY_WORDS } from '@/lib/play-content/words'
 import { KidsActivityView } from './Activities'
 import { Moru } from './Moru'
 import { ACTIVITY_REGISTRY } from './activities/registry'
@@ -41,7 +42,8 @@ function ActivityThumb({ activity, avoid }: { activity: KidsActivity; avoid: Rea
   }
   const words = activityWords(activity)
   const word = words.find(item => !avoid.has(item.word)) ?? words[0]
-  if (word) return <KidsFigure word={word} size={96} />
+  // 발행 묶음은 바꾸지 않는다 — 표지 그림만 같은 낱말의 검토된 그림을 빌린다(낱말·정답 불변).
+  if (word) return <KidsFigure word={!word.picture && PLAY_WORDS[word.word]?.picture ? { ...word, picture: PLAY_WORDS[word.word].picture } : word} size={96} />
   const { Icon } = ACTIVITY_REGISTRY[activity.kind]
   return <Icon size={56} aria-hidden="true" />
 }

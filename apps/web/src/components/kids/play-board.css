@@ -103,3 +103,10 @@
 .kids-home.play-board .kids-course-card[data-state="current"] button{outline:5px solid #ffd23f;outline-offset:4px}
 .kids-home.play-board .kids-course-card[data-state="current"] button::before{content:"지금!";position:absolute;top:10px;right:10px;z-index:2;padding:4px 12px;border-radius:999px;background:#ffd23f;color:#2a2070;font:900 15px/1.2 ui-rounded,'Arial Rounded MT Bold',sans-serif;box-shadow:0 3px 0 #c99a12}
 @media(prefers-reduced-motion:no-preference){.kids-home.play-board .kids-course-card[data-state="current"] button{animation:play-now-breathe 2.4s var(--ease,ease-in-out) infinite}@keyframes play-now-breathe{0%,100%{outline-color:#ffd23f}50%{outline-color:#fff3b8}}}
+/* 2026-12-09 묶음 마감 2: 기능 줄 이름 · 왼쪽 버튼 입체감 · 이번 주 발자국 */
+.kids-home.play-board .play-world-tools .kids-button{flex-direction:column;gap:2px;height:auto!important;min-height:64px;padding:8px 6px}
+.play-tool-name{font:900 12px/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kids-home.play-board :is(.play-practice-launchers,.play-world-tools) .kids-button{position:relative;overflow:hidden}
+.kids-home.play-board :is(.play-practice-launchers,.play-world-tools) .kids-button::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 50%),linear-gradient(0deg,rgba(0,0,0,.16) 0,rgba(0,0,0,0) 6px)}
+.play-mission-label,.play-mission-count{font:900 13px/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;color:#cfc6ff;white-space:nowrap}
+.play-mission-count{color:#ffd23f;font-variant-numeric:tabular-nums}
