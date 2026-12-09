@@ -113,6 +113,16 @@ describe('Kids independent unit quiz', () => {
     expect(mocks.refresh).toHaveBeenCalledOnce()
   })
 
+  it('lets a parent that draws its own completion skip the server refresh (admin preview)', async () => {
+    const submit = vi.fn().mockResolvedValue({})
+    await render(<KidsUnitQuiz quiz={quiz} onSubmit={submit} refreshAfterSubmit={false} />)
+    await firstFour()
+    await click('달')
+    await click('다음 소리')
+    expect(submit).toHaveBeenCalledOnce()
+    expect(mocks.refresh).not.toHaveBeenCalled()
+  })
+
   it('prevents duplicate final transmissions while awaiting a server receipt', async () => {
     const pending = deferred<unknown>()
     const submit = vi.fn(() => pending.promise)

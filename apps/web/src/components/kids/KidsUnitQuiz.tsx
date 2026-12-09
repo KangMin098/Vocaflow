@@ -26,7 +26,8 @@ function useQuizLifetime() {
 }
 
 /** No target or correctness is sent to this independent five-response surface. */
-export function KidsUnitQuiz({ quiz, onSubmit }: { quiz: KidsQuizView; onSubmit: (answers: Answers) => Promise<unknown> }) {
+/** refreshAfterSubmit=false: 부모가 완료 화면을 직접 그리는 곳(관리자 미리보기)은 서버 새로고침이 필요 없다. */
+export function KidsUnitQuiz({ quiz, onSubmit, refreshAfterSubmit = true }: { quiz: KidsQuizView; onSubmit: (answers: Answers) => Promise<unknown>; refreshAfterSubmit?: boolean }) {
   const router = useRouter()
   const active = useQuizLifetime()
   const { play, failed, retry } = useKidsAudio()
@@ -48,7 +49,7 @@ export function KidsUnitQuiz({ quiz, onSubmit }: { quiz: KidsQuizView; onSubmit:
       return
     }
     sending.current = true; setBusy(true); setError(false)
-    try { await onSubmit(nextAnswers); if (active.current) router.refresh() }
+    try { await onSubmit(nextAnswers); if (active.current && refreshAfterSubmit) router.refresh() }
     catch { if (!active.current) return; setError(true); sending.current = false; setBusy(false) }
   }
   return <main className="kids-world kids-course kids-unit-quiz" aria-label="유닛 소리 찾기">
