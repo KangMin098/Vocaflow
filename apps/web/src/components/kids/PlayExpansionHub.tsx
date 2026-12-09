@@ -28,6 +28,7 @@ export interface PlayExpansionBindings {
   units?: KidsUnit[]
   practiceCourses?: readonly KidsCourse[]
   words: KidsWord[]
+  reviewWeek?: { word: string; ko: string; correct: boolean; at: string }[]
   completedUnitIds: string[]
   currentUnitId: string | null
   curriculumPreview?: PlayGuardianPreview[]

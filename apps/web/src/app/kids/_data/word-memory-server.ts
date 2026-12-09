@@ -8,11 +8,20 @@ import { loadKidsCourse } from './load-course'
 import { receiptEvidence, reviewWords, type WordEvidence } from './word-memory'
 
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: { correct?: unknown; assisted?: unknown } | null; created_at: string }
-type ReviewRow = { word: string; correct: boolean; created_at: string }
-export type PlayReviewState = { due: KidsWord[]; pool: KidsWord[] }
+export type ReviewRow = { word: string; correct: boolean; created_at: string }
+export type PlayReviewWeekItem = { word: string; ko: string; correct: boolean; at: string }
+export type PlayReviewState = { due: KidsWord[]; pool: KidsWord[]; week: PlayReviewWeekItem[] }
+
+/** 지난 7일의 다시 만나기 첫 응답(최근 순). 아이가 만난 낱말만, 저장된 판정 그대로. */
+export function reviewWeek(rows: ReviewRow[], words: Map<string, KidsWord>, now: Date): PlayReviewWeekItem[] {
+  const from = now.getTime() - 7 * 86400000
+  return rows.filter(row => words.has(row.word) && new Date(row.created_at).getTime() >= from && new Date(row.created_at).getTime() <= now.getTime())
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .map(row => ({ word: row.word, ko: words.get(row.word)!.ko, correct: row.correct, at: row.created_at }))
+}
 
 /** 코스 첫 응답 + 다시 만나기 응답 → 낱말 증거와 이 아이가 만난 낱말 그림 모음. */
-export async function readPlayWordEvidence(db: SupabaseClient, guardianId: string, childId: string): Promise<{ evidence: WordEvidence[]; words: Map<string, KidsWord> }> {
+export async function readPlayWordEvidence(db: SupabaseClient, guardianId: string, childId: string): Promise<{ evidence: WordEvidence[]; words: Map<string, KidsWord>; reviews: ReviewRow[] }> {
   const [receipts, reviews] = await Promise.all([
     db.from('play_activity_receipts').select('course_id,revision,activity_id,response,created_at').eq('child_id', childId).eq('guardian_id', guardianId).order('created_at', { ascending: true }).limit(2000),
     db.from('play_review_receipts').select('word,correct,created_at').eq('child_id', childId).eq('guardian_id', guardianId).order('created_at', { ascending: true }).limit(2000),
@@ -32,8 +41,9 @@ export async function readPlayWordEvidence(db: SupabaseClient, guardianId: strin
     for (const word of activityWords(activity)) if (!words.has(word.word)) words.set(word.word, word)
     evidence.push(...receiptEvidence(activity, row.response, new Date(row.created_at)))
   }
-  for (const row of (reviews.data ?? []) as ReviewRow[]) if (words.has(row.word)) evidence.push({ word: row.word, correct: row.correct, at: new Date(row.created_at) })
-  return { evidence, words }
+  const reviewRows = (reviews.data ?? []) as ReviewRow[]
+  for (const row of reviewRows) if (words.has(row.word)) evidence.push({ word: row.word, correct: row.correct, at: new Date(row.created_at) })
+  return { evidence, words, reviews: reviewRows }
 }
 
 /**
@@ -44,11 +54,12 @@ export async function loadPlayReview(childId: string, now: Date, limit = 2): Pro
   try {
     const { db, guardianId } = await guardianClient()
     await ownedChild(db, guardianId, childId)
-    const { evidence, words } = await readPlayWordEvidence(db, guardianId, childId)
-    if (words.size < 3) return { due: [], pool: [] }
+    const { evidence, words, reviews } = await readPlayWordEvidence(db, guardianId, childId)
+    const week = reviewWeek(reviews, words, now)
+    if (words.size < 3) return { due: [], pool: [], week }
     const due = reviewWords(evidence, now, limit).map(memory => words.get(memory.word)).filter((word): word is KidsWord => Boolean(word))
-    return { due, pool: [...words.values()] }
+    return { due, pool: [...words.values()], week }
   } catch {
-    return { due: [], pool: [] }
+    return { due: [], pool: [], week: [] }
   }
 }

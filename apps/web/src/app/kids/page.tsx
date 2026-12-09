@@ -38,9 +38,10 @@ export default async function KidsPage() {
   const magazineWords = Array.from(new Map(books.flatMap(book => activityWords(book.activity)).map(word => [word.word, word])).values())
   const worksheets = child && expansionState?.available ? await loadPlayWorksheets(child) : undefined
   const stories = child && expansionState?.available ? await loadPublishedPlayStories(child) : []
+  const review = child && expansionState?.available ? await loadPlayReview(child, new Date()) : undefined
   const expansion = child && expansionState?.available && publicCatalog ? {
     childId: child, state: expansionState, islands: [...publicCatalog.islands], units: [...publicCatalog.units],
-    words: magazineWords, stories, practiceCourses: previewCourses,
+    words: magazineWords, stories, practiceCourses: previewCourses, reviewWeek: review?.week ?? [],
     magazine: projectPlayMagazine(books, magazineWords, worksheets, new Date(), stories),
     completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
     currentUnitId: curriculum?.unitId ?? null,
@@ -61,7 +62,6 @@ export default async function KidsPage() {
     ...(availability.course ? { onBookBegin: beginKidsBookRead.bind(null, child, availability.course.id, availability.course.revision), onBookPage: recordKidsBookPage.bind(null, child, availability.course.id, availability.course.revision) } : {}),
   } : undefined
 
-  const review = child && expansionState?.available ? await loadPlayReview(child, new Date()) : undefined
   return <KidsHome key={account.selectedId ?? 'none'}
     review={review}
     onReview={submitPlayReview}
