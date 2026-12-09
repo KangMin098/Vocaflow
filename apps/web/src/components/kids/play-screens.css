@@ -142,3 +142,21 @@
 .kids-root .play-run-dots i[data-state=done]{background:#ffd23f}
 .kids-root .play-run-dots i[data-state=now]{background:#fff;border-color:#ffd23f;transform:scale(1.15)}
 .kids-root .play-run-count{font-weight:900;font-variant-numeric:tabular-nums}
+/* 놀이 결과 카드: 리본 제목 + 이번/지난번 별 줄 + 핍 */
+.kids-root .play-ghost{display:grid;place-items:center;width:100%;min-height:min(520px,66dvh);padding:24px}
+.kids-root .play-ghost-card{position:relative;display:grid;justify-items:center;gap:16px;width:min(560px,100%);padding:84px 28px 28px;border-radius:24px;background:linear-gradient(180deg,#5b46d6 0%,#3d2f9e 100%);box-shadow:0 8px 0 #2a2070,0 18px 40px rgba(10,6,40,.45);color:#fff;animation:play-ghost-in var(--dur-3,320ms) var(--ease-out,ease-out) both}
+.kids-root .play-ghost-pip{position:absolute;top:-62px;width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.kids-root .play-ghost-title{margin:0;padding:8px 28px;border-radius:999px;background:#ffd23f;color:#2a2070;font-size:1.6rem;font-weight:900;box-shadow:0 4px 0 #c99a12}
+.kids-root .play-ghost-board{display:grid;gap:10px;width:100%;padding:16px;border-radius:16px;background:rgba(10,6,40,.28)}
+.kids-root .play-ghost-line{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px}
+.kids-root .play-ghost-line[data-line=last]{opacity:.62}
+.kids-root .play-ghost-tag{font-weight:900;font-size:1rem;color:#cfc6ff}
+.kids-root .play-ghost-num{font-weight:900;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.kids-root .play-ghost-row{display:flex;flex-wrap:wrap;gap:6px}
+.kids-root .play-ghost-row svg{color:rgba(255,255,255,.35);fill:transparent}
+.kids-root .play-ghost-row svg[data-on]{color:#ffb800;fill:#ffd23f;filter:drop-shadow(0 2px 0 #b57f00)}
+.kids-root .play-ghost-row[data-row=now] svg[data-on]{animation:play-ghost-star var(--dur-3,320ms) var(--ease-out,ease-out) both}
+.kids-root .play-ghost-better{display:flex;align-items:center;gap:8px;margin:0;padding:8px 16px;border-radius:12px;background:#22b573;font-weight:900;font-size:1.1rem;box-shadow:0 4px 0 #15804f}
+@keyframes play-ghost-in{from{transform:translateY(16px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes play-ghost-star{from{transform:scale(.3) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.kids-root .play-ghost-card,.kids-root .play-ghost-row[data-row=now] svg[data-on]{animation:play-ghost-fade var(--dur-2,240ms) linear both}@keyframes play-ghost-fade{from{opacity:0}to{opacity:1}}}
