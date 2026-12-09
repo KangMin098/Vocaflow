@@ -630,3 +630,51 @@ html[data-reduced-motion=on] .kids-root :is(.play-ghost-next svg,.play-gift-shel
 html[data-reduced-motion=on] .kids-root :is(.play-exposure-game>.kids-button,.play-game-fishing .play-game-tile,.play-game-pairs .play-game-tile){animation:none!important}
 .kids-root .play-game-bingo .play-game-board{width:auto;align-self:center}
 .kids-root .play-exposure-finish{inset:auto;left:50%;top:50%;translate:-50% -42%}
+
+/* ── 신나는 화면 30(2026-12-09): 사전 · 듣고 찾기 끝 · 자유 활동 · 챈트 · 나의 방 ── */
+/* 듣고 찾기 끝: 제자리 카드 */
+.kids-root .play-word-find-finish{position:relative;inset:auto;left:auto;top:auto;translate:none;margin:72px auto 24px}
+/* 사전 카드: 차례로 놓이고 · 색 받침 · 기울며 들림 · 고른 카드 콩 */
+.kids-root .play-word-group .play-space-card{animation:play-deal 380ms var(--ease-out,ease-out) backwards;box-shadow:0 6px 0 var(--word-base,#7b3fe4)}
+.kids-root .play-word-group .play-space-card:nth-child(5n+1){--word-base:#ff4f8b}.kids-root .play-word-group .play-space-card:nth-child(5n+2){--word-base:#2f80ed}.kids-root .play-word-group .play-space-card:nth-child(5n+3){--word-base:#22b573}.kids-root .play-word-group .play-space-card:nth-child(5n+4){--word-base:#ff8a1f}
+.kids-root .play-word-group .play-space-card:nth-child(2){animation-delay:50ms}.kids-root .play-word-group .play-space-card:nth-child(3){animation-delay:100ms}.kids-root .play-word-group .play-space-card:nth-child(4){animation-delay:150ms}.kids-root .play-word-group .play-space-card:nth-child(5){animation-delay:200ms}.kids-root .play-word-group .play-space-card:nth-child(n+6){animation-delay:250ms}
+@media (hover:hover){.kids-root .play-word-group .play-space-card:hover{transform:translateY(-5px) rotate(-2deg)}.kids-root .play-word-group .play-space-card:nth-child(even):hover{transform:translateY(-5px) rotate(2deg)}}
+.kids-root .play-word-group .play-space-card:active{scale:.94}
+.kids-root .play-word-group[data-current] .play-word-group-title{box-shadow:0 0 0 4px #ffd23f66;animation:play-dot-now 1.8s ease-in-out infinite}
+.kids-root .play-word-find-start{animation:play-start-ring 2s ease-out .6s infinite}
+.kids-root .play-word-find-start svg{animation:play-arrow-nudge 1.4s ease-in-out infinite}
+/* 자유 활동: 머리 리본 · 카드 차례 · 배지 흔들 · 끝 화면 */
+.kids-root .play-free-choice h2{display:inline-block;justify-self:center;padding:6px 26px;border-radius:999px;background:#ffd23f;color:#2a2070;box-shadow:0 5px 0 #c99a12}
+.kids-root .play-choice-grid>button{animation:play-deal 400ms var(--ease-out,ease-out) backwards}
+.kids-root .play-choice-grid>button:nth-child(2){animation-delay:60ms}.kids-root .play-choice-grid>button:nth-child(3){animation-delay:120ms}.kids-root .play-choice-grid>button:nth-child(4){animation-delay:180ms}.kids-root .play-choice-grid>button:nth-child(n+5){animation-delay:240ms}
+@media (hover:hover){.kids-root .play-choice-grid>button:not(:disabled):hover{transform:translateY(-5px) rotate(-1deg)}.kids-root .play-choice-grid>button:not(:disabled):hover .play-choice-badge{animation:play-icon-wiggle 500ms ease-in-out}}
+@keyframes play-icon-wiggle{0%,100%{rotate:0deg}25%{rotate:-12deg}75%{rotate:12deg}}
+.kids-root .play-choice-finish{position:relative;display:grid;justify-items:center;gap:10px;width:min(480px,92%);padding:84px 24px 24px;border-radius:24px;background:linear-gradient(180deg,#5b46d6,#3d2f9e);color:#fff;box-shadow:0 8px 0 #2a2070,0 0 0 4px #ffd23f;animation:play-ghost-in 360ms var(--ease-out,ease-out) both}
+.kids-root .play-choice-finish>*:not(.play-burst){position:relative;z-index:1}
+.kids-root .play-choice-finish-pip{position:absolute!important;top:-64px;filter:drop-shadow(0 6px 10px #0005);animation:play-pip-hop 900ms var(--ease-out,ease-out) 200ms 2}
+.kids-root .play-choice-finish-stars{display:flex;gap:8px}
+.kids-root .play-choice-finish-stars svg{padding:6px;border-radius:50%;background:#22b573;color:#fff;box-shadow:0 4px 0 #15804f;animation:play-ghost-star 420ms var(--ease-out,ease-out) backwards}
+.kids-root .play-choice-finish-stars svg:nth-child(2){animation-delay:180ms}.kids-root .play-choice-finish-stars svg:nth-child(3){animation-delay:360ms}
+.kids-root .play-choice-finish h3{margin:0;padding:8px 24px;border-radius:999px;background:#ffd23f;color:#2a2070;box-shadow:0 4px 0 #c99a12}
+.kids-root .play-choice-finish p{margin:0;color:#ffe27a;font-weight:900}
+.kids-root .play-choice-finish button{background:#fff;color:#2a2070;border-color:#fff;box-shadow:0 5px 0 #2a2070}
+/* 챈트: 박자 단추가 통통 · 레코드판 돌기 */
+.kids-root .play-chant-beat{animation:play-start-ring 2s ease-out 1s infinite}
+.kids-root .play-chant-beat:active{scale:.9}
+.kids-root .play-chant-record{transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out)}
+@media (hover:hover){.kids-root .play-chant-record:hover{transform:translateY(-5px) rotate(-2deg)}.kids-root .play-chant-record:hover .play-chant-disc{animation:play-spin 1.6s linear infinite}}
+.kids-root .play-chant-sing-button[aria-pressed=true]{animation:play-start-ring 1.2s ease-out infinite}
+.kids-root .play-chant-line [data-lit=true]{display:inline-block;padding:0 4px;border-radius:8px;background:#ffd23f;color:#2a2070;animation:play-dot-pop 300ms var(--ease-out,ease-out) both}
+/* 나의 방: 핍 둥실 · 별 통 · 꾸밀 물건 들림 */
+.kids-root .kids-room-pip{animation:play-island-bob 3s ease-in-out infinite}
+.kids-root .kids-room-balance{animation:play-dot-pop 480ms var(--ease-out,ease-out) 200ms backwards}
+.kids-root .kids-room-item{transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out);animation:play-deal 400ms var(--ease-out,ease-out) backwards}
+.kids-root .kids-room-item:nth-child(2){animation-delay:80ms}.kids-root .kids-room-item:nth-child(3){animation-delay:160ms}.kids-root .kids-room-item:nth-child(n+4){animation-delay:240ms}
+@media (hover:hover){.kids-root .kids-room-item:not(:disabled):hover{transform:translateY(-6px) rotate(-2deg)}}
+.kids-root .kids-room-decoration{animation:play-stamp 460ms var(--ease-out,ease-out) backwards}
+@media (prefers-reduced-motion:reduce){
+  .kids-root :is(.play-word-group .play-space-card,.play-word-group-title,.play-word-find-start,.play-word-find-start svg,.play-choice-grid>button,.play-choice-finish-pip,.play-choice-finish-stars svg,.play-chant-beat,.play-chant-sing-button,.play-chant-disc,.kids-room-pip,.kids-room-balance,.kids-room-item,.kids-room-decoration){animation:none!important}
+  .kids-root :is(.play-word-group .play-space-card,.play-choice-grid>button,.play-chant-record,.kids-room-item):hover{transform:none!important}
+}
+html[data-reduced-motion=on] .kids-root :is(.play-word-group .play-space-card,.play-word-group-title,.play-word-find-start,.play-word-find-start svg,.play-choice-grid>button,.play-choice-finish-pip,.play-choice-finish-stars svg,.play-chant-beat,.play-chant-sing-button,.play-chant-disc,.kids-room-pip,.kids-room-balance,.kids-room-item,.kids-room-decoration){animation:none!important}
+html[data-reduced-motion=on] .kids-root :is(.play-word-group .play-space-card,.play-choice-grid>button,.play-chant-record,.kids-room-item):hover{transform:none!important}
