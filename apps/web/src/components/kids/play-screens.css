@@ -46,3 +46,22 @@
 .kids-root .kids-library-dialog{border:0;box-shadow:none}
 .kids-root .kids-library-dialog .kids-library-book{border:0;border-radius:14px;box-shadow:none;background:#fff}
 .kids-root .kids-library-dialog .kids-library-book>svg:last-child{background:var(--pb-yellow);color:var(--pb-ink)}
+
+/* 다듬기(impeccable polish 기준): 어두운 창의 포커스 가시성 · 활동 초대 장면 평면화 · 진행 줄 · 도서관 주제 줄 잘림 */
+.kids-root :is(.play-space,.kids-library-dialog,.play-magazine,.kids-complete,.play-board) :is(button,a,input):focus-visible{outline:5px solid #fff;outline-offset:4px;box-shadow:0 0 0 9px var(--pb-board)}
+.kids-root .kids-course .kids-invitation-art{border-radius:24px;background:#fff;color:var(--pb-board);box-shadow:0 8px 0 #00000026}
+.kids-root .kids-course .kids-invitation[data-kind] .kids-invitation-art{background:#fff}
+.kids-root .kids-course .kids-invitation-ring{display:none}
+.kids-root .kids-course .kids-invitation-book{transform:none;border:0;border-radius:16px;box-shadow:none}
+.kids-root .kids-course .kids-invitation-token{border:0;background:var(--pb-yellow);color:var(--pb-ink)}
+.kids-root .kids-progress.kids-activity-trail>span{border:0;border-radius:14px;background:#ffffffb3;color:var(--pb-board);box-shadow:none}
+.kids-root .kids-progress.kids-activity-trail>span+span::before{background:#ffffffb3}
+.kids-root .kids-progress.kids-activity-trail>span[data-done=true]{background:var(--pb-green);color:#fff;box-shadow:none}
+.kids-root .kids-progress.kids-activity-trail>span[data-active=true]{background:var(--pb-yellow);color:var(--pb-ink);box-shadow:0 0 0 5px #fff}
+.kids-root .kids-library-dialog .play-library-topics{flex:none;overflow-x:auto;overflow-y:visible;padding:10px 4px 14px}
+.kids-root .kids-library-dialog .play-library-topics button{flex:none;border:0;border-radius:14px;background:#fff}
+.kids-root .kids-library-dialog .play-library-topics button[aria-pressed="true"]{outline:4px solid var(--pb-yellow)}
+.kids-root .kids-home.play-board .kids-wallet,.kids-root .kids-home.play-board .kids-progress{background:#3a3760;color:#fff;border:0}
+.kids-root .kids-library-dialog .kids-library-shelves{grid-auto-rows:max-content;align-items:start}.kids-root .kids-library-dialog .kids-library-shelves>*{min-height:max-content}
+.kids-root .kids-library-dialog .kids-library-book{aspect-ratio:auto;height:auto;min-height:0;display:block}.kids-root .kids-library-dialog .kids-library-book img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.kids-root .kids-library-dialog{overflow-y:auto}.kids-root .kids-library-dialog .kids-library-shelves{overflow:visible;min-height:auto;height:auto;flex:none}
