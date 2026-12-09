@@ -14,7 +14,7 @@ import { SIGHT_WORD_LIST, sightPopActivity } from '@/lib/play-content/sight-word
 import { wordSortActivity, letterTilesActivity, missingLetterActivity, oddOneOutActivity, readMatchActivity, sentenceBuildActivity, wordChangeActivity, readPickActivity, rhymeMatchActivity, sceneOrderActivity, sentenceBlankActivity, sentencePictureActivity, spellPickActivity } from '@/lib/play-content/letter-frames'
 import { PlayChantLibrary } from './PlayChantLibrary'
 import { PlayGhostRun } from './PlayGhostRun'
-import { easeActivity, fitEasy, ghostPoint, readGhost } from '@/lib/play-content/ghost-run'
+import { easeActivity, fitEasy, ghostPoint, readGhost, recommendMode } from '@/lib/play-content/ghost-run'
 import { PlayCombo } from './PlayCombo'
 import { track } from '@/lib/analytics/client'
 import type { PlayLibraryBook } from './PlayLibrary'
@@ -189,13 +189,15 @@ export function PlaySpaces(props: PlaySpacesProps) {
           ] : []),
           ...(drills ? DRILLS.filter(item => drills[item.mode].length >= item.min).map(item => ({ key: item.mode, group: item.group, name: item.name, label: item.label, Icon: item.Icon, open: () => { stop(); startRun(item.mode); setDrill({ mode: item.mode, step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: item.mode } }) } })) : []),
         ]
+        // 오늘의 추천: 안 해 본 놀이 먼저, 다 해 봤으면 내 기록이 가장 낮은 놀이(기록을 남기는 놀이만)
+        const pick = recommendMode(tiles.filter(tile => !['pairs', 'fishing', 'bingo'].includes(tile.key)).map(tile => tile.key))
         const groups = [{ id: 'word', title: '낱말 놀이', sub: 'Words' }, { id: 'letter', title: '글자와 소리', sub: 'Letters' }, { id: 'story', title: '문장과 이야기', sub: 'Stories' }] as const
         return <div className="play-game-menu">{groups.map(group => {
           const list = tiles.filter(tile => tile.group === group.id)
           if (!list.length) return null
           return <section key={group.id} className="play-game-group" data-group={group.id} aria-label={group.title}>
             <h3 className="play-game-group-title break-keep">{group.title}<small lang="en">{group.sub}</small></h3>
-            <div className="play-space-cards">{list.map(({ key, name, label, Icon: TileIcon, open }) => <button key={key} className="play-space-card play-game-named" aria-label={(() => { const last = readGhost(key); return last ? `${label}, 지난번 ${last.total}개 중 ${last.got}개` : label })()} onClick={open}><TileIcon size={56} aria-hidden="true" /><span className="play-game-name break-keep" aria-hidden="true">{name}</span>{(() => { const last = readGhost(key); return last ? <span className="play-game-last" aria-hidden="true">지난번 {last.got}/{last.total}</span> : null })()}</button>)}</div>
+            <div className="play-space-cards">{list.map(({ key, name, label, Icon: TileIcon, open }) => <button key={key} className="play-space-card play-game-named" data-pick={key === pick || undefined} aria-label={(() => { const last = readGhost(key); return `${label}${key === pick ? ', 오늘의 추천 놀이' : ''}${last ? `, 지난번 ${last.total}개 중 ${last.got}개` : ''}` })()} onClick={open}>{key === pick && <span className="play-game-pick break-keep" aria-hidden="true">추천!</span>}<TileIcon size={56} aria-hidden="true" /><span className="play-game-name break-keep" aria-hidden="true">{name}</span>{(() => { const last = readGhost(key); return last ? <span className="play-game-last" aria-hidden="true">지난번 {last.got}/{last.total}</span> : null })()}</button>)}</div>
           </section>
         })}</div>
       })()}

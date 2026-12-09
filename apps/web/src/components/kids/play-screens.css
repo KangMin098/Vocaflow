@@ -268,3 +268,62 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=solved],h
 .kids-root .play-library-record{align-items:center}
 .kids-root .play-library-record>span{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:900}
 .kids-root .kids-parent-gate .kids-gate-digits button:last-child:nth-child(3n+1){grid-column:2}
+/* 2026-12-09 재미 묶음: 축하 폭죽 · 최고 기록 · 연속 응원 · 추천 놀이 · 놀이감 있는 움직임 */
+.kids-root .play-burst{position:absolute;left:50%;top:38%;width:0;height:0;pointer-events:none;z-index:3}
+.kids-root .play-burst i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:3px;background:var(--burst-color);opacity:0;animation:play-burst-fly 900ms var(--ease-out,cubic-bezier(.2,.7,.2,1)) var(--burst-delay,0ms) both}
+.kids-root .play-burst i[data-shape="1"]{border-radius:50%}
+.kids-root .play-burst i[data-shape="2"]{width:8px;height:16px}
+.kids-root .play-burst[data-big] i{width:16px;height:16px;animation-duration:1150ms}
+@keyframes play-burst-fly{0%{opacity:1;transform:rotate(var(--burst-angle)) translateY(0) scale(.4)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--burst-angle)) translateY(calc(var(--burst-reach) * -1)) rotate(220deg) scale(1)}}
+.kids-root .play-ghost-card>*:not(.play-burst){position:relative;z-index:1}
+.kids-root .play-ghost-card>.play-ghost-pip{position:absolute}
+.kids-root .play-ghost-crown{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;background:linear-gradient(180deg,#ffe27a,#ffc21a);color:#6b3e00;font-weight:900;font-size:1.15rem;box-shadow:0 4px 0 #b57f00;animation:play-crown-in 520ms var(--ease-out,ease-out) 260ms both}
+@keyframes play-crown-in{0%{transform:scale(.2) rotate(-14deg);opacity:0}60%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none}}
+.kids-root .play-ghost-card[data-best]{box-shadow:0 8px 0 #2a2070,0 0 0 4px #ffd23f,0 18px 40px rgba(10,6,40,.45)}
+.kids-root .play-ghost-pip{animation:play-pip-hop 900ms var(--ease-out,ease-out) 200ms 2}
+@keyframes play-pip-hop{0%,100%{translate:0 0}40%{translate:0 -18px}}
+.kids-root .play-combo{position:relative;align-items:center}
+.kids-root .play-combo-count{margin-left:4px;font:900 1.3rem/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;color:#ffd23f;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.kids-root .play-combo[data-level=warm] svg{fill:#ffb800;color:#ff8a1f}
+.kids-root .play-combo[data-level=hot] svg{fill:#ff8a1f;color:#ff4f8b;filter:drop-shadow(0 0 6px rgba(255,138,31,.7))}
+.kids-root .play-combo-cheer{position:absolute;left:100%;top:50%;margin-left:10px;padding:4px 12px;border-radius:999px;background:#ff4f8b;color:#fff;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #b8245c;animation:play-cheer 1400ms var(--ease-out,ease-out) both}
+@keyframes play-cheer{0%{opacity:0;transform:translateY(-50%) scale(.3)}18%{opacity:1;transform:translateY(-50%) scale(1.15)}30%{transform:translateY(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-90%)}}
+.kids-root .play-game-pick{position:absolute;top:8px;right:8px;z-index:2;padding:3px 10px;border-radius:999px;background:#ffd23f;color:#2a2070;font-size:.85rem;font-weight:900;box-shadow:0 3px 0 #c99a12;animation:play-pick-bob 1.8s ease-in-out infinite}
+.kids-root .play-game-named[data-pick]{outline:4px solid #ffd23f;outline-offset:3px}
+.kids-root .play-game-named[data-pick] .play-game-last{top:auto;bottom:10px}
+@keyframes play-pick-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.kids-root .kids-answer[data-choice-state=solved]{--sparkle:#ffd23f}
+.kids-root .kids-answer[data-choice-state=solved]::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;pointer-events:none;box-shadow:-90px -80px 0 var(--sparkle),95px -70px 0 #ff4f8b,-100px 60px 0 #2f80ed,90px 85px 0 #22b573,0 -112px 0 #ff8a1f,0 112px 0 #7b3fe4;animation:play-sparkle 700ms var(--ease-out,ease-out) both}
+@keyframes play-sparkle{0%{opacity:0;transform:scale(.3)}40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.kids-root .play-run-dots i[data-state=done]{animation:play-dot-pop 360ms var(--ease-out,ease-out) both}
+@keyframes play-dot-pop{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:none}}
+.kids-root .play-run-dots i[data-state=now]{animation:play-dot-now 1.6s ease-in-out infinite}
+@keyframes play-dot-now{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.6)}50%{box-shadow:0 0 0 6px rgba(255,210,63,0)}}
+.kids-root .kids-start-wrap .kids-start{animation:play-start-ring 2.2s ease-out infinite}
+@keyframes play-start-ring{0%{box-shadow:0 8px 0 #c99a12,0 0 0 0 rgba(255,210,63,.55)}70%{box-shadow:0 8px 0 #c99a12,0 0 0 22px rgba(255,210,63,0)}100%{box-shadow:0 8px 0 #c99a12,0 0 0 0 rgba(255,210,63,0)}}
+.kids-root .kids-course-card[data-state="current"] button{animation:play-now-breathe 2.4s ease-in-out infinite,play-now-nudge 6s ease-in-out 2s infinite}
+@keyframes play-now-nudge{0%,90%,100%{rotate:0deg}92%{rotate:-2deg}94%{rotate:2deg}96%{rotate:-1deg}98%{rotate:1deg}}
+.kids-root .kids-home .kids-character-pose{animation:play-pip-idle 3.2s ease-in-out infinite}
+@keyframes play-pip-idle{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.kids-root .play-expansion-dock .play-dock-place:not(:disabled):hover>svg.play-tile-mark{animation:play-wiggle 420ms ease-in-out}
+.kids-root .play-game-named:hover>svg{animation:play-wiggle 420ms ease-in-out}
+@keyframes play-wiggle{0%,100%{rotate:0deg}25%{rotate:-10deg}75%{rotate:10deg}}
+.kids-root .play-map-island[data-ready="true"]{animation:play-island-bob 3.4s ease-in-out infinite}
+@keyframes play-island-bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.kids-root .play-mail[data-opened="false"]{animation:play-mail-wiggle 2.6s ease-in-out infinite}
+@keyframes play-mail-wiggle{0%,80%,100%{rotate:0deg}84%{rotate:-6deg}88%{rotate:6deg}92%{rotate:-3deg}96%{rotate:3deg}}
+.kids-root .play-space-sticker:nth-child(3n+1){rotate:-5deg}.kids-root .play-space-sticker:nth-child(3n+2){rotate:4deg}.kids-root .play-space-sticker:nth-child(3n){rotate:-2deg}
+.kids-root .play-space-sticker{background:linear-gradient(160deg,#fff 0%,#fff3c4 100%);border-radius:24px;box-shadow:0 6px 0 #2a2070;color:#ff8a1f}
+.kids-root .play-friend[data-met="true"]:hover{transform:translateY(-4px) rotate(-2deg)}
+.kids-root .play-friend{transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out)}
+.kids-root :is(.kids-button,.play-space-card,.play-dock-place,.play-choice-grid>button,.play-map-island,.kids-answer):not(:disabled):active{scale:.95}
+@media(prefers-reduced-motion:reduce){
+  .kids-root .play-burst i{animation:play-burst-fade 700ms linear both;transform:rotate(var(--burst-angle)) translateY(calc(var(--burst-reach) * -.8))}
+  @keyframes play-burst-fade{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+  .kids-root .play-ghost-crown,.kids-root .play-combo-cheer,.kids-root .kids-answer[data-choice-state=solved]::before,.kids-root .play-run-dots i{animation-name:play-ghost-fade}
+  .kids-root .play-ghost-pip,.kids-root .play-game-pick,.kids-root .play-run-dots i[data-state=now],.kids-root .kids-start-wrap .kids-start,.kids-root .kids-course-card[data-state="current"] button,.kids-root .kids-home .kids-character-pose,.kids-root .play-dock-place>svg,.kids-root .play-game-named>svg,.kids-root .play-map-island,.kids-root .play-mail{animation:none!important}
+  .kids-root .play-friend[data-met="true"]:hover{transform:none}
+  .kids-root :is(.kids-button,.play-space-card,.play-dock-place,.play-choice-grid>button,.play-map-island,.kids-answer):active{scale:1}
+}
+html[data-reduced-motion=on] .kids-root :is(.play-ghost-pip,.play-game-pick,.play-run-dots i,.kids-start,.kids-course-card button,.kids-character-pose,.play-map-island,.play-mail,.play-burst i,.play-combo-cheer,.play-ghost-crown){animation:none!important}
+html[data-reduced-motion=on] .kids-root .play-burst{display:none}

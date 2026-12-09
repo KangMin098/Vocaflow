@@ -9,7 +9,11 @@ import { Sparkle } from 'lucide-react'
 export function PlayCombo({ count }: { count: number }) {
   if (count < 2) return null
   const shown = Math.min(count, 5)
-  return <div className="play-combo" role="status" aria-label={`${count}번 연속 한 번에 맞혔어요`}>
+  // 3·5·8번째에 응원 말풍선이 한 번 튀어나온다(재미 — 벌칙·점수 없음).
+  const cheer = count >= 8 ? '최고야!' : count >= 5 ? '대단해!' : count >= 3 ? '잘한다!' : null
+  return <div className="play-combo" data-level={count >= 5 ? 'hot' : count >= 3 ? 'warm' : undefined} role="status" aria-label={`${count}번 연속 한 번에 맞혔어요`}>
     {Array.from({ length: shown }, (_, index) => <Sparkle key={index} size={30} aria-hidden="true" />)}
+    <b className="play-combo-count" aria-hidden="true">{count}</b>
+    {cheer && <span key={cheer} className="play-combo-cheer break-keep" aria-hidden="true">{cheer}</span>}
   </div>
 }

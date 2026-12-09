@@ -22,6 +22,38 @@ export function writeGhost(mode: string, run: GhostRun): void {
   try { globalThis.localStorage?.setItem(KEY(mode), JSON.stringify(run)) } catch { /* 저장소가 막힌 브라우저 — 비교만 빠진다 */ }
 }
 
+const BEST = (mode: string) => `everyen-play-best:${mode}`
+const ratio = (run: GhostRun) => run.got / run.total
+
+/** 이 놀이의 내 최고 기록(맞힌 비율이 가장 높았던 판). 없거나 깨졌거나 저장소가 막히면 null. */
+export function readBest(mode: string): GhostRun | null {
+  try {
+    const raw = globalThis.localStorage?.getItem(BEST(mode))
+    if (!raw) return null
+    const value = JSON.parse(raw) as Partial<GhostRun>
+    return Number.isInteger(value.got) && Number.isInteger(value.total) && value.total! > 0 && value.got! >= 0 && value.got! <= value.total! ? { got: value.got!, total: value.total! } : null
+  } catch { return null }
+}
+
+/** 이번 판이 최고 기록을 넘으면(처음 판 포함, 0개는 제외) 남기고 true. */
+export function recordBest(mode: string, run: GhostRun): boolean {
+  const best = readBest(mode)
+  if (run.got === 0 || (best && ratio(run) <= ratio(best))) return false
+  try { globalThis.localStorage?.setItem(BEST(mode), JSON.stringify(run)) } catch { /* 저장소가 막힌 브라우저 — 기록만 빠진다 */ }
+  return true
+}
+
+/**
+ * 오늘의 추천 놀이: 아직 안 해 본 놀이가 있으면 그중 첫째, 다 해 봤으면 지난번 비율이 가장 낮은 놀이.
+ * 남과 비교하지 않고 내 기록만 본다. 후보가 없으면 null.
+ */
+export function recommendMode(modes: readonly string[]): string | null {
+  if (!modes.length) return null
+  const fresh = modes.find(mode => !readGhost(mode))
+  if (fresh) return fresh
+  return [...modes].sort((a, b) => ratio(readGhost(a)!) - ratio(readGhost(b)!))[0]
+}
+
 /** 한 번에(도움 없이) 맞힌 활동만 센다. */
 export const ghostPoint = (attempt: { firstCorrect: boolean | null; assisted: boolean }) => attempt.firstCorrect === true && !attempt.assisted ? 1 : 0
 
