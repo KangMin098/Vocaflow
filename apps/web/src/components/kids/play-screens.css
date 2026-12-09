@@ -191,3 +191,56 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=solved],h
 .kids-root .play-magazine-mail{background:linear-gradient(180deg,#ff8a1f 0%,#ef6c00 100%)!important;border:0!important;box-shadow:0 6px 0 #b54f00!important;color:#fff!important;border-radius:20px!important}
 .kids-root .play-space[data-space="words"] .play-space-card{box-shadow:0 5px 0 #c9bfe8}
 @media(prefers-reduced-motion:no-preference){.kids-root .play-space[data-space="words"] .play-space-card{transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out),box-shadow var(--dur-fast,150ms)}.kids-root .play-space[data-space="words"] .play-space-card:hover{transform:translateY(-3px)}.kids-root .play-space[data-space="words"] .play-space-card:active{transform:translateY(3px);box-shadow:0 2px 0 #c9bfe8}}
+/* 2026-12-09 묶음 마감 3: 지도·친구 도감·자유 활동·도서관을 같은 진한 게임판 톤으로 */
+.kids-root .play-map-dialog{background:#3b3561;color:#fff;padding-top:96px}
+.kids-root .play-map-dialog::backdrop{background:rgba(16,12,40,.72)}
+.kids-root .play-map-head{position:absolute;top:20px;left:20px;right:20px;display:flex;align-items:center;gap:16px}
+.kids-root .play-map-head .play-map-close{position:static;background:#ffd23f;color:#2a2070;border:0;box-shadow:0 4px 0 #c99a12}
+.kids-root .play-map-title{margin:0;font-size:1.6rem;font-weight:900;color:#fff}
+.kids-root .play-map-island{position:relative;overflow:hidden;gap:10px;border-radius:24px;min-height:190px;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.28)}
+.kids-root .play-map-island::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 50%)}
+.kids-root .play-map-island:nth-child(6n+1){background:#22b573}.kids-root .play-map-island:nth-child(6n+2){background:#ff4f8b}.kids-root .play-map-island:nth-child(6n+3){background:#7b3fe4}
+.kids-root .play-map-island:nth-child(6n+4){background:#ff8a1f}.kids-root .play-map-island:nth-child(6n+5){background:#2f80ed}.kids-root .play-map-island:nth-child(6n){background:#1fb5c9}
+.kids-root .play-map-island[data-ready="false"]{filter:saturate(.3) brightness(.85);opacity:1}
+.kids-root .play-map-island[data-ready="false"]::after{content:"준비 중";position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.35);font-size:.8rem;font-weight:900}
+.kids-root .play-map-name{font-size:1.35rem;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.kids-root .play-map-island svg:last-child:not(:first-child){padding:6px;border-radius:50%;background:#ffd23f;color:#2a2070;box-sizing:content-box}
+@media(prefers-reduced-motion:no-preference){.kids-root .play-map-island[data-ready="true"]{transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out)}.kids-root .play-map-island[data-ready="true"]:hover{transform:translateY(-4px)}}
+.kids-root .play-friends{color:#fff}
+.kids-root .play-friends-count span{color:#cfc6ff}
+.kids-root .play-friends-island{background:rgba(255,255,255,.08)}
+.kids-root .play-friends-island[data-ready="false"]{background:rgba(255,255,255,.04)}
+.kids-root .play-friend{background:#fff;box-shadow:0 6px 0 #2a2070;color:#2a2070}
+.kids-root .play-friend[data-met="false"]{background:#4a4378;box-shadow:0 6px 0 #2a2070;color:#cfc6ff}
+.kids-root .play-friend[data-met="false"] img{filter:brightness(0) invert(1) opacity(.18)}
+.kids-root .play-friend-egg{background:repeating-linear-gradient(135deg,#4a4378 0 10px,#433d6e 10px 20px);opacity:1}
+.kids-root .play-friend[aria-pressed="true"],.kids-root .play-friend:focus-visible{outline:4px solid #ffd23f}
+.kids-root .play-friend-about{background:#ffd23f;color:#2a2070}
+.kids-root .play-free-choice{background:#3b3561;color:#fff}
+.kids-root .play-free-choice::backdrop{background:rgba(16,12,40,.72)}
+.kids-root .play-free-choice h2{color:#fff;font-weight:900}
+.kids-root .play-free-choice button,.kids-root .play-free-choice select{border:0;background:#4a4378;color:#fff}
+.kids-root .play-free-choice header>button:first-child{background:#ffd23f;color:#2a2070;box-shadow:0 4px 0 #c99a12}
+.kids-root .play-free-choice button[aria-pressed="true"]{background:#ffd23f;color:#2a2070}
+.kids-root .play-free-choice button:focus-visible,.kids-root .play-free-choice select:focus-visible{outline:4px solid #ffd23f}
+.kids-root .play-choice-tools label{font-weight:900}
+.kids-root .play-choice-tools select{padding:10px 16px;font-weight:800}
+.kids-root .play-choice-grid>button{position:relative;overflow:hidden;background:#fff;color:#2a2070;box-shadow:0 6px 0 #2a2070}
+.kids-root .play-choice-grid>button>span:not(.play-choice-preview){font-size:1.2rem;font-weight:900}
+.kids-root .play-choice-grid>button:nth-child(5n+1){box-shadow:0 6px 0 #ff4f8b}.kids-root .play-choice-grid>button:nth-child(5n+2){box-shadow:0 6px 0 #2f80ed}.kids-root .play-choice-grid>button:nth-child(5n+3){box-shadow:0 6px 0 #22b573}.kids-root .play-choice-grid>button:nth-child(5n+4){box-shadow:0 6px 0 #ff8a1f}.kids-root .play-choice-grid>button:nth-child(5n){box-shadow:0 6px 0 #7b3fe4}
+.kids-root .play-choice-badge{background:#ffd23f;color:#2a2070}
+.kids-root .play-choice-preview b{color:#2f80ed}
+@media(prefers-reduced-motion:no-preference){.kids-root .play-choice-grid>button{transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out)}.kids-root .play-choice-grid>button:hover{transform:translateY(-4px)}}
+.kids-root .play-choice-active>nav>span{border-color:#ffd23f;background:transparent}.kids-root .play-choice-active>nav>span[data-done=true]{background:#ffd23f}
+.kids-root .play-choice-finish>svg{color:#22b573}
+.kids-root .kids-library-header{display:flex;align-items:center;gap:16px}
+.kids-root .kids-library-header>button{margin-left:auto}
+.kids-root .kids-library-book{position:relative;overflow:hidden}
+.kids-root .kids-library-book::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 40%)}
+@media(prefers-reduced-motion:no-preference){.kids-root .kids-library-book:not(:disabled){transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out)}.kids-root .kids-library-book:not(:disabled):hover{transform:translateY(-4px)}}
+.kids-root .play-friends-island h3{color:#fff}
+.kids-root .play-map-island[data-ready="false"]>svg{opacity:.7}
+.kids-root .kids-library .kids-button span,.kids-root .play-library-modes span{font-size:1rem;font-weight:900}
+.kids-root .play-library-search input{border:0;border-radius:999px;padding:0 18px;min-height:48px;font-weight:800;box-shadow:inset 0 2px 0 rgba(0,0,0,.08)}
+.kids-root .play-library-search input:focus-visible{outline:4px solid #ffd23f}
+.kids-root .play-map-island,.kids-root .play-map-island:nth-child(2n){color:#fff}

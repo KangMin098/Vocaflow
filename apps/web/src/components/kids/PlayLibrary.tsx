@@ -39,7 +39,7 @@ export function PlayLibrary({ books, originals = [], canRead, play, stop, onClos
   useEffect(() => { const element = dialog.current; element?.showModal(); return () => element?.close() }, [])
   return <>
     <dialog ref={dialog} className="kids-library-dialog" aria-label="그림책 도서관" onCancel={onClose}>
-      <header className="kids-library-header"><BookOpen size={42} aria-hidden="true" /><button type="button" className="kids-button" aria-label="도서관 닫기" onClick={onClose}><X size={36} /></button></header>
+      <header className="kids-library-header"><span className="play-space-badge" aria-hidden="true"><BookOpen size={34} /></span><h2 className="play-space-title break-keep" aria-hidden="true">그림책 도서관</h2><button type="button" className="kids-button" aria-label="도서관 닫기" onClick={onClose}><X size={36} /></button></header>
       <div className="play-read-aloud-modes" role="group" aria-label="그림책 읽는 방법">
         <button className="kids-button" aria-label="그림책 소리 듣기" aria-pressed={mode === 'listen'} onClick={() => { stop(); setMode('listen') }}><Ear size={38} /><span>듣기</span></button>
         <button className="kids-button" aria-label="그림책 소리 내어 읽기" aria-pressed={mode === 'read_aloud'} onClick={() => { stop(); setMode('read_aloud'); track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: 'book' } }) }}><Mic size={38} /><span>내 목소리</span></button>

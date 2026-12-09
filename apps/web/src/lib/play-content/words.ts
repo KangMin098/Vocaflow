@@ -19,6 +19,12 @@ export const PLAY_WORDS: Readonly<Record<string, KidsWord>> = {
   } satisfies KidsWord])),
 }
 
+/** 표시용: 그림이 없는 낱말이면 같은 낱말의 검토된 그림을 빌린다. 낱말·소리·정답은 그대로. */
+export function withArt(word: KidsWord): KidsWord {
+  const art = !word.picture ? PLAY_WORDS[word.word]?.picture : undefined
+  return art ? { ...word, picture: art } : word
+}
+
 export function transferWord(word: KidsWord): KidsWord {
   if (!word.picture) return {...word}
   const src=word.picture.src.includes('/expansion/') ? word.picture.src.replace('/words-','/quiz-words-') : '/kids/media/curriculum/quiz-objects.webp'
