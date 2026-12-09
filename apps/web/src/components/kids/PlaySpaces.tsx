@@ -13,7 +13,7 @@ import { projectPlayChantUnits } from '@/lib/play-content/chants'
 import { SIGHT_WORD_LIST, sightPopActivity } from '@/lib/play-content/sight-words'
 import { wordSortActivity, letterTilesActivity, missingLetterActivity, oddOneOutActivity, readMatchActivity, sentenceBuildActivity, wordChangeActivity, readPickActivity, rhymeMatchActivity, sceneOrderActivity, sentenceBlankActivity, sentencePictureActivity, spellPickActivity } from '@/lib/play-content/letter-frames'
 import { PlayChantLibrary } from './PlayChantLibrary'
-import { PlayGhostRun } from './PlayGhostRun'
+import { PlayGhostRun, PlayGift } from './PlayGhostRun'
 import { PlayBurst } from './PlayBurst'
 import { PlayGiftShelf } from './PlayGiftShelf'
 import { runMoment } from '@/lib/play-content/run-moment'
@@ -228,6 +228,8 @@ export function PlaySpaces(props: PlaySpacesProps) {
 }
 
 /** These games are exposure only: no course receipt, score, word mastery or server voice upload. */
+const EXPOSURE_NAMES = { pairs: '짝 뒤집기', fishing: '낱말 낚시', bingo: '그림 빙고' } as const
+
 export function ExposureGame({ kind, words, play }: { kind: 'pairs' | 'fishing' | 'bingo'; words: KidsWord[]; play: (src: string) => void }) {
   const [faceUp, setFaceUp] = useState<number[]>([]), [matched, setMatched] = useState<string[]>([]), [index, setIndex] = useState(0)
   const [miss, setMiss] = useState(false)
@@ -248,12 +250,24 @@ export function ExposureGame({ kind, words, play }: { kind: 'pairs' | 'fishing' 
     matchedRef.current = [...matchedRef.current, value.word]; setMatched(matchedRef.current); cursor.current += 1; setIndex(cursor.current); setMiss(false); play(value.audio)
   }
   function restart() { exposed.current = []; matchedRef.current = []; cursor.current = 0; setFaceUp([]); setMatched([]); setIndex(0); setMiss(false) }
+  const name = EXPOSURE_NAMES[kind], found = kind === 'pairs' ? matched.length : index
   return <div className={`play-exposure-game play-game-${kind}`} data-finished={complete}>
+    <div className="play-run-bar play-exposure-bar" role="status" aria-label={`${name}, ${words.length}개 중 ${found}개 찾았어요`}>
+      <span className="play-run-name break-keep" aria-hidden="true">{name}</span>
+      <span className="play-run-dots" aria-hidden="true">{words.map((item, at) => <i key={item.word} data-state={at < found ? 'done' : at === found ? 'now' : 'next'} />)}</span>
+      <span className="play-run-count" aria-hidden="true">{found}/{words.length}</span>
+    </div>
     {kind !== 'pairs' && !complete && <button className="kids-button" aria-label="찾을 낱말 듣기" onClick={() => play(target.audio)}><Ear size={46} /></button>}
     <div className={`play-game-board ${kind === 'fishing' ? 'play-fishing-water' : ''}`}>
-      {(kind === 'pairs' ? cards : words).map((word, position) => { const visible = kind !== 'pairs' || faceUp.includes(position) || matched.includes(word.word); return <button className="play-game-tile" key={position} data-face-up={visible} data-matched={matched.includes(word.word)} disabled={matched.includes(word.word) || complete} aria-label={kind === 'pairs' ? `${position + 1}번째 카드${visible ? ` ${word.ko}` : ''}` : word.ko} onClick={() => kind === 'pairs' ? flip(position) : catchWord(word)}>{visible ? <KidsFigure word={word} size={110} /> : <Images size={60} />}{kind === 'fishing' && <Fish size={28} aria-hidden="true" />}{matched.includes(word.word) && <Check size={30} aria-hidden="true" />}{matched.includes(word.word) && <PlayBurst pieces={8} />}</button> })}
+      {(kind === 'pairs' ? cards : words).map((word, position) => { const visible = kind !== 'pairs' || faceUp.includes(position) || matched.includes(word.word); return <button className="play-game-tile" key={position} data-face-up={visible} data-matched={matched.includes(word.word)} disabled={matched.includes(word.word) || complete} aria-label={kind === 'pairs' ? `${position + 1}번째 카드${visible ? ` ${word.ko}` : ''}` : word.ko} onClick={() => kind === 'pairs' ? flip(position) : catchWord(word)}>{visible ? <KidsFigure word={word} size={110} /> : <span className="play-card-back" aria-hidden="true">?</span>}{kind === 'fishing' && <Fish size={28} aria-hidden="true" />}{matched.includes(word.word) && <Check size={30} aria-hidden="true" />}{matched.includes(word.word) && <PlayBurst pieces={8} />}</button> })}
     </div><p className="kids-sr" role="status">{complete ? '그림을 모두 만났어요. 다시 놀아도 좋아요.' : miss ? '소리를 다시 듣고 찾아요.' : '그림과 소리를 만나며 놀아요.'}</p>
-    {complete && <PlayBurst />}
-    {complete && <button className="kids-button" aria-label="같은 놀이 다시 하기" onClick={restart}><RotateCcw size={40} /></button>}
+    {complete && <div className="play-exposure-finish">
+      <PlayBurst big />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="play-ghost-pip" src="/kids/pip-happy-v2.webp" alt="" width={110} height={110} />
+      <p className="play-ghost-title break-keep" aria-hidden="true">다 찾았어요!</p>
+      <PlayGift mode={`exposure-${kind}`} play={play} />
+      <button className="kids-button play-ghost-again" aria-label="같은 놀이 다시 하기" onClick={restart}><RotateCcw size={30} aria-hidden="true" /><span className="break-keep" aria-hidden="true">한 번 더!</span></button>
+    </div>}
   </div>
 }

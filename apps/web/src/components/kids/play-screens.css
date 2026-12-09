@@ -594,3 +594,39 @@ html[data-reduced-motion=on] .kids-root .play-letter-play[data-theme]::before{an
 .kids-root .kids-course[data-combo=hot]{box-shadow:inset 0 0 0 7px #ff8a1f,inset 0 0 50px #ff4f8b55}
 @media (prefers-reduced-motion:reduce){.kids-root :is(.play-ghost-next svg,.play-gift-shelf-card){animation:none!important}}
 html[data-reduced-motion=on] .kids-root :is(.play-ghost-next svg,.play-gift-shelf-card){animation:none!important}
+
+/* ── 짝·낚시·빙고 무대(2026-12-09): 진행 바 · 카드 뒷면 · 뒤집기 · 물결 · 도장 · 다 찾음 카드 ── */
+.kids-root .play-exposure-game{padding:16px;border-radius:20px;min-height:min(560px,70dvh);justify-content:flex-start}
+.kids-root .play-exposure-bar{position:relative;top:auto;left:auto;right:auto;width:100%}
+.kids-root .play-exposure-game .play-run-name{background:#ff4f8b}
+.kids-root .play-exposure-game>.kids-button{background:radial-gradient(circle at 35% 30%,#fff3b0 0 18%,#ffd23f 45%,#f5b700 100%);color:#2a2070;border:4px solid #fff;box-shadow:0 6px 0 #c99a12;animation:play-start-ring 2s ease-out 1s infinite}
+/* 짝 뒤집기: 보라 펠트 탁자 + 물음표 뒷면 + 뒤집기 */
+.kids-root .play-game-pairs{background:radial-gradient(circle at 50% 40%,#6a55d8 0%,#4a3aa8 70%);box-shadow:inset 0 0 0 4px #ffffff1a}
+.kids-root .play-game-pairs .play-game-tile{perspective:600px}
+.kids-root .play-game-pairs .play-game-tile[data-face-up=false]{background:repeating-linear-gradient(45deg,#ff4f8b 0 14px,#ff6fa0 14px 28px);box-shadow:0 6px 0 #b52a5e}
+.kids-root .play-game-pairs .play-game-tile:nth-child(odd)[data-face-up=false]{background:repeating-linear-gradient(45deg,#2f80ed 0 14px,#4b95f2 14px 28px);box-shadow:0 6px 0 #1d5bb0}
+.kids-root .play-card-back{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ffd23f;color:#2a2070;font-size:2.4rem;font-weight:900;box-shadow:0 4px 0 #c99a12}
+.kids-root .play-game-pairs .play-game-tile[data-face-up=true]{animation:play-card-flip 380ms var(--ease-out,ease-out) backwards}
+@keyframes play-card-flip{from{transform:rotateY(90deg)}to{transform:none}}
+.kids-root .play-game-tile[data-matched=true]{box-shadow:0 0 0 5px #22b573,0 6px 0 #15804f}
+/* 낱말 낚시: 물결 + 둥실 물고기 카드 + 낚아 올리기 */
+.kids-root .play-game-fishing{background:linear-gradient(180deg,#7fd3ff 0%,#bdeaff 30%,#4fb8dc 30.5%,#2f8fc0 100%)}
+.kids-root .play-game-fishing .play-fishing-water{background:radial-gradient(ellipse 30% 8% at 20% 12%,#ffffff40 0 60%,transparent 62%),radial-gradient(ellipse 26% 7% at 78% 88%,#ffffff33 0 60%,transparent 62%),linear-gradient(#5bc6e6,#2f8fc0);border:4px solid #ffffff55}
+.kids-root .play-game-fishing .play-game-tile:not([data-matched=true]){animation:play-island-bob 2.6s ease-in-out infinite}
+.kids-root .play-game-fishing .play-game-tile:nth-child(2){animation-delay:-.6s}.kids-root .play-game-fishing .play-game-tile:nth-child(3){animation-delay:-1.2s}.kids-root .play-game-fishing .play-game-tile:nth-child(4){animation-delay:-1.8s}
+.kids-root .play-game-fishing .play-game-tile[data-matched=true]{animation:play-catch 520ms var(--ease-out,ease-out) both}
+@keyframes play-catch{0%{transform:none}45%{transform:translateY(-34px) rotate(-8deg)}100%{transform:translateY(-6px) scale(.94)}}
+/* 그림 빙고: 빙고판 머리글 + 찾은 칸 도장 */
+.kids-root .play-game-bingo{background:linear-gradient(180deg,#ffb84d 0%,#ff8a1f 100%)}
+.kids-root .play-game-bingo .play-game-board{position:relative;padding:56px 16px 16px;background:#fff6dc;border:5px solid #fff;box-shadow:0 8px 0 #c25f00}
+.kids-root .play-game-bingo .play-game-board::before{content:"B I N G O";position:absolute;top:10px;left:0;right:0;text-align:center;font-size:1.6rem;font-weight:900;letter-spacing:.1em;color:#7b3fe4;text-shadow:2px 2px 0 #ffd23f}
+.kids-root .play-game-bingo .play-game-tile[data-matched=true]::after{content:"";position:absolute;inset:14%;border:7px solid #ff4f8bcc;border-radius:50%;pointer-events:none;animation:play-stamp 420ms var(--ease-out,ease-out) both}
+/* 다 찾음 카드 */
+.kids-root .play-exposure-finish{position:absolute;inset:auto 50% 50% auto;transform:translate(50%,50%);z-index:4;display:grid;justify-items:center;gap:12px;width:min(420px,92%);padding:72px 24px 24px;border-radius:24px;background:linear-gradient(180deg,#5b46d6,#3d2f9e);box-shadow:0 8px 0 #2a2070,0 0 0 4px #ffd23f,0 20px 50px #0008;animation:play-ghost-in 360ms var(--ease-out,ease-out) both}
+.kids-root .play-exposure-finish>.play-ghost-pip{position:absolute;top:-54px}
+.kids-root .play-exposure-finish>*:not(.play-burst):not(.play-ghost-pip){position:relative;z-index:1}
+.kids-root .play-exposure-game[data-finished=true]>.play-game-board{filter:saturate(.7) brightness(.85)}
+@media (prefers-reduced-motion:reduce){.kids-root :is(.play-exposure-game>.kids-button,.play-game-fishing .play-game-tile,.play-game-pairs .play-game-tile){animation:none!important}}
+html[data-reduced-motion=on] .kids-root :is(.play-exposure-game>.kids-button,.play-game-fishing .play-game-tile,.play-game-pairs .play-game-tile){animation:none!important}
+.kids-root .play-game-bingo .play-game-board{width:auto;align-self:center}
+.kids-root .play-exposure-finish{inset:auto;left:50%;top:50%;translate:-50% -42%}

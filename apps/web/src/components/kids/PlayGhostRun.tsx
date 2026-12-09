@@ -19,7 +19,7 @@ export function praiseOf(run: GhostRun) {
 }
 
 /** 깜짝 선물 상자: 눌러 열면 그림 낱말 카드 한 장과 그 소리(보고 듣기만). */
-function PlayGift({ mode, play }: { mode: string; play?: (src: string) => void }) {
+export function PlayGift({ mode, play }: { mode: string; play?: (src: string) => void }) {
   const [word, setWord] = useState<KidsWord | null>(null), [round, setRound] = useState(0), [fresh, setFresh] = useState(false)
   if (word) return <button className="play-gift-card" aria-label={`${round}번째 선물 낱말 ${word.ko} 다시 듣기`} onClick={() => play?.(word.audio)}><KidsFigure word={withArt(word)} size={96} /><span className="play-gift-count break-keep" aria-hidden="true">{round}번째 선물{fresh && <b className="play-gift-new">NEW</b>}</span><span className="play-gift-word" lang="en">{word.word}</span><span className="play-gift-ko break-keep">{word.ko}</span>{play && <Volume2 size={24} aria-hidden="true" />}</button>
   return <button className="play-gift-box" aria-label="깜짝 선물 열기" onClick={() => { const at = nextGiftRound(), next = giftWord(mode, at); if (next) { setRound(at + 1); setFresh(recordGiftWord(next.word)); setWord(next); play?.(next.audio) } }}><Gift size={44} aria-hidden="true" /><span className="break-keep" aria-hidden="true">선물 열기</span></button>
