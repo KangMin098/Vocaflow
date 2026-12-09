@@ -113,3 +113,9 @@
 /* 따라 읽기: 정렬 데이터가 있는 쪽만. 비춘 낱말은 색 + 밑줄(색만으로 구분하지 않음). */
 .kids-book-line { margin:12px auto 0; max-width:min(760px,92%); padding:10px 20px; border-radius:18px; background:#fff; color:#173e59; font-family:'Lora',serif; font-size:clamp(22px,2.4vw,30px); line-height:1.5; text-align:center; }
 .kids-book-line span[data-lit=true] { background:#ffd54a; border-radius:8px; text-decoration:underline 3px #ff7a00; text-underline-offset:6px; }
+.play-word-group { align-self:stretch; width:100%; }
+.play-space .play-word-find.kids-world.kids-course { align-self:stretch; min-height:min(560px,70dvh); border-radius:14px; }
+/* 듣기 장면 소리 단추: 크림 바탕 위 아이콘을 진한 색으로(흰 아이콘이 묻히던 문제) */
+.kids-course[data-scene=listen] .kids-prompt { color:#173e59; }
+.kids-course[data-scene=listen] .kids-prompt .kids-card-art svg { color:#ff7a00; }
+.kids-root .kids-course .kids-choices .kids-answer[data-choice-state=out], .play-space .kids-course .kids-choices .kids-answer[data-choice-state=out] { outline:4px dashed #6b6258; outline-offset:-10px; }
