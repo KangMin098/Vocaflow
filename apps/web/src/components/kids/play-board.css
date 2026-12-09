@@ -93,3 +93,5 @@
 .play-review-word:focus-visible{outline:5px solid #fff;outline-offset:3px}
 @media(orientation:portrait){.play-review{padding-left:0}}
 .kids-home.play-board .kids-island:has(.play-review){grid-template-rows:auto auto 1fr}
+.play-review-dialog .kids-world.kids-course{min-height:min(620px,74dvh);border-radius:14px}
+.play-review-dialog .play-space-header{justify-content:space-between}

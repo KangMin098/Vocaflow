@@ -590,3 +590,4 @@
 - 남은 것: 쪽 음성 5개 사람 발음 청취 검수(pronunciation_review=pending — AI 는 파일 존재·해시·길이만 확인). 관리자 미리보기는 저장 성공 뒤 완료 화면이 보이지 않는 표시 문제가 있다(서버 기록은 정상 — 퀴즈의 router.refresh 추정, 미수정). 실제 학습자 계정에서 새 유닛까지 진행한 오프라인 준비·물리 iPad 는 미실행.
 
 - 2026-12-09 FSRS "다시 만나기" 1단계: `app/kids/_data/word-memory.ts` 가 도움 없는 첫 응답(play_activity_receipts)을 FSRS 로 매번 계산해 홈 보드에 잊을 때가 된 낱말 2개를 보인다(누르면 소리 = 노출). 기억 상태는 저장하지 않는다. 2단계(다시 만나기 응답을 기억 근거로 기록)는 서버 쓰기 경로·SQL 승인 뒤.
+- 2026-12-09 FSRS 2단계: 다시 만나기가 듣고 고르기 활동이 됐다. 첫 응답만 `submitPlayReview` 가 서버 판정해 `play_review_receipts`(dev 적용 · SQL sha256 bb7d3339…570f · RLS 보호자 읽기만, 쓰기는 검증 뒤 service role)에 남기고, 다음 계산의 근거가 된다. 같은 날 같은 낱말 1회.

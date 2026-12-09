@@ -1,0 +1,45 @@
+// apps/web/src/components/kids/PlayReview.tsx
+'use client'
+import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { X } from 'lucide-react'
+import { KidsActivityView } from './Activities'
+import { KidsFigure } from './KidsFigure'
+import type { KidsActivity, KidsAttempt, KidsWord } from './contracts'
+import { track } from '@/lib/analytics/client'
+
+/** 정답 위치가 늘 같지 않게, 그러나 렌더마다 바뀌지 않게 낱말로 정한 순서. */
+function stableOrder(words: KidsWord[], seed: string): KidsWord[] {
+  const score = (value: string) => [...(value + seed)].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 7)
+  return [...words].sort((a, b) => score(a.word) - score(b.word))
+}
+
+export function reviewActivity(target: KidsWord, pool: KidsWord[]): KidsActivity {
+  const foils = stableOrder(pool.filter(word => word.word !== target.word), target.word).slice(0, 2)
+  return { id: `review-${target.word}`, kind: 'listen', instruction: '소리를 듣고 맞는 그림을 골라요.', instructionAudio: '/kids/media/curriculum/listen.wav', target, choices: stableOrder([target, ...foils], `${target.word}:order`) } as KidsActivity
+}
+
+/** 다시 만나기(FSRS): 잊을 때가 된 낱말을 듣고 고른다. 첫 응답만 서버가 판정·기록한다. */
+export function PlayReview({ due, pool, play, stop, onSubmit }: { due: KidsWord[]; pool: KidsWord[]; play: (src: string) => void; stop: () => void; onSubmit: (word: string, choice: string) => Promise<{ correct: boolean }> }) {
+  const router = useRouter()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [target, setTarget] = useState<KidsWord | null>(null)
+  const [error, setError] = useState(false)
+  useEffect(() => { if (target && dialog.current && !dialog.current.open) dialog.current.showModal?.() }, [target])
+  const close = () => { stop(); dialog.current?.close(); setTarget(null); setError(false) }
+  if (!due.length || pool.length < 3) return null
+  async function complete(attempt: KidsAttempt) {
+    const choice = attempt.firstResponse?.[0]
+    if (!target || !choice) { close(); return }
+    try { await onSubmit(target.word, choice); close(); router.refresh() } catch { setError(true) }
+  }
+  return <div className="play-review" role="group" aria-label="다시 만나기 낱말">
+    <span className="play-review-title">다시 만나기</span>
+    {due.map(word => <button key={word.word} type="button" className="play-review-word" aria-label={`${word.ko} 다시 만나기`} onClick={() => { setTarget(word); track({ name: 'kids_action', props: { action: 'review_listen', activity: 'none' } }) }}><KidsFigure word={word} size={56} /><span lang="en" aria-hidden="true">{word.word}</span></button>)}
+    <dialog ref={dialog} className="play-space play-review-dialog" aria-label="다시 만나기" onCancel={close}>
+      <header className="play-space-header"><span className="play-review-title">다시 만나기</span><button className="kids-button" aria-label="닫기" onClick={close}><X size={36} /></button></header>
+      {target && <div className="kids-world kids-course" data-scene="listen"><KidsActivityView key={target.word} activity={reviewActivity(target, pool)} play={play} stopAudio={stop} onComplete={complete} /></div>}
+      {error && <p className="kids-audio-error" role="alert">저장하지 못했어요. 다음에 다시 만나요.</p>}
+    </dialog>
+  </div>
+}
