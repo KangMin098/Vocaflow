@@ -15,3 +15,8 @@
 @media (orientation:portrait) { .play-chant-records { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:600px) { .play-chant-record { flex-direction:column; } .play-chant-record-pictures { flex-direction:row; } }
 @media (prefers-reduced-motion:reduce) { .play-chant-record:active { transform:none; } }
+/* 챈트 함께 부르기: 노래 단추 + 부르는 낱말 밝힘(.kids-book-line 공용 모양) */
+.play-chant-sing { display:flex; align-items:center; justify-content:center; gap:16px; }
+.play-chant-sing .play-chant-line { margin:0; flex:1; }
+.play-chant-sing-button[aria-pressed=true] { outline:4px solid #ffd54a; outline-offset:2px; }
+@media (max-width:600px) { .play-chant-sing { flex-direction:column; } }

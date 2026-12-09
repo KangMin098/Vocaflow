@@ -1,0 +1,251 @@
+{
+  "schema": "vocaflow/play-read-along@1",
+  "method": "installed_voice_single_pass",
+  "voice": "Microsoft Zira Desktop",
+  "lines": {
+    "/kids/media/chants/sun-moon-star-rain.wav": {
+      "text": "Sun, sun, sun! Moon, moon, moon! Star, star, star! Rain, rain, rain! Sun, moon, star and rain!",
+      "cues": [
+        0.165,
+        1.563,
+        3.031,
+        5.208,
+        6.497,
+        7.854,
+        9.942,
+        11.375,
+        12.884,
+        15.096,
+        16.467,
+        17.907,
+        20.043,
+        20.945,
+        21.738,
+        22.716,
+        22.964
+      ],
+      "sha256": "c77af2d2a23feda7eb64e249fd33f571a0f59db8af8e010772f90563cb8dfb21"
+    },
+    "/kids/media/chants/book-cup-hat.wav": {
+      "text": "Book, book, book! Cup, cup, cup! Hat, hat, hat! Book, cup and hat!",
+      "cues": [
+        0.165,
+        1.329,
+        2.556,
+        4.574,
+        5.856,
+        7.137,
+        9.218,
+        10.472,
+        11.733,
+        13.848,
+        14.531,
+        15.33,
+        15.502
+      ],
+      "sha256": "ed3267e30bb0e9595d4ac56c33b4274a33a7505887bb901feddcc254b887bd64"
+    },
+    "/kids/media/chants/egg-red-blue.wav": {
+      "text": "Egg, egg, egg! Red, red, red! Blue, blue, blue! Egg, red and blue!",
+      "cues": [
+        0.165,
+        1.253,
+        2.418,
+        4.388,
+        5.56,
+        6.814,
+        8.846,
+        10.093,
+        11.34,
+        13.352,
+        13.959,
+        14.848,
+        15.075
+      ],
+      "sha256": "338fcd8dc88db46774b863a59877bec16e13a1cbf1f7502298268952b1660d92"
+    },
+    "/kids/media/chants/red-blue-yellow-green.wav": {
+      "text": "Red, red, red! Blue, blue, blue! Yellow, yellow, yellow! Green, green, green! Red, blue, yellow and green!",
+      "cues": [
+        0.165,
+        1.336,
+        2.59,
+        4.622,
+        5.87,
+        7.117,
+        9.129,
+        10.555,
+        11.961,
+        14.152,
+        15.536,
+        16.99,
+        19.154,
+        20.325,
+        21.572,
+        22.151,
+        22.42
+      ],
+      "sha256": "a1227144e499f9f1121cec6cdb4fa9b080d72c7c7ce4dcc130803dc5f595cf2e"
+    },
+    "/kids/media/chants/orange-pink-brown.wav": {
+      "text": "Orange, orange, orange! Pink, pink, pink! Brown, brown, brown! Orange, pink and brown!",
+      "cues": [
+        0.165,
+        1.715,
+        3.251,
+        5.573,
+        6.896,
+        8.219,
+        10.341,
+        11.781,
+        13.29,
+        15.502,
+        16.57,
+        17.41,
+        17.652
+      ],
+      "sha256": "ef93360eca8d35d0a6040247507dbc115c9eed4f82ab53ad77bbd254fa869478"
+    },
+    "/kids/media/chants/black-white-star.wav": {
+      "text": "Black, black, black! White, white, white! Star, star, star! Black, white and star!",
+      "cues": [
+        0.165,
+        1.591,
+        3.017,
+        5.236,
+        6.483,
+        7.73,
+        9.852,
+        11.285,
+        12.794,
+        15.006,
+        15.95,
+        16.715,
+        16.928
+      ],
+      "sha256": "af493ba22f7c62e98b400cd2aa3eaf0e8f677cb4ed651b7d2a491b9a7d692d52"
+    },
+    "/kids/media/chants/one-two-three-four.wav": {
+      "text": "One, one, one! Two, two, two! Three, three, three! Four, four, four! One, two, three and four!",
+      "cues": [
+        0.165,
+        1.426,
+        2.686,
+        4.726,
+        5.939,
+        7.151,
+        9.129,
+        10.479,
+        11.83,
+        13.945,
+        15.275,
+        16.612,
+        18.72,
+        19.485,
+        20.215,
+        21.083,
+        21.297
+      ],
+      "sha256": "9cc07d41601d46df0d0132295042a19b1dcaa67b35fdf03a9ce6416038f60281"
+    },
+    "/kids/media/chants/five-six-seven.wav": {
+      "text": "Five, five, five! Six, six, six! Seven, seven, seven! Five, six and seven!",
+      "cues": [
+        0.165,
+        1.57,
+        2.969,
+        5.25,
+        6.779,
+        8.302,
+        10.638,
+        12.195,
+        13.738,
+        16.074,
+        16.997,
+        17.975,
+        18.189
+      ],
+      "sha256": "e95881dbdd03bfa7c9c19f3666d594ed106b6aae3038e66354c9efb3136d4b26"
+    },
+    "/kids/media/chants/eight-nine-ten.wav": {
+      "text": "Eight, eight, eight! Nine, nine, nine! Ten, ten, ten! Eight, nine and ten!",
+      "cues": [
+        0.165,
+        1.281,
+        2.39,
+        4.354,
+        5.725,
+        7.096,
+        9.205,
+        10.486,
+        11.768,
+        13.828,
+        14.462,
+        15.344,
+        15.557
+      ],
+      "sha256": "d5b33bfb8b382f1541d607ad38234233e69316fe3959e2685da345e062ddcc68"
+    },
+    "/kids/media/chants/bear-bird-cat-cow.wav": {
+      "text": "Bear, bear, bear! Bird, bird, bird! Cat, cat, cat! Cow, cow, cow! Bear, bird, cat and cow!",
+      "cues": [
+        0.165,
+        1.398,
+        2.755,
+        4.816,
+        6.014,
+        7.268,
+        9.328,
+        10.603,
+        11.885,
+        14.014,
+        15.192,
+        16.377,
+        18.341,
+        19.106,
+        19.87,
+        20.663,
+        20.876
+      ],
+      "sha256": "9a3d9754cf0891cb4f2a21f93688f8d823904053f523ebe367d6c7158142017c"
+    },
+    "/kids/media/chants/dog-fish-sun.wav": {
+      "text": "Dog, dog, dog! Fish, fish, fish! Sun, sun, sun! Dog, fish and sun!",
+      "cues": [
+        0.165,
+        1.426,
+        2.748,
+        4.871,
+        6.283,
+        7.696,
+        9.873,
+        11.272,
+        12.739,
+        14.917,
+        15.695,
+        16.625,
+        16.839
+      ],
+      "sha256": "289d398a5349db6ed592a2dce9ea818081cf9f5678511d13ee6c00ba32663504"
+    },
+    "/kids/media/chants/moon-red-blue.wav": {
+      "text": "Moon, moon, moon! Red, red, red! Blue, blue, blue! Moon, red and blue!",
+      "cues": [
+        0.165,
+        1.453,
+        2.81,
+        4.898,
+        6.069,
+        7.323,
+        9.356,
+        10.603,
+        11.85,
+        13.862,
+        14.655,
+        15.426,
+        15.661
+      ],
+      "sha256": "bdf81c75cfc19ddb042364378f15789b99b5e40357bcd9b26aebf74bccbf0559"
+    }
+  }
+}
