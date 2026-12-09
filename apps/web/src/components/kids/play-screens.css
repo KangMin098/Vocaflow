@@ -65,3 +65,9 @@
 .kids-root .kids-library-dialog .kids-library-shelves{grid-auto-rows:max-content;align-items:start}.kids-root .kids-library-dialog .kids-library-shelves>*{min-height:max-content}
 .kids-root .kids-library-dialog .kids-library-book{aspect-ratio:auto;height:auto;min-height:0;display:block}.kids-root .kids-library-dialog .kids-library-book img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .kids-root .kids-library-dialog{overflow-y:auto}.kids-root .kids-library-dialog .kids-library-shelves{overflow:visible;min-height:auto;height:auto;flex:none}
+
+/* 그림 사전: 색 낱말이 배경색과 섞이지 않게 흰 카드, 영어 낱말을 그림 아래에 크게(글자-소리 연결) */
+.kids-root .play-space[data-space="words"] .play-space-card{background:#fff;color:var(--pb-ink);gap:8px;padding:12px 10px}
+.kids-root .play-space[data-space="words"] .play-space-card:nth-child(n){background:#fff}
+.play-word-label{display:inline-flex;align-items:center;gap:8px;font:900 clamp(22px,2.4vw,30px)/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;letter-spacing:.01em;color:var(--pb-ink,#22203a)}
+.play-word-label svg{color:#7b3fe4}
