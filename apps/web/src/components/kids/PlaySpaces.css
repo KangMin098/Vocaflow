@@ -41,3 +41,9 @@
 .play-ghost-row svg[data-on] { color: #e0a21b; fill: #f5c542; }
 .play-ghost-row[data-row="last"] { opacity: .45; }
 .kids-odd-hear { align-self: center; }
+
+/* 연속 반짝 */
+.play-combo { display: flex; justify-content: center; gap: .3rem; color: #e0a21b; }
+.play-combo svg { fill: #f5c542; animation: play-combo-pop var(--dur-2, 240ms) var(--ease-out, ease-out); }
+@keyframes play-combo-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .play-combo svg { animation: play-combo-fade var(--dur-2, 240ms) linear; } @keyframes play-combo-fade { from { opacity: 0; } to { opacity: 1; } } }

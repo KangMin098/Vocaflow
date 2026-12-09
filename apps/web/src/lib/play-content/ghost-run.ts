@@ -2,6 +2,8 @@
 // 놀이터 「지난번의 나」(일반 아케이드 Ghost Race 의 아이판): 남과 겨루지 않고 같은 놀이의 내 지난번 결과와만 나란히 보여 준다.
 // 이 기기 브라우저에만 남는 편의 기록이다 — 숙달·별·서버 기록이 아니며, 저장이 막히면 비교 없이 이번 결과만 보인다.
 
+import type { KidsActivity } from '@/components/kids/contracts'
+
 export type GhostRun = { got: number; total: number }
 const KEY = (mode: string) => `everyen-play-ghost:${mode}`
 
@@ -22,3 +24,22 @@ export function writeGhost(mode: string, run: GhostRun): void {
 
 /** 한 번에(도움 없이) 맞힌 활동만 센다. */
 export const ghostPoint = (attempt: { firstCorrect: boolean | null; assisted: boolean }) => attempt.firstCorrect === true && !attempt.assisted ? 1 : 0
+
+/**
+ * 맞춤 난이도(Duolingo Birdbrain·Prodigy 적응형의 아이판): 지난번에 한 번에 맞힌 비율이 40% 미만이면 이번엔 보기를 둘로 줄인다.
+ * 올리기는 하지 않는다 — 보기 수를 늘리려면 검토된 오답이 더 필요하다. 기록이 없으면 그대로.
+ */
+export function fitEasy(last: GhostRun | null): boolean { return !!last && last.got / last.total < 0.4 }
+
+/** 보기 줄이기: 정답 + 첫 오답 하나만 남긴다. 줄일 수 없는 틀(규칙 찾기·순서·노출)은 그대로. */
+export function easeActivity(activity: KidsActivity): KidsActivity {
+  const two = <T,>(items: T[], isAnswer: (item: T) => boolean) => { const answer = items.find(isAnswer); const wrong = items.find(item => !isAnswer(item)); return answer !== undefined && wrong !== undefined ? items.filter(item => item === answer || item === wrong) : items }
+  switch (activity.kind) {
+    case 'spell-pick': return { ...activity, choices: two(activity.choices, value => value === activity.answer) }
+    case 'missing-letter': return { ...activity, choices: two(activity.choices, item => item.letter === activity.answer) }
+    case 'rhyme-match': return { ...activity, choices: two(activity.choices, word => word.word === activity.answer) }
+    case 'read-pick': case 'sentence-blank': return { ...activity, choices: two(activity.choices, word => word.word === activity.target.word) }
+    case 'sentence-picture': return { ...activity, choices: two(activity.choices, choice => choice.image === activity.answer) }
+    default: return activity
+  }
+}
