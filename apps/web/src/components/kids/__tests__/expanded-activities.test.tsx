@@ -138,7 +138,7 @@ describe('published activity registry and real interactions', () => {
     expect(cargo().querySelectorAll('[data-filled=true]')).toHaveLength(0)
     click('달')
     expect(cargo().querySelectorAll('[data-filled=true]')).toHaveLength(1)
-    expect(cargo().querySelector('[data-filled=true] svg')).not.toBeNull()
+    expect(cargo().querySelector('[data-filled=true] .kids-word-art')).not.toBeNull()
     click('해') // Wrong order empties the cargo without replacing first evidence.
     expect(cargo().querySelectorAll('[data-filled=true]')).toHaveLength(0)
     expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()

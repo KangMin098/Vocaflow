@@ -244,3 +244,27 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=solved],h
 .kids-root .play-library-search input{border:0;border-radius:999px;padding:0 18px;min-height:48px;font-weight:800;box-shadow:inset 0 2px 0 rgba(0,0,0,.08)}
 .kids-root .play-library-search input:focus-visible{outline:4px solid #ffd23f}
 .kids-root .play-map-island,.kids-root .play-map-island:nth-child(2n){color:#fff}
+/* 2026-12-09 묶음 마감 4: 활동 무대 · 답 카드 · 따라 그리기 · 그림책 소리 단추 · 보호자 숫자판 */
+.kids-root .kids-word-art{position:relative}
+.kids-root .kids-number-digit{position:absolute;top:-6px;right:-6px;min-width:34px;height:34px;padding:0 6px;border-radius:999px;background:#ffd23f;color:#2a2070;font:900 20px/34px ui-rounded,'Arial Rounded MT Bold',sans-serif;text-align:center;box-shadow:0 3px 0 #c99a12}
+.kids-root .play-choice-active{display:grid;align-content:start;justify-items:center;gap:12px;padding:24px 16px 32px;border-radius:28px;background:radial-gradient(ellipse 70% 60% at 50% 55%,#5a50a8 0%,#463f86 55%,#3b3561 100%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.06)}
+.kids-root .play-choice-active>button:first-child{background:#4a4378}
+.kids-root .play-choice-active .kids-prompt{background:#fff!important;box-shadow:0 6px 0 #2a2070!important;color:#2a2070}
+.kids-root .play-choice-active .kids-prompt svg{color:#2a2070}
+.kids-root :is(.play-choice-active,.play-letter-play) .kids-answer{border-color:#fff;background:#fff;box-shadow:0 8px 0 var(--answer-base,#7b3fe4),0 14px 18px rgba(10,6,40,.25)}
+.kids-root :is(.play-choice-active,.play-letter-play) .kids-answer:nth-child(4n+1){--answer-base:#ff4f8b}
+.kids-root :is(.play-choice-active,.play-letter-play) .kids-answer:nth-child(4n+2){--answer-base:#2f80ed}
+.kids-root :is(.play-choice-active,.play-letter-play) .kids-answer:nth-child(4n+3){--answer-base:#22b573}
+.kids-root :is(.play-choice-active,.play-letter-play) .kids-answer:nth-child(4n){--answer-base:#ff8a1f}
+.kids-root .kids-answer:focus-visible{outline:5px solid #ffd23f;outline-offset:5px}
+.kids-root .kids-trace-guide-road{stroke:#cfe6ff}
+.kids-root .kids-trace-guide{stroke:#2f80ed}
+.kids-root .kids-trace-guide-start{fill:#ffd23f;stroke:#2a2070}
+.kids-root .play-choice-active .kids-response-dock .kids-button,.kids-root .play-choice-active .kids-tools .kids-button{min-width:72px;min-height:72px;border-radius:22px;background:#ffd23f;color:#2a2070;box-shadow:0 5px 0 #c99a12}
+.kids-root .play-choice-active .kids-response-dock .kids-button:disabled,.kids-root .play-choice-active .kids-tools .kids-button:disabled{background:#4a4378;color:rgba(255,255,255,.5);box-shadow:none}
+.kids-root .kids-book-hotspot:not(.kids-book-word-card){width:56px!important;height:56px!important;min-width:56px;min-height:56px;border-radius:50%!important;background:rgba(255,255,255,.88)!important;color:#2a2070!important;border:3px solid #ffd23f!important;box-shadow:0 4px 10px rgba(0,0,0,.25)!important}
+.kids-root .kids-parent-gate .kids-gate-digits button{font:900 28px/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;color:#2a2070}
+.kids-root .kids-parent-gate .kids-gate-progress span{width:18px;height:18px}
+.kids-root .play-library-record{align-items:center}
+.kids-root .play-library-record>span{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:900}
+.kids-root .kids-parent-gate .kids-gate-digits button:last-child:nth-child(3n+1){grid-column:2}

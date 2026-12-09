@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/KidsFigure.tsx
 import { Figure } from '@/components/play-kid/Figure'
 import type { KidsWord } from './contracts'
+import { withArt } from '@/lib/play-content/words'
 
 /** Training/assessment artwork changes presentation, never the word or answer. */
 function WordFigure({ word, size = 145, quiz = false }: { word: KidsWord; size?: number; quiz?: boolean }) {
@@ -15,5 +16,9 @@ function WordFigure({ word, size = 145, quiz = false }: { word: KidsWord; size?:
 }
 
 export function KidsFigure(props: { word: KidsWord; size?: number; quiz?: boolean }) {
-  return <span className="kids-word-art" data-kids-word-kind={props.word.kind}><WordFigure {...props} /></span>
+  // 학습 장면은 검토된 점토 그림을 빌려 쓴다(표시만 — 낱말·정답 불변). 평가 그림(quiz)은 기존 규칙 그대로.
+  const word = props.quiz ? props.word : withArt(props.word)
+  // 수 낱말은 점 묶음만으로는 「하나」가 점 하나로 보여 결함처럼 읽힌다 — 숫자를 함께 보인다.
+  const digit = !props.quiz && word.kind === 'number' && !word.picture && Number.isInteger(Number(word.value)) ? String(word.value) : null
+  return <span className="kids-word-art" data-kids-word-kind={word.kind}><WordFigure {...props} word={word} />{digit && <b className="kids-number-digit" aria-hidden="true">{digit}</b>}</span>
 }
