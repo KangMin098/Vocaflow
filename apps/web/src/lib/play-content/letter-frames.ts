@@ -1,5 +1,5 @@
 // apps/web/src/lib/play-content/letter-frames.ts
-import { rime, sentenceTokens, type KidsActivity, type KidsLetter, type KidsScene, type KidsWord } from '@/components/kids/contracts'
+import { oddKey, rime, sentenceTokens, type KidsActivity, type KidsLetter, type KidsScene, type KidsWord } from '@/components/kids/contracts'
 
 /** 지금 발행된 글자 소리(커리큘럼 letter-*.wav). 없는 글자는 소리 없이 글자만 보인다. */
 export const LETTER_SOUNDS = new Set('bcdefghmnoprsty')
@@ -107,4 +107,25 @@ export function sentenceBlankActivity(page: { audio: string; words: readonly Kid
   const wrong = others(target, pool, item => !tokens.includes(item.word))
   if (!wrong.length) return null
   return { id, kind: 'sentence-blank', instruction: '문장을 듣고 빈칸에 들어갈 그림을 골라요.', instructionAudio, audio: page.audio, text: page.line.text, blank: tokens.indexOf(target.word), target, choices: fixedOrder([target, ...wrong], item => item.word) }
+}
+
+/**
+ * 다른 하나 찾기: 첫 글자(없으면 라임)가 같은 낱말 3개 + 다른 낱말 1개. 묶음은 key 로 돌려 고르고 보기 순서는 고정.
+ * 첫 글자 c·g 는 소리가 둘이라(cat/city) 첫 글자 묶음에서 뺀다.
+ */
+export function oddOneOutActivity(pool: readonly KidsWord[], key: string, id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'odd-one-out' }> | null {
+  const words = [...new Map(pool.filter(word => /^[a-z]{2,8}$/.test(word.word)).map(word => [word.word, word])).values()]
+  for (const rule of ['initial', 'rime'] as const) {
+    const groups = new Map<string, KidsWord[]>()
+    for (const word of words) { const value = oddKey(rule, word.word); if (!value || (rule === 'initial' && 'cg'.includes(value))) continue; groups.set(value, [...(groups.get(value) ?? []), word]) }
+    const ready = [...groups.entries()].filter(([, members]) => members.length >= 3).sort(([a], [b]) => a.localeCompare(b))
+    if (!ready.length) continue
+    const [value, members] = ready[seed(key) % ready.length]
+    const outsiders = words.filter(word => oddKey(rule, word.word) !== value)
+    if (!outsiders.length) continue
+    const odd = outsiders[seed(key + value) % outsiders.length]
+    const three = members.slice(0, 3)
+    return { id, kind: 'odd-one-out', rule, instruction: rule === 'initial' ? '그림 이름을 말해 보고 첫소리가 다른 하나를 골라요.' : '그림 이름을 말해 보고 끝소리가 다른 하나를 골라요.', instructionAudio, choices: fixedOrder([...three, odd], item => item.word), answer: odd.word }
+  }
+  return null
 }

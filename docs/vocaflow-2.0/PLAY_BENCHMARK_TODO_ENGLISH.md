@@ -99,3 +99,16 @@
 | 자모 조립 퍼즐(한글퍼즐식) | 기존 반영 | 같은 구조를 `letter-tiles`가 이미 다룬다. |
 
 두 틀은 지금 놀이터에서 기록 없이 연습할 수 있다. 발행 묶음은 바꿀 수 없어서, 과정에는 다음 묶음 판에서 들어간다.
+
+## 7. everyEn 일반 아케이드 게임 검토 (2026-12-09)
+
+대상: `apps/web/src/lib/game/catalog.tsx`의 19종(Recall·Synthesis·Inference 세 계열). 5~8세에게 맞는 핵심 구조만 옮기고, 화면과 조작은 Play 방식으로 새로 만들었다.
+
+| 게임 | 판정 | 이유 · 반영 |
+|---|---|---|
+| Connections · The Silent Rule (숨은 규칙 스스로 찾기) | 채택 | 틀 `odd-one-out`: 그림 넷 중 첫소리(없으면 끝소리)가 다른 하나를 고른다. 규칙은 알려 주지 않고, 맞히면 같은 묶음 셋을 차례로 들려줘 귀로 확인하게 한다. c·g는 소리가 둘이라 첫소리 묶음에서 빼고, th·sh 같은 두 글자 소리는 따로 묶는다. |
+| Ghost Race (내 지난 기록과 달리기) | 채택 | 놀이터 「지난번의 나」: 놀이가 끝나면 이번 별 줄과 지난번 별 줄을 나란히 보여 준다. 한 번에 도움 없이 맞힌 것만 센다. 이 기기에만 남는 편의 기록이라 숙달·서버 기록이 아니다. |
+| Letter Forge · Wordsmith's Vigil | 기존 반영 | `letter-tiles` · `spell-pick`과 같은 구조다. |
+| WordBlitz(목숨 3) · Wordfall Cadence(시간) · Daily Blitz(연속 일수) | 제외 | 실패 벌칙과 시간·연속 압박이 이 연령에 불안을 준다. |
+| Word Economy · Lexicon Hands(코인·배수) | 제외 | 이미 방 꾸미기 보상이 있다. 점수 배수는 학습보다 계산을 보상한다. |
+| Morphmerge · Morpheme Rules · Glyph Tongue · Lexicon Estate/Detective · Word Orrery · Pirate's Bounty | 보류 | 형태소·문맥 추론·3D는 읽기 단계 이후의 내용이다. 의미 분류 자료(낱말 범주)가 생기면 Lexicon Estate식 「방에 놓기」를 다시 본다. |

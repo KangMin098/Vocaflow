@@ -33,3 +33,11 @@
 @media (prefers-reduced-motion:reduce) { .play-space-sticker,.play-space-sticker:nth-child(even),.play-space-card:active,.play-game-tile:active { transform:none; } }
 /* 놀이터 글자 놀이: 코스 활동 화면을 그대로 쓴다 */
 .play-space .play-letter-play.kids-world.kids-course { align-self:stretch; min-height:min(560px,70dvh); border-radius:14px; }
+
+/* 지난번의 나: 이번 줄 진한 별, 지난번 줄 흐린 별(순위·점수 아님) */
+.play-ghost { display: grid; justify-items: center; gap: .8rem; }
+.play-ghost-row { display: flex; gap: .4rem; }
+.play-ghost-row svg { color: #c9bfa6; fill: transparent; }
+.play-ghost-row svg[data-on] { color: #e0a21b; fill: #f5c542; }
+.play-ghost-row[data-row="last"] { opacity: .45; }
+.kids-odd-hear { align-self: center; }
