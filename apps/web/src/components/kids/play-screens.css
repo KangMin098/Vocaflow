@@ -78,3 +78,19 @@
 .kids-root .kids-complete-choice .kids-complete-book-cover{border:0;box-shadow:none}
 @media(prefers-reduced-motion:no-preference){.kids-root .kids-world.kids-complete::before{animation:play-burst 40s linear infinite}}
 @keyframes play-burst{from{transform:translate(-50%,-58%) rotate(0)}to{transform:translate(-50%,-58%) rotate(360deg)}}
+
+/* 활동 주제 장면(참고 D:\temp\디자인 017·021의 "활동마다 다른 장면" 범주) — 원화 전 CSS 평면 도형. 장면 원화는 PLAY_CODEX_PENDING #4 */
+.kids-root .kids-world.kids-course[data-scene]{background-color:#5cc8ec}
+/* 듣고 고르기: 풀밭 위 나무 판 */
+.kids-root .kids-course[data-scene="listen"]{background:radial-gradient(ellipse 70% 38% at 50% 40%,#d9a066 0 60%,#b97a43 60.5% 64%,transparent 64.5%),linear-gradient(180deg,#8fd16a 0 100%)}
+/* 글자 그리기: 나무 책상 위 줄 공책 */
+.kids-root .kids-course[data-scene="trace"]{background:linear-gradient(90deg,transparent 0 9%,#7b5a3a 9% 9.6%,transparent 9.6%),repeating-linear-gradient(180deg,#fffaf0 0 46px,#bfd8f2 46px 48px),linear-gradient(#fffaf0,#fffaf0);background-size:auto;box-shadow:inset 0 0 0 clamp(14px,2.4vw,28px) #c98b4f}
+/* 첫소리·끝소리·대소문자: 바다(물결 띠 + 모래) */
+.kids-root .kids-course:is([data-scene="initial"],[data-scene="final"],[data-scene="case-match"]),.kids-root .kids-unit-quiz{background:radial-gradient(circle at 12% 30%,#ffffff40 0 10px,transparent 11px),radial-gradient(circle at 86% 22%,#ffffff40 0 14px,transparent 15px),radial-gradient(circle at 74% 58%,#ffffff33 0 8px,transparent 9px),linear-gradient(180deg,#1fa3e8 0 78%,#f6d58a 78% 100%)}
+/* 따라 말하기·챈트: 우주(행성 + 별) */
+.kids-root .kids-course:is([data-scene="repeat"],[data-scene="chant"]){background:radial-gradient(circle at 16% 24%,#7b3fe4 0 46px,transparent 47px),radial-gradient(circle at 84% 70%,#ff8a1f 0 34px,transparent 35px),radial-gradient(circle at 70% 18%,#fff 0 2px,transparent 3px),radial-gradient(circle at 30% 76%,#fff 0 2px,transparent 3px),radial-gradient(circle at 52% 12%,#fff 0 2px,transparent 3px),radial-gradient(circle at 92% 40%,#fff 0 2px,transparent 3px),linear-gradient(180deg,#2c2a6a 0 100%)}
+.kids-root .kids-course:is([data-scene="repeat"],[data-scene="chant"]) .kids-progress span:not([data-active=true]):not([data-done=true]){background:#ffffff40}
+/* 그림책: 따뜻한 방(노란 벽 + 마루) */
+.kids-root .kids-course[data-scene="book"]{background:linear-gradient(180deg,#ffd66b 0 74%,#c98b4f 74% 75.5%,#e0a565 75.5% 100%)}
+/* 돌아가기: 왼쪽 위 주황 화살표 탭 */
+.kids-root .kids-course .kids-course-header>.kids-button:first-child,.kids-root .kids-course .kids-course-header>:first-child .kids-button{background:#ff8a1f;color:#fff;border-radius:18px 999px 999px 18px;box-shadow:0 5px 0 #c9640f}

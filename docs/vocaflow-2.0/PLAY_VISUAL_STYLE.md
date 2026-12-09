@@ -48,4 +48,5 @@
 
 - 홈 학습 보드·평면 장소 타일: `apps/web/src/components/kids/play-board.css`, `KidsJourney.tsx`(`KidsCourseCards`), `PlayExpansionHub.tsx`.
 - 활동·완료 화면, 장소 창(도서관·극장·사전·놀이터 등): `play-screens.css` — 원화 장면 배경 전까지 단색 하늘·땅.
+- 활동 주제 장면(CSS 평면 도형): 듣기=풀밭 나무 판 · 글자=줄 공책 · 첫소리/퀴즈=바다 · 따라 말하기=우주 · 그림책=노란 방, 돌아가기=주황 화살표 탭 — `KidsApp` 의 `data-scene`.
 - 남은 것: 핍·장소·섬 친구 원화의 평면 벡터 재작업.
