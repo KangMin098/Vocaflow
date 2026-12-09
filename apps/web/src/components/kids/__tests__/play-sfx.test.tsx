@@ -75,3 +75,30 @@ describe('gift box', () => {
     expect(host.querySelector('.play-gift-box')).toBeNull()
   })
 })
+
+describe('pop moments', () => {
+  it('tap spark is decorative, six dots, and skipped with reduced motion', async () => {
+    const { spark } = await import('../PlaySfx')
+    const host = document.createElement('div'); document.body.append(host)
+    const burst = spark(host, 10, 20)!
+    expect(burst.getAttribute('aria-hidden')).toBe('true')
+    expect(burst.querySelectorAll('i')).toHaveLength(6)
+    document.documentElement.dataset.reducedMotion = 'on'
+    expect(spark(host, 10, 20)).toBeNull()
+    delete document.documentElement.dataset.reducedMotion
+    host.remove()
+  })
+  it('perfect run gets a stamp; stars count up from zero', () => {
+    vi.useFakeTimers()
+    const host = document.createElement('div'); document.body.append(host); const root = createRoot(host)
+    act(() => root.render(<PlayGhostRun mode="p" run={{ got: 3, total: 3 }} done="끝" />))
+    expect(host.querySelector('.play-ghost-perfect')).not.toBeNull()
+    expect(host.querySelector('.play-ghost-num')!.textContent).toBe('0/3')
+    act(() => { vi.advanceTimersByTime(2000) })
+    expect(host.querySelector('.play-ghost-num')!.textContent).toBe('3/3')
+    act(() => root.unmount()); host.remove(); vi.useRealTimers()
+  })
+  it('opening the playground menu plays the open sound', () => {
+    expect(sfxForAdded(el('<div class="play-game-menu"></div>'))).toBe('open')
+  })
+})

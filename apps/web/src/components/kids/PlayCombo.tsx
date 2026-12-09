@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/PlayCombo.tsx
 'use client'
 import { Sparkle } from 'lucide-react'
+import { PlayBurst } from './PlayBurst'
 
 /**
  * 연속 반짝(Duolingo 연속 정답 응원의 아이판): 한 번에 맞힌 활동이 2개 이상 이어지면 반짝이가 하나씩 늘어난다.
@@ -21,6 +22,7 @@ export function PlayCombo({ count }: { count: number }) {
   return <div className="play-combo" data-level={count >= 5 ? 'hot' : count >= 3 ? 'warm' : undefined} role="status" aria-label={`${count}번 연속 한 번에 맞혔어요`}>
     {Array.from({ length: shown }, (_, index) => <Sparkle key={index} size={30} aria-hidden="true" />)}
     <b className="play-combo-count" aria-hidden="true">{count}</b>
+    {count % 5 === 0 && <PlayBurst key={`burst-${count}`} pieces={10} />}
     {cheer && <span key={cheer} className="play-combo-cheer break-keep" aria-hidden="true">{cheer}</span>}
   </div>
 }

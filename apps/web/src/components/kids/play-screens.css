@@ -470,5 +470,29 @@ html[data-reduced-motion=on] .kids-root .kids-complete-tools>*:hover{transform:n
 html[data-reduced-motion=on] .kids-root :is(.play-gift-box,.play-gift-card .kids-word-art,.play-gift-card svg){animation:none!important}
 html[data-reduced-motion=on] .kids-root .play-gift-card{animation:play-ghost-fade 240ms linear both}
 .kids-root .play-gift-card{grid-template-columns:auto auto;column-gap:16px;align-items:center;padding:10px 22px}
-.kids-root .play-gift-card>:first-child{grid-row:span 3}
+.kids-root .play-gift-card>:first-child{grid-row:span 4}
 .kids-root .play-gift-card>*{justify-self:start}
+
+/* ── 팡팡 30(2026-12-09): 누른 자리 반짝 · +1 · 별 세기 · 콤보 폭발 · 퍼펙트 ── */
+.kids-root .play-tap-spark{position:fixed;width:0;height:0;pointer-events:none;z-index:2147483000}
+.kids-root .play-tap-spark i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;animation:play-tap-spark 560ms var(--ease-out,ease-out) both}
+@keyframes play-tap-spark{0%{transform:rotate(var(--spark-angle)) translateY(0) scale(.6);opacity:1}100%{transform:rotate(var(--spark-angle)) translateY(-46px) scale(.2);opacity:0}}
+.kids-root .play-run-stars{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#ffd23f;color:#2a2070;font-weight:900;font-variant-numeric:tabular-nums}
+.kids-root .play-run-stars svg{fill:#fff3b0}
+.kids-root .play-run-stars[data-bump]{animation:play-dot-pop 420ms var(--ease-out,ease-out) both}
+.kids-root .play-plus{position:absolute;right:70px;top:-6px;color:#ffd23f;font-size:1.6rem;font-weight:900;text-shadow:0 2px 0 #2a2070;pointer-events:none;animation:play-plus 900ms var(--ease-out,ease-out) both}
+@keyframes play-plus{0%{transform:translateY(10px) scale(.6);opacity:0}25%{transform:translateY(0) scale(1.2);opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.kids-root .play-letter-play[data-combo]{transition:box-shadow var(--dur-3,320ms) ease}
+.kids-root .play-letter-play[data-combo=warm]{box-shadow:inset 0 0 0 5px #ffd23f88}
+.kids-root .play-letter-play[data-combo=hot]{box-shadow:inset 0 0 0 6px #ff8a1f,inset 0 0 40px #ff4f8b66;animation:play-hot-glow 1.4s ease-in-out infinite}
+@keyframes play-hot-glow{0%,100%{box-shadow:inset 0 0 0 6px #ff8a1f,inset 0 0 30px #ff4f8b55}50%{box-shadow:inset 0 0 0 6px #ff4f8b,inset 0 0 60px #ffd23f77}}
+.kids-root .play-combo{position:relative}
+.kids-root .play-combo>.play-burst{top:50%}
+.kids-root .play-game-tile{position:relative}
+.kids-root .play-game-tile>.play-burst{top:50%}
+.kids-root .play-ghost-card[data-perfect]{box-shadow:0 8px 0 #2a2070,0 0 0 5px #ffd23f,0 0 0 10px #ff4f8b,0 0 0 15px #2f80ed,0 18px 40px rgba(10,6,40,.45)}
+.kids-root .play-ghost-perfect{position:absolute;top:18px;right:-14px;padding:8px 16px;border-radius:12px;background:linear-gradient(90deg,#ff4f8b,#ff8a1f,#ffd23f,#22b573,#2f80ed,#7b3fe4);color:#fff;font-size:1.35rem;font-weight:900;text-shadow:0 2px 0 #00000055;box-shadow:0 4px 0 #2a2070;rotate:12deg;animation:play-stamp 520ms var(--ease-out,ease-out) 900ms backwards}
+.kids-root .play-gift-count{font-size:.85rem;font-weight:900;color:#ff4f8b}
+@media (prefers-reduced-motion:reduce){.kids-root :is(.play-run-stars,.play-letter-play[data-combo=hot]){animation:none!important}.kids-root :is(.play-plus,.play-ghost-perfect){animation:play-ghost-fade 240ms linear both!important}}
+html[data-reduced-motion=on] .kids-root :is(.play-run-stars,.play-letter-play[data-combo=hot]){animation:none!important}
+html[data-reduced-motion=on] .kids-root :is(.play-plus,.play-ghost-perfect){animation:play-ghost-fade 240ms linear both!important}

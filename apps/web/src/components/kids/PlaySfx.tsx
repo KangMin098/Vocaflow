@@ -18,6 +18,7 @@ export function sfxForAdded(node: Element): SfxName | null {
   if (cheer) return cheer.closest('.play-combo')?.getAttribute('data-level') === 'hot' ? 'combo-hot' : 'combo'
   if (has('.play-space-sticker')) return 'stamp'
   if (has('.play-friend')) return 'flip'
+  if (has('.play-game-menu')) return 'open'
   return null
 }
 
@@ -30,6 +31,23 @@ export function sfxForState(node: Element, attribute: string): SfxName | null {
   if (attribute === 'data-face-up' && value === 'true') return 'flip'
   if (attribute === 'data-opened' && value === 'true') return 'mail'
   return null
+}
+
+const SPARK_COLORS = ['#ffd23f', '#ff4f8b', '#22b573', '#2f80ed', '#ff8a1f', '#7b3fe4']
+/** 누른 자리에서 작은 색 반짝이가 팡 퍼진다(장식 — 화면 읽기에서 빠지고, 움직임 줄이기에서는 나오지 않는다). */
+export function spark(host: HTMLElement, x: number, y: number): HTMLElement | null {
+  if (document.documentElement.dataset.reducedMotion === 'on' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return null
+  const burst = document.createElement('span')
+  burst.className = 'play-tap-spark'; burst.setAttribute('aria-hidden', 'true')
+  burst.style.left = `${x}px`; burst.style.top = `${y}px`
+  for (let index = 0; index < 6; index++) {
+    const dot = document.createElement('i')
+    dot.style.setProperty('--spark-angle', `${index * 60 + 15}deg`); dot.style.background = SPARK_COLORS[index]
+    burst.append(dot)
+  }
+  host.append(burst)
+  window.setTimeout(() => burst.remove(), 650)
+  return burst
 }
 
 /** 놀이 화면 전체에 효과음을 단다: 누를 때 톡, 맞히면 딩동, 축하가 나타나면 팡파르. */
@@ -46,7 +64,7 @@ export function PlaySfx({ root }: { root: RefObject<HTMLElement | null> }) {
     }
     const tap = (event: PointerEvent) => {
       const target = (event.target as Element | null)?.closest(TAPPABLE) as HTMLButtonElement | null
-      if (target && !target.disabled && target.getAttribute('aria-disabled') !== 'true') fire('tap')
+      if (target && !target.disabled && target.getAttribute('aria-disabled') !== 'true') { fire('tap'); spark(host, event.clientX, event.clientY) }
     }
     const observer = new MutationObserver(records => {
       let picked: SfxName | null = null
