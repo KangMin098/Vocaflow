@@ -11,6 +11,8 @@ import { PlayOnceMore, onceMoreWords } from './PlayOnceMore'
 import type { KidsAvailability, KidsAttempt, KidsCourse, KidsProfile, KidsWord } from './contracts'
 import type { KidsCurriculumState } from '@/app/kids/_data/curriculum'
 import { KidsActivityView } from './Activities'
+import { PlayCombo } from './PlayCombo'
+import { comboOf } from '@/lib/play-content/ghost-run'
 import { ActivityInvitation } from './ActivityInvitation'
 import { KidsActivityTrail } from './KidsActivityTrail'
 import { KidsHomeDock } from './KidsHomeDock'
@@ -233,7 +235,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   }
   if (!activity) return <KidsComplete course={course} onBookBegin={onBookBegin} onBookPage={onBookPage} />
   return <main className="kids-world kids-course" aria-label="오늘의 소리 놀이" data-saving={saving} data-scene={activity.kind}>
-    <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><KidsActivityTrail activities={course.activities} index={session.index} /><span /></header>
+    <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><KidsActivityTrail activities={course.activities} index={session.index} /><span className="kids-course-combo"><PlayCombo count={comboOf(session.attempts)} /></span></header>
     <section className="kids-activity-stage" aria-label={activity.instruction}>
       {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <KidsActivityView onCaptureChange={setCapturing} stopAudio={stop} key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} audioPosition={position} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
     </section>

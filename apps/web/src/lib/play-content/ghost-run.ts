@@ -43,3 +43,18 @@ export function easeActivity(activity: KidsActivity): KidsActivity {
     default: return activity
   }
 }
+
+/**
+ * 코스 연속 반짝: 끝에서부터 한 번에 맞힌 응답 활동을 센다. 노출 활동(firstCorrect=null)은 건너뛰어 끊지 않고,
+ * 틀림·도움에서 멈춘다. 저장된 시도 목록에서 계산하므로 이어하기에도 같다.
+ */
+export function comboOf(attempts: readonly { firstCorrect: boolean | null; assisted: boolean }[]): number {
+  let count = 0
+  for (let index = attempts.length - 1; index >= 0; index--) {
+    const attempt = attempts[index]
+    if (attempt.firstCorrect === null) continue
+    if (!ghostPoint(attempt)) break
+    count += 1
+  }
+  return count
+}

@@ -45,3 +45,25 @@ describe('combo sparkles', () => {
     expect(host.querySelector('.play-combo')!.getAttribute('aria-label')).toContain('7번')
   })
 })
+
+describe('course combo and review mix', () => {
+  it('counts trailing first-try answers, skipping exposure, stopping at a miss or help', async () => {
+    const { comboOf } = await import('@/lib/play-content/ghost-run')
+    const ok = { firstCorrect: true, assisted: false }, seen = { firstCorrect: null, assisted: false }
+    expect(comboOf([ok, ok, seen, ok])).toBe(3)
+    expect(comboOf([ok, { firstCorrect: false, assisted: false }, ok, ok])).toBe(2)
+    expect(comboOf([ok, { firstCorrect: true, assisted: true }, ok])).toBe(1)
+    expect(comboOf([])).toBe(0)
+  })
+  it('the second due word is met as read-pick with the same choices', async () => {
+    const { reviewActivity, reviewActivityAt } = await import('../PlayReview')
+    const first = reviewActivityAt(kid('sun'), pool, 3, 0)
+    const second = reviewActivityAt(kid('sun'), pool, 3, 1)
+    expect(first.kind).toBe('listen')
+    expect(second.kind).toBe('read-pick')
+    const listen = reviewActivity(kid('sun'), pool, 3)
+    if (second.kind !== 'read-pick' || listen.kind !== 'listen') throw new Error('kind')
+    expect(second.choices).toEqual(listen.choices)
+    expect(reviewActivityAt(kid('ox'), pool, 3, 1).kind).toBe('listen')
+  })
+})
