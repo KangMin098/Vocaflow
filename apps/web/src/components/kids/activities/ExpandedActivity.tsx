@@ -10,7 +10,7 @@ import { ListenMoveScene } from './ListenMoveScene'
 import { ListenFindScene } from './ListenFindScene'
 import { ListenColorScene } from './ListenColorScene'
 
-type Expanded = Exclude<KidsActivityProps['activity'], { kind: 'listen' | 'initial' | 'final' | 'case-match' | 'trace' | 'repeat' | 'book' | 'missing-letter' | 'letter-tiles' | 'spell-pick' | 'sentence-picture' | 'rhyme-match' | 'read-pick' | 'scene-order' | 'sentence-blank' | 'odd-one-out' }>
+type Expanded = Exclude<KidsActivityProps['activity'], { kind: 'listen' | 'initial' | 'final' | 'case-match' | 'trace' | 'repeat' | 'book' | 'missing-letter' | 'letter-tiles' | 'spell-pick' | 'sentence-picture' | 'rhyme-match' | 'read-pick' | 'scene-order' | 'sentence-blank' | 'odd-one-out' | 'word-change' | 'sentence-build' | 'read-match' }>
 
 /** Practice feedback never replaces server grading of the frozen first response. */
 export function ExpandedActivity({ activity, play, onComplete, onFeedback }: KidsActivityProps & { activity: Expanded }) {

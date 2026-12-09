@@ -6,7 +6,7 @@ import { reviewActivity } from './PlayReview'
 import { activityWords, type KidsAttempt, type KidsCourse, type KidsWord } from './contracts'
 import { track } from '@/lib/analytics/client'
 
-const TARGETED = new Set(['listen', 'listen-find', 'listen-move', 'word-find', 'listen-color', 'initial', 'final', 'missing-letter', 'letter-tiles', 'spell-pick', 'read-pick', 'sentence-blank'])
+const TARGETED = new Set(['listen', 'listen-find', 'listen-move', 'word-find', 'listen-color', 'initial', 'final', 'missing-letter', 'letter-tiles', 'spell-pick', 'read-pick', 'sentence-blank', 'word-change'])
 
 /** 코스에서 첫 응답이 틀린 낱말(그림 낱말 하나를 묻는 활동만, 최대 2개)과 고를 그림 모음. */
 export function onceMoreWords(course: KidsCourse, attempts: readonly KidsAttempt[], limit = 2): { words: KidsWord[]; pool: KidsWord[] } {

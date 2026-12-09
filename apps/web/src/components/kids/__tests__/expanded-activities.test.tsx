@@ -42,7 +42,7 @@ function solve(activity: KidsActivity) {
 
 describe('published activity registry and real interactions', () => {
   it('registers exactly nineteen complete kinds and six listening actions', () => {
-    expect(Object.keys(ACTIVITY_REGISTRY)).toHaveLength(26)
+    expect(Object.keys(ACTIVITY_REGISTRY)).toHaveLength(29)
     for (const kind of ['listen', 'listen-order', 'listen-color', 'listen-find', 'sound-compare', 'listen-move'] as const) expect(ACTIVITY_REGISTRY[kind].View).toBeTypeOf('function')
   })
   it.each(variants.map(activity => [activity.kind, activity] as const))('%s requires interaction and completes through the common envelope', async (_, activity) => {

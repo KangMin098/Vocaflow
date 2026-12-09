@@ -129,3 +129,36 @@ export function oddOneOutActivity(pool: readonly KidsWord[], key: string, id: st
   }
   return null
 }
+
+/** 글자 바꿔 새 낱말: pool 에서 길이가 같고 한 글자만 다른 짝(from → word)을 찾는다. 보기는 바꿀 글자 + 같은 종류 글자 하나(원래 글자 제외). */
+export function wordChangeActivity(word: KidsWord, pool: readonly KidsWord[], id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'word-change' }> | null {
+  if (!/^[a-z]{3,6}$/.test(word.word)) return null
+  const partners = pool.filter(item => item.word !== word.word && item.word.length === word.word.length && /^[a-z]+$/.test(item.word) && [...item.word].filter((char, index) => char !== word.word[index]).length === 1)
+  if (!partners.length) return null
+  const from = partners[seed(word.word) % partners.length]
+  const index = [...word.word].findIndex((char, position) => char !== from.word[position])
+  const answer = word.word[index], original = from.word[index]
+  const pool2 = [...(VOWELS.includes(answer) ? VOWELS : CONSONANTS + 'klvwz')].filter(char => char !== answer && char !== original)
+  const other = pool2[seed(word.word + from.word) % pool2.length]
+  return { id, kind: 'word-change', instruction: '한 글자를 바꿔 그림 낱말을 만들어요.', instructionAudio, from, target: word, index, answer, choices: [answer, other].sort().map(letter) }
+}
+
+/** 문장 조각: 낱말 3~6개짜리 책 문장(쪽 문장 중 첫 적합 문장). 같은 낱말 조각이 겹치면 쓰지 않는다. 보이는 순서는 고정으로 돌린다. */
+export function sentenceBuildActivity(page: { audio: string; line?: { text: string } }, id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'sentence-build' }> | null {
+  // 쪽 문장이 길면 그 안의 한 문장(3~6낱말, 조각 중복 없음)을 쓴다. 낭독은 쪽 전체라 그 문장이 들어 있다.
+  const sentences = (page.line?.text.trim() ?? '').split(/(?<=[.!?])\s+/)
+  const pieces = sentences.map(sentence => sentence.split(/\s+/).filter(Boolean)).find(words => words.length >= 3 && words.length <= 6 && new Set(words).size === words.length && words.some(word => /[a-z]/i.test(word))) ?? []
+  if (!pieces.length) return null
+  const count = pieces.length
+  const turn = 1 + seed(page.audio) % (count - 1)
+  const shown = Array.from({ length: count }, (_, index) => (index + turn) % count)
+  return { id, kind: 'sentence-build', instruction: '문장을 듣고 낱말 조각을 차례로 놓아요.', instructionAudio, audio: page.audio, text: pieces.join(' '), pieces, shown }
+}
+
+/** 읽고 그림 잇기: 서로 다른 낱말 3개(없으면 2개), 그림 순서는 돌려서 처음부터 맞지 않게. */
+export function readMatchActivity(words: readonly KidsWord[], id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'read-match' }> | null {
+  const picked = [...new Map(words.filter(word => /^[a-z]{2,8}$/.test(word.word)).map(word => [word.word, word])).values()].slice(0, 3)
+  if (picked.length < 2) return null
+  const shown = picked.length === 3 ? [2, 0, 1] : [1, 0]
+  return { id, kind: 'read-match', instruction: '빛나는 낱말을 읽고 그림을 골라 이어요.', instructionAudio, words: picked, shown }
+}

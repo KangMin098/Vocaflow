@@ -110,3 +110,16 @@
 /* 책 그림은 가로로 긴 펼침면이 많다 — 잘라내면 빈 구석만 남아 장면을 알아볼 수 없다. */
 .kids-scene-order .kids-scene-art img { inline-size: clamp(150px, 22vw, 240px); aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .kids-scene-order .kids-hint { animation: none; } }
+
+/* 글자 바꿔 새 낱말 · 문장 조각 · 읽고 그림 잇기 */
+.kids-change-prompt { display: flex; align-items: center; gap: 1rem; }
+.kids-word-change .kids-spelling { font-size: clamp(2.2rem, 5vw, 3.4rem); color: #2b2540; letter-spacing: .06em; }
+.kids-word-change [data-change] { color: #c2410c; text-decoration: underline wavy; text-underline-offset: .2em; }
+.kids-letter-choice { font-size: 2.6rem; color: #2b2540; }
+.kids-build-line { min-block-size: 3.2rem; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; font-size: clamp(1.4rem, 3vw, 2rem); color: #2b2540; background: #fffaf0; border-radius: 16px; padding: .5rem 1rem; margin: .6rem auto; max-inline-size: 36ch; }
+.kids-build-empty { color: #b9a98c; }
+.kids-build-piece { min-block-size: 56px; min-inline-size: 72px; padding: .4rem 1rem; font-size: 1.5rem; color: #2b2540; }
+.kids-match-words { display: flex; gap: 1rem; justify-content: center; list-style: none; padding: 0; margin: 0 0 1rem; font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+.kids-match-words li { display: flex; align-items: center; gap: .3rem; padding: .3rem .9rem; border-radius: 14px; background: #fffaf0; color: #8a7a5c; }
+.kids-match-words li[data-state="now"] { color: #2b2540; outline: 4px solid #f5c542; }
+.kids-match-words li[data-state="done"] { color: #2e7d5a; }
