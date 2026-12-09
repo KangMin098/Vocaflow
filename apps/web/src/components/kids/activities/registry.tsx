@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/activities/registry.tsx
 'use client'
-import { BookOpen, CaseSensitive, Ear, Grid2X2, Hand, Images, Link2, Mic, Music2, Paintbrush, Pencil, Puzzle, Search, Shuffle, SpellCheck, Volume2, Volume1 } from 'lucide-react'
+import { BookOpen, CaseSensitive, Ear, Grid2X2, Hand, Images, Link2, Mic, Music2, Paintbrush, Pencil, Puzzle, ScanText, Search, Shuffle, SpellCheck, SpellCheck2, Volume2, Volume1 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import type { KidsActivity } from '../contracts'
 import type { KidsActivityProps } from './types'
@@ -11,6 +11,7 @@ import { RepeatActivity } from './RepeatActivity'
 import { BookActivity } from './BookActivity'
 import { ExpandedActivity } from './ExpandedActivity'
 import { LetterTilesActivity, MissingLetterActivity } from './LetterFrames'
+import { SentencePictureActivity, SpellPickActivity } from './PickFrames'
 
 type Entry = { name: string; Icon: typeof Ear; evidence: 'response' | 'exposure'; View: ComponentType<KidsActivityProps> }
 function listen(props: KidsActivityProps) { return props.activity.kind === 'listen' ? <ListenActivity {...props} activity={props.activity} /> : null }
@@ -22,7 +23,9 @@ function repeat(props: KidsActivityProps) { return props.activity.kind === 'repe
 function book(props: KidsActivityProps) { return props.activity.kind === 'book' ? <BookActivity {...props} activity={props.activity} /> : null }
 function missingLetter(props: KidsActivityProps) { return props.activity.kind === 'missing-letter' ? <MissingLetterActivity {...props} activity={props.activity} /> : null }
 function letterTiles(props: KidsActivityProps) { return props.activity.kind === 'letter-tiles' ? <LetterTilesActivity {...props} activity={props.activity} /> : null }
-function expanded(props: KidsActivityProps) { const activity = props.activity; return activity.kind !== 'listen' && activity.kind !== 'initial' && activity.kind !== 'final' && activity.kind !== 'case-match' && activity.kind !== 'trace' && activity.kind !== 'repeat' && activity.kind !== 'book' && activity.kind !== 'missing-letter' && activity.kind !== 'letter-tiles' ? <ExpandedActivity {...props} activity={activity} /> : null }
+function spellPick(props: KidsActivityProps) { return props.activity.kind === 'spell-pick' ? <SpellPickActivity {...props} activity={props.activity} /> : null }
+function sentencePicture(props: KidsActivityProps) { return props.activity.kind === 'sentence-picture' ? <SentencePictureActivity {...props} activity={props.activity} /> : null }
+function expanded(props: KidsActivityProps) { const activity = props.activity; return activity.kind !== 'listen' && activity.kind !== 'initial' && activity.kind !== 'final' && activity.kind !== 'case-match' && activity.kind !== 'trace' && activity.kind !== 'repeat' && activity.kind !== 'book' && activity.kind !== 'missing-letter' && activity.kind !== 'letter-tiles' && activity.kind !== 'spell-pick' && activity.kind !== 'sentence-picture' ? <ExpandedActivity {...props} activity={activity} /> : null }
 
 /** Published kinds share their view, preview and trail picture. */
 export const ACTIVITY_REGISTRY: Record<KidsActivity['kind'], Entry> = {
@@ -45,4 +48,6 @@ export const ACTIVITY_REGISTRY: Record<KidsActivity['kind'], Entry> = {
   chant: { name: '낱말 챈트', Icon: Music2, evidence: 'exposure', View: expanded },
   'missing-letter': { name: '빠진 글자', Icon: SpellCheck, evidence: 'response', View: missingLetter },
   'letter-tiles': { name: '글자 타일', Icon: Puzzle, evidence: 'response', View: letterTiles },
+  'spell-pick': { name: '바른 철자 고르기', Icon: SpellCheck2, evidence: 'response', View: spellPick },
+  'sentence-picture': { name: '그림에 맞는 문장', Icon: ScanText, evidence: 'response', View: sentencePicture },
 }

@@ -29,3 +29,34 @@ export function letterTilesActivity(word: KidsWord, id: string, instructionAudio
   if (order.join('') === word.word) order = [...order.slice(1), order[0]]
   return { id, kind: 'letter-tiles', instruction: '그림을 보고 글자를 차례로 놓아 낱말을 만들어요.', instructionAudio, target: word, tiles: order.map(letter) }
 }
+
+/** 아이들이 자주 헷갈리는 짝(뒤집힌 글자·비슷한 모양). 철자 오답은 이 짝 바꾸기 → 이웃 글자 바꾸기 순으로 만든다. */
+const LOOK_ALIKE: Record<string, string> = { b: 'd', d: 'b', p: 'q', q: 'p', m: 'n', n: 'm', u: 'n', a: 'o', o: 'a', e: 'i', i: 'e', t: 'f', f: 't', g: 'q', h: 'n', s: 'z', c: 'k', k: 'c', r: 'n', w: 'v', v: 'w', y: 'v', l: 'i', j: 'i', x: 'z', z: 's' }
+
+/**
+ * 바른 철자 고르기: 정답 + 오답 2개(같은 길이). 오답이 아는 낱말(known)과 같으면 버린다 — 다른 낱말을 틀린 철자로 가르치지 않는다.
+ * 보기 순서는 낱말마다 고정.
+ */
+export function spellPickActivity(word: KidsWord, id: string, instructionAudio: string, known: ReadonlySet<string> = new Set()): Extract<KidsActivity, { kind: 'spell-pick' }> | null {
+  if (!/^[a-z]{3,6}$/.test(word.word)) return null
+  const letters = [...word.word]
+  const candidates: string[] = []
+  for (let index = 1; index < letters.length; index++) { const swap = LOOK_ALIKE[letters[index]]; if (swap) candidates.push([...letters.slice(0, index), swap, ...letters.slice(index + 1)].join('')) }
+  for (let index = 1; index < letters.length - 1; index++) candidates.push([...letters.slice(0, index), letters[index + 1], letters[index], ...letters.slice(index + 2)].join(''))
+  const wrong = [...new Set(candidates)].filter(value => value !== word.word && !known.has(value))
+  if (wrong.length < 2) return null
+  const start = seed(word.word) % wrong.length
+  const picks = [wrong[start], wrong[(start + 1) % wrong.length]]
+  const choices = [word.word, ...picks].sort((a, b) => (seed(a) * 7 % 13) - (seed(b) * 7 % 13) || a.localeCompare(b))
+  return { id, kind: 'spell-pick', instruction: '그림을 보고 바르게 쓴 낱말을 골라요.', instructionAudio, target: word, choices, answer: word.word }
+}
+
+/** 그림에 맞는 문장: 책 쪽 하나의 낭독(문장이 있으면 함께)과 다른 장면 1~2장. 그림이 같은 쪽은 보기로 쓰지 않는다. */
+export function sentencePictureActivity(page: { audio: string; image: string; imageAlt: string; line?: { text: string } }, others: readonly { image: string; imageAlt: string }[], id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'sentence-picture' }> | null {
+  const distinct = [...new Map(others.filter(other => other.image !== page.image).map(other => [other.image, other])).values()]
+  if (!distinct.length) return null
+  const start = seed(page.image) % distinct.length
+  const picked = [...new Map([distinct[start], distinct[(start + 1) % distinct.length]].map(item => [item.image, item])).values()]
+  const choices = [{ image: page.image, imageAlt: page.imageAlt }, ...picked.map(item => ({ image: item.image, imageAlt: item.imageAlt }))].sort((a, b) => seed(a.image) % 5 - seed(b.image) % 5 || a.image.localeCompare(b.image))
+  return { id, kind: 'sentence-picture', instruction: '이야기를 듣고 맞는 그림을 골라요.', instructionAudio, audio: page.audio, ...(page.line ? { text: page.line.text } : {}), choices, answer: page.image }
+}
