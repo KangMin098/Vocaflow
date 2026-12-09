@@ -2,6 +2,10 @@
 'use client'
 import { useEffect, type RefObject } from 'react'
 import { sfx, type SfxName } from '@/lib/play-content/sfx'
+import { playCheer, type CheerMoment } from '@/lib/play-content/voice'
+
+/** 효과음 위에 얹는 핍의 영어 응원(있을 때만). */
+const CHEER_OF: Partial<Record<SfxName, CheerMoment>> = { finish: 'finish', best: 'best', 'combo-hot': 'combo', gift: 'gift' }
 
 const TAPPABLE = '.kids-button,.kids-answer,.play-space-card,.play-dock-place,.kids-course-card button,.play-game-tile,.play-gift-box'
 
@@ -62,6 +66,8 @@ export function PlaySfx({ root }: { root: RefObject<HTMLElement | null> }) {
       const now = performance.now()
       if (now - (last.get(name) ?? -1e9) < 120) return
       last.set(name, now); sfx(name)
+      const cheer = CHEER_OF[name]
+      if (cheer) window.setTimeout(() => playCheer(cheer), 450)
     }
     const tap = (event: PointerEvent) => {
       const target = (event.target as Element | null)?.closest(TAPPABLE) as HTMLButtonElement | null

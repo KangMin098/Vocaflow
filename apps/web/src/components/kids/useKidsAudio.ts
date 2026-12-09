@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/useKidsAudio.ts
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { voiceSrc } from '@/lib/play-content/voice'
 
 export function useKidsAudio() {
   const current = useRef<HTMLAudioElement | null>(null)
@@ -30,13 +31,16 @@ export function useKidsAudio() {
     stop()
     if (document.visibilityState === 'hidden') return
     let audio: HTMLAudioElement
-    try { audio = new Audio(src) }
+    // 원어 음성(voice-g1)이 있으면 그 파일을, 없으면 원래 녹음을 튼다. 화면 비교용 activeSrc 는 원래 경로 그대로.
+    const voiced = voiceSrc(src)
+    try { audio = new Audio(voiced) }
     catch { failedSrc.current = src; setFailed(true); return }
     current.current = audio
     setActiveSrc(src)
     audio.onended = () => { if (current.current === audio) stop() }
     const fail = () => { if (current.current === audio) { stop(); failedSrc.current = src; setFailed(true) } }
-    audio.onerror = fail
+    // 새 음성 파일이 없거나 깨졌으면 한 번만 원래 녹음으로 돌아간다.
+    audio.onerror = () => { if (voiced !== src && current.current === audio && audio.src.endsWith(voiced)) { audio.src = src; void audio.play().catch(fail) } else fail() }
     // Call native play before any await: Safari needs the original tap activation.
     try { await audio.play(); if (current.current === audio) setPlaying(true) }
     catch { fail() }
