@@ -61,9 +61,9 @@ describe('views', () => {
     expect(host.querySelector('.play-combo-cheer')!.textContent).toBe('잘한다!')
     act(() => root.render(<PlayCombo count={5} />))
     expect(host.querySelector('.play-combo')!.getAttribute('data-level')).toBe('hot')
-    act(() => root.render(<PlayCombo count={9} />))
+    act(() => root.render(<PlayCombo count={8} />))
     expect(host.querySelector('.play-combo-cheer')!.textContent).toBe('최고야!')
-    expect(host.querySelector('.play-combo-count')!.textContent).toBe('9')
+    expect(host.querySelector('.play-combo-count')!.textContent).toBe('8')
   })
   it('result crowns a new best once and celebrates; zero gets no confetti', () => {
     act(() => root.render(<PlayGhostRun mode="m" run={{ got: 3, total: 5 }} done="끝" />))

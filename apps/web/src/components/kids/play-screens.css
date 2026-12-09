@@ -455,3 +455,20 @@ html[data-reduced-motion=on] .kids-root :is(.kids-choices>.kids-answer,.play-gam
 html[data-reduced-motion=on] .kids-root :is(.kids-invitation,.play-complete-ribbon,.kids-complete .kids-reward-stars svg,.kids-complete-tools>*,.play-game-group,.play-game-named,.play-ghost-better,.play-ghost-num,.kids-course-card,.play-dock-place,.play-space-sticker,.play-friend,.play-once-dots i){animation:play-ghost-fade 240ms linear both!important}
 html[data-reduced-motion=on] .kids-root :is(.kids-activity-trail [data-active=true],.kids-guide .kids-character,.kids-invitation .kids-start,.kids-invitation-art,.kids-complete>.kids-character,.kids-loading>.kids-character,.kids-loading::after){animation:none!important}
 html[data-reduced-motion=on] .kids-root .kids-complete-tools>*:hover{transform:none}
+
+/* ── 재미 50(2026-12-09): 깜짝 선물 · 거의 다 왔어 · 효과음과 어울리는 반응 ── */
+.kids-root .play-run-moment[data-moment=near]{background:#7b3fe4;color:#fff;box-shadow:0 4px 0 #4f22a3}
+.kids-root .play-gift-box{display:inline-flex;align-items:center;gap:10px;min-height:64px;padding:0 24px;border:0;border-radius:18px;background:linear-gradient(180deg,#ff6fa3,#ff4f8b);color:#fff;font-size:1.25rem;font-weight:900;box-shadow:0 6px 0 #b52a5e;cursor:pointer;animation:play-gift-shake 2.2s ease-in-out 1s infinite}
+.kids-root .play-gift-box:focus-visible,.kids-root .play-gift-card:focus-visible{outline:4px solid #fff;outline-offset:4px}
+@keyframes play-gift-shake{0%,70%,100%{rotate:0deg}76%{rotate:-8deg}82%{rotate:8deg}88%{rotate:-5deg}94%{rotate:4deg}}
+.kids-root .play-gift-card{display:grid;justify-items:center;gap:4px;min-width:200px;padding:14px 22px;border:0;border-radius:20px;background:#fff;color:#2a2070;box-shadow:0 6px 0 #2a2070,0 0 0 5px #ffd23f;cursor:pointer;animation:play-gift-open 620ms var(--ease-out,ease-out) both}
+@keyframes play-gift-open{0%{transform:scale(.3) rotate(-20deg);opacity:0}60%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:none}}
+.kids-root .play-gift-word{font-size:1.8rem;font-weight:900;line-height:1}
+.kids-root .play-gift-ko{font-size:1rem;font-weight:800;color:#6b5fb0}
+.kids-root .play-gift-card .kids-word-art,.kids-root .play-gift-card svg:first-child{animation:play-island-bob 2.8s ease-in-out .8s infinite}
+@media (prefers-reduced-motion:reduce){.kids-root :is(.play-gift-box,.play-gift-card .kids-word-art,.play-gift-card svg){animation:none!important}.kids-root .play-gift-card{animation:play-ghost-fade 240ms linear both}}
+html[data-reduced-motion=on] .kids-root :is(.play-gift-box,.play-gift-card .kids-word-art,.play-gift-card svg){animation:none!important}
+html[data-reduced-motion=on] .kids-root .play-gift-card{animation:play-ghost-fade 240ms linear both}
+.kids-root .play-gift-card{grid-template-columns:auto auto;column-gap:16px;align-items:center;padding:10px 22px}
+.kids-root .play-gift-card>:first-child{grid-row:span 3}
+.kids-root .play-gift-card>*{justify-self:start}

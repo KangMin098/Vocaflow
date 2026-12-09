@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/PlayAccessibility.tsx
 'use client'
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { PlaySfx } from './PlaySfx'
 import './play-accessibility.css'
 
 export type PlayHand = 'left' | 'right'
@@ -15,6 +16,7 @@ export function readPlayHand(): PlayHand {
 /** A device preference shared by profiles, never a learning record or server setting. */
 export function PlayAccessibilityProvider({ children }: { children: ReactNode }) {
   const [hand, setHandState] = useState<PlayHand>('right'), [ready, setReady] = useState(false)
+  const scope = useRef<HTMLDivElement>(null)
   useEffect(() => {
     setHandState(readPlayHand()); setReady(true)
     const sync = (event: StorageEvent) => { if (event.key === PLAY_HAND_KEY || event.key === null) setHandState(readPlayHand()) }
@@ -25,5 +27,5 @@ export function PlayAccessibilityProvider({ children }: { children: ReactNode })
     setHandState(next)
     try { localStorage.setItem(PLAY_HAND_KEY, next); return true } catch { return false }
   }
-  return <Accessibility.Provider value={{ hand, ready, setHand }}><div className="play-accessibility-scope" data-play-hand={hand}>{children}</div></Accessibility.Provider>
+  return <Accessibility.Provider value={{ hand, ready, setHand }}><div ref={scope} className="play-accessibility-scope" data-play-hand={hand}><PlaySfx root={scope} />{children}</div></Accessibility.Provider>
 }

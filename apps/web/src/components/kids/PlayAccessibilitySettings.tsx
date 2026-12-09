@@ -1,7 +1,8 @@
 // apps/web/src/components/kids/PlayAccessibilitySettings.tsx
 'use client'
 import { useEffect, useState } from 'react'
-import { Hand, Sparkles } from 'lucide-react'
+import { Hand, Sparkles, Volume2, VolumeX } from 'lucide-react'
+import { setSfxEnabled, sfx, sfxEnabled } from '@/lib/play-content/sfx'
 import { applyMotionPreference, readMotionPreference, MOTION_CHANGE_EVENT, MOTION_STORAGE_KEY, type MotionPreference } from '@/components/layout/DevicePreferences'
 import { useReduceMotion } from '@/hooks/useReduceMotion'
 import { track } from '@/lib/analytics/client'
@@ -10,6 +11,9 @@ import { usePlayAccessibility, type PlayHand } from './PlayAccessibility'
 /** Rendered only inside the existing guardian gate. Applies immediately and reports storage failures honestly. */
 export function PlayAccessibilitySettings() {
   const { hand, ready, setHand } = usePlayAccessibility()
+  const [effects, setEffects] = useState(true)
+  useEffect(() => { setEffects(sfxEnabled()) }, [])
+  function changeEffects(on: boolean) { const saved = setSfxEnabled(on); setEffects(on); if (on) sfx('correct'); feedback(saved) }
   const [motion, setMotion] = useState<MotionPreference>('system'), [message, setMessage] = useState(''), [error, setError] = useState('')
   const osReduced = useReduceMotion()
   useEffect(() => {
@@ -36,6 +40,10 @@ export function PlayAccessibilitySettings() {
       <button type="button" aria-pressed={motion !== 'on'} onClick={() => changeMotion('system')}>기기 설정 따르기</button>
       <button type="button" aria-pressed={motion === 'on'} onClick={() => changeMotion('on')}><Sparkles aria-hidden />움직임 더 줄이기</button>
     </div><p>{motion === 'on' || osReduced ? '이동·회전·확대를 줄이고 부드러운 밝기 변화는 남깁니다.' : '기기의 움직임 줄이기 설정을 따릅니다.'} 움직임 설정은 이 기기의 everyEn 화면에 함께 적용됩니다.</p></fieldset>
+    <fieldset disabled={!ready}><legend>놀이 효과음</legend><div className="play-accessibility-options" role="group" aria-label="효과음 선택">
+      <button type="button" aria-pressed={effects} onClick={() => changeEffects(true)}><Volume2 aria-hidden />효과음 켜기</button>
+      <button type="button" aria-pressed={!effects} onClick={() => changeEffects(false)}><VolumeX aria-hidden />효과음 끄기</button>
+    </div><p>누를 때·맞힐 때·축하할 때 짧은 소리를 냅니다. 낱말 소리와 안내 음성은 그대로 나옵니다.</p></fieldset>
     {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
   </details></section>
 }
