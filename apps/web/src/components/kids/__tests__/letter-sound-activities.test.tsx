@@ -21,7 +21,7 @@ const audio = '/kids/media/test/audio.wav'
 const letter = (value: string) => ({ letter: value, audio: `/kids/media/test/letter-${value.toLowerCase()}.wav` })
 const bag: KidsWord = { word: 'bag', ko: '가방', kind: 'shape', value: 'box', audio, picture: { src: '/kids/media/test/atlas.webp', x: 0, y: 0, columns: 4, rows: 4 } }
 const base = { instruction: '소리를 듣고 골라요.', instructionAudio: audio }
-const final: KidsActivity = { ...base, id: 'final-1', kind: 'final', target: bag, choices: [letter('B'), letter('G')], answer: 'G' }
+const final: KidsActivity = { ...base, id: 'final-1', kind: 'final', target: bag, choices: [letter('B'), letter('G'), letter('T')], answer: 'G' }
 const caseMatch: KidsActivity = { ...base, id: 'case-1', kind: 'case-match', letter: 'B', letterAudio: '/kids/media/test/letter-b.wav', choices: [letter('d'), letter('b'), letter('p')], answer: 'b' }
 
 let root: Root, host: HTMLDivElement
@@ -45,7 +45,9 @@ describe('final sound and letter case activities', () => {
   it('final keeps the first wrong letter and marks help after two mistakes', async () => {
     render(final)
     expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
-    click('글자 B'); click('글자 B')
+    click('글자 B')
+    expect(button('글자 B').dataset.choiceState).toBe('out')
+    click('글자 T')
     expect(feedback).toHaveBeenLastCalledWith('help')
     expect(button('글자 G').dataset.choiceState).toBe('hint')
     click('글자 G')
