@@ -47,4 +47,5 @@
 ## 현재 적용
 
 - 홈 학습 보드·평면 장소 타일: `apps/web/src/components/kids/play-board.css`, `KidsJourney.tsx`(`KidsCourseCards`), `PlayExpansionHub.tsx`.
-- 남은 것: 활동 화면·도서관·극장·사전·놀이터 화면, 핍·장소·섬 친구 원화의 평면 벡터 재작업.
+- 활동·완료 화면, 장소 창(도서관·극장·사전·놀이터 등): `play-screens.css` — 원화 장면 배경 전까지 단색 하늘·땅.
+- 남은 것: 핍·장소·섬 친구 원화의 평면 벡터 재작업.

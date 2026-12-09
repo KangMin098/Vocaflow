@@ -1,0 +1,48 @@
+/* apps/web/src/components/kids/play-screens.css */
+/* 평면 게임형 스타일(PLAY_VISUAL_STYLE.md, 2026-12-09): 활동·완료 화면과 장소 창. 원화 장면 배경은 Codex 대기(PLAY_CODEX_PENDING #4) — 그 전엔 단색 하늘·땅 장면. */
+.kids-root{--pb-board:#2c2a4a;--pb-board-2:#3a3760;--pb-ink:#22203a;--pb-teal:#1fb5c9;--pb-yellow:#ffc93c;--pb-green:#22b573}
+
+/* 활동 화면: 단색 장면(하늘 + 땅 띠) 위 흰 카드 */
+.kids-root .kids-world.kids-course{background:linear-gradient(180deg,#5cc8ec 0 72%,#7fd36a 72% 100%)}
+.kids-root .kids-world.kids-course .kids-world-art,.kids-root .kids-world.kids-course .kids-cloud{display:none}
+.kids-root .kids-course .kids-button{border:0;border-radius:18px;background:#fff;color:var(--pb-ink);box-shadow:0 5px 0 #00000026}
+.kids-root .kids-course .kids-button[aria-pressed=true]{background:var(--pb-yellow)}
+.kids-root .kids-course .kids-answer{border:0;border-radius:20px;background:#fff;box-shadow:0 7px 0 #00000030}
+.kids-root .kids-course .kids-answer.kids-hint{outline:5px dashed var(--pb-board);outline-offset:4px;box-shadow:0 7px 0 #00000030}
+.kids-root .kids-course .kids-answer .kids-correct{background:var(--pb-green);color:#fff}
+.kids-root .kids-course .kids-progress span{border:0;background:#ffffff8c}
+.kids-root .kids-course .kids-progress span[data-active=true]{background:var(--pb-yellow);box-shadow:0 0 0 4px #fff}
+.kids-root .kids-course .kids-progress span[data-done=true]{background:var(--pb-green)}
+.kids-root .kids-course :is(h1,h2,h3){color:var(--pb-ink);font-weight:900}
+
+/* 완료·로딩: 진한 보드 + 노란 강조 */
+.kids-root .kids-world:is(.kids-complete,.kids-loading){background:var(--pb-board);color:#fff}
+.kids-root .kids-complete :is(h1,h2,p){color:#fff}
+.kids-root .kids-complete h1{font-weight:900}
+.kids-root .kids-complete-sun{background:var(--pb-yellow)}
+.kids-root .kids-complete .kids-button{border:0;border-radius:18px;background:var(--pb-yellow);color:var(--pb-ink);box-shadow:0 6px 0 #c9951c}
+
+/* 장소 창(도서관·극장·사전·놀이터·스티커 등): 진한 보드 창 + 단색 타일 */
+.kids-root .play-space,.kids-root .kids-library-dialog,.kids-root .play-magazine{border:0;border-radius:22px;background:var(--pb-board-2);color:#fff}
+.kids-root .play-space::backdrop,.kids-root .kids-library-dialog::backdrop,.kids-root .play-magazine::backdrop{background:#16142ccc}
+.kids-root .play-space-header{color:#fff}
+.kids-root :is(.play-space,.kids-library-dialog,.play-magazine) .kids-button{border:0;border-radius:999px;background:#5a4fcf;color:#fff;box-shadow:none}
+.kids-root :is(.play-space,.kids-library-dialog,.play-magazine) .kids-button[aria-pressed=true]{background:var(--pb-yellow);color:var(--pb-ink)}
+.kids-root .play-space :is(.play-space-card,.play-game-tile){border:0;border-radius:14px;color:#fff;box-shadow:none;background:#ff4f8b}
+.kids-root .play-space :is(.play-space-card,.play-game-tile):nth-child(6n+2){background:#ff8a1f}
+.kids-root .play-space :is(.play-space-card,.play-game-tile):nth-child(6n+3){background:#7b3fe4}
+.kids-root .play-space :is(.play-space-card,.play-game-tile):nth-child(6n+4){background:#22b573}
+.kids-root .play-space :is(.play-space-card,.play-game-tile):nth-child(6n+5){background:#2f80ed}
+.kids-root .play-space :is(.play-space-card,.play-game-tile):nth-child(6n){background:#1fb5c9}
+.kids-root .play-space :is(.play-space-card,.play-game-tile):active{box-shadow:none}
+.kids-root .play-space :is(.play-space-card,.play-game-tile):focus-visible{outline:5px solid #fff}
+.kids-root .play-space-card img,.kids-root .play-story-cover-window{background:#fff;border-radius:10px}
+.kids-root .play-space-sticker{border:0;border-radius:14px;transform:none;background:var(--pb-yellow);color:var(--pb-ink)}
+.kids-root .play-space-sticker:nth-child(even){transform:none;background:var(--pb-teal);color:#fff}
+.kids-root .play-space-empty{border:3px dashed #ffffff66;color:#fff}
+.kids-root .kids-library-book{border:0;border-radius:14px;box-shadow:none}
+.kids-root .kids-library-book img{background:#fff}
+.kids-root .play-space-modes [aria-pressed=true]{outline:4px solid var(--pb-yellow)}
+.kids-root .kids-library-dialog{border:0;box-shadow:none}
+.kids-root .kids-library-dialog .kids-library-book{border:0;border-radius:14px;box-shadow:none;background:#fff}
+.kids-root .kids-library-dialog .kids-library-book>svg:last-child{background:var(--pb-yellow);color:var(--pb-ink)}
