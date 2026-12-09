@@ -5,12 +5,12 @@ import type { KidsWord } from '@/components/kids/contracts'
 import { activityWords } from '@/components/kids/contracts'
 import { guardianClient, ownedChild } from './profiles'
 import { loadKidsCourse } from './load-course'
-import { receiptEvidence, reviewWords, type WordEvidence } from './word-memory'
+import { receiptEvidence, reviewChoiceCount, reviewWords, type WordEvidence } from './word-memory'
 
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: { correct?: unknown; assisted?: unknown } | null; created_at: string }
 export type ReviewRow = { word: string; correct: boolean; created_at: string }
 export type PlayReviewWeekItem = { word: string; ko: string; correct: boolean; at: string }
-export type PlayReviewState = { due: KidsWord[]; pool: KidsWord[]; week: PlayReviewWeekItem[] }
+export type PlayReviewState = { due: KidsWord[]; pool: KidsWord[]; week: PlayReviewWeekItem[]; choices?: Record<string, 2 | 3 | 4> }
 
 /** 지난 7일의 다시 만나기 첫 응답(최근 순). 아이가 만난 낱말만, 저장된 판정 그대로. */
 export function reviewWeek(rows: ReviewRow[], words: Map<string, KidsWord>, now: Date): PlayReviewWeekItem[] {
@@ -57,8 +57,10 @@ export async function loadPlayReview(childId: string, now: Date, limit = 2): Pro
     const { evidence, words, reviews } = await readPlayWordEvidence(db, guardianId, childId)
     const week = reviewWeek(reviews, words, now)
     if (words.size < 3) return { due: [], pool: [], week }
-    const due = reviewWords(evidence, now, limit).map(memory => words.get(memory.word)).filter((word): word is KidsWord => Boolean(word))
-    return { due, pool: [...words.values()], week }
+    const memories = reviewWords(evidence, now, limit).filter(memory => words.has(memory.word))
+    const due = memories.map(memory => words.get(memory.word)!)
+    const choices = Object.fromEntries(memories.map(memory => [memory.word, reviewChoiceCount(memory)]))
+    return { due, pool: [...words.values()], week, choices }
   } catch {
     return { due: [], pool: [], week: [] }
   }

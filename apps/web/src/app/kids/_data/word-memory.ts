@@ -51,3 +51,10 @@ export function reviewWords(evidence: readonly WordEvidence[], now: Date, limit 
     .sort((a, b) => a.retrievability - b.retrievability || a.word.localeCompare(b.word))
     .slice(0, limit)
 }
+
+/** 보기 수 조절: 잊어 가는 낱말은 2개(성공 경험), 자리 잡은 낱말은 4개(더 어려운 인출), 그 사이는 3개. */
+export function reviewChoiceCount(memory: Pick<WordMemory, 'retrievability' | 'reviews' | 'lapses'>): 2 | 3 | 4 {
+  if (memory.retrievability < 0.6 || memory.lapses > 0) return 2
+  if (memory.retrievability >= 0.8 && memory.reviews >= 2) return 4
+  return 3
+}

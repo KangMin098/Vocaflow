@@ -41,3 +41,13 @@ describe('wordMemory / reviewWords', () => {
     expect(reviewWords(many, day(5), 2)).toHaveLength(2)
   })
 })
+
+describe('reviewChoiceCount', () => {
+  it('gives fading words two pictures and settled words four', async () => {
+    const { reviewChoiceCount } = await import('../word-memory')
+    expect(reviewChoiceCount({ retrievability: 0.5, reviews: 3, lapses: 0 })).toBe(2)
+    expect(reviewChoiceCount({ retrievability: 0.9, reviews: 1, lapses: 1 })).toBe(2)
+    expect(reviewChoiceCount({ retrievability: 0.7, reviews: 3, lapses: 0 })).toBe(3)
+    expect(reviewChoiceCount({ retrievability: 0.82, reviews: 2, lapses: 0 })).toBe(4)
+  })
+})

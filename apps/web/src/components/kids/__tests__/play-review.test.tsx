@@ -28,6 +28,10 @@ describe('reviewActivity', () => {
     expect(choices).toContain('sun')
     expect(reviewActivity(sun, [sun, moon, star, rain])).toEqual(a)
   })
+  it('sizes the choices to the memory strength', () => {
+    const n = (count: 2 | 3 | 4) => (reviewActivity(sun, [sun, moon, star, rain], count) as { choices: unknown[] }).choices.length
+    expect([n(2), n(3), n(4)]).toEqual([2, 3, 4])
+  })
 })
 
 describe('PlayReview', () => {
