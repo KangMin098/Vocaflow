@@ -1,4 +1,5 @@
 // apps/web/src/components/kids/contracts.ts
+import { validReadAlong, type ReadAlongLine } from './activities/readAlong'
 import type { KidWord } from '@/lib/play-kid/drawables'
 
 /** Content is published only after dictionary, illustration and recorded voice review. */
@@ -16,7 +17,7 @@ export type KidsActivity =
   | (ActivityBase & { kind: 'listen-color'; target: KidsWord; palette: { id: string; color: string; audio: string; ko: string }[]; answer: string })
   | (ActivityBase & { kind: 'sound-compare'; pair: [KidsWord, KidsWord] })
   | ActivityKinds<'picture-card' | 'chant', { words: KidsWord[] }>
-  | (ActivityBase & { kind: 'book'; ageBand?: 'kids'; credit?: { text: string; license: string }; guardian?: { talkKo: string; answerEn: string; missionKo: string }; pages: { image: string; imageAlt: string; audio: string; wordArt?: boolean; words: KidsWord[]; hotspots: { wordIndex: number; x: number; y: number }[] }[] })
+  | (ActivityBase & { kind: 'book'; ageBand?: 'kids'; credit?: { text: string; license: string }; guardian?: { talkKo: string; answerEn: string; missionKo: string }; pages: { image: string; imageAlt: string; audio: string; wordArt?: boolean; words: KidsWord[]; hotspots: { wordIndex: number; x: number; y: number }[]; line?: ReadAlongLine }[] })
 
 export interface KidsCourse {
   id: string
@@ -92,7 +93,7 @@ export function isCourseReady(course: KidsCourse, safeWords: ReadonlySet<string>
       case 'final': return activity.choices.length >= 2 && activity.choices.length <= 4 && activity.answer === activity.target.word.at(-1)?.toUpperCase() && new Set(activity.choices.map(choice => choice.letter)).size === activity.choices.length && activity.choices.some(choice => choice.letter === activity.answer) && activity.choices.every(choice => /^[A-Z]$/.test(choice.letter) && isKidsAsset(choice.audio))
       case 'case-match': return /^[A-Z]$/.test(activity.letter) && isKidsAsset(activity.letterAudio) && activity.answer === activity.letter.toLowerCase() && activity.choices.length >= 2 && activity.choices.length <= 4 && new Set(activity.choices.map(choice => choice.letter)).size === activity.choices.length && activity.choices.some(choice => choice.letter === activity.answer) && activity.choices.every(choice => /^[a-z]$/.test(choice.letter) && isKidsAsset(choice.audio))
       case 'repeat': return true
-      case 'book': return activity.pages.length > 0 && activity.pages.every(page => page.words.length > 0 && isKidsAsset(page.image) && isKidsAsset(page.audio) && page.hotspots.length > 0 && page.hotspots.every(spot => Number.isInteger(spot.wordIndex) && spot.wordIndex >= 0 && spot.wordIndex < page.words.length && Number.isFinite(spot.x) && Number.isFinite(spot.y) && spot.x >= 10 && spot.x <= 90 && spot.y >= 10 && spot.y <= 90))
+      case 'book': return activity.pages.length > 0 && activity.pages.every(page => page.words.length > 0 && isKidsAsset(page.image) && isKidsAsset(page.audio) && page.hotspots.length > 0 && page.hotspots.every(spot => Number.isInteger(spot.wordIndex) && spot.wordIndex >= 0 && spot.wordIndex < page.words.length && Number.isFinite(spot.x) && Number.isFinite(spot.y) && spot.x >= 10 && spot.x <= 90 && spot.y >= 10 && spot.y <= 90) && (page.line === undefined || validReadAlong(page.line, page.words)))
     }
   })
 }

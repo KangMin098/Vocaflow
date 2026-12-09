@@ -186,7 +186,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   const [capturing, setCapturing] = useState(false)
   const [onceMoreDone, setOnceMoreDone] = useState(false)
   const initialized = useRef<string | null>(null)
-  const { play, stop, retry, failed, playing, activeSrc } = useKidsAudio()
+  const { play, stop, retry, failed, playing, activeSrc, position } = useKidsAudio()
   const courseId = course.id, revision = course.revision, activityCount = course.activities.length
   useEffect(() => () => { generation.current += 1 }, [])
   useEffect(() => {
@@ -235,7 +235,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   return <main className="kids-world kids-course" aria-label="오늘의 소리 놀이" data-saving={saving} data-scene={activity.kind}>
     <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><KidsActivityTrail activities={course.activities} index={session.index} /><span /></header>
     <section className="kids-activity-stage" aria-label={activity.instruction}>
-      {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <KidsActivityView onCaptureChange={setCapturing} stopAudio={stop} key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
+      {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <KidsActivityView onCaptureChange={setCapturing} stopAudio={stop} key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} audioPosition={position} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
     </section>
     <aside className="kids-guide" data-speaking={playing && activeSrc === activity.instructionAudio} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" disabled={capturing} aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === activity.instructionAudio} onClick={() => void play(activity.instructionAudio)}><Ear size={40} /></button></aside>
     {failed && !saveError && <AudioRecovery onRetry={retry} />}

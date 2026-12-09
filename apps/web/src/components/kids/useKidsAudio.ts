@@ -52,5 +52,7 @@ export function useKidsAudio() {
     void pending.finally(() => { if (retryPending.current === pending) retryPending.current = null })
     return pending
   }, [play])
-  return { play, retry, stop, failed, playing, activeSrc }
+  /** 지금 재생 중인 소리의 위치(초). 따라 읽기 하이라이트에만 쓴다. */
+  const position = useCallback(() => current.current?.currentTime ?? 0, [])
+  return { play, retry, stop, failed, playing, activeSrc, position }
 }
