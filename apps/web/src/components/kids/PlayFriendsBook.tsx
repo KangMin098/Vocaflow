@@ -3,7 +3,7 @@
 // 섬 친구 도감 — 레벨 승급을 통과하면 그 레벨의 섬 친구를 만난다(얻은 친구는 승급 영수증에서 계산, 저장하지 않음).
 // 아직 만나지 않은 친구는 실루엣, 원화·레벨이 아직 없는 섬은 빈 알 자리로만 보인다.
 import { useState } from 'react'
-import { PawPrint } from 'lucide-react'
+import { Lock, PawPrint } from 'lucide-react'
 import { earnedFriendIds, FRIEND_ISLANDS, FRIENDS_PER_ISLAND, ISLAND_FRIENDS } from '@/app/kids/_data/island-friends'
 import type { PlayAssessmentReceipt } from '@/app/kids/_data/expansion'
 import './play-friends.css'
@@ -17,10 +17,11 @@ export function PlayFriendsBook({ assessments }: { assessments: readonly PlayAss
   const selected = ISLAND_FRIENDS.find(friend => friend.id === focus && earned.has(friend.id))
   return <div className="play-friends">
     <p className="play-friends-count" aria-live="polite"><PawPrint size={30} aria-hidden="true" /><b>{earned.size}</b><span>/ {FRIEND_ISLANDS.length * FRIENDS_PER_ISLAND}</span><span className="kids-sr">명의 섬 친구를 만났어요</span></p>
+    <span className="play-friends-meter" aria-hidden="true"><i style={{ width: `${(earned.size / (FRIEND_ISLANDS.length * FRIENDS_PER_ISLAND)) * 100}%` }} /></span>
     {FRIEND_ISLANDS.map(island => {
       const friends = ISLAND_FRIENDS.filter(friend => friend.islandId === island)
-      return <section key={island} className="play-friends-island" aria-label={ISLAND_NAMES[island]} data-ready={friends.length > 0}>
-        <h3>{ISLAND_NAMES[island]}</h3>
+      return <section key={island} className="play-friends-island" aria-label={ISLAND_NAMES[island]} data-ready={friends.length > 0} data-island={island}>
+        <h3>{ISLAND_NAMES[island]}{friends.length === 0 && <span className="play-friends-soon"><Lock size={16} aria-hidden="true" />곧 열려요</span>}</h3>
         <ol>{Array.from({ length: FRIENDS_PER_ISLAND }, (_, index) => {
           const friend = friends[index]
           if (!friend) return <li key={index} className="play-friend-egg" aria-label={`${ISLAND_NAMES[island]} 친구 ${index + 1}, 아직 준비 중`} />
@@ -33,12 +34,13 @@ export function PlayFriendsBook({ assessments }: { assessments: readonly PlayAss
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={friend.image} alt="" draggable={false} onError={() => setMissingArt(previous => new Set([...previous, friend.id]))} />
               </> : <PawPrint size={56} aria-hidden="true" />}
-              {met && <span className="play-friend-name">{friend.name}</span>}
+              {met ? <span className="play-friend-name">{friend.name}</span> : <><span className="play-friend-mystery" aria-hidden="true">?</span><span className="play-friend-level" aria-hidden="true">Lv {index + 1}</span></>}
             </button>
           </li>
         })}</ol>
       </section>
     })}
-    {selected && <p className="play-friend-about" role="status"><b>{selected.name}</b> {selected.about}</p>}
+    {selected && <p key={selected.id} className="play-friend-about" role="status">{/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={selected.image} alt="" width={84} height={84} /><span><b>{selected.name}</b> {selected.about}</span></p>}
   </div>
 }
