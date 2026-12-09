@@ -95,3 +95,11 @@
 .kids-home.play-board .kids-island:has(.play-review){grid-template-rows:auto auto 1fr}
 .play-review-dialog .kids-world.kids-course{min-height:min(620px,74dvh);border-radius:14px}
 .play-review-dialog .play-space-header{justify-content:space-between}
+/* 2026-12-09 마감: 하단 타일 입체감 · 지금 할 코스 강조 */
+.kids-home.play-board .play-expansion-dock .play-dock-place::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 46%),linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,0) 10px)}
+.kids-home.play-board .play-expansion-dock .play-dock-place>svg.play-tile-mark{transform:rotate(-10deg);opacity:.42}
+.kids-home.play-board .play-dock-place .play-tile-title{text-shadow:0 2px 0 rgba(0,0,0,.18)}
+@media(prefers-reduced-motion:no-preference){.kids-home.play-board .play-expansion-dock .play-dock-place{transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out)}.kids-home.play-board .play-expansion-dock .play-dock-place:not(:disabled):hover{transform:translateY(-4px)}.kids-home.play-board .play-expansion-dock .play-dock-place:not(:disabled):hover>svg.play-tile-mark{transform:rotate(0) scale(1.08)}}
+.kids-home.play-board .kids-course-card[data-state="current"] button{outline:5px solid #ffd23f;outline-offset:4px}
+.kids-home.play-board .kids-course-card[data-state="current"] button::before{content:"지금!";position:absolute;top:10px;right:10px;z-index:2;padding:4px 12px;border-radius:999px;background:#ffd23f;color:#2a2070;font:900 15px/1.2 ui-rounded,'Arial Rounded MT Bold',sans-serif;box-shadow:0 3px 0 #c99a12}
+@media(prefers-reduced-motion:no-preference){.kids-home.play-board .kids-course-card[data-state="current"] button{animation:play-now-breathe 2.4s var(--ease,ease-in-out) infinite}@keyframes play-now-breathe{0%,100%{outline-color:#ffd23f}50%{outline-color:#fff3b8}}}

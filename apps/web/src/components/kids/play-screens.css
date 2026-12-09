@@ -171,3 +171,10 @@
 html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=solved],html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=out]{animation:none}
 .kids-root .kids-choice-scene[data-state=solved] .kids-answer:disabled{opacity:.5;filter:saturate(.6)}
 .kids-root .kids-choice-scene[data-state=solved] .kids-answer[data-choice-state=solved]:disabled{opacity:1;filter:none;z-index:1}
+/* 공간 창 머리띠: 둥근 배지 + 공간 이름 */
+.kids-root .play-space-badge{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#ffd23f;color:#2a2070;box-shadow:0 4px 0 #c99a12}
+.kids-root .play-space-title{margin:0;font-size:1.6rem;font-weight:900;color:#fff;letter-spacing:-.01em}
+.kids-root .play-space .play-game-named{overflow:hidden}
+.kids-root .play-space .play-game-named::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 46%),linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,0) 8px)}
+.kids-root .play-game-name{text-shadow:0 2px 0 rgba(0,0,0,.18)}
+@media(prefers-reduced-motion:no-preference){.kids-root .play-space .play-game-named{transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out)}.kids-root .play-space .play-game-named:hover{transform:translateY(-4px)}}
