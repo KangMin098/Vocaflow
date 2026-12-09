@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/PlayGuardianExport.tsx
 'use client'
+import { playFetch } from '@/lib/play-port/endpoint'
 import { useEffect, useRef, useState } from 'react'
 import { Download } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
@@ -17,7 +18,7 @@ function ExportPanel({ childId }: { childId: string }) {
     const controller = new AbortController(); pending.current = controller; setState('busy')
     track({ name: 'kids_action', props: { action: 'guardian_export', activity: 'none' } })
     try {
-      const response = await fetch(`/everyen/play/records?childId=${encodeURIComponent(childId)}`, { cache: 'no-store', credentials: 'same-origin', signal: controller.signal })
+      const response = await playFetch(`/everyen/play/records?childId=${encodeURIComponent(childId)}`, { cache: 'no-store', signal: controller.signal })
       if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) throw new Error('Unavailable')
       const blob = await response.blob()
       if (controller.signal.aborted) return

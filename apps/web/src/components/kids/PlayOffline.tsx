@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/PlayOffline.tsx
 'use client'
+import { playFetch } from '@/lib/play-port/endpoint'
 import { useEffect, useRef, useState } from 'react'
 import { CloudCheck, CloudDownload, CloudUpload, Ear, Home, Play, RotateCcw, WifiOff } from 'lucide-react'
 import type { PlayOfflinePreparation } from '@/app/kids/_data/offline-types'
@@ -33,7 +34,7 @@ export function PlayOfflinePreparationPanel({ childId }: { childId: string }) {
       if (!offlineAudioSupported()) throw new Error('unsupported-audio')
       const previous = await hasOfflineSession() ? await unlockOfflineSession(password, now()) : null
       if (previous && pendingOfflineAttempts(previous).length) throw new Error('pending')
-      const response = await fetch(`/everyen/play/offline-data?childId=${encodeURIComponent(childId)}`, { credentials: 'same-origin', cache: 'no-store', signal: abort.signal })
+      const response = await playFetch(`/everyen/play/offline-data?childId=${encodeURIComponent(childId)}`, { cache: 'no-store', signal: abort.signal })
       if (!response.ok || response.redirected) throw new Error('connection')
       const preparation: PlayOfflinePreparation = await response.json()
       if (preparation.childId !== childId || !preparation.current) throw new Error('unavailable')

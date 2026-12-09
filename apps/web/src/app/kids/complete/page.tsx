@@ -5,7 +5,7 @@ import { loadKidsAccount } from '../_data/profiles'
 import { loadKidsProgress } from '../actions'
 import { kidsCurriculumEnabled, loadKidsCurriculum } from '../_data/curriculum-server'
 import { kidsRewardsEnabled } from '../_data/rewards-server'
-import { beginKidsBookRead, recordKidsBookPage } from '../_data/rewards-actions'
+import { serverActionPort } from '../_data/port'
 
 export default async function KidsCompletePage() {
   const account = await loadKidsAccount()
@@ -16,6 +16,6 @@ export default async function KidsCompletePage() {
   const state = account.selectedId ? await loadKidsCurriculum(account.selectedId) : null
   const completedId = state?.completedCourseIds.at(-1)
   const { course } = completedId ? await loadKidsCourse(completedId) : { course: null }
-  if (course) return <KidsComplete course={course} {...(kidsRewardsEnabled() && account.selectedId ? { onBookBegin: beginKidsBookRead.bind(null, account.selectedId, course.id, course.revision), onBookPage: recordKidsBookPage.bind(null, account.selectedId, course.id, course.revision) } : {})} />
+  if (course) return <KidsComplete course={course} {...(kidsRewardsEnabled() && account.selectedId ? { onBookBegin: serverActionPort.beginBookRead.bind(null, account.selectedId, course.id, course.revision), onBookPage: serverActionPort.recordBookPage.bind(null, account.selectedId, course.id, course.revision) } : {})} />
   return <KidsCompletionRoute course={null} />
 }

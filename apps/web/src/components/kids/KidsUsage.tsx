@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/KidsUsage.tsx
 'use client'
+import { playFetch } from '@/lib/play-port/endpoint'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { KidsTimeBudget } from '@/app/kids/_data/rewards'
 
@@ -29,7 +30,7 @@ export function KidsUsageSession({ childId, initialBudget, children }: { childId
   }, [])
   async function send<T>(payload: Record<string, unknown>): Promise<T> {
     if (closing.current) throw new DOMException('Page is closing', 'AbortError')
-    const response = await fetch('/api/kids/usage', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ childId, ...payload }), cache: 'no-store', keepalive: true })
+    const response = await playFetch('/api/kids/usage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ childId, ...payload }), cache: 'no-store', keepalive: true })
     if (!response.ok) throw new Error('Usage receipt unavailable')
     return response.json() as Promise<T>
   }

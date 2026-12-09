@@ -10,8 +10,8 @@ vi.mock('../profiles', () => ({ loadKidsAccount: mocks.account }))
 vi.mock('../curriculum-server', () => ({ kidsCurriculumEnabled: mocks.enabled, loadKidsCurriculum: mocks.curriculum }))
 vi.mock('../load-course', () => ({ loadKidsCourse: mocks.course }))
 vi.mock('../rewards-server', () => ({ kidsRewardsEnabled: () => false }))
-vi.mock('../rewards-actions', () => ({ beginKidsBookRead: vi.fn(), beginKidsCourse: vi.fn(), recordKidsBookPage: vi.fn() }))
-vi.mock('../../actions', () => ({ loadKidsProgress: mocks.progress, submitKidsQuizSupportStep: vi.fn(), saveKidsProgress: vi.fn(), submitKidsUnitQuiz: vi.fn() }))
+vi.mock('../rewards-actions', () => ({ beginKidsBookRead: vi.fn(), beginKidsCourse: vi.fn(), recordKidsBookPage: vi.fn(), reloadKidsRewards: vi.fn(), equipKidsRoomItem: vi.fn(), purchaseKidsRoomItem: vi.fn(), setKidsDailyLimit: vi.fn() }))
+vi.mock('../../actions', () => ({ loadKidsProgress: mocks.progress, submitKidsQuizSupportStep: vi.fn(), saveKidsProgress: vi.fn(), submitKidsUnitQuiz: vi.fn(), createKidsProfile: vi.fn(), selectKidsProfile: vi.fn() }))
 vi.mock('@/components/kids/KidsApp', () => ({ KidsComplete: () => null, KidsCoursePlayer: () => null, KidsHome: () => null }))
 vi.mock('@/components/kids/KidsUnitQuiz', () => ({ KidsQuizSupport: () => null, KidsUnitQuiz: () => null }))
 import KidsCoursePage from '../../course/page'
@@ -65,6 +65,6 @@ describe('Play server screen identity', () => {
     state.supportIndex = 3
     const resumed = await KidsCoursePage()
     expect(resumed.key).not.toBe(retry.key)
-    expect(resumed.props.supportIndex).toBe(3)
+    expect(resumed.props.data.supportIndex).toBe(3)
   })
 })
