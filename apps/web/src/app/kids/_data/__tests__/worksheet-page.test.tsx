@@ -8,8 +8,8 @@ vi.mock('../load-course', () => ({ loadKidsCourse: vi.fn(async () => ({ course: 
 vi.mock('../library', () => ({ loadKidsLibrary: vi.fn(async () => []) }))
 vi.mock('../curriculum-server', () => ({ kidsCurriculumEnabled: () => true, loadKidsCurriculum: vi.fn(async () => ({ status: 'unavailable' })) }))
 vi.mock('../rewards-server', () => ({ kidsRewardsEnabled: () => false }))
-vi.mock('../../actions', () => ({ createKidsProfile: vi.fn(), loadKidsProgress: vi.fn(), selectKidsProfile: vi.fn() }))
-vi.mock('../rewards-actions', () => ({ beginKidsBookRead: vi.fn(), recordKidsBookPage: vi.fn(), reloadKidsRewards: vi.fn(), equipKidsRoomItem: vi.fn(), purchaseKidsRoomItem: vi.fn(), setKidsDailyLimit: vi.fn() }))
+vi.mock('../../actions', () => ({ createKidsProfile: vi.fn(), loadKidsProgress: vi.fn(), selectKidsProfile: vi.fn(), saveKidsProgress: vi.fn(), submitKidsUnitQuiz: vi.fn(), submitKidsQuizSupportStep: vi.fn() }))
+vi.mock('../rewards-actions', () => ({ beginKidsBookRead: vi.fn(), recordKidsBookPage: vi.fn(), reloadKidsRewards: vi.fn(), equipKidsRoomItem: vi.fn(), purchaseKidsRoomItem: vi.fn(), setKidsDailyLimit: vi.fn(), beginKidsCourse: vi.fn() }))
 vi.mock('../bundle-server', () => ({ playBundlesEnabled: () => true, loadPlayCatalog: vi.fn(async () => ({ islands: [], units: [], courses: [] })) }))
 vi.mock('../expansion-actions', () => ({ loadPlayExpansion: mocks.expansion, loadPlayAssessment: vi.fn(), submitPlayAssessment: vi.fn(), setPlayBookFavorite: vi.fn(), sendPlayPraise: vi.fn(), openPlayPraise: vi.fn(), setPlayLevel: vi.fn() }))
 vi.mock('../learning-schedule-server', () => ({ loadPlayLearningSchedule: vi.fn(async () => ({ available: false })) }))
@@ -17,6 +17,10 @@ vi.mock('../learning-schedule-actions', () => ({ savePlayLearningSchedule: vi.fn
 vi.mock('../worksheets-server', () => ({ loadPlayWorksheets: mocks.worksheets }))
 vi.mock('../worksheets-actions', () => ({ reloadPlayWorksheets: mocks.reload }))
 import KidsPage from '../../page'
+import { bindHome } from '@/lib/play-port/home'
+
+/** 페이지는 스냅샷 + 서버 액션 포트를 넘긴다. 화면이 받는 props 는 같은 묶기로 만든다. */
+async function homeProps() { const page = await KidsPage(); return bindHome(page.props.data, page.props.port) }
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -27,7 +31,7 @@ beforeEach(() => {
 })
 describe('guardian worksheet page bindings', () => {
   it('binds list and refresh to the server-selected child', async () => {
-    const view = await KidsPage()
+    const view = { props: await homeProps() }
     expect(mocks.worksheets).toHaveBeenCalledOnce()
     expect(mocks.worksheets).toHaveBeenCalledWith('child-a')
     expect(view.props.expansion?.worksheets).toEqual({ available: true, units: [] })
@@ -37,13 +41,13 @@ describe('guardian worksheet page bindings', () => {
   })
   it('does not load a private worksheet list without a selected child', async () => {
     mocks.account.mockResolvedValue({ selectedId: null, profiles: [], signedIn: true })
-    const view = await KidsPage()
+    const view = { props: await homeProps() }
     expect(view.props.expansion).toBeUndefined()
     expect(mocks.worksheets).not.toHaveBeenCalled()
   })
   it('does not expose worksheet bindings when the expansion context is unavailable', async () => {
     mocks.expansion.mockResolvedValue({ available: false })
-    const view = await KidsPage()
+    const view = { props: await homeProps() }
     expect(view.props.expansion).toBeUndefined()
     expect(mocks.worksheets).not.toHaveBeenCalled()
   })

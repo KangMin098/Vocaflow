@@ -10,9 +10,13 @@ vi.mock('../load-course', () => ({ loadKidsCourse: mocks.course }))
 vi.mock('../library', () => ({ loadKidsLibrary: mocks.library }))
 vi.mock('../curriculum-server', () => ({ kidsCurriculumEnabled: () => true, loadKidsCurriculum: mocks.curriculum }))
 vi.mock('../rewards-server', () => ({ kidsRewardsEnabled: () => true, loadKidsRewards: mocks.rewards }))
-vi.mock('../../actions', () => ({ createKidsProfile: vi.fn(), loadKidsProgress: vi.fn(), selectKidsProfile: vi.fn() }))
-vi.mock('../rewards-actions', () => ({ beginKidsBookRead: mocks.begin, recordKidsBookPage: mocks.page, reloadKidsRewards: vi.fn(), equipKidsRoomItem: vi.fn(), purchaseKidsRoomItem: vi.fn(), setKidsDailyLimit: vi.fn() }))
+vi.mock('../../actions', () => ({ createKidsProfile: vi.fn(), loadKidsProgress: vi.fn(), selectKidsProfile: vi.fn(), saveKidsProgress: vi.fn(), submitKidsUnitQuiz: vi.fn(), submitKidsQuizSupportStep: vi.fn() }))
+vi.mock('../rewards-actions', () => ({ beginKidsBookRead: mocks.begin, recordKidsBookPage: mocks.page, reloadKidsRewards: vi.fn(), equipKidsRoomItem: vi.fn(), purchaseKidsRoomItem: vi.fn(), setKidsDailyLimit: vi.fn(), beginKidsCourse: vi.fn() }))
 import KidsPage from '../../page'
+import { bindHome } from '@/lib/play-port/home'
+
+/** 페이지는 스냅샷 + 서버 액션 포트를 넘긴다. 화면이 받는 props 는 같은 묶기로 만든다. */
+async function homeProps() { const page = await KidsPage(); return bindHome(page.props.data, page.props.port) }
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -25,7 +29,7 @@ beforeEach(() => {
 
 describe('Play library server action bindings', () => {
   it('binds each prior book to its selected child and its own course/revision', async () => {
-    const view = await KidsPage()
+    const view = { props: await homeProps() }
     for (const [index, book] of view.props.library!.entries()) {
       await book.onBegin!('read-id')
       expect(mocks.begin).toHaveBeenLastCalledWith('child-a', KIDS_COURSES[index].id, KIDS_COURSES[index].revision, 'read-id')
@@ -35,7 +39,7 @@ describe('Play library server action bindings', () => {
   })
   it('loads no private library or reward records without a selected child', async () => {
     mocks.account.mockResolvedValue({ selectedId: null, profiles: [], signedIn: true })
-    const view = await KidsPage()
+    const view = { props: await homeProps() }
     expect(view.props.library).toEqual([])
     expect(mocks.library).not.toHaveBeenCalled()
     expect(mocks.curriculum).not.toHaveBeenCalled()
