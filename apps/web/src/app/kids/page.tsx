@@ -18,6 +18,7 @@ import { reloadPlayWorksheets } from './_data/worksheets-actions'
 import { projectPlayMagazine } from './_data/magazine'
 import { loadPublishedPlayStories } from './_data/published-stories'
 import { loadPlayOriginalBooks } from './_data/original-books'
+import { loadPlayReviewWords } from './_data/word-memory-server'
 
 export default async function KidsPage() {
   const account = await loadKidsAccount()
@@ -59,7 +60,9 @@ export default async function KidsPage() {
     ...(availability.course ? { onBookBegin: beginKidsBookRead.bind(null, child, availability.course.id, availability.course.revision), onBookPage: recordKidsBookPage.bind(null, child, availability.course.id, availability.course.revision) } : {}),
   } : undefined
 
+  const review = child && expansionState?.available ? await loadPlayReviewWords(child, new Date()) : []
   return <KidsHome key={account.selectedId ?? 'none'}
+    review={review}
     library={library}
     originals={originals}
     expansion={expansion}

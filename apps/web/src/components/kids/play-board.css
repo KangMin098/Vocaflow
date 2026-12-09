@@ -85,3 +85,11 @@
   .kids-home.play-board .play-world-tools{top:134px;right:16px;left:auto;gap:8px}
   .kids-home.play-board .play-world-tools .kids-button{width:60px;min-width:60px;height:60px;min-height:60px;border-radius:999px}
 }
+
+/* 다시 만나기(FSRS): 잊을 때가 된 낱말을 보드 머리띠 아래 한 줄로. 누르면 소리(노출) */
+.play-review{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:0 0 0 clamp(0px,10vw,140px)}
+.play-review-title{padding:6px 14px;border-radius:999px;background:#ff4f8b;color:#fff;font:900 17px/1.1 ui-rounded,'Arial Rounded MT Bold',sans-serif;word-break:keep-all}
+.play-review-word{display:inline-flex;align-items:center;gap:8px;min-height:64px;padding:4px 16px 4px 6px;border:0;border-radius:14px;background:#fff;color:#22203a;font:900 20px/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;cursor:pointer}
+.play-review-word:focus-visible{outline:5px solid #fff;outline-offset:3px}
+@media(orientation:portrait){.play-review{padding-left:0}}
+.kids-home.play-board .kids-island:has(.play-review){grid-template-rows:auto auto 1fr}
