@@ -12,6 +12,8 @@ import type { KidsAvailability, KidsAttempt, KidsCourse, KidsProfile, KidsWord }
 import type { KidsCurriculumState } from '@/app/kids/_data/curriculum'
 import { KidsActivityView } from './Activities'
 import { PlayCombo } from './PlayCombo'
+import { PlayBurst } from './PlayBurst'
+import { runMoment } from '@/lib/play-content/run-moment'
 import { comboOf } from '@/lib/play-content/ghost-run'
 import { ActivityInvitation } from './ActivityInvitation'
 import { KidsActivityTrail } from './KidsActivityTrail'
@@ -235,7 +237,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   }
   if (!activity) return <KidsComplete course={course} onBookBegin={onBookBegin} onBookPage={onBookPage} />
   return <main className="kids-world kids-course" aria-label="오늘의 소리 놀이" data-saving={saving} data-scene={activity.kind}>
-    <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><KidsActivityTrail activities={course.activities} index={session.index} /><span className="kids-course-combo"><PlayCombo count={comboOf(session.attempts)} /></span></header>
+    <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><KidsActivityTrail activities={course.activities} index={session.index} /><span className="kids-course-combo"><PlayCombo count={comboOf(session.attempts)} /></span>{(() => { const moment = begun ? runMoment(session.index, course.activities.length) : null; return moment ? <span key={session.index} className="play-run-moment play-course-moment break-keep" data-moment={moment.id} aria-hidden="true">{moment.text}</span> : null })()}</header>
     <section className="kids-activity-stage" aria-label={activity.instruction}>
       {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <KidsActivityView onCaptureChange={setCapturing} stopAudio={stop} key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} audioPosition={position} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
     </section>
@@ -257,6 +259,8 @@ export function KidsComplete({ course, onBookBegin, onBookPage }: { course: Kids
   const { stars } = journeyState(course, course.activities.length)
   useEffect(() => { track({ name: 'kids_viewed', props: { surface: 'complete' } }) }, [])
   return <main className="kids-world kids-complete">
+    <PlayBurst big pieces={18} />
+    <span className="play-complete-ribbon break-keep" aria-hidden="true">핍과 한 바퀴!</span>
     <KidsRewardStars earned={stars} /><Moru mood="happy" />
     {!bookOpen && failed && <AudioRecovery onRetry={retry} />}
     <h1 className="kids-sr">핍과 한 바퀴!</h1>

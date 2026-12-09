@@ -15,6 +15,7 @@ import { wordSortActivity, letterTilesActivity, missingLetterActivity, oddOneOut
 import { PlayChantLibrary } from './PlayChantLibrary'
 import { PlayGhostRun } from './PlayGhostRun'
 import { PlayBurst } from './PlayBurst'
+import { runMoment } from '@/lib/play-content/run-moment'
 import { easeActivity, fitEasy, ghostPoint, readGhost, recommendMode } from '@/lib/play-content/ghost-run'
 import { PlayCombo } from './PlayCombo'
 import { track } from '@/lib/analytics/client'
@@ -90,13 +91,7 @@ export function drillPractice(books: readonly PlayLibraryBook[], words: readonly
 }
 const LETTER_NAMES: Record<LetterMode, string> = { 'missing-letter': '빠진 글자', 'letter-tiles': '글자 타일', 'spell-pick': '바른 철자', 'read-pick': '읽고 고르기', 'word-change': '글자 바꾸기' }
 
-/** 판 중간의 작은 응원: 시작 · 반 · 마지막에 한 번씩(점수·벌칙 없음). */
-export function runMoment(step: number, total: number): { id: 'start' | 'half' | 'last'; text: string } | null {
-  if (step === 0) return { id: 'start', text: '시작!' }
-  if (total >= 2 && step === total - 1) return { id: 'last', text: '마지막!' }
-  if (total >= 4 && step === Math.floor(total / 2)) return { id: 'half', text: '반 왔어!' }
-  return null
-}
+export { runMoment }
 
 /** 놀이 판 머리: 지금 놀이 이름과 몇 번째인지(점 + 숫자 — 색만으로 알리지 않는다). */
 function PlayRunBar({ name, step, total }: { name: string; step: number; total: number }) {

@@ -335,7 +335,7 @@ html[data-reduced-motion=on] .kids-root .play-burst{display:none}
 .kids-root .play-run-moment[data-moment=last]{background:#ff4f8b;color:#fff;box-shadow:0 4px 0 #b52a5e}
 @keyframes play-moment{0%{transform:translate(-50%,-8px) scale(.5);opacity:0}18%{transform:translate(-50%,0) scale(1.12);opacity:1}30%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-6px);opacity:0}}
 /* 문제 등장: 그림 카드가 한 장씩 놓인다 */
-.kids-root .kids-choices>.kids-answer{animation:play-deal 420ms var(--ease-out,ease-out) both}
+.kids-root .kids-choices>.kids-answer{animation:play-deal 420ms var(--ease-out,ease-out) backwards}
 .kids-root .kids-choices>.kids-answer:nth-child(2){animation-delay:70ms}
 .kids-root .kids-choices>.kids-answer:nth-child(3){animation-delay:140ms}
 .kids-root .kids-choices>.kids-answer:nth-child(4){animation-delay:210ms}
@@ -384,3 +384,74 @@ html[data-reduced-motion=on] .kids-root :is(.kids-choices>.kids-answer,.kids-cho
 html[data-reduced-motion=on] .kids-root :is(.kids-prompt[data-speaking=true]::before,.kids-answer[data-choice-state=hint],.kids-next svg,.kids-activity-board[data-state=solved] .kids-next,.play-space-empty>svg,.play-empty-card>img,.play-ghost-again,.play-ghost-row svg){animation:none!important}
 html[data-reduced-motion=on] .kids-root :is(.kids-choices>.kids-answer,.play-game-tile):hover{transform:none!important}
 @keyframes play-ghost-fade{from{opacity:0}to{opacity:1}}
+
+/* ── 재미 30(2026-12-09): 코스 흐름 · 완주 화면 · 한 번 더 · 화면마다 등장 순간 ── */
+/* 코스: 시작·반·마지막 응원 */
+.kids-root .kids-course-header{position:relative}
+.kids-root .play-course-moment{top:calc(100% - 4px)}
+/* 코스 발자국: 지금 칸이 숨 쉬고, 지난 칸 체크가 톡 */
+.kids-root .kids-activity-trail [data-active=true]{animation:play-trail-now 1.8s ease-in-out infinite}
+@keyframes play-trail-now{0%,100%{transform:none}50%{transform:translateY(-4px) scale(1.06)}}
+.kids-root .kids-activity-trail .kids-trail-done{animation:play-dot-pop 360ms var(--ease-out,ease-out) both}
+/* 핍 안내: 맞히면 깡충, 틀리면 갸웃 */
+.kids-root .kids-guide[data-feedback=correct] .kids-character{animation:play-pip-hop 800ms var(--ease-out,ease-out) 1}
+.kids-root .kids-guide[data-feedback=retry] .kids-character,.kids-root .kids-guide[data-feedback=help] .kids-character{animation:play-pip-tilt 700ms ease-in-out 1}
+@keyframes play-pip-tilt{0%,100%{rotate:0deg}30%{rotate:-8deg}65%{rotate:6deg}}
+/* 활동 초대: 카드가 들어오고 시작 단추가 부른다 */
+.kids-root .kids-invitation{animation:play-ghost-in var(--dur-3,320ms) var(--ease-out,ease-out) both}
+.kids-root .kids-invitation .kids-start:not(:disabled){animation:play-start-ring 2s ease-out .8s infinite}
+.kids-root .kids-invitation-art{animation:play-island-bob 3s ease-in-out infinite}
+/* 완주: 리본 · 별 차례로 · 핍 깡충 · 고를 단추 */
+.kids-root .kids-complete{position:relative;overflow:hidden}
+.kids-root .kids-complete>.play-burst{top:34%}
+.kids-root .play-complete-ribbon{display:inline-block;margin:0;padding:10px 34px;border-radius:999px;background:#ffd23f;color:#2a2070;font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:900;box-shadow:0 6px 0 #c99a12;animation:play-crown-in 560ms var(--ease-out,ease-out) 120ms both}
+.kids-root .kids-complete .kids-reward-stars svg[data-earned=true]{animation:play-ghost-star 420ms var(--ease-out,ease-out) both,play-star-twinkle 2.4s ease-in-out 1.6s infinite}
+.kids-root .kids-complete .kids-reward-stars svg:nth-child(2){animation-delay:260ms,1.8s}
+.kids-root .kids-complete .kids-reward-stars svg:nth-child(3){animation-delay:520ms,2s}
+.kids-root .kids-complete>.kids-character{animation:play-pip-hop 900ms var(--ease-out,ease-out) 700ms 2}
+.kids-root .kids-complete-tools>*{animation:play-deal 420ms var(--ease-out,ease-out) backwards}
+.kids-root .kids-complete-tools>*:nth-child(1){animation-delay:900ms}
+.kids-root .kids-complete-tools>*:nth-child(2){animation-delay:980ms}
+.kids-root .kids-complete-tools>*:nth-child(3){animation-delay:1060ms}
+@media (hover:hover){.kids-root .kids-complete-tools>*:hover{transform:translateY(-4px)}}
+/* 한 번 더: 진행 점 */
+.kids-root .play-once-dots{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle}
+.kids-root .play-once-dots i{width:14px;height:14px;border-radius:50%;background:#ffffff55;border:2px solid #ffd23f}
+.kids-root .play-once-dots i[data-state=done]{background:#ffd23f;animation:play-dot-pop 360ms var(--ease-out,ease-out) both}
+.kids-root .play-once-dots i[data-state=now]{background:#fff;animation:play-dot-now 1.6s ease-in-out infinite}
+.kids-root .play-review-title{display:inline-flex;align-items:center;padding:6px 16px;border-radius:999px;background:#ff4f8b;color:#fff;font-weight:900;box-shadow:0 4px 0 #b52a5e}
+/* 불러오는 동안: 핍이 둥실 + 점 세 개 */
+.kids-root .kids-loading>.kids-character{animation:play-island-bob 2.4s ease-in-out infinite}
+.kids-root .kids-loading::after{content:"";width:12px;height:12px;border-radius:50%;background:#7b3fe4;box-shadow:22px 0 0 #ff4f8b,44px 0 0 #ffd23f;translate:-22px 0;animation:play-load-dots 1s ease-in-out infinite}
+@keyframes play-load-dots{0%,100%{opacity:.35}50%{opacity:1}}
+/* 놀이터 메뉴: 묶음 제목과 타일이 차례로 */
+.kids-root .play-game-group{animation:play-ghost-in 360ms var(--ease-out,ease-out) both}
+.kids-root .play-game-group:nth-child(2){animation-delay:90ms}
+.kids-root .play-game-group:nth-child(3){animation-delay:180ms}
+.kids-root .play-game-named{animation:play-deal 380ms var(--ease-out,ease-out) backwards}
+.kids-root .play-game-named:nth-child(2){animation-delay:60ms}.kids-root .play-game-named:nth-child(3){animation-delay:120ms}.kids-root .play-game-named:nth-child(4){animation-delay:180ms}.kids-root .play-game-named:nth-child(n+5){animation-delay:240ms}
+/* 결과: 늘었어요 배지가 통 */
+.kids-root .play-ghost-better{animation:play-crown-in 520ms var(--ease-out,ease-out) 600ms both}
+.kids-root .play-ghost-num{animation:play-dot-pop 420ms var(--ease-out,ease-out) 500ms both}
+/* 홈: 코스 카드 · 하단 타일이 차례로 */
+.kids-root .kids-course-card{animation:play-deal 420ms var(--ease-out,ease-out) backwards}
+.kids-root .kids-course-card:nth-child(2){animation-delay:70ms}.kids-root .kids-course-card:nth-child(3){animation-delay:140ms}.kids-root .kids-course-card:nth-child(4){animation-delay:210ms}.kids-root .kids-course-card:nth-child(n+5){animation-delay:280ms}
+.kids-root .play-dock-place{animation:play-deal 380ms var(--ease-out,ease-out) backwards}
+.kids-root .play-dock-place:nth-child(2){animation-delay:60ms}.kids-root .play-dock-place:nth-child(3){animation-delay:120ms}.kids-root .play-dock-place:nth-child(4){animation-delay:180ms}.kids-root .play-dock-place:nth-child(n+5){animation-delay:240ms}
+/* 스티커는 도장 찍듯, 새 편지는 「새!」, 친구 카드는 뒤집히듯 */
+.kids-root .play-space-sticker{animation:play-stamp 460ms var(--ease-out,ease-out) backwards}
+.kids-root .play-space-sticker:nth-child(2){animation-delay:80ms}.kids-root .play-space-sticker:nth-child(3){animation-delay:160ms}.kids-root .play-space-sticker:nth-child(n+4){animation-delay:240ms}
+@keyframes play-stamp{0%{transform:scale(1.6);opacity:0}60%{transform:scale(.92);opacity:1}100%{transform:none}}
+.kids-root .play-mail{position:relative}
+.kids-root .play-mail[data-opened="false"]::after{content:"새!";position:absolute;top:-10px;right:-10px;padding:4px 10px;border-radius:999px;background:#ff4f8b;color:#fff;font-weight:900;font-size:1rem;box-shadow:0 3px 0 #b52a5e}
+.kids-root .play-friend{animation:play-flip-in 480ms var(--ease-out,ease-out) backwards}
+.kids-root .play-friend:nth-child(2){animation-delay:70ms}.kids-root .play-friend:nth-child(3){animation-delay:140ms}.kids-root .play-friend:nth-child(n+4){animation-delay:210ms}
+@keyframes play-flip-in{from{transform:perspective(600px) rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .kids-root :is(.kids-invitation,.play-complete-ribbon,.kids-complete .kids-reward-stars svg,.kids-complete-tools>*,.play-game-group,.play-game-named,.play-ghost-better,.play-ghost-num,.kids-course-card,.play-dock-place,.play-space-sticker,.play-friend,.play-once-dots i){animation:play-ghost-fade 240ms linear both!important}
+  .kids-root :is(.kids-activity-trail [data-active=true],.kids-guide .kids-character,.kids-invitation .kids-start,.kids-invitation-art,.kids-complete>.kids-character,.kids-loading>.kids-character,.kids-loading::after){animation:none!important}
+  .kids-root .kids-complete-tools>*:hover{transform:none}
+}
+html[data-reduced-motion=on] .kids-root :is(.kids-invitation,.play-complete-ribbon,.kids-complete .kids-reward-stars svg,.kids-complete-tools>*,.play-game-group,.play-game-named,.play-ghost-better,.play-ghost-num,.kids-course-card,.play-dock-place,.play-space-sticker,.play-friend,.play-once-dots i){animation:play-ghost-fade 240ms linear both!important}
+html[data-reduced-motion=on] .kids-root :is(.kids-activity-trail [data-active=true],.kids-guide .kids-character,.kids-invitation .kids-start,.kids-invitation-art,.kids-complete>.kids-character,.kids-loading>.kids-character,.kids-loading::after){animation:none!important}
+html[data-reduced-motion=on] .kids-root .kids-complete-tools>*:hover{transform:none}
