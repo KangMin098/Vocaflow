@@ -162,10 +162,10 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     </section>
     <footer className="kids-home-footer">{expansion ? <PlayExpansionHub key={expansion.childId} bindings={expansion} books={libraryBooks ?? []} play={src => void play(src)} stop={stop} onBook={openBook} onRoom={() => { stop(); if (canFree) setRoom(true) }} onAdult={openAdult} canFree={canFree} audioRecovery={recovery} playingAudio={playing ? activeSrc : null} audioPosition={position} /> : <KidsHomeDock course={course} libraryCover={hasLibrary ? library?.[0].activity.pages[0].image : undefined} bookDisabled={!canFree} rewardsEnabled={!!rewards} onBook={openBook} onRoom={() => { stop(); if (canFree) setRoom(true); else void play('/kids/media/curriculum/time-goodbye.wav') }} onAdult={openAdult} />}<p className="kids-sr">{course ? known ? '아이 프로필에 이어할 위치가 저장돼요' : '보호자와 프로필을 골라 주세요' : '보호자와 함께 기다려 주세요'}</p></footer>
     {!bookOpen && !room && !libraryOpen && recovery}
-    {libraryOpen && libraryBooks && <PlayLibrary originals={originals} expansion={expansion} bookReadCounts={rewardState?.report.bookReadCounts} books={libraryBooks} canRead={canFree} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }} stop={stop} onClose={() => { stop(); setLibraryOpen(false) }} audioRecovery={recovery} />}
+    {libraryOpen && libraryBooks && <PlayLibrary playingAudio={playing ? activeSrc : null} audioPosition={position} originals={originals} expansion={expansion} bookReadCounts={rewardState?.report.bookReadCounts} books={libraryBooks} canRead={canFree} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }} stop={stop} onClose={() => { stop(); setLibraryOpen(false) }} audioRecovery={recovery} />}
     {gate && <KidsParentGate onClose={() => setGate(false)} onPass={() => { setGate(false); setAdult(true); refreshRewards(); track({ name: 'kids_action', props: { action: 'adult_open', activity: 'none' } }) }} />}
     {adult && <AdultDialog profiles={profiles} onClose={() => setAdult(false)} onSelect={onSelectProfile} onCreate={onCreateProfile} reason={availability.reason} guardian={<>{rewards && profile && <KidsGuardian key={profile.id} profileId={profile.id} profileName={profile.name} state={rewardState ?? null} onSetLimit={rewards.onSetLimit} onReload={rewards.onReload} onChange={changed} onInteraction={familyAction} />}{expansion && <PlayGuardianExpansion key={expansion.childId} bindings={expansion} rewards={rewardState} childName={profile?.name} />}</>} />}
-    {bookOpen && book && <KidsBookReplay stopAudio={stop} audioRecovery={failed ? <AudioRecovery onRetry={retry} /> : null} activity={book} play={src => void play(src)} onClose={() => { stop(); setBookOpen(false) }} onBookBegin={rewards?.onBookBegin} onBookPage={rewards?.onBookPage ? bookPage : undefined} />}
+    {bookOpen && book && <KidsBookReplay playingAudio={playing ? activeSrc : null} audioPosition={position} stopAudio={stop} audioRecovery={failed ? <AudioRecovery onRetry={retry} /> : null} activity={book} play={src => void play(src)} onClose={() => { stop(); setBookOpen(false) }} onBookBegin={rewards?.onBookBegin} onBookPage={rewards?.onBookPage ? bookPage : undefined} />}
     {room && (rewards && profile ? <KidsRoom audioRecovery={recovery} key={profile.id} profileId={profile.id} timeReached={!!budget?.limitReached} state={rewardState ?? null} onPurchase={rewards.onPurchase} onEquip={rewards.onEquip} onReload={rewards.onReload} onChange={changed} onClose={() => { stop(); setRoom(false) }} play={src => void play(src)} audio={roomAudio} onInteraction={familyAction} /> : <KidsRoomPreview complete={complete} onClose={() => setRoom(false)} />)}
   </main>
 }
@@ -247,7 +247,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
 
 
 export function KidsComplete({ course, onBookBegin, onBookPage }: { course: KidsCourse } & BookBindings) {
-  const { play, stop, retry, failed } = useKidsAudio()
+  const { play, stop, retry, failed, playing, activeSrc, position } = useKidsAudio()
   const usage = useKidsUsage()
   const canFree = !usage.enabled || (!usage.failed && !!usage.budget?.mayStartFreeActivity)
   const [bookOpen, setBookOpen] = useState(false)
@@ -264,7 +264,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage }: { course: Kids
       {book && <button className="kids-button kids-complete-choice" data-destination="book" disabled={!canFree} aria-label="그림책 다시 읽기" onClick={() => { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><span className="kids-complete-book-cover" aria-hidden="true"><Image src={book.pages[0].image} alt="" width={160} height={100} /><BookOpen size={40} /></span></button>}
       <a className="kids-button kids-complete-choice" data-destination="home" href={PLAY_APP_PATH} aria-label="섬으로 돌아가기"><Home size={40} /></a>
     </div>
-    {bookOpen && book && <KidsBookReplay stopAudio={stop} audioRecovery={failed ? <AudioRecovery onRetry={retry} /> : null} activity={book} play={src => void play(src)} onClose={() => { stop(); setBookOpen(false) }} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
+    {bookOpen && book && <KidsBookReplay playingAudio={playing ? activeSrc : null} audioPosition={position} stopAudio={stop} audioRecovery={failed ? <AudioRecovery onRetry={retry} /> : null} activity={book} play={src => void play(src)} onClose={() => { stop(); setBookOpen(false) }} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
   </main>
 }
 

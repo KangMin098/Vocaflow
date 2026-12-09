@@ -21,7 +21,7 @@ export interface PlayLibraryBook {
   onPage?: (readId: string, page: number) => Promise<void | KidsRewardsState>
 }
 
-export function PlayLibrary({ books, originals = [], canRead, play, stop, onClose, audioRecovery, expansion, bookReadCounts = {} }: { books: PlayLibraryBook[]; originals?: PlayOriginalBook[]; canRead: boolean; play: (src: string) => void; stop: () => void; onClose: () => void; audioRecovery?: ReactNode; expansion?: PlayExpansionBindings; bookReadCounts?: Record<string,number> }) {
+export function PlayLibrary({ books, originals = [], canRead, play, stop, onClose, audioRecovery, expansion, bookReadCounts = {}, playingAudio, audioPosition }: { playingAudio?: string | null; audioPosition?: () => number; books: PlayLibraryBook[]; originals?: PlayOriginalBook[]; canRead: boolean; play: (src: string) => void; stop: () => void; onClose: () => void; audioRecovery?: ReactNode; expansion?: PlayExpansionBindings; bookReadCounts?: Record<string,number> }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [selected, setSelected] = useState<PlayLibraryBook | null>(null)
   const [mode, setMode] = useState<'listen' | 'read_aloud'>('listen')
@@ -58,6 +58,6 @@ export function PlayLibrary({ books, originals = [], canRead, play, stop, onClos
       {error&&<p role="alert">즐겨찾기를 저장하지 못했어요. 같은 하트를 다시 눌러요.</p>}
       {!selected && audioRecovery}
     </dialog>
-    {currentBook && (mode === 'read_aloud' ? <PlayReadAloud key={`${currentBook.courseId}:${currentBook.revision}`} activity={currentBook.activity} canRead={canRead} play={play} stop={stop} onClose={() => { stop(); setSelected(null) }} audioRecovery={audioRecovery} /> : <KidsBookReplay key={`${currentBook.courseId}:${currentBook.revision}`} activity={currentBook.activity} play={play} stopAudio={stop} onClose={() => { stop(); setSelected(null) }} onBookBegin={currentBook.onBegin} onBookPage={currentBook.onPage ? async (readId, page) => { await currentBook.onPage!(readId, page) } : undefined} audioRecovery={audioRecovery} />)}
+    {currentBook && (mode === 'read_aloud' ? <PlayReadAloud key={`${currentBook.courseId}:${currentBook.revision}`} activity={currentBook.activity} canRead={canRead} play={play} stop={stop} onClose={() => { stop(); setSelected(null) }} audioRecovery={audioRecovery} /> : <KidsBookReplay key={`${currentBook.courseId}:${currentBook.revision}`} activity={currentBook.activity} play={play} stopAudio={stop} playingAudio={playingAudio} audioPosition={audioPosition} onClose={() => { stop(); setSelected(null) }} onBookBegin={currentBook.onBegin} onBookPage={currentBook.onPage ? async (readId, page) => { await currentBook.onPage!(readId, page) } : undefined} audioRecovery={audioRecovery} />)}
   </>
 }

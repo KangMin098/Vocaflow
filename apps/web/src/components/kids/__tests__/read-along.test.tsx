@@ -5,6 +5,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { activeToken, lineTokens, validReadAlong } from '../activities/readAlong'
 import { KidsActivityView } from '../Activities'
+import { KidsBookReplay } from '../KidsJourney'
 import type { KidsActivity, KidsWord } from '../contracts'
 
 const sun = { word: 'sun', ko: '해', kind: 'shape', value: 'sun', audio: '/kids/media/t/sun.wav' } as unknown as KidsWord
@@ -43,5 +44,16 @@ describe('BookActivity read-along', () => {
     expect(host.querySelector('[data-lit=true]')?.textContent?.trim()).toBe('moon.')
     expect(host.querySelector('[aria-label="moon 듣기"]')?.getAttribute('data-active')).toBe('true')
     expect(host.querySelector('[aria-label="sun 듣기"]')?.getAttribute('data-active')).toBe('false')
+  })
+})
+
+describe('KidsBookReplay read-along (library · replay · magazine)', () => {
+  it('passes the playing audio and position through to the book page', async () => {
+    vi.stubGlobal('requestAnimationFrame', () => 0); vi.stubGlobal('cancelAnimationFrame', () => undefined)
+    HTMLDialogElement.prototype.showModal ??= function () { this.setAttribute('open', '') }
+    const page = { image: '/kids/media/t/p.webp', imageAlt: '장면', audio: '/kids/media/t/p.wav', words: [sun, moon], hotspots: [{ wordIndex: 0, x: 25, y: 50 }, { wordIndex: 1, x: 75, y: 50 }], line }
+    const activity = { id: 'b', kind: 'book', instruction: 'x', instructionAudio: '/kids/media/t/i.wav', pages: [page] } as unknown as Extract<KidsActivity, { kind: 'book' }>
+    await act(async () => root.render(<KidsBookReplay activity={activity} play={vi.fn()} onClose={vi.fn()} playingAudio={page.audio} audioPosition={() => 0.5} />))
+    expect(host.querySelector('[data-lit=true]')?.textContent?.trim()).toBe('sun')
   })
 })

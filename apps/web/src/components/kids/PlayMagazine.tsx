@@ -14,7 +14,7 @@ import { track } from '@/lib/analytics/client'
 import './play-magazine.css'
 
 const visit = () => track({ name: 'kids_action', props: { action: 'magazine_select', activity: 'none' } })
-export function PlayMagazine({ issue, books, play, stop, onClose, onGuardian, audioRecovery, canStart = true, stories = PLAY_STORIES }: { stories?: readonly PlayStory[]; issue: Extract<Magazine, { available: true }>; books: PlayLibraryBook[]; play: (src: string) => void; stop: () => void; onClose: () => void; onGuardian: () => void; audioRecovery?: ReactNode; canStart?: boolean }) {
+export function PlayMagazine({ issue, books, play, stop, onClose, onGuardian, audioRecovery, canStart = true, stories = PLAY_STORIES, playingAudio, audioPosition }: { playingAudio?: string | null; audioPosition?: () => number; stories?: readonly PlayStory[]; issue: Extract<Magazine, { available: true }>; books: PlayLibraryBook[]; play: (src: string) => void; stop: () => void; onClose: () => void; onGuardian: () => void; audioRecovery?: ReactNode; canStart?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null), callbacks = useRef({ stop }); callbacks.current = { stop }
   const [selected, setSelected] = useState<'story' | 'chant' | string | null>(null)
   const [capturing, setCapturing] = useState(false), [failedImages, setFailedImages] = useState<string[]>([])
@@ -49,7 +49,7 @@ export function PlayMagazine({ issue, books, play, stop, onClose, onGuardian, au
     </div>}
     {selected === 'story' && story && <PlayStoryTheater key={`${story.id}:${story.publicationHash ?? "legacy"}`} story={story} captionWordPlayback={story.captionWordPlayback} play={play} stop={stop} onExit={back} onCaptureChange={captureChanged} />}
     {selected === 'chant' && <section className="play-magazine-activity"><KidsActivityView activity={{ id: `${issue.id}-chant`, kind: 'chant', words: issue.words, instruction: '박자에 맞춰 소리를 따라 말해요.', instructionAudio: '/kids/media/expansion/space-chant.wav' }} play={play} stopAudio={stop} onComplete={back} /></section>}
-    {book && <KidsBookReplay key={`${book.courseId}:${book.revision}`} activity={book.activity} play={play} stopAudio={stop} onClose={back} onBookBegin={book.onBegin} onBookPage={book.onPage ? async (readId, page) => { await book.onPage!(readId, page) } : undefined} audioRecovery={audioRecovery} />}
+    {book && <KidsBookReplay key={`${book.courseId}:${book.revision}`} activity={book.activity} play={play} stopAudio={stop} playingAudio={playingAudio} audioPosition={audioPosition} onClose={back} onBookBegin={book.onBegin} onBookPage={book.onPage ? async (readId, page) => { await book.onPage!(readId, page) } : undefined} audioRecovery={audioRecovery} />}
     {!book && audioRecovery}
   </dialog>
 }
