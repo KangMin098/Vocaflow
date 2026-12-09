@@ -2,7 +2,7 @@
 'use client'
 /* eslint-disable @next/next/no-img-element -- Published local story art retains its full authored aspect ratio. */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, BookOpen, Check, Ear, Fish, Grid2X2, Heart, Images, Mail, Mic, Music2, Newspaper, Puzzle, RotateCcw, ScanText, AudioLines, BookType, GalleryHorizontal, FolderTree, Blocks, Replace, Shapes, Spline, TextCursorInput, Sparkles, SpellCheck, SpellCheck2, Sun, Volume2, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, Check, Ear, Fish, Grid2X2, Heart, Images, Mail, Mic, Music2, Newspaper, Puzzle, RotateCcw, ScanText, AudioLines, BookType, GalleryHorizontal, FolderTree, CircleDot, Blocks, Replace, Shapes, Spline, TextCursorInput, Sparkles, SpellCheck, SpellCheck2, Sun, Volume2, X } from 'lucide-react'
 import { KidsFigure } from './KidsFigure'
 import { KidsActivityView } from './Activities'
 import { reviewActivity } from './PlayReview'
@@ -10,6 +10,7 @@ import { PlayStoryTheater } from './PlayStoryTheater'
 import { PLAY_STORIES, playStoryWordsAllowed, type PlayStory } from '@/lib/play-content/stories'
 import type { KidsActivity, KidsUnit, KidsWord } from './contracts'
 import { projectPlayChantUnits } from '@/lib/play-content/chants'
+import { SIGHT_WORD_LIST, sightPopActivity } from '@/lib/play-content/sight-words'
 import { wordSortActivity, letterTilesActivity, missingLetterActivity, oddOneOutActivity, readMatchActivity, sentenceBuildActivity, wordChangeActivity, readPickActivity, rhymeMatchActivity, sceneOrderActivity, sentenceBlankActivity, sentencePictureActivity, spellPickActivity } from '@/lib/play-content/letter-frames'
 import { PlayChantLibrary } from './PlayChantLibrary'
 import { PlayGhostRun } from './PlayGhostRun'
@@ -71,7 +72,7 @@ export function scenePractice(books: readonly PlayLibraryBook[], limit = 5): Kid
   return out
 }
 
-type DrillMode = 'sentence-picture' | 'scene-order' | 'sentence-blank' | 'rhyme-match' | 'odd-one-out' | 'sentence-build' | 'read-match' | 'word-sort'
+type DrillMode = 'sentence-picture' | 'scene-order' | 'sentence-blank' | 'rhyme-match' | 'odd-one-out' | 'sentence-build' | 'read-match' | 'word-sort' | 'sight-pop'
 /** 놀이터 문장·이야기 놀이 묶음(각 최대 5장). 책 장면은 wordArt 쪽을 빼고, 빈칸은 문장(line)이 있는 쪽만. 기록·별 없음. */
 export function drillPractice(books: readonly PlayLibraryBook[], words: readonly KidsWord[], limit = 5): Record<DrillMode, KidsActivity[]> {
   const scenic = (page: PlayLibraryBook['activity']['pages'][number]) => !page.wordArt
@@ -82,7 +83,9 @@ export function drillPractice(books: readonly PlayLibraryBook[], words: readonly
   const build = books.flatMap(book => book.activity.pages).map((page, index) => sentenceBuildActivity(page, `playground-build-${index}`, guide('theater'))).flatMap(item => item ? [item as KidsActivity] : []).slice(0, limit)
   const match = Array.from({ length: Math.min(limit, Math.floor(words.length / 3)) }, (_, index) => readMatchActivity(words.slice(index * 3, index * 3 + 3), `playground-match-${index}`, guide('games'))).flatMap(item => item ? [item as KidsActivity] : [])
   const sort = [...new Map(Array.from({ length: limit * 2 }, (_, index) => wordSortActivity(words, `sort-${index}`, `playground-sort-${index}`, guide('games'))).flatMap(item => item ? [[item.groups.map(group => group.id).join(), item] as const] : [])).values()].slice(0, limit).map((item, index) => ({ ...item, id: `playground-sort-${index}` }) as KidsActivity)
-  return { 'word-sort': sort, 'sentence-build': build, 'read-match': match, 'sentence-picture': scenePractice(books, limit), 'scene-order': order, 'sentence-blank': blank, 'rhyme-match': rhyme, 'odd-one-out': odd }
+  // 소리가 확인된 자주 쓰는 낱말만(목록이 비면 놀이가 나오지 않는다)
+  const sight = SIGHT_WORD_LIST.slice(0, limit).map((word, index) => sightPopActivity(word, SIGHT_WORD_LIST, `playground-sight-${index}`, guide('games'))).flatMap(item => item ? [item as KidsActivity] : [])
+  return { 'sight-pop': sight, 'word-sort': sort, 'sentence-build': build, 'read-match': match, 'sentence-picture': scenePractice(books, limit), 'scene-order': order, 'sentence-blank': blank, 'rhyme-match': rhyme, 'odd-one-out': odd }
 }
 const DRILLS: { mode: DrillMode; label: string; Icon: typeof Ear; min: number }[] = [
   { mode: 'sentence-picture', label: '이야기 듣고 그림 고르기 놀이', Icon: ScanText, min: 2 },
@@ -93,6 +96,7 @@ const DRILLS: { mode: DrillMode; label: string; Icon: typeof Ear; min: number }[
   { mode: 'sentence-build', label: '문장 조각 놀이', Icon: Blocks, min: 1 },
   { mode: 'read-match', label: '읽고 그림 잇기 놀이', Icon: Spline, min: 1 },
   { mode: 'word-sort', label: '낱말 분류 놀이', Icon: FolderTree, min: 1 },
+  { mode: 'sight-pop', label: '자주 쓰는 낱말 터뜨리기 놀이', Icon: CircleDot, min: 1 },
 ]
 
 export function PlaySpaces(props: PlaySpacesProps) {

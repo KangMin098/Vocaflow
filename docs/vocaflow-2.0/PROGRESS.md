@@ -15,11 +15,20 @@
 | --- | --- | --- | --- |
 | 유닛 | 30/180 | 16.7% | 150유닛 |
 | 하루 코스 | 150/900 | 16.7% | 750코스 |
-| 활동 틀 | 30/40 | 75.0% | 10종 |
+| 활동 틀 | 31/40 | 77.5% | 9종 |
 | 자체 그림 이야기 | 2/500 | 0.4% | 498편 |
 | 유닛 워크시트 | 60/360쪽 | 16.7% | 300쪽 |
 
 낱말 리듬 64묶음은 창작 노래 64곡으로, 주별 재선정은 원작 매거진 52호로, 코스 낱말 그림책은 독립 집필 그림책으로 합산하지 않는다. 검수 대기 중인 간식 이야기 개정 2는 기존 이야기의 제작 후보이며 새 발행 이야기로 합산하지 않는다. 실제 후보의 독립 내용/발음 검수·양방향 확인·로컬 발행 수용은 최신 사용자 결정에 따라 보류한다. §10의 6단계에는 섬 2~6과 위 수량 잔여가 남는다.
+
+## 2026-12-09 — 활동 틀 「자주 쓰는 낱말 터뜨리기」(소리 대기)
+
+- 틀 `sight-pop`: 소리를 듣고 그 낱말 풍선(4개 중 하나)을 누른다. 대상은 Dolch pre-primer 16낱말(a, the, and, is, I, see, can, go, to, my, we, you, it, in, look, here)이다. 그림이 없는 낱말이라 낱말 기억 증거로 쓰지 않는다. 활동 틀 30→31(코드 기준).
+- 소리 굽기는 챈트와 같은 설치 음성 스크립트를 쓰지만, 이 세션의 실행은 권한 확인에서 거부됐다. 앱 목록(`sight-words.json`)은 비어 있고, 목록이 비면 놀이는 나오지 않는다. 보호자/개발자가 다음 세 줄을 저장소 루트에서 실행하면 열린다.
+  1. `node --experimental-strip-types scripts/kids/sight-words.mts`
+  2. `powershell -NoProfile -File scripts/kids/chant-lines.ps1 -RequestFile scripts/kids/sight-words.request.json -OutputFile scripts/kids/sight-words.out.json`
+  3. `node --experimental-strip-types scripts/kids/sight-words.mts --write` — 실제 파일 해시가 굽기 결과와 같은 낱말만 목록에 넣는다.
+- CODE_DONE · 소리 EXTERNAL_PENDING · 실화면 미확인.
 
 ## 2026-12-09 — 활동 틀 「낱말 분류」 추가
 

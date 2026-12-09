@@ -20,6 +20,7 @@ export type KidsActivity =
   | (ActivityBase & { kind: 'letter-tiles'; target: KidsWord; tiles: KidsLetter[] })
   | (ActivityBase & { kind: 'spell-pick'; target: KidsWord; choices: string[]; answer: string })
   | (ActivityBase & { kind: 'sentence-picture'; audio: string; text?: string; choices: { image: string; imageAlt: string }[]; answer: string })
+  | (ActivityBase & { kind: 'sight-pop'; audio: string; bubbles: string[]; answer: string })
   | (ActivityBase & { kind: 'word-sort'; groups: { id: string; ko: string; example: KidsWord }[]; words: KidsWord[]; answer: string[] })
   | (ActivityBase & { kind: 'word-change'; from: KidsWord; target: KidsWord; index: number; choices: KidsLetter[]; answer: string })
   | (ActivityBase & { kind: 'sentence-build'; audio: string; text: string; pieces: string[]; shown: number[] })
@@ -67,7 +68,7 @@ export function activityWords(activity: KidsActivity): KidsWord[] {
   if (activity.kind === 'odd-one-out' || activity.kind === 'read-match') return activity.kind === 'odd-one-out' ? activity.choices : activity.words
   if (activity.kind === 'word-change') return [activity.from, activity.target]
   if (activity.kind === 'word-sort') return [...activity.groups.map(group => group.example), ...activity.words]
-  if (activity.kind === 'sentence-build') return []
+  if (activity.kind === 'sentence-build' || activity.kind === 'sight-pop') return []
   if (activity.kind === 'rhyme-match' || activity.kind === 'read-pick' || activity.kind === 'sentence-blank') return [activity.target, ...activity.choices]
   if (activity.kind === 'sentence-picture' || activity.kind === 'scene-order') return []
   if (activity.kind === 'case-match') return []
@@ -145,6 +146,10 @@ export function validWordSort(activity: Extract<KidsActivity, { kind: 'word-sort
   const examples = new Set(activity.groups.map(group => group.example.word))
   return activity.groups.length === 2 && new Set(ids).size === 2 && examples.size === 2 && activity.groups.every(group => /^[a-z]+$/.test(group.id) && group.ko.trim().length > 0) && activity.words.length >= 3 && activity.words.length <= 4 && uniqueWords(activity.words) && activity.words.every(word => !examples.has(word.word)) && activity.answer.length === activity.words.length && activity.answer.every(id => ids.includes(id)) && ids.every(id => activity.answer.includes(id))
 }
+/** 자주 쓰는 낱말 터뜨리기: 풍선 3~4개(서로 다른 낱말), 정답 포함, 소리는 검토된 파일. */
+export function validSightPop(activity: Extract<KidsActivity, { kind: 'sight-pop' }>): boolean {
+  return isKidsAsset(activity.audio) && activity.bubbles.length >= 3 && activity.bubbles.length <= 4 && new Set(activity.bubbles).size === activity.bubbles.length && activity.bubbles.every(word => /^[A-Za-z]{1,8}$/.test(word)) && activity.bubbles.includes(activity.answer)
+}
 /** 장면 순서: 서로 다른 장면 2~3개, 보이는 순서는 처음부터 맞춰져 있지 않다. */
 export function validSceneOrder(activity: Extract<KidsActivity, { kind: 'scene-order' }>): boolean {
   const count = activity.scenes.length
@@ -159,7 +164,7 @@ export function validSentenceBlank(activity: Extract<KidsActivity, { kind: 'sent
 }
 
 export function courseAssets(course: KidsCourse): string[] {
-  return [...new Set([course.welcomeAudio, course.completeAudio, ...course.activities.flatMap(activity => [activity.instructionAudio, ...activityWords(activity).flatMap(word => [word.audio, ...(word.picture ? [word.picture.src] : [])]), ...(activity.kind === 'trace' ? [activity.letterAudio] : activity.kind === 'initial' || activity.kind === 'final' ? activity.choices.map(choice => choice.audio) : activity.kind === 'case-match' ? [activity.letterAudio, ...activity.choices.map(choice => choice.audio)] : activity.kind === 'listen-color' ? activity.palette.map(color => color.audio) : activity.kind === 'book' ? activity.pages.flatMap(page => [page.image, page.audio]) : activity.kind === 'missing-letter' ? letterAudio(activity.choices) : activity.kind === 'letter-tiles' ? letterAudio(activity.tiles) : activity.kind === 'sentence-picture' ? [activity.audio, ...activity.choices.map(choice => choice.image)] : activity.kind === 'scene-order' ? activity.scenes.flatMap(scene => [scene.image, scene.audio]) : activity.kind === 'sentence-blank' || activity.kind === 'sentence-build' ? [activity.audio] : activity.kind === 'word-change' ? letterAudio(activity.choices) : [])])])]
+  return [...new Set([course.welcomeAudio, course.completeAudio, ...course.activities.flatMap(activity => [activity.instructionAudio, ...activityWords(activity).flatMap(word => [word.audio, ...(word.picture ? [word.picture.src] : [])]), ...(activity.kind === 'trace' ? [activity.letterAudio] : activity.kind === 'initial' || activity.kind === 'final' ? activity.choices.map(choice => choice.audio) : activity.kind === 'case-match' ? [activity.letterAudio, ...activity.choices.map(choice => choice.audio)] : activity.kind === 'listen-color' ? activity.palette.map(color => color.audio) : activity.kind === 'book' ? activity.pages.flatMap(page => [page.image, page.audio]) : activity.kind === 'missing-letter' ? letterAudio(activity.choices) : activity.kind === 'letter-tiles' ? letterAudio(activity.tiles) : activity.kind === 'sentence-picture' ? [activity.audio, ...activity.choices.map(choice => choice.image)] : activity.kind === 'scene-order' ? activity.scenes.flatMap(scene => [scene.image, scene.audio]) : activity.kind === 'sentence-blank' || activity.kind === 'sentence-build' ? [activity.audio] : activity.kind === 'word-change' ? letterAudio(activity.choices) : activity.kind === 'sight-pop' ? [activity.audio] : [])])])]
 }
 
 export function isKidsWordReady(word: KidsWord, safeWords: ReadonlySet<string>): boolean {
@@ -201,6 +206,7 @@ export function isCourseReady(course: KidsCourse, safeWords: ReadonlySet<string>
       case 'odd-one-out': return validOddOneOut(activity)
       case 'word-change': return validWordChange(activity)
       case 'word-sort': return validWordSort(activity)
+      case 'sight-pop': return validSightPop(activity)
       case 'sentence-build': return validSentenceBuild(activity)
       case 'read-match': return validReadMatch(activity)
       case 'read-pick': return activity.choices.length >= 2 && activity.choices.length <= 3 && uniqueWords(activity.choices) && activity.choices.some(word => word.word === activity.target.word)
@@ -215,7 +221,7 @@ export function isCourseReady(course: KidsCourse, safeWords: ReadonlySet<string>
 export function expectedActivityResponse(activity: KidsActivity): string[] | null {
   switch (activity.kind) {
     case 'listen': case 'listen-find': case 'listen-move': case 'word-find': return [activity.target.word]
-    case 'initial': case 'final': case 'case-match': case 'missing-letter': case 'spell-pick': case 'sentence-picture': case 'rhyme-match': case 'odd-one-out': case 'word-change': return [activity.answer]
+    case 'initial': case 'final': case 'case-match': case 'missing-letter': case 'spell-pick': case 'sentence-picture': case 'rhyme-match': case 'odd-one-out': case 'word-change': case 'sight-pop': return [activity.answer]
     case 'sentence-build': return activity.pieces
     case 'word-sort': return activity.answer
     case 'read-match': return activity.words.map(word => word.word)

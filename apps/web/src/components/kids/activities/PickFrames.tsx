@@ -211,3 +211,10 @@ export function WordSortActivity({ activity, play, onComplete, onFeedback }: Pro
     <div className="kids-response-dock">{done && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'word-sort', firstCorrect: firstPicks.current.every((value, index) => value === activity.answer[index]), assisted: helped.current, firstResponse: firstPicks.current })} />}</div>
   </div>
 }
+
+/** 자주 쓰는 낱말 터뜨리기(사이트 워드): 소리를 듣고 그 낱말 풍선을 누른다. 그림이 없는 낱말이라 소리가 단서다. 낱말 기억 증거가 아니다. */
+export function SightPopActivity({ activity, ...props }: Props & { activity: OfKind<'sight-pop'> }) {
+  return <PickScene {...props} id={activity.id} kind="sight-pop" className="kids-sight-pop" answer={activity.answer} promptAudio={activity.audio} instruction={activity.instruction}
+    prompt={<span className="kids-card-art" aria-hidden="true"><Ear size={56} /></span>}
+    options={activity.bubbles.map(word => ({ value: word, label: `풍선 ${word}`, content: <span className="kids-card-art kids-bubble" lang="en" aria-hidden="true">{word}</span> }))} />
+}

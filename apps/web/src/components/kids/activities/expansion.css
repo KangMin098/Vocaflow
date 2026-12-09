@@ -129,3 +129,6 @@
 .kids-sort-bin { min-inline-size: clamp(150px, 24vw, 240px); min-block-size: 150px; display: grid; gap: .5rem; justify-items: center; align-content: start; border-radius: 0 0 28px 28px; background: #f3e3c2; border: 4px solid #c99a5b; }
 .kids-sort-example { background: #fffaf0; border-radius: 50%; padding: .3rem; }
 .kids-sort-filled { display: flex; flex-wrap: wrap; gap: .2rem; justify-content: center; min-block-size: 48px; }
+
+/* 자주 쓰는 낱말 터뜨리기: 둥근 풍선 */
+.kids-bubble { display: grid; place-items: center; inline-size: clamp(110px, 16vw, 160px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, #ffd6e0 13% 100%); font-size: clamp(1.8rem, 4vw, 2.6rem); color: #2b2540; }
