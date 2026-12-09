@@ -119,3 +119,15 @@
 .kids-course[data-scene=listen] .kids-prompt { color:#173e59; }
 .kids-course[data-scene=listen] .kids-prompt .kids-card-art svg { color:#ff7a00; }
 .kids-root .kids-course .kids-choices .kids-answer[data-choice-state=out], .play-space .kids-course .kids-choices .kids-answer[data-choice-state=out] { outline:4px dashed #6b6258; outline-offset:-10px; }
+
+/* 놀이터 메뉴: 기술별 묶음 + 이름 있는 타일 */
+.kids-root .play-space .play-game-menu{display:flex;flex-direction:column;gap:18px;width:100%;overflow-y:auto}
+.kids-root .play-game-group{width:100%}
+.kids-root .play-game-group .play-space-cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.kids-root .play-game-group-title{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;color:#fff;font-size:1.35rem;font-weight:900}
+.kids-root .play-game-group-title small{font-size:.8rem;font-weight:800;color:#ffd23f}
+.kids-root .play-space .play-game-named{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:120px;padding:14px;text-align:left}
+.kids-root .play-game-name{font-size:1.15rem;font-weight:900;line-height:1.2}
+.kids-root .play-game-group[data-group="word"] .play-space-card:nth-child(n){background:#ff4f8b}
+.kids-root .play-game-group[data-group="letter"] .play-space-card:nth-child(n){background:#2f80ed}
+.kids-root .play-game-group[data-group="story"] .play-space-card:nth-child(n){background:#22b573}

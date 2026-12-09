@@ -87,16 +87,16 @@ export function drillPractice(books: readonly PlayLibraryBook[], words: readonly
   const sight = SIGHT_WORD_LIST.slice(0, limit).map((word, index) => sightPopActivity(word, SIGHT_WORD_LIST, `playground-sight-${index}`, guide('games'))).flatMap(item => item ? [item as KidsActivity] : [])
   return { 'sight-pop': sight, 'word-sort': sort, 'sentence-build': build, 'read-match': match, 'sentence-picture': scenePractice(books, limit), 'scene-order': order, 'sentence-blank': blank, 'rhyme-match': rhyme, 'odd-one-out': odd }
 }
-const DRILLS: { mode: DrillMode; label: string; Icon: typeof Ear; min: number }[] = [
-  { mode: 'sentence-picture', label: '이야기 듣고 그림 고르기 놀이', Icon: ScanText, min: 2 },
-  { mode: 'scene-order', label: '장면 순서 놀이', Icon: GalleryHorizontal, min: 1 },
-  { mode: 'sentence-blank', label: '빈칸 낱말 놀이', Icon: TextCursorInput, min: 1 },
-  { mode: 'rhyme-match', label: '라임 짝 놀이', Icon: AudioLines, min: 1 },
-  { mode: 'odd-one-out', label: '다른 하나 찾기 놀이', Icon: Shapes, min: 1 },
-  { mode: 'sentence-build', label: '문장 조각 놀이', Icon: Blocks, min: 1 },
-  { mode: 'read-match', label: '읽고 그림 잇기 놀이', Icon: Spline, min: 1 },
-  { mode: 'word-sort', label: '낱말 분류 놀이', Icon: FolderTree, min: 1 },
-  { mode: 'sight-pop', label: '자주 쓰는 낱말 터뜨리기 놀이', Icon: CircleDot, min: 1 },
+const DRILLS: { mode: DrillMode; label: string; name: string; group: 'word' | 'letter' | 'story'; Icon: typeof Ear; min: number }[] = [
+  { mode: 'sentence-picture', label: '이야기 듣고 그림 고르기 놀이', name: '듣고 그림 고르기', group: 'story', Icon: ScanText, min: 2 },
+  { mode: 'scene-order', label: '장면 순서 놀이', name: '장면 순서', group: 'story', Icon: GalleryHorizontal, min: 1 },
+  { mode: 'sentence-blank', label: '빈칸 낱말 놀이', name: '빈칸 낱말', group: 'story', Icon: TextCursorInput, min: 1 },
+  { mode: 'rhyme-match', label: '라임 짝 놀이', name: '라임 짝', group: 'letter', Icon: AudioLines, min: 1 },
+  { mode: 'odd-one-out', label: '다른 하나 찾기 놀이', name: '다른 하나', group: 'word', Icon: Shapes, min: 1 },
+  { mode: 'sentence-build', label: '문장 조각 놀이', name: '문장 조각', group: 'story', Icon: Blocks, min: 1 },
+  { mode: 'read-match', label: '읽고 그림 잇기 놀이', name: '읽고 잇기', group: 'story', Icon: Spline, min: 1 },
+  { mode: 'word-sort', label: '낱말 분류 놀이', name: '낱말 분류', group: 'word', Icon: FolderTree, min: 1 },
+  { mode: 'sight-pop', label: '자주 쓰는 낱말 터뜨리기 놀이', name: '낱말 터뜨리기', group: 'word', Icon: CircleDot, min: 1 },
 ]
 
 export function PlaySpaces(props: PlaySpacesProps) {
@@ -163,7 +163,31 @@ export function PlaySpaces(props: PlaySpacesProps) {
       {kind === 'words' && !word && find === null && groupWordsByUnit(uniqueWords, props.units, props.currentUnitId).map(group => <section key={group.id} className="play-word-group" aria-label={group.title || '내 단어'} data-current={group.id === props.currentUnitId || undefined}>{group.title && <h3 className="play-word-group-title">{group.title}</h3>}<div className="play-space-cards">{group.words.map(item => <button className="play-space-card" key={item.word} aria-label={`${item.ko} 낱말 카드`} onClick={() => { stop(); setWord(item); play(item.audio) }}><KidsFigure word={item} size={155} /><span className="play-word-label" lang="en" aria-hidden="true">{item.word}<Volume2 size={26} /></span></button>)}</div></section>)}
       {kind === 'words' && word && wordBookPages(books, word.word).length > 0 && <div className="play-word-pages" role="group" aria-label={`${word.ko} 책 속에서 만나기`}>{wordBookPages(books, word.word).map(page => <button type="button" key={page.key} className="play-word-page" aria-label={`책 속 장면 듣기: ${page.imageAlt}`} onClick={() => { stop(); play(page.audio) }}><img src={page.image} alt="" /><Volume2 size={28} aria-hidden="true" /></button>)}</div>}
       {kind === 'words' && word && <KidsActivityView key={word.word} activity={{ id: `dictionary-${word.word}`, kind: 'repeat', target: word, instruction: '듣고 말해 봐요. 내 목소리는 이 화면에서만 들어요.', instructionAudio: guide('words') }} play={play} stopAudio={stop} onComplete={back} />}
-      {kind === 'games' && !game && !letters && !drill && <div className="play-space-cards play-game-menu"><button className="play-space-card" aria-label="짝 뒤집기 놀이" onClick={() => { stop(); setGame('pairs') }}><Images size={90} /></button><button className="play-space-card" aria-label="낱말 낚시 놀이" onClick={() => { stop(); setGame('fishing') }}><Fish size={90} /></button><button className="play-space-card" aria-label="그림 빙고 놀이" onClick={() => { stop(); setGame('bingo') }}><Grid2X2 size={90} /></button>{letterWords.length >= 2 && <><button className="play-space-card play-letter-card" aria-label="빠진 글자 놀이" onClick={() => { stop(); startRun('missing-letter'); setLetters({ mode: 'missing-letter', step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: 'missing-letter' } }) }}><SpellCheck size={90} /></button><button className="play-space-card play-letter-card" aria-label="글자 타일 놀이" onClick={() => { stop(); startRun('letter-tiles'); setLetters({ mode: 'letter-tiles', step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: 'letter-tiles' } }) }}><Puzzle size={90} /></button><button className="play-space-card play-letter-card" aria-label="바른 철자 고르기 놀이" onClick={() => { stop(); startRun('spell-pick'); setLetters({ mode: 'spell-pick', step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: 'spell-pick' } }) }}><SpellCheck2 size={90} /></button><button className="play-space-card play-letter-card" aria-label="읽고 고르기 놀이" onClick={() => { stop(); startRun('read-pick'); setLetters({ mode: 'read-pick', step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: 'read-pick' } }) }}><BookType size={90} /></button>{changeWords.length >= 1 && <button className="play-space-card play-letter-card" aria-label="글자 바꿔 새 낱말 놀이" onClick={() => { stop(); startRun('word-change'); setLetters({ mode: 'word-change', step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: 'word-change' } }) }}><Replace size={90} /></button>}</>}{drills && DRILLS.filter(item => drills[item.mode].length >= item.min).map(({ mode, label, Icon: DrillIcon }) => <button key={mode} className="play-space-card play-letter-card" aria-label={label} onClick={() => { stop(); startRun(mode); setDrill({ mode, step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: mode } }) }}><DrillIcon size={90} /></button>)}</div>}
+      {kind === 'games' && !game && !letters && !drill && (() => {
+        const openLetter = (mode: LetterMode) => { stop(); startRun(mode); setLetters({ mode, step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: mode } }) }
+        const tiles: { key: string; group: 'word' | 'letter' | 'story'; name: string; label: string; Icon: typeof Ear; open: () => void }[] = [
+          { key: 'pairs', group: 'word', name: '짝 뒤집기', label: '짝 뒤집기 놀이', Icon: Images, open: () => { stop(); setGame('pairs') } },
+          { key: 'fishing', group: 'word', name: '낱말 낚시', label: '낱말 낚시 놀이', Icon: Fish, open: () => { stop(); setGame('fishing') } },
+          { key: 'bingo', group: 'word', name: '그림 빙고', label: '그림 빙고 놀이', Icon: Grid2X2, open: () => { stop(); setGame('bingo') } },
+          ...(letterWords.length >= 2 ? [
+            { key: 'missing-letter', group: 'letter' as const, name: '빠진 글자', label: '빠진 글자 놀이', Icon: SpellCheck, open: () => openLetter('missing-letter') },
+            { key: 'letter-tiles', group: 'letter' as const, name: '글자 타일', label: '글자 타일 놀이', Icon: Puzzle, open: () => openLetter('letter-tiles') },
+            { key: 'spell-pick', group: 'letter' as const, name: '바른 철자', label: '바른 철자 고르기 놀이', Icon: SpellCheck2, open: () => openLetter('spell-pick') },
+            { key: 'read-pick', group: 'letter' as const, name: '읽고 고르기', label: '읽고 고르기 놀이', Icon: BookType, open: () => openLetter('read-pick') },
+            ...(changeWords.length >= 1 ? [{ key: 'word-change', group: 'letter' as const, name: '글자 바꾸기', label: '글자 바꿔 새 낱말 놀이', Icon: Replace, open: () => openLetter('word-change') }] : []),
+          ] : []),
+          ...(drills ? DRILLS.filter(item => drills[item.mode].length >= item.min).map(item => ({ key: item.mode, group: item.group, name: item.name, label: item.label, Icon: item.Icon, open: () => { stop(); startRun(item.mode); setDrill({ mode: item.mode, step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: item.mode } }) } })) : []),
+        ]
+        const groups = [{ id: 'word', title: '낱말 놀이', sub: 'Words' }, { id: 'letter', title: '글자와 소리', sub: 'Letters' }, { id: 'story', title: '문장과 이야기', sub: 'Stories' }] as const
+        return <div className="play-game-menu">{groups.map(group => {
+          const list = tiles.filter(tile => tile.group === group.id)
+          if (!list.length) return null
+          return <section key={group.id} className="play-game-group" data-group={group.id} aria-label={group.title}>
+            <h3 className="play-game-group-title break-keep">{group.title}<small lang="en">{group.sub}</small></h3>
+            <div className="play-space-cards">{list.map(({ key, name, label, Icon: TileIcon, open }) => <button key={key} className="play-space-card play-game-named" aria-label={label} onClick={open}><TileIcon size={56} aria-hidden="true" /><span className="play-game-name break-keep" aria-hidden="true">{name}</span></button>)}</div>
+          </section>
+        })}</div>
+      })()}
       {kind === 'games' && drill && drills && (drill.step < drills[drill.mode].length ? <div className="kids-world kids-course play-letter-play" data-scene="listen"><PlayCombo count={combo} /><KidsActivityView key={`${drill.mode}-${drill.step}`} activity={fit(drills[drill.mode][drill.step])} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setDrill({ ...drill, step: drill.step + 1 }) }} /></div> : <PlayGhostRun mode={drill.mode} run={{ got: points, total: drills[drill.mode].length }} done="다 했어요!" />)}
       {kind === 'games' && letters && (letters.step < runWords.length ? <div className="kids-world kids-course play-letter-play" data-scene="listen"><PlayCombo count={combo} /><KidsActivityView key={`${letters.mode}-${letters.step}`} activity={fit(letterPractice(letters.mode, runWords[letters.step], letters.step, knownWords, uniqueWords))} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setLetters({ ...letters, step: letters.step + 1 }) }} /></div> : <PlayGhostRun mode={letters.mode} run={{ got: points, total: runWords.length }} done="다 만들었어요!" />)}
       {kind === 'games' && game && uniqueWords.length >= 2 && <ExposureGame key={game} kind={game} words={uniqueWords.slice(0, 4)} play={play} />}
