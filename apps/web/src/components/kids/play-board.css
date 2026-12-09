@@ -76,3 +76,12 @@
 .kids-home.play-board .play-practice-launchers{left:0}
 .kids-home.play-board .play-practice-launchers .kids-button{width:104px;min-width:104px;height:76px;padding:8px 14px 8px 12px;border-radius:0 999px 999px 0;font:800 18px/1.15 ui-rounded,'Arial Rounded MT Bold',sans-serif;word-break:keep-all;justify-content:flex-start;text-align:left}
 .kids-home.play-board .play-practice-launchers .kids-button:last-child{background:#1f9bd1}
+/* 세로(iPad 세로): 연습 탭·도구 탭이 머리띠와 1번 카드를 가리지 않게 보드 위 한 줄로 */
+@media(orientation:portrait){
+  .kids-home.play-board .kids-island{margin-top:78px}
+  .kids-home.play-board .play-practice-launchers{top:134px;left:16px;display:flex;gap:10px}
+  .kids-home.play-board .play-practice-launchers .kids-button{width:auto;min-width:0;height:60px;min-height:60px;padding:6px 16px;border-radius:999px;gap:6px;flex-direction:row}
+  .kids-home.play-board .play-practice-launchers .kids-button br{display:none}
+  .kids-home.play-board .play-world-tools{top:134px;right:16px;left:auto;gap:8px}
+  .kids-home.play-board .play-world-tools .kids-button{width:60px;min-width:60px;height:60px;min-height:60px;border-radius:999px}
+}
