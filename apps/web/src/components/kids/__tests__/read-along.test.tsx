@@ -3,25 +3,25 @@
 import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { activeCue, lineTokens, validReadAlong } from '../activities/readAlong'
+import { activeToken, lineTokens, validReadAlong } from '../activities/readAlong'
 import { KidsActivityView } from '../Activities'
 import type { KidsActivity, KidsWord } from '../contracts'
 
 const sun = { word: 'sun', ko: '해', kind: 'shape', value: 'sun', audio: '/kids/media/t/sun.wav' } as unknown as KidsWord
 const moon = { word: 'moon', ko: '달', kind: 'shape', value: 'moon', audio: '/kids/media/t/moon.wav' } as unknown as KidsWord
-const line = { text: 'The sun and the moon.', cues: [{ wordIndex: 0, at: 0.4 }, { wordIndex: 1, at: 1.2 }] }
+const line = { text: 'The sun and the moon.', cues: [0.1, 0.4, 0.8, 1.0, 1.2] }
 
 describe('read-along data', () => {
-  it('accepts ordered cues for words that are in the sentence', () => {
-    expect(validReadAlong(line, [sun, moon])).toBe(true)
-    expect(validReadAlong({ ...line, cues: [{ wordIndex: 1, at: 1 }, { wordIndex: 0, at: 0.5 }] }, [sun, moon])).toBe(false)
-    expect(validReadAlong({ ...line, text: 'Only the sun.' }, [sun, moon])).toBe(false)
-    expect(validReadAlong({ ...line, cues: [{ wordIndex: 2, at: 0 }] }, [sun, moon])).toBe(false)
+  it('accepts one rising start time per word', () => {
+    expect(validReadAlong(line)).toBe(true)
+    expect(validReadAlong({ ...line, cues: [0.1, 0.4, 0.3, 1.0, 1.2] })).toBe(false)
+    expect(validReadAlong({ ...line, cues: [0.1, 0.4] })).toBe(false)
+    expect(validReadAlong({ ...line, text: ' ' })).toBe(false)
   })
   it('finds the word being read at a playback position', () => {
-    expect(activeCue(line.cues, 0.1)).toBeNull()
-    expect(activeCue(line.cues, 0.5)).toBe(0)
-    expect(activeCue(line.cues, 3)).toBe(1)
+    expect(activeToken(line.cues, 0)).toBeNull()
+    expect(activeToken(line.cues, 0.5)).toBe(1)
+    expect(activeToken(line.cues, 3)).toBe(4)
     expect(lineTokens('moon.').map(t => t.key)).toEqual(['moon'])
   })
 })

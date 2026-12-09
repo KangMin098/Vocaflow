@@ -5,7 +5,7 @@ import { ArrowRight, Ear, RotateCcw, Volume2 } from 'lucide-react'
 import { KidsFigure as Figure } from '../KidsFigure'
 import { Next } from './Next'
 import type { KidsActivityProps as Props, OfKind } from './types'
-import { activeCue, lineTokens } from './readAlong'
+import { activeToken, lineTokens } from './readAlong'
 
 export function BookActivity({ activity, play, stopAudio, onComplete, onBookBegin, onBookPage, playingAudio, audioPosition }: Props & { activity: OfKind<'book'> }) {
   const [page, setPage] = useState(0)
@@ -42,17 +42,18 @@ export function BookActivity({ activity, play, stopAudio, onComplete, onBookBegi
   useEffect(() => { const epoch = generation.current; if (callbacks.current.onBookBegin) void begin().then(() => { if (epoch === generation.current) setReady(true) }).catch(() => { if (epoch === generation.current) setSaveError(true) }) }, [begin])
   const current = activity.pages[page]
   // 따라 읽기: 이 쪽 낭독이 재생되는 동안 정렬 데이터의 시작 초를 따라 낱말을 비춘다.
-  const [cueWord, setCueWord] = useState<number | null>(null)
+  const [cueToken, setCueToken] = useState<number | null>(null)
   const narrating = Boolean(current.line && audioPosition && playingAudio === current.audio)
   useEffect(() => {
-    if (!narrating || !current.line || !audioPosition) { setCueWord(null); return }
+    if (!narrating || !current.line || !audioPosition) { setCueToken(null); return }
     const cues = current.line.cues
     let frame = 0
-    const tick = () => { setCueWord(activeCue(cues, audioPosition())); frame = requestAnimationFrame(tick) }
+    const tick = () => { setCueToken(activeToken(cues, audioPosition())); frame = requestAnimationFrame(tick) }
     tick()
     return () => cancelAnimationFrame(frame)
   }, [narrating, current, audioPosition])
-  const litWord = cueWord === null ? null : current.words[cueWord]?.word.toLowerCase() ?? null
+  const tokens = current.line ? lineTokens(current.line.text) : []
+  const litKey = narrating && cueToken !== null ? tokens[cueToken]?.key ?? null : null
   function turnPage(next: number) { stopAudio?.(); currentPage.current = next; setActiveWord(null); setPage(next) }
   const savingRef = useRef(false)
   async function forward() {
@@ -77,9 +78,9 @@ export function BookActivity({ activity, play, stopAudio, onComplete, onBookBegi
       {/* Authored local illustrations keep their intrinsic ratio. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={current.image} alt={current.imageAlt} />
-      {current.hotspots.map((spot, index) => <button key={index} className={`kids-book-hotspot ${current.wordArt ? 'kids-book-word-card' : ''}`} data-active={activeWord === index || (cueWord !== null && spot.wordIndex === cueWord)} style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => { setActiveWord(index); play(current.words[spot.wordIndex].audio) }} aria-label={`${current.words[spot.wordIndex].word} 듣기`}>{current.wordArt && <Figure word={current.words[spot.wordIndex]} size={128} />}<Volume2 size={34} aria-hidden="true" /></button>)}
+      {current.hotspots.map((spot, index) => <button key={index} className={`kids-book-hotspot ${current.wordArt ? 'kids-book-word-card' : ''}`} data-active={activeWord === index || (litKey !== null && current.words[spot.wordIndex].word.toLowerCase() === litKey)} style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => { setActiveWord(index); play(current.words[spot.wordIndex].audio) }} aria-label={`${current.words[spot.wordIndex].word} 듣기`}>{current.wordArt && <Figure word={current.words[spot.wordIndex]} size={128} />}<Volume2 size={34} aria-hidden="true" /></button>)}
     </div></div>
-    {current.line && <p className="kids-book-line" lang="en" data-reading={narrating}>{lineTokens(current.line.text).map((token, index) => <span key={index} data-lit={narrating && litWord !== null && token.key === litWord}>{token.text} </span>)}</p>}
+    {current.line && <p className="kids-book-line" lang="en" data-reading={narrating}>{tokens.map((token, index) => <span key={index} data-lit={narrating && cueToken === index}>{token.text} </span>)}</p>}
     {activity.credit && page === pageCount - 1 && <p className="kids-book-credit" lang="en" role="note" aria-label="책 출처">{activity.credit.text} <span>({activity.credit.license})</span></p>}
     <div className="kids-tools"><button className="kids-button" disabled={page === 0 || saving || !ready} aria-label="앞 장면" onClick={() => { if (!savingRef.current && ready) turnPage(currentPage.current - 1) }}><ArrowRight className="kids-back-arrow" size={36} /></button><button className="kids-button" aria-label="이 장면 읽어 주기" onClick={() => { setActiveWord(null); play(current.audio) }}><Ear size={36} /></button><span className="kids-page-dots" aria-label={`${activity.pages.length}장 중 ${page + 1}장`}>{activity.pages.map((_, index) => <i key={index} data-active={index === page} />)}</span>
       <span aria-busy={saving}><Next onClick={forward} icon={saveError ? <RotateCcw size={44} /> : <ArrowRight size={44} />} /></span>
