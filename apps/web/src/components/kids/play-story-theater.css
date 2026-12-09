@@ -42,8 +42,13 @@
 @keyframes play-story-ring{0%{box-shadow:0 0 0 0 #ffc83dcc}80%,100%{box-shadow:0 0 0 18px #ffc83d00}}
 @keyframes play-story-rec{0%,100%{box-shadow:0 0 0 0 #e5484dcc}50%{box-shadow:0 0 0 14px #e5484d00}}
 @keyframes play-story-hop{40%{translate:0 -8px}}
-@media(prefers-reduced-motion:reduce){.play-story-frame[data-started=true] .play-story-atlas,.play-story-turn,.play-story-end,.play-story-start,.play-story-mic,.play-story-captions button[data-active=true]{animation:none!important}.play-story-atlas{transition:none}}
-html[data-reduced-motion=on] :is(.play-story-frame[data-started=true] .play-story-atlas,.play-story-turn,.play-story-end,.play-story-start,.play-story-mic,.play-story-captions button[data-active=true]){animation:none!important}
+@media(prefers-reduced-motion:reduce){.play-story-frame[data-started=true] .play-story-atlas,.play-story-start,.play-story-mic,.play-story-captions button[data-active=true]{animation-name:play-story-still}.play-story-end{animation-name:play-story-fadein}.play-story-turn{animation-name:play-story-fadeout}.play-story-atlas{transition:none}}
+html[data-reduced-motion=on] :is(.play-story-frame[data-started=true] .play-story-atlas,.play-story-start,.play-story-mic,.play-story-captions button[data-active=true]){animation-name:play-story-still}
+html[data-reduced-motion=on] .play-story-end{animation-name:play-story-fadein}
+html[data-reduced-motion=on] .play-story-turn{animation-name:play-story-fadeout}
+@keyframes play-story-fadein{from{opacity:0}to{opacity:1}}
+@keyframes play-story-still{to{opacity:1}}
+@keyframes play-story-fadeout{from{opacity:.6}to{opacity:0}}
 .play-story-dots span{background:#ffffff4d}
 .play-story-dots span[data-done=true]{background:#ffc83d}
 .play-story-dots span[data-active=true]{background:#fff;outline:3px solid #ffc83d}
