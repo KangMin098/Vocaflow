@@ -30,6 +30,19 @@ export function wordBookPages(books: readonly PlayLibraryBook[], word: string, l
   }
   return pages
 }
+/** 사전 유닛 묶음: 지금 유닛을 먼저, 그다음 유닛 순서. 어느 유닛에도 없는 낱말은 「다른 낱말」로. 빈 묶음은 뺀다. */
+export function groupWordsByUnit(words: readonly KidsWord[], units: readonly KidsUnit[] | undefined, currentUnitId?: string | null): { id: string; title: string; words: KidsWord[] }[] {
+  if (!units?.length) return [{ id: 'all', title: '', words: [...words] }]
+  const ordered = [...units.filter(unit => unit.id === currentUnitId), ...units.filter(unit => unit.id !== currentUnitId)]
+  const placed = new Set<string>()
+  const groups = ordered.map(unit => {
+    const list = words.filter(word => unit.wordIds.includes(word.word) && !placed.has(word.word))
+    list.forEach(word => placed.add(word.word))
+    return { id: unit.id, title: unit.title, words: list }
+  })
+  const rest = words.filter(word => !placed.has(word.word))
+  return [...groups, { id: 'other', title: '다른 낱말', words: rest }].filter(group => group.words.length > 0)
+}
 const SPACE = { theater: { Icon: Images, label: '그림 이야기 극장' }, chant: { Icon: Music2, label: '낱말 챈트' }, words: { Icon: BookOpen, label: '내 단어' }, games: { Icon: Fish, label: '놀이터' }, stickers: { Icon: Sparkles, label: '스티커북' }, inbox: { Icon: Mail, label: '우편함' } }
 const guide = (kind: PlaySpaceKind) => `/kids/media/expansion/space-${kind}.wav`
 
@@ -79,7 +92,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
       {kind === 'chant' && props.units === undefined && uniqueWords.length >= 2 && <KidsActivityView activity={{ id: 'space-chant', kind: 'chant', words: uniqueWords.slice(0, 4), instruction: '박자 단추를 누르고 소리를 따라 말해요.', instructionAudio: guide('chant') }} play={play} stopAudio={stop} onComplete={() => { stop(); onClose() }} />}
       {kind === 'words' && !word && find === null && uniqueWords.length >= 3 && <button type="button" className="play-word-find-start" aria-label="소리 듣고 낱말 찾기" onClick={() => { stop(); setFind(0); track({ name: 'kids_action', props: { action: 'word_find_open', activity: 'listen' } }) }}><Ear size={36} aria-hidden="true" /><span aria-hidden="true">듣고 찾기</span></button>}
       {kind === 'words' && !word && find !== null && (find < Math.min(uniqueWords.length, 5) ? <KidsActivityView key={`find-${find}`} activity={{ ...reviewActivity(uniqueWords[find], uniqueWords, 3), id: `dictionary-find-${find}` }} play={play} stopAudio={stop} onComplete={() => { stop(); setFind(find + 1) }} /> : <div className="play-space-empty" role="status"><Check size={90} aria-hidden="true" /><span className="kids-sr">다 찾았어요! 화살표로 사전으로 돌아가요.</span></div>)}
-      {kind === 'words' && !word && find === null && <div className="play-space-cards">{uniqueWords.map(item => <button className="play-space-card" key={item.word} aria-label={`${item.ko} 낱말 카드`} onClick={() => { stop(); setWord(item); play(item.audio) }}><KidsFigure word={item} size={155} /><span className="play-word-label" lang="en" aria-hidden="true">{item.word}<Volume2 size={26} /></span></button>)}</div>}
+      {kind === 'words' && !word && find === null && groupWordsByUnit(uniqueWords, props.units, props.currentUnitId).map(group => <section key={group.id} className="play-word-group" aria-label={group.title || '내 단어'} data-current={group.id === props.currentUnitId || undefined}>{group.title && <h3 className="play-word-group-title">{group.title}</h3>}<div className="play-space-cards">{group.words.map(item => <button className="play-space-card" key={item.word} aria-label={`${item.ko} 낱말 카드`} onClick={() => { stop(); setWord(item); play(item.audio) }}><KidsFigure word={item} size={155} /><span className="play-word-label" lang="en" aria-hidden="true">{item.word}<Volume2 size={26} /></span></button>)}</div></section>)}
       {kind === 'words' && word && wordBookPages(books, word.word).length > 0 && <div className="play-word-pages" role="group" aria-label={`${word.ko} 책 속에서 만나기`}>{wordBookPages(books, word.word).map(page => <button type="button" key={page.key} className="play-word-page" aria-label={`책 속 장면 듣기: ${page.imageAlt}`} onClick={() => { stop(); play(page.audio) }}><img src={page.image} alt="" /><Volume2 size={28} aria-hidden="true" /></button>)}</div>}
       {kind === 'words' && word && <KidsActivityView key={word.word} activity={{ id: `dictionary-${word.word}`, kind: 'repeat', target: word, instruction: '듣고 말해 봐요. 내 목소리는 이 화면에서만 들어요.', instructionAudio: guide('words') }} play={play} stopAudio={stop} onComplete={back} />}
       {kind === 'games' && !game && <div className="play-space-cards play-game-menu"><button className="play-space-card" aria-label="짝 뒤집기 놀이" onClick={() => { stop(); setGame('pairs') }}><Images size={90} /></button><button className="play-space-card" aria-label="낱말 낚시 놀이" onClick={() => { stop(); setGame('fishing') }}><Fish size={90} /></button><button className="play-space-card" aria-label="그림 빙고 놀이" onClick={() => { stop(); setGame('bingo') }}><Grid2X2 size={90} /></button></div>}

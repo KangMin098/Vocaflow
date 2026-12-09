@@ -3,7 +3,7 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ExposureGame, PlaySpaces, type PlaySpacesProps } from '../PlaySpaces'
+import { ExposureGame, PlaySpaces, groupWordsByUnit, type PlaySpacesProps } from '../PlaySpaces'
 import type { KidsWord } from '../contracts'
 import { PLAY_PICNIC_STORY, PLAY_STORIES } from '@/lib/play-content/stories'
 vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
@@ -108,6 +108,15 @@ describe('separate learning spaces', () => {
     await act(async () => button('다음 활동').click())
     expect(host.querySelectorAll('.kids-answer')).toHaveLength(3)
     click('목록으로'); expect(button('해 낱말 카드')).toBeTruthy()
+  })
+  it('dictionary groups words by unit, current unit first, leftovers last', () => {
+    const units = [{ id: 'u1', title: '하늘', courseIds: [], quizId: 'q1', wordIds: ['sun', 'moon'] }, { id: 'u2', title: '상자 놀이', courseIds: [], quizId: 'q2', wordIds: ['box'] }]
+    const groups = groupWordsByUnit(words, units, 'u2')
+    expect(groups.map(g => [g.title, g.words.map(w => w.word)])).toEqual([['상자 놀이', ['box']], ['하늘', ['sun', 'moon']], ['다른 낱말', ['star']]])
+    expect(groupWordsByUnit(words, undefined)).toHaveLength(1)
+    render(<PlaySpaces {...props} kind="words" units={units} currentUnitId="u2" />)
+    expect(Array.from(host.querySelectorAll('.play-word-group-title')).map(h => h.textContent)).toEqual(['상자 놀이', '하늘', '다른 낱말'])
+    expect(button('해 낱말 카드')).toBeTruthy()
   })
   it('chant advances through words by rhythm taps without any mastery receipt', async () => {
     render(<PlaySpaces {...props} kind="chant" />)
