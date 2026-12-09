@@ -1,9 +1,9 @@
 # scripts/kids/chant-lines.ps1
 # Play E bundle — bake word-chant voices with the installed Zira voice (rate -2, same as curriculum audio)
 # and record each spoken word's audio position (SpeakProgress) from the very same synthesis pass.
-# Input JSON:  { clips: [{ file: "C:/.../public/kids/media/chants/sun-moon.wav", text: "..." }] }
+# Input JSON:  { clips: [{ file: "C:/.../public/kids/media/chants/sun-moon.mp3", text: "..." }] }
 # Output JSON: { voice, clips: [{ file, sha256, words: [{ text, at }] }] }  (at = seconds)
-# Writes only the listed WAV files. Existing files are overwritten with the same deterministic bytes.
+# Writes only the listed MP3 files (synthesized WAV → ffmpeg libmp3lame mono 48k, metadata stripped).
 param([Parameter(Mandatory=$true)][string]$RequestFile, [Parameter(Mandatory=$true)][string]$OutputFile)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Speech
@@ -20,10 +20,16 @@ try {
   foreach ($clip in $request.clips) {
     $target = [IO.Path]::GetFullPath([string]$clip.file)
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
+    $pending = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString() + '.wav')
     $script:words.Clear()
-    $speaker.SetOutputToWaveFile($target)
-    $speaker.Speak([string]$clip.text)
-    $speaker.SetOutputToNull()
+    try {
+      $speaker.SetOutputToWaveFile($pending)
+      $speaker.Speak([string]$clip.text)
+      $speaker.SetOutputToNull()
+      # Mono MP3, no metadata (deterministic bytes for the same input).
+      & ffmpeg -nostdin -loglevel error -y -i $pending -map_metadata -1 -fflags +bitexact -flags:a +bitexact -ac 1 -ar 22050 -c:a libmp3lame -b:a 48k $target
+      if ($LASTEXITCODE -ne 0) { throw ('ffmpeg failed: ' + $clip.file) }
+    } finally { if (Test-Path -LiteralPath $pending) { Remove-Item -LiteralPath $pending } }
     $hash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLower()
     $result.clips += [ordered]@{ file = [string]$clip.file; sha256 = $hash; words = @($script:words.ToArray()) }
   }

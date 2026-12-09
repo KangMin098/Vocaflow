@@ -2,7 +2,7 @@
 // Play E 묶음 — 커리큘럼 유닛 챈트 묶음마다 가사 소리를 굽고 낱말 시작 초를 함께 기록한다.
 //   node --experimental-strip-types scripts/kids/chant-lines.mts [--write]
 // 묶음은 화면(projectPlayChantUnits)과 같은 규칙(유닛 낱말을 2~4개로 고르게 나눔)으로 만든다.
-// --write: public/kids/media/chants/*.wav 와 apps/web/src/lib/play-content/chant-lines.json 을 쓴다(재실행 안전, 같은 바이트).
+// --write: public/kids/media/chants/*.mp3 와 apps/web/src/lib/play-content/chant-lines.json 을 쓴다(재실행 안전, 같은 바이트).
 // 정렬을 못 맞춘 묶음은 기록하지 않는다(화면은 그 묶음에서 기존 박자 놀이만 보여 준다). DB 는 건드리지 않는다.
 import fs from 'node:fs'
 import os from 'node:os'
@@ -18,7 +18,7 @@ function lyric(words: string[]) {
   const list = `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`
   return `${words.map(word => `${cap(word)}, ${word}, ${word}!`).join(' ')} ${cap(list)}!`
 }
-const audio = (words: string[]) => `/kids/media/chants/${words.map(word => word.toLowerCase().replace(/[^a-z0-9]/g, '')).join('-')}.wav`
+const audio = (words: string[]) => `/kids/media/chants/${words.map(word => word.toLowerCase().replace(/[^a-z0-9]/g, '')).join('-')}.mp3`
 function groups(words: string[]) {
   const count = Math.ceil(words.length / 4), out: string[][] = []
   let offset = 0
@@ -26,7 +26,20 @@ function groups(words: string[]) {
   return out
 }
 
-const clips = [...new Map(Object.values(UNIT_WORDS as Record<string, string[]>).flatMap(groups).map(words => [audio(words), { audio: audio(words), text: lyric(words) }])).values()]
+// 출처: 커리큘럼 UNIT_WORDS + (--published) 지금 발행된 꾸러미의 유닛(service role 읽기 전용).
+async function publishedUnits(): Promise<string[][]> {
+  if (!process.argv.includes('--published')) return []
+  const { createClient } = await import('@supabase/supabase-js')
+  const env = Object.fromEntries(fs.readFileSync(path.join(repository, 'apps/web/.env.local'), 'utf8').split(/\r?\n/).filter(text => /^[A-Z_]+=/.test(text)).map(text => [text.slice(0, text.indexOf('=')), text.slice(text.indexOf('=') + 1).replace(/^"|"$/g, '')]))
+  const db = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
+  const release = await db.from('play_bundle_releases').select('bundle_id,bundle_revision').eq('channel', 'default').single()
+  if (release.error || !release.data) throw new Error('발행 꾸러미를 읽지 못함')
+  const bundle = await db.from('play_content_bundles').select('manifest').eq('id', release.data.bundle_id).eq('revision', release.data.bundle_revision).single()
+  if (bundle.error || !bundle.data) throw new Error('발행 꾸러미를 읽지 못함')
+  return (bundle.data.manifest as { units: { wordIds: string[] }[] }).units.map(unit => unit.wordIds).filter(words => words.length >= 2 && new Set(words).size === words.length)
+}
+const sources = [...Object.values(UNIT_WORDS as Record<string, string[]>), ...await publishedUnits()]
+const clips = [...new Map(sources.flatMap(groups).map(words => [audio(words), { audio: audio(words), text: lyric(words) }])).values()]
 console.log(`묶음 ${clips.length}개`)
 if (!process.argv.includes('--write')) { for (const clip of clips) console.log(`${clip.audio}  ${clip.text}`); process.exit(0) }
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'chant-lines-'))

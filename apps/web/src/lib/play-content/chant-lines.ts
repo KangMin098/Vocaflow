@@ -11,9 +11,9 @@ export function chantLyric(words: readonly string[]): string {
   return `${repeat} ${cap(list)}!`
 }
 
-/** 공개 소리 경로: 묶음 낱말을 이은 이름(소문자·영숫자만). */
+/** 공개 소리 경로: 묶음 낱말을 이은 이름(소문자·영숫자만). 모노 MP3(설치 음성 합성 → ffmpeg). */
 export function chantAudio(words: readonly string[]): string {
-  return `/kids/media/chants/${words.map(word => word.toLowerCase().replace(/[^a-z0-9]/g, '')).join('-')}.wav`
+  return `/kids/media/chants/${words.map(word => word.toLowerCase().replace(/[^a-z0-9]/g, '')).join('-')}.mp3`
 }
 
 type Entry = { text: string; cues: number[]; sha256: string }

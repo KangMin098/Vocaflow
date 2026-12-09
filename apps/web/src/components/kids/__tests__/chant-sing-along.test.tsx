@@ -24,7 +24,7 @@ describe('chant lyric and baked lines', () => {
     expect(chantLyric(['book', 'cup', 'hat'])).toBe('Book, book, book! Cup, cup, cup! Hat, hat, hat! Book, cup and hat!')
     expect(chantLyric(['sun', 'moon'])).toBe('Sun, sun, sun! Moon, moon, moon! Sun and moon!')
     expect(chantLyric(['sun'])).toBe('')
-    expect(chantAudio(['sun', 'moon'])).toBe('/kids/media/chants/sun-moon.wav')
+    expect(chantAudio(['sun', 'moon'])).toBe('/kids/media/chants/sun-moon.mp3')
   })
   it('has a valid, hash-matching baked line for every curriculum chant group', () => {
     const units = Object.entries(UNIT_WORDS).map(([id, wordIds]) => ({ id, title: id, courseIds: [], quizId: `${id}-q`, wordIds: [...wordIds] })) as KidsUnit[]
@@ -38,6 +38,14 @@ describe('chant lyric and baked lines', () => {
       const file = join(process.cwd(), 'public', sung!.audio)
       expect(existsSync(file)).toBe(true)
       expect(createHash('sha256').update(readFileSync(file)).digest('hex')).toBe(lines[sung!.audio].sha256)
+    }
+  })
+  it('every baked entry (curriculum + published units) is a valid line over its own lyric and file', () => {
+    expect(Object.keys(lines).length).toBeGreaterThanOrEqual(12)
+    for (const [audio, entry] of Object.entries(lines)) {
+      const words = audio.replace('/kids/media/chants/', '').replace('.mp3', '').split('-')
+      expect(chantLine(words)?.audio, audio).toBe(audio)
+      expect(createHash('sha256').update(readFileSync(join(process.cwd(), 'public', audio))).digest('hex')).toBe(entry.sha256)
     }
   })
   it('refuses a line whose lyric no longer matches the group', () => {
@@ -55,10 +63,10 @@ describe('ChantSingAlong', () => {
     const play = vi.fn(), stop = vi.fn()
     act(() => root.render(<ChantSingAlong words={group} play={play} stop={stop} />))
     act(() => host.querySelector<HTMLButtonElement>('[aria-label="챈트 노래로 듣기"]')!.click())
-    expect(stop).toHaveBeenCalled(); expect(play).toHaveBeenCalledWith('/kids/media/chants/sun-moon-star-rain.wav')
+    expect(stop).toHaveBeenCalled(); expect(play).toHaveBeenCalledWith('/kids/media/chants/sun-moon-star-rain.mp3')
     expect(track).toHaveBeenCalledWith({ name: 'kids_action', props: { action: 'chant_sing', activity: 'chant' } })
-    const cues = lines['/kids/media/chants/sun-moon-star-rain.wav'].cues
-    act(() => root.render(<ChantSingAlong words={group} play={play} stop={stop} playingAudio="/kids/media/chants/sun-moon-star-rain.wav" audioPosition={() => cues[3] + 0.01} />))
+    const cues = lines['/kids/media/chants/sun-moon-star-rain.mp3'].cues
+    act(() => root.render(<ChantSingAlong words={group} play={play} stop={stop} playingAudio="/kids/media/chants/sun-moon-star-rain.mp3" audioPosition={() => cues[3] + 0.01} />))
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 40)) })
     const spans = host.querySelectorAll('.play-chant-line span')
     expect(spans[3].getAttribute('data-lit')).toBe('true')
