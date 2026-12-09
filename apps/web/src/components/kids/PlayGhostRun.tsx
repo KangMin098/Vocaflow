@@ -1,8 +1,9 @@
 // apps/web/src/components/kids/PlayGhostRun.tsx
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { Crown, Gift, RotateCcw, Star, TrendingUp, Volume2 } from 'lucide-react'
-import { giftWord, nextGiftRound } from '@/lib/play-content/gift'
+import { ArrowRight, Crown, Gift, RotateCcw, Star, TrendingUp, Volume2 } from 'lucide-react'
+import { giftWord, nextGiftRound, recordGiftWord } from '@/lib/play-content/gift'
+import { countToday } from '@/lib/play-content/daily'
 import { withArt } from '@/lib/play-content/words'
 import type { KidsWord } from './contracts'
 import { KidsFigure } from './KidsFigure'
@@ -19,18 +20,19 @@ export function praiseOf(run: GhostRun) {
 
 /** 깜짝 선물 상자: 눌러 열면 그림 낱말 카드 한 장과 그 소리(보고 듣기만). */
 function PlayGift({ mode, play }: { mode: string; play?: (src: string) => void }) {
-  const [word, setWord] = useState<KidsWord | null>(null), [round, setRound] = useState(0)
-  if (word) return <button className="play-gift-card" aria-label={`${round}번째 선물 낱말 ${word.ko} 다시 듣기`} onClick={() => play?.(word.audio)}><KidsFigure word={withArt(word)} size={96} /><span className="play-gift-count break-keep" aria-hidden="true">{round}번째 선물</span><span className="play-gift-word" lang="en">{word.word}</span><span className="play-gift-ko break-keep">{word.ko}</span>{play && <Volume2 size={24} aria-hidden="true" />}</button>
-  return <button className="play-gift-box" aria-label="깜짝 선물 열기" onClick={() => { const at = nextGiftRound(), next = giftWord(mode, at); if (next) { setRound(at + 1); setWord(next); play?.(next.audio) } }}><Gift size={44} aria-hidden="true" /><span className="break-keep" aria-hidden="true">선물 열기</span></button>
+  const [word, setWord] = useState<KidsWord | null>(null), [round, setRound] = useState(0), [fresh, setFresh] = useState(false)
+  if (word) return <button className="play-gift-card" aria-label={`${round}번째 선물 낱말 ${word.ko} 다시 듣기`} onClick={() => play?.(word.audio)}><KidsFigure word={withArt(word)} size={96} /><span className="play-gift-count break-keep" aria-hidden="true">{round}번째 선물{fresh && <b className="play-gift-new">NEW</b>}</span><span className="play-gift-word" lang="en">{word.word}</span><span className="play-gift-ko break-keep">{word.ko}</span>{play && <Volume2 size={24} aria-hidden="true" />}</button>
+  return <button className="play-gift-box" aria-label="깜짝 선물 열기" onClick={() => { const at = nextGiftRound(), next = giftWord(mode, at); if (next) { setRound(at + 1); setFresh(recordGiftWord(next.word)); setWord(next); play?.(next.audio) } }}><Gift size={44} aria-hidden="true" /><span className="break-keep" aria-hidden="true">선물 열기</span></button>
 }
 
-export function PlayGhostRun({ mode, run, done, onAgain, play }: { mode: string; run: GhostRun; done: string; onAgain?: () => void; play?: (src: string) => void }) {
+export function PlayGhostRun({ mode, run, done, onAgain, play, next }: { mode: string; run: GhostRun; done: string; onAgain?: () => void; play?: (src: string) => void; next?: { name: string; open: () => void } | null }) {
   // 지난번 값은 처음 그릴 때 한 번만 읽고, 이번 값은 한 번만 쓴다(다시 그려도 자기 결과를 지난번으로 읽지 않게).
   const [last] = useState<GhostRun | null>(() => readGhost(mode))
   // 최고 기록도 처음 한 번만 판정한다(쓰기는 아래 효과에서 한 번).
   const [newBest] = useState(() => { const best = readBest(mode); return run.got > 0 && (!best || run.got / run.total > best.got / best.total) })
   const written = useRef(false)
-  useEffect(() => { if (written.current) return; written.current = true; writeGhost(mode, run); recordBest(mode, run) }, [mode, run])
+  const [today, setToday] = useState(0)
+  useEffect(() => { if (written.current) return; written.current = true; writeGhost(mode, run); recordBest(mode, run); setToday(countToday(Date.now())) }, [mode, run])
   // 별이 하나씩 박힐 때 띵, 숫자는 0부터 올라간다(재미 — 값은 그대로).
   const [shown, setShown] = useState(0)
   useEffect(() => {
@@ -52,6 +54,7 @@ export function PlayGhostRun({ mode, run, done, onAgain, play }: { mode: string;
       <img className="play-ghost-pip" src="/kids/pip-happy-v2.webp" alt="" width={132} height={132} />
       <p className="play-ghost-title break-keep">{done}</p>
       <p className="play-ghost-praise break-keep" aria-hidden="true">{praiseOf(run)}</p>
+      {today > 1 && <span className="play-ghost-today break-keep" aria-hidden="true">오늘 {today}판째!</span>}
       <div className="play-ghost-board" aria-hidden="true">
         {row(run, 'now')}
         {last && row(last, 'last')}
@@ -59,6 +62,7 @@ export function PlayGhostRun({ mode, run, done, onAgain, play }: { mode: string;
       {better && <p className="play-ghost-better break-keep" aria-hidden="true"><TrendingUp size={22} />지난번보다 늘었어요!</p>}
       {run.got > 0 && <PlayGift mode={mode} play={play} />}
       {onAgain && <button className="kids-button play-ghost-again" aria-label="같은 놀이 한 번 더 하기" onClick={() => { sfx('again'); onAgain() }}><RotateCcw size={30} aria-hidden="true" /><span className="break-keep" aria-hidden="true">한 번 더!</span></button>}
+      {next && <button className="kids-button play-ghost-next" aria-label={`다음 놀이 ${next.name} 하기`} onClick={next.open}><span className="break-keep" aria-hidden="true">다음: {next.name}</span><ArrowRight size={28} aria-hidden="true" /></button>}
     </div>
     <span className="kids-sr">{done} {praiseOf(run)} 한 번에 맞힌 것 {run.got}개{last ? `, 지난번 ${last.got}개${better ? ' — 지난번보다 늘었어요!' : ''}` : ''}{newBest ? ' 내 최고 기록이에요!' : ''}. 화살표로 놀이터로 돌아가요.</span>
   </div>

@@ -102,3 +102,30 @@ describe('pop moments', () => {
     expect(sfxForAdded(el('<div class="play-game-menu"></div>'))).toBe('open')
   })
 })
+
+describe('keep playing', () => {
+  beforeEach(() => localStorage.clear())
+  it('counts today per local day and restarts on a new day', async () => {
+    const { countToday } = await import('@/lib/play-content/daily')
+    const day = new Date(2026, 11, 9, 10).getTime()
+    expect(countToday(day)).toBe(1)
+    expect(countToday(day + 3600_000)).toBe(2)
+    expect(countToday(new Date(2026, 11, 10, 9).getTime())).toBe(1)
+  })
+  it('gift words collect once each', async () => {
+    const { recordGiftWord, readGiftWords } = await import('@/lib/play-content/gift')
+    expect(recordGiftWord('cow')).toBe(true)
+    expect(recordGiftWord('cow')).toBe(false)
+    expect(readGiftWords()).toEqual(['cow'])
+  })
+  it('result offers the next game', () => {
+    const host = document.createElement('div'); document.body.append(host); const root = createRoot(host)
+    const open = vi.fn()
+    act(() => root.render(<PlayGhostRun mode="n" run={{ got: 1, total: 3 }} done="끝" next={{ name: '글자 타일', open }} />))
+    const button = host.querySelector<HTMLButtonElement>('.play-ghost-next')!
+    expect(button.textContent).toContain('글자 타일')
+    act(() => button.click())
+    expect(open).toHaveBeenCalledTimes(1)
+    act(() => root.unmount()); host.remove()
+  })
+})

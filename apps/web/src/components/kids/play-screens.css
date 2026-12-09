@@ -571,3 +571,26 @@ html[data-reduced-motion=on] .kids-root .play-letter-play[data-theme]::before{an
 .kids-root .kids-activity-board[data-state=retry] .kids-prompt::after{left:calc(100% + 12px);bottom:auto;top:18px;transform:none;animation-name:play-bubble-side}
 @keyframes play-bubble-side{from{transform:translateX(-8px) scale(.7);opacity:0}to{transform:none;opacity:1}}
 .kids-root .play-letter-play .kids-missing-word{padding:6px 26px;border-radius:18px;background:#fffdf4;box-shadow:0 5px 0 #2a207055}
+
+/* ── 진짜 발전 30(2026-12-09): 다음 놀이 잇기 · 오늘 n판 · 선물 모음 · 4장 한 줄 · 코스 콤보 빛 ── */
+.kids-root .kids-button.play-ghost-next{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 22px;border-radius:18px;background:#22b573;color:#fff;font-size:1.15rem;font-weight:900;box-shadow:0 6px 0 #15804f}
+.kids-root .play-ghost-next svg{animation:play-arrow-nudge 1.4s ease-in-out infinite}
+.kids-root .play-ghost-next:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.kids-root .play-ghost-today{padding:4px 14px;border-radius:999px;background:#ffffff26;color:#fff;font-weight:900;font-size:1rem;animation:play-crown-in 520ms var(--ease-out,ease-out) 700ms backwards}
+.kids-root .play-gift-new{margin-left:6px;padding:1px 7px;border-radius:999px;background:#ff4f8b;color:#fff;font-size:.75rem;animation:play-dot-pop 420ms var(--ease-out,ease-out) 300ms backwards}
+.kids-root .play-gift-shelf{display:grid;gap:12px;width:100%;margin-top:18px;padding:16px;border-radius:20px;background:#ffffff12;border:2px dashed #ffffff33}
+.kids-root .play-gift-shelf-title{display:flex;align-items:center;gap:8px;margin:0;color:#fff;font-size:1.25rem;font-weight:900}
+.kids-root .play-gift-shelf-title b{color:#ffd23f;font-size:1.5rem}
+.kids-root .play-gift-shelf-cards{display:flex;flex-wrap:wrap;gap:12px}
+.kids-root .play-gift-shelf-card{display:grid;justify-items:center;gap:4px;min-width:104px;min-height:44px;padding:10px;border:0;border-radius:16px;background:#fff;color:#2a2070;font-weight:900;box-shadow:0 5px 0 #2a2070;cursor:pointer;animation:play-stamp 460ms var(--ease-out,ease-out) backwards}
+.kids-root .play-gift-shelf-card:nth-child(3n+1){rotate:-3deg}.kids-root .play-gift-shelf-card:nth-child(3n+2){rotate:2deg}
+.kids-root .play-gift-shelf-card:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+.kids-root .play-gift-shelf-empty{margin:0;color:#ffffffcc;font-weight:800}
+/* 답이 4장 이상이면 한 줄에 모두(아래로 넘쳐 잘리지 않게) */
+.kids-root .play-letter-play .kids-choices:has(>.kids-answer:nth-child(4)){flex-wrap:nowrap;gap:16px;max-width:none;width:100%;padding:0 12px}
+.kids-root .play-letter-play .kids-choices:has(>.kids-answer:nth-child(4))>.kids-answer{flex:1 1 0;min-width:0;max-width:220px}
+/* 코스에서도 연속이 길면 무대가 달아오른다 */
+.kids-root .kids-course[data-combo=warm]{box-shadow:inset 0 0 0 6px #ffd23f88}
+.kids-root .kids-course[data-combo=hot]{box-shadow:inset 0 0 0 7px #ff8a1f,inset 0 0 50px #ff4f8b55}
+@media (prefers-reduced-motion:reduce){.kids-root :is(.play-ghost-next svg,.play-gift-shelf-card){animation:none!important}}
+html[data-reduced-motion=on] .kids-root :is(.play-ghost-next svg,.play-gift-shelf-card){animation:none!important}

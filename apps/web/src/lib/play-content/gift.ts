@@ -14,6 +14,17 @@ export function giftWord(mode: string, round: number, pool: Readonly<Record<stri
   return words[(hash + round * 17) % words.length]
 }
 
+const WORDS_KEY = 'everyen-play-gift-words'
+/** 연 선물 낱말 모음(이 기기만 · 보고 듣기용). 처음 받은 낱말이면 true. */
+export function recordGiftWord(word: string): boolean {
+  const list = readGiftWords()
+  if (list.includes(word)) return false
+  try { localStorage.setItem(WORDS_KEY, JSON.stringify([...list, word])); return true } catch { return false }
+}
+export function readGiftWords(): string[] {
+  try { const value = JSON.parse(localStorage.getItem(WORDS_KEY) ?? '[]'); return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [] } catch { return [] }
+}
+
 const ROUND_KEY = 'everyen-play-gift-round'
 /** 이 기기에서 연 선물 수(다음 선물을 바꾸는 데만 쓴다). */
 export function nextGiftRound(): number {
