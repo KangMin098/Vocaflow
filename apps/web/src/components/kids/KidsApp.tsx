@@ -7,6 +7,7 @@ import { BookOpen, Check, Ear, Home, Leaf, Moon, Play, RotateCcw, Sprout, Star, 
 import { track } from '@/lib/analytics/client'
 import { BRAND_NAME, PLAY_APP_NAME, PLAY_APP_PATH } from '@/lib/brand'
 import { PlayReview } from './PlayReview'
+import { PlayOnceMore, onceMoreWords } from './PlayOnceMore'
 import type { KidsAvailability, KidsAttempt, KidsCourse, KidsProfile, KidsWord } from './contracts'
 import type { KidsCurriculumState } from '@/app/kids/_data/curriculum'
 import { KidsActivityView } from './Activities'
@@ -183,6 +184,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   const [opening, setOpening] = useState(false)
   const [feedback, setFeedback] = useState<'correct' | 'retry' | 'help' | 'idle'>('idle')
   const [capturing, setCapturing] = useState(false)
+  const [onceMoreDone, setOnceMoreDone] = useState(false)
   const initialized = useRef<string | null>(null)
   const { play, stop, retry, failed, playing, activeSrc } = useKidsAudio()
   const courseId = course.id, revision = course.revision, activityCount = course.activities.length
@@ -193,7 +195,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     initialized.current = identity
     generation.current += 1
     starting.current = false; advancing.current = false; retryAttempt.current = null
-    setOpening(false); setSaving(false); setSaveError(false); setFeedback('idle'); stop()
+    setOpening(false); setSaving(false); setSaveError(false); setFeedback('idle'); setOnceMoreDone(false); stop()
     const saved = initialProgress === undefined ? readSession({ id: courseId, revision }, activityCount) : { courseId, revision, index: initialProgress, attempts: [] }
     setSession(saved ?? { courseId, revision, index: 0, attempts: [] }); setBegun(false); setLoaded(true)
     track({ name: 'kids_viewed', props: { surface: 'course' } })
@@ -225,6 +227,10 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     finally { if (token === generation.current) { advancing.current = false; setSaving(false) } }
   }
   if (!loaded) return <main className="kids-world kids-loading" aria-busy="true"><Moru /></main>
+  if (!activity && !onceMoreDone) {
+    const again = onceMoreWords(course, session.attempts)
+    if (again.words.length) return <PlayOnceMore words={again.words} pool={again.pool} play={src => void play(src)} stop={stop} onDone={() => setOnceMoreDone(true)} />
+  }
   if (!activity) return <KidsComplete course={course} onBookBegin={onBookBegin} onBookPage={onBookPage} />
   return <main className="kids-world kids-course" aria-label="오늘의 소리 놀이" data-saving={saving} data-scene={activity.kind}>
     <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><KidsActivityTrail activities={course.activities} index={session.index} /><span /></header>
