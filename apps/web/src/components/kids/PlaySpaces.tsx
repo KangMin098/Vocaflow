@@ -184,7 +184,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
           if (!list.length) return null
           return <section key={group.id} className="play-game-group" data-group={group.id} aria-label={group.title}>
             <h3 className="play-game-group-title break-keep">{group.title}<small lang="en">{group.sub}</small></h3>
-            <div className="play-space-cards">{list.map(({ key, name, label, Icon: TileIcon, open }) => <button key={key} className="play-space-card play-game-named" aria-label={label} onClick={open}><TileIcon size={56} aria-hidden="true" /><span className="play-game-name break-keep" aria-hidden="true">{name}</span></button>)}</div>
+            <div className="play-space-cards">{list.map(({ key, name, label, Icon: TileIcon, open }) => <button key={key} className="play-space-card play-game-named" aria-label={(() => { const last = readGhost(key); return last ? `${label}, 지난번 ${last.total}개 중 ${last.got}개` : label })()} onClick={open}><TileIcon size={56} aria-hidden="true" /><span className="play-game-name break-keep" aria-hidden="true">{name}</span>{(() => { const last = readGhost(key); return last ? <span className="play-game-last" aria-hidden="true">지난번 {last.got}/{last.total}</span> : null })()}</button>)}</div>
           </section>
         })}</div>
       })()}
