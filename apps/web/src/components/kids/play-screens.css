@@ -98,3 +98,11 @@
 /* 도움 사다리 1단: 틀린 그림은 접혀(흐림·회색) 다시 누를 수 없다. 색만이 아니라 점선 테두리로도 구분. */
 .kids-root .kids-answer[data-choice-state=out] { opacity:.38; filter:grayscale(1); border-style:dashed; transform:scale(.92); cursor:default; }
 @media (prefers-reduced-motion:reduce) { .kids-root .kids-answer[data-choice-state=out] { transform:none; } }
+
+/* 사전 보강: 듣고 찾기 시작 단추 · 책 속에서 만나기 장면 */
+.play-space[data-space=words] .play-word-find-start { display:inline-flex; align-items:center; gap:10px; min-height:64px; padding:0 28px; margin:0 auto 18px; border:0; border-radius:999px; background:#ff9f1c; color:#fff; font-size:22px; font-weight:800; box-shadow:0 5px 0 #d9780a; cursor:pointer; }
+.play-space[data-space=words] .play-word-find-start:focus-visible, .play-word-page:focus-visible { outline:4px solid #1d4ed8; outline-offset:4px; }
+.play-word-pages { display:flex; gap:16px; justify-content:center; margin:0 0 16px; }
+.play-word-page { position:relative; width:180px; min-height:120px; padding:0; border:4px solid #fff; border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 4px 0 rgba(0,0,0,.12); cursor:pointer; }
+.play-word-page img { display:block; width:100%; height:120px; object-fit:cover; }
+.play-word-page svg { position:absolute; right:8px; bottom:8px; padding:4px; border-radius:999px; background:#fff; color:#ff7a00; }

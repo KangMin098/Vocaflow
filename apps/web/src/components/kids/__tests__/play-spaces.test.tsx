@@ -93,6 +93,22 @@ describe('separate learning spaces', () => {
     expect(button('내 목소리 녹음')).toBeTruthy()
     click('목록으로'); expect(button('해 낱말 카드')).toBeTruthy()
   })
+  it('dictionary shows the book scene where the word appears and plays its narration', () => {
+    render(<PlaySpaces {...props} kind="words" />); click('해 낱말 카드')
+    click('책 속 장면 듣기: 소리 섬')
+    expect(play).toHaveBeenLastCalledWith(audio)
+    click('목록으로'); click('상자 낱말 카드')
+    expect(host.querySelector('[aria-label^="책 속 장면 듣기"]')).toBeNull()
+  })
+  it('dictionary listen-and-find walks met words with three pictures and records nothing', async () => {
+    render(<PlaySpaces {...props} kind="words" />); click('소리 듣고 낱말 찾기')
+    expect(host.querySelectorAll('.kids-answer')).toHaveLength(3)
+    expect(host.querySelector('[aria-label="해 낱말 카드"]')).toBeNull()
+    click('해')
+    await act(async () => button('다음 활동').click())
+    expect(host.querySelectorAll('.kids-answer')).toHaveLength(3)
+    click('목록으로'); expect(button('해 낱말 카드')).toBeTruthy()
+  })
   it('chant advances through words by rhythm taps without any mastery receipt', async () => {
     render(<PlaySpaces {...props} kind="chant" />)
     for (let i = 0; i < words.length; i++) click('박자에 맞춰 다음 낱말 듣기')
