@@ -174,7 +174,22 @@
                   "x": 79,
                   "y": 60
                 }
-              ]
+              ],
+              "line": {
+                "text": "Four friends want to have a race with their toys.",
+                "cues": [
+                  0.165,
+                  0.585,
+                  1.267,
+                  1.687,
+                  1.839,
+                  2.162,
+                  2.321,
+                  2.769,
+                  3.017,
+                  3.258
+                ]
+              }
             },
             {
               "image": "/kids/media/books/the-race-b0cfe86a/page-02.webp",
@@ -207,7 +222,22 @@
                   "x": 88,
                   "y": 88
                 }
-              ]
+              ],
+              "line": {
+                "text": "Veena has a green car. Meena has a yellow auto.",
+                "cues": [
+                  0.165,
+                  0.647,
+                  1.005,
+                  1.095,
+                  1.604,
+                  3.713,
+                  4.298,
+                  4.65,
+                  4.774,
+                  5.401
+                ]
+              }
             },
             {
               "image": "/kids/media/books/the-race-b0cfe86a/page-03.webp",
@@ -240,7 +270,22 @@
                   "x": 76,
                   "y": 89
                 }
-              ]
+              ],
+              "line": {
+                "text": "Sanju has a red bus. Manju has a blue lorry.",
+                "cues": [
+                  0.165,
+                  1.019,
+                  1.37,
+                  1.529,
+                  1.887,
+                  4.051,
+                  4.795,
+                  5.146,
+                  5.242,
+                  5.69
+                ]
+              }
             },
             {
               "image": "/kids/media/books/the-race-b0cfe86a/page-04.webp",
@@ -292,7 +337,24 @@
                   "x": 90,
                   "y": 41
                 }
-              ]
+              ],
+              "line": {
+                "text": "Ready 1-2-3, GO! Here comes Lucky. Ha-ha, Lucky has joined the race.",
+                "cues": [
+                  0.165,
+                  0.564,
+                  3.74,
+                  5.58,
+                  5.952,
+                  6.538,
+                  8.674,
+                  10.12,
+                  10.658,
+                  11.002,
+                  11.547,
+                  11.753
+                ]
+              }
             },
             {
               "image": "/kids/media/books/the-race-b0cfe86a/page-05.webp",
@@ -344,7 +406,25 @@
                   "x": 17,
                   "y": 40
                 }
-              ]
+              ],
+              "line": {
+                "text": "Look, look! Lucky is the fastest of them all. Lucky wins the race.",
+                "cues": [
+                  0.165,
+                  1.391,
+                  3.417,
+                  4.023,
+                  4.292,
+                  4.429,
+                  5.366,
+                  5.532,
+                  5.828,
+                  7.785,
+                  8.295,
+                  8.784,
+                  9.011
+                ]
+              }
             }
           ]
         }
