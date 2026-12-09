@@ -1,0 +1,23 @@
+/* apps/web/src/components/kids/play-weekly-report.css */
+.play-weekly-report { padding:18px 20px; border-radius:18px; background:#fff; color:#173e59; }
+.play-weekly-report header { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
+.play-weekly-report h3 { margin:0; font-size:22px; word-break:keep-all; }
+.play-weekly-report header p { margin:0; color:#5b6b78; }
+.play-weekly-report h4 { margin:16px 0 4px; font-size:17px; word-break:keep-all; }
+.play-weekly-report p { margin:0; word-break:keep-all; }
+.play-guardian-expansion .play-weekly-print, .play-weekly-print { margin-left:auto; display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 18px; border:0; border-radius:999px; background:#173e59; color:#fff; font-weight:700; cursor:pointer; }
+.play-guardian-expansion .play-weekly-print span, .play-guardian-expansion .play-weekly-print svg { color:#fff; }
+.play-weekly-print:focus-visible { outline:4px solid #ff9f1c; outline-offset:3px; }
+.play-weekly-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:14px 0 0; }
+.play-weekly-stats div { padding:10px 12px; border-radius:12px; background:#f3f7fb; }
+.play-weekly-stats dt { font-size:14px; color:#5b6b78; }
+.play-weekly-stats dd { margin:2px 0 0; font-size:22px; font-weight:800; }
+.play-weekly-note { margin-top:14px !important; font-size:14px; color:#5b6b78; }
+
+/* 인쇄: 본문 아래 복사본(#play-print-root.vf-sheet) 한 장만 — 숨김·흑백은 globals.css 공용 인쇄 규칙이 맡는다. */
+#play-print-root { display:none; }
+@media print {
+  #play-print-root .play-weekly-print { display:none; }
+  #play-print-root .play-weekly-report { padding:24px; color:#000; }
+  #play-print-root .play-weekly-stats div { border:1px solid #000; background:#fff; }
+}

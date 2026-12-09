@@ -12,16 +12,18 @@ import { PlayLearningPlan } from './PlayLearningPlan'
 import { PlayCurriculumPreview } from './PlayCurriculumPreview'
 import { PlayAccessibilitySettings } from './PlayAccessibilitySettings'
 import { PlayGuardianWorksheets } from './PlayGuardianWorksheets'
+import { PlayWeeklyReport } from './PlayWeeklyReport'
 import './play-guardian-planning.css'
 
 /** Every report is projected from server receipts; none is a stored mastery summary. */
-export function PlayGuardianExpansion({bindings,rewards}: {bindings:PlayExpansionBindings;rewards?:KidsRewardsState}) {
+export function PlayGuardianExpansion({bindings,rewards,childName}: {bindings:PlayExpansionBindings;rewards?:KidsRewardsState;childName?:string}) {
   const router=useRouter(),[level,setLevel]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('')
   const pending=useRef(false),request=useRef<{kind:string;id:string}|null>(null)
   const month=rewards?.report.month,calendar=rewards?.report.calendar??[]
   async function save(kind:string,run:(id:string)=>Promise<unknown>){if(pending.current)return;pending.current=true;setBusy(true);setMessage('');request.current=request.current?.kind===kind?request.current:{kind,id:crypto.randomUUID()};try{await run(request.current.id);request.current=null;setMessage('저장했어요.');router.refresh()}catch{setMessage('저장하지 못했어요. 같은 단추로 다시 시도해 주세요.')}finally{pending.current=false;setBusy(false)}}
   const independentlySelected=new Set([...(month?.independentCorrectWords??[]),...(rewards?.report.lastWeek.independentCorrectWords??[])])
   return <div className="play-guardian-expansion" aria-label="보호자 추가 관리">
+    {rewards?.available && <PlayWeeklyReport name={childName ?? '우리 아이'} report={rewards.report} reviews={bindings.reviewWeek} />}
     <PlayAccessibilitySettings />
     <PlayOfflinePreparationPanel key={`offline-${bindings.childId}`} childId={bindings.childId}/>
     <PlayLearningPlan state={bindings.learningSchedule} onSave={bindings.onSaveSchedule}/>
