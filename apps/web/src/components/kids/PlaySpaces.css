@@ -31,3 +31,5 @@
 .play-game-fishing .play-game-tile { border-radius:45% 30% 40% 30%; background:#fff9db; }
 @media (orientation:portrait) { .play-game-board { grid-template-columns:repeat(2,minmax(100px,180px)); } .play-space { height:94dvh; } }
 @media (prefers-reduced-motion:reduce) { .play-space-sticker,.play-space-sticker:nth-child(even),.play-space-card:active,.play-game-tile:active { transform:none; } }
+/* 놀이터 글자 놀이: 코스 활동 화면을 그대로 쓴다 */
+.play-space .play-letter-play.kids-world.kids-course { align-self:stretch; min-height:min(560px,70dvh); border-radius:14px; }

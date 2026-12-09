@@ -4,9 +4,10 @@ import { useRef, useState } from 'react'
 import { Check, Ear, Volume2 } from 'lucide-react'
 import { KidsFigure as Figure } from '../KidsFigure'
 import { Next } from './Next'
+import { MissingWord } from './LetterFrames'
 import type { KidsActivityProps as Props, OfKind } from './types'
 
-export function ChoiceActivity({ activity, play, onComplete, onFeedback, playingAudio }: Props & { activity: OfKind<'listen'> | OfKind<'initial'> | OfKind<'final'> | OfKind<'case-match'> }) {
+export function ChoiceActivity({ activity, play, onComplete, onFeedback, playingAudio }: Props & { activity: OfKind<'listen'> | OfKind<'initial'> | OfKind<'final'> | OfKind<'case-match'> | OfKind<'missing-letter'> }) {
   const [mistakes, setMistakes] = useState(0)
   const mistakeCount = useRef(0)
   const first = useRef<boolean | null>(null)
@@ -51,6 +52,7 @@ export function ChoiceActivity({ activity, play, onComplete, onFeedback, playing
       <button ref={prompt} className="kids-prompt" data-speaking={playingAudio === promptAudio} aria-label={activity.kind === 'listen' ? '낱말 다시 듣기' : activity.kind === 'case-match' ? `큰 글자 ${activity.letter} 소리 듣기` : `${activity.target.ko} 소리 듣기`} onClick={() => play(promptAudio)}>
         <span className="kids-card-art" aria-hidden="true">{activity.kind === 'listen' ? <Ear size={76} /> : activity.kind === 'case-match' ? <span className="kids-case-letter">{activity.letter}</span> : <Figure word={activity.target} size={150} />}</span><Volume2 size={32} aria-hidden="true" />
       </button>
+      {activity.kind === 'missing-letter' && <MissingWord word={activity.target.word} index={activity.index} solved={solved} />}
       <div className="kids-choices">
         {activity.kind === 'listen' ? activity.choices.map(word => <button key={word.word} className={`kids-answer ${hinting && word.word === answer ? 'kids-hint' : ''}`} data-choice-state={choiceState(word.word)} aria-label={word.ko} disabled={solved || ruledOut.includes(word.word)} onClick={() => choose(word.word)}><span className="kids-card-art" aria-hidden="true"><Figure word={word} size={145} /></span>{solved && word.word === answer && <Check className="kids-correct" size={38} aria-hidden="true" />}</button>) : activity.choices.map(choice => <button key={choice.letter} className={`kids-answer kids-letter ${hinting && choice.letter === answer ? 'kids-hint' : ''}`} data-choice-state={choiceState(choice.letter)} aria-label={activity.kind === 'case-match' ? `작은 글자 ${choice.letter}` : `글자 ${choice.letter}`} disabled={solved || ruledOut.includes(choice.letter)} onClick={() => choose(choice.letter)}><span className="kids-card-art" aria-hidden="true">{choice.letter}</span>{solved && choice.letter === answer && <Check className="kids-correct" size={38} aria-hidden="true" />}</button>)}
       </div>
