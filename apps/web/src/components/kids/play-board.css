@@ -72,3 +72,7 @@
 .kids-home.play-board .play-mission-steps>span[data-earned=true]{background:#22b573;color:#fff;border:0}
 .kids-home.play-board .play-mission-today{background:#ffc93c;color:#22203a}
 .kids-home.play-board .play-home-heading .kids-brand b{color:#ffc93c}
+/* 왼쪽 연습 탭: 화면 왼쪽 가장자리에서 나오는 알약(오른쪽이 둥글게), 글자 크게 */
+.kids-home.play-board .play-practice-launchers{left:0}
+.kids-home.play-board .play-practice-launchers .kids-button{width:104px;min-width:104px;height:76px;padding:8px 14px 8px 12px;border-radius:0 999px 999px 0;font:800 18px/1.15 ui-rounded,'Arial Rounded MT Bold',sans-serif;word-break:keep-all;justify-content:flex-start;text-align:left}
+.kids-home.play-board .play-practice-launchers .kids-button:last-child{background:#1f9bd1}
