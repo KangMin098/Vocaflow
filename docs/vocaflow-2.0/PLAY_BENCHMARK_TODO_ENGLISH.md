@@ -77,9 +77,11 @@
 
 | 산출물 | 도구 | 상태 |
 |---|---|---|
-| 원작 책 정렬 | `scripts/kids/book-cues.mts`(+`book-cues.ps1`) → 어댑트 기록 `pages[].line` | The Race 5쪽 완료 · 명세 `book-units/colors-race-01.json` 재생성. **DB 초안 새 개정 저장은 권한 확인에서 거부됨 → 사용자 실행 또는 허용 필요**, 그 뒤 다른 계정 검수·발행 |
-| 커리큘럼 책 정렬 | `scripts/kids/curriculum/read-along.mts` → `read-along.json` | 20쪽 완료. 카탈로그는 발행된 섬 1 꾸러미와 같아야 하므로(회귀 4건이 막음) **다음 꾸러미 개정 때** `catalog.ts` 쪽 생성에 붙인다 |
+| 원작 책 정렬 | `scripts/kids/book-cues.mts`(+`book-cues.ps1`) → 어댑트 기록 `pages[].line` | The Race 5쪽 완료 · 명세 `book-units/colors-race-01.json` 재생성. 발행 초안은 불변이라 새 개정 대신 표시 보강 표로 반영(아래) |
+| 커리큘럼 책 정렬 | `scripts/kids/curriculum/read-along.mts` → `read-along.json` | 20쪽 완료. 카탈로그는 발행된 섬 1 꾸러미와 같아야 하므로(회귀 4건이 막음) 표시 보강 표로 반영(아래) — 카탈로그·꾸러미는 그대로 |
 | 노래·챈트(E) | 같은 원리: 챈트 가사(예: "Sun, sun, I see the sun.")를 Zira 로 굽고 정렬을 함께 만든다 → 따라 읽기 화면 재사용 | 설계. 가사·박자는 V0 낱말만, 음원·가사는 꾸러미 개정과 함께 발행 |
 | Google TTS 전환 | SSML `<mark>` 시각으로 같은 `line` 형식 생성 | 소리 품질 결정 뒤(발음 검수 결과에 따라) |
+
+**화면 반영(2026-12-09, 표시 보강 표)**: 발행본·개정 불변 계약 때문에 꾸러미를 고치지 않고 `public.play_read_along_lines`(audio 경로 PK · 공개 WAV SHA-256 · line, service role 전용)에 25쪽을 올렸다(`scripts/kids/read-along-sync.mts --commit`, 재실행 안전 upsert). 서버 로더(`_data/read-along-overlay.ts`)는 책 쪽 소리의 실제 공개 파일 해시가 행 해시와 같고 정렬이 유효할 때만 `line` 을 붙이며, 조회 실패·불일치면 아무것도 붙이지 않는다. 학습 기록·정답·코스 순서에는 쓰지 않는다. 실화면 강조는 해당 책 코스에 도달한 학습자 화면에서 아직 눈으로 확인하지 못했다(LIVE_UNVERIFIED).
 
 원칙: 정렬은 **다시 합성한 소리가 공개 파일과 같을 때만** 만든다. 다르면 정렬을 버리고 쪽에 line 을 넣지 않는다. 추정 정렬은 만들지 않는다.

@@ -2386,3 +2386,8 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 - 적용 직전/직후 `play-learning-schedule-20261208` 체크포인트를 남겼다. 기존 설정 41행의 이전 열 지문 `60207cfb04df008335d1fac333fc14a6`, 자녀 107행 지문 `78a5a2a0e58efe0a3006b8da61672029`가 동일했다. 과정 진행·퀴즈·시작·구매·책·사용 세션·사용 영수증 7표의 건수와 내용 지문도 동일했다. 기존 설정 41행 모두 전 요일/미지정 시간 기본값이다.
 - 복구는 계획 편집 비활성화와 코드 복귀로 한정하고 설정·학습 기록을 삭제하지 않는다. 운영 반영·외부 공개는 하지 않았다.
 - 적용 후 정상 보호자 UI 수용은 Chrome·iPad WebKit 양방향에서 저장·새 탭/리로드 지속·원래 값 복구를 통과했다. 기존 설정 41행의 일정/갱신 시각 외 열 지문은 모두 같고 새 합성 설정 3행은 기본값으로 보존했다. 정상 사용 시간 영수증은 별도로 남는다.
+
+### Play 따라 읽기 표시 보강 (2026-12-09)
+
+- [SQL 정본](../supabase/migrations/20261209150000_play_read_along_lines.sql) · 승인 SHA-256 `ad271c61d4bd3934e7af1ab5fc2d3a3fcaa48043caf66b89a4b1db362039baca` · MCP `apply_migration` 적용.
+- `play_read_along_lines`: `audio`(공개 WAV 경로 PK) · `audio_sha256` · `line`(jsonb `{text, cues[]}`) · `method`(`installed_voice_respeak_byte_identical`만) · `updated_at`. RLS on, 정책 없음, anon/authenticated 권한 회수 — service role(정렬 적재 스크립트·서버 로더)만 읽고 쓴다. 공개 파일 해시가 같을 때만 책 쪽에 붙는 표시 보강이며 학습 증거·채점에 쓰지 않는다. 되돌리기: `DROP TABLE public.play_read_along_lines;`

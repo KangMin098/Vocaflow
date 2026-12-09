@@ -7,6 +7,11 @@ import { activityWords, courseAssets, isCourseReady, isKidsAsset, isQuizReady, q
 import { publicKidsQuiz } from './quiz-catalog'
 import { loadPlayCatalog } from './bundle-server'
 import { catalogCourse, catalogQuiz } from './bundles'
+import { withReadAlong } from './read-along-overlay'
+import { createAdminClient } from '@/lib/supabase/admin'
+
+/** 따라 읽기 표(service role 전용)는 표시 보강만 — 실패하면 원래 코스 그대로. */
+const readAlongSource = async () => createAdminClient()
 
 type Rows = { data: { word: string; kid_safe?: boolean | null }[] | null; error: unknown }
 export interface KidsDictionarySource {
@@ -49,7 +54,7 @@ export async function loadKidsCourses(courseIds: readonly string[], revisions: R
     const catalog = await loadPlayCatalog()
     const candidates = catalog.courses.filter(course=>requested.has(course.id)).map(course=>catalogCourse(catalog,course.id,revisions.get(course.id))).filter((course):course is KidsCourse=>!!course).filter(course=>courseAssets(course).every(asset=>isKidsAsset(asset)&&existsSync(join(process.cwd(),'public',asset))))
     if (!candidates.length) return []
-    return (await selectSafeCourses(await createClient() as unknown as KidsDictionarySource, candidates)).courses
+    return await withReadAlong((await selectSafeCourses(await createClient() as unknown as KidsDictionarySource, candidates)).courses, readAlongSource)
   }
   catch { return [] }
 }
@@ -61,7 +66,8 @@ export async function loadKidsCourse(courseId?: string, revision?: string): Prom
     const candidates = courseId ? [catalogCourse(catalog, courseId, revision)].filter((course): course is KidsCourse => !!course) : catalog.courses
     const withMedia = candidates.filter(course => courseAssets(course).every(asset => isKidsAsset(asset) && existsSync(join(process.cwd(), 'public', asset))))
     if (withMedia.length === 0) return { course: null, reason: 'content_pending' }
-    return await selectSafeCourse(await createClient() as unknown as KidsDictionarySource, withMedia)
+    const result = await selectSafeCourse(await createClient() as unknown as KidsDictionarySource, withMedia)
+    return result.course ? { ...result, course: (await withReadAlong([result.course], readAlongSource))[0] } : result
   } catch {
     return { course: null, reason: 'source_unavailable' }
   }
