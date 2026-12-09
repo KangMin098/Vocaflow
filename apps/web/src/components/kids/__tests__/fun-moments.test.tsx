@@ -5,7 +5,8 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { readBest, recommendMode, recordBest, writeGhost } from '@/lib/play-content/ghost-run'
 import { PlayCombo } from '../PlayCombo'
-import { PlayGhostRun } from '../PlayGhostRun'
+import { PlayGhostRun, praiseOf } from '../PlayGhostRun'
+import { runMoment } from '../PlaySpaces'
 import { PlayBurst } from '../PlayBurst'
 
 describe('best record', () => {
@@ -19,6 +20,21 @@ describe('best record', () => {
     expect(readBest('m')).toEqual({ got: 1, total: 2 })
     localStorage.setItem('everyen-play-best:m', '{"got":7,"total":2}')
     expect(readBest('m')).toBeNull()
+  })
+})
+
+describe('no dull moments', () => {
+  it('cheers at start, half and last only', () => {
+    expect(runMoment(0, 6)?.id).toBe('start')
+    expect(runMoment(3, 6)?.id).toBe('half')
+    expect(runMoment(5, 6)?.id).toBe('last')
+    expect(runMoment(2, 6)).toBeNull()
+    expect(runMoment(1, 3)).toBeNull()
+  })
+  it('praise follows only my own ratio', () => {
+    expect(praiseOf({ got: 5, total: 5 })).toBe('완벽해요!')
+    expect(praiseOf({ got: 3, total: 5 })).toBe('잘했어요!')
+    expect(praiseOf({ got: 0, total: 5 })).toBe('좋은 시작이야!')
   })
 })
 
@@ -66,5 +82,12 @@ describe('views', () => {
     const burst = host.querySelector('.play-burst')!
     expect(burst.getAttribute('aria-hidden')).toBe('true')
     expect(burst.querySelectorAll('i')).toHaveLength(6)
+  })
+  it('result offers one more round', () => {
+    let again = 0
+    act(() => root.render(<PlayGhostRun mode="r" run={{ got: 1, total: 4 }} done="끝" onAgain={() => { again += 1 }} />))
+    const button = host.querySelector<HTMLButtonElement>('.play-ghost-again')!
+    act(() => button.click())
+    expect(again).toBe(1)
   })
 })

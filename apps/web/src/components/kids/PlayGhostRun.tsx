@@ -1,12 +1,18 @@
 // apps/web/src/components/kids/PlayGhostRun.tsx
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { Crown, Star, TrendingUp } from 'lucide-react'
+import { Crown, RotateCcw, Star, TrendingUp } from 'lucide-react'
 import { readBest, readGhost, recordBest, writeGhost, type GhostRun } from '@/lib/play-content/ghost-run'
 import { PlayBurst } from './PlayBurst'
 
 /** 놀이 끝: 이번 줄(진한 별)과 지난번 줄(흐린 별)을 나란히. 순위·점수·시간이 아니라 나와의 비교만. */
-export function PlayGhostRun({ mode, run, done }: { mode: string; run: GhostRun; done: string }) {
+/** 결과 한마디: 이번 판의 내 비율만 본다(남과 비교 없음). */
+export function praiseOf(run: GhostRun) {
+  if (run.total > 0 && run.got === run.total) return '완벽해요!'
+  return run.got * 2 >= run.total && run.got > 0 ? '잘했어요!' : '좋은 시작이야!'
+}
+
+export function PlayGhostRun({ mode, run, done, onAgain }: { mode: string; run: GhostRun; done: string; onAgain?: () => void }) {
   // 지난번 값은 처음 그릴 때 한 번만 읽고, 이번 값은 한 번만 쓴다(다시 그려도 자기 결과를 지난번으로 읽지 않게).
   const [last] = useState<GhostRun | null>(() => readGhost(mode))
   // 최고 기록도 처음 한 번만 판정한다(쓰기는 아래 효과에서 한 번).
@@ -25,12 +31,14 @@ export function PlayGhostRun({ mode, run, done }: { mode: string; run: GhostRun;
       {newBest && <span className="play-ghost-crown break-keep" aria-hidden="true"><Crown size={22} />최고 기록!</span>}
       <img className="play-ghost-pip" src="/kids/pip-happy-v2.webp" alt="" width={132} height={132} />
       <p className="play-ghost-title break-keep">{done}</p>
+      <p className="play-ghost-praise break-keep" aria-hidden="true">{praiseOf(run)}</p>
       <div className="play-ghost-board" aria-hidden="true">
         {row(run, 'now')}
         {last && row(last, 'last')}
       </div>
       {better && <p className="play-ghost-better break-keep" aria-hidden="true"><TrendingUp size={22} />지난번보다 늘었어요!</p>}
+      {onAgain && <button className="kids-button play-ghost-again" aria-label="같은 놀이 한 번 더 하기" onClick={onAgain}><RotateCcw size={30} aria-hidden="true" /><span className="break-keep" aria-hidden="true">한 번 더!</span></button>}
     </div>
-    <span className="kids-sr">{done} 한 번에 맞힌 것 {run.got}개{last ? `, 지난번 ${last.got}개${better ? ' — 지난번보다 늘었어요!' : ''}` : ''}{newBest ? ' 내 최고 기록이에요!' : ''}. 화살표로 놀이터로 돌아가요.</span>
+    <span className="kids-sr">{done} {praiseOf(run)} 한 번에 맞힌 것 {run.got}개{last ? `, 지난번 ${last.got}개${better ? ' — 지난번보다 늘었어요!' : ''}` : ''}{newBest ? ' 내 최고 기록이에요!' : ''}. 화살표로 놀이터로 돌아가요.</span>
   </div>
 }

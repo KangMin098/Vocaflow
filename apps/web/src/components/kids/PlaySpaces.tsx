@@ -14,6 +14,7 @@ import { SIGHT_WORD_LIST, sightPopActivity } from '@/lib/play-content/sight-word
 import { wordSortActivity, letterTilesActivity, missingLetterActivity, oddOneOutActivity, readMatchActivity, sentenceBuildActivity, wordChangeActivity, readPickActivity, rhymeMatchActivity, sceneOrderActivity, sentenceBlankActivity, sentencePictureActivity, spellPickActivity } from '@/lib/play-content/letter-frames'
 import { PlayChantLibrary } from './PlayChantLibrary'
 import { PlayGhostRun } from './PlayGhostRun'
+import { PlayBurst } from './PlayBurst'
 import { easeActivity, fitEasy, ghostPoint, readGhost, recommendMode } from '@/lib/play-content/ghost-run'
 import { PlayCombo } from './PlayCombo'
 import { track } from '@/lib/analytics/client'
@@ -89,12 +90,21 @@ export function drillPractice(books: readonly PlayLibraryBook[], words: readonly
 }
 const LETTER_NAMES: Record<LetterMode, string> = { 'missing-letter': '빠진 글자', 'letter-tiles': '글자 타일', 'spell-pick': '바른 철자', 'read-pick': '읽고 고르기', 'word-change': '글자 바꾸기' }
 
+/** 판 중간의 작은 응원: 시작 · 반 · 마지막에 한 번씩(점수·벌칙 없음). */
+export function runMoment(step: number, total: number): { id: 'start' | 'half' | 'last'; text: string } | null {
+  if (step === 0) return { id: 'start', text: '시작!' }
+  if (total >= 2 && step === total - 1) return { id: 'last', text: '마지막!' }
+  if (total >= 4 && step === Math.floor(total / 2)) return { id: 'half', text: '반 왔어!' }
+  return null
+}
+
 /** 놀이 판 머리: 지금 놀이 이름과 몇 번째인지(점 + 숫자 — 색만으로 알리지 않는다). */
 function PlayRunBar({ name, step, total }: { name: string; step: number; total: number }) {
   return <div className="play-run-bar" role="status" aria-label={`${name}, ${total}개 중 ${step + 1}번째`}>
     <span className="play-run-name break-keep" aria-hidden="true">{name}</span>
     <span className="play-run-dots" aria-hidden="true">{Array.from({ length: total }, (_, index) => <i key={index} data-state={index < step ? 'done' : index === step ? 'now' : 'next'} />)}</span>
     <span className="play-run-count" aria-hidden="true">{step + 1}/{total}</span>
+    {(() => { const moment = runMoment(step, total); return moment ? <span key={step} className="play-run-moment break-keep" data-moment={moment.id} aria-hidden="true">{moment.text}</span> : null })()}
   </div>
 }
 
@@ -201,8 +211,8 @@ export function PlaySpaces(props: PlaySpacesProps) {
           </section>
         })}</div>
       })()}
-      {kind === 'games' && drill && drills && (drill.step < drills[drill.mode].length ? <div className="kids-world kids-course play-letter-play" data-scene="listen"><PlayRunBar name={DRILLS.find(item => item.mode === drill.mode)?.name ?? ""} step={drill.step} total={drills[drill.mode].length} /><PlayCombo count={combo} /><KidsActivityView key={`${drill.mode}-${drill.step}`} activity={fit(drills[drill.mode][drill.step])} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setDrill({ ...drill, step: drill.step + 1 }) }} /></div> : <PlayGhostRun mode={drill.mode} run={{ got: points, total: drills[drill.mode].length }} done="다 했어요!" />)}
-      {kind === 'games' && letters && (letters.step < runWords.length ? <div className="kids-world kids-course play-letter-play" data-scene="listen"><PlayRunBar name={LETTER_NAMES[letters.mode]} step={letters.step} total={runWords.length} /><PlayCombo count={combo} /><KidsActivityView key={`${letters.mode}-${letters.step}`} activity={fit(letterPractice(letters.mode, runWords[letters.step], letters.step, knownWords, uniqueWords))} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setLetters({ ...letters, step: letters.step + 1 }) }} /></div> : <PlayGhostRun mode={letters.mode} run={{ got: points, total: runWords.length }} done="다 만들었어요!" />)}
+      {kind === 'games' && drill && drills && (drill.step < drills[drill.mode].length ? <div className="kids-world kids-course play-letter-play" data-scene="listen"><PlayRunBar name={DRILLS.find(item => item.mode === drill.mode)?.name ?? ""} step={drill.step} total={drills[drill.mode].length} /><PlayCombo count={combo} /><KidsActivityView key={`${drill.mode}-${drill.step}`} activity={fit(drills[drill.mode][drill.step])} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setDrill({ ...drill, step: drill.step + 1 }) }} /></div> : <PlayGhostRun mode={drill.mode} run={{ got: points, total: drills[drill.mode].length }} done="다 했어요!" onAgain={() => { stop(); startRun(drill.mode); setDrill({ mode: drill.mode, step: 0 }) }} />)}
+      {kind === 'games' && letters && (letters.step < runWords.length ? <div className="kids-world kids-course play-letter-play" data-scene="listen"><PlayRunBar name={LETTER_NAMES[letters.mode]} step={letters.step} total={runWords.length} /><PlayCombo count={combo} /><KidsActivityView key={`${letters.mode}-${letters.step}`} activity={fit(letterPractice(letters.mode, runWords[letters.step], letters.step, knownWords, uniqueWords))} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setLetters({ ...letters, step: letters.step + 1 }) }} /></div> : <PlayGhostRun mode={letters.mode} run={{ got: points, total: runWords.length }} done="다 만들었어요!" onAgain={() => { stop(); startRun(letters.mode); setLetters({ mode: letters.mode, step: 0 }) }} />)}
       {kind === 'games' && game && uniqueWords.length >= 2 && <ExposureGame key={game} kind={game} words={uniqueWords.slice(0, 4)} play={play} />}
       {kind === 'stickers' && <div className="play-space-cards play-sticker-pages" aria-label="끝낸 유닛에서 받은 스티커">{Array.from(new Set(completedUnitIds)).map((id, index) => <div className="play-space-sticker" key={id} aria-label={`${index + 1}번째 유닛 스티커`} data-unit={id}>{index % 3 === 0 ? <Sun size={85} /> : index % 3 === 1 ? <Heart size={85} /> : <Sparkles size={85} />}</div>)}{completedUnitIds.length === 0 && <div className="play-space-empty play-empty-card" role="status" aria-label="코스를 만나며 스티커를 모아요">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kids/pip-happy-v2.webp" alt="" width={120} height={120} /><span className="play-empty-slots" aria-hidden="true"><Sun size={44} /><Heart size={44} /><Sparkles size={44} /></span><span className="play-empty-line break-keep" aria-hidden="true">유닛을 끝내면 스티커가 생겨요</span><span className="kids-sr">아직 받은 유닛 스티커가 없어요.</span></div>}</div>}
       {kind === 'inbox' && <div className="play-space-cards">{praise.map(item => { const seen = !!item.openedAt || opened.includes(item.id); const Picture = item.kind === 'sun' ? Sun : item.kind === 'heart' ? Heart : Sparkles; return <button className="play-space-card play-mail" data-opened={seen} key={item.id} aria-label={`${seen ? '다시 보는' : '새'} 칭찬 편지`} disabled={opening !== null} aria-busy={opening === item.id} onClick={() => void openMail(item)}>{seen ? <Picture size={90} /> : <Mail size={90} />}{seen && <Check size={28} />}</button> })}{praise.length === 0 && <div className="play-space-empty play-empty-card" role="status" aria-label="아직 도착한 편지가 없어요">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kids/pip-listening-v2.webp" alt="" width={120} height={120} /><span className="play-empty-slots" aria-hidden="true"><Mail size={44} /><Heart size={44} /></span><span className="play-empty-line break-keep" aria-hidden="true">칭찬 편지를 기다려요</span><span className="kids-sr">아직 도착한 칭찬 편지가 없어요.</span></div>}{mailError && <p className="kids-sr" role="alert">편지를 열지 못했어요. 같은 편지를 다시 눌러요.</p>}</div>}
@@ -238,6 +248,7 @@ export function ExposureGame({ kind, words, play }: { kind: 'pairs' | 'fishing' 
     <div className={`play-game-board ${kind === 'fishing' ? 'play-fishing-water' : ''}`}>
       {(kind === 'pairs' ? cards : words).map((word, position) => { const visible = kind !== 'pairs' || faceUp.includes(position) || matched.includes(word.word); return <button className="play-game-tile" key={position} data-face-up={visible} data-matched={matched.includes(word.word)} disabled={matched.includes(word.word) || complete} aria-label={kind === 'pairs' ? `${position + 1}번째 카드${visible ? ` ${word.ko}` : ''}` : word.ko} onClick={() => kind === 'pairs' ? flip(position) : catchWord(word)}>{visible ? <KidsFigure word={word} size={110} /> : <Images size={60} />}{kind === 'fishing' && <Fish size={28} aria-hidden="true" />}{matched.includes(word.word) && <Check size={30} aria-hidden="true" />}</button> })}
     </div><p className="kids-sr" role="status">{complete ? '그림을 모두 만났어요. 다시 놀아도 좋아요.' : miss ? '소리를 다시 듣고 찾아요.' : '그림과 소리를 만나며 놀아요.'}</p>
+    {complete && <PlayBurst />}
     {complete && <button className="kids-button" aria-label="같은 놀이 다시 하기" onClick={restart}><RotateCcw size={40} /></button>}
   </div>
 }
