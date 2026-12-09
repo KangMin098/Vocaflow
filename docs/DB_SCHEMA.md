@@ -2391,3 +2391,8 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 
 - [SQL 정본](../supabase/migrations/20261209150000_play_read_along_lines.sql) · 승인 SHA-256 `ad271c61d4bd3934e7af1ab5fc2d3a3fcaa48043caf66b89a4b1db362039baca` · MCP `apply_migration` 적용.
 - `play_read_along_lines`: `audio`(공개 WAV 경로 PK) · `audio_sha256` · `line`(jsonb `{text, cues[]}`) · `method`(`installed_voice_respeak_byte_identical`만) · `updated_at`. RLS on, 정책 없음, anon/authenticated 권한 회수 — service role(정렬 적재 스크립트·서버 로더)만 읽고 쓴다. 공개 파일 해시가 같을 때만 책 쪽에 붙는 표시 보강이며 학습 증거·채점에 쓰지 않는다. 되돌리기: `DROP TABLE public.play_read_along_lines;`
+
+### Play 다시 만나기 보기 수 (2026-12-09)
+
+- [SQL 정본](../supabase/migrations/20261209170000_play_review_choice_count.sql) · SHA-256 `d965e4836cc474da26517ffdf6a8763943d141dac917e13be4ca575e3874b119` · MCP `apply_migration` 적용.
+- `play_review_receipts.choice_count smallint NULL CHECK 2~4`: 그 회차 보기 수. 서버 액션이 FSRS 기억 상태로 계산해 기록(클라이언트 값 아님). 기존 행 NULL 유지. 되돌리기: `ALTER TABLE public.play_review_receipts DROP COLUMN choice_count;`

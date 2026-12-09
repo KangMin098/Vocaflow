@@ -23,7 +23,7 @@ beforeEach(() => {
 describe('submitPlayReview', () => {
   it('judges correctness on the server and records the first choice', async () => {
     await expect(submitPlayReview('c1', 'moon', 'star')).resolves.toEqual({ correct: false })
-    expect(m.insert).toHaveBeenCalledWith({ child_id: 'c1', guardian_id: 'g1', word: 'moon', choice: 'star', correct: false })
+    expect(m.insert).toHaveBeenCalledWith({ child_id: 'c1', guardian_id: 'g1', word: 'moon', choice: 'star', correct: false, choice_count: 2 })
   })
   it('rejects a word that is not due now', async () => {
     await expect(submitPlayReview('c1', 'sun', 'sun')).rejects.toThrow()
