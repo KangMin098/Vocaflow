@@ -1,5 +1,5 @@
 // apps/web/src/lib/play-content/letter-frames.ts
-import type { KidsActivity, KidsLetter, KidsWord } from '@/components/kids/contracts'
+import { rime, sentenceTokens, type KidsActivity, type KidsLetter, type KidsScene, type KidsWord } from '@/components/kids/contracts'
 
 /** 지금 발행된 글자 소리(커리큘럼 letter-*.wav). 없는 글자는 소리 없이 글자만 보인다. */
 export const LETTER_SOUNDS = new Set('bcdefghmnoprsty')
@@ -59,4 +59,52 @@ export function sentencePictureActivity(page: { audio: string; image: string; im
   const picked = [...new Map([distinct[start], distinct[(start + 1) % distinct.length]].map(item => [item.image, item])).values()]
   const choices = [{ image: page.image, imageAlt: page.imageAlt }, ...picked.map(item => ({ image: item.image, imageAlt: item.imageAlt }))].sort((a, b) => seed(a.image) % 5 - seed(b.image) % 5 || a.image.localeCompare(b.image))
   return { id, kind: 'sentence-picture', instruction: '이야기를 듣고 맞는 그림을 골라요.', instructionAudio, audio: page.audio, ...(page.line ? { text: page.line.text } : {}), choices, answer: page.image }
+}
+
+/** 보기 섞기: 낱말마다 고정. */
+const fixedOrder = <T,>(items: T[], key: (item: T) => string) => [...items].sort((a, b) => seed(key(a)) % 7 - seed(key(b)) % 7 || key(a).localeCompare(key(b)))
+/** 정답이 아닌 그림 보기: 목표와 다른 낱말에서 낱말마다 고정된 2개. */
+function others(word: KidsWord, pool: readonly KidsWord[], keep: (candidate: KidsWord) => boolean = () => true) {
+  const rest = [...new Map(pool.filter(item => item.word !== word.word && keep(item)).map(item => [item.word, item])).values()]
+  if (rest.length < 1) return []
+  const start = seed(word.word) % rest.length
+  return [...new Map([rest[start], rest[(start + 1) % rest.length]].map(item => [item.word, item])).values()]
+}
+
+/** 라임 짝: 목표와 라임이 같은 다른 낱말 하나 + 라임이 다른 낱말 1~2개. 짝이 없으면 null. */
+export function rhymeMatchActivity(word: KidsWord, pool: readonly KidsWord[], id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'rhyme-match' }> | null {
+  const target = rime(word.word)
+  if (!target) return null
+  const partners = pool.filter(item => item.word !== word.word && rime(item.word) === target)
+  if (!partners.length) return null
+  const answer = partners[seed(word.word) % partners.length]
+  const wrong = others(word, pool, item => item.word !== answer.word && rime(item.word) !== target)
+  if (!wrong.length) return null
+  return { id, kind: 'rhyme-match', instruction: '들은 낱말과 끝소리가 같은 그림을 골라요.', instructionAudio, target: word, choices: fixedOrder([answer, ...wrong], item => item.word), answer: answer.word }
+}
+
+/** 읽고 고르기: 쓴 낱말 + 그림 보기 3개(다른 낱말 2개). */
+export function readPickActivity(word: KidsWord, pool: readonly KidsWord[], id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'read-pick' }> | null {
+  const wrong = others(word, pool)
+  if (!wrong.length) return null
+  return { id, kind: 'read-pick', instruction: '낱말을 읽고 맞는 그림을 골라요.', instructionAudio, target: word, choices: fixedOrder([word, ...wrong], item => item.word) }
+}
+
+/** 장면 순서: 한 책의 앞쪽부터 서로 다른 장면 3개(없으면 2개). 보이는 순서는 돌려서 처음부터 맞지 않게. */
+export function sceneOrderActivity(scenes: readonly KidsScene[], id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'scene-order' }> | null {
+  const picked = [...new Map(scenes.map(scene => [scene.image, scene])).values()].slice(0, 3)
+  if (picked.length < 2) return null
+  const shown = picked.length === 3 ? (seed(picked[0].image) % 2 ? [2, 0, 1] : [1, 2, 0]) : [1, 0]
+  return { id, kind: 'scene-order', instruction: '이야기를 듣고 장면을 차례로 놓아요.', instructionAudio, scenes: picked.map(({ image, imageAlt, audio }) => ({ image, imageAlt, audio })), shown }
+}
+
+/** 빈칸 낱말: 쪽 문장에 나오는 그 쪽 그림 낱말 하나를 비운다. 보기는 그림 낱말 3개. */
+export function sentenceBlankActivity(page: { audio: string; words: readonly KidsWord[]; line?: { text: string } }, pool: readonly KidsWord[], id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'sentence-blank' }> | null {
+  if (!page.line) return null
+  const tokens = sentenceTokens(page.line.text)
+  const target = page.words.find(word => tokens.includes(word.word))
+  if (!target) return null
+  const wrong = others(target, pool, item => !tokens.includes(item.word))
+  if (!wrong.length) return null
+  return { id, kind: 'sentence-blank', instruction: '문장을 듣고 빈칸에 들어갈 그림을 골라요.', instructionAudio, audio: page.audio, text: page.line.text, blank: tokens.indexOf(target.word), target, choices: fixedOrder([target, ...wrong], item => item.word) }
 }

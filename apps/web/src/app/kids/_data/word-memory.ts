@@ -12,7 +12,7 @@ export type WordMemory = { word: string; retrievability: number; due: Date; revi
 export function scoredWords(activity: KidsActivity): string[] {
   switch (activity.kind) {
     case 'listen': case 'listen-find': case 'listen-move': case 'word-find': case 'listen-color':
-    case 'initial': case 'final': case 'missing-letter': case 'letter-tiles': case 'spell-pick':
+    case 'initial': case 'final': case 'missing-letter': case 'letter-tiles': case 'spell-pick': case 'read-pick': case 'sentence-blank':
       return [activity.target.word]
     case 'listen-order': case 'picture-match': case 'word-bingo':
       return activity.sequence.map(word => word.word)

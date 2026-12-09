@@ -8,6 +8,8 @@ type ActivityBase = { id: string; instruction: string; instructionAudio: string 
 type ActivityKinds<K extends string, P> = { [Key in K]: ActivityBase & { kind: Key } & P }[K]
 /** 낱말 틀의 글자 단추. 소리는 있는 글자만(없으면 글자만 보인다). */
 export type KidsLetter = { letter: string; audio?: string }
+/** 책 쪽 장면 하나(그림 + 그 쪽 낭독). */
+export type KidsScene = { image: string; imageAlt: string; audio: string }
 export type KidsActivity =
   | (ActivityBase & { kind: 'listen'; target: KidsWord; choices: KidsWord[] })
   | (ActivityBase & { kind: 'trace'; letter: string; letterAudio: string })
@@ -18,6 +20,10 @@ export type KidsActivity =
   | (ActivityBase & { kind: 'letter-tiles'; target: KidsWord; tiles: KidsLetter[] })
   | (ActivityBase & { kind: 'spell-pick'; target: KidsWord; choices: string[]; answer: string })
   | (ActivityBase & { kind: 'sentence-picture'; audio: string; text?: string; choices: { image: string; imageAlt: string }[]; answer: string })
+  | (ActivityBase & { kind: 'rhyme-match'; target: KidsWord; choices: KidsWord[]; answer: string })
+  | (ActivityBase & { kind: 'read-pick'; target: KidsWord; choices: KidsWord[] })
+  | (ActivityBase & { kind: 'scene-order'; scenes: KidsScene[]; shown: number[] })
+  | (ActivityBase & { kind: 'sentence-blank'; audio: string; text: string; blank: number; target: KidsWord; choices: KidsWord[] })
   | ActivityKinds<'listen-find' | 'listen-move' | 'word-find', { target: KidsWord; choices: KidsWord[] }>
   | ActivityKinds<'listen-order' | 'picture-match' | 'word-bingo', { sequence: KidsWord[]; choices: KidsWord[] }>
   | (ActivityBase & { kind: 'listen-color'; target: KidsWord; palette: { id: string; color: string; audio: string; ko: string }[]; answer: string })
@@ -53,7 +59,8 @@ export function activityWords(activity: KidsActivity): KidsWord[] {
   if (activity.kind === 'sound-compare') return activity.pair
   if (activity.kind === 'picture-card' || activity.kind === 'chant') return activity.words
   if (activity.kind === 'initial' || activity.kind === 'final' || activity.kind === 'repeat' || activity.kind === 'missing-letter' || activity.kind === 'letter-tiles' || activity.kind === 'spell-pick') return [activity.target]
-  if (activity.kind === 'sentence-picture') return []
+  if (activity.kind === 'rhyme-match' || activity.kind === 'read-pick' || activity.kind === 'sentence-blank') return [activity.target, ...activity.choices]
+  if (activity.kind === 'sentence-picture' || activity.kind === 'scene-order') return []
   if (activity.kind === 'case-match') return []
   if (activity.kind === 'book') return activity.pages.flatMap(page => page.words)
   return []
@@ -87,8 +94,32 @@ export function validSentencePicture(activity: Extract<KidsActivity, { kind: 'se
   return isKidsAsset(activity.audio) && (activity.text === undefined || (activity.text.trim().length > 0 && activity.text.length <= 600)) && activity.choices.length >= 2 && activity.choices.length <= 3 && new Set(activity.choices.map(choice => choice.image)).size === activity.choices.length && activity.choices.every(choice => isKidsAsset(choice.image) && choice.imageAlt.trim().length > 0) && activity.choices.some(choice => choice.image === activity.answer)
 }
 
+/** 라임: 마지막 모음 덩어리부터 끝까지(cat→at, moon→oon). 모음이 없으면 null. */
+export function rime(word: string): string | null {
+  const match = /[aeiou]+[^aeiou]*$/.exec(word)
+  return match ? match[0] : null
+}
+const uniqueWords = (words: readonly KidsWord[]) => new Set(words.map(word => word.word)).size === words.length
+/** 라임 짝: 보기 2~3개 중 정답 하나만 목표와 라임이 같고 목표 낱말 자신은 보기에 없다. */
+export function validRhymeMatch(activity: Extract<KidsActivity, { kind: 'rhyme-match' }>): boolean {
+  const target = rime(activity.target.word)
+  return !!target && activity.choices.length >= 2 && activity.choices.length <= 3 && uniqueWords(activity.choices) && !activity.choices.some(word => word.word === activity.target.word) && activity.answer !== activity.target.word && activity.choices.filter(word => rime(word.word) === target).map(word => word.word).join() === activity.answer
+}
+/** 장면 순서: 서로 다른 장면 2~3개, 보이는 순서는 처음부터 맞춰져 있지 않다. */
+export function validSceneOrder(activity: Extract<KidsActivity, { kind: 'scene-order' }>): boolean {
+  const count = activity.scenes.length
+  return count >= 2 && count <= 3 && new Set(activity.scenes.map(scene => scene.image)).size === count && activity.scenes.every(scene => isKidsAsset(scene.image) && isKidsAsset(scene.audio) && scene.imageAlt.trim().length > 0) && activity.shown.length === count && [...activity.shown].sort().join() === activity.scenes.map((_, index) => index).join() && activity.shown.some((value, index) => value !== index)
+}
+/** 문장 낱말 자리: 공백으로 나눈 낱말에서 앞뒤 문장부호를 떼고 소문자로. */
+export const sentenceTokens = (text: string) => text.split(/\s+/).filter(Boolean).map(token => token.replace(/^[^a-zA-Z']+|[^a-zA-Z']+$/g, '').toLowerCase())
+/** 빈칸 낱말: 문장의 blank 자리가 목표 낱말, 보기 2~3개에 목표 포함. */
+export function validSentenceBlank(activity: Extract<KidsActivity, { kind: 'sentence-blank' }>): boolean {
+  const tokens = sentenceTokens(activity.text)
+  return isKidsAsset(activity.audio) && activity.text.length <= 600 && Number.isInteger(activity.blank) && tokens[activity.blank] === activity.target.word && activity.choices.length >= 2 && activity.choices.length <= 3 && uniqueWords(activity.choices) && activity.choices.some(word => word.word === activity.target.word)
+}
+
 export function courseAssets(course: KidsCourse): string[] {
-  return [...new Set([course.welcomeAudio, course.completeAudio, ...course.activities.flatMap(activity => [activity.instructionAudio, ...activityWords(activity).flatMap(word => [word.audio, ...(word.picture ? [word.picture.src] : [])]), ...(activity.kind === 'trace' ? [activity.letterAudio] : activity.kind === 'initial' || activity.kind === 'final' ? activity.choices.map(choice => choice.audio) : activity.kind === 'case-match' ? [activity.letterAudio, ...activity.choices.map(choice => choice.audio)] : activity.kind === 'listen-color' ? activity.palette.map(color => color.audio) : activity.kind === 'book' ? activity.pages.flatMap(page => [page.image, page.audio]) : activity.kind === 'missing-letter' ? letterAudio(activity.choices) : activity.kind === 'letter-tiles' ? letterAudio(activity.tiles) : activity.kind === 'sentence-picture' ? [activity.audio, ...activity.choices.map(choice => choice.image)] : [])])])]
+  return [...new Set([course.welcomeAudio, course.completeAudio, ...course.activities.flatMap(activity => [activity.instructionAudio, ...activityWords(activity).flatMap(word => [word.audio, ...(word.picture ? [word.picture.src] : [])]), ...(activity.kind === 'trace' ? [activity.letterAudio] : activity.kind === 'initial' || activity.kind === 'final' ? activity.choices.map(choice => choice.audio) : activity.kind === 'case-match' ? [activity.letterAudio, ...activity.choices.map(choice => choice.audio)] : activity.kind === 'listen-color' ? activity.palette.map(color => color.audio) : activity.kind === 'book' ? activity.pages.flatMap(page => [page.image, page.audio]) : activity.kind === 'missing-letter' ? letterAudio(activity.choices) : activity.kind === 'letter-tiles' ? letterAudio(activity.tiles) : activity.kind === 'sentence-picture' ? [activity.audio, ...activity.choices.map(choice => choice.image)] : activity.kind === 'scene-order' ? activity.scenes.flatMap(scene => [scene.image, scene.audio]) : activity.kind === 'sentence-blank' ? [activity.audio] : [])])])]
 }
 
 export function isKidsWordReady(word: KidsWord, safeWords: ReadonlySet<string>): boolean {
@@ -126,6 +157,10 @@ export function isCourseReady(course: KidsCourse, safeWords: ReadonlySet<string>
       case 'missing-letter': case 'letter-tiles': return validLetterFrame(activity)
       case 'spell-pick': return validSpellPick(activity)
       case 'sentence-picture': return validSentencePicture(activity)
+      case 'rhyme-match': return validRhymeMatch(activity)
+      case 'read-pick': return activity.choices.length >= 2 && activity.choices.length <= 3 && uniqueWords(activity.choices) && activity.choices.some(word => word.word === activity.target.word)
+      case 'scene-order': return validSceneOrder(activity)
+      case 'sentence-blank': return validSentenceBlank(activity)
       case 'book': return activity.pages.length > 0 && activity.pages.every(page => page.words.length > 0 && isKidsAsset(page.image) && isKidsAsset(page.audio) && page.hotspots.length > 0 && page.hotspots.every(spot => Number.isInteger(spot.wordIndex) && spot.wordIndex >= 0 && spot.wordIndex < page.words.length && Number.isFinite(spot.x) && Number.isFinite(spot.y) && spot.x >= 10 && spot.x <= 90 && spot.y >= 10 && spot.y <= 90) && (page.line === undefined || validReadAlong(page.line)))
     }
   })
@@ -135,7 +170,9 @@ export function isCourseReady(course: KidsCourse, safeWords: ReadonlySet<string>
 export function expectedActivityResponse(activity: KidsActivity): string[] | null {
   switch (activity.kind) {
     case 'listen': case 'listen-find': case 'listen-move': case 'word-find': return [activity.target.word]
-    case 'initial': case 'final': case 'case-match': case 'missing-letter': case 'spell-pick': case 'sentence-picture': return [activity.answer]
+    case 'initial': case 'final': case 'case-match': case 'missing-letter': case 'spell-pick': case 'sentence-picture': case 'rhyme-match': return [activity.answer]
+    case 'read-pick': case 'sentence-blank': return [activity.target.word]
+    case 'scene-order': return activity.scenes.map(scene => scene.image)
     case 'letter-tiles': return [...activity.target.word]
     case 'listen-order': case 'picture-match': case 'word-bingo': return activity.sequence.map(word => word.word)
     case 'listen-color': return [activity.answer]
