@@ -250,16 +250,17 @@ export function ExposureGame({ kind, words, play }: { kind: 'pairs' | 'fishing' 
     matchedRef.current = [...matchedRef.current, value.word]; setMatched(matchedRef.current); cursor.current += 1; setIndex(cursor.current); setMiss(false); play(value.audio)
   }
   function restart() { exposed.current = []; matchedRef.current = []; cursor.current = 0; setFaceUp([]); setMatched([]); setIndex(0); setMiss(false) }
+  const pairMiss = kind === 'pairs' && faceUp.length === 2 && cards[faceUp[0]].word !== cards[faceUp[1]].word
   const name = EXPOSURE_NAMES[kind], found = kind === 'pairs' ? matched.length : index
-  return <div className={`play-exposure-game play-game-${kind}`} data-finished={complete}>
+  return <div className={`play-exposure-game play-game-${kind}`} data-finished={complete} data-miss={miss ? 'true' : undefined}>
     <div className="play-run-bar play-exposure-bar" role="status" aria-label={`${name}, ${words.length}개 중 ${found}개 찾았어요`}>
       <span className="play-run-name break-keep" aria-hidden="true">{name}</span>
-      <span className="play-run-dots" aria-hidden="true">{words.map((item, at) => <i key={item.word} data-state={at < found ? 'done' : at === found ? 'now' : 'next'} />)}</span>
+      <span className="play-run-dots" aria-hidden="true">{words.map((item, at) => <i key={item.word} data-state={kind === 'pairs' ? (matched.includes(item.word) ? 'done' : 'next') : at < found ? 'done' : at === found ? 'now' : 'next'} />)}</span>
       <span className="play-run-count" aria-hidden="true">{found}/{words.length}</span>
     </div>
     {kind !== 'pairs' && !complete && <button className="kids-button" aria-label="찾을 낱말 듣기" onClick={() => play(target.audio)}><Ear size={46} /></button>}
     <div className={`play-game-board ${kind === 'fishing' ? 'play-fishing-water' : ''}`}>
-      {(kind === 'pairs' ? cards : words).map((word, position) => { const visible = kind !== 'pairs' || faceUp.includes(position) || matched.includes(word.word); return <button className="play-game-tile" key={position} data-face-up={visible} data-matched={matched.includes(word.word)} disabled={matched.includes(word.word) || complete} aria-label={kind === 'pairs' ? `${position + 1}번째 카드${visible ? ` ${word.ko}` : ''}` : word.ko} onClick={() => kind === 'pairs' ? flip(position) : catchWord(word)}>{visible ? <KidsFigure word={word} size={110} /> : <span className="play-card-back" aria-hidden="true">?</span>}{kind === 'fishing' && <Fish size={28} aria-hidden="true" />}{matched.includes(word.word) && <Check size={30} aria-hidden="true" />}{matched.includes(word.word) && <PlayBurst pieces={8} />}</button> })}
+      {(kind === 'pairs' ? cards : words).map((word, position) => { const visible = kind !== 'pairs' || faceUp.includes(position) || matched.includes(word.word); return <button className="play-game-tile" key={position} data-face-up={visible} data-matched={matched.includes(word.word)} data-miss={pairMiss && faceUp.includes(position) ? 'true' : undefined} disabled={matched.includes(word.word) || complete} aria-label={kind === 'pairs' ? `${position + 1}번째 카드${visible ? ` ${word.ko}` : ''}` : word.ko} onClick={() => kind === 'pairs' ? flip(position) : catchWord(word)}>{visible ? <KidsFigure word={word} size={110} /> : <span className="play-card-back" aria-hidden="true">?</span>}{kind === 'fishing' && <Fish size={28} aria-hidden="true" />}{matched.includes(word.word) && <Check size={30} aria-hidden="true" />}{matched.includes(word.word) && <PlayBurst pieces={8} />}</button> })}
     </div><p className="kids-sr" role="status">{complete ? '그림을 모두 만났어요. 다시 놀아도 좋아요.' : miss ? '소리를 다시 듣고 찾아요.' : '그림과 소리를 만나며 놀아요.'}</p>
     {complete && <div className="play-exposure-finish">
       <PlayBurst big />

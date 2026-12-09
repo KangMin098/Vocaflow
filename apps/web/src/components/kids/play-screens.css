@@ -678,3 +678,10 @@ html[data-reduced-motion=on] .kids-root :is(.play-exposure-game>.kids-button,.pl
 }
 html[data-reduced-motion=on] .kids-root :is(.play-word-group .play-space-card,.play-word-group-title,.play-word-find-start,.play-word-find-start svg,.play-choice-grid>button,.play-choice-finish-pip,.play-choice-finish-stars svg,.play-chant-beat,.play-chant-sing-button,.play-chant-disc,.kids-room-pip,.kids-room-balance,.kids-room-item,.kids-room-decoration){animation:none!important}
 html[data-reduced-motion=on] .kids-root :is(.play-word-group .play-space-card,.play-choice-grid>button,.play-chant-record,.kids-room-item):hover{transform:none!important}
+
+/* 짝·낚시 헛손질: 틀린 짝은 살짝 흔들리고, 낚시는 물결이 출렁인다(기록 아님). */
+.kids-root .play-game-tile[data-miss="true"]{animation:play-miss-shake .42s var(--ease, ease-out);box-shadow:0 0 0 4px #ff8a1f}
+.kids-root .play-exposure-game[data-miss="true"] .play-fishing-water{animation:play-miss-shake .42s ease-out}
+@keyframes play-miss-shake{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-5px}80%{translate:3px}}
+@media (prefers-reduced-motion:reduce){.kids-root .play-game-tile[data-miss="true"],.kids-root .play-exposure-game[data-miss="true"] .play-fishing-water{animation:none}}
+html[data-reduced-motion=on] .kids-root .play-game-tile[data-miss="true"],html[data-reduced-motion=on] .kids-root .play-exposure-game[data-miss="true"] .play-fishing-water{animation:none}

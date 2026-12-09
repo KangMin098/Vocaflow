@@ -35,6 +35,7 @@ describe('play sound effects', () => {
   it('maps play state changes to answer sounds', () => {
     expect(sfxForState(el('<div class="kids-activity-board" data-state="solved"></div>'), 'data-state')).toBe('correct')
     expect(sfxForState(el('<i data-state="done"></i>'), 'data-state')).toBeNull()
+    expect(sfxForState(el('<button data-miss="true"></button>'), 'data-miss')).toBe('retry')
     expect(sfxForState(el('<button data-choice-state="out"></button>'), 'data-choice-state')).toBe('retry')
     expect(sfxForState(el('<button data-choice-state="hint"></button>'), 'data-choice-state')).toBe('hint')
   })

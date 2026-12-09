@@ -30,6 +30,7 @@ export function sfxForState(node: Element, attribute: string): SfxName | null {
   if (attribute === 'data-matched' && value === 'true') return 'correct'
   if (attribute === 'data-face-up' && value === 'true') return 'flip'
   if (attribute === 'data-opened' && value === 'true') return 'mail'
+  if (attribute === 'data-miss' && value === 'true') return 'retry'
   return null
 }
 
@@ -74,7 +75,7 @@ export function PlaySfx({ root }: { root: RefObject<HTMLElement | null> }) {
       }
       fire(picked)
     })
-    observer.observe(host, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-state', 'data-choice-state', 'data-matched', 'data-face-up', 'data-opened'] })
+    observer.observe(host, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-state', 'data-choice-state', 'data-matched', 'data-face-up', 'data-opened', 'data-miss'] })
     host.addEventListener('pointerdown', tap)
     return () => { observer.disconnect(); host.removeEventListener('pointerdown', tap) }
   }, [root])
