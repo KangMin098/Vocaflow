@@ -15,7 +15,7 @@ export function sfxForAdded(node: Element): SfxName | null {
   const moment = node.matches('.play-run-moment') ? node : node.querySelector('.play-run-moment')
   if (moment) { const id = moment.getAttribute('data-moment'); return id === 'last' ? 'last' : id === 'half' || id === 'near' ? 'half' : 'start' }
   const cheer = node.matches('.play-combo-cheer') ? node : node.querySelector('.play-combo-cheer')
-  if (cheer) return cheer.closest('.play-combo')?.getAttribute('data-level') === 'hot' ? 'combo-hot' : 'combo'
+  if (cheer) return cheer.closest('.play-combo')?.getAttribute('data-level')?.match(/hot|blaze/) ? 'combo-hot' : 'combo'
   if (has('.play-space-sticker')) return 'stamp'
   if (has('.play-friend')) return 'flip'
   if (has('.play-game-menu')) return 'open'
