@@ -2,6 +2,8 @@
 import { NextResponse } from 'next/server'
 import { beginKidsUsage, recordKidsUsage } from '@/app/kids/_data/rewards-actions'
 import { UUID } from '@/app/kids/_data/profiles'
+import { withPlayBearer } from '@/lib/play-api/bearer'
+import { preflight } from '@/lib/play-api/handler'
 
 const MAX_BYTES = 4096
 const headers = { 'Cache-Control': 'no-store' }
@@ -30,8 +32,14 @@ async function boundedJson(request: Request): Promise<unknown> {
 }
 
 /** Plain POST transport avoids RSC reconciliation for background usage heartbeats. */
-export async function POST(request: Request) {
-  if (request.headers.get('origin') !== new URL(request.url).origin) return failure(403)
+export function POST(request: Request) {
+  return withPlayBearer(request, bearer => handleUsage(request, bearer))
+}
+
+export function OPTIONS(request: Request) { return preflight(request) }
+
+async function handleUsage(request: Request, bearer: boolean) {
+  if (!bearer && request.headers.get('origin') !== new URL(request.url).origin) return failure(403)
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return failure(400)
   let body: Record<string, unknown>
   try {

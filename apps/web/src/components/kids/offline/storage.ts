@@ -1,4 +1,5 @@
 // apps/web/src/components/kids/offline/storage.ts
+import { playFetch } from '@/lib/play-port/endpoint'
 import type { KidsAttempt } from '../contracts'
 import type { PlayOfflinePreparation, PlayOfflineSyncResult } from '@/app/kids/_data/offline-types'
 
@@ -172,7 +173,7 @@ export async function acknowledgeOfflineAttempts(session: OfflineSession, indexe
   if (!Array.isArray(indexes) || new Set(indexes).size !== indexes.length || indexes.some(index => !Number.isInteger(index) || !session.attempts.some(entry => entry.index === index))) throw new Error('서버의 기록 확인 응답을 확인하지 못했어요.')
   return persist({ preparation: session.preparation, attempts: session.attempts, acknowledged: [...new Set([...session.acknowledged, ...indexes])].sort((a, b) => a - b) }, session.key, session.salt, session.revision, store)
 }
-export async function syncOfflineSession(session: OfflineSession, now: Date, fetcher: typeof fetch = fetch, store: OfflineSlotStore = indexedDbOfflineStore): Promise<OfflineSession> {
+export async function syncOfflineSession(session: OfflineSession, now: Date, fetcher: typeof fetch = playFetch as typeof fetch, store: OfflineSlotStore = indexedDbOfflineStore): Promise<OfflineSession> {
   clock(session.preparation, now)
   const attempts = pendingOfflineAttempts(session)
   if (!attempts.length) return session

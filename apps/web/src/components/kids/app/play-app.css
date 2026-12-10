@@ -1,0 +1,28 @@
+/* apps/web/src/components/kids/app/play-app.css */
+/* 패드 앱 셸 화면(여는 중·끊김·업데이트·보호자 로그인). 가로 패드 기준, 세로·작은 화면도 무너지지 않게. */
+.kids-world.play-app-screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));box-sizing:border-box;background:radial-gradient(ellipse at 50% 12%,#e0faf2 0,#a5e4e3 78%);text-align:center;word-break:keep-all}
+.play-app-screen .play-app-moru{display:block;position:relative;flex:none;width:clamp(150px,22vw,240px);aspect-ratio:1024/1200;animation:play-app-bob 1.6s var(--ease,ease-in-out) infinite alternate}
+.play-app-screen .play-app-moru-small{width:clamp(110px,14vw,160px)}
+.play-app-title{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-size:clamp(24px,3vw,34px);font-weight:800;color:#173c52}
+.play-app-title svg{width:34px;height:34px;flex:none}
+.play-app-note{margin:0;font-size:20px;color:#406274}
+.play-app-screen .kids-button.play-app-big{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:#ffcf54;border-color:#fff4c3;color:#225f68;box-shadow:0 9px 0 #c58935,0 14px 18px #1f62572b}
+.play-app-big:focus-visible,.play-app-login button:focus-visible,.play-app-login input:focus-visible{outline:4px solid #17667a;outline-offset:4px}
+.play-app-dots{display:flex;gap:10px;margin:0}
+.play-app-dots i{width:16px;height:16px;border-radius:50%;background:#fffdf1;animation:play-app-dot 1s ease-in-out infinite alternate}
+.play-app-dots i:nth-child(2){animation-delay:.2s}
+.play-app-dots i:nth-child(3){animation-delay:.4s}
+.play-app-screen .play-app-login{display:grid;gap:14px;width:min(440px,100%);padding:26px;border-radius:28px;background:#fffdf1;box-shadow:0 8px 0 #255e6b30;text-align:left}
+.play-app-login label{display:grid;gap:6px;font-size:18px;font-weight:700;color:#173c52}
+.play-app-login input{min-height:52px;padding:0 14px;border:3px solid #cfe3dc;border-radius:16px;font-size:18px;background:white}
+.play-app-screen .play-app-login button{min-height:60px;font-size:20px;font-weight:800;background:#ffcf54}
+.play-app-login [role=alert]{margin:0;color:#9c3a30;font-weight:700}
+@keyframes play-app-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-10px) rotate(2deg)}}
+@keyframes play-app-dot{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+/* 움직임 줄이기: 이동·크기 변화는 빼고 밝기만 남긴다 */
+@media (prefers-reduced-motion:reduce){.play-app-moru{animation-name:play-app-still}.play-app-dots i{animation-name:play-app-fade}}
+:root[data-reduced-motion=on] .play-app-moru{animation-name:play-app-still}
+:root[data-reduced-motion=on] .play-app-dots i{animation-name:play-app-fade}
+@keyframes play-app-fade{from{opacity:.35}to{opacity:1}}
+@keyframes play-app-still{from,to{transform:none}}
+.play-app-screen .play-app-moru img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}

@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/PlayExpansionHub.tsx
 'use client'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePlayNav } from '@/lib/play-port/nav'
 import { ArrowRight, BookOpen, Compass, Ear, Fish, Flag, Heart, Home, Images, Layers3, Mail, Map, Music2, PawPrint, Play, Settings2, Sparkles, Sun } from 'lucide-react'
 import type { KidsCourse, KidsUnit, KidsWord } from './contracts'
 import { PlayFreeChoice } from './PlayFreeChoice'
@@ -95,7 +95,7 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
 }
 
 export function PlayAssessmentView({childId,assessment,onSubmit,onClose,play,stop,audioRecovery}: {childId:string;assessment:PlayAssessment;onSubmit:PlayExpansionBindings['onSubmitAssessment'];onClose:()=>void;play:(src:string)=>void;stop:()=>void;audioRecovery?:ReactNode}) {
-  const router=useRouter(),key=`everyen-play-assessment:${childId}:${assessment.id}`
+  const router=usePlayNav(),key=`everyen-play-assessment:${childId}:${assessment.id}`
   const [answers,setAnswers]=useState<QuizAnswer[]>([]),[selected,setSelected]=useState<string|null>(null),[begun,setBegun]=useState(false),[done,setDone]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(false)
   const sending=useRef(false),picked=useRef<string|null>(null),live=useRef(true)
   useEffect(()=>{live.current=true;try{const saved=JSON.parse(sessionStorage.getItem(key)??'[]') as QuizAnswer[];if(Array.isArray(saved)&&saved.length<5&&saved.every((a,i)=>a.questionId===assessment.quiz.questions[i].id&&assessment.quiz.questions[i].choices.some(w=>w.word===a.choiceWord)))setAnswers(saved)}catch{/* A denied cache never changes server grading. */}return()=>{live.current=false}},[key,assessment.quiz])

@@ -56,5 +56,6 @@ describe('Kids usage same-origin POST transport', () => {
     expect(response.status).toBe(403); expect(response.headers.get('cache-control')).toBe('no-store')
     expect(await response.json()).toEqual({ error: 'Usage request unavailable' })
   })
-  it('exports no mutating GET or other route methods', () => { expect(Object.keys(route)).toEqual(['POST']) })
+  // OPTIONS 는 패드 앱 교차 출처 사전 요청(상태를 바꾸지 않는다). 변경 동작은 여전히 POST 하나뿐.
+  it('exports no mutating GET or other route methods', () => { expect(Object.keys(route).sort()).toEqual(['OPTIONS', 'POST']) })
 })

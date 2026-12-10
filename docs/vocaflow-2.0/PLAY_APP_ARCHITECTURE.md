@@ -134,6 +134,15 @@ apps/web/src/components/kids   화면(공용) — 장기적으로 packages/play-
 - CORS 기본 `capacitor://localhost`만 — Android 셸·개발 출처는 `PLAY_APP_ORIGINS`에 명시. 최소 앱 버전 `PLAY_MIN_APP_VERSION`.
 - L3 독립 AI 검토(AI_INDEPENDENT_REVIEWED): PASS_WITH_FIXES → 지적 5건 반영(앱 학습 일정 저장 출처 검사, 보호자별 멱등 칸, API 응답 쿠키 제거, 기본 출처 축소, 인증 장애≠로그아웃). 남은 정보성: 느린 요청 상한은 플랫폼 시간 제한·속도 제한에 맡김.
 
+### 3-11. P3 셸 현황 (2026-12-10)
+
+- `apps/play`: Next 정적 내보내기(`out/`) + Capacitor 설정(`com.everyen.play`). 화면 코드는 `apps/web/src`를 그대로 쓴다(`externalDir` · `@` 별칭). 경로는 웹과 같은 `/everyen/play`·`/course`·`/assessment`·`/complete` — 화면 안 링크가 그대로 동작한다.
+- 빌드: `PLAY_API_BASE=<서버> PLAY_SUPABASE_URL=<공개 URL> PLAY_SUPABASE_ANON_KEY=<공개 anon 키> pnpm --filter play build`. 웹 `.env` 파일은 읽지 않는다(비밀 값이 묶음에 섞일 길을 두지 않음). 빌드 뒤 `apps/web/public/kids`(그림·소리 약 88MB)를 앱 안에 담는다 — 첫 실행부터 오프라인 소리·그림.
+- 셸 흐름(`components/kids/app/PlayApp.tsx`): 원격 설정 → (낮은 버전이면 「새 섬 지도가 도착했어요」) → 보호자 로그인 → 홈. 연결이 끊기면 모루와 「다시 연결」 하나. 로그인 만료는 로그인 화면으로. 화면의 새로고침은 `usePlayNav`(웹: 라우터 · 앱: 스냅샷 다시 받기).
+- 네이티브 진동: 셸이 `configureHaptics`에 Capacitor Haptics 를 꽂는다(iPad 웹뷰는 navigator.vibrate 없음).
+- 아직: Android/iOS 네이티브 프로젝트 생성(`npx cap add android|ios`)과 에뮬레이터 완주 — 이 PC에 JDK·Android SDK 가 없고 iOS 는 Mac 필요. 세션 보관은 P3 웹뷰 저장소 → P4 Keychain/Keystore 어댑터. `PLAY_API_BASE` 기본값 `http://10.0.2.2:3000`은 개발용 — 출시 빌드는 `PLAY_RELEASE=1`로 만들며 https 주소가 없으면 빌드가 멈춘다. 셸에 CSP(연결은 Play 서버·Supabase 만).
+- L3 독립 AI 검토(AI_INDEPENDENT_REVIEWED): PASS_WITH_FIXES → 출시 빌드 https 강제·CSP·Bearer 응답 `Vary: Authorization` 반영. 남은 것: 세션을 웹뷰 저장소에 두는 동안(P3)은 내부 테스트용으로만 배포, P4 Keychain/Keystore 로 교체. Android 출처(`https://localhost`)는 배포 시 `PLAY_APP_ORIGINS`에 명시.
+
 ## 4. 단계 계획
 
 | 단계 | 내용 | 완료 기준 | 승인 필요 |

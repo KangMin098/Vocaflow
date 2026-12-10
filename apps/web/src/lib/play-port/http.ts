@@ -3,6 +3,7 @@
 // 동작마다 멱등 키를 하나 만들고, 연결이 끊기면 같은 키로 한 번 더 보낸다 — 서버가 한 번만 처리하므로 별이 두 번 쌓이지 않는다.
 import { PLAY_COMMAND_NAMES, type PlayCommands } from './contract'
 import type { PlayAppConfig } from './config'
+import type { PlayCompleteData } from './complete'
 import type { PlayCourseData } from './course'
 import type { PlayHomeData } from './home'
 import { playFetch } from './endpoint'
@@ -50,6 +51,7 @@ export function createHttpClient(options: HttpPortOptions) {
     port,
     home: () => send('/api/play/v1/home', { method: 'GET', headers: headers() }) as Promise<PlayHomeData>,
     course: () => send('/api/play/v1/course', { method: 'GET', headers: headers() }) as Promise<PlayCourseData>,
+    complete: () => send('/api/play/v1/complete', { method: 'GET', headers: headers() }) as Promise<PlayCompleteData>,
     config: async (): Promise<PlayAppConfig> => {
       const response = await fetcher('/api/play/v1/config', { method: 'GET', headers: headers() })
       if (!response.ok) throw new PlayApiFailure('failed', true)

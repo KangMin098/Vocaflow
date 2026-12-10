@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/KidsUnitQuiz.tsx
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePlayNav } from '@/lib/play-port/nav'
 import { ArrowRight, Ear, Home, Play } from 'lucide-react'
 import Link from 'next/link'
 import { PLAY_APP_PATH } from '@/lib/brand'
@@ -28,7 +28,7 @@ function useQuizLifetime() {
 /** No target or correctness is sent to this independent five-response surface. */
 /** refreshAfterSubmit=false: 부모가 완료 화면을 직접 그리는 곳(관리자 미리보기)은 서버 새로고침이 필요 없다. */
 export function KidsUnitQuiz({ quiz, onSubmit, refreshAfterSubmit = true }: { quiz: KidsQuizView; onSubmit: (answers: Answers) => Promise<unknown>; refreshAfterSubmit?: boolean }) {
-  const router = useRouter()
+  const router = usePlayNav()
   const active = useQuizLifetime()
   const { play, failed, retry } = useKidsAudio()
   const [begun, setBegun] = useState(false)
@@ -69,7 +69,7 @@ export function KidsUnitQuiz({ quiz, onSubmit, refreshAfterSubmit = true }: { qu
 
 /** Listening/comparison support is explicitly exposure, never an independent score. */
 export function KidsQuizSupport({ quiz, supportIndex = 0, onContinue }: { quiz: KidsQuizView; supportIndex?: number; lastQuiz?: unknown; onContinue: (questionId: string, choiceWord: string) => Promise<{ correct: boolean; state: unknown }> }) {
-  const router = useRouter()
+  const router = usePlayNav()
   const active = useQuizLifetime()
   const { play, failed, retry } = useKidsAudio()
   const [index, setIndex] = useState(supportIndex)

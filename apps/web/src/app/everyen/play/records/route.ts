@@ -1,5 +1,7 @@
 // apps/web/src/app/everyen/play/records/route.ts
 import { guardianClient, ownedChild, UUID } from '@/app/kids/_data/profiles'
+import { withPlayBearer } from '@/lib/play-api/bearer'
+import { preflight } from '@/lib/play-api/handler'
 import { readPlayRecordExport } from '@/app/kids/_data/record-export'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -8,7 +10,13 @@ const headers = {
   'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'", 'Vary': 'Cookie',
 }
 const failure = (status: number) => Response.json({ error: '기록을 내려받지 못했어요. 다시 시도해 주세요.' }, { status, headers })
-export async function GET(request: Request): Promise<Response> {
+export function GET(request: Request): Promise<Response> {
+  return withPlayBearer(request, () => handleGet(request))
+}
+
+export function OPTIONS(request: Request) { return preflight(request) }
+
+async function handleGet(request: Request): Promise<Response> {
   const url = new URL(request.url), ids = url.searchParams.getAll('childId')
   if (ids.length !== 1 || !UUID.test(ids[0]) || [...url.searchParams.keys()].some(key => key !== 'childId')) return failure(400)
   let account: Awaited<ReturnType<typeof guardianClient>>

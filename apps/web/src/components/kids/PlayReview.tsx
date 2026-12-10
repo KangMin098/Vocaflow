@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/PlayReview.tsx
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePlayNav } from '@/lib/play-port/nav'
 import { X } from 'lucide-react'
 import { KidsActivityView } from './Activities'
 import { KidsFigure } from './KidsFigure'
@@ -31,7 +31,7 @@ export function reviewActivityAt(target: KidsWord, pool: KidsWord[], count: 2 | 
 
 /** 다시 만나기(FSRS): 잊을 때가 된 낱말을 듣고 고른다. 첫 응답만 서버가 판정·기록한다. */
 export function PlayReview({ due, pool, choices, play, stop, onSubmit }: { due: KidsWord[]; pool: KidsWord[]; choices?: Record<string, 2 | 3 | 4>; play: (src: string) => void; stop: () => void; onSubmit: (word: string, choice: string) => Promise<{ correct: boolean }> }) {
-  const router = useRouter()
+  const router = usePlayNav()
   const dialog = useRef<HTMLDialogElement>(null)
   const [target, setTarget] = useState<KidsWord | null>(null)
   const [error, setError] = useState(false)

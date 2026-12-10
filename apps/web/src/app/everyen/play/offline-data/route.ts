@@ -1,10 +1,18 @@
 // apps/web/src/app/everyen/play/offline-data/route.ts
 import { guardianClient, ownedChild, UUID } from '@/app/kids/_data/profiles'
+import { withPlayBearer } from '@/lib/play-api/bearer'
+import { preflight } from '@/lib/play-api/handler'
 import { PlayOfflineError, preparePlayOffline } from '@/app/kids/_data/offline-server'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 const headers = { 'Cache-Control': 'private, no-store, max-age=0', 'X-Content-Type-Options': 'nosniff', Vary: 'Cookie' }
-export async function GET(request: Request): Promise<Response> {
+export function GET(request: Request): Promise<Response> {
+  return withPlayBearer(request, () => handleGet(request))
+}
+
+export function OPTIONS(request: Request) { return preflight(request) }
+
+async function handleGet(request: Request): Promise<Response> {
   const childId = new URL(request.url).searchParams.get('childId')
   if (!childId || !UUID.test(childId)) return Response.json({ error: 'Invalid request' }, { status: 400, headers })
   let account: Awaited<ReturnType<typeof guardianClient>>

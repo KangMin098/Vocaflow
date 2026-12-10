@@ -21,7 +21,7 @@ const MAX_BYTES = 64 * 1024
 const MAX_ARGS = 8
 const BEARER = /^Bearer ([A-Za-z0-9._-]{20,4096})$/
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
-// 기본은 iOS 셸 출처만. Android 셸(https://localhost)·개발 출처는 PLAY_APP_ORIGINS 로 명시한다.
+// 기본은 iOS 셸 출처만. Android 셸 출처(Capacitor 기본 https://localhost)·개발 출처는 PLAY_APP_ORIGINS 로 명시한다 — `*`·일반 웹 출처는 넣지 않는다.
 const DEFAULT_ORIGINS = 'capacitor://localhost'
 
 /** 패드 앱 웹뷰 출처만 브라우저 교차 호출을 허락한다(쿠키는 받지 않으므로 credentials 없음). */

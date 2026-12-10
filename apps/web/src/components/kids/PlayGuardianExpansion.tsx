@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/PlayGuardianExpansion.tsx
 'use client'
 import { useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePlayNav } from '@/lib/play-port/nav'
 import { Heart, Sparkles, Sun } from 'lucide-react'
 import type { KidsRewardsState } from '@/app/kids/_data/rewards'
 import type { PlayExpansionBindings } from './PlayExpansionHub'
@@ -17,7 +17,7 @@ import './play-guardian-planning.css'
 
 /** Every report is projected from server receipts; none is a stored mastery summary. */
 export function PlayGuardianExpansion({bindings,rewards,childName}: {bindings:PlayExpansionBindings;rewards?:KidsRewardsState;childName?:string}) {
-  const router=useRouter(),[level,setLevel]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('')
+  const router=usePlayNav(),[level,setLevel]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState('')
   const pending=useRef(false),request=useRef<{kind:string;id:string}|null>(null)
   const month=rewards?.report.month,calendar=rewards?.report.calendar??[]
   async function save(kind:string,run:(id:string)=>Promise<unknown>){if(pending.current)return;pending.current=true;setBusy(true);setMessage('');request.current=request.current?.kind===kind?request.current:{kind,id:crypto.randomUUID()};try{await run(request.current.id);request.current=null;setMessage('저장했어요.');router.refresh()}catch{setMessage('저장하지 못했어요. 같은 단추로 다시 시도해 주세요.')}finally{pending.current=false;setBusy(false)}}
