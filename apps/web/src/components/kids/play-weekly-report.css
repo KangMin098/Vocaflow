@@ -29,3 +29,12 @@
 .play-weekly-trend td { position: relative; min-width: 56px; }
 .play-weekly-bar { display: block; height: 6px; margin-bottom: 2px; border-radius: 3px; background: #22b573; }
 .play-weekly-trend td[data-skill="listen"] .play-weekly-bar { background: #2f80ed; } .play-weekly-trend td[data-skill="speak"] .play-weekly-bar { background: #ff8a1f; } .play-weekly-trend td[data-skill="write"] .play-weekly-bar { background: #7b3fe4; }
+
+/* 비교 우위 11 (2026-12-11): 리포트 위계 — 숫자 카드 크게·색 띠, 영어 낱말은 큰 세리프, 소제목에 색 막대 */
+.play-weekly-report .play-weekly-stats > div { border-top:6px solid #2f80ed; }
+.play-weekly-report .play-weekly-stats > div:nth-child(2) { border-top-color:#22b573; }
+.play-weekly-report .play-weekly-stats > div:nth-child(3) { border-top-color:#ff9f1c; }
+.play-weekly-report .play-weekly-stats > div:nth-child(4) { border-top-color:#7b3fe4; }
+.play-weekly-report .play-weekly-stats dd { font-size:34px; font-weight:800; line-height:1.1; }
+.play-weekly-report p[lang=en] { font-family:'Lora',serif; font-size:22px; font-weight:700; color:#2f80ed; margin:4px 0 14px; }
+.play-weekly-report h4 { padding-left:12px; border-left:5px solid #ffc93c; }
