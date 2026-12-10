@@ -37,3 +37,14 @@
 .play-gate-card [role=alert] { color: #9c3a30; font-weight: 700; }
 .play-gate-actions { display: flex; justify-content: space-between; gap: 12px; }
 .play-gate-actions button { min-width: 64px; min-height: 52px; }
+
+/* 보호자 메뉴(구석 톱니 → 관문 → 메뉴). 아이 눈에 띄지 않게 작고 흐리게, 그래도 44px 터치 영역. */
+.play-guardian-corner { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 50; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; background: rgb(255 255 255 / 0.45); color: #2b4a55; opacity: 0.55; }
+.play-guardian-corner:focus-visible { opacity: 1; outline: 3px solid #2f7dd1; outline-offset: 2px; }
+.play-guardian-item { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; font-weight: 800; }
+.play-guardian-version { font-size: 0.9rem; color: #6b665e; text-align: center; }
+
+/* 앱 셸 손맛: 길게 눌러도 글자 선택·복사 메뉴·그림 저장이 뜨지 않게(입력칸 제외), 화면 끝 튕김 없음. */
+.kids-root { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+.kids-root input, .kids-root textarea { -webkit-user-select: text; user-select: text; }
+.kids-root img { -webkit-user-drag: none; }

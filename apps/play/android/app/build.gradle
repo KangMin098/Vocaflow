@@ -1,5 +1,12 @@
 apply plugin: 'com.android.application'
 
+// 앱 버전은 apps/play/package.json 하나에서 온다(서버로 보내는 X-Play-App-Version 과 스토어 버전이 어긋나지 않게).
+def playVersion = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def playVersionCode = { String v -> def p = v.tokenize('.').collect { it as int }; p[0] * 10000 + p[1] * 100 + p[2] }
+// 출시 서명 키는 저장소에 두지 않는다 — 빌드 기계의 환경변수로만 받는다. 없으면 release 는 서명 없이 만든다.
+def signingEnv = ['PLAY_ANDROID_KEYSTORE', 'PLAY_ANDROID_KEYSTORE_PASSWORD', 'PLAY_ANDROID_KEY_ALIAS', 'PLAY_ANDROID_KEY_PASSWORD'].collectEntries { [(it): System.getenv(it)] }
+def canSign = signingEnv.values().every { it }
+
 android {
     namespace "com.everyen.play"
     compileSdk rootProject.ext.compileSdkVersion
@@ -7,8 +14,8 @@ android {
         applicationId "com.everyen.play"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode playVersionCode(playVersion)
+        versionName playVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +23,19 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (canSign) {
+            release {
+                storeFile file(signingEnv.PLAY_ANDROID_KEYSTORE)
+                storePassword signingEnv.PLAY_ANDROID_KEYSTORE_PASSWORD
+                keyAlias signingEnv.PLAY_ANDROID_KEY_ALIAS
+                keyPassword signingEnv.PLAY_ANDROID_KEY_PASSWORD
+            }
+        }
+    }
     buildTypes {
         release {
+            if (canSign) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

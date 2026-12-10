@@ -3,12 +3,12 @@
 // 패드 앱 셸(apps/play 정적 내보내기에서 쓴다): 원격 설정 → 보호자 로그인 → 스냅샷 화면.
 // 화면 자체는 웹과 같은 PlayHomeView · PlayCourseView · PlayCompleteView 를 HTTP 포트로 그린다.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { CloudOff, Download, KeyRound, RotateCcw } from 'lucide-react'
+import { CloudOff, Download, KeyRound, LogOut, RotateCcw, Settings2, Users, X } from 'lucide-react'
 import { Moru } from '../Moru'
 import { PlayAccessibilityProvider } from '../PlayAccessibility'
 import { PlayLocalRecordingsProvider } from '../PlayLocalRecordings'
 import { KidsUsageSession } from '../KidsUsage'
-import { ParentalGate } from './ParentalGate'
+import { ParentalGate, PLAY_BACK_EVENT, useParentalGate } from './ParentalGate'
 import { appMedia } from '@/lib/play-port/media'
 import { configurePlayEndpoint } from '@/lib/play-port/endpoint'
 import { createHttpClient, PlayApiFailure } from '@/lib/play-port/http'
@@ -27,6 +27,9 @@ interface PlayAppState {
   budget: KidsTimeBudget | null
   setBudget: (budget: KidsTimeBudget | null) => void
   signedOut: () => void
+  appVersion: string
+  /** 아이 고르기 화면으로(보호자 메뉴). */
+  changeChild: () => void
 }
 const AppContext = createContext<PlayAppState | null>(null)
 
@@ -72,17 +75,44 @@ export function PlayAppProvider({ session, baseUrl, appVersion, storeUrl, openEx
     createProfile: async input => { const id = await http.port.createProfile(input); if (typeof id === 'string') setChild(id); return id },
   }), [http, setChild])
 
-  const value = useMemo(() => ({ http, port, child, config, budget, setBudget, signedOut }), [http, port, child, config, budget, signedOut])
+  const changeChild = useCallback(() => setChild(null), [setChild])
+  const value = useMemo(() => ({ http, port, child, config, budget, setBudget, signedOut, appVersion, changeChild }), [http, port, child, config, budget, signedOut, appVersion, changeChild])
   let body: ReactNode
   if (phase === 'boot') body = <PlayAppSplash />
   else if (phase === 'update') body = <PlayAppUpdate storeUrl={storeUrl} />
   else if (phase === 'offline') body = <PlayAppOffline onRetry={() => void boot()} />
   else if (phase === 'signed-out') body = <PlayAppLogin onSignIn={async (email, password) => { const result = await session.signIn(email, password); if (result === 'ok') setPhase('ready'); return result }} />
-  else body = child ? <PlayLocalRecordingsProvider key={child} childId={child}><KidsUsageSession key={child} childId={child} initialBudget={budget}>{children}</KidsUsageSession></PlayLocalRecordingsProvider> : children
+  else body = <><GuardianCorner />{child ? <PlayLocalRecordingsProvider key={child} childId={child}><KidsUsageSession key={child} childId={child} initialBudget={budget}>{children}</KidsUsageSession></PlayLocalRecordingsProvider> : children}</>
   return <div className="kids-root"><PlayAccessibilityProvider><AppContext.Provider value={value}><ParentalGate open={openExternal}>{body}</ParentalGate></AppContext.Provider></PlayAccessibilityProvider></div>
 }
 
 const defaultOpen = (url: string) => { window.open(url, '_blank', 'noopener,noreferrer') }
+
+/** 보호자 메뉴: 화면 구석의 작은 톱니 → 어른 확인 → 아이 바꾸기 · 로그아웃 · 앱 버전. 아이가 실수로 로그아웃하지 않게 관문 뒤에 둔다. */
+export function GuardianCorner() {
+  const app = usePlayApp()
+  const gate = useParentalGate()
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    const back = (event: Event) => { event.preventDefault(); setOpen(false) }
+    window.addEventListener(PLAY_BACK_EVENT, back)
+    return () => window.removeEventListener(PLAY_BACK_EVENT, back)
+  }, [open])
+  const close = (then?: () => void) => { setOpen(false); then?.() }
+  return <>
+    <button type="button" className="play-guardian-corner" aria-label="보호자 메뉴" onClick={() => gate(() => setOpen(true))}><Settings2 aria-hidden /></button>
+    {open && <div className="play-gate" role="dialog" aria-modal="true" aria-label="보호자 메뉴" onKeyDown={event => { if (event.key === 'Escape') setOpen(false) }}>
+      <div className="play-gate-card">
+        <h2><Settings2 aria-hidden /> 보호자 메뉴</h2>
+        {app.child && <button type="button" className="kids-button play-guardian-item" onClick={() => close(app.changeChild)}><Users aria-hidden /> 다른 아이로 바꾸기</button>}
+        <button type="button" className="kids-button play-guardian-item" onClick={() => close(app.signedOut)}><LogOut aria-hidden /> 로그아웃</button>
+        <p className="play-guardian-version">앱 버전 {app.appVersion}{app.config ? ` · API ${app.config.api}` : ''}</p>
+        <button type="button" className="kids-button" onClick={() => setOpen(false)} aria-label="닫기"><X aria-hidden /></button>
+      </div>
+    </div>}
+  </>
+}
 
 /** 앱을 이만큼 넘게 덮어 두었다 다시 열면 화면 데이터를 새로 받는다. */
 export const STALE_AFTER_MS = 10 * 60 * 1000

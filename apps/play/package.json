@@ -8,7 +8,9 @@
     "build": "next build && node scripts/copy-assets.mjs",
     "cap:sync": "cap sync",
     "cap:android": "cap open android",
-    "cap:ios": "cap open ios"
+    "cap:ios": "cap open ios",
+    "android:dev": "node scripts/android-dev.mjs",
+    "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
     "@aparajita/capacitor-secure-storage": "^6",

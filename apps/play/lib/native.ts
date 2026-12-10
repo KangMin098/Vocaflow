@@ -8,6 +8,7 @@ import { StatusBar } from '@capacitor/status-bar'
 import { SecureStorage } from '@aparajita/capacitor-secure-storage'
 import type { PlaySessionStorage } from '@/lib/play-port/app-session'
 import { PLAY_APP_PATH } from '@/lib/brand'
+import { PLAY_BACK_EVENT } from '@/components/kids/app/ParentalGate'
 
 export const isNative = () => Capacitor.isNativePlatform()
 
@@ -15,6 +16,8 @@ export const isNative = () => Capacitor.isNativePlatform()
 export function connectBackButton(): () => void {
   if (Capacitor.getPlatform() !== 'android') return () => {}
   const handle = App.addListener('backButton', ({ canGoBack }) => {
+    // 열린 창(보호자 확인·보호자 메뉴)이 있으면 그것만 닫는다.
+    if (!window.dispatchEvent(new Event(PLAY_BACK_EVENT, { cancelable: true }))) return
     const home = location.pathname.replace(/\/$/, '') === PLAY_APP_PATH || location.pathname === '/'
     if (canGoBack && !home) history.back()
     else void App.minimizeApp()
@@ -55,4 +58,14 @@ export function secureSessionStorage(fallback: PlaySessionStorage): PlaySessionS
     setItem: async (key, value) => { await ready; try { await SecureStorage.setItem(key, value) } catch { /* 저장 불가 — 다음 실행에 다시 로그인 */ } },
     removeItem: async key => { await ready; try { await SecureStorage.removeItem(key) } catch { /* noop */ } await fallback.removeItem(key) },
   }
+}
+
+/** 앱이 뒤로 가면(홈 버튼·화면 끔) 이야기 소리·말하기를 멈춘다 — 덮어 둔 패드에서 소리가 계속 나지 않게. */
+export function pauseMediaWhenHidden(): () => void {
+  if (!isNative()) return () => {}
+  const handle = App.addListener('pause', () => {
+    document.querySelectorAll<HTMLMediaElement>('audio, video').forEach(media => { try { media.pause() } catch { /* noop */ } })
+    try { window.speechSynthesis?.cancel() } catch { /* noop */ }
+  })
+  return () => { void handle.then(h => h.remove()) }
 }

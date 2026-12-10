@@ -3,7 +3,7 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ParentalGate, isExternalHref, makeGateQuestion } from '../app/ParentalGate'
+import { ParentalGate, PLAY_BACK_EVENT, isExternalHref, makeGateQuestion, useParentalGate } from '../app/ParentalGate'
 
 let host: HTMLDivElement, root: Root
 beforeEach(() => { host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
@@ -51,5 +51,33 @@ describe('parental gate', () => {
     await act(async () => { host.querySelector<HTMLButtonElement>('button[aria-label="닫기"]')!.click() })
     expect(host.querySelector('[role=dialog]')).toBeNull()
     expect(open).not.toHaveBeenCalled()
+  })
+  it('window.open to another site goes through the gate too', async () => {
+    const open = vi.fn()
+    await act(async () => root.render(<ParentalGate open={open} question={() => ({ a: 13, b: 6 })}><p>x</p></ParentalGate>))
+    let result: unknown = 'unset'
+    await act(async () => { result = window.open('https://example.org/x') })
+    expect(result).toBeNull()
+    expect(host.querySelector('[role=dialog]')).not.toBeNull()
+    expect(open).not.toHaveBeenCalled()
+  })
+  it('the back button closes an open gate first, and passes through when nothing is open', async () => {
+    await act(async () => root.render(<ParentalGate open={vi.fn()}><a href="https://example.org">x</a></ParentalGate>))
+    expect(window.dispatchEvent(new Event(PLAY_BACK_EVENT, { cancelable: true }))).toBe(true)
+    await act(async () => { host.querySelector('a')!.click() })
+    let handled = false
+    await act(async () => { handled = !window.dispatchEvent(new Event(PLAY_BACK_EVENT, { cancelable: true })) })
+    expect(handled).toBe(true)
+    expect(host.querySelector('[role=dialog]')).toBeNull()
+  })
+  it('screens can ask for an adult before a guardian-only action', async () => {
+    const pass = vi.fn()
+    function Corner() { const gate = useParentalGate(); return <button type="button" onClick={() => gate(pass)}>menu</button> }
+    await act(async () => root.render(<ParentalGate open={vi.fn()} question={() => ({ a: 14, b: 7 })}><Corner /></ParentalGate>))
+    await act(async () => { host.querySelector('button')!.click() })
+    expect(host.querySelector('[role=dialog]')?.textContent).toContain('보호자만')
+    host.querySelector<HTMLInputElement>('input[name=answer]')!.value = '98'
+    await act(async () => { host.querySelector('form')!.requestSubmit() })
+    expect(pass).toHaveBeenCalledTimes(1)
   })
 })

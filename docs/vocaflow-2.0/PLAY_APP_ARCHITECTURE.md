@@ -151,6 +151,16 @@ apps/web/src/components/kids   화면(공용) — 장기적으로 packages/play-
 - 안드로이드 뒤로 가기: 기록이 있으면 뒤로, 놀이 첫 화면이면 종료 대신 최소화. 상태 표시줄 숨김(몰입). 화면 방향은 잠그지 않는다(가로 우선 · 세로 지원).
 - 남은 일: 네이티브 프로젝트(`cap add`)·에뮬레이터 실행(JDK/Android SDK·Mac 필요), `allowNavigation` 으로 웹뷰 이동 차단 보강, `window.open`·`location` 직접 이동은 관문 밖이라 화면 코드에서 쓰지 않는다.
 
+### 3-13. P5 안드로이드 앱 현황 (2026-12-10)
+
+- 네이티브 프로젝트 `apps/play/android`(com.everyen.play). 개발: `pnpm --filter play android:dev`(빌드→sync→APK→설치·실행, JAVA_HOME·ANDROID_HOME·PLAY_SUPABASE_* 필요). 개발 서버는 `PLAY_APP_ORIGINS=capacitor://localhost,https://localhost`.
+- 버전은 `apps/play/package.json` 하나(versionName·versionCode=major*10000+minor*100+patch · X-Play-App-Version 과 같다). 출시 서명은 `PLAY_ANDROID_KEYSTORE`·`_KEYSTORE_PASSWORD`·`_KEY_ALIAS`·`_KEY_PASSWORD` 환경변수로만.
+- 아이·보호자 보호: 백업·기기 이전 제외(allowBackup=false · data_extraction_rules), 광고 ID 권한 제거, 웹뷰 디버깅은 개발 빌드만, 개발 빌드만 cleartext.
+- 보호자 메뉴: 화면 구석 톱니 → 보호자 확인 → 다른 아이로 바꾸기 · 로그아웃 · 앱/API 버전. `useParentalGate()` 로 다른 화면도 보호자 전용 동작을 관문 뒤에 둘 수 있다. `window.open` 외부 주소도 관문을 지난다.
+- 손맛: 안드로이드 뒤로 가기가 열린 창(관문·메뉴)을 먼저 닫음, 앱을 내리면 소리·말하기 멈춤, 길게 눌러 선택·복사·그림 저장 없음, 글자 크기는 기기 설정을 100~130% 범위로 따름, 낭독은 첫 터치 없이 재생, 키보드가 로그인 칸을 가리지 않음.
+- 아이콘·시작 화면: `pnpm --filter play icons` 가 모루 원화(pip-happy-v2)와 섬 바다색으로 만든다.
+- 에뮬레이터(Pixel Tablet · API 34) 확인: 설치·실행·로그인 화면·버전 0.1.0/100·뒤로 가기 최소화·런처 아이콘. 로그인 뒤 화면은 보호자 계정 로그인 후 확인.
+
 ## 4. 단계 계획
 
 | 단계 | 내용 | 완료 기준 | 승인 필요 |

@@ -103,6 +103,25 @@ describe('pad app shell', () => {
   })
 })
 
+describe('guardian menu', () => {
+  it('sits behind the adult check; from there a guardian can switch child or sign out', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0) // 13 × 6
+    mockFetch(() => Response.json(CONFIG))
+    localStorage.setItem('everyen-play-app-child', 'kid-1')
+    await act(async () => root.render(<PlayAppProvider session={fakeSession('t')} baseUrl="https://api.test" appVersion="1.4.0"><p>play</p></PlayAppProvider>))
+    await flush()
+    await act(async () => { host.querySelector<HTMLButtonElement>('button[aria-label="보호자 메뉴"]')!.click() })
+    expect(host.querySelector('[role=dialog][aria-label="보호자 메뉴"]')).toBeNull()
+    host.querySelector<HTMLInputElement>('input[name=answer]')!.value = '78'
+    await act(async () => { host.querySelector('form')!.requestSubmit() })
+    expect(host.textContent).toContain('앱 버전 1.4.0')
+    const item = (text: string) => [...host.querySelectorAll('button')].find(button => button.textContent?.includes(text))!
+    await act(async () => { item('다른 아이로').click() })
+    expect(localStorage.getItem('everyen-play-app-child')).toBeNull()
+    vi.restoreAllMocks()
+  })
+})
+
 describe('pad app wake-up', () => {
   it('reopening the pad after a long break refreshes the screen; a quick peek does not', async () => {
     mockFetch(() => Response.json(CONFIG))

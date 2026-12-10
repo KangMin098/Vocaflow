@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
   webDir: 'out',
   backgroundColor: '#a5e4e3',
   ios: { contentInset: 'never', limitsNavigationsToAppBoundDomains: true },
-  android: { allowMixedContent: dev },
+  android: { allowMixedContent: dev, webContentsDebuggingEnabled: dev },
   ...(dev ? { server: { cleartext: true } } : {}),
   plugins: { Haptics: {} },
 }
