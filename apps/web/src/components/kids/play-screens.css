@@ -779,3 +779,10 @@ html[data-reduced-motion=on] .kids-root :is(.play-exposure-cards > .kids-answer,
 .kids-root .kids-journey-node:not([data-state="done"]):not([data-state="current"]){background:#3a3760;color:#fff}
 .kids-root .play-growth-branch *{color:#fff}
 .kids-root :is(.kids-answer,.play-open-room,.play-duo-half) :is(.kids-card-art,.kids-figure,img){background:transparent}
+/* 토도영어·토도수학 스토어 화면 참고(2026-12-10): 흰 타일은 연회색 두께, 원색 타일은 같은 색 진한 두께 */
+.kids-root .kids-answer,.kids-root .kids-answer:nth-child(2n),.kids-root .kids-answer:nth-child(3n){box-shadow:0 8px 0 #cfc8e3}
+.kids-root .play-growth-branch[data-skill="listen"]{box-shadow:0 6px 0 #1d5fb8}
+.kids-root .play-growth-branch[data-skill="speak"]{box-shadow:0 6px 0 #c4620c}
+.kids-root .play-growth-branch[data-skill="read"]{box-shadow:0 6px 0 #158552}
+.kids-root .play-growth-branch[data-skill="write"]{box-shadow:0 6px 0 #5526ad}
+.kids-root .play-open-room-floor{box-shadow:inset 0 -10px 0 #1d5fb8}
