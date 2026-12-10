@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/activities/RepeatActivity.tsx
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { useAudioSequence } from './useAudioSequence'
 import { ArrowLeftRight, Check, Hourglass, Mic, Play, Square, Volume2, X } from 'lucide-react'
 import { KidsFigure as Figure } from '../KidsFigure'
 import { useVoiceRecorder } from '../useVoiceRecorder'
@@ -43,22 +44,8 @@ export function RepeatActivity({ activity, play, stopAudio, onCaptureChange, onC
 }
 
 
-/**
- * 내 소리 ↔ 모루 소리 이어 듣기: 원래 소리가 끝나면 바로 내 녹음을 재생해 귀로 비교하게 한다(채점 아님 — PLAY_GROWTH_DESIGN §9-2).
- * 재생 상태(playingAudio)로 「끝남」을 안다. 중간에 다른 소리를 틀면 이어 듣기를 멈춘다.
- */
+/** 내 소리 ↔ 모루 소리 이어 듣기: 원래 소리가 끝나면 바로 내 녹음을 재생해 귀로 비교하게 한다(채점 아님 — PLAY_GROWTH_DESIGN §9-2). */
 export function useCompareVoices(play: (src: string) => void, playingAudio: string | null | undefined) {
-  const [step, setStep] = useState<'model' | 'mine' | null>(null)
-  const plan = useRef<{ model: string; mine: string; started: boolean } | null>(null)
-  useEffect(() => {
-    const current = plan.current
-    if (!current || !step) return
-    const expected = step === 'model' ? current.model : current.mine
-    if (playingAudio === expected) { current.started = true; return }
-    if (!current.started) return
-    if (playingAudio && playingAudio !== expected) { plan.current = null; setStep(null); return }
-    if (step === 'model') { current.started = false; setStep('mine'); play(current.mine) }
-    else { plan.current = null; setStep(null) }
-  }, [playingAudio, step, play])
-  return { step, start: (model: string, mine: string) => { plan.current = { model, mine, started: false }; setStep('model'); play(model) } }
+  const sequence = useAudioSequence(play, playingAudio)
+  return { step: sequence.index === null ? null : sequence.index === 0 ? 'model' as const : 'mine' as const, start: (model: string, mine: string) => sequence.start([model, mine]) }
 }

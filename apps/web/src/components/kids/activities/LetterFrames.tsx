@@ -1,11 +1,12 @@
 // apps/web/src/components/kids/activities/LetterFrames.tsx
 'use client'
 import { useRef, useState } from 'react'
-import { Check, RotateCcw, Volume2 } from 'lucide-react'
+import { AudioLines, Check, RotateCcw, Volume2 } from 'lucide-react'
 import { KidsFigure as Figure } from '../KidsFigure'
 import { ChoiceActivity } from './ChoiceActivity'
 import { Next } from './Next'
 import type { KidsActivityProps as Props, OfKind } from './types'
+import { useAudioSequence } from './useAudioSequence'
 
 /** 빠진 글자: 그림과 낱말(한 칸 빈)을 보고 글자를 고른다. 도움 사다리는 고르기 틀과 같다. */
 export function MissingLetterActivity(props: Props & { activity: OfKind<'missing-letter'> }) { return <ChoiceActivity {...props} /> }
@@ -26,6 +27,8 @@ export function LetterTilesActivity({ activity, play, onComplete, onFeedback, pl
   const [solved, setSolved] = useState(false)
   const first = useRef<boolean | null>(null), firstResponse = useRef<string[] | null>(null)
   const prompt = useRef<HTMLButtonElement>(null)
+  const blend = useAudioSequence(play, playingAudio)
+  const blendSounds = [...placed.map(index => activity.tiles[index].audio).filter((src): src is string => !!src), activity.target.audio]
   function place(tile: number) {
     if (solved || placed.includes(tile)) return
     const audio = activity.tiles[tile].audio
@@ -48,13 +51,13 @@ export function LetterTilesActivity({ activity, play, onComplete, onFeedback, pl
       <span className="kids-card-art" aria-hidden="true"><Figure word={activity.target} size={150} /></span><Volume2 size={32} aria-hidden="true" />
     </button>
     <div className="kids-tile-slots" role="group" aria-label={`${word.length}칸 중 ${placed.length}칸 채움`}>
-      {[...word].map((_, position) => <span key={position} className="kids-tile-slot" data-filled={placed[position] !== undefined || undefined} lang="en">{placed[position] !== undefined ? activity.tiles[placed[position]].letter : ''}</span>)}
+      {[...word].map((_, position) => <span key={position} className="kids-tile-slot" data-sounding={solved && blend.index !== null && activity.tiles[placed[position]]?.audio === blendSounds[blend.index] || undefined} data-filled={placed[position] !== undefined || undefined} lang="en">{placed[position] !== undefined ? activity.tiles[placed[position]].letter : ''}</span>)}
       {placed.length > 0 && !solved && <button type="button" className="kids-button kids-tile-reset" aria-label="칸 비우기" onClick={() => setPlaced([])}><RotateCcw size={30} aria-hidden="true" /></button>}
     </div>
     <div className="kids-choices kids-tiles">
       {activity.tiles.map((tile, index) => <button key={index} className={`kids-answer kids-letter ${index === hint ? 'kids-hint' : ''}`} data-choice-state={placed.includes(index) ? 'out' : index === hint ? 'hint' : 'idle'} aria-label={`글자 ${tile.letter}`} disabled={solved || placed.includes(index)} onClick={() => place(index)}><span className="kids-card-art" aria-hidden="true">{tile.letter}</span></button>)}
     </div>
     <p className="kids-sr" role="status">{solved ? '낱말을 만들었어요! 다음 화살표를 눌러요.' : hint >= 0 ? '반짝이는 글자를 눌러 봐요.' : mistakes ? '칸을 비웠어요. 소리를 다시 듣고 차례로 놓아 봐요.' : activity.instruction}</p>
-    <div className="kids-response-dock">{solved && <><Check className="kids-correct" size={38} aria-hidden="true" /><Next onClick={() => onComplete({ activityId: activity.id, kind: activity.kind, firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current! })} /></>}</div>
+    <div className="kids-response-dock">{solved && <>{blendSounds.length > 2 && <button type="button" className="kids-button kids-blend" disabled={blend.index !== null} aria-label={`글자 소리를 이어 붙여 ${word} 듣기`} onClick={() => blend.start(blendSounds)}><AudioLines size={34} aria-hidden="true" /></button>}<Check className="kids-correct" size={38} aria-hidden="true" /><Next onClick={() => onComplete({ activityId: activity.id, kind: activity.kind, firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current! })} /></>}</div>
   </div>
 }
