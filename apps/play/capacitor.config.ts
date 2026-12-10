@@ -3,13 +3,17 @@
 // 서버 주소는 빌드 때 PLAY_API_BASE 로 넣는다(개발: Android 에뮬레이터 → 10.0.2.2:3000).
 import type { CapacitorConfig } from '@capacitor/cli'
 
+// 개발 빌드만: 에뮬레이터가 로컬 http 개발 서버(10.0.2.2:3000)를 부를 수 있게 한다. 출시(PLAY_RELEASE=1)는 https 만.
+const dev = process.env.PLAY_RELEASE !== '1'
+
 const config: CapacitorConfig = {
   appId: 'com.everyen.play',
   appName: 'everyEn Play',
   webDir: 'out',
   backgroundColor: '#a5e4e3',
   ios: { contentInset: 'never', limitsNavigationsToAppBoundDomains: true },
-  android: { allowMixedContent: false },
+  android: { allowMixedContent: dev },
+  ...(dev ? { server: { cleartext: true } } : {}),
   plugins: { Haptics: {} },
 }
 
