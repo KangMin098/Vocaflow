@@ -20,7 +20,8 @@ import { PlayGhostRun, PlayGift } from './PlayGhostRun'
 import { PlayBurst } from './PlayBurst'
 import { PlayGiftShelf } from './PlayGiftShelf'
 import { runMoment } from '@/lib/play-content/run-moment'
-import { easeActivity, fitEasy, ghostPoint, readGhost, recommendMode } from '@/lib/play-content/ghost-run'
+import { easeActivity, fitEasy, ghostPoint, readGhost, recommendForSkill, recommendMode } from '@/lib/play-content/ghost-run'
+import type { Skill } from '@/lib/play-content/growth'
 import { PlayCombo } from './PlayCombo'
 import { track } from '@/lib/analytics/client'
 import type { PlayLibraryBook } from './PlayLibrary'
@@ -30,7 +31,7 @@ import type { PlayMagazine } from '@/app/kids/_data/magazine'
 import './play-magazine.css'
 
 export type PlaySpaceKind = 'theater' | 'chant' | 'words' | 'games' | 'stickers' | 'inbox'
-export interface PlaySpacesProps { kind: PlaySpaceKind; stories?: readonly PlayStory[]; words: KidsWord[]; units?: KidsUnit[]; currentUnitId?: string | null; books: PlayLibraryBook[]; completedUnitIds: string[]; praise: PlayPraise[]; play: (src: string) => void; stop: () => void; onClose: () => void; onOpenPraise?: (id: string) => Promise<void>; audioRecovery?: ReactNode; magazine?: PlayMagazine; onMagazine?: () => void; playingAudio?: string | null; audioPosition?: () => number }
+export interface PlaySpacesProps { kind: PlaySpaceKind; stories?: readonly PlayStory[]; words: KidsWord[]; units?: KidsUnit[]; currentUnitId?: string | null; books: PlayLibraryBook[]; completedUnitIds: string[]; praise: PlayPraise[]; play: (src: string) => void; stop: () => void; onClose: () => void; onOpenPraise?: (id: string) => Promise<void>; audioRecovery?: ReactNode; magazine?: PlayMagazine; onMagazine?: () => void; playingAudio?: string | null; audioPosition?: () => number; focusSkill?: Skill | null }
 /** 사전 예문: 이 낱말이 나오는 책 쪽(그림 + 낭독 소리), 서로 다른 책에서 최대 2쪽. */
 export function wordBookPages(books: readonly PlayLibraryBook[], word: string, limit = 2): { key: string; image: string; imageAlt: string; audio: string }[] {
   const pages: { key: string; image: string; imageAlt: string; audio: string }[] = []
@@ -214,7 +215,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
           ...(drills ? DRILLS.filter(item => drills[item.mode].length >= item.min).map(item => ({ key: item.mode, group: item.group, name: item.name, label: item.label, Icon: item.Icon, open: () => { stop(); startRun(item.mode); setDrill({ mode: item.mode, step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: item.mode } }) } })) : []),
         ]
         // 오늘의 추천: 안 해 본 놀이 먼저, 다 해 봤으면 내 기록이 가장 낮은 놀이(기록을 남기는 놀이만)
-        const pick = recommendMode(tiles.filter(tile => !['pairs', 'fishing', 'bingo', 'duo', 'open-room'].includes(tile.key)).map(tile => tile.key))
+        const pick = recommendForSkill(tiles.filter(tile => !['pairs', 'fishing', 'bingo', 'duo', 'open-room'].includes(tile.key)).map(tile => tile.key), props.focusSkill)
         const groups = [{ id: 'word', title: '낱말 놀이', sub: 'Words' }, { id: 'letter', title: '글자와 소리', sub: 'Letters' }, { id: 'story', title: '문장과 이야기', sub: 'Stories' }] as const
         return <div className="play-game-menu">{groups.map(group => {
           const list = tiles.filter(tile => tile.group === group.id)

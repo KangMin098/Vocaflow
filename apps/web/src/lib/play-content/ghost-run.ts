@@ -90,3 +90,17 @@ export function comboOf(attempts: readonly { firstCorrect: boolean | null; assis
   }
   return count
 }
+
+/** 기능별 놀이터 놀이(설계 7-4 F3). 말하기는 놀이터 놀이가 없어 추천을 바꾸지 않는다. */
+export const SKILL_PLAY_MODES: Readonly<Record<'listen' | 'speak' | 'read' | 'write', readonly string[]>> = {
+  listen: ['learned-listen', 'sound-compare', 'minimal-pair', 'rhyme-match', 'odd-one-out', 'sentence-picture'],
+  speak: [],
+  read: ['read-match', 'read-pick', 'sentence-blank', 'sentence-build', 'sight-pop', 'scene-order'],
+  write: ['letter-tiles', 'missing-letter', 'spell-pick', 'word-change'],
+}
+
+/** 이번 주 가장 덜 자란 기능의 놀이가 있으면 그중에서, 없으면 전체에서 추천한다. */
+export function recommendForSkill(modes: readonly string[], skill: keyof typeof SKILL_PLAY_MODES | null | undefined): string | null {
+  const focused = skill ? modes.filter(mode => SKILL_PLAY_MODES[skill].includes(mode)) : []
+  return recommendMode(focused.length ? focused : modes)
+}
