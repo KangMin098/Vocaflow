@@ -125,6 +125,8 @@ apps/web/src/components/kids   화면(공용) — 장기적으로 packages/play-
 | 홈 화면 위젯·알림 「오늘 모루가 기다려요」 | 앱 밖에서 다시 부르기 | P4~P5(보호자 동의) |
 | 애플 펜슬 따라 쓰기 | 손가락보다 정확한 글자 쓰기 | P4 후보 |
 
+다음 20건(학습 6·부가 5·앱 5·패드 4)의 국내외 조사 근거와 설계: [PLAY_APP_FEATURE_DESIGN](./PLAY_APP_FEATURE_DESIGN.md). 펜 따라 쓰기는 거기 L3·T1 로 옮겼다.
+
 ### 3-10. P2 구현 현황 (2026-12-10)
 
 - 경로: `POST /api/play/v1/<PlayCommands 이름>` `{ args }` · `GET /api/play/v1/home` · `GET /api/play/v1/course` · `GET /api/play/v1/config`(로그인 불필요). 앱 쪽은 `lib/play-port/http.ts`의 `createHttpClient`.
