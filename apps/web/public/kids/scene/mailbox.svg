@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260">
+  <!-- everyEn Play 우체통(자체 제작 · 2026-12-11): 평면 원색, 깃발이 내려간 빈 우체통 -->
+  <rect x="96" y="150" width="28" height="104" rx="6" fill="#a8622f"/>
+  <ellipse cx="110" cy="254" rx="56" ry="6" fill="#00000033"/>
+  <path d="M30 90 a60 60 0 0 1 120 0 v76 h-120z" fill="#c92f66"/>
+  <path d="M40 90 a60 60 0 0 1 120 0 v76 h-120z" fill="#ff4f8b"/>
+  <path d="M58 92 a42 42 0 0 1 84 0 v58 h-84z" fill="#c92f66"/>
+  <rect x="70" y="118" width="60" height="10" rx="5" fill="#fff"/>
+  <rect x="160" y="70" width="10" height="70" rx="4" fill="#ffc93c"/>
+  <path d="M170 120 h36 l-10 12 10 12 h-36z" fill="#ffc93c"/>
+</svg>

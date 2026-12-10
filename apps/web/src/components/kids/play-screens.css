@@ -1036,3 +1036,8 @@ html[data-reduced-motion=on] .kids-root .kids-repeat-scene .kids-record::after{a
 /* 비교 우위 7 (2026-12-11): 듣기 — 정체불명 흙 타원 대신 직접 그린 들판 장면(하늘·해·나무·꽃) */
 .kids-root .kids-course[data-scene="listen"]{background:url(/kids/scene/listen-meadow.svg) center bottom/cover no-repeat #5ec8f2}
 .kids-root .kids-course[data-scene="listen"] .kids-prompt{transform:scale(1.5);transform-origin:center bottom;margin-bottom:28px}
+
+/* 비교 우위 8 (2026-12-11): 우편함 빈 상태 — 우체통 그림 + 큰 캐릭터 + 큰 빈 자리 */
+.kids-root .play-space[data-space=inbox] .play-empty-card{min-height:clamp(340px,48vh,460px);background:url(/kids/scene/mailbox.svg) 78% 70%/auto 70% no-repeat,linear-gradient(#5b45d6,#4630b8)}
+.kids-root .play-space[data-space=inbox] .play-empty-card>img{width:200px;height:200px}
+.kids-root .play-space[data-space=inbox] .play-empty-line{font-size:26px}
