@@ -4,8 +4,9 @@
 // 매일 보이는 것은 「오늘 한 만큼」(학습량), 능력 변화(듣기 첫 시도·기억 낱말)는 주 단위로만 보여 준다.
 // 다른 아이와 비교하지 않고, 기록이 모자라면 재지 않는다(없는 성장을 그리지 않는다). 설계: docs/vocaflow-2.0/PLAY_GROWTH_DESIGN.md
 import { BookOpen, Ear, Mic, PenLine, Sprout } from 'lucide-react'
-import type { ReactNode } from 'react'
-import { courseGrowth, skillStage, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { useEffect, useState, type ReactNode } from 'react'
+import { PartyPopper } from 'lucide-react'
+import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
@@ -26,13 +27,16 @@ export function canDoLines(growth: PlayGrowth): string[] {
   return lines.slice(0, 3)
 }
 
-export function PlayGrowthTree({ growth }: { growth: PlayGrowth }) {
+export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
   const { known, next, previous } = growth.words
   const span = Math.max(1, next - previous)
   const ladder = Math.min(100, Math.round(((known - previous) / span) * 100))
   const lines = canDoLines(growth)
   const { week, lastWeek } = growth.listening
+  const suggest = nextSkillToGrow(growth)
+  const goalMet = growth.daysThisWeek >= WEEKLY_DAY_GOAL
   return <section className="play-growth" aria-labelledby="play-growth-title">
+    {childId && <GrowthCelebration childId={childId} growth={growth} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
     <GrowthTreeArt growth={growth} />
     <ul className="play-growth-branches">
@@ -55,8 +59,9 @@ export function PlayGrowthTree({ growth }: { growth: PlayGrowth }) {
     {week !== null && <p className="play-growth-listen">듣고 한 번에 맞힘: 이번 주 <b>{week}%</b>{lastWeek !== null && <> · 지난주 {lastWeek}%</>}</p>}
     <p className="play-growth-days" aria-label={`이번 주 ${growth.daysThisWeek}일 공부했어요`}>
       {Array.from({ length: 7 }, (_, index) => <span key={index} data-on={index < growth.daysThisWeek || undefined} aria-hidden />)}
-      <span className="play-growth-days-text" aria-hidden>이번 주 {growth.daysThisWeek}일</span>
+      <span className="play-growth-days-text" aria-hidden>이번 주 {growth.daysThisWeek}일 · {goalMet ? '이번 주 목표 달성!' : `목표 ${WEEKLY_DAY_GOAL}일`}</span>
     </p>
+    {suggest && <p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} 이번 주는 <b>{SKILL_VIEW[suggest].label}</b> 가지를 키워 볼까요? {SUGGEST_HINT[suggest]}</p>}
     {lines.length > 0 && <ul className="play-growth-cando" aria-label="할 수 있게 된 것">{lines.map(line => <li key={line}>{line}</li>)}</ul>}
   </section>
 }
@@ -99,4 +104,33 @@ export function TodayGrowthStrip({ kinds }: { kinds: readonly string[] }) {
     <h2 className="play-today-growth-title">오늘 자란 것</h2>
     <ul>{grown.map(skill => <li key={skill} data-skill={skill} aria-label={`${SKILL_VIEW[skill].label} ${counts[skill]}번`}>{SKILL_VIEW[skill].icon}<span>{SKILL_VIEW[skill].label}</span><b aria-hidden>+{counts[skill]}</b></li>)}</ul>
   </section>
+}
+
+const SUGGEST_HINT: Record<Skill, string> = {
+  listen: '소리 듣고 고르기 놀이를 해 봐요.',
+  speak: '따라 말하기에서 모루에게 말해 봐요.',
+  read: '그림책을 한 권 읽어 봐요.',
+  write: '글자 따라 쓰기를 해 봐요.',
+}
+
+const seenKey = (childId: string) => `everyen-play-growth-seen:${childId}`
+function readSeen(childId: string) { try { const raw = localStorage.getItem(seenKey(childId)); return raw ? JSON.parse(raw) : null } catch { return null } }
+function writeSeen(childId: string, value: unknown) { try { localStorage.setItem(seenKey(childId), JSON.stringify(value)) } catch { /* 저장 못 하면 다음에 다시 축하할 뿐 */ } }
+
+/** 단계가 오르거나 낱말 이정표를 넘은 첫 순간에 한 번 축하한다(기기에 본 단계 기억 · 처음 보는 아이는 기준만 잡음). */
+export function GrowthCelebration({ childId, growth }: { childId: string; growth: PlayGrowth }) {
+  const [party, setParty] = useState<{ skills: Skill[]; words: number | null } | null>(null)
+  useEffect(() => {
+    const marks = growthMarks(growth)
+    const found = growthCelebrations(readSeen(childId), marks)
+    writeSeen(childId, marks)
+    if (found.skills.length || found.words) setParty(found)
+  }, [childId, growth])
+  if (!party) return null
+  const lines = [...party.skills.map(skill => `${SKILL_VIEW[skill].label} 가지가 ${skillStage(skill, growth).stage}단계 「${STAGE_NAMES[skillStage(skill, growth).stage - 1]}」로 자랐어요!`), ...(party.words ? [`영어 낱말 ${party.words}개를 넘었어요! 금빛 열매가 열렸어요.`] : [])]
+  return <div className="play-growth-party" role="dialog" aria-modal="false" aria-label="성장 축하">
+    <PartyPopper size={48} aria-hidden />
+    <ul>{lines.map(line => <li key={line}>{line}</li>)}</ul>
+    <button type="button" className="kids-button" onClick={() => setParty(null)}>좋아요!</button>
+  </div>
 }

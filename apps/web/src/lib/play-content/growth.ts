@@ -32,10 +32,14 @@ export interface PlayGrowth {
   listening: { week: number | null; lastWeek: number | null }
   /** 학습한 날(이번 주 월~일 중). 연속 일수가 아니다 — 끊겨도 잃지 않는다. */
   daysThisWeek: number
+  /** 최근 4주 추이(오래된 주 → 이번 주): 기능별 활동 수와 듣기 첫 시도 정답률(5개 미만 null). */
+  weeks?: GrowthWeek[]
 }
+export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null }
 
 const DAY = 86400000
 const KNOWN_RETRIEVABILITY = 0.9
+export const TREND_WEEKS = 4
 
 /** 날짜 칸(한국 시간 기준 하루). */
 export function seoulDay(at: Date): number { return Math.floor((at.getTime() + 9 * 3600000) / DAY) }
@@ -47,6 +51,7 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
   const skills = Object.fromEntries(SKILLS.map(skill => [skill, { total: 0, today: 0, week: 0 }])) as Record<Skill, SkillGrowth>
   const days = new Set<number>()
   const listenTries = { week: [0, 0], lastWeek: [0, 0] }
+  const weeks = Array.from({ length: TREND_WEEKS }, (_, i) => ({ start: weekStart - 7 * (TREND_WEEKS - 1 - i), skills: { listen: 0, speak: 0, read: 0, write: 0 } as Record<Skill, number>, tries: [0, 0] }))
   for (const receipt of receipts) {
     const day = seoulDay(receipt.at)
     if (day > today) continue
@@ -56,6 +61,8 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
     growth.total++
     if (day === today) growth.today++
     if (day >= weekStart) { growth.week++; days.add(day) }
+    const bucketWeek = weeks.find(item => day >= item.start && day < item.start + 7)
+    if (bucketWeek) { bucketWeek.skills[skill]++; if (skill === 'listen' && receipt.correct !== null) { bucketWeek.tries[1]++; if (receipt.correct && !receipt.assisted) bucketWeek.tries[0]++ } }
     if (skill === 'listen' && receipt.correct !== null) {
       const bucket = day >= weekStart ? listenTries.week : day >= weekStart - 7 ? listenTries.lastWeek : null
       if (bucket) { bucket[1]++; if (receipt.correct && !receipt.assisted) bucket[0]++ }
@@ -70,6 +77,7 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
     words: { known, met: memory.length, next, previous },
     listening: { week: rate(listenTries.week), lastWeek: rate(listenTries.lastWeek) },
     daysThisWeek: days.size,
+    weeks: weeks.map(item => ({ start: item.start, skills: item.skills, listening: rate(item.tries) })),
   }
 }
 
@@ -109,4 +117,28 @@ export function skillStage(skill: Skill, growth: PlayGrowth): SkillStage {
     if (rate === null || rate < LISTEN_STAGE_GATE) { stage = 3; gated = true }
   }
   return { stage, name: STAGE_NAMES[stage - 1], next: stage < STAGE_AT.length ? STAGE_AT[stage] : null, gated }
+}
+
+/** 주간 목표: 일주일에 3일(쉬는 날 4일 허용 — 매일 강요하지 않는다). */
+export const WEEKLY_DAY_GOAL = 3
+
+/**
+ * 이번 주 키울 가지: 이번 주 활동이 가장 적은 기능(같으면 듣기→말하기→읽기→쓰기 순).
+ * 모든 가지가 고르게 자랐으면(최소가 최대의 절반 이상이고 3번 이상) null — 제안하지 않는다.
+ */
+export function nextSkillToGrow(growth: PlayGrowth): Skill | null {
+  const counts = SKILLS.map(skill => growth.skills[skill].week)
+  const min = Math.min(...counts), max = Math.max(...counts)
+  if (min >= 3 && min * 2 >= max) return null
+  return SKILLS[counts.indexOf(min)]
+}
+
+/** 축하할 오름: 이전에 본 단계·낱말 이정표보다 지금이 높아진 것. 처음 보는 아이(seen 없음)는 축하하지 않고 기준만 잡는다. */
+export interface GrowthMarks { stages: Record<Skill, number>; words: number }
+export function growthMarks(growth: PlayGrowth): GrowthMarks {
+  return { stages: Object.fromEntries(SKILLS.map(skill => [skill, skillStage(skill, growth).stage])) as Record<Skill, number>, words: growth.words.previous }
+}
+export function growthCelebrations(seen: GrowthMarks | null, now: GrowthMarks): { skills: Skill[]; words: number | null } {
+  if (!seen) return { skills: [], words: null }
+  return { skills: SKILLS.filter(skill => now.stages[skill] > (seen.stages[skill] ?? 0)), words: now.words > seen.words ? now.words : null }
 }

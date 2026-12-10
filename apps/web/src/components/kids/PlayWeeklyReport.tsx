@@ -5,7 +5,7 @@ import { Printer } from 'lucide-react'
 import type { KidsGuardianReport } from '@/app/kids/_data/rewards'
 import type { PlayReviewWeekItem } from '@/app/kids/_data/word-memory-server'
 import { track } from '@/lib/analytics/client'
-import { SKILLS, skillStage, STAGE_NAMES, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { SKILLS, skillStage, type GrowthWeek, STAGE_NAMES, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import './play-weekly-report.css'
 
 /** 지난주 리포트 한 장: 영수증에서 계산한 수치만 쓰고, 기록이 없는 항목은 「기록 없음」으로 둔다(추정하지 않음). */
@@ -88,6 +88,22 @@ export function GrowthStages({ growth }: { growth: PlayGrowth }) {
           <td>{stage.gated ? '처음 듣고 바로 맞히기 70% 이상' : stage.next === null ? '마지막 단계' : `${stage.next - total}번 더 · ${STAGE_NAMES[stage.stage]}`}</td></tr>
       })}</tbody>
     </table>
+    {growth.weeks && <GrowthTrend weeks={growth.weeks} />}
     <p className="play-weekly-note">단계는 시험 레벨이 아니라 실제 활동 기록 단계예요. 듣기는 횟수만으로 「꽃」 단계에 오르지 않아요. 기억하는 낱말 {growth.words.known}개 · 다음 목표 {growth.words.next}개.</p>
+  </>
+}
+
+/** 최근 4주 추이: 주마다 기능별 활동 수(막대 + 숫자 — 색만으로 알리지 않음)와 듣기 첫 시도 정답률. */
+export function GrowthTrend({ weeks }: { weeks: readonly GrowthWeek[] }) {
+  const max = Math.max(1, ...weeks.flatMap(week => SKILLS.map(skill => week.skills[skill])))
+  const label = (week: GrowthWeek, index: number) => index === weeks.length - 1 ? '이번 주' : `${weeks.length - 1 - index}주 전`
+  return <>
+    <h4>최근 4주 성장 흐름</h4>
+    <table className="play-weekly-trend">
+      <thead><tr><th scope="col">주</th>{SKILLS.map(skill => <th key={skill} scope="col">{SKILL_LABEL[skill]}</th>)}<th scope="col">듣고 한 번에</th></tr></thead>
+      <tbody>{weeks.map((week, index) => <tr key={week.start}><th scope="row">{label(week, index)}</th>
+        {SKILLS.map(skill => <td key={skill} data-skill={skill}><span className="play-weekly-bar" style={{ width: `${Math.round((week.skills[skill] / max) * 100)}%` }} aria-hidden />{week.skills[skill]}</td>)}
+        <td>{week.listening === null ? '—' : `${week.listening}%`}</td></tr>)}</tbody>
+    </table>
   </>
 }

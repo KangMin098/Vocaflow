@@ -23,3 +23,8 @@
 }
 .play-weekly-stages { width: 100%; border-collapse: collapse; margin: 6px 0; }
 .play-weekly-stages th, .play-weekly-stages td { padding: 6px 8px; border-bottom: 1px solid #e3e0d8; text-align: left; word-break: keep-all; }
+.play-weekly-trend { width: 100%; border-collapse: collapse; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.play-weekly-trend th, .play-weekly-trend td { padding: 4px 6px; border-bottom: 1px solid #e3e0d8; text-align: left; }
+.play-weekly-trend td { position: relative; min-width: 56px; }
+.play-weekly-bar { display: block; height: 6px; margin-bottom: 2px; border-radius: 3px; background: #22b573; }
+.play-weekly-trend td[data-skill="listen"] .play-weekly-bar { background: #2f80ed; } .play-weekly-trend td[data-skill="speak"] .play-weekly-bar { background: #ff8a1f; } .play-weekly-trend td[data-skill="write"] .play-weekly-bar { background: #7b3fe4; }
