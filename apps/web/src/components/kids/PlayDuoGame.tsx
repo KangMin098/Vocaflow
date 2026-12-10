@@ -66,7 +66,7 @@ export function PlayDuoGame({ words, play }: { words: readonly KidsWord[]; play:
     <div className="play-duo-middle">
       {mode === 'listen' && <button type="button" className="kids-button" aria-label="소리 다시 듣기" onClick={() => play(current.target.audio)}><Ear size={40} aria-hidden /></button>}
       {round === 0 && !right.top && !right.bottom && sizes}
-      <span className="play-duo-score" aria-label={`함께 모은 별 ${stars}개, ${rounds.length}판 중 ${round + 1}번째`}><Star fill="currentColor" aria-hidden /> {stars}<span className="play-duo-dots" aria-hidden="true">{rounds.map((_, index) => <i key={index} data-state={index < round ? "done" : index === round ? "now" : undefined} />)}</span></span>
+      <span className="play-duo-score" aria-label={`함께 모은 별 ${stars}개`}><Star fill="currentColor" aria-hidden /> {stars} · {round + 1}/{rounds.length}<span className="play-duo-dots" aria-hidden="true">{rounds.map((_, index) => <i key={index} data-state={index < round ? "done" : index === round ? "now" : undefined} />)}</span></span>
     </div>
     {half('bottom')}
   </div>
