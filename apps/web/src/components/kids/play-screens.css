@@ -915,3 +915,12 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 .kids-root .play-sticker-pages{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px}
 .kids-root .play-mail{min-height:150px;border-radius:24px;background:#fff;color:#ff4f8b;box-shadow:0 8px 0 #cfc8e3}
 .kids-root .play-mail[data-opened=true]{color:#22b573}
+
+/* 디자인 루프 6 — 둘이 함께: 두 편이 한눈에(파랑·주황 팀판), 가운데 대결 칸 */
+.kids-root .play-duo-half{border-radius:28px;background:#2f80ed;box-shadow:0 10px 0 #1d5fb8;padding:20px;color:#fff}
+.kids-root .play-duo-half.play-duo-speaker{background:#ff8a1f;box-shadow:0 10px 0 #c96510}
+.kids-root .play-duo-half .kids-answer{min-height:96px;font-size:24px}
+.kids-root .play-duo-middle{display:grid;place-items:center;gap:10px;font-family:var(--font-kids-display),sans-serif;font-size:28px;color:#ffc93c}
+.kids-root .play-duo-state{font-size:22px}
+/* 주간 리포트: 숫자는 크게, 설명은 한 줄 아래로 */
+.kids-root .play-weekly-stats strong,.kids-root .play-weekly-stats b{font-family:var(--font-kids-display),sans-serif;font-size:40px;line-height:1}
