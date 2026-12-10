@@ -1032,3 +1032,7 @@ html[data-reduced-motion=on] .kids-root .kids-repeat-scene .kids-record::after{a
 .kids-root .kids-repeat-scene .kids-tools>.kids-button.kids-record{width:128px;height:128px;min-width:128px;min-height:128px;border-radius:50%}
 .kids-root .kids-repeat-scene>.kids-picture{transform:scale(1.25);transform-origin:center bottom;margin-bottom:28px}
 .kids-root .kids-repeat-scene .kids-tools>.kids-button.kids-record{border-radius:50%!important}.kids-root .kids-repeat-scene .kids-record svg{width:56px;height:56px}
+
+/* 비교 우위 7 (2026-12-11): 듣기 — 정체불명 흙 타원 대신 직접 그린 들판 장면(하늘·해·나무·꽃) */
+.kids-root .kids-course[data-scene="listen"]{background:url(/kids/scene/listen-meadow.svg) center bottom/cover no-repeat #5ec8f2}
+.kids-root .kids-course[data-scene="listen"] .kids-prompt{transform:scale(1.5);transform-origin:center bottom;margin-bottom:28px}
