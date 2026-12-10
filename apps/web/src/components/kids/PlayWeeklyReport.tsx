@@ -5,7 +5,7 @@ import { Printer } from 'lucide-react'
 import type { KidsGuardianReport } from '@/app/kids/_data/rewards'
 import type { PlayReviewWeekItem } from '@/app/kids/_data/word-memory-server'
 import { track } from '@/lib/analytics/client'
-import { SKILLS, skillStage, type GrowthWeek, STAGE_NAMES, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { nextSkillToGrow, SKILLS, skillStage, type GrowthWeek, STAGE_NAMES, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import './play-weekly-report.css'
 
 /** 지난주 리포트 한 장: 영수증에서 계산한 수치만 쓰고, 기록이 없는 항목은 「기록 없음」으로 둔다(추정하지 않음). */
@@ -70,6 +70,7 @@ export function PlayWeeklyReport({ name, report, reviews = [], growth }: { name:
     {growth && <GrowthStages growth={growth} />}
     <h4>이번 주 함께 해 볼 것</h4>
     <p className="play-weekly-coach">{coachingTip(rows, report.lastWeek.activeSeconds, report.lastWeek.finishedBooks)}</p>
+    {growth && (() => { const skill = nextSkillToGrow(growth); return skill ? <p className="play-weekly-coach" data-skill={skill}><b>{SKILL_LABEL[skill]}</b>가 이번 주 가장 적었어요. {SKILL_COACHING[skill]}</p> : null })()}
     <p className="play-weekly-note">스스로 고른 낱말은 도움 없이 첫 응답으로 맞힌 것만 셉니다. 보거나 재생한 기록은 「만난 낱말」로만 표시하며 숙달로 보지 않습니다.</p>
   </section>
 }
@@ -106,4 +107,12 @@ export function GrowthTrend({ weeks }: { weeks: readonly GrowthWeek[] }) {
         <td>{week.listening === null ? '—' : `${week.listening}%`}</td></tr>)}</tbody>
     </table>
   </>
+}
+
+/** 이번 주 가장 적은 기능에 맞춘 보호자 행동 한 줄(설계 7-4 P1'). 효과를 약속하지 않고 할 일만 적는다. */
+export const SKILL_COACHING: Record<Skill, string> = {
+  listen: '그림책 한 쪽을 함께 듣고, 들린 낱말 하나를 아이가 그림에서 손가락으로 짚게 해 보세요.',
+  speak: '아이가 영어 낱말을 말하면 고치지 말고 그대로 따라 말해 주세요. 하루 한 낱말이면 충분해요.',
+  read: '아이가 아는 낱말 카드를 글자만 보여 주고 그림을 찾게 해 보세요. 못 읽으면 소리를 들려주면 돼요.',
+  write: '아이가 좋아하는 낱말의 첫 글자를 종이에 크게 함께 따라 써 보세요. 모양이 달라도 칭찬해 주세요.',
 }

@@ -49,4 +49,11 @@ describe('weekly report', () => {
     expect(document.querySelector('#play-print-root')).toBeNull()
     expect(track).toHaveBeenCalledWith({ name: 'kids_action', props: { action: 'guardian_report', activity: 'none' } })
   })
+  it('adds a coaching line for the skill that grew least this week', () => {
+    const growth = { skills: { listen: { total: 30, today: 0, week: 6 }, speak: { total: 5, today: 0, week: 1 }, read: { total: 30, today: 0, week: 6 }, write: { total: 30, today: 0, week: 6 } }, words: { known: 4, met: 10, next: 10, previous: 0 }, listening: { week: 80, lastWeek: null }, daysThisWeek: 3 } as never
+    act(() => root.render(<PlayWeeklyReport name="하늘" report={report} growth={growth} />))
+    const line = host.querySelector('.play-weekly-coach[data-skill]')
+    expect(line?.getAttribute('data-skill')).toBe('speak')
+    expect(line?.textContent).toContain('말하기가 이번 주 가장 적었어요')
+  })
 })
