@@ -11,6 +11,7 @@ import { PLAY_STORIES, playStoryWordsAllowed, type PlayStory } from '@/lib/play-
 import type { KidsActivity, KidsUnit, KidsWord } from './contracts'
 import { projectPlayChantUnits } from '@/lib/play-content/chants'
 import { SIGHT_WORD_LIST, sightPopActivity } from '@/lib/play-content/sight-words'
+import { caseMatchPractice } from '@/lib/play-content/case-match'
 import { learnedListenPractice, minimalPairPractice, soundComparePractice } from '@/lib/play-content/minimal-pairs'
 import { PlayDuoGame } from './PlayDuoGame'
 import { PlayOpenRoom, roomWords } from './PlayOpenRoom'
@@ -79,7 +80,7 @@ export function scenePractice(books: readonly PlayLibraryBook[], limit = 5): Kid
   return out
 }
 
-type DrillMode = 'learned-say' | 'sound-compare' | 'learned-listen' | 'minimal-pair' | 'sentence-picture' | 'scene-order' | 'sentence-blank' | 'rhyme-match' | 'odd-one-out' | 'sentence-build' | 'read-match' | 'word-sort' | 'sight-pop'
+type DrillMode = 'case-match' | 'learned-read' | 'learned-say' | 'sound-compare' | 'learned-listen' | 'minimal-pair' | 'sentence-picture' | 'scene-order' | 'sentence-blank' | 'rhyme-match' | 'odd-one-out' | 'sentence-build' | 'read-match' | 'word-sort' | 'sight-pop'
 /** 놀이터 문장·이야기 놀이 묶음(각 최대 5장). 책 장면은 wordArt 쪽을 빼고, 빈칸은 문장(line)이 있는 쪽만. 기록·별 없음. */
 export function drillPractice(books: readonly PlayLibraryBook[], words: readonly KidsWord[], limit = 5, learned: readonly KidsWord[] = []): Record<DrillMode, KidsActivity[]> {
   const scenic = (page: PlayLibraryBook['activity']['pages'][number]) => !page.wordArt
@@ -92,7 +93,7 @@ export function drillPractice(books: readonly PlayLibraryBook[], words: readonly
   const sort = [...new Map(Array.from({ length: limit * 2 }, (_, index) => wordSortActivity(words, `sort-${index}`, `playground-sort-${index}`, guide('games'))).flatMap(item => item ? [[item.groups.map(group => group.id).join(), item] as const] : [])).values()].slice(0, limit).map((item, index) => ({ ...item, id: `playground-sort-${index}` }) as KidsActivity)
   // 소리가 확인된 자주 쓰는 낱말만(목록이 비면 놀이가 나오지 않는다)
   const sight = SIGHT_WORD_LIST.slice(0, limit).map((word, index) => sightPopActivity(word, SIGHT_WORD_LIST, `playground-sight-${index}`, guide('games'))).flatMap(item => item ? [item as KidsActivity] : [])
-  return { 'learned-say': learned.filter(item => item.audio).slice(0, limit).map((target, index): KidsActivity => ({ id: `playground-say-${index}`, kind: 'repeat', target, instruction: '그림을 보고 듣고 소리 내어 말해 봐요.', instructionAudio: guide('games') })), 'sound-compare': soundComparePractice('playground-compare', guide('games'), limit), 'learned-listen': learnedListenPractice(learned, 'playground-learned', guide('games'), limit), 'minimal-pair': minimalPairPractice('playground-pair', guide('games'), limit), 'sight-pop': sight, 'word-sort': sort, 'sentence-build': build, 'read-match': match, 'sentence-picture': scenePractice(books, limit), 'scene-order': order, 'sentence-blank': blank, 'rhyme-match': rhyme, 'odd-one-out': odd }
+  return { 'case-match': caseMatchPractice('playground-case', guide('games'), limit), 'learned-read': learned.flatMap((word, index) => { const item = learned.length >= 3 ? readPickActivity(word, learned, `playground-read-${index}`, guide('games')) : null; return item ? [item as KidsActivity] : [] }).slice(0, limit), 'learned-say': learned.filter(item => item.audio).slice(0, limit).map((target, index): KidsActivity => ({ id: `playground-say-${index}`, kind: 'repeat', target, instruction: '그림을 보고 듣고 소리 내어 말해 봐요.', instructionAudio: guide('games') })), 'sound-compare': soundComparePractice('playground-compare', guide('games'), limit), 'learned-listen': learnedListenPractice(learned, 'playground-learned', guide('games'), limit), 'minimal-pair': minimalPairPractice('playground-pair', guide('games'), limit), 'sight-pop': sight, 'word-sort': sort, 'sentence-build': build, 'read-match': match, 'sentence-picture': scenePractice(books, limit), 'scene-order': order, 'sentence-blank': blank, 'rhyme-match': rhyme, 'odd-one-out': odd }
 }
 const LETTER_NAMES: Record<LetterMode, string> = { 'missing-letter': '빠진 글자', 'letter-tiles': '글자 타일', 'spell-pick': '바른 철자', 'read-pick': '읽고 고르기', 'word-change': '글자 바꾸기' }
 
@@ -114,6 +115,8 @@ const DRILLS: { mode: DrillMode; label: string; name: string; group: 'word' | 'l
   { mode: 'sentence-picture', label: '이야기 듣고 그림 고르기 놀이', name: '듣고 그림 고르기', group: 'story', Icon: ScanText, min: 2 },
   { mode: 'scene-order', label: '장면 순서 놀이', name: '장면 순서', group: 'story', Icon: GalleryHorizontal, min: 1 },
   { mode: 'sentence-blank', label: '빈칸 낱말 놀이', name: '빈칸 낱말', group: 'story', Icon: TextCursorInput, min: 1 },
+  { mode: 'learned-read', label: '배운 낱말 글자만 보고 그림 고르기 놀이', name: '배운 낱말 읽기', group: 'story', Icon: BookType, min: 1 },
+  { mode: 'case-match', label: '큰 글자 작은 글자 짝 놀이', name: '글자 짝', group: 'letter', Icon: SpellCheck2, min: 1 },
   { mode: 'learned-say', label: '배운 낱말 그림 보고 말하기 놀이', name: '보고 말하기', group: 'word', Icon: Mic, min: 1 },
   { mode: 'sound-compare', label: '같은 소리 다른 소리 귀 훈련 놀이', name: '같을까 다를까', group: 'letter', Icon: Volume2, min: 1 },
   { mode: 'learned-listen', label: '배운 낱말 듣고 찾기 놀이', name: '배운 낱말 찾기', group: 'word', Icon: Ear, min: 1 },

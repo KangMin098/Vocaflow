@@ -95,8 +95,8 @@ export function comboOf(attempts: readonly { firstCorrect: boolean | null; assis
 export const SKILL_PLAY_MODES: Readonly<Record<'listen' | 'speak' | 'read' | 'write', readonly string[]>> = {
   listen: ['learned-listen', 'sound-compare', 'minimal-pair', 'rhyme-match', 'odd-one-out', 'sentence-picture'],
   speak: ['learned-say'],
-  read: ['read-match', 'read-pick', 'sentence-blank', 'sentence-build', 'sight-pop', 'scene-order'],
-  write: ['letter-tiles', 'missing-letter', 'spell-pick', 'word-change'],
+  read: ['learned-read', 'read-match', 'read-pick', 'sentence-blank', 'sentence-build', 'sight-pop', 'scene-order'],
+  write: ['case-match', 'letter-tiles', 'missing-letter', 'spell-pick', 'word-change'],
 }
 
 /** 이번 주 가장 덜 자란 기능의 놀이가 있으면 그중에서, 없으면 전체에서 추천한다. */
