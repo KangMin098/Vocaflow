@@ -5,6 +5,8 @@ import { RotateCcw, Volume2 } from 'lucide-react'
 import { TRACE_GUIDES } from '../trace-guides'
 import { densify, inkWidth, traceCoverage, traceRadius, TRACE_DONE_RATIO, type Point } from '../trace-coverage'
 import { Next } from './Next'
+import { sfx } from '@/lib/play-content/sfx'
+import { haptic } from '@/lib/play-device/haptics'
 import type { KidsActivityProps as Props, OfKind } from './types'
 
 export function TraceActivity({ activity, play, onComplete }: Props & { activity: OfKind<'trace'> }) {
@@ -48,6 +50,12 @@ export function TraceActivity({ activity, play, onComplete }: Props & { activity
     return traceCoverage(road, ink, traceRadius(lastType.current))
   }, [road, paths])
   const allLit = !!lit && lit.ratio >= TRACE_DONE_RATIO
+  // 길을 다 밝힌 순간 한 번: 별 소리 + 톡톡(지웠다 다시 밝히면 다시 축하).
+  const celebrated = useRef(false)
+  useEffect(() => {
+    if (allLit && !celebrated.current) { celebrated.current = true; sfx('star'); haptic('star') }
+    if (!allLit) celebrated.current = false
+  }, [allLit])
   function drawWithKeyboard(event: React.KeyboardEvent<SVGSVGElement>) {
     const direction: Record<string, [number, number]> = { ArrowUp: [0, -10], ArrowDown: [0, 10], ArrowLeft: [-10, 0], ArrowRight: [10, 0] }
     const offset = direction[event.key]
@@ -74,7 +82,7 @@ export function TraceActivity({ activity, play, onComplete }: Props & { activity
       {guide ? <g className="kids-trace-guide" aria-hidden="true">
         <path ref={roadPath} className="kids-trace-guide-road" d={guide.path} fill="none" stroke="#e0e8df" strokeWidth={48} strokeLinecap="round" />
         <path className="kids-trace-guide-direction" d={guide.path} fill="none" stroke="#749789" strokeWidth={3} strokeDasharray="7 10" strokeLinecap="round" />
-        <circle className="kids-trace-guide-start" cx={guide.x} cy={guide.y} r={13} fill="#ffd45f" stroke="#183e60" strokeWidth={3} />
+        <circle className="kids-trace-guide-start" data-waiting={!hasInput} cx={guide.x} cy={guide.y} r={13} fill="#ffd45f" stroke="#183e60" strokeWidth={3} />
         {activity.letter === 'S' && <path className="kids-trace-guide-arrow" d="M249 48 L237 56 L251 62" fill="none" stroke="#183e60" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />}
         {lit && road.map(([x, y], index) => lit.lit[index] && <circle key={index} className="kids-trace-lit" cx={x} cy={y} r={9} />)}
       </g> : <text x="200" y="240" textAnchor="middle" className="kids-trace-letter">{activity.letter}</text>}

@@ -7,6 +7,8 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        // 앱 안 플러그인은 super.onCreate 전에 등록한다.
+        registerPlugin(OnDeviceSpeechPlugin.class);
         super.onCreate(savedInstanceState);
         WebSettings settings = getBridge().getWebView().getSettings();
         // 기기 글자 크기 설정은 따르되(눈이 불편한 아이), 놀이 화면 배치가 깨지지 않게 100~130% 사이로 둔다.

@@ -1,7 +1,7 @@
 // apps/play/lib/native.ts
 // 네이티브 앱에서만: 안드로이드 뒤로 가기 · 전체 화면 · 외부 링크(인앱 브라우저) · 보호자 세션 보관소(Keychain/Keystore).
 // 웹뷰(브라우저로 연 정적 셸)에서는 모두 아무것도 하지 않거나 웹 대체로 동작한다.
-import { Capacitor } from '@capacitor/core'
+import { Capacitor, registerPlugin } from '@capacitor/core'
 import { App } from '@capacitor/app'
 import { Browser } from '@capacitor/browser'
 import { StatusBar } from '@capacitor/status-bar'
@@ -9,6 +9,7 @@ import { SecureStorage } from '@aparajita/capacitor-secure-storage'
 import type { PlaySessionStorage } from '@/lib/play-port/app-session'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import { PLAY_BACK_EVENT } from '@/components/kids/app/ParentalGate'
+import { configureSpeech } from '@/lib/play-device/speech'
 
 export const isNative = () => Capacitor.isNativePlatform()
 
@@ -68,4 +69,21 @@ export function pauseMediaWhenHidden(): () => void {
     try { window.speechSynthesis?.cancel() } catch { /* noop */ }
   })
   return () => { void handle.then(h => h.remove()) }
+}
+
+interface OnDeviceSpeech {
+  available: () => Promise<{ available: boolean }>
+  listen: (options: { language: string; maxResults: number }) => Promise<{ heard: string[] }>
+  stop: () => Promise<void>
+}
+
+/** 따라 말하기 「알아듣기」: 앱 안 플러그인(OnDeviceSpeechPlugin.java)이 기기 안 인식기만 쓴다. iPad 는 Mac 확보 뒤 같은 모양으로. */
+export function connectOnDeviceSpeech(): void {
+  if (Capacitor.getPlatform() !== 'android') return
+  const plugin = registerPlugin<OnDeviceSpeech>('OnDeviceSpeech')
+  configureSpeech({
+    available: async () => { try { return (await plugin.available()).available } catch { return false } },
+    listen: async language => (await plugin.listen({ language, maxResults: 5 })).heard,
+    stop: async () => { await plugin.stop().catch(() => {}) },
+  })
 }

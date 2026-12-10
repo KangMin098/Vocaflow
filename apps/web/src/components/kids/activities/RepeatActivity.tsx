@@ -6,6 +6,7 @@ import { KidsFigure as Figure } from '../KidsFigure'
 import { useVoiceRecorder } from '../useVoiceRecorder'
 import { usePlayLocalRecordings } from '../PlayLocalRecordings'
 import { Next } from './Next'
+import { SpeakCheck } from './SpeakCheck'
 import type { KidsActivityProps as Props, OfKind } from './types'
 
 export function RepeatActivity({ activity, play, stopAudio, onCaptureChange, onComplete }: Props & { activity: OfKind<'repeat'> }) {
@@ -32,6 +33,7 @@ export function RepeatActivity({ activity, play, stopAudio, onCaptureChange, onC
       <button className={`kids-button kids-record ${status === 'recording' ? 'kids-recording' : ''}`} disabled={waiting || completing} aria-busy={waiting} onClick={record} aria-label={status === 'recording' ? '녹음 끝내기' : '내 목소리 녹음'}>{waiting ? <Hourglass size={40} /> : status === 'recording' ? <Square size={40} /> : <Mic size={40} />}</button>
       {waiting && <button className="kids-button" aria-label="녹음 취소" onClick={() => { stopAudio?.(); cancel() }}><X size={40} /></button>}
       {recording && !capturing && <button className="kids-button" disabled={completing} aria-label="내 목소리 듣기" onClick={() => play(recording)}><Play size={40} /></button>}
+      {!capturing && <SpeakCheck word={activity.target.word} replay={() => play(activity.target.audio)} disabled={completing} />}
       {!capturing && <Next label="녹음 없이 소리 내어 말했어요" icon={<Check size={40} />} onClick={complete} />}
     </div>
     <p className="kids-sr" role="status">{waiting ? status === 'requesting' ? '마이크 허용을 기다려요. 엑스 단추로 취소해도 말할 수 있어요.' : '목소리를 준비하고 있어요.' : status === 'unavailable' ? '마이크 없이도 소리 내어 말해요.' : status === 'recording' ? '듣고 있어요…' : local?.enabled ? '목소리는 보호자가 선택한 이 기기에만 보관해요.' : '목소리는 이 화면에서만 들어요.'}</p>
