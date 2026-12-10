@@ -36,5 +36,5 @@
 .play-weekly-report .play-weekly-stats > div:nth-child(3) { border-top-color:#ff9f1c; }
 .play-weekly-report .play-weekly-stats > div:nth-child(4) { border-top-color:#7b3fe4; }
 .play-weekly-report .play-weekly-stats dd { font-size:34px; font-weight:800; line-height:1.1; }
-.play-weekly-report p[lang=en] { font-family:'Lora',serif; font-size:22px; font-weight:700; color:#2f80ed; margin:4px 0 14px; }
+.play-weekly-report p[lang=en] { font-size:22px; font-weight:700; color:#2f80ed; margin:4px 0 14px; }
 .play-weekly-report h4 { padding-left:12px; border-left:5px solid #ffc93c; }
