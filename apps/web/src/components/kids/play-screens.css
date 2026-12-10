@@ -947,3 +947,5 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 .kids-root .kids-course[data-scene=repeat] .kids-repeat-scene>[aria-hidden=true]:not(svg):not(img){opacity:.25}
 .kids-root .kids-course[data-scene=repeat] .kids-prompt{transform:scale(1.25);margin-bottom:28px}
 .kids-root .kids-course[data-scene=repeat] .kids-repeat-scene button:not(.kids-prompt){min-width:88px;min-height:88px;border-radius:24px}
+/* 루프 11 — 이야기 표지 제목 아이 크기 */
+.kids-root .play-story-cover-title{font-family:var(--font-kids-display),sans-serif;font-size:24px;padding-block:14px}
