@@ -1041,3 +1041,7 @@ html[data-reduced-motion=on] .kids-root .kids-repeat-scene .kids-record::after{a
 .kids-root .play-space[data-space=inbox] .play-empty-card{min-height:clamp(340px,48vh,460px);background:url(/kids/scene/mailbox.svg) 78% 70%/auto 70% no-repeat,linear-gradient(#5b45d6,#4630b8)}
 .kids-root .play-space[data-space=inbox] .play-empty-card>img{width:200px;height:200px}
 .kids-root .play-space[data-space=inbox] .play-empty-line{font-size:26px}
+
+/* 비교 우위 9 (2026-12-11): 배치 — 언덕을 아래로 내려(약 20%) 장식 면적을 줄이고, 본문은 남은 높이 전체에서 가운데 */
+.kids-root .play-space{background-position:center calc(100% + 140px);display:flex;flex-direction:column}
+.kids-root .play-space>.play-space-body{flex:1;justify-content:center;min-height:0}
