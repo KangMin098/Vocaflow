@@ -761,3 +761,21 @@ html[data-reduced-motion=on] .kids-root :is(.play-map-island,.play-map-island[da
 @keyframes play-chant-fade{from{opacity:.6}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.kids-root :is(.play-exposure-cards > .kids-answer,.play-magazine-mail,.play-magazine-mail > svg:last-child),.kids-root .play-exposure-cards > .kids-answer::after{animation-name:play-chant-fade!important;animation-iteration-count:1!important}}
 html[data-reduced-motion=on] .kids-root :is(.play-exposure-cards > .kids-answer,.play-magazine-mail,.play-magazine-mail > svg:last-child),html[data-reduced-motion=on] .kids-root .play-exposure-cards > .kids-answer::after{animation-name:play-chant-fade!important;animation-iteration-count:1!important}
+
+/* 정본 색감 정리(PLAY_VISUAL_STYLE): 살색·크림·파스텔 면을 남색 판 + 흰 카드 + 원색 그림자로 */
+.kids-root .kids-answer{background:#fff;border-color:#fff;color:#2c2a4a;box-shadow:0 8px 0 #1fb5c9}
+.kids-root .kids-answer:nth-child(2n){background:#fff;box-shadow:0 8px 0 #7b3fe4}
+.kids-root .kids-answer:nth-child(3n){box-shadow:0 8px 0 #ff4f8b}
+.kids-root .play-duo-half{background:#3a3760;border:3px solid #fff;color:#fff}
+.kids-root .play-open-room-floor{background:linear-gradient(#3a3760 0 55%,#2f80ed 55%)}
+.kids-root .play-growth-branch{color:#fff}
+.kids-root .play-growth-branch[data-skill="listen"]{background:#2f80ed}
+.kids-root .play-growth-branch[data-skill="speak"]{background:#ff8a1f}
+.kids-root .play-growth-branch[data-skill="read"]{background:#22b573}
+.kids-root .play-growth-branch[data-skill="write"]{background:#7b3fe4}
+.kids-root :is(.kids-book-dialog,.kids-room-dialog){background:#2c2a4a;color:#fff;border-color:#3a3760}
+.kids-root :is(.kids-book-frame,.kids-trace-pad,.kids-picture){background:#fff}
+.kids-root .kids-record{background:#ff4f8b;color:#fff}
+.kids-root .kids-journey-node:not([data-state="done"]):not([data-state="current"]){background:#3a3760;color:#fff}
+.kids-root .play-growth-branch *{color:#fff}
+.kids-root :is(.kids-answer,.play-open-room,.play-duo-half) :is(.kids-card-art,.kids-figure,img){background:transparent}
