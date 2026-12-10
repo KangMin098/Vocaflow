@@ -1017,3 +1017,7 @@ html[data-reduced-motion=on] .kids-root .play-game-named[data-pick]{animation:no
 @keyframes play-beat-ring{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.18)}}
 @media (prefers-reduced-motion:reduce){.kids-root .play-chant-beat::after{animation:none;opacity:.6}}
 html[data-reduced-motion=on] .kids-root .play-chant-beat::after{animation:none;opacity:.6}
+
+/* 비교 우위 5 (2026-12-11): 낱말 놀이 방 — 직접 그린 방 장면(창밖 하늘·선반·화분·램프·깔개), 방을 더 높게 */
+.kids-root .play-open-room-floor{background:url(/kids/scene/play-room.svg) center 15%/cover no-repeat #7b3fe4;min-height:clamp(380px,56vh,560px)}
+.kids-root .play-open-room-floor::before,.kids-root .play-open-room-floor::after{content:none}

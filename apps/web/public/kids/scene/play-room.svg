@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice">
+  <!-- everyEn Play 낱말 놀이 방 배경(자체 제작 · 2026-12-11): 줄무늬 벽·창밖 하늘·선반·화분·램프·나무 바닥·깔개. 평면 원색만. -->
+  <rect width="1200" height="600" fill="#7b3fe4"/>
+  <g fill="#8a52ea"><rect x="48" width="48" height="330"/><rect x="144" width="48" height="330"/><rect x="240" width="48" height="330"/><rect x="336" width="48" height="330"/><rect x="432" width="48" height="330"/><rect x="528" width="48" height="330"/><rect x="624" width="48" height="330"/><rect x="720" width="48" height="330"/><rect x="816" width="48" height="330"/><rect x="912" width="48" height="330"/><rect x="1008" width="48" height="330"/><rect x="1104" width="48" height="330"/></g>
+  <!-- 창문 -->
+  <rect x="470" y="40" width="260" height="190" rx="22" fill="#fff"/>
+  <rect x="484" y="54" width="232" height="162" rx="12" fill="#5ec8f2"/>
+  <circle cx="660" cy="100" r="26" fill="#ffc93c"/>
+  <path d="M484 190 C540 160 600 170 640 186 C670 176 700 170 716 176 V216 H484Z" fill="#22b573"/>
+  <g fill="#fff"><circle cx="530" cy="96" r="16"/><circle cx="552" cy="90" r="20"/><circle cx="574" cy="98" r="14"/></g>
+  <rect x="596" y="54" width="8" height="162" fill="#fff"/>
+  <path d="M456 40 Q470 140 470 236 H446 Q452 140 440 40Z M744 40 Q730 140 730 236 H754 Q748 140 760 40Z" fill="#ff4f8b"/>
+  <!-- 왼쪽 선반 -->
+  <rect x="110" y="150" width="220" height="16" rx="6" fill="#c97538"/>
+  <rect x="126" y="96" width="22" height="54" rx="4" fill="#ff4f8b"/><rect x="152" y="104" width="20" height="46" rx="4" fill="#ffc93c"/><rect x="176" y="92" width="24" height="58" rx="4" fill="#2f80ed"/><rect x="204" y="108" width="18" height="42" rx="4" fill="#22b573" transform="rotate(10 213 129)"/>
+  <circle cx="290" cy="128" r="22" fill="#ff9f1c"/><path d="M276 126 h28" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <!-- 오른쪽 램프 -->
+  <path d="M960 120 h120 l-26 -70 h-68z" fill="#ffc93c"/><rect x="1014" y="120" width="12" height="200" fill="#fff"/><ellipse cx="1020" cy="324" rx="48" ry="12" fill="#fff"/>
+  <!-- 걸레받이 -->
+  <rect y="330" width="1200" height="14" fill="#fff"/>
+  <!-- 바닥 -->
+  <rect y="344" width="1200" height="256" fill="#d9874a"/>
+  <g fill="#c97538"><rect x="118" y="344" width="4" height="256"/><rect x="242" y="344" width="4" height="256"/><rect x="366" y="344" width="4" height="256"/><rect x="490" y="344" width="4" height="256"/><rect x="614" y="344" width="4" height="256"/><rect x="738" y="344" width="4" height="256"/><rect x="862" y="344" width="4" height="256"/><rect x="986" y="344" width="4" height="256"/><rect x="1110" y="344" width="4" height="256"/></g>
+  <!-- 화분 -->
+  <path d="M88 330 l12 70 h56 l12 -70z" fill="#ff4f8b"/>
+  <g fill="#22b573"><ellipse cx="110" cy="290" rx="18" ry="44" transform="rotate(-20 110 290)"/><ellipse cx="146" cy="286" rx="18" ry="46" transform="rotate(22 146 286)"/><ellipse cx="128" cy="270" rx="16" ry="50"/></g>
+  <!-- 깔개 -->
+  <ellipse cx="600" cy="490" rx="300" ry="70" fill="#c92f66"/>
+  <ellipse cx="600" cy="484" rx="270" ry="58" fill="#ff4f8b"/>
+  <ellipse cx="600" cy="484" rx="200" ry="40" fill="none" stroke="#fff" stroke-width="10"/>
+</svg>
