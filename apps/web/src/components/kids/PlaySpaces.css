@@ -47,3 +47,14 @@
 .play-combo svg { fill: #f5c542; animation: play-combo-pop var(--dur-2, 240ms) var(--ease-out, ease-out); }
 @keyframes play-combo-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .play-combo svg { animation: play-combo-fade var(--dur-2, 240ms) linear; } @keyframes play-combo-fade { from { opacity: 0; } to { opacity: 1; } } }
+
+/* 둘이 함께: 위 판은 맞은편 사람을 위해 180° 회전 */
+.play-duo { display: grid; grid-template-rows: 1fr auto 1fr; gap: 10px; min-height: 70vh; }
+.play-duo-half { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 24px; background: rgba(255, 255, 255, 0.75); }
+.play-duo-half[data-side="top"] { transform: rotate(180deg); }
+.play-duo-half[data-done] { box-shadow: 0 0 0 5px #22b573; }
+.play-duo-choices { display: flex; gap: 12px; }
+.play-duo-choices .kids-answer { min-width: 120px; min-height: 120px; }
+.play-duo-middle { display: flex; align-items: center; justify-content: center; gap: 16px; font-weight: 800; }
+.play-duo-state { min-height: 1.4em; margin: 0; font-weight: 700; word-break: keep-all; }
+.play-duo-done { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #ffc93c; font-size: 1.3rem; font-weight: 800; }

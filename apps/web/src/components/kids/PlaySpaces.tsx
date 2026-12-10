@@ -2,7 +2,7 @@
 'use client'
 /* eslint-disable @next/next/no-img-element -- Published local story art retains its full authored aspect ratio. */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, BookOpen, Check, Ear, Fish, Grid2X2, Heart, Images, Mail, Mic, Music2, Newspaper, Puzzle, RotateCcw, ScanText, AudioLines, BookType, GalleryHorizontal, FolderTree, CircleDot, Blocks, Replace, Shapes, Spline, TextCursorInput, Sparkles, SpellCheck, SpellCheck2, Sun, Volume2, X, Star } from 'lucide-react'
+import { ArrowLeft, BookOpen, Check, Ear, Fish, Grid2X2, Heart, Images, Mail, Mic, Music2, Newspaper, Puzzle, RotateCcw, ScanText, AudioLines, BookType, GalleryHorizontal, FolderTree, CircleDot, Blocks, Replace, Shapes, Spline, TextCursorInput, Sparkles, SpellCheck, SpellCheck2, Sun, Volume2, X, Star, Users } from 'lucide-react'
 import { KidsFigure } from './KidsFigure'
 import { KidsActivityView } from './Activities'
 import { reviewActivity } from './PlayReview'
@@ -12,6 +12,7 @@ import type { KidsActivity, KidsUnit, KidsWord } from './contracts'
 import { projectPlayChantUnits } from '@/lib/play-content/chants'
 import { SIGHT_WORD_LIST, sightPopActivity } from '@/lib/play-content/sight-words'
 import { minimalPairPractice } from '@/lib/play-content/minimal-pairs'
+import { PlayDuoGame } from './PlayDuoGame'
 import { wordSortActivity, letterTilesActivity, missingLetterActivity, oddOneOutActivity, readMatchActivity, sentenceBuildActivity, wordChangeActivity, readPickActivity, rhymeMatchActivity, sceneOrderActivity, sentenceBlankActivity, sentencePictureActivity, spellPickActivity } from '@/lib/play-content/letter-frames'
 import { PlayChantLibrary } from './PlayChantLibrary'
 import { PlayGhostRun, PlayGift } from './PlayGhostRun'
@@ -129,7 +130,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
   const [storyFallback, setStoryFallback] = useState(false), [capturing, setCapturing] = useState(false)
   const [selectedStory, setSelectedStory] = useState<PlayStory | null>(null)
   const capturePending = useRef(false), storyReturn = useRef<HTMLButtonElement | null>(null)
-  const [game, setGame] = useState<'pairs' | 'fishing' | 'bingo' | null>(null)
+  const [game, setGame] = useState<'pairs' | 'fishing' | 'bingo' | 'duo' | null>(null)
   const [letters, setLetters] = useState<{ mode: LetterMode; step: number } | null>(null)
   const [drill, setDrill] = useState<{ mode: DrillMode; step: number } | null>(null)
   const [points, setPoints] = useState(0)
@@ -196,6 +197,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
           { key: 'pairs', group: 'word', name: '짝 뒤집기', label: '짝 뒤집기 놀이', Icon: Images, open: () => { stop(); setGame('pairs') } },
           { key: 'fishing', group: 'word', name: '낱말 낚시', label: '낱말 낚시 놀이', Icon: Fish, open: () => { stop(); setGame('fishing') } },
           { key: 'bingo', group: 'word', name: '그림 빙고', label: '그림 빙고 놀이', Icon: Grid2X2, open: () => { stop(); setGame('bingo') } },
+          ...(uniqueWords.length >= 3 ? [{ key: 'duo', group: 'word' as const, name: '둘이 함께', label: '둘이 마주 앉아 함께 듣고 고르기 놀이', Icon: Users, open: () => { stop(); setGame('duo') } }] : []),
           ...(letterWords.length >= 2 ? [
             { key: 'missing-letter', group: 'letter' as const, name: '빠진 글자', label: '빠진 글자 놀이', Icon: SpellCheck, open: () => openLetter('missing-letter') },
             { key: 'letter-tiles', group: 'letter' as const, name: '글자 타일', label: '글자 타일 놀이', Icon: Puzzle, open: () => openLetter('letter-tiles') },
@@ -206,7 +208,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
           ...(drills ? DRILLS.filter(item => drills[item.mode].length >= item.min).map(item => ({ key: item.mode, group: item.group, name: item.name, label: item.label, Icon: item.Icon, open: () => { stop(); startRun(item.mode); setDrill({ mode: item.mode, step: 0 }); track({ name: 'kids_action', props: { action: 'letter_play_open', activity: item.mode } }) } })) : []),
         ]
         // 오늘의 추천: 안 해 본 놀이 먼저, 다 해 봤으면 내 기록이 가장 낮은 놀이(기록을 남기는 놀이만)
-        const pick = recommendMode(tiles.filter(tile => !['pairs', 'fishing', 'bingo'].includes(tile.key)).map(tile => tile.key))
+        const pick = recommendMode(tiles.filter(tile => !['pairs', 'fishing', 'bingo', 'duo'].includes(tile.key)).map(tile => tile.key))
         const groups = [{ id: 'word', title: '낱말 놀이', sub: 'Words' }, { id: 'letter', title: '글자와 소리', sub: 'Letters' }, { id: 'story', title: '문장과 이야기', sub: 'Stories' }] as const
         return <div className="play-game-menu">{groups.map(group => {
           const list = tiles.filter(tile => tile.group === group.id)
@@ -219,7 +221,8 @@ export function PlaySpaces(props: PlaySpacesProps) {
       })()}
       {kind === 'games' && drill && drills && (drill.step < drills[drill.mode].length ? <div className="kids-world kids-course play-letter-play" data-scene="listen" data-theme={DRILLS.find(item => item.mode === drill.mode)?.group ?? 'story'} data-combo={combo >= 5 ? 'hot' : combo >= 3 ? 'warm' : undefined}><PlayRunBar name={DRILLS.find(item => item.mode === drill.mode)?.name ?? ""} step={drill.step} total={drills[drill.mode].length} got={points} /><PlayCombo count={combo} /><KidsActivityView key={`${drill.mode}-${drill.step}`} activity={fit(drills[drill.mode][drill.step])} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setDrill({ ...drill, step: drill.step + 1 }) }} /></div> : <PlayGhostRun mode={drill.mode} run={{ got: points, total: drills[drill.mode].length }} done="다 했어요!" play={play} next={nextAfter(drill.mode)} onAgain={() => { stop(); startRun(drill.mode); setDrill({ mode: drill.mode, step: 0 }) }} />)}
       {kind === 'games' && letters && (letters.step < runWords.length ? <div className="kids-world kids-course play-letter-play" data-scene="listen" data-theme="letter" data-combo={combo >= 5 ? 'hot' : combo >= 3 ? 'warm' : undefined}><PlayRunBar name={LETTER_NAMES[letters.mode]} step={letters.step} total={runWords.length} got={points} /><PlayCombo count={combo} /><KidsActivityView key={`${letters.mode}-${letters.step}`} activity={fit(letterPractice(letters.mode, runWords[letters.step], letters.step, knownWords, uniqueWords))} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setLetters({ ...letters, step: letters.step + 1 }) }} /></div> : <PlayGhostRun mode={letters.mode} run={{ got: points, total: runWords.length }} done="다 만들었어요!" play={play} next={nextAfter(letters.mode)} onAgain={() => { stop(); startRun(letters.mode); setLetters({ mode: letters.mode, step: 0 }) }} />)}
-      {kind === 'games' && game && uniqueWords.length >= 2 && <ExposureGame key={game} kind={game} words={uniqueWords.slice(0, 4)} play={play} />}
+      {kind === 'games' && game === 'duo' && <PlayDuoGame words={uniqueWords} play={play} />}
+      {kind === 'games' && game && game !== 'duo' && uniqueWords.length >= 2 && <ExposureGame key={game} kind={game} words={uniqueWords.slice(0, 4)} play={play} />}
       {kind === 'stickers' && <div className="play-space-cards play-sticker-pages" aria-label="끝낸 유닛에서 받은 스티커">{Array.from(new Set(completedUnitIds)).map((id, index) => <div className="play-space-sticker" key={id} aria-label={`${index + 1}번째 유닛 스티커`} data-unit={id}>{index % 3 === 0 ? <Sun size={85} /> : index % 3 === 1 ? <Heart size={85} /> : <Sparkles size={85} />}</div>)}{completedUnitIds.length === 0 && <div className="play-space-empty play-empty-card" role="status" aria-label="코스를 만나며 스티커를 모아요">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kids/pip-happy-v2.webp" alt="" width={120} height={120} /><span className="play-empty-slots" aria-hidden="true"><Sun size={44} /><Heart size={44} /><Sparkles size={44} /></span><span className="play-empty-line break-keep" aria-hidden="true">유닛을 끝내면 스티커가 생겨요</span><span className="kids-sr">아직 받은 유닛 스티커가 없어요.</span></div>}</div>}
       {kind === 'stickers' && <PlayGiftShelf play={play} />}
       {kind === 'inbox' && <div className="play-space-cards">{praise.map(item => { const seen = !!item.openedAt || opened.includes(item.id); const Picture = item.kind === 'sun' ? Sun : item.kind === 'heart' ? Heart : Sparkles; return <button className="play-space-card play-mail" data-opened={seen} data-kind={item.kind} key={item.id} aria-label={`${seen ? '다시 보는' : '새'} 칭찬 편지`} disabled={opening !== null} aria-busy={opening === item.id} onClick={() => void openMail(item)}>{seen ? <Picture size={90} /> : <Mail size={90} />}{seen && <Check size={28} />}{!item.openedAt && opened.includes(item.id) && <PlayBurst pieces={12} />}</button> })}{praise.length === 0 && <div className="play-space-empty play-empty-card" role="status" aria-label="아직 도착한 편지가 없어요">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kids/pip-listening-v2.webp" alt="" width={120} height={120} /><span className="play-empty-slots" aria-hidden="true"><Mail size={44} /><Heart size={44} /></span><span className="play-empty-line break-keep" aria-hidden="true">칭찬 편지를 기다려요</span><span className="kids-sr">아직 도착한 칭찬 편지가 없어요.</span></div>}{mailError && <p className="kids-sr" role="alert">편지를 열지 못했어요. 같은 편지를 다시 눌러요.</p>}</div>}
