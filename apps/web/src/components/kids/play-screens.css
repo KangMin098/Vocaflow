@@ -892,3 +892,11 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 .kids-root .play-game-menu:not([data-all])>.play-game-all{justify-self:center}
 .kids-root .play-game-menu:not([data-all]) :is(.play-game-group,.play-game-group .play-space-cards){display:contents}
 .kids-root .play-game-menu:not([data-all]) .play-game-group-title{display:none}
+
+/* 디자인 루프 Cycle 4: 홈 글 줄이기 · 고르기 장면 · 빈 공간 */
+.kids-root .play-growth-cando li:nth-child(n+2){display:none}
+.kids-root .play-growth-cando li{font-family:var(--font-kids-display);font-size:1.2rem;font-weight:400}
+.kids-root .play-growth-days-text{font-family:var(--font-kids-display);font-size:1.15rem}
+.kids-root .play-letter-play .kids-choices{align-items:center;min-height:52vh}
+.kids-root .play-letter-play .kids-choices .kids-answer{min-height:220px;box-shadow:0 10px 0 #cfc8e3}
+.kids-root .play-letter-play .kids-spelling .play-paper-word{font-size:clamp(3rem,6vw,4.6rem)}
