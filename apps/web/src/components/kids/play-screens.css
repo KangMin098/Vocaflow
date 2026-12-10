@@ -927,3 +927,6 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 /* 루프 7 — 두 편 색 구분: 위(맞은편) 주황, 아래(나) 파랑 */
 .kids-root .play-duo-half[data-side=top]{background:#ff8a1f;box-shadow:0 10px 0 #c96510}
 .kids-root .play-duo-middle :is(button,.kids-button){background:#fff;color:#2c2a4a}
+/* 루프 8 — 공간 판이 화면 높이를 다 채우고, 스티커 판은 가운데 큰 진열 */
+.kids-root .play-space{min-height:100%;box-sizing:border-box}
+.kids-root .play-sticker-pages{padding:24px 8px 40px;justify-content:center}
