@@ -2,7 +2,7 @@
 'use client'
 // 열린 놀이 방(설계 A2): 끝낸 유닛에서 배운 낱말의 소품만 방에 놓는다. 놓인 소품을 누르면 그 낱말을 소리로 말한다.
 // 점수·정답이 없는 쉬는 놀이이고 숙달에는 넣지 않는다. 자유 놀이 시간(canFree) 안의 놀이터에서만 열린다.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Eraser } from 'lucide-react'
 import type { KidsUnit, KidsWord } from './contracts'
 import { KidsFigure as Figure } from './KidsFigure'
@@ -15,9 +15,17 @@ export function roomWords(words: readonly KidsWord[], units: readonly KidsUnit[]
   return [...new Map(words.filter(word => learned.has(word.word)).map(word => [word.word, word])).values()]
 }
 
-export function PlayOpenRoom({ words, play }: { words: readonly KidsWord[]; play: (src: string) => void }) {
-  const [placed, setPlaced] = useState<{ id: number; word: KidsWord }[]>([])
-  const [nextId, setNextId] = useState(0)
+const roomKey = (childId: string) => `everyen-play-open-room:${childId}`
+/** 놓은 낱말 순서를 아이별로 기기에 둔다(설계 7-4 F1). 지금 배운 낱말에 없는 것은 버린다. */
+export function readRoom(childId: string, words: readonly KidsWord[]): KidsWord[] {
+  try { const raw = JSON.parse(localStorage.getItem(roomKey(childId)) ?? '[]'); return Array.isArray(raw) ? raw.flatMap(id => { const word = words.find(item => item.word === id); return word ? [word] : [] }).slice(0, ROOM_MAX_PROPS) : [] } catch { return [] }
+}
+function writeRoom(childId: string, placed: readonly KidsWord[]) { try { localStorage.setItem(roomKey(childId), JSON.stringify(placed.map(word => word.word))) } catch { /* 저장 못 하면 이번만 놓인다 */ } }
+
+export function PlayOpenRoom({ words, play, childId }: { words: readonly KidsWord[]; play: (src: string) => void; childId?: string }) {
+  const [placed, setPlaced] = useState<{ id: number; word: KidsWord }[]>(() => childId ? readRoom(childId, words).map((word, id) => ({ id, word })) : [])
+  const [nextId, setNextId] = useState(ROOM_MAX_PROPS)
+  useEffect(() => { if (childId) writeRoom(childId, placed.map(item => item.word)) }, [childId, placed])
   if (!words.length) return <p className="play-space-empty break-keep" role="status">유닛을 끝내면 배운 낱말 소품이 생겨요.</p>
   function place(word: KidsWord) {
     play(word.audio)

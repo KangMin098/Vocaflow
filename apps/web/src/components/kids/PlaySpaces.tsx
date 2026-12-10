@@ -12,6 +12,7 @@ import type { KidsActivity, KidsUnit, KidsWord } from './contracts'
 import { projectPlayChantUnits } from '@/lib/play-content/chants'
 import { SIGHT_WORD_LIST, sightPopActivity } from '@/lib/play-content/sight-words'
 import { caseMatchPractice } from '@/lib/play-content/case-match'
+import { orderByInterest, readInterests } from '@/lib/play-content/interests'
 import { learnedListenPractice, minimalPairPractice, soundComparePractice } from '@/lib/play-content/minimal-pairs'
 import { PlayDuoGame } from './PlayDuoGame'
 import { PlayOpenRoom, roomWords } from './PlayOpenRoom'
@@ -32,7 +33,7 @@ import type { PlayMagazine } from '@/app/kids/_data/magazine'
 import './play-magazine.css'
 
 export type PlaySpaceKind = 'theater' | 'chant' | 'words' | 'games' | 'stickers' | 'inbox'
-export interface PlaySpacesProps { kind: PlaySpaceKind; stories?: readonly PlayStory[]; words: KidsWord[]; units?: KidsUnit[]; currentUnitId?: string | null; books: PlayLibraryBook[]; completedUnitIds: string[]; praise: PlayPraise[]; play: (src: string) => void; stop: () => void; onClose: () => void; onOpenPraise?: (id: string) => Promise<void>; audioRecovery?: ReactNode; magazine?: PlayMagazine; onMagazine?: () => void; playingAudio?: string | null; audioPosition?: () => number; focusSkill?: Skill | null }
+export interface PlaySpacesProps { kind: PlaySpaceKind; stories?: readonly PlayStory[]; words: KidsWord[]; units?: KidsUnit[]; currentUnitId?: string | null; books: PlayLibraryBook[]; completedUnitIds: string[]; praise: PlayPraise[]; play: (src: string) => void; stop: () => void; onClose: () => void; onOpenPraise?: (id: string) => Promise<void>; audioRecovery?: ReactNode; magazine?: PlayMagazine; onMagazine?: () => void; playingAudio?: string | null; audioPosition?: () => number; focusSkill?: Skill | null; childId?: string }
 /** 사전 예문: 이 낱말이 나오는 책 쪽(그림 + 낭독 소리), 서로 다른 책에서 최대 2쪽. */
 export function wordBookPages(books: readonly PlayLibraryBook[], word: string, limit = 2): { key: string; image: string; imageAlt: string; audio: string }[] {
   const pages: { key: string; image: string; imageAlt: string; audio: string }[] = []
@@ -154,7 +155,8 @@ export function PlaySpaces(props: PlaySpacesProps) {
   const pending = useRef(false), epoch = useRef(0)
   const callbacks = useRef({ stop, onOpenPraise }); callbacks.current = { stop, onOpenPraise }
   useEffect(() => { const element = dialog.current; element?.showModal(); return () => { epoch.current += 1; element?.close(); callbacks.current.stop() } }, [])
-  const uniqueWords = Array.from(new Map(words.map(item => [item.word, item])).values())
+  // 관심사 낱말을 앞으로(설계 7-4 P3') — 빼지 않고 순서만. 보호자가 고른 관심사는 아이별 기기 저장.
+  const uniqueWords = orderByInterest(Array.from(new Map(words.map(item => [item.word, item])).values()), item => [item.word], props.childId ? readInterests(props.childId) : [])
   // 놀이터 글자 놀이: 3~5글자 낱말 최대 5개. 기록·별·숙달 없음(다른 놀이와 같은 노출 연습).
   // 글자 놀이는 끝낸 유닛에서 배운 낱말을 먼저 쓴다(설계 7-4 W1) — 모자라면 다른 낱말로 채운다.
   const learnedIds = new Set(roomWords(uniqueWords, props.units, completedUnitIds).map(item => item.word))
@@ -233,7 +235,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
       {kind === 'games' && drill && drills && (drill.step < drills[drill.mode].length ? <div className="kids-world kids-course play-letter-play" data-scene="listen" data-theme={DRILLS.find(item => item.mode === drill.mode)?.group ?? 'story'} data-combo={combo >= 5 ? 'hot' : combo >= 3 ? 'warm' : undefined}><PlayRunBar name={DRILLS.find(item => item.mode === drill.mode)?.name ?? ""} step={drill.step} total={drills[drill.mode].length} got={points} /><PlayCombo count={combo} /><KidsActivityView key={`${drill.mode}-${drill.step}`} activity={fit(drills[drill.mode][drill.step])} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setDrill({ ...drill, step: drill.step + 1 }) }} /></div> : <PlayGhostRun mode={drill.mode} run={{ got: points, total: drills[drill.mode].length }} done="다 했어요!" play={play} next={nextAfter(drill.mode)} onAgain={() => { stop(); startRun(drill.mode); setDrill({ mode: drill.mode, step: 0 }) }} />)}
       {kind === 'games' && letters && (letters.step < runWords.length ? <div className="kids-world kids-course play-letter-play" data-scene="listen" data-theme="letter" data-combo={combo >= 5 ? 'hot' : combo >= 3 ? 'warm' : undefined}><PlayRunBar name={LETTER_NAMES[letters.mode]} step={letters.step} total={runWords.length} got={points} /><PlayCombo count={combo} /><KidsActivityView key={`${letters.mode}-${letters.step}`} activity={fit(letterPractice(letters.mode, runWords[letters.step], letters.step, knownWords, uniqueWords))} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setLetters({ ...letters, step: letters.step + 1 }) }} /></div> : <PlayGhostRun mode={letters.mode} run={{ got: points, total: runWords.length }} done="다 만들었어요!" play={play} next={nextAfter(letters.mode)} onAgain={() => { stop(); startRun(letters.mode); setLetters({ mode: letters.mode, step: 0 }) }} />)}
       {kind === 'games' && game === 'duo' && <PlayDuoGame words={uniqueWords} play={play} />}
-      {kind === 'games' && game === 'open-room' && <PlayOpenRoom words={roomWords(uniqueWords, props.units, completedUnitIds)} play={play} />}
+      {kind === 'games' && game === 'open-room' && <PlayOpenRoom words={roomWords(uniqueWords, props.units, completedUnitIds)} play={play} childId={props.childId} />}
       {kind === 'games' && game && game !== 'duo' && game !== 'open-room' && uniqueWords.length >= 2 && <ExposureGame key={game} kind={game} words={uniqueWords.slice(0, 4)} play={play} />}
       {kind === 'stickers' && <div className="play-space-cards play-sticker-pages" aria-label="끝낸 유닛에서 받은 스티커">{Array.from(new Set(completedUnitIds)).map((id, index) => <div className="play-space-sticker" key={id} aria-label={`${index + 1}번째 유닛 스티커`} data-unit={id}>{index % 3 === 0 ? <Sun size={85} /> : index % 3 === 1 ? <Heart size={85} /> : <Sparkles size={85} />}</div>)}{completedUnitIds.length === 0 && <div className="play-space-empty play-empty-card" role="status" aria-label="코스를 만나며 스티커를 모아요">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kids/pip-happy-v2.webp" alt="" width={120} height={120} /><span className="play-empty-slots" aria-hidden="true"><Sun size={44} /><Heart size={44} /><Sparkles size={44} /></span><span className="play-empty-line break-keep" aria-hidden="true">유닛을 끝내면 스티커가 생겨요</span><span className="kids-sr">아직 받은 유닛 스티커가 없어요.</span></div>}</div>}
       {kind === 'stickers' && <PlayGiftShelf play={play} />}

@@ -3,7 +3,7 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { PlayOpenRoom, roomWords, ROOM_MAX_PROPS } from '../PlayOpenRoom'
+import { PlayOpenRoom, readRoom, roomWords, ROOM_MAX_PROPS } from '../PlayOpenRoom'
 import type { KidsUnit } from '../contracts'
 import { PLAY_WORDS } from '@/lib/play-content/words'
 
@@ -36,5 +36,20 @@ describe('열린 놀이 방', () => {
     expect(btn(`${dog.ko} 방에 놓기`).disabled).toBe(true)
     await act(async () => btn('소품 모두 치우기').click())
     expect(btn('방에 놓인 소품 0개')).toBeTruthy()
+  })
+})
+
+describe('놀이 방 기기 저장', () => {
+  beforeEach(() => localStorage.clear())
+  it('remembers placed props per child and drops words no longer learned', async () => {
+    const [cat, dog] = words
+    await act(async () => root.render(<PlayOpenRoom words={[cat, dog]} play={vi.fn()} childId="kid-a" />))
+    await act(async () => btn(`${dog.ko} 방에 놓기`).click())
+    expect(JSON.parse(localStorage.getItem('everyen-play-open-room:kid-a')!)).toEqual(['dog'])
+    expect(readRoom('kid-a', [cat]).length).toBe(0)
+    expect(readRoom('kid-b', [cat, dog]).length).toBe(0)
+    await act(async () => root.unmount()); root = createRoot(host)
+    await act(async () => root.render(<PlayOpenRoom words={[cat, dog]} play={vi.fn()} childId="kid-a" />))
+    expect(btn('방에 놓인 소품 1개')).toBeTruthy()
   })
 })
