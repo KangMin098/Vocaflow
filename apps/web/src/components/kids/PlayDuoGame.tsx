@@ -3,7 +3,7 @@
 // 둘이 함께(설계 T4): 패드를 가운데 두고 마주 앉아 같은 소리를 듣고 각자 그림을 고른다. 위쪽 판은 180° 돌려 맞은편 사람이 본다.
 // 경쟁 점수 없음 — 둘 다 맞히면 함께 별 하나(협동). 형제·보호자와 듣기·낱말 말하기를 나누는 놀이이고 숙달에는 넣지 않는다.
 import { useEffect, useState } from 'react'
-import { Ear, Star } from 'lucide-react'
+import { Ear, Mic, Star } from 'lucide-react'
 import type { KidsWord } from './contracts'
 import { KidsFigure as Figure } from './KidsFigure'
 import { sfx } from '@/lib/play-content/sfx'
@@ -32,16 +32,20 @@ export function PlayDuoGame({ words, play }: { words: readonly KidsWord[]; play:
   const [right, setRight] = useState<Record<Side, boolean>>({ top: false, bottom: false })
   const [miss, setMiss] = useState<Record<Side, boolean>>({ top: false, bottom: false })
   const [stars, setStars] = useState(0)
+  // 말하고 고르기(설계 7-4 K2): 위쪽 사람이 그림을 보고 영어로 말하고, 아래쪽 사람이 듣고 고른다. 소리는 저절로 나오지 않는다.
+  const [mode, setMode] = useState<'listen' | 'speak'>('listen')
   const current = rounds[round]
-  useEffect(() => { if (current) play(current.target.audio) }, [current, play])
+  useEffect(() => { if (current && mode === 'listen') play(current.target.audio) }, [current, play, mode])
   useEffect(() => {
-    if (!right.top || !right.bottom) return
+    if ((mode === 'listen' && !right.top) || !right.bottom) return
     sfx('star'); setStars(count => count + 1)
     const timer = setTimeout(() => { setRound(value => value + 1); setRight({ top: false, bottom: false }); setMiss({ top: false, bottom: false }) }, 900)
     return () => clearTimeout(timer)
-  }, [right])
+  }, [right, mode])
   if (!rounds.length) return null
-  const sizes = <div className="play-duo-sizes" role="group" aria-label="몇 판 할까요">{DUO_ROUND_CHOICES.map(count => <button key={count} type="button" className="kids-button" aria-pressed={size === count} aria-label={`${count}판 하기`} onClick={() => { setSize(count); setRound(0); setStars(0); setRight({ top: false, bottom: false }); setMiss({ top: false, bottom: false }) }}>{count}</button>)}</div>
+  const restart = () => { setRound(0); setStars(0); setRight({ top: false, bottom: false }); setMiss({ top: false, bottom: false }) }
+  const modes = <div className="play-duo-sizes" role="group" aria-label="어떻게 놀까요"><button type="button" className="kids-button" aria-pressed={mode === 'listen'} aria-label="둘이 듣고 고르기" onClick={() => { setMode('listen'); restart() }}><Ear aria-hidden /></button><button type="button" className="kids-button" aria-pressed={mode === 'speak'} aria-label="한 사람이 말하고 고르기" onClick={() => { setMode('speak'); restart() }}><Mic aria-hidden /></button></div>
+  const sizes = <>{modes}<div className="play-duo-sizes" role="group" aria-label="몇 판 할까요">{DUO_ROUND_CHOICES.map(count => <button key={count} type="button" className="kids-button" aria-pressed={size === count} aria-label={`${count}판 하기`} onClick={() => { setSize(count); restart() }}>{count}</button>)}</div></>
   if (!current) return <div className="play-duo-done" role="status"><Star size={72} fill="currentColor" aria-hidden /><p>둘이 함께 별 {stars}개! 서로 칭찬해 줘요.</p>{sizes}</div>
   function pick(side: Side, word: KidsWord) {
     if (right[side]) return
@@ -50,12 +54,17 @@ export function PlayDuoGame({ words, play }: { words: readonly KidsWord[]; play:
   }
   const half = (side: Side) => <div className="play-duo-half" data-side={side} data-done={right[side] || undefined} role="group" aria-label={side === 'top' ? '맞은편 사람 판' : '내 판'}>
     <div className="play-duo-choices">{current[side].map(word => <button key={word.word} type="button" className="kids-answer" disabled={right[side]} aria-label={`${word.ko} 고르기`} onClick={() => pick(side, word)}><Figure word={word} size={110} /></button>)}</div>
-    <p className="play-duo-state" aria-live="polite">{right[side] ? '맞혔어요! 친구를 기다려요' : miss[side] ? '다시 들어 볼까요?' : ''}</p>
+    <p className="play-duo-state" aria-live="polite">{right[side] ? (mode === 'speak' ? '맞혔어요!' : '맞혔어요! 친구를 기다려요') : miss[side] ? (mode === 'speak' ? '한 번 더 말해 달라고 해요' : '다시 들어 볼까요?') : ''}</p>
   </div>
-  return <div className="play-duo">
-    {half('top')}
+  const speaker = <div className="play-duo-half play-duo-speaker" data-side="top" role="group" aria-label="말하는 사람 판">
+    <Figure word={current.target} size={150} />
+    <p className="play-duo-state">이 그림을 영어로 말해 주세요</p>
+    <button type="button" className="kids-button" aria-label="말할 낱말 몰래 듣기" onClick={() => play(current.target.audio)}><Ear aria-hidden /></button>
+  </div>
+  return <div className="play-duo" data-mode={mode}>
+    {mode === 'speak' ? speaker : half('top')}
     <div className="play-duo-middle">
-      <button type="button" className="kids-button" aria-label="소리 다시 듣기" onClick={() => play(current.target.audio)}><Ear size={40} aria-hidden /></button>
+      {mode === 'listen' && <button type="button" className="kids-button" aria-label="소리 다시 듣기" onClick={() => play(current.target.audio)}><Ear size={40} aria-hidden /></button>}
       {round === 0 && !right.top && !right.bottom && sizes}
       <span aria-label={`함께 모은 별 ${stars}개`}><Star fill="currentColor" aria-hidden /> {stars} · {round + 1}/{rounds.length}</span>
     </div>
