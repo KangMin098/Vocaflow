@@ -36,4 +36,11 @@ describe('둘이 함께', () => {
     await act(async () => { vi.advanceTimersByTime(1000) })
     expect(play).toHaveBeenLastCalledWith(PLAY_WORDS.dog.audio)
   })
+  it('lets the pair choose how many rounds and restarts', async () => {
+    await act(async () => root.render(<PlayDuoGame words={words} play={vi.fn()} />))
+    expect(host.textContent).toContain('1/4')
+    await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="3판 하기"]')!.click())
+    expect(host.textContent).toContain('1/3')
+    expect(host.querySelector('[aria-label="3판 하기"]')!.getAttribute('aria-pressed')).toBe('true')
+  })
 })

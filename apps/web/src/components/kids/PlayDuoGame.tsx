@@ -23,8 +23,11 @@ export function duoRounds(words: readonly KidsWord[], rounds = DUO_ROUNDS): { ta
 }
 
 type Side = 'top' | 'bottom'
+export const DUO_ROUND_CHOICES = [3, 5, 8] as const
 export function PlayDuoGame({ words, play }: { words: readonly KidsWord[]; play: (src: string) => void }) {
-  const rounds = duoRounds(words)
+  // 판 수 고르기(설계 7-4 F2): 처음엔 5판, 둘이 3·5·8 중 바꿀 수 있다(시작 전·끝난 뒤).
+  const [size, setSize] = useState(DUO_ROUNDS)
+  const rounds = duoRounds(words, size)
   const [round, setRound] = useState(0)
   const [right, setRight] = useState<Record<Side, boolean>>({ top: false, bottom: false })
   const [miss, setMiss] = useState<Record<Side, boolean>>({ top: false, bottom: false })
@@ -38,7 +41,8 @@ export function PlayDuoGame({ words, play }: { words: readonly KidsWord[]; play:
     return () => clearTimeout(timer)
   }, [right])
   if (!rounds.length) return null
-  if (!current) return <div className="play-duo-done" role="status"><Star size={72} fill="currentColor" aria-hidden /><p>둘이 함께 별 {stars}개! 서로 칭찬해 줘요.</p></div>
+  const sizes = <div className="play-duo-sizes" role="group" aria-label="몇 판 할까요">{DUO_ROUND_CHOICES.map(count => <button key={count} type="button" className="kids-button" aria-pressed={size === count} aria-label={`${count}판 하기`} onClick={() => { setSize(count); setRound(0); setStars(0); setRight({ top: false, bottom: false }); setMiss({ top: false, bottom: false }) }}>{count}</button>)}</div>
+  if (!current) return <div className="play-duo-done" role="status"><Star size={72} fill="currentColor" aria-hidden /><p>둘이 함께 별 {stars}개! 서로 칭찬해 줘요.</p>{sizes}</div>
   function pick(side: Side, word: KidsWord) {
     if (right[side]) return
     if (word.word === current.target.word) { setRight(value => ({ ...value, [side]: true })); setMiss(value => ({ ...value, [side]: false })) }
@@ -52,6 +56,7 @@ export function PlayDuoGame({ words, play }: { words: readonly KidsWord[]; play:
     {half('top')}
     <div className="play-duo-middle">
       <button type="button" className="kids-button" aria-label="소리 다시 듣기" onClick={() => play(current.target.audio)}><Ear size={40} aria-hidden /></button>
+      {round === 0 && !right.top && !right.bottom && sizes}
       <span aria-label={`함께 모은 별 ${stars}개`}><Star fill="currentColor" aria-hidden /> {stars} · {round + 1}/{rounds.length}</span>
     </div>
     {half('bottom')}

@@ -65,3 +65,5 @@
 .play-open-room-clear { position: absolute; top: 10px; right: 10px; }
 .play-open-room-tray { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .play-open-room-tray button { min-width: 44px; min-height: 44px; }
+.play-duo-sizes { display: flex; gap: 8px; justify-content: center; }
+.play-duo-sizes button[aria-pressed="true"] { box-shadow: 0 0 0 4px #ffd45f; }
