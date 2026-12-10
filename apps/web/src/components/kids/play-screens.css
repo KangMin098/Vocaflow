@@ -1021,3 +1021,14 @@ html[data-reduced-motion=on] .kids-root .play-chant-beat::after{animation:none;o
 /* 비교 우위 5 (2026-12-11): 낱말 놀이 방 — 직접 그린 방 장면(창밖 하늘·선반·화분·램프·깔개), 방을 더 높게 */
 .kids-root .play-open-room-floor{background:url(/kids/scene/play-room.svg) center 15%/cover no-repeat #7b3fe4;min-height:clamp(380px,56vh,560px)}
 .kids-root .play-open-room-floor::before,.kids-root .play-open-room-floor::after{content:none}
+
+/* 비교 우위 6 (2026-12-11): 따라 말하기 — 녹음 전에는 마이크가 주인공(분홍 큰 원 + 맥박 고리), 「다음」은 보조. 녹음 뒤에는 다음이 노랗게 살아난다 */
+.kids-root .kids-repeat-scene .kids-record{position:relative;min-width:120px;min-height:120px;border-radius:50%;background:#ff4f8b;color:#fff;box-shadow:0 8px 0 #c92f66}
+.kids-root .kids-repeat-scene:not([data-recorded]) .kids-record::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:5px solid #ff4f8b;animation:play-beat-ring 1.3s ease-out infinite;pointer-events:none}
+.kids-root .kids-repeat-scene:not([data-recorded]) .kids-next{min-width:72px;min-height:72px;background:#ffffff26;color:#fff;box-shadow:none}
+.kids-root .kids-repeat-scene .kids-tools{align-items:center;gap:20px}
+@media (prefers-reduced-motion:reduce){.kids-root .kids-repeat-scene .kids-record::after{animation:none;opacity:.6}}
+html[data-reduced-motion=on] .kids-root .kids-repeat-scene .kids-record::after{animation:none;opacity:.6}
+.kids-root .kids-repeat-scene .kids-tools>.kids-button.kids-record{width:128px;height:128px;min-width:128px;min-height:128px;border-radius:50%}
+.kids-root .kids-repeat-scene>.kids-picture{transform:scale(1.25);transform-origin:center bottom;margin-bottom:28px}
+.kids-root .kids-repeat-scene .kids-tools>.kids-button.kids-record{border-radius:50%!important}.kids-root .kids-repeat-scene .kids-record svg{width:56px;height:56px}
