@@ -786,3 +786,28 @@ html[data-reduced-motion=on] .kids-root :is(.play-exposure-cards > .kids-answer,
 .kids-root .play-growth-branch[data-skill="read"]{box-shadow:0 6px 0 #158552}
 .kids-root .play-growth-branch[data-skill="write"]{box-shadow:0 6px 0 #5526ad}
 .kids-root .play-open-room-floor{box-shadow:inset 0 -10px 0 #1d5fb8}
+
+/* 디자인 비교 개선(2026-12-10 · 토도영어·Khan Kids·Duolingo ABC 대비): 판 위 흰 타일 + 꽉 찬 원색 아이콘 원 + 굵은 큰 이름 */
+.kids-root .play-space .play-game-group .play-space-card.play-game-named{background:#fff;background-image:none;color:#2c2a4a;align-items:center;justify-content:center;text-align:center;min-height:150px;gap:10px;border:0;border-radius:24px;box-shadow:0 8px 0 var(--tile-base,#cfc8e3)}
+.kids-root .play-game-named::before{display:none}
+.kids-root .play-game-group[data-group=word]{--tile:#ff4f8b;--tile-base:#c92f66}
+.kids-root .play-game-group[data-group=letter]{--tile:#2f80ed;--tile-base:#1d5fb8}
+.kids-root .play-game-group[data-group=story]{--tile:#22b573;--tile-base:#158552}
+.kids-root .play-space .play-game-named>svg{width:46px;height:46px;padding:14px;border-radius:50%;background:var(--tile);color:#fff;stroke-width:2.6;box-shadow:inset 0 -5px 0 #00000026}
+.kids-root .play-game-name{font-size:1.15rem;font-weight:900;line-height:1.2;color:#2c2a4a;letter-spacing:-.01em}
+.kids-root .play-game-last{color:#6b6590;font-weight:800}
+.kids-root .play-game-group-title{font-size:1.5rem}
+
+/* 낱말 놀이 방: 그림 없이 CSS로 방 장면(창문·걸레받이·러그) */
+.kids-root .play-open-room-floor{background:
+  radial-gradient(ellipse 22% 7% at 50% 86%,#ff4f8b 0 98%,transparent 100%),
+  linear-gradient(#3a3760 0 55%,#ffc93c 55% 56.5%,#2f80ed 56.5%);
+  box-shadow:inset 0 -10px 0 #1d5fb8}
+.kids-root .play-open-room-floor::before{content:"";position:absolute;top:22px;left:50%;width:150px;height:110px;margin-left:-75px;border:8px solid #fff;border-radius:18px;background:linear-gradient(90deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(#1fb5c9,#7fd8e4);pointer-events:none}
+.kids-root .play-open-room-prop{position:relative;z-index:1;background:#fff;border-radius:22px;box-shadow:0 7px 0 #cfc8e3}
+
+/* 홈 나무: 아이 화면 글 밀도 낮추기 — 보조 문장은 작게, 할 수 있게 된 것은 칩으로 */
+.kids-root .play-growth-note{font-size:.8rem;opacity:.7}
+.kids-root .play-growth-cando{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.kids-root .play-growth-cando li{padding:8px 14px;border-radius:999px;background:#fff;color:#2c2a4a;font-weight:800;box-shadow:0 4px 0 #cfc8e3}
+.kids-root .play-growth-stage{font-weight:800;opacity:.95}
