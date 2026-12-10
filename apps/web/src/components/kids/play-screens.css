@@ -949,3 +949,8 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 .kids-root .kids-course[data-scene=repeat] .kids-repeat-scene button:not(.kids-prompt){min-width:88px;min-height:88px;border-radius:24px}
 /* 루프 11 — 이야기 표지 제목 아이 크기 */
 .kids-root .play-story-cover-title{font-family:var(--font-kids-display),sans-serif;font-size:24px;padding-block:14px}
+/* 루프 12 — 재채점 5.1/10: 낱말이 줄바꿈으로 쪼개지지 않게, 진행 칩 잘림 */
+.kids-root .play-paper-word{white-space:nowrap;display:inline-flex;flex-wrap:nowrap;max-width:100%}
+.kids-root .play-word-label .play-paper-word{font-size:clamp(18px,2.2vw,30px)}
+.kids-root .play-word-pages{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.kids-root .kids-course-header{padding-left:28px}
