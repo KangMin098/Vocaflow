@@ -968,3 +968,10 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
   repeating-linear-gradient(90deg,#d9874a 0 120px,#c97538 120px 124px) 0 100%/100% 42.5% no-repeat,
   repeating-linear-gradient(90deg,#7b3fe4 0 48px,#8a52ea 48px 96px) 0 0/100% 55% no-repeat}
 .kids-root .play-open-room-tray .kids-button{min-width:120px;min-height:120px}
+/* 루프 15 — 챈트: 카드 가운데, 박자 버튼을 큰 주인공으로, 도구·이동 버튼은 아래 한 줄 */
+.kids-root .play-chant-library{display:grid;justify-items:center;gap:20px}
+.kids-root .play-chant .play-exposure-cards{justify-content:center;gap:24px}
+.kids-root .play-chant-beat{min-width:120px;min-height:120px;border-radius:50%;background:#ff8a1f!important;color:#fff;box-shadow:0 10px 0 #c96510;justify-self:center}
+.kids-root .play-chant-beat svg{width:56px;height:56px}
+.kids-root :is(.play-chant-toolbar,.play-chant-navigation){display:flex;justify-content:center;gap:16px;width:100%}
+.kids-root :is(.play-chant-toolbar,.play-chant-navigation) .kids-button{min-width:64px;min-height:64px}
