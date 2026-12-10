@@ -8,6 +8,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
 import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
+import { PlayBuddy } from './PlayBuddy'
 
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
   listen: { label: '듣기', verb: '들었어요', icon: <Ear size={28} aria-hidden /> },
@@ -61,7 +62,7 @@ export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childI
       {Array.from({ length: 7 }, (_, index) => <span key={index} data-on={index < growth.daysThisWeek || undefined} aria-hidden />)}
       <span className="play-growth-days-text" aria-hidden>이번 주 {growth.daysThisWeek}일 · {goalMet ? '이번 주 목표 달성!' : `목표 ${WEEKLY_DAY_GOAL}일`}</span>
     </p>
-    {suggest && <p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} 이번 주는 <b>{SKILL_VIEW[suggest].label}</b> 가지를 키워 볼까요? {SUGGEST_HINT[suggest]}</p>}
+    {suggest && <div className="play-buddy-say"><PlayBuddy size={88} mood="cheer" /><p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} 이번 주는 <b>{SKILL_VIEW[suggest].label}</b> 가지를 키워 볼까요? {SUGGEST_HINT[suggest]}</p></div>}
     {lines.length > 0 && <ul className="play-growth-cando" aria-label="할 수 있게 된 것">{lines.map(line => <li key={line}>{line}</li>)}</ul>}
   </section>
 }

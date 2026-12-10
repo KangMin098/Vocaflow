@@ -181,3 +181,19 @@ describe('three independent exposure games', () => {
     click('달'); click('별'); click('상자'); expect(host.querySelector('[data-finished=true]')).toBeTruthy()
   })
 })
+
+describe('놀이터 첫 화면 오늘의 놀이', () => {
+  it('shows at most four tiles first and opens the rest on request', () => {
+    render(<PlaySpaces {...props} kind="games" />)
+    const tiles = () => Array.from(host.querySelectorAll<HTMLButtonElement>('.play-game-named'))
+    const visible = () => tiles().filter(tile => !tile.hidden).length
+    expect(tiles().length).toBeGreaterThan(4)
+    expect(visible()).toBeGreaterThan(0)
+    expect(visible()).toBeLessThanOrEqual(4)
+    const more = host.querySelector<HTMLButtonElement>('.play-game-all')!
+    expect(more.getAttribute('aria-expanded')).toBe('false')
+    act(() => more.click())
+    expect(visible()).toBe(tiles().length)
+    expect(more.getAttribute('aria-expanded')).toBe('true')
+  })
+})

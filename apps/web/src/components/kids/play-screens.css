@@ -867,3 +867,28 @@ html[data-reduced-motion=on] .kids-root .play-paper-word>span{animation:none!imp
   radial-gradient(ellipse 22% 7% at 50% 86%,#ff4f8b 0 98%,transparent 100%),
   linear-gradient(transparent 0 55%,#ffc93c 55% 56.5%,#2f80ed 56.5%),
   #2c2a4a url(/kids/scene/night-hills.svg) center top/cover no-repeat}
+/* 놀이터 첫 화면: 오늘의 놀이 큰 타일만 + 모두 보기 */
+.kids-root .play-game-menu:not([data-all]) .play-game-group .play-space-cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.kids-root .play-game-menu:not([data-all]) .play-space .play-game-named,.kids-root .play-space .play-game-menu:not([data-all]) .play-game-group .play-space-card.play-game-named{min-height:220px}
+.kids-root .play-game-menu:not([data-all]) .play-game-named>svg{width:84px;height:84px}
+.kids-root .play-game-menu:not([data-all]) .play-game-name{font-size:1.6rem}
+.kids-root .play-game-all{align-self:center;min-height:64px;padding:0 32px;border-radius:999px;background:#ffc93c;color:#2c2a4a;font-family:var(--font-kids-display);font-size:1.4rem;box-shadow:0 6px 0 #c99a1d}
+/* 안내 친구 보보 + 말풍선 */
+.kids-root .play-buddy-say{display:flex;align-items:center;gap:14px}
+.kids-root .play-buddy-say>p{position:relative;margin:0;padding:12px 20px;border-radius:22px;background:#fff;color:#2c2a4a;font-family:var(--font-kids-display);font-size:1.3rem;box-shadow:0 5px 0 #cfc8e3}
+.kids-root .play-buddy-say>p::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.kids-root .play-buddy-say>p b{color:#ff4f8b}
+.kids-root .play-buddy{flex:none;overflow:visible}
+@media(prefers-reduced-motion:no-preference){.kids-root .play-buddy-body{transform-origin:60px 110px;animation:play-buddy-bob 2.4s ease-in-out infinite}}
+@keyframes play-buddy-bob{50%{transform:translateY(-4px) rotate(-2deg)}}
+html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
+.kids-root .play-game-named[hidden]{display:none!important}
+.kids-root .play-game-menu .play-game-all.kids-button{background:#ffc93c;color:#2c2a4a;box-shadow:0 6px 0 #c99a1d}
+.kids-root .play-game-menu>.play-buddy-say .play-buddy{width:120px;height:120px}
+.kids-root .play-buddy-say>p.play-growth-suggest{display:block;flex:1}
+.kids-root .play-buddy-say>p.play-growth-suggest svg{display:none}
+.kids-root .play-space .play-game-menu:not([data-all]){display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;align-content:start}
+.kids-root .play-game-menu:not([data-all])>:is(.play-buddy-say,.play-game-all){grid-column:1/-1}
+.kids-root .play-game-menu:not([data-all])>.play-game-all{justify-self:center}
+.kids-root .play-game-menu:not([data-all]) :is(.play-game-group,.play-game-group .play-space-cards){display:contents}
+.kids-root .play-game-menu:not([data-all]) .play-game-group-title{display:none}

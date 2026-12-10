@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, BookOpen, Check, Ear, Fish, Grid2X2, Heart, Images, Mail, Mic, Music2, Newspaper, Puzzle, RotateCcw, ScanText, AudioLines, BookType, GalleryHorizontal, FolderTree, CircleDot, Blocks, Replace, Shapes, Spline, TextCursorInput, Sparkles, SpellCheck, SpellCheck2, Sun, Volume2, X, Star, Users, Armchair } from 'lucide-react'
 import { KidsFigure } from './KidsFigure'
 import { PaperWord } from './PaperWord'
+import { PlayBuddy } from './PlayBuddy'
 import { KidsActivityView } from './Activities'
 import { reviewActivity } from './PlayReview'
 import { PlayStoryTheater } from './PlayStoryTheater'
@@ -140,6 +141,8 @@ export function PlaySpaces(props: PlaySpacesProps) {
   const [word, setWord] = useState<KidsWord | null>(null)
   const [storyMode, setStoryMode] = useState<'listen' | 'repeat'>('listen')
   const [storyFallback, setStoryFallback] = useState(false), [capturing, setCapturing] = useState(false)
+  // 놀이터 첫 화면은 「오늘의 놀이」 큰 타일 몇 개만(설계 디자인 루프 — 아이 화면 정보 밀도). 나머지는 「모두 보기」로 편다.
+  const [allGames, setAllGames] = useState(false)
   const [selectedStory, setSelectedStory] = useState<PlayStory | null>(null)
   const capturePending = useRef(false), storyReturn = useRef<HTMLButtonElement | null>(null)
   const [learnedOnly, setLearnedOnly] = useState(false)
@@ -228,14 +231,15 @@ export function PlaySpaces(props: PlaySpacesProps) {
         // 오늘의 추천: 안 해 본 놀이 먼저, 다 해 봤으면 내 기록이 가장 낮은 놀이(기록을 남기는 놀이만)
         const pick = recommendForSkill(tiles.filter(tile => !['pairs', 'fishing', 'bingo', 'duo', 'open-room'].includes(tile.key)).map(tile => tile.key), props.focusSkill)
         const groups = [{ id: 'word', title: '낱말 놀이', sub: 'Words' }, { id: 'letter', title: '글자와 소리', sub: 'Letters' }, { id: 'story', title: '문장과 이야기', sub: 'Stories' }] as const
-        return <div className="play-game-menu">{groups.map(group => {
+        const featured = new Set([pick, ...groups.map(group => tiles.find(tile => tile.group === group.id && tile.key !== pick)?.key)].filter((key): key is string => Boolean(key)).slice(0, 4))
+        return <div className="play-game-menu" data-all={allGames || undefined}><div className="play-buddy-say" role="note"><PlayBuddy size={96} /><p className="break-keep">오늘의 놀이예요. 하나 골라 볼까요?</p></div>{groups.map(group => {
           const list = tiles.filter(tile => tile.group === group.id)
           if (!list.length) return null
           return <section key={group.id} className="play-game-group" data-group={group.id} aria-label={group.title}>
             <h3 className="play-game-group-title break-keep">{group.title}<small lang="en">{group.sub}</small></h3>
-            <div className="play-space-cards">{list.map(({ key, name, label, Icon: TileIcon, open }) => <button key={key} className="play-space-card play-game-named" data-pick={key === pick || undefined} aria-label={(() => { const last = readGhost(key); return `${label}${key === pick ? ', 오늘의 추천 놀이' : ''}${last ? `, 지난번 ${last.total}개 중 ${last.got}개` : ''}` })()} onClick={open}>{key === pick && <span className="play-game-pick break-keep" aria-hidden="true">추천!</span>}<TileIcon size={56} aria-hidden="true" /><span className="play-game-name break-keep" aria-hidden="true">{name}</span>{(() => { const last = readGhost(key); return last ? <span className="play-game-last" aria-hidden="true">지난번 {last.got}/{last.total}</span> : null })()}</button>)}</div>
+            <div className="play-space-cards">{list.map(({ key, name, label, Icon: TileIcon, open }) => <button key={key} className="play-space-card play-game-named" hidden={!allGames && !featured.has(key)} data-pick={key === pick || undefined} aria-label={(() => { const last = readGhost(key); return `${label}${key === pick ? ', 오늘의 추천 놀이' : ''}${last ? `, 지난번 ${last.total}개 중 ${last.got}개` : ''}` })()} onClick={open}>{key === pick && <span className="play-game-pick break-keep" aria-hidden="true">추천!</span>}<TileIcon size={56} aria-hidden="true" /><span className="play-game-name break-keep" aria-hidden="true">{name}</span>{(() => { const last = readGhost(key); return last ? <span className="play-game-last" aria-hidden="true">지난번 {last.got}/{last.total}</span> : null })()}</button>)}</div>
           </section>
-        })}</div>
+        })}{tiles.length > featured.size && <button type="button" className="kids-button play-game-all break-keep" aria-expanded={allGames} onClick={() => setAllGames(open => !open)}>{allGames ? '오늘의 놀이만 보기' : `놀이 모두 보기 ${tiles.length}개`}</button>}</div>
       })()}
       {kind === 'games' && drill && drills && (drill.step < drills[drill.mode].length ? <div className="kids-world kids-course play-letter-play" data-scene="listen" data-theme={DRILLS.find(item => item.mode === drill.mode)?.group ?? 'story'} data-combo={combo >= 5 ? 'hot' : combo >= 3 ? 'warm' : undefined}><PlayRunBar name={DRILLS.find(item => item.mode === drill.mode)?.name ?? ""} step={drill.step} total={drills[drill.mode].length} got={points} /><PlayCombo count={combo} /><KidsActivityView key={`${drill.mode}-${drill.step}`} activity={fit(drills[drill.mode][drill.step])} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setDrill({ ...drill, step: drill.step + 1 }) }} /></div> : <PlayGhostRun mode={drill.mode} run={{ got: points, total: drills[drill.mode].length }} done="다 했어요!" play={play} next={nextAfter(drill.mode)} onAgain={() => { stop(); startRun(drill.mode); setDrill({ mode: drill.mode, step: 0 }) }} />)}
       {kind === 'games' && letters && (letters.step < runWords.length ? <div className="kids-world kids-course play-letter-play" data-scene="listen" data-theme="letter" data-combo={combo >= 5 ? 'hot' : combo >= 3 ? 'warm' : undefined}><PlayRunBar name={LETTER_NAMES[letters.mode]} step={letters.step} total={runWords.length} got={points} /><PlayCombo count={combo} /><KidsActivityView key={`${letters.mode}-${letters.step}`} activity={fit(letterPractice(letters.mode, runWords[letters.step], letters.step, knownWords, uniqueWords))} play={play} stopAudio={stop} onComplete={attempt => { stop(); scored(attempt); setLetters({ ...letters, step: letters.step + 1 }) }} /></div> : <PlayGhostRun mode={letters.mode} run={{ got: points, total: runWords.length }} done="다 만들었어요!" play={play} next={nextAfter(letters.mode)} onAgain={() => { stop(); startRun(letters.mode); setLetters({ mode: letters.mode, step: 0 }) }} />)}
