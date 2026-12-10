@@ -3,6 +3,10 @@
 > 사용자 결정(2026-12-10): Play 를 **패드용 앱**(iPad · Android 태블릿)으로 전환한다. 앱스토어·구글플레이 배포와 이후 상업 운영을 전제로, 안정적이고 유연하며 유지보수가 쉬운 구조로 설계한다.
 > 이 문서는 `KIDS_PAD_APP_DESIGN.md` 「웹과 홈 화면 설치(PWA)로 먼저」 · `PLATFORM_2_0_DESIGN.md` 「네이티브 앱은 필요해지면」 결정을 **대체**한다. 웹 Play(`/kids`, `/everyen/play`)는 같은 코드로 계속 동작한다(보호자·교실·체험용).
 
+## 핵심 가치 (최상단)
+
+**아이의 영어가 실제로 자라는 것** — 듣기·말하기·읽기·쓰기가 나날이 늘고 그 성장이 보이며, 중간에 그만두지 않게 한다. 재미는 그 수단이다. 설계: [PLAY_GROWTH_DESIGN.md](./PLAY_GROWTH_DESIGN.md).
+
 ## 0. 결론 한 줄
 
 **화면은 하나, 데이터 입구는 둘.** 지금의 Play 화면(`components/kids`)을 그대로 쓰는 정적 앱 셸(`apps/play`, Next 정적 내보내기)을 Capacitor 로 감싸 iPad·Android 태블릿 앱으로 내고, 서버 기능은 버전이 붙은 HTTP API(`/api/play/v1`)로 연다. 웹은 기존 서버 액션을, 앱은 API 클라이언트를 같은 `PlayPort` 인터페이스로 꽂는다.

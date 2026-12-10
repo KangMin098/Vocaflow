@@ -190,3 +190,29 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=retry] { 
 .kids-trace-guide-start[data-waiting=true] { transform-box:fill-box; transform-origin:center; animation:kids-trace-start 1.4s var(--ease-in-out, ease-in-out) infinite; }
 @keyframes kids-trace-start { 50% { transform:scale(1.35); } }
 @media (prefers-reduced-motion:reduce) { .kids-trace-guide-start[data-waiting=true] { animation:none; } }
+
+/* 나의 영어 나무 — 네 가지(듣기·말하기·읽기·쓰기)가 실제 기록으로 자란다 */
+.play-growth { margin: 16px auto; max-width: 720px; padding: 18px 20px; border-radius: 28px; background: rgba(255, 255, 255, 0.88); box-shadow: 0 6px 0 rgba(31, 92, 74, 0.16); color: #23443b; }
+.play-growth-title { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 1.35rem; font-weight: 800; word-break: keep-all; }
+.play-growth-branches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.play-growth-branch { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 96px; padding: 10px 6px; border-radius: 20px; background: #eef8f1; }
+.play-growth-branch[data-skill="listen"] { background: #e3f3fb; }
+.play-growth-branch[data-skill="speak"] { background: #fdeee4; }
+.play-growth-branch[data-skill="read"] { background: #eef8e6; }
+.play-growth-branch[data-skill="write"] { background: #f3ecfb; }
+.play-growth-branch b { font-size: 1.5rem; }
+.play-growth-label { font-weight: 700; word-break: keep-all; }
+.play-growth-today { position: absolute; top: -8px; right: -4px; padding: 2px 8px; border-radius: 999px; background: #2e7d5a; color: #fff; font-size: 0.85rem; font-weight: 800; }
+.play-growth-ladder { margin-top: 14px; }
+.play-growth-words { margin: 0 0 6px; font-weight: 700; word-break: keep-all; }
+.play-growth-words b { font-size: 1.4rem; color: #2e7d5a; }
+.play-growth-bar { height: 16px; border-radius: 999px; background: #e1ebe5; overflow: hidden; }
+.play-growth-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7cc47f, #2e7d5a); transition: width var(--dur-slow, 400ms) var(--ease-out, ease-out); }
+.play-growth-note, .play-growth-listen { margin: 6px 0 0; font-size: 0.9rem; color: #4d6a61; word-break: keep-all; }
+.play-growth-days { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; }
+.play-growth-days > span[aria-hidden]:not(.play-growth-days-text) { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #9bc7ad; }
+.play-growth-days > span[data-on] { background: #2e7d5a; border-color: #2e7d5a; }
+.play-growth-days-text { margin-left: 6px; font-weight: 700; }
+.play-growth-cando { margin: 12px 0 0; padding-left: 1.2em; word-break: keep-all; }
+@media (max-width: 560px) { .play-growth-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .play-growth-bar span { transition: none; } }

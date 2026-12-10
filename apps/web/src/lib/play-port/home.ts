@@ -22,6 +22,8 @@ export type PlayHomeData =
     expansion?: Omit<Expansion, ExpansionCallbacks>
     review?: Awaited<ReturnType<typeof loadPlayReview>>
     rewardsEnabled: boolean
+    /** 나의 영어 나무(실제 기록으로만). 읽기 실패·아이 미선택이면 null. */
+    growth?: import('@/lib/play-content/growth').PlayGrowth | null
     rewards?: NonNullable<HomeProps['rewards']>['state']
   }
 
@@ -48,7 +50,7 @@ export function bindHome(data: PlayHomeData, port: PlayCommands): HomeProps {
     ...(course ? { onBookBegin: port.beginBookRead.bind(null, child, course.id, course.revision), onBookPage: port.recordBookPage.bind(null, child, course.id, course.revision) } : {}),
   } : undefined
   return {
-    review: data.review, onReview: port.submitReview, library, originals: data.originals, expansion,
+    review: data.review, growth: data.growth, onReview: port.submitReview, library, originals: data.originals, expansion,
     availability: data.availability, curriculum: data.curriculum, profiles: data.profiles, ...profileActions,
     initialProgress: data.curriculum?.activityIndex, selectedProfileId: data.selectedProfileId, rewards,
   }

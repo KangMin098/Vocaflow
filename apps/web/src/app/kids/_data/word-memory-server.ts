@@ -5,7 +5,8 @@ import type { KidsWord } from '@/components/kids/contracts'
 import { activityWords } from '@/components/kids/contracts'
 import { guardianClient, ownedChild } from './profiles'
 import { loadKidsCourse } from './load-course'
-import { receiptEvidence, reviewChoiceCount, reviewWords, type WordEvidence } from './word-memory'
+import { receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
+import { computeGrowth, type GrowthReceipt, type PlayGrowth } from '@/lib/play-content/growth'
 
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: { correct?: unknown; assisted?: unknown } | null; created_at: string }
 export type ReviewRow = { word: string; correct: boolean; created_at: string }
@@ -64,4 +65,25 @@ export async function loadPlayReview(childId: string, now: Date, limit = 2): Pro
   } catch {
     return { due: [], pool: [], week: [] }
   }
+}
+
+/**
+ * 나의 영어 나무(듣기·말하기·읽기·쓰기 성장) — 이 아이의 실제 기록으로만 계산한다(보호자 RLS 읽기 전용).
+ * 실패하면 나무를 숨긴다(없는 성장을 0 으로 그리지 않는다).
+ */
+export async function loadPlayGrowth(childId: string, now: Date): Promise<PlayGrowth | null> {
+  try {
+    const { db, guardianId } = await guardianClient()
+    await ownedChild(db, guardianId, childId)
+    const [{ evidence }, receipts] = await Promise.all([
+      readPlayWordEvidence(db, guardianId, childId),
+      db.from('play_activity_receipts').select('response,created_at').eq('child_id', childId).eq('guardian_id', guardianId).order('created_at', { ascending: false }).limit(4000),
+    ])
+    if (receipts.error) return null
+    const rows = (receipts.data ?? []) as Array<{ response: { kind?: unknown; correct?: unknown; assisted?: unknown } | null; created_at: string }>
+    const growthReceipts: GrowthReceipt[] = rows.flatMap(row => typeof row.response?.kind === 'string'
+      ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at) }]
+      : [])
+    return computeGrowth(growthReceipts, [...wordMemory(evidence, now).values()], now)
+  } catch { return null }
 }

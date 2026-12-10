@@ -23,6 +23,8 @@ import { ListenSlowToggle } from './ListenSlowToggle'
 import { useKidsAudio } from './useKidsAudio'
 import { PlayDeviceSetup } from './PlayDeviceSetup'
 import { AudioRecovery } from './AudioRecovery'
+import { PlayGrowthTree } from './PlayGrowthTree'
+import type { PlayGrowth } from '@/lib/play-content/growth'
 import { journeyState, KidsAvatar, KidsBookReplay, KidsHoldExit, KidsJourney, KidsCourseCards, KidsParentGate, KidsRewardStars, KidsRoomPreview } from './KidsJourney'
 import { KidsGuardian } from './KidsGuardian'
 import { PlayMission } from './PlayMission'
@@ -118,7 +120,7 @@ function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }
   </dialog>
 }
 
-export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress, rewards, library, originals, expansion, review, onReview }: { review?: { due: KidsWord[]; pool: KidsWord[]; choices?: Record<string, 2 | 3 | 4> }; onReview?: (childId: string, word: string, choice: string) => Promise<{ correct: boolean }>; availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<unknown>; initialProgress?: number; rewards?: KidsRewardBindings; library?: PlayLibraryBook[]; originals?: PlayOriginalBook[]; expansion?: PlayExpansionBindings }) {
+export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress, rewards, library, originals, expansion, review, onReview, growth }: { growth?: PlayGrowth | null; review?: { due: KidsWord[]; pool: KidsWord[]; choices?: Record<string, 2 | 3 | 4> }; onReview?: (childId: string, word: string, choice: string) => Promise<{ correct: boolean }>; availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<unknown>; initialProgress?: number; rewards?: KidsRewardBindings; library?: PlayLibraryBook[]; originals?: PlayOriginalBook[]; expansion?: PlayExpansionBindings }) {
   const [adult, setAdult] = useState(false)
   const [gate, setGate] = useState(false)
   const [bookOpen, setBookOpen] = useState(false)
@@ -158,6 +160,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
       <Image className="kids-island-art" src="/kids/media/island/map-v2.webp" alt="" width={1536} height={1024} priority aria-hidden="true" />
       {expansion && (boardSpot || boardDay) && <div className="play-board-band"><span className="play-board-level">{boardSpot ? `${boardSpot.island.title} · 레벨 ${boardSpot.level.order}` : ''}{boardUnit && <small>{boardUnit.title}</small>}</span>{boardDay && <b className="play-board-day">{boardDay}</b>}</div>}
       {expansion && review && onReview && <PlayReview due={review.due} pool={review.pool} choices={review.choices} play={src => void play(src)} stop={stop} onSubmit={(word, choice) => onReview(expansion.childId, word, choice)} />}
+      {growth && <PlayGrowthTree growth={growth} />}
       {course && (expansion ? <KidsCourseCards course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} /> : <KidsJourney course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />)}
       <div className="kids-moru-home"><Moru mood={complete ? 'happy' : playing ? 'wonder' : 'welcome'} />{course && <button className="kids-button kids-home-ear" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</div>
       <div className="kids-start-wrap">

@@ -1,0 +1,38 @@
+// apps/web/src/components/kids/__tests__/growth-tree.test.tsx
+// @vitest-environment happy-dom
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { canDoLines, PlayGrowthTree } from '../PlayGrowthTree'
+import type { PlayGrowth } from '@/lib/play-content/growth'
+
+let host: HTMLDivElement, root: Root
+beforeEach(() => { host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
+afterEach(async () => { await act(async () => root.unmount()); host.remove() })
+
+const growth = (over: Partial<PlayGrowth> = {}): PlayGrowth => ({
+  skills: { listen: { total: 20, today: 3, week: 8 }, speak: { total: 5, today: 0, week: 2 }, read: { total: 12, today: 1, week: 4 }, write: { total: 2, today: 0, week: 1 } },
+  words: { known: 18, met: 40, next: 30, previous: 10 }, listening: { week: 70, lastWeek: 55 }, daysThisWeek: 3, ...over,
+})
+
+describe('나의 영어 나무', () => {
+  it('shows the four skills with today growth only where the child practised today', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} />))
+    const branches = [...host.querySelectorAll('.play-growth-branch')]
+    expect(branches.map(b => b.getAttribute('data-skill'))).toEqual(['listen', 'speak', 'read', 'write'])
+    expect(branches[0].getAttribute('aria-label')).toBe('듣기: 모두 20번, 오늘 3번 들었어요')
+    expect(branches[1].querySelector('.play-growth-today')).toBeNull()
+    const bar = host.querySelector('[role=progressbar]')!
+    expect([bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemax')]).toEqual(['18', '30'])
+    expect(host.textContent).toContain('이번 주 70%')
+    expect(host.querySelectorAll('.play-growth-days span[data-on]')).toHaveLength(3)
+  })
+  it('hides the listening rate when it was not measured', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ listening: { week: null, lastWeek: null } })} />))
+    expect(host.querySelector('.play-growth-listen')).toBeNull()
+  })
+  it('builds can-do lines only from real counts, never level labels', () => {
+    expect(canDoLines(growth())).toEqual(['영어 낱말 18개를 기억하고 있어요', '이번 주에는 처음 듣고 바로 맞힌 게 지난주보다 많아요', '영어 그림책과 문장을 12번 읽었어요'])
+    expect(canDoLines(growth({ words: { known: 0, met: 0, next: 10, previous: 0 }, listening: { week: 40, lastWeek: 60 }, skills: { listen: { total: 0, today: 0, week: 0 }, speak: { total: 0, today: 0, week: 0 }, read: { total: 0, today: 0, week: 0 }, write: { total: 0, today: 0, week: 0 } } }))).toEqual([])
+  })
+})

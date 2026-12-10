@@ -16,7 +16,7 @@ import { loadPlayWorksheets } from './worksheets-server'
 import { projectPlayMagazine } from './magazine'
 import { loadPublishedPlayStories } from './published-stories'
 import { loadPlayOriginalBooks } from './original-books'
-import { loadPlayReview } from './word-memory-server'
+import { loadPlayGrowth, loadPlayReview } from './word-memory-server'
 
 export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
   const account = await loadKidsAccount()
@@ -50,6 +50,7 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
   const rewardsEnabled = kidsRewardsEnabled() && !!child
   return {
     mode: 'curriculum', ...base, availability, curriculum, books, originals, expansion, review, rewardsEnabled,
+    growth: child ? await loadPlayGrowth(child, now) : null,
     rewards: rewardsEnabled && child ? await loadKidsRewards(child) : undefined,
   }
 }

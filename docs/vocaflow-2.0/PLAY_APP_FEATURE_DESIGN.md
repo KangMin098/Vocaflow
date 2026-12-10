@@ -1,6 +1,6 @@
 # everyEn Play 패드 앱 — 국내외 조사 기반 기능 설계 20 (2026-12-10)
 
-> 대상: 초등 저학년(5~8세) · 핵심 가치는 재미 · 패드 앱(Capacitor, Android 먼저 · iPad는 Mac 확보 뒤).
+> 대상: 초등 저학년(5~8세) · 핵심 가치 최상단은 영어 성장([PLAY_GROWTH_DESIGN](./PLAY_GROWTH_DESIGN.md)), 재미는 그 수단 · 패드 앱(Capacitor, Android 먼저 · iPad는 Mac 확보 뒤).
 > 다른 앱은 **작동 원리만** 참고한다. 캐릭터 · 브랜드 · 화면 배치 · 문구는 가져오지 않는다.
 > 이미 있는 기능은 다시 넣지 않았다. 토도영어 비교, 도움 사다리, 간격 복습, 맞춤 보기, 콤보, 주간 리포트, 여러 아이 프로필, 사용 시간, 오프라인 준비, 보호자 관문, 진동은 [PLAY_BENCHMARK_TODO_ENGLISH](./PLAY_BENCHMARK_TODO_ENGLISH.md) · [KIDS_PAD_APP_DESIGN](./KIDS_PAD_APP_DESIGN.md) · [PLAY_APP_ARCHITECTURE §3](./PLAY_APP_ARCHITECTURE.md)에 있다.
 > 교육 효과는 실제 어린이 검증 전까지 주장하지 않는다.

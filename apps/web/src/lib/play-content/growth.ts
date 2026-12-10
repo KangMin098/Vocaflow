@@ -1,0 +1,74 @@
+// apps/web/src/lib/play-content/growth.ts
+// 「나의 영어 나무」: 듣기·말하기·읽기·쓰기 네 가지가 나날이 자라는 것을 아이의 실제 기록으로만 보여 준다.
+// 원칙(설계서 PLAY_GROWTH_DESIGN.md):
+// - 매일 보이는 수치는 「실제로 한 학습량」(들은·말한·읽은·쓴 횟수)이다. 능력 점수를 매일 올려 보이지 않는다.
+// - 능력 변화는 주 단위로만: 듣기 첫 시도 정답률(이번 주 vs 지난 주), 기억하는 낱말 수.
+// - 비교는 아이 자신과만(다른 아이·미국 기준표와 비교하지 않는다).
+// - 낱말 사다리 기준은 2022 개정 초등 영어 교육과정 권장 어휘(3–4학년 300 · 초등 누계 600).
+
+export type Skill = 'listen' | 'speak' | 'read' | 'write'
+export const SKILLS: readonly Skill[] = ['listen', 'speak', 'read', 'write']
+
+/** 활동 틀 → 주로 키우는 기능. 목록에 없는 틀은 세지 않는다(모르는 것을 추측하지 않는다). */
+export const SKILL_OF: Readonly<Record<string, Skill>> = {
+  listen: 'listen', 'listen-find': 'listen', 'listen-color': 'listen', 'sound-compare': 'listen', 'rhyme-match': 'listen', initial: 'listen', 'odd-one-out': 'listen', 'picture-card': 'listen',
+  repeat: 'speak', chant: 'speak',
+  book: 'read', 'read-match': 'read', 'read-pick': 'read', 'sight-pop': 'read', 'sentence-picture': 'read', 'sentence-blank': 'read', 'scene-order': 'read', 'word-sort': 'read', 'case-match': 'read',
+  trace: 'write', 'letter-tiles': 'write', 'missing-letter': 'write', 'spell-pick': 'write', 'word-change': 'write', 'sentence-build': 'write', shape: 'write',
+}
+
+/** 낱말 사다리: 교육과정 권장 어휘 기준의 이정표. 600 = 초등 누계 권장 어휘. */
+export const WORD_MILESTONES = [10, 30, 60, 100, 150, 200, 300, 450, 600] as const
+
+export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date }
+export interface GrowthMemory { retrievability: number; reviews: number }
+
+export interface SkillGrowth { total: number; today: number; week: number }
+export interface PlayGrowth {
+  skills: Record<Skill, SkillGrowth>
+  /** 기억하는 낱말: 두 번 넘게 만나 지금 떠올릴 가능성 90% 이상(FSRS). 만난 낱말과 따로 센다. */
+  words: { known: number; met: number; next: number; previous: number }
+  /** 듣기 첫 시도 정답률(도움 없이 한 번에) — 이번 주와 지난 주. 응답이 5개 미만이면 null(재지 않는다). */
+  listening: { week: number | null; lastWeek: number | null }
+  /** 학습한 날(이번 주 월~일 중). 연속 일수가 아니다 — 끊겨도 잃지 않는다. */
+  daysThisWeek: number
+}
+
+const DAY = 86400000
+const KNOWN_RETRIEVABILITY = 0.9
+
+/** 날짜 칸(한국 시간 기준 하루). */
+export function seoulDay(at: Date): number { return Math.floor((at.getTime() + 9 * 3600000) / DAY) }
+
+export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readonly GrowthMemory[], now: Date): PlayGrowth {
+  const today = seoulDay(now)
+  // 이번 주 = 한국 시간 월요일부터. (seoulDay 0 = 1970-01-01 목요일 → +3 하면 월요일 기준 요일)
+  const weekStart = today - ((today + 3) % 7)
+  const skills = Object.fromEntries(SKILLS.map(skill => [skill, { total: 0, today: 0, week: 0 }])) as Record<Skill, SkillGrowth>
+  const days = new Set<number>()
+  const listenTries = { week: [0, 0], lastWeek: [0, 0] }
+  for (const receipt of receipts) {
+    const day = seoulDay(receipt.at)
+    if (day > today) continue
+    const skill = SKILL_OF[receipt.kind]
+    if (!skill) continue
+    const growth = skills[skill]
+    growth.total++
+    if (day === today) growth.today++
+    if (day >= weekStart) { growth.week++; days.add(day) }
+    if (skill === 'listen' && receipt.correct !== null) {
+      const bucket = day >= weekStart ? listenTries.week : day >= weekStart - 7 ? listenTries.lastWeek : null
+      if (bucket) { bucket[1]++; if (receipt.correct && !receipt.assisted) bucket[0]++ }
+    }
+  }
+  const known = memory.filter(item => item.reviews >= 2 && item.retrievability >= KNOWN_RETRIEVABILITY).length
+  const next = WORD_MILESTONES.find(mark => mark > known) ?? WORD_MILESTONES[WORD_MILESTONES.length - 1]
+  const previous = [...WORD_MILESTONES].reverse().find(mark => mark <= known) ?? 0
+  const rate = ([right, all]: number[]) => (all >= 5 ? Math.round((right / all) * 100) : null)
+  return {
+    skills,
+    words: { known, met: memory.length, next, previous },
+    listening: { week: rate(listenTries.week), lastWeek: rate(listenTries.lastWeek) },
+    daysThisWeek: days.size,
+  }
+}
