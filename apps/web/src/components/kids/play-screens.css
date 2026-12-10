@@ -1045,3 +1045,14 @@ html[data-reduced-motion=on] .kids-root .kids-repeat-scene .kids-record::after{a
 /* 비교 우위 9 (2026-12-11): 배치 — 언덕을 아래로 내려(약 20%) 장식 면적을 줄이고, 본문은 남은 높이 전체에서 가운데 */
 .kids-root .play-space{background-position:center calc(100% + 140px);display:flex;flex-direction:column}
 .kids-root .play-space>.play-space-body{flex:1;justify-content:center;min-height:0}
+
+/* 비교 우위 10 (2026-12-11): 단서 — 챈트 음표는 살아 있는 주황, 따라 쓰기 길·방향선·시작점 대비 강화 */
+.kids-root .play-chant-library .play-exposure-cards .kids-answer svg:not(.kids-card-art svg){opacity:1;color:#ff9f1c}
+.kids-root .kids-trace-guide-road{stroke:#cfe0ff}
+.kids-root .kids-trace-guide-direction{stroke:#2f80ed;stroke-width:5}
+.kids-root .kids-trace-guide-start{r:18px;fill:#22b573;stroke:#fff;stroke-width:5}
+.kids-root .kids-trace-guide-start[data-waiting=true]{animation:play-start-blink 1.1s ease-in-out infinite}
+@keyframes play-start-blink{50%{fill:#ffc93c}}
+@media (prefers-reduced-motion:reduce){.kids-root .kids-trace-guide-start{animation:none!important}}
+html[data-reduced-motion=on] .kids-root .kids-trace-guide-start{animation:none!important}
+.kids-root .kids-trace-scene .kids-trace-pad{width:min(640px,80vw,83vh)!important;height:auto!important;max-height:none!important}
