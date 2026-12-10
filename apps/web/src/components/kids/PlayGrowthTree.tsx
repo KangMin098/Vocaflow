@@ -5,7 +5,7 @@
 // 다른 아이와 비교하지 않고, 기록이 모자라면 재지 않는다(없는 성장을 그리지 않는다). 설계: docs/vocaflow-2.0/PLAY_GROWTH_DESIGN.md
 import { BookOpen, Ear, Mic, PenLine, Sprout } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { courseGrowth, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
@@ -87,4 +87,15 @@ export function GrowthTreeArt({ growth }: { growth: PlayGrowth }) {
     </g>
     {grewToday && [0, 1, 2, 3, 4].map(i => <circle key={i} className="play-growth-spark" cx={110 + i * 45} cy={60 + (i % 2) * 40} r="4" fill="#fff" style={{ animationDelay: `${i * 300}ms` }} />)}
   </svg>
+}
+
+/** 완료 화면: 이번 판에서 자란 가지. 이번 판의 활동 틀로만 센다(정답 수와 무관 — 해 본 만큼 자란다). */
+export function TodayGrowthStrip({ kinds }: { kinds: readonly string[] }) {
+  const counts = courseGrowth(kinds)
+  const grown = SKILLS.filter(skill => counts[skill] > 0)
+  if (!grown.length) return null
+  return <section className="play-today-growth" aria-label="오늘 자란 것">
+    <h2 className="play-today-growth-title">오늘 자란 것</h2>
+    <ul>{grown.map(skill => <li key={skill} data-skill={skill} aria-label={`${SKILL_VIEW[skill].label} ${counts[skill]}번`}>{SKILL_VIEW[skill].icon}<span>{SKILL_VIEW[skill].label}</span><b aria-hidden>+{counts[skill]}</b></li>)}</ul>
+  </section>
 }

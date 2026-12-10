@@ -251,3 +251,18 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=retry] { 
   .play-growth-leaf, .play-growth-fruit { animation: play-growth-fade 400ms ease-out backwards; }
   .play-growth-spark { display: none; }
 }
+
+/* 완료 화면 「오늘 자란 것」 */
+.play-today-growth { margin: 8px auto; text-align: center; }
+.play-today-growth-title { margin: 0 0 8px; font-size: 1.2rem; font-weight: 800; word-break: keep-all; }
+.play-today-growth ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.play-today-growth li { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 6px 14px; border-radius: 999px; color: #fff; font-weight: 800; animation: play-growth-pop 450ms cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.play-today-growth li:nth-child(2) { animation-delay: 120ms; } .play-today-growth li:nth-child(3) { animation-delay: 240ms; } .play-today-growth li:nth-child(4) { animation-delay: 360ms; }
+.play-today-growth li[data-skill="listen"] { background: #2f80ed; } .play-today-growth li[data-skill="speak"] { background: #ff8a1f; }
+.play-today-growth li[data-skill="read"] { background: #22b573; } .play-today-growth li[data-skill="write"] { background: #7b3fe4; }
+@media (prefers-reduced-motion: reduce) { .play-today-growth li { animation: play-growth-fade 400ms ease-out backwards; } }
+/* 그때 vs 지금 */
+.play-then-now { margin: 12px 0; padding: 12px; border-radius: 16px; background: #fff6df; }
+.play-then-now h4 { margin: 0 0 8px; word-break: keep-all; }
+.play-then-now-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.play-weekly-coach { padding: 10px 12px; border-left: 4px solid #22b573; background: #eefaf3; word-break: keep-all; }

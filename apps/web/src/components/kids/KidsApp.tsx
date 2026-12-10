@@ -23,7 +23,7 @@ import { ListenSlowToggle } from './ListenSlowToggle'
 import { useKidsAudio } from './useKidsAudio'
 import { PlayDeviceSetup } from './PlayDeviceSetup'
 import { AudioRecovery } from './AudioRecovery'
-import { PlayGrowthTree } from './PlayGrowthTree'
+import { PlayGrowthTree, TodayGrowthStrip } from './PlayGrowthTree'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { journeyState, KidsAvatar, KidsBookReplay, KidsHoldExit, KidsJourney, KidsCourseCards, KidsParentGate, KidsRewardStars, KidsRoomPreview } from './KidsJourney'
 import { KidsGuardian } from './KidsGuardian'
@@ -266,6 +266,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage }: { course: Kids
     <PlayBurst big pieces={18} />
     <span className="play-complete-ribbon break-keep" aria-hidden="true">핍과 한 바퀴!</span>
     <KidsRewardStars earned={stars} /><Moru mood="happy" />
+    <TodayGrowthStrip kinds={course.activities.map(activity => activity.kind)} />
     {!bookOpen && failed && <AudioRecovery onRetry={retry} />}
     <h1 className="kids-sr">핍과 한 바퀴!</h1>
     <p className="kids-sr">오늘 놀이를 마쳤어요. 맞힌 개수와 관계없이 코스 완료 별 세 개예요.</p>

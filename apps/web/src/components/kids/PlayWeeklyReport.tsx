@@ -27,6 +27,17 @@ export function weeklyReportRows(report: KidsGuardianReport, reviews: readonly P
   }
 }
 
+/**
+ * 보호자 코칭 한 줄(지난주 수치로 고른다). 근거: 부모 참여 읽기 개입은 단순 격려보다 「아이가 읽는 것을 듣는 법」을
+ * 가르칠 때 효과가 크다(PLAY_GROWTH_DESIGN §4·§6). 효과를 약속하지 않고 할 일 하나만 제안한다.
+ */
+export function coachingTip(rows: ReturnType<typeof weeklyReportRows>, activeSeconds: number, finishedBooks: number): string {
+  if (activeSeconds <= 0) return '이번 주는 하루 10분, 매일 같은 시간에 아이 옆에서 함께 시작해 보세요. 쉬는 날이 있어도 괜찮아요.'
+  if (finishedBooks > 0) return '아이가 끝까지 읽은 책을 한 번 소리 내어 읽어 달라고 하고, 틀려도 고치지 말고 끝까지 들어 준 뒤 「무슨 이야기였어?」 하고 물어보세요.'
+  if (rows.exposed.length > rows.independent.length) return '만난 낱말 하나를 골라 「이건 영어로 뭐였지?」 하고 물어보세요. 맞혔는지보다 떠올리려고 한 노력을 칭찬해 주세요.'
+  return '스스로 고른 낱말로 집 안 물건 찾기 놀이를 해 보세요. 아이가 영어로 말하면 그대로 따라 말해 주는 것만으로 충분해요.'
+}
+
 export function PlayWeeklyReport({ name, report, reviews = [] }: { name: string; report: KidsGuardianReport; reviews?: readonly PlayReviewWeekItem[] }) {
   const rows = weeklyReportRows(report, reviews)
   const section = useRef<HTMLElement>(null)
@@ -55,6 +66,8 @@ export function PlayWeeklyReport({ name, report, reviews = [] }: { name: string;
     <p>{rows.reviewed ? `${rows.reviewed}번 중 첫 선택으로 ${rows.reviewedCorrect}번 맞혔어요.` : '지난 7일 동안 다시 만난 낱말이 없어요.'}</p>
     <h4>다음에 만날 낱말</h4>
     {rows.next.length ? <p lang="en">{rows.next.join(' · ')}</p> : <p>다음 코스 낱말을 아직 정하지 않았어요.</p>}
+    <h4>이번 주 함께 해 볼 것</h4>
+    <p className="play-weekly-coach">{coachingTip(rows, report.lastWeek.activeSeconds, report.lastWeek.finishedBooks)}</p>
     <p className="play-weekly-note">스스로 고른 낱말은 도움 없이 첫 응답으로 맞힌 것만 셉니다. 보거나 재생한 기록은 「만난 낱말」로만 표시하며 숙달로 보지 않습니다.</p>
   </section>
 }

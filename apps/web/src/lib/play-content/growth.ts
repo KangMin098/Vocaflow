@@ -72,3 +72,19 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
     daysThisWeek: days.size,
   }
 }
+
+/** 한 코스(오늘 마친 판)가 키운 기능별 활동 수 — 완료 화면 「오늘 자란 것」. 매핑 없는 틀은 세지 않는다. */
+export function courseGrowth(kinds: readonly string[]): Record<Skill, number> {
+  const counts = { listen: 0, speak: 0, read: 0, write: 0 } as Record<Skill, number>
+  for (const kind of kinds) { const skill = SKILL_OF[kind]; if (skill) counts[skill]++ }
+  return counts
+}
+
+/** 「그때 vs 지금」: 기기에 보관한 목소리 중 가장 오래된 것과 가장 최근 것. 7일 넘게 떨어져 있어야 비교한다. */
+export function thenAndNow<T extends { createdAt: number }>(clips: readonly T[]): { then: T; now: T; days: number } | null {
+  if (clips.length < 2) return null
+  const sorted = [...clips].sort((a, b) => a.createdAt - b.createdAt)
+  const then = sorted[0], now = sorted[sorted.length - 1]
+  const days = Math.floor((now.createdAt - then.createdAt) / DAY)
+  return days >= 7 ? { then, now, days } : null
+}

@@ -5,7 +5,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const track = vi.hoisted(() => vi.fn())
 vi.mock('@/lib/analytics/client', () => ({ track }))
-import { PlayWeeklyReport, weeklyReportRows } from '../PlayWeeklyReport'
+import { coachingTip, PlayWeeklyReport, weeklyReportRows } from '../PlayWeeklyReport'
 import type { KidsGuardianReport } from '@/app/kids/_data/rewards'
 
 const period = (extra = {}) => ({ from: '2026-11-30', to: '2026-12-06', activeSeconds: 1260, completedCourses: 4, finishedBooks: 2, unitPasses: 1, exposedWords: ['sun', 'moon', 'star'], independentCorrectWords: ['sun'], ...extra })
@@ -15,6 +15,13 @@ beforeEach(() => { host = document.createElement('div'); document.body.append(ho
 afterEach(() => { act(() => root.unmount()); host.remove() })
 
 describe('weekly report', () => {
+  it('picks one coaching action from last week numbers', () => {
+    const rows = weeklyReportRows(report, [])
+    expect(coachingTip(rows, 0, 0)).toContain('하루 10분')
+    expect(coachingTip(rows, 600, 2)).toContain('끝까지 들어 준')
+    expect(coachingTip(rows, 600, 0)).toContain('이건 영어로 뭐였지')
+    expect(coachingTip({ ...rows, exposed: [] }, 600, 0)).toContain('물건 찾기')
+  })
   it('uses receipt numbers only and keeps exposure apart from independent answers', () => {
     const rows = weeklyReportRows(report, [{ word: 'moon', ko: '달', correct: true, at: 'x' }, { word: 'star', ko: '별', correct: false, at: 'y' }])
     expect(rows.stats.map(s => s.value)).toEqual(['21분', '4개', '2권', '1개'])

@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Mic, Play, Trash2 } from 'lucide-react'
 import { useKidsAudio } from './useKidsAudio'
 import { AudioRecovery } from './AudioRecovery'
+import { thenAndNow } from '@/lib/play-content/growth'
 
 export interface PlayLocalClip { id: string; createdAt: number; blob: Blob }
 export interface PlayLocalRecordingRecord { childId: string; enabled: boolean; clips: PlayLocalClip[] }
@@ -101,5 +102,15 @@ export function PlayLocalRecordingPanel({ play, stop }: { play?: (src: string) =
   const sending = useRef(false)
   if (!state) return null
   async function run(action: () => Promise<void>) { if (sending.current) return; sending.current = true; setBusy(true); setError(false); try { await action() } catch { setError(true) } finally { sending.current = false; setBusy(false) } }
-  return <section className="kids-guardian-local-voice" aria-label="이 기기의 목소리 보관"><h3><Mic size={24} /> 이 기기의 목소리</h3><p>선택하면 이 자녀의 목소리를 이 브라우저에 최대 10개 보관합니다. 서버로 보내지 않습니다. 브라우저 데이터를 지우면 사라지며 다른 기기와 공유되지 않습니다.</p><label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}><input style={{ width: 44, height: 44, minHeight: 44, flexShrink: 0 }} type="checkbox" checked={state.enabled} disabled={!state.ready || busy} onChange={event => void run(() => state.setEnabled(event.target.checked))} /> 이 자녀의 목소리를 이 기기에 보관</label><p>10개가 차면 추가 보관을 멈춥니다. 보관을 꺼도 기존 목소리는 남습니다.</p>{state.clips.map(clip => <LocalClip key={clip.id} clip={clip} play={playClip} stop={stopClip} />)}<button className="kids-button" disabled={!state.ready || busy || state.clips.length === 0} aria-label="이 자녀의 기기 목소리 모두 지우기" onClick={() => void run(async () => { stopClip(); await state.clear() })}><Trash2 size={24} /> 이 자녀의 기기 목소리 지우기</button>{device.failed && <AudioRecovery onRetry={device.retry} />}{(error || state.failed) && <p role="alert">이 기기의 보관 공간을 사용할 수 없어요. 소리 내어 말하기는 계속할 수 있습니다.</p>}</section>
+  return <section className="kids-guardian-local-voice" aria-label="이 기기의 목소리 보관"><h3><Mic size={24} /> 이 기기의 목소리</h3><p>선택하면 이 자녀의 목소리를 이 브라우저에 최대 10개 보관합니다. 서버로 보내지 않습니다. 브라우저 데이터를 지우면 사라지며 다른 기기와 공유되지 않습니다.</p><label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}><input style={{ width: 44, height: 44, minHeight: 44, flexShrink: 0 }} type="checkbox" checked={state.enabled} disabled={!state.ready || busy} onChange={event => void run(() => state.setEnabled(event.target.checked))} /> 이 자녀의 목소리를 이 기기에 보관</label><p>10개가 차면 추가 보관을 멈춥니다. 보관을 꺼도 기존 목소리는 남습니다.</p><PlayThenAndNow clips={state.clips} play={playClip} stop={stopClip} />{state.clips.map(clip => <LocalClip key={clip.id} clip={clip} play={playClip} stop={stopClip} />)}<button className="kids-button" disabled={!state.ready || busy || state.clips.length === 0} aria-label="이 자녀의 기기 목소리 모두 지우기" onClick={() => void run(async () => { stopClip(); await state.clear() })}><Trash2 size={24} /> 이 자녀의 기기 목소리 지우기</button>{device.failed && <AudioRecovery onRetry={device.retry} />}{(error || state.failed) && <p role="alert">이 기기의 보관 공간을 사용할 수 없어요. 소리 내어 말하기는 계속할 수 있습니다.</p>}</section>
+}
+
+/** 「그때 vs 지금」: 가장 오래된 목소리와 가장 최근 목소리를 나란히 — 아이가 자기 변화를 귀로 듣는다(기기 안에서만). */
+export function PlayThenAndNow({ clips, play, stop }: { clips: readonly PlayLocalClip[]; play: (src: string) => void; stop: () => void }) {
+  const pair = thenAndNow(clips)
+  if (!pair) return null
+  return <div className="play-then-now" role="group" aria-label={`그때와 지금 목소리 비교, ${pair.days}일 사이`}>
+    <h4>그때 vs 지금 — {pair.days}일 동안 자란 목소리</h4>
+    <div className="play-then-now-pair"><span>그때</span><LocalClip clip={pair.then} play={play} stop={stop} /><span>지금</span><LocalClip clip={pair.now} play={play} stop={stop} /></div>
+  </div>
 }
