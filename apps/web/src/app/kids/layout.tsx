@@ -1,6 +1,7 @@
 // apps/web/src/app/kids/layout.tsx
 import type { Metadata } from 'next'
 import { BRAND_NAME, PLAY_APP_NAME, PLAY_APP_PATH } from '@/lib/brand'
+import '@fontsource/jua/400.css'
 import '@/components/kids/kids.css'
 import '@/components/kids/kids-tablet.css'
 import '@/components/kids/kids-guardian.css'

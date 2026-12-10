@@ -829,3 +829,30 @@ html[data-reduced-motion=on] .kids-root :is(.play-exposure-cards > .kids-answer,
 html[data-reduced-motion=on] .kids-root .play-paper-word>span{animation:none!important}
 .kids-root :is(.play-letter-play,.kids-course,.play-space) :is(.kids-answer,.play-space-card.play-game-named,.play-open-room-prop){background:#fff radial-gradient(#2c2a4a0d 1px,transparent 1.4px) 0 0/7px 7px}
 .kids-root .kids-spelling .play-paper-word,.kids-root .play-word-label .play-paper-word{font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.1}
+
+/* 디자인 루프 Cycle 1(2026-12-10 · 블라인드 채점 9.5/30 지적 반영)
+   ① 놀이용 둥근 디스플레이 서체 Jua(OFL) ② 놀이터 영역별 색 판 + 큰 아이콘 ③ 홈 글 밀도 ④ 놀이 방 무대 ⑤ 고르기 카드 크게 */
+.kids-root{--font-kids-display:'Jua',ui-rounded,'Arial Rounded MT Bold',sans-serif}
+.kids-root :is(h1,h2,h3,.play-game-name,.play-growth-title,.play-growth-label,.play-growth-branch b,.play-growth-words,.play-game-group-title,.play-space-title,.kids-answer,.play-paper-word){font-family:var(--font-kids-display);font-weight:400}
+.kids-root .play-paper-word>span{font-weight:400}
+.kids-root .play-game-group{padding:18px;border-radius:30px;background:var(--tile-base);box-shadow:inset 0 -8px 0 #00000026}
+.kids-root .play-game-group-title{background:transparent;box-shadow:none!important;color:#fff;font-size:1.9rem;padding:0 4px 6px}
+.kids-root .play-game-group-title small{display:none}
+.kids-root .play-game-group .play-space-cards{grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:16px}
+.kids-root .play-space .play-game-group .play-space-card.play-game-named{min-height:176px;box-shadow:0 8px 0 #00000033}
+.kids-root .play-space .play-game-named>svg{width:64px;height:64px;padding:18px}
+.kids-root .play-game-name{font-size:1.35rem}
+.kids-root .play-game-last{display:none}
+.kids-root .play-growth-note,.kids-root .play-growth-listen{display:none}
+.kids-root .play-growth-words{font-size:1.5rem}
+.kids-root .play-growth-words b{font-size:2.4rem;color:#ffd23f}
+.kids-root .play-growth-title{font-size:2rem}
+.kids-root .play-growth-branch b{font-size:2.2rem}
+.kids-root .play-growth-stage{font-size:.95rem}
+.kids-root .play-open-room-floor::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse 40% 55% at 50% 8%,#ffffff26,transparent 70%);pointer-events:none}
+.kids-root .play-open-room-tray{gap:14px;padding:16px;border-radius:26px;background:#3a3760}
+.kids-root .play-open-room-tray .kids-button{width:104px;height:104px;border-radius:24px;background:#fff;box-shadow:0 7px 0 #cfc8e3}
+.kids-root .play-letter-play .kids-choices{justify-content:center;gap:24px}
+.kids-root .play-letter-play .kids-choices .kids-answer{min-width:min(30%,280px);border:6px solid #fff;outline:0}
+.kids-root .play-growth-halo{fill:#3a3760;stroke:#ffffff1f;stroke-width:6}
+.kids-root :is(.kids-answer,.play-open-room,.play-duo-half,.play-word-card,.play-space-card) :is(.kids-word-art,.kids-word-picture){background:transparent!important}
