@@ -900,3 +900,18 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 .kids-root .play-letter-play .kids-choices{align-items:center;min-height:52vh}
 .kids-root .play-letter-play .kids-choices .kids-answer{min-height:220px;box-shadow:0 10px 0 #cfc8e3}
 .kids-root .play-letter-play .kids-spelling .play-paper-word{font-size:clamp(3rem,6vw,4.6rem)}
+
+/* 디자인 루프 5(2026-12-10) — 아이 크기·보상 칸 채움: 스티커북·우편함 빈 상태를 「모을 자리」로, 글자·버튼 키움 */
+.kids-root .play-space-title{font-family:var(--font-kids-display),sans-serif;font-size:clamp(28px,3.4vw,40px)}
+.kids-root .play-space .kids-button{min-height:56px;font-size:20px;padding-inline:22px}
+.kids-root .play-empty-card{display:grid;justify-items:center;gap:14px;padding:28px 24px;background:#fff;border-radius:28px;box-shadow:0 8px 0 #cfc8e3;color:#2c2a4a}
+.kids-root .play-empty-card img{width:140px;height:140px}
+.kids-root .play-empty-slots{display:grid;grid-template-columns:repeat(3,96px);gap:14px}
+.kids-root .play-empty-slots>svg{width:96px;height:96px;padding:22px;border-radius:24px;border:4px dashed #b9b2d6;color:#b9b2d6;box-sizing:border-box}
+.kids-root .play-empty-line{font-family:var(--font-kids-display),sans-serif;font-size:24px}
+.kids-root .play-space-sticker{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#ffc93c;color:#fff;box-shadow:0 8px 0 #d99a12;transform:rotate(-4deg)}
+.kids-root .play-space-sticker:nth-child(3n+2){background:#ff4f8b;box-shadow:0 8px 0 #c92f66;transform:rotate(3deg)}
+.kids-root .play-space-sticker:nth-child(3n){background:#2f80ed;box-shadow:0 8px 0 #1d5fb8;transform:rotate(-2deg)}
+.kids-root .play-sticker-pages{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px}
+.kids-root .play-mail{min-height:150px;border-radius:24px;background:#fff;color:#ff4f8b;box-shadow:0 8px 0 #cfc8e3}
+.kids-root .play-mail[data-opened=true]{color:#22b573}
