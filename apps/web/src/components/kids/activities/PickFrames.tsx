@@ -4,6 +4,7 @@ import { useRef, useState, type ReactNode } from 'react'
 import { Check, Ear, RotateCcw, Volume2 } from 'lucide-react'
 import type { KidsActivity } from '../contracts'
 import { KidsFigure as Figure } from '../KidsFigure'
+import { PaperWord } from '../PaperWord'
 import { Next } from './Next'
 import type { KidsActivityProps as Props, OfKind } from './types'
 
@@ -37,7 +38,7 @@ function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction
 export function SpellPickActivity({ activity, ...props }: Props & { activity: OfKind<'spell-pick'> }) {
   return <PickScene {...props} id={activity.id} kind="spell-pick" className="kids-spell-pick" answer={activity.answer} promptAudio={activity.target.audio} instruction={activity.instruction}
     prompt={<span className="kids-card-art" aria-hidden="true"><Figure word={activity.target} size={150} /></span>}
-    options={activity.choices.map(value => ({ value, label: `철자 ${[...value].join(' ')}`, content: <span className="kids-card-art kids-spelling" lang="en" aria-hidden="true">{value}</span> }))} />
+    options={activity.choices.map(value => ({ value, label: `철자 ${[...value].join(' ')}`, content: <span className="kids-card-art kids-spelling" lang="en" aria-hidden="true"><PaperWord word={value} /></span> }))} />
 }
 
 /** 그림에 맞는 문장(StoryWeaver 읽어 주기 구조): 책 쪽 낭독을 듣고 맞는 장면 그림을 고른다. 문장이 있으면 함께 보인다. */
@@ -59,7 +60,7 @@ export function RhymeMatchActivity({ activity, ...props }: Props & { activity: O
 /** 읽고 고르기: 글자로 쓴 낱말을 읽고 그림을 고른다. 고르기 전에 소리를 들으면 도움으로 기록한다. */
 export function ReadPickActivity({ activity, ...props }: Props & { activity: OfKind<'read-pick'> }) {
   return <PickScene {...props} listenIsHelp id={activity.id} kind="read-pick" className="kids-read-pick" answer={activity.target.word} promptAudio={activity.target.audio} instruction={activity.instruction}
-    prompt={<span className="kids-card-art kids-spelling" lang="en" aria-hidden="true">{activity.target.word}</span>}
+    prompt={<span className="kids-card-art kids-spelling" lang="en" aria-hidden="true"><PaperWord word={activity.target.word} /></span>}
     options={activity.choices.map(pictureOption)} />
 }
 

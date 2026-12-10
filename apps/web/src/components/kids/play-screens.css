@@ -811,3 +811,21 @@ html[data-reduced-motion=on] .kids-root :is(.play-exposure-cards > .kids-answer,
 .kids-root .play-growth-cando{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
 .kids-root .play-growth-cando li{padding:8px 14px;border-radius:999px;background:#fff;color:#2c2a4a;font-weight:800;box-shadow:0 4px 0 #cfc8e3}
 .kids-root .play-growth-stage{font-weight:800;opacity:.95}
+
+/* 통합 스타일 「밤 놀이판 + 종이 글자」(2026-12-10)
+   토도영어: 남보라 판·흰 타일·두께 / 토도수학: 꽉 찬 원색·입체 타일 / Endless Alphabet: 낱말을 오려 붙인 색종이 글자로.
+   흰 카드는 종이처럼 아주 옅은 점 결, 영어 글자는 글자마다 원색 + 흰 스티커 테두리 + 살짝 기울기 + 두께 그림자. */
+.kids-root .play-paper-word,.kids-root :is(.kids-missing-word,.kids-change-prompt .kids-spelling){display:inline-flex;flex-wrap:wrap;justify-content:center;gap:.02em;font-weight:900;letter-spacing:0}
+.kids-root .play-paper-word>span,.kids-root :is(.kids-missing-word,.kids-change-prompt .kids-spelling)>span{display:inline-block;-webkit-text-stroke:.16em #fff;paint-order:stroke fill;text-shadow:0 .09em 0 #2c2a4a33;transform:rotate(var(--tilt,0deg)) translateY(var(--lift,0))}
+.kids-root .play-paper-word>span:nth-child(6n+1),.kids-root :is(.kids-missing-word,.kids-change-prompt .kids-spelling)>span:nth-child(6n+1){color:#ff4f8b;--tilt:-5deg}
+.kids-root .play-paper-word>span:nth-child(6n+2),.kids-root :is(.kids-missing-word,.kids-change-prompt .kids-spelling)>span:nth-child(6n+2){color:#ff8a1f;--tilt:4deg;--lift:-.04em}
+.kids-root .play-paper-word>span:nth-child(6n+3),.kids-root :is(.kids-missing-word,.kids-change-prompt .kids-spelling)>span:nth-child(6n+3){color:#1fb5c9;--tilt:-3deg}
+.kids-root .play-paper-word>span:nth-child(6n+4),.kids-root :is(.kids-missing-word,.kids-change-prompt .kids-spelling)>span:nth-child(6n+4){color:#7b3fe4;--tilt:5deg;--lift:.03em}
+.kids-root .play-paper-word>span:nth-child(6n+5),.kids-root :is(.kids-missing-word,.kids-change-prompt .kids-spelling)>span:nth-child(6n+5){color:#22b573;--tilt:-4deg}
+.kids-root .play-paper-word>span:nth-child(6n),.kids-root :is(.kids-missing-word,.kids-change-prompt .kids-spelling)>span:nth-child(6n){color:#2f80ed;--tilt:3deg;--lift:-.03em}
+.kids-root .kids-missing-word>span[data-blank]{color:#2c2a4a;-webkit-text-stroke:0;--tilt:0deg}
+@media(prefers-reduced-motion:no-preference){.kids-root :is(button,.kids-answer):hover .play-paper-word>span{animation:play-paper-hop 420ms var(--ease-out,ease-out) both}.kids-root :is(button,.kids-answer):hover .play-paper-word>span:nth-child(2n){animation-delay:50ms}.kids-root :is(button,.kids-answer):hover .play-paper-word>span:nth-child(3n){animation-delay:100ms}}
+@keyframes play-paper-hop{40%{transform:rotate(calc(var(--tilt,0deg)*-1)) translateY(-.18em)}100%{transform:rotate(var(--tilt,0deg)) translateY(var(--lift,0))}}
+html[data-reduced-motion=on] .kids-root .play-paper-word>span{animation:none!important}
+.kids-root :is(.play-letter-play,.kids-course,.play-space) :is(.kids-answer,.play-space-card.play-game-named,.play-open-room-prop){background:#fff radial-gradient(#2c2a4a0d 1px,transparent 1.4px) 0 0/7px 7px}
+.kids-root .kids-spelling .play-paper-word,.kids-root .play-word-label .play-paper-word{font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.1}
