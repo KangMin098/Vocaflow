@@ -67,3 +67,6 @@
 .play-open-room-tray button { min-width: 44px; min-height: 44px; }
 .play-duo-sizes { display: flex; gap: 8px; justify-content: center; }
 .play-duo-sizes button[aria-pressed="true"] { box-shadow: 0 0 0 4px #ffd45f; }
+.play-word-learned-toggle { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+.play-word-learned-toggle[aria-pressed="true"] { box-shadow: 0 0 0 4px #22b573; }
+.play-space-card[data-learned] { box-shadow: inset 0 0 0 4px #22b573; }

@@ -93,6 +93,15 @@ describe('separate learning spaces', () => {
     expect(button('내 목소리 녹음')).toBeTruthy()
     click('목록으로'); expect(button('해 낱말 카드')).toBeTruthy()
   })
+  it('dictionary marks learned words and can show only them', () => {
+    const units = [{ id: 'u1', title: 'u1', courseIds: [], quizId: 'q', wordIds: ['sun'] }]
+    render(<PlaySpaces {...props} kind="words" units={units} completedUnitIds={['u1']} />)
+    expect(button('해 낱말 카드, 배운 낱말')).toBeTruthy()
+    expect(button('달 낱말 카드')).toBeTruthy()
+    click('배운 낱말만 보기, 1개')
+    expect(host.querySelector('[aria-label="달 낱말 카드"]')).toBeNull()
+    click('모든 낱말 보기'); expect(button('달 낱말 카드')).toBeTruthy()
+  })
   it('dictionary shows the book scene where the word appears and plays its narration', () => {
     render(<PlaySpaces {...props} kind="words" />); click('해 낱말 카드')
     click('책 속 장면 듣기: 소리 섬')
