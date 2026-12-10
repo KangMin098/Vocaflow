@@ -19,6 +19,7 @@ import { ActivityInvitation } from './ActivityInvitation'
 import { KidsActivityTrail } from './KidsActivityTrail'
 import { KidsHomeDock } from './KidsHomeDock'
 import { Moru } from './Moru'
+import { ListenSlowToggle } from './ListenSlowToggle'
 import { useKidsAudio } from './useKidsAudio'
 import { PlayDeviceSetup } from './PlayDeviceSetup'
 import { AudioRecovery } from './AudioRecovery'
@@ -241,7 +242,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     <section className="kids-activity-stage" aria-label={activity.instruction}>
       {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <KidsActivityView onCaptureChange={setCapturing} stopAudio={stop} key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} audioPosition={position} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
     </section>
-    <aside className="kids-guide" data-speaking={playing && activeSrc === activity.instructionAudio} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" disabled={capturing} aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === activity.instructionAudio} onClick={() => void play(activity.instructionAudio)}><Ear size={40} /></button></aside>
+    <aside className="kids-guide" data-speaking={playing && activeSrc === activity.instructionAudio} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" disabled={capturing} aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === activity.instructionAudio} onClick={() => void play(activity.instructionAudio)}><Ear size={40} /></button><ListenSlowToggle /></aside>
     {failed && !saveError && <AudioRecovery onRetry={retry} />}
     {saveError && <div className="kids-audio-error" role="alert"><button className="kids-button kids-save-retry" aria-label="이어할 위치 다시 저장" disabled={saving || opening} onClick={() => { if (retryAttempt.current) void advance(retryAttempt.current); else void startActivity() }}><RotateCcw size={40} /></button><span className="kids-sr">아직 저장하지 못했어요. 동그란 화살표로 다시 시도해 주세요.</span></div>}
     {exit && <ExitDialog onClose={() => setExit(false)} onExit={() => track({ name: 'kids_action', props: { action: 'exit', activity: activity.kind } })} />}

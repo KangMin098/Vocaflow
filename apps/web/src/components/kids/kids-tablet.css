@@ -171,3 +171,13 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=retry] { 
 @media (prefers-reduced-motion:reduce) { .kids-quiz-figure { transform:none; } }
 .kids-case-letter { font-size:clamp(96px,11vw,140px); line-height:1; font-weight:800; }
 .kids-book-credit { margin:8px auto 0; max-width:min(100%,900px); padding:8px 12px; border-radius:12px; background:#fffdf1; color:#4a3a24; font-size:13px; line-height:1.4; text-align:center; }
+/* 따라 쓰기 길 밝히기: 지나간 길 칸에 불이 켜지고, 다 밝히면 길 전체가 반짝인다(채점 아님). */
+.kids-trace-lit { fill:#ffd45f; stroke:#fff6c9; stroke-width:3; animation:kids-trace-lit var(--dur-2, 240ms) var(--ease-out, ease-out); }
+.kids-trace-pad[data-lit-all=true] .kids-trace-guide-road { stroke:#fff0b3; transition:stroke var(--dur-3, 360ms); }
+.kids-trace-pad[data-lit-all=true] { box-shadow:0 8px 0 #d2c4a1, 0 0 0 6px #ffd45f; }
+@keyframes kids-trace-lit { from { r:3; opacity:.4 } to { r:9; opacity:1 } }
+@media (prefers-reduced-motion:reduce) { .kids-trace-lit { animation:none; } }
+/* 천천히 듣기: 켜지면 노란 테두리로 「지금 천천히」가 보인다(색만이 아니라 aria-pressed·모양 변화). */
+.kids-listen-slow { opacity:.85; }
+.kids-listen-slow[data-on=true] { opacity:1; outline:4px solid #ffd45f; outline-offset:2px; transform:scale(1.04); }
+@media (prefers-reduced-motion:reduce) { .kids-listen-slow[data-on=true] { transform:none; } }

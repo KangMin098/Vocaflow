@@ -435,6 +435,33 @@ describe('Kids activity evidence', () => {
     expect(host.querySelector('.kids-trace-ink')?.getAttribute('d')).toBe('M272,70 L5,295')
     expect(screen.queryByRole('button', { name: '다음 활동' })).not.toBeNull()
   })
+  it('lights the letter road where the child traces, ignores a resting palm after a pen, and never grades', async () => {
+    // 브라우저가 재 주는 길: S 대신 (100,150)→(300,150) 곧은 길로 흉내 낸다.
+    const proto = SVGPathElement.prototype as unknown as { getTotalLength?: () => number; getPointAtLength?: (at: number) => { x: number; y: number } }
+    proto.getTotalLength = () => 200
+    proto.getPointAtLength = (at: number) => ({ x: 100 + at, y: 150 })
+    const complete = vi.fn()
+    render(<KidsActivityView activity={{ ...base, kind: 'trace', letter: 'S', letterAudio: audio }} play={vi.fn()} onComplete={complete} />)
+    const pad = screen.getByRole('application')
+    Object.assign(pad, { setPointerCapture: vi.fn() })
+    vi.spyOn(pad, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0, width: 400, height: 300 } as DOMRect)
+    fireEvent.pointer(pad, 'pointerdown', 100, 150)
+    fireEvent.pointer(pad, 'pointermove', 200, 152)
+    fireEvent.pointer(pad, 'pointerup', 200, 152)
+    const halfLit = host.querySelectorAll('.kids-trace-lit').length
+    expect(halfLit).toBeGreaterThan(5)
+    expect(pad.getAttribute('data-lit-all')).toBe('false')
+    act(() => pad.dispatchEvent(new PointerEvent('pointerdown', { clientX: 50, clientY: 50, pointerId: 9, isPrimary: true, pointerType: 'touch', bubbles: true })))
+    expect(host.querySelectorAll('.kids-trace-ink')).toHaveLength(1)
+    fireEvent.pointer(pad, 'pointerdown', 200, 150)
+    fireEvent.pointer(pad, 'pointermove', 300, 150)
+    fireEvent.pointer(pad, 'pointerup', 300, 150)
+    expect(pad.getAttribute('data-lit-all')).toBe('true')
+    expect(host.querySelector('[role=status]')?.textContent).toContain('길을 다 밝혔어요')
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'trace', firstCorrect: null, assisted: false })
+    delete proto.getTotalLength; delete proto.getPointAtLength
+  })
   it('keeps a stroke bound to its first pointer and ignores secondary movement and cancellation', () => {
     render(<KidsActivityView activity={{ ...base, kind: 'trace', letter: 'S', letterAudio: audio }} play={vi.fn()} onComplete={vi.fn()} />)
     const pad = screen.getByRole('application')

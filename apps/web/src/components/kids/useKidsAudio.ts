@@ -2,11 +2,14 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { voiceSrc } from '@/lib/play-content/voice'
+import { isListenSlow, listenRate } from '@/lib/play-device/listen-speed'
 
 export function useKidsAudio() {
   const current = useRef<HTMLAudioElement | null>(null)
   const mounted = useRef(true)
   const failedSrc = useRef<string | null>(null)
+  // 바로 앞에 들은 소리 — 같은 소리를 다시 누르면 조금 느리게 들려준다.
+  const lastPlayed = useRef<string | null>(null)
   const retryPending = useRef<Promise<void> | null>(null)
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -37,6 +40,8 @@ export function useKidsAudio() {
     catch { failedSrc.current = src; setFailed(true); return }
     current.current = audio
     setActiveSrc(src)
+    try { audio.playbackRate = listenRate(src, lastPlayed.current, isListenSlow()) } catch { /* 속도를 못 바꾸는 기기는 보통 속도 */ }
+    lastPlayed.current = src
     audio.onended = () => { if (current.current === audio) stop() }
     const fail = () => { if (current.current === audio) { stop(); failedSrc.current = src; setFailed(true) } }
     // 새 음성 파일이 없거나 깨졌으면 한 번만 원래 녹음으로 돌아간다.
