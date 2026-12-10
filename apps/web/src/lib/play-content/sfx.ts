@@ -53,6 +53,11 @@ function audio(): AudioContext | null {
   return context
 }
 
+/** 앱이 뒤로 갈 때 소리 장치를 재운다. 다음 sfx() 가 다시 깨운다. */
+export function suspendSfx(): void {
+  if (context && context.state === 'running') void context.suspend().catch(() => {})
+}
+
 /** 효과음 하나를 낸다. 꺼져 있거나 소리를 낼 수 없는 기기면 조용히 넘어간다(오류를 아이에게 보이지 않는다). */
 export function sfx(name: SfxName): void {
   if (!sfxEnabled()) return

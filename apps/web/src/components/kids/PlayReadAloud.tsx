@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Ear, Mic, Play, RotateCcw, Square, X }
 import type { KidsActivity } from './contracts'
 import { useVoiceRecorder } from './useVoiceRecorder'
 import { track } from '@/lib/analytics/client'
+import { useStayAwake } from '@/lib/play-device/stay-awake'
 import './play-read-aloud.css'
 
 /** Page-local voice exploration. No upload, grade, completion receipt or reward. */
@@ -23,6 +24,7 @@ export function PlayReadAloud({ activity, canRead, play, stop, onClose, audioRec
   callbacks.current = { stop, cancel: voice.cancel }
   const busy = ['requesting', 'recording', 'finalizing'].includes(voice.status)
   const page = activity.pages[pageIndex]
+  useStayAwake(canRead)
   useEffect(() => { captureLock.current = busy }, [busy, voice.status])
   useEffect(() => {
     alive.current = true

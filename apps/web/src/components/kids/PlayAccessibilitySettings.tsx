@@ -1,7 +1,8 @@
 // apps/web/src/components/kids/PlayAccessibilitySettings.tsx
 'use client'
 import { useEffect, useState } from 'react'
-import { Hand, Sparkles, Volume2, VolumeX } from 'lucide-react'
+import { Hand, Smartphone, SmartphoneNfc, Sparkles, Volume2, VolumeX } from 'lucide-react'
+import { haptic, hapticsEnabled, hapticsSupported, setHapticsEnabled } from '@/lib/play-device/haptics'
 import { setSfxEnabled, sfx, sfxEnabled } from '@/lib/play-content/sfx'
 import { applyMotionPreference, readMotionPreference, MOTION_CHANGE_EVENT, MOTION_STORAGE_KEY, type MotionPreference } from '@/components/layout/DevicePreferences'
 import { useReduceMotion } from '@/hooks/useReduceMotion'
@@ -12,8 +13,10 @@ import { usePlayAccessibility, type PlayHand } from './PlayAccessibility'
 export function PlayAccessibilitySettings() {
   const { hand, ready, setHand } = usePlayAccessibility()
   const [effects, setEffects] = useState(true)
-  useEffect(() => { setEffects(sfxEnabled()) }, [])
+  const [buzz, setBuzz] = useState(true), [canBuzz, setCanBuzz] = useState(false)
+  useEffect(() => { setEffects(sfxEnabled()); setBuzz(hapticsEnabled()); setCanBuzz(hapticsSupported()) }, [])
   function changeEffects(on: boolean) { const saved = setSfxEnabled(on); setEffects(on); if (on) sfx('correct'); feedback(saved) }
+  function changeBuzz(on: boolean) { const saved = setHapticsEnabled(on); setBuzz(on); if (on) haptic('correct'); feedback(saved) }
   const [motion, setMotion] = useState<MotionPreference>('system'), [message, setMessage] = useState(''), [error, setError] = useState('')
   const osReduced = useReduceMotion()
   useEffect(() => {
@@ -44,6 +47,10 @@ export function PlayAccessibilitySettings() {
       <button type="button" aria-pressed={effects} onClick={() => changeEffects(true)}><Volume2 aria-hidden />효과음 켜기</button>
       <button type="button" aria-pressed={!effects} onClick={() => changeEffects(false)}><VolumeX aria-hidden />효과음 끄기</button>
     </div><p>누를 때·맞힐 때·축하할 때 짧은 소리를 냅니다. 낱말 소리와 안내 음성은 그대로 나옵니다.</p></fieldset>
+    <fieldset disabled={!ready}><legend>손끝 진동</legend><div className="play-accessibility-options" role="group" aria-label="진동 선택">
+      <button type="button" aria-pressed={buzz} onClick={() => changeBuzz(true)}><SmartphoneNfc aria-hidden />진동 켜기</button>
+      <button type="button" aria-pressed={!buzz} onClick={() => changeBuzz(false)}><Smartphone aria-hidden />진동 끄기</button>
+    </div><p>{canBuzz ? '맞힐 때 톡톡, 축하할 때 두근두근 짧게 울립니다.' : '이 기기에서는 진동을 낼 수 없어요. 패드 앱에서는 진동이 함께 울립니다.'}</p></fieldset>
     {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
   </details></section>
 }

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Captions, Ear, Home, Mic, Play, Rotate
 import { PLAY_PICNIC_STORY, type PlayStory } from '@/lib/play-content/stories'
 import { useVoiceRecorder } from './useVoiceRecorder'
 import { PlayBurst } from './PlayBurst'
+import { useStayAwake } from '@/lib/play-device/stay-awake'
 import './play-story-theater.css'
 
 type StoryMode = 'listen' | 'captions' | 'repeat'
@@ -15,6 +16,7 @@ export function PlayStoryTheater({ story = PLAY_PICNIC_STORY, play, stop, onExit
   const [sceneIndex, setSceneIndex] = useState(0)
   const [mode, setMode] = useState<StoryMode>('listen')
   const [started, setStarted] = useState(false)
+  useStayAwake(started)
   const [imageFailed, setImageFailed] = useState(false)
   const [imageAttempt, setImageAttempt] = useState(0)
   const [wordIndex, setWordIndex] = useState<number | null>(null)
