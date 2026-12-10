@@ -24,3 +24,26 @@ export function minimalPairPractice(id: string, instructionAudio: string, limit 
     return [{ id: `${id}-${index}`, kind: 'listen-find', instruction: '잘 듣고 들린 낱말의 그림을 골라요. 한 소리만 달라요!', instructionAudio, target, choices }]
   }).slice(0, limit)
 }
+
+/** 같은 소리·다른 소리(설계 7-4 S1): 짝을 번갈아 「다른 두 낱말」·「같은 낱말 두 번」으로 낸다. 답은 두 낱말이 같은지로 정해진다. */
+export function soundComparePractice(id: string, instructionAudio: string, limit = 5, words: Readonly<Record<string, KidsWord>> = PLAY_WORDS): KidsActivity[] {
+  return MINIMAL_PAIRS.flatMap(([a, b], index): KidsActivity[] => {
+    const left = words[a], right = words[b]
+    if (!left?.audio || !right?.audio) return []
+    const pair: [KidsWord, KidsWord] = index % 2 === 0 ? [left, right] : [right, right]
+    return [{ id: `${id}-${index}`, kind: 'sound-compare', instruction: '두 소리를 듣고 같은지 다른지 골라요.', instructionAudio, pair }]
+  }).slice(0, limit)
+}
+
+/** 배운 낱말 듣고 찾기(설계 7-4 S2): 끝낸 유닛 낱말만, 보기 최대 4(목표 포함). 3개 미만이면 놀이가 없다. */
+export function learnedListenPractice(learned: readonly KidsWord[], id: string, instructionAudio: string, limit = 5): KidsActivity[] {
+  const pool = [...new Map(learned.filter(word => word.audio).map(word => [word.word, word])).values()]
+  if (pool.length < 3) return []
+  return pool.slice(0, limit).map((target, index) => {
+    const others = pool.filter(word => word.word !== target.word)
+    const picks = Array.from({ length: Math.min(3, others.length) }, (_, k) => others[(index + k) % others.length])
+    const choices = [...new Map([target, ...picks].map(word => [word.word, word])).values()]
+    const shift = seed(target.word) % choices.length
+    return { id: `${id}-${index}`, kind: 'listen-find', instruction: '잘 듣고 배운 낱말의 그림을 골라요.', instructionAudio, target, choices: [...choices.slice(shift), ...choices.slice(0, shift)] } as KidsActivity
+  })
+}
