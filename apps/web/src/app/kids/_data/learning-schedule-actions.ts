@@ -3,6 +3,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { headers } from 'next/headers'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { playRequest } from '@/lib/play-api/context'
 import { playLearningScheduleContext } from './learning-schedule-server'
 import { LEARNING_SCHEDULE_ERROR, parsePlayLearningSchedule, type PlayLearningSchedule, type PlayLearningScheduleState } from './learning-schedule'
 
@@ -12,7 +13,8 @@ export async function savePlayLearningSchedule(childId: string, input: PlayLearn
   const incoming = await headers(), origin = incoming.get('origin'), host = incoming.get('x-forwarded-host') ?? incoming.get('host')
   let sameOrigin = false
   try { const parsed = new URL(origin ?? ''); sameOrigin = ['http:', 'https:'].includes(parsed.protocol) && parsed.host === host } catch { /* Fail closed on missing/malformed Origin. */ }
-  if (!sameOrigin) throw new Error(LEARNING_SCHEDULE_ERROR)
+  // 패드 앱 요청은 Bearer 전용(쿠키 없음)이라 교차 사이트 위조가 불가능하다 — 출처 검사는 웹 쿠키 경로에만.
+  if (!sameOrigin && !playRequest()) throw new Error(LEARNING_SCHEDULE_ERROR)
   const schedule = parsePlayLearningSchedule(input)
   const { guardianId } = await playLearningScheduleContext(childId)
   const db = createAdminClient() as unknown as SupabaseClient

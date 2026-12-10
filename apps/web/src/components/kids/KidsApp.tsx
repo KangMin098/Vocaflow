@@ -66,7 +66,7 @@ function ExitDialog({ onClose, onExit }: { onClose: () => void; onExit: () => vo
   return <dialog ref={dialog} onCancel={onClose} aria-label="코스를 잠시 멈출까요?" className="kids-exit-dialog"><Moru mood="wonder" /><div className="kids-tools"><button className="kids-button" aria-label="계속 놀기" onClick={onClose}><Play size={40} /></button><a className="kids-button" href={PLAY_APP_PATH} aria-label="홈으로 나가기" onClick={onExit}><Home size={40} /></a></div></dialog>
 }
 
-function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }: { profiles: KidsProfile[]; onClose: () => void; onSelect?: (profile: KidsProfile) => void; onCreate?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<void>; reason: KidsAvailability['reason']; guardian?: React.ReactNode }) {
+function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }: { profiles: KidsProfile[]; onClose: () => void; onSelect?: (profile: KidsProfile) => void; onCreate?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<unknown>; reason: KidsAvailability['reason']; guardian?: React.ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [name, setName] = useState('')
   const [avatar, setAvatar] = useState<KidsProfile['avatar']>('seed')
@@ -117,7 +117,7 @@ function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }
   </dialog>
 }
 
-export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress, rewards, library, originals, expansion, review, onReview }: { review?: { due: KidsWord[]; pool: KidsWord[]; choices?: Record<string, 2 | 3 | 4> }; onReview?: (childId: string, word: string, choice: string) => Promise<{ correct: boolean }>; availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<void>; initialProgress?: number; rewards?: KidsRewardBindings; library?: PlayLibraryBook[]; originals?: PlayOriginalBook[]; expansion?: PlayExpansionBindings }) {
+export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress, rewards, library, originals, expansion, review, onReview }: { review?: { due: KidsWord[]; pool: KidsWord[]; choices?: Record<string, 2 | 3 | 4> }; onReview?: (childId: string, word: string, choice: string) => Promise<{ correct: boolean }>; availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<unknown>; initialProgress?: number; rewards?: KidsRewardBindings; library?: PlayLibraryBook[]; originals?: PlayOriginalBook[]; expansion?: PlayExpansionBindings }) {
   const [adult, setAdult] = useState(false)
   const [gate, setGate] = useState(false)
   const [bookOpen, setBookOpen] = useState(false)

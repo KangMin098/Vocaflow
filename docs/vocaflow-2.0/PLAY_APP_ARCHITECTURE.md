@@ -125,6 +125,15 @@ apps/web/src/components/kids   화면(공용) — 장기적으로 packages/play-
 | 홈 화면 위젯·알림 「오늘 모루가 기다려요」 | 앱 밖에서 다시 부르기 | P4~P5(보호자 동의) |
 | 애플 펜슬 따라 쓰기 | 손가락보다 정확한 글자 쓰기 | P4 후보 |
 
+### 3-10. P2 구현 현황 (2026-12-10)
+
+- 경로: `POST /api/play/v1/<PlayCommands 이름>` `{ args }` · `GET /api/play/v1/home` · `GET /api/play/v1/course` · `GET /api/play/v1/config`(로그인 불필요). 앱 쪽은 `lib/play-port/http.ts`의 `createHttpClient`.
+- Bearer 전용(쿠키 미수용). 요청 맥락(`lib/play-api/context.ts`) 안에서만 `createClient()`가 사용자 JWT + anon 키로 붙는다 → RLS·`ownedChild` 그대로. 고른 아이는 `X-Play-Child`(이 보호자 프로필일 때만).
+- 오류 코드: unauthorized(토큰 거절) · unavailable(인증 장애, 재시도) · bad_request · unknown_command · too_large(64KB) · idempotency_conflict · failed.
+- 멱등 키: 보호자별 칸(500건 · 24시간, 인스턴스 메모리). 여러 인스턴스 운영 전 같은 범위로 DB 표 이전 필요.
+- CORS 기본 `capacitor://localhost`만 — Android 셸·개발 출처는 `PLAY_APP_ORIGINS`에 명시. 최소 앱 버전 `PLAY_MIN_APP_VERSION`.
+- L3 독립 AI 검토(AI_INDEPENDENT_REVIEWED): PASS_WITH_FIXES → 지적 5건 반영(앱 학습 일정 저장 출처 검사, 보호자별 멱등 칸, API 응답 쿠키 제거, 기본 출처 축소, 인증 장애≠로그아웃). 남은 정보성: 느린 요청 상한은 플랫폼 시간 제한·속도 제한에 맡김.
+
 ## 4. 단계 계획
 
 | 단계 | 내용 | 완료 기준 | 승인 필요 |
