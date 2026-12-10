@@ -49,6 +49,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- 따라 말하기: 녹음(기기 안 보관)과 기기 안 음성인식에만 쓴다. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- 아이용(Google Families): 광고 ID 를 쓰지 않는다 — 라이브러리가 끌어와도 빼 둔다. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
 </manifest>

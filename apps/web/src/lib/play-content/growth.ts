@@ -88,3 +88,25 @@ export function thenAndNow<T extends { createdAt: number }>(clips: readonly T[])
   const days = Math.floor((now.createdAt - then.createdAt) / DAY)
   return days >= 7 ? { then, now, days } : null
 }
+
+/**
+ * 기능별 성장 단계(씨앗 → 열매). 레벨 시험이 아니라 「얼마나 해 봤고, 듣기는 한 번에 맞히는가」의 기록 단계다.
+ * 단계 기술은 2022 개정 초등 3–4학년 성취기준의 흐름(소리·낱말 → 어구 → 쉬운 문장)을 따른다(PLAY_GROWTH_DESIGN §9).
+ */
+export const STAGE_NAMES = ['씨앗', '새싹', '줄기', '꽃', '열매'] as const
+export const STAGE_AT = [0, 10, 40, 100, 200] as const
+/** 듣기 4단계(꽃) 이상은 이번 주 첫 시도 정답률이 이 값 이상일 때만 — 횟수만으로 듣기 실력을 올리지 않는다. */
+export const LISTEN_STAGE_GATE = 70
+
+export interface SkillStage { stage: number; name: (typeof STAGE_NAMES)[number]; next: number | null; gated: boolean }
+
+export function skillStage(skill: Skill, growth: PlayGrowth): SkillStage {
+  const total = growth.skills[skill].total
+  let stage = STAGE_AT.filter(at => total >= at).length // 1..5
+  let gated = false
+  if (skill === 'listen' && stage >= 4) {
+    const rate = growth.listening.week ?? growth.listening.lastWeek
+    if (rate === null || rate < LISTEN_STAGE_GATE) { stage = 3; gated = true }
+  }
+  return { stage, name: STAGE_NAMES[stage - 1], next: stage < STAGE_AT.length ? STAGE_AT[stage] : null, gated }
+}

@@ -5,7 +5,7 @@
 // 다른 아이와 비교하지 않고, 기록이 모자라면 재지 않는다(없는 성장을 그리지 않는다). 설계: docs/vocaflow-2.0/PLAY_GROWTH_DESIGN.md
 import { BookOpen, Ear, Mic, PenLine, Sprout } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { courseGrowth, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { courseGrowth, skillStage, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
@@ -39,9 +39,10 @@ export function PlayGrowthTree({ growth }: { growth: PlayGrowth }) {
       {SKILLS.map(skill => {
         const view = SKILL_VIEW[skill]
         const growthOf = growth.skills[skill]
+        const stage = skillStage(skill, growth)
         return <li key={skill} className="play-growth-branch" data-skill={skill} data-grew={growthOf.today > 0 || undefined}
-          aria-label={`${view.label}: 모두 ${growthOf.total}번${growthOf.today > 0 ? `, 오늘 ${growthOf.today}번 ${view.verb}` : ''}`}>
-          {view.icon}<span className="play-growth-label">{view.label}</span><b>{growthOf.total}</b>
+          data-stage={stage.stage} aria-label={`${view.label} ${stage.stage}단계 ${stage.name}: 모두 ${growthOf.total}번${growthOf.today > 0 ? `, 오늘 ${growthOf.today}번 ${view.verb}` : ''}${stage.gated ? ', 다음 단계는 한 번에 듣고 맞히기 70% 넘으면' : ''}`}>
+          {view.icon}<span className="play-growth-label">{view.label}</span><b>{growthOf.total}</b><span className="play-growth-stage" aria-hidden>{stage.stage}단계 · {stage.name}</span>
           {growthOf.today > 0 && <span className="play-growth-today" aria-hidden>오늘 +{growthOf.today}</span>}
         </li>
       })}

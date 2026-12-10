@@ -10,6 +10,8 @@ import type { PlaySessionStorage } from '@/lib/play-port/app-session'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import { PLAY_BACK_EVENT } from '@/components/kids/app/ParentalGate'
 import { configureSpeech } from '@/lib/play-device/speech'
+import { LocalNotifications } from '@capacitor/local-notifications'
+import { configureWeeklyNudge, WEEKLY_NUDGE } from '@/lib/play-device/weekly-nudge'
 
 export const isNative = () => Capacitor.isNativePlatform()
 
@@ -85,5 +87,24 @@ export function connectOnDeviceSpeech(): void {
     available: async () => { try { return (await plugin.available()).available } catch { return false } },
     listen: async language => (await plugin.listen({ language, maxResults: 5 })).heard,
     stop: async () => { await plugin.stop().catch(() => {}) },
+  })
+}
+
+/** 주간 성장 알림: 매주 월요일 아침 기기 안 예약 알림(서버 푸시 아님 · 아이 이름·기록 없음). 권한은 보호자가 켤 때만 묻는다. */
+export function connectWeeklyNudge(): void {
+  if (!Capacitor.isNativePlatform()) return
+  configureWeeklyNudge({
+    isOn: async () => (await LocalNotifications.getPending()).notifications.some(item => item.id === WEEKLY_NUDGE.id),
+    turnOn: async () => {
+      const permission = await LocalNotifications.requestPermissions()
+      if (permission.display !== 'granted') return 'denied'
+      await LocalNotifications.cancel({ notifications: [{ id: WEEKLY_NUDGE.id }] }).catch(() => {})
+      await LocalNotifications.schedule({ notifications: [{
+        id: WEEKLY_NUDGE.id, title: WEEKLY_NUDGE.title, body: WEEKLY_NUDGE.body,
+        schedule: { on: { weekday: WEEKLY_NUDGE.weekday, hour: WEEKLY_NUDGE.hour, minute: WEEKLY_NUDGE.minute }, allowWhileIdle: true },
+      }] })
+      return 'on'
+    },
+    turnOff: async () => { await LocalNotifications.cancel({ notifications: [{ id: WEEKLY_NUDGE.id }] }) },
   })
 }

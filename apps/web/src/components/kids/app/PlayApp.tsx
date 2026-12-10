@@ -3,13 +3,14 @@
 // 패드 앱 셸(apps/play 정적 내보내기에서 쓴다): 원격 설정 → 보호자 로그인 → 스냅샷 화면.
 // 화면 자체는 웹과 같은 PlayHomeView · PlayCourseView · PlayCompleteView 를 HTTP 포트로 그린다.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { CloudOff, Download, KeyRound, LogOut, RotateCcw, Settings2, Users, X } from 'lucide-react'
+import { BellRing, CloudOff, Download, KeyRound, LogOut, RotateCcw, Settings2, Users, X } from 'lucide-react'
 import { Moru } from '../Moru'
 import { PlayAccessibilityProvider } from '../PlayAccessibility'
 import { PlayLocalRecordingsProvider } from '../PlayLocalRecordings'
 import { KidsUsageSession } from '../KidsUsage'
 import { ParentalGate, PLAY_BACK_EVENT, useParentalGate } from './ParentalGate'
 import { appMedia } from '@/lib/play-port/media'
+import { weeklyNudgeDriver } from '@/lib/play-device/weekly-nudge'
 import { configurePlayEndpoint } from '@/lib/play-port/endpoint'
 import { createHttpClient, PlayApiFailure } from '@/lib/play-port/http'
 import { readAppChild, writeAppChild, type PlayAppSession, type SignInResult } from '@/lib/play-port/app-session'
@@ -107,6 +108,7 @@ export function GuardianCorner() {
         <h2><Settings2 aria-hidden /> 보호자 메뉴</h2>
         {app.child && <button type="button" className="kids-button play-guardian-item" onClick={() => close(app.changeChild)}><Users aria-hidden /> 다른 아이로 바꾸기</button>}
         <button type="button" className="kids-button play-guardian-item" onClick={() => close(app.signedOut)}><LogOut aria-hidden /> 로그아웃</button>
+        <WeeklyNudgeToggle />
         <p className="play-guardian-version">앱 버전 {app.appVersion}{app.config ? ` · API ${app.config.api}` : ''}</p>
         <button type="button" className="kids-button" onClick={() => setOpen(false)} aria-label="닫기"><X aria-hidden /></button>
       </div>
@@ -196,4 +198,32 @@ export function PlayAppLogin({ onSignIn }: { onSignIn: (email: string, password:
       <button type="submit" className="kids-button" disabled={busy}>{busy ? '확인하는 중…' : '들어가기'}</button>
     </form>
   </main>
+}
+
+/** 주간 성장 알림(패드 앱만): 기기 안 예약 알림을 켜고 끈다. 드라이버가 없으면(웹) 숨는다. */
+export function WeeklyNudgeToggle() {
+  const [state, setState] = useState<'hidden' | 'off' | 'on' | 'denied' | 'busy'>('hidden')
+  useEffect(() => {
+    let alive = true
+    const driver = weeklyNudgeDriver()
+    if (driver) void driver.isOn().then(on => { if (alive) setState(on ? 'on' : 'off') }).catch(() => {})
+    return () => { alive = false }
+  }, [])
+  if (state === 'hidden') return null
+  async function toggle() {
+    const driver = weeklyNudgeDriver()
+    if (!driver || state === 'busy') return
+    const was = state
+    setState('busy')
+    try {
+      if (was === 'on') { await driver.turnOff(); setState('off') }
+      else setState(await driver.turnOn())
+    } catch { setState(was) }
+  }
+  return <>
+    <button type="button" className="kids-button play-guardian-item" aria-pressed={state === 'on'} disabled={state === 'busy'} onClick={() => void toggle()}>
+      <BellRing aria-hidden /> {state === 'on' ? '주간 성장 알림 끄기' : '주간 성장 알림 켜기(월요일 아침)'}
+    </button>
+    {state === 'denied' && <p role="status" className="play-guardian-version">기기 설정에서 알림을 허용하면 켤 수 있어요.</p>}
+  </>
 }

@@ -266,3 +266,4 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=retry] { 
 .play-then-now h4 { margin: 0 0 8px; word-break: keep-all; }
 .play-then-now-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .play-weekly-coach { padding: 10px 12px; border-left: 4px solid #22b573; background: #eefaf3; word-break: keep-all; }
+.play-growth-stage { font-size: 0.8rem; font-weight: 700; color: #4d6a61; word-break: keep-all; }
