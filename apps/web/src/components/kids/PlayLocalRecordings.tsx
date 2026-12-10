@@ -30,7 +30,7 @@ export const playLocalRecordingStore: PlayLocalRecordingStore = {
     finally { db.close() }
   },
 }
-type Context = { enabled: boolean; ready: boolean; failed: boolean; clips: PlayLocalClip[]; saveRecording: (url: string) => Promise<boolean>; setEnabled: (enabled: boolean) => Promise<void>; clear: () => Promise<void> }
+type Context = { childId: string; enabled: boolean; ready: boolean; failed: boolean; clips: PlayLocalClip[]; saveRecording: (url: string) => Promise<boolean>; setEnabled: (enabled: boolean) => Promise<void>; clear: () => Promise<void> }
 const LocalRecordings = createContext<Context | null>(null)
 export const usePlayLocalRecordings = () => useContext(LocalRecordings)
 
@@ -84,7 +84,7 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
       return saved
     } catch { seen.current.delete(url); if (alive.current) setFailed(true); return false }
   }, [ready, mutate])
-  const value: Context = { enabled: record.enabled, clips: record.clips, ready, failed, saveRecording, setEnabled: enabled => { consent.current += 1; return mutate(previous => ({ ...previous, enabled })) }, clear: () => { consent.current += 1; return mutate(previous => ({ ...previous, clips: [] })) } }
+  const value: Context = { childId, enabled: record.enabled, clips: record.clips, ready, failed, saveRecording, setEnabled: enabled => { consent.current += 1; return mutate(previous => ({ ...previous, enabled })) }, clear: () => { consent.current += 1; return mutate(previous => ({ ...previous, clips: [] })) } }
   return <LocalRecordings.Provider value={value}>{children}</LocalRecordings.Provider>
 }
 

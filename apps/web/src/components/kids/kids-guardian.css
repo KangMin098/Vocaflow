@@ -100,3 +100,11 @@
 .play-device-install-steps li { padding-left:8px; font-size:15px; line-height:1.6; }
 .play-device-install-steps svg { display:inline-block; width:22px; height:22px; margin-right:8px; vertical-align:middle; }
 .play-device-checks [role=alert] { color:#923d32; font-weight:650; }
+
+/* 보호자 목소리 칭찬 */
+.play-praise-recorder { margin: 16px 0; padding: 14px; border-radius: 16px; background: #fff3f6; }
+.play-praise-recorder h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.play-praise-recorder p { word-break: keep-all; }
+.play-praise-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.play-praise-tools .kids-button { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 14px; }
+.play-praise-button { color: #ff4f8b; }

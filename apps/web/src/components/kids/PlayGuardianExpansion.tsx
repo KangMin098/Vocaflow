@@ -6,6 +6,7 @@ import { Heart, Sparkles, Sun } from 'lucide-react'
 import type { KidsRewardsState } from '@/app/kids/_data/rewards'
 import type { PlayExpansionBindings } from './PlayExpansionHub'
 import { PlayLocalRecordingPanel } from './PlayLocalRecordings'
+import { PlayPraiseRecorder } from './PlayPraiseVoice'
 import { PlayOfflinePreparationPanel } from './PlayOffline'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import { PlayLearningPlan } from './PlayLearningPlan'
@@ -38,6 +39,7 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
     <section><h3>칭찬 보내기</h3><p>아이의 우편함에 그림과 미리 준비한 음성으로 전달됩니다.</p><div className="play-praise-choices">{([{kind:'sun',Icon:Sun,label:'햇살 응원'},{kind:'heart',Icon:Heart,label:'사랑해'},{kind:'hug',Icon:Sparkles,label:'꼭 안아 줄게'}] as const).map(({kind,Icon,label})=><button key={kind} aria-label={label} disabled={busy} onClick={()=>void save(`praise-${kind}`,id=>bindings.onPraise(kind,id))}><Icon/><span>{label}</span></button>)}</div></section>
     <section><h3>여행 위치 조정</h3><p>학습 난이도는 V-Level을 따릅니다. 소리 섬 안의 다섯 묶음은 코스 위치입니다. 위치를 옮겨도 이전 응답을 지우거나 완료 기록을 만들지 않습니다.</p><label>시작할 코스 묶음<select value={level} onChange={event=>setLevel(event.target.value)} disabled={busy}><option value="">선택하세요</option>{bindings.islands.flatMap(i=>i.levels).map(item=><option key={item.id} value={item.id}>{item.title} · V{item.vLevel}</option>)}</select></label><button disabled={busy||!level} onClick={()=>void save(`level-${level}`,id=>bindings.onLevel(level,id))}>이 위치에서 이어가기</button><button disabled={busy} onClick={()=>router.push(`${PLAY_APP_PATH}/assessment?kind=placement`)}>배치 소리 찾기 다시 하기</button></section>
     <PlayLocalRecordingPanel/>
+    <PlayPraiseRecorder childId={bindings.childId}/>
     {message&&<p role="status">{message}</p>}
   </div>
 }

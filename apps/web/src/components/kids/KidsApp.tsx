@@ -24,6 +24,8 @@ import { useKidsAudio } from './useKidsAudio'
 import { PlayDeviceSetup } from './PlayDeviceSetup'
 import { AudioRecovery } from './AudioRecovery'
 import { PlayGrowthTree, TodayGrowthStrip } from './PlayGrowthTree'
+import { PlayPraiseButton } from './PlayPraiseVoice'
+import { usePlayLocalRecordings } from './PlayLocalRecordings'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { journeyState, KidsAvatar, KidsBookReplay, KidsHoldExit, KidsJourney, KidsCourseCards, KidsParentGate, KidsRewardStars, KidsRoomPreview } from './KidsJourney'
 import { KidsGuardian } from './KidsGuardian'
@@ -261,6 +263,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage }: { course: Kids
   const [bookOpen, setBookOpen] = useState(false)
   const book = course.activities.find(activity => activity.kind === 'book')
   const { stars } = journeyState(course, course.activities.length)
+  const praiseChild = usePlayLocalRecordings()?.childId
   useEffect(() => { track({ name: 'kids_viewed', props: { surface: 'complete' } }) }, [])
   return <main className="kids-world kids-complete">
     <PlayBurst big pieces={18} />
@@ -273,6 +276,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage }: { course: Kids
     <div className="kids-complete-tools">
       <button className="kids-button kids-complete-choice" data-destination="hello" aria-label="핍 인사 듣기" onClick={() => void play(course.completeAudio)}><Ear size={40} /></button>
       {book && <button className="kids-button kids-complete-choice" data-destination="book" disabled={!canFree} aria-label="그림책 다시 읽기" onClick={() => { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><span className="kids-complete-book-cover" aria-hidden="true"><Image src={book.pages[0].image} alt="" width={160} height={100} /><BookOpen size={40} /></span></button>}
+      {praiseChild && <PlayPraiseButton childId={praiseChild} play={src => void play(src)} />}
       <a className="kids-button kids-complete-choice" data-destination="home" href={PLAY_APP_PATH} aria-label="섬으로 돌아가기"><Home size={40} /></a>
     </div>
     {bookOpen && book && <KidsBookReplay playingAudio={playing ? activeSrc : null} audioPosition={position} stopAudio={stop} audioRecovery={failed ? <AudioRecovery onRetry={retry} /> : null} activity={book} play={src => void play(src)} onClose={() => { stop(); setBookOpen(false) }} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
