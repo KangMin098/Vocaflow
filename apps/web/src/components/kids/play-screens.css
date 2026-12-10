@@ -961,3 +961,10 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 .kids-root .play-sticker-pages::after{content:"";aspect-ratio:1;border-radius:50%;border:5px dashed #cfc8e3}
 .kids-root .play-gift-shelf{background:#fff;border:0;border-radius:28px;box-shadow:0 8px 0 #cfc8e3;color:#2c2a4a;margin:16px;padding:20px 24px;font-size:20px}
 .kids-root .play-gift-shelf :is(h2,h3,p,span){color:#2c2a4a}
+/* 루프 14 — 낱말 놀이 방: 추상 판 → 방(보라 줄무늬 벽지·흰 걸레받이·나무 바닥·고리 무늬 둥근 깔개) */
+.kids-root .play-open-room-floor{background:
+  radial-gradient(ellipse 24% 9% at 50% 84%,#ff4f8b 0 55%,#fff 55% 62%,#ff4f8b 62% 78%,#c92f66 78% 98%,transparent 100%) center/100% 100% no-repeat,
+  linear-gradient(transparent 0 55%,#fff 55% 57.5%,transparent 57.5%) 0 0/100% 100% no-repeat,
+  repeating-linear-gradient(90deg,#d9874a 0 120px,#c97538 120px 124px) 0 100%/100% 42.5% no-repeat,
+  repeating-linear-gradient(90deg,#7b3fe4 0 48px,#8a52ea 48px 96px) 0 0/100% 55% no-repeat}
+.kids-root .play-open-room-tray .kids-button{min-width:120px;min-height:120px}
