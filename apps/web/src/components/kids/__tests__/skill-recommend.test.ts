@@ -9,8 +9,9 @@ describe('이번 주 덜 자란 기능 놀이 추천', () => {
     expect(recommendForSkill(['scene-order', 'letter-tiles', 'sound-compare'], 'listen')).toBe('sound-compare')
     expect(recommendForSkill(['scene-order', 'letter-tiles'], 'write')).toBe('letter-tiles')
   })
-  it('falls back to all plays for speaking or no suggestion', () => {
+  it('falls back to all plays when the skill has no play here', () => {
     expect(recommendForSkill(['scene-order', 'letter-tiles'], 'speak')).toBe('scene-order')
+    expect(recommendForSkill(['scene-order', 'learned-say'], 'speak')).toBe('learned-say')
     expect(recommendForSkill(['scene-order', 'letter-tiles'], null)).toBe('scene-order')
     expect(recommendForSkill(['scene-order'], 'listen')).toBe('scene-order')
   })

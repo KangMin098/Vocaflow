@@ -91,10 +91,10 @@ export function comboOf(attempts: readonly { firstCorrect: boolean | null; assis
   return count
 }
 
-/** 기능별 놀이터 놀이(설계 7-4 F3). 말하기는 놀이터 놀이가 없어 추천을 바꾸지 않는다. */
+/** 기능별 놀이터 놀이(설계 7-4 F3 · 말하기는 K3 「보고 말하기」). */
 export const SKILL_PLAY_MODES: Readonly<Record<'listen' | 'speak' | 'read' | 'write', readonly string[]>> = {
   listen: ['learned-listen', 'sound-compare', 'minimal-pair', 'rhyme-match', 'odd-one-out', 'sentence-picture'],
-  speak: [],
+  speak: ['learned-say'],
   read: ['read-match', 'read-pick', 'sentence-blank', 'sentence-build', 'sight-pop', 'scene-order'],
   write: ['letter-tiles', 'missing-letter', 'spell-pick', 'word-change'],
 }
