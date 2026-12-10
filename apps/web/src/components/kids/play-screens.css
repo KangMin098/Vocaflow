@@ -930,3 +930,15 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 /* 루프 8 — 공간 판이 화면 높이를 다 채우고, 스티커 판은 가운데 큰 진열 */
 .kids-root .play-space{min-height:100%;box-sizing:border-box}
 .kids-root .play-sticker-pages{padding:24px 8px 40px;justify-content:center}
+/* 루프 9 — 블라인드 재채점(4.2/10) 1순위: 활동 무대를 화면 가운데에 크게 */
+.kids-root .kids-course{display:flex;flex-direction:column}
+.kids-root .kids-course>.kids-activity-stage,.kids-root .kids-course>section,.kids-root .kids-course>div:not(.kids-course-header){flex:1;display:grid;place-content:center;justify-items:center;gap:24px}
+.kids-root .kids-course .kids-answer{min-width:clamp(180px,22vw,260px);min-height:clamp(180px,22vw,260px)}
+.kids-root .kids-course :is(.kids-answer,.kids-prompt) :is(strong,b,.kids-letter){font-family:var(--font-kids-display),sans-serif}
+.kids-root .kids-course-header{padding-inline:16px}
+.kids-root .kids-course .kids-activity-board{width:100%;max-width:none;margin-inline:auto;justify-self:stretch}
+.kids-root .kids-course .kids-choice-orbit{width:100%}
+.kids-root .kids-course .kids-choices{max-width:none;width:100%;justify-content:center}
+.kids-root .kids-course .kids-answer.kids-letter .kids-card-art{font-family:var(--font-kids-display),sans-serif;font-size:clamp(96px,12vw,140px)}
+.kids-root .kids-course .kids-book-scene :is(img,.kids-book-page){max-width:min(760px,90%);width:100%}
+.kids-root .kids-course-header .kids-activity-trail{margin-left:8px;overflow:visible}
