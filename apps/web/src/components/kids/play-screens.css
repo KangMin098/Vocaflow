@@ -1007,3 +1007,13 @@ html[data-reduced-motion=on] .kids-root .play-game-named[data-pick]{animation:no
 .kids-root .play-duo-dots i{width:14px;height:14px;border-radius:50%;background:#ffffff40}
 .kids-root .play-duo-dots i[data-state=done]{background:#22b573}
 .kids-root .play-duo-dots i[data-state=now]{background:#ffc93c;box-shadow:0 0 0 3px #ffc93c55}
+
+/* 비교 우위 4 (2026-12-11): 챈트 — 주 행동은 박자 버튼 하나. 선반 버튼은 보조로 낮추고, 박자 버튼은 맥박 고리, 들은 카드는 초록 테두리 */
+.kids-root .play-chant-toolbar>.kids-button{background:#ffffff1f;color:#fff;box-shadow:none;min-width:56px;min-height:56px}
+.kids-root .play-chant-library .play-exposure-cards .kids-answer svg:not(.kids-card-art svg){opacity:.35}
+.kids-root .play-chant-library .play-exposure-cards .kids-answer[data-visited=true]{box-shadow:0 0 0 6px #22b573,0 8px 0 #15804f}
+.kids-root .play-chant-beat{position:relative}
+.kids-root .play-chant-beat::after{content:"";position:absolute;inset:-10px;border-radius:inherit;border:5px solid #ff9f1c;animation:play-beat-ring 1.2s ease-out infinite;pointer-events:none}
+@keyframes play-beat-ring{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.kids-root .play-chant-beat::after{animation:none;opacity:.6}}
+html[data-reduced-motion=on] .kids-root .play-chant-beat::after{animation:none;opacity:.6}
