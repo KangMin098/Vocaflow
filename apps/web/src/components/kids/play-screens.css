@@ -982,3 +982,16 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 .kids-root .kids-course .kids-trace-scene :is(svg,canvas){min-width:min(520px,80%)}
 .kids-root .kids-course-header .kids-activity-trail{margin-left:0!important;transform:none!important;left:auto!important}
 .kids-root .kids-course .kids-answer .kids-card-art :is(.kids-word-art,.kids-word-picture){width:clamp(150px,18vw,210px);height:clamp(150px,18vw,210px)}
+
+/* 비교 우위 1 (2026-12-11): 놀이터 오늘의 놀이 카드를 무대 주인공 크기로, 추천 카드는 숨 쉬듯 떠서 누를 곳을 알린다 */
+.kids-root .play-game-menu:not([data-all]) .play-game-named{min-height:clamp(220px,34vh,320px)}
+.kids-root .play-game-menu:not([data-all]) .play-game-named>svg{width:clamp(96px,12vw,140px);height:auto}
+.kids-root .play-game-menu:not([data-all]) .play-game-name{font-size:clamp(22px,2.4vw,30px)}
+.kids-root .play-game-named[data-pick]{animation:play-pick-breathe 2.4s ease-in-out infinite}
+@keyframes play-pick-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.kids-root .play-game-named[data-pick]{animation:none}}
+html[data-reduced-motion=on] .kids-root .play-game-named[data-pick]{animation:none}
+
+/* 비교 우위 2 (2026-12-11): 스티커북 — 색 원 대신 오려 붙인 그림 스티커(PlaySticker)를 진열판에 붙인다 */
+.kids-root .play-sticker-pages .play-space-sticker,.kids-root .play-sticker-pages .play-space-sticker:nth-child(n){background:transparent;border:0;box-shadow:none;min-height:0;filter:drop-shadow(0 6px 0 rgba(44,42,74,.22))}
+.kids-root .play-sticker-art{width:clamp(110px,13vw,160px);height:auto;display:block}
