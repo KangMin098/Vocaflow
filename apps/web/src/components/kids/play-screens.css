@@ -1056,3 +1056,6 @@ html[data-reduced-motion=on] .kids-root .kids-repeat-scene .kids-record::after{a
 @media (prefers-reduced-motion:reduce){.kids-root .kids-trace-guide-start{animation:none!important}}
 html[data-reduced-motion=on] .kids-root .kids-trace-guide-start{animation:none!important}
 .kids-root .kids-trace-scene .kids-trace-pad{width:min(640px,80vw,83vh)!important;height:auto!important;max-height:none!important}
+
+/* 비교 우위 12 (2026-12-11): 첫소리·글자 활동 — 단색 하늘·모래 대신 직접 그린 해변 장면 */
+.kids-root .kids-course:is([data-scene="initial"],[data-scene="final"],[data-scene="case-match"]){background:url(/kids/scene/letter-beach.svg) center bottom/cover no-repeat #5ec8f2}

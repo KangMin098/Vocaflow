@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
+  <!-- everyEn Play 글자 해변 배경(자체 제작 · 2026-12-11): 하늘·해·바다 물결·모래·조개·불가사리·야자수. 평면 원색만. -->
+  <rect width="1200" height="800" fill="#5ec8f2"/>
+  <circle cx="180" cy="130" r="60" fill="#ffc93c"/>
+  <g fill="#fff"><circle cx="880" cy="110" r="30"/><circle cx="920" cy="94" r="40"/><circle cx="962" cy="114" r="28"/></g>
+  <rect y="520" width="1200" height="90" fill="#1fb5c9"/>
+  <path d="M0 530 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M0 610 C200 590 400 620 600 605 C800 590 1000 620 1200 600 V800 H0Z" fill="#f5d38a"/>
+  <!-- 야자수 -->
+  <path d="M1080 600 C1070 520 1060 440 1080 360" fill="none" stroke="#a8622f" stroke-width="22" stroke-linecap="round"/>
+  <g fill="#22b573"><path d="M1080 360 C1030 330 990 340 960 380 C1010 360 1050 365 1080 360Z"/><path d="M1080 360 C1130 330 1170 340 1200 380 C1150 360 1110 365 1080 360Z"/><path d="M1080 360 C1060 310 1030 290 990 296 C1035 312 1060 330 1080 360Z"/><path d="M1080 360 C1100 310 1130 290 1170 296 C1125 312 1100 330 1080 360Z"/></g>
+  <!-- 조개·불가사리 -->
+  <path d="M150 720 a28 28 0 0 1 56 0z" fill="#ff8fb5"/><path d="M178 692 v28 M164 698 l8 22 M192 698 l-8 22" stroke="#c92f66" stroke-width="3"/>
+  <path d="M960 720 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3z" fill="#ff9f1c"/>
+</svg>
