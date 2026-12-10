@@ -924,3 +924,6 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 .kids-root .play-duo-state{font-size:22px}
 /* 주간 리포트: 숫자는 크게, 설명은 한 줄 아래로 */
 .kids-root .play-weekly-stats strong,.kids-root .play-weekly-stats b{font-family:var(--font-kids-display),sans-serif;font-size:40px;line-height:1}
+/* 루프 7 — 두 편 색 구분: 위(맞은편) 주황, 아래(나) 파랑 */
+.kids-root .play-duo-half[data-side=top]{background:#ff8a1f;box-shadow:0 10px 0 #c96510}
+.kids-root .play-duo-middle :is(button,.kids-button){background:#fff;color:#2c2a4a}
