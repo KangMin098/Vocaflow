@@ -151,7 +151,9 @@ export function PlaySpaces(props: PlaySpacesProps) {
   useEffect(() => { const element = dialog.current; element?.showModal(); return () => { epoch.current += 1; element?.close(); callbacks.current.stop() } }, [])
   const uniqueWords = Array.from(new Map(words.map(item => [item.word, item])).values())
   // 놀이터 글자 놀이: 3~5글자 낱말 최대 5개. 기록·별·숙달 없음(다른 놀이와 같은 노출 연습).
-  const letterWords = uniqueWords.filter(item => /^[a-z]{3,5}$/.test(item.word)).slice(0, 5)
+  // 글자 놀이는 끝낸 유닛에서 배운 낱말을 먼저 쓴다(설계 7-4 W1) — 모자라면 다른 낱말로 채운다.
+  const learnedIds = new Set(roomWords(uniqueWords, props.units, completedUnitIds).map(item => item.word))
+  const letterWords = uniqueWords.filter(item => /^[a-z]{3,5}$/.test(item.word)).sort((a, b) => Number(learnedIds.has(b.word)) - Number(learnedIds.has(a.word))).slice(0, 5)
   const knownWords = new Set(uniqueWords.map(item => item.word))
   // 글자 바꿔 놀이는 한 글자만 다른 짝이 있는 낱말만(짝 없는 낱말은 놀이가 안 된다)
   const changeWords = kind === 'games' ? uniqueWords.filter(item => wordChangeActivity(item, uniqueWords, 'probe', guide('games'))).slice(0, 5) : []

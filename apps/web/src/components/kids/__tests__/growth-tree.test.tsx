@@ -21,6 +21,7 @@ describe('나의 영어 나무', () => {
     const branches = [...host.querySelectorAll('.play-growth-branch')]
     expect(branches.map(b => b.getAttribute('data-skill'))).toEqual(['listen', 'speak', 'read', 'write'])
     expect(branches[0].getAttribute('aria-label')).toBe('듣기 2단계 새싹: 모두 20번, 오늘 3번 들었어요')
+    expect(branches[0].querySelector('.play-growth-stage')?.textContent).toBe('2단계 · 새싹 · 다음까지 20')
     expect(branches[1].querySelector('.play-growth-today')).toBeNull()
     const bar = host.querySelector('[role=progressbar]')!
     expect([bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemax')]).toEqual(['18', '30'])
