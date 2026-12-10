@@ -995,3 +995,15 @@ html[data-reduced-motion=on] .kids-root .play-game-named[data-pick]{animation:no
 /* 비교 우위 2 (2026-12-11): 스티커북 — 색 원 대신 오려 붙인 그림 스티커(PlaySticker)를 진열판에 붙인다 */
 .kids-root .play-sticker-pages .play-space-sticker,.kids-root .play-sticker-pages .play-space-sticker:nth-child(n){background:transparent;border:0;box-shadow:none;min-height:0;filter:drop-shadow(0 6px 0 rgba(44,42,74,.22))}
 .kids-root .play-sticker-art{width:clamp(110px,13vw,160px);height:auto;display:block}
+
+/* 비교 우위 3 (2026-12-11): 둘이 함께 가운데 — 한 줄 막대(설정 · 큰 듣기 · 별과 판 점), 숫자에 「판」 */
+.kids-root .play-duo-middle{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;padding:12px 16px}
+.kids-root .play-duo-middle>.kids-button{order:2;min-width:96px;min-height:96px;border-radius:50%;background:#ff9f1c;color:#fff;box-shadow:0 6px 0 #c9700a}
+.kids-root .play-duo-middle .play-duo-sizes{order:1;display:flex;gap:8px;padding:6px;border-radius:999px;background:#ffffff1f}
+.kids-root .play-duo-middle .play-duo-sizes .kids-button{min-width:56px;min-height:56px;font-size:22px}
+.kids-root .play-duo-sizes small{font-size:13px;margin-left:1px}
+.kids-root .play-duo-score{order:3;display:inline-flex;align-items:center;gap:10px;color:#ffc93c;font:700 24px/1 Jua,sans-serif}
+.kids-root .play-duo-dots{display:inline-flex;gap:6px}
+.kids-root .play-duo-dots i{width:14px;height:14px;border-radius:50%;background:#ffffff40}
+.kids-root .play-duo-dots i[data-state=done]{background:#22b573}
+.kids-root .play-duo-dots i[data-state=now]{background:#ffc93c;box-shadow:0 0 0 3px #ffc93c55}

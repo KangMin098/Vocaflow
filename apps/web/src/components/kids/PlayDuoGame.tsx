@@ -45,7 +45,7 @@ export function PlayDuoGame({ words, play }: { words: readonly KidsWord[]; play:
   if (!rounds.length) return null
   const restart = () => { setRound(0); setStars(0); setRight({ top: false, bottom: false }); setMiss({ top: false, bottom: false }) }
   const modes = <div className="play-duo-sizes" role="group" aria-label="어떻게 놀까요"><button type="button" className="kids-button" aria-pressed={mode === 'listen'} aria-label="둘이 듣고 고르기" onClick={() => { setMode('listen'); restart() }}><Ear aria-hidden /></button><button type="button" className="kids-button" aria-pressed={mode === 'speak'} aria-label="한 사람이 말하고 고르기" onClick={() => { setMode('speak'); restart() }}><Mic aria-hidden /></button></div>
-  const sizes = <>{modes}<div className="play-duo-sizes" role="group" aria-label="몇 판 할까요">{DUO_ROUND_CHOICES.map(count => <button key={count} type="button" className="kids-button" aria-pressed={size === count} aria-label={`${count}판 하기`} onClick={() => { setSize(count); restart() }}>{count}</button>)}</div></>
+  const sizes = <>{modes}<div className="play-duo-sizes" role="group" aria-label="몇 판 할까요">{DUO_ROUND_CHOICES.map(count => <button key={count} type="button" className="kids-button" aria-pressed={size === count} aria-label={`${count}판 하기`} onClick={() => { setSize(count); restart() }}>{count}<small aria-hidden="true">판</small></button>)}</div></>
   if (!current) return <div className="play-duo-done" role="status"><Star size={72} fill="currentColor" aria-hidden /><p>둘이 함께 별 {stars}개! 서로 칭찬해 줘요.</p>{sizes}</div>
   function pick(side: Side, word: KidsWord) {
     if (right[side]) return
@@ -66,7 +66,7 @@ export function PlayDuoGame({ words, play }: { words: readonly KidsWord[]; play:
     <div className="play-duo-middle">
       {mode === 'listen' && <button type="button" className="kids-button" aria-label="소리 다시 듣기" onClick={() => play(current.target.audio)}><Ear size={40} aria-hidden /></button>}
       {round === 0 && !right.top && !right.bottom && sizes}
-      <span aria-label={`함께 모은 별 ${stars}개`}><Star fill="currentColor" aria-hidden /> {stars} · {round + 1}/{rounds.length}</span>
+      <span className="play-duo-score" aria-label={`함께 모은 별 ${stars}개, ${rounds.length}판 중 ${round + 1}번째`}><Star fill="currentColor" aria-hidden /> {stars}<span className="play-duo-dots" aria-hidden="true">{rounds.map((_, index) => <i key={index} data-state={index < round ? "done" : index === round ? "now" : undefined} />)}</span></span>
     </div>
     {half('bottom')}
   </div>
