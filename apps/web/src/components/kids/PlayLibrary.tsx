@@ -9,6 +9,7 @@ import type { PlayExpansionBindings } from './PlayExpansionHub'
 import { KidsFigure } from './KidsFigure'
 import { PlayReadAloud } from './PlayReadAloud'
 import { PlayBedtimeStory } from './PlayBedtimeStory'
+import { orderByInterest, readInterests } from '@/lib/play-content/interests'
 import { PlayOriginalBooks } from './PlayOriginalBooks'
 import type { PlayOriginalBook } from '@/lib/play-content/original-books'
 import { track } from '@/lib/analytics/client'
@@ -34,7 +35,10 @@ export function PlayLibrary({ books, originals = [], canRead, play, stop, onClos
   useEffect(()=>{live.current=true;return()=>{live.current=false}},[])
   const identity=(book:PlayLibraryBook)=>book.courseId==='sun-moon-v0-01'?'sun-moon':book.activity.id.replace(/-day-\d+-activity-\d+$/,'').replace(/-v0-\d+-book$/,'')
   const bookId=(book:PlayLibraryBook)=>book.courseId==='sun-moon-v0-01'?'sun-moon':book.courseId.replace(/-day-\d+$/,'').replace(/-v0-\d+$/,'')
-  const visible=books.filter(book=>(!favoriteOnly||favorites.includes(bookId(book)))&&(!topic||book.activity.pages.some(page=>page.words.some(word=>word.word===topic)))&&(!query.trim()||book.activity.pages.some(page=>page.imageAlt.includes(query.trim())||page.words.some(word=>`${word.word} ${word.ko}`.toLowerCase().includes(query.trim().toLowerCase())))))
+  const [interests]=useState(()=>expansion?readInterests(expansion.childId):[])
+  const filtered=books.filter(book=>(!favoriteOnly||favorites.includes(bookId(book)))&&(!topic||book.activity.pages.some(page=>page.words.some(word=>word.word===topic)))&&(!query.trim()||book.activity.pages.some(page=>page.imageAlt.includes(query.trim())||page.words.some(word=>`${word.word} ${word.ko}`.toLowerCase().includes(query.trim().toLowerCase())))))
+  // 관심사(L5): 고른 이야기가 담긴 책을 앞으로 — 걸러 내지 않고 순서만.
+  const visible=orderByInterest(filtered,book=>book.activity.pages.flatMap(page=>page.words.map(word=>word.word)),interests)
   const topics=Array.from(new Map(books.flatMap(book=>book.activity.pages[0].words.slice(0,1)).map(word=>[word.word,word])).values())
   async function favorite(book:PlayLibraryBook){if(!expansion||sending.current)return;sending.current=true;setSaving(bookId(book));setError(false);try{const next=await expansion.onFavorite(bookId(book),!favorites.includes(bookId(book)));if(live.current)setFavorites(next.favorites)}catch{if(live.current)setError(true)}finally{sending.current=false;if(live.current)setSaving(null)}}
   useEffect(() => { const element = dialog.current; element?.showModal(); return () => element?.close() }, [])

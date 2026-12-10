@@ -108,3 +108,8 @@
 .play-praise-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .play-praise-tools .kids-button { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 14px; }
 .play-praise-button { color: #ff4f8b; }
+.play-interest-picker { margin: 16px 0; }
+.play-interest-picker p { word-break: keep-all; }
+.play-interest-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.play-interest-options .kids-button { min-height: 48px; padding: 0 16px; font-weight: 700; }
+.play-interest-options .kids-button[aria-pressed="true"] { background: #22b573; color: #fff; }

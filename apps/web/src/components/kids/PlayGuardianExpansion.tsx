@@ -7,6 +7,7 @@ import type { KidsRewardsState } from '@/app/kids/_data/rewards'
 import type { PlayExpansionBindings } from './PlayExpansionHub'
 import { PlayLocalRecordingPanel } from './PlayLocalRecordings'
 import { PlayPraiseRecorder } from './PlayPraiseVoice'
+import { PlayInterestPicker } from './PlayInterestPicker'
 import { PlayOfflinePreparationPanel } from './PlayOffline'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import { PlayLearningPlan } from './PlayLearningPlan'
@@ -40,6 +41,7 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
     <section><h3>여행 위치 조정</h3><p>학습 난이도는 V-Level을 따릅니다. 소리 섬 안의 다섯 묶음은 코스 위치입니다. 위치를 옮겨도 이전 응답을 지우거나 완료 기록을 만들지 않습니다.</p><label>시작할 코스 묶음<select value={level} onChange={event=>setLevel(event.target.value)} disabled={busy}><option value="">선택하세요</option>{bindings.islands.flatMap(i=>i.levels).map(item=><option key={item.id} value={item.id}>{item.title} · V{item.vLevel}</option>)}</select></label><button disabled={busy||!level} onClick={()=>void save(`level-${level}`,id=>bindings.onLevel(level,id))}>이 위치에서 이어가기</button><button disabled={busy} onClick={()=>router.push(`${PLAY_APP_PATH}/assessment?kind=placement`)}>배치 소리 찾기 다시 하기</button></section>
     <PlayLocalRecordingPanel/>
     <PlayPraiseRecorder childId={bindings.childId}/>
+    <PlayInterestPicker childId={bindings.childId}/>
     {message&&<p role="status">{message}</p>}
   </div>
 }
