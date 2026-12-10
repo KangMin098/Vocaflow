@@ -216,3 +216,38 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=retry] { 
 .play-growth-cando { margin: 12px 0 0; padding-left: 1.2em; word-break: keep-all; }
 @media (max-width: 560px) { .play-growth-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .play-growth-bar span { transition: none; } }
+
+/* 나의 영어 나무 — 동적 그림(데이터로 그린 SVG + CSS 움직임) */
+.play-growth { background: #2c2a4a; color: #fff; box-shadow: none; }
+.play-growth .play-growth-title { color: #fff; }
+.play-growth-art { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto 8px; overflow: visible; }
+.play-growth-sway { transform-origin: 200px 330px; transform-box: view-box; animation: play-growth-sway 6s ease-in-out infinite alternate; }
+.play-growth-limb path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: play-growth-draw 900ms ease-out forwards; }
+.play-growth-leaf { transform-box: fill-box; transform-origin: left center; animation: play-growth-leaf-in 500ms ease-out backwards; }
+.play-growth-leaf[data-fresh] { animation: play-growth-leaf-in 500ms ease-out backwards, play-growth-fresh 1.6s ease-in-out 1.2s infinite alternate; }
+.play-growth-fruit { animation: play-growth-pop 450ms cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.play-growth-halo { animation: play-growth-halo 4s ease-in-out infinite alternate; }
+.play-growth-spark { opacity: 0; animation: play-growth-spark 2.4s ease-in-out infinite; }
+.play-growth-branch { color: #23443b; }
+.play-growth-words, .play-growth-days-text, .play-growth-cando { color: #fff; }
+.play-growth-note, .play-growth-listen { color: #d6d3f0; }
+.play-growth-words b { color: #ffc93c; }
+.play-growth-bar { background: rgba(255, 255, 255, 0.15); }
+.play-growth-bar span { background: linear-gradient(90deg, #ffc93c, #ff8a1f); }
+.play-growth-days > span[aria-hidden]:not(.play-growth-days-text) { border-color: #7a76b0; }
+.play-growth-days > span[data-on] { background: #ffc93c; border-color: #ffc93c; }
+@keyframes play-growth-sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@keyframes play-growth-draw { to { stroke-dashoffset: 0; } }
+@keyframes play-growth-leaf-in { from { opacity: 0; transform: scale(0); } }
+@keyframes play-growth-fresh { from { filter: brightness(1); } to { filter: brightness(1.45) drop-shadow(0 0 4px #fff); } }
+@keyframes play-growth-pop { from { opacity: 0; transform: scale(0); } }
+@keyframes play-growth-halo { from { opacity: 0.6; } to { opacity: 1; } }
+@keyframes play-growth-spark { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-10px); } }
+@keyframes play-growth-fade { from { opacity: 0; } }
+/* 움직임 줄이기: 이동·회전·확대는 끄고 페이드만 남긴다 */
+@media (prefers-reduced-motion: reduce) {
+  .play-growth-sway, .play-growth-leaf[data-fresh] { animation: none; }
+  .play-growth-limb path { animation: none; stroke-dashoffset: 0; }
+  .play-growth-leaf, .play-growth-fruit { animation: play-growth-fade 400ms ease-out backwards; }
+  .play-growth-spark { display: none; }
+}

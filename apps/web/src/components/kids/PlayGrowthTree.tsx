@@ -6,6 +6,7 @@
 import { BookOpen, Ear, Mic, PenLine, Sprout } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
   listen: { label: '듣기', verb: '들었어요', icon: <Ear size={28} aria-hidden /> },
@@ -33,6 +34,7 @@ export function PlayGrowthTree({ growth }: { growth: PlayGrowth }) {
   const { week, lastWeek } = growth.listening
   return <section className="play-growth" aria-labelledby="play-growth-title">
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
+    <GrowthTreeArt growth={growth} />
     <ul className="play-growth-branches">
       {SKILLS.map(skill => {
         const view = SKILL_VIEW[skill]
@@ -56,4 +58,33 @@ export function PlayGrowthTree({ growth }: { growth: PlayGrowth }) {
     </p>
     {lines.length > 0 && <ul className="play-growth-cando" aria-label="할 수 있게 된 것">{lines.map(line => <li key={line}>{line}</li>)}</ul>}
   </section>
+}
+
+const SKILL_COLOR: Record<Skill, string> = { listen: '#2f80ed', speak: '#ff8a1f', read: '#22b573', write: '#7b3fe4' }
+
+/** 동적 나무 그림: 기록으로 모양이 정해지고, 오늘 돋은 잎·열매·반짝임이 움직인다(설명은 아래 목록이 맡는다 — 그림은 장식). */
+export function GrowthTreeArt({ growth }: { growth: PlayGrowth }) {
+  const layout = treeLayout(growth)
+  const grewToday = SKILLS.some(skill => growth.skills[skill].today > 0)
+  return <svg className="play-growth-art" viewBox={`0 0 400 ${layout.height}`} aria-hidden="true" focusable="false" data-grew={grewToday || undefined}>
+    <defs>
+      <radialGradient id="play-growth-glow" cx="50%" cy="45%" r="55%"><stop offset="0%" stopColor="#ffc93c" stopOpacity="0.35" /><stop offset="100%" stopColor="#ffc93c" stopOpacity="0" /></radialGradient>
+      <path id="play-growth-leaf" d="M0 0 C6 -10 16 -12 22 0 C16 12 6 10 0 0 Z" />
+    </defs>
+    <circle className="play-growth-halo" cx="200" cy="170" r="170" fill="url(#play-growth-glow)" />
+    <ellipse cx={TREE_BASE.x} cy={TREE_BASE.y + 6} rx="150" ry="22" fill="#22b573" opacity="0.9" />
+    <g className="play-growth-sway">
+      <path d={layout.trunk} fill="#8a5a3b" />
+      {layout.branches.map(branch => <g key={branch.skill} className="play-growth-limb" data-skill={branch.skill}>
+        <path d={branch.path} fill="none" stroke="#8a5a3b" strokeWidth={6 + 6 * branch.reach} strokeLinecap="round" />
+        {branch.leaves.map((leaf, i) => <use key={i} href="#play-growth-leaf" className="play-growth-leaf" data-fresh={leaf.fresh || undefined}
+          transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.angle})`} fill={SKILL_COLOR[branch.skill]}
+          style={{ animationDelay: `${leaf.delay}ms` }} />)}
+      </g>)}
+      {layout.fruits.map((fruit, i) => <g key={i} className="play-growth-fruit" transform={`translate(${fruit.x} ${fruit.y})`} style={{ animationDelay: `${600 + i * 120}ms` }}>
+        <circle r="9" fill="#ffc93c" /><circle r="3" cx="-3" cy="-3" fill="#fff" opacity="0.7" />
+      </g>)}
+    </g>
+    {grewToday && [0, 1, 2, 3, 4].map(i => <circle key={i} className="play-growth-spark" cx={110 + i * 45} cy={60 + (i % 2) * 40} r="4" fill="#fff" style={{ animationDelay: `${i * 300}ms` }} />)}
+  </svg>
 }
