@@ -1,9 +1,10 @@
 // apps/play/lib/session.ts
-// 셸이 시작할 때 한 번: 보호자 세션(P3 는 웹뷰 저장소 · P4 에서 Keychain/Keystore 어댑터로 교체)과 네이티브 진동 연결.
+// 셸이 시작할 때 한 번: 보호자 세션(네이티브는 Keychain/Keystore · 브라우저는 웹뷰 저장소)과 네이티브 진동 연결.
 import { Capacitor } from '@capacitor/core'
 import { Haptics, ImpactStyle } from '@capacitor/haptics'
 import { createPlayAppSession, type PlayAppSession, type PlaySessionStorage } from '@/lib/play-port/app-session'
 import { configureHaptics } from '@/lib/play-device/haptics'
+import { secureSessionStorage } from './native'
 
 const webStorage: PlaySessionStorage = {
   getItem: key => { try { return localStorage.getItem(key) } catch { return null } },
@@ -14,7 +15,7 @@ const webStorage: PlaySessionStorage = {
 let session: PlayAppSession | null = null
 /** 브라우저(앱 웹뷰)에서 처음 부를 때 만든다 — 정적 내보내기(서버 렌더) 중에는 만들지 않는다. */
 export function playSession(): PlayAppSession {
-  session ??= createPlayAppSession({ url: process.env.PLAY_SUPABASE_URL ?? '', anonKey: process.env.PLAY_SUPABASE_ANON_KEY ?? '', storage: webStorage })
+  session ??= createPlayAppSession({ url: process.env.PLAY_SUPABASE_URL ?? '', anonKey: process.env.PLAY_SUPABASE_ANON_KEY ?? '', storage: secureSessionStorage(webStorage) })
   return session
 }
 

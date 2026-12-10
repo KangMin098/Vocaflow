@@ -8,6 +8,8 @@ import { Moru } from '../Moru'
 import { PlayAccessibilityProvider } from '../PlayAccessibility'
 import { PlayLocalRecordingsProvider } from '../PlayLocalRecordings'
 import { KidsUsageSession } from '../KidsUsage'
+import { ParentalGate } from './ParentalGate'
+import { appMedia } from '@/lib/play-port/media'
 import { configurePlayEndpoint } from '@/lib/play-port/endpoint'
 import { createHttpClient, PlayApiFailure } from '@/lib/play-port/http'
 import { readAppChild, writeAppChild, type PlayAppSession, type SignInResult } from '@/lib/play-port/app-session'
@@ -37,7 +39,7 @@ export function usePlayApp(): PlayAppState {
 type Phase = 'boot' | 'update' | 'signed-out' | 'offline' | 'ready'
 
 /** 앱이 켜지면: 서버 설정(최소 버전) → 보호자 세션 → 놀이. 실패마다 아이가 이해할 수 있는 화면 하나. */
-export function PlayAppProvider({ session, baseUrl, appVersion, storeUrl, children }: { session: PlayAppSession; baseUrl: string; appVersion: string; storeUrl?: string; children: ReactNode }) {
+export function PlayAppProvider({ session, baseUrl, appVersion, storeUrl, openExternal = defaultOpen, children }: { session: PlayAppSession; baseUrl: string; appVersion: string; storeUrl?: string; openExternal?: (url: string) => void; children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>('boot')
   const [config, setConfig] = useState<PlayAppConfig | null>(null)
   const [child, setChildState] = useState<string | null>(null)
@@ -47,7 +49,7 @@ export function PlayAppProvider({ session, baseUrl, appVersion, storeUrl, childr
     configurePlayEndpoint({ baseUrl, token: session.token })
     return createHttpClient({ childId: () => childRef.current, appVersion })
   }, [baseUrl, session, appVersion])
-  const setChild = useCallback((id: string | null) => { childRef.current = id; setChildState(id); writeAppChild(id) }, [])
+  const setChild = useCallback((id: string | null) => { if (id !== childRef.current) appMedia.clear(); childRef.current = id; setChildState(id); writeAppChild(id) }, [])
 
   const boot = useCallback(async () => {
     setPhase('boot')
@@ -62,7 +64,7 @@ export function PlayAppProvider({ session, baseUrl, appVersion, storeUrl, childr
   useEffect(() => { void boot() }, [boot])
   useEffect(() => session.onChange(signedIn => { if (!signedIn) setPhase(current => (current === 'ready' ? 'signed-out' : current)) }), [session])
 
-  const signedOut = useCallback(() => { void session.signOut(); setChild(null); setPhase('signed-out') }, [session, setChild])
+  const signedOut = useCallback(() => { appMedia.clear(); void session.signOut(); setChild(null); setPhase('signed-out') }, [session, setChild])
   // 아이 고르기·만들기는 서버 확인 뒤 앱이 고른 아이를 기억한다(쿠키가 없으므로).
   const port = useMemo<PlayCommands>(() => ({
     ...http.port,
@@ -77,8 +79,10 @@ export function PlayAppProvider({ session, baseUrl, appVersion, storeUrl, childr
   else if (phase === 'offline') body = <PlayAppOffline onRetry={() => void boot()} />
   else if (phase === 'signed-out') body = <PlayAppLogin onSignIn={async (email, password) => { const result = await session.signIn(email, password); if (result === 'ok') setPhase('ready'); return result }} />
   else body = child ? <PlayLocalRecordingsProvider key={child} childId={child}><KidsUsageSession key={child} childId={child} initialBudget={budget}>{children}</KidsUsageSession></PlayLocalRecordingsProvider> : children
-  return <div className="kids-root"><PlayAccessibilityProvider><AppContext.Provider value={value}>{body}</AppContext.Provider></PlayAccessibilityProvider></div>
+  return <div className="kids-root"><PlayAccessibilityProvider><AppContext.Provider value={value}><ParentalGate open={openExternal}>{body}</ParentalGate></AppContext.Provider></PlayAccessibilityProvider></div>
 }
+
+const defaultOpen = (url: string) => { window.open(url, '_blank', 'noopener,noreferrer') }
 
 /** 앱을 이만큼 넘게 덮어 두었다 다시 열면 화면 데이터를 새로 받는다. */
 export const STALE_AFTER_MS = 10 * 60 * 1000

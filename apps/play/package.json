@@ -11,10 +11,14 @@
     "cap:ios": "cap open ios"
   },
   "dependencies": {
+    "@aparajita/capacitor-secure-storage": "^6",
     "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6",
+    "@capacitor/browser": "^6",
     "@capacitor/core": "^6.2.0",
     "@capacitor/haptics": "^6.0.2",
     "@capacitor/ios": "^6.2.0",
+    "@capacitor/status-bar": "^6",
     "@supabase/supabase-js": "^2.104.1",
     "lucide-react": "^1.11.0",
     "next": "14.2.35",

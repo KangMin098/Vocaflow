@@ -143,6 +143,14 @@ apps/web/src/components/kids   화면(공용) — 장기적으로 packages/play-
 - 아직: Android/iOS 네이티브 프로젝트 생성(`npx cap add android|ios`)과 에뮬레이터 완주 — 이 PC에 JDK·Android SDK 가 없고 iOS 는 Mac 필요. 세션 보관은 P3 웹뷰 저장소 → P4 Keychain/Keystore 어댑터. `PLAY_API_BASE` 기본값 `http://10.0.2.2:3000`은 개발용 — 출시 빌드는 `PLAY_RELEASE=1`로 만들며 https 주소가 없으면 빌드가 멈춘다. 셸에 CSP(연결은 Play 서버·Supabase 만).
 - L3 독립 AI 검토(AI_INDEPENDENT_REVIEWED): PASS_WITH_FIXES → 출시 빌드 https 강제·CSP·Bearer 응답 `Vary: Authorization` 반영. 남은 것: 세션을 웹뷰 저장소에 두는 동안(P3)은 내부 테스트용으로만 배포, P4 Keychain/Keystore 로 교체. Android 출처(`https://localhost`)는 배포 시 `PLAY_APP_ORIGINS`에 명시.
 
+### 3-12. P4 네이티브 연결 현황 (2026-12-10)
+
+- 이야기 그림·소리: `story-media` 가 Bearer 를 받는다(GET·HEAD·OPTIONS). 앱은 `lib/play-port/media.ts` 의 `appMedia` 로 받아 blob 주소로 바꿔 끼운다(동시 4개 · 실패는 원래 주소 유지 · 로그아웃/아이 바꾸기에 지우고 revoke).
+- 보호자 세션: 네이티브는 `@aparajita/capacitor-secure-storage`(iOS Keychain · Android Keystore, 접두어 `everyen-play.`). 이전 localStorage 세션은 처음 읽을 때 한 번 옮기고 지운다. 브라우저로 연 셸은 localStorage 그대로.
+- 보호자 관문 `components/kids/app/ParentalGate.tsx`: 같은 앱 경로가 아닌 모든 링크(다른 사이트·mailto·intent·market 등)를 문서 캡처 단계에서 가로채 두 자리×한 자리 곱셈 뒤에만 연다. 네이티브는 `@capacitor/browser` 시트로 연다.
+- 안드로이드 뒤로 가기: 기록이 있으면 뒤로, 놀이 첫 화면이면 종료 대신 최소화. 상태 표시줄 숨김(몰입). 화면 방향은 잠그지 않는다(가로 우선 · 세로 지원).
+- 남은 일: 네이티브 프로젝트(`cap add`)·에뮬레이터 실행(JDK/Android SDK·Mac 필요), `allowNavigation` 으로 웹뷰 이동 차단 보강, `window.open`·`location` 직접 이동은 관문 밖이라 화면 코드에서 쓰지 않는다.
+
 ## 4. 단계 계획
 
 | 단계 | 내용 | 완료 기준 | 승인 필요 |

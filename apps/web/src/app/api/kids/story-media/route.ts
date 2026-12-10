@@ -2,6 +2,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { authorizePlayStories } from '@/app/kids/_data/published-stories'
 import { UUID } from '@/app/kids/_data/profiles'
+import { withPlayBearer } from '@/lib/play-api/bearer'
+import { preflight } from '@/lib/play-api/handler'
 import { readPublishedStoryMedia } from '@/lib/play-factory/story-publication'
 
 export const runtime = 'nodejs'
@@ -42,8 +44,10 @@ async function respond(request: NextRequest, head: boolean) {
     return mediaResponse(media.bytes, media.contentType, head ? null : request.headers.get('range'), head)
   } catch { return failure(404) }
 }
-export async function GET(request: NextRequest) { return respond(request, false) }
+// 패드 앱은 같은 경로를 Bearer 로 받아 그림·소리를 앱 안 임시 주소(blob)로 바꿔 쓴다. 소유·발행 확인은 그대로.
+export function GET(request: NextRequest) { return withPlayBearer(request, () => respond(request, false)) }
+export function OPTIONS(request: NextRequest) { return preflight(request) }
 export async function HEAD(request: NextRequest) {
-  const result = await respond(request, true)
+  const result = await withPlayBearer(request, () => respond(request, true))
   return new NextResponse(null, { status: result.status, headers: result.headers })
 }

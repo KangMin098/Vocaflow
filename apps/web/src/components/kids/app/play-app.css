@@ -26,3 +26,14 @@
 @keyframes play-app-fade{from{opacity:.35}to{opacity:1}}
 @keyframes play-app-still{from,to{transform:none}}
 .play-app-screen .play-app-moru img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+
+/* 보호자 관문(외부 링크 전) */
+.play-gate { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgb(20 30 40 / 0.55); padding: 16px; }
+.play-gate-card { width: min(420px, 100%); display: grid; gap: 14px; padding: 24px; border-radius: 24px; background: #fffdf7; color: #2b2a28; box-shadow: 0 18px 40px rgb(0 0 0 / 0.25); }
+.play-gate-card h2 { display: flex; align-items: center; gap: 8px; font-size: 1.35rem; font-weight: 800; }
+.play-gate-card label { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 800; }
+.play-gate-card input { width: 5ch; min-height: 48px; border-radius: 12px; border: 2px solid #c9bfae; padding: 4px 10px; font-size: 1.5rem; }
+.play-gate-card input:focus-visible, .play-gate-card button:focus-visible { outline: 3px solid #2f7dd1; outline-offset: 2px; }
+.play-gate-card [role=alert] { color: #9c3a30; font-weight: 700; }
+.play-gate-actions { display: flex; justify-content: space-between; gap: 12px; }
+.play-gate-actions button { min-width: 64px; min-height: 52px; }

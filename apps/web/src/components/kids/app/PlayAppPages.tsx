@@ -2,7 +2,7 @@
 'use client'
 // 패드 앱의 네 화면: 웹 라우트(/everyen/play · /course · /assessment · /complete)와 같은 경로에 놓인다.
 // 화면 컴포넌트는 웹과 같고, 데이터만 HTTP 스냅샷 + 포트로 받는다. 「새로고침」은 스냅샷을 다시 받는 것이다.
-import { Suspense, useEffect, useMemo } from 'react'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { PlayHomeView } from '../PlayHomeView'
 import { PlayCourseView } from '../PlayCourseView'
@@ -11,6 +11,19 @@ import { PlayAssessmentRoute } from '../PlayAssessmentRoute'
 import { PlayNavProvider } from '@/lib/play-port/nav'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import { PlayAppOffline, PlayAppSplash, usePlayApp, usePlaySnapshot } from './PlayApp'
+import { appMedia as media } from '@/lib/play-port/media'
+
+/** 화면은 바로 그리고, 보호자 인증이 필요한 그림·소리는 받아지는 대로 바꿔 끼운다. */
+function useAppMedia<T>(data: T | undefined): T | undefined {
+  const [resolved, setResolved] = useState<{ from: T; to: T } | null>(null)
+  useEffect(() => {
+    if (data === undefined) return
+    let alive = true
+    void media.resolve(data).then(to => { if (alive) setResolved({ from: data, to }) })
+    return () => { alive = false }
+  }, [data])
+  return resolved && resolved.from === data ? resolved.to : data
+}
 
 function useNav(reload: () => Promise<void> | void) {
   const router = useRouter()
@@ -21,11 +34,12 @@ export function PlayAppHome() {
   const app = usePlayApp()
   const snapshot = usePlaySnapshot(() => app.http.home(), [app.http, app.child])
   const nav = useNav(snapshot.reload)
+  const data = useAppMedia(snapshot.data)
   const budget = snapshot.data?.mode === 'curriculum' ? snapshot.data.rewards?.timeBudget ?? null : null
   useEffect(() => { app.setBudget(budget) }, [app, budget])
   if (snapshot.status === 'error') return <PlayAppOffline onRetry={() => void snapshot.reload()} />
-  if (!snapshot.data) return <PlayAppSplash />
-  return <PlayNavProvider value={nav}><PlayHomeView data={snapshot.data} port={app.port} /></PlayNavProvider>
+  if (!data) return <PlayAppSplash />
+  return <PlayNavProvider value={nav}><PlayHomeView data={data} port={app.port} /></PlayNavProvider>
 }
 
 export function PlayAppCourse() {
