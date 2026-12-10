@@ -21,3 +21,5 @@
   #play-print-root .play-weekly-report { padding:24px; color:#000; }
   #play-print-root .play-weekly-stats div { border:1px solid #000; background:#fff; }
 }
+.play-weekly-stages { width: 100%; border-collapse: collapse; margin: 6px 0; }
+.play-weekly-stages th, .play-weekly-stages td { padding: 6px 8px; border-bottom: 1px solid #e3e0d8; text-align: left; word-break: keep-all; }

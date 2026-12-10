@@ -5,6 +5,7 @@ import { Printer } from 'lucide-react'
 import type { KidsGuardianReport } from '@/app/kids/_data/rewards'
 import type { PlayReviewWeekItem } from '@/app/kids/_data/word-memory-server'
 import { track } from '@/lib/analytics/client'
+import { SKILLS, skillStage, STAGE_NAMES, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import './play-weekly-report.css'
 
 /** 지난주 리포트 한 장: 영수증에서 계산한 수치만 쓰고, 기록이 없는 항목은 「기록 없음」으로 둔다(추정하지 않음). */
@@ -38,7 +39,7 @@ export function coachingTip(rows: ReturnType<typeof weeklyReportRows>, activeSec
   return '스스로 고른 낱말로 집 안 물건 찾기 놀이를 해 보세요. 아이가 영어로 말하면 그대로 따라 말해 주는 것만으로 충분해요.'
 }
 
-export function PlayWeeklyReport({ name, report, reviews = [] }: { name: string; report: KidsGuardianReport; reviews?: readonly PlayReviewWeekItem[] }) {
+export function PlayWeeklyReport({ name, report, reviews = [], growth }: { name: string; report: KidsGuardianReport; reviews?: readonly PlayReviewWeekItem[]; growth?: PlayGrowth | null }) {
   const rows = weeklyReportRows(report, reviews)
   const section = useRef<HTMLElement>(null)
   function print() {
@@ -66,8 +67,27 @@ export function PlayWeeklyReport({ name, report, reviews = [] }: { name: string;
     <p>{rows.reviewed ? `${rows.reviewed}번 중 첫 선택으로 ${rows.reviewedCorrect}번 맞혔어요.` : '지난 7일 동안 다시 만난 낱말이 없어요.'}</p>
     <h4>다음에 만날 낱말</h4>
     {rows.next.length ? <p lang="en">{rows.next.join(' · ')}</p> : <p>다음 코스 낱말을 아직 정하지 않았어요.</p>}
+    {growth && <GrowthStages growth={growth} />}
     <h4>이번 주 함께 해 볼 것</h4>
     <p className="play-weekly-coach">{coachingTip(rows, report.lastWeek.activeSeconds, report.lastWeek.finishedBooks)}</p>
     <p className="play-weekly-note">스스로 고른 낱말은 도움 없이 첫 응답으로 맞힌 것만 셉니다. 보거나 재생한 기록은 「만난 낱말」로만 표시하며 숙달로 보지 않습니다.</p>
   </section>
+}
+
+const SKILL_LABEL: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
+
+/** 보호자용 4기능 성장 단계: 단계·누적 횟수·다음 단계까지. 시험 레벨이 아니라 기록 단계임을 밝힌다. */
+export function GrowthStages({ growth }: { growth: PlayGrowth }) {
+  return <>
+    <h4>영어 4기능 성장 단계</h4>
+    <table className="play-weekly-stages">
+      <thead><tr><th scope="col">기능</th><th scope="col">단계</th><th scope="col">모두</th><th scope="col">다음 단계까지</th></tr></thead>
+      <tbody>{SKILLS.map(skill => {
+        const stage = skillStage(skill, growth), total = growth.skills[skill].total
+        return <tr key={skill}><th scope="row">{SKILL_LABEL[skill]}</th><td>{stage.stage}단계 · {stage.name}</td><td>{total}번</td>
+          <td>{stage.gated ? '처음 듣고 바로 맞히기 70% 이상' : stage.next === null ? '마지막 단계' : `${stage.next - total}번 더 · ${STAGE_NAMES[stage.stage]}`}</td></tr>
+      })}</tbody>
+    </table>
+    <p className="play-weekly-note">단계는 시험 레벨이 아니라 실제 활동 기록 단계예요. 듣기는 횟수만으로 「꽃」 단계에 오르지 않아요. 기억하는 낱말 {growth.words.known}개 · 다음 목표 {growth.words.next}개.</p>
+  </>
 }

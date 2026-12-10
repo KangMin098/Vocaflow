@@ -5,7 +5,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const track = vi.hoisted(() => vi.fn())
 vi.mock('@/lib/analytics/client', () => ({ track }))
-import { coachingTip, PlayWeeklyReport, weeklyReportRows } from '../PlayWeeklyReport'
+import { coachingTip, GrowthStages, PlayWeeklyReport, weeklyReportRows } from '../PlayWeeklyReport'
 import type { KidsGuardianReport } from '@/app/kids/_data/rewards'
 
 const period = (extra = {}) => ({ from: '2026-11-30', to: '2026-12-06', activeSeconds: 1260, completedCourses: 4, finishedBooks: 2, unitPasses: 1, exposedWords: ['sun', 'moon', 'star'], independentCorrectWords: ['sun'], ...extra })
@@ -15,6 +15,12 @@ beforeEach(() => { host = document.createElement('div'); document.body.append(ho
 afterEach(() => { act(() => root.unmount()); host.remove() })
 
 describe('weekly report', () => {
+  it('shows the four-skill stages with the listening gate', () => {
+    const growth = { skills: { listen: { total: 150, today: 0, week: 0 }, speak: { total: 12, today: 0, week: 0 }, read: { total: 0, today: 0, week: 0 }, write: { total: 250, today: 0, week: 0 } }, words: { known: 14, met: 20, next: 30, previous: 10 }, listening: { week: 50, lastWeek: null }, daysThisWeek: 2 }
+    act(() => root.render(<GrowthStages growth={growth} />))
+    const rows = [...host.querySelectorAll('tbody tr')].map(row => row.textContent)
+    expect(rows).toEqual(['듣기3단계 · 줄기150번처음 듣고 바로 맞히기 70% 이상', '말하기2단계 · 새싹12번28번 더 · 줄기', '읽기1단계 · 씨앗0번10번 더 · 새싹', '쓰기5단계 · 열매250번마지막 단계'])
+  })
   it('picks one coaching action from last week numbers', () => {
     const rows = weeklyReportRows(report, [])
     expect(coachingTip(rows, 0, 0)).toContain('하루 10분')
