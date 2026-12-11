@@ -306,7 +306,7 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=solved],h
 .kids-root .kids-home .kids-character-pose{animation:play-pip-idle 3.2s ease-in-out infinite}
 @keyframes play-pip-idle{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .kids-root .play-expansion-dock .play-dock-place:not(:disabled):hover>svg.play-tile-mark{animation:play-wiggle 420ms ease-in-out}
-.kids-root .play-game-named:hover>svg{animation:play-wiggle 420ms ease-in-out}
+.kids-root .play-game-named:hover .play-game-scene>svg{animation:play-wiggle 420ms ease-in-out}
 @keyframes play-wiggle{0%,100%{rotate:0deg}25%{rotate:-10deg}75%{rotate:10deg}}
 .kids-root .play-map-island[data-ready="true"]{animation:play-island-bob 3.4s ease-in-out infinite}
 @keyframes play-island-bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
@@ -321,7 +321,7 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=solved],h
   .kids-root .play-burst i{animation:play-burst-fade 700ms linear both;transform:rotate(var(--burst-angle)) translateY(calc(var(--burst-reach) * -.8))}
   @keyframes play-burst-fade{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
   .kids-root .play-ghost-crown,.kids-root .play-combo-cheer,.kids-root .kids-answer[data-choice-state=solved]::before,.kids-root .play-run-dots i{animation-name:play-ghost-fade}
-  .kids-root .play-ghost-pip,.kids-root .play-game-pick,.kids-root .play-run-dots i[data-state=now],.kids-root .kids-start-wrap .kids-start,.kids-root .kids-course-card[data-state="current"] button,.kids-root .kids-home .kids-character-pose,.kids-root .play-dock-place>svg,.kids-root .play-game-named>svg,.kids-root .play-map-island,.kids-root .play-mail{animation:none!important}
+  .kids-root .play-ghost-pip,.kids-root .play-game-pick,.kids-root .play-run-dots i[data-state=now],.kids-root .kids-start-wrap .kids-start,.kids-root .kids-course-card[data-state="current"] button,.kids-root .kids-home .kids-character-pose,.kids-root .play-dock-place>svg,.kids-root .play-game-named .play-game-scene>svg,.kids-root .play-map-island,.kids-root .play-mail{animation:none!important}
   .kids-root .play-friend[data-met="true"]:hover{transform:none}
   .kids-root :is(.kids-button,.play-space-card,.play-dock-place,.play-choice-grid>button,.play-map-island,.kids-answer):active{scale:1}
 }
@@ -561,7 +561,7 @@ html[data-reduced-motion=on] .kids-root :is(.play-plus,.play-ghost-perfect){anim
 .kids-root .play-ghost-title::after{right:-16px;transform:scaleX(-1)}
 /* 놀이터 타일: 줄무늬 결 + 아이콘 배지 */
 .kids-root .play-game-named{background-image:repeating-linear-gradient(135deg,#ffffff14 0 12px,transparent 12px 24px),linear-gradient(160deg,#ffffff33,transparent 45%)}
-.kids-root .play-game-named>svg{padding:8px;border-radius:16px;background:#ffffff2e;box-shadow:inset 0 -3px 0 #00000022;box-sizing:content-box}
+.kids-root .play-game-named .play-game-scene>svg{padding:8px;border-radius:16px;background:#ffffff2e;box-shadow:inset 0 -3px 0 #00000022;box-sizing:content-box}
 .kids-root .play-game-group-title{display:inline-flex;align-items:baseline;gap:8px;padding:4px 14px 4px 10px;border-radius:999px;background:#ffffff14}
 .kids-root .play-game-group[data-group=word] .play-game-group-title{box-shadow:inset 4px 0 0 #ff4f8b}
 .kids-root .play-game-group[data-group=letter] .play-game-group-title{box-shadow:inset 4px 0 0 #2f80ed}
@@ -793,7 +793,7 @@ html[data-reduced-motion=on] .kids-root :is(.play-exposure-cards > .kids-answer,
 .kids-root .play-game-group[data-group=word]{--tile:#ff4f8b;--tile-base:#c92f66}
 .kids-root .play-game-group[data-group=letter]{--tile:#2f80ed;--tile-base:#1d5fb8}
 .kids-root .play-game-group[data-group=story]{--tile:#22b573;--tile-base:#158552}
-.kids-root .play-space .play-game-named>svg{width:46px;height:46px;padding:14px;border-radius:50%;background:var(--tile);color:#fff;stroke-width:2.6;box-shadow:inset 0 -5px 0 #00000026}
+.kids-root .play-space .play-game-named .play-game-scene>svg{width:46px;height:46px;padding:14px;border-radius:50%;background:var(--tile);color:#fff;stroke-width:2.6;box-shadow:inset 0 -5px 0 #00000026}
 .kids-root .play-game-name{font-size:1.15rem;font-weight:900;line-height:1.2;color:#2c2a4a;letter-spacing:-.01em}
 .kids-root .play-game-last{color:#6b6590;font-weight:800}
 .kids-root .play-game-group-title{font-size:1.5rem}
@@ -840,7 +840,7 @@ html[data-reduced-motion=on] .kids-root .play-paper-word>span{animation:none!imp
 .kids-root .play-game-group-title small{display:none}
 .kids-root .play-game-group .play-space-cards{grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:16px}
 .kids-root .play-space .play-game-group .play-space-card.play-game-named{min-height:176px;box-shadow:0 8px 0 #00000033}
-.kids-root .play-space .play-game-named>svg{width:64px;height:64px;padding:18px}
+.kids-root .play-space .play-game-named .play-game-scene>svg{width:64px;height:64px;padding:18px}
 .kids-root .play-game-name{font-size:1.35rem}
 .kids-root .play-game-last{display:none}
 .kids-root .play-growth-note,.kids-root .play-growth-listen{display:none}
@@ -870,7 +870,7 @@ html[data-reduced-motion=on] .kids-root .play-paper-word>span{animation:none!imp
 /* 놀이터 첫 화면: 오늘의 놀이 큰 타일만 + 모두 보기 */
 .kids-root .play-game-menu:not([data-all]) .play-game-group .play-space-cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .kids-root .play-game-menu:not([data-all]) .play-space .play-game-named,.kids-root .play-space .play-game-menu:not([data-all]) .play-game-group .play-space-card.play-game-named{min-height:220px}
-.kids-root .play-game-menu:not([data-all]) .play-game-named>svg{width:84px;height:84px}
+.kids-root .play-game-menu:not([data-all]) .play-game-named .play-game-scene>svg{width:84px;height:84px}
 .kids-root .play-game-menu:not([data-all]) .play-game-name{font-size:1.6rem}
 .kids-root .play-game-all{align-self:center;min-height:64px;padding:0 32px;border-radius:999px;background:#ffc93c;color:#2c2a4a;font-family:var(--font-kids-display);font-size:1.4rem;box-shadow:0 6px 0 #c99a1d}
 /* 안내 친구 보보 + 말풍선 */
@@ -985,7 +985,7 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 
 /* 비교 우위 1 (2026-12-11): 놀이터 오늘의 놀이 카드를 무대 주인공 크기로, 추천 카드는 숨 쉬듯 떠서 누를 곳을 알린다 */
 .kids-root .play-game-menu:not([data-all]) .play-game-named{min-height:clamp(220px,34vh,320px)}
-.kids-root .play-game-menu:not([data-all]) .play-game-named>svg{width:clamp(96px,12vw,140px);height:auto}
+.kids-root .play-game-menu:not([data-all]) .play-game-named .play-game-scene>svg{width:clamp(96px,12vw,140px);height:auto}
 .kids-root .play-game-menu:not([data-all]) .play-game-name{font-size:clamp(22px,2.4vw,30px)}
 .kids-root .play-game-named[data-pick]{animation:play-pick-breathe 2.4s ease-in-out infinite}
 @keyframes play-pick-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -1141,3 +1141,6 @@ html[data-reduced-motion=on] .kids-root .kids-record.kids-recording{animation:no
 .kids-root .play-space[data-space="chant"] :is(.play-chant-toolbar>.kids-button,.play-chant-navigation .kids-button){background:#fff;color:#b4307a;box-shadow:0 4px 0 #00000026}
 .kids-root .play-space[data-space="inbox"] .kids-button:not(:disabled){background:#fff;color:#6a3fd0;box-shadow:0 4px 0 #00000026}
 .kids-root .play-space:is([data-space="chant"],[data-space="inbox"]) .kids-button:disabled{opacity:.45}
+/* 비교 우위 43 — 놀이터 타일: 아이콘 원 옆에 핍이 기대어 선 작은 장면 */
+.kids-root .play-game-scene{position:relative;display:inline-flex}
+.kids-root .play-space .play-game-named .play-game-pip{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;position:absolute;right:-30px;bottom:-6px;width:72px;height:72px;filter:drop-shadow(0 3px 0 #00000022)}
