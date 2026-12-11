@@ -1083,3 +1083,6 @@ html[data-reduced-motion=on] .kids-root .kids-trace-guide-start{animation:none!i
 .kids-root .play-growth-leaf{stroke:#ffffff55;stroke-width:1.5}
 /* 비교 우위 27 — 낱말 카드의 숫자 배지를 카드 안쪽에(테두리와 겹침 제거) */
 .kids-root .play-space[data-space="words"] .kids-number-digit{top:2px;right:2px}
+/* 비교 우위 28 — 나무 카드 글자: 단계 이름은 크고 굵게, 「다음까지」는 노란 알약 하나로 */
+.kids-root .play-growth-branch .play-growth-stage{font-size:17px;font-weight:800}
+.kids-root .play-growth-branch .play-growth-next{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:#ffffff33;font-size:15px;font-weight:800}
