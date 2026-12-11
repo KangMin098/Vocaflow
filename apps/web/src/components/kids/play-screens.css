@@ -1159,3 +1159,6 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-growth-today{font-size:16px;padding:4px 10px}
 .kids-root .play-empty-line{font-weight:900;color:#fff}
 .kids-root .play-growth-branch :is(.play-growth-stage,.play-growth-next){font-size:18px}
+/* 비교 우위 49 — 놀이터·우편함 빈 하단을 언덕·나무·꽃 장면 띠로 채움(자체 평면 벡터) */
+.kids-root .play-space[data-space="games"]{background:url(/kids/scene/meadow-band.svg) center bottom/100% auto no-repeat,linear-gradient(180deg,#2f6fd8 0%,#2257b8 100%)}
+.kids-root .play-space[data-space="inbox"]{background:url(/kids/scene/meadow-band.svg) center bottom/100% auto no-repeat,linear-gradient(180deg,#6a3fd0 0%,#5230a8 100%)}
