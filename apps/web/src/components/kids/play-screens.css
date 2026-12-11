@@ -1176,3 +1176,5 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-space .play-story-shelf{width:min(100%,1100px);margin-block:auto;align-self:center}
 /* 비교 우위 55 — 성장 나무 하단 빈 청록 띠 축소(채점 지적: s01 끝이 비어 끝맺음이 없음) */
 .kids-root .play-growth{padding-bottom:56px}
+/* 비교 우위 56 — 낱말 장소는 카드가 하단까지 차므로 장면 띠를 빼고(카드 뒤로 비쳐 어수선) 원래 색으로 */
+.kids-root .play-space[data-space="words"]{background:linear-gradient(180deg,#178a80 0%,#0f6e66 100%)}
