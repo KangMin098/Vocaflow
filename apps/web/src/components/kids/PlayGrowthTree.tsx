@@ -32,7 +32,8 @@ export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childI
   const { known, next, previous } = growth.words
   const span = Math.max(1, next - previous)
   const ladder = Math.min(100, Math.round(((known - previous) / span) * 100))
-  const lines = canDoLines(growth)
+  // 낱말 수는 바로 위 사다리(「N개 낱말 기억」)가 이미 보여 준다 — 같은 숫자를 두 번 쓰지 않는다
+  const lines = canDoLines(growth).filter(line => !line.startsWith('영어 낱말 '))
   const { week, lastWeek } = growth.listening
   const suggest = nextSkillToGrow(growth)
   const goalMet = growth.daysThisWeek >= WEEKLY_DAY_GOAL
