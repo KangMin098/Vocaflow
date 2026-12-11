@@ -1185,3 +1185,5 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-space[data-space="games"] .play-space-header .kids-button:not(:disabled){background:#fff;color:#2257b8;box-shadow:0 4px 0 #00000026}
 /* 비교 우위 60 — 오늘의 놀이 4칸에서 같은 묶음(낱말) 두 칸이 같은 분홍 → 첫 칸만 주황으로 구분 */
 .kids-root .play-game-menu:not([data-all]) .play-game-group[data-group=word] .play-game-named:first-child:not(:only-child){--tile:#ff8a1f;--tile-base:#d96a00}
+/* 비교 우위 61 — 이야기 표지에 재생 단서(채점 3인 지적: 카드 전체가 눌리는지 모름) — 흰 원+삼각형 */
+.kids-root .play-story-cover .play-story-cover-window::after{content:"";position:absolute;right:14px;bottom:14px;width:64px;height:64px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='%23ff4f8b'/%3E%3C/svg%3E") 56% 50%/34px no-repeat;box-shadow:0 5px 0 #00000033}
