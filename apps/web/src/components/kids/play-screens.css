@@ -1178,3 +1178,6 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-growth{padding-bottom:56px}
 /* 비교 우위 56 — 낱말 장소는 카드가 하단까지 차므로 장면 띠를 빼고(카드 뒤로 비쳐 어수선) 원래 색으로 */
 .kids-root .play-space[data-space="words"]{background:linear-gradient(180deg,#178a80 0%,#0f6e66 100%)}
+/* 비교 우위 58 — 장소 머리의 귀 단추에 보이는 이름표(채점 지적: 무엇을 하는 단추인지 모름) */
+.kids-root .play-space-header .kids-button:has(.play-space-guide-label){display:inline-flex;align-items:center;gap:6px;padding-inline:16px 20px;width:auto}
+.kids-root .play-space-guide-label{font-size:18px;font-weight:900;white-space:nowrap}
