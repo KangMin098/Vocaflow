@@ -1141,3 +1141,8 @@ html[data-reduced-motion=on] .kids-root .kids-record.kids-recording{animation:no
 .kids-root .play-space[data-space="chant"] :is(.play-chant-toolbar>.kids-button,.play-chant-navigation .kids-button){background:#fff;color:#b4307a;box-shadow:0 4px 0 #00000026}
 .kids-root .play-space[data-space="inbox"] .kids-button:not(:disabled){background:#fff;color:#6a3fd0;box-shadow:0 4px 0 #00000026}
 .kids-root .play-space:is([data-space="chant"],[data-space="inbox"]) .kids-button:disabled{opacity:.45}
+/* 비교 우위 45 — 활동 길 끝의 선물 목적지(마지막 활동이면 금빛으로 빛남) */
+.kids-root .kids-activity-trail>span.kids-trail-goal{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#ffc93c!important;color:#7a4a00!important;border:3px dashed #fff8;opacity:.75}
+.kids-root .kids-activity-trail .kids-trail-goal[data-near]{opacity:1;border-style:solid;border-color:#fff;animation:play-start-ring 1.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.kids-root .kids-activity-trail .kids-trail-goal{animation:none!important}}
+html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{animation:none!important}

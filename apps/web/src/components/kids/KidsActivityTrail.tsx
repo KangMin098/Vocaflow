@@ -1,5 +1,5 @@
 // apps/web/src/components/kids/KidsActivityTrail.tsx
-import { Check } from 'lucide-react'
+import { Check, Gift } from 'lucide-react'
 import type { KidsActivity } from './contracts'
 
 import { ACTIVITY_REGISTRY } from './activities/registry'
@@ -15,5 +15,9 @@ export function KidsActivityTrail({ activities, index }: { activities: KidsActiv
         {done && <Check className="kids-trail-done" aria-hidden="true" />}
       </span>
     })}
+    {/* 길 끝의 보상: 코스를 다 하면 스티커북에 스티커가 붙는다(진척의 목적지가 보이게) */}
+    <span className="kids-trail-goal" data-near={index >= activities.length - 1 || undefined} aria-hidden="true">
+      <Gift className="kids-trail-picture" aria-hidden="true" />
+    </span>
   </div>
 }
