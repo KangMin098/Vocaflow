@@ -25,7 +25,7 @@
   <path d="M88 330 l12 70 h56 l12 -70z" fill="#ff4f8b"/>
   <g fill="#22b573"><ellipse cx="110" cy="290" rx="18" ry="44" transform="rotate(-20 110 290)"/><ellipse cx="146" cy="286" rx="18" ry="46" transform="rotate(22 146 286)"/><ellipse cx="128" cy="270" rx="16" ry="50"/></g>
   <!-- 깔개 -->
-  <ellipse cx="600" cy="490" rx="300" ry="70" fill="#c92f66"/>
-  <ellipse cx="600" cy="484" rx="270" ry="58" fill="#ff4f8b"/>
-  <ellipse cx="600" cy="484" rx="200" ry="40" fill="none" stroke="#fff" stroke-width="10"/>
+  <ellipse cx="600" cy="436" rx="300" ry="62" fill="#c92f66"/>
+  <ellipse cx="600" cy="430" rx="270" ry="50" fill="#ff4f8b"/>
+  <ellipse cx="600" cy="430" rx="200" ry="34" fill="none" stroke="#fff" stroke-width="10"/>
 </svg>

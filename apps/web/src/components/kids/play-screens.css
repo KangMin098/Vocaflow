@@ -1002,9 +1002,9 @@ html[data-reduced-motion=on] .kids-root .play-game-named[data-pick]{animation:no
 .kids-root .play-duo-middle .play-duo-sizes{order:1;display:flex;gap:8px;padding:6px;border-radius:999px;background:#ffffff1f}
 .kids-root .play-duo-middle .play-duo-sizes .kids-button{min-width:56px;min-height:56px;font-size:22px}
 .kids-root .play-duo-sizes small{font-size:13px;margin-left:1px}
-.kids-root .play-duo-score{order:3;display:inline-flex;align-items:center;gap:10px;color:#ffc93c;font:700 24px/1 Jua,sans-serif}
+.kids-root .play-duo-score{order:3;display:inline-flex;align-items:center;gap:10px;color:#ffc93c;font:700 32px/1 Jua,sans-serif;background:#ffffff14;padding:10px 18px;border-radius:999px}
 .kids-root .play-duo-dots{display:inline-flex;gap:6px}
-.kids-root .play-duo-dots i{width:14px;height:14px;border-radius:50%;background:#ffffff40}
+.kids-root .play-duo-dots i{width:22px;height:22px;border-radius:50%;background:#ffffff40}
 .kids-root .play-duo-dots i[data-state=done]{background:#22b573}
 .kids-root .play-duo-dots i[data-state=now]{background:#ffc93c;box-shadow:0 0 0 3px #ffc93c55}
 
