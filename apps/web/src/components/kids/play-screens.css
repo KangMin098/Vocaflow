@@ -1151,3 +1151,6 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-gift-shelf-ghost{display:inline-flex;align-items:center;justify-content:center;width:72px;height:92px;border-radius:16px;border:3px dashed #cfc8e3;background:#f5f3fb;color:#9a93b8}
 .kids-root .play-gift-shelf-ghost:first-child{border-style:solid;border-color:#ffc93c;color:#ffc93c;background:#ffc93c26}
 .kids-root .play-gift-shelf-empty{font-size:18px}
+/* 비교 우위 47 — 둘이 놀기: 판마다 자리 이름표(위 판이 거꾸로인 이유 = 마주 앉은 친구 자리) */
+.kids-root .play-duo-half{position:relative}
+.kids-root .play-duo-seat{position:absolute;top:-16px;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:999px;background:#fff;color:#2c2a4a;font:800 17px/1 var(--font-kids-display,inherit);white-space:nowrap;box-shadow:0 3px 0 #00000026}

@@ -53,6 +53,7 @@ export function PlayDuoGame({ words, play }: { words: readonly KidsWord[]; play:
     else { setMiss(value => ({ ...value, [side]: true })); sfx('again') }
   }
   const half = (side: Side) => <div className="play-duo-half" data-side={side} data-done={right[side] || undefined} role="group" aria-label={side === 'top' ? '맞은편 사람 판' : '내 판'}>
+    <span className="play-duo-seat" aria-hidden="true">{side === 'top' ? '맞은편 친구 자리' : '내 자리'}</span>
     <div className="play-duo-choices">{current[side].map(word => <button key={word.word} type="button" className="kids-answer" disabled={right[side]} aria-label={`${word.ko} 고르기`} onClick={() => pick(side, word)}><Figure word={word} size={110} /></button>)}</div>
     <p className="play-duo-state" aria-live="polite">{right[side] ? (mode === 'speak' ? '맞혔어요!' : '맞혔어요! 친구를 기다려요') : miss[side] ? (mode === 'speak' ? '한 번 더 말해 달라고 해요' : '다시 들어 볼까요?') : ''}</p>
   </div>
