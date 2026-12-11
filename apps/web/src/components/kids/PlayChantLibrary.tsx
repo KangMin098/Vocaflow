@@ -28,7 +28,7 @@ export function ChantSingAlong({ words, play, stop, playingAudio, audioPosition 
   if (!sung) return null
   const tokens = lineTokens(sung.line.text)
   return <div className="play-chant-sing">
-    <button type="button" className="kids-button play-chant-sing-button" aria-label="챈트 노래로 듣기" aria-pressed={singing} onClick={() => { stop(); play(sung.audio); track({ name: 'kids_action', props: { action: 'chant_sing', activity: 'chant' } }) }}><Music2 size={34} aria-hidden="true" /></button>
+    <button type="button" className="kids-button play-chant-sing-button" aria-label="챈트 노래로 듣기" aria-pressed={singing} onClick={() => { stop(); play(sung.audio); track({ name: 'kids_action', props: { action: 'chant_sing', activity: 'chant' } }) }}><Music2 size={34} aria-hidden="true" /><span className="play-chant-button-label" aria-hidden="true">노래</span></button>
     <p className="kids-book-line play-chant-line" lang="en" data-reading={singing}>{tokens.map((token, index) => <span key={index} data-lit={singing && lit === index}>{token.text} </span>)}</p>
   </div>
 }
@@ -64,7 +64,7 @@ export function PlayChantLibrary({ units, currentUnitId, play, stop, playingAudi
   if (!units.length) return <div className="play-space-empty" role="status"><Music2 size={80} /><span className="kids-sr">안전한 유닛의 그림과 소리를 준비하고 있어요.</span></div>
   return <section ref={surface} className="play-chant-library" aria-label="유닛별 낱말 챈트">
     {selected && group ? <>
-      <div className="play-chant-toolbar"><button className="kids-button" aria-label="다른 유닛 챈트 고르기" onClick={() => change(null)}><Disc3 size={38} /></button><div className="play-chant-parts" aria-label={`${selected.title}, ${selected.groups.length}묶음 중 ${part + 1}번째`}>{selected.groups.map((_, index) => <span key={index} data-active={index === part} />)}</div></div>
+      <div className="play-chant-toolbar"><button className="kids-button" aria-label="다른 유닛 챈트 고르기" onClick={() => change(null)}><Disc3 size={38} aria-hidden="true" /><span className="play-chant-button-label" aria-hidden="true">다른 노래</span></button><div className="play-chant-parts" aria-label={`${selected.title}, ${selected.groups.length}묶음 중 ${part + 1}번째`}>{selected.groups.map((_, index) => <span key={index} data-active={index === part} />)}</div></div>
       <ChantSingAlong key={`sing:${selected.id}:${part}`} words={group} play={play} stop={stop} playingAudio={playingAudio} audioPosition={audioPosition} />
       <KidsActivityView key={`${selected.id}:${part}:${generation}:${group.map(word => `${word.word}:${word.audio}`).join('|')}`} activity={{ id: `free-chant-${selected.id}-${part}`, kind: 'chant', words: group, instruction: '박자 단추를 누르고 소리를 따라 말해요.', instructionAudio: guide }} play={play} stopAudio={stop} onComplete={() => change(part + 1 < selected.groups.length ? selected.id : null, part + 1 < selected.groups.length ? part + 1 : 0)} />
       <div className="play-chant-navigation"><button className="kids-button" aria-label="이전 낱말 묶음" disabled={part === 0} onClick={() => change(selected.id, part - 1)}><ArrowLeft size={34} /></button><button className="kids-button" aria-label="다음 낱말 묶음" disabled={part === selected.groups.length - 1} onClick={() => change(selected.id, part + 1)}><ArrowRight size={34} /></button></div>

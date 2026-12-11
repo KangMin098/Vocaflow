@@ -1122,3 +1122,6 @@ html[data-reduced-motion=on] .kids-root .kids-choice-scene .kids-answer::after{a
 @media(prefers-reduced-motion:no-preference){.kids-root .kids-trace-start-ring{animation:play-trace-ring 1.2s ease-out infinite}}
 @keyframes play-trace-ring{from{opacity:1;transform:scale(.7)}to{opacity:0;transform:scale(1.5)}}
 html[data-reduced-motion=on] .kids-root .kids-trace-start-ring{animation:none!important}
+/* 비교 우위 37 — 챈트 원판·노래 버튼에 보이는 짧은 이름표(아이콘만으로는 뜻이 모호) */
+.kids-root :is(.play-chant-toolbar>.kids-button,.play-chant-sing-button){display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.kids-root .play-chant-button-label{font:800 14px/1 var(--font-kids-display,inherit);white-space:nowrap}
