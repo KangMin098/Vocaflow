@@ -1196,3 +1196,7 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-word-label>svg{width:22px;height:22px;opacity:.7}
 /* 비교 우위 66 — 「다음까지」 알약 대비 보강: 반투명 흰 → 불투명 흰 바탕·먹색 글자(채점 지적: 약한 대비) */
 .kids-root .play-growth-branch .play-growth-next{background:#fff;color:#2a2070;opacity:1}
+/* 비교 우위 68 — 노래 장소 행동 위계: 「다른 노래」는 작은 보조 알약으로 낮추고 큰 ♪ 박자 단추가 첫 행동(채점 지적: 무엇부터 누를지 불명) */
+.kids-root .play-space[data-space="chant"] .play-chant-toolbar>.kids-button{flex-direction:row;gap:6px;min-height:44px;padding:6px 16px;border-radius:999px;box-shadow:0 3px 0 #00000026}
+.kids-root .play-space[data-space="chant"] .play-chant-toolbar>.kids-button svg{width:24px;height:24px}
+.kids-root .play-space[data-space="chant"] .play-chant-beat{transform:scale(1.12)}
