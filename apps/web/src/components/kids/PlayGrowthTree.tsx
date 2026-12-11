@@ -96,6 +96,15 @@ export function GrowthTreeArt({ growth }: { growth: PlayGrowth }) {
         {branch.leaves.map((leaf, i) => <use key={i} href="#play-growth-leaf" className="play-growth-leaf" data-fresh={leaf.fresh || undefined}
           transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.angle})`} fill={SKILL_COLOR[branch.skill]}
           style={{ animationDelay: `${leaf.delay}ms` }} />)}
+        {(() => { const tip = branch.leaves[branch.leaves.length - 1]; if (!tip) return null; const stage = skillStage(branch.skill, growth).stage; const c = SKILL_COLOR[branch.skill]
+          // 단계가 그림으로 보이게: 가지 끝에 새싹(2)·꽃봉오리(3)·꽃(4)·열매(5)
+          return <g className="play-growth-stage-mark" data-stage={stage} transform={`translate(${tip.x + 10} ${tip.y - 14})`}>
+            <circle r="17" fill="#fff" stroke={c} strokeWidth="3" />
+            {stage <= 2 && <><path d="M0 8 V-2" stroke="#22b573" strokeWidth="3" strokeLinecap="round" /><path d="M0 -2 q-9 -2 -10 -9 q8 0 10 9 M0 -2 q9 -2 10 -9 q-8 0 -10 9" fill="#22b573" /></>}
+            {stage === 3 && <><path d="M0 10 V0" stroke="#22b573" strokeWidth="3" /><ellipse cy="-4" rx="6" ry="9" fill={c} /></>}
+            {stage === 4 && <>{[0, 72, 144, 216, 288].map(r => <ellipse key={r} cy="-7" rx="5" ry="7" fill={c} transform={`rotate(${r})`} />)}<circle r="4.5" fill="#ffc93c" /></>}
+            {stage >= 5 && <><circle cy="2" r="9" fill="#ff4f4f" /><path d="M0 -7 q4 -5 8 -4" stroke="#22b573" strokeWidth="3" fill="none" strokeLinecap="round" /><circle cx="-3" cy="-1" r="2.5" fill="#fff" opacity=".7" /></>}
+          </g> })()}
       </g>)}
       {layout.fruits.map((fruit, i) => <g key={i} className="play-growth-fruit" transform={`translate(${fruit.x} ${fruit.y})`} style={{ animationDelay: `${600 + i * 120}ms` }}>
         <circle r="9" fill="#ffc93c" /><circle r="3" cx="-3" cy="-3" fill="#fff" opacity="0.7" />
