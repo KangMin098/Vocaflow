@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/KidsApp.tsx
 'use client'
+import { flatArt } from '@/lib/play-content/flat-art'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
@@ -275,7 +276,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage }: { course: Kids
     <p className="kids-sr">오늘 놀이를 마쳤어요. 맞힌 개수와 관계없이 코스 완료 별 세 개예요.</p>
     <div className="kids-complete-tools">
       <button className="kids-button kids-complete-choice" data-destination="hello" aria-label="핍 인사 듣기" onClick={() => void play(course.completeAudio)}><Ear size={40} /></button>
-      {book && <button className="kids-button kids-complete-choice" data-destination="book" disabled={!canFree} aria-label="그림책 다시 읽기" onClick={() => { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><span className="kids-complete-book-cover" aria-hidden="true"><Image src={book.pages[0].image} alt="" width={160} height={100} /><BookOpen size={40} /></span></button>}
+      {book && <button className="kids-button kids-complete-choice" data-destination="book" disabled={!canFree} aria-label="그림책 다시 읽기" onClick={() => { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><span className="kids-complete-book-cover" aria-hidden="true"><Image src={flatArt(book.pages[0].image)} alt="" width={160} height={100} /><BookOpen size={40} /></span></button>}
       {praiseChild && <PlayPraiseButton childId={praiseChild} play={src => void play(src)} />}
       <a className="kids-button kids-complete-choice" data-destination="home" href={PLAY_APP_PATH} aria-label="섬으로 돌아가기"><Home size={40} /></a>
     </div>

@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/PlayLibrary.tsx
 'use client'
+import { flatArt } from '@/lib/play-content/flat-art'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { BookOpen, Ear, Heart, Mic, Moon, Search, X } from 'lucide-react'
 import type { KidsActivity, KidsBookPosition } from './contracts'
@@ -55,7 +56,7 @@ export function PlayLibrary({ books, originals = [], canRead, play, stop, onClos
         {!failedCovers.includes(book.courseId) ? <>
           {/* The published page artwork identifies this exact book, not decorative stock art. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={book.activity.pages[0].image} alt="" draggable={false} onError={() => setFailedCovers(previous => [...new Set([...previous, book.courseId])])} />
+          <img src={flatArt(book.activity.pages[0].image)} alt="" draggable={false} onError={() => setFailedCovers(previous => [...new Set([...previous, book.courseId])])} />
         </> : <BookOpen size={72} />}
         {mode === 'listen' ? <Ear size={30} aria-hidden="true" /> : <Mic size={30} aria-hidden="true" />}
       </button>{expansion&&<div className="play-library-record"><button className="kids-button" aria-label={`${book.activity.pages[0].imageAlt} ${favorites.includes(bookId(book))?'즐겨찾기 해제':'즐겨찾기'}`} aria-pressed={favorites.includes(bookId(book))} disabled={saving!==null} onClick={()=>void favorite(book)}><Heart fill={favorites.includes(bookId(book))?'currentColor':'none'}/></button><span aria-label={`끝까지 읽은 횟수 ${bookReadCounts[bookId(book)]??0}번`}><BookOpen size={20}/>{bookReadCounts[bookId(book)]??0}</span></div>}</div>)}</div>

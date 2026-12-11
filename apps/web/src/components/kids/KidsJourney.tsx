@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/KidsJourney.tsx
 'use client'
+import { flatArt } from '@/lib/play-content/flat-art'
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowLeft, Check, Sprout, Star, X } from 'lucide-react'
 import { activityWords, type KidsActivity, type KidsCourse, type KidsProfile } from './contracts'
@@ -38,7 +39,7 @@ export function KidsRewardStars({ earned }: { earned: number }) {
 function ActivityThumb({ activity, avoid }: { activity: KidsActivity; avoid: ReadonlySet<string> }) {
   if (activity.kind === 'book' && activity.pages[0]) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img className="kids-card-thumb-img" src={activity.pages[0].image} alt="" draggable={false} />
+    return <img className="kids-card-thumb-img" src={flatArt(activity.pages[0].image)} alt="" draggable={false} />
   }
   const words = activityWords(activity)
   const word = words.find(item => !avoid.has(item.word)) ?? words[0]

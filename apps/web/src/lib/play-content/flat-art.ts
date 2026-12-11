@@ -10,6 +10,7 @@ const FLAT_ART: Readonly<Record<string, string>> = {
   '/kids/media/expansion/words-3.webp': '/kids/media/expansion/words-3.svg',
   '/kids/media/expansion/story-picnic.webp': '/kids/media/expansion/story-picnic.svg',
   '/kids/media/expansion/story-snack-v1.webp': '/kids/media/expansion/story-snack-v1.svg',
+  '/kids/media/sun-moon/story.png': '/kids/media/sun-moon/story.svg',
 }
 
 export function flatArt(src: string): string {

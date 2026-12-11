@@ -2,6 +2,7 @@
 'use client'
 // Play 「원작 그림책」 — 도서 파이프라인에서 발행한 StoryWeaver 원작을 그대로 넘겨 본다.
 // 원문 글은 바꾸지 않고, 마지막 쪽 뒤에 출처 표기(CC BY)를 보인다. 낭독 음원 없음 · 숙달 기록 없음.
+import { flatArt } from '@/lib/play-content/flat-art'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
@@ -30,7 +31,7 @@ export function PlayOriginalBooks({ books, canRead }: { books: PlayOriginalBook[
           <figure className="space-y-2">
             {/* Archived original illustration of this exact page. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={current.image} alt={`${page + 1}쪽 그림`} className="max-h-[60vh] w-full object-contain" draggable={false} />
+            <img src={flatArt(current.image)} alt={`${page + 1}쪽 그림`} className="max-h-[60vh] w-full object-contain" draggable={false} />
             {current.text && <figcaption lang="en" className="text-lg">{current.text}</figcaption>}
           </figure>
         )}
@@ -49,7 +50,7 @@ export function PlayOriginalBooks({ books, canRead }: { books: PlayOriginalBook[
           <button type="button" className="kids-button kids-library-book" disabled={!canRead} aria-label={`원작 그림책 ${book.title} 읽기`}
             onClick={() => { setOpen(book); setPage(0); track({ name: 'kids_action', props: { action: 'story_select', activity: 'book' } }) }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={book.pages[0].image} alt="" draggable={false} />
+            <img src={flatArt(book.pages[0].image)} alt="" draggable={false} />
             <BookOpen size={30} aria-hidden="true" />
           </button>
         </div>
