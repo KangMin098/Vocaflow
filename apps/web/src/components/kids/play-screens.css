@@ -1025,7 +1025,7 @@ html[data-reduced-motion=on] .kids-root .play-chant-beat::after{animation:none;o
 /* 비교 우위 6 (2026-12-11): 따라 말하기 — 녹음 전에는 마이크가 주인공(분홍 큰 원 + 맥박 고리), 「다음」은 보조. 녹음 뒤에는 다음이 노랗게 살아난다 */
 .kids-root .kids-repeat-scene .kids-record{position:relative;min-width:120px;min-height:120px;border-radius:50%;background:#ff4f8b;color:#fff;box-shadow:0 8px 0 #c92f66}
 .kids-root .kids-repeat-scene:not([data-recorded]) .kids-record::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:5px solid #ff4f8b;animation:play-beat-ring 1.3s ease-out infinite;pointer-events:none}
-.kids-root .kids-repeat-scene:not([data-recorded]) .kids-next{min-width:72px;min-height:72px;background:#ffffff26;color:#fff;box-shadow:none}
+.kids-root .kids-repeat-scene:not([data-recorded]) .kids-next{min-width:72px;min-height:72px;background:#fff;color:#15804f;box-shadow:0 5px 0 #b9c9c0}
 .kids-root .kids-repeat-scene .kids-tools{align-items:center;gap:20px}
 @media (prefers-reduced-motion:reduce){.kids-root .kids-repeat-scene .kids-record::after{animation:none;opacity:.6}}
 html[data-reduced-motion=on] .kids-root .kids-repeat-scene .kids-record::after{animation:none;opacity:.6}
