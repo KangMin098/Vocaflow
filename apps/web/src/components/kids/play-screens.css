@@ -1191,3 +1191,6 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-space[data-space=inbox] .play-empty-slots>svg{border:0;border-radius:50%;background:#ffffff1f;color:#ffffffb3}
 /* 비교 우위 64 — 노래 장소 머리 단추도 흰색(자홍 위 보라 대비 약함 — 59 와 같은 규칙) */
 .kids-root .play-space[data-space="chant"] .play-space-header .kids-button:not(:disabled){background:#fff;color:#b4307a;box-shadow:0 4px 0 #00000026}
+/* 비교 우위 65 — 낱말 카드 영어 글자를 키우고 스피커는 작게(채점 지적: 글자가 작고 스피커가 붙어 붐빔) */
+.kids-root .play-word-label .play-paper-word{font-size:clamp(24px,2.6vw,34px)}
+.kids-root .play-word-label>svg{width:22px;height:22px;opacity:.7}
