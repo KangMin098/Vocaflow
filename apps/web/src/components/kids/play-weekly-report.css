@@ -38,3 +38,14 @@
 .play-weekly-report .play-weekly-stats dd { font-size:34px; font-weight:800; line-height:1.1; }
 .play-weekly-report p[lang=en] { font-size:22px; font-weight:700; color:#2f80ed; margin:4px 0 14px; }
 .play-weekly-report h4 { padding-left:12px; border-left:5px solid #ffc93c; }
+/* 표를 앱 카드처럼: 둥근 연보라 판·기능 색 점·두꺼운 막대(블라인드 평가 색·일관성 축 — 「일반 웹 표」 지적) */
+.play-weekly-report :is(.play-weekly-stages,.play-weekly-trend) { border-collapse:separate; border-spacing:0; background:#f6f4fb; border-radius:18px; overflow:hidden; }
+.play-weekly-report :is(.play-weekly-stages,.play-weekly-trend) th { background:#ece8f7; color:#4a4470; font-size:13px; padding:10px 14px; border-bottom:0; }
+.play-weekly-report :is(.play-weekly-stages,.play-weekly-trend) td { padding:10px 14px; border-bottom:2px solid #fff; }
+.play-weekly-report :is(.play-weekly-stages,.play-weekly-trend) tr:last-child td { border-bottom:0; }
+.play-weekly-report .play-weekly-stages tbody tr > :first-child { font-weight:800; }
+.play-weekly-report .play-weekly-stages tbody tr > :first-child::before { content:""; display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:8px; vertical-align:-1px; background:#2f80ed; }
+.play-weekly-report .play-weekly-stages tbody tr:nth-child(2) > :first-child::before { background:#ff8a1f; }
+.play-weekly-report .play-weekly-stages tbody tr:nth-child(3) > :first-child::before { background:#22b573; }
+.play-weekly-report .play-weekly-stages tbody tr:nth-child(4) > :first-child::before { background:#7b3fe4; }
+.play-weekly-report .play-weekly-trend .play-weekly-bar { height:10px; border-radius:6px; }
