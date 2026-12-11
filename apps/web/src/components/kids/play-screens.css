@@ -1066,3 +1066,9 @@ html[data-reduced-motion=on] .kids-root .kids-trace-guide-start{animation:none!i
 /* 블라인드 평가 글자 축: 극장 표지 제목 흰 띠·짙은 22px, 홈 말풍선 20px */
 .kids-root .play-story-cover-title{background:#fff;color:#2a2070;font-size:22px;border-radius:14px;padding:8px 16px;margin:12px;-webkit-text-stroke:0;text-shadow:none}
 .kids-root .play-buddy-say>p.play-growth-suggest{font-size:20px;line-height:1.4}
+/* 비교 우위 22 — 그림책 쪽: 그림 폭에 맞춰 틀을 좁히고(오른쪽 흰 여백 제거) 빈 바닥 대신 그림을 크게 */
+.kids-root .kids-course .kids-book-scene .kids-book-frame{width:fit-content;margin-inline:auto}
+.kids-root .kids-course .kids-book-scene .kids-book-picture{width:fit-content}
+.kids-root .kids-course .kids-book-scene .kids-book-picture img{width:auto;max-width:min(1000px,92vw);max-height:58svh}
+/* 비교 우위 22 — 낱말 카드 글자는 한 색·바로 세움(초기 독자 가독성). 장식 무지개 글자는 게임 제목에만 */
+.kids-root .play-space[data-space="words"] .play-space-card .play-paper-word>span{color:var(--pb-ink,#1d2340);--tilt:0deg;--lift:0;transform:none;-webkit-text-stroke:0;text-shadow:none}
