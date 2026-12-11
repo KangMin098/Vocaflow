@@ -1183,3 +1183,5 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-space-guide-label{font-size:18px;font-weight:900;white-space:nowrap}
 /* 비교 우위 59 — 놀이터 머리 단추: 파랑 위 보라는 대비가 약함 → 흰 단추(우편함·노래와 같은 규칙) */
 .kids-root .play-space[data-space="games"] .play-space-header .kids-button:not(:disabled){background:#fff;color:#2257b8;box-shadow:0 4px 0 #00000026}
+/* 비교 우위 60 — 오늘의 놀이 4칸에서 같은 묶음(낱말) 두 칸이 같은 분홍 → 첫 칸만 주황으로 구분 */
+.kids-root .play-game-menu:not([data-all]) .play-game-group[data-group=word] .play-game-named:first-child:not(:only-child){--tile:#ff8a1f;--tile-base:#d96a00}
