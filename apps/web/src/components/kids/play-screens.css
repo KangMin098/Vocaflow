@@ -1086,3 +1086,6 @@ html[data-reduced-motion=on] .kids-root .kids-trace-guide-start{animation:none!i
 /* 비교 우위 28 — 나무 카드 글자: 단계 이름은 크고 굵게, 「다음까지」는 노란 알약 하나로 */
 .kids-root .play-growth-branch .play-growth-stage{font-size:17px;font-weight:800}
 .kids-root .play-growth-branch .play-growth-next{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:#ffffff33;font-size:15px;font-weight:800}
+/* 비교 우위 30 — 단계 칩: 남은 단계도 흰 바탕·진한 아이콘으로 또렷하게, 크게 */
+@media (min-width:700px){.kids-root .kids-progress.kids-activity-trail>span:not([data-active=true]){width:56px;height:56px}}
+.kids-root .kids-progress.kids-activity-trail>span:not([data-active=true]):not([data-done=true]){background:#fff;color:#4a4470;box-shadow:0 4px 0 #c9bfe8}
