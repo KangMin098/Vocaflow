@@ -4,7 +4,7 @@ import type { KidsWord } from './contracts'
 import { withArt } from '@/lib/play-content/words'
 
 /** 표시 전용: 평면 벡터로 다시 그린 아틀라스가 있으면 그쪽을 보인다(콘텐츠 묶음·해시의 src 는 그대로). PLAY_ART_UNIFICATION §3. */
-const FLAT_ATLAS: Readonly<Record<string, string>> = { '/kids/media/curriculum/objects.webp': '/kids/media/curriculum/objects.svg', '/kids/media/expansion/words-1.webp': '/kids/media/expansion/words-1.svg' }
+const FLAT_ATLAS: Readonly<Record<string, string>> = { '/kids/media/curriculum/objects.webp': '/kids/media/curriculum/objects.svg', '/kids/media/expansion/words-1.webp': '/kids/media/expansion/words-1.svg', '/kids/media/expansion/words-2.webp': '/kids/media/expansion/words-2.svg' }
 
 /** Training/assessment artwork changes presentation, never the word or answer. */
 function WordFigure({ word, size = 145, quiz = false }: { word: KidsWord; size?: number; quiz?: boolean }) {
