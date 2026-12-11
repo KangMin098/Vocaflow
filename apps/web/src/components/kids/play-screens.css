@@ -1103,3 +1103,8 @@ html[data-reduced-motion=on] .kids-root .play-open-room-tap{animation:none!impor
 .kids-root .kids-page-dots i{width:18px;height:18px;background:#ffffffaa;box-shadow:inset 0 0 0 3px #c9a86a}
 .kids-root .kids-page-dots i[data-active=true]{width:42px;border-radius:999px;background:#ffc93c;box-shadow:0 3px 0 #c98f12}
 .kids-root .kids-page-dots:has(>i:only-child){display:none}
+/* 비교 우위 34 — 듣기 고르기: 아직 고르지 않은 그림 카드에 「눌러요」 손 배지(정답을 알려 주지 않고 누를 대상만 보인다) */
+.kids-root .kids-choice-scene .kids-answer{position:relative}
+.kids-root .kids-choice-scene .kids-answer:not([data-choice-state=out]):not(:disabled)::after{content:"";position:absolute;right:-10px;bottom:-10px;width:48px;height:48px;border-radius:50%;background:#ffc93c url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2322203a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M22 14a8 8 0 0 1-8 8%27/%3E%3Cpath d=%27M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2%27/%3E%3Cpath d=%27M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1%27/%3E%3Cpath d=%27M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10%27/%3E%3Cpath d=%27M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15%27/%3E%3C/svg%3E") center/28px no-repeat;box-shadow:0 4px 0 #c98f12,0 0 0 4px #fff;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.kids-root .kids-choice-scene .kids-answer:nth-child(2)::after{animation-delay:.7s}.kids-root .kids-choice-scene .kids-answer::after{animation:play-island-bob 1.4s ease-in-out infinite}}
+html[data-reduced-motion=on] .kids-root .kids-choice-scene .kids-answer::after{animation:none!important}
