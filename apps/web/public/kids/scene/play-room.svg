@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice">
   <!-- everyEn Play 낱말 놀이 방 배경(자체 제작 · 2026-12-11): 줄무늬 벽·창밖 하늘·선반·화분·램프·나무 바닥·깔개. 평면 원색만. -->
   <rect width="1200" height="600" fill="#7b3fe4"/>
-  <g fill="#8a52ea"><rect x="48" width="48" height="330"/><rect x="144" width="48" height="330"/><rect x="240" width="48" height="330"/><rect x="336" width="48" height="330"/><rect x="432" width="48" height="330"/><rect x="528" width="48" height="330"/><rect x="624" width="48" height="330"/><rect x="720" width="48" height="330"/><rect x="816" width="48" height="330"/><rect x="912" width="48" height="330"/><rect x="1008" width="48" height="330"/><rect x="1104" width="48" height="330"/></g>
+  <g fill="#8248e8"><rect x="48" width="48" height="330"/><rect x="144" width="48" height="330"/><rect x="240" width="48" height="330"/><rect x="336" width="48" height="330"/><rect x="432" width="48" height="330"/><rect x="528" width="48" height="330"/><rect x="624" width="48" height="330"/><rect x="720" width="48" height="330"/><rect x="816" width="48" height="330"/><rect x="912" width="48" height="330"/><rect x="1008" width="48" height="330"/><rect x="1104" width="48" height="330"/></g>
   <!-- 창문 -->
   <rect x="470" y="40" width="260" height="190" rx="22" fill="#fff"/>
   <rect x="484" y="54" width="232" height="162" rx="12" fill="#5ec8f2"/>
