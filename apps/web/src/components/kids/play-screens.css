@@ -1181,3 +1181,5 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 /* 비교 우위 58 — 장소 머리의 귀 단추에 보이는 이름표(채점 지적: 무엇을 하는 단추인지 모름) */
 .kids-root .play-space-header .kids-button:has(.play-space-guide-label){display:inline-flex;align-items:center;gap:6px;padding-inline:16px 20px;width:auto}
 .kids-root .play-space-guide-label{font-size:18px;font-weight:900;white-space:nowrap}
+/* 비교 우위 59 — 놀이터 머리 단추: 파랑 위 보라는 대비가 약함 → 흰 단추(우편함·노래와 같은 규칙) */
+.kids-root .play-space[data-space="games"] .play-space-header .kids-button:not(:disabled){background:#fff;color:#2257b8;box-shadow:0 4px 0 #00000026}
