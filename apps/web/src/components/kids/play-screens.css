@@ -1146,3 +1146,8 @@ html[data-reduced-motion=on] .kids-root .kids-record.kids-recording{animation:no
 .kids-root .kids-activity-trail .kids-trail-goal[data-near]{opacity:1;border-style:solid;border-color:#fff;animation:play-start-ring 1.4s ease-out infinite}
 @media (prefers-reduced-motion:reduce){.kids-root .kids-activity-trail .kids-trail-goal{animation:none!important}}
 html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{animation:none!important}
+/* 비교 우위 46 — 빈 선물 선반에 앞으로 채울 카드 자리 5칸(기대감) */
+.kids-root .play-gift-shelf-ghosts{display:flex;gap:12px;justify-content:center;margin:6px 0 10px}
+.kids-root .play-gift-shelf-ghost{display:inline-flex;align-items:center;justify-content:center;width:72px;height:92px;border-radius:16px;border:3px dashed #cfc8e3;background:#f5f3fb;color:#9a93b8}
+.kids-root .play-gift-shelf-ghost:first-child{border-style:solid;border-color:#ffc93c;color:#ffc93c;background:#ffc93c26}
+.kids-root .play-gift-shelf-empty{font-size:18px}
