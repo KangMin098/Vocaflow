@@ -76,12 +76,20 @@ export function GrowthTreeArt({ growth }: { growth: PlayGrowth }) {
   return <svg className="play-growth-art" viewBox={`0 0 400 ${layout.height}`} aria-hidden="true" focusable="false" data-grew={grewToday || undefined}>
     <defs>
       <radialGradient id="play-growth-glow" cx="50%" cy="45%" r="55%"><stop offset="0%" stopColor="#ffc93c" stopOpacity="0.35" /><stop offset="100%" stopColor="#ffc93c" stopOpacity="0" /></radialGradient>
+      <clipPath id="play-growth-trunk-shade"><rect x={TREE_BASE.x + 2} y="0" width="200" height="1000" /></clipPath>
       <path id="play-growth-leaf" d="M0 0 C6 -10 16 -12 22 0 C16 12 6 10 0 0 Z" />
     </defs>
     <circle className="play-growth-halo" cx="200" cy="170" r="170" fill="url(#play-growth-glow)" />
     <ellipse cx={TREE_BASE.x} cy={TREE_BASE.y + 6} rx="150" ry="22" fill="#22b573" opacity="0.9" />
+    <ellipse cx={TREE_BASE.x} cy={TREE_BASE.y + 2} rx="120" ry="12" fill="#1a9960" />
+    <g className="play-growth-ground" aria-hidden="true">
+      {[-128, -96, 92, 124].map(dx => <path key={dx} d={`M${TREE_BASE.x + dx} ${TREE_BASE.y + 8} q-3 -14 -8 -18 M${TREE_BASE.x + dx} ${TREE_BASE.y + 8} q2 -16 6 -20`} fill="none" stroke="#7ad35a" strokeWidth="4" strokeLinecap="round" />)}
+      {[[-70, '#ff4f8b'], [76, '#ffc93c']].map(([dx, c]) => <g key={dx as number} transform={`translate(${TREE_BASE.x + (dx as number)} ${TREE_BASE.y - 2})`}><path d="M0 10 v-12" stroke="#1a9960" strokeWidth="3" /><circle cy="-6" r="7" fill={c as string} /><circle cy="-6" r="3" fill="#fff" /></g>)}
+    </g>
     <g className="play-growth-sway">
       <path d={layout.trunk} fill="#8a5a3b" />
+      <path d={layout.trunk} fill="#6b4329" clipPath="url(#play-growth-trunk-shade)" />
+      <path d={`M${TREE_BASE.x - 26} ${TREE_BASE.y} q-14 2 -22 10 M${TREE_BASE.x + 26} ${TREE_BASE.y} q14 2 22 10`} fill="none" stroke="#8a5a3b" strokeWidth="8" strokeLinecap="round" />
       {layout.branches.map(branch => <g key={branch.skill} className="play-growth-limb" data-skill={branch.skill}>
         <path d={branch.path} fill="none" stroke="#8a5a3b" strokeWidth={6 + 6 * branch.reach} strokeLinecap="round" />
         {branch.leaves.length > 0 && <g className="play-growth-canopy" fill={SKILL_COLOR[branch.skill]} opacity="0.32">{branch.leaves.filter((_, i) => i % 3 === 0).map((leaf, i) => <circle key={i} cx={leaf.x + 8} cy={leaf.y} r={20 + 6 * branch.reach} />)}</g>}
