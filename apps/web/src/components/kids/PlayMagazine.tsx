@@ -2,6 +2,7 @@
 'use client'
 /* eslint-disable @next/next/no-img-element -- Existing reviewed covers identify the selected content. */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { flatArt } from '@/lib/play-content/flat-art'
 import { ArrowLeft, BookOpen, Ear, Home, Images, Music2, Scissors, Users } from 'lucide-react'
 import type { PlayMagazine as Magazine } from '@/app/kids/_data/magazine'
 import type { PlayLibraryBook } from './PlayLibrary'
@@ -41,7 +42,7 @@ export function PlayMagazine({ issue, books, play, stop, onClose, onGuardian, au
       <div className="play-magazine-theme" aria-label={issue.title}>{issue.words.map(word => <KidsFigure key={word.word} word={word} size={85} />)}</div>
       <div className="play-magazine-picks" role="group" aria-label="이번 주 그림과 소리">
         {story && <button className="play-magazine-story" aria-label={`이번 주 ${story.title} 이야기`} disabled={!canStart} onClick={event => choose('story', '/kids/media/expansion/space-theater.wav', event.currentTarget)}>
-          <span className="play-magazine-story-crop">{!failedImages.includes(story.id) ? <img src={story.image} alt="" onError={() => setFailedImages(old => [...old, story.id])} /> : <Images size={84} />}</span><Images aria-hidden size={32} /></button>}
+          <span className="play-magazine-story-crop">{!failedImages.includes(story.id) ? <img src={flatArt(story.image)} alt="" onError={() => setFailedImages(old => [...old, story.id])} /> : <Images size={84} />}</span><Images aria-hidden size={32} /></button>}
         <button className="play-magazine-chant" aria-label="이번 주 낱말 챈트" disabled={!canStart} onClick={event => choose('chant', '/kids/media/expansion/space-chant.wav', event.currentTarget)}><Music2 size={64} aria-hidden /><div>{issue.words.slice(0, 2).map(word => <KidsFigure key={word.word} word={word} size={78} />)}</div></button>
         {selectedBooks.map((item, index) => { const key = `${item.courseId}:${item.revision}`; return <button className="play-magazine-book" key={key} aria-label={`이번 주 ${index + 1}번째 그림책 읽기`} disabled={!canStart} onClick={event => choose(key, item.activity.instructionAudio, event.currentTarget)}>{!failedImages.includes(key) ? <img src={item.activity.pages[0].image} alt="" onError={() => setFailedImages(old => [...old, key])} /> : <BookOpen size={80} />}<BookOpen size={30} aria-hidden /></button> })}
         <button className="play-magazine-parent" aria-label="보호자와 인쇄 놀이 확인" onClick={() => { stop(); visit(); onGuardian() }}><Scissors size={48} aria-hidden /><Users size={38} aria-hidden /><span className="kids-sr">{issue.worksheetStatus === 'ready' ? issue.worksheet?.title : '인쇄 자료 준비 상태는 보호자와 확인해요.'}</span></button>

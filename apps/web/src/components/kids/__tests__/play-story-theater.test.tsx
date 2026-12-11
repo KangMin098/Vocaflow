@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/__tests__/play-story-theater.test.tsx
 // @vitest-environment happy-dom
+import { flatArt } from '@/lib/play-content/flat-art'
 import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -20,7 +21,7 @@ describe('original picture-story theater is exposure, not a quiz', () => {
   it('uses the selected story artwork, labels, audio and actual scene count', async () => {
     const story = { ...PLAY_STORIES[1], scenes: PLAY_STORIES[1].scenes.slice(0, 2) }
     await act(async () => root.render(<PlayStoryTheater story={story} play={play} stop={stop} onExit={exit} />))
-    expect(host.querySelector('img')?.getAttribute('src')).toBe(story.image)
+    expect(host.querySelector('img')?.getAttribute('src')).toBe(flatArt(story.image))
     expect(host.querySelector('.play-story-lines')).toBeNull()
     await click(`${story.title} 이야기 시작`); expect(play).toHaveBeenLastCalledWith(story.scenes[0].audio)
     await click('다음 이야기 장면')
@@ -30,7 +31,7 @@ describe('original picture-story theater is exposure, not a quiz', () => {
   it('opens the real authored scene without autoplay or visible text in listening mode', async () => {
     await render()
     expect(play).not.toHaveBeenCalled()
-    expect(host.querySelector('img')?.getAttribute('src')).toBe('/kids/media/expansion/story-picnic.webp')
+    expect(host.querySelector('img')?.getAttribute('src')).toBe('/kids/media/expansion/story-picnic.svg')
     expect(host.querySelector('img')?.getAttribute('alt')).toBe(PLAY_PICNIC_STORY.scenes[0].description)
     expect(host.querySelector('.play-story-captions')).toBeNull()
     expect(host.querySelector('.play-story-lines path')).not.toBeNull()

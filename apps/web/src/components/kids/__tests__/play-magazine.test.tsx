@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/__tests__/play-magazine.test.tsx
 // @vitest-environment happy-dom
+import { flatArt } from '@/lib/play-content/flat-art'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -30,7 +31,7 @@ function click(name: string) { act(() => { const button = [...host.querySelector
 describe('magazine picture spread', () => {
   it('uses the selected story for both its cover and theater and restores keyboard focus', () => {
     render(true, { ...issue, storyId: PLAY_SNACK_STORY.id })
-    expect(host.querySelector('img')?.getAttribute('src')).toBe(PLAY_SNACK_STORY.image)
+    expect(host.querySelector('img')?.getAttribute('src')).toBe(flatArt(PLAY_SNACK_STORY.image))
     click('이번 주 핍의 간식 나눔 이야기')
     expect(mocks.story.mock.lastCall?.[0].story).toBe(PLAY_SNACK_STORY)
     click('이야기 마침')
