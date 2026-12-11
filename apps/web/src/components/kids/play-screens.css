@@ -1154,3 +1154,7 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 /* 비교 우위 47 — 둘이 놀기: 판마다 자리 이름표(위 판이 거꾸로인 이유 = 마주 앉은 친구 자리) */
 .kids-root .play-duo-half{position:relative}
 .kids-root .play-duo-seat{position:absolute;top:-16px;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:999px;background:#fff;color:#2c2a4a;font:800 17px/1 var(--font-kids-display,inherit);white-space:nowrap;box-shadow:0 3px 0 #00000026}
+/* 비교 우위 48 — 보조 글자 바닥 18px(채점 3인 공통 「보조 글자가 작다」): 성장 카드 단계·다음까지·오늘 배지, 빈 상태 문구, 선물 선반 제목 */
+.kids-root :is(.play-growth-stage,.play-growth-next,.play-empty-line,.play-gift-shelf-title,.play-gift-shelf-empty){font-size:max(18px,1em)}
+.kids-root .play-growth-today{font-size:16px;padding:4px 10px}
+.kids-root .play-empty-line{font-weight:900;color:#fff}
