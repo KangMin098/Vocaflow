@@ -1108,3 +1108,12 @@ html[data-reduced-motion=on] .kids-root .play-open-room-tap{animation:none!impor
 .kids-root .kids-choice-scene .kids-answer:not([data-choice-state=out]):not(:disabled)::after{content:"";position:absolute;right:-10px;bottom:-10px;width:48px;height:48px;border-radius:50%;background:#ffc93c url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2322203a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M22 14a8 8 0 0 1-8 8%27/%3E%3Cpath d=%27M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2%27/%3E%3Cpath d=%27M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1%27/%3E%3Cpath d=%27M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10%27/%3E%3Cpath d=%27M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15%27/%3E%3C/svg%3E") center/28px no-repeat;box-shadow:0 4px 0 #c98f12,0 0 0 4px #fff;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.kids-root .kids-choice-scene .kids-answer:nth-child(2)::after{animation-delay:.7s}.kids-root .kids-choice-scene .kids-answer::after{animation:play-island-bob 1.4s ease-in-out infinite}}
 html[data-reduced-motion=on] .kids-root .kids-choice-scene .kids-answer::after{animation:none!important}
+/* 비교 우위 35 — 스티커북 진척: 모은 수/쪽 칸 수 막대 + 다음 스티커 실루엣 미리보기 */
+.kids-root .play-sticker-progress{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:12px 18px;border-radius:22px;background:#ffffff26}
+.kids-root .play-sticker-progress b{font:900 34px/1 var(--font-kids-display,inherit);color:#fff}
+.kids-root .play-sticker-progress small{font-size:22px;opacity:.85}
+.kids-root .play-sticker-progress-bar{flex:1;height:18px;border-radius:999px;background:#00000030;overflow:hidden}
+.kids-root .play-sticker-progress-bar i{display:block;height:100%;border-radius:inherit;background:#ffc93c}
+.kids-root .play-sticker-next{width:64px;height:64px;filter:brightness(0) invert(1);opacity:.55}
+.kids-root .play-sticker-next svg{width:100%;height:100%}
+.kids-root .play-sticker-progress{align-self:stretch;width:100%;box-sizing:border-box}.kids-root .play-sticker-progress-bar{min-width:120px}
