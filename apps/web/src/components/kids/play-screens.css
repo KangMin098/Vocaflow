@@ -1137,3 +1137,7 @@ html[data-reduced-motion=on] .kids-root .kids-trace-start-ring{animation:none!im
 .kids-root .kids-record.kids-recording{animation:play-start-ring 1.2s ease-out infinite}
 @media (prefers-reduced-motion:reduce){.kids-root .kids-record.kids-recording{animation:none}}
 html[data-reduced-motion=on] .kids-root .kids-record.kids-recording{animation:none}
+/* 비교 우위 41 — 자주·보라 공간 위 조작 버튼을 흰 바탕+공간색 아이콘으로(배경에 묻히던 대비 해소) */
+.kids-root .play-space[data-space="chant"] :is(.play-chant-toolbar>.kids-button,.play-chant-navigation .kids-button){background:#fff;color:#b4307a;box-shadow:0 4px 0 #00000026}
+.kids-root .play-space[data-space="inbox"] .kids-button:not(:disabled){background:#fff;color:#6a3fd0;box-shadow:0 4px 0 #00000026}
+.kids-root .play-space:is([data-space="chant"],[data-space="inbox"]) .kids-button:disabled{opacity:.45}
