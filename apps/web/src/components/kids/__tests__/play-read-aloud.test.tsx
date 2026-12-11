@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/__tests__/play-read-aloud.test.tsx
 // @vitest-environment happy-dom
+import { flatArt } from '@/lib/play-content/flat-art'
 import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -36,7 +37,7 @@ describe('local picture-book read aloud', () => {
     expect(host.querySelector('dialog[aria-label="그림책 소리 내어 읽기"]')).not.toBeNull()
     await click('다음 책장')
     expect(begin).not.toHaveBeenCalled(); expect(page).not.toHaveBeenCalled()
-    expect(host.querySelector('.play-read-aloud-page img')?.getAttribute('src')).toBe(activity.pages[1].image)
+    expect(host.querySelector('.play-read-aloud-page img')?.getAttribute('src')).toBe(flatArt(activity.pages[1].image))
   })
   it('plays only the actual current page and hotspot audio', async () => {
     await render(); await click('이 책장 소리 듣기')
