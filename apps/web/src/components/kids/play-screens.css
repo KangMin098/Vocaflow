@@ -1125,3 +1125,7 @@ html[data-reduced-motion=on] .kids-root .kids-trace-start-ring{animation:none!im
 /* 비교 우위 37 — 챈트 원판·노래 버튼에 보이는 짧은 이름표(아이콘만으로는 뜻이 모호) */
 .kids-root :is(.play-chant-toolbar>.kids-button,.play-chant-sing-button){display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .kids-root .play-chant-button-label{font:800 14px/1 var(--font-kids-display,inherit);white-space:nowrap}
+/* 비교 우위 38 — 둘이 놀기 조작에 「듣기·말하기」 이름표, 다음 스티커 실루엣을 더 또렷하게 */
+.kids-root .play-duo-sizes .kids-button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.kids-root .play-duo-sizes .kids-button small{font:800 14px/1 var(--font-kids-display,inherit)}
+.kids-root .play-sticker-next{filter:brightness(0) invert(1);opacity:.72;outline:3px dashed #ffffffb3;outline-offset:4px;border-radius:50%}
