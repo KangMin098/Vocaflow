@@ -1158,3 +1158,4 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root :is(.play-growth-stage,.play-growth-next,.play-empty-line,.play-gift-shelf-title,.play-gift-shelf-empty){font-size:max(18px,1em)}
 .kids-root .play-growth-today{font-size:16px;padding:4px 10px}
 .kids-root .play-empty-line{font-weight:900;color:#fff}
+.kids-root .play-growth-branch :is(.play-growth-stage,.play-growth-next){font-size:18px}
