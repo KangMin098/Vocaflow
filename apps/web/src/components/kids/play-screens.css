@@ -1129,3 +1129,5 @@ html[data-reduced-motion=on] .kids-root .kids-trace-start-ring{animation:none!im
 .kids-root .play-duo-sizes .kids-button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .kids-root .play-duo-sizes .kids-button small{font:800 14px/1 var(--font-kids-display,inherit)}
 .kids-root .play-sticker-next{filter:brightness(0) invert(1);opacity:.72;outline:3px dashed #ffffffb3;outline-offset:4px;border-radius:50%}
+/* 비교 우위 39 — 버튼 이름표 글자 키움(14→17px), 판 수 칩 글자도 키움 */
+.kids-root :is(.play-chant-button-label,.play-duo-sizes .kids-button small){font-size:17px}
