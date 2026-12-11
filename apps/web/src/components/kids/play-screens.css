@@ -1172,3 +1172,5 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-sticker-next::after{content:"다음";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);padding:1px 10px;border-radius:999px;background:#ffd23f;color:#2a2070;font-size:14px;font-weight:900;white-space:nowrap}
 .kids-root .play-sticker-pages .play-sticker-slot:first-of-type{border-color:#ffc93c;background:#fff8e1}
 .kids-root .play-sticker-pages .play-sticker-slot:first-of-type::after{content:"?";display:grid;place-items:center;height:100%;color:#f0a800;font-size:56px;font-weight:900}
+/* 비교 우위 53 — 이야기 극장: 두 표지를 더 크게, 화면 가운데에(빈 하늘 축소) */
+.kids-root .play-space .play-story-shelf{width:min(100%,1100px);margin-block:auto;align-self:center}
