@@ -1165,3 +1165,5 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 /* 비교 우위 50 — 단어·노래 장소 창의 빈 하단도 장면 띠로 채운다 */
 .kids-root .play-space[data-space="words"]{background:url(/kids/scene/meadow-band.svg) center bottom/100% auto no-repeat,linear-gradient(180deg,#178a80 0%,#0f6e66 100%)}
 .kids-root .play-space[data-space="chant"]{background:url(/kids/scene/meadow-band.svg) center bottom/100% auto no-repeat,linear-gradient(180deg,#b4307a 0%,#8e2361 100%)}
+/* 비교 우위 51 — 노래 장소: 무엇을 하는지 한 줄 안내(채점 3인 공통 지적) */
+.kids-root .play-chant-hint{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:4px auto 0;padding:8px 18px;border-radius:999px;background:#fff;color:#b4307a;font-size:18px;font-weight:900;box-shadow:0 4px 0 #00000026;word-break:keep-all}
