@@ -49,3 +49,7 @@
 .play-weekly-report .play-weekly-stages tbody tr:nth-child(3) > :first-child::before { background:#22b573; }
 .play-weekly-report .play-weekly-stages tbody tr:nth-child(4) > :first-child::before { background:#7b3fe4; }
 .play-weekly-report .play-weekly-trend .play-weekly-bar { height:10px; border-radius:6px; }
+/* 비교 우위 26 — 보호자 리포트도 앱 글꼴·더 큰 본문(얇은 시스템 글꼴·작은 회색 글자 지적) */
+.play-weekly-report{font-family:var(--font-kids-display,inherit);font-size:16px}
+.play-weekly-report :is(td,th,dt,.play-weekly-note,p,li){font-size:15px;color:#3a3560}
+.play-weekly-report :is(h3){font-size:26px}
