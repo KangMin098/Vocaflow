@@ -1078,3 +1078,6 @@ html[data-reduced-motion=on] .kids-root .kids-trace-guide-start{animation:none!i
 .kids-root .play-space[data-space="chant"]{background:linear-gradient(180deg,#b4307a 0%,#8e2361 100%)}
 .kids-root .play-space[data-space="stickers"]{background:linear-gradient(180deg,#22a565 0%,#178a52 100%)}
 .kids-root .play-space[data-space="inbox"]{background:linear-gradient(180deg,#6a3fd0 0%,#5230a8 100%)}
+/* 비교 우위 25 — 나무: 회색 유리구슬 대신 밝은 하늘 원, 가지마다 둥근 잎덩이(낙서처럼 보이던 것) */
+.kids-root .play-growth-halo{fill:#4a5bd0;stroke:none;opacity:.55}
+.kids-root .play-growth-leaf{stroke:#ffffff55;stroke-width:1.5}

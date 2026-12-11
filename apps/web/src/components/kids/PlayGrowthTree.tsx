@@ -84,6 +84,7 @@ export function GrowthTreeArt({ growth }: { growth: PlayGrowth }) {
       <path d={layout.trunk} fill="#8a5a3b" />
       {layout.branches.map(branch => <g key={branch.skill} className="play-growth-limb" data-skill={branch.skill}>
         <path d={branch.path} fill="none" stroke="#8a5a3b" strokeWidth={6 + 6 * branch.reach} strokeLinecap="round" />
+        {branch.leaves.length > 0 && <g className="play-growth-canopy" fill={SKILL_COLOR[branch.skill]} opacity="0.32">{branch.leaves.filter((_, i) => i % 3 === 0).map((leaf, i) => <circle key={i} cx={leaf.x + 8} cy={leaf.y} r={20 + 6 * branch.reach} />)}</g>}
         {branch.leaves.map((leaf, i) => <use key={i} href="#play-growth-leaf" className="play-growth-leaf" data-fresh={leaf.fresh || undefined}
           transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.angle})`} fill={SKILL_COLOR[branch.skill]}
           style={{ animationDelay: `${leaf.delay}ms` }} />)}
