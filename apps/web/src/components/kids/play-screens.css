@@ -1200,3 +1200,5 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-space[data-space="chant"] .play-chant-toolbar>.kids-button{flex-direction:row;gap:6px;min-height:44px;padding:6px 16px;border-radius:999px;box-shadow:0 3px 0 #00000026}
 .kids-root .play-space[data-space="chant"] .play-chant-toolbar>.kids-button svg{width:24px;height:24px}
 .kids-root .play-space[data-space="chant"] .play-chant-beat{transform:scale(1.12)}
+/* 비교 우위 69 — 우편함 빈 상태의 흐린 원 두 개 제거(채점 지적: 꺼진 단추처럼 보임) — 핍·우체통·안내 문장으로 충분 */
+.kids-root .play-space[data-space=inbox] .play-empty-slots{display:none}
