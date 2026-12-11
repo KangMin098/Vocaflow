@@ -1059,3 +1059,7 @@ html[data-reduced-motion=on] .kids-root .kids-trace-guide-start{animation:none!i
 
 /* 비교 우위 12 (2026-12-11): 첫소리·글자 활동 — 단색 하늘·모래 대신 직접 그린 해변 장면 */
 .kids-root .kids-course:is([data-scene="initial"],[data-scene="final"],[data-scene="case-match"]){background:url(/kids/scene/letter-beach.svg) center bottom/cover no-repeat #5ec8f2}
+/* 성장 단계: 「n단계 · 이름」 한 줄 + 「다음까지 n」 한 줄(블라인드 평가 글자 축 — 어색한 줄바꿈) */
+.kids-root .play-growth-stage{font-size:15px;line-height:1.35}
+.kids-root .play-growth-next{display:block;font-size:15px;opacity:.9}
+.kids-root .play-growth-dot{display:none}

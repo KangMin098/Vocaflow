@@ -47,7 +47,7 @@ export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childI
         const stage = skillStage(skill, growth)
         return <li key={skill} className="play-growth-branch" data-skill={skill} data-grew={growthOf.today > 0 || undefined}
           data-stage={stage.stage} aria-label={`${view.label} ${stage.stage}단계 ${stage.name}: 모두 ${growthOf.total}번${growthOf.today > 0 ? `, 오늘 ${growthOf.today}번 ${view.verb}` : ''}${stage.gated ? ', 다음 단계는 한 번에 듣고 맞히기 70% 넘으면' : ''}`}>
-          {view.icon}<span className="play-growth-label">{view.label}</span><b>{growthOf.total}</b><span className="play-growth-stage" aria-hidden>{stage.stage}단계 · {stage.name}{stage.next !== null && !stage.gated && <> · 다음까지 {stage.next - growthOf.total}</>}</span>
+          {view.icon}<span className="play-growth-label">{view.label}</span><b>{growthOf.total}</b><span className="play-growth-stage" aria-hidden>{stage.stage}단계 · {stage.name}{stage.next !== null && !stage.gated && <span className="play-growth-next"><span className="play-growth-dot"> · </span>다음까지 {stage.next - growthOf.total}</span>}</span>
           {growthOf.today > 0 && <span className="play-growth-today" aria-hidden>오늘 +{growthOf.today}</span>}
         </li>
       })}
