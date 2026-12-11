@@ -1047,7 +1047,7 @@ html[data-reduced-motion=on] .kids-root .kids-repeat-scene .kids-record::after{a
 .kids-root .play-space>.play-space-body{flex:1;justify-content:center;min-height:0}
 
 /* 비교 우위 10 (2026-12-11): 단서 — 챈트 음표는 살아 있는 주황, 따라 쓰기 길·방향선·시작점 대비 강화 */
-.kids-root .play-chant-library .play-exposure-cards .kids-answer svg:not(.kids-card-art svg){opacity:1;color:#c8c2d8}
+.kids-root .play-chant-library .play-exposure-cards .kids-answer svg:not(.kids-card-art svg){opacity:1;color:#b4307a;width:30px;height:30px}
 .kids-root .kids-trace-guide-road{stroke:#cfe0ff}
 .kids-root .kids-trace-guide-direction{stroke:#2f80ed;stroke-width:5}
 .kids-root .kids-trace-guide-start{r:18px;fill:#22b573;stroke:#fff;stroke-width:5}
