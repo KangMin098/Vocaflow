@@ -1098,3 +1098,8 @@ html[data-reduced-motion=on] .kids-root .kids-trace-guide-start{animation:none!i
 @media(prefers-reduced-motion:no-preference){.kids-root .play-open-room-tap{animation:play-island-bob 1.4s ease-in-out infinite}}
 html[data-reduced-motion=on] .kids-root .play-open-room-tap{animation:none!important}
 .kids-root .play-open-room-tap svg{transform:rotate(180deg)}
+/* 비교 우위 33 — 쪽 표시: 점을 키우고 지금 쪽은 긴 금색 알약, 한 쪽뿐이면 숨김(고아 점) */
+.kids-root .kids-page-dots{gap:10px;align-items:center}
+.kids-root .kids-page-dots i{width:18px;height:18px;background:#ffffffaa;box-shadow:inset 0 0 0 3px #c9a86a}
+.kids-root .kids-page-dots i[data-active=true]{width:42px;border-radius:999px;background:#ffc93c;box-shadow:0 3px 0 #c98f12}
+.kids-root .kids-page-dots:has(>i:only-child){display:none}
