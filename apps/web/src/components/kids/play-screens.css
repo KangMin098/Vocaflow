@@ -1167,3 +1167,8 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-space[data-space="chant"]{background:url(/kids/scene/meadow-band.svg) center bottom/100% auto no-repeat,linear-gradient(180deg,#b4307a 0%,#8e2361 100%)}
 /* 비교 우위 51 — 노래 장소: 무엇을 하는지 한 줄 안내(채점 3인 공통 지적) */
 .kids-root .play-chant-hint{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:4px auto 0;padding:8px 18px;border-radius:999px;background:#fff;color:#b4307a;font-size:18px;font-weight:900;box-shadow:0 4px 0 #00000026;word-break:keep-all}
+/* 비교 우위 52 — 스티커북: 다음 스티커를 흐린 그림자 대신 실제 색 미리보기로, 첫 빈 칸은 금빛 「다음」 칸 */
+.kids-root .play-sticker-next{position:relative;filter:none;opacity:1;outline:4px solid #ffd23f;outline-offset:4px;background:#ffffff33}
+.kids-root .play-sticker-next::after{content:"다음";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);padding:1px 10px;border-radius:999px;background:#ffd23f;color:#2a2070;font-size:14px;font-weight:900;white-space:nowrap}
+.kids-root .play-sticker-pages .play-sticker-slot:first-of-type{border-color:#ffc93c;background:#fff8e1}
+.kids-root .play-sticker-pages .play-sticker-slot:first-of-type::after{content:"?";display:grid;place-items:center;height:100%;color:#f0a800;font-size:56px;font-weight:900}
