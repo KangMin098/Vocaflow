@@ -1117,3 +1117,8 @@ html[data-reduced-motion=on] .kids-root .kids-choice-scene .kids-answer::after{a
 .kids-root .play-sticker-next{width:64px;height:64px;filter:brightness(0) invert(1);opacity:.55}
 .kids-root .play-sticker-next svg{width:100%;height:100%}
 .kids-root .play-sticker-progress{align-self:stretch;width:100%;box-sizing:border-box}.kids-root .play-sticker-progress-bar{min-width:120px}
+/* 비교 우위 36 — 따라 쓰기 시작점: 「1」 숫자 + 깜빡이는 노란 고리(아직 안 그렸을 때만) */
+.kids-root .kids-trace-start-ring{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.kids-root .kids-trace-start-ring{animation:play-trace-ring 1.2s ease-out infinite}}
+@keyframes play-trace-ring{from{opacity:1;transform:scale(.7)}to{opacity:0;transform:scale(1.5)}}
+html[data-reduced-motion=on] .kids-root .kids-trace-start-ring{animation:none!important}

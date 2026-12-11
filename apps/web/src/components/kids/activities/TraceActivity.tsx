@@ -83,6 +83,7 @@ export function TraceActivity({ activity, play, onComplete }: Props & { activity
         <path ref={roadPath} className="kids-trace-guide-road" d={guide.path} fill="none" stroke="#e0e8df" strokeWidth={48} strokeLinecap="round" />
         <path className="kids-trace-guide-direction" d={guide.path} fill="none" stroke="#749789" strokeWidth={3} strokeDasharray="7 10" strokeLinecap="round" />
         <circle className="kids-trace-guide-start" data-waiting={!hasInput} cx={guide.x} cy={guide.y} r={13} fill="#ffd45f" stroke="#183e60" strokeWidth={3} />
+        {!hasInput && <><circle className="kids-trace-start-ring" cx={guide.x} cy={guide.y} r={24} fill="none" stroke="#ffc93c" strokeWidth={5} /><text className="kids-trace-start-num" x={guide.x} y={guide.y + 6} textAnchor="middle" fontSize="17" fontWeight="900" fill="#183e60">1</text></>}
         {activity.letter === 'S' && <path className="kids-trace-guide-arrow" d="M249 48 L237 56 L251 62" fill="none" stroke="#183e60" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />}
         {lit && road.map(([x, y], index) => lit.lit[index] && <circle key={index} className="kids-trace-lit" cx={x} cy={y} r={9} />)}
       </g> : <text x="200" y="240" textAnchor="middle" className="kids-trace-letter">{activity.letter}</text>}
