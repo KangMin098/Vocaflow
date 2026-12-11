@@ -1194,3 +1194,5 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 /* 비교 우위 65 — 낱말 카드 영어 글자를 키우고 스피커는 작게(채점 지적: 글자가 작고 스피커가 붙어 붐빔) */
 .kids-root .play-word-label .play-paper-word{font-size:clamp(24px,2.6vw,34px)}
 .kids-root .play-word-label>svg{width:22px;height:22px;opacity:.7}
+/* 비교 우위 66 — 「다음까지」 알약 대비 보강: 반투명 흰 → 불투명 흰 바탕·먹색 글자(채점 지적: 약한 대비) */
+.kids-root .play-growth-branch .play-growth-next{background:#fff;color:#2a2070;opacity:1}
