@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AGE_LABEL, COMPANIONS, companionState, type CompanionId, type CompanionState } from '@/lib/play-content/companions'
 import { cleanEquipped, DECORATIONS, decorationStates, MAX_EQUIPPED, ruleText, TIER_NAMES, toggleEquipped, type DecorationId } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
-import { sfx } from '@/lib/play-content/sfx'
+import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
 import { PlayBurst } from './PlayBurst'
 
@@ -78,7 +78,7 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer }: { stat
     return () => clearTimeout(timer)
   }, [pet])
   return <>
-  <button type="button" className="play-dragon-pet play-companion-pet" data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfx(companion.voice) }}>
+  <button type="button" className="play-dragon-pet play-companion-pet" data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfxVoice(companion.voice, stage) }}>
     <span className="play-dragon-glow" aria-hidden="true" />
     {equipped.some(id => !DECORATIONS_BY_ID[id].wear) && <span className="play-companion-decor" aria-hidden="true">{equipped.filter(id => !DECORATIONS_BY_ID[id].wear).map((id, index) => <i key={id} data-slot={index} data-tier={DECORATIONS_BY_ID[id].tier}><DecorArt id={id} /></i>)}</span>}
     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -140,6 +140,7 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
             <small className="break-keep">{ready ? companion.stageNames[stage - 1] : companion.hasArt ? '알을 기다려요' : '곧 만나요'}</small>
             {ready && <span className="play-companion-steps" aria-hidden="true">{companion.stageNames.map((name, index) => <i key={name} data-done={index < stage || undefined} />)}</span>}
             <span className="play-companion-train break-keep">{companion.training} <em>{state.trained}</em>{companion.measure === 'words' ? '개' : '번'}{state.today > 0 && <> · 오늘 +{state.today}</>}</span>
+            {state.next && stage > 0 && companion.id !== 'dragon' && <span className="play-companion-meter" role="progressbar" aria-label={`${companion.name} 다음 단계까지`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(state.progress * 100)}><span style={{ width: `${Math.round(state.progress * 100)}%` }} /></span>}
             {state.next && <span className="play-companion-next break-keep">{state.next}</span>}
             {chosen && <span className="play-companion-badge"><Check size={16} aria-hidden="true" />함께하는 중</span>}
           </button>

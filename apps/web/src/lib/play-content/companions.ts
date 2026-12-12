@@ -68,6 +68,14 @@ export interface CompanionState {
   next: string | null
   /** 오늘 훈련했는지 */
   today: number
+  /** 지금 단계 구간 안에서의 진척(0~1) — 실제 누적값으로 계산, 마지막 단계면 1 */
+  progress: number
+}
+
+function within(value: number, steps: readonly number[], stage: number): number {
+  const from = stage === 0 ? 0 : steps[stage - 1], to = steps[stage]
+  if (to === undefined) return 1
+  return Math.max(0, Math.min(1, (value - from) / (to - from)))
 }
 
 export function companionState(companion: Companion, growth: PlayGrowth, levelOrder: number | null | undefined): CompanionState {
@@ -80,14 +88,14 @@ export function companionState(companion: Companion, growth: PlayGrowth, levelOr
       if (!left) return null
       return [left.speak > 0 && `말하기 ${left.speak}번`, left.known > 0 && `낱말 ${left.known}개`, left.level > 0 && `레벨 ${left.level} 더`].filter(Boolean).join(' · ') || null
     })()
-    return { companion, stage, trained: skill.total, next, today: skill.today }
+    return { companion, stage, trained: skill.total, next, today: skill.today, progress: next === null ? 1 : 0 } // 드래곤은 조건이 여럿이라 막대 대신 남은 조건 문장만 보인다
   }
   if (companion.measure === 'words') {
     const known = growth.words.known
     const stage = WORD_COMPANION_STAGE_AT.filter(at => known >= at).length
     const nextAt = WORD_COMPANION_STAGE_AT[stage]
     const next = nextAt === undefined ? null : stage === 0 ? '낱말 1개를 기억하면 알을 받아요' : `낱말 ${nextAt - known}개 더 기억하기`
-    return { companion, stage, trained: known, next, today: 0 }
+    return { companion, stage, trained: known, next, today: 0, progress: within(known, WORD_COMPANION_STAGE_AT, stage) }
   }
   if (companion.measure === 'all') {
     const all = Object.values(growth.skills)
@@ -97,12 +105,12 @@ export function companionState(companion: Companion, growth: PlayGrowth, levelOr
     const stage = steps.filter(at => total >= at).length
     const nextAt = steps[stage]
     const next = nextAt === undefined ? null : stage === 0 ? '어떤 놀이든 1번이면 함께해요' : `모험 ${nextAt - total}번 더`
-    return { companion, stage, trained: total, next, today }
+    return { companion, stage, trained: total, next, today, progress: within(total, steps, stage) }
   }
   const stage = COMPANION_STAGE_AT.filter(at => skill.total >= at).length
   const nextAt = COMPANION_STAGE_AT[stage]
   const next = nextAt === undefined ? null : stage === 0 ? `${companion.training} 1번이면 알을 받아요` : `${companion.training} ${nextAt - skill.total}번 더`
-  return { companion, stage, trained: skill.total, next, today: skill.today }
+  return { companion, stage, trained: skill.total, next, today: skill.today, progress: within(skill.total, COMPANION_STAGE_AT, stage) }
 }
 
 /** 장면에 보일 수 있는 동료 — 원화가 있고 알 이상인 동료 */

@@ -27,6 +27,7 @@ describe('애니풍 동료 — 담당 기능의 실제 놀이(훈련)로만 자�
   })
   it('또래 파트너(세라·준)는 네 기능 놀이 합(모험)으로 자란다', () => {
     expect(companionState(byId('sera'), growth({ listen: 10, speak: 5, read: 3, write: 2 }), 1)).toMatchObject({ stage: 2, trained: 20, next: '모험 40번 더' })
+    expect(companionState(byId('sera'), growth({ listen: 40 }), 1).progress).toBe(0.5)
     expect(companionState(byId('jun'), growth(), 1)).toMatchObject({ stage: 0, next: '어떤 놀이든 1번이면 함께해요' })
   })
   it('아기형만 두지 않는다 — 꼬마 동료·저학년 친구·고학년 파트너가 모두 있다', () => {

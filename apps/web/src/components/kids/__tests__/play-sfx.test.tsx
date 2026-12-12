@@ -3,7 +3,7 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { SFX, setSfxEnabled, sfx, sfxEnabled } from '@/lib/play-content/sfx'
+import { SFX, setSfxEnabled, sfx, sfxEnabled, voiceNotes } from '@/lib/play-content/sfx'
 import { giftWord } from '@/lib/play-content/gift'
 import { runMoment } from '@/lib/play-content/run-moment'
 import { cheerOf } from '../PlayCombo'
@@ -19,6 +19,12 @@ describe('play sound effects', () => {
       expect(note.at + note.d).toBeLessThanOrEqual(0.7)
       expect(note.g ?? 0.07).toBeLessThanOrEqual(0.1)
     }
+  })
+  it('companion voices gain one harmony layer as the companion grows, staying short and quiet', () => {
+    expect(voiceNotes('chime', 1)).toHaveLength(SFX.chime.length)
+    expect(voiceNotes('chime', 3)).toHaveLength(SFX.chime.length * 2)
+    expect(voiceNotes('chime', 5)).toHaveLength(SFX.chime.length * 3)
+    for (const note of voiceNotes('swish', 5)) { expect(note.at + note.d).toBeLessThanOrEqual(0.7); expect(note.g ?? 0.07).toBeLessThanOrEqual(0.1) }
   })
   it('guardian can turn effects off on this device; no audio device is silent', () => {
     expect(sfxEnabled()).toBe(true)

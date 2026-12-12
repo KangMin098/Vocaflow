@@ -110,13 +110,31 @@ function voice(ctx: AudioContext, out: AudioNode, note: Note, now: number, f: nu
 
 /** 효과음 하나를 낸다. 꺼져 있거나 소리를 낼 수 없는 기기면 조용히 넘어간다(오류를 아이에게 보이지 않는다). */
 export function sfx(name: SfxName): void {
+  play(SFX[name])
+}
+
+/**
+ * 동료 목소리: 동료마다 고유 모티프(SFX[voice])에 단계가 오를수록 화음을 한 겹씩 더한다.
+ * 1~2단계 홑음 · 3~4단계 + 장3도 · 5단계 + 장3도 + 완전5도. 높은 단계일수록 소리도 「자란다」.
+ */
+export function voiceNotes(name: SfxName, stage: number): Note[] {
+  const base = SFX[name]
+  const layers = stage >= 5 ? [1.26, 1.5] : stage >= 3 ? [1.26] : []
+  return [...base, ...layers.flatMap(ratio => base.map(note => ({ ...note, f: note.f * ratio, slide: note.slide ? note.slide * ratio : undefined, g: (note.g ?? 0.07) * 0.5 })))]
+}
+
+export function sfxVoice(name: SfxName, stage: number): void {
+  play(voiceNotes(name, stage))
+}
+
+function play(notes: readonly Note[]): void {
   if (!sfxEnabled()) return
   const ctx = audio()
   if (!ctx) return
   try {
     const now = ctx.currentTime
     const out = bus(ctx)
-    for (const note of SFX[name]) {
+    for (const note of notes) {
       const wave = note.wave ?? 'sine'
       const peak = note.g ?? 0.07
       voice(ctx, out, note, now, note.f, peak, wave)
