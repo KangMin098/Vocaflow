@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/companion-personality.test.ts
 import { describe, expect, it } from 'vitest'
-import { cleanPetName, favouriteSnack, isRecallTurn, PET_NAME_MAX, recallLine } from '../companion-phrases'
+import { cleanPetName, favouriteSnack, isRecallTurn, PET_NAME_MAX, todayLine } from '../companion-phrases'
 import { COMPANIONS } from '../companions'
 import { CARE_ITEMS } from '../pet-care'
 
@@ -25,13 +25,13 @@ describe('동료 성격 — 이름 · 좋아하는 간식 · 오늘 기억', () 
   })
 
   it('기억 한 마디는 오늘 실제 기록에서 가장 많이 한 영역을 말한다', () => {
-    expect(recallLine(skills({ speak: 3 }))).toBe('오늘 말하기 3번 같이 했지!')
-    expect(recallLine(skills({ listen: 2, read: 5, write: 1 }))).toBe('오늘 읽기 5번 같이 했지!')
-    expect(recallLine(skills({ listen: 4, speak: 4 }))).toBe('오늘 듣기 4번 같이 했지!')
+    expect(todayLine(skills({ speak: 3 }))).toBe('오늘 말하기 3번 같이 했지!')
+    expect(todayLine(skills({ listen: 2, read: 5, write: 1 }))).toBe('오늘 읽기 5번 같이 했지!')
+    expect(todayLine(skills({ listen: 4, speak: 4 }))).toBe('오늘 듣기 4번 같이 했지!')
   })
 
   it('오늘 한 게 없으면 탓하지 않고 초대한다', () => {
-    const line = recallLine(skills({}))
+    const line = todayLine(skills({}))
     expect(line).toBe('오늘은 뭐 하고 놀까? 같이 해 보자!')
     expect(line).not.toMatch(/안 했|왜|0번/)
   })

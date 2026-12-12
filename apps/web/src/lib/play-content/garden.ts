@@ -12,11 +12,19 @@
 // 새 색 꽃은 씨앗값이 없고 금화·꽃병·시장과 섞이지 않는다 — 거두면 꽃 도감(book)에 모인다.
 // 밭 확장: 영어로 논 날 이정표(GARDEN_EXPANSIONS)에 따라 6 → 9 → 12칸. 저장 배열은 늘 12칸(열리지 않은 칸은 null).
 // 격자: 6·9칸은 3열, 12칸은 4열(앞 9칸 자리는 그대로, 10~12번이 넷째 열). 이웃 판정(plotNeighbors)과 화면이 plotCell 하나를 같이 쓴다.
+// 기능별 꽃(2026-12-12): 꽃마다 키우는 기능(듣기·말하기·읽기·쓰기)이 하나 있다. 자라는 양 = 심은 뒤 논 날 수 + 「그 기능 놀이를 한 날」 수.
+// 그 기능 놀이를 한 날은 그날의 기록(growth.skills[skill].today)으로만 판정한다 — 지난 날짜별 기능 기록은 없으므로 추측하지 않고,
+// 그날 정원이 확인한 날만 밭에 boost 로 적는다(하루 한 번). 다다른 단계는 peak 로 적어 두어 논 날 수가 줄어든 기록이 와도 거꾸로 가지 않는다.
+// 날씨(뽑기 아님): 일 번호로 정해지는 그날 날씨(맑음·비·눈·바람). 날씨 영어 낱말을 듣고 그림을 맞히면 그날 자라는 밭에 물이 저절로 뿌려진다.
 // 순수 함수만 둔다 — 논 날 수·일 번호는 인자로 받는다(시계를 읽지 않는다).
 
 import { DECORATIONS, type DecorationId } from './decorations'
+import { SKILLS, type Skill } from './growth'
 
 export type SeedId = 'daisy' | 'tulip' | 'sunflower' | 'lavender' | 'rose' | 'starbell'
+
+/** 기능 이름(한국어) — 정원의 밭·화단·씨앗 카드가 같은 낱말을 쓴다 */
+export const GARDEN_SKILL_NAME: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
 
 export interface Seed {
   id: SeedId
@@ -24,6 +32,8 @@ export interface Seed {
   flower: string
   /** 꽃의 영어 이름(듣기 버튼으로 들려준다) */
   english: string
+  /** 이 꽃을 키우는 기능 — 그 기능 놀이를 한 논 날은 한 칸 더 자란다 */
+  skill: Skill
   price: number
   /** 한 단계 자라는 데 필요한 논 날 수 */
   daysPerStage: number
@@ -37,13 +47,15 @@ export interface Seed {
 
 // 자라는 기간(논 날) · 별 3 이득: 데이지 3일 +3(가장 싸다) · 튤립 3일 +5(짧고 알차다) · 해바라기 6일 +8 ·
 // 라벤더 6일 +9 · 장미 9일 +14 · 별방울꽃 12일 +22(가장 크다, 물을 8번 줘야 별 3). daysPerStage 는 옛 저장값과 같게 둔다.
+// 기능: 싼 씨앗 넷(데이지 듣기 · 튤립 말하기 · 해바라기 읽기 · 라벤더 쓰기)이 네 기능을 하나씩 맡아 처음부터 네 화단을 다 키울 수 있다.
+// 장미는 말하기, 별방울꽃(종소리)은 듣기.
 export const SEEDS: readonly Seed[] = [
-  { id: 'daisy', name: '데이지 씨앗', flower: '데이지', english: 'daisy', price: 6, daysPerStage: 1, sell: 1, gain: 3, color: '#f4f1e6' },
-  { id: 'tulip', name: '튤립 알뿌리', flower: '튤립', english: 'tulip', price: 10, daysPerStage: 1, sell: 2, gain: 5, color: '#e0566b' },
-  { id: 'sunflower', name: '해바라기 씨앗', flower: '해바라기', english: 'sunflower', price: 14, daysPerStage: 2, sell: 3, gain: 8, color: '#f2b632' },
-  { id: 'lavender', name: '라벤더 씨앗', flower: '라벤더', english: 'lavender', price: 18, daysPerStage: 2, sell: 4, gain: 9, color: '#9a7fd1' },
-  { id: 'rose', name: '장미 묘목', flower: '장미', english: 'rose', price: 24, daysPerStage: 3, sell: 6, gain: 14, color: '#c8324a' },
-  { id: 'starbell', name: '별방울꽃 씨앗', flower: '별방울꽃', english: 'bluebell', price: 36, daysPerStage: 4, sell: 10, gain: 22, color: '#6fb6e8' },
+  { id: 'daisy', name: '데이지 씨앗', flower: '데이지', english: 'daisy', skill: 'listen', price: 6, daysPerStage: 1, sell: 1, gain: 3, color: '#f4f1e6' },
+  { id: 'tulip', name: '튤립 알뿌리', flower: '튤립', english: 'tulip', skill: 'speak', price: 10, daysPerStage: 1, sell: 2, gain: 5, color: '#e0566b' },
+  { id: 'sunflower', name: '해바라기 씨앗', flower: '해바라기', english: 'sunflower', skill: 'read', price: 14, daysPerStage: 2, sell: 3, gain: 8, color: '#f2b632' },
+  { id: 'lavender', name: '라벤더 씨앗', flower: '라벤더', english: 'lavender', skill: 'write', price: 18, daysPerStage: 2, sell: 4, gain: 9, color: '#9a7fd1' },
+  { id: 'rose', name: '장미 묘목', flower: '장미', english: 'rose', skill: 'speak', price: 24, daysPerStage: 3, sell: 6, gain: 14, color: '#c8324a' },
+  { id: 'starbell', name: '별방울꽃 씨앗', flower: '별방울꽃', english: 'bluebell', skill: 'listen', price: 36, daysPerStage: 4, sell: 10, gain: 22, color: '#6fb6e8' },
 ]
 
 /** 처음 열린 밭 수 */
@@ -195,6 +207,12 @@ export interface Plot {
   hue?: HybridId
   /** 이 꽃이 이미 새 색 꽃 새싹을 한 번 냈다(같은 꽃으로 되풀이하지 않는다) */
   bred?: true
+  /** 그 기능 놀이를 한 논 날 수(하루 한 번 · 자라는 동안만) — 옛 저장값은 없다 → 0 */
+  boost?: number
+  /** 마지막으로 기능 놀이 한 칸을 더한 일 번호 */
+  boostDay?: number
+  /** 다다른 가장 높은 단계(1~3) — 논 날 수가 줄어든 기록이 와도 단계가 거꾸로 가지 않게 */
+  peak?: number
 }
 export type FlowerStars = 1 | 2 | 3
 export const MAX_STARS = 3
@@ -220,6 +238,8 @@ export interface GardenState {
   book?: Partial<Record<HybridId, number>>
   /** 아이가 이미 본 열린 밭 수(밭이 늘었을 때 한 번 알려 준다 · 옛 저장값은 없다 → 6) */
   seenPlots?: number
+  /** 날씨 낱말을 듣고 맞힌 일 번호 — 그날은 자라는 밭에 물이 저절로 뿌려진다(옛 저장값은 없다) */
+  weatherDay?: number
 }
 
 export const GARDEN_DECOR_SLOTS = 4
@@ -235,10 +255,34 @@ export function seedOf(id: SeedId): Seed {
   return SEEDS.find(seed => seed.id === id)!
 }
 
-/** 심은 뒤 논 날 수 → 단계(0~3). 논 날이 줄어든 저장값이어도 0 아래로 내려가지 않는다. */
+/** 이 꽃을 키우는 기능(새 색 꽃은 모양 꽃의 기능) */
+export function plotSkill(plot: Plot): Skill {
+  return seedOf(plot.seed).skill
+}
+
+/** 다 자라는 데 필요한 자람 칸 수(논 날 + 기능 놀이 한 날) */
+function growNeed(seed: SeedId): number {
+  return seedOf(seed).daysPerStage * RIPE_STAGE
+}
+
+/** 자란 칸 수 = 심은 뒤 논 날 수 + 기능 놀이 한 날 수. 다다른 단계(peak)보다 적게 보이지 않는다. */
+export function plotGrown(plot: Plot, playDays: number): number {
+  const days = Number.isFinite(playDays) ? playDays : 0
+  const grown = Math.max(0, days - plot.plantedAt) + (plot.boost ?? 0)
+  return Math.max(grown, (plot.peak ?? 0) * seedOf(plot.seed).daysPerStage)
+}
+
+/** 심은 뒤 자란 칸 → 단계(0~3). 논 날이 줄어든 기록이어도 다다른 단계(peak) 아래로 내려가지 않는다. */
 export function plotStage(plot: Plot, playDays: number): number {
-  const grown = Math.max(0, playDays - plot.plantedAt)
-  return Math.min(RIPE_STAGE, Math.floor(grown / seedOf(plot.seed).daysPerStage))
+  return Math.min(RIPE_STAGE, Math.floor(plotGrown(plot, playDays) / seedOf(plot.seed).daysPerStage))
+}
+
+/** 지금 단계 안에서 다음 단계까지 얼마나 왔나(0~1 · 다 자랐으면 1) — 화면의 작은 자람 막대 */
+export function plotProgress(plot: Plot, playDays: number): number {
+  const per = seedOf(plot.seed).daysPerStage
+  const stage = plotStage(plot, playDays)
+  if (stage >= RIPE_STAGE) return 1
+  return Math.min(1, Math.max(0, (plotGrown(plot, playDays) - stage * per) / per))
 }
 
 /** 가장 싼 씨앗 값 */
@@ -251,11 +295,11 @@ export function emptyPlotHint(balance: number, picked: SeedId | null): { ready: 
   return { ready: false, text: `금화 ${CHEAPEST_SEED - Math.max(0, balance)}개 더 모으면 심어요` }
 }
 
-/** 다음 단계까지 남은 논 날 수(다 자랐으면 0) */
+/** 다음 단계까지 남은 논 날 수(다 자랐으면 0) — 그 기능 놀이를 하면 하루에 두 칸이라 이보다 빨리 자랄 수 있다 */
 export function daysToNext(plot: Plot, playDays: number): number {
   const stage = plotStage(plot, playDays)
   if (stage >= RIPE_STAGE) return 0
-  return (stage + 1) * seedOf(plot.seed).daysPerStage - Math.max(0, playDays - plot.plantedAt)
+  return (stage + 1) * seedOf(plot.seed).daysPerStage - plotGrown(plot, playDays)
 }
 
 /** 씨앗 심기 — 열린 빈 밭이고 금화가 충분할 때만. 아니면 그대로 돌려준다. */
@@ -324,9 +368,9 @@ export function hybridChoices(id: HybridId, salt: number): HybridId[] {
   return list
 }
 
-/** 다 핀 날(논 날 번호) */
+/** 다 핀 날(논 날 번호) — 기능 놀이 한 날만큼 앞당겨진다 */
 export function ripeDay(plot: Plot): number {
-  return plot.plantedAt + seedOf(plot.seed).daysPerStage * RIPE_STAGE
+  return plot.plantedAt + Math.max(0, growNeed(plot.seed) - (plot.boost ?? 0))
 }
 
 /** 교배할 수 있는 부모: 씨앗 꽃 · 다 핌 · 별 3 · 아직 새싹을 내지 않음 */
@@ -423,12 +467,121 @@ export function wateredCount(state: GardenState, day: number): { watered: number
   return { watered: planted.filter(plot => wateredToday(plot, day)).length, planted: planted.length }
 }
 
-/** 꽃 별(1~3): 자라는 데 필요한 논 날 중 물 준 논 날의 비율 — 1번 이상 2별, 2/3 이상 3별 */
+/** 꽃 별(1~3): 자라는 데 필요한 논 날 중 물 준 논 날의 비율 — 1번 이상 2별, 2/3 이상 3별.
+ *  기능 놀이 한 날(boost)만큼 자라는 논 날이 줄므로 필요한 논 날도 그만큼 줄여 센다(기능 놀이를 해서 별이 깎이지 않게). */
 export function plotStars(plot: Plot): FlowerStars {
   const points = plot.quality ?? 0
-  const need = seedOf(plot.seed).daysPerStage * RIPE_STAGE
+  const need = Math.max(1, growNeed(plot.seed) - (plot.boost ?? 0))
   if (points * 3 >= need * 2) return 3
   return points >= 1 ? 2 : 1
+}
+
+/** 오늘 기능별 놀이 수(growth.skills[skill].today) */
+export type SkillToday = Partial<Record<Skill, number>>
+
+/** 오늘 이 밭에 기능 놀이 한 칸이 더해졌나 */
+export function boostedToday(plot: Plot | null, day: number): boolean {
+  return !!plot && plot.boostDay === day
+}
+
+/** 정원 정리(화면을 열 때·기록이 바뀔 때 한 번): 결정적 규칙만 적용한다. 바뀐 것이 없으면 같은 state 를 돌려준다.
+ *  1) 기능 놀이 한 칸: 자라는 밭마다, 심은 뒤 논 날이 있고(playDays > plantedAt) 오늘 그 기능 놀이를 했으면 하루 한 번 +1.
+ *  2) 다다른 단계(peak)를 적는다 — 이후 논 날 수가 줄어든 기록이 와도 거꾸로 가지 않는다.
+ *  3) 새 색 꽃 새싹(sproutHybrids).
+ *  4) 오늘 날씨를 맞혔으면(weatherDay = day) 자라는 밭에 오늘 물을 준다(이미 준 밭은 그대로). */
+export function settleGarden(state: GardenState, playDays: number, day: number, today: SkillToday, playedToday: boolean): GardenState {
+  const plots = state.plots.slice()
+  let changed = false
+  for (let index = 0; index < plots.length; index += 1) {
+    const plot = plots[index]
+    if (!plot) continue
+    let next = plot
+    const growing = plotStage(plot, playDays) < RIPE_STAGE
+    if (growing && Number.isInteger(day) && playDays > plot.plantedAt && (today[plotSkill(plot)] ?? 0) > 0 && plot.boostDay !== day) {
+      next = { ...next, boost: Math.min(growNeed(plot.seed), (plot.boost ?? 0) + 1), boostDay: day }
+    }
+    const stage = plotStage(next, playDays)
+    if (stage > (next.peak ?? 0)) next = { ...next, peak: stage }
+    if (next !== plot) { plots[index] = next; changed = true }
+  }
+  let out: GardenState = changed ? { ...state, plots } : state
+  out = sproutHybrids(out, playDays)
+  if (out.weatherDay === day) out = waterAll(out, day, playedToday, playDays)
+  return out
+}
+
+/** 자라는 밭 모두에 오늘 물 주기(이미 준 밭·다 핀 밭은 그대로) */
+function waterAll(state: GardenState, day: number, playedToday: boolean, playDays: number): GardenState {
+  return state.plots.reduce<GardenState>((acc, _, index) => water(acc, index, day, playedToday, playDays), state)
+}
+
+/** 날씨(뽑기 아님 — 일 번호로 정해진다). 눈은 겨울(12~2월)에만 온다. */
+export type Weather = 'sunny' | 'rainy' | 'snowy' | 'windy'
+export const WEATHER: Record<Weather, { english: string; name: string }> = {
+  sunny: { english: 'sunny', name: '맑음' },
+  rainy: { english: 'rainy', name: '비' },
+  snowy: { english: 'snowy', name: '눈' },
+  windy: { english: 'windy', name: '바람' },
+}
+export const WEATHERS: readonly Weather[] = ['sunny', 'rainy', 'snowy', 'windy']
+/** 계절마다 날씨 차례표(같은 날씨가 두 번이면 그만큼 자주 온다) */
+const SEASON_WEATHER: Record<'winter' | 'spring' | 'summer' | 'autumn', readonly Weather[]> = {
+  winter: ['sunny', 'snowy', 'windy', 'snowy', 'sunny'],
+  spring: ['sunny', 'rainy', 'windy', 'sunny'],
+  summer: ['sunny', 'rainy', 'rainy', 'windy', 'sunny'],
+  autumn: ['sunny', 'windy', 'rainy', 'sunny', 'windy'],
+}
+
+/** 일 번호(1970-01-01 = 0) → 달(1~12). 시계를 읽지 않는 달력 셈(civil-from-days). */
+export function monthOfDay(day: number): number {
+  const z = Math.floor(day) + 719468
+  const era = Math.floor(z / 146097)
+  const doe = z - era * 146097
+  const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365)
+  const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100))
+  const mp = Math.floor((5 * doy + 2) / 153)
+  return mp < 10 ? mp + 3 : mp - 9
+}
+
+/** 그날 날씨 — 같은 날이면 늘 같은 날씨(확률 없음) */
+export function gardenWeather(day: number): Weather {
+  const n = Number.isFinite(day) ? Math.floor(day) : 0
+  const month = monthOfDay(n)
+  const list = month === 12 || month <= 2 ? SEASON_WEATHER.winter : month <= 5 ? SEASON_WEATHER.spring : month <= 8 ? SEASON_WEATHER.summer : SEASON_WEATHER.autumn
+  // 황금비 곱셈 해시 — 이웃한 날끼리도 고르게 흩어진다
+  const hash = Math.imul(n, 0x9e3779b1) >>> 0
+  return list[Math.floor((hash / 0x100000000) * list.length)]
+}
+
+/** 날씨 듣고 고르는 그림 4개(정답 포함 · 일 번호로 자리가 바뀐다) */
+export function weatherChoices(day: number): Weather[] {
+  const n = Number.isFinite(day) ? Math.abs(Math.floor(day)) : 0
+  const shift = n % WEATHERS.length
+  return [...WEATHERS.slice(shift), ...WEATHERS.slice(0, shift)]
+}
+
+/** 오늘 날씨를 맞혔나 */
+export function weatherSolved(state: GardenState, day: number): boolean {
+  return state.weatherDay === day
+}
+
+/** 날씨 그림 고르기 — 오늘 날씨와 같으면 오늘을 적고 자라는 밭에 물을 준다. 틀리면 그대로(잃는 것 없음). */
+export function solveWeather(state: GardenState, day: number, pick: Weather, playedToday: boolean, playDays: number): GardenState {
+  if (!Number.isInteger(day) || day < 0 || pick !== gardenWeather(day)) return state
+  const marked = state.weatherDay === day ? state : { ...state, weatherDay: day }
+  return waterAll(marked, day, playedToday, playDays)
+}
+
+/** 네 화단(기능별): 자라는 꽃 수 · 이번 주·오늘 놀이 수 · 이번 주 놀이로 정한 화단 높이(0~3, 가장 많이 한 기능 = 3) */
+export interface GardenBed { skill: Skill; planted: number; week: number; today: number; level: 0 | 1 | 2 | 3 }
+export function gardenBeds(state: GardenState, skills: Record<Skill, { week: number; today: number }>): GardenBed[] {
+  const safe = (value: number) => (Number.isFinite(value) && value > 0 ? Math.floor(value) : 0)
+  const max = Math.max(0, ...SKILLS.map(skill => safe(skills[skill]?.week ?? 0)))
+  return SKILLS.map(skill => {
+    const week = safe(skills[skill]?.week ?? 0)
+    const level = (week === 0 || max === 0 ? 0 : Math.max(1, Math.ceil((3 * week) / max))) as GardenBed['level']
+    return { skill, planted: state.plots.filter(plot => plot && plotSkill(plot) === skill).length, week, today: safe(skills[skill]?.today ?? 0), level }
+  })
 }
 
 /** 꽃병 꽃마다의 별(옛 저장값은 1) */
@@ -521,6 +674,12 @@ export function cleanGarden(saved: unknown): GardenState {
       plot.hue = item.hue
     }
     if (item.bred === true && !plot.hue) plot.bred = true
+    // 기능 놀이 칸·다다른 단계: 정수만, 자람 칸 수·꽃 단계 안에서(옛 저장값은 없다 → 넣지 않는다)
+    const boost = Math.min(count(item.boost), growNeed(item.seed))
+    if (boost > 0) plot.boost = boost
+    if (Number.isInteger(item.boostDay) && (item.boostDay as number) >= 0) plot.boostDay = item.boostDay as number
+    const peak = Math.min(count(item.peak), RIPE_STAGE)
+    if (peak > 0) plot.peak = peak
     return plot
   })
   const rawVase: unknown[] = Array.isArray(raw.vase) ? raw.vase : []
@@ -553,6 +712,7 @@ export function cleanGarden(saved: unknown): GardenState {
   for (const item of HYBRIDS) { const n = Math.min(BOOK_LIMIT, count(rawBook[item.id])); if (n > 0) book[item.id] = n }
   if (Object.keys(book).length) clean.book = book
   if (raw.seenPlots !== undefined) clean.seenPlots = Math.min(MAX_PLOTS, Math.max(PLOT_COUNT, count(raw.seenPlots)))
+  if (Number.isInteger(raw.weatherDay) && (raw.weatherDay as number) >= 0) clean.weatherDay = raw.weatherDay as number
   return clean
 }
 

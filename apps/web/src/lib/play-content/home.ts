@@ -10,8 +10,15 @@
 // 색 도감: 가구마다 칠해 본 색이 쌓인다(처음 색은 가구를 가지면 저절로). 금화를 쓰지 않는다.
 // 동료 자리: 동료는 늘 위층 가구가 없는 바닥 칸에만 선다(가구를 가리지 않는다). 가구를 누르면 그 옆으로 가서 쓰고 영어 한마디를 한다.
 
+// 영어 손님 주문: 사흘 묶음마다 방마다 손님 동료가 영어로 가구를 주문한다(날 번호·방·손님 기록으로만 정한다 — 뽑기 없음).
+// 낱말은 아이가 가진 가구의 영어 이름에서 고르고, 기억한 낱말(learnedCount)이 늘면 낱말 1개 → 2개 → 색 낱말까지 길어진다.
+// 들은 뒤 맞는 가구를 그 방에 놓으면 손님 스티커(기기 저장 everyen-play-home-visitors:<아이>)와 아늑함을 받는다. 틀려도 잃는 것 없음.
+
+import { COMPANIONS, type CompanionId } from './companions'
 import { DECORATIONS, type DecorationId } from './decorations'
 import type { PlayGrowth } from './growth'
+import { learnedCount } from './growth'
+import { eul, josa } from './josa'
 
 export type BaseFurnitureId = 'cloud-bed' | 'bookshelf' | 'heart-chair' | 'study-desk' | 'sun-rug' | 'monstera' | 'star-lamp-tall' | 'toy-chest' | 'aquarium' | 'moon-window' | 'mini-piano' | 'word-globe'
 /** 옛 색 바꾼 가구 — 상점에서는 빠졌다(색칠하기로 바뀜). 원래 가구도 함께 가진 기기에만 그 색 그대로 남는다 */
@@ -107,7 +114,7 @@ export interface Room { id: RoomId; name: string; /** 열리는 조건(누적·�
 export const ROOMS: readonly Room[] = [
   { id: 'room', name: '내 방', open: () => true, need: '' },
   { id: 'attic', name: '다락 별장', open: growth => (growth.playDays ?? 0) >= 14, need: '논 날 14일' },
-  { id: 'greenhouse', name: '유리 온실', open: growth => growth.words.known >= 50, need: '기억한 낱말 50개' },
+  { id: 'greenhouse', name: '유리 온실', open: growth => learnedCount(growth) >= 50, need: '기억한 낱말 50개' },
   { id: 'seaside', name: '바닷가 오두막', open: growth => (growth.playDays ?? 0) >= 30, need: '논 날 30일' },
 ]
 
@@ -464,9 +471,10 @@ export function setProgress(home: HomeState): SetProgress[] {
   })
 }
 
-/** 아늑함 합계: 등급 합 + 완성 세트 보너스 */
-export function cozinessTotal(home: HomeState): number {
-  return coziness(home) + setProgress(home).filter(item => item.done).reduce((sum, item) => sum + item.set.bonus, 0)
+/** 아늑함 합계: 등급 합 + 완성 세트 보너스 + 손님 스티커(1장에 1, 최대 VISITOR_COZY_MAX) */
+export function cozinessTotal(home: HomeState, stickers = 0): number {
+  const guests = Math.min(VISITOR_COZY_MAX, Math.max(0, Math.floor(Number.isFinite(stickers) ? stickers : 0)))
+  return coziness(home) + setProgress(home).filter(item => item.done).reduce((sum, item) => sum + item.set.bonus, 0) + guests
 }
 
 /** 아늑함 단계 1~5 — 다음 단계까지의 비율(0~1)도 준다 */
@@ -799,4 +807,201 @@ export function petRest(home: HomeState, room: RoomId, seed: number): PetPlace |
 export function petCenter(home: HomeState, room: RoomId): PetPlace | null {
   const cell = nearestFree(home, room, 0.5, 'front')
   return cell === null ? null : petPlace(cell, cellX(cell) > 0.5 ? 'left' : 'right')
+}
+
+// ── 영어 손님 주문 ─────────────────────────────────────────────
+
+/** 손님이 바뀌는 묶음 — 사흘 */
+export const VISITOR_ROUND_DAYS = 3
+/** 손님 스티커가 올려 주는 아늑함 상한 */
+export const VISITOR_COZY_MAX = 12
+/** 저장하는 스티커 기록 수(최근 것부터) */
+export const VISITOR_LOG_MAX = 120
+/** 주문 단계 문턱(기억한 낱말 수, 누적·줄지 않음): 1 낱말 하나 · 2 낱말 둘 · 3 색 낱말까지 */
+export const VISITOR_LEVEL_AT = [0, 40, 150] as const
+export type VisitorLevel = 1 | 2 | 3
+export const VISITOR_LEVEL_LABEL: Record<VisitorLevel, string> = { 1: '가구 낱말 하나', 2: '가구 낱말 둘', 3: '색 낱말까지' }
+
+export interface VisitorGuest { id: CompanionId; /** 한국어 이름 */ name: string; /** 영어로 부르는 이름 */ en: string; /** 원화(/kids/<art>-3.webp) */ art: string }
+/** 주문한 것 하나 — color 가 있으면 그 색으로 칠한 것이어야 한다 */
+export interface VisitorWant { id: BaseFurnitureId; color: PaintId | null; /** 영어("blue lamp") */ en: string; /** 한국어("파란색 별 스탠드") */ name: string }
+export interface VisitorRequest {
+  round: number
+  room: RoomId
+  guest: VisitorGuest
+  level: VisitorLevel
+  wants: VisitorWant[]
+  /** 손님이 하는 영어 주문 전체(인사 + 주문) */
+  line: string
+  /** 뜻(다 들어준 뒤·글자 보기에서만 보인다) */
+  ko: string
+  /** 들어줬을 때 손님의 영어 한마디 */
+  thanks: string
+  /** 앞선 묶음에서 이 손님에게 받은 스티커 수(다시 온 손님이면 1 이상) */
+  returning: number
+  /** 이 손님이 좋아하는 색 — 지난번 색 주문에서 이어진다 */
+  favorite: PaintId
+}
+export interface VisitorSticker { round: number; room: RoomId; guest: CompanionId; items: BaseFurnitureId[]; color: PaintId | null }
+
+/** 손님 — 원화가 있는 동료(영어 드래곤은 집 주인 쪽이라 뺀다). 집 주인 동료는 visitorRequest 에서 뺀다 */
+const GUESTS: readonly VisitorGuest[] = COMPANIONS.filter(item => item.hasArt && item.id !== 'dragon')
+  .map(item => ({ id: item.id, name: item.name, en: item.id[0].toUpperCase() + item.id.slice(1), art: item.art }))
+const GUEST_BY_ID = new Map<string, VisitorGuest>(GUESTS.map(item => [item.id, item]))
+const ROOM_ORDER: readonly RoomId[] = ROOMS.map(room => room.id)
+
+const vmod = (value: number, n: number) => ((value % n) + n) % n
+const vday = (day: number) => (Number.isFinite(day) ? Math.floor(day) : 0)
+function vseed(text: string): number {
+  let hash = 0
+  for (const char of text) hash = (hash * 31 + char.charCodeAt(0)) >>> 0
+  return hash
+}
+
+/** 손님 묶음 번호(사흘마다 하나) */
+export function visitorRound(day: number): number {
+  return Math.floor(vday(day) / VISITOR_ROUND_DAYS)
+}
+/** 기억한 낱말 수 → 주문 단계 */
+export function visitorLevel(learned: number): VisitorLevel {
+  const n = Number.isFinite(learned) ? learned : 0
+  return n >= VISITOR_LEVEL_AT[2] ? 3 : n >= VISITOR_LEVEL_AT[1] ? 2 : 1
+}
+export function visitorGuest(id: CompanionId): VisitorGuest | null {
+  return GUEST_BY_ID.get(id) ?? null
+}
+
+const STICKER_TOKEN = /^(\d{1,7}):([a-z]{1,20}):([a-z]{1,20}):([a-z+-]{1,80}):([a-z]{1,10})$/
+
+/** 기록 한 줄 → 스티커. 모르는 방·손님·가구·색이면 null */
+function parseSticker(token: string): VisitorSticker | null {
+  const match = STICKER_TOKEN.exec(token)
+  if (!match) return null
+  const [, round, room, guest, items, color] = match
+  if (!ROOM_ORDER.includes(room as RoomId) || !GUEST_BY_ID.has(guest)) return null
+  const ids = items.split('+')
+  if (ids.length > 2 || new Set(ids).size !== ids.length || !ids.every(id => BASE_BY_ID.has(id))) return null
+  if (color !== 'none' && !PAINT_BY_ID.has(color)) return null
+  return { round: Number(round), room: room as RoomId, guest: guest as CompanionId, items: ids as BaseFurnitureId[], color: color === 'none' ? null : color as PaintId }
+}
+
+/** 주문 → 기록 한 줄(`묶음:방:손님:가구+가구:색`) */
+export function visitorToken(request: VisitorRequest): string {
+  const color = request.wants.find(want => want.color)?.color ?? 'none'
+  return `${request.round}:${request.room}:${request.guest.id}:${request.wants.map(want => want.id).join('+')}:${color}`
+}
+
+/** 저장값 정리 — 모양이 맞는 줄만, 같은 묶음·방은 하나만(hub-sync 합치기로 같은 줄이 겹쳐 와도 한 장), 묶음 순서, 최근 VISITOR_LOG_MAX 장 */
+export function cleanVisitorLog(saved: unknown): string[] {
+  if (!Array.isArray(saved)) return []
+  const slots = new Set<string>()
+  const out: { token: string; round: number }[] = []
+  for (const entry of saved) {
+    if (typeof entry !== 'string') continue
+    const sticker = parseSticker(entry)
+    if (!sticker) continue
+    const slot = `${sticker.round}:${sticker.room}`
+    if (slots.has(slot)) continue
+    slots.add(slot)
+    out.push({ token: entry, round: sticker.round })
+  }
+  return out.sort((a, b) => a.round - b.round).slice(-VISITOR_LOG_MAX).map(entry => entry.token)
+}
+/** 받은 손님 스티커(정리한 뒤) */
+export function visitorStickers(log: readonly unknown[]): VisitorSticker[] {
+  return cleanVisitorLog([...log]).map(token => parseSticker(token)!)
+}
+
+/** 손님이 좋아하는 색 — 지난 색 주문(가장 최근)에서 이어지고, 없으면 손님마다 정해진 색 */
+function favoriteOf(guest: CompanionId, history: readonly VisitorSticker[]): PaintId {
+  for (let index = history.length - 1; index >= 0; index--) {
+    const sticker = history[index]
+    if (sticker.guest === guest && sticker.color) return sticker.color
+  }
+  return PAINT_COLORS[vseed(guest) % PAINT_COLORS.length].id
+}
+
+const article = (phrase: string) => `${/^[aeiou]/i.test(phrase) ? 'an' : 'a'} ${phrase}`
+const ONE_ORDER: readonly ((a: string) => string)[] = [
+  a => `I want ${a}.`,
+  a => `Can I have ${a}, please?`,
+  a => `Please put ${a} in the room.`,
+]
+const TWO_ORDER: readonly ((a: string, b: string) => string)[] = [
+  (a, b) => `I want a cozy corner with ${a} and ${b}.`,
+  (a, b) => `Can I have ${a} and ${b}, please?`,
+  (a, b) => `Please put ${a} and ${b} in the room.`,
+]
+const THANKS: readonly string[] = ['Thank you! I love it!', 'Wow, so cozy! Thank you!', 'It is perfect! Thank you!']
+
+/**
+ * 이 방·이 묶음의 손님 주문(무작위 없음). 그 방이 열렸는지는 부르는 쪽이 본다.
+ * - 손님: 묶음·방·지난 스티커 수로 정한다(지난 묶음 기록만 써서, 이번 스티커를 받아도 손님·주문이 바뀌지 않는다). 집 주인 동료(host)는 손님이 아니다.
+ * - 낱말: 아이가 가진 가구(원래 가구 기준, 목록 순서)에서 고른다. 다시 온 손님은 지난번 주문한 가구를 되도록 피한다.
+ * - 단계: learned(기억한 낱말 수)로 1개 → 2개 → 하나에 색 낱말. 색은 손님이 좋아하는 색(칠할 수 있으면), 아니면 그 가구에 칠할 수 있는 색.
+ * - log: 받은 스티커 기록. 가구가 하나도 없으면 손님이 오지 않는다(null).
+ */
+export function visitorRequest(day: number, room: RoomId, home: HomeState, learned: number, log: readonly unknown[] = [], host: CompanionId | null = null): VisitorRequest | null {
+  const round = visitorRound(day)
+  const pool = FURNITURE.filter(item => home.owned.some(id => baseItem(id) === item.id)).map(item => item.id)
+  if (pool.length === 0) return null
+  const guests = GUESTS.filter(item => item.id !== host)
+  if (guests.length === 0) return null
+  const history = visitorStickers(log).filter(sticker => sticker.round < round)
+  const roomSeed = ROOM_ORDER.indexOf(room) * 7
+  const guest = guests[vmod(round * 3 + roomSeed + history.length, guests.length)]
+  const mine = history.filter(sticker => sticker.guest === guest.id)
+  const returning = mine.length
+  const favorite = favoriteOf(guest.id, history)
+  const level = visitorLevel(learned)
+  const need = Math.min(level === 1 ? 1 : 2, pool.length)
+  const last = mine[mine.length - 1]?.items ?? []
+  const fresh = pool.filter(id => !last.includes(id))
+  const candidates = fresh.length >= need ? fresh : pool
+  const start = vmod(round * 5 + roomSeed + history.length * 3 + vseed(guest.id), candidates.length)
+  const ids = Array.from({ length: need }, (_, index) => candidates[(start + index) % candidates.length])
+  const wants: VisitorWant[] = ids.map((id, index) => {
+    const info = BASE_BY_ID.get(id)!
+    let color: PaintId | null = null
+    if (level === 3 && index === 0) {
+      const palette = paletteFor(id)
+      if (palette.length > 0) color = palette.includes(favorite) ? favorite : palette[vmod(round + vseed(guest.id), palette.length)]
+    }
+    return { id, color, en: color ? `${color} ${info.en}` : info.en, name: color ? `${paintColor(color).ko} ${info.name}` : info.name }
+  })
+  const pick = vmod(round + roomSeed + history.length, ONE_ORDER.length)
+  const order = wants.length === 1 ? ONE_ORDER[pick](article(wants[0].en)) : TWO_ORDER[pick](article(wants[0].en), article(wants[1].en))
+  const colored = wants.find(want => want.color)?.color ?? null
+  const greet = returning === 0 ? `Hi, I'm ${guest.en}!` : `Hi again, it's ${guest.en}!${colored === favorite ? ` I still love ${favorite}.` : ''}`
+  const ko = wants.length === 1
+    ? `${eul(wants[0].name)} 놓아 주세요`
+    : `${wants[0].name}${josa(wants[0].name, '과', '와')} ${eul(wants[1].name)} 놓아 주세요`
+  return { round, room, guest, level, wants, line: `${greet} ${order}`, ko, thanks: THANKS[vmod(round + vseed(guest.id), THANKS.length)], returning, favorite }
+}
+
+export interface VisitorStatus { have: boolean[]; done: boolean }
+/** 주문한 것이 그 방에 있는지(두 층·옛 색 가구 포함, 색 주문은 그 색으로 칠한 것만) */
+export function visitorStatus(home: HomeState, request: VisitorRequest): VisitorStatus {
+  const items = roomItems(home, request.room)
+  const have = request.wants.map(want => items.some(id => baseItem(id) === want.id && (!want.color || homeItemPaint(id, home) === want.color)))
+  return { have, done: have.every(Boolean) }
+}
+
+/** 이 묶음·이 방의 스티커를 이미 받았는지 */
+export function hasVisitorSticker(log: readonly unknown[], request: VisitorRequest): boolean {
+  return visitorStickers(log).some(sticker => sticker.round === request.round && sticker.room === request.room)
+}
+/** 스티커 붙이기 — 이미 받았으면 정리한 기록 그대로 */
+export function addVisitorSticker(log: readonly unknown[], request: VisitorRequest): string[] {
+  if (hasVisitorSticker(log, request)) return cleanVisitorLog([...log])
+  return cleanVisitorLog([...log, visitorToken(request)])
+}
+
+export interface VisitorAlbumItem { guest: VisitorGuest; count: number; favorite: PaintId }
+/** 손님 스티커 앨범 — 손님마다 받은 수와 좋아하는 색(처음 받은 순서) */
+export function visitorAlbum(log: readonly unknown[]): VisitorAlbumItem[] {
+  const stickers = visitorStickers(log)
+  const order: CompanionId[] = []
+  for (const sticker of stickers) if (!order.includes(sticker.guest)) order.push(sticker.guest)
+  return order.map(id => ({ guest: GUEST_BY_ID.get(id)!, count: stickers.filter(sticker => sticker.guest === id).length, favorite: favoriteOf(id, stickers) }))
 }

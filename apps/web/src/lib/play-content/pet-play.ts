@@ -1,6 +1,7 @@
 // apps/web/src/lib/play-content/pet-play.ts
-// 동료와 직접 노는 짧은 놀이 — 장난감 놀이(공 물어 오기·털실 굴리기·오리 목욕·요술봉 별 긋기)와 「영어로 부르기」 명령 카드(누르기·말하기).
-// 모두 10초 안에 끝나고, 성장·숙달·기분·금화에 산입하지 않는다(놀이 반응만). 무작위·뽑기·손실 없음 — 위치와 차례는 입력과 차례 번호로만 정해진다.
+// 동료와 직접 노는 짧은 놀이 — 장난감 놀이(공 물어 오기·털실 굴리기·오리 목욕·요술봉 별 긋기)와 「영어 재주」 명령 카드(누르기·말하기).
+// 장난감 놀이는 10초 안에 끝나고(느린 입력·접근성 설정이면 시간 제한 없음), 성장·숙달·기분·금화에 산입하지 않는다(놀이 반응만).
+// 재주는 실제 말하기 누적 횟수로만 배운다. 무작위·뽑기·손실 없음 — 위치와 차례는 입력과 차례 번호로만 정해진다.
 // 좌표는 놀이 마당 안의 비율(0~1)이다. 화면 그리기는 components/kids/PetPlay.tsx.
 
 import type { CompanionId } from './companions'
@@ -35,6 +36,24 @@ export function snackPhrase(id: SnackId, favourite: boolean): Phrase {
 /** 놀이 한 판의 최대 길이(밀리초). 끝 인사까지 포함해 10초를 넘지 않는다 */
 export const TOY_SESSION_MS = 9_000
 export const TOY_GOODBYE_MS = 900
+
+/** 한 판 길이를 정하는 신호 — 화면이 기기 저장값을 읽어 넘긴다(여기서는 저장소를 읽지 않는다) */
+export interface ToyPace {
+  /** 키보드·스위치(Enter/Space 누르기)로 놀이를 열었는가 */
+  keyboard?: boolean
+  /** 보호자가 이 기기에 「움직임 더 줄이기」를 켰는가 */
+  motionReduced?: boolean
+  /** 보호자가 이 기기에 편한 손을 정해 두었는가(손·움직임 설정을 쓰는 기기) */
+  handSet?: boolean
+}
+
+/**
+ * 장난감 놀이 한 판 제한 시간. 느린 입력(키보드·스위치)이나 보호자의 접근성 설정이 있으면 시간 제한을 두지 않고(null)
+ * 정한 횟수를 다 하거나 「그만 놀기」를 누를 때 끝낸다. 그 밖에는 10초 안(TOY_SESSION_MS).
+ */
+export function toySessionMs(pace: ToyPace = {}): number | null {
+  return pace.keyboard || pace.motionReduced || pace.handSet ? null : TOY_SESSION_MS
+}
 
 export interface ToyGame {
   id: ToyId
@@ -202,41 +221,82 @@ export const ORDER_PRAISE: Record<ThrowPower, Phrase> = {
   mid: { en: 'Yes, the middle!', ko: '맞아, 가운데!' },
 }
 
-// ── 영어로 부르기(명령 카드) ───────────────────────────────
+// ── 영어 재주(명령 카드) ───────────────────────────────
+// 말하기 성장 = 동료의 재주. 실제 말하기 누적 횟수(growth.skills.speak.total — 쉬어도 줄지 않는다)가 문턱을 넘을 때마다
+// 영어 명령 재주를 하나씩 배운다. 표는 고정이고(무작위·뽑기 없음), 배운 재주는 사라지지 않는다.
 
-export type PetAction = 'sit' | 'jump' | 'fly' | 'run' | 'hello' | 'spin' | 'dance'
+export type PetAction = 'sit' | 'spin' | 'jump' | 'fly' | 'bow' | 'wave' | 'dance'
 
 export interface PetCommand { action: PetAction; en: string; ko: string }
 
-const COMMAND: Record<PetAction, PetCommand> = {
-  sit: { action: 'sit', en: 'Sit down!', ko: '앉아!' },
-  jump: { action: 'jump', en: 'Jump!', ko: '점프!' },
-  fly: { action: 'fly', en: 'Fly!', ko: '날아올라!' },
-  run: { action: 'run', en: 'Run!', ko: '달려!' },
-  hello: { action: 'hello', en: 'Say hello!', ko: '인사해!' },
-  spin: { action: 'spin', en: 'Turn around!', ko: '한 바퀴 돌아!' },
-  dance: { action: 'dance', en: 'Dance!', ko: '춤춰!' },
-}
+/** 재주 한 줄: 말하기 누적 at 번이면 배운다 */
+export interface PetTrick extends PetCommand { at: number }
 
-/** 날개·별빛으로 나는 동료 — 나머지(사람 파트너·꼬마 동물)는 「Fly」 대신 「Run」 */
+/** 재주 표(배우는 순서 고정). 세 번째 재주는 나는 동료면 「Fly high!」, 나머지는 「Jump high!」 */
+export const TRICKS: readonly PetTrick[] = [
+  { at: 0, action: 'sit', en: 'Sit!', ko: '앉아!' },
+  { at: 10, action: 'spin', en: 'Spin!', ko: '한 바퀴 돌아!' },
+  { at: 30, action: 'jump', en: 'Jump high!', ko: '높이 뛰어!' },
+  { at: 60, action: 'bow', en: 'Bow!', ko: '꾸벅 인사해!' },
+  { at: 100, action: 'wave', en: 'Wave hello!', ko: '손 흔들어 인사해!' },
+  { at: 160, action: 'dance', en: 'Dance!', ko: '춤춰!' },
+]
+const FLY_HIGH: PetTrick = { at: 30, action: 'fly', en: 'Fly high!', ko: '높이 날아!' }
+
+/** 날개·별빛으로 나는 동료 — 「Jump high!」 대신 「Fly high!」 */
 const FLYERS: readonly CompanionId[] = ['dragon', 'lumi', 'nova']
 
-/** 이 동료에게 쓸 명령 카드 여섯 장(순서 고정) */
-export function commandsFor(id: CompanionId): PetCommand[] {
-  return [COMMAND.sit, COMMAND.jump, FLYERS.includes(id) ? COMMAND.fly : COMMAND.run, COMMAND.hello, COMMAND.spin, COMMAND.dance]
+/** 이 동료의 재주 표 전체(배우는 순서) */
+export function tricksFor(id: CompanionId): PetTrick[] {
+  return TRICKS.map(trick => (trick.action === 'jump' && FLYERS.includes(id) ? FLY_HIGH : trick))
 }
+
+/** 말하기 누적 횟수 정리 — 숫자가 아니거나 음수면 0 */
+function speakCount(total: number): number { return Number.isFinite(total) && total > 0 ? Math.floor(total) : 0 }
+
+/**
+ * 이 동료가 지금 할 줄 아는 재주(명령 카드). speakTotal = 말하기 누적 횟수.
+ * speakTotal 을 넘기지 않으면 재주 표 전체(도감·안내용)를 준다. 첫 재주(Sit!)는 처음부터 안다.
+ */
+export function commandsFor(id: CompanionId, speakTotal?: number): PetCommand[] {
+  const all = tricksFor(id)
+  const known = speakTotal === undefined ? all : all.filter(trick => speakCount(speakTotal) >= trick.at)
+  return known.map(({ action, en, ko }) => ({ action, en, ko }))
+}
+
+/** 다음에 배울 재주와 남은 말하기 횟수. 모두 배웠으면 null */
+export function nextTrick(id: CompanionId, speakTotal: number): { trick: PetTrick; left: number } | null {
+  const count = speakCount(speakTotal)
+  const trick = tricksFor(id).find(entry => entry.at > count)
+  return trick ? { trick, left: trick.at - count } : null
+}
+
+/**
+ * 새로 배운 재주 축하: 이 기기에서 본 재주 수(seen)보다 지금 배운 수가 많으면 가장 최근 재주를 한 번 축하한다.
+ * 처음 보는 기기(seen 없음)는 첫 재주(Sit!)만 본 것으로 친다. 다음에 저장할 값(next)도 함께 준다.
+ */
+export function freshTrick(id: CompanionId, speakTotal: number, seen: number | null): { trick: PetTrick | null; next: number } {
+  const learned = commandsFor(id, speakTotal).length
+  const before = seen !== null && Number.isFinite(seen) && seen >= 1 ? Math.floor(seen) : 1
+  if (learned <= before) return { trick: null, next: Math.max(before, learned) }
+  return { trick: tricksFor(id)[learned - 1], next: learned }
+}
+
+/** 「듣고 맞히기」는 재주가 이만큼 있어야 열린다(보기가 너무 적으면 맞히기가 아니다) */
+export const LISTEN_MIN_TRICKS = 3
 
 /** 동작 한 번 길이(밀리초) */
 export const ACTION_MS = 1_400
 
 /**
  * 「듣고 맞히기」 n번째 문제(0부터) — 정해진 걸음으로 돌아 바로 앞 문제와 겹치지 않는다(무작위 없음).
+ * 걸음은 카드 수 − 1(카드 수와 늘 서로소)이라 카드 수만큼의 문제 동안 모든 카드가 한 번씩 나온다.
  */
 export function listenTarget(turn: number, commands: readonly PetCommand[]): PetCommand {
   const n = commands.length
   const safe = Number.isInteger(turn) && turn >= 0 ? turn : 0
-  // 5는 6과 서로소라 여섯 문제 동안 모든 카드가 한 번씩 나온다
-  return commands[(safe * 5 + 1) % n]
+  if (n <= 1) return commands[0]
+  return commands[(safe * (n - 1) + 1) % n]
 }
 
 /** 듣고 고른 카드가 맞는지 — 틀려도 잃는 것 없이 다시 들을 수 있다 */
@@ -247,11 +307,11 @@ export function isHeard(target: PetCommand, picked: PetCommand): boolean { retur
 /** 명령마다 알아듣는 핵심 낱말(소문자). 인식된 글에 하나라도 있으면 그 동작을 한다 — 채점이 아니라 알아듣기만 */
 export const COMMAND_WORDS: Record<PetAction, readonly string[]> = {
   sit: ['sit', 'sits', 'sitting', 'seat'],
+  spin: ['spin', 'spins', 'spinning', 'turn', 'turns', 'turning', 'around'],
   jump: ['jump', 'jumps', 'jumping', 'jumped'],
   fly: ['fly', 'flies', 'flying'],
-  run: ['run', 'runs', 'running', 'ran'],
-  hello: ['hello', 'hi', 'hey', 'hallo', 'hullo'],
-  spin: ['turn', 'turns', 'turning', 'around', 'spin', 'spins', 'spinning'],
+  bow: ['bow', 'bows', 'bowing', 'bowed'],
+  wave: ['wave', 'waves', 'waving', 'waved', 'hello', 'hi', 'hey', 'hallo', 'hullo'],
   dance: ['dance', 'dances', 'dancing', 'danced'],
 }
 

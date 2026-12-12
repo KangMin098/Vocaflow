@@ -4,7 +4,7 @@ import React from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { act } from 'react-dom/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { PetCommandPlay, PetToyPlay, VOICE_LISTEN_MS } from '../PetPlay'
+import { PetCommandPlay, PetRecallPlay, PetToyPlay, VOICE_LISTEN_MS } from '../PetPlay'
 import { commandsFor, listenTarget, ORDER_PRAISE, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, toyOrder, type PetAction } from '@/lib/play-content/pet-play'
 
 const spoken: string[] = []
@@ -17,6 +17,8 @@ beforeEach(() => {
   ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
   vi.useFakeTimers()
   spoken.length = 0
+  localStorage.removeItem('everyen-play-handedness')
+  localStorage.removeItem('vocaflow-reduced-motion')
   host = document.createElement('div')
   document.body.appendChild(host)
   root = createRoot(host)
@@ -96,10 +98,72 @@ it('털실 놀이: 「Roll it far!」 지시에는 끝 선까지 굴려야 성�
 it('한 판은 10초 안에 스스로 끝난다', () => {
   const onClose = vi.fn()
   act(() => { root.render(<PetToyPlay toy="yarn" petArt="/kids/lumi-1.webp" petName="루미" color="#b8a4ff" onClose={onClose} />) })
+  expect(host.querySelector('.play-toy-clock')).not.toBeNull()
   act(() => { vi.advanceTimersByTime(TOY_SESSION_MS) })
   expect(onClose).not.toHaveBeenCalled()
   act(() => { vi.advanceTimersByTime(TOY_GOODBYE_MS) })
   expect(onClose).toHaveBeenCalledTimes(1)
+})
+
+it('키보드·스위치로 열면 시간 제한 없이 놀고 「그만 놀기」로 끝낸다', () => {
+  const onClose = vi.fn()
+  act(() => { root.render(<PetToyPlay toy="yarn" petArt="/kids/lumi-1.webp" petName="루미" color="#b8a4ff" onClose={onClose} keyboard />) })
+  expect(host.querySelector('.play-toy-clock')).toBeNull()
+  expect(host.querySelector('.play-toy')!.hasAttribute('data-relaxed')).toBe(true)
+  act(() => { vi.advanceTimersByTime(TOY_SESSION_MS * 4) })
+  expect(onClose).not.toHaveBeenCalled()
+  act(() => { button(/그만 놀기/).click() })
+  expect(onClose).toHaveBeenCalledTimes(1)
+})
+
+it('보호자 접근성 설정(편한 손·움직임 줄이기)이 있는 기기는 시간 제한이 없다 — 설정은 읽기만', () => {
+  localStorage.setItem('everyen-play-handedness', 'left')
+  const onClose = vi.fn()
+  act(() => { root.render(<PetToyPlay toy="ball" petArt="/kids/dragon-2.webp" petName="드래곤" color="#5ed6aa" onClose={onClose} />) })
+  act(() => { vi.advanceTimersByTime(TOY_SESSION_MS + TOY_GOODBYE_MS) })
+  expect(onClose).not.toHaveBeenCalled()
+  expect(localStorage.getItem('everyen-play-handedness')).toBe('left')
+  act(() => { root.unmount() })
+  localStorage.removeItem('everyen-play-handedness')
+  localStorage.setItem('vocaflow-reduced-motion', 'on')
+  root = createRoot(host)
+  act(() => { root.render(<PetToyPlay toy="ball" petArt="/kids/dragon-2.webp" petName="드래곤" color="#5ed6aa" onClose={onClose} />) })
+  act(() => { vi.advanceTimersByTime(TOY_SESSION_MS + TOY_GOODBYE_MS) })
+  expect(onClose).not.toHaveBeenCalled()
+})
+
+it('놀이 중에 키보드를 쓰면 그때부터 시간 제한을 푼다', () => {
+  const onClose = vi.fn()
+  act(() => { root.render(<PetToyPlay toy="yarn" petArt="/kids/lumi-1.webp" petName="루미" color="#b8a4ff" onClose={onClose} />) })
+  act(() => { vi.advanceTimersByTime(4_000) })
+  act(() => { button(/털실 굴리기/).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })) })
+  expect(host.querySelector('.play-toy-clock')).toBeNull()
+  act(() => { vi.advanceTimersByTime(TOY_SESSION_MS + TOY_GOODBYE_MS) })
+  expect(onClose).not.toHaveBeenCalled()
+})
+
+it('기억 놀이: 흐려진 낱말을 「Remember ___?」로 묻고, 틀려도 잃지 않고 맞히면 반짝', () => {
+  // bag·bed·box 는 검토된 그림·뜻이 있는 낱말 — bed 만 지금 기억에서 흐려졌다
+  act(() => { root.render(<PetRecallPlay growth={{ learnedWords: ['bag', 'bed', 'box'], knownWords: ['bag', 'box'] }} petName="세라" />) })
+  expect(host.querySelector('.play-recall-bubble')!.textContent).toContain('Remember bed?')
+  const choices = [...host.querySelectorAll<HTMLButtonElement>('.play-recall-choices button')]
+  expect(choices).toHaveLength(3)
+  expect(choices.map(entry => entry.getAttribute('aria-label'))).toEqual(expect.arrayContaining(['침대', '가방', '상자']))
+  act(() => { button(/^가방$/).click() })
+  expect(button(/^가방/).hasAttribute('data-missed')).toBe(true)
+  expect(host.querySelector('.play-recall-status')!.textContent).toContain('잃는 건 없어요')
+  act(() => { button(/^침대$/).click() })
+  expect(button(/^침대/).hasAttribute('data-yes')).toBe(true)
+  expect(host.querySelector('.play-recall-spark')).not.toBeNull()
+  expect(spoken.at(-1)).toBe('Yes! bed!')
+  expect(host.querySelector('.play-recall-note')!.textContent).toContain('성장·금화에 더해지지 않아요')
+})
+
+it('기억 놀이: 낱말 기록이 없거나 흐려진 낱말이 없으면 보이지 않는다', () => {
+  act(() => { root.render(<PetRecallPlay growth={{}} petName="세라" />) })
+  expect(host.querySelector('.play-recall')).toBeNull()
+  act(() => { root.render(<PetRecallPlay growth={{ learnedWords: ['bag', 'bed', 'box'], knownWords: ['bag', 'bed', 'box'] }} petName="세라" />) })
+  expect(host.querySelector('.play-recall')).toBeNull()
 })
 
 it('별 놀이: 별 다섯 개를 모두 켜면 마법 한 번', () => {
@@ -109,12 +173,41 @@ it('별 놀이: 별 다섯 개를 모두 켜면 마법 한 번', () => {
   expect(spoken).toContain(TOY_GAMES.wand.cheer.en)
 })
 
-it('영어로 부르기: 카드를 누르면 영어로 들려주고 그 동작을 시킨다', () => {
+it('영어로 부르기: 카드를 누르면 영어로 들려주고 그 동작을 시킨다(카드 글자도 재주 동작)', () => {
   const acts: PetAction[] = []
-  act(() => { root.render(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={action => acts.push(action)} />) })
-  act(() => { button(/Jump!/).click() })
-  expect(spoken).toEqual(['Jump!'])
+  act(() => { root.render(<PetCommandPlay companionId="sera" petName="세라" onAct={action => acts.push(action)} />) })
+  act(() => { button(/Jump high!/).click() })
+  expect(spoken).toEqual(['Jump high!'])
   expect(acts).toEqual(['jump'])
+  expect(host.querySelector('[data-action="jump"]')!.hasAttribute('data-move')).toBe(true)
+})
+
+it('영어 재주: 말하기 누적으로 배운 재주만 카드로 보이고, 다음 재주까지 「말하기 n번 더」', () => {
+  act(() => { root.render(<PetCommandPlay companionId="sera" petName="세라" onAct={() => {}} speakTotal={12} />) })
+  const cards = [...host.querySelectorAll('.play-command-cards button')].map(entry => entry.getAttribute('data-action'))
+  expect(cards).toEqual(['sit', 'spin'])
+  expect(host.querySelector('.play-command-next')!.textContent).toContain('말하기 18번 더')
+  expect(host.querySelector('.play-command-next')!.textContent).toContain('Jump high!')
+  // 재주가 셋 미만이면 듣고 맞히기는 잠겨 있다
+  expect(button(/듣고 맞히기/).disabled).toBe(true)
+})
+
+it('영어 재주: 새 재주를 배운 날 이 기기에서 한 번 축하한다(영어 음성 + 동작)', () => {
+  localStorage.removeItem('everyen-play-tricks:kid-1:sera')
+  const acts: PetAction[] = []
+  act(() => { root.render(<PetCommandPlay companionId="sera" petName="세라" onAct={action => acts.push(action)} speakTotal={12} childId="kid-1" />) })
+  expect(host.querySelector('.play-trick-new')!.textContent).toContain('Spin!')
+  expect(spoken).toEqual(['New trick! Spin!'])
+  expect(acts).toEqual(['spin'])
+  expect(localStorage.getItem('everyen-play-tricks:kid-1:sera')).toBe('2')
+  act(() => { vi.advanceTimersByTime(3_000) })
+  // 다시 열어도 같은 재주로는 축하하지 않는다
+  act(() => { root.unmount() })
+  root = createRoot(host)
+  spoken.length = 0
+  act(() => { root.render(<PetCommandPlay companionId="sera" petName="세라" onAct={() => {}} speakTotal={12} childId="kid-1" />) })
+  expect(host.querySelector('.play-trick-new')).toBeNull()
+  expect(spoken).toEqual([])
 })
 
 it('듣고 맞히기: 틀리면 다시 들려주고(잃는 것 없음), 맞히면 동작한다', () => {
@@ -169,7 +262,7 @@ it('보호자가 켜지 않은 기기: 음성 인식이 있어도 「말해서 �
 it('말해서 부르기: 버튼을 누를 때만 듣기 시작하고, 핵심 낱말이 들리면 동료가 그 동작을 한다(앱이 대신 말하지 않음)', () => {
   withRecognition()
   const acts: PetAction[] = []
-  act(() => { root.render(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={action => acts.push(action)} />) })
+  act(() => { root.render(<PetCommandPlay companionId="sera" petName="세라" onAct={action => acts.push(action)} />) })
   // 화면이 떠도 마이크(인식)는 시작하지 않는다
   expect(FakeRecognition.made).toHaveLength(0)
   act(() => { button(/말해서 부르기/).click() })

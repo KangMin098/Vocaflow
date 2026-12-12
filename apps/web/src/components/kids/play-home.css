@@ -65,7 +65,7 @@
     linear-gradient(180deg, rgba(60, 30, 10, 0.2), rgba(60, 30, 10, 0) 45%),
     repeating-linear-gradient(90deg, var(--floor) 0 46px, var(--floor-2) 46px 48px); }
 .play-home-floor::after { content: ''; position: absolute; top: -3px; left: calc(9% - 10px); right: calc(9% - 10px); height: 6px; border-radius: 3px; background: var(--trim); opacity: 0.75; }
-.play-home-row { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 0; list-style: none; }
+.play-home-row { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0; list-style: none; }
 .play-home-row[data-depth='back'] { z-index: 1; padding: 0 12%; }
 .play-home-row[data-depth='back'] .play-home-cell { height: clamp(72px, 12cqw, 116px); }
 .play-home-row[data-depth='front'] { z-index: 3; padding: 0 3%; margin-top: -2px; }
@@ -88,10 +88,7 @@
     radial-gradient(ellipse 55% 38% at 50% 0%, rgba(255, 255, 255, 0.5), transparent 70%),
     linear-gradient(90deg, rgba(110, 60, 20, 0.12), transparent 9%, transparent 91%, rgba(110, 60, 20, 0.12)); }
 .play-home-room:not([data-floor]) .play-home-floor::before {
-  background:
-    linear-gradient(180deg, rgba(60, 30, 10, 0.2), rgba(60, 30, 10, 0) 45%),
-    repeating-linear-gradient(0deg, transparent 0 34px, rgba(80, 40, 12, 0.12) 34px 36px),
-    repeating-linear-gradient(90deg, var(--floor) 0 46px, var(--floor-2) 46px 48px); }
+  background: linear-gradient(180deg, rgba(60, 30, 10, 0.2), rgba(60, 30, 10, 0) 45%), linear-gradient(180deg, var(--floor-2), var(--floor) 40%); }
 .play-home .play-home-cell[data-selected] { outline: 3px dashed #c9853a; outline-offset: -2px; background: rgba(255, 244, 214, 0.6); }
 .play-home .play-home-cell[data-selected='under'] { outline-style: dotted; background: rgba(255, 244, 214, 0.35); }
 .play-home .play-home-cell[data-selected='under'] .play-home-under { outline: 3px solid #c9853a; outline-offset: 1px; border-radius: 50%; }
@@ -236,7 +233,7 @@
 @media (max-width: 560px) {
   .play-home-word { font-size: 1.05rem; padding: 3px 8px; }
   .play-home-wall { gap: 4px; padding: 0 6%; }
-  .play-home-row { gap: 4px; }
+  .play-home-row { gap: 0; }
 }
 
 /* 움직임 줄이기: 끄지 않고 낮춘다 — 이동·튕김·크기 변화 대신 짧은 페이드·부드러운 전환 */
@@ -280,20 +277,25 @@
 .play-home .play-home-room[data-wallpaper='purple-diamond'], .play-home-paper[data-paper='purple-diamond'] {
   background: conic-gradient(from 45deg, #cdb3f2 25%, #f1e8fd 0 50%, #cdb3f2 0 75%, #f1e8fd 0) 0 0 / 30px 40px; }
 
-/* 바닥재 — 사다리꼴 마루(::before) 무늬를 바꾼다. 뒤쪽이 어두운 그늘은 그대로 둔다 */
-.play-home-room[data-floor='wood'] .play-home-floor::before, .play-home-paper[data-paper='wood'] {
-  background: linear-gradient(180deg, rgba(60, 30, 10, 0.2), rgba(60, 30, 10, 0) 45%), repeating-linear-gradient(90deg, transparent 0 58px, rgba(70, 35, 10, 0.4) 58px 60px),
-    repeating-linear-gradient(0deg, #b9773f 0 5px, #a86a36 5px 7px, #c4844b 7px 13px); }
-.play-home-room[data-floor='blue-carpet'] .play-home-floor::before, .play-home-paper[data-paper='blue-carpet'] {
-  background: linear-gradient(180deg, rgba(20, 30, 70, 0.22), rgba(20, 30, 70, 0) 45%), radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.6px) 0 0 / 7px 7px, linear-gradient(180deg, #4f7fc9, #3d6bb3); }
-.play-home-room[data-floor='white-tile'] .play-home-floor::before, .play-home-paper[data-paper='white-tile'] {
-  background: linear-gradient(180deg, rgba(40, 50, 70, 0.16), rgba(40, 50, 70, 0) 45%), linear-gradient(90deg, #c3ccd8 2px, transparent 2px) 0 0 / 40px 40px,
-    linear-gradient(0deg, #c3ccd8 2px, transparent 2px) 0 0 / 40px 40px, #f6f8fb; }
-.play-home-room[data-floor='pink-tile'] .play-home-floor::before, .play-home-paper[data-paper='pink-tile'] {
-  background: linear-gradient(180deg, rgba(90, 30, 50, 0.16), rgba(90, 30, 50, 0) 45%), linear-gradient(90deg, #e7a3bd 2px, transparent 2px) 0 0 / 40px 40px,
-    linear-gradient(0deg, #e7a3bd 2px, transparent 2px) 0 0 / 40px 40px, #ffe6ef; }
-.play-home-room[data-floor='checker'] .play-home-floor::before, .play-home-paper[data-paper='checker'] {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 45%), conic-gradient(#34343c 25%, #f4f1ea 0 50%, #34343c 0 75%, #f4f1ea 0) 0 0 / 48px 48px; }
+/* 바닥재 견본 — 고르기 단추의 작은 무늬 */
+.play-home-paper[data-paper='wood'] {
+  background: repeating-linear-gradient(90deg, transparent 0 58px, rgba(70, 35, 10, 0.4) 58px 60px), repeating-linear-gradient(0deg, #b9773f 0 5px, #a86a36 5px 7px, #c4844b 7px 13px); }
+.play-home-paper[data-paper='blue-carpet'] { background: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.6px) 0 0 / 7px 7px, linear-gradient(180deg, #4f7fc9, #3d6bb3); }
+.play-home-paper[data-paper='white-tile'] { background: linear-gradient(90deg, #c3ccd8 2px, transparent 2px) 0 0 / 20px 20px, linear-gradient(0deg, #c3ccd8 2px, transparent 2px) 0 0 / 20px 20px, #f6f8fb; }
+.play-home-paper[data-paper='pink-tile'] { background: linear-gradient(90deg, #e7a3bd 2px, transparent 2px) 0 0 / 20px 20px, linear-gradient(0deg, #e7a3bd 2px, transparent 2px) 0 0 / 20px 20px, #ffe6ef; }
+.play-home-paper[data-paper='checker'] { background: conic-gradient(#34343c 25%, #f4f1ea 0 50%, #34343c 0 75%, #f4f1ea 0) 0 0 / 24px 24px; }
+
+/* 방 바닥재 — 사다리꼴 마루(::before)는 바탕색과 뒤쪽 그늘만, 무늬는 바닥 줄(.play-home-row::before)이 칸 격자(6 × 2)에 맞춰 그린다 */
+.play-home-room[data-floor='wood'] { --floor: #c4844b; --floor-2: #a86a36; --seam: rgba(70, 35, 10, 0.5); --grain: rgba(70, 35, 10, 0.2); }
+.play-home-room[data-floor='blue-carpet'] { --floor: #4f7fc9; --floor-2: #3d6bb3; --seam: rgba(255, 255, 255, 0.28); --grain: transparent; }
+.play-home-room[data-floor='white-tile'] { --floor: #f6f8fb; --floor-2: #e3e8ef; --seam: #c3ccd8; --grain: #c3ccd8; --grain-h: #c3ccd8; }
+.play-home-room[data-floor='pink-tile'] { --floor: #ffe6ef; --floor-2: #f8d3e1; --seam: #e7a3bd; --grain: #e7a3bd; --grain-h: #e7a3bd; }
+.play-home-room[data-floor='checker'] { --floor: #f4f1ea; --floor-2: #dcd8cf; --seam: rgba(0, 0, 0, 0.3); --grain: transparent; }
+.play-home-room[data-floor] .play-home-floor::before { background: linear-gradient(180deg, rgba(40, 25, 10, 0.2), rgba(40, 25, 10, 0) 45%), linear-gradient(180deg, var(--floor-2), var(--floor) 40%); }
+.play-home-room[data-floor='blue-carpet'] .play-home-floor::before { background: linear-gradient(180deg, rgba(20, 30, 70, 0.22), rgba(20, 30, 70, 0) 45%), radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.6px) 0 0 / 7px 7px, linear-gradient(180deg, var(--floor-2), var(--floor)); }
+.play-home-room[data-floor='checker'] .play-home-row::before {
+  background: conic-gradient(#34343c 25%, #f4f1ea 0 50%, #34343c 0 75%, #f4f1ea 0) 0 0 / calc(100% / 3) 200%; }
+.play-home-room[data-floor='checker'] .play-home-row[data-depth='front']::before { background-position: 0 100%; }
 
 /* 벽지·바닥재 고르기 — 밝은 카드, 글자색 명시 */
 .play-home-papers { display: grid; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 16px; background: #fffaf2; border: 2px solid #f0d6b0; color: #4a3220; }
@@ -346,4 +348,93 @@
   .play-home-reward { transform: translateX(-50%); }
   .play-home .play-home-pet[data-act='dance'] img, .play-home .play-home-pet[data-act='spin'] img,
   .play-home .play-home-pet[data-act='wave'] img, .play-home .play-home-pet[data-act='jump'] img { animation: play-home-breathe 3.2s ease-in-out infinite; }
+}
+
+/* ── 방 스케일(820 세로·1180 가로 공통) ──
+   바닥 가구는 칸 높이의 1.35배 — 칸 위·양옆으로 넘쳐 방 크기에 맞는 덩치가 된다. 누르는 곳은 칸 그대로(그림은 누름을 통과시킨다).
+   겹칠 때: 앞 줄이 뒤 줄 위(줄 z), 같은 줄에서는 놓인 칸 > 빈칸, 고른 칸·끌어 놓을 칸이 맨 위. */
+.play-home-floor { padding-top: 22px; }
+.play-home .play-home-row .play-home-cell { z-index: 1; overflow: visible; border-radius: 0; }
+.play-home .play-home-row .play-home-cell[data-filled] { z-index: 2; }
+.play-home .play-home-row .play-home-cell[data-selected], .play-home .play-home-row .play-home-cell[data-over] { z-index: 3; }
+.play-home .play-home-row .play-home-cell > .play-home-art { position: absolute; left: -17.5%; bottom: 2%; z-index: 1; width: 135%; height: 135%; pointer-events: none; }
+.play-home .play-home-row .play-home-cell[data-filled][data-rug] > .play-home-art { height: 128%; bottom: 6%; }
+.play-home .play-home-row .play-home-under { left: -8%; right: -8%; height: 58%; }
+.play-home .play-home-row .play-home-cell:not([data-filled]) .play-home-under { height: 72%; }
+.play-home .play-home-row .play-home-ghost { inset: auto -17.5% 2%; height: 135%; }
+.play-home .play-home-row .play-home-ghost[data-flat] { inset: auto -8% 0; height: 58%; }
+.play-home .play-home-row .play-home-word { top: -36%; }
+/* 고른 바닥 가구 — 칸 테두리 대신 발밑 타원(넘친 그림을 자르지 않는다). 키보드 초점 테두리는 그대로 */
+.play-home .play-home-row .play-home-cell[data-selected] { outline: none; background: transparent; }
+.play-home .play-home-row .play-home-cell[data-selected]::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: 2%; height: 22%; border-radius: 50%; border: 3px dashed #c9853a; background: rgba(255, 244, 214, 0.45); pointer-events: none; }
+.play-home .play-home-row .play-home-cell[data-selected]:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 2px; }
+/* 동료도 가구 덩치에 맞춰 조금 크게 */
+.play-home .play-home-pet { --w: calc((100% - 2 * var(--inset)) / var(--cols, 6) * 1.18); }
+
+/* 바닥 무늬 = 칸 격자 — 줄마다 6칸에 맞춘 이음매(세로)·줄 경계(가로)·칸 가운데 결. 뒤 줄은 좁게(원근), 앞 줄은 넓게 */
+.play-home-room { --seam: rgba(80, 40, 12, 0.24); --grain: rgba(80, 40, 12, 0.1); --grain-h: transparent; }
+.play-home-row[data-depth='back'] { --row-pad: 12%; }
+.play-home-row[data-depth='front'] { --row-pad: 3%; }
+.play-home-row::before { content: ''; position: absolute; top: 0; bottom: 0; left: var(--row-pad, 0); right: var(--row-pad, 0); z-index: 0; pointer-events: none;
+  border-style: solid; border-color: var(--seam); border-width: 0 2px 2px 0;
+  background:
+    linear-gradient(90deg, var(--seam) 0 2px, transparent 2px) 0 0 / calc(100% / 6) 100% repeat-x,
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--grain) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 0 0 / calc(100% / 6) 100% repeat-x,
+    linear-gradient(0deg, transparent calc(50% - 1px), var(--grain-h) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); }
+.play-home-row[data-depth='back']::before { border-top-width: 2px; }
+
+/* 벽 칸 = 액자 — 걸 자리를 늘 보이는 나무 테두리로(빈 액자는 옅게), 위에 못 하나. 걸린 것은 액자 안에 */
+.play-home .play-home-wall .play-home-cell::before { content: ''; position: absolute; inset: 8% 12%; z-index: 0; border-radius: 8px; border: 4px solid rgba(168, 114, 63, 0.28);
+  background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4); pointer-events: none; }
+.play-home .play-home-wall .play-home-cell::after { content: ''; position: absolute; top: 1%; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--trim); opacity: 0.55; pointer-events: none; }
+.play-home .play-home-wall .play-home-cell[data-filled]::before { border-color: var(--trim); background: rgba(255, 250, 240, 0.45); box-shadow: inset 0 0 0 3px rgba(255, 244, 220, 0.9), 0 4px 0 rgba(0, 0, 0, 0.12); }
+.play-home .play-home-wall .play-home-cell[data-filled]::after { opacity: 0.9; }
+.play-home .play-home-wall .play-home-cell > .play-home-art { position: relative; z-index: 1; width: 84%; height: 84%; }
+.play-home-room[data-holding='wall'] .play-home-wall .play-home-cell[data-fit]::before { border-color: #e07a2c; }
+
+/* 영어 손님 주문 — 손님 그림 + 듣기(글자 숨김) + 주문 칸(채우면 체크) + 스티커 */
+.play-home-guest { position: relative; display: grid; grid-template-columns: 76px 1fr; align-items: start; gap: 8px 12px; margin: 0 0 8px; padding: 10px 12px; border-radius: 18px; background: #f3f7ff; border: 2px solid #b9cdf0; color: #2c3550; }
+.play-home-guest[data-done] { background: #fff6dc; border-color: #e3b33f; color: #4d2c05; }
+.play-home-guest-art { display: block; width: 76px; height: 86px; }
+.play-home-guest-art img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.play-home-guest-art[data-joy] img { animation: play-home-hop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 2; }
+.play-home-guest-body { display: grid; gap: 4px; min-width: 0; }
+.play-home-guest-body > b { font-size: 1rem; font-weight: 800; }
+.play-home-guest-level { font-size: 0.8rem; font-weight: 700; color: #4d5f8a; }
+.play-home-guest[data-done] .play-home-guest-level { color: #7a5531; }
+.play-home-guest-line { margin: 0; padding: 6px 10px; border-radius: 12px; background: #fff; border: 2px solid #f0b45a; color: #2b1d12; font-size: 1.1rem; font-weight: 800; line-height: 1.35; }
+.play-home-guest-say { margin: 0; font-size: 0.92rem; font-weight: 700; }
+.play-home-guest-wants { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.play-home-guest-wants li { display: inline-flex; align-items: center; gap: 4px; min-width: 44px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 2px dashed #9fb4dc; background: #fff; font-weight: 800; color: #3a4a70; }
+.play-home-guest-wants li[data-have] { border-style: solid; border-color: #4f9a5b; background: #e9f7e6; color: #1f5a2b; }
+.play-home-guest-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.play-home-guest-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #6f8fd0; background: #fff; color: #23345e; font-size: 1rem; font-weight: 800; cursor: pointer; }
+.play-home-guest[data-heard] .play-home-guest-actions button:first-child { border-color: #b9cdf0; }
+.play-home-guest:not([data-heard]):not([data-done]) .play-home-guest-actions button:first-child { background: #2f6fd6; border-color: #2f6fd6; color: #fff; animation: play-home-breathe 2.4s ease-in-out infinite; }
+.play-home-guest-actions button:hover { filter: brightness(0.97); }
+.play-home-guest-actions button:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 2px; }
+.play-home-guest-joy { position: relative; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 6px 12px; border-radius: 14px; background: linear-gradient(90deg, #fff1a8, #ffd2a1); color: #4d2c05; font-weight: 800; animation: play-home-bubble var(--dur-slow, 420ms) cubic-bezier(0.34, 1.56, 0.64, 1); }
+.play-home-guest-joy span[lang] { color: #8a3b0c; }
+.play-home-guest-burst { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+
+/* 손님 스티커 앨범 — 손님마다 받은 수·좋아하는 색(색 점 + 영어 글자) */
+.play-home-album { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; color: #4a3220; }
+.play-home-album > b { font-size: 0.92rem; font-weight: 800; }
+.play-home-album ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.play-home-album li { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 4px; border-radius: 999px; background: #fff; border: 2px solid #ecd3ad; font-size: 0.84rem; font-weight: 700; }
+.play-home-album li img { width: 30px; height: 30px; object-fit: contain; }
+.play-home-album li b { color: #c2581f; }
+.play-home-album-color { display: inline-flex; align-items: center; gap: 3px; color: #2f5d9c; }
+.play-home-album-color i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.2); }
+
+@media (max-width: 560px) {
+  .play-home-guest { grid-template-columns: 56px 1fr; }
+  .play-home-guest-art { width: 56px; height: 64px; }
+}
+
+/* 움직임 줄이기(손님·스케일 추가분): 이동·튕김 대신 페이드 */
+@media (prefers-reduced-motion: reduce) {
+  .play-home-guest-art[data-joy] img { animation: play-home-fade 300ms ease-out; }
+  .play-home-guest:not([data-heard]):not([data-done]) .play-home-guest-actions button:first-child { animation: play-home-soft 2.4s ease-in-out infinite; }
+  .play-home-guest-joy { animation: play-home-fade 200ms ease-out; }
 }

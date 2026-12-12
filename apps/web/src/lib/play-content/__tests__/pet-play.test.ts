@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { CARE_ITEMS } from '../pet-care'
 import { COMPANIONS } from '../companions'
 import {
-  BALL_HOME, chaserX, clampPoint, COMMAND_WORDS, commandsFor, FAVOURITE_PHRASE, FETCH_STEPS, heardCommand, inZone, isHeard, isSnack, isToy, landingFor, listenTarget, nextPower, nextStar,
-  matchesOrder, ORDER_PRAISE, PET_HOME, rolledOut, rollStep, rollTo, SNACK_PHRASES, snackPhrase, spokenWords, STAR_POINTS, starHit, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_ORDERS, TOY_SESSION_MS, toyOrder, TUB,
+  BALL_HOME, chaserX, clampPoint, COMMAND_WORDS, commandsFor, FAVOURITE_PHRASE, FETCH_STEPS, freshTrick, heardCommand, inZone, isHeard, isSnack, isToy, landingFor, LISTEN_MIN_TRICKS, listenTarget, nextPower, nextStar, nextTrick,
+  matchesOrder, ORDER_PRAISE, PET_HOME, rolledOut, rollStep, rollTo, SNACK_PHRASES, snackPhrase, spokenWords, STAR_POINTS, starHit, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_ORDERS, TOY_SESSION_MS, toyOrder, toySessionMs, TRICKS, tricksFor, TUB,
   YARN_END, YARN_NEAR, YARN_START, yarnGoal, yarnSpin, type ToyId,
 } from '../pet-play'
 
@@ -34,6 +34,13 @@ describe('장난감 놀이 길이', () => {
   it('공 한 번 던지기는 한 판 안에 정한 횟수만큼 들어간다', () => {
     const one = FETCH_STEPS.fly + FETCH_STEPS.chase + FETCH_STEPS.back + 700
     expect(one * TOY_GAMES.ball.rounds).toBeLessThanOrEqual(TOY_SESSION_MS)
+  })
+  it('키보드·스위치로 열었거나 보호자 접근성 설정(움직임 줄이기·편한 손)이 있으면 시간 제한이 없다', () => {
+    expect(toySessionMs()).toBe(TOY_SESSION_MS)
+    expect(toySessionMs({ keyboard: false, motionReduced: false, handSet: false })).toBe(TOY_SESSION_MS)
+    expect(toySessionMs({ keyboard: true })).toBeNull()
+    expect(toySessionMs({ motionReduced: true })).toBeNull()
+    expect(toySessionMs({ handSet: true })).toBeNull()
   })
 })
 
@@ -151,16 +158,63 @@ describe('별 그리기 마법', () => {
   })
 })
 
-describe('영어로 부르기', () => {
-  it('동료마다 명령 카드 여섯 장 — 나는 동료만 Fly, 나머지는 Run', () => {
+describe('영어 재주 — 말하기 누적으로 배운다', () => {
+  it('재주 표는 말하기 0·10·30·60·100·160번 문턱에 영어 명령 여섯 개(순서 고정, 이모지 없음)', () => {
+    expect(TRICKS.map(trick => trick.at)).toEqual([0, 10, 30, 60, 100, 160])
+    expect(TRICKS.map(trick => trick.en)).toEqual(['Sit!', 'Spin!', 'Jump high!', 'Bow!', 'Wave hello!', 'Dance!'])
+    for (const trick of TRICKS) {
+      expect(trick.ko.trim()).not.toBe('')
+      expect(trick.en).not.toMatch(/\p{Extended_Pictographic}/u)
+    }
+  })
+  it('지금 말하기 횟수까지 배운 재주만 카드가 된다 — 첫 재주는 처음부터', () => {
+    expect(commandsFor('sera', 0).map(card => card.en)).toEqual(['Sit!'])
+    expect(commandsFor('sera', 9).map(card => card.en)).toEqual(['Sit!'])
+    expect(commandsFor('sera', 10).map(card => card.en)).toEqual(['Sit!', 'Spin!'])
+    expect(commandsFor('sera', 59)).toHaveLength(3)
+    expect(commandsFor('sera', 160)).toHaveLength(6)
+    expect(commandsFor('sera', 9999)).toHaveLength(6)
+    // 이상한 값은 0으로 본다
+    expect(commandsFor('sera', Number.NaN)).toHaveLength(1)
+    expect(commandsFor('sera', -5)).toHaveLength(1)
+  })
+  it('다음 재주와 남은 말하기 횟수를 알려 주고, 다 배우면 null', () => {
+    expect(nextTrick('sera', 0)).toMatchObject({ trick: { en: 'Spin!' }, left: 10 })
+    expect(nextTrick('sera', 25)).toMatchObject({ trick: { en: 'Jump high!' }, left: 5 })
+    expect(nextTrick('dragon', 25)).toMatchObject({ trick: { en: 'Fly high!' }, left: 5 })
+    expect(nextTrick('sera', 160)).toBeNull()
+  })
+  it('새 재주 축하는 이 기기에서 본 재주 수보다 많이 배웠을 때 가장 최근 것 한 번', () => {
+    // 처음 보는 기기: Sit 만 본 것으로 친다
+    expect(freshTrick('sera', 0, null)).toEqual({ trick: null, next: 1 })
+    expect(freshTrick('sera', 35, null)).toMatchObject({ trick: { en: 'Jump high!' }, next: 3 })
+    // 이미 본 수와 같으면 축하하지 않는다
+    expect(freshTrick('sera', 35, 3)).toEqual({ trick: null, next: 3 })
+    expect(freshTrick('sera', 65, 3)).toMatchObject({ trick: { en: 'Bow!' }, next: 4 })
+    // 저장값이 깨졌으면 1로 본다 · 본 수는 줄이지 않는다
+    expect(freshTrick('sera', 12, Number.NaN)).toMatchObject({ trick: { en: 'Spin!' }, next: 2 })
+    expect(freshTrick('sera', 12, 5)).toEqual({ trick: null, next: 5 })
+  })
+  it('재주 표 전체: 동료마다 여섯 장 — 나는 동료는 Jump high 대신 Fly high', () => {
     for (const companion of COMPANIONS) {
       const cards = commandsFor(companion.id)
       expect(cards).toHaveLength(6)
       expect(new Set(cards.map(card => card.action)).size).toBe(6)
+      expect(tricksFor(companion.id).map(trick => trick.at)).toEqual([0, 10, 30, 60, 100, 160])
     }
     expect(commandsFor('dragon').map(card => card.action)).toContain('fly')
-    expect(commandsFor('sera').map(card => card.action)).toContain('run')
+    expect(commandsFor('sera').map(card => card.action)).toContain('jump')
     expect(commandsFor('sera').map(card => card.action)).not.toContain('fly')
+  })
+  it('듣고 맞히기는 재주가 셋 이상일 때만, 카드 수가 몇이든 그만큼의 문제 동안 모두 한 번씩 나온다', () => {
+    expect(LISTEN_MIN_TRICKS).toBe(3)
+    for (const total of [30, 60, 100]) {
+      const cards = commandsFor('momo', total)
+      const targets = Array.from({ length: cards.length }, (_, turn) => listenTarget(turn, cards).action)
+      expect(new Set(targets).size).toBe(cards.length)
+      for (let turn = 1; turn < 12; turn += 1) expect(listenTarget(turn, cards)).not.toBe(listenTarget(turn - 1, cards))
+    }
+    expect(listenTarget(4, commandsFor('momo', 0)).action).toBe('sit')
   })
   it('듣고 맞히기 문제는 여섯 번 동안 모든 카드가 한 번씩, 바로 앞 문제와 겹치지 않게 나온다(무작위 없음)', () => {
     const cards = commandsFor('lumi')
@@ -186,10 +240,12 @@ describe('말해서 부르기 — 인식된 글에서 명령 낱말 찾기(채�
     }
   })
   it('대소문자·문장부호·앞뒤 말이 섞여도 핵심 낱말만 있으면 된다', () => {
-    const cards = commandsFor('dragon')
+    const cards = commandsFor('sera')
     expect(heardCommand('OK, JUMP please', cards)?.action).toBe('jump')
     expect(heardCommand('can you sit down now', cards)?.action).toBe('sit')
-    expect(heardCommand('hi there', cards)?.action).toBe('hello')
+    expect(heardCommand('hi there', cards)?.action).toBe('wave')
+    expect(heardCommand('Wave hello', cards)?.action).toBe('wave')
+    expect(heardCommand('take a bow', cards)?.action).toBe('bow')
     expect(heardCommand('turn around', cards)?.action).toBe('spin')
     expect(heardCommand('let’s dance', cards)?.action).toBe('dance')
   })
@@ -203,9 +259,11 @@ describe('말해서 부르기 — 인식된 글에서 명령 낱말 찾기(채�
     expect(heardCommand('', cards)).toBeNull()
     expect(spokenWords(undefined as unknown as string)).toEqual([])
   })
-  it('카드에 없는 명령은 고르지 않는다(Fly 가 없는 동료)', () => {
+  it('카드에 없는 명령은 고르지 않는다(Fly 가 없는 동료 · 아직 배우지 않은 재주)', () => {
     expect(heardCommand('fly', commandsFor('sera'))).toBeNull()
     expect(heardCommand('fly', commandsFor('nova'))?.action).toBe('fly')
+    expect(heardCommand('dance', commandsFor('sera', 20))).toBeNull()
+    expect(heardCommand('spin', commandsFor('sera', 20))?.action).toBe('spin')
   })
   it('모든 동작에 핵심 낱말이 있고 서로 겹치지 않는다', () => {
     const all = Object.values(COMMAND_WORDS).flat()

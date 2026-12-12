@@ -57,7 +57,7 @@ export function PlayAccessibilitySettings() {
     <fieldset disabled={!ready}><legend>동료에게 말로 부르기</legend><div className="play-accessibility-options" role="group" aria-label="말로 부르기 선택">
       <button type="button" aria-pressed={!talk} onClick={() => changeTalk(false)}><MicOff aria-hidden />끄기</button>
       <button type="button" aria-pressed={talk} onClick={() => changeTalk(true)}><Mic aria-hidden />켜기</button>
-    </div><p className="break-keep">켜면 동료 놀이에 「말해서 부르기」 단추가 생겨, 아이가 「Sit down!」처럼 영어로 말해 동료를 움직입니다. 이 기능은 브라우저의 음성 인식을 쓰며, 브라우저에 따라 아이 목소리가 브라우저 회사 서버로 보내져 글자로 바뀔 수 있습니다. everyEn은 목소리를 저장하지 않습니다. 기본은 꺼져 있고, 꺼 두어도 카드를 눌러 똑같이 놀 수 있습니다.</p></fieldset>
+    </div><p className="break-keep">켜면 동료 놀이에 「말해서 부르기」 단추가 생겨, 아이가 「Sit!」처럼 영어로 말해 동료를 움직입니다. 이 기능은 브라우저의 음성 인식을 쓰며, 브라우저에 따라 아이 목소리가 브라우저 회사 서버로 보내져 글자로 바뀔 수 있습니다. everyEn은 목소리를 저장하지 않습니다. 기본은 꺼져 있고, 꺼 두어도 카드를 눌러 똑같이 놀 수 있습니다.</p></fieldset>
     {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
   </details></section>
 }

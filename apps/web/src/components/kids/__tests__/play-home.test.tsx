@@ -228,3 +228,72 @@ describe('동료의 집 화면', () => {
     expect(host.querySelector<HTMLElement>('.play-home-pet')!.dataset.stand).not.toBe('13')
   })
 })
+
+describe('동료의 집 — 영어 손님 주문', () => {
+  const visitors = () => JSON.parse(localStorage.getItem('everyen-play-home-visitors:kid') ?? '[]') as string[]
+  const guest = () => host.querySelector<HTMLElement>('.play-home-guest')!
+  const listen = () => [...guest().querySelectorAll<HTMLButtonElement>('button')].find(el => /주문 (다시 )?듣기$/.test(el.getAttribute('aria-label') ?? ''))!
+
+  it('처음엔 듣기만(글자 숨김) — 듣기 전에 놓으면 스티커가 없고, 들은 뒤 놓으면 스티커·아늑함·고마움 한마디', async () => {
+    localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: ['cloud-bed'], placed: {} }))
+    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} day={0} />))
+    expect(guest().querySelector('.play-home-guest-line')).toBeNull()
+    expect(guest().querySelector('.play-home-guest-wants')).toBeNull()
+    expect(guest().textContent).toContain('가구 낱말 하나 주문')
+    const cozy = host.querySelector('.play-home-cozy-bar')!.getAttribute('aria-valuenow')
+    // 듣기 전에 놓기 — 스티커 없음
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-home-bag button')!.click())
+    await act(async () => cell(10).click())
+    expect(visitors()).toEqual([])
+    expect(spoken).toEqual(['en-US:bed'])
+    // 듣기 → 주문 칸이 보이지만 글자는 아직 숨김. 방에 이미 있으면 눌러 보여 주기
+    await act(async () => listen().click())
+    expect(spoken.at(-1)).toMatch(/^en-US:Hi, I'm [A-Z][a-z]+! .*\bbed\b/)
+    expect(guest().querySelector('.play-home-guest-line')).toBeNull()
+    expect(guest().querySelectorAll('.play-home-guest-wants li')).toHaveLength(1)
+    expect(guest().textContent).toContain('그 가구를 눌러 손님에게 보여 주세요')
+    await act(async () => cell(10).click())
+    expect(visitors()).toHaveLength(1)
+    expect(visitors()[0]).toMatch(/^0:room:[a-z]+:cloud-bed:none$/)
+    // 고른 침대를 다시 누르면(고르기 그만) 손님의 고마움 한마디만 들려준다
+    expect(spoken.at(-1)).toMatch(/^en-US:[^.]*\b(Thank you|cozy|perfect)\b.*!$/)
+    expect(spoken.at(-1)).toContain('Thank you')
+    expect(guest().hasAttribute('data-done')).toBe(true)
+    expect(guest().querySelector('.play-home-guest-line')?.getAttribute('lang')).toBe('en')
+    expect(guest().textContent).toContain('구름 침대를 놓아 주세요 — 들어줬어요!')
+    expect(host.querySelector('.play-home-guest-joy')?.textContent).toContain('손님 스티커 +1')
+    expect(host.querySelector('.play-home-album')?.textContent).toContain('손님 스티커 1장')
+    expect(Number(host.querySelector('.play-home-cozy-bar')!.getAttribute('aria-valuenow'))).toBeGreaterThanOrEqual(Number(cozy))
+  })
+
+  it('두 번 들으면 글자 보기를 고를 수 있고, 가방에서 들어 놓아도(키보드 대체) 들어준다', async () => {
+    localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: ['bookshelf'], placed: {} }))
+    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} day={7} />))
+    await act(async () => listen().click())
+    expect(button('손님 주문을 영어 글자로 보기')).toBeUndefined()
+    await act(async () => listen().click())
+    await act(async () => button('손님 주문을 영어 글자로 보기').click())
+    expect(guest().querySelector('.play-home-guest-line')?.textContent).toContain('bookshelf')
+    expect(guest().querySelector('.play-home-guest-wants [lang="en"]')?.textContent).toBe('bookshelf')
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-home-bag button')!.click())
+    await act(async () => cell(4).click())
+    expect(visitors()).toEqual([expect.stringMatching(/^2:room:[a-z]+:bookshelf:none$/)])
+  })
+
+  it('허브 동기화로 같은 스티커가 겹쳐 와도 한 장으로 세고, 손님마다 좋아하는 색을 앨범에 보인다', async () => {
+    localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: ['cloud-bed'], placed: {} }))
+    localStorage.setItem('everyen-play-home-visitors:kid', JSON.stringify(['0:room:lumi:cloud-bed:blue', '0:room:lumi:cloud-bed:blue', 'broken']))
+    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} day={30} />))
+    const album = host.querySelector('.play-home-album')!
+    expect(album.textContent).toContain('손님 스티커 1장')
+    expect(album.querySelectorAll('li')).toHaveLength(1)
+    expect(album.querySelector('[lang="en"]')?.textContent).toBe('blue')
+    expect(album.textContent).toContain('좋아하는 색 파란색')
+  })
+
+  it('잠긴 방이나 가구가 없으면 손님이 오지 않는다', async () => {
+    localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: [], placed: {} }))
+    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} day={0} />))
+    expect(host.querySelector('.play-home-guest')).toBeNull()
+  })
+})

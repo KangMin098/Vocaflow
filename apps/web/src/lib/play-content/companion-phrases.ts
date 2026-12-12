@@ -59,13 +59,104 @@ export const FAVOURITE_LINE = '제일 좋아하는 거야!'
 
 const SKILL_KO: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
 
-/** 오늘 실제 기록으로만 만드는 기억 한 마디 — 오늘 가장 많이 한 영역. 아무것도 안 했으면 탓하지 않는 초대 */
-export function recallLine(growth: Pick<PlayGrowth, 'skills'>): string {
+/** 오늘 실제 기록으로만 만드는 한 마디 — 오늘 가장 많이 한 영역. 아무것도 안 했으면 탓하지 않는 초대 */
+export function todayLine(growth: Pick<PlayGrowth, 'skills'>): string {
   let best: Skill | null = null
   for (const skill of SKILLS) if (growth.skills[skill].today > 0 && (!best || growth.skills[skill].today > growth.skills[best].today)) best = skill
   if (!best) return '오늘은 뭐 하고 놀까? 같이 해 보자!'
   return `오늘 ${SKILL_KO[best]} ${growth.skills[best].today}번 같이 했지!`
 }
 
-/** n번째 쓰다듬기에 기억을 말할 차례인지(세 번에 한 번, 무작위 없음) */
+/** n번째 쓰다듬기에 오늘 한 일을 말할 차례인지(세 번에 한 번, 무작위 없음) */
 export function isRecallTurn(n: number): boolean { return n > 0 && n % 3 === 0 }
+
+// ── 기억 회상: 「Remember ___?」 ─────────────────────────────
+// 한 번 기억했지만 지금은 흐려진 낱말(learnedWords 중 knownWords 에 없는 것)을 동료가 영어로 묻고, 아이가 셋 중 뜻(그림)을 고른다.
+// 정답 근거는 검토된 낱말 사전(bank — 뜻·그림이 있는 낱말)에만 둔다. 보기도 아이가 기억했던 낱말에서만 고른다.
+// 연습이라 성장·금화·숙달에 산입하지 않는다. 고르는 순서·낱말은 차례 번호로만 정한다(무작위 없음).
+
+/** 회상에 쓸 수 있는 낱말 사전 한 줄 — 뜻(ko)이 있어야 정답 근거가 된다. 그림이 있으면 그림으로 고른다 */
+export interface RecallEntry { ko: string; picture?: unknown }
+
+export interface RecallQuiz {
+  /** 묻는 낱말(소문자) */
+  word: string
+  /** 동료가 하는 말(영어는 소리로도) */
+  prompt: Phrase
+  /** 보기 셋(낱말 — 정답 포함, 차례마다 자리가 바뀐다) */
+  options: string[]
+  /** 보기 셋 모두 그림이 있으면 그림으로, 아니면 뜻(한국어)으로 고른다 */
+  show: 'picture' | 'meaning'
+}
+
+/** 회상 문제 보기 수 */
+export const RECALL_CHOICES = 3
+const RECALL_SHAPE = /^[a-z][a-z'-]*$/
+
+function cleanWords(list: readonly unknown[]): string[] {
+  return [...new Set(list.filter((word): word is string => typeof word === 'string').map(word => word.trim().toLowerCase()).filter(word => RECALL_SHAPE.test(word)))].sort()
+}
+
+/**
+ * turn 번째(0부터) 회상 문제. 낱말 기록(learnedWords·knownWords)이 서버에서 오지 않았거나, 흐려진 낱말이 없거나,
+ * 근거 있는 보기를 셋 만들 수 없으면 null(화면에 보이지 않는다).
+ */
+export function recallLine(growth: Pick<PlayGrowth, 'learnedWords' | 'knownWords'>, turn: number, bank: Readonly<Record<string, RecallEntry>>): RecallQuiz | null {
+  if (!Array.isArray(growth.learnedWords) || !Array.isArray(growth.knownWords)) return null
+  const has = (word: string) => Object.prototype.hasOwnProperty.call(bank, word) && typeof bank[word]?.ko === 'string' && bank[word].ko.trim() !== ''
+  const learned = cleanWords(growth.learnedWords).filter(has)
+  if (learned.length < RECALL_CHOICES) return null
+  const known = new Set(cleanWords(growth.knownWords))
+  const fading = learned.filter(word => !known.has(word))
+  if (fading.length === 0) return null
+  const safe = Number.isInteger(turn) && turn >= 0 ? turn : 0
+  const word = fading[safe % fading.length]
+  const at = learned.indexOf(word)
+  // 보기: 정렬된 기억 낱말에서 정답 다음 낱말부터 — 뜻이 정답과 같은 낱말은 건너뛴다(정답이 둘이 되지 않게)
+  const others: string[] = []
+  for (let step = 1; step < learned.length && others.length < RECALL_CHOICES - 1; step += 1) {
+    const candidate = learned[(at + step) % learned.length]
+    const meaning = bank[candidate].ko.trim()
+    if (meaning !== bank[word].ko.trim() && !others.some(other => bank[other].ko.trim() === meaning)) others.push(candidate)
+  }
+  if (others.length < RECALL_CHOICES - 1) return null
+  const set = [word, ...others]
+  const shift = (safe * 2 + 1) % set.length
+  const options = set.map((_, index) => set[(index + shift) % set.length])
+  const show = set.every(entry => Boolean(bank[entry].picture)) ? 'picture' : 'meaning'
+  return { word, prompt: { en: `Remember ${word}?`, ko: `「${word}」 기억나? 뜻을 골라 줘` }, options, show }
+}
+
+/** 고른 보기가 맞는지 */
+export function isRecalled(quiz: RecallQuiz, picked: string): boolean { return quiz.word === picked }
+
+// ── 기분 한 줄: 돌봄 하트 하나의 근거 ─────────────────────────
+// 큰 무대·둥지의 말풍선과 돌봄 칸 하트(오늘 받은 돌봄 n/4)가 서로 다른 말을 하지 않도록, 말풍선은 하트 수에서만 정한다.
+// 하트가 0이면 탓하거나 배고파하지 않고 「같이 놀자」 초대만 한다. 방금 받은 돌봄·단계 오름은 잠깐 신나는 반응.
+
+export interface CareMoodInput {
+  /** 오늘 받은 돌봄 하트(pet-care moodToday 0~4) */
+  hearts: number
+  /** 방금 받은 돌봄 종류(먹기·놀기 반응 중) */
+  recent?: 'snack' | 'toy' | null
+  /** 방금 단계가 올랐는가 */
+  levelledUp?: boolean
+  /** 밤이고 오늘 아직 놀지 않았는가(졸린 표정) */
+  sleepy?: boolean
+}
+
+/** 말풍선 표정(CSS data-mood 와 같은 이름 — 배고픔은 쓰지 않는다) */
+export type CareMood = 'happy' | 'sleepy' | 'excited' | 'calm'
+
+export function careMoodLine(input: CareMoodInput): { mood: CareMood; bubble: string } {
+  const hearts = Number.isFinite(input.hearts) ? Math.max(0, Math.floor(input.hearts)) : 0
+  // 방금 준 돌봄 반응은 하트가 이미 하나 이상이다(주는 순간 기록된다)
+  if (input.recent === 'toy') return { mood: 'excited', bubble: '신나요!' }
+  if (input.recent === 'snack') return { mood: 'happy', bubble: '냠냠, 맛있어요!' }
+  if (hearts === 0) return { mood: 'calm', bubble: '같이 놀자!' }
+  if (input.levelledUp) return { mood: 'excited', bubble: '신나요!' }
+  if (input.sleepy) return { mood: 'sleepy', bubble: '쿨쿨, 졸려요' }
+  if (hearts >= 4) return { mood: 'excited', bubble: '오늘 최고로 행복해요!' }
+  if (hearts >= 2) return { mood: 'happy', bubble: '기분 좋아요' }
+  return { mood: 'happy', bubble: '고마워요! 또 놀자' }
+}

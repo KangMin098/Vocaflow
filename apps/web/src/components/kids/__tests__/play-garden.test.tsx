@@ -4,7 +4,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlayGarden } from '../PlayGarden'
-import { CHEAPEST_SEED, harvestCoins, HYBRIDS, plotNeighbors, seedOf, SEEDS } from '@/lib/play-content/garden'
+import { CHEAPEST_SEED, gardenWeather, harvestCoins, HYBRIDS, plotNeighbors, seedOf, SEEDS, WEATHER, WEATHERS } from '@/lib/play-content/garden'
 import { speakEnglish } from '@/lib/play-content/speak'
 
 vi.mock('@/lib/play-content/speak', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/play-content/speak')>()), speakEnglish: vi.fn() }))
@@ -196,5 +196,105 @@ describe('나의 정원', () => {
     vi.mocked(speakEnglish).mockClear()
     await act(async () => cell.click())
     expect(speakEnglish).toHaveBeenCalledWith('orange tulip')
+  })
+})
+
+/** 2026-12-12 일 번호(시계를 읽지 않는다) */
+const DAY = Date.UTC(2026, 11, 12) / 86_400_000
+
+describe('기능별 꽃 · 날씨 · 화면 정리', () => {
+  it('자라는 밭에 기능 이름표가 붙고, 오늘 그 기능 놀이를 했으면 한 칸 더 자란다(하루 한 번)', async () => {
+    // 2번 밭 해바라기(읽기, 논 날 9에 심음) · 오늘 읽기 2번
+    seedGarden()
+    const reading: PlayGrowth = { ...growth, skills: { ...growth.skills, read: { total: 2, today: 2, week: 2 } } }
+    await act(async () => root.render(<PlayGarden growth={reading} childId="kid-g" day={DAY} />))
+    const stored = JSON.parse(localStorage.getItem(KEY)!)
+    expect(stored.plots[1]).toMatchObject({ seed: 'sunflower', boost: 1, boostDay: DAY, peak: 1 })
+    const plot = host.querySelector('.play-garden-plots > li[data-plot="1"]')!
+    expect(plot.getAttribute('data-stage')).toBe('1')
+    expect(plot.getAttribute('data-boosted')).toBe('true')
+    const tag = plot.querySelector('.play-garden-skill')!
+    expect(tag.getAttribute('data-skill')).toBe('read')
+    expect(tag.querySelector('svg')).not.toBeNull()
+    expect(tag.textContent).toContain('읽기')
+    expect(plot.querySelector('.play-garden-plot-art')?.getAttribute('aria-label')).toContain('읽기 놀이가 이 꽃을 키워요')
+    expect(host.querySelector('.play-garden-hint')?.textContent).toContain('읽기 놀이를 해서 해바라기가 한 칸 더 자랐어요')
+    // 다시 그려도 같은 날에는 더하지 않는다
+    await act(async () => root.render(<PlayGarden growth={{ ...reading, skills: { ...reading.skills, read: { total: 3, today: 3, week: 3 } } }} childId="kid-g" day={DAY} />))
+    expect(JSON.parse(localStorage.getItem(KEY)!).plots[1].boost).toBe(1)
+  })
+
+  it('다른 기능 놀이만 한 날은 그 꽃이 한 칸 더 자라지 않는다', async () => {
+    seedGarden()
+    const listening: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: { total: 41, today: 1, week: 41 } } }
+    await act(async () => root.render(<PlayGarden growth={listening} childId="kid-g" day={DAY} />))
+    expect(JSON.parse(localStorage.getItem(KEY)!).plots[1].boost).toBeUndefined()
+    expect(host.querySelector('.play-garden-plots > li[data-plot="1"]')?.hasAttribute('data-boosted')).toBe(false)
+  })
+
+  it('날씨 영어 낱말을 듣고 그림을 맞히면 오늘 자라는 밭에 물이 저절로 — 틀리면 그 그림만 흐려진다', async () => {
+    seedGarden()
+    await act(async () => root.render(<PlayGarden growth={growth} childId="kid-g" day={DAY} />))
+    const weather = gardenWeather(DAY)
+    const card = host.querySelector('.play-garden-weather')!
+    expect(card.getAttribute('data-weather')).toBe(weather)
+    expect(host.querySelector('.play-garden-scene')?.getAttribute('data-weather')).toBe(weather)
+    expect(host.querySelector('.play-garden-sky')?.getAttribute('aria-hidden')).toBe('true')
+    const listen = card.querySelector<HTMLButtonElement>('.play-garden-weather-listen')!
+    await act(async () => listen.click())
+    expect(speakEnglish).toHaveBeenLastCalledWith(WEATHER[weather].english)
+    const choices = [...card.querySelectorAll<HTMLButtonElement>('.play-garden-weather-choices button')]
+    expect(choices).toHaveLength(WEATHERS.length)
+    const wrongKind = WEATHERS.find(kind => kind !== weather)!
+    const wrong = choices.find(button => button.getAttribute('aria-label') === `${WEATHER[wrongKind].name} 그림 고르기`)!
+    await act(async () => wrong.click())
+    expect(wrong.getAttribute('data-wrong')).toBe('true')
+    expect(JSON.parse(localStorage.getItem(KEY)!).weatherDay).toBeUndefined()
+    expect(card.querySelector('.play-garden-weather-note')?.textContent).toContain('한 번 더 들어 봐요')
+    const right = choices.find(button => button.getAttribute('aria-label') === `${WEATHER[weather].name} 그림 고르기`)!
+    await act(async () => right.click())
+    const stored = JSON.parse(localStorage.getItem(KEY)!)
+    expect(stored.weatherDay).toBe(DAY)
+    // 자라는 해바라기만 물을 받는다(다 핀 튤립은 그대로)
+    expect(stored.plots[1].wateredDay).toBe(DAY)
+    expect(stored.plots[0].wateredDay).toBeUndefined()
+    expect(host.querySelector('.play-garden-weather-choices')).toBeNull()
+    expect(host.querySelector('.play-garden-weather-done')).not.toBeNull()
+    expect(host.querySelector('.play-garden-plots > li[data-plot="1"] .play-garden-water')?.hasAttribute('disabled')).toBe(true)
+    expect(host.querySelector('.play-garden-hint')?.textContent).toContain('물이 저절로')
+  })
+
+  it('씨앗 가게는 밭 위에 있고(패드 가로에서 밭 아래로 숨지 않게), 씨앗마다 키우는 기능이 보인다', async () => {
+    await act(async () => root.render(<PlayGarden growth={growth} childId="kid-g" day={DAY} />))
+    const shop = host.querySelector('.play-garden-shop')!
+    const scene = host.querySelector('.play-garden-scene')!
+    expect(shop.compareDocumentPosition(scene) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const cards = [...shop.querySelectorAll('.play-garden-seed-card')]
+    cards.forEach((card, index) => {
+      expect(card.querySelector('.play-garden-seed-skill')?.getAttribute('data-skill')).toBe(SEEDS[index].skill)
+      expect(card.querySelector('.play-garden-seed-pick')?.getAttribute('aria-label')).toContain('놀이가 키우는 꽃')
+    })
+  })
+
+  it('빈 밭 표지판은 무엇을 뜻하는지 짧은 글이 있고, 조용한 빈 밭은 칸마다 흙 그림이 다르다', async () => {
+    seedGarden()
+    await act(async () => root.render(<PlayGarden growth={growth} childId="kid-g" day={DAY} />))
+    expect(host.querySelector('.play-garden-sign .play-garden-sign-text')?.textContent).toBe(coins() >= CHEAPEST_SEED ? '살 수 있는 씨앗' : '금화를 모아요')
+    const variants = [...host.querySelectorAll('.play-garden-plots > li[data-quiet] .play-garden-ground')].map(svg => svg.getAttribute('data-variant'))
+    expect(variants.length).toBeGreaterThan(4)
+    expect(new Set(variants).size).toBe(5)
+    // 이웃한 조용한 밭끼리 같은 그림이 붙지 않는다
+    variants.slice(1).forEach((variant, index) => expect(variant).not.toBe(variants[index]))
+  })
+
+  it('네 화단: 이번 주 기능별 놀이 수가 꽃 높이로, 가장 덜 한 기능은 「더 키울 화단」', async () => {
+    await act(async () => root.render(<PlayGarden growth={growth} childId="kid-g" day={DAY} />))
+    const beds = [...host.querySelectorAll('.play-garden-beds .play-garden-bed')]
+    expect(beds.map(bed => bed.getAttribute('data-skill'))).toEqual(['listen', 'speak', 'read', 'write'])
+    expect(beds.map(bed => bed.getAttribute('data-level'))).toEqual(['3', '0', '0', '0'])
+    expect(beds[0].querySelector('svg.play-garden-plant')).not.toBeNull()
+    expect(beds[1].getAttribute('data-weak')).toBe('true')
+    expect(beds[1].getAttribute('aria-label')).toContain('이번 주 더 키울 화단')
+    expect(beds[0].getAttribute('aria-label')).toContain('듣기 화단: 이번 주 40번')
   })
 })
