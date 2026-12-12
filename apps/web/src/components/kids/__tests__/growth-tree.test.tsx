@@ -35,6 +35,19 @@ describe('나의 영어 나무', () => {
     await act(async () => water.click())
     expect(water.textContent).toContain('물 줬어요')
     expect(host.querySelector('.play-tree-live')?.getAttribute('data-watered')).toBe('true')
+    const reward = host.querySelector('.play-tree-reward')!
+    expect(reward.querySelector('b')?.textContent).toBe('물 3개 · 나무가 쑥쑥!')
+    expect([...reward.querySelectorAll('li')].map(li => li.textContent)).toEqual(['듣기 +3'])
+    expect(reward.textContent).toContain('기억한 낱말 열매 18개')
+  })
+  it('earns a different care item from each kind of play, counted only from real records', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} childId="kid-items" />))
+    const items = [...host.querySelectorAll<HTMLButtonElement>('.play-tree-item')]
+    expect(items.map(item => [item.dataset.item, item.textContent, item.disabled])).toEqual([['water', '물 3', false], ['sun', '햇빛 0', true], ['feed', '영양제 1', false]])
+    await act(async () => items[2].click())
+    expect(items[2].textContent).toBe('영양제 줬어요!')
+    expect(localStorage.getItem('everyen-play-tree-feed:kid-items')).toBe('12')
+    expect(host.querySelector('.play-tree-live')?.getAttribute('data-item')).toBe('feed')
   })
   it('hides the listening rate when it was not measured', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ listening: { week: null, lastWeek: null } })} />))

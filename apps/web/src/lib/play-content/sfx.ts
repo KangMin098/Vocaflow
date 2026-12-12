@@ -9,6 +9,7 @@ export const PLAY_SFX_KEY = 'everyen-play-sfx'
 export type SfxName =
   | 'tap' | 'correct' | 'retry' | 'hint' | 'combo' | 'combo-hot' | 'start' | 'half' | 'last'
   | 'burst' | 'best' | 'star' | 'finish' | 'again' | 'open' | 'stamp' | 'mail' | 'gift' | 'flip'
+  | 'water' | 'sun' | 'feed' | 'rustle' | 'grow'
 
 type Note = { f: number; at: number; d: number; wave?: OscillatorType; g?: number; slide?: number }
 
@@ -33,6 +34,12 @@ export const SFX: Record<SfxName, Note[]> = {
   mail: [{ f: 1047, at: 0, d: 0.08, g: 0.05 }, { f: 1319, at: 0.08, d: 0.14, g: 0.05 }],
   gift: [{ f: 784, at: 0, d: 0.08 }, { f: 988, at: 0.08, d: 0.08 }, { f: 1175, at: 0.16, d: 0.08 }, { f: 1568, at: 0.24, d: 0.26 }],
   flip: [{ f: 600, at: 0, d: 0.06, wave: 'triangle', g: 0.04, slide: 900 }],
+  // 나무 돌보기: 물(졸졸 내려가는 방울) · 햇빛(올라가는 반짝임) · 영양제(보글보글) · 흔들기(사각) · 성장(상승 팡파르)
+  water: [{ f: 1319, at: 0, d: 0.07, g: 0.04, slide: 988 }, { f: 1175, at: 0.09, d: 0.07, g: 0.04, slide: 880 }, { f: 1047, at: 0.18, d: 0.07, g: 0.04, slide: 784 }, { f: 1319, at: 0.3, d: 0.07, g: 0.04, slide: 988 }, { f: 988, at: 0.4, d: 0.12, g: 0.04, slide: 659 }],
+  sun: [{ f: 784, at: 0, d: 0.3, wave: 'triangle', g: 0.04, slide: 1568 }, { f: 1568, at: 0.25, d: 0.12, g: 0.03 }, { f: 2093, at: 0.36, d: 0.2, g: 0.03 }],
+  feed: [{ f: 523, at: 0, d: 0.05, g: 0.05, slide: 784 }, { f: 659, at: 0.08, d: 0.05, g: 0.05, slide: 988 }, { f: 784, at: 0.16, d: 0.05, g: 0.05, slide: 1175 }, { f: 1047, at: 0.26, d: 0.18, g: 0.05 }],
+  rustle: [{ f: 2400, at: 0, d: 0.05, wave: 'square', g: 0.012, slide: 1800 }, { f: 2200, at: 0.06, d: 0.05, wave: 'square', g: 0.012, slide: 1600 }],
+  grow: [{ f: 392, at: 0, d: 0.12 }, { f: 523, at: 0.12, d: 0.12 }, { f: 659, at: 0.24, d: 0.12 }, { f: 784, at: 0.36, d: 0.12 }, { f: 1047, at: 0.48, d: 0.22 }],
 }
 
 export function sfxEnabled(): boolean {
