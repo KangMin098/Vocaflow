@@ -146,7 +146,7 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
       {active?.id === 'feed' && <span className="play-tree-glitter" aria-hidden="true">{Array.from({ length: 16 }, (_, index) => <i key={index} style={{ '--gl-x': `${20 + ((index * 41) % 60)}%`, '--gl-d': `${index * 70}ms` } as React.CSSProperties} />)}</span>}
       {watered && <span className="play-tree-rain" aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} style={{ '--rain-x': `${30 + index * 5}%`, '--rain-d': `${index * 90}ms` } as React.CSSProperties} />)}</span>}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="play-tree-pip" data-pose={watered ? 'cheer' : grewToday ? 'point' : 'think'} src={`/kids/pip-pose-${watered ? 'cheer' : grewToday ? 'point' : 'think'}.webp`} alt="" aria-hidden="true" draggable={false} />
+      <img className="play-tree-pip" data-pose={watered ? 'cheer' : grewToday ? 'point' : 'think'} data-form={stage} src={`/kids/pip-evo-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
       <ul className="play-tree-orbs" aria-label="오늘 자란 가지 — 눌러서 나무에 주기">
         {SKILLS.map(skill => {
           const today = growth.skills[skill].today
@@ -265,6 +265,8 @@ export function GrowthCelebration({ childId, growth, levelOrder }: { childId: st
     {treeStage(growth) > 1 && <img className="play-growth-party-prev" src={speciesArt(speciesForLevel(levelOrder), treeStage(growth) - 1)} alt="" aria-hidden="true" draggable={false} />}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img className="play-growth-party-tree" src={speciesArt(speciesForLevel(levelOrder), treeStage(growth))} alt="" aria-hidden="true" draggable={false} />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className="play-growth-party-pip" src={`/kids/pip-evo-${treeStage(growth)}.webp`} alt="" aria-hidden="true" draggable={false} />
     <PartyPopper size={48} aria-hidden />
     <ul>{lines.map(line => <li key={line}>{line}</li>)}</ul>
     <button type="button" className="kids-button" onClick={() => setParty(null)}>좋아요!</button>
