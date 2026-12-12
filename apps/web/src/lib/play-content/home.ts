@@ -59,7 +59,18 @@ function homeItemTier(id: HomeItemId): number {
   return isFurniture(id) ? FURNITURE.find(item => item.id === id)!.tier : DECORATIONS.find(item => item.id === id)?.tier ?? 0
 }
 
-export interface HomeState { owned: FurnitureId[]; placed: Partial<Record<RoomId, (HomeItemId | null)[]>> }
+/** 칸마다 놓인 모양: 좌우 뒤집기 + 90° 돌리기(0~3) */
+export interface CellPose { flip: boolean; turn: 0 | 1 | 2 | 3 }
+export const PLAIN_POSE: CellPose = { flip: false, turn: 0 }
+
+export interface HomeState {
+  owned: FurnitureId[]
+  placed: Partial<Record<RoomId, (HomeItemId | null)[]>>
+  /** 칸별 모양(없으면 기본) — 옛 저장값에는 없다 */
+  pose?: Partial<Record<RoomId, (CellPose | null)[]>>
+  /** 동료가 마지막으로 놀러 온 날 번호 */
+  visitDay?: number
+}
 
 export const EMPTY_HOME: HomeState = { owned: [], placed: {} }
 
@@ -89,14 +100,120 @@ export function place(home: HomeState, room: RoomId, cell: number, id: HomeItemI
   const placed: HomeState['placed'] = {}
   for (const roomItem of ROOMS) placed[roomItem.id] = roomCells(home, roomItem.id).map(item => (item === id ? null : item))
   placed[room]![cell] = id
-  return { ...home, placed }
+  return withPose({ ...home, placed }, room, cell, null)
 }
 
 /** 치우기: 칸을 비운다(가구는 가방으로) */
 export function pickUp(home: HomeState, room: RoomId, cell: number): HomeState {
   const cells = roomCells(home, room)
   cells[cell] = null
-  return { ...home, placed: { ...home.placed, [room]: cells } }
+  return withPose({ ...home, placed: { ...home.placed, [room]: cells } }, room, cell, null)
+}
+
+export function cellPose(home: HomeState, room: RoomId, cell: number): CellPose {
+  return home.pose?.[room]?.[cell] ?? PLAIN_POSE
+}
+
+function withPose(home: HomeState, room: RoomId, cell: number, pose: CellPose | null): HomeState {
+  const current = home.pose?.[room]
+  if (!pose && !current?.[cell]) return home
+  const list = Array.from({ length: CELLS }, (_, index) => current?.[index] ?? null)
+  list[cell] = pose && (pose.flip || pose.turn) ? pose : null
+  return { ...home, pose: { ...home.pose, [room]: list } }
+}
+
+/** 좌우 뒤집기 — 빈칸이면 그대로 */
+export function flipItem(home: HomeState, room: RoomId, cell: number): HomeState {
+  if (!roomCells(home, room)[cell]) return home
+  const pose = cellPose(home, room, cell)
+  return withPose(home, room, cell, { ...pose, flip: !pose.flip })
+}
+
+/** 90° 돌리기 — 빈칸이면 그대로 */
+export function turnItem(home: HomeState, room: RoomId, cell: number): HomeState {
+  if (!roomCells(home, room)[cell]) return home
+  const pose = cellPose(home, room, cell)
+  return withPose(home, room, cell, { ...pose, turn: ((pose.turn + 1) % 4) as CellPose['turn'] })
+}
+
+/** 그리기용 CSS transform */
+export function poseTransform(pose: CellPose): string {
+  return `rotate(${pose.turn * 90}deg) scaleX(${pose.flip ? -1 : 1})`
+}
+
+export interface FurnitureSet { id: 'study' | 'sleep' | 'music'; name: string; items: readonly HomeItemId[]; bonus: number }
+
+/** 가구 세트 — 한 방에 모두 놓으면 세트 완성(아늑함 보너스) */
+export const FURNITURE_SETS: readonly FurnitureSet[] = [
+  { id: 'study', name: '공부 세트', items: ['study-desk', 'bookshelf', 'star-lamp-tall'], bonus: 3 },
+  { id: 'sleep', name: '꿈나라 세트', items: ['cloud-bed', 'moon-window', 'ribbon-cushion'], bonus: 3 },
+  { id: 'music', name: '음악 세트', items: ['mini-piano', 'note-mobile', 'heart-chair'], bonus: 3 },
+]
+
+export interface SetProgress { set: FurnitureSet; have: number; done: boolean; room: RoomId | null }
+
+/** 세트 진행: 한 방에서 가장 많이 모인 수. 완성된 방이 있으면 그 방 */
+export function setProgress(home: HomeState): SetProgress[] {
+  return FURNITURE_SETS.map(set => {
+    let best = 0
+    let bestRoom: RoomId | null = null
+    for (const room of ROOMS) {
+      const cells = roomCells(home, room.id)
+      const have = set.items.filter(id => cells.includes(id)).length
+      if (have > best) { best = have; bestRoom = room.id }
+    }
+    return { set, have: best, done: best === set.items.length, room: bestRoom }
+  })
+}
+
+/** 아늑함 합계: 등급 합 + 완성 세트 보너스 */
+export function cozinessTotal(home: HomeState): number {
+  return coziness(home) + setProgress(home).filter(item => item.done).reduce((sum, item) => sum + item.set.bonus, 0)
+}
+
+/** 아늑함 단계 1~5 — 다음 단계까지의 비율(0~1)도 준다 */
+export const COZY_STEPS = [0, 4, 10, 18, 28] as const
+export function cozyRank(total: number): { rank: 1 | 2 | 3 | 4 | 5; ratio: number } {
+  let rank = 1
+  for (let index = 0; index < COZY_STEPS.length; index++) if (total >= COZY_STEPS[index]) rank = index + 1
+  const from = COZY_STEPS[rank - 1]
+  const to = COZY_STEPS[rank] ?? from
+  return { rank: rank as 1 | 2 | 3 | 4 | 5, ratio: to > from ? Math.min(1, (total - from) / (to - from)) : 1 }
+}
+
+const ITEM_COMMENTS: Partial<Record<HomeItemId, string>> = {
+  'bookshelf': '책장이 있어서 책 읽고 싶어!',
+  'cloud-bed': '구름 침대 포근해 보여!',
+  'study-desk': '책상에서 낱말 공부하자!',
+  'aquarium': '물고기가 반짝반짝 헤엄쳐!',
+  'mini-piano': '피아노로 노래 불러 볼까?',
+  'word-globe': '지구본 돌리면서 나라 이름 말해 보자!',
+  'monstera': '초록 잎이 싱그러워!',
+  'moon-window': '창문으로 달이 보여!',
+  'toy-chest': '장난감 상자 열어 보고 싶어!',
+  'heart-chair': '하트 의자에 앉아 볼래!',
+  'sun-rug': '러그 위에서 뒹굴고 싶어!',
+  'star-lamp-tall': '별 스탠드가 반짝여!',
+}
+
+/** 동료 방문 한마디 — 방 상태로만 정한다(같은 방이면 늘 같은 말). 점수를 매기지 않는다 */
+export function visitComment(home: HomeState, room: RoomId): string {
+  const done = setProgress(home).find(item => item.done && item.room === room)
+  if (done) return `${done.set.name}가 다 모였네, 정말 멋져!`
+  const items = roomCells(home, room).filter((id): id is HomeItemId => !!id)
+  if (items.length === 0) return '뭐부터 놓을까?'
+  const withLine = items.filter(id => ITEM_COMMENTS[id])
+  if (withLine.length === 0) return `${homeItemName(items[0])} 예쁘다!`
+  const seed = items.reduce((sum, id, index) => sum + id.length * (index + 1), 0)
+  return ITEM_COMMENTS[withLine[seed % withLine.length]]!
+}
+
+/** 오늘(day) 처음이면 방문 */
+export function shouldVisit(home: HomeState, day: number): boolean {
+  return home.visitDay !== day
+}
+export function markVisit(home: HomeState, day: number): HomeState {
+  return { ...home, visitDay: day }
 }
 
 /** 가방: 가졌지만 어디에도 놓지 않은 가구(+ extra 의 집 꾸미기 아이템) */
@@ -113,7 +230,7 @@ export function coziness(home: HomeState): number {
 export function cleanHome(saved: unknown): HomeState {
   if (!saved || typeof saved !== 'object') return EMPTY_HOME
   const ids = new Set<string>(FURNITURE.map(item => item.id))
-  const raw = saved as { owned?: unknown; placed?: unknown }
+  const raw = saved as { owned?: unknown; placed?: unknown; pose?: unknown; visitDay?: unknown }
   const owned = Array.isArray(raw.owned) ? [...new Set(raw.owned.filter((id): id is FurnitureId => typeof id === 'string' && ids.has(id)))] : []
   const placed: HomeState['placed'] = {}
   const rawPlaced = (raw.placed && typeof raw.placed === 'object' ? raw.placed : {}) as Record<string, unknown>
@@ -129,5 +246,20 @@ export function cleanHome(saved: unknown): HomeState {
       return id as HomeItemId
     })
   }
-  return { owned, placed }
+  const pose: HomeState['pose'] = {}
+  const rawPose = (raw.pose && typeof raw.pose === 'object' ? raw.pose : {}) as Record<string, unknown>
+  let anyPose = false
+  for (const room of ROOMS) {
+    const list = Array.isArray(rawPose[room.id]) ? rawPose[room.id] as unknown[] : []
+    const cleaned = Array.from({ length: CELLS }, (_, index): CellPose | null => {
+      const value = list[index] as { flip?: unknown; turn?: unknown } | null | undefined
+      if (!placed[room.id]![index] || !value || typeof value !== 'object') return null
+      const turn = typeof value.turn === 'number' && [0, 1, 2, 3].includes(value.turn) ? value.turn as CellPose['turn'] : 0
+      const flip = value.flip === true
+      return flip || turn ? { flip, turn } : null
+    })
+    if (cleaned.some(Boolean)) { pose[room.id] = cleaned; anyPose = true }
+  }
+  const visitDay = typeof raw.visitDay === 'number' && Number.isFinite(raw.visitDay) ? raw.visitDay : undefined
+  return { owned, placed, ...(anyPose ? { pose } : {}), ...(visitDay !== undefined ? { visitDay } : {}) }
 }
