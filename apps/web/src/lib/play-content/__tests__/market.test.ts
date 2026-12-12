@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/market.test.ts
 import { describe, expect, it } from 'vitest'
-import { EMPTY_GARDEN, flowerSellPrice, SEEDS, type GardenState } from '../garden'
+import { EMPTY_GARDEN, flowerSellPrice, harvestCoins, SEEDS, type GardenState } from '../garden'
 import { SOUVENIR_PRICE, type TripState } from '../expedition'
 import type { ShopItem } from '../coins'
 import { cleanMarket, dailyPick, EMPTY_MARKET, flowersLeft, giftFlower, giftMoodToday, marketEarned, sellFlower, sellSouvenir, setWish, souvenirsLeft, wishProgress } from '../market'
@@ -37,8 +37,11 @@ describe('market', () => {
     expect(marketEarned(EMPTY_MARKET)).toBe(0)
   })
 
-  it('selling a flower never pays back more than its seed cost', () => {
-    for (const seed of SEEDS) expect(seed.refund + flowerSellPrice(seed.id)).toBeLessThan(seed.price)
+  it('a 1-star flower sold pays back exactly its seed cost; only 3-star flowers profit', () => {
+    for (const seed of SEEDS) {
+      expect(harvestCoins(seed.id, 1) + flowerSellPrice(seed.id)).toBe(seed.price)
+      expect(harvestCoins(seed.id, 3) + flowerSellPrice(seed.id)).toBeGreaterThan(seed.price)
+    }
   })
 
   it('gifts use a flower but earn nothing', () => {

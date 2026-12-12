@@ -1,0 +1,192 @@
+// apps/web/src/lib/play-content/pet-play.ts
+// 동료와 직접 노는 짧은 놀이 — 장난감 놀이(공 물어 오기·털실 굴리기·오리 목욕·요술봉 별 긋기)와 「영어로 부르기」 명령 카드.
+// 모두 10초 안에 끝나고, 성장·숙달·기분·금화에 산입하지 않는다(놀이 반응만). 무작위·뽑기·손실 없음 — 위치와 차례는 입력과 차례 번호로만 정해진다.
+// 좌표는 놀이 마당 안의 비율(0~1)이다. 화면 그리기는 components/kids/PetPlay.tsx.
+
+import type { CompanionId } from './companions'
+import type { CareId } from './pet-care'
+import type { Phrase } from './companion-phrases'
+
+// ── 간식 영어 한 마디 ─────────────────────────────────────────
+
+export type SnackId = Extract<CareId, 'cookie' | 'berries' | 'milk' | 'cake'>
+export type ToyId = Extract<CareId, 'ball' | 'yarn' | 'duck' | 'wand'>
+
+/** 간식을 먹을 때 동료가 하는 영어 한 마디(쉬운 낱말 · 짧은 문장) */
+export const SNACK_PHRASES: Record<SnackId, Phrase> = {
+  cookie: { en: 'Yummy cookie!', ko: '맛있는 쿠키다!' },
+  berries: { en: 'Sweet berries!', ko: '달콤한 베리야!' },
+  milk: { en: 'I like milk.', ko: '나는 우유가 좋아.' },
+  cake: { en: 'Party time!', ko: '파티 시간이다!' },
+}
+/** 제일 좋아하는 간식을 받았을 때 */
+export const FAVOURITE_PHRASE: Phrase = { en: 'My favorite!', ko: '제일 좋아하는 거야!' }
+
+export function isSnack(id: CareId): id is SnackId { return id in SNACK_PHRASES }
+export function isToy(id: CareId): id is ToyId { return id in TOY_GAMES }
+
+/** 간식 반응 한 마디 */
+export function snackPhrase(id: SnackId, favourite: boolean): Phrase {
+  return favourite ? FAVOURITE_PHRASE : SNACK_PHRASES[id]
+}
+
+// ── 장난감 놀이 ─────────────────────────────────────────────
+
+/** 놀이 한 판의 최대 길이(밀리초). 끝 인사까지 포함해 10초를 넘지 않는다 */
+export const TOY_SESSION_MS = 9_000
+export const TOY_GOODBYE_MS = 900
+
+export interface ToyGame {
+  id: ToyId
+  /** 놀이 이름 */
+  title: string
+  /** 어떻게 노는지(아이 눈높이 한 줄) */
+  how: string
+  /** 키보드로 노는 법 */
+  keys: string
+  /** 한 판에 몇 번 하면 끝나는지 */
+  rounds: number
+  /** 한 번 성공할 때 동료가 하는 영어 한 마디 */
+  cheer: Phrase
+}
+
+export const TOY_GAMES: Record<ToyId, ToyGame> = {
+  ball: { id: 'ball', title: '공 물어 오기', how: '공을 앞으로 끌었다 놓으면 날아가요', keys: '화살표로 거리를 고르고 Enter 로 던져요', rounds: 3, cheer: { en: 'Fetch!', ko: '물어 올게!' } },
+  yarn: { id: 'yarn', title: '털실 굴리기', how: '털실을 오른쪽 끝까지 굴려 보세요', keys: '오른쪽 화살표로 굴려요', rounds: 3, cheer: { en: 'Roll, roll!', ko: '데굴데굴!' } },
+  duck: { id: 'duck', title: '오리 목욕', how: '오리를 물통에 넣고 눌러 보세요', keys: 'Enter 로 물통에 넣고 다시 Enter 로 꽥', rounds: 3, cheer: { en: 'Quack, quack!', ko: '꽥꽥!' } },
+  wand: { id: 'wand', title: '별 그리기 마법', how: '요술봉으로 별 다섯 개를 모두 지나가요', keys: 'Tab 으로 별을 고르고 Enter 로 켜요', rounds: 2, cheer: { en: 'Magic!', ko: '마법이다!' } },
+}
+
+export interface Point { x: number; y: number }
+
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, Number.isFinite(value) ? value : min))
+
+/** 마당 안 좌표로 자르기 */
+export function clampPoint(point: Point, margin = 0.06): Point {
+  return { x: clamp(point.x, margin, 1 - margin), y: clamp(point.y, margin, 1 - margin) }
+}
+
+// 공 물어 오기 ────────────────────────────────
+
+export const PET_HOME: Point = { x: 0.14, y: 0.66 }
+export const BALL_HOME: Point = { x: 0.3, y: 0.72 }
+export type ThrowPower = 'near' | 'mid' | 'far'
+export const THROW_POWERS: readonly ThrowPower[] = ['near', 'mid', 'far']
+export const POWER_LABEL: Record<ThrowPower, string> = { near: '가까이', mid: '중간', far: '멀리' }
+const POWER_X: Record<ThrowPower, number> = { near: 0.5, mid: 0.7, far: 0.9 }
+
+/** 키보드·탭으로 던질 때 떨어지는 곳 */
+export function landingFor(power: ThrowPower): Point { return { x: POWER_X[power], y: BALL_HOME.y } }
+
+/** 끌어서 던지기: 앞(오른쪽)으로 끈 거리가 길수록 멀리 간다. 거의 안 끌면(탭) 중간 거리 */
+export function throwLanding(from: Point, to: Point): { landing: Point; power: ThrowPower } {
+  const dx = (Number.isFinite(to.x) ? to.x : from.x) - from.x
+  const dy = (Number.isFinite(to.y) ? to.y : from.y) - from.y
+  const pull = Math.hypot(dx, dy)
+  if (pull < 0.04 || dx <= 0) return { landing: landingFor('mid'), power: 'mid' }
+  const x = clamp(BALL_HOME.x + dx * 1.6 + 0.1, 0.45, 0.92)
+  const power: ThrowPower = x < 0.6 ? 'near' : x < 0.8 ? 'mid' : 'far'
+  return { landing: { x, y: BALL_HOME.y }, power }
+}
+
+/** 공 놀이 단계별 시간(밀리초): 날아감 → 쫓아감 → 물고 돌아옴 */
+export const FETCH_STEPS = { fly: 650, chase: 650, back: 700 } as const
+
+/** 화살표로 거리 바꾸기(끝에서 멈춘다) */
+export function nextPower(power: ThrowPower, step: 1 | -1): ThrowPower {
+  const index = THROW_POWERS.indexOf(power) + step
+  return THROW_POWERS[clamp(index, 0, THROW_POWERS.length - 1)]
+}
+
+// 털실 굴리기 ────────────────────────────────
+
+export const YARN_START = 0.3
+export const YARN_END = 0.86
+/** 털실 위치(가로 비율) — 마당 안에서만 */
+export function rollTo(x: number): number { return clamp(x, 0.2, 0.92) }
+/** 키보드로 한 칸 굴리기 */
+export function rollStep(x: number, step: 1 | -1): number { return rollTo(x + step * 0.14) }
+/** 굴러간 거리만큼 도는 각도(도) — 둘레 비율로 계산해 미끄러지지 않게 보인다 */
+export function yarnSpin(x: number): number { return Math.round((x - YARN_START) * 1080) }
+/** 끝까지 굴렸는지 */
+export function rolledOut(x: number): boolean { return x >= YARN_END }
+/** 동료가 털실 뒤를 쫓는 자리 */
+export function chaserX(yarnX: number): number { return clamp(yarnX - 0.16, PET_HOME.x, 0.78) }
+
+// 오리 목욕 ─────────────────────────────────
+
+export interface Zone { x0: number; x1: number; y0: number; y1: number }
+export const DUCK_HOME: Point = { x: 0.3, y: 0.7 }
+export const TUB: Zone = { x0: 0.6, x1: 0.94, y0: 0.45, y1: 0.95 }
+export const DUCK_FLOAT: Point = { x: 0.77, y: 0.66 }
+export function inZone(point: Point, zone: Zone): boolean {
+  return point.x >= zone.x0 && point.x <= zone.x1 && point.y >= zone.y0 && point.y <= zone.y1
+}
+
+// 별 긋기 ──────────────────────────────────
+
+/** 별 다섯 꼭짓점(한 붓 그리기 순서) */
+export const STAR_POINTS: readonly Point[] = [
+  { x: 0.5, y: 0.14 }, { x: 0.68, y: 0.8 }, { x: 0.22, y: 0.38 }, { x: 0.78, y: 0.38 }, { x: 0.32, y: 0.8 },
+]
+
+/**
+ * 요술봉 끝이 아직 안 켠 꼭짓점 가까이 왔으면 그 번호(순서 상관없음). 없으면 null.
+ * aspect = 마당 가로/세로 — 비율 좌표를 실제 거리로 맞춘다.
+ */
+export function starHit(point: Point, lit: readonly boolean[], aspect = 1, radius = 0.09, points: readonly Point[] = STAR_POINTS): number | null {
+  let best: number | null = null
+  let bestDistance = Infinity
+  points.forEach((star, index) => {
+    if (lit[index]) return
+    const distance = Math.hypot((point.x - star.x) * aspect, point.y - star.y)
+    if (distance <= radius * Math.max(1, aspect) && distance < bestDistance) { best = index; bestDistance = distance }
+  })
+  return best
+}
+
+/** 다음에 켤 꼭짓점(키보드 안내용) */
+export function nextStar(lit: readonly boolean[]): number | null {
+  const index = STAR_POINTS.findIndex((_, i) => !lit[i])
+  return index < 0 ? null : index
+}
+
+// ── 영어로 부르기(명령 카드) ───────────────────────────────
+
+export type PetAction = 'sit' | 'jump' | 'fly' | 'run' | 'hello' | 'spin' | 'dance'
+
+export interface PetCommand { action: PetAction; en: string; ko: string }
+
+const COMMAND: Record<PetAction, PetCommand> = {
+  sit: { action: 'sit', en: 'Sit down!', ko: '앉아!' },
+  jump: { action: 'jump', en: 'Jump!', ko: '점프!' },
+  fly: { action: 'fly', en: 'Fly!', ko: '날아올라!' },
+  run: { action: 'run', en: 'Run!', ko: '달려!' },
+  hello: { action: 'hello', en: 'Say hello!', ko: '인사해!' },
+  spin: { action: 'spin', en: 'Turn around!', ko: '한 바퀴 돌아!' },
+  dance: { action: 'dance', en: 'Dance!', ko: '춤춰!' },
+}
+
+/** 날개·별빛으로 나는 동료 — 나머지(사람 파트너·꼬마 동물)는 「Fly」 대신 「Run」 */
+const FLYERS: readonly CompanionId[] = ['dragon', 'lumi', 'nova']
+
+/** 이 동료에게 쓸 명령 카드 여섯 장(순서 고정) */
+export function commandsFor(id: CompanionId): PetCommand[] {
+  return [COMMAND.sit, COMMAND.jump, FLYERS.includes(id) ? COMMAND.fly : COMMAND.run, COMMAND.hello, COMMAND.spin, COMMAND.dance]
+}
+
+/** 동작 한 번 길이(밀리초) */
+export const ACTION_MS = 1_400
+
+/**
+ * 「듣고 맞히기」 n번째 문제(0부터) — 정해진 걸음으로 돌아 바로 앞 문제와 겹치지 않는다(무작위 없음).
+ */
+export function listenTarget(turn: number, commands: readonly PetCommand[]): PetCommand {
+  const n = commands.length
+  const safe = Number.isInteger(turn) && turn >= 0 ? turn : 0
+  // 5는 6과 서로소라 여섯 문제 동안 모든 카드가 한 번씩 나온다
+  return commands[(safe * 5 + 1) % n]
+}
+
+/** 듣고 고른 카드가 맞는지 — 틀려도 잃는 것 없이 다시 들을 수 있다 */
+export function isHeard(target: PetCommand, picked: PetCommand): boolean { return target.action === picked.action }

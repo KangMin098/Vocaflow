@@ -1,14 +1,21 @@
 // apps/web/src/lib/play-content/market.ts
-// 장터(동물의 숲 상점 방식의 양방향 경제): 꽃·기념품 팔기 · 동료에게 꽃 선물 · 갖고 싶은 것 찜(저금 목표) · 오늘의 가판대.
+// 장터(동물의 숲 상점 방식의 양방향 경제): 꽃·기념품 팔기 · 동료에게 꽃 선물 · 갖고 싶은 것 찜(저금 목표) · 오늘의 가판대 · 부엉이 주문서.
 // 원칙: 한 번 판 것은 다시 못 판다 · 팔아 번 금화는 지갑 수입(marketEarned) · 잃는 것 없음(찜은 언제든 바꿀 수 있다).
+// 부엉이 주문서: 일 번호로 정해지는 영어 주문 하루 한 장 — 맞게 납품하면 판 값 + 보너스. 틀려도 잃는 것 없이 다시 해 본다.
 // 순수 함수만 둔다 — 일 번호는 인자로 받는다(시계를 읽지 않는다).
 
 import { DECORATIONS, type DecorationId } from './decorations'
-import { flowerSellPrice, SEEDS, vaseAvailable, type GardenState, type SeedId } from './garden'
+import { flowerSellPrice, gardenEarned, gardenSpent, SEEDS, seedOf, vaseAvailable, type GardenState, type SeedId } from './garden'
 import { SOUVENIR_PRICE, souvenirIds, type TripState } from './expedition'
-import type { ShopItem } from './coins'
+import { COIN_RULES, decorSpent, type ShopItem } from './coins'
+import { CARE_ITEMS, type CareRecord } from './pet-care'
+import { homeSpent, type HomeState } from './home'
+import { trackCoins } from './seasons'
+import type { PlayGrowth } from './growth'
 
 export interface GiftRecord { seed: SeedId; companionId: string; day: number }
+/** 납품한 부엉이 주문(하루 한 장) — 꽃이면 seed·count, 기념품이면 souvenir(앨범 순번) */
+export interface OrderRecord { day: number; seed?: SeedId; count: number; souvenir?: number }
 export interface MarketState {
   /** 판 꽃 수(종류별) */
   soldFlowers: Partial<Record<SeedId, number>>
@@ -20,15 +27,19 @@ export interface MarketState {
   wish: DecorationId | null
   /** 꿈의 목표(가장 비싼 물건 중 하나 — 가구 또는 꾸미기 id) */
   dream?: string | null
+  /** 납품한 부엉이 주문서 */
+  orders?: OrderRecord[]
 }
 
 export const EMPTY_MARKET: MarketState = { soldFlowers: {}, soldSouvenirs: [], gifts: [], wish: null }
 const GIFT_LIMIT = 300
+const ORDER_LIMIT = 400
 
-/** 꽃병에서 판 것 + 선물한 것(종류별) */
+/** 꽃병에서 판 것 + 선물한 것 + 주문서로 납품한 것(종류별) */
 export function flowersUsed(state: MarketState): Record<SeedId, number> {
   const used = Object.fromEntries(SEEDS.map(seed => [seed.id, state.soldFlowers[seed.id] ?? 0])) as Record<SeedId, number>
   for (const gift of state.gifts) used[gift.seed] += 1
+  for (const order of state.orders ?? []) if (order.seed) used[order.seed] += order.count
   return used
 }
 
@@ -37,9 +48,9 @@ export function flowersLeft(state: MarketState, garden: GardenState): Record<See
   return vaseAvailable(garden, flowersUsed(state))
 }
 
-/** 아직 팔지 않은 기념품(앨범 순번) */
+/** 아직 팔거나 납품하지 않은 기념품(앨범 순번) */
 export function souvenirsLeft(state: MarketState, trips: TripState): number[] {
-  const sold = new Set(state.soldSouvenirs)
+  const sold = new Set([...state.soldSouvenirs, ...(state.orders ?? []).flatMap(order => (order.souvenir ? [order.souvenir] : []))])
   return souvenirIds(trips).filter(n => !sold.has(n))
 }
 
@@ -66,11 +77,8 @@ export function giftMoodToday(state: MarketState, companionId: string, day: numb
   return Math.min(2, state.gifts.filter(gift => gift.companionId === companionId && gift.day === day).length)
 }
 
-/**
- * 장터 수입 — 판 꽃·기념품의 고정가 합. 지갑은 이것을 지출에서 뺀다(useOtherSpent 의 음수 지출).
- * 정원에서 깨진 저장값으로 판 수가 꽃병보다 커도 꽃병 수까지만 센다.
- */
-export function marketEarned(state: MarketState, garden?: GardenState): number {
+/** 판매 수입 — 판 꽃·기념품의 고정가 합. 깨진 저장값으로 판 수가 꽃병보다 커도 꽃병 수까지만 센다. */
+export function salesEarned(state: MarketState, garden?: GardenState): number {
   let total = 0
   const vase = garden ? vaseAvailable(garden, {}) : null
   for (const seed of SEEDS) {
@@ -78,6 +86,110 @@ export function marketEarned(state: MarketState, garden?: GardenState): number {
     total += Math.min(sold, vase ? vase[seed.id] : sold) * flowerSellPrice(seed.id)
   }
   return total + new Set(state.soldSouvenirs).size * SOUVENIR_PRICE
+}
+
+/** 주문서 수입 — 납품한 주문마다 판 값 + 보너스. 꽃은 (판 것 + 앞선 납품)을 빼고도 꽃병에 남아 있던 만큼만 센다. */
+export function orderEarned(state: MarketState, garden?: GardenState): number {
+  const vase = garden ? vaseAvailable(garden, {}) : null
+  const room = Object.fromEntries(SEEDS.map(seed => [seed.id, vase ? Math.max(0, vase[seed.id] - (state.soldFlowers[seed.id] ?? 0)) : Infinity])) as Record<SeedId, number>
+  const sold = new Set(state.soldSouvenirs)
+  let total = 0
+  for (const order of state.orders ?? []) {
+    if (order.seed) {
+      if (order.count > room[order.seed]) continue
+      room[order.seed] -= order.count
+      total += order.count * flowerSellPrice(order.seed) + ORDER_BONUS
+    } else if (order.souvenir && !sold.has(order.souvenir)) {
+      sold.add(order.souvenir)
+      total += SOUVENIR_PRICE + ORDER_BONUS
+    }
+  }
+  return total
+}
+
+/** 장터 수입 = 판매 + 주문서. 지갑은 이것을 지출에서 뺀다(useOtherSpent 의 음수 지출). */
+export function marketEarned(state: MarketState, garden?: GardenState): number {
+  return salesEarned(state, garden) + orderEarned(state, garden)
+}
+
+/** 장터의 상점 바로가기가 성장 허브 탭을 바꿀 때 보내는 창 이벤트(detail = 탭 id) — PlayGrowthTree GrowthTabs 가 듣는다 */
+export const GROWTH_TAB_EVENT = 'everyen-play-growth-tab'
+export type ShopTab = 'buddy' | 'home' | 'garden' | 'trip'
+
+/* ── 부엉이 주문서(하루 한 장 · 결정적) ─────────────────────────────── */
+
+/** 주문서 보너스 — 판 값 위에 얹는다. 영어 주문을 알아들은 보상(놀이 3번 정도) */
+export const ORDER_BONUS = 3
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three'] as const
+const FLOWER_WORDS: Record<SeedId, readonly [string, string]> = {
+  daisy: ['daisy', 'daisies'], tulip: ['tulip', 'tulips'], sunflower: ['sunflower', 'sunflowers'],
+  lavender: ['lavender flower', 'lavender flowers'], rose: ['rose', 'roses'], starbell: ['bluebell', 'bluebells'],
+}
+/** 오래 자라는 꽃은 적게 주문한다 */
+const MAX_ORDER: Record<SeedId, number> = { daisy: 3, tulip: 3, sunflower: 2, lavender: 2, rose: 1, starbell: 1 }
+
+export interface OwlOrder {
+  day: number
+  kind: 'flower' | 'souvenir'
+  /** 꽃 주문이면 꽃 종류 */
+  seed: SeedId | null
+  count: number
+  /** 영어 주문(듣기·읽기) */
+  english: string
+  /** 납품 뒤에 보여 주는 뜻 */
+  korean: string
+  /** 맞게 납품하면 받는 금화(판 값 + 보너스) */
+  reward: number
+}
+
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+/** 오늘의 주문서 — 일 번호만으로 정해진다(누구에게나 같은 날 같은 주문). 여섯 날에 한 번쯤 기념품 주문. */
+export function owlOrder(day: number): OwlOrder {
+  const d = Math.floor(Number.isFinite(day) ? day : 0)
+  // 32비트 섞기(murmur3 fmix) — 이웃한 날도 주문이 고르게 달라진다
+  let hash = ((d >>> 0) ^ 0x9e3779b9) >>> 0
+  hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b)
+  hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35)
+  hash = (hash ^ (hash >>> 16)) >>> 0
+  const style = (hash >>> 12) % 3
+  if (hash % 6 === 5) {
+    const english = ['A souvenir from your trip, please.', 'Can I have a souvenir from your trip?', 'I would like a souvenir from your trip.'][style]
+    return { day: d, kind: 'souvenir', seed: null, count: 1, english, korean: '탐험 기념품 하나 주세요.', reward: SOUVENIR_PRICE + ORDER_BONUS }
+  }
+  const seed = SEEDS[(hash >>> 3) % SEEDS.length].id
+  const count = 1 + ((hash >>> 8) % MAX_ORDER[seed])
+  const noun = FLOWER_WORDS[seed][count === 1 ? 0 : 1]
+  const amount = count === 1 ? 'a' : NUMBER_WORDS[count]
+  const english = style === 0 ? `${capital(NUMBER_WORDS[count])} ${noun}, please.` : style === 1 ? `Can I have ${amount} ${noun}?` : `I would like ${amount} ${noun}.`
+  return { day: d, kind: 'flower', seed, count, english, korean: `${seedOf(seed).flower} ${count}송이 주세요.`, reward: count * flowerSellPrice(seed) + ORDER_BONUS }
+}
+
+/** 오늘 주문서를 이미 납품했나 */
+export function orderDone(state: MarketState, day: number): boolean {
+  return (state.orders ?? []).some(order => order.day === Math.floor(day))
+}
+
+export type OrderPick = { seed: SeedId; count: number } | { souvenir: number }
+export type OrderCheck = 'ok' | 'done' | 'wrong-kind' | 'wrong-count' | 'not-enough'
+
+/** 납품 확인 — 고른 것이 주문과 맞는지(종류 → 수 → 가진 수 순서). 벌칙 없음: 틀리면 그대로 다시 고른다 */
+export function checkOrder(state: MarketState, garden: GardenState, trips: TripState, order: OwlOrder, pick: OrderPick): OrderCheck {
+  if (orderDone(state, order.day)) return 'done'
+  if ('souvenir' in pick) {
+    if (order.kind !== 'souvenir') return 'wrong-kind'
+    return souvenirsLeft(state, trips).includes(pick.souvenir) ? 'ok' : 'not-enough'
+  }
+  if (order.kind !== 'flower' || pick.seed !== order.seed) return 'wrong-kind'
+  if (pick.count !== order.count) return 'wrong-count'
+  return flowersLeft(state, garden)[pick.seed] >= pick.count ? 'ok' : 'not-enough'
+}
+
+/** 납품 — 맞을 때만 기록한다(금화는 orderEarned 로 지갑에 더해진다). 아니면 같은 상태를 돌려준다 */
+export function deliverOrder(state: MarketState, garden: GardenState, trips: TripState, order: OwlOrder, pick: OrderPick): MarketState {
+  if (checkOrder(state, garden, trips, order, pick) !== 'ok') return state
+  const record: OrderRecord = 'souvenir' in pick ? { day: order.day, count: 1, souvenir: pick.souvenir } : { day: order.day, seed: pick.seed, count: pick.count }
+  return { ...state, orders: [...(state.orders ?? []), record].slice(-ORDER_LIMIT) }
 }
 
 export interface WishProgress { price: number; have: number; left: number; ratio: number; ready: boolean }
@@ -131,7 +243,22 @@ export function cleanMarket(saved: unknown): MarketState {
   const legacy = Array.isArray(raw.wish) ? raw.wish as unknown[] : Array.isArray(raw.wishes) ? raw.wishes as unknown[] : []
   const wish = isDecor(raw.wish) ? raw.wish : legacy.find(isDecor) ?? null
   const dream = typeof raw.dream === 'string' && raw.dream.length > 0 && raw.dream.length < 40 ? raw.dream : null
-  return dream ? { soldFlowers, soldSouvenirs, gifts, wish, dream } : { soldFlowers, soldSouvenirs, gifts, wish }
+  const days = new Set<number>()
+  const orders = (Array.isArray(raw.orders) ? raw.orders as unknown[] : []).flatMap((value): OrderRecord[] => {
+    if (!value || typeof value !== 'object') return []
+    const order = value as Partial<OrderRecord>
+    if (!Number.isInteger(order.day) || days.has(order.day as number)) return []
+    if (isSeed(order.seed) && Number.isInteger(order.count) && (order.count as number) >= 1 && (order.count as number) <= 3) {
+      days.add(order.day as number)
+      return [{ day: order.day as number, seed: order.seed, count: order.count as number }]
+    }
+    if (Number.isInteger(order.souvenir) && (order.souvenir as number) > 0) {
+      days.add(order.day as number)
+      return [{ day: order.day as number, count: 1, souvenir: order.souvenir as number }]
+    }
+    return []
+  }).slice(-ORDER_LIMIT)
+  return { soldFlowers, soldSouvenirs, gifts, wish, ...(dream ? { dream } : {}), ...(orders.length ? { orders } : {}) }
 }
 
 /* ── 금화 장부 · 꿈의 목표 · 부엉이 인사 ─────────────────────────────── */
@@ -146,10 +273,16 @@ export interface LedgerInput {
   playsWeek: number
   /** 이번 주 논 날 수 */
   daysWeek: number
+  /** 처음부터 논 놀이 수(네 기능 total 합 — 지갑 coinsEarned 와 같은 기준) */
+  playsTotal: number
+  /** 처음부터 논 날 수(growth.playDays) */
+  daysTotal: number
   /** 지금까지 기억한 낱말 수(주별 기록 없음) */
   wordsTotal: number
-  /** 장터 수입(판매 시점 기록 없음) */
+  /** 장터 판매 수입(판매 시점 기록 없음) */
   marketTotal: number
+  /** 부엉이 주문서 수입 */
+  orderTotal?: number
   /** 이벤트 보상 길 금화(받은 시점 기록 없음) */
   eventTotal: number
   /** 돌봄 기록(일 번호 있음) */
@@ -159,6 +292,8 @@ export interface LedgerInput {
   decorTotal: number
   homeTotal: number
   gardenTotal: number
+  /** 정원 수확 이득(거둘 때 씨앗값보다 더 받은 금화 · 시점 기록 없음) — 옛 호출은 생략 → 0 */
+  gardenEarned?: number
 }
 
 /** 이번 주 첫날(성장 기록과 같은 기준: today − ((today + 3) mod 7)) */
@@ -169,25 +304,85 @@ export function weekStartOf(today: number): number {
 
 const nonNeg = (n: number) => (Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0)
 
-/** 장부 계산 — 기록에 있는 값만 쓴다(지어낸 값 없음). 주별 시점이 없는 항목은 scope 'total' */
+/**
+ * 장부 계산 — 기록에 있는 값만 쓴다(지어낸 값 없음). 이번 주(week)와 그 밖(total)은 겹치지 않게 나눈다:
+ * 놀이·논 날·돌봄은 「이번 주」 + 「지난주까지」로 쪼개고, 시점 기록이 없는 항목은 total 에 둔다.
+ * 그래서 들어온 합 − 쓴 합 = 지갑 잔액(coinBalance)이다. 지갑은 0 아래로 내려가지 않으므로,
+ * 쓴 것이 더 많게 기록돼 있으면 그 차이를 「0에서 멈춘 금화」 줄로 보여 식이 늘 맞게 한다.
+ */
 export function coinLedger(input: LedgerInput, rules: { play: number; word: number; day: number }): CoinLedger {
-  const careWeek = input.care.filter(record => record.day >= input.weekStart && record.day < input.weekStart + 7)
-    .reduce((sum, record) => sum + nonNeg(record.price), 0)
-  return {
-    income: [
-      { key: 'plays', label: '놀이', amount: nonNeg(input.playsWeek) * rules.play, scope: 'week' },
-      { key: 'days', label: '논 날', amount: nonNeg(input.daysWeek) * rules.day, scope: 'week' },
-      { key: 'words', label: '기억한 낱말', amount: nonNeg(input.wordsTotal) * rules.word, scope: 'total' },
-      { key: 'market', label: '장터 판매', amount: nonNeg(input.marketTotal), scope: 'total' },
-      { key: 'events', label: '이벤트 보상', amount: nonNeg(input.eventTotal), scope: 'total' },
-    ],
-    spend: [
-      { key: 'care', label: '돌봄', amount: careWeek, scope: 'week' },
-      { key: 'decor', label: '꾸미기', amount: nonNeg(input.decorTotal), scope: 'total' },
-      { key: 'home', label: '집', amount: nonNeg(input.homeTotal), scope: 'total' },
-      { key: 'garden', label: '정원', amount: nonNeg(input.gardenTotal), scope: 'total' },
-    ],
-  }
+  const inWeek = (day: number) => day >= input.weekStart && day < input.weekStart + 7
+  const careWeek = input.care.filter(record => inWeek(record.day)).reduce((sum, record) => sum + nonNeg(record.price), 0)
+  const careAll = input.care.reduce((sum, record) => sum + nonNeg(record.price), 0)
+  // 이번 주 값이 누적보다 크게 들어와도(깨진 기록) 누적을 넘지 않게 — 두 칸의 합이 늘 누적과 같다
+  const playsTotal = nonNeg(input.playsTotal)
+  const daysTotal = nonNeg(input.daysTotal)
+  const playsWeek = Math.min(nonNeg(input.playsWeek), playsTotal)
+  const daysWeek = Math.min(nonNeg(input.daysWeek), daysTotal)
+  const income: LedgerLine[] = [
+    { key: 'plays', label: '놀이', amount: playsWeek * rules.play, scope: 'week' },
+    { key: 'days', label: '논 날', amount: daysWeek * rules.day, scope: 'week' },
+    { key: 'before', label: '지난주까지 놀이·논 날', amount: (playsTotal - playsWeek) * rules.play + (daysTotal - daysWeek) * rules.day, scope: 'total' },
+    { key: 'words', label: '기억한 낱말', amount: nonNeg(input.wordsTotal) * rules.word, scope: 'total' },
+    { key: 'market', label: '장터 판매', amount: nonNeg(input.marketTotal), scope: 'total' },
+    { key: 'orders', label: '부엉이 주문서', amount: nonNeg(input.orderTotal ?? 0), scope: 'total' },
+    { key: 'events', label: '이벤트 보상', amount: nonNeg(input.eventTotal), scope: 'total' },
+    { key: 'harvest', label: '정원 수확', amount: nonNeg(input.gardenEarned ?? 0), scope: 'total' },
+  ]
+  const spend: LedgerLine[] = [
+    { key: 'care', label: '돌봄', amount: careWeek, scope: 'week' },
+    { key: 'care-before', label: '지난주까지 돌봄', amount: careAll - careWeek, scope: 'total' },
+    { key: 'decor', label: '꾸미기', amount: nonNeg(input.decorTotal), scope: 'total' },
+    { key: 'home', label: '집', amount: nonNeg(input.homeTotal), scope: 'total' },
+    { key: 'garden', label: '정원', amount: nonNeg(input.gardenTotal), scope: 'total' },
+  ]
+  const short = spend.reduce((sum, line) => sum + line.amount, 0) - income.reduce((sum, line) => sum + line.amount, 0)
+  if (short > 0) income.push({ key: 'floor', label: '0에서 멈춘 금화', amount: short, scope: 'total' })
+  return { income, spend }
+}
+
+/** 장부 합계 — 들어온 합 − 쓴 합 = 잔액(항상 0 이상) */
+export function ledgerTotals(ledger: CoinLedger): { income: number; spend: number; balance: number } {
+  const income = ledger.income.reduce((sum, line) => sum + line.amount, 0)
+  const spend = ledger.spend.reduce((sum, line) => sum + line.amount, 0)
+  return { income, spend, balance: income - spend }
+}
+
+/** 장부에 쓰는 기록 묶음 — 지갑(useWallet)이 보는 저장값과 같은 것 */
+export interface LedgerRecords {
+  growth: PlayGrowth
+  bought: readonly DecorationId[]
+  paid: Partial<Record<DecorationId, number>>
+  care: readonly CareRecord[]
+  home: HomeState
+  garden: GardenState
+  market: MarketState
+  /** 이벤트 보상 길 기록(track:…) */
+  claims: readonly string[]
+  /** 오늘 일 번호 */
+  today: number
+}
+
+/** 기록 → 장부. 지갑 잔액 정본(coinBalance + useOtherSpent)과 같은 함수·같은 입력으로 계산한다 */
+export function ledgerFromRecords(records: LedgerRecords, rules: { play: number; word: number; day: number } = COIN_RULES): CoinLedger {
+  const { growth } = records
+  const skills = growth.skills
+  return coinLedger({
+    playsWeek: skills.listen.week + skills.speak.week + skills.read.week + skills.write.week,
+    daysWeek: growth.daysThisWeek,
+    playsTotal: skills.listen.total + skills.speak.total + skills.read.total + skills.write.total,
+    daysTotal: growth.playDays ?? 0,
+    wordsTotal: growth.words.known,
+    marketTotal: salesEarned(records.market, records.garden),
+    orderTotal: orderEarned(records.market, records.garden),
+    eventTotal: trackCoins(records.claims),
+    care: records.care.map(record => ({ day: record.day, price: CARE_ITEMS.find(item => item.id === record.item)?.price ?? 0 })),
+    weekStart: weekStartOf(records.today),
+    decorTotal: decorSpent(records.bought, records.paid),
+    homeTotal: homeSpent(records.home),
+    gardenTotal: gardenSpent(records.garden),
+    gardenEarned: gardenEarned(records.garden),
+  }, rules)
 }
 
 /** 막대 비율(같은 묶음의 가장 큰 값 기준, 0~1) */
@@ -244,7 +439,8 @@ export function owlGreeting(hour: number): string {
  * 들어온 것과 쓴 것, 이번 주와 지금까지를 한 눈금에 섞지 않아 길이 비교가 잘못 읽히지 않는다.
  */
 export function ledgerSide(ledger: CoinLedger, tone: 'in' | 'out', scope: LedgerScope): ScaledLine[] {
-  const lines = (tone === 'in' ? ledger.income : ledger.spend).filter(line => line.scope === scope)
+  // 0 인 줄은 숨긴다(「-0」 줄이 보이지 않게)
+  const lines = (tone === 'in' ? ledger.income : ledger.spend).filter(line => line.scope === scope && line.amount > 0)
   const ratios = ledgerRatios(lines)
   return lines.map((line, i) => ({ ...line, tone, ratio: ratios[i] }))
 }

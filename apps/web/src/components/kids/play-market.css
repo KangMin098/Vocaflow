@@ -100,3 +100,100 @@
 .play-market-btn-main:hover { background: #33755a; }
 .play-market-make { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 12px; border-radius: 12px; background: #fff; color: #3b2a1c; }
 .play-market-make h4 { font-size: 1rem; }
+
+/* ── 한 곳 상점(2026-12-12): 주문서 · 가판대 사기 · 상점 바로가기 · 장부 식 ──────────────── */
+/* 문단 기본 여백이 카드 gap 과 겹쳐 생기던 큰 빈칸을 없앤다 */
+.play-market p { margin: 0; }
+.play-market-head > div { flex: 1 1 auto; min-width: 0; }
+.play-market-wallet { flex: none; margin: 0; padding: 6px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px #f0d9a8; font-size: 1.4rem; font-variant-numeric: tabular-nums; color: #3b2a1c; }
+.play-market-btn:disabled { cursor: default; opacity: 0.55; }
+.play-market-btn:disabled:hover { background: #fff; }
+.play-market-btn-main:disabled, .play-market-btn-main:disabled:hover { background: #8a7d70; border-color: #8a7d70; color: #fff; opacity: 1; }
+.play-market h4 { font-size: 1.05rem; color: #3b2a1c; }
+
+/* 부엉이 주문서 — 종이 쪽지 */
+.play-market-order { display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: #fffdf6; border: 2px dashed #c9a77c; color: #3b2a1c; }
+.play-market-order[data-done] { border-style: solid; border-color: #7fbf98; background: #f1faf3; }
+.play-market-order-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.play-market-order-reward { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; background: #fdeccb; color: #7a4f12; }
+.play-market-order-say { display: flex; align-items: center; gap: 12px; }
+.play-market-listen { flex: none; width: 52px; min-width: 52px; height: 52px; padding: 0; background: #3f8a6a; border-color: #3f8a6a; color: #fff; }
+.play-market-listen:hover { background: #33755a; }
+.play-market-order-en { font-family: Lora, Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.3; color: #2b2118; }
+.play-market-order-flowers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.play-market-pick { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-width: 44px; min-height: 44px; padding: 8px 10px; border: 2px solid #d9c3a0; border-radius: 14px; background: #fff; color: #3b2a1c; font: inherit; cursor: pointer; transition: transform var(--dur-fast, 0.15s) ease, border-color 0.15s ease; }
+.play-market-pick small { font-size: 0.8rem; color: #6b5440; }
+.play-market-pick:hover { border-color: #8a5a3c; }
+.play-market-pick:active { transform: scale(0.96); }
+.play-market-pick[aria-pressed='true'] { border-color: #3f8a6a; background: #e6f4ea; box-shadow: 0 0 0 2px #3f8a6a; }
+.play-market-pick:focus-visible { outline: 3px solid #1d5fd1; outline-offset: 2px; }
+.play-market-order-count { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.play-market-order-count > span { font-weight: 700; }
+.play-market-pick-n { width: 56px; min-height: 52px; font-size: 1.3rem; font-weight: 700; }
+.play-market-order-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.play-market-order-actions .play-market-btn-main { margin-top: 0; }
+.play-market-order-try { flex: 1 1 200px; color: #8a3f1f; font-weight: 700; animation: play-market-thanks 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.play-market-order-done { display: flex; align-items: flex-start; gap: 8px; color: #24613f; }
+.play-market-order-done svg { flex: none; margin-top: 2px; }
+
+/* 오늘의 가판대 — 원화 + 이름·값 + 사기·찜 */
+.play-market-stall { gap: 10px; color: #3b2a1c; }
+.play-market-stall-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.play-market-stall-art { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 16px; background: radial-gradient(circle at 50% 40%, #fff 0%, #fff4dc 70%); box-shadow: inset 0 -4px 0 rgba(138, 90, 60, 0.15); }
+.play-market-stall-art .play-decor-art, .play-market-wish-art .play-decor-art, .play-market-got-art .play-decor-art { width: 78%; height: 78%; object-fit: contain; }
+.play-market-stall-info { display: grid; gap: 2px; font-size: 1.1rem; color: #3b2a1c; }
+.play-market-stall-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.play-market-got { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: #fff; color: #24613f; animation: play-market-thanks 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.play-market-got-art { display: grid; place-items: center; width: 48px; height: 48px; flex: none; }
+
+/* 다른 상점 바로가기 — 원화 카드 세 장 */
+.play-market-shops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.play-market-shop { display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 44px; padding: 10px 8px 12px; border: 2px solid #ecd6ad; border-radius: 16px; background: #fff; color: #3b2a1c; font: inherit; text-align: center; cursor: pointer; transition: transform var(--dur-fast, 0.15s) ease, border-color 0.15s ease; }
+.play-market-shop:hover { border-color: #8a5a3c; }
+.play-market-shop:active { transform: translateY(2px); }
+.play-market-shop:focus-visible { outline: 3px solid #1d5fd1; outline-offset: 2px; }
+.play-market-shop-art { display: grid; place-items: center; width: 72px; height: 72px; }
+.play-market-shop-art img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.18)); }
+.play-market-shop b { font-size: 0.98rem; color: #3b2a1c; }
+.play-market-shop small { font-size: 0.82rem; color: #6b5440; }
+
+/* 팔기 줄 · 팔 것 만들기 */
+.play-market-row-name { flex: 1 1 auto; min-width: 6rem; }
+.play-market-flower-pop { display: inline-grid; place-items: center; flex: none; }
+.play-market-flower-pop[data-cheer] { animation: play-market-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.play-market-make { align-items: center; }
+.play-market-make-go { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 찜 · 꿈 — 넓으면 두 칸 */
+.play-market-goals { display: grid; gap: 14px; }
+@media (min-width: 700px) { .play-market-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.play-market-wish-item { display: flex; align-items: center; gap: 10px; }
+.play-market-wish-art { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 12px; background: #fff4dc; }
+.play-market-dream-body { align-items: flex-start; }
+
+/* 장부 식: 들어온 − 쓴 = 지금 */
+.play-market-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-radius: 12px; background: #fff8ea; font-size: 1rem; color: #3b2a1c; font-variant-numeric: tabular-nums; }
+.play-market-sum span[data-tone] { display: inline-flex; align-items: center; gap: 4px; }
+.play-market-sum [data-tone='in'] b { color: #24613f; }
+.play-market-sum [data-tone='out'] b { color: #8a3f1f; }
+.play-market-sum [data-tone='now'] b { font-size: 1.15rem; }
+
+/* 패드 세로 시트: 장터 카드가 화면 아래까지 이어지게(아래쪽 빈 어두운 칸 없앰) */
+.kids-root .play-hub-sheet .play-hub-panel[data-tab='market'] { flex: 1 0 auto; }
+.kids-root .play-hub-sheet .play-hub-panel[data-tab='market'] > .play-market { flex: 1 0 auto; align-content: start; }
+
+@media (max-width: 560px) {
+  .play-market-shops { grid-template-columns: 1fr; }
+  .play-market-shop { grid-template-columns: 56px minmax(0, 1fr); justify-items: start; text-align: left; }
+  .play-market-shop-art { grid-row: span 2; width: 56px; height: 56px; }
+  .play-market-stall-item { grid-template-columns: auto minmax(0, 1fr); }
+  .play-market-stall-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .play-market-order-flowers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 움직임 줄이기: 끄지 않고 낮춘다 */
+@media (prefers-reduced-motion: reduce) {
+  .play-market-order-try, .play-market-got { animation: play-market-fade-in 0.3s ease; }
+  .play-market-flower-pop[data-cheer] { animation: play-market-fade 0.6s ease; }
+  .play-market-pick:active, .play-market-shop:active { transform: none; }
+}

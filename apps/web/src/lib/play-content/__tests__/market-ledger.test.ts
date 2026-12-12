@@ -3,30 +3,38 @@ import { describe, expect, it } from 'vitest'
 import { COIN_RULES, economyProjection, LEARNER_PROFILES } from '../coins'
 import { coinLedger, daysToGoal, dreamCandidates, EMPTY_MARKET, ledgerRatios, owlGreeting, setDream, weekStartOf, type LedgerInput } from '../market'
 
-const base: LedgerInput = { playsWeek: 10, daysWeek: 3, wordsTotal: 7, marketTotal: 40, eventTotal: 25, care: [], weekStart: 100, decorTotal: 80, homeTotal: 140, gardenTotal: 12 }
+const base: LedgerInput = { playsWeek: 10, daysWeek: 3, playsTotal: 230, daysTotal: 8, wordsTotal: 7, marketTotal: 40, eventTotal: 25, care: [], weekStart: 100, decorTotal: 80, homeTotal: 140, gardenTotal: 12 }
 
 describe('coin ledger', () => {
   it('uses COIN_RULES for this week and labels undated sources as total', () => {
     const ledger = coinLedger(base, COIN_RULES)
     expect(ledger.income.map(line => [line.key, line.amount, line.scope])).toEqual([
-      ['plays', 10, 'week'], ['days', 6, 'week'], ['words', 7, 'total'], ['market', 40, 'total'], ['events', 25, 'total'],
+      ['plays', 10, 'week'], ['days', 6, 'week'], ['before', 220 + 5 * 2, 'total'], ['words', 7, 'total'], ['market', 40, 'total'],
+      ['orders', 0, 'total'], ['events', 25, 'total'], ['harvest', 0, 'total'],
     ])
     expect(ledger.spend.map(line => [line.key, line.amount, line.scope])).toEqual([
-      ['care', 0, 'week'], ['decor', 80, 'total'], ['home', 140, 'total'], ['garden', 12, 'total'],
+      ['care', 0, 'week'], ['care-before', 0, 'total'], ['decor', 80, 'total'], ['home', 140, 'total'], ['garden', 12, 'total'],
     ])
+  })
+  it('adds garden harvest profit as income when given', () => {
+    const ledger = coinLedger({ ...base, gardenEarned: 9 }, COIN_RULES)
+    expect(ledger.income.find(line => line.key === 'harvest')).toEqual({ key: 'harvest', label: '정원 수확', amount: 9, scope: 'total' })
   })
   it('counts only care inside this week', () => {
     const care = [{ price: 5, day: 99 }, { price: 8, day: 100 }, { price: 20, day: 106 }, { price: 10, day: 107 }]
-    expect(coinLedger({ ...base, care }, COIN_RULES).spend[0].amount).toBe(28)
+    const ledger = coinLedger({ ...base, care }, COIN_RULES)
+    expect(ledger.spend[0].amount).toBe(28)
+    // 이번 주 밖의 돌봄도 빠지지 않는다 — 「지난주까지 돌봄」
+    expect(ledger.spend[1]).toMatchObject({ key: 'care-before', amount: 15, scope: 'total' })
   })
   it('never produces negative or fractional amounts', () => {
     const ledger = coinLedger({ ...base, playsWeek: -3, marketTotal: Number.NaN, decorTotal: 2.7 }, COIN_RULES)
     expect(ledger.income[0].amount).toBe(0)
-    expect(ledger.income[3].amount).toBe(0)
-    expect(ledger.spend[1].amount).toBe(2)
+    expect(ledger.income[4].amount).toBe(0)
+    expect(ledger.spend[2].amount).toBe(2)
   })
   it('bar ratios are relative to the largest line', () => {
-    expect(ledgerRatios(coinLedger(base, COIN_RULES).spend)).toEqual([0, 80 / 140, 1, 12 / 140])
+    expect(ledgerRatios(coinLedger(base, COIN_RULES).spend)).toEqual([0, 0, 80 / 140, 1, 12 / 140])
     expect(ledgerRatios([{ key: 'a', label: 'a', amount: 0, scope: 'week' }])).toEqual([0])
   })
   it('week start matches the growth week rule', () => {
@@ -91,7 +99,7 @@ describe('ledgerSide · recommendDream', () => {
   it('scales income and spending separately within one scope', async () => {
     const { ledgerSide, ledgerSum } = await import('../market')
     const ledger = coinLedger(base, COIN_RULES)
-    expect(ledgerSide(ledger, 'in', 'total').map(line => [line.key, line.ratio])).toEqual([['words', 7 / 40], ['market', 1], ['events', 25 / 40]])
+    expect(ledgerSide(ledger, 'in', 'total').map(line => [line.key, line.ratio])).toEqual([['before', 1], ['words', 7 / 230], ['market', 40 / 230], ['events', 25 / 230]])
     expect(ledgerSide(ledger, 'out', 'total').map(line => line.ratio)).toEqual([80 / 140, 1, 12 / 140])
     expect(ledgerSide(ledger, 'out', 'week').every(line => line.tone === 'out')).toBe(true)
     expect(ledgerSum(ledger, 'in', 'week')).toBe(16)

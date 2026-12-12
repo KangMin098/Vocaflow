@@ -29,7 +29,7 @@ it('장터에서 팔면 지갑 금화가 그만큼 오르고, 보상 길 금화�
   const before = seen.balance
   act(() => { seen.sell() })
   expect(seen.balance).toBe(before + SOUVENIR_PRICE)
-  act(() => { localStorage.setItem('everyen-play-events:kid-1', JSON.stringify([trackKey('spring', 2027, 1)])); seen.sell() })
+  act(() => { localStorage.setItem('everyen-play-events:kid-1', JSON.stringify([trackKey('spring', 2027, 1, 1)])); seen.sell() })
   expect(seen.balance).toBe(before + SOUVENIR_PRICE + 5)
   act(() => { root.unmount() })
 })
