@@ -68,6 +68,13 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
     for (const name of names) await expect(sections[name], name).toBeVisible()
     await expect(page.locator('.play-hub-panel')).toHaveCount(1)
   }
+  // 시장: 부엉이 가게 주인 매대 + 갖고 싶은 것
+  await showTab('시장')
+  const market = page.locator('section[aria-labelledby="play-market-title"]')
+  await expect(market).toBeVisible()
+  await expect(market.locator('.play-market-head .play-market-owl')).toBeVisible()
+  await expect(market.locator('.play-market-stall')).toBeVisible()
+  await expect(market.locator('.play-market-wish')).toBeVisible()
   // 화살표 키로 다음 탭
   await tabs.getByRole('tab', { name: '동료', exact: true }).focus()
   await page.keyboard.press('ArrowRight')
@@ -104,7 +111,7 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
   expect(stored.home).toContain('cloud-bed')
   expect(stored.garden).toContain('daisy')
 
-  for (const width of [390, 1280]) {
+  for (const width of [1280]) {
     await page.setViewportSize({ width, height: 900 })
     await page.waitForTimeout(800)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
@@ -115,5 +122,57 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
   const broken = await page.evaluate(() => [...document.images].filter(img => img.complete && img.naturalWidth === 0).map(img => img.getAttribute('src')))
   console.log('missing requests:', JSON.stringify([...new Set(missing)]))
   console.log('broken images:', JSON.stringify(broken))
+  expect(errors).toEqual([])
+})
+
+test('Play 성장 허브 390px: 장면 우선 · 아래 아이콘 줄 · 전체 화면 시트', async ({ page }) => {
+  test.setTimeout(120_000)
+  const missing: string[] = [], errors: string[] = []
+  await page.setViewportSize({ width: 390, height: 844 })
+  // 지난 방문 기록을 낮게 심어 두면 돌아왔을 때 「+N」 칩이 보인다
+  await page.addInitScript(() => { try { localStorage.setItem('everyen-play-growth-gain:e2e-reward-child', JSON.stringify({ listen: 100, speak: 97, read: 100, write: 100 })) } catch { /* 없음 */ } })
+  await open(page, missing, errors)
+  await expect(page.getByRole('status', { name: /지난번보다 자랐어요: 말하기 3번/ })).toBeAttached()
+
+  // 첫 화면: 패널은 장면 아래에 그리지 않는다
+  await expect(page.locator('.play-hub-panel')).toHaveCount(0)
+  const next = page.getByRole('link', { name: /다음 놀이 1번/ })
+  await expect(next).toBeVisible()
+  await expect(next).toHaveAttribute('href', '/kids')
+  await expect(page.getByRole('img', { name: '이번 주 4일 놀았어요' })).toBeVisible()
+  const tabs = page.getByRole('tablist', { name: '성장 놀이터' })
+  const box = await tabs.boundingBox()
+  expect(box && box.y + box.height).toBeGreaterThan(830) // 화면 아래 고정 줄
+  const nextBox = (await next.boundingBox())!
+  expect(nextBox.y + nextBox.height).toBeLessThanOrEqual(box!.y) // 다음 놀이 1번은 첫 화면, 아래 줄에 가리지 않는다
+  for (const tab of await tabs.getByRole('tab').all()) { const b = (await tab.boundingBox())!; expect(b.height).toBeGreaterThanOrEqual(44); expect(b.width).toBeGreaterThanOrEqual(44) }
+
+  // 탭 → 시트 · 초점 가둠 · Esc 로 닫고 탭으로 초점 복귀
+  const homeTab = tabs.getByRole('tab', { name: '집', exact: true })
+  await homeTab.click()
+  const sheet = page.getByRole('dialog', { name: '집' })
+  await expect(sheet).toBeVisible()
+  await expect(sheet.locator('section[aria-labelledby="play-home-title"]')).toBeVisible()
+  await expect(sheet.getByRole('button', { name: '집 닫기' })).toBeFocused()
+  for (let i = 0; i < 40; i++) { await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement?.closest('.play-hub-sheet'))).toBe(true) }
+  await page.keyboard.press('Shift+Tab')
+  expect(await page.evaluate(() => !!document.activeElement?.closest('.play-hub-sheet'))).toBe(true)
+  await page.keyboard.press('Escape')
+  await expect(sheet).toHaveCount(0)
+  await expect(homeTab).toBeFocused()
+
+  // 닫기 버튼
+  await tabs.getByRole('tab', { name: '정원', exact: true }).click()
+  await page.getByRole('dialog', { name: '정원' }).getByRole('button', { name: '정원 닫기' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(tabs.getByRole('tab', { name: '정원', exact: true })).toBeFocused()
+
+  await page.waitForTimeout(2800)
+  const first = await page.evaluate(() => Math.round(document.querySelector('.play-hub-next')!.getBoundingClientRect().bottom + scrollY))
+  const height = await page.evaluate(() => document.documentElement.scrollHeight)
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+  console.log(`[390px] first view (to 다음 놀이 1번) ${first}px · page height ${height}px · horizontal overflow ${overflow}px`)
+  expect(overflow).toBeLessThanOrEqual(0)
+  await page.screenshot({ path: path.join(shotDir, 'growth-390.png'), fullPage: true })
   expect(errors).toEqual([])
 })

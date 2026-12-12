@@ -3,9 +3,9 @@
 // 「나의 영어 나무」: 듣기·말하기·읽기·쓰기 네 가지가 실제 기록으로 자라는 모습.
 // 매일 보이는 것은 「오늘 한 만큼」(학습량), 능력 변화(듣기 첫 시도·기억 낱말)는 주 단위로만 보여 준다.
 // 다른 아이와 비교하지 않고, 기록이 모자라면 재지 않는다(없는 성장을 그리지 않는다). 설계: docs/vocaflow-2.0/PLAY_GROWTH_DESIGN.md
-import { BookOpen, Check, Droplets, Ear, FlaskConical, Mic, PenLine, Sprout, Sun } from 'lucide-react'
+import { BookOpen, Check, Compass, Droplets, Ear, FlaskConical, Flower2, Gift, Heart, Home, Landmark, Mic, PenLine, Play, Sprout, Store, Sun, X } from 'lucide-react'
 import { itemCount, itemTotal, TREE_ITEMS, type TreeItem, type TreeItemId } from '@/lib/play-content/tree-items'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
 import { nextSpecies, speciesArt, speciesForLevel } from '@/lib/play-content/tree-species'
 import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_AT, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
@@ -16,6 +16,7 @@ import { PlayHome } from './PlayHome'
 import { PlayMuseum } from './PlayMuseum'
 import { PlayGarden } from './PlayGarden'
 import { PlayExpedition } from './PlayExpedition'
+import { PlayMarket } from './PlayMarket'
 import { CompanionBook, CompanionPet, useCompanions, WeeklyBox, DayStampBook, SeasonQuest, CoinShop, PetCare } from './PlayCompanions'
 import type { CompanionState } from '@/lib/play-content/companions'
 import type { DecorationId } from '@/lib/play-content/decorations'
@@ -23,35 +24,75 @@ import { sfx } from '@/lib/play-content/sfx'
 import './play-growth-tabs.css'
 
 const GROWTH_TABS = [
-  { id: 'buddy', label: '동료' }, { id: 'home', label: '집' }, { id: 'garden', label: '정원' },
-  { id: 'trip', label: '탐험' }, { id: 'museum', label: '박물관' }, { id: 'event', label: '이벤트' },
+  { id: 'buddy', label: '동료', icon: <Heart size={24} aria-hidden /> }, { id: 'home', label: '집', icon: <Home size={24} aria-hidden /> }, { id: 'garden', label: '정원', icon: <Flower2 size={24} aria-hidden /> }, { id: 'market', label: '시장', icon: <Store size={24} aria-hidden /> },
+  { id: 'trip', label: '탐험', icon: <Compass size={24} aria-hidden /> }, { id: 'museum', label: '박물관', icon: <Landmark size={24} aria-hidden /> }, { id: 'event', label: '이벤트', icon: <Gift size={24} aria-hidden /> },
 ] as const
 type GrowthTabId = typeof GROWTH_TABS[number]['id']
 const tabKey = (childId?: string) => `everyen-play-growth-tab:${childId ?? 'guest'}`
+const WIDE_QUERY = '(min-width: 1024px)'
 
-/** 성장 허브 탭: 한 번에 한 패널만 그린다(화면 길이를 줄인다). 마지막 탭은 기기에 기억한다. */
+/** 1024px 이상이면 두 칸 허브, 아래면 장면 우선(탭 = 아래 아이콘 줄, 패널 = 전체 화면 시트). matchMedia 가 없으면 넓은 화면으로 본다. */
+function useWide() {
+  const [wide, setWide] = useState(true)
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+    const query = window.matchMedia(WIDE_QUERY)
+    const sync = () => setWide(query.matches)
+    sync(); query.addEventListener?.('change', sync)
+    return () => query.removeEventListener?.('change', sync)
+  }, [])
+  return wide
+}
+
+/** 성장 허브 탭: 한 번에 한 패널만 그린다(화면 길이를 줄인다). 마지막 탭은 기기에 기억한다.
+ * 좁은 화면에서는 패널을 장면 아래에 펼치지 않는다 — 탭을 누르면 장면 위 전체 화면 시트로 연다(닫기·Esc·초점 가둠·탭으로 초점 복귀). */
 export function GrowthTabs({ childId, panels }: { childId?: string; panels: Record<GrowthTabId, ReactNode> }) {
   const [tab, setTab] = useState<GrowthTabId>('buddy')
+  const wide = useWide()
+  const [sheet, setSheet] = useState(false)
+  const sheetRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     try { const raw = localStorage.getItem(tabKey(childId)); if (raw && GROWTH_TABS.some(entry => entry.id === raw)) setTab(raw as GrowthTabId) } catch { /* 저장소 없음 */ }
   }, [childId])
+  useEffect(() => { if (wide) setSheet(false) }, [wide])
   const choose = (id: GrowthTabId, focus = false) => {
     setTab(id)
     try { localStorage.setItem(tabKey(childId), id) } catch { /* 저장소 없음 */ }
     if (focus) document.getElementById(`play-growth-tab-${id}`)?.focus()
   }
+  const close = () => { setSheet(false); requestAnimationFrame(() => document.getElementById(`play-growth-tab-${tab}`)?.focus()) }
+  useEffect(() => {
+    if (!sheet) return
+    sheetRef.current?.querySelector<HTMLElement>('.play-hub-sheet-close')?.focus()
+  }, [sheet])
+  const onSheetKey = (event: React.KeyboardEvent) => {
+    if (event.key === 'Escape') { event.preventDefault(); close(); return }
+    if (event.key !== 'Tab' || !sheetRef.current) return
+    const items = [...sheetRef.current.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null || el === document.activeElement)
+    if (!items.length) return
+    const first = items[0], last = items[items.length - 1]
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+  }
   const onKey = (event: React.KeyboardEvent) => {
-    const index = GROWTH_TABS.findIndex(entry => entry.id === tab)
+    // 초점이 있는 탭 기준(선택 탭과 다를 수 있다)
+    const focused = GROWTH_TABS.findIndex(entry => `play-growth-tab-${entry.id}` === (event.target as HTMLElement).id)
+    const index = focused >= 0 ? focused : GROWTH_TABS.findIndex(entry => entry.id === tab)
     const last = GROWTH_TABS.length - 1
     const next = event.key === 'ArrowRight' ? (index + 1) % GROWTH_TABS.length : event.key === 'ArrowLeft' ? (index + last) % GROWTH_TABS.length : event.key === 'Home' ? 0 : event.key === 'End' ? last : null
     if (next === null) return
     event.preventDefault(); choose(GROWTH_TABS[next].id, true)
   }
-  return <div className="play-hub-main">
+  const label = GROWTH_TABS.find(entry => entry.id === tab)?.label ?? ''
+  const panel = <div className="play-hub-panel" role="tabpanel" id={`play-growth-panel-${tab}`} aria-labelledby={`play-growth-tab-${tab}`} data-tab={tab}>{panels[tab]}</div>
+  return <div className="play-hub-main" data-layout={wide ? 'wide' : 'scene'}>
     <div className="play-hub-tabs" role="tablist" aria-label="성장 놀이터" onKeyDown={onKey}>
-      {GROWTH_TABS.map(entry => <button key={entry.id} type="button" role="tab" id={`play-growth-tab-${entry.id}`} aria-selected={entry.id === tab} aria-controls={`play-growth-panel-${entry.id}`} tabIndex={entry.id === tab ? 0 : -1} className="play-hub-tab break-keep" onClick={() => choose(entry.id)}>{entry.label}</button>)}
+      {GROWTH_TABS.map(entry => <button key={entry.id} type="button" role="tab" id={`play-growth-tab-${entry.id}`} aria-selected={entry.id === tab} aria-controls={wide || sheet ? `play-growth-panel-${entry.id}` : undefined} tabIndex={entry.id === tab ? 0 : -1} className="play-hub-tab break-keep" onClick={() => { choose(entry.id); if (!wide) setSheet(true) }}><span className="play-hub-tab-icon" aria-hidden>{entry.icon}</span><span className="play-hub-tab-label">{entry.label}</span></button>)}
     </div>
-    <div className="play-hub-panel" role="tabpanel" id={`play-growth-panel-${tab}`} aria-labelledby={`play-growth-tab-${tab}`} data-tab={tab}>{panels[tab]}</div>
+    {wide ? panel : sheet && <div className="play-hub-sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={label} onKeyDown={onSheetKey}>
+      <div className="play-hub-sheet-head"><b className="break-keep">{label}</b><button type="button" className="play-hub-sheet-close" aria-label={`${label} 닫기`} onClick={close}><X size={28} aria-hidden /></button></div>
+      {panel}
+    </div>}
   </div>
 }
 
@@ -73,7 +114,10 @@ export function canDoLines(growth: PlayGrowth): string[] {
   return lines.slice(0, 3)
 }
 
-export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null }) {
+/** 「다음 놀이 1번」이 갈 곳을 받지 못했을 때 가는 곳: 아이 놀이 홈(추천 놀이 타일이 있는 곳) */
+export const KIDS_PLAY_ROUTE = '/kids'
+
+export function PlayGrowthTree({ growth, childId, levelOrder, onNextPlay, nextPlayHref }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; onNextPlay?: () => void; nextPlayHref?: string }) {
   const { known, next, previous } = growth.words
   const span = Math.max(1, next - previous)
   const ladder = Math.min(100, Math.round(((known - previous) / span) * 100))
@@ -88,7 +132,14 @@ export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGr
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
     <div className="play-hub">
     <div className="play-hub-hero">
+    {childId && <GrowthGain childId={childId} growth={growth} />}
     <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} />
+    <div className="play-hub-next">
+      <WeekRing days={growth.daysThisWeek} />
+      {onNextPlay
+        ? <button type="button" className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} onClick={onNextPlay}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</button>
+        : <a className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} href={nextPlayHref ?? KIDS_PLAY_ROUTE}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</a>}
+    </div>
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>
     <ul className="play-growth-branches">
@@ -125,6 +176,7 @@ export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGr
       </>,
       home: <PlayHome growth={growth} childId={childId} companion={companions.active} />,
       garden: <PlayGarden growth={growth} childId={childId} />,
+      market: <PlayMarket growth={growth} childId={childId} companionName={companions.active?.companion.name} />,
       trip: <PlayExpedition growth={growth} childId={childId} companion={companions.active} />,
       museum: <PlayMuseum growth={growth} childId={childId} />,
       event: <>
@@ -356,4 +408,38 @@ export function GrowthCelebration({ childId, growth, levelOrder }: { childId: st
     <ul>{lines.map(line => <li key={line}>{line}</li>)}</ul>
     <button type="button" className="kids-button" onClick={() => setParty(null)}>좋아요!</button>
   </div>
+}
+
+/** 이번 주 N일 고리: 7칸 중 논 날만 채운다. 쉬어도 줄지 않고, 끊김·연속 문구를 쓰지 않는다(주가 바뀌면 새 고리). */
+export function WeekRing({ days }: { days: number }) {
+  const on = Math.max(0, Math.min(7, days))
+  return <div className="play-week-ring" role="img" aria-label={`이번 주 ${on}일 놀았어요`}>
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      {Array.from({ length: 7 }, (_, index) => { const angle = (index / 7) * Math.PI * 2 - Math.PI / 2; return <circle key={index} cx={32 + 24 * Math.cos(angle)} cy={32 + 24 * Math.sin(angle)} r="6" data-on={index < on || undefined} /> })}
+    </svg>
+    <span aria-hidden="true"><b>{on}</b>일</span>
+    <small aria-hidden="true">이번 주</small>
+  </div>
+}
+
+const gainKey = (childId: string) => `everyen-play-growth-gain:${childId}`
+/** 지난 방문 뒤 늘어난 만큼(기능별 누적 횟수 차이)을 돌아왔을 때 한 번 「+3 말하기」 칩으로 나무에 날려 보낸다. 처음 보는 아이는 기준만 잡는다. */
+export function GrowthGain({ childId, growth }: { childId: string; growth: PlayGrowth }) {
+  const [gains, setGains] = useState<{ skill: Skill; n: number }[]>([])
+  useEffect(() => {
+    const now = Object.fromEntries(SKILLS.map(skill => [skill, growth.skills[skill].total])) as Record<Skill, number>
+    let seen: Partial<Record<Skill, number>> | null = null
+    try { const raw = localStorage.getItem(gainKey(childId)); seen = raw ? JSON.parse(raw) : null } catch { seen = null }
+    try { localStorage.setItem(gainKey(childId), JSON.stringify(now)) } catch { /* 저장 못 하면 다음에 다시 보일 뿐 */ }
+    if (!seen) return
+    const found = SKILLS.map(skill => ({ skill, n: now[skill] - Number(seen?.[skill] ?? now[skill]) })).filter(gain => Number.isFinite(gain.n) && gain.n > 0)
+    if (!found.length) return
+    setGains(found)
+    const timer = setTimeout(() => setGains([]), 2600)
+    return () => clearTimeout(timer)
+  }, [childId, growth])
+  if (!gains.length) return null
+  return <ul className="play-growth-gain" role="status" aria-label={`지난번보다 자랐어요: ${gains.map(gain => `${SKILL_VIEW[gain.skill].label} ${gain.n}번`).join(', ')}`}>
+    {gains.map((gain, index) => <li key={gain.skill} data-skill={gain.skill} aria-hidden="true" style={{ '--gain-d': `${index * 160}ms`, '--orb': SKILL_COLOR[gain.skill] } as React.CSSProperties}>+{gain.n} {SKILL_VIEW[gain.skill].label}</li>)}
+  </ul>
 }
