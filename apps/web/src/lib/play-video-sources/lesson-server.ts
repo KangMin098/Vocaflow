@@ -25,6 +25,8 @@ import { mapVideoSourceRow } from './server'
 const TABLE = 'play_open_video_lessons'
 const SOURCES = 'play_video_sources'
 const BUCKET = 'video'
+/** 발행 한 트랜잭션 — supabase/migrations/20261213120000_play_open_video_lesson_publish.sql (service_role 전용) */
+const PUBLISH_FN = 'play_open_video_lesson_publish'
 const COLUMNS = 'id,slug,revision,candidate_id,candidate_rights_sha256,title_ko,media,cues,credits,lesson_sha256,status,created_by,reviewed_by,reviewed_at,review_note,review_evidence,reviewed_lesson_sha256,published_by,published_at,withdrawn_by,withdrawn_at,withdraw_reason,created_at,updated_at'
 const SOURCE_COLUMNS = 'id,source_id,external_id,title,series,url,media_kind,use_mode,duration_sec,license,license_evidence_url,attribution,rights_checks,age_band,kid_fit,v_level,words,status,note,rights_sha256,created_by,reviewed_by,approved_sha256,decision_reason,created_at,updated_at'
 const LIST_LIMIT = 200
@@ -73,6 +75,7 @@ export interface LessonDb {
     insert(row: Row): LessonQuery
     update(patch: Row): LessonQuery
   }
+  rpc(fn: string, args: Row): PromiseLike<DbResult<Row | Row[] | null>>
   storage: {
     from(bucket: string): {
       list(path: string, options: { search: string; limit?: number }): PromiseLike<{ data: LessonStorageFile[] | null; error: unknown }>
@@ -391,10 +394,12 @@ async function assertStoredFile(client: LessonDb, path: string, bytes: number | 
 /**
  * 발행 — 검수 통과에서만. 발행 순간에 다시 확인한다:
  *   후보 승인·현재성·권리 지문 결속 / 수업 지문·검수 지문 / 낱말 관문 / 영상·포스터 파일 존재.
- * 같은 slug 의 제공 중 개정은 먼저 철회(자동 사유)한 뒤 이 개정을 제공한다.
- * ⚠️ 두 번의 쓰기다(트랜잭션 아님). 두 번째가 실패하면 앞 개정을 제공 중으로 되돌리기를 시도한다.
+ * 상태 전이는 DB 함수 play_open_video_lesson_publish 한 트랜잭션이다:
+ *   읽은 시점(updated_at) 그대로인지 · 검수 통과·검수 지문 일치를 DB 가 다시 확인하고,
+ *   같은 slug 의 제공 중 개정 철회(자동 사유)와 이 개정 제공을 함께 쓴다 — 하나라도 실패하면 둘 다 되돌아간다.
+ *   (시각은 DB 시계 — clock_timestamp)
  */
-export async function publishLesson(id: string, actorId: string, client: LessonDb = defaultClient(), deps: LessonDeps = {}): Promise<OpenVideoLessonRecord> {
+export async function publishLesson(id: string, actorId: string, client: LessonDb = defaultClient()): Promise<OpenVideoLessonRecord> {
   assertActor(actorId)
   assertId(id)
   const current = await loadLesson(id, client)
@@ -409,22 +414,23 @@ export async function publishLesson(id: string, actorId: string, client: LessonD
   await assertStoredFile(client, current.media.path, current.media.bytes, '영상')
   await assertStoredFile(client, current.media.poster.path, null, '포스터')
 
-  const live = await client.from(TABLE).select(COLUMNS).eq('slug', current.slug).eq('status', 'published')
-  if (live.error || !Array.isArray(live.data)) throw new LessonStoreError('제공 중인 개정을 읽지 못했습니다.')
-  const replaced: OpenVideoLessonRecord[] = []
-  for (const row of live.data.map(mapLessonRow).filter(r => r.id !== current.id)) {
-    replaced.push(await guardedUpdate(row, { status: 'withdrawn', withdrawn_by: actorId, withdrawn_at: nowIso(deps), withdraw_reason: AUTO_WITHDRAW_REASON, updated_at: nowIso(deps) }, client))
+  const { data, error } = await client.rpc(PUBLISH_FN, {
+    p_id: current.id,
+    p_actor: actorId,
+    p_expected_updated_at: current.updatedAt,
+    p_auto_reason: AUTO_WITHDRAW_REASON,
+  })
+  if (error) {
+    if (error.code === '40001') throw new LessonConflict('다른 작업자가 먼저 고쳤습니다. 새로 읽으세요.')
+    if (error.code === '23505') throw new LessonConflict('같은 수업 ID에 제공 중인 개정이 이미 있습니다. 새로 읽으세요.')
+    if (error.code === 'P0002') throw new LessonNotFound()
+    if (error.code === '22023') throw new Error('검수 통과 상태에서만 제공을 시작합니다.')
+    if (error.code === '23514') throw new Error('저장 규칙에 맞지 않는 값입니다. 검수·발행 기록을 다시 확인하세요.')
+    throw new LessonStoreError('열린 영상 수업을 제공하지 못했습니다(아무것도 바뀌지 않았습니다).')
   }
-  try {
-    return await guardedUpdate(current, { status: 'published', published_by: actorId, published_at: nowIso(deps), updated_at: nowIso(deps) }, client)
-  } catch (error) {
-    for (const row of replaced) {
-      try { await guardedUpdate(row, { status: 'published', withdrawn_by: null, withdrawn_at: null, withdraw_reason: null, updated_at: nowIso(deps) }, client) } catch {
-        throw new LessonStoreError(`새 개정 제공에 실패했고, 앞 개정(r${row.revision})을 제공 중으로 되돌리지 못했습니다. 지금 이 수업은 제공되지 않습니다 — 목록을 새로 읽고 앞 개정을 다시 확인하세요.`)
-      }
-    }
-    throw error
-  }
+  const row = Array.isArray(data) ? data[0] : data
+  if (!row || typeof row !== 'object' || row.id !== current.id || row.status !== 'published') throw new LessonStoreError('제공 결과를 확인하지 못했습니다. 목록을 새로 읽으세요.')
+  return mapLessonRow(row)
 }
 
 /** 제공 중지 — 제공 중에서만, 사유 10~2000자. 행은 지우지 않는다. */

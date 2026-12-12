@@ -1,0 +1,212 @@
+{
+  "slug": "ov-gran-dillama",
+  "titleKo": "울타리 너머 덤불이 먹고 싶은 라마",
+  "officialDownload": "https://video.blender.org/download/web-videos/fb70d459-48d2-4db5-adba-813c84f9200a-1080.mp4",
+  "officialWatch": "https://video.blender.org/videos/watch/fb70d459-48d2-4db5-adba-813c84f9200a",
+  "licenseBasis": "영상 자체 끝 화면(공식 1080p 파일 약 142-144s): 「Released under Creative Commons Attribution 3.0 / Blender Foundation - www.caminandes.org」 + CC BY 아이콘 — studio.blender.org/terms-and-conditions「Blender Studio licences」의 'Unless notified otherwise, all digital content (webpages, video, artwork, 3D data) is available under the Creative Commons Attribution 4.0'에서 말하는 별도 고지이므로 이 작품은 CC BY 3.0으로 적는다. Trademarks and logos — including the Blender logo — are copyrighted properties(로고 제외). 크레딧(약 119-128s): 'DIRECTED BY PABLO VAZQUEZ', 'A Blender Institute Production 2013'. 프로젝트 페이지 studio.blender.org/projects/caminandes-2/ 에는 라이선스·감독 표기 없음(Koro 라마 시리즈 소개만). video.blender.org API licence 값은 'Unknown'(채널 Blender Open Movies, 길이 146s). 2026-12-13 확인.",
+  "candidate": {
+    "sourceId": "blender",
+    "externalId": "blender-caminandes-2",
+    "title": "Caminandes 2: Gran Dillama (2013)",
+    "series": "Caminandes",
+    "url": "https://studio.blender.org/projects/caminandes-2/",
+    "mediaKind": "video",
+    "useMode": "overlay",
+    "durationSec": 146,
+    "license": "CC-BY-3.0",
+    "licenseEvidenceUrl": "https://video.blender.org/videos/watch/fb70d459-48d2-4db5-adba-813c84f9200a",
+    "attribution": "“Caminandes 2: Gran Dillama” (2013), directed by Pablo Vazquez. (CC) Blender Foundation | studio.blender.org (https://studio.blender.org/projects/caminandes-2/). License: CC BY 3.0 (creativecommons.org/licenses/by/3.0). Changes: re-encoded to 720p; English captions and word quiz added by everyEn Play.",
+    "ageBand": "kids",
+    "kidFit": "fit",
+    "vLevel": 0,
+    "words": [
+      "big",
+      "black",
+      "blue",
+      "brown",
+      "down",
+      "eat",
+      "face",
+      "green",
+      "head",
+      "mouth",
+      "sit",
+      "sun",
+      "up"
+    ]
+  },
+  "producerPrecheck": {
+    "framesChecked": 616,
+    "intervalSec": 1,
+    "concerns": [
+      "47-53s: the llama runs at a new electric fence, gets a blue spark shock and lands sitting in the dust, dazed (slapstick, no injury shown)",
+      "54-55s: a small blue spark on the llama's nose when it touches the wire",
+      "61-75s: a second jump onto the electric fence; big blue sparks throw the llama back twice; it lies dazed on the sand with a little smoke (cartoon, gets up later)",
+      "87-88s: flash of blue electric light on the llama's face, then a fast 'zoom out' to space (earth, sun, moon)",
+      "92-95s: night; the whole llama glows inside a big blue lightning field at the fence and flails (bright flashing light, cartoon electrocution; no skeleton, no blood) — the most intense moment",
+      "95-101s: the llama shoots up into the night sky as a smoke trail and falls back to the ground",
+      "102-110s: the llama's fur is now singed brown and fluffy; it stands up dazed (comic, no wounds)",
+      "110.5-111s: a blue spark from its mouth sets the small bush on fire for a moment; the bush turns black",
+      "Safety note for review: the core gag is an electric fence hurting the llama again and again; kids should not copy touching fences",
+      "133-141s: the camera shows a big field of blue berries and a rainbow behind the rocks (calm, happy ending image)"
+    ],
+    "violenceOrFear": "mild",
+    "logosOrText": "'Caminandes' title text over the desert at about 2-10s; credits 119-129s (staff names, 'A Blender Institute Production 2013', pre-sale sponsor list, 'Special thanks to Render Street' logo); black end card about 141-146s with CC BY icons, 'Released under Creative Commons Attribution 3.0 / Blender Foundation - www.caminandes.org' and a small Blender logo. No other on-screen text.",
+    "verdict": "fit",
+    "notes": "Checked from sampled frames only (every 1 s for the whole film, 0.25 s steps for about 108 s of it, and single frames at every cue start and stop frame); audio was not reviewed. Wordless Chuck Jones-style slapstick: Koro the llama wants a green bush on the other side of an electric fence; every try ends in a cartoon shock, the biggest one launches him into the sky; he lands singed brown, sits by the fence, and the camera then shows a big berry field with a rainbow. Peril is cartoonish and nobody is hurt on screen, but the repeated electric shocks (esp. 92-95s glowing flash) should be weighed by the independent reviewer. Stops sit on still shots (head down at the grass, sitting after the first shock, sun in space, sitting singed, blue berries) and avoid the shock frames. Cues avoid the title (to 10s), credits (118.75-130.25s) and end card (141.2s+)."
+  },
+  "cues": [
+    {
+      "id": "c1",
+      "atSec": 12,
+      "endSec": 14.4,
+      "caption": "The llama puts his head down to eat.",
+      "words": [
+        "head",
+        "down",
+        "eat"
+      ],
+      "stop": {
+        "prompt": "라마는 무엇을 하고 있어요?",
+        "choices": [
+          "eat",
+          "sleep",
+          "run"
+        ],
+        "answer": "eat"
+      }
+    },
+    {
+      "id": "c2",
+      "atSec": 14.75,
+      "endSec": 18,
+      "caption": "The llama has big eyes and dry grass in his mouth.",
+      "words": [
+        "big",
+        "mouth"
+      ]
+    },
+    {
+      "id": "c3",
+      "atSec": 20.75,
+      "endSec": 22.75,
+      "caption": "The llama jumps up over the old fence.",
+      "words": [
+        "up"
+      ]
+    },
+    {
+      "id": "c4",
+      "atSec": 33.75,
+      "endSec": 36.6,
+      "caption": "A green bush grows in the sand.",
+      "words": [
+        "green"
+      ]
+    },
+    {
+      "id": "c5",
+      "atSec": 50,
+      "endSec": 52.4,
+      "caption": "Zap! Now the llama has to sit down.",
+      "words": [
+        "sit",
+        "down"
+      ],
+      "stop": {
+        "prompt": "라마는 무엇을 하고 있어요?",
+        "choices": [
+          "run",
+          "sit",
+          "eat"
+        ],
+        "answer": "sit"
+      }
+    },
+    {
+      "id": "c6",
+      "atSec": 55.25,
+      "endSec": 58.25,
+      "caption": "The llama puts his face up to the wire.",
+      "words": [
+        "face",
+        "up"
+      ]
+    },
+    {
+      "id": "c7",
+      "atSec": 66,
+      "endSec": 74.5,
+      "caption": "The llama lies down on the sand.",
+      "words": [
+        "down"
+      ]
+    },
+    {
+      "id": "c8",
+      "atSec": 88.75,
+      "endSec": 91,
+      "caption": "A big sun shines in the black sky.",
+      "words": [
+        "big",
+        "sun",
+        "black"
+      ],
+      "stop": {
+        "prompt": "무엇이 보여요?",
+        "choices": [
+          "tree",
+          "sun",
+          "cat"
+        ],
+        "answer": "sun"
+      }
+    },
+    {
+      "id": "c9",
+      "atSec": 111.5,
+      "endSec": 114.5,
+      "caption": "The brown llama sits by the fence.",
+      "words": [
+        "brown"
+      ],
+      "stop": {
+        "prompt": "라마는 지금 무슨 색이에요?",
+        "choices": [
+          "pink",
+          "green",
+          "brown"
+        ],
+        "answer": "brown"
+      }
+    },
+    {
+      "id": "c10",
+      "atSec": 134,
+      "endSec": 135.6,
+      "caption": "Blue berries grow on a green bush.",
+      "words": [
+        "blue",
+        "green"
+      ],
+      "stop": {
+        "prompt": "열매는 무슨 색이에요?",
+        "choices": [
+          "red",
+          "blue",
+          "yellow"
+        ],
+        "answer": "blue"
+      }
+    },
+    {
+      "id": "c11",
+      "atSec": 136,
+      "endSec": 140.9,
+      "caption": "A rainbow is up in the sky.",
+      "words": [
+        "up"
+      ]
+    }
+  ]
+}

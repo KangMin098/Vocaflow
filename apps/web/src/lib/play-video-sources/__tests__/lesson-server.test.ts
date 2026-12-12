@@ -92,7 +92,12 @@ interface FakeOptions {
   beforeUpdate?: (tables: Record<string, Row[]>) => void
   files?: Record<string, LessonStorageFile[]>
   listError?: boolean
+  /** 발행 DB 함수가 (상태를 바꾸기 전에) 이 오류로 실패한다 — 트랜잭션이라 아무것도 바뀌지 않는다 */
+  rpcError?: Err
+  beforeRpc?: (tables: Record<string, Row[]>) => void
 }
+/** 가짜 DB 시계(발행 함수의 clock_timestamp) */
+const DB_NOW = '2026-12-13T09:45:00.000Z'
 
 function fakeDb(options: FakeOptions = {}) {
   const tables: Record<string, Row[]> = {
@@ -102,7 +107,7 @@ function fakeDb(options: FakeOptions = {}) {
     shared_dictionary: V0_WORDS.map(word => ({ word, kid_safe: true })),
   }
   const files: Record<string, LessonStorageFile[]> = options.files ?? { 'play-open/ov-daily-dweebs': [{ name: `${SHA_V}.mp4`, metadata: { size: 5_000_000 } }, { name: `${SHA_P}.jpg`, metadata: { size: 1000 } }] }
-  const calls = { inserts: [] as Row[], updates: [] as { table: string; patch: Row; filters: [string, unknown][] }[], selects: [] as { table: string; order?: [string, { ascending: boolean }]; limit?: number }[], lists: [] as [string, { search: string }][] }
+  const calls = { inserts: [] as Row[], updates: [] as { table: string; patch: Row; filters: [string, unknown][] }[], selects: [] as { table: string; order?: [string, { ascending: boolean }]; limit?: number }[], lists: [] as [string, { search: string }][], rpcs: [] as { fn: string; args: Row }[] }
   let seq = 0, updateCount = 0
   const match = (row: Row, filters: [string, unknown][]) => filters.every(([c, v]) => Array.isArray(v) ? v.includes(row[c]) : row[c] === v)
   function query(table: string, kind: 'select' | 'insert' | 'update', payload?: Row): LessonQuery {
@@ -147,8 +152,26 @@ function fakeDb(options: FakeOptions = {}) {
     }
     return q
   }
+  /** play_open_video_lesson_publish 흉내 — 확인을 모두 마친 뒤에만 두 행을 함께 바꾼다(전부 아니면 전무). */
+  async function rpc(fn: string, args: Row): Promise<{ data: Row | null; error: Err | null }> {
+    calls.rpcs.push({ fn, args: structuredClone(args) })
+    if (fn !== 'play_open_video_lesson_publish') throw new Error(`unexpected rpc ${fn}`)
+    options.beforeRpc?.(tables)
+    if (options.rpcError) return { data: null, error: options.rpcError }
+    const rows = tables.play_open_video_lessons
+    const cur = rows.find(r => r.id === args.p_id)
+    if (!cur) return { data: null, error: { code: 'P0002', message: 'lesson not found' } }
+    if (cur.updated_at !== args.p_expected_updated_at) return { data: null, error: { code: '40001', message: 'stale lesson' } }
+    if (cur.status !== 'approved' || cur.reviewed_lesson_sha256 !== cur.lesson_sha256) return { data: null, error: { code: '22023', message: 'lesson is not approved' } }
+    for (const r of rows.filter(r => r.slug === cur.slug && r.status === 'published' && r.id !== cur.id)) {
+      Object.assign(r, { status: 'withdrawn', withdrawn_by: args.p_actor, withdrawn_at: DB_NOW, withdraw_reason: args.p_auto_reason, updated_at: DB_NOW })
+    }
+    Object.assign(cur, { status: 'published', published_by: args.p_actor, published_at: DB_NOW, updated_at: DB_NOW })
+    return { data: structuredClone(cur), error: null }
+  }
   const client: LessonDb = {
     from: table => ({ select: () => query(table, 'select'), insert: row => query(table, 'insert', row), update: patch => query(table, 'update', patch) }),
+    rpc,
     storage: {
       from: bucket => {
         if (bucket !== 'video') throw new Error(`unexpected bucket ${bucket}`)
@@ -350,18 +373,21 @@ describe('publishLesson', () => {
   it('re-checks everything and publishes an approved lesson', async () => {
     const db = fakeDb()
     const lesson = await approved(db)
-    const out = await publishLesson(lesson.id, PUBLISHER, db.client, fixedNow)
-    expect(out).toMatchObject({ status: 'published', publishedBy: PUBLISHER, publishedAt: '2026-12-13T09:30:00.000Z' })
+    const out = await publishLesson(lesson.id, PUBLISHER, db.client)
+    expect(out).toMatchObject({ status: 'published', publishedBy: PUBLISHER, publishedAt: DB_NOW })
     expect(db.calls.lists).toEqual([['play-open/ov-daily-dweebs', { search: `${SHA_V}.mp4`, limit: 10 }], ['play-open/ov-daily-dweebs', { search: `${SHA_P}.jpg`, limit: 10 }]])
+    // 상태 전이는 DB 함수 한 번 — 직접 update 로 제공 상태를 쓰지 않는다
+    expect(db.calls.rpcs).toEqual([{ fn: 'play_open_video_lesson_publish', args: { p_id: lesson.id, p_actor: PUBLISHER, p_expected_updated_at: lesson.updatedAt, p_auto_reason: AUTO_WITHDRAW_REASON } }])
+    expect(db.calls.updates.some(u => u.patch.status === 'published')).toBe(false)
   })
 
   it('withdraws the previously published revision of the same slug before publishing', async () => {
     const db = fakeDb()
     const first = await approved(db)
-    await publishLesson(first.id, PUBLISHER, db.client, fixedNow)
+    await publishLesson(first.id, PUBLISHER, db.client)
     const second = await created(db, draft(d => { d.cues[1].caption = 'A big rabbit hops.'; d.cues[1].words = ['big', 'rabbit'] }))
     await reviewLesson(second.id, 'approve', REVIEWER, NOTE, EVIDENCE, db.client, fixedNow)
-    const out = await publishLesson(second.id, PUBLISHER, db.client, fixedNow)
+    const out = await publishLesson(second.id, PUBLISHER, db.client)
     expect(out.status).toBe('published')
     const old = db.lessons().find(r => r.id === first.id)!
     expect(old).toMatchObject({ status: 'withdrawn', withdrawn_by: PUBLISHER, withdraw_reason: AUTO_WITHDRAW_REASON })
@@ -369,46 +395,59 @@ describe('publishLesson', () => {
     expect(db.lessons().filter(r => r.status === 'published').map(r => r.id)).toEqual([second.id])
   })
 
-  it('restores the previous revision when the new publish write fails', async () => {
+  it('a failed publish transaction leaves the previously published revision serving', async () => {
     const options: FakeOptions = {}
     const db = fakeDb(options)
     const first = await approved(db)
-    await publishLesson(first.id, PUBLISHER, db.client, fixedNow)
+    await publishLesson(first.id, PUBLISHER, db.client)
     const second = await created(db)
     await reviewLesson(second.id, 'approve', REVIEWER, NOTE, EVIDENCE, db.client, fixedNow)
-    const before = db.calls.updates.length
-    options.failUpdate = n => n === before + 2 // ① 앞 개정 중지 성공 ② 새 개정 제공 실패 ③ 되돌리기
-    await expect(publishLesson(second.id, PUBLISHER, db.client, fixedNow)).rejects.toBeInstanceOf(LessonStoreError)
-    expect(db.calls.updates).toHaveLength(before + 3)
-    expect(db.lessons().find(r => r.id === first.id)).toMatchObject({ status: 'published', withdrawn_by: null, withdrawn_at: null, withdraw_reason: null })
+    options.rpcError = { code: 'XX000', message: 'boom' }
+    await expect(publishLesson(second.id, PUBLISHER, db.client)).rejects.toThrow('아무것도 바뀌지 않았습니다')
+    expect(db.lessons().find(r => r.id === first.id)).toMatchObject({ status: 'published', withdrawn_by: null, withdraw_reason: null })
     expect(db.lessons().find(r => r.id === second.id)!.status).toBe('approved')
   })
 
-  it('reports a failed rollback loudly (the slug is then not served)', async () => {
-    const options: FakeOptions = {}
-    const db = fakeDb(options)
-    const first = await approved(db)
-    await publishLesson(first.id, PUBLISHER, db.client, fixedNow)
-    const second = await created(db)
-    await reviewLesson(second.id, 'approve', REVIEWER, NOTE, EVIDENCE, db.client, fixedNow)
-    const before = db.calls.updates.length
-    options.failUpdate = n => n > before + 1
-    await expect(publishLesson(second.id, PUBLISHER, db.client, fixedNow)).rejects.toThrow('앞 개정(r1)을 제공 중으로 되돌리지 못했습니다')
-    expect(db.lessons().filter(r => r.status === 'published')).toHaveLength(0)
+  it('maps DB function errors: stale read → conflict, unique race → conflict, gone → not found, not approved', async () => {
+    const raced = fakeDb({ beforeRpc: tables => { tables.play_open_video_lessons[0].updated_at = '2026-12-13T10:00:00.000Z' } })
+    const a = await approved(raced)
+    await expect(publishLesson(a.id, PUBLISHER, raced.client)).rejects.toBeInstanceOf(LessonConflict)
+    expect(raced.lessons()[0].status).toBe('approved')
+
+    const unique = fakeDb({ rpcError: { code: '23505', message: 'dup' } })
+    const b = await approved(unique)
+    await expect(publishLesson(b.id, PUBLISHER, unique.client)).rejects.toBeInstanceOf(LessonConflict)
+
+    const gone = fakeDb({ beforeRpc: tables => { tables.play_open_video_lessons.length = 0 } })
+    const c = await approved(gone)
+    await expect(publishLesson(c.id, PUBLISHER, gone.client)).rejects.toBeInstanceOf(LessonNotFound)
+
+    const flipped = fakeDb({ beforeRpc: tables => { tables.play_open_video_lessons[0].status = 'rejected' } })
+    const d = await approved(flipped)
+    await expect(publishLesson(d.id, PUBLISHER, flipped.client)).rejects.toThrow('검수 통과 상태에서만')
+  })
+
+  it('refuses a DB function result that is not this lesson in published state', async () => {
+    const db = fakeDb()
+    const lesson = await approved(db)
+    const real = db.client.rpc
+    db.client.rpc = async () => ({ data: { id: lesson.id, status: 'approved' }, error: null })
+    await expect(publishLesson(lesson.id, PUBLISHER, db.client)).rejects.toBeInstanceOf(LessonStoreError)
+    db.client.rpc = real
   })
 
   it('refuses when the candidate was edited after approval (re-opened or re-approved with new rights)', async () => {
     const reopened = fakeDb()
     const a = await approved(reopened)
     Object.assign(reopened.tables.play_video_sources[0], { status: 'candidate', approved_sha256: null })
-    await expect(publishLesson(a.id, PUBLISHER, reopened.client, fixedNow)).rejects.toThrow('승인 상태가 아님')
+    await expect(publishLesson(a.id, PUBLISHER, reopened.client)).rejects.toThrow('승인 상태가 아님')
 
     const reapproved = fakeDb()
     const b = await approved(reapproved)
     const edited = candidateRow(CANDIDATE, { words: ['dog', 'cat'] })
     reapproved.tables.play_video_sources = [edited]
     expect(edited.rights_sha256).not.toBe(b.candidateRightsSha256)
-    await expect(publishLesson(b.id, PUBLISHER, reapproved.client, fixedNow)).rejects.toThrow('수업을 만든 뒤 후보 권리 내용이 바뀜')
+    await expect(publishLesson(b.id, PUBLISHER, reapproved.client)).rejects.toThrow('수업을 만든 뒤 후보 권리 내용이 바뀜')
     expect(reapproved.lessons()[0].status).toBe('approved')
   })
 
@@ -416,33 +455,33 @@ describe('publishLesson', () => {
     const db = fakeDb()
     const lesson = await approved(db)
     db.tables.dictionary_kid_core = db.tables.dictionary_kid_core.map(r => (r.word === 'ball' ? { ...r, kid_v_level: 2 } : r))
-    await expect(publishLesson(lesson.id, PUBLISHER, db.client, fixedNow)).rejects.toThrow('V0 핵심 사전에 없음: ball')
+    await expect(publishLesson(lesson.id, PUBLISHER, db.client)).rejects.toThrow('V0 핵심 사전에 없음: ball')
   })
 
   it('requires the video and poster files in the video bucket (size checked for video)', async () => {
     const noVideo = fakeDb({ files: { 'play-open/ov-daily-dweebs': [{ name: `${SHA_P}.jpg` }] } })
     const a = await approved(noVideo)
-    await expect(publishLesson(a.id, PUBLISHER, noVideo.client, fixedNow)).rejects.toThrow('영상 파일이 저장소에 없습니다')
+    await expect(publishLesson(a.id, PUBLISHER, noVideo.client)).rejects.toThrow('영상 파일이 저장소에 없습니다')
     const noPoster = fakeDb({ files: { 'play-open/ov-daily-dweebs': [{ name: `${SHA_V}.mp4`, metadata: { size: 5_000_000 } }] } })
     const b = await approved(noPoster)
-    await expect(publishLesson(b.id, PUBLISHER, noPoster.client, fixedNow)).rejects.toThrow('포스터 파일이 저장소에 없습니다')
+    await expect(publishLesson(b.id, PUBLISHER, noPoster.client)).rejects.toThrow('포스터 파일이 저장소에 없습니다')
     const wrongSize = fakeDb({ files: { 'play-open/ov-daily-dweebs': [{ name: `${SHA_V}.mp4`, metadata: { size: 4 } }, { name: `${SHA_P}.jpg` }] } })
     const c = await approved(wrongSize)
-    await expect(publishLesson(c.id, PUBLISHER, wrongSize.client, fixedNow)).rejects.toThrow('영상 파일 크기가 기록과 다릅니다')
+    await expect(publishLesson(c.id, PUBLISHER, wrongSize.client)).rejects.toThrow('영상 파일 크기가 기록과 다릅니다')
     const down = fakeDb({ listError: true })
     const d = await approved(down)
-    await expect(publishLesson(d.id, PUBLISHER, down.client, fixedNow)).rejects.toBeInstanceOf(LessonStoreError)
+    await expect(publishLesson(d.id, PUBLISHER, down.client)).rejects.toBeInstanceOf(LessonStoreError)
     for (const db of [noVideo, noPoster, wrongSize, down]) expect(db.lessons()[0].status).toBe('approved')
   })
 
   it('only publishes approved lessons whose review is bound to the current fingerprint', async () => {
     const db = fakeDb()
     const inReview = await created(db)
-    await expect(publishLesson(inReview.id, PUBLISHER, db.client, fixedNow)).rejects.toThrow('검수 통과 상태에서만')
+    await expect(publishLesson(inReview.id, PUBLISHER, db.client)).rejects.toThrow('검수 통과 상태에서만')
     const other = fakeDb()
     const lesson = await approved(other)
     other.lessons()[0].reviewed_lesson_sha256 = 'f'.repeat(64)
-    await expect(publishLesson(lesson.id, PUBLISHER, other.client, fixedNow)).rejects.toBeInstanceOf(LessonIntegrityError)
+    await expect(publishLesson(lesson.id, PUBLISHER, other.client)).rejects.toBeInstanceOf(LessonIntegrityError)
   })
 })
 
@@ -451,7 +490,7 @@ describe('withdrawLesson', () => {
     const db = fakeDb()
     const lesson = await approved(db)
     await expect(withdrawLesson(lesson.id, PUBLISHER, '자막 오류를 발견했습니다.', db.client, fixedNow)).rejects.toThrow('제공 중인 수업만')
-    await publishLesson(lesson.id, PUBLISHER, db.client, fixedNow)
+    await publishLesson(lesson.id, PUBLISHER, db.client)
     await expect(withdrawLesson(lesson.id, PUBLISHER, '짧다', db.client, fixedNow)).rejects.toThrow('중지 사유은(는) 10~2000자')
     const out = await withdrawLesson(lesson.id, PUBLISHER, '  자막 오류를 발견했습니다.  ', db.client, fixedNow)
     expect(out).toMatchObject({ status: 'withdrawn', withdrawnBy: PUBLISHER, withdrawReason: '자막 오류를 발견했습니다.', publishedBy: PUBLISHER })
@@ -474,7 +513,7 @@ describe('listPublishedOpenVideoLessons', () => {
   async function publishedDb() {
     const db = fakeDb()
     const lesson = await approved(db)
-    await publishLesson(lesson.id, PUBLISHER, db.client, fixedNow)
+    await publishLesson(lesson.id, PUBLISHER, db.client)
     return { db, lesson }
   }
 

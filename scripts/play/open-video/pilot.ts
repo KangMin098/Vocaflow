@@ -158,7 +158,12 @@ async function main() {
     const review = codexReview()
     const c = review.candidate
     assert(c.verdict === 'approve' && c.kidFit === 'fit' && c.violenceOrFear !== 'significant', `Codex 후보 판정이 승인 조건이 아닙니다(verdict ${c.verdict} · kidFit ${c.kidFit} · violence ${c.violenceOrFear})`)
-    const reason = `AI 독립 검수(ai_review · codex · 세션 ${review.reviewer_session}) 후보 승인 — 프레임 표본 ${review.framesChecked}칸 확인, 폭력·공포 ${c.violenceOrFear}, 음성 미확인. 권리: Blender Studio 약관 CC BY 4.0 · 로고 제외 · 엔딩 크레디트 유지. 사람 검수 아님.`
+    // 제작 점검이 표시한 민감 구간(producerPrecheck.focus "a-b:이름")은 검수자가 촘촘한 프레임으로 실제로 봐야 승인 근거가 된다.
+    const wanted: string[] = Array.isArray(pilot.producerPrecheck?.focus) ? pilot.producerPrecheck.focus : []
+    const seen: { from: number; to: number }[] = Array.isArray(review.focus) ? review.focus : []
+    const missing = wanted.filter(w => { const [a, b] = w.split(':')[0].split('-').map(Number); return !seen.some(s => s.from <= a && s.to >= b) })
+    assert(missing.length === 0, `Codex 가 제작 점검의 민감 구간을 보지 않았습니다(${missing.join(', ')}) — codex-review.mjs --focus "${wanted.join(',')}" 로 다시 검수하세요`)
+    const reason = `AI 독립 검수(ai_review · codex · 세션 ${review.reviewer_session}) 후보 승인 — 프레임 표본 ${review.framesChecked}칸 확인${seen.length ? `(민감 구간 ${seen.length}곳 촘촘히)` : ''}, 폭력·공포 ${c.violenceOrFear}, 음성 미확인. 권리: ${candidateInput.license} · 로고 제외 · 엔딩 크레디트 유지. 사람 검수 아님.`
     if (!commit) { console.log(JSON.stringify({ plan: 'reviewer: approve candidate', reason })); return }
     const result = await signedIn('REVIEWER', 'admin', async reviewerId => {
       assert(reviewerId !== registered.createdBy, '검수 계정이 제작 계정과 같습니다')

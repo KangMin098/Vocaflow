@@ -68,5 +68,6 @@ pnpm exec tsx --conditions=react-server ../../scripts/play/open-video/pilot.ts a
 
 - `--conditions=react-server` 는 서버 전용 모듈(`server-only`)을 스크립트에서 불러오기 위한 것이다.
 - 계정은 중앙 개발 검수 계정(제작 = curator, 검수 = admin)으로 실제 로그인해 신원·역할을 확인한다. 비밀값은 출력하지 않는다.
+- 민감 장면이 있는 영화는 파일럿 정의 `producerPrecheck.focus`(예: `["196-218:butterfly"]`)에 구간을 적고, 검수 때 `--focus "196-218:butterfly"` 를 넘긴다. 러너가 그 구간을 촘촘한 프레임 장(`focus-NN.jpg`, 구간마다 최대 12칸)으로 더 보여 주고 판정 기록에 구간을 남긴다. 8초 간격 접촉 장은 짧은 장면을 건너뛸 수 있다(Big Buck Bunny 나비 장면이 첫 검수 판정에서 빠졌다). `approve` 는 표시된 구간을 Codex 가 보지 않은 판정을 거부한다. 표시는 위치만 알려 줄 뿐 판정은 검수자가 한다.
 - Codex 판정이 후보 approve·fit, 수업 approve 이고, Codex 가 본 파일 SHA 와 지금 파일 SHA 가 같을 때만 승인·검수 단계가 진행된다. 최신 판정은 `codex-review.json`, 앞 판정은 `codex-review-<시각>.json` 으로 남고 실행 기록은 `codex-runs.jsonl`.
 - 검수는 **AI 검수(ai_review)** 로만 기록한다 — 사람 검수가 아니며 음성은 보지 않는다. 단계 수령증은 `work/<slug>/pilot-<단계>.json`.
