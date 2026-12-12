@@ -11,7 +11,7 @@ import { nextSpecies, speciesArt, speciesForLevel } from '@/lib/play-content/tre
 import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_AT, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
-import { CompanionBook, CompanionPet, useCompanions, WeeklyBox } from './PlayCompanions'
+import { CompanionBook, CompanionPet, useCompanions, WeeklyBox, DayStampBook } from './PlayCompanions'
 import type { CompanionState } from '@/lib/play-content/companions'
 import type { DecorationId } from '@/lib/play-content/decorations'
 import { sfx } from '@/lib/play-content/sfx'
@@ -49,6 +49,7 @@ export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGr
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
     <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} />
     <WeeklyBox growth={growth} childId={childId} />
+    <DayStampBook growth={growth} childId={childId} />
     <CompanionBook growth={growth} states={companions.states} active={companions.active} onPick={companions.pick} equipped={companions.equipped} onToggle={companions.toggle} />
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>

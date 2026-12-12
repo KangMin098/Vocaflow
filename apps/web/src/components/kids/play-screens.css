@@ -1742,3 +1742,19 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 /* 동료 카드 — 다음 단계까지 진척 막대(실제 누적값) */
 .play-companion-meter { display: block; width: 100%; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
 .play-companion-meter > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--cp-color), #ffd23f); transition: width var(--dur-slow, 0.6s) ease-out; }
+
+/* 모험 일지 도장 — 누적 논 날, 등급이 오를수록 도장이 화려해진다 */
+.play-stamps { position: relative; margin-top: 16px; padding: 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.06); }
+.play-stamps h3 { margin: 0 0 10px; font-size: 17px; }
+.play-stamps h3 em { font-style: normal; margin-left: 6px; color: #ffd23f; font-size: 14px; }
+.play-stamp-list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.play-stamp-list li { display: grid; justify-items: center; gap: 4px; }
+.play-stamp-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, 0.3); color: rgba(255, 255, 255, 0.45); }
+.play-stamp-list li[data-got] .play-stamp-mark { border: 0; background: #ff6fa5; color: #fff; rotate: -8deg; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25); }
+.play-stamp-list li[data-got][data-tier='2'] .play-stamp-mark { background: #5ec8ff; box-shadow: 0 0 10px rgba(94, 200, 255, 0.6); }
+.play-stamp-list li[data-got][data-tier='3'] .play-stamp-mark { background: radial-gradient(circle, #fff3b0, #ffb347); color: #6a3d00; box-shadow: 0 0 14px rgba(255, 210, 63, 0.8); }
+.play-stamp-list li[data-got][data-tier='4'] .play-stamp-mark { background: conic-gradient(#ff6fa5, #ffd23f, #5ed6aa, #5ec8ff, #c77dff, #ff6fa5); box-shadow: 0 0 18px rgba(199, 125, 255, 0.8); }
+.play-stamp-list li[data-fresh] .play-stamp-mark { animation: play-stamp-slam 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.play-stamps-note { margin: 10px 0 0; font-size: 14px; opacity: 0.85; }
+@keyframes play-stamp-slam { 0% { transform: scale(2.4); opacity: 0; } 60% { transform: scale(0.9); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .play-stamp-list li[data-fresh] .play-stamp-mark { animation: play-tree-fade 0.5s ease-out; } }

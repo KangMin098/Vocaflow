@@ -34,6 +34,8 @@ export interface PlayGrowth {
   daysThisWeek: number
   /** 최근 4주 추이(오래된 주 → 이번 주): 기능별 활동 수와 듣기 첫 시도 정답률(5개 미만 null). */
   weeks?: GrowthWeek[]
+  /** 지금까지 논 날의 누적 수(연속 아님 — 쉬어도 줄지 않는다) */
+  playDays?: number
 }
 export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null }
 
@@ -50,6 +52,7 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
   const weekStart = today - ((today + 3) % 7)
   const skills = Object.fromEntries(SKILLS.map(skill => [skill, { total: 0, today: 0, week: 0 }])) as Record<Skill, SkillGrowth>
   const days = new Set<number>()
+  const allDays = new Set<number>()
   const listenTries = { week: [0, 0], lastWeek: [0, 0] }
   const weeks = Array.from({ length: TREND_WEEKS }, (_, i) => ({ start: weekStart - 7 * (TREND_WEEKS - 1 - i), skills: { listen: 0, speak: 0, read: 0, write: 0 } as Record<Skill, number>, tries: [0, 0] }))
   for (const receipt of receipts) {
@@ -60,6 +63,7 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
     const growth = skills[skill]
     growth.total++
     if (day === today) growth.today++
+    allDays.add(day)
     if (day >= weekStart) { growth.week++; days.add(day) }
     const bucketWeek = weeks.find(item => day >= item.start && day < item.start + 7)
     if (bucketWeek) { bucketWeek.skills[skill]++; if (skill === 'listen' && receipt.correct !== null) { bucketWeek.tries[1]++; if (receipt.correct && !receipt.assisted) bucketWeek.tries[0]++ } }
@@ -78,6 +82,7 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
     listening: { week: rate(listenTries.week), lastWeek: rate(listenTries.lastWeek) },
     daysThisWeek: days.size,
     weeks: weeks.map(item => ({ start: item.start, skills: item.skills, listening: rate(item.tries) })),
+    playDays: allDays.size,
   }
 }
 

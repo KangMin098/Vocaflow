@@ -3,13 +3,14 @@
 // 애니풍 동료들: 고른 동료가 나무 옆 둥지에 살고(쓰다듬기·변신), 아래 도감에서 동료 고르기·훈련 현황·둥지 꾸미기.
 // 단계·해금은 실제 기록에서만 계산한다(lib/play-content/companions.ts · decorations.ts). 쓰다듬기·꾸미기는 성장에 산입하지 않는다.
 // 설계: docs/vocaflow-2.0/PLAY_GROWTH_EVENTS.md §4
-import { BookOpen, Check, Gift, Heart, Lock } from 'lucide-react'
+import { BookOpen, Check, Gift, Heart, Lock, Stamp } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { AGE_LABEL, COMPANIONS, companionState, type CompanionId, type CompanionState } from '@/lib/play-content/companions'
 import { cleanEquipped, DECORATIONS, decorationStates, MAX_EQUIPPED, ruleText, TIER_NAMES, toggleEquipped, type DecorationId } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
+import { dayStamps } from '@/lib/play-content/play-days'
 import { PlayBurst } from './PlayBurst'
 
 const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [decoration.id, decoration])) as Record<DecorationId, (typeof DECORATIONS)[number]>
@@ -197,5 +198,33 @@ export function WeeklyBox({ growth, childId }: { growth: PlayGrowth; childId?: s
           <img src="/kids/decor-treasure.webp" alt="" aria-hidden="true" draggable={false} />
           <span className="break-keep">{box.ready ? <><Gift size={18} aria-hidden="true" /> 열어 보기</> : <><Lock size={16} aria-hidden="true" /> 이번 주 {box.daysLeft}일 더 놀면 열려요</>}</span>
         </button>}
+  </section>
+}
+
+/** 모험 일지 도장: 누적 논 날(연속 아님)이 문턱에 닿으면 확정 도장. 새 도장은 이 기기에서 한 번 쾅 찍힌다. */
+export function DayStampBook({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
+  const days = growth.playDays ?? 0
+  const { stamps, next, left } = dayStamps(days)
+  const got = stamps.filter(item => item.got).length
+  const [fresh, setFresh] = useState(0)
+  useEffect(() => {
+    if (!childId) return
+    const key = `everyen-play-stamps:${childId}`
+    try {
+      const seen = Number(localStorage.getItem(key) ?? 0)
+      if (got > seen) { localStorage.setItem(key, String(got)); if (seen > 0) { setFresh(got); sfx('stamp') } }
+    } catch { /* 저장소 없음 */ }
+  }, [childId, got])
+  if (days === 0) return null
+  return <section className="play-stamps" aria-labelledby="play-stamps-title">
+    <h3 id="play-stamps-title" className="break-keep">모험 일지 <em>논 날 {days}일</em></h3>
+    <ol className="play-stamp-list">
+      {stamps.map(({ stamp, got: on, tier }, index) => <li key={stamp.at} data-got={on || undefined} data-tier={tier} data-fresh={fresh === index + 1 || undefined} aria-label={on ? `${stamp.name} 도장 — ${stamp.at}일` : `${stamp.name} — 논 날 ${stamp.at}일이면 찍혀요`}>
+        <span className="play-stamp-mark" aria-hidden="true">{on ? <Stamp size={20} /> : <Lock size={14} />}</span>
+        <small className="break-keep">{stamp.at}일</small>
+      </li>)}
+    </ol>
+    <p className="play-stamps-note break-keep">{next ? `「${next.name}」까지 ${left}일 — 쉬어도 줄지 않아요` : '모든 도장을 모았어요!'}</p>
+    {fresh > 0 && <PlayBurst pieces={14} />}
   </section>
 }
