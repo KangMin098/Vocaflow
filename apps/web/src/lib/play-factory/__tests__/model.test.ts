@@ -19,6 +19,14 @@ describe('Play factory authored assembly', () => {
     expect(factoryAssets(result).every(a => a.startsWith('/kids/media/'))).toBe(true)
   })
   it.each([null, {}, { ...spec, vLevel: 1 }, { ...spec, words: ['sun', 'sun'] }, { ...spec, id: '../evil' }, { ...spec, levelOrder: 0 }, { ...spec, words: ['Sun', 'moon'] }, { ...spec, title: '' }, { ...spec, dayPlans: [] }])('rejects invalid specs %#', value => expect(() => parsePlayUnitSpec(value)).toThrow())
+  it('carries an approved open video source ref through assembly into a valid bundle', () => {
+    const id = '3f2b6c1e-8a4d-4e2f-9b1a-0c5d7e9f1a2b'
+    const linked = { ...spec, sourceRefs: [{ kind: 'open_video' as const, id }] }
+    const result = assemblePlayUnit(linked, source)
+    expect(parsePlayUnitSpec(linked).sourceRefs).toEqual([{ kind: 'open_video', id }])
+    expect(validatePlayBundle({ ...result, sourceRefs: [{ kind: 'open_video', id, unitId: result.units[0].id }] }).sourceRefs).toEqual([{ kind: 'open_video', id, unitId: result.units[0].id }])
+    expect(() => validatePlayBundle({ ...result, sourceRefs: [{ kind: 'external_video' as never, id, unitId: result.units[0].id }] })).toThrow()
+  })
   it('requires V0 core membership AND kid_safe, never treats missing as approved', () => {
     expect(() => gatePlayWords(spec, new Set(spec.words), new Set(spec.words))).not.toThrow()
     expect(() => gatePlayWords(spec, new Set(), new Set(spec.words))).toThrow()

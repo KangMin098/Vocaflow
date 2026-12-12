@@ -2,8 +2,9 @@
 import 'server-only'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { brandFingerprint } from '@vocaflow/library-pipeline'
+import { approvalIsCurrent } from '@/lib/play-video-sources/model'
 
-export type PlaySourceKind = 'book' | 'word_set' | 'compose' | 'comic' | 'video' | 'worksheet'
+export type PlaySourceKind = 'book' | 'word_set' | 'compose' | 'comic' | 'video' | 'worksheet' | 'open_video'
 export interface PlaySourceRef { kind: PlaySourceKind; id: string }
 export interface PlayPlatformSource { ref: PlaySourceRef; title: string; status: string; ageBand: string | null; vLevel: number | null; ready: boolean; issues: string[]; qualityScope?: 'book' | 'article' }
 type Row = Record<string, unknown>
@@ -16,6 +17,7 @@ const RULES = {
   comic: {table:'pd_comic_issues', key:'id', columns:'id,title,status,age_band,v_level,pd_basis', v:'v_level'},
   video: {table:'video_jobs', key:'video_id', columns:'video_id,stage,eval_fail,eval_unknown', v:''},
   worksheet: {table:'textbook_volume_renders', key:'band', columns:'brand_fingerprint,volume_title,series,band,status,failed_checks', v:'band'},
+  open_video: {table:'play_video_sources', key:'id', columns:'id,title,status,age_band,v_level,kid_fit,rights_sha256,approved_sha256,license,source_id', v:'v_level'},
 } as const
 
 /** StoryWeaver 레벨 중 Play V0 원천으로 보는 것 — Emergent(카탈로그 '5')·Level 1. */
@@ -33,6 +35,8 @@ export async function resolvePlayPlatformSources(refs: readonly PlaySourceRef[],
     // describes shared print styling and cannot identify an individual volume.
     const worksheet = ref.kind === 'worksheet' ? /^([a-z][a-z0-9-]{0,63}):(0|[1-9]|1[01])$/.exec(ref.id) : null
     if (ref.kind === 'worksheet' && !worksheet) throw new Error('워크시트는 시리즈:V-Level 주소로 연결하세요. 예: everyen-play:0')
+    // play_video_sources.id is a uuid primary key; anything else would only become a failed DB read.
+    if (ref.kind === 'open_video' && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(ref.id)) throw new Error('외부 영상 원천은 승인된 후보 ID(uuid)로 연결하세요.')
     const query = client.from(rule.table).select(rule.columns)
     const result = await (worksheet ? query.eq('series', worksheet[1]).eq('band', Number(worksheet[2])) : query.eq(rule.key, ref.id)).maybeSingle()
     if (result.error) throw new Error(`${ref.kind} 원천 자료 조회에 실패했습니다.`)
@@ -46,7 +50,12 @@ export async function resolvePlayPlatformSources(refs: readonly PlaySourceRef[],
     if (!row) issues.push('원천 ID 없음')
     if (ageBand !== 'kids') issues.push('아이 적합성 판정 필요')
     if (vLevel !== 0) issues.push('V0 판정 필요')
-    if (status !== 'published') issues.push('원천 발행 필요')
+    // An approved open-licensed candidate is the published equivalent; it never needs a separate publication step.
+    if (ref.kind === 'open_video') {
+      if (status !== 'approved') issues.push('영상 원천 승인 필요')
+      else if (!approvalIsCurrent({status:'approved', approvedSha256:typeof row?.approved_sha256 === 'string' ? row.approved_sha256 : null, rightsSha256:String(row?.rights_sha256 ?? '')})) issues.push('승인 후 내용 변경 — 재승인 필요')
+      if (row?.kid_fit !== 'fit') issues.push('아이 적합 판정 필요')
+    } else if (status !== 'published') issues.push('원천 발행 필요')
     if ((ref.kind === 'book' || ref.kind === 'compose') && row?.copyright_safe_in_kr !== true) issues.push('권리 관문 필요')
     if (ref.kind === 'compose' && !row?.compose_batch_id) issues.push('재저작 공정 결과 필요')
     if (ref.kind === 'comic' && !row?.pd_basis) issues.push('권리 근거 필요')

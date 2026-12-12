@@ -44,5 +44,36 @@ describe('platform-owned Play sources',()=>{
     const spec={id:'unit',title:'소리',islandId:'island',levelId:'level',levelOrder:1,vLevel:0,sourceUnitId:'original',words:['sun','moon'],sourceRefs:[{kind:'worksheet',id:'everyen-play:0'}]}
     expect(parsePlayUnitSpec(spec).sourceRefs).toEqual(spec.sourceRefs)
   })
+  describe('approved open-licensed video candidates',()=>{
+    const id='3f2b6c1e-8a4d-4e2f-9b1a-0c5d7e9f1a2b'
+    const sha='a'.repeat(64)
+    const candidate={id,title:'NASA moon footage',status:'approved',age_band:'kids',v_level:0,kid_fit:'fit',rights_sha256:sha,approved_sha256:sha,license:'Public Domain',source_id:'nasa'}
+    const resolve=async(row:unknown)=>(await resolvePlayPlatformSources([{kind:'open_video',id}],db(row)))[0]
+    it('treats a current kids V0 approval as ready and reads only judgement columns',async()=>{
+      const client=db(candidate)
+      expect((await resolvePlayPlatformSources([{kind:'open_video',id}],client))[0]).toMatchObject({ready:true,issues:[],status:'approved',vLevel:0,ageBand:'kids',title:'NASA moon footage'})
+      expect(client.from).toHaveBeenCalledWith('play_video_sources')
+      expect(client.select).toHaveBeenCalledWith('id,title,status,age_band,v_level,kid_fit,rights_sha256,approved_sha256,license,source_id')
+      expect(client.query.eq.mock.calls).toEqual([['id',id]])
+    })
+    it('requires re-approval when rights evidence changed after approval',async()=>{
+      for (const approved_sha256 of ['b'.repeat(64),null]) {const r=await resolve({...candidate,approved_sha256});expect(r.ready).toBe(false);expect(r.issues).toContain('승인 후 내용 변경 — 재승인 필요')}
+    })
+    it.each(['candidate','rights_ok','held','rejected'])('asks for approval rather than publication when status is %s',async status=>{
+      const r=await resolve({...candidate,status,approved_sha256:null});expect(r.ready).toBe(false);expect(r.issues).toContain('영상 원천 승인 필요');expect(r.issues).not.toContain('원천 발행 필요');expect(r.issues).not.toContain('승인 후 내용 변경 — 재승인 필요')
+    })
+    it.each([[{kid_fit:'unjudged'},'아이 적합 판정 필요'],[{kid_fit:'unfit'},'아이 적합 판정 필요'],[{age_band:'teen'},'아이 적합성 판정 필요'],[{v_level:1},'V0 판정 필요'],[{v_level:null},'V0 판정 필요']] as const)('keeps child and V0 gates %j',async(change,issue)=>{
+      const r=await resolve({...candidate,...change});expect(r.ready).toBe(false);expect(r.issues).toContain(issue)
+    })
+    it('blocks a missing candidate',async()=>{expect((await resolve(null)).issues).toEqual(expect.arrayContaining(['원천 ID 없음','영상 원천 승인 필요']))})
+    it.each(['nasa:moon','3f2b6c1e8a4d4e2f9b1a0c5d7e9f1a2b','3f2b6c1e-8a4d-4e2f-9b1a-0c5d7e9f1a2','../3f2b6c1e-8a4d-4e2f-9b1a-0c5d7e9f1a2b'])('rejects non-uuid id %s before DB access',async bad=>{
+      const client=db(candidate);await expect(resolvePlayPlatformSources([{kind:'open_video',id:bad}],client)).rejects.toThrow(/uuid|자료 종류/);expect(client.from).not.toHaveBeenCalled()
+    })
+    it('is an accepted unit-spec source kind',()=>{
+      const spec={id:'unit',title:'달',islandId:'island',levelId:'level',levelOrder:1,vLevel:0,sourceUnitId:'original',words:['sun','moon'],sourceRefs:[{kind:'open_video',id}]}
+      expect(parsePlayUnitSpec(spec).sourceRefs).toEqual([{kind:'open_video',id}])
+      expect(()=>parsePlayUnitSpec({...spec,sourceRefs:[{kind:'external_video',id}]})).toThrow()
+    })
+  })
   it('rechecks source withdrawal on a subsequent assembly',async()=>{expect((await resolvePlayPlatformSources([ref],db(book)))[0].ready).toBe(true);expect((await resolvePlayPlatformSources([ref],db({...book,status:'archived'})))[0].ready).toBe(false)})
 })

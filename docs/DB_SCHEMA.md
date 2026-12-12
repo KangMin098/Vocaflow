@@ -2396,3 +2396,10 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 
 - [SQL 정본](../supabase/migrations/20261209170000_play_review_choice_count.sql) · SHA-256 `d965e4836cc474da26517ffdf6a8763943d141dac917e13be4ca575e3874b119` · MCP `apply_migration` 적용.
 - `play_review_receipts.choice_count smallint NULL CHECK 2~4`: 그 회차 보기 수. 서버 액션이 FSRS 기억 상태로 계산해 기록(클라이언트 값 아님). 기존 행 NULL 유지. 되돌리기: `ALTER TABLE public.play_review_receipts DROP COLUMN choice_count;`
+
+### Play 영상 원천 큐레이션 (2026-12-12 · 개발 DB 적용)
+
+- [SQL 정본](../supabase/migrations/20261212150000_play_video_sources.sql) · SHA-256 `ec27344c09255efc0ff45898100b74deb8e3e4362b51170bb78d647dcb458d52` · 설계 [PLAY_VIDEO_SOURCES](./vocaflow-2.0/PLAY_VIDEO_SOURCES.md).
+- `play_video_sources`: 외부 공개 라이선스 원천 7종(voa·storyweaver·bookdash·nasa·smithsonian·blender·pexels)의 항목별 큐레이션 후보. `source_id`·`external_id`(`UNIQUE`) · `title`·`series` · `url`·`license_evidence_url`(https) · `media_kind`(video·book·image·audio) · `use_mode`(as_is·overlay·remake·footage) · `duration_sec` · `license`·`attribution` · `rights_checks jsonb` · `age_band`·`kid_fit`(unjudged·fit·unfit)·`v_level`(0~11)·`words text[]`(≤20) · `status`(candidate·rights_ok·approved·held·rejected) · `rights_sha256`·`approved_sha256` · `created_by`·`reviewed_by`(auth.users) · `decision_reason`·`note`. 규칙 정본은 `lib/play-video-sources/registry.ts`·`model.ts` 이고 표는 판정 결과와 근거만 담는다. 영상 파일·원문은 저장하지 않는다(주소만).
+- 승인 결속 CHECK `play_video_sources_approval`: `approved` 이면 `reviewed_by <> created_by` · `approved_sha256 = rights_sha256` · `age_band='kids'` · `kid_fit='fit'` · `v_level` 있음 · 낱말 1개 이상. 권리 지문이 바뀌는 수정은 서버가 후보로 되돌린다.
+- RLS on: 활성 admin·curator 만 SELECT, 쓰기는 service_role(`/api/admin/play/video-sources`)만. 학습자 접근 없음. 행 삭제 경로 없음(보류·제외·재개로 상태만 바꾼다). Play 유닛은 `open_video` 원천 종류로 후보 uuid 를 연결하고 플랫폼 원천 관문이 승인 현재성·kids·V0·fit 을 다시 읽는다.

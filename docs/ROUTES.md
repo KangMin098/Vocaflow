@@ -1,5 +1,7 @@
 # Routes Map
 
+Play 영상 원천 큐레이션(2026-12-12): `/admin/video`의 everyEn Play 공정 패널이 `GET/POST/PATCH /api/admin/play/video-sources`를 쓴다. 활성 admin/curator 전용이며 `GET`은 원천 정책·후보 목록·후보별 관문 판정을 반환한다. `POST {input}`은 후보 등록, `PATCH {id,input}`은 내용 수정(권리 지문이 바뀌면 후보로 복귀), `PATCH {id,action,reason?}`은 `screen|approve|hold|reject|reopen` 판정이다. 쓰기는 같은 사이트 요청·실제 로그인 계정·본문 64KiB 이하를 요구하고 등록자의 자기 승인을 거부한다. 응답은 private/no-store다. 파일을 내려받지 않고 주소만 저장한다. 승인 후보는 Play 조립에서 `open_video` 원천으로 연결한다. [설계](./vocaflow-2.0/PLAY_VIDEO_SOURCES.md).
+
 Play 이야기 로컬 발행·제공(2026-12-08): 기존 `/admin/play/story-preview`의 발행 작업대가 `GET /api/admin/play/story-publication?id&revision&briefHash`로 현재 관문·발행/철회 이력을 읽는다. 같은 API의 `POST`는 활성 admin/curator·실제 인증·동일 Origin·실제 16KiB 이하 본문·정확한 키를 요구한다. `publish`는 locator와 `receiptHash,reviewSetHash,previewHashes:{landscape,portrait}`를 현재 파일·독립 검수·양방향 확인·V0/kid_safe에 재결속해 불변 로컬 카탈로그에 저장한다. `withdraw`는 locator와 `publicationHash,reason`으로 20~2000자 근거를 보존하며 삭제하지 않는다. 자료 관문 실패 시에도 기존 발행을 철회할 수 있다. 재시도는 같은 기록을 보존하고 철회한 개정은 다시 발행하지 않는다. 응답은 private/no-store·nosniff이며 DB 꾸러미·운영 배포는 자동 변경하지 않는다.
 
 `GET/HEAD /api/kids/story-media?childId&id&revision&publicationHash&file`는 정상 보호자 계정·선택 자녀 소유권과 가장 높은 활성 발행 개정의 현재 파일·검수·양방향 확인·V0/kid_safe·철회를 확인한다. 정확한 다섯 쿼리와 `file=image|scene-1|scene-2|scene-3|scene-4`만 허용한다. GET은 단일 바이트 범위 206·잘못된 범위 416, HEAD는 Range를 무시한 전체 헤더/빈 본문을 반환하며 private/no-store·nosniff다. 극장·매거진은 같은 서버 목록의 ID·개정·발행 SHA를 사용한다. 최신 개정이 철회·손상되면 이전 개정이나 같은 ID의 정적 이야기로 되돌아가지 않는다.
