@@ -5,7 +5,7 @@
 // 돌아오면 기념품과 영어 엽서 한 장 — 엽서는 앨범에 쌓이기만 한다. 금화를 쓰지 않는다.
 
 import { Lock, Mail, MapPin } from 'lucide-react'
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { CompanionState } from '@/lib/play-content/companions'
 import { chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACES, placeOf, placeUnlock, startTrip, storyLine, TRIP_LENGTH, tripProgress, tripRemaining, type AlbumCard, type PathChoice, type PlaceId, type TripState } from '@/lib/play-content/expedition'
 import type { PlayGrowth } from '@/lib/play-content/growth'
@@ -50,10 +50,22 @@ function branchPath(step: number, choice: 0 | 1): string {
   return `M ${ax} ${ay} Q ${(ax + bx) / 2} ${(ay + by) / 2 + bend} ${bx} ${by}`
 }
 
-function TripMap({ color, progress, art, name, choices }: { color: string; progress: number; art: string | null; name: string; choices: PathChoice[] }) {
+function TripMap({ color, progress, art, name, choices, remain, walk }: { color: string; progress: number; art: string | null; name: string; choices: PathChoice[]; remain: number; walk: number }) {
   const [x, y] = POINTS[Math.min(progress, POINTS.length - 1)]
-  return <svg className="play-trip-map" viewBox="0 0 410 190" role="img" aria-label={`${name} 가는 길 ${progress}/${TRIP_LENGTH}`}>
-    <rect x="0" y="0" width="410" height="190" rx="20" fill="#fff6e3" />
+  const walker = useRef<SVGGElement>(null)
+  // 떠나는 순간: 동료가 점선 길을 따라 목적지까지 걸어가 보고, 지금 걸음 자리로 돌아와 선다.
+  useEffect(() => {
+    const node = walker.current
+    if (!walk || !node || typeof node.animate !== 'function') return
+    const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const frames = reduce
+      ? [{ opacity: 0.3 }, { opacity: 1 }]
+      : [...POINTS, POINTS[Math.min(progress, POINTS.length - 1)]].map(([px, py]) => ({ transform: `translate(${px}px, ${py - 30}px)` }))
+    const run = node.animate(frames, { duration: reduce ? 500 : 3200, easing: 'ease-in-out' })
+    return () => run.cancel()
+  }, [walk]) // eslint-disable-line react-hooks/exhaustive-deps
+  return <svg className="play-trip-map" viewBox="0 -20 410 210" role="img" aria-label={`${name} 가는 길 ${progress}/${TRIP_LENGTH}`}>
+    <rect x="0" y="-20" width="410" height="210" rx="20" fill="#fff6e3" />
     <path d={PATH} fill="none" stroke="#e5d4b0" strokeWidth="14" strokeLinecap="round" />
     <path d={PATH} fill="none" stroke={color} strokeWidth="4" strokeDasharray="2 10" strokeLinecap="round" />
     <circle cx="30" cy="150" r="14" fill="#ffd27a" />
@@ -66,9 +78,15 @@ function TripMap({ color, progress, art, name, choices }: { color: string; progr
         <path className="play-trip-branch-flow" d={branchPath(index + 1, choice)} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" strokeDasharray="6 10" />
       </g>)}
     {POINTS.slice(1, -1).map(([px, py], index) => <circle key={index} cx={px} cy={py} r="5" fill={index < progress ? color : '#fff'} stroke={color} strokeWidth="2" />)}
-    <g className="play-trip-traveller" style={{ transform: `translate(${x}px, ${y - 30}px)` }}>
-      <circle r="24" fill="#fff" stroke={color} strokeWidth="3" />
-      {art ? <image href={art} x="-22" y="-22" width="44" height="44" /> : <circle r="10" fill={color} />}
+    <g ref={walker} className="play-trip-traveller" style={{ transform: `translate(${x}px, ${y - 30}px)` }}>
+      <g className="play-trip-traveller-body">
+        <circle r="24" fill="#fff" stroke={color} strokeWidth="3" />
+        {art ? <image href={art} x="-22" y="-22" width="44" height="44" /> : <circle r="10" fill={color} />}
+      </g>
+      {remain > 0 && <g transform="translate(0 -38)">
+        <rect x="-36" y="-12" width="72" height="22" rx="11" fill="#3a2e1c" />
+        <text y="4" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{`남은 ${remain}걸음`}</text>
+      </g>}
     </g>
   </svg>
 }
@@ -111,7 +129,7 @@ function Landmark({ place, color }: { place: PlaceId; color: string }) {
   return <svg viewBox="0 0 64 60" className="play-isle-art" aria-hidden="true">{body}</svg>
 }
 
-function IslandMap({ growth, canGo, onGo }: { growth: PlayGrowth; canGo: boolean; onGo: (place: PlaceId) => void }) {
+function IslandMap({ growth, canGo, onGo, art, name }: { growth: PlayGrowth; canGo: boolean; onGo: (place: PlaceId) => void; art: string | null; name: string }) {
   return <div className="play-isle">
     <svg className="play-isle-sea" viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">
       <rect width="100" height="62" fill="#bfe6f5" />
@@ -126,42 +144,53 @@ function IslandMap({ growth, canGo, onGo }: { growth: PlayGrowth; canGo: boolean
       const spot = SPOTS[place.id]
       return <button key={place.id} type="button" className="play-isle-spot" data-locked={!lock.open || undefined}
         style={{ left: `${spot.x}%`, top: `${spot.y}%`, ['--trip-color' as string]: place.color }}
-        aria-disabled={!usable} aria-label={lock.open ? `${place.name}: ${place.intro}` : `${place.name} 잠김, ${lock.label} (${lock.have}/${lock.need})`}
+        aria-disabled={!usable} aria-label={lock.open ? `${place.name} 열림, ${canGo ? "보내기" : "첫 놀이 뒤 보낼 수 있어요"}: ${place.intro}` : `${place.name} 잠김, ${lock.label} (${lock.have}/${lock.need})`}
         onClick={() => { if (usable) onGo(place.id) }}>
         <span className="play-isle-pic"><Landmark place={place.id} color={lock.open ? place.color : '#b9b0a2'} />{!lock.open && <Lock className="play-isle-lock" size={18} aria-hidden="true" />}</span>
         <strong className="break-keep">{place.name}</strong>
-        <small className="break-keep">{lock.open ? place.intro : `${lock.label} · ${lock.have}/${lock.need}`}</small>
+        <span className="play-isle-badge" data-state={lock.open ? 'open' : 'locked'}>
+          {lock.open ? '열림' : <><Lock size={13} aria-hidden="true" /> 잠김 {lock.have}/{lock.need}</>}
+        </span>
+        <small className="break-keep">{lock.open ? place.intro : lock.label}</small>
+        {!lock.open && <span className="play-isle-meter" aria-hidden="true"><i style={{ width: `${Math.round(lock.have / Math.max(1, lock.need) * 100)}%` }} /></span>}
+        {lock.open && <span className="play-isle-send" data-off={!canGo || undefined} aria-hidden="true">{canGo ? '보내기' : '첫 놀이 뒤 보내기'}</span>}
       </button>
     })}
+    <div className="play-isle-buddy" aria-hidden="true">
+      <span className="play-isle-buddy-pic">{art ? <img src={art} alt="" width={56} height={56} /> : <MapPin size={26} />}</span>
+      <span className="play-isle-buddy-name break-keep">{name}</span>
+    </div>
   </div>
 }
 
 function AlbumPreview({ album }: { album: AlbumCard[] }) {
-  const recent = [...album].reverse().slice(0, 4)
+  const filled = PLACES.filter(place => album.some(card => card.place === place.id)).length
   return <div className="play-trip-shelf">
-    <p className="play-trip-shelf-title break-keep"><Mail size={16} aria-hidden="true" /> 엽서 앨범</p>
-    {recent.length === 0
-      ? <p className="play-trip-shelf-empty break-keep">아직 엽서가 없어요. 동료가 돌아오면 첫 엽서가 여기 꽂혀요.</p>
-      : <ul aria-label="최근 엽서">{recent.map(card => {
-        const place = placeOf(card.place)
-        return <li key={card.n} style={{ ['--trip-color' as string]: place.color }}>
-          <span className="play-trip-thumb" aria-hidden="true"><Landmark place={card.place} color={place.color} /></span>
-          <span className="break-keep">{place.name}</span>
-        </li>
-      })}</ul>}
+    <p className="play-trip-shelf-title break-keep"><Mail size={16} aria-hidden="true" /> 엽서 앨범 <em>{filled}/{PLACES.length}곳</em></p>
+    <ul aria-label="장소별 엽서 자리">{PLACES.map(place => {
+      const last = [...album].reverse().find(card => card.place === place.id)
+      const count = album.filter(card => card.place === place.id).length
+      return <li key={place.id} data-empty={!last || undefined} style={{ ['--trip-color' as string]: place.color }}>
+        <span className="play-trip-thumb" aria-hidden="true"><Landmark place={place.id} color={last ? place.color : '#cfc6b6'} /></span>
+        <span className="break-keep">{place.name}</span>
+        {last ? <span className="play-trip-shelf-en" lang="en">{last.en}{count > 1 ? ` · ${count}장` : ''}</span>
+          : <span className="play-trip-shelf-wait break-keep">빈 자리</span>}
+      </li>
+    })}</ul>
   </div>
 }
 
 export function PlayExpedition({ growth, childId, companion }: { growth: PlayGrowth; childId?: string; companion: CompanionState | null }) {
   const [state, save] = useTrip(childId)
   const [fresh, setFresh] = useState<AlbumCard | null>(null)
+  const [walk, setWalk] = useState(0)
   if (!childId) return null
   const trip = state.trip
   const progress = trip ? tripProgress(trip, growth) : 0
   const done = trip ? progress >= TRIP_LENGTH : false
   const go = (place: PlaceId) => {
     if (!companion || companion.stage < 1 || !placeUnlock(place, growth).open) return
-    save(startTrip(state, place, companion.companion.id, companion.stage, growth)); sfx('start')
+    save(startTrip(state, place, companion.companion.id, companion.stage, growth)); setWalk(n => n + 1); sfx('start')
   }
   const welcome = () => {
     const result = collectTrip(state, growth)
@@ -172,14 +201,15 @@ export function PlayExpedition({ growth, childId, companion }: { growth: PlayGro
   const remain = trip ? tripRemaining(trip, growth) : null
   const fork = trip ? pendingFork(trip, progress) : null
   const name = companion?.companion.name ?? '동료'
-  const art = companion && trip && companion.companion.id === trip.companionId && companion.companion.hasArt ? `/kids/${companion.companion.art}-${Math.max(1, companion.stage)}.webp` : null
+  const buddyArt = companion && companion.companion.hasArt ? `/kids/${companion.companion.art}-${Math.max(1, companion.stage)}.webp` : null
+  const art = trip && companion?.companion.id === trip.companionId ? buddyArt : null
 
   return <section className="play-trip" aria-labelledby="play-trip-title">
     <h3 id="play-trip-title" className="break-keep">탐험 <em>엽서 {state.album.length}장</em></h3>
     {trip ? <div className="play-trip-now">
       <p className="break-keep">{done ? `${name}이(가) ${placeOf(trip.place).name}에서 돌아왔어요` : `${name}이(가) ${placeOf(trip.place).name}에 가는 중이에요`}</p>
       <p className="play-trip-story break-keep" aria-live="polite">{storyLine(trip.place, progress, name)}</p>
-      <TripMap color={placeOf(trip.place).color} progress={progress} art={art} name={placeOf(trip.place).name} choices={Array.from({ length: TRIP_LENGTH }, (_, i) => trip.choices?.[i] ?? null)} />
+      <TripMap color={placeOf(trip.place).color} progress={progress} art={art} name={placeOf(trip.place).name} choices={Array.from({ length: TRIP_LENGTH }, (_, i) => trip.choices?.[i] ?? null)} remain={remain?.steps ?? 0} walk={walk} />
       {fork !== null && <div className="play-trip-fork" role="group" aria-labelledby="play-trip-fork-title">
         <p id="play-trip-fork-title" className="break-keep">갈림길이에요! 어느 길로 갈까요? <small>어느 길도 좋아요</small></p>
         <div className="play-trip-fork-options">
@@ -198,7 +228,7 @@ export function PlayExpedition({ growth, childId, companion }: { growth: PlayGro
         : <p className="play-trip-hint break-keep">돌아오기까지 <b>{remain?.steps}걸음</b> 남았어요. 놀이 {remain?.plays}번 더, 또는 {remain?.days}일 더 놀면 돌아와요</p>}
     </div> : <div className="play-trip-pick">
       <p className="break-keep">{companion && companion.stage > 0 ? `${name}을(를) 어디로 보내 볼까요? 공부할수록 새 장소가 열려요` : '첫 놀이를 하면 동료가 탐험을 떠날 수 있어요'}</p>
-      <IslandMap growth={growth} canGo={!!companion && companion.stage >= 1} onGo={go} />
+      <IslandMap growth={growth} canGo={!!companion && companion.stage >= 1} onGo={go} art={buddyArt} name={name} />
     </div>}
     {fresh && <div className="play-trip-fresh" role="status"><PostcardView key={fresh.n} card={fresh} fresh /></div>}
     <AlbumPreview album={state.album} />
