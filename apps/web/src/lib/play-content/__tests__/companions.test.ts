@@ -29,7 +29,7 @@ describe('애니풍 동료 — 담당 기능의 실제 놀이(훈련)로만 자�
     expect(companionState(byId('dragon'), growth({ speak: 5, listen: 1 }), 1).stage).toBe(2)
   })
   it('원화가 없는 동료는 장면에 나오지 않는다', () => {
-    const shown = availableCompanions(growth({ speak: 5, listen: 5, read: 5, write: 5 }), 1).map(state => state.companion.id)
+    const shown = availableCompanions(growth({ speak: 5, listen: 5, read: 5, write: 5, known: 5 }), 1).map(state => state.companion.id)
     expect(shown).toEqual(COMPANIONS.filter(companion => companion.hasArt).map(companion => companion.id))
   })
 })
