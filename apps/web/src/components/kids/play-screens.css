@@ -1295,3 +1295,74 @@ html[data-reduced-motion=on] .kids-root .play-growth-stage-now{animation:none!im
 @keyframes play-tree-ribbon{from{transform:translateY(-20px) scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes play-tree-now{50%{transform:scale(1.15)}}
 html[data-reduced-motion=on] .kids-root .play-tree-live *{animation:none!important}
+
+/* 비교 우위 76 — 나무 장면·상시 생기·물 주기·방울 먹이기·단계 진화 연출(은행 앱 키우기 비교) */
+.kids-root .play-tree-stage-box{width:min(100%,640px);height:clamp(300px,36vw,400px);border-radius:32px;overflow:hidden}
+.kids-root .play-tree-sky{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 100%,#4b3f8f 0%,#33306a 45%,#2c2a4a 80%)}
+.kids-root .play-tree-hill{position:absolute;left:-10%;right:-10%;bottom:-38%;height:62%;border-radius:50%;background:radial-gradient(60% 40% at 50% 20%,#8fe36a,#3fae4f 60%,#2b8a43)}
+.kids-root .play-tree-hill i{position:absolute;top:14%;width:14px;height:14px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 4px #ff7fb0}
+.kids-root .play-tree-hill i:nth-child(1){left:22%}
+.kids-root .play-tree-hill i:nth-child(2){left:34%;top:20%;background:#fff;box-shadow:0 0 0 4px #7b3fe4}
+.kids-root .play-tree-hill i:nth-child(3){left:66%;top:20%}
+.kids-root .play-tree-hill i:nth-child(4){left:78%;background:#fff;box-shadow:0 0 0 4px #2f80ed}
+.kids-root .play-tree-hill i:nth-child(5){left:52%;top:30%;background:#ff8a1f;box-shadow:0 0 0 4px #ffd23f}
+.kids-root .play-tree-live:not([data-stage="4"]):not([data-stage="5"]) .play-tree-hill i:nth-child(n+3){display:none}
+.kids-root .play-tree-tap{align-self:end;margin-bottom:6%}
+.kids-root .play-tree-tap .play-growth-stage-now{height:clamp(220px,28vw,300px)}
+.kids-root .play-tree-petals{position:absolute;inset:0;pointer-events:none}
+.kids-root .play-tree-petals i{position:absolute;left:var(--pt-x);top:-20px;width:12px;height:12px;border-radius:60% 0;background:#ff9ec4;opacity:.8}
+.kids-root .play-tree-pip{position:absolute;z-index:2;left:14%;bottom:6%;height:clamp(96px,11vw,130px);width:auto;transform-origin:50% 100%}
+.kids-root .play-tree-rain{position:absolute;inset:0;pointer-events:none;z-index:3}
+.kids-root .play-tree-rain i{position:absolute;left:var(--rain-x);top:8%;width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#5ec8ff;box-shadow:inset -3px -3px 0 #2f80ed;opacity:0}
+.kids-root .play-tree-orbs{pointer-events:none}
+.kids-root .play-tree-orbs li{background:none;box-shadow:none;width:auto;height:auto;opacity:1;pointer-events:auto}
+.kids-root .play-tree-orbs button{position:relative;display:grid;place-items:center;width:60px;height:60px;border:0;border-radius:50%;background:var(--orb);color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25),0 0 0 4px rgba(255,255,255,.18);opacity:.45}
+.kids-root .play-tree-orbs li[data-on] button{opacity:1;box-shadow:0 5px 0 rgba(0,0,0,.25),0 0 0 5px #fff,0 0 24px 8px var(--orb)}
+.kids-root .play-tree-orbs button:focus-visible{outline:4px solid #ffc93c;outline-offset:4px}
+.kids-root .play-tree-orbs button:disabled{cursor:default}
+.kids-root .play-tree-orbs li[data-fed] button{opacity:0;transform:translate(var(--fly-x,0),var(--fly-y,0)) scale(.2);transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s}
+.kids-root .play-tree-orbs li:nth-child(1){--fly-x:180px;--fly-y:90px}
+.kids-root .play-tree-orbs li:nth-child(2){--fly-x:-180px;--fly-y:90px}
+.kids-root .play-tree-orbs li:nth-child(3){--fly-x:160px;--fly-y:-40px;left:6%;bottom:auto;top:52%}
+.kids-root .play-tree-orbs li:nth-child(4){--fly-x:-160px;--fly-y:-40px;right:6%;bottom:auto;top:52%}
+.kids-root .play-tree-care{display:flex;align-items:center;gap:14px;width:min(100%,640px)}
+.kids-root .play-tree-gauge{position:relative;flex:1;height:52px;border-radius:999px;background:#3a3760;overflow:hidden}
+.kids-root .play-tree-gauge>span{position:absolute;inset:0 auto 0 0;width:var(--gauge);border-radius:999px;background:linear-gradient(90deg,#22b573,#8fe36a)}
+.kids-root .play-tree-gauge p{position:relative;margin:0;line-height:52px;text-align:center;color:#fff;font-size:20px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.kids-root .play-tree-gauge b{color:#ffe066}
+.kids-root .play-tree-water{display:inline-flex;align-items:center;gap:8px;min-height:64px;padding:0 24px;border:0;border-radius:999px;background:#2f80ed;color:#fff;font-size:22px;font-weight:900;box-shadow:0 6px 0 #1b5fbf;cursor:pointer}
+.kids-root .play-tree-water:disabled{background:#4b4878;box-shadow:0 6px 0 #34325a;cursor:default}
+.kids-root .play-tree-water:focus-visible{outline:4px solid #ffc93c;outline-offset:4px}
+.kids-root .play-tree-live[data-watered] .play-tree-water{background:#22b573;box-shadow:0 6px 0 #178a55}
+.kids-root .play-tree-live[data-watered] .play-tree-hill{filter:saturate(1.3) brightness(1.08)}
+.kids-root .play-growth-more{width:min(100%,720px);margin:10px auto 0}
+.kids-root .play-growth-more>summary{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:#3a3760;color:#fff;font-size:18px;font-weight:800;cursor:pointer;list-style:none}
+.kids-root .play-growth-more>summary:focus-visible{outline:4px solid #ffc93c;outline-offset:4px}
+.kids-root .play-growth-more[open]>summary{margin-bottom:12px}
+.kids-root .play-growth-party{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,#4b3f8f,#1d1b35 75%);color:#fff;text-align:center;overflow:hidden}
+.kids-root .play-growth-party-rays{position:absolute;width:140vmax;height:140vmax;background:repeating-conic-gradient(rgba(255,214,90,.18) 0 8deg,transparent 8deg 20deg)}
+.kids-root .play-growth-party-tree{position:relative;height:min(46vh,360px);width:auto;filter:drop-shadow(0 0 30px rgba(255,214,90,.7))}
+.kids-root .play-growth-party ul{position:relative;margin:0;padding:0;list-style:none;font-size:24px;font-weight:900}
+@media(prefers-reduced-motion:no-preference){
+  .kids-root .play-tree-tap .play-growth-stage-now{animation:play-tree-breathe 3.2s ease-in-out infinite}
+  .kids-root .play-tree-live[data-grew] .play-tree-tap .play-growth-stage-now{animation:play-tree-pop .9s cubic-bezier(.2,.9,.3,1.4) both,play-tree-breathe 3.2s ease-in-out .9s infinite}
+  .kids-root .play-tree-tap[data-shake] .play-growth-stage-now{animation:play-tree-shake .8s ease-in-out}
+  .kids-root .play-tree-petals i{animation:play-tree-petal 6.5s linear var(--pt-d) infinite}
+  .kids-root .play-tree-pip{animation:play-tree-pip 2.6s ease-in-out infinite}
+  .kids-root .play-tree-live[data-watered] .play-tree-pip{animation:play-pip-cheer 1s ease-in-out 3}
+  .kids-root .play-tree-rain i{animation:play-tree-rain 1.1s ease-in var(--rain-d) 2}
+  .kids-root .play-tree-orbs li{animation:play-tree-orbit 6s ease-in-out infinite}
+  .kids-root .play-tree-gauge>span{animation:play-tree-gauge 1.4s cubic-bezier(.2,.8,.2,1) .4s both}
+  .kids-root .play-tree-water:not(:disabled){animation:play-tree-call 1.8s ease-in-out infinite}
+  .kids-root .play-growth-party-rays{animation:play-tree-spin 18s linear infinite}
+  .kids-root .play-growth-party-tree{animation:play-tree-evolve 1.4s cubic-bezier(.2,.9,.3,1.3) both}
+}
+@keyframes play-tree-breathe{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.04,1.02)}}
+@keyframes play-tree-petal{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translate(60px,420px) rotate(540deg);opacity:0}}
+@keyframes play-tree-pip{50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes play-tree-rain{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(200px)}}
+@keyframes play-tree-orbit{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-10px)}50%{transform:translate(0,-16px)}75%{transform:translate(-6px,-8px)}}
+@keyframes play-tree-gauge{from{width:0}}
+@keyframes play-tree-call{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes play-tree-evolve{0%{transform:scale(.3);filter:brightness(3) drop-shadow(0 0 60px #fff)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!important}

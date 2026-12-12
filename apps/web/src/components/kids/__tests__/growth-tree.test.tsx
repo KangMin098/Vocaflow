@@ -23,10 +23,18 @@ describe('나의 영어 나무', () => {
     expect(branches[0].getAttribute('aria-label')).toBe('듣기 2단계 새싹: 모두 20번, 오늘 3번 들었어요')
     expect(branches[0].querySelector('.play-growth-stage')?.textContent).toBe('2단계 · 새싹 · 다음까지 20')
     expect(branches[1].querySelector('.play-growth-today')).toBeNull()
-    const bar = host.querySelector('[role=progressbar]')!
+    const bar = host.querySelector('.play-growth-bar[role=progressbar]')!
     expect([bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemax')]).toEqual(['18', '30'])
     expect(host.textContent).toContain('이번 주 70%')
     expect(host.querySelectorAll('.play-growth-days span[data-on]')).toHaveLength(3)
+  })
+  it('waters the tree only with today’s real practice', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} />))
+    const water = host.querySelector<HTMLButtonElement>('.play-tree-water')!
+    expect(water.disabled).toBe(false)
+    await act(async () => water.click())
+    expect(water.textContent).toContain('물 줬어요')
+    expect(host.querySelector('.play-tree-live')?.getAttribute('data-watered')).toBe('true')
   })
   it('hides the listening rate when it was not measured', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ listening: { week: null, lastWeek: null } })} />))

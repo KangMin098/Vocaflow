@@ -3,12 +3,11 @@
 // 「나의 영어 나무」: 듣기·말하기·읽기·쓰기 네 가지가 실제 기록으로 자라는 모습.
 // 매일 보이는 것은 「오늘 한 만큼」(학습량), 능력 변화(듣기 첫 시도·기억 낱말)는 주 단위로만 보여 준다.
 // 다른 아이와 비교하지 않고, 기록이 모자라면 재지 않는다(없는 성장을 그리지 않는다). 설계: docs/vocaflow-2.0/PLAY_GROWTH_DESIGN.md
-import { BookOpen, Ear, Mic, PenLine, Sprout } from 'lucide-react'
+import { BookOpen, Droplets, Ear, Mic, PenLine, Sprout } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
 import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
-import { PlayBuddy } from './PlayBuddy'
 import { PlayBurst } from './PlayBurst'
 
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
@@ -42,6 +41,8 @@ export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childI
     {childId && <GrowthCelebration childId={childId} growth={growth} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
     <GrowthStageArt growth={growth} />
+    <details className="play-growth-more">
+      <summary className="break-keep">가지별 기록 보기</summary>
     <ul className="play-growth-branches">
       {SKILLS.map(skill => {
         const view = SKILL_VIEW[skill]
@@ -64,7 +65,8 @@ export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childI
       {Array.from({ length: 7 }, (_, index) => <span key={index} data-on={index < growth.daysThisWeek || undefined} aria-hidden />)}
       <span className="play-growth-days-text" aria-hidden>이번 주 {growth.daysThisWeek}일 · {goalMet ? '이번 주 목표 달성!' : `목표 ${WEEKLY_DAY_GOAL}일`}</span>
     </p>
-    {suggest && <div className="play-buddy-say"><PlayBuddy size={88} mood="cheer" /><p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} 이번 주는 <b>{SKILL_VIEW[suggest].label}</b> 가지를 키워요!</p></div>}
+    </details>
+    {suggest && <div className="play-buddy-say"><p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} 이번 주는 <b>{SKILL_VIEW[suggest].label}</b> 가지를 키워요!</p></div>}
     {lines.length > 0 && <ul className="play-growth-cando" aria-label="할 수 있게 된 것">{lines.map(line => <li key={line}>{line}</li>)}</ul>}
   </section>
 }
@@ -76,46 +78,69 @@ export function treeStage(growth: PlayGrowth): number {
   return Math.max(1, Math.min(STAGE_NAMES.length, Math.floor(sum / SKILLS.length)))
 }
 
-/** 살아 있는 성장 나무: 단계 원화 + 흔들림·반딧불·네 가지 열매 방울·오늘 자란 날의 축하 이벤트·눌러 흔들기.
- * 수치는 실제 기록(growth)에서만 — 장식 모션은 성장을 부풀리지 않는다. 움직임 줄이기에서는 페이드만 남는다. */
+/** 살아 있는 성장 나무(은행 앱 「키우기」 비교 우위 작업): 장면 속 나무 + 늘 움직이는 생기 + 매일 「물 주기」 + 가지 방울 먹이기 + 단계 축하.
+ * 물·방울은 오늘 실제로 한 학습 횟수에서만 나온다 — 누르는 행동은 이미 한 학습을 나무에 「보여 주는」 연출이지 성장을 새로 만들지 않는다.
+ * 움직임 줄이기에서는 페이드만 남는다. */
 export function GrowthStageArt({ growth }: { growth: PlayGrowth }) {
   const stage = treeStage(growth)
-  const grewToday = SKILLS.some(skill => growth.skills[skill].today > 0)
+  const todayTotal = SKILLS.reduce((total, skill) => total + growth.skills[skill].today, 0)
+  const grewToday = todayTotal > 0
   const ahead = SKILLS.filter(skill => skillStage(skill, growth).stage > stage).length
   const [shake, setShake] = useState(0)
+  const [watered, setWatered] = useState(false)
+  const [fed, setFed] = useState<Skill[]>([])
   useEffect(() => {
     if (!shake) return
     const timer = setTimeout(() => setShake(0), 1100)
     return () => clearTimeout(timer)
   }, [shake])
-  return <div className="play-tree-live" data-stage={stage} data-grew={grewToday || undefined}>
+  const fill = ((stage - 1 + ahead / SKILLS.length) / (STAGE_NAMES.length - 1)) * 100
+  const water = () => { setWatered(true); setFed(SKILLS.filter(skill => growth.skills[skill].today > 0)); setShake(count => count + 1) }
+  return <div className="play-tree-live" data-stage={stage} data-grew={grewToday || undefined} data-watered={watered || undefined}>
     <div className="play-tree-stage-box">
+      <span className="play-tree-sky" aria-hidden="true" />
       <span className="play-tree-rays" aria-hidden="true" />
       <span className="play-tree-aura" aria-hidden="true" />
-      <span className="play-tree-fireflies" aria-hidden="true">{Array.from({ length: 12 }, (_, index) => <i key={index} style={{ '--ff-x': `${8 + ((index * 37) % 84)}%`, '--ff-y': `${10 + ((index * 53) % 70)}%`, '--ff-d': `${(index % 5) * 0.7}s` } as React.CSSProperties} />)}</span>
+      <span className="play-tree-hill" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+      <span className="play-tree-fireflies" aria-hidden="true">{Array.from({ length: 14 }, (_, index) => <i key={index} style={{ '--ff-x': `${6 + ((index * 37) % 88)}%`, '--ff-y': `${6 + ((index * 53) % 66)}%`, '--ff-d': `${-(index % 7) * 0.6}s` } as React.CSSProperties} />)}</span>
+      <span className="play-tree-petals" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <i key={index} style={{ '--pt-x': `${14 + index * 14}%`, '--pt-d': `${-index * 1.1}s` } as React.CSSProperties} />)}</span>
       {grewToday && <PlayBurst big pieces={18} />}
       <button type="button" className="play-tree-tap" data-shake={shake || undefined} aria-label={`나무 ${stage}단계 ${STAGE_NAMES[stage - 1]}. 눌러서 흔들어 봐요`} onClick={() => setShake(count => count + 1)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="play-growth-stage-now" src={`/kids/tree-stage-${stage}.webp`} alt="" draggable={false} />
-        {shake > 0 && <span className="play-tree-leaves" key={shake} aria-hidden="true">{Array.from({ length: 8 }, (_, index) => <i key={index} style={{ '--leaf-x': `${12 + index * 10}%`, '--leaf-d': `${index * 70}ms` } as React.CSSProperties} />)}</span>}
+        {shake > 0 && <span className="play-tree-leaves" key={shake} aria-hidden="true">{Array.from({ length: 10 }, (_, index) => <i key={index} style={{ '--leaf-x': `${8 + index * 9}%`, '--leaf-d': `${index * 60}ms` } as React.CSSProperties} />)}</span>}
       </button>
-      <ul className="play-tree-orbs" aria-label="오늘 자란 가지">
+      {watered && <span className="play-tree-rain" aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} style={{ '--rain-x': `${30 + index * 5}%`, '--rain-d': `${index * 90}ms` } as React.CSSProperties} />)}</span>}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="play-tree-pip" data-pose={watered ? 'cheer' : grewToday ? 'point' : 'think'} src={`/kids/pip-pose-${watered ? 'cheer' : grewToday ? 'point' : 'think'}.webp`} alt="" aria-hidden="true" draggable={false} />
+      <ul className="play-tree-orbs" aria-label="오늘 자란 가지 — 눌러서 나무에 주기">
         {SKILLS.map(skill => {
           const today = growth.skills[skill].today
-          return <li key={skill} data-skill={skill} data-on={today > 0 || undefined} style={{ '--orb': SKILL_COLOR[skill] } as React.CSSProperties} aria-label={`${SKILL_VIEW[skill].label} 오늘 ${today}번`}>
-            {SKILL_VIEW[skill].icon}{today > 0 && <b aria-hidden="true">+{today}</b>}
+          const given = fed.includes(skill)
+          return <li key={skill} data-skill={skill} data-on={today > 0 || undefined} data-fed={given || undefined} style={{ '--orb': SKILL_COLOR[skill] } as React.CSSProperties}>
+            <button type="button" disabled={today === 0 || given} aria-label={`${SKILL_VIEW[skill].label} 오늘 ${today}번${today > 0 && !given ? ' — 나무에 주기' : ''}`} onClick={() => setFed(list => [...list, skill])}>
+              {SKILL_VIEW[skill].icon}{today > 0 && <b aria-hidden="true">+{today}</b>}
+            </button>
           </li>
         })}
       </ul>
       {grewToday && <p className="play-tree-ribbon break-keep" aria-hidden="true">오늘도 자랐어요!</p>}
     </div>
-    <ol className="play-growth-stage-path" aria-label="나무가 자라는 다섯 단계" style={{ '--path-fill': `${((stage - 1 + ahead / SKILLS.length) / (STAGE_NAMES.length - 1)) * 100}%` } as React.CSSProperties}>
+    <div className="play-tree-care">
+      <div className="play-tree-gauge" role="progressbar" aria-label={`다음 「${STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)]}」 단계까지`} aria-valuemin={0} aria-valuemax={SKILLS.length} aria-valuenow={ahead}>
+        <span style={{ '--gauge': `${(ahead / SKILLS.length) * 100}%` } as React.CSSProperties} />
+        <p className="break-keep">{stage < STAGE_NAMES.length ? <>다음 「{STAGE_NAMES[stage]}」까지 가지 <b>{ahead}</b>/{SKILLS.length}</> : <>나무가 다 자랐어요!</>}</p>
+      </div>
+      <button type="button" className="kids-button play-tree-water" disabled={!grewToday || watered} onClick={water}>
+        <Droplets size={30} aria-hidden="true" /><span className="break-keep">{watered ? '물 줬어요!' : grewToday ? `물 주기 ${todayTotal}` : '놀이하면 물이 생겨요'}</span>
+      </button>
+    </div>
+    <ol className="play-growth-stage-path" aria-label="나무가 자라는 다섯 단계" style={{ '--path-fill': `${fill}%` } as React.CSSProperties}>
       {STAGE_NAMES.map((name, index) => <li key={name} data-state={index + 1 < stage ? 'done' : index + 1 === stage ? 'now' : 'next'} aria-current={index + 1 === stage ? 'step' : undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/kids/tree-stage-${index + 1}.webp`} alt="" aria-hidden="true" draggable={false} /><span>{name}</span>
       </li>)}
     </ol>
-    {stage < STAGE_NAMES.length && <p className="play-tree-next break-keep">다음 「{STAGE_NAMES[stage]}」까지 가지 <b>{ahead}</b>/{SKILLS.length}</p>}
   </div>
 }
 
@@ -193,6 +218,10 @@ export function GrowthCelebration({ childId, growth }: { childId: string; growth
   if (!party) return null
   const lines = [...party.skills.map(skill => `${SKILL_VIEW[skill].label} 가지가 ${skillStage(skill, growth).stage}단계 「${STAGE_NAMES[skillStage(skill, growth).stage - 1]}」로 자랐어요!`), ...(party.words ? [`영어 낱말 ${party.words}개를 넘었어요! 금빛 열매가 열렸어요.`] : [])]
   return <div className="play-growth-party" role="dialog" aria-modal="false" aria-label="성장 축하">
+    <span className="play-growth-party-rays" aria-hidden="true" />
+    <PlayBurst big pieces={22} />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className="play-growth-party-tree" src={`/kids/tree-stage-${treeStage(growth)}.webp`} alt="" aria-hidden="true" draggable={false} />
     <PartyPopper size={48} aria-hidden />
     <ul>{lines.map(line => <li key={line}>{line}</li>)}</ul>
     <button type="button" className="kids-button" onClick={() => setParty(null)}>좋아요!</button>
