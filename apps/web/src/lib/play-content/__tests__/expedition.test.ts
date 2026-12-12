@@ -30,8 +30,8 @@ function allForks(state: TripState): TripState {
 }
 
 describe('expedition', () => {
-  it('has 6 places with easy and hard postcards', () => {
-    expect(PLACES).toHaveLength(6)
+  it('has 10 places (6 first + 4 far) with easy and hard postcards', () => {
+    expect(PLACES).toHaveLength(10)
     for (const place of PLACES) { expect(place.easy.length).toBeGreaterThan(0); expect(place.hard.length).toBeGreaterThan(0) }
   })
 
@@ -139,7 +139,7 @@ describe('expedition souvenirs (5 kinds per place, decided without draws)', () =
         expect(item.name.trim().length).toBeGreaterThan(0)
       }
     }
-    expect(ids.size).toBe(30)
+    expect(ids.size).toBe(50)
   })
 
   it('brings the souvenir of the skill played most during the trip', () => {

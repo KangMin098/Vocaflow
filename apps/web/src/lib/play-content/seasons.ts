@@ -127,8 +127,11 @@ export function seasonCalendar(event: SeasonEvent, now: Date): SeasonCalendar | 
 // 받은 기록은 이벤트 보관함에 `track:<이벤트>:<시즌 시작 해>:w<주>:<단>` 으로 영구히 남는다(6단 = 보너스).
 // 예전 키 `track:<이벤트>:<해>:<단>` 은 그 해 시즌의 1주 같은 단으로 옮긴다 — 1주 금화 값이 예전 값과 같아 지갑이 바뀌지 않는다.
 
-/** sticker.index = 앨범 번호(null = 이미 지나간 단의 「시즌 스티커」 자리 표시 — 받을 수 없다) */
-export type TrackReward = { kind: 'decor'; id: DecorationId } | { kind: 'coins'; amount: number } | { kind: 'stamp'; big: boolean } | { kind: 'sticker'; index: number | null }
+/**
+ * sticker.index = 앨범 번호(null = 이미 지나간 단의 「시즌 스티커」 자리 표시 — 받을 수 없다).
+ * stamp.chant = 축제 주간(시즌 마지막 주) 4단: 도장과 함께 그 시즌 낱말 챈트가 열린다(도장 값은 그대로).
+ */
+export type TrackReward = { kind: 'decor'; id: DecorationId } | { kind: 'coins'; amount: number } | { kind: 'stamp'; big: boolean; chant?: true } | { kind: 'sticker'; index: number | null }
 /** 단 문턱의 단위: 그 주 놀이 횟수(네 영역 합) 또는 그 주에 논 날 수 */
 export type TierUnit = 'plays' | 'days'
 export interface TrackTier { tier: number; at: number; unit: TierUnit; reward: TrackReward }
@@ -165,27 +168,71 @@ export function trackThresholds(goal: number): number[] {
 /**
  * 한 주 단 문턱: 1·2단은 놀이 횟수, 3·4·5단은 그 주에 논 날 2·3·4일 — 한 번 앉아서 끝나지 않고 여러 날에 나눠 오게 한다.
  * 그 주의 시즌 날(seasonDays)이 4일보다 적으면(시즌 첫·끝 주가 짧을 때) 날 문턱을 채울 수 없으므로 예전처럼 횟수만 쓴다.
+ *
+ * 개인 문턱(baseline): 그 주 앞 4주(그 주 제외)의 실제 평균으로 문턱을 올린다 — 횟수 단은 평균 놀이 횟수의 40·70%,
+ * 날 단은 평균 논 날의 40·70·100%. 기본값(위 문턱)보다 낮아지지 않고, 상한(PERSONAL_CAP — 아이가 무리하지 않게,
+ * 날은 주 6일까지라 하루는 쉰다)을 넘지 않는다. 기록이 없으면(평균 null) 기본값 그대로. 받은 키·보상은 문턱과 무관하다.
  */
 export const DAY_TIERS = [2, 3, 4] as const
-export function tierNeeds(goal: number, seasonDays = 7): { at: number; unit: TierUnit }[] {
-  const plays = trackThresholds(goal)
-  if (seasonDays < DAY_TIERS[DAY_TIERS.length - 1]) return plays.map(at => ({ at, unit: 'plays' }))
-  return [{ at: 1, unit: 'plays' }, { at: Math.ceil(goal * 0.6), unit: 'plays' }, ...DAY_TIERS.map(at => ({ at, unit: 'days' as const }))]
+/** 개인 문턱을 셀 앞 주 수(그 주 제외) */
+export const BASELINE_WEEKS = 4
+/** 그 주 앞 주들의 실제 평균(그 주 제외). 기록이 하나도 없으면 null */
+export interface WeekBaseline { plays: number | null; days: number | null }
+export const PERSONAL_SHARE = { plays: [0.4, 0.7], days: [0.4, 0.7, 1], short: [0.2, 0.4, 0.6, 0.8, 1] } as const
+export const PERSONAL_CAP = { plays: [6, 12], days: [4, 5, 6], short: [4, 6, 8, 10, 12] } as const
+
+/** 기본값 base 를 평균 × 몫까지 올리되 상한 cap 을 넘지 않는다(소수 오차는 천분의 일에서 자른다) */
+function lift(base: number, cap: number, average: number | null, share: number): number {
+  if (average === null || !Number.isFinite(average) || average <= 0) return base
+  return Math.max(base, Math.min(cap, Math.ceil(Math.round(average * share * 1000) / 1000)))
+}
+/** 단마다 반드시 커지게(앞 단 + 1 이상) */
+function rising(values: readonly number[]): number[] {
+  const out: number[] = []
+  for (const value of values) out.push(Math.max(value, (out[out.length - 1] ?? 0) + 1))
+  return out
 }
 
-/** 한 주의 단 묶음. seasonDays = 그 주 안의 시즌 날 수(기본 7) */
-export function weekTrack(event: SeasonEvent, week: number, seasonDays = 7): TrackTier[] {
-  const needs = tierNeeds(event.goal, seasonDays)
+export function tierNeeds(goal: number, seasonDays = 7, baseline: WeekBaseline | null = null): { at: number; unit: TierUnit }[] {
+  const plays = trackThresholds(goal)
+  if (seasonDays < DAY_TIERS[DAY_TIERS.length - 1]) {
+    // 짧은 주는 평균 횟수를 그 주 시즌 날 비율만큼 줄여서 본다
+    const average = baseline?.plays == null ? null : (baseline.plays * Math.max(0, seasonDays)) / 7
+    return rising(plays.map((at, index) => lift(at, PERSONAL_CAP.short[index], average, PERSONAL_SHARE.short[index]))).map(at => ({ at, unit: 'plays' }))
+  }
+  const playAt = rising([1, Math.ceil(goal * 0.6)].map((at, index) => lift(at, PERSONAL_CAP.plays[index], baseline?.plays ?? null, PERSONAL_SHARE.plays[index])))
+  const dayAt = rising(DAY_TIERS.map((at, index) => lift(at, PERSONAL_CAP.days[index], baseline?.days ?? null, PERSONAL_SHARE.days[index])))
+  return [...playAt.map(at => ({ at, unit: 'plays' as const })), ...dayAt.map(at => ({ at, unit: 'days' as const }))]
+}
+
+/** 개인 문턱이 기본값보다 하나라도 올랐는지(화면 안내용) */
+export function isPersonalTrack(goal: number, seasonDays: number, baseline: WeekBaseline | null): boolean {
+  const base = tierNeeds(goal, seasonDays)
+  return tierNeeds(goal, seasonDays, baseline).some((need, index) => need.at !== base[index].at)
+}
+
+export interface WeekTrackOptions {
+  /** 그 주 앞 4주의 실제 평균(개인 문턱) */
+  baseline?: WeekBaseline | null
+  /** 축제 주간(시즌 마지막 주) — 4단 도장과 함께 시즌 낱말 챈트가 열린다 */
+  finale?: boolean
+}
+
+/** 한 주의 단 묶음. seasonDays = 그 주 안의 시즌 날 수(기본 7). 보상은 문턱(seasonDays·baseline)과 무관하다 */
+export function weekTrack(event: SeasonEvent, week: number, seasonDays = 7, options: WeekTrackOptions = {}): TrackTier[] {
+  const needs = tierNeeds(event.goal, seasonDays, options.baseline ?? null)
   const coins = week === 1 ? FIRST_WEEK_COINS : LATER_WEEK_COINS
   const rewards: TrackReward[] = [
     { kind: 'coins', amount: coins[0] },
     { kind: 'stamp', big: false },
     { kind: 'coins', amount: coins[1] },
-    { kind: 'stamp', big: false },
+    options.finale ? { kind: 'stamp', big: false, chant: true } : { kind: 'stamp', big: false },
     week === 1 ? { kind: 'decor', id: event.item } : { kind: 'stamp', big: true },
   ]
   return rewards.map((reward, index) => ({ tier: index + 1, ...needs[index], reward }))
 }
+/** 축제 주간 챈트가 붙는 단 */
+export const CHANT_TIER = 4
 
 /** 단 하나가 그 주 기록으로 닿았는지 */
 export function tierReached(tier: Pick<TrackTier, 'at' | 'unit'>, counts: WeekCounts): boolean {
@@ -201,7 +248,7 @@ export function stampValue(reward: TrackReward): number {
 /** 보상 이름(화면에 그대로 보인다) */
 export function rewardLabel(event: SeasonEvent, reward: TrackReward, decorName: (id: DecorationId) => string): string {
   if (reward.kind === 'coins') return `금화 ${reward.amount}`
-  if (reward.kind === 'stamp') return `${STAMP_NAME[event.id]} ${reward.big ? '큰 도장' : '도장'}`
+  if (reward.kind === 'stamp') return `${STAMP_NAME[event.id]} ${reward.big ? '큰 도장' : '도장'}${reward.chant ? ' + 시즌 챈트' : ''}`
   if (reward.kind === 'sticker') {
     const sticker = reward.index === null ? null : SEASON_STICKERS[event.id][reward.index]
     return sticker ? `${sticker.ko} 스티커` : '시즌 스티커'
@@ -227,21 +274,67 @@ export function migrateTrackKey(item: unknown): string | null {
   return old && isEventId(old[1]) ? trackKey(old[1], Number(old[2]), 1, Number(old[3])) : null
 }
 
-/** 저장된 보관함 값에서 보상 길 기록만 골라 지금 키로 옮긴다(중복 제거) */
+// ── 지난 시즌 접기(요약 누계) ───────────────────────────────────────
+// 보상 길·스티커·교환 기록은 시즌마다 쌓여 허브 동기화 상한(HUB_STATE_MAX_CHARS)으로 자란다. 지금 열린 시즌이 아닌 기록은
+// 시즌마다 요약 키 하나로 접는다. 요약은 「받은 칸 집합」을 비트로 그대로 담아(손실 없음) 합집합으로 센다 —
+// 두 기기에서 따로 접거나, 접은 요약과 원래 키가 동기화로 함께 남아도 금화·도장·스티커 누계가 줄거나 두 번 세지지 않는다.
+//   보상 길 `track-sum:<이벤트>:<해>:<주마다 2자리 16진(단 1~6 비트)>` · 스티커 `sticker-sum:<이벤트>:<해>:<앨범 번호 비트 3자리>`
+//   · 교환 `shop-sum:<이벤트>:<해>:<칸 비트 1자리(칭호 1 · 액자 2 · 꾸미기 4 · 큰 선물 8)>`
+
+type Cells = number[]
+const orCells = (a: Cells, b: Cells): Cells => Array.from({ length: Math.max(a.length, b.length) }, (_, index) => (a[index] ?? 0) | (b[index] ?? 0))
+const seasonOf = (eventId: string, year: string | number) => `${eventId}:${year}`
+
+const TRACK_SUM = /^track-sum:([a-z]+):(\d{4}):((?:[0-3][0-9a-f]){1,20})$/
+export function trackSumKey(eventId: SeasonEventId, seasonYear: number, cells: readonly number[]): string {
+  let last = cells.length
+  while (last > 1 && !cells[last - 1]) last--
+  return `track-sum:${eventId}:${seasonYear}:${Array.from({ length: Math.max(1, last) }, (_, index) => ((cells[index] ?? 0) & 0x3f).toString(16).padStart(2, '0')).join('')}`
+}
+function parseTrackSum(item: unknown): { eventId: SeasonEventId; year: number; cells: Cells } | null {
+  if (typeof item !== 'string') return null
+  const match = TRACK_SUM.exec(item)
+  if (!match || !isEventId(match[1])) return null
+  const cells = match[3].match(/../g)!.map(pair => parseInt(pair, 16))
+  return { eventId: match[1], year: Number(match[2]), cells }
+}
+
+/** 저장된 보관함 값에서 보상 길 기록만 골라 지금 키로 옮긴다(중복 제거). 지난 시즌 요약 키는 시즌마다 하나로 합쳐 남긴다 */
 export function cleanTrackClaims(saved: unknown): string[] {
   if (!Array.isArray(saved)) return []
   const out: string[] = []
+  const sums = new Map<string, { at: number; eventId: SeasonEventId; year: number; cells: Cells }>()
   for (const item of saved) {
     const key = migrateTrackKey(item)
-    if (key && !out.includes(key)) out.push(key)
+    if (key) { if (!out.includes(key)) out.push(key); continue }
+    const sum = parseTrackSum(item)
+    if (!sum) continue
+    const season = seasonOf(sum.eventId, sum.year)
+    const before = sums.get(season)
+    if (before) before.cells = orCells(before.cells, sum.cells)
+    else { sums.set(season, { at: out.length, ...sum }); out.push('') }
+  }
+  for (const sum of sums.values()) out[sum.at] = trackSumKey(sum.eventId, sum.year, sum.cells)
+  return out
+}
+
+/** 받은 단 전부(요약을 풀어 지금 키로) — 같은 단은 한 번만 */
+export function expandTrackClaims(claims: readonly string[]): Set<string> {
+  const out = new Set<string>()
+  for (const key of cleanTrackClaims(claims)) {
+    const sum = parseTrackSum(key)
+    if (!sum) { out.add(key); continue }
+    sum.cells.forEach((bits, index) => {
+      for (let tier = 1; tier <= BONUS_TIER; tier++) if (bits & (1 << (tier - 1))) out.add(trackKey(sum.eventId, sum.year, index + 1, tier))
+    })
   }
   return out
 }
 
-/** 보상 길에서 받은 금화 합 */
+/** 보상 길에서 받은 금화 합(요약 포함, 같은 단은 한 번) — 보상만 보고 문턱은 보지 않는다(개인 문턱이 바뀌어도 그대로) */
 export function trackCoins(claims: readonly string[]): number {
   let total = 0
-  for (const key of cleanTrackClaims(claims)) {
+  for (const key of expandTrackClaims(claims)) {
     const [, id, , week, tier] = TRACK_KEY.exec(key)!
     const event = SEASON_EVENTS.find(entry => entry.id === id)!
     const reward = Number(tier) === BONUS_TIER ? bonusReward(Number(week)) : weekTrack(event, Number(week))[Number(tier) - 1].reward
@@ -251,12 +344,13 @@ export function trackCoins(claims: readonly string[]): number {
 }
 
 /** 한 주의 보상 길 상태. counts = 그 주 실제 놀이 횟수와 논 날 수 · seasonDays = 그 주 안의 시즌 날 수 */
-export function trackState(event: SeasonEvent, week: number, counts: WeekCounts, claims: readonly string[], ownedItems: readonly DecorationId[], seasonYear: number, seasonDays = 7): TrackTierState[] {
-  return weekTrack(event, week, seasonDays).map(tier => {
+export function trackState(event: SeasonEvent, week: number, counts: WeekCounts, claims: readonly string[], ownedItems: readonly DecorationId[], seasonYear: number, seasonDays = 7, options: WeekTrackOptions = {}): TrackTierState[] {
+  const owned = expandTrackClaims(claims)
+  return weekTrack(event, week, seasonDays, options).map(tier => {
     const key = trackKey(event.id, seasonYear, week, tier.tier)
     // 시즌 아이템을 예전 「받기」로 이미 받았으면 받은 것으로 본다(하위 호환)
     const legacy = tier.reward.kind === 'decor' && ownedItems.includes(tier.reward.id)
-    return { ...tier, key, reached: tierReached(tier, counts), claimed: claims.includes(key) || legacy }
+    return { ...tier, key, reached: tierReached(tier, counts), claimed: owned.has(key) || legacy }
   })
 }
 
@@ -300,7 +394,7 @@ export function missionsFor(event: SeasonEvent, counts: { speak: number; read: n
 export interface BonusTierState { key: string; reward: TrackReward; reached: boolean; claimed: boolean }
 export function bonusTier(event: SeasonEvent, week: number, reached: boolean, claims: readonly string[], seasonYear: number): BonusTierState {
   const key = trackKey(event.id, seasonYear, week, BONUS_TIER)
-  return { key, reward: bonusReward(week), reached, claimed: claims.includes(key) }
+  return { key, reward: bonusReward(week), reached, claimed: expandTrackClaims(claims).has(key) }
 }
 
 /** 이벤트가 끝나기까지 남은 날(오늘 포함). 오늘 닫혀 있으면 0 */
@@ -387,6 +481,24 @@ export function weekRecord(growth: PlayGrowth, log: WeekLog, start: number, now:
   return maxRecord(fromLog, fromGrowth)
 }
 
+/**
+ * 개인 문턱의 기준: 그 주(start) 앞 BASELINE_WEEKS 주의 실제 기록 평균(그 주 제외).
+ * 놀이 횟수는 기록이 있는 주만(growth.weeks 의 0 인 주도 실제 기록이다), 논 날은 논 날 수를 아는 주만 센다 —
+ * growth.weeks 는 논 날이 없어 「놀았지만 날 수 모름」인 주는 빼고, 안 논 주(0번)는 0일로 센다. 아무것도 모르면 null.
+ */
+export function weekBaseline(growth: PlayGrowth, log: WeekLog, start: number, now: Date): WeekBaseline {
+  const plays: number[] = []
+  const days: number[] = []
+  for (let back = 1; back <= BASELINE_WEEKS; back++) {
+    const record = weekRecord(growth, log, start - 7 * back, now)
+    if (!record) continue
+    plays.push(record.plays)
+    if (record.days > 0 || record.plays === 0) days.push(record.days)
+  }
+  const mean = (values: number[]) => (values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null)
+  return { plays: mean(plays), days: mean(days) }
+}
+
 // ── 시즌 주간 보기 ──────────────────────────────────────────────────
 
 export interface SeasonWeekView {
@@ -401,6 +513,10 @@ export interface SeasonWeekView {
   days: number | null
   /** 그 주 안에 시즌이 열린 날 수(4일보다 적으면 단은 횟수만 본다) */
   seasonDays: number
+  /** 개인 문턱이 기본값보다 올랐는지(그 주 앞 4주 실제 평균 기준) */
+  personal: boolean
+  /** 축제 주간(시즌 마지막 주) */
+  finale: boolean
   tiers: TrackTierState[]
   bonus: BonusTierState
   /** 그 주 미션 3개(기록이 없으면 빈 목록) */
@@ -409,34 +525,57 @@ export interface SeasonWeekView {
   waiting: number
 }
 
-export interface SeasonView { calendar: SeasonCalendar; weeks: SeasonWeekView[]; stamps: number; album: StickerAlbum }
+/** 시즌 낱말 결산의 낱말 하나: 기억했는지(실제 기록) · 그 낱말 스티커(받았거나 받을 번호, 없으면 null) */
+export interface SeasonWordSticker { word: string; learned: boolean; claimed: boolean; index: number | null; key: string | null }
+/** 시즌 낱말 결산: 이번 시즌 낱말 풀 중 기억한 낱말(learnedWords ∩ 풀). 낱말 기록이 없으면 SeasonView.words = null */
+export interface SeasonWordHarvest { words: SeasonWordSticker[]; learned: number; total: number }
+/** 축제 주간 챈트: 시즌 마지막 주 4단을 받으면 그 시즌 낱말 챈트가 열린다 */
+export interface SeasonChant { week: number; key: string; unlocked: boolean; groups: string[][] }
+
+export interface SeasonView { calendar: SeasonCalendar; weeks: SeasonWeekView[]; stamps: number; album: StickerAlbum; words: SeasonWordHarvest | null; chant: SeasonChant }
 
 /**
  * 지금 열린 시즌의 주별 보상 길 — 이번 주까지는 열리고, 다음 주는 미리보기로 하나만.
  * stickerLog = 시즌 스티커 기록(everyen-play-season-stickers) — 2주부터 1·3단을 스티커로 바꿔 보인다(applyStickers).
+ * 단 문턱은 주마다 그 주 앞 4주 실제 평균으로 올린다(weekBaseline · 다음 주 미리 보기는 이번 주 기준).
  */
 export function seasonView(event: SeasonEvent, growth: PlayGrowth, claims: readonly string[], ownedItems: readonly DecorationId[], log: WeekLog, now: Date, stickerLog: readonly string[] = []): SeasonView | null {
   const calendar = seasonCalendar(event, now)
   if (!calendar) return null
   const shown = Math.min(calendar.weeks, calendar.week + 1)
+  const currentBaseline = weekBaseline(growth, log, calendar.weekStarts[calendar.week - 1], now)
   const weeks = calendar.weekStarts.slice(0, shown).map((start, index): SeasonWeekView => {
     const week = index + 1
     const open = week <= calendar.week
     const record = open ? weekRecord(growth, log, start, now) : null
     const days = record ? Math.max(record.days, record.plays > 0 ? 1 : 0) : null
     const seasonDays = seasonDaysInWeek(calendar, start)
-    const tiers = trackState(event, week, { plays: record?.plays ?? 0, days: days ?? 0 }, claims, ownedItems, calendar.year, seasonDays)
+    const baseline = open ? weekBaseline(growth, log, start, now) : currentBaseline
+    const finale = week === calendar.weeks
+    const tiers = trackState(event, week, { plays: record?.plays ?? 0, days: days ?? 0 }, claims, ownedItems, calendar.year, seasonDays, { baseline, finale })
     const missions = record ? missionsFor(event, record) : []
     const bonus = bonusTier(event, week, missions.length > 0 && missions.every(mission => mission.complete), claims, calendar.year)
-    return { week, start, current: week === calendar.week, open, plays: record?.plays ?? null, days, seasonDays, tiers, bonus, missions, waiting: 0 }
+    const personal = isPersonalTrack(event.goal, seasonDays, baseline)
+    return { week, start, current: week === calendar.week, open, plays: record?.plays ?? null, days, seasonDays, personal, finale, tiers, bonus, missions, waiting: 0 }
   })
-  const album = stickerAlbum(event, calendar.year, calendar.weeks, stickerLog)
-  const withStickers = applyStickers(event, calendar.year, weeks, album, stickerLog).map(week => ({
+  const pool = seasonWordPool(event.id, calendar.weeks)
+  const source = seasonWordSource(growth)
+  const learned = source ? pool.filter(word => source.has(word)) : []
+  const album = stickerAlbum(event, calendar.year, calendar.weeks, stickerLog, source ? pool.length : 0)
+  const assigned = assignStickers(event, calendar.year, weeks, album, stickerLog, learned)
+  const withStickers = assigned.weeks.map(week => ({
     ...week,
     waiting: week.tiers.filter(tier => tier.reached && !tier.claimed).length + (week.bonus.reached && !week.bonus.claimed ? 1 : 0),
   }))
-  return { calendar, weeks: withStickers, stamps: seasonStamps(event, calendar.year, claims), album }
+  const words: SeasonWordHarvest | null = source
+    ? { words: pool.map(word => ({ word, learned: source.has(word), ...(assigned.words.get(word) ?? { claimed: false, index: null, key: null }) })), learned: learned.length, total: pool.length }
+    : null
+  const chantKey = trackKey(event.id, calendar.year, calendar.weeks, CHANT_TIER)
+  const chant: SeasonChant = { week: calendar.weeks, key: chantKey, unlocked: expandTrackClaims(claims).has(chantKey), groups: chunkWords(pool) }
+  return { calendar, weeks: withStickers, stamps: seasonStamps(event, calendar.year, claims), album, words, chant }
 }
+
+const chunkWords = (words: readonly string[]) => Array.from({ length: Math.ceil(words.length / SEASON_WORDS_PER_WEEK) }, (_, index) => words.slice(index * SEASON_WORDS_PER_WEEK, (index + 1) * SEASON_WORDS_PER_WEEK))
 
 // ── 시즌 스티커 앨범 ────────────────────────────────────────────────
 // 2주부터 보상 길 1·3단(기본표 금화 2·3)은 그 시즌 스티커를 준다. 새 원화 없이 아이콘 스티커(SVG)로 그리고, 누르면 영어 이름을 들려준다.
@@ -504,35 +643,91 @@ export function isStickerSlot(week: number, tier: number): boolean {
 export function stickerKey(eventId: SeasonEventId, seasonYear: number, week: number, tier: number, index: number): string {
   return `sticker:${eventId}:${seasonYear}:w${week}:${tier}:${index}`
 }
-const STICKER_KEY = /^sticker:([a-z]+):(\d{4}):w(\d{1,2}):(\d):(\d{1,2})$/
-interface StickerClaim { eventId: SeasonEventId; year: number; week: number; tier: number; index: number }
+/** 시즌 낱말 스티커: 그 시즌 낱말을 기억하면(실제 기록) 낱말마다 한 장 */
+export function wordStickerKey(eventId: SeasonEventId, seasonYear: number, word: string, index: number): string {
+  return `sticker:${eventId}:${seasonYear}:word-${word}:${index}`
+}
+const STICKER_KEY = /^sticker:([a-z]+):(\d{4}):(?:w(\d{1,2}):(\d)|word-([a-z]+)):(\d{1,2})$/
+/** slot = 단 칸(`w<주>:<단>`) 또는 낱말 칸(`word-<낱말>`) · word = 낱말 칸이면 그 낱말 */
+interface StickerClaim { eventId: SeasonEventId; year: number; slot: string; week: number; tier: number; word: string | null; index: number }
 function parseSticker(item: unknown): StickerClaim | null {
   if (typeof item !== 'string') return null
   const match = STICKER_KEY.exec(item)
   if (!match || !isEventId(match[1])) return null
-  const [week, tier, index] = [Number(match[3]), Number(match[4]), Number(match[5])]
-  if (week > MAX_SEASON_WEEKS || !isStickerSlot(week, tier) || index >= SEASON_STICKERS[match[1]].length) return null
-  return { eventId: match[1], year: Number(match[2]), week, tier, index }
+  const index = Number(match[6])
+  if (index >= SEASON_STICKERS[match[1]].length) return null
+  const base = { eventId: match[1], year: Number(match[2]), index }
+  if (match[5] !== undefined) {
+    return SEASON_WORD_POOL[match[1]].includes(match[5]) ? { ...base, slot: `word-${match[5]}`, week: 0, tier: 0, word: match[5] } : null
+  }
+  const [week, tier] = [Number(match[3]), Number(match[4])]
+  if (week > MAX_SEASON_WEEKS || !isStickerSlot(week, tier)) return null
+  return { ...base, slot: `w${week}:${tier}`, week, tier, word: null }
 }
 
-/** 저장값 정리: 바른 스티커 기록만 — 한 시즌에서 한 단에 하나, 한 스티커는 한 번(먼저 것) */
+const STICKER_SUM = /^sticker-sum:([a-z]+):(\d{4}):([0-9a-f]{3})$/
+export function stickerSumKey(eventId: SeasonEventId, seasonYear: number, bits: number): string {
+  return `sticker-sum:${eventId}:${seasonYear}:${(bits & ((1 << SEASON_STICKERS[eventId].length) - 1)).toString(16).padStart(3, '0')}`
+}
+function parseStickerSum(item: unknown): { eventId: SeasonEventId; year: number; bits: number } | null {
+  if (typeof item !== 'string') return null
+  const match = STICKER_SUM.exec(item)
+  if (!match || !isEventId(match[1])) return null
+  return { eventId: match[1], year: Number(match[2]), bits: parseInt(match[3], 16) & ((1 << SEASON_STICKERS[match[1]].length) - 1) }
+}
+const bitIndices = (bits: number) => Array.from({ length: 16 }, (_, index) => index).filter(index => bits & (1 << index))
+
+/** 저장값 정리: 바른 스티커 기록만 — 한 시즌에서 한 칸에 하나, 한 스티커는 한 번(먼저 것). 지난 시즌 요약은 시즌마다 하나로 합쳐 남긴다 */
 export function cleanStickerLog(saved: unknown): string[] {
   if (!Array.isArray(saved)) return []
   const out: string[] = []
   const slots = new Set<string>()
   const stickers = new Set<string>()
+  const sums = new Map<string, { at: number; eventId: SeasonEventId; year: number; bits: number }>()
   for (const item of saved) {
+    const sum = parseStickerSum(item)
+    if (sum) {
+      const before = sums.get(seasonOf(sum.eventId, sum.year))
+      if (before) before.bits |= sum.bits
+      else { sums.set(seasonOf(sum.eventId, sum.year), { at: out.length, ...sum }); out.push('') }
+      continue
+    }
     const claim = parseSticker(item)
     if (!claim) continue
-    const season = `${claim.eventId}:${claim.year}`
-    const slot = `${season}:${claim.week}:${claim.tier}`
+    const season = seasonOf(claim.eventId, claim.year)
+    const slot = `${season}:${claim.slot}`
     const sticker = `${season}:${claim.index}`
     if (slots.has(slot) || stickers.has(sticker)) continue
     slots.add(slot)
     stickers.add(sticker)
     out.push(item as string)
   }
+  for (const sum of sums.values()) out[sum.at] = stickerSumKey(sum.eventId, sum.year, sum.bits)
   return out
+}
+
+/** 그 시즌에 붙인 스티커 번호(요약 포함 · 작은 순) */
+function seasonStickerIndices(log: readonly string[], eventId: SeasonEventId, seasonYear: number): number[] {
+  const out = new Set<number>()
+  for (const item of cleanStickerLog(log)) {
+    const sum = parseStickerSum(item)
+    if (sum) { if (sum.eventId === eventId && sum.year === seasonYear) bitIndices(sum.bits).forEach(index => out.add(index)); continue }
+    const claim = parseSticker(item)
+    if (claim && claim.eventId === eventId && claim.year === seasonYear) out.add(claim.index)
+  }
+  return [...out].sort((a, b) => a - b)
+}
+
+/** 지금까지 모은 시즌 스티커 누계(모든 시즌 · 요약 포함) — 접어도 줄지 않는다 */
+export function stickerTotal(log: readonly string[]): number {
+  const seen = new Set<string>()
+  for (const item of cleanStickerLog(log)) {
+    const sum = parseStickerSum(item)
+    if (sum) { bitIndices(sum.bits).forEach(index => seen.add(`${seasonOf(sum.eventId, sum.year)}:${index}`)); continue }
+    const claim = parseSticker(item)
+    if (claim) seen.add(`${seasonOf(claim.eventId, claim.year)}:${claim.index}`)
+  }
+  return seen.size
 }
 
 export interface StickerAlbum {
@@ -545,11 +740,11 @@ export interface StickerAlbum {
   complete: boolean
 }
 
-/** 그 시즌(이벤트 · 시즌 해)의 스티커 앨범. weeks = 그 시즌 전체 주 수 */
-export function stickerAlbum(event: SeasonEvent, seasonYear: number, weeks: number, log: readonly string[]): StickerAlbum {
+/** 그 시즌(이벤트 · 시즌 해)의 스티커 앨범. weeks = 그 시즌 전체 주 수 · wordSlots = 시즌 낱말 스티커 칸 수(낱말 기록이 있을 때 시즌 낱말 수) */
+export function stickerAlbum(event: SeasonEvent, seasonYear: number, weeks: number, log: readonly string[], wordSlots = 0): StickerAlbum {
   const all = SEASON_STICKERS[event.id]
-  const collected = [...new Set(cleanStickerLog(log).map(parseSticker).filter((claim): claim is StickerClaim => claim !== null && claim.eventId === event.id && claim.year === seasonYear).map(claim => claim.index))].sort((a, b) => a - b)
-  const slots = Math.max(0, weeks - 1) * STICKER_TIERS.length
+  const collected = seasonStickerIndices(log, event.id, seasonYear)
+  const slots = Math.max(0, weeks - 1) * STICKER_TIERS.length + Math.max(0, wordSlots)
   // 다른 기기에서 붙인 번호가 칸 밖이어도 보이게 넓힌다
   const size = Math.min(all.length, Math.max(Math.min(all.length, slots), (collected[collected.length - 1] ?? -1) + 1))
   return { size, stickers: all.slice(0, size), collected, complete: size > 0 && collected.filter(index => index < size).length >= size }
@@ -561,18 +756,27 @@ export function stickerAlbum(event: SeasonEvent, seasonYear: number, weeks: numb
  * 남은 스티커가 없으면(앨범 다 참) 기본표 금화. 지나간 주의 못 닿은 단은 「시즌 스티커」 자리 표시만(받을 수 없다).
  */
 export function applyStickers(event: SeasonEvent, seasonYear: number, weeks: readonly SeasonWeekView[], album: StickerAlbum, log: readonly string[]): SeasonWeekView[] {
+  return assignStickers(event, seasonYear, weeks, album, log, []).weeks
+}
+
+/**
+ * applyStickers + 시즌 낱말 스티커. learnedWords = 기억한 시즌 낱말(풀 순서). 낱말 스티커는 「닿고 안 받은 단」 다음,
+ * 이번 주 단보다 먼저 아직 없는 스티커를 정해진 순서로 잡는다(뽑기 없음). 이미 붙인 낱말은 그 스티커(받음).
+ */
+function assignStickers(event: SeasonEvent, seasonYear: number, weeks: readonly SeasonWeekView[], album: StickerAlbum, log: readonly string[], learnedWords: readonly string[]): { weeks: SeasonWeekView[]; words: Map<string, Pick<SeasonWordSticker, 'claimed' | 'index' | 'key'>> } {
   const placed = new Map<string, StickerClaim>()
   for (const claim of cleanStickerLog(log).map(parseSticker)) {
-    if (claim && claim.eventId === event.id && claim.year === seasonYear) placed.set(`${claim.week}:${claim.tier}`, claim)
+    if (claim && claim.eventId === event.id && claim.year === seasonYear) placed.set(claim.slot, claim)
   }
   const left = Array.from({ length: album.size }, (_, index) => index).filter(index => !album.collected.includes(index))
   const out = weeks.map(week => ({ ...week, tiers: week.tiers.map(tier => ({ ...tier })) }))
-  type Slot = { tier: TrackTierState; week: SeasonWeekView; order: number }
+  const words = new Map<string, Pick<SeasonWordSticker, 'claimed' | 'index' | 'key'>>()
+  type Slot = { order: number; week: number; tier: number; give: (index: number) => void }
   const waiting: Slot[] = []
   for (const week of out) {
     for (const tier of week.tiers) {
       if (!isStickerSlot(week.week, tier.tier)) continue
-      const claim = placed.get(`${week.week}:${tier.tier}`)
+      const claim = placed.get(`w${week.week}:${tier.tier}`)
       if (claim) {
         tier.reward = { kind: 'sticker', index: claim.index }
         tier.claimed = true
@@ -580,30 +784,37 @@ export function applyStickers(event: SeasonEvent, seasonYear: number, weeks: rea
         continue
       }
       if (tier.claimed) continue
-      // 0 = 닿고 안 받은 단 · 1 = 이번 주 · 2 = 다음 주 미리 보기 · -1 = 지나간 주에 못 닿은 단
+      // 0 = 닿고 안 받은 단 · 0.5 = 기억한 시즌 낱말 · 1 = 이번 주 · 2 = 다음 주 미리 보기 · -1 = 지나간 주에 못 닿은 단
       const order = week.open && tier.reached ? 0 : week.current ? 1 : !week.open ? 2 : -1
       if (order < 0) {
         if (left.length > 0) tier.reward = { kind: 'sticker', index: null }
         continue
       }
-      waiting.push({ tier, week, order })
+      waiting.push({ order, week: week.week, tier: tier.tier, give: index => { tier.reward = { kind: 'sticker', index }; tier.key = stickerKey(event.id, seasonYear, week.week, tier.tier, index) } })
     }
   }
-  waiting.sort((a, b) => a.order - b.order || a.week.week - b.week.week || a.tier.tier - b.tier.tier)
+  for (const word of new Set([...placed.values()].filter(claim => claim.word !== null).map(claim => claim.word!))) {
+    const claim = placed.get(`word-${word}`)!
+    words.set(word, { claimed: true, index: claim.index, key: wordStickerKey(event.id, seasonYear, word, claim.index) })
+  }
+  learnedWords.forEach((word, position) => {
+    if (words.has(word)) return
+    words.set(word, { claimed: false, index: null, key: null })
+    waiting.push({ order: 0.5, week: 0, tier: position, give: index => words.set(word, { claimed: false, index, key: wordStickerKey(event.id, seasonYear, word, index) }) })
+  })
+  waiting.sort((a, b) => a.order - b.order || a.week - b.week || a.tier - b.tier)
   waiting.forEach((slot, position) => {
     const index = left[position]
-    if (index === undefined) return
-    slot.tier.reward = { kind: 'sticker', index }
-    slot.tier.key = stickerKey(event.id, seasonYear, slot.week.week, slot.tier.tier, index)
+    if (index !== undefined) slot.give(index)
   })
-  return out
+  return { weeks: out, words }
 }
 
-/** 그 시즌(이벤트 · 시즌 시작 해)에 받은 도장 수 — 큰 도장은 3개로 센다 */
+/** 그 시즌(이벤트 · 시즌 시작 해)에 받은 도장 수 — 큰 도장은 3개로 센다(요약 포함, 같은 단은 한 번) */
 export function seasonStamps(event: SeasonEvent, seasonYear: number, claims: readonly string[]): number {
   const prefix = `track:${event.id}:${seasonYear}:`
   let total = 0
-  for (const key of cleanTrackClaims(claims)) {
+  for (const key of expandTrackClaims(claims)) {
     if (!key.startsWith(prefix)) continue
     const [, , , week, tier] = TRACK_KEY.exec(key)!
     if (Number(tier) !== BONUS_TIER) total += stampValue(weekTrack(event, Number(week))[Number(tier) - 1].reward)
@@ -665,13 +876,30 @@ export function shopKey(eventId: SeasonEventId, seasonYear: number, slot: ShopSl
 }
 const SHOP_KEY = /^shop:([a-z]+):(\d{4}):(title|frame|decor|grand)(?::([a-z-]+))?$/
 
-/** 저장값 정리: 바른 교환 기록만, 한 시즌 한 칸에 하나(먼저 것) */
+const SHOP_SLOTS: readonly ShopSlot[] = ['title', 'frame', 'decor', 'grand']
+const SHOP_SUM = /^shop-sum:([a-z]+):(\d{4}):([0-9a-f])$/
+export function shopSumKey(eventId: SeasonEventId, seasonYear: number, bits: number): string { return `shop-sum:${eventId}:${seasonYear}:${(bits & 0xf).toString(16)}` }
+function parseShopSum(item: unknown): { eventId: SeasonEventId; year: number; bits: number } | null {
+  if (typeof item !== 'string') return null
+  const match = SHOP_SUM.exec(item)
+  return match && isEventId(match[1]) ? { eventId: match[1], year: Number(match[2]), bits: parseInt(match[3], 16) } : null
+}
+
+/** 저장값 정리: 바른 교환 기록만, 한 시즌 한 칸에 하나(먼저 것). 지난 시즌 요약은 시즌마다 하나로 합쳐 남긴다 */
 export function cleanShopLog(saved: unknown): string[] {
   if (!Array.isArray(saved)) return []
   const out: string[] = []
   const seen = new Set<string>()
+  const sums = new Map<string, { at: number; eventId: SeasonEventId; year: number; bits: number }>()
   for (const item of saved) {
     if (typeof item !== 'string') continue
+    const sum = parseShopSum(item)
+    if (sum) {
+      const before = sums.get(seasonOf(sum.eventId, sum.year))
+      if (before) before.bits |= sum.bits
+      else { sums.set(seasonOf(sum.eventId, sum.year), { at: out.length, ...sum }); out.push('') }
+      continue
+    }
     const match = SHOP_KEY.exec(item)
     if (!match || !isEventId(match[1])) continue
     const decor = match[4] as DecorationId | undefined
@@ -681,6 +909,7 @@ export function cleanShopLog(saved: unknown): string[] {
     seen.add(slotKey)
     out.push(item)
   }
+  for (const sum of sums.values()) out[sum.at] = shopSumKey(sum.eventId, sum.year, sum.bits)
   return out
 }
 
@@ -711,10 +940,15 @@ function pickDecor(list: readonly DecorationId[], unlocked: readonly DecorationI
  */
 export function stampShop(event: SeasonEvent, seasonYear: number, collected: number, log: readonly string[], unlocked: readonly DecorationId[], decorName: (id: DecorationId) => string = id => id): StampShop {
   const mine = new Map<ShopSlot, string>()
+  const summed: ShopSlot[] = []
   for (const key of cleanShopLog(log)) {
-    const match = SHOP_KEY.exec(key)!
-    if (match[1] === event.id && Number(match[2]) === seasonYear) mine.set(match[3] as ShopSlot, key)
+    const sum = parseShopSum(key)
+    if (sum) { if (sum.eventId === event.id && sum.year === seasonYear) SHOP_SLOTS.forEach((slot, bit) => { if (sum.bits & (1 << bit)) summed.push(slot) }); continue }
+    const match = SHOP_KEY.exec(key)
+    if (match && match[1] === event.id && Number(match[2]) === seasonYear) mine.set(match[3] as ShopSlot, key)
   }
+  // 이 시즌이 (다른 기기 시계로) 이미 접혔으면 요약의 칸도 바꾼 것으로 본다(꾸미기 id 는 이벤트 보관함에 있다)
+  for (const slot of summed) if (!mine.has(slot)) mine.set(slot, shopKey(event.id, seasonYear, slot))
   const decorOf = (slot: ShopSlot) => (mine.get(slot) ? (SHOP_KEY.exec(mine.get(slot)!)![4] as DecorationId | undefined) ?? null : null)
   const festival = isFestival(event)
   const prices: Partial<Record<ShopSlot, number>> = festival ? SHOP_PRICES.festival : SHOP_PRICES.season
@@ -766,12 +1000,112 @@ export function seasonWordsForWeek(eventId: SeasonEventId, week: number): string
   return pool.slice(set * SEASON_WORDS_PER_WEEK, (set + 1) * SEASON_WORDS_PER_WEEK)
 }
 
-/** 이번 주 시즌 낱말의 기억 상태 — 실제 기록(knownWords)이 있을 때만. 없으면 null(0으로 꾸미지 않는다) */
-export function seasonWordRecord(words: readonly string[], knownWords: readonly string[] | undefined): { word: string; known: boolean }[] | null {
-  if (!Array.isArray(knownWords)) return null
-  const known = new Set(knownWords.map(word => word.trim().toLowerCase()))
+/** 그 시즌(전체 weeks 주) 동안 나오는 시즌 낱말(처음 나온 순서 · 중복 없음) — 시즌 낱말 결산·챈트의 풀 */
+export function seasonWordPool(eventId: SeasonEventId, weeks: number): string[] {
+  const out: string[] = []
+  for (let week = 1; week <= Math.max(1, Math.floor(weeks)); week++) {
+    for (const word of seasonWordsForWeek(eventId, week)) if (!out.includes(word)) out.push(word)
+  }
+  return out
+}
+
+/** 낱말 기록 출처: learnedWords(한 번이라도 기억 — 쉬어도 줄지 않는다) 우선, 없으면 knownWords. 둘 다 없으면 null */
+export function seasonWordSource(growth: Pick<PlayGrowth, 'learnedWords' | 'knownWords'>): Set<string> | null {
+  const list = Array.isArray(growth.learnedWords) ? growth.learnedWords : Array.isArray(growth.knownWords) ? growth.knownWords : null
+  return list ? new Set(list.map(word => String(word).trim().toLowerCase())) : null
+}
+
+/**
+ * 이번 주 시즌 낱말의 기억 상태 — 실제 기록이 있을 때만(learnedWords 우선, 없으면 knownWords). 없으면 null(0으로 꾸미지 않는다)
+ */
+export function seasonWordRecord(words: readonly string[], learnedWords: readonly string[] | undefined, knownWords?: readonly string[]): { word: string; known: boolean }[] | null {
+  const known = seasonWordSource({ learnedWords: learnedWords ? [...learnedWords] : undefined, knownWords: knownWords ? [...knownWords] : undefined })
+  if (!known) return null
   return words.map(word => ({ word, known: known.has(word.toLowerCase()) }))
 }
+
+// ── 지난 시즌 접기 실행 ─────────────────────────────────────────────
+
+/** 지금 열린 시즌들(`<이벤트>:<시즌 해>`) — 여기에 없는 시즌의 기록만 접는다 */
+export function openSeasons(now: Date): Set<string> {
+  const out = new Set<string>()
+  for (const event of SEASON_EVENTS) {
+    const calendar = seasonCalendar(event, now)
+    if (calendar) out.add(seasonOf(event.id, calendar.year))
+  }
+  return out
+}
+
+interface FoldSpec {
+  /** 원래 기록 한 줄 → 시즌 · 칸(주 등) · 비트. 이 종류가 아니면 null */
+  raw: (item: unknown) => { eventId: SeasonEventId; year: number; cell: number; bit: number } | null
+  /** 요약 한 줄 → 시즌 · 칸 비트 */
+  sum: (item: unknown) => { eventId: SeasonEventId; year: number; cells: Cells } | null
+  key: (eventId: SeasonEventId, year: number, cells: Cells) => string
+}
+
+/**
+ * 저장 목록에서 지난 시즌(open 에 없는) 기록을 시즌마다 요약 한 줄로 접는다. 다른 값(꾸미기 id 등)은 그대로 둔다.
+ * 접을 것이 없으면 같은 배열을 돌려준다(쓰기 생략). 요약은 받은 칸 집합을 그대로 담아 누계가 줄지 않는다.
+ */
+function foldList(saved: unknown, open: ReadonlySet<string>, spec: FoldSpec): unknown {
+  if (!Array.isArray(saved)) return saved
+  const keep: unknown[] = []
+  const sums = new Map<string, { eventId: SeasonEventId; year: number; cells: Cells; lines: number }>()
+  let changed = false
+  const add = (eventId: SeasonEventId, year: number, cells: Cells, line: boolean) => {
+    const season = seasonOf(eventId, year)
+    const before = sums.get(season)
+    if (before) { before.cells = orCells(before.cells, cells); before.lines++ } else sums.set(season, { eventId, year, cells, lines: 1 })
+    if (line) changed = true
+  }
+  for (const item of saved) {
+    const raw = spec.raw(item)
+    if (raw && !open.has(seasonOf(raw.eventId, raw.year))) {
+      const cells: Cells = []
+      cells[raw.cell] = 1 << raw.bit
+      add(raw.eventId, raw.year, Array.from(cells, cell => cell ?? 0), true)
+      continue
+    }
+    const sum = raw ? null : spec.sum(item)
+    if (sum && !open.has(seasonOf(sum.eventId, sum.year))) { add(sum.eventId, sum.year, sum.cells, false); continue }
+    keep.push(item)
+  }
+  // 같은 시즌 요약이 둘 이상(동기화로 합쳐진 경우)이면 하나로
+  for (const sum of sums.values()) if (sum.lines > 1) changed = true
+  if (!changed) return saved
+  return [...keep, ...[...sums.values()].map(sum => spec.key(sum.eventId, sum.year, sum.cells))]
+}
+
+const TRACK_FOLD: FoldSpec = {
+  raw: item => {
+    const key = migrateTrackKey(item)
+    const match = key ? TRACK_KEY.exec(key) : null
+    return match && isEventId(match[1]) ? { eventId: match[1], year: Number(match[2]), cell: Number(match[3]) - 1, bit: Number(match[4]) - 1 } : null
+  },
+  sum: parseTrackSum,
+  key: trackSumKey,
+}
+const STICKER_FOLD: FoldSpec = {
+  raw: item => { const claim = parseSticker(item); return claim ? { eventId: claim.eventId, year: claim.year, cell: 0, bit: claim.index } : null },
+  sum: item => { const sum = parseStickerSum(item); return sum ? { eventId: sum.eventId, year: sum.year, cells: [sum.bits] } : null },
+  key: (eventId, year, cells) => stickerSumKey(eventId, year, cells[0] ?? 0),
+}
+const SHOP_FOLD: FoldSpec = {
+  raw: item => {
+    const match = typeof item === 'string' ? SHOP_KEY.exec(item) : null
+    return match && isEventId(match[1]) ? { eventId: match[1], year: Number(match[2]), cell: 0, bit: SHOP_SLOTS.indexOf(match[3] as ShopSlot) } : null
+  },
+  sum: item => { const sum = parseShopSum(item); return sum ? { eventId: sum.eventId, year: sum.year, cells: [sum.bits] } : null },
+  key: (eventId, year, cells) => shopSumKey(eventId, year, cells[0] ?? 0),
+}
+
+/** 이벤트 보관함(everyen-play-events: 꾸미기 id + 보상 길 기록)의 지난 시즌 보상 길 기록을 접는다 */
+export function foldEventStore(saved: unknown, now: Date): unknown { return foldList(saved, openSeasons(now), TRACK_FOLD) }
+/** 시즌 스티커 기록의 지난 시즌을 접는다(앨범 번호 집합만 남긴다 — 스티커 누계는 그대로) */
+export function foldStickerLog(saved: unknown, now: Date): unknown { return foldList(saved, openSeasons(now), STICKER_FOLD) }
+/** 도장 교환 기록의 지난 시즌을 접는다(바꾼 칸만 남긴다 — 꾸미기는 이벤트 보관함에 이미 있다) */
+export function foldShopLog(saved: unknown, now: Date): unknown { return foldList(saved, openSeasons(now), SHOP_FOLD) }
 
 /** step 번째 문제의 그림 순서 — 정답 자리가 문제마다 바뀐다(무작위 아님, 같은 순서 재현) */
 export function practiceChoices<T>(words: readonly T[], step: number): T[] {

@@ -5,6 +5,7 @@ import { Mic, Play, Trash2 } from 'lucide-react'
 import { useKidsAudio } from './useKidsAudio'
 import { AudioRecovery } from './AudioRecovery'
 import { thenAndNow } from '@/lib/play-content/growth'
+import { postcardVoiceKey } from '@/lib/play-content/expedition'
 
 export interface PlayLocalClip { id: string; createdAt: number; blob: Blob }
 export interface PlayLocalRecordingRecord { childId: string; enabled: boolean; clips: PlayLocalClip[] }
@@ -84,7 +85,12 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
       return saved
     } catch { seen.current.delete(url); if (alive.current) setFailed(true); return false }
   }, [ready, mutate])
-  const value: Context = { childId, enabled: record.enabled, clips: record.clips, ready, failed, saveRecording, setEnabled: enabled => { consent.current += 1; return mutate(previous => ({ ...previous, enabled })) }, clear: () => { consent.current += 1; return mutate(previous => ({ ...previous, clips: [] })) } }
+  const value: Context = { childId, enabled: record.enabled, clips: record.clips, ready, failed, saveRecording, setEnabled: enabled => { consent.current += 1; return mutate(previous => ({ ...previous, enabled })) }, clear: async () => {
+    consent.current += 1
+    // 보호자 「지우기」는 이 아이의 기기 목소리 전부 — 탐험 엽서 읽기 녹음 칸도 함께 비운다.
+    await mutate(previous => ({ ...previous, clips: [] }))
+    await callbacks.current.store.write({ childId: postcardVoiceKey(childId), enabled: false, clips: [] })
+  } }
   return <LocalRecordings.Provider value={value}>{children}</LocalRecordings.Provider>
 }
 
@@ -102,7 +108,7 @@ export function PlayLocalRecordingPanel({ play, stop }: { play?: (src: string) =
   const sending = useRef(false)
   if (!state) return null
   async function run(action: () => Promise<void>) { if (sending.current) return; sending.current = true; setBusy(true); setError(false); try { await action() } catch { setError(true) } finally { sending.current = false; setBusy(false) } }
-  return <section className="kids-guardian-local-voice" aria-label="이 기기의 목소리 보관"><h3><Mic size={24} /> 이 기기의 목소리</h3><p>선택하면 이 자녀의 목소리를 이 브라우저에 최대 10개 보관합니다. 서버로 보내지 않습니다. 브라우저 데이터를 지우면 사라지며 다른 기기와 공유되지 않습니다.</p><label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}><input style={{ width: 44, height: 44, minHeight: 44, flexShrink: 0 }} type="checkbox" checked={state.enabled} disabled={!state.ready || busy} onChange={event => void run(() => state.setEnabled(event.target.checked))} /> 이 자녀의 목소리를 이 기기에 보관</label><p>10개가 차면 추가 보관을 멈춥니다. 보관을 꺼도 기존 목소리는 남습니다.</p><PlayThenAndNow clips={state.clips} play={playClip} stop={stopClip} />{state.clips.map(clip => <LocalClip key={clip.id} clip={clip} play={playClip} stop={stopClip} />)}<button className="kids-button" disabled={!state.ready || busy || state.clips.length === 0} aria-label="이 자녀의 기기 목소리 모두 지우기" onClick={() => void run(async () => { stopClip(); await state.clear() })}><Trash2 size={24} /> 이 자녀의 기기 목소리 지우기</button>{device.failed && <AudioRecovery onRetry={device.retry} />}{(error || state.failed) && <p role="alert">이 기기의 보관 공간을 사용할 수 없어요. 소리 내어 말하기는 계속할 수 있습니다.</p>}</section>
+  return <section className="kids-guardian-local-voice" aria-label="이 기기의 목소리 보관"><h3><Mic size={24} /> 이 기기의 목소리</h3><p>선택하면 이 자녀의 목소리를 이 브라우저에 최대 10개 보관합니다. 서버로 보내지 않습니다. 브라우저 데이터를 지우면 사라지며 다른 기기와 공유되지 않습니다.</p><label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}><input style={{ width: 44, height: 44, minHeight: 44, flexShrink: 0 }} type="checkbox" checked={state.enabled} disabled={!state.ready || busy} onChange={event => void run(() => state.setEnabled(event.target.checked))} /> 이 자녀의 목소리를 이 기기에 보관</label><p>10개가 차면 추가 보관을 멈춥니다. 탐험 엽서를 읽은 목소리는 곳마다 처음과 최근 두 개만 따로 보관합니다. 보관을 꺼도 기존 목소리는 남고, 아래 지우기는 엽서 목소리까지 모두 지웁니다.</p><PlayThenAndNow clips={state.clips} play={playClip} stop={stopClip} />{state.clips.map(clip => <LocalClip key={clip.id} clip={clip} play={playClip} stop={stopClip} />)}<button className="kids-button" disabled={!state.ready || busy} aria-label="이 자녀의 기기 목소리 모두 지우기" onClick={() => void run(async () => { stopClip(); await state.clear() })}><Trash2 size={24} /> 이 자녀의 기기 목소리 지우기</button>{device.failed && <AudioRecovery onRetry={device.retry} />}{(error || state.failed) && <p role="alert">이 기기의 보관 공간을 사용할 수 없어요. 소리 내어 말하기는 계속할 수 있습니다.</p>}</section>
 }
 
 /** 「그때 vs 지금」: 가장 오래된 목소리와 가장 최근 목소리를 나란히 — 아이가 자기 변화를 귀로 듣는다(기기 안에서만). */

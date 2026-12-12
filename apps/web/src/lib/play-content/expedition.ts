@@ -3,11 +3,15 @@
 // 떠난 뒤 놀이 횟수가 5만큼 늘고, 출발한 다음 날이 되면(둘 중 늦은 쪽) 돌아와 기념품과 영어 엽서 한 장을 가져온다.
 // 기념품은 곳마다 다섯 종 — 그 여행 동안 가장 많이 한 기능(듣기·말하기·읽기·쓰기 실제 기록)·동료 단계·고른 갈림길로 정한다(뽑기 없음).
 // 원칙: 잃는 것 없음(엽서는 앨범에 쌓이기만 한다) · 금화를 쓰지 않음 · 값은 모두 주입(시계를 읽지 않는다 — 오늘은 today 인자).
+// 먼 곳 네 곳(무지개 정원·메아리 동굴·공룡 계곡·달 도서관)은 기억한 낱말 사다리(60·150·300·600)로 열린다 — 한 번 열린 곳은 다시 잠기지 않는다(opened).
+// 엽서 장면 컷: 여행 동안 실제로 한 놀이 종류(기능)마다 한 컷 — 엽서 그림이 아이의 실제 학습을 그대로 보여 준다(뽑기 없이 결정적).
+// 엽서 목소리: 아이가 엽서 문장을 읽어 녹음 — 기기에만 보관(서버 전송 없음), 같은 곳 첫 녹음과 최근 녹음을 「그때 vs 지금」으로.
 
 import { eul, euro, iga } from './josa'
-import { SKILLS, type PlayGrowth, type Skill } from './growth'
+import { SKILLS, type PlayGrowth, type Skill, learnedCount, thenAndNow } from './growth'
 
 export type PlaceId = 'word-forest' | 'sound-beach' | 'story-castle' | 'letter-mountain' | 'star-sky' | 'song-village'
+  | 'rainbow-garden' | 'echo-cave' | 'dino-valley' | 'moon-library'
 
 /** 기념품을 정하는 규칙 — 그 여행에서 가장 많이 한 기능, 또는 반짝 기념품(동료 3단계 이상 + 갈림길 모두) */
 export type SouvenirRule = Skill | 'special'
@@ -138,6 +142,71 @@ export const PLACES: readonly Place[] = [
       { en: 'The children sang the ABC song with me.', ko: '아이들이 나와 함께 ABC 노래를 불렀어.' },
       { en: 'I played the drum, and everyone clapped.', ko: '내가 북을 치자 모두 박수를 쳤어.' },
     ] },
+  /* 먼 곳 — 기억한 낱말 사다리로 열린다(PLACE_UNLOCKS) */
+  { id: 'rainbow-garden', name: '무지개 정원', intro: '꽃마다 색깔 이름이 피어나는 정원', souvenir: '씨앗 봉투', souvenirEn: 'a seed packet', color: '#ef6f9a',
+    souvenirs: [S('bellflower', '초롱꽃', 'a bellflower', 'listen'), S('morning-glory', '나팔꽃', 'a morning glory', 'speak'), S('seed-packet', '씨앗 봉투', 'a seed packet', 'read'), S('paintbrush', '물감 붓', 'a paintbrush', 'write'), S('rainbow-rose', '무지개 장미', 'a rainbow rose', 'special')],
+    easy: [
+      { en: 'The flower is red.', ko: '꽃이 빨개.' },
+      { en: 'I see a bee.', ko: '벌이 보여.' },
+      { en: 'I smell a rose.', ko: '장미 냄새를 맡아.' },
+      { en: 'The grass is soft.', ko: '풀이 부드러워.' },
+      { en: 'I water the flowers.', ko: '꽃에 물을 줘.' },
+    ],
+    hard: [
+      { en: 'I found a flower in every color.', ko: '색깔마다 꽃을 하나씩 찾았어.' },
+      { en: 'A bee flew from flower to flower.', ko: '벌이 이 꽃 저 꽃으로 날아다녔어.' },
+      { en: 'I planted a seed and watered it.', ko: '씨앗을 심고 물을 줬어.' },
+      { en: 'A butterfly landed on my hand.', ko: '나비가 내 손에 앉았어.' },
+      { en: 'The garden smelled sweet after the rain.', ko: '비가 온 뒤 정원에서 달콤한 냄새가 났어.' },
+    ] },
+  { id: 'echo-cave', name: '메아리 동굴', intro: '말하면 메아리가 영어로 대답하는 동굴', souvenir: '메아리 돌', souvenirEn: 'an echo stone', color: '#2fa39a',
+    souvenirs: [S('echo-stone', '메아리 돌', 'an echo stone', 'listen'), S('cave-drum', '동굴 북', 'a cave drum', 'speak'), S('glow-map', '빛나는 지도', 'a glowing map', 'read'), S('chalk-stick', '분필', 'a piece of chalk', 'write'), S('crystal-gem', '수정 보석', 'a crystal gem', 'special')],
+    easy: [
+      { en: 'It is dark here.', ko: '여기는 깜깜해.' },
+      { en: 'I hear my voice.', ko: '내 목소리가 들려.' },
+      { en: 'I see a bat.', ko: '박쥐가 보여.' },
+      { en: 'Hello, hello, hello!', ko: '안녕, 안녕, 안녕!' },
+      { en: 'The rocks are wet.', ko: '바위가 젖어 있어.' },
+    ],
+    hard: [
+      { en: 'I said hello, and the cave said it back.', ko: '내가 안녕 하자 동굴이 따라 말했어.' },
+      { en: 'Shiny crystals grew on the walls.', ko: '벽에 반짝이는 수정이 자라 있었어.' },
+      { en: 'A sleepy bat hung upside down.', ko: '졸린 박쥐가 거꾸로 매달려 있었어.' },
+      { en: 'I drew a map on the wall with chalk.', ko: '분필로 벽에 지도를 그렸어.' },
+      { en: 'My lantern lit up a long tunnel.', ko: '내 등불이 긴 굴을 밝혔어.' },
+    ] },
+  { id: 'dino-valley', name: '공룡 계곡', intro: '착한 공룡들이 영어 이름을 알려 주는 계곡', souvenir: '화석', souvenirEn: 'a fossil', color: '#d98a3a',
+    souvenirs: [S('bone-whistle', '뼈 피리', 'a bone whistle', 'listen'), S('dino-mask', '공룡 가면', 'a dino mask', 'speak'), S('fossil', '화석', 'a fossil', 'read'), S('footprint-stamp', '발자국 도장', 'a footprint stamp', 'write'), S('golden-egg', '황금 알', 'a golden egg', 'special')],
+    easy: [
+      { en: 'The dinosaur is big.', ko: '공룡이 커.' },
+      { en: 'I see a long neck.', ko: '긴 목이 보여.' },
+      { en: 'The egg is round.', ko: '알이 동그래.' },
+      { en: 'I found a bone.', ko: '뼈를 찾았어.' },
+      { en: 'The dinosaur is my friend.', ko: '공룡은 내 친구야.' },
+    ],
+    hard: [
+      { en: 'A baby dinosaur came out of an egg.', ko: '아기 공룡이 알에서 나왔어.' },
+      { en: 'I walked in giant footprints.', ko: '커다란 발자국을 따라 걸었어.' },
+      { en: 'A tall dinosaur ate leaves from the treetop.', ko: '키 큰 공룡이 나무 꼭대기 잎을 먹었어.' },
+      { en: 'I found a fossil in a rock.', ko: '바위 속에서 화석을 찾았어.' },
+      { en: 'The old volcano was quiet and sleepy.', ko: '오래된 화산은 조용하고 졸려 보였어.' },
+    ] },
+  { id: 'moon-library', name: '달 도서관', intro: '달 위에 세상의 책이 모두 모인 도서관', souvenir: '달 책', souvenirEn: 'a moon book', color: '#3f6fc4',
+    souvenirs: [S('moon-radio', '달 라디오', 'a moon radio', 'listen'), S('tin-phone', '깡통 전화기', 'a tin can phone', 'speak'), S('moon-book', '달 책', 'a moon book', 'read'), S('comet-pen', '혜성 펜', 'a comet pen', 'write'), S('golden-bookmark', '황금 책갈피', 'a golden bookmark', 'special')],
+    easy: [
+      { en: 'The moon is quiet.', ko: '달은 조용해.' },
+      { en: 'I read a big book.', ko: '큰 책을 읽었어.' },
+      { en: 'I float in the air.', ko: '나는 공중에 둥둥 떠 있어.' },
+      { en: 'I can see the Earth.', ko: '지구가 보여.' },
+      { en: 'The books are very old.', ko: '책들이 아주 오래됐어.' },
+    ],
+    hard: [
+      { en: 'Every book here tells a different story.', ko: '여기 있는 책은 저마다 다른 이야기를 들려줘.' },
+      { en: 'I read a book while I floated.', ko: '둥둥 떠서 책을 읽었어.' },
+      { en: 'I could see the blue Earth from the window.', ko: '창밖으로 파란 지구가 보였어.' },
+      { en: 'The librarian was a kind old robot.', ko: '사서는 친절한 할아버지 로봇이었어.' },
+      { en: 'I wrote my own story and put it on a shelf.', ko: '내 이야기를 써서 책꽂이에 꽂았어.' },
+    ] },
 ]
 
 /**
@@ -153,6 +222,10 @@ export const PLACE_SCENES: Readonly<Record<PlaceId, PlaceScene>> = {
   'letter-mountain': { src: '/kids/scene/meadow-band.svg', sky: '#ffe7ad', fit: 'band' },
   'star-sky': { src: '/kids/scene/night-hills.svg', sky: '#2c2a4a', fit: 'cover', dark: true },
   'song-village': { src: '/kids/scene/band-playground.webp', sky: '#ffd8c2', fit: 'band' },
+  'rainbow-garden': { src: '/kids/scene/listen-meadow.svg', sky: '#8fd8f4', fit: 'cover' },
+  'echo-cave': { src: '/kids/scene/meadow-band.svg', sky: '#a9bccb', fit: 'band' },
+  'dino-valley': { src: '/kids/scene/meadow-band.svg', sky: '#ffdca6', fit: 'band' },
+  'moon-library': { src: '/kids/scene/night-hills.svg', sky: '#2c2a4a', fit: 'cover', dark: true },
 }
 
 /** 엽서 구도 — 동료 자리·기분 표시·소품·시간대(아침·노을·밤 색조). 같은 곳을 다시 가면 다음 구도로(결정적). */
@@ -169,6 +242,10 @@ export const PLACE_SHOTS: Readonly<Record<PlaceId, readonly PostcardShot[]>> = {
   'letter-mountain': [shot('right', 'wow', 'flag', 'morning'), shot('left', 'smile', 'map', 'sunset'), shot('center', 'sleepy', 'lantern', 'night')],
   'star-sky': [shot('center', 'wow', 'lantern', 'night'), shot('left', 'heart', 'balloon', 'sunset'), shot('right', 'sleepy', 'camera', 'night')],
   'song-village': [shot('left', 'sing', 'balloon', 'morning'), shot('right', 'heart', 'kite', 'sunset'), shot('center', 'sing', 'lantern', 'night')],
+  'rainbow-garden': [shot('left', 'heart', 'umbrella', 'morning'), shot('right', 'smile', 'camera', 'sunset'), shot('center', 'wow', 'balloon', 'morning')],
+  'echo-cave': [shot('center', 'wow', 'lantern', 'night'), shot('left', 'sing', 'map', 'morning'), shot('right', 'sleepy', 'lantern', 'sunset')],
+  'dino-valley': [shot('right', 'wow', 'backpack', 'morning'), shot('left', 'smile', 'camera', 'sunset'), shot('center', 'heart', 'flag', 'morning')],
+  'moon-library': [shot('center', 'wow', 'lantern', 'night'), shot('left', 'smile', 'map', 'night'), shot('right', 'sleepy', 'balloon', 'sunset')],
 }
 
 /** 이 엽서의 구도 — 같은 곳 몇 번째 엽서인지(앨범 순번 n 기준)로 고른다. 앨범에 없는 카드는 첫 구도. */
@@ -200,6 +277,8 @@ export interface AlbumCard {
   stickers?: string[]
   /** 떠날 때 동료 단계(1~5) — 사진 엽서의 동료 그림. 예전 카드에는 없다. */
   stage?: number
+  /** 이 여행 동안 기능별로 실제로 한 놀이 수(0인 기능은 빠진다) — 엽서 장면 컷. 옛 카드에는 없다. */
+  plays?: Partial<Record<Skill, number>>
 }
 
 /** 갈림길에 나오는 길 — 어느 쪽도 손해가 없다(같은 엽서·같은 기념품 + 길마다 다른 한 문장·스티커). */
@@ -274,7 +353,11 @@ export function storyLine(place: PlaceId, step: number, who: string): string {
   const middle = STORY.slice(1, -1)
   return middle[(seed(place) + s) % middle.length](who, name)
 }
-export interface TripState { trip: Trip | null; album: AlbumCard[] }
+export interface TripState {
+  trip: Trip | null; album: AlbumCard[]
+  /** 한 번 열린 곳(처음부터 열린 곳 제외) — 성장 기록이 어떤 이유로 낮게 와도 다시 잠그지 않는다. 옛 저장값에는 없다. */
+  opened?: PlaceId[]
+}
 
 export const EMPTY_TRIP: TripState = { trip: null, album: [] }
 
@@ -397,8 +480,23 @@ export function collectTrip(state: TripState, growth: PlayGrowth, today: number 
   const skill = tripLeadSkill(trip, growth, state.album)
   const card: AlbumCard = { place: trip.place, companionId: trip.companionId, souvenir: souvenir.name, souvenirId: souvenir.id, en: postcard.en, ko: postcard.ko, n: state.album.length + 1, stage: cardStage(trip.stage) }
   if (skill) card.skill = skill
+  const counts = tripSkillCounts(trip, growth)
+  const plays = counts ? cleanPlays(counts) : null
+  if (plays) card.plays = plays
   if (last) { card.pathEn = last.en; card.pathKo = last.ko; card.stickers = trails.map(trail => trail.sticker) }
-  return { state: { trip: null, album: [...state.album, card] }, card }
+  return { state: { ...state, trip: null, album: [...state.album, card] }, card }
+}
+
+/** 기능별 놀이 수 정리 — 0보다 큰 정수만 남긴다. 남는 것이 없으면 null. */
+function cleanPlays(raw: unknown): Partial<Record<Skill, number>> | null {
+  if (!raw || typeof raw !== 'object') return null
+  const value = raw as Record<string, unknown>
+  const out: Partial<Record<Skill, number>> = {}
+  for (const skill of SKILLS) {
+    const n = Number(value[skill])
+    if (Number.isFinite(n) && n >= 1) out[skill] = Math.floor(n)
+  }
+  return Object.keys(out).length ? out : null
 }
 
 function cleanSkills(raw: unknown): Record<Skill, number> | null {
@@ -426,9 +524,11 @@ export function cleanTrip(raw: unknown): TripState {
     ? value.album.filter((card): card is AlbumCard => !!card && typeof card === 'object'
       && ids.has(String((card as AlbumCard).place)) && typeof (card as AlbumCard).en === 'string' && typeof (card as AlbumCard).ko === 'string')
       .map(card => {
-        const { pathEn, pathKo, stickers, stage, souvenirId, skill, ...rest } = card
+        const { pathEn, pathKo, stickers, stage, souvenirId, skill, plays: rawPlays, ...rest } = card
         const out: AlbumCard = { ...rest }
         if (Number.isFinite(stage)) out.stage = cardStage(Number(stage))
+        const plays = cleanPlays(rawPlays)
+        if (plays) out.plays = plays
         if (typeof souvenirId === 'string' && placeOf(card.place).souvenirs.some(item => item.id === souvenirId)) out.souvenirId = souvenirId
         if (typeof skill === 'string' && (SKILLS as readonly string[]).includes(skill)) out.skill = skill
         if (typeof pathEn === 'string' && typeof pathKo === 'string') { out.pathEn = pathEn; out.pathKo = pathKo }
@@ -436,7 +536,9 @@ export function cleanTrip(raw: unknown): TripState {
         return out
       })
     : []
-  return { trip, album }
+  const rawOpened = (value as { opened?: unknown }).opened
+  const opened = Array.isArray(rawOpened) ? [...new Set(rawOpened.filter((id): id is PlaceId => typeof id === 'string' && ids.has(id)))] : []
+  return opened.length ? { trip, album, opened } : { trip, album }
 }
 
 /** 기념품 한 개를 시장에서 팔 때 받는 금화(고정가). 팔아도 엽서는 앨범에 남는다. */
@@ -477,29 +579,38 @@ export const PLACE_BADGES: Readonly<Record<PlaceId, { name: string; en: string }
   'letter-mountain': { name: '산 등반가', en: 'Mountain Climber' },
   'star-sky': { name: '별 관측가', en: 'Star Watcher' },
   'song-village': { name: '마을 가수', en: 'Village Singer' },
+  'rainbow-garden': { name: '정원 화가', en: 'Garden Painter' },
+  'echo-cave': { name: '동굴 탐험가', en: 'Cave Explorer' },
+  'dino-valley': { name: '공룡 박사', en: 'Dino Expert' },
+  'moon-library': { name: '달 사서', en: 'Moon Librarian' },
 }
-/** 여섯 곳 배지를 모두 모으면 받는 배지 */
+/** 처음 여섯 곳 배지를 모두 모으면 받는 배지 — 먼 곳이 늘어도 이미 받은 배지를 잃지 않게 처음 여섯 곳 기준 그대로 */
 export const WORLD_BADGE = { name: '세계 탐험가', en: 'World Explorer' } as const
+/** 세계 탐험가 배지를 셈하는 처음 여섯 곳 */
+export const WORLD_PLACES: readonly PlaceId[] = ['word-forest', 'sound-beach', 'story-castle', 'letter-mountain', 'star-sky', 'song-village']
+/** 모든 곳(먼 곳 포함) 배지를 모으면 받는 배지 */
+export const GRAND_BADGE = { name: '온 세상 탐험가', en: 'Grand Explorer' } as const
 
 export interface PlaceBadge { place: PlaceId; name: string; en: string; found: number; total: number; earned: boolean }
-export interface ExpeditionBadges { places: PlaceBadge[]; earned: number; world: boolean }
+export interface ExpeditionBadges { places: PlaceBadge[]; earned: number; world: boolean; grand: boolean }
 
 /**
  * 배지 — 따로 저장하지 않고 앨범(찾은 기록)에서 바로 셈한다. 시장에 판 기념품도 찾은 기록으로 남으므로 배지는 사라지지 않는다.
- * 곳 배지: 그 곳 기념품 다섯 종을 모두 찾음 · 세계 탐험가: 여섯 곳 배지를 모두 받음.
+ * 곳 배지: 그 곳 기념품 다섯 종을 모두 찾음 · 세계 탐험가: 처음 여섯 곳 배지 · 온 세상 탐험가: 모든 곳 배지.
  */
 export function expeditionBadges(album: readonly AlbumCard[]): ExpeditionBadges {
   const places = souvenirShelf(album).map(row => ({ place: row.place, ...PLACE_BADGES[row.place], found: row.found, total: row.total, earned: row.total > 0 && row.found >= row.total }))
   const earned = places.filter(badge => badge.earned).length
-  return { places, earned, world: earned === places.length }
+  const world = WORLD_PLACES.every(id => places.some(badge => badge.place === id && badge.earned))
+  return { places, earned, world, grand: earned === places.length }
 }
 
 /** 이번 엽서로 새로 받은 배지(받기 전·뒤 앨범 비교) — 엽서를 받는 순간 축하에 쓴다. */
-export function newBadges(before: readonly AlbumCard[], after: readonly AlbumCard[]): { places: PlaceBadge[]; world: boolean } {
+export function newBadges(before: readonly AlbumCard[], after: readonly AlbumCard[]): { places: PlaceBadge[]; world: boolean; grand: boolean } {
   const was = expeditionBadges(before)
   const now = expeditionBadges(after)
   const had = new Set(was.places.filter(badge => badge.earned).map(badge => badge.place))
-  return { places: now.places.filter(badge => badge.earned && !had.has(badge.place)), world: now.world && !was.world }
+  return { places: now.places.filter(badge => badge.earned && !had.has(badge.place)), world: now.world && !was.world, grand: now.grand && !was.grand }
 }
 
 /** 장소의 영어 이름 — 엽서 도착 듣기 문제에서 들려준다 */
@@ -510,6 +621,10 @@ export const PLACE_EN: Readonly<Record<PlaceId, string>> = {
   'letter-mountain': 'Letter Mountain',
   'star-sky': 'the Star Sky',
   'song-village': 'Song Village',
+  'rainbow-garden': 'the Rainbow Garden',
+  'echo-cave': 'the Echo Cave',
+  'dino-valley': 'Dino Valley',
+  'moon-library': 'the Moon Library',
 }
 
 export type ArrivalQuizKind = 'place' | 'souvenir'
@@ -557,6 +672,11 @@ export const PLACE_UNLOCKS: Readonly<Record<PlaceId, PlaceUnlock>> = {
   'letter-mountain': { metric: 'words', need: 10 },
   'story-castle': { metric: 'days', need: 4 },
   'star-sky': { metric: 'words', need: 30 },
+  // 먼 곳 — 기억한 낱말 사다리(learned 누적: 쉬어도 줄지 않는다)
+  'rainbow-garden': { metric: 'words', need: 60 },
+  'echo-cave': { metric: 'words', need: 150 },
+  'dino-valley': { metric: 'words', need: 300 },
+  'moon-library': { metric: 'words', need: 600 },
 }
 const METRIC_LABEL: Record<UnlockMetric, (n: number) => string> = {
   plays: n => `놀이 ${n}번`,
@@ -567,17 +687,124 @@ const METRIC_LABEL: Record<UnlockMetric, (n: number) => string> = {
 export function unlockHave(metric: UnlockMetric, growth: PlayGrowth): number {
   if (metric === 'plays') return totalPlays(growth)
   if (metric === 'days') return growth.playDays ?? 0
-  return growth.words.known
+  return learnedCount(growth)
 }
 
 /** 작은 장소 카드에 쓰는 짧은 조건 이름 */
 const METRIC_SHORT: Record<UnlockMetric, string> = { plays: '놀이', days: '논 날', words: '낱말' }
 
-/** 장소 열림 상태 — 조건 문구와 현재 값(have는 need를 넘지 않게 자른다) */
-export function placeUnlock(place: PlaceId, growth: PlayGrowth): { open: boolean; have: number; need: number; label: string; short: string } {
+/**
+ * 장소 열림 상태 — 조건 문구와 현재 값(have는 need를 넘지 않게 자른다).
+ * opened(한 번 열린 곳 기억)에 있으면 지금 기록이 낮게 와도 열린 채로 둔다 — 다시 잠기지 않는다.
+ */
+export function placeUnlock(place: PlaceId, growth: PlayGrowth, opened: readonly PlaceId[] = []): { open: boolean; have: number; need: number; label: string; short: string } {
   const rule = PLACE_UNLOCKS[place]
   const raw = unlockHave(rule.metric, growth)
-  return { open: raw >= rule.need, have: Math.min(raw, rule.need), need: rule.need, label: rule.need === 0 ? '처음부터 열려 있어요' : METRIC_LABEL[rule.metric](rule.need), short: METRIC_SHORT[rule.metric] }
+  const open = raw >= rule.need || opened.includes(place)
+  return { open, have: open ? rule.need : Math.min(raw, rule.need), need: rule.need, label: rule.need === 0 ? '처음부터 열려 있어요' : METRIC_LABEL[rule.metric](rule.need), short: METRIC_SHORT[rule.metric] }
+}
+
+/** 지금 성장 기록으로 새로 열린 곳을 opened 에 더한다(처음부터 열린 곳은 적지 않는다). 새로 열린 곳이 없으면 같은 state 를 돌려준다. */
+export function rememberOpened(state: TripState, growth: PlayGrowth): TripState {
+  const had = state.opened ?? []
+  const fresh = PLACES.filter(place => PLACE_UNLOCKS[place.id].need > 0 && !had.includes(place.id) && placeUnlock(place.id, growth).open).map(place => place.id)
+  return fresh.length ? { ...state, opened: [...had, ...fresh] } : state
+}
+
+/** 다음에 열릴 먼 곳(기억 낱말 사다리) — 지도 아래 「다음 목표」 한 줄. 모두 열렸으면 null. */
+export function nextFarPlace(growth: PlayGrowth, opened: readonly PlaceId[] = []): { place: PlaceId; need: number; have: number } | null {
+  const ladder = PLACES.filter(place => !WORLD_PLACES.includes(place.id) && PLACE_UNLOCKS[place.id].metric === 'words')
+    .sort((a, b) => PLACE_UNLOCKS[a.id].need - PLACE_UNLOCKS[b.id].need)
+  const next = ladder.find(place => !placeUnlock(place.id, growth, opened).open)
+  return next ? { place: next.id, need: PLACE_UNLOCKS[next.id].need, have: learnedCount(growth) } : null
+}
+
+/* ── 엽서 장면 컷 — 여행 동안 실제로 한 놀이 종류(기능)마다 한 컷 ── */
+
+export interface TripCutKind { id: string; en: string; ko: string }
+export interface TripCut extends TripCutKind { skill: Skill; plays: number | null }
+/** 기능마다 컷 세 종 — 영어 한 줄(지난 일 말하기)과 우리말 뜻 */
+export const TRIP_CUTS: Readonly<Record<Skill, readonly TripCutKind[]>> = {
+  listen: [
+    { id: 'listen-ear', en: 'I listened to the sounds around me.', ko: '주변 소리에 귀 기울였어.' },
+    { id: 'listen-song', en: 'I heard a happy song.', ko: '신나는 노래를 들었어.' },
+    { id: 'listen-story', en: 'A friend read me a story.', ko: '친구가 이야기를 읽어 줬어.' },
+  ],
+  speak: [
+    { id: 'speak-hello', en: 'I said hello to a new friend.', ko: '새 친구에게 안녕 하고 인사했어.' },
+    { id: 'speak-sing', en: 'I sang a song out loud.', ko: '큰 소리로 노래를 불렀어.' },
+    { id: 'speak-ask', en: 'I asked a friend a question.', ko: '친구에게 질문을 했어.' },
+  ],
+  read: [
+    { id: 'read-sign', en: 'I read a sign on the road.', ko: '길에서 표지판을 읽었어.' },
+    { id: 'read-book', en: 'I read a little book.', ko: '작은 책을 읽었어.' },
+    { id: 'read-letter', en: 'I read a letter from home.', ko: '집에서 온 편지를 읽었어.' },
+  ],
+  write: [
+    { id: 'write-name', en: 'I wrote my name in big letters.', ko: '내 이름을 크게 썼어.' },
+    { id: 'write-list', en: 'I wrote a list of new words.', ko: '새 낱말 목록을 썼어.' },
+    { id: 'write-note', en: 'I wrote a short thank-you note.', ko: '짧은 감사 쪽지를 썼어.' },
+  ],
+}
+
+/**
+ * 이 엽서의 장면 컷 — 여행 동안 한 기능마다 한 컷(많이 한 순, 같으면 듣기·말하기·읽기·쓰기 순).
+ * 컷 종류는 곳·앨범 순번·기능으로 결정적으로 고른다(뽑기 없음). 옛 카드는 기록된 대표 기능 한 컷, 그것도 없으면 컷 없음.
+ */
+export function tripCuts(card: Pick<AlbumCard, 'place' | 'n' | 'plays' | 'skill'>): TripCut[] {
+  const plays = cleanPlays(card.plays)
+  const skills: { skill: Skill; plays: number | null }[] = plays
+    ? SKILLS.filter(skill => (plays[skill] ?? 0) > 0).map(skill => ({ skill, plays: plays[skill] ?? 0 })).sort((a, b) => (b.plays ?? 0) - (a.plays ?? 0))
+    : card.skill ? [{ skill: card.skill, plays: null }] : []
+  return skills.map(({ skill, plays: count }) => {
+    const kinds = TRIP_CUTS[skill]
+    return { ...kinds[seed(`cut:${card.place}:${card.n}:${skill}`) % kinds.length], skill, plays: count }
+  })
+}
+
+/* ── 엽서 목소리 — 아이가 엽서 문장을 읽어 녹음(기기에만 보관, 서버 전송 없음) ── */
+
+/** 기기 보관 기록 열쇠 — 보호자가 켠 목소리 보관(PlayLocalRecordings)과 같은 기기 저장소, 다른 칸 */
+export const postcardVoiceKey = (childId: string) => `${childId}::postcard-voice`
+/** 한 곳에 남기는 녹음 수 — 첫 녹음(그때)과 최근 녹음(지금)만 */
+export const VOICES_PER_PLACE = 2
+/** 녹음 한 개 최대 크기(기기 저장소 보호) */
+export const VOICE_MAX_BYTES = 5_000_000
+export interface PostcardVoiceMeta { id: string; place: PlaceId; card: number; createdAt: number }
+
+/** 이 곳의 녹음(오래된 순) */
+export function placeVoices<T extends Pick<PostcardVoiceMeta, 'place' | 'createdAt'>>(clips: readonly T[], place: PlaceId): T[] {
+  return clips.filter(clip => clip.place === place).sort((a, b) => a.createdAt - b.createdAt)
+}
+
+/** 새 녹음 더하기 — 곳마다 첫 녹음과 최근 녹음만 남긴다(그때 vs 지금에 필요한 둘). 같은 id 는 두 번 넣지 않는다. */
+export function keepPostcardVoices<T extends PostcardVoiceMeta>(clips: readonly T[], next: T): T[] {
+  if (clips.some(clip => clip.id === next.id)) return [...clips]
+  const all = [...clips, next]
+  return PLACES.flatMap(place => {
+    const list = placeVoices(all, place.id)
+    return list.length <= VOICES_PER_PLACE ? list : [list[0], list[list.length - 1]]
+  })
+}
+
+/**
+ * 이 곳의 「그때 vs 지금」 — growth.ts 의 thenAndNow(첫 녹음과 최근 녹음, 7일 이상 사이) 그대로.
+ * 아직 비교할 수 없으면(녹음 하나 또는 7일 전) 최근 녹음 하나만. 녹음이 없으면 null.
+ */
+export function placeVoiceCompare<T extends Pick<PostcardVoiceMeta, 'place' | 'createdAt'>>(clips: readonly T[], place: PlaceId):
+  { kind: 'pair'; then: T; now: T; days: number } | { kind: 'one'; now: T } | null {
+  const list = placeVoices(clips, place)
+  if (!list.length) return null
+  const pair = thenAndNow(list)
+  return pair ? { kind: 'pair', ...pair } : { kind: 'one', now: list[list.length - 1] }
+}
+
+/** 저장된 녹음 메타 정리 — 알 수 없는 곳·모양은 거른다(녹음 파일 자체 검사는 화면 쪽에서). */
+export function isPostcardVoiceMeta(raw: unknown): raw is PostcardVoiceMeta {
+  if (!raw || typeof raw !== 'object') return false
+  const value = raw as Record<string, unknown>
+  return typeof value.id === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(value.id) && PLACES.some(place => place.id === value.place)
+    && Number.isInteger(value.card) && Number(value.card) > 0 && Number.isFinite(value.createdAt)
 }
 
 /** 남은 길 — steps: 남은 걸음(놀이), plays: 남은 놀이 수, days: 남은 논 날(예전 기준), wait: 돌아오는 날까지 남은 날 */

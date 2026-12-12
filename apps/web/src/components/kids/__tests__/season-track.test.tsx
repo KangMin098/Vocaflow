@@ -1,6 +1,8 @@
 // apps/web/src/components/kids/__tests__/season-track.test.tsx
 // @vitest-environment happy-dom
 import React from 'react'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { createRoot, type Root } from 'react-dom/client'
 import { act } from 'react'
 import { afterEach, beforeEach, expect, it } from 'vitest'
@@ -160,4 +162,65 @@ it('도장 교환소: 꾸미기를 바꾸면 기존 꾸미기 보관함에 들�
   expect(events).toEqual(expect.arrayContaining(claims))
   expect(JSON.parse(localStorage.getItem('everyen-play-stamp-shop:kid-1') ?? '[]')).toEqual(['shop:winter:2026:decor:moon-bell'])
   expect(host.textContent).toContain('달 종을 받았어요')
+})
+
+it('시즌 낱말 결산: learnedWords ∩ 시즌 낱말 수를 보이고, 기억한 낱말마다 스티커를 받는다(learnedWords 우선)', () => {
+  seedLastWeek()
+  act(() => { root.render(<SeasonQuest growth={{ ...growth, learnedWords: ['star', 'moon', 'apple'], knownWords: ['cold'] }} childId="kid-1" now={NOW} />) })
+  const harvest = host.querySelector('.play-st-harvest')!
+  expect(harvest.textContent).toContain('이번 시즌 내가 기억한 낱말')
+  expect(harvest.querySelector('.play-st-harvest-head strong')?.textContent).toBe('2')
+  expect(harvest.textContent).toContain('시즌 낱말 12개 중')
+  // 닿은 단(6주 1·3단 · 이번 주 1단) 다음 차례: star → 눈 덮인 산(3번)
+  const take = byLabel('star 기억했어요 — 눈 덮인 산 스티커 받기')
+  expect(take).toBeTruthy()
+  act(() => { take!.click() })
+  expect(JSON.parse(localStorage.getItem('everyen-play-season-stickers:kid-1') ?? '[]')).toEqual(['sticker:winter:2026:word-star:3'])
+  expect(spoken).toEqual(['snowy mountain'])
+  expect(harvest.textContent).toContain('눈 덮인 산 받음')
+  // 이번 주 시즌 낱말 기록도 learnedWords 를 먼저 본다(moon 기억 · cold 는 knownWords 에만 있어 보지 않는다)
+  expect(host.textContent).toContain('기억해요 1/3')
+})
+
+it('지난 시즌 기록은 화면을 열 때 요약 누계로 접힌다 — 꾸미기 id·이번 시즌 기록은 그대로', () => {
+  const autumn = [1, 2, 3, 4, 5].map(tier => trackKey('autumn', 2026, 3, tier))
+  localStorage.setItem('everyen-play-events:kid-1', JSON.stringify(['maple-scarf', ...autumn, trackKey('winter', 2026, 6, 2)]))
+  localStorage.setItem('everyen-play-season-stickers:kid-1', JSON.stringify(['sticker:autumn:2026:w2:1:0', 'sticker:winter:2026:w6:1:0']))
+  act(() => { root.render(<SeasonQuest growth={growth} childId="kid-1" now={NOW} />) })
+  expect(JSON.parse(localStorage.getItem('everyen-play-events:kid-1') ?? '[]')).toEqual(['maple-scarf', trackKey('winter', 2026, 6, 2), 'track-sum:autumn:2026:00001f'])
+  expect(JSON.parse(localStorage.getItem('everyen-play-season-stickers:kid-1') ?? '[]')).toEqual(['sticker:winter:2026:w6:1:0', 'sticker-sum:autumn:2026:001'])
+  expect(host.textContent).toContain('지금까지 모은 시즌 스티커 2장')
+})
+
+it('축제 주간: 마지막 주 4단은 도장 + 시즌 챈트, 받으면 시즌 낱말 챈트가 열려 박자 맞춰 듣기를 한다', () => {
+  const last = new Date('2026-12-29T10:00:00') // 별빛 축제 3주째(마지막 주) · 겨울 5주째
+  const week = mondayOf(calendarDay(last))
+  const busy: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: s(6) }, daysThisWeek: 4, weeks: [{ start: week, skills: { listen: 6, speak: 0, read: 0, write: 0 }, listening: null }] }
+  act(() => { root.render(<SeasonQuest growth={busy} childId="kid-1" now={last} />) })
+  const card = [...host.querySelectorAll('.play-st-event')].find(item => item.getAttribute('data-event') === 'holiday')!
+  expect(card.textContent).toContain('축제 주간 · 4단에서 시즌 낱말 챈트가 열려요')
+  expect(card.querySelector('.play-st-chant[data-locked]')?.textContent).toContain('이번 주 보상 길 4단을 받으면 열려요')
+  const take = byLabel('이번 주 4단 별빛 도장 + 시즌 챈트 받기')
+  expect(take).toBeTruthy()
+  act(() => { take!.click() })
+  expect(JSON.parse(localStorage.getItem('everyen-play-events:kid-1') ?? '[]')).toContain(trackKey('holiday', 2026, 3, 4))
+  expect(host.textContent).toContain('시즌 낱말 챈트가 열렸어요')
+  const chant = card.querySelector('.play-st-chant:not([data-locked])')!
+  expect(chant.textContent).toContain('Star, star, star!')
+  const sing = byLabel('star, tree, box 챈트 박자 맞춰 듣기')
+  act(() => { sing!.click() })
+  expect(chant.querySelector('.play-st-chant-words [data-lit] b')?.textContent).toBe('star')
+  expect(chant.textContent).toContain('따라 말해요')
+  // 다른 시즌(겨울)은 아직 마지막 주가 아니다
+  const winterCard = [...host.querySelectorAll('.play-st-event')].find(item => item.getAttribute('data-event') === 'winter')!
+  expect(winterCard.querySelector('.play-st-chant[data-locked]')?.textContent).toContain('마지막 주(13주)')
+})
+
+it('계절 입자는 카드·머리 띠·하늘 층 밖으로 그려지지 않는다(잘라 내기)', () => {
+  const css = readFileSync(join(__dirname, '../play-season-track.css'), 'utf8')
+  const rule = (selector: string) => css.split('\n').filter(line => line.startsWith(`${selector} {`)).join(' ')
+  expect(rule('.play-st-sky')).toMatch(/overflow: clip/)
+  expect(rule('.play-st-sky')).toMatch(/contain: strict/)
+  expect(rule('.play-st-event')).toMatch(/clip-path: inset\(0 round 22px\)/)
+  expect(rule('.play-st-head')).toMatch(/contain: paint/)
 })

@@ -43,6 +43,13 @@ describe('explicit per-child device recording opt-in', () => {
     expect(state.clips).toHaveLength(1); expect(await save('voice-new')).toBe(false)
     await act(async () => state.clear()); expect(state.clips).toHaveLength(0); expect(state.enabled).toBe(false)
   })
+  it('guardian clear also wipes this child\'s expedition postcard voices, never another child\'s', async () => {
+    data.set('child-a::postcard-voice', { childId: 'child-a::postcard-voice', enabled: true, clips: [{ id: 'p1', createdAt: 1, blob }] })
+    data.set('child-b::postcard-voice', { childId: 'child-b::postcard-voice', enabled: true, clips: [{ id: 'p2', createdAt: 1, blob }] })
+    await render(); await act(async () => state.clear())
+    expect(data.get('child-a::postcard-voice')!.clips).toHaveLength(0)
+    expect(data.get('child-b::postcard-voice')!.clips).toHaveLength(1)
+  })
   it.each(['disable', 'clear', 'switch'] as const)('%s invalidates a pending blob read', async action => {
     await render(); await enable(); let resolve!: (value: Blob) => void
     vi.mocked(fetch).mockResolvedValueOnce({ blob: () => new Promise<Blob>(done => { resolve = done }) } as Response)

@@ -6,7 +6,7 @@ import { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlayExpedition } from '../PlayExpedition'
 import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
-import { arrivalQuiz, PLACE_BADGES, PLACES, WORLD_BADGE, type AlbumCard } from '@/lib/play-content/expedition'
+import { arrivalQuiz, GRAND_BADGE, PLACE_BADGES, PLACES, WORLD_BADGE, type AlbumCard } from '@/lib/play-content/expedition'
 import { SOUVENIR_ART_IDS } from '../PlayExpeditionArt'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 
@@ -70,7 +70,7 @@ describe('PlayExpedition photo postcards', () => {
     expect(photo.querySelector('.play-postcard-prop')).not.toBeNull()
     expect(photo.querySelector('img.play-postcard-buddy')?.getAttribute('src')).toBe('/kids/momo-2.webp')
     const shell = [...host.querySelectorAll('.play-trip-souvenirs li')].find(li => !li.hasAttribute('data-empty'))!
-    expect(host.querySelector('.play-trip-souvenirs .play-trip-shelf-title')?.textContent).toContain('1/30종')
+    expect(host.querySelector('.play-trip-souvenirs .play-trip-shelf-title')?.textContent).toContain('1/50종')
     expect(shell.textContent).toContain('a sound shell')
     act(() => { shell.querySelector('button')!.click() })
     expect(spoken.at(-1)).toMatchObject({ text: 'a sound shell', lang: 'en-US' })
@@ -148,7 +148,7 @@ describe('PlayExpedition photo postcards', () => {
     expect(host.querySelector('.play-trip-eta')?.textContent).toContain('놀이 5번 더 하고, 내일 돌아와요')
   })
 
-  it('shows every souvenir kind per place with a hint for empty slots, and has art for all 30', () => {
+  it('shows every souvenir kind per place with a hint for empty slots, and has art for all 50', () => {
     render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
     const rows = host.querySelectorAll('.play-trip-shelf-row')
     expect(rows).toHaveLength(PLACES.length)
@@ -184,7 +184,7 @@ describe('PlayExpedition photo postcards', () => {
     const other = [...host.querySelectorAll('.play-isle-spot')].find(item => item.textContent?.includes(PLACES[1].name))!
     expect(other.querySelector('.play-isle-medal')).toBeNull()
     const board = host.querySelector('.play-trip-badges')!
-    expect(board.getAttribute('aria-label')).toContain('1/6')
+    expect(board.getAttribute('aria-label')).toContain(`1/${PLACES.length}`)
     expect(board.querySelectorAll('li[data-earned]')).toHaveLength(1)
     expect(host.querySelector('.play-trip-shelf-row[data-full] .play-trip-shelf-medal')).not.toBeNull()
     expect(board.querySelector('.play-trip-badge-world[data-earned]')).toBeNull()
@@ -194,8 +194,8 @@ describe('PlayExpedition photo postcards', () => {
     localStorage.setItem(KEY, JSON.stringify({ trip: null, album: all }))
     render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
     expect(host.querySelector('.play-trip-badge-world[data-earned]')?.textContent).toContain(WORLD_BADGE.name)
-    expect(host.querySelector('.play-isle-world')?.textContent).toContain(WORLD_BADGE.name)
-    expect(host.querySelectorAll('.play-isle-medal')).toHaveLength(6)
+    expect(host.querySelector('.play-isle-world')?.textContent).toContain(GRAND_BADGE.name)
+    expect(host.querySelectorAll('.play-isle-medal')).toHaveLength(PLACES.length)
   })
 
   it('celebrates a badge earned by the postcard just received', () => {

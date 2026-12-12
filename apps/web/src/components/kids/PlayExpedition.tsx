@@ -6,22 +6,30 @@
 // 기념품은 곳마다 다섯 종: 여행 동안 가장 많이 한 기능·동료 단계·갈림길로 정해진다(뽑기 없음). 진열장은 곳별·종류별 수집률.
 // 사진 엽서: 장소 장면 원화 + 장소 풍경 + 동료(자리·기분·소품) + 시간대 색조. 영어 문장 듣기·따라 읽기.
 // 엽서를 받으면 먼저 듣기 문제 하나(어디에 갔을까·무엇을 찾았을까 — 그림 셋 중 고르기, 틀리면 다시, 기록 없음) 뒤에 엽서가 열린다.
-// 배지: 곳마다 기념품 다섯 종을 다 모으면 곳 배지, 여섯 곳 모두면 「세계 탐험가」 — 앨범에서 바로 셈한다(따로 저장 없음).
+// 배지: 곳마다 기념품 다섯 종을 다 모으면 곳 배지, 처음 여섯 곳 모두면 「세계 탐험가」, 열 곳 모두면 「온 세상 탐험가」 — 앨범에서 바로 셈한다(따로 저장 없음).
+// 먼 곳 네 곳은 기억한 낱말 사다리로 열리고, 한 번 열린 곳은 기억해 두어 다시 잠기지 않는다.
+// 엽서 장면 컷: 여행 동안 실제로 한 놀이(기능)마다 한 컷. 엽서 목소리: 엽서 문장을 읽어 녹음(기기에만 — 보호자가 켠 보관일 때만 남긴다),
+// 같은 곳 첫 녹음과 최근 녹음을 「그때 vs 지금」으로 나란히(PlayThenAndNow 재사용). 마이크를 쓸 수 없으면 녹음 칸을 숨긴다.
 
 import { eul, iga } from '@/lib/play-content/josa'
-import { CalendarClock, Check, Lock, Mail, MapPin, RotateCcw, Volume2 } from 'lucide-react'
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { CalendarClock, Check, Hourglass, Lock, Mail, MapPin, Mic, Play, RotateCcw, Square, Volume2, X } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
 import {
-  arrivalQuiz, cardSouvenir, chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, expeditionBadges, forkAt, newBadges, pendingFork, PLACE_SCENES, PLACES, placeOf,
-  placeUnlock, postcardShot, souvenirFor, souvenirShelf, SOUVENIR_RULE_HINT, SOUVENIR_RULE_SHORT, startTrip, storyLine, TRIP_LENGTH, tripDone, tripLeadSkill,
-  tripProgress, tripRemaining, tripReturnLabel, tripSkillCounts, WORLD_BADGE, type AlbumCard, type PathChoice, type PlaceBadge, type PlaceId, type TripState,
+  arrivalQuiz, cardSouvenir, chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, expeditionBadges, forkAt, GRAND_BADGE, isPostcardVoiceMeta, keepPostcardVoices, newBadges,
+  nextFarPlace, pendingFork, PLACE_SCENES, PLACES, placeOf, placeUnlock, placeVoiceCompare, placeVoices, postcardShot, postcardVoiceKey, rememberOpened, souvenirFor,
+  souvenirShelf, SOUVENIR_RULE_HINT, SOUVENIR_RULE_SHORT, startTrip, storyLine, TRIP_LENGTH, tripCuts, tripDone, tripLeadSkill, tripProgress, tripRemaining,
+  tripReturnLabel, tripSkillCounts, VOICE_MAX_BYTES, WORLD_BADGE, WORLD_PLACES, type AlbumCard, type PathChoice, type PlaceBadge, type PlaceId, type PostcardVoiceMeta,
+  type TripState,
 } from '@/lib/play-content/expedition'
 import type { PlayGrowth, Skill } from '@/lib/play-content/growth'
 import { dayNumber } from '@/lib/play-content/pet-care'
 import { sfx } from '@/lib/play-content/sfx'
 import { canSpeakEnglish, speakEnglish, subscribeVoices } from '@/lib/play-content/speak'
-import { BadgeArt, PlaceLandmark, PlaceScenery, ShotMoodArt, ShotPropArt, SouvenirArt } from './PlayExpeditionArt'
+import { BadgeArt, PlaceLandmark, PlaceScenery, ShotMoodArt, ShotPropArt, SouvenirArt, TripCutArt } from './PlayExpeditionArt'
+import { PlayThenAndNow, playLocalRecordingStore, usePlayLocalRecordings, type PlayLocalRecordingStore } from './PlayLocalRecordings'
+import { useKidsAudio } from './useKidsAudio'
+import { useVoiceRecorder } from './useVoiceRecorder'
 import './play-expedition.css'
 
 const listeners = new Set<() => void>()
@@ -42,11 +50,11 @@ function readTrip(childId: string | undefined): TripState {
 
 function useTrip(childId: string | undefined): [TripState, (next: TripState) => void] {
   const state = useSyncExternalStore(listener => { listeners.add(listener); return () => { listeners.delete(listener) } }, () => readTrip(childId), () => EMPTY_TRIP)
-  const save = (next: TripState) => {
+  const save = useCallback((next: TripState) => {
     if (!childId) return
     try { localStorage.setItem(keyOf(childId), JSON.stringify(next)) } catch { /* 저장소 없음 */ }
     for (const listener of listeners) listener()
-  }
+  }, [childId])
   return [state, save]
 }
 
@@ -71,6 +79,128 @@ function useToday(injected: number | undefined): number | null {
 }
 
 const SKILL_NAME: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
+
+/* ── 엽서 목소리 — 기기 저장소(보호자 목소리 보관과 같은 저장소, 다른 칸)에만. 서버·분석으로 보내지 않는다. ── */
+
+type VoiceClip = PostcardVoiceMeta & { blob: Blob }
+interface PostcardVoices { clips: readonly VoiceClip[]; keep: boolean; add: (place: PlaceId, card: number, url: string) => Promise<boolean> }
+
+function isVoiceClip(raw: unknown): raw is VoiceClip {
+  if (!isPostcardVoiceMeta(raw)) return false
+  const blob = (raw as { blob?: unknown }).blob
+  return blob instanceof Blob && blob.type.startsWith('audio/') && blob.size > 0 && blob.size <= VOICE_MAX_BYTES
+}
+
+/** 이 아이의 엽서 녹음 — 읽기는 늘, 새로 남기기는 보호자가 이 기기 목소리 보관을 켰을 때만(keep). 쓰기는 한 줄로 차례차례. */
+function usePostcardVoices(childId: string | undefined, store: PlayLocalRecordingStore, now: () => number): PostcardVoices {
+  const local = usePlayLocalRecordings()
+  const keep = !!childId && !!local?.enabled && local.childId === childId
+  const [clips, setClips] = useState<readonly VoiceClip[]>([])
+  const current = useRef<readonly VoiceClip[]>([])
+  const queue = useRef<Promise<unknown>>(Promise.resolve())
+  const deps = useRef({ store, now })
+  useEffect(() => { deps.current = { store, now } }, [store, now])
+  useEffect(() => {
+    if (!childId) return
+    let cancelled = false
+    deps.current.store.read(postcardVoiceKey(childId)).then(record => {
+      if (cancelled || !record || !Array.isArray(record.clips)) return
+      const safe = (record.clips as unknown[]).filter(isVoiceClip)
+      current.current = safe; setClips(safe)
+    }).catch(() => { /* 기기 저장소를 쓸 수 없으면 비교 없이 녹음만 */ })
+    return () => { cancelled = true }
+  }, [childId])
+  const add = useCallback(async (place: PlaceId, card: number, url: string) => {
+    if (!childId || !keep || !url.startsWith('blob:')) return false
+    try {
+      const blob = await (await fetch(url)).blob()
+      if (!blob.type.startsWith('audio/') || !blob.size || blob.size > VOICE_MAX_BYTES) return false
+      const createdAt = deps.current.now()
+      const clip: VoiceClip = { id: `${place}-${card}-${Math.floor(createdAt)}`, place, card, createdAt, blob }
+      const task = queue.current.catch(() => {}).then(async () => {
+        const next = keepPostcardVoices(current.current, clip)
+        await deps.current.store.write({ childId: postcardVoiceKey(childId), enabled: true, clips: next })
+        current.current = next; setClips(next)
+      })
+      queue.current = task
+      await task
+      return true
+    } catch { return false }
+  }, [childId, keep])
+  return { clips, keep, add }
+}
+
+const noSubscribe = () => () => {}
+const recorderSupported = () => typeof MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia
+/** 마이크를 쓸 수 있는가 — 녹음 기능이 없거나 권한이 거부됐으면 false(녹음 칸을 숨긴다). 서버 그림에서는 false. */
+function useMicAvailable(): boolean {
+  const supported = useSyncExternalStore(noSubscribe, recorderSupported, () => false)
+  const [denied, setDenied] = useState(false)
+  useEffect(() => {
+    if (!supported || !navigator.permissions?.query) return
+    let alive = true
+    let status: PermissionStatus | null = null
+    const apply = () => { if (alive && status) setDenied(status.state === 'denied') }
+    navigator.permissions.query({ name: 'microphone' as PermissionName }).then(result => { status = result; apply(); result.addEventListener?.('change', apply) }).catch(() => { /* 묻지 못하면 눌렀을 때 판단 */ })
+    return () => { alive = false; status?.removeEventListener?.('change', apply) }
+  }, [supported])
+  return supported && !denied
+}
+
+/** 지난 녹음 한 개 듣기 단추 — 기기 안 녹음 파일을 이 화면에서만 연다. */
+function VoiceClipButton({ clip, label, play, stop }: { clip: VoiceClip; label: string; play: (src: string) => void; stop: () => void }) {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => { const next = URL.createObjectURL(clip.blob); setUrl(next); return () => { stop(); URL.revokeObjectURL(next) } }, [clip.blob, stop])
+  return <button type="button" className="play-postcard-say" disabled={!url} aria-label={`${label} 듣기`} onClick={() => { if (url) { stop(); play(url) } }}>
+    <Play size={16} aria-hidden="true" /> {label}
+  </button>
+}
+
+/**
+ * 엽서 소리 내어 읽기 — 녹음 → 바로 듣기. 보호자가 이 기기 목소리 보관을 켰으면 곳마다 첫 녹음과 최근 녹음을 남겨
+ * 「그때 vs 지금」(7일 이상 사이)으로 나란히 들려준다. 채점하지 않는다. 마이크를 쓸 수 없으면 아무것도 그리지 않는다.
+ */
+function PostcardVoice({ card, english, voices, compare }: { card: AlbumCard; english: string; voices: PostcardVoices; compare: boolean }) {
+  const mic = useMicAvailable()
+  const { status, unavailableReason, recording, start, stopRecording, cancel } = useVoiceRecorder()
+  const audio = useKidsAudio()
+  const saved = useRef(new Set<string>())
+  const [kept, setKept] = useState(false)
+  const { keep, add } = voices
+  useEffect(() => {
+    if (status !== 'ready' || !recording || !keep || saved.current.has(recording)) return
+    saved.current.add(recording)
+    void add(card.place, card.n, recording).then(ok => { if (ok) setKept(true); else saved.current.delete(recording) })
+  }, [status, recording, keep, add, card.place, card.n])
+  if (!mic || unavailableReason === 'permission' || unavailableReason === 'unsupported') return null
+  const waiting = status === 'requesting' || status === 'finalizing'
+  const capturing = waiting || status === 'recording'
+  const pair = compare ? placeVoiceCompare(voices.clips, card.place) : null
+  const record = () => { audio.stop(); if (status === 'recording') stopRecording(); else { setKept(false); void start() } }
+  const note = status === 'recording' ? '듣고 있어요. 다 읽으면 다시 눌러요'
+    : status === 'requesting' ? '마이크 허용을 기다려요'
+      : status === 'unavailable' ? '녹음이 안 됐어요. 다시 눌러 봐요'
+        : keep ? (kept ? '이 기기에 보관했어요' : '목소리는 이 기기에만 보관해요') : '목소리는 이 화면에서만 들어요'
+  return <div className="play-postcard-voice" role="group" aria-label="엽서 소리 내어 읽고 녹음하기">
+    <div className="play-postcard-voice-row">
+      <button type="button" className="play-postcard-record" data-recording={status === 'recording' || undefined} disabled={waiting} aria-busy={waiting}
+        aria-label={status === 'recording' ? '녹음 끝내기' : `엽서 문장 읽고 녹음하기: ${english}`} onClick={record}>
+        {waiting ? <Hourglass size={18} aria-hidden="true" /> : status === 'recording' ? <Square size={18} aria-hidden="true" /> : <Mic size={18} aria-hidden="true" />}
+        <span aria-hidden="true">{waiting ? '잠깐' : status === 'recording' ? '다 읽었어요' : '읽고 녹음'}</span>
+      </button>
+      {waiting && <button type="button" className="play-postcard-say" aria-label="녹음 취소" onClick={cancel}><X size={16} aria-hidden="true" /></button>}
+      {recording && !capturing && <button type="button" className="play-postcard-say" aria-label="방금 녹음한 내 목소리 듣기" onClick={() => { audio.stop(); audio.play(recording) }}>
+        <Play size={16} aria-hidden="true" /> 내 목소리
+      </button>}
+    </div>
+    {pair?.kind === 'pair' && <div className="play-postcard-thennow break-keep"><PlayThenAndNow clips={placeVoices(voices.clips, card.place)} play={audio.play} stop={audio.stop} /></div>}
+    {pair?.kind === 'one' && <div className="play-postcard-voice-last">
+      <VoiceClipButton clip={pair.now} label="지난번 내 목소리" play={audio.play} stop={audio.stop} />
+      <small className="break-keep">일주일 뒤에 다시 읽으면 그때와 지금 목소리를 나란히 들을 수 있어요</small>
+    </div>}
+    <p className="play-postcard-voice-note break-keep" role="status">{note}</p>
+  </div>
+}
 
 /** 집에서 목적지까지 구불구불한 길 — 아래 SEGMENTS 는 같은 곡선(S 의 반사 조절점을 풀어 쓴 3차 곡선 셋) */
 const PATH = 'M 30 150 C 90 150 90 60 160 70 S 230 150 300 120 S 360 40 380 50'
@@ -188,8 +318,29 @@ function cardBuddyArt(card: AlbumCard): string | null {
 
 const TIME_NAME = { morning: '아침', sunset: '노을', night: '밤' } as const
 
-/** 사진 엽서 — 앞: 장소 장면 + 풍경 + 동료(자리·기분·소품) + 시간대 색조, 뒤: 영어 문장·듣기·따라 읽기 */
-function PostcardView({ card, album, fresh, canSpeak }: { card: AlbumCard; album: readonly AlbumCard[]; fresh?: boolean; canSpeak: boolean }) {
+/** 엽서 장면 컷 — 여행 동안 실제로 한 놀이(기능)마다 한 컷. 많이 한 놀이부터. 누르면 그 장면 영어 한 줄을 들려준다. */
+function TripCutStrip({ card, color, canSpeak }: { card: AlbumCard; color: string; canSpeak: boolean }) {
+  const cuts = tripCuts(card)
+  if (!cuts.length) return null
+  return <div className="play-postcard-cuts">
+    <p className="play-postcard-cuts-title break-keep">여행 장면 <small>여행 동안 한 놀이</small></p>
+    <ol aria-label="여행 장면 — 여행 동안 한 놀이">{cuts.map(cut => {
+      const times = cut.plays ? ` ${cut.plays}번` : ''
+      const inner = <>
+        <span className="play-postcard-cut-pic"><TripCutArt cut={cut.id} color={color} /></span>
+        <span className="play-postcard-cut-tag break-keep" data-skill={cut.skill}>{SKILL_NAME[cut.skill]}{times}</span>
+        <span className="play-postcard-cut-en" lang="en">{cut.en}</span>
+        <span className="play-postcard-cut-ko break-keep">{cut.ko}</span>
+      </>
+      return <li key={cut.skill}>{canSpeak
+        ? <button type="button" className="play-postcard-cut" onClick={() => speakEnglish(cut.en, 0.85)} aria-label={`${SKILL_NAME[cut.skill]}${times} 장면 듣기: ${cut.en}`}>{inner}</button>
+        : <div className="play-postcard-cut">{inner}</div>}</li>
+    })}</ol>
+  </div>
+}
+
+/** 사진 엽서 — 앞: 장소 장면 + 풍경 + 동료(자리·기분·소품) + 시간대 색조, 뒤: 영어 문장·듣기·따라 읽기·장면 컷·소리 내어 읽기 녹음 */
+function PostcardView({ card, album, fresh, canSpeak, voice }: { card: AlbumCard; album: readonly AlbumCard[]; fresh?: boolean; canSpeak: boolean; voice?: { voices: PostcardVoices; compare: boolean } }) {
   const place = placeOf(card.place)
   const scene = PLACE_SCENES[card.place]
   const shot = postcardShot(card, album)
@@ -238,6 +389,8 @@ function PostcardView({ card, album, fresh, canSpeak }: { card: AlbumCard; album
       <p className="play-postcard-echo break-keep" data-heard={heard || undefined} aria-live="polite">
         {canSpeak ? (heard ? '이제 소리 내어 따라 읽어 봐요!' : '듣기를 누르고, 소리 내어 따라 읽어 봐요') : '영어 문장을 소리 내어 읽어 봐요'}
       </p>
+      {voice && <PostcardVoice card={card} english={english} voices={voice.voices} compare={voice.compare} />}
+      <TripCutStrip card={card} color={place.color} canSpeak={canSpeak} />
       {card.stickers && card.stickers.length > 0 && <ul className="play-postcard-stickers" aria-label="길 스티커">
         {card.stickers.map((sticker, index) => <li key={index} className="break-keep">{sticker}</li>)}
       </ul>}
@@ -245,18 +398,24 @@ function PostcardView({ card, album, fresh, canSpeak }: { card: AlbumCard; album
   </article>
 }
 
-/** 섬 지도 위 장소 자리(%) — 원본 도형으로 그린 표지 */
+/** 섬 지도 위 장소 자리(%) — 위·아래 줄은 처음 여섯 곳, 가운데 줄은 먼 곳 네 곳(동료 양옆). 원본 도형으로 그린 표지. */
 const SPOTS: Record<PlaceId, { x: number; y: number }> = {
-  'word-forest': { x: 21, y: 27 },
-  'story-castle': { x: 50, y: 20 },
-  'letter-mountain': { x: 79, y: 27 },
-  'sound-beach': { x: 21, y: 73 },
-  'song-village': { x: 50, y: 80 },
-  'star-sky': { x: 79, y: 73 },
+  'word-forest': { x: 21, y: 17 },
+  'story-castle': { x: 50, y: 17 },
+  'letter-mountain': { x: 79, y: 17 },
+  'sound-beach': { x: 21, y: 83 },
+  'song-village': { x: 50, y: 83 },
+  'star-sky': { x: 79, y: 83 },
+  'rainbow-garden': { x: 11, y: 50 },
+  'echo-cave': { x: 30.5, y: 50 },
+  'dino-valley': { x: 69.5, y: 50 },
+  'moon-library': { x: 89, y: 50 },
 }
+/** 섬 길(지도 좌표 100×62) — 가운데 동료 자리에서 열 곳으로 */
+const ISLE_ROADS = Object.values(SPOTS).map(({ x, y }) => `M50 31 Q ${(50 + x) / 2} 31 ${x} ${(y * 0.62).toFixed(1)}`).join(' ')
 
 /** 작은 장소 표지 — 그림·이름·보내기(잠김이면 조건 진행)만. 소개는 누르거나 올려 두면 말풍선으로. */
-function IslandMap({ growth, canGo, onGo, art, name, album }: { growth: PlayGrowth; canGo: boolean; onGo: (place: PlaceId) => void; art: string | null; name: string; album: AlbumCard[] }) {
+function IslandMap({ growth, canGo, onGo, art, name, album, opened }: { growth: PlayGrowth; canGo: boolean; onGo: (place: PlaceId) => void; art: string | null; name: string; album: AlbumCard[]; opened: readonly PlaceId[] }) {
   const shelf = souvenirShelf(album)
   const badges = expeditionBadges(album)
   return <div className="play-isle">
@@ -271,17 +430,17 @@ function IslandMap({ growth, canGo, onGo, art, name, album }: { growth: PlayGrow
       <path d="M5 31.5 C 3 11.5, 30 4.5, 50 6.5 S 97 7.5, 95 31.5 S 88 61.5, 60 59.5 S 7 61.5, 5 31.5 Z" fill="#6fb6d4" opacity="0.45" />
       <path d="M5 30 C 3 10, 30 3, 50 5 S 97 6, 95 30 S 88 60, 60 58 S 7 60, 5 30 Z" fill="url(#play-isle-sand)" />
       <path d="M9 30 C 8 14, 32 8, 50 9 S 92 12, 91 30 S 84 54, 60 53 S 11 55, 9 30 Z" fill="url(#play-isle-grass)" />
-      <path d="M21 22 C 32 30, 42 34, 50 38 M50 14 V38 M79 22 C 68 30, 58 34, 50 38 M50 38 V46 M50 38 C 40 46, 30 48, 21 50 M50 38 C 60 46, 70 48, 79 50" stroke="#e8cf94" strokeWidth="1.4" strokeDasharray="1.6 1.6" fill="none" />
+      <path d={ISLE_ROADS} stroke="#e8cf94" strokeWidth="1.4" strokeDasharray="1.6 1.6" fill="none" />
     </svg>
     {PLACES.map(place => {
-      const lock = placeUnlock(place.id, growth)
+      const lock = placeUnlock(place.id, growth, opened)
       const usable = lock.open && canGo
       const spot = SPOTS[place.id]
       const got = shelf.find(item => item.place === place.id)
       const tip = lock.open ? place.intro : `열리는 조건: ${lock.label}`
       const badge = badges.places.find(item => item.place === place.id)
       const medal = badge?.earned ? `, 배지 ${badge.name} 받음` : ''
-      return <button key={place.id} type="button" className="play-isle-spot" data-locked={!lock.open || undefined} data-row={spot.y > 50 ? 'low' : 'high'}
+      return <button key={place.id} type="button" className="play-isle-spot" data-locked={!lock.open || undefined} data-row={spot.y > 50 ? 'low' : 'high'} data-far={!WORLD_PLACES.includes(place.id) || undefined}
         style={{ left: `${spot.x}%`, top: `${spot.y}%`, ['--trip-color' as string]: place.color }}
         aria-disabled={!usable} aria-label={lock.open ? `${place.name} 열림, ${canGo ? '보내기' : '첫 놀이 뒤 보낼 수 있어요'}: ${place.intro}. 기념품 ${got?.found ?? 0}/${got?.total ?? 0}종${medal}` : `${place.name} 잠김, ${lock.label} (${lock.have}/${lock.need})`}
         onClick={() => { if (usable) onGo(place.id) }}>
@@ -300,7 +459,9 @@ function IslandMap({ growth, canGo, onGo, art, name, album }: { growth: PlayGrow
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <span className="play-isle-buddy-pic">{art ? <img src={art} alt="" width={56} height={56} /> : <MapPin size={26} />}</span>
       <span className="play-isle-buddy-name break-keep">{name}</span>
-      {badges.world && <span className="play-isle-world break-keep"><BadgeArt kind="world" /> {WORLD_BADGE.name}</span>}
+      {badges.grand
+        ? <span className="play-isle-world break-keep"><BadgeArt kind="grand" /> {GRAND_BADGE.name}</span>
+        : badges.world && <span className="play-isle-world break-keep"><BadgeArt kind="world" /> {WORLD_BADGE.name}</span>}
     </div>
   </div>
 }
@@ -344,13 +505,20 @@ function SouvenirShelf({ album, canSpeak }: { album: AlbumCard[]; canSpeak: bool
   </div>
 }
 
-/** 배지 판 — 곳 배지 여섯(받은 것은 색, 아직은 실루엣 + 남은 종 수)과 「세계 탐험가」 */
-function BadgeBoard({ places, world, earned }: { places: readonly PlaceBadge[]; world: boolean; earned: number }) {
-  return <div className="play-trip-badges" role="group" aria-label={`탐험 배지 ${earned}/${places.length}개${world ? `, ${WORLD_BADGE.name} 받음` : ''}`}>
+/** 배지 판 — 곳 배지(받은 것은 색, 아직은 실루엣 + 남은 종 수)와 「세계 탐험가」(처음 여섯 곳)·「온 세상 탐험가」(모든 곳) */
+function BadgeBoard({ places, world, grand, earned }: { places: readonly PlaceBadge[]; world: boolean; grand: boolean; earned: number }) {
+  const first = places.filter(badge => WORLD_PLACES.includes(badge.place) && badge.earned).length
+  const labels = [world && `${WORLD_BADGE.name} 받음`, grand && `${GRAND_BADGE.name} 받음`].filter(Boolean).join(', ')
+  return <div className="play-trip-badges" role="group" aria-label={`탐험 배지 ${earned}/${places.length}개${labels ? `, ${labels}` : ''}`}>
     <div className="play-trip-badge-world" data-earned={world || undefined}>
       <span className="play-trip-badge-pic" aria-hidden="true"><BadgeArt kind="world" earned={world} /></span>
       <span className="break-keep"><b>{WORLD_BADGE.name}</b> <span lang="en" className="play-trip-badge-en">{WORLD_BADGE.en}</span>
-        <small className="break-keep">{world ? '여섯 곳 배지를 모두 모았어요!' : `곳 배지 ${earned}/${places.length} — 여섯 곳을 모두 모으면 받아요`}</small></span>
+        <small className="break-keep">{world ? '처음 여섯 곳 배지를 모두 모았어요!' : `처음 여섯 곳 배지 ${first}/${WORLD_PLACES.length} — 모두 모으면 받아요`}</small></span>
+    </div>
+    <div className="play-trip-badge-world" data-earned={grand || undefined} data-grand>
+      <span className="play-trip-badge-pic" aria-hidden="true"><BadgeArt kind="grand" earned={grand} /></span>
+      <span className="break-keep"><b>{GRAND_BADGE.name}</b> <span lang="en" className="play-trip-badge-en">{GRAND_BADGE.en}</span>
+        <small className="break-keep">{grand ? `${places.length}곳 배지를 모두 모았어요!` : `먼 곳까지 ${places.length}곳 배지를 모두 모으면 받아요`}</small></span>
     </div>
     <ul className="play-trip-badge-list">{places.map(badge => {
       const place = placeOf(badge.place)
@@ -410,8 +578,8 @@ function ArrivalQuizView({ card, canSpeak, onSolved }: { card: AlbumCard; canSpe
 }
 
 /** 엽서로 새로 받은 배지 — 축하 한 줄 */
-function NewBadgeNote({ places, world }: { places: readonly PlaceBadge[]; world: boolean }) {
-  if (places.length === 0 && !world) return null
+function NewBadgeNote({ places, world, grand }: { places: readonly PlaceBadge[]; world: boolean; grand: boolean }) {
+  if (places.length === 0 && !world && !grand) return null
   return <div className="play-trip-newbadge" role="status">
     {places.map(badge => <p key={badge.place} className="break-keep" style={{ ['--trip-color' as string]: placeOf(badge.place).color }}>
       <span className="play-trip-badge-pic" aria-hidden="true"><BadgeArt kind={badge.place} color={placeOf(badge.place).color} /></span>
@@ -419,7 +587,11 @@ function NewBadgeNote({ places, world }: { places: readonly PlaceBadge[]; world:
     </p>)}
     {world && <p className="break-keep" data-world>
       <span className="play-trip-badge-pic" aria-hidden="true"><BadgeArt kind="world" /></span>
-      <span>새 배지! <b>{WORLD_BADGE.name}</b> — 여섯 곳 배지를 모두 모았어요</span>
+      <span>새 배지! <b>{WORLD_BADGE.name}</b> — 처음 여섯 곳 배지를 모두 모았어요</span>
+    </p>}
+    {grand && <p className="break-keep" data-world>
+      <span className="play-trip-badge-pic" aria-hidden="true"><BadgeArt kind="grand" /></span>
+      <span>새 배지! <b>{GRAND_BADGE.name}</b> — 모든 곳 배지를 모았어요</span>
     </p>}
   </div>
 }
@@ -467,23 +639,37 @@ function TripSouvenirHint({ state, growth }: { state: TripState; growth: PlayGro
   </div>
 }
 
-export function PlayExpedition({ growth, childId, companion, today: injectedToday }: { growth: PlayGrowth; childId?: string; companion: CompanionState | null; today?: number }) {
+export function PlayExpedition({ growth, childId, companion, today: injectedToday, voiceStore = playLocalRecordingStore, now = Date.now }: {
+  growth: PlayGrowth; childId?: string; companion: CompanionState | null; today?: number
+  /** 엽서 녹음 기기 저장소(기본: 보호자 목소리 보관과 같은 기기 저장소) — 테스트에서 주입 */
+  voiceStore?: PlayLocalRecordingStore
+  /** 녹음 시각을 읽는 경계(기본 Date.now) — 계산 로직은 이 값만 받는다 */
+  now?: () => number
+}) {
   const [state, save] = useTrip(childId)
   const [fresh, setFresh] = useState<AlbumCard | null>(null)
   /** 받은 엽서의 듣기 문제 — null: 아직 풀지 않음, true: 맞힘, false: 그냥 열어 봄 */
   const [solved, setSolved] = useState<boolean | null>(null)
-  const [badgeNews, setBadgeNews] = useState<{ places: PlaceBadge[]; world: boolean }>({ places: [], world: false })
+  const [badgeNews, setBadgeNews] = useState<{ places: PlaceBadge[]; world: boolean; grand: boolean }>({ places: [], world: false, grand: false })
   const freshRef = useRef<HTMLDivElement>(null)
   const [walk, setWalk] = useState(0)
   const canSpeak = useCanSpeak()
   const today = useToday(injectedToday)
+  const voices = usePostcardVoices(childId, voiceStore, now)
+  // 새로 열린 곳을 기억한다 — 다음에 성장 기록이 낮게 와도 다시 잠기지 않는다
+  useEffect(() => {
+    if (!childId) return
+    const next = rememberOpened(state, growth)
+    if (next !== state) save(next)
+  }, [childId, state, growth, save])
   if (!childId) return null
+  const opened = state.opened ?? []
   const trip = state.trip
   const progress = trip ? tripProgress(trip, growth) : 0
   const done = trip ? tripDone(trip, growth, today) : false
   const arrived = progress >= TRIP_LENGTH
   const go = (place: PlaceId) => {
-    if (!companion || companion.stage < 1 || !placeUnlock(place, growth).open || today === null) return
+    if (!companion || companion.stage < 1 || !placeUnlock(place, growth, opened).open || today === null) return
     save(startTrip(state, place, companion.companion.id, companion.stage, growth, today)); setWalk(n => n + 1); sfx('start')
   }
   const welcome = () => {
@@ -504,6 +690,9 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
   const buddyArt = companion && companion.companion.hasArt ? `/kids/${companion.companion.art}-${Math.max(1, companion.stage)}.webp` : null
   const art = trip && companion?.companion.id === trip.companionId ? buddyArt : null
   const placeName = trip ? placeOf(trip.place).name : ''
+  const far = nextFarPlace(growth, opened)
+  /** 곳마다 가장 최근 엽서 — 앨범에서는 이 엽서에만 녹음·「그때 vs 지금」을 둔다(같은 곳 비교가 여러 번 반복되지 않게) */
+  const latest = new Set(PLACES.map(place => [...state.album].reverse().find(card => card.place === place.id)?.n).filter((n): n is number => n !== undefined))
   const headline = !trip ? '' : done ? `${iga(name)} ${placeName}에서 돌아왔어요`
     : arrived ? `${iga(name)} ${placeName}에 도착했어요! 하룻밤 자고 돌아와요` : `${iga(name)} ${placeName}에 가는 중이에요`
 
@@ -513,8 +702,8 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
       ? <ArrivalQuizView key={fresh.n} card={fresh} canSpeak={canSpeak} onSolved={solve} />
       : <div ref={freshRef} className="play-trip-fresh" role="status" tabIndex={-1} aria-label="새 사진 엽서">
         {solved && <p className="play-trip-quiz-right break-keep"><Check size={18} aria-hidden="true" /> 맞았어요! <span lang="en">{arrivalQuiz(fresh).clue}</span></p>}
-        <NewBadgeNote places={badgeNews.places} world={badgeNews.world} />
-        <PostcardView key={fresh.n} card={fresh} album={state.album} fresh canSpeak={canSpeak} />
+        <NewBadgeNote places={badgeNews.places} world={badgeNews.world} grand={badgeNews.grand} />
+        <PostcardView key={fresh.n} card={fresh} album={state.album} fresh canSpeak={canSpeak} voice={{ voices, compare: true }} />
       </div>)}
     {trip ? <div className="play-trip-now">
       <p className="break-keep">{headline}</p>
@@ -540,12 +729,18 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
         : <p className="play-trip-hint break-keep">{trip.startDay === undefined ? `놀이 ${TRIP_LENGTH}번을 하면 돌아와요.` : `놀이 ${TRIP_LENGTH}번을 하고 하룻밤이 지나면 돌아와요.`} 남은 걸음 <b>{remain?.steps}</b></p>}
     </div> : <div className="play-trip-pick">
       <p className="break-keep">{companion && companion.stage > 0 ? `${eul(name)} 어디로 보내 볼까요? 공부할수록 새 장소가 열려요` : '첫 놀이를 하면 동료가 탐험을 떠날 수 있어요'}</p>
-      <IslandMap growth={growth} canGo={!!companion && companion.stage >= 1 && today !== null} onGo={go} art={buddyArt} name={name} album={state.album} />
+      <IslandMap growth={growth} canGo={!!companion && companion.stage >= 1 && today !== null} onGo={go} art={buddyArt} name={name} album={state.album} opened={opened} />
+      {far && <p className="play-trip-next break-keep">
+        <span className="play-trip-next-pic" aria-hidden="true"><PlaceLandmark place={far.place} color="#b9b0a2" flat /></span>
+        <span>다음 먼 곳 <b>{placeOf(far.place).name}</b> — 기억 낱말 <b>{Math.min(far.have, far.need)}/{far.need}</b></span>
+        <span className="play-trip-next-meter" aria-hidden="true"><i style={{ width: `${Math.round(Math.min(far.have, far.need) / far.need * 100)}%` }} /></span>
+      </p>}
     </div>}
     <AlbumPreview album={state.album} canSpeak={canSpeak} />
     {state.album.length > 0 && <details className="play-trip-album">
       <summary className="break-keep">엽서 앨범 ({state.album.length})</summary>
-      <div className="play-trip-album-grid">{[...state.album].reverse().map(card => <PostcardView key={card.n} card={card} album={state.album} canSpeak={canSpeak} />)}</div>
+      <div className="play-trip-album-grid">{[...state.album].reverse().map(card => <PostcardView key={card.n} card={card} album={state.album} canSpeak={canSpeak}
+        voice={latest.has(card.n) ? { voices, compare: true } : undefined} />)}</div>
     </details>}
   </section>
 }

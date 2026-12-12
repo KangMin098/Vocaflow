@@ -128,8 +128,8 @@ button.play-postcard-souvenir:focus-visible { outline: 3px solid #2b6cb0; outlin
   @keyframes play-postcard-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 
-/* 섬 지도 — 패널을 채우는 6곳 표지 */
-.play-isle { position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 340px; margin-top: 8px; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 3px #9fd3e8; }
+/* 섬 지도 — 패널을 채우는 10곳 표지(위·아래 줄 처음 여섯 곳, 가운데 줄 먼 곳 네 곳) */
+.play-isle { position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 520px; margin-top: 8px; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 3px #9fd3e8; }
 .play-isle-sea { position: absolute; inset: 0; width: 100%; height: 100%; }
 .play-isle-spot {
   position: absolute; transform: translate(-50%, -50%); width: clamp(104px, 19%, 144px); min-height: 44px;
@@ -205,7 +205,7 @@ button.play-postcard-souvenir:focus-visible { outline: 3px solid #2b6cb0; outlin
 .play-isle-buddy-name { padding: 1px 10px; border-radius: 999px; background: rgb(255 253 247 / 0.92); font-size: 0.875rem; font-weight: 700; color: #2c2418; }
 /* 앨범 — 곳마다 한 칸, 빈 칸은 실루엣 */
 .play-trip-shelf-title em { margin-left: auto; font-style: normal; font-size: 0.9rem; color: #7a6a52; }
-.play-trip-shelf ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.play-trip-shelf ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .play-trip-shelf li { font-size: 0.875rem; }
 .play-trip-shelf li[data-empty] { border-color: #cfc6b6; background: #fbf8f2; rotate: 0deg; }
 .play-trip-shelf li[data-empty] .play-trip-thumb { opacity: 0.55; }
@@ -225,7 +225,7 @@ button.play-postcard-souvenir:focus-visible { outline: 3px solid #2b6cb0; outlin
 }
 /* 태블릿 세로 — 비율 대신 최소 높이로 지도를 잡아 아래 줄 표지가 잘리지 않게 */
 @media (orientation: portrait) and (min-width: 701px) {
-  .play-isle { aspect-ratio: auto; min-height: 500px; }
+  .play-isle { aspect-ratio: auto; min-height: 560px; }
 }
 /* 기념품 진열장 — 곳마다 나무 선반 한 줄(다섯 칸: 듣기·말하기·읽기·쓰기·반짝) + 수집률 */
 .play-trip-souvenirs { display: grid; gap: 8px; margin-top: 4px; padding: 10px; border-radius: 12px; background: #fff8ea; color: #3a2e1c; }
@@ -311,7 +311,7 @@ li[data-empty] .play-trip-souvenir-pic svg { filter: none; }
 .play-trip-badge-world[data-earned] .play-trip-badge-pic { animation: play-badge-glint 3.6s ease-in-out infinite; }
 .play-trip-badge-en { font-family: Lora, serif; font-size: 0.875rem; color: #6a5a42; }
 .play-trip-badge-pic { flex: none; display: block; width: 44px; height: 44px; }
-.play-trip-badges .play-trip-badge-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 0; margin: 0; list-style: none; }
+.play-trip-badges .play-trip-badge-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 0; margin: 0; list-style: none; }
 .play-trip-badges .play-trip-badge-list li { display: grid; justify-items: center; gap: 2px; min-height: 44px; padding: 6px 2px; border: 0; border-radius: 10px; background: #fff; rotate: 0deg; font-size: 0.75rem; color: #4a3a20; text-align: center; word-break: keep-all; }
 .play-trip-badges .play-trip-badge-list li[data-earned] { background: color-mix(in srgb, var(--trip-color) 16%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--trip-color) 55%, #fff); }
 .play-trip-badge-name { font-weight: 800; color: #2c2418; line-height: 1.2; }
@@ -364,4 +364,77 @@ li[data-empty] .play-trip-souvenir-pic svg { filter: none; }
   .play-trip-newbadge p { animation: play-trip-newbadge-fade 400ms ease both; }
   @keyframes play-trip-newbadge-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes play-badge-glint { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
+}
+
+/* 먼 곳 표지 — 바다 건너 곳이라 테두리에 작은 물결 띠 */
+.play-isle-spot[data-far]:not([data-locked]) { background: linear-gradient(to bottom, rgb(255 255 255 / 0.97), color-mix(in srgb, var(--trip-color) 10%, #fff8e8)); }
+.play-isle-spot[data-far] strong::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--trip-color); vertical-align: middle; }
+.play-isle-spot[data-far][data-locked] strong::before { background: #b9b0a2; }
+/* 다음 먼 곳 — 기억 낱말 사다리 한 줄 */
+.play-trip-next { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; padding: 8px 12px; border-radius: 14px; background: #f7efe0; color: #3a2e1c; font-size: 0.9375rem; }
+.play-trip-next b { color: #2c2418; }
+.play-trip-next-pic { flex: none; display: block; width: 36px; height: 34px; }
+.play-trip-next-pic svg { width: 100%; height: 100%; }
+.play-trip-next-meter { flex: 1 1 120px; height: 10px; border-radius: 999px; background: #e3dbcc; overflow: hidden; }
+.play-trip-next-meter i { display: block; height: 100%; border-radius: inherit; background: #b08a4a; transition: width var(--dur-slow, 600ms) var(--ease, ease); }
+/* 온 세상 탐험가 */
+.play-trip-badge-world[data-grand] .play-trip-badge-pic { width: 52px; height: 52px; }
+
+/* 엽서 장면 컷 — 여행 동안 실제로 한 놀이(기능)마다 한 컷 */
+.play-postcard-cuts { display: grid; gap: 6px; margin-top: 6px; padding: 8px; border-radius: 12px; background: color-mix(in srgb, var(--trip-color) 8%, #fffdf7); }
+.play-postcard-cuts-title { font-weight: 800; color: #3a2e1c; font-size: 0.9375rem; }
+.play-postcard-cuts-title small { margin-left: 6px; font-weight: 600; color: #6a5a42; font-size: 0.8125rem; }
+.play-postcard-cuts ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; padding: 0; margin: 0; list-style: none; }
+.play-postcard-cut {
+  width: 100%; min-height: 44px; box-sizing: border-box; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 6px 6px 8px;
+  border: 2px solid color-mix(in srgb, var(--trip-color) 45%, #fff); border-radius: 12px; background: #fff; color: #3a2e1c; font: inherit; text-align: center;
+  animation: play-postcard-cut-in 520ms var(--ease, ease) both;
+}
+.play-postcard-cuts li:nth-child(2) .play-postcard-cut { animation-delay: 120ms; }
+.play-postcard-cuts li:nth-child(3) .play-postcard-cut { animation-delay: 240ms; }
+.play-postcard-cuts li:nth-child(4) .play-postcard-cut { animation-delay: 360ms; }
+@keyframes play-postcard-cut-in { from { opacity: 0; transform: translateY(8px) rotate(-2deg); } to { opacity: 1; transform: none; } }
+button.play-postcard-cut { cursor: pointer; transition: transform var(--dur-base, 300ms) var(--ease, ease), box-shadow var(--dur-base, 300ms); }
+button.play-postcard-cut:hover { transform: translateY(-2px); box-shadow: 0 4px 0 color-mix(in srgb, var(--trip-color) 40%, #e5d4b0); }
+button.play-postcard-cut:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+.play-postcard-cut-pic { display: block; width: 100%; max-width: 128px; aspect-ratio: 4 / 3; }
+.play-trip-cut-art { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 1px rgb(58 36 16 / 0.15)); }
+.play-postcard-cut-tag { padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--trip-color) 20%, #fff); color: #3a2e1c; font-size: 0.75rem; font-weight: 800; }
+.play-postcard-cut-en { font-family: Lora, serif; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; color: #2c2418; }
+.play-postcard-cut-ko { font-size: 0.75rem; line-height: 1.25; color: #5c5040; }
+
+/* 엽서 소리 내어 읽기 — 녹음·내 목소리·그때 vs 지금(기기 안에서만) */
+.play-postcard-voice { display: grid; gap: 6px; margin-top: 6px; padding: 8px 10px; border-radius: 12px; background: #fff8ea; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--trip-color) 30%, #f1e3c4); }
+.play-postcard-voice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.play-postcard-record {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 18px; border-radius: 999px; border: 0;
+  background: #e8553f; color: #fff; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #a83826;
+  transition: transform var(--dur-base, 300ms) var(--ease, ease), box-shadow var(--dur-base, 300ms);
+}
+.play-postcard-record:active { transform: translateY(3px); box-shadow: 0 1px 0 #a83826; }
+.play-postcard-record:disabled { opacity: 0.7; cursor: progress; }
+.play-postcard-record:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 3px; }
+.play-postcard-record[data-recording] { background: #3a2e1c; box-shadow: 0 4px 0 #1f170c; animation: play-postcard-rec 1.2s ease-in-out infinite; }
+@keyframes play-postcard-rec { 50% { box-shadow: 0 4px 0 #1f170c, 0 0 0 8px rgb(232 85 63 / 0.25); } }
+.play-postcard-voice-note { font-size: 0.8125rem; color: #5c5040; }
+.play-postcard-voice-last { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.play-postcard-voice-last small { font-size: 0.8125rem; color: #5c5040; }
+.play-postcard-say:disabled { opacity: 0.6; cursor: default; }
+.play-postcard-thennow .play-then-now { display: grid; gap: 6px; }
+.play-postcard-thennow h4 { margin: 0; font-size: 0.9375rem; font-weight: 800; color: #2c2418; }
+.play-postcard-thennow .play-then-now-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 0.875rem; font-weight: 700; color: #4a3a20; }
+.play-postcard-thennow .kids-button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px;
+  border: 2px solid var(--trip-color); background: #fff; color: #2c2418; font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer;
+}
+.play-postcard-thennow .kids-button svg { width: 18px; height: 18px; }
+.play-postcard-thennow .kids-button:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .play-postcard-cut { animation: play-postcard-cut-fade 400ms ease both; }
+  @keyframes play-postcard-cut-fade { from { opacity: 0; } to { opacity: 1; } }
+  button.play-postcard-cut:hover { transform: none; }
+  .play-postcard-record:active { transform: none; }
+  .play-postcard-record[data-recording] { animation: play-postcard-rec-fade 2.4s ease-in-out infinite; }
+  @keyframes play-postcard-rec-fade { 50% { opacity: 0.8; } }
+  .play-trip-next-meter i { transition: none; }
 }

@@ -246,3 +246,26 @@ button.play-museum-case-art:focus-visible { outline: 3px solid #1f6feb; outline-
   .play-museum-tour-choices button:hover:not(:disabled) { transform: none; }
   .play-museum-strip::before, .play-museum-strip::after { transition: none; }
 }
+/* 영구 전시: 빛이 바랜 전시물(지금 기억 목록에 없는 낱말)은 그림을 흐리게, 조명 원뿔 없이. 잃은 것이 아니라 다시 만나자는 표시 */
+.play-museum-case[data-dim] .play-museum-case-art { border-style: dashed; background: radial-gradient(circle at 50% 35%, #f4efe6, #d9d0c2); }
+.play-museum-case[data-dim] .play-museum-case-art > * { filter: grayscale(1) blur(1.5px); opacity: .5; }
+.play-museum-case[data-dim] .play-museum-plinth { background: linear-gradient(#d9d0c2, #a99c86); }
+.play-museum-label-dim { background: rgba(255, 250, 241, .72); }
+.play-museum-label-dim .play-museum-ko { color: #5e3d14; }
+/* 오늘 다시 반짝인 전시물: 별빛이 받침대 위에서 반짝인다(기기 표시만) */
+.play-museum-case[data-revived] .play-museum-case-art { box-shadow: 0 0 0 4px #ffe7a6, 0 0 22px 6px rgba(255, 220, 120, .55), inset 0 -6px 10px rgba(0, 0, 0, .08); }
+.play-museum-sparkle { position: absolute; z-index: 2; top: 4px; right: 8%; display: grid; place-items: center; color: #f1c96a; filter: drop-shadow(0 0 4px rgba(255, 236, 170, .9)); pointer-events: none; animation: play-museum-sparkle 1.8s var(--ease, ease-in-out) infinite; }
+@keyframes play-museum-sparkle { 0%, 100% { opacity: .55; transform: scale(.85) rotate(0) } 50% { opacity: 1; transform: scale(1.1) rotate(12deg) } }
+.play-museum-hint b { color: #ffe7a6; }
+.play-museum-hint-dim { background: rgba(40, 32, 24, .62); box-shadow: inset 0 0 0 2px rgba(255, 231, 166, .35); }
+/* 전시물 예문 */
+.play-museum-sentence { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0; padding: 8px 12px; border-radius: 12px; background: #fff4dc; box-shadow: inset 0 0 0 2px #e9c56b; }
+.play-museum-sentence > span { flex: 1 1 auto; font-size: 1.15rem; font-weight: 800; color: #3b2a1a; }
+/* 다시 만나기 */
+.play-museum-revive-title { display: grid; gap: 2px; flex: 1 1 260px; margin: 0; font-weight: 600; line-height: 1.5; }
+.play-museum-revive-title b { font-weight: 800; color: #8a5a1f; }
+.play-museum-revive-word { margin: 0; font-size: 1.6rem; font-weight: 900; text-align: center; color: #3b2a1a; }
+.play-museum-revive .play-museum-tour-choices button { min-height: 104px; }
+@media (prefers-reduced-motion: reduce) {
+  .play-museum-sparkle { animation-name: play-museum-twinkle; animation-duration: 2.4s; }
+}

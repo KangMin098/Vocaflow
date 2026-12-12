@@ -7,10 +7,13 @@
 // 진열품 그림: 검토된 낱말 그림 → 색·수 견본 → 분류 아이콘의 「주제 표본」 → 중립 「낱말 카드」 순(MuseumSpecimen).
 // 전시실을 완성하면 관장 부엉이가 영어 한 문장으로 해설하고, 그 전시실 낱말로 듣고 고르는 「관람 투어」(3문항)를 연다.
 // 투어·되짚기는 연습이다 — 성장·숙달에 산입하지 않는다(기록을 쓰지 않는다).
-import { Award, ChevronLeft, ChevronRight, Landmark, Lock, Mic, Route, Volume2 } from 'lucide-react'
+// 영구 전시: 한 번 기억한 낱말(growth.learnedWords)과 이 기기의 기증 기록은 사라지지 않는다. 지금 기억 목록에 없는 전시물은
+// 「빛이 바랜 전시물」로 흐리게 두고, 누르면 그 낱말을 듣고 셋 중 찾는다 — 맞히면 오늘 하루 다시 반짝인다(기기 표시만).
+// 진열품 살펴보기에는 그 낱말의 짧은 영어 예문(museumSentence)을 음성으로 들려준다.
+import { Award, ChevronLeft, ChevronRight, Landmark, Lock, Mic, Route, Sparkles, Volume2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import type { PlayGrowth } from '@/lib/play-content/growth'
-import { balancedColumns, buildMuseum, completedHalls, curatorLine, donatedFromSeenSlots, donationBatch, donationSpeech, hallNeighbors, hallOfWord, hallSeenId, markSeen, museumDonatedKey, museumPreview, museumQuiz, museumSeenKey, museumTour, newlyCompleted, newlyDonated, newlyFilled, openHalls, parseSeen, stripEdges, visibleSlotCount, WING_ROW, type MuseumHall, type MuseumHallId, type MuseumSlot, type TourQuestion } from '@/lib/play-content/museum'
+import { seoulDay, type PlayGrowth } from '@/lib/play-content/growth'
+import { balancedColumns, buildMuseum, compactDonated, compactSeen, completedHalls, curatorLine, donatedFromSeenSlots, donationBatch, donationSpeech, hallNeighbors, hallOfWord, hallSeenId, markSeen, museumDonatedKey, museumPreview, museumQuiz, museumRevivedKey, museumSeenKey, museumSentence, museumTour, newlyCompleted, newlyDonated, newlyFilled, openHalls, parseRevived, parseSeen, reviveQuestion, reviveWord, serializeRevived, stripEdges, visibleSlotCount, WING_ROW, type MuseumHall, type MuseumHallId, type MuseumSlot, type TourQuestion } from '@/lib/play-content/museum'
 import { specimenCaption } from '@/lib/play-content/museum-specimen'
 import { PLAY_WORDS } from '@/lib/play-content/words'
 import { canSpeakEnglish, speakEnglish, subscribeVoices } from '@/lib/play-content/speak'
@@ -40,31 +43,100 @@ function readDonated(childId: string): string[] | null {
 function writeDonated(childId: string, words: string[]) {
   try { window.localStorage.setItem(museumDonatedKey(childId), JSON.stringify(words)) } catch { /* 저장 불가: 다음에 다시 의식을 연다 */ }
 }
+/** 오늘 다시 반짝인 전시물(기기 표시만 · 허브 동기화 밖) */
+function readRevived(childId: string, day: number): string[] {
+  try { return parseRevived(window.localStorage.getItem(museumRevivedKey(childId)), day) } catch { return [] }
+}
+function writeRevived(childId: string, day: number, words: string[]) {
+  try { window.localStorage.setItem(museumRevivedKey(childId), serializeRevived(day, words)) } catch { /* 저장 불가: 이번 화면에서만 반짝인다 */ }
+}
 const useCanSpeak = () => useSyncExternalStore(subscribeVoices, canSpeakEnglish, () => false)
 const reducedMotion = () => { try { return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false } catch { return false } }
 
-/** 받침대 하나: 위에서 조명이 비추고, 채운 칸은 진열품을 눌러 살펴본다. 빈 칸은 실루엣(새 낱말관은 빈 액자)만 보인다. */
-function ExhibitCase({ slot, fresh, delay, active, onPick }: { slot: MuseumSlot; fresh: boolean; delay?: CSSProperties; active: boolean; onPick: () => void }) {
+/**
+ * 받침대 하나: 위에서 조명이 비추고, 채운 칸은 진열품을 눌러 살펴본다. 빈 칸은 실루엣(아직 못 만난 낱말 — 표본실·수 방식은 빈 액자)만.
+ * 빛이 바랜 전시물(faded)은 그림을 흐리게, 낱말 이름을 감춰 두고 누르면 「다시 만나기」로 간다. 오늘 되찾은 전시물은 반짝인다.
+ */
+function ExhibitCase({ slot, order, fresh, faded, revived, delay, active, onPick }: { slot: MuseumSlot; order: number; fresh: boolean; faded: boolean; revived: boolean; delay?: CSSProperties; active: boolean; onPick: () => void }) {
   const caption = slot.word ? specimenCaption(slot.word) : null
   const art = <SpecimenArt word={slot.word} size={72} filled={slot.filled} />
   const inspectable = slot.filled && !!slot.word
-  return <li className="play-museum-case" data-filled={slot.filled || undefined} data-reveal={fresh || undefined} data-active={active || undefined} style={delay}>
-    {slot.filled && <span className="play-museum-cone" aria-hidden="true" />}
+  const label = faded ? `빛이 바랜 전시물 ${order}번 — 듣고 다시 찾기` : `${slot.word}${caption ? ` ${caption}` : ''}${revived ? ' 다시 반짝이는 전시물' : ''} 살펴보기`
+  return <li className="play-museum-case" data-filled={slot.filled || undefined} data-dim={faded || undefined} data-revived={revived || undefined} data-reveal={fresh || undefined} data-active={active || undefined} style={delay}>
+    {slot.filled && !faded && <span className="play-museum-cone" aria-hidden="true" />}
     {fresh && <span className="play-museum-spot" aria-hidden="true" style={delay} />}
+    {revived && <span className="play-museum-sparkle" aria-hidden="true"><Sparkles size={22} /></span>}
     {inspectable
-      ? <button type="button" className="play-museum-case-art" aria-pressed={active} aria-label={`${slot.word}${caption ? ` ${caption}` : ''} 살펴보기`} onClick={onPick}>{art}</button>
+      ? <button type="button" className="play-museum-case-art" aria-pressed={active} aria-label={label} onClick={onPick}>{art}</button>
       : <span className="play-museum-case-art" aria-hidden="true">{art}</span>}
     <span className="play-museum-plinth" aria-hidden="true" />
-    {inspectable
-      ? <span className="play-museum-label"><span lang="en">{slot.word}</span>{caption && <small className="play-museum-ko break-keep">{caption}</small>}</span>
-      : slot.filled
-        ? <span className="play-museum-label break-keep"><small className="play-museum-ko">기억한 낱말</small></span>
-        : <span className="play-museum-label play-museum-label-empty break-keep">빈 받침대</span>}
+    {faded
+      ? <span className="play-museum-label play-museum-label-dim break-keep"><small className="play-museum-ko">빛이 바랜 전시물</small></span>
+      : inspectable
+        ? <span className="play-museum-label"><span lang="en">{slot.word}</span>{revived ? <small className="play-museum-ko break-keep">다시 반짝여요</small> : caption && <small className="play-museum-ko break-keep">{caption}</small>}</span>
+        : slot.filled
+          ? <span className="play-museum-label break-keep"><small className="play-museum-ko">기억한 낱말</small></span>
+          : <span className="play-museum-label play-museum-label-empty break-keep">{slot.word ? '아직 못 만난 낱말' : '빈 받침대'}</span>}
   </li>
 }
 
-/** 진열품 살펴보기: 듣기 + 고르기 한 문제(되짚기 연습 — 성장·숙달에 넣지 않는다) */
-function ExhibitDetail({ hall, word, pool, say, onClose }: { hall: MuseumHallId; word: string; pool: readonly string[]; say: ((word: string) => void) | null; onClose: () => void }) {
+/** 전시물 예문: 그 낱말의 짧은 영어 한 문장. 음성을 쓸 수 있으면 「예문 듣기」 */
+function ExhibitSentence({ word, canSpeak }: { word: string; canSpeak: boolean }) {
+  const sentence = museumSentence(word)
+  if (!sentence) return null
+  return <p className="play-museum-sentence">
+    <span lang="en">{sentence}</span>
+    {canSpeak && <button type="button" className="play-museum-listen break-keep" onClick={() => speakEnglish(sentence)}><Volume2 size={20} aria-hidden="true" /> 예문 듣기</button>}
+  </p>
+}
+
+/**
+ * 빛이 바랜 전시물 다시 만나기: 낱말을 듣고(소리를 못 내면 그림 보기일 때만 읽고) 셋 중 찾는다. 틀리면 다시 고른다.
+ * 맞히면 오늘 하루 다시 반짝인다 — 기기 표시만, 성장·금화에 넣지 않는다.
+ */
+function ReviveDetail({ hall, word, say, onRevived, onOpen, onClose }: { hall: MuseumHall; word: string; say: ((word: string) => void) | null; onRevived: (word: string) => void; onOpen: () => void; onClose: () => void }) {
+  const question = useMemo(() => reviveQuestion(hall, word), [hall, word])
+  const [wrong, setWrong] = useState<string[]>([])
+  const [solved, setSolved] = useState(false)
+  useEffect(() => { setWrong([]); setSolved(false) }, [word])
+  const pictureOnly = !!question && question.choices.every(choice => !!PLAY_WORDS[choice])
+  const mode = !question ? null : say ? 'listen' : pictureOnly ? 'read' : null
+  // 열 때 한 번 들려준다(다시 그려도 되풀이하지 않는다)
+  useEffect(() => { if (mode === 'listen' && say) say(word) }, [mode, say, word])
+  const pick = (choice: string) => {
+    if (solved) return
+    if (choice === word) { setSolved(true); sfx('chime'); onRevived(word) }
+    else { setWrong(list => list.includes(choice) ? list : [...list, choice]); sfx('tap') }
+  }
+  return <div className="play-museum-detail play-museum-revive" role="region" aria-label="빛이 바랜 전시물 다시 만나기">
+    <div className="play-museum-detail-head">
+      <p className="play-museum-revive-title break-keep"><b>빛이 바랜 전시물</b>{mode === 'listen'
+        ? '오랜만이라 흐려졌을 뿐, 전시물은 그대로예요. 소리를 듣고 이 진열품을 찾아 주면 다시 반짝여요.'
+        : mode === 'read'
+          ? '오랜만이라 흐려졌을 뿐, 전시물은 그대로예요. 낱말을 읽고 맞는 그림을 찾아 주면 다시 반짝여요.'
+          : '오랜만이라 흐려졌을 뿐, 전시물은 그대로예요. 놀이에서 이 낱말을 다시 만나면 반짝여요.'}</p>
+      {mode === 'listen' && say && <button type="button" className="play-museum-listen break-keep" onClick={() => say(word)}><Volume2 size={20} aria-hidden="true" /> 다시 듣기</button>}
+      <button type="button" className="play-museum-close break-keep" onClick={onClose}>닫기</button>
+    </div>
+    {mode === 'read' && <p className="play-museum-revive-word" lang="en">{word}</p>}
+    {question && mode && <div className="play-museum-tour-choices">
+      {question.choices.map((choice, index) => {
+        const state = solved && choice === word ? 'right' : wrong.includes(choice) ? 'wrong' : undefined
+        const label = pictureOnly ? `${index + 1}번 그림 ${PLAY_WORDS[choice]?.ko ?? ''}`.trim() : choice
+        return <button key={choice} type="button" data-choice={choice} data-state={state} aria-label={label} disabled={solved && choice !== word} onClick={() => pick(choice)}>
+          <SpecimenArt word={choice} size={88} />
+          {!pictureOnly && <span className="sr-only" lang="en">{choice}</span>}
+        </button>
+      })}
+    </div>}
+    <p className="play-museum-feedback break-keep" role="status">{solved ? <>다시 반짝여요! <b lang="en">{word}</b> — 오늘 하루 불이 켜져 있어요.</> : wrong.length ? '다시 들어 보고 골라 봐요.' : ''}</p>
+    {solved && <div className="play-museum-tour-actions"><button type="button" className="break-keep" data-primary onClick={onOpen}>진열품 살펴보기</button></div>}
+    <p className="play-museum-tour-note break-keep">연습이라 성장 기록·금화에는 들어가지 않아요.</p>
+  </div>
+}
+
+/** 진열품 살펴보기: 듣기 + 예문 + 고르기 한 문제(되짚기 연습 — 성장·숙달에 넣지 않는다) */
+function ExhibitDetail({ hall, word, pool, say, canSpeak, onClose }: { hall: MuseumHallId; word: string; pool: readonly string[]; say: ((word: string) => void) | null; canSpeak: boolean; onClose: () => void }) {
   const quiz = useMemo(() => museumQuiz(hall, word, w => PLAY_WORDS[w]?.ko, pool), [hall, word, pool])
   const [picked, setPicked] = useState<string | null>(null)
   useEffect(() => { setPicked(null) }, [word])
@@ -76,6 +148,7 @@ function ExhibitDetail({ hall, word, pool, say, onClose }: { hall: MuseumHallId;
       {say && <button type="button" className="play-museum-listen break-keep" onClick={() => say(word)}><Volume2 size={20} aria-hidden="true" /> 듣기</button>}
       <button type="button" className="play-museum-close break-keep" onClick={onClose}>닫기</button>
     </div>
+    <ExhibitSentence word={word} canSpeak={canSpeak} />
     {!quiz && caption && <p className="play-museum-detail-note break-keep">{caption}{caption.endsWith('표본') ? ' — 이 낱말이 속한 무리를 보여 주는 표시예요' : ''}</p>}
     {quiz && <div className="play-museum-quiz">
       <p className="break-keep">무슨 뜻일까요? <small>(연습이에요 — 점수에 들어가지 않아요)</small></p>
@@ -232,9 +305,20 @@ function hallColumns(hall: MuseumHall): { cols: number; wide: number; visible: n
 /** 표본실 장식 차례(4가지 방을 표본실 차례대로 돌려 쓴다) */
 const wingTheme = (halls: readonly MuseumHall[], hall: MuseumHall) => hall.kind === 'wing' ? String(halls.filter(item => item.kind === 'wing').findIndex(item => item.id === hall.id) % 4) : undefined
 
-/** knownWords: 실제 기억 기록의 낱말 목록이 있을 때만 넘긴다. 없으면 기억한 낱말 수로 채운다. */
-export function PlayMuseum({ growth, childId, knownWords = null }: { growth: PlayGrowth; childId?: string; knownWords?: readonly string[] | null }) {
-  const museum = useMemo(() => buildMuseum(growth, knownWords), [growth, knownWords])
+/**
+ * 낱말 목록은 growth.learnedWords(누적) · growth.knownWords(지금 기억)에서 읽는다. knownWords prop 은 하위 호환(넘기면 지금 기억 목록으로 쓴다).
+ * 목록이 하나도 없으면 기억한 낱말 수만큼 칸만 켠다. today: 서울 기준 날짜 칸(seoulDay) — 생략하면 화면에서 한 번 읽는다.
+ */
+export function PlayMuseum({ growth, childId, knownWords = null, today }: { growth: PlayGrowth; childId?: string; knownWords?: readonly string[] | null; today?: number }) {
+  // 이 기기의 기증 기록(예전에 기억해 전시한 낱말)도 진열에 남긴다 — 읽기 전에는 의식을 열지 않는다
+  const [kept, setKept] = useState<string[] | null>(null)
+  const [day, setDay] = useState<number | null>(today ?? null)
+  const [revived, setRevived] = useState<string[]>([])
+  const [reviving, setReviving] = useState<string | null>(null)
+  useEffect(() => { setKept(childId ? readDonated(childId) ?? [] : null) }, [childId])
+  useEffect(() => { setDay(today ?? seoulDay(new Date())) }, [today])
+  useEffect(() => { setRevived(childId && day !== null ? readRevived(childId, day) : []) }, [childId, day])
+  const museum = useMemo(() => buildMuseum(growth, knownWords, kept), [growth, knownWords, kept])
   const [hall, setHall] = useState<MuseumHallId>('animal')
   const [reveal, setReveal] = useState<string[]>([])
   const [ritual, setRitual] = useState(false)
@@ -255,7 +339,7 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
     else if (canSpeak) speakEnglish(word)
   }, [play, canSpeak])
   useEffect(() => {
-    if (!childId) return
+    if (!childId || kept === null) return
     const seen = readSeen(childId)
     const fresh = newlyFilled(museum, seen)
     const done = newlyCompleted(museum, seen)
@@ -274,9 +358,9 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
     if (first) setHall(first)
     sfx(arrived.length ? 'gift' : 'chime')
     const sizes = new Map(museum.halls.map(item => [item.id, item.slots.length]))
-    writeSeen(childId, markSeen(seen, [...fresh, ...done.map(id => hallSeenId(id, sizes.get(id)))]))
-    if (museum.mode === 'words' && arrived.length) writeDonated(childId, markSeen(donated, arrived))
-  }, [childId, museum])
+    writeSeen(childId, compactSeen(museum, markSeen(seen, [...fresh, ...done.map(id => hallSeenId(id, sizes.get(id)))])))
+    if (museum.mode === 'words' && arrived.length) writeDonated(childId, compactDonated(markSeen(donated, arrived)))
+  }, [childId, museum, kept])
   useEffect(() => {
     // 고른 전시실 칩이 한 줄 띠 밖에 있으면 보이는 곳으로(세로 스크롤은 건드리지 않는다)
     const tab = tabs.current.get(hall)
@@ -318,13 +402,27 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
   const tourReady = questions.length === 3 && questions.every(item => !!PLAY_WORDS[item.word]?.audio || canSpeak)
   const touring = tour === current.id && tourReady
   const route = hallNeighbors(opened, current.id)
-  const go = (id: MuseumHallId) => { setHall(id); setPick(null); setTour(null) }
+  const go = (id: MuseumHallId) => { setHall(id); setPick(null); setReviving(null); setTour(null) }
   const scrollStrip = (dir: 1 | -1) => {
     const el = strip.current
     if (!el) return
     try { el.scrollBy({ left: dir * Math.max(120, el.clientWidth * 0.7), behavior: reducedMotion() ? 'auto' : 'smooth' }) } catch { el.scrollLeft += dir * el.clientWidth * 0.7 }
   }
   const sayWord = PLAY_WORDS[picked?.word ?? '']?.audio || canSpeak ? say : null
+  const revivedSet = new Set(revived)
+  const isFaded = (slot: MuseumSlot) => !!slot.dim && !revivedSet.has(slot.word)
+  const fadedHere = current.slots.filter(isFaded).length
+  const pickSlot = (slot: MuseumSlot) => {
+    const closing = pick === slot.id
+    setPick(closing ? null : slot.id)
+    setReviving(!closing && isFaded(slot) ? slot.id : null)
+  }
+  const revive = (word: string) => {
+    const next = reviveWord(revived, word)
+    setRevived(next)
+    if (childId && day !== null) writeRevived(childId, day, next)
+  }
+  const fadedOrder = new Map(current.slots.filter(slot => slot.dim).map((slot, index) => [slot.id, index + 1]))
   return <section className="play-museum" aria-labelledby="play-museum-title">
     <h3 id="play-museum-title" className="break-keep"><Landmark size={18} aria-hidden="true" /> 낱말 박물관
       <em className="play-museum-counter">기증 {museum.donated}/{museum.total} · 완성 {badges.done}/{badges.total}</em>
@@ -369,18 +467,22 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
         {shown.map((slot, index) => {
           const fresh = reveal.includes(slot.id)
           const delay = fresh ? { animationDelay: `${Math.min(index, 12) * 120}ms` } : undefined
-          return <ExhibitCase key={slot.id} slot={slot} fresh={fresh} delay={delay} active={pick === slot.id} onPick={() => setPick(id => id === slot.id ? null : slot.id)} />
+          return <ExhibitCase key={slot.id} slot={slot} order={fadedOrder.get(slot.id) ?? 0} fresh={fresh} faded={isFaded(slot)} revived={!!slot.dim && revivedSet.has(slot.word)} delay={delay} active={pick === slot.id} onPick={() => pickSlot(slot)} />
         })}
       </ul>
       {hidden > 0 && <p className="play-museum-hint break-keep">이 전시실에는 빈 받침대가 {hidden}개 더 있어요. 새 낱말을 기억할 때마다 하나씩 채워져요.</p>}
-      {picked && <ExhibitDetail hall={current.id} word={picked.word} pool={pool} say={sayWord} onClose={() => setPick(null)} />}
+      {fadedHere > 0 && <p className="play-museum-hint play-museum-hint-dim break-keep">빛이 바랜 전시물 {fadedHere}개 — 오랜만이라 흐려졌을 뿐, 전시물은 그대로 내 것이에요. 눌러서 듣고 찾으면 오늘 다시 반짝여요.</p>}
+      {picked && reviving === picked.id
+        ? <ReviveDetail hall={current} word={picked.word} say={sayWord} onRevived={revive} onOpen={() => setReviving(null)} onClose={() => { setPick(null); setReviving(null) }} />
+        : picked && <ExhibitDetail hall={current.id} word={picked.word} pool={pool} say={sayWord} canSpeak={canSpeak} onClose={() => setPick(null)} />}
       {touring
         ? <MuseumTour key={current.id} hall={current} questions={questions} say={say} onClose={() => setTour(null)} />
         : <CuratorDesk hall={current} canSpeak={canSpeak} tourReady={tourReady} onTour={() => { setTour(current.id); setPick(null) }} />}
       {!current.complete && current.kind === 'wing' && <p className="play-museum-hint break-keep">{current.id === 'wing-misc'
         ? '다른 놀이에서 만난 낱말 중 표본실 분류에 없는 낱말을 기억하면 여기에 진열돼요. 그림이 없는 낱말은 낱말 카드나 색·수 견본으로 놓여요.'
         : `다른 놀이에서 만난 ${current.name.replace(/ 표본실$/, '')} 낱말을 기억하면 여기에 진열돼요. 이 표본실 받침대는 모두 ${current.slots.length}개예요.`}</p>}
-      {museum.mode === 'count' && <p className="play-museum-hint break-keep">켜진 진열장 수는 기억한 낱말 수예요. 진열장의 낱말은 이 전시실에서 배울 낱말이에요 — 눌러서 들어 봐요.</p>}
+      {museum.mode === 'words' && current.kind === 'theme' && !current.complete && <p className="play-museum-hint play-museum-legend break-keep"><b>불이 켜진 진열품</b>은 내가 기억한 낱말이에요. <b>그림자만 보이는 받침대</b>는 아직 못 만난 낱말 — 놀이에서 만나 기억하면 불이 켜져요.</p>}
+      {museum.mode === 'count' && <p className="play-museum-hint break-keep">불이 켜진 받침대 수는 내가 기억한 낱말 수예요. 어떤 낱말인지 알려 주는 낱말 기록이 아직 없어서 진열품에 이름을 붙이지 않았어요.</p>}
       {(route.prev || route.next) && <nav className="play-museum-route" aria-label="전시실 이동">
         {route.prev && <button type="button" className="break-keep" data-dir="prev" onClick={() => go(route.prev!.id)}><ChevronLeft size={22} aria-hidden="true" /> {route.prev.name}</button>}
         {route.next && <button type="button" className="break-keep" data-dir="next" onClick={() => go(route.next!.id)}>{route.next.name} <ChevronRight size={22} aria-hidden="true" /></button>}

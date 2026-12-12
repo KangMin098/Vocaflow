@@ -1,6 +1,10 @@
 // apps/web/src/lib/play-content/museum.ts
-// 낱말 박물관: 전시실마다 진열 칸이 있고, 아이가 실제로 기억하는 낱말(growth.knownWords)로만 채워진다.
-// 낱말 목록(knownWords)이 주어지면 그 낱말만 칸에 놓고, 없으면 기억한 낱말 수를 전시실 순서대로 누적 문턱으로 나눈다.
+// 낱말 박물관: 전시실마다 진열 칸이 있고, 아이가 실제로 기억한 낱말로만 채워진다.
+// - 영구 전시(낱말 방식): 한 번이라도 기억한 낱말(growth.learnedWords) + 지금 기억 중(knownWords) + 이 기기의 기증 기록을 진열한다.
+//   한 번 전시된 낱말은 사라지지 않고 완성 명판도 남는다. 지금 기억 목록에 없는 전시물은 dim(「빛이 바랜 전시물」) —
+//   잃은 것이 아니라 다시 만나자는 표시다. 듣고 고르기(reviveQuestion)를 맞히면 오늘 하루 다시 반짝인다(기기 표시만 · 성장 미산입).
+// - 수 방식(낱말 목록 없음): 기억한 낱말 수를 전시실 순서대로 누적 문턱으로 나눠 칸 수만 켠다. 어떤 낱말인지 모르므로
+//   칸에 낱말을 적지 않는다(아이가 안다는 증거 없는 낱말을 「기증」으로 보이지 않는다).
 // - 주제 전시실 10개: 앱이 실제로 가르치는 낱말(PLAY_WORDS) 전부를 뜻 묶음으로 나눈다. 앞 7개 전시실의 기존 낱말 순서는
 //   그대로 두고 뒤에만 붙인다 — 기기에 남은 본 칸 기록(`animal:3` 같은 id)이 같은 낱말을 가리킨다.
 // - 표본실(새 낱말관): 주제 전시실 밖에서 기억한 낱말(다른 꾸러미 코스 낱말)을 분류표(SPECIMEN_TOPICS)의 대분류별
@@ -12,8 +16,8 @@
 // - 기증 의식: 낱말이 새로 「기억」이 되면 관장 부엉이가 낱말 + 영어 한마디(donationSpeech)를 들려준다. 기기·아이마다 낱말당 한 번(museumDonatedKey).
 // 채운 칸 수는 실제 기억 기록을 넘지 않는다(숙달을 지어내지 않는다). 성장에 산입하지 않는다. 시계·난수를 쓰지 않는다.
 import { WORD_GROUPS } from './word-groups'
-import { WORD_MILESTONES, type PlayGrowth } from './growth'
-import { SPECIMEN_TOPICS, topicName, topicWords, type SpecimenTopicId } from './museum-specimen'
+import { WORD_MILESTONES, type PlayGrowth, learnedCount } from './growth'
+import { SPECIMEN_COLORS, SPECIMEN_NUMBERS, SPECIMEN_TOPICS, topicName, topicWords, type SpecimenTopicId } from './museum-specimen'
 
 const GROUP = Object.fromEntries(WORD_GROUPS.map(group => [group.id, group.words])) as Record<string, readonly string[]>
 
@@ -77,10 +81,14 @@ export function hallOfWord(raw: string): MuseumHallId | null {
   return TOPIC_WING_OF.get(word) ?? 'wing-misc'
 }
 
-/** word: 이 칸이 전시하는 낱말. 주제 전시실 빈 칸은 그 낱말의 실루엣, 새 낱말관 빈 칸은 word 가 '' 다. */
-export interface MuseumSlot { id: string; filled: boolean; word: string }
+/**
+ * word: 이 칸이 전시하는 낱말. 낱말 방식의 주제 전시실 빈 칸은 그 낱말의 실루엣(아직 못 만난 낱말), 표본실 빈 칸과
+ * 수 방식의 모든 칸은 word 가 '' 다. dim: 한 번 기억했지만 지금 기억 목록에 없는 전시물(빛이 바랜 전시물) — 칸은 채워진 채다.
+ */
+export interface MuseumSlot { id: string; filled: boolean; word: string; dim?: boolean }
 export interface MuseumHall { id: MuseumHallId; name: string; kind: 'theme' | 'wing'; unlockAt: number; slots: MuseumSlot[]; filled: number; complete: boolean; plaque: string | null }
-export interface Museum { halls: MuseumHall[]; donated: number; total: number; mode: 'words' | 'count' }
+/** fading: 빛이 바랜 전시물 수(낱말 방식 · 지금 기억 목록이 있을 때만 센다) */
+export interface Museum { halls: MuseumHall[]; donated: number; total: number; mode: 'words' | 'count'; fading: number }
 
 function finishHall(id: MuseumHallId, name: string, kind: MuseumHall['kind'], unlockAt: number, slots: MuseumSlot[]): MuseumHall {
   const filled = slots.filter(slot => slot.filled).length
@@ -88,13 +96,31 @@ function finishHall(id: MuseumHallId, name: string, kind: MuseumHall['kind'], un
   return { id, name, kind, unlockAt, slots, filled, complete, plaque: complete ? `${name} 완성 — 낱말 ${slots.length}개를 모두 기증했어요` : null }
 }
 
-/** 박물관 상태. knownWords 는 실제 기억 기록(낱말)일 때만 넘긴다. */
-export function buildMuseum(growth: Pick<PlayGrowth, 'words'>, knownWords?: readonly string[] | null): Museum {
-  const known = Math.max(0, Math.floor(growth.words.known || 0))
-  const set = knownWords ? new Set(knownWords.map(word => word.trim().toLowerCase()).filter(word => WORD_SHAPE.test(word))) : null
+/** 박물관이 읽는 성장 값: 수(words) + 서버 기록에서 온 낱말 목록(있을 때만) */
+export type MuseumGrowth = Pick<PlayGrowth, 'words'> & Partial<Pick<PlayGrowth, 'learnedWords' | 'knownWords'>>
+
+const cleanWords = (list: readonly string[]) => list.map(word => (typeof word === 'string' ? word : '').trim().toLowerCase()).filter(word => WORD_SHAPE.test(word))
+
+/**
+ * 박물관 상태.
+ * - 낱말 방식: growth.learnedWords(누적) · 지금 기억 목록(knownWords 인자 → growth.knownWords) 중 하나라도 있으면.
+ *   진열 = learned ∪ known ∪ kept(이 기기의 기증 기록 — 예전에 기억해 전시한 낱말). 지금 기억 목록이 있으면 거기 없는 전시물은 dim.
+ * - 수 방식: 목록이 없으면 learnedCount 만큼 칸을 켜되 낱말은 적지 않는다. kept 는 쓰지 않는다(목록 없이 낱말을 보이지 않는다).
+ */
+export function buildMuseum(growth: MuseumGrowth, knownWords?: readonly string[] | null, kept?: readonly string[] | null): Museum {
+  const known = learnedCount(growth)
+  const knownList = knownWords ?? growth.knownWords ?? null
+  const learnedList = growth.learnedWords ?? null
+  const set = knownList || learnedList ? new Set(cleanWords([...(learnedList ?? []), ...(knownList ?? []), ...(kept ?? [])])) : null
+  const now = knownList ? new Set(cleanWords(knownList)) : null
+  const place = (id: string, word: string): MuseumSlot => now && !now.has(word) ? { id, filled: true, word, dim: true } : { id, filled: true, word }
   let offset = 0
   const themed = MUSEUM_HALLS.map(hall => {
-    const slots = hall.words.map((word, index): MuseumSlot => ({ id: `${hall.id}:${index}`, filled: set ? set.has(word) : offset + index < known, word }))
+    const slots = hall.words.map((word, index): MuseumSlot => {
+      const id = `${hall.id}:${index}`
+      if (set) return set.has(word) ? place(id, word) : { id, filled: false, word }
+      return { id, filled: offset + index < known, word: '' }
+    })
     offset += hall.words.length
     return finishHall(hall.id, hall.name, 'theme', hall.unlockAt, slots)
   })
@@ -114,7 +140,7 @@ export function buildMuseum(growth: Pick<PlayGrowth, 'words'>, knownWords?: read
       if (set) {
         const word = def.words[index]
         // 낱말 id 로 둬서 새 낱말이 앞에 끼어들거나 표본실이 바뀌어도 본 기록이 다른 칸으로 밀리지 않는다
-        return word ? { id: `new:${word}`, filled: true, word } : { id: `${def.id}:${index}`, filled: false, word: '' }
+        return word ? place(`new:${word}`, word) : { id: `${def.id}:${index}`, filled: false, word: '' }
       }
       return { id: `${def.id}:${index}`, filled: index < overflow, word: '' }
     })
@@ -127,7 +153,8 @@ export function buildMuseum(growth: Pick<PlayGrowth, 'words'>, knownWords?: read
   const halls = [...themed, ...wings]
   const donated = halls.reduce((sum, hall) => sum + hall.filled, 0)
   const total = halls.reduce((sum, hall) => sum + hall.slots.length, 0)
-  return { halls, donated, total, mode: set ? 'words' : 'count' }
+  const fading = halls.reduce((sum, hall) => sum + hall.slots.filter(slot => slot.dim).length, 0)
+  return { halls, donated, total, mode: set ? 'words' : 'count', fading }
 }
 
 /** 채워졌지만 아직 보지 않은 칸 */
@@ -148,6 +175,26 @@ export function parseSeen(raw: string | null): string[] {
     const value: unknown = raw ? JSON.parse(raw) : []
     return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
   } catch { return [] }
+}
+
+/**
+ * 본 칸 기록 상한(항목 수). 본 칸·기증 기록은 허브 동기화(HUB_STATE_MAX_CHARS 9만 자)에 실린다.
+ * 정상 기록은 채운 칸 id(주제 칸 + 표본실 `new:낱말` = 기억한 낱말 수만큼) + 전시실 완성 id 라 낱말 목록 크기로 자연 상한이 있다.
+ * 다만 수 방식 ↔ 낱말 방식을 오가면 쓰이지 않는 칸 id(`wing-animal:7` 등)가 쌓일 수 있어, 상한을 넘을 때만 정리한다.
+ */
+export const MUSEUM_SEEN_MAX = 1200
+
+/** 본 칸 기록 정리: 상한 이하면 그대로, 넘으면 완성 id(`hall:`) + 지금 채운 칸 id 만 남긴다(다시 비추지 않을 칸은 지키고 낡은 칸만 버린다). */
+export function compactSeen(museum: Museum, seen: readonly string[]): string[] {
+  const unique = [...new Set(seen)]
+  if (unique.length <= MUSEUM_SEEN_MAX) return unique
+  const live = new Set(museum.halls.flatMap(hall => hall.slots.filter(slot => slot.filled).map(slot => slot.id)))
+  return unique.filter(id => id.startsWith('hall:') || live.has(id))
+}
+
+/** 기증 기록 정리: 낱말 꼴만, 중복 없이. 기증 기록은 진열(kept)에 다시 들어가므로 기억한 낱말 목록 크기가 곧 상한이다. */
+export function compactDonated(donated: readonly string[]): string[] {
+  return [...new Set(cleanWords(donated))]
 }
 
 /**
@@ -344,11 +391,124 @@ export function donatedFromSeenSlots(museum: Museum, seenSlots: readonly string[
   return [...new Set(museum.halls.flatMap(hall => hall.slots.filter(slot => slot.filled && slot.word && had.has(slot.id)).map(slot => slot.word)))]
 }
 
-/** 새로 「기억」이 되어 처음 들어온 낱말(이 기기에서 아직 의식을 보지 않은 것). 문턱 방식은 실제 낱말을 모르므로 없다. */
+/**
+ * 새로 「기억」이 되어 처음 들어온 낱말(이 기기에서 아직 의식을 보지 않은 것). 문턱 방식은 실제 낱말을 모르므로 없다.
+ * 빛이 바랜 전시물은 「새 기증」으로 축하하지 않는다 — 다시 기억이 되면 그때 의식을 연다.
+ */
 export function newlyDonated(museum: Museum, donated: readonly string[]): string[] {
   if (museum.mode !== 'words') return []
   const had = new Set(donated)
-  return museumWords(museum).filter(word => !had.has(word))
+  const faded = new Set(museum.halls.flatMap(hall => hall.slots.filter(slot => slot.dim).map(slot => slot.word)))
+  return museumWords(museum).filter(word => !had.has(word) && !faded.has(word))
+}
+
+/**
+ * 오늘 다시 반짝인 전시물 기록(기기 표시만). 키가 `everyen-play-` 로 시작하지 않아 허브 동기화에 실리지 않는다.
+ * 값은 { day, words } — day 가 오늘이 아니면 빈 목록(하루가 지나면 저절로 비워진다 · 크기 상한 = 오늘 되찾은 낱말 수).
+ */
+export const museumRevivedKey = (childId: string) => `everyen-local-museum-revived:${childId}`
+
+export function parseRevived(raw: string | null, today: number): string[] {
+  try {
+    const value: unknown = raw ? JSON.parse(raw) : null
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return []
+    const { day, words } = value as { day?: unknown; words?: unknown }
+    return day === today && Array.isArray(words) ? [...new Set(cleanWords(words.filter((item): item is string => typeof item === 'string')))] : []
+  } catch { return [] }
+}
+
+export function serializeRevived(today: number, words: readonly string[]): string {
+  return JSON.stringify({ day: today, words: [...new Set(cleanWords(words))] })
+}
+
+/** 전시실이 진열하려는 낱말 목록(주제 전시실 · 분류 표본실). 여러 낱말관은 정해진 낱말이 없어 빈 목록. */
+function hallCatalog(hallId: MuseumHallId): readonly string[] {
+  return MUSEUM_HALLS.find(hall => hall.id === hallId)?.words ?? TOPIC_WINGS.find(wing => wing.id === hallId)?.words ?? []
+}
+
+/**
+ * 빛이 바랜 전시물 다시 만나기: 그 낱말을 듣고 셋 중 고른다. 오답은 같은 전시실에 진열된 다른 낱말이 먼저,
+ * 모자라면 그 전시실이 진열하려는 낱말에서. 결정적(시계·난수 없음). 오답 2개를 못 만들면 null. 성장·숙달에 산입하지 않는다.
+ */
+export function reviveQuestion(hall: Pick<MuseumHall, 'id' | 'slots'>, raw: string): TourQuestion | null {
+  const word = raw.trim().toLowerCase()
+  const shown = [...new Set(hall.slots.filter(slot => slot.filled && slot.word).map(slot => slot.word))]
+  const at = Math.max(0, shown.indexOf(word))
+  const rotate = (list: readonly string[]) => list.length ? [...list.slice(at % list.length), ...list.slice(0, at % list.length)] : []
+  const mates = rotate(shown.filter(other => other !== word))
+  const extra = rotate(hallCatalog(hall.id).filter(other => other !== word && !shown.includes(other)))
+  const others = [...mates, ...extra].slice(0, 2)
+  if (others.length < 2) return null
+  const choices = [...others]
+  choices.splice((at + word.length) % 3, 0, word)
+  return { word, choices }
+}
+
+/** 오늘 다시 반짝인 낱말 목록에 하나 더한다(중복 없이) */
+export const reviveWord = (revived: readonly string[], word: string): string[] => [...new Set([...revived, word.trim().toLowerCase()])]
+
+// ── 전시물 예문: 그 낱말의 짧은 영어 한 문장(en-US 음성). 전시실(뜻 묶음)마다 문형을 정하고, 문형이 맞지 않는 낱말은 따로 쓴다.
+// 문형을 확신할 수 없는 낱말(여러 낱말관의 분류 모를 낱말)은 예문을 만들지 않는다(틀린 영어를 들려주지 않는다).
+const AN_EXCEPT = /^(uni|use|usu|ur|eu|one)/
+const article = (word: string) => /^[aeiou]/.test(word) && !AN_EXCEPT.test(word) ? 'an' : 'a'
+const SENTENCE_OVERRIDE: Readonly<Record<string, string>> = {
+  egg: 'I like eggs.', up: 'Look up!', down: 'Look down!',
+  breakfast: 'It is time for breakfast.', lunch: 'It is time for lunch.', dinner: 'It is time for dinner.',
+  home: "Let's go home.", fun: 'This is fun!', love: 'I love you.',
+  sunny: 'It is sunny today.', cloudy: 'It is cloudy today.', rainy: 'It is rainy today.', snowy: 'It is snowy today.', windy: 'It is windy today.', weather: 'How is the weather?', wind: 'The wind is cold.', parents: 'These are my parents.',
+  english: 'I like English.', math: 'I like math.', science: 'I like science.', art: 'I like art.', music: 'I like music.',
+  homework: 'I do my homework.', class: 'I like my class.', lesson: 'The lesson is fun.', story: 'Read the story.', test: 'I have a test.',
+  baseball: 'I play baseball.', basketball: 'I play basketball.', soccer: 'I play soccer.', tennis: 'I play tennis.',
+  game: "Let's play a game.", party: "Let's have a party.", song: "Let's sing a song.", sport: 'I like sports.', team: 'We are a team.',
+  afternoon: 'Good afternoon!', autumn: 'I like autumn.', birthday: 'Happy birthday!', day: 'Have a nice day!', evening: 'Good evening!',
+  holiday: 'Today is a holiday.', hour: 'I play for an hour.', minute: 'Wait a minute.', month: 'See you next month!', morning: 'Good morning!',
+  night: 'Good night!', noon: 'It is noon.', season: 'What season is it?', spring: 'I like spring.', summer: 'I like summer.',
+  time: 'What time is it?', today: 'I am happy today.', tomorrow: 'See you tomorrow!', week: 'See you next week!', weekend: 'I like the weekend.',
+  winter: 'I like winter.', year: 'Happy New Year!', yesterday: 'I played yesterday.',
+  monday: 'Today is Monday.', tuesday: 'Today is Tuesday.', wednesday: 'Today is Wednesday.', thursday: 'Today is Thursday.',
+  friday: 'Today is Friday.', saturday: 'Today is Saturday.', sunday: 'Today is Sunday.',
+  one: 'I see one star.', hundred: 'I see a hundred stars.',
+}
+/** 사람 표본실 중 「내 ~」로 말하는 낱말 */
+const KIN = new Set(['aunt', 'cousin', 'daughter', 'father', 'friend', 'grandfather', 'grandma', 'grandmother', 'grandpa', 'mother', 'parent', 'son', 'uncle'])
+const SENTENCE_FRAME: Readonly<Partial<Record<MuseumHallId, (word: string) => string>>> = {
+  animal: word => `I see ${article(word)} ${word}.`,
+  food: word => `I like ${word}.`,
+  color: word => `It is ${word}.`,
+  action: word => `I can ${word}.`,
+  feeling: word => `I am ${word}.`,
+  family: word => `This is my ${word}.`,
+  body: word => `This is my ${word}.`,
+  number: word => `I see ${word} stars.`,
+  sky: word => `Look at the ${word}.`,
+  thing: word => `Look at the ${word}.`,
+  'wing-animal': word => `I see ${article(word)} ${word}.`,
+  'wing-food': word => `Look at the ${word}.`,
+  'wing-place': word => `Let's go to the ${word}.`,
+  'wing-action': word => `I can ${word}.`,
+  'wing-feeling': word => `I am ${word}.`,
+  'wing-describe': word => `It is ${word}.`,
+  'wing-nature': word => `Look at the ${word}.`,
+  'wing-body': word => `Look at my ${word}.`,
+  'wing-people': word => KIN.has(word) ? `This is my ${word}.` : `Look at the ${word}.`,
+  'wing-clothes': word => `Look at my ${word}.`,
+  'wing-transport': word => `I see ${article(word)} ${word}.`,
+  'wing-school': word => `Look at the ${word}.`,
+  'wing-home': word => `Look at the ${word}.`,
+  'wing-toy': word => `Look at the ${word}.`,
+}
+
+/** 전시물 예문 한 문장(정해진 문형 · 결정적). 문형을 모르는 낱말은 null. */
+export function museumSentence(raw: string): string | null {
+  const word = raw.trim().toLowerCase()
+  if (!WORD_SHAPE.test(word)) return null
+  const fixed = SENTENCE_OVERRIDE[word]
+  if (fixed) return fixed
+  if (SPECIMEN_COLORS[word]) return `It is ${word}.`
+  if (SPECIMEN_NUMBERS[word] !== undefined) return `I see ${word} stars.`
+  const hall = hallOfWord(word)
+  const frame = hall ? SENTENCE_FRAME[hall] : undefined
+  return frame ? frame(word) : null
 }
 
 export interface TourQuestion { word: string; choices: string[] }

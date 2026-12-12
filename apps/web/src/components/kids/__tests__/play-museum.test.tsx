@@ -110,6 +110,80 @@ describe('낱말 박물관', () => {
   })
 })
 
+describe('낱말 박물관 · 영구 전시 · 다시 만나기 · 예문', () => {
+  const withLists = (learnedWords: string[], knownWords: string[]): PlayGrowth => ({ ...growth(knownWords.length), words: { known: knownWords.length, learned: learnedWords.length, met: learnedWords.length, next: 10, previous: 0 }, learnedWords, knownWords })
+  it('쉬어서 지금 기억 목록에서 빠진 낱말도 진열에 남고, 빛이 바랜 전시물을 듣고 찾으면 오늘 다시 반짝인다(성장 기록 없음)', async () => {
+    stubSpeech()
+    vi.stubGlobal('Audio', class { src: string; playbackRate = 1; onended = null; onerror = null; constructor(src: string) { this.src = src } play() { spoken.push(`audio:${this.src}`); return Promise.resolve() } pause() {} })
+    window.localStorage.setItem('everyen-play-museum-seen:c7', JSON.stringify(['animal:0', 'animal:1', 'animal:2', 'animal:4']))
+    window.localStorage.setItem('everyen-play-museum-donated:c7', JSON.stringify(['bear', 'bird', 'cat', 'dog']))
+    await act(async () => root.render(<PlayMuseum growth={withLists(['bear', 'bird', 'cat', 'dog'], ['cat'])} childId="c7" today={500} />))
+    expect(host.querySelector('.play-museum-ritual')).toBeNull()
+    const filled = [...host.querySelectorAll('.play-museum-case[data-filled]')]
+    expect(filled).toHaveLength(4)
+    const dim = [...host.querySelectorAll<HTMLElement>('.play-museum-case[data-dim]')]
+    expect(dim).toHaveLength(3)
+    // 빛이 바랜 전시물은 이름을 감추고 「빛이 바랜 전시물」로
+    expect(dim.every(c => c.querySelector('.play-museum-label')?.textContent === '빛이 바랜 전시물')).toBe(true)
+    expect(host.querySelector('.play-museum-hint-dim')?.textContent).toContain('빛이 바랜 전시물 3개')
+    expect(host.querySelector('.play-museum-legend')?.textContent).toContain('아직 못 만난 낱말')
+    expect(host.textContent).not.toContain('배울 낱말')
+    // 첫 빛 바랜 전시물(bear)을 누르면 낱말을 듣고 셋 중 찾는다
+    const bear = dim[0].querySelector<HTMLButtonElement>('button')!
+    expect(bear.getAttribute('aria-label')).toBe('빛이 바랜 전시물 1번 — 듣고 다시 찾기')
+    spoken.length = 0
+    await act(async () => bear.click())
+    const panel = host.querySelector('.play-museum-revive')!
+    expect(spoken).toHaveLength(1)
+    expect(spoken[0]).toMatch(/bear/)
+    const choices = [...panel.querySelectorAll<HTMLButtonElement>('.play-museum-tour-choices button')]
+    expect(choices).toHaveLength(3)
+    expect(choices.map(b => b.dataset.choice)).toContain('bear')
+    const wrong = choices.find(b => b.dataset.choice !== 'bear')!
+    await act(async () => wrong.click())
+    expect(wrong.dataset.state).toBe('wrong')
+    expect(window.localStorage.getItem('everyen-local-museum-revived:c7')).toBeNull()
+    await act(async () => choices.find(b => b.dataset.choice === 'bear')!.click())
+    expect(host.querySelector('.play-museum-revive .play-museum-feedback')?.textContent).toContain('다시 반짝여요')
+    expect(JSON.parse(window.localStorage.getItem('everyen-local-museum-revived:c7')!)).toEqual({ day: 500, words: ['bear'] })
+    expect(host.querySelectorAll('.play-museum-case[data-dim]')).toHaveLength(2)
+    expect(host.querySelector('.play-museum-case[data-revived] .play-museum-label span')?.textContent).toBe('bear')
+    // 성장·기증 기록은 바뀌지 않는다
+    expect(JSON.parse(window.localStorage.getItem('everyen-play-museum-donated:c7')!)).toEqual(['bear', 'bird', 'cat', 'dog'])
+    // 「진열품 살펴보기」로 가면 예문을 음성으로 들을 수 있다
+    const open = [...host.querySelectorAll<HTMLButtonElement>('.play-museum-revive button')].find(b => b.textContent?.includes('진열품 살펴보기'))!
+    await act(async () => open.click())
+    const sentence = host.querySelector('.play-museum-sentence')!
+    expect(sentence.textContent).toContain('I see a bear.')
+    const listen = [...sentence.querySelectorAll('button')].find(b => b.textContent?.includes('예문 듣기'))!
+    await act(async () => listen.click())
+    expect(spoken).toContain('en-US:I see a bear.')
+    // 다음 날에는 다시 흐려진다(오늘만 반짝)
+    await act(async () => root.unmount())
+    root = createRoot(host)
+    await act(async () => root.render(<PlayMuseum growth={withLists(['bear', 'bird', 'cat', 'dog'], ['cat'])} childId="c7" today={501} />))
+    expect(host.querySelectorAll('.play-museum-case[data-dim]')).toHaveLength(3)
+  })
+  it('예전 서버(learned 목록 없음)에서도 기증 기록이 있는 낱말은 쉬어도 진열에 남는다', async () => {
+    window.localStorage.setItem('everyen-play-museum-seen:c8', JSON.stringify(['animal:2', 'animal:4']))
+    window.localStorage.setItem('everyen-play-museum-donated:c8', JSON.stringify(['cat', 'dog']))
+    await act(async () => root.render(<PlayMuseum growth={growth(1)} childId="c8" knownWords={['cat']} today={1} />))
+    expect([...host.querySelectorAll('.play-museum-case[data-filled]')]).toHaveLength(2)
+    expect(host.querySelectorAll('.play-museum-case[data-dim]')).toHaveLength(1)
+    expect(host.querySelector('.play-museum-ritual')).toBeNull()
+  })
+  it('수 방식: 켠 칸에 낱말 이름을 붙이지 않고, 안내도 「기억한 낱말 수」로만', async () => {
+    window.localStorage.setItem('everyen-play-museum-seen:c6', JSON.stringify(['animal:0', 'animal:1', 'animal:2']))
+    await act(async () => root.render(<PlayMuseum growth={growth(3)} childId="c6" today={1} />))
+    const filled = [...host.querySelectorAll('.play-museum-case[data-filled]')]
+    expect(filled).toHaveLength(3)
+    expect(filled.every(c => !c.querySelector('[lang=en]') && !c.querySelector('button'))).toBe(true)
+    expect(host.querySelector('.play-museum-cases')?.textContent).not.toMatch(/bear|bird|cat/)
+    expect(host.textContent).toContain('불이 켜진 받침대 수는 내가 기억한 낱말 수예요')
+    expect(host.textContent).not.toContain('배울 낱말')
+  })
+})
+
 describe('낱말 박물관 · 표본 · 관장 · 투어 · 띠', () => {
   const allAnimals = () => buildMuseum(growth(0), [...MUSEUM_HALLS[0].words])
   const seenAll = (ids: string[]) => window.localStorage.setItem('everyen-play-museum-seen:c9', JSON.stringify(ids))
