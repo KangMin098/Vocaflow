@@ -105,7 +105,7 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
             <b className="break-keep">{companion.name}</b>
             <small className="break-keep">{ready ? companion.stageNames[stage - 1] : companion.hasArt ? '알을 기다려요' : '곧 만나요'}</small>
             {ready && <span className="play-companion-steps" aria-hidden="true">{companion.stageNames.map((name, index) => <i key={name} data-done={index < stage || undefined} />)}</span>}
-            <span className="play-companion-train break-keep">{companion.training} <em>{state.trained}</em>번{state.today > 0 && <> · 오늘 +{state.today}</>}</span>
+            <span className="play-companion-train break-keep">{companion.training} <em>{state.trained}</em>{companion.measure === 'words' ? '개' : '번'}{state.today > 0 && <> · 오늘 +{state.today}</>}</span>
             {state.next && <span className="play-companion-next break-keep">{state.next}</span>}
             {chosen && <span className="play-companion-badge"><Check size={16} aria-hidden="true" />함께하는 중</span>}
           </button>

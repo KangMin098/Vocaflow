@@ -21,6 +21,10 @@ describe('애니풍 동료 — 담당 기능의 실제 놀이(훈련)로만 자�
     expect(companionState(byId('momo'), growth({ read: 59 }), 1)).toMatchObject({ stage: 3, next: '읽기 훈련 1번 더' })
     expect(companionState(byId('kiko'), growth({ write: 140 }), 1)).toMatchObject({ stage: 5, next: null })
   })
+  it('노바는 기억한 낱말(FSRS) 수로만 자란다', () => {
+    expect(companionState(byId('nova'), growth({ listen: 99 }), 1)).toMatchObject({ stage: 0, next: '낱말 1개를 기억하면 알을 받아요' })
+    expect(companionState(byId('nova'), growth({ known: 45 }), 1)).toMatchObject({ stage: 2, trained: 45, next: '낱말 15개 더 기억하기' })
+  })
   it('드래곤은 길들이기 규칙을 그대로 쓴다', () => {
     expect(companionState(byId('dragon'), growth({ speak: 5, listen: 1 }), 1).stage).toBe(2)
   })

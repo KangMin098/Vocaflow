@@ -7,15 +7,16 @@ import { DRAGON_STAGES, dragonNext, dragonStage } from './dragon'
 import type { PlayGrowth, Skill } from './growth'
 import type { SfxName } from './sfx'
 
-export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko'
+export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko' | 'nova'
 
 export interface Companion {
   id: CompanionId
   name: string
   /** 한 줄 소개 — 무엇을 하면 자라는지 */
   intro: string
-  /** 담당 기능(드래곤은 말하기) */
+  /** 담당 기능(드래곤은 말하기). 노바는 기능 대신 기억한 낱말 수로 자란다(measure: 'words'). */
   skill: Skill
+  measure?: 'words'
   /** 훈련 이름(그 기능의 놀이를 이렇게 부른다) */
   training: string
   stageNames: readonly string[]
@@ -35,9 +36,13 @@ export const COMPANION_STAGE_AT = [1, 10, 30, 60, 100] as const
 export const COMPANIONS: readonly Companion[] = [
   { id: 'dragon', name: '영어 드래곤', intro: '말하기로 신뢰를 쌓고 낱말로 훈련해요', skill: 'speak', training: '말하기 훈련', stageNames: DRAGON_STAGES.map(stage => stage.name), color: '#5ed6aa', art: 'dragon', hasArt: true, voice: 'chirp' },
   { id: 'lumi', name: '루미', intro: '듣기 놀이를 할수록 귀가 밝아져요', skill: 'listen', training: '듣기 훈련', stageNames: ['달빛 알', '아기 루미', '꼬마 루미', '음표 루미', '별빛 루미'], color: '#b8a4ff', art: 'lumi', hasArt: true, voice: 'chime' },
-  { id: 'momo', name: '모모', intro: '책을 읽을수록 지혜가 자라요', skill: 'read', training: '읽기 훈련', stageNames: ['책갈피 알', '아기 모모', '꼬마 모모', '책벌레 모모', '현자 모모'], color: '#ffb347', art: 'momo', hasArt: false, voice: 'page' },
+  { id: 'momo', name: '모모', intro: '책을 읽을수록 지혜가 자라요', skill: 'read', training: '읽기 훈련', stageNames: ['책갈피 알', '아기 모모', '꼬마 모모', '책벌레 모모', '현자 모모'], color: '#ffb347', art: 'momo', hasArt: true, voice: 'page' },
   { id: 'kiko', name: '키코', intro: '쓰기 놀이를 할수록 붓이 커져요', skill: 'write', training: '쓰기 훈련', stageNames: ['붓끝 알', '아기 키코', '꼬마 키코', '글씨 키코', '마법 붓 키코'], color: '#ff8fb1', art: 'kiko', hasArt: false, voice: 'swish' },
+  { id: 'nova', name: '노바', intro: '낱말을 기억할수록 별빛이 모여요', skill: 'listen', measure: 'words', training: '낱말 기억', stageNames: ['별똥 알', '아기 노바', '꼬마 노바', '별자리 노바', '은하 노바'], color: '#5ec8ff', art: 'nova', hasArt: false, voice: 'star' },
 ]
+
+/** 노바(낱말 동료)의 단계 문턱: 기억한 낱말 수(FSRS) */
+export const WORD_COMPANION_STAGE_AT = [1, 30, 60, 100, 150] as const
 
 export interface CompanionState {
   companion: Companion
@@ -62,6 +67,13 @@ export function companionState(companion: Companion, growth: PlayGrowth, levelOr
       return [left.speak > 0 && `말하기 ${left.speak}번`, left.known > 0 && `낱말 ${left.known}개`, left.level > 0 && `레벨 ${left.level} 더`].filter(Boolean).join(' · ') || null
     })()
     return { companion, stage, trained: skill.total, next, today: skill.today }
+  }
+  if (companion.measure === 'words') {
+    const known = growth.words.known
+    const stage = WORD_COMPANION_STAGE_AT.filter(at => known >= at).length
+    const nextAt = WORD_COMPANION_STAGE_AT[stage]
+    const next = nextAt === undefined ? null : stage === 0 ? '낱말 1개를 기억하면 알을 받아요' : `낱말 ${nextAt - known}개 더 기억하기`
+    return { companion, stage, trained: known, next, today: 0 }
   }
   const stage = COMPANION_STAGE_AT.filter(at => skill.total >= at).length
   const nextAt = COMPANION_STAGE_AT[stage]
