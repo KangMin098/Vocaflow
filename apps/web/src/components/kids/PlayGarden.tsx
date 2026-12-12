@@ -2,7 +2,7 @@
 'use client'
 // 정원 가꾸기: 금화로 씨앗을 사서 밭 6칸에 심는다. 심은 뒤 실제로 논 날만큼 4단계로 자란다(시들지 않는다).
 // 다 자라면 거둬서 금화 일부를 돌려받고 꽃병에 꽃을 모은다(lib/play-content/garden.ts). 성장에 산입하지 않는다.
-// 정원 꾸미기 줄: 정원 아이템(place 'garden' — 깃발·울타리·연·트리·호박등)을 들어서 칸에 놓는다(떨어져 통통 튀는 모션).
+// 정원 꾸미기: 밭 양옆 둘레 칸 4개에 정원 아이템(place 'garden' — 깃발·울타리·연·트리·호박등)을 들어서 칸에 놓는다(떨어져 통통 튀는 모션).
 import { useState } from 'react'
 import { Droplets, Star, Volume2, X } from 'lucide-react'
 import { daysToNext, emptyPlotHint, GARDEN_STAGES, gardenBag, gardenDecor, harvest, MAX_STARS, pickGardenDecor, placeGardenDecor, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, water, wateredCount, wateredToday, type SeedId } from '@/lib/play-content/garden'
@@ -117,7 +117,7 @@ export function PlayGarden({ growth, childId }: { growth: PlayGrowth; childId?: 
     }
     if (!picked || balance < seedOf(picked).price) return
     save(plant(garden, index, picked, playDays, balance))
-    setSprouted(prev => ({ plot: index, n: (prev?.n ?? 0) + 1 })); sfx('water')
+    setSprouted(prev => ({ plot: index, n: (prev?.n ?? 0) + 1 })); sfx('water'); speakEnglish(seedOf(picked).english)
     if (balance - seedOf(picked).price < seedOf(picked).price) setPicked(null)
   }
   const decorRow = gardenDecor(garden)
@@ -130,6 +130,15 @@ export function PlayGarden({ growth, childId }: { growth: PlayGrowth; childId?: 
       setHolding(decorRow[slot]); save(pickGardenDecor(garden, slot)); sfx('tap')
     }
   }
+  const showDecor = owned.length > 0 || decorRow.some(Boolean)
+  const decorSlot = (slot: number) => {
+    if (!showDecor) return null
+    const id = decorRow[slot]
+    return <button type="button" className="play-garden-decor-slot" data-side={slot < 2 ? 'left' : 'right'} onClick={() => tapDecor(slot)} data-dropped={(dropped?.slot === slot) || undefined} key={`d${slot}-${dropped?.slot === slot ? dropped.n : 0}`}
+      data-filled={id ? true : undefined} aria-label={id ? `정원 꾸미기 ${slot + 1}번 칸 ${decorName(id)} — 눌러서 들기` : holding ? `정원 꾸미기 ${slot + 1}번 칸에 ${decorName(holding)} 놓기` : `정원 꾸미기 ${slot + 1}번 빈칸`}>
+      {id && <DecorArt id={id} />}
+    </button>
+  }
   return <section className="play-garden" aria-labelledby="play-garden-title">
     <h3 id="play-garden-title" className="break-keep">나의 정원 <span className="play-garden-coins"><CoinMark size={16} />{balance}</span></h3>
     <p className="play-garden-rhythm break-keep" data-done={(tally.planted > 0 && tally.watered === tally.planted) || undefined}>
@@ -139,57 +148,56 @@ export function PlayGarden({ growth, childId }: { growth: PlayGrowth; childId?: 
     <p className="play-garden-hint break-keep" role="status">
       {watering ? (watering.scored ? '물을 줬어요. 오늘 영어로 놀아서 꽃 별 점수가 올랐어요' : '물을 줬어요. 영어로 논 날 주면 꽃 별 점수가 올라요') : popped ? `${seedOf(popped.seed).flower}을(를) 별 ${popped.stars}개로 거뒀어요. 금화 ${seedOf(popped.seed).refund}개를 돌려받았어요` : picked ? `${seedOf(picked).name}을(를) 심을 빈 밭을 눌러요` : '씨앗을 골라 심으면, 영어로 논 날마다 쑥쑥 자라요. 시들지 않아요'}
     </p>
-    <ol className="play-garden-plots" aria-label="밭 6칸">
-      {garden.plots.map((plot, index) => {
-        const stage = plot ? plotStage(plot, playDays) : -1
-        const ripe = stage >= RIPE_STAGE
-        const stars = plot ? plotStars(plot) : 1
-        const done = wateredToday(plot, day)
-        const label = plot
-          ? ripe ? `${index + 1}번 밭 ${seedOf(plot.seed).flower} 별 ${stars}개로 다 자랐어요 — 눌러서 거두기` : `${index + 1}번 밭 ${seedOf(plot.seed).flower} ${GARDEN_STAGES[stage]} 별 ${stars}개 — 논 날 ${daysToNext(plot, playDays)}일 더 지나면 자라요`
-          : picked && balance >= seedOf(picked).price ? `${index + 1}번 빈 밭에 ${seedOf(picked).name} 심기` : `${index + 1}번 빈 밭 — ${emptyPlotHint(balance, picked).text}`
-        const hint = plot ? null : emptyPlotHint(balance, picked)
-        return <li key={index} className="play-garden-plot">
-          <button type="button" onClick={() => tapPlot(index)} aria-label={label} data-ripe={ripe || undefined} data-empty={!plot || undefined} data-ready={hint?.ready || undefined}
-            data-sprout={(sprouted?.plot === index) || undefined} key={sprouted?.plot === index ? `s${sprouted.n}` : 's'}>
-            <span className="play-garden-soil" aria-hidden="true" />
-            {hint && <small className="play-garden-empty break-keep" aria-hidden="true">{hint.text}</small>}
-            {plot && <PlantArt seed={plot.seed} stage={stage} />}
-            {plot && !ripe && <small className="play-garden-stage break-keep" aria-hidden="true">{GARDEN_STAGES[stage]}</small>}
-            {plot && <span className="play-garden-plot-stars" aria-hidden="true"><Stars n={stars} /></span>}
-            {watering?.plot === index && <span className="play-garden-watering" key={`w${watering.n}`} aria-hidden="true"><CanArt /><i /><i /><i /></span>}
-            {popped?.plot === index && <span className="play-garden-pop" key={popped.n} aria-hidden="true"><FlowerMark seed={popped.seed} /><b><CoinMark size={14} />+{seedOf(popped.seed).refund}</b></span>}
-          </button>
-          {plot && !ripe && <button type="button" className="play-garden-water break-keep" onClick={() => waterPlot(index)} disabled={done}
-            aria-label={done ? `${index + 1}번 밭 오늘 물 줬어요` : `${index + 1}번 밭 ${seedOf(plot.seed).flower}에 물 주기`}>
-            <Droplets size={16} aria-hidden="true" />{done ? '촉촉해요' : '물 주기'}
-          </button>}
-        </li>
-      })}
-    </ol>
-    {(owned.length > 0 || decorRow.some(Boolean)) && <div className="play-garden-decor" data-holding={holding || undefined}>
-      <b className="break-keep">정원 꾸미기</b>
-      <ol aria-label="정원 꾸미기 칸">
-        {decorRow.map((id, slot) => <li key={slot}>
-          <button type="button" onClick={() => tapDecor(slot)} data-dropped={(dropped?.slot === slot) || undefined} key={dropped?.slot === slot ? dropped.n : 0}
-            aria-label={id ? `${decorName(id)} — 눌러서 들기` : holding ? `${slot + 1}번 칸에 ${decorName(holding)} 놓기` : `${slot + 1}번 빈칸`}>
-            {id && <DecorArt id={id} />}
-          </button>
-        </li>)}
+    {garden.plots.some(plot => !plot) && (() => {
+      const hint = emptyPlotHint(balance, picked)
+      return <p className="play-garden-field-hint break-keep" data-ready={hint.ready || undefined}>{hint.text}</p>
+    })()}
+    <div className="play-garden-scene" data-holding={holding || undefined}>
+      {decorSlot(0)}{decorSlot(1)}
+      <ol className="play-garden-plots" aria-label="밭 6칸">
+        {garden.plots.map((plot, index) => {
+          const stage = plot ? plotStage(plot, playDays) : -1
+          const ripe = stage >= RIPE_STAGE
+          const stars = plot ? plotStars(plot) : 1
+          const done = wateredToday(plot, day)
+          const ready = !plot && !!picked && balance >= seedOf(picked).price
+          const label = plot
+            ? ripe ? `${index + 1}번 밭 ${seedOf(plot.seed).flower} 별 ${stars}개로 다 자랐어요 — 눌러서 거두기` : `${index + 1}번 밭 ${seedOf(plot.seed).flower} ${GARDEN_STAGES[stage]} 별 ${stars}개 — 논 날 ${daysToNext(plot, playDays)}일 더 지나면 자라요`
+            : ready && picked ? `${index + 1}번 빈 밭에 ${seedOf(picked).name} 심기` : `${index + 1}번 빈 밭 — ${emptyPlotHint(balance, picked).text}`
+          return <li key={index} className="play-garden-plot" data-watered={(plot && !ripe && done) || undefined}>
+            <button type="button" onClick={() => tapPlot(index)} aria-label={label} data-ripe={ripe || undefined} data-empty={!plot || undefined} data-ready={ready || undefined}
+              data-sprout={(sprouted?.plot === index) || undefined} key={sprouted?.plot === index ? `s${sprouted.n}` : 's'}>
+              <span className="play-garden-soil" aria-hidden="true"><i /><i /><i /></span>
+              {plot && <PlantArt seed={plot.seed} stage={stage} />}
+              {plot && !ripe && <small className="play-garden-stage break-keep" aria-hidden="true">{GARDEN_STAGES[stage]}</small>}
+              {plot && <span className="play-garden-plot-stars" aria-hidden="true"><Stars n={stars} /></span>}
+              {plot && !ripe && done && <span className="play-garden-sparkle" aria-hidden="true"><i /><i /><i /><i /></span>}
+              {watering?.plot === index && <span className="play-garden-watering" key={`w${watering.n}`} aria-hidden="true"><CanArt /><i /><i /><i /></span>}
+              {popped?.plot === index && <span className="play-garden-pop" key={popped.n} aria-hidden="true"><FlowerMark seed={popped.seed} /><b><CoinMark size={14} />+{seedOf(popped.seed).refund}</b></span>}
+            </button>
+            {plot && !ripe && <button type="button" className="play-garden-water break-keep" onClick={() => waterPlot(index)} disabled={done}
+              aria-label={done ? `${index + 1}번 밭 오늘 물 줬어요` : `${index + 1}번 밭 ${seedOf(plot.seed).flower}에 물 주기`}>
+              <Droplets size={16} aria-hidden="true" />{done ? '촉촉해요' : '물 주기'}
+            </button>}
+          </li>
+        })}
       </ol>
+      {decorSlot(2)}{decorSlot(3)}
+    </div>
+    {showDecor && (holding || decorBag.length > 0 || decorRow.some(Boolean)) && <div className="play-garden-decor">
       <p className="play-garden-hint break-keep" role="status">
-        {holding ? <>{decorName(holding)}을(를) 놓을 칸을 눌러요 <button type="button" className="play-garden-cancel" onClick={() => setHolding(null)}><X size={14} aria-hidden="true" /> 그만 들기</button></> : decorBag.length > 0 ? '아래에서 정원 아이템을 골라 칸에 놓아요' : '놓은 아이템을 누르면 다시 들어요'}
+        {holding ? <>{decorName(holding)}을(를) 놓을 밭 둘레 칸을 눌러요 <button type="button" className="play-garden-cancel" onClick={() => setHolding(null)}><X size={14} aria-hidden="true" /> 그만 들기</button></> : decorBag.length > 0 ? '정원 꾸미기: 아이템을 골라 밭 둘레 칸에 놓아요' : '밭 둘레에 놓은 아이템을 누르면 다시 들어요'}
       </p>
-      {decorBag.length > 0 && <ul className="play-garden-decor-bag">{decorBag.map(id => <li key={id}>
+      {decorBag.length > 0 && <ul className="play-garden-decor-bag" aria-label="정원 꾸미기 아이템">{decorBag.map(id => <li key={id}>
         <button type="button" aria-pressed={holding === id} onClick={() => { setHolding(holding === id ? null : id); sfx('tap') }} aria-label={`${decorName(id)} 들기`}><DecorArt id={id} /></button>
       </li>)}</ul>}
     </div>}
     <div className="play-garden-shop">
       <b className="break-keep">씨앗 가게</b>
-      <ul>{SEEDS.map(seed => {
+      <ul className="play-garden-seeds">{SEEDS.map(seed => {
         const affordable = balance >= seed.price
-        return <li key={seed.id}>
-          <button type="button" aria-pressed={picked === seed.id} disabled={!affordable && picked !== seed.id} onClick={() => { setPicked(picked === seed.id ? null : seed.id); setPopped(null); sfx('tap') }}
+        return <li key={seed.id} className="play-garden-seed-card" data-picked={picked === seed.id || undefined} data-poor={!affordable || undefined}>
+          <button type="button" className="play-garden-seed-pick" aria-pressed={picked === seed.id} disabled={!affordable && picked !== seed.id} onClick={() => { setPicked(picked === seed.id ? null : seed.id); setPopped(null); sfx('tap') }}
             aria-label={affordable ? `${seed.name} 금화 ${seed.price}개 — ${seed.daysPerStage * RIPE_STAGE}일 놀면 꽃이 펴요` : `${seed.name} — 금화 ${seed.price - balance}개 더 모으면 살 수 있어요`}>
             <FlowerMark seed={seed.id} />
             <small className="break-keep">{seed.name}</small>

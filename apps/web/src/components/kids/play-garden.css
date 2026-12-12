@@ -120,3 +120,68 @@ button[data-sprout] .play-garden-plant { transform-origin: 50% 100%; animation: 
 @media (prefers-reduced-motion: reduce) {
   .play-garden-stem[data-new] { animation: play-garden-fade .5s ease-out both; }
 }
+
+/* 판정 4/9 보정: 밭 장면(밭 + 둘레 꾸미기 칸) · 물 주기는 밭 안 겹침 단추 · 빈 밭은 문구 없이 흙 고랑 */
+.play-garden-field-hint { margin: 0; padding: 6px 12px; border-radius: 12px; background: rgba(255, 250, 238, .9); color: #4a3a24; font-size: .9rem; font-weight: 700; }
+.play-garden-field-hint[data-ready] { background: #eef8e4; color: #2f5a1e; }
+.play-garden-scene { display: grid; grid-template-columns: 60px minmax(0, 1fr) 60px; grid-template-rows: auto auto; grid-auto-flow: column; align-items: center; gap: 10px; padding: 12px 10px; border-radius: 18px; background: linear-gradient(180deg, #bfe6a8, #93cc76); }
+.play-garden-scene:not(:has(.play-garden-decor-slot)) { grid-template-columns: minmax(0, 1fr); }
+.play-garden-scene > .play-garden-plots { grid-row: 1 / span 2; grid-column: 2; }
+.play-garden-scene:not(:has(.play-garden-decor-slot)) > .play-garden-plots { grid-column: 1; }
+.play-garden-decor-slot[data-side='left'] { grid-column: 1; }
+.play-garden-decor-slot[data-side='right'] { grid-column: 3; }
+.play-garden-decor-slot { display: grid; place-items: center; width: 60px; height: 60px; padding: 4px; border: 2px dashed rgba(60, 110, 40, .4); border-radius: 16px; background: rgba(255, 255, 255, .22); cursor: pointer; }
+.play-garden-decor-slot[data-filled] { border-style: solid; border-color: transparent; background: transparent; }
+.play-garden-scene[data-holding] .play-garden-decor-slot { border-color: #4f8a34; animation: play-garden-invite 1.4s ease-in-out infinite; }
+.play-garden-decor-slot .play-decor-art { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .2)); }
+.play-garden-decor-slot[data-dropped] .play-decor-art { animation: play-garden-drop .6s cubic-bezier(.3, 1.6, .5, 1); }
+.play-garden-decor-slot:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+.play-garden-decor { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; padding: 6px 10px; }
+
+.play-garden-plot { position: relative; display: block; }
+.play-garden-plots button:not(.play-garden-water) { min-height: 150px; }
+.play-garden-plots button[data-empty] { filter: none; border: 2px solid #7a5532; background: linear-gradient(180deg, #9a744b, #7e5a36); }
+.play-garden-plots button[data-empty][data-ready] { border-color: #4f8a34; box-shadow: 0 0 0 3px rgba(79, 138, 52, .45); }
+.play-garden-soil { display: grid; align-content: end; gap: 10px; inset: auto 10px 10px; height: auto; border-radius: 0; background: none; opacity: 1; }
+.play-garden-soil i { display: block; height: 8px; border-radius: 6px; background: rgba(70, 44, 22, .45); box-shadow: 0 2px 0 rgba(255, 230, 190, .18); }
+.play-garden-plots button:not([data-empty]) .play-garden-soil i:not(:last-child) { display: none; }
+.play-garden-plant { width: 104px; height: 138px; }
+.play-garden-plant[data-stage='0'] { width: 72px; height: 96px; }
+.play-garden-plant[data-stage='1'] { width: 92px; height: 122px; }
+.play-garden-plant[data-stage='3'] { width: 116px; height: 150px; }
+.play-garden-water { position: absolute; right: 6px; bottom: 6px; min-height: 44px; padding: 0 10px; box-shadow: 0 3px 0 rgba(0, 0, 0, .15); }
+.play-garden-water:disabled { background: #e3f2ff; color: #1f5582; box-shadow: none; }
+.play-garden-plot[data-watered] > button:first-child { background: linear-gradient(180deg, #b48a5a, #8d6740); }
+
+/* 오늘 물 준 밭: 반짝임 */
+.play-garden-sparkle { position: absolute; inset: 8px; pointer-events: none; }
+.play-garden-sparkle i { position: absolute; width: 10px; height: 10px; background: #fff7c2; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: play-garden-twinkle 1.8s ease-in-out infinite; }
+.play-garden-sparkle i:nth-child(1) { left: 18%; top: 22%; }
+.play-garden-sparkle i:nth-child(2) { right: 20%; top: 34%; animation-delay: -.5s; }
+.play-garden-sparkle i:nth-child(3) { left: 30%; top: 58%; animation-delay: -1s; width: 8px; height: 8px; }
+.play-garden-sparkle i:nth-child(4) { right: 30%; top: 12%; animation-delay: -1.4s; }
+@keyframes play-garden-twinkle { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+
+/* 씨앗 가게: 이름·값·듣기가 한 카드. 6장은 3열 또는 6열로 고르게 */
+.play-garden-shop ul.play-garden-seeds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 900px) { .play-garden-shop ul.play-garden-seeds { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.play-garden-seed-card { display: grid; justify-items: stretch; gap: 4px; padding: 6px; border: 2px solid #9bbf7c; border-radius: 16px; background: #fff; color: #2f3a24; }
+.play-garden-seed-card[data-picked] { border-color: #4f8a34; background: #eef8e4; }
+.play-garden-seed-card[data-poor] { background: #f4f1ea; }
+.play-garden-shop .play-garden-seed-pick { min-width: 0; width: 100%; padding: 4px; border: 0; background: transparent; }
+.play-garden-shop .play-garden-seed-pick[aria-pressed='true'] { background: transparent; }
+.play-garden-seed-card .play-garden-say { width: 100%; min-height: 44px; }
+
+/* 꽃병: 빈 공간 줄이기 */
+.play-garden-vase-row { align-items: center; margin-top: 2px; }
+.play-garden-jar { width: 96px; height: 108px; }
+.play-garden-jar-body { left: 20px; width: 56px; height: 56px; }
+.play-garden-stem { bottom: 40px; height: 46px; }
+.play-garden-jar[data-empty] { height: 80px; }
+.play-garden-jar[data-empty]::after { bottom: 62px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .play-garden-sparkle i { animation: play-garden-fade 1.8s ease-in-out infinite alternate; }
+  .play-garden-scene[data-holding] .play-garden-decor-slot { animation: play-garden-fade 1.4s ease-in-out infinite alternate; }
+  .play-garden-decor-slot[data-dropped] .play-decor-art { animation: play-garden-fade .4s ease-out both; }
+}
