@@ -378,6 +378,67 @@ export function pickSignWord(pool: readonly string[], used: readonly string[], s
   return list[s % list.length]
 }
 
+/** 한 밭의 팻말 낱말 우선 순서(고정): 다시 만날 낱말(prefer) 먼저, 각 무리 안에서 salt 만큼 돌린다(무작위 아님).
+ *  밭마다 이 순서에서 「아직 아무도 안 쓴 첫 낱말」을 고른다 — 다른 밭이 자기 제안 낱말을 꽂아도 이 밭의 답은 바뀌지 않는다. */
+function signOrder(words: readonly string[], salt: number, prefer: readonly string[]): string[] {
+  const s = Number.isFinite(salt) ? Math.abs(Math.floor(salt)) : 0
+  const rotate = (list: readonly string[]) => (list.length ? [...list.slice(s % list.length), ...list.slice(0, s % list.length)] : [])
+  return [...rotate(words.filter(word => prefer.includes(word))), ...rotate(words.filter(word => !prefer.includes(word)))]
+}
+
+/** 순서에서 겹침이 가장 적은 낱말 — 먼저 strict(쓰인 것 모두)를 피하고, 모자라면 loose(꽂힌 것)만 피하고, 그래도 없으면 첫 낱말 */
+function firstFree(order: readonly string[], strict: ReadonlySet<string>, loose: ReadonlySet<string>): string | null {
+  return order.find(word => !strict.has(word)) ?? order.find(word => !loose.has(word)) ?? order[0] ?? null
+}
+
+export interface SignPlanOptions {
+  /** 다시 만날 낱말(먼저 꽂는다) */
+  prefer?: readonly string[]
+  /** 꽂힌 낱말을 그대로 보여 줄 수 있나(예: 그림이 있는 낱말) — 아니면 그 밭은 제안 낱말을 받는다 */
+  valid?: (word: string) => boolean
+  /** 팻말 제안이 필요한 밭인가(예: 아직 다 자라지 않은 밭) — 아니면 제안하지 않는다(null) */
+  active?: (plot: Plot, index: number) => boolean
+}
+
+const signPoolWords = (pool: readonly string[]) => [...new Set(pool.map(cleanSignWord).filter((word): word is string => !!word))]
+const plantedSign = (plot: Plot | null | undefined) => (plot?.sign ? cleanSignWord(plot.sign) : null)
+
+/**
+ * 밭마다 팻말 낱말(꽂힌 것 · 없으면 오늘 꽂을 제안). 밭 순서대로 정하며, 앞 밭에 제안된 낱말과 다른 밭에 꽂힌 낱말은
+ * 뒤 밭에서 빼고 고른다 — 아직 꽂지 않은 밭끼리 같은 낱말(milk 두 밭)이 나오지 않는다. 낱말이 모자랄 때만 겹친다.
+ * 안정성: 한 밭이 자기 제안 낱말을 꽂아도 다른 밭의 제안은 그대로다(밭마다 고정 순서에서 첫 빈 낱말을 고르므로).
+ * salt 는 밭 번호 + 심은 날(심을 때 쓰는 signWordForPlanting 과 같다).
+ */
+export function signSuggestions(plots: readonly (Plot | null)[], pool: readonly string[], options: SignPlanOptions = {}): (string | null)[] {
+  const { prefer = [], valid = () => true, active = () => true } = options
+  const words = signPoolWords(pool)
+  const planted = new Set(plots.flatMap(plot => { const word = plantedSign(plot); return word ? [word] : [] }))
+  const suggested = new Set<string>()
+  return plots.map((plot, index) => {
+    if (!plot) return null
+    const sign = plantedSign(plot)
+    if (sign && valid(sign)) return sign
+    if (!active(plot, index) || !words.length) return null
+    const word = firstFree(signOrder(words, index + plot.plantedAt, prefer), new Set([...planted, ...suggested]), planted)
+    if (word) suggested.add(word)
+    return word
+  })
+}
+
+/**
+ * 지금 심는 밭(index · 심는 날 playDays)에 꽂을 낱말. 다른 밭에 꽂힌 낱말과 다른 밭의 지금 제안 낱말을 모두 피해서 고른다 —
+ * 심어도 다른 밭의 팻말 제안이 바뀌지 않는다. 낱말이 모자랄 때만 겹친다. 그림 있는 낱말이 없으면 null.
+ */
+export function signWordForPlanting(plots: readonly (Plot | null)[], index: number, playDays: number, pool: readonly string[], options: SignPlanOptions = {}): string | null {
+  const words = signPoolWords(pool)
+  if (!words.length) return null
+  const others = plots.map((plot, at) => (at === index ? null : plot))
+  const current = signSuggestions(others, pool, options)
+  const planted = new Set(others.flatMap(plot => { const word = plantedSign(plot); return word ? [word] : [] }))
+  const taken = new Set([...planted, ...current.filter((word): word is string => !!word)])
+  return firstFree(signOrder(words, index + playDays, options.prefer ?? []), taken, planted)
+}
+
 /** 팻말 듣고 고르는 그림 3개(정답 포함): 아이가 기억한 다른 낱말을 먼저, 모자라면 catalog 에서. salt 로 자리가 정해진다. 보기가 모자라면 있는 만큼 */
 export function signChoices(word: string, pool: readonly string[], catalog: readonly string[], salt: number): string[] {
   const s = Number.isFinite(salt) ? Math.abs(Math.floor(salt)) : 0
@@ -698,6 +759,52 @@ export function gardenBeds(state: GardenState, skills: Record<Skill, { week: num
     const level = (week === 0 || max === 0 ? 0 : Math.max(1, Math.ceil((3 * week) / max))) as GardenBed['level']
     return { skill, planted: state.plots.filter(plot => plot && plotSkill(plot) === skill).length, week, today: safe(skills[skill]?.today ?? 0), level }
   })
+}
+
+/**
+ * 살아 있는 정원 손님(나비·벌·무당벌레) — 장식 뽑기가 아니라 아이의 기록이 부른다. 성장·금화·숙달에 산입하지 않는다.
+ * 핀 꽃(영어로 논 날로만 자란다) 수 · 별 3 핀 꽃(서로 다른 두 날 팻말 맞히기 · 논 날 물 주기) · 오늘 영어 놀이 · 그날 날씨로만 정해진다(확률 없음).
+ * - 핀 꽃이 없으면 아무도 오지 않는다. 눈 오는 날은 모두 숨는다.
+ * - 비 오는 날은 무당벌레 한 마리만 잎 아래에서 비를 피한다.
+ * - 나비(맑은 날만): 핀 꽃 2송이마다 1마리(올림) + 별 3 핀 꽃마다 1마리 더, 최대 3.
+ * - 벌(맑음·바람): 오늘 영어로 논 날에만 온다 — 핀 꽃 3송이마다 1마리(올림), 최대 2.
+ * - 무당벌레(맑음·바람): 핀 꽃이 3송이 이상이면 1마리.
+ * - 모두 합쳐 최대 MAX_VISITORS.
+ */
+export type GardenVisitorKind = 'butterfly' | 'bee' | 'ladybug'
+export const GARDEN_VISITOR: Record<GardenVisitorKind, { english: string; name: string }> = {
+  butterfly: { english: 'butterfly', name: '나비' },
+  bee: { english: 'bee', name: '벌' },
+  ladybug: { english: 'ladybug', name: '무당벌레' },
+}
+export const MAX_VISITORS = 5
+export interface VisitorRecord {
+  /** 다 핀 꽃 중 별 3 꽃 수 */
+  topStars?: number
+  /** 오늘 영어 놀이를 했나(실제 기록) */
+  playedToday?: boolean
+}
+export function gardenVisitors(bloomed: number, weather: Weather, record: VisitorRecord = {}): GardenVisitorKind[] {
+  const safe = (value: number | undefined) => (typeof value === 'number' && Number.isFinite(value) && value > 0 ? Math.floor(value) : 0)
+  const open = safe(bloomed)
+  if (open === 0 || weather === 'snowy') return []
+  if (weather === 'rainy') return ['ladybug']
+  const top = Math.min(open, safe(record.topStars))
+  const butterflies = weather === 'sunny' ? Math.min(3, Math.ceil(open / 2) + top) : 0
+  const bees = record.playedToday ? Math.min(2, Math.ceil(open / 3)) : 0
+  const ladybugs = open >= 3 ? 1 : 0
+  const list: GardenVisitorKind[] = [
+    ...Array.from({ length: butterflies }, () => 'butterfly' as const),
+    ...Array.from({ length: bees }, () => 'bee' as const),
+    ...Array.from({ length: ladybugs }, () => 'ladybug' as const),
+  ]
+  return list.slice(0, MAX_VISITORS)
+}
+
+/** 다 핀 꽃 수 · 그중 별 3 꽃 수(손님을 부르는 기록) */
+export function bloomCounts(state: GardenState, playDays: number): { bloomed: number; topStars: number } {
+  const ripe = state.plots.filter((plot): plot is Plot => !!plot && plotStage(plot, playDays) >= RIPE_STAGE)
+  return { bloomed: ripe.length, topStars: ripe.filter(plot => plotStars(plot) >= MAX_STARS).length }
 }
 
 /** 꽃병 꽃마다의 별(옛 저장값은 1) */

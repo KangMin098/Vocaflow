@@ -113,6 +113,7 @@ describe('PlayExpedition far places', () => {
     const garden = [...host.querySelectorAll<HTMLButtonElement>('.play-isle-spot')].find(spot => spot.textContent?.includes('무지개 정원'))!
     expect(garden.hasAttribute('data-locked')).toBe(false)
     act(() => { garden.click() })
+    act(() => { [...host.querySelectorAll('button')].find(button => button.textContent?.includes('출발!'))!.click() })
     expect(JSON.parse(localStorage.getItem(KEY)!).trip).toMatchObject({ place: 'rainbow-garden' })
   })
 

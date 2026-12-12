@@ -188,18 +188,23 @@ describe('부엉이 주문서 — 쉬운 주문', () => {
   it('지금 가진 꽃·기념품으로 바로 채울 수 있는 것만 주문한다', () => {
     for (let w = 0; w < 40; w++) {
       const day = start + w * ORDER_WINDOW
+      const main = owlOrder(day, 0)
       for (const seed of SEEDS) {
         const left = { ...none, [seed.id]: 1 }
+        // 큰 주문과 같은 꽃뿐이면 쉬운 주문은 없다(같은 요구 두 장 없음 — E10)
+        if (main.seed === seed.id) { expect(easyOrder(day, left, [])).toBeNull(); continue }
         const order = easyOrder(day, left, [])!
         expect(order).toMatchObject({ slot: 'easy', kind: 'flower', seed: seed.id, count: 1, day })
         expect(order.reward).toBe(flowerSellPrice(seed.id) + EASY_ORDER_BONUS)
         const vase: GardenState = { ...EMPTY_GARDEN, vase: [seed.id] }
         expect(checkOrder(EMPTY_MARKET, vase, trips, order, { seed: seed.id, count: 1 })).toBe('ok')
       }
-      const many = easyOrder(day, { ...none, rose: 5 }, [])!
+      const many = easyOrder(day, { ...none, rose: 5, daisy: 5 }, [])!
       expect(many.count).toBeGreaterThanOrEqual(1)
       expect(many.count).toBeLessThanOrEqual(2)
-      expect(easyOrder(day, none, [3])).toMatchObject({ kind: 'souvenir', slot: 'easy' })
+      // 종류를 모르는 기념품(예전 호출)은 큰 주문이 「아무 기념품」이 아닐 때만
+      if (owlOrder(day, 1).kind === 'souvenir') expect(easyOrder(day, none, [3])).toBeNull()
+      else expect(easyOrder(day, none, [3])).toMatchObject({ kind: 'souvenir', slot: 'easy' })
     }
     expect(easyOrder(start, none, [])).toBeNull()
   })

@@ -7,9 +7,13 @@
 // 엽서 장면 컷: 여행 동안 실제로 한 놀이 종류(기능)마다 한 컷 — 엽서 그림이 아이의 실제 학습을 그대로 보여 준다(뽑기 없이 결정적).
 // 엽서 목소리: 아이가 엽서 문장을 읽어 녹음 — 기기에만 보관(서버 전송 없음), 같은 곳 첫 녹음과 최근 녹음을 「그때 vs 지금」으로.
 // 엽서 낱말: 이 아이가 한 번이라도 기억한 낱말(learnedWords) 중 지금 흐려진 낱말을 먼저, 그다음 장소 주제 낱말 — 실제 기록만, 없으면 장소 기본 낱말.
-// 앨범 접기: 저장할 때 오래된 엽서는 한 줄 요약(번호·기념품·날짜·낱말 둘)으로 접는다 — 장수·기념품 수·배지·시장 기념품은 그대로(줄지 않음).
+// 앨범 접기: 저장할 때 오래된 엽서는 한 줄 요약(번호·기념품·날짜·낱말 둘·손님)으로 접는다 — 장수·기념품 수·배지·시장 기념품·손님 스티커는 그대로(줄지 않음).
+// 짐 꾸리기: 떠나기 전 동료가 영어로 말한 준비물 둘(곳·방문 순번으로 결정)을 여섯 보기 중 골라 가방에 담는다 — 담은 물건은 여행 이야기 줄에,
+// 맞게 챙긴 물건은 엽서 소품·엽서 영어 한 줄에 나온다. 틀리게 담거나 비워도 그대로 떠난다(벌 없음, 엽서 소품만 기본값).
+// 집에 남은 손님: 여행 중 GUEST_STEP 걸음부터 다른 동료가 집에 들러 영어 쪽지 한 줄과 엽서 스티커를 두고 간다 — 여행 순번으로 결정(확률 없음), 엽서에 붙어 앨범에 쌓인다. 금화는 없다.
 
-import { eul, euro, iga } from './josa'
+import { COMPANIONS } from './companions'
+import { eul, euro, iga, josa } from './josa'
 import { SKILLS, type PlayGrowth, type Skill, learnedCount, thenAndNow } from './growth'
 
 export type PlaceId = 'word-forest' | 'sound-beach' | 'story-castle' | 'letter-mountain' | 'star-sky' | 'song-village'
@@ -250,12 +254,87 @@ export const PLACE_SHOTS: Readonly<Record<PlaceId, readonly PostcardShot[]>> = {
   'moon-library': [shot('center', 'wow', 'lantern', 'night'), shot('left', 'smile', 'map', 'night'), shot('right', 'sleepy', 'balloon', 'sunset')],
 }
 
-/** 이 엽서의 구도 — 같은 곳 몇 번째 엽서인지(앨범 순번 n 기준)로 고른다. 앨범에 없는 카드는 첫 구도. */
-export function postcardShot(card: Pick<AlbumCard, 'place' | 'n'>, album: readonly Pick<AlbumCard, 'place' | 'n'>[]): PostcardShot & { index: number } {
+/**
+ * 이 엽서의 구도 — 같은 곳 몇 번째 엽서인지(앨범 순번 n 기준)로 고른다. 앨범에 없는 카드는 첫 구도.
+ * 짐 꾸리기에서 동료가 말한 준비물을 맞게 챙겼으면(card.packed) 그 첫 물건이 엽서 소품이 된다 — 못 챙겼으면 구도 기본 소품(packed: false).
+ */
+export function postcardShot(card: Pick<AlbumCard, 'place' | 'n' | 'packed'>, album: readonly Pick<AlbumCard, 'place' | 'n'>[]): PostcardShot & { index: number; packed: boolean } {
   const shots = PLACE_SHOTS[card.place] ?? PLACE_SHOTS['word-forest']
   const visit = album.filter(item => item.place === card.place && item.n < card.n).length
   const index = visit % shots.length
-  return { ...shots[index], index }
+  const own = cleanPacked(card.packed)[0]
+  return own ? { ...shots[index], prop: own, index, packed: true } : { ...shots[index], index, packed: false }
+}
+
+/* ── 짐 꾸리기 — 출발 전에 동료가 영어로 말한 준비물 둘을 여섯 개 중 골라 가방에 담는다(틀려도 출발, 벌 없음) ── */
+
+/** 가방에 담을 수 있는 물건 — 엽서 소품 그림(ShotPropArt)을 그대로 쓴다. 가방(backpack)은 담는 그릇이라 빠진다. */
+export type PackItem = Exclude<ShotProp, 'backpack'>
+export interface PackThing { id: PackItem; name: string; en: string; use: string }
+export const PACK_ITEMS: readonly PackThing[] = [
+  { id: 'umbrella', name: '우산', en: 'umbrella', use: '비를 피했어요' },
+  { id: 'camera', name: '사진기', en: 'camera', use: '사진을 찍었어요' },
+  { id: 'lantern', name: '등불', en: 'lantern', use: '어두운 길을 밝혔어요' },
+  { id: 'kite', name: '연', en: 'kite', use: '바람에 날렸어요' },
+  { id: 'map', name: '지도', en: 'map', use: '보고 길을 찾았어요' },
+  { id: 'flag', name: '깃발', en: 'flag', use: '언덕 위에 꽂았어요' },
+  { id: 'balloon', name: '풍선', en: 'balloon', use: '하늘 높이 띄웠어요' },
+]
+const PACK_IDS: readonly PackItem[] = PACK_ITEMS.map(item => item.id)
+/** 가방 칸 수 = 동료가 말하는 준비물 수 */
+export const PACK_SLOTS = 2
+/** 고르는 보기 수 */
+export const PACK_OPTIONS = 6
+/** 곳마다 어울리는 준비물 셋 — 같은 곳을 다시 가면 그중 다른 두 개(방문 순번으로 결정, 뽑기 없음) */
+export const PACK_NEEDS: Readonly<Record<PlaceId, readonly [PackItem, PackItem, PackItem]>> = {
+  'word-forest': ['camera', 'map', 'lantern'],
+  'sound-beach': ['umbrella', 'kite', 'camera'],
+  'story-castle': ['map', 'lantern', 'flag'],
+  'letter-mountain': ['flag', 'map', 'lantern'],
+  'star-sky': ['lantern', 'balloon', 'camera'],
+  'song-village': ['balloon', 'kite', 'flag'],
+  'rainbow-garden': ['umbrella', 'camera', 'balloon'],
+  'echo-cave': ['lantern', 'map', 'camera'],
+  'dino-valley': ['camera', 'map', 'flag'],
+  'moon-library': ['lantern', 'map', 'balloon'],
+}
+export function packThing(id: PackItem): PackThing { return PACK_ITEMS.find(item => item.id === id) ?? PACK_ITEMS[0] }
+
+export interface PackList { need: PackItem[]; options: PackItem[]; en: string; ko: string }
+/**
+ * 이 곳 n번째 여행(같은 곳 앞선 엽서 수)의 준비물 — 동료가 영어로 말하는 두 개와 여섯 보기(결정적).
+ * 보기 여섯 = 준비물 둘 + 다른 물건 넷, 자리는 곳·순번으로 정해진다.
+ */
+export function packList(place: PlaceId, n: number): PackList {
+  const pool = PACK_NEEDS[place] ?? PACK_NEEDS['word-forest']
+  const k = ((Math.floor(Number.isFinite(n) ? n : 0) % pool.length) + pool.length) % pool.length
+  const need: PackItem[] = [pool[k], pool[(k + 1) % pool.length]]
+  const h = seed(`pack:${place}:${k}`)
+  const others = rotate(PACK_IDS.filter(id => !need.includes(id)), h).slice(0, PACK_OPTIONS - PACK_SLOTS)
+  const options = [...need, ...others].sort((a, b) => seed(`pack:${place}:${k}:${a}`) - seed(`pack:${place}:${k}:${b}`))
+  const [a, b] = need.map(packThing)
+  return { need, options, en: `Take your ${a.en} and your ${b.en}!`, ko: `${a.name}${josa(a.name, '과', '와')} ${eul(b.name)} 챙겨 가자!` }
+}
+
+/** 가방 정리 — 아는 물건만, 겹치지 않게, 칸 수까지 */
+function cleanPacked(raw: unknown): PackItem[] {
+  if (!Array.isArray(raw)) return []
+  return [...new Set(raw.filter((id): id is PackItem => typeof id === 'string' && (PACK_IDS as readonly string[]).includes(id)))].slice(0, PACK_SLOTS)
+}
+
+/** 이 여행에서 동료가 말한 준비물 중 맞게 챙긴 것(챙긴 순서) — 엽서 소품·엽서 이야기 줄에 쓴다 */
+export function packedRight(trip: Pick<Trip, 'place' | 'packed'>, visits: number): PackItem[] {
+  const need = packList(trip.place, visits).need
+  return cleanPacked(trip.packed).filter(id => need.includes(id))
+}
+
+/** 엽서 이야기 한 줄 — 맞게 챙긴 준비물을 여행에서 썼다(영어). 챙긴 것이 없으면 null. */
+export function postcardPackLine(card: Pick<AlbumCard, 'packed'>): { en: string; ko: string } | null {
+  const items = cleanPacked(card.packed).map(packThing)
+  if (!items.length) return null
+  const en = items.length > 1 ? `I used my ${items[0].en} and my ${items[1].en}.` : `I used my ${items[0].en}.`
+  const ko = items.length > 1 ? `${items[0].name}${josa(items[0].name, '과', '와')} ${eul(items[1].name)} 챙겨 가서 잘 썼어.` : `${eul(items[0].name)} 챙겨 가서 잘 썼어.`
+  return { en, ko }
 }
 
 /** 갈림길 선택 — 걸음(1~TRIP_LENGTH)마다 0 또는 1. 아직 고르지 않은 걸음은 null. */
@@ -266,6 +345,8 @@ export interface Trip {
   startDay?: number
   /** 출발할 때 기능별 누적 놀이 수 — 여행 동안 가장 많이 한 기능을 센다. 옛 여행에는 없다(처음 기념품). */
   startSkills?: Record<Skill, number>
+  /** 짐 꾸리기에서 가방에 담은 물건(담은 순서, 최대 PACK_SLOTS) — 여행 이야기 줄에 나온다. 빈 가방으로 떠나면 [], 짐 꾸리기 전 옛 여행에는 없다. */
+  packed?: PackItem[]
 }
 export interface AlbumCard {
   place: PlaceId; companionId: string; souvenir: string; en: string; ko: string; n: number
@@ -289,7 +370,11 @@ export interface AlbumCard {
   mine?: number
   /** words 앞쪽 중 지금 흐려진(다시 만날) 낱말 수 — 늘 mine 이하 */
   faded?: number
-  /** 저장 때 접힌 오래된 엽서 — 요약(곳·기념품·날짜·낱말)만 남아 있다. 장수·기념품 수는 그대로 센다. */
+  /** 짐 꾸리기에서 동료가 말한 준비물을 맞게 챙긴 것 — 첫 물건이 엽서 소품, 엽서 이야기 줄(postcardPackLine). 옛 카드·못 챙긴 여행에는 없다. */
+  packed?: PackItem[]
+  /** 여행 중 집에 들른 손님(동료 id) — 쪽지·스티커는 엽서 번호 n 으로 정해진다(cardGuest). 옛 카드에는 없다. */
+  guest?: string
+  /** 저장 때 접힌 오래된 엽서 — 요약(곳·기념품·날짜·낱말·손님)만 남아 있다. 장수·기념품 수는 그대로 센다. */
   folded?: true
 }
 
@@ -356,12 +441,21 @@ const STORY: readonly ((who: string, place: string) => string)[] = [
   (who, place) => `${iga(who)} ${place}에 도착했어요`,
 ]
 
-/** 걸음(0~TRIP_LENGTH)마다 짧은 이야기 한 줄 — 곳과 걸음으로 결정적으로 고른다. */
-export function storyLine(place: PlaceId, step: number, who: string): string {
+/** 가방에서 꺼내 쓰는 걸음 — 첫 물건은 2걸음, 둘째 물건은 4걸음(결정적) */
+export const PACK_STEPS: readonly number[] = [2, 4]
+
+/**
+ * 걸음(0~TRIP_LENGTH)마다 짧은 이야기 한 줄 — 곳과 걸음으로 결정적으로 고른다.
+ * 가방에 담은 물건(packed)이 있으면 PACK_STEPS 걸음에 그 물건을 꺼내 쓰는 줄이 나온다(맞게 챙겼든 아니든 — 벌 없음).
+ */
+export function storyLine(place: PlaceId, step: number, who: string, packed: readonly PackItem[] = []): string {
   const s = Math.max(0, Math.min(TRIP_LENGTH, Math.floor(step)))
   const name = placeOf(place).name
   if (s === 0) return STORY[0](who, name)
   if (s >= TRIP_LENGTH) return STORY[STORY.length - 1](who, name)
+  const bag = cleanPacked(packed)
+  const used = bag[PACK_STEPS.indexOf(s)]
+  if (used) { const thing = packThing(used); return `${iga(who)} 가방에서 ${eul(thing.name)} 꺼내 ${thing.use}` }
   const middle = STORY.slice(1, -1)
   return middle[(seed(place) + s) % middle.length](who, name)
 }
@@ -409,10 +503,76 @@ function skillTotals(growth: PlayGrowth): Record<Skill, number> {
   return Object.fromEntries(SKILLS.map(skill => [skill, growth.skills[skill]?.total ?? 0])) as Record<Skill, number>
 }
 
-/** 떠나기 — 이미 여행 중이면 그대로 둔다(덮어써서 잃지 않는다). today 는 주입된 오늘(일 번호). */
-export function startTrip(state: TripState, place: PlaceId, companionId: string, stage: number, growth: PlayGrowth, today: number): TripState {
+/**
+ * 떠나기 — 이미 여행 중이면 그대로 둔다(덮어써서 잃지 않는다). today 는 주입된 오늘(일 번호).
+ * packed: 짐 꾸리기에서 가방에 담은 물건 — 틀리게 담았거나 비어 있어도 그대로 떠난다(벌 없음). 짐을 꾸렸으면 빈 가방도 [] 로 남는다(짐 꾸리기 전 여행과 구별).
+ */
+export function startTrip(state: TripState, place: PlaceId, companionId: string, stage: number, growth: PlayGrowth, today: number, packed?: readonly PackItem[]): TripState {
   if (state.trip || !PLACES.some(item => item.id === place) || !Number.isFinite(today)) return state
-  return { ...state, trip: { place, companionId, stage, startDays: growth.playDays ?? 0, startPlays: totalPlays(growth), startDay: Math.floor(today), startSkills: skillTotals(growth) } }
+  const trip: Trip = { place, companionId, stage, startDays: growth.playDays ?? 0, startPlays: totalPlays(growth), startDay: Math.floor(today), startSkills: skillTotals(growth) }
+  if (packed) trip.packed = cleanPacked(packed)
+  return { ...state, trip }
+}
+
+/** 이 곳에 앞서 다녀온 엽서 수 — 짐 꾸리기 준비물(packList)의 순번. 떠날 때와 돌아올 때 같은 값(여행 중에는 앨범이 늘지 않는다). */
+export function placeVisits(album: readonly Pick<AlbumCard, 'place'>[], place: PlaceId): number {
+  return album.filter(card => card.place === place).length
+}
+
+/* ── 집에 남은 손님 — 여행 중(GUEST_STEP 걸음부터) 다른 동료가 집에 들러 영어 쪽지 한 줄과 엽서 스티커를 두고 간다 ── */
+
+/** 손님이 다녀가는 걸음 */
+export const GUEST_STEP = 2
+export interface GuestNote { en: string; ko: string }
+export const GUEST_NOTES: readonly GuestNote[] = [
+  { en: 'I came to say hi!', ko: '안녕 하러 왔어!' },
+  { en: 'I watered your flowers.', ko: '네 꽃에 물을 줬어.' },
+  { en: 'Have a fun trip!', ko: '즐거운 여행 해!' },
+  { en: 'I left a little gift for you.', ko: '작은 선물을 두고 갈게.' },
+  { en: 'Your house is so cozy.', ko: '너희 집 정말 아늑하다.' },
+  { en: 'See you soon, friend!', ko: '곧 또 보자, 친구야!' },
+  { en: 'I miss you. Come back soon!', ko: '보고 싶어. 빨리 돌아와!' },
+]
+/** 손님 선물 — 엽서에 붙는 스티커(엽서 기분 그림 ShotMoodArt 를 그대로 쓴다) */
+export type GuestStickerId = Exclude<ShotMood, 'sleepy'>
+export interface GuestSticker { id: GuestStickerId; name: string; en: string }
+export const GUEST_STICKERS: readonly GuestSticker[] = [
+  { id: 'heart', name: '하트 스티커', en: 'a heart sticker' },
+  { id: 'wow', name: '별 스티커', en: 'a star sticker' },
+  { id: 'sing', name: '음표 스티커', en: 'a music sticker' },
+  { id: 'smile', name: '웃음 스티커', en: 'a smiley sticker' },
+]
+export interface TripGuest { id: string; name: string; note: GuestNote; sticker: GuestSticker; n: number }
+
+/** n번째 여행의 쪽지·스티커 — 여행 순번으로만 정한다(확률 없음). 쪽지와 스티커는 주기가 달라 조합이 돌아간다. */
+function guestGift(n: number): { note: GuestNote; sticker: GuestSticker } {
+  const i = Math.max(0, Math.floor(n) - 1)
+  return { note: GUEST_NOTES[i % GUEST_NOTES.length], sticker: GUEST_STICKERS[i % GUEST_STICKERS.length] }
+}
+
+/**
+ * 이번 여행에 집에 들르는 손님 — 여행 순번(이번에 받을 엽서 번호)으로 정한다(확률 없음).
+ * 여행 떠난 동료가 아닌 다른 동료 중 순번 차례. 걸음이 GUEST_STEP 이상일 때 화면에 보인다(보일지는 부르는 쪽이 걸음으로 판단).
+ */
+export function tripVisitor(trip: Pick<Trip, 'companionId'>, album: readonly AlbumCard[]): TripGuest | null {
+  const others = COMPANIONS.filter(item => item.id !== trip.companionId)
+  if (!others.length) return null
+  const n = nextCardNumber(album)
+  const who = others[(n - 1) % others.length]
+  return { id: who.id, name: who.name, n, ...guestGift(n) }
+}
+
+/** 엽서에 남은 손님 — 손님 id 가 있는 카드만(옛 카드는 null). 쪽지·스티커는 엽서 번호로 다시 정해진다. */
+export function cardGuest(card: Pick<AlbumCard, 'guest' | 'n'>): TripGuest | null {
+  if (typeof card.guest !== 'string' || !Number.isInteger(card.n) || card.n < 1) return null
+  const who = COMPANIONS.find(item => item.id === card.guest)
+  return { id: card.guest, name: who?.name ?? '친구', n: card.n, ...guestGift(card.n) }
+}
+
+/** 손님 스티커 모음 — 앨범(접힌 엽서 포함)에서 바로 센다. 쌓이기만 한다(엽서는 지워지지 않는다). */
+export function guestBook(album: readonly AlbumCard[]): { total: number; stickers: (GuestSticker & { count: number })[] } {
+  const guests = album.map(cardGuest).filter((guest): guest is TripGuest => guest !== null)
+  return { total: guests.length, stickers: GUEST_STICKERS.map(sticker => ({ ...sticker, count: guests.filter(guest => guest.sticker.id === sticker.id).length })) }
 }
 
 /** 이 여행 동안 기능별로 늘어난 놀이 수(실제 기록). 옛 여행(출발 기록 없음)은 null. */
@@ -484,7 +644,7 @@ function cardStage(stage: number): number { return Math.max(1, Math.min(5, Math.
 export function collectTrip(state: TripState, growth: PlayGrowth, today: number | null): { state: TripState; card: AlbumCard | null } {
   const trip = state.trip
   if (!trip || !tripDone(trip, growth, today)) return { state, card: null }
-  const visits = state.album.filter(card => card.place === trip.place).length
+  const visits = placeVisits(state.album, trip.place)
   const postcard = postcardFor(trip, visits)
   const trails = chosenTrails(trip)
   const last = trails[trails.length - 1]
@@ -499,6 +659,11 @@ export function collectTrip(state: TripState, growth: PlayGrowth, today: number 
   const counts = tripSkillCounts(trip, growth)
   const plays = counts ? cleanPlays(counts) : null
   if (plays) card.plays = plays
+  const right = packedRight(trip, visits)
+  if (right.length) card.packed = right
+  // 다 돌아온 여행은 늘 GUEST_STEP 걸음을 지났다 — 그때 다녀간 손님의 쪽지·스티커를 엽서에 붙여 앨범에 쌓는다
+  const guest = tripVisitor(trip, state.album)
+  if (guest) card.guest = guest.id
   if (last) { card.pathEn = last.en; card.pathKo = last.ko; card.stickers = trails.map(trail => trail.sticker) }
   return { state: { ...state, trip: null, album: [...state.album, card] }, card }
 }
@@ -612,13 +777,15 @@ function foldRow(card: AlbumCard): string {
   const place = PLACES[placeIndex]
   const souvenirIndex = Math.max(0, place.souvenirs.findIndex(item => item.id === cardSouvenir(card).id))
   const day = Number.isInteger(card.day) ? String(card.day) : ''
-  return `${card.n}|${placeIndex}.${souvenirIndex}|${day}|${cleanWords(card.words).slice(0, FOLDED_WORDS).join(',')}`
+  const row = `${card.n}|${placeIndex}.${souvenirIndex}|${day}|${cleanWords(card.words).slice(0, FOLDED_WORDS).join(',')}`
+  // 손님(동료 id)은 다섯째 칸 — 없으면 칸을 두지 않는다(옛 줄과 같은 모양)
+  return cleanGuest(card.guest) ? `${row}|${card.guest}` : row
 }
 
 /** 접힌 줄 읽기 — 모양이 틀리면 null */
 function unfoldRow(raw: unknown): AlbumCard | null {
   if (typeof raw !== 'string' || raw.length > 120) return null
-  const [nText, where, dayText = '', wordText = ''] = raw.split('|')
+  const [nText, where, dayText = '', wordText = '', guestText = ''] = raw.split('|')
   const n = Number(nText)
   const [placeText, souvenirText] = (where ?? '').split('.')
   const place = PLACES[Number(placeText)]
@@ -628,7 +795,14 @@ function unfoldRow(raw: unknown): AlbumCard | null {
   if (/^\d{1,7}$/.test(dayText)) card.day = Number(dayText)
   const words = cleanWords(wordText ? wordText.split(',') : []).slice(0, FOLDED_WORDS)
   if (words.length) card.words = words
+  const guest = cleanGuest(guestText)
+  if (guest) card.guest = guest
   return card
+}
+
+/** 손님 id — 아는 동료 id 만 */
+function cleanGuest(raw: unknown): string | null {
+  return typeof raw === 'string' && COMPANIONS.some(item => item.id === raw) ? raw : null
 }
 
 /** 저장 모양 — 앨범은 그대로 둔 엽서만, 접힌 엽서는 folded 줄로 */
@@ -703,12 +877,13 @@ export function cleanTrip(raw: unknown): TripState {
     if (Number.isFinite(t.startDay)) trip.startDay = Math.floor(Number(t.startDay))
     const skills = cleanSkills(t.startSkills)
     if (skills) trip.startSkills = skills
+    if (Array.isArray(t.packed)) trip.packed = cleanPacked(t.packed)
   }
   const album = Array.isArray(value.album)
     ? value.album.filter((card): card is AlbumCard => !!card && typeof card === 'object'
       && ids.has(String((card as AlbumCard).place)) && typeof (card as AlbumCard).en === 'string' && typeof (card as AlbumCard).ko === 'string')
       .map(card => {
-        const { pathEn, pathKo, stickers, stage, souvenirId, skill, plays: rawPlays, day, words: rawWords, mine, faded, folded: _folded, ...rest } = card
+        const { pathEn, pathKo, stickers, stage, souvenirId, skill, plays: rawPlays, day, words: rawWords, mine, faded, packed: rawPacked, guest: rawGuest, folded: _folded, ...rest } = card
         void _folded
         const out: AlbumCard = { ...rest }
         if (Number.isFinite(stage)) out.stage = cardStage(Number(stage))
@@ -722,6 +897,10 @@ export function cleanTrip(raw: unknown): TripState {
         }
         const plays = cleanPlays(rawPlays)
         if (plays) out.plays = plays
+        const packed = cleanPacked(rawPacked)
+        if (packed.length) out.packed = packed
+        const guest = cleanGuest(rawGuest)
+        if (guest) out.guest = guest
         if (typeof souvenirId === 'string' && placeOf(card.place).souvenirs.some(item => item.id === souvenirId)) out.souvenirId = souvenirId
         if (typeof skill === 'string' && (SKILLS as readonly string[]).includes(skill)) out.skill = skill
         if (typeof pathEn === 'string' && typeof pathKo === 'string') { out.pathEn = pathEn; out.pathKo = pathKo }
@@ -1019,12 +1198,21 @@ export function tripRemaining(trip: Trip, growth: PlayGrowth, today: number | nu
   return { steps, plays: Math.min(plays, steps), days: Math.min(days, steps), wait: tripWaitDays(trip, today) }
 }
 
+/** 여행 안내 한 장 — 안내 띠의 문장·지도 말풍선의 남은 걸음·걸은 걸음을 한 번에 계산해 숫자가 서로 어긋나지 않게 한다. */
+export interface TripReturnNote { steps: number; walked: number; wait: number; label: string }
+
 /** 돌아오는 때를 아이 말로 — 「내일 돌아와요」 · 「놀이 2번 더 하면 돌아와요」 · 「놀이 2번 더 하고, 내일 돌아와요」 */
-export function tripReturnLabel(trip: Trip, growth: PlayGrowth, today: number | null): string {
+export function tripReturnNote(trip: Trip, growth: PlayGrowth, today: number | null): TripReturnNote {
   const { steps, wait } = tripRemaining(trip, growth, today)
+  const left = Math.max(0, steps)
   const when = wait <= 0 ? '' : wait === 1 ? '내일' : `${wait}일 뒤에`
-  if (steps <= 0 && !when) return '돌아왔어요'
-  if (steps <= 0) return `${when} 돌아와요`
-  if (!when) return `놀이 ${steps}번 더 하면 돌아와요`
-  return `놀이 ${steps}번 더 하고, ${when} 돌아와요`
+  const label = left <= 0 && !when ? '돌아왔어요'
+    : left <= 0 ? `${when} 돌아와요`
+    : !when ? `놀이 ${left}번 더 하면 돌아와요`
+    : `놀이 ${left}번 더 하고, ${when} 돌아와요`
+  return { steps: left, walked: TRIP_LENGTH - left, wait, label }
+}
+
+export function tripReturnLabel(trip: Trip, growth: PlayGrowth, today: number | null): string {
+  return tripReturnNote(trip, growth, today).label
 }

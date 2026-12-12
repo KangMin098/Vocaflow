@@ -1,9 +1,11 @@
 // apps/web/src/lib/play-content/__tests__/market.test.ts
 import { describe, expect, it } from 'vitest'
 import { EMPTY_GARDEN, flowerSellPrice, harvestCoins, SEEDS, type GardenState } from '../garden'
-import { SOUVENIR_PRICE, type TripState } from '../expedition'
+import { PLACES, SOUVENIR_PRICE, type AlbumCard, type TripState } from '../expedition'
 import type { ShopItem } from '../coins'
 import { BIG_GOAL_MIN, clearGoal, cleanMarket, dailyPick, EMPTY_MARKET, flowersLeft, giftFlower, giftMoodToday, goalPrice, goalProgress, goalSlotOf, marketEarned, sellFlower, sellSouvenir, setGoal, souvenirsLeft } from '../market'
+import { checkOrder, easyOrder, heldSouvenirs, lockIncome, ORDER_WINDOW, orderEarned, orderFromRecord, orderWindowStart, owlOrder, SOUVENIR_CHOICES, souvenirChoices, souvenirNoun, type HeldSouvenir } from '../market'
+import type { SeedId } from '../garden'
 
 const garden: GardenState = { ...EMPTY_GARDEN, vase: ['daisy', 'rose', 'daisy'] }
 const trips: TripState = { trip: null, album: [
@@ -117,5 +119,138 @@ describe('market', () => {
     expect(cleanMarket(null)).toEqual(EMPTY_MARKET)
     expect(cleanMarket({ soldFlowers: { daisy: 2, nope: 3, rose: -1 }, soldSouvenirs: [1, 1, 'x', 0], gifts: [{ seed: 'tulip', companionId: 'a', day: 3 }, { seed: 'x' }], wish: 'nope' }))
       .toEqual({ soldFlowers: { daisy: 2 }, soldSouvenirs: [1], gifts: [{ seed: 'tulip', companionId: 'a', day: 3 }], goals: { small: null, big: null } })
+  })
+})
+
+/* ── E10 주문서가 진짜 영어 판단: 이름 주문 문장 · 두 주문 다름 · 옛 기록 금화 불변 ───────────── */
+describe('E10 — 기념품 주문은 이름을 영어로 말하고, 큰·쉬운 주문은 같은 요구가 아니며, 옛 기록 금화는 그대로', () => {
+  const ALL = PLACES.flatMap(place => place.souvenirs.map(item => ({ place: place.id, item })))
+  const START = orderWindowStart(20_400)
+  const windows = Array.from({ length: 360 }, (_, i) => START + i * ORDER_WINDOW)
+  const souvenirDays = windows.filter(day => owlOrder(day).kind === 'souvenir')
+  const NONE = Object.fromEntries(SEEDS.map(seed => [seed.id, 0])) as Record<SeedId, number>
+  const album = (...kinds: string[]): TripState => ({ trip: null, album: kinds.map((id, i): AlbumCard => {
+    const place = ALL.find(entry => entry.item.id === id)!.place
+    return { place, companionId: 'c', souvenir: id, souvenirId: id, en: 'a', ko: 'a', n: i + 1 }
+  }) })
+
+  it('이름 주문 문장: 어떤 기념품이든 그 영어 이름을 부른다(「Can I have one conch horn?」 꼴 · 쉬운 주문은 「a/an + 이름」)', () => {
+    expect(ALL.length).toBeGreaterThanOrEqual(50)
+    for (const { item } of ALL) {
+      const held = heldSouvenirs(EMPTY_MARKET, album(item.id))
+      const one = souvenirNoun(item.en, false)
+      const mainLines = [`One ${one}, please.`, `Can I have one ${one}?`, `I would like one ${one}.`]
+      for (const day of souvenirDays.slice(0, 6)) {
+        const order = owlOrder(day, held)
+        expect(order).toMatchObject({ kind: 'souvenir', souvenirId: item.id, count: 1, korean: `${item.name} 1개 주세요.` })
+        expect(mainLines).toContain(order.english)
+        expect(order.english).not.toContain('souvenir')
+      }
+      // 꽃 주문 묶음의 쉬운 주문(꽃이 없으면 기념품)은 관사 + 이름
+      const flowerDay = windows.find(day => owlOrder(day).kind === 'flower')!
+      const easy = easyOrder(flowerDay, NONE, held)!
+      expect([`May I have ${item.en}, please?`, `Do you have ${item.en}?`, `I am looking for ${item.en}.`]).toContain(easy.english)
+      expect(easy).toMatchObject({ souvenirId: item.id, korean: `${item.name} 하나 주세요.` })
+    }
+  })
+
+  it('고를 보기에 다른 기념품이 섞인다 — 한 종류만 가져도 보기 3개, 정답 하나, 같은 곳 기념품이 먼저 섞인다', () => {
+    for (const { place, item } of ALL) {
+      const held = heldSouvenirs(EMPTY_MARKET, album(item.id))
+      const order = owlOrder(souvenirDays[0], held)
+      const choices = souvenirChoices(order, held)
+      expect(choices.length).toBe(SOUVENIR_CHOICES)
+      expect(new Set(choices.map(choice => choice.id)).size).toBe(choices.length)
+      expect(choices.filter(choice => choice.id === item.id)).toEqual([{ id: item.id, first: 1 }])
+      // 안 가진 보기는 앨범 순번이 없고 주문과 다른 종류 — 같은 곳의 다른 기념품
+      const others = choices.filter(choice => choice.id !== item.id)
+      expect(others.every(choice => choice.first === null)).toBe(true)
+      const samePlace = new Set(PLACES.find(entry => entry.id === place)!.souvenirs.map(entry => entry.id))
+      expect(others.every(choice => samePlace.has(choice.id))).toBe(true)
+      // 같은 주문이면 같은 순서(결정적)
+      expect(souvenirChoices(order, held)).toEqual(choices)
+    }
+    // 정답 자리가 늘 첫 칸은 아니다
+    const held = heldSouvenirs(EMPTY_MARKET, album('sound-shell'))
+    const spots = new Set(souvenirDays.map(day => souvenirChoices(owlOrder(day, held), held).findIndex(choice => choice.id === 'sound-shell')))
+    expect(spots.size).toBeGreaterThan(1)
+    // 여러 종류를 가졌으면 가진 종류가 모두 보기(내면 그 기념품을 낸다)
+    const many = heldSouvenirs(EMPTY_MARKET, album('sound-shell', 'tiny-key', 'star-piece', 'fossil'))
+    const wide = souvenirChoices(owlOrder(souvenirDays[0], many), many)
+    expect(wide.map(choice => choice.id).sort()).toEqual(['fossil', 'sound-shell', 'star-piece', 'tiny-key'])
+    // 종류를 모르는 예전 주문(아무 기념품)은 가진 것만
+    expect(souvenirChoices({ day: souvenirDays[0], slot: 'main', souvenirId: null }, held)).toEqual([{ id: 'sound-shell', first: 1 }])
+  })
+
+  it('두 주문 다름: 같은 사흘에 큰 주문과 쉬운 주문은 같은 종류(같은 꽃 · 같은 기념품 · 둘 다 「아무 기념품」)를 요구하지 않는다', () => {
+    const flowerSets: Record<SeedId, number>[] = [
+      NONE,
+      ...SEEDS.map(seed => ({ ...NONE, [seed.id]: 3 })),
+      { ...NONE, daisy: 2, tulip: 1 },
+      Object.fromEntries(SEEDS.map(seed => [seed.id, 2])) as Record<SeedId, number>,
+    ]
+    const souvenirSets: (readonly HeldSouvenir[] | readonly number[])[] = [
+      [], [1], [1, 2],
+      heldSouvenirs(EMPTY_MARKET, album('sound-shell')),
+      heldSouvenirs(EMPTY_MARKET, album('sound-shell', 'sound-shell')),
+      heldSouvenirs(EMPTY_MARKET, album('sound-shell', 'tiny-key')),
+      heldSouvenirs(EMPTY_MARKET, album('sound-shell', 'sound-shell', 'tiny-key', 'fossil')),
+    ]
+    let pairs = 0
+    for (const day of windows.slice(0, 120)) {
+      for (const left of flowerSets) {
+        for (const souvenirs of souvenirSets) {
+          const easy = easyOrder(day, left, souvenirs)
+          if (!easy) continue
+          const named = souvenirs.length > 0 && typeof souvenirs[0] === 'object'
+          const main = owlOrder(day, named ? souvenirs as readonly HeldSouvenir[] : souvenirs.length)
+          pairs += 1
+          expect(easy.english).not.toBe(main.english)
+          if (easy.kind === 'flower' && main.kind === 'flower') expect(easy.seed).not.toBe(main.seed)
+          if (easy.kind === 'souvenir' && main.kind === 'souvenir') {
+            expect(easy.souvenirId).not.toBeNull()
+            expect(main.souvenirId).not.toBeNull()
+            expect(easy.souvenirId).not.toBe(main.souvenirId)
+          }
+          // 쉬운 주문은 늘 가진 것으로 바로 채울 수 있다
+          if (easy.kind === 'flower') expect(left[easy.seed!]).toBeGreaterThanOrEqual(easy.count)
+        }
+      }
+    }
+    expect(pairs).toBeGreaterThan(5000)
+  })
+
+  it('옛 기록 금화 불변: 이름 없는 예전 기념품·꽃 기록은 예전 값(하루짜리 4+3 · 큰 4+6 · 쉬운 4+2 · 꽃 판 값+보너스) 그대로', () => {
+    expect(SOUVENIR_PRICE).toBe(4)
+    const D = orderWindowStart(20_100)
+    const saved = {
+      soldFlowers: {}, soldSouvenirs: [], gifts: [],
+      orders: [
+        { day: 20_000, count: 1, souvenir: 2 },
+        { day: D, slot: 'main', count: 1, souvenir: 3 },
+        { day: D, slot: 'easy', count: 1, souvenir: 4 },
+        { day: D + ORDER_WINDOW, slot: 'main', seed: 'daisy', count: 2 },
+      ],
+    }
+    const vase: GardenState = { ...EMPTY_GARDEN, vase: ['daisy', 'daisy'] }
+    const state = cleanMarket(JSON.parse(JSON.stringify(saved)))
+    // 예전 기록에는 이름(want)·수가 생기지 않는다
+    expect(state.orders).toEqual(saved.orders)
+    const expected = (4 + 3) + (4 + 6) + (4 + 2) + (2 * flowerSellPrice('daisy') + 6)
+    expect(orderEarned(state, vase)).toBe(expected)
+    expect(marketEarned(state, vase)).toBe(expected)
+    // 장부 고정 · 다시 읽기를 거쳐도 같다
+    const locked = lockIncome(state, vase)
+    expect(marketEarned(locked, vase)).toBe(expected)
+    expect(marketEarned(cleanMarket(JSON.parse(JSON.stringify(locked))), vase)).toBe(expected)
+    // 예전 기록으로 다시 만든 주문은 예전 문장(아무 기념품)과 예전 금화
+    const legacy = orderFromRecord(state.orders![0])!
+    expect(legacy).toMatchObject({ kind: 'souvenir', souvenirId: null, count: 1, reward: SOUVENIR_PRICE + 6 })
+    expect(legacy.english).toContain('souvenir')
+    expect(orderFromRecord(state.orders![2])).toMatchObject({ souvenirId: null, reward: 4 + 2 })
+    // 예전 기록으로 낸 기념품은 남은 것에서 빠지고, 그 묶음 큰 주문은 이미 낸 것
+    const trips = album('sound-shell', 'tiny-key', 'star-piece', 'fossil')
+    expect(heldSouvenirs(state, trips).map(item => item.n)).toEqual([1])
+    expect(checkOrder(state, vase, trips, owlOrder(D + 1, heldSouvenirs(state, trips)), { souvenir: 1 })).toBe('done')
   })
 })

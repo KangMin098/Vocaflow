@@ -6,7 +6,7 @@ import { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlayExpedition } from '../PlayExpedition'
 import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
-import { arrivalQuiz, GRAND_BADGE, PLACE_BADGES, PLACES, postcardWordCheck, WORLD_BADGE, type AlbumCard } from '@/lib/play-content/expedition'
+import { arrivalQuiz, GRAND_BADGE, packList, packThing, PLACE_BADGES, PLACE_SHOTS, PLACES, postcardWordCheck, tripVisitor, WORLD_BADGE, type AlbumCard, type PackItem } from '@/lib/play-content/expedition'
 import { PlayRecallProvider } from '../PlayRecall'
 import { SOUVENIR_ART_IDS } from '../PlayExpeditionArt'
 import type { PlayGrowth } from '@/lib/play-content/growth'
@@ -145,8 +145,22 @@ describe('PlayExpedition photo postcards', () => {
     const forest = [...host.querySelectorAll<HTMLButtonElement>('.play-isle-spot')].find(spot => spot.textContent?.includes('낱말 숲'))!
     expect(forest.querySelector('.play-isle-got')?.textContent).toBe('기념품 0/5')
     act(() => { forest.click() })
+    // 곳을 누르면 먼저 짐 꾸리기 — 아직 떠나지 않는다
+    expect(localStorage.getItem(KEY)).toBeNull()
+    act(() => { [...host.querySelectorAll('button')].find(button => button.textContent?.includes('출발!'))!.click() })
     expect(JSON.parse(localStorage.getItem(KEY)!).trip).toMatchObject({ place: 'word-forest', startDay: TODAY, startSkills: { listen: 0, speak: 0, read: 0, write: 0 } })
     expect(host.querySelector('.play-trip-eta')?.textContent).toContain('놀이 5번 더 하고, 내일 돌아와요')
+  })
+
+  it('shows one return note whose count matches the map bubble (no second, conflicting line)', () => {
+    localStorage.setItem(KEY, JSON.stringify({ trip: { place: 'word-forest', companionId: 'momo', stage: 3, startDays: 0, startPlays: 0, startDay: TODAY - 1, startSkills: { listen: 0, speak: 0, read: 0, write: 0 } }, album: [] }))
+    render(<PlayExpedition growth={growth(2)} childId="kid-1" companion={buddy} today={TODAY} />)
+    expect(host.querySelector('.play-trip-eta')?.textContent).toContain('놀이 3번 더 하면 돌아와요')
+    expect([...host.querySelectorAll('.play-trip-map text')].map(t => t.textContent).join(' ')).toContain('남은 3걸음')
+    const text = host.textContent ?? ''
+    expect(text.match(/돌아와요/g)).toHaveLength(1)
+    expect(text).not.toContain('놀이 5번을 하면')
+    expect(host.querySelector('.play-trip-hint')).toBeNull()
   })
 
   it('shows every souvenir kind per place with a hint for empty slots, and has art for all 50', () => {
@@ -289,5 +303,124 @@ describe('PlayExpedition photo postcards', () => {
     expect(steps[5].x).toBeCloseTo(380)
     for (let i = 1; i < steps.length; i++) expect(steps[i].x).toBeGreaterThan(steps[i - 1].x)
     render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
+  })
+})
+
+describe('PlayExpedition packing (T9) and the guest at home (T10)', () => {
+  const button = (text: string) => [...host.querySelectorAll<HTMLButtonElement>('button')].find(item => item.textContent?.includes(text))!
+  const packOption = (id: PackItem) => host.querySelectorAll<HTMLButtonElement>('.play-trip-pack-option')[packList('word-forest', 0).options.indexOf(id)]
+  const tripOf = (packed?: PackItem[]) => ({ place: 'word-forest', companionId: 'momo', stage: 3, startDays: 0, startPlays: 0, startDay: TODAY, startSkills: { listen: 0, speak: 0, read: 0, write: 0 }, ...(packed ? { packed } : {}) })
+
+  it('asks for two things in English, lets the child pack two of six pictures, and departs with the bag', () => {
+    render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
+    const list = packList('word-forest', 0)
+    act(() => { [...host.querySelectorAll<HTMLButtonElement>('.play-isle-spot')].find(spot => spot.textContent?.includes('낱말 숲'))!.click() })
+    // 누른 순간 동료가 영어로 준비물을 말한다
+    expect(spoken.at(-1)).toMatchObject({ text: list.en, lang: 'en-US' })
+    expect(host.querySelector('.play-trip-pack')).not.toBeNull()
+    expect(host.querySelector('.play-isle')).toBeNull()
+    expect(host.querySelectorAll('.play-trip-pack-option')).toHaveLength(6)
+    act(() => { button('천천히').click() })
+    expect(spoken.at(-1)).toMatchObject({ text: list.en, rate: 0.6 })
+    act(() => { packOption(list.need[0]).click() })
+    act(() => { packOption(list.need[1]).click() })
+    expect(packOption(list.need[0]).getAttribute('aria-pressed')).toBe('true')
+    expect(host.querySelector('.play-trip-bag')?.getAttribute('aria-label')).toContain('2/2칸')
+    // 가방이 차면 다른 그림은 담기지 않는다 · 다시 누르면 꺼낸다
+    const other = list.options.find(id => !list.need.includes(id))!
+    expect(packOption(other).getAttribute('aria-disabled')).toBe('true')
+    act(() => { packOption(other).click() })
+    expect(host.querySelectorAll('.play-trip-bag li[data-filled]')).toHaveLength(2)
+    act(() => { packOption(list.need[0]).click() })
+    expect(host.querySelector('.play-trip-bag')?.getAttribute('aria-label')).toContain('1/2칸')
+    act(() => { packOption(list.need[0]).click() })
+    expect(localStorage.getItem(KEY)).toBeNull()
+    act(() => { button('출발!').click() })
+    const trip = JSON.parse(localStorage.getItem(KEY)!).trip
+    expect(trip).toMatchObject({ place: 'word-forest', packed: [list.need[1], list.need[0]] })
+    expect(host.querySelector('.play-trip-pack')).toBeNull()
+    const note = host.querySelector('.play-trip-bagnote')!
+    expect(note.querySelector('[lang="en"]')?.textContent).toBe(list.en)
+    expect(note.querySelectorAll('li[data-got]')).toHaveLength(2)
+  })
+
+  it('departs with a wrong bag too (no penalty), and the postcard keeps its default prop', () => {
+    const list = packList('word-forest', 0)
+    const wrong = list.options.filter(id => !list.need.includes(id)).slice(0, 2)
+    render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
+    act(() => { [...host.querySelectorAll<HTMLButtonElement>('.play-isle-spot')].find(spot => spot.textContent?.includes('낱말 숲'))!.click() })
+    act(() => { packOption(wrong[0]).click() })
+    act(() => { packOption(wrong[1]).click() })
+    act(() => { button('출발!').click() })
+    expect(JSON.parse(localStorage.getItem(KEY)!).trip.packed).toEqual(wrong)
+    expect(host.querySelectorAll('.play-trip-bagnote li[data-got]')).toHaveLength(0)
+    expect(host.querySelector('.play-trip-bagnote')?.textContent).toContain('잃는 건 없어요')
+    act(() => { root.unmount() }); host.remove()
+    render(<PlayExpedition growth={growth(5)} childId="kid-1" companion={buddy} today={TODAY + 1} />)
+    act(() => { button('엽서 받기').click() })
+    act(() => { button('그냥 열어 보기').click() })
+    const prop = host.querySelector('.play-trip-fresh .play-postcard-prop')!
+    expect(prop.getAttribute('data-prop')).toBe(PLACE_SHOTS['word-forest'][0].prop)
+    expect(prop.hasAttribute('data-packed')).toBe(false)
+    expect(host.querySelector('.play-trip-fresh .play-postcard-pack')).toBeNull()
+  })
+
+  it('shows the text when there is no English voice, focuses the first picture, and can go back to the map without leaving', () => {
+    Object.assign(window, { speechSynthesis: { getVoices: () => [{ lang: 'ko-KR' }], cancel: () => {}, speak: () => {}, addEventListener: () => {}, removeEventListener: () => {} } })
+    render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
+    act(() => { [...host.querySelectorAll<HTMLButtonElement>('.play-isle-spot')].find(spot => spot.textContent?.includes('낱말 숲'))!.click() })
+    expect(host.querySelector('.play-trip-pack-say')?.textContent).toBe(packList('word-forest', 0).en)
+    expect(document.activeElement).toBe(host.querySelector('.play-trip-pack-option'))
+    act(() => { button('다른 곳 고르기').click() })
+    expect(host.querySelector('.play-trip-pack')).toBeNull()
+    expect(host.querySelector('.play-isle')).not.toBeNull()
+    expect(localStorage.getItem(KEY)).toBeNull()
+  })
+
+  it('tells the packed things in the trip story, and a guest drops by home from step 2 with an English note and a sticker', () => {
+    const list = packList('word-forest', 0)
+    localStorage.setItem(KEY, JSON.stringify({ trip: tripOf(list.need), album: [] }))
+    render(<PlayExpedition growth={growth(1)} childId="kid-1" companion={buddy} today={TODAY} />)
+    expect(host.querySelector('.play-trip-guest-card')).toBeNull()
+    expect(host.querySelector('.play-trip-map .play-trip-guest')).toBeNull()
+    act(() => { root.unmount() }); host.remove()
+    render(<PlayExpedition growth={growth(2)} childId="kid-1" companion={buddy} today={TODAY} />)
+    expect(host.querySelector('.play-trip-story')?.textContent).toContain(`가방에서 ${packThing(list.need[0]).name}`)
+    const guest = tripVisitor({ companionId: 'momo' }, [])!
+    expect(guest.id).not.toBe('momo')
+    const card = host.querySelector('.play-trip-guest-card')!
+    expect(card.textContent).toContain(guest.name)
+    expect(card.querySelector('.play-trip-guest-note')?.textContent).toBe(guest.note.en)
+    expect(card.querySelector('.play-trip-guest-gift')?.getAttribute('aria-label')).toContain(guest.sticker.name)
+    expect(host.querySelector('.play-trip-map .play-trip-guest')).not.toBeNull()
+    expect(host.querySelector('.play-trip-map')?.getAttribute('aria-label')).toContain(`집에 손님 ${guest.name}`)
+    act(() => { card.querySelector('button')!.click() })
+    expect(spoken.at(-1)).toMatchObject({ text: guest.note.en, lang: 'en-US' })
+    // 금화는 주지 않는다(저장값에 금화 칸 없음)
+    expect(localStorage.getItem(KEY)).not.toMatch(/coin|gold/i)
+  })
+
+  it('puts the packed thing on the postcard photo and story, and sticks the guest sticker into the album', () => {
+    const list = packList('word-forest', 0)
+    localStorage.setItem(KEY, JSON.stringify({ trip: tripOf([list.need[1]]), album: [] }))
+    render(<PlayExpedition growth={growth(5)} childId="kid-1" companion={buddy} today={TODAY + 1} />)
+    expect(host.querySelector('.play-trip-guestbook')?.getAttribute('aria-label')).toBe('손님 스티커 0장')
+    act(() => { button('엽서 받기').click() })
+    act(() => { button('그냥 열어 보기').click() })
+    const fresh = host.querySelector('.play-trip-fresh')!
+    const prop = fresh.querySelector('.play-postcard-prop')!
+    expect(prop.getAttribute('data-prop')).toBe(list.need[1])
+    expect(prop.hasAttribute('data-packed')).toBe(true)
+    expect(fresh.querySelector('.play-postcard-pack')?.textContent).toBe(`I used my ${packThing(list.need[1]).en}.`)
+    const guest = tripVisitor({ companionId: 'momo' }, [])!
+    expect(fresh.querySelector('.play-postcard-guest')?.textContent).toContain(guest.note.en)
+    const saved = JSON.parse(localStorage.getItem(KEY)!).album[0] as AlbumCard
+    expect(saved).toMatchObject({ packed: [list.need[1]], guest: guest.id })
+    const book = host.querySelector('.play-trip-guestbook')!
+    expect(book.getAttribute('aria-label')).toBe('손님 스티커 1장')
+    expect(book.querySelector(`li[aria-label="${guest.sticker.name} 1장"]`)).not.toBeNull()
+    // 들은 엽서 문장에 준비물 한 줄도 들어 있다
+    act(() => { fresh.querySelector<HTMLButtonElement>('.play-postcard-listen .play-postcard-say')!.click() })
+    expect(spoken.at(-1)?.text).toContain(`I used my ${packThing(list.need[1]).en}.`)
   })
 })

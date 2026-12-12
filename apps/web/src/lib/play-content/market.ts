@@ -3,6 +3,8 @@
 // 원칙: 한 번 판 것은 다시 못 판다 · 팔아 번 금화는 지갑 수입(marketEarned) · 잃는 것 없음(목표는 언제든 바꿀 수 있다).
 // 부엉이 주문서: 사흘(ORDER_WINDOW)마다 바뀌는 「큰 주문」 한 장 + 지금 가진 꽃·기념품으로 채울 수 있는 「쉬운 주문」 한 장.
 // 영어 주문을 듣고·읽고 맞게 납품하면 판 값 + 보너스. 틀려도 잃는 것 없이 다시 해 본다.
+// 기념품 주문(2026-12-13): 아이가 지금 가진 기념품 종류 중 하나를 영어 이름으로 주문한다 — 쉬운 주문은 이름만(관사 a/an),
+// 큰 주문은 이름 + 수(one/two, 같은 종류를 둘 가졌을 때만 two). 다른 종류를 내면 'wrong-kind'(벌칙 없음).
 // 배움 가게(중후반 소비처): 영어 그림책 한 쪽 열기 · 동료 재주 수업 — 정해진 순서·고정가, 연 것은 다시 듣고 읽는다(뽑기 없음).
 // 수입 장부(2026-12-13): 이미 번 판매·주문서 수입은 꽃병 수로 다시 계산해 줄지 않는다 — 판 순간 꽃병이 증명한 판매 수(keptSold)와
 // 납품 순간의 주문서 수입(orderFloor)을 남겨, 뒤에 꽃병이 줄어도(옮김·동기화) 그 아래로 내려가지 않는다(lockIncome 이 옛 기록도 고정).
@@ -10,7 +12,7 @@
 
 import { DECORATIONS, type DecorationId } from './decorations'
 import { flowerSellPrice, gardenEarned, gardenSpent, SEEDS, seedOf, vaseAvailable, type GardenState, type SeedId } from './garden'
-import { SOUVENIR_PRICE, souvenirIds, type TripState } from './expedition'
+import { cardSouvenir, PLACES, SOUVENIR_PRICE, souvenirIds, type Souvenir, type TripState } from './expedition'
 import { COIN_RULES, decorSpent, priceOf, type ShopItem } from './coins'
 import { CARE_ITEMS, type CareRecord } from './pet-care'
 import { FURNITURE, homeSpent, type HomeState } from './home'
@@ -24,8 +26,11 @@ export type OrderSlot = 'main' | 'easy'
 /**
  * 납품한 부엉이 주문 — 꽃이면 seed·count, 기념품이면 souvenir(앨범 순번).
  * slot 이 있으면 day 는 그 주문의 첫날(사흘 묶음의 시작). slot 이 없으면 예전 하루짜리 주문을 낸 날이다.
+ * want 는 이름으로 주문한 기념품 종류(expedition 기념품 id) — 납품 완료 칸에 들은 문장을 그대로 다시 보여 준다(옛 기록에는 없다).
+ * 기념품 기록의 count 는 보여 주기용이다: 두 개짜리 큰 주문의 두 번째 기념품은 납품 때 soldSouvenirs 로 옮겨 판매 수입으로 센다
+ * (주문서 수입 계산은 기념품 기록 한 장을 늘 기념품 하나 + 보너스로 센다 — 장부 함수는 그대로).
  */
-export interface OrderRecord { day: number; seed?: SeedId; count: number; souvenir?: number; slot?: OrderSlot }
+export interface OrderRecord { day: number; seed?: SeedId; count: number; souvenir?: number; slot?: OrderSlot; want?: string }
 /** 저금 목표 두 칸 — 작은 목표(값이 BIG_GOAL_MIN 아래) · 큰 목표(그 이상). 꾸미기 또는 가구 id */
 export interface MarketGoals { small: string | null; big: string | null }
 export interface MarketState {
@@ -142,6 +147,41 @@ export function flowersLeft(state: MarketState, garden: GardenState): Record<See
 export function souvenirsLeft(state: MarketState, trips: TripState): number[] {
   const sold = new Set([...state.soldSouvenirs, ...(state.orderArchive?.souvenirs ?? []), ...(state.orders ?? []).flatMap(order => (order.souvenir ? [order.souvenir] : []))])
   return souvenirIds(trips).filter(n => !sold.has(n))
+}
+
+/** 아직 팔거나 낸 적 없는 기념품 하나 — 앨범 순번(n)과 종류(expedition 기념품 id) */
+export interface HeldSouvenir { n: number; id: string }
+/** 가진 기념품 한 종류 — 처음 순번(first)과 가진 수 */
+export interface HeldKind { id: string; first: number; count: number }
+
+const SOUVENIR_BY_ID: ReadonlyMap<string, Souvenir> = new Map(PLACES.flatMap(place => place.souvenirs.map(item => [item.id, item] as const)))
+
+/** 기념품 종류(이름·영어 이름). 모르는 id 면 null */
+export function souvenirKind(id: unknown): Souvenir | null {
+  return typeof id === 'string' ? SOUVENIR_BY_ID.get(id) ?? null : null
+}
+
+/** 아직 안 판 기념품을 종류와 함께(앨범 순서) — 주문서는 이 범위에서만 주문한다(못 들어줄 주문 없음) */
+export function heldSouvenirs(state: MarketState, trips: TripState): HeldSouvenir[] {
+  const left = new Set(souvenirsLeft(state, trips))
+  const seen = new Set<number>()
+  return trips.album.flatMap(card => {
+    if (!left.has(card.n) || seen.has(card.n)) return []
+    seen.add(card.n)
+    return [{ n: card.n, id: cardSouvenir(card).id }]
+  })
+}
+
+/** 가진 기념품을 종류별로(처음 나온 순서 · 아는 종류만) */
+export function heldKinds(held: readonly HeldSouvenir[]): HeldKind[] {
+  const kinds: HeldKind[] = []
+  for (const item of held) {
+    if (!SOUVENIR_BY_ID.has(item.id)) continue
+    const kind = kinds.find(entry => entry.id === item.id)
+    if (kind) kind.count += 1
+    else kinds.push({ id: item.id, first: item.n, count: 1 })
+  }
+  return kinds
 }
 
 /** 꽃 한 송이 팔기 — 남은 꽃이 있을 때만. 판 순간 꽃병이 증명했으므로 그 판매 수를 장부(keptSold)에 고정한다 */
@@ -381,6 +421,8 @@ export interface OwlOrder {
   kind: 'flower' | 'souvenir'
   /** 꽃 주문이면 꽃 종류 */
   seed: SeedId | null
+  /** 이름으로 주문한 기념품 종류. null 이면 아무 기념품이나 되는 예전 주문(가진 기념품 종류를 모를 때만) */
+  souvenirId: string | null
   count: number
   /** 영어 주문(듣기·읽기) */
   english: string
@@ -411,32 +453,83 @@ export function orderDaysLeft(order: Pick<OwlOrder, 'until'>, today: number): nu
   return Math.max(0, order.until - Math.floor(today) + 1)
 }
 
-type OrderWant = { seed: SeedId; count: number } | { souvenir: true }
+/** 기념품 주문: id 가 있으면 그 종류를 이름으로(큰 주문은 count 1~2), 없으면 아무 기념품이나(예전 주문) */
+type OrderWant = { seed: SeedId; count: number } | { souvenir: true; id?: string; count?: number }
+
+/** 큰 주문 기념품의 최대 수 — 같은 종류를 둘 가졌을 때만 two */
+const MAX_SOUVENIR = 2
+
+/** 영어 낱말 복수형(기념품 이름의 마지막 낱말) */
+function pluralWord(word: string): string {
+  if (word === 'leaf') return 'leaves'
+  if (/(s|x|z|ch|sh)$/.test(word)) return `${word}es`
+  if (/[^aeiou]y$/.test(word)) return `${word.slice(0, -1)}ies`
+  return `${word}s`
+}
+
+/** 기념품 영어 이름에서 관사를 뺀 이름(여럿이면 복수형) — 'a piece of chalk' → 'pieces of chalk' */
+export function souvenirNoun(en: string, plural: boolean): string {
+  const bare = en.replace(/^(a|an) /, '')
+  if (!plural) return bare
+  const [head, ...rest] = bare.split(' of ')
+  const words = head.split(' ')
+  words[words.length - 1] = pluralWord(words[words.length - 1])
+  return [words.join(' '), ...rest].join(' of ')
+}
+
+/**
+ * 기념품 주문 문장 — 큰 주문은 늘 수 낱말(one/two)이 들어간다(수까지 듣고 고른다),
+ * 쉬운 주문은 관사(a/an)와 이름만(수 낱말 없음) — 두 칸의 문장 꼴이 겹치지 않는다.
+ */
+function souvenirLine(item: Souvenir, slot: OrderSlot, count: number, style: number): string {
+  if (slot === 'easy') return [`May I have ${item.en}, please?`, `Do you have ${item.en}?`, `I am looking for ${item.en}.`][style]
+  const noun = souvenirNoun(item.en, count > 1)
+  return style === 0 ? `${capital(NUMBER_WORDS[count])} ${noun}, please.` : style === 1 ? `Can I have ${NUMBER_WORDS[count]} ${noun}?` : `I would like ${NUMBER_WORDS[count]} ${noun}.`
+}
 
 /** 주문 한 장 만들기 — 영어 문장 꼴(style 0~2)은 묶음 번호로 정한다 */
 function makeOrder(start: number, slot: OrderSlot, want: OrderWant, style: number): OwlOrder {
   const base = { day: start, until: start + ORDER_WINDOW - 1, slot }
   if ('souvenir' in want) {
-    const english = ['A souvenir from your trip, please.', 'Can I have a souvenir from your trip?', 'I would like a souvenir from your trip.'][style]
-    return { ...base, kind: 'souvenir', seed: null, count: 1, english, korean: '탐험 기념품 하나 주세요.', reward: SOUVENIR_PRICE + orderBonus(slot) }
+    const item = souvenirKind(want.id)
+    if (!item) {
+      const english = ['A souvenir from your trip, please.', 'Can I have a souvenir from your trip?', 'I would like a souvenir from your trip.'][style]
+      return { ...base, kind: 'souvenir', seed: null, souvenirId: null, count: 1, english, korean: '탐험 기념품 하나 주세요.', reward: SOUVENIR_PRICE + orderBonus(slot) }
+    }
+    const count = slot === 'main' ? Math.min(MAX_SOUVENIR, Math.max(1, Math.floor(want.count ?? 1))) : 1
+    const korean = slot === 'main' ? `${item.name} ${count}개 주세요.` : `${item.name} 하나 주세요.`
+    return { ...base, kind: 'souvenir', seed: null, souvenirId: item.id, count, english: souvenirLine(item, slot, count, style), korean, reward: count * SOUVENIR_PRICE + orderBonus(slot) }
   }
   const { seed, count } = want
   const noun = FLOWER_WORDS[seed][count === 1 ? 0 : 1]
   const amount = count === 1 ? 'a' : NUMBER_WORDS[count]
   const english = style === 0 ? `${capital(NUMBER_WORDS[count])} ${noun}, please.` : style === 1 ? `Can I have ${amount} ${noun}?` : `I would like ${amount} ${noun}.`
-  return { ...base, kind: 'flower', seed, count, english, korean: `${seedOf(seed).flower} ${count}송이 주세요.`, reward: count * flowerSellPrice(seed) + orderBonus(slot) }
+  return { ...base, kind: 'flower', seed, souvenirId: null, count, english, korean: `${seedOf(seed).flower} ${count}송이 주세요.`, reward: count * flowerSellPrice(seed) + orderBonus(slot) }
+}
+
+/** 칸마다 묶음 번호로 정해지는 섞음 값 — 쉬운 주문은 큰 주문과 다른 값을 쓴다 */
+function orderHash(start: number, slot: OrderSlot): number {
+  return slot === 'main' ? mix(start / ORDER_WINDOW) : mix((start / ORDER_WINDOW) ^ 0x5bd1e995)
 }
 
 /**
  * 큰 주문 — 이 날이 든 사흘 묶음 번호로 정해진다(누구에게나 같은 묶음에 같은 주문). 여섯 묶음에 한 번쯤 기념품 주문.
  * souvenirs: 아직 팔거나 낸 적 없는 기념품 수. 0 이면 기념품 주문 대신 같은 묶음의 꽃 주문을 낸다(사흘 동안 할 일이 없지 않게 ·
  * 결정적). 생략하면 가진 것을 모르는 것으로 보고 묶음 그대로의 주문(예전 동작)을 낸다.
+ * 가진 기념품 목록(heldSouvenirs)을 넘기면 그중 한 종류를 이름 + 수로 주문한다 — two 는 같은 종류를 둘 이상 가졌을 때만.
  */
-export function owlOrder(day: number, souvenirs?: number): OwlOrder {
+export function owlOrder(day: number, souvenirs?: number | readonly HeldSouvenir[]): OwlOrder {
   const start = orderWindowStart(day)
-  const hash = mix(start / ORDER_WINDOW)
+  const hash = orderHash(start, 'main')
   const style = (hash >>> 12) % 3
-  if (hash % 6 === 5 && (souvenirs === undefined || souvenirs > 0)) return makeOrder(start, 'main', { souvenir: true }, style)
+  const kinds = typeof souvenirs === 'object' ? heldKinds(souvenirs) : null
+  const have: number | undefined = kinds ? kinds.length : typeof souvenirs === 'number' ? souvenirs : undefined
+  if (hash % 6 === 5 && (have === undefined || have > 0)) {
+    if (!kinds) return makeOrder(start, 'main', { souvenir: true }, style)
+    const kind = kinds[(hash >>> 16) % kinds.length]
+    const count = kind.count >= 2 && ((hash >>> 20) & 1) === 1 ? 2 : 1
+    return makeOrder(start, 'main', { souvenir: true, id: kind.id, count }, style)
+  }
   const seed = MAIN_SEEDS[(hash >>> 3) % MAIN_SEEDS.length]
   const count = 1 + ((hash >>> 8) % (MAX_MAIN[seed] ?? 1))
   return makeOrder(start, 'main', { seed, count }, style)
@@ -444,34 +537,73 @@ export function owlOrder(day: number, souvenirs?: number): OwlOrder {
 
 /**
  * 쉬운 주문 — 지금 가진 꽃(left)·기념품(souvenirs)으로 바로 채울 수 있는 것 하나(결정적: 같은 묶음·같은 가진 것이면 같은 주문).
- * 큰 주문에 쓸 것과 겹치지 않는 것을 먼저 고른다. 가진 것이 없으면 null.
+ * 큰 주문과 같은 요구는 내지 않는다(E10) — 큰 주문의 꽃 종류·큰 주문이 부른 기념품 종류·(종류를 모를 때) 「아무 기념품」끼리는 겹치지 않는다.
+ * 겹치지 않는 것이 없거나 가진 것이 없으면 null(쉬운 주문 없음 — 큰 주문은 그대로 받을 수 있다).
+ * souvenirs 가 가진 기념품 목록(heldSouvenirs)이면 기념품 주문은 그중 한 종류를 이름만으로(하나) 주문한다 —
+ * 큰 주문이 부른 종류가 아니고, 큰 주문에 낼 몫을 빼고도 남는 종류만 고른다. 앨범 순번(number[])이면 예전처럼 아무 기념품이나.
  */
-export function easyOrder(day: number, left: Readonly<Record<SeedId, number>>, souvenirs: readonly number[]): OwlOrder | null {
+export function easyOrder(day: number, left: Readonly<Record<SeedId, number>>, souvenirs: readonly number[] | readonly HeldSouvenir[]): OwlOrder | null {
   const start = orderWindowStart(day)
-  const main = owlOrder(start, souvenirs.length)
-  const hash = mix((start / ORDER_WINDOW) ^ 0x5bd1e995)
+  const held = souvenirs.length > 0 && (souvenirs as readonly unknown[]).every(item => typeof item === 'object' && item !== null) ? souvenirs as readonly HeldSouvenir[] : null
+  const main = owlOrder(start, held ?? souvenirs.length)
+  const hash = orderHash(start, 'easy')
   const style = (hash >>> 12) % 3
-  type Option = { want: OrderWant; clash: boolean }
-  const options: Option[] = [
-    ...SEEDS.filter(seed => (left[seed.id] ?? 0) >= 1).map(seed => ({ want: { seed: seed.id, count: 1 }, clash: main.seed === seed.id })),
-    ...(souvenirs.length ? [{ want: { souvenir: true as const }, clash: main.kind === 'souvenir' }] : []),
+  // 이름으로 주문할 수 있는 종류 — 큰 주문이 부른 종류가 아니고, 가진 것이 하나 이상(큰 주문 종류가 아니므로 큰 주문 몫과 겹치지 않는다)
+  const other = held ? heldKinds(held).filter(kind => kind.id !== main.souvenirId) : []
+  const options: OrderWant[] = [
+    ...SEEDS.filter(seed => (left[seed.id] ?? 0) >= 1 && main.seed !== seed.id).map(seed => ({ seed: seed.id, count: 1 })),
+    ...(held
+      ? (other.length ? [{ souvenir: true as const }] : [])
+      : souvenirs.length && main.kind !== 'souvenir' ? [{ souvenir: true as const }] : []),
   ]
-  const free = options.filter(option => !option.clash)
-  const pool = free.length ? free : options
-  if (!pool.length) return null
-  const pick = pool[hash % pool.length].want
-  if ('souvenir' in pick) return makeOrder(start, 'easy', pick, style)
+  if (!options.length) return null
+  const pick = options[hash % options.length]
+  if ('souvenir' in pick) return makeOrder(start, 'easy', other.length ? { souvenir: true, id: other[(hash >>> 16) % other.length].id } : pick, style)
   const count = Math.min(left[pick.seed] ?? 1, 1 + ((hash >>> 8) % MAX_EASY))
   return makeOrder(start, 'easy', { seed: pick.seed, count }, style)
 }
 
-/** 납품한 기록으로 주문 한 장을 다시 만든다(납품 완료 칸에 무엇을 냈는지 보여 줄 때) */
+/** 기념품 주문서의 고를 보기 하나 — first 는 가진 기념품의 앨범 순번(내면 이것을 낸다), 안 가진 헷갈리기 보기는 null */
+export interface SouvenirChoice { id: string; first: number | null }
+/** 기념품 주문서 보기의 최소 수 — 가진 종류가 적어도 다른 기념품이 섞여 듣고 골라야 한다 */
+export const SOUVENIR_CHOICES = 3
+
+const SOUVENIR_PLACE: ReadonlyMap<string, string> = new Map(PLACES.flatMap(place => place.souvenirs.map(item => [item.id, place.id] as const)))
+
+/** 글자열 → 32비트 수(보기 섞기용, 결정적) */
+function textCode(text: string): number {
+  let code = 0
+  for (let i = 0; i < text.length; i++) code = (Math.imul(code, 31) + text.charCodeAt(i)) >>> 0
+  return code
+}
+
+/**
+ * 기념품 주문서의 고를 보기(E10) — 가진 종류 전부 + 모자라면 안 가진 기념품(같은 곳 것을 먼저 — 「sound shell」과 「conch horn」처럼
+ * 가까운 것)으로 SOUVENIR_CHOICES 개까지 채우고, 주문 묶음·칸으로 정해진 순서로 섞는다(같은 주문이면 늘 같은 순서).
+ * 종류를 모르는 예전 주문(아무 기념품이나)은 가진 종류만. 안 가진 보기는 늘 주문과 다른 종류다(주문은 가진 종류만 부른다).
+ */
+export function souvenirChoices(order: Pick<OwlOrder, 'day' | 'slot' | 'souvenirId'>, held: readonly HeldSouvenir[]): SouvenirChoice[] {
+  const owned: SouvenirChoice[] = heldKinds(held).map(kind => ({ id: kind.id, first: kind.first }))
+  if (!order.souvenirId) return owned
+  const salt = (order.day * 131 + (order.slot === 'easy' ? 7 : 0)) >>> 0
+  const rank = (id: string) => mix((textCode(id) ^ salt) >>> 0)
+  const have = new Set(owned.map(choice => choice.id))
+  const place = SOUVENIR_PLACE.get(order.souvenirId)
+  const extra = [...SOUVENIR_BY_ID.keys()]
+    .filter(id => !have.has(id))
+    .sort((a, b) => Number(SOUVENIR_PLACE.get(b) === place) - Number(SOUVENIR_PLACE.get(a) === place) || rank(a) - rank(b))
+    .slice(0, Math.max(0, SOUVENIR_CHOICES - owned.length))
+    .map(id => ({ id, first: null }))
+  return [...owned, ...extra].sort((a, b) => rank(a.id) - rank(b.id))
+}
+
+/** 납품한 기록으로 주문 한 장을 다시 만든다(납품 완료 칸에 무엇을 냈는지 보여 줄 때 — 이름으로 주문한 기념품은 그 문장 그대로) */
 export function orderFromRecord(record: OrderRecord): OwlOrder | null {
   const slot: OrderSlot = record.slot ?? 'main'
   const start = record.slot ? record.day : orderWindowStart(record.day)
-  const style = (mix(start / ORDER_WINDOW) >>> 12) % 3
+  const style = (orderHash(start, slot) >>> 12) % 3
   if (record.seed) return makeOrder(start, slot, { seed: record.seed, count: record.count }, style)
-  if (record.souvenir) return makeOrder(start, slot, { souvenir: true }, style)
+  if (record.souvenir) return makeOrder(start, slot, record.want ? { souvenir: true, id: record.want, count: record.count } : { souvenir: true }, style)
   return null
 }
 
@@ -488,7 +620,8 @@ export function orderDone(state: MarketState, day: number, slot: OrderSlot = 'ma
   return orderRecord(state, day, slot) !== null
 }
 
-export type OrderPick = { seed: SeedId; count: number } | { souvenir: number }
+/** 기념품은 고른 종류의 앨범 순번(souvenir)과 수(count, 생략 1) — 두 개면 같은 종류의 다른 기념품을 납품이 골라 함께 낸다 */
+export type OrderPick = { seed: SeedId; count: number } | { souvenir: number; count?: number }
 export type OrderCheck = 'ok' | 'done' | 'wrong-kind' | 'wrong-count' | 'not-enough'
 
 /** 납품 확인 — 고른 것이 주문과 맞는지(종류 → 수 → 가진 수 순서). 벌칙 없음: 틀리면 그대로 다시 고른다 */
@@ -496,21 +629,35 @@ export function checkOrder(state: MarketState, garden: GardenState, trips: TripS
   if (orderDone(state, order.day, order.slot)) return 'done'
   if ('souvenir' in pick) {
     if (order.kind !== 'souvenir') return 'wrong-kind'
-    return souvenirsLeft(state, trips).includes(pick.souvenir) ? 'ok' : 'not-enough'
+    if (!order.souvenirId) return souvenirsLeft(state, trips).includes(pick.souvenir) ? 'ok' : 'not-enough'
+    // 이름으로 부른 종류 — 다른 기념품이면 영어를 다시 듣고 고른다
+    const card = trips.album.find(entry => entry.n === pick.souvenir)
+    if (card && cardSouvenir(card).id !== order.souvenirId) return 'wrong-kind'
+    if ((pick.count ?? 1) !== order.count) return 'wrong-count'
+    const same = heldSouvenirs(state, trips).filter(item => item.id === order.souvenirId)
+    return card && same.some(item => item.n === pick.souvenir) && same.length >= order.count ? 'ok' : 'not-enough'
   }
   if (order.kind !== 'flower' || pick.seed !== order.seed) return 'wrong-kind'
   if (pick.count !== order.count) return 'wrong-count'
   return flowersLeft(state, garden)[pick.seed] >= pick.count ? 'ok' : 'not-enough'
 }
 
-/** 납품 — 맞을 때만 기록한다(금화는 orderEarned 로 지갑에 더해진다). 아니면 같은 상태를 돌려준다. 납품 순간의 주문서 수입을 장부에 고정한다 */
+/**
+ * 납품 — 맞을 때만 기록한다(금화는 orderEarned 로 지갑에 더해진다). 아니면 같은 상태를 돌려준다. 납품 순간의 주문서 수입을 장부에 고정한다.
+ * 두 개짜리 기념품 주문: 기록 한 장(첫 기념품 + 보너스)은 주문서 수입, 같은 종류의 나머지 기념품은 판매(soldSouvenirs)로 센다 —
+ * 합이 주문서의 금화(order.reward)와 같고, 장부에는 주문서 몫만 올린다(판매 몫을 두 번 세지 않게).
+ */
 export function deliverOrder(state: MarketState, garden: GardenState, trips: TripState, order: OwlOrder, pick: OrderPick): MarketState {
   if (checkOrder(state, garden, trips, order, pick) !== 'ok') return state
+  const named = 'souvenir' in pick && order.souvenirId ? order.souvenirId : null
+  const extra = named ? heldSouvenirs(state, trips).filter(item => item.id === named && item.n !== (pick as { souvenir: number }).souvenir).slice(0, order.count - 1).map(item => item.n) : []
   const record: OrderRecord = 'souvenir' in pick
-    ? { day: order.day, slot: order.slot, count: 1, souvenir: pick.souvenir }
+    ? { day: order.day, slot: order.slot, count: named ? order.count : 1, souvenir: pick.souvenir, ...(named ? { want: named } : {}) }
     : { day: order.day, slot: order.slot, seed: pick.seed, count: pick.count }
-  const next = trimOrders(state, [...(state.orders ?? []), record], garden)
-  return { ...next, orderFloor: Math.max(state.orderFloor ?? 0, orderEarned(state, garden) + order.reward, orderComputed(next, garden)) }
+  const base = extra.length ? { ...state, soldSouvenirs: [...state.soldSouvenirs, ...extra] } : state
+  const next = trimOrders(base, [...(state.orders ?? []), record], garden)
+  const gain = order.reward - extra.length * SOUVENIR_PRICE
+  return { ...next, orderFloor: Math.max(state.orderFloor ?? 0, orderEarned(state, garden) + gain, orderComputed(next, garden)) }
 }
 
 /* ── 저금 목표(작은 목표 · 큰 목표) ─────────────────────────────── */
@@ -702,7 +849,10 @@ export function cleanMarket(saved: unknown): MarketState {
     }
     if (Number.isInteger(order.souvenir) && (order.souvenir as number) > 0) {
       seen.add(key)
-      return [{ day, ...tag, count: 1, souvenir: order.souvenir as number }]
+      // 이름으로 주문한 종류(아는 기념품만)와 보여 주기용 수(1~2) — 주문서 수입 계산은 이 둘을 보지 않는다
+      const want = souvenirKind(order.want) ? { want: order.want as string } : {}
+      const count = 'want' in want && order.count === MAX_SOUVENIR ? MAX_SOUVENIR : 1
+      return [{ day, ...tag, count, souvenir: order.souvenir as number, ...want }]
     }
     return []
   })

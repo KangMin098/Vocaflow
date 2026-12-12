@@ -10,8 +10,7 @@
 .play-market-arc { position: absolute; left: 96px; top: 0; display: flex; align-items: center; gap: 4px; color: #b97d10; pointer-events: none; animation: play-market-arc 0.9s cubic-bezier(0.3, 0.8, 0.4, 1) forwards; }
 .play-market-stall, .play-market-sell { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #fff; }
 .play-market-stall { background: #fdeccb; }
-.play-market-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.play-market-list, .play-market-chips { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.play-market-chips { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .play-market-chips { display: flex; flex-wrap: wrap; }
 .play-market-price { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }
 .play-market-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 14px; border: 2px solid #8a5a3c; border-radius: 999px; background: #fff; color: inherit; font: inherit; cursor: pointer; transition: transform var(--dur-fast, 0.15s) ease, background 0.15s ease; }
@@ -167,8 +166,7 @@
 .play-market-shop b { font-size: 0.98rem; color: #3b2a1c; }
 .play-market-shop small { font-size: 0.82rem; color: #6b5440; }
 
-/* 팔기 줄 · 팔 것 만들기 */
-.play-market-row-name { flex: 1 1 auto; min-width: 6rem; }
+/* 꽃 그림(선물하면 톡) · 팔 것 만들기 */
 .play-market-flower-pop { display: inline-grid; place-items: center; flex: none; }
 .play-market-flower-pop[data-cheer] { animation: play-market-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .play-market-make { align-items: center; }
@@ -257,4 +255,48 @@
 @media (max-width: 560px) {
   .play-market-good-line { grid-template-columns: auto minmax(0, 1fr); }
   .play-market-good-line > .play-market-btn:last-child { grid-column: 2; justify-self: start; }
+}
+
+/* 기념품 주문 — 그림 + 한국어 이름 + 가진 수 칩(영어 이름은 주문 문장에만). 고른 칩은 통통 튀고, 틀린 칩은 고개를 젓는다 */
+.play-market-order-souvenirs { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.play-market-souvenir-art { display: grid; place-items: center; width: 56px; height: 56px; }
+.play-market-souvenir-art svg { width: 100%; height: 100%; }
+.play-market-pick-souvenir[aria-pressed='true'] .play-market-souvenir-art { animation: play-market-hop 1.6s ease-in-out infinite; }
+.play-market-pick-souvenir[data-missed] { border-color: #e0a684; background: #fdf1e8; }
+.play-market-pick-souvenir[data-missed] .play-market-souvenir-art { animation: play-market-shake 0.5s ease; }
+.play-market-order-replay { border-color: #3f8a6a; color: #24613f; font-weight: 700; }
+.play-market-order-replay:focus-visible { outline: 3px solid #1d5fd1; outline-offset: 2px; }
+@keyframes play-market-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } 60% { transform: translateY(-2px); } }
+@keyframes play-market-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .play-market-pick-souvenir[aria-pressed='true'] .play-market-souvenir-art { animation: play-market-glow 1.6s ease-in-out infinite; }
+  .play-market-pick-souvenir[data-missed] .play-market-souvenir-art { animation: play-market-fade-in 0.4s ease; }
+}
+
+/* 팔기 · 선물 카드(E9) — 그림 + 이름 + 가진 수. 그림은 살짝 들썩이고, 팔면 그림이 지갑 쪽으로 날아가 사라지며 받은 금화(+N)를 보인다 */
+.play-market-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.play-market-card { display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 44px; padding: 10px 8px 12px; border: 2px solid #ecd6ad; border-radius: 16px; background: #fffdf7; text-align: center; }
+.play-market-card[data-kind='souvenir'] { border-color: #d8cdf2; }
+.play-market-card-art { display: grid; place-items: center; width: 64px; height: 64px; animation: play-market-bob 3.2s ease-in-out infinite; }
+.play-market-card-art svg { width: 100%; height: 100%; }
+.play-market-card:nth-child(2n) .play-market-card-art { animation-delay: -1.1s; }
+.play-market-card:nth-child(3n) .play-market-card-art { animation-delay: -2.2s; }
+.play-market-card-name { font-size: 1rem; }
+.play-market-card-count { font-size: 0.85rem; color: #6b5440; }
+.play-market-card-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+.play-market-fly { position: absolute; z-index: 5; display: grid; justify-items: center; gap: 2px; color: #b97d10; pointer-events: none; transform: translate(-50%, -50%); animation: play-market-fly 0.9s cubic-bezier(0.5, 0, 0.6, 1) forwards; }
+/* 성장 허브 안: 머리 지갑(허브 · 스스로 스크롤하는 패널 밖)으로 날아가므로 화면 좌표로 문서 맨 위 층에 그린다 */
+.play-market-fly[data-dest='hub'] { position: fixed; z-index: 1000; }
+.play-market-fly-art { display: grid; place-items: center; width: 52px; height: 52px; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.18)); }
+.play-market-fly-art svg { width: 100%; height: 100%; }
+.play-market-fly b { display: inline-flex; align-items: center; gap: 3px; font-size: 1.15rem; }
+@keyframes play-market-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes play-market-fly {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  20% { opacity: 1; transform: translate(-50%, calc(-50% - 14px)) scale(1.1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--fly-x, 0px)), calc(-50% + var(--fly-y, 0px))) scale(0.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-market-card-art { animation: play-market-glow 3.2s ease-in-out infinite; }
+  .play-market-fly { animation: play-market-fade 0.9s ease forwards; }
 }

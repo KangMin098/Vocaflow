@@ -14,17 +14,20 @@
 // 엽서 낱말: 이 아이의 기억 낱말 중 흐려진 낱말을 먼저 적어 오고, 엽서를 받을 때 그 낱말을 듣고 셋 중 한 번 고른다 —
 // 첫 답만 「다시 떠올리기」 입구(usePlayRecall)로 보내 다시 만나기와 같은 서버 증거로 남긴다(입구가 없으면 놀이만).
 // 앨범 접기: 저장할 때 오래된 엽서는 요약 한 줄로 접는다(packTrip) — 접힌 엽서는 곳·날짜·낱말만 작게 보인다. 장수·기념품은 그대로.
+// 짐 꾸리기: 곳을 누르면 바로 떠나지 않고, 동료가 영어로 말한 준비물 둘을 듣고 여섯 그림 중 골라 가방(두 칸)에 담는다 — 틀려도 「출발!」(벌 없음).
+// 담은 물건은 여행 이야기 줄에, 맞게 챙긴 물건은 엽서 소품·엽서 영어 한 줄에 나온다.
+// 집에 남은 손님: 여행 2걸음부터 다른 동료가 지도 집 칸에 들러 영어 쪽지 한 줄과 엽서 스티커를 두고 간다(여행 순번으로 결정) — 엽서에 붙어 앨범에 쌓인다. 금화 없음.
 
-import { eul, iga } from '@/lib/play-content/josa'
+import { eul, euro, iga } from '@/lib/play-content/josa'
 import { CalendarClock, Check, Hourglass, Lock, Mail, MapPin, Mic, Play, RotateCcw, Square, Volume2, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
 import {
-  arrivalQuiz, cardSouvenir, chooseFork, cleanTrip, collectTrip, dayDate, EMPTY_TRIP, expeditionBadges, forkAt, GRAND_BADGE, isPostcardVoiceMeta, keepPostcardVoices, newBadges,
-  nextFarPlace, packTrip, pendingFork, PLACE_SCENES, PLACES, placeOf, placeUnlock, placeVoiceCompare, placeVoices, postcardShot, postcardVoiceKey, postcardWordCheck, postcardWordLine, rememberOpened, souvenirFor,
-  souvenirShelf, SOUVENIR_RULE_HINT, SOUVENIR_RULE_SHORT, startTrip, storyLine, TRIP_LENGTH, tripCuts, tripDone, tripLeadSkill, tripProgress, tripRemaining,
-  tripReturnLabel, tripSkillCounts, VOICE_MAX_BYTES, WORLD_BADGE, WORLD_PLACES, type AlbumCard, type PathChoice, type PlaceBadge, type PlaceId, type PostcardVoiceMeta,
-  type TripState,
+  arrivalQuiz, cardGuest, cardSouvenir, chooseFork, cleanTrip, collectTrip, dayDate, EMPTY_TRIP, expeditionBadges, forkAt, GRAND_BADGE, GUEST_STEP, guestBook, isPostcardVoiceMeta, keepPostcardVoices, newBadges,
+  nextFarPlace, PACK_SLOTS, packList, packThing, packTrip, pendingFork, PLACE_SCENES, PLACES, placeOf, placeUnlock, placeVisits, placeVoiceCompare, placeVoices, postcardPackLine, postcardShot, postcardVoiceKey, postcardWordCheck, postcardWordLine, rememberOpened, souvenirFor,
+  souvenirShelf, SOUVENIR_RULE_HINT, SOUVENIR_RULE_SHORT, startTrip, storyLine, TRIP_LENGTH, tripCuts, tripDone, tripLeadSkill, tripProgress, tripReturnNote,
+  tripSkillCounts, tripVisitor, VOICE_MAX_BYTES, WORLD_BADGE, WORLD_PLACES, type AlbumCard, type PackItem, type PathChoice, type PlaceBadge, type PlaceId, type PostcardVoiceMeta,
+  type Trip, type TripGuest, type TripState,
 } from '@/lib/play-content/expedition'
 import type { PlayGrowth, Skill } from '@/lib/play-content/growth'
 import { dayNumber } from '@/lib/play-content/pet-care'
@@ -265,7 +268,9 @@ function branchPath(step: number, choice: 0 | 1): string {
   return `M ${ax} ${ay} Q ${(ax + bx) / 2} ${(ay + by) / 2 + bend} ${bx} ${by}`
 }
 
-function TripMap({ color, progress, art, name, choices, remain, walk, camping }: { color: string; progress: number; art: string | null; name: string; choices: PathChoice[]; remain: number; walk: number; camping: boolean }) {
+function TripMap({ color, progress, art, name, choices, remain, walk, camping, guest }: { color: string; progress: number; art: string | null; name: string; choices: PathChoice[]; remain: number; walk: number; camping: boolean
+  /** 집 칸에 들른 손님(동료 그림) — 여행 GUEST_STEP 걸음부터 */
+  guest: { name: string; art: string | null } | null }) {
   const [x, y] = POINTS[Math.max(0, Math.min(progress, POINTS.length - 1))]
   /** 지나온 길(놀이 수 / 5) — 길 위에 색을 칠해 「여기까지 왔다」를 보인다 */
   const share = Math.round(Math.max(0, Math.min(progress, TRIP_LENGTH)) / TRIP_LENGTH * 100)
@@ -281,7 +286,7 @@ function TripMap({ color, progress, art, name, choices, remain, walk, camping }:
     const run = node.animate(frames, { duration: reduce ? 500 : 3200, easing: 'ease-in-out' })
     return () => run.cancel()
   }, [walk]) // eslint-disable-line react-hooks/exhaustive-deps
-  return <svg className="play-trip-map" viewBox="0 -20 410 210" role="img" aria-label={`${name} 가는 길 ${progress}/${TRIP_LENGTH}`}>
+  return <svg className="play-trip-map" viewBox="0 -20 410 210" role="img" aria-label={`${name} 가는 길 ${progress}/${TRIP_LENGTH}${guest ? `, 집에 손님 ${guest.name}` : ''}`}>
     <defs>
       <linearGradient id="play-trip-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fffaf0" /><stop offset="1" stopColor="#f7e6c4" /></linearGradient>
       <radialGradient id="play-trip-knob" cx="35%" cy="30%" r="75%"><stop offset="0" stopColor="#fff" stopOpacity="0.85" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /></radialGradient>
@@ -307,6 +312,17 @@ function TripMap({ color, progress, art, name, choices, remain, walk, camping }:
         <path className="play-trip-branch-flow" d={branchPath(index + 1, choice)} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" strokeDasharray="6 10" />
       </g>)}
     {POINTS.slice(1, -1).map(([px, py], index) => <circle key={index} className="play-trip-step" cx={px} cy={py} r="6" fill={index < progress ? color : '#fff'} stroke={color} strokeWidth="2" />)}
+    {guest && <g className="play-trip-guest" transform="translate(30 110)" aria-hidden="true">
+      <g className="play-trip-guest-body">
+        <circle r="17" fill="#fff" stroke="#e0a526" strokeWidth="2.5" />
+        <circle r="17" fill="url(#play-trip-knob)" opacity="0.6" />
+        {guest.art ? <image href={guest.art} x="-15" y="-15" width="30" height="30" /> : <circle r="8" fill="#e0a526" />}
+        <g className="play-trip-guest-letter" transform="translate(17 9)">
+          <rect x="-8" y="-6" width="16" height="12" rx="2" fill="#fffaf0" stroke="#b59a6a" strokeWidth="1.5" />
+          <path d="M -8 -6 L 0 1 L 8 -6" stroke="#b59a6a" strokeWidth="1.5" fill="none" />
+        </g>
+      </g>
+    </g>}
     {camping && <g className="play-trip-tent" transform="translate(338 66)" aria-hidden="true">
       <path d="M0 34 L22 0 L44 34 Z" fill="#ff8f6b" stroke="#c4553a" strokeWidth="2.4" strokeLinejoin="round" />
       <path d="M22 0 L22 34 M16 34 L22 18 L28 34" stroke="#fff3e6" strokeWidth="2" fill="none" />
@@ -388,7 +404,9 @@ function PostcardView({ card, album, fresh, canSpeak, voice }: { card: AlbumCard
   const souvenir = cardSouvenir(card)
   const buddy = cardBuddyArt(card)
   const [heard, setHeard] = useState(false)
-  const english = card.pathEn ? `${card.en} ${card.pathEn}` : card.en
+  const pack = postcardPackLine(card)
+  const guest = cardGuest(card)
+  const english = [card.en, card.pathEn, pack?.en].filter(Boolean).join(' ')
   const listen = (rate: number) => { speakEnglish(english, rate); setHeard(true) }
   return <article className="play-postcard" data-fresh={fresh || undefined} style={{ ['--trip-color' as string]: place.color }}>
     <figure className="play-postcard-photo" data-fit={scene.fit} data-time={shot.time} data-pose={shot.pose} data-dark={scene.dark || undefined}
@@ -401,7 +419,7 @@ function PostcardView({ card, album, fresh, canSpeak, voice }: { card: AlbumCard
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {buddy && <img className="play-postcard-buddy" src={buddy} alt="" width={120} height={120} draggable={false} />}
         <span className="play-postcard-mood" data-mood={shot.mood}><ShotMoodArt mood={shot.mood} /></span>
-        <span className="play-postcard-prop" data-prop={shot.prop}><ShotPropArt prop={shot.prop} /></span>
+        <span className="play-postcard-prop" data-prop={shot.prop} data-packed={shot.packed || undefined}><ShotPropArt prop={shot.prop} /></span>
       </span>
       <figcaption className="play-postcard-stamp break-keep"><MapPin size={14} aria-hidden="true" /> {place.name}</figcaption>
     </figure>
@@ -418,6 +436,10 @@ function PostcardView({ card, album, fresh, canSpeak, voice }: { card: AlbumCard
       {card.pathEn && <>
         <p className="play-postcard-en play-postcard-path" lang="en">{card.pathEn}</p>
         <p className="play-postcard-ko break-keep">{card.pathKo}</p>
+      </>}
+      {pack && <>
+        <p className="play-postcard-en play-postcard-pack" lang="en">{pack.en}</p>
+        <p className="play-postcard-ko break-keep">{pack.ko}</p>
       </>}
       {canSpeak && <div className="play-postcard-listen" role="group" aria-label="영어 엽서 듣기">
         <button type="button" className="play-postcard-say" onClick={() => listen(0.85)} aria-label={`영어 엽서 듣기: ${english}`}>
@@ -436,6 +458,7 @@ function PostcardView({ card, album, fresh, canSpeak, voice }: { card: AlbumCard
       {card.stickers && card.stickers.length > 0 && <ul className="play-postcard-stickers" aria-label="길 스티커">
         {card.stickers.map((sticker, index) => <li key={index} className="break-keep">{sticker}</li>)}
       </ul>}
+      {guest && <PostcardGuest guest={guest} canSpeak={canSpeak} />}
     </div>
   </article>
 }
@@ -677,10 +700,12 @@ function FoldedTrips({ cards, canSpeak }: { cards: readonly AlbumCard[]; canSpea
       const when = Number.isInteger(card.day) ? dayDate(Number(card.day)) : null
       const date = when ? `${when.month}월 ${when.date}일` : ''
       const souvenir = cardSouvenir(card)
-      return <li key={card.n} style={{ ['--trip-color' as string]: place.color }} aria-label={`${card.n}번째 엽서, ${place.name}${date ? `, ${date}` : ''}, 기념품 ${souvenir.name}${card.words?.length ? `, 낱말 ${card.words.join(', ')}` : ''}`}>
+      const guest = cardGuest(card)
+      return <li key={card.n} style={{ ['--trip-color' as string]: place.color }} aria-label={`${card.n}번째 엽서, ${place.name}${date ? `, ${date}` : ''}, 기념품 ${souvenir.name}${card.words?.length ? `, 낱말 ${card.words.join(', ')}` : ''}${guest ? `, 손님 ${guest.sticker.name}` : ''}`}>
         <span className="play-trip-folded-stamp" aria-hidden="true">{card.n}</span>
         <span className="play-trip-folded-place break-keep" aria-hidden="true">{place.name}{date && <time>{date}</time>}</span>
         <span className="play-trip-folded-souvenir break-keep" aria-hidden="true">{souvenir.name}</span>
+        {guest && <span className="play-trip-folded-sticker" aria-hidden="true"><ShotMoodArt mood={guest.sticker.id} /></span>}
         {card.words?.map(word => canSpeak
           ? <button key={word} type="button" className="play-trip-folded-word" lang="en" onClick={() => speakEnglish(word, 0.8)} aria-label={`${word} 듣기`}>{word}</button>
           : <span key={word} className="play-trip-folded-word" lang="en">{word}</span>)}
@@ -722,6 +747,7 @@ function AlbumPreview({ album, canSpeak }: { album: AlbumCard[]; canSpeak: boole
           : <span className="play-trip-shelf-wait break-keep">빈 자리</span>}
       </li>
     })}</ul>
+    <GuestBook album={album} />
     <BadgeBoard {...expeditionBadges(album)} />
     <SouvenirShelf album={album} canSpeak={canSpeak} />
   </div>
@@ -751,6 +777,132 @@ function TripSouvenirHint({ state, growth }: { state: TripState; growth: PlayGro
   </div>
 }
 
+/** 동료 그림(2단계) — 손님 그림에 쓴다 */
+function companionArt(id: string): string | null {
+  const companion = COMPANIONS.find(item => item.id === id)
+  return companion?.hasArt ? `/kids/${companion.art}-2.webp` : null
+}
+
+/**
+ * 짐 꾸리기 — 동료가 영어로 준비물 둘을 말하고(듣기·천천히, 음성이 없으면 글), 아이는 그림 여섯 중 골라 가방 두 칸에 담는다.
+ * 다시 누르면 꺼낸다. 무엇을 담았든 「출발!」(틀려도 벌 없음 — 엽서 소품만 기본값). 맞았는지는 떠난 뒤 가방 쪽지에서 맞대어 본다.
+ */
+function PackingView({ place, list, bag, canSpeak, art, name, onToggle, onDepart, onBack }: {
+  place: PlaceId; list: ReturnType<typeof packList>; bag: readonly PackItem[]; canSpeak: boolean; art: string | null; name: string
+  onToggle: (id: PackItem) => void; onDepart: () => void; onBack: () => void
+}) {
+  const spot = placeOf(place)
+  const first = useRef<HTMLButtonElement>(null)
+  useEffect(() => { first.current?.focus() }, [])
+  const full = bag.length >= PACK_SLOTS
+  return <div className="play-trip-pack" role="group" aria-labelledby="play-trip-pack-title" style={{ ['--trip-color' as string]: spot.color }}>
+    <p id="play-trip-pack-title" className="play-trip-pack-title break-keep">{euro(spot.name)} 떠나기 전에 짐을 꾸려요</p>
+    <div className="play-trip-pack-talk">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <span className="play-trip-pack-buddy" aria-hidden="true">{art ? <img src={art} alt="" width={72} height={72} draggable={false} /> : <MapPin size={28} />}</span>
+      <div className="play-trip-pack-bubble">
+        <p className="break-keep">{iga(name)} 영어로 준비물을 말해요. 잘 듣고 가방에 담아요</p>
+        {canSpeak
+          ? <div className="play-postcard-listen" role="group" aria-label="준비물 듣기">
+            <button ref={first} type="button" className="play-postcard-say" onClick={() => speakEnglish(list.en, 0.85)} aria-label="준비물 듣기"><Volume2 size={18} aria-hidden="true" /> 듣기</button>
+            <button type="button" className="play-postcard-say" data-slow onClick={() => speakEnglish(list.en, 0.6)} aria-label="준비물 천천히 듣기"><Volume2 size={16} aria-hidden="true" /> 천천히</button>
+          </div>
+          : <p className="play-trip-pack-say" lang="en">{list.en}</p>}
+      </div>
+    </div>
+    <ul className="play-trip-pack-options" aria-label={`물건 고르기 — ${PACK_SLOTS}개까지 담아요`}>{list.options.map((id, index) => {
+      const thing = packThing(id)
+      const inBag = bag.includes(id)
+      const blocked = full && !inBag
+      return <li key={id}>
+        <button ref={!canSpeak && index === 0 ? first : undefined} type="button" className="play-trip-pack-option" aria-pressed={inBag} aria-disabled={blocked || undefined}
+          onClick={() => onToggle(id)} aria-label={`${thing.name}${inBag ? ', 가방에 담음 — 누르면 꺼내요' : blocked ? ', 가방이 꽉 찼어요' : ''}`}>
+          <span className="play-trip-pack-pic" aria-hidden="true"><ShotPropArt prop={id} /></span>
+          {inBag && <Check className="play-trip-pack-mark" size={18} aria-hidden="true" />}
+        </button>
+      </li>
+    })}</ul>
+    <div className="play-trip-bag" role="group" aria-label={`가방 ${bag.length}/${PACK_SLOTS}칸${bag.length ? `: ${bag.map(id => packThing(id).en).join(', ')}` : ''}`}>
+      <span className="play-trip-bag-pic" aria-hidden="true"><ShotPropArt prop="backpack" /></span>
+      <ol aria-hidden="true">{Array.from({ length: PACK_SLOTS }, (_, i) => {
+        const id = bag[i]
+        return <li key={id ?? `empty-${i}`} data-filled={id ? true : undefined}>
+          {id ? <><span className="play-trip-bag-item"><ShotPropArt prop={id} /></span><span lang="en">{packThing(id).en}</span></> : <span className="break-keep">빈 칸</span>}
+        </li>
+      })}</ol>
+    </div>
+    <p className="play-trip-pack-note break-keep" aria-live="polite">{bag.length === 0 ? '들은 물건 그림을 눌러 담아요. 다시 누르면 꺼내요' : full ? '가방이 꽉 찼어요! 이제 떠나 볼까요?' : '하나 더 담을 수 있어요'}</p>
+    <div className="play-trip-pack-actions">
+      <button type="button" className="play-trip-button" onClick={onDepart}><MapPin size={18} aria-hidden="true" /> 출발!</button>
+      <button type="button" className="play-trip-quiz-skip" onClick={onBack}>다른 곳 고르기</button>
+    </div>
+  </div>
+}
+
+/** 떠난 뒤 가방 쪽지 — 동료가 말한 준비물과 챙긴 것을 맞대어 보인다(글자·표시로, 색만이 아니게). 짐 꾸리기 전 옛 여행에는 없다. */
+function TripBag({ trip, album, canSpeak }: { trip: Trip; album: readonly AlbumCard[]; canSpeak: boolean }) {
+  if (!Array.isArray(trip.packed)) return null
+  const list = packList(trip.place, placeVisits(album, trip.place))
+  const packed = trip.packed
+  const right = list.need.filter(id => packed.includes(id)).length
+  return <div className="play-trip-bagnote" role="group" aria-label={`가방 쪽지: 준비물 ${list.need.length}개 중 ${right}개 챙김`}>
+    <p className="play-trip-bagnote-title">
+      <span lang="en" className="play-trip-bagnote-en">{list.en}</span>
+      {canSpeak && <button type="button" className="play-postcard-say" onClick={() => speakEnglish(list.en, 0.85)} aria-label={`준비물 다시 듣기: ${list.en}`}><Volume2 size={16} aria-hidden="true" /></button>}
+    </p>
+    <ul>{list.need.map(id => {
+      const got = packed.includes(id)
+      return <li key={id} data-got={got || undefined}>
+        <span className="play-trip-bagnote-pic" aria-hidden="true"><ShotPropArt prop={id} /></span>
+        <span lang="en">{packThing(id).en}</span>
+        <small className="break-keep">{got ? <><Check size={14} aria-hidden="true" /> 챙겼어요</> : '다음에 챙겨요'}</small>
+      </li>
+    })}</ul>
+    <small className="play-trip-bagnote-tip break-keep">{right > 0 ? '챙긴 물건이 엽서 사진에 나와요' : '이번 엽서는 기본 사진으로 와요. 잃는 건 없어요'}</small>
+  </div>
+}
+
+/** 집에 들른 손님 — 영어 쪽지 한 줄(듣기)과 작은 선물(엽서 스티커). 엽서를 받으면 그 엽서에 붙어 앨범에 쌓인다. */
+function GuestVisit({ guest, art, canSpeak }: { guest: TripGuest; art: string | null; canSpeak: boolean }) {
+  return <div className="play-trip-guest-card" role="group" aria-label={`집에 들른 손님 ${guest.name}의 쪽지와 선물`}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <span className="play-trip-guest-pic" aria-hidden="true">{art ? <img src={art} alt="" width={64} height={64} draggable={false} /> : <Mail size={26} />}</span>
+    <div className="play-trip-guest-text">
+      <p className="break-keep"><b>{iga(guest.name)}</b> 집에 들러 쪽지를 두고 갔어요</p>
+      <p className="play-trip-guest-note" lang="en">{guest.note.en}</p>
+      <p className="play-trip-guest-ko break-keep">{guest.note.ko}</p>
+      {canSpeak && <button type="button" className="play-postcard-say" onClick={() => speakEnglish(guest.note.en, 0.85)} aria-label={`쪽지 듣기: ${guest.note.en}`}><Volume2 size={16} aria-hidden="true" /> 듣기</button>}
+    </div>
+    <span className="play-trip-guest-gift" role="img" aria-label={`선물 ${guest.sticker.name} — 엽서에 붙여 둘게요`}>
+      <span className="play-trip-guest-sticker"><ShotMoodArt mood={guest.sticker.id} /></span>
+      <small className="break-keep">{guest.sticker.name}</small>
+    </span>
+  </div>
+}
+
+/** 엽서에 붙은 손님 스티커·쪽지 */
+function PostcardGuest({ guest, canSpeak }: { guest: TripGuest; canSpeak: boolean }) {
+  return <div className="play-postcard-guest" role="group" aria-label={`손님 ${guest.name}의 ${guest.sticker.name}와 쪽지`}>
+    <span className="play-postcard-guest-sticker" aria-hidden="true"><ShotMoodArt mood={guest.sticker.id} /></span>
+    <span className="play-postcard-guest-text"><small className="break-keep">{guest.name}의 쪽지</small><span lang="en">{guest.note.en}</span></span>
+    {canSpeak && <button type="button" className="play-postcard-say" onClick={() => speakEnglish(guest.note.en, 0.85)} aria-label={`손님 쪽지 듣기: ${guest.note.en}`}><Volume2 size={16} aria-hidden="true" /></button>}
+  </div>
+}
+
+/** 손님 스티커 모음 — 앨범에서 바로 센다(접힌 엽서 포함, 쌓이기만 한다) */
+function GuestBook({ album }: { album: readonly AlbumCard[] }) {
+  const book = guestBook(album)
+  return <div className="play-trip-guestbook" role="group" aria-label={`손님 스티커 ${book.total}장`}>
+    <p className="play-trip-shelf-title break-keep">손님 스티커 <em>{book.total}장</em></p>
+    {book.total > 0
+      ? <ul>{book.stickers.map(sticker => <li key={sticker.id} data-empty={sticker.count === 0 || undefined} aria-label={`${sticker.name} ${sticker.count}장`}>
+        <span className="play-trip-guestbook-pic" aria-hidden="true"><ShotMoodArt mood={sticker.id} /></span>
+        <b aria-hidden="true">{sticker.count}</b>
+      </li>)}</ul>
+      : <small className="break-keep">여행 떠난 동안 손님이 집에 들르면 스티커가 쌓여요</small>}
+  </div>
+}
+
 export function PlayExpedition({ growth, childId, companion, today: injectedToday, voiceStore = playLocalRecordingStore, now = Date.now }: {
   growth: PlayGrowth; childId?: string; companion: CompanionState | null; today?: number
   /** 엽서 녹음 기기 저장소(기본: 보호자 목소리 보관과 같은 기기 저장소) — 테스트에서 주입 */
@@ -768,6 +920,9 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
   const [badgeNews, setBadgeNews] = useState<{ places: PlaceBadge[]; world: boolean; grand: boolean }>({ places: [], world: false, grand: false })
   const freshRef = useRef<HTMLDivElement>(null)
   const [walk, setWalk] = useState(0)
+  /** 짐 꾸리는 곳(아직 떠나지 않음)과 가방에 담은 물건 */
+  const [packing, setPacking] = useState<PlaceId | null>(null)
+  const [bag, setBag] = useState<PackItem[]>([])
   const canSpeak = useCanSpeak()
   const today = useToday(injectedToday)
   const voices = usePostcardVoices(childId, voiceStore, now)
@@ -783,9 +938,22 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
   const progress = trip ? tripProgress(trip, growth) : 0
   const done = trip ? tripDone(trip, growth, today) : false
   const arrived = progress >= TRIP_LENGTH
+  const canLeave = (place: PlaceId) => !!companion && companion.stage >= 1 && placeUnlock(place, growth, opened).open && today !== null
+  /** 곳 고르기 → 짐 꾸리기 — 누른 그 순간(사용자 동작 안)에 동료가 준비물을 영어로 말한다 */
   const go = (place: PlaceId) => {
-    if (!companion || companion.stage < 1 || !placeUnlock(place, growth, opened).open || today === null) return
-    save(startTrip(state, place, companion.companion.id, companion.stage, growth, today)); setWalk(n => n + 1); sfx('start')
+    if (!canLeave(place)) return
+    setPacking(place); setBag([]); sfx('flip')
+    if (canSpeak) speakEnglish(packList(place, placeVisits(state.album, place)).en, 0.85)
+  }
+  const toggleItem = (id: PackItem) => {
+    if (bag.includes(id)) { setBag(bag.filter(item => item !== id)); sfx('flip'); return }
+    if (bag.length >= PACK_SLOTS) return
+    setBag([...bag, id]); sfx('correct')
+  }
+  /** 출발 — 무엇을 담았든(비어 있어도) 떠난다. 벌 없음 */
+  const depart = () => {
+    if (!packing || !companion || !canLeave(packing) || today === null) { setPacking(null); return }
+    save(startTrip(state, packing, companion.companion.id, companion.stage, growth, today, bag)); setPacking(null); setBag([]); setWalk(n => n + 1); sfx('start')
   }
   const welcome = () => {
     const result = collectTrip(state, growth, today)
@@ -808,13 +976,16 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
   }
   const answered = (n: number, result: boolean | null) => { if (result !== null) setWordRecord({ n, result }) }
   const pick = (step: number, choice: 0 | 1) => { save(chooseFork(state, step, choice)); sfx('flip') }
-  const remain = trip ? tripRemaining(trip, growth, today) : null
+  /** 안내 띠·지도 말풍선이 같은 계산을 쓴다 — 「놀이 N번 더」와 「남은 N걸음」이 서로 어긋나지 않게 */
+  const note = trip ? tripReturnNote(trip, growth, today) : null
   const fork = trip ? pendingFork(trip, progress) : null
   const name = companion?.companion.name ?? '동료'
   const buddyArt = companion && companion.companion.hasArt ? `/kids/${companion.companion.art}-${Math.max(1, companion.stage)}.webp` : null
   const art = trip && companion?.companion.id === trip.companionId ? buddyArt : null
   const placeName = trip ? placeOf(trip.place).name : ''
   const far = nextFarPlace(growth, opened)
+  const visitor = trip && progress >= GUEST_STEP ? tripVisitor(trip, state.album) : null
+  const visitorArt = visitor ? companionArt(visitor.id) : null
   /** 곳마다 가장 최근 엽서 — 앨범에서는 이 엽서에만 녹음·「그때 vs 지금」을 둔다(같은 곳 비교가 여러 번 반복되지 않게) */
   const latest = new Set(PLACES.map(place => [...state.album].reverse().find(card => card.place === place.id && !card.folded)?.n).filter((n): n is number => n !== undefined))
   const fullCards = state.album.filter(card => !card.folded)
@@ -836,9 +1007,12 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
       </div>)}
     {trip ? <div className="play-trip-now">
       <p className="break-keep">{headline}</p>
-      {!done && <p className="play-trip-eta break-keep" role="status"><CalendarClock size={18} aria-hidden="true" /> {tripReturnLabel(trip, growth, today)}</p>}
-      <p className="play-trip-story break-keep" aria-live="polite">{storyLine(trip.place, progress, name)}</p>
-      <TripMap color={placeOf(trip.place).color} progress={progress} art={art} name={placeName} choices={Array.from({ length: TRIP_LENGTH }, (_, i) => trip.choices?.[i] ?? null)} remain={remain?.steps ?? 0} walk={walk} camping={arrived && !done} />
+      {!done && note && <p className="play-trip-eta break-keep" role="status"><CalendarClock size={18} aria-hidden="true" /> {note.label}</p>}
+      <p className="play-trip-story break-keep" aria-live="polite">{storyLine(trip.place, progress, name, trip.packed)}</p>
+      <TripMap color={placeOf(trip.place).color} progress={progress} art={art} name={placeName} choices={Array.from({ length: TRIP_LENGTH }, (_, i) => trip.choices?.[i] ?? null)} remain={note?.steps ?? 0} walk={walk} camping={arrived && !done}
+        guest={visitor ? { name: visitor.name, art: visitorArt } : null} />
+      {visitor && <GuestVisit guest={visitor} art={visitorArt} canSpeak={canSpeak} />}
+      <TripBag trip={trip} album={state.album} canSpeak={canSpeak} />
       {fork !== null && <div className="play-trip-fork" role="group" aria-labelledby="play-trip-fork-title">
         <p id="play-trip-fork-title" className="break-keep">갈림길이에요! 어느 길로 갈까요? <small>어느 길도 좋아요</small></p>
         <div className="play-trip-fork-options">
@@ -853,10 +1027,10 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
       </ol>
       <TripSouvenirHint state={state} growth={growth} />
       {done && <div className="play-trip-arrive" role="status"><span className="play-trip-envelope" aria-hidden="true"><Mail size={28} /></span><p className="break-keep">사진 엽서가 도착했어요! 열어 볼까요?</p></div>}
-      {done
-        ? <button type="button" className="play-trip-button" onClick={welcome}><Mail size={18} aria-hidden="true" /> 엽서 받기</button>
-        : <p className="play-trip-hint break-keep">{trip.startDay === undefined ? `놀이 ${TRIP_LENGTH}번을 하면 돌아와요.` : `놀이 ${TRIP_LENGTH}번을 하고 하룻밤이 지나면 돌아와요.`} 남은 걸음 <b>{remain?.steps}</b></p>}
-    </div> : <div className="play-trip-pick">
+      {done && <button type="button" className="play-trip-button" onClick={welcome}><Mail size={18} aria-hidden="true" /> 엽서 받기</button>}
+    </div> : packing ? <PackingView key={packing} place={packing} list={packList(packing, placeVisits(state.album, packing))} bag={bag} canSpeak={canSpeak} art={buddyArt} name={name}
+      onToggle={toggleItem} onDepart={depart} onBack={() => { setPacking(null); setBag([]) }} />
+    : <div className="play-trip-pick">
       <p className="break-keep">{companion && companion.stage > 0 ? `${eul(name)} 어디로 보내 볼까요? 공부할수록 새 장소가 열려요` : '첫 놀이를 하면 동료가 탐험을 떠날 수 있어요'}</p>
       <IslandMap growth={growth} canGo={!!companion && companion.stage >= 1 && today !== null} onGo={go} art={buddyArt} name={name} album={state.album} opened={opened} />
       {far && <p className="play-trip-next break-keep">
