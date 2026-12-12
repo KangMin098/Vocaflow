@@ -14,4 +14,4 @@ const growth: PlayGrowth = {
   playDays: 25,
 }
 const childId = 'e2e-reward-child'
-createRoot(document.getElementById('root')!).render(<main className="kids-world" data-fixture-only="no-db"><PlayGrowthTree growth={growth} childId={childId} levelOrder={3} /></main>)
+createRoot(document.getElementById('root')!).render(<main className="kids-root kids-world" data-fixture-only="no-db"><PlayGrowthTree growth={growth} childId={childId} levelOrder={3} /></main>)

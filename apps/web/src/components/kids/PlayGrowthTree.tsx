@@ -20,6 +20,40 @@ import { CompanionBook, CompanionPet, useCompanions, WeeklyBox, DayStampBook, Se
 import type { CompanionState } from '@/lib/play-content/companions'
 import type { DecorationId } from '@/lib/play-content/decorations'
 import { sfx } from '@/lib/play-content/sfx'
+import './play-growth-tabs.css'
+
+const GROWTH_TABS = [
+  { id: 'buddy', label: '동료' }, { id: 'home', label: '집' }, { id: 'garden', label: '정원' },
+  { id: 'trip', label: '탐험' }, { id: 'museum', label: '박물관' }, { id: 'event', label: '이벤트' },
+] as const
+type GrowthTabId = typeof GROWTH_TABS[number]['id']
+const tabKey = (childId?: string) => `everyen-play-growth-tab:${childId ?? 'guest'}`
+
+/** 성장 허브 탭: 한 번에 한 패널만 그린다(화면 길이를 줄인다). 마지막 탭은 기기에 기억한다. */
+export function GrowthTabs({ childId, panels }: { childId?: string; panels: Record<GrowthTabId, ReactNode> }) {
+  const [tab, setTab] = useState<GrowthTabId>('buddy')
+  useEffect(() => {
+    try { const raw = localStorage.getItem(tabKey(childId)); if (raw && GROWTH_TABS.some(entry => entry.id === raw)) setTab(raw as GrowthTabId) } catch { /* 저장소 없음 */ }
+  }, [childId])
+  const choose = (id: GrowthTabId, focus = false) => {
+    setTab(id)
+    try { localStorage.setItem(tabKey(childId), id) } catch { /* 저장소 없음 */ }
+    if (focus) document.getElementById(`play-growth-tab-${id}`)?.focus()
+  }
+  const onKey = (event: React.KeyboardEvent) => {
+    const index = GROWTH_TABS.findIndex(entry => entry.id === tab)
+    const last = GROWTH_TABS.length - 1
+    const next = event.key === 'ArrowRight' ? (index + 1) % GROWTH_TABS.length : event.key === 'ArrowLeft' ? (index + last) % GROWTH_TABS.length : event.key === 'Home' ? 0 : event.key === 'End' ? last : null
+    if (next === null) return
+    event.preventDefault(); choose(GROWTH_TABS[next].id, true)
+  }
+  return <div className="play-hub-main">
+    <div className="play-hub-tabs" role="tablist" aria-label="성장 놀이터" onKeyDown={onKey}>
+      {GROWTH_TABS.map(entry => <button key={entry.id} type="button" role="tab" id={`play-growth-tab-${entry.id}`} aria-selected={entry.id === tab} aria-controls={`play-growth-panel-${entry.id}`} tabIndex={entry.id === tab ? 0 : -1} className="play-hub-tab break-keep" onClick={() => choose(entry.id)}>{entry.label}</button>)}
+    </div>
+    <div className="play-hub-panel" role="tabpanel" id={`play-growth-panel-${tab}`} aria-labelledby={`play-growth-tab-${tab}`} data-tab={tab}>{panels[tab]}</div>
+  </div>
+}
 
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
   listen: { label: '듣기', verb: '들었어요', icon: <Ear size={28} aria-hidden /> },
@@ -52,17 +86,9 @@ export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGr
   return <section className="play-growth" aria-labelledby="play-growth-title">
     {childId && <GrowthCelebration childId={childId} growth={growth} levelOrder={levelOrder} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
+    <div className="play-hub">
+    <div className="play-hub-hero">
     <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} />
-    <PlayExpedition growth={growth} childId={childId} companion={companions.active} />
-    <PlayGarden growth={growth} childId={childId} />
-    <PlayMuseum growth={growth} childId={childId} />
-    <PlayHome growth={growth} childId={childId} companion={companions.active} />
-    <PetCare growth={growth} childId={childId} companionName={companions.active?.companion.name} />
-    <CoinShop growth={growth} childId={childId} />
-    <SeasonQuest growth={growth} childId={childId} />
-    <WeeklyBox growth={growth} childId={childId} />
-    <DayStampBook growth={growth} childId={childId} />
-    <CompanionBook growth={growth} states={companions.states} active={companions.active} onPick={companions.pick} equipped={companions.equipped} onToggle={companions.toggle} childId={childId} />
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>
     <ul className="play-growth-branches">
@@ -90,6 +116,24 @@ export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGr
     </details>
     {suggest && <div className="play-buddy-say"><p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} 이번 주는 <b>{SKILL_VIEW[suggest].label}</b> 가지를 키워요!</p></div>}
     {lines.length > 0 && <ul className="play-growth-cando" aria-label="할 수 있게 된 것">{lines.map(line => <li key={line}>{line}</li>)}</ul>}
+    </div>
+    <GrowthTabs childId={childId} panels={{
+      buddy: <>
+        <PetCare growth={growth} childId={childId} companionName={companions.active?.companion.name} />
+        <CoinShop growth={growth} childId={childId} />
+        <CompanionBook growth={growth} states={companions.states} active={companions.active} onPick={companions.pick} equipped={companions.equipped} onToggle={companions.toggle} childId={childId} />
+      </>,
+      home: <PlayHome growth={growth} childId={childId} companion={companions.active} />,
+      garden: <PlayGarden growth={growth} childId={childId} />,
+      trip: <PlayExpedition growth={growth} childId={childId} companion={companions.active} />,
+      museum: <PlayMuseum growth={growth} childId={childId} />,
+      event: <>
+        <SeasonQuest growth={growth} childId={childId} />
+        <WeeklyBox growth={growth} childId={childId} />
+        <DayStampBook growth={growth} childId={childId} />
+      </>,
+    }} />
+    </div>
   </section>
 }
 
@@ -172,7 +216,7 @@ export function GrowthStageArt({ growth, childId, levelOrder, companion = null, 
       {active?.id === 'feed' && <span className="play-tree-bottle" aria-hidden="true"><FlaskConical size={56} /></span>}
       {active?.id === 'feed' && <span className="play-tree-glitter" aria-hidden="true">{Array.from({ length: 16 }, (_, index) => <i key={index} style={{ '--gl-x': `${20 + ((index * 41) % 60)}%`, '--gl-d': `${index * 70}ms` } as React.CSSProperties} />)}</span>}
       {watered && <span className="play-tree-rain" aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} style={{ '--rain-x': `${30 + index * 5}%`, '--rain-d': `${index * 90}ms` } as React.CSSProperties} />)}</span>}
-      {companion && <CompanionPet state={companion} childId={childId} equipped={equipped} cheer={cheer} />}
+      {companion && <CompanionPet state={companion} childId={childId} equipped={equipped} cheer={cheer} growth={growth} />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="play-tree-pip" data-pose={watered ? 'cheer' : grewToday ? 'point' : 'think'} data-form={stage} src={`/kids/pip-evo-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
       <ul className="play-tree-orbs" aria-label="오늘 자란 가지 — 눌러서 나무에 주기">
@@ -188,6 +232,12 @@ export function GrowthStageArt({ growth, childId, levelOrder, companion = null, 
       </ul>
       {grewToday && <p className="play-tree-ribbon break-keep" aria-hidden="true">오늘도 자랐어요!</p>}
     </div>
+    <ol className="play-growth-stage-path" aria-label="나무가 자라는 다섯 단계" style={{ '--path-fill': `${fill}%` } as React.CSSProperties}>
+      {STAGE_NAMES.map((name, index) => <li key={name} data-state={index + 1 < stage ? 'done' : index + 1 === stage ? 'now' : 'next'} aria-current={index + 1 === stage ? 'step' : undefined}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={speciesArt(species, index + 1)} alt="" aria-hidden="true" draggable={false} /><span>{name}</span>
+      </li>)}
+    </ol>
     <div className="play-tree-care">
       <div className="play-tree-gauge" role="progressbar" aria-label={`다음 「${STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)]}」 단계까지`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
         <span style={{ '--gauge': `${percent}%` } as React.CSSProperties} />
@@ -211,12 +261,6 @@ export function GrowthStageArt({ growth, childId, levelOrder, companion = null, 
       })}</ul>
       <p className="play-tree-week" aria-hidden="true">{Array.from({ length: 7 }, (_, index) => <span key={index} data-on={index < growth.daysThisWeek || undefined}><Droplets size={14} /></span>)}<small>이번 주 {growth.daysThisWeek}일</small></p>
     </div>
-    <ol className="play-growth-stage-path" aria-label="나무가 자라는 다섯 단계" style={{ '--path-fill': `${fill}%` } as React.CSSProperties}>
-      {STAGE_NAMES.map((name, index) => <li key={name} data-state={index + 1 < stage ? 'done' : index + 1 === stage ? 'now' : 'next'} aria-current={index + 1 === stage ? 'step' : undefined}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={speciesArt(species, index + 1)} alt="" aria-hidden="true" draggable={false} /><span>{name}</span>
-      </li>)}
-    </ol>
   </div>
 }
 

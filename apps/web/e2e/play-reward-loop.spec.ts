@@ -58,10 +58,25 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
     expedition: page.locator('section[aria-labelledby="play-trip-title"]'),
     museum: page.locator('section[aria-labelledby="play-museum-title"]'),
   }
-  for (const [name, section] of Object.entries(sections)) await expect(section, name).toBeVisible()
+  const tabs = page.getByRole('tablist', { name: '성장 놀이터' })
+  const showTab = (label: string) => tabs.getByRole('tab', { name: label, exact: true }).click()
+  // 탭마다 그 패널만 그린다
+  const byTab: [string, (keyof typeof sections)[]][] = [['집', ['home']], ['정원', ['garden']], ['탐험', ['expedition']], ['박물관', ['museum']], ['이벤트', []], ['동료', ['petCare', 'coinShop']]]
+  for (const [label, names] of byTab) {
+    await showTab(label)
+    await expect(tabs.getByRole('tab', { name: label, exact: true })).toHaveAttribute('aria-selected', 'true')
+    for (const name of names) await expect(sections[name], name).toBeVisible()
+    await expect(page.locator('.play-hub-panel')).toHaveCount(1)
+  }
+  // 화살표 키로 다음 탭
+  await tabs.getByRole('tab', { name: '동료', exact: true }).focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(tabs.getByRole('tab', { name: '집', exact: true })).toBeFocused()
+  await showTab('동료')
   await expect(sections.coinShop.locator('.play-wallet-count b')).toHaveText('510', { timeout: 10_000 })
 
   // 가구 구매 → 들고 있는 상태 → 1번 칸에 놓기
+  await showTab('집')
   const home = sections.home
   await home.getByRole('button', { name: '구름 침대 금화 40개로 사기', exact: true }).click()
   await expect(home.locator('.play-home-room')).toHaveAttribute('data-holding', 'cloud-bed')
@@ -73,6 +88,7 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
   await expect(home.getByRole('button', { name: /구름 침대 금화/ })).toHaveCount(0)
 
   // 씨앗 심기
+  await showTab('정원')
   const garden = sections.garden
   await garden.getByRole('button', { name: /^데이지 씨앗 금화 6개/ }).click()
   await garden.getByRole('button', { name: '1번 빈 밭에 데이지 씨앗 심기', exact: true }).click()
@@ -82,6 +98,7 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
 
   // 지갑 = 510 − 침대 40 − 데이지 6
   await expect(garden.locator('.play-garden-coins')).toHaveText('464')
+  await showTab('동료')
   await expect(sections.coinShop.locator('.play-wallet-count b')).toHaveText('464', { timeout: 10_000 })
   const stored = await page.evaluate(() => ({ home: localStorage.getItem('everyen-play-home:e2e-reward-child'), garden: localStorage.getItem('everyen-play-garden:e2e-reward-child') }))
   expect(stored.home).toContain('cloud-bed')
@@ -91,7 +108,8 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
     await page.setViewportSize({ width, height: 900 })
     await page.waitForTimeout(800)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
-    console.log(`[${width}px] horizontal overflow: ${overflow}px`)
+    const height = await page.evaluate(() => document.documentElement.scrollHeight)
+    console.log(`[${width}px] horizontal overflow: ${overflow}px · page height: ${height}px`)
     await page.screenshot({ path: path.join(shotDir, `growth-${width}.png`), fullPage: true })
   }
   const broken = await page.evaluate(() => [...document.images].filter(img => img.complete && img.naturalWidth === 0).map(img => img.getAttribute('src')))
