@@ -132,9 +132,9 @@ describe('나의 영어 나무', () => {
     expect(host.querySelector('.play-tree-level')).toBeNull() // 마지막 종은 다음 레벨이 없다
   })
   it('puts remembered words and this week’s plays next to the next-play button, only from real records', async () => {
-    localStorage.removeItem('everyen-play-words-week:kid-stats')
+    localStorage.removeItem('everyen-play-words-learned-week:kid-stats')
     const weeks = [{ start: 93, skills: { listen: 2, speak: 1, read: 1, write: 0 }, listening: null }, { start: 100, skills: { listen: 4, speak: 2, read: 2, write: 1 }, listening: null }]
-    localStorage.setItem('everyen-play-words-week:kid-stats', JSON.stringify({ day: 93, known: 10, base: null }))
+    localStorage.setItem('everyen-play-words-learned-week:kid-stats', JSON.stringify({ day: 93, known: 10, base: null }))
     await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks })} childId="kid-stats" />))
     const chips = [...host.querySelectorAll<HTMLLIElement>('.play-hub-stats li')]
     expect(chips.map(li => [li.dataset.stat, li.textContent])).toEqual([['words', '기억한 낱말 18지난주보다 +8'], ['plays', '이번 주 놀이 9번지난주보다 +5']])
@@ -192,6 +192,68 @@ describe('나의 영어 나무', () => {
     expect(host.querySelector('.play-week-trend')).toBeNull() // 주별 기록이 없으면 숨긴다
     await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks: weeks.map(week => ({ ...week, skills: { listen: 0, speak: 0, read: 0, write: 0 } })) })} />))
     expect(host.querySelector('.play-week-trend')).toBeNull() // 4주 모두 0이면 숨긴다
+  })
+  it('shows once-remembered words as the reward number and a gentle 「다시 만날 낱말」 chip when some have faded', async () => {
+    const faded = growth({ words: { known: 10, learned: 35, fading: 25, met: 40, next: 60, previous: 30 } })
+    await act(async () => root.render(<PlayGrowthTree growth={faded} />))
+    expect(host.querySelector('.play-hub-stats li[data-stat=words]')?.textContent).toBe('기억한 낱말 35')
+    const chip = host.querySelector<HTMLButtonElement>('.play-hub-stats li[data-stat=fading] button')!
+    expect(chip.textContent).toBe('다시 만날 낱말 25다시 만나면 반짝여요')
+    expect(chip.getAttribute('aria-label')).toContain('흐려진 낱말을 다시 만나면 반짝여요')
+    expect(host.textContent).not.toMatch(/잃|잊어버/)
+    const bar = host.querySelector('.play-growth-bar[role=progressbar]')!
+    expect([bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemin'), bar.getAttribute('aria-valuemax')]).toEqual(['35', '30', '60'])
+    expect(canDoLines(faded)[0]).toBe('영어 낱말 35개를 기억하고 있어요')
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-tree-water')!.click())
+    expect(host.querySelector('.play-tree-reward')?.textContent).toContain('기억한 낱말 열매 35개')
+    // 흐려진 낱말이 없으면 칩을 그리지 않는다
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 35, learned: 35, fading: 0, met: 40, next: 60, previous: 30 } })} />))
+    expect(host.querySelector('.play-hub-stats li[data-stat=fading]')).toBeNull()
+  })
+  it('opens the existing review play from the 「다시 만날 낱말」 chip, or goes to the next play when nothing is due', async () => {
+    const onNextPlay = vi.fn()
+    const faded = growth({ words: { known: 10, learned: 14, fading: 4, met: 40, next: 30, previous: 10 } })
+    const review = document.createElement('div')
+    review.className = 'play-review'
+    review.innerHTML = '<button type="button" class="play-review-word">cat</button><button type="button" class="play-review-word">dog</button>'
+    const opened = vi.fn()
+    review.querySelector('button')!.addEventListener('click', opened)
+    document.body.append(review)
+    try {
+      await act(async () => root.render(<PlayGrowthTree growth={faded} onNextPlay={onNextPlay} />))
+      await act(async () => host.querySelector<HTMLButtonElement>('.play-hub-fading')!.click())
+      expect(opened).toHaveBeenCalledOnce()
+      expect(onNextPlay).not.toHaveBeenCalled()
+    } finally { review.remove() }
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-hub-fading')!.click())
+    expect(onNextPlay).toHaveBeenCalledOnce()
+  })
+  it('shows first-try reading on the weekly card only when it was measured', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ reading: { week: 80, lastWeek: 60 } })} />))
+    expect(host.querySelector('.play-hub-stats li[data-stat=reading]')?.textContent).toBe('읽기 한 번에 맞힘 80%지난주보다 올랐어요')
+    expect(host.querySelector('.play-growth-read')?.textContent).toBe('읽고 한 번에 맞힘: 이번 주 80% · 지난주 60%')
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ reading: { week: 50, lastWeek: 60 } })} />))
+    expect(host.querySelector('.play-hub-stats li[data-stat=reading]')?.textContent).toBe('읽기 한 번에 맞힘 50%') // 내려간 것은 말하지 않는다
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ reading: { week: null, lastWeek: 60 } })} />))
+    expect(host.querySelector('.play-hub-stats li[data-stat=reading]')).toBeNull()
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} />))
+    expect(host.querySelector('.play-hub-stats li[data-stat=reading]')).toBeNull() // 옛 저장값(읽기 기록 없음)
+  })
+  it('compares remembered words with yesterday on the once-remembered count, in a fresh storage slot', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-10T15:00:00+09:00'))
+    try {
+      const today = seoulDay(new Date('2026-12-10T15:00:00+09:00'))
+      localStorage.setItem('everyen-play-words-seen:kid-gain', JSON.stringify({ day: today - 1, known: 5, base: null })) // 옛 칸(지금 기억 기준)은 읽지 않는다
+      localStorage.setItem('everyen-play-words-learned-seen:kid-gain', JSON.stringify({ day: today - 1, known: 30, base: null }))
+      await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 12, learned: 33, fading: 21, met: 40, next: 60, previous: 30 } })} childId="kid-gain" />))
+      expect(host.querySelector('.play-words-gain')?.textContent).toBe('어제보다 기억한 낱말 +3')
+      localStorage.setItem('everyen-play-words-learned-seen:kid-gain', JSON.stringify({ day: today - 1, known: 40, base: null }))
+      await act(async () => root.unmount())
+      root = createRoot(host)
+      await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 12, learned: 33, fading: 21, met: 40, next: 60, previous: 30 } })} childId="kid-gain" />))
+      expect(host.querySelector('.play-words-gain')).toBeNull() // 기준보다 적어도 「-N」을 보이지 않는다
+    } finally { vi.useRealTimers() }
   })
   it('builds can-do lines only from real counts, never level labels', () => {
     expect(canDoLines(growth())).toEqual(['영어 낱말 18개를 기억하고 있어요', '이번 주에는 처음 듣고 바로 맞힌 게 지난주보다 많아요', '영어 그림책과 문장을 12번 읽었어요'])

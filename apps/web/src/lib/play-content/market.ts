@@ -3,6 +3,7 @@
 // 원칙: 한 번 판 것은 다시 못 판다 · 팔아 번 금화는 지갑 수입(marketEarned) · 잃는 것 없음(목표는 언제든 바꿀 수 있다).
 // 부엉이 주문서: 사흘(ORDER_WINDOW)마다 바뀌는 「큰 주문」 한 장 + 지금 가진 꽃·기념품으로 채울 수 있는 「쉬운 주문」 한 장.
 // 영어 주문을 듣고·읽고 맞게 납품하면 판 값 + 보너스. 틀려도 잃는 것 없이 다시 해 본다.
+// 배움 가게(중후반 소비처): 영어 그림책 한 쪽 열기 · 동료 재주 수업 — 정해진 순서·고정가, 연 것은 다시 듣고 읽는다(뽑기 없음).
 // 순수 함수만 둔다 — 일 번호는 인자로 받는다(시계를 읽지 않는다).
 
 import { DECORATIONS, type DecorationId } from './decorations'
@@ -13,6 +14,7 @@ import { CARE_ITEMS, type CareRecord } from './pet-care'
 import { FURNITURE, homeSpent, type HomeState } from './home'
 import { trackCoins } from './seasons'
 import type { PlayGrowth } from './growth'
+import { learnedCount } from './growth'
 
 export interface GiftRecord { seed: SeedId; companionId: string; day: number }
 /** 큰 주문(main) · 쉬운 주문(easy). 칸이 없는 기록은 예전 하루짜리 주문서다 */
@@ -39,6 +41,8 @@ export interface MarketState {
   giftedOld?: Partial<Record<SeedId, number>>
   /** 주문 기록(orders)이 길어져 앞에서 잘려 나간 주문의 누적 — 잘라도 쓴 꽃·기념품과 번 금화가 그대로다 */
   orderArchive?: OrderArchive
+  /** 배움 가게에서 연 상품(그림책 쪽 · 재주 수업 id) — 한 번 연 것은 다시 사지 않고, 값은 지갑에서 빠진다(goodsSpent) */
+  goods?: string[]
 }
 
 /**
@@ -204,9 +208,93 @@ export function orderEarned(state: MarketState, garden?: GardenState): number {
   return total
 }
 
-/** 장터 수입 = 판매 + 주문서. 지갑은 이것을 지출에서 뺀다(useOtherSpent 의 음수 지출). */
+/**
+ * 장터 순수입 = 판매 + 주문서 − 배움 가게에서 연 상품 값. 지갑은 이것을 지출에서 뺀다(useOtherSpent 의 음수 지출) —
+ * 그래서 배움 가게 구매도 지갑에서 빠진다(음수면 그만큼 지출). 장부는 수입(판매·주문서)과 지출(goodsSpent)을 나눠 보여 준다.
+ */
 export function marketEarned(state: MarketState, garden?: GardenState): number {
-  return salesEarned(state, garden) + orderEarned(state, garden)
+  return salesEarned(state, garden) + orderEarned(state, garden) - goodsSpent(state)
+}
+
+/* ── 배움 가게(그림책 한 쪽 열기 · 동료 재주 수업) — 중후반 금화를 영어로 잇는 결정적 상품 ───────────── */
+
+export type GoodKind = 'page' | 'lesson'
+export interface MarketGood {
+  id: string
+  kind: GoodKind
+  /** 같은 종류 안의 순서(1부터) — 앞 것을 열어야 다음 것을 연다 */
+  step: number
+  name: string
+  price: number
+  /** 연 뒤에 듣고 읽는 영어 */
+  english: string
+  /** 뜻(누르면 보인다) */
+  korean: string
+}
+
+/** 그림책 「부엉이의 작은 장터」 — 한 쪽에 한 문장. 값은 뒤로 갈수록 오른다(보통 학습자로 한 쪽에 며칠~한 달) */
+const STORY: readonly (readonly [number, string, string])[] = [
+  [40, 'Owl opens a little market.', '부엉이가 작은 장터를 열어요.'],
+  [60, 'A rabbit wants two red apples.', '토끼는 빨간 사과 두 개를 원해요.'],
+  [80, 'The bear has no coins today.', '곰은 오늘 금화가 없어요.'],
+  [100, 'Owl says, "You can help me."', '부엉이가 말해요. "나를 도와줄 수 있어."'],
+  [130, 'The bear carries the big boxes.', '곰이 큰 상자들을 날라요.'],
+  [160, 'Now the bear can buy some honey.', '이제 곰은 꿀을 살 수 있어요.'],
+  [190, 'A little bird sings by the window.', '작은 새가 창가에서 노래해요.'],
+  [220, 'Everyone listens and smiles.', '모두 듣고 웃어요.'],
+  [260, 'The bird gets a seed for her song.', '새는 노래 값으로 씨앗 하나를 받아요.'],
+  [300, 'It starts to rain on the market.', '장터에 비가 내리기 시작해요.'],
+  [340, 'Friends share one big umbrella.', '친구들이 큰 우산 하나를 함께 써요.'],
+  [380, 'Owl says, "See you tomorrow!"', '부엉이가 말해요. "내일 또 만나요!"'],
+]
+/** 동료 문장 수업 — 말하기로 배운 짧은 재주(pet-play TRICKS: Sit!·Spin! …)를 더 긴 영어 문장으로 늘린다. 수업권 값은 그림책보다 크게 오른다 */
+const LESSONS: readonly (readonly [number, string, string, string])[] = [
+  [90, '앉아 기다리기', 'Sit down and wait!', '앉아서 기다려!'],
+  [150, '두 바퀴 돌기', 'Spin around two times!', '빙글빙글 두 바퀴 돌아!'],
+  [220, '더 높이 뛰기', 'Jump up really high!', '정말 높이 펄쩍 뛰어!'],
+  [300, '크게 인사하기', 'Take a big bow!', '크게 고개 숙여 인사해!'],
+  [400, '친구에게 인사', 'Wave hello to my friend!', '내 친구에게 손 흔들어 인사해!'],
+  [520, '같이 춤추기', 'Dance with me, please!', '나랑 같이 춤춰 줘!'],
+]
+
+export const STORY_PAGES: readonly MarketGood[] = STORY.map(([price, english, korean], index) => ({
+  id: `story-${index + 1}`, kind: 'page' as const, step: index + 1, name: `그림책 ${index + 1}쪽`, price, english, korean,
+}))
+export const TRICK_LESSONS: readonly MarketGood[] = LESSONS.map(([price, title, english, korean], index) => ({
+  id: `lesson-${index + 1}`, kind: 'lesson' as const, step: index + 1, name: `문장 수업: ${title}`, price, english, korean,
+}))
+export const MARKET_GOODS: readonly MarketGood[] = [...STORY_PAGES, ...TRICK_LESSONS]
+export const GOOD_KINDS: readonly GoodKind[] = ['page', 'lesson']
+
+export function goodOf(id: unknown): MarketGood | null {
+  return typeof id === 'string' ? MARKET_GOODS.find(good => good.id === id) ?? null : null
+}
+
+/** 연 상품(상품 목록 순서 · 중복 없음) */
+export function ownedGoods(state: MarketState): MarketGood[] {
+  const owned = new Set(state.goods ?? [])
+  return MARKET_GOODS.filter(good => owned.has(good.id))
+}
+
+/** 배움 가게에 쓴 금화 — 연 상품 값의 합(같은 상품은 한 번) */
+export function goodsSpent(state: MarketState): number {
+  return ownedGoods(state).reduce((sum, good) => sum + good.price, 0)
+}
+
+/** 종류마다 다음에 열 상품(앞 것을 모두 연 첫 상품). 다 열었으면 그 종류는 없다 */
+export function nextGoods(state: MarketState): MarketGood[] {
+  const owned = new Set(state.goods ?? [])
+  return GOOD_KINDS.flatMap(kind => {
+    const next = MARKET_GOODS.find(good => good.kind === kind && !owned.has(good.id))
+    return next ? [next] : []
+  })
+}
+
+/** 상품 열기 — 그 종류의 다음 상품이고 금화가 충분할 때만. 아니면 같은 상태 */
+export function buyGood(state: MarketState, id: string, balance: number): MarketState {
+  const good = nextGoods(state).find(item => item.id === id)
+  if (!good || !Number.isFinite(balance) || balance < good.price) return state
+  return { ...state, goods: [...(state.goods ?? []), good.id] }
 }
 
 /** 장터의 상점 바로가기가 성장 허브 탭을 바꿀 때 보내는 창 이벤트(detail = 탭 id) — PlayGrowthTree GrowthTabs 가 듣는다 */
@@ -300,12 +388,16 @@ function makeOrder(start: number, slot: OrderSlot, want: OrderWant, style: numbe
   return { ...base, kind: 'flower', seed, count, english, korean: `${seedOf(seed).flower} ${count}송이 주세요.`, reward: count * flowerSellPrice(seed) + orderBonus(slot) }
 }
 
-/** 큰 주문 — 이 날이 든 사흘 묶음 번호만으로 정해진다(누구에게나 같은 묶음에 같은 주문). 여섯 묶음에 한 번쯤 기념품 주문. */
-export function owlOrder(day: number): OwlOrder {
+/**
+ * 큰 주문 — 이 날이 든 사흘 묶음 번호로 정해진다(누구에게나 같은 묶음에 같은 주문). 여섯 묶음에 한 번쯤 기념품 주문.
+ * souvenirs: 아직 팔거나 낸 적 없는 기념품 수. 0 이면 기념품 주문 대신 같은 묶음의 꽃 주문을 낸다(사흘 동안 할 일이 없지 않게 ·
+ * 결정적). 생략하면 가진 것을 모르는 것으로 보고 묶음 그대로의 주문(예전 동작)을 낸다.
+ */
+export function owlOrder(day: number, souvenirs?: number): OwlOrder {
   const start = orderWindowStart(day)
   const hash = mix(start / ORDER_WINDOW)
   const style = (hash >>> 12) % 3
-  if (hash % 6 === 5) return makeOrder(start, 'main', { souvenir: true }, style)
+  if (hash % 6 === 5 && (souvenirs === undefined || souvenirs > 0)) return makeOrder(start, 'main', { souvenir: true }, style)
   const seed = MAIN_SEEDS[(hash >>> 3) % MAIN_SEEDS.length]
   const count = 1 + ((hash >>> 8) % (MAX_MAIN[seed] ?? 1))
   return makeOrder(start, 'main', { seed, count }, style)
@@ -317,7 +409,7 @@ export function owlOrder(day: number): OwlOrder {
  */
 export function easyOrder(day: number, left: Readonly<Record<SeedId, number>>, souvenirs: readonly number[]): OwlOrder | null {
   const start = orderWindowStart(day)
-  const main = owlOrder(start)
+  const main = owlOrder(start, souvenirs.length)
   const hash = mix((start / ORDER_WINDOW) ^ 0x5bd1e995)
   const style = (hash >>> 12) % 3
   type Option = { want: OrderWant; clash: boolean }
@@ -387,11 +479,11 @@ export type GoalSlot = keyof MarketGoals
 /** 이 값부터 큰 목표 — 보통 학습자(하루 11)로 아흐레쯤. 그 아래는 일주일 안쪽의 작은 목표 */
 export const BIG_GOAL_MIN = 100
 
-/** 목표로 고를 수 있는 물건의 값(꾸미기 또는 가구). 모르는 id 면 null */
+/** 목표로 고를 수 있는 물건의 값(꾸미기 · 가구 · 배움 가게 상품). 모르는 id 면 null */
 export function goalPrice(id: unknown): number | null {
   if (typeof id !== 'string') return null
   if (DECORATIONS.some(item => item.id === id)) return priceOf(id as DecorationId)
-  return FURNITURE.find(item => item.id === id)?.price ?? null
+  return FURNITURE.find(item => item.id === id)?.price ?? goodOf(id)?.price ?? null
 }
 
 /** 값으로 정해지는 칸 — 같은 물건이 두 칸에 함께 들어갈 수 없다 */
@@ -422,7 +514,7 @@ export function goalProgress(price: number, balance: number): GoalProgress {
   return { price: safePrice, have, left, ratio: Math.min(1, have / safePrice), ready: left === 0 }
 }
 
-export interface GoalItem { id: string; name: string; price: number; kind: 'furniture' | 'decor' }
+export interface GoalItem { id: string; name: string; price: number; kind: 'furniture' | 'decor' | 'good' }
 
 const byPrice = (a: GoalItem, b: GoalItem) => a.price - b.price || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
 
@@ -451,12 +543,14 @@ export function goalChoices(items: readonly GoalItem[], slot: GoalSlot, balance:
 }
 
 /**
- * 추천 목표 — 아직 안 가진 물건 중 지금 금화로는 못 사는 가장 싼 것(같은 값이면 id 순, 결정적).
- * 다 살 수 있으면 null.
+ * 추천 목표 — 아직 못 산 물건 중 가장 가까운 것(결정적 · 같은 값이면 id 순).
+ * 지금 금화로 못 사는 것이 있으면 그중 가장 싼 것(조금만 더 모으면 되는 것), 모두 살 수 있으면 가장 싼 것(지금 바로 살 수 있다).
+ * 후보가 하나도 없을 때만 null — 금화가 많다고 추천이 비지 않는다.
  */
 export function recommendGoal(items: readonly GoalItem[], balance: number): GoalItem | null {
   const have = Number.isFinite(balance) ? Math.max(0, Math.floor(balance)) : 0
-  return items.filter(item => Number.isFinite(item.price) && item.price > have).sort(byPrice)[0] ?? null
+  const pool = items.filter(item => Number.isFinite(item.price) && item.price > 0).sort(byPrice)
+  return pool.find(item => item.price > have) ?? pool[0] ?? null
 }
 
 /** 이 속도면 며칠 — 남은 금화 / 하루 평균(올림). 이미 모았으면 0, 하루 수입이 없으면 null */
@@ -574,10 +668,13 @@ export function cleanMarket(saved: unknown): MarketState {
   })
   const giftedOld = cleanSeedCounts(raw.giftedOld)
   const orderArchive = cleanOrderArchive(raw.orderArchive)
+  // 연 상품: 아는 id 만, 한 번씩(두 기기에서 같은 쪽을 열어 합쳐진 중복은 하나로 — 값도 한 번만 빠진다)
+  const goods = Array.isArray(raw.goods) ? [...new Set((raw.goods as unknown[]).filter((id): id is string => goodOf(id) !== null))] : []
   const base: MarketState = {
     soldFlowers, soldSouvenirs, gifts: [], goals: cleanGoals(raw),
     ...(Object.keys(giftedOld).length ? { giftedOld } : {}),
     ...(orderArchive ? { orderArchive } : {}),
+    ...(goods.length ? { goods } : {}),
   }
   // 예전 저장값이 한도를 넘으면 여기서 누적으로 옮긴다(꽃병을 모르므로 금화로 셀지는 orderEarned 가 꽃병으로 다시 맞춘다)
   const trimmed = trimOrders(trimGifts(base, gifts), orders)
@@ -618,6 +715,8 @@ export interface LedgerInput {
   gardenTotal: number
   /** 정원 수확 이득(거둘 때 씨앗값보다 더 받은 금화 · 시점 기록 없음) — 옛 호출은 생략 → 0 */
   gardenEarned?: number
+  /** 배움 가게(그림책 · 재주 수업)에 쓴 금화 — 옛 호출은 생략 → 0 */
+  goodsTotal?: number
 }
 
 /** 이번 주 첫날(성장 기록과 같은 기준: today − ((today + 3) mod 7)) */
@@ -659,6 +758,7 @@ export function coinLedger(input: LedgerInput, rules: { play: number; word: numb
     { key: 'decor', label: '꾸미기', amount: nonNeg(input.decorTotal), scope: 'total' },
     { key: 'home', label: '집', amount: nonNeg(input.homeTotal), scope: 'total' },
     { key: 'garden', label: '정원', amount: nonNeg(input.gardenTotal), scope: 'total' },
+    { key: 'goods', label: '배움 가게', amount: nonNeg(input.goodsTotal ?? 0), scope: 'total' },
   ]
   const short = spend.reduce((sum, line) => sum + line.amount, 0) - income.reduce((sum, line) => sum + line.amount, 0)
   if (short > 0) income.push({ key: 'floor', label: '0에서 멈춘 금화', amount: short, scope: 'total' })
@@ -722,7 +822,7 @@ export function ledgerFromRecords(records: LedgerRecords, rules: { play: number;
     daysWeek: growth.daysThisWeek,
     playsTotal: skills.listen.total + skills.speak.total + skills.read.total + skills.write.total,
     daysTotal: growth.playDays ?? 0,
-    wordsTotal: growth.words.known,
+    wordsTotal: learnedCount(growth),
     marketTotal: salesEarned(records.market, records.garden),
     orderTotal: orderEarned(records.market, records.garden),
     eventTotal: trackCoins(records.claims),
@@ -735,6 +835,7 @@ export function ledgerFromRecords(records: LedgerRecords, rules: { play: number;
     homeTotal: homeSpent(records.home),
     gardenTotal: gardenSpent(records.garden),
     gardenEarned: gardenEarned(records.garden),
+    goodsTotal: goodsSpent(records.market),
   }, rules)
 }
 

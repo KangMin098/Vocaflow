@@ -4,12 +4,26 @@
 import { guardianClient, ownedChild, UUID } from '@/app/kids/_data/profiles'
 import { withPlayBearer } from '@/lib/play-api/bearer'
 import { preflight } from '@/lib/play-api/handler'
-import { validHubState } from '@/lib/play-content/hub-sync'
+import { HUB_STATE_MAX_CHARS, storageKey, validHubState } from '@/lib/play-content/hub-sync'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 const headers = { 'Cache-Control': 'private, no-store, max-age=0', 'X-Content-Type-Options': 'nosniff', Vary: 'Cookie' }
-const LIMIT = 131072
+// 본문 바이트 상한은 메모리 보호용이다. 상태 크기의 진짜 상한은 HUB_STATE_MAX_CHARS(글자 수)이고, 그 안의 상태는
+// 한글(UTF-8 3바이트)·JSON 이스케이프(최대 6바이트)로 부풀어도 여기를 넘지 않아야 한다 — 아니면 413 이 글자 상한보다 먼저 걸린다.
+const LIMIT = HUB_STATE_MAX_CHARS * 6 + 65536
+const SAMPLE_CHILD = '00000000-0000-4000-8000-000000000000'
 const failure = (status: number) => Response.json({ error: 'Play hub state unavailable' }, { status, headers })
+/** 모양은 맞는데 글자 상한만 넘은 상태 — 400(고장)과 구분해 413 으로 알린다. 클라이언트는 이 기기 저장을 유지하고 맞추기만 멈춘다. */
+function oversized(state: unknown): number | null {
+  if (typeof state !== 'object' || state === null || Array.isArray(state)) return null
+  let size = 0
+  for (const [key, item] of Object.entries(state)) {
+    if (typeof item !== 'string' || storageKey(key, SAMPLE_CHILD) === null) return null
+    size += key.length + item.length
+  }
+  return size > HUB_STATE_MAX_CHARS ? size : null
+}
+const tooLarge = (size?: number) => Response.json({ error: 'Play hub state too large', tooLarge: true, limit: HUB_STATE_MAX_CHARS, ...(size === undefined ? {} : { size }) }, { status: 413, headers })
 
 export function GET(request: Request): Promise<Response> {
   return withPlayBearer(request, () => handleGet(request))
@@ -63,12 +77,13 @@ async function handlePut(request: Request, bearer: boolean): Promise<Response> {
   // 쿠키 경로만 출처 검사(교차 사이트 위조 방지). 패드 앱 Bearer 는 토큰 없이는 위조할 수 없다.
   if (!bearer && (request.headers.get('origin') !== new URL(request.url).origin || request.headers.get('sec-fetch-site') === 'cross-site')) return failure(403)
   if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') return failure(415)
-  if (Number(request.headers.get('content-length')) > LIMIT) return failure(413)
+  if (Number(request.headers.get('content-length')) > LIMIT) return tooLarge()
   let input: unknown
-  try { input = await readBody(request) } catch (error) { return failure(error instanceof RangeError ? 413 : 400) }
+  try { input = await readBody(request) } catch (error) { return error instanceof RangeError ? tooLarge() : failure(400) }
   if (typeof input !== 'object' || input === null) return failure(400)
   const { childId, expectedRevision, state } = input as Record<string, unknown>
-  if (typeof childId !== 'string' || !UUID.test(childId) || !Number.isInteger(expectedRevision) || (expectedRevision as number) < 0 || !validHubState(state)) return failure(400)
+  if (typeof childId !== 'string' || !UUID.test(childId) || !Number.isInteger(expectedRevision) || (expectedRevision as number) < 0) return failure(400)
+  if (!validHubState(state)) { const size = oversized(state); return size === null ? failure(400) : tooLarge(size) }
   const account = await owner(childId)
   if (typeof account === 'number') return failure(account)
   const expected = expectedRevision as number

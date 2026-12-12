@@ -4,6 +4,7 @@
 // 벌·시들기·유료 가속·뽑기는 없다. 쉬어도 단계는 내려가지 않는다(누적값만 쓴다).
 
 import type { PlayGrowth } from './growth'
+import { learnedCount } from './growth'
 
 export interface DragonStage {
   stage: number
@@ -26,7 +27,7 @@ export const DRAGON_STAGES: readonly Gate[] = [
 export function dragonStage(growth: PlayGrowth, levelOrder: number | null | undefined): DragonStage | null {
   const total = Object.values(growth.skills).reduce((sum, skill) => sum + skill.total, 0)
   if (total === 0) return null
-  const speak = growth.skills.speak.total, known = growth.words.known, level = levelOrder ?? 0
+  const speak = growth.skills.speak.total, known = learnedCount(growth), level = levelOrder ?? 0
   let stage = 1
   for (let index = 1; index < DRAGON_STAGES.length; index++) {
     const gate = DRAGON_STAGES[index]
@@ -44,7 +45,7 @@ export function dragonNext(growth: PlayGrowth, levelOrder: number | null | undef
   return {
     text: DRAGON_STAGES[stage - 1].next,
     speak: Math.max(0, gate.speak - growth.skills.speak.total),
-    known: Math.max(0, gate.known - growth.words.known),
+    known: Math.max(0, gate.known - learnedCount(growth)),
     level: Math.max(0, gate.level - (levelOrder ?? 0)),
   }
 }

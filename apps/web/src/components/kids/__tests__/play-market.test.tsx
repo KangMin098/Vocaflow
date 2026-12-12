@@ -145,18 +145,74 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     expect(saved().goals).toEqual({ small: 'flower-pot', big: null })
   })
 
-  it('저금 목표: 고를 물건이 남았는데 다 살 수 있으면 「모두 모았어요」 대신 직접 고르라고 한다', async () => {
+  it('저금 목표: 금화가 많아도(모두 살 수 있어도) 두 칸 모두 아직 못 산 가장 가까운 것을 추천한다', async () => {
     const rich: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: { total: 100_000, today: 0, week: 0 } } }
     await act(async () => root.render(<PlayMarket growth={rich} childId={KID} />))
     const slots = [...host.querySelectorAll('.play-market-goal')]
     expect(slots).toHaveLength(2)
     for (const slot of slots) {
-      // 부엉이 추천이 없고 고르기 칩이 남아 있다 — 모두 모았다고 하지 않는다
-      expect(slot.querySelector('.play-market-suggest')).toBeNull()
-      expect(slot.querySelectorAll('.play-market-chips .play-market-btn').length).toBeGreaterThan(0)
+      expect(slot.querySelector('.play-market-suggest')?.textContent).toContain('지금 바로 살 수 있어요')
+      expect(slot.querySelector('.play-market-goal-info b')?.textContent).toBeTruthy()
+      expect(slot.textContent).not.toContain('추천은 없어요')
       expect(slot.textContent).not.toContain('모두 모았어요')
-      expect(slot.textContent).toContain('아래에서 직접 골라요')
     }
+  })
+
+  it('저금 목표: 중후반(금화 464)에도 두 칸 모두 추천이 있고, 배움 가게 상품도 목표로 정한다', async () => {
+    // 놀이 464 · 낱말 0 · 논 날 0 → 금화 464
+    const mid: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: { total: 464, today: 0, week: 0 } }, words: { known: 0, met: 0, next: 10, previous: 0 }, playDays: 0, daysThisWeek: 0 }
+    await act(async () => root.render(<PlayMarket growth={mid} childId={KID} />))
+    expect(wallet()).toBe(464)
+    for (const slot of host.querySelectorAll('.play-market-goal')) {
+      expect(slot.querySelector('.play-market-suggest')).not.toBeNull()
+      expect([...slot.querySelectorAll('button')].some(button => button.textContent === '이걸로 정하기')).toBe(true)
+    }
+    // 배움 가게 다음 상품은 목표로 정할 수 있다(값에 맞는 칸으로)
+    await click([...host.querySelectorAll('.play-market-learn-card[data-kind="lesson"] button')].find(button => button.textContent === '목표로'))
+    expect(saved().goals).toEqual({ small: 'lesson-1', big: null })
+  })
+
+  it('배움 가게: 그림책 한 쪽을 열면 지갑에서 값이 빠지고, 영어를 듣고 뜻을 눌러 본다 · 장부 식이 맞는다', async () => {
+    await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
+    const shop = host.querySelector('.play-market-learn')!
+    const page = shop.querySelector('.play-market-learn-card[data-kind="page"]')!
+    expect(page.textContent).toContain('다음: 그림책 1쪽')
+    // 열기 전에는 영어 문장이 보이지 않는다(산 것만 읽는다)
+    expect(page.querySelector('.play-market-good-en')).toBeNull()
+    const before = wallet()
+    await click(page.querySelector('.play-market-btn-main'))
+    expect(wallet()).toBe(before - 40)
+    expect(saved().goods).toEqual(['story-1'])
+    const line = host.querySelector('.play-market-learn-card[data-kind="page"] .play-market-good-line')!
+    expect(line.querySelector('.play-market-good-en')?.textContent).toBe('Owl opens a little market.')
+    expect(line.querySelector('[lang="en"]')).not.toBeNull()
+    expect(host.querySelector('.play-market-learn-card[data-kind="page"]')?.textContent).toContain('다음: 그림책 2쪽')
+    expect(host.querySelector('.play-market-got')?.textContent).toContain('그림책 1쪽')
+    const toggle = [...line.querySelectorAll('button')].find(b => b.textContent === '뜻 보기')!
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    await click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(line.textContent).toContain('부엉이가 작은 장터를 열어요.')
+    const nums = [...host.querySelectorAll('.play-market-sum b')].map(b => Number(b.textContent))
+    expect(nums[0] - nums[1]).toBe(nums[2])
+    expect(nums[2]).toBe(wallet())
+    expect(host.textContent).toContain('배움 가게')
+  })
+
+  it('배움 가게: 금화가 모자라면 열지 않고 몇 개 더인지 보여 준다', async () => {
+    const poor: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: { total: 5, today: 0, week: 0 } }, words: { known: 0, met: 0, next: 10, previous: 0 }, playDays: 0, daysThisWeek: 0 }
+    await act(async () => root.render(<PlayMarket growth={poor} childId={KID} />))
+    const buy = host.querySelector<HTMLButtonElement>('.play-market-learn-card[data-kind="page"] .play-market-btn-main')!
+    expect(buy.disabled).toBe(true)
+    expect(buy.textContent).toContain('35개 더')
+    expect(localStorage.getItem(`everyen-play-market:${KID}`)).toBeNull()
+  })
+
+  it('정원·탐험 가기 단추는 화면에 한 번씩만 나온다(가진 것이 없을 때)', async () => {
+    await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
+    const labels = [...host.querySelectorAll('button')].map(b => b.textContent)
+    expect(labels.filter(text => text === '정원 가기')).toHaveLength(1)
+    expect(labels.filter(text => text === '탐험 가기')).toHaveLength(1)
   })
 
   it('장부 맨 위: 이번 주 가장 많이 번 곳과 학습 행동으로 번 몫을 장부 값으로 보여 준다', async () => {

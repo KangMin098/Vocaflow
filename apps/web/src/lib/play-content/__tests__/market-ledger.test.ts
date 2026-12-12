@@ -13,7 +13,7 @@ describe('coin ledger', () => {
       ['orders', 0, 'total'], ['events', 25, 'total'], ['harvest', 0, 'total'],
     ])
     expect(ledger.spend.map(line => [line.key, line.amount, line.scope])).toEqual([
-      ['care', 0, 'week'], ['care-before', 0, 'total'], ['decor', 80, 'total'], ['home', 140, 'total'], ['garden', 12, 'total'],
+      ['care', 0, 'week'], ['care-before', 0, 'total'], ['decor', 80, 'total'], ['home', 140, 'total'], ['garden', 12, 'total'], ['goods', 0, 'total'],
     ])
   })
   it('adds garden harvest profit as income when given', () => {
@@ -34,7 +34,7 @@ describe('coin ledger', () => {
     expect(ledger.spend[2].amount).toBe(2)
   })
   it('bar ratios are relative to the largest line', () => {
-    expect(ledgerRatios(coinLedger(base, COIN_RULES).spend)).toEqual([0, 0, 80 / 140, 1, 12 / 140])
+    expect(ledgerRatios(coinLedger(base, COIN_RULES).spend)).toEqual([0, 0, 80 / 140, 1, 12 / 140, 0])
     expect(ledgerRatios([{ key: 'a', label: 'a', amount: 0, scope: 'week' }])).toEqual([0])
   })
   it('week start matches the growth week rule', () => {
@@ -150,7 +150,9 @@ describe('ledgerSide · recommendGoal', () => {
     ]
     expect(recommendGoal(pool, 30)?.id).toBe('a')
     expect(recommendGoal(pool, 50)?.id).toBe('d')
-    expect(recommendGoal(pool, 300)).toBeNull()
+    // 모두 살 수 있어도 추천이 비지 않는다 — 아직 못 산 것 중 가장 싼 것(지금 바로 살 수 있다)
+    expect(recommendGoal(pool, 300)?.id).toBe('c')
+    expect(recommendGoal([], 300)).toBeNull()
     expect(recommendGoal(pool, Number.NaN)?.id).toBe('c')
   })
 })

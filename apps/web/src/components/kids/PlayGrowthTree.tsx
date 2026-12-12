@@ -8,7 +8,7 @@ import { itemCount, itemTotal, TREE_ITEMS, type TreeItem, type TreeItemId } from
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
 import { nextSpecies, speciesArt, speciesForLevel, type LevelProgress } from '@/lib/play-content/tree-species'
-import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, todayGoal, todayGoalCheer, treeNext, weekActivity, weekGoalCheer, weekSkillGains, weekTrend, wordsSinceLastWeek, wordsSinceYesterday, type WeekGoalSeen, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { courseGrowth, growthCelebrations, growthMarks, learnedCount, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, todayGoal, todayGoalCheer, treeNext, weekActivity, weekGoalCheer, weekSkillGains, weekTrend, wordsSinceLastWeek, wordsSinceYesterday, type WeekGoalSeen, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
 import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
@@ -128,7 +128,9 @@ const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }
 /** 실제 수치에서만 만든 「할 수 있어요」 문장. 수준 등급(CEFR 등)을 붙이지 않는다. */
 export function canDoLines(growth: PlayGrowth): string[] {
   const lines: string[] = []
-  if (growth.words.known > 0) lines.push(`영어 낱말 ${growth.words.known}개를 기억하고 있어요`)
+  // 자랑 숫자는 한 번이라도 기억한 낱말(쉬어도 줄지 않는다)
+  const learned = learnedCount(growth)
+  if (learned > 0) lines.push(`영어 낱말 ${learned}개를 기억하고 있어요`)
   const { week, lastWeek } = growth.listening
   if (week !== null && lastWeek !== null && week > lastWeek) lines.push(`이번 주에는 처음 듣고 바로 맞힌 게 지난주보다 많아요`)
   if (growth.skills.read.total >= 10) lines.push(`영어 그림책과 문장을 ${growth.skills.read.total}번 읽었어요`)
@@ -179,51 +181,76 @@ function WeekTrend({ growth }: { growth: PlayGrowth }) {
   </section>
 }
 
-/** 「어제보다 기억 낱말 +N」: 기기에 마지막으로 본 기억 낱말 수를 두고 어제와 비교한다. 줄었거나 처음이면 보이지 않는다. */
-function WordsGain({ childId, known }: { childId: string; known: number }) {
+/** 기기에 둔 「마지막으로 본 낱말 수」 칸. 한 번이라도 기억한 낱말(learned) 기준으로 바꾸며 칸 이름도 바꿨다 —
+ * 옛 칸(지금 기억 기준)과 비교하면 업데이트 첫날 「+N」이 부풀거나 쉰 뒤 음수가 나오므로, 새 칸은 첫 방문에 기준만 잡는다. */
+export const wordsSeenKey = (childId: string) => `everyen-play-words-learned-seen:${childId}`
+export const wordsWeekKey = (childId: string) => `everyen-play-words-learned-week:${childId}`
+
+/** 「어제보다 기억한 낱말 +N」: 기기에 마지막으로 본 누적 기억 낱말 수를 두고 어제와 비교한다. 늘지 않았거나 처음이면 보이지 않는다. */
+function WordsGain({ childId, count }: { childId: string; count: number }) {
   const [gain, setGain] = useState<number | null>(null)
   useEffect(() => {
-    const key = `everyen-play-words-seen:${childId}`
+    const key = wordsSeenKey(childId)
     try {
       const raw = localStorage.getItem(key)
       const seen = raw ? JSON.parse(raw) as WordsSeen : null
-      const { next, gain: n } = wordsSinceYesterday(seen, known, seoulDay(new Date()))
+      const { next, gain: n } = wordsSinceYesterday(seen, count, seoulDay(new Date()))
       localStorage.setItem(key, JSON.stringify(next))
       setGain(n)
     } catch { setGain(null) }
-  }, [childId, known])
+  }, [childId, count])
   if (gain === null || gain <= 0) return null
-  return <p className="play-words-gain break-keep" role="status">어제보다 기억 낱말 <b>+{gain}</b></p>
+  return <p className="play-words-gain break-keep" role="status">어제보다 기억한 낱말 <b>+{gain}</b></p>
+}
+
+/** 「다시 만날 낱말」을 누르면: 홈에 이미 있는 다시 만나기 칸(PlayReview — 잊을 때가 된 낱말)의 첫 낱말로 그 놀이를 바로 연다.
+ * 그 칸이 없으면(오늘 다시 만날 차례인 낱말이 아직 없음) 다음 놀이로 보낸다. 새 경로를 만들지 않는다. */
+export function openReviewPlay(root: ParentNode, fallback: () => void): boolean {
+  const first = root.querySelector<HTMLButtonElement>('.play-review .play-review-word')
+  if (first) { first.click(); return true }
+  fallback()
+  return false
 }
 
 /** 주간 성장 카드(패드 세로·가로): 칩 「기억한 낱말 62 · 지난주보다 +8」「이번 주 놀이 24번 · 지난주보다 +5」 + 자기 비교 한 줄 「지난주보다 듣기 +3번 · 낱말 +8」.
  * 낱말 비교 기준은 이 기기에서 지난주에 마지막으로 본 수(없으면 비교 없이 수만), 놀이 수·기능별 비교는 주별 기록에서만. 없으면 그리지 않는다.
  * 휴대폰은 첫 화면 높이(다음 놀이 1번)를 지키려고 CSS 로 숨긴다. */
-function HubStats({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
-  const known = growth.words.known
+function HubStats({ growth, childId, onMeetAgain }: { growth: PlayGrowth; childId?: string; onMeetAgain: () => void }) {
+  const learned = learnedCount(growth)
+  const fading = Math.max(0, Math.floor(growth.words.fading ?? 0))
   const weekStart = growth.weeks?.at(-1)?.start ?? null
   const [wordGain, setWordGain] = useState<number | null>(null)
   useEffect(() => {
     // 아이·주 기록이 없으면 앞서 잰 값을 남기지 않는다(다른 아이의 「낱말 +N」이 이어 보이지 않게)
     if (!childId || weekStart === null) { setWordGain(null); return }
-    const key = `everyen-play-words-week:${childId}`
+    const key = wordsWeekKey(childId)
     try {
       const raw = localStorage.getItem(key)
-      const { next, gain } = wordsSinceLastWeek(raw ? JSON.parse(raw) as WordsSeen : null, known, weekStart)
+      const { next, gain } = wordsSinceLastWeek(raw ? JSON.parse(raw) as WordsSeen : null, learned, weekStart)
       localStorage.setItem(key, JSON.stringify(next))
       setWordGain(gain)
     } catch { setWordGain(null) }
-  }, [childId, known, weekStart])
+  }, [childId, learned, weekStart])
   const activity = weekActivity(growth)
-  const showWords = known > 0
+  const showWords = learned > 0
   const showActivity = activity !== null && activity.now > 0
+  // 읽기 첫 시도 정답률(이번 주, 5번 넘게 답했을 때만) — 재지 못했으면 숨긴다
+  const reading = growth.reading?.week ?? null
+  const readingLast = growth.reading?.lastWeek ?? null
+  const showReading = reading !== null
   const gains = weekSkillGains(growth) ?? []
   const self = [...gains.map(gain => `${SKILL_VIEW[gain.skill].label} +${gain.n}번`), ...(wordGain !== null && wordGain > 0 ? [`낱말 +${wordGain}`] : [])]
-  if (!showWords && !showActivity && !self.length) return null
+  if (!showWords && !showActivity && !showReading && !self.length) return null
   return <>
-    {(showWords || showActivity) && <ul className="play-hub-stats" aria-label="이번 주 기록">
-      {showWords && <li data-stat="words" className="break-keep">기억한 낱말 <b>{known}</b>{wordGain !== null && wordGain > 0 && <small>지난주보다 +{wordGain}</small>}</li>}
+    {(showWords || showActivity || showReading) && <ul className="play-hub-stats" aria-label="이번 주 기록">
+      {showWords && <li data-stat="words" className="break-keep">기억한 낱말 <b>{learned}</b>{wordGain !== null && wordGain > 0 && <small>지난주보다 +{wordGain}</small>}</li>}
+      {fading > 0 && <li data-stat="fading" className="break-keep">
+        <button type="button" className="play-hub-fading" onClick={onMeetAgain} aria-label={`다시 만날 낱말 ${fading}개. 흐려진 낱말을 다시 만나면 반짝여요. 눌러서 다시 만나기`}>
+          <span aria-hidden="true">다시 만날 낱말 <b>{fading}</b></span><small aria-hidden="true">다시 만나면 반짝여요</small>
+        </button>
+      </li>}
       {showActivity && <li data-stat="plays" className="break-keep">이번 주 놀이 <b>{activity.now}</b>번{activity.now > activity.last && <small>지난주보다 +{activity.now - activity.last}</small>}</li>}
+      {showReading && <li data-stat="reading" className="break-keep">읽기 한 번에 맞힘 <b>{reading}</b>%{readingLast !== null && reading > readingLast && <small>지난주보다 올랐어요</small>}</li>}
     </ul>}
     {self.length > 0 && <p className="play-week-self break-keep"><span>지난주보다</span>{self.map(text => <b key={text}>{text}</b>)}</p>}
   </>
@@ -264,9 +291,14 @@ export const KIDS_PLAY_ROUTE = '/kids'
 
 /** levelProgress: 지금 레벨 코스 진척(lib/play-content/tree-species levelProgress) — 주지 않으면 레벨 막대를 그리지 않는다. */
 export function PlayGrowthTree({ growth, childId, levelOrder, levelProgress = null, onNextPlay, nextPlayHref }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; levelProgress?: LevelProgress | null; onNextPlay?: () => void; nextPlayHref?: string }) {
-  const { known, next, previous } = growth.words
+  // 사다리(next/previous)는 한 번이라도 기억한 낱말 기준 — 보이는 수도 같은 값을 쓴다(쉬어도 줄지 않는다)
+  const { next, previous } = growth.words
+  const learned = learnedCount(growth)
   const span = Math.max(1, next - previous)
-  const ladder = Math.min(100, Math.round(((known - previous) / span) * 100))
+  const ladder = Math.max(0, Math.min(100, Math.round(((learned - previous) / span) * 100)))
+  const goNext = () => { if (onNextPlay) onNextPlay(); else window.location.assign(nextPlayHref ?? KIDS_PLAY_ROUTE) }
+  // 다시 만나기 칸의 낱말 단추가 기존 기록(review_listen)을 남긴다 — 여기서 따로 세지 않는다
+  const meetAgain = () => { openReviewPlay(document, goNext) }
   // 낱말 수는 바로 위 사다리(「N개 낱말 기억」)가 이미 보여 준다 — 같은 숫자를 두 번 쓰지 않는다
   const lines = canDoLines(growth).filter(line => !line.startsWith('영어 낱말 '))
   const { week, lastWeek } = growth.listening
@@ -280,14 +312,14 @@ export function PlayGrowthTree({ growth, childId, levelOrder, levelProgress = nu
     <div className="play-hub">
     <div className="play-hub-hero">
     {childId && <GrowthGain childId={childId} growth={growth} />}
-    {childId && <WordsGain childId={childId} known={known} />}
+    {childId && <WordsGain childId={childId} count={learned} />}
     {/* 「다음 놀이 1번」은 돌보기 단추(물·햇빛·영양제)와 한 덩어리(play-hub-dock)로 장면 바로 아래 — 패드 가로는 왼쪽 열 아래에 붙어 늘 보인다 */}
     <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} levelProgress={levelProgress} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} dock={<div className="play-hub-next">
       {onNextPlay
         ? <button type="button" className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} onClick={onNextPlay}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</button>
         : <a className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} href={nextPlayHref ?? KIDS_PLAY_ROUTE}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</a>}
     </div>} />
-    <HubStats growth={growth} childId={childId} />
+    <HubStats growth={growth} childId={childId} onMeetAgain={meetAgain} />
     <WeekTrend growth={growth} />
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>
@@ -304,12 +336,13 @@ export function PlayGrowthTree({ growth, childId, levelOrder, levelProgress = nu
       })}
     </ul>
     <div className="play-growth-ladder">
-      <p className="play-growth-words"><b>{known}</b>개 낱말 기억 · 다음 목표 {next}개</p>
-      <div className="play-growth-bar" role="progressbar" aria-label="다음 낱말 목표까지" aria-valuemin={previous} aria-valuemax={next} aria-valuenow={known}><span style={{ width: `${ladder}%` }} /></div>
+      <p className="play-growth-words"><b>{learned}</b>개 낱말 기억 · 다음 목표 {next}개</p>
+      <div className="play-growth-bar" role="progressbar" aria-label="다음 낱말 목표까지" aria-valuemin={previous} aria-valuemax={next} aria-valuenow={learned}><span style={{ width: `${ladder}%` }} /></div>
       <p className="play-growth-note">초등 교육과정 권장 낱말: 3~4학년 300개 · 6학년까지 600개</p>
     </div>
     <WeekCompare growth={growth} />
     {week !== null && <p className="play-growth-listen">듣고 한 번에 맞힘: 이번 주 <b>{week}%</b>{lastWeek !== null && <> · 지난주 {lastWeek}%</>}</p>}
+    {growth.reading?.week != null && <p className="play-growth-listen play-growth-read">읽고 한 번에 맞힘: 이번 주 <b>{growth.reading.week}%</b>{growth.reading.lastWeek != null && <> · 지난주 {growth.reading.lastWeek}%</>}</p>}
     <p className="play-growth-days" aria-label={`이번 주 ${growth.daysThisWeek}일 공부했어요`}>
       {Array.from({ length: 7 }, (_, index) => <span key={index} data-on={index < growth.daysThisWeek || undefined} aria-hidden />)}
       <span className="play-growth-days-text" aria-hidden>이번 주 {growth.daysThisWeek}일 · {goalMet ? '이번 주 목표 달성!' : `목표 ${WEEKLY_DAY_GOAL}일`}</span>
@@ -448,7 +481,7 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
         <img className="play-tree-reward-pip" src={`/kids/pip-evo-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
         <b className="break-keep">{TREE_ITEMS.find(item => item.id === active.id)?.label} {active.given}개 · 나무가 쑥쑥!</b>
         <ul>{active.skills.map(skill => <li key={skill} data-skill={skill}>{SKILL_VIEW[skill].label} <em>+{growth.skills[skill].today}</em></li>)}</ul>
-        {growth.words.known > 0 && <p className="break-keep"><i style={{ background: species.fruit }} aria-hidden="true" />기억한 낱말 열매 <em>{growth.words.known}</em>개</p>}
+        {learnedCount(growth) > 0 && <p className="break-keep"><i style={{ background: species.fruit }} aria-hidden="true" />기억한 낱말 열매 <em>{learnedCount(growth)}</em>개</p>}
       </div>}
       {active?.id === 'sun' && <span className="play-tree-sunbeam" aria-hidden="true" />}
       {watered && <span className="play-tree-can" aria-hidden="true"><i /></span>}

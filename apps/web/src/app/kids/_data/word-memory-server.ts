@@ -6,7 +6,7 @@ import { activityWords } from '@/components/kids/contracts'
 import { guardianClient, ownedChild } from './profiles'
 import { loadKidsCourse } from './load-course'
 import { receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
-import { computeGrowth, knownWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { computeGrowth, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: { correct?: unknown; assisted?: unknown } | null; created_at: string }
 type GrowthRow = { response: { kind?: unknown; correct?: unknown; assisted?: unknown } | null; created_at: string }
@@ -127,6 +127,6 @@ export async function loadPlayGrowth(childId: string, now: Date): Promise<PlayGr
       for (const skill of SKILLS) growth.skills[skill].total = Math.max(growth.skills[skill].total, totals[skill] ?? 0)
     }
     // 낱말 박물관은 기억한 낱말 이름이 있어야 실제 낱말로 진열한다 — 같은 보호자 소유 확인·같은 기록에서 같은 기준으로만 뽑는다.
-    return { ...growth, knownWords: knownWordList(memory) }
+    return { ...growth, knownWords: knownWordList(memory), learnedWords: learnedWordList(memory) }
   } catch { return null }
 }

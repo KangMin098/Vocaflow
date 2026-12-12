@@ -21,6 +21,15 @@ describe('weekly report', () => {
     const rows = [...host.querySelectorAll('tbody tr')].map(row => row.textContent)
     expect(rows).toEqual(['듣기3단계 · 줄기150번처음 듣고 바로 맞히기 70% 이상', '말하기2단계 · 새싹12번28번 더 · 줄기', '읽기1단계 · 씨앗0번10번 더 · 새싹', '쓰기5단계 · 열매250번마지막 단계'])
   })
+  it('reports once-remembered words with the words to meet again, and first-try reading only when measured', () => {
+    const base = { skills: { listen: { total: 5, today: 0, week: 0 }, speak: { total: 5, today: 0, week: 0 }, read: { total: 5, today: 0, week: 0 }, write: { total: 5, today: 0, week: 0 } }, listening: { week: null, lastWeek: null }, daysThisWeek: 1 }
+    act(() => root.render(<GrowthStages growth={{ ...base, words: { known: 10, learned: 35, fading: 25, met: 40, next: 60, previous: 30 }, reading: { week: 72, lastWeek: null } }} />))
+    expect(host.querySelector('.play-weekly-note')?.textContent).toContain('기억한 낱말 35개(지금 바로 떠올리는 낱말 10개 · 다시 만날 낱말 25개) · 다음 목표 60개.')
+    expect(host.querySelector('.play-weekly-reading')?.textContent).toBe('읽기 한 번에 맞힘(도움 없이 첫 응답): 이번 주 72%')
+    act(() => root.render(<GrowthStages growth={{ ...base, words: { known: 14, met: 20, next: 30, previous: 10 } }} />))
+    expect(host.querySelector('.play-weekly-note')?.textContent).toContain('기억한 낱말 14개 · 다음 목표 30개.') // 옛 저장값 = 지금 기억 수
+    expect(host.querySelector('.play-weekly-reading')).toBeNull()
+  })
   it('picks one coaching action from last week numbers', () => {
     const rows = weeklyReportRows(report, [])
     expect(coachingTip(rows, 0, 0)).toContain('하루 10분')

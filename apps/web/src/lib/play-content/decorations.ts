@@ -4,6 +4,7 @@
 // 착용은 이 기기에만 저장하고 최대 4개. 꾸미기는 성장에 산입하지 않는다.
 
 import type { PlayGrowth, Skill } from './growth'
+import { learnedCount } from './growth'
 
 export type DecorationId = 'star-lamp' | 'ribbon-cushion' | 'flower-pot' | 'note-mobile' | 'mic-flag' | 'pencil-fence' | 'rainbow-mat' | 'book-tower' | 'moon-bell' | 'star-cape' | 'crown' | 'treasure'
   | 'explorer-hat' | 'red-glasses' | 'green-scarf' | 'abc-bag' | 'headphones' | 'wizard-hat' | 'laurel' | 'tiara'
@@ -73,7 +74,7 @@ export function decorationsFor(place: DecorPlace, growth: PlayGrowth, granted: r
 const SKILL_LABEL: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
 
 function progress(rule: Rule, growth: PlayGrowth): number {
-  if (rule.kind === 'words') return growth.words.known
+  if (rule.kind === 'words') return learnedCount(growth)
   if (rule.kind === 'days') return growth.playDays ?? growth.daysThisWeek
   if (rule.kind === 'event') return 0
   return growth.skills[rule.skill].total

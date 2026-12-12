@@ -35,6 +35,16 @@ describe('wordMemory / reviewWords', () => {
     expect(reviewWords([{ word: 'sun', correct: true, at: day(0) }], day(0))).toEqual([])
     expect(reviewWords([{ word: 'sun', correct: true, at: day(0) }], day(60)).map(m => m.word)).toEqual(['sun'])
   })
+  it('remembers that a word was once known even after it fades (cumulative, never shrinks with rest)', () => {
+    const twice: WordEvidence[] = [{ word: 'sun', correct: true, at: day(0) }, { word: 'sun', correct: true, at: day(1) }]
+    const fresh = wordMemory(twice, day(1)).get('sun')!
+    expect(fresh.everKnown).toBe(true)
+    const rested = wordMemory(twice, day(120)).get('sun')!
+    expect(rested.retrievability).toBeLessThan(0.9)
+    expect(rested.everKnown).toBe(true)
+    expect(wordMemory([{ word: 'sun', correct: true, at: day(0) }], day(1)).get('sun')!.everKnown).toBe(false)
+    expect(wordMemory([{ word: 'sun', correct: false, at: day(0) }, { word: 'sun', correct: false, at: day(1) }], day(1)).get('sun')!.everKnown).toBe(false)
+  })
   it('is deterministic and respects the limit', () => {
     const many = ['a', 'b', 'c', 'd'].map(w => ({ word: w, correct: false, at: day(0) }))
     expect(reviewWords(many, day(5), 2)).toEqual(reviewWords(many, day(5), 2))

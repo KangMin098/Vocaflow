@@ -5,6 +5,7 @@
 
 import { DRAGON_STAGES, dragonNext, dragonStage } from './dragon'
 import type { PlayGrowth, Skill } from './growth'
+import { learnedCount } from './growth'
 import type { SfxName } from './sfx'
 
 export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko' | 'nova' | 'sera' | 'jun' | 'mina' | 'doha' | 'ara' | 'rio'
@@ -93,7 +94,7 @@ export function companionState(companion: Companion, growth: PlayGrowth, levelOr
     return { companion, stage, trained: skill.total, next, today: skill.today, progress: next === null ? 1 : 0 } // 드래곤은 조건이 여럿이라 막대 대신 남은 조건 문장만 보인다
   }
   if (companion.measure === 'words') {
-    const known = growth.words.known
+    const known = learnedCount(growth)
     const stage = WORD_COMPANION_STAGE_AT.filter(at => known >= at).length
     const nextAt = WORD_COMPANION_STAGE_AT[stage]
     const next = nextAt === undefined ? null : stage === 0 ? '낱말 1개를 기억하면 알을 받아요' : `낱말 ${nextAt - known}개 더 기억하기`

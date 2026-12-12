@@ -21,15 +21,24 @@ export const SKILL_OF: Readonly<Record<string, Skill>> = {
 export const WORD_MILESTONES = [10, 30, 60, 100, 150, 200, 300, 450, 600] as const
 
 export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date }
-export interface GrowthMemory { retrievability: number; reviews: number }
+/** everKnown 이 없으면(기기 계산 등) 지금 기억 기준만 본다. */
+export interface GrowthMemory { retrievability: number; reviews: number; everKnown?: boolean }
 
 export interface SkillGrowth { total: number; today: number; week: number }
 export interface PlayGrowth {
   skills: Record<Skill, SkillGrowth>
-  /** 기억하는 낱말: 두 번 넘게 만나 지금 떠올릴 가능성 90% 이상(FSRS). 만난 낱말과 따로 센다. */
-  words: { known: number; met: number; next: number; previous: number }
+  /**
+   * known: 지금 기억하는 낱말(두 번 넘게 만나 지금 떠올릴 가능성 90% 이상, FSRS) — 쉬면 줄 수 있다. 「다시 만나기」 판단용.
+   * learned: 한 번이라도 기억 기준을 넘은 낱말(누적) — 쉬어도 줄지 않는다. 금화·해금·전시·사다리 등 보상은 모두 이 값을 쓴다.
+   * fading: learned 중 지금은 흐려진 낱말 수(learned − known, 0 이상) — 잃은 것이 아니라 「다시 만날 낱말」.
+   * next/previous: learned 기준 낱말 사다리.
+   */
+  words: { known: number; learned?: number; fading?: number; met: number; next: number; previous: number }
   /** 듣기 첫 시도 정답률(도움 없이 한 번에) — 이번 주와 지난 주. 응답이 5개 미만이면 null(재지 않는다). */
   listening: { week: number | null; lastWeek: number | null }
+  /** 읽기 첫 시도 정답률(읽기 활동 중 정답이 있는 응답 — 문장·낱말 고르기 등, 도움 없이 한 번에) — 이번 주와 지난 주.
+   * 듣기와 같은 방식: 응답이 5개 미만이면 null(재지 않는다). 옛 저장값에는 없을 수 있다. */
+  reading?: { week: number | null; lastWeek: number | null }
   /** 학습한 날(이번 주 월~일 중). 연속 일수가 아니다 — 끊겨도 잃지 않는다. */
   daysThisWeek: number
   /** 최근 4주 추이(오래된 주 → 이번 주): 기능별 활동 수와 듣기 첫 시도 정답률(5개 미만 null). */
@@ -38,6 +47,8 @@ export interface PlayGrowth {
   playDays?: number
   /** 기억하는 낱말 목록(words.known 과 같은 기준, 소문자·가나다순). 서버 기록에서 왔을 때만 있다 — 낱말 박물관 전시용. */
   knownWords?: string[]
+  /** 한 번이라도 기억한 낱말 목록(learned 기준, 소문자·정렬). 서버 기록에서 왔을 때만 있다. */
+  learnedWords?: string[]
 }
 export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null }
 
@@ -45,9 +56,17 @@ const DAY = 86400000
 const KNOWN_RETRIEVABILITY = 0.9
 /** 「기억하는 낱말」 기준 한 곳: 두 번 넘게 만나 지금 떠올릴 가능성 90% 이상. */
 export const isKnownMemory = (item: GrowthMemory): boolean => item.reviews >= 2 && item.retrievability >= KNOWN_RETRIEVABILITY
+/** 「한 번이라도 기억한 낱말」 기준: 지금 기억하거나, 기억 기준을 넘은 적이 있다. */
+export const isLearnedMemory = (item: GrowthMemory): boolean => isKnownMemory(item) || item.everKnown === true
+/** 보상·해금이 읽는 누적 기억 낱말 수. 옛 저장값(learned 없음)은 known 으로 대신한다. */
+export const learnedCount = (growth: Pick<PlayGrowth, 'words'>): number => Math.max(0, Math.floor(growth.words.learned ?? growth.words.known ?? 0))
 /** 기억하는 낱말 목록(소문자, 중복 없음, 정렬) — words.known 과 같은 기준. */
 export function knownWordList(memory: readonly (GrowthMemory & { word: string })[]): string[] {
   return [...new Set(memory.filter(isKnownMemory).map(item => item.word.trim().toLowerCase()).filter(Boolean))].sort()
+}
+/** 한 번이라도 기억한 낱말 목록(소문자, 중복 없음, 정렬) — words.learned 와 같은 기준. */
+export function learnedWordList(memory: readonly (GrowthMemory & { word: string })[]): string[] {
+  return [...new Set(memory.filter(isLearnedMemory).map(item => item.word.trim().toLowerCase()).filter(Boolean))].sort()
 }
 export const TREND_WEEKS = 4
 
@@ -64,6 +83,7 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
   const days = new Set<number>()
   const allDays = new Set<number>()
   const listenTries = { week: [0, 0], lastWeek: [0, 0] }
+  const readTries = { week: [0, 0], lastWeek: [0, 0] }
   const weeks = Array.from({ length: TREND_WEEKS }, (_, i) => ({ start: weekStart - 7 * (TREND_WEEKS - 1 - i), skills: { listen: 0, speak: 0, read: 0, write: 0 } as Record<Skill, number>, tries: [0, 0] }))
   for (const receipt of receipts) {
     const day = seoulDay(receipt.at)
@@ -77,19 +97,23 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
     if (day >= weekStart) { growth.week++; days.add(day) }
     const bucketWeek = weeks.find(item => day >= item.start && day < item.start + 7)
     if (bucketWeek) { bucketWeek.skills[skill]++; if (skill === 'listen' && receipt.correct !== null) { bucketWeek.tries[1]++; if (receipt.correct && !receipt.assisted) bucketWeek.tries[0]++ } }
-    if (skill === 'listen' && receipt.correct !== null) {
-      const bucket = day >= weekStart ? listenTries.week : day >= weekStart - 7 ? listenTries.lastWeek : null
+    // 첫 시도 정답률: 듣기·읽기 중 정답이 있는 응답(correct 가 참/거짓)만 센다 — 그림책 넘기기처럼 정답이 없는 활동은 빠진다
+    const tries = skill === 'listen' ? listenTries : skill === 'read' ? readTries : null
+    if (tries && receipt.correct !== null) {
+      const bucket = day >= weekStart ? tries.week : day >= weekStart - 7 ? tries.lastWeek : null
       if (bucket) { bucket[1]++; if (receipt.correct && !receipt.assisted) bucket[0]++ }
     }
   }
   const known = memory.filter(isKnownMemory).length
-  const next = WORD_MILESTONES.find(mark => mark > known) ?? WORD_MILESTONES[WORD_MILESTONES.length - 1]
-  const previous = [...WORD_MILESTONES].reverse().find(mark => mark <= known) ?? 0
+  const learned = memory.filter(isLearnedMemory).length
+  const next = WORD_MILESTONES.find(mark => mark > learned) ?? WORD_MILESTONES[WORD_MILESTONES.length - 1]
+  const previous = [...WORD_MILESTONES].reverse().find(mark => mark <= learned) ?? 0
   const rate = ([right, all]: number[]) => (all >= 5 ? Math.round((right / all) * 100) : null)
   return {
     skills,
-    words: { known, met: memory.length, next, previous },
+    words: { known, learned, fading: Math.max(0, learned - known), met: memory.length, next, previous },
     listening: { week: rate(listenTries.week), lastWeek: rate(listenTries.lastWeek) },
+    reading: { week: rate(readTries.week), lastWeek: rate(readTries.lastWeek) },
     daysThisWeek: days.size,
     weeks: weeks.map(item => ({ start: item.start, skills: item.skills, listening: rate(item.tries) })),
     playDays: allDays.size,
@@ -181,18 +205,20 @@ export function treeNext(growth: PlayGrowth): TreeNext {
   return { stage, nextAt, percent, toGo, listenGate }
 }
 
-/** 「어제보다 기억 낱말 +N」: 기기에 둔 {day, known, base}로 오늘의 기준(어제까지 마지막으로 본 수)을 잡는다. 기준이 없으면 null. */
+/** 「어제보다 기억 낱말 +N」: 기기에 둔 {day, known, base}로 오늘의 기준(어제까지 마지막으로 본 수)을 잡는다. 기준이 없으면 null.
+ * count 는 한 번이라도 기억한 낱말 수(learnedCount) — 쉬어도 줄지 않는 값이다. 저장 칸 이름 known 은 옛 기록과 같은 모양을 지키려고 둔다.
+ * 다른 기기·옛 기록 때문에 기준이 더 커도 「-N」은 만들지 않는다(늘어난 만큼만, 아니면 0). */
 export interface WordsSeen { day: number; known: number; base: number | null }
-export function wordsSinceYesterday(seen: WordsSeen | null, known: number, today: number): { next: WordsSeen; gain: number | null } {
-  if (!seen || !Number.isFinite(seen.day) || !Number.isFinite(seen.known)) return { next: { day: today, known, base: null }, gain: null }
+export function wordsSinceYesterday(seen: WordsSeen | null, count: number, today: number): { next: WordsSeen; gain: number | null } {
+  if (!seen || !Number.isFinite(seen.day) || !Number.isFinite(seen.known)) return { next: { day: today, known: count, base: null }, gain: null }
   const base = seen.day < today ? seen.known : seen.base
-  return { next: { day: today, known, base }, gain: base === null ? null : known - base }
+  return { next: { day: today, known: count, base }, gain: base === null || !Number.isFinite(base) ? null : Math.max(0, count - base) }
 }
 
 /** 「기억한 낱말 N · 지난주보다 +M」: 같은 기록 방식을 주 단위로 — day 칸에 그 주 월요일(seoulWeekStart)을 둔다.
  * 기준 = 지난주(또는 그 전)에 마지막으로 본 기억 낱말 수. 이 기기에서 지난주를 본 적이 없으면 null(재지 않는다). */
-export function wordsSinceLastWeek(seen: WordsSeen | null, known: number, weekStart: number): { next: WordsSeen; gain: number | null } {
-  return wordsSinceYesterday(seen, known, weekStart)
+export function wordsSinceLastWeek(seen: WordsSeen | null, count: number, weekStart: number): { next: WordsSeen; gain: number | null } {
+  return wordsSinceYesterday(seen, count, weekStart)
 }
 
 /** 이번 주 · 지난주 놀이 횟수(네 가지를 모두 더한 실제 활동 수). 주별 기록이 두 주 미만이면 null. */

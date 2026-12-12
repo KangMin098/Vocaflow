@@ -235,3 +235,26 @@
   .play-market-flower-pop[data-cheer] { animation: play-market-fade 0.6s ease; }
   .play-market-pick:active, .play-market-shop:active { transform: none; }
 }
+
+/* 배움 가게 — 그림책 · 재주 수업 두 칸(넓으면 나란히). 연 것은 듣기 · 영어 · 뜻 보기 한 줄 */
+.play-market-learn { display: grid; gap: 10px; padding: 12px; border-radius: 14px; background: #fff; color: #3b2a1c; }
+.play-market-learn-grid { display: grid; gap: 10px; }
+@media (min-width: 700px) { .play-market-learn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.play-market-learn-card { display: grid; align-content: start; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 2px solid #b9d9c4; background: #f3faf5; color: #3b2a1c; }
+.play-market-learn-card[data-kind='lesson'] { border-color: #d8b56a; background: #fdf6e6; }
+.play-market-learn-head { display: flex; align-items: center; gap: 10px; }
+.play-market-learn-head h5 { margin: 0; font-size: 1rem; color: #3b2a1c; }
+.play-market-learn-head small { font-size: 0.85rem; color: #5c4632; font-variant-numeric: tabular-nums; }
+.play-market-learn-head .play-market-wish-art { color: #3f8a6a; }
+.play-market-learn-card[data-kind='lesson'] .play-market-wish-art { color: #8a5a3c; }
+.play-market-learn-next { display: grid; gap: 6px; }
+.play-market-good-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.play-market-good-line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 12px; background: #fff; }
+.play-market-good-line .play-market-listen { width: 44px; min-width: 44px; height: 44px; }
+.play-market-good-text { display: grid; gap: 2px; min-width: 0; }
+.play-market-good-text small { font-size: 0.8rem; color: #5c4632; }
+.play-market-good-en { font-family: Lora, Georgia, serif; font-size: 1.15rem; font-weight: 700; line-height: 1.3; color: #2b2118; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .play-market-good-line { grid-template-columns: auto minmax(0, 1fr); }
+  .play-market-good-line > .play-market-btn:last-child { grid-column: 2; justify-self: start; }
+}

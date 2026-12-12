@@ -5,7 +5,10 @@ import { DECORATIONS } from '../decorations'
 import { CARE_ITEMS } from '../pet-care'
 import { FURNITURE } from '../home'
 import { SEEDS } from '../garden'
-import type { PlayGrowth } from '../growth'
+import { computeGrowth, type GrowthMemory, type GrowthReceipt, type PlayGrowth } from '../growth'
+import { EMPTY_HOME } from '../home'
+import { EMPTY_GARDEN } from '../garden'
+import { buyGood, EMPTY_MARKET, ledgerFromRecords, ledgerTotals, sellFlower, type LedgerRecords } from '../market'
 
 function growth(plays = 0, known = 0, playDays = 0): PlayGrowth {
   const s = (total: number) => ({ total, today: 0, week: 0 })
@@ -63,5 +66,40 @@ describe('금화 경제 균형 — 학습자 3유형', () => {
     const days = daysToAfford(mostExpensive)
     expect(days).toBeGreaterThanOrEqual(25)
     expect(days).toBeLessThanOrEqual(60)
+  })
+})
+
+describe('시간만 흐를 때 — 금화 잔액은 줄지 않는다', () => {
+  const DAY = 86_400_000
+  const now = new Date(Date.UTC(2026, 11, 12, 3))
+  const later = new Date(now.getTime() + 30 * DAY)
+  // 지난 열흘 동안 하루 6판(듣기·읽기) — 기록 자체는 그대로 둔다
+  const receipts: GrowthReceipt[] = Array.from({ length: 60 }, (_, i) => ({ kind: i % 2 ? 'listen-find' : 'read-pick', correct: true, assisted: false, at: new Date(now.getTime() - Math.floor(i / 6) * DAY) }))
+  const remembered: GrowthMemory[] = Array.from({ length: 25 }, () => ({ retrievability: 0.95, reviews: 3, everKnown: true }))
+  // 30일 뒤에는 복습을 안 해서 지금 기억 확률이 떨어졌다(쉬면 known 은 준다) — 한 번 기억한 사실(everKnown)은 그대로
+  const faded: GrowthMemory[] = remembered.map(item => ({ ...item, retrievability: 0.4 }))
+
+  it('같은 증거 + 30일 뒤: 번 금화가 같다(낱말 금화는 누적 기억 낱말 기준)', () => {
+    const today = computeGrowth(receipts, remembered, now)
+    const month = computeGrowth(receipts, faded, later)
+    expect(month.words.known).toBeLessThan(today.words.known)
+    expect(coinsEarned(month)).toEqual(coinsEarned(today))
+    expect(coinsEarned(today).total).toBeGreaterThan(0)
+  })
+
+  it('같은 증거 + 30일 뒤: 지갑(장부 잔액)이 같다 — 이번 주 칸이 지나가도 들어온·쓴 합은 그대로', () => {
+    const growthNow = computeGrowth(receipts, remembered, now)
+    const growthLater = computeGrowth(receipts, faded, later)
+    const garden = { ...EMPTY_GARDEN, vase: ['daisy' as const], paid: 6, refunded: 5, earned: 1, harvests: 1 }
+    const market = buyGood(sellFlower(EMPTY_MARKET, garden, 'daisy'), 'story-1', 1_000)
+    const day = Math.floor(now.getTime() / DAY)
+    const base: Omit<LedgerRecords, 'growth' | 'today'> = {
+      bought: ['star-lamp'], paid: {}, care: [{ item: 'cookie', day }, { item: 'ball', day: day - 3 }], careFolded: 15, home: EMPTY_HOME, garden, market, claims: [],
+    }
+    const before = ledgerTotals(ledgerFromRecords({ ...base, growth: growthNow, today: day }))
+    const after = ledgerTotals(ledgerFromRecords({ ...base, growth: growthLater, today: day + 30 }))
+    expect(after).toEqual(before)
+    // 지갑 정본 식: 돌봄(5 + 10 + 접힌 15) + 정원 순지출(6 − 5) − 수확 이득 1 − 장터 순수입(판 데이지 1 − 그림책 40)
+    expect(after.balance).toBe(coinBalance(growthLater, ['star-lamp'], 5 + 10 + 15 + (6 - 5) - 1 - (1 - 40)))
   })
 })

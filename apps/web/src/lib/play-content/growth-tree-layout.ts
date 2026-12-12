@@ -3,7 +3,7 @@
 // - 가지 4개(듣기·말하기·읽기·쓰기): 활동 총횟수가 늘면 가지가 길어지고 잎이 늘어난다(로그 증가 — 초반에 빨리 자라 보이고 끝없이 커지지 않는다).
 // - 오늘 한 만큼의 잎은 「새 잎」으로 표시돼 돋아나는 움직임을 받는다.
 // - 열매: 넘은 낱말 이정표(10·30·…·600) 하나마다 금빛 열매 하나.
-import { SKILLS, WORD_MILESTONES, type PlayGrowth, type Skill } from './growth'
+import { SKILLS, WORD_MILESTONES, type PlayGrowth, type Skill, learnedCount } from './growth'
 
 export interface TreePoint { x: number; y: number }
 export interface TreeLeaf extends TreePoint { angle: number; fresh: boolean; delay: number }
@@ -50,7 +50,7 @@ export function treeLayout(growth: PlayGrowth): TreeLayout {
     })
     return { skill, path: `M${FORK.x} ${FORK.y} Q${r1(bend.x)} ${r1(bend.y)} ${r1(tip.x)} ${r1(tip.y)}`, tip: { x: r1(tip.x), y: r1(tip.y) }, leaves, reach }
   })
-  const passed = WORD_MILESTONES.filter(mark => growth.words.known >= mark).length
+  const passed = WORD_MILESTONES.filter(mark => learnedCount(growth) >= mark).length
   const fruits = Array.from({ length: passed }, (_, i): TreePoint => {
     const branch = branches[i % branches.length]
     const t = 0.55 + 0.4 * jitter(i * 7 + 3)

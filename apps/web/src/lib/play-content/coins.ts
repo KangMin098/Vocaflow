@@ -5,6 +5,7 @@
 
 import { DECORATIONS, decorationStates, type DecorationId, type DecorationTier } from './decorations'
 import type { PlayGrowth } from './growth'
+import { learnedCount } from './growth'
 
 // 균형(economy 테스트): 보통 학습자(하루 놀이 6·낱말 3)는 하루 11 — 1주 77(1단계 장식+간식),
 // 가장 비싼 아이템(300)은 약 28일. 예전 값(1·2·5 → 하루 17)은 18일 만에 전설 아이템이 열려 목표가 너무 빨리 끝났다.
@@ -17,7 +18,7 @@ export interface CoinBreakdown { plays: number; words: number; days: number; tot
 /** 지금까지 번 금화(기록에서 계산) */
 export function coinsEarned(growth: PlayGrowth): CoinBreakdown {
   const plays = (growth.skills.listen.total + growth.skills.speak.total + growth.skills.read.total + growth.skills.write.total) * COIN_RULES.play
-  const words = growth.words.known * COIN_RULES.word
+  const words = learnedCount(growth) * COIN_RULES.word
   const days = (growth.playDays ?? 0) * COIN_RULES.day
   return { plays, words, days, total: plays + words + days }
 }

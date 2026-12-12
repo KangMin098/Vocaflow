@@ -6,7 +6,8 @@ import { VOCAFLOW_DEFAULT_PARAMS } from '@/lib/srs/fsrs'
 import type { KidsActivity } from '@/components/kids/contracts'
 
 export type WordEvidence = { word: string; correct: boolean; at: Date }
-export type WordMemory = { word: string; retrievability: number; due: Date; reviews: number; lapses: number }
+/** everKnown: 한 번이라도 「기억」 기준(두 번 넘게 만나 맞힌 그 순간 떠올릴 가능성 90% 이상)을 넘은 적이 있다 — 쉬어도 꺼지지 않는 누적 기억. */
+export type WordMemory = { word: string; retrievability: number; due: Date; reviews: number; lapses: number; everKnown: boolean }
 
 /** 첫 응답이 그 낱말을 아는지 직접 보여 주는 활동만. 소리 비교·대소문자는 낱말 기억이 아니다. */
 export function scoredWords(activity: KidsActivity): string[] {
@@ -35,13 +36,20 @@ const scheduler = fsrs(generatorParameters({ ...VOCAFLOW_DEFAULT_PARAMS, enable_
 
 export function wordMemory(evidence: readonly WordEvidence[], now: Date): Map<string, WordMemory> {
   const cards = new Map<string, Card>()
+  const ever = new Set<string>()
   for (const item of [...evidence].sort((a, b) => a.at.getTime() - b.at.getTime())) {
     if (item.at.getTime() > now.getTime()) continue
     const card: Card = cards.get(item.word) ?? (createEmptyCard(item.at) as Card)
-    cards.set(item.word, scheduler.next(card, item.at, item.correct ? Rating.Good : Rating.Again).card)
+    const next = scheduler.next(card, item.at, item.correct ? Rating.Good : Rating.Again).card
+    cards.set(item.word, next)
+    // 맞힌 바로 그 순간은 떠올릴 가능성이 1 이다 → 두 번 넘게 만났으면 그때 「기억」 기준을 넘었다.
+    if (item.correct && next.reps >= 2) ever.add(item.word)
   }
   const result = new Map<string, WordMemory>()
-  for (const [word, card] of cards) result.set(word, { word, retrievability: scheduler.get_retrievability(card, now, false), due: card.due, reviews: card.reps, lapses: card.lapses })
+  for (const [word, card] of cards) {
+    const retrievability = scheduler.get_retrievability(card, now, false)
+    result.set(word, { word, retrievability, due: card.due, reviews: card.reps, lapses: card.lapses, everKnown: ever.has(word) })
+  }
   return result
 }
 

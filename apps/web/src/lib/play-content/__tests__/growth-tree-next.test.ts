@@ -49,4 +49,10 @@ describe('words since yesterday', () => {
     expect(nextDay.gain).toBe(3)
     expect(wordsSinceYesterday(nextDay.next, 17, 101).gain).toBe(5)
   })
+  it('never shows a minus — a smaller count than the baseline reads as 0, not a loss', () => {
+    const yesterday = wordsSinceYesterday({ day: 100, known: 30, base: null }, 30, 101)
+    expect(yesterday.gain).toBe(0)
+    expect(wordsSinceYesterday(yesterday.next, 26, 101).gain).toBe(0)
+    expect(wordsSinceYesterday({ day: 100, known: 30, base: null }, 34, 101).gain).toBe(4)
+  })
 })

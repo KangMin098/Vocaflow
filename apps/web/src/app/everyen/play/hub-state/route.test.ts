@@ -85,6 +85,26 @@ describe('Play hub state route', () => {
     expect((await put({ childId, expectedRevision: 0, state: {} }, { origin: 'https://elsewhere.test' })).status).toBe(403)
     expect((await put({ childId, expectedRevision: 0, state: {} }, { 'content-type': 'text/plain' })).status).toBe(415)
   })
+  it('answers an over-limit but well-formed state with 413 and the measured size, without writing', async () => {
+    const state = { 'everyen-play-home:*': 'x'.repeat(60_000), 'everyen-play-museum:*': 'y'.repeat(40_000) }
+    const response = await put({ childId, expectedRevision: 0, state })
+    expect(response.status).toBe(413)
+    expect(await response.json()).toMatchObject({ tooLarge: true, limit: 90_000, size: 100_000 + 'everyen-play-home:*'.length + 'everyen-play-museum:*'.length })
+    expect(db.inserts).toHaveLength(0)
+    // 모양이 틀린 큰 상태는 여전히 400(고장)이다
+    expect((await put({ childId, expectedRevision: 0, state: { 'bad-key': 'x'.repeat(95_000) } })).status).toBe(400)
+  })
+  it('accepts a Korean state under the character limit even when its UTF-8 body is far larger than 128 KiB', async () => {
+    const state = { 'everyen-play-home:*': JSON.stringify({ note: '한'.repeat(60_000) }) }
+    expect(new TextEncoder().encode(JSON.stringify({ childId, expectedRevision: 0, state })).length).toBeGreaterThan(131_072)
+    expect((await put({ childId, expectedRevision: 0, state })).status).toBe(200)
+    expect(db.inserts).toHaveLength(1)
+  })
+  it('still checks ownership before writing a valid state', async () => {
+    owned.ok = false
+    expect((await put({ childId, expectedRevision: 0, state: { 'everyen-play-paid:*': '{}' } })).status).toBe(403)
+    expect(db.inserts).toHaveLength(0)
+  })
   it('rejects bad GET queries', async () => {
     expect((await route.GET(new Request(`${url}?childId=nope`))).status).toBe(400)
     expect((await route.GET(new Request(`${url}?childId=${childId}&x=1`))).status).toBe(400)

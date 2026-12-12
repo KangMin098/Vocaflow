@@ -1,11 +1,12 @@
 // apps/web/src/components/kids/PlayMarket.tsx
 'use client'
 // 장터(한 곳 상점): 부엉이 주문서(사흘짜리 큰 주문 + 지금 가진 것으로 채우는 쉬운 주문 — 영어로 듣고 납품) · 오늘의 가판대(바로 사기) ·
-// 동료·집·정원 상점 바로가기 · 꽃·기념품 팔기와 선물 · 저금 목표(작은 목표 · 큰 목표) · 금화 장부(맨 위 한 문장 요약 + 들어온 합 − 쓴 합 = 지금 금화).
+// 동료·집·정원 상점 바로가기 · 꽃·기념품 팔기와 선물 · 배움 가게(영어 그림책 한 쪽 · 동료 재주 수업 — 연 것은 듣고 읽는다) ·
+// 저금 목표(작은 목표 · 큰 목표 — 늘 아직 못 산 가장 가까운 것을 추천) · 금화 장부(맨 위 한 문장 요약 + 들어온 합 − 쓴 합 = 지금 금화).
 // 규칙은 lib/play-content/market.ts(순수 함수). 판 금화·주문서 금화는 지갑의 수입 marketEarned 로 더해진다(PlayCompanions useOtherSpent 에서 뺀다).
 // 가판대 구매는 동료 금화 상점과 같은 보관함(everyen-play-bought)에 정가로 기록한다 — 낸 값 기록이 없으면 지갑이 정가로 센다.
 import { iga } from '@/lib/play-content/josa'
-import { Check, Heart, Pin, ShoppingBag, Volume2 } from 'lucide-react'
+import { BookOpen, Check, GraduationCap, Heart, Pin, ShoppingBag, Volume2 } from 'lucide-react'
 import { useId, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { DECORATIONS, type DecorationId } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
@@ -18,6 +19,7 @@ import { cleanTrip, EMPTY_TRIP, SOUVENIR_PRICE, type TripState } from '@/lib/pla
 import { cleanPaid, weeklySale, weekOfDay } from '@/lib/play-content/shop-rotation'
 import { BIG_GOAL_MIN, checkOrder, clearGoal, daysToGoal, deliverOrder, easyOrder, goalChoices, goalPool, goalPrice, goalProgress, goalSlotOf, GROWTH_TAB_EVENT, ledgerFromRecords, ledgerHeadline, ledgerSide, ledgerSum, ledgerTotals, orderDaysLeft, orderFromRecord, orderRecord, owlGreeting, owlOrder, recommendGoal, setGoal, type CoinLedger, type GoalItem, type GoalSlot, type OrderCheck, type OwlOrder, type ShopTab } from '@/lib/play-content/market'
 import { dailyPick, flowersLeft, giftFlower, giftMoodToday, sellFlower, sellSouvenir, souvenirsLeft, type MarketState } from '@/lib/play-content/market'
+import { buyGood, goodOf, GOOD_KINDS, nextGoods, ownedGoods, STORY_PAGES, TRICK_LESSONS, type GoodKind, type MarketGood } from '@/lib/play-content/market'
 import { dayNumber } from '@/lib/play-content/pet-care'
 import { sfx } from '@/lib/play-content/sfx'
 import { speakEnglish } from '@/lib/play-content/speak'
@@ -136,16 +138,21 @@ function LedgerHeadlineBox({ ledger }: { ledger: CoinLedger }) {
 
 /** 목표 물건 그림 — 꾸미기는 원화 컴포넌트, 가구는 집 원화 */
 function GoalArt({ item }: { item: GoalItem }) {
+  if (item.kind === 'good') return <GoodIcon kind={goodOf(item.id)?.kind ?? 'page'} />
   // eslint-disable-next-line @next/next/no-img-element
   return item.kind === 'decor' ? <DecorArt id={item.id as DecorationId} /> : <img src={homeItemArt(item.id as Parameters<typeof homeItemArt>[0])} alt="" aria-hidden="true" draggable={false} />
 }
 
-/** empty: 이 칸에 고를 물건이 하나도 안 남았을 때만. 남았는데 지금 금화로 다 살 수 있으면(부엉이 추천 없음) AFFORD_ALL */
+/** 배움 가게 상품 그림 — 그림책은 펼친 책, 재주 수업은 학사모(꾸밈 아이콘 · 글로도 이름을 적는다) */
+function GoodIcon({ kind, size = 30 }: { kind: GoodKind; size?: number }) {
+  return kind === 'page' ? <BookOpen size={size} aria-hidden="true" /> : <GraduationCap size={size} aria-hidden="true" />
+}
+
+/** empty: 이 칸에 고를 물건이 하나도 안 남았을 때만(남아 있으면 부엉이가 늘 가장 가까운 것을 추천한다) */
 const GOAL_TEXT: Record<GoalSlot, { title: string; sub: string; empty: string }> = {
   small: { title: '작은 목표', sub: `금화 ${BIG_GOAL_MIN}개 아래 · 며칠이면 모여요`, empty: '작은 목표로 고를 물건을 모두 모았어요.' },
   big: { title: '큰 목표', sub: `금화 ${BIG_GOAL_MIN}개부터 · 오래 모아요`, empty: '큰 목표로 고를 물건을 모두 모았어요.' },
 }
-const AFFORD_ALL = '지금 금화로 모두 살 수 있어서 부엉이 추천은 없어요. 아래에서 직접 골라요.'
 
 /** 저금 목표 한 칸 — 고른 목표(없으면 부엉이 추천)의 진척 막대 · 약 N일 · 다음 할 일, 아래에 고르기 칩 */
 function GoalCard({ slot, chosen, suggested, choices, balance, perDay, ready, onPick, onClear }: {
@@ -163,7 +170,7 @@ function GoalCard({ slot, chosen, suggested, choices, balance, perDay, ready, on
       <h5 className="break-keep">{text.title}</h5>
       <small className="break-keep">{text.sub}</small>
     </div>
-    {!chosen && suggested && <p className="play-market-suggest break-keep"><b>부엉이 추천</b> 조금만 더 모으면 살 수 있어요.</p>}
+    {!chosen && suggested && <p className="play-market-suggest break-keep"><b>부엉이 추천</b> {progress?.ready ? '지금 바로 살 수 있어요.' : '조금만 더 모으면 살 수 있어요.'}</p>}
     {shown && progress ? <div className="play-market-goal-body">
       <span className="play-market-wish-art"><GoalArt item={shown} /></span>
       <div className="play-market-goal-info">
@@ -176,7 +183,7 @@ function GoalCard({ slot, chosen, suggested, choices, balance, perDay, ready, on
         </div>
         <p className="play-market-note break-keep">{days === 0 ? '금화를 벌써 다 모았어요!' : days === null ? '놀이를 하면 금화가 모여요.' : `금화 ${progress.left}개 더 · 하루 ${perDay}개쯤이면 약 ${days}일`}</p>
       </div>
-    </div> : <p className="play-market-note break-keep">{choices.length ? AFFORD_ALL : text.empty}</p>}
+    </div> : <p className="play-market-note break-keep">{text.empty}</p>}
     {shown && <div className="play-market-goal-actions">
       {chosen
         ? <>
@@ -300,7 +307,6 @@ function OwlOrderCard({ order, delivered, daysLeft, left, souvenirs, souvenirNam
         {feedback?.result === 'not-enough' && <button type="button" className="play-market-btn" onClick={() => goTab(order.kind === 'flower' ? 'garden' : 'trip')}>
           <span className="break-keep">{order.kind === 'flower' ? (main && daysLeft > 1 ? `정원에서 기르기 · ${daysLeft}일 남음` : '정원에서 기르기') : '탐험 가기'}</span>
         </button>}
-        {order.kind === 'souvenir' && !souvenirs.length && <button type="button" className="play-market-btn" onClick={() => goTab('trip')}><span className="break-keep">탐험 가기</span></button>}
       </div>
     </>}
   </article>
@@ -315,12 +321,81 @@ function EasyOrderEmpty() {
         <small className="break-keep">지금 가진 것으로 채워요</small>
       </div>
     </div>
-    <p className="play-market-note break-keep">꽃이나 기념품이 하나 생기면 부엉이가 쉬운 주문을 보내요.</p>
-    <div className="play-market-make-go">
-      <button type="button" className="play-market-btn" onClick={() => goTab('garden')}><span className="break-keep">정원 가기</span></button>
-      <button type="button" className="play-market-btn" onClick={() => goTab('trip')}><span className="break-keep">탐험 가기</span></button>
-    </div>
+    <p className="play-market-note break-keep">꽃이나 기념품이 하나 생기면 부엉이가 쉬운 주문을 보내요. 정원·탐험 가는 길은 아래 「팔 것 만들기」에 있어요.</p>
   </article>
+}
+
+const GOOD_TEXT: Record<GoodKind, { title: string; total: number; done: string; open: string }> = {
+  page: { title: '영어 그림책 「부엉이의 작은 장터」', total: STORY_PAGES.length, done: '그림책을 끝까지 다 열었어요.', open: '연 쪽' },
+  lesson: { title: '동료 문장 수업', total: TRICK_LESSONS.length, done: '문장 수업을 모두 마쳤어요.', open: '배운 문장' },
+}
+
+/** 연 상품 한 줄 — 영어를 듣고 읽고, 뜻은 눌러야 보인다(먼저 영어로 떠올려 보게) */
+function GoodLine({ good }: { good: MarketGood }) {
+  const [meaning, setMeaning] = useState(false)
+  const meaningId = useId()
+  return <li className="play-market-good-line">
+    <button type="button" className="play-market-btn play-market-listen" onClick={() => { speakEnglish(good.english); sfx('tap') }} aria-label={`${good.name} 영어로 듣기: ${good.english}`}>
+      <Volume2 size={20} aria-hidden="true" />
+    </button>
+    <div className="play-market-good-text">
+      <small className="break-keep">{good.kind === 'page' ? `${good.step}쪽` : good.name}</small>
+      <p className="play-market-good-en" lang="en">{good.english}</p>
+      {meaning && <p id={meaningId} className="play-market-note break-keep">{good.korean}</p>}
+    </div>
+    <button type="button" className="play-market-btn" aria-expanded={meaning} aria-controls={meaning ? meaningId : undefined} onClick={() => { setMeaning(open => !open); sfx('tap') }}>
+      <span className="break-keep">{meaning ? '뜻 닫기' : '뜻 보기'}</span>
+    </button>
+  </li>
+}
+
+/**
+ * 배움 가게 — 모은 금화로 영어 그림책 다음 쪽 · 동료 재주 수업을 연다(정해진 순서 · 고정가 · 뽑기 없음).
+ * 연 것은 계속 남아 듣고 읽는다. 금화가 모자라면 몇 개 더인지 보여 주고 저금 목표로 정할 수 있다.
+ */
+function LearnShop({ market, balance, onBuy, onGoal }: { market: MarketState; balance: number; onBuy: (good: MarketGood) => void; onGoal: (good: MarketGood) => void }) {
+  const next = nextGoods(market)
+  const owned = ownedGoods(market)
+  return <section className="play-market-learn" aria-labelledby="play-market-learn-title">
+    <div className="play-market-goals-head">
+      <h4 id="play-market-learn-title" className="break-keep">배움 가게</h4>
+      <p className="play-market-note break-keep">모은 금화로 영어 그림책 한 쪽, 동료에게 가르칠 영어 재주를 열어요. 연 것은 언제든 다시 들어요.</p>
+    </div>
+    <div className="play-market-learn-grid">
+      {GOOD_KINDS.map(kind => {
+        const text = GOOD_TEXT[kind]
+        const good = next.find(item => item.kind === kind) ?? null
+        const mine = owned.filter(item => item.kind === kind)
+        const goalSlot = good ? goalSlotOf(good.price) : 'small'
+        const pinned = !!good && market.goals[goalSlot] === good.id
+        return <section key={kind} className="play-market-learn-card" data-kind={kind} aria-label={text.title}>
+          <div className="play-market-learn-head">
+            <span className="play-market-wish-art"><GoodIcon kind={kind} /></span>
+            <div className="play-market-goal-info">
+              <h5 className="break-keep">{text.title}</h5>
+              <small className="break-keep">{mine.length} / {text.total} 열었어요</small>
+            </div>
+          </div>
+          {good ? <div className="play-market-learn-next">
+            <p className="break-keep"><b>다음: {good.name}</b> <span className="play-market-price"><CoinMark size={14} />{good.price}<span className="sr-only">금화</span></span></p>
+            <div className="play-market-goal-actions">
+              <button type="button" className="play-market-btn play-market-btn-main" disabled={balance < good.price} onClick={() => onBuy(good)}
+                aria-label={balance >= good.price ? `${good.name} 금화 ${good.price}개로 열기` : `${good.name} — 금화 ${good.price - balance}개 더 모으면 열 수 있어요`}>
+                <ShoppingBag size={18} aria-hidden="true" /><span className="break-keep">{balance >= good.price ? '열기' : `${good.price - balance}개 더`}</span>
+              </button>
+              <button type="button" className="play-market-btn" aria-pressed={pinned} onClick={() => onGoal(good)}
+                aria-label={`${good.name} ${goalSlot === 'big' ? '큰' : '작은'} 목표로 ${pinned ? '풀기' : '정하기'}`}>
+                <Pin size={18} aria-hidden="true" /><span className="break-keep">{pinned ? '목표 풀기' : '목표로'}</span>
+              </button>
+            </div>
+          </div> : <p className="play-market-note break-keep">{text.done}</p>}
+          {mine.length > 0 && <ul className="play-market-good-list" aria-label={text.open}>
+            {mine.map(item => <GoodLine key={item.id} good={item} />)}
+          </ul>}
+        </section>
+      })}
+    </div>
+  </section>
 }
 
 /** 장터 패널: growth 로 지갑·상점을 계산하고, childId 로 저장소를 고르고, companionName 에게 꽃을 선물한다 */
@@ -336,6 +411,7 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
   const [arc, setArc] = useState<{ n: number; amount: number } | null>(null)
   const [cheer, setCheer] = useState<{ n: number; seed: SeedId } | null>(null)
   const [got, setGot] = useState<{ n: number; id: DecorationId } | null>(null)
+  const [opened, setOpened] = useState<{ n: number; good: MarketGood } | null>(null)
   const [hour] = useState(() => new Date().getHours())
   const [home] = useHome(childId)
   const careStore = useStored(childId ? `everyen-play-care:${childId}` : null, cleanCareStore, EMPTY_CARE)
@@ -357,6 +433,8 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
   const goalItems: GoalItem[] = [
     ...FURNITURE.filter(item => !home.owned.includes(item.id)).map(item => ({ id: item.id, name: item.name, price: item.price, kind: 'furniture' as const })),
     ...items.map(item => ({ id: item.id, name: NAME(item.id), price: item.price, kind: 'decor' as const })),
+    // 배움 가게는 다음에 열 것만(순서대로 연다) — 금화가 많아도 늘 다음 목표가 남는다
+    ...nextGoods(market).map(good => ({ id: good.id, name: good.name, price: good.price, kind: 'good' as const })),
   ]
   const perDay = economyProjection(LEARNER_PROFILES.typical, 1)
   const goalSlots = (['small', 'big'] as const).map(slot => {
@@ -368,7 +446,7 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
     }
   })
   const mood = companionName ? giftMoodToday(market, companionName, today) : 0
-  const order = owlOrder(today)
+  const order = owlOrder(today, souvenirs.length)
   const mainRecord = orderRecord(market, today, 'main')
   const easyRecord = orderRecord(market, today, 'easy')
   const easy = easyRecord ? null : easyOrder(today, left, souvenirs)
@@ -398,13 +476,23 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
     setGot(prev => ({ n: (prev?.n ?? 0) + 1, id }))
     sfx(`wear-${DECOR_BY_ID[id].tier}`)
   }
+  /** 배움 가게 상품 열기 — 그 종류의 다음 상품이고 금화가 충분할 때만(buyGood 이 확인) */
+  const purchaseGood = (good: MarketGood) => {
+    const next = buyGood(market, good.id, balance)
+    if (next === market) return
+    saveMarket(next)
+    setOpened(prev => ({ n: (prev?.n ?? 0) + 1, good }))
+    sfx('open')
+  }
   const checkDelivery = (target: OwlOrder) => (pick: { seed: SeedId; count: number } | { souvenir: number }): OrderCheck => {
     const result = checkOrder(market, garden, trips, target, pick)
     if (result === 'ok') earn(deliverOrder(market, garden, trips, target, pick), target.reward)
     return result
   }
   /** 다 모은 목표의 사기 — 꾸미기는 여기서 정가로(특가면 동료 상점), 가구는 집 상점에서 */
-  const goalReady = (item: GoalItem): ReactNode => item.kind === 'furniture'
+  const goalReady = (item: GoalItem): ReactNode => item.kind === 'good'
+    ? <button type="button" className="play-market-btn play-market-btn-main" onClick={() => { const good = goodOf(item.id); if (good) purchaseGood(good) }}><ShoppingBag size={18} aria-hidden="true" /><span className="break-keep">지금 열기</span></button>
+    : item.kind === 'furniture'
     ? <button type="button" className="play-market-btn play-market-btn-main" onClick={() => goTab('home')}><ShoppingBag size={18} aria-hidden="true" /><span className="break-keep">집 상점에서 사기</span></button>
     : onSale.has(item.id as DecorationId)
       ? <button type="button" className="play-market-btn" onClick={() => goTab('buddy')}><span className="break-keep">이번 주 특가 — 동료 상점에서 사기</span></button>
@@ -512,6 +600,12 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
         <button type="button" className="play-market-btn" onClick={() => goTab('trip')}><span className="break-keep">탐험 가기</span></button>
       </div>
     </div>}
+
+    <LearnShop market={market} balance={balance} onBuy={purchaseGood} onGoal={good => saveMarket(setGoal(market, good.id))} />
+    {opened && <p key={opened.n} className="play-market-got break-keep" role="status">
+      <span className="play-market-got-art"><GoodIcon kind={opened.good.kind} size={26} /></span>
+      <span><b>{opened.good.name}</b> 열었어요! 배움 가게에서 영어로 들어 봐요.</span>
+    </p>}
 
     <section className="play-market-goals" aria-labelledby="play-market-goals-title">
       <div className="play-market-goals-head">

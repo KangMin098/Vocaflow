@@ -5,7 +5,7 @@ import { Printer } from 'lucide-react'
 import type { KidsGuardianReport } from '@/app/kids/_data/rewards'
 import type { PlayReviewWeekItem } from '@/app/kids/_data/word-memory-server'
 import { track } from '@/lib/analytics/client'
-import { nextSkillToGrow, SKILLS, skillStage, type GrowthWeek, STAGE_NAMES, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { learnedCount, nextSkillToGrow, SKILLS, skillStage, type GrowthWeek, STAGE_NAMES, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import './play-weekly-report.css'
 
 /** 지난주 리포트 한 장: 영수증에서 계산한 수치만 쓰고, 기록이 없는 항목은 「기록 없음」으로 둔다(추정하지 않음). */
@@ -90,8 +90,25 @@ export function GrowthStages({ growth }: { growth: PlayGrowth }) {
       })}</tbody>
     </table>
     {growth.weeks && <GrowthTrend weeks={growth.weeks} />}
-    <p className="play-weekly-note">단계는 시험 레벨이 아니라 실제 활동 기록 단계예요. 듣기는 횟수만으로 「꽃」 단계에 오르지 않아요. 기억하는 낱말 {growth.words.known}개 · 다음 목표 {growth.words.next}개.</p>
+    {readingLine(growth) && <p className="play-weekly-reading">{readingLine(growth)}</p>}
+    <p className="play-weekly-note">단계는 시험 레벨이 아니라 실제 활동 기록 단계예요. 듣기는 횟수만으로 「꽃」 단계에 오르지 않아요. {wordsLine(growth)}</p>
   </>
+}
+
+/** 읽기 첫 시도 정답률 한 줄(도움 없이 첫 응답, 5번 미만이면 재지 않음). 이번 주·지난주 둘 다 없으면 null — 줄을 그리지 않는다. */
+export function readingLine(growth: Pick<PlayGrowth, 'reading'>): string | null {
+  const week = growth.reading?.week ?? null, lastWeek = growth.reading?.lastWeek ?? null
+  if (week === null && lastWeek === null) return null
+  const parts = [...(week !== null ? [`이번 주 ${week}%`] : []), ...(lastWeek !== null ? [`지난주 ${lastWeek}%`] : [])]
+  return `읽기 한 번에 맞힘(도움 없이 첫 응답): ${parts.join(' · ')}`
+}
+
+/** 낱말 한 줄: 보상·목표는 한 번이라도 기억한 낱말(쉬어도 줄지 않음) 기준, 지금 바로 떠올리는 수와 다시 만날 수를 함께 밝힌다. */
+export function wordsLine(growth: Pick<PlayGrowth, 'words'>): string {
+  const learned = learnedCount(growth), known = Math.max(0, Math.floor(growth.words.known))
+  const fading = Math.max(0, Math.floor(growth.words.fading ?? 0))
+  const detail = learned !== known ? `(지금 바로 떠올리는 낱말 ${known}개${fading > 0 ? ` · 다시 만날 낱말 ${fading}개` : ''})` : ''
+  return `기억한 낱말 ${learned}개${detail} · 다음 목표 ${growth.words.next}개.`
 }
 
 /** 최근 4주 추이: 주마다 기능별 활동 수(막대 + 숫자 — 색만으로 알리지 않음)와 듣기 첫 시도 정답률. */
