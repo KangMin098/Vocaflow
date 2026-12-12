@@ -12,6 +12,7 @@ import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillSt
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
 import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
+import { PlayHome } from './PlayHome'
 import { CompanionBook, CompanionPet, useCompanions, WeeklyBox, DayStampBook, SeasonQuest, CoinShop, PetCare } from './PlayCompanions'
 import type { CompanionState } from '@/lib/play-content/companions'
 import type { DecorationId } from '@/lib/play-content/decorations'
@@ -49,6 +50,7 @@ export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGr
     {childId && <GrowthCelebration childId={childId} growth={growth} levelOrder={levelOrder} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
     <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} />
+    <PlayHome growth={growth} childId={childId} companion={companions.active} />
     <PetCare growth={growth} childId={childId} companionName={companions.active?.companion.name} />
     <CoinShop growth={growth} childId={childId} />
     <SeasonQuest growth={growth} childId={childId} />

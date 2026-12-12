@@ -15,6 +15,7 @@ import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
 import { activeEvents } from '@/lib/play-content/seasons'
 import { COMPANION_PHRASES, phraseFor, type Phrase } from '@/lib/play-content/companion-phrases'
 import { coinBalance, coinsEarned, priceOf, shopItems } from '@/lib/play-content/coins'
+import { cleanHome, EMPTY_HOME, homeSpent, type HomeState } from '@/lib/play-content/home'
 import { CARE_ITEMS, careSpent, cleanCare, dayNumber, MOOD_NAMES, moodToday, type CareId, type CareRecord } from '@/lib/play-content/pet-care'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayBurst } from './PlayBurst'
@@ -74,6 +75,43 @@ function useCare(childId: string | undefined): [CareRecord[], (record: CareRecor
     for (const listener of grantListeners) listener()
   }
   return [list, add]
+}
+
+/** 집 상태 — 기기 저장 */
+const homeCache = new Map<string, { raw: string | null; home: HomeState }>()
+function readHome(childId: string | undefined): HomeState {
+  if (!childId) return EMPTY_HOME
+  const key = `everyen-play-home:${childId}`
+  let raw: string | null = null
+  try { raw = localStorage.getItem(key) } catch { /* 저장소 없음 */ }
+  const hit = homeCache.get(key)
+  if (hit && hit.raw === raw) return hit.home
+  let home = EMPTY_HOME
+  try { home = cleanHome(JSON.parse(raw ?? 'null')) } catch { /* 깨진 값 */ }
+  homeCache.set(key, { raw, home })
+  return home
+}
+export function useHome(childId: string | undefined): [HomeState, (next: HomeState) => void] {
+  const home = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readHome(childId), () => EMPTY_HOME)
+  const save = (next: HomeState) => {
+    if (!childId) return
+    try { localStorage.setItem(`everyen-play-home:${childId}`, JSON.stringify(next)) } catch { /* 저장소 없음 */ }
+    for (const listener of grantListeners) listener()
+  }
+  return [home, save]
+}
+
+/** 꾸미기 구매 외에 쓴 금화(돌봄 + 집) */
+function useOtherSpent(childId: string | undefined): number {
+  const [care] = useCare(childId)
+  const [home] = useHome(childId)
+  return careSpent(care) + homeSpent(home)
+}
+
+/** 지갑: 남은 금화(꾸미기·돌봄·집 지출 반영) */
+export function useWallet(growth: PlayGrowth, childId: string | undefined): number {
+  const [bought] = useGranted(childId, 'bought')
+  return coinBalance(growth, bought, useOtherSpent(childId))
 }
 
 /** 돌봄 반응 신호 — 돌봄 칸에서 주면 둥지의 동료가 받아서 먹기·놀기 반응을 한다 */
@@ -412,7 +450,7 @@ function useCountUp(to: number, from: number | null): number {
 }
 
 /** 금화 한 닢(그림 대신 CSS 원형 — 이모지 없음) */
-function CoinMark({ size = 22 }: { size?: number }) {
+export function CoinMark({ size = 22 }: { size?: number }) {
   return <i className="play-coin" style={{ width: size, height: size }} aria-hidden="true" />
 }
 
@@ -421,8 +459,7 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
   const [gifts] = useGranted(childId)
   const [events] = useGranted(childId, 'events')
   const [bought, buy] = useGranted(childId, 'bought')
-  const [care] = useCare(childId)
-  const cared = careSpent(care)
+  const cared = useOtherSpent(childId)
   const earned = coinsEarned(growth)
   const balance = coinBalance(growth, bought, cared)
   const [seen, setSeen] = useState<number | null>(null)
@@ -486,12 +523,11 @@ function CareArt({ id }: { id: CareId }) {
 
 /** 동료 돌보기: 금화로 간식·장난감을 주면 둥지의 동료가 받아 먹고 논다. 기분은 오늘 돌봄으로만 오르고 떨어지지 않는다. */
 export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth; childId?: string; companionName?: string }) {
-  const [bought] = useGranted(childId, 'bought')
   const [care, add] = useCare(childId)
+  const balance = useWallet(growth, childId)
   const [today] = useState(() => dayNumber(new Date()))
   const [given, setGiven] = useState<{ id: CareId; n: number } | null>(null)
   if (!childId || !companionName) return null
-  const balance = coinBalance(growth, bought, careSpent(care))
   const mood = moodToday(care, today)
   const give = (id: CareId, price: number) => {
     if (balance < price) return
