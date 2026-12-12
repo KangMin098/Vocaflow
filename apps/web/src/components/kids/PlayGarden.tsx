@@ -4,8 +4,9 @@
 // 다 자라면 거둬서 금화 일부를 돌려받고 꽃병에 꽃을 모은다(lib/play-content/garden.ts). 성장에 산입하지 않는다.
 // 정원 꾸미기 줄: 정원 아이템(place 'garden' — 깃발·울타리·연·트리·호박등)을 들어서 칸에 놓는다(떨어져 통통 튀는 모션).
 import { useState } from 'react'
-import { X } from 'lucide-react'
-import { daysToNext, GARDEN_STAGES, gardenBag, gardenDecor, harvest, pickGardenDecor, placeGardenDecor, plant, plotStage, RIPE_STAGE, SEEDS, seedOf, vaseCounts, type SeedId } from '@/lib/play-content/garden'
+import { Droplets, Star, X } from 'lucide-react'
+import { daysToNext, GARDEN_STAGES, gardenBag, gardenDecor, harvest, MAX_STARS, pickGardenDecor, placeGardenDecor, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, water, wateredCount, wateredToday, type SeedId } from '@/lib/play-content/garden'
+import { dayNumber } from '@/lib/play-content/pet-care'
 import { DECORATIONS, decorationsFor, type DecorationId } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { sfx } from '@/lib/play-content/sfx'
@@ -42,11 +43,27 @@ function FlowerMark({ seed }: { seed: SeedId }) {
   </svg>
 }
 
+/** 별 줄(색 + 개수 글자 — 색만으로 전하지 않는다) */
+function Stars({ n }: { n: number }) {
+  return <span className="play-garden-stars" aria-hidden="true">
+    {Array.from({ length: MAX_STARS }, (_, index) => <Star key={index} size={11} data-on={index < n || undefined} />)}
+  </span>
+}
+
+/** 물뿌리개(SVG) — 기울이며 물방울이 떨어진다 */
+function CanArt() {
+  return <svg className="play-garden-can" viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+    <path d="M10 10 h20 v16 a3 3 0 0 1 -3 3 h-14 a3 3 0 0 1 -3 -3z" fill="#5aa0d8" stroke="#2f6d9e" strokeWidth="1.5" />
+    <path d="M30 14 L42 6 l3 3 -13 11z" fill="#5aa0d8" stroke="#2f6d9e" strokeWidth="1.5" />
+    <path d="M14 10 q6 -8 12 0" fill="none" stroke="#2f6d9e" strokeWidth="2" />
+  </svg>
+}
+
 export function PlayGarden({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
   const [garden, save] = useGarden(childId)
   const wallet = useWallet(growth, childId)
   const [picked, setPicked] = useState<SeedId | null>(null)
-  const [popped, setPopped] = useState<{ plot: number; n: number; seed: SeedId } | null>(null)
+  const [popped, setPopped] = useState<{ plot: number; n: number; seed: SeedId; stars: number } | null>(null)
   const [sprouted, setSprouted] = useState<{ plot: number; n: number } | null>(null)
   const [gifts] = useGranted(childId)
   const [events] = useGranted(childId, 'events')
@@ -54,17 +71,28 @@ export function PlayGarden({ growth, childId }: { growth: PlayGrowth; childId?: 
   const owned = decorationsFor('garden', growth, [...gifts, ...events, ...bought])
   const [holding, setHolding] = useState<DecorationId | null>(null)
   const [dropped, setDropped] = useState<{ slot: number; n: number } | null>(null)
+  const [watering, setWatering] = useState<{ plot: number; n: number; scored: boolean } | null>(null)
+  const [day] = useState(() => dayNumber(new Date()))
   if (!childId) return null
+  const playedToday = (growth.skills.listen.today + growth.skills.speak.today + growth.skills.read.today + growth.skills.write.today) > 0
+  const tally = wateredCount(garden, day)
   const playDays = growth.playDays ?? 0
   // 지갑이 아직 정원 지출을 빼지 않는다면 여기서 뺀다(중복 차감 방지는 지갑 연결 때 정리)
   const balance = wallet
   const counts = vaseCounts(garden)
+  const best = vaseBestStars(garden)
+  const waterPlot = (index: number) => {
+    const next = water(garden, index, day, playedToday, playDays)
+    if (next === garden) return
+    save(next); sfx('water'); setPopped(null)
+    setWatering(prev => ({ plot: index, n: (prev?.n ?? 0) + 1, scored: playedToday }))
+  }
   const tapPlot = (index: number) => {
     const plot = garden.plots[index]
     if (plot) {
       if (plotStage(plot, playDays) < RIPE_STAGE) { sfx('rustle'); return }
-      save(harvest(garden, index, playDays))
-      setPopped(prev => ({ plot: index, n: (prev?.n ?? 0) + 1, seed: plot.seed })); sfx('coin')
+      save(harvest(garden, index, playDays)); setWatering(null)
+      setPopped(prev => ({ plot: index, n: (prev?.n ?? 0) + 1, seed: plot.seed, stars: plotStars(plot) })); sfx('coin')
       return
     }
     if (!picked || balance < seedOf(picked).price) return
@@ -84,24 +112,36 @@ export function PlayGarden({ growth, childId }: { growth: PlayGrowth; childId?: 
   }
   return <section className="play-garden" aria-labelledby="play-garden-title">
     <h3 id="play-garden-title" className="break-keep">나의 정원 <span className="play-garden-coins"><CoinMark size={16} />{balance}</span></h3>
+    <p className="play-garden-rhythm break-keep" data-done={(tally.planted > 0 && tally.watered === tally.planted) || undefined}>
+      <Droplets size={16} aria-hidden="true" /> 오늘 물 준 밭 {tally.watered}/{PLOT_COUNT}
+      <small>{tally.planted === 0 ? '씨앗을 심으면 물을 줄 수 있어요' : tally.watered === tally.planted ? '오늘 물은 넉넉해요. 내일 또 만나요' : playedToday ? '영어로 논 날 물을 주면 꽃 별이 늘어요' : '물은 언제 줘도 괜찮아요. 거른 날도 꽃은 그대로예요'}</small>
+    </p>
     <p className="play-garden-hint break-keep" role="status">
-      {popped ? `${seedOf(popped.seed).flower}을(를) 거뒀어요. 금화 ${seedOf(popped.seed).refund}개를 돌려받았어요` : picked ? `${seedOf(picked).name}을(를) 심을 빈 밭을 눌러요` : '씨앗을 골라 심으면, 영어로 논 날마다 쑥쑥 자라요. 시들지 않아요'}
+      {watering ? (watering.scored ? '물을 줬어요. 오늘 영어로 놀아서 꽃 별 점수가 올랐어요' : '물을 줬어요. 영어로 논 날 주면 꽃 별 점수가 올라요') : popped ? `${seedOf(popped.seed).flower}을(를) 별 ${popped.stars}개로 거뒀어요. 금화 ${seedOf(popped.seed).refund}개를 돌려받았어요` : picked ? `${seedOf(picked).name}을(를) 심을 빈 밭을 눌러요` : '씨앗을 골라 심으면, 영어로 논 날마다 쑥쑥 자라요. 시들지 않아요'}
     </p>
     <ol className="play-garden-plots" aria-label="밭 6칸">
       {garden.plots.map((plot, index) => {
         const stage = plot ? plotStage(plot, playDays) : -1
         const ripe = stage >= RIPE_STAGE
+        const stars = plot ? plotStars(plot) : 1
+        const done = wateredToday(plot, day)
         const label = plot
-          ? ripe ? `${index + 1}번 밭 ${seedOf(plot.seed).flower} 다 자랐어요 — 눌러서 거두기` : `${index + 1}번 밭 ${seedOf(plot.seed).flower} ${GARDEN_STAGES[stage]} — 논 날 ${daysToNext(plot, playDays)}일 더 지나면 자라요`
+          ? ripe ? `${index + 1}번 밭 ${seedOf(plot.seed).flower} 별 ${stars}개로 다 자랐어요 — 눌러서 거두기` : `${index + 1}번 밭 ${seedOf(plot.seed).flower} ${GARDEN_STAGES[stage]} 별 ${stars}개 — 논 날 ${daysToNext(plot, playDays)}일 더 지나면 자라요`
           : picked ? `${index + 1}번 빈 밭에 ${seedOf(picked).name} 심기` : `${index + 1}번 빈 밭`
-        return <li key={index}>
+        return <li key={index} className="play-garden-plot">
           <button type="button" onClick={() => tapPlot(index)} aria-label={label} data-ripe={ripe || undefined} data-empty={!plot || undefined}
             data-sprout={(sprouted?.plot === index) || undefined} key={sprouted?.plot === index ? `s${sprouted.n}` : 's'}>
             <span className="play-garden-soil" aria-hidden="true" />
             {plot && <PlantArt seed={plot.seed} stage={stage} />}
             {plot && !ripe && <small className="play-garden-stage break-keep" aria-hidden="true">{GARDEN_STAGES[stage]}</small>}
+            {plot && <span className="play-garden-plot-stars" aria-hidden="true"><Stars n={stars} /></span>}
+            {watering?.plot === index && <span className="play-garden-watering" key={`w${watering.n}`} aria-hidden="true"><CanArt /><i /><i /><i /></span>}
             {popped?.plot === index && <span className="play-garden-pop" key={popped.n} aria-hidden="true"><FlowerMark seed={popped.seed} /><b><CoinMark size={14} />+{seedOf(popped.seed).refund}</b></span>}
           </button>
+          {plot && !ripe && <button type="button" className="play-garden-water break-keep" onClick={() => waterPlot(index)} disabled={done}
+            aria-label={done ? `${index + 1}번 밭 오늘 물 줬어요` : `${index + 1}번 밭 ${seedOf(plot.seed).flower}에 물 주기`}>
+            <Droplets size={16} aria-hidden="true" />{done ? '촉촉해요' : '물 주기'}
+          </button>}
         </li>
       })}
     </ol>
@@ -140,7 +180,7 @@ export function PlayGarden({ growth, childId }: { growth: PlayGrowth; childId?: 
       <b className="break-keep">꽃병 <em>{garden.vase.length}송이</em></b>
       {garden.vase.length === 0
         ? <p className="break-keep">거둔 꽃이 여기에 모여요</p>
-        : <ul>{SEEDS.filter(seed => counts[seed.id] > 0).map(seed => <li key={seed.id} className="break-keep"><FlowerMark seed={seed.id} /> {seed.flower} {counts[seed.id]}</li>)}</ul>}
+        : <ul>{SEEDS.filter(seed => counts[seed.id] > 0).map(seed => <li key={seed.id} className="break-keep"><FlowerMark seed={seed.id} /> {seed.flower} {counts[seed.id]} <Stars n={best[seed.id]} /><span className="sr-only">가장 좋은 꽃 별 {best[seed.id]}개</span></li>)}</ul>}
     </div>
   </section>
 }

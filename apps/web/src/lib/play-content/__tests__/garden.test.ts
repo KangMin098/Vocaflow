@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/garden.test.ts
 import { describe, expect, it } from 'vitest'
-import { cleanGarden, daysToNext, EMPTY_GARDEN, gardenBag, gardenDecor, gardenSpent, pickGardenDecor, placeGardenDecor, harvest, plant, plotStage, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseCounts } from '../garden'
+import { cleanGarden, daysToNext, EMPTY_GARDEN, flowerSellPrice, gardenBag, gardenDecor, gardenSpent, pickGardenDecor, placeGardenDecor, harvest, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, vaseStarList, water, wateredCount, wateredToday } from '../garden'
 
 describe('garden', () => {
   it('has 6 seeds and 6 plots, refunds are partial', () => {
@@ -71,5 +71,65 @@ describe('정원 꾸미기 줄 — 정원 아이템만 놓는다', () => {
   it('옛 저장값(꾸미기 줄 없음)·깨진 값도 4칸으로 맞춘다', () => {
     expect(cleanGarden({ plots: [], vase: [] }).decor).toEqual([null, null, null, null])
     expect(cleanGarden({ decor: ['mic-flag', 'crown', 'mic-flag', 'pencil-fence'] }).decor).toEqual(['mic-flag', null, null, 'pencil-fence'])
+  })
+})
+
+describe('물 주기 · 꽃 별', () => {
+  const planted = () => plant(EMPTY_GARDEN, 0, 'rose', 0, 100)
+
+  it('밭마다 하루 한 번만 물을 주고, 물만으로는 자라지 않는다', () => {
+    let state = water(planted(), 0, 10, true, 0)
+    expect(wateredToday(state.plots[0], 10)).toBe(true)
+    expect(state.plots[0]?.quality).toBe(1)
+    expect(water(state, 0, 10, true, 0)).toBe(state)
+    expect(plotStage(state.plots[0]!, 0)).toBe(0)
+    state = water(state, 0, 11, true, 0)
+    expect(state.plots[0]?.quality).toBe(2)
+    expect(wateredCount(state, 11)).toEqual({ watered: 1, planted: 1 })
+    expect(water(state, 3, 11, true, 0)).toBe(state)
+  })
+
+  it('놀지 않은 날 물은 점수가 없고, 물을 걸러도 잃는 것이 없다', () => {
+    const state = water(planted(), 0, 10, false, 0)
+    expect(state.plots[0]?.quality).toBeUndefined()
+    expect(plotStars(state.plots[0]!)).toBe(1)
+    expect(plotStage(planted().plots[0]!, 9)).toBe(RIPE_STAGE)
+  })
+
+  it('다 자란 밭에는 물을 주지 않는다', () => {
+    const state = planted()
+    expect(water(state, 0, 10, true, 9)).toBe(state)
+  })
+
+  it('물 준 논 날 비율로 별 1~3, 거둔 꽃은 별을 지닌다', () => {
+    let state = plant(EMPTY_GARDEN, 0, 'daisy', 0, 100)
+    expect(plotStars(state.plots[0]!)).toBe(1)
+    state = water(state, 0, 1, true, 0)
+    expect(plotStars(state.plots[0]!)).toBe(2)
+    state = water(state, 0, 2, true, 1)
+    expect(plotStars(state.plots[0]!)).toBe(3)
+    state = harvest(state, 0, 3)
+    expect(state.vase).toEqual(['daisy'])
+    expect(vaseStarList(state)).toEqual([3])
+    expect(vaseBestStars(state).daisy).toBe(3)
+  })
+
+  it('옛 저장값은 별 1 · 깨진 별·점수는 정리된다', () => {
+    const clean = cleanGarden({ vase: ['rose', 'x', 'daisy'], vaseStars: [3, 2, 9], plots: [{ seed: 'daisy', plantedAt: 0, quality: 99, wateredDay: 4 }] })
+    expect(clean.vase).toEqual(['rose', 'daisy'])
+    expect(clean.vaseStars).toEqual([3, 1])
+    expect(clean.plots[0]).toEqual({ seed: 'daisy', plantedAt: 0, wateredDay: 4, quality: 3 })
+    expect(vaseStarList({ ...EMPTY_GARDEN, vase: ['tulip'] })).toEqual([1])
+  })
+
+  it('별이 높을수록 조금 더 받지만 돌려받은 금화 + 판 값은 씨앗값보다 적다', () => {
+    for (const seed of SEEDS) {
+      expect(flowerSellPrice(seed.id)).toBe(Math.max(1, Math.floor(seed.refund / 2)))
+      expect(flowerSellPrice(seed.id, 1)).toBe(flowerSellPrice(seed.id))
+      for (const stars of [1, 2, 3, 7]) expect(seed.refund + flowerSellPrice(seed.id, stars)).toBeLessThan(seed.price)
+      expect(flowerSellPrice(seed.id, 3)).toBeGreaterThanOrEqual(flowerSellPrice(seed.id, 2))
+      expect(flowerSellPrice(seed.id, 2)).toBeGreaterThanOrEqual(flowerSellPrice(seed.id, 1))
+    }
+    expect(flowerSellPrice('starbell', 3)).toBeGreaterThan(flowerSellPrice('starbell'))
   })
 })

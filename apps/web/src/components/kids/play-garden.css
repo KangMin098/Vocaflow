@@ -67,3 +67,29 @@ button[data-sprout] .play-garden-plant { transform-origin: 50% 100%; animation: 
   .play-garden-decor ol button[data-dropped] .play-decor-art { animation: play-garden-fade .4s ease-out both; }
   .play-garden-decor-bag button[aria-pressed='true'] { transform: none; }
 }
+
+/* 물 주기 · 꽃 별 · 오늘의 물 */
+.play-garden-plot { display: grid; gap: 6px; }
+.play-garden-water { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 0 10px; border: 2px solid #7fb4de; border-radius: 999px; background: #eef7ff; color: #1f5582; font-weight: 700; cursor: pointer; }
+.play-garden-water:disabled { border-color: #b9d8ee; background: #dcefff; color: #3c6f96; cursor: default; }
+.play-garden-water:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+.play-garden-rhythm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, .6); color: #1f5582; font-weight: 700; }
+.play-garden-rhythm small { color: #3d4a33; font-weight: 400; }
+.play-garden-rhythm[data-done] { background: #e3f2ff; }
+.play-garden-stars { display: inline-flex; gap: 1px; }
+.play-garden-stars svg { color: #a89c80; fill: none; }
+.play-garden-stars svg[data-on] { color: #b5840f; fill: #f6d04d; }
+.play-garden-plot-stars { position: absolute; top: 4px; right: 6px; padding: 1px 4px; border-radius: 8px; background: rgba(255, 255, 255, .8); }
+.play-garden-watering { position: absolute; left: 50%; top: 0; width: 48px; height: 60px; pointer-events: none; }
+.play-garden-can { width: 48px; height: 32px; transform-origin: 30% 80%; animation: play-garden-tilt .9s ease-in-out both; }
+.play-garden-watering i { position: absolute; top: 18px; left: 40px; width: 6px; height: 9px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #5aa0d8; opacity: 0; animation: play-garden-drip .9s ease-in .25s both; }
+.play-garden-watering i:nth-of-type(2) { left: 34px; animation-delay: .35s; }
+.play-garden-watering i:nth-of-type(3) { left: 44px; animation-delay: .45s; }
+@keyframes play-garden-tilt { 0% { transform: translate(-30%, -6px) rotate(0); opacity: 0; } 20% { opacity: 1; } 50%, 75% { transform: translate(-30%, 0) rotate(28deg); opacity: 1; } 100% { transform: translate(-30%, 0) rotate(0); opacity: 0; } }
+@keyframes play-garden-drip { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(40px); opacity: 0; } }
+@keyframes play-garden-drip-soft { 0% { opacity: 0; } 40% { opacity: .9; } 100% { opacity: 0; } }
+/* 움직임 줄이기: 기울이기·떨어지기 대신 제자리 페이드 */
+@media (prefers-reduced-motion: reduce) {
+  .play-garden-can { transform: translateX(-30%); animation: play-garden-fade-out .9s ease-out both; }
+  .play-garden-watering i { top: 30px; animation: play-garden-drip-soft .9s ease-out .2s both; }
+}
