@@ -1,0 +1,15 @@
+{
+  "generated": "2026-12-12",
+  "tool": "ChatGPT image generation (user's ChatGPT session via Claude in Chrome)",
+  "reference": "apps/web/public/kids/pip-happy-v2.webp",
+  "prompt": "Character sheet of the attached axolotl mascot 'Pip' in 6 poses on a 3x2 grid, plain background, no text. Same design/colors/proportions. Clean flat vector illustration for an elementary-school (6-10) English learning game app, crisp outlines, solid fills, one subtle shading step, no texture, lively game-app look. Poses: pointing right, cheering, thinking, listening, speaking, sleeping. Full body, same size and line weight.",
+  "postprocess": "3x2 grid crop, edge flood-fill of near-white (>235) to alpha, bbox trim, lossless webp",
+  "outputs": {
+    "pip-pose-point.webp": "09f663b10f677e8c854b6d685e9672402209680a422f601e6df80b4eb1db0631",
+    "pip-pose-cheer.webp": "9858298f98d215cd0b8c07f36f3da506e37105b8aa5df5be24219b5c0fefd270",
+    "pip-pose-think.webp": "eaebd8e0812153c0d2bba7d643e0b02c69ea23abf192f108aaf00617d69d5f78",
+    "pip-pose-listen.webp": "24bccaa400c981ab0eff3b4f47793bda4054b32d89b18fa420a402614b68e100",
+    "pip-pose-talk.webp": "851928235095bf1ca98c1eef3ad0f2d6f792d9c13747c178b51d49cf450a8a8a",
+    "pip-pose-sleep.webp": "6a1a984276fe68f491f30b18b98a5be8f490f0f6f3e3b152c542d430cbef476d"
+  }
+}
