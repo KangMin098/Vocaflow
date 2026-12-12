@@ -10,6 +10,7 @@ export type SfxName =
   | 'tap' | 'correct' | 'retry' | 'hint' | 'combo' | 'combo-hot' | 'start' | 'half' | 'last'
   | 'burst' | 'best' | 'star' | 'finish' | 'again' | 'open' | 'stamp' | 'mail' | 'gift' | 'flip'
   | 'water' | 'sun' | 'feed' | 'rustle' | 'grow' | 'chirp' | 'hatch' | 'roar' | 'chime' | 'page' | 'swish' | 'evolve'
+  | 'wear-1' | 'wear-2' | 'wear-3' | 'wear-4' | 'unwear'
 
 type Note = { f: number; at: number; d: number; wave?: OscillatorType; g?: number; slide?: number }
 
@@ -30,7 +31,8 @@ export const SFX: Record<SfxName, Note[]> = {
   finish: [{ f: 523, at: 0, d: 0.1 }, { f: 784, at: 0.1, d: 0.1 }, { f: 1047, at: 0.2, d: 0.1 }, { f: 1319, at: 0.3, d: 0.1 }, { f: 1568, at: 0.4, d: 0.24 }],
   again: [{ f: 523, at: 0, d: 0.14, wave: 'triangle', slide: 1047 }],
   open: [{ f: 659, at: 0, d: 0.08, wave: 'triangle', g: 0.05 }, { f: 988, at: 0.06, d: 0.1, wave: 'triangle', g: 0.05 }],
-  stamp: [{ f: 220, at: 0, d: 0.1, wave: 'triangle', g: 0.09, slide: 140 }],
+  // 도장: 낮은 쿵 + 종이 바스락 + 짧은 확인음
+  stamp: [{ f: 220, at: 0, d: 0.1, wave: 'triangle', g: 0.09, slide: 140 }, { f: 2600, at: 0.02, d: 0.05, wave: 'square', g: 0.01, slide: 1500 }, { f: 1047, at: 0.14, d: 0.1, g: 0.04 }],
   mail: [{ f: 1047, at: 0, d: 0.08, g: 0.05 }, { f: 1319, at: 0.08, d: 0.14, g: 0.05 }],
   gift: [{ f: 784, at: 0, d: 0.08 }, { f: 988, at: 0.08, d: 0.08 }, { f: 1175, at: 0.16, d: 0.08 }, { f: 1568, at: 0.24, d: 0.26 }],
   flip: [{ f: 600, at: 0, d: 0.06, wave: 'triangle', g: 0.04, slide: 900 }],
@@ -48,6 +50,12 @@ export const SFX: Record<SfxName, Note[]> = {
   // 진화 징글: 아르페지오(C·E·G·C)를 화음으로 쌓아 올린 뒤 높은 C 장3화음으로 맺는다(0.7초 안)
   evolve: [{ f: 523, at: 0, d: 0.12 }, { f: 659, at: 0.08, d: 0.12 }, { f: 784, at: 0.16, d: 0.12 }, { f: 1047, at: 0.24, d: 0.14 }, { f: 1319, at: 0.32, d: 0.14 }, { f: 1047, at: 0.44, d: 0.26, g: 0.05 }, { f: 1319, at: 0.44, d: 0.26, g: 0.04 }, { f: 1568, at: 0.44, d: 0.26, g: 0.04 }],
   swish: [{ f: 600, at: 0, d: 0.16, wave: 'triangle', slide: 1800 }, { f: 1320, at: 0.16, d: 0.12 }],
+  // 착용: 등급이 오를수록 음이 늘고 높아진다(보통 톡 → 레어 반짝 → 빛나는 아르페지오 → 전설 화음)
+  'wear-1': [{ f: 659, at: 0, d: 0.06, wave: 'triangle', g: 0.05, slide: 988 }],
+  'wear-2': [{ f: 784, at: 0, d: 0.06, g: 0.05 }, { f: 1319, at: 0.06, d: 0.14, g: 0.05 }],
+  'wear-3': [{ f: 784, at: 0, d: 0.07 }, { f: 988, at: 0.07, d: 0.07 }, { f: 1319, at: 0.14, d: 0.07 }, { f: 1568, at: 0.21, d: 0.2 }],
+  'wear-4': [{ f: 1047, at: 0, d: 0.07 }, { f: 1319, at: 0.06, d: 0.07 }, { f: 1568, at: 0.12, d: 0.07 }, { f: 2093, at: 0.18, d: 0.08 }, { f: 1319, at: 0.3, d: 0.36, g: 0.04 }, { f: 1568, at: 0.3, d: 0.36, g: 0.04 }, { f: 2093, at: 0.3, d: 0.36, g: 0.035 }],
+  unwear: [{ f: 880, at: 0, d: 0.08, wave: 'triangle', g: 0.04, slide: 523 }],
 }
 
 export function sfxEnabled(): boolean {

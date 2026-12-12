@@ -156,7 +156,7 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
       {decor.map(({ decoration, unlocked, left }) => {
         const on = equipped.includes(decoration.id)
         return <li key={decoration.id} data-tier={decoration.tier} data-unlocked={unlocked || undefined}>
-          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'tap' : 'star') }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '빼기' : '놓기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${ruleText(decoration.rule)}, ${left} 남음`}>
+          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'unwear' : `wear-${decoration.tier}`) }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '빼기' : '놓기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${ruleText(decoration.rule)}, ${left} 남음`}>
             <span className="play-decor-icon">{unlocked ? <DecorArt id={decoration.id} /> : <Lock size={18} aria-hidden="true" />}</span>
             <b className="break-keep">{decoration.name}</b>
             <span className="play-decor-tier">{TIER_NAMES[decoration.tier]}</span>
