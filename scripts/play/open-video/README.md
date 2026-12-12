@@ -71,3 +71,5 @@ pnpm exec tsx --conditions=react-server ../../scripts/play/open-video/pilot.ts a
 - 민감 장면이 있는 영화는 파일럿 정의 `producerPrecheck.focus`(예: `["196-218:butterfly"]`)에 구간을 적고, 검수 때 `--focus "196-218:butterfly"` 를 넘긴다. 러너가 그 구간을 촘촘한 프레임 장(`focus-NN.jpg`, 구간마다 최대 12칸)으로 더 보여 주고 판정 기록에 구간을 남긴다. 8초 간격 접촉 장은 짧은 장면을 건너뛸 수 있다(Big Buck Bunny 나비 장면이 첫 검수 판정에서 빠졌다). `approve` 는 표시된 구간을 Codex 가 보지 않은 판정을 거부한다. 표시는 위치만 알려 줄 뿐 판정은 검수자가 한다.
 - Codex 판정이 후보 approve·fit, 수업 approve 이고, Codex 가 본 파일 SHA 와 지금 파일 SHA 가 같을 때만 승인·검수 단계가 진행된다. 최신 판정은 `codex-review.json`, 앞 판정은 `codex-review-<시각>.json` 으로 남고 실행 기록은 `codex-runs.jsonl`.
 - 검수는 **AI 검수(ai_review)** 로만 기록한다 — 사람 검수가 아니며 음성은 보지 않는다. 단계 수령증은 `work/<slug>/pilot-<단계>.json`.
+- Blender 밖 원천(NASA 등)은 파일럿 정의에 `rightsEvidence: { <권리 항목 id>: "확인 근거 문장" }` 을 그 원천의 모든 항목에 대해 적어야 `prepare` 가 통과한다(근거는 후보 메모에 남는다). 후보 메모는 2000자를 넘으면 자르지 않고 멈춘다.
+- 아이 적합성으로 뺀 영화(Glass Half · Caminandes 1 · Big Buck Bunny · Spring)와 이유는 레지스트리 `kidNote` 에 남긴다.

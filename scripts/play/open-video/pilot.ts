@@ -101,14 +101,29 @@ async function main() {
     const { PLAY_VIDEO_SOURCES } = await import('../../../apps/web/src/lib/play-video-sources/registry')
     const receipt = readJson(at('receipt.json'))
     assert(receipt.original.url === pilot.officialDownload, '받은 원본 주소가 파일럿 정의의 공식 주소와 다릅니다')
-    const checks = Object.fromEntries(PLAY_VIDEO_SOURCES.blender.rightsChecks.map(c => [c.id, true]))
+    const sourceId = pilot.candidate.sourceId as keyof typeof PLAY_VIDEO_SOURCES
+    const source = PLAY_VIDEO_SOURCES[sourceId]
+    assert(source, `레지스트리에 없는 원천입니다: ${String(sourceId)}`)
+    // 권리 확인 — Blender 파일럿(첫 4편)은 원천 공통 근거(공식 다운로드·CC BY 엔딩 카드)로 전 항목을 확인했다.
+    // 다른 원천은 항목마다 확인 근거 문장을 rightsEvidence 에 적어야 그 항목을 확인으로 친다(빈 근거로 관문을 통과시키지 않는다).
+    const evidence: Record<string, string> = pilot.rightsEvidence && typeof pilot.rightsEvidence === 'object' ? pilot.rightsEvidence : {}
+    if (sourceId !== 'blender') {
+      const missing = source.rightsChecks.filter(c => typeof evidence[c.id] !== 'string' || evidence[c.id].trim().length < 10).map(c => c.id)
+      assert(missing.length === 0, `rightsEvidence 에 항목별 확인 근거(10자 이상)가 없습니다: ${missing.join(', ')}`)
+    }
+    const checks = Object.fromEntries(source.rightsChecks.map(c => [c.id, true]))
+    const preserved = sourceId === 'blender'
+      ? '영상 안의 제목 카드와 엔딩 크레디트(제작진·Blender/Blender Cloud 표시 포함)는 저작자가 공개한 원본 그대로 두고 자르거나 고치지 않는다 — 원작 표시 보존이며, 그 로고를 Play 의 이름·아이콘·썸네일·홍보에 쓰지 않는다(로고는 CC 범위 밖).'
+      : `영상 안의 제목·크레디트 등 원작 표시는 원본 그대로 두고, ${source.name} 의 이름·로고·휘장을 Play 의 이름·아이콘·썸네일·홍보에 쓰거나 보증을 암시하지 않는다.`
     const note = [
       `공식 원본 ${pilot.officialWatch} · 파일 SHA-256 ${receipt.original.sha256}.`,
       `라이선스 근거: ${pilot.licenseBasis}`,
+      ...(sourceId !== 'blender' ? [`권리 항목 근거: ${source.rightsChecks.map(c => `${c.id}=${evidence[c.id].trim()}`).join(' / ')}`] : []),
       `제작 계정 사전 확인(프레임 표본 ${pilot.producerPrecheck.framesChecked}장, 간격 ${pilot.producerPrecheck.intervalSec}s, 음성 미확인): 폭력·공포 ${pilot.producerPrecheck.violenceOrFear} — ${pilot.producerPrecheck.concerns.length}건 기록.`,
-      '활용 범위: 전편을 원본 그대로 재생(720p 재인코딩)하고 그 위에 자막·멈춤 질문만 얹는다. 영상 안의 제목 카드와 엔딩 크레디트(제작진·Blender/Blender Cloud 표시 포함)는 저작자가 공개한 원본 그대로 두고 자르거나 고치지 않는다 — 원작 표시 보존이며, 그 로고를 Play 의 이름·아이콘·썸네일·홍보에 쓰지 않는다(로고는 CC 범위 밖). Play 포스터는 영상 본편 장면에서 뽑는다.',
+      `활용 범위: 전편을 원본 그대로 재생(720p 재인코딩)하고 그 위에 자막·멈춤 질문만 얹는다. ${preserved} Play 포스터는 영상 본편 장면에서 뽑는다.`,
     ].join(' ')
-    const candidate = { ...pilot.candidate, rightsChecks: checks, note: note.slice(0, 2000) }
+    assert(note.length <= 2000, `후보 메모가 2000자를 넘습니다(${note.length}자) — 근거 문장을 줄이세요(잘린 메모는 근거가 사라진다)`)
+    const candidate = { ...pilot.candidate, rightsChecks: checks, note }
     const normalized = normalizeCandidateInput(candidate)
     const gates = evaluateGates(normalized)
     assert(gates.rights.ok && gates.kids.ok, `관문 미통과: ${[...gates.rights.issues, ...gates.kids.issues].join(' / ')}`)

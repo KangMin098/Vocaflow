@@ -1,5 +1,7 @@
 // apps/web/src/components/kids/__tests__/open-cinema.test.tsx
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
@@ -91,6 +93,23 @@ describe('open cinema pure helpers', () => {
     for (const action of ['open_video_open', 'open_video_right', 'open_video_retry', 'open_video_complete']) expect(kidsPropsValid('kids_action', { action, activity: 'none' })).toBe(true)
     expect(kidsPropsValid('kids_action', { action: 'open_video_open', activity: 'none', title: '봄 숲 친구들' })).toBe(false)
   })
+  it('keeps tile text colors and sizes above the kids-root globals (h3 ink, button font/color inherit)', () => {
+    // 실화면(2026-12-13): 「.kids-root button { font: inherit; color: inherit }」·「.kids-root h3 { color }」(0,1,1)이
+    // 클래스 하나짜리 규칙을 덮어 흰 단추 위 흰 글자·남보라 판 위 남색 제목이 됐다. 바탕 규칙은 .poc 아래(0,2,0)여야 한다.
+    const css = readFileSync(join(__dirname, '../play-open-cinema.css'), 'utf8')
+    const rule = (selector: string) => css.split('\n').find(line => line.startsWith(`${selector} {`)) ?? ''
+    for (const name of ['poc-heading', 'poc-button', 'poc-card', 'poc-choice', 'poc-play']) {
+      expect(rule(`.${name}`), `.${name} 를 .poc 없이 두면 전역 규칙에 진다`).toBe('')
+      expect(rule(`.poc .${name}`)).toMatch(/color:/)
+    }
+    for (const name of ['poc-button', 'poc-choice']) expect(rule(`.poc .${name}`)).toMatch(/font: inherit; font-size:[^;]+; font-weight: 900/)
+    // 틀린 뒤의 힌트 자막만 멈춤 막 위로 — 맞힌 뒤에는 「바로 이어 보기」를 가리면 안 된다.
+    expect(css).toMatch(/\.poc-stage:has\(\.poc-stop\[data-state="wrong"\]\) \.poc-caption \{ z-index: 3; pointer-events: none; \}/)
+    expect(css).not.toMatch(/\.poc-stage:has\(\.poc-stop\) \.poc-caption/)
+    // 가로 패드: 무대 너비가 영상 고유 크기(메타데이터 전 0)에 기대면 무대가 0×0 으로 접힌다.
+    expect(css).not.toMatch(/\.poc-stage \{[^}]*width: auto/)
+    expect(css).toMatch(/\.poc-stage \{ max-height: 58dvh; width: min\(100%, calc\(58dvh \* 16 \/ 9\)\); \}/)
+  })
 })
 
 describe('PlayOpenCinema shelf states', () => {
@@ -131,6 +150,10 @@ describe('PlayOpenCinema player', () => {
   beforeEach(() => { respond({ status: 'ok', lessons: [lesson()] }) })
 
   it('opens with focus on the big play button and shows the current caption with learning words marked', async () => {
+    // 가로 패드에서 극장 창이 맨 위에 머물러 재생 단추가 화면 밖에 남던 실화면 결함 — 플레이어 전체를 창 안으로 끌어온다.
+    if (!HTMLElement.prototype.scrollIntoView) HTMLElement.prototype.scrollIntoView = () => undefined
+    const scrolledOn: Element[] = []
+    const scrolled = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(function (this: Element) { scrolledOn.push(this) })
     const element = await openPlayer()
     expect(mocks.track).toHaveBeenCalledWith({ name: 'kids_action', props: { action: 'open_video_open', activity: 'none' } })
     expect(element.hasAttribute('playsinline')).toBe(true)
@@ -141,6 +164,8 @@ describe('PlayOpenCinema player', () => {
     click('영상 보기')
     expect(play).toHaveBeenCalledTimes(1)
     expect(button('잠깐 멈추기')).not.toBeNull()
+    expect(scrolledOn[0]).toBe(host.querySelector('.poc-player'))
+    expect(scrolled).toHaveBeenCalledWith({ block: 'nearest' })
     at(element, 1)
     expect(host.querySelector('.poc-chip[data-learn]')?.textContent).toBe('cat')
     expect(host.querySelector('[aria-live="polite"]')?.textContent).toBe('A cat sits.')

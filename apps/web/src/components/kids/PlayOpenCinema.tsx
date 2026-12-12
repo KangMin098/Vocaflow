@@ -123,7 +123,7 @@ export function PlayOpenCinema({ childId }: { childId: string }) {
 type Phase = 'watch' | 'credits'
 
 export function OpenCinemaPlayer({ lesson, onClose }: { lesson: PublishedOpenVideoLesson; onClose: () => void }) {
-  const video = useRef<HTMLVideoElement>(null), playButton = useRef<HTMLButtonElement>(null), stopCard = useRef<HTMLElement>(null)
+  const player = useRef<HTMLDivElement>(null), video = useRef<HTMLVideoElement>(null), playButton = useRef<HTMLButtonElement>(null), stopCard = useRef<HTMLElement>(null)
   const creditsHeading = useRef<HTMLHeadingElement>(null), continueButton = useRef<HTMLButtonElement>(null)
   const fired = useRef(new Set<string>()), lastTime = useRef(0), activeStop = useRef<LessonCue | null>(null), ended = useRef(false)
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -142,7 +142,12 @@ export function OpenCinemaPlayer({ lesson, onClose }: { lesson: PublishedOpenVid
   const stops = lesson.cues.filter(cue => cue.stop)
   const length = lesson.durationSec > 0 ? lesson.durationSec : 1
 
-  useEffect(() => { playButton.current?.focus() }, [])
+  // 극장 창 안에서 선반이 이야기 카드 아래에 있어, 가로 패드(1180×820)에서는 영상을 열어도 창이 맨 위로 돌아가
+  // 영상 윗부분만 보이고 재생 단추는 화면 밖에 남았다(실화면 2026-12-13). 플레이어 전체를 창 안으로 끌어온 뒤 초점을 준다.
+  useEffect(() => {
+    player.current?.scrollIntoView?.({ block: 'nearest' })
+    playButton.current?.focus({ preventScroll: true })
+  }, [])
   useEffect(() => () => { if (resumeTimer.current) clearTimeout(resumeTimer.current) }, [])
   useEffect(() => { if (stop) stopCard.current?.focus() }, [stop])
   useEffect(() => { if (focusPlay) (activeStop.current ? stopCard.current : playButton.current)?.focus() }, [focusPlay])
@@ -248,7 +253,7 @@ export function OpenCinemaPlayer({ lesson, onClose }: { lesson: PublishedOpenVid
   const shownCue = stop ? (tried.length || solved ? stop : null) : cue
   const answer = stop?.stop?.answer ?? null
 
-  return <div className="poc-player" data-phase={phase} onKeyDown={onKeyDown}>
+  return <div ref={player} className="poc-player" data-phase={phase} onKeyDown={onKeyDown}>
     <div className="poc-player-top">
       <p className="poc-player-title break-keep"><Film size={24} aria-hidden="true" /><span>{lesson.titleKo}</span></p>
       <button type="button" className="poc-button poc-close" aria-label="영상 닫고 목록으로" onClick={onClose}><X size={30} aria-hidden="true" /></button>

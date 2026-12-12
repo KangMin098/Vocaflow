@@ -2,7 +2,9 @@
 /* 열린 영상관 — 「밤 놀이판 + 종이 글자」: 진한 남보라 판 위 흰 타일(두께 그림자), 원색 강조. 패드 820×1180 / 1180×820 우선. */
 .poc { --poc-board: #2c2a4a; --poc-board2: #3a3760; --poc-ink: #fff; --poc-pink: #ff4f8b; --poc-teal: #1fb5c9; --poc-orange: #ff8a1f; --poc-yellow: #ffc93c; --poc-green: #22b573; --poc-blue: #2f80ed;
   box-sizing: border-box; width: 100%; display: grid; gap: 14px; padding: clamp(14px, 2vw, 22px); border-radius: 24px; background: var(--poc-board); color: var(--poc-ink); font-family: ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif; }
-.poc-heading { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 900; word-break: keep-all; }
+/* 아이 화면 전역 규칙(kids.css 「.kids-root h3 { color }」 · 「.kids-root button { font: inherit; color: inherit }」)은 클래스 하나보다 세다.
+   제목·단추·카드·선택지의 바탕 규칙은 .poc 아래로 한 단계 높여, 흰 타일 위 흰 글자·작아진 글자가 되지 않게 한다(실화면 2026-12-13). */
+.poc .poc-heading { display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--poc-ink); font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 900; word-break: keep-all; }
 .poc-heading svg { align-self: center; color: var(--poc-yellow); animation: poc-sway 2.8s var(--ease, ease-in-out) infinite; }
 .poc-heading small { font-size: .9rem; font-weight: 700; opacity: .75; }
 .poc-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 0; padding: 22px 16px; border-radius: 18px; background: var(--poc-board2); font-size: 1.25rem; font-weight: 800; text-align: center; word-break: keep-all; animation: poc-fade 400ms var(--ease, ease) both; }
@@ -11,7 +13,7 @@
 .poc-note-icon { color: var(--poc-teal); animation: poc-pulse 1.4s var(--ease, ease-in-out) infinite; }
 
 /* 공통 단추: 흰 타일 + 연회색 두께. 아이 조작부 64px 이상 */
-.poc-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; min-width: 64px; padding: 0 20px; border: 0; border-radius: 16px; background: #fff; color: #2c2a4a; font: inherit; font-size: 1.1rem; font-weight: 900; box-shadow: 0 6px 0 #c9c6dc; cursor: pointer; word-break: keep-all; transition: transform var(--dur-fast, 150ms) var(--ease, ease), box-shadow var(--dur-fast, 150ms) var(--ease, ease); }
+.poc .poc-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; min-width: 64px; padding: 0 20px; border: 0; border-radius: 16px; background: #fff; color: #2c2a4a; font: inherit; font-size: 1.1rem; font-weight: 900; box-shadow: 0 6px 0 #c9c6dc; cursor: pointer; word-break: keep-all; transition: transform var(--dur-fast, 150ms) var(--ease, ease), box-shadow var(--dur-fast, 150ms) var(--ease, ease); }
 .poc-button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #c9c6dc; }
 .poc-button:disabled { opacity: .45; cursor: default; }
 .poc-button:focus-visible, .poc-card:focus-visible, .poc-choice:focus-visible, .poc-stop:focus-visible, .poc-credits-heading:focus-visible { outline: 4px solid var(--poc-yellow); outline-offset: 3px; }
@@ -20,7 +22,7 @@
 /* 포스터 선반 */
 .poc-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
 .poc-shelf-item { animation: poc-rise 500ms calc(var(--poc-i, 0) * 80ms) var(--ease, ease) both; }
-.poc-card { display: grid; gap: 6px; width: 100%; padding: 10px 10px 14px; border: 0; border-radius: 16px; background: #fff; color: #2c2a4a; text-align: left; box-shadow: 0 7px 0 #c9c6dc; cursor: pointer; font: inherit; transition: transform var(--dur-fast, 150ms) var(--ease, ease); }
+.poc .poc-card { display: grid; gap: 6px; width: 100%; padding: 10px 10px 14px; border: 0; border-radius: 16px; background: #fff; color: #2c2a4a; text-align: left; box-shadow: 0 7px 0 #c9c6dc; cursor: pointer; font: inherit; transition: transform var(--dur-fast, 150ms) var(--ease, ease); }
 .poc-card:hover { transform: translateY(-3px) rotate(-.6deg); }
 .poc-card:active { transform: translateY(4px); box-shadow: 0 3px 0 #c9c6dc; }
 .poc-card-poster { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: var(--poc-board2); }
@@ -48,25 +50,28 @@
 .poc-progress-stop { position: absolute; top: 50%; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 999px; background: var(--poc-yellow); color: #2c2a4a; font-style: normal; }
 .poc-progress-stop[data-done] { background: var(--poc-green); color: #fff; }
 .poc-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
-.poc-play { min-width: 140px; background: var(--poc-pink); color: #fff; box-shadow: 0 6px 0 #b8325f; font-size: 1.3rem; }
+.poc .poc-play { min-width: 140px; background: var(--poc-pink); color: #fff; box-shadow: 0 6px 0 #b8325f; font-size: 1.3rem; }
 .poc-play:active:not(:disabled) { box-shadow: 0 2px 0 #b8325f; }
 .poc-stop-count { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--poc-board2); font-size: 1.2rem; font-weight: 900; }
 .poc-stop-count svg { color: var(--poc-yellow); }
-.poc-close { min-width: 64px; padding: 0; }
+.poc .poc-close { min-width: 64px; padding: 0; }
 
 /* 멈춤 질문 카드: 영상 위에 뜬다 */
 .poc-stage .poc-stop { position: absolute; inset: 0; z-index: 2; }
+/* 틀린 뒤 「별이 붙은 낱말」을 보라는 자막이 멈춤 카드의 어두운 막 아래 묻히지 않게 카드 위로 올린다(오류 막 z 3 은 DOM 뒤라 여전히 위).
+   맞힌 뒤에는 「바로 이어 보기」 단추를 가리지 않도록 다시 막 아래로 둔다. 자막은 누를 것이 아니라 손가락을 가로막지 않는다. */
+.poc-stage:has(.poc-stop[data-state="wrong"]) .poc-caption { z-index: 3; pointer-events: none; }
 .poc-stop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: rgba(28, 26, 52, .9); text-align: center; animation: poc-card-in 380ms var(--ease, ease) both; }
 .poc-stop-pip { animation: poc-bob 2.2s var(--ease, ease-in-out) infinite; }
 .poc-stop-prompt { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; color: #fff; word-break: keep-all; }
 .poc-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-.poc-choice { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 150px; min-height: 76px; padding: 0 22px; border: 0; border-radius: 18px; background: #fff; color: #2c2a4a; font: inherit; font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; box-shadow: 0 7px 0 #c9c6dc; cursor: pointer; transition: transform var(--dur-fast, 150ms) var(--ease, ease); }
+.poc .poc-choice { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 150px; min-height: 76px; padding: 0 22px; border: 0; border-radius: 18px; background: #fff; color: #2c2a4a; font: inherit; font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; box-shadow: 0 7px 0 #c9c6dc; cursor: pointer; transition: transform var(--dur-fast, 150ms) var(--ease, ease); }
 .poc-choice:active { transform: translateY(4px); box-shadow: 0 3px 0 #c9c6dc; }
 .poc-choice[data-tried] { background: #ecebf5; color: #6b6890; text-decoration: line-through; animation: poc-nudge 380ms var(--ease, ease) both; }
 .poc-choice[data-right] { background: var(--poc-green); color: #fff; box-shadow: 0 7px 0 #17804f; animation: poc-pop 500ms var(--ease, ease) both; }
 .poc-feedback { min-height: 1.5em; margin: 0; color: #fff; font-size: 1.15rem; font-weight: 800; word-break: keep-all; }
 .poc-stop[data-state="wrong"] .poc-feedback { color: var(--poc-yellow); }
-.poc-continue { background: var(--poc-yellow); box-shadow: 0 6px 0 #c89a1e; }
+.poc .poc-continue { background: var(--poc-yellow); box-shadow: 0 6px 0 #c89a1e; }
 .poc-stop .play-burst { position: absolute; left: 50%; top: 45%; }
 /* 영상이 너무 낮으면(가로 패드 · 좁은 창) 카드가 영상 아래로 나와 잘리지 않게 */
 @media (max-height: 700px), (max-width: 600px) {
@@ -97,7 +102,9 @@
 /* 가로 패드(1180×820): 선반 3열, 영상은 높이에 맞춘다 */
 @media (orientation: landscape) and (min-width: 1000px) {
   .poc-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .poc-stage { max-height: 58dvh; width: auto; }
+  /* 너비를 높이 한도에서 바로 계산한다. 「width: auto」는 영상 메타데이터가 오기 전(또는 못 받으면) 무대를 0×0 으로 접어
+     포스터·오류 안내·멈춤 카드가 안 보이고, 접힌 동안 극장 창이 맨 위로 돌아갔다(실화면 2026-12-13). */
+  .poc-stage { max-height: 58dvh; width: min(100%, calc(58dvh * 16 / 9)); }
 }
 
 @keyframes poc-fade { from { opacity: 0 } to { opacity: 1 } }
