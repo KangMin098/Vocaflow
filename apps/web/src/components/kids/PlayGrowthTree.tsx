@@ -6,6 +6,7 @@
 import { BookOpen, Droplets, Ear, Mic, PenLine, Sprout } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
+import { nextSpecies, speciesArt, speciesForLevel } from '@/lib/play-content/tree-species'
 import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_AT, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
@@ -28,7 +29,7 @@ export function canDoLines(growth: PlayGrowth): string[] {
   return lines.slice(0, 3)
 }
 
-export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
+export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null }) {
   const { known, next, previous } = growth.words
   const span = Math.max(1, next - previous)
   const ladder = Math.min(100, Math.round(((known - previous) / span) * 100))
@@ -40,7 +41,7 @@ export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childI
   return <section className="play-growth" aria-labelledby="play-growth-title">
     {childId && <GrowthCelebration childId={childId} growth={growth} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
-    <GrowthStageArt growth={growth} childId={childId} />
+    <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} />
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>
     <ul className="play-growth-branches">
@@ -81,8 +82,10 @@ export function treeStage(growth: PlayGrowth): number {
 /** 살아 있는 성장 나무(은행 앱 「키우기」 비교 우위 작업): 장면 속 나무 + 늘 움직이는 생기 + 매일 「물 주기」 + 가지 방울 먹이기 + 단계 축하.
  * 물·방울은 오늘 실제로 한 학습 횟수에서만 나온다 — 누르는 행동은 이미 한 학습을 나무에 「보여 주는」 연출이지 성장을 새로 만들지 않는다.
  * 움직임 줄이기에서는 페이드만 남는다. */
-export function GrowthStageArt({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
+export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null }) {
   const stage = treeStage(growth)
+  const species = speciesForLevel(levelOrder)
+  const upcoming = nextSpecies(species)
   const todayTotal = SKILLS.reduce((total, skill) => total + growth.skills[skill].today, 0)
   const grewToday = todayTotal > 0
   const ahead = SKILLS.filter(skill => skillStage(skill, growth).stage > stage).length
@@ -106,18 +109,19 @@ export function GrowthStageArt({ growth, childId }: { growth: PlayGrowth; childI
   }, [shake])
   const fill = ((stage - 1 + ahead / SKILLS.length) / (STAGE_NAMES.length - 1)) * 100
   const water = () => { if (waterKey) { try { localStorage.setItem(waterKey, String(totalNow)) } catch { /* 저장소 없음 */ } } setWateredAt(totalNow); setWatered(true); setFed(SKILLS.filter(skill => growth.skills[skill].today > 0)); setShake(count => count + 1) }
-  return <div className="play-tree-live" data-stage={stage} data-grew={grewToday || undefined} data-watered={watered || undefined}>
+  return <div className="play-tree-live" data-species={species.id} style={{ '--sp-petal': species.petal, '--sp-fruit': species.fruit, '--sp-glow': species.glow } as React.CSSProperties} data-stage={stage} data-grew={grewToday || undefined} data-watered={watered || undefined}>
     <div className="play-tree-stage-box">
       <span className="play-tree-sky" aria-hidden="true" />
+      <p className="play-tree-species break-keep"><b>레벨 {species.level}</b> {species.name}{upcoming && <small>다음 레벨: {upcoming.name}</small>}</p>
       <span className="play-tree-rays" aria-hidden="true" />
       <span className="play-tree-aura" aria-hidden="true" />
       <span className="play-tree-hill" aria-hidden="true"><i /><i /><i /><i /><i /></span>
       <span className="play-tree-fireflies" aria-hidden="true">{Array.from({ length: 14 }, (_, index) => <i key={index} style={{ '--ff-x': `${6 + ((index * 37) % 88)}%`, '--ff-y': `${6 + ((index * 53) % 66)}%`, '--ff-d': `${-(index % 7) * 0.6}s` } as React.CSSProperties} />)}</span>
       <span className="play-tree-petals" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <i key={index} style={{ '--pt-x': `${14 + index * 14}%`, '--pt-d': `${-index * 1.1}s` } as React.CSSProperties} />)}</span>
       {grewToday && <PlayBurst big pieces={18} />}
-      <button type="button" className="play-tree-tap" data-shake={shake || undefined} aria-label={`나무 ${stage}단계 ${STAGE_NAMES[stage - 1]}. 눌러서 흔들어 봐요`} onClick={() => setShake(count => count + 1)}>
+      <button type="button" className="play-tree-tap" data-shake={shake || undefined} aria-label={`${species.name} ${stage}단계 ${STAGE_NAMES[stage - 1]}. 눌러서 흔들어 봐요`} onClick={() => setShake(count => count + 1)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="play-growth-stage-now" src={`/kids/tree-stage-${stage}.webp`} alt="" draggable={false} />
+        <img className="play-growth-stage-now" src={speciesArt(species, stage)} alt="" draggable={false} />
         {shake > 0 && <span className="play-tree-leaves" key={shake} aria-hidden="true">{Array.from({ length: 10 }, (_, index) => <i key={index} style={{ '--leaf-x': `${8 + index * 9}%`, '--leaf-d': `${index * 60}ms` } as React.CSSProperties} />)}</span>}
       </button>
       {watered && <span className="play-tree-rain" aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} style={{ '--rain-x': `${30 + index * 5}%`, '--rain-d': `${index * 90}ms` } as React.CSSProperties} />)}</span>}

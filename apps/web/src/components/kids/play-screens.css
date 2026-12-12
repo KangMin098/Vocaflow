@@ -1379,3 +1379,16 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .kids-root .play-growth{background-image:none}
 @media(prefers-reduced-motion:no-preference){.kids-root .play-tree-gauge>span{animation:play-tree-gauge-in 1.2s cubic-bezier(.2,.8,.2,1) both}}
 @keyframes play-tree-gauge-in{from{transform:scaleX(.6);transform-origin:left}to{transform:none}}
+
+/* 비교 우위 78 — 레벨별 나무 종(종 색 입자·이름표·다음 종 예고) */
+.kids-root .play-tree-species{position:absolute;z-index:3;left:16px;top:14px;margin:0;display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:18px;background:rgba(29,27,53,.72);color:#fff;font-size:18px;font-weight:900}
+.kids-root .play-tree-species b{color:var(--sp-glow,#8fe36a);margin-right:6px}
+.kids-root .play-tree-species small{font-size:14px;font-weight:700;color:#cfc8e3}
+.kids-root .play-tree-live .play-tree-petals i{background:var(--sp-petal,#ff9ec4)}
+.kids-root .play-tree-live .play-tree-aura{background:radial-gradient(circle,color-mix(in srgb,var(--sp-glow,#8fe36a) 45%,transparent),transparent 70%)}
+.kids-root .play-tree-live[data-species=maple] .play-growth-stage-now{filter:hue-rotate(-75deg) saturate(1.3)}
+.kids-root .play-tree-live[data-species=cherry] .play-growth-stage-now{filter:hue-rotate(-110deg) saturate(.9) brightness(1.08)}
+.kids-root .play-tree-live[data-species=orange] .play-growth-stage-now{filter:hue-rotate(-40deg) saturate(1.2)}
+.kids-root .play-tree-live[data-species=rainbow] .play-growth-stage-now{animation-name:play-tree-breathe,play-tree-rainbow;animation-duration:3.2s,8s;animation-iteration-count:infinite;animation-timing-function:ease-in-out,linear}
+@keyframes play-tree-rainbow{to{filter:hue-rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.kids-root .play-tree-live[data-species=rainbow] .play-growth-stage-now{animation:none;filter:hue-rotate(160deg)}}
