@@ -1,0 +1,125 @@
+{
+  "slug": "ov-nasa-eclipse",
+  "titleKo": "밤하늘의 달이 빨갛게 변해요",
+  "officialDownload": "https://images-assets.nasa.gov/video/MAF_20260303_LunarEclipse-Broll/MAF_20260303_LunarEclipse-Broll~orig.mp4",
+  "officialWatch": "https://images.nasa.gov/details/MAF_20260303_LunarEclipse-Broll",
+  "licenseBasis": "NASA Image and Video Library 항목 MAF_20260303_LunarEclipse-Broll(제목 'Total Lunar Eclipse 2026 – New Orleans', center MAF = NASA Michoud Assembly Facility, photographer 'Eric Bordelon', secondary_creator 비어 있음, 2026-03-03, 원본 3840x2160 93.68s, 공식 SRT 'No Audio'). NASA 지침 www.nasa.gov/nasa-brand-center/images-and-media/ (2026-12-13 확인): NASA 자료는 'generally are not subject to copyright in the United States', 'You may use this material for educational or informational purposes', 'NASA should be acknowledged as the source of the material', NASA 휘장·로고타입은 공개 영역이 아니며 보증 암시 금지, 제3자 저작물은 권리자 허락 필요. 이 영상은 설명·크레딧에 제3자 저작권 표시가 없고 화면에 로고·글자가 없다.",
+  "rightsEvidence": {
+    "license_page": "2026-12-13 www.nasa.gov/nasa-brand-center/images-and-media/ 를 직접 열어 'generally are not subject to copyright in the United States' 와 교육·정보 목적 사용 허용, 'NASA should be acknowledged as the source' 문구를 확인했다. 항목 메타데이터(images-api.nasa.gov · metadata.json)도 직접 열었다.",
+    "kid_content": "1초 간격 전편 94장과 자막별 시작·가운데·멈춤 프레임을 봤다: 밤하늘의 달이 월식으로 가려지고 붉게 변하는 장면과 나뭇가지뿐이며 사람·폭력·공포·광고·외부 링크 유도가 없다. 공식 SRT 가 'No Audio' 다(음성 없음).",
+    "nasa_logo": "전편 1초 간격 프레임에 NASA 미트볼·웜 로고·휘장·글자가 한 번도 나오지 않는다(달·나뭇가지·검은 하늘만). Play 는 NASA 이름·로고를 이름·아이콘·썸네일·홍보에 쓰지 않는다.",
+    "nasa_people": "화면에 사람(우주비행사·직원)이 전혀 나오지 않는다 — 달과 나뭇가지 실사만 있다.",
+    "nasa_third_party": "항목 설명·키워드·메타데이터에 NASA 외 저작권자(대학·기업·ESA 등) 표시가 없고, 촬영자 Eric Bordelon(NASA Michoud 시설 영상)만 적혀 있으며 secondary_creator 가 비어 있다. 영상에 음악·음성이 없다(SRT 'No Audio').",
+    "nasa_editorial": "광고·홍보가 아닌 아이 영어 교육(장면 자막·낱말 퀴즈)으로만 쓰고, NASA 휘장을 어디에도(AI 생성 이미지 포함) 쓰지 않는다. 출처 표기에 'NASA does not endorse everyEn Play.' 를 넣었다."
+  },
+  "candidate": {
+    "sourceId": "nasa",
+    "externalId": "nasa-maf_20260303_lunareclipse-broll",
+    "title": "Total Lunar Eclipse 2026 – New Orleans",
+    "series": "Space Explorers",
+    "url": "https://images.nasa.gov/details/MAF_20260303_LunarEclipse-Broll",
+    "mediaKind": "video",
+    "useMode": "overlay",
+    "durationSec": 94,
+    "license": "NASA-media-guidelines",
+    "licenseEvidenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "attribution": "“Total Lunar Eclipse 2026 – New Orleans” (https://images.nasa.gov/details/MAF_20260303_LunarEclipse-Broll). Credit: NASA. NASA does not endorse everyEn Play. Changes: re-encoded to 720p; English captions and word quiz added by everyEn Play.",
+    "ageBand": "kids",
+    "kidFit": "fit",
+    "vLevel": 0,
+    "words": [
+      "big",
+      "black",
+      "moon",
+      "red",
+      "small",
+      "tree",
+      "up",
+      "white"
+    ]
+  },
+  "producerPrecheck": {
+    "framesChecked": 115,
+    "intervalSec": 1,
+    "concerns": [
+      "0-94s: the whole video is dark night sky; the moon is dim at the very end (86-93s, small dark red moon) — calm but low brightness",
+      "No people, animals, danger, logos or on-screen text anywhere; no audio track (official SRT says 'No Audio')"
+    ],
+    "violenceOrFear": "none",
+    "logosOrText": "None. No NASA meatball/worm/insignia, no title card, no credits, no text in any sampled frame.",
+    "verdict": "fit",
+    "notes": "Checked from sampled frames only (every 1 s for the whole 93.7 s film = 94 frames, plus start+0.1 s / middle / end-0.2 s frames of all 7 cues = 21 frames); audio was not reviewed (the official SRT states 'No Audio'). Real-camera B-roll of the 3 March 2026 total lunar eclipse over New Orleans: a white moon, partly shadowed, seen alone in the black sky and behind bare tree branches; later only a white sliver at the bottom is left and the moon turns small and red. Scene changes are soft cross-fades (about 6s, 26-27s, 33-34s, 46s, 53-54s, 66-68s, 78-80s); cues avoid the fades. Stops pause on still, clear frames.",
+    "focus": []
+  },
+  "cues": [
+    {
+      "id": "c1",
+      "atSec": 0.5,
+      "endSec": 5,
+      "caption": "A small moon is up in the black sky.",
+      "words": ["small", "moon", "up", "black"]
+    },
+    {
+      "id": "c2",
+      "atSec": 11,
+      "endSec": 15,
+      "caption": "The big white moon is in the black sky.",
+      "words": ["big", "white", "moon"],
+      "stop": {
+        "prompt": "달은 무슨 색이에요?",
+        "choices": ["red", "white", "green"],
+        "answer": "white"
+      }
+    },
+    {
+      "id": "c3",
+      "atSec": 28,
+      "endSec": 31.6,
+      "caption": "A tree is in front of the moon.",
+      "words": ["tree", "moon"],
+      "stop": {
+        "prompt": "달 앞에 무엇이 있어요?",
+        "choices": ["car", "dog", "tree"],
+        "answer": "tree"
+      }
+    },
+    {
+      "id": "c4",
+      "atSec": 47,
+      "endSec": 52.5,
+      "caption": "The big moon is white behind the tree.",
+      "words": ["big", "white", "tree"]
+    },
+    {
+      "id": "c5",
+      "atSec": 55,
+      "endSec": 64,
+      "caption": "Now the moon is small.",
+      "words": ["small", "moon"],
+      "stop": {
+        "prompt": "달은 어떻게 보여요?",
+        "choices": ["big", "small", "red"],
+        "answer": "small"
+      }
+    },
+    {
+      "id": "c6",
+      "atSec": 69.5,
+      "endSec": 77,
+      "caption": "The top of the moon is black.",
+      "words": ["black", "moon"]
+    },
+    {
+      "id": "c7",
+      "atSec": 81,
+      "endSec": 84,
+      "caption": "The moon is red now.",
+      "words": ["red", "moon"],
+      "stop": {
+        "prompt": "달은 지금 무슨 색이에요?",
+        "choices": ["blue", "red", "green"],
+        "answer": "red"
+      }
+    }
+  ]
+}
