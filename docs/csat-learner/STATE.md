@@ -1,6 +1,6 @@
 working_seq: 11
 done_seq: 11
-updated: 2026-12-12 21:00 KST
-now: seq 11 끝 — 로컬 main 병합 217ba99ae(검증 SHA 04897331e). 병합 뒤 강의 검사 3건 수정(R-ORDER 문장 둘로 · R-SUMMARY 칸→자리 · R-TOPIC 2걸음 강의 없음). csat 테스트 실패 6건은 main 에도 같은 실패(우리 것 아님) · tsc 14 오류 전부 main 유입 파일. 빌드 1회는 안 함(/csat/pilot production 404 는 pilotSwitch 단위 테스트 근거).
-next: 검수 세션 최종 판정. #10 실화면 걷기 완주(2014A·2014B 끝 · 나머지) · LIVE_WALK.md 는 덧커밋.
-blocked: 없음 — overlay DB 적용 · 원격 반영 · 서버/폴더 정리는 사용자 결정(COMPLETION_REPORT §4).
+updated: 2026-12-12 22:15 KST
+now: #10 문항 완주 끝 — 29/29 회차 · 120/120 행(LIVE_WALK.md). 2016 · 2021 새 과정 등록(3a63ca217 · 화법 통과 뒤). 묶음 6 · pilot 은 걷기 스크립트를 고쳤으나 개발 서버 3021 이 500 으로 망가져 미완.
+next: 사용자가 3021(PID 18160)을 내리거나 CSAT_PILOT=1 로 다시 띄우면 WALK_ONLY_EXTRA=1 로 묶음 6 · pilot 걷기 → LIVE_WALK 덧붙임. production 빌드로 제출 전 JS 원장 자료 측정.
+blocked: 개발 서버 3021(PID 18160) 500 — 이 세션은 프로세스 종료 권한 거부됨. 사용자 조치 필요(멈춤 또는 재기동). overlay DB · 원격은 사용자 결정.

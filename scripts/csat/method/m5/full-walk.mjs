@@ -340,7 +340,7 @@ for (const { exam, verdict } of plan) {
 }
 
 // ── 묶음 표본 6 · /csat/pilot ────────────────────────────────────────────
-const BUNDLE_SAMPLE = ['blank-01', 'chart-01', 'grammar-01', 'order-01', 'imply-01', 'xfact-01']
+const BUNDLE_SAMPLE = process.env.WALK_BUNDLES ? process.env.WALK_BUNDLES.split(',') : ['blank-01', 'chart-01', 'grammar-01', 'order-01', 'imply-01', 'xfact-01']
 const ADVANCE = ['bundle-start', 'bundle-no-paper-go', 'bundle-scene-answer', 'bundle-next', 'bundle-take-next', 'bundle-to-transfer-unsaved', 'bundle-recall-go']
 async function keyboardJudge(p) {
   let tabs = 0
@@ -386,9 +386,13 @@ for (const w of process.env.WALK_SKIP_EXTRA === '1' ? [] : [1440, 375]) {
     await p.waitForTimeout(1500)
     for (let i = 0; i < 80 && !r.finished; i++) {
       const t = await visibleTids(p)
+      // WALK_TRACE=1: 묶음 걸음마다 보이는 단추 · 누른 것(멈춘 곳 찾기)
+      if (process.env.WALK_TRACE === '1') console.log(JSON.stringify({ trace: id, w, i, at: new Date().toISOString().slice(11, 19), t: t.filter((x) => /^bundle-|^judge-|^ledger-/.test(x)).slice(0, 14) }))
       if (t.includes('bundle-finish')) { r.finished = true; break }
       if (t.includes('bundle-blocked') || t.includes('bundle-signin')) { r.blocked = t.find((x) => /blocked|signin/.test(x)); break }
-      if (t.includes('judge-submit')) {
+      // 새 과정은 판단 걸음(ledger-steps)이 먼저고 제출 단추는 그 뒤에 나온다 — 걸음이 보이면 키보드 판단을 시작한다(keyboardJudge 가 걸음 → 선지 → 제출까지 간다)
+      if (t.includes('judge-submit') || (t.includes('ledger-steps') && !r.clicks.includes(`judged@${r.submits}`))) {
+        r.clicks.push(`judged@${r.submits}`)
         const tabs = await keyboardJudge(p)
         if (tabs == null) { r.stuck = 'judge'; break }
         await p.keyboard.press('Enter')
@@ -397,8 +401,19 @@ for (const w of process.env.WALK_SKIP_EXTRA === '1' ? [] : [1440, 375]) {
         await p.waitForTimeout(2500)
         continue
       }
+      // 첫 화면 물음(bundle-task-n)에 답해야 「첫 문항 열기」가 켜진다 — 답이 아직 없으면 첫 선택지를 고른다(12-12 · 꺼진 단추를 90초씩 누르던 것)
+      if (t.includes('bundle-task-0') && !t.includes('bundle-task-feedback') && !r.clicks.includes('bundle-task-0')) {
+        r.clicks.push('bundle-task-0')
+        await p.locator('[data-testid=bundle-task-0]').first().click().catch(() => {})
+        await p.waitForTimeout(2000)
+        continue
+      }
       const mapPick = t.find((x) => /^bundle-contrast-map-s\d+$/.test(x))
-      const btn = mapPick && !r.clicks.includes(mapPick) ? mapPick : ADVANCE.find((b) => t.includes(b))
+      let btn = mapPick && !r.clicks.includes(mapPick) ? mapPick : null
+      // 꺼진 단추는 건너뛴다(시험지 확인 전 「첫 문항 열기」 등) — 켜진 다음 단추로
+      for (const b of btn ? [] : ADVANCE.filter((x) => t.includes(x))) {
+        if (await p.locator(`[data-testid=${b}]`).first().isEnabled().catch(() => false)) { btn = b; break }
+      }
       if (!btn) { r.stopAt = t.filter((x) => /^bundle-|^judge-/.test(x)).slice(0, 10).join(','); break }
       r.clicks.push(btn)
       await p.locator(`[data-testid=${btn}]`).first().click().catch(() => {})
