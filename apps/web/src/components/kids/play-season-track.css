@@ -336,6 +336,65 @@ button.play-st-album-card { cursor: pointer; }
 .play-st-chant-now { margin: 0; color: var(--st-ink); font-weight: 800; }
 .play-st-chant-now b { font-family: var(--font-en, inherit); color: var(--st-accent-ink); font-size: 1.1rem; }
 
+/* 챈트 뒤 「방금 노래한 낱말 고르기」 · 낱말 기록 표시 */
+.play-st-chant-ask { justify-self: start; }
+.play-st-chant-quiz { display: grid; gap: 8px; padding: 10px; border-radius: 16px; background: color-mix(in srgb, var(--st-accent) 9%, #fff); color: var(--st-ink); animation: play-st-rise-in 320ms var(--ease, ease) both; }
+.play-st-chant-quiz .play-st-words-step b { font-family: var(--font-en, inherit); color: var(--st-accent-ink); }
+.play-st-choices button[data-hit] { box-shadow: inset 0 0 0 3px var(--st-ok), 0 3px 0 rgba(0, 0, 0, 0.12); animation: play-st-pop 420ms ease-out; }
+.play-st-choices button:disabled { cursor: default; }
+.play-st-recorded { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border-radius: 999px; background: #e6f3ec; color: #1f5a3f; font-size: 0.78rem; font-weight: 800; }
+
+/* 시즌 공연 무대: 막이 열린 무대 · 흔들리는 조명 · 오른 등급만큼 불 켜진 계단 */
+.play-st-stage { display: grid; gap: 10px; padding: 12px; border-radius: 18px; background: #fff; color: var(--st-ink); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--st-accent) 40%, #fff); }
+.play-st-stage-scene { position: relative; overflow: hidden; overflow: clip; contain: paint; height: 84px; border-radius: 14px; background: linear-gradient(180deg, #2a1d3d 0, #3c2a55 62%, #8a5a2b 62%, #6d4520 100%); }
+.play-st-spot { position: absolute; top: -10px; left: 50%; width: 120px; height: 110px; margin-left: -60px; background: radial-gradient(ellipse at 50% 100%, rgba(255, 236, 160, 0.75), rgba(255, 236, 160, 0) 70%); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); transform-origin: 50% 0; animation: play-st-sway 4.8s ease-in-out infinite alternate; opacity: 0.35; }
+.play-st-stage[data-lit='1'] .play-st-spot { opacity: 0.6; }
+.play-st-stage[data-lit='2'] .play-st-spot, .play-st-stage[data-lit='3'] .play-st-spot { opacity: 0.9; }
+.play-st-curtain { position: absolute; top: 0; bottom: 22%; width: 22%; background: repeating-linear-gradient(90deg, #a3263a 0 10px, #861c2e 10px 18px); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); animation: play-st-curtain 6s ease-in-out infinite alternate; }
+.play-st-curtain[data-side='left'] { left: 0; border-bottom-right-radius: 70% 30%; transform-origin: 0 0; }
+.play-st-curtain[data-side='right'] { right: 0; border-bottom-left-radius: 70% 30%; transform-origin: 100% 0; animation-delay: -3s; }
+.play-st-stage-steps { position: absolute; left: 50%; bottom: 10px; display: flex; align-items: flex-end; gap: 6px; transform: translateX(-50%); }
+.play-st-stage-steps i { display: block; width: 34px; border-radius: 6px 6px 2px 2px; background: #5b4636; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.15); transition: background-color var(--dur-fast, 160ms) var(--ease, ease); }
+.play-st-stage-steps i:nth-child(1) { height: 12px; }
+.play-st-stage-steps i:nth-child(2) { height: 20px; }
+.play-st-stage-steps i:nth-child(3) { height: 28px; }
+.play-st-stage-steps i[data-on] { background: #ffd23f; box-shadow: 0 0 10px 2px rgba(255, 210, 63, 0.7); animation: play-st-glow 2.4s ease-in-out infinite; }
+.play-st-stage-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; color: var(--st-ink); }
+.play-st-stage-head svg { color: var(--st-accent-ink); }
+.play-st-stage-head b { color: var(--st-ink); font-size: 1rem; }
+.play-st-stage-head strong { padding: 1px 12px; border-radius: 999px; background: var(--st-ok); color: #fff; font-size: 0.95rem; font-weight: 900; }
+.play-st-stage-head small { flex-basis: 100%; color: var(--st-soft); font-size: 0.85rem; font-weight: 600; }
+.play-st-stage-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.play-st-stage-tiers li { display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0; padding: 10px 6px; border-radius: 16px; background: #faf6ee; color: var(--st-ink); text-align: center; }
+.play-st-stage-tiers li[data-phase='ready'] { background: #fff4d6; box-shadow: inset 0 0 0 2px #e0a526; }
+.play-st-stage-tiers li[data-phase='ready'] .play-st-node { animation: play-st-glow 1.8s ease-in-out infinite; }
+.play-st-stage-tiers li[data-phase='claimed'] { background: #e6f3ec; box-shadow: inset 0 0 0 2px var(--st-ok); }
+.play-st-stage-tiers li[data-phase='next'] { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--st-accent) 45%, #fff); }
+.play-st-stage-tiers .play-st-tier-text { display: grid; gap: 2px; }
+.play-st-stage-tiers .play-st-wait, .play-st-stage-tiers .play-st-got { min-height: 44px; display: inline-flex; align-items: center; }
+@container (max-width: 520px) { .play-st-stage-tiers { grid-template-columns: minmax(0, 1fr); } .play-st-stage-tiers li { grid-template-columns: auto minmax(0, 1fr) auto; justify-items: start; text-align: start; } }
+.play-st-badge[data-tone='stage'] { background: #fff4d6; color: #7a4b00; }
+
+/* 시즌 회고(축제 주간) */
+.play-st-recap { display: grid; gap: 10px; padding: 12px; border-radius: 18px; background: linear-gradient(160deg, color-mix(in srgb, var(--st-accent) 18%, #fff), #fff 65%); color: var(--st-ink); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--st-accent) 45%, #fff); animation: play-st-rise-in 420ms var(--ease, ease) both; }
+.play-st-recap-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; color: var(--st-ink); }
+.play-st-recap-head svg { color: var(--st-accent-ink); }
+.play-st-recap-head b { color: var(--st-ink); font-size: 1rem; }
+.play-st-recap-head small { flex-basis: 100%; color: var(--st-soft); font-size: 0.85rem; font-weight: 600; }
+.play-st-recap-words { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 8px 12px; border-radius: 14px; background: #fff; color: var(--st-ink); font-weight: 800; }
+.play-st-recap-words svg { color: var(--st-accent-ink); }
+.play-st-recap-words strong { padding: 1px 10px; border-radius: 999px; background: var(--st-ok); color: #fff; font-weight: 900; }
+.play-st-recap-words[data-grown] { box-shadow: inset 0 0 0 2px var(--st-ok); }
+.play-st-recap-stickers { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.play-st-recap-stickers li { animation: play-st-bob 3.2s ease-in-out infinite; }
+.play-st-recap-stickers li:nth-child(2n) { animation-delay: -1.1s; }
+.play-st-recap-stickers li:nth-child(3n) { animation-delay: -2.2s; }
+.play-st-recap-stickers button { display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 4px; border: 0; border-radius: 14px; background: #fff; color: var(--st-ink); box-shadow: inset 0 0 0 2px var(--st-line); cursor: pointer; }
+.play-st-recap-empty { color: var(--st-soft); font-weight: 700; }
+.play-st-recap-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.play-st-recap-facts li { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--st-ink); font-size: 0.85rem; font-weight: 800; box-shadow: inset 0 0 0 1px var(--st-line); }
+.play-st-recap-facts svg { color: var(--st-accent-ink); }
+
 .play-st-note { margin: 10px 0 0; font-weight: 800; color: #2b2118; }
 
 .play-st button:focus-visible { outline: 4px solid #1f6feb; outline-offset: 3px; }
@@ -357,6 +416,10 @@ button.play-st-album-card { cursor: pointer; }
   100% { transform: translate3d(var(--drift), -300px, 0); opacity: 0; }
 }
 @keyframes play-st-twinkle { from { opacity: 0.2; } to { opacity: 0.75; } }
+@keyframes play-st-sway { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes play-st-curtain { from { transform: scaleX(1); } to { transform: scaleX(0.86); } }
+@keyframes play-st-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes play-st-rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* 움직임 줄이기: 끄지 않고 낮춘다(입자는 제자리에 멈추고 은은한 페이드만 · 이동·확대 없이 페이드·느린 빛) */
 @media (prefers-reduced-motion: reduce) {
@@ -368,4 +431,9 @@ button.play-st-album-card { cursor: pointer; }
   .play-st-choices button[data-miss] { animation: play-st-fade 360ms ease-out; }
   .play-st-chant-words > span, .play-st-chant-words > span[data-lit] { transform: none; transition: background-color 200ms ease; }
   .play-st-bar i { transition-duration: 200ms; }
+  .play-st-spot { transform: none; animation: play-st-twinkle 5s ease-in-out infinite alternate; }
+  .play-st-curtain { transform: none; animation: none; }
+  .play-st-recap-stickers li { transform: none; animation: play-st-twinkle 4s ease-in-out infinite alternate; }
+  .play-st-recap, .play-st-chant-quiz { animation: play-st-fade 400ms ease-out both; }
+  .play-st-choices button[data-hit] { animation: play-st-fade 400ms ease-out; }
 }

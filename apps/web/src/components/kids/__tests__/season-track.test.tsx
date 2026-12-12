@@ -5,8 +5,9 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createRoot, type Root } from 'react-dom/client'
 import { act } from 'react'
-import { afterEach, beforeEach, expect, it } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { SeasonQuest } from '../PlaySeasonTrack'
+import { PlayRecallProvider } from '../PlayRecall'
 import { calendarDay, mondayOf, trackKey } from '@/lib/play-content/seasons'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 
@@ -223,4 +224,132 @@ it('계절 입자는 카드·머리 띠·하늘 층 밖으로 그려지지 않�
   expect(rule('.play-st-sky')).toMatch(/contain: strict/)
   expect(rule('.play-st-event')).toMatch(/clip-path: inset\(0 round 22px\)/)
   expect(rule('.play-st-head')).toMatch(/contain: paint/)
+})
+
+// ── 공연 등급 · 다시 떠올리기 · 시즌 회고 ──────────────────────────
+
+const LAST = new Date('2026-12-29T10:00:00') // 별빛 축제 3주째(마지막 주) · 겨울 5주째
+const eventCard = (id: string) => [...host.querySelectorAll('.play-st-event')].find(item => item.getAttribute('data-event') === id)!
+const learned = (count: number) => ['star', 'moon', 'cold', 'hat', 'tree', 'milk', 'bed', 'shoe', 'cake', 'box'].slice(0, count)
+
+it('공연 무대: 시즌 시작 스냅샷 대비 새로 기억한 낱말로만 등급이 열리고, 받으면 공연 기록·시즌 도장에 남는다', () => {
+  localStorage.setItem('everyen-play-event-weeks:kid-1', JSON.stringify({ 'start:winter:2026': { learned: 2, plays: 3, week: 1, avg: 0 } }))
+  act(() => { root.render(<SeasonQuest growth={{ ...growth, learnedWords: learned(6) }} childId="kid-1" now={NOW} />) })
+  const stage = host.querySelector('.play-st-stage')!
+  expect(stage.textContent).toContain('새로 기억한 낱말 4개')
+  expect(stage.textContent).toContain('이번 시즌에 새로 기억한 낱말로만 올라가요')
+  expect(stage.textContent).toContain('2개 더 기억하면')
+  expect(host.textContent).toContain('쓸 수 있는 도장 0개')
+  act(() => { byLabel('공연 1등급 첫 무대 눈꽃 도장 받기')!.click() })
+  expect(JSON.parse(localStorage.getItem('everyen-play-season-stage:kid-1') ?? '[]')).toEqual(['stage:winter:2026:1'])
+  expect(host.textContent).toContain('공연 등급 「첫 무대」에 올랐어요')
+  expect(host.querySelector('.play-st-badge[data-tone="stage"]')?.textContent).toContain('첫 무대')
+  expect(host.textContent).toContain('쓸 수 있는 도장 1개')
+  // 금화 기록(track 키)은 만들지 않고, 스냅샷은 그대로 남는다
+  expect(JSON.parse(localStorage.getItem('everyen-play-events:kid-1') ?? '[]')).toEqual([])
+  expect(JSON.parse(localStorage.getItem('everyen-play-event-weeks:kid-1') ?? '{}')['start:winter:2026']).toEqual({ learned: 2, plays: 3, week: 1, avg: 0 })
+})
+
+it('공연 무대: 처음 보면 지금 기록으로 스냅샷을 남겨 0부터 센다 · 낱말 기록이 없으면 스냅샷 없이 잠근다', () => {
+  act(() => { root.render(<SeasonQuest growth={{ ...growth, learnedWords: learned(5) }} childId="kid-1" now={NOW} />) })
+  expect(JSON.parse(localStorage.getItem('everyen-play-event-weeks:kid-1') ?? '{}')['start:winter:2026']).toMatchObject({ learned: 5, plays: 2, week: 7 })
+  expect(host.querySelector('.play-st-stage')?.textContent).toContain('새로 기억한 낱말 0개')
+  expect(buttons().some(button => button.getAttribute('aria-label')?.startsWith('공연 '))).toBe(false)
+  act(() => root.unmount())
+  localStorage.clear()
+  root = createRoot(host)
+  act(() => { root.render(<SeasonQuest growth={growth} childId="kid-1" now={NOW} />) })
+  expect(host.querySelector('.play-st-stage')?.textContent).toContain('낱말 기록이 생기면')
+  expect(Object.keys(JSON.parse(localStorage.getItem('everyen-play-event-weeks:kid-1') ?? '{}')).some(key => key.startsWith('start:'))).toBe(false)
+})
+
+it('시즌 낱말 미션: 낱말마다 처음 고른 답만 다시 떠올리기로 보내고(shown = 보기 수), 기록되면 「기록됨」을 보인다', async () => {
+  const submit = vi.fn(async () => ({ correct: true }))
+  act(() => { root.render(<PlayRecallProvider childId="c" submit={submit}><SeasonQuest growth={growth} childId="kid-1" now={NOW} /></PlayRecallProvider>) })
+  expect(host.textContent).toContain('낱말마다 처음 고른 답이 낱말 기록에 남아요')
+  act(() => { buttons().find(button => button.textContent?.includes('듣고 시작하기'))!.click() })
+  await act(async () => { byLabel('신발')!.click() })
+  await act(async () => { byLabel('달')!.click() })
+  expect(submit.mock.calls).toEqual([['c', 'moon', 'shoe', 3]])
+  await act(async () => { byLabel('신발')!.click() })
+  await act(async () => { byLabel('잠자다')!.click() })
+  expect(submit.mock.calls).toEqual([['c', 'moon', 'shoe', 3], ['c', 'shoe', 'shoe', 3], ['c', 'sleep', 'sleep', 3]])
+  expect(host.querySelectorAll('.play-st-words-done .play-st-recorded')).toHaveLength(3)
+  // 「한 번 더」의 답은 다시 보내지 않는다
+  act(() => { buttons().find(button => button.textContent?.includes('한 번 더'))!.click() })
+  await act(async () => { byLabel('달')!.click() })
+  expect(submit).toHaveBeenCalledTimes(3)
+})
+
+it('시즌 낱말 미션: 기록이 거절되면 「기록」 문구를 보이지 않는다', async () => {
+  const submit = vi.fn(async (): Promise<{ correct: boolean }> => { throw new Error('rejected') })
+  act(() => { root.render(<PlayRecallProvider childId="c" submit={submit}><SeasonQuest growth={growth} childId="kid-1" now={NOW} /></PlayRecallProvider>) })
+  act(() => { buttons().find(button => button.textContent?.includes('듣고 시작하기'))!.click() })
+  await act(async () => { byLabel('달')!.click() })
+  await act(async () => { byLabel('신발')!.click() })
+  await act(async () => { byLabel('잠자다')!.click() })
+  expect(submit).toHaveBeenCalledTimes(3)
+  expect(host.querySelector('.play-st-recorded')).toBeNull()
+})
+
+it('축제 챈트 뒤 「방금 노래한 낱말 고르기」 1회: 첫 답만 다시 떠올리기로 보내고 맞히면 낱말을 밝힌다', async () => {
+  localStorage.setItem('everyen-play-events:kid-1', JSON.stringify([trackKey('holiday', 2026, 3, 4)]))
+  const submit = vi.fn(async () => ({ correct: false }))
+  act(() => { root.render(<PlayRecallProvider childId="c" submit={submit}><SeasonQuest growth={growth} childId="kid-1" now={LAST} /></PlayRecallProvider>) })
+  const chant = eventCard('holiday').querySelector('.play-st-chant:not([data-locked])')!
+  const ask = () => [...chant.querySelectorAll('button')].find(button => button.textContent?.includes('방금 노래한 낱말 고르기'))
+  const stop = () => [...chant.querySelectorAll('button')].find(button => button.textContent === '멈추기')!
+  expect(ask()).toBeUndefined()
+  act(() => { byLabel('star, tree, box 챈트 박자 맞춰 듣기')!.click() })
+  act(() => { stop().click() })
+  act(() => { ask()!.click() })
+  const quiz = chant.querySelector('.play-st-chant-quiz')!
+  expect(quiz.textContent).toContain('방금 노래한 낱말이에요')
+  const choice = (ko: string) => [...quiz.querySelectorAll('button')].find(button => button.getAttribute('aria-label') === ko)!
+  await act(async () => { choice('상자').click() })
+  expect(quiz.textContent).toContain('다시 들어 볼까요')
+  await act(async () => { choice('나무').click() })
+  expect(quiz.textContent).toContain('맞았어요! 방금 노래한 낱말 tree')
+  expect(submit.mock.calls).toEqual([['c', 'tree', 'box', 3]])
+  expect(quiz.textContent).toContain('처음 고른 답을 낱말 기록에 남겼어요')
+  // 한 묶음에 한 번 — 다시 노래해도 고르기 버튼은 다시 나오지 않는다
+  act(() => { byLabel('star, tree, box 챈트 박자 맞춰 듣기')!.click() })
+  act(() => { stop().click() })
+  expect(ask()).toBeUndefined()
+})
+
+it('축제 챈트: 박자 맞춰 듣기가 끝나면 고르기가 바로 열린다(입구가 없으면 기록 문구 없음)', () => {
+  vi.useFakeTimers()
+  try {
+    localStorage.setItem('everyen-play-events:kid-1', JSON.stringify([trackKey('holiday', 2026, 3, 4)]))
+    act(() => { root.render(<SeasonQuest growth={growth} childId="kid-1" now={LAST} />) })
+    act(() => { byLabel('star, tree, box 챈트 박자 맞춰 듣기')!.click() })
+    act(() => { vi.advanceTimersByTime(950 * 12 + 50) })
+    const quiz = eventCard('holiday').querySelector('.play-st-chant-quiz')
+    expect(quiz?.textContent).toContain('방금 노래한 낱말이에요')
+    expect(quiz?.querySelector('.play-st-recorded')).toBeNull()
+  } finally { vi.useRealTimers() }
+})
+
+it('시즌 회고(축제 주간): 이번 시즌 새로 기억한 낱말 수를 실제 수로 · 0이면 수 대신 부드러운 말', () => {
+  localStorage.setItem('everyen-play-event-weeks:kid-1', JSON.stringify({ 'start:holiday:2026': { learned: 2, plays: 3, week: 1, avg: 0 } }))
+  localStorage.setItem('everyen-play-season-stickers:kid-1', JSON.stringify(['sticker:holiday:2026:w2:1:0']))
+  act(() => { root.render(<SeasonQuest growth={{ ...growth, learnedWords: learned(5) }} childId="kid-1" now={LAST} />) })
+  const recap = eventCard('holiday').querySelector('.play-st-recap')!
+  expect(recap.textContent).toContain('겨울 별빛 축제 돌아보기')
+  expect(recap.querySelector('.play-st-recap-words')?.textContent).toContain('이번 시즌 새로 기억한 낱말 3개')
+  expect(recap.textContent).toContain('스티커 1장')
+  act(() => { byLabel('star, 별 — 영어로 듣기')!.click() })
+  expect(spoken).toContain('star')
+  // 겨울(5주째)은 아직 마지막 주가 아니다
+  expect(eventCard('winter').querySelector('.play-st-recap')).toBeNull()
+  // 새로 기억한 낱말이 없으면 0이라고 말하지 않는다
+  act(() => root.unmount())
+  localStorage.clear()
+  root = createRoot(host)
+  act(() => { root.render(<SeasonQuest growth={{ ...growth, learnedWords: learned(5) }} childId="kid-1" now={LAST} />) })
+  const soft = eventCard('holiday').querySelector('.play-st-recap-words')!
+  expect(soft.textContent).toContain('새 낱말은 다음 시즌에 함께 키워요')
+  expect(soft.textContent).not.toMatch(/\d/)
+  expect(eventCard('holiday').querySelector('.play-st-recap')?.textContent).toContain('스티커는 다음 시즌 앨범에서 함께 모아요')
 })

@@ -532,14 +532,18 @@ export interface SeasonWordHarvest { words: SeasonWordSticker[]; learned: number
 /** 축제 주간 챈트: 시즌 마지막 주 4단을 받으면 그 시즌 낱말 챈트가 열린다 */
 export interface SeasonChant { week: number; key: string; unlocked: boolean; groups: string[][] }
 
-export interface SeasonView { calendar: SeasonCalendar; weeks: SeasonWeekView[]; stamps: number; album: StickerAlbum; words: SeasonWordHarvest | null; chant: SeasonChant }
+/** stamps = 보상 길 도장 + 공연 등급 도장(그 시즌에 모은 수) · stage = 시즌 공연 등급(새로 기억한 낱말로 연다) */
+export interface SeasonView { calendar: SeasonCalendar; weeks: SeasonWeekView[]; stamps: number; album: StickerAlbum; words: SeasonWordHarvest | null; chant: SeasonChant; stage: SeasonStage }
+
+/** seasonView 의 덧붙임 기록: starts = 시즌 시작 스냅샷(주 기록 저장소) · stageLog = 공연 등급 받은 기록 */
+export interface SeasonViewExtra { starts?: SeasonStarts; stageLog?: readonly string[] }
 
 /**
  * 지금 열린 시즌의 주별 보상 길 — 이번 주까지는 열리고, 다음 주는 미리보기로 하나만.
  * stickerLog = 시즌 스티커 기록(everyen-play-season-stickers) — 2주부터 1·3단을 스티커로 바꿔 보인다(applyStickers).
  * 단 문턱은 주마다 그 주 앞 4주 실제 평균으로 올린다(weekBaseline · 다음 주 미리 보기는 이번 주 기준).
  */
-export function seasonView(event: SeasonEvent, growth: PlayGrowth, claims: readonly string[], ownedItems: readonly DecorationId[], log: WeekLog, now: Date, stickerLog: readonly string[] = []): SeasonView | null {
+export function seasonView(event: SeasonEvent, growth: PlayGrowth, claims: readonly string[], ownedItems: readonly DecorationId[], log: WeekLog, now: Date, stickerLog: readonly string[] = [], extra: SeasonViewExtra = {}): SeasonView | null {
   const calendar = seasonCalendar(event, now)
   if (!calendar) return null
   const shown = Math.min(calendar.weeks, calendar.week + 1)
@@ -572,7 +576,9 @@ export function seasonView(event: SeasonEvent, growth: PlayGrowth, claims: reado
     : null
   const chantKey = trackKey(event.id, calendar.year, calendar.weeks, CHANT_TIER)
   const chant: SeasonChant = { week: calendar.weeks, key: chantKey, unlocked: expandTrackClaims(claims).has(chantKey), groups: chunkWords(pool) }
-  return { calendar, weeks: withStickers, stamps: seasonStamps(event, calendar.year, claims), album, words, chant }
+  const stageLog = extra.stageLog ?? []
+  const stage = seasonStage(event, calendar, growth, extra.starts ?? {}, stageLog)
+  return { calendar, weeks: withStickers, stamps: seasonStamps(event, calendar.year, claims) + stageStamps(event, calendar.year, stageLog), album, words, chant, stage }
 }
 
 const chunkWords = (words: readonly string[]) => Array.from({ length: Math.ceil(words.length / SEASON_WORDS_PER_WEEK) }, (_, index) => words.slice(index * SEASON_WORDS_PER_WEEK, (index + 1) * SEASON_WORDS_PER_WEEK))
@@ -1024,6 +1030,182 @@ export function seasonWordRecord(words: readonly string[], learnedWords: readonl
   return words.map(word => ({ word, known: known.has(word.toLowerCase()) }))
 }
 
+// ── 시즌 공연 등급(새로 기억한 낱말로 여는 상위 등급) ──────────────
+// 시즌 시작 스냅샷: 그 시즌을 이 기기에서 처음 본 때의 누적 기억 낱말 수(growth.learnedWords — 쉬어도 줄지 않는다)와
+// 누적 놀이 수 · 시즌 주 · 그 주 앞 4주 평균 놀이 횟수. 주 기록 저장소(everyen-play-event-weeks:<아이>)에
+// `start:<이벤트>:<시즌 해>` → { learned, plays, week, avg } 로 남는다. 한 번 정하면 바꾸지 않고, 열린 시즌이 아니면 지운다.
+// 낱말 기록(learnedWords)이 없으면 스냅샷을 만들지 않는다(0으로 꾸미지 않는다).
+// 새로 기억한 낱말 = 지금 learnedWords 수 − 스냅샷 learned(0 이상). 공연 등급 셋은 이 수로만 열린다 — 놀이 횟수·접속한 날·시간으로는 열리지 않는다.
+// 문턱은 tierNeeds 와 같은 방식: 기본값(스냅샷부터 남은 주가 3주 이하면 짧은 기본값) 아래로 내려가지 않고, 개인 속도
+// (스냅샷까지 놀이 한 번당 기억 낱말 × 그 주 앞 4주 평균 놀이 횟수 × 남은 주)의 30·60·100% 로 올리되 상한을 넘지 않는다.
+// 문턱은 스냅샷에서 정해져 시즌 동안 움직이지 않는다. 보상은 시즌 도장(교환소·큰 선물로 이어진다) — 금화는 주지 않는다.
+// 받은 기록은 `everyen-play-season-stage:<아이>` 에 `stage:<이벤트>:<시즌 해>:<등급>` 으로 남는다(지난 시즌은 `stage-sum` 으로 접힌다).
+
+export interface SeasonStart {
+  /** 스냅샷 때 누적 기억 낱말 수 */
+  learned: number
+  /** 스냅샷 때 누적 놀이 수(네 영역 합) */
+  plays: number
+  /** 스냅샷을 만든 시즌 주(1부터) */
+  week: number
+  /** 그 주 앞 4주 평균 놀이 횟수(모르면 0) */
+  avg: number
+}
+export type SeasonStarts = Readonly<Record<string, SeasonStart>>
+const START_KEY = /^start:([a-z]+):(\d{4})$/
+export function seasonStartKey(eventId: SeasonEventId, seasonYear: number): string { return `start:${eventId}:${seasonYear}` }
+
+/** 주 기록 저장값에서 시즌 시작 스냅샷만 골라 정리한다(주 칸 · 깨진 값은 버린다) */
+export function cleanSeasonStarts(saved: unknown): SeasonStarts {
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {}
+  const out: Record<string, SeasonStart> = {}
+  for (const [key, value] of Object.entries(saved as Record<string, unknown>)) {
+    const match = START_KEY.exec(key)
+    if (!match || !isEventId(match[1]) || !value || typeof value !== 'object' || Array.isArray(value)) continue
+    const [learned, plays, week, avg] = (['learned', 'plays', 'week', 'avg'] as const).map(field => Number((value as Record<string, unknown>)[field] ?? 0))
+    if (![learned, plays, week, avg].every(number => Number.isFinite(number) && number >= 0)) continue
+    if (week < 1 || week > MAX_SEASON_WEEKS) continue
+    out[key] = { learned: Math.floor(learned), plays: Math.floor(plays), week: Math.floor(week), avg: Math.round(avg * 100) / 100 }
+  }
+  return out
+}
+
+/** 누적 기억 낱말 수(learnedWords · 소문자 중복 제거). 기록이 서버에서 오지 않았으면 null */
+export function learnedCount(growth: Pick<PlayGrowth, 'learnedWords'>): number | null {
+  if (!Array.isArray(growth.learnedWords)) return null
+  return new Set(growth.learnedWords.map(word => String(word).trim().toLowerCase()).filter(Boolean)).size
+}
+
+/** 누적 놀이 수(네 영역 total 합) */
+export function totalPlays(growth: Pick<PlayGrowth, 'skills'>): number {
+  return growth.skills.listen.total + growth.skills.speak.total + growth.skills.read.total + growth.skills.write.total
+}
+
+/**
+ * 스냅샷 갱신: 지금 열린 시즌 중 스냅샷이 없는 시즌에 지금 기록을 남기고(learnedWords 가 있을 때만), 열린 시즌이 아닌 스냅샷은 지운다.
+ * 있는 스냅샷은 바꾸지 않는다. 바뀐 것이 없으면 같은 객체(쓰기 생략).
+ */
+export function nextSeasonStarts(starts: SeasonStarts, growth: PlayGrowth, log: WeekLog, now: Date): SeasonStarts {
+  const learned = learnedCount(growth)
+  const open = new Map<string, SeasonCalendar>()
+  for (const event of SEASON_EVENTS) {
+    const calendar = seasonCalendar(event, now)
+    if (calendar) open.set(seasonStartKey(event.id, calendar.year), calendar)
+  }
+  const out: Record<string, SeasonStart> = {}
+  let changed = false
+  for (const [key, value] of Object.entries(starts)) {
+    if (open.has(key)) out[key] = value
+    else changed = true
+  }
+  if (learned !== null) {
+    for (const [key, calendar] of open) {
+      if (out[key]) continue
+      const avg = weekBaseline(growth, log, calendar.weekStarts[calendar.week - 1], now).plays
+      out[key] = { learned, plays: totalPlays(growth), week: calendar.week, avg: avg === null ? 0 : Math.round(avg * 100) / 100 }
+      changed = true
+    }
+  }
+  return changed ? out : starts
+}
+
+export const STAGE_NAMES = ['첫 무대', '박수 무대', '주인공 무대'] as const
+/** 새로 기억한 낱말 수 기본 문턱 — 남은 주가 짧으면(축제·늦게 연 시즌) short */
+export const STAGE_BASE = { long: [3, 6, 10], short: [1, 3, 5] } as const
+export const STAGE_CAP = { long: [6, 12, 20], short: [3, 6, 9] } as const
+export const STAGE_SHARE = [0.3, 0.6, 1] as const
+export const STAGE_SHORT_WEEKS = 3
+/** 개인 속도를 셀 만큼의 누적 놀이 수(이보다 적으면 기본 문턱) */
+export const STAGE_MIN_PLAYS = 20
+export const STAGE_REWARDS: readonly TrackReward[] = [{ kind: 'stamp', big: false }, { kind: 'stamp', big: false }, { kind: 'stamp', big: true }]
+
+/** 공연 등급 문턱(새로 기억한 낱말 수). weeksLeft = 스냅샷 주부터 시즌 끝까지 주 수 · start = 스냅샷(없으면 기본값) */
+export function stageNeeds(weeksLeft: number, start: Pick<SeasonStart, 'learned' | 'plays' | 'avg'> | null = null): number[] {
+  const short = weeksLeft <= STAGE_SHORT_WEEKS
+  const base = short ? STAGE_BASE.short : STAGE_BASE.long
+  const cap = short ? STAGE_CAP.short : STAGE_CAP.long
+  const expected = start && start.plays >= STAGE_MIN_PLAYS && start.avg > 0 ? (start.learned / start.plays) * start.avg * Math.max(1, weeksLeft) : null
+  return rising(base.map((at, index) => lift(at, cap[index], expected, STAGE_SHARE[index])))
+}
+
+export function stageKey(eventId: SeasonEventId, seasonYear: number, grade: number): string { return `stage:${eventId}:${seasonYear}:${grade}` }
+const STAGE_KEY = /^stage:([a-z]+):(\d{4}):([1-3])$/
+const STAGE_SUM = /^stage-sum:([a-z]+):(\d{4}):([0-7])$/
+export function stageSumKey(eventId: SeasonEventId, seasonYear: number, bits: number): string { return `stage-sum:${eventId}:${seasonYear}:${(bits & 0x7).toString(16)}` }
+function parseStage(item: unknown): { eventId: SeasonEventId; year: number; grade: number } | null {
+  const match = typeof item === 'string' ? STAGE_KEY.exec(item) : null
+  return match && isEventId(match[1]) ? { eventId: match[1], year: Number(match[2]), grade: Number(match[3]) } : null
+}
+function parseStageSum(item: unknown): { eventId: SeasonEventId; year: number; bits: number } | null {
+  const match = typeof item === 'string' ? STAGE_SUM.exec(item) : null
+  return match && isEventId(match[1]) ? { eventId: match[1], year: Number(match[2]), bits: parseInt(match[3], 16) } : null
+}
+
+/** 저장값 정리: 바른 공연 등급 기록만(같은 칸은 한 번). 지난 시즌 요약은 시즌마다 하나로 합친다 */
+export function cleanStageLog(saved: unknown): string[] {
+  if (!Array.isArray(saved)) return []
+  const out: string[] = []
+  const sums = new Map<string, { at: number; eventId: SeasonEventId; year: number; bits: number }>()
+  for (const item of saved) {
+    const sum = parseStageSum(item)
+    if (sum) {
+      const before = sums.get(seasonOf(sum.eventId, sum.year))
+      if (before) before.bits |= sum.bits
+      else { sums.set(seasonOf(sum.eventId, sum.year), { at: out.length, ...sum }); out.push('') }
+      continue
+    }
+    if (parseStage(item) && !out.includes(item as string)) out.push(item as string)
+  }
+  for (const sum of sums.values()) out[sum.at] = stageSumKey(sum.eventId, sum.year, sum.bits)
+  return out
+}
+
+/** 그 시즌에 받은 공연 등급(요약 포함) */
+function stageGrades(log: readonly string[], eventId: SeasonEventId, seasonYear: number): Set<number> {
+  const out = new Set<number>()
+  for (const item of cleanStageLog(log)) {
+    const sum = parseStageSum(item)
+    if (sum) { if (sum.eventId === eventId && sum.year === seasonYear) bitIndices(sum.bits).forEach(index => out.add(index + 1)); continue }
+    const claim = parseStage(item)
+    if (claim && claim.eventId === eventId && claim.year === seasonYear) out.add(claim.grade)
+  }
+  return out
+}
+
+/** 공연 등급에서 받은 그 시즌 도장 수(큰 도장 3개) */
+export function stageStamps(event: SeasonEvent, seasonYear: number, log: readonly string[]): number {
+  let total = 0
+  for (const grade of stageGrades(log, event.id, seasonYear)) total += stampValue(STAGE_REWARDS[grade - 1])
+  return total
+}
+
+export interface StageTierState { grade: number; name: string; at: number; reward: TrackReward; key: string; reached: boolean; claimed: boolean }
+export interface SeasonStage {
+  /** 이번 시즌 새로 기억한 낱말 수(스냅샷 대비). 낱말 기록이나 스냅샷이 없으면 null */
+  newWords: number | null
+  tiers: StageTierState[]
+  /** 개인 속도로 문턱이 기본값보다 올랐는지 */
+  personal: boolean
+  /** 받은 가장 높은 등급(없으면 0) */
+  grade: number
+}
+
+/** 그 시즌의 공연 등급 상태 — 새로 기억한 낱말 수로만 닿는다(받은 등급은 그대로 남는다) */
+export function seasonStage(event: SeasonEvent, calendar: Pick<SeasonCalendar, 'year' | 'week' | 'weeks'>, growth: Pick<PlayGrowth, 'learnedWords'>, starts: SeasonStarts, log: readonly string[]): SeasonStage {
+  const start = starts[seasonStartKey(event.id, calendar.year)] ?? null
+  const learned = learnedCount(growth)
+  const newWords = start && learned !== null ? Math.max(0, learned - start.learned) : null
+  const weeksLeft = Math.max(1, calendar.weeks - (start?.week ?? calendar.week) + 1)
+  const needs = stageNeeds(weeksLeft, start)
+  const base = stageNeeds(weeksLeft)
+  const claimed = stageGrades(log, event.id, calendar.year)
+  const tiers = needs.map((at, index): StageTierState => ({
+    grade: index + 1, name: STAGE_NAMES[index], at, reward: STAGE_REWARDS[index], key: stageKey(event.id, calendar.year, index + 1),
+    reached: newWords !== null && newWords >= at, claimed: claimed.has(index + 1),
+  }))
+  return { newWords, tiers, personal: needs.some((at, index) => at !== base[index]), grade: Math.max(0, ...claimed) }
+}
+
 // ── 지난 시즌 접기 실행 ─────────────────────────────────────────────
 
 /** 지금 열린 시즌들(`<이벤트>:<시즌 해>`) — 여기에 없는 시즌의 기록만 접는다 */
@@ -1100,12 +1282,20 @@ const SHOP_FOLD: FoldSpec = {
   key: (eventId, year, cells) => shopSumKey(eventId, year, cells[0] ?? 0),
 }
 
+const STAGE_FOLD: FoldSpec = {
+  raw: item => { const claim = parseStage(item); return claim ? { eventId: claim.eventId, year: claim.year, cell: 0, bit: claim.grade - 1 } : null },
+  sum: item => { const sum = parseStageSum(item); return sum ? { eventId: sum.eventId, year: sum.year, cells: [sum.bits] } : null },
+  key: (eventId, year, cells) => stageSumKey(eventId, year, cells[0] ?? 0),
+}
+
 /** 이벤트 보관함(everyen-play-events: 꾸미기 id + 보상 길 기록)의 지난 시즌 보상 길 기록을 접는다 */
 export function foldEventStore(saved: unknown, now: Date): unknown { return foldList(saved, openSeasons(now), TRACK_FOLD) }
 /** 시즌 스티커 기록의 지난 시즌을 접는다(앨범 번호 집합만 남긴다 — 스티커 누계는 그대로) */
 export function foldStickerLog(saved: unknown, now: Date): unknown { return foldList(saved, openSeasons(now), STICKER_FOLD) }
 /** 도장 교환 기록의 지난 시즌을 접는다(바꾼 칸만 남긴다 — 꾸미기는 이벤트 보관함에 이미 있다) */
 export function foldShopLog(saved: unknown, now: Date): unknown { return foldList(saved, openSeasons(now), SHOP_FOLD) }
+/** 공연 등급 기록의 지난 시즌을 접는다(받은 등급 집합만 남긴다) */
+export function foldStageLog(saved: unknown, now: Date): unknown { return foldList(saved, openSeasons(now), STAGE_FOLD) }
 
 /** step 번째 문제의 그림 순서 — 정답 자리가 문제마다 바뀐다(무작위 아님, 같은 순서 재현) */
 export function practiceChoices<T>(words: readonly T[], step: number): T[] {

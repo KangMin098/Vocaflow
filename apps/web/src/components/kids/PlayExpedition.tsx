@@ -10,14 +10,18 @@
 // 먼 곳 네 곳은 기억한 낱말 사다리로 열리고, 한 번 열린 곳은 기억해 두어 다시 잠기지 않는다.
 // 엽서 장면 컷: 여행 동안 실제로 한 놀이(기능)마다 한 컷. 엽서 목소리: 엽서 문장을 읽어 녹음(기기에만 — 보호자가 켠 보관일 때만 남긴다),
 // 같은 곳 첫 녹음과 최근 녹음을 「그때 vs 지금」으로 나란히(PlayThenAndNow 재사용). 마이크를 쓸 수 없으면 녹음 칸을 숨긴다.
+// 보호자가 이 기기 목소리 보관을 켜지 않았으면 녹음 단추를 두지 않는다 — 마이크 권한도 묻지 않는다(안내 한 줄만).
+// 엽서 낱말: 이 아이의 기억 낱말 중 흐려진 낱말을 먼저 적어 오고, 엽서를 받을 때 그 낱말을 듣고 셋 중 한 번 고른다 —
+// 첫 답만 「다시 떠올리기」 입구(usePlayRecall)로 보내 다시 만나기와 같은 서버 증거로 남긴다(입구가 없으면 놀이만).
+// 앨범 접기: 저장할 때 오래된 엽서는 요약 한 줄로 접는다(packTrip) — 접힌 엽서는 곳·날짜·낱말만 작게 보인다. 장수·기념품은 그대로.
 
 import { eul, iga } from '@/lib/play-content/josa'
 import { CalendarClock, Check, Hourglass, Lock, Mail, MapPin, Mic, Play, RotateCcw, Square, Volume2, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
 import {
-  arrivalQuiz, cardSouvenir, chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, expeditionBadges, forkAt, GRAND_BADGE, isPostcardVoiceMeta, keepPostcardVoices, newBadges,
-  nextFarPlace, pendingFork, PLACE_SCENES, PLACES, placeOf, placeUnlock, placeVoiceCompare, placeVoices, postcardShot, postcardVoiceKey, rememberOpened, souvenirFor,
+  arrivalQuiz, cardSouvenir, chooseFork, cleanTrip, collectTrip, dayDate, EMPTY_TRIP, expeditionBadges, forkAt, GRAND_BADGE, isPostcardVoiceMeta, keepPostcardVoices, newBadges,
+  nextFarPlace, packTrip, pendingFork, PLACE_SCENES, PLACES, placeOf, placeUnlock, placeVoiceCompare, placeVoices, postcardShot, postcardVoiceKey, postcardWordCheck, postcardWordLine, rememberOpened, souvenirFor,
   souvenirShelf, SOUVENIR_RULE_HINT, SOUVENIR_RULE_SHORT, startTrip, storyLine, TRIP_LENGTH, tripCuts, tripDone, tripLeadSkill, tripProgress, tripRemaining,
   tripReturnLabel, tripSkillCounts, VOICE_MAX_BYTES, WORLD_BADGE, WORLD_PLACES, type AlbumCard, type PathChoice, type PlaceBadge, type PlaceId, type PostcardVoiceMeta,
   type TripState,
@@ -27,6 +31,7 @@ import { dayNumber } from '@/lib/play-content/pet-care'
 import { sfx } from '@/lib/play-content/sfx'
 import { canSpeakEnglish, speakEnglish, subscribeVoices } from '@/lib/play-content/speak'
 import { BadgeArt, PlaceLandmark, PlaceScenery, ShotMoodArt, ShotPropArt, SouvenirArt, TripCutArt } from './PlayExpeditionArt'
+import { usePlayRecall } from './PlayRecall'
 import { PlayThenAndNow, playLocalRecordingStore, usePlayLocalRecordings, type PlayLocalRecordingStore } from './PlayLocalRecordings'
 import { useKidsAudio } from './useKidsAudio'
 import { useVoiceRecorder } from './useVoiceRecorder'
@@ -52,7 +57,8 @@ function useTrip(childId: string | undefined): [TripState, (next: TripState) => 
   const state = useSyncExternalStore(listener => { listeners.add(listener); return () => { listeners.delete(listener) } }, () => readTrip(childId), () => EMPTY_TRIP)
   const save = useCallback((next: TripState) => {
     if (!childId) return
-    try { localStorage.setItem(keyOf(childId), JSON.stringify(next)) } catch { /* 저장소 없음 */ }
+    // 오래된 엽서는 접어서 저장한다 — 읽을 때 요약 카드로 펼쳐지므로 장수·기념품 수는 그대로
+    try { localStorage.setItem(keyOf(childId), JSON.stringify(packTrip(next))) } catch { /* 저장소 없음 */ }
     for (const listener of listeners) listener()
   }, [childId])
   return [state, save]
@@ -157,13 +163,31 @@ function VoiceClipButton({ clip, label, play, stop }: { clip: VoiceClip; label: 
 }
 
 /**
- * 엽서 소리 내어 읽기 — 녹음 → 바로 듣기. 보호자가 이 기기 목소리 보관을 켰으면 곳마다 첫 녹음과 최근 녹음을 남겨
- * 「그때 vs 지금」(7일 이상 사이)으로 나란히 들려준다. 채점하지 않는다. 마이크를 쓸 수 없으면 아무것도 그리지 않는다.
+ * 엽서 소리 내어 읽기 — 보호자가 이 기기 목소리 보관을 켰을 때만 녹음 단추를 둔다(꺼져 있으면 마이크 권한을 묻지 않는다).
+ * 곳마다 첫 녹음과 최근 녹음을 남겨 「그때 vs 지금」(7일 이상 사이)으로 나란히 들려준다. 채점하지 않는다.
+ * 이미 남은 녹음 듣기는 보관을 꺼도 그대로 — 마이크가 필요 없다.
  */
 function PostcardVoice({ card, english, voices, compare }: { card: AlbumCard; english: string; voices: PostcardVoices; compare: boolean }) {
+  const audio = useKidsAudio()
+  const supported = useSyncExternalStore(noSubscribe, recorderSupported, () => false)
+  const pair = compare ? placeVoiceCompare(voices.clips, card.place) : null
+  if (!voices.keep && !pair && !supported) return null
+  return <div className="play-postcard-voice" role="group" aria-label="엽서 소리 내어 읽고 녹음하기">
+    {voices.keep
+      ? <PostcardRecorder card={card} english={english} voices={voices} audio={audio} />
+      : supported && <p className="play-postcard-voice-off break-keep" role="note"><Lock size={16} aria-hidden="true" /> 엽서 읽기 녹음은 보호자가 켜면 쓸 수 있어요</p>}
+    {pair?.kind === 'pair' && <div className="play-postcard-thennow break-keep"><PlayThenAndNow clips={placeVoices(voices.clips, card.place)} play={audio.play} stop={audio.stop} /></div>}
+    {pair?.kind === 'one' && <div className="play-postcard-voice-last">
+      <VoiceClipButton clip={pair.now} label="지난번 내 목소리" play={audio.play} stop={audio.stop} />
+      <small className="break-keep">일주일 뒤에 다시 읽으면 그때와 지금 목소리를 나란히 들을 수 있어요</small>
+    </div>}
+  </div>
+}
+
+/** 녹음 단추 — 보호자가 보관을 켰을 때만 그려진다(그 전에는 녹음기·권한 확인 자체를 열지 않는다). 녹음 → 바로 듣기 → 이 기기에 보관. */
+function PostcardRecorder({ card, english, voices, audio }: { card: AlbumCard; english: string; voices: PostcardVoices; audio: ReturnType<typeof useKidsAudio> }) {
   const mic = useMicAvailable()
   const { status, unavailableReason, recording, start, stopRecording, cancel } = useVoiceRecorder()
-  const audio = useKidsAudio()
   const saved = useRef(new Set<string>())
   const [kept, setKept] = useState(false)
   const { keep, add } = voices
@@ -175,13 +199,12 @@ function PostcardVoice({ card, english, voices, compare }: { card: AlbumCard; en
   if (!mic || unavailableReason === 'permission' || unavailableReason === 'unsupported') return null
   const waiting = status === 'requesting' || status === 'finalizing'
   const capturing = waiting || status === 'recording'
-  const pair = compare ? placeVoiceCompare(voices.clips, card.place) : null
   const record = () => { audio.stop(); if (status === 'recording') stopRecording(); else { setKept(false); void start() } }
   const note = status === 'recording' ? '듣고 있어요. 다 읽으면 다시 눌러요'
     : status === 'requesting' ? '마이크 허용을 기다려요'
       : status === 'unavailable' ? '녹음이 안 됐어요. 다시 눌러 봐요'
-        : keep ? (kept ? '이 기기에 보관했어요' : '목소리는 이 기기에만 보관해요') : '목소리는 이 화면에서만 들어요'
-  return <div className="play-postcard-voice" role="group" aria-label="엽서 소리 내어 읽고 녹음하기">
+        : kept ? '이 기기에 보관했어요' : '목소리는 이 기기에만 보관해요'
+  return <>
     <div className="play-postcard-voice-row">
       <button type="button" className="play-postcard-record" data-recording={status === 'recording' || undefined} disabled={waiting} aria-busy={waiting}
         aria-label={status === 'recording' ? '녹음 끝내기' : `엽서 문장 읽고 녹음하기: ${english}`} onClick={record}>
@@ -193,13 +216,8 @@ function PostcardVoice({ card, english, voices, compare }: { card: AlbumCard; en
         <Play size={16} aria-hidden="true" /> 내 목소리
       </button>}
     </div>
-    {pair?.kind === 'pair' && <div className="play-postcard-thennow break-keep"><PlayThenAndNow clips={placeVoices(voices.clips, card.place)} play={audio.play} stop={audio.stop} /></div>}
-    {pair?.kind === 'one' && <div className="play-postcard-voice-last">
-      <VoiceClipButton clip={pair.now} label="지난번 내 목소리" play={audio.play} stop={audio.stop} />
-      <small className="break-keep">일주일 뒤에 다시 읽으면 그때와 지금 목소리를 나란히 들을 수 있어요</small>
-    </div>}
     <p className="play-postcard-voice-note break-keep" role="status">{note}</p>
-  </div>
+  </>
 }
 
 /** 집에서 목적지까지 구불구불한 길 — 아래 SEGMENTS 는 같은 곡선(S 의 반사 조절점을 풀어 쓴 3차 곡선 셋) */
@@ -339,6 +357,29 @@ function TripCutStrip({ card, color, canSpeak }: { card: AlbumCard; color: strin
   </div>
 }
 
+/** 엽서에 적어 온 낱말 — 내 기억 낱말(흐려진 낱말은 「다시 만난 낱말」 표시)과 장소 기본 낱말. 누르면 한 낱말씩 들려준다. */
+function PostcardWords({ card, canSpeak }: { card: AlbumCard; canSpeak: boolean }) {
+  const line = postcardWordLine(card)
+  const words = card.words ?? []
+  if (!line || !words.length) return null
+  const mine = card.mine ?? 0
+  const faded = card.faded ?? 0
+  return <div className="play-postcard-words" role="group" aria-label={`엽서에 적어 온 낱말: ${words.join(', ')}`}>
+    <p className="play-postcard-words-title break-keep">{line.ko}
+      {canSpeak && <button type="button" className="play-postcard-say" onClick={() => speakEnglish(line.en, 0.8)} aria-label={`낱말 모두 듣기: ${line.en}`}><Volume2 size={16} aria-hidden="true" /> 모두</button>}
+    </p>
+    <ul>{words.map((word, index) => {
+      const tag = index < faded ? '다시 만난 낱말' : index < mine ? '내 낱말' : '이 곳 낱말'
+      const inner = <><span lang="en">{word}</span><small className="break-keep">{tag}</small></>
+      return <li key={word} data-mine={index < mine || undefined} data-faded={index < faded || undefined}>
+        {canSpeak
+          ? <button type="button" className="play-postcard-word" onClick={() => speakEnglish(word, 0.8)} aria-label={`${word} 듣기, ${tag}`}>{inner}</button>
+          : <span className="play-postcard-word">{inner}</span>}
+      </li>
+    })}</ul>
+  </div>
+}
+
 /** 사진 엽서 — 앞: 장소 장면 + 풍경 + 동료(자리·기분·소품) + 시간대 색조, 뒤: 영어 문장·듣기·따라 읽기·장면 컷·소리 내어 읽기 녹음 */
 function PostcardView({ card, album, fresh, canSpeak, voice }: { card: AlbumCard; album: readonly AlbumCard[]; fresh?: boolean; canSpeak: boolean; voice?: { voices: PostcardVoices; compare: boolean } }) {
   const place = placeOf(card.place)
@@ -389,6 +430,7 @@ function PostcardView({ card, album, fresh, canSpeak, voice }: { card: AlbumCard
       <p className="play-postcard-echo break-keep" data-heard={heard || undefined} aria-live="polite">
         {canSpeak ? (heard ? '이제 소리 내어 따라 읽어 봐요!' : '듣기를 누르고, 소리 내어 따라 읽어 봐요') : '영어 문장을 소리 내어 읽어 봐요'}
       </p>
+      <PostcardWords card={card} canSpeak={canSpeak} />
       {voice && <PostcardVoice card={card} english={english} voices={voice.voices} compare={voice.compare} />}
       <TripCutStrip card={card} color={place.color} canSpeak={canSpeak} />
       {card.stickers && card.stickers.length > 0 && <ul className="play-postcard-stickers" aria-label="길 스티커">
@@ -577,6 +619,76 @@ function ArrivalQuizView({ card, canSpeak, onSolved }: { card: AlbumCard; canSpe
   </div>
 }
 
+/**
+ * 엽서 낱말 확인 — 동료가 적어 온 내 기억 낱말(흐려진 낱말이 먼저)을 듣고 셋 중 고른다. 한 엽서에 한 번.
+ * 첫 답만 「다시 떠올리기」 입구로 보낸다(shown = 보기 수). 다시 고른 답은 보내지 않는다. 틀리면 그 낱말만 표시하고 다시(벌 없음).
+ * 「그냥 열어 보기」로 언제든 엽서를 연다(보내지 않는다).
+ */
+function PostcardWordCheckView({ card, onAnswered, onDone }: { card: AlbumCard; onAnswered: (n: number, result: boolean | null) => void; onDone: () => void }) {
+  const check = postcardWordCheck(card)
+  const recall = usePlayRecall()
+  const place = placeOf(card.place)
+  const [wrong, setWrong] = useState<readonly string[]>([])
+  const sent = useRef(false)
+  const first = useRef<HTMLButtonElement>(null)
+  useEffect(() => { first.current?.focus() }, [])
+  if (!check) return null
+  const choose = (word: string) => {
+    if (!sent.current) {
+      sent.current = true
+      if (recall) void recall(check.target, word, check.options.length).then(result => onAnswered(card.n, result))
+    }
+    if (word === check.target) { sfx('correct'); onDone(); return }
+    if (!wrong.includes(word)) setWrong(list => [...list, word])
+    sfx('retry')
+  }
+  return <div className="play-trip-quiz play-trip-wordcheck" role="group" aria-labelledby="play-trip-word-title" style={{ ['--trip-color' as string]: place.color }}>
+    <span className="play-trip-envelope" aria-hidden="true"><Mail size={28} /></span>
+    <p id="play-trip-word-title" className="play-trip-quiz-title break-keep">
+      <span lang="en" className="play-trip-quiz-en">Which word did I bring?</span>
+      <span className="break-keep">동료가 엽서에 내 낱말을 적어 왔어요. 듣고 골라요</span>
+    </p>
+    <div className="play-postcard-listen" role="group" aria-label="낱말 듣기">
+      <button ref={first} type="button" className="play-postcard-say" onClick={() => speakEnglish(check.target, 0.8)} aria-label="낱말 듣기"><Volume2 size={18} aria-hidden="true" /> 듣기</button>
+      <button type="button" className="play-postcard-say" data-slow onClick={() => speakEnglish(check.target, 0.55)} aria-label="낱말 천천히 듣기"><Volume2 size={16} aria-hidden="true" /> 천천히</button>
+    </div>
+    <ul className="play-trip-word-options" aria-label="낱말 고르기">{check.options.map((word, index) => {
+      const missed = wrong.includes(word)
+      return <li key={word}>
+        <button type="button" className="play-trip-word-option" data-missed={missed || undefined} onClick={() => choose(word)}
+          aria-label={`${index + 1}번 낱말: ${word}${missed ? ' — 다시 골라 봐요' : ''}`}>
+          <span lang="en">{word}</span>
+          {missed && <RotateCcw className="play-trip-quiz-mark" size={18} aria-hidden="true" />}
+        </button>
+      </li>
+    })}</ul>
+    <p className="play-trip-quiz-feedback break-keep" aria-live="polite">{wrong.length > 0 ? '아쉬워요! 다시 듣고 다른 낱말을 골라 봐요' : '잘 듣고 낱말을 눌러요'}</p>
+    <button type="button" className="play-trip-quiz-skip" onClick={onDone}>그냥 열어 보기</button>
+  </div>
+}
+
+/** 접어 둔 지난 여행 — 곳·받은 날·기념품·낱말 두 개만. 장수·기념품 수는 위 앨범·진열장에 그대로 센다. */
+function FoldedTrips({ cards, canSpeak }: { cards: readonly AlbumCard[]; canSpeak: boolean }) {
+  if (!cards.length) return null
+  return <details className="play-trip-folded">
+    <summary className="break-keep">지난 여행 {cards.length}번 <small>접어 둔 엽서</small></summary>
+    <ol>{[...cards].reverse().map(card => {
+      const place = placeOf(card.place)
+      const when = Number.isInteger(card.day) ? dayDate(Number(card.day)) : null
+      const date = when ? `${when.month}월 ${when.date}일` : ''
+      const souvenir = cardSouvenir(card)
+      return <li key={card.n} style={{ ['--trip-color' as string]: place.color }} aria-label={`${card.n}번째 엽서, ${place.name}${date ? `, ${date}` : ''}, 기념품 ${souvenir.name}${card.words?.length ? `, 낱말 ${card.words.join(', ')}` : ''}`}>
+        <span className="play-trip-folded-stamp" aria-hidden="true">{card.n}</span>
+        <span className="play-trip-folded-place break-keep" aria-hidden="true">{place.name}{date && <time>{date}</time>}</span>
+        <span className="play-trip-folded-souvenir break-keep" aria-hidden="true">{souvenir.name}</span>
+        {card.words?.map(word => canSpeak
+          ? <button key={word} type="button" className="play-trip-folded-word" lang="en" onClick={() => speakEnglish(word, 0.8)} aria-label={`${word} 듣기`}>{word}</button>
+          : <span key={word} className="play-trip-folded-word" lang="en">{word}</span>)}
+      </li>
+    })}</ol>
+  </details>
+}
+
 /** 엽서로 새로 받은 배지 — 축하 한 줄 */
 function NewBadgeNote({ places, world, grand }: { places: readonly PlaceBadge[]; world: boolean; grand: boolean }) {
   if (places.length === 0 && !world && !grand) return null
@@ -601,12 +713,12 @@ function AlbumPreview({ album, canSpeak }: { album: AlbumCard[]; canSpeak: boole
   return <div className="play-trip-shelf">
     <p className="play-trip-shelf-title break-keep"><Mail size={16} aria-hidden="true" /> 엽서 앨범 <em>{filled}/{PLACES.length}곳</em></p>
     <ul aria-label="장소별 엽서 자리">{PLACES.map(place => {
-      const last = [...album].reverse().find(card => card.place === place.id)
+      const last = [...album].reverse().find(card => card.place === place.id && !card.folded) ?? [...album].reverse().find(card => card.place === place.id)
       const count = album.filter(card => card.place === place.id).length
       return <li key={place.id} data-empty={!last || undefined} style={{ ['--trip-color' as string]: place.color }}>
         <span className="play-trip-thumb" aria-hidden="true"><PlaceLandmark place={place.id} color={last ? place.color : '#cfc6b6'} flat={!last} /></span>
         <span className="break-keep">{place.name}</span>
-        {last ? <span className="play-trip-shelf-en" lang="en">{last.en}{count > 1 ? ` · ${count}장` : ''}</span>
+        {last ? <span className="play-trip-shelf-en" lang="en">{last.en || place.name}{count > 1 ? ` · ${count}장` : ''}</span>
           : <span className="play-trip-shelf-wait break-keep">빈 자리</span>}
       </li>
     })}</ul>
@@ -650,6 +762,9 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
   const [fresh, setFresh] = useState<AlbumCard | null>(null)
   /** 받은 엽서의 듣기 문제 — null: 아직 풀지 않음, true: 맞힘, false: 그냥 열어 봄 */
   const [solved, setSolved] = useState<boolean | null>(null)
+  /** 받은 엽서의 낱말 확인 — 끝났는가, 그리고 첫 답 기록 결과(엽서 번호별, 기록되지 않으면 null) */
+  const [wordDone, setWordDone] = useState(false)
+  const [wordRecord, setWordRecord] = useState<{ n: number; result: boolean } | null>(null)
   const [badgeNews, setBadgeNews] = useState<{ places: PlaceBadge[]; world: boolean; grand: boolean }>({ places: [], world: false, grand: false })
   const freshRef = useRef<HTMLDivElement>(null)
   const [walk, setWalk] = useState(0)
@@ -675,14 +790,23 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
   const welcome = () => {
     const result = collectTrip(state, growth, today)
     if (!result.card) return
-    save(result.state); setFresh(result.card); setSolved(null); setBadgeNews(newBadges(state.album, result.state.album)); sfx('mail')
+    save(result.state); setFresh(result.card); setSolved(null); setWordDone(false); setWordRecord(null); setBadgeNews(newBadges(state.album, result.state.album)); sfx('mail')
     // 누른 그 순간(사용자 동작 안)에 문제 문장을 들려준다 — 다시 듣기는 문제 칸의 버튼으로
     if (canSpeak) speakEnglish(arrivalQuiz(result.card).say, 0.85)
   }
+  /** 엽서 낱말 확인 — 영어 음성이 있고 아이 기억 낱말이 적힌 엽서만(만난 적 없는 낱말은 묻지 않는다) */
+  const wordCheck = fresh && canSpeak ? postcardWordCheck(fresh) : null
   const solve = (correct: boolean) => {
     setSolved(correct); sfx('flip')
+    // 누른 그 순간(사용자 동작 안)에 낱말을 들려준다 — 다시 듣기는 낱말 칸의 버튼으로
+    if (wordCheck) { speakEnglish(wordCheck.target, 0.8); return }
     window.setTimeout(() => freshRef.current?.focus(), 0)
   }
+  const finishWords = () => {
+    setWordDone(true); sfx('flip')
+    window.setTimeout(() => freshRef.current?.focus(), 0)
+  }
+  const answered = (n: number, result: boolean | null) => { if (result !== null) setWordRecord({ n, result }) }
   const pick = (step: number, choice: 0 | 1) => { save(chooseFork(state, step, choice)); sfx('flip') }
   const remain = trip ? tripRemaining(trip, growth, today) : null
   const fork = trip ? pendingFork(trip, progress) : null
@@ -692,7 +816,9 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
   const placeName = trip ? placeOf(trip.place).name : ''
   const far = nextFarPlace(growth, opened)
   /** 곳마다 가장 최근 엽서 — 앨범에서는 이 엽서에만 녹음·「그때 vs 지금」을 둔다(같은 곳 비교가 여러 번 반복되지 않게) */
-  const latest = new Set(PLACES.map(place => [...state.album].reverse().find(card => card.place === place.id)?.n).filter((n): n is number => n !== undefined))
+  const latest = new Set(PLACES.map(place => [...state.album].reverse().find(card => card.place === place.id && !card.folded)?.n).filter((n): n is number => n !== undefined))
+  const fullCards = state.album.filter(card => !card.folded)
+  const foldedCards = state.album.filter(card => card.folded)
   const headline = !trip ? '' : done ? `${iga(name)} ${placeName}에서 돌아왔어요`
     : arrived ? `${iga(name)} ${placeName}에 도착했어요! 하룻밤 자고 돌아와요` : `${iga(name)} ${placeName}에 가는 중이에요`
 
@@ -700,8 +826,11 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
     <h3 id="play-trip-title" className="break-keep">탐험 <em>엽서 {state.album.length}장</em></h3>
     {fresh && (solved === null
       ? <ArrivalQuizView key={fresh.n} card={fresh} canSpeak={canSpeak} onSolved={solve} />
+      : wordCheck && !wordDone ? <PostcardWordCheckView key={`w${fresh.n}`} card={fresh} onAnswered={answered} onDone={finishWords} />
       : <div ref={freshRef} className="play-trip-fresh" role="status" tabIndex={-1} aria-label="새 사진 엽서">
         {solved && <p className="play-trip-quiz-right break-keep"><Check size={18} aria-hidden="true" /> 맞았어요! <span lang="en">{arrivalQuiz(fresh).clue}</span></p>}
+        {wordRecord?.n === fresh.n && <p className="play-trip-word-recorded break-keep"><span className="play-trip-word-recorded-tag">{wordRecord.result ? '기억 기록' : '기록됨'}</span>
+          {wordRecord.result ? '낱말 첫 답이 다시 만나기 기록에 남았어요.' : '낱말 첫 답을 다시 만나기 기록에 남겼어요. 틀려도 잃는 건 없어요.'}</p>}
         <NewBadgeNote places={badgeNews.places} world={badgeNews.world} grand={badgeNews.grand} />
         <PostcardView key={fresh.n} card={fresh} album={state.album} fresh canSpeak={canSpeak} voice={{ voices, compare: true }} />
       </div>)}
@@ -739,8 +868,9 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
     <AlbumPreview album={state.album} canSpeak={canSpeak} />
     {state.album.length > 0 && <details className="play-trip-album">
       <summary className="break-keep">엽서 앨범 ({state.album.length})</summary>
-      <div className="play-trip-album-grid">{[...state.album].reverse().map(card => <PostcardView key={card.n} card={card} album={state.album} canSpeak={canSpeak}
+      <div className="play-trip-album-grid">{[...fullCards].reverse().map(card => <PostcardView key={card.n} card={card} album={state.album} canSpeak={canSpeak}
         voice={latest.has(card.n) ? { voices, compare: true } : undefined} />)}</div>
+      <FoldedTrips cards={foldedCards} canSpeak={canSpeak} />
     </details>}
   </section>
 }

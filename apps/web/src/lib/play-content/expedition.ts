@@ -6,6 +6,8 @@
 // 먼 곳 네 곳(무지개 정원·메아리 동굴·공룡 계곡·달 도서관)은 기억한 낱말 사다리(60·150·300·600)로 열린다 — 한 번 열린 곳은 다시 잠기지 않는다(opened).
 // 엽서 장면 컷: 여행 동안 실제로 한 놀이 종류(기능)마다 한 컷 — 엽서 그림이 아이의 실제 학습을 그대로 보여 준다(뽑기 없이 결정적).
 // 엽서 목소리: 아이가 엽서 문장을 읽어 녹음 — 기기에만 보관(서버 전송 없음), 같은 곳 첫 녹음과 최근 녹음을 「그때 vs 지금」으로.
+// 엽서 낱말: 이 아이가 한 번이라도 기억한 낱말(learnedWords) 중 지금 흐려진 낱말을 먼저, 그다음 장소 주제 낱말 — 실제 기록만, 없으면 장소 기본 낱말.
+// 앨범 접기: 저장할 때 오래된 엽서는 한 줄 요약(번호·기념품·날짜·낱말 둘)으로 접는다 — 장수·기념품 수·배지·시장 기념품은 그대로(줄지 않음).
 
 import { eul, euro, iga } from './josa'
 import { SKILLS, type PlayGrowth, type Skill, learnedCount, thenAndNow } from './growth'
@@ -279,6 +281,16 @@ export interface AlbumCard {
   stage?: number
   /** 이 여행 동안 기능별로 실제로 한 놀이 수(0인 기능은 빠진다) — 엽서 장면 컷. 옛 카드에는 없다. */
   plays?: Partial<Record<Skill, number>>
+  /** 엽서를 받은 날(일 번호, 주입된 today). 옛 카드·날짜를 모른 채 받은 카드에는 없다. */
+  day?: number
+  /** 엽서에 적어 온 낱말(소문자) — 앞의 mine 개는 이 아이의 기억 낱말, 나머지는 장소 기본 낱말. 옛 카드에는 없다. */
+  words?: string[]
+  /** words 앞쪽 중 이 아이의 실제 기억 기록에서 온 낱말 수 */
+  mine?: number
+  /** words 앞쪽 중 지금 흐려진(다시 만날) 낱말 수 — 늘 mine 이하 */
+  faded?: number
+  /** 저장 때 접힌 오래된 엽서 — 요약(곳·기념품·날짜·낱말)만 남아 있다. 장수·기념품 수는 그대로 센다. */
+  folded?: true
 }
 
 /** 갈림길에 나오는 길 — 어느 쪽도 손해가 없다(같은 엽서·같은 기념품 + 길마다 다른 한 문장·스티커). */
@@ -478,13 +490,185 @@ export function collectTrip(state: TripState, growth: PlayGrowth, today: number 
   const last = trails[trails.length - 1]
   const souvenir = souvenirFor(trip, growth, state.album)
   const skill = tripLeadSkill(trip, growth, state.album)
-  const card: AlbumCard = { place: trip.place, companionId: trip.companionId, souvenir: souvenir.name, souvenirId: souvenir.id, en: postcard.en, ko: postcard.ko, n: state.album.length + 1, stage: cardStage(trip.stage) }
+  const n = nextCardNumber(state.album)
+  const card: AlbumCard = { place: trip.place, companionId: trip.companionId, souvenir: souvenir.name, souvenirId: souvenir.id, en: postcard.en, ko: postcard.ko, n, stage: cardStage(trip.stage) }
+  if (today !== null && Number.isFinite(today)) card.day = Math.floor(today)
+  const chosen = postcardWords(growth, trip.place, n)
+  if (chosen.words.length) { card.words = chosen.words; card.mine = chosen.mine; card.faded = chosen.faded }
   if (skill) card.skill = skill
   const counts = tripSkillCounts(trip, growth)
   const plays = counts ? cleanPlays(counts) : null
   if (plays) card.plays = plays
   if (last) { card.pathEn = last.en; card.pathKo = last.ko; card.stickers = trails.map(trail => trail.sticker) }
   return { state: { ...state, trip: null, album: [...state.album, card] }, card }
+}
+
+/** 다음 엽서 번호 — 장수와 가장 큰 번호 중 큰 쪽 + 1(번호가 겹치면 시장의 기념품 칸이 섞이므로 늘 새 번호) */
+function nextCardNumber(album: readonly AlbumCard[]): number {
+  return album.reduce((max, card) => (Number.isInteger(card.n) && card.n > max ? card.n : max), album.length) + 1
+}
+
+/* ── 엽서 낱말 — 이 아이의 실제 기억 기록에서 흐려진 낱말 먼저, 그다음 장소 주제 낱말 ── */
+
+/** 엽서 한 장에 적는 낱말 수 */
+export const POSTCARD_WORDS = 3
+/** 곳마다 주제 낱말(장소 기본 낱말) — 이 낱말이 아이의 기억 기록에 있으면 그 곳 엽서에 먼저 적는다 */
+export const PLACE_WORDS: Readonly<Record<PlaceId, readonly string[]>> = {
+  'word-forest': ['tree', 'leaf', 'bird', 'bug', 'forest', 'green', 'squirrel', 'wind'],
+  'sound-beach': ['sea', 'sand', 'crab', 'shell', 'wave', 'water', 'sun', 'blue'],
+  'story-castle': ['castle', 'book', 'door', 'key', 'king', 'queen', 'story', 'dragon'],
+  'letter-mountain': ['hill', 'rock', 'stone', 'cloud', 'top', 'cold', 'letter', 'climb'],
+  'star-sky': ['star', 'moon', 'sky', 'night', 'dark', 'wish', 'light', 'cloud'],
+  'song-village': ['song', 'sing', 'drum', 'bell', 'music', 'dance', 'clap', 'friend'],
+  'rainbow-garden': ['flower', 'rose', 'bee', 'grass', 'seed', 'red', 'butterfly', 'color'],
+  'echo-cave': ['cave', 'echo', 'bat', 'dark', 'rock', 'wet', 'voice', 'lantern'],
+  'dino-valley': ['dinosaur', 'egg', 'bone', 'fossil', 'big', 'neck', 'leaves', 'volcano'],
+  'moon-library': ['moon', 'book', 'robot', 'shelf', 'earth', 'read', 'quiet', 'float'],
+}
+const WORD_PATTERN = /^[a-z][a-z'-]{0,23}$/
+/** 저장·전송할 수 있는 낱말(소문자 영어 한 낱말)만 */
+function cleanWord(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null
+  const word = raw.trim().toLowerCase()
+  return WORD_PATTERN.test(word) ? word : null
+}
+function cleanWords(raw: unknown): string[] {
+  return Array.isArray(raw) ? [...new Set(raw.map(cleanWord).filter((word): word is string => word !== null))] : []
+}
+/** 결정적 돌리기 — 같은 곳·같은 번호면 같은 순서 */
+function rotate<T>(list: readonly T[], h: number): T[] {
+  if (!list.length) return []
+  const k = h % list.length
+  return [...list.slice(k), ...list.slice(0, k)]
+}
+
+export interface PostcardWords { words: string[]; mine: number; faded: number }
+/**
+ * 이 엽서에 적을 낱말 — 실제 기록만:
+ * 1) 이 아이가 한 번이라도 기억한 낱말(learnedWords) 중 지금 기억 목록(knownWords)에 없는 흐려진 낱말 — 장소 주제 낱말 먼저
+ * 2) 흐려지지 않은 기억 낱말 — 장소 주제 낱말 먼저
+ * 3) 모자라면 장소 기본 낱말로 채운다(아이 낱말이라고 하지 않는다 — mine 밖).
+ * knownWords 가 없으면(서버 기록 없음) 흐려졌는지 모르므로 faded 는 0.
+ */
+export function postcardWords(growth: Pick<PlayGrowth, 'learnedWords' | 'knownWords'>, place: PlaceId, n: number): PostcardWords {
+  const theme = PLACE_WORDS[place] ?? []
+  const h = seed(`words:${place}:${n}`)
+  const learned = cleanWords(growth.learnedWords)
+  const known = growth.knownWords ? new Set(cleanWords(growth.knownWords)) : null
+  const fading = (word: string) => known !== null && !known.has(word)
+  const inTheme = (word: string) => theme.includes(word)
+  const buckets = [
+    learned.filter(word => fading(word) && inTheme(word)),
+    learned.filter(word => fading(word) && !inTheme(word)),
+    learned.filter(word => !fading(word) && inTheme(word)),
+    learned.filter(word => !fading(word) && !inTheme(word)),
+  ]
+  const own = buckets.flatMap(bucket => rotate(bucket, h)).slice(0, POSTCARD_WORDS)
+  const filler = rotate(theme.filter(word => !own.includes(word)), h >>> 3).slice(0, POSTCARD_WORDS - own.length)
+  return { words: [...own, ...filler], mine: own.length, faded: own.filter(fading).length }
+}
+
+/** 엽서 낱말 확인에 쓰는 다른 보기 — 장소 기본 낱말, 그다음 늘 있는 쉬운 낱말 */
+const CHECK_FALLBACK = ['apple', 'house', 'happy', 'water', 'small', 'jump'] as const
+export interface PostcardWordCheck { target: string; options: string[] }
+/**
+ * 엽서를 받을 때 한 번 하는 낱말 확인 — 이 아이의 기억 낱말(words 첫 낱말, 흐려진 낱말이 먼저)을 듣고 셋 중 고른다.
+ * 아이 기록에서 온 낱말이 없으면(장소 기본 낱말뿐) null — 만난 적 없는 낱말은 묻지 않는다. 보기 자리는 결정적.
+ */
+export function postcardWordCheck(card: Pick<AlbumCard, 'place' | 'n' | 'words' | 'mine'>): PostcardWordCheck | null {
+  const words = cleanWords(card.words)
+  if (!words.length || !card.mine || card.mine < 1) return null
+  const target = words[0]
+  const h = seed(`check:${card.place}:${card.n}`)
+  const pool = [...new Set([...words.slice(1), ...rotate(PLACE_WORDS[card.place] ?? [], h), ...CHECK_FALLBACK])].filter(word => word !== target)
+  const options = pool.slice(0, 2)
+  options.splice((h >>> 5) % 3, 0, target)
+  return { target, options }
+}
+
+/** 엽서 낱말 한 줄(영어) — 아이 낱말이면 「다시 만났어」, 장소 기본 낱말이면 「여기서 본 낱말」 */
+export function postcardWordLine(card: Pick<AlbumCard, 'words' | 'mine'>): { en: string; ko: string } | null {
+  const words = cleanWords(card.words)
+  if (!words.length) return null
+  const list = words.join(', ')
+  return (card.mine ?? 0) > 0
+    ? { en: `I met my words again: ${list}.`, ko: '내가 기억한 낱말을 여행에서 다시 만났어.' }
+    : { en: `I saw these words here: ${list}.`, ko: '여기서 이 낱말들을 봤어.' }
+}
+
+/* ── 앨범 접기 — 오래된 엽서는 한 줄 요약으로 저장한다(저장 문자열이 끝없이 커지지 않게) ── */
+
+/** 저장할 때 그대로 두는 최근 엽서 수(이 밖에 곳마다 가장 최근 엽서는 늘 그대로 — 녹음·「그때 vs 지금」 자리) */
+export const ALBUM_FULL = 8
+/** 접힌 엽서에 남기는 낱말 수 */
+export const FOLDED_WORDS = 2
+
+/**
+ * 접힌 엽서 한 줄 — `번호|곳 순번.기념품 순번|날짜|낱말,낱말`.
+ * 곳 순번은 PLACES 순서, 기념품 순번은 그 곳 souvenirs 순서(듣기·말하기·읽기·쓰기·반짝) — 둘 다 뒤에 덧붙이기만 한다(순서를 바꾸지 않는다).
+ */
+function foldRow(card: AlbumCard): string {
+  const placeIndex = PLACES.findIndex(place => place.id === card.place)
+  const place = PLACES[placeIndex]
+  const souvenirIndex = Math.max(0, place.souvenirs.findIndex(item => item.id === cardSouvenir(card).id))
+  const day = Number.isInteger(card.day) ? String(card.day) : ''
+  return `${card.n}|${placeIndex}.${souvenirIndex}|${day}|${cleanWords(card.words).slice(0, FOLDED_WORDS).join(',')}`
+}
+
+/** 접힌 줄 읽기 — 모양이 틀리면 null */
+function unfoldRow(raw: unknown): AlbumCard | null {
+  if (typeof raw !== 'string' || raw.length > 120) return null
+  const [nText, where, dayText = '', wordText = ''] = raw.split('|')
+  const n = Number(nText)
+  const [placeText, souvenirText] = (where ?? '').split('.')
+  const place = PLACES[Number(placeText)]
+  const souvenir = place?.souvenirs[Number(souvenirText)]
+  if (!Number.isInteger(n) || n < 1 || !place || !souvenir || !/^\d+$/.test(placeText) || !/^\d+$/.test(souvenirText ?? '')) return null
+  const card: AlbumCard = { place: place.id, companionId: '', souvenir: souvenir.name, souvenirId: souvenir.id, en: '', ko: '', n, folded: true }
+  if (/^\d{1,7}$/.test(dayText)) card.day = Number(dayText)
+  const words = cleanWords(wordText ? wordText.split(',') : []).slice(0, FOLDED_WORDS)
+  if (words.length) card.words = words
+  return card
+}
+
+/** 저장 모양 — 앨범은 그대로 둔 엽서만, 접힌 엽서는 folded 줄로 */
+export type StoredTrip = Omit<TripState, 'album'> & { album: AlbumCard[]; folded?: string[] }
+
+/**
+ * 저장하기 전에 접는다 — 최근 ALBUM_FULL 장과 곳마다 가장 최근 엽서는 그대로, 나머지는 한 줄 요약.
+ * 읽을 때(cleanTrip) 접힌 줄은 요약 카드로 다시 펼쳐 앨범에 들어간다: 장수·기념품 수·배지·시장 기념품 번호가 그대로다.
+ * 번호가 없는 옛 카드는 접지 않는다(번호로 찾는 시장 칸이 흔들리지 않게).
+ */
+export function packTrip(state: TripState): StoredTrip {
+  const album = state.album
+  const keep = new Set<number>()
+  album.forEach((card, index) => { if (index >= album.length - ALBUM_FULL) keep.add(index) })
+  for (const place of PLACES) {
+    for (let i = album.length - 1; i >= 0; i--) if (album[i].place === place.id && !album[i].folded) { keep.add(i); break }
+  }
+  const full: AlbumCard[] = []
+  const folded: string[] = []
+  album.forEach((card, index) => {
+    const foldable = Number.isInteger(card.n) && card.n > 0 && PLACES.some(place => place.id === card.place)
+    if (foldable && (card.folded || !keep.has(index))) folded.push(foldRow(card))
+    else if (!card.folded) full.push(card)
+  })
+  const { album: _album, ...rest } = state
+  void _album
+  return folded.length ? { ...rest, album: full, folded } : { ...rest, album: full }
+}
+
+/** 일 번호(로컬 자정 기준 1970-01-01 = 0)를 달·날로 — 시계를 읽지 않는 순수 계산 */
+export function dayDate(day: number): { year: number; month: number; date: number } {
+  const z = Math.floor(day) + 719468
+  const era = Math.floor(z / 146097)
+  const doe = z - era * 146097
+  const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365)
+  const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100))
+  const mp = Math.floor((5 * doy + 2) / 153)
+  const date = doy - Math.floor((153 * mp + 2) / 5) + 1
+  const month = mp < 10 ? mp + 3 : mp - 9
+  return { year: yoe + era * 400 + (month <= 2 ? 1 : 0), month, date }
 }
 
 /** 기능별 놀이 수 정리 — 0보다 큰 정수만 남긴다. 남는 것이 없으면 null. */
@@ -508,7 +692,7 @@ function cleanSkills(raw: unknown): Record<Skill, number> | null {
 /** 저장값 정리 — 알 수 없는 모양은 걸러 읽는다. 옛 여행·옛 카드(출발 날·기념품 종류 없음)는 그대로 읽힌다. */
 export function cleanTrip(raw: unknown): TripState {
   if (!raw || typeof raw !== 'object') return EMPTY_TRIP
-  const value = raw as { trip?: unknown; album?: unknown }
+  const value = raw as { trip?: unknown; album?: unknown; folded?: unknown }
   const ids = new Set<string>(PLACES.map(place => place.id))
   const t = value.trip as Partial<Trip> | null | undefined
   let trip: Trip | null = null
@@ -524,9 +708,18 @@ export function cleanTrip(raw: unknown): TripState {
     ? value.album.filter((card): card is AlbumCard => !!card && typeof card === 'object'
       && ids.has(String((card as AlbumCard).place)) && typeof (card as AlbumCard).en === 'string' && typeof (card as AlbumCard).ko === 'string')
       .map(card => {
-        const { pathEn, pathKo, stickers, stage, souvenirId, skill, plays: rawPlays, ...rest } = card
+        const { pathEn, pathKo, stickers, stage, souvenirId, skill, plays: rawPlays, day, words: rawWords, mine, faded, folded: _folded, ...rest } = card
+        void _folded
         const out: AlbumCard = { ...rest }
         if (Number.isFinite(stage)) out.stage = cardStage(Number(stage))
+        if (Number.isInteger(day)) out.day = Number(day)
+        const words = cleanWords(rawWords).slice(0, POSTCARD_WORDS)
+        if (words.length) {
+          out.words = words
+          const own = Number.isInteger(mine) ? Math.max(0, Math.min(words.length, Number(mine))) : 0
+          out.mine = own
+          out.faded = Number.isInteger(faded) ? Math.max(0, Math.min(own, Number(faded))) : 0
+        }
         const plays = cleanPlays(rawPlays)
         if (plays) out.plays = plays
         if (typeof souvenirId === 'string' && placeOf(card.place).souvenirs.some(item => item.id === souvenirId)) out.souvenirId = souvenirId
@@ -536,6 +729,17 @@ export function cleanTrip(raw: unknown): TripState {
         return out
       })
     : []
+  // 접힌 엽서(오래된 순) — 요약 카드로 펼쳐 앨범 앞에 둔다. 같은 번호가 그대로 둔 엽서에 있으면 그쪽이 이긴다.
+  if (Array.isArray(value.folded) && value.folded.length) {
+    const fullNumbers = new Set(album.map(card => card.n))
+    const seen = new Set<number>()
+    const unfolded = value.folded.map(unfoldRow).filter((card): card is AlbumCard => {
+      if (!card || fullNumbers.has(card.n) || seen.has(card.n)) return false
+      seen.add(card.n)
+      return true
+    }).sort((a, b) => a.n - b.n)
+    album.unshift(...unfolded)
+  }
   const rawOpened = (value as { opened?: unknown }).opened
   const opened = Array.isArray(rawOpened) ? [...new Set(rawOpened.filter((id): id is PlaceId => typeof id === 'string' && ids.has(id)))] : []
   return opened.length ? { trip, album, opened } : { trip, album }

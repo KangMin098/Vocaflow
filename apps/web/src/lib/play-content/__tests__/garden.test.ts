@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/garden.test.ts
 import { describe, expect, it } from 'vitest'
-import { BASE_COLOR, bookCounts, breedPairs, CHEAPEST_SEED, cleanGarden, COLOR_MIX, crossResult, GARDEN_EXPANSIONS, HYBRIDS, hybridChoices, MAX_PLOTS, nextExpansion, openPlots, plotCountFor, plotNeighbors, gardenColumns, plotCell, plotOrder, sproutHybrids, type Plot, emptyPlotHint, daysToNext, EMPTY_GARDEN, flowerProfit, flowerSellPrice, gardenBag, gardenDecor, gardenEarned, gardenSpent, harvestChoices, harvestCoins, pickGardenDecor, placeGardenDecor, harvest, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, vaseStarList, water, wateredCount, wateredToday, type GardenState, type SeedId } from '../garden'
+import { BASE_COLOR, bookCounts, breedPairs, CHEAPEST_SEED, cleanGarden, COLOR_MIX, crossResult, GARDEN_EXPANSIONS, HYBRIDS, hybridChoices, MAX_PLOTS, nextExpansion, openPlots, plotCountFor, plotNeighbors, gardenColumns, plotCell, plotOrder, sproutHybrids, type Plot, emptyPlotHint, daysToNext, EMPTY_GARDEN, flowerProfit, flowerSellPrice, gardenBag, gardenDecor, gardenEarned, gardenSpent, harvestChoices, harvestCoins, pickGardenDecor, placeGardenDecor, harvest, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, vaseStarList, water, wateredCount, wateredToday, type GardenState, type SeedId, addSignDay, pickSignWord, signChoices, signDayCount, signDayKey, waterWithSign } from '../garden'
 
 describe('garden', () => {
   it('has 6 seeds and 6 open plots (12 stored), a 1-star harvest alone pays back less than the seed', () => {
@@ -505,5 +505,110 @@ describe('garden vase trimming keeps flowers spendable', () => {
     expect(vaseCounts(clean).rose).toBe(305)
     expect(clean.harvests).toBe(309)
     expect(cleanGarden({ vase: ['rose'] }).vaseOld).toBeUndefined()
+  })
+})
+
+describe('낱말 팻말 — 간격 학습으로 여는 별 3', () => {
+  /** 2026-12-12 · 12-13 일 번호(시계를 읽지 않는다) */
+  const D12 = Date.UTC(2026, 11, 12) / 86_400_000
+  const D13 = D12 + 1
+  /** 별 3 품질이 이미 찬 팻말 규칙 튤립(물 품질만 보면 별 3) */
+  const ready = (): GardenState => {
+    const planted = plant(EMPTY_GARDEN, 0, 'tulip', 0, 100, 'cat')
+    return { ...planted, plots: [{ ...planted.plots[0]!, quality: 2 }, ...planted.plots.slice(1)] }
+  }
+
+  it('일 번호를 YYYY-MM-DD 로 바꾼다(윤년·연말 포함)', () => {
+    expect(signDayKey(0)).toBe('1970-01-01')
+    expect(signDayKey(D12)).toBe('2026-12-12')
+    expect(signDayKey(Date.UTC(2024, 1, 29) / 86_400_000)).toBe('2024-02-29')
+    expect(signDayKey(Date.UTC(2026, 11, 31) / 86_400_000 + 1)).toBe('2027-01-01')
+  })
+
+  it('화면에서 심은 밭은 팻말 낱말과 빈 맞힌 날 목록을 갖고, 인자 없이 심은 밭은 옛 모양 그대로', () => {
+    expect(plant(EMPTY_GARDEN, 0, 'tulip', 5, 100, 'Cat').plots[0]).toEqual({ seed: 'tulip', plantedAt: 5, sign: 'cat', signDays: [] })
+    expect(plant(EMPTY_GARDEN, 0, 'tulip', 5, 100, null).plots[0]).toEqual({ seed: 'tulip', plantedAt: 5, signDays: [] })
+    expect(plant(EMPTY_GARDEN, 0, 'tulip', 5, 100).plots[0]).toEqual({ seed: 'tulip', plantedAt: 5 })
+  })
+
+  it('같은 날 두 번 맞혀도 별 2 — 다른 날 또 맞히면 별 3', () => {
+    let state = ready()
+    expect(plotStars(state.plots[0]!)).toBe(2)
+    state = waterWithSign(state, 0, D12, true, 0, true)
+    expect(state.plots[0]!.signDays).toEqual(['2026-12-12'])
+    expect(plotStars(state.plots[0]!)).toBe(2)
+    // 같은 날 두 번째 응답은 받지 않는다(첫 응답만)
+    expect(waterWithSign(state, 0, D12, true, 0, true)).toBe(state)
+    // 동기화로 같은 날이 겹쳐 와도 하루로 센다
+    expect(plotStars({ ...state.plots[0]!, signDays: ['2026-12-12', '2026-12-12'] })).toBe(2)
+    state = waterWithSign(state, 0, D13, true, 0, true)
+    expect(state.plots[0]!.signDays).toEqual(['2026-12-12', '2026-12-13'])
+    expect(signDayCount(state.plots[0])).toBe(2)
+    expect(plotStars(state.plots[0]!)).toBe(3)
+  })
+
+  it('틀려도 물은 주지만 별 진척(품질·맞힌 날)은 없다 — 잃는 것도 없다', () => {
+    const start = plant(EMPTY_GARDEN, 0, 'tulip', 0, 100, 'cat')
+    const wrong = waterWithSign(start, 0, D12, true, 0, false)
+    expect(wrong.plots[0]).toMatchObject({ wateredDay: D12, signTry: D12, signDays: [] })
+    expect(wrong.plots[0]!.quality).toBeUndefined()
+    expect(wrong.paid).toBe(start.paid)
+    const right = waterWithSign(start, 0, D12, true, 0, true)
+    expect(right.plots[0]).toMatchObject({ wateredDay: D12, quality: 1, signDays: ['2026-12-12'] })
+    // 놀지 않은 날 맞히면 날짜는 남고 품질은 그대로(옛 규칙과 같다)
+    expect(waterWithSign(start, 0, D12, false, 0, true).plots[0]).toMatchObject({ signDays: ['2026-12-12'] })
+    expect(waterWithSign(start, 0, D12, false, 0, true).plots[0]!.quality).toBeUndefined()
+  })
+
+  it('날씨로 이미 물을 받은 밭도 팻말에 답할 수 있다(물은 한 번만)', () => {
+    const start = plant(EMPTY_GARDEN, 0, 'tulip', 0, 100, 'cat')
+    const rained = water(start, 0, D12, true, 0)
+    expect(rained.plots[0]!.quality).toBe(1)
+    const answered = waterWithSign(rained, 0, D12, true, 0, true)
+    expect(answered.plots[0]).toMatchObject({ quality: 1, signDays: ['2026-12-12'], signTry: D12 })
+  })
+
+  it('옛 밭(signDays 없음)은 옛 별 규칙 — 팻말에 답해도 맞힌 날을 만들지 않고, 팻말 낱말은 꽂는다', () => {
+    let state = plant(EMPTY_GARDEN, 0, 'tulip', 0, 100)
+    state = waterWithSign(state, 0, D12, true, 0, false, 'dog')
+    expect(state.plots[0]).toMatchObject({ sign: 'dog', quality: 1 })
+    expect(state.plots[0]!.signDays).toBeUndefined()
+    state = waterWithSign(state, 0, D13, true, 0, false)
+    expect(plotStars(state.plots[0]!)).toBe(3)
+  })
+
+  it('다 핀 밭에는 답하지 않는다', () => {
+    const state = ready()
+    expect(waterWithSign(state, 0, D12, true, 9, true)).toBe(state)
+  })
+
+  it('팻말 낱말은 다른 밭과 겹치지 않게, 다시 만날 낱말을 먼저 고른다(salt 로 정해짐)', () => {
+    expect(pickSignWord([], [], 3)).toBeNull()
+    expect(pickSignWord(['cat', 'dog', 'sun'], ['cat', 'dog'], 7)).toBe('sun')
+    expect(pickSignWord(['cat', 'dog'], ['cat', 'dog'], 1)).toBe('dog')
+    expect(pickSignWord(['cat', 'dog', 'sun'], [], 0, ['sun'])).toBe('sun')
+    expect(pickSignWord(['cat', 'dog', 'sun'], [], 5)).toBe(pickSignWord(['cat', 'dog', 'sun'], [], 5))
+  })
+
+  it('그림 보기 3개: 정답 하나 + 내 낱말 먼저, 모자라면 목록에서', () => {
+    const choices = signChoices('cat', ['cat', 'dog'], ['cat', 'dog', 'sun', 'tree'], 4)
+    expect(choices).toHaveLength(3)
+    expect(new Set(choices).size).toBe(3)
+    expect(choices).toContain('cat')
+    expect(choices).toContain('dog')
+    expect(signChoices('cat', ['cat'], ['cat'], 0)).toEqual(['cat'])
+    for (let salt = 0; salt < 6; salt += 1) expect(signChoices('cat', ['cat', 'dog', 'sun'], [], salt)).toContain('cat')
+  })
+
+  it('저장값 정리: 필드 없는 옛 밭은 그대로, 깨진 팻말 값은 걸러 내고 겹친 날은 하나로', () => {
+    const old = cleanGarden({ plots: [{ seed: 'tulip', plantedAt: 0, quality: 2 }], vase: [], paid: 10, refunded: 0, decor: [] })
+    expect(old.plots[0]).toEqual({ seed: 'tulip', plantedAt: 0, quality: 2 })
+    expect(plotStars(old.plots[0]!)).toBe(3)
+    const fresh = cleanGarden({ plots: [{ seed: 'tulip', plantedAt: 0, quality: 2, sign: 'Cat', signDays: ['2026-12-13', 'bad', 7, '2026-12-12', '2026-12-13'], signTry: 3 }], vase: [], paid: 10, refunded: 0, decor: [] })
+    expect(fresh.plots[0]).toEqual({ seed: 'tulip', plantedAt: 0, quality: 2, sign: 'cat', signDays: ['2026-12-12', '2026-12-13'], signTry: 3 })
+    const broken = cleanGarden({ plots: [{ seed: 'tulip', plantedAt: 0, sign: '<b>', signDays: 'x', signTry: -1 }], vase: [], paid: 10, refunded: 0, decor: [] })
+    expect(broken.plots[0]).toEqual({ seed: 'tulip', plantedAt: 0 })
+    expect(addSignDay(['2026-12-12'], '2026-12-12')).toEqual(['2026-12-12'])
+    expect(addSignDay(undefined, 'nope')).toEqual([])
   })
 })

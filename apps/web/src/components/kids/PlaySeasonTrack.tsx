@@ -5,12 +5,15 @@
 // 1·2단은 그 주 실제 놀이 횟수, 3·4·5단은 그 주에 논 날 수로 열린다(lib/play-content/seasons.ts) — 여러 날에 나눠 오게 한다.
 // 모은 시즌 도장은 도장 교환소에서 시즌 한정 칭호·액자·꾸미기로 바꾸고, 모은 수가 닿으면 시즌 끝 큰 선물을 받는다.
 // 2주부터 보상 길 1·3단은 시즌 스티커(아이콘 스티커 · 누르면 영어 이름)를 주고, 시즌 스티커 앨범에 모인다(앨범을 다 채우면 그 단은 금화로 돌아간다).
-// 시즌 영어 미션(이번 주 시즌 낱말 3개 · 주마다 바뀜)의 듣고 그림 고르기는 연습이라 성장·금화에 넣지 않는다. 기억 상태는 실제 기록(learnedWords 우선, 없으면 knownWords)이 있을 때만 보인다.
+// 시즌 영어 미션(이번 주 시즌 낱말 3개 · 주마다 바뀜)의 듣고 그림 고르기와 챈트 뒤 「방금 노래한 낱말 고르기」는 금화에 넣지 않고,
+// 낱말마다 처음 고른 답만 다시 떠올리기 입구(usePlayRecall)로 서버 낱말 기록에 남긴다. 기억 상태는 실제 기록(learnedWords 우선, 없으면 knownWords)이 있을 때만 보인다.
+// 시즌 공연 무대(상위 등급 셋)는 시즌 시작 스냅샷 대비 새로 기억한 낱말 수로만 열리고(놀이 횟수·들른 날로는 열리지 않는다) 시즌 도장을 준다.
+// 축제 주간(시즌 마지막 주)에는 시즌 회고로 붙인 스티커 · 모은 도장 · 공연 등급 · 새로 기억한 낱말 수를 돌아본다.
 // 단 문턱은 그 주 앞 4주 실제 평균에 맞춰 오른다(기본값 아래로 내려가지 않고 상한이 있다). 시즌 낱말을 기억하면 낱말마다 스티커 한 장,
 // 축제 주간(시즌 마지막 주) 4단은 도장과 함께 시즌 낱말 챈트를 연다. 지난 시즌 기록은 요약 누계로 접는다(허브 동기화 상한).
 // 시각은 now 로 주입한다(없으면 처음 그릴 때 한 번 읽는다).
 import {
-  Anchor, Apple, Backpack, Bell, Bird, BookOpen, Candy, CandyCane, Carrot, Cat, Check, Cherry, CloudRain, CloudSnow, Coffee, Cookie, Drum, Egg, Feather, Fish, Flower, Flower2,
+  Anchor, Apple, Backpack, Bell, Bird, BookOpen, Candy, CandyCane, Carrot, Cat, Check, Cherry, CloudRain, CloudSnow, Coffee, Cookie, Drama, Drum, Egg, Feather, Fish, Flower, Flower2,
   Ghost, Gift, Glasses, Grape, Headphones, House, IceCreamCone, Leaf, Lock, Moon, MoonStar, MountainSnow, Music2, Nut, Pencil, Popsicle, Rabbit, Rainbow, RotateCcw, Sailboat, Scroll, Shell, Shrimp,
   Snowflake, Sparkles, Sprout, Squirrel, Stamp, Star, Sticker, Store, Sun, Sunrise, Tent, TreeDeciduous, TreePalm, TreePine, Trophy, Turtle, Umbrella, Volume2, Waves, Wheat, Wind,
   type LucideIcon,
@@ -20,9 +23,10 @@ import { chantLyric } from '@/lib/play-content/chant-lines'
 import { DECORATIONS, decorationStates, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import {
-  activeEvents, cleanShopLog, cleanStickerLog, cleanWeekLog, eventDaysLeft, foldEventStore, foldShopLog, foldStickerLog, nextTierGap, nextWeekLog, practiceChoices, rewardLabel, SEASON_STICKERS, seasonView,
+  activeEvents, cleanSeasonStarts, cleanShopLog, cleanStageLog, cleanStickerLog, cleanWeekLog, eventDaysLeft, foldEventStore, foldShopLog, foldStageLog, foldStickerLog, nextSeasonStarts, nextTierGap, nextWeekLog,
+  practiceChoices, rewardLabel, SEASON_STICKERS, seasonView, STAGE_NAMES,
   seasonWordRecord, seasonWordsForWeek, STAMP_NAME, STAMP_VALUE, stampShop, stickerTotal, tierPhases,
-  type SeasonChant, type SeasonEvent, type SeasonEventId, type SeasonSticker, type SeasonWeekView, type SeasonWordHarvest, type ShopOffer, type StampShop, type StickerAlbum, type StickerIcon, type TrackReward,
+  type SeasonChant, type SeasonEvent, type SeasonEventId, type SeasonStage, type SeasonStarts, type SeasonSticker, type SeasonWeekView, type StageTierState, type SeasonWordHarvest, type ShopOffer, type StampShop, type StickerAlbum, type StickerIcon, type TrackReward,
   type TrackTierState, type WeekLog,
 } from '@/lib/play-content/seasons'
 import { josa } from '@/lib/play-content/josa'
@@ -33,6 +37,7 @@ import type { KidsWord } from './contracts'
 import { KidsFigure } from './KidsFigure'
 import { CoinMark, DecorArt, useGranted, useTrackClaims } from './PlayCompanions'
 import { ChantSingAlong } from './PlayChantLibrary'
+import { usePlayRecall } from './PlayRecall'
 import { useKidsAudio } from './useKidsAudio'
 import './play-season-track.css'
 
@@ -41,25 +46,35 @@ const decorName = (id: DecorationId) => DECOR_BY_ID[id]?.name ?? id
 /** 받은 꾸미기를 어디서 쓰는지(동료 탭 안내와 같은 말) */
 const USE_WHERE: Record<DecorPlace, string> = { wear: '동료 꾸미기에서 입혀 보세요', home: '동료의 집에 놓아 보세요', garden: '나의 정원에 놓아 보세요' }
 
-/** 이 기기에 남기는 주별 실제 기록(지난 주 미수령 단을 시즌 안에서 지키는 데만 쓴다) */
-function useWeekLog(childId: string | undefined, growth: PlayGrowth, now: Date): WeekLog {
+/**
+ * 이 기기에 남기는 시즌 기록(everyen-play-event-weeks:<아이>): 주별 실제 기록(지난 주 미수령 단을 시즌 안에서 지키는 데만 쓴다)과
+ * 시즌 시작 스냅샷(`start:<이벤트>:<해>` — 그 시즌에 새로 기억한 낱말을 세는 기준 · 한 번 정하면 바꾸지 않는다).
+ */
+function useSeasonLog(childId: string | undefined, growth: PlayGrowth, now: Date): { log: WeekLog; starts: SeasonStarts } {
   const [raw, setRaw] = useState('{}')
   useEffect(() => {
     if (!childId) return
     const key = `everyen-play-event-weeks:${childId}`
-    let saved: WeekLog = {}
-    try { saved = cleanWeekLog(JSON.parse(localStorage.getItem(key) ?? '{}')) } catch { /* 깨진 값 */ }
+    let parsed: unknown = {}
+    try { parsed = JSON.parse(localStorage.getItem(key) ?? '{}') } catch { /* 깨진 값 */ }
+    const saved = cleanWeekLog(parsed)
+    const savedStarts = cleanSeasonStarts(parsed)
     const next = nextWeekLog(saved, growth, now)
-    const text = JSON.stringify(next)
-    if (next !== saved) { try { localStorage.setItem(key, text) } catch { /* 저장소 없음 */ } }
+    const nextStarts = nextSeasonStarts(savedStarts, growth, next, now)
+    const text = JSON.stringify({ ...next, ...nextStarts })
+    if (next !== saved || nextStarts !== savedStarts) { try { localStorage.setItem(key, text) } catch { /* 저장소 없음 */ } }
     setRaw(text)
   }, [childId, growth, now])
-  return useMemo(() => { try { return cleanWeekLog(JSON.parse(raw)) } catch { return {} } }, [raw])
+  return useMemo(() => {
+    let parsed: unknown = {}
+    try { parsed = JSON.parse(raw) } catch { /* 깨진 값 */ }
+    return { log: cleanWeekLog(parsed), starts: cleanSeasonStarts(parsed) }
+  }, [raw])
 }
 
 /**
  * 늘기만 하는 기록 목록(everyen-play-<이름>:<아이>) — 넣은 것은 지워지지 않는다. 허브 서버 동기화가 같은 키를 맞춘다.
- * 도장 교환 기록(stamp-shop) · 시즌 스티커 기록(season-stickers)이 쓴다.
+ * 도장 교환 기록(stamp-shop) · 시즌 스티커 기록(season-stickers) · 공연 등급 기록(season-stage)이 쓴다.
  */
 const listListeners = new Set<() => void>()
 const listCache = new Map<string, { raw: string | null; list: string[] }>()
@@ -94,7 +109,7 @@ function useGrowOnlyList(name: string, clean: (saved: unknown) => string[], chil
 }
 
 /** 지난 시즌 기록(보상 길 · 스티커 · 교환)을 시즌마다 요약 한 줄로 접는다 — 허브 동기화 상한 안에 머물고, 금화·도장·스티커 누계는 그대로 */
-const FOLDS: readonly (readonly [string, (saved: unknown, now: Date) => unknown])[] = [['events', foldEventStore], ['season-stickers', foldStickerLog], ['stamp-shop', foldShopLog]]
+const FOLDS: readonly (readonly [string, (saved: unknown, now: Date) => unknown])[] = [['events', foldEventStore], ['season-stickers', foldStickerLog], ['stamp-shop', foldShopLog], ['season-stage', foldStageLog]]
 function useFoldPastSeasons(childId: string | undefined, now: Date) {
   useEffect(() => {
     if (!childId) return
@@ -180,8 +195,9 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
   const [track, claimTier] = useTrackClaims(childId)
   const [shopLog, addShop] = useGrowOnlyList('stamp-shop', cleanShopLog, childId)
   const [stickerLog, addSticker] = useGrowOnlyList('season-stickers', cleanStickerLog, childId)
+  const [stageLog, addStage] = useGrowOnlyList('season-stage', cleanStageLog, childId)
   const [today] = useState(() => now ?? new Date())
-  const log = useWeekLog(childId, growth, today)
+  const { log, starts } = useSeasonLog(childId, growth, today)
   useFoldPastSeasons(childId, today)
   const [picked, setPicked] = useState<Partial<Record<string, number>>>({})
   const [justGot, setJustGot] = useState<string | null>(null)
@@ -200,6 +216,13 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
     if (sticker) speakEnglish(sticker.en)
     sfx(reward.kind === 'stamp' || sticker ? 'stamp' : 'gift')
   }
+  /** 공연 등급: 새로 기억한 낱말로 닿은 등급의 도장을 공연 기록에 남긴다(금화 없음 · 받은 것은 사라지지 않는다) */
+  const takeStage = (event: SeasonEvent, tier: StageTierState) => {
+    addStage(tier.key)
+    setJustGot(tier.key)
+    setNote(`공연 등급 「${tier.name}」에 올랐어요! 새로 기억한 낱말로 ${STAMP_NAME[event.id]} ${tier.reward.kind === 'stamp' && tier.reward.big ? '큰 도장' : '도장'}을 받았어요`)
+    sfx('stamp')
+  }
   const exchange = (offer: ShopOffer) => {
     // 꾸미기는 기존 이벤트 보관함으로 열어 동료 꾸미기·집·정원에서 그대로 쓴다
     if (offer.decor) grantEvent(offer.decor)
@@ -216,9 +239,9 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
     <h3 id="play-season-title" className="break-keep">이벤트 모험</h3>
     <ul className="play-st-events">
       {events.map(({ event }) => {
-        const view = seasonView(event, growth, track, owned, log, today, stickerLog)
+        const view = seasonView(event, growth, track, owned, log, today, stickerLog, { starts, stageLog })
         if (!view) return null
-        const { calendar, weeks, stamps, album, words, chant } = view
+        const { calendar, weeks, stamps, album, words, chant, stage } = view
         const Motif = MOTIF[event.id]
         const shop = stampShop(event, calendar.year, stamps, shopLog, unlocked, decorName)
         const selected = weeks.find(week => week.week === (picked[event.id] ?? calendar.week)) ?? weeks[calendar.week - 1]
@@ -239,6 +262,7 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
                 {left > 0 && <span className="play-st-badge break-keep" data-tone="time">{left === 1 ? '오늘이 마지막 날이에요' : `${left}일 남았어요`}</span>}
                 <span className="play-st-badge break-keep" data-tone="stamp"><Stamp size={14} aria-hidden="true" /> 모은 {STAMP_NAME[event.id]} 도장 {stamps}개</span>
                 {album.size > 0 && <span className="play-st-badge break-keep" data-tone="stamp"><Sticker size={14} aria-hidden="true" /> 스티커 {album.collected.length}/{album.size}</span>}
+                {stage.grade > 0 && <span className="play-st-badge break-keep" data-tone="stage"><Drama size={14} aria-hidden="true" /> 공연 등급 {STAGE_LABEL(stage.grade)}</span>}
               </span>
             </div>
           </div>
@@ -256,8 +280,10 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
             <WeekPanel event={event} week={selected} justGot={justGot} onTake={(key, reward) => take(event, key, reward)} />
             <StampShopPanel event={event} shop={shop} onExchange={exchange} />
           </div>
+          <SeasonStagePanel event={event} stage={stage} justGot={justGot} onTake={tier => takeStage(event, tier)} />
           {words && <SeasonWordHarvestPanel event={event} harvest={words} justGot={justGot} onTake={(key, index) => take(event, key, { kind: 'sticker', index })} />}
           {album.size > 0 && <StickerAlbumPanel event={event} album={album} justGot={justGot} total={stickerTotal(stickerLog)} />}
+          {calendar.week === calendar.weeks && <SeasonRecap event={event} album={album} stamps={stamps} stage={stage} daysLeft={left} />}
           <SeasonChantCard key={`chant:${event.id}`} event={event} chant={chant} week={calendar.week} />
           <SeasonWords key={`${event.id}:${calendar.week}`} event={event} week={calendar.week} learnedWords={growth.learnedWords} knownWords={growth.knownWords} />
         </li>
@@ -493,29 +519,156 @@ function SeasonWordHarvestPanel({ event, harvest, justGot, onTake }: { event: Se
   </section>
 }
 
+const STAGE_LABEL = (grade: number) => STAGE_NAMES[grade - 1] ?? ''
+
+/**
+ * 시즌 공연 무대: 이번 시즌에 새로 기억한 낱말(시즌 시작 스냅샷 대비 learnedWords 증가)로만 오르는 상위 등급 셋.
+ * 놀이 횟수·들른 날·시간으로는 열리지 않는다. 낱말 기록이 없으면 등급은 잠긴 채 「기록이 생기면」만 보인다(0으로 꾸미지 않는다).
+ * 무대 그림: 막이 열린 무대 위 조명이 흔들리고, 오른 등급만큼 계단에 불이 켜진다.
+ */
+function SeasonStagePanel({ event, stage, justGot, onTake }: { event: SeasonEvent; stage: SeasonStage; justGot: string | null; onTake: (tier: StageTierState) => void }) {
+  const titleId = `play-st-stage-${event.id}`
+  const top = stage.tiers[stage.tiers.length - 1]?.at ?? 1
+  const count = stage.newWords ?? 0
+  const next = stage.tiers.find(tier => !tier.reached && !tier.claimed)
+  const lit = stage.tiers.filter(tier => tier.reached || tier.claimed).length
+  return <section className="play-st-stage" aria-labelledby={titleId} data-lit={lit}>
+    <div className="play-st-stage-scene" aria-hidden="true">
+      <span className="play-st-spot" />
+      <span className="play-st-curtain" data-side="left" />
+      <span className="play-st-curtain" data-side="right" />
+      <span className="play-st-stage-steps">{stage.tiers.map(tier => <i key={tier.grade} data-on={tier.reached || tier.claimed || undefined} />)}</span>
+    </div>
+    <p className="play-st-stage-head break-keep" id={titleId}>
+      <Drama size={20} aria-hidden="true" /><b>시즌 공연 무대</b>
+      {stage.newWords !== null && <strong>새로 기억한 낱말 {stage.newWords}개</strong>}
+      <small>
+        {stage.newWords === null ? '낱말 기록이 생기면, 이번 시즌에 새로 기억한 낱말로 무대가 열려요' : '놀이 시간이나 들른 날이 아니라, 이번 시즌에 새로 기억한 낱말로만 올라가요'}
+        {stage.personal ? ' · 내 기억 속도에 맞춘 목표예요' : ''}
+      </small>
+    </p>
+    {stage.newWords !== null && <span className="play-st-bar" role="progressbar" aria-valuemin={0} aria-valuemax={top} aria-valuenow={Math.min(count, top)} aria-label={`공연 등급 — 새로 기억한 낱말 ${Math.min(count, top)}/${top}개`}>
+      <i style={{ width: `${Math.min(1, count / Math.max(1, top)) * 100}%` }} />
+    </span>}
+    <ol className="play-st-stage-tiers">
+      {stage.tiers.map(tier => {
+        const label = rewardLabel(event, tier.reward, decorName)
+        const ready = tier.reached && !tier.claimed
+        return <li key={tier.grade} data-phase={tier.claimed ? 'claimed' : ready ? 'ready' : tier === next && stage.newWords !== null ? 'next' : 'locked'}>
+          <span className="play-st-node" aria-hidden="true"><RewardArt event={event} reward={tier.reward} /></span>
+          <span className="play-st-tier-text">
+            <b className="play-st-name break-keep">{tier.grade}등급 · {tier.name}</b>
+            <small className="play-st-at break-keep">새로 기억한 낱말 {tier.at}개 · {label}</small>
+          </span>
+          {tier.claimed
+            ? <span className="play-st-got" data-pop={justGot === tier.key || undefined}><Check size={16} aria-hidden="true" /> 받음</span>
+            : ready
+              ? <button type="button" className="play-st-take" onClick={() => onTake(tier)} aria-label={`공연 ${tier.grade}등급 ${tier.name} ${label} 받기`}>받기</button>
+              : <span className="play-st-wait break-keep" data-next={tier === next && stage.newWords !== null ? true : undefined}>
+                {tier === next && stage.newWords !== null ? `${tier.at - count}개 더 기억하면` : <><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></>}
+              </span>}
+        </li>
+      })}
+    </ol>
+  </section>
+}
+
+/**
+ * 시즌 회고(축제 주간 = 시즌 마지막 주): 이번 시즌에 붙인 스티커를 눌러 다시 듣고, 모은 도장 · 공연 등급 · 새로 기억한 낱말 수를 돌아본다.
+ * 새로 기억한 낱말이 0이거나 기록이 없으면 수를 말하지 않고 다음 시즌을 부드럽게 권한다.
+ */
+function SeasonRecap({ event, album, stamps, stage, daysLeft }: { event: SeasonEvent; album: StickerAlbum; stamps: number; stage: SeasonStage; daysLeft: number }) {
+  const titleId = `play-st-recap-${event.id}`
+  const stickers = album.collected.map(index => ({ index, sticker: SEASON_STICKERS[event.id][index] })).filter((entry): entry is { index: number; sticker: SeasonSticker } => Boolean(entry.sticker))
+  const grown = stage.newWords !== null && stage.newWords > 0
+  return <section className="play-st-recap" aria-labelledby={titleId}>
+    <p className="play-st-recap-head break-keep" id={titleId}>
+      <Sparkles size={20} aria-hidden="true" /><b>{event.name} 돌아보기</b>
+      <small>{daysLeft <= 1 ? '오늘이 시즌 마지막 날이에요' : `시즌이 ${daysLeft}일 남았어요`} · 붙인 스티커를 누르면 영어로 들려줘요</small>
+    </p>
+    <p className="play-st-recap-words break-keep" data-grown={grown || undefined}>
+      {grown ? <><BookOpen size={20} aria-hidden="true" /> 이번 시즌 새로 기억한 낱말 <strong>{stage.newWords}개</strong></> : <><Sprout size={20} aria-hidden="true" /> 새 낱말은 다음 시즌에 함께 키워요</>}
+    </p>
+    {stickers.length > 0
+      ? <ul className="play-st-recap-stickers" aria-label="이번 시즌에 붙인 스티커">
+        {stickers.map(({ index, sticker }) => <li key={index}>
+          <button type="button" onClick={() => speakEnglish(sticker.en)} aria-label={`${sticker.en}, ${sticker.ko} — 영어로 듣기`}>
+            <StickerArt sticker={sticker} index={index} size={26} />
+          </button>
+        </li>)}
+      </ul>
+      : <small className="play-st-recap-empty break-keep">스티커는 다음 시즌 앨범에서 함께 모아요</small>}
+    <ul className="play-st-recap-facts">
+      <li><Sticker size={16} aria-hidden="true" /><span className="break-keep">스티커 {stickers.length}장</span></li>
+      <li><Stamp size={16} aria-hidden="true" /><span className="break-keep">{STAMP_NAME[event.id]} 도장 {stamps}개</span></li>
+      <li><Drama size={16} aria-hidden="true" /><span className="break-keep">{stage.grade > 0 ? `공연 등급 ${STAGE_LABEL(stage.grade)}` : '다음 무대를 기다려요'}</span></li>
+    </ul>
+  </section>
+}
+
 /** 축제 주간 챈트의 박자: 낱말마다 세 번, 끝에 셋을 이어서 한 번(chantLyric 과 같은 차례) */
 const chantBeats = (count: number) => [...Array.from({ length: count }, (_, index) => [index, index, index]).flat(), ...Array.from({ length: count }, (_, index) => index)]
 const BEAT_MS = 950
 
+/** 챈트 뒤 「방금 노래한 낱말 고르기」의 낱말과 그림 보기(그림 있는 낱말만 · 정해진 순서) */
+function chantQuizOf(words: readonly KidsWord[], group: number): { target: KidsWord; choices: KidsWord[] } | null {
+  const choices = words.filter(word => word.picture)
+  if (choices.length < 2) return null
+  return { target: choices[(group * 2 + 1) % choices.length], choices: practiceChoices(choices, group) }
+}
+
+interface ChantQuiz { group: number; miss: string | null; done: boolean; recorded: boolean | null }
+
 /**
- * 축제 주간 챈트: 시즌 마지막 주 4단을 받으면 그 시즌 낱말로 따라 말하기 챈트가 열린다(연습 — 기록·금화·숙달에 넣지 않는다).
+ * 축제 주간 챈트: 시즌 마지막 주 4단을 받으면 그 시즌 낱말로 따라 말하기 챈트가 열린다(챈트 자체는 연습 — 금화·숙달에 넣지 않는다).
  * 박자 맞춰 듣기는 검토된 낱말 소리를 박자마다 하나씩 들려주고 그 낱말을 밝힌다. 구운 챈트 노래가 있는 묶음은 챈트 선반의 함께 부르기를 그대로 쓴다.
+ * 노래한 묶음마다 한 번 「방금 노래한 낱말 고르기」가 열린다(박자 듣기가 끝나면 바로 · 함께 부르기 뒤에는 버튼으로).
+ * 처음 고른 답만 다시 떠올리기 입구(usePlayRecall)로 낱말 기록에 남긴다 — 입구가 없거나 기록되지 않으면 문구를 보이지 않는다.
  */
 function SeasonChantCard({ event, chant, week }: { event: SeasonEvent; chant: SeasonChant; week: number }) {
   const groups = useMemo(() => chant.groups.map(group => group.map(word => PLAY_WORDS[word]).filter((word): word is KidsWord => Boolean(word?.audio))).filter(group => group.length >= 2), [chant.groups])
   const audio = useKidsAudio()
+  const recall = usePlayRecall()
   const [beat, setBeat] = useState<{ group: number; step: number } | null>(null)
+  const [sung, setSung] = useState<readonly number[]>([])
+  const [quiz, setQuiz] = useState<ChantQuiz | null>(null)
+  const [asked, setAsked] = useState<readonly number[]>([])
+  const answered = useRef(new Set<number>())
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current) }, [])
   const titleId = `play-st-chant-${event.id}`
   if (groups.length === 0) return null
   const stopBeat = () => { if (timer.current) clearTimeout(timer.current); timer.current = null; setBeat(null) }
+  const markSung = (group: number) => setSung(current => (current.includes(group) ? current : [...current, group]))
+  const openQuiz = (group: number) => {
+    const made = chantQuizOf(groups[group], group)
+    if (!made || asked.includes(group)) return
+    setAsked(current => (current.includes(group) ? current : [...current, group]))
+    stopBeat()
+    setQuiz({ group, miss: null, done: false, recorded: null })
+    void audio.play(made.target.audio)
+  }
+  const pickQuiz = (group: number, word: KidsWord) => {
+    const made = chantQuizOf(groups[group], group)
+    if (!made || !quiz || quiz.group !== group || quiz.done) return
+    // 첫 응답만 보낸다(다시 고른 답은 보내지 않는다)
+    if (recall && !answered.current.has(group)) {
+      answered.current.add(group)
+      void recall(made.target.word, word.word, made.choices.length).then(result => {
+        if (result !== null) setQuiz(current => (current && current.group === group ? { ...current, recorded: result } : current))
+      })
+    }
+    if (word.word !== made.target.word) { setQuiz(current => (current ? { ...current, miss: word.word } : current)); sfx('retry'); return }
+    sfx('correct')
+    setQuiz(current => (current ? { ...current, miss: null, done: true } : current))
+  }
   const sing = (group: number) => {
     stopBeat()
+    markSung(group)
     const words = groups[group]
     const beats = chantBeats(words.length)
     const step = (at: number) => {
-      if (at >= beats.length) { timer.current = null; setBeat(null); return }
+      if (at >= beats.length) { timer.current = null; setBeat(null); openQuiz(group); return }
       setBeat({ group, step: at })
       void audio.play(words[beats[at]].audio)
       timer.current = setTimeout(() => step(at + 1), BEAT_MS)
@@ -533,11 +686,13 @@ function SeasonChantCard({ event, chant, week }: { event: SeasonEvent; chant: Se
   return <section className="play-st-chant" aria-labelledby={titleId}>
     <p className="play-st-chant-head break-keep" id={titleId}>
       <Music2 size={20} aria-hidden="true" /><b>시즌 낱말 챈트</b>
-      <small>박자에 맞춰 듣고 따라 말해요 · 연습이라 기록에 넣지 않아요</small>
+      <small>박자에 맞춰 듣고 따라 말해요 · 노래한 뒤 방금 부른 낱말을 한 번 골라요</small>
     </p>
     <ul className="play-st-chant-list">
       {groups.map((words, index) => {
         const lit = beat && beat.group === index ? chantBeats(words.length)[beat.step] : null
+        const made = chantQuizOf(words, index)
+        const open = quiz?.group === index && made ? quiz : null
         return <li key={words.map(word => word.word).join('-')}>
           <p className="play-st-chant-lyric" lang="en">{chantLyric(words.map(word => word.word))}</p>
           <div className="play-st-chant-words" aria-hidden="true">
@@ -547,9 +702,25 @@ function SeasonChantCard({ event, chant, week }: { event: SeasonEvent; chant: Se
             {beat?.group === index
               ? <button type="button" className="play-st-replay break-keep" onClick={() => { stopBeat(); audio.stop() }}>멈추기</button>
               : <button type="button" className="play-st-primary break-keep" onClick={() => sing(index)} aria-label={`${words.map(word => word.word).join(', ')} 챈트 박자 맞춰 듣기`}><Volume2 size={20} aria-hidden="true" /> 박자 맞춰 듣기</button>}
-            <ChantSingAlong words={words} play={src => { stopBeat(); void audio.play(src) }} stop={audio.stop} playingAudio={audio.activeSrc} audioPosition={audio.position} />
+            <ChantSingAlong words={words} play={src => { stopBeat(); markSung(index); void audio.play(src) }} stop={audio.stop} playingAudio={audio.activeSrc} audioPosition={audio.position} />
           </div>
           {beat?.group === index && <p className="play-st-chant-now break-keep" role="status">따라 말해요: <b lang="en">{words[chantBeats(words.length)[beat.step]].word}</b></p>}
+          {made && sung.includes(index) && !open && !asked.includes(index) && beat?.group !== index
+            && <button type="button" className="play-st-primary play-st-chant-ask break-keep" onClick={() => openQuiz(index)}><Headphones size={20} aria-hidden="true" /> 방금 노래한 낱말 고르기</button>}
+          {open && made && <div className="play-st-chant-quiz" data-done={open.done || undefined}>
+            <p className="play-st-words-step break-keep" role="status">
+              {open.done ? <><Check size={18} aria-hidden="true" /> 맞았어요! 방금 노래한 낱말 <b lang="en">{made.target.word}</b></> : open.miss ? '다시 들어 볼까요? 다른 그림이에요' : '방금 노래한 낱말이에요. 소리를 듣고 맞는 그림을 골라요'}
+            </p>
+            {!open.done && <div className="play-st-words-tools">
+              <button type="button" className="play-st-replay break-keep" onClick={() => { void audio.play(made.target.audio) }}><Volume2 size={20} aria-hidden="true" /> 다시 듣기</button>
+            </div>}
+            <div className="play-st-choices" role="group" aria-label="방금 노래한 낱말 그림 고르기">
+              {made.choices.map(word => <button key={word.word} type="button" disabled={open.done} data-miss={open.miss === word.word || undefined} data-hit={open.done && word.word === made.target.word ? true : undefined} onClick={() => pickQuiz(index, word)} aria-label={word.ko}>
+                <KidsFigure word={word} size={84} />
+              </button>)}
+            </div>
+            {open.recorded !== null && <small className="play-st-recorded break-keep"><Check size={14} aria-hidden="true" /> 처음 고른 답을 낱말 기록에 남겼어요</small>}
+          </div>}
         </li>
       })}
     </ul>
@@ -557,7 +728,9 @@ function SeasonChantCard({ event, chant, week }: { event: SeasonEvent; chant: Se
 }
 
 /**
- * 시즌 영어 미션: 이번 주 시즌 낱말 3개(주마다 바뀐다)를 하나씩 듣고 그림을 고른다(연습 — 기록·금화·숙달에 넣지 않는다).
+ * 시즌 영어 미션: 이번 주 시즌 낱말 3개(주마다 바뀐다)를 하나씩 듣고 그림을 고른다(금화·숙달에는 넣지 않는다).
+ * 낱말마다 처음 고른 답만 다시 떠올리기 입구(usePlayRecall · shown = 보기 수)로 서버가 판정해 낱말 기록에 남긴다 — 다시 고른 답은 보내지 않고,
+ * 입구가 없거나 기록되지 않으면(null) 「기록」 문구를 보이지 않는다.
  * 실제 낱말 기록(learnedWords 우선, 없으면 knownWords)이 있으면 낱말마다 「기억해요」를 그 기록으로만 보인다. 기록이 없으면 상태를 꾸미지 않는다.
  */
 function SeasonWords({ event, week, learnedWords, knownWords }: { event: SeasonEvent; week: number; learnedWords?: readonly string[]; knownWords?: readonly string[] }) {
@@ -566,6 +739,9 @@ function SeasonWords({ event, week, learnedWords, knownWords }: { event: SeasonE
   const audio = useKidsAudio()
   const [step, setStep] = useState<number | null>(null)
   const [miss, setMiss] = useState<string | null>(null)
+  const recall = usePlayRecall()
+  const answered = useRef(new Set<string>())
+  const [recorded, setRecorded] = useState<readonly string[]>([])
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current) }, [])
   if (words.length < 3) return null
@@ -575,6 +751,14 @@ function SeasonWords({ event, week, learnedWords, knownWords }: { event: SeasonE
   const start = () => { setStep(0); setMiss(null); void audio.play(words[0].audio) }
   const pick = (word: KidsWord) => {
     if (!target || step === null) return
+    // 낱말마다 첫 응답만 보낸다(틀린 뒤 다시 고른 답 · 「한 번 더」의 답은 보내지 않는다)
+    if (recall && !answered.current.has(target.word)) {
+      answered.current.add(target.word)
+      const asked = target.word
+      void recall(asked, word.word, words.length).then(result => {
+        if (result !== null) setRecorded(current => (current.includes(asked) ? current : [...current, asked]))
+      })
+    }
     if (word.word !== target.word) { setMiss(word.word); sfx('retry'); return }
     sfx('correct')
     setMiss(null)
@@ -589,7 +773,7 @@ function SeasonWords({ event, week, learnedWords, knownWords }: { event: SeasonE
     <p className="play-st-words-head break-keep" id={titleId}>
       <Headphones size={20} aria-hidden="true" /><b>{week}주째 시즌 낱말</b>
       {record && <strong className="play-st-words-known">기억해요 {knownCount}/{words.length}</strong>}
-      <small>{record ? '「기억해요」는 낱말 기록에서 와요 · 듣고 고르기는 연습이라 기록에 넣지 않아요' : '낱말 3개를 듣고 그림을 골라요 · 연습이라 기록에 넣지 않아요'} · 다음 주에 새 낱말로 바뀌어요</small>
+      <small>{record ? '「기억해요」는 낱말 기록에서 와요' : '낱말 3개를 듣고 그림을 골라요'} · {recall ? '낱말마다 처음 고른 답이 낱말 기록에 남아요' : '연습이라 기록에 넣지 않아요'} · 다음 주에 새 낱말로 바뀌어요</small>
     </p>
     {record && <ul className="play-st-words-record" aria-label="이번 주 시즌 낱말 기록">
       {words.map(word => {
@@ -615,7 +799,9 @@ function SeasonWords({ event, week, learnedWords, knownWords }: { event: SeasonE
     </>}
     {step !== null && step >= words.length && <div className="play-st-words-done" role="status">
       <p className="break-keep"><Check size={18} aria-hidden="true" /> 다 들었어요! 이번 주 시즌 낱말</p>
-      <ul>{words.map(word => <li key={word.word}><KidsFigure word={word} size={56} /><b lang="en">{word.word}</b><small className="break-keep">{word.ko}</small></li>)}</ul>
+      <ul>{words.map(word => <li key={word.word} data-recorded={recorded.includes(word.word) || undefined}><KidsFigure word={word} size={56} /><b lang="en">{word.word}</b><small className="break-keep">{word.ko}</small>
+        {recorded.includes(word.word) && <small className="play-st-recorded break-keep"><Check size={14} aria-hidden="true" /> 기록됨</small>}
+      </li>)}</ul>
       <button type="button" className="play-st-replay break-keep" onClick={start}><RotateCcw size={18} aria-hidden="true" /> 한 번 더</button>
     </div>}
   </section>

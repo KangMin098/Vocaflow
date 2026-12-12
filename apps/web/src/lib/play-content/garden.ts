@@ -16,6 +16,10 @@
 // 그 기능 놀이를 한 날은 그날의 기록(growth.skills[skill].today)으로만 판정한다 — 지난 날짜별 기능 기록은 없으므로 추측하지 않고,
 // 그날 정원이 확인한 날만 밭에 boost 로 적는다(하루 한 번). 다다른 단계는 peak 로 적어 두어 논 날 수가 줄어든 기록이 와도 거꾸로 가지 않는다.
 // 날씨(뽑기 아님): 일 번호로 정해지는 그날 날씨(맑음·비·눈·바람). 날씨 영어 낱말을 듣고 그림을 맞히면 그날 자라는 밭에 물이 저절로 뿌려진다.
+// 낱말 팻말(2026-12-13): 밭마다 이 아이가 기억한 낱말 팻말(sign)을 꽂는다. 물을 줄 때 그 낱말을 듣고 그림을 고른다(첫 응답 하나만).
+// 맞히면 그날 날짜('YYYY-MM-DD')를 밭의 signDays 에 적고 물 품질 점수가 오른다. 틀려도 물은 주지만 별 진척은 없다(벌칙 없음).
+// 별 3(최고 등급)은 서로 다른 두 날에 팻말을 맞혀야 열린다(같은 날 되풀이는 하루로 센다 — 간격 학습).
+// 팻말 규칙은 화면에서 심은 밭(signDays 가 있는 밭)에만 적용한다 — 옛 저장값(signDays 없음)의 밭은 옛 별 규칙 그대로 둔다.
 // 순수 함수만 둔다 — 논 날 수·일 번호는 인자로 받는다(시계를 읽지 않는다).
 
 import { DECORATIONS, type DecorationId } from './decorations'
@@ -213,6 +217,12 @@ export interface Plot {
   boostDay?: number
   /** 다다른 가장 높은 단계(1~3) — 논 날 수가 줄어든 기록이 와도 단계가 거꾸로 가지 않게 */
   peak?: number
+  /** 낱말 팻말: 이 아이가 기억한 영어 낱말(소문자) — 물 줄 때 듣고 고른다 */
+  sign?: string
+  /** 팻말을 맞힌 날('YYYY-MM-DD', 중복 없이 오름차순). 있으면(빈 배열 포함) 팻말 별 규칙 밭 — 옛 저장값은 없다 → 옛 별 규칙 */
+  signDays?: string[]
+  /** 마지막으로 팻말에 답한 일 번호(첫 응답만 — 하루 한 번) */
+  signTry?: number
 }
 export type FlowerStars = 1 | 2 | 3
 export const MAX_STARS = 3
@@ -302,13 +312,112 @@ export function daysToNext(plot: Plot, playDays: number): number {
   return (stage + 1) * seedOf(plot.seed).daysPerStage - plotGrown(plot, playDays)
 }
 
-/** 씨앗 심기 — 열린 빈 밭이고 금화가 충분할 때만. 아니면 그대로 돌려준다. */
-export function plant(state: GardenState, plot: number, seed: SeedId, playDays: number, balance: number): GardenState {
+/** 씨앗 심기 — 열린 빈 밭이고 금화가 충분할 때만. 아니면 그대로 돌려준다.
+ *  sign 을 넘기면(화면 — 낱말이 없으면 null) 팻말 별 규칙 밭이 된다(signDays: []). 넘기지 않으면 옛 모양 그대로. */
+export function plant(state: GardenState, plot: number, seed: SeedId, playDays: number, balance: number, sign?: string | null): GardenState {
   const info = SEEDS.find(item => item.id === seed)
   if (!info || !Number.isInteger(plot) || plot < 0 || plot >= openPlots(state, playDays) || state.plots[plot] || balance < info.price) return state
   const plots = state.plots.slice()
-  plots[plot] = { seed, plantedAt: playDays }
+  const word = typeof sign === 'string' ? cleanSignWord(sign) : null
+  plots[plot] = sign === undefined ? { seed, plantedAt: playDays } : { seed, plantedAt: playDays, ...(word ? { sign: word } : {}), signDays: [] }
   return { ...state, plots, paid: state.paid + info.price }
+}
+
+/* ── 낱말 팻말 ─────────────────────────────── */
+
+/** 별 3 이 열리는 데 필요한 「팻말을 맞힌 서로 다른 날」 수 */
+export const SIGN_DAYS_FOR_TOP = 2
+/** 밭 하나에 남겨 두는 맞힌 날 수(오래된 것부터 버린다 — 별 판정에는 2 면 충분하다) */
+const SIGN_DAYS_KEEP = 16
+const DATE_KEY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
+const SIGN_WORD = /^[a-z][a-z' -]{0,39}$/
+
+/** 팻말 낱말 정리(소문자 영어 낱말만) — 아니면 null */
+export function cleanSignWord(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null
+  const word = raw.trim().toLowerCase()
+  return SIGN_WORD.test(word) ? word : null
+}
+
+/** 일 번호(1970-01-01 = 0) → 'YYYY-MM-DD'. 시계를 읽지 않는 달력 셈(civil-from-days) — 일 번호는 주입된 시각에서 온다. */
+export function signDayKey(day: number): string {
+  const { year, month, date } = civilOfDay(day)
+  return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(date).padStart(2, '0')}`
+}
+
+/** 맞힌 날 목록에 하루 더하기(같은 날은 한 번 · 오름차순 · 최근 16일까지) */
+export function addSignDay(days: readonly string[] | undefined, key: string): string[] {
+  const list = cleanSignDays(days)
+  if (!DATE_KEY.test(key)) return list
+  return [...new Set([...list, key])].sort().slice(-SIGN_DAYS_KEEP)
+}
+
+/** 팻말을 맞힌 서로 다른 날 수(동기화로 같은 날이 겹쳐 와도 하루로 센다) */
+export function signDayCount(plot: Pick<Plot, 'signDays'> | null | undefined): number {
+  return new Set((plot?.signDays ?? []).filter(key => typeof key === 'string' && DATE_KEY.test(key))).size
+}
+
+/** 팻말 별 규칙 밭인가(signDays 가 있다) */
+export function usesSignRule(plot: Pick<Plot, 'signDays'> | null | undefined): boolean {
+  return Array.isArray(plot?.signDays)
+}
+
+/** 오늘(day) 이미 팻말에 답했나 */
+export function signTriedToday(plot: Plot | null | undefined, day: number): boolean {
+  return !!plot && plot.signTry === day
+}
+
+/** 팻말 낱말 고르기 — 다른 밭 팻말과 겹치지 않는 낱말을 먼저(prefer 목록 = 다시 만날 낱말이 있으면 그중에서), salt 로 정해진다(무작위 아님) */
+export function pickSignWord(pool: readonly string[], used: readonly string[], salt: number, prefer: readonly string[] = []): string | null {
+  const words = [...new Set(pool.map(cleanSignWord).filter((word): word is string => !!word))]
+  if (!words.length) return null
+  const fresh = words.filter(word => !used.includes(word))
+  const preferred = fresh.filter(word => prefer.includes(word))
+  const list = preferred.length ? preferred : fresh.length ? fresh : words
+  const s = Number.isFinite(salt) ? Math.abs(Math.floor(salt)) : 0
+  return list[s % list.length]
+}
+
+/** 팻말 듣고 고르는 그림 3개(정답 포함): 아이가 기억한 다른 낱말을 먼저, 모자라면 catalog 에서. salt 로 자리가 정해진다. 보기가 모자라면 있는 만큼 */
+export function signChoices(word: string, pool: readonly string[], catalog: readonly string[], salt: number): string[] {
+  const s = Number.isFinite(salt) ? Math.abs(Math.floor(salt)) : 0
+  const rotate = (list: readonly string[]) => (list.length ? [...list.slice(s % list.length), ...list.slice(0, s % list.length)] : [])
+  const mine = rotate([...new Set(pool)].filter(item => item !== word))
+  const more = rotate([...new Set(catalog)].filter(item => item !== word && !mine.includes(item)))
+  const others = [...mine, ...more].slice(0, 2)
+  const list = [...others]
+  list.splice(s % (others.length + 1), 0, word)
+  return list
+}
+
+/**
+ * 팻말에 답하며 물 주기(첫 응답 하나만 — 오늘 이미 답한 밭은 그대로). 자라는 밭만.
+ * - 물: 오늘 아직이면 준다. 품질 점수는 오늘 놀았고 팻말을 맞혔을 때만 +1(팻말 규칙 밭). 옛 밭은 옛 규칙(놀았으면 +1).
+ * - 맞히면 그날 날짜를 signDays 에 적는다(팻말 규칙 밭). 틀리면 물만 — 잃는 것 없음.
+ * - sign: 팻말 낱말이 아직 없는 밭에 꽂는다(이미 있으면 그대로).
+ */
+export function waterWithSign(state: GardenState, plot: number, day: number, playedToday: boolean, playDays: number, correct: boolean, sign?: string | null): GardenState {
+  const current = state.plots[plot]
+  if (!current || !Number.isInteger(day) || day < 0 || current.signTry === day || plotStage(current, playDays) >= RIPE_STAGE) return state
+  const signRule = usesSignRule(current)
+  let next: Plot = { ...current, signTry: day }
+  const word = current.sign ?? cleanSignWord(sign)
+  if (word) next.sign = word
+  if (current.wateredDay !== day) {
+    const cap = seedOf(current.seed).daysPerStage * RIPE_STAGE
+    const scored = playedToday && (!signRule || correct)
+    const quality = Math.min(cap, (current.quality ?? 0) + (scored ? 1 : 0))
+    next = { ...next, wateredDay: day, ...(quality > 0 ? { quality } : {}) }
+  }
+  if (signRule && correct) next.signDays = addSignDay(current.signDays, signDayKey(day))
+  const plots = state.plots.slice()
+  plots[plot] = next
+  return { ...state, plots }
+}
+
+function cleanSignDays(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return []
+  return [...new Set(raw.filter((key): key is string => typeof key === 'string' && DATE_KEY.test(key)))].sort().slice(-SIGN_DAYS_KEEP)
 }
 
 function starLevel(stars: number): FlowerStars {
@@ -468,11 +577,12 @@ export function wateredCount(state: GardenState, day: number): { watered: number
 }
 
 /** 꽃 별(1~3): 자라는 데 필요한 논 날 중 물 준 논 날의 비율 — 1번 이상 2별, 2/3 이상 3별.
- *  기능 놀이 한 날(boost)만큼 자라는 논 날이 줄므로 필요한 논 날도 그만큼 줄여 센다(기능 놀이를 해서 별이 깎이지 않게). */
+ *  기능 놀이 한 날(boost)만큼 자라는 논 날이 줄므로 필요한 논 날도 그만큼 줄여 센다(기능 놀이를 해서 별이 깎이지 않게).
+ *  팻말 규칙 밭(signDays 있음)은 팻말을 서로 다른 두 날 맞혀야 별 3 이 열린다(그 전에는 2 에서 멈춘다). */
 export function plotStars(plot: Plot): FlowerStars {
   const points = plot.quality ?? 0
   const need = Math.max(1, growNeed(plot.seed) - (plot.boost ?? 0))
-  if (points * 3 >= need * 2) return 3
+  if (points * 3 >= need * 2) return usesSignRule(plot) && signDayCount(plot) < SIGN_DAYS_FOR_TOP ? 2 : 3
   return points >= 1 ? 2 : 1
 }
 
@@ -532,15 +642,21 @@ const SEASON_WEATHER: Record<'winter' | 'spring' | 'summer' | 'autumn', readonly
   autumn: ['sunny', 'windy', 'rainy', 'sunny', 'windy'],
 }
 
-/** 일 번호(1970-01-01 = 0) → 달(1~12). 시계를 읽지 않는 달력 셈(civil-from-days). */
-export function monthOfDay(day: number): number {
-  const z = Math.floor(day) + 719468
+/** 일 번호(1970-01-01 = 0) → 연·월·일. 시계를 읽지 않는 달력 셈(civil-from-days). */
+function civilOfDay(day: number): { year: number; month: number; date: number } {
+  const z = (Number.isFinite(day) ? Math.floor(day) : 0) + 719468
   const era = Math.floor(z / 146097)
   const doe = z - era * 146097
   const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365)
   const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100))
   const mp = Math.floor((5 * doy + 2) / 153)
-  return mp < 10 ? mp + 3 : mp - 9
+  const month = mp < 10 ? mp + 3 : mp - 9
+  return { year: yoe + era * 400 + (month <= 2 ? 1 : 0), month, date: doy - Math.floor((153 * mp + 2) / 5) + 1 }
+}
+
+/** 일 번호(1970-01-01 = 0) → 달(1~12). 시계를 읽지 않는 달력 셈(civil-from-days). */
+export function monthOfDay(day: number): number {
+  return civilOfDay(day).month
 }
 
 /** 그날 날씨 — 같은 날이면 늘 같은 날씨(확률 없음) */
@@ -680,6 +796,11 @@ export function cleanGarden(saved: unknown): GardenState {
     if (Number.isInteger(item.boostDay) && (item.boostDay as number) >= 0) plot.boostDay = item.boostDay as number
     const peak = Math.min(count(item.peak), RIPE_STAGE)
     if (peak > 0) plot.peak = peak
+    // 낱말 팻말: 소문자 영어 낱말만 · 맞힌 날은 'YYYY-MM-DD' 만(겹친 날은 하나로) · 배열이 아니면 옛 밭(옛 별 규칙)
+    const sign = cleanSignWord(item.sign)
+    if (sign) plot.sign = sign
+    if (Array.isArray(item.signDays)) plot.signDays = cleanSignDays(item.signDays)
+    if (Number.isInteger(item.signTry) && (item.signTry as number) >= 0) plot.signTry = item.signTry as number
     return plot
   })
   const rawVase: unknown[] = Array.isArray(raw.vase) ? raw.vase : []

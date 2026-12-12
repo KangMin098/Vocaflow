@@ -438,3 +438,63 @@ button.play-postcard-cut:focus-visible { outline: 3px solid #2b6cb0; outline-off
   @keyframes play-postcard-rec-fade { 50% { opacity: 0.8; } }
   .play-trip-next-meter i { transition: none; }
 }
+/* 엽서 녹음 — 보호자가 보관을 켜기 전 안내(마이크를 묻지 않는다) */
+.play-postcard-voice-off { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 12px; background: #f4ecdc; color: #5c5040; font-size: 0.875rem; font-weight: 700; animation: play-trip-fade-in var(--dur-base, 300ms) var(--ease, ease) both; }
+/* 엽서 낱말 — 내 기억 낱말(흐려진 낱말 먼저)과 이 곳 낱말 */
+.play-postcard-words { display: grid; gap: 6px; padding: 8px 10px; border-radius: 14px; background: color-mix(in srgb, var(--trip-color) 10%, #fff); }
+.play-postcard-words-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0; color: #4a3a20; font-weight: 700; font-size: 0.9rem; }
+.play-postcard-words ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.play-postcard-word {
+  display: inline-grid; justify-items: center; gap: 0; min-height: 44px; min-width: 64px; padding: 4px 14px; border-radius: 14px;
+  border: 2px solid color-mix(in srgb, var(--trip-color) 50%, #d8c8a8); background: #fff; color: #2c2418; font: inherit; cursor: pointer;
+  animation: play-postcard-word-in var(--dur-base, 300ms) var(--ease, ease) both;
+  transition: transform var(--dur-base, 300ms) var(--ease, ease);
+}
+.play-postcard-word span[lang] { font-family: Lora, serif; font-size: 1.1rem; font-weight: 700; }
+.play-postcard-word small { font-size: 0.7rem; color: #6a5a42; }
+.play-postcard-words li[data-faded] .play-postcard-word { border-color: var(--trip-color); background: color-mix(in srgb, var(--trip-color) 20%, #fff); }
+.play-postcard-words li[data-faded] .play-postcard-word small { color: #3a2e1c; font-weight: 800; }
+.play-postcard-words li:not([data-mine]) .play-postcard-word { border-style: dashed; }
+.play-postcard-word:hover { transform: translateY(-2px); }
+.play-postcard-word:active { transform: scale(0.96); }
+.play-postcard-word:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+@keyframes play-postcard-word-in { from { opacity: 0; transform: translateY(6px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+@keyframes play-trip-fade-in { from { opacity: 0; } to { opacity: 1; } }
+/* 엽서 낱말 확인 — 듣고 셋 중 고르기(첫 답만 기록) */
+.play-trip-word-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 520px; padding: 0; margin: 0; list-style: none; }
+.play-trip-word-option {
+  position: relative; width: 100%; min-height: 72px; display: grid; place-items: center; padding: 10px; border-radius: 20px;
+  border: 3px solid var(--trip-color); background: linear-gradient(to bottom, #fff, color-mix(in srgb, var(--trip-color) 12%, #fff)); color: #2c2418; font: inherit; cursor: pointer;
+  box-shadow: inset 0 2px 0 #fff, 0 6px 0 color-mix(in srgb, var(--trip-color) 55%, #6b5a3a);
+  transition: transform var(--dur-base, 300ms) var(--ease, ease), box-shadow var(--dur-base, 300ms), opacity var(--dur-base, 300ms);
+  animation: play-postcard-word-in var(--dur-base, 300ms) var(--ease, ease) both;
+}
+.play-trip-word-option span[lang] { font-family: Lora, serif; font-size: 1.35rem; font-weight: 700; overflow-wrap: anywhere; }
+.play-trip-word-option:hover { transform: translateY(-3px); }
+.play-trip-word-option:active { transform: translateY(3px); box-shadow: inset 0 2px 0 #fff, 0 3px 0 color-mix(in srgb, var(--trip-color) 55%, #6b5a3a); }
+.play-trip-word-option:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 3px; }
+.play-trip-word-option[data-missed] { border-style: dashed; opacity: 0.6; box-shadow: none; animation: play-trip-quiz-nope 420ms ease both; }
+.play-trip-word-recorded { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; justify-self: center; padding: 6px 14px; border-radius: 999px; background: #eef4ff; color: #22406b; font-weight: 700; font-size: 0.875rem; animation: play-trip-fade-in var(--dur-base, 300ms) var(--ease, ease) both; }
+.play-trip-word-recorded-tag { padding: 2px 8px; border-radius: 999px; background: #22406b; color: #fff; font-weight: 800; }
+/* 접어 둔 지난 여행 — 곳·날짜·기념품·낱말 한 줄 */
+.play-trip-folded { margin-top: 12px; border-radius: 14px; background: #fbf5e8; }
+.play-trip-folded > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; cursor: pointer; font-weight: 800; color: #3a2e1c; }
+.play-trip-folded > summary small { font-weight: 600; color: #6a5a42; }
+.play-trip-folded > summary:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; border-radius: 14px; }
+.play-trip-folded ol { display: grid; gap: 6px; padding: 0 10px 12px; margin: 0; list-style: none; max-height: 420px; overflow-y: auto; }
+.play-trip-folded li {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: #fff;
+  box-shadow: inset 4px 0 0 var(--trip-color); animation: play-postcard-word-in var(--dur-base, 300ms) var(--ease, ease) both;
+}
+.play-trip-folded-stamp { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 10px; background: color-mix(in srgb, var(--trip-color) 25%, #fff); font-weight: 800; font-size: 0.8rem; color: #3a2e1c; }
+.play-trip-folded-place { display: inline-flex; align-items: baseline; gap: 6px; font-weight: 800; color: #2c2418; }
+.play-trip-folded-place time { font-weight: 600; font-size: 0.8rem; color: #6a5a42; }
+.play-trip-folded-souvenir { font-size: 0.8rem; color: #5c5040; }
+.play-trip-folded-word { display: inline-grid; place-items: center; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 999px; border: 2px solid color-mix(in srgb, var(--trip-color) 50%, #d8c8a8); background: #fff; font-family: Lora, serif; font-weight: 700; font-size: 1rem; color: #2c2418; cursor: pointer; }
+span.play-trip-folded-word { cursor: default; }
+.play-trip-folded-word:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes play-postcard-word-in { from { opacity: 0; } to { opacity: 1; } }
+  .play-postcard-word:hover, .play-postcard-word:active, .play-trip-word-option:hover, .play-trip-word-option:active { transform: none; }
+  .play-trip-word-option[data-missed] { animation: none; }
+}

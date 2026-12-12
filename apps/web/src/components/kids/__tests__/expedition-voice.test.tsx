@@ -186,20 +186,38 @@ describe('PlayExpedition postcard read-aloud recording (device only)', () => {
     expect(host.querySelector('.play-postcard-voice-note')?.textContent).toContain('이 기기에 보관했어요')
   })
 
-  it('lets the child hear the recording but keeps nothing when the guardian has not turned voice keeping on', async () => {
+  it('does not ask for the microphone until the guardian turns voice keeping on: no record button, a short note only', async () => {
     allowMic()
+    const getUserMedia = vi.fn(async () => ({ getTracks: () => [{ stop() {} }] }))
+    const query = vi.fn(async () => ({ state: 'granted', addEventListener() {}, removeEventListener() {} }))
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } })
+    Object.defineProperty(navigator, 'permissions', { configurable: true, value: { query } })
     localStorage.setItem(KEY, JSON.stringify({ trip: null, album: [card('echo-cave', 1)] }))
+    const guardian = memoryStore({ 'kid-1': { childId: 'kid-1', enabled: false, clips: [] } })
     const voices = memoryStore()
-    render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} voiceStore={voices.store} now={() => NOW} />)
+    render(<PlayLocalRecordingsProvider childId="kid-1" store={guardian.store}>
+      <PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} voiceStore={voices.store} now={() => NOW} />
+    </PlayLocalRecordingsProvider>)
     await flush()
-    const record = host.querySelector<HTMLButtonElement>('.play-postcard-record')!
-    await act(async () => { record.click() })
+    expect(host.querySelector('.play-postcard-record')).toBeNull()
+    expect(host.querySelector('.play-postcard-voice-off')?.textContent).toContain('보호자가 켜면 쓸 수 있어요')
+    for (const button of host.querySelectorAll<HTMLButtonElement>('button')) await act(async () => { button.click() })
     await flush()
-    await act(async () => { record.click() })
-    await flush()
-    expect([...host.querySelectorAll('button')].some(button => button.getAttribute('aria-label') === '방금 녹음한 내 목소리 듣기')).toBe(true)
+    expect(getUserMedia).not.toHaveBeenCalled()
+    expect(query).not.toHaveBeenCalled()
     expect(voices.writes).toHaveLength(0)
-    expect(host.querySelector('.play-postcard-voice-note')?.textContent).toContain('이 화면에서만')
+  })
+
+  it('also stays silent without any guardian provider (no keeping setting at all)', async () => {
+    const getUserMedia = vi.fn(async () => ({ getTracks: () => [{ stop() {} }] }))
+    vi.stubGlobal('MediaRecorder', FakeRecorder)
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } })
+    localStorage.setItem(KEY, JSON.stringify({ trip: null, album: [card('echo-cave', 1)] }))
+    render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
+    await flush()
+    expect(host.querySelector('.play-postcard-record')).toBeNull()
+    expect(host.querySelector('.play-postcard-voice-off')).not.toBeNull()
+    expect(getUserMedia).not.toHaveBeenCalled()
   })
 
   it('plays the first and the latest recording of the same place side by side as then vs now', async () => {
