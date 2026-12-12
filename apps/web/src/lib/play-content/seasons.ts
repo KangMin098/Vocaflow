@@ -115,7 +115,7 @@ export function eventTrack(event: SeasonEvent): TrackTier[] {
 
 export function trackKey(eventId: SeasonEventId, year: number, tier: number): string { return `track:${eventId}:${year}:${tier}` }
 
-const TRACK_KEY = /^track:([a-z]+):(\d{4}):([1-5])$/
+const TRACK_KEY = /^track:([a-z]+):(\d{4}):([1-6])$/
 /** 저장된 보관함 값에서 보상 길 기록만 골라낸다 */
 export function cleanTrackClaims(saved: unknown): string[] {
   if (!Array.isArray(saved)) return []
@@ -128,7 +128,7 @@ export function trackCoins(claims: readonly string[]): number {
   for (const key of cleanTrackClaims(claims)) {
     const [, id, , tier] = TRACK_KEY.exec(key)!
     const event = SEASON_EVENTS.find(entry => entry.id === id)!
-    const reward = eventTrack(event)[Number(tier) - 1].reward
+    const reward = Number(tier) === BONUS_TIER ? BONUS_REWARD : eventTrack(event)[Number(tier) - 1].reward
     if (reward.kind === 'coins') total += reward.amount
   }
   return total
@@ -147,4 +147,42 @@ export function trackState(event: SeasonEvent, plays: number, claims: readonly s
 /** 놀이 횟수(네 영역 이번 주 합) */
 export function eventPlays(growth: PlayGrowth): number {
   return growth.skills.listen.week + growth.skills.speak.week + growth.skills.read.week + growth.skills.write.week
+}
+
+// ── 이벤트 미션 3개 · 보너스 단 ─────────────────────────────────────
+// 이벤트 기간 이번 주 실제 기록(말하기·읽기 횟수, 논 날 수)으로만 채운다. 셋을 다 채우면 보상 길 끝에 보너스 단(6단)이 열린다.
+// 받은 보너스는 같은 보관함에 `track:<이벤트>:<해>:6` 으로 영구히 남는다. 못 채워도 잃는 것은 없다.
+
+export type MissionId = 'speak' | 'read' | 'days'
+export interface EventMission { id: MissionId; label: string; goal: number; done: number; complete: boolean }
+
+export const BONUS_TIER = 6
+export const BONUS_REWARD: TrackReward = { kind: 'coins', amount: 15 }
+
+/** 이벤트 미션 3개(특별 이벤트는 조금 더 높다) */
+export function eventMissions(event: SeasonEvent, growth: PlayGrowth): EventMission[] {
+  const special = event.goal >= 6
+  const goals: Record<MissionId, number> = { speak: special ? 5 : 4, read: 3, days: special ? 3 : 2 }
+  const done: Record<MissionId, number> = { speak: growth.skills.speak.week, read: growth.skills.read.week, days: growth.daysThisWeek }
+  const labels: Record<MissionId, string> = {
+    speak: `이번 주 말하기 ${goals.speak}번`,
+    read: `이번 주 읽기 ${goals.read}번`,
+    days: `이번 주 ${goals.days}일 놀기`,
+  }
+  return (['speak', 'read', 'days'] as const).map(id => ({ id, label: labels[id], goal: goals[id], done: Math.min(done[id], goals[id]), complete: done[id] >= goals[id] }))
+}
+
+export interface BonusTierState { key: string; reward: TrackReward; reached: boolean; claimed: boolean }
+export function bonusTier(event: SeasonEvent, missions: readonly EventMission[], claims: readonly string[], year: number): BonusTierState {
+  const key = trackKey(event.id, year, BONUS_TIER)
+  return { key, reward: BONUS_REWARD, reached: missions.length > 0 && missions.every(mission => mission.complete), claimed: claims.includes(key) }
+}
+
+/** 이벤트가 끝나기까지 남은 날(오늘 포함). 오늘 닫혀 있으면 0 */
+export function eventDaysLeft(event: SeasonEvent, now: Date): number {
+  if (!event.active(now)) return 0
+  let left = 0
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12)
+  while (event.active(day) && left < 120) { left++; day.setDate(day.getDate() + 1) }
+  return left
 }

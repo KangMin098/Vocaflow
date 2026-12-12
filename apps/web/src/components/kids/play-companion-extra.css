@@ -49,3 +49,39 @@
   @keyframes play-track-fade { from { opacity: 0.3; } to { opacity: 1; } }
   @keyframes play-fav-fade { from { opacity: 1; } to { opacity: 0; } }
 }
+
+/* 동료 이름 짓기는 돌보기 패널 안(장면 밖)의 한 줄 — 좁으면 단추가 아래로 내려간다 */
+.play-care .play-petname { margin-top: 12px; padding: 10px 12px; border-radius: 16px; background: color-mix(in srgb, #fff 80%, transparent); max-width: 100%; box-sizing: border-box; }
+.play-care .play-petname > div { flex-wrap: wrap; }
+.play-care .play-petname input { flex: 1 1 140px; max-width: 100%; box-sizing: border-box; }
+.play-care .play-petname button { flex: 0 0 auto; }
+
+/* 이벤트 미션 3개 · 남은 날 · 보너스 단 */
+.play-event-left { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: #fff; color: #9c3a30; }
+.play-event-missions { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.play-event-missions li { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 14px; background: color-mix(in srgb, #fff 75%, transparent); }
+.play-event-missions small { font-weight: 700; color: #5c554d; }
+.play-event-check { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid color-mix(in srgb, #8a8278 45%, #fff); background: #fff; color: #fff; }
+.play-event-missions li[data-done] .play-event-check { background: #2e7d5a; border-color: #2e7d5a; animation: play-track-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.play-event-missions li[data-done] small { color: #2e7d5a; }
+.play-event-bonus { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 16px; border: 2px dashed color-mix(in srgb, #ffb84d 60%, #fff); }
+.play-event-bonus[data-reached] .play-track-node { opacity: 1; filter: none; border-color: #ffb84d; animation: play-track-glow 1.8s ease-in-out infinite; }
+.play-event-bonus[data-claimed] .play-track-node { opacity: 1; filter: none; border-color: #2e7d5a; animation: none; }
+.play-event-bonus button { min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 14px; border: 0; font-weight: 700; background: #ff7ab8; color: #fff; cursor: pointer; }
+.play-event-bonus button:disabled { background: color-mix(in srgb, #8a8278 25%, #fff); color: #5c554d; cursor: default; }
+.play-event-bonus button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+
+/* 함께한 일기 */
+.play-diary { margin-top: 12px; }
+.play-diary h4 { margin: 0 0 6px; font-size: 1rem; }
+.play-diary p { margin: 0; font-size: 0.9rem; color: #5c554d; }
+.play-diary ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.play-diary li { padding: 6px 10px; border-radius: 12px; background: color-mix(in srgb, #fff 75%, transparent); font-size: 0.9rem; animation: play-diary-in 360ms ease-out both; }
+@keyframes play-diary-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes play-diary-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .play-diary li { animation-name: play-diary-fade; }
+  .play-event-missions li[data-done] .play-event-check { animation: play-diary-fade 360ms ease-out both; }
+  .play-event-bonus[data-reached] .play-track-node { animation-duration: 3.6s; }
+}

@@ -12,7 +12,8 @@ import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
 import { dayStamps } from '@/lib/play-content/play-days'
 import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
-import { activeEvents, cleanTrackClaims, eventPlays, trackCoins, trackState, type TrackTierState } from '@/lib/play-content/seasons'
+import { activeEvents, bonusTier, cleanTrackClaims, eventDaysLeft, eventMissions, eventPlays, trackCoins, trackState, type TrackTierState } from '@/lib/play-content/seasons'
+import { cleanDiary, diaryEntries, recordDiaryDay, sameDiary } from '@/lib/play-content/pet-diary'
 import { cleanPetName, COMPANION_PHRASES, FAVOURITE_LINE, favouriteSnack, isRecallTurn, PET_NAME_MAX, phraseFor, recallLine, type Phrase } from '@/lib/play-content/companion-phrases'
 import { COIN_RULES, coinBalance, coinsEarned, decorSpent, shopItems } from '@/lib/play-content/coins'
 import { cleanPaid, saleDaysLeft, weeklySale, weekOfDay } from '@/lib/play-content/shop-rotation'
@@ -321,7 +322,7 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth }
   const [said, setSaid] = useState<string | null>(null)
   const [eating, setEating] = useState<{ item: CareId; n: number } | null>(null)
   const [favourite, setFavourite] = useState(false)
-  const [petName, savePetName] = usePetName(childId, companion.id)
+  const [petName] = usePetName(childId, companion.id)
   useEffect(() => {
     const onCare = (item: CareId) => {
       setEating(prev => ({ item, n: (prev?.n ?? 0) + 1 }))
@@ -391,7 +392,6 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth }
     {evolveTurn && <span className="play-dragon-evolved break-keep" role="status">변신했어요!</span>}
   </button>
   {evolveTurn && <EvolveScene state={state} onDone={() => setEvolved(false)} />}
-  {childId && <PetNamer key={`${companion.id}-${petName ?? ''}`} id={companion.id} fallback={companion.stageNames[stage - 1]} name={petName} onSave={savePetName} />}
   </>
 }
 
@@ -582,7 +582,7 @@ export function SeasonQuest({ growth, childId }: { growth: PlayGrowth; childId?:
   const events = activeEvents(growth, claimed, today)
   if (!childId || events.length === 0) return null
   const plays = eventPlays(growth)
-  const take = (tier: TrackTierState) => {
+  const take = (tier: Pick<TrackTierState, 'reached' | 'claimed' | 'key' | 'reward'>) => {
     if (!tier.reached || tier.claimed) return
     claimTier(tier.key, tier.reward.kind === 'decor' ? tier.reward.id : null)
     setJustGot(tier.key)
@@ -596,14 +596,25 @@ export function SeasonQuest({ growth, childId }: { growth: PlayGrowth; childId?:
         const last = tiers[tiers.length - 1]
         const fill = Math.min(1, plays / last.at)
         const allGot = tiers.every(tier => tier.claimed)
+        const missions = eventMissions(event, growth)
+        const bonus = bonusTier(event, missions, track, today.getFullYear())
+        const left = eventDaysLeft(event, today)
         return <li key={event.id} data-done={allGot || undefined}>
           <div className="play-track-head">
             <DecorArt id={event.item} />
             <div>
               <b className="break-keep">{event.name}</b>
               <small className="break-keep">{allGot ? event.line : `${event.quest} · 지금 ${plays}번`}</small>
+              {left > 0 && <span className="play-event-left break-keep">{left === 1 ? '오늘이 마지막 날이에요' : `${left}일 남았어요`}</span>}
             </div>
           </div>
+          <ul className="play-event-missions" aria-label={`${event.name} 미션`}>
+            {missions.map(mission => <li key={mission.id} data-done={mission.complete || undefined}>
+              <span className="play-event-check" aria-hidden="true">{mission.complete && <Check size={16} />}</span>
+              <span className="break-keep">{mission.label}</span>
+              <small className="break-keep">{mission.complete ? '완료' : `${mission.done}/${mission.goal}`}</small>
+            </li>)}
+          </ul>
           <div className="play-track" role="progressbar" aria-valuemin={0} aria-valuemax={last.at} aria-valuenow={Math.min(plays, last.at)} aria-label={`${event.name} 보상 길 ${Math.min(plays, last.at)}/${last.at}번`}>
             <span className="play-track-bar" aria-hidden="true"><i style={{ width: `${fill * 100}%` }} /></span>
           </div>
@@ -621,6 +632,13 @@ export function SeasonQuest({ growth, childId }: { growth: PlayGrowth; childId?:
               </li>
             })}
           </ol>
+          <div className="play-event-bonus" data-reached={bonus.reached || undefined} data-claimed={bonus.claimed || undefined}>
+            <span className="play-track-node" aria-hidden="true"><CoinMark size={26} /></span>
+            <span className="break-keep"><b>보너스 단</b> 미션 셋을 다 하면 금화 {bonus.reward.kind === 'coins' ? bonus.reward.amount : 0}개</span>
+            {bonus.claimed
+              ? <span className="play-track-got" data-pop={justGot === bonus.key || undefined}><Check size={14} aria-hidden="true" /> 받음</span>
+              : <button type="button" disabled={!bonus.reached} onClick={() => take(bonus)} aria-label={bonus.reached ? '보너스 단 금화 받기' : `보너스 단, 미션 ${missions.filter(m => !m.complete).length}개 남았어요`}>{bonus.reached ? '받기' : <Lock size={14} aria-hidden="true" />}</button>}
+          </div>
         </li>
       })}
     </ul>
@@ -746,6 +764,23 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
 }
 
 
+/** 일기: 오늘 실제 놀이 횟수를 날짜별로 남긴다(기기 저장 · 최근 14일) */
+function useDiary(childId: string | undefined, growth: PlayGrowth, today: number) {
+  const [log, setLog] = useState(() => cleanDiary(null))
+  const counts = SKILL_LIST.map(skill => growth.skills[skill].today).join(',')
+  useEffect(() => {
+    if (!childId) return
+    const key = `everyen-play-diary:${childId}`
+    let saved = cleanDiary(null)
+    try { saved = cleanDiary(JSON.parse(localStorage.getItem(key) ?? '{}')) } catch { /* 저장소 없음 */ }
+    const next = recordDiaryDay(saved, today, growth)
+    if (!sameDiary(saved, next)) { try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* 저장소 없음 */ } }
+    setLog(next)
+  }, [childId, today, counts]) // eslint-disable-line react-hooks/exhaustive-deps
+  return log
+}
+const SKILL_LIST = ['listen', 'speak', 'read', 'write'] as const
+
 function CareArt({ id }: { id: CareId }) {
   // eslint-disable-next-line @next/next/no-img-element
   return <img className="play-care-art" src={`/kids/care-${id}.webp`} alt="" aria-hidden="true" draggable={false} />
@@ -757,6 +792,9 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
   const balance = useWallet(growth, childId)
   const [today] = useState(() => dayNumber(new Date()))
   const [given, setGiven] = useState<{ id: CareId; n: number } | null>(null)
+  const companion = COMPANIONS.find(entry => entry.name === companionName) ?? null
+  const [petName, savePetName] = usePetName(childId, companion?.id ?? 'dragon')
+  const diary = useDiary(childId, growth, today)
   if (!childId || !companionName) return null
   const mood = moodToday(care, today)
   const give = (id: CareId, price: number) => {
@@ -781,6 +819,16 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
         </button>
       </li>)}
     </ul>
+    {companion && <PetNamer key={`${companion.id}-${petName ?? ''}`} id={companion.id} fallback={companionName} name={petName} onSave={savePetName} />}
+    <section className="play-diary" aria-labelledby="play-diary-title">
+      <h4 id="play-diary-title" className="break-keep">함께한 일기</h4>
+      {(() => {
+        const entries = diaryEntries(diary, care, today)
+        return entries.length === 0
+          ? <p className="break-keep">놀이를 하거나 간식을 주면 여기에 하루씩 적혀요.</p>
+          : <ol>{entries.map(entry => <li key={entry.day} className="break-keep"><b>{entry.date}</b> · {entry.parts.join(' · ')}</li>)}</ol>
+      })()}
+    </section>
     <p className="play-care-note break-keep">돌봄은 기분만 올려요. {companionName}이(가) 자라는 건 영어 놀이를 할 때예요.</p>
   </section>
 }
