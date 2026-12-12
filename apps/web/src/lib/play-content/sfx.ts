@@ -11,8 +11,10 @@ export type SfxName =
   | 'burst' | 'best' | 'star' | 'finish' | 'again' | 'open' | 'stamp' | 'mail' | 'gift' | 'flip'
   | 'water' | 'sun' | 'feed' | 'rustle' | 'grow' | 'chirp' | 'hatch' | 'roar' | 'chime' | 'page' | 'swish' | 'evolve'
   | 'wear-1' | 'wear-2' | 'wear-3' | 'wear-4' | 'unwear'
+  | 'voice-sera' | 'voice-jun' | 'voice-mina' | 'voice-doha' | 'voice-ara' | 'voice-rio'
 
-type Note = { f: number; at: number; d: number; wave?: OscillatorType; g?: number; slide?: number }
+/** noise: 음 대신 대역 통과 잡음(f = 중심 주파수) — 종이·바람·쿵 같은 질감 층 */
+type Note = { f: number; at: number; d: number; wave?: OscillatorType; g?: number; slide?: number; noise?: boolean }
 
 // 음 높이(Hz): C5 523 · D5 587 · E5 659 · G5 784 · A5 880 · C6 1047 · E6 1319 · G6 1568
 export const SFX: Record<SfxName, Note[]> = {
@@ -25,16 +27,16 @@ export const SFX: Record<SfxName, Note[]> = {
   start: [{ f: 523, at: 0, d: 0.1 }, { f: 784, at: 0.1, d: 0.18 }],
   half: [{ f: 659, at: 0, d: 0.1 }, { f: 784, at: 0.1, d: 0.1 }, { f: 1047, at: 0.2, d: 0.16 }],
   last: [{ f: 784, at: 0, d: 0.08 }, { f: 784, at: 0.1, d: 0.08 }, { f: 1047, at: 0.2, d: 0.2 }],
-  burst: [{ f: 1200, at: 0, d: 0.12, wave: 'square', g: 0.025, slide: 2400 }, { f: 1568, at: 0.1, d: 0.1, g: 0.04 }],
+  burst: [{ f: 1200, at: 0, d: 0.12, wave: 'square', g: 0.025, slide: 2400 }, { f: 1568, at: 0.1, d: 0.1, g: 0.04 }, { f: 6000, at: 0, d: 0.18, noise: true, g: 0.035 }],
   best: [{ f: 523, at: 0, d: 0.12 }, { f: 659, at: 0.12, d: 0.12 }, { f: 784, at: 0.24, d: 0.12 }, { f: 1047, at: 0.36, d: 0.3 }],
   star: [{ f: 1319, at: 0, d: 0.12, g: 0.05 }],
   finish: [{ f: 523, at: 0, d: 0.1 }, { f: 784, at: 0.1, d: 0.1 }, { f: 1047, at: 0.2, d: 0.1 }, { f: 1319, at: 0.3, d: 0.1 }, { f: 1568, at: 0.4, d: 0.24 }],
   again: [{ f: 523, at: 0, d: 0.14, wave: 'triangle', slide: 1047 }],
   open: [{ f: 659, at: 0, d: 0.08, wave: 'triangle', g: 0.05 }, { f: 988, at: 0.06, d: 0.1, wave: 'triangle', g: 0.05 }],
   // 도장: 낮은 쿵 + 종이 바스락 + 짧은 확인음
-  stamp: [{ f: 220, at: 0, d: 0.1, wave: 'triangle', g: 0.09, slide: 140 }, { f: 2600, at: 0.02, d: 0.05, wave: 'square', g: 0.01, slide: 1500 }, { f: 1047, at: 0.14, d: 0.1, g: 0.04 }],
+  stamp: [{ f: 220, at: 0, d: 0.1, wave: 'triangle', g: 0.09, slide: 140 }, { f: 2600, at: 0.02, d: 0.05, wave: 'square', g: 0.01, slide: 1500 }, { f: 1047, at: 0.14, d: 0.1, g: 0.04 }, { f: 300, at: 0, d: 0.09, noise: true, g: 0.08 }],
   mail: [{ f: 1047, at: 0, d: 0.08, g: 0.05 }, { f: 1319, at: 0.08, d: 0.14, g: 0.05 }],
-  gift: [{ f: 784, at: 0, d: 0.08 }, { f: 988, at: 0.08, d: 0.08 }, { f: 1175, at: 0.16, d: 0.08 }, { f: 1568, at: 0.24, d: 0.26 }],
+  gift: [{ f: 784, at: 0, d: 0.08 }, { f: 988, at: 0.08, d: 0.08 }, { f: 1175, at: 0.16, d: 0.08 }, { f: 1568, at: 0.24, d: 0.26 }, { f: 2500, at: 0, d: 0.1, noise: true, g: 0.04 }],
   flip: [{ f: 600, at: 0, d: 0.06, wave: 'triangle', g: 0.04, slide: 900 }],
   // 나무 돌보기: 물(졸졸 내려가는 방울) · 햇빛(올라가는 반짝임) · 영양제(보글보글) · 흔들기(사각) · 성장(상승 팡파르)
   water: [{ f: 1319, at: 0, d: 0.07, g: 0.04, slide: 988 }, { f: 1175, at: 0.09, d: 0.07, g: 0.04, slide: 880 }, { f: 1047, at: 0.18, d: 0.07, g: 0.04, slide: 784 }, { f: 1319, at: 0.3, d: 0.07, g: 0.04, slide: 988 }, { f: 988, at: 0.4, d: 0.12, g: 0.04, slide: 659 }],
@@ -46,7 +48,7 @@ export const SFX: Record<SfxName, Note[]> = {
   hatch: [{ f: 900, at: 0, d: 0.04, wave: 'square', g: 0.02 }, { f: 700, at: 0.08, d: 0.04, wave: 'square', g: 0.02 }, { f: 523, at: 0.2, d: 0.12 }, { f: 784, at: 0.32, d: 0.14 }, { f: 1047, at: 0.46, d: 0.2 }],
   roar: [{ f: 220, at: 0, d: 0.3, wave: 'sawtooth', g: 0.05, slide: 330 }, { f: 440, at: 0.25, d: 0.3, wave: 'triangle', slide: 660 }],
   chime: [{ f: 1568, at: 0, d: 0.18, wave: 'sine' }, { f: 2093, at: 0.12, d: 0.24, wave: 'sine' }],
-  page: [{ f: 3000, at: 0, d: 0.06, wave: 'square', g: 0.01, slide: 1200 }, { f: 880, at: 0.1, d: 0.14 }],
+  page: [{ f: 3000, at: 0, d: 0.06, wave: 'square', g: 0.01, slide: 1200 }, { f: 880, at: 0.1, d: 0.14 }, { f: 3500, at: 0, d: 0.12, noise: true, g: 0.04 }],
   // 진화 징글: 아르페지오(C·E·G·C)를 화음으로 쌓아 올린 뒤 높은 C 장3화음으로 맺는다(0.7초 안)
   evolve: [{ f: 523, at: 0, d: 0.12 }, { f: 659, at: 0.08, d: 0.12 }, { f: 784, at: 0.16, d: 0.12 }, { f: 1047, at: 0.24, d: 0.14 }, { f: 1319, at: 0.32, d: 0.14 }, { f: 1047, at: 0.44, d: 0.26, g: 0.05 }, { f: 1319, at: 0.44, d: 0.26, g: 0.04 }, { f: 1568, at: 0.44, d: 0.26, g: 0.04 }],
   swish: [{ f: 600, at: 0, d: 0.16, wave: 'triangle', slide: 1800 }, { f: 1320, at: 0.16, d: 0.12 }],
@@ -56,6 +58,13 @@ export const SFX: Record<SfxName, Note[]> = {
   'wear-3': [{ f: 784, at: 0, d: 0.07 }, { f: 988, at: 0.07, d: 0.07 }, { f: 1319, at: 0.14, d: 0.07 }, { f: 1568, at: 0.21, d: 0.2 }],
   'wear-4': [{ f: 1047, at: 0, d: 0.07 }, { f: 1319, at: 0.06, d: 0.07 }, { f: 1568, at: 0.12, d: 0.07 }, { f: 2093, at: 0.18, d: 0.08 }, { f: 1319, at: 0.3, d: 0.36, g: 0.04 }, { f: 1568, at: 0.3, d: 0.36, g: 0.04 }, { f: 2093, at: 0.3, d: 0.36, g: 0.035 }],
   unwear: [{ f: 880, at: 0, d: 0.08, wave: 'triangle', g: 0.04, slide: 523 }],
+  // 파트너 목소리: 사람마다 고유 리듬·음역(세라 밝은 상행 · 준 힘찬 도약 · 미나 통통 튀는 고음 · 도하 장난스러운 미끄럼 · 아라 따뜻한 중음 · 리오 기계음 섞인 또박또박)
+  'voice-sera': [{ f: 784, at: 0, d: 0.08 }, { f: 988, at: 0.08, d: 0.08 }, { f: 1319, at: 0.16, d: 0.16 }],
+  'voice-jun': [{ f: 392, at: 0, d: 0.08, wave: 'triangle', g: 0.08 }, { f: 784, at: 0.09, d: 0.16, wave: 'triangle', g: 0.07 }],
+  'voice-mina': [{ f: 1319, at: 0, d: 0.06, g: 0.05 }, { f: 1568, at: 0.07, d: 0.06, g: 0.05 }, { f: 1319, at: 0.14, d: 0.06, g: 0.05 }, { f: 2093, at: 0.21, d: 0.12, g: 0.05 }],
+  'voice-doha': [{ f: 523, at: 0, d: 0.12, wave: 'triangle', slide: 880 }, { f: 1047, at: 0.14, d: 0.1, wave: 'triangle', slide: 784 }],
+  'voice-ara': [{ f: 587, at: 0, d: 0.12, wave: 'triangle' }, { f: 740, at: 0.1, d: 0.12, wave: 'triangle' }, { f: 880, at: 0.2, d: 0.2, wave: 'triangle' }],
+  'voice-rio': [{ f: 988, at: 0, d: 0.05, wave: 'square', g: 0.02 }, { f: 1319, at: 0.07, d: 0.05, wave: 'square', g: 0.02 }, { f: 1568, at: 0.16, d: 0.14 }, { f: 4000, at: 0.14, d: 0.05, noise: true, g: 0.02 }],
 }
 
 export function sfxEnabled(): boolean {
@@ -116,6 +125,26 @@ function voice(ctx: AudioContext, out: AudioNode, note: Note, now: number, f: nu
   osc.start(start); osc.stop(end + 0.02)
 }
 
+/** 잡음 버퍼(0.5초) 하나를 만들어 재사용한다 */
+let noiseBuffer: AudioBuffer | null = null
+function noise(ctx: AudioContext, out: AudioNode, note: Note, now: number): void {
+  if (!noiseBuffer || noiseBuffer.sampleRate !== ctx.sampleRate) {
+    noiseBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate)
+    const data = noiseBuffer.getChannelData(0)
+    let seed = 7
+    for (let i = 0; i < data.length; i++) { seed = (seed * 16807) % 2147483647; data[i] = seed / 1073741823.5 - 1 }
+  }
+  const src = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), gain = ctx.createGain()
+  const start = now + note.at, end = start + note.d, peak = note.g ?? 0.05
+  src.buffer = noiseBuffer
+  filter.type = 'bandpass'; filter.frequency.value = note.f; filter.Q.value = 1.2
+  gain.gain.setValueAtTime(0.0001, start)
+  gain.gain.exponentialRampToValueAtTime(peak, start + 0.004)
+  gain.gain.exponentialRampToValueAtTime(0.0001, end)
+  src.connect(filter).connect(gain).connect(out)
+  src.start(start); src.stop(end + 0.02)
+}
+
 /** 효과음 하나를 낸다. 꺼져 있거나 소리를 낼 수 없는 기기면 조용히 넘어간다(오류를 아이에게 보이지 않는다). */
 export function sfx(name: SfxName): void {
   play(SFX[name])
@@ -143,6 +172,7 @@ function play(notes: readonly Note[]): void {
     const now = ctx.currentTime
     const out = bus(ctx)
     for (const note of notes) {
+      if (note.noise) { noise(ctx, out, note, now); continue }
       const wave = note.wave ?? 'sine'
       const peak = note.g ?? 0.07
       voice(ctx, out, note, now, note.f, peak, wave)
