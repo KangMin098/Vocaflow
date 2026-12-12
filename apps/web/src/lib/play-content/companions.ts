@@ -48,7 +48,7 @@ export const COMPANIONS: readonly Companion[] = [
   { id: 'nova', name: '노바', intro: '낱말을 기억할수록 별빛이 모여요', skill: 'listen', measure: 'words', training: '낱말 기억', stageNames: ['별똥 알', '아기 노바', '꼬마 노바', '별자리 노바', '은하 노바'], color: '#5ec8ff', art: 'nova', hasArt: true, voice: 'star', age: 'little' },
   { id: 'sera', name: '세라', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '레인저', '낱말 마스터'], color: '#2ec4b6', art: 'sera', hasArt: true, voice: 'chime', age: 'older' },
   { id: 'mina', name: '미나', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '스티커 수집가', '꼬마 탐험가', '꼬마 마법사', '무지개 낱말 별'], color: '#ff8fc8', art: 'mina', hasArt: true, voice: 'chime', age: 'junior' },
-  { id: 'doha', name: '도하', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '공룡 수집가', '꼬마 탐험가', '꼬마 기사', '번개 낱말 별'], color: '#4fb3ff', art: 'doha', hasArt: false, voice: 'swish', age: 'junior' },
+  { id: 'doha', name: '도하', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '공룡 수집가', '꼬마 탐험가', '꼬마 기사', '번개 낱말 별'], color: '#4fb3ff', art: 'doha', hasArt: true, voice: 'swish', age: 'junior' },
   { id: 'jun', name: '준', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '기사', '낱말 마스터'], color: '#ff7a45', art: 'jun', hasArt: true, voice: 'swish', age: 'older' },
 ]
 
