@@ -38,6 +38,9 @@ import m2306 from './M2306.json'
 import m2409 from './M2409.json'
 import m2506 from './M2506.json'
 import m2606 from './M2606.json'
+// 2016 · 2021 — 12-06 등록 때는 화법 미통과로 뺐다. M5 강의 심사 · 재심 통과(M5_LECTURE.md)로 12-12 등록.
+import y2016 from './2016.json'
+import y2021 from './2021.json'
 
 export interface ItemV1 {
   type_id: string
@@ -61,7 +64,7 @@ interface ItemFile {
   items: Record<string, ItemV1>
 }
 
-const FILES = [y2015, y2017, y2018, y2026, m1809, m2609, m2109, m2309, m2509, m2706, y2022, m2406, y2014A, y2014B, y2019, y2020, y2023, y2024, y2025, m2006, m2106, m2206, m2209, m2306, m2409, m2506, m2606] as unknown as ItemFile[]
+const FILES = [y2015, y2017, y2018, y2026, m1809, m2609, m2109, m2309, m2509, m2706, y2022, m2406, y2014A, y2014B, y2019, y2020, y2023, y2024, y2025, m2006, m2106, m2206, m2209, m2306, m2409, m2506, m2606, y2016, y2021] as unknown as ItemFile[]
 
 /** 문항 id → item-v1 자료(규격이 item-v1 인 파일만) */
 const ITEMS: Record<string, ItemV1> = Object.fromEntries(FILES.filter((f) => f.spec === 'item-v1').flatMap((f) => Object.entries(f.items)))

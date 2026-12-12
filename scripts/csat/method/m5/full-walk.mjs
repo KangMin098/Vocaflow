@@ -80,7 +80,14 @@ function doneBefore(exam, verdict) {
 /** 회차당 표본 수 — 22:45 지시로 3 → 2(앞 · 가운데) */
 const PER_EXAM = 2
 /** 다시 잴 문항(이미 끝난 회차 안) — 그 폭만 다시 걷고 full-walk-<회차>-rewalk.json 에 쓴다 */
-const REWALK = { '2014A': { ids: ['2014A#36'], widths: [375] } }
+//   12-12: 12-07 걷기에서 끝에 못 닿은 행(문항 자료 있음 · 옛 극장이 떴거나 채점 실패 — 일시 실패로 보고 다시 잰다). 2014A#36 은 12-07 다시 걸음 끝.
+const REWALK = {
+  '2016': { ids: ['2016#18', '2016#30'], widths: [1440, 375] },
+  '2021': { ids: ['2021#18', '2021#30'], widths: [1440, 375] },
+  '2023': { ids: ['2023#18'], widths: [1440] },
+  M2006: { ids: ['M2006#18'], widths: [375] },
+  M2409: { ids: ['M2409#30'], widths: [375] },
+}
 /** 회차당 유형이 서로 다른 PER_EXAM 문항 — 강의가 있는 문항을 번호 순으로 놓고 앞 · 가운데(· 뒤)에서 고른다 */
 export function sampleOf(items) {
   const ids = Object.keys(items)
@@ -161,6 +168,8 @@ function stagesIn(tids, submitted) {
 
 const all = {}
 for (const { exam, verdict } of plan) {
+  // WALK_ONLY_EXTRA=1 이면 회차 걷기를 건너뛰고 묶음 표본 · pilot 만 걷는다
+  if (process.env.WALK_ONLY_EXTRA === '1') continue
   const done = doneBefore(exam, verdict)
   if (done && !REWALK[exam]) {
     console.log(JSON.stringify({ skip: exam, verdict }))
@@ -172,6 +181,8 @@ for (const { exam, verdict } of plan) {
   const results = []
   for (const w of widths) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 } })
+    // 12-12: 스크립트 밖 Playwright 의 click 등은 기본 시간 제한이 없다(0) — 눌리지 않는 단추에서 영영 멈춘다(묶음 걷기 21:40 정지). 90초로 묶는다.
+    ctx.setDefaultTimeout(90000)
     const lp = await ctx.newPage()
     await lp.goto(`${BASE}/login`, { waitUntil: 'networkidle', timeout: 600000 })
     await lp.fill('input[type="email"]', email)
@@ -360,8 +371,10 @@ async function loginCtx(ctx) {
 }
 const errOf = (e) => String(e.stack || e.message).split('\n').slice(0, 4).join(' <- ').slice(0, 400)
 const extra = { bundles: [], pilot: [] }
-for (const w of [1440, 375]) {
+// WALK_SKIP_EXTRA=1 이면 묶음 표본 · pilot 을 건너뛴다(문항 다시 걷기만 할 때)
+for (const w of process.env.WALK_SKIP_EXTRA === '1' ? [] : [1440, 375]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 } })
+  ctx.setDefaultTimeout(90000)
   await loginCtx(ctx)
   const p = await ctx.newPage()
   for (const id of BUNDLE_SAMPLE) {
@@ -435,5 +448,5 @@ for (const w of [1440, 375]) {
   }
   await ctx.close()
 }
-fs.writeFileSync(path.join(OUT, 'full-walk-extra.json'), JSON.stringify(extra, null, 1))
+if (process.env.WALK_SKIP_EXTRA !== '1') fs.writeFileSync(path.join(OUT, 'full-walk-extra.json'), JSON.stringify(extra, null, 1))
 await browser.close()
