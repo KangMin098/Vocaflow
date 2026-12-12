@@ -18,6 +18,8 @@ export interface MarketState {
   gifts: GiftRecord[]
   /** 찜한 상점 아이템(저금 목표) */
   wish: DecorationId | null
+  /** 꿈의 목표(가장 비싼 물건 중 하나 — 가구 또는 꾸미기 id) */
+  dream?: string | null
 }
 
 export const EMPTY_MARKET: MarketState = { soldFlowers: {}, soldSouvenirs: [], gifts: [], wish: null }
@@ -125,5 +127,100 @@ export function cleanMarket(saved: unknown): MarketState {
       && isSeed((gift as GiftRecord).seed) && typeof (gift as GiftRecord).companionId === 'string' && Number.isInteger((gift as GiftRecord).day)).slice(-GIFT_LIMIT)
     : []
   const wish = DECORATIONS.some(item => item.id === raw.wish) ? raw.wish as DecorationId : null
-  return { soldFlowers, soldSouvenirs, gifts, wish }
+  const dream = typeof raw.dream === 'string' && raw.dream.length > 0 && raw.dream.length < 40 ? raw.dream : null
+  return dream ? { soldFlowers, soldSouvenirs, gifts, wish, dream } : { soldFlowers, soldSouvenirs, gifts, wish }
+}
+
+/* ── 금화 장부 · 꿈의 목표 · 부엉이 인사 ─────────────────────────────── */
+
+/** 장부 한 줄: scope 가 week 면 이번 주 값, total 이면 시점 기록이 없어 「지금까지」 값 */
+export type LedgerScope = 'week' | 'total'
+export interface LedgerLine { key: string; label: string; amount: number; scope: LedgerScope }
+export interface CoinLedger { income: LedgerLine[]; spend: LedgerLine[] }
+
+export interface LedgerInput {
+  /** 이번 주 놀이 수(네 기능 week 합) */
+  playsWeek: number
+  /** 이번 주 논 날 수 */
+  daysWeek: number
+  /** 지금까지 기억한 낱말 수(주별 기록 없음) */
+  wordsTotal: number
+  /** 장터 수입(판매 시점 기록 없음) */
+  marketTotal: number
+  /** 이벤트 보상 길 금화(받은 시점 기록 없음) */
+  eventTotal: number
+  /** 돌봄 기록(일 번호 있음) */
+  care: readonly { price: number; day: number }[]
+  /** 이번 주 첫날 일 번호 */
+  weekStart: number
+  decorTotal: number
+  homeTotal: number
+  gardenTotal: number
+}
+
+/** 이번 주 첫날(성장 기록과 같은 기준: today − ((today + 3) mod 7)) */
+export function weekStartOf(today: number): number {
+  const day = Math.floor(today)
+  return day - (((day + 3) % 7) + 7) % 7
+}
+
+const nonNeg = (n: number) => (Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0)
+
+/** 장부 계산 — 기록에 있는 값만 쓴다(지어낸 값 없음). 주별 시점이 없는 항목은 scope 'total' */
+export function coinLedger(input: LedgerInput, rules: { play: number; word: number; day: number }): CoinLedger {
+  const careWeek = input.care.filter(record => record.day >= input.weekStart && record.day < input.weekStart + 7)
+    .reduce((sum, record) => sum + nonNeg(record.price), 0)
+  return {
+    income: [
+      { key: 'plays', label: '놀이', amount: nonNeg(input.playsWeek) * rules.play, scope: 'week' },
+      { key: 'days', label: '논 날', amount: nonNeg(input.daysWeek) * rules.day, scope: 'week' },
+      { key: 'words', label: '기억한 낱말', amount: nonNeg(input.wordsTotal) * rules.word, scope: 'total' },
+      { key: 'market', label: '장터 판매', amount: nonNeg(input.marketTotal), scope: 'total' },
+      { key: 'events', label: '이벤트 보상', amount: nonNeg(input.eventTotal), scope: 'total' },
+    ],
+    spend: [
+      { key: 'care', label: '돌봄', amount: careWeek, scope: 'week' },
+      { key: 'decor', label: '꾸미기', amount: nonNeg(input.decorTotal), scope: 'total' },
+      { key: 'home', label: '집', amount: nonNeg(input.homeTotal), scope: 'total' },
+      { key: 'garden', label: '정원', amount: nonNeg(input.gardenTotal), scope: 'total' },
+    ],
+  }
+}
+
+/** 막대 비율(같은 묶음의 가장 큰 값 기준, 0~1) */
+export function ledgerRatios(lines: readonly LedgerLine[]): number[] {
+  const max = Math.max(0, ...lines.map(line => line.amount))
+  return lines.map(line => (max > 0 ? line.amount / max : 0))
+}
+
+export interface DreamItem { id: string; name: string; price: number; kind: 'furniture' | 'decor' }
+
+/** 꿈의 목표 후보 — 아직 안 가진 살 수 있는 물건 중 가장 비싼 3개(같은 값이면 id 순) */
+export function dreamCandidates(items: readonly DreamItem[]): DreamItem[] {
+  return [...items].filter(item => Number.isFinite(item.price) && item.price > 0)
+    .sort((a, b) => b.price - a.price || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, 3)
+}
+
+/** 이 속도면 며칠 — 남은 금화 / 하루 평균(올림). 이미 모았으면 0, 하루 수입이 없으면 null */
+export function daysToGoal(price: number, balance: number, perDay: number): number | null {
+  const left = Math.max(0, Math.ceil(price) - Math.max(0, Math.floor(balance)))
+  if (left === 0) return 0
+  if (!Number.isFinite(perDay) || perDay <= 0) return null
+  return Math.ceil(left / perDay)
+}
+
+/** 꿈의 목표 저장(아는 후보 id 만, 같은 것을 다시 고르면 해제) */
+export function setDream(state: MarketState, id: string | null, known: readonly string[]): MarketState {
+  if (id === null || state.dream === id) return { ...state, dream: null }
+  if (!known.includes(id)) return state
+  return { ...state, dream: id }
+}
+
+/** 부엉이 인사 — 시각(0~23)은 주입 */
+export function owlGreeting(hour: number): string {
+  const h = ((Math.floor(hour) % 24) + 24) % 24
+  if (h >= 5 && h < 11) return '좋은 아침이에요! 아침 이슬 맺힌 꽃이 제일 예뻐요.'
+  if (h >= 11 && h < 17) return '어서 와요! 오늘 장터는 햇살이 가득해요.'
+  if (h >= 17 && h < 21) return '저녁 장터에 온 걸 환영해요. 노을빛 물건을 골라 봐요.'
+  return '밤 부엉이 장터예요. 조용히 둘러봐요, 호-호.'
 }

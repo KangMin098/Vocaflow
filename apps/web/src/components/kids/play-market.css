@@ -42,3 +42,34 @@
   .play-market-bar i { transition-duration: 0.3s; transition-timing-function: ease; }
   .play-market-btn:active { transform: none; }
 }
+
+/* 인사 · 판매 감사 */
+.play-market-greet { margin: 2px 0 0; font-size: 0.92rem; color: #6b5440; }
+.play-market-greet[data-thanks] { color: #3f8a6a; font-weight: 700; animation: play-market-thanks 0.7s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.play-market-owl[data-thanks] .play-market-owl-body { animation: play-market-bow 0.8s cubic-bezier(0.3, 1.4, 0.5, 1), play-market-sway 3.2s ease-in-out 0.8s infinite; }
+@keyframes play-market-thanks { 0% { opacity: 0; transform: translateY(8px) scale(0.9); } 100% { opacity: 1; transform: none; } }
+@keyframes play-market-bow { 0% { transform: rotate(0); } 35% { transform: rotate(10deg) translateY(4px); } 70% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
+
+/* 꿈의 목표 · 금화 장부 */
+.play-market-dream, .play-market-ledger { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #fff; }
+.play-market-dream-body { display: flex; align-items: center; gap: 12px; }
+.play-market-dream-body p { margin: 0; }
+.play-market-ring { width: 76px; height: 76px; flex: none; }
+.play-market-ring-fill { transition: stroke-dashoffset 0.9s cubic-bezier(0.3, 1.1, 0.5, 1); }
+.play-market-ledger h5 { margin: 0; font-size: 0.95rem; }
+.play-market-ledger-group { display: grid; gap: 6px; }
+.play-market-ledger-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.play-market-ledger-row { display: grid; grid-template-columns: minmax(5.5rem, 7rem) 1fr auto; align-items: center; gap: 8px; }
+.play-market-ledger-label { display: grid; line-height: 1.2; }
+.play-market-ledger-label small { font-size: 0.75rem; color: #8a7058; }
+.play-market-ledger-track { height: 12px; overflow: hidden; border-radius: 999px; background: #f4ead8; }
+.play-market-ledger-track i { display: block; height: 100%; transform-origin: left; background: #e0a526; transition: transform 0.8s cubic-bezier(0.3, 1.1, 0.5, 1); }
+.play-market-ledger-track i[data-tone='out'] { background: #c9785a; }
+
+/* 움직임 줄이기: 감사 인사·고리·막대도 페이드·짧은 전환으로 낮춘다 */
+@media (prefers-reduced-motion: reduce) {
+  .play-market-greet[data-thanks] { animation: play-market-fade-in 0.4s ease; }
+  .play-market-owl[data-thanks] .play-market-owl-body { animation: play-market-glow 0.8s ease, play-market-glow 3.2s ease-in-out 0.8s infinite; }
+  .play-market-ring-fill, .play-market-ledger-track i { transition-duration: 0.3s; transition-timing-function: ease; }
+}
+@keyframes play-market-fade-in { from { opacity: 0; } to { opacity: 1; } }

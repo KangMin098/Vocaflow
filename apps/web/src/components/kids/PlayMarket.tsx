@@ -6,13 +6,17 @@ import { Heart, Pin } from 'lucide-react'
 import { useState, useSyncExternalStore } from 'react'
 import { DECORATIONS, type DecorationId } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
-import { shopItems } from '@/lib/play-content/coins'
-import { flowerSellPrice, SEEDS, type SeedId } from '@/lib/play-content/garden'
+import { COIN_RULES, decorSpent, economyProjection, LEARNER_PROFILES, shopItems } from '@/lib/play-content/coins'
+import { FURNITURE, homeSpent } from '@/lib/play-content/home'
+import { CARE_ITEMS, cleanCare, type CareRecord } from '@/lib/play-content/pet-care'
+import { cleanTrackClaims, trackCoins } from '@/lib/play-content/seasons'
+import { flowerSellPrice, gardenSpent, SEEDS, type SeedId } from '@/lib/play-content/garden'
 import { cleanTrip, EMPTY_TRIP, SOUVENIR_PRICE, type TripState } from '@/lib/play-content/expedition'
+import { coinLedger, daysToGoal, dreamCandidates, ledgerRatios, marketEarned, owlGreeting, setDream, weekStartOf, type DreamItem, type LedgerLine } from '@/lib/play-content/market'
 import { dailyPick, flowersLeft, giftFlower, giftMoodToday, sellFlower, sellSouvenir, setWish, souvenirsLeft, wishProgress, type MarketState } from '@/lib/play-content/market'
 import { dayNumber } from '@/lib/play-content/pet-care'
 import { sfx } from '@/lib/play-content/sfx'
-import { CoinMark, useGarden, useGranted, useMarket, useWallet } from './PlayCompanions'
+import { CoinMark, useGarden, useGranted, useHome, useMarket, useWallet } from './PlayCompanions'
 import './play-market.css'
 
 const NAME = Object.fromEntries(DECORATIONS.map(item => [item.id, item.name])) as Record<DecorationId, string>
@@ -38,9 +42,64 @@ function useTrips(childId: string | undefined): TripState {
   return useSyncExternalStore(listener => { tripListeners.add(listener); return () => { tripListeners.delete(listener) } }, () => readTrips(childId), () => EMPTY_TRIP)
 }
 
+/* 돌봄·특가·보상 길 기록은 읽기만 한다(쓰기는 PlayCompanions 소유) — 장부 계산용 */
+const readCache = new Map<string, { raw: string | null; value: unknown }>()
+function readJson<T>(key: string | null, clean: (value: unknown) => T, empty: T): T {
+  if (!key) return empty
+  let raw: string | null = null
+  try { raw = localStorage.getItem(key) } catch { /* 저장소 없음 */ }
+  const hit = readCache.get(key)
+  if (hit && hit.raw === raw) return hit.value as T
+  let value = empty
+  try { value = raw ? clean(JSON.parse(raw)) : empty } catch { /* 깨진 값 */ }
+  readCache.set(key, { raw, value })
+  return value
+}
+const subscribeStorage = (listener: () => void) => { window.addEventListener('storage', listener); return () => window.removeEventListener('storage', listener) }
+const NO_CARE: CareRecord[] = []
+const NO_CLAIMS: string[] = []
+const NO_PAID: Partial<Record<DecorationId, number>> = {}
+function cleanPaid(value: unknown): Partial<Record<DecorationId, number>> {
+  if (!value || typeof value !== 'object') return NO_PAID
+  return Object.fromEntries(Object.entries(value as Record<string, unknown>).filter(([, v]) => typeof v === 'number' && Number.isFinite(v) && v >= 0)) as Partial<Record<DecorationId, number>>
+}
+function cleanClaims(value: unknown): string[] {
+  return Array.isArray(value) ? cleanTrackClaims(value) : NO_CLAIMS
+}
+function useStored<T>(key: string | null, clean: (value: unknown) => T, empty: T): T {
+  return useSyncExternalStore(subscribeStorage, () => readJson(key, clean, empty), () => empty)
+}
+
+/** 가로 막대 묶음 — 실제 장부 값만 그린다 */
+function LedgerBars({ title, lines, tone }: { title: string; lines: readonly LedgerLine[]; tone: 'in' | 'out' }) {
+  const ratios = ledgerRatios(lines)
+  return <div className="play-market-ledger-group">
+    <h5 className="break-keep">{title}</h5>
+    <ul className="play-market-ledger-list">
+      {lines.map((line, i) => <li key={line.key} className="play-market-ledger-row">
+        <span className="play-market-ledger-label break-keep">{line.label}<small className="break-keep">{line.scope === 'week' ? '이번 주' : '지금까지'}</small></span>
+        <span className="play-market-ledger-track" aria-hidden="true"><i data-tone={tone} style={{ transform: `scaleX(${ratios[i]})` }} /></span>
+        <span className="play-market-price"><CoinMark size={14} />{line.amount}<span className="sr-only">금화</span></span>
+      </li>)}
+    </ul>
+  </div>
+}
+
+/** 꿈의 목표 진행 고리 */
+function DreamRing({ ratio, label }: { ratio: number; label: string }) {
+  const r = 30
+  const c = 2 * Math.PI * r
+  return <svg className="play-market-ring" viewBox="0 0 76 76" role="img" aria-label={label}>
+    <circle cx="38" cy="38" r={r} fill="none" stroke="#efe3cc" strokeWidth="9" />
+    <circle className="play-market-ring-fill" cx="38" cy="38" r={r} fill="none" stroke="#e0a526" strokeWidth="9" strokeLinecap="round"
+      strokeDasharray={c} strokeDashoffset={c * (1 - ratio)} transform="rotate(-90 38 38)" />
+    <text x="38" y="43" textAnchor="middle" fontSize="15" fontWeight="700" fill="#3b2a1c">{Math.round(ratio * 100)}%</text>
+  </svg>
+}
+
 /** 장터 주인 — 동그란 부엉이(원작 캐릭터, SVG) */
-function OwlKeeper() {
-  return <svg className="play-market-owl" viewBox="0 0 120 120" aria-hidden="true">
+function OwlKeeper({ thanks }: { thanks?: number }) {
+  return <svg key={thanks ?? 0} className="play-market-owl" data-thanks={thanks ? true : undefined} viewBox="0 0 120 120" aria-hidden="true">
     <ellipse cx="60" cy="112" rx="34" ry="5" fill="rgba(0,0,0,0.12)" />
     <g className="play-market-owl-body">
       <path d="M28 40 L36 18 L48 34 Z M92 40 L84 18 L72 34 Z" fill="#8a5a3c" />
@@ -72,6 +131,11 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
   const [today] = useState(() => dayNumber(new Date()))
   const [arc, setArc] = useState<{ n: number; amount: number } | null>(null)
   const [cheer, setCheer] = useState<{ n: number; seed: SeedId } | null>(null)
+  const [hour] = useState(() => new Date().getHours())
+  const [home] = useHome(childId)
+  const care = useStored(childId ? `everyen-play-care:${childId}` : null, cleanCare, NO_CARE)
+  const paid = useStored(childId ? `everyen-play-paid:${childId}` : null, cleanPaid, NO_PAID)
+  const claims = useStored(childId ? `everyen-play-events:${childId}` : null, cleanClaims, NO_CLAIMS)
   if (!childId) return null
 
   const left = flowersLeft(market, garden)
@@ -81,6 +145,27 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
   const featured = dailyPick(items, today)
   const wishItem = market.wish ? items.find(item => item.id === market.wish) ?? null : null
   const wish = wishItem ? wishProgress(wishItem.price, balance) : null
+  const ledger = coinLedger({
+    playsWeek: growth.skills.listen.week + growth.skills.speak.week + growth.skills.read.week + growth.skills.write.week,
+    daysWeek: growth.daysThisWeek,
+    wordsTotal: growth.words.known,
+    marketTotal: marketEarned(market, garden),
+    eventTotal: trackCoins(claims),
+    care: care.map(record => ({ day: record.day, price: CARE_ITEMS.find(item => item.id === record.item)?.price ?? 0 })),
+    weekStart: weekStartOf(today),
+    decorTotal: decorSpent(bought, paid),
+    homeTotal: homeSpent(home),
+    gardenTotal: gardenSpent(garden),
+  }, COIN_RULES)
+  const dreamPool: DreamItem[] = [
+    ...FURNITURE.filter(item => !home.owned.includes(item.id)).map(item => ({ id: item.id, name: item.name, price: item.price, kind: 'furniture' as const })),
+    ...items.map(item => ({ id: item.id, name: NAME[item.id], price: item.price, kind: 'decor' as const })),
+  ]
+  const dreams = dreamCandidates(dreamPool)
+  const dream = dreams.find(item => item.id === market.dream) ?? null
+  const perDay = economyProjection(LEARNER_PROFILES.typical, 1)
+  const dreamDays = dream ? daysToGoal(dream.price, balance, perDay) : null
+  const dreamRatio = dream ? Math.min(1, balance / dream.price) : 0
   const mood = companionName ? giftMoodToday(market, companionName, today) : 0
 
   const earn = (next: MarketState, amount: number) => {
@@ -101,9 +186,10 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
 
   return <section className="play-market" aria-labelledby="play-market-title">
     <header className="play-market-head">
-      <OwlKeeper />
+      <OwlKeeper thanks={arc?.n} />
       <div>
         <h3 id="play-market-title" className="break-keep">부엉이 장터</h3>
+        <p key={arc?.n ?? 0} className="play-market-greet break-keep" data-thanks={arc ? true : undefined} aria-live="polite">{arc ? `고마워요! 금화 ${arc.amount}개 드릴게요.` : owlGreeting(hour)}</p>
         <p className="play-market-wallet break-keep" aria-live="polite"><CoinMark size={20} /><b>{balance}</b><span className="sr-only">금화</span></p>
       </div>
       {arc && <span key={arc.n} className="play-market-arc" aria-hidden="true"><CoinMark size={20} /><b>+{arc.amount}</b></span>}
@@ -136,6 +222,32 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
           </button>
         </li>)}
       </ul>}
+    </div>
+
+    <div className="play-market-dream">
+      <h4 className="break-keep">꿈의 목표</h4>
+      {dream ? <div className="play-market-dream-body">
+        <DreamRing ratio={dreamRatio} label={`${dream.name} 모으기 ${Math.round(dreamRatio * 100)}퍼센트`} />
+        <div>
+          <p className="break-keep"><b>{dream.name}</b> <span className="play-market-price"><CoinMark size={14} />{dream.price}</span></p>
+          <p className="play-market-note break-keep">{dreamDays === 0 ? '벌써 다 모았어요! 사러 가 볼까요?' : dreamDays === null ? '놀이를 하면 금화가 모여요.' : `이 속도면 약 ${dreamDays}일`}</p>
+          <p className="play-market-note break-keep">보통 하루 놀이로 금화 {perDay}개쯤 모여요.</p>
+        </div>
+      </div> : <p className="play-market-note break-keep">제일 갖고 싶은 큰 물건을 하나 골라 봐요.</p>}
+      {dreams.length > 0 && <ul className="play-market-chips">
+        {dreams.map(item => <li key={item.id}>
+          <button type="button" className="play-market-btn" aria-pressed={market.dream === item.id} onClick={() => saveMarket(setDream(market, item.id, dreams.map(entry => entry.id)))}>
+            <span className="break-keep">{item.name}</span><span className="play-market-price"><CoinMark size={14} />{item.price}</span>
+          </button>
+        </li>)}
+      </ul>}
+    </div>
+
+    <div className="play-market-ledger">
+      <h4 className="break-keep">금화 장부</h4>
+      <LedgerBars title="들어온 금화" lines={ledger.income} tone="in" />
+      <LedgerBars title="쓴 금화" lines={ledger.spend} tone="out" />
+      <p className="play-market-note break-keep">언제 생겼는지 기록이 없는 것은 지금까지 모은 값으로 보여 줘요.</p>
     </div>
 
     <div className="play-market-sell">
