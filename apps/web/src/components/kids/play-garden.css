@@ -1,0 +1,52 @@
+/* apps/web/src/components/kids/play-garden.css */
+/* 정원: 밭 6칸 · 씨앗 가게 · 꽃병. 새싹 돋기 · 흔들림 · 거두기 팝 모션 */
+.play-garden { display: grid; gap: 12px; padding: 16px; border-radius: 20px; background: linear-gradient(180deg, #e8f6dc, #d6ecc4); color: #2f3a24; }
+.play-garden h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: 1.15rem; }
+.play-garden-coins, .play-garden-price { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+.play-garden-hint { margin: 0; font-size: .95rem; }
+
+.play-garden-plots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.play-garden-plots button { position: relative; display: grid; place-items: end center; width: 100%; min-height: 108px; padding: 4px; border: 2px solid #8a6a43; border-radius: 16px; background: #c99f6c; cursor: pointer; overflow: visible; }
+.play-garden-plots button[data-empty] { background: repeating-linear-gradient(0deg, #b88c5a 0 8px, #a87c4c 8px 16px); }
+.play-garden-plots button[data-ripe] { box-shadow: 0 0 0 3px #f6d04d; }
+.play-garden-soil { position: absolute; inset: auto 8px 6px; height: 14px; border-radius: 50%; background: #7a5532; opacity: .5; }
+.play-garden-plant { position: relative; width: 64px; height: 84px; }
+.play-garden-stage { position: absolute; top: 4px; left: 6px; padding: 2px 6px; border-radius: 8px; background: rgba(255,255,255,.75); font-size: .75rem; }
+
+.play-garden-sway { transform-origin: 30px 72px; animation: play-garden-sway var(--dur-loop, 3.2s) ease-in-out infinite alternate; }
+.play-garden-plots li:nth-child(2n) .play-garden-sway { animation-delay: -1.1s; }
+.play-garden-plots li:nth-child(3n) .play-garden-sway { animation-delay: -2.1s; }
+.play-garden-bloom { animation: play-garden-bloom 4s ease-in-out infinite; }
+button[data-sprout] .play-garden-plant { transform-origin: 50% 100%; animation: play-garden-sprout .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+
+.play-garden-pop { position: absolute; left: 50%; top: 10%; display: grid; justify-items: center; gap: 2px; pointer-events: none; animation: play-garden-pop 1.1s ease-out forwards; }
+.play-garden-pop .play-garden-flower { width: 36px; height: 36px; }
+.play-garden-pop b { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 10px; background: #fff8d6; font-size: .85rem; }
+
+.play-garden-shop ul, .play-garden-vase ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.play-garden-shop button { display: grid; justify-items: center; gap: 2px; min-width: 88px; min-height: 44px; padding: 8px; border: 2px solid #9bbf7c; border-radius: 14px; background: #fff; color: inherit; cursor: pointer; }
+.play-garden-shop button[aria-pressed='true'] { border-color: #4f8a34; background: #eef8e4; transform: translateY(-2px); }
+.play-garden-shop button:disabled { opacity: .5; cursor: not-allowed; }
+.play-garden-flower { width: 28px; height: 28px; }
+.play-garden-vase { padding: 10px; border-radius: 14px; background: rgba(255,255,255,.6); }
+.play-garden-vase em { font-style: normal; font-weight: 400; }
+.play-garden-vase p { margin: 4px 0 0; }
+.play-garden-vase li { display: inline-flex; align-items: center; gap: 4px; }
+.play-garden-vase .play-garden-flower { width: 20px; height: 20px; }
+
+.play-garden button:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+
+@keyframes play-garden-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes play-garden-bloom { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes play-garden-sprout { from { transform: scaleY(.2) scaleX(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes play-garden-pop { 0% { transform: translate(-50%, 0) scale(.4); opacity: 0; } 25% { transform: translate(-50%, -14px) scale(1.15); opacity: 1; } 100% { transform: translate(-50%, -48px) scale(1); opacity: 0; } }
+@keyframes play-garden-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes play-garden-fade-out { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 움직임 줄이기: 이동·회전·스케일은 빼고 페이드는 남긴다 */
+@media (prefers-reduced-motion: reduce) {
+  .play-garden-sway, .play-garden-bloom { animation: none; }
+  button[data-sprout] .play-garden-plant { animation: play-garden-fade .4s ease-out both; }
+  .play-garden-pop { transform: translate(-50%, -24px); animation: play-garden-fade-out 1.1s ease-out forwards; }
+  .play-garden-shop button[aria-pressed='true'] { transform: none; }
+}

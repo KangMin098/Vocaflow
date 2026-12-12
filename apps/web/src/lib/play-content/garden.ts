@@ -1,0 +1,118 @@
+// apps/web/src/lib/play-content/garden.ts
+// 정원 가꾸기 — 금화로 씨앗을 사서 밭에 심으면, 심은 뒤 실제로 논 날(growth.playDays 증가분)만큼 4단계로 자란다.
+// 시들거나 잃는 것은 없다 — 쉬어도 그대로 기다린다. 다 자라면 거둬서 금화 일부를 돌려받고 꽃을 꽃병에 모은다.
+// 순수 함수만 둔다 — 논 날 수는 인자로 받는다(시계를 읽지 않는다).
+
+export type SeedId = 'daisy' | 'tulip' | 'sunflower' | 'lavender' | 'rose' | 'starbell'
+
+export interface Seed {
+  id: SeedId
+  name: string
+  flower: string
+  price: number
+  /** 한 단계 자라는 데 필요한 논 날 수 */
+  daysPerStage: number
+  /** 거둘 때 돌려받는 금화 */
+  refund: number
+  /** 꽃잎 색(CSS) */
+  color: string
+}
+
+export const SEEDS: readonly Seed[] = [
+  { id: 'daisy', name: '데이지 씨앗', flower: '데이지', price: 6, daysPerStage: 1, refund: 3, color: '#f4f1e6' },
+  { id: 'tulip', name: '튤립 알뿌리', flower: '튤립', price: 10, daysPerStage: 1, refund: 5, color: '#e0566b' },
+  { id: 'sunflower', name: '해바라기 씨앗', flower: '해바라기', price: 14, daysPerStage: 2, refund: 7, color: '#f2b632' },
+  { id: 'lavender', name: '라벤더 씨앗', flower: '라벤더', price: 18, daysPerStage: 2, refund: 9, color: '#9a7fd1' },
+  { id: 'rose', name: '장미 묘목', flower: '장미', price: 24, daysPerStage: 3, refund: 12, color: '#c8324a' },
+  { id: 'starbell', name: '별방울꽃 씨앗', flower: '별방울꽃', price: 36, daysPerStage: 4, refund: 20, color: '#6fb6e8' },
+]
+
+export const PLOT_COUNT = 6
+/** 단계 0 씨앗 · 1 새싹 · 2 봉오리 · 3 꽃(거둘 수 있음) */
+export const GARDEN_STAGES = ['씨앗', '새싹', '봉오리', '꽃'] as const
+export const RIPE_STAGE = GARDEN_STAGES.length - 1
+const VASE_LIMIT = 300
+
+export interface Plot { seed: SeedId; plantedAt: number }
+export interface GardenState {
+  plots: (Plot | null)[]
+  /** 거둔 꽃(오래된 것부터) */
+  vase: SeedId[]
+  /** 씨앗을 사는 데 쓴 금화 누계 */
+  paid: number
+  /** 거둘 때 돌려받은 금화 누계 */
+  refunded: number
+}
+
+export const EMPTY_GARDEN: GardenState = { plots: Array<Plot | null>(PLOT_COUNT).fill(null), vase: [], paid: 0, refunded: 0 }
+
+export function seedOf(id: SeedId): Seed {
+  return SEEDS.find(seed => seed.id === id)!
+}
+
+/** 심은 뒤 논 날 수 → 단계(0~3). 논 날이 줄어든 저장값이어도 0 아래로 내려가지 않는다. */
+export function plotStage(plot: Plot, playDays: number): number {
+  const grown = Math.max(0, playDays - plot.plantedAt)
+  return Math.min(RIPE_STAGE, Math.floor(grown / seedOf(plot.seed).daysPerStage))
+}
+
+/** 다음 단계까지 남은 논 날 수(다 자랐으면 0) */
+export function daysToNext(plot: Plot, playDays: number): number {
+  const stage = plotStage(plot, playDays)
+  if (stage >= RIPE_STAGE) return 0
+  return (stage + 1) * seedOf(plot.seed).daysPerStage - Math.max(0, playDays - plot.plantedAt)
+}
+
+/** 씨앗 심기 — 빈 밭이고 금화가 충분할 때만. 아니면 그대로 돌려준다. */
+export function plant(state: GardenState, plot: number, seed: SeedId, playDays: number, balance: number): GardenState {
+  const info = SEEDS.find(item => item.id === seed)
+  if (!info || plot < 0 || plot >= PLOT_COUNT || state.plots[plot] || balance < info.price) return state
+  const plots = state.plots.slice()
+  plots[plot] = { seed, plantedAt: playDays }
+  return { ...state, plots, paid: state.paid + info.price }
+}
+
+/** 거두기 — 다 자란 밭만. 꽃병에 꽃을 더하고 금화 일부를 돌려준다. */
+export function harvest(state: GardenState, plot: number, playDays: number): GardenState {
+  const current = state.plots[plot]
+  if (!current || plotStage(current, playDays) < RIPE_STAGE) return state
+  const plots = state.plots.slice()
+  plots[plot] = null
+  return { ...state, plots, vase: [...state.vase, current.seed].slice(-VASE_LIMIT), refunded: state.refunded + seedOf(current.seed).refund }
+}
+
+/** 정원에 쓴 금화(돌려받은 금화를 뺀 순지출) — 지갑이 뺀다 */
+export function gardenSpent(state: GardenState): number {
+  return Math.max(0, state.paid - state.refunded)
+}
+
+/** 꽃병의 꽃 종류별 수 */
+export function vaseCounts(state: GardenState): Record<SeedId, number> {
+  const counts = Object.fromEntries(SEEDS.map(seed => [seed.id, 0])) as Record<SeedId, number>
+  for (const id of state.vase) counts[id] += 1
+  return counts
+}
+
+function isSeed(value: unknown): value is SeedId {
+  return SEEDS.some(seed => seed.id === value)
+}
+function count(value: unknown): number {
+  return Number.isInteger(value) && (value as number) >= 0 ? (value as number) : 0
+}
+
+/** 저장값 정리: 아는 씨앗·정수 값만, 밭은 6칸으로 맞추고, 순지출이 남은 밭 값보다 작아지지 않게 한다. */
+export function cleanGarden(saved: unknown): GardenState {
+  if (!saved || typeof saved !== 'object') return EMPTY_GARDEN
+  const raw = saved as Partial<Record<keyof GardenState, unknown>>
+  const list: unknown[] = Array.isArray(raw.plots) ? raw.plots : []
+  const plots = Array.from({ length: PLOT_COUNT }, (_, index): Plot | null => {
+    const item = list[index] as Partial<Plot> | null | undefined
+    if (!item || typeof item !== 'object' || !isSeed(item.seed) || !Number.isInteger(item.plantedAt) || (item.plantedAt as number) < 0) return null
+    return { seed: item.seed, plantedAt: item.plantedAt as number }
+  })
+  const vase = (Array.isArray(raw.vase) ? (raw.vase as unknown[]) : []).filter(isSeed).slice(-VASE_LIMIT)
+  const refunded = count(raw.refunded)
+  // 깨진 값으로 금화가 생기지 않게: 지불 누계는 최소한 지금 밭의 씨앗 값 + 돌려받은 금화 이상
+  const floor = plots.reduce((sum, item) => sum + (item ? seedOf(item.seed).price : 0), 0) + refunded
+  return { plots, vase, paid: Math.max(count(raw.paid), floor), refunded }
+}

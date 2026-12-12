@@ -15,6 +15,7 @@ import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
 import { activeEvents } from '@/lib/play-content/seasons'
 import { COMPANION_PHRASES, phraseFor, type Phrase } from '@/lib/play-content/companion-phrases'
 import { coinBalance, coinsEarned, priceOf, shopItems } from '@/lib/play-content/coins'
+import { cleanGarden, EMPTY_GARDEN, gardenSpent, type GardenState } from '@/lib/play-content/garden'
 import { cleanHome, EMPTY_HOME, homeSpent, type HomeState } from '@/lib/play-content/home'
 import { CARE_ITEMS, careSpent, cleanCare, dayNumber, MOOD_NAMES, moodToday, type CareId, type CareRecord } from '@/lib/play-content/pet-care'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
@@ -101,11 +102,39 @@ export function useHome(childId: string | undefined): [HomeState, (next: HomeSta
   return [home, save]
 }
 
-/** 꾸미기 구매 외에 쓴 금화(돌봄 + 집) */
+const gardenCache = new Map<string, { raw: string | null; garden: GardenState }>()
+const keyOf = (childId: string) => `everyen-play-garden:${childId}`
+
+function readGarden(childId: string | undefined): GardenState {
+  if (!childId) return EMPTY_GARDEN
+  const key = keyOf(childId)
+  let raw: string | null = null
+  try { raw = localStorage.getItem(key) } catch { /* 저장소 없음 */ }
+  const hit = gardenCache.get(key)
+  if (hit && hit.raw === raw) return hit.garden
+  let garden = EMPTY_GARDEN
+  try { garden = cleanGarden(JSON.parse(raw ?? 'null')) } catch { /* 깨진 값 */ }
+  gardenCache.set(key, { raw, garden })
+  return garden
+}
+
+/** 정원 저장소 — 지갑이 gardenSpent 를 빼려면 같은 훅을 쓴다 */
+export function useGarden(childId: string | undefined): [GardenState, (next: GardenState) => void] {
+  const garden = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readGarden(childId), () => EMPTY_GARDEN)
+  const save = (next: GardenState) => {
+    if (!childId) return
+    try { localStorage.setItem(keyOf(childId), JSON.stringify(next)) } catch { /* 저장소 없음 */ }
+    for (const listener of grantListeners) listener()
+  }
+  return [garden, save]
+}
+
+/** 꾸미기 구매 외에 쓴 금화(돌봄 + 집 + 정원) */
 function useOtherSpent(childId: string | undefined): number {
   const [care] = useCare(childId)
   const [home] = useHome(childId)
-  return careSpent(care) + homeSpent(home)
+  const [garden] = useGarden(childId)
+  return careSpent(care) + homeSpent(home) + gardenSpent(garden)
 }
 
 /** 지갑: 남은 금화(꾸미기·돌봄·집 지출 반영) */

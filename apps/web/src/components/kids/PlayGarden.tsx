@@ -1,0 +1,108 @@
+// apps/web/src/components/kids/PlayGarden.tsx
+'use client'
+// 정원 가꾸기: 금화로 씨앗을 사서 밭 6칸에 심는다. 심은 뒤 실제로 논 날만큼 4단계로 자란다(시들지 않는다).
+// 다 자라면 거둬서 금화 일부를 돌려받고 꽃병에 꽃을 모은다(lib/play-content/garden.ts). 성장에 산입하지 않는다.
+import { useState } from 'react'
+import { daysToNext, GARDEN_STAGES, harvest, plant, plotStage, RIPE_STAGE, SEEDS, seedOf, vaseCounts, type SeedId } from '@/lib/play-content/garden'
+import type { PlayGrowth } from '@/lib/play-content/growth'
+import { sfx } from '@/lib/play-content/sfx'
+import { CoinMark, useGarden, useWallet } from './PlayCompanions'
+import './play-garden.css'
+
+/** 식물 그림(SVG) — 단계마다 줄기·잎·봉오리·꽃이 더해진다 */
+function PlantArt({ seed, stage }: { seed: SeedId; stage: number }) {
+  const color = seedOf(seed).color
+  return <svg className="play-garden-plant" data-stage={stage} viewBox="0 0 60 80" aria-hidden="true" focusable="false">
+    <ellipse cx="30" cy="74" rx="18" ry="4" fill="rgba(60,40,20,.25)" />
+    {stage === 0 && <g className="play-garden-seed"><ellipse cx="30" cy="70" rx="6" ry="4" fill="#7a5532" /><path d="M30 66 q2 -4 4 -3" stroke="#5c8f3a" strokeWidth="2" fill="none" strokeLinecap="round" /></g>}
+    {stage >= 1 && <g className="play-garden-sway">
+      <path d={`M30 72 L30 ${stage === 1 ? 54 : stage === 2 ? 36 : 28}`} stroke="#4f8a34" strokeWidth="3" strokeLinecap="round" />
+      <path d="M30 62 q-12 -2 -14 -10 q10 0 14 8z" fill="#6cae45" />
+      <path d="M30 58 q12 -2 14 -10 q-10 0 -14 8z" fill="#5f9f3d" />
+      {stage >= 2 && <path d="M30 48 q-10 -2 -11 -9 q8 1 11 7z" fill="#6cae45" />}
+      {stage === 2 && <ellipse className="play-garden-bud" cx="30" cy="32" rx="5" ry="7" fill={color} stroke="#4f8a34" strokeWidth="1.5" />}
+      {stage >= RIPE_STAGE && <g className="play-garden-bloom" style={{ transformOrigin: '30px 22px' }}>
+        {[0, 60, 120, 180, 240, 300].map(angle => <ellipse key={angle} cx="30" cy="12" rx="5.5" ry="9" fill={color} stroke="rgba(0,0,0,.15)" strokeWidth="1" transform={`rotate(${angle} 30 22)`} />)}
+        <circle cx="30" cy="22" r="5" fill="#f6d04d" stroke="#c99a1e" strokeWidth="1" />
+      </g>}
+    </g>}
+  </svg>
+}
+
+function FlowerMark({ seed }: { seed: SeedId }) {
+  const color = seedOf(seed).color
+  return <svg className="play-garden-flower" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    {[0, 72, 144, 216, 288].map(angle => <ellipse key={angle} cx="12" cy="6" rx="3.5" ry="5" fill={color} stroke="rgba(0,0,0,.18)" strokeWidth=".8" transform={`rotate(${angle} 12 12)`} />)}
+    <circle cx="12" cy="12" r="3" fill="#f6d04d" />
+  </svg>
+}
+
+export function PlayGarden({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
+  const [garden, save] = useGarden(childId)
+  const wallet = useWallet(growth, childId)
+  const [picked, setPicked] = useState<SeedId | null>(null)
+  const [popped, setPopped] = useState<{ plot: number; n: number; seed: SeedId } | null>(null)
+  const [sprouted, setSprouted] = useState<{ plot: number; n: number } | null>(null)
+  if (!childId) return null
+  const playDays = growth.playDays ?? 0
+  // 지갑이 아직 정원 지출을 빼지 않는다면 여기서 뺀다(중복 차감 방지는 지갑 연결 때 정리)
+  const balance = wallet
+  const counts = vaseCounts(garden)
+  const tapPlot = (index: number) => {
+    const plot = garden.plots[index]
+    if (plot) {
+      if (plotStage(plot, playDays) < RIPE_STAGE) { sfx('rustle'); return }
+      save(harvest(garden, index, playDays))
+      setPopped(prev => ({ plot: index, n: (prev?.n ?? 0) + 1, seed: plot.seed })); sfx('coin')
+      return
+    }
+    if (!picked || balance < seedOf(picked).price) return
+    save(plant(garden, index, picked, playDays, balance))
+    setSprouted(prev => ({ plot: index, n: (prev?.n ?? 0) + 1 })); sfx('water')
+    if (balance - seedOf(picked).price < seedOf(picked).price) setPicked(null)
+  }
+  return <section className="play-garden" aria-labelledby="play-garden-title">
+    <h3 id="play-garden-title" className="break-keep">나의 정원 <span className="play-garden-coins"><CoinMark size={16} />{balance}</span></h3>
+    <p className="play-garden-hint break-keep" role="status">
+      {popped ? `${seedOf(popped.seed).flower}을(를) 거뒀어요. 금화 ${seedOf(popped.seed).refund}개를 돌려받았어요` : picked ? `${seedOf(picked).name}을(를) 심을 빈 밭을 눌러요` : '씨앗을 골라 심으면, 영어로 논 날마다 쑥쑥 자라요. 시들지 않아요'}
+    </p>
+    <ol className="play-garden-plots" aria-label="밭 6칸">
+      {garden.plots.map((plot, index) => {
+        const stage = plot ? plotStage(plot, playDays) : -1
+        const ripe = stage >= RIPE_STAGE
+        const label = plot
+          ? ripe ? `${index + 1}번 밭 ${seedOf(plot.seed).flower} 다 자랐어요 — 눌러서 거두기` : `${index + 1}번 밭 ${seedOf(plot.seed).flower} ${GARDEN_STAGES[stage]} — 논 날 ${daysToNext(plot, playDays)}일 더 지나면 자라요`
+          : picked ? `${index + 1}번 빈 밭에 ${seedOf(picked).name} 심기` : `${index + 1}번 빈 밭`
+        return <li key={index}>
+          <button type="button" onClick={() => tapPlot(index)} aria-label={label} data-ripe={ripe || undefined} data-empty={!plot || undefined}
+            data-sprout={(sprouted?.plot === index) || undefined} key={sprouted?.plot === index ? `s${sprouted.n}` : 's'}>
+            <span className="play-garden-soil" aria-hidden="true" />
+            {plot && <PlantArt seed={plot.seed} stage={stage} />}
+            {plot && !ripe && <small className="play-garden-stage break-keep" aria-hidden="true">{GARDEN_STAGES[stage]}</small>}
+            {popped?.plot === index && <span className="play-garden-pop" key={popped.n} aria-hidden="true"><FlowerMark seed={popped.seed} /><b><CoinMark size={14} />+{seedOf(popped.seed).refund}</b></span>}
+          </button>
+        </li>
+      })}
+    </ol>
+    <div className="play-garden-shop">
+      <b className="break-keep">씨앗 가게</b>
+      <ul>{SEEDS.map(seed => {
+        const affordable = balance >= seed.price
+        return <li key={seed.id}>
+          <button type="button" aria-pressed={picked === seed.id} disabled={!affordable && picked !== seed.id} onClick={() => { setPicked(picked === seed.id ? null : seed.id); setPopped(null); sfx('tap') }}
+            aria-label={affordable ? `${seed.name} 금화 ${seed.price}개 — ${seed.daysPerStage * RIPE_STAGE}일 놀면 꽃이 펴요` : `${seed.name} — 금화 ${seed.price - balance}개 더 모으면 살 수 있어요`}>
+            <FlowerMark seed={seed.id} />
+            <small className="break-keep">{seed.name}</small>
+            <span className="play-garden-price"><CoinMark size={14} />{seed.price}</span>
+          </button>
+        </li>
+      })}</ul>
+    </div>
+    <div className="play-garden-vase">
+      <b className="break-keep">꽃병 <em>{garden.vase.length}송이</em></b>
+      {garden.vase.length === 0
+        ? <p className="break-keep">거둔 꽃이 여기에 모여요</p>
+        : <ul>{SEEDS.filter(seed => counts[seed.id] > 0).map(seed => <li key={seed.id} className="break-keep"><FlowerMark seed={seed.id} /> {seed.flower} {counts[seed.id]}</li>)}</ul>}
+    </div>
+  </section>
+}
