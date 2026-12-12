@@ -101,7 +101,7 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
                   ? <img className="play-companion-shadow" src={`/kids/${companion.art}-1.webp`} alt="" aria-hidden="true" draggable={false} />
                   : <Lock size={30} aria-hidden="true" />}
             </span>
-            <b className="break-keep">{companion.name}</b>
+            <b className="break-keep">{companion.name} <span className="play-companion-age" data-age={companion.age}>{companion.age === 'older' ? '또래 파트너' : '꼬마 동료'}</span></b>
             <small className="break-keep">{ready ? companion.stageNames[stage - 1] : companion.hasArt ? '알을 기다려요' : '곧 만나요'}</small>
             {ready && <span className="play-companion-steps" aria-hidden="true">{companion.stageNames.map((name, index) => <i key={name} data-done={index < stage || undefined} />)}</span>}
             <span className="play-companion-train break-keep">{companion.training} <em>{state.trained}</em>{companion.measure === 'words' ? '개' : '번'}{state.today > 0 && <> · 오늘 +{state.today}</>}</span>

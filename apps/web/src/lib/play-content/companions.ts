@@ -7,7 +7,10 @@ import { DRAGON_STAGES, dragonNext, dragonStage } from './dragon'
 import type { PlayGrowth, Skill } from './growth'
 import type { SfxName } from './sfx'
 
-export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko' | 'nova'
+export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko' | 'nova' | 'sera' | 'jun'
+
+/** 어울리는 나이대: little = 초등 저학년(귀여운 동물형) · older = 고학년(또래 파트너형) */
+export type CompanionAge = 'little' | 'older'
 
 export interface Companion {
   id: CompanionId
@@ -16,7 +19,9 @@ export interface Companion {
   intro: string
   /** 담당 기능(드래곤은 말하기). 노바는 기능 대신 기억한 낱말 수로 자란다(measure: 'words'). */
   skill: Skill
-  measure?: 'words'
+  measure?: 'words' | 'all'
+  /** 나이대 — 아기형만 두지 않고 저·고학년 모두에게 맞는 동료를 둔다 */
+  age: CompanionAge
   /** 훈련 이름(그 기능의 놀이를 이렇게 부른다) */
   training: string
   stageNames: readonly string[]
@@ -34,12 +39,17 @@ export interface Companion {
 export const COMPANION_STAGE_AT = [1, 10, 30, 60, 100] as const
 
 export const COMPANIONS: readonly Companion[] = [
-  { id: 'dragon', name: '영어 드래곤', intro: '말하기로 신뢰를 쌓고 낱말로 훈련해요', skill: 'speak', training: '말하기 훈련', stageNames: DRAGON_STAGES.map(stage => stage.name), color: '#5ed6aa', art: 'dragon', hasArt: true, voice: 'chirp' },
-  { id: 'lumi', name: '루미', intro: '듣기 놀이를 할수록 귀가 밝아져요', skill: 'listen', training: '듣기 훈련', stageNames: ['달빛 알', '아기 루미', '꼬마 루미', '음표 루미', '별빛 루미'], color: '#b8a4ff', art: 'lumi', hasArt: true, voice: 'chime' },
-  { id: 'momo', name: '모모', intro: '책을 읽을수록 지혜가 자라요', skill: 'read', training: '읽기 훈련', stageNames: ['책갈피 알', '아기 모모', '꼬마 모모', '책벌레 모모', '현자 모모'], color: '#ffb347', art: 'momo', hasArt: true, voice: 'page' },
-  { id: 'kiko', name: '키코', intro: '쓰기 놀이를 할수록 붓이 커져요', skill: 'write', training: '쓰기 훈련', stageNames: ['붓끝 알', '아기 키코', '꼬마 키코', '글씨 키코', '마법 붓 키코'], color: '#ff8fb1', art: 'kiko', hasArt: true, voice: 'swish' },
-  { id: 'nova', name: '노바', intro: '낱말을 기억할수록 별빛이 모여요', skill: 'listen', measure: 'words', training: '낱말 기억', stageNames: ['별똥 알', '아기 노바', '꼬마 노바', '별자리 노바', '은하 노바'], color: '#5ec8ff', art: 'nova', hasArt: true, voice: 'star' },
+  { id: 'dragon', name: '영어 드래곤', intro: '말하기로 신뢰를 쌓고 낱말로 훈련해요', skill: 'speak', training: '말하기 훈련', stageNames: DRAGON_STAGES.map(stage => stage.name), color: '#5ed6aa', art: 'dragon', hasArt: true, voice: 'chirp', age: 'little' },
+  { id: 'lumi', name: '루미', intro: '듣기 놀이를 할수록 귀가 밝아져요', skill: 'listen', training: '듣기 훈련', stageNames: ['달빛 알', '아기 루미', '꼬마 루미', '음표 루미', '별빛 루미'], color: '#b8a4ff', art: 'lumi', hasArt: true, voice: 'chime', age: 'little' },
+  { id: 'momo', name: '모모', intro: '책을 읽을수록 지혜가 자라요', skill: 'read', training: '읽기 훈련', stageNames: ['책갈피 알', '아기 모모', '꼬마 모모', '책벌레 모모', '현자 모모'], color: '#ffb347', art: 'momo', hasArt: true, voice: 'page', age: 'little' },
+  { id: 'kiko', name: '키코', intro: '쓰기 놀이를 할수록 붓이 커져요', skill: 'write', training: '쓰기 훈련', stageNames: ['붓끝 알', '아기 키코', '꼬마 키코', '글씨 키코', '마법 붓 키코'], color: '#ff8fb1', art: 'kiko', hasArt: true, voice: 'swish', age: 'little' },
+  { id: 'nova', name: '노바', intro: '낱말을 기억할수록 별빛이 모여요', skill: 'listen', measure: 'words', training: '낱말 기억', stageNames: ['별똥 알', '아기 노바', '꼬마 노바', '별자리 노바', '은하 노바'], color: '#5ec8ff', art: 'nova', hasArt: true, voice: 'star', age: 'little' },
+  { id: 'sera', name: '세라', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '레인저', '낱말 마스터'], color: '#2ec4b6', art: 'sera', hasArt: true, voice: 'chime', age: 'older' },
+  { id: 'jun', name: '준', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '기사', '낱말 마스터'], color: '#ff7a45', art: 'jun', hasArt: true, voice: 'swish', age: 'older' },
 ]
+
+/** 또래 파트너(세라·준)의 단계 문턱: 네 기능 누적 놀이 합(모험 랭크) */
+export const PARTNER_STAGE_AT = [1, 20, 60, 120, 200] as const
 
 /** 노바(낱말 동료)의 단계 문턱: 기억한 낱말 수(FSRS) */
 export const WORD_COMPANION_STAGE_AT = [1, 30, 60, 100, 150] as const
@@ -74,6 +84,15 @@ export function companionState(companion: Companion, growth: PlayGrowth, levelOr
     const nextAt = WORD_COMPANION_STAGE_AT[stage]
     const next = nextAt === undefined ? null : stage === 0 ? '낱말 1개를 기억하면 알을 받아요' : `낱말 ${nextAt - known}개 더 기억하기`
     return { companion, stage, trained: known, next, today: 0 }
+  }
+  if (companion.measure === 'all') {
+    const all = Object.values(growth.skills)
+    const total = all.reduce((sum, item) => sum + item.total, 0)
+    const today = all.reduce((sum, item) => sum + item.today, 0)
+    const stage = PARTNER_STAGE_AT.filter(at => total >= at).length
+    const nextAt = PARTNER_STAGE_AT[stage]
+    const next = nextAt === undefined ? null : stage === 0 ? '어떤 놀이든 1번이면 함께해요' : `모험 ${nextAt - total}번 더`
+    return { companion, stage, trained: total, next, today }
   }
   const stage = COMPANION_STAGE_AT.filter(at => skill.total >= at).length
   const nextAt = COMPANION_STAGE_AT[stage]

@@ -1682,3 +1682,13 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .kids-root .play-decor-icon { width: 56px; height: 56px; }
 .kids-root .play-companion-decor i { width: 46px; height: 46px; }
 .play-decor-art { width: 118%; height: 118%; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.3)); pointer-events: none; }
+
+/* 나이대 표시 — 꼬마 동료(저학년) · 또래 파트너(고학년) */
+.play-companion-age { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(255, 255, 255, 0.14); color: #ffe9a8; vertical-align: middle; }
+.play-companion-age[data-age='older'] { background: color-mix(in srgb, var(--cp-color) 35%, transparent); color: #fff; }
+
+/* 또래 파트너(세라·준)는 세로로 긴 전신 원화 — 둥지 칸을 세로로 키우고 숨쉬기만(흔들림·비행 없음) */
+.kids-root .play-tree-stage-box .play-companion-pet[data-companion='sera'], .kids-root .play-tree-stage-box .play-companion-pet[data-companion='jun'] { width: clamp(96px, 13vw, 130px); height: clamp(190px, 26vw, 260px); }
+.kids-root .play-companion-pet[data-companion='sera'] img, .kids-root .play-companion-pet[data-companion='jun'] img { scale: 1; animation: play-dragon-idle 3.4s ease-in-out infinite; }
+.kids-root .play-companion-pet[data-companion='sera'][data-pet] img, .kids-root .play-companion-pet[data-companion='jun'][data-pet] img { animation: play-dragon-happy 0.9s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@media (prefers-reduced-motion: reduce) { .kids-root .play-companion-pet[data-companion='sera'] img, .kids-root .play-companion-pet[data-companion='jun'] img { animation: play-tree-fade 0.6s ease-out; } }
