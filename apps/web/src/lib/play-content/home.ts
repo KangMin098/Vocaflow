@@ -263,3 +263,25 @@ export function cleanHome(saved: unknown): HomeState {
   const visitDay = typeof raw.visitDay === 'number' && Number.isFinite(raw.visitDay) ? raw.visitDay : undefined
   return { owned, placed, ...(anyPose ? { pose } : {}), ...(visitDay !== undefined ? { visitDay } : {}) }
 }
+
+/** 방 테마 — 그 방에서 완성한 세트(첫째)의 벽지·불빛. 없으면 null(기본 벽지) */
+export function roomTheme(home: HomeState, room: RoomId): FurnitureSet['id'] | null {
+  return setProgress(home).find(item => item.done && item.room === room)?.set.id ?? null
+}
+
+export type CompanionAction = 'sleep' | 'sit' | 'listen'
+export interface CompanionSpot { cell: number; col: number; row: number; action: CompanionAction; caption: string }
+
+const FURNITURE_ACTIONS: Partial<Record<HomeItemId, { action: CompanionAction; caption: string }>> = {
+  'cloud-bed': { action: 'sleep', caption: '쿨쿨, 포근해' },
+  'heart-chair': { action: 'sit', caption: '푹신하다!' },
+  'mini-piano': { action: 'listen', caption: '랄라, 피아노 소리' },
+}
+
+/** 동료가 찾아가 노는 가구 자리(침대에서 자기·의자에 앉기·피아노 듣기) — 칸 순서대로 */
+export function companionSpots(home: HomeState, room: RoomId): CompanionSpot[] {
+  return roomCells(home, room).flatMap((id, cell) => {
+    const act = id ? FURNITURE_ACTIONS[id] : undefined
+    return act ? [{ cell, col: cell % GRID.cols, row: Math.floor(cell / GRID.cols), ...act }] : []
+  })
+}

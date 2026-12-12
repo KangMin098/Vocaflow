@@ -95,3 +95,53 @@
   .play-home .play-home-pet img, .play-home .play-home-pet[data-cheer] img { animation: play-home-breathe 3.2s ease-in-out infinite; }
   .play-home-room[data-glow] .play-home-light { animation: none; }
 }
+
+/* 아늑함 — 크게, 무엇을 재는지 한 줄 */
+.play-home .play-home-cozy { flex-wrap: wrap; gap: 6px 12px; padding: 10px 14px; border-radius: 16px; background: #fff7ea; border: 2px solid #f0d6b0; }
+.play-home-cozy-label { font-size: 1.15rem; color: #5b3a1c; }
+.play-home-cozy-label b { font-size: 1.6rem; color: #c2581f; margin-left: 4px; }
+.play-home-cozy-label small { font-size: 0.9rem; color: #8a6a48; }
+.play-home .play-home-cozy-bar { max-width: 360px; min-width: 180px; gap: 6px; }
+.play-home .play-home-cozy-bar i { height: 20px; border-radius: 10px; }
+.play-home-cozy-why { flex-basis: 100%; font-size: 0.88rem; font-weight: 600; color: #6b4a2b; }
+
+/* 세트 완성 테마 — 벽지·불빛이 세트마다 바뀐다 */
+.play-home .play-home-room[data-theme='study'] { --wall: #e4efff; --wall-2: #cfe0fb; --sky: #ffe9a8; }
+.play-home .play-home-room[data-theme='sleep'] { --wall: #e3dcff; --wall-2: #cbbff5; --sky: #2b2d6e; }
+.play-home .play-home-room[data-theme='music'] { --wall: #ffe1ec; --wall-2: #f9c6d9; --sky: #ffd9a0; }
+.play-home-room[data-theme='study'] .play-home-light { background: radial-gradient(ellipse at 50% 20%, rgba(255, 240, 170, 0.6), rgba(170, 210, 255, 0.2) 45%, transparent 70%); }
+.play-home-room[data-theme='sleep'] .play-home-light { background: radial-gradient(ellipse at 50% 20%, rgba(200, 190, 255, 0.6), rgba(120, 110, 220, 0.22) 45%, transparent 70%); }
+.play-home-room[data-theme='music'] .play-home-light { background: radial-gradient(ellipse at 50% 20%, rgba(255, 200, 225, 0.65), rgba(255, 170, 120, 0.2) 45%, transparent 70%); }
+.play-home .play-home-room { transition: background-color var(--dur-slow, 420ms) ease; }
+
+/* 끌어 놓기 — 손에 든 그림, 칸 미리보기 */
+.play-home .play-home-bag button { touch-action: none; }
+.play-home .play-home-bag button[data-lifted] { opacity: 0.4; }
+.play-home-drag { position: fixed; z-index: 50; width: 72px; height: 72px; pointer-events: none; transform: translate(-50%, -60%) rotate(-6deg) scale(1.08); filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.25)); }
+.play-home-drag[data-over] { transform: translate(-50%, -60%) scale(0.9); opacity: 0.6; }
+.play-home .play-home-room[data-dragging] .play-home-grid button { border-color: rgba(120, 72, 30, 0.35); background: rgba(255, 255, 255, 0.18); }
+.play-home .play-home-grid button[data-over] { border-color: #e07a2c; border-style: solid; background: rgba(255, 236, 200, 0.75); }
+.play-home .play-home-grid button { position: relative; }
+.play-home-ghost { position: absolute; inset: 4px; opacity: 0.6; pointer-events: none; animation: play-home-fade 160ms ease-out; }
+.play-home-ghost img { width: 100%; height: 100%; object-fit: contain; }
+
+/* 동료 가구 놀이 — 침대에서 자기·의자에 앉기·피아노 듣기 */
+.play-home .play-home-pet[data-act] { animation: none; left: calc((var(--col) + 0.5) / var(--cols) * 100% - clamp(48px, 8cqw, 70px)); bottom: calc((2 - var(--row)) * 24% + 10px); transition: left 1.2s ease-in-out, bottom 1.2s ease-in-out; }
+.play-home .play-home-pet[data-act='sleep'] img { animation: none; transform: rotate(-78deg) scale(0.88) translateX(10px); transition: transform 600ms ease 1.1s; }
+.play-home .play-home-pet[data-act='sit'] img { animation: none; transform: translateY(12px) scale(1.04, 0.9); transition: transform 500ms ease 1.1s; }
+.play-home .play-home-pet[data-act='listen'] img { animation: play-home-sway 1.4s ease-in-out 1.1s infinite; }
+.play-home-pet-say { position: absolute; left: 50%; bottom: 100%; padding: 4px 10px; border-radius: 12px; background: #fff; border: 2px solid #e6c9a0; color: #4a3220; font-size: 0.82rem; font-weight: 700; white-space: nowrap; transform: translateX(-50%); animation: play-home-fade 300ms ease-out 1.2s both; }
+@keyframes play-home-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translateY(-4px); } }
+
+/* 가방 — 칸 자동 채움(한 개만 다음 줄로 떨어지지 않게) */
+.play-home .play-home-bag ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.play-home .play-home-bag button { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .play-home .play-home-pet[data-act] { transition: left 200ms linear, bottom 200ms linear; }
+  .play-home .play-home-pet[data-act] img { transition: opacity 200ms linear; }
+  .play-home .play-home-pet[data-act='sleep'] img { transform: scale(0.94); opacity: 0.85; }
+  .play-home .play-home-pet[data-act='sit'] img { transform: translateY(6px); }
+  .play-home .play-home-pet[data-act='listen'] img { animation: play-home-breathe 3.2s ease-in-out infinite; }
+  .play-home-drag, .play-home-drag[data-over] { transform: translate(-50%, -60%); }
+}

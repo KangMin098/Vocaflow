@@ -2,10 +2,12 @@
 'use client'
 // 동료의 집 만들기: 금화로 가구를 사서 방 격자에 놓는다(놓을 때 떨어져 통통 튀는 모션, 동료가 방 안을 돌아다닌다).
 // 방은 학습 이정표로 열린다(lib/play-content/home.ts). 집 꾸미기 아이템(place 'home')도 가구 옆에 놓는다. 성장에 산입하지 않는다.
+// 가방 가구는 끌어다 칸에 놓는다(포인터 이벤트 — 손가락·마우스, 칸에 미리보기). 누르기로 들고 칸 누르기도 그대로(키보드 대체).
+// 세트를 완성한 방은 벽지·불빛 테마가 바뀌고, 동료는 침대·의자·피아노로 가서 자기·앉기·듣기를 한다.
 // 놓인 가구는 골라서 뒤집기·돌리기, 세트를 한 방에 모으면 세트 완성, 날마다 한 번 동료가 놀러 와 한마디 한다(점수 판정 없음).
 import { FlipHorizontal2, Hand, Lock, Package, RotateCw, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { bag, buyFurniture, cellPose, cozinessTotal, cozyRank, flipItem, FURNITURE, homeItemArt, homeItemName, markVisit, pickUp, place, poseTransform, ROOMS, roomCells, setProgress, shouldVisit, turnItem, visitComment, type FurnitureId, type HomeItemId, type RoomId } from '@/lib/play-content/home'
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { bag, buyFurniture, cellPose, companionSpots, GRID, roomTheme, cozinessTotal, cozyRank, flipItem, FURNITURE, homeItemArt, homeItemName, markVisit, pickUp, place, poseTransform, ROOMS, roomCells, setProgress, shouldVisit, turnItem, visitComment, type FurnitureId, type HomeItemId, type RoomId } from '@/lib/play-content/home'
 import { decorationsFor } from '@/lib/play-content/decorations'
 import type { CompanionState } from '@/lib/play-content/companions'
 import type { PlayGrowth } from '@/lib/play-content/growth'
@@ -35,6 +37,15 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
   const [bought, setBought] = useState<FurnitureId | null>(null)
   const [selected, setSelected] = useState<number | null>(null)
   const [visit, setVisit] = useState<string | null>(null)
+  const [drag, setDrag] = useState<{ id: HomeItemId; x: number; y: number; over: number | null } | null>(null)
+  const press = useRef<{ id: HomeItemId; x: number; y: number; pointer: number; moved: boolean } | null>(null)
+  const justDragged = useRef(false)
+  const [tick, setTick] = useState(0)
+  useEffect(() => {
+    // 동료가 가구로 갔다가 다시 거니는 주기(시계를 읽지 않고 간격만 센다)
+    const timer = setInterval(() => setTick(value => value + 1), 7000)
+    return () => clearInterval(timer)
+  }, [])
   const today = day ?? growth.playDays ?? 0
   const visitor = !!companion && companion.stage > 0
   useEffect(() => {
@@ -56,6 +67,38 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
   const doneHere = sets.filter(item => item.done && item.room === room)
   const chosen = selected !== null && cells[selected] ? selected : null
   const chosenId = chosen !== null ? cells[chosen] : null
+  const theme = open ? roomTheme(home, room) : null
+  const spots = open ? companionSpots(home, room) : []
+  const spot = spots.length > 0 && tick % 2 === 1 ? spots[Math.floor(tick / 2) % spots.length] : null
+  const cellAt = (x: number, y: number): number | null => {
+    const target = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-cell]')
+    return target ? Number(target.dataset.cell) : null
+  }
+  const dragStart = (event: ReactPointerEvent<HTMLButtonElement>, id: HomeItemId) => {
+    if (!open || (event.pointerType === 'mouse' && event.button !== 0)) return
+    press.current = { id, x: event.clientX, y: event.clientY, pointer: event.pointerId, moved: false }
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+  }
+  const dragMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const start = press.current
+    if (!start || start.pointer !== event.pointerId) return
+    if (!start.moved && Math.hypot(event.clientX - start.x, event.clientY - start.y) < 8) return
+    if (!start.moved) { start.moved = true; setHolding(null); setSelected(null); sfx('tap') }
+    setDrag({ id: start.id, x: event.clientX, y: event.clientY, over: cellAt(event.clientX, event.clientY) })
+  }
+  const dragEnd = (event: ReactPointerEvent<HTMLButtonElement>, drop: boolean) => {
+    const start = press.current
+    if (!start || start.pointer !== event.pointerId) return
+    press.current = null
+    if (!start.moved) return
+    justDragged.current = true
+    const cell = drop ? cellAt(event.clientX, event.clientY) : null
+    setDrag(null)
+    if (cell !== null) {
+      save(place(home, room, cell, start.id, decor)); setSelected(cell)
+      setDropped(prev => ({ cell, n: (prev?.n ?? 0) + 1 })); sfx('stamp')
+    }
+  }
   const tapCell = (cell: number) => {
     if (!open) return
     if (holding) {
@@ -73,11 +116,12 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
   return <section className="play-home" aria-labelledby="play-home-title">
     <h3 id="play-home-title" className="break-keep">{companion ? `${companion.companion.name}의 집` : '동료의 집'}</h3>
     <div className="play-home-cozy">
-      <span className="break-keep">아늑함 {rank}</span>
+      <span className="play-home-cozy-label break-keep">아늑함 <b>{rank}</b><small>/5</small></span>
       <span className="play-home-cozy-bar" role="meter" aria-label={`아늑함 ${rank}단계 (5단계 중)`} aria-valuemin={1} aria-valuemax={5} aria-valuenow={rank}>
         {[1, 2, 3, 4, 5].map(step => <i key={step} data-on={step < rank || undefined} data-now={step === rank || undefined}
           style={step === rank ? { ['--fill' as string]: `${Math.round((rank === 5 ? 1 : ratio) * 100)}%` } : undefined} />)}
       </span>
+      <small className="play-home-cozy-why break-keep">가구를 놓을수록, 귀한 가구일수록, 세트를 모을수록 올라가요</small>
     </div>
     <ul className="play-home-sets" aria-label="가구 세트 모으기">
       {sets.map(item => <li key={item.set.id} data-done={item.done || undefined} className="break-keep">
@@ -92,23 +136,26 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
         </button>
       })}
     </div>
-    <div className="play-home-room" data-room={room} data-locked={!open || undefined} data-holding={holding || undefined} data-glow={(open && doneHere.length > 0) || undefined}>
+    <div className="play-home-room" data-room={room} data-locked={!open || undefined} data-holding={holding || undefined} data-glow={(open && doneHere.length > 0) || undefined} data-theme={theme || undefined} data-dragging={drag ? true : undefined}>
       <span className="play-home-scene" aria-hidden="true"><i className="play-home-window" /><i className="play-home-light" /></span>
       {!open
         ? <p className="play-home-locked break-keep"><Lock size={18} aria-hidden="true" /> {current.need}이면 열려요</p>
         : <>
             <ol className="play-home-grid" aria-label={`${current.name} 칸`}>
               {cells.map((id, cell) => <li key={cell}>
-                <button type="button" onClick={() => tapCell(cell)} data-dropped={(dropped?.cell === cell) || undefined} key={dropped?.cell === cell ? dropped.n : 0}
+                <button type="button" onClick={() => tapCell(cell)} data-cell={cell} data-over={drag?.over === cell || undefined} data-dropped={(dropped?.cell === cell) || undefined} key={dropped?.cell === cell ? dropped.n : 0}
                   data-selected={chosen === cell || undefined}
                   aria-label={id ? holding ? `${cell + 1}번 칸의 ${homeItemName(id)}와 바꿔 놓기` : `${homeItemName(id)} — 눌러서 고르기` : holding ? `${cell + 1}번 칸에 ${homeItemName(holding)} 놓기` : `${cell + 1}번 빈칸`}>
                   {id && <FurnitureArt id={id} transform={poseTransform(cellPose(home, room, cell))} />}
+                  {drag?.over === cell && <span className="play-home-ghost" aria-hidden="true"><FurnitureArt id={drag.id} /></span>}
                 </button>
               </li>)}
             </ol>
-            {companion && companion.stage > 0 && <span className="play-home-pet" aria-hidden="true" data-cheer={doneHere.length > 0 || undefined} key={`pet-${doneHere.length}`}>
+            {companion && companion.stage > 0 && <span className="play-home-pet" aria-hidden="true" data-cheer={doneHere.length > 0 || undefined} key={`pet-${doneHere.length}`}
+              data-act={spot?.action} style={spot ? { ['--col' as string]: spot.col, ['--row' as string]: spot.row, ['--cols' as string]: GRID.cols } : undefined}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/kids/${companion.companion.art}-${companion.stage}.webp`} alt="" draggable={false} />
+              {spot && <b className="play-home-pet-say break-keep" key={`${spot.cell}-${tick}`}>{spot.caption}</b>}
             </span>}
             {visit && companion && room === 'room' && <div className="play-home-visit" role="status">
               <p className="break-keep"><b>{companion.companion.name}</b> {visit}</p>
@@ -126,11 +173,13 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
       <button type="button" onClick={() => setSelected(null)} aria-label="고르기 그만"><X size={18} aria-hidden="true" /></button>
     </div>}
     <p className="play-home-hint break-keep" role="status">
-      {holding ? <>{homeItemName(holding)}을(를) 놓을 칸을 눌러요 <button type="button" className="play-home-cancel" onClick={() => setHolding(null)}><X size={14} aria-hidden="true" /> 그만 들기</button></> : '가구를 누르면 뒤집기·돌리기·들기를 할 수 있어요'}
+      {holding ? <>{homeItemName(holding)}을(를) 놓을 칸을 눌러요 <button type="button" className="play-home-cancel" onClick={() => setHolding(null)}><X size={14} aria-hidden="true" /> 그만 들기</button></> : inBag.length > 0 ? '가방 가구를 끌어 칸에 놓거나, 눌러 든 뒤 칸을 눌러요' : '가구를 누르면 뒤집기·돌리기·들기를 할 수 있어요'}
     </p>
     {inBag.length > 0 && <div className="play-home-bag">
       <b className="break-keep"><Package size={16} aria-hidden="true" /> 가방</b>
-      <ul>{inBag.map(id => <li key={id}><button type="button" aria-pressed={holding === id} onClick={() => { setHolding(holding === id ? null : id); setSelected(null) }} aria-label={`${homeItemName(id)} 들기`}><span className="play-home-bag-art"><FurnitureArt id={id} /></span><small className="break-keep">{homeItemName(id)}</small></button></li>)}</ul>
+      <ul>{inBag.map(id => <li key={id}><button type="button" aria-pressed={holding === id} data-lifted={drag?.id === id || undefined}
+        onPointerDown={event => dragStart(event, id)} onPointerMove={dragMove} onPointerUp={event => dragEnd(event, true)} onPointerCancel={event => dragEnd(event, false)}
+        onClick={() => { if (justDragged.current) { justDragged.current = false; return } setHolding(holding === id ? null : id); setSelected(null) }} aria-label={`${homeItemName(id)} 들기`}><span className="play-home-bag-art"><FurnitureArt id={id} /></span><small className="break-keep">{homeItemName(id)}</small></button></li>)}</ul>
     </div>}
     {forSale.length > 0 && <div className="play-home-shop">
       <b className="break-keep">가구 상점 <span className="play-shop-price"><CoinMark size={16} />{balance}</span></b>
@@ -142,6 +191,7 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
         </button>
       </li>)}</ul>
     </div>}
+    {drag && <span className="play-home-drag" aria-hidden="true" style={{ left: drag.x, top: drag.y }} data-over={drag.over !== null || undefined}><FurnitureArt id={drag.id} /></span>}
     {bought && <div className="play-home-got" key={bought} aria-hidden="true"><PlayBurst pieces={10} /></div>}
   </section>
 

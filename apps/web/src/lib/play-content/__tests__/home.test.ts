@@ -130,3 +130,21 @@ describe('동료의 집 — 뒤집기·돌리기·세트·방문', () => {
     expect(H.cleanHome(home).visitDay).toBe(7)
   })
 })
+
+describe('동료의 집 — 세트 테마·동료 가구 놀이', () => {
+  it('완성한 세트가 있는 방만 그 세트 테마', () => {
+    let home = H.EMPTY_HOME
+    for (const id of ['study-desk', 'bookshelf', 'star-lamp-tall'] as const) home = H.buyFurniture(home, id)
+    expect(H.roomTheme(home, 'room')).toBeNull()
+    home = H.place(H.place(H.place(home, 'room', 0, 'study-desk'), 'room', 1, 'bookshelf'), 'room', 2, 'star-lamp-tall')
+    expect(H.roomTheme(home, 'room')).toBe('study')
+    expect(H.roomTheme(home, 'attic')).toBeNull()
+  })
+  it('침대·의자·피아노가 놓인 칸을 동료 놀이 자리로 준다', () => {
+    let home = H.EMPTY_HOME
+    for (const id of ['cloud-bed', 'mini-piano', 'sun-rug'] as const) home = H.buyFurniture(home, id)
+    home = H.place(H.place(H.place(home, 'room', 9, 'cloud-bed'), 'room', 2, 'mini-piano'), 'room', 0, 'sun-rug')
+    expect(H.companionSpots(home, 'room').map(s => [s.cell, s.col, s.row, s.action])).toEqual([[2, 2, 0, 'listen'], [9, 1, 2, 'sleep']])
+    expect(H.companionSpots(home, 'attic')).toEqual([])
+  })
+})
