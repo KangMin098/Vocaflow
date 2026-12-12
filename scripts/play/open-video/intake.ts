@@ -186,7 +186,7 @@ async function transcode(args: IntakeArgs, work: string, original: OriginalMeta,
   const bytes = statSync(tmp).size
   if (bytes > MAX_PLAY_BYTES) {
     rmSync(tmp)
-    throw new Error(`재생판이 ${fmtMB(bytes)} 로 190MB 를 넘습니다 — --max-height ${args.maxHeight > 480 ? 480 : 360} 처럼 낮춰 다시 실행하세요.`)
+    throw new Error(`재생판이 ${fmtMB(bytes)} 로 업로드 상한 ${fmtMB(MAX_PLAY_BYTES)} 를 넘습니다 — --max-height ${args.maxHeight > 480 ? 480 : 360} 처럼 낮춰 다시 실행하세요.`)
   }
   renameSync(tmp, out)
   const sha256 = await sha256File(out)

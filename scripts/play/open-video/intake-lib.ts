@@ -17,7 +17,9 @@ export const SHA = /^[a-f0-9]{64}$/
 export const OBJECT_PATH = /^play-open\/[a-z0-9-]{1,80}\/[a-f0-9]{64}\.(mp4|jpg)$/
 
 export const MAX_ORIGINAL_BYTES = 2 * 1024 * 1024 * 1024
-export const MAX_PLAY_BYTES = 190 * 1024 * 1024
+// 프로젝트 전역 업로드 상한(Supabase 기본 50MB) — 버킷 상한(200MB)보다 먼저 걸린다.
+// 2026-12-13 실측: 41.2MB 올림 성공 · 77.3MB 「The object exceeded the maximum allowed size」.
+export const MAX_PLAY_BYTES = 50 * 1024 * 1024
 /** lesson.ts 계약의 영상 크기 상한(버킷 file_size_limit 과 같다) */
 export const CONTRACT_MAX_BYTES = 200 * 1024 * 1024
 export const MAX_DURATION_SEC = 1800

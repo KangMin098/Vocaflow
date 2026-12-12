@@ -137,7 +137,7 @@ test('buildReceipt: LessonMedia 계약 · 주입 시각 · 같은 영상이면 c
   assert.throws(() => buildReceipt(input({ play: { sha256: A, bytes: 201 * 1024 * 1024, durationSec: 10, width: 1280, height: 720 } }), fixed), /200MB/)
   assert.throws(() => buildReceipt(input({ play: { sha256: A, bytes: 10, durationSec: 1801, width: 1280, height: 720 } }), fixed), /30분/)
   assert.throws(() => buildReceipt(input({ original: { url: 'http://x/a.mp4', sha256: C, bytes: 1 } }), fixed), /원본/)
-  assert.ok(MAX_PLAY_BYTES < 200 * 1024 * 1024)
+  assert.ok(MAX_PLAY_BYTES <= 50 * 1024 * 1024)
 })
 
 test('수령증의 media 는 lesson.ts validateLessonDraft 를 그대로 통과한다', () => {

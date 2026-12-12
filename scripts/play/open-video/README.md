@@ -32,7 +32,7 @@ service role 키를 쓰며 개발 프로젝트(vocaflow-dev)가 아니면 멈춘
 |---|---|
 | 주소 판정 — https · 그 원천 공식 도메인(이동한 최종 주소도) | — |
 | 원본 받기 — 진행 표시 · `.part` 이어받기 · 2GB 상한 · SHA-256 | `original.<ext>` · `original.json` |
-| 재생판 — H.264 High/yuv420p crf 23 medium + AAC 128k · 높이 상한(비율 유지·짝수) · faststart · 190MB 넘으면 거부 | `play.mp4` · `derive.json` |
+| 재생판 — H.264 High/yuv420p crf 23 medium + AAC 128k · 높이 상한(비율 유지·짝수) · faststart · 50MB(프로젝트 전역 업로드 상한) 넘으면 거부 — `--max-height 480` 으로 다시 | `play.mp4` · `derive.json` |
 | 포스터 — 길이 15% 지점 | `poster.jpg` · `poster.json` |
 | 검수 프레임 — max(2, 길이/90)초마다 480px · 4×4 접촉 인화(시각 글자, 글꼴 없으면 글자 없이) | `frames/f-<초>.jpg` · `contact-NN.jpg` · `frames-index.json` |
 | 수령증 — LessonMedia + 원천·slug·프레임·변환 설정·createdAt | `receipt.json` |

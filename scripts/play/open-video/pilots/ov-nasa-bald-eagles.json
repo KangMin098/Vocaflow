@@ -1,0 +1,182 @@
+{
+  "slug": "ov-nasa-bald-eagles",
+  "titleKo": "큰 나무 위 흰머리독수리 가족",
+  "officialDownload": "https://images-assets.nasa.gov/video/KSC-20260313-MH-JBS01-0001-Wildlife_Video_Bald_Eagles_BROLL-M19993/KSC-20260313-MH-JBS01-0001-Wildlife_Video_Bald_Eagles_BROLL-M19993~large.mp4",
+  "officialWatch": "https://images.nasa.gov/details/KSC-20260313-MH-JBS01-0001-Wildlife_Video_Bald_Eagles_BROLL-M19993",
+  "licenseBasis": "NASA Image and Video Library 항목 KSC-20260313-MH-JBS01-0001-Wildlife_Video_Bald_Eagles_BROLL-M19993(제목 'Wildlife Video - Bald Eagles', center KSC, 크레딧 'NASA/Ben Smegelsky', secondary_creator 비어 있음, 2026-03-13, 원본 147.2s, 공식 VTT '[Ambient sounds]'). NASA 지침 www.nasa.gov/nasa-brand-center/images-and-media/ (2026-12-13 확인): NASA 자료는 'generally are not subject to copyright in the United States', 교육·정보 목적 사용 가능, 'NASA should be acknowledged as the source of the material', NASA 휘장·로고타입은 공개 영역이 아니며 보증 암시 금지, 제3자 저작물은 권리자 허락 필요. 원본 앞 약 7초의 KSC 슬레이트(NASA 로고·연락처 글자)는 재생판에서 잘라 냈다(intake --trim-start 7).",
+  "rightsEvidence": {
+    "license_page": "2026-12-13 NASA images-and-media 지침에서 미국 내 저작권 비대상·교육 목적 사용·NASA 출처 표기 문구를 확인했고, 항목 메타데이터도 직접 열었다.",
+    "kid_content": "자른 재생판 140초를 1초 간격 전편으로 봤다: 소나무에 앉은 흰머리독수리 어른 두 마리, 둥지의 갈색 새끼들, 둥지 위에서 날개를 퍼덕이는 어린 독수리뿐이다. 먹이·사냥·다침·사람·광고가 없다. 공식 VTT 는 '[Ambient sounds]'(말·음악 없음)다.",
+    "nasa_logo": "원본 0~5초 KSC 슬레이트에 NASA 미트볼·웜 로고와 글자가 있어 앞 7초를 재생판에서 잘라 냈다(수령증 encode.trimStartSec=7). 자른 재생판 1초 간격 전편에는 로고·휘장·글자가 없다. Play 는 NASA 이름·로고를 이름·아이콘·썸네일·홍보에 쓰지 않는다.",
+    "nasa_people": "자른 재생판에 사람이 전혀 나오지 않는다. 원본 슬레이트에 적힌 연락 담당자 이름·전화번호는 잘라 낸 부분에만 있다.",
+    "nasa_third_party": "항목 설명·키워드·메타데이터에 NASA 외 저작권자(대학·기업·ESA 등) 표시가 없고 크레딧은 'NASA/Ben Smegelsky' 뿐이며 secondary_creator 가 비어 있다. 소리는 주변 소리뿐이다(VTT '[Ambient sounds]', 음악 없음).",
+    "nasa_editorial": "광고·홍보가 아닌 아이 영어 교육(장면 자막·낱말 퀴즈)으로만 쓰고, NASA 휘장을 어디에도(AI 생성 이미지 포함) 쓰지 않는다. 출처 표기에 'NASA does not endorse everyEn Play.' 와 앞 슬레이트를 잘라 낸 사실을 넣었다."
+  },
+  "candidate": {
+    "sourceId": "nasa",
+    "externalId": "nasa-ksc-20260313-mh-jbs01-0001-wildlife_video_bald_eagles_broll-m19993",
+    "title": "Wildlife Video - Bald Eagles",
+    "series": "Space Explorers",
+    "url": "https://images.nasa.gov/details/KSC-20260313-MH-JBS01-0001-Wildlife_Video_Bald_Eagles_BROLL-M19993",
+    "mediaKind": "video",
+    "useMode": "overlay",
+    "durationSec": 140,
+    "license": "NASA-media-guidelines",
+    "licenseEvidenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "attribution": "“Wildlife Video - Bald Eagles” (https://images.nasa.gov/details/KSC-20260313-MH-JBS01-0001-Wildlife_Video_Bald_Eagles_BROLL-M19993). Credit: NASA/Ben Smegelsky. NASA does not endorse everyEn Play. Changes: opening NASA slate removed (first 7 s); re-encoded to 480p; English captions and word quiz added by everyEn Play.",
+    "ageBand": "kids",
+    "kidFit": "fit",
+    "vLevel": 0,
+    "words": [
+      "baby",
+      "big",
+      "bird",
+      "blue",
+      "brown",
+      "head",
+      "one",
+      "tree",
+      "two",
+      "white"
+    ]
+  },
+  "producerPrecheck": {
+    "framesChecked": 140,
+    "intervalSec": 1,
+    "concerns": [
+      "39-78s: a young eagle flaps its big wings on and over the nest against a white sky — lively but not dangerous; no prey, no fight",
+      "Original 0-7s KSC slate (NASA logo, contact name/phone, website) is cut from the play file by intake --trim-start 7"
+    ],
+    "violenceOrFear": "none",
+    "logosOrText": "None in the trimmed play file (the logo slate is removed).",
+    "verdict": "fit",
+    "notes": "Checked from 1 fps frames of the whole trimmed 140 s play file plus start+0.1 s / middle / end-0.2 s frames of every cue. Ambient sound only (official VTT); audio was not reviewed. Shot changes at about 3, 9, 19, 29, 39, 63, 79, 88, 100, 112, 121, 132 s; cues stay inside one shot.",
+    "focus": []
+  },
+  "cues": [
+    {
+      "id": "c1",
+      "atSec": 0.3,
+      "endSec": 2.6,
+      "caption": "Two birds sit in the tree.",
+      "words": [
+        "two",
+        "tree"
+      ]
+    },
+    {
+      "id": "c2",
+      "atSec": 10.5,
+      "endSec": 18,
+      "caption": "A brown baby bird is in the tree.",
+      "words": [
+        "brown",
+        "baby",
+        "bird",
+        "tree"
+      ],
+      "stop": {
+        "prompt": "아기 새는 무슨 색이에요?",
+        "choices": [
+          "white",
+          "brown",
+          "blue"
+        ],
+        "answer": "brown"
+      }
+    },
+    {
+      "id": "c3",
+      "atSec": 20.5,
+      "endSec": 28,
+      "caption": "Two brown birds sit in the tree.",
+      "words": [
+        "two",
+        "brown",
+        "tree"
+      ]
+    },
+    {
+      "id": "c4",
+      "atSec": 30.5,
+      "endSec": 38,
+      "caption": "The big bird has a white head.",
+      "words": [
+        "big",
+        "bird",
+        "white",
+        "head"
+      ],
+      "stop": {
+        "prompt": "큰 새의 머리는 무슨 색이에요?",
+        "choices": [
+          "brown",
+          "blue",
+          "white"
+        ],
+        "answer": "white"
+      }
+    },
+    {
+      "id": "c5",
+      "atSec": 80.5,
+      "endSec": 87,
+      "caption": "Two big birds sit in the tree.",
+      "words": [
+        "two",
+        "big",
+        "tree"
+      ],
+      "stop": {
+        "prompt": "나무 위에 새가 몇 마리 있어요?",
+        "choices": [
+          "one",
+          "two",
+          "four"
+        ],
+        "answer": "two"
+      }
+    },
+    {
+      "id": "c6",
+      "atSec": 113,
+      "endSec": 119.5,
+      "caption": "One brown bird sits in the tree.",
+      "words": [
+        "one",
+        "brown",
+        "bird",
+        "tree"
+      ],
+      "stop": {
+        "prompt": "나무 위에 새가 몇 마리 보여요?",
+        "choices": [
+          "one",
+          "two",
+          "four"
+        ],
+        "answer": "one"
+      }
+    },
+    {
+      "id": "c7",
+      "atSec": 134,
+      "endSec": 139.5,
+      "caption": "Two birds sit in the tree. The sky is blue.",
+      "words": [
+        "two",
+        "tree",
+        "blue"
+      ],
+      "stop": {
+        "prompt": "하늘은 무슨 색이에요?",
+        "choices": [
+          "blue",
+          "brown",
+          "white"
+        ],
+        "answer": "blue"
+      }
+    }
+  ]
+}
