@@ -58,15 +58,17 @@ describe('꾸미기 아이템 — 실제 이정표로만 해금, 장착은 최�
   it('저장값에서 잠긴·모르는·중복 아이템을 뺀다', () => {
     expect(cleanEquipped(['star-lamp', 'crown', 'nope', 'star-lamp'], growth({ known: 12 }))).toEqual(['star-lamp'])
   })
-  it('토글: 넣고 빼고, 넷째는 가장 오래된 것을 밀어낸다', () => {
+  it('토글: 넣고 빼고, 다섯째는 가장 오래된 것을 밀어내고, 같은 착용 자리는 바꿔 쓴다', () => {
     expect(toggleEquipped(['star-lamp'], 'star-lamp')).toEqual([])
-    expect(toggleEquipped(['star-lamp', 'flower-pot', 'mic-flag'], 'crown')).toEqual(['flower-pot', 'mic-flag', 'crown'])
+    expect(toggleEquipped(['star-lamp', 'flower-pot', 'mic-flag', 'book-tower'], 'treasure')).toEqual(['flower-pot', 'mic-flag', 'book-tower', 'treasure'])
+    expect(toggleEquipped(['crown', 'star-lamp'], 'wizard-hat')).toEqual(['star-lamp', 'wizard-hat'])
+    expect(toggleEquipped(['crown'], 'red-glasses')).toEqual(['crown', 'red-glasses'])
   })
   it('등급은 해금 문턱을 따라 단계적으로 오른다(같은 종류 조건 안에서 문턱이 높으면 등급도 같거나 높다)', () => {
     const key = (rule: (typeof DECORATIONS)[number]['rule']) => rule.kind === 'skill' ? `skill-${rule.skill}` : rule.kind
     for (const a of DECORATIONS) for (const b of DECORATIONS) {
       if (key(a.rule) === key(b.rule) && a.rule.at < b.rule.at) expect(a.tier).toBeLessThanOrEqual(b.tier)
     }
-    expect(DECORATIONS.filter(item => item.tier === 4).map(item => item.id)).toEqual(['treasure'])
+    expect(DECORATIONS.filter(item => item.tier === 4).map(item => item.id)).toEqual(['treasure', 'tiara'])
   })
 })

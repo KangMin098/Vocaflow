@@ -5,6 +5,7 @@
 import type { PlayGrowth, Skill } from './growth'
 
 export type DecorationId = 'star-lamp' | 'ribbon-cushion' | 'flower-pot' | 'note-mobile' | 'mic-flag' | 'pencil-fence' | 'rainbow-mat' | 'book-tower' | 'moon-bell' | 'star-cape' | 'crown' | 'treasure'
+  | 'explorer-hat' | 'red-glasses' | 'green-scarf' | 'abc-bag' | 'headphones' | 'wizard-hat' | 'laurel' | 'tiara'
 
 /** 해금 조건은 모두 누적값(쉬어도 줄지 않음) — 한 번 열린 아이템은 다시 잠기지 않는다 */
 type Rule = { kind: 'words'; at: number } | { kind: 'skill'; skill: Skill; at: number } | { kind: 'days'; at: number }
@@ -14,9 +15,12 @@ export type DecorationTier = 1 | 2 | 3 | 4
 export const TIER_NAMES: Record<DecorationTier, string> = { 1: '보통', 2: '반짝', 3: '빛나는', 4: '전설' }
 
 /** wear: 동료가 직접 쓰는 아이템(머리) — 나머지는 둥지에 놓인다. cheer: 놓았을 때 동료가 하는 말 */
-export interface Decoration { id: DecorationId; name: string; rule: Rule; tier: DecorationTier; cheer: string; wear?: 'head' | 'back' }
+export interface Decoration { id: DecorationId; name: string; rule: Rule; tier: DecorationTier; cheer: string; wear?: WearSlot }
 
-export const MAX_EQUIPPED = 3
+/** 착용 자리 — 한 자리에는 하나만(새로 쓰면 같은 자리 것을 벗는다) */
+export type WearSlot = 'head' | 'back' | 'face' | 'neck' | 'side'
+
+export const MAX_EQUIPPED = 4
 
 export const DECORATIONS: readonly Decoration[] = [
   { id: 'star-lamp', name: '별 등불', rule: { kind: 'words', at: 10 }, tier: 1, cheer: '반짝반짝, 밤에도 환해!' },
@@ -31,6 +35,14 @@ export const DECORATIONS: readonly Decoration[] = [
   { id: 'moon-bell', name: '달 종', rule: { kind: 'skill', skill: 'listen', at: 60 }, tier: 3, cheer: '달 종소리가 들려' },
   { id: 'crown', name: '반짝 왕관', rule: { kind: 'words', at: 60 }, tier: 3, cheer: '왕관이다! 어울려?', wear: 'head' },
   { id: 'treasure', name: '보물 상자', rule: { kind: 'words', at: 100 }, tier: 4, cheer: '전설의 보물이야!' },
+  { id: 'explorer-hat', name: '탐험 모자', rule: { kind: 'days', at: 7 }, tier: 1, cheer: '모험 갈 준비 완료!', wear: 'head' },
+  { id: 'red-glasses', name: '빨간 안경', rule: { kind: 'skill', skill: 'read', at: 20 }, tier: 1, cheer: '글씨가 또렷하게 보여', wear: 'face' },
+  { id: 'green-scarf', name: '줄무늬 목도리', rule: { kind: 'skill', skill: 'write', at: 20 }, tier: 1, cheer: '따뜻하다, 고마워', wear: 'neck' },
+  { id: 'abc-bag', name: 'ABC 가방', rule: { kind: 'words', at: 20 }, tier: 1, cheer: '낱말 카드 넣고 출발!', wear: 'side' },
+  { id: 'headphones', name: '음표 헤드폰', rule: { kind: 'skill', skill: 'listen', at: 40 }, tier: 2, cheer: '영어 노래가 쏙쏙 들려', wear: 'head' },
+  { id: 'wizard-hat', name: '달 마법 모자', rule: { kind: 'words', at: 80 }, tier: 3, cheer: '낱말 마법을 부려 볼까?', wear: 'head' },
+  { id: 'laurel', name: '금빛 월계관', rule: { kind: 'days', at: 30 }, tier: 3, cheer: '한 달 모험가의 증표야', wear: 'head' },
+  { id: 'tiara', name: '무지개 티아라', rule: { kind: 'words', at: 150 }, tier: 4, cheer: '전설의 낱말 왕이다!', wear: 'head' },
 ]
 
 const SKILL_LABEL: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
@@ -66,5 +78,7 @@ export function cleanEquipped(saved: readonly string[], growth: PlayGrowth): Dec
 /** 장착 토글: 이미 있으면 빼고, 없으면 넣는다(가득 차면 가장 오래된 것을 뺀다) */
 export function toggleEquipped(list: readonly DecorationId[], id: DecorationId): DecorationId[] {
   if (list.includes(id)) return list.filter(item => item !== id)
-  return [...list, id].slice(-MAX_EQUIPPED)
+  const slot = DECORATIONS.find(item => item.id === id)?.wear
+  const kept = slot ? list.filter(item => DECORATIONS.find(other => other.id === item)?.wear !== slot) : list
+  return [...kept, id].slice(-MAX_EQUIPPED)
 }
