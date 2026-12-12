@@ -1760,3 +1760,5 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 @media (prefers-reduced-motion: reduce) { .play-stamp-list li[data-fresh] .play-stamp-mark { animation: play-tree-fade 0.5s ease-out; } }
 
 .play-evolve-next { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; color: color-mix(in srgb, var(--cp-color, #ffb347) 70%, #2c2a4a); }
+
+.play-cheer-done { display: block; margin-top: 4px; font-style: normal; font-weight: 800; color: #c2410c; }

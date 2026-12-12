@@ -50,6 +50,11 @@ describe('꾸미기 아이템 — 실제 이정표로만 해금, 장착은 최�
     expect(open).toEqual(['star-lamp', 'ribbon-cushion', 'flower-pot'])
     expect(decorationStates(growth({ known: 25 })).find(state => state.decoration.id === 'rainbow-mat')?.left).toBe(5)
   })
+  it('리본 방석은 누적 논 날로 열려 주가 바뀌어도 다시 잠기지 않는다', () => {
+    const g = { ...growth({ days: 0 }), playDays: 5 }
+    expect(decorationStates(g).find(state => state.decoration.id === 'ribbon-cushion')?.unlocked).toBe(true)
+    expect(cleanEquipped(['ribbon-cushion'], g)).toEqual(['ribbon-cushion'])
+  })
   it('저장값에서 잠긴·모르는·중복 아이템을 뺀다', () => {
     expect(cleanEquipped(['star-lamp', 'crown', 'nope', 'star-lamp'], growth({ known: 12 }))).toEqual(['star-lamp'])
   })

@@ -6,6 +6,7 @@ import type { PlayGrowth, Skill } from './growth'
 
 export type DecorationId = 'star-lamp' | 'ribbon-cushion' | 'flower-pot' | 'note-mobile' | 'mic-flag' | 'pencil-fence' | 'rainbow-mat' | 'book-tower' | 'moon-bell' | 'star-cape' | 'crown' | 'treasure'
 
+/** 해금 조건은 모두 누적값(쉬어도 줄지 않음) — 한 번 열린 아이템은 다시 잠기지 않는다 */
 type Rule = { kind: 'words'; at: number } | { kind: 'skill'; skill: Skill; at: number } | { kind: 'days'; at: number }
 
 /** 등급: 해금 문턱이 높을수록 높은 등급 — 1 보통 · 2 반짝 · 3 빛나는 · 4 전설 */
@@ -36,14 +37,14 @@ const SKILL_LABEL: Record<Skill, string> = { listen: '듣기', speak: '말하기
 
 function progress(rule: Rule, growth: PlayGrowth): number {
   if (rule.kind === 'words') return growth.words.known
-  if (rule.kind === 'days') return growth.daysThisWeek
+  if (rule.kind === 'days') return growth.playDays ?? growth.daysThisWeek
   return growth.skills[rule.skill].total
 }
 
 /** 해금 조건 문장 */
 export function ruleText(rule: Rule): string {
   if (rule.kind === 'words') return `낱말 ${rule.at}개 기억하기`
-  if (rule.kind === 'days') return `한 주에 ${rule.at}일 놀기`
+  if (rule.kind === 'days') return `${rule.at}일 놀기`
   return `${SKILL_LABEL[rule.skill]} ${rule.at}번`
 }
 

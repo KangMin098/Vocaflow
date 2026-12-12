@@ -11,6 +11,7 @@ import { nextSpecies, speciesArt, speciesForLevel } from '@/lib/play-content/tre
 import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_AT, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
+import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { CompanionBook, CompanionPet, useCompanions, WeeklyBox, DayStampBook } from './PlayCompanions'
 import type { CompanionState } from '@/lib/play-content/companions'
 import type { DecorationId } from '@/lib/play-content/decorations'
@@ -280,9 +281,12 @@ export function GrowthCelebration({ childId, growth, levelOrder }: { childId: st
     const marks = growthMarks(growth)
     const found = growthCelebrations(readSeen(childId), marks)
     writeSeen(childId, marks)
-    if (found.skills.length || found.words) { setParty(found); sfx('grow') }
+    if (found.skills.length || found.words) setParty(found)
   }, [childId, growth])
-  if (!party) return null
+  // 다른 큰 연출(동료 진화·도장)과 겹치면 차례표에서 가장 먼저(0) 보여 준다
+  const turn = useCelebrationTurn('growth-party', party !== null, 0)
+  useEffect(() => { if (turn) sfx('grow') }, [turn])
+  if (!party || !turn) return null
   const lines = [...party.skills.map(skill => `${SKILL_VIEW[skill].label} 가지가 ${skillStage(skill, growth).stage}단계 「${STAGE_NAMES[skillStage(skill, growth).stage - 1]}」로 자랐어요!`), ...(party.words ? [`영어 낱말 ${party.words}개를 넘었어요! 금빛 열매가 열렸어요.`] : [])]
   return <div className="play-growth-party" role="dialog" aria-modal="false" aria-label="성장 축하">
     <span className="play-growth-party-rays" aria-hidden="true" />
