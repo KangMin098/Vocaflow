@@ -18,10 +18,10 @@ export interface TreeSpecies {
 
 export const TREE_SPECIES: readonly TreeSpecies[] = [
   { id: 'apple', level: 1, name: '사과나무', petal: '#ff9ec4', fruit: '#e8483b', glow: '#8fe36a', hasArt: true },
-  { id: 'cherry', level: 2, name: '벚나무', petal: '#ffc4dd', fruit: '#d61f5b', glow: '#ff9ec4', hasArt: false },
-  { id: 'maple', level: 3, name: '단풍나무', petal: '#ff8a1f', fruit: '#c8321c', glow: '#ffb347', hasArt: false },
-  { id: 'orange', level: 4, name: '귤나무', petal: '#fff3b0', fruit: '#ff9a1f', glow: '#ffd23f', hasArt: false },
-  { id: 'rainbow', level: 5, name: '무지개나무', petal: '#b8a4ff', fruit: '#5ec8ff', glow: '#c77dff', hasArt: false },
+  { id: 'cherry', level: 2, name: '벚나무', petal: '#ffc4dd', fruit: '#d61f5b', glow: '#ff9ec4', hasArt: true },
+  { id: 'maple', level: 3, name: '단풍나무', petal: '#ff8a1f', fruit: '#c8321c', glow: '#ffb347', hasArt: true },
+  { id: 'orange', level: 4, name: '귤나무', petal: '#fff3b0', fruit: '#ff9a1f', glow: '#ffd23f', hasArt: true },
+  { id: 'rainbow', level: 5, name: '무지개나무', petal: '#b8a4ff', fruit: '#5ec8ff', glow: '#c77dff', hasArt: true },
 ]
 
 /** 코스 레벨 → 나무 종. 레벨을 모르면 첫 종, 마지막 레벨을 넘으면 마지막 종. */
@@ -37,5 +37,5 @@ export function nextSpecies(species: TreeSpecies): TreeSpecies | null {
 
 /** 종·단계별 그림 경로 — 전용 원화가 없는 종은 기본 그림을 쓴다 */
 export function speciesArt(species: TreeSpecies, stage: number): string {
-  return species.hasArt && species.id !== 'apple' ? `/kids/tree-${species.id}-${stage}.webp` : `/kids/tree-stage-${stage}.webp`
+  return species.hasArt ? `/kids/tree-${species.id}-${stage}.webp` : `/kids/tree-stage-${stage}.webp`
 }

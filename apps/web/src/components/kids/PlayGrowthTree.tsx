@@ -39,7 +39,7 @@ export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGr
   const suggest = nextSkillToGrow(growth)
   const goalMet = growth.daysThisWeek >= WEEKLY_DAY_GOAL
   return <section className="play-growth" aria-labelledby="play-growth-title">
-    {childId && <GrowthCelebration childId={childId} growth={growth} />}
+    {childId && <GrowthCelebration childId={childId} growth={growth} levelOrder={levelOrder} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
     <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} />
     <details className="play-growth-more">
@@ -118,7 +118,7 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
       <span className="play-tree-hill" aria-hidden="true"><i /><i /><i /><i /><i /></span>
       <span className="play-tree-fireflies" aria-hidden="true">{Array.from({ length: 14 }, (_, index) => <i key={index} style={{ '--ff-x': `${6 + ((index * 37) % 88)}%`, '--ff-y': `${6 + ((index * 53) % 66)}%`, '--ff-d': `${-(index % 7) * 0.6}s` } as React.CSSProperties} />)}</span>
       <span className="play-tree-petals" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <i key={index} style={{ '--pt-x': `${14 + index * 14}%`, '--pt-d': `${-index * 1.1}s` } as React.CSSProperties} />)}</span>
-      {grewToday && <PlayBurst big pieces={18} />}
+      {watered && <PlayBurst big pieces={18} />}
       <button type="button" className="play-tree-tap" data-shake={shake || undefined} aria-label={`${species.name} ${stage}단계 ${STAGE_NAMES[stage - 1]}. 눌러서 흔들어 봐요`} onClick={() => setShake(count => count + 1)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="play-growth-stage-now" src={speciesArt(species, stage)} alt="" draggable={false} />
@@ -153,7 +153,7 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
     <ol className="play-growth-stage-path" aria-label="나무가 자라는 다섯 단계" style={{ '--path-fill': `${fill}%` } as React.CSSProperties}>
       {STAGE_NAMES.map((name, index) => <li key={name} data-state={index + 1 < stage ? 'done' : index + 1 === stage ? 'now' : 'next'} aria-current={index + 1 === stage ? 'step' : undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/kids/tree-stage-${index + 1}.webp`} alt="" aria-hidden="true" draggable={false} /><span>{name}</span>
+        <img src={speciesArt(species, index + 1)} alt="" aria-hidden="true" draggable={false} /><span>{name}</span>
       </li>)}
     </ol>
   </div>
@@ -222,7 +222,7 @@ function readSeen(childId: string) { try { const raw = localStorage.getItem(seen
 function writeSeen(childId: string, value: unknown) { try { localStorage.setItem(seenKey(childId), JSON.stringify(value)) } catch { /* 저장 못 하면 다음에 다시 축하할 뿐 */ } }
 
 /** 단계가 오르거나 낱말 이정표를 넘은 첫 순간에 한 번 축하한다(기기에 본 단계 기억 · 처음 보는 아이는 기준만 잡음). */
-export function GrowthCelebration({ childId, growth }: { childId: string; growth: PlayGrowth }) {
+export function GrowthCelebration({ childId, growth, levelOrder }: { childId: string; growth: PlayGrowth; levelOrder?: number | null }) {
   const [party, setParty] = useState<{ skills: Skill[]; words: number | null } | null>(null)
   useEffect(() => {
     const marks = growthMarks(growth)
@@ -236,7 +236,7 @@ export function GrowthCelebration({ childId, growth }: { childId: string; growth
     <span className="play-growth-party-rays" aria-hidden="true" />
     <PlayBurst big pieces={22} />
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className="play-growth-party-tree" src={`/kids/tree-stage-${treeStage(growth)}.webp`} alt="" aria-hidden="true" draggable={false} />
+    <img className="play-growth-party-tree" src={speciesArt(speciesForLevel(levelOrder), treeStage(growth))} alt="" aria-hidden="true" draggable={false} />
     <PartyPopper size={48} aria-hidden />
     <ul>{lines.map(line => <li key={line}>{line}</li>)}</ul>
     <button type="button" className="kids-button" onClick={() => setParty(null)}>좋아요!</button>

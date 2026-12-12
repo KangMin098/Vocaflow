@@ -1392,3 +1392,16 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .kids-root .play-tree-live[data-species=rainbow] .play-growth-stage-now{animation-name:play-tree-breathe,play-tree-rainbow;animation-duration:3.2s,8s;animation-iteration-count:infinite;animation-timing-function:ease-in-out,linear}
 @keyframes play-tree-rainbow{to{filter:hue-rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.kids-root .play-tree-live[data-species=rainbow] .play-growth-stage-now{animation:none;filter:hue-rotate(160deg)}}
+
+/* 비교 우위 80 — 종별 평면 원화(상대 크기 보존)·색 변환 제거 */
+.kids-root .play-tree-live[data-species] .play-growth-stage-now{filter:none}
+.kids-root .play-tree-live[data-species=rainbow] .play-growth-stage-now{animation-name:play-tree-breathe;animation-duration:3.2s}
+.kids-root .play-tree-tap .play-growth-stage-now{height:clamp(240px,30vw,320px);width:auto;transform-origin:50% 100%}
+/* 비교 우위 80b — 이름표 위치·어린 단계 확대(작은 새싹이 장면에서 사라지지 않게) */
+.kids-root .play-tree-species{left:auto;top:auto;right:16px;bottom:14px;align-items:flex-end}
+.kids-root .play-tree-live[data-stage="1"] .play-tree-tap .play-growth-stage-now,.kids-root .play-tree-live[data-stage="2"] .play-tree-tap .play-growth-stage-now{height:clamp(420px,46vw,520px)}
+.kids-root .play-tree-live[data-stage="3"] .play-tree-tap .play-growth-stage-now{height:clamp(320px,36vw,400px)}
+.kids-root .play-tree-tap{max-height:100%;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.kids-root .play-tree-live[data-stage] .play-tree-tap .play-growth-stage-now{height:clamp(240px,30vw,320px)}
+.kids-root .play-tree-live[data-stage="1"] .play-tree-tap .play-growth-stage-now,.kids-root .play-tree-live[data-stage="2"] .play-tree-tap .play-growth-stage-now{scale:1.7}
+.kids-root .play-tree-live[data-stage="3"] .play-tree-tap .play-growth-stage-now{scale:1.25}
