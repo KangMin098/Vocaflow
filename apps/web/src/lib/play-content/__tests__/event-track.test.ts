@@ -1,12 +1,17 @@
 // apps/web/src/lib/play-content/__tests__/event-track.test.ts
 import { describe, expect, it } from 'vitest'
-import { cleanShopLog, cleanTrackClaims, migrateTrackKey, nextTierGap, SHOP_DECOR_POOL, SHOP_PRICES, shopKey, stampShop, seasonStamps, rewardLabel, SEASON_EVENTS, seasonCalendar, seasonDaysInWeek, trackCoins, trackKey, trackState, trackThresholds, weekTrack } from '../seasons'
+import {
+  cleanShopLog, cleanStickerLog, cleanTrackClaims, isFestival, isStickerSlot, migrateTrackKey, nextTierGap, SEASON_STICKERS, SHOP_DECOR_POOL, SHOP_PRICES, shopKey, stampShop, seasonStamps,
+  rewardLabel, SEASON_EVENTS, seasonCalendar, seasonDaysInWeek, seasonView, stickerAlbum, stickerKey, trackCoins, trackKey, trackState, trackThresholds, weekTrack, type WeekLog,
+} from '../seasons'
 import { DECORATIONS } from '../decorations'
+import type { PlayGrowth } from '../growth'
 
 const decor = new Map(DECORATIONS.map(item => [item.id, item]))
 const ev = (id: string) => SEASON_EVENTS.find(event => event.id === id)!
 const spring = ev('spring')
 const winter = ev('winter')
+const s = (week: number) => ({ total: week, today: 0, week })
 
 describe('주간 보상 길 — 주마다 5단, 1·2단은 놀이 횟수 · 3·4·5단은 논 날로 열리고 받은 것은 남는다', () => {
   it('횟수 문턱(짧은 주용)은 1번에서 시작해 목표에서 끝나며 단마다 커진다', () => {
@@ -192,5 +197,116 @@ describe('도장 교환소 — 모은 시즌 도장을 정해진 가격으로 �
     const saved = [shopKey('winter', 2026, 'title'), shopKey('winter', 2026, 'title'), 'shop:winter:2026:decor:star-lamp', 'shop:nope:2026:title', 'shop:winter:2026:hat', shopKey('winter', 2026, 'decor', 'moon-bell'), shopKey('winter', 2026, 'decor', 'crown'), 3]
     expect(cleanShopLog(saved)).toEqual([shopKey('winter', 2026, 'title'), shopKey('winter', 2026, 'decor', 'moon-bell')])
     expect(cleanShopLog('x')).toEqual([])
+  })
+})
+
+describe('시즌 스티커 앨범 — 2주부터 1·3단은 스티커, 금화는 기본표보다 늘지 않는다', () => {
+  const NOW = new Date('2027-01-13T10:00:00') // 겨울 7주째
+  const g = (): PlayGrowth => ({ skills: { listen: s(0), speak: s(0), read: s(0), write: s(0) }, words: { known: 0, met: 0, next: 10, previous: 0 }, listening: { week: null, lastWeek: null }, daysThisWeek: 0 })
+  const full = { plays: 9, speak: 5, read: 3, days: 4 }
+  /** 시즌 모든 주를 꽉 채운 기기 기록 */
+  const fullLog = (starts: number[]): WeekLog => Object.fromEntries(starts.map(start => [String(start), full]))
+  /** 그 주 수요일 낮(날짜 칸 → 지역 시각) */
+  const at = (day: number) => { const utc = new Date(day * 86_400_000); return new Date(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate() + 2, 12) }
+
+  it('스티커는 계절 12장 · 축제 4장, 영어 이름이 있고 한 시즌 안에서 겹치지 않는다', () => {
+    for (const event of SEASON_EVENTS) {
+      const list = SEASON_STICKERS[event.id]
+      expect(list.length).toBe(isFestival(event) ? 4 : 12)
+      expect(new Set(list.map(sticker => sticker.en)).size).toBe(list.length)
+      for (const sticker of list) expect(sticker.en).toMatch(/^[a-z][a-z ]*$/)
+    }
+    expect(isStickerSlot(1, 1)).toBe(false)
+    expect([1, 2, 3, 4, 5, 6].filter(tier => isStickerSlot(2, tier))).toEqual([1, 3])
+  })
+
+  it('받을 수 있는 순서(닿은 단 → 이번 주 → 다음 주)로 아직 없는 스티커를 미리 보이고, 지나간 주의 못 닿은 단은 잡아 두지 않는다', () => {
+    const cal = seasonCalendar(winter, NOW)!
+    // 6주만 기록이 있다(2~5주는 기록 없음 = 못 닿음)
+    const log: WeekLog = { [String(cal.weekStarts[5])]: full }
+    const view = seasonView(winter, g(), [], [], log, NOW, [])!
+    expect(view.album).toMatchObject({ size: 12, collected: [], complete: false })
+    const reward = (week: number, tier: number) => view.weeks[week - 1].tiers[tier - 1].reward
+    expect(reward(6, 1)).toEqual({ kind: 'sticker', index: 0 })
+    expect(reward(6, 3)).toEqual({ kind: 'sticker', index: 1 })
+    expect(reward(7, 1)).toEqual({ kind: 'sticker', index: 2 })
+    expect(reward(7, 3)).toEqual({ kind: 'sticker', index: 3 })
+    expect(reward(8, 1)).toEqual({ kind: 'sticker', index: 4 })
+    expect(reward(3, 1)).toEqual({ kind: 'sticker', index: null })
+    expect(reward(1, 1)).toEqual({ kind: 'coins', amount: 5 })
+    expect(view.weeks[5].tiers[0].key).toBe(stickerKey('winter', 2026, 6, 1, 0))
+    expect(view.weeks[5].waiting).toBe(6)
+    expect(rewardLabel(winter, reward(6, 1), id => decor.get(id)!.name)).toBe('눈송이 스티커')
+    expect(rewardLabel(winter, reward(3, 1), id => decor.get(id)!.name)).toBe('시즌 스티커')
+  })
+
+  it('붙인 스티커는 받음 · 이미 금화로 받은 단은 금화 그대로(하위 호환) · 스티커 기록은 금화에 들어가지 않는다', () => {
+    const cal = seasonCalendar(winter, NOW)!
+    const log: WeekLog = { [String(cal.weekStarts[5])]: full }
+    const stickers = [stickerKey('winter', 2026, 6, 1, 0)]
+    const claims = [trackKey('winter', 2026, 6, 3)] // 예전에 금화 3으로 받은 단
+    const view = seasonView(winter, g(), claims, [], log, NOW, stickers)!
+    const w6 = view.weeks[5]
+    expect(w6.tiers[0]).toMatchObject({ reward: { kind: 'sticker', index: 0 }, claimed: true, key: stickers[0] })
+    expect(w6.tiers[2]).toMatchObject({ reward: { kind: 'coins', amount: 3 }, claimed: true })
+    expect(view.album.collected).toEqual([0])
+    // 다음 미리 보기는 1번부터
+    expect(view.weeks[6].tiers[0].reward).toEqual({ kind: 'sticker', index: 1 })
+    expect(trackCoins([...claims, ...stickers])).toBe(3)
+  })
+
+  it('앨범을 다 채우면 1·3단은 기본표 금화(2·3)로 돌아간다', () => {
+    const stickers = Array.from({ length: 12 }, (_, index) => stickerKey('winter', 2026, 2 + Math.floor(index / 2), index % 2 ? 3 : 1, index))
+    const view = seasonView(winter, g(), [], [], {}, NOW, stickers)!
+    expect(view.album).toMatchObject({ size: 12, complete: true })
+    // 7주 1·3단은 붙인 스티커 · 8주(다음 주 미리 보기)부터 금화
+    expect(view.weeks[6].tiers[0]).toMatchObject({ reward: { kind: 'sticker', index: 10 }, claimed: true })
+    expect(view.weeks[7].tiers[0].reward).toEqual({ kind: 'coins', amount: 2 })
+    expect(view.weeks[7].tiers[2].reward).toEqual({ kind: 'coins', amount: 3 })
+    expect(view.weeks[7].tiers[0].key).toBe(trackKey('winter', 2026, 8, 1))
+  })
+
+  it('스티커 기록 정리: 바른 키만, 한 단에 하나 · 한 스티커는 한 번', () => {
+    const saved = [
+      stickerKey('winter', 2026, 2, 1, 0), stickerKey('winter', 2026, 2, 1, 1), stickerKey('winter', 2026, 3, 1, 0), stickerKey('winter', 2026, 3, 3, 1),
+      'sticker:winter:2026:w1:1:2', 'sticker:winter:2026:w2:2:2', 'sticker:winter:2026:w2:3:12', 'sticker:nope:2026:w2:3:1', 7, stickerKey('winter', 2027, 2, 1, 0),
+    ]
+    expect(cleanStickerLog(saved)).toEqual([stickerKey('winter', 2026, 2, 1, 0), stickerKey('winter', 2026, 3, 3, 1), stickerKey('winter', 2027, 2, 1, 0)])
+    expect(cleanStickerLog('x')).toEqual([])
+    // 앨범 칸은 그 시즌 스티커 단 수를 넘지 않는다(짧은 축제도 다 채울 수 있다)
+    expect(stickerAlbum(ev('pumpkin'), 2026, 2, []).size).toBe(2)
+    expect(stickerAlbum(ev('holiday'), 2026, 3, []).size).toBe(4)
+    expect(stickerAlbum(ev('holiday'), 2026, 1, []).size).toBe(0)
+  })
+
+  it('금화 전후: 한 시즌을 꽉 채워 받아도 예전보다 적다(겨울 150 → 120 · 겨울 별빛 축제 50 → 40) · 도장은 그대로', () => {
+    const play = (event: typeof winter, start: Date) => {
+      const cal = seasonCalendar(event, start)!
+      const log = fullLog(cal.weekStarts)
+      const claims: string[] = []
+      const stickers: string[] = []
+      for (const weekStart of cal.weekStarts) {
+        const view = seasonView(event, g(), claims, [], log, at(weekStart), stickers)!
+        const week = view.weeks.find(entry => entry.current)!
+        for (const tier of week.tiers) {
+          if (!tier.reached || tier.claimed) continue
+          if (tier.reward.kind === 'sticker') stickers.push(tier.key)
+          else claims.push(tier.key)
+        }
+        if (week.bonus.reached && !week.bonus.claimed) claims.push(week.bonus.key)
+      }
+      // 예전 금화: 1주 5 + 10 + 보너스 15, 2주부터 주마다 2 + 3 + 보너스 5
+      const before = 30 + (cal.weeks - 1) * 10
+      return { coins: trackCoins(claims), before, album: stickerAlbum(event, cal.year, cal.weeks, stickers), stamps: seasonStamps(event, cal.year, claims) }
+    }
+    const w = play(winter, new Date('2026-12-02T12:00:00'))
+    expect(w.before).toBe(150)
+    expect(w.coins).toBe(120)
+    expect(w.album).toMatchObject({ size: 12, complete: true })
+    expect(w.stamps).toBe(2 + 12 * 5)
+    const h = play(ev('holiday'), new Date('2026-12-16T12:00:00'))
+    expect(h.before).toBe(50)
+    expect(h.coins).toBe(40)
+    expect(h.album).toMatchObject({ size: 4, complete: true })
   })
 })

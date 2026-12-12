@@ -108,8 +108,11 @@ export function rollTo(x: number): number { return clamp(x, 0.2, 0.92) }
 export function rollStep(x: number, step: 1 | -1): number { return rollTo(x + step * 0.14) }
 /** 굴러간 거리만큼 도는 각도(도) — 둘레 비율로 계산해 미끄러지지 않게 보인다 */
 export function yarnSpin(x: number): number { return Math.round((x - YARN_START) * 1080) }
-/** 끝까지 굴렸는지 */
-export function rolledOut(x: number): boolean { return x >= YARN_END }
+/** 털실 목표선(가로 비율) — 영어 지시가 「멀리」면 끝, 「조금」이면 가운데 */
+export const YARN_NEAR = 0.62
+export function yarnGoal(target: ThrowPower | undefined): number { return target === 'near' ? YARN_NEAR : YARN_END }
+/** 목표선까지 굴렸는지(기본: 끝) */
+export function rolledOut(x: number, goal: number = YARN_END): boolean { return x >= goal }
 /** 동료가 털실 뒤를 쫓는 자리 */
 export function chaserX(yarnX: number): number { return clamp(yarnX - 0.16, PET_HOME.x, 0.78) }
 
@@ -149,6 +152,54 @@ export function starHit(point: Point, lit: readonly boolean[], aspect = 1, radiu
 export function nextStar(lit: readonly boolean[]): number | null {
   const index = STAR_POINTS.findIndex((_, i) => !lit[i])
   return index < 0 ? null : index
+}
+
+// 장난감 놀이 영어 지시 ─────────────────────────
+
+/** 한 차례 시작에 동료가 영어로 하는 지시 한 줄(소리로도 들려준다). target 은 공·털실의 목표 거리 */
+export interface ToyOrder extends Phrase { target?: ThrowPower }
+
+/** 놀이마다 지시 — 차례 번호로만 고른다(무작위 없음). 공·털실은 지시에 따라 목표 거리가 바뀐다 */
+export const TOY_ORDERS: Record<ToyId, readonly ToyOrder[]> = {
+  ball: [
+    { en: 'Throw it far!', ko: '멀리 던져!', target: 'far' },
+    { en: 'Throw it near me!', ko: '나한테 가까이 던져!', target: 'near' },
+    { en: 'Throw it to the middle!', ko: '가운데로 던져!', target: 'mid' },
+  ],
+  yarn: [
+    { en: 'Roll it far!', ko: '멀리 굴려!', target: 'far' },
+    { en: 'Roll it a little!', ko: '조금만 굴려!', target: 'near' },
+    { en: 'Roll it all the way!', ko: '끝까지 굴려!', target: 'far' },
+  ],
+  duck: [
+    { en: 'Put the duck in the water!', ko: '오리를 물에 넣어!' },
+    { en: 'Make the duck quack!', ko: '오리를 꽥 울려!' },
+  ],
+  wand: [
+    { en: 'Touch all the stars!', ko: '별을 모두 만져!' },
+    { en: 'Make a big star!', ko: '큰 별을 만들어!' },
+  ],
+}
+
+/**
+ * round 번째 차례(0부터)의 지시. 오리는 물에 넣기 전이면 「물에 넣어」, 뜬 뒤면 「꽥 울려」.
+ * 나머지는 차례 번호를 지시 수로 나눈 나머지 — 같은 판에서 같은 지시가 이어지지 않는다.
+ */
+export function toyOrder(toy: ToyId, round: number, floating = false): ToyOrder {
+  const orders = TOY_ORDERS[toy]
+  if (toy === 'duck') return floating ? orders[1] : orders[0]
+  const safe = Number.isInteger(round) && round >= 0 ? round : 0
+  return orders[safe % orders.length]
+}
+
+/** 지시한 거리에 맞게 던졌는지(맞으면 동료가 한 마디 더 칭찬 — 안 맞아도 잃는 것은 없다) */
+export function matchesOrder(order: ToyOrder, power: ThrowPower): boolean { return !!order.target && order.target === power }
+
+/** 지시대로 던졌을 때 동료의 칭찬 */
+export const ORDER_PRAISE: Record<ThrowPower, Phrase> = {
+  far: { en: 'Wow, so far!', ko: '와, 정말 멀리!' },
+  near: { en: 'Yes, near me!', ko: '맞아, 가까이!' },
+  mid: { en: 'Yes, the middle!', ko: '맞아, 가운데!' },
 }
 
 // ── 영어로 부르기(명령 카드) ───────────────────────────────

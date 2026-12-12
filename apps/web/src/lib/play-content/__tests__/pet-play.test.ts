@@ -4,7 +4,8 @@ import { CARE_ITEMS } from '../pet-care'
 import { COMPANIONS } from '../companions'
 import {
   BALL_HOME, chaserX, clampPoint, COMMAND_WORDS, commandsFor, FAVOURITE_PHRASE, FETCH_STEPS, heardCommand, inZone, isHeard, isSnack, isToy, landingFor, listenTarget, nextPower, nextStar,
-  PET_HOME, rolledOut, rollStep, rollTo, SNACK_PHRASES, snackPhrase, spokenWords, STAR_POINTS, starHit, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, TUB, YARN_END, YARN_START, yarnSpin,
+  matchesOrder, ORDER_PRAISE, PET_HOME, rolledOut, rollStep, rollTo, SNACK_PHRASES, snackPhrase, spokenWords, STAR_POINTS, starHit, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_ORDERS, TOY_SESSION_MS, toyOrder, TUB,
+  YARN_END, YARN_NEAR, YARN_START, yarnGoal, yarnSpin, type ToyId,
 } from '../pet-play'
 
 describe('간식·장난감 구분과 영어 한 마디', () => {
@@ -78,6 +79,51 @@ describe('털실 굴리기', () => {
     expect(chaserX(0.2)).toBe(PET_HOME.x)
     expect(chaserX(0.92)).toBeLessThanOrEqual(0.78)
     expect(rollTo(5)).toBe(0.92)
+  })
+})
+
+describe('장난감 놀이 영어 지시', () => {
+  const toys: ToyId[] = ['ball', 'yarn', 'duck', 'wand']
+  it('놀이마다 짧은 영어 지시와 한국어 뜻이 있다(이모지 없음)', () => {
+    for (const toy of toys) {
+      expect(TOY_ORDERS[toy].length).toBeGreaterThanOrEqual(2)
+      for (const order of TOY_ORDERS[toy]) {
+        expect(order.en).toMatch(/^[A-Za-z ,.!?']+$/)
+        expect(order.en.split(' ').length).toBeLessThanOrEqual(6)
+        expect(order.ko).toMatch(/[가-힣]/)
+      }
+    }
+    for (const praise of Object.values(ORDER_PRAISE)) expect(praise.en).toMatch(/^[A-Za-z ,.!?']+$/)
+  })
+  it('지시는 차례 번호로만 정하고, 한 판 안에서 바로 앞 차례와 같은 지시가 이어지지 않는다', () => {
+    for (const toy of ['ball', 'yarn', 'wand'] as const) {
+      expect(toyOrder(toy, 4)).toBe(toyOrder(toy, 4))
+      for (let round = 1; round < TOY_GAMES[toy].rounds; round += 1) expect(toyOrder(toy, round).en).not.toBe(toyOrder(toy, round - 1).en)
+    }
+    expect(toyOrder('ball', Number.NaN)).toBe(toyOrder('ball', 0))
+    expect(toyOrder('ball', -2)).toBe(toyOrder('ball', 0))
+  })
+  it('공: 지시마다 목표 거리가 다르고, 한 판(3번) 동안 먼·가까운·가운데가 한 번씩', () => {
+    const targets = Array.from({ length: TOY_GAMES.ball.rounds }, (_, round) => toyOrder('ball', round).target)
+    expect(new Set(targets)).toEqual(new Set(['far', 'near', 'mid']))
+    const far = toyOrder('ball', 0)
+    expect(far.en).toBe('Throw it far!')
+    expect(matchesOrder(far, 'far')).toBe(true)
+    expect(matchesOrder(far, 'near')).toBe(false)
+    expect(matchesOrder(TOY_ORDERS.duck[0], 'far')).toBe(false)
+  })
+  it('털실: 「조금」 지시면 가운데 선, 「멀리」 지시면 끝 선까지 굴려야 성공', () => {
+    const near = TOY_ORDERS.yarn.find(order => order.target === 'near')!
+    const far = TOY_ORDERS.yarn.find(order => order.target === 'far')!
+    expect(yarnGoal(near.target)).toBe(YARN_NEAR)
+    expect(yarnGoal(far.target)).toBe(YARN_END)
+    expect(YARN_NEAR).toBeGreaterThan(YARN_START)
+    expect(rolledOut(0.7, yarnGoal('near'))).toBe(true)
+    expect(rolledOut(0.7, yarnGoal('far'))).toBe(false)
+  })
+  it('오리: 물에 넣기 전에는 「물에 넣어」, 뜬 뒤에는 「꽥 울려」', () => {
+    expect(toyOrder('duck', 0, false).en).toMatch(/water/)
+    expect(toyOrder('duck', 1, true).en).toMatch(/quack/)
   })
 })
 

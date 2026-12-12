@@ -3,13 +3,17 @@
 // 낱말 목록(knownWords)이 주어지면 그 낱말만 칸에 놓고, 없으면 기억한 낱말 수를 전시실 순서대로 누적 문턱으로 나눈다.
 // - 주제 전시실 10개: 앱이 실제로 가르치는 낱말(PLAY_WORDS) 전부를 뜻 묶음으로 나눈다. 앞 7개 전시실의 기존 낱말 순서는
 //   그대로 두고 뒤에만 붙인다 — 기기에 남은 본 칸 기록(`animal:3` 같은 id)이 같은 낱말을 가리킨다.
-// - 새 낱말관: 주제 전시실 밖에서 기억한 낱말(다른 꾸러미 코스 낱말)을 가나다순으로 48칸씩 담는다.
-//   전체 칸 수는 초등 누계 권장 어휘(WORD_MILESTONES 끝, 600) 이상이 되도록 정한다.
+// - 표본실(새 낱말관): 주제 전시실 밖에서 기억한 낱말(다른 꾸러미 코스 낱말)을 분류표(SPECIMEN_TOPICS)의 대분류별
+//   표본실(동물 표본실·장소 표본실…)에 담는다. 표본실 칸 수 = 그 분류표 낱말 중 주제 전시실 밖 낱말 수(자료에서 센다).
+//   분류표에 없는 낱말은 「여러 낱말관」에 가나다순으로 놓는다. 여러 낱말관은 박물관 전체가 초등 누계 권장 어휘
+//   (WORD_MILESTONES 끝, 600) 이상이 되는 칸을 기본으로 갖고, 실제 기억 낱말이 그보다 많으면 줄 단위로 늘어난다(버리지 않는다).
 // - 전시실은 단계별로 열린다: 기증 수가 문턱에 닿거나 그 전시실 낱말을 하나라도 기억하면 열린다.
-// - 완성한 전시실: 관장 부엉이 영어 해설(CURATOR_LINES)과 그 전시실 낱말로 듣고 고르는 관람 투어(museumTour, 3문항).
+// - 완성한 전시실: 관장 부엉이 영어 해설(CURATOR_LINES · WING_CURATOR_LINES)과 그 전시실 낱말로 듣고 고르는 관람 투어(museumTour, 3문항).
+// - 기증 의식: 낱말이 새로 「기억」이 되면 관장 부엉이가 낱말 + 영어 한마디(donationSpeech)를 들려준다. 기기·아이마다 낱말당 한 번(museumDonatedKey).
 // 채운 칸 수는 실제 기억 기록을 넘지 않는다(숙달을 지어내지 않는다). 성장에 산입하지 않는다. 시계·난수를 쓰지 않는다.
 import { WORD_GROUPS } from './word-groups'
 import { WORD_MILESTONES, type PlayGrowth } from './growth'
+import { SPECIMEN_TOPICS, topicName, topicWords, type SpecimenTopicId } from './museum-specimen'
 
 const GROUP = Object.fromEntries(WORD_GROUPS.map(group => [group.id, group.words])) as Record<string, readonly string[]>
 
@@ -31,7 +35,8 @@ export const MUSEUM_HALLS = [
 ] as const satisfies readonly ThemedHallDef[]
 
 export type ThemedHallId = (typeof MUSEUM_HALLS)[number]['id']
-export type WingHallId = `wing-${number}`
+export type WingKey = SpecimenTopicId | 'misc'
+export type WingHallId = `wing-${WingKey}`
 export type MuseumHallId = ThemedHallId | WingHallId
 
 /** 기존(7개 전시실 46칸) 크기 — 크기가 그대로인 전시실은 완성 기록 id 도 그대로 쓴다. */
@@ -40,15 +45,37 @@ const LEGACY_SIZE: Readonly<Record<string, number>> = { animal: 8, food: 5, colo
 export const THEMED_TOTAL = MUSEUM_HALLS.reduce((sum, hall) => sum + hall.words.length, 0)
 /** 박물관 목표: 초등 누계 권장 어휘(낱말 사다리 마지막 이정표) */
 export const MUSEUM_GOAL = WORD_MILESTONES[WORD_MILESTONES.length - 1]
-/** 새 낱말관 한 곳의 칸 수(3·4·6·8열로 나누어떨어진다) */
-export const WING_SIZE = 48
-export const WING_COUNT = Math.max(1, Math.ceil((MUSEUM_GOAL - THEMED_TOTAL) / WING_SIZE))
-export const MUSEUM_TOTAL = THEMED_TOTAL + WING_COUNT * WING_SIZE
-/** 새 낱말관 k 는 앞 칸이 거의 찰 때 미리 열린다(문턱 방식에서 다음 방이 보이도록 한 줄 앞에서). */
-const wingUnlockAt = (k: number) => THEMED_TOTAL - 12 + WING_SIZE * (k - 1)
+/** 표본실 줄 단위: 세로 4열·가로 6열 모두 나누어떨어지는 수(여러 낱말관이 이 단위로 늘어난다) */
+export const WING_ROW = 12
 
 const THEMED_WORDS = new Set<string>(MUSEUM_HALLS.flatMap(hall => [...hall.words]))
 const WORD_SHAPE = /^[a-z][a-z' -]*$/
+
+/** 표본실 이름: 대분류 이름 + 표본실(「때」는 뜻이 갈려 「날·시간」으로 부른다) */
+const WING_NAME_OVERRIDE: Partial<Record<SpecimenTopicId, string>> = { time: '날·시간 표본실' }
+export const MISC_WING_NAME = '여러 낱말관'
+
+/** 분류 표본실: 분류표 차례대로, 주제 전시실 밖 낱말만(칸 수는 자료에서 센다). 낱말이 없는 분류는 표본실을 만들지 않는다. */
+export const TOPIC_WINGS: readonly { id: WingHallId; topic: SpecimenTopicId; name: string; words: readonly string[] }[] = SPECIMEN_TOPICS
+  .map(topic => ({ id: `wing-${topic.id}` as WingHallId, topic: topic.id, name: WING_NAME_OVERRIDE[topic.id] ?? `${topicName(topic.id)} 표본실`, words: topicWords(topic.id).filter(word => !THEMED_WORDS.has(word)) }))
+  .filter(wing => wing.words.length > 0)
+const TOPIC_WING_OF = new Map<string, WingHallId>(TOPIC_WINGS.flatMap(wing => wing.words.map(word => [word, wing.id] as const)))
+export const TOPIC_WING_TOTAL = TOPIC_WINGS.reduce((sum, wing) => sum + wing.words.length, 0)
+/** 여러 낱말관 기본 칸 수: 박물관 전체가 목표(600) 이상이 되도록, 줄 단위로 올림(최소 한 줄) */
+export const MISC_BASE = Math.max(WING_ROW, Math.ceil((MUSEUM_GOAL - THEMED_TOTAL - TOPIC_WING_TOTAL) / WING_ROW) * WING_ROW)
+/** 기본 전체 칸 수(여러 낱말관이 늘어나지 않았을 때) */
+export const MUSEUM_TOTAL = THEMED_TOTAL + TOPIC_WING_TOTAL + MISC_BASE
+/** 표본실 수(분류 표본실 + 여러 낱말관) */
+export const WING_COUNT = TOPIC_WINGS.length + 1
+
+/** 이 낱말이 놓일 전시실 id(주제 전시실 → 분류 표본실 → 여러 낱말관). 낱말 꼴이 아니면 null. */
+export function hallOfWord(raw: string): MuseumHallId | null {
+  const word = raw.trim().toLowerCase()
+  if (!WORD_SHAPE.test(word)) return null
+  const themed = MUSEUM_HALLS.find(hall => (hall.words as readonly string[]).includes(word))
+  if (themed) return themed.id
+  return TOPIC_WING_OF.get(word) ?? 'wing-misc'
+}
 
 /** word: 이 칸이 전시하는 낱말. 주제 전시실 빈 칸은 그 낱말의 실루엣, 새 낱말관 빈 칸은 word 가 '' 다. */
 export interface MuseumSlot { id: string; filled: boolean; word: string }
@@ -71,26 +98,36 @@ export function buildMuseum(growth: Pick<PlayGrowth, 'words'>, knownWords?: read
     offset += hall.words.length
     return finishHall(hall.id, hall.name, 'theme', hall.unlockAt, slots)
   })
-  // 새 낱말관: 낱말 방식은 주제 밖 기억 낱말(가나다순)을, 문턱 방식은 주제 칸을 넘는 기억 수를 차례로 놓는다.
-  const extras = set ? [...set].filter(word => !THEMED_WORDS.has(word)).sort() : []
-  const overflow = Math.max(0, known - THEMED_TOTAL)
-  const wings = Array.from({ length: WING_COUNT }, (_, w) => {
-    const k = w + 1
-    const id: WingHallId = `wing-${k}`
-    const slots = Array.from({ length: WING_SIZE }, (_, index): MuseumSlot => {
-      const at = w * WING_SIZE + index
+  // 표본실: 낱말 방식은 주제 밖 기억 낱말을 분류 표본실(분류표 차례) · 여러 낱말관(가나다순)에 채운 칸부터 놓고,
+  // 문턱 방식은 주제 칸을 넘는 기억 수를 표본실 차례대로 켠다(어떤 낱말인지 모르므로 낱말은 비워 둔다).
+  const extras = set ? [...set].filter(word => !THEMED_WORDS.has(word)) : []
+  const misc = extras.filter(word => !TOPIC_WING_OF.has(word)).sort()
+  const defs = [
+    ...TOPIC_WINGS.map(wing => ({ id: wing.id, name: wing.name, size: wing.words.length, words: wing.words.filter(word => set?.has(word)) })),
+    // 여러 낱말관은 기억 낱말이 기본 칸보다 많으면 줄 단위로 늘어난다(기억한 낱말을 버리지 않는다)
+    { id: 'wing-misc' as WingHallId, name: MISC_WING_NAME, size: Math.max(MISC_BASE, Math.ceil(misc.length / WING_ROW) * WING_ROW), words: misc },
+  ]
+  let overflow = Math.max(0, known - THEMED_TOTAL)
+  let unlockAt = THEMED_TOTAL - WING_ROW
+  const wings = defs.map(def => {
+    const slots = Array.from({ length: def.size }, (_, index): MuseumSlot => {
       if (set) {
-        const word = extras[at]
-        // 낱말 id 로 둬서 새 낱말이 앞에 끼어들어도 본 기록이 다른 칸으로 밀리지 않는다
-        return word ? { id: `new:${word}`, filled: true, word } : { id: `${id}:${index}`, filled: false, word: '' }
+        const word = def.words[index]
+        // 낱말 id 로 둬서 새 낱말이 앞에 끼어들거나 표본실이 바뀌어도 본 기록이 다른 칸으로 밀리지 않는다
+        return word ? { id: `new:${word}`, filled: true, word } : { id: `${def.id}:${index}`, filled: false, word: '' }
       }
-      return { id: `${id}:${index}`, filled: at < overflow, word: '' }
+      return { id: `${def.id}:${index}`, filled: index < overflow, word: '' }
     })
-    return finishHall(id, `새 낱말 ${k}관`, 'wing', wingUnlockAt(k), slots)
+    overflow = Math.max(0, overflow - def.size)
+    // 앞 표본실이 거의 찰 때(한 줄 앞에서) 다음 표본실이 보인다
+    const hall = finishHall(def.id, def.name, 'wing', Math.max(0, unlockAt), slots)
+    unlockAt += def.size
+    return hall
   })
   const halls = [...themed, ...wings]
   const donated = halls.reduce((sum, hall) => sum + hall.filled, 0)
-  return { halls, donated, total: MUSEUM_TOTAL, mode: set ? 'words' : 'count' }
+  const total = halls.reduce((sum, hall) => sum + hall.slots.length, 0)
+  return { halls, donated, total, mode: set ? 'words' : 'count' }
 }
 
 /** 채워졌지만 아직 보지 않은 칸 */
@@ -172,7 +209,7 @@ export function balancedColumns(count: number, max: number, min = 3): number {
   return best
 }
 
-/** 새 낱말관은 48칸을 한꺼번에 늘어놓지 않는다: 채운 칸 + 다음 빈 칸이 든 줄까지(열 수의 배수)만 보인다. */
+/** 표본실은 칸을 한꺼번에 늘어놓지 않는다: 채운 칸 + 다음 빈 칸이 든 줄까지(열 수의 배수)만 보인다. */
 export function visibleSlotCount(hall: Pick<MuseumHall, 'kind' | 'filled' | 'slots'>, cols: number): number {
   if (hall.kind === 'theme') return hall.slots.length
   const step = Math.max(1, cols)
@@ -181,7 +218,7 @@ export function visibleSlotCount(hall: Pick<MuseumHall, 'kind' | 'filled' | 'slo
 
 /**
  * 관장 부엉이 해설: 전시실을 완성하면 영어 한 문장(en-US 음성)으로 소개한다. ko 는 화면 도움말(소리로 내지 않는다).
- * 새 낱말관은 모두 같은 해설을 쓴다.
+ * 표본실은 분류마다 해설이 있고(WING_CURATOR_LINES), wing 은 여러 낱말관 해설이다.
  */
 export const CURATOR_LINES: Readonly<Record<ThemedHallId | 'wing', { en: string; ko: string }>> = {
   animal: { en: 'These are animals you know!', ko: '네가 아는 동물들이에요!' },
@@ -197,7 +234,122 @@ export const CURATOR_LINES: Readonly<Record<ThemedHallId | 'wing', { en: string;
   wing: { en: 'Wow, look at all the new words you know!', ko: '새 낱말을 이렇게 많이 알아요!' },
 }
 
-export const curatorLine = (hallId: MuseumHallId) => CURATOR_LINES[(hallId.startsWith('wing-') ? 'wing' : hallId) as ThemedHallId | 'wing']
+/** 표본실 해설(분류마다 한 문장). 여러 낱말관은 CURATOR_LINES.wing 과 같다. */
+export const WING_CURATOR_LINES: Readonly<Record<WingKey, { en: string; ko: string }>> = {
+  animal: { en: 'So many animals came to visit!', ko: '동물 친구들이 이렇게 많이 모였어요!' },
+  food: { en: 'This room smells so good!', ko: '맛있는 냄새가 나는 방이에요!' },
+  place: { en: 'You know so many places to go!', ko: '갈 수 있는 곳을 이렇게 많이 알아요!' },
+  action: { en: 'Look at all the things you can do!', ko: '할 수 있는 일이 이렇게 많아요!' },
+  feeling: { en: 'You can name so many feelings!', ko: '여러 가지 마음을 말할 수 있어요!' },
+  describe: { en: 'You can tell what things are like!', ko: '어떤 모습인지 말할 수 있어요!' },
+  nature: { en: 'The whole outdoors is in this room!', ko: '바깥 자연이 이 방에 다 있어요!' },
+  body: { en: 'You know your body even better now!', ko: '내 몸 낱말을 더 많이 알아요!' },
+  people: { en: 'Say hi to all these people!', ko: '여러 사람에게 인사해요!' },
+  clothes: { en: 'What a great closet you made!', ko: '멋진 옷장을 만들었어요!' },
+  transport: { en: 'Beep beep! You know so many rides!', ko: '탈것을 이렇게 많이 알아요!' },
+  school: { en: 'You are ready for school!', ko: '학교 갈 준비가 됐어요!' },
+  home: { en: 'You know the things in your home!', ko: '집 안 물건 이름을 알아요!' },
+  toy: { en: "Let's play! You know so many games!", ko: '놀이 낱말을 이렇게 많이 알아요!' },
+  time: { en: 'You can talk about days and time!', ko: '날과 시간을 말할 수 있어요!' },
+  misc: CURATOR_LINES.wing,
+}
+
+const wingKey = (hallId: string): WingKey | null => hallId.startsWith('wing-') ? hallId.slice('wing-'.length) as WingKey : null
+
+export const curatorLine = (hallId: MuseumHallId) => {
+  const key = wingKey(hallId)
+  return key ? WING_CURATOR_LINES[key] ?? CURATOR_LINES.wing : CURATOR_LINES[hallId as ThemedHallId]
+}
+
+/**
+ * 기증 한마디: 낱말이 새로 「기억」이 되어 박물관에 들어올 때 관장 부엉이가 낱말 다음에 덧붙이는 영어 한 줄.
+ * 그 낱말이 놓일 전시실(주제 전시실 → 분류 표본실 → 여러 낱말관)로 정한다. ko 는 화면 도움말.
+ */
+const DONATION_EN: Readonly<Record<ThemedHallId | WingHallId, string>> = {
+  animal: 'A new animal for our museum!',
+  food: 'Yummy! New food for our museum!',
+  color: 'A new color for our museum!',
+  action: 'A new move for our museum!',
+  feeling: 'A new feeling for our museum!',
+  family: 'A new family word for our museum!',
+  body: 'A new body word for our museum!',
+  number: 'A new number for our museum!',
+  sky: 'A new sky word for our museum!',
+  thing: 'A new thing for our museum!',
+  'wing-animal': 'Another animal for our museum!',
+  'wing-food': 'More yummy food for our museum!',
+  'wing-place': 'A new place for our museum!',
+  'wing-action': 'Another action word for our museum!',
+  'wing-feeling': 'Another feeling for our museum!',
+  'wing-describe': 'A new describing word for our museum!',
+  'wing-nature': 'Something new from nature!',
+  'wing-body': 'Another body word for our museum!',
+  'wing-people': 'A new person joins our museum!',
+  'wing-clothes': 'Something new to wear!',
+  'wing-transport': 'A new ride for our museum!',
+  'wing-school': 'A new school word for our museum!',
+  'wing-home': 'A new home thing for our museum!',
+  'wing-toy': 'A new toy for our museum!',
+  'wing-time': 'A new time word for our museum!',
+  'wing-misc': 'A new word for our museum!',
+}
+
+const HALL_NAMES = new Map<string, string>([...MUSEUM_HALLS.map(hall => [hall.id, hall.name] as const), ...TOPIC_WINGS.map(wing => [wing.id, wing.name] as const), ['wing-misc', MISC_WING_NAME]])
+
+export function donationLine(word: string): { en: string; ko: string; hall: MuseumHallId } {
+  const hall = hallOfWord(word) ?? 'wing-misc'
+  return { en: DONATION_EN[hall] ?? DONATION_EN['wing-misc'], ko: `${HALL_NAMES.get(hall) ?? MISC_WING_NAME}에 새 진열품이 왔어요`, hall }
+}
+
+/** 기증 의식에 한 번에 보이는 낱말 수(나머지는 「외 n개」) */
+export const DONATION_BATCH = 3
+
+/** 기증 묶음: 앞 max 개만 보이고 나머지는 수로만 알린다 */
+export function donationBatch(words: readonly string[], max = DONATION_BATCH): { shown: string[]; more: number } {
+  const shown = words.slice(0, Math.max(1, max))
+  return { shown, more: Math.max(0, words.length - shown.length) }
+}
+
+/**
+ * 관장 부엉이가 기증 때 하는 말(en-US 한 번에 — speakEnglish 는 앞 소리를 끊으므로 한 문장으로 묶는다).
+ * 한 낱말이면 「낱말! 한마디」, 여럿이면 보이는 낱말을 부르고 전체 수를 말한다.
+ */
+export function donationSpeech(words: readonly string[]): { en: string; ko: string } | null {
+  if (!words.length) return null
+  if (words.length === 1) {
+    const line = donationLine(words[0])
+    return { en: `${words[0]}! ${line.en}`, ko: line.ko }
+  }
+  const { shown, more } = donationBatch(words)
+  return {
+    en: `${shown.join(', ')}${more ? ', and more' : ''}! ${words.length} new words for our museum!`,
+    ko: `새 낱말 ${words.length}개가 박물관에 왔어요`,
+  }
+}
+
+/** 기증 의식을 본 낱말 기록(기기별 · 아이별). 값은 낱말 목록 — parseSeen 으로 읽는다. */
+export const museumDonatedKey = (childId: string) => `everyen-play-museum-donated:${childId}`
+
+/** 박물관에 진열된(채워진) 낱말, 전시실 차례 · 중복 없음 */
+export function museumWords(museum: Museum): string[] {
+  return [...new Set(museum.halls.flatMap(hall => hall.slots.filter(slot => slot.filled && slot.word).map(slot => slot.word)))]
+}
+
+/**
+ * 기증 기록이 아직 없는 기기(이 기능 이전)의 출발점: 예전 「본 칸」 기록이 가리키는 낱말은 이미 본 것으로 친다.
+ * 그래야 업데이트 뒤 처음 열 때 기억 낱말 전부가 한꺼번에 의식으로 쏟아지지 않는다.
+ */
+export function donatedFromSeenSlots(museum: Museum, seenSlots: readonly string[]): string[] {
+  const had = new Set(seenSlots)
+  return [...new Set(museum.halls.flatMap(hall => hall.slots.filter(slot => slot.filled && slot.word && had.has(slot.id)).map(slot => slot.word)))]
+}
+
+/** 새로 「기억」이 되어 처음 들어온 낱말(이 기기에서 아직 의식을 보지 않은 것). 문턱 방식은 실제 낱말을 모르므로 없다. */
+export function newlyDonated(museum: Museum, donated: readonly string[]): string[] {
+  if (museum.mode !== 'words') return []
+  const had = new Set(donated)
+  return museumWords(museum).filter(word => !had.has(word))
+}
 
 export interface TourQuestion { word: string; choices: string[] }
 

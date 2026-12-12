@@ -469,6 +469,84 @@ export function souvenirShelf(album: readonly AlbumCard[]): ShelfPlace[] {
   })
 }
 
+/** 곳마다 기념품 다섯 종을 모두 모으면 받는 배지 이름 */
+export const PLACE_BADGES: Readonly<Record<PlaceId, { name: string; en: string }>> = {
+  'word-forest': { name: '숲 지킴이', en: 'Forest Keeper' },
+  'sound-beach': { name: '바닷가 소리꾼', en: 'Beach Listener' },
+  'story-castle': { name: '성 이야기꾼', en: 'Castle Storyteller' },
+  'letter-mountain': { name: '산 등반가', en: 'Mountain Climber' },
+  'star-sky': { name: '별 관측가', en: 'Star Watcher' },
+  'song-village': { name: '마을 가수', en: 'Village Singer' },
+}
+/** 여섯 곳 배지를 모두 모으면 받는 배지 */
+export const WORLD_BADGE = { name: '세계 탐험가', en: 'World Explorer' } as const
+
+export interface PlaceBadge { place: PlaceId; name: string; en: string; found: number; total: number; earned: boolean }
+export interface ExpeditionBadges { places: PlaceBadge[]; earned: number; world: boolean }
+
+/**
+ * 배지 — 따로 저장하지 않고 앨범(찾은 기록)에서 바로 셈한다. 시장에 판 기념품도 찾은 기록으로 남으므로 배지는 사라지지 않는다.
+ * 곳 배지: 그 곳 기념품 다섯 종을 모두 찾음 · 세계 탐험가: 여섯 곳 배지를 모두 받음.
+ */
+export function expeditionBadges(album: readonly AlbumCard[]): ExpeditionBadges {
+  const places = souvenirShelf(album).map(row => ({ place: row.place, ...PLACE_BADGES[row.place], found: row.found, total: row.total, earned: row.total > 0 && row.found >= row.total }))
+  const earned = places.filter(badge => badge.earned).length
+  return { places, earned, world: earned === places.length }
+}
+
+/** 이번 엽서로 새로 받은 배지(받기 전·뒤 앨범 비교) — 엽서를 받는 순간 축하에 쓴다. */
+export function newBadges(before: readonly AlbumCard[], after: readonly AlbumCard[]): { places: PlaceBadge[]; world: boolean } {
+  const was = expeditionBadges(before)
+  const now = expeditionBadges(after)
+  const had = new Set(was.places.filter(badge => badge.earned).map(badge => badge.place))
+  return { places: now.places.filter(badge => badge.earned && !had.has(badge.place)), world: now.world && !was.world }
+}
+
+/** 장소의 영어 이름 — 엽서 도착 듣기 문제에서 들려준다 */
+export const PLACE_EN: Readonly<Record<PlaceId, string>> = {
+  'word-forest': 'the Word Forest',
+  'sound-beach': 'the Sound Beach',
+  'story-castle': 'the Story Castle',
+  'letter-mountain': 'Letter Mountain',
+  'star-sky': 'the Star Sky',
+  'song-village': 'Song Village',
+}
+
+export type ArrivalQuizKind = 'place' | 'souvenir'
+export interface QuizOption { id: string; name: string; en: string }
+/**
+ * 엽서 도착 듣기 문제 한 개 — 「Where did I go?」(곳 그림 셋) 또는 「What did I find?」(기념품 그림 셋).
+ * clue 는 답이 들어 있는 영어 한 문장(듣고 고른다), say 는 들려줄 전체 문장. 틀려도 다시 고르면 되고, 결과는 어디에도 쌓지 않는다(숙달에 넣지 않음).
+ */
+export interface ArrivalQuiz { kind: ArrivalQuizKind; question: string; clue: string; say: string; ko: string; options: QuizOption[]; answer: string }
+
+/** 정답 하나 + 다른 둘(결정적) — 정답 자리도 여행마다 정해진다 */
+function quizOptions(answer: QuizOption, pool: readonly QuizOption[], h: number): QuizOption[] {
+  const others = pool.filter(item => item.id !== answer.id)
+  const a = (h >>> 4) % others.length
+  const b = (a + 1 + ((h >>> 9) % (others.length - 1))) % others.length
+  const options = [others[a], others[b]]
+  options.splice((h >>> 14) % 3, 0, answer)
+  return options
+}
+
+/** 이 엽서(여행)의 도착 문제 — 곳·앨범 순번으로 결정적으로 고른다(같은 여행이면 늘 같은 문제). */
+export function arrivalQuiz(card: Pick<AlbumCard, 'place' | 'n' | 'souvenirId'>): ArrivalQuiz {
+  const h = seed(`quiz:${card.place}:${card.n}`)
+  const place = placeOf(card.place)
+  if (h % 2 === 0) {
+    const pool = PLACES.map(item => ({ id: item.id, name: item.name, en: PLACE_EN[item.id] }))
+    const answer = pool.find(item => item.id === place.id)!
+    const clue = `I went to ${answer.en}.`
+    return { kind: 'place', question: 'Where did I go?', clue, say: `${clue} Where did I go?`, ko: '어디에 다녀왔을까요? 듣고 그림을 골라요', options: quizOptions(answer, pool, h), answer: answer.id }
+  }
+  const souvenir = cardSouvenir(card)
+  const pool = place.souvenirs.map(item => ({ id: item.id, name: item.name, en: item.en }))
+  const answer = pool.find(item => item.id === souvenir.id) ?? pool[0]
+  const clue = `I found ${answer.en}.`
+  return { kind: 'souvenir', question: 'What did I find?', clue, say: `${clue} What did I find?`, ko: '무엇을 찾아 왔을까요? 듣고 그림을 골라요', options: quizOptions(answer, pool, h), answer: answer.id }
+}
+
 /** 장소를 여는 학습 조건 — 실제 성장 기록(논 횟수·논 날·기억 낱말)으로만 판정한다. */
 export type UnlockMetric = 'plays' | 'days' | 'words'
 export interface PlaceUnlock { metric: UnlockMetric; need: number }

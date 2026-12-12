@@ -123,10 +123,12 @@ export function seasonCalendar(event: SeasonEvent, now: Date): SeasonCalendar | 
 // 시즌 안에서 주마다 새 단 묶음(5단 + 보너스 단)이 열린다. 1·2단은 그 주 실제 놀이 횟수(네 영역 합), 3·4·5단은 그 주에 논 날 수로 열린다.
 // 지난 주에 닿았지만 못 받은 단은 사라지지 않고 시즌 안에서 언제든 받는다(벌칙·소멸 없음).
 // 보상: 금화 · 시즌 도장(그 시즌 전용 수집 도장) · 1주 5단만 그 시즌 아이템. 초반 해금 꾸미기는 주지 않는다.
+// 2주부터 1·3단(기본표의 금화 2·3)은 시즌 스티커 앨범이 다 찰 때까지 시즌 스티커를 준다(아래 「시즌 스티커 앨범」).
 // 받은 기록은 이벤트 보관함에 `track:<이벤트>:<시즌 시작 해>:w<주>:<단>` 으로 영구히 남는다(6단 = 보너스).
 // 예전 키 `track:<이벤트>:<해>:<단>` 은 그 해 시즌의 1주 같은 단으로 옮긴다 — 1주 금화 값이 예전 값과 같아 지갑이 바뀌지 않는다.
 
-export type TrackReward = { kind: 'decor'; id: DecorationId } | { kind: 'coins'; amount: number } | { kind: 'stamp'; big: boolean }
+/** sticker.index = 앨범 번호(null = 이미 지나간 단의 「시즌 스티커」 자리 표시 — 받을 수 없다) */
+export type TrackReward = { kind: 'decor'; id: DecorationId } | { kind: 'coins'; amount: number } | { kind: 'stamp'; big: boolean } | { kind: 'sticker'; index: number | null }
 /** 단 문턱의 단위: 그 주 놀이 횟수(네 영역 합) 또는 그 주에 논 날 수 */
 export type TierUnit = 'plays' | 'days'
 export interface TrackTier { tier: number; at: number; unit: TierUnit; reward: TrackReward }
@@ -141,8 +143,9 @@ export const STAMP_NAME: Record<SeasonEventId, string> = {
 
 /**
  * 1주는 예전 보상 길과 같은 금화(5 · 10 · 보너스 15) — 옮긴 기록의 금화가 그대로 맞는다.
- * 2주부터는 주마다 금화 2 · 3 · 보너스 5(주 최대 +10) — 보통 학습자 주 77금화의 약 13%로, coins.ts 균형
- * (300금화 아이템까지 약 28일)을 크게 당기지 않는다. 주마다 받는 재미는 시즌 도장이 맡는다.
+ * 2주부터의 기본표는 금화 2 · 3 · 보너스 5(주 최대 +10). 이 값은 「금화로 받은 단」의 값으로만 쓰인다(trackCoins) —
+ * 화면에서는 앨범이 다 찰 때까지 1·3단이 시즌 스티커라 그 주 금화는 보너스 5뿐이고, 앨범을 다 채운 뒤에야 2·3으로 돌아간다.
+ * 어느 단도 기본표보다 금화를 더 주지 않는다. 주마다 받는 재미는 시즌 도장 · 스티커가 맡는다.
  */
 export const FIRST_WEEK_COINS = [5, 10] as const
 export const LATER_WEEK_COINS = [2, 3] as const
@@ -199,6 +202,10 @@ export function stampValue(reward: TrackReward): number {
 export function rewardLabel(event: SeasonEvent, reward: TrackReward, decorName: (id: DecorationId) => string): string {
   if (reward.kind === 'coins') return `금화 ${reward.amount}`
   if (reward.kind === 'stamp') return `${STAMP_NAME[event.id]} ${reward.big ? '큰 도장' : '도장'}`
+  if (reward.kind === 'sticker') {
+    const sticker = reward.index === null ? null : SEASON_STICKERS[event.id][reward.index]
+    return sticker ? `${sticker.ko} 스티커` : '시즌 스티커'
+  }
   return decorName(reward.id)
 }
 
@@ -402,10 +409,13 @@ export interface SeasonWeekView {
   waiting: number
 }
 
-export interface SeasonView { calendar: SeasonCalendar; weeks: SeasonWeekView[]; stamps: number }
+export interface SeasonView { calendar: SeasonCalendar; weeks: SeasonWeekView[]; stamps: number; album: StickerAlbum }
 
-/** 지금 열린 시즌의 주별 보상 길 — 이번 주까지는 열리고, 다음 주는 미리보기로 하나만 */
-export function seasonView(event: SeasonEvent, growth: PlayGrowth, claims: readonly string[], ownedItems: readonly DecorationId[], log: WeekLog, now: Date): SeasonView | null {
+/**
+ * 지금 열린 시즌의 주별 보상 길 — 이번 주까지는 열리고, 다음 주는 미리보기로 하나만.
+ * stickerLog = 시즌 스티커 기록(everyen-play-season-stickers) — 2주부터 1·3단을 스티커로 바꿔 보인다(applyStickers).
+ */
+export function seasonView(event: SeasonEvent, growth: PlayGrowth, claims: readonly string[], ownedItems: readonly DecorationId[], log: WeekLog, now: Date, stickerLog: readonly string[] = []): SeasonView | null {
   const calendar = seasonCalendar(event, now)
   if (!calendar) return null
   const shown = Math.min(calendar.weeks, calendar.week + 1)
@@ -418,10 +428,175 @@ export function seasonView(event: SeasonEvent, growth: PlayGrowth, claims: reado
     const tiers = trackState(event, week, { plays: record?.plays ?? 0, days: days ?? 0 }, claims, ownedItems, calendar.year, seasonDays)
     const missions = record ? missionsFor(event, record) : []
     const bonus = bonusTier(event, week, missions.length > 0 && missions.every(mission => mission.complete), claims, calendar.year)
-    const waiting = tiers.filter(tier => tier.reached && !tier.claimed).length + (bonus.reached && !bonus.claimed ? 1 : 0)
-    return { week, start, current: week === calendar.week, open, plays: record?.plays ?? null, days, seasonDays, tiers, bonus, missions, waiting }
+    return { week, start, current: week === calendar.week, open, plays: record?.plays ?? null, days, seasonDays, tiers, bonus, missions, waiting: 0 }
   })
-  return { calendar, weeks, stamps: seasonStamps(event, calendar.year, claims) }
+  const album = stickerAlbum(event, calendar.year, calendar.weeks, stickerLog)
+  const withStickers = applyStickers(event, calendar.year, weeks, album, stickerLog).map(week => ({
+    ...week,
+    waiting: week.tiers.filter(tier => tier.reached && !tier.claimed).length + (week.bonus.reached && !week.bonus.claimed ? 1 : 0),
+  }))
+  return { calendar, weeks: withStickers, stamps: seasonStamps(event, calendar.year, claims), album }
+}
+
+// ── 시즌 스티커 앨범 ────────────────────────────────────────────────
+// 2주부터 보상 길 1·3단(기본표 금화 2·3)은 그 시즌 스티커를 준다. 새 원화 없이 아이콘 스티커(SVG)로 그리고, 누르면 영어 이름을 들려준다.
+// 아직 없는 스티커를 정해진 순서로 준다(뽑기·확률·구매 없음). 받을 수 있는 단(닿고 안 받은 단 → 이번 주 → 다음 주 미리 보기) 순서로
+// 다음 스티커를 미리 보여 주고, 받으면 보이던 그 스티커가 앨범에 붙는다. 지나간 주에 못 닿은 단은 스티커를 잡아 두지 않는다.
+// 앨범을 다 채운 뒤의 1·3단은 기본표 금화(2·3)로 돌아간다 — 어느 단도 예전보다 금화를 더 주지 않는다.
+// 이미 금화로 받은 단(track 키)은 그대로 금화로 남는다(하위 호환 · 지갑이 바뀌지 않는다).
+// 앨범 크기 = 스티커 수와 그 시즌 스티커 단 수(2주부터 주마다 2단) 중 작은 값 — 짧은 축제도 다 채울 수 있다.
+// 기록은 `everyen-play-season-stickers:<아이>` 에 `sticker:<이벤트>:<시즌 해>:w<주>:<단>:<앨범 번호>` 문자열 목록으로 남는다.
+
+export type StickerIcon =
+  | 'snowflake' | 'cloud-snow' | 'tree-pine' | 'mountain-snow' | 'star' | 'moon-star' | 'bell' | 'cookie' | 'coffee' | 'house' | 'wind' | 'sparkles'
+  | 'flower' | 'flower-2' | 'sprout' | 'leaf' | 'bird' | 'rabbit' | 'cloud-rain' | 'umbrella' | 'rainbow' | 'sun' | 'cherry' | 'egg'
+  | 'waves' | 'shell' | 'fish' | 'sailboat' | 'ice-cream-cone' | 'tree-palm' | 'turtle' | 'anchor' | 'glasses' | 'tent' | 'shrimp' | 'popsicle'
+  | 'apple' | 'squirrel' | 'nut' | 'wheat' | 'grape' | 'feather' | 'carrot' | 'tree-deciduous' | 'book-open' | 'pencil' | 'backpack'
+  | 'moon' | 'sunrise' | 'drum' | 'scroll' | 'gift' | 'candy-cane' | 'cat' | 'ghost' | 'candy'
+export interface SeasonSticker { en: string; ko: string; icon: StickerIcon }
+
+/** 시즌마다 스티커(앨범 순서). 계절 12장 · 축제 4장. 영어 이름은 아이가 들을 낱말이라 짧은 명사로 쓴다 */
+export const SEASON_STICKERS: Record<SeasonEventId, readonly SeasonSticker[]> = {
+  winter: [
+    { en: 'snowflake', ko: '눈송이', icon: 'snowflake' }, { en: 'snow cloud', ko: '눈구름', icon: 'cloud-snow' }, { en: 'pine tree', ko: '소나무', icon: 'tree-pine' },
+    { en: 'snowy mountain', ko: '눈 덮인 산', icon: 'mountain-snow' }, { en: 'star', ko: '별', icon: 'star' }, { en: 'moon', ko: '달', icon: 'moon-star' },
+    { en: 'bell', ko: '종', icon: 'bell' }, { en: 'cookie', ko: '쿠키', icon: 'cookie' }, { en: 'cocoa', ko: '코코아', icon: 'coffee' },
+    { en: 'house', ko: '집', icon: 'house' }, { en: 'wind', ko: '바람', icon: 'wind' }, { en: 'sparkle', ko: '반짝이', icon: 'sparkles' },
+  ],
+  spring: [
+    { en: 'flower', ko: '꽃', icon: 'flower' }, { en: 'blossom', ko: '꽃송이', icon: 'flower-2' }, { en: 'sprout', ko: '새싹', icon: 'sprout' },
+    { en: 'leaf', ko: '잎', icon: 'leaf' }, { en: 'bird', ko: '새', icon: 'bird' }, { en: 'rabbit', ko: '토끼', icon: 'rabbit' },
+    { en: 'rain', ko: '비', icon: 'cloud-rain' }, { en: 'umbrella', ko: '우산', icon: 'umbrella' }, { en: 'rainbow', ko: '무지개', icon: 'rainbow' },
+    { en: 'sun', ko: '해', icon: 'sun' }, { en: 'cherry', ko: '체리', icon: 'cherry' }, { en: 'egg', ko: '달걀', icon: 'egg' },
+  ],
+  summer: [
+    { en: 'wave', ko: '파도', icon: 'waves' }, { en: 'shell', ko: '조개', icon: 'shell' }, { en: 'fish', ko: '물고기', icon: 'fish' },
+    { en: 'sailboat', ko: '돛단배', icon: 'sailboat' }, { en: 'ice cream', ko: '아이스크림', icon: 'ice-cream-cone' }, { en: 'palm tree', ko: '야자나무', icon: 'tree-palm' },
+    { en: 'turtle', ko: '거북', icon: 'turtle' }, { en: 'anchor', ko: '닻', icon: 'anchor' }, { en: 'sunglasses', ko: '선글라스', icon: 'glasses' },
+    { en: 'tent', ko: '텐트', icon: 'tent' }, { en: 'shrimp', ko: '새우', icon: 'shrimp' }, { en: 'popsicle', ko: '막대 아이스크림', icon: 'popsicle' },
+  ],
+  autumn: [
+    { en: 'leaf', ko: '낙엽', icon: 'leaf' }, { en: 'apple', ko: '사과', icon: 'apple' }, { en: 'squirrel', ko: '다람쥐', icon: 'squirrel' },
+    { en: 'nut', ko: '열매', icon: 'nut' }, { en: 'wheat', ko: '밀', icon: 'wheat' }, { en: 'grapes', ko: '포도', icon: 'grape' },
+    { en: 'feather', ko: '깃털', icon: 'feather' }, { en: 'carrot', ko: '당근', icon: 'carrot' }, { en: 'tree', ko: '나무', icon: 'tree-deciduous' },
+    { en: 'book', ko: '책', icon: 'book-open' }, { en: 'pencil', ko: '연필', icon: 'pencil' }, { en: 'backpack', ko: '책가방', icon: 'backpack' },
+  ],
+  chuseok: [
+    { en: 'full moon', ko: '보름달', icon: 'moon' }, { en: 'rabbit', ko: '토끼', icon: 'rabbit' }, { en: 'rice', ko: '벼', icon: 'wheat' }, { en: 'apple', ko: '사과', icon: 'apple' },
+  ],
+  seollal: [
+    { en: 'sunrise', ko: '해돋이', icon: 'sunrise' }, { en: 'drum', ko: '북', icon: 'drum' }, { en: 'scroll', ko: '두루마리', icon: 'scroll' }, { en: 'gift', ko: '선물', icon: 'gift' },
+  ],
+  holiday: [
+    { en: 'star', ko: '별', icon: 'star' }, { en: 'gift', ko: '선물', icon: 'gift' }, { en: 'bell', ko: '종', icon: 'bell' }, { en: 'candy cane', ko: '지팡이 사탕', icon: 'candy-cane' },
+  ],
+  pumpkin: [
+    { en: 'cat', ko: '고양이', icon: 'cat' }, { en: 'ghost', ko: '꼬마 유령', icon: 'ghost' }, { en: 'candy', ko: '사탕', icon: 'candy' }, { en: 'moon', ko: '달', icon: 'moon' },
+  ],
+}
+
+/** 스티커를 주는 단(2주부터) */
+export const STICKER_TIERS = [1, 3] as const
+export function isStickerSlot(week: number, tier: number): boolean {
+  return week >= 2 && (STICKER_TIERS as readonly number[]).includes(tier)
+}
+
+export function stickerKey(eventId: SeasonEventId, seasonYear: number, week: number, tier: number, index: number): string {
+  return `sticker:${eventId}:${seasonYear}:w${week}:${tier}:${index}`
+}
+const STICKER_KEY = /^sticker:([a-z]+):(\d{4}):w(\d{1,2}):(\d):(\d{1,2})$/
+interface StickerClaim { eventId: SeasonEventId; year: number; week: number; tier: number; index: number }
+function parseSticker(item: unknown): StickerClaim | null {
+  if (typeof item !== 'string') return null
+  const match = STICKER_KEY.exec(item)
+  if (!match || !isEventId(match[1])) return null
+  const [week, tier, index] = [Number(match[3]), Number(match[4]), Number(match[5])]
+  if (week > MAX_SEASON_WEEKS || !isStickerSlot(week, tier) || index >= SEASON_STICKERS[match[1]].length) return null
+  return { eventId: match[1], year: Number(match[2]), week, tier, index }
+}
+
+/** 저장값 정리: 바른 스티커 기록만 — 한 시즌에서 한 단에 하나, 한 스티커는 한 번(먼저 것) */
+export function cleanStickerLog(saved: unknown): string[] {
+  if (!Array.isArray(saved)) return []
+  const out: string[] = []
+  const slots = new Set<string>()
+  const stickers = new Set<string>()
+  for (const item of saved) {
+    const claim = parseSticker(item)
+    if (!claim) continue
+    const season = `${claim.eventId}:${claim.year}`
+    const slot = `${season}:${claim.week}:${claim.tier}`
+    const sticker = `${season}:${claim.index}`
+    if (slots.has(slot) || stickers.has(sticker)) continue
+    slots.add(slot)
+    stickers.add(sticker)
+    out.push(item as string)
+  }
+  return out
+}
+
+export interface StickerAlbum {
+  /** 이번 시즌 앨범 칸 수 */
+  size: number
+  /** 앨범 칸의 스티커(앨범 순서) */
+  stickers: readonly SeasonSticker[]
+  /** 붙인 스티커 번호(작은 순) */
+  collected: number[]
+  complete: boolean
+}
+
+/** 그 시즌(이벤트 · 시즌 해)의 스티커 앨범. weeks = 그 시즌 전체 주 수 */
+export function stickerAlbum(event: SeasonEvent, seasonYear: number, weeks: number, log: readonly string[]): StickerAlbum {
+  const all = SEASON_STICKERS[event.id]
+  const collected = [...new Set(cleanStickerLog(log).map(parseSticker).filter((claim): claim is StickerClaim => claim !== null && claim.eventId === event.id && claim.year === seasonYear).map(claim => claim.index))].sort((a, b) => a - b)
+  const slots = Math.max(0, weeks - 1) * STICKER_TIERS.length
+  // 다른 기기에서 붙인 번호가 칸 밖이어도 보이게 넓힌다
+  const size = Math.min(all.length, Math.max(Math.min(all.length, slots), (collected[collected.length - 1] ?? -1) + 1))
+  return { size, stickers: all.slice(0, size), collected, complete: size > 0 && collected.filter(index => index < size).length >= size }
+}
+
+/**
+ * 주별 보상 길의 1·3단(2주부터)을 스티커로 바꿔 보인다. 붙인 단은 그 스티커(받음), 이미 금화로 받은 단은 금화 그대로.
+ * 남은 단은 받을 수 있는 순서(닿고 안 받은 단 → 이번 주 → 다음 주 미리 보기)로 아직 없는 스티커를 하나씩 미리 보인다.
+ * 남은 스티커가 없으면(앨범 다 참) 기본표 금화. 지나간 주의 못 닿은 단은 「시즌 스티커」 자리 표시만(받을 수 없다).
+ */
+export function applyStickers(event: SeasonEvent, seasonYear: number, weeks: readonly SeasonWeekView[], album: StickerAlbum, log: readonly string[]): SeasonWeekView[] {
+  const placed = new Map<string, StickerClaim>()
+  for (const claim of cleanStickerLog(log).map(parseSticker)) {
+    if (claim && claim.eventId === event.id && claim.year === seasonYear) placed.set(`${claim.week}:${claim.tier}`, claim)
+  }
+  const left = Array.from({ length: album.size }, (_, index) => index).filter(index => !album.collected.includes(index))
+  const out = weeks.map(week => ({ ...week, tiers: week.tiers.map(tier => ({ ...tier })) }))
+  type Slot = { tier: TrackTierState; week: SeasonWeekView; order: number }
+  const waiting: Slot[] = []
+  for (const week of out) {
+    for (const tier of week.tiers) {
+      if (!isStickerSlot(week.week, tier.tier)) continue
+      const claim = placed.get(`${week.week}:${tier.tier}`)
+      if (claim) {
+        tier.reward = { kind: 'sticker', index: claim.index }
+        tier.claimed = true
+        tier.key = stickerKey(event.id, seasonYear, week.week, tier.tier, claim.index)
+        continue
+      }
+      if (tier.claimed) continue
+      // 0 = 닿고 안 받은 단 · 1 = 이번 주 · 2 = 다음 주 미리 보기 · -1 = 지나간 주에 못 닿은 단
+      const order = week.open && tier.reached ? 0 : week.current ? 1 : !week.open ? 2 : -1
+      if (order < 0) {
+        if (left.length > 0) tier.reward = { kind: 'sticker', index: null }
+        continue
+      }
+      waiting.push({ tier, week, order })
+    }
+  }
+  waiting.sort((a, b) => a.order - b.order || a.week.week - b.week.week || a.tier.tier - b.tier.tier)
+  waiting.forEach((slot, position) => {
+    const index = left[position]
+    if (index === undefined) return
+    slot.tier.reward = { kind: 'sticker', index }
+    slot.tier.key = stickerKey(event.id, seasonYear, slot.week.week, slot.tier.tier, index)
+  })
+  return out
 }
 
 /** 그 시즌(이벤트 · 시즌 시작 해)에 받은 도장 수 — 큰 도장은 3개로 센다 */
@@ -481,7 +656,7 @@ const DECOR_PICKS: Record<SeasonEventId, readonly DecorationId[]> = {
   seollal: ['crown', 'moon-bell', 'wizard-hat'],
   pumpkin: ['wizard-hat', 'crown', 'moon-bell'],
 }
-/** 계절 이벤트 큰 보상: 전설(4등급) 보물 상자부터 */
+/** 계절 이벤트 큰 보상: 전설(4등급) 보석 보관함부터 */
 const GRAND_PICKS: readonly DecorationId[] = ['treasure', 'crown', 'wizard-hat', 'moon-bell']
 export const SHOP_DECOR_POOL: readonly DecorationId[] = [...new Set([...Object.values(DECOR_PICKS).flat(), ...GRAND_PICKS])]
 
@@ -566,18 +741,36 @@ export function stampShop(event: SeasonEvent, seasonYear: number, collected: num
   return { collected, spent, balance, offers, grand, title: grandOwned ? names.grand : mine.has('title') ? names.title : null, frame: mine.has('frame') }
 }
 
-// ── 시즌 영어 미션: 듣고 그림 고르기 ────────────────────────────────
-// 그 시즌 낱말 3개를 듣고 그림을 고르는 짧은 연습. 성장·금화에 산입하지 않는다(연습만).
+// ── 시즌 영어 미션: 이번 주 시즌 낱말 ──────────────────────────────
+// 시즌 낱말 묶음(3개씩)이 주마다 정해진 순서로 바뀐다(시즌 주 번호로 고른다 · 무작위 없음). 1주 묶음은 예전 낱말 3개 그대로.
+// 듣고 그림 고르기는 연습이라 성장·금화·숙달에 산입하지 않는다. 기억 상태는 실제 기록(growth.knownWords —
+// 서버 FSRS 기록에서 왔을 때만)이 있을 때만 보이고, 없으면 꾸미지 않는다.
 // 소리·그림이 검토된 낱말(PLAY_WORDS)에서만 고른다 — snow · gift 처럼 소리·그림 자산이 없는 낱말은 쓰지 않는다.
-export const SEASON_WORDS: Record<SeasonEventId, readonly [string, string, string]> = {
-  winter: ['star', 'cold', 'hat'],
-  holiday: ['star', 'tree', 'box'],
-  spring: ['tree', 'bird', 'rain'],
-  summer: ['sun', 'fish', 'hot'],
-  autumn: ['moon', 'tree', 'bread'],
-  chuseok: ['moon', 'rice', 'family'],
-  seollal: ['family', 'rice', 'happy'],
-  pumpkin: ['moon', 'cat', 'hat'],
+export const SEASON_WORDS_PER_WEEK = 3
+export const SEASON_WORD_POOL: Record<SeasonEventId, readonly string[]> = {
+  winter: ['star', 'cold', 'hat', 'tree', 'milk', 'bed', 'moon', 'shoe', 'sleep', 'cake', 'box', 'family'],
+  holiday: ['star', 'tree', 'box', 'cake', 'family', 'happy'],
+  spring: ['tree', 'bird', 'rain', 'egg', 'sun', 'run', 'cow', 'horse', 'happy'],
+  summer: ['sun', 'fish', 'hot', 'water', 'cup', 'foot', 'hat', 'run', 'big'],
+  autumn: ['moon', 'tree', 'bread', 'bird', 'bear', 'eat', 'book', 'bag', 'rain'],
+  chuseok: ['moon', 'rice', 'family', 'cake', 'happy', 'bread'],
+  seollal: ['family', 'rice', 'happy', 'mom', 'dad', 'baby'],
+  pumpkin: ['moon', 'cat', 'hat', 'mouse', 'star', 'box'],
+}
+
+/** 시즌 week 주째 낱말 3개 — 묶음을 차례로 돌린다(같은 주는 늘 같은 낱말) */
+export function seasonWordsForWeek(eventId: SeasonEventId, week: number): string[] {
+  const pool = SEASON_WORD_POOL[eventId]
+  const sets = Math.max(1, Math.floor(pool.length / SEASON_WORDS_PER_WEEK))
+  const set = (((Math.max(1, Math.floor(week)) - 1) % sets) + sets) % sets
+  return pool.slice(set * SEASON_WORDS_PER_WEEK, (set + 1) * SEASON_WORDS_PER_WEEK)
+}
+
+/** 이번 주 시즌 낱말의 기억 상태 — 실제 기록(knownWords)이 있을 때만. 없으면 null(0으로 꾸미지 않는다) */
+export function seasonWordRecord(words: readonly string[], knownWords: readonly string[] | undefined): { word: string; known: boolean }[] | null {
+  if (!Array.isArray(knownWords)) return null
+  const known = new Set(knownWords.map(word => word.trim().toLowerCase()))
+  return words.map(word => ({ word, known: known.has(word.toLowerCase()) }))
 }
 
 /** step 번째 문제의 그림 순서 — 정답 자리가 문제마다 바뀐다(무작위 아님, 같은 순서 재현) */

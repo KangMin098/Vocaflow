@@ -4,8 +4,9 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { PlayGrowth } from '../growth'
 import {
-  cardSouvenir, chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACE_SCENES, PLACE_SHOTS, PLACE_UNLOCKS, PLACES, placeUnlock, postcardFor,
-  postcardShot, souvenirFor, souvenirShelf, startTrip, storyLine, TRIP_LENGTH, tripDone, tripLeadSkill, tripProgress, tripRemaining, tripReturnLabel, type TripState,
+  arrivalQuiz, cardSouvenir, chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, expeditionBadges, forkAt, newBadges, pendingFork, PLACE_BADGES, PLACE_EN, PLACE_SCENES,
+  PLACE_SHOTS, PLACE_UNLOCKS, PLACES, placeUnlock, postcardFor, postcardShot, souvenirFor, souvenirShelf, startTrip, storyLine, TRIP_LENGTH, tripDone, tripLeadSkill,
+  tripProgress, tripRemaining, tripReturnLabel, WORLD_BADGE, type AlbumCard, type TripState,
 } from '../expedition'
 
 function growth(plays: number, playDays: number): PlayGrowth {
@@ -325,5 +326,79 @@ describe('expedition photo postcards', () => {
   it('gives a short unlock name for the small place card', () => {
     expect(placeUnlock('star-sky', growth(0, 0)).short).toBe('낱말')
     expect(placeUnlock('song-village', growth(0, 0)).short).toBe('논 날')
+  })
+})
+
+describe('expedition badges (derived from the album, nothing new stored)', () => {
+  const card = (place: AlbumCard['place'], souvenirId: string, n: number): AlbumCard => ({ place, companionId: 'momo', souvenir: '', souvenirId, en: 'Hi.', ko: '안녕.', n })
+  /** 그 곳 다섯 종을 모두 찾은 앨범 조각 */
+  const fullSet = (place: AlbumCard['place'], from: number) => PLACES.find(item => item.id === place)!.souvenirs.map((item, i) => card(place, item.id, from + i))
+
+  it('gives a place badge when all 5 souvenirs of that place are found, not before', () => {
+    const four = fullSet('word-forest', 1).slice(0, 4)
+    expect(expeditionBadges(four).places.find(badge => badge.place === 'word-forest')).toMatchObject({ earned: false, found: 4, total: 5 })
+    const five = fullSet('word-forest', 1)
+    const badges = expeditionBadges(five)
+    expect(badges.places.find(badge => badge.place === 'word-forest')).toMatchObject({ earned: true, name: PLACE_BADGES['word-forest'].name })
+    expect(badges.earned).toBe(1)
+    expect(badges.world).toBe(false)
+    // 같은 종을 여러 번 가져와도 다섯 종이 아니면 배지는 아니다
+    expect(expeditionBadges([...four, ...four.map((item, i) => ({ ...item, n: 10 + i }))]).earned).toBe(0)
+  })
+
+  it('gives the World Explorer badge only with all 6 place badges', () => {
+    const five = PLACES.slice(0, 5).flatMap((place, i) => fullSet(place.id, 1 + i * 5))
+    expect(expeditionBadges(five)).toMatchObject({ earned: 5, world: false })
+    const all = [...five, ...fullSet(PLACES[5].id, 100)]
+    expect(expeditionBadges(all)).toMatchObject({ earned: 6, world: true })
+    expect(WORLD_BADGE.name).toBe('세계 탐험가')
+    // 저장값을 정리해 다시 읽어도 같은 배지(따로 저장하지 않고 앨범에서 셈한다)
+    expect(expeditionBadges(cleanTrip(JSON.parse(JSON.stringify({ trip: null, album: all }))).album).world).toBe(true)
+  })
+
+  it('reports only badges newly earned by this postcard', () => {
+    const set = fullSet('star-sky', 1)
+    expect(newBadges(set.slice(0, 4), set).places.map(badge => badge.place)).toEqual(['star-sky'])
+    expect(newBadges(set, [...set, card('star-sky', set[0].souvenirId!, 9)]).places).toEqual([])
+    const five = PLACES.slice(0, 5).flatMap((place, i) => fullSet(place.id, 1 + i * 5))
+    const last = fullSet(PLACES[5].id, 100)
+    expect(newBadges([...five, ...last.slice(0, 4)], [...five, ...last])).toMatchObject({ world: true })
+  })
+})
+
+describe('expedition arrival listening question', () => {
+  const card = (place: AlbumCard['place'], n: number, souvenirId?: string): AlbumCard => ({ place, companionId: 'momo', souvenir: '', en: 'Hi.', ko: '안녕.', n, ...(souvenirId ? { souvenirId } : {}) })
+
+  it('asks one question with 3 different pictures, the answer among them, deterministic per trip', () => {
+    for (const place of PLACES) for (let n = 1; n <= 12; n++) {
+      const quiz = arrivalQuiz(card(place.id, n, place.souvenirs[n % 5].id))
+      expect(quiz.options).toHaveLength(3)
+      expect(new Set(quiz.options.map(option => option.id)).size).toBe(3)
+      expect(quiz.options.map(option => option.id)).toContain(quiz.answer)
+      expect(arrivalQuiz(card(place.id, n, place.souvenirs[n % 5].id))).toEqual(quiz)
+      expect(quiz.say).toBe(`${quiz.clue} ${quiz.question}`)
+      if (quiz.kind === 'place') {
+        expect(quiz.question).toBe('Where did I go?')
+        expect(quiz.answer).toBe(place.id)
+        expect(quiz.clue).toBe(`I went to ${PLACE_EN[place.id]}.`)
+      } else {
+        expect(quiz.question).toBe('What did I find?')
+        expect(quiz.answer).toBe(place.souvenirs[n % 5].id)
+        expect(quiz.options.every(option => place.souvenirs.some(item => item.id === option.id))).toBe(true)
+        expect(quiz.clue).toBe(`I found ${place.souvenirs[n % 5].en}.`)
+      }
+    }
+  })
+
+  it('mixes both kinds of question and answer positions across trips', () => {
+    const quizzes = PLACES.flatMap(place => Array.from({ length: 6 }, (_, i) => arrivalQuiz(card(place.id, i + 1))))
+    expect(new Set(quizzes.map(quiz => quiz.kind))).toEqual(new Set(['place', 'souvenir']))
+    expect(new Set(quizzes.map(quiz => quiz.options.findIndex(option => option.id === quiz.answer))).size).toBe(3)
+  })
+
+  it('reads old cards (no souvenir kind) with the original souvenir as the answer', () => {
+    const quizzes = Array.from({ length: 8 }, (_, i) => arrivalQuiz(card('sound-beach', i + 1)))
+    const found = quizzes.find(quiz => quiz.kind === 'souvenir')!
+    expect(found.answer).toBe('sound-shell')
   })
 })

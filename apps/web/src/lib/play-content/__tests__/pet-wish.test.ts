@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { CARE_ITEMS } from '../pet-care'
 import { COMPANIONS } from '../companions'
-import { cleanWishLog, hasWishMark, isWished, markWish, WISH_CHOICES, WISH_LOG_MAX, wishChoices, wishFor, WISHES, wishToken } from '../pet-wish'
+import { cleanWishLog, hasWishMark, isWished, markWish, WISH_CHOICES, WISH_LINES, WISH_LOG_MAX, wishChoices, wishFor, WISHES, wishToken } from '../pet-wish'
 import { mergeValue } from '../hub-sync'
 
 describe('오늘의 부탁 — 날짜와 동료로만 정한다(뽑기 없음)', () => {
@@ -16,6 +16,41 @@ describe('오늘의 부탁 — 날짜와 동료로만 정한다(뽑기 없음)',
       expect(wish.thanks.en).toMatch(/^[A-Za-z ,.!?']+$/)
       expect(wish.ko.length).toBeGreaterThan(0)
       expect(wish.thanks.ko.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('물건마다 부탁 문장이 2~3가지이고, 모두 그 물건의 영어 낱말을 담고 서로 다르다', () => {
+    const word: Record<string, RegExp> = { cookie: /cookie/i, berries: /berries/i, milk: /milk/i, cake: /cake/i, ball: /ball/i, yarn: /yarn/i, duck: /duck/i, wand: /wand/i }
+    for (const item of CARE_ITEMS) {
+      const lines = WISH_LINES[item.id]
+      expect(lines.length).toBeGreaterThanOrEqual(2)
+      expect(lines.length).toBeLessThanOrEqual(3)
+      expect(new Set(lines.map(line => line.en)).size).toBe(lines.length)
+      for (const line of lines) {
+        expect(line.want).toBe(item.id)
+        expect(line.en).toMatch(word[item.id])
+        expect(line.en).toMatch(/^[A-Za-z ,.!?']+$/)
+        expect(line.ko).toMatch(/[가-힣]/)
+      }
+    }
+  })
+
+  it('같은 물건이 여드레 뒤에 다시 와도 다른 문장으로 부탁한다(날짜로만 정한다)', () => {
+    for (const companion of COMPANIONS) {
+      const said = new Map<string, Set<string>>()
+      for (let day = 20_400; day < 20_400 + 48; day += 1) {
+        const wish = wishFor(day, companion.id)
+        said.set(wish.want, (said.get(wish.want) ?? new Set()).add(wish.en))
+      }
+      for (const item of CARE_ITEMS) expect(said.get(item.id)?.size).toBe(WISH_LINES[item.id].length)
+      // 여드레 뒤 같은 날에는 물건도 바뀐다
+      for (let day = 20_400; day < 20_440; day += 1) expect(wishFor(day + 8, companion.id).want).not.toBe(wishFor(day, companion.id).want)
+    }
+  })
+
+  it('묶음 경계를 넘어도 바로 앞날과 같은 물건이 이어지지 않는다', () => {
+    for (const companion of COMPANIONS) {
+      for (const day of [...Array.from({ length: 80 }, (_, i) => i - 40), ...Array.from({ length: 200 }, (_, i) => 20_400 + i)]) expect(wishFor(day + 1, companion.id).want).not.toBe(wishFor(day, companion.id).want)
     }
   })
 

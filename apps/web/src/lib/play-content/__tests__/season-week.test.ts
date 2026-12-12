@@ -2,7 +2,9 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { calendarDay, cleanWeekLog, mondayOf, nextWeekLog, practiceChoices, SEASON_EVENTS, SEASON_WORDS, seasonView, trackKey, weekRecord, type WeekLog } from '../seasons'
+import {
+  calendarDay, cleanWeekLog, mondayOf, nextWeekLog, practiceChoices, SEASON_EVENTS, SEASON_WORD_POOL, SEASON_WORDS_PER_WEEK, seasonView, seasonWordRecord, seasonWordsForWeek, trackKey, weekRecord, type WeekLog,
+} from '../seasons'
 import type { GrowthWeek, PlayGrowth } from '../growth'
 import { PLAY_WORDS } from '../words'
 
@@ -84,11 +86,13 @@ describe('주별 기기 기록', () => {
 })
 
 describe('시즌 영어 미션 낱말', () => {
-  it('시즌마다 낱말 3개 — 모두 검토된 소리·그림이 있다', () => {
+  it('시즌 낱말 묶음은 3개씩 겹치지 않고, 모두 검토된 소리·그림이 있다', () => {
     const publicDir = join(__dirname, '../../../../public')
     for (const event of SEASON_EVENTS) {
-      const words = SEASON_WORDS[event.id]
-      expect(new Set(words).size).toBe(3)
+      const words = SEASON_WORD_POOL[event.id]
+      expect(words.length % SEASON_WORDS_PER_WEEK).toBe(0)
+      expect(words.length).toBeGreaterThanOrEqual(6)
+      expect(new Set(words).size).toBe(words.length)
       for (const word of words) {
         const entry = PLAY_WORDS[word]
         expect(entry, word).toBeTruthy()
@@ -98,6 +102,25 @@ describe('시즌 영어 미션 낱말', () => {
       }
     }
   })
+  it('주마다 정해진 순서로 바뀐다 — 1주는 예전 낱말 그대로, 같은 주는 늘 같은 낱말, 묶음을 다 쓰면 처음부터', () => {
+    expect(seasonWordsForWeek('winter', 1)).toEqual(['star', 'cold', 'hat'])
+    expect(seasonWordsForWeek('winter', 2)).toEqual(['tree', 'milk', 'bed'])
+    expect(seasonWordsForWeek('winter', 7)).toEqual(['moon', 'shoe', 'sleep'])
+    expect(seasonWordsForWeek('winter', 5)).toEqual(seasonWordsForWeek('winter', 1))
+    expect(seasonWordsForWeek('holiday', 3)).toEqual(['star', 'tree', 'box'])
+    for (const event of SEASON_EVENTS) for (const week of [1, 2, 3, 9]) {
+      expect(seasonWordsForWeek(event.id, week)).toHaveLength(3)
+      expect(seasonWordsForWeek(event.id, week)).toEqual(seasonWordsForWeek(event.id, week))
+    }
+    expect(seasonWordsForWeek('chuseok', 1)).not.toEqual(seasonWordsForWeek('chuseok', 2))
+  })
+
+  it('기억 상태는 실제 낱말 기록이 있을 때만 — 없으면 null(꾸미지 않는다)', () => {
+    expect(seasonWordRecord(['moon', 'shoe', 'sleep'], undefined)).toBeNull()
+    expect(seasonWordRecord(['moon', 'shoe', 'sleep'], [])).toEqual([{ word: 'moon', known: false }, { word: 'shoe', known: false }, { word: 'sleep', known: false }])
+    expect(seasonWordRecord(['moon', 'shoe', 'sleep'], ['Moon ', 'apple', 'sleep'])!.map(entry => entry.known)).toEqual([true, false, true])
+  })
+
   it('그림 순서는 문제마다 정답 자리가 바뀌고, 같은 순서를 재현한다', () => {
     const words = ['a', 'b', 'c']
     const spots = [0, 1, 2].map(step => practiceChoices(words, step).indexOf(words[step]))

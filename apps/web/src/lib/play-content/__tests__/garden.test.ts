@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/garden.test.ts
 import { describe, expect, it } from 'vitest'
-import { BASE_COLOR, bookCounts, breedPairs, CHEAPEST_SEED, cleanGarden, COLOR_MIX, crossResult, GARDEN_EXPANSIONS, HYBRIDS, hybridChoices, MAX_PLOTS, nextExpansion, openPlots, plotCountFor, plotNeighbors, sproutHybrids, type Plot, emptyPlotHint, daysToNext, EMPTY_GARDEN, flowerProfit, flowerSellPrice, gardenBag, gardenDecor, gardenEarned, gardenSpent, harvestChoices, harvestCoins, pickGardenDecor, placeGardenDecor, harvest, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, vaseStarList, water, wateredCount, wateredToday, type GardenState, type SeedId } from '../garden'
+import { BASE_COLOR, bookCounts, breedPairs, CHEAPEST_SEED, cleanGarden, COLOR_MIX, crossResult, GARDEN_EXPANSIONS, HYBRIDS, hybridChoices, MAX_PLOTS, nextExpansion, openPlots, plotCountFor, plotNeighbors, gardenColumns, plotCell, plotOrder, sproutHybrids, type Plot, emptyPlotHint, daysToNext, EMPTY_GARDEN, flowerProfit, flowerSellPrice, gardenBag, gardenDecor, gardenEarned, gardenSpent, harvestChoices, harvestCoins, pickGardenDecor, placeGardenDecor, harvest, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, vaseStarList, water, wateredCount, wateredToday, type GardenState, type SeedId } from '../garden'
 
 describe('garden', () => {
   it('has 6 seeds and 6 open plots (12 stored), a 1-star harvest alone pays back less than the seed', () => {
@@ -305,12 +305,63 @@ describe('색 교배 — 규칙표(확률 없음)', () => {
     expect(new Set(HYBRIDS.map(item => item.english)).size).toBe(HYBRIDS.length)
   })
 
-  it('이웃 밭은 위·아래·왼·오른(대각선 아님), 한 줄 3칸', () => {
+  it('이웃 밭은 위·아래·왼·오른(대각선 아님) — 6·9칸은 한 줄 3칸', () => {
     expect(plotNeighbors(4, 9)).toEqual([1, 3, 5, 7])
     expect(plotNeighbors(0, 6)).toEqual([1, 3])
     expect(plotNeighbors(2, 6)).toEqual([1, 5])
     expect(plotNeighbors(5, 6)).toEqual([2, 4])
     expect(plotNeighbors(6, 6)).toEqual([])
+    expect(plotNeighbors(8, 9)).toEqual([5, 7])
+    expect(plotNeighbors(6, 9)).toEqual([3, 7])
+  })
+
+  it('12칸은 4열: 앞 9칸 자리는 그대로, 10~12번 밭이 오른쪽 넷째 열에 붙는다', () => {
+    expect([6, 9, 12].map(gardenColumns)).toEqual([3, 3, 4])
+    expect(plotCell(2, 12)).toEqual({ row: 0, col: 2 })
+    expect(plotCell(9, 12)).toEqual({ row: 0, col: 3 })
+    expect(plotCell(11, 12)).toEqual({ row: 2, col: 3 })
+    // 화면 순서(위 줄부터 왼→오른) — 화면이 이 순서로 그리고 열 수만 gardenColumns 로 정하면 자리가 plotCell 과 같다
+    expect(plotOrder(6)).toEqual([0, 1, 2, 3, 4, 5])
+    expect(plotOrder(9)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
+    expect(plotOrder(12)).toEqual([0, 1, 2, 9, 3, 4, 5, 10, 6, 7, 8, 11])
+    expect(plotNeighbors(2, 12)).toEqual([1, 9, 5])
+    expect(plotNeighbors(9, 12)).toEqual([2, 10])
+    expect(plotNeighbors(10, 12)).toEqual([9, 5, 11])
+    expect(plotNeighbors(11, 12)).toEqual([10, 8])
+    expect(plotNeighbors(8, 12)).toEqual([5, 7, 11])
+  })
+
+  it('격자 자리는 칸마다 하나이고, 화면 순서대로 열 수만큼 놓으면 이웃이 보이는 그대로다', () => {
+    for (const count of GARDEN_EXPANSIONS.map(step => step.plots)) {
+      const columns = gardenColumns(count)
+      const order = plotOrder(count)
+      expect(new Set(order).size).toBe(count)
+      order.forEach((index, position) => {
+        // 화면 격자(자동 배치): position 번째 칸 = (position / 열 수, position % 열 수)
+        expect(plotCell(index, count)).toEqual({ row: Math.floor(position / columns), col: position % columns })
+      })
+      for (let index = 0; index < count; index += 1) {
+        for (const other of plotNeighbors(index, count)) {
+          const a = plotCell(index, count)
+          const b = plotCell(other, count)
+          expect(Math.abs(a.row - b.row) + Math.abs(a.col - b.col)).toBe(1)
+          expect(plotNeighbors(other, count)).toContain(index)
+        }
+      }
+    }
+  })
+
+  it('밭이 늘어도 앞 9칸끼리의 이웃은 그대로다 — 맺힌 짝·새싹 자리가 바뀌지 않는다', () => {
+    for (let index = 0; index < 9; index += 1) {
+      const before = plotNeighbors(index, 9)
+      const after = plotNeighbors(index, 12).filter(other => other < 9)
+      expect(after.sort((x, y) => x - y)).toEqual([...before].sort((x, y) => x - y))
+    }
+    for (let index = 0; index < 6; index += 1) expect(plotNeighbors(index, 9).filter(other => other < 6).sort()).toEqual([...plotNeighbors(index, 6)].sort())
+    // 6칸 때 맺힌 짝(0·1번)은 20일(12칸)에도 같은 짝·같은 새싹 자리
+    const state = withPlots({ 0: ripe3('tulip'), 1: ripe3('sunflower') })
+    expect(breedPairs(state, 6)[0]).toMatchObject({ a: 0, b: 1, target: 2 })
+    expect(breedPairs(state, 25)[0]).toMatchObject({ a: 0, b: 1, target: 2 })
   })
 
   it('별 3 꽃 둘이 다 핀 다음 논 날, 옆 빈 밭에 새 색 꽃 새싹(1단계)이 돋는다 — 한 번만', () => {
@@ -391,6 +442,9 @@ describe('밭 확장 — 영어로 논 날 이정표', () => {
     expect(plant(EMPTY_GARDEN, 7, 'daisy', 7, 100).plots[7]).toEqual({ seed: 'daisy', plantedAt: 7 })
     expect(plant(EMPTY_GARDEN, 11, 'daisy', 20, 100).plots[11]).toEqual({ seed: 'daisy', plantedAt: 20 })
     expect(openPlots(withPlots({ 7: { seed: 'daisy', plantedAt: 7 } }), 0)).toBe(9)
+    // 심긴 끝 칸은 이정표 칸 수(6·9·12)로 올린다 — 열 수와 상관없이 늘 완전한 격자
+    expect(openPlots(withPlots({ 9: { seed: 'daisy', plantedAt: 7 } }), 0)).toBe(12)
+    expect(openPlots(withPlots({ 5: { seed: 'daisy', plantedAt: 0 } }), 7)).toBe(9)
   })
 })
 
@@ -428,5 +482,28 @@ describe('정원 저장값 — 교배·확장 필드는 선택 항목', () => {
     expect(once.book).toEqual({ 'orange-tulip': 1 })
     expect(once.seenPlots).toBe(9)
     expect(once.plots[0]).toMatchObject({ seed: 'tulip', bred: true })
+  })
+})
+
+describe('garden vase trimming keeps flowers spendable', () => {
+  it('rolls trimmed vase flowers into a per-kind total so counts never shrink', () => {
+    const vase = Array.from({ length: 300 }, (_, i) => (i % 2 ? 'tulip' : 'daisy') as SeedId)
+    let state: GardenState = { ...EMPTY_GARDEN, vase, vaseStars: vase.map(() => 1 as const), harvests: 300, plots: [{ seed: 'daisy', plantedAt: 0 }, ...EMPTY_GARDEN.plots.slice(1)] }
+    const before = vaseCounts(state)
+    state = harvest(state, 0, 500)
+    expect(state.vase).toHaveLength(300)
+    expect(state.vaseOld).toEqual({ daisy: 1 })
+    const after = vaseCounts(state)
+    expect(after.daisy).toBe(before.daisy + 1)
+    expect(after.tulip).toBe(before.tulip)
+  })
+  it('migrates an over-long legacy vase into the total and keeps stored totals', () => {
+    const vase = Array.from({ length: 305 }, () => 'rose')
+    const clean = cleanGarden({ vase, vaseOld: { daisy: 4, nope: 9 }, harvests: 2 })
+    expect(clean.vase).toHaveLength(300)
+    expect(clean.vaseOld).toEqual({ daisy: 4, rose: 5 })
+    expect(vaseCounts(clean).rose).toBe(305)
+    expect(clean.harvests).toBe(309)
+    expect(cleanGarden({ vase: ['rose'] }).vaseOld).toBeUndefined()
   })
 })

@@ -42,7 +42,7 @@ export const DECORATIONS: readonly Decoration[] = [
   { id: 'star-cape', name: '별 망토', rule: { kind: 'skill', skill: 'speak', at: 30 }, tier: 2, cheer: '망토 펄럭, 별이 쏟아져', wear: 'back', place: 'wear' },
   { id: 'moon-bell', name: '달 종', rule: { kind: 'skill', skill: 'listen', at: 60 }, tier: 3, cheer: '달 종소리가 들려', place: 'home' },
   { id: 'crown', name: '반짝 왕관', rule: { kind: 'words', at: 60 }, tier: 3, cheer: '왕관이다! 어울려?', wear: 'head', place: 'wear' },
-  { id: 'treasure', name: '보물 상자', rule: { kind: 'words', at: 100 }, tier: 4, cheer: '전설의 보물이야!', place: 'home' },
+  { id: 'treasure', name: '보석 보관함', rule: { kind: 'words', at: 100 }, tier: 4, cheer: '보석이 훤히 다 보이는 보관함이야, 반짝반짝!', place: 'home' },
   { id: 'explorer-hat', name: '탐험 모자', rule: { kind: 'days', at: 7 }, tier: 1, cheer: '모험 갈 준비 완료!', wear: 'head', place: 'wear' },
   { id: 'red-glasses', name: '빨간 안경', rule: { kind: 'skill', skill: 'read', at: 20 }, tier: 1, cheer: '글씨가 또렷하게 보여', wear: 'face', place: 'wear' },
   { id: 'green-scarf', name: '줄무늬 목도리', rule: { kind: 'skill', skill: 'write', at: 20 }, tier: 1, cheer: '따뜻하다, 고마워', wear: 'neck', place: 'wear' },

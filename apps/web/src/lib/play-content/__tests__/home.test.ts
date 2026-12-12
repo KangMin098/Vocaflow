@@ -413,10 +413,110 @@ describe('동료의 집 — 세트 테마·동료 가구 놀이', () => {
     expect(H.roomTheme(home, 'room')).toBe('study')
     expect(H.roomTheme(home, 'attic')).toBeNull()
   })
-  it('침대·의자·피아노가 놓인 바닥 칸을 동료 놀이 자리로 준다(뒤 줄·앞 줄 깊이 포함, 러그는 아니다)', () => {
+  it('동료 놀이 자리는 그 가구 옆 빈 바닥 칸이다 — 가구 칸 위에 서지 않고, 러그만 깔린 칸 위는 괜찮다', () => {
     let home = owned(['cloud-bed', 'mini-piano', 'sun-rug'])
     home = H.place(H.place(H.place(home, 'room', 11, 'cloud-bed'), 'room', 6, 'mini-piano'), 'room', 10, 'sun-rug')
-    expect(H.companionSpots(home, 'room').map(s => [s.cell, s.col, s.row, s.depth, s.action])).toEqual([[6, 2, 1, 'back', 'listen'], [11, 1, 2, 'front', 'sleep']])
+    // 피아노(뒤 2열) → 뒤 줄 옆 칸(앞 줄 가구에 가려지지 않는 쪽), 침대(앞 1열) → 러그만 깔린 앞 0열. 가구 쪽을 바라본다
+    expect(H.companionSpots(home, 'room').map(s => [s.cell, s.col, s.row, s.depth, s.action, s.target, s.face]))
+      .toEqual([[7, 3, 1, 'back', 'listen', 6, 'left'], [10, 0, 2, 'front', 'sleep', 11, 'right']])
     expect(H.companionSpots(home, 'attic')).toEqual([])
+  })
+})
+
+describe('동료의 집 — 동료는 가구를 가리지 않는다', () => {
+  const full = (cells: number[]) => {
+    const ids: H.FurnitureId[] = ['cloud-bed', 'bookshelf', 'heart-chair', 'study-desk', 'monstera', 'star-lamp-tall', 'toy-chest', 'aquarium', 'mini-piano', 'word-globe']
+    let home = owned([...ids, 'moon-window'])
+    cells.forEach((cell, index) => { home = H.place(home, 'room', cell, ids[index]) })
+    return H.place(home, 'room', 1, 'moon-window')
+  }
+
+  it('어떤 배치에서도 쉬는 자리·놀이 자리·보상 자리는 위층 가구가 없는 바닥 칸이다', () => {
+    const layouts = [[10], [10, 11, 12], [4, 5, 6, 7, 8, 9], [10, 11, 12, 13, 14, 15], [4, 6, 8, 11, 13, 15], [4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]
+    for (const layout of layouts) {
+      const home = full(layout)
+      const cells = roomCells(home, 'room')
+      const free = H.freeFloorCells(home, 'room')
+      expect(free.every(cell => cells[cell] === null && cell >= H.WALL_COLS), layout.join()).toBe(true)
+      for (let seed = 0; seed < 8; seed++) expect(cells[H.petRest(home, 'room', seed)!.cell], `rest ${layout.join()} ${seed}`).toBeNull()
+      expect(cells[H.petCenter(home, 'room')!.cell]).toBeNull()
+      for (const cell of [1, ...layout]) {
+        const use = H.companionUse(home, 'room', cell)!
+        expect(use, `${layout.join()} → ${cell}`).not.toBeNull()
+        expect(cells[use.cell]).toBeNull()
+        expect(use.target).toBe(cell)
+      }
+    }
+  })
+
+  it('앞 줄 쉬는 자리는 뒤 줄 가구를 가리지 않는 칸만 돈다(그런 칸이 있으면)', () => {
+    const home = full([4, 5, 6])
+    const rests = Array.from({ length: 12 }, (_, seed) => H.petRest(home, 'room', seed)!.cell)
+    expect(rests).not.toContain(10)
+    expect(rests).not.toContain(11)
+    expect(rests).not.toContain(12)
+    expect(new Set(rests).size).toBeGreaterThan(3) // 여러 빈 칸을 옮겨 다닌다
+  })
+
+  it('바닥이 꽉 차면 동료 자리가 없다(가구 위에 올라서지 않는다)', () => {
+    const ids: H.FurnitureId[] = ['cloud-bed', 'bookshelf', 'heart-chair', 'study-desk', 'monstera', 'star-lamp-tall', 'toy-chest', 'aquarium', 'mini-piano', 'word-globe']
+    let home = owned(ids)
+    ids.forEach((id, index) => { home = H.place(home, 'room', 4 + index, id) })
+    home = place(place(home, 'room', 14, 'ribbon-cushion', ['ribbon-cushion', 'book-tower']), 'room', 15, 'book-tower', ['ribbon-cushion', 'book-tower'])
+    expect(H.freeFloorCells(home, 'room')).toEqual([])
+    expect(H.petRest(home, 'room', 3)).toBeNull()
+    expect(H.petCenter(home, 'room')).toBeNull()
+    expect(H.companionUse(home, 'room', 4)).toBeNull()
+  })
+
+  it('가구·집 꾸미기마다 놀이와 쉬운 영어 한마디가 있다(옛 색 가구는 원래 가구로)', () => {
+    for (const item of H.FURNITURE) {
+      const play = H.furniturePlay(item.id)!
+      expect(play, item.id).not.toBeNull()
+      expect(play.line, item.id).toMatch(/^[A-Z][A-Za-z ,']*[!.]$/)
+      expect(play.caption.length, item.id).toBeGreaterThan(0)
+    }
+    expect(H.furniturePlay('cloud-bed')).toMatchObject({ action: 'sleep', line: 'I love my bed!' })
+    expect(H.furniturePlay('cloud-bed-pink')?.line).toBe('I love my bed!')
+    expect(H.furniturePlay('ribbon-cushion')).toMatchObject({ action: 'sit', caption: '푹신푹신, 여기 앉을래' })
+    expect(H.furniturePlay('crown')).toBeNull()
+  })
+
+  it('벽 가구를 누르면 가까운 뒤 줄 빈 칸으로 가서 구경한다', () => {
+    const home = full([10])
+    const use = H.companionUse(home, 'room', 1)!
+    expect(use).toMatchObject({ depth: 'back', action: 'look', line: 'I can see the moon!' })
+  })
+})
+
+describe('동료의 집 — 색 도감', () => {
+  it('처음 색 + 고를 수 있는 색이 전부(12 가구), 가구를 가지면 처음 색을 모은다', () => {
+    const empty = H.colorDex(EMPTY_HOME)
+    expect(empty.have).toBe(0)
+    expect(empty.total).toBe(H.FURNITURE.reduce((sum, item) => sum + 1 + H.paletteFor(item.id).length, 0))
+    expect(empty.total).toBe(78)
+    const home = owned(['heart-chair'])
+    expect(H.colorDex(home).have).toBe(1)
+    expect(H.colorDex(home).items.find(item => item.id === 'heart-chair')).toMatchObject({ owned: true, got: ['plain'] })
+  })
+
+  it('칠해 본 색이 쌓이고, 처음 색으로 되돌려도 남는다 — 저장값을 거쳐도 같고 금화는 그대로', () => {
+    let home = place(owned(['heart-chair']), 'room', 6, 'heart-chair')
+    const spent = homeSpent(home)
+    home = H.paintItem(home, 'heart-chair', 'blue')
+    home = H.paintItem(home, 'heart-chair', 'green')
+    home = H.paintItem(home, 'heart-chair', 'plain')
+    expect(home.dex).toEqual({ 'heart-chair': ['green', 'blue'] })
+    expect(H.colorDex(home).have).toBe(3)
+    expect(homeSpent(home)).toBe(spent)
+    expect(roundTrip(home)).toEqual(home)
+  })
+
+  it('옛 색 가구로 가진 색도 친다. 저장값 정리: 고를 수 없는 색·가지지 않은 가구·모르는 값은 버린다', () => {
+    const legacy = cleanHome({ owned: ['heart-chair-blue'], placed: {} })
+    expect(H.colorDex(legacy).items.find(item => item.id === 'heart-chair')?.got).toEqual(['plain', 'blue'])
+    const dirty = cleanHome({ layout: 2, owned: ['heart-chair'], placed: {}, dex: { 'heart-chair': ['pink', 'blue', 'blue', 'teal', 3], 'cloud-bed': ['blue'], nope: ['red'] } })
+    expect(dirty.dex).toEqual({ 'heart-chair': ['blue'] })
+    expect(cleanHome({ layout: 2, owned: [], placed: {}, dex: 'x' }).dex).toBeUndefined()
   })
 })

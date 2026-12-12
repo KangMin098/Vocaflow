@@ -7,6 +7,8 @@
 // 색칠하기: 산 가구에 영어 색 이름을 듣고 골라 색(hue-rotate)을 입힌다(무료). 옛 색 바꾼 가구(base + 색)는 원래 가구 + 칠한 색으로 이전한다.
 // 벽지·바닥재: 금화로 사서 방마다 고른다(원화 없이 CSS 무늬). 방 미션: 방마다 주제 낱말 가구 셋을 놓으면 동료가 새 동작·대사를 한다.
 // 영어 이름(en)은 가구를 누를 때 들려주고 철자를 잠깐 보여 준다(PlayHome).
+// 색 도감: 가구마다 칠해 본 색이 쌓인다(처음 색은 가구를 가지면 저절로). 금화를 쓰지 않는다.
+// 동료 자리: 동료는 늘 위층 가구가 없는 바닥 칸에만 선다(가구를 가리지 않는다). 가구를 누르면 그 옆으로 가서 쓰고 영어 한마디를 한다.
 
 import { DECORATIONS, type DecorationId } from './decorations'
 import type { PlayGrowth } from './growth'
@@ -259,6 +261,8 @@ export interface HomeState {
   pose?: Partial<Record<RoomId, (CellPose | null)[]>>
   /** 가구마다 칠한 색(없으면 처음 색, 옛 색 가구는 그 색) */
   paint?: Partial<Record<FurnitureId, PaintChoice>>
+  /** 색 도감 — 원래 가구마다 칠해 본 색(처음 색으로 되돌려도 남는다). 옛 저장값에는 없다 */
+  dex?: Partial<Record<BaseFurnitureId, PaintId[]>>
   /** 산 벽지·바닥재 */
   papers?: PaperId[]
   /** 방마다 고른 벽지·바닥재(없으면 그 방 기본) */
@@ -380,7 +384,34 @@ export function paintItem(home: HomeState, id: HomeItemId, choice: PaintChoice):
   else paint[id] = choice
   const rest: HomeState = { ...home }
   delete rest.paint
-  return Object.keys(paint).length > 0 ? { ...rest, paint } : rest
+  return withDex(Object.keys(paint).length > 0 ? { ...rest, paint } : rest, id, choice)
+}
+
+/** 색 도감에 칠한 색을 더한다(처음 색·이미 모은 색·고를 수 없는 색은 그대로) */
+function withDex(home: HomeState, id: HomeItemId, choice: PaintChoice): HomeState {
+  const base = baseItem(id) as BaseFurnitureId
+  if (choice === 'plain' || !paletteFor(base).includes(choice)) return home
+  const have = home.dex?.[base] ?? []
+  if (have.includes(choice)) return home
+  const colors = PAINT_COLORS.map(color => color.id).filter(color => color === choice || have.includes(color))
+  return { ...home, dex: { ...home.dex, [base]: colors } }
+}
+
+export interface DexItem { id: BaseFurnitureId; owned: boolean; /** 처음 색 + 고를 수 있는 색 */ colors: PaintChoice[]; got: PaintChoice[] }
+export interface ColorDex { have: number; total: number; items: DexItem[] }
+
+/** 색 도감: 가구마다 (처음 색 + 고를 수 있는 색) 중 모은 것. 처음 색은 가구를 가지면, 다른 색은 칠해 보면(또는 옛 색 가구로 가졌으면) 모은다 */
+export function colorDex(home: HomeState): ColorDex {
+  const bases = new Set<string>(home.owned.map(baseItem))
+  const items = FURNITURE.map(item => {
+    const colors: PaintChoice[] = ['plain', ...paletteFor(item.id)]
+    const owned = bases.has(item.id)
+    const painted = new Set<string>(home.dex?.[item.id] ?? [])
+    for (const id of home.owned) if (baseItem(id) === item.id) { const paint = homeItemPaint(id, home); if (paint) painted.add(paint) }
+    const got = owned ? colors.filter(color => color === 'plain' || painted.has(color)) : []
+    return { id: item.id, owned, colors, got }
+  })
+  return { have: items.reduce((sum, item) => sum + item.got.length, 0), total: items.reduce((sum, item) => sum + item.colors.length, 0), items }
 }
 
 /** 벽지·바닥재 사기 — 한 번만 산다 */
@@ -624,6 +655,16 @@ export function cleanHome(saved: unknown): HomeState {
     if (typeof value.floor === 'string' && papers.includes(value.floor as PaperId) && paperOf(value.floor as PaperId).kind === 'floor') next.floor = value.floor as FloorId
     if (next.wall || next.floor) style[room.id] = next
   }
+  // 색 도감 — 가진 원래 가구의 고를 수 있는 색만, 색 목록 순서로
+  const rawDex = record(raw.dex)
+  const ownedBases = new Set<string>(owned.map(baseItem))
+  const dex: Partial<Record<BaseFurnitureId, PaintId[]>> = {}
+  for (const item of FURNITURE) {
+    if (!ownedBases.has(item.id)) continue
+    const saved = list(rawDex[item.id])
+    const colors = paletteFor(item.id).filter(color => saved.includes(color))
+    if (colors.length > 0) dex[item.id] = PAINT_COLORS.map(color => color.id).filter(color => colors.includes(color))
+  }
   const missions = [...new Set(list(raw.missions).filter((id): id is RoomId => typeof id === 'string' && ROOM_IDS.has(id)))]
   const visitDay = typeof raw.visitDay === 'number' && Number.isFinite(raw.visitDay) ? raw.visitDay : undefined
   return {
@@ -631,6 +672,7 @@ export function cleanHome(saved: unknown): HomeState {
     ...(Object.keys(under).length > 0 ? { under } : {}),
     ...(Object.keys(pose).length > 0 ? { pose } : {}),
     ...(Object.keys(paint).length > 0 ? { paint } : {}),
+    ...(Object.keys(dex).length > 0 ? { dex } : {}),
     ...(papers.length > 0 ? { papers } : {}),
     ...(Object.keys(style).length > 0 ? { style } : {}),
     ...(missions.length > 0 ? { missions } : {}),
@@ -644,20 +686,117 @@ export function roomTheme(home: HomeState, room: RoomId): FurnitureSet['id'] | n
   return setProgress(home).find(item => item.done && item.room === room)?.set.id ?? null
 }
 
-export type CompanionAction = 'sleep' | 'sit' | 'listen'
-export interface CompanionSpot { cell: number; col: number; row: number; depth: FloorDepth; action: CompanionAction; caption: string }
+export type CompanionAction = 'sleep' | 'sit' | 'listen' | 'read' | 'play' | 'look'
+/** 동료가 설 바닥 칸 — col 은 바닥 줄 안의 열, row 는 1(뒤)·2(앞), face 는 바라보는 쪽 */
+export interface PetPlace { cell: number; col: number; row: 1 | 2; depth: FloorDepth; face: 'left' | 'right' }
+/** 가구 옆에서 하는 놀이 — target 은 쓰는 가구 칸, line 은 영어 한마디, caption 은 혼자 놀 때 말풍선(한국어) */
+export interface CompanionSpot extends PetPlace { target: number; action: CompanionAction; line: string; caption: string }
+export interface FurniturePlay { action: CompanionAction; line: string; caption: string }
 
-const FURNITURE_ACTIONS: Partial<Record<HomeItemId, { action: CompanionAction; caption: string }>> = {
-  'cloud-bed': { action: 'sleep', caption: '쿨쿨, 포근해' },
-  'heart-chair': { action: 'sit', caption: '푹신하다!' },
-  'mini-piano': { action: 'listen', caption: '랄라, 피아노 소리' },
+/** 가구·집 꾸미기마다 동료가 하는 놀이와 영어 한마디(쉬운 문장). 꾸미기의 한국어 말풍선은 decorations 의 cheer 를 쓴다 */
+const FURNITURE_PLAY: Partial<Record<HomeItemId, { action: CompanionAction; line: string; caption?: string }>> = {
+  'cloud-bed': { action: 'sleep', line: 'I love my bed!', caption: '쿨쿨, 포근해' },
+  'heart-chair': { action: 'sit', line: 'This chair is so soft!', caption: '푹신하다!' },
+  'mini-piano': { action: 'listen', line: 'I can play the piano!', caption: '랄라, 피아노 소리' },
+  'bookshelf': { action: 'read', line: 'I like to read books!', caption: '책 읽기 좋아!' },
+  'study-desk': { action: 'read', line: 'I can study at my desk!', caption: '공부 시간이야' },
+  'sun-rug': { action: 'play', line: 'My rug is so warm!', caption: '데굴데굴!' },
+  'monstera': { action: 'look', line: 'My plant is so green!', caption: '잎이 반짝반짝' },
+  'star-lamp-tall': { action: 'look', line: 'My lamp is so bright!', caption: '환하다!' },
+  'toy-chest': { action: 'play', line: "Let's play with my toys!", caption: '장난감 놀이!' },
+  'aquarium': { action: 'look', line: 'I can see the fish!', caption: '물고기 안녕!' },
+  'moon-window': { action: 'look', line: 'I can see the moon!', caption: '달님 안녕!' },
+  'word-globe': { action: 'play', line: "Let's spin the globe!", caption: '빙글빙글 지구본' },
+  'star-lamp': { action: 'look', line: 'My lantern is so bright!' },
+  'moon-lantern': { action: 'look', line: 'I like my moon lantern!' },
+  'note-mobile': { action: 'listen', line: 'I can hear the music!' },
+  'moon-bell': { action: 'listen', line: 'Ring, ring! I hear the bell!' },
+  'ribbon-cushion': { action: 'sit', line: 'My cushion is so soft!' },
+  'flower-pot': { action: 'look', line: 'What pretty flowers!' },
+  'rainbow-mat': { action: 'play', line: 'I like my rainbow mat!' },
+  'book-tower': { action: 'read', line: 'I have so many books!' },
+  'treasure': { action: 'play', line: 'I found a treasure box!' },
 }
 
-/** 동료가 찾아가 노는 바닥 가구 자리(침대에서 자기·의자에 앉기·피아노 듣기) — 칸 순서대로. col 은 바닥 줄 안의 열, row 는 1(뒤)·2(앞) */
+/** 그 가구·꾸미기의 놀이 — 없으면 null */
+export function furniturePlay(id: HomeItemId): FurniturePlay | null {
+  const play = FURNITURE_PLAY[baseItem(id)]
+  if (!play) return null
+  return { action: play.action, line: play.line, caption: play.caption ?? DECORATIONS.find(item => item.id === id)?.cheer ?? '' }
+}
+
+/** 방 가로 위치(0~1) — play-home.css 의 줄 여백(벽 10%·바닥 뒤 12%·앞 3%)과 같은 비율로 칸 가운데를 잰다 */
+function cellX(cell: number): number {
+  const depth = cellDepth(cell)
+  const col = cellCol(cell)
+  if (depth === null) return 0.1 + ((col + 0.5) * 0.8) / WALL_COLS
+  const inset = depth === 'back' ? 0.12 : 0.03
+  return inset + ((col + 0.5) * (1 - 2 * inset)) / FLOOR_COLS
+}
+function petPlace(cell: number, face: 'left' | 'right'): PetPlace {
+  const depth = cellDepth(cell) as FloorDepth
+  return { cell, col: cellCol(cell), row: depth === 'back' ? 1 : 2, depth, face }
+}
+/** 동료가 설 수 있는 칸: 위층 가구가 없는 바닥 칸(러그·매트 위는 괜찮다) */
+export function freeFloorCells(home: HomeState, room: RoomId): number[] {
+  const cells = roomCells(home, room)
+  return FLOOR_CELLS.filter(cell => !cells[cell])
+}
+/** 앞 줄 동료(키가 커서 뒤 줄 바닥까지 닿는다)와 다른 줄 가구가 겹치는 가로 거리 */
+const OVERLAP_X = 0.11
+/** 그 빈 칸에 섰을 때의 흠: 앞 줄이면 바로 뒤 줄 가구를 가린다(0.5 — 다른 자리가 없을 때만), 뒤 줄이면 앞 줄 가구에 가려진다(0.3) */
+function standPenalty(cells: readonly (HomeItemId | null)[], cell: number): number {
+  const depth = cellDepth(cell)
+  const x = cellX(cell)
+  const near = FLOOR_CELLS.some(other => cells[other] && cellDepth(other) !== depth && Math.abs(cellX(other) - x) < OVERLAP_X)
+  return !near ? 0 : depth === 'front' ? 0.5 : 0.3
+}
+/** x(0~1)·깊이에 가장 가까운 빈 바닥 칸 — 다른 줄이면 멀게, 가구를 가리거나 가려지는 칸은 더 멀게 친다. 같으면 앞 번호 */
+function nearestFree(home: HomeState, room: RoomId, x: number, depth: FloorDepth): number | null {
+  const cells = roomCells(home, room)
+  let best: number | null = null
+  let bestScore = Infinity
+  for (const cell of freeFloorCells(home, room)) {
+    const score = Math.abs(cellX(cell) - x) + (cellDepth(cell) === depth ? 0 : 0.2) + standPenalty(cells, cell)
+    if (score < bestScore - 1e-9) { best = cell; bestScore = score }
+  }
+  return best
+}
+
+/** 가구를 쓰러 가는 자리: 그 가구 옆 빈 바닥 칸(러그만 깔린 칸이면 그 위). 벽 가구는 가까운 뒤 줄부터. 빈 칸이 없거나 놀이가 없으면 null */
+export function companionUse(home: HomeState, room: RoomId, cell: number, layer: Layer = 'top'): CompanionSpot | null {
+  const id = layer === 'top' ? roomCells(home, room)[cell] : roomUnder(home, room)[cell]
+  const play = id ? furniturePlay(id) : null
+  if (!play) return null
+  const x = cellX(cell)
+  const stand = nearestFree(home, room, x, cellDepth(cell) ?? 'back')
+  if (stand === null) return null
+  return { ...petPlace(stand, cellX(stand) - x > 1e-9 ? 'left' : 'right'), target: cell, ...play }
+}
+
+/** 동료가 혼자 찾아가 노는 자리 — 위층 가구 칸 순서대로, 옆에 빈 바닥 칸이 있는 것만 */
 export function companionSpots(home: HomeState, room: RoomId): CompanionSpot[] {
   return roomCells(home, room).flatMap((id, cell) => {
-    const act = id ? FURNITURE_ACTIONS[baseItem(id)] : undefined
-    const depth = cellDepth(cell)
-    return act && depth ? [{ cell, col: cellCol(cell), row: depth === 'back' ? 1 : 2, depth, ...act }] : []
+    const spot = id ? companionUse(home, room, cell) : null
+    return spot ? [spot] : []
   })
+}
+
+/** 쉬는 자리: 가구를 가리지도 가려지지도 않는 빈 바닥 칸(없으면 흠이 가장 적은 칸)을 앞 줄부터 차례로 돈다
+ *  (seed 로 고른다 — 시계를 읽지 않는다). 방 가운데를 바라본다. 빈 칸이 없으면 null */
+export function petRest(home: HomeState, room: RoomId, seed: number): PetPlace | null {
+  const cells = roomCells(home, room)
+  const all = freeFloorCells(home, room)
+  if (all.length === 0) return null
+  const least = Math.min(...all.map(cell => standPenalty(cells, cell)))
+  const free = all.filter(cell => standPenalty(cells, cell) === least)
+  const order = [...free.filter(cell => cellDepth(cell) === 'front'), ...free.filter(cell => cellDepth(cell) === 'back')]
+  const cell = order[((Math.floor(seed) % order.length) + order.length) % order.length]
+  return petPlace(cell, cellX(cell) > 0.5 ? 'left' : 'right')
+}
+
+/** 방 가운데 앞쪽에서 가장 가까운 빈 바닥 칸(미션 보상 동작 자리) */
+export function petCenter(home: HomeState, room: RoomId): PetPlace | null {
+  const cell = nearestFree(home, room, 0.5, 'front')
+  return cell === null ? null : petPlace(cell, cellX(cell) > 0.5 ? 'left' : 'right')
 }

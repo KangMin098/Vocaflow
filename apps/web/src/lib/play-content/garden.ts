@@ -11,6 +11,7 @@
 // 옆 빈 밭에 정해진 「새 색」 꽃 새싹이 돋는다(빨강 + 노랑 = 주황). 확률은 없다. 논 날(영어로 논 날)에만 진행된다.
 // 새 색 꽃은 씨앗값이 없고 금화·꽃병·시장과 섞이지 않는다 — 거두면 꽃 도감(book)에 모인다.
 // 밭 확장: 영어로 논 날 이정표(GARDEN_EXPANSIONS)에 따라 6 → 9 → 12칸. 저장 배열은 늘 12칸(열리지 않은 칸은 null).
+// 격자: 6·9칸은 3열, 12칸은 4열(앞 9칸 자리는 그대로, 10~12번이 넷째 열). 이웃 판정(plotNeighbors)과 화면이 plotCell 하나를 같이 쓴다.
 // 순수 함수만 둔다 — 논 날 수·일 번호는 인자로 받는다(시계를 읽지 않는다).
 
 import { DECORATIONS, type DecorationId } from './decorations'
@@ -47,8 +48,10 @@ export const SEEDS: readonly Seed[] = [
 
 /** 처음 열린 밭 수 */
 export const PLOT_COUNT = 6
-/** 밭 한 줄의 칸 수(이웃 판정과 화면 격자가 같이 쓴다) */
+/** 앞 9칸(6·9칸 밭)의 한 줄 칸 수 — 이 9칸의 자리는 밭이 늘어도 바뀌지 않는다 */
 export const GARDEN_COLUMNS = 3
+/** 3열로 놓는 가장 넓은 밭 수 — 이보다 넓으면(12칸) 오른쪽에 넷째 열이 붙는다 */
+const BASE_PLOTS = GARDEN_COLUMNS * 3
 /** 영어로 논 날 이정표 → 열린 밭 수 */
 export const GARDEN_EXPANSIONS: readonly { days: number; plots: number }[] = [
   { days: 0, plots: PLOT_COUNT },
@@ -71,24 +74,47 @@ export function nextExpansion(playDays: number): { plots: number; days: number; 
   return next ? { plots: next.plots, days: next.days, left: next.days - days } : null
 }
 
-/** 화면에 보이는 밭 수: 열린 밭 수와 심긴 가장 끝 칸 중 큰 쪽(한 줄 단위로 올림) — 심긴 밭을 숨기지 않는다 */
+/** 화면에 보이는 밭 수: 열린 밭 수와 심긴 가장 끝 칸 중 큰 쪽(이정표 칸 수 6·9·12 로 올림) — 심긴 밭을 숨기지 않는다 */
 export function openPlots(state: GardenState, playDays: number): number {
   let last = 0
   state.plots.forEach((plot, index) => { if (plot) last = index + 1 })
-  const rows = Math.ceil(Math.max(plotCountFor(playDays), last) / GARDEN_COLUMNS)
-  return Math.min(MAX_PLOTS, rows * GARDEN_COLUMNS)
+  const need = Math.max(plotCountFor(playDays), last)
+  return GARDEN_EXPANSIONS.find(step => step.plots >= need)?.plots ?? MAX_PLOTS
 }
 
-/** 격자(GARDEN_COLUMNS 열)에서 위·아래·왼·오른 이웃 칸 */
+/** 밭 수 → 화면 격자 열 수(6·9칸 3열 · 12칸 4열). 화면(PlayGarden 인라인 열 수)과 이웃 판정이 같은 값을 쓴다 */
+export function gardenColumns(count: number): number {
+  return count > BASE_PLOTS ? GARDEN_COLUMNS + 1 : GARDEN_COLUMNS
+}
+
+/** 밭 번호 → 격자 자리(줄·열, 0부터). 앞 9칸은 늘 3열 자리 그대로이고, 12칸이 되면 10~12번 밭이 오른쪽 넷째 열에
+ *  위에서부터 붙는다 — 밭이 늘어도 이미 심은 밭이 움직이거나 이웃(교배 짝)이 바뀌지 않는다. */
+export function plotCell(index: number, count: number): { row: number; col: number } {
+  if (index < BASE_PLOTS || count <= BASE_PLOTS) return { row: Math.floor(index / GARDEN_COLUMNS), col: index % GARDEN_COLUMNS }
+  return { row: index - BASE_PLOTS, col: GARDEN_COLUMNS }
+}
+
+/** 화면 읽기 순서(위 줄부터 왼→오른)의 밭 번호 — 키보드·화면 읽기 순서가 보이는 자리와 같게 */
+export function plotOrder(count: number): number[] {
+  return Array.from({ length: Math.max(0, count) }, (_, index) => index).sort((a, b) => {
+    const x = plotCell(a, count)
+    const y = plotCell(b, count)
+    return x.row - y.row || x.col - y.col
+  })
+}
+
+/** 격자(plotCell 자리)에서 위·왼·오른·아래 이웃 칸(대각선 아님) */
 export function plotNeighbors(index: number, count: number): number[] {
   if (!Number.isInteger(index) || index < 0 || index >= count) return []
-  const col = index % GARDEN_COLUMNS
-  const list: number[] = []
-  if (index - GARDEN_COLUMNS >= 0) list.push(index - GARDEN_COLUMNS)
-  if (col > 0) list.push(index - 1)
-  if (col < GARDEN_COLUMNS - 1 && index + 1 < count) list.push(index + 1)
-  if (index + GARDEN_COLUMNS < count) list.push(index + GARDEN_COLUMNS)
-  return list
+  const here = plotCell(index, count)
+  const at = (row: number, col: number) => {
+    for (let other = 0; other < count; other += 1) {
+      const cell = plotCell(other, count)
+      if (cell.row === row && cell.col === col) return other
+    }
+    return -1
+  }
+  return [at(here.row - 1, here.col), at(here.row, here.col - 1), at(here.row, here.col + 1), at(here.row + 1, here.col)].filter(other => other >= 0)
 }
 
 /** 꽃의 바탕색 이름(영어) — 교배 규칙표의 근거 */
@@ -178,6 +204,8 @@ export interface GardenState {
   vase: SeedId[]
   /** 꽃병 꽃마다의 별(vase 와 같은 순서 · 옛 저장값은 없을 수 있다 → 1) */
   vaseStars?: FlowerStars[]
+  /** 꽃병 목록 상한(300)을 넘어 잘라 낸 꽃의 종류별 누계 — 잘려도 판매·주문에 쓸 수 있는 꽃 수가 줄지 않게(옛 저장값은 없다 → 0) */
+  vaseOld?: Partial<Record<SeedId, number>>
   /** 씨앗을 사는 데 쓴 금화 누계 */
   paid: number
   /** 거둘 때 받은 금화 중 씨앗값까지의 몫 누계 */
@@ -275,8 +303,10 @@ export function harvest(state: GardenState, plot: number, playDays: number): Gar
   const coins = harvestCoins(current.seed, stars)
   const back = Math.min(coins, seedOf(current.seed).price)
   const vaseStars = [...vaseStarList(state), stars].slice(-VASE_LIMIT)
+  const full = [...state.vase, current.seed]
+  const vaseOld = rollVase(state.vaseOld, full.slice(0, Math.max(0, full.length - VASE_LIMIT)))
   return {
-    ...state, plots, vase: [...state.vase, current.seed].slice(-VASE_LIMIT), vaseStars,
+    ...state, plots, vase: full.slice(-VASE_LIMIT), vaseStars, ...(vaseOld ? { vaseOld } : {}),
     refunded: state.refunded + back,
     earned: (state.earned ?? 0) + (coins - back),
     harvests: Math.max(state.harvests ?? 0, state.vase.length) + 1,
@@ -451,9 +481,17 @@ export function gardenEarned(state: GardenState): number {
   return count(state.earned)
 }
 
-/** 꽃병의 꽃 종류별 수 */
+/** 잘라 낸 꽃을 종류별 누계에 더한다. 더할 것도 이전 누계도 없으면 undefined(저장 모양을 바꾸지 않는다). */
+function rollVase(old: Partial<Record<SeedId, number>> | undefined, dropped: readonly SeedId[]): Partial<Record<SeedId, number>> | undefined {
+  if (!dropped.length) return old
+  const out = { ...(old ?? {}) }
+  for (const id of dropped) out[id] = (out[id] ?? 0) + 1
+  return out
+}
+
+/** 꽃병의 꽃 종류별 수(잘라 낸 꽃 누계 포함 — 판매·주문이 쓸 수 있는 전체) */
 export function vaseCounts(state: GardenState): Record<SeedId, number> {
-  const counts = Object.fromEntries(SEEDS.map(seed => [seed.id, 0])) as Record<SeedId, number>
+  const counts = Object.fromEntries(SEEDS.map(seed => [seed.id, state.vaseOld?.[seed.id] ?? 0])) as Record<SeedId, number>
   for (const id of state.vase) counts[id] += 1
   return counts
 }
@@ -487,12 +525,19 @@ export function cleanGarden(saved: unknown): GardenState {
   })
   const rawVase: unknown[] = Array.isArray(raw.vase) ? raw.vase : []
   const rawStars: unknown[] = Array.isArray(raw.vaseStars) ? raw.vaseStars : []
-  const kept = rawVase.map((id, index) => ({ id, star: rawStars[index] })).filter((item): item is { id: SeedId; star: unknown } => isSeed(item.id)).slice(-VASE_LIMIT)
+  const valid = rawVase.map((id, index) => ({ id, star: rawStars[index] })).filter((item): item is { id: SeedId; star: unknown } => isSeed(item.id))
+  const kept = valid.slice(-VASE_LIMIT)
   const vase = kept.map(item => item.id)
+  // 잘라 낸 꽃 누계: 저장된 누계 + 상한을 넘은 옛 목록. 거둔 횟수를 넘지 않게(깨진 값으로 꽃이 생기지 않게) 아래에서 묶는다
+  const rawOld = raw.vaseOld && typeof raw.vaseOld === 'object' ? raw.vaseOld as Record<string, unknown> : {}
+  const storedOld: Partial<Record<SeedId, number>> = {}
+  for (const seed of SEEDS) { const n = count(rawOld[seed.id]); if (n > 0) storedOld[seed.id] = n }
+  const rolledOld = rollVase(Object.keys(storedOld).length ? storedOld : undefined, valid.slice(0, valid.length - kept.length).map(item => item.id))
   const vaseStars = kept.map(item => (item.star === 2 || item.star === 3 ? item.star : 1) as FlowerStars)
   const refunded = count(raw.refunded)
   // 거둔 횟수는 꽃병 수 이상, 이득은 거둔 횟수 × 한 번의 최대 이득까지만(깨진 값으로 금화가 생기지 않게)
-  const harvests = Math.max(count(raw.harvests), vase.length)
+  const oldTotal = Object.values(rolledOld ?? {}).reduce((sum, n) => sum + (n ?? 0), 0)
+  const harvests = Math.max(count(raw.harvests), vase.length + oldTotal)
   const earned = Math.min(count(raw.earned), harvests * MAX_HARVEST_BONUS)
   // 깨진 값으로 금화가 생기지 않게: 지불 누계는 최소한 지금 밭의 씨앗 값 + 돌려받은 금화 이상
   const floor = plots.reduce((sum, item) => sum + (item && !item.hue ? seedOf(item.seed).price : 0), 0) + refunded
@@ -502,6 +547,7 @@ export function cleanGarden(saved: unknown): GardenState {
     return isGardenDecor(id) && rawDecor.indexOf(id) === index ? id : null
   })
   const clean: GardenState = { plots, vase, vaseStars, paid: Math.max(count(raw.paid), floor), refunded, earned, harvests, decor }
+  if (rolledOld) clean.vaseOld = rolledOld
   const rawBook = raw.book && typeof raw.book === 'object' ? raw.book as Record<string, unknown> : {}
   const book: Partial<Record<HybridId, number>> = {}
   for (const item of HYBRIDS) { const n = Math.min(BOOK_LIMIT, count(rawBook[item.id])); if (n > 0) book[item.id] = n }

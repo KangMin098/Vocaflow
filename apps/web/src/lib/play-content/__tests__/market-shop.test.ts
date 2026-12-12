@@ -22,7 +22,7 @@ function growth(total: number, week: number, playDays: number, daysThisWeek: num
 
 /** 지갑 정본(useWallet = coinBalance + useOtherSpent)과 같은 식 */
 function wallet(records: LedgerRecords): number {
-  const other = careSpent(records.care) + homeSpent(records.home) + gardenSpent(records.garden) - gardenEarned(records.garden)
+  const other = careSpent(records.care) + (records.careFolded ?? 0) + homeSpent(records.home) + gardenSpent(records.garden) - gardenEarned(records.garden)
     - trackCoins(records.claims) - marketEarned(records.market, records.garden)
   return coinBalance(records.growth, records.bought, other, records.paid)
 }
@@ -72,6 +72,13 @@ describe('금화 장부 = 지갑', () => {
       expect(head.learnTotal).toBeLessThanOrEqual(head.earnedTotal)
       expect(head.earnedTotal).toBeLessThanOrEqual(ledgerTotals(ledger).income)
     }
+  })
+
+  it('접어 둔 옛 돌봄 금화도 지난주까지 돌봄에 더해 장부와 지갑이 같다', () => {
+    const r = records({ careFolded: 37 })
+    const ledger = ledgerFromRecords(r)
+    expect(ledgerTotals(ledger).balance).toBe(wallet(r))
+    expect(ledger.spend.find(line => line.key === 'care-before')?.amount).toBe(5 + 10 + 37)
   })
 
   it('지갑이 0에서 멈추면 그 차이를 한 줄로 보여 식을 맞춘다', () => {

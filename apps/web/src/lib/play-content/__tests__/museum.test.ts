@@ -1,6 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/museum.test.ts
 import { describe, expect, it } from 'vitest'
-import { balancedColumns, buildMuseum, completedHalls, curatorLine, hallNeighbors, hallSeenId, museumTour, stripEdges, MUSEUM_GOAL, MUSEUM_HALLS, markSeen, museumPreview, museumQuiz, newlyCompleted, MUSEUM_TOTAL, museumSeenKey, newlyFilled, openHalls, parseSeen, THEMED_TOTAL, visibleSlotCount, WING_COUNT, WING_SIZE } from '../museum'
+import { balancedColumns, buildMuseum, completedHalls, curatorLine, CURATOR_LINES, donatedFromSeenSlots, donationBatch, donationLine, donationSpeech, hallNeighbors, hallOfWord, hallSeenId, museumDonatedKey, museumTour, museumWords, newlyDonated, stripEdges, MISC_BASE, MISC_WING_NAME, MUSEUM_GOAL, MUSEUM_HALLS, markSeen, museumPreview, museumQuiz, newlyCompleted, MUSEUM_TOTAL, museumSeenKey, newlyFilled, openHalls, parseSeen, THEMED_TOTAL, TOPIC_WING_TOTAL, TOPIC_WINGS, visibleSlotCount, WING_COUNT, WING_ROW } from '../museum'
+import { SPECIMEN_TOPICS, topicWords } from '../museum-specimen'
 import { PLAY_WORDS } from '../words'
 import { knownWordList } from '../growth'
 
@@ -22,12 +23,18 @@ describe('museum', () => {
     expect(m.halls[0].slots.map(s => s.word)).toEqual([...MUSEUM_HALLS[0].words])
     expect(m.halls.filter(h => h.kind === 'theme').flatMap(h => h.slots).every(s => s.word.length > 0)).toBe(true)
   })
-  it('기억 수가 전체를 넘어도 전체에서 멈추고, 주제 칸을 넘는 수는 새 낱말관에 이어 놓는다', () => {
+  it('기억 수가 전체를 넘어도 전체에서 멈추고, 주제 칸을 넘는 수는 표본실 차례로 이어 놓는다', () => {
     expect(buildMuseum(g(9999)).donated).toBe(MUSEUM_TOTAL)
+    expect(buildMuseum(g(9999)).total).toBe(MUSEUM_TOTAL)
     expect(buildMuseum(g(-3)).donated).toBe(0)
     const m = buildMuseum(g(THEMED_TOTAL + 5))
-    expect(m.halls.find(h => h.id === 'wing-1')!.filled).toBe(5)
-    expect(m.halls.find(h => h.id === 'wing-1')!.slots[0].id).toBe('wing-1:0')
+    const first = m.halls.find(h => h.id === TOPIC_WINGS[0].id)!
+    expect(first.id).toBe('wing-animal')
+    expect(first.filled).toBe(5)
+    expect(first.slots[0]).toEqual({ id: 'wing-animal:0', filled: true, word: '' })
+    // 첫 표본실을 넘치면 다음 표본실로
+    const spill = buildMuseum(g(THEMED_TOTAL + TOPIC_WINGS[0].words.length + 2))
+    expect(spill.halls.find(h => h.id === TOPIC_WINGS[1].id)!.filled).toBe(2)
   })
   it('낱말 목록이 있으면 그 낱말만 해당 전시실에 놓는다', () => {
     const m = buildMuseum(g(50), ['Cat', 'happy', 'sad', 'hot', 'cold', 'big', 'small', 'zebra'])
@@ -36,20 +43,51 @@ describe('museum', () => {
     const feeling = m.halls.find(h => h.id === 'feeling')!
     expect(feeling.complete).toBe(true)
     expect(m.halls[0].slots.find(s => s.filled)?.word).toBe('cat')
-    // 주제 밖 낱말(zebra)은 새 낱말관에 낱말 id 로
-    const wing = m.halls.find(h => h.id === 'wing-1')!
+    // 주제 밖 낱말(zebra)은 분류 표본실(동물 표본실)에 낱말 id 로
+    const wing = m.halls.find(h => h.id === 'wing-animal')!
+    expect(wing.name).toBe('동물 표본실')
     expect(wing.slots[0]).toEqual({ id: 'new:zebra', filled: true, word: 'zebra' })
     expect(wing.filled).toBe(1)
   })
-  it('낱말 방식 새 낱말관: 가나다순, 새 낱말이 앞에 끼어도 본 기록은 그 낱말을 가리킨다', () => {
-    const before = buildMuseum(g(0), ['zebra', 'kite'])
+  it('표본실: 주제 밖 낱말은 분류별 표본실에, 분류에 없는 낱말은 여러 낱말관에 놓는다(채운 칸이 앞)', () => {
+    const m = buildMuseum(g(0), ['zebra', 'kite', 'apple', 'museum', 'quokka', 'purple', 'cat'])
+    const wordsOf = (id: string) => m.halls.find(h => h.id === id)!.slots.filter(s => s.filled).map(s => s.word)
+    expect(wordsOf('wing-animal')).toEqual(['zebra'])
+    expect(wordsOf('wing-toy')).toEqual(['kite'])
+    expect(wordsOf('wing-food')).toEqual(['apple'])
+    expect(wordsOf('wing-place')).toEqual(['museum'])
+    expect(wordsOf('wing-misc')).toEqual(['purple', 'quokka'])
+    expect(wordsOf('animal')).toEqual(['cat'])
+    expect(m.donated).toBe(7)
+    // 채운 칸이 표본실 앞쪽에 모인다(빈 받침대는 뒤)
+    const animalWing = m.halls.find(h => h.id === 'wing-animal')!
+    expect(animalWing.slots.findIndex(s => !s.filled)).toBe(1)
+    expect(animalWing.slots.slice(1).every(s => !s.filled && s.word === '' && s.id.startsWith('wing-animal:'))).toBe(true)
+    expect(hallOfWord('Cat')).toBe('animal')
+    expect(hallOfWord('zebra')).toBe('wing-animal')
+    expect(hallOfWord('quokka')).toBe('wing-misc')
+    expect(hallOfWord('123')).toBeNull()
+  })
+  it('낱말 방식 표본실: 새 낱말이 앞에 끼어도 본 기록(예전 new:낱말 id)은 그 낱말을 가리킨다', () => {
+    const before = buildMuseum(g(0), ['quokka', 'axolotl'])
     const seen = newlyFilled(before, [])
-    expect(seen).toEqual(['new:kite', 'new:zebra'])
-    const after = buildMuseum(g(0), ['zebra', 'kite', 'apple'])
-    expect(newlyFilled(after, seen)).toEqual(['new:apple'])
-    expect(after.halls.find(h => h.id === 'wing-1')!.slots.slice(0, 3).map(s => s.word)).toEqual(['apple', 'kite', 'zebra'])
+    expect(seen).toEqual(['new:axolotl', 'new:quokka'])
+    const after = buildMuseum(g(0), ['quokka', 'axolotl', 'jigsaw'])
+    expect(newlyFilled(after, seen)).toEqual(['new:jigsaw'])
+    expect(after.halls.find(h => h.id === 'wing-misc')!.slots.slice(0, 3).map(s => s.word)).toEqual(['axolotl', 'jigsaw', 'quokka'])
+    // 예전 가나다순 새 낱말관에서 본 기록(new:zebra)은 동물 표본실로 옮겨도 다시 비추지 않는다
+    expect(newlyFilled(buildMuseum(g(0), ['zebra']), ['new:zebra'])).toEqual([])
     // 낱말 꼴이 아닌 값은 진열하지 않는다
     expect(buildMuseum(g(0), ['', '  ', '123', '<b>']).donated).toBe(0)
+  })
+  it('여러 낱말관은 기억 낱말이 기본 칸보다 많으면 줄 단위로 늘어나고 버리지 않는다', () => {
+    const many = Array.from({ length: MISC_BASE + 5 }, (_, i) => `qx${String.fromCharCode(97 + Math.floor(i / 26))}${String.fromCharCode(97 + (i % 26))}`)
+    const m = buildMuseum(g(0), many)
+    const misc = m.halls.find(h => h.id === 'wing-misc')!
+    expect(misc.filled).toBe(many.length)
+    expect(misc.slots.length).toBe(Math.ceil(many.length / WING_ROW) * WING_ROW)
+    expect(m.total).toBe(MUSEUM_TOTAL - MISC_BASE + misc.slots.length)
+    expect(m.donated).toBe(many.length)
   })
   it('새로 채운 칸과 본 기록', () => {
     const m = buildMuseum(g(3))
@@ -81,10 +119,28 @@ describe('museum', () => {
     expect(new Set(all)).toEqual(new Set(Object.keys(PLAY_WORDS)))
     expect(THEMED_TOTAL).toBe(Object.keys(PLAY_WORDS).length)
     expect(MUSEUM_GOAL).toBe(600)
-    expect(MUSEUM_TOTAL).toBe(THEMED_TOTAL + WING_COUNT * WING_SIZE)
+    expect(MUSEUM_TOTAL).toBe(THEMED_TOTAL + TOPIC_WING_TOTAL + MISC_BASE)
     expect(MUSEUM_TOTAL).toBeGreaterThanOrEqual(MUSEUM_GOAL)
-    expect(MUSEUM_TOTAL - WING_SIZE).toBeLessThan(MUSEUM_GOAL)
+    expect(MUSEUM_TOTAL - WING_ROW).toBeLessThan(MUSEUM_GOAL)
     expect(buildMuseum(g(0)).halls).toHaveLength(MUSEUM_HALLS.length + WING_COUNT)
+    expect(buildMuseum(g(0)).total).toBe(MUSEUM_TOTAL)
+  })
+  it('표본실 칸 수는 분류표 자료에서 센다(주제 전시실 낱말 제외 · 낱말마다 한 칸 · 전시실끼리 겹치지 않음)', () => {
+    const themed = new Set<string>(MUSEUM_HALLS.flatMap(h => [...h.words]))
+    expect(TOPIC_WINGS.map(w => w.topic)).toEqual(SPECIMEN_TOPICS.map(t => t.id).filter(id => topicWords(id).some(word => !themed.has(word))))
+    for (const wing of TOPIC_WINGS) {
+      expect(wing.words).toEqual(topicWords(wing.topic).filter(word => !themed.has(word)))
+      expect(wing.name).toMatch(/ 표본실$/)
+    }
+    expect(TOPIC_WING_TOTAL).toBe(TOPIC_WINGS.reduce((sum, w) => sum + w.words.length, 0))
+    const all = TOPIC_WINGS.flatMap(w => [...w.words])
+    expect(new Set(all).size).toBe(all.length)
+    expect(all.some(word => themed.has(word))).toBe(false)
+    const m = buildMuseum(g(0))
+    for (const wing of TOPIC_WINGS) expect(m.halls.find(h => h.id === wing.id)!.slots).toHaveLength(wing.words.length)
+    const misc = m.halls[m.halls.length - 1]
+    expect([misc.id, misc.name, misc.kind, misc.slots.length]).toEqual(['wing-misc', MISC_WING_NAME, 'wing', MISC_BASE])
+    expect(m.halls.find(h => h.id === 'wing-time')!.name).toBe('날·시간 표본실')
   })
   it('처음 완성한 전시실만 의식 대상이고 본 뒤에는 다시 나오지 않는다', () => {
     const m = buildMuseum(g(0), ['mom', 'dad', 'brother', 'sister', 'baby', 'family', 'cat'])
@@ -112,6 +168,7 @@ describe('museum unlock · preview · quiz', () => {
     expect(openHalls(buildMuseum(g(3))).map(h => h.id)).toEqual(['animal', 'food'])
     expect(openHalls(buildMuseum(g(14))).map(h => h.id)).toEqual(['animal', 'food', 'color', 'action', 'feeling'])
     expect(openHalls(buildMuseum(g(0), ['ten'])).map(h => h.id)).toEqual(['animal', 'number'])
+    expect(openHalls(buildMuseum(g(0), ['kite'])).map(h => h.id)).toEqual(['animal', 'wing-toy'])
     const unlocks = buildMuseum(g(0)).halls.map(h => h.unlockAt)
     expect(unlocks).toEqual([...unlocks].sort((a, b) => a - b))
   })
@@ -138,11 +195,11 @@ describe('museum unlock · preview · quiz', () => {
     expect(balancedColumns(2, 4)).toBe(2)
     for (const hall of MUSEUM_HALLS) expect(balancedColumns(hall.words.length, 6)).toBeGreaterThanOrEqual(3)
   })
-  it('새 낱말관은 채운 칸 + 다음 빈 줄까지만 보인다', () => {
-    const wing = buildMuseum(g(THEMED_TOTAL + 13)).halls.find(h => h.id === 'wing-1')!
+  it('표본실은 채운 칸 + 다음 빈 줄까지만 보인다', () => {
+    const wing = buildMuseum(g(THEMED_TOTAL + 13)).halls.find(h => h.id === 'wing-animal')!
     expect(visibleSlotCount(wing, 12)).toBe(24)
     expect(visibleSlotCount({ ...wing, filled: 0 }, 12)).toBe(12)
-    expect(visibleSlotCount({ ...wing, filled: WING_SIZE }, 12)).toBe(WING_SIZE)
+    expect(visibleSlotCount({ ...wing, filled: wing.slots.length }, 12)).toBe(wing.slots.length)
     const theme = buildMuseum(g(0)).halls[0]
     expect(visibleSlotCount(theme, 4)).toBe(theme.slots.length)
   })
@@ -156,11 +213,11 @@ describe('museum unlock · preview · quiz', () => {
     expect(museumQuiz('animal', word, ko)).toEqual(q)
     expect(museumQuiz('animal', word, () => undefined)).toBeNull()
   })
-  it('새 낱말관 되짚기는 그 관에 진열된 낱말에서만, 뜻이 모자라면 null', () => {
+  it('표본실 되짚기는 그 관에 진열된 낱말에서만, 뜻이 모자라면 null', () => {
     const ko = (w: string) => `뜻-${w}`
-    expect(museumQuiz('wing-1', 'kite', ko, ['apple', 'kite', 'zebra'])?.choices).toHaveLength(3)
-    expect(museumQuiz('wing-1', 'kite', ko, ['kite', 'zebra'])).toBeNull()
-    expect(museumQuiz('wing-1', 'kite', ko)).toBeNull()
+    expect(museumQuiz('wing-misc', 'kite', ko, ['apple', 'kite', 'zebra'])?.choices).toHaveLength(3)
+    expect(museumQuiz('wing-misc', 'kite', ko, ['kite', 'zebra'])).toBeNull()
+    expect(museumQuiz('wing-animal', 'zebra', ko)).toBeNull()
   })
 })
 
@@ -178,10 +235,11 @@ describe('knownWordList', () => {
 })
 
 describe('museum curator · tour · strip · route', () => {
-  it('관장 해설: 주제 전시실마다 영어 한 문장, 새 낱말관은 같은 해설', () => {
-    for (const hall of MUSEUM_HALLS) expect(curatorLine(hall.id).en).toMatch(/^[A-Z][A-Za-z ,'!]+!$/)
+  it('관장 해설: 주제 전시실·표본실마다 영어 한 문장, 여러 낱말관은 예전 새 낱말관 해설', () => {
+    for (const hall of buildMuseum(g(0)).halls) expect(curatorLine(hall.id).en).toMatch(/^[A-Z][A-Za-z ,'!]+!$/)
     expect(curatorLine('animal').en).toBe('These are animals you know!')
-    expect(curatorLine('wing-3')).toEqual(curatorLine('wing-1'))
+    expect(curatorLine('wing-animal').en).not.toBe(curatorLine('animal').en)
+    expect(curatorLine('wing-misc')).toEqual(CURATOR_LINES.wing)
   })
   it('관람 투어: 완성 전시실 낱말로 3문제, 보기 3개(정답 포함·중복 없음·같은 전시실), 결정적', () => {
     const hall = buildMuseum(g(0), [...MUSEUM_HALLS[0].words]).halls[0]
@@ -197,12 +255,20 @@ describe('museum curator · tour · strip · route', () => {
     expect(new Set(tour.map(q => q.choices.indexOf(q.word))).size).toBeGreaterThan(1)
     expect(museumTour(hall)).toEqual(tour)
   })
-  it('관람 투어: 진열 낱말이 3개 미만이거나 낱말이 없는 칸(문턱 방식 새 낱말관)은 문제를 만들지 않는다', () => {
+  it('관람 투어: 진열 낱말이 3개 미만이거나 낱말이 없는 칸(문턱 방식 표본실)은 문제를 만들지 않는다', () => {
     expect(museumTour({ slots: [{ id: 'a', filled: true, word: 'cat' }, { id: 'b', filled: true, word: 'dog' }] })).toEqual([])
-    expect(museumTour(buildMuseum(g(9999)).halls.find(h => h.id === 'wing-1')!)).toEqual([])
+    expect(museumTour(buildMuseum(g(9999)).halls.find(h => h.id === 'wing-animal')!)).toEqual([])
     const three = museumTour({ slots: ['cat', 'dog', 'cow'].map(word => ({ id: word, filled: true, word })) })
     expect(three).toHaveLength(3)
     for (const q of three) expect([...q.choices].sort()).toEqual(['cat', 'cow', 'dog'])
+  })
+  it('관람 투어: 완성한 표본실 낱말로도 3문제', () => {
+    const transport = TOPIC_WINGS.find(w => w.topic === 'transport')!
+    const hall = buildMuseum(g(0), [...transport.words]).halls.find(h => h.id === transport.id)!
+    expect(hall.complete).toBe(true)
+    const tour = museumTour(hall)
+    expect(tour).toHaveLength(3)
+    for (const q of tour) for (const choice of q.choices) expect(transport.words).toContain(choice)
   })
   it('칩 띠 끝 표시: 넘칠 때만, 끝까지 밀면 사라진다', () => {
     expect(stripEdges(0, 800, 800)).toEqual({ start: false, end: false })
@@ -216,5 +282,40 @@ describe('museum curator · tour · strip · route', () => {
     expect(hallNeighbors(open, 'animal')).toEqual({ prev: null, next: expect.objectContaining({ id: 'food' }) })
     expect(hallNeighbors(open, 'color')).toEqual({ prev: expect.objectContaining({ id: 'food' }), next: null })
     expect(hallNeighbors(open, 'body')).toEqual({ prev: null, next: null })
+  })
+})
+
+describe('museum donation ceremony', () => {
+  it('기증 한마디: 낱말이 놓일 전시실로 정하고, 모든 전시실에 영어 한 줄이 있다', () => {
+    const m = buildMuseum(g(0))
+    for (const hall of m.halls) {
+      const word = hall.kind === 'theme' ? MUSEUM_HALLS.find(h => h.id === hall.id)!.words[0] : TOPIC_WINGS.find(w => w.id === hall.id)?.words[0] ?? 'quokka'
+      const line = donationLine(word)
+      expect(line.hall).toBe(hall.id)
+      expect(line.en).toMatch(/^[A-Z][A-Za-z ,'!]+!$/)
+      expect(line.ko).toContain(hall.name)
+    }
+  })
+  it('관장 부엉이 말: 한 낱말은 낱말 + 한마디, 여럿은 앞 3개 + 전체 수', () => {
+    expect(donationSpeech([])).toBeNull()
+    expect(donationSpeech(['cat'])).toEqual({ en: 'cat! A new animal for our museum!', ko: '동물관에 새 진열품이 왔어요' })
+    expect(donationSpeech(['cat', 'dog'])?.en).toBe('cat, dog! 2 new words for our museum!')
+    expect(donationSpeech(['a', 'b', 'c', 'd', 'e'])).toEqual({ en: 'a, b, c, and more! 5 new words for our museum!', ko: '새 낱말 5개가 박물관에 왔어요' })
+    expect(donationBatch(['a', 'b', 'c', 'd', 'e'])).toEqual({ shown: ['a', 'b', 'c'], more: 2 })
+    expect(donationBatch(['a'])).toEqual({ shown: ['a'], more: 0 })
+  })
+  it('새로 기억한 낱말만(기기마다 낱말당 한 번), 문턱 방식은 없음', () => {
+    const m = buildMuseum(g(0), ['dog', 'cat', 'zebra'])
+    expect(museumWords(m)).toEqual(['cat', 'dog', 'zebra'])
+    expect(newlyDonated(m, [])).toEqual(['cat', 'dog', 'zebra'])
+    expect(newlyDonated(m, ['cat', 'zebra'])).toEqual(['dog'])
+    expect(newlyDonated(m, ['cat', 'dog', 'zebra', 'old'])).toEqual([])
+    expect(newlyDonated(buildMuseum(g(5)), [])).toEqual([])
+    expect(museumDonatedKey('c1')).toBe('everyen-play-museum-donated:c1')
+  })
+  it('기증 기록이 없는 기기는 예전 본 칸 기록이 가리키는 낱말을 본 것으로 친다', () => {
+    const m = buildMuseum(g(0), ['cat', 'dog', 'zebra'])
+    expect(donatedFromSeenSlots(m, ['animal:2', 'new:zebra', 'hall:animal', 'food:0'])).toEqual(['cat', 'zebra'])
+    expect(newlyDonated(m, donatedFromSeenSlots(m, ['animal:2', 'new:zebra']))).toEqual(['dog'])
   })
 })

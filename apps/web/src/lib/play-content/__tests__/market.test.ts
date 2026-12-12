@@ -80,7 +80,7 @@ describe('market', () => {
   it('migrates the old wish and dream keys into the two goal slots', () => {
     // 찜(작은 값) + 꿈(큰 값) → 두 칸
     expect(cleanMarket({ wish: 'star-lamp', dream: 'word-globe' }).goals).toEqual({ small: 'star-lamp', big: 'word-globe' })
-    // 찜과 꿈이 같은 물건(보물 상자)이면 값에 맞는 한 칸에만 들어간다
+    // 찜과 꿈이 같은 물건(보석 보관함)이면 값에 맞는 한 칸에만 들어간다
     expect(cleanMarket({ wish: 'treasure', dream: 'treasure' }).goals).toEqual({ small: null, big: 'treasure' })
     // 둘 다 큰 값이면 큰 칸은 꿈이 먼저
     expect(cleanMarket({ wish: 'crown', dream: 'aquarium' }).goals).toEqual({ small: null, big: 'aquarium' })

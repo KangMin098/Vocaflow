@@ -160,7 +160,7 @@ export function growthCelebrations(seen: GrowthMarks | null, now: GrowthMarks): 
 
 /**
  * 나무 다음 단계 게이지. 나무 단계 = 네 가지 단계 평균(내림)이므로 횟수가 다 차도 듣기 정답률 문턱에 막히면 자라지 않는다.
- * 그때는 100%·「0번 더」 대신 실제로 남은 조건(듣기 첫 시도 정답률)을 돌려준다 — 게이지는 99%에서 멈춘다.
+ * 그때는 100%·「0번 더」 대신 실제로 남은 조건(듣기 첫 시도 정답률)을 돌려주고, 게이지도 그 조건(정답률 ÷ 문턱)을 그린다.
  */
 export interface TreeNext { stage: number; nextAt: number | null; percent: number; toGo: number; listenGate: { need: number; rate: number | null } | null }
 export function treeNext(growth: PlayGrowth): TreeNext {
@@ -174,7 +174,9 @@ export function treeNext(growth: PlayGrowth): TreeNext {
   const listen = skillStage('listen', growth)
   const blocked = stage + 1 >= 4 && listen.gated && listen.stage <= stage
   const listenGate = blocked ? { need: LISTEN_STAGE_GATE, rate: growth.listening.week ?? growth.listening.lastWeek } : null
-  if (listenGate) percent = Math.min(percent, 99)
+  // 막혀 있으면 게이지는 정답률 ÷ 문턱(지금 62% · 문턱 70% → 89%) — 글자(지금 62% · 70%)와 막대가 같은 것을 말한다.
+  // 놀이 횟수도 아직 모자라면 둘 중 더 먼 쪽(작은 값). 아직 재지 못했으면(5번 미만) 0%. 어느 쪽이든 99%를 넘지 않는다.
+  if (listenGate) percent = Math.min(percent, listenGate.rate === null ? 0 : Math.round((Math.max(0, listenGate.rate) / listenGate.need) * 100), 99)
   else if (toGo > 0) percent = Math.min(percent, 99)
   return { stage, nextAt, percent, toGo, listenGate }
 }
@@ -199,6 +201,16 @@ export function weekActivity(growth: PlayGrowth): { now: number; last: number } 
   if (!weeks || weeks.length < 2) return null
   const sum = (week: GrowthWeek) => SKILLS.reduce((total, skill) => total + week.skills[skill], 0)
   return { now: sum(weeks[weeks.length - 1]), last: sum(weeks[weeks.length - 2]) }
+}
+
+/** 4주 놀이 추이(오래된 주 → 이번 주): 주마다 네 가지를 더한 실제 활동 수와 가장 많은 주. 주별 기록이 두 주 미만이거나 모든 주가 0이면 null(그리지 않는다). */
+export interface WeekTrendItem { start: number; total: number }
+export function weekTrend(growth: PlayGrowth): { weeks: WeekTrendItem[]; max: number } | null {
+  const weeks = growth.weeks
+  if (!weeks || weeks.length < 2) return null
+  const items = weeks.map(week => ({ start: week.start, total: SKILLS.reduce((total, skill) => total + week.skills[skill], 0) }))
+  const max = Math.max(...items.map(item => item.total))
+  return max > 0 ? { weeks: items, max } : null
 }
 
 /** 주간 목표(WEEKLY_DAY_GOAL 일)를 채운 주에 한 번만 축하한다. 기기에 {week, met}을 둔다.

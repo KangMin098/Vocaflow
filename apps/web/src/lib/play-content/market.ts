@@ -35,6 +35,28 @@ export interface MarketState {
   goals: MarketGoals
   /** 납품한 부엉이 주문서 */
   orders?: OrderRecord[]
+  /** 선물 기록(gifts)이 길어져 앞에서 잘려 나간 꽃 수(종류별) — 잘린 꽃도 「쓴 꽃」으로 남아 다시 팔 수 없다 */
+  giftedOld?: Partial<Record<SeedId, number>>
+  /** 주문 기록(orders)이 길어져 앞에서 잘려 나간 주문의 누적 — 잘라도 쓴 꽃·기념품과 번 금화가 그대로다 */
+  orderArchive?: OrderArchive
+}
+
+/**
+ * 잘려 나간 주문서의 누적. used·souvenirs 는 쓴 것(다시 팔 수 없다), counted·countedSouvenirs·tips 는 금화로 센 것.
+ * 이름은 일부러 허브 동기화의 「쌓이는 금화 숫자」 규칙(hub-sync COUNTER)에 걸리지 않게 했다 — 두 기기가 같은 기록을
+ * 잘랐을 때 더하지 않고 큰 쪽을 고른다(금화가 두 번 세지지 않게).
+ */
+export interface OrderArchive {
+  /** 잘린 주문에 쓴 꽃(종류별, 금화로 안 센 주문도 포함) */
+  used: Partial<Record<SeedId, number>>
+  /** 그중 금화로 센 꽃(종류별) */
+  counted: Partial<Record<SeedId, number>>
+  /** 잘린 주문에 낸 기념품(앨범 순번) */
+  souvenirs: number[]
+  /** 그중 금화로 센 기념품 */
+  countedSouvenirs: number[]
+  /** 금화로 센 주문의 보너스 합 */
+  tips: number
 }
 
 export const EMPTY_GOALS: MarketGoals = { small: null, big: null }
@@ -42,12 +64,60 @@ export const EMPTY_MARKET: MarketState = { soldFlowers: {}, soldSouvenirs: [], g
 const GIFT_LIMIT = 300
 const ORDER_LIMIT = 400
 
-/** 꽃병에서 판 것 + 선물한 것 + 주문서로 납품한 것(종류별) */
+/** 꽃병에서 판 것 + 선물한 것 + 주문서로 납품한 것(종류별) — 기록에서 잘려 나간 선물·주문의 누적도 더한다 */
 export function flowersUsed(state: MarketState): Record<SeedId, number> {
-  const used = Object.fromEntries(SEEDS.map(seed => [seed.id, state.soldFlowers[seed.id] ?? 0])) as Record<SeedId, number>
+  const used = Object.fromEntries(SEEDS.map(seed => [seed.id, (state.soldFlowers[seed.id] ?? 0) + (state.giftedOld?.[seed.id] ?? 0) + (state.orderArchive?.used[seed.id] ?? 0)])) as Record<SeedId, number>
   for (const gift of state.gifts) used[gift.seed] += 1
   for (const order of state.orders ?? []) if (order.seed) used[order.seed] += order.count
   return used
+}
+
+/** 선물 기록을 GIFT_LIMIT 까지 자르고, 잘린 꽃은 giftedOld 누적에 더한다(쓴 꽃 수가 줄지 않게) */
+function trimGifts(state: MarketState, gifts: GiftRecord[]): MarketState {
+  if (gifts.length <= GIFT_LIMIT) return { ...state, gifts }
+  const cut = gifts.length - GIFT_LIMIT
+  const giftedOld: Partial<Record<SeedId, number>> = { ...state.giftedOld }
+  for (const gift of gifts.slice(0, cut)) giftedOld[gift.seed] = (giftedOld[gift.seed] ?? 0) + 1
+  return { ...state, gifts: gifts.slice(cut), giftedOld }
+}
+
+/** 남은 꽃 자리(꽃병 − 판 꽃). 꽃병을 모르면 끝없음 — orderEarned 와 주문 자르기가 같은 기준을 쓴다 */
+function orderRoom(state: MarketState, garden?: GardenState): Record<SeedId, number> {
+  const vase = garden ? vaseAvailable(garden, {}) : null
+  return Object.fromEntries(SEEDS.map(seed => [seed.id, vase ? Math.max(0, vase[seed.id] - (state.soldFlowers[seed.id] ?? 0)) : Infinity])) as Record<SeedId, number>
+}
+
+/**
+ * 주문 기록을 ORDER_LIMIT 까지 자르고, 잘린 주문은 orderArchive 누적에 옮긴다.
+ * 금화로 셀지는 orderEarned 의 걸음과 똑같이 정한다(앞선 누적 → 잘린 주문 순서) — 그래서 잘라도 주문서 수입이 그대로다.
+ */
+function trimOrders(state: MarketState, orders: OrderRecord[], garden?: GardenState): MarketState {
+  if (orders.length <= ORDER_LIMIT) return { ...state, orders }
+  const cut = orders.length - ORDER_LIMIT
+  const prev = state.orderArchive
+  const archive: OrderArchive = {
+    used: { ...prev?.used }, counted: { ...prev?.counted },
+    souvenirs: [...(prev?.souvenirs ?? [])], countedSouvenirs: [...(prev?.countedSouvenirs ?? [])], tips: prev?.tips ?? 0,
+  }
+  const room = orderRoom(state, garden)
+  for (const seed of SEEDS) room[seed.id] = Math.max(0, room[seed.id] - (archive.counted[seed.id] ?? 0))
+  const sold = new Set([...state.soldSouvenirs, ...archive.souvenirs])
+  for (const order of orders.slice(0, cut)) {
+    if (order.seed) {
+      archive.used[order.seed] = (archive.used[order.seed] ?? 0) + order.count
+      if (order.count > room[order.seed]) continue
+      room[order.seed] -= order.count
+      archive.counted[order.seed] = (archive.counted[order.seed] ?? 0) + order.count
+      archive.tips += orderBonus(order.slot)
+    } else if (order.souvenir) {
+      if (!archive.souvenirs.includes(order.souvenir)) archive.souvenirs.push(order.souvenir)
+      if (sold.has(order.souvenir)) continue
+      sold.add(order.souvenir)
+      archive.countedSouvenirs.push(order.souvenir)
+      archive.tips += orderBonus(order.slot)
+    }
+  }
+  return { ...state, orders: orders.slice(cut), orderArchive: archive }
 }
 
 /** 아직 팔거나 선물할 수 있는 꽃(종류별) */
@@ -57,7 +127,7 @@ export function flowersLeft(state: MarketState, garden: GardenState): Record<See
 
 /** 아직 팔거나 납품하지 않은 기념품(앨범 순번) */
 export function souvenirsLeft(state: MarketState, trips: TripState): number[] {
-  const sold = new Set([...state.soldSouvenirs, ...(state.orders ?? []).flatMap(order => (order.souvenir ? [order.souvenir] : []))])
+  const sold = new Set([...state.soldSouvenirs, ...(state.orderArchive?.souvenirs ?? []), ...(state.orders ?? []).flatMap(order => (order.souvenir ? [order.souvenir] : []))])
   return souvenirIds(trips).filter(n => !sold.has(n))
 }
 
@@ -76,7 +146,7 @@ export function sellSouvenir(state: MarketState, trips: TripState, n: number): M
 /** 동료에게 꽃 선물 — 금화는 오가지 않고 기분만 오른다 */
 export function giftFlower(state: MarketState, garden: GardenState, seed: SeedId, companionId: string, day: number): MarketState {
   if (!companionId || !Number.isInteger(day) || flowersLeft(state, garden)[seed] < 1) return state
-  return { ...state, gifts: [...state.gifts, { seed, companionId, day }].slice(-GIFT_LIMIT) }
+  return trimGifts(state, [...state.gifts, { seed, companionId, day }])
 }
 
 /** 오늘 이 동료가 받은 꽃 수(기분 표시용, 하루 최대 2칸) */
@@ -95,12 +165,32 @@ export function salesEarned(state: MarketState, garden?: GardenState): number {
   return total + new Set(state.soldSouvenirs).size * SOUVENIR_PRICE
 }
 
-/** 주문서 수입 — 납품한 주문마다 판 값 + 그 칸의 보너스. 꽃은 (판 것 + 앞선 납품)을 빼고도 꽃병에 남아 있던 만큼만 센다. */
+/**
+ * 주문서 수입 — 납품한 주문마다 판 값 + 그 칸의 보너스. 꽃은 (판 것 + 앞선 납품)을 빼고도 꽃병에 남아 있던 만큼만 센다.
+ * 잘려 나간 주문의 누적(orderArchive)을 먼저 센다 — 기록을 잘라도 수입이 줄지 않는다.
+ */
 export function orderEarned(state: MarketState, garden?: GardenState): number {
-  const vase = garden ? vaseAvailable(garden, {}) : null
-  const room = Object.fromEntries(SEEDS.map(seed => [seed.id, vase ? Math.max(0, vase[seed.id] - (state.soldFlowers[seed.id] ?? 0)) : Infinity])) as Record<SeedId, number>
+  const room = orderRoom(state, garden)
   const sold = new Set(state.soldSouvenirs)
   let total = 0
+  const archive = state.orderArchive
+  if (archive) {
+    let units = 0
+    for (const seed of SEEDS) {
+      const n = Math.min(archive.counted[seed.id] ?? 0, room[seed.id])
+      room[seed.id] -= n
+      units += n
+      total += n * flowerSellPrice(seed.id)
+    }
+    for (const n of new Set(archive.countedSouvenirs)) {
+      if (sold.has(n)) continue
+      units += 1
+      total += SOUVENIR_PRICE
+    }
+    for (const n of archive.souvenirs) sold.add(n)
+    // 보너스는 센 주문 수를 넘을 수 없다(주문 한 장에 꽃·기념품이 하나 이상) — 깨진 저장값이 금화를 부풀리지 않게
+    total += Math.min(archive.tips, units * MAIN_ORDER_BONUS)
+  }
   for (const order of state.orders ?? []) {
     if (order.seed) {
       if (order.count > room[order.seed]) continue
@@ -288,7 +378,7 @@ export function deliverOrder(state: MarketState, garden: GardenState, trips: Tri
   const record: OrderRecord = 'souvenir' in pick
     ? { day: order.day, slot: order.slot, count: 1, souvenir: pick.souvenir }
     : { day: order.day, slot: order.slot, seed: pick.seed, count: pick.count }
-  return { ...state, orders: [...(state.orders ?? []), record].slice(-ORDER_LIMIT) }
+  return trimOrders(state, [...(state.orders ?? []), record], garden)
 }
 
 /* ── 저금 목표(작은 목표 · 큰 목표) ─────────────────────────────── */
@@ -413,7 +503,36 @@ function cleanGoals(raw: Record<string, unknown>): MarketGoals {
   }
 }
 
-/** 저장값 정리 */
+const isCount = (value: unknown): value is number => Number.isInteger(value) && (value as number) > 0
+
+/** 종류별 꽃 수 정리(아는 꽃 · 양의 정수만) */
+function cleanSeedCounts(value: unknown): Partial<Record<SeedId, number>> {
+  const out: Partial<Record<SeedId, number>> = {}
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    for (const [id, n] of Object.entries(value as Record<string, unknown>)) if (isSeed(id) && isCount(n)) out[id] = n
+  }
+  return out
+}
+
+/** 잘린 주문 누적 정리 — 센 꽃은 쓴 꽃을, 센 기념품은 낸 기념품을 넘지 않게 맞춘다. 비면 undefined */
+function cleanOrderArchive(value: unknown): OrderArchive | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
+  const raw = value as Record<string, unknown>
+  const used = cleanSeedCounts(raw.used)
+  const counted: Partial<Record<SeedId, number>> = {}
+  for (const [id, n] of Object.entries(cleanSeedCounts(raw.counted)) as [SeedId, number][]) {
+    const capped = Math.min(n, used[id] ?? 0)
+    if (capped > 0) counted[id] = capped
+  }
+  const ids = (list: unknown) => (Array.isArray(list) ? [...new Set((list as unknown[]).filter(isCount))] : [])
+  const souvenirs = ids(raw.souvenirs)
+  const countedSouvenirs = ids(raw.countedSouvenirs).filter(n => souvenirs.includes(n))
+  const tips = isCount(raw.tips) ? raw.tips : 0
+  if (!Object.keys(used).length && !souvenirs.length) return undefined
+  return { used, counted, souvenirs, countedSouvenirs, tips }
+}
+
+/** 저장값 정리 — 길이 한도를 넘는 선물·주문 기록은 잘라서 누적으로 옮긴다(쓴 꽃·번 금화가 줄지 않게) */
 export function cleanMarket(saved: unknown): MarketState {
   if (!saved || typeof saved !== 'object') return EMPTY_MARKET
   const raw = saved as Record<string, unknown>
@@ -428,7 +547,7 @@ export function cleanMarket(saved: unknown): MarketState {
     : []
   const gifts = Array.isArray(raw.gifts)
     ? (raw.gifts as unknown[]).filter((gift): gift is GiftRecord => !!gift && typeof gift === 'object'
-      && isSeed((gift as GiftRecord).seed) && typeof (gift as GiftRecord).companionId === 'string' && Number.isInteger((gift as GiftRecord).day)).slice(-GIFT_LIMIT)
+      && isSeed((gift as GiftRecord).seed) && typeof (gift as GiftRecord).companionId === 'string' && Number.isInteger((gift as GiftRecord).day))
     : []
   // 주문 한 칸에 한 장: 예전 기록은 하루 한 장(d:일), 새 기록은 묶음·칸마다 한 장(main:첫날 · easy:첫날)
   const seen = new Set<string>()
@@ -452,8 +571,18 @@ export function cleanMarket(saved: unknown): MarketState {
       return [{ day, ...tag, count: 1, souvenir: order.souvenir as number }]
     }
     return []
-  }).slice(-ORDER_LIMIT)
-  return { soldFlowers, soldSouvenirs, gifts, goals: cleanGoals(raw), ...(orders.length ? { orders } : {}) }
+  })
+  const giftedOld = cleanSeedCounts(raw.giftedOld)
+  const orderArchive = cleanOrderArchive(raw.orderArchive)
+  const base: MarketState = {
+    soldFlowers, soldSouvenirs, gifts: [], goals: cleanGoals(raw),
+    ...(Object.keys(giftedOld).length ? { giftedOld } : {}),
+    ...(orderArchive ? { orderArchive } : {}),
+  }
+  // 예전 저장값이 한도를 넘으면 여기서 누적으로 옮긴다(꽃병을 모르므로 금화로 셀지는 orderEarned 가 꽃병으로 다시 맞춘다)
+  const trimmed = trimOrders(trimGifts(base, gifts), orders)
+  if (!trimmed.orders?.length) delete trimmed.orders
+  return trimmed
 }
 
 /* ── 금화 장부 · 부엉이 인사 ─────────────────────────────── */
@@ -573,6 +702,8 @@ export interface LedgerRecords {
   bought: readonly DecorationId[]
   paid: Partial<Record<DecorationId, number>>
   care: readonly CareRecord[]
+  /** 기기에 남기지 않고 접어 둔 옛 돌봄 금화(pet-care foldedCoins) — 지난주까지 돌봄에 더한다 */
+  careFolded?: number
   home: HomeState
   garden: GardenState
   market: MarketState
@@ -595,7 +726,10 @@ export function ledgerFromRecords(records: LedgerRecords, rules: { play: number;
     marketTotal: salesEarned(records.market, records.garden),
     orderTotal: orderEarned(records.market, records.garden),
     eventTotal: trackCoins(records.claims),
-    care: records.care.map(record => ({ day: record.day, price: CARE_ITEMS.find(item => item.id === record.item)?.price ?? 0 })),
+    care: [
+      ...(records.careFolded ? [{ day: Number.NEGATIVE_INFINITY, price: records.careFolded }] : []),
+      ...records.care.map(record => ({ day: record.day, price: CARE_ITEMS.find(item => item.id === record.item)?.price ?? 0 })),
+    ],
     weekStart: weekStartOf(records.today),
     decorTotal: decorSpent(records.bought, records.paid),
     homeTotal: homeSpent(records.home),

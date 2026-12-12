@@ -1,0 +1,132 @@
+// apps/web/src/app/kids/_data/__tests__/word-memory-server.test.ts
+// 아이 기록 읽기: 쪽(range)으로 끝까지 읽고, 상한을 넘으면 가장 최근 기록을 남긴다(옛 .limit(2000) 오름차순은 최근 기록을 버렸다).
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { SupabaseClient } from '@supabase/supabase-js'
+
+const m = vi.hoisted(() => ({ db: null as unknown }))
+vi.mock('server-only', () => ({}))
+vi.mock('../profiles', () => ({ guardianClient: async () => ({ db: m.db, guardianId: 'g1' }), ownedChild: async () => undefined }))
+vi.mock('../load-course', () => ({
+  loadKidsCourse: async () => ({ course: { activities: [
+    { id: 'a1', kind: 'listen', target: { word: 'sun', ko: '해', audio: '/sun.wav' }, choices: [{ word: 'moon', ko: '달', audio: '/moon.wav' }], instruction: '', instructionAudio: '' },
+  ] } }),
+}))
+import { loadPlayGrowth, readNewestRows, readPlayWordEvidence, RECEIPT_CEILING, RECEIPT_PAGE } from '../word-memory-server'
+
+type Row = Record<string, unknown> & { created_at: string }
+type Call = { table: string; select: string; filters: [string, unknown][]; orders: [string, boolean][]; range?: [number, number]; head: boolean; in?: [string, unknown[]] }
+
+/** PostgREST 흉내: eq 필터 · order(여러 키) · range · head count · in(response->>kind). maxRows 를 넘는 range 는 잘라 준다. */
+function fakeDb(tables: Record<string, Row[]>, maxRows = RECEIPT_PAGE) {
+  const calls: Call[] = []
+  const run = (call: Call) => {
+    let rows = (tables[call.table] ?? []).filter(row => call.filters.every(([col, value]) => row[col] === value))
+    if (call.in) { const [col, values] = call.in; rows = rows.filter(row => col === 'response->>kind' && values.includes((row.response as { kind?: string } | null)?.kind)) }
+    rows = [...rows].sort((a, b) => {
+      for (const [col, ascending] of call.orders) {
+        const x = String(a[col]), y = String(b[col])
+        if (x !== y) return (x < y ? -1 : 1) * (ascending ? 1 : -1)
+      }
+      return 0
+    })
+    return rows
+  }
+  const db = {
+    from(table: string) {
+      const call: Call = { table, select: '', filters: [], orders: [], head: false }
+      calls.push(call)
+      const builder = {
+        select(cols: string, opts?: { head?: boolean }) { call.select = cols; call.head = opts?.head === true; return builder },
+        eq(col: string, value: unknown) { call.filters.push([col, value]); return builder },
+        in(col: string, values: unknown[]) { call.in = [col, values]; return builder },
+        order(col: string, opts?: { ascending?: boolean }) { call.orders.push([col, opts?.ascending !== false]); return builder },
+        range(from: number, to: number) {
+          call.range = [from, to]
+          const page = run(call).slice(from, Math.min(to + 1, from + maxRows))
+          return Promise.resolve({ data: page, error: null })
+        },
+        then(resolve: (value: unknown) => unknown) { return Promise.resolve(resolve({ data: null, count: call.head ? run(call).length : null, error: null })) },
+      }
+      return builder
+    },
+  }
+  return { db: db as unknown as SupabaseClient, calls }
+}
+
+const at = (i: number) => new Date(Date.UTC(2026, 0, 1) + i * 60000).toISOString()
+const receipts = (n: number, kind = 'listen') => Array.from({ length: n }, (_, i) => ({ child_id: 'c1', guardian_id: 'g1', course_id: 'course', revision: 'r1', activity_id: 'a1', response: { kind, correct: true, assisted: false }, created_at: at(i) }))
+
+describe('readNewestRows', () => {
+  const source = (n: number) => Array.from({ length: n }, (_, i) => n - 1 - i) // 최근 → 오래된 순(값 = 오래된 순번)
+  const pager = (rows: number[], cap = Infinity) => {
+    const ranges: [number, number][] = []
+    return { ranges, page: (from: number, to: number) => { ranges.push([from, to]); return Promise.resolve({ data: rows.slice(from, Math.min(to + 1, from + cap)), error: null }) } }
+  }
+  it('reads every page until a short page and returns oldest → newest', async () => {
+    const { ranges, page } = pager(source(7))
+    expect(await readNewestRows(page, 100, 3)).toEqual({ rows: [0, 1, 2, 3, 4, 5, 6], truncated: false })
+    expect(ranges).toEqual([[0, 2], [3, 5], [6, 8]])
+  })
+  it('keeps the newest rows when the ceiling is hit, and an exact ceiling is not truncated', async () => {
+    expect(await readNewestRows(pager(source(9)).page, 5, 2)).toEqual({ rows: [4, 5, 6, 7, 8], truncated: true })
+    expect(await readNewestRows(pager(source(5)).page, 5, 2)).toEqual({ rows: [0, 1, 2, 3, 4], truncated: false })
+  })
+  it('throws on a query error (callers hide or return null as before)', async () => {
+    await expect(readNewestRows(() => Promise.resolve({ data: null, error: { message: 'x' } }), 10, 2)).rejects.toThrow()
+  })
+  it('uses the PostgREST default max-rows as the page size', () => {
+    expect(RECEIPT_PAGE).toBe(1000)
+    expect(RECEIPT_CEILING).toBeGreaterThan(2000)
+  })
+})
+
+describe('readPlayWordEvidence', () => {
+  it('reads more than one page newest-first with the guardian filter and keeps the newest receipts', async () => {
+    const reviewRows = Array.from({ length: 1200 }, (_, i) => ({ id: i + 1, child_id: 'c1', guardian_id: 'g1', word: 'sun', correct: i % 2 === 0, created_at: at(i) }))
+    const { db, calls } = fakeDb({ play_activity_receipts: [...receipts(2500), ...receipts(3).map(row => ({ ...row, child_id: 'other' }))], play_review_receipts: reviewRows })
+    const { evidence, words, reviews } = await readPlayWordEvidence(db, 'g1', 'c1')
+    const activity = calls.filter(call => call.table === 'play_activity_receipts')
+    expect(activity.map(call => call.range)).toEqual([[0, 999], [1000, 1999], [2000, 2999]])
+    expect(activity[0].select).toBe('course_id,revision,activity_id,response,created_at')
+    expect(activity[0].filters).toEqual([['child_id', 'c1'], ['guardian_id', 'g1']])
+    expect(activity[0].orders[0]).toEqual(['created_at', false])
+    const review = calls.filter(call => call.table === 'play_review_receipts')
+    expect(review.map(call => call.range)).toEqual([[0, 999], [1000, 1999]])
+    expect(review[0].select).toBe('word,correct,created_at')
+    expect(reviews).toHaveLength(1200)
+    expect(reviews.at(-1)?.created_at).toBe(at(1199)) // 오래된 → 최근 순, 가장 최근 기록이 남는다
+    expect([...words.keys()]).toEqual(['sun', 'moon'])
+    expect(evidence).toHaveLength(2500 + 1200)
+    expect(evidence[2499].at.toISOString()).toBe(at(2499))
+  })
+  it('throws the same error when a page fails', async () => {
+    const db = { from: () => { const b = { select: () => b, eq: () => b, order: () => b, range: () => Promise.resolve({ data: null, error: { message: 'boom' } }) }; return b } } as unknown as SupabaseClient
+    await expect(readPlayWordEvidence(db, 'g1', 'c1')).rejects.toThrow('word evidence unavailable')
+  })
+})
+
+describe('loadPlayGrowth', () => {
+  beforeEach(() => { m.db = null })
+  const now = new Date(Date.UTC(2026, 0, 30))
+  it('counts every receipt past 4000 rows (old .limit(4000) shrank plays)', async () => {
+    m.db = fakeDb({ play_activity_receipts: receipts(4500), play_review_receipts: [] }).db
+    const growth = await loadPlayGrowth('c1', now)
+    expect(growth?.skills.listen.total).toBe(4500)
+  })
+  it('at the ceiling keeps the newest rows and never lets totals fall below the real DB count', async () => {
+    const rows = [...receipts(RECEIPT_CEILING + 5, 'listen'), ...receipts(3, 'repeat').map((row, i) => ({ ...row, activity_id: `old-${i}`, created_at: '2025-01-01T00:00:00.000Z' }))]
+    const fake = fakeDb({ play_activity_receipts: rows, play_review_receipts: [] })
+    m.db = fake.db
+    const growth = await loadPlayGrowth('c1', now)
+    // 읽은 행은 최근 RECEIPT_CEILING 개뿐이지만 기능별 누적은 DB 전체 수로 채운다
+    expect(growth?.skills.listen.total).toBe(RECEIPT_CEILING + 5)
+    expect(growth?.skills.speak.total).toBe(3)
+    const counts = fake.calls.filter(call => call.head)
+    expect(counts).toHaveLength(4)
+    expect(counts.every(call => call.filters.some(([col, value]) => col === 'guardian_id' && value === 'g1'))).toBe(true)
+  })
+  it('returns null when the receipts cannot be read', async () => {
+    m.db = { from: () => { const b = { select: () => b, eq: () => b, order: () => b, range: () => Promise.resolve({ data: null, error: { message: 'boom' } }) }; return b } }
+    expect(await loadPlayGrowth('c1', now)).toBeNull()
+  })
+})
