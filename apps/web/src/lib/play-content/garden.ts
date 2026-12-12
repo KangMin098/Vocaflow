@@ -14,6 +14,8 @@ export interface Seed {
   id: SeedId
   name: string
   flower: string
+  /** 꽃의 영어 이름(듣기 버튼으로 들려준다) */
+  english: string
   price: number
   /** 한 단계 자라는 데 필요한 논 날 수 */
   daysPerStage: number
@@ -24,12 +26,12 @@ export interface Seed {
 }
 
 export const SEEDS: readonly Seed[] = [
-  { id: 'daisy', name: '데이지 씨앗', flower: '데이지', price: 6, daysPerStage: 1, refund: 3, color: '#f4f1e6' },
-  { id: 'tulip', name: '튤립 알뿌리', flower: '튤립', price: 10, daysPerStage: 1, refund: 5, color: '#e0566b' },
-  { id: 'sunflower', name: '해바라기 씨앗', flower: '해바라기', price: 14, daysPerStage: 2, refund: 7, color: '#f2b632' },
-  { id: 'lavender', name: '라벤더 씨앗', flower: '라벤더', price: 18, daysPerStage: 2, refund: 9, color: '#9a7fd1' },
-  { id: 'rose', name: '장미 묘목', flower: '장미', price: 24, daysPerStage: 3, refund: 12, color: '#c8324a' },
-  { id: 'starbell', name: '별방울꽃 씨앗', flower: '별방울꽃', price: 36, daysPerStage: 4, refund: 20, color: '#6fb6e8' },
+  { id: 'daisy', name: '데이지 씨앗', flower: '데이지', english: 'daisy', price: 6, daysPerStage: 1, refund: 3, color: '#f4f1e6' },
+  { id: 'tulip', name: '튤립 알뿌리', flower: '튤립', english: 'tulip', price: 10, daysPerStage: 1, refund: 5, color: '#e0566b' },
+  { id: 'sunflower', name: '해바라기 씨앗', flower: '해바라기', english: 'sunflower', price: 14, daysPerStage: 2, refund: 7, color: '#f2b632' },
+  { id: 'lavender', name: '라벤더 씨앗', flower: '라벤더', english: 'lavender', price: 18, daysPerStage: 2, refund: 9, color: '#9a7fd1' },
+  { id: 'rose', name: '장미 묘목', flower: '장미', english: 'rose', price: 24, daysPerStage: 3, refund: 12, color: '#c8324a' },
+  { id: 'starbell', name: '별방울꽃 씨앗', flower: '별방울꽃', english: 'bluebell', price: 36, daysPerStage: 4, refund: 20, color: '#6fb6e8' },
 ]
 
 export const PLOT_COUNT = 6
@@ -79,6 +81,16 @@ export function seedOf(id: SeedId): Seed {
 export function plotStage(plot: Plot, playDays: number): number {
   const grown = Math.max(0, playDays - plot.plantedAt)
   return Math.min(RIPE_STAGE, Math.floor(grown / seedOf(plot.seed).daysPerStage))
+}
+
+/** 가장 싼 씨앗 값 */
+export const CHEAPEST_SEED = Math.min(...SEEDS.map(seed => seed.price))
+
+/** 빈 밭에 적는 심기 조건 — 고른 씨앗이 있으면 바로, 아니면 살 수 있는지(금화)로 안내한다. */
+export function emptyPlotHint(balance: number, picked: SeedId | null): { ready: boolean; text: string } {
+  if (picked && balance >= seedOf(picked).price) return { ready: true, text: '눌러서 심기' }
+  if (balance >= CHEAPEST_SEED) return { ready: false, text: '씨앗을 고르면 심어요' }
+  return { ready: false, text: `금화 ${CHEAPEST_SEED - Math.max(0, balance)}개 더 모으면 심어요` }
 }
 
 /** 다음 단계까지 남은 논 날 수(다 자랐으면 0) */
