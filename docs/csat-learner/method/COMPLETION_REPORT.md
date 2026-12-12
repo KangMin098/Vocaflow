@@ -83,14 +83,28 @@
 [REVIEW_PACK.md](./REVIEW_PACK.md)(20분 분량 · 첫 쪽이 교사용 요약)를 PDF나 문서로 보내고, §6 「답을 보내 주실 곳」의 물음 넷과 유형마다 반박 물음 ① ②(26 × 2 = 52)에 **예 / 아니오 / 조건부 + 반례 회차#번호**로 답을 받는다. 받은 답은 §1 M6 교사 검토 줄에 수(받은 수 / 52 · 반례 문항 · 고친 유형)로 적는다.
 
 ### ③ 분석 overlay DB 적용 — 결정
-화면은 이미 overlay 파일을 먼저 읽으므로 적용하지 않아도 동작한다. DB 원본도 맞추려면 [DB_APPLY_PLAN §2](./DB_APPLY_PLAN.md)의 SQL(UPDATE 2,180문 · DDL/삭제 없음 · apply sha256 `970b149c…` · rollback 파일 있음)을 보고 승인한다. 승인 전에는 아무도 적용하지 않는다.
+화면은 이미 overlay 파일을 먼저 읽으므로 적용하지 않아도 동작한다. DB 원본도 맞추려면 [DB_APPLY_PLAN §2](./DB_APPLY_PLAN.md)의 SQL(UPDATE 2,180문 · DDL/삭제 없음)를 보고 승인한다. 2026-12-07 03:2x 지금 overlay 로 `node scripts/csat/method/m5/overlay/emit-db-sql.mjs` 를 다시 돌려 만든 판이다 — apply sha256 `402ff644ccc997dba9ccd93b803ce66390f0630fb77b84498164f484a056020f`(2,474,838 B) · rollback sha256 `d7261835360a734636edb065cf961235dd06eb97fc44a8b68afdcdd1ec6756f6`(3,512,780 B · 원본 값이 그대로라 이전과 같음). 그 뒤 overlay 가 또 바뀌면 승인 전에 같은 스크립트로 다시 만든다. 승인 전에는 아무도 적용하지 않는다.
 
 ### ④ Google TTS 키
 강의 오디오는 **만들지 않았다** — TTS 키가 없다. 키를 `.env.local` 에 넣은 뒤에야 음성 생성을 돌릴 수 있다(키 값은 문서 · 코드에 적지 않는다).
 
 ### ⑤ 정리할 서버 · 폴더 (결정 ③ 으로 작업 세션은 끄지 · 지우지 않았다)
 - 개발 서버: 포트 **3021** · **3022**(PID 29636) · **3023**(완주용 서버 — #10 이 끝난 뒤).
-- 빌드 폴더: `apps/web/.next-dev3022` · `apps/web/.next-dev-pilot3023` · `apps/web/.next-dev-walk3023` (`.gitignore` 의 `.next-dev*` 로 커밋 대상 아님).
+- 크기는 2026-12-07 03:26 `du -sh` 실측(지우지 않았다 · `.gitignore` 의 `.next-dev*` 로 커밋 대상 아님):
+
+| 자리 | 크기 |
+|---|---|
+| `apps/web/.next-dev` | 174M |
+| `apps/web/.next-dev3022` | 157M |
+| `apps/web/.next-dev-pilot3023` | 63M |
+| `apps/web/.next-dev-walk3023` | 139M |
+| `apps/web/.next-dev-walk3024` | 167M |
+| `scripts/csat/method/tmp/` | 748K (잰 때 값 — 빌드가 쓰는 중일 수 있음) |
+| `output/csat-pilot/` (완주 캡처 `full-walk*` 약 29M 포함) | 34M |
+| `apps/web/.csat-walk.tmp.mjs` (완주 임시 스크립트 · 03:46 실측) | 28K |
+| 합 | 약 734M |
+
+- 완주 빌드 폴더는 `.next-dev-walk3024` 가 마지막이다 — 더 만들지 않는다.
 
 ### ⑥ 원격 push · PR
 로컬 main 통합(#19)까지만 한다. 원격 push · PR 은 사용자가 정한다.

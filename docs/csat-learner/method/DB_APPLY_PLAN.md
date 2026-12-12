@@ -87,8 +87,10 @@ END $$;
 
 | 파일 | 문 수 | 바이트 | sha256 |
 |---|---|---|---|
-| `docs/csat-learner/method/db-apply/overlay-v2.2.apply.sql` | 2,180 | 2,420,980 | `970b149cd5fac2cf7a37a44206e7120a2c80cb585f4563d1e845885582665fc6` |
+| `docs/csat-learner/method/db-apply/overlay-v2.2.apply.sql` | 2,180 | 2,474,838 | `402ff644ccc997dba9ccd93b803ce66390f0630fb77b84498164f484a056020f` |
 | `docs/csat-learner/method/db-apply/overlay-v2.2.rollback.sql` | 2,180 | 3,512,780 | `d7261835360a734636edb065cf961235dd06eb97fc44a8b68afdcdd1ec6756f6` |
+
+> 다시 만듦 2026-12-07(#18b): 19:23 판 이후 overlay 가 바뀌어 `node scripts/csat/method/m5/overlay/emit-db-sql.mjs` 로 apply 를 다시 만들었다(옛 sha `970b149c…` 폐기). rollback 은 원본 값(`overlay/in/` · 내보낸 판)이 그대로라 sha 가 같다. 원본 값은 2026-12-06 내보낸 것 — 승인 직전에 DB 원본 판이 바뀌었으면 `version` 묶임으로 그 문항은 0행이 된다(덮지 않음). DB 에는 적용하지 않았다.
 
 문 꼴(전문의 모든 줄이 이 두 꼴 중 하나다):
 
