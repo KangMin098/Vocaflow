@@ -127,3 +127,6 @@
   .kids-root .play-hub-hero .play-tree-gauge,
   .kids-root .play-hub-hero .play-tree-gauge[data-gate] { display: none; }
 }
+
+/* 돌보기 버튼(물·햇빛·영양제) — 패드 가로 왼쪽 열에서 「영양제 / 2」로 줄이 바뀌지 않게 */
+.kids-root .play-hub-hero .play-tree-item { white-space: nowrap; padding-left: 10px; padding-right: 10px; gap: 6px; }
