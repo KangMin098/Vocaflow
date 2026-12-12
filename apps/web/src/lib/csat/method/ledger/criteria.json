@@ -2,7 +2,7 @@
  "_meta": {
   "version": "2.2",
   "from": "docs/csat-learner/method/criteria-v2.2.json",
-  "from_sha256": "84b4952dd9939678413669c7f1750234e84a48abfb31cf84cc6a0b756d7f8c96",
+  "from_sha256": "eadeb9f112043069d6c44edabf11aa13c48c0690d3dc463a5a2e5ee513c9b3d6",
   "takeaway_from": "docs/csat-learner/method/takeaway-v2.json",
   "takeaway_sha256": "2b33a9230697b28f564ccfdbeb07c1350453979d6a54897a2b77f724a8797509",
   "script": "scripts/csat/method/m5/build-ledger.mjs",
@@ -1358,7 +1358,7 @@
    },
    "method": [
     {
-     "step": "각 단락 첫 문장의 지시어·정관사를 보고 받을 말을 가리고, 앞 단락 끝에서 처음 이름 붙은 말을 풀어 쓰는 머리도 잇는다.",
+     "step": "각 단락 첫 문장의 지시어·정관사를 보고 받을 말을 가린다. 앞 단락 끝에서 처음 이름 붙은 말을 풀어 쓰는 머리도 잇는다.",
      "say": "받을 말 찾기",
      "group": "받는 말 잇고 차례 세우기"
     },
@@ -1658,17 +1658,17 @@
    },
    "method": [
     {
-     "step": "칸마다 지문의 대응 문장을 찾아 같은 뜻인지 맞댄다.",
+     "step": "자리마다 지문의 대응 문장을 찾아 같은 뜻인지 맞댄다.",
      "say": "칸마다 짝 문장 찾기",
      "group": "재진술 대응·합치기"
     },
     {
-     "step": "칸마다 대응 문장을 찾고 칸 낱말 방향을 지문 평가와 맞춘다.",
+     "step": "자리마다 대응 문장을 찾고 자리 낱말 방향을 지문 평가와 맞춘다.",
      "say": "칸 낱말 방향 맞추기",
      "group": "관계로 방향 정하기 + lures 방향·극성 뒤집기"
     },
     {
-     "step": "지문 끝 결론 문장에서 칸 성분을 거꾸로 찾는다.",
+     "step": "지문 끝 결론 문장에서 자리 성분을 거꾸로 찾는다.",
      "say": "끝 결론에서 찾기",
      "group": "갈래 걸음"
     }

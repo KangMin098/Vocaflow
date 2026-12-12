@@ -125,7 +125,10 @@ describe('L5 — 유형별 판단 순서', () => {
     expect(validateGuideLecture(ins, P).issues).toEqual([])
     expect(ins.cues[1].segments[0].text.startsWith('될 때도 있어요. 근데 어색하다는')).toBe(true)
     for (const t of ['refer', 'long_reference', 'order', 'blank', 'implication', 'irrelevant', 'purpose', 'mood', 'content_match', 'claim', 'main_point', 'topic', 'title', 'summary', 'vocab_choice', 'grammar_choice']) {
-      const l = lectureL5(t, judgmentRoute(t))!
+      const route = judgmentRoute(t)!
+      // 원장 판단 걸음이 3보다 적은 유형(R-TOPIC 2걸음)은 화면 단추도 그만큼이라 강의를 내지 않는다(새 문장을 짓지 않는다)
+      if (route.detail.length < 3) { expect(lectureL5(t, route), t).toBeNull(); continue }
+      const l = lectureL5(t, route)!
       expect(validateGuideLecture(l, P).issues, t).toEqual([])
       expect(l.cues.map((c) => c.segments[0].text)).toEqual(judgmentRoute(t)!.detail)
     }

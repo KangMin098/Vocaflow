@@ -36,6 +36,7 @@
     "components/csat/goal/GoalReachScreen.tsx",
     "components/csat/goal/v2/GoalBookDialogV2.tsx",
     "components/csat/goal/v2/JudgmentRouteV2.tsx",
+    "components/csat/goal/v2/StagedChoice.tsx",
     "components/csat/home/ContinuePanel.tsx",
     "components/csat/home/RecordScreen.tsx",
     "components/csat/judgment/GrammarTool.tsx",
