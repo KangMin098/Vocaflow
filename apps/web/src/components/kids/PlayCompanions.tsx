@@ -11,7 +11,7 @@ import type { PlayGrowth } from '@/lib/play-content/growth'
 import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
 import { dayStamps } from '@/lib/play-content/play-days'
-import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
+import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayBurst } from './PlayBurst'
 
 const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [decoration.id, decoration])) as Record<DecorationId, (typeof DECORATIONS)[number]>
@@ -179,6 +179,13 @@ export function WeeklyBox({ growth, childId }: { growth: PlayGrowth; childId?: s
     try { setOpened(cleanOpened(JSON.parse(localStorage.getItem(key) ?? '[]'))) } catch { /* 저장소 없음 */ }
   }, [key])
   const box = weeklyBox(growth, opened)
+  // 상자 열기 축하는 차례표 3순위 — 진화·도장 연출이 진행 중이면 그 뒤에 터진다
+  const boxTurn = useCelebrationTurn('weekly-box', justOpened, 3)
+  useEffect(() => {
+    if (!boxTurn) return
+    const timer = setTimeout(() => finishCelebration('weekly-box'), 1800)
+    return () => clearTimeout(timer)
+  }, [boxTurn])
   if (box.weekId === null) return null
   const open = () => {
     if (!box.ready || box.weekId === null) return
@@ -194,7 +201,7 @@ export function WeeklyBox({ growth, childId }: { growth: PlayGrowth; childId?: s
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/kids/${art.art}-${box.card.season === 2 ? 5 : 3}.webp`} alt="" aria-hidden="true" draggable={false} />
           <p className="break-keep" role={justOpened ? 'status' : undefined}><b>{art.name}{box.card.season === 2 && <small> · 두 번째 앨범</small>}</b>{box.card.line}{box.albumDone && <em className="play-cheer-done">첫 앨범 완성! 다음 주부터 두 번째 앨범이 시작돼요</em>}</p>
-          {justOpened && <PlayBurst pieces={16} />}
+          {boxTurn && <PlayBurst pieces={16} />}
         </div>
       : <button type="button" className="play-weekly-box-btn" disabled={!box.ready} onClick={open} aria-label={box.ready ? '주간 응원 상자 열기' : `주간 응원 상자 — 이번 주 ${box.daysLeft}일 더 놀면 열려요`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

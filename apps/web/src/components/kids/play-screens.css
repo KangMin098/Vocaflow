@@ -1774,3 +1774,9 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .play-companion-wear[data-wear='neck'] { position: absolute; top: 34%; left: 50%; width: 40%; translate: -50% 0; z-index: 2; pointer-events: none; }
 .play-companion-wear[data-wear='side'] { position: absolute; bottom: 18%; right: -4%; width: 34%; z-index: 2; pointer-events: none; animation: play-decor-bob 2.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .play-companion-wear[data-wear='side'] { animation: none; } }
+
+/* 움직임 줄이기: 착용 아이템은 멈추지 않고 은은한 밝기 숨쉬기로 낮춘다(이동·회전 제거, 페이드는 남김) */
+@keyframes play-wear-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.86; } }
+@media (prefers-reduced-motion: reduce) {
+  .play-companion-wear[data-wear='head'], .play-companion-wear[data-wear='side'], .play-companion-wear[data-wear='back'] { animation: play-wear-breathe 3s ease-in-out infinite; }
+}
