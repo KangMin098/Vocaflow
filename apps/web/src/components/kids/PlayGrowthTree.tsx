@@ -141,6 +141,7 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
         {shake > 0 && <span className="play-tree-leaves" key={shake} aria-hidden="true">{Array.from({ length: 10 }, (_, index) => <i key={index} style={{ '--leaf-x': `${8 + index * 9}%`, '--leaf-d': `${index * 60}ms` } as React.CSSProperties} />)}</span>}
       </button>
       {active && <span className="play-tree-reward-backdrop" aria-hidden="true" />}
+      {active && <span className="play-tree-fly" data-item={active.id} aria-hidden="true">{Array.from({ length: Math.min(8, Math.max(1, active.given)) }, (_, index) => <i key={index} style={{ '--fly-x': `${(index - 3.5) * 34}px`, '--fly-d': `${index * 110}ms` } as React.CSSProperties}>{ITEM_ICON[active.id]}</i>)}</span>}
       {active && <div className="play-tree-reward" role="status" data-item={active.id}>
         <span className="play-tree-reward-icon" aria-hidden="true">{ITEM_ICON[active.id]}</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}

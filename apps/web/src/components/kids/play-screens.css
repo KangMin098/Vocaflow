@@ -1580,3 +1580,27 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
   .kids-root .play-tree-reward, .kids-root .play-tree-reward-icon, .kids-root .play-tree-reward-pip, .kids-root .play-tree-stage-box[data-tapped] .play-tree-pip, .kids-root .play-tree-stage-box[data-tapped] .play-dragon-pet img { animation: play-tree-fade 0.6s ease-out; }
   .kids-root .play-tree-tap-ring i { animation: play-dragon-heart-fade 0.8s ease-out forwards; }
 }
+
+/* 비교 우위 86 — 보상은 위쪽 한 줄 승리 문구, 아이템이 나무로 날아간다, 더 큰 눌림 */
+.kids-root .play-tree-reward-backdrop { background: radial-gradient(circle at 50% 60%, transparent 30%, rgba(20, 18, 40, 0.45) 80%); }
+.kids-root .play-tree-reward { top: 16px; translate: -50% 0; width: auto; max-width: 88%; padding: 10px 22px 10px 76px; border-radius: 999px; text-align: left; }
+.kids-root .play-tree-reward > b { font-size: 26px; white-space: nowrap; }
+.kids-root .play-tree-reward ul { justify-content: flex-start; margin-top: 4px; gap: 6px; }
+.kids-root .play-tree-reward li { padding: 2px 10px; font-size: 15px; }
+.kids-root .play-tree-reward p { margin: 2px 0 0; font-size: 15px; }
+.kids-root .play-tree-reward-icon { left: -4px; top: 50%; translate: 0 -50%; width: 72px; height: 72px; }
+.kids-root .play-tree-reward-icon svg { width: 40px; height: 40px; }
+.kids-root .play-tree-reward-pip { display: none; }
+.kids-root .play-tree-fly { position: absolute; left: 50%; bottom: 0; z-index: 4; pointer-events: none; }
+.kids-root .play-tree-fly i { position: absolute; left: 0; bottom: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #2f80ed; color: #fff; box-shadow: 0 0 16px 4px rgba(255, 255, 255, 0.6); opacity: 0; animation: play-item-fly 1.3s cubic-bezier(0.35, 0, 0.3, 1) var(--fly-d) forwards; }
+.kids-root .play-tree-fly[data-item='sun'] i { background: #f5a623; }
+.kids-root .play-tree-fly[data-item='feed'] i { background: #8e44d6; }
+.kids-root .play-tree-fly i svg { width: 26px; height: 26px; }
+@keyframes play-item-fly { 0% { opacity: 0; transform: translate(var(--fly-x), 0) scale(0.6); } 15% { opacity: 1; } 60% { opacity: 1; transform: translate(calc(var(--fly-x) * 0.4), -150px) scale(1.15); } 100% { opacity: 0; transform: translate(0, -110px) scale(0.2); } }
+.kids-root .play-tree-tap[data-shake] .play-growth-stage-now { animation: play-tree-squash 0.9s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes play-tree-squash { 0% { transform: scale(1, 1); } 18% { transform: scale(1.18, 0.8); } 40% { transform: scale(0.9, 1.16) translateY(-14px); } 62% { transform: scale(1.06, 0.95); } 100% { transform: scale(1, 1); } }
+.kids-root .play-tree-tap-ring i { border-width: 10px; box-shadow: 0 0 24px 6px var(--sp-glow, #8fe36a); }
+@media (prefers-reduced-motion: reduce) {
+  .kids-root .play-tree-fly i { animation: play-dragon-heart-fade 1s ease-out var(--fly-d) forwards; }
+  .kids-root .play-tree-tap[data-shake] .play-growth-stage-now { animation: play-tree-fade 0.6s ease-out; }
+}
