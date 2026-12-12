@@ -92,7 +92,8 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
         </button>
       })}
     </div>
-    <div className="play-home-room" data-room={room} data-locked={!open || undefined} data-holding={holding || undefined}>
+    <div className="play-home-room" data-room={room} data-locked={!open || undefined} data-holding={holding || undefined} data-glow={(open && doneHere.length > 0) || undefined}>
+      <span className="play-home-scene" aria-hidden="true"><i className="play-home-window" /><i className="play-home-light" /></span>
       {!open
         ? <p className="play-home-locked break-keep"><Lock size={18} aria-hidden="true" /> {current.need}이면 열려요</p>
         : <>
@@ -105,7 +106,7 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
                 </button>
               </li>)}
             </ol>
-            {companion && companion.stage > 0 && <span className="play-home-pet" aria-hidden="true">
+            {companion && companion.stage > 0 && <span className="play-home-pet" aria-hidden="true" data-cheer={doneHere.length > 0 || undefined} key={`pet-${doneHere.length}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/kids/${companion.companion.art}-${companion.stage}.webp`} alt="" draggable={false} />
             </span>}
@@ -129,7 +130,7 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
     </p>
     {inBag.length > 0 && <div className="play-home-bag">
       <b className="break-keep"><Package size={16} aria-hidden="true" /> 가방</b>
-      <ul>{inBag.map(id => <li key={id}><button type="button" aria-pressed={holding === id} onClick={() => { setHolding(holding === id ? null : id); setSelected(null) }} aria-label={`${homeItemName(id)} 들기`}><FurnitureArt id={id} /></button></li>)}</ul>
+      <ul>{inBag.map(id => <li key={id}><button type="button" aria-pressed={holding === id} onClick={() => { setHolding(holding === id ? null : id); setSelected(null) }} aria-label={`${homeItemName(id)} 들기`}><span className="play-home-bag-art"><FurnitureArt id={id} /></span><small className="break-keep">{homeItemName(id)}</small></button></li>)}</ul>
     </div>}
     {forSale.length > 0 && <div className="play-home-shop">
       <b className="break-keep">가구 상점 <span className="play-shop-price"><CoinMark size={16} />{balance}</span></b>
