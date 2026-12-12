@@ -1,7 +1,9 @@
 // apps/web/src/lib/play-content/__tests__/expedition.test.ts
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { PlayGrowth } from '../growth'
-import { chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACE_UNLOCKS, PLACES, placeUnlock, postcardFor, startTrip, storyLine, TRIP_LENGTH, tripProgress, tripRemaining } from '../expedition'
+import { chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACE_SCENES, PLACE_UNLOCKS, PLACES, placeUnlock, postcardFor, souvenirShelf, startTrip, storyLine, TRIP_LENGTH, tripProgress, tripRemaining } from '../expedition'
 
 function growth(plays: number, playDays: number): PlayGrowth {
   const s = { total: 0, today: 0, week: 0 }
@@ -110,5 +112,69 @@ describe('expedition unlocks', () => {
     const state = startTrip(EMPTY_TRIP, 'sound-beach', 'lumi', 2, growth(10, 3))
     expect(tripRemaining(state.trip!, growth(12, 3))).toEqual({ steps: 3, plays: 3, days: 3 })
     expect(tripRemaining(state.trip!, growth(20, 3)).steps).toBe(0)
+  })
+})
+
+describe('expedition photo postcards', () => {
+  it('has at least 4 easy and 4 hard postcards per place, all different, each with Korean meaning', () => {
+    for (const place of PLACES) {
+      expect(place.easy.length).toBeGreaterThanOrEqual(4)
+      expect(place.hard.length).toBeGreaterThanOrEqual(4)
+      const all = [...place.easy, ...place.hard]
+      expect(new Set(all.map(card => card.en)).size).toBe(all.length)
+      for (const card of all) {
+        expect(card.en).toMatch(/^[A-Z][A-Za-z ,']*[.!?]$/)
+        expect(card.ko.trim().length).toBeGreaterThan(0)
+      }
+      // 쉬운 엽서는 짧게(낱말 6개 이하)
+      for (const card of place.easy) expect(card.en.split(' ').length).toBeLessThanOrEqual(6)
+    }
+  })
+
+  it('visits the same place again and again without repeating until the list runs out (deterministic)', () => {
+    const trip = { place: 'sound-beach' as const, companionId: 'lumi', stage: 1, startDays: 0, startPlays: 0 }
+    const seen = Array.from({ length: PLACES[1].easy.length }, (_, n) => postcardFor(trip, n).en)
+    expect(new Set(seen).size).toBe(PLACES[1].easy.length)
+    expect(postcardFor(trip, 2)).toEqual(postcardFor(trip, 2))
+  })
+
+  it('keeps the first postcards in place so earlier albums read the same', () => {
+    expect(PLACES[0].easy[0].en).toBe('I see a big tree.')
+    expect(PLACES[0].hard[1].en).toBe('A little bird sang in the forest.')
+  })
+
+  it('stores the companion stage on new cards and keeps old cards without it', () => {
+    const a = startTrip(EMPTY_TRIP, 'star-sky', 'nova', 9, growth(0, 0))
+    const { state, card } = collectTrip(a, growth(5, 0))
+    expect(card?.stage).toBe(5)
+    expect(cleanTrip(JSON.parse(JSON.stringify(state))).album[0].stage).toBe(5)
+    const old = { trip: null, album: [{ place: 'word-forest', companionId: 'momo', souvenir: '낱말 나뭇잎', en: 'I see a big tree.', ko: '큰 나무가 보여.', n: 1 }] }
+    const cleaned = cleanTrip(old)
+    expect(cleaned.album).toHaveLength(1)
+    expect(cleaned.album[0].stage).toBeUndefined()
+    expect(cleanTrip({ album: [{ ...old.album[0], stage: 'big' }] }).album[0].stage).toBeUndefined()
+  })
+
+  it('uses scene art that exists in public for every place', () => {
+    for (const place of PLACES) {
+      const scene = PLACE_SCENES[place.id]
+      expect(scene).toBeDefined()
+      expect(existsSync(fileURLToPath(new URL(`../../../../public${scene.src}`, import.meta.url)))).toBe(true)
+    }
+  })
+
+  it('counts souvenirs per place for the shelf, in place order', () => {
+    const { state } = collectTrip(startTrip(EMPTY_TRIP, 'song-village', 'momo', 1, growth(0, 0)), growth(5, 0))
+    const again = collectTrip(startTrip(state, 'song-village', 'momo', 1, growth(5, 0)), growth(10, 0)).state
+    const shelf = souvenirShelf(again.album)
+    expect(shelf.map(item => item.place)).toEqual(PLACES.map(place => place.id))
+    expect(shelf.find(item => item.place === 'song-village')).toMatchObject({ count: 2, souvenir: '작은 종', souvenirEn: 'a little bell' })
+    expect(shelf.filter(item => item.count > 0)).toHaveLength(1)
+    for (const place of PLACES) expect(place.souvenirEn).toMatch(/^an? [a-z ]+$/)
+  })
+
+  it('gives a short unlock name for the small place card', () => {
+    expect(placeUnlock('star-sky', growth(0, 0)).short).toBe('낱말')
+    expect(placeUnlock('song-village', growth(0, 0)).short).toBe('논 날')
   })
 })

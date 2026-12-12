@@ -23,7 +23,7 @@ describe('함께한 일기 — 실제 놀이·돌봄 기록만', () => {
     const log = recordDiaryDay(recordDiaryDay({}, DEC11 - 2, growth(0, 3)), DEC11, growth(2))
     const entries = diaryEntries(log, [{ item: 'cookie', day: DEC11 }, { item: 'ball', day: DEC11 - 9 }], DEC11)
     expect(entries.map(e => `${e.date} · ${e.parts.join(' · ')}`)).toEqual(['12월 11일 · 말하기 2번 · 간식 별 꿀쿠키', '12월 9일 · 읽기 3번'])
-    expect(entries.map(e => e.sentence)).toEqual(['말하기 2번 놀고 별 꿀쿠키을(를) 먹었어요.', '영어 놀이를 읽기 3번 했어요.'])
+    expect(entries.map(e => e.sentence)).toEqual(['말하기 2번 놀고 별 꿀쿠키를 먹었어요.', '영어 놀이를 읽기 3번 했어요.'])
     expect(diaryEntries({}, [], DEC11)).toEqual([])
   })
   it('깨진 저장값은 버린다', () => {

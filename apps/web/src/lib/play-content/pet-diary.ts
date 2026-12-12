@@ -3,6 +3,7 @@
 // 놀이 횟수는 그날 화면을 열 때 남긴 오늘 기록(growth.skills.*.today)을 날짜별로 모은 것이다. 지어낸 내용은 없다.
 // 아무것도 안 한 날은 건너뛴다(탓하는 말 없음). 시각·날짜는 인자로 받는다.
 
+import { eul, euro } from './josa'
 import { CARE_ITEMS, type CareRecord } from './pet-care'
 import { SKILLS, type PlayGrowth, type Skill } from './growth'
 
@@ -86,8 +87,8 @@ export function diarySentence(counts: DayCounts | undefined, given: readonly str
   const snacks = items.filter(item => item.kind === 'snack').map(item => item.name)
   const toys = items.filter(item => item.kind !== 'snack').map(item => item.name)
   const tail: string[] = []
-  if (snacks.length) tail.push(`${snacks.join(', ')}을(를) 먹었어요`)
-  if (toys.length) tail.push(`${toys.join(', ')}(으)로 놀았어요`)
+  if (snacks.length) tail.push(`${eul(snacks.join(', '))} 먹었어요`)
+  if (toys.length) tail.push(`${euro(toys.join(', '))} 놀았어요`)
   if (plays.length && tail.length) return `${plays.join(', ')} 놀고 ${tail.join(', ')}.`
   if (plays.length) return `영어 놀이를 ${plays.join(', ')} 했어요.`
   return `${tail.join(', ')}.`

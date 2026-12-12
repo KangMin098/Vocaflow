@@ -2,14 +2,17 @@
 'use client'
 
 // 「탐험」: 동료를 여섯 곳 중 한 곳으로 보내고, 실제로 논 만큼 길을 따라 나아간다.
-// 돌아오면 기념품과 영어 엽서 한 장 — 엽서는 앨범에 쌓이기만 한다. 금화를 쓰지 않는다.
+// 돌아오면 기념품과 영어 사진 엽서 한 장 — 엽서는 앨범에 쌓이기만 한다. 금화를 쓰지 않는다.
+// 사진 엽서: 장소 장면 원화 위에 동료 원화를 겹친 「여행 사진」 + 영어 문장 듣기·따라 읽기.
 
-import { Lock, Mail, MapPin } from 'lucide-react'
+import { eul, iga } from '@/lib/play-content/josa'
+import { Lock, Mail, MapPin, Volume2 } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import type { CompanionState } from '@/lib/play-content/companions'
-import { chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACES, placeOf, placeUnlock, startTrip, storyLine, TRIP_LENGTH, tripProgress, tripRemaining, type AlbumCard, type PathChoice, type PlaceId, type TripState } from '@/lib/play-content/expedition'
+import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
+import { chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACE_SCENES, PLACES, placeOf, placeUnlock, souvenirShelf, startTrip, storyLine, TRIP_LENGTH, tripProgress, tripRemaining, type AlbumCard, type PathChoice, type PlaceId, type TripState } from '@/lib/play-content/expedition'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { sfx } from '@/lib/play-content/sfx'
+import { canSpeakEnglish, speakEnglish, subscribeVoices } from '@/lib/play-content/speak'
 import './play-expedition.css'
 
 const listeners = new Set<() => void>()
@@ -36,6 +39,11 @@ function useTrip(childId: string | undefined): [TripState, (next: TripState) => 
     for (const listener of listeners) listener()
   }
   return [state, save]
+}
+
+/** 영어 음성을 낼 수 있는 기기에서만 듣기 버튼을 둔다(서버 그림에서는 없음). */
+function useCanSpeak(): boolean {
+  return useSyncExternalStore(subscribeVoices, canSpeakEnglish, () => false)
 }
 
 /** 길 위의 점(0~TRIP_LENGTH) — 집에서 목적지까지 구불구불한 길 */
@@ -91,19 +99,69 @@ function TripMap({ color, progress, art, name, choices, remain, walk }: { color:
   </svg>
 }
 
-function PostcardView({ card, fresh }: { card: AlbumCard; fresh?: boolean }) {
+/** 기념품 그림 — 곳마다 하나(자체 제작 평면 벡터). 아직 못 찾은 것은 회색 실루엣. */
+function SouvenirArt({ place, found = true }: { place: PlaceId; found?: boolean }) {
+  const ink = found ? undefined : '#cfc6b6'
+  const body = {
+    'word-forest': <><path d="M24 6 C38 10 42 26 30 40 C24 46 14 44 10 36 C6 24 12 10 24 6 Z" fill={ink ?? '#5fbf7a'} stroke={ink ?? '#2f7d48'} strokeWidth="2" /><path d="M12 40 C18 30 22 22 28 12" stroke={ink ? '#fff' : '#2f7d48'} strokeWidth="2" fill="none" />{!ink && <text x="27" y="31" textAnchor="middle" fontSize="12" fontWeight="800" fill="#fff">a</text>}</>,
+    'sound-beach': <><path d="M24 40 L8 22 C8 12 16 8 24 8 C32 8 40 12 40 22 Z" fill={ink ?? '#ffb7c8'} stroke={ink ?? '#d9718b'} strokeWidth="2" /><path d="M24 40 L16 12 M24 40 V9 M24 40 L32 12 M24 40 L11 18 M24 40 L37 18" stroke={ink ? '#fff' : '#d9718b'} strokeWidth="1.6" /><rect x="18" y="38" width="12" height="5" rx="2" fill={ink ?? '#d9718b'} /></>,
+    'story-castle': <><circle cx="15" cy="24" r="9" fill="none" stroke={ink ?? '#e0a526'} strokeWidth="5" /><rect x="22" y="21" width="20" height="6" rx="2" fill={ink ?? '#e0a526'} /><rect x="34" y="26" width="4" height="8" fill={ink ?? '#e0a526'} /><rect x="40" y="26" width="3" height="6" fill={ink ?? '#e0a526'} /><circle cx="15" cy="24" r="3" fill={ink ? '#fff' : '#fff3c4'} /></>,
+    'letter-mountain': <><path d="M8 34 C6 22 14 12 26 12 C38 12 42 22 40 32 C38 40 30 42 22 42 C14 42 9 40 8 34 Z" fill={ink ?? '#b9b0a2'} stroke={ink ?? '#7d7466'} strokeWidth="2" />{!ink && <text x="24" y="33" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff">A</text>}</>,
+    'star-sky': <><path d="M24 4 L29 17 L43 18 L32 27 L36 41 L24 33 L12 41 L16 27 L5 18 L19 17 Z" fill={ink ?? '#ffd84d'} stroke={ink ?? '#d4a017'} strokeWidth="2" strokeLinejoin="round" /><path d="M19 22 l3 -3" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity={ink ? 0 : 0.9} /></>,
+    'song-village': <><path d="M24 6 C16 6 12 14 12 22 C12 30 10 33 7 36 H41 C38 33 36 30 36 22 C36 14 32 6 24 6 Z" fill={ink ?? '#f0b429'} stroke={ink ?? '#b7791f'} strokeWidth="2" /><circle cx="24" cy="40" r="4" fill={ink ?? '#b7791f'} /><rect x="22" y="2" width="4" height="5" rx="1.5" fill={ink ?? '#b7791f'} /></>,
+  }[place]
+  return <svg viewBox="0 0 48 48" className="play-souvenir-art" aria-hidden="true" focusable="false">{body}</svg>
+}
+
+/** 엽서 사진 속 동료 — 그 카드의 동료·단계 원화(옛 카드는 단계 기록이 없어 2단계) */
+function cardBuddyArt(card: AlbumCard): string | null {
+  const companion = COMPANIONS.find(item => item.id === card.companionId)
+  if (!companion || !companion.hasArt) return null
+  return `/kids/${companion.art}-${card.stage ?? 2}.webp`
+}
+
+/** 사진 엽서 — 앞: 장소 장면 + 동료(여행 사진), 뒤: 영어 문장·듣기·따라 읽기 */
+function PostcardView({ card, fresh, canSpeak }: { card: AlbumCard; fresh?: boolean; canSpeak: boolean }) {
   const place = placeOf(card.place)
+  const scene = PLACE_SCENES[card.place]
+  const buddy = cardBuddyArt(card)
+  const [heard, setHeard] = useState(false)
+  const english = card.pathEn ? `${card.en} ${card.pathEn}` : card.en
+  const listen = (rate: number) => { speakEnglish(english, rate); setHeard(true) }
   return <article className="play-postcard" data-fresh={fresh || undefined} style={{ ['--trip-color' as string]: place.color }}>
-    <p className="play-postcard-place break-keep"><MapPin size={14} aria-hidden="true" /> {place.name} · {card.souvenir}</p>
-    <p className="play-postcard-en" lang="en">{card.en}</p>
-    <p className="play-postcard-ko break-keep">{card.ko}</p>
-    {card.pathEn && <>
-      <p className="play-postcard-en play-postcard-path" lang="en">{card.pathEn}</p>
-      <p className="play-postcard-ko break-keep">{card.pathKo}</p>
-    </>}
-    {card.stickers && card.stickers.length > 0 && <ul className="play-postcard-stickers" aria-label="길 스티커">
-      {card.stickers.map((sticker, index) => <li key={index} className="break-keep">{sticker}</li>)}
-    </ul>}
+    <figure className="play-postcard-photo" data-fit={scene.fit}
+      style={{ backgroundColor: scene.sky, backgroundImage: `url(${scene.src})` }}>
+      <span className="play-postcard-landmark"><Landmark place={card.place} color={place.color} /></span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {buddy && <img className="play-postcard-buddy" src={buddy} alt="" width={120} height={120} draggable={false} />}
+      <figcaption className="play-postcard-stamp break-keep"><MapPin size={14} aria-hidden="true" /> {place.name}</figcaption>
+    </figure>
+    <div className="play-postcard-body">
+      <p className="play-postcard-place break-keep">
+        <span className="play-postcard-souvenir"><SouvenirArt place={card.place} /></span>
+        <span>기념품 <b>{card.souvenir}</b> <span lang="en" className="play-postcard-souvenir-en">{place.souvenirEn}</span></span>
+      </p>
+      <p className="play-postcard-en" lang="en">{card.en}</p>
+      <p className="play-postcard-ko break-keep">{card.ko}</p>
+      {card.pathEn && <>
+        <p className="play-postcard-en play-postcard-path" lang="en">{card.pathEn}</p>
+        <p className="play-postcard-ko break-keep">{card.pathKo}</p>
+      </>}
+      {canSpeak && <div className="play-postcard-listen" role="group" aria-label="영어 엽서 듣기">
+        <button type="button" className="play-postcard-say" onClick={() => listen(0.85)} aria-label={`영어 엽서 듣기: ${english}`}>
+          <Volume2 size={18} aria-hidden="true" /> 듣기
+        </button>
+        <button type="button" className="play-postcard-say" data-slow onClick={() => listen(0.6)} aria-label={`천천히 듣기: ${english}`}>
+          <Volume2 size={16} aria-hidden="true" /> 천천히
+        </button>
+      </div>}
+      <p className="play-postcard-echo break-keep" data-heard={heard || undefined} aria-live="polite">
+        {canSpeak ? (heard ? '이제 소리 내어 따라 읽어 봐요!' : '듣기를 누르고, 소리 내어 따라 읽어 봐요') : '영어 문장을 소리 내어 읽어 봐요'}
+      </p>
+      {card.stickers && card.stickers.length > 0 && <ul className="play-postcard-stickers" aria-label="길 스티커">
+        {card.stickers.map((sticker, index) => <li key={index} className="break-keep">{sticker}</li>)}
+      </ul>}
+    </div>
   </article>
 }
 
@@ -129,6 +187,7 @@ function Landmark({ place, color }: { place: PlaceId; color: string }) {
   return <svg viewBox="0 0 64 60" className="play-isle-art" aria-hidden="true">{body}</svg>
 }
 
+/** 작은 장소 표지 — 그림·이름·보내기(잠김이면 조건 진행)만. 소개는 누르거나 올려 두면 말풍선으로. */
 function IslandMap({ growth, canGo, onGo, art, name }: { growth: PlayGrowth; canGo: boolean; onGo: (place: PlaceId) => void; art: string | null; name: string }) {
   return <div className="play-isle">
     <svg className="play-isle-sea" viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">
@@ -142,18 +201,18 @@ function IslandMap({ growth, canGo, onGo, art, name }: { growth: PlayGrowth; can
       const lock = placeUnlock(place.id, growth)
       const usable = lock.open && canGo
       const spot = SPOTS[place.id]
-      return <button key={place.id} type="button" className="play-isle-spot" data-locked={!lock.open || undefined}
+      const tip = lock.open ? place.intro : `열리는 조건: ${lock.label}`
+      return <button key={place.id} type="button" className="play-isle-spot" data-locked={!lock.open || undefined} data-row={spot.y > 50 ? 'low' : 'high'}
         style={{ left: `${spot.x}%`, top: `${spot.y}%`, ['--trip-color' as string]: place.color }}
-        aria-disabled={!usable} aria-label={lock.open ? `${place.name} 열림, ${canGo ? "보내기" : "첫 놀이 뒤 보낼 수 있어요"}: ${place.intro}` : `${place.name} 잠김, ${lock.label} (${lock.have}/${lock.need})`}
+        aria-disabled={!usable} aria-label={lock.open ? `${place.name} 열림, ${canGo ? '보내기' : '첫 놀이 뒤 보낼 수 있어요'}: ${place.intro}` : `${place.name} 잠김, ${lock.label} (${lock.have}/${lock.need})`}
         onClick={() => { if (usable) onGo(place.id) }}>
-        <span className="play-isle-pic"><Landmark place={place.id} color={lock.open ? place.color : '#b9b0a2'} />{!lock.open && <Lock className="play-isle-lock" size={18} aria-hidden="true" />}</span>
+        <span className="play-isle-pic"><Landmark place={place.id} color={lock.open ? place.color : '#b9b0a2'} />{!lock.open && <Lock className="play-isle-lock" size={14} aria-hidden="true" />}</span>
         <strong className="break-keep">{place.name}</strong>
-        <span className="play-isle-badge" data-state={lock.open ? 'open' : 'locked'}>
-          {lock.open ? '열림' : <><Lock size={13} aria-hidden="true" /> 잠김 {lock.have}/{lock.need}</>}
-        </span>
-        <small className="break-keep">{lock.open ? place.intro : lock.label}</small>
+        {lock.open
+          ? <span className="play-isle-send" data-off={!canGo || undefined} aria-hidden="true">{canGo ? '보내기' : '첫 놀이 뒤'}</span>
+          : <span className="play-isle-badge" data-state="locked" aria-hidden="true"><Lock size={12} /> {lock.short} {lock.have}/{lock.need}</span>}
         {!lock.open && <span className="play-isle-meter" aria-hidden="true"><i style={{ width: `${Math.round(lock.have / Math.max(1, lock.need) * 100)}%` }} /></span>}
-        {lock.open && <span className="play-isle-send" data-off={!canGo || undefined} aria-hidden="true">{canGo ? '보내기' : '첫 놀이 뒤 보내기'}</span>}
+        <small className="play-isle-tip break-keep" aria-hidden="true">{tip}</small>
       </button>
     })}
     <div className="play-isle-buddy" aria-hidden="true">
@@ -164,7 +223,29 @@ function IslandMap({ growth, canGo, onGo, art, name }: { growth: PlayGrowth; can
   </div>
 }
 
-function AlbumPreview({ album }: { album: AlbumCard[] }) {
+/** 기념품 진열장 — 곳마다 한 칸. 찾은 기념품은 그림·영어 이름(누르면 들려준다), 못 찾은 칸은 실루엣. */
+function SouvenirShelf({ album, canSpeak }: { album: AlbumCard[]; canSpeak: boolean }) {
+  const shelf = souvenirShelf(album)
+  const found = shelf.filter(item => item.count > 0).length
+  return <div className="play-trip-souvenirs">
+    <p className="play-trip-shelf-title break-keep">기념품 진열장 <em>{found}/{shelf.length}종</em></p>
+    <ul aria-label="기념품 진열장">{shelf.map(item => {
+      const inner = <>
+        <span className="play-trip-souvenir-pic"><SouvenirArt place={item.place} found={item.count > 0} /></span>
+        <span className="break-keep">{item.count > 0 ? item.souvenir : '빈 자리'}</span>
+        {item.count > 0 && <span className="play-trip-souvenir-en" lang="en">{item.souvenirEn}</span>}
+        {item.count > 1 && <span className="play-trip-souvenir-count">{`${item.count}개`}</span>}
+      </>
+      return <li key={item.place} data-empty={item.count === 0 || undefined} style={{ ['--trip-color' as string]: placeOf(item.place).color }}>
+        {item.count > 0 && canSpeak
+          ? <button type="button" className="play-trip-souvenir" onClick={() => speakEnglish(item.souvenirEn)} aria-label={`${item.souvenir} ${item.count}개, 영어로 ${item.souvenirEn} 듣기`}>{inner}</button>
+          : <div className="play-trip-souvenir">{inner}</div>}
+      </li>
+    })}</ul>
+  </div>
+}
+
+function AlbumPreview({ album, canSpeak }: { album: AlbumCard[]; canSpeak: boolean }) {
   const filled = PLACES.filter(place => album.some(card => card.place === place.id)).length
   return <div className="play-trip-shelf">
     <p className="play-trip-shelf-title break-keep"><Mail size={16} aria-hidden="true" /> 엽서 앨범 <em>{filled}/{PLACES.length}곳</em></p>
@@ -178,6 +259,7 @@ function AlbumPreview({ album }: { album: AlbumCard[] }) {
           : <span className="play-trip-shelf-wait break-keep">빈 자리</span>}
       </li>
     })}</ul>
+    <SouvenirShelf album={album} canSpeak={canSpeak} />
   </div>
 }
 
@@ -185,6 +267,7 @@ export function PlayExpedition({ growth, childId, companion }: { growth: PlayGro
   const [state, save] = useTrip(childId)
   const [fresh, setFresh] = useState<AlbumCard | null>(null)
   const [walk, setWalk] = useState(0)
+  const canSpeak = useCanSpeak()
   if (!childId) return null
   const trip = state.trip
   const progress = trip ? tripProgress(trip, growth) : 0
@@ -208,7 +291,7 @@ export function PlayExpedition({ growth, childId, companion }: { growth: PlayGro
   return <section className="play-trip" aria-labelledby="play-trip-title">
     <h3 id="play-trip-title" className="break-keep">탐험 <em>엽서 {state.album.length}장</em></h3>
     {trip ? <div className="play-trip-now">
-      <p className="break-keep">{done ? `${name}이(가) ${placeOf(trip.place).name}에서 돌아왔어요` : `${name}이(가) ${placeOf(trip.place).name}에 가는 중이에요`}</p>
+      <p className="break-keep">{done ? `${iga(name)} ${placeOf(trip.place).name}에서 돌아왔어요` : `${iga(name)} ${placeOf(trip.place).name}에 가는 중이에요`}</p>
       <p className="play-trip-story break-keep" aria-live="polite">{storyLine(trip.place, progress, name)}</p>
       <TripMap color={placeOf(trip.place).color} progress={progress} art={art} name={placeOf(trip.place).name} choices={Array.from({ length: TRIP_LENGTH }, (_, i) => trip.choices?.[i] ?? null)} remain={remain?.steps ?? 0} walk={walk} />
       {fork !== null && <div className="play-trip-fork" role="group" aria-labelledby="play-trip-fork-title">
@@ -223,19 +306,19 @@ export function PlayExpedition({ growth, childId, companion }: { growth: PlayGro
       <ol className="play-trip-dots" aria-label={`여행 ${progress}/${TRIP_LENGTH}`}>
         {Array.from({ length: TRIP_LENGTH }, (_, index) => <li key={index} data-on={index < progress || undefined} />)}
       </ol>
-      {done && <div className="play-trip-arrive" role="status"><span className="play-trip-envelope" aria-hidden="true"><Mail size={28} /></span><p className="break-keep">엽서가 도착했어요! 열어 볼까요?</p></div>}
+      {done && <div className="play-trip-arrive" role="status"><span className="play-trip-envelope" aria-hidden="true"><Mail size={28} /></span><p className="break-keep">사진 엽서가 도착했어요! 열어 볼까요?</p></div>}
       {done
         ? <button type="button" className="play-trip-button" onClick={welcome}><Mail size={18} aria-hidden="true" /> 엽서 받기</button>
         : <p className="play-trip-hint break-keep">돌아오기까지 <b>{remain?.steps}걸음</b> 남았어요. 놀이 {remain?.plays}번 더, 또는 {remain?.days}일 더 놀면 돌아와요</p>}
     </div> : <div className="play-trip-pick">
-      <p className="break-keep">{companion && companion.stage > 0 ? `${name}을(를) 어디로 보내 볼까요? 공부할수록 새 장소가 열려요` : '첫 놀이를 하면 동료가 탐험을 떠날 수 있어요'}</p>
+      <p className="break-keep">{companion && companion.stage > 0 ? `${eul(name)} 어디로 보내 볼까요? 공부할수록 새 장소가 열려요` : '첫 놀이를 하면 동료가 탐험을 떠날 수 있어요'}</p>
       <IslandMap growth={growth} canGo={!!companion && companion.stage >= 1} onGo={go} art={buddyArt} name={name} />
     </div>}
-    {fresh && <div className="play-trip-fresh" role="status"><PostcardView key={fresh.n} card={fresh} fresh /></div>}
-    <AlbumPreview album={state.album} />
+    {fresh && <div className="play-trip-fresh" role="status"><PostcardView key={fresh.n} card={fresh} fresh canSpeak={canSpeak} /></div>}
+    <AlbumPreview album={state.album} canSpeak={canSpeak} />
     {state.album.length > 0 && <details className="play-trip-album">
       <summary className="break-keep">엽서 앨범 ({state.album.length})</summary>
-      <div className="play-trip-album-grid">{[...state.album].reverse().map(card => <PostcardView key={card.n} card={card} />)}</div>
+      <div className="play-trip-album-grid">{[...state.album].reverse().map(card => <PostcardView key={card.n} card={card} canSpeak={canSpeak} />)}</div>
     </details>}
   </section>
 }

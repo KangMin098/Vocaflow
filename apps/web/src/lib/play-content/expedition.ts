@@ -3,6 +3,7 @@
 // 떠난 뒤 실제로 논 날 또는 놀이 횟수가 5만큼 늘면 돌아와 기념품과 영어 엽서 한 장을 가져온다.
 // 원칙: 잃는 것 없음(엽서는 앨범에 쌓이기만 한다) · 금화를 쓰지 않음 · 값은 모두 주입(시계를 읽지 않는다).
 
+import { eul, euro, iga } from './josa'
 import type { PlayGrowth } from './growth'
 
 export type PlaceId = 'word-forest' | 'sound-beach' | 'story-castle' | 'letter-mountain' | 'star-sky' | 'song-village'
@@ -14,6 +15,8 @@ export interface Place {
   /** 한 줄 소개 — 어떤 곳인지 */
   intro: string
   souvenir: string
+  /** 기념품 영어 이름(진열장에서 들려준다) */
+  souvenirEn: string
   color: string
   /** 동료 단계 1–2: 짧고 쉬운 문장 */
   easy: readonly Postcard[]
@@ -25,25 +28,108 @@ export interface Place {
 export const TRIP_LENGTH = 5
 
 export const PLACES: readonly Place[] = [
-  { id: 'word-forest', name: '낱말 숲', intro: '나뭇잎마다 낱말이 적힌 숲', souvenir: '낱말 나뭇잎', color: '#5fbf7a',
-    easy: [{ en: 'I see a big tree.', ko: '큰 나무가 보여.' }, { en: 'The leaf is green.', ko: '나뭇잎이 초록색이야.' }],
-    hard: [{ en: 'I found a word on every leaf.', ko: '나뭇잎마다 낱말을 찾았어.' }, { en: 'A little bird sang in the forest.', ko: '작은 새가 숲에서 노래했어.' }] },
-  { id: 'sound-beach', name: '소리 바닷가', intro: '파도가 영어 소리를 들려주는 바닷가', souvenir: '소리 조개껍데기', color: '#4fb3e8',
-    easy: [{ en: 'I like the sea.', ko: '나는 바다가 좋아.' }, { en: 'The sand is warm.', ko: '모래가 따뜻해.' }],
-    hard: [{ en: 'I can hear the waves say hello.', ko: '파도가 안녕 하는 소리가 들려.' }, { en: 'I put a shell to my ear.', ko: '조개껍데기를 귀에 대 봤어.' }] },
-  { id: 'story-castle', name: '이야기 성', intro: '방마다 이야기책이 가득한 성', souvenir: '작은 열쇠', color: '#b08cff',
-    easy: [{ en: 'The castle is tall.', ko: '성이 높아.' }, { en: 'I read a book.', ko: '책을 읽었어.' }],
-    hard: [{ en: 'I opened a door with a tiny key.', ko: '작은 열쇠로 문을 열었어.' }, { en: 'The king told me a funny story.', ko: '왕이 재미있는 이야기를 해 줬어.' }] },
-  { id: 'letter-mountain', name: '글자 산', intro: '돌마다 알파벳이 새겨진 산', souvenir: '알파벳 돌', color: '#e0a526',
-    easy: [{ en: 'The hill is high.', ko: '언덕이 높아.' }, { en: 'I see the letter A.', ko: 'A 글자가 보여.' }],
-    hard: [{ en: 'I climbed to the top today.', ko: '오늘 꼭대기까지 올라갔어.' }, { en: 'I wrote my name on a stone.', ko: '돌에 내 이름을 썼어.' }] },
-  { id: 'star-sky', name: '별빛 하늘', intro: '밤마다 별이 반짝이는 하늘 섬', souvenir: '별 조각', color: '#5b6fe0',
-    easy: [{ en: 'The moon is bright.', ko: '달이 밝아.' }, { en: 'I see a star.', ko: '별이 보여.' }],
-    hard: [{ en: 'I made a wish on a falling star.', ko: '별똥별에 소원을 빌었어.' }, { en: 'The stars look like tiny lights.', ko: '별들이 작은 불빛 같아.' }] },
-  { id: 'song-village', name: '노래 마을', intro: '모두가 영어 노래를 부르는 마을', souvenir: '작은 종', color: '#ff8f6b',
-    easy: [{ en: 'I can sing.', ko: '나는 노래할 수 있어.' }, { en: 'We clap our hands.', ko: '우리는 손뼉을 쳐.' }],
-    hard: [{ en: 'Everyone danced to a happy song.', ko: '모두 신나는 노래에 맞춰 춤췄어.' }, { en: 'I learned a new song with friends.', ko: '친구들과 새 노래를 배웠어.' }] },
+  { id: 'word-forest', name: '낱말 숲', intro: '나뭇잎마다 낱말이 적힌 숲', souvenir: '낱말 나뭇잎', souvenirEn: 'a word leaf', color: '#5fbf7a',
+    easy: [
+      { en: 'I see a big tree.', ko: '큰 나무가 보여.' },
+      { en: 'The leaf is green.', ko: '나뭇잎이 초록색이야.' },
+      { en: 'I hear a bird.', ko: '새 소리가 들려.' },
+      { en: 'A bug is on the leaf.', ko: '나뭇잎 위에 벌레가 있어.' },
+      { en: 'I like this forest.', ko: '나는 이 숲이 좋아.' },
+    ],
+    hard: [
+      { en: 'I found a word on every leaf.', ko: '나뭇잎마다 낱말을 찾았어.' },
+      { en: 'A little bird sang in the forest.', ko: '작은 새가 숲에서 노래했어.' },
+      { en: 'I sat under a tall tree and read words.', ko: '키 큰 나무 아래 앉아서 낱말을 읽었어.' },
+      { en: 'A squirrel showed me its favorite word.', ko: '다람쥐가 제일 좋아하는 낱말을 보여 줬어.' },
+      { en: 'The leaves danced when the wind blew.', ko: '바람이 불자 나뭇잎들이 춤을 췄어.' },
+    ] },
+  { id: 'sound-beach', name: '소리 바닷가', intro: '파도가 영어 소리를 들려주는 바닷가', souvenir: '소리 조개껍데기', souvenirEn: 'a sound shell', color: '#4fb3e8',
+    easy: [
+      { en: 'I like the sea.', ko: '나는 바다가 좋아.' },
+      { en: 'The sand is warm.', ko: '모래가 따뜻해.' },
+      { en: 'I see a crab.', ko: '게가 보여.' },
+      { en: 'The water is blue.', ko: '물이 파래.' },
+      { en: 'I made a sand castle.', ko: '모래성을 만들었어.' },
+    ],
+    hard: [
+      { en: 'I can hear the waves say hello.', ko: '파도가 안녕 하는 소리가 들려.' },
+      { en: 'I put a shell to my ear.', ko: '조개껍데기를 귀에 대 봤어.' },
+      { en: 'A crab walked sideways next to me.', ko: '게가 내 옆에서 옆으로 걸어갔어.' },
+      { en: 'I found a pink shell in the sand.', ko: '모래 속에서 분홍 조개껍데기를 찾았어.' },
+      { en: 'The sun went down over the sea.', ko: '해가 바다 너머로 졌어.' },
+    ] },
+  { id: 'story-castle', name: '이야기 성', intro: '방마다 이야기책이 가득한 성', souvenir: '작은 열쇠', souvenirEn: 'a tiny key', color: '#b08cff',
+    easy: [
+      { en: 'The castle is tall.', ko: '성이 높아.' },
+      { en: 'I read a book.', ko: '책을 읽었어.' },
+      { en: 'I see a big door.', ko: '큰 문이 보여.' },
+      { en: 'The room is full of books.', ko: '방에 책이 가득해.' },
+      { en: 'The queen is kind.', ko: '여왕님은 친절해.' },
+    ],
+    hard: [
+      { en: 'I opened a door with a tiny key.', ko: '작은 열쇠로 문을 열었어.' },
+      { en: 'The king told me a funny story.', ko: '왕이 재미있는 이야기를 해 줬어.' },
+      { en: 'Every room had a different story.', ko: '방마다 다른 이야기가 있었어.' },
+      { en: 'A friendly dragon lives in the tower.', ko: '친절한 용이 탑에 살아.' },
+      { en: 'I read a story about a brave cat.', ko: '용감한 고양이 이야기를 읽었어.' },
+    ] },
+  { id: 'letter-mountain', name: '글자 산', intro: '돌마다 알파벳이 새겨진 산', souvenir: '알파벳 돌', souvenirEn: 'an alphabet stone', color: '#e0a526',
+    easy: [
+      { en: 'The hill is high.', ko: '언덕이 높아.' },
+      { en: 'I see the letter A.', ko: 'A 글자가 보여.' },
+      { en: 'I see a big rock.', ko: '큰 바위가 보여.' },
+      { en: 'It is cold up here.', ko: '여기 위는 추워.' },
+      { en: 'I can see far away.', ko: '멀리까지 보여.' },
+    ],
+    hard: [
+      { en: 'I climbed to the top today.', ko: '오늘 꼭대기까지 올라갔어.' },
+      { en: 'I wrote my name on a stone.', ko: '돌에 내 이름을 썼어.' },
+      { en: 'Every stone had a letter on it.', ko: '돌마다 글자가 하나씩 있었어.' },
+      { en: 'I made the word CAT with three stones.', ko: '돌 세 개로 CAT이라는 낱말을 만들었어.' },
+      { en: 'The clouds were below my feet.', ko: '구름이 내 발아래에 있었어.' },
+    ] },
+  { id: 'star-sky', name: '별빛 하늘', intro: '밤마다 별이 반짝이는 하늘 섬', souvenir: '별 조각', souvenirEn: 'a star piece', color: '#5b6fe0',
+    easy: [
+      { en: 'The moon is bright.', ko: '달이 밝아.' },
+      { en: 'I see a star.', ko: '별이 보여.' },
+      { en: 'The sky is dark.', ko: '하늘이 깜깜해.' },
+      { en: 'I can fly here.', ko: '여기서는 날 수 있어.' },
+      { en: 'Good night, stars!', ko: '잘 자, 별들아!' },
+    ],
+    hard: [
+      { en: 'I made a wish on a falling star.', ko: '별똥별에 소원을 빌었어.' },
+      { en: 'The stars look like tiny lights.', ko: '별들이 작은 불빛 같아.' },
+      { en: 'I counted ten stars before I fell asleep.', ko: '잠들기 전에 별을 열 개 셌어.' },
+      { en: 'A star told me a secret word.', ko: '별이 비밀 낱말 하나를 알려 줬어.' },
+      { en: 'I rode a cloud across the night sky.', ko: '구름을 타고 밤하늘을 건넜어.' },
+    ] },
+  { id: 'song-village', name: '노래 마을', intro: '모두가 영어 노래를 부르는 마을', souvenir: '작은 종', souvenirEn: 'a little bell', color: '#ff8f6b',
+    easy: [
+      { en: 'I can sing.', ko: '나는 노래할 수 있어.' },
+      { en: 'We clap our hands.', ko: '우리는 손뼉을 쳐.' },
+      { en: 'I hear a drum.', ko: '북소리가 들려.' },
+      { en: 'The music is fun.', ko: '음악이 재미있어.' },
+      { en: 'We sing together.', ko: '우리는 함께 노래해.' },
+    ],
+    hard: [
+      { en: 'Everyone danced to a happy song.', ko: '모두 신나는 노래에 맞춰 춤췄어.' },
+      { en: 'I learned a new song with friends.', ko: '친구들과 새 노래를 배웠어.' },
+      { en: 'A little bell rang at the end of the song.', ko: '노래 끝에 작은 종이 울렸어.' },
+      { en: 'The children sang the ABC song with me.', ko: '아이들이 나와 함께 ABC 노래를 불렀어.' },
+      { en: 'I played the drum, and everyone clapped.', ko: '내가 북을 치자 모두 박수를 쳤어.' },
+    ] },
 ]
+
+/** 사진 엽서 바탕 — 이미 있는 장면 원화(public/kids/scene). band는 아래 띠 그림이라 하늘색 위에 깐다. */
+export interface PlaceScene { src: string; sky: string; fit: 'cover' | 'band' }
+export const PLACE_SCENES: Readonly<Record<PlaceId, PlaceScene>> = {
+  'word-forest': { src: '/kids/scene/listen-meadow.svg', sky: '#5ec8f2', fit: 'cover' },
+  'sound-beach': { src: '/kids/scene/letter-beach.svg', sky: '#5ec8f2', fit: 'cover' },
+  'story-castle': { src: '/kids/scene/band-story.webp', sky: '#cfe4ff', fit: 'band' },
+  'letter-mountain': { src: '/kids/scene/meadow-band.svg', sky: '#ffe7ad', fit: 'band' },
+  'star-sky': { src: '/kids/scene/night-hills.svg', sky: '#2c2a4a', fit: 'cover' },
+  'song-village': { src: '/kids/scene/band-playground.webp', sky: '#ffd8c2', fit: 'band' },
+}
 
 /** 갈림길 선택 — 걸음(1~TRIP_LENGTH)마다 0 또는 1. 아직 고르지 않은 걸음은 null. */
 export type PathChoice = 0 | 1 | null
@@ -54,6 +140,8 @@ export interface AlbumCard {
   pathEn?: string; pathKo?: string
   /** 고른 길 스티커(길 이름) */
   stickers?: string[]
+  /** 떠날 때 동료 단계(1~5) — 사진 엽서의 동료 그림. 예전 카드에는 없다. */
+  stage?: number
 }
 
 /** 갈림길에 나오는 길 — 어느 쪽도 손해가 없다(같은 엽서·같은 기념품 + 길마다 다른 한 문장·스티커). */
@@ -111,12 +199,12 @@ export function chosenTrails(trip: Trip): TrailPath[] {
 }
 
 const STORY: readonly ((who: string, place: string) => string)[] = [
-  (who, place) => `${who}이(가) 가방을 메고 ${place}(으)로 출발했어요`,
-  (who) => `${who}이(가) 다리를 건넜어요`,
-  (who) => `${who}이(가) 나무 그늘에서 쉬며 물을 마셨어요`,
-  (who) => `${who}이(가) 길에서 새 친구를 만났어요`,
-  (who, place) => `${who}이(가) 저 멀리 ${place}을(를) 보았어요`,
-  (who, place) => `${who}이(가) ${place}에 도착했어요`,
+  (who, place) => `${iga(who)} 가방을 메고 ${euro(place)} 출발했어요`,
+  (who) => `${iga(who)} 다리를 건넜어요`,
+  (who) => `${iga(who)} 나무 그늘에서 쉬며 물을 마셨어요`,
+  (who) => `${iga(who)} 길에서 새 친구를 만났어요`,
+  (who, place) => `${iga(who)} 저 멀리 ${eul(place)} 보았어요`,
+  (who, place) => `${iga(who)} ${place}에 도착했어요`,
 ]
 
 /** 걸음(0~TRIP_LENGTH)마다 짧은 이야기 한 줄 — 곳과 걸음으로 결정적으로 고른다. */
@@ -161,6 +249,9 @@ export function postcardFor(trip: Trip, n: number): Postcard {
   return list[n % list.length]
 }
 
+/** 동료 그림 단계는 1~5 */
+function cardStage(stage: number): number { return Math.max(1, Math.min(5, Math.floor(stage))) }
+
 /** 돌아온 동료 맞이하기 — 다 돌아왔을 때만 엽서를 앨범 끝에 더한다. */
 export function collectTrip(state: TripState, growth: PlayGrowth): { state: TripState; card: AlbumCard | null } {
   const trip = state.trip
@@ -169,7 +260,7 @@ export function collectTrip(state: TripState, growth: PlayGrowth): { state: Trip
   const postcard = postcardFor(trip, visits)
   const trails = chosenTrails(trip)
   const last = trails[trails.length - 1]
-  const card: AlbumCard = { place: trip.place, companionId: trip.companionId, souvenir: placeOf(trip.place).souvenir, en: postcard.en, ko: postcard.ko, n: state.album.length + 1 }
+  const card: AlbumCard = { place: trip.place, companionId: trip.companionId, souvenir: placeOf(trip.place).souvenir, en: postcard.en, ko: postcard.ko, n: state.album.length + 1, stage: cardStage(trip.stage) }
   if (last) { card.pathEn = last.en; card.pathKo = last.ko; card.stickers = trails.map(trail => trail.sticker) }
   return { state: { trip: null, album: [...state.album, card] }, card }
 }
@@ -189,8 +280,9 @@ export function cleanTrip(raw: unknown): TripState {
     ? value.album.filter((card): card is AlbumCard => !!card && typeof card === 'object'
       && ids.has(String((card as AlbumCard).place)) && typeof (card as AlbumCard).en === 'string' && typeof (card as AlbumCard).ko === 'string')
       .map(card => {
-        const { pathEn, pathKo, stickers, ...rest } = card
+        const { pathEn, pathKo, stickers, stage, ...rest } = card
         const out: AlbumCard = { ...rest }
+        if (Number.isFinite(stage)) out.stage = cardStage(Number(stage))
         if (typeof pathEn === 'string' && typeof pathKo === 'string') { out.pathEn = pathEn; out.pathKo = pathKo }
         if (Array.isArray(stickers)) { const list = stickers.filter((x): x is string => typeof x === 'string'); if (list.length) out.stickers = list }
         return out
@@ -204,6 +296,11 @@ export const SOUVENIR_PRICE = 4
 /** 앨범 카드마다 기념품 하나 — n(앨범 순번)으로 센다 */
 export function souvenirIds(state: TripState): number[] {
   return state.album.map(card => card.n).filter(n => Number.isInteger(n) && n > 0)
+}
+
+/** 기념품 진열장 — 곳마다 지금까지 가져온 기념품 수(장소 순서 그대로). 시장에 판 것도 「찾은 기록」으로 남는다. */
+export function souvenirShelf(album: readonly AlbumCard[]): { place: PlaceId; souvenir: string; souvenirEn: string; count: number }[] {
+  return PLACES.map(place => ({ place: place.id, souvenir: place.souvenir, souvenirEn: place.souvenirEn, count: album.filter(card => card.place === place.id).length }))
 }
 
 /** 장소를 여는 학습 조건 — 실제 성장 기록(논 횟수·논 날·기억 낱말)으로만 판정한다. */
@@ -229,11 +326,14 @@ export function unlockHave(metric: UnlockMetric, growth: PlayGrowth): number {
   return growth.words.known
 }
 
+/** 작은 장소 카드에 쓰는 짧은 조건 이름 */
+const METRIC_SHORT: Record<UnlockMetric, string> = { plays: '놀이', days: '논 날', words: '낱말' }
+
 /** 장소 열림 상태 — 조건 문구와 현재 값(have는 need를 넘지 않게 자른다) */
-export function placeUnlock(place: PlaceId, growth: PlayGrowth): { open: boolean; have: number; need: number; label: string } {
+export function placeUnlock(place: PlaceId, growth: PlayGrowth): { open: boolean; have: number; need: number; label: string; short: string } {
   const rule = PLACE_UNLOCKS[place]
   const raw = unlockHave(rule.metric, growth)
-  return { open: raw >= rule.need, have: Math.min(raw, rule.need), need: rule.need, label: rule.need === 0 ? '처음부터 열려 있어요' : METRIC_LABEL[rule.metric](rule.need) }
+  return { open: raw >= rule.need, have: Math.min(raw, rule.need), need: rule.need, label: rule.need === 0 ? '처음부터 열려 있어요' : METRIC_LABEL[rule.metric](rule.need), short: METRIC_SHORT[rule.metric] }
 }
 
 /** 남은 길 — 놀이 횟수와 논 날 중 먼저 채워지는 쪽 기준 */
