@@ -1677,3 +1677,8 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .play-companion-decor i[data-tier='4'] { background: conic-gradient(from var(--leg-a, 0deg), #ff6fa5, #ffd23f, #5ed6aa, #5ec8ff, #c77dff, #ff6fa5); color: #fff; box-shadow: 0 0 20px #c77dff; animation: play-legend-spin 3s linear infinite, play-decor-bob 2.6s ease-in-out infinite; }
 @keyframes play-tier-glow { 0%, 100% { box-shadow: 0 0 8px rgba(255, 210, 63, 0.6); } 50% { box-shadow: 0 0 20px rgba(255, 210, 63, 1); } }
 @media (prefers-reduced-motion: reduce) { .play-companion-list li[data-tier='5'] button, .play-decor-list li[data-tier] .play-decor-icon, .play-companion-decor i[data-tier='4'] { animation: none; } }
+
+/* 꾸미기 3D 원화 — 등급 배경 위에 원화를 올린다 */
+.kids-root .play-decor-icon { width: 56px; height: 56px; }
+.kids-root .play-companion-decor i { width: 46px; height: 46px; }
+.play-decor-art { width: 118%; height: 118%; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.3)); pointer-events: none; }
