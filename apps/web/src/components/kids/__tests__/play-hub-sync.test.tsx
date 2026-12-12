@@ -4,7 +4,8 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { HUB_IDLE_BEFORE_APPLY_MS, HUB_PULL_RETRY, HUB_PUSH_EVERY_MS, measureHubState, PlayHubSync } from '../PlayHubSync'
-import { HUB_STATE_MAX_CHARS, HUB_SYNC_META } from '@/lib/play-content/hub-sync'
+import { HUB_STATE_MAX_CHARS, HUB_SYNC_META, markState, mergeHubState, readMarks } from '@/lib/play-content/hub-sync'
+import { EMPTY_GARDEN, plant } from '@/lib/play-content/garden'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 const childId = '10000000-0000-4000-8000-000000000001'
@@ -208,5 +209,83 @@ describe('keepalive on leave', () => {
     await mount()
     expect(JSON.parse(localStorage.getItem(careKey)!).paid).toBe(20)
     expect(JSON.parse(puts()[0].body!.state['everyen-play-garden:*']).paid).toBe(20)
+  })
+})
+
+describe('Round 8 F3 — 응답을 잃은 올림 뒤 다른 기기가 올려도(revision 이 하나 넘게 뛰어도) 지출을 두 번 세지 않는다', () => {
+  const gardenKey = `everyen-play-garden:${childId}`
+  const snackKey = `everyen-play-snack-test:${childId}`
+  const G = 'everyen-play-garden:*', S = 'everyen-play-snack-test:*'
+  const empty = JSON.stringify(EMPTY_GARDEN)
+  const base = { [G]: empty, [S]: '{"spent":0}' }
+  const padA = { [G]: JSON.stringify(plant(EMPTY_GARDEN, 0, 'daisy', 3, 10_000)), [S]: '{"spent":6}' }
+  const padB = { [G]: JSON.stringify(plant(EMPTY_GARDEN, 1, 'daisy', 3, 10_000)), [S]: '{"spent":4}' }
+  let n = 0
+  const token = () => `tok${String(n++).padStart(5, '0')}`
+  async function mountWith(onApplied = vi.fn()) {
+    root = createRoot(host)
+    await act(async () => { root?.render(<PlayHubSync childId={childId} onApplied={onApplied} now={() => clockMs} token={token} />) })
+    await act(async () => { await vi.advanceTimersByTimeAsync(0) })
+  }
+  const spent = () => JSON.parse(localStorage.getItem(gardenKey)!).paid + JSON.parse(localStorage.getItem(snackKey)!).spent
+
+  it('keepalive 가 착지하고 그 사이 B 가 올렸다(revision 3 → 5) — A 를 다시 열어도 지출 합은 12 + 10', async () => {
+    n = 0
+    localStorage.setItem(HUB_SYNC_META(childId), JSON.stringify({ revision: 3, base }))
+    localStorage.setItem(gardenKey, padA[G]); localStorage.setItem(snackKey, padA[S])
+    serve([{ status: 200, body: { revision: 3, state: base } }], [new TypeError('offline')])
+    await mountWith()
+    visibility = 'hidden'
+    await act(async () => { document.dispatchEvent(new Event('visibilitychange')) })
+    await act(async () => { await vi.advanceTimersByTimeAsync(0) })
+    const keepalive = puts().filter(call => call.keepalive)
+    expect(keepalive).toHaveLength(1)
+    const sentA = keepalive[0].body!.state
+    expect(Object.keys(readMarks(sentA))).toHaveLength(1) // 이 올림의 표지
+    act(() => root?.unmount()); root = null
+    // 서버: revision 4 = A 의 keepalive, revision 5 = B 가 그 위에 합쳐 올린 것
+    const server5 = markState(mergeHubState(sentA, padB, base), 'padbbbb2', 'other001')
+    expect(JSON.parse(server5[G]).paid).toBe(12)
+    calls = []; visibility = 'visible'
+    serve([{ status: 200, body: { revision: 5, state: server5 } }], [{ status: 200, body: { revision: 6 } }])
+    await mountWith()
+    expect(JSON.parse(localStorage.getItem(gardenKey)!).paid).toBe(12) // 옛 기준이면 18
+    expect(JSON.parse(localStorage.getItem(snackKey)!).spent).toBe(10) // 옛 기준이면 16
+    expect(spent()).toBe(22)
+    expect(puts()).toHaveLength(0) // 서버가 이미 맞다 — 다시 올릴 것이 없다
+    expect(localStorage.getItem(`everyen-play-sync-mark:${childId}`)).toBeNull() // 표지는 이 기기 저장소에 쓰지 않는다
+    expect(status()?.dataset.syncStatus).toBe('synced')
+  })
+
+  it('보통 PUT 의 응답만 잃은 경우도 같다 — 착지한 올림을 기준으로 이 기기의 뒤 변경만 더한다', async () => {
+    n = 100
+    localStorage.setItem(HUB_SYNC_META(childId), JSON.stringify({ revision: 3, base }))
+    localStorage.setItem(gardenKey, padA[G]); localStorage.setItem(snackKey, padA[S])
+    serve([{ status: 200, body: { revision: 3, state: base } }], [new TypeError('reply lost')])
+    await mountWith()
+    const sentA = puts()[0].body!.state
+    act(() => root?.unmount()); root = null
+    // 그 PUT 은 착지했고(revision 4) B 가 그 위에 올렸다(revision 5). A 는 그 뒤 간식 2 를 더 썼다.
+    const server5 = markState(mergeHubState(sentA, padB, base), 'padbbbb2', 'other002')
+    localStorage.setItem(snackKey, '{"spent":8}')
+    calls = []
+    serve([{ status: 200, body: { revision: 5, state: server5 } }], [{ status: 200, body: { revision: 6 } }])
+    await mountWith()
+    expect(JSON.parse(localStorage.getItem(gardenKey)!).paid).toBe(12)
+    expect(JSON.parse(localStorage.getItem(snackKey)!).spent).toBe(12)
+    expect(puts()).toHaveLength(1)
+    expect(JSON.parse(puts()[0].body!.state[S]).spent).toBe(12)
+    expect(readMarks(puts()[0].body!.state)).toMatchObject({ padbbbb2: 'other002' }) // 다른 기기 표지는 그대로 실어 보낸다
+  })
+
+  it('착지하지 않은(409) 올림은 기준으로 쓰지 않는다 — 이 기기 지출이 사라지지 않는다', async () => {
+    n = 200
+    localStorage.setItem(HUB_SYNC_META(childId), JSON.stringify({ revision: 3, base }))
+    localStorage.setItem(snackKey, padA[S])
+    const serverB = markState(mergeHubState(base, { [S]: padB[S] }, base), 'padbbbb2', 'other003')
+    serve([{ status: 200, body: { revision: 3, state: base } }], [{ status: 409, body: { revision: 4, state: serverB } }, { status: 200, body: { revision: 5 } }])
+    await mountWith()
+    expect(JSON.parse(localStorage.getItem(snackKey)!).spent).toBe(10)
+    expect(JSON.parse(puts().at(-1)!.body!.state[S]).spent).toBe(10)
   })
 })

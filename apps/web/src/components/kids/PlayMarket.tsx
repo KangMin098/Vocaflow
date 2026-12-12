@@ -5,9 +5,10 @@
 // 저금 목표(작은 목표 · 큰 목표 — 늘 아직 못 산 가장 가까운 것을 추천) · 금화 장부(맨 위 한 문장 요약 + 들어온 합 − 쓴 합 = 지금 금화).
 // 규칙은 lib/play-content/market.ts(순수 함수). 판 금화·주문서 금화는 지갑의 수입 marketEarned 로 더해진다(PlayCompanions useOtherSpent 에서 뺀다).
 // 가판대 구매는 동료 금화 상점과 같은 보관함(everyen-play-bought)에 정가로 기록한다 — 낸 값 기록이 없으면 지갑이 정가로 센다.
+// 이미 번 판매·주문서 수입은 화면을 열 때 장부에 고정한다(lockIncome) — 뒤에 꽃병이 줄어도 지갑 수입이 다시 계산으로 줄지 않는다.
 import { iga } from '@/lib/play-content/josa'
 import { BookOpen, Check, GraduationCap, Heart, Pin, ShoppingBag, Volume2 } from 'lucide-react'
-import { useId, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { DECORATIONS, type DecorationId } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { COIN_RULES, economyProjection, LEARNER_PROFILES, shopItems } from '@/lib/play-content/coins'
@@ -18,7 +19,7 @@ import { CHEAPEST_SEED, flowerSellPrice, SEEDS, seedOf, type SeedId } from '@/li
 import { cleanTrip, EMPTY_TRIP, SOUVENIR_PRICE, type TripState } from '@/lib/play-content/expedition'
 import { cleanPaid, weeklySale, weekOfDay } from '@/lib/play-content/shop-rotation'
 import { BIG_GOAL_MIN, checkOrder, clearGoal, daysToGoal, deliverOrder, easyOrder, goalChoices, goalPool, goalPrice, goalProgress, goalSlotOf, GROWTH_TAB_EVENT, ledgerFromRecords, ledgerHeadline, ledgerSide, ledgerSum, ledgerTotals, orderDaysLeft, orderFromRecord, orderRecord, owlGreeting, owlOrder, recommendGoal, setGoal, type CoinLedger, type GoalItem, type GoalSlot, type OrderCheck, type OwlOrder, type ShopTab } from '@/lib/play-content/market'
-import { dailyPick, flowersLeft, giftFlower, giftMoodToday, sellFlower, sellSouvenir, souvenirsLeft, type MarketState } from '@/lib/play-content/market'
+import { dailyPick, flowersLeft, giftFlower, giftMoodToday, lockIncome, sellFlower, sellSouvenir, souvenirsLeft, type MarketState } from '@/lib/play-content/market'
 import { buyGood, goodOf, GOOD_KINDS, nextGoods, ownedGoods, STORY_PAGES, TRICK_LESSONS, type GoodKind, type MarketGood } from '@/lib/play-content/market'
 import { dayNumber } from '@/lib/play-content/pet-care'
 import { sfx } from '@/lib/play-content/sfx'
@@ -417,6 +418,12 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
   const careStore = useStored(childId ? `everyen-play-care:${childId}` : null, cleanCareStore, EMPTY_CARE)
   const paid = useStored(childId ? `everyen-play-paid:${childId}` : null, cleanPaid, NO_PAID)
   const claims = useStored(childId ? `everyen-play-events:${childId}` : null, cleanClaims, NO_CLAIMS)
+  // 이미 번 수입을 장부에 고정(올리기만 · 바뀐 것이 있을 때만 저장) — 꽃병이 줄어도 판매·주문서 수입이 줄지 않게
+  useEffect(() => {
+    if (!childId) return
+    const locked = lockIncome(market, garden)
+    if (locked !== market) saveMarket(locked)
+  }, [childId, market, garden]) // eslint-disable-line react-hooks/exhaustive-deps -- saveMarket 은 렌더마다 새로 만들어진다
   if (!childId) return null
 
   const left = flowersLeft(market, garden)

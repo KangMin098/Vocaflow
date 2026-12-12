@@ -248,3 +248,19 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     expect(host.textContent).toContain('정원 패널')
   })
 })
+
+describe('Round 8 (6) — 장터를 열면 이미 번 수입을 장부에 고정한다', () => {
+  it('옛 판매 기록을 지금 꽃병으로 고정하고, 뒤에 꽃병이 줄어도 지갑이 줄지 않는다', async () => {
+    localStorage.setItem(`everyen-play-garden:${KID}`, JSON.stringify({ ...EMPTY_GARDEN, vase: ['tulip', 'tulip', 'tulip'] }))
+    localStorage.setItem(`everyen-play-market:${KID}`, JSON.stringify({ soldFlowers: { tulip: 2 }, soldSouvenirs: [], gifts: [], goals: { small: null, big: null } }))
+    await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
+    expect(saved().keptSold).toEqual({ tulip: 2 })
+    const before = wallet()
+    await act(async () => root.unmount())
+    localStorage.setItem(`everyen-play-garden:${KID}`, JSON.stringify({ ...EMPTY_GARDEN, vase: [] }))
+    root = createRoot(host)
+    await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
+    expect(wallet()).toBe(before)
+    expect(flowerSellPrice('tulip')).toBeGreaterThan(0)
+  })
+})

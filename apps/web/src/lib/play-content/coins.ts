@@ -38,6 +38,32 @@ export function coinBalance(growth: PlayGrowth, bought: readonly DecorationId[],
   return Math.max(0, coinsEarned(growth).total - decorSpent(bought, paid) - otherSpent)
 }
 
+/** 「+N 금화」 연출을 이미 보여 준 누적 획득 최고치(high-water)를 두는 저장 키 — 허브 동기화가 큰 값으로 합친다 */
+export const COINS_SEEN_KEY = (childId: string) => `everyen-play-coins-seen:${childId}`
+
+export interface CoinGainShow {
+  /** 이번에 연출할 +N(0 이면 연출 없음) */
+  gain: number
+  /** 저장할 최고치 */
+  seen: number
+  /** 저장값을 고쳐 써야 하나(최고치가 올랐거나 처음) */
+  write: boolean
+}
+
+/**
+ * 「+N 금화」 연출 판정 — 이미 보여 준 누적 획득 최고치(seen) 위로 늘어난 만큼만 연출한다.
+ * 기록을 늦게 읽어 잠깐 작은 값이 와도 최고치를 낮추지 않으므로, 동기화·다시 방문마다 같은 금화가 다시 날아오지 않는다.
+ * 처음(저장값 없음)은 연출 없이 지금 값을 최고치로 둔다.
+ */
+export function coinGainToShow(saved: string | null | undefined, total: number): CoinGainShow {
+  const now = Number.isFinite(total) ? Math.max(0, Math.floor(total)) : 0
+  const before = saved === null || saved === undefined || saved.trim() === '' ? Number.NaN : Number(saved)
+  if (!Number.isFinite(before)) return { gain: 0, seen: now, write: true }
+  const seen = Math.max(0, Math.floor(before))
+  if (now <= seen) return { gain: 0, seen, write: seen !== before }
+  return { gain: now - seen, seen: now, write: true }
+}
+
 export interface ShopItem { id: DecorationId; price: number; affordable: boolean }
 
 /** 상점 진열: 아직 잠긴(기록·선물·이벤트·구매 어느 것으로도 안 열린) 일반 아이템, 싼 것부터 */

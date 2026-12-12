@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/pet-care.test.ts
 import { describe, expect, it } from 'vitest'
-import { appendCare, CARE_HEARTS, CARE_ITEMS, CARE_LOG_MAX, careHeartsLabel, careSpent, careToSave, careTotalSpent, cleanCare, cleanCareStore, EMPTY_CARE, moodToday, ownedToys, type CareId, type CareStore } from '../pet-care'
+import { appendCare, careRecordId, CARE_HEARTS, CARE_ITEMS, CARE_LOG_MAX, careHeartsLabel, careSpent, careToSave, careTotalSpent, cleanCare, cleanCareStore, EMPTY_CARE, moodToday, ownedToys, type CareId, type CareStore } from '../pet-care'
 import { coinBalance } from '../coins'
 import { MOOD_BUBBLE } from '../companion-mood'
 import { mergeValue } from '../hub-sync'
@@ -129,5 +129,22 @@ describe('하트 줄과 큰 무대 말풍선이 어긋나지 않는다', () => {
       expect(label).not.toMatch(/기분|보통|신남|최고|졸|느긋|배고/)
       for (const bubble of Object.values(MOOD_BUBBLE)) expect(label).not.toContain(bubble)
     }
+  })
+})
+
+describe('Round 8 (5) — 구매마다 고유 id', () => {
+  it('appendCare 는 구매마다 다른 id 를 붙이고, 저장 → 읽기에서 남는다', () => {
+    let store: CareStore = EMPTY_CARE
+    for (let i = 0; i < 20; i += 1) store = appendCare(store, { item: 'cookie', day: 5 })
+    const ids = store.log.map(record => record.id)
+    expect(new Set(ids).size).toBe(20)
+    expect(ids.every(id => /^[a-z0-9]{16}$/.test(id ?? ''))).toBe(true)
+    expect(roundTrip(store).log.map(record => record.id)).toEqual(ids)
+    expect(careRecordId()).not.toBe(careRecordId())
+  })
+  it('같은 id 가 겹쳐 들어오면 하나만 세고, 모양이 틀린 id 는 버리되 기록은 남긴다', () => {
+    const store = cleanCareStore([{ item: 'cake', day: 1, n: 0, id: 'abc123def' }, { item: 'cake', day: 1, n: 1, id: 'abc123def' }, { item: 'milk', day: 1, id: 'BAD ID' }])
+    expect(careTotalSpent(store)).toBe(price('cake') + price('milk'))
+    expect(store.log.map(record => record.id)).toEqual(['abc123def', undefined])
   })
 })

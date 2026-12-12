@@ -1,6 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/coins.test.ts
 import { describe, expect, it } from 'vitest'
-import { coinBalance, coinsEarned, economyProjection, LEARNER_PROFILES, PRICES, priceOf, shopItems } from '../coins'
+import { coinBalance, coinGainToShow, coinsEarned, COINS_SEEN_KEY, economyProjection, LEARNER_PROFILES, PRICES, priceOf, shopItems } from '../coins'
+import { hubKey, mergeHubState } from '../hub-sync'
 import { DECORATIONS } from '../decorations'
 import { CARE_ITEMS } from '../pet-care'
 import { FURNITURE } from '../home'
@@ -101,5 +102,29 @@ describe('시간만 흐를 때 — 금화 잔액은 줄지 않는다', () => {
     expect(after).toEqual(before)
     // 지갑 정본 식: 돌봄(5 + 10 + 접힌 15) + 정원 순지출(6 − 5) − 수확 이득 1 − 장터 순수입(판 데이지 1 − 그림책 40)
     expect(after.balance).toBe(coinBalance(growthLater, ['star-lamp'], 5 + 10 + 15 + (6 - 5) - 1 - (1 - 40)))
+  })
+})
+
+describe('Round 8 (7) — 금화 획득 연출은 이미 보여 준 최고치 위로 늘어난 만큼만', () => {
+  it('처음은 연출 없이 최고치를 적고, 늘어난 만큼만 한 번 연출한다', () => {
+    expect(coinGainToShow(null, 40)).toEqual({ gain: 0, seen: 40, write: true })
+    expect(coinGainToShow('40', 46)).toEqual({ gain: 6, seen: 46, write: true })
+    expect(coinGainToShow('46', 46)).toEqual({ gain: 0, seen: 46, write: false })
+  })
+  it('기록을 늦게 읽어 잠깐 작은 값이 와도 최고치를 낮추지 않아 다시 방문할 때 같은 금화가 다시 날아오지 않는다', () => {
+    let saved: string | null = '120'
+    const visit = (total: number) => { const show = coinGainToShow(saved, total); if (show.write) saved = String(show.seen); return show.gain }
+    expect(visit(0)).toBe(0) // 아직 기록을 못 읽음
+    expect(saved).toBe('120')
+    expect(visit(120)).toBe(0) // 예전에는 +120 이 다시 날아왔다
+    expect(visit(125)).toBe(5)
+    expect(visit(125)).toBe(0)
+  })
+  it('최고치 키는 허브 동기화 키이고, 다른 기기에서 이미 보여 준 만큼은 큰 값으로 합쳐져 다시 연출하지 않는다', () => {
+    const child = '10000000-0000-4000-8000-000000000001'
+    const key = hubKey(COINS_SEEN_KEY(child), child)!
+    expect(key).toBe('everyen-play-coins-seen:*')
+    const merged = mergeHubState({ [key]: '200' }, { [key]: '150' }, { [key]: '150' })[key]
+    expect(coinGainToShow(merged, 200).gain).toBe(0)
   })
 })

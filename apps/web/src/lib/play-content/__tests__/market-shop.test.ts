@@ -12,8 +12,9 @@ import type { PlayGrowth } from '../growth'
 import {
   checkOrder, cleanMarket, deliverOrder, EASY_ORDER_BONUS, easyOrder, EMPTY_MARKET, flowersLeft, LEGACY_ORDER_BONUS, ledgerFromRecords, ledgerHeadline, ledgerSide, ledgerTotals,
   MAIN_ORDER_BONUS, marketEarned, ORDER_BONUS_PER_DAY_CAP, ORDER_WINDOW, orderBonus, orderDaysLeft, orderDone, orderEarned, orderFromRecord, orderWindowStart, owlOrder,
-  salesEarned, sellFlower, souvenirsLeft, type LedgerRecords, type MarketState,
+  lockIncome, salesEarned, sellFlower, souvenirsLeft, type LedgerRecords, type MarketState,
 } from '../market'
+import { mergeValue } from '../hub-sync'
 
 function growth(total: number, week: number, playDays: number, daysThisWeek: number, known: number): PlayGrowth {
   const s = (t: number, w: number) => ({ total: t, today: 0, week: w })
@@ -251,5 +252,61 @@ describe('부엉이 주문서 — 예전 기록과 저장값', () => {
       { day: 9, slot: 'main', seed: 'daisy', count: 3 }, { day: 9, slot: 'easy', count: 1, souvenir: 3 },
     ])
     expect('orders' in cleanMarket({})).toBe(false)
+  })
+})
+
+describe('Round 8 (6) — 이미 번 장터 수입은 장부로 고정, 꽃병이 줄어도 다시 계산으로 줄지 않는다', () => {
+  const trips: TripState = { trip: null, album: [] }
+  const full: GardenState = { ...EMPTY_GARDEN, vase: ['tulip', 'tulip', 'tulip', 'daisy'] }
+  const fewer: GardenState = { ...EMPTY_GARDEN, vase: ['daisy'] } // 꽃병을 옮기거나 동기화로 꽃병 기록이 줄었다
+  it('판매·주문서 수입이 꽃병이 줄어도 그대로다', () => {
+    let state = sellFlower(sellFlower(EMPTY_MARKET, full, 'tulip'), full, 'tulip')
+    const order = { ...owlOrder(TODAY), kind: 'flower' as const, seed: 'tulip' as SeedId, count: 1, reward: flowerSellPrice('tulip') + MAIN_ORDER_BONUS, slot: 'main' as const }
+    state = deliverOrder(state, full, trips, order, { seed: 'tulip', count: 1 })
+    const before = { sales: salesEarned(state, full), orders: orderEarned(state, full), total: marketEarned(state, full) }
+    expect(before.sales).toBe(2 * flowerSellPrice('tulip'))
+    expect(before.orders).toBe(order.reward)
+    // 다시 읽어도(정리 · 허브 합치기) 장부가 남는다
+    const loaded = cleanMarket(JSON.parse(JSON.stringify(state)))
+    for (const value of [state, loaded]) {
+      expect(salesEarned(value, fewer)).toBe(before.sales)
+      expect(orderEarned(value, fewer)).toBe(before.orders)
+      expect(marketEarned(value, fewer)).toBe(before.total)
+    }
+    // 두 기기 장부는 큰 쪽(쌓기 규칙에 걸리지 않는 이름)
+    const merged = cleanMarket(JSON.parse(mergeValue(JSON.stringify(state), JSON.stringify(EMPTY_MARKET), JSON.stringify(EMPTY_MARKET), 'everyen-play-market:*')))
+    expect(marketEarned(merged, fewer)).toBe(before.total)
+  })
+  it('장부가 없던 옛 기록은 lockIncome 이 지금 꽃병으로 고정한다 — 그 뒤 꽃병이 줄어도 그대로', () => {
+    const legacy = cleanMarket({ soldFlowers: { tulip: 3 }, soldSouvenirs: [], gifts: [], orders: [{ day: 5, seed: 'daisy', count: 1 }] })
+    const earned = marketEarned(legacy, full)
+    expect(marketEarned(legacy, fewer)).toBeLessThan(earned) // 고정 전: 다시 계산하면 줄어든다(재현)
+    const locked = lockIncome(legacy, full)
+    expect(lockIncome(locked, full)).toBe(locked) // 바뀐 것이 없으면 같은 객체(저장하지 않는다)
+    expect(marketEarned(locked, fewer)).toBe(earned)
+    expect(lockIncome(locked, fewer)).toBe(locked) // 꽃병이 줄어도 장부를 낮추지 않는다
+  })
+  it('장부는 판 기록을 넘지 못한다(깨진 값이 금화를 만들지 않는다)', () => {
+    const forged = cleanMarket({ soldFlowers: { tulip: 1 }, keptSold: { tulip: 50, rose: 9 }, orderFloor: 10_000 })
+    expect(forged.keptSold).toEqual({ tulip: 1 })
+    expect(salesEarned(forged, EMPTY_GARDEN)).toBe(flowerSellPrice('tulip'))
+    expect(orderEarned(forged, EMPTY_GARDEN)).toBe(0)
+  })
+  it('불변식: 팔기·납품을 이어 하고 꽃병을 줄여 가도 장터 수입은 한 번도 줄지 않는다', () => {
+    let state: MarketState = EMPTY_MARKET
+    let garden: GardenState = { ...EMPTY_GARDEN, vase: Array<SeedId>(12).fill('daisy') }
+    let last = 0
+    for (let step = 0; step < 24; step += 1) {
+      if (step % 3 === 0) state = lockIncome(sellFlower(state, garden, 'daisy'), garden)
+      else if (step % 3 === 1) {
+        const start = orderWindowStart(TODAY + step * ORDER_WINDOW)
+        const order = { ...owlOrder(start), day: start, until: start + ORDER_WINDOW - 1, kind: 'flower' as const, seed: 'daisy' as SeedId, count: 1, reward: flowerSellPrice('daisy') + MAIN_ORDER_BONUS, slot: 'main' as const }
+        state = deliverOrder(state, garden, trips, order, { seed: 'daisy', count: 1 })
+      } else garden = { ...garden, vase: garden.vase.slice(1) }
+      const now = marketEarned(state, garden)
+      expect(now).toBeGreaterThanOrEqual(last)
+      last = now
+    }
+    expect(last).toBeGreaterThan(0)
   })
 })

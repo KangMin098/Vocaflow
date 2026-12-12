@@ -1,6 +1,8 @@
 // apps/web/src/lib/play-content/__tests__/hub-sync.test.ts
 import { describe, expect, it } from 'vitest'
-import { HUB_SYNC_META, hubKey, mergeHubState, mergeValue, sameState, snapshot, storageKey, validHubState } from '../hub-sync'
+import { GROWTH_FLOOR_WORDS_MAX, HUB_SYNC_MARK, HUB_SYNC_META, hasMark, hubKey, markState, mergeHubState, mergeValue, readMarks, sameState, snapshot, storageKey, validHubState, withoutMark } from '../hub-sync'
+import { EMPTY_GARDEN, harvest, plant, water, type GardenState, type SeedId } from '../garden'
+import { appendCare, careToSave, careTotalSpent, cleanCareStore, EMPTY_CARE, type CareStore } from '../pet-care'
 
 const child = '10000000-0000-4000-8000-000000000001'
 const other = '20000000-0000-4000-8000-000000000002'
@@ -289,5 +291,178 @@ describe('hub-sync 돌봄 — 옛 배열 · 접힌 객체(C · D)', () => {
     const baseCare = [rec(0)]
     const changed = JSON.stringify([...baseCare, rec(1, 'cake')])
     expect(mergeValue(JSON.stringify(baseCare), changed, JSON.stringify(baseCare), CARE)).toBe(changed)
+  })
+})
+
+/* ── 독립 심사 Round 8 재현(F3 · D3 · 5 · 8) + 금화 불변식 ─────────────────────────────── */
+const g = (state: GardenState) => JSON.stringify(state)
+const readGarden = (raw: string) => JSON.parse(raw) as GardenState
+const RICH = 10_000
+
+describe('Round 8 F3 — 응답을 잃은 올림 뒤 다른 기기가 올려도 지출을 두 번 세지 않는다', () => {
+  // 맞춘 때: 빈 정원. A 패드 데이지 하나(6) — 떠날 때 keepalive(응답 잃음). 그 사이 B 패드 데이지 하나(6)를 올렸다.
+  // 보통 규칙으로 합치는 쌓이는 금화 키(SNACK)도 함께 — A 는 6, B 는 4 를 썼다.
+  const SNACK = 'everyen-play-snack-test:*'
+  const base = { [GARDEN]: g(EMPTY_GARDEN), [SNACK]: '{"spent":0}' }
+  const stateA = { [GARDEN]: g(plant(EMPTY_GARDEN, 0, 'daisy', 3, RICH)), [SNACK]: '{"spent":6}' }
+  const stateB = { [GARDEN]: g(plant(EMPTY_GARDEN, 1, 'daisy', 3, RICH)), [SNACK]: '{"spent":4}' }
+  const sentA = markState(mergeHubState(base, stateA, base), 'padaaaa1', 'nonce001')
+  const server4 = sentA // A 의 keepalive 가 착지(revision 4)
+  const server5 = markState(mergeHubState(server4, stateB, base), 'padbbbb2', 'nonce002') // B 가 그 위에 합쳐 올림(revision 5)
+
+  it('B 의 합치기는 두 심기를 모두 센다(지출 12)', () => {
+    expect(readGarden(server5[GARDEN]).paid).toBe(12)
+    expect(readGarden(server5[GARDEN]).plots.filter(Boolean)).toHaveLength(2)
+    expect(JSON.parse(server5[SNACK]).spent).toBe(10)
+  })
+  it('A 가 다시 열면 표지로 착지를 알고 그 올림을 기준으로 합친다 — 최종 지출 합 12(옛 기준이면 18)', () => {
+    expect(hasMark(server5, 'padaaaa1', 'nonce001')).toBe(true)
+    const fixed = mergeHubState(server5, stateA, sentA)
+    expect(readGarden(fixed[GARDEN]).paid).toBe(12)
+    expect(readGarden(fixed[GARDEN]).paid - readGarden(fixed[GARDEN]).refunded).toBe(12)
+    expect(JSON.parse(fixed[SNACK]).spent).toBe(10)
+    // 재현: 착지를 모르고 옛 기준으로 합치면 A 의 지출이 두 번 들어간다(보통 규칙 키 6 + 10 = 16).
+    // 정원은 밭별 사건 셈이라 같은 칸의 같은 심기를 한 번으로 알아 옛 기준이어도 12 를 지킨다
+    const stale = mergeHubState(server5, stateA, base)
+    expect(JSON.parse(stale[SNACK]).spent).toBe(16)
+    expect(readGarden(stale[GARDEN]).paid).toBe(12)
+  })
+  it('표지: 기기마다 마지막 nonce 하나 · 이 기기 저장 키로는 읽지 않는다 · 서버 검사는 통과한다', () => {
+    const again = markState(server5, 'padaaaa1', 'nonce003')
+    expect(readMarks(again)).toEqual({ padbbbb2: 'nonce002', padaaaa1: 'nonce003' })
+    expect(hasMark(again, 'padaaaa1', 'nonce001')).toBe(false)
+    expect(withoutMark(again)).not.toHaveProperty(HUB_SYNC_MARK)
+    expect(hubKey(`everyen-play-sync-mark:${child}`, child)).toBeNull()
+    expect(validHubState(again)).toBe(true)
+    let many: Record<string, string> = {}
+    for (let i = 0; i < 40; i += 1) many = markState(many, `pad${String(i).padStart(5, '0')}`, `nonce${i}x`)
+    expect(Object.keys(readMarks(many))).toHaveLength(24)
+    expect(hasMark(many, 'pad00039', 'nonce39x')).toBe(true)
+  })
+})
+
+describe('Round 8 D3 — 두 기기가 같은 꽃의 서로 다른 밭을 거두면 두 환불이 다 남는다', () => {
+  const ripe = { seed: 'daisy' as SeedId, plantedAt: 0 }
+  const base: GardenState = { ...EMPTY_GARDEN, plots: EMPTY_GARDEN.plots.map((plot, i) => (i < 2 ? { ...ripe } : plot)), paid: 12 }
+  const padA = harvest(base, 0, 5)
+  const padB = harvest(base, 1, 5)
+
+  it('환불 10 금화 · 꽃병 2송이 · 두 기기(합치는 순서) 모두 같은 결과', () => {
+    expect(padA.refunded).toBe(5)
+    expect(padB.refunded).toBe(5)
+    const onB = readGarden(mergeValue(g(padA), g(padB), g(base), GARDEN)) // B 기기: 서버 = A
+    const onA = readGarden(mergeValue(g(padB), g(padA), g(base), GARDEN)) // A 기기: 서버 = B
+    for (const merged of [onA, onB]) {
+      expect(merged.refunded).toBe(10)
+      expect(merged.vase).toEqual(['daisy', 'daisy'])
+      expect(merged.harvests).toBe(2)
+      expect(merged.plots.slice(0, 2)).toEqual([null, null])
+      expect(merged.paid).toBe(12)
+    }
+    expect(onA).toEqual(onB)
+  })
+  it('같은 밭의 같은 꽃을 두 기기에서 거둔 것은 한 번(환불 5 · 꽃 1송이) — 별이 다르면 높은 꽃이 남고 작은 몫만 뺀다', () => {
+    const merged = readGarden(mergeValue(g(harvest(base, 0, 5)), g(harvest(base, 0, 5)), g(base), GARDEN))
+    expect(merged.refunded).toBe(5)
+    expect(merged.vase).toEqual(['daisy'])
+    const watered = { ...base, plots: base.plots.map((plot, i) => (i === 0 ? { ...ripe, quality: 3 } : plot)) }
+    const high = harvest(watered, 0, 5), low = harvest(base, 0, 5)
+    for (const [s, l] of [[high, low], [low, high]]) {
+      const out = readGarden(mergeValue(g(s), g(l), g(base), GARDEN))
+      expect(out.vase).toEqual(['daisy'])
+      expect(out.vaseStars).toEqual([3])
+      expect(out.refunded + (out.earned ?? 0)).toBe(Math.max(high.refunded + (high.earned ?? 0), low.refunded + (low.earned ?? 0)))
+    }
+  })
+  it('밭 칸의 모르는 배열 필드(맞힌 날 목록)는 합집합', () => {
+    const plot = { seed: 'daisy', plantedAt: 1, signDays: ['2026-12-10'] }
+    const at = (cell: unknown) => ({ ...gardenBase, plots: plotsWith({ 0: cell }), paid: 6 })
+    const merged = mergeGardenJson(at({ ...plot, signDays: ['2026-12-10', '2026-12-11'] }), at({ ...plot, signDays: ['2026-12-10', '2026-12-12', '2026-12-11'] }), at(plot))
+    expect(merged.plots[0].signDays).toEqual(['2026-12-10', '2026-12-11', '2026-12-12'])
+  })
+})
+
+describe('Round 8 (5) — 같은 날 같은 돌봄 물건을 두 기기에서 사도 두 번으로 남는다', () => {
+  const base = appendCare(EMPTY_CARE, { item: 'cookie', day: 1 })
+  const raw = (store: CareStore) => JSON.stringify(careToSave(store))
+  it('구매 id 가 달라 둘 다 남고, 같은 구매(같은 id)는 한 번', () => {
+    const a = appendCare(base, { item: 'cookie', day: 5 }), b = appendCare(base, { item: 'cookie', day: 5 })
+    const merged = cleanCareStore(JSON.parse(mergeValue(raw(a), raw(b), raw(base), CARE)))
+    expect(merged.log.filter(record => record.day === 5)).toHaveLength(2)
+    expect(careTotalSpent(merged)).toBe(15)
+    // 떠날 때 먼저 올린 같은 구매(서버 = 이 기기의 옛 상태) — 차례 번호가 달라져도 id 로 한 번
+    const later = appendCare(a, { item: 'ball', day: 5 })
+    const echoed = cleanCareStore(JSON.parse(mergeValue(raw(a), raw(later), raw(base), CARE)))
+    expect(careTotalSpent(echoed)).toBe(careTotalSpent(later))
+  })
+})
+
+describe('Round 8 (8) — 성장 바닥 · 금화 연출 최고치는 늘기만 한다', () => {
+  const FLOOR = 'everyen-play-growth-floor:*'
+  it('learned 는 큰 값, words 는 합집합(상한), 한쪽이 낮은 옛 값이어도 서버 값을 덮지 않는다', () => {
+    const server = JSON.stringify({ v: 1, learned: 12, words: ['apple', 'bear'] })
+    const local = JSON.stringify({ v: 1, learned: 9, words: ['bear', 'cat'] })
+    expect(JSON.parse(mergeHubState({ [FLOOR]: server }, { [FLOOR]: local }, { [FLOOR]: server })[FLOOR])).toEqual({ v: 1, learned: 12, words: ['apple', 'bear', 'cat'] })
+    const big = JSON.stringify({ v: 1, learned: 3000, words: Array.from({ length: 1990 }, (_, i) => `w${i}`) })
+    const more = JSON.stringify({ v: 1, learned: 5, words: Array.from({ length: 30 }, (_, i) => `x${i}`) })
+    const merged = JSON.parse(mergeValue(big, more, undefined, FLOOR))
+    expect(merged.words).toHaveLength(GROWTH_FLOOR_WORDS_MAX)
+    expect(merged.words.at(-1)).toBe('x29')
+    expect(merged.learned).toBe(3000)
+  })
+  it('coins-seen 은 큰 값(이 기기가 낮게 써도 되돌아가지 않는다)', () => {
+    const KEY = 'everyen-play-coins-seen:*'
+    expect(mergeHubState({ [KEY]: '50' }, { [KEY]: '30' }, { [KEY]: '50' })[KEY]).toBe('50')
+    expect(mergeHubState({ [KEY]: '50' }, { [KEY]: '70' }, { [KEY]: '50' })[KEY]).toBe('70')
+  })
+})
+
+describe('불변식 — 어떤 합치기에서도 금화가 기록 없이 줄지 않는다', () => {
+  type Op = (state: GardenState) => GardenState
+  const ripe = { seed: 'daisy' as SeedId, plantedAt: 0 }
+  const base: GardenState = {
+    ...EMPTY_GARDEN, paid: 6 * 3 + 10,
+    plots: EMPTY_GARDEN.plots.map((plot, i) => (i < 3 ? { ...ripe } : i === 3 ? { seed: 'tulip' as SeedId, plantedAt: 0 } : plot)),
+  }
+  const ops: Record<string, Op> = {
+    h0: s => harvest(s, 0, 9), h1: s => harvest(s, 1, 9), h2: s => harvest(s, 2, 9), h3: s => harvest(s, 3, 9),
+    p4d: s => plant(s, 4, 'daisy', 9, RICH), p5t: s => plant(s, 5, 'tulip', 9, RICH), p0r: s => plant(s, 0, 'rose', 9, RICH),
+    w4: s => water(s, 4, 10, true, 9),
+  }
+  const names = Object.keys(ops)
+  const runs: string[][] = [[]]
+  for (const a of names) { runs.push([a]); for (const b of names) if (b !== a) runs.push([a, b]) }
+  const income = (s: GardenState) => s.refunded + (s.earned ?? 0)
+  const apply = (run: string[]) => run.reduce((state, name) => ops[name](state), base)
+
+  it('정원: 합친 수입은 어느 기기보다 작지 않고, 합친 지출은 두 기기 지출 기록의 합을 넘지 않는다(두 순서 모두)', () => {
+    let checked = 0
+    for (const runA of runs) for (const runB of runs.filter((_, i) => i % 3 === 0)) {
+      const a = apply(runA), b = apply(runB)
+      for (const [s, l] of [[a, b], [b, a]]) {
+        const merged = readGarden(mergeValue(g(s), g(l), g(base), GARDEN))
+        expect(income(merged)).toBeGreaterThanOrEqual(Math.max(income(a), income(b)))
+        expect(merged.paid).toBeLessThanOrEqual(a.paid + b.paid - base.paid)
+        // 잔액(수입 − 지출)은 한 기기 잔액에서 다른 기기의 기록된 지출만큼만 줄 수 있다
+        for (const [own, other] of [[a, b], [b, a]]) expect(income(merged) - merged.paid).toBeGreaterThanOrEqual(income(own) - own.paid - (other.paid - base.paid))
+        expect(merged.vase.length).toBeGreaterThanOrEqual(Math.max(a.vase.length, b.vase.length))
+        checked += 1
+      }
+    }
+    expect(checked).toBeGreaterThan(200)
+  })
+  it('돌봄: 합친 지출 = 맞춘 때 + 두 기기 새 지출(같은 날 같은 물건도 따로)', () => {
+    const items = ['cookie', 'cake', 'ball', 'milk'] as const
+    const start = [0, 1, 2].reduce<CareStore>((store, i) => appendCare(store, { item: items[i], day: 1 }), EMPTY_CARE)
+    const raw = (store: CareStore) => JSON.stringify(careToSave(store))
+    for (let x = 0; x < 4; x += 1) for (let y = 0; y < 4; y += 1) {
+      let a = start, b = start
+      for (let i = 0; i < x; i += 1) a = appendCare(a, { item: items[i], day: 2 })
+      for (let i = 0; i < y; i += 1) b = appendCare(b, { item: items[i], day: 2 })
+      for (const [s, l] of [[a, b], [b, a]]) {
+        const merged = careTotalSpent(cleanCareStore(JSON.parse(mergeValue(raw(s), raw(l), raw(start), CARE))))
+        expect(merged).toBe(careTotalSpent(a) + careTotalSpent(b) - careTotalSpent(start))
+      }
+    }
   })
 })

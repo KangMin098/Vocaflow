@@ -4,6 +4,8 @@
 // 부엉이 주문서: 사흘(ORDER_WINDOW)마다 바뀌는 「큰 주문」 한 장 + 지금 가진 꽃·기념품으로 채울 수 있는 「쉬운 주문」 한 장.
 // 영어 주문을 듣고·읽고 맞게 납품하면 판 값 + 보너스. 틀려도 잃는 것 없이 다시 해 본다.
 // 배움 가게(중후반 소비처): 영어 그림책 한 쪽 열기 · 동료 재주 수업 — 정해진 순서·고정가, 연 것은 다시 듣고 읽는다(뽑기 없음).
+// 수입 장부(2026-12-13): 이미 번 판매·주문서 수입은 꽃병 수로 다시 계산해 줄지 않는다 — 판 순간 꽃병이 증명한 판매 수(keptSold)와
+// 납품 순간의 주문서 수입(orderFloor)을 남겨, 뒤에 꽃병이 줄어도(옮김·동기화) 그 아래로 내려가지 않는다(lockIncome 이 옛 기록도 고정).
 // 순수 함수만 둔다 — 일 번호는 인자로 받는다(시계를 읽지 않는다).
 
 import { DECORATIONS, type DecorationId } from './decorations'
@@ -43,6 +45,13 @@ export interface MarketState {
   orderArchive?: OrderArchive
   /** 배움 가게에서 연 상품(그림책 쪽 · 재주 수업 id) — 한 번 연 것은 다시 사지 않고, 값은 지갑에서 빠진다(goodsSpent) */
   goods?: string[]
+  /**
+   * 수입 장부: 판 순간 꽃병이 증명한 판매 수(종류별, 판 수 이하) — 뒤에 꽃병이 줄어도 이만큼은 판매 수입으로 센다.
+   * 이름은 허브 동기화의 쌓기 규칙 낱말을 피했다(두 기기 값은 큰 쪽).
+   */
+  keptSold?: Partial<Record<SeedId, number>>
+  /** 수입 장부: 납품 순간까지 센 주문서 수입 — 다시 계산한 값이 이보다 작아도 이만큼은 센다(주문 기록이 증명하는 한도 안에서) */
+  orderFloor?: number
 }
 
 /**
@@ -135,10 +144,11 @@ export function souvenirsLeft(state: MarketState, trips: TripState): number[] {
   return souvenirIds(trips).filter(n => !sold.has(n))
 }
 
-/** 꽃 한 송이 팔기 — 남은 꽃이 있을 때만 */
+/** 꽃 한 송이 팔기 — 남은 꽃이 있을 때만. 판 순간 꽃병이 증명했으므로 그 판매 수를 장부(keptSold)에 고정한다 */
 export function sellFlower(state: MarketState, garden: GardenState, seed: SeedId): MarketState {
   if (!SEEDS.some(item => item.id === seed) || flowersLeft(state, garden)[seed] < 1) return state
-  return { ...state, soldFlowers: { ...state.soldFlowers, [seed]: (state.soldFlowers[seed] ?? 0) + 1 } }
+  const sold = (state.soldFlowers[seed] ?? 0) + 1
+  return { ...state, soldFlowers: { ...state.soldFlowers, [seed]: sold }, keptSold: { ...state.keptSold, [seed]: Math.max(state.keptSold?.[seed] ?? 0, sold) } }
 }
 
 /** 기념품 팔기 — 앨범에 있고 아직 안 판 것만(한 번만) */
@@ -158,13 +168,16 @@ export function giftMoodToday(state: MarketState, companionId: string, day: numb
   return Math.min(2, state.gifts.filter(gift => gift.companionId === companionId && gift.day === day).length)
 }
 
-/** 판매 수입 — 판 꽃·기념품의 고정가 합. 깨진 저장값으로 판 수가 꽃병보다 커도 꽃병 수까지만 센다. */
+/**
+ * 판매 수입 — 판 꽃·기념품의 고정가 합. 깨진 저장값으로 판 수가 꽃병보다 커도 꽃병 수까지만 센다.
+ * 단 판 순간 꽃병이 증명한 판매(keptSold)는 지금 꽃병이 줄었어도 센다(이미 번 수입이 다시 계산으로 줄지 않게).
+ */
 export function salesEarned(state: MarketState, garden?: GardenState): number {
   let total = 0
   const vase = garden ? vaseAvailable(garden, {}) : null
   for (const seed of SEEDS) {
     const sold = state.soldFlowers[seed.id] ?? 0
-    total += Math.min(sold, vase ? vase[seed.id] : sold) * flowerSellPrice(seed.id)
+    total += Math.min(sold, vase ? Math.max(vase[seed.id], state.keptSold?.[seed.id] ?? 0) : sold) * flowerSellPrice(seed.id)
   }
   return total + new Set(state.soldSouvenirs).size * SOUVENIR_PRICE
 }
@@ -172,8 +185,34 @@ export function salesEarned(state: MarketState, garden?: GardenState): number {
 /**
  * 주문서 수입 — 납품한 주문마다 판 값 + 그 칸의 보너스. 꽃은 (판 것 + 앞선 납품)을 빼고도 꽃병에 남아 있던 만큼만 센다.
  * 잘려 나간 주문의 누적(orderArchive)을 먼저 센다 — 기록을 잘라도 수입이 줄지 않는다.
+ * 장부(orderFloor)가 있으면 그 아래로 내려가지 않는다 — 단 꽃병을 묻지 않고 센 주문 기록 합(기록이 증명하는 한도)을 넘지 않는다.
  */
 export function orderEarned(state: MarketState, garden?: GardenState): number {
+  const computed = orderComputed(state, garden)
+  const floor = state.orderFloor ?? 0
+  if (!(floor > computed)) return computed
+  return Math.max(computed, Math.min(floor, garden ? orderComputed(state) : computed))
+}
+
+/**
+ * 이미 번 수입을 장부에 고정한다 — 지금 꽃병이 증명하는 판매 수(keptSold)와 지금까지 센 주문서 수입(orderFloor)을 올리기만 한다.
+ * 바뀐 것이 없으면 같은 객체를 돌려준다(저장하지 않아도 된다). 장터 화면이 열릴 때 옛 기록도 이렇게 고정된다.
+ */
+export function lockIncome(state: MarketState, garden: GardenState): MarketState {
+  const vase = vaseAvailable(garden, {})
+  let keptSold: Partial<Record<SeedId, number>> | undefined
+  for (const seed of SEEDS) {
+    const proven = Math.min(state.soldFlowers[seed.id] ?? 0, vase[seed.id])
+    if (proven > (state.keptSold?.[seed.id] ?? 0)) keptSold = { ...(keptSold ?? state.keptSold), [seed.id]: proven }
+  }
+  const orders = orderComputed(state, garden)
+  const raise = orders > (state.orderFloor ?? 0)
+  if (!keptSold && !raise) return state
+  return { ...state, ...(keptSold ? { keptSold } : {}), ...(raise ? { orderFloor: orders } : {}) }
+}
+
+/** 기록과 꽃병만으로 다시 센 주문서 수입(장부 없이) */
+function orderComputed(state: MarketState, garden?: GardenState): number {
   const room = orderRoom(state, garden)
   const sold = new Set(state.soldSouvenirs)
   let total = 0
@@ -464,13 +503,14 @@ export function checkOrder(state: MarketState, garden: GardenState, trips: TripS
   return flowersLeft(state, garden)[pick.seed] >= pick.count ? 'ok' : 'not-enough'
 }
 
-/** 납품 — 맞을 때만 기록한다(금화는 orderEarned 로 지갑에 더해진다). 아니면 같은 상태를 돌려준다 */
+/** 납품 — 맞을 때만 기록한다(금화는 orderEarned 로 지갑에 더해진다). 아니면 같은 상태를 돌려준다. 납품 순간의 주문서 수입을 장부에 고정한다 */
 export function deliverOrder(state: MarketState, garden: GardenState, trips: TripState, order: OwlOrder, pick: OrderPick): MarketState {
   if (checkOrder(state, garden, trips, order, pick) !== 'ok') return state
   const record: OrderRecord = 'souvenir' in pick
     ? { day: order.day, slot: order.slot, count: 1, souvenir: pick.souvenir }
     : { day: order.day, slot: order.slot, seed: pick.seed, count: pick.count }
-  return trimOrders(state, [...(state.orders ?? []), record], garden)
+  const next = trimOrders(state, [...(state.orders ?? []), record], garden)
+  return { ...next, orderFloor: Math.max(state.orderFloor ?? 0, orderEarned(state, garden) + order.reward, orderComputed(next, garden)) }
 }
 
 /* ── 저금 목표(작은 목표 · 큰 목표) ─────────────────────────────── */
@@ -670,11 +710,20 @@ export function cleanMarket(saved: unknown): MarketState {
   const orderArchive = cleanOrderArchive(raw.orderArchive)
   // 연 상품: 아는 id 만, 한 번씩(두 기기에서 같은 쪽을 열어 합쳐진 중복은 하나로 — 값도 한 번만 빠진다)
   const goods = Array.isArray(raw.goods) ? [...new Set((raw.goods as unknown[]).filter((id): id is string => goodOf(id) !== null))] : []
+  // 수입 장부: 증명한 판매 수는 판 수를 넘지 않게, 주문서 바닥은 양의 정수만(센 주문 기록 합을 넘는 몫은 orderEarned 가 막는다)
+  const keptSold: Partial<Record<SeedId, number>> = {}
+  for (const [id, n] of Object.entries(cleanSeedCounts(raw.keptSold)) as [SeedId, number][]) {
+    const capped = Math.min(n, soldFlowers[id] ?? 0)
+    if (capped > 0) keptSold[id] = capped
+  }
+  const orderFloor = isCount(raw.orderFloor) ? raw.orderFloor : 0
   const base: MarketState = {
     soldFlowers, soldSouvenirs, gifts: [], goals: cleanGoals(raw),
     ...(Object.keys(giftedOld).length ? { giftedOld } : {}),
     ...(orderArchive ? { orderArchive } : {}),
     ...(goods.length ? { goods } : {}),
+    ...(Object.keys(keptSold).length ? { keptSold } : {}),
+    ...(orderFloor ? { orderFloor } : {}),
   }
   // 예전 저장값이 한도를 넘으면 여기서 누적으로 옮긴다(꽃병을 모르므로 금화로 셀지는 orderEarned 가 꽃병으로 다시 맞춘다)
   const trimmed = trimOrders(trimGifts(base, gifts), orders)

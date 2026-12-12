@@ -6,6 +6,8 @@
 // 최근 CARE_LOG_MAX 개를 넘으면 오래된 기록을 덜어 내되 그 금화를 foldedCoins 에, 그 번호 경계를 cut 에, 준 장난감을 toys 에 남긴다
 // — 기록을 줄여도 쓴 금화 합이 줄지 않아(금화가 되살아나지 않는다) 지갑이 지출로 늘지 않고, 한 번 준 장난감도 사라지지 않는다.
 // cut·foldedCoins 는 같은 기록 차례의 앞부분 합이라 두 기기를 합칠 때 큰 쪽을 고르면 맞는다(hub-sync 의 쌓기 규칙 낱말을 피한 이름).
+// 구매 id(id): appendCare 가 구매마다 붙이는 짧은 무작위 글자 — 같은 날 같은 물건을 두 기기에서 따로 사도 합칠 때 두 번으로 남고,
+// 떠날 때 먼저 올린 같은 구매는 id 로 한 번만 센다(옛 기록은 id 가 없다 — 내용으로 비교).
 
 export type CareId = 'cookie' | 'berries' | 'milk' | 'cake' | 'ball' | 'yarn' | 'duck' | 'wand'
 export type CareKind = 'snack' | 'toy'
@@ -28,6 +30,19 @@ export interface CareRecord {
   day: number
   /** 차례 번호(0부터, 저장값을 읽을 때 붙는다) — 덜어 낸 기록과 남은 기록을 가른다 */
   n?: number
+  /** 구매 id(소문자·숫자 6~32자) — 기기 사이 합치기에서 구매 하나를 가린다. 옛 기록은 없다 */
+  id?: string
+}
+
+const CARE_ID = /^[a-z0-9]{6,32}$/
+
+/** 새 구매 id — 소문자 16진 16자(무작위 · 시계를 읽지 않는다) */
+export function careRecordId(): string {
+  const bytes = new Uint8Array(8)
+  const cryptoApi = (globalThis as { crypto?: { getRandomValues?: (array: Uint8Array) => Uint8Array } }).crypto
+  if (cryptoApi?.getRandomValues) cryptoApi.getRandomValues(bytes)
+  else for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256)
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
 }
 
 /** 오늘 받은 돌봄 하트 0~4 — 오늘 돌봄 수(간식·장난감 둘 다 받으면 +1). 표정(companion-mood)과 다른 값이라 기분 이름을 붙이지 않는다 */
@@ -74,13 +89,18 @@ const isRecord = (record: unknown): record is CareRecord =>
   !!record && typeof record === 'object' && isCareId((record as CareRecord).item) && Number.isInteger((record as CareRecord).day)
 const count = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0)
 
-/** 차례 번호 붙이기 — 없는 기록은 앞 기록 다음 번호(옛 배열은 자리 순서, 객체는 cut 부터라 덜어 낸 것으로 잘못 버리지 않는다) */
+/** 차례 번호 붙이기 — 없는 기록은 앞 기록 다음 번호(옛 배열은 자리 순서, 객체는 cut 부터라 덜어 낸 것으로 잘못 버리지 않는다).
+ *  구매 id 는 모양이 맞을 때만 남기고, 같은 id 가 두 번 오면(같은 구매가 겹쳐 들어옴) 앞의 것 하나만 둔다. */
 function numbered(records: readonly CareRecord[], start: number): CareRecord[] {
   let next = start
-  return records.map(record => {
+  const ids = new Set<string>()
+  return records.flatMap(record => {
     const n = Number.isInteger(record.n) && (record.n as number) >= 0 ? (record.n as number) : next
     next = Math.max(next, n + 1)
-    return { item: record.item, day: record.day, n }
+    const id = typeof record.id === 'string' && CARE_ID.test(record.id) ? record.id : undefined
+    if (id && ids.has(id)) return []
+    if (id) ids.add(id)
+    return [id ? { item: record.item, day: record.day, n, id } : { item: record.item, day: record.day, n }]
   })
 }
 
@@ -132,10 +152,11 @@ export function ownedToys(store: CareStore): Set<CareId> {
   return owned
 }
 
-/** 돌봄 하나 더하기 — 다음 차례 번호를 붙이고, 넘치면 오래된 기록을 덜어 내 그 금화를 foldedCoins 로 옮긴다 */
+/** 돌봄 하나 더하기 — 다음 차례 번호와 구매 id(없으면 새로)를 붙이고, 넘치면 오래된 기록을 덜어 내 그 금화를 foldedCoins 로 옮긴다 */
 export function appendCare(store: CareStore, record: CareRecord, max = CARE_LOG_MAX): CareStore {
   const last = store.log.reduce((top, entry) => Math.max(top, (entry.n ?? -1) + 1), store.cut)
-  return fold([...store.log, { item: record.item, day: record.day, n: last }], store.cut, store.foldedCoins, store.toys, max)
+  const id = typeof record.id === 'string' && CARE_ID.test(record.id) ? record.id : careRecordId()
+  return fold([...store.log, { item: record.item, day: record.day, n: last, id }], store.cut, store.foldedCoins, store.toys, max)
 }
 
 /** 저장할 값 — 덜어 낸 적이 없으면 옛 배열 그대로(예전 화면·기기도 읽는다), 덜어 냈으면 객체 */

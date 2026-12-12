@@ -15,7 +15,7 @@ import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
 import { cleanTrackClaims, trackCoins } from '@/lib/play-content/seasons'
 import { cleanDiary, diaryEntries, recordDiaryDay, sameDiary } from '@/lib/play-content/pet-diary'
 import { careMoodLine, cleanPetName, COMPANION_PHRASES, favouriteSnack, isRecallTurn, PET_NAME_MAX, phraseFor, todayLine, type Phrase } from '@/lib/play-content/companion-phrases'
-import { COIN_RULES, coinBalance, coinsEarned, decorSpent, shopItems } from '@/lib/play-content/coins'
+import { COIN_RULES, COINS_SEEN_KEY, coinBalance, coinGainToShow, coinsEarned, decorSpent, shopItems } from '@/lib/play-content/coins'
 import { cleanPaid, saleDaysLeft, weeklySale, weekOfDay } from '@/lib/play-content/shop-rotation'
 import { isNight } from '@/lib/play-content/companion-mood'
 import './play-companion-mood.css'
@@ -672,11 +672,12 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
   const [spend, setSpend] = useState(0)
   useEffect(() => {
     if (!childId) return
-    const key = `everyen-play-coins-seen:${childId}`
+    const key = COINS_SEEN_KEY(childId)
     try {
-      const before = Number(localStorage.getItem(key) ?? NaN)
-      localStorage.setItem(key, String(earned.total))
-      if (Number.isFinite(before) && earned.total > before) { setSeen(Math.max(0, before - decorSpent(bought, paid) - cared)); setGain(earned.total - before); sfx('coin') }
+      // 이미 보여 준 최고치 위로 늘어난 만큼만 연출한다 — 동기화·재방문·서버 재계산으로 같은 +N 이 다시 날아오지 않게(최고치는 낮추지 않는다)
+      const show = coinGainToShow(localStorage.getItem(key), earned.total)
+      if (show.write) localStorage.setItem(key, String(show.seen))
+      if (show.gain > 0) { setSeen(Math.max(0, earned.total - show.gain - decorSpent(bought, paid) - cared)); setGain(show.gain); sfx('coin') }
     } catch { /* 저장소 없음 */ }
   }, [childId, earned.total]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -868,7 +869,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
       </ul>
     </div>
     {companion && <PetCommandPlay companionId={companion.id} petName={petName ?? companionName} onAct={doAct} speakTotal={growth.skills.speak.total} childId={childId} />}
-    <PetRecallPlay growth={growth} petName={petName ?? companionName} petArt={toyArt?.art} color={toyArt?.color} />
+    <PetRecallPlay growth={growth} petName={petName ?? companionName} petArt={toyArt?.art} color={toyArt?.color} companionId={companion?.id} onAct={doAct} />
     {companion && <PetNamer key={`${companion.id}-${petName ?? ''}`} id={companion.id} fallback={companionName} name={petName} onSave={savePetName} />}
     <section className="play-diary" aria-labelledby="play-diary-title">
       <h4 id="play-diary-title" className="break-keep">함께한 일기</h4>

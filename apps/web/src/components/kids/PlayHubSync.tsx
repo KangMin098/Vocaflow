@@ -6,8 +6,11 @@
 // - 처음 받기가 잠깐 끊기면(오프라인·5xx) 간격을 늘려 몇 번 더 받고, 다시 연결되거나 화면으로 돌아오면 또 받는다.
 // - 상태가 서버 상한(HUB_STATE_MAX_CHARS)을 넘으면 이 기기 데이터는 그대로 두고 맞추기만 멈춘 뒤 보호자 안내와 큰 키를 남긴다.
 // - 다른 기기 변경을 받았는데 아이가 놀이 중이면(누르고 있음·방금 만짐·열린 놀이 창) 허브를 다시 그리지 않고 놀이가 끝난 뒤 맞춘다.
+// - 올릴 때마다 nonce 를 만들어 서버 상태의 동기화 표지(HUB_SYNC_MARK: 기기 → nonce)에 적는다. 응답을 잃은 올림(떠날 때 keepalive ·
+//   끊긴 PUT)은 다음에 받은 서버 상태에 그 nonce 가 있으면 착지한 것 — 그 사이 다른 기기가 올렸어도 그 올림을 기준으로 합쳐
+//   쓴 금화를 두 번 세지 않는다. 표지는 이 기기 저장소에 쓰지 않는다.
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { HUB_STATE_MAX_CHARS, HUB_SYNC_META, mergeHubState, sameState, snapshot, storageKey, type HubState } from '@/lib/play-content/hub-sync'
+import { HUB_STATE_MAX_CHARS, HUB_SYNC_MARK, HUB_SYNC_META, hasMark, markState, mergeHubState, sameState, snapshot, storageKey, syncToken, withoutMark, type HubState } from '@/lib/play-content/hub-sync'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const ENDPOINT = '/everyen/play/hub-state'
@@ -23,11 +26,17 @@ const OPEN_PLAY = '[aria-modal="true"], dialog[open]'
 const systemNow = () => performance.now()
 
 type Remote = { revision: number; state: HubState }
+/** 응답을 아직(또는 영영) 못 받은 올림: 기대 revision · 보낸 상태(표지 포함) · 그 올림의 nonce(옛 기록은 없다) */
+type Sent = Remote & { nonce?: string }
 /**
- * sent: 떠날 때 keepalive 로 보낸 상태(응답을 못 받았을 수 있다). 다음에 열 때 서버가 바로 그 다음 revision 으로
- * 이 상태를 갖고 있으면 그것이 이 기기 변경이 이미 올라간 것이므로 기준(base)으로 삼는다 — 쌓이는 수(paid·earned 등)를 두 번 더하지 않는다.
+ * sends: 응답을 못 받았을 수 있는 올림들(떠날 때 keepalive · 끊긴 PUT). 다음에 받은 서버 상태에 그 nonce 표지가 있으면
+ * (또는 옛 기록이면 바로 그 다음 revision 에 같은 상태) 이 기기 변경이 이미 올라간 것이므로 그 상태를 기준(base)으로 삼는다
+ * — 쌓이는 수(paid·earned 등)를 두 번 더하지 않는다. device: 이 기기(이 아이)의 표지 칸 이름.
  */
-type Meta = { revision: number; base: HubState; sent?: Remote }
+type Meta = { revision: number; base: HubState; device?: string; sends?: Sent[] }
+/** 기억해 두는 미확인 올림 수 */
+const SENDS_KEPT = 4
+const TOKEN = /^[a-z0-9]{6,32}$/
 export type HubSyncStatus = 'idle' | 'retrying' | 'offline' | 'synced' | 'deferred' | 'too-large'
 export type HubSize = { total: number; keys: { key: string; chars: number }[] }
 
@@ -38,12 +47,20 @@ export function measureHubState(state: HubState): HubSize {
   return { total: keys.reduce((sum, item) => sum + item.chars, 0), keys }
 }
 
+function readSent(value: unknown): Sent | null {
+  const raw = value as Partial<Sent> | null
+  if (!(raw && Number.isInteger(raw.revision) && typeof raw.state === 'object' && raw.state)) return null
+  return { revision: raw.revision as number, state: raw.state, ...(typeof raw.nonce === 'string' && TOKEN.test(raw.nonce) ? { nonce: raw.nonce } : {}) }
+}
 function readMeta(childId: string): Meta | null {
   try {
     const raw = JSON.parse(localStorage.getItem(HUB_SYNC_META(childId)) ?? 'null')
     if (!(raw && Number.isInteger(raw.revision) && typeof raw.base === 'object' && raw.base)) return null
-    const sent = raw.sent && Number.isInteger(raw.sent.revision) && typeof raw.sent.state === 'object' && raw.sent.state ? { revision: raw.sent.revision, state: raw.sent.state } : undefined
-    return { revision: raw.revision, base: raw.base, ...(sent ? { sent } : {}) }
+    // 옛 기록(sent 한 건)도 읽는다
+    const list: unknown[] = Array.isArray(raw.sends) ? raw.sends : raw.sent ? [raw.sent] : []
+    const sends = list.map(readSent).filter((item): item is Sent => item !== null).slice(-SENDS_KEPT)
+    const device = typeof raw.device === 'string' && TOKEN.test(raw.device) ? raw.device : undefined
+    return { revision: raw.revision, base: raw.base, ...(device ? { device } : {}), ...(sends.length ? { sends } : {}) }
   } catch { return null }
 }
 function writeMeta(childId: string, meta: Meta) {
@@ -56,17 +73,19 @@ function localState(childId: string): HubState {
     return snapshot(keys, key => localStorage.getItem(key), childId)
   } catch { return {} }
 }
+/** 서버 키 → 이 기기 저장 키(동기화 표지는 서버에만 둔다) */
+const localTarget = (key: string, childId: string) => (key === HUB_SYNC_MARK ? null : storageKey(key, childId))
 /** 합친 상태가 이 기기 저장과 다른 키가 있는지(쓰지 않고 본다). */
 function differsLocally(childId: string, state: HubState): boolean {
   return Object.entries(state).some(([key, value]) => {
-    const target = storageKey(key, childId)
+    const target = localTarget(key, childId)
     try { return !!target && localStorage.getItem(target) !== value } catch { return false }
   })
 }
 /** 합친 상태를 이 기기에 쓴다. 지우는 일은 없다(서버에 없는 이 기기 키는 그대로). */
 function applyState(childId: string, state: HubState) {
   for (const [key, value] of Object.entries(state)) {
-    const target = storageKey(key, childId)
+    const target = localTarget(key, childId)
     if (!target) continue
     try { if (localStorage.getItem(target) !== value) localStorage.setItem(target, value) } catch { return }
   }
@@ -83,12 +102,14 @@ const NOTE_STYLE: CSSProperties = {
   boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)', pointerEvents: 'none',
 }
 
-export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_IDLE_BEFORE_APPLY_MS }: {
+export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_IDLE_BEFORE_APPLY_MS, token = syncToken }: {
   childId?: string
   onApplied: () => void
   /** 단조 시계(ms). 테스트는 고정 시계를 넘긴다. */
   now?: () => number
   idleMs?: number
+  /** 올림 nonce·기기 id 를 만든다(소문자·숫자 6~32자). 테스트는 정해진 값을 넘긴다. */
+  token?: () => string
 }) {
   const applied = useRef(onApplied)
   applied.current = onApplied
@@ -96,6 +117,8 @@ export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_
   clock.current = now
   const idle = useRef(idleMs)
   idle.current = idleMs
+  const makeToken = useRef(token)
+  makeToken.current = token
   const [status, setStatus] = useState<HubSyncStatus>('idle')
   const [largest, setLargest] = useState('')
 
@@ -103,6 +126,9 @@ export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_
     if (!childId || !UUID.test(childId)) return
     let disposed = false, off = false, ready = false, inFlight = false, attempts = 0
     let meta = readMeta(childId)
+    const fresh = () => { const value = makeToken.current(); return TOKEN.test(value) ? value : syncToken() }
+    /** 이 기기의 표지 칸 이름 — 처음이면 만들어 meta 와 함께 남긴다 */
+    const device = meta?.device ?? fresh()
     /** 놀이 중이라 미뤄 둔 서버 상태 */
     let pending: Remote | null = null
     /** 크기 초과로 멈췄을 때의 이 기기 상태 — 그대로면 다시 재지 않는다 */
@@ -136,13 +162,37 @@ export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_
       report('too-large')
     }
 
+    const save = (next: Omit<Meta, 'device'>) => { meta = { ...next, device }; writeMeta(childId, meta) }
+    /** 미확인 올림 하나를 기억한다(응답을 잃어도 다음에 착지 여부를 표지로 안다) */
+    const remember = (sent: Sent) => { if (meta) save({ ...meta, sends: [...(meta.sends ?? []), sent].slice(-SENDS_KEPT) }) }
+    const forget = (sent: Sent) => {
+      if (!meta?.sends?.includes(sent)) return
+      const sends = meta.sends.filter(item => item !== sent)
+      save({ revision: meta.revision, base: meta.base, ...(sends.length ? { sends } : {}) })
+    }
+    /** 서버 상태에 이미 착지한 이 기기의 올림(가장 나중 것). 표지 nonce 로 알고, nonce 없는 옛 기록은 바로 다음 revision 의 같은 상태로 안다 */
+    const landedIn = (remote: Remote): Sent | null => {
+      const sends = meta?.sends ?? []
+      for (let index = sends.length - 1; index >= 0; index -= 1) {
+        const sent = sends[index]
+        if (sent.nonce && hasMark(remote.state, device, sent.nonce)) return sent
+        if (remote.revision === sent.revision + 1 && sameState(withoutMark(remote.state), withoutMark(sent.state))) return sent
+      }
+      return null
+    }
+    /** 보낼 상태에 이 올림의 표지를 붙인다 */
+    const outgoing = (revision: number, state: HubState): Sent => {
+      const nonce = fresh()
+      return { revision, state: markState(state, device, nonce), nonce }
+    }
+
     /**
      * 서버 상태와 합쳐 이 기기에 쓰고, 서버보다 새것이 있으면 올린다. 충돌이면 받은 상태로 두 번까지 다시 한다.
      * 합친 값이 이 기기 저장을 바꾸는데 아이가 놀이 중이면 쓰지도 올리지도 않고 미룬다(이 기기 기록은 그대로 남는다).
      */
     const reconcile = async (remote: Remote, tries = 0): Promise<void> => {
-      const landed = meta?.sent && remote.revision === meta.sent.revision + 1 && sameState(remote.state, meta.sent.state)
-      const merged = mergeHubState(remote.state, localState(childId), landed ? meta!.sent!.state : meta?.base ?? {})
+      const landed = landedIn(remote)
+      const merged = mergeHubState(remote.state, localState(childId), landed ? landed.state : meta?.base ?? {})
       if (differsLocally(childId, merged)) {
         if (interacting()) { pending = remote; report('deferred'); return }
         applyState(childId, merged)
@@ -150,17 +200,22 @@ export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_
         applied.current()
       }
       pending = null
-      // 이 기기는 이제 서버 상태를 반영했다 — 올리기가 실패해도 다음 차례는 이 기준으로 이 기기 몫만 다시 합친다
-      meta = { revision: remote.revision, base: remote.state }
-      writeMeta(childId, meta)
+      // 이 기기는 이제 서버 상태를 반영했다 — 올리기가 실패해도 다음 차례는 이 기준으로 이 기기 몫만 다시 합친다.
+      // 아직 착지할 수 있는 올림(이 revision 이상을 기대한 것)만 기억에 남긴다
+      const open = (meta?.sends ?? []).filter(item => item !== landed && item.revision >= remote.revision)
+      save({ revision: remote.revision, base: remote.state, ...(open.length ? { sends: open } : {}) })
       if (sameState(merged, remote.state)) { tooLargeAt = null; report('synced'); return }
-      if (measureHubState(merged).total > HUB_STATE_MAX_CHARS) { pauseTooLarge(merged); return }
-      const response = await put(bodyOf(remote.revision, merged))
+      const sent = outgoing(remote.revision, merged)
+      if (measureHubState(sent.state).total > HUB_STATE_MAX_CHARS) { pauseTooLarge(sent.state); return }
+      remember(sent)
+      const response = await put(bodyOf(remote.revision, sent.state))
       if (response.ok) {
-        meta = { revision: (await response.json()).revision, base: merged }
-        writeMeta(childId, meta); tooLargeAt = null; report('synced'); return
+        // 서버가 이 올림을 받았다 — 앞선 미확인 올림은 더 낮은 revision 을 기대했으니 이제 착지할 수 없다
+        save({ revision: (await response.json()).revision, base: sent.state })
+        tooLargeAt = null; report('synced'); return
       }
-      if (response.status === 413) { pauseTooLarge(merged); return }
+      forget(sent) // 거절(413·409 등)은 착지하지 않았다
+      if (response.status === 413) { pauseTooLarge(sent.state); return }
       if (response.status === 409 && tries < 2) { const body = await response.json(); return reconcile({ revision: body.revision, state: body.state }, tries + 1) }
       throw new Error(`hub-state ${response.status}`)
     }
@@ -205,7 +260,7 @@ export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_
         if (interacting()) return // 아직 놀이 중 — 미룬 것을 그대로 둔다(서버에 묻지 않는다)
       } else {
         const local = localState(childId)
-        if (!meta || sameState(local, meta.base)) return
+        if (!meta || sameState(local, withoutMark(meta.base))) return
         if (tooLargeAt && sameState(local, tooLargeAt)) return // 크기 초과 뒤 바뀐 것 없음
       }
       inFlight = true
@@ -219,19 +274,19 @@ export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_
       if (pending) { void push(); return }
       if (!meta || tooLargeAt) return
       const local = localState(childId)
-      if (sameState(local, meta.base)) return
+      if (sameState(local, withoutMark(meta.base))) return
       // 떠나는 순간은 기다릴 수 없다 — 합칠 필요 없는 경우(이 기기만 바뀜)만 keepalive 로 보낸다. 충돌은 다음에 열 때 합친다.
-      const state = mergeHubState(meta.base, local, meta.base)
-      if (measureHubState(state).total > HUB_STATE_MAX_CHARS) return
-      const body = bodyOf(meta.revision, state)
+      // 응답을 못 받아도 다음에 열 때 표지 nonce 로 착지 여부를 안다(그 사이 다른 기기가 올렸어도).
+      const sent = outgoing(meta.revision, mergeHubState(meta.base, local, meta.base))
+      if (measureHubState(sent.state).total > HUB_STATE_MAX_CHARS) return
+      const body = bodyOf(sent.revision, sent.state)
       if (new TextEncoder().encode(body).length > KEEPALIVE_MAX_BYTES) return
-      const sent = { revision: meta.revision, state }
-      meta = { ...meta, sent }
-      writeMeta(childId, meta)
+      remember(sent)
       void put(body, true).then(async response => {
-        if (!response.ok || disposed) return
+        if (disposed) return
+        if (!response.ok) { forget(sent); return }
         const revision = (await response.json()).revision
-        if (Number.isInteger(revision) && meta?.sent === sent) { meta = { revision, base: state }; writeMeta(childId, meta) }
+        if (Number.isInteger(revision) && meta?.sends?.includes(sent)) save({ revision, base: sent.state })
       }).catch(() => undefined)
     }
 
