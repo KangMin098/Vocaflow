@@ -357,7 +357,7 @@ describe('onOfficialDomain', () => {
 
 describe('draftAttribution', () => {
   it('fills every {title} and {url} placeholder with trimmed values', () => {
-    expect(draftAttribution('blender', '  Spring ', ' https://studio.blender.org/films/spring/ ')).toBe('“Spring” (CC) Blender Foundation | studio.blender.org (https://studio.blender.org/films/spring/). English narration and quiz added by everyEn Play.')
+    expect(draftAttribution('blender', '  Spring ', ' https://studio.blender.org/films/spring/ ')).toBe('“Spring” (CC) Blender Foundation | studio.blender.org (https://studio.blender.org/films/spring/). English captions and word quiz added by everyEn Play.')
     for (const id of PLAY_VIDEO_SOURCE_IDS) {
       const text = draftAttribution(id, 'T', 'https://x.test/')
       expect(text).not.toMatch(/\{title\}|\{url\}/)

@@ -4,6 +4,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('@/components/admin/AdminScreenHelp', () => ({ AdminScreenHelp: () => null }))
+vi.mock('../PlayOpenVideoLessons', () => ({ PlayOpenVideoLessons: () => null }))
 import { PlayVideoSourceCuration } from '../PlayVideoSourceCuration'
 import { PLAY_VIDEO_SOURCES } from '@/lib/play-video-sources/registry'
 import type { VideoSourceCandidate } from '@/lib/play-video-sources/model'

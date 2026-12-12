@@ -8,6 +8,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
+import { PlayOpenVideoLessons } from './PlayOpenVideoLessons'
 import { MEDIA_KIND_LABEL, PLAY_VIDEO_SOURCES, PLAY_VIDEO_SOURCE_IDS, USE_MODE_LABEL, type PlayVideoMediaKind, type PlayVideoSourceId, type PlayVideoSourcePolicy, type PlayVideoUseMode, type StarterItem } from '@/lib/play-video-sources/registry'
 import { CANDIDATE_STATUSES, STATUS_LABEL, approvalIsCurrent, draftAttribution, evaluateGates, normalizeCandidateInput, type CandidateAction, type CandidateInput, type CandidateStatus, type GateReport, type KidFit, type VideoSourceCandidate } from '@/lib/play-video-sources/model'
 
@@ -367,5 +368,7 @@ export function PlayVideoSourceCuration() {
           </li>
         })}</ul>}
     </div>
+
+    <PlayOpenVideoLessons />
   </section>
 }

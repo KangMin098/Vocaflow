@@ -11,6 +11,7 @@ import { PlayBuddy } from './PlayBuddy'
 import { KidsActivityView } from './Activities'
 import { reviewActivity } from './PlayReview'
 import { PlayStoryTheater } from './PlayStoryTheater'
+import { PlayOpenCinema } from './PlayOpenCinema'
 import { PLAY_STORIES, playStoryWordsAllowed, type PlayStory } from '@/lib/play-content/stories'
 import type { KidsActivity, KidsUnit, KidsWord } from './contracts'
 import { projectPlayChantUnits } from '@/lib/play-content/chants'
@@ -255,6 +256,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
       {kind === 'stickers' && <PlayGiftShelf play={play} />}
       {kind === 'inbox' && <div className="play-space-cards">{praise.map(item => { const seen = !!item.openedAt || opened.includes(item.id); const Picture = item.kind === 'sun' ? Sun : item.kind === 'heart' ? Heart : Sparkles; return <button className="play-space-card play-mail" data-opened={seen} data-kind={item.kind} key={item.id} aria-label={`${seen ? '다시 보는' : '새'} 칭찬 편지`} disabled={opening !== null} aria-busy={opening === item.id} onClick={() => void openMail(item)}>{seen ? <Picture size={90} /> : <Mail size={90} />}{seen && <Check size={28} />}{!item.openedAt && opened.includes(item.id) && <PlayBurst pieces={12} />}</button> })}{praise.length === 0 && <div className="play-space-empty play-empty-card" role="status" aria-label="아직 도착한 편지가 없어요">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/kids/pip-pose-sleep.webp" alt="" width={120} height={120} /><span className="play-empty-slots" aria-hidden="true"><Mail size={44} /><Heart size={44} /></span><span className="play-empty-line break-keep" aria-hidden="true">놀이를 끝내면 칭찬 편지가 여기로 와요</span><span className="kids-sr">아직 도착한 칭찬 편지가 없어요.</span></div>}{mailError && <p className="kids-sr" role="alert">편지를 열지 못했어요. 같은 편지를 다시 눌러요.</p>}</div>}
       {((kind === 'words' || kind === 'chant' && props.units === undefined || kind === 'games') && uniqueWords.length < 2) && <div className="play-space-empty" role="status"><Ear size={90} /><span className="kids-sr">오늘 코스에서 그림과 소리를 만나고 다시 와요.</span></div>}
+      {kind === 'theater' && props.childId && !selectedBook && !selectedStory && <PlayOpenCinema childId={props.childId} />}
       {kind === 'theater' && readyStories.length === 0 && books.length === 0 && <div className="play-space-empty" role="status"><Images size={90} /><span className="kids-sr">아이에게 맞는 이야기의 그림과 소리를 준비하고 있어요.</span></div>}
     </div>{audioRecovery}
   </dialog>

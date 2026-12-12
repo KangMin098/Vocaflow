@@ -1,0 +1,184 @@
+{
+  "slug": "ov-daily-dweebs",
+  "titleKo": "꿀꺽 강아지와 커다란 닭",
+  "officialDownload": "https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4",
+  "officialWatch": "https://video.blender.org/videos/watch/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1",
+  "licenseBasis": "studio.blender.org/terms-and-conditions「Blender Studio licences」: Unless notified otherwise, all digital content (webpages, video, artwork, 3D data) is available under the Creative Commons Attribution 4.0. / Trademarks and logos — including the Blender logo — are copyrighted properties(로고 제외). studio.blender.org/remixing: content generally released under CC-BY, copyright © Blender Foundation. 2026-12-13 확인.",
+  "candidate": {
+    "sourceId": "blender",
+    "externalId": "blender-daily-dweebs",
+    "title": "The Daily Dweebs (2017)",
+    "series": "Blender Open Movie",
+    "url": "https://studio.blender.org/projects/dailydweebs/",
+    "mediaKind": "video",
+    "useMode": "overlay",
+    "durationSec": 60,
+    "license": "CC-BY-4.0",
+    "licenseEvidenceUrl": "https://studio.blender.org/terms-and-conditions",
+    "attribution": "“The Daily Dweebs” (2017), directed by Hjalti Hjalmarsson. (CC) Blender Foundation | studio.blender.org (https://studio.blender.org/projects/dailydweebs/). License: CC BY 4.0 (creativecommons.org/licenses/by/4.0). Changes: re-encoded to 720p; English captions and word quiz added by everyEn Play.",
+    "ageBand": "kids",
+    "kidFit": "fit",
+    "vLevel": 0,
+    "words": [
+      "big",
+      "bird",
+      "box",
+      "bye",
+      "dog",
+      "down",
+      "eat",
+      "happy",
+      "head",
+      "hi",
+      "run",
+      "small",
+      "white"
+    ]
+  },
+  "producerPrecheck": {
+    "framesChecked": 122,
+    "intervalSec": 1,
+    "concerns": [
+      "13.5s: the dog gulps the whole bowl of food in one go (cartoon greed, harmless)",
+      "19s: the dog spits at the small bird with a mean face (mild rude humor)",
+      "36-38s: the dog spits chewed food onto the deck (mild gross-out humor)",
+      "41-49s: the bird comes back huge, covered in crumbs, and towers over the frozen dog (comic surprise, could startle a very young child)",
+      "general: the dog is a very stylized long-necked toy-like dog; the dog-food box and bone bowl make it readable as a dog"
+    ],
+    "violenceOrFear": "mild",
+    "logosOrText": "0-3s 'The Daily Dweebs' title card; 8-11s dog-food box labeled 'LUCKY BARKS'; 52-58s credits with crew names, 'Blender Cloud' and 'blender' logos, '(c) 2017 Blender Animation Studio, Amsterdam / Available as Creative Commons on blender.cloud'; 58-60s black",
+    "verdict": "fit",
+    "notes": "Pre-check from sampled frames only (1 fps over the whole film plus 4 fps sheets around 2-5s, 39.5-42.5s and 47-52s and single detail frames); audio was not reviewed. No dialogue needed to follow the story. Cues avoid the title (0-3.25s) and credits (52s+)."
+  },
+  "cues": [
+    {
+      "id": "c1",
+      "atSec": 4.5,
+      "endSec": 6.8,
+      "caption": "Hi! A dog sits by his bowl.",
+      "words": [
+        "hi",
+        "dog"
+      ]
+    },
+    {
+      "id": "c2",
+      "atSec": 7.2,
+      "endSec": 10.6,
+      "caption": "A kid pours food from a box.",
+      "words": [
+        "box"
+      ]
+    },
+    {
+      "id": "c3",
+      "atSec": 11.5,
+      "endSec": 14.2,
+      "caption": "Eat, eat, eat! The dog is so fast.",
+      "words": [
+        "eat",
+        "dog"
+      ]
+    },
+    {
+      "id": "c4",
+      "atSec": 15,
+      "endSec": 18.4,
+      "caption": "A small white bird comes to eat.",
+      "words": [
+        "small",
+        "white",
+        "bird",
+        "eat"
+      ],
+      "stop": {
+        "prompt": "새는 무슨 색이에요?",
+        "choices": [
+          "white",
+          "black",
+          "green"
+        ],
+        "answer": "white"
+      }
+    },
+    {
+      "id": "c5",
+      "atSec": 20,
+      "endSec": 22.8,
+      "caption": "The dog looks at the bird.",
+      "words": [
+        "dog",
+        "bird"
+      ]
+    },
+    {
+      "id": "c6",
+      "atSec": 24,
+      "endSec": 27.6,
+      "caption": "The bird is gone. The dog is happy.",
+      "words": [
+        "dog",
+        "happy"
+      ],
+      "stop": {
+        "prompt": "강아지 기분은 어때요?",
+        "choices": [
+          "happy",
+          "sad",
+          "cold"
+        ],
+        "answer": "happy"
+      }
+    },
+    {
+      "id": "c7",
+      "atSec": 28,
+      "endSec": 31,
+      "caption": "The dog licks the bowl. More food?",
+      "words": [
+        "dog"
+      ]
+    },
+    {
+      "id": "c8",
+      "atSec": 36,
+      "endSec": 38.6,
+      "caption": "The dog puts his head down.",
+      "words": [
+        "dog",
+        "head",
+        "down"
+      ]
+    },
+    {
+      "id": "c9",
+      "atSec": 41,
+      "endSec": 46.4,
+      "caption": "Look! A big, big bird!",
+      "words": [
+        "big",
+        "bird"
+      ],
+      "stop": {
+        "prompt": "새는 어때요?",
+        "choices": [
+          "big",
+          "small",
+          "sad"
+        ],
+        "answer": "big"
+      }
+    },
+    {
+      "id": "c10",
+      "atSec": 49.8,
+      "endSec": 51.8,
+      "caption": "Run, dog, run! Bye!",
+      "words": [
+        "run",
+        "dog",
+        "bye"
+      ]
+    }
+  ]
+}

@@ -212,11 +212,11 @@ export const PLAY_VIDEO_SOURCES: Record<PlayVideoSourceId, PlayVideoSourcePolicy
     mediaKinds: ['video'],
     useModes: ['as_is', 'overlay'],
     attributionRequired: true,
-    attributionTemplate: '“{title}” (CC) Blender Foundation | studio.blender.org ({url}). English narration and quiz added by everyEn Play.',
+    attributionTemplate: '“{title}” (CC) Blender Foundation | studio.blender.org ({url}). English captions and word quiz added by everyEn Play.',
     rightsChecks: [
       ...COMMON_CHECKS,
       { id: 'bl_film_license', label: '작품의 원 공개 라이선스가 CC BY(ND·NC 아님)이다 — Agent 327 등 ND 작품 제외' },
-      { id: 'bl_violence', label: '관리자가 전편을 시청했고 전투·공포·위협 장면이 없거나 Play 판에서 잘라냈다' },
+      { id: 'bl_violence', label: '전편을 시청하거나 촘촘한 프레임 표본으로 확인했고, 전투·공포·위협 장면이 없거나 Play 판에서 잘라냈다(확인 방식은 판정 사유에 적는다)' },
       { id: 'bl_music', label: '음악·음향 트랙이 같은 CC BY 범위다(copyrighted 표시 자료 제외)' },
       { id: 'bl_logo_credits', label: 'Blender·작품 로고를 Play 브랜딩에 쓰지 않고, 전편 사용 시 엔딩 크레디트를 유지한다' },
     ],

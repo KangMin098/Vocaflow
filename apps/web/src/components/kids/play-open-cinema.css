@@ -1,0 +1,121 @@
+/* apps/web/src/components/kids/play-open-cinema.css */
+/* 열린 영상관 — 「밤 놀이판 + 종이 글자」: 진한 남보라 판 위 흰 타일(두께 그림자), 원색 강조. 패드 820×1180 / 1180×820 우선. */
+.poc { --poc-board: #2c2a4a; --poc-board2: #3a3760; --poc-ink: #fff; --poc-pink: #ff4f8b; --poc-teal: #1fb5c9; --poc-orange: #ff8a1f; --poc-yellow: #ffc93c; --poc-green: #22b573; --poc-blue: #2f80ed;
+  box-sizing: border-box; width: 100%; display: grid; gap: 14px; padding: clamp(14px, 2vw, 22px); border-radius: 24px; background: var(--poc-board); color: var(--poc-ink); font-family: ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif; }
+.poc-heading { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 900; word-break: keep-all; }
+.poc-heading svg { align-self: center; color: var(--poc-yellow); animation: poc-sway 2.8s var(--ease, ease-in-out) infinite; }
+.poc-heading small { font-size: .9rem; font-weight: 700; opacity: .75; }
+.poc-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 0; padding: 22px 16px; border-radius: 18px; background: var(--poc-board2); font-size: 1.25rem; font-weight: 800; text-align: center; word-break: keep-all; animation: poc-fade 400ms var(--ease, ease) both; }
+.poc-note p { margin: 0; }
+.poc-note img { animation: poc-bob 2.4s var(--ease, ease-in-out) infinite; }
+.poc-note-icon { color: var(--poc-teal); animation: poc-pulse 1.4s var(--ease, ease-in-out) infinite; }
+
+/* 공통 단추: 흰 타일 + 연회색 두께. 아이 조작부 64px 이상 */
+.poc-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; min-width: 64px; padding: 0 20px; border: 0; border-radius: 16px; background: #fff; color: #2c2a4a; font: inherit; font-size: 1.1rem; font-weight: 900; box-shadow: 0 6px 0 #c9c6dc; cursor: pointer; word-break: keep-all; transition: transform var(--dur-fast, 150ms) var(--ease, ease), box-shadow var(--dur-fast, 150ms) var(--ease, ease); }
+.poc-button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #c9c6dc; }
+.poc-button:disabled { opacity: .45; cursor: default; }
+.poc-button:focus-visible, .poc-card:focus-visible, .poc-choice:focus-visible, .poc-stop:focus-visible, .poc-credits-heading:focus-visible { outline: 4px solid var(--poc-yellow); outline-offset: 3px; }
+.poc-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* 포스터 선반 */
+.poc-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.poc-shelf-item { animation: poc-rise 500ms calc(var(--poc-i, 0) * 80ms) var(--ease, ease) both; }
+.poc-card { display: grid; gap: 6px; width: 100%; padding: 10px 10px 14px; border: 0; border-radius: 16px; background: #fff; color: #2c2a4a; text-align: left; box-shadow: 0 7px 0 #c9c6dc; cursor: pointer; font: inherit; transition: transform var(--dur-fast, 150ms) var(--ease, ease); }
+.poc-card:hover { transform: translateY(-3px) rotate(-.6deg); }
+.poc-card:active { transform: translateY(4px); box-shadow: 0 3px 0 #c9c6dc; }
+.poc-card-poster { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: var(--poc-board2); }
+.poc-card-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.poc-card-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 999px; background: var(--poc-pink); color: #fff; box-shadow: 0 5px 0 #b8325f; animation: poc-pulse 2s var(--ease, ease-in-out) infinite; }
+.poc-card-length { position: absolute; right: 8px; bottom: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(20, 18, 40, .82); color: #fff; font-size: .95rem; font-weight: 800; }
+.poc-card-title { font-size: 1.25rem; font-weight: 900; line-height: 1.25; word-break: keep-all; }
+.poc-card-source { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #5b5880; font-size: .95rem; font-weight: 700; word-break: keep-all; }
+.poc-card-stops { display: inline-flex; align-items: center; gap: 3px; padding: 2px 9px; border-radius: 999px; background: var(--poc-yellow); color: #2c2a4a; font-weight: 900; }
+
+/* 플레이어 */
+.poc-player { display: grid; gap: 12px; animation: poc-fade 300ms var(--ease, ease) both; }
+.poc-player-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.poc-player-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.3rem; font-weight: 900; word-break: keep-all; }
+.poc-stage { position: relative; display: grid; place-items: center; width: 100%; max-height: 62dvh; aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; border-radius: 18px; background: #000; }
+.poc-stage[hidden], .poc-progress[hidden] { display: none; }
+.poc-video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.poc-caption { position: absolute; left: 50%; bottom: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 8px 12px; transform: translateX(-50%); border-radius: 16px; background: rgba(20, 18, 40, .78); font-size: clamp(1.2rem, 2.6vw, 1.8rem); font-weight: 800; animation: poc-fade 250ms var(--ease, ease) both; }
+.poc-chip { padding: 2px 8px; border-radius: 10px; color: #fff; }
+/* 학습 낱말: 색만이 아니라 흰 종이 칩 + 굵기 + 밑줄로 구분 */
+.poc-chip[data-learn] { background: #fff; color: #2c2a4a; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: var(--poc-pink); box-shadow: 0 3px 0 #c9c6dc; animation: poc-pop 400ms var(--ease, ease) both; }
+.poc-chip[data-answer] { display: inline-flex; align-items: center; gap: 4px; background: var(--poc-yellow); outline: 3px solid #fff; animation: poc-glow 1.2s var(--ease, ease-in-out) 2 both; }
+.poc-progress { position: relative; height: 14px; margin: 6px 8px; border-radius: 999px; background: var(--poc-board2); }
+.poc-progress-fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--poc-teal); transition: width 250ms linear; }
+.poc-progress-stop { position: absolute; top: 50%; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 999px; background: var(--poc-yellow); color: #2c2a4a; font-style: normal; }
+.poc-progress-stop[data-done] { background: var(--poc-green); color: #fff; }
+.poc-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.poc-play { min-width: 140px; background: var(--poc-pink); color: #fff; box-shadow: 0 6px 0 #b8325f; font-size: 1.3rem; }
+.poc-play:active:not(:disabled) { box-shadow: 0 2px 0 #b8325f; }
+.poc-stop-count { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--poc-board2); font-size: 1.2rem; font-weight: 900; }
+.poc-stop-count svg { color: var(--poc-yellow); }
+.poc-close { min-width: 64px; padding: 0; }
+
+/* 멈춤 질문 카드: 영상 위에 뜬다 */
+.poc-stage .poc-stop { position: absolute; inset: 0; z-index: 2; }
+.poc-stop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: rgba(28, 26, 52, .9); text-align: center; animation: poc-card-in 380ms var(--ease, ease) both; }
+.poc-stop-pip { animation: poc-bob 2.2s var(--ease, ease-in-out) infinite; }
+.poc-stop-prompt { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; color: #fff; word-break: keep-all; }
+.poc-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.poc-choice { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 150px; min-height: 76px; padding: 0 22px; border: 0; border-radius: 18px; background: #fff; color: #2c2a4a; font: inherit; font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; box-shadow: 0 7px 0 #c9c6dc; cursor: pointer; transition: transform var(--dur-fast, 150ms) var(--ease, ease); }
+.poc-choice:active { transform: translateY(4px); box-shadow: 0 3px 0 #c9c6dc; }
+.poc-choice[data-tried] { background: #ecebf5; color: #6b6890; text-decoration: line-through; animation: poc-nudge 380ms var(--ease, ease) both; }
+.poc-choice[data-right] { background: var(--poc-green); color: #fff; box-shadow: 0 7px 0 #17804f; animation: poc-pop 500ms var(--ease, ease) both; }
+.poc-feedback { min-height: 1.5em; margin: 0; color: #fff; font-size: 1.15rem; font-weight: 800; word-break: keep-all; }
+.poc-stop[data-state="wrong"] .poc-feedback { color: var(--poc-yellow); }
+.poc-continue { background: var(--poc-yellow); box-shadow: 0 6px 0 #c89a1e; }
+.poc-stop .play-burst { position: absolute; left: 50%; top: 45%; }
+/* 영상이 너무 낮으면(가로 패드 · 좁은 창) 카드가 영상 아래로 나와 잘리지 않게 */
+@media (max-height: 700px), (max-width: 600px) {
+  .poc-stage:has(.poc-stop) { aspect-ratio: auto; max-height: none; min-height: 360px; }
+  .poc-stage:has(.poc-stop) .poc-video { position: absolute; inset: 0; }
+}
+
+/* 영상 오류 */
+.poc-error { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: rgba(28, 26, 52, .94); font-size: 1.3rem; font-weight: 900; text-align: center; animation: poc-fade 300ms var(--ease, ease) both; }
+.poc-error p { margin: 0; }
+
+/* 크레디트 */
+.poc-credits { position: relative; display: grid; justify-items: center; gap: 12px; padding: 22px 16px; border-radius: 18px; background: var(--poc-board2); text-align: center; overflow: hidden; animation: poc-card-in 420ms var(--ease, ease) both; }
+.poc-credits .play-burst { position: absolute; left: 50%; top: 20%; }
+.poc-credits-heading { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.6rem; font-weight: 900; color: var(--poc-yellow); }
+.poc-credits-done { margin: 0; font-size: 1.15rem; font-weight: 800; word-break: keep-all; }
+.poc-credits-title { margin: 0; font-size: 1.3rem; font-weight: 900; word-break: keep-all; }
+.poc-credits-source { display: flex; gap: 10px; align-items: baseline; margin: 0; font-weight: 800; }
+.poc-credits-source dt { padding: 2px 10px; border-radius: 999px; background: var(--poc-teal); color: #10223a; }
+.poc-credits-source dd { margin: 0; }
+.poc-credits-text { max-width: 60ch; margin: 0; padding: 14px 16px; border-radius: 14px; background: #fff; color: #2c2a4a; font-size: 1rem; font-weight: 600; line-height: 1.5; text-align: left; white-space: pre-line; overflow-wrap: anywhere; }
+
+/* 세로 패드(820×1180): 선반 2열, 단추 넓게 */
+@media (orientation: portrait) {
+  .poc-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .poc-controls .poc-button { flex: 1 1 140px; }
+}
+/* 가로 패드(1180×820): 선반 3열, 영상은 높이에 맞춘다 */
+@media (orientation: landscape) and (min-width: 1000px) {
+  .poc-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .poc-stage { max-height: 58dvh; width: auto; }
+}
+
+@keyframes poc-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes poc-rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+@keyframes poc-pop { 0% { transform: scale(.7) } 60% { transform: scale(1.12) } 100% { transform: none } }
+@keyframes poc-card-in { from { opacity: 0; transform: translateY(16px) scale(.94) } to { opacity: 1; transform: none } }
+@keyframes poc-nudge { 0%, 100% { transform: none } 30% { transform: translateX(-6px) } 60% { transform: translateX(6px) } }
+@keyframes poc-bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes poc-sway { 0%, 100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
+@keyframes poc-pulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.08) } }
+@keyframes poc-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 201, 60, 0) } 50% { box-shadow: 0 0 0 8px rgba(255, 201, 60, .55) } }
+@keyframes poc-blink { 0%, 100% { opacity: 1 } 50% { opacity: .55 } }
+
+/* 움직임 줄이기 = 낮추기: 이동·회전·크기 변화는 빼고 페이드·빛만 남긴다 */
+@media (prefers-reduced-motion: reduce) {
+  .poc-heading svg, .poc-note img, .poc-stop-pip { animation: none; }
+  .poc-note-icon, .poc-card-play { animation: poc-blink 1.8s var(--ease, ease-in-out) infinite; }
+  .poc-shelf-item, .poc-stop, .poc-credits, .poc-chip[data-learn], .poc-choice[data-right], .poc-choice[data-tried] { animation-name: poc-fade; }
+  .poc-card:hover, .poc-card:active, .poc-button:active:not(:disabled), .poc-choice:active { transform: none; }
+  .poc-progress-fill { transition: none; }
+}

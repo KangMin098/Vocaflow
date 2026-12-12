@@ -318,3 +318,6 @@ scripts/csat/method/tmp/
 
 # 표지 그림 판 일꾼 실행 기록(그림·로그 — 커밋하지 않는다)
 scripts/textbook/cover-art-runs/
+
+# Play 열린 영상 반입 작업 폴더(원본·재생판·검수 프레임 — 재생성 가능 · scripts/play/open-video/intake.ts)
+scripts/play/open-video/work/

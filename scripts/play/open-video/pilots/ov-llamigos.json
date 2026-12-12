@@ -1,0 +1,188 @@
+{
+  "slug": "ov-llamigos",
+  "titleKo": "라마와 펭귄, 빨간 열매 친구",
+  "officialDownload": "https://video.blender.org/download/web-videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-1080.mp4",
+  "officialWatch": "https://video.blender.org/videos/watch/23f3ef79-15dc-44c5-aa45-cf92e78a4509",
+  "licenseBasis": "studio.blender.org/terms-and-conditions「Blender Studio licences」: Unless notified otherwise, all digital content (webpages, video, artwork, 3D data) is available under the Creative Commons Attribution 4.0. / Trademarks and logos — including the Blender logo — are copyrighted properties(로고 제외). studio.blender.org/remixing: content generally released under CC-BY, copyright © Blender Foundation. 2026-12-13 확인.",
+  "candidate": {
+    "sourceId": "blender",
+    "externalId": "blender-caminandes-3",
+    "title": "Caminandes 3: Llamigos (2016)",
+    "series": "Caminandes",
+    "url": "https://studio.blender.org/projects/caminandes-3/",
+    "mediaKind": "video",
+    "useMode": "overlay",
+    "durationSec": 150,
+    "license": "CC-BY-4.0",
+    "licenseEvidenceUrl": "https://studio.blender.org/terms-and-conditions",
+    "attribution": "“Caminandes 3: Llamigos” (2016), directed by Pablo Vazquez. (CC) Blender Foundation | studio.blender.org (https://studio.blender.org/projects/caminandes-3/). License: CC BY 4.0 (creativecommons.org/licenses/by/4.0). Changes: re-encoded to 720p; English captions and word quiz added by everyEn Play.",
+    "ageBand": "kids",
+    "kidFit": "fit",
+    "vLevel": 0,
+    "words": [
+      "big",
+      "bird",
+      "black",
+      "blue",
+      "down",
+      "eat",
+      "red",
+      "small",
+      "up"
+    ]
+  },
+  "producerPrecheck": {
+    "framesChecked": 430,
+    "intervalSec": 1,
+    "concerns": [
+      "15-21s: the llama slips and falls flat on the ice (slapstick, no injury shown)",
+      "31-44s: the penguin stands on a railway track while a big steam train comes; the llama runs toward it (cartoon peril, train passes, no one is hit on screen)",
+      "52-56s: the llama lands in broken wooden planks after a crash (slapstick)",
+      "66-79s: fast, dark mine-cart ride; the llama's head bumps a wooden beam (about 75s); fast-motion camera may feel intense",
+      "80-96s: the llama and penguin fly/fall through the air high over mountains and land in deep snow (llama rolls like a ball, then is fine)",
+      "112-118s: the llama sits alone at the edge of a high sea cliff at night, looking sad (emotional, not dangerous on screen)",
+      "125-127s: fish lie on the snow next to the berry pile (penguins' food, not gory)"
+    ],
+    "violenceOrFear": "mild",
+    "logosOrText": "'Caminandes' title logo (about 2-5s); end credits 136-150s with staff names, 'A Blender Institute production', Blender Cloud / blender institute / RenderStreet logos, 'Made with blender' and 'Creative Commons Attribution 4.0'. No other on-screen text.",
+    "verdict": "fit",
+    "notes": "Checked from sampled frames only (every 1 s for the whole film plus 0.25 s steps around cue boundaries); audio was not reviewed. Wordless slapstick: a hungry llama wants red berries, a penguin keeps getting them first; after a train scare, a mine-cart ride and a big fall, the llama is sad alone, then the penguin and many penguins bring him berries and they eat together. Peril is cartoonish and resolves happily. Stops avoid the train/fall action and sit on still shots. Cues end at 129.25s; credits are not cued."
+  },
+  "cues": [
+    {
+      "id": "c1",
+      "atSec": 6.5,
+      "endSec": 9.75,
+      "caption": "The llama walks on the ice to red berries.",
+      "words": [
+        "red"
+      ]
+    },
+    {
+      "id": "c2",
+      "atSec": 15,
+      "endSec": 18.5,
+      "caption": "The llama falls down on the ice.",
+      "words": [
+        "down"
+      ]
+    },
+    {
+      "id": "c3",
+      "atSec": 21.75,
+      "endSec": 24.5,
+      "caption": "A small bird looks at the llama with big blue eyes.",
+      "words": [
+        "small",
+        "bird",
+        "big",
+        "blue"
+      ],
+      "stop": {
+        "prompt": "새의 눈은 무슨 색이에요?",
+        "choices": [
+          "yellow",
+          "blue",
+          "pink"
+        ],
+        "answer": "blue"
+      }
+    },
+    {
+      "id": "c4",
+      "atSec": 32.25,
+      "endSec": 34,
+      "caption": "A big black train goes by.",
+      "words": [
+        "big",
+        "black"
+      ]
+    },
+    {
+      "id": "c5",
+      "atSec": 37.75,
+      "endSec": 39.4,
+      "caption": "The bird has a red berry.",
+      "words": [
+        "bird",
+        "red"
+      ]
+    },
+    {
+      "id": "c6",
+      "atSec": 70.25,
+      "endSec": 72.75,
+      "caption": "The llama and the bird ride in a cart with red berries.",
+      "words": [
+        "bird",
+        "red"
+      ],
+      "stop": {
+        "prompt": "열매는 무슨 색이에요?",
+        "choices": [
+          "blue",
+          "red",
+          "yellow"
+        ],
+        "answer": "red"
+      }
+    },
+    {
+      "id": "c7",
+      "atSec": 96.75,
+      "endSec": 99,
+      "caption": "The small bird is up on the llama.",
+      "words": [
+        "small",
+        "bird",
+        "up"
+      ],
+      "stop": {
+        "prompt": "라마 위에 무엇이 있어요?",
+        "choices": [
+          "cat",
+          "dog",
+          "bird"
+        ],
+        "answer": "bird"
+      }
+    },
+    {
+      "id": "c8",
+      "atSec": 114.5,
+      "endSec": 118.5,
+      "caption": "The llama sits on a rock under a blue sky.",
+      "words": [
+        "blue"
+      ]
+    },
+    {
+      "id": "c9",
+      "atSec": 121,
+      "endSec": 123.5,
+      "caption": "Many birds bring red berries.",
+      "words": [
+        "red"
+      ]
+    },
+    {
+      "id": "c10",
+      "atSec": 126,
+      "endSec": 128.25,
+      "caption": "Eat, llama, eat! Here are red berries.",
+      "words": [
+        "eat",
+        "red"
+      ],
+      "stop": {
+        "prompt": "라마는 무엇을 하고 있어요?",
+        "choices": [
+          "sleep",
+          "eat",
+          "run"
+        ],
+        "answer": "eat"
+      }
+    }
+  ]
+}

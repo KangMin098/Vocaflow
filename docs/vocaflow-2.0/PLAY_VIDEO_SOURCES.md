@@ -64,15 +64,27 @@ stateDiagram-v2
 - 플랫폼 원천 관문(`lib/play-factory/platform-sources.ts`)이 조립·발행 때 다시 읽는다: 행 존재 · `status='approved'` · 승인이 현재 권리 지문과 같음(`approvalIsCurrent`) · `age_band='kids'` · **V-Level 0** · `kid_fit='fit'`. 승인은 V0~V11 을 모두 받지만 Play 유닛 연결은 V0 만 통과한다.
 - 연결은 ID 만 저장한다. 영상·원문·삽화를 복제하지 않는다.
 
-## 6. 하지 않는 것
+## 6. 열린 영상 수업 — `play_open_video_lessons` (2026-12-13)
 
-- 파일 다운로드·미러링 — 공식 주소와 근거 주소만 저장한다.
+승인된 후보 위에 얹는 학습 층. 아이는 Play 극장 공간의 「열린 영상관」에서 본다.
+
+- **계약**(`lib/play-video-sources/lesson.ts`): 장면 자막 3~16개(시간 순서·겹침 없음·1.5초 이상·영상 길이 안) · 자막마다 쉬운 영어 한 문장과 그 문장에 실제로 든 V0 낱말 1~4개 · 멈춤 질문 2개 이상(한국어 물음 + 서로 다른 낱말 보기 셋, 정답은 그 자막의 낱말, 오답 보기는 자막에 없어야 함) · 크레디트 = 승인된 후보의 출처 표기와 글자 그대로 같음. 고르기·다시 보기는 숙달·점수·별에 넣지 않는다.
+- **파일**: 이 단계부터 공식 원본을 받아 720p mp4·포스터로 바꿔 `video` 버킷 `play-open/<slug>/<SHA-256>.mp4|jpg`(공개 읽기)에 둔다. 표에는 경로·SHA-256·공식 원본 주소·원본 SHA-256·크기만 저장한다. 입고 도구 `scripts/play/open-video/intake.ts`(기본 미리보기, `--commit` 일 때만 덮어쓰기 없이 올리고 공개 주소 HEAD 확인).
+- **데이터**: [SQL 정본](../../supabase/migrations/20261213090000_play_open_video_lessons.sql)(SHA-256 `85fc8d06466bcaa10ffbd14f8dd46aebad6abeb458830dfa0d382da9bbb6a20e`, 2026-12-13 개발 DB 적용). 한 행 = 수업 한 개정(`slug`,`revision`). `candidate_rights_sha256` 로 만들 때의 후보 승인 지문에 묶고, `lesson_sha256` 은 내용+후보 결속 지문이다. CHECK: 검수·발행·철회 상태는 검수자 ≠ 제작자 · `reviewed_lesson_sha256 = lesson_sha256` · 발행/철회 기록 필수. `slug` 마다 제공 중 개정은 하나(부분 유일 색인). RLS: 활성 admin·curator 만 읽고 쓰기는 service_role. 행은 지우지 않는다(철회는 사유와 함께).
+- **상태**: `in_review → approved | rejected` (다른 계정의 검수 — `review_evidence.kind` 는 `ai_review`(모델 이름 필수) 또는 `human_review`, 확인 항목 3개 이상) → `published` → `withdrawn`. 발행 순간에 후보 승인·현재성·권리 지문 결속 · 크레디트 일치 · 낱말 V0/kid_safe · 저장소 파일 존재·크기를 다시 확인한다. 같은 slug 새 개정 발행은 앞 개정을 자동 철회한다.
+- **API**: 관리 `GET/POST/PATCH /api/admin/play/open-video-lessons`(관리자·큐레이터, 같은 사이트 요청·실제 로그인 계정, 자기 검수 거부) · 아이 `GET /api/kids/open-videos?childId=`(보호자·아이 소유 확인 뒤 제공 중이고 결속이 모두 유효한 개정만, `private, no-store` · 못 불러옴과 아직 없음을 구분).
+- **독립 검수 러너** `scripts/play/open-video/codex-review.mjs`: 제작(Claude)과 다른 모델(Codex)이 전편 표본 접촉 인화 + 자막별 시작·가운데·멈춤 프레임 장을 직접 보고 후보(아이 적합·폭력/공포·로고/제3자)와 수업(자막-화면 일치·멈춤 정답 유일성)을 JSON 으로 판정한다. 결과는 초안·후보 파일 SHA 에 묶이고 실행마다 `codex-runs.jsonl` 에 남는다. **AI 검수로만 기록하며 사람 검수가 아니다. 음성은 보지 않는다.**
+- **파일럿 진행기** `scripts/play/open-video/pilot.ts`(`prepare → register → approve → lesson → review → publish`): 중앙 개발 검수 계정(제작 = curator, 검수 = admin)으로 실제 로그인해 신원·역할을 확인한 뒤 관리자 API 와 같은 서버 함수를 그 계정 ID 로 부른다. Codex 판정이 approve 이고 Codex 가 본 SHA 와 지금 파일 SHA 가 같을 때만 승인·검수 단계를 진행한다. 정의는 `scripts/play/open-video/pilots/<slug>.json`.
+
+## 7. 하지 않는 것
+
+- 후보 단계의 파일 다운로드·미러링 — 후보는 공식 주소와 근거 주소만 저장한다(파일은 §6 수업 단계에서만).
 - 시작 후보·검색 결과의 자동 적재 — 행은 작업자가 저장할 때만 생긴다.
 - 법률 판단 대체 — 작업자 확인과 AI 판단은 법률 자문이 아니다. 애매하면 보류한다.
 - 교육 효과 주장 — 승인은 권리·연령 적합성 기록일 뿐 학습 효과를 입증하지 않는다.
 - 원천 단위 일괄 승인 — 라이선스는 항목마다 확인한다.
 
-## 7. 후속
+## 8. 후속
 
 - 원본 확보: VOA 전체 회차 원본 파일은 USAGM Direct 등록 등 공식 배포 경로로 확보한다(현재 미확보).
 - 영상 제작 공정 연결: 승인 후보 → 학습판 덧입히기·움직이는 그림책·장면 소재 편집을 영상 공장(VFP) 작업으로 잇는다. 크레디트 자막·출처 표기의 자동 삽입도 그때 정한다.

@@ -1,0 +1,221 @@
+{
+  "slug": "ov-wing-it",
+  "titleKo": "고양이와 강아지의 엉뚱한 로켓 여행",
+  "officialDownload": "https://video.blender.org/download/web-videos/bd0084a5-1d26-4816-ab5e-1bad9e2fb990-1080.mp4",
+  "officialWatch": "https://video.blender.org/videos/watch/bd0084a5-1d26-4816-ab5e-1bad9e2fb990",
+  "licenseBasis": "studio.blender.org/terms-and-conditions「Blender Studio licences」: Unless notified otherwise, all digital content (webpages, video, artwork, 3D data) is available under the Creative Commons Attribution 4.0. / Trademarks and logos — including the Blender logo — are copyrighted properties(로고 제외). studio.blender.org/remixing: content generally released under CC-BY, copyright © Blender Foundation. 2026-12-13 확인.",
+  "candidate": {
+    "sourceId": "blender",
+    "externalId": "blender-wing-it",
+    "title": "Wing It! (2023)",
+    "series": "Blender Open Movie",
+    "url": "https://studio.blender.org/projects/wing-it/",
+    "mediaKind": "video",
+    "useMode": "overlay",
+    "durationSec": 238,
+    "license": "CC-BY-4.0",
+    "licenseEvidenceUrl": "https://studio.blender.org/terms-and-conditions",
+    "attribution": "“Wing It!” (2023), Blender Studio. (CC) Blender Foundation | studio.blender.org (https://studio.blender.org/projects/wing-it/). License: CC BY 4.0 (creativecommons.org/licenses/by/4.0). Changes: re-encoded to 720p; English captions and word quiz added by everyEn Play.",
+    "ageBand": "kids",
+    "kidFit": "fit",
+    "vLevel": 0,
+    "words": [
+      "big",
+      "blue",
+      "cat",
+      "dog",
+      "down",
+      "happy",
+      "moon",
+      "orange",
+      "red",
+      "run",
+      "two",
+      "up",
+      "yellow"
+    ]
+  },
+  "producerPrecheck": {
+    "framesChecked": 311,
+    "intervalSec": 2,
+    "concerns": [
+      "85-91s: rocket launch blasts through the barn roof with big smoke and flames (cartoon, no harm shown)",
+      "104-112s and 142-146s: the cat screams in fright while the ship shakes and drops; the dog grits his teeth (slapstick peril)",
+      "122s: the cat is flung across the cabin and squashed against the wall (comic, no injury)",
+      "162-166s: the ship crashes back into the barn in a big dust cloud; both characters are fine right after",
+      "173-174s: the cat looks angry and chases the dog (comic)"
+    ],
+    "violenceOrFear": "mild",
+    "logosOrText": "0-3s Blender logo; 4-7s title card 'WING IT! a Pet Project'; scribbled checklist on a clipboard (30s, 80s, 170s); 182.5-184s 'The End'; 185-232s credits over Blender software screenshots; ~233-235s 'Licensed as Creative Commons Attribution 4.0 / Blender Foundation - studio.blender.org/wing-it'. No dialogue needing reading.",
+    "verdict": "fit",
+    "notes": "Sampled frames only (2 s contact sheets for the whole film plus 0.5 s sheets around every cue boundary); motion and audio between samples were not seen. No speech-dependent plot. All cues end before the credits (184.3s). Peril is classic cartoon slapstick with a happy ending."
+  },
+  "cues": [
+    {
+      "id": "c1",
+      "atSec": 13.5,
+      "endSec": 17,
+      "caption": "The cat looks at the red buttons.",
+      "words": [
+        "cat",
+        "red"
+      ],
+      "stop": {
+        "prompt": "누가 보여요?",
+        "choices": [
+          "cat",
+          "dog",
+          "cow"
+        ],
+        "answer": "cat"
+      }
+    },
+    {
+      "id": "c2",
+      "atSec": 24,
+      "endSec": 27.5,
+      "caption": "The dog in orange runs and jumps.",
+      "words": [
+        "dog",
+        "orange"
+      ],
+      "stop": {
+        "prompt": "강아지 옷은 무슨 색이에요?",
+        "choices": [
+          "orange",
+          "green",
+          "pink"
+        ],
+        "answer": "orange"
+      }
+    },
+    {
+      "id": "c3",
+      "atSec": 36.5,
+      "endSec": 38.5,
+      "caption": "The dog looks in the round window.",
+      "words": [
+        "dog"
+      ],
+      "stop": {
+        "prompt": "창문에 누가 있어요?",
+        "choices": [
+          "dog",
+          "cat",
+          "bird"
+        ],
+        "answer": "dog"
+      }
+    },
+    {
+      "id": "c4",
+      "atSec": 65.5,
+      "endSec": 68.5,
+      "caption": "The dog sees a big red button.",
+      "words": [
+        "dog",
+        "big",
+        "red"
+      ],
+      "stop": {
+        "prompt": "버튼은 무슨 색이에요?",
+        "choices": [
+          "red",
+          "green",
+          "white"
+        ],
+        "answer": "red"
+      }
+    },
+    {
+      "id": "c5",
+      "atSec": 77,
+      "endSec": 80.5,
+      "caption": "The cat has big blue eyes.",
+      "words": [
+        "cat",
+        "big",
+        "blue"
+      ]
+    },
+    {
+      "id": "c6",
+      "atSec": 91.5,
+      "endSec": 93.5,
+      "caption": "The ship goes up. Look at the moon!",
+      "words": [
+        "up",
+        "moon"
+      ],
+      "stop": {
+        "prompt": "하늘에 무엇이 보여요?",
+        "choices": [
+          "moon",
+          "sun",
+          "star"
+        ],
+        "answer": "moon"
+      }
+    },
+    {
+      "id": "c7",
+      "atSec": 140,
+      "endSec": 142.25,
+      "caption": "The ship flaps two orange wings.",
+      "words": [
+        "two",
+        "orange"
+      ]
+    },
+    {
+      "id": "c8",
+      "atSec": 149,
+      "endSec": 153,
+      "caption": "The dog is happy. The cat looks at him.",
+      "words": [
+        "dog",
+        "happy",
+        "cat"
+      ],
+      "stop": {
+        "prompt": "강아지 기분은 어때요?",
+        "choices": [
+          "happy",
+          "sad",
+          "cold"
+        ],
+        "answer": "happy"
+      }
+    },
+    {
+      "id": "c9",
+      "atSec": 167.5,
+      "endSec": 170,
+      "caption": "The dog pops up in the hay.",
+      "words": [
+        "dog",
+        "up"
+      ]
+    },
+    {
+      "id": "c10",
+      "atSec": 172.75,
+      "endSec": 175.25,
+      "caption": "The cat comes out of the hay. Run, cat, run!",
+      "words": [
+        "cat",
+        "run"
+      ]
+    },
+    {
+      "id": "c11",
+      "atSec": 175.75,
+      "endSec": 182,
+      "caption": "The ship is down in the yellow hay.",
+      "words": [
+        "down",
+        "yellow"
+      ]
+    }
+  ]
+}
