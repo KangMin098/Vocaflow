@@ -7,7 +7,7 @@ import { DRAGON_STAGES, dragonNext, dragonStage } from './dragon'
 import type { PlayGrowth, Skill } from './growth'
 import type { SfxName } from './sfx'
 
-export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko' | 'nova' | 'sera' | 'jun' | 'mina' | 'doha'
+export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko' | 'nova' | 'sera' | 'jun' | 'mina' | 'doha' | 'ara'
 
 /** 어울리는 나이대: little = 귀여운 동물형 꼬마 동료 · junior = 저학년(7~8세) 친구 · older = 고학년(10~12세) 파트너 */
 export type CompanionAge = 'little' | 'junior' | 'older'
@@ -50,6 +50,7 @@ export const COMPANIONS: readonly Companion[] = [
   { id: 'mina', name: '미나', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '스티커 수집가', '꼬마 탐험가', '꼬마 마법사', '무지개 낱말 별'], color: '#ff8fc8', art: 'mina', hasArt: true, voice: 'chime', age: 'junior' },
   { id: 'doha', name: '도하', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '공룡 수집가', '꼬마 탐험가', '꼬마 기사', '번개 낱말 별'], color: '#4fb3ff', art: 'doha', hasArt: true, voice: 'swish', age: 'junior' },
   { id: 'jun', name: '준', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '기사', '낱말 마스터'], color: '#ff7a45', art: 'jun', hasArt: true, voice: 'swish', age: 'older' },
+  { id: 'ara', name: '아라', intro: '네 가지 놀이를 모두 할수록 이야기 기록이 쌓여요', skill: 'read', measure: 'all', training: '모험', stageNames: ['꼬마 기자', '취재 기자', '이야기 탐험가', '이야기꾼', '낱말 수호자'], color: '#e0a526', art: 'ara', hasArt: true, voice: 'chime', age: 'older' },
 ]
 
 /** 또래 파트너(세라·준)의 단계 문턱: 네 기능 누적 놀이 합(모험 랭크) */
