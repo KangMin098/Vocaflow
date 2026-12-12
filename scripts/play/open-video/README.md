@@ -20,7 +20,9 @@ pnpm --filter web exec tsx ../../scripts/play/open-video/intake.ts --source blen
 pnpm --filter web exec tsx --test ../../scripts/play/open-video/__tests__/intake-lib.test.ts
 ```
 
-선택: `--work <dir>`(저장소 루트 기준, 기본 `scripts/play/open-video/work/<slug>`) · `--max-height <px>`(기본 720).
+선택: `--work <dir>`(저장소 루트 기준, 기본 `scripts/play/open-video/work/<slug>`) · `--max-height <px>`(기본 720) ·
+`--trim-start <초>`(0~60, 소수 1자리 — 원본 앞의 로고 슬레이트·연락처 글자를 재생판에서 잘라 낸다. 자막·멈춤·검수 프레임 시각은 자른 뒤 기준이고,
+수령증 `encode.trimStartSec` 에 남는다. 같은 작업 폴더를 다른 값으로 다시 돌리면 멈춘다 — `--commit` 때도 같은 값을 준다. 파일럿 출처 표기의 Changes 문장에 자른 사실을 적는다).
 Supabase 에 TLS 로 못 붙으면 `NODE_OPTIONS=--tls-max-v1.2` 를 붙인다. `--commit` 은 `apps/web/.env.local` 의
 service role 키를 쓰며 개발 프로젝트(vocaflow-dev)가 아니면 멈춘다.
 

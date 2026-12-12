@@ -152,7 +152,7 @@ interface DeriveRecord { key: string; play: { sha256: string; bytes: number } }
 async function transcode(args: IntakeArgs, work: string, original: OriginalMeta, src: ProbeResult): Promise<{ sha256: string; bytes: number }> {
   const out = resolve(work, 'play.mp4')
   const recordFile = resolve(work, 'derive.json')
-  const key = deriveKey(original.sha256, args.maxHeight)
+  const key = deriveKey(original.sha256, args.maxHeight, args.trimStartSec)
   const record = readJson<DeriveRecord>(recordFile)
   if (record && record.key === key && existsSync(out) && statSync(out).size === record.play.bytes) {
     const sha = await sha256File(out)
@@ -162,7 +162,7 @@ async function transcode(args: IntakeArgs, work: string, original: OriginalMeta,
   const tmp = resolve(work, 'play.part.mp4')
   log(`  변환 ${src.width}×${src.height} → ${dims.width}×${dims.height} (crf ${ENCODE.crf}, ${ENCODE.preset}${src.hasAudio ? ', AAC 128k' : ', 소리 없음'})`)
   await new Promise<void>((done, failed) => {
-    const child = spawn('ffmpeg', transcodeArgs(resolve(work, original.file), tmp, dims, src.hasAudio), { stdio: ['ignore', 'pipe', 'pipe'] })
+    const child = spawn('ffmpeg', transcodeArgs(resolve(work, original.file), tmp, dims, src.hasAudio, args.trimStartSec), { stdio: ['ignore', 'pipe', 'pipe'] })
     let stderr = ''
     let lastPrint = 0
     child.stderr.on('data', d => { stderr += d })
@@ -354,6 +354,13 @@ async function main() {
   mkdirSync(work, { recursive: true })
   log(`반입 ${args.slug} ← ${args.source} ${args.url}\n  작업 폴더 ${relative(REPO, work)}`)
 
+  // 같은 작업 폴더를 다른 자르기 값으로 다시 돌리면(예: --commit 때 --trim-start 를 빠뜨림) 검수한 재생판과 다른 영상이 올라간다
+  const prior = readJson<IntakeReceipt>(resolve(work, 'receipt.json'))
+  const priorTrim = prior?.encode?.trimStartSec ?? 0
+  if (prior && priorTrim !== args.trimStartSec) {
+    throw new Error(`이 작업 폴더의 수령증은 --trim-start ${priorTrim} 로 만들었습니다. 같은 값으로 다시 실행하세요(지금 ${args.trimStartSec}).`)
+  }
+
   log('① 원본')
   const original = await fetchOriginal(args, work)
   log(`  ${fmtMB(original.bytes)} · sha256 ${original.sha256}`)
@@ -361,7 +368,11 @@ async function main() {
   log('② 원본 정보')
   const src = await probe(resolve(work, original.file))
   log(`  ${src.durationSec}s · ${src.width}×${src.height} · ${src.videoCodec}${src.hasAudio ? ' + 소리' : ''}`)
-  if (src.durationSec > MAX_DURATION_SEC) throw new Error(`영상이 ${MAX_DURATION_SEC / 60}분을 넘습니다(${src.durationSec}s) — 수업 계약 밖입니다.`)
+  if (src.durationSec - args.trimStartSec > MAX_DURATION_SEC) throw new Error(`영상이 ${MAX_DURATION_SEC / 60}분을 넘습니다(${src.durationSec}s) — 수업 계약 밖입니다.`)
+  if (args.trimStartSec > 0) {
+    if (args.trimStartSec >= src.durationSec - 10) throw new Error(`--trim-start ${args.trimStartSec}s 뒤에 남는 영상이 10초보다 짧습니다(${src.durationSec}s).`)
+    log(`  앞 ${args.trimStartSec}s 를 잘라 냅니다 — 재생판·포스터·검수 프레임의 시각은 자른 뒤 기준`)
+  }
 
   log('③ 재생판')
   const play = await transcode(args, work, original, src)
@@ -388,6 +399,7 @@ async function main() {
     contactSheets: frames.contactSheets.map(s => s.file),
     sheetLabels: frames.sheetLabels,
     maxHeight: args.maxHeight,
+    trimStartSec: args.trimStartSec,
   }, () => new Date(), readJson<IntakeReceipt>(receiptFile))
   writeJson(receiptFile, receipt)
   log(`  ${relative(REPO, receiptFile)}`)

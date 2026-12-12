@@ -166,3 +166,20 @@ test('deriveKey · transcodeArgs · escapeFontPath', () => {
   assert.ok(silent.includes('-an') && !silent.includes('0:a:0'))
   assert.equal(escapeFontPath('C:\\Windows\\Fonts\\arial.ttf'), "'C\\:/Windows/Fonts/arial.ttf'")
 })
+
+test('--trim-start: 해석·변환 인자·재사용 열쇠·수령증 (0 이면 기존과 같은 모양)', () => {
+  const base = ['--source', 'nasa', '--slug', 'ov-eagles', '--url', 'https://images-assets.nasa.gov/video/a/a~large.mp4']
+  const none = parseArgs(base)
+  assert.ok(!('help' in none) && none.trimStartSec === 0)
+  const trimmed = parseArgs([...base, '--trim-start', '7.5'])
+  assert.ok(!('help' in trimmed) && trimmed.trimStartSec === 7.5)
+  for (const bad of ['-1', '61', '7.25', 'abc', '1e1']) assert.throws(() => parseArgs([...base, '--trim-start', bad]), /trim-start/)
+  // 0 이면 열쇠·인자가 자르기 기능 전과 같다(이미 발행한 수업의 재실행이 변환을 다시 하지 않는다)
+  assert.equal(deriveKey(A, 720, 0), deriveKey(A, 720))
+  assert.notEqual(deriveKey(A, 720, 7), deriveKey(A, 720))
+  assert.deepEqual(transcodeArgs('in.mp4', 'out.mp4', { width: 1280, height: 720 }, false, 0), transcodeArgs('in.mp4', 'out.mp4', { width: 1280, height: 720 }, false))
+  const cut = transcodeArgs('in.mp4', 'out.mp4', { width: 1280, height: 720 }, false, 7)
+  assert.ok(cut.indexOf('-ss') >= 0 && cut.indexOf('-ss') < cut.indexOf('-i') && cut[cut.indexOf('-ss') + 1] === '7')
+  assert.equal('trimStartSec' in buildReceipt(input(), fixed).encode, false)
+  assert.equal(buildReceipt(input({ trimStartSec: 7 }), fixed).encode.trimStartSec, 7)
+})

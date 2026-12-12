@@ -47,8 +47,13 @@ export interface IntakeArgs {
   url: string
   work: string | null
   maxHeight: number
+  /** 원본 앞에서 잘라 낼 초(로고 슬레이트·연락처 글자 등). 0 이면 자르지 않는다. */
+  trimStartSec: number
   commit: boolean
 }
+
+/** 앞 자르기 상한(초) — 슬레이트 제거용이지 구간 편집 도구가 아니다. */
+export const MAX_TRIM_START_SEC = 60
 
 export const USAGE = [
   'Play 열린 영상 수업 — 공식 원천 영상 반입',
@@ -58,6 +63,7 @@ export const USAGE = [
   '  --url <https url>   그 원천 공식 도메인의 영상 파일 주소',
   '  --work <dir>        작업 폴더(저장소 루트 기준, 기본 scripts/play/open-video/work/<slug>)',
   `  --max-height <px>   변환 높이 상한(기본 ${DEFAULT_MAX_HEIGHT}, 144~2160)`,
+  `  --trim-start <sec>  원본 앞 N초를 잘라 낸다(0~${MAX_TRIM_START_SEC}, 소수 1자리 — 로고 슬레이트·연락처 글자 제거)`,
   '  --commit            video 버킷에 play.mp4·poster.jpg 를 올리고 공개 주소로 확인한다(없으면 dry-run)',
   '  --help              이 안내',
 ].join('\n')
@@ -70,7 +76,7 @@ export function parseArgs(argv: readonly string[]): IntakeArgs | { help: true } 
   for (let i = 0; i < argv.length; i++) {
     const key = argv[i]!
     if (key === '--commit') { commit = true; continue }
-    if (!['--source', '--slug', '--url', '--work', '--max-height'].includes(key)) throw new Error(`모르는 인자: ${key}`)
+    if (!['--source', '--slug', '--url', '--work', '--max-height', '--trim-start'].includes(key)) throw new Error(`모르는 인자: ${key}`)
     const value = argv[i + 1]
     if (value === undefined || value.startsWith('--')) throw new Error(`${key} 값이 필요합니다.`)
     if (Object.hasOwn(values, key)) throw new Error(`${key} 를 두 번 주었습니다.`)
@@ -83,7 +89,12 @@ export function parseArgs(argv: readonly string[]): IntakeArgs | { help: true } 
   const url = checkOfficialUrl(source, values['--url']!)
   const maxHeight = values['--max-height'] === undefined ? DEFAULT_MAX_HEIGHT : Number(values['--max-height'])
   if (!Number.isInteger(maxHeight) || maxHeight < 144 || maxHeight > 2160) throw new Error('--max-height 는 144~2160 정수입니다.')
-  return { source, slug, url, work: values['--work'] ?? null, maxHeight, commit }
+  const trimRaw = values['--trim-start']
+  const trimStartSec = trimRaw === undefined ? 0 : Number(trimRaw)
+  if (trimRaw !== undefined && (!/^\d+(\.\d)?$/.test(trimRaw) || !(trimStartSec >= 0) || trimStartSec > MAX_TRIM_START_SEC)) {
+    throw new Error(`--trim-start 는 0~${MAX_TRIM_START_SEC} 초(소수 1자리까지)입니다.`)
+  }
+  return { source, slug, url, work: values['--work'] ?? null, maxHeight, trimStartSec, commit }
 }
 
 export function checkSource(source: string): PlayVideoSourceId {
@@ -231,7 +242,7 @@ export interface IntakeReceipt extends LessonMedia {
   contactSheets: string[]
   /** 접촉 인화에 시각 글자를 그렸는가(글꼴이 없으면 false — frames-index.json 으로 대조) */
   sheetLabels: boolean
-  encode: typeof ENCODE & { maxHeight: number }
+  encode: typeof ENCODE & { maxHeight: number; trimStartSec?: number }
   createdAt: string
 }
 
@@ -246,6 +257,8 @@ export interface ReceiptInput {
   contactSheets: string[]
   sheetLabels: boolean
   maxHeight: number
+  /** 0 이거나 없으면 수령증에 적지 않는다(자르지 않은 기존 수령증과 같은 모양). */
+  trimStartSec?: number
 }
 
 /** 수령증의 LessonMedia 부분만(수업 초안 media 에 그대로 넣는다). */
@@ -307,20 +320,23 @@ export function buildReceipt(input: ReceiptInput, now: () => Date, previous?: In
     frameStepSec: input.frameStepSec,
     contactSheets: [...input.contactSheets],
     sheetLabels: input.sheetLabels,
-    encode: { ...ENCODE, maxHeight: input.maxHeight },
+    encode: { ...ENCODE, maxHeight: input.maxHeight, ...(input.trimStartSec ? { trimStartSec: input.trimStartSec } : {}) },
     createdAt: keep ? previous!.createdAt : now().toISOString(),
   }
 }
 
 /** 변환물 재사용 열쇠 — 원본·높이 상한·변환 설정이 같으면 같은 결과로 본다. */
-export function deriveKey(originalSha256: string, maxHeight: number): string {
-  return `${originalSha256}:h${maxHeight}:v${ENCODE.version}:${ENCODE.videoCodec}-${ENCODE.profile}-crf${ENCODE.crf}-${ENCODE.preset}:${ENCODE.audioCodec}-${ENCODE.audioBitrate}`
+export function deriveKey(originalSha256: string, maxHeight: number, trimStartSec = 0): string {
+  const trim = trimStartSec > 0 ? `:ss${trimStartSec}` : ''
+  return `${originalSha256}:h${maxHeight}${trim}:v${ENCODE.version}:${ENCODE.videoCodec}-${ENCODE.profile}-crf${ENCODE.crf}-${ENCODE.preset}:${ENCODE.audioCodec}-${ENCODE.audioBitrate}`
 }
 
 /** ffmpeg 변환 인자(입력·출력 경로 제외 부분 포함 전체). */
-export function transcodeArgs(input: string, output: string, dims: { width: number; height: number }, hasAudio: boolean): string[] {
+export function transcodeArgs(input: string, output: string, dims: { width: number; height: number }, hasAudio: boolean, trimStartSec = 0): string[] {
   return [
     '-hide_banner', '-loglevel', 'error', '-nostats', '-progress', 'pipe:1', '-y',
+    // 입력 앞 -ss + 재인코딩 = 프레임 정확 자르기(잘린 부분은 재생판에 남지 않는다)
+    ...(trimStartSec > 0 ? ['-ss', String(trimStartSec)] : []),
     '-i', input,
     '-map', '0:v:0', ...(hasAudio ? ['-map', '0:a:0'] : []),
     '-vf', `scale=${dims.width}:${dims.height}:flags=lanczos,setsar=1,format=${ENCODE.pixFmt}`,
