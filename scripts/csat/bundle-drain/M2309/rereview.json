@@ -1,0 +1,24 @@
+{
+  "exam": "M2309",
+  "reviewer": "independent-rereview",
+  "target_sha": "4ee504fa98b0713864123daf1da5d1da6f9e600b",
+  "file": "apps/web/src/lib/csat/items/M2309.json",
+  "scope": "review.json 실패 4건(#25 #29 #44 #45) + 무작위 4건(#20 #33 #38 #41) · 원문 input.json 대조 · 목소리 품질 제외",
+  "items": {
+    "M2309#25": {"pass": true, "problems": []},
+    "M2309#29": {"pass": true, "problems": []},
+    "M2309#44": {"pass": true, "problems": []},
+    "M2309#45": {"pass": true, "problems": []},
+    "M2309#20": {"pass": true, "problems": []},
+    "M2309#33": {"pass": true, "problems": []},
+    "M2309#38": {"pass": true, "problems": []},
+    "M2309#41": {"pass": true, "problems": []}
+  },
+  "notes": [
+    "#25 open 의 both 지목 제거 확인 · 값(2020 France 55.4 > Italy 55.3, 2011 34.8 < 40.8) 도표와 일치",
+    "#29 open 학생 생각이 Learn 을 짚지 않음 · lures.1 질문-답 정합",
+    "#44 「~이에요」 6곳 → 「예요/이 돼요」 교정 · (a)(c)(d)(e)=Emilia, (b)=Layla 원문과 일치",
+    "#45 open 이 때 성분을 특정하지 않음 · 「범위 과대예요」 교정",
+    "#33 · #38 · #41 open 이 오답 하나를 미리 부정(정답 비지목) — 기존 수용 범위, 결함 아님"
+  ]
+}

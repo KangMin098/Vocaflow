@@ -70,7 +70,7 @@ const outcomeOf = (b: AnswerBody): JudgedOutcome => ({
   gateEvidence: Array.isArray(b.reveal?.gate.evidence) ? b.reveal.gate.evidence : [],
 })
 
-export async function submitJudge(o: { bundle?: string; slug: string; analysisVersion: number | null; sessionId: string; mutationId: string; commit: JudgeCommit; phase: 'practice' | 'transfer'; src: string | null }): Promise<JudgedOutcome> {
+export async function submitJudge(o: { bundle?: string; slug: string; analysisVersion: number | null; sessionId: string; mutationId: string; commit: JudgeCommit; phase: 'practice' | 'transfer' | 'delayed'; src: string | null; /** 판단 전 걸음을 받았나(숙달 미산입) */ scaffold?: boolean }): Promise<JudgedOutcome> {
   const { commit: c } = o
   const body = await call<AnswerBody>(`/api/csat/item/${o.slug}/answer`, {
     method: 'POST',
@@ -79,6 +79,7 @@ export async function submitJudge(o: { bundle?: string; slug: string; analysisVe
       analysisVersion: o.analysisVersion, clientMutationId: o.mutationId, sessionId: o.sessionId, choice: c.choice, dx: null,
       evidenceSentence: c.evidenceSentence, sec: c.sec, answeredAt: c.answeredAt, phase: o.phase, src: o.src, confidence: c.confidence,
       ...(o.bundle ? { bundle: o.bundle } : {}),
+      ...(o.scaffold ? { scaffold: true } : {}),
     }),
   })
   if (!body.reveal && body.probe) {

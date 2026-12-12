@@ -1,0 +1,2492 @@
+{
+ "files": {
+  "A": 24,
+  "B": 24
+ },
+ "excluded_holdout2": [
+  "2023",
+  "M2409",
+  "2018"
+ ],
+ "type_defaults": 0,
+ "unknown_values": 0,
+ "by_type": {
+  "R-BLANK": {
+   "items": 83,
+   "agree": {
+    "must_do": {
+     "strict": 33.7,
+     "lenient": 83.1,
+     "n": 83
+    },
+    "how": {
+     "strict": 55.4,
+     "lenient": 60.2,
+     "n": 83
+    },
+    "signal": {
+     "strict": 66.3,
+     "lenient": 69.9,
+     "n": 83
+    },
+    "lures": {
+     "strict": 51.8,
+     "lenient": 59,
+     "n": 332
+    },
+    "entry": {
+     "strict": 51,
+     "lenient": 58.8,
+     "n": 51
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "떨어진 진술을 빈칸에 대응시키기",
+     "share": 50,
+     "values": 20
+    },
+    "how": {
+     "value": "같은 뜻 다른 낱말",
+     "share": 32.5,
+     "values": 12
+    },
+    "signal": {
+     "value": "핵심 내용어",
+     "share": 38.6,
+     "values": 14
+    },
+    "lures": {
+     "value": "지문 진술과 모순",
+     "share": 19.9,
+     "values": 22
+    }
+   },
+   "overlap_items": 82,
+   "other_labels": 2,
+   "fails": [
+    "일치 how 60.2",
+    "일치 signal 69.9",
+    "일치 lures 59",
+    "일치 entry 58.8",
+    "lures 한 값 19.9>15"
+   ],
+   "band": {
+    "31~34": {
+     "items": 81,
+     "must_do_top": [
+      [
+       "떨어진 진술을 빈칸에 대응시키기",
+       81
+      ],
+      [
+       "대조 짝 한쪽 받기",
+       43
+      ],
+      [
+       "옆 재진술 받기",
+       34
+      ]
+     ],
+     "lures_top": [
+      [
+       "지문 진술과 모순",
+       130
+      ],
+      [
+       "논지 방향 뒤집음",
+       86
+      ],
+      [
+       "낱말만 겹침",
+       68
+      ]
+     ]
+    },
+    "35~40": {
+     "items": 2,
+     "must_do_top": [
+      [
+       "주제문 받기",
+       2
+      ],
+      [
+       "사례 묶어 일반화",
+       2
+      ],
+      [
+       "떨어진 진술을 빈칸에 대응시키기",
+       2
+      ]
+     ],
+     "lures_top": [
+      [
+       "논지 방향 뒤집음",
+       4
+      ],
+      [
+       "옆 화제",
+       2
+      ],
+      [
+       "낱말만 겹침",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "R-BLANK2": {
+   "items": 3,
+   "agree": {
+    "entry": {
+     "strict": 100,
+     "lenient": 100,
+     "n": 3
+    },
+    "must_do": {
+     "strict": 100,
+     "lenient": 100,
+     "n": 3
+    },
+    "how": {
+     "strict": 66.7,
+     "lenient": 66.7,
+     "n": 3
+    },
+    "signal": {
+     "strict": 66.7,
+     "lenient": 66.7,
+     "n": 3
+    },
+    "lures": {
+     "strict": 75,
+     "lenient": 83.3,
+     "n": 12
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "대조 짝 한쪽 받기",
+     "share": 100,
+     "values": 3
+    },
+    "how": {
+     "value": "관계를 연결사로 표지",
+     "share": 66.7,
+     "values": 3
+    },
+    "signal": {
+     "value": "핵심 내용어",
+     "share": 50,
+     "values": 3
+    },
+    "lures": {
+     "value": "인과로 잘못 이음",
+     "share": 25,
+     "values": 7
+    }
+   },
+   "overlap_items": 2,
+   "other_labels": 0,
+   "fails": [
+    "일치 how 66.7",
+    "일치 signal 66.7",
+    "must_do 한 값 100>70",
+    "lures 한 값 25>15"
+   ],
+   "band": {
+    "35~40": {
+     "items": 3,
+     "must_do_top": [
+      [
+       "대조 짝 한쪽 받기",
+       6
+      ],
+      [
+       "연결사 방향 맞추기",
+       4
+      ],
+      [
+       "원리를 사례에 적용",
+       2
+      ]
+     ],
+     "lures_top": [
+      [
+       "인과로 잘못 이음",
+       6
+      ],
+      [
+       "화제 전환·재진술로 잘못 이음",
+       6
+      ],
+      [
+       "반의어로 바꿈",
+       5
+      ]
+     ]
+    }
+   }
+  },
+  "R-CHART": {
+   "items": 3,
+   "agree": {
+    "entry": {
+     "strict": 0,
+     "lenient": 0,
+     "n": 1
+    },
+    "must_do": {
+     "strict": 66.7,
+     "lenient": 66.7,
+     "n": 3
+    },
+    "how": {
+     "strict": 66.7,
+     "lenient": 66.7,
+     "n": 3
+    },
+    "signal": {
+     "strict": 66.7,
+     "lenient": 66.7,
+     "n": 3
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "도표 값 대소 비교",
+     "share": 83.3,
+     "values": 4
+    },
+    "how": {
+     "value": "대소·증감 방향 뒤집음",
+     "share": 83.3,
+     "values": 2
+    },
+    "signal": {
+     "value": "수치·비교 표현",
+     "share": 83.3,
+     "values": 2
+    }
+   },
+   "overlap_items": 2,
+   "other_labels": 0,
+   "fails": [
+    "일치 entry 0",
+    "일치 must_do 66.7",
+    "일치 how 66.7",
+    "일치 signal 66.7"
+   ],
+   "band": {
+    "25~28": {
+     "items": 3,
+     "must_do_top": [
+      [
+       "도표 값 대소 비교",
+       5
+      ],
+      [
+       "평문 표 행·열 다시 짝짓기",
+       3
+      ],
+      [
+       "순위 변화와 값 변화 가르기",
+       2
+      ]
+     ],
+     "lures_top": []
+    }
+   }
+  },
+  "R-CLAIM": {
+   "items": 17,
+   "agree": {
+    "entry": {
+     "strict": 86.7,
+     "lenient": 86.7,
+     "n": 15
+    },
+    "must_do": {
+     "strict": 41.2,
+     "lenient": 100,
+     "n": 17
+    },
+    "how": {
+     "strict": 70.6,
+     "lenient": 88.2,
+     "n": 17
+    },
+    "signal": {
+     "strict": 76.5,
+     "lenient": 76.5,
+     "n": 17
+    },
+    "lures": {
+     "strict": 51.5,
+     "lenient": 69.1,
+     "n": 68
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "당위·명령 문장 잡기",
+     "share": 50,
+     "values": 10
+    },
+    "how": {
+     "value": "같은 뜻 다른 낱말",
+     "share": 38.2,
+     "values": 6
+    },
+    "signal": {
+     "value": "당위·명령 표현",
+     "share": 50,
+     "values": 7
+    },
+    "lures": {
+     "value": "통념·상식 끌어옴",
+     "share": 17.6,
+     "values": 18
+    }
+   },
+   "overlap_items": 17,
+   "other_labels": 0,
+   "fails": [
+    "일치 lures 69.1",
+    "lures 한 값 17.6>15"
+   ],
+   "band": {
+    "18~24": {
+     "items": 17,
+     "must_do_top": [
+      [
+       "당위·명령 문장 잡기",
+       17
+      ],
+      [
+       "판단 틀 문장 잡기",
+       12
+      ],
+      [
+       "전환 표지 뒤 필자 입장 받기",
+       7
+      ]
+     ],
+     "lures_top": [
+      [
+       "통념·상식 끌어옴",
+       24
+      ],
+      [
+       "반박된 쪽 고름",
+       17
+      ],
+      [
+       "논지 방향 뒤집음",
+       15
+      ]
+     ]
+    }
+   }
+  },
+  "R-FACT": {
+   "items": 20,
+   "agree": {
+    "entry": {
+     "strict": 66.7,
+     "lenient": 66.7,
+     "n": 18
+    },
+    "must_do": {
+     "strict": 95,
+     "lenient": 95,
+     "n": 20
+    },
+    "how": {
+     "strict": 85,
+     "lenient": 95,
+     "n": 20
+    },
+    "signal": {
+     "strict": 85,
+     "lenient": 85,
+     "n": 20
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "시간 선후 줄 세우기",
+     "share": 30,
+     "values": 10
+    },
+    "how": {
+     "value": "시점·선후 뒤집음",
+     "share": 27.5,
+     "values": 9
+    },
+    "signal": {
+     "value": "시간·순서 표현",
+     "share": 35,
+     "values": 8
+    }
+   },
+   "overlap_items": 9,
+   "other_labels": 0,
+   "fails": [
+    "일치 entry 66.7"
+   ],
+   "band": {
+    "18~24": {
+     "items": 1,
+     "must_do_top": [
+      [
+       "수단·방법 맞대기",
+       2
+      ]
+     ],
+     "lures_top": []
+    },
+    "25~28": {
+     "items": 18,
+     "must_do_top": [
+      [
+       "시간 선후 줄 세우기",
+       10
+      ],
+      [
+       "반대말 짝 알아보기",
+       7
+      ],
+      [
+       "부정 표지 유무 맞대기",
+       7
+      ]
+     ],
+     "lures_top": []
+    },
+    "29~30": {
+     "items": 1,
+     "must_do_top": [
+      [
+       "시간 선후 줄 세우기",
+       2
+      ]
+     ],
+     "lures_top": []
+    }
+   }
+  },
+  "R-GIST": {
+   "items": 20,
+   "agree": {
+    "entry": {
+     "strict": 72.2,
+     "lenient": 72.2,
+     "n": 18
+    },
+    "must_do": {
+     "strict": 30,
+     "lenient": 90,
+     "n": 20
+    },
+    "how": {
+     "strict": 75,
+     "lenient": 90,
+     "n": 20
+    },
+    "signal": {
+     "strict": 55,
+     "lenient": 75,
+     "n": 20
+    },
+    "lures": {
+     "strict": 51.3,
+     "lenient": 63.8,
+     "n": 80
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "여러 문장 합치기",
+     "share": 37.5,
+     "values": 14
+    },
+    "how": {
+     "value": "여러 문장 합쳐 추론",
+     "share": 52.5,
+     "values": 6
+    },
+    "signal": {
+     "value": "핵심 내용어",
+     "share": 27.5,
+     "values": 11
+    },
+    "lures": {
+     "value": "통념·상식 끌어옴",
+     "share": 11.9,
+     "values": 19
+    }
+   },
+   "overlap_items": 20,
+   "other_labels": 0,
+   "fails": [
+    "일치 entry 72.2",
+    "일치 lures 63.8"
+   ],
+   "band": {
+    "18~24": {
+     "items": 20,
+     "must_do_top": [
+      [
+       "여러 문장 합치기",
+       15
+      ],
+      [
+       "결론 표지 문장 잡기",
+       13
+      ],
+      [
+       "주제문 받기",
+       8
+      ]
+     ],
+     "lures_top": [
+      [
+       "통념·상식 끌어옴",
+       19
+      ],
+      [
+       "지문 소재 + 없는 서술",
+       17
+      ],
+      [
+       "예시·세부를 요지로 올림",
+       15
+      ]
+     ]
+    }
+   }
+  },
+  "R-GRAMMAR": {
+   "items": 20,
+   "agree": {
+    "entry": {
+     "strict": 90,
+     "lenient": 90,
+     "n": 20
+    },
+    "must_do": {
+     "strict": 90,
+     "lenient": 100,
+     "n": 20
+    },
+    "how": {
+     "strict": 90,
+     "lenient": 90,
+     "n": 20
+    },
+    "signal": {
+     "strict": 75,
+     "lenient": 75,
+     "n": 20
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "접속사·관계사 뒤 절 완전성 재기",
+     "share": 35,
+     "values": 5
+    },
+    "how": {
+     "value": "정동사·준동사 맞바꿈",
+     "share": 30,
+     "values": 6
+    },
+    "signal": {
+     "value": "주어·본동사·수 단서",
+     "share": 37.5,
+     "values": 5
+    }
+   },
+   "overlap_items": 8,
+   "other_labels": 0,
+   "fails": [],
+   "band": {
+    "25~28": {
+     "items": 6,
+     "must_do_top": [
+      [
+       "본동사 찾아 자리 판정",
+       8
+      ],
+      [
+       "의미로 태·형태 가리기",
+       3
+      ],
+      [
+       "주어 찾아 수 일치 대기",
+       2
+      ]
+     ],
+     "lures_top": []
+    },
+    "29~30": {
+     "items": 14,
+     "must_do_top": [
+      [
+       "접속사·관계사 뒤 절 완전성 재기",
+       14
+      ],
+      [
+       "구문 짝 틀 맞추기",
+       6
+      ],
+      [
+       "본동사 찾아 자리 판정",
+       4
+      ]
+     ],
+     "lures_top": []
+    }
+   }
+  },
+  "R-IMPLY": {
+   "items": 15,
+   "agree": {
+    "must_do": {
+     "strict": 46.7,
+     "lenient": 93.3,
+     "n": 15
+    },
+    "how": {
+     "strict": 66.7,
+     "lenient": 86.7,
+     "n": 15
+    },
+    "signal": {
+     "strict": 40,
+     "lenient": 40,
+     "n": 15
+    },
+    "lures": {
+     "strict": 41.7,
+     "lenient": 56.7,
+     "n": 60
+    },
+    "entry": {
+     "strict": 70,
+     "lenient": 70,
+     "n": 10
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "비유를 직설 문장에 짝짓기",
+     "share": 70,
+     "values": 8
+    },
+    "how": {
+     "value": "비유 풀기",
+     "share": 63.3,
+     "values": 7
+    },
+    "signal": {
+     "value": "핵심 내용어",
+     "share": 40,
+     "values": 7
+    },
+    "lures": {
+     "value": "낱말만 겹침",
+     "share": 16.7,
+     "values": 20
+    }
+   },
+   "overlap_items": 15,
+   "other_labels": 0,
+   "fails": [
+    "일치 signal 40",
+    "일치 lures 56.7",
+    "일치 entry 70",
+    "lures 한 값 16.7>15"
+   ],
+   "band": {
+    "18~24": {
+     "items": 15,
+     "must_do_top": [
+      [
+       "비유를 직설 문장에 짝짓기",
+       21
+      ],
+      [
+       "비유 요소의 지시 대상 정하기",
+       12
+      ],
+      [
+       "대조 짝 한쪽 받기",
+       7
+      ]
+     ],
+     "lures_top": [
+      [
+       "낱말만 겹침",
+       20
+      ],
+      [
+       "논지 방향 뒤집음",
+       18
+      ],
+      [
+       "대조 반대편 고름",
+       11
+      ]
+     ]
+    }
+   }
+  },
+  "R-INSERT": {
+   "items": 40,
+   "agree": {
+    "entry": {
+     "strict": 76.9,
+     "lenient": 94.9,
+     "n": 39
+    },
+    "must_do": {
+     "strict": 35,
+     "lenient": 90,
+     "n": 40
+    },
+    "how": {
+     "strict": 72.5,
+     "lenient": 85,
+     "n": 40
+    },
+    "signal": {
+     "strict": 75,
+     "lenient": 85,
+     "n": 40
+    },
+    "lures": {
+     "strict": 48.8,
+     "lenient": 55,
+     "n": 160
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "지시어 선행사 잇기",
+     "share": 46.3,
+     "values": 11
+    },
+    "how": {
+     "value": "뒤 지시어의 대상 공급",
+     "share": 26.3,
+     "values": 7
+    },
+    "signal": {
+     "value": "지시어·대명사",
+     "share": 42.5,
+     "values": 9
+    },
+    "lures": {
+     "value": "지시 명사구 대상 없음",
+     "share": 11.3,
+     "values": 18
+    }
+   },
+   "overlap_items": 39,
+   "other_labels": 1,
+   "fails": [
+    "일치 lures 55"
+   ],
+   "band": {
+    "35~40": {
+     "items": 40,
+     "must_do_top": [
+      [
+       "지시어 선행사 잇기",
+       37
+      ],
+      [
+       "끊긴 자리 찾기",
+       23
+      ],
+      [
+       "연결사 방향 맞추기",
+       23
+      ]
+     ],
+     "lures_top": [
+      [
+       "지시 명사구 대상 없음",
+       36
+      ],
+      [
+       "연결사 받을 내용 없음·방향 충돌",
+       35
+      ],
+      [
+       "이미 지나간 단계에 늦게 옴",
+       35
+      ]
+     ]
+    }
+   }
+  },
+  "R-IRRELEVANT": {
+   "items": 20,
+   "agree": {
+    "entry": {
+     "strict": 82.4,
+     "lenient": 82.4,
+     "n": 17
+    },
+    "must_do": {
+     "strict": 50,
+     "lenient": 85,
+     "n": 20
+    },
+    "how": {
+     "strict": 70,
+     "lenient": 75,
+     "n": 20
+    },
+    "signal": {
+     "strict": 75,
+     "lenient": 75,
+     "n": 20
+    },
+    "lures": {
+     "strict": 78.8,
+     "lenient": 85,
+     "n": 80
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "주제문 받기",
+     "share": 45,
+     "values": 7
+    },
+    "how": {
+     "value": "같은 소재 다른 측면",
+     "share": 41,
+     "values": 4
+    },
+    "signal": {
+     "value": "지시어·대명사",
+     "share": 27.5,
+     "values": 8
+    },
+    "lures": {
+     "value": "요약 지시 명사구 고리 유지",
+     "share": 18.1,
+     "values": 11
+    }
+   },
+   "overlap_items": 18,
+   "other_labels": 0,
+   "fails": [
+    "lures 한 값 18.1>15"
+   ],
+   "band": {
+    "35~40": {
+     "items": 20,
+     "must_do_top": [
+      [
+       "주제문 받기",
+       18
+      ],
+      [
+       "같은 소재 다른 측면 가려내기",
+       15
+      ],
+      [
+       "낱말만 겹친 다른 영역 가려내기",
+       14
+      ]
+     ],
+     "lures_top": [
+      [
+       "요약 지시 명사구 고리 유지",
+       29
+      ],
+      [
+       "앞 문장 화제 이어받기",
+       25
+      ],
+      [
+       "연결사 고리 유지",
+       20
+      ]
+     ]
+    }
+   }
+  },
+  "R-MOOD": {
+   "items": 20,
+   "agree": {
+    "entry": {
+     "strict": 90,
+     "lenient": 90,
+     "n": 20
+    },
+    "must_do": {
+     "strict": 45,
+     "lenient": 100,
+     "n": 20
+    },
+    "how": {
+     "strict": 90,
+     "lenient": 100,
+     "n": 20
+    },
+    "signal": {
+     "strict": 95,
+     "lenient": 95,
+     "n": 20
+    },
+    "lures": {
+     "strict": 71.3,
+     "lenient": 77.5,
+     "n": 80
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "명시 감정어 받기",
+     "share": 70,
+     "values": 6
+    },
+    "how": {
+     "value": "묘사를 감정 형용사로 이름 붙임",
+     "share": 70,
+     "values": 2
+    },
+    "signal": {
+     "value": "감정어",
+     "share": 50,
+     "values": 5
+    },
+    "lures": {
+     "value": "감정 흐름 극성 뒤집음",
+     "share": 30.6,
+     "values": 9
+    }
+   },
+   "overlap_items": 18,
+   "other_labels": 0,
+   "fails": [
+    "lures 한 값 30.6>15"
+   ],
+   "band": {
+    "18~24": {
+     "items": 19,
+     "must_do_top": [
+      [
+       "명시 감정어 받기",
+       26
+      ],
+      [
+       "대사·감탄에서 감정 읽기",
+       17
+      ],
+      [
+       "행동·신체 묘사로 감정 읽기",
+       14
+      ]
+     ],
+     "lures_top": [
+      [
+       "감정 흐름 극성 뒤집음",
+       49
+      ],
+      [
+       "감정의 대상·계기 없음",
+       43
+      ],
+      [
+       "한 칸이 극성 반대",
+       24
+      ]
+     ]
+    },
+    "35~40": {
+     "items": 1,
+     "must_do_top": [
+      [
+       "명시 감정어 받기",
+       2
+      ]
+     ],
+     "lures_top": [
+      [
+       "한 칸이 극성 반대",
+       3
+      ],
+      [
+       "다른 인물의 감정",
+       2
+      ],
+      [
+       "감정의 대상·계기 없음",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "R-NOTICE": {
+   "items": 41,
+   "agree": {
+    "entry": {
+     "strict": 46.9,
+     "lenient": 46.9,
+     "n": 32
+    },
+    "must_do": {
+     "strict": 92.7,
+     "lenient": 97.6,
+     "n": 41
+    },
+    "how": {
+     "strict": 92.7,
+     "lenient": 95.1,
+     "n": 41
+    },
+    "signal": {
+     "strict": 87.8,
+     "lenient": 92.7,
+     "n": 41
+    },
+    "lures": {
+     "strict": 91.3,
+     "lenient": 92.5,
+     "n": 80
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "일치 항목 원문 짝 찾기",
+     "share": 48.8,
+     "values": 10
+    },
+    "how": {
+     "value": "같은 뜻 그대로 옮김",
+     "share": 37.8,
+     "values": 10
+    },
+    "signal": {
+     "value": "포함·무료·제공 표현",
+     "share": 23.2,
+     "values": 9
+    },
+    "lures": {
+     "value": "날짜·기간·빈도·요일 바꿈",
+     "share": 13.8,
+     "values": 17
+    }
+   },
+   "overlap_items": 26,
+   "other_labels": 2,
+   "fails": [
+    "일치 entry 46.9"
+   ],
+   "band": {
+    "25~28": {
+     "items": 38,
+     "must_do_top": [
+      [
+       "일치 항목 원문 짝 찾기",
+       38
+      ],
+      [
+       "부정 표지 유무 맞대기",
+       16
+      ],
+      [
+       "수량·횟수·기간 맞대기",
+       10
+      ]
+     ],
+     "lures_top": [
+      [
+       "날짜·기간·빈도·요일 바꿈",
+       20
+      ],
+      [
+       "옆 항목 값 끌어옴",
+       16
+      ],
+      [
+       "금지·없음을 허용·있음으로 뒤집음",
+       15
+      ]
+     ]
+    },
+    "29~30": {
+     "items": 2,
+     "must_do_top": [
+      [
+       "일치 항목 원문 짝 찾기",
+       2
+      ],
+      [
+       "수량·횟수·기간 맞대기",
+       2
+      ],
+      [
+       "나머지 선지 항목별 소거",
+       1
+      ]
+     ],
+     "lures_top": [
+      [
+       "필요·유료 조건을 없앰",
+       2
+      ],
+      [
+       "계산·배수·비교 방향 어긋남",
+       2
+      ],
+      [
+       "날짜·기간·빈도·요일 바꿈",
+       2
+      ]
+     ]
+    },
+    "31~34": {
+     "items": 1,
+     "must_do_top": [
+      [
+       "수단·방법 맞대기",
+       2
+      ]
+     ],
+     "lures_top": []
+    }
+   }
+  },
+  "R-ORDER": {
+   "items": 40,
+   "agree": {
+    "entry": {
+     "strict": 63.9,
+     "lenient": 63.9,
+     "n": 36
+    },
+    "must_do": {
+     "strict": 40,
+     "lenient": 100,
+     "n": 40
+    },
+    "how": {
+     "strict": 57.5,
+     "lenient": 77.5,
+     "n": 40
+    },
+    "signal": {
+     "strict": 75,
+     "lenient": 90,
+     "n": 40
+    },
+    "lures": {
+     "strict": 65,
+     "lenient": 71.3,
+     "n": 160
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "지시어 선행사 잇기",
+     "share": 57.5,
+     "values": 11
+    },
+    "how": {
+     "value": "논리 층위 순서로 배열",
+     "share": 33.8,
+     "values": 8
+    },
+    "signal": {
+     "value": "지시어·대명사",
+     "share": 40,
+     "values": 9
+    },
+    "lures": {
+     "value": "개념·사건이 첫 소개보다 앞",
+     "share": 17.5,
+     "values": 14
+    }
+   },
+   "overlap_items": 37,
+   "other_labels": 0,
+   "fails": [
+    "일치 entry 63.9",
+    "일치 lures 71.3",
+    "lures 한 값 17.5>15"
+   ],
+   "band": {
+    "35~40": {
+     "items": 40,
+     "must_do_top": [
+      [
+       "지시어 선행사 잇기",
+       46
+      ],
+      [
+       "앞 끝 내용 이어받기",
+       43
+      ],
+      [
+       "연결사 방향 맞추기",
+       32
+      ]
+     ],
+     "lures_top": [
+      [
+       "개념·사건이 첫 소개보다 앞",
+       56
+      ],
+      [
+       "지시 명사구 대상 없음",
+       55
+      ],
+      [
+       "연결사 받을 내용 없음·방향 충돌",
+       48
+      ]
+     ]
+    }
+   }
+  },
+  "R-PURPOSE": {
+   "items": 19,
+   "agree": {
+    "must_do": {
+     "strict": 63.2,
+     "lenient": 100,
+     "n": 19
+    },
+    "how": {
+     "strict": 68.4,
+     "lenient": 78.9,
+     "n": 19
+    },
+    "signal": {
+     "strict": 78.9,
+     "lenient": 84.2,
+     "n": 19
+    },
+    "lures": {
+     "strict": 46.1,
+     "lenient": 63.2,
+     "n": 76
+    },
+    "entry": {
+     "strict": 86.7,
+     "lenient": 86.7,
+     "n": 15
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "요청 동사구 잡기",
+     "share": 55.3,
+     "values": 6
+    },
+    "how": {
+     "value": "요청·결정 문장을 목적어구로",
+     "share": 52.6,
+     "values": 3
+    },
+    "signal": {
+     "value": "요청 동사",
+     "share": 47.4,
+     "values": 5
+    },
+    "lures": {
+     "value": "낱말만 겹침",
+     "share": 17.1,
+     "values": 13
+    }
+   },
+   "overlap_items": 19,
+   "other_labels": 0,
+   "fails": [
+    "일치 lures 63.2",
+    "lures 한 값 17.1>15"
+   ],
+   "band": {
+    "18~24": {
+     "items": 19,
+     "must_do_top": [
+      [
+       "요청 동사구 잡기",
+       21
+      ],
+      [
+       "알림·결정 선언문 잡기",
+       12
+      ],
+      [
+       "사정·문제 진술 세우기",
+       10
+      ]
+     ],
+     "lures_top": [
+      [
+       "낱말만 겹침",
+       26
+      ],
+      [
+       "통념·상식 끌어옴",
+       18
+      ],
+      [
+       "행위 종류 바꿈",
+       15
+      ]
+     ]
+    }
+   }
+  },
+  "R-REFER": {
+   "items": 5,
+   "agree": {
+    "entry": {
+     "strict": 100,
+     "lenient": 100,
+     "n": 5
+    },
+    "must_do": {
+     "strict": 20,
+     "lenient": 60,
+     "n": 5
+    },
+    "how": {
+     "strict": 60,
+     "lenient": 60,
+     "n": 5
+    },
+    "signal": {
+     "strict": 100,
+     "lenient": 100,
+     "n": 5
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "행위·역할로 인물 가리기",
+     "share": 40,
+     "values": 4
+    },
+    "how": {
+     "value": "같은 꼴 대명사를 역할로만 가름",
+     "share": 30,
+     "values": 4
+    },
+    "signal": {
+     "value": "행위·역할어",
+     "share": 40,
+     "values": 4
+    }
+   },
+   "overlap_items": 4,
+   "other_labels": 0,
+   "fails": [
+    "일치 must_do 60",
+    "일치 how 60"
+   ],
+   "band": {
+    "29~30": {
+     "items": 4,
+     "must_do_top": [
+      [
+       "인용 화자·청자 따라가기",
+       3
+      ],
+      [
+       "행위·역할로 인물 가리기",
+       3
+      ],
+      [
+       "같은 절 주어·소유 따지기",
+       3
+      ]
+     ],
+     "lures_top": []
+    },
+    "25~28": {
+     "items": 1,
+     "must_do_top": [
+      [
+       "행위·역할로 인물 가리기",
+       1
+      ],
+      [
+       "같은 절 주어·소유 따지기",
+       1
+      ]
+     ],
+     "lures_top": []
+    }
+   }
+  },
+  "R-SUMMARY": {
+   "items": 20,
+   "agree": {
+    "must_do": {
+     "strict": 50,
+     "lenient": 95,
+     "n": 20
+    },
+    "how": {
+     "strict": 80,
+     "lenient": 85,
+     "n": 20
+    },
+    "signal": {
+     "strict": 85,
+     "lenient": 90,
+     "n": 20
+    },
+    "lures": {
+     "strict": 47.5,
+     "lenient": 51.3,
+     "n": 80
+    },
+    "entry": {
+     "strict": 86.7,
+     "lenient": 86.7,
+     "n": 15
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "진술 요점 한 낱말로 줄이기",
+     "share": 72.5,
+     "values": 8
+    },
+    "how": {
+     "value": "같은 뜻 다른 낱말",
+     "share": 62.5,
+     "values": 5
+    },
+    "signal": {
+     "value": "핵심 내용어",
+     "share": 47.5,
+     "values": 5
+    },
+    "lures": {
+     "value": "다른 개념·축으로 바꿈",
+     "share": 22.5,
+     "values": 16
+    }
+   },
+   "overlap_items": 19,
+   "other_labels": 0,
+   "fails": [
+    "일치 lures 51.3",
+    "must_do 한 값 72.5>70",
+    "how 한 값 62.5>60",
+    "lures 한 값 22.5>15"
+   ],
+   "band": {
+    "35~40": {
+     "items": 20,
+     "must_do_top": [
+      [
+       "진술 요점 한 낱말로 줄이기",
+       29
+      ],
+      [
+       "핵심어 동의어 맞대기",
+       17
+      ],
+      [
+       "견해·국면 갈래 나눠 대응",
+       7
+      ]
+     ],
+     "lures_top": [
+      [
+       "다른 개념·축으로 바꿈",
+       36
+      ],
+      [
+       "반의어로 바꿈",
+       27
+      ],
+      [
+       "지문 진술과 모순",
+       22
+      ]
+     ]
+    }
+   }
+  },
+  "R-TITLE": {
+   "items": 23,
+   "agree": {
+    "must_do": {
+     "strict": 47.8,
+     "lenient": 87,
+     "n": 23
+    },
+    "how": {
+     "strict": 69.6,
+     "lenient": 73.9,
+     "n": 23
+    },
+    "signal": {
+     "strict": 65.2,
+     "lenient": 65.2,
+     "n": 23
+    },
+    "lures": {
+     "strict": 51.1,
+     "lenient": 66.3,
+     "n": 92
+    },
+    "entry": {
+     "strict": 78.9,
+     "lenient": 78.9,
+     "n": 19
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "주제문 받기",
+     "share": 34.8,
+     "values": 13
+    },
+    "how": {
+     "value": "비유·관용구로 바꿈",
+     "share": 30.4,
+     "values": 7
+    },
+    "signal": {
+     "value": "핵심 내용어",
+     "share": 32.6,
+     "values": 10
+    },
+    "lures": {
+     "value": "지문 소재 + 없는 서술",
+     "share": 14.1,
+     "values": 21
+    }
+   },
+   "overlap_items": 23,
+   "other_labels": 2,
+   "fails": [
+    "일치 how 73.9",
+    "일치 signal 65.2",
+    "일치 lures 66.3"
+   ],
+   "band": {
+    "18~24": {
+     "items": 21,
+     "must_do_top": [
+      [
+       "전환 표지 뒤 필자 입장 받기",
+       15
+      ],
+      [
+       "주제문 받기",
+       15
+      ],
+      [
+       "사례 묶어 일반화",
+       8
+      ]
+     ],
+     "lures_top": [
+      [
+       "지문 소재 + 없는 서술",
+       22
+      ],
+      [
+       "낱말만 겹침",
+       21
+      ],
+      [
+       "논지 방향 뒤집음",
+       20
+      ]
+     ]
+    },
+    "25~28": {
+     "items": 2,
+     "must_do_top": [
+      [
+       "통념 세우고 뒤집기",
+       2
+      ],
+      [
+       "당위·명령 문장 잡기",
+       2
+      ],
+      [
+       "사례 묶어 일반화",
+       2
+      ]
+     ],
+     "lures_top": [
+      [
+       "지문 소재 + 없는 서술",
+       4
+      ],
+      [
+       "옆 화제",
+       3
+      ],
+      [
+       "예시·세부를 요지로 올림",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "R-TOPIC": {
+   "items": 22,
+   "agree": {
+    "entry": {
+     "strict": 73.7,
+     "lenient": 73.7,
+     "n": 19
+    },
+    "must_do": {
+     "strict": 45.5,
+     "lenient": 86.4,
+     "n": 22
+    },
+    "how": {
+     "strict": 68.2,
+     "lenient": 77.3,
+     "n": 22
+    },
+    "signal": {
+     "strict": 90.9,
+     "lenient": 90.9,
+     "n": 22
+    },
+    "lures": {
+     "strict": 45.5,
+     "lenient": 63.6,
+     "n": 88
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "전환 표지 뒤 필자 입장 받기",
+     "share": 29.5,
+     "values": 13
+    },
+    "how": {
+     "value": "같은 뜻 다른 낱말",
+     "share": 34.1,
+     "values": 5
+    },
+    "signal": {
+     "value": "핵심 내용어",
+     "share": 31.8,
+     "values": 8
+    },
+    "lures": {
+     "value": "낱말만 겹침",
+     "share": 13.1,
+     "values": 21
+    }
+   },
+   "overlap_items": 22,
+   "other_labels": 0,
+   "fails": [
+    "일치 entry 73.7",
+    "일치 lures 63.6"
+   ],
+   "band": {
+    "18~24": {
+     "items": 21,
+     "must_do_top": [
+      [
+       "전환 표지 뒤 필자 입장 받기",
+       13
+      ],
+      [
+       "주제문 받기",
+       12
+      ],
+      [
+       "사례 묶어 일반화",
+       8
+      ]
+     ],
+     "lures_top": [
+      [
+       "낱말만 겹침",
+       20
+      ],
+      [
+       "옆 화제",
+       20
+      ],
+      [
+       "지문 소재 + 없는 서술",
+       18
+      ]
+     ]
+    },
+    "25~28": {
+     "items": 1,
+     "must_do_top": [
+      [
+       "당위·명령 문장 잡기",
+       2
+      ]
+     ],
+     "lures_top": [
+      [
+       "낱말만 겹침",
+       3
+      ],
+      [
+       "예시·세부를 요지로 올림",
+       2
+      ],
+      [
+       "도입·배경을 요지로 올림",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "R-VOCAB": {
+   "items": 21,
+   "agree": {
+    "entry": {
+     "strict": 76.9,
+     "lenient": 76.9,
+     "n": 13
+    },
+    "must_do": {
+     "strict": 38.1,
+     "lenient": 90.5,
+     "n": 21
+    },
+    "how": {
+     "strict": 85.7,
+     "lenient": 85.7,
+     "n": 21
+    },
+    "signal": {
+     "strict": 71.4,
+     "lenient": 90.5,
+     "n": 21
+    },
+    "lures": {
+     "strict": 62.5,
+     "lenient": 70.8,
+     "n": 24
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "인접 진술에 방향 맞추기",
+     "share": 71.4,
+     "values": 10
+    },
+    "how": {
+     "value": "행위 동사 방향 뒤집음",
+     "share": 35.7,
+     "values": 7
+    },
+    "signal": {
+     "value": "극성 내용어",
+     "share": 45.2,
+     "values": 7
+    },
+    "lures": {
+     "value": "앞뒤 사실과 극성 반대",
+     "share": 51.1,
+     "values": 6
+    }
+   },
+   "overlap_items": 17,
+   "other_labels": 1,
+   "fails": [
+    "일치 lures 70.8",
+    "must_do 한 값 71.4>70",
+    "lures 한 값 51.1>15"
+   ],
+   "band": {
+    "29~30": {
+     "items": 19,
+     "must_do_top": [
+      [
+       "인접 진술에 방향 맞추기",
+       28
+      ],
+      [
+       "글 흐름 축 잡기",
+       14
+      ],
+      [
+       "대조 짝 한쪽 받기",
+       5
+      ]
+     ],
+     "lures_top": [
+      [
+       "앞뒤 사실과 극성 반대",
+       18
+      ],
+      [
+       "뜻이 다른 관계어",
+       10
+      ],
+      [
+       "연결사·조건 표지와 충돌",
+       6
+      ]
+     ]
+    },
+    "25~28": {
+     "items": 2,
+     "must_do_top": [
+      [
+       "인접 진술에 방향 맞추기",
+       2
+      ],
+      [
+       "지시어 선행사 잇기",
+       2
+      ],
+      [
+       "짝 구문 맞추기",
+       2
+      ]
+     ],
+     "lures_top": [
+      [
+       "앞뒤 사실과 극성 반대",
+       6
+      ],
+      [
+       "뜻이 다른 관계어",
+       1
+      ],
+      [
+       "병렬·대조 짝 깨짐",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "X-BLANK": {
+   "items": 5,
+   "agree": {
+    "entry": {
+     "strict": 50,
+     "lenient": 100,
+     "n": 4
+    },
+    "must_do": {
+     "strict": 60,
+     "lenient": 100,
+     "n": 5
+    },
+    "how": {
+     "strict": 80,
+     "lenient": 80,
+     "n": 5
+    },
+    "signal": {
+     "strict": 80,
+     "lenient": 80,
+     "n": 5
+    },
+    "lures": {
+     "strict": 65,
+     "lenient": 70,
+     "n": 20
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "떨어진 진술을 빈칸에 대응시키기",
+     "share": 70,
+     "values": 6
+    },
+    "how": {
+     "value": "여러 표현 한 말로 압축",
+     "share": 50,
+     "values": 4
+    },
+    "signal": {
+     "value": "첨가·예시·재진술 연결사",
+     "share": 40,
+     "values": 4
+    },
+    "lures": {
+     "value": "다른 개념·축으로 바꿈",
+     "share": 22.5,
+     "values": 10
+    }
+   },
+   "overlap_items": 5,
+   "other_labels": 0,
+   "fails": [
+    "일치 lures 70",
+    "lures 한 값 22.5>15"
+   ],
+   "band": {
+    "41~45": {
+     "items": 5,
+     "must_do_top": [
+      [
+       "떨어진 진술을 빈칸에 대응시키기",
+       7
+      ],
+      [
+       "빈칸 앞뒤 구문 틀 맞추기",
+       5
+      ],
+      [
+       "연결사 방향 맞추기",
+       4
+      ]
+     ],
+     "lures_top": [
+      [
+       "다른 개념·축으로 바꿈",
+       9
+      ],
+      [
+       "논지 방향 뒤집음",
+       7
+      ],
+      [
+       "부정어와 결합해 뜻 뒤집힘",
+       5
+      ]
+     ]
+    }
+   }
+  },
+  "X-FACT": {
+   "items": 21,
+   "agree": {
+    "entry": {
+     "strict": 68.4,
+     "lenient": 68.4,
+     "n": 19
+    },
+    "must_do": {
+     "strict": 85.7,
+     "lenient": 90.5,
+     "n": 21
+    },
+    "how": {
+     "strict": 90.5,
+     "lenient": 90.5,
+     "n": 21
+    },
+    "signal": {
+     "strict": 90.5,
+     "lenient": 90.5,
+     "n": 21
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "부정 표지 유무 맞대기",
+     "share": 26.2,
+     "values": 9
+    },
+    "how": {
+     "value": "부정 표지 지우기·얹기",
+     "share": 26.2,
+     "values": 8
+    },
+    "signal": {
+     "value": "상태·감정·평가 내용어",
+     "share": 28.6,
+     "values": 11
+    }
+   },
+   "overlap_items": 11,
+   "other_labels": 1,
+   "fails": [
+    "일치 entry 68.4"
+   ],
+   "band": {
+    "41~45": {
+     "items": 21,
+     "must_do_top": [
+      [
+       "부정 표지 유무 맞대기",
+       11
+      ],
+      [
+       "실제 일과 바람·생각·겉모습 가르기",
+       7
+      ],
+      [
+       "행위자·동행 확인",
+       7
+      ]
+     ],
+     "lures_top": []
+    }
+   }
+  },
+  "X-ORDER": {
+   "items": 20,
+   "agree": {
+    "entry": {
+     "strict": 100,
+     "lenient": 100,
+     "n": 20
+    },
+    "must_do": {
+     "strict": 50,
+     "lenient": 95,
+     "n": 20
+    },
+    "how": {
+     "strict": 65,
+     "lenient": 90,
+     "n": 20
+    },
+    "signal": {
+     "strict": 70,
+     "lenient": 80,
+     "n": 20
+    },
+    "lures": {
+     "strict": 58.8,
+     "lenient": 66.3,
+     "n": 80
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "사건 뒤따름 잇기",
+     "share": 80,
+     "values": 7
+    },
+    "how": {
+     "value": "사건 뒤따름으로 배열",
+     "share": 47.5,
+     "values": 4
+    },
+    "signal": {
+     "value": "시간·순서 표현",
+     "share": 45,
+     "values": 8
+    },
+    "lures": {
+     "value": "계기보다 반응이 앞",
+     "share": 32.5,
+     "values": 11
+    }
+   },
+   "overlap_items": 18,
+   "other_labels": 0,
+   "fails": [
+    "일치 lures 66.3",
+    "must_do 한 값 80>70",
+    "lures 한 값 32.5>15"
+   ],
+   "band": {
+    "41~45": {
+     "items": 20,
+     "must_do_top": [
+      [
+       "사건 뒤따름 잇기",
+       32
+      ],
+      [
+       "시간·장소 표지 따라가기",
+       20
+      ],
+      [
+       "앞 끝 내용 이어받기",
+       17
+      ]
+     ],
+     "lures_top": [
+      [
+       "계기보다 반응이 앞",
+       52
+      ],
+      [
+       "진행 단계 거꾸로",
+       29
+      ],
+      [
+       "응답이 질문보다 앞",
+       18
+      ]
+     ]
+    }
+   }
+  },
+  "X-REFER": {
+   "items": 20,
+   "agree": {
+    "entry": {
+     "strict": 100,
+     "lenient": 100,
+     "n": 20
+    },
+    "must_do": {
+     "strict": 70,
+     "lenient": 80,
+     "n": 20
+    },
+    "how": {
+     "strict": 75,
+     "lenient": 75,
+     "n": 20
+    },
+    "signal": {
+     "strict": 95,
+     "lenient": 95,
+     "n": 20
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "행위·역할로 인물 가리기",
+     "share": 40,
+     "values": 4
+    },
+    "how": {
+     "value": "같은 꼴 대명사를 역할로만 가름",
+     "share": 35,
+     "values": 4
+    },
+    "signal": {
+     "value": "인물 명사구",
+     "share": 47.5,
+     "values": 4
+    }
+   },
+   "overlap_items": 6,
+   "other_labels": 0,
+   "fails": [],
+   "band": {
+    "41~45": {
+     "items": 20,
+     "must_do_top": [
+      [
+       "행위·역할로 인물 가리기",
+       16
+      ],
+      [
+       "인용 화자·청자 따라가기",
+       15
+      ],
+      [
+       "직전 문장 인물 받기",
+       8
+      ]
+     ],
+     "lures_top": []
+    }
+   }
+  },
+  "X-TITLE": {
+   "items": 20,
+   "agree": {
+    "entry": {
+     "strict": 75,
+     "lenient": 75,
+     "n": 12
+    },
+    "must_do": {
+     "strict": 35,
+     "lenient": 85,
+     "n": 20
+    },
+    "how": {
+     "strict": 80,
+     "lenient": 90,
+     "n": 20
+    },
+    "signal": {
+     "strict": 55,
+     "lenient": 55,
+     "n": 20
+    },
+    "lures": {
+     "strict": 51.3,
+     "lenient": 65,
+     "n": 80
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "주제문 받기",
+     "share": 40,
+     "values": 13
+    },
+    "how": {
+     "value": "여러 문장 합쳐 추론",
+     "share": 32.5,
+     "values": 8
+    },
+    "signal": {
+     "value": "핵심 내용어",
+     "share": 57.5,
+     "values": 7
+    },
+    "lures": {
+     "value": "예시·세부를 요지로 올림",
+     "share": 26.9,
+     "values": 19
+    }
+   },
+   "overlap_items": 20,
+   "other_labels": 1,
+   "fails": [
+    "일치 signal 55",
+    "일치 lures 65",
+    "lures 한 값 26.9>15"
+   ],
+   "band": {
+    "41~45": {
+     "items": 20,
+     "must_do_top": [
+      [
+       "주제문 받기",
+       16
+      ],
+      [
+       "사례 묶어 일반화",
+       15
+      ],
+      [
+       "반복 핵심어 모으기",
+       11
+      ]
+     ],
+     "lures_top": [
+      [
+       "예시·세부를 요지로 올림",
+       43
+      ],
+      [
+       "지문 소재 + 없는 서술",
+       18
+      ],
+      [
+       "논지 방향 뒤집음",
+       16
+      ]
+     ]
+    }
+   }
+  },
+  "X-VOCAB": {
+   "items": 15,
+   "agree": {
+    "entry": {
+     "strict": 66.7,
+     "lenient": 66.7,
+     "n": 12
+    },
+    "must_do": {
+     "strict": 40,
+     "lenient": 86.7,
+     "n": 15
+    },
+    "how": {
+     "strict": 100,
+     "lenient": 100,
+     "n": 15
+    },
+    "signal": {
+     "strict": 66.7,
+     "lenient": 80,
+     "n": 15
+    }
+   },
+   "top": {
+    "must_do": {
+     "value": "인접 진술에 방향 맞추기",
+     "share": 70,
+     "values": 7
+    },
+    "how": {
+     "value": "정도·크기 낱말 뒤집음",
+     "share": 33.3,
+     "values": 5
+    },
+    "signal": {
+     "value": "극성 내용어",
+     "share": 40,
+     "values": 8
+    }
+   },
+   "overlap_items": 11,
+   "other_labels": 0,
+   "fails": [
+    "일치 entry 66.7"
+   ],
+   "band": {
+    "41~45": {
+     "items": 15,
+     "must_do_top": [
+      [
+       "인접 진술에 방향 맞추기",
+       21
+      ],
+      [
+       "원인·결과 고리 잇기",
+       7
+      ],
+      [
+       "글 흐름 축 잡기",
+       3
+      ]
+     ],
+     "lures_top": []
+    }
+   }
+  }
+ },
+ "leak_compare": {
+  "exams": [
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2014A",
+   "2014B"
+  ],
+  "leaky_label0_agree": 75.4,
+  "clean_agree": 75.1
+ },
+ "summary": {
+  "types": 25,
+  "pass": [
+   "R-GRAMMAR",
+   "X-REFER"
+  ],
+  "fail": {
+   "R-BLANK": [
+    "일치 how 60.2",
+    "일치 signal 69.9",
+    "일치 lures 59",
+    "일치 entry 58.8",
+    "lures 한 값 19.9>15"
+   ],
+   "R-BLANK2": [
+    "일치 how 66.7",
+    "일치 signal 66.7",
+    "must_do 한 값 100>70",
+    "lures 한 값 25>15"
+   ],
+   "R-CHART": [
+    "일치 entry 0",
+    "일치 must_do 66.7",
+    "일치 how 66.7",
+    "일치 signal 66.7"
+   ],
+   "R-CLAIM": [
+    "일치 lures 69.1",
+    "lures 한 값 17.6>15"
+   ],
+   "R-FACT": [
+    "일치 entry 66.7"
+   ],
+   "R-GIST": [
+    "일치 entry 72.2",
+    "일치 lures 63.8"
+   ],
+   "R-IMPLY": [
+    "일치 signal 40",
+    "일치 lures 56.7",
+    "일치 entry 70",
+    "lures 한 값 16.7>15"
+   ],
+   "R-INSERT": [
+    "일치 lures 55"
+   ],
+   "R-IRRELEVANT": [
+    "lures 한 값 18.1>15"
+   ],
+   "R-MOOD": [
+    "lures 한 값 30.6>15"
+   ],
+   "R-NOTICE": [
+    "일치 entry 46.9"
+   ],
+   "R-ORDER": [
+    "일치 entry 63.9",
+    "일치 lures 71.3",
+    "lures 한 값 17.5>15"
+   ],
+   "R-PURPOSE": [
+    "일치 lures 63.2",
+    "lures 한 값 17.1>15"
+   ],
+   "R-REFER": [
+    "일치 must_do 60",
+    "일치 how 60"
+   ],
+   "R-SUMMARY": [
+    "일치 lures 51.3",
+    "must_do 한 값 72.5>70",
+    "how 한 값 62.5>60",
+    "lures 한 값 22.5>15"
+   ],
+   "R-TITLE": [
+    "일치 how 73.9",
+    "일치 signal 65.2",
+    "일치 lures 66.3"
+   ],
+   "R-TOPIC": [
+    "일치 entry 73.7",
+    "일치 lures 63.6"
+   ],
+   "R-VOCAB": [
+    "일치 lures 70.8",
+    "must_do 한 값 71.4>70",
+    "lures 한 값 51.1>15"
+   ],
+   "X-BLANK": [
+    "일치 lures 70",
+    "lures 한 값 22.5>15"
+   ],
+   "X-FACT": [
+    "일치 entry 68.4"
+   ],
+   "X-ORDER": [
+    "일치 lures 66.3",
+    "must_do 한 값 80>70",
+    "lures 한 값 32.5>15"
+   ],
+   "X-TITLE": [
+    "일치 signal 55",
+    "일치 lures 65",
+    "lures 한 값 26.9>15"
+   ],
+   "X-VOCAB": [
+    "일치 entry 66.7"
+   ]
+  }
+ }
+}

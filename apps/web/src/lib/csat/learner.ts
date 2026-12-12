@@ -19,6 +19,7 @@ import { examFilter, inScope as inScopeId, KICE_SCOPE, reportKey, SCOPES, type C
 import { pagedSelect, pagedSelectIn } from '@/lib/supabase/paged-select'
 import { learnerText } from './learner-text'
 import { capQuoteWords, QUOTE_WORD_CAP } from './quote-display'
+import { analysisWithOverlay, typeReportWithOverlay } from './method/overlay'
 export { capQuoteWords, QUOTE_WORD_CAP } from './quote-display'
 
 /**
@@ -207,7 +208,9 @@ export async function loadCsatTypeDetail(typeId: string, scope: CsatScope = KICE
   const t = typeRes.data as { id: string; name: string } | null
   if (!t) return { detail: null, error: null }
 
-  const rep = repRes.data as ReportRow | null
+  // 분석 overlay(M5) — 평가원 보고의 함정 이름을 원장 오답 갈래로 덮어 읽는다
+  const repRaw = repRes.data as ReportRow | null
+  const rep = repRaw ? typeReportWithOverlay(typeId, repRaw, rk) : null
   if (!rep) {
     return {
       detail: {
@@ -615,7 +618,9 @@ export async function loadCsatItemExplain(
   ])
   const rep = ((repRes.data ?? []) as { procedure_steps: unknown; n_analyzed: number | null }[])[0] ?? null
 
-  const a = ((aRes.data ?? [])[0] ?? null) as AnalysisRow | null
+  // 분석 overlay(M5) — 고친 칸이 있으면 덮어 읽는다(원본 행은 그대로)
+  const aRaw = ((aRes.data ?? [])[0] ?? null) as AnalysisRow | null
+  const a = aRaw ? analysisWithOverlay(it.id, aRaw) : null
   const chs = a?.choice_analysis ?? []
   const correct = chs.find((c) => c.verdict === 'correct') ?? null
 

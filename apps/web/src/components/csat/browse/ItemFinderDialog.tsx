@@ -43,7 +43,7 @@ import {
   type FinderVerify,
   type FinderReturnContext,
 } from '@/lib/csat/item-finder'
-import { RECENT_FROM } from '@/lib/csat/trap-atlas'
+import { RECENT_FROM } from '@/lib/csat/trap-atlas-core'
 import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
 import { useFocusTrap } from '@/lib/ui/use-focus-trap'
 

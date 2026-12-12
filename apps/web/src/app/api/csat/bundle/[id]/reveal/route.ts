@@ -12,6 +12,7 @@ import { NextResponse } from 'next/server'
 import { canRevealItem, revealHeldResponse } from '@/lib/csat/embargo-gate'
 import { bundleItemOf, contrastRevealOf, hasAnswerExposure, itemRevealOf, studyItemIds } from '@/lib/csat/bundles/load'
 import { bundleFail, bundleRouteContext, NO_STORE } from '@/lib/csat/bundles/route-gate'
+import { lureBundleOf } from '@/lib/csat/method/reveal-ledger'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -35,5 +36,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (!(await hasAnswerExposure(ctx.db, ctx.userId, [ref.id]))) return bundleFail(403, '판단을 확정하거나 해설 보기를 고른 뒤에 열려요')
   const reveal = itemRevealOf(ctx.def, ref.id)
   if (!reveal) return bundleFail(404, '이 문항의 묶음 자료가 없어요')
-  return NextResponse.json({ ok: true, reveal }, { headers: NO_STORE })
+  // 공개 뒤 원장 묶음(오답 물음 · 통념 · 갈래 이름표 · 한 줄) — 판단 전 클라이언트 조각에는 싣지 않는다(#16 A)
+  return NextResponse.json({ ok: true, reveal: { ...reveal, ledger: lureBundleOf(ctx.def.typeId) } }, { headers: NO_STORE })
 }

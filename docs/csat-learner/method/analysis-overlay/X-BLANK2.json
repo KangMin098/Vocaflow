@@ -1,0 +1,107 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2017#42",
+   "field": "design_intent",
+   "value": "물리학자의 「초」를 정확하다고 규정한 뒤 however 로 심리적 시간을 서투른 작업이라 뒤집어, 첫째 칸에 정확함의 반대 쪽을 비웠다. 둘째 칸은 체감 간격을 tempo 정의에 대응시켜야 정해지게 하고, 한 칸만 맞는 쌍을 섞었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK2"
+  },
+  {
+   "item_id": "2017#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫째 칸 앞뒤를 보고 however 앞뒤가 반대쪽임을 가른다 — 물리학자의 초는 정확하고 심리적 시계는 서투르다.",
+     "on_fail": "however 앞 문단의 평가어를 찾아 그 반대말을 칸에 미리 정한다."
+    },
+    {
+     "step": "두 문단의 같은 뜻 문장을 찾아 둘째 칸에 맞댄다 — 실제 간격 5초, 첫 타자의 체감 간격 4초를 tempo(사건의 속도) 정의로 옮긴다.",
+     "on_fail": "숫자가 안 보이면 칸 문장의 「다시 말해」가 가리키는 앞 문장을 근거로 삼는다."
+    },
+    {
+     "step": "두 칸 쌍을 넣어 두 칸 모두 앞 말을 받는지 가른다. 늘려 잡은 쪽과 줄여 잡은 쪽을 바꿔 붙이지 않았는지 확인한다.",
+     "on_fail": "남은 쌍의 첫째 칸이 두 방향 오차를 모두 담는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK2"
+  },
+  {
+   "item_id": "2017#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "둘째 칸이 맞아, 첫째 칸 「늦어진」을 대충 확인하고 고르게 된다.",
+     "how_to_reject": "선지 쌍의 첫째 칸도 그 칸 관계에 맞는가 — 두 타자의 오차가 짧게·길게 양쪽으로 갈려 한 방향만 뜻하는 말은 맞지 않는다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "첫째 칸 「내부의」는 빈칸 옆 심리적 시계를 바꿔 말한 듯하고, 둘째 칸 slower 도 지문 낱말이다.",
+     "how_to_reject": "선지 쌍의 둘째 칸도 그 칸 관계에 맞는가 — 체감 간격 4초는 실제보다 잦으므로 tempo 는 빠르다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문단의 「정확하고 모호하지 않다」가 강한 인상을 남겨 그 평가어를 옮겨 쓰게 된다.",
+     "how_to_reject": "선지를 넣어 읽으면 결론 방향과 같은 쪽인가 — however 뒤 주어는 심리적 시계이고 서투른 작업이라 했으므로 반대쪽이다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "(A)는 대비가 확정한다 — 3번 문장이 물리학자의 초를 'precise and unambiguous' 라 못 박고 4번 문장이 however 로 심리적 시간을 'a considerably clumsier operation' 이라 뒤집으며, 빈칸이 수식하는 명사가 'psychological clock' 이므로 (A)에는 precise 의 반대인 imprecise 가 들어간다. (B)는 수치가 확정한다 — 'The balls are thrown every 5 seconds' 인데 'the first person has experienced baseballs approaching every four seconds' 이고, 2번 문장이 'tempo as the speed of events' 로 정의했으므로 체감 간격 4초는 실제 5초보다 잦다 = faster. 두 근거가 각각 (A)·(B)를 따로 확정하고 그 교차점이 이 선지다.",
+     "confirmed_at": {
+      "note": "(A)는 3·4번의 평가어 대비에서, (B)는 9·13번의 수치와 2번의 tempo 정의에서 나온다. 두 빈칸의 근거가 서로 다른 자리라 한쪽만 풀면 확정되지 않는다 (내부 기록: passage 끝의 '(A) (B) (A) (B)' 는 선지 머리글 잔재로 지문 문장이 아니며 근거로 쓰지 않았다)",
+      "sentence_index": [
+       2,
+       3,
+       4,
+       9,
+       13
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "심리적 시간은 신비롭다는 통념이 첫째 칸에 들어맞아 보인다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인가 — 지문은 심리적 시계를 40초·60초로 계량하며 신비로 두지 않고, 둘째 칸도 어긋난다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK2"
+  },
+  {
+   "item_id": "type-report:X-BLANK2",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 1,
+     "signature": "두 칸 중 한 칸만 맞는 쌍이다. 표본이 한 문항이라 되풀이되는지는 확인되지 않았다."
+    },
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 1,
+     "signature": "빈칸 바로 옆 낱말의 같은 뜻 말을 칸에 넣은 쌍이다. 표본이 한 문항이다."
+    },
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 1,
+     "signature": "맞선 쪽의 평가어를 그대로 옮겨 방향을 뒤집은 쌍이다. 표본이 한 문항이다."
+    },
+    {
+     "trap": "지문 밖에서 끌어오기",
+     "count": 1,
+     "signature": "화제에 어울리는 통념어를 넣은 쌍이다. 표본이 한 문항이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK2"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{"exam":"M2309","mode":"light (judge-brief2), delivery not scored per caller","sampled":["M2309#18","M2309#26","M2309#31"],
+"scores":{
+"M2309#18":{"deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"R-PURPOSE 조건 밖. 한 일·바랄 일 가르기 → 진짜 부탁 찾기(흩어진 응원 묶기). 끝은 takeaway.line(조건 분기 끝맺음은 별도 수정 중, 미판정). open 누설 없음."},
+"M2309#26":{"deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"R-FACT. 맞댈 짝 고르기 → 쪼개서 하나씩 대기, 끝 takeaway.line. open 은 학교·연도 찾기 방법만, 답 방향 없음."},
+"M2309#31":{"deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"R-BLANK. 지난 지적('동물 굴') 수정 확인 → '동물 영역'. 남은 '동굴'은 사람 거처 예(지문 일치). 같은 뜻 문장 찾기 → 예들을 묶어 올리기 → 중심 생각 쪽 정하기, 끝 core+but."}},
+"means":{"deliver":null,"transfer":4.0},"pass":true,"failing_fragments":[]}

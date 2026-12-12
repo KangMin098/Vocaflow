@@ -4,6 +4,7 @@
 // 관리자 화면은 코드와 이름을 함께 보여 준다.
 
 import type { AttributeCode, HabitFlag, TrapFamily } from './engine/types'
+import { lureBranchOf } from '../method/lure-names'
 
 export const ATTRIBUTE_NAME: Record<AttributeCode, { admin: string; learner: string }> = {
   A1: { admin: '어휘', learner: '단어 뜻 파악' },
@@ -17,16 +18,17 @@ export const ATTRIBUTE_NAME: Record<AttributeCode, { admin: string; learner: str
   A9: { admin: '속도', learner: '긴 글을 시간 안에 읽기' },
 }
 
+/** 함정 이름(admin)은 원장 오답 갈래 한 벌(`method/lure-names`) — 진단 C 코드는 내부 키로만 남는다. */
 export const TRAP_FAMILY_NAME: Record<TrapFamily, { admin: string; learner: string }> = {
-  C1: { admin: '단어 재활용', learner: '본문 단어를 그대로 가져온 선지에 끌려요' },
-  C2: { admin: '핵심 아님', learner: '맞는 말이지만 핵심이 아닌 선지를 골라요' },
-  C3: { admin: '부분→전체', learner: '일부만 맞는 선지를 전체로 받아들여요' },
-  C4: { admin: '인과 전도', learner: '원인과 결과를 뒤집은 선지에 끌려요' },
-  C5: { admin: '대상·범위·강도 변형', learner: '대상이나 범위를 슬쩍 바꾼 선지를 놓쳐요' },
-  C6: { admin: '방향 반대', learner: '본문과 반대로 말하는 선지를 골라요' },
-  C7: { admin: '상식 개입', learner: '본문 대신 상식으로 판단해요' },
-  C8: { admin: '비유 선지', learner: '비유적 표현을 글자 그대로 읽어요' },
-  C9: { admin: '글 구조 단서', learner: '지시어·연결어 같은 글 구조 단서를 놓쳐요' },
+  C1: { admin: lureBranchOf('diagnosis', 'C1') ?? '기타', learner: '본문 단어를 그대로 가져온 선지에 끌려요' },
+  C2: { admin: lureBranchOf('diagnosis', 'C2') ?? '기타', learner: '맞는 말이지만 핵심이 아닌 선지를 골라요' },
+  C3: { admin: lureBranchOf('diagnosis', 'C3') ?? '기타', learner: '일부만 맞는 선지를 전체로 받아들여요' },
+  C4: { admin: lureBranchOf('diagnosis', 'C4') ?? '기타', learner: '원인과 결과를 뒤집은 선지에 끌려요' },
+  C5: { admin: lureBranchOf('diagnosis', 'C5') ?? '기타', learner: '대상이나 범위를 슬쩍 바꾼 선지를 놓쳐요' },
+  C6: { admin: lureBranchOf('diagnosis', 'C6') ?? '기타', learner: '본문과 반대로 말하는 선지를 골라요' },
+  C7: { admin: lureBranchOf('diagnosis', 'C7') ?? '기타', learner: '본문 대신 상식으로 판단해요' },
+  C8: { admin: lureBranchOf('diagnosis', 'C8') ?? '기타', learner: '비유적 표현을 글자 그대로 읽어요' },
+  C9: { admin: lureBranchOf('diagnosis', 'C9') ?? '기타', learner: '지시어·연결어 같은 글 구조 단서를 놓쳐요' },
 }
 
 export const HABIT_TEXT: Record<HabitFlag['code'], { admin: string; learner: string }> = {

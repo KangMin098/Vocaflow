@@ -1,0 +1,213 @@
+{
+  "name": "../bundle-drain/fast/2017",
+  "items": [
+    {
+      "id": "2017#25",
+      "type_id": "R-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "bb780df0-7b28-4c03-bace-4da87c9d8719",
+        "version": 5,
+        "passage_sha": "93c53a666e60"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "Miloš Forman에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Even though he won many Academy Awards, Miloš Forman was not a U.S. born filmmaker."
+        },
+        {
+          "k": 1,
+          "text": "Forman grew up in a small town near Prague."
+        },
+        {
+          "k": 2,
+          "text": "Orphaned when his parents died during World War II, he was raised by his relatives."
+        },
+        {
+          "k": 3,
+          "text": "In the 1950s, Forman studied film at the film school of the University of Prague."
+        },
+        {
+          "k": 4,
+          "text": "Throughout the late 1950s and early 1960s, Forman acted as either writer or assistant director on several films."
+        },
+        {
+          "k": 5,
+          "text": "Later, he emigrated to the U.S. and continued to make films."
+        },
+        {
+          "k": 6,
+          "text": "In 1975, he directed One Flew over the Cuckoo’s Nest, which became only the second film in history to win Oscars in all the five major categories."
+        },
+        {
+          "k": 7,
+          "text": "Afterward, the movie Amadeus, a celebration of the genius of Mozart, which he also directed, swept eight Oscars including one for best director."
+        },
+        {
+          "k": 8,
+          "text": "With Jan Novák, Forman wrote his autobiography, Turnaround: A Memoir, which was published in 1994."
+        }
+      ],
+      "choices": [
+        "Prague 근교의 작은 마을에서 성장했다.",
+        "Prague 대학교에서 영화를 공부했다.",
+        "미국으로 이주한 후에도 계속 영화를 만들었다.",
+        "영화 Amadeus로 오스카 최고 감독상을 수상했다.",
+        "Turnaround: A Memoir를 단독으로 집필했다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          9
+        ],
+        "quote": "With Jan Novák, Forman wrote his autobiography, Turnaround: A Memoir, which was published in 1994.",
+        "reasoning": "[9]는 Forman 이 Jan Novák 과 함께(With Jan Novák) 자서전을 썼다고 쓴다. 선지는 단독으로 썼다고 하므로 행위자 수가 달라진다."
+      },
+      "design_intent": "[9]의 책 제목과 집필 행위는 선지에 그대로 두고 문두 With Jan Novák(공저자)를 「단독으로」로 바꿨다. 문장 앞에 놓인 전치사구를 건너뛰고 주어·동사만 읽는지 가르는 설계다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              2
+            ]
+          },
+          "how_to_reject": "[2] 'Forman grew up in a small town near Prague' 가 'Prague 근교의 작은 마을에서 성장했다' 와 대응한다(near = 근교). 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              4
+            ]
+          },
+          "how_to_reject": "[4] 'studied film at the film school of the University of Prague' 가 'Prague 대학교에서 영화를 공부했다' 와 대응한다. 선지가 film school 을 생략했어도 대학교 안의 학교라 내용이 맞아 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              6
+            ]
+          },
+          "how_to_reject": "[6] 'he emigrated to the U.S. and continued to make films' 가 '미국으로 이주한 후에도 계속 영화를 만들었다' 와 대응한다. 일치하므로 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              8
+            ]
+          },
+          "how_to_reject": "[8] 'the movie Amadeus … swept eight Oscars including one for best director' 와 같은 문장의 'which he also directed' 가 선지의 '영화 Amadeus로 오스카 최고 감독상을 수상했다' 를 뒷받침한다. 맞아서 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "[9]의 'Forman wrote his autobiography, Turnaround: A Memoir' 는 선지의 'Turnaround: A Memoir를 … 집필했다' 와 맞지만, 문두 'With Jan Novák' 는 선지의 '단독으로' 와 어긋난다. 바뀐 성분은 공동 행위자 한 자리다.",
+          "confirmed_at": {
+            "note": "[9] 한 문장에서 바뀐 성분이 확정된다",
+            "sentence_index": [
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2017#26",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "9ae25f33-9585-456f-a4f2-e4685038b811",
+        "version": 5,
+        "passage_sha": "b9832dcd09a1"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "Fremont Art College’s 7th Annual Art Exhibition에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Fremont Art Collegeʼs 7th Annual ART EXHIBITION November 21 － 27 3rd Floor Gallery in the Student Union Hours: 10:00 a.m. － 5:00 p.m."
+        },
+        {
+          "k": 1,
+          "text": "(Monday － Friday) 11:00 a.m. － 3:00 p.m."
+        },
+        {
+          "k": 2,
+          "text": "(Saturday & Sunday) ∙ Fremont Art College will be hosting its 7th Annual Art Exhibition for one week. ∙ Paintings, ceramic works, and photographs submitted by students will be exhibited."
+        },
+        {
+          "k": 3,
+          "text": "All exhibits are for sale, and all money raised will be donated to charity. ∙ The exhibition is free to all. ∙ Taking photos is allowed inside the exhibition hall. ∙ Free snacks will be available at the cafeteria."
+        },
+        {
+          "k": 4,
+          "text": "For more information, please visit our website at www.fremontart.edu."
+        }
+      ],
+      "choices": [
+        "개장 시간은 주중과 주말이 다르다.",
+        "학생들이 출품한 사진이 전시될 예정이다.",
+        "모든 전시품은 판매되지 않는다.",
+        "전시회장 내에서 사진 촬영이 허용된다.",
+        "카페테리아에서 간식이 무료로 제공될 것이다."
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          4
+        ],
+        "quote": "All exhibits are for sale, and all money raised will be donated to charity.",
+        "reasoning": "are for sale 이 모든 전시품의 판매를 긍정한다. 선지 ③의 「판매되지 않는다」는 극성이 반대다. free to all 은 입장료 이야기라 판매 여부와 다른 항목이다."
+      },
+      "design_intent": "안내 항목 All exhibits are for sale 에서 「모든 전시품」은 선지에 그대로 두고 판매를 비판매로 뒤집었다. 같은 줄 뒤의 donated to charity 와 The exhibition is free to all 의 free 가 「돈을 받지 않는 행사」라는 인상을 만들어 판매되지 않는다는 쪽으로 기울게 놓여 있다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "1번 문장 끝 Hours: 10:00 a.m. － 5:00 p.m. 뒤에 2번 문장 (Monday － Friday) 가 붙어 주중 시간이고, 2번 문장의 11:00 a.m. － 3:00 p.m. 뒤에 3번 문장 (Saturday & Sunday) 가 붙어 주말 시간이다. 두 시간이 달라 맞는 진술이다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장 Paintings, ceramic works, and photographs submitted by students will be exhibited 에서 submitted by students 는 세 품목 전체를 꾸미고, photographs 도 그 안에 들어 「학생들이 출품한 사진이 전시될」이 맞다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "근거의 'All exhibits are for sale' 이 선지의 「모든 전시품은 판매되지 않는다」와 주어(All exhibits=모든 전시품)는 같고 술어 극성(for sale↔판매되지 않는다)만 반대다.",
+          "confirmed_at": {
+            "note": "4번 문장 첫 줄. free to all 은 입장 무료라 판매와 무관하다.",
+            "sentence_index": [
+              4
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장 Taking photos is allowed inside the exhibition hall 이 「전시회장 내에서 사진 촬영이 허용된다」와 대응한다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장 Free snacks will be available at the cafeteria 가 「카페테리아에서 간식이 무료로 제공될」과 일치한다."
+        }
+      ]
+    }
+  ]
+}

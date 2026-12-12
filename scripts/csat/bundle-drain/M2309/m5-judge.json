@@ -1,0 +1,24 @@
+{
+  "exam": "M2309",
+  "mode": "light (judge-brief2 + 21:40 update: delivery not scored, pass = 0 fail reasons, condition-branch endings count)",
+  "sampled": ["M2309#18", "M2309#26", "M2309#31"],
+  "scores": {
+    "M2309#18": {"deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 1,
+      "auto_fail": ["fact_error"],
+      "notes": "R-PURPOSE 조건 밖. 한 일·바랄 일 가르기 → 진짜 부탁 찾기, 끝 = takeaway.line(otherwise 경로) 맞음. lures[4].long 에서 '편지에 나오는 대회는 다음 달 세계 대회 하나뿐'이 바로 앞 줄의 작년 전국 대회 우승(k3)과 모순."},
+    "M2309#26": {"deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 1, "fact_errors": 0,
+      "auto_fail": ["open_leak"],
+      "notes": "R-FACT. 맞댈 짝 고르기 → 쪼개서 하나씩 대기, 끝 = line 맞음. 열기 정지 '관계절이 붙은 문장에서 할 일은? → 관계절 안 동사까지 대기'와 ability '학교나 연도… 동사까지'가 정답 ③만 가진 바뀐 자리(Stanford 관계절 continued)를 미리 가리킴."},
+    "M2309#31": {"deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 1,
+      "auto_fail": ["fact_error"],
+      "notes": "R-BLANK. 같은 뜻 문장 찾기 → 예들을 묶어 올리기 → 중심 생각 쪽 정하기 = otherwise [1,4,2], 끝 = core+but 맞음. 열기 '빈칸 앞에 … 사람 집, 그리고 동물 굴'은 사실 오류: 동물 예는 빈칸 뒤(k6–7)이고 '굴'은 지문에 없음(cave 는 사람 동굴). 경미: lures[4] '그 뒤 문장이 internal…'은 k1 이 아니라 k2–3."}
+  },
+  "repeated_open_sentences": 0,
+  "means": {"deliver": null, "transfer": 4.0},
+  "pass": false,
+  "failing_fragments": [
+    {"id": "M2309#18", "fragment": "lures.4.long.cues[1].s[2]", "quote": "편지에 나오는 대회는 다음 달 세계 대회 하나뿐.", "reason": "사실 오류 — k3 작년 전국 대회도 나옴", "fix": "'편지가 앞으로 말하는 대회는 다음 달 세계 대회뿐이에요.' 또는 문장 삭제"},
+    {"id": "M2309#26", "fragment": "open.pauses[0] + open.cues[1].s[1]", "quote": "관계절이 붙은 문장에서 할 일은? / 관계절 안 동사까지 대기", "reason": "open 누설 — 정답만 가진 변경 자리(관계절 동사) 지목", "fix": "열기 정지·동사 언급을 '찾은 문장을 끝까지 읽고 선지 낱말을 하나씩 댄다' 수준 일반 질문으로 바꾸거나 정지를 transform 으로 옮김"},
+    {"id": "M2309#31", "fragment": "open.cues[1].s[0..1]", "quote": "빈칸 앞에 뭐가 길게 늘어서? // 예들이요. 사람 집, 그리고 동물 굴.", "reason": "사실 오류 — 동물 예는 빈칸 뒤, '굴'은 지문에 없음", "fix": "'빈칸 앞뒤로 예가 늘어서요. 앞엔 사람 집, 뒤엔 동물 영역.'"}
+  ]
+}

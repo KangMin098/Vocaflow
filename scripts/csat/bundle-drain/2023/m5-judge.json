@@ -1,0 +1,23 @@
+{
+  "exam": "2023",
+  "mode": "light (INBOX 21:15)",
+  "sampled": ["2023#21", "2023#26", "2023#37"],
+  "scores": {
+    "2023#21": {"type": "R-IMPLY", "deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "앞뒤 풀이 보기→결론에서 뜻 찾기→좋고 나쁨 가르기 say 순서, 끝 = takeaway.line. 「좋고 나쁨 가르기」는 이름만 있고 좋다·나쁘다 대조 내용이 얇음(감점만). open 「공개, 어디서 일어나요? // 일기장 안이요」는 private sphere 쪽을 살짝 가리키나 답 방향·근거 문장 명시는 아님 → 누설 0으로 판정. 함정 이름(주체 역전·어휘 함정·범위 과소)은 원문 고정 이름."},
+    "2023#26": {"type": "R-FACT", "fit": "조건 밖", "deliver": 16, "transfer": 4, "steps": "n (condition-branch, not failed)", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "조건 밖 항목. 걸음이 맞댈 짝 고르기→긍정 부정 먼저→쪼개서 하나씩 대기 순으로 say 순서(쪼개서·맞댈 짝·…·긍정 부정)와 다름 — 조건 분기 끝맺음은 별도 수정 중이라 기록만. 끝 = core+' '+but 맞음. open은 숫자 말고 장소·누가·무엇도 바뀐다는 전이형 도입, 답 번호·반대말 누설 없음. 사실 대조(1949 Freiburg, Lower Saxony, Parsons, mass media·law, 번역) 오류 없음."},
+    "2023#37": {"type": "R-ORDER", "deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "받을 말 찾기→이음말 방향→끝까지 이어 읽기 say 순서, 끝 = takeaway.line. open 「주어진 글은 이름과 쓰는 사람만 말해요」는 관찰 유도이며 (C) 지목·답 번호 없음. 'contingency pricing'을 「성과 보수」로 옮김 — 통용어는 「성공 보수」에 가까우나 사실 오류로 보지 않음(권고). 함정 이름(연결사 근거 없음·문제-해결 순서 역전·일반화 문장 위치 오판·인접쌍 한 칸 밀림)은 원문 고정 이름."}
+  },
+  "means": {"deliver": 16.67, "transfer": 4.0},
+  "repeated_open_sentences": [],
+  "jargon_hits": [],
+  "pass": true,
+  "failing_fragments": [],
+  "advisories": [
+    {"id": "2023#26", "fragment": "transform", "reason": "조건 분기 항목 걸음 순서가 say 순서와 다름(별도 수정 대상)", "fix": "쪼개서 하나씩 대기→맞댈 짝 고르기→긍정 부정 먼저 순으로 재배열"},
+    {"id": "2023#21", "fragment": "transform.answer", "reason": "「좋고 나쁨 가르기」 이름 뒤 대조 내용 없음", "fix": "남에게 보이는 공개 vs 나를 살피는 공개 대조 한 줄 추가"},
+    {"id": "2023#37", "fragment": "open", "reason": "「성과 보수」 용어", "fix": "「성공 보수」로 통일 검토"}
+  ]
+}

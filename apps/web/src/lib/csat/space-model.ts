@@ -16,14 +16,20 @@
 // ⚠️ `server-only` 를 들이지 않는다 — 표와 명령 상자가 클라이언트에서 다시 거르므로
 //    이 모듈이 브라우저 그래프에 들어간다(`trap-atlas.ts` 머리말과 같은 이유).
 
-import { ATLAS_TYPES, BUILT_AT, CORPUS, DETECTOR, RECENT_FROM, TRAPS, UNIVERSAL_MIN_TYPES, type TrapEntry, type TrapExample } from './trap-atlas'
+import { ATLAS_TYPES, BRANCH_DETECTOR, BUILT_AT, CORPUS, RECENT_FROM, TRAPS, UNIVERSAL_MIN_TYPES, type TrapEntry, type TrapExample } from './trap-atlas'
+import { lureName, OTHER_BRANCH } from './method/lure-names'
 
 /**
  * 함정 → 예시 문항. 번들의 TRAPS.examples 는 비어 있다(Reveal Gate G3 — 문항 ↔ 함정 연결이 보류 문항의 오답 계열을 드러낸다).
  * 화면은 서버가 보류 필터 뒤 넘긴 지도(loadTrapExamples → 식별 칸만)를 받는다. 안 넘기면 예시 없이 그린다.
  */
 export type TrapExamples = Record<string, TrapExample[]>
-const examplesOf = (t: TrapEntry, ex?: TrapExamples): TrapExample[] => ex?.[t.key] ?? t.examples
+// 서버 예시 지도는 옛 함정 이름 키일 수 있다 — 갈래로 읽어 모은다
+const examplesOf = (t: TrapEntry, ex?: TrapExamples): TrapExample[] => {
+  if (!ex) return t.examples
+  const got = Object.entries(ex).filter(([k]) => lureName(k, OTHER_BRANCH) === t.key).flatMap(([, v]) => v)
+  return got.length ? got : t.examples
+}
 
 // ⚠️ **예시의 인용문(`tempting`·`reject`)은 이 화면에 오지 않는다.** 그 두 줄에는 지문 구절이
 //    영어로 그대로 들어 있고, 지금까지 그것을 그린 화면은 관리자(`/admin/kice/*`)뿐이다.
@@ -163,10 +169,8 @@ export const EMPTY_SPACE_FILTER: SpaceFilter = { query: '', withExample: false, 
  * 「킬러 유형」 — 빈칸 · 순서 · 삽입. **이름으로 고른다**(유형 id 를 손으로 적으면 코퍼스를 다시 구울 때
  * 조용히 빗나간다). 근거: needs-research N17(오답률 상위가 이 셋).
  */
-export const KILLER_PATTERN = /빈칸|순서|삽입/
-export function killerTypeIds(): string[] {
-  return ATLAS_TYPES.filter((t) => KILLER_PATTERN.test(t.name)).map((t) => t.id)
-}
+// 원장 없는 클라이언트(문항 찾기)가 쓰도록 `trap-atlas-core` 로 옮겼다 — 예전 경로도 그대로 둔다.
+export { KILLER_PATTERN, killerTypeIds } from './trap-atlas-core'
 
 /** 한 축이라도 맞지 않으면 뺀다(AND) — `browse-model.filterBrowse` 와 같은 규칙이다. */
 export function filterRows(rows: SpaceRow[], filter: SpaceFilter): SpaceRow[] {
@@ -205,9 +209,9 @@ export function topTrapsOfType(typeId: string, take = 3): { key: string; n: numb
     .slice(0, take)
 }
 
-/** 함정을 잡는 법 한 줄 — **우리가 쓴 글**이다(`DETECTOR`). 센 값과 섞어 읽지 않는다. */
+/** 함정을 잡는 법 한 줄 — 원장 오답 물음(`BRANCH_DETECTOR`). 센 값과 섞어 읽지 않는다. */
 export function detectorLine(key: string): string | null {
-  return DETECTOR[key] ?? null
+  return BRANCH_DETECTOR[key] ?? null
 }
 
 export function stepsFor(row: SpaceRow): SpaceStep[] {

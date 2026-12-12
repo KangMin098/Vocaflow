@@ -1,0 +1,2532 @@
+{
+ "_meta": {
+  "from": [
+   "scripts/csat/method/m1b/m1b-matrix.json",
+   "docs/csat-learner/method/criteria-v2.2.json",
+   "apps/web/src/lib/csat/bundles/*-NN.json(id · typeId · items[].id)"
+  ],
+  "from_sha256": [
+   "b88a30c956e60e8663a13f312d1d0d5dd8085ee7f07fae988332de396d881203",
+   "e3c406618b1313b4dc96968618e4135b8fdadf30c35bd618e39b7ae0c9a19010",
+   "b2b391bdac233fd558721fae5bd17d0f3d5c5b2995ca685a990d230558a3a4a3"
+  ],
+  "script": "scripts/csat/method/m5/transfer-map.mjs",
+  "note": "빌드 생성물 — 손으로 고치지 않는다. type 은 그 문항 유형(화면 유형과 다르면 링크를 안 세운다) · step · lure 는 그 유형 원장 method · lure_questions 의 순번이다. bundle 이 있으면 문항 대신 그 유형 묶음으로 잇는다(같은 걸음 짝이 없는 문항). 정답 · 선지 번호 없음."
+ },
+ "items": {
+  "2014A#23": {
+   "to": "M2306#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 1
+  },
+  "2014A#24": {
+   "to": "M2606#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "2014A#25": {
+   "to": "M2506#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 0
+  },
+  "2014A#26": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2014A#28": {
+   "to": "2016#29",
+   "type": "R-VOCAB",
+   "step": 0,
+   "lure": 0
+  },
+  "2014A#29": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "2014A#33": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "2014A#34": {
+   "to": "M2309#32",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 1
+  },
+  "2014A#35": {
+   "to": "M2606#32",
+   "type": "R-BLANK",
+   "step": 2,
+   "lure": 1
+  },
+  "2014A#36": {
+   "to": "2014B#37",
+   "type": "R-BLANK2",
+   "step": 0,
+   "lure": 1
+  },
+  "2014A#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2014A#40": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "2014A#41": {
+   "to": "M2006#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2014A#42": {
+   "bundle": "xblank-01",
+   "type": "X-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2014A#43": {
+   "to": "M2109#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 1
+  },
+  "2014B#23": {
+   "to": "M2606#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "2014B#24": {
+   "to": "M2506#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 0
+  },
+  "2014B#25": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2014B#31": {
+   "to": "M2309#32",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 1
+  },
+  "2014B#32": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2014B#33": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2014B#34": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2014B#35": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2014B#36": {
+   "to": "2014A#36",
+   "type": "R-BLANK2",
+   "step": 0,
+   "lure": 0
+  },
+  "2014B#37": {
+   "to": "2014A#36",
+   "type": "R-BLANK2",
+   "step": 0,
+   "lure": 1
+  },
+  "2014B#38": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2014B#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2014B#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "2014B#41": {
+   "to": "M2309#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 1
+  },
+  "2014B#42": {
+   "to": "2016#42",
+   "type": "X-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2014B#43": {
+   "to": "M2109#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 1
+  },
+  "2015#18": {
+   "to": "2022#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 1
+  },
+  "2015#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#20": {
+   "to": "2021#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 1
+  },
+  "2015#21": {
+   "to": "M2506#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#22": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#23": {
+   "to": "2025#24",
+   "type": "R-TITLE",
+   "step": 1,
+   "lure": 1
+  },
+  "2015#26": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#30": {
+   "to": "2016#29",
+   "type": "R-VOCAB",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#31": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2015#32": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2015#33": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2015#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#41": {
+   "to": "2014A#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#42": {
+   "to": "2016#42",
+   "type": "X-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2015#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#18": {
+   "to": "2022#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#20": {
+   "to": "2025#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#22": {
+   "to": "M2506#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#23": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#26": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#29": {
+   "to": "2014A#28",
+   "type": "R-VOCAB",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#31": {
+   "to": "M2309#32",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 1
+  },
+  "2016#32": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2016#33": {
+   "to": "2021#31",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "2016#34": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2016#35": {
+   "to": "M2606#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 1
+  },
+  "2016#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#37": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#38": {
+   "to": "2017#38",
+   "type": "R-INSERT",
+   "step": 1,
+   "lure": 0
+  },
+  "2016#39": {
+   "to": "M2506#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#42": {
+   "to": "2015#42",
+   "type": "X-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2016#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2017#18": {
+   "to": "M2306#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 1
+  },
+  "2017#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "2017#20": {
+   "to": "M2509#22",
+   "type": "R-GIST",
+   "step": 1,
+   "lure": 1
+  },
+  "2017#21": {
+   "to": "2021#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 1
+  },
+  "2017#23": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2017#27": {
+   "to": "M2606#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 1
+  },
+  "2017#29": {
+   "to": "2016#29",
+   "type": "R-VOCAB",
+   "step": 0,
+   "lure": 0
+  },
+  "2017#31": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2017#32": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2017#33": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "2017#34": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2017#36": {
+   "to": "2016#35",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 1
+  },
+  "2017#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2017#38": {
+   "to": "2025#39",
+   "type": "R-INSERT",
+   "step": 1,
+   "lure": 0
+  },
+  "2017#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2017#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "2017#41": {
+   "to": "M2606#41",
+   "type": "X-TITLE",
+   "step": 1,
+   "lure": 0
+  },
+  "2017#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#18": {
+   "to": "M2306#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 1
+  },
+  "2020#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#20": {
+   "to": "M2309#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 1
+  },
+  "2020#21": {
+   "to": "2024#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 1
+  },
+  "2020#22": {
+   "to": "M2606#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#23": {
+   "to": "M2506#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#31": {
+   "to": "2014B#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#32": {
+   "to": "2014B#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#33": {
+   "to": "2014B#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#34": {
+   "to": "2014B#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#39": {
+   "to": "2017#38",
+   "type": "R-INSERT",
+   "step": 1,
+   "lure": 0
+  },
+  "2020#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "2020#41": {
+   "to": "M2309#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 1
+  },
+  "2020#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#18": {
+   "to": "2022#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#20": {
+   "to": "M2309#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 1
+  },
+  "2021#21": {
+   "to": "M2309#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#22": {
+   "to": "M2606#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#23": {
+   "to": "M2509#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 1
+  },
+  "2021#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#31": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "2021#32": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#33": {
+   "to": "M2309#32",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 1
+  },
+  "2021#34": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "2021#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#41": {
+   "to": "2014A#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2021#43": {
+   "to": "2015#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#18": {
+   "to": "2016#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#20": {
+   "to": "M2006#20",
+   "type": "R-CLAIM",
+   "step": 1,
+   "lure": 1
+  },
+  "2022#21": {
+   "to": "2024#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 1
+  },
+  "2022#22": {
+   "to": "2015#18",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 1
+  },
+  "2022#23": {
+   "to": "M1809#22",
+   "type": "R-TOPIC",
+   "step": 1,
+   "lure": 1
+  },
+  "2022#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#31": {
+   "to": "M2309#32",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 1
+  },
+  "2022#32": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#33": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#34": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#40": {
+   "to": "M1809#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 1
+  },
+  "2022#41": {
+   "to": "2014A#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2022#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#18": {
+   "to": "M2509#18",
+   "type": "R-PURPOSE",
+   "step": 1,
+   "lure": 0
+  },
+  "2024#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#20": {
+   "to": "2025#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#21": {
+   "to": "M2209#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 1
+  },
+  "2024#22": {
+   "to": "M2506#22",
+   "type": "R-GIST",
+   "step": 2,
+   "lure": 0
+  },
+  "2024#23": {
+   "to": "2021#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 1
+  },
+  "2024#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#26": {
+   "to": "M2006#26",
+   "type": "R-FACT",
+   "step": 0,
+   "lure": 1
+  },
+  "2024#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#29": {
+   "to": "M2506#29",
+   "type": "R-GRAMMAR",
+   "step": 0,
+   "lure": 1
+  },
+  "2024#31": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#32": {
+   "to": "M2206#33",
+   "type": "R-BLANK",
+   "step": 2,
+   "lure": 0
+  },
+  "2024#33": {
+   "to": "2015#31",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2024#34": {
+   "to": "2015#31",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2024#35": {
+   "to": "M2506#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#41": {
+   "to": "2014A#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#44": {
+   "to": "M2309#44",
+   "type": "X-REFER",
+   "step": 0,
+   "lure": 0
+  },
+  "2024#45": {
+   "to": "M2006#45",
+   "type": "X-FACT",
+   "step": 0,
+   "lure": 1
+  },
+  "2025#18": {
+   "to": "M2306#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 1
+  },
+  "2025#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "2025#20": {
+   "to": "2024#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 0
+  },
+  "2025#21": {
+   "bundle": "imply-02",
+   "type": "R-IMPLY",
+   "step": 2,
+   "lure": 1
+  },
+  "2025#22": {
+   "to": "M2606#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "2025#23": {
+   "to": "M2506#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 0
+  },
+  "2025#24": {
+   "to": "M1809#23",
+   "type": "R-TITLE",
+   "step": 1,
+   "lure": 0
+  },
+  "2025#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "2025#31": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "2025#32": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "2025#33": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "2025#34": {
+   "to": "M2206#33",
+   "type": "R-BLANK",
+   "step": 2,
+   "lure": 0
+  },
+  "2025#35": {
+   "to": "M2209#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 1
+  },
+  "2025#36": {
+   "bundle": "order-02",
+   "type": "R-ORDER",
+   "step": 1,
+   "lure": 0
+  },
+  "2025#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "2025#38": {
+   "to": "2017#38",
+   "type": "R-INSERT",
+   "step": 1,
+   "lure": 0
+  },
+  "2025#39": {
+   "to": "2017#38",
+   "type": "R-INSERT",
+   "step": 1,
+   "lure": 0
+  },
+  "2025#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "2025#41": {
+   "to": "2014A#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "2025#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#18": {
+   "to": "2022#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#20": {
+   "to": "2025#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#21": {
+   "to": "M2606#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#22": {
+   "to": "2022#23",
+   "type": "R-TOPIC",
+   "step": 1,
+   "lure": 1
+  },
+  "M1809#23": {
+   "to": "2025#24",
+   "type": "R-TITLE",
+   "step": 1,
+   "lure": 0
+  },
+  "M1809#27": {
+   "to": "M2606#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 1
+  },
+  "M1809#29": {
+   "to": "2016#29",
+   "type": "R-VOCAB",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#31": {
+   "to": "M2309#32",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 1
+  },
+  "M1809#32": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M1809#33": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#34": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#35": {
+   "to": "M2309#35",
+   "type": "R-IRRELEVANT",
+   "step": 1,
+   "lure": 0
+  },
+  "M1809#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#40": {
+   "to": "2022#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 1
+  },
+  "M1809#41": {
+   "to": "2014A#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M1809#42": {
+   "to": "2016#42",
+   "type": "X-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "M1809#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#18": {
+   "to": "2022#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#20": {
+   "to": "2022#20",
+   "type": "R-CLAIM",
+   "step": 1,
+   "lure": 1
+  },
+  "M2006#21": {
+   "to": "2021#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#22": {
+   "to": "M2606#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#23": {
+   "to": "2021#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 1
+  },
+  "M2006#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#26": {
+   "to": "2024#26",
+   "type": "R-FACT",
+   "step": 0,
+   "lure": 1
+  },
+  "M2006#28": {
+   "to": "M2606#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 1
+  },
+  "M2006#30": {
+   "to": "M2206#30",
+   "type": "R-VOCAB",
+   "step": 0,
+   "lure": 1
+  },
+  "M2006#31": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "M2006#32": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2006#33": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2006#34": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2006#35": {
+   "to": "M2506#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#40": {
+   "to": "2021#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#41": {
+   "to": "2014A#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#44": {
+   "to": "2024#44",
+   "type": "X-REFER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2006#45": {
+   "to": "2024#45",
+   "type": "X-FACT",
+   "step": 0,
+   "lure": 1
+  },
+  "M2109#18": {
+   "to": "2022#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#20": {
+   "to": "2025#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#21": {
+   "to": "2024#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 1
+  },
+  "M2109#22": {
+   "to": "2015#18",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 1
+  },
+  "M2109#23": {
+   "to": "M1809#22",
+   "type": "R-TOPIC",
+   "step": 1,
+   "lure": 0
+  },
+  "M2109#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#31": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "M2109#32": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "M2109#33": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#34": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2109#35": {
+   "to": "M2506#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#39": {
+   "to": "M2306#38",
+   "type": "R-INSERT",
+   "step": 2,
+   "lure": 0
+  },
+  "M2109#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#41": {
+   "to": "2014A#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2109#43": {
+   "to": "2014B#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 1
+  },
+  "M2206#18": {
+   "to": "2022#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#20": {
+   "to": "2025#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#21": {
+   "to": "2024#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 1
+  },
+  "M2206#22": {
+   "to": "M2606#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#23": {
+   "to": "M2506#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#29": {
+   "to": "2024#29",
+   "type": "R-GRAMMAR",
+   "step": 0,
+   "lure": 1
+  },
+  "M2206#30": {
+   "to": "M2006#30",
+   "type": "R-VOCAB",
+   "step": 0,
+   "lure": 1
+  },
+  "M2206#31": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#32": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2206#33": {
+   "to": "2024#32",
+   "type": "R-BLANK",
+   "step": 2,
+   "lure": 0
+  },
+  "M2206#34": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2206#35": {
+   "to": "M2506#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#38": {
+   "to": "2017#38",
+   "type": "R-INSERT",
+   "step": 1,
+   "lure": 0
+  },
+  "M2206#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#41": {
+   "to": "2014A#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#44": {
+   "to": "2024#44",
+   "type": "X-REFER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2206#45": {
+   "to": "M2006#45",
+   "type": "X-FACT",
+   "step": 0,
+   "lure": 1
+  },
+  "M2209#18": {
+   "to": "M2306#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 1
+  },
+  "M2209#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#20": {
+   "to": "2025#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#21": {
+   "to": "2024#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 1
+  },
+  "M2209#22": {
+   "to": "M2606#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#23": {
+   "to": "M1809#22",
+   "type": "R-TOPIC",
+   "step": 1,
+   "lure": 1
+  },
+  "M2209#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#26": {
+   "to": "M2006#26",
+   "type": "R-FACT",
+   "step": 0,
+   "lure": 1
+  },
+  "M2209#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#29": {
+   "to": "2024#29",
+   "type": "R-GRAMMAR",
+   "step": 0,
+   "lure": 1
+  },
+  "M2209#31": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2209#32": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#33": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2209#34": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#35": {
+   "to": "2025#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 1
+  },
+  "M2209#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#38": {
+   "to": "2017#38",
+   "type": "R-INSERT",
+   "step": 1,
+   "lure": 0
+  },
+  "M2209#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2209#41": {
+   "to": "2014A#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#18": {
+   "to": "2020#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 1
+  },
+  "M2306#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#20": {
+   "to": "M2309#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 1
+  },
+  "M2306#21": {
+   "to": "2024#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 1
+  },
+  "M2306#22": {
+   "to": "M2606#22",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#23": {
+   "to": "2021#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 1
+  },
+  "M2306#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#29": {
+   "to": "2024#29",
+   "type": "R-GRAMMAR",
+   "step": 0,
+   "lure": 1
+  },
+  "M2306#31": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#32": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#33": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#34": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2306#35": {
+   "to": "M2506#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#37": {
+   "to": "2016#35",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 1
+  },
+  "M2306#38": {
+   "to": "M2109#39",
+   "type": "R-INSERT",
+   "step": 2,
+   "lure": 0
+  },
+  "M2306#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2306#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#18": {
+   "to": "2022#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#20": {
+   "to": "M2306#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 1
+  },
+  "M2309#21": {
+   "to": "2021#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#22": {
+   "to": "M2506#22",
+   "type": "R-GIST",
+   "step": 2,
+   "lure": 1
+  },
+  "M2309#23": {
+   "to": "2021#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 1
+  },
+  "M2309#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 1
+  },
+  "M2309#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#29": {
+   "to": "2024#29",
+   "type": "R-GRAMMAR",
+   "step": 0,
+   "lure": 1
+  },
+  "M2309#32": {
+   "to": "M1809#31",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 1
+  },
+  "M2309#33": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "M2309#34": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#35": {
+   "to": "M1809#35",
+   "type": "R-IRRELEVANT",
+   "step": 1,
+   "lure": 0
+  },
+  "M2309#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#41": {
+   "to": "2020#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 1
+  },
+  "M2309#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2309#44": {
+   "to": "2024#44",
+   "type": "X-REFER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#18": {
+   "to": "2022#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#20": {
+   "to": "2025#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#21": {
+   "to": "2024#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 1
+  },
+  "M2406#23": {
+   "to": "M1809#22",
+   "type": "R-TOPIC",
+   "step": 1,
+   "lure": 1
+  },
+  "M2406#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#30": {
+   "to": "2016#29",
+   "type": "R-VOCAB",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#31": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#32": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2406#33": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#34": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#35": {
+   "to": "M2506#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#36": {
+   "to": "2024#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#37": {
+   "to": "2024#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2406#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#18": {
+   "to": "2022#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#19": {
+   "to": "M2509#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#20": {
+   "to": "2025#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#21": {
+   "to": "2024#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 1
+  },
+  "M2506#22": {
+   "to": "2024#22",
+   "type": "R-GIST",
+   "step": 2,
+   "lure": 0
+  },
+  "M2506#23": {
+   "to": "2016#22",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#28": {
+   "to": "M2406#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#29": {
+   "to": "2024#29",
+   "type": "R-GRAMMAR",
+   "step": 0,
+   "lure": 1
+  },
+  "M2506#30": {
+   "to": "2016#29",
+   "type": "R-VOCAB",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#31": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "M2506#32": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "M2506#33": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2506#34": {
+   "to": "M2206#33",
+   "type": "R-BLANK",
+   "step": 2,
+   "lure": 0
+  },
+  "M2506#35": {
+   "to": "M2406#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#38": {
+   "to": "2017#38",
+   "type": "R-INSERT",
+   "step": 1,
+   "lure": 0
+  },
+  "M2506#39": {
+   "to": "M2006#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#41": {
+   "to": "M2309#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 1
+  },
+  "M2506#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2506#44": {
+   "to": "2024#44",
+   "type": "X-REFER",
+   "step": 0,
+   "lure": 1
+  },
+  "M2506#45": {
+   "to": "M2006#45",
+   "type": "X-FACT",
+   "step": 0,
+   "lure": 1
+  },
+  "M2509#18": {
+   "to": "2024#18",
+   "type": "R-PURPOSE",
+   "step": 1,
+   "lure": 0
+  },
+  "M2509#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#20": {
+   "to": "2025#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#21": {
+   "to": "2021#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#22": {
+   "to": "2017#20",
+   "type": "R-GIST",
+   "step": 1,
+   "lure": 0
+  },
+  "M2509#23": {
+   "to": "2021#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 1
+  },
+  "M2509#24": {
+   "to": "2024#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#28": {
+   "to": "M2506#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#31": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#32": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#33": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#34": {
+   "to": "2024#33",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 0
+  },
+  "M2509#36": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#38": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2509#40": {
+   "to": "2022#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 1
+  },
+  "M2509#41": {
+   "to": "M2309#41",
+   "type": "X-TITLE",
+   "step": 0,
+   "lure": 1
+  },
+  "M2509#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2606#18": {
+   "to": "M2306#18",
+   "type": "R-PURPOSE",
+   "step": 0,
+   "lure": 1
+  },
+  "M2606#19": {
+   "to": "M2506#19",
+   "type": "R-MOOD",
+   "step": 0,
+   "lure": 0
+  },
+  "M2606#20": {
+   "to": "M2309#20",
+   "type": "R-CLAIM",
+   "step": 0,
+   "lure": 1
+  },
+  "M2606#21": {
+   "to": "2024#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 2
+  },
+  "M2606#22": {
+   "to": "M1809#21",
+   "type": "R-GIST",
+   "step": 0,
+   "lure": 0
+  },
+  "M2606#23": {
+   "to": "M2506#23",
+   "type": "R-TOPIC",
+   "step": 0,
+   "lure": 0
+  },
+  "M2606#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
+   "step": 0,
+   "lure": 0
+  },
+  "M2606#28": {
+   "to": "M2006#28",
+   "type": "R-NOTICE",
+   "step": 0,
+   "lure": 1
+  },
+  "M2606#31": {
+   "to": "2016#33",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 1
+  },
+  "M2606#32": {
+   "to": "2014A#35",
+   "type": "R-BLANK",
+   "step": 2,
+   "lure": 1
+  },
+  "M2606#33": {
+   "to": "2020#32",
+   "type": "R-BLANK",
+   "step": 0,
+   "lure": 0
+  },
+  "M2606#34": {
+   "to": "M2309#32",
+   "type": "R-BLANK",
+   "step": 1,
+   "lure": 1
+  },
+  "M2606#35": {
+   "to": "M2506#35",
+   "type": "R-IRRELEVANT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2606#36": {
+   "to": "2016#35",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 1
+  },
+  "M2606#37": {
+   "to": "M2406#36",
+   "type": "R-ORDER",
+   "step": 0,
+   "lure": 0
+  },
+  "M2606#38": {
+   "to": "2017#38",
+   "type": "R-INSERT",
+   "step": 1,
+   "lure": 0
+  },
+  "M2606#39": {
+   "to": "M2506#39",
+   "type": "R-INSERT",
+   "step": 0,
+   "lure": 0
+  },
+  "M2606#40": {
+   "to": "M2006#40",
+   "type": "R-SUMMARY",
+   "step": 0,
+   "lure": 0
+  },
+  "M2606#41": {
+   "to": "2017#41",
+   "type": "X-TITLE",
+   "step": 1,
+   "lure": 0
+  },
+  "M2606#43": {
+   "to": "2021#43",
+   "type": "X-ORDER",
+   "step": 0,
+   "lure": 0
+  }
+ }
+}

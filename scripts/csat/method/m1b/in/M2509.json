@@ -1,0 +1,1545 @@
+{
+ "exam": "M2509",
+ "items": [
+  {
+   "id": "M2509#18",
+   "no": 18,
+   "type_id": "R-PURPOSE",
+   "stem": "다음 글의 목적으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Dear Valued Members, We have exciting news here at Royal Ocean Cruises!"
+    },
+    {
+     "k": 1,
+     "text": "To thank you for your loyalty, we are thrilled to offer you an exclusive promotion!"
+    },
+    {
+     "k": 2,
+     "text": "Make a reservation for any cruise departing within the next six months and enjoy a 15% discount."
+    },
+    {
+     "k": 3,
+     "text": "Additionally, we are offering a free specialty dining package and a $20 coupon to use at the onboard gift shop."
+    },
+    {
+     "k": 4,
+     "text": "To take advantage of this offer, simply go to our website and enter the promotion code ‘ROC25’."
+    },
+    {
+     "k": 5,
+     "text": "We look forward to welcoming you back aboard for another unforgettable journey."
+    },
+    {
+     "k": 6,
+     "text": "Thank you for your continued loyalty and support."
+    },
+    {
+     "k": 7,
+     "text": "Sincerely, Cindy Robins Customer Relations Manager"
+    }
+   ],
+   "choices": [
+    "식사 메뉴 변경 사유를 설명하려고",
+    "여행 후기 작성 참여를 독려하려고",
+    "여행 일정 변경 사항을 공지하려고",
+    "여행 상품 판촉 행사를 안내하려고",
+    "고객 감사 행사 아이디어를 공모하려고"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2509#19",
+   "no": 19,
+   "type_id": "R-MOOD",
+   "stem": "다음 글에 드러난 Sophie의 심경 변화로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The whole morning had been chaotic."
+    },
+    {
+     "k": 1,
+     "text": "Sophie’s day began with her alarm clock failing to ring, which had thrown her into an intense rush."
+    },
+    {
+     "k": 2,
+     "text": "After terrible traffic, her taxi finally arrived at the airport, where she was met with endless security lines."
+    },
+    {
+     "k": 3,
+     "text": "Sophie kept glancing at her watch with each second feeling like an hour."
+    },
+    {
+     "k": 4,
+     "text": "Worried that she could not get to the boarding gate in time, she rushed through the crowds of people."
+    },
+    {
+     "k": 5,
+     "text": "Just then, she heard an announcement saying that her flight had been “delayed.”"
+    },
+    {
+     "k": 6,
+     "text": "Letting out a deep sigh, she finally felt at ease."
+    },
+    {
+     "k": 7,
+     "text": "With an unexpected hour to spare, she would have time to relax and browse the airport shops before her journey."
+    }
+   ],
+   "choices": [
+    "calm → delighted",
+    "pleased → indifferent",
+    "anxious → relieved",
+    "joyful → disappointed",
+    "bored → satisfied"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2509#20",
+   "no": 20,
+   "type_id": "R-CLAIM",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Truth is essential for progress and the development of knowledge, as it serves as the foundation upon which reliable and accurate understanding is built."
+    },
+    {
+     "k": 1,
+     "text": "However, one of the greatest threats to the accumulation of knowledge can now be found on social media platforms."
+    },
+    {
+     "k": 2,
+     "text": "As social media becomes a primary source of information for millions, its unregulated nature allows misinformation to spread rapidly."
+    },
+    {
+     "k": 3,
+     "text": "Social media users may unknowingly participate in creating and circulating misinformation, which can influence elections, cause violence, and create widespread panic, as seen in various global incidents."
+    },
+    {
+     "k": 4,
+     "text": "As creators and consumers, it is our responsibility to take on a greater role in the enhancement of fact-checking protocols in order to ensure accuracy."
+    },
+    {
+     "k": 5,
+     "text": "It is critical that participants safeguard the reliability of information, supporting a more informed and rational public community."
+    }
+   ],
+   "choices": [
+    "소셜 미디어 플랫폼을 운영할 때 사용자의 의견을 반영해야 한다.",
+    "디지털 창작물의 저작권 보호에 관한 사회적 합의를 도출해야 한다.",
+    "소셜 미디어 사용자는 정보의 정확성과 신뢰성 확보를 위해 힘써야 한다.",
+    "광범위한 지식을 축적하기 위해 다양한 정보의 유통을 촉진해야 한다.",
+    "소셜 미디어 기업은 개인 정보 보호를 위한 대책을 세워야 한다."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2509#21",
+   "no": 21,
+   "type_id": "R-IMPLY",
+   "stem": "밑줄 친 from their verandas 가 다음 글에서 의미하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Around the turn of the twentieth century, anthropologists trained in the natural sciences began to reimagine what a science of humanity should look like and how social scientists ought to go about studying cultural groups."
+    },
+    {
+     "k": 1,
+     "text": "Some of those anthropologists insisted that one should at least spend significant time actually observing and talking to the people studied."
+    },
+    {
+     "k": 2,
+     "text": "Early ethnographers such as Franz Boas and Alfred Cort Haddon typically traveled to the remote locations where the people in question lived and spent a few weeks to a few months there."
+    },
+    {
+     "k": 3,
+     "text": "They sought out a local Western host who was familiar with the people and the area (such as a colonial official, missionary, or businessman) and found accommodations through them."
+    },
+    {
+     "k": 4,
+     "text": "Although they did at times venture into the community without a guide, they generally did not spend significant time with the local people."
+    },
+    {
+     "k": 5,
+     "text": "Thus, their observations were primarily conducted from their verandas."
+    }
+   ],
+   "choices": [
+    "seeking to build long-lasting relationships with the natives",
+    "participating in collaborative research with natural scientists",
+    "engaging in little direct contact with the people being studied",
+    "cooperating actively with Western hosts in the local community",
+    "struggling to take a wider view of the native culture examined"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2509#22",
+   "no": 22,
+   "type_id": "R-GIST",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Even though there is good reason to consider a dog a sentient being capable of making choices and plans ― so that we might suppose ‘it could have conceived of acting otherwise’ ― we’re unlikely to think it is wicked and immoral for attacking a child."
+    },
+    {
+     "k": 1,
+     "text": "Moral responsibility is not some universal concept like entropy or temperature ― something that applies equally, and can be measured similarly, everywhere in the cosmos."
+    },
+    {
+     "k": 2,
+     "text": "It is a notion developed specifically for human use, no more or less than languages are."
+    },
+    {
+     "k": 3,
+     "text": "While sentience and volition are aspects of mind and agency, morals are cultural tools developed to influence social behaviour: to cultivate the desirable and discourage the harmful."
+    },
+    {
+     "k": 4,
+     "text": "They are learnt, not given at birth."
+    },
+    {
+     "k": 5,
+     "text": "It’s possible, indeed likely, that we are born with a predisposition to cooperate with others ― but only within human society do we come to understand this as moral behaviour."
+    }
+   ],
+   "choices": [
+    "도덕성은 자신의 선택에 대해 책임을 진다는 개념이다.",
+    "동물과 인간을 구별하는 중요한 특징은 분별력과 언어이다.",
+    "도덕성은 학습되는 문화적 도구로서 인간 사회에만 나타난다.",
+    "동물과 인간은 공통적으로 다른 개체와 협력하는 경향이 있다.",
+    "문화적 도구로서의 도덕성은 개체의 의사 결정에 영향을 미친다."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2509#23",
+   "no": 23,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "It is much more natural to be surprised by unusual phenomena like eclipses than ordinary phenomena like falling bodies or the succession of night into day and day into night."
+    },
+    {
+     "k": 1,
+     "text": "Many cultures invented gods to explain these eclipses that shocked, frightened, or surprised them; but very few imagined a god of falling bodies ― to which they were so accustomed that they did not even notice them."
+    },
+    {
+     "k": 2,
+     "text": "But the reason for eclipses is ultimately the same as that of the succession of night and day: the movement of celestial bodies, which itself is based on the Newtonian law of attraction and how it explains why things fall when we let them go."
+    },
+    {
+     "k": 3,
+     "text": "For the physicist, understanding the ordinary, the habitual, and the frequent thus allows us to account for the frightening and the singular."
+    },
+    {
+     "k": 4,
+     "text": "As such, it was thus necessary to ask “Why do things fall?” and to have Newton’s response to understand a broad range of much more bizarre phenomena occurring at every level of the universe."
+    }
+   ],
+   "choices": [
+    "widespread preference for mythical explanations over scientific ones",
+    "limitations of Newtonian law in explaining eclipse phenomena",
+    "influence of scientific interpretations on perceptions of reality",
+    "need to pose questions about the usual to understand the unusual",
+    "difficulty of drawing general conclusions from unusual phenomena"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2509#24",
+   "no": 24,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "There are good reasons why open-office plans have gained currency, but open offices may not be the plan of choice for all times."
+    },
+    {
+     "k": 1,
+     "text": "Instead, the right plan seems to be building a culture of change."
+    },
+    {
+     "k": 2,
+     "text": "Overly rigid habits and conventions, no matter how well-considered or well-intentioned, threaten innovation."
+    },
+    {
+     "k": 3,
+     "text": "The crucial take-away from analyzing office plans over time is that the answers keep changing."
+    },
+    {
+     "k": 4,
+     "text": "It might seem that there is a straight line of progress, but it’s a myth."
+    },
+    {
+     "k": 5,
+     "text": "Surveying office spaces from the past eighty years, one can see a cycle that repeats."
+    },
+    {
+     "k": 6,
+     "text": "Comparing the offices of the 1940s with contemporary office spaces shows that they have circled back around to essentially the same style, via a period in the 1980s when partitions and cubicles were more the norm."
+    },
+    {
+     "k": 7,
+     "text": "The technologies and colors may differ, but the 1940s and 2000s plans are alike, right down to the pillars running down the middle."
+    }
+   ],
+   "choices": [
+    "Why Are Open-office Plans So Cost-efficient?",
+    "How to Incorporate Retro Styles into Office Spaces",
+    "An Office Divided: Why Partitions Limit Productivity",
+    "Office Designs: What Goes Around Comes Around",
+    "Tips for Managing Contemporary Office Spaces"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2509#25",
+   "no": 25,
+   "type_id": "R-CHART",
+   "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The graph above shows the percentages of respondents who were familiar with the concept of virtual reality (VR) and those who were familiar with the concept of augmented reality (AR) in four countries in 2022."
+    },
+    {
+     "k": 1,
+     "text": "① For each country, the percentage of respondents familiar with VR was greater than the percentage of respondents familiar with AR."
+    },
+    {
+     "k": 2,
+     "text": "② The country with the highest percentage of respondents familiar with AR was South Korea."
+    },
+    {
+     "k": 3,
+     "text": "③ The country with the largest gap between the percentage of respondents familiar with VR and that of respondents familiar with AR was Canada."
+    },
+    {
+     "k": 4,
+     "text": "④ In Japan, the percentage of respondents familiar with VR was greater than 60%."
+    },
+    {
+     "k": 5,
+     "text": "⑤ The percentage of respondents familiar with VR and that of respondents familiar with AR were lower in Switzerland than in Japan, respectively."
+    }
+   ],
+   "choices": [
+    "For each country, the percentage of respondents familiar with VR was greater than the percentage of respondents familiar with AR.",
+    "The country with the highest percentage of respondents familiar with AR was South Korea.",
+    "The country with the largest gap between the percentage of respondents familiar with VR and that of respondents familiar with AR was Canada.",
+    "In Japan, the percentage of respondents familiar with VR was greater than 60%.",
+    "The percentage of respondents familiar with VR and that of respondents familiar with AR were lower in Switzerland than in Japan, respectively."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2509#26",
+   "no": 26,
+   "type_id": "R-FACT",
+   "stem": "György Kepes에 관한 다음 글의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "György Kepes was an artist and educator born in Selyp, Hungary in 1906."
+    },
+    {
+     "k": 1,
+     "text": "He studied painting at the Royal Academy of Fine Arts in Budapest, Hungary."
+    },
+    {
+     "k": 2,
+     "text": "Then, he studied design and film in Berlin, Germany."
+    },
+    {
+     "k": 3,
+     "text": "He went to the United States in 1937, and about a decade later, he started teaching visual design at the Massachusetts Institute of Technology (MIT)."
+    },
+    {
+     "k": 4,
+     "text": "He founded the Center for Advanced Visual Studies at MIT to form a community composed of artists and scientists."
+    },
+    {
+     "k": 5,
+     "text": "His exhibition in 1951 titled The New Landscape became the basis of his book The New Landscape in Art and Science, which was published several years later."
+    },
+    {
+     "k": 6,
+     "text": "In the book, he presented images that were not previously available, captured by the latest scientific devices."
+    },
+    {
+     "k": 7,
+     "text": "In 1995, a museum to house his works was established in Eger, Hungary."
+    },
+    {
+     "k": 8,
+     "text": "He was a great pioneer in connecting art and technology."
+    }
+   ],
+   "choices": [
+    "헝가리에서 그림을 공부했다.",
+    "1937년에 MIT에서 시각 디자인을 가르치기 시작했다.",
+    "그의 전시회를 기반으로 책이 출판되었다.",
+    "그의 작품을 소장하기 위한 박물관이 설립되었다.",
+    "예술과 기술을 연결하는 데 있어서 위대한 개척자였다."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2509#27",
+   "no": 27,
+   "type_id": "R-NOTICE",
+   "stem": "University of Teverley Campus Visit Day에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "University of Teverley Campus Visit Day Do you want to see if the University of Teverley is the right fit for you?"
+    },
+    {
+     "k": 1,
+     "text": "Come to our annual campus visit event for prospective students on Thursday, September 26th."
+    },
+    {
+     "k": 2,
+     "text": "Participants ∙ 3rd-year high school students only Meeting Time & Place ∙ The auditorium at the Student Center at 9:30 a.m."
+    },
+    {
+     "k": 3,
+     "text": "Schedule ∙ 10:00 a.m.: Presentation on the admissions process ∙ 10:30 a.m.: Campus tour ∙ 12:00 p.m.: Free lunch provided at the students’ cafeteria ∙ 1:00 p.m.: Q&A with the student tour staff ※ After the event, a T-shirt with our university logo will be given out as a gift."
+    },
+    {
+     "k": 4,
+     "text": "Registration ∙ Register by 6 p.m., September 17th, on our website, www.teverley.edu."
+    }
+   ],
+   "choices": [
+    "고등학교 3학년 학생만 참여할 수 있다.",
+    "입학 절차에 관한 소개가 예정되어 있다.",
+    "점심은 무료로 제공되지 않는다.",
+    "티셔츠가 선물로 주어질 것이다.",
+    "등록은 학교 웹사이트에서 한다."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2509#28",
+   "no": 28,
+   "type_id": "R-NOTICE",
+   "stem": "2024 Green Future Webtoon Contest에 관한 다음 안내문의 내용과 일치하는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "2024 Green Future Webtoon Contest Showcase your creativity and artistic talents by creating a webtoon that captures your vision of a cleaner environment."
+    },
+    {
+     "k": 1,
+     "text": "Theme: Renewable energy for a green future Submission Details ∙ Submissions will be accepted from October 1st to November 30th. ∙ Submissions should be uploaded to our website. ∙ Each participant is allowed to submit only one webtoon."
+    },
+    {
+     "k": 2,
+     "text": "Prizes Prize money Number of winners (per winner) 1st prize 1 $3,000 2nd prize 2 $2,000 3rd prize 3 $1,000 ∙ The winners will be decided by the selection committee and will be announced on December 30th. ※ For more information, visit our website, www.grnftr.org."
+    }
+   ],
+   "choices": [
+    "주제는 농업 기술의 미래이다.",
+    "출품은 11월 30일부터이다.",
+    "각 참가자는 두 개의 웹툰을 제출할 수 있다.",
+    "2등상은 세 명에게 주어진다.",
+    "수상자는 선정 위원회에서 결정될 것이다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2509#29",
+   "no": 29,
+   "type_id": "R-GRAMMAR",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Victorian England is characterised by the full development of the Industrial Revolution."
+    },
+    {
+     "k": 1,
+     "text": "England became the first industrial nation in the world and, by 1850, the first nation to have more people ① employed in industry than in agriculture."
+    },
+    {
+     "k": 2,
+     "text": "Expanding trade coincided with the growth of the Empire and brought great wealth to Britain, but this wealth was not ② evenly distributed."
+    },
+    {
+     "k": 3,
+     "text": "Many enterprising individuals (the ‘self-made men’) rose from humble origins to positions of wealth and influence, but large sections of the working class ③ were forced into the overcrowded slums of large cities where they worked long hours for low wages in unhealthy conditions."
+    },
+    {
+     "k": 4,
+     "text": "The manufacturing towns of the north of England provided some of the worst examples and ④ inspired such socially conscious novels as Kingsley’s Alton Locke, Gaskell’s Mary Barton, and Dickens’s Hard Times."
+    },
+    {
+     "k": 5,
+     "text": "In the south there was London, already the largest city in the world, showing all the crime, evil, and misery ⑤ whose result from overpopulation and unplanned growth."
+    }
+   ],
+   "choices": [
+    "employed in industry than in agriculture. Expanding trade coincided with the growth of the Empire and brought great wealth to Britain, but this wealth was not",
+    "evenly distributed. Many enterprising individuals (the ‘self-made men’) rose from humble origins to positions of wealth and influence, but large sections of the working class",
+    "were forced into the overcrowded slums of large cities where they worked long hours for low wages in unhealthy conditions. The manufacturing towns of the north of England provided some of the worst examples and",
+    "inspired such socially conscious novels as Kingsley’s Alton Locke, Gaskell’s Mary Barton, and Dickens’s Hard Times. In the south there was London, already the largest city in the world, showing all the crime, evil, and misery",
+    "whose result from overpopulation and unplanned growth."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2509#30",
+   "no": 30,
+   "type_id": "R-VOCAB",
+   "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "We all like to think of ourselves as rational actors, careful and considered in our thinking, capable of sound and reliable judgments."
+    },
+    {
+     "k": 1,
+     "text": "We might believe that we generally consider different points of view and make ① informed decisions."
+    },
+    {
+     "k": 2,
+     "text": "We are, in fact, “predictably irrational,” as psychologist Dan Ariely titled his book on the topic."
+    },
+    {
+     "k": 3,
+     "text": "All of us engage in automatic, reflexive thinking, typically taking the ② easier path and conserving mental effort."
+    },
+    {
+     "k": 4,
+     "text": "Although we each may have the subjective impression that we are careful thinkers, we often make snap judgments or no real judgments at all."
+    },
+    {
+     "k": 5,
+     "text": "In addition, numerous biases inhibit or override reflective, deliberative thought; intuitive theories can also interfere with ③ acceptance of accurate scientific explanations."
+    },
+    {
+     "k": 6,
+     "text": "Understanding more about how our minds work and how biases may operate can make us each ④ less subject to fallacious reasoning, more rational, and more aware of the problems in others’ thinking."
+    },
+    {
+     "k": 7,
+     "text": "Learning to understand the built-in ⑤ rationality of our mental processes can also help us improve our ability to inform others more effectively."
+    }
+   ],
+   "choices": [
+    "informed decisions. We are, in fact, “predictably irrational,” as psychologist Dan Ariely titled his book on the topic. All of us engage in automatic, reflexive thinking, typically taking the",
+    "easier path and conserving mental effort. Although we each may have the subjective impression that we are careful thinkers, we often make snap judgments or no real judgments at all. In addition, numerous biases inhibit or override reflective, deliberative thought; intuitive theories can also interfere with",
+    "acceptance of accurate scientific explanations. Understanding more about how our minds work and how biases may operate can make us each",
+    "less subject to fallacious reasoning, more rational, and more aware of the problems in others’ thinking. Learning to understand the built-in",
+    "rationality of our mental processes can also help us improve our ability to inform others more effectively. * intuitive: 직관적인 ** fallacious: 오류가 있는 5"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2509#31",
+   "no": 31,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "There has been a lot of discussion on why moths are attracted to light."
+    },
+    {
+     "k": 1,
+     "text": "The consensus seems to hold that moths are not so much attracted to lights as they are ______ by them."
+    },
+    {
+     "k": 2,
+     "text": "The light becomes a sensory overload that disorients the insects and sends them into a holding pattern."
+    },
+    {
+     "k": 3,
+     "text": "A hypothesis called the Mach band theory suggests that moths see a dark area around a light source and head for it to escape the light."
+    },
+    {
+     "k": 4,
+     "text": "Another theory suggests that moths perceive the light coming from a source as a diffuse halo with a dark spot in the center."
+    },
+    {
+     "k": 5,
+     "text": "The moths, attempting to escape the light, fly toward that imagined “portal,” bringing them closer to the source."
+    },
+    {
+     "k": 6,
+     "text": "As they approach the light, their reference point changes and they circle the light hopelessly trying to reach the portal."
+    },
+    {
+     "k": 7,
+     "text": "Everyone is familiar with moths circling their porch lights."
+    },
+    {
+     "k": 8,
+     "text": "Their flight appears to have no purpose, but they are, it is believed, trying to escape the pull of the light."
+    }
+   ],
+   "choices": [
+    "warmed",
+    "trapped",
+    "targeted",
+    "protected",
+    "rejected"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2509#32",
+   "no": 32,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "One of the factors determining the use of technologies of communication will be the kinds of investments made in equipment and personnel; who makes them, and what they expect in return."
+    },
+    {
+     "k": 1,
+     "text": "There is no guarantee that the investment will necessarily be in forms of communication that ______."
+    },
+    {
+     "k": 2,
+     "text": "Because the ownership of investment funds tends to be in the hands of commercial organisations, the modernisation of communications infrastructure only takes place on the basis of potential profitability."
+    },
+    {
+     "k": 3,
+     "text": "Take, for example, the installation of fibre-optic communications cable across the African continent."
+    },
+    {
+     "k": 4,
+     "text": "A number of African nations are involved in the development but its operational structures will be oriented to those who can pay for access."
+    },
+    {
+     "k": 5,
+     "text": "Many states that might wish to use it for education and information may not only find it too expensive but also simply unavailable to them."
+    },
+    {
+     "k": 6,
+     "text": "There can be no doubt that the development has been led by investment opportunity rather than community demand."
+    }
+   ],
+   "choices": [
+    "require minimal cost and effort to maintain",
+    "are most appropriate for the majority of people",
+    "are in line with current standards and global norms",
+    "employ some of the most advanced technologies",
+    "promote the commercial interests of companies"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2509#33",
+   "no": 33,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "City quality is so crucial for optional activities that the extent of staying activities can often be used as a measuring stick for the quality of the city as well as of its space."
+    },
+    {
+     "k": 1,
+     "text": "Many pedestrians in a city are not necessarily an indication of good city quality ― many people walking around can often be a sign of insufficient transit options or long distances between the various functions in the city."
+    },
+    {
+     "k": 2,
+     "text": "Conversely, it can be claimed that a city in which many people are not walking often indicates good city quality."
+    },
+    {
+     "k": 3,
+     "text": "In a city like Rome, it is the large number of people standing or sitting in squares rather than walking that is conspicuous."
+    },
+    {
+     "k": 4,
+     "text": "And it’s not due to necessity but rather that ______."
+    },
+    {
+     "k": 5,
+     "text": "It is hard to keep moving in city space with so many temptations to stay."
+    },
+    {
+     "k": 6,
+     "text": "In contrast are many new quarters and complexes that many people walk through but rarely stop or stay in."
+    }
+   ],
+   "choices": [
+    "the city quality is so inviting",
+    "public spaces are already occupied",
+    "public transportation is not available",
+    "major tourist spots are within walking distance",
+    "the city’s administrative buildings are concentrated"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2509#34",
+   "no": 34,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "That people need other people is hardly news, but for Rousseau this dependence extended far beyond companionship or even love, into the very process of becoming human."
+    },
+    {
+     "k": 1,
+     "text": "Rousseau believed that people are not born but made, every individual a bundle of potentials whose realization requires the active involvement of other people."
+    },
+    {
+     "k": 2,
+     "text": "Self-development is a social process."
+    },
+    {
+     "k": 3,
+     "text": "Self-sufficiency is an impossible fantasy."
+    },
+    {
+     "k": 4,
+     "text": "Much of the time Rousseau wished passionately that it were not: Robinson Crusoe was a favorite book, and he yearned to be free from the pains and uncertainties of social life."
+    },
+    {
+     "k": 5,
+     "text": "But his writings document with extraordinary clarity ______."
+    },
+    {
+     "k": 6,
+     "text": "“Our sweetest existence is relative and collective, and our true self is not entirely within us.”"
+    },
+    {
+     "k": 7,
+     "text": "And it is kindness ― which Rousseau analyzed under the rubric of pitié, which translates as “pity” but is much closer to “sympathy” as Hume and Smith defined it ― that is the key to this collective existence."
+    }
+   ],
+   "choices": [
+    "the necessity of philosophical study to understand human nature",
+    "the development of self-sufficiency through literary works",
+    "the shaping of the individual by his emotional attachments",
+    "the making of the self-reliant man through his struggles",
+    "the difficulty of trusting other people wholeheartedly"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2509#35",
+   "no": 35,
+   "type_id": "R-IRRELEVANT",
+   "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The best dealers offer a much broader service than merely having their goods on display and ‘selling from stock’."
+    },
+    {
+     "k": 1,
+     "text": "Once they know the needs of a particular collector they can actively seek specific items to fill gaps in the collection."
+    },
+    {
+     "k": 2,
+     "text": "① Because it is their business, to which they devote themselves full-time, they will inevitably have a much wider network than any non-professional collector can ever develop."
+    },
+    {
+     "k": 3,
+     "text": "② As a matter of course they can enquire about the availability of pieces from dealers in other cities and, most crucially in some categories, from overseas."
+    },
+    {
+     "k": 4,
+     "text": "③ They will be routinely informed of news of all auctions and important private sales, and should be well-enough connected to hear occasionally of items which are not yet quite on sale but might be available for a certain price."
+    },
+    {
+     "k": 5,
+     "text": "④ The main advantage of buying from a dealer is getting personalised service on your purchases."
+    },
+    {
+     "k": 6,
+     "text": "⑤ In turn, they can circulate their own contacts with ‘want-lists’ of desired items or subjects, multiplying their client collectors’ chances of expanding their collections."
+    }
+   ],
+   "choices": [
+    "Because it is their business, to which they devote themselves full-time, they will inevitably have a much wider network than any non-professional collector can ever develop.",
+    "As a matter of course they can enquire about the availability of pieces from dealers in other cities and, most crucially in some categories, from overseas.",
+    "They will be routinely informed of news of all auctions and important private sales, and should be well-enough connected to hear occasionally of items which are not yet quite on sale but might be available for a certain price.",
+    "The main advantage of buying from a dealer is getting personalised service on your purchases.",
+    "In turn, they can circulate their own contacts with ‘want-lists’ of desired items or subjects, multiplying their client collectors’ chances of expanding their collections."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2509#36",
+   "no": 36,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "If learning were simply a matter of accumulating lists of facts, then it shouldn’t make any difference if we are presented with information that is just a little bit beyond what we already know or totally new information."
+    },
+    {
+     "k": 1,
+     "text": "(A) If we are trying to understand something totally new, however, we need to make larger adjustments to the units of the patterns we already have, which requires changing the strengths of large numbers of connections in our brain, and this is a difficult, tiring process."
+    },
+    {
+     "k": 2,
+     "text": "(B) The adjustments are clearly smallest when the new information is only slightly new ― when it is compatible with what we already know, so that the old patterns need only a little bit of adjustment to accommodate the new knowledge."
+    },
+    {
+     "k": 3,
+     "text": "(C) Each fact would simply be stored separately."
+    },
+    {
+     "k": 4,
+     "text": "According to connectionist theory, however, our knowledge is organized into patterns of activity, and each time we learn something new we have to modify the old patterns so as to keep the old material while adding the new information."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2509#37",
+   "no": 37,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The generally close connection between health and what animals want exists because wanting to obtain the right things and wanting to avoid the wrong ones are major ways in which animals keep themselves healthy."
+    },
+    {
+     "k": 1,
+     "text": "(A) They can take pre-emptive action so that the worst never happens."
+    },
+    {
+     "k": 2,
+     "text": "They start to want things that will be necessary for their health and survival not for now but for some time in the future."
+    },
+    {
+     "k": 3,
+     "text": "(B) Animals have evolved many different ways of maintaining their health and then regaining it again once it has been damaged, such as an ability to heal wounds when they are injured and an amazingly complex immune system for warding off infection."
+    },
+    {
+     "k": 4,
+     "text": "(C) Animals are equally good, however, at dealing with injury and disease before they even happen."
+    },
+    {
+     "k": 5,
+     "text": "They have evolved a complex set of mechanisms for anticipating and avoiding danger altogether."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2509#38",
+   "no": 38,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "If not, the robot might endlessly chase itself rather than the blocks."
+    },
+    {
+     "k": 1,
+     "text": "People involved in the conception and engineering of robots designed to perceive and act know how fundamental is the ability to discriminate oneself from other entities in the environment."
+    },
+    {
+     "k": 2,
+     "text": "Without such an ability, no goal-oriented action would be possible."
+    },
+    {
+     "k": 3,
+     "text": "( ① ) Imagine that you have to build a robot able to search for blocks scattered in a room in order to pile them."
+    },
+    {
+     "k": 4,
+     "text": "( ② ) Even this simple task would require that your machine be able to discriminate between stimulation that originates from its own machinery and stimulation that originates from the blocks in the environment."
+    },
+    {
+     "k": 5,
+     "text": "( ③ ) Suppose that you equip your robot with an artificial eye and an artificial arm to detect, grab, and pile the blocks."
+    },
+    {
+     "k": 6,
+     "text": "( ④ ) To be successful, your machine will have to have some built-in system enabling it to discriminate between the detection of a block and the detection of its own arm."
+    },
+    {
+     "k": 7,
+     "text": "( ⑤ ) Your robot would engage in circular, self-centered acts that would drive it away from the target or external goal."
+    }
+   ],
+   "choices": [
+    ") Imagine that you have to build a robot able to search for blocks scattered in a room in order to pile them. (",
+    ") Even this simple task would require that your machine be able to discriminate between stimulation that originates from its own machinery and stimulation that originates from the blocks in the environment. (",
+    ") Suppose that you equip your robot with an artificial eye and an artificial arm to detect, grab, and pile the blocks. (",
+    ") To be successful, your machine will have to have some built-in system enabling it to discriminate between the detection of a block and the detection of its own arm. (",
+    ") Your robot would engage in circular, self-centered acts that would drive it away from the target or external goal. * entity: 실재물 ( 物) 7"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2509#39",
+   "no": 39,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Unfortunately, at the scales, accuracy, and precision most useful to protected area management, the future not only promises to be unprecedented, but it also promises to be unpredictable."
+    },
+    {
+     "k": 1,
+     "text": "To decide whether and how to intervene in ecosystems, protected area managers normally need a reasonably clear idea of what future ecosystems would be like if they did not intervene."
+    },
+    {
+     "k": 2,
+     "text": "( ① ) Management practices usually involve defining a more desirable future condition and implementing management actions designed to push or guide ecosystems toward that condition."
+    },
+    {
+     "k": 3,
+     "text": "( ② ) Managers need confidence in the likely outcomes of their interventions."
+    },
+    {
+     "k": 4,
+     "text": "( ③ ) This traditional and inherently logical approach requires a high degree of predictive ability, and predictions must be developed at appropriate spatial and temporal scales, often localized and near-term."
+    },
+    {
+     "k": 5,
+     "text": "( ④ ) To illustrate this, consider the uncertainties involved in predicting climatic changes, how ecosystems are likely to respond to climatic changes, and the likely efficacy of actions that might be taken to counter adverse effects of climatic changes."
+    },
+    {
+     "k": 6,
+     "text": "( ⑤ ) Comparable uncertainties surround the nature and magnitude of future changes in other ecosystem stressors."
+    }
+   ],
+   "choices": [
+    ") Management practices usually involve defining a more desirable future condition and implementing management actions designed to push or guide ecosystems toward that condition. (",
+    ") Managers need confidence in the likely outcomes of their interventions. (",
+    ") This traditional and inherently logical approach requires a high degree of predictive ability, and predictions must be developed at appropriate spatial and temporal scales, often localized and near-term. (",
+    ") To illustrate this, consider the uncertainties involved in predicting climatic changes, how ecosystems are likely to respond to climatic changes, and the likely efficacy of actions that might be taken to counter adverse effects of climatic changes. (",
+    ") Comparable uncertainties surround the nature and magnitude of future changes in other ecosystem stressors. [3 점] * adverse: 해로운 ** magnitude: 크기"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2509#40",
+   "no": 40,
+   "type_id": "R-SUMMARY",
+   "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Human speech differs from the cries of other species in many ways."
+    },
+    {
+     "k": 1,
+     "text": "One very important distinction is that all other animals use one call for one message as the general principle of communication."
+    },
+    {
+     "k": 2,
+     "text": "This means that the number of possible messages is very restricted."
+    },
+    {
+     "k": 3,
+     "text": "If a new message is to be included in the system, a new sound has to be introduced, too."
+    },
+    {
+     "k": 4,
+     "text": "After the first few tens of sounds it becomes difficult to invent new distinctive sounds, and also to remember them for the next time they are needed."
+    },
+    {
+     "k": 5,
+     "text": "Human speech builds on the principle of combining a restricted number of sounds into an unlimited number of messages."
+    },
+    {
+     "k": 6,
+     "text": "In a typical human language there are something like thirty or forty distinctive speech sounds."
+    },
+    {
+     "k": 7,
+     "text": "These sounds can be combined into chains to form a literally unlimited number of words."
+    },
+    {
+     "k": 8,
+     "text": "Even a small child, who can communicate by only one word at a time, uses a system for communication that is infinitely superior to any system utilized by any other animal."
+    },
+    {
+     "k": 9,
+     "text": "In animal cries, each call (A) ______ a different message, which limits the number of possible messages, whereas human language creates an unlimited number of messages using a (B) ______ set of distinctive sounds."
+    }
+   ],
+   "choices": [
+    "represents…… finite",
+    "symbolizes…… universal",
+    "distorts …… fixed",
+    "expresses …… novel",
+    "records …… complex"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2509#41",
+   "no": 41,
+   "type_id": "X-TITLE",
+   "stem": "윗글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "People are correct when they feel that the written poetry of literate societies and the oral poetry of non-literate ones differ considerably from the everyday language spoken in the community."
+    },
+    {
+     "k": 1,
+     "text": "Listeners not only accept the (a) strange use of words, rearrangement of word order, assonance, alliteration, rhythm, rhyme, compression of thought, and so on ― they actually expect to find these things in poetry and they are disappointed when poetry does not sound “poetic.”"
+    },
+    {
+     "k": 2,
+     "text": "But those who regard poetry as a (b) different category of language altogether are deaf to the true achievements of the poet."
+    },
+    {
+     "k": 3,
+     "text": "Rather, the poet artfully manipulates the same raw materials of his language as are used in everyday speech; his skill is to find new possibilities in the resources already in the language."
+    },
+    {
+     "k": 4,
+     "text": "In much the same way that people living at the seashore become so accustomed to the sound of waves that they no longer hear it, most of us have become (c) sensitive to the flood tide of words, millions of them every day, that hit our eardrums."
+    },
+    {
+     "k": 5,
+     "text": "One function of poetry is to depict the world with a (d) fresh perception ― to make it strange ― so that we will listen to language once again."
+    },
+    {
+     "k": 6,
+     "text": "But the successful poet never departs so far into the strange world of language that none of his listeners can (e) follow him."
+    },
+    {
+     "k": 7,
+     "text": "He still remains the communicator, the man of speech."
+    }
+   ],
+   "choices": [
+    "Make It New: How Poetry Refreshes Everyday Language",
+    "Why Do Poets No Longer Seek Inspiration from Nature?",
+    "The Influence of Natural Sounds on Poetic Expression",
+    "Ways to Cite Poetic Expressions in Everyday Speech",
+    "Beauty Rediscovered: The Return of Oral Poetry"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2509#42",
+   "no": 42,
+   "type_id": "X-VOCAB",
+   "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "People are correct when they feel that the written poetry of literate societies and the oral poetry of non-literate ones differ considerably from the everyday language spoken in the community."
+    },
+    {
+     "k": 1,
+     "text": "Listeners not only accept the (a) strange use of words, rearrangement of word order, assonance, alliteration, rhythm, rhyme, compression of thought, and so on ― they actually expect to find these things in poetry and they are disappointed when poetry does not sound “poetic.”"
+    },
+    {
+     "k": 2,
+     "text": "But those who regard poetry as a (b) different category of language altogether are deaf to the true achievements of the poet."
+    },
+    {
+     "k": 3,
+     "text": "Rather, the poet artfully manipulates the same raw materials of his language as are used in everyday speech; his skill is to find new possibilities in the resources already in the language."
+    },
+    {
+     "k": 4,
+     "text": "In much the same way that people living at the seashore become so accustomed to the sound of waves that they no longer hear it, most of us have become (c) sensitive to the flood tide of words, millions of them every day, that hit our eardrums."
+    },
+    {
+     "k": 5,
+     "text": "One function of poetry is to depict the world with a (d) fresh perception ― to make it strange ― so that we will listen to language once again."
+    },
+    {
+     "k": 6,
+     "text": "But the successful poet never departs so far into the strange world of language that none of his listeners can (e) follow him."
+    },
+    {
+     "k": 7,
+     "text": "He still remains the communicator, the man of speech."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2509#43",
+   "no": 43,
+   "type_id": "X-ORDER",
+   "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) Helen was thrilled when she received a notification on a second-hand shopping app from a seller named Anna."
+    },
+    {
+     "k": 1,
+     "text": "For months, she had been looking for a Philodendron gloriosum, a Colombian plant with dark, velvety leaves shaped like hearts."
+    },
+    {
+     "k": 2,
+     "text": "She had almost given up on getting one."
+    },
+    {
+     "k": 3,
+     "text": "Anna, though, had put one up for sale."
+    },
+    {
+     "k": 4,
+     "text": "The posting read, “(a) I’m selling my favorite plant, because I’m moving abroad."
+    },
+    {
+     "k": 5,
+     "text": "If you pick it up today from Edincester Heights, you can have it for the current price, which is half the market rate.”"
+    },
+    {
+     "k": 6,
+     "text": "(B) Arriving at the building, Helen could identify Julia by the large paper bag she was holding."
+    },
+    {
+     "k": 7,
+     "text": "The bag had leaves sticking out of the top."
+    },
+    {
+     "k": 8,
+     "text": "(b) She said, “You must be Julia!”"
+    },
+    {
+     "k": 9,
+     "text": "Laughing, the woman said, “Yes!"
+    },
+    {
+     "k": 10,
+     "text": "Please take good care of this plant."
+    },
+    {
+     "k": 11,
+     "text": "Anna had it for six years, so she considers it family.”"
+    },
+    {
+     "k": 12,
+     "text": "From the bag, she pulled out another plant, a tiny one with thick, glossy leaves."
+    },
+    {
+     "k": 13,
+     "text": "“Are you familiar with this?"
+    },
+    {
+     "k": 14,
+     "text": "It’s called a Dragon’s Tail."
+    },
+    {
+     "k": 15,
+     "text": "(c) My housemate said you could take it too, if you’d like.”"
+    },
+    {
+     "k": 16,
+     "text": "(C) Helen immediately messaged the seller."
+    },
+    {
+     "k": 17,
+     "text": "“Hello!"
+    },
+    {
+     "k": 18,
+     "text": "I’m interested in purchasing (d) your plant."
+    },
+    {
+     "k": 19,
+     "text": "If it works for your schedule, I can be there in 10 minutes!”"
+    },
+    {
+     "k": 20,
+     "text": "Anna replied, “Hi, there!"
+    },
+    {
+     "k": 21,
+     "text": "I am at work right now, but my housemate, Julia, can meet you in front of the building.”"
+    },
+    {
+     "k": 22,
+     "text": "Unable to believe her good luck, Helen typed back in excitement, “Great!"
+    },
+    {
+     "k": 23,
+     "text": "I can leave now."
+    },
+    {
+     "k": 24,
+     "text": "I’ll wear a black baseball cap.”"
+    },
+    {
+     "k": 25,
+     "text": "(D) Helen exclaimed, “Yes, I’d love to!"
+    },
+    {
+     "k": 26,
+     "text": "Please thank Anna for me."
+    },
+    {
+     "k": 27,
+     "text": "Both are in such wonderful condition."
+    },
+    {
+     "k": 28,
+     "text": "Do you have any tips for keeping them in good shape?”"
+    },
+    {
+     "k": 29,
+     "text": "Handing over the bag, Julia replied, “I’m not a plant expert, but I know that Anna kept them away from windows to avoid direct sunlight."
+    },
+    {
+     "k": 30,
+     "text": "Why don’t you message (e) her?"
+    },
+    {
+     "k": 31,
+     "text": "She would be happy to offer advice.”"
+    },
+    {
+     "k": 32,
+     "text": "“I’ll be sure to do that,” Helen said, as she handed over the cash."
+    }
+   ],
+   "choices": [
+    "(B) － (D) － (C)",
+    "(C) － (B) － (D)",
+    "(C) － (D) － (B)",
+    "(D) － (B) － (C)",
+    "(D) － (C) － (B)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2509#44",
+   "no": 44,
+   "type_id": "X-REFER",
+   "stem": "밑줄 친 (a)～(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) Helen was thrilled when she received a notification on a second-hand shopping app from a seller named Anna."
+    },
+    {
+     "k": 1,
+     "text": "For months, she had been looking for a Philodendron gloriosum, a Colombian plant with dark, velvety leaves shaped like hearts."
+    },
+    {
+     "k": 2,
+     "text": "She had almost given up on getting one."
+    },
+    {
+     "k": 3,
+     "text": "Anna, though, had put one up for sale."
+    },
+    {
+     "k": 4,
+     "text": "The posting read, “(a) I’m selling my favorite plant, because I’m moving abroad."
+    },
+    {
+     "k": 5,
+     "text": "If you pick it up today from Edincester Heights, you can have it for the current price, which is half the market rate.”"
+    },
+    {
+     "k": 6,
+     "text": "(B) Arriving at the building, Helen could identify Julia by the large paper bag she was holding."
+    },
+    {
+     "k": 7,
+     "text": "The bag had leaves sticking out of the top."
+    },
+    {
+     "k": 8,
+     "text": "(b) She said, “You must be Julia!”"
+    },
+    {
+     "k": 9,
+     "text": "Laughing, the woman said, “Yes!"
+    },
+    {
+     "k": 10,
+     "text": "Please take good care of this plant."
+    },
+    {
+     "k": 11,
+     "text": "Anna had it for six years, so she considers it family.”"
+    },
+    {
+     "k": 12,
+     "text": "From the bag, she pulled out another plant, a tiny one with thick, glossy leaves."
+    },
+    {
+     "k": 13,
+     "text": "“Are you familiar with this?"
+    },
+    {
+     "k": 14,
+     "text": "It’s called a Dragon’s Tail."
+    },
+    {
+     "k": 15,
+     "text": "(c) My housemate said you could take it too, if you’d like.”"
+    },
+    {
+     "k": 16,
+     "text": "(C) Helen immediately messaged the seller."
+    },
+    {
+     "k": 17,
+     "text": "“Hello!"
+    },
+    {
+     "k": 18,
+     "text": "I’m interested in purchasing (d) your plant."
+    },
+    {
+     "k": 19,
+     "text": "If it works for your schedule, I can be there in 10 minutes!”"
+    },
+    {
+     "k": 20,
+     "text": "Anna replied, “Hi, there!"
+    },
+    {
+     "k": 21,
+     "text": "I am at work right now, but my housemate, Julia, can meet you in front of the building.”"
+    },
+    {
+     "k": 22,
+     "text": "Unable to believe her good luck, Helen typed back in excitement, “Great!"
+    },
+    {
+     "k": 23,
+     "text": "I can leave now."
+    },
+    {
+     "k": 24,
+     "text": "I’ll wear a black baseball cap.”"
+    },
+    {
+     "k": 25,
+     "text": "(D) Helen exclaimed, “Yes, I’d love to!"
+    },
+    {
+     "k": 26,
+     "text": "Please thank Anna for me."
+    },
+    {
+     "k": 27,
+     "text": "Both are in such wonderful condition."
+    },
+    {
+     "k": 28,
+     "text": "Do you have any tips for keeping them in good shape?”"
+    },
+    {
+     "k": 29,
+     "text": "Handing over the bag, Julia replied, “I’m not a plant expert, but I know that Anna kept them away from windows to avoid direct sunlight."
+    },
+    {
+     "k": 30,
+     "text": "Why don’t you message (e) her?"
+    },
+    {
+     "k": 31,
+     "text": "She would be happy to offer advice.”"
+    },
+    {
+     "k": 32,
+     "text": "“I’ll be sure to do that,” Helen said, as she handed over the cash."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2509#45",
+   "no": 45,
+   "type_id": "X-FACT",
+   "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) Helen was thrilled when she received a notification on a second-hand shopping app from a seller named Anna."
+    },
+    {
+     "k": 1,
+     "text": "For months, she had been looking for a Philodendron gloriosum, a Colombian plant with dark, velvety leaves shaped like hearts."
+    },
+    {
+     "k": 2,
+     "text": "She had almost given up on getting one."
+    },
+    {
+     "k": 3,
+     "text": "Anna, though, had put one up for sale."
+    },
+    {
+     "k": 4,
+     "text": "The posting read, “(a) I’m selling my favorite plant, because I’m moving abroad."
+    },
+    {
+     "k": 5,
+     "text": "If you pick it up today from Edincester Heights, you can have it for the current price, which is half the market rate.”"
+    },
+    {
+     "k": 6,
+     "text": "(B) Arriving at the building, Helen could identify Julia by the large paper bag she was holding."
+    },
+    {
+     "k": 7,
+     "text": "The bag had leaves sticking out of the top."
+    },
+    {
+     "k": 8,
+     "text": "(b) She said, “You must be Julia!”"
+    },
+    {
+     "k": 9,
+     "text": "Laughing, the woman said, “Yes!"
+    },
+    {
+     "k": 10,
+     "text": "Please take good care of this plant."
+    },
+    {
+     "k": 11,
+     "text": "Anna had it for six years, so she considers it family.”"
+    },
+    {
+     "k": 12,
+     "text": "From the bag, she pulled out another plant, a tiny one with thick, glossy leaves."
+    },
+    {
+     "k": 13,
+     "text": "“Are you familiar with this?"
+    },
+    {
+     "k": 14,
+     "text": "It’s called a Dragon’s Tail."
+    },
+    {
+     "k": 15,
+     "text": "(c) My housemate said you could take it too, if you’d like.”"
+    },
+    {
+     "k": 16,
+     "text": "(C) Helen immediately messaged the seller."
+    },
+    {
+     "k": 17,
+     "text": "“Hello!"
+    },
+    {
+     "k": 18,
+     "text": "I’m interested in purchasing (d) your plant."
+    },
+    {
+     "k": 19,
+     "text": "If it works for your schedule, I can be there in 10 minutes!”"
+    },
+    {
+     "k": 20,
+     "text": "Anna replied, “Hi, there!"
+    },
+    {
+     "k": 21,
+     "text": "I am at work right now, but my housemate, Julia, can meet you in front of the building.”"
+    },
+    {
+     "k": 22,
+     "text": "Unable to believe her good luck, Helen typed back in excitement, “Great!"
+    },
+    {
+     "k": 23,
+     "text": "I can leave now."
+    },
+    {
+     "k": 24,
+     "text": "I’ll wear a black baseball cap.”"
+    },
+    {
+     "k": 25,
+     "text": "(D) Helen exclaimed, “Yes, I’d love to!"
+    },
+    {
+     "k": 26,
+     "text": "Please thank Anna for me."
+    },
+    {
+     "k": 27,
+     "text": "Both are in such wonderful condition."
+    },
+    {
+     "k": 28,
+     "text": "Do you have any tips for keeping them in good shape?”"
+    },
+    {
+     "k": 29,
+     "text": "Handing over the bag, Julia replied, “I’m not a plant expert, but I know that Anna kept them away from windows to avoid direct sunlight."
+    },
+    {
+     "k": 30,
+     "text": "Why don’t you message (e) her?"
+    },
+    {
+     "k": 31,
+     "text": "She would be happy to offer advice.”"
+    },
+    {
+     "k": 32,
+     "text": "“I’ll be sure to do that,” Helen said, as she handed over the cash."
+    }
+   ],
+   "choices": [
+    "Helen은 중고 거래 앱에서 알림을 받았다.",
+    "Julia는 큰 종이 가방을 들고 있었다.",
+    "Helen은 판매자와 메시지를 주고받았다.",
+    "Helen은 야구 모자를 쓰겠다고 답했다.",
+    "Julia는 자신이 식물 전문가라고 말했다."
+   ],
+   "answer": 5
+  }
+ ]
+}

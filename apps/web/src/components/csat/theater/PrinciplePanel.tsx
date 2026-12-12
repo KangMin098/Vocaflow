@@ -117,7 +117,7 @@ export function PrinciplePanel({ slug, principle, why, sentenceCount, relationSe
           ) : (
             <div role="status" data-testid="principle-result" data-correct={grade.isCorrect} className="grid gap-2 rounded border border-[var(--bd)] p-4 text-sm">
               <p className="font-medium text-[var(--t1)]">{grade.isCorrect ? '주장과 근거를 정확히 연결했어요.' : '한 군데 이상 다시 볼 곳이 있어요.'}</p>
-              <p>주장 문장 — {grade.claimOk ? '맞아요' : grade.claimRestated ? '고른 문장은 주장을 다시 말한 문장이에요. 주장이 처음 드러난 문장을 찾아보세요' : '다시 보세요'}</p>
+              <p>주장 문장 — {grade.claimOk ? '맞아요' : grade.claimRestated ? '고른 문장은 주장을 다시 말한 문장이에요.' : '다시 보세요'}</p>
               <p>뒷받침 문장 — {grade.supportOk ? '맞아요' : [grade.supportMissed.length ? `빠진 문장: ${grade.supportMissed.map(nth).join(', ')}` : '', grade.supportExtra.length ? `뒷받침이 아닌 문장: ${grade.supportExtra.map(nth).join(', ')}` : ''].filter(Boolean).join(' · ')}</p>
               <p>관계 — {grade.relationOk ? '맞아요' : '다시 보세요'}</p>
               <p className="text-xs text-[var(--t3)]">기록은 내 학습 기록에 남았어요. 이 결과는 이번 확인 한 번의 결과예요.</p>

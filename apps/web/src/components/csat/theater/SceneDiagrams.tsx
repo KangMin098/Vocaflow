@@ -15,6 +15,7 @@ import { PATTERN_LABEL, ROLE_LABEL, TRANSFORM_LABEL, CUE_LABEL, type PassageDesi
 import { OPERATION_LABEL, TRUTH_LABEL, type InquiryDistractor, type InquiryPrinciple, type InquiryReview } from '@/lib/csat/inquiry/labels'
 
 import styles from './theater.module.css'
+import { lureBranchOf } from '@/lib/csat/method/lure-names'
 
 const HYPOTHESIS = '설계 가설 · 검수된 주석'
 /** 탐구 데이터의 검수 상태를 숨기지 않는다 — legacy 를 독립 검수 완료처럼 보이지 않게(v3 M2) */
@@ -103,7 +104,7 @@ export function DistractorDesign({ distractors, review = 'legacy' }: { distracto
       {distractors.map((d) => (
         <details key={d.n} className={styles.designRow} data-truth={d.truth}>
           <summary>
-            <b>{CIRCLED[d.n] ?? d.n}</b> {OPERATION_LABEL[d.operation] ?? d.operation}
+            <b>{CIRCLED[d.n] ?? d.n}</b> {lureBranchOf('inquiry', d.operation) ?? OPERATION_LABEL[d.operation] ?? d.operation}
             <span className={styles.roleAlt}> · {TRUTH_LABEL[d.truth]}</span>
           </summary>
           {d.preserved.length ? (

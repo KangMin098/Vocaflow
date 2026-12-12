@@ -36,6 +36,8 @@ import { plainText } from '@/lib/csat/map/v5/plain-words'
 import { ChangesPanel } from '@/components/csat/home/ChangesPanel'
 import { TodayPanel } from '@/components/csat/home/TodayPanel'
 import { RecheckPanel } from '@/components/csat/home/RecheckPanel'
+import { BundleStart } from '@/components/csat/home/BundleStart'
+import { bundlesEnabled } from '@/lib/csat/bundles/load'
 import { WrongEntryPanel } from '@/components/csat/home/WrongEntryPanel'
 import { itemDxHref } from '@/lib/csat/diagnosis/item-link'
 import { loadExamReport } from '@/lib/csat/diagnosis/report'
@@ -188,5 +190,5 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
     }
   }
   const mapSlot = mapData && (map === 'ok' || map === 'withheld') ? <MapScreen data={mapData} view="core" base="/csat/diagnosis" restore={restore} workspaceFirst /> : null
-  return <HomeLanding goalToday={goalToday} exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today || recheck || entry ? <>{entry}{recheck}{today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null}</> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
+  return <HomeLanding goalToday={goalToday} exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today || recheck || entry || bundlesEnabled() ? <>{bundlesEnabled() ? <BundleStart /> : null}{entry}{recheck}{today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null}</> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
 }

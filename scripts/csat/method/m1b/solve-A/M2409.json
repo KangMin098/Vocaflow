@@ -1,0 +1,424 @@
+{
+ "exam": "M2409",
+ "crew": "A",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "M2409#18": {
+   "steps": [
+    { "see": "Therefore 뒤 'asking for parent volunteers'", "judge": "공사 안전 문제(1~2)를 근거로 학부모 교통 봉사를 요청하는 글", "k": [3], "essential": true },
+    { "see": "신청 방법(이메일)과 감사 인사", "judge": "요청 목적을 확인", "k": [5, 7], "essential": false }
+   ],
+   "answer_relation": "3문장의 요청 행위를 '교통안전 봉사 참여 요청'으로 그대로 옮겼다.",
+   "decisive_marker": "Therefore",
+   "lures": {
+    "2": { "why": "봉사 시간(4)을 '교육 일정'으로 바꿔 세부 정보를 목적으로 올림", "k": [4] },
+    "3": { "why": "공사는 학교 시설이 아니라 학교 앞 도로이고 양해 요청도 없음 — 배경을 목적으로 올림", "k": [1] },
+    "4": { "why": "공사는 전제일 뿐 필요성 설명은 없음 — 배경 소재를 목적으로 올림", "k": [1, 2] },
+    "5": { "why": "안전 소재만 겹침; 수칙 준수 당부가 아니라 봉사자 모집", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M2409#19": {
+   "steps": [
+    { "see": "여행 취소·'long sigh'·못 볼 명소 생각", "judge": "처음 심경은 실망", "k": [0, 3, 4], "essential": true },
+    { "see": "동물원 소식 후 'sprung off the couch'·'What a turn of fortune!'", "judge": "나중 심경은 신남", "k": [10, 13], "essential": true }
+   ],
+   "answer_relation": "한숨·행운 탓 진술과 벌떡 일어나 외치는 행동을 감정어 두 개로 요약했다.",
+   "decisive_marker": "sigh / turn of fortune",
+   "lures": {
+    "2": { "why": "앞이 안도가 아니라 실망, 뒤가 불안이 아니라 흥분 — 방향이 거꾸로", "k": [3, 13] },
+    "3": { "why": "노크에 놀람은 있으나 짜증은 없음; 앞 심경도 놀람이 아님", "k": [5, 13] },
+    "4": { "why": "부끄러움의 원인 없음; 감사보다 환호", "k": [3, 13] },
+    "5": { "why": "처음에 무관심이 아니라 아쉬워함(4)", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M2409#20": {
+   "steps": [
+    { "see": "오해(두려움 없이 사는 것) vs 'quite the opposite'", "judge": "자신감은 두려움을 허용하는 것이라는 대립 구조", "k": [1, 2, 3], "essential": true },
+    { "see": "마지막 'step into fear… courage… builds confidence'", "judge": "결론: 두려운 미지로 들어가는 용기가 자신감을 키운다", "k": [9, 10], "essential": true }
+   ],
+   "answer_relation": "10문장의 '두려움 속으로 들어가는 용기'를 당위 주장 문장으로 바꿨다.",
+   "decisive_marker": "quite the opposite",
+   "lures": {
+    "1": { "why": "적성 파악은 지문 소재 밖; 자신 있는 일만 하는 것은 오히려 비판 대상", "k": [6, 7] },
+    "3": { "why": "사전 계획은 상식 끌어옴 — 지문은 미지 수용을 말함", "k": [10] },
+    "4": { "why": "약점 분석·과잉 자신감 경계는 옆 화제; vulnerability와 낱말만 닮음", "k": [8] },
+    "5": { "why": "기존 경험·지식 활용은 '할 줄 아는 것만 하기'(7)에 가까워 주장과 반대", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2409#21": {
+   "steps": [
+    { "see": "gold plating 정의: 불필요한 개선, 'demonstrate one's own talent'", "judge": "자기 능력 과시를 위한 품질 향상이 문제", "k": [0], "essential": true },
+    { "see": "'does not add value… removes valuable resources'", "judge": "최고 추구가 적정한 결과를 해친다 = 속담 의미", "k": [3, 4], "essential": true }
+   ],
+   "answer_relation": "0·3문장의 '자기 과시용 과잉 품질은 가치 없이 자원만 뺏는다'를 '바람직하지 않다'로 평가 진술화했다.",
+   "decisive_marker": "gold plating",
+   "lures": {
+    "1": { "why": "팀원 간 갈등은 지문에 없는 결과를 얹음", "k": [3] },
+    "3": { "why": "전문가 참여 자체가 아니라 그들의 과잉 작업이 문제 — 배경 인물을 원인으로 바꿈", "k": [1, 2] },
+    "4": { "why": "고객 요구 변화 대응은 옆 화제; 오히려 고객 요청에 가치 없는 일이 문제", "k": [3] },
+    "5": { "why": "기술 습득(2)은 동기일 뿐 성공 보장 여부를 말하지 않음", "k": [2] }
+   },
+   "hard": "속담의 추상성 — 'best'를 gold plating, 'good'을 고객 요구 충족으로 대응시켜야 함"
+  },
+  "M2409#22": {
+   "steps": [
+    { "see": "동화 압력 vs 부분 동화 모델", "judge": "갈등의 축은 정체성 유지", "k": [1, 2], "essential": true },
+    { "see": "'Once again, the challenge is to recognize… right to do so'", "judge": "결론: 다른 문화의 권리를 인정해야 한다", "k": [6], "essential": true }
+   ],
+   "answer_relation": "6문장의 '다르게 생각·행동할 권리 인정'을 '정체성 유지 권리에 대한 공동체 인식'으로 바꿨다.",
+   "decisive_marker": "the challenge is to recognize",
+   "lures": {
+    "2": { "why": "정책 수립은 지문에 없는 수단을 얹음", "k": [6] },
+    "3": { "why": "과거 이민자가 나라를 바꾼 사례(4)를 요지로 올림", "k": [4] },
+    "4": { "why": "국제 협력은 지문 소재 밖 상식", "k": [6] },
+    "5": { "why": "동화의 점진성은 요지가 아니며, 필자는 동화보다 인정 강조", "k": [1, 6] }
+   },
+   "hard": ""
+  },
+  "M2409#23": {
+   "steps": [
+    { "see": "목적: 청취자 규모 최대화", "judge": "원인: 대규모 청취자 확보 시도", "k": [0, 1, 2], "essential": true },
+    { "see": "As a result / In consequence → 인기곡, 위험 회피, 작은 재생목록", "judge": "그 결과를 서술하는 글", "k": [3, 5, 6], "essential": true }
+   ],
+   "answer_relation": "결과 연결사로 이어진 3~6문장을 'outcome of… attempts'로 묶었다.",
+   "decisive_marker": "As a result / In consequence",
+   "lures": {
+    "1": { "why": "국제 청취자는 지문 소재 밖", "k": [6] },
+    "2": { "why": "광고주가 청취자 취향에 영향은 아님 — 광고주는 목적의 배경", "k": [0] },
+    "3": { "why": "규모 증대의 어려움은 서술 안 됨", "k": [3] },
+    "4": { "why": "다양한 요구 충족은 반대 — 오히려 다양성(심리특성 등)보다 양을 중시", "k": [2] }
+   },
+   "hard": ""
+  },
+  "M2409#24": {
+   "steps": [
+    { "see": "'extended the shelf life of journalism'", "judge": "온라인 기록보관소로 기사 수명이 길어짐", "k": [2], "essential": true },
+    { "see": "'larger economic, social and cultural issues' 맥락 이해", "judge": "맥락이 넓어짐", "k": [3, 4], "essential": true }
+   ],
+   "answer_relation": "2문장(수명)과 4문장(맥락)을 'Lasting Longer and Contextually Wider'로 압축했다.",
+   "decisive_marker": "shelf life / contexts",
+   "lures": {
+    "2": { "why": "최신 콘텐츠는 반대 — 과거 기사 활용이 핵심", "k": [2] },
+    "3": { "why": "기자가 숨은 이야기를 밝힘이 아니라 독자의 맥락 이해", "k": [3] },
+    "4": { "why": "인쇄 신문으로의 여행은 반대 방향", "k": [0, 3] },
+    "5": { "why": "미래 전망은 없고 범위가 너무 넓음", "k": [4] }
+   },
+   "hard": "추상 명사가 많은 긴 3·4문장"
+  },
+  "M2409#25": {
+   "steps": [
+    { "see": "선지 ③ '35%보다 높고 40%보다 낮다'(2011·2021, 흑인·히스패닉)", "judge": "표 수치와 대조해 불일치 확인 — 표 자료가 없어 직접 대조 불가, 정답 표시로만 확정", "k": [3], "essential": true }
+   ],
+   "answer_relation": "표의 수치 범위를 틀린 구간으로 진술했다(표 미제공으로 어느 수치가 틀렸는지 확인 불가).",
+   "decisive_marker": "",
+   "lures": {
+    "1": { "why": "표 대조 필요 — 자료 없음, 정답 아님으로만 판단", "k": [1] },
+    "2": { "why": "표 대조 필요 — 자료 없음", "k": [2] },
+    "4": { "why": "표 대조 필요 — 자료 없음", "k": [4] },
+    "5": { "why": "표 대조 필요 — 자료 없음", "k": [5] }
+   },
+   "hard": "표(차트) 수치 데이터가 입력에 없어 실제 대조 풀이 불가"
+  },
+  "M2409#26": {
+   "steps": [
+    { "see": "'continued to perform as a pianist… until he died'", "judge": "연주 중단 서술과 정반대", "k": [8], "essential": true }
+   ],
+   "answer_relation": "8문장의 '평생 연주 지속'을 '연주 중단'으로 뒤집었다.",
+   "decisive_marker": "continued to perform",
+   "lures": {
+    "1": { "why": "1문장과 일치", "k": [1] },
+    "2": { "why": "2문장과 일치", "k": [2] },
+    "3": { "why": "4문장과 일치", "k": [4] },
+    "4": { "why": "6문장(1971 출판, 이듬해 수상)과 일치", "k": [6] }
+   },
+   "hard": ""
+  },
+  "M2409#27": {
+   "steps": [
+    { "see": "'Open on weekdays'", "judge": "주말 진행은 불일치", "k": [2], "essential": true }
+   ],
+   "answer_relation": "'weekdays'를 '주말'로 바꿨다.",
+   "decisive_marker": "weekdays",
+   "lures": {
+    "1": { "why": "volunteer guides와 일치", "k": [1] },
+    "3": { "why": "Scan the QR code와 일치", "k": [2] },
+    "4": { "why": "A bottle of water와 일치", "k": [3] },
+    "5": { "why": "weather conditions 취소와 일치", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M2409#28": {
+   "steps": [
+    { "see": "'top 10 photos selected by students will be exhibited'", "judge": "학생 선정 사진 전시와 일치", "k": [3], "essential": true }
+   ],
+   "answer_relation": "Note 문장을 그대로 우리말로 옮겼다.",
+   "decisive_marker": "selected by students",
+   "lures": {
+    "1": { "why": "10th annual — 처음이 아님", "k": [1] },
+    "2": { "why": "주제 지정(Beauty of Rivers…)", "k": [2] },
+    "3": { "why": "50 MB 이하만 가능", "k": [2] },
+    "4": { "why": "투표 10/11~10/13 사흘", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M2409#29": {
+   "steps": [
+    { "see": "When 부사절 뒤 ③ realizing으로 시작, 주어·동사 없음", "judge": "주절이 없음 → 명령문 동사원형 realize가 맞다(5문장 remind와 평행)", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "명령문 주절 동사 realize를 분사 realizing으로 바꿔 문장을 깨뜨렸다.",
+   "decisive_marker": "When … ,",
+   "lures": {
+    "1": { "why": "help + 목적어 + 원형부정사 do 정상", "k": [1] },
+    "2": { "why": "it = the stress, transform A into B의 목적어로 정상", "k": [2] },
+    "4": { "why": "remind oneself that절 정상", "k": [5] },
+    "5": { "why": "가주어 it… 진주어 to go 정상", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2409#30": {
+   "steps": [
+    { "see": "4문장: 생산지와의 연결 없이 구매", "judge": "그 결과 소비자·제품 단절이 '생겨났다'", "k": [4], "essential": true },
+    { "see": "④ countered(대응·반박하다) + a disconnect", "judge": "단절을 막았다는 뜻이 되어 흐름과 반대 → created가 적절", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "'단절을 낳았다'를 반의 방향의 countered로 바꿨다.",
+   "decisive_marker": "Therefore, renewing",
+   "lures": {
+    "1": { "why": "특정 지역 섬유 사용 — 산업화 이전 장소 결속과 맞음", "k": [1] },
+    "2": { "why": "교역이 섬유 이용 가능성을 늘림 — 자연스러움", "k": [2] },
+    "3": { "why": "산업혁명이 '장소 무관'에 기여 — 맞음", "k": [3] },
+    "5": { "why": "장소 가치 회복이 다시 연결 — 결론과 맞음", "k": [6] }
+   },
+   "hard": ""
+  },
+  "M2409#31": {
+   "steps": [
+    { "see": "교외 이주·자가용 의존·대중교통 쇠퇴", "judge": "공공에서 개인으로의 이동", "k": [0, 1, 2], "essential": true },
+    { "see": "여가가 가정 중심, 극장 대신 집 TV", "judge": "여가의 사유화", "k": [4, 5, 6], "essential": true }
+   ],
+   "answer_relation": "가정·개인 공간 중심 여가(4~6)를 명사 privatization으로 개념화했다.",
+   "decisive_marker": "centered around the home",
+   "lures": {
+    "1": { "why": "여가가 쇠퇴한 게 아니라 장소가 바뀜 — 대중교통 'decline'에 끌림", "k": [2, 4] },
+    "2": { "why": "획일화 근거 없음", "k": [4] },
+    "3": { "why": "복원 — 이전 상태 회귀가 아님, 새 변화", "k": [0] },
+    "5": { "why": "개인 맞춤은 '개인'만 겹침; 맞춤 선택 서술 없음", "k": [6] }
+   },
+   "hard": ""
+  },
+  "M2409#32": {
+   "steps": [
+    { "see": "But tags aren't ___ 뒤 'who is doing what… tags don't capture'", "judge": "태그는 상황 전체를 담지 못함", "k": [5, 6], "essential": true },
+    { "see": "고양이 예: 행동 정보 누락", "judge": "'무슨 일이 일어나는지에 대한 포괄적 묘사'가 아님", "k": [7], "essential": true }
+   ],
+   "answer_relation": "6·7문장의 '누가 무엇을 하는지 누락'을 부정 대상 'comprehensive description'으로 바꿨다.",
+   "decisive_marker": "who is doing what",
+   "lures": {
+    "1": { "why": "개별 객체 식별은 태그가 실제로 하는 일 — 부정하면 지문과 반대", "k": [4, 7] },
+    "3": { "why": "그림으로 정보 분류는 방향이 뒤집힌 옆 화제", "k": [3] },
+    "4": { "why": "낱말 순서 조직은 지문 소재 밖", "k": [6] },
+    "5": { "why": "유사 이미지 필터는 소재 밖", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2409#33": {
+   "steps": [
+    { "see": "이상적 혁신은 'only the next step'", "judge": "수용 조건 = 한 걸음 앞", "k": [1], "essential": true },
+    { "see": "수십 년 뒤 과학이 멘델 답할 질문을 마주함 → 곧 재발견", "judge": "이제 통찰이 한 걸음 거리에 있게 됨", "k": [5, 7], "essential": true }
+   ],
+   "answer_relation": "1문장의 'next step'을 멘델 사례에 되적용해 'only one step away'로 바꿨다.",
+   "decisive_marker": "the next step",
+   "lures": {
+    "1": { "why": "따라잡은 것은 통찰이 아니라 과학(지원 생태계) — 주어 뒤바뀜", "k": [2, 5] },
+    "2": { "why": "더 많은 질문은 반대 — 질문에 답함", "k": [5] },
+    "3": { "why": "과거·현재 주제 동시 해결은 근거 없음", "k": [4, 5] },
+    "5": { "why": "대중 수용이 아니라 과학자 재발견", "k": [7] }
+   },
+   "hard": "1문장 원리를 사례 끝에 다시 연결해야 함"
+  },
+  "M2409#34": {
+   "steps": [
+    { "see": "그림은 운반 어렵고 유일본", "judge": "사진 이전엔 장소가 이동·유통되기 어려웠다", "k": [1], "essential": true },
+    { "see": "끝문장 'spatiotemporal circulation of places'", "judge": "사진이 장소를 순환시킴 → 이전엔 장소가 잘 이동하지 못함", "k": [7], "essential": true }
+   ],
+   "answer_relation": "7문장의 '장소의 순환'을 사진 이전 상태로 부정해 'places did not travel well'로 바꿨다.",
+   "decisive_marker": "transported / circulation of places",
+   "lures": {
+    "1": { "why": "자연과의 연결은 소재 밖", "k": [1] },
+    "2": { "why": "그림이 주요 예술이었다는 상식 — 이동성 논지와 무관", "k": [1] },
+    "3": { "why": "예술의 모방 기능은 옆 화제", "k": [5] },
+    "4": { "why": "여행 욕구는 '여행' 낱말만 겹침; 사람의 욕구가 아니라 장소의 이동", "k": [7] }
+   },
+   "hard": "travel의 주어가 사람이 아니라 장소라는 비유"
+  },
+  "M2409#35": {
+   "steps": [
+    { "see": "흐름: 제한 요인 → 그럼에도 새 문화 등장 → 장벽을 줄일 요인 → 관심 증가", "judge": "재택근무 확산 추세 서술", "k": [0, 2, 4, 5], "essential": true },
+    { "see": "③ 적합 직원 선발 주의", "judge": "확산 추세가 아닌 시행 방법(실무 지침)으로 화제 이탈", "k": [3], "essential": true }
+   ],
+   "answer_relation": "재택근무 소재는 같지만 '직원 선발'이라는 옆 화제를 끼워 넣었다.",
+   "decisive_marker": "Despite these limitations",
+   "lures": {
+    "1": { "why": "0문장 'factors'를 These factors로 받아 지시 고리 완결", "k": [0, 1] },
+    "2": { "why": "these limitations가 1문장 요인을 받고 역접 전환 — 고리 정상", "k": [1, 2] },
+    "4": { "why": "barriers 감소 요인 — 2문장 새 문화 등장의 근거로 이어짐", "k": [2, 4] },
+    "5": { "why": "조직 관심 증가 — 확산 흐름 결론으로 맞음", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M2409#36": {
+   "steps": [
+    { "see": "주어진 글 끝 'stereotype generalizations'", "judge": "stereotype 낱말 정의·통념을 다루는 (C)가 먼저", "k": [0, 5], "essential": true },
+    { "see": "(C) '고정관념도 다른 일반화와 다르지 않다' → (A) 직관적 분류가 고정관념의 기초", "judge": "(A)의 원리 설명이 (C) 뒤", "k": [6, 1], "essential": true },
+    { "see": "(B) 'these tasks'", "judge": "(A)의 sort·examine 작업을 받음 → (A) 뒤", "k": [3], "essential": true }
+   ],
+   "answer_relation": "지시어 these tasks와 화제 전개(통념→원리→위험)로 순서를 정했다.",
+   "decisive_marker": "these tasks",
+   "lures": {
+    "1": { "why": "(A)-(C): (C)의 stereotype 통념 도입이 원리 설명 뒤로 와 첫 등장보다 늦음", "k": [5] },
+    "2": { "why": "(B) 첫머리: these tasks가 가리킬 작업이 아직 없음", "k": [3] },
+    "3": { "why": "(B) 첫머리: 지시 대상 없음", "k": [3] },
+    "5": { "why": "(C)-(B): these tasks가 (C)의 통념 진술을 받을 수 없음 — 지시 대상 불일치", "k": [3, 6] }
+   },
+   "hard": ""
+  },
+  "M2409#37": {
+   "steps": [
+    { "see": "주어진 글: 정원사가 비료로 돌봄", "judge": "(C) 'But if… not have a caretaker'가 바로 대조로 이어짐", "k": [1, 6], "essential": true },
+    { "see": "(C) 끝 'use their memory… histories'", "judge": "(B) 'Research in this area'와 변동 이력 식물로 이어짐", "k": [7, 4, 5], "essential": true },
+    { "see": "(A) 'In contrast, … history of nutrient abundance'", "judge": "(B)의 변동 이력 식물과 대조 → (B) 뒤", "k": [2], "essential": true }
+   ],
+   "answer_relation": "역접 But·지시구 this area·대조 In contrast의 연결로 순서를 확정했다.",
+   "decisive_marker": "In contrast",
+   "lures": {
+    "1": { "why": "(A) 첫머리: In contrast가 대조할 위험 감수 식물이 아직 없음 — 연결사 방향 불일치", "k": [2] },
+    "2": { "why": "(B) 첫머리: this area가 가리킬 기억 연구가 앞에 없음", "k": [4] },
+    "3": { "why": "(B) 첫머리 지시 대상 없음, (C)-(A)도 대조 고리 없음", "k": [4, 2] },
+    "4": { "why": "(C)-(A): In contrast 대조 대상(변동 이력 식물)이 아직 등장 전", "k": [2, 5] }
+   },
+   "hard": ""
+  },
+  "M2409#38": {
+   "steps": [
+    { "see": "주어진 문장 'millisecond precision'", "judge": "⑤ 뒤 'This microlevel access'가 받을 선행 내용", "k": [0, 7], "essential": true },
+    { "see": "④ 뒤 6문장은 마우스 클릭 예시로 정밀도 언급 없음", "judge": "6→7 사이 지시 고리 끊김 → ⑤에 삽입", "k": [6], "essential": true }
+   ],
+   "answer_relation": "주어진 문장의 '밀리초 정밀 편집'을 7문장이 'microlevel access'로 재지칭한다.",
+   "decisive_marker": "This microlevel access",
+   "lures": {
+    "1": { "why": "① 앞뒤는 undo 화제로 in other words가 2문장을 바로 받음 — 정밀도 끼면 끊김", "k": [2, 3] },
+    "2": { "why": "This 'undo' ability가 3문장을 받음 — 사이에 끼울 수 없음", "k": [4] },
+    "3": { "why": "In addition이 새 이점(프로그래밍 조작)을 도입 — 주어진 문장은 그 뒤 전제(조작)를 필요", "k": [5] },
+    "4": { "why": "For example이 5문장 '편집 단순화'를 예시 — 사이에 정밀도 끼면 예시 고리 끊김", "k": [5, 6] }
+   },
+   "hard": ""
+  },
+  "M2409#39": {
+   "steps": [
+    { "see": "주어진 문장 'specialists such as art critics… deeper familiarity'", "judge": "일반인은 기본 감각이면 충분(1~3) → 전문가는 더 깊은 지식 필요로 전환", "k": [0, 3], "essential": true },
+    { "see": "③ 뒤 'This is because every kind… challenges'", "judge": "더 깊은 지식이 유용한 이유 → 주어진 문장 바로 뒤", "k": [4], "essential": true }
+   ],
+   "answer_relation": "basic familiarity(3)와 deeper familiarity의 대조, 그리고 This is because의 이유 고리로 위치를 정했다.",
+   "decisive_marker": "This is because / deeper",
+   "lures": {
+    "1": { "why": "All that is required가 1문장을 직접 이어 받음 — 전문가 문장 끼면 대조 흐름 끊김", "k": [1, 2] },
+    "2": { "why": "This sense가 2문장 'general sense'를 받음 — 지시 고리 끊김", "k": [3] },
+    "4": { "why": "④ 위치면 This is because가 일반인의 기본 감각을 설명하게 돼 논리 불일치", "k": [3, 4] },
+    "5": { "why": "Critics… also가 4·5 연속 — 비평가 첫 등장보다 뒤에 옴", "k": [5, 6] }
+   },
+   "hard": ""
+  },
+  "M2409#40": {
+   "steps": [
+    { "see": "'under-documented'·'for lack of archives'·'lack of appropriate evidence'", "judge": "(A) 증거가 불충분", "k": [0, 5, 6], "essential": true },
+    { "see": "'clearer indication'·'may learn'", "judge": "(B) 이해를 풍부하게 함", "k": [2, 7], "essential": true }
+   ],
+   "answer_relation": "증거 부족 표현을 insufficient로, 더 분명한 이해·배움을 enrich로 요약했다.",
+   "decisive_marker": "lack of",
+   "lures": {
+    "1": { "why": "insignificant(하찮은)는 양 부족이 아닌 가치 판단; delay는 반대 방향", "k": [6, 2] },
+    "3": { "why": "concrete는 증거 부족과 반대", "k": [5] },
+    "4": { "why": "outdated는 시기 문제로 소재 밖", "k": [0] },
+    "5": { "why": "(A)는 맞으나 disturb는 부정 방향 — 필자는 긍정 평가", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2409#41": {
+   "steps": [
+    { "see": "첫 문장: 학교에서 배운 걸 잊었다고 생각하는 이유 = 과소평가", "judge": "글의 틀: 기억의 착각", "k": [0], "essential": true },
+    { "see": "맥락은 잊고 내용은 남아 착각이 생김 → 학교 기억도 그렇다", "judge": "학교에서 배운 게 없다는 느낌은 기억의 속임수", "k": [5, 10], "essential": true }
+   ],
+   "answer_relation": "0·10문장의 '학교에서 기억 못 한다는 착각'을 질문형 제목으로 바꿨다.",
+   "decisive_marker": "memory illusions",
+   "lures": {
+    "2": { "why": "신뢰도는 설득 예시(6~9)의 세부 — 예시를 요지로 올림", "k": [6] },
+    "3": { "why": "내용과 맥락의 '싸움'은 지문에 없는 관계를 얹음", "k": [2] },
+    "4": { "why": "학습 향상 방법은 소재 밖", "k": [0] },
+    "5": { "why": "출처보다 내용에 집중하라는 처방은 지문에 없음", "k": [9] }
+   },
+   "hard": ""
+  },
+  "M2409#42": {
+   "steps": [
+    { "see": "조건 '출처 기억이 어렵다면'", "judge": "학교에서 배운 것도 출처를 잊어 '기억 못 한다'고 결론 내리기 쉬움", "k": [10], "essential": true },
+    { "see": "(e) challenging", "judge": "반대 의미 → easy가 맞다", "k": [0, 10], "essential": true }
+   ],
+   "answer_relation": "결론의 '쉽다'를 반의어 challenging으로 뒤집었다.",
+   "decisive_marker": "If remembering the source… is difficult",
+   "lures": {
+    "1": { "why": "맥락과 내용이 다른 과정이라 맥락 없이 내용 보존 가능(3) — 맞음", "k": [3] },
+    "2": { "why": "어디서 들었는지 = 맥락 상실 — 맞음", "k": [4] },
+    "3": { "why": "맥락이 더 잊기 쉬워 착각 원인 — 맞음", "k": [5] },
+    "4": { "why": "처음엔 설득 안 되다가(But in time) 나중 변함 — 맞음", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2409#43": {
+   "steps": [
+    { "see": "(A) 끝 Alex의 진료 제안", "judge": "(D) 'Upon hearing this offer'가 받음 → (D) 먼저", "k": [4, 17], "essential": true },
+    { "see": "(D) 끝 Toby와 집을 나섬 → (B) 몇 시간 하이킹 후 정상, 밤 바람", "judge": "(B) 다음", "k": [23, 5], "essential": true },
+    { "see": "(C) 'After… the longest night'", "judge": "(B)의 밤 뒤 → 마지막", "k": [13], "essential": true }
+   ],
+   "answer_relation": "this offer 지시와 시간 순서(출발→정상·밤→아침)로 배열했다.",
+   "decisive_marker": "this offer",
+   "lures": {
+    "1": { "why": "(B) 먼저: 출발 준비(D)보다 하이킹이 앞서 시간 역전, this offer 고리 끊김", "k": [17] },
+    "2": { "why": "(C) 먼저: 밤이 지나기 전에 아침 — 시간 역전", "k": [13] },
+    "3": { "why": "(C) 먼저: 시간 역전, this offer 대상이 (C)에 없음", "k": [13, 17] },
+    "5": { "why": "(D)-(C): 'longest night'가 등장할 밤 장면(B)보다 앞에 옴", "k": [13] }
+   },
+   "hard": ""
+  },
+  "M2409#44": {
+   "steps": [
+    { "see": "(c) You: Sean이 Toby에게 하는 말", "judge": "Toby를 가리킴", "k": [15], "essential": true },
+    { "see": "(a) Alex가 Sean에게 You, (b)(d)(e)는 Sean", "judge": "나머지는 모두 Sean", "k": [3, 11, 17, 21], "essential": true }
+   ],
+   "answer_relation": "화자·청자 관계로 (c)만 개를 가리킴을 가렸다.",
+   "decisive_marker": "Finding Toby",
+   "lures": {
+    "1": { "why": "Alex가 Sean에게 하는 말의 You = Sean", "k": [3] },
+    "2": { "why": "he called to his companion = Sean", "k": [11] },
+    "4": { "why": "Sean replied의 I = Sean", "k": [17] },
+    "5": { "why": "친구 말을 따라 장비를 더한 he = Sean", "k": [21] }
+   },
+   "hard": ""
+  },
+  "M2409#45": {
+   "steps": [
+    { "see": "'the wind blew fiercely'", "judge": "바람이 잦아든 게 아니라 거세짐", "k": [9], "essential": true }
+   ],
+   "answer_relation": "'세차게 불었다'를 '잦아들었다'로 뒤집었다.",
+   "decisive_marker": "fiercely",
+   "lures": {
+    "1": { "why": "전화로 불평 — 일치", "k": [2] },
+    "2": { "why": "running toward a large pond — 일치", "k": [6] },
+    "4": { "why": "renewed sense of joy — 일치", "k": [16] },
+    "5": { "why": "hike he had read about — 일치", "k": [18] }
+   },
+   "hard": ""
+  }
+ }
+}

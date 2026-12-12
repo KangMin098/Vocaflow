@@ -1,0 +1,142 @@
+{
+ "2016#18": {
+  "anchor_k": 4,
+  "marker": "rather",
+  "signal": "대조·전환"
+ },
+ "2016#19": {
+  "anchor_k": 6,
+  "marker": "yet",
+  "signal": "대조·전환"
+ },
+ "2016#20": {
+  "anchor_k": 5,
+  "marker": "should",
+  "signal": "판단·요청 표현"
+ },
+ "2016#21": {
+  "anchor_k": 3,
+  "marker": "rewards",
+  "signal": "되풀이"
+ },
+ "2016#22": {
+  "anchor_k": 8,
+  "marker": "temporocentrism",
+  "signal": "되풀이"
+ },
+ "2016#23": {
+  "anchor_k": 4,
+  "marker": "for example",
+  "signal": "연결어"
+ },
+ "2016#24": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2016#25": {
+  "anchor_k": 9,
+  "marker": "painted",
+  "signal": "되풀이"
+ },
+ "2016#26": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2016#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2016#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2016#29": {
+  "anchor_k": 7,
+  "marker": "rather",
+  "signal": "대조·전환"
+ },
+ "2016#30": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "2016#31": {
+  "anchor_k": 6,
+  "marker": "though",
+  "signal": "대조·전환"
+ },
+ "2016#32": {
+  "anchor_k": 2,
+  "marker": "however",
+  "signal": "대조·전환"
+ },
+ "2016#33": {
+  "anchor_k": 4,
+  "marker": "not",
+  "signal": "부정어"
+ },
+ "2016#34": {
+  "anchor_k": 6,
+  "marker": "whitman",
+  "signal": "되풀이"
+ },
+ "2016#35": {
+  "anchor_k": 4,
+  "marker": "they",
+  "signal": "지시어"
+ },
+ "2016#36": {
+  "anchor_k": 5,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "2016#37": {
+  "anchor_k": 6,
+  "marker": "they",
+  "signal": "지시어"
+ },
+ "2016#38": {
+  "anchor_k": 8,
+  "marker": "not",
+  "signal": "부정어"
+ },
+ "2016#39": {
+  "anchor_k": 4,
+  "marker": "that",
+  "signal": "지시어"
+ },
+ "2016#40": {
+  "anchor_k": 1,
+  "marker": "performance",
+  "signal": "되풀이"
+ },
+ "2016#41": {
+  "anchor_k": 11,
+  "marker": "science",
+  "signal": "되풀이"
+ },
+ "2016#42": {
+  "anchor_k": 1,
+  "marker": "because",
+  "signal": "연결어"
+ },
+ "2016#43": {
+  "anchor_k": 26,
+  "marker": "that",
+  "signal": "지시어"
+ },
+ "2016#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "2016#45": {
+  "anchor_k": 31,
+  "marker": "though",
+  "signal": "대조·전환"
+ }
+}

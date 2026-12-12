@@ -66,6 +66,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   const at = typeof o.answeredAt === 'string' ? Date.parse(o.answeredAt) : Number.NaN
   const phase = o.phase == null ? 'practice' : typeof o.phase === 'string' && PHASES.has(o.phase as ItemAnswerPhase) ? (o.phase as ItemAnswerPhase) : undefined
   const srcSlug = o.src == null ? null : typeof o.src === 'string' && SLUG.test(o.src) ? o.src : undefined
+  // 판단 전 걸음(비계)을 받은 시도 — 숙달에 넣지 않는다(PROCESS_V2 §6 · 독립 첫 시도만). 참만 받는다
+  const scaffolded = o.scaffold === true
   const confidence = o.confidence == null ? null : typeof o.confidence === 'string' && (CONFIDENCE as readonly string[]).includes(o.confidence) ? (o.confidence as Confidence) : undefined
   if (!mutationId || !sessionId || analysisVersion === undefined || bundleId === undefined || dx === undefined || evidenceSentence === undefined || sec === undefined || phase === undefined || srcSlug === undefined || confidence === undefined
     || !Number.isFinite(at) || Math.abs(at - now) > SKEW_MS || (dx == null && choiceIn == null)) return fail(400, '요청 형식이 올바르지 않아요')
@@ -127,7 +129,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   const seen = await priorExposure(ctx.db, ctx.userId, itemId)
   if (seen.status === 'error') return fail(503, UNAVAILABLE)
   if (!resend && !seen.value) {
-    const saved = await saveItemAnswer(ctx.db, { userId: ctx.userId, synthetic: ctx.synthetic, mutationId, deviceSessionId: sessionId, itemId, phase, analysisVersion, response, isCorrect, sec: dx != null ? null : sec, answeredAt })
+    const saved = await saveItemAnswer(ctx.db, { userId: ctx.userId, synthetic: ctx.synthetic, mutationId, deviceSessionId: sessionId, itemId, phase, analysisVersion, response, isCorrect, sec: dx != null ? null : sec, answeredAt, scaffolded: dx == null && scaffolded })
     if (saved === 'conflict') return fail(409, '같은 제출 번호로 다른 판단을 보낼 수 없어요', 'conflict')
     if (saved === 'error') return fail(503, UNAVAILABLE)
     stored = true

@@ -1,0 +1,142 @@
+{
+ "2023#18": {
+  "anchor_k": 7,
+  "marker": "would like",
+  "signal": "판단·요청 표현"
+ },
+ "2023#19": {
+  "anchor_k": 6,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2023#20": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2023#21": {
+  "anchor_k": 6,
+  "marker": "also",
+  "signal": "연결어"
+ },
+ "2023#22": {
+  "anchor_k": 1,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2023#23": {
+  "anchor_k": 3,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2023#24": {
+  "anchor_k": 5,
+  "marker": "however",
+  "signal": "대조·전환"
+ },
+ "2023#25": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2023#26": {
+  "anchor_k": 7,
+  "marker": "although",
+  "signal": "대조·전환"
+ },
+ "2023#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2023#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2023#29": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2023#30": {
+  "anchor_k": 10,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2023#31": {
+  "anchor_k": 3,
+  "marker": "yet",
+  "signal": "대조·전환"
+ },
+ "2023#32": {
+  "anchor_k": 4,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2023#33": {
+  "anchor_k": 6,
+  "marker": "thus",
+  "signal": "연결어"
+ },
+ "2023#34": {
+  "anchor_k": 5,
+  "marker": "so",
+  "signal": "연결어"
+ },
+ "2023#35": {
+  "anchor_k": 4,
+  "marker": "should",
+  "signal": "판단·요청 표현"
+ },
+ "2023#36": {
+  "anchor_k": 1,
+  "marker": "that",
+  "signal": "지시어"
+ },
+ "2023#37": {
+  "anchor_k": 7,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "2023#38": {
+  "anchor_k": 7,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2023#39": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2023#40": {
+  "anchor_k": 1,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2023#41": {
+  "anchor_k": 0,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2023#42": {
+  "anchor_k": 5,
+  "marker": "for example",
+  "signal": "연결어"
+ },
+ "2023#43": {
+  "anchor_k": 23,
+  "marker": "it",
+  "signal": "지시어"
+ },
+ "2023#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "2023#45": {
+  "anchor_k": 32,
+  "marker": "",
+  "signal": "되풀이"
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "reviewed_sha": "e51fc0eac93c931ac9816e70f6c5f0cdbe226158",
+  "sampled": ["2017#20", "2017#24", "2017#29", "2017#33", "2017#37", "2017#40"],
+  "scores": {"2017#20": 16, "2017#24": 15, "2017#29": 15, "2017#33": 13, "2017#37": 14, "2017#40": 15},
+  "mean": 14.67,
+  "min": 13,
+  "causes": {
+    "c1": 0,
+    "c2": 24,
+    "c3": 1
+  },
+  "pass": false,
+  "problems": [
+    "c2: 24/28 open ability cues share one frame 'Q? // A. 여러분(,/은) ...' -- 여러분 always right after the Q//A pair (13 with literal '// A. 여러분,'). Only #20 #23 #35 #42 vary. Exam-wide fixed frame.",
+    "c3: 2017#33 open ends '답은 그 쓸모에 있어요' -- names answer direction (scores 13).",
+    "Every transform answer cue ends by reading the takeaway core+method sentence verbatim (e.g. '빈칸은 지문에 이미 있는 말을 다시 말한 자리. 넣어 읽어...') -- stiff, exam-wide repeated frame, analysis voice read aloud.",
+    "Lure long/eliminate read trap jargon aloud: '연어 오인을 노리고', '부정 중첩 오독', '지시어 선행사 절단', '마무리 문장 위치 오판', '시간·인과 순서 역전' (#29, #37). Not at fragment end (c1=0) but heavy.",
+    "Positives: inner-voice quotes and Q//A in passage words are good; short lures end on item-specific lines; #24 values match input (5/28, Most both, 40 vs 22, 4, 1). No fact changes found in sample."
+  ]
+}

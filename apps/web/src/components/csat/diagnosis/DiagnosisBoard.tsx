@@ -17,6 +17,7 @@ import s from './board.module.css'
 import { Bars, Donut, Radar, Sparkline, seriesColor } from './charts'
 import { RecordsList } from './RecordsList'
 import { GoalEntryMapNote, PracticeName } from '@/components/csat/home/GoalEntry'
+import { trapLabel } from '@/lib/csat/method/lure-names'
 
 export type BoardTab = 'overview' | 'records' | 'map'
 /** 화면 기능 — 학습 지도는 학습자 화면에만 있다(Admin 학습자 보기에는 없다) */
@@ -347,7 +348,7 @@ function WrongTab({ report, name, typeFilter, base }: { report: ExamReport; name
               <td className={s.num}>{w.no}</td>
               <td>{name(w.typeId)}</td>
               <td className={s.num}>{w.chosen ?? '비움'}</td>
-              <td>{w.trap ?? '—'}</td>
+              <td>{trapLabel(w.trap) ?? '—'}</td>
               <td>{w.itemId ? <Link className={s.rowLink} href={itemDxHref(w.itemId, w.sessionId)}>보기</Link> : '—'}</td>
             </tr>
           ))}

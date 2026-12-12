@@ -10,7 +10,7 @@ import { createContext, Suspense, useContext, type ReactNode } from 'react'
 import { BookOpenCheck, Compass, Map as MapIcon, NotebookPen, Sun } from 'lucide-react'
 
 import { track } from '@/lib/analytics/client'
-import { MENUS, navOf, type MenuId } from '@/lib/csat/nav-v3'
+import { MENUS, menuHref, navOf, tabView, visibleSubs, type MenuId } from '@/lib/csat/nav-v3'
 
 import styles from '../space/space.module.css'
 import n from './csat-nav.module.css'
@@ -25,6 +25,7 @@ const BundleNavContext = createContext(false)
 export function BundleNavProvider({ on, children }: { on: boolean; children: ReactNode }) {
   return <BundleNavContext.Provider value={on}>{children}</BundleNavContext.Provider>
 }
+export const useBundlesNav = () => useContext(BundleNavContext)
 
 const ICON: Record<MenuId, typeof Sun> = { today: Sun, map: MapIcon, kice: BookOpenCheck, note: NotebookPen }
 const MENU_EVENT = { today: 'map', map: 'map', kice: 'browse', note: 'formulas' } as const
@@ -38,12 +39,13 @@ function usePlace() {
 /** 레일의 메뉴 넷 — 「오늘」 옆에 오늘 다시 볼 것 수(지금 값 그대로) */
 function RailMenusInner({ dueCount }: { dueCount: number | null }) {
   const place = usePlace()
+  const bundles = useContext(BundleNavContext)
   return (
     <div className={styles.group} data-testid="rail-v3">
       {MENUS.map((m) => {
         const Icon = ICON[m.id]
         return (
-          <Link key={m.id} className={styles.railItem} href={m.href} aria-current={place.menu.id === m.id ? 'page' : undefined} data-testid={`rail-v3-${m.id}`}
+          <Link key={m.id} className={styles.railItem} href={menuHref(m, bundles)} aria-current={place.menu.id === m.id ? 'page' : undefined} data-testid={`rail-v3-${m.id}`}
             onClick={() => track({ name: 'csat_path_chosen', props: { axis: 'menu', need: 'none', menu: MENU_EVENT[m.id] } })}>
             <Icon size={15} aria-hidden="true" />{m.label}
             {m.id === 'today' && dueCount ? <span className={styles.railCount} title="오늘 다시 볼 것">{dueCount.toLocaleString('ko-KR')}</span> : null}
@@ -65,13 +67,14 @@ function CsatTabsInner() {
     <nav className={n.tabs} aria-label={`${menu.label} 탭`} data-testid="csat-tabs" data-menu={menu.id}>
       <div className={n.row}>
         <span className={n.menu}><Compass size={14} aria-hidden="true" />{menu.label}</span>
-        {menu.tabs.map((t) => (
-          <Link key={t.id} href={t.href} className={n.tab} aria-current={tab?.id === t.id ? 'page' : undefined} data-testid={`csat-tab-${t.id}`}>{t.label}</Link>
-        ))}
+        {menu.tabs.map((t) => {
+          const v = tabView(t, bundles)
+          return <Link key={t.id} href={v.href} className={n.tab} aria-current={tab?.id === t.id ? 'page' : undefined} data-testid={`csat-tab-${t.id}`}>{v.label}</Link>
+        })}
       </div>
       {tab?.subs ? (
         <div className={n.subs} data-testid="csat-subtabs">
-          {tab.subs.filter((x) => !x.flag || bundles).map((x) => (
+          {visibleSubs(tab, bundles).map((x) => (
             <Link key={x.id} href={x.href} className={n.sub} aria-current={sub?.id === x.id ? 'page' : undefined}>{x.label}</Link>
           ))}
         </div>

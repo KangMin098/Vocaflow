@@ -1,0 +1,380 @@
+{
+  "id": "insert-02",
+  "version": 1,
+  "typeId": "R-INSERT",
+  "title": "문장 삽입 — 앞 고리 표지와 뒤 고리 표지",
+  "items": [
+    {
+      "id": "2026#39",
+      "role": "study",
+      "analysisVersion": 5
+    },
+    {
+      "id": "2025#39",
+      "role": "study",
+      "analysisVersion": 5
+    },
+    {
+      "id": "M2606#38",
+      "role": "transfer",
+      "analysisVersion": 5,
+      "src": "2026#39"
+    }
+  ],
+  "selection": "두 공부 문항은 같은 관계(고리 하나가 표지로 걸린다)를 쓰지만 표지가 선 자리가 다르다. 2026#39 는 주어진 문장 머리 The difference is that 이 앞의 같은 점(As in the real world)을 요구하는 앞 고리다. 2025#39 는 뒤 문장 머리 Additionally 가 더할 첫 목록을 요구하고 그 목록을 주어진 문장이 대는 뒤 고리다. 전이 M2606#38 은 also 단점 표제가 장점 뒤를 요구하는 글이다. 세 문항 모두 insert-01 에 쓰이지 않았다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "주어진 문장과 낱말이 가장 많이 겹치는 문장 바로 뒤에 넣는다",
+      "주어진 문장 머리 표지가 요구하는 앞과, 뒤 문장 머리 표지가 요구하는 말이 함께 걸리는 자리에 넣는다",
+      "글의 한가운데 자리에 넣고 앞뒤를 맞춘다"
+    ],
+    "accept": 1,
+    "why": "표지는 주어진 문장 머리에도, 그 자리 뒤 문장 머리에도 설 수 있습니다. 앞 고리와 뒤 고리가 둘 다 걸리는 자리는 하나뿐입니다."
+  },
+  "scene": {
+    "ask": "고리",
+    "past": "앞 논의",
+    "twist": "끊긴 곳"
+  },
+  "roleLabels": {
+    "given": "주어진 문장",
+    "background": "앞 논의",
+    "claim": "일반 진술",
+    "mechanism": "과정",
+    "support": "뒷받침",
+    "example": "사례",
+    "list": "열거",
+    "critique": "비판",
+    "conclusion": "결론",
+    "merit": "장점",
+    "downside": "단점"
+  },
+  "itemNotes": {
+    "2026#39": {
+      "roles": [
+        "given",
+        "claim",
+        "claim",
+        "claim",
+        "mechanism",
+        "mechanism",
+        "claim"
+      ],
+      "evidence": [
+        3,
+        4
+      ],
+      "lureSpots": {
+        "1": [
+          1,
+          2
+        ],
+        "2": [
+          2,
+          3
+        ],
+        "4": [
+          4,
+          5
+        ],
+        "5": [
+          5,
+          6
+        ]
+      },
+      "lureHow": {
+        "1": "The difference 는 같은 점과 맞서는 말인데, 이 자리 앞에는 게임이 따로 있다는 소개뿐 같은 점이 없다",
+        "2": "현실처럼 지각엔 행동이 필요하다는 같은 점보다 차이를 먼저 둬, 비교의 앞뒤를 뒤집었다",
+        "4": "차이를 이미 자세히 푸는 문장 앞에 차이 예고를 또 넣고, 같은 점과 차이 사이에 지각을 넓히는 문장을 끼워 대조를 벌렸다",
+        "5": "아바타를 거친 지각으로 차이를 이미 다 푼 문장 뒤, 정리 바로 앞에 차이 예고를 밀어 넣어 새로 알릴 것이 없게 했다"
+      },
+      "frame": "같은 점 → 차이 표지 → 이어받기",
+      "pairs": {
+        "answer": [
+          {
+            "from": "As in the real world",
+            "to": "현실과 같은 점",
+            "k": "앞 고리",
+            "hook": "back"
+          },
+          {
+            "from": "Players extend their perceptual field",
+            "to": "아바타를 거쳐 넓힌 지각",
+            "k": "뒤 고리",
+            "hook": "fwd"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "같은 점 뒤의 차이",
+              "to": "같은 점 없는 차이",
+              "k": "앞 고리",
+              "kind": "맞설 말 없음",
+              "keep": "The difference"
+            }
+          ],
+          "2": [
+            {
+              "from": "같은 점 → 차이",
+              "to": "차이 → 같은 점",
+              "k": "앞 고리",
+              "kind": "앞뒤 뒤집힘",
+              "keep": "The difference"
+            }
+          ],
+          "4": [
+            {
+              "from": "같은 점 바로 뒤의 차이",
+              "to": "사이에 낀 문장",
+              "k": "앞 고리",
+              "kind": "같은 점과 차이 갈림",
+              "keep": "one step removed"
+            }
+          ],
+          "5": [
+            {
+              "from": "같은 점 뒤의 차이 예고",
+              "to": "풀이 뒤로 밀린 예고",
+              "k": "앞 고리",
+              "kind": "예고가 풀이 뒤로",
+              "keep": "instead of"
+            }
+          ]
+        }
+      },
+      "accept_evidence": [
+        4
+      ],
+      "cue": "As in the real world 로 같은 점을 말한 뒤라야 The difference is that 이 게임만의 다른 점을 꺼낸다"
+    },
+    "2025#39": {
+      "roles": [
+        "given",
+        "claim",
+        "support",
+        "support",
+        "critique",
+        "list",
+        "conclusion"
+      ],
+      "evidence": [
+        5
+      ],
+      "support": [
+        6
+      ],
+      "lureSpots": {
+        "1": [
+          2
+        ],
+        "2": [
+          3
+        ],
+        "3": [
+          4
+        ],
+        "5": [
+          6
+        ]
+      },
+      "lureHow": {
+        "1": "수명 주기 관점이 처음 나오기 전에 그 모델을 부정하는 문장을 세웠다",
+        "2": "In this context 가 받는 수명 주기 문장과 떼어 놓았다",
+        "3": "통념이 불완전하다는 비판보다 사례 목록을 앞세웠다",
+        "5": "Additionally 로 이어지는 행로 나열 뒤로 미뤄 목록을 끊었다"
+      },
+      "frame": "비판 → 실제 행로 목록 → Additionally",
+      "pairs": {
+        "answer": [
+          {
+            "from": "In reality",
+            "to": "통념 비판에 실제 행로로 답함",
+            "k": "앞 고리",
+            "hook": "back"
+          },
+          {
+            "from": "Additionally, objects may enter",
+            "to": "행로 하나 더",
+            "k": "뒤 고리",
+            "hook": "fwd"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "lifespan or lifecycle",
+              "to": "화제 앞",
+              "k": "첫 소개",
+              "kind": "부정 먼저",
+              "keep": "lifecycle"
+            }
+          ],
+          "2": [
+            {
+              "from": "In this context",
+              "to": "지시 끊김",
+              "k": "지시",
+              "kind": "받을 말 떨어짐",
+              "keep": "context"
+            }
+          ],
+          "3": [
+            {
+              "from": "provides an incomplete definition",
+              "to": "총론 앞에 각론",
+              "k": "총론 · 각론",
+              "kind": "목록 먼저",
+              "keep": "비판"
+            }
+          ],
+          "5": [
+            {
+              "from": "Additionally",
+              "to": "목록 뒤로",
+              "k": "열거",
+              "kind": "나열 끊김",
+              "keep": "행로"
+            }
+          ]
+        }
+      },
+      "cue": "Additionally 가 더할 첫 행로가 앞에 없으니, 고장 · 수리 · 보관 · 재발견을 늘어놓는 문장이 바로 앞에 선다"
+    },
+    "M2606#38": {
+      "roles": [
+        "given",
+        "merit",
+        "merit",
+        "merit",
+        "merit",
+        "downside",
+        "downside"
+      ],
+      "evidence": [
+        5
+      ],
+      "accept_evidence": [
+        0,
+        4
+      ],
+      "frame": "장점 덩어리(끌림 · 두 동기) → also 단점 표제 → 단점 둘",
+      "lureSpots": {
+        "1": [
+          2
+        ],
+        "2": [
+          2,
+          3
+        ],
+        "3": [
+          3,
+          4
+        ],
+        "5": [
+          6
+        ]
+      },
+      "lureHow": {
+        "1": "긍정 진술 뒤라 역접 But 이 맞아 보이지만, 바로 뒤가 이미 However 로 두 동기를 연다",
+        "2": "총론인 두 동기 문장과 첫 각론 사이를 갈라, two 가 가리킬 둘이 단점 표제 뒤로 떨어진다",
+        "3": "cute 와 beautiful 짝을 이룬 두 동기 문장 사이를 갈라 열거를 끊는다",
+        "5": "첫 단점이 표제 없이 장점 끝에 붙고, 표제가 단점 하나만 거느리게 된다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "also have downsides",
+            "to": "앞은 장점, 뒤는 단점",
+            "k": "앞 고리",
+            "hook": "also",
+            "link": "a self-expressive, or signaling, motivation"
+          },
+          {
+            "from": "a lack of sophistication",
+            "to": "첫 단점",
+            "k": "뒤 고리",
+            "hook": "downsides",
+            "link": "lack of sophistication"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "However 가 이미 있음",
+              "to": "But 을 겹침",
+              "k": "연결사",
+              "kind": "연결사 겹침",
+              "keep": "cute and beautiful designs"
+            }
+          ],
+          "2": [
+            {
+              "from": "two motivations → 둘",
+              "to": "사이를 가름",
+              "k": "열거",
+              "kind": "총론과 각론 끊김",
+              "keep": "motivations"
+            }
+          ],
+          "3": [
+            {
+              "from": "cute 동기 · beautiful 동기",
+              "to": "사이를 가름",
+              "k": "열거",
+              "kind": "짝 끊김",
+              "keep": "motivation"
+            }
+          ],
+          "5": [
+            {
+              "from": "단점 표제 → 단점 둘",
+              "to": "단점 하나 뒤 표제",
+              "k": "표제",
+              "kind": "표제 늦음",
+              "keep": "Beautiful-looking designs"
+            }
+          ]
+        }
+      },
+      "cue": "장점을 다 말한 뒤 a lack of sophistication 으로 단점이 시작되니, also 단점 표제는 그 바로 앞이다"
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 문항 모두 고리 하나가 표지(The difference is that, Additionally)로 걸렸다",
+      "정답 자리에서 주어진 문장은 앞 문장의 말을 받고, 뒤 문장이 받을 말을 넘겼다",
+      "오답 자리는 표지 하나만 걸리고 다른 쪽 고리가 끊겼다"
+    ],
+    "different": [
+      "게임 글은 표지가 주어진 문장 머리에 있어, 앞에 같은 점(현실처럼 지각에는 행동이 든다)을 요구했다",
+      "사물 글은 표지가 뒤 문장 머리에 있어, 더할 첫 목록(고장 · 수리 · 보관 · 재발견)을 주어진 문장이 대야 했다",
+      "게임 글은 앞 고리로 자리를 좁혔고, 사물 글은 뒤 고리로 자리를 좁혔다"
+    ],
+    "marks": [
+      {
+        "item": "2026#39",
+        "at": 3,
+        "note": "As in the real world — 같은 점"
+      },
+      {
+        "item": "2025#39",
+        "at": 5,
+        "note": "Additionally — 더할 첫 목록을 찾는다"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "주어진 문장 머리 표지는 앞을, 자리 뒤 문장 머리 표지는 주어진 문장을 요구한다. 두 고리가 함께 걸리는 자리 하나에 넣는다.",
+    "condition": "주어진 문장이나 후보 자리 뒤 문장 머리에 The difference · Additionally · also · however 같은 표지가 있을 때",
+    "shortcut": "주어진 문장 머리 표지와, 자리마다 뒤 문장 머리 표지를 함께 본다",
+    "breaks": "뒤 문장 표지가 앞 문장 하나로도 채워질 때, 주어진 문장의 표지가 받을 말이 앞에 둘 이상일 때",
+    "fallback": "자리마다 주어진 문장을 넣고 앞 고리와 뒤 고리를 둘 다 걸어 본다. 하나만 걸리는 자리는 버린다"
+  },
+  "acceptEvidence": {
+    "2026#39": [
+      4
+    ]
+  }
+}

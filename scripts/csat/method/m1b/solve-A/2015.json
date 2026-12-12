@@ -1,0 +1,411 @@
+{
+ "exam": "2015",
+ "crew": "A",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "2015#18": {
+   "steps": [
+    { "see": "첫 문장의 대조 축 '이긴 자와 진 자의 차이 = 패배를 다루는 법'", "judge": "글의 화제는 실패 대처 방식이다", "k": [0], "essential": false },
+    { "see": "That's why 문장의 'recover quickly'와 Thus 결론 문장의 'bouncing back from the low points'", "judge": "빠른 회복이 높은 성취의 핵심이라는 결론을 요지로 잡았다", "k": [3, 7], "essential": true }
+   ],
+   "answer_relation": "결론 문장(Thus)의 '저점에서 다시 튀어 오르기 = 높은 성취의 핵심'을 '실패를 빨리 극복하는 것이 성공의 열쇠'로 우리말 일반 진술로 옮겼다.",
+   "decisive_marker": "Thus",
+   "lures": {
+    "1": { "why": "'best companies'라는 예시 소재에서 '경영 전문화'라는 지문에 없는 경영론을 끌어왔다", "k": [1] },
+    "2": { "why": "Troubles·Surprises(위기)라는 소재에 '전문가 조언'이라는 한 성분을 더 얹었고, 'prominent scholar' 인용을 조언으로 오독하게 만든다", "k": [4, 5, 6] },
+    "3": { "why": "소비·필요/욕구라는 전혀 다른 화제를 가져왔다", "k": [] },
+    "4": { "why": "성공 요인이라는 틀만 빌리고 '인간 관계'라는 상식적 성공 요인을 끌어왔다", "k": [7] }
+   },
+   "hard": ""
+  },
+  "2015#19": {
+   "steps": [
+    { "see": "후반부 관리자의 승진 제안 직후 반응 'Wow!' 'dream come true'", "judge": "기대 이상의 좋은 소식에 기쁨이 정점이다", "k": [6, 7, 8, 9], "essential": true },
+    { "see": "앞부분의 순조로운 하루(햇살·정시 기차·발표 성공)", "judge": "부정 감정이 끼어들 계기가 없어 긍정 계열로 확정", "k": [0, 1, 2, 3], "essential": false }
+   ],
+   "answer_relation": "'꿈이 이루어졌다·믿기지 않는다'는 감탄을 감정 형용사 joyful 하나로 묶었다.",
+   "decisive_marker": "dream come true",
+   "lures": {
+    "2": { "why": "질투의 대상이 되는 타인이 지문에 없다 — 승진 소재에서 경쟁 상식을 끌어온 감정", "k": [5, 6] },
+    "3": { "why": "분노 유발 사건이 없고 반응은 정반대 방향(긍정)", "k": [9] },
+    "4": { "why": "'I couldn't believe'를 혼란으로 오독하게 만든 선지 — 실제로는 놀라움 섞인 기쁨", "k": [10] },
+    "5": { "why": "감탄사 연발과 정반대인 무관심", "k": [8] }
+   },
+   "hard": ""
+  },
+  "2015#20": {
+   "steps": [
+    { "see": "첫 문장 'better learned by entering into the doing'", "judge": "주제 진술이 첫 문장에 있다", "k": [0], "essential": true },
+    { "see": "논리학(철학)과 과학(bubble chamber) 두 예시, 'learning by doing is essential'", "judge": "두 예시가 같은 주장을 반복 지지하므로 주제가 '해 보며 배우기의 중요성'으로 굳는다", "k": [2, 4, 5], "essential": false }
+   ],
+   "answer_relation": "첫 문장과 k4의 'learning by doing'을 그대로 따와 importance로 명사구화했다.",
+   "decisive_marker": "learning by doing",
+   "lures": {
+    "1": { "why": "과학 예시를 보고 '과학 교육의 역사'라는 시간 축을 덧붙였다 — 지문에 역사 서술은 없다", "k": [5] },
+    "2": { "why": "추상적 학습의 한계를 말하는 듯하지만 지문은 '학습 전략의 한계'가 아니라 실천 학습의 장점을 말한다", "k": [0] },
+    "4": { "why": "k3의 insights and intuitions를 따와 '직관이 과학적 발견에 미치는 영향'으로 옆 화제화", "k": [3] },
+    "5": { "why": "예시로 쓰인 두 분야(철학·과학)를 대비 주제로 올렸다 — 지문은 둘의 공통점을 말한다", "k": [2, 4] }
+   },
+   "hard": ""
+  },
+  "2015#21": {
+   "steps": [
+    { "see": "'by playing them out ... cope with them'", "judge": "놀이가 아이의 문제 해결 수단이라는 점이 주제의 한 축", "k": [1], "essential": true },
+    { "see": "'approve ... without interfering', 'Efforts to assist ... may divert him'", "judge": "어른의 개입을 최소화하라는 두 번째 축 — 두 축을 함께 담은 선지를 고른다", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "놀이로 문제를 풀어 간다(k1)와 간섭하지 말라(k4·k5)를 'problem solving with minimal intervention'으로 합쳤다.",
+   "decisive_marker": "without interfering",
+   "lures": {
+    "1": { "why": "'immediate danger'에서 '폭력 게임의 위험'을 끌어온 상식적 화제 — 게임 종류·정신 건강 언급 없음", "k": [4] },
+    "2": { "why": "놀이 소재는 같지만 '야외'라는 장소 성분을 더 얹었다", "k": [1] },
+    "4": { "why": "개입의 '필요성'은 지문 주장(불개입)의 반대이고 형제 다툼은 없는 소재", "k": [4, 5] },
+    "5": { "why": "부모 역할·신체 발달은 지문의 심리·무의식 처리와 다른 옆 화제", "k": [2] }
+   },
+   "hard": ""
+  },
+  "2015#22": {
+   "steps": [
+    { "see": "'But there is more to moral principles than that.'", "judge": "전환 이후가 핵심 — 도덕 원칙이 단순 믿음 이상이라는 점", "k": [2], "essential": true },
+    { "see": "'strongly motivated toward the conduct required', 죄책감·비난·존경", "judge": "원칙이 자신과 타인의 행동을 이끌고 평가하게 한다 = 행동의 지침", "k": [3, 4, 5], "essential": true }
+   ],
+   "answer_relation": "원칙이 행동 동기·죄책감·타인 평가를 만든다는 3문장을 'Guiding Our Conduct'로 묶어 제목화했다.",
+   "decisive_marker": "But",
+   "lures": {
+    "1": { "why": "k4의 guilty와 k5의 esteem 낱말만 따와 자존감 점검이라는 지문에 없는 조언으로 엮었다", "k": [4, 5] },
+    "2": { "why": "원칙 불변을 명령하는 당위 — 지문은 원칙의 기능을 설명할 뿐 변화 여부를 다루지 않는다", "k": [3] },
+    "3": { "why": "'철학의 원칙'으로 학문 범주화 — 지문은 개인의 도덕 코드가 행동을 이끄는 심리적 기능", "k": [0] },
+    "4": { "why": "성격 형성이라는 옆 화제(도덕 원칙 → 인격 일반으로 확대)", "k": [] }
+   },
+   "hard": ""
+  },
+  "2015#23": {
+   "steps": [
+    { "see": "첫 문장 'natural next step'과 k1 '실수 = end result에 집중'", "judge": "최종 결과가 아닌 다음 단계에 집중하라는 대비 구도", "k": [0, 1], "essential": true },
+    { "see": "스키 예시: 성공한 사람은 첫 mogul, 다음 mogul에 집중", "judge": "예시가 대비의 '다음 단계' 쪽을 확인한다", "k": [4, 5], "essential": false }
+   ],
+   "answer_relation": "next step 대 end result의 대비를 'Next Step, Not the Final Result'로 거의 그대로 옮겼다.",
+   "decisive_marker": "next step",
+   "lures": {
+    "1": { "why": "k5의 impossible mountain 낱말에서 가능/불가능 구분이라는 옆 화제를 만들었다", "k": [5] },
+    "3": { "why": "최종 목표를 먼저 보라는 것은 k1이 실수라고 한 쪽 — 방향 반대", "k": [1] },
+    "4": { "why": "헌신적 노력이라는 일반 미덕으로 흐려 초점 전환이라는 핵심이 빠졌다", "k": [4] },
+    "5": { "why": "지문은 위험 감수의 성공법이지 위험 회피가 아니다 — 방향 반대", "k": [0] }
+   },
+   "hard": ""
+  },
+  "2015#24": {
+   "steps": [
+    { "see": "선지 ③ '주로 마차로'와 k2 'largely on foot'", "judge": "이동 수단이 도보로 다르므로 불일치", "k": [2], "essential": true }
+   ],
+   "answer_relation": "'largely on foot(주로 도보)'의 수단을 '마차'로 바꿔 불일치를 만들었다.",
+   "decisive_marker": "on foot",
+   "lures": {
+    "1": { "why": "k0 'greatest botanical artist of the time'와 일치", "k": [0] },
+    "2": { "why": "k1 'son of a gardener'와 일치", "k": [1] },
+    "4": { "why": "k4 'illustrations for a number of ... publications'와 일치", "k": [4] },
+    "5": { "why": "k5 'England, where he eventually settled'와 일치", "k": [5] }
+   },
+   "hard": ""
+  },
+  "2015#25": {
+   "steps": [
+    { "see": "선지 ④ 'three times higher' (이메일 주소 항목)", "judge": "도표 수치와 비교해야 하나 입력에 도표 수치가 없다 — 정답 표기로만 ④를 불일치로 확인", "k": [4], "essential": true }
+   ],
+   "answer_relation": "도표의 이메일 주소 비율 배수를 '세 배'로 바꾼 것으로 보이나 수치 미제공으로 확인 불가.",
+   "decisive_marker": "three times",
+   "lures": {
+    "1": { "why": "도표 수치 없음 — 모든 항목 증가 여부를 지문만으로 검증 불가(정답 표기상 일치)", "k": [1] },
+    "2": { "why": "도표 수치 없음 — 사진 항목 최고 여부 검증 불가(정답 표기상 일치)", "k": [2] },
+    "3": { "why": "도표 수치 없음 — 도시명 대 학교명 비교 검증 불가(정답 표기상 일치)", "k": [3] },
+    "5": { "why": "도표 수치 없음 — 휴대전화 번호 18%p 증가 검증 불가(정답 표기상 일치)", "k": [5] }
+   },
+   "hard": "도표 데이터가 입력에 없어 어느 선지도 직접 대조할 수 없다 — 배수·차이 계산형 선지(④⑤)가 의심 대상이라는 것까지만 판단 가능"
+  },
+  "2015#26": {
+   "steps": [
+    { "see": "선지 ⑤와 'FREE beverage included in ticket price'", "judge": "무료 음료 포함 — 일치", "k": [0], "essential": true },
+    { "see": "나머지 선지를 안내문 항목(제작자·시간·할인 대상·환불)과 대조", "judge": "모두 어긋남을 확인해 ⑤ 확정", "k": [0], "essential": false }
+   ],
+   "answer_relation": "안내문의 'FREE beverage included'를 그대로 우리말로 옮겼다.",
+   "decisive_marker": "FREE beverage",
+   "lures": {
+    "1": { "why": "제작자를 학생(students)에서 교수로 바꿨다", "k": [0] },
+    "2": { "why": "7:00 pm－10:00 pm(저녁)을 오전으로 바꿨다 — 세 시간은 맞춰 둔 미끼", "k": [0] },
+    "3": { "why": "'all university students'를 '영화 전공 학생에게만'으로 범위를 좁혔다", "k": [0] },
+    "4": { "why": "'non-refundable'을 환불 가능으로 뒤집었다", "k": [0] }
+   },
+   "hard": ""
+  },
+  "2015#27": {
+   "steps": [
+    { "see": "선지 ④ '직접 방문하여 제출'과 'must be sent by email'", "judge": "제출 방법이 이메일이므로 불일치", "k": [4], "essential": true }
+   ],
+   "answer_relation": "이메일 제출(sent by email)을 '직접 방문 제출'로 바꿨다.",
+   "decisive_marker": "by email",
+   "lures": {
+    "1": { "why": "k1 'FREE program for local teens'와 일치", "k": [1] },
+    "2": { "why": "k2 'fewer than 20 applicants will be canceled'와 일치", "k": [2] },
+    "3": { "why": "k3 'All classes ... Simpson Building'과 일치", "k": [3] },
+    "5": { "why": "k6 'visit our website or send an email'과 일치", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2015#28": {
+   "steps": [
+    { "see": "k3의 주어 'a general lack ... and insufficient care ...' 뒤에 정동사가 없음", "judge": "③ meaning은 문장의 본동사 자리이므로 meant가 되어야 한다", "k": [3], "essential": true },
+    { "see": "나머지 밑줄의 문법 기능(관계절 동사·형용사 후치수식·관계부사·단수 주어 동사)", "judge": "모두 적법함을 확인", "k": [1, 2, 4, 5], "essential": false }
+   ],
+   "answer_relation": "본동사 meant를 분사 meaning으로 바꿔 문장에 정동사가 없게 만들었다.",
+   "decisive_marker": "",
+   "lures": {
+    "1": { "why": "devastated는 that(선행사 outbreaks)이 이끄는 관계절의 과거 동사 — 적법", "k": [1] },
+    "2": { "why": "close to는 areas를 뒤에서 꾸미는 형용사구 — 적법", "k": [2] },
+    "4": { "why": "where 뒤에 완전한 절(there is good water flow), 선행사 sites — 관계부사 적법", "k": [4] },
+    "5": { "why": "주어 This(단수), in addition to 구는 삽입 — has 적법", "k": [5] }
+   },
+   "hard": "주어가 길고 being taken 분사가 섞여 본동사 부재를 놓치기 쉽다"
+  },
+  "2015#29": {
+   "steps": [
+    { "see": "④ she said, \"Mom, thanks ...\"", "judge": "엄마에게 말하는 사람이므로 딸 — 나머지는 Nancy", "k": [5], "essential": true },
+    { "see": "① her teen daughter, ② she went into her daughter's room, ③ I(발화자 Nancy), ⑤ you(딸이 말하는 Mom)", "judge": "모두 Nancy임을 확인", "k": [0, 1, 3, 7], "essential": false }
+   ],
+   "answer_relation": "인용 속 호칭 'Mom'으로 화자가 딸임을 드러내 ④만 다른 대상이 된다.",
+   "decisive_marker": "Mom",
+   "lures": {
+    "1": { "why": "her teen daughter의 her는 Nancy", "k": [0] },
+    "2": { "why": "her daughter's room에 들어간 she는 Nancy", "k": [1] },
+    "3": { "why": "딸에게 칭찬하는 인용문 속 I는 Nancy", "k": [3] },
+    "5": { "why": "딸이 Mom이라 부르는 상대 you는 Nancy", "k": [7] }
+   },
+   "hard": ""
+  },
+  "2015#30": {
+   "steps": [
+    { "see": "(A) 'an ability to measure with an ability to judge'", "judge": "측정과 판단을 함께 하는 감각 — fuse(결합)", "k": [1], "essential": true },
+    { "see": "(B) 앞 문장 'precise number to different sounds'", "judge": "눈은 이런 정밀성으로 지각하지 못한다 — precision", "k": [2, 3], "essential": true },
+    { "see": "(C) 'invisible, underlying order of things'", "judge": "진동은 모든 것의 밑바탕에 있다 — underlies", "k": [7, 8], "essential": true }
+   ],
+   "answer_relation": "지문의 측정·판단 결합, 정밀한 수치, 밑바탕 질서를 세 낱말 fuses·precision·underlies로 맞췄다.",
+   "decisive_marker": "underlying",
+   "lures": {
+    "1": { "why": "(C) undermines(약화시키다)는 k7 'underlying order'와 어긋남", "k": [7, 8] },
+    "2": { "why": "(A) replaces는 측정을 판단으로 대체한다는 뜻이 되어 결합 맥락과 어긋나고 (B) diversity는 정밀 수치 맥락과 어긋남", "k": [1, 2, 3] },
+    "3": { "why": "(B) diversity·(C) undermines 둘 다 어긋남 — 다양성은 색 구별(k2 앞부분)에서 끌어온 미끼", "k": [2, 3, 8] },
+    "4": { "why": "(A) replaces가 어긋남 — 귀는 두 능력을 '함께' 가진 유일한 감각", "k": [1] }
+   },
+   "hard": "underlies/undermines 형태가 비슷해 k7 underlying 연결을 봐야 한다"
+  },
+  "2015#31": {
+   "steps": [
+    { "see": "'inherently deceptive', 'misleading', 컴퓨터도 한 번에 하나만 처리하며 번갈아 함", "judge": "동시 처리라는 생각은 착각이다", "k": [3, 5, 6], "essential": true },
+    { "see": "빈칸 문장: 처리 속도가 '모든 것이 동시에 일어난다'는 생각을 ___ ", "judge": "빠른 속도가 그 착각을 부추긴다 — feeds the illusion", "k": [7], "essential": true }
+   ],
+   "answer_relation": "deceptive·misleading을 illusion으로, 속도가 그 착각을 강화한다는 관계를 feeds로 압축했다.",
+   "decisive_marker": "misleading",
+   "lures": {
+    "1": { "why": "속도가 오해를 '몰아낸다'는 방향 반대 — 이어지는 'can be confusing'과 충돌", "k": [7] },
+    "3": { "why": "conceals the fact that everything happens at the same time이면 동시 처리가 사실이 되어 지문 주장과 반대", "k": [5, 6] },
+    "4": { "why": "가설을 '증명'하면 동시 처리가 참이 된다 — 지문은 그것을 기만이라 함", "k": [5] },
+    "5": { "why": "확신을 흐린다면 사람들이 덜 믿게 되는 방향 — 착각 강화와 반대", "k": [7] }
+   },
+   "hard": ""
+  },
+  "2015#32": {
+   "steps": [
+    { "see": "'Knowledge of the world is one thing; its uses create a separate issue.'", "judge": "지식의 진보와 그 사회적 사용은 별개 문제", "k": [4], "essential": true },
+    { "see": "빈칸 'a legitimate view, but ___' 와 뒤 'misses the point'", "judge": "실망은 정당하나 그것을 지식의 진보와 혼동하면 안 된다 — but 뒤에 부정 평가", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "'별개 문제(separate issue)'와 'misses the point'를 '이것을 지식의 진보와 혼동하는 것은 불합리하다'로 바꿨다.",
+   "decisive_marker": "but",
+   "lures": {
+    "2": { "why": "지식에 도덕적 가치를 붙인다 — k2 'amoral'과 정반대", "k": [2] },
+    "3": { "why": "불평등 해소를 지식의 본래 목적이라 함 — k7 '고유한 사회적 적용 없음'과 반대", "k": [7] },
+    "4": { "why": "지식 축적이 사회적 적용을 키운다 — 지식과 사용을 다시 묶어 k4와 반대", "k": [4] },
+    "5": { "why": "과학 진보 = 사회악 치유라는 친구의 '오류'를 주장으로 올렸다", "k": [1, 3] }
+   },
+   "hard": ""
+  },
+  "2015#33": {
+   "steps": [
+    { "see": "'large population ... necessary, ... not sufficient'", "judge": "큰 규모는 필요조건, 다른 조건이 하나 더 필요", "k": [4], "essential": true },
+    { "see": "'rigid social control ... not beneficial', 'decline of authoritarian religion', 'original thought and freewheeling'", "judge": "추가 조건은 느슨한 구조·경쟁 — 큰 + 느슨 + 경쟁 공동체", "k": [5, 6, 7], "essential": true }
+   ],
+   "answer_relation": "'large'(k4)와 'rigid control의 반대'(k5)·'rise in commerce'(k7)를 'large and loosely structured, competitive community'로 합쳤다.",
+   "decisive_marker": "not sufficient",
+   "lures": {
+    "1": { "why": "작은 공동체·가혹한 규범 — 규모·통제 두 조건 모두 반대", "k": [4, 5] },
+    "2": { "why": "k3 '열정과 편견을 줄이고 관찰·추론으로'의 반대", "k": [3] },
+    "3": { "why": "크기는 맞지만 엄격한 위계 — k5 rigid control이 해롭다는 것과 반대", "k": [5] },
+    "4": { "why": "작은 공동체의 생존 노력 — k1에서 과학이 자라지 못한 조건을 원인으로 올렸다", "k": [1] }
+   },
+   "hard": "필요조건/충분조건 구분을 잡아야 ③(크기만 맞음)을 지울 수 있다"
+  },
+  "2015#35": {
+   "steps": [
+    { "see": "도입: 기술을 환경 문제의 원인으로 탓하는 태도는 잘못", "judge": "흐름 = 기술은 사람들의 요구에 반응하나 시간·비용이 든다", "k": [0, 1], "essential": false },
+    { "see": "② 태양 에너지가 대체 에너지원이 될 수 있다", "judge": "자동차 오염·기술 반응성의 논리 사슬에 들어가지 않는 옆 화제", "k": [3], "essential": true }
+   ],
+   "answer_relation": "환경·기술이라는 넓은 소재만 공유하고 논지(기술의 반응성·비용)와 무관한 대체 에너지 진술을 끼웠다.",
+   "decisive_marker": "",
+   "lures": {
+    "1": { "why": "오염이 설계 고려사항이 아니었기 때문 — 도입 주장(기술 탓은 잘못)을 직접 뒷받침", "k": [2] },
+    "3": { "why": "깨끗한 차를 원하면 만들어진다 — ①의 자동차·오염을 이어받는 고리", "k": [4] },
+    "4": { "why": "'This last option'이 ③의 마지막 선택지(거의 무오염 차)를 지시 — 지시 고리 성립", "k": [5] },
+    "5": { "why": "④의 시간·투자를 '즉시 못 하고 공짜가 아니다'로 일반화 — 결론 고리", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2015#36": {
+   "steps": [
+    { "see": "주어진 글: 공장, 72℉, 청록색 벽, 직원이 춥다고 불평", "judge": "같은 공장 실험의 후속이 바로 와야 한다", "k": [1, 2], "essential": true },
+    { "see": "(C) 'The temperature was maintained at the same level ... warm coral'", "judge": "same level이 72℉를 받음 → (C) 먼저", "k": [8], "essential": true },
+    { "see": "(A) 따뜻한/차가운 색의 심리 효과를 Notre Dame이 활용, locker rooms → (B) home-team room / visiting-team room", "judge": "(A)가 사례를 열고 (B)가 각 방을 구체화 → (A)-(B)", "k": [3, 4, 5], "essential": true }
+   ],
+   "answer_relation": "공장 실험 완결(C) → 일반화된 '따뜻·차가운 색 효과'로 새 사례 도입(A) → 그 사례 세부(B) 순서.",
+   "decisive_marker": "same level",
+   "lures": {
+    "1": { "why": "(A)가 공장 실험의 결말 없이 새 사례로 넘어감 — 주어진 글의 불평이 해소되지 않은 채 끊김", "k": [2, 3] },
+    "2": { "why": "(B)의 home-team room이 첫 등장 전에 옴 — (A)의 locker rooms 도입이 선행돼야 함", "k": [4, 5] },
+    "3": { "why": "(B)가 맨 앞이면 지시 대상(locker rooms) 없이 등장", "k": [5] },
+    "5": { "why": "(C) 뒤 (B)는 공장에서 갑자기 home-team room으로 — 도입 문장 (A)를 건너뜀", "k": [8, 5] }
+   },
+   "hard": ""
+  },
+  "2015#37": {
+   "steps": [
+    { "see": "(B) 'two extremes: gourmet eaters and survival eaters', 'The first'", "judge": "분류 도입이 주어진 글 뒤 먼저 와야 함", "k": [4, 5], "essential": true },
+    { "see": "(A) 'They walk only a few miles ... same campsite' 뒤 'Survival eaters ...'", "judge": "(A)의 They는 gourmet(캠프 오래 머묾), 끝에서 survival로 전환 → (B)-(A)", "k": [2, 3], "essential": true },
+    { "see": "(C) 'They walk dozens of miles; cold snacks; freeze-dried'", "judge": "They = survival eaters → (A) 끝 다음 (C)", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "두 부류 소개(B) → gourmet 상술 후 survival 도입(A) → survival 상술(C)로 이었다.",
+   "decisive_marker": "The first",
+   "lures": {
+    "1": { "why": "(A)의 They가 지시 대상 없이 첫머리에 옴 — 주어진 글에 사람 복수 명사가 없다", "k": [2] },
+    "3": { "why": "(B) 뒤 (C)의 They(수십 마일 걷기)는 gourmet 서술과 모순 — 지시 대상 불일치", "k": [5, 6] },
+    "4": { "why": "(C)의 They가 첫머리 — 지시 대상 없음", "k": [6] },
+    "5": { "why": "(C)가 (B)의 분류 도입보다 앞에 옴", "k": [6, 4] }
+   },
+   "hard": ""
+  },
+  "2015#38": {
+   "steps": [
+    { "see": "주어진 문장 'made this happen by lengthening the period of daylight'", "judge": "this = 앞의 결과(2년 걸릴 것이 1년 만에 나옴), 수단 = 일조 연장", "k": [0, 4], "essential": true },
+    { "see": "③ 뒤 'By doing this, the trees were tricked into flowering twice'", "judge": "By doing this가 일조 연장을 받아야 하므로 주어진 문장은 ③", "k": [5], "essential": true }
+   ],
+   "answer_relation": "결과(k4) → 원인 공개(주어진 문장) → By doing this의 효과(k5) 사슬의 빈 고리를 채운다.",
+   "decisive_marker": "By doing this",
+   "lures": {
+    "1": { "why": "실험 착수 전이라 this가 가리킬 결과가 아직 없다", "k": [2, 3] },
+    "2": { "why": "nymphs 이동 직후로, 'made this happen'의 결과(1년 만에 출현)가 첫 등장보다 앞에 옴", "k": [4] },
+    "4": { "why": "k5 By doing this가 지시할 행위가 없어진 채 이미 이어진 뒤 — 순서 역전", "k": [5, 6] },
+    "5": { "why": "결론 So 앞 — 수액 아미노산 설명 뒤에 수단 설명이 오면 인과 사슬이 거꾸로", "k": [7] }
+   },
+   "hard": ""
+  },
+  "2015#39": {
+   "steps": [
+    { "see": "주어진 문장 'They also rated ... fake extroverts'", "judge": "also = 앞에 측정한 항목이 있고, fake extroverts 단계(실제 외향인 비교 전)여야 함", "k": [0], "essential": true },
+    { "see": "① 뒤 k2 stride·eye contact 측정 → ② 뒤 'Then Lippa did the same thing with actual extroverts'", "judge": "측정(k2) 다음, 실제 외향인 단계(k3) 전 = ②", "k": [2, 3], "essential": true }
+   ],
+   "answer_relation": "가짜 외향인에 대한 측정(k2)에 'also' 평가를 덧붙여, 그 뒤 'the same thing'이 두 절차를 모두 받게 했다.",
+   "decisive_marker": "also",
+   "lures": {
+    "1": { "why": "측정 서술(k2) 전이라 also가 받을 앞선 평가가 없다", "k": [1, 2] },
+    "3": { "why": "이미 actual extroverts로 넘어간 뒤 fake extroverts 평가가 오면 시간 역전", "k": [3] },
+    "4": { "why": "비교 결과 뒤 — 절차 서술이 결론보다 늦게 옴", "k": [4] },
+    "5": { "why": "일반화 결론 단계 — 실험 절차가 끼어들 자리 아님", "k": [5, 6] }
+   },
+   "hard": ""
+  },
+  "2015#40": {
+   "steps": [
+    { "see": "Plato·Tolstoy: 피할 수 없다('no more escape ... infectious disease'), 확실한 효과", "judge": "(A) = unavoidable(또는 direct)", "k": [0, 1, 2], "essential": true },
+    { "see": "'In fact, however, ... neither so certain nor so direct', 'People vary a great deal'", "judge": "(B) = differ — converge/fluctuate 배제", "k": [3, 4], "essential": true }
+   ],
+   "answer_relation": "'escape할 수 없다'를 unavoidable로, 'vary a great deal'을 differ greatly로 바꿨다.",
+   "decisive_marker": "however",
+   "lures": {
+    "2": { "why": "(A) direct는 가능하나 (B) converge(수렴)는 vary와 정반대", "k": [4] },
+    "3": { "why": "(A) temporary는 확실·지속 효과 주장과 맞지 않고 (B) fluctuate는 개인 간이 아닌 시간적 변동", "k": [2, 4] },
+    "4": { "why": "(A) unexpected는 '확실히 확립된 효과'와 반대, (B) converge도 반대", "k": [0, 4] },
+    "5": { "why": "(B) differ는 맞지만 (A) favorable — Plato는 비겁해지는 부정 효과를 말해 '호의적' 아님", "k": [1] }
+   },
+   "hard": ""
+  },
+  "2015#41": {
+   "steps": [
+    { "see": "k0 'Increased size affects group life', k7 홀수/짝수 차이, k11 5명의 특별함", "judge": "글 전체가 구성원 '수'(크기·홀짝)가 집단에 미치는 영향", "k": [0, 7, 11], "essential": true }
+   ],
+   "answer_relation": "크기·홀짝·5명이라는 세 단락을 '구성원 수가 왜 중요한가'로 묶었다.",
+   "decisive_marker": "number",
+   "lures": {
+    "2": { "why": "개인성 대 집단성·직장 — 지문의 수 변수 대신 옆 화제를 끌어왔다", "k": [5] },
+    "3": { "why": "k6 'equally', k14 'satisfaction' 낱말만 따와 기회 균등 주제로 엮었다", "k": [6, 14] },
+    "4": { "why": "갈등(deadlock) 대처는 일부 세부이며 대처법 서술은 없다 — 세부를 요지로 올림", "k": [8] },
+    "5": { "why": "집단 크기에 대한 '합의'라는 성분을 더 얹었다 — 지문은 크기 자체의 효과", "k": [2] }
+   },
+   "hard": ""
+  },
+  "2015#42": {
+   "steps": [
+    { "see": "'the problems we have just outlined' = 큰 집단의 압력·불평등, 짝수 집단의 교착", "judge": "5명 집단은 이 문제들과 거리가 있어야 함", "k": [5, 6, 8, 12], "essential": true },
+    { "see": "뒤 'Moreover, they are not plagued by ...', 'deadlocks are unlikely'", "judge": "Moreover가 '문제를 피한다'에 같은 방향을 덧붙임 → escape", "k": [13, 14], "essential": true }
+   ],
+   "answer_relation": "'not plagued', 'deadlocks unlikely'를 동사 escape 하나로 앞당겨 표현했다.",
+   "decisive_marker": "Moreover",
+   "lures": {
+    "1": { "why": "문제를 '탐색한다'는 중립 행위 — not plagued의 회피 방향과 맞지 않음", "k": [13] },
+    "3": { "why": "문제를 '반영(그대로 가짐)'은 회피와 반대", "k": [13, 14] },
+    "4": { "why": "문제를 '일으킨다'는 반대 방향", "k": [14] },
+    "5": { "why": "문제를 '악화'시킨다는 반대 방향 — 만족도 높음과 충돌", "k": [14] }
+   },
+   "hard": ""
+  },
+  "2015#43": {
+   "steps": [
+    { "see": "(A) 끝 '대학에서 내 수업을 들었다' → (C) 'After graduation ... joined an organization'", "judge": "졸업 후 이야기가 바로 이어짐 → (C) 먼저", "k": [4, 11], "essential": true },
+    { "see": "(C) 끝 'idealism ran high ... magically fix' → (B) 'Before long, the reality hit Jeremy hard'", "judge": "이상과 현실의 대비 → (B)", "k": [15, 5], "essential": true },
+    { "see": "(B) 끝 스트레스 → (D) 'something had to change' → 80% 합격", "judge": "변화 결심과 결말 → (D) 마지막", "k": [10, 16, 21], "essential": true }
+   ],
+   "answer_relation": "졸업·부임(C) → 이상 붕괴(B) → 전환·성공(D)의 시간·인과 순서.",
+   "decisive_marker": "After graduation",
+   "lures": {
+    "1": { "why": "(B)가 첫머리 — 'reality hit'이 앞선 이상(C)의 대비 대상 없이 옴, 부임 전 교실 이야기라 시간 역전", "k": [5, 15] },
+    "3": { "why": "(D) 'something had to change'가 문제 발생((B)) 전에 옴 — 인과 거꾸로", "k": [16, 10] },
+    "4": { "why": "(D)가 첫머리 — 바꿀 문제와 교사 부임이 아직 없음", "k": [16] },
+    "5": { "why": "(D)가 첫머리이고 성공 뒤에 다시 실패(B)로 — 시간 역전", "k": [16, 21, 5] }
+   },
+   "hard": ""
+  },
+  "2015#44": {
+   "steps": [
+    { "see": "(d) 'his assistant principal ... asked him to take over his math class'", "judge": "넘겨받는 수업의 주인 = 교감(assistant principal)", "k": [13], "essential": true },
+    { "see": "(a)(b)(c)(e)는 Jeremy가 주어인 서술", "judge": "나머지는 모두 Jeremy", "k": [3, 7, 12, 17], "essential": false }
+   ],
+   "answer_relation": "take over의 대상 수업 소유자가 교감이므로 (d)만 다른 인물을 가리킨다.",
+   "decisive_marker": "take over",
+   "lures": {
+    "1": { "why": "'Mr. Wills is Jeremy Wills, and he is my former student' — Jeremy", "k": [3] },
+    "2": { "why": "수학 시험을 나눠 준 교사 he — Jeremy", "k": [7] },
+    "3": { "why": "단체 가입 후 배정된 He — Jeremy", "k": [12] },
+    "5": { "why": "'thought back to my class'(내 수업 회상) — Jeremy", "k": [17] }
+   },
+   "hard": "his가 Jeremy인지 교감인지 take over의 의미로 가려야 한다"
+  },
+  "2015#45": {
+   "steps": [
+    { "see": "선지 ⑤ '80퍼센트가 불합격'과 k21 '80 percent ... passed'", "judge": "합격을 불합격으로 뒤집었으므로 불일치", "k": [21], "essential": true }
+   ],
+   "answer_relation": "'passed'를 '불합격'으로 극성만 뒤집었다.",
+   "decisive_marker": "passed",
+   "lures": {
+    "1": { "why": "k4 'took my positive psychology class in college'와 일치", "k": [4] },
+    "2": { "why": "k6 'spending many hours each day preparing lesson plans'와 일치", "k": [6] },
+    "3": { "why": "k10 'so stressed that he even dreaded going into his classroom'과 일치", "k": [10] },
+    "4": { "why": "k11 'recruits future leaders to teach in low-income communities'와 일치", "k": [11] }
+   },
+   "hard": ""
+  }
+ }
+}

@@ -1,0 +1,488 @@
+{
+ "defects": {
+  "2023#25": "도표 값 없음",
+  "2023#39": "주어진 문장 없음",
+  "M2409#25": "도표 값 없음",
+  "M2409#38": "주어진 문장 없음",
+  "M2409#39": "주어진 문장 없음",
+  "2018#24": "도표 값 없음",
+  "2018#38": "주어진 문장 없음"
+ },
+ "noLoc": [
+  "2023#44",
+  "2018#43",
+  "2018#44"
+ ],
+ "crews": {
+  "v22": {
+   "types": {
+    "R-PURPOSE": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 1.3333333333333333,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "R-MOOD": {
+     "n": 3,
+     "hit3": 3,
+     "first": 1,
+     "prec": 1,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "R-CLAIM": {
+     "n": 3,
+     "hit3": 3,
+     "first": 1,
+     "prec": 1,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "R-IMPLY": {
+     "n": 2,
+     "hit3": 2,
+     "first": 2,
+     "prec": 0.8333333333333333,
+     "correct": 2,
+     "fit": {
+      "통함": 2
+     }
+    },
+    "R-GIST": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 1.1666666666666665,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "R-TOPIC": {
+     "n": 3,
+     "hit3": 3,
+     "first": 1,
+     "prec": 1,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "R-TITLE": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 1.1666666666666665,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "R-FACT": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 3,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "R-NOTICE": {
+     "n": 6,
+     "hit3": 6,
+     "first": 6,
+     "prec": 6,
+     "correct": 6,
+     "fit": {
+      "통함": 6
+     }
+    },
+    "R-GRAMMAR": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 3,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "R-VOCAB": {
+     "n": 3,
+     "hit3": 3,
+     "first": 1,
+     "prec": 1,
+     "correct": 3,
+     "fit": {
+      "통함": 2,
+      "조건 밖": 1
+     }
+    },
+    "R-BLANK": {
+     "n": 12,
+     "hit3": 11,
+     "first": 10,
+     "prec": 4.333333333333333,
+     "correct": 11,
+     "fit": {
+      "통함": 12
+     }
+    },
+    "R-IRRELEVANT": {
+     "n": 3,
+     "hit3": 3,
+     "first": 2,
+     "prec": 1,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "R-ORDER": {
+     "n": 6,
+     "hit3": 5,
+     "first": 4,
+     "prec": 1.6666666666666665,
+     "correct": 6,
+     "fit": {
+      "통함": 6
+     }
+    },
+    "R-INSERT": {
+     "n": 2,
+     "hit3": 2,
+     "first": 1,
+     "prec": 0.6666666666666666,
+     "correct": 2,
+     "fit": {
+      "통함": 2
+     }
+    },
+    "R-SUMMARY": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 1,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "X-TITLE": {
+     "n": 3,
+     "hit3": 3,
+     "first": 2,
+     "prec": 1,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "X-VOCAB": {
+     "n": 2,
+     "hit3": 2,
+     "first": 1,
+     "prec": 1,
+     "correct": 2,
+     "fit": {
+      "통함": 2
+     }
+    },
+    "X-ORDER": {
+     "n": 2,
+     "hit3": 1,
+     "first": 1,
+     "prec": 0.3333333333333333,
+     "correct": 2,
+     "fit": {
+      "통함": 2
+     }
+    },
+    "X-FACT": {
+     "n": 3,
+     "hit3": 3,
+     "first": 2,
+     "prec": 2.5,
+     "correct": 3,
+     "fit": {
+      "통함": 3
+     }
+    },
+    "X-REFER": {
+     "n": 1,
+     "hit3": 1,
+     "first": 1,
+     "prec": 0.5,
+     "correct": 1,
+     "fit": {
+      "통함": 1
+     }
+    },
+    "R-REFER": {
+     "n": 1,
+     "hit3": 1,
+     "first": 1,
+     "prec": 0.5,
+     "correct": 1,
+     "fit": {
+      "통함": 1
+     }
+    },
+    "X-BLANK": {
+     "n": 1,
+     "hit3": 1,
+     "first": 1,
+     "prec": 0.3333333333333333,
+     "correct": 1,
+     "fit": {
+      "통함": 1
+     }
+    }
+   },
+   "total": {
+    "n": 74,
+    "hit3": 71,
+    "first": 56,
+    "prec": 35.333333333333336,
+    "correct": 73,
+    "fit": {
+     "통함": 73,
+     "조건 밖": 1
+    }
+   },
+   "a_main": {
+    "n": 39,
+    "hit3": 38,
+    "first": 30,
+    "prec": 14.166666666666666,
+    "correct": 38,
+    "fit": {
+     "통함": 39
+    }
+   }
+  },
+  "ctrl": {
+   "types": {
+    "R-PURPOSE": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 1.5,
+     "correct": 3,
+     "fit": {}
+    },
+    "R-MOOD": {
+     "n": 3,
+     "hit3": 2,
+     "first": 1,
+     "prec": 0.6666666666666666,
+     "correct": 3,
+     "fit": {}
+    },
+    "R-CLAIM": {
+     "n": 3,
+     "hit3": 3,
+     "first": 1,
+     "prec": 1.1666666666666665,
+     "correct": 3,
+     "fit": {}
+    },
+    "R-IMPLY": {
+     "n": 2,
+     "hit3": 2,
+     "first": 2,
+     "prec": 0.8333333333333333,
+     "correct": 2,
+     "fit": {}
+    },
+    "R-GIST": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 1.1666666666666665,
+     "correct": 3,
+     "fit": {}
+    },
+    "R-TOPIC": {
+     "n": 3,
+     "hit3": 3,
+     "first": 1,
+     "prec": 1,
+     "correct": 3,
+     "fit": {}
+    },
+    "R-TITLE": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 1.1666666666666665,
+     "correct": 3,
+     "fit": {}
+    },
+    "R-FACT": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 3,
+     "correct": 3,
+     "fit": {}
+    },
+    "R-NOTICE": {
+     "n": 6,
+     "hit3": 6,
+     "first": 6,
+     "prec": 6,
+     "correct": 6,
+     "fit": {}
+    },
+    "R-GRAMMAR": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 3,
+     "correct": 3,
+     "fit": {}
+    },
+    "R-VOCAB": {
+     "n": 3,
+     "hit3": 3,
+     "first": 1,
+     "prec": 1.5,
+     "correct": 3,
+     "fit": {}
+    },
+    "R-BLANK": {
+     "n": 12,
+     "hit3": 11,
+     "first": 9,
+     "prec": 4.833333333333333,
+     "correct": 11,
+     "fit": {}
+    },
+    "R-IRRELEVANT": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 1.3333333333333333,
+     "correct": 3,
+     "fit": {}
+    },
+    "R-ORDER": {
+     "n": 6,
+     "hit3": 4,
+     "first": 1,
+     "prec": 1.3333333333333333,
+     "correct": 6,
+     "fit": {}
+    },
+    "R-INSERT": {
+     "n": 2,
+     "hit3": 2,
+     "first": 1,
+     "prec": 0.8333333333333333,
+     "correct": 2,
+     "fit": {}
+    },
+    "R-SUMMARY": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 1.3333333333333333,
+     "correct": 3,
+     "fit": {}
+    },
+    "X-TITLE": {
+     "n": 3,
+     "hit3": 3,
+     "first": 2,
+     "prec": 1.5,
+     "correct": 3,
+     "fit": {}
+    },
+    "X-VOCAB": {
+     "n": 2,
+     "hit3": 1,
+     "first": 1,
+     "prec": 1,
+     "correct": 2,
+     "fit": {}
+    },
+    "X-ORDER": {
+     "n": 2,
+     "hit3": 1,
+     "first": 1,
+     "prec": 0.3333333333333333,
+     "correct": 2,
+     "fit": {}
+    },
+    "X-FACT": {
+     "n": 3,
+     "hit3": 3,
+     "first": 3,
+     "prec": 3,
+     "correct": 3,
+     "fit": {}
+    },
+    "X-REFER": {
+     "n": 1,
+     "hit3": 1,
+     "first": 1,
+     "prec": 1,
+     "correct": 1,
+     "fit": {}
+    },
+    "R-REFER": {
+     "n": 1,
+     "hit3": 1,
+     "first": 1,
+     "prec": 1,
+     "correct": 1,
+     "fit": {}
+    },
+    "X-BLANK": {
+     "n": 1,
+     "hit3": 1,
+     "first": 1,
+     "prec": 0.5,
+     "correct": 1,
+     "fit": {}
+    }
+   },
+   "total": {
+    "n": 74,
+    "hit3": 68,
+    "first": 54,
+    "prec": 38.99999999999999,
+    "correct": 73,
+    "fit": {}
+   },
+   "a_main": {
+    "n": 39,
+    "hit3": 37,
+    "first": 29,
+    "prec": 15.666666666666668,
+    "correct": 38,
+    "fit": {}
+   }
+  }
+ },
+ "gate": {
+  "hit3": 95.9,
+  "first": 75.7,
+  "prec": 47.7,
+  "ctrl_hit3": 91.9,
+  "ctrl_first": 73,
+  "ctrl_prec": 52.7,
+  "out_pct": 1.4,
+  "a_main_low": []
+ }
+}

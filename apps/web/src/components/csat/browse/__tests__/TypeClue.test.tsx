@@ -2,6 +2,8 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
+import { getCriteria } from '@/lib/csat/method/ledger'
+
 import { ExploreFlow, TypeClue, firstClue } from '../TypeClue'
 
 describe('풀이 전 유형별 관찰 대상', () => {
@@ -12,15 +14,15 @@ describe('풀이 전 유형별 관찰 대상', () => {
     expect(center).toContain('선지의 범위')
     expect(center).toContain('필자의 관점')
     expect(order).toContain('지시어·연결어')
-    expect(order).toContain('나머지 연결도 확인')
+    expect(order).toContain(getCriteria('R-ORDER')!.entry)
     expect(insert).toContain('앞 문장')
     expect(insert).toContain('뒤 문장')
-    expect(insert).toContain('한쪽만 맞는 자리')
+    expect(insert).toContain(getCriteria('R-INSERT')!.entry)
     for (const text of [center, order, insert]) expect(text).not.toMatch(/정답은|[①②③④⑤]|\d번째 문장/)
   })
-  it('다른 유형은 기존 교수 계약의 관계를 사용하고, 없는 유형은 근거 추측 없이 일반 안내', () => {
-    expect(firstClue('R-GRAMMAR').hint).toContain('구조')
-    expect(firstClue(null).hint).toContain('발문이 요구하는 것')
+  it('들머리 한 줄은 원장에서 읽고, 유형을 모르면 손으로 적은 문장을 두지 않는다', () => {
+    expect(firstClue('R-GRAMMAR').hint).toBe(getCriteria('R-GRAMMAR')!.entry)
+    expect(firstClue(null).hint).toBeNull()
   })
   it('진입 흐름은 본문과 같은 7단계를 안내하고 근거 선택은 먼저 풀기에 속한다', () => {
     const html = renderToStaticMarkup(<ExploreFlow />)

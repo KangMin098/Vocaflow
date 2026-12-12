@@ -1,0 +1,20 @@
+{
+  "reviewed_sha": "34ee403c97f5f1936043306c6c911b109b917a56",
+  "sampled": ["M2106#19", "M2106#26", "M2106#31", "M2106#37", "M2106#40", "M2106#44"],
+  "scores": { "M2106#19": 17, "M2106#26": 16, "M2106#31": 17, "M2106#37": 16, "M2106#40": 15, "M2106#44": 17 },
+  "mean": 16.33,
+  "min": 15,
+  "causes": {
+    "M2106#40": "transform answer 'cannot 을 벗기면 밝히지 못한다' is muddled (option is clarify, no cannot); lure L1/L2/L5 open with bare trap label '무관,' / '반대 진술,' as sentence head, slightly mechanical",
+    "M2106#37": "lure long cues compress label + mechanism into one dense sentence; transform answer fine",
+    "M2106#26": "lure 5 'reject' explains a trap the option does not actually spring (option is correct statement) — reads slightly defensive"
+  },
+  "pass": true,
+  "problems": [],
+  "checks": {
+    "lure_ending_on_trap_name": "none — all 28 items' long/short lure last sentences end on passage content",
+    "dominant_yeoreobun_frame": "none — one 여러분 per open, varied slot and phrasing; at most 4 items use sentence-initial '여러분,' (29,42,43,44) with different continuations",
+    "open_leak": "none found in any open — no answer number, evidence sentence marker or answer direction; #32 open quotes the stem's own 'seem unfair', not the answer",
+    "fact_check": "sampled answers match input.json (19→2, 26→3, 31→1, 37→5, 40→3, 44→2)"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "reviewed_sha": "0f1a0d9e9",
+  "file": "apps/web/src/lib/csat/items/M2206.json",
+  "bar": "INBOX 21:55 — mean>=16.0, no item <14, causes 1/2/3 = 0",
+  "sampled": ["M2206#20", "M2206#24", "M2206#29", "M2206#33", "M2206#36", "M2206#44"],
+  "scores": {
+    "M2206#20": 14,
+    "M2206#24": 14,
+    "M2206#29": 15,
+    "M2206#33": 10,
+    "M2206#36": 12,
+    "M2206#44": 13
+  },
+  "mean": 13.0,
+  "min": 10,
+  "causes": {
+    "c1": 87,
+    "c1_note": "87/112 lure long fragments close on a final cue that opens with the trap-name label '○○ 함정이에요, …' (e.g. #18-1 '반대 진술 함정이에요, …', #36-2 '지시어 선행사 절단 함정이에요, …'); short versions mostly repeat the same name-first frame",
+    "c2": 2,
+    "c2_note": "strict second-sentence '여러분,' head: #18 '근데 여러분, …', #28 '근데 여러분, …'. Separately ~20/28 items put '…요, 여러분.' at the head sentence of the second open cue (#19 #21 #22 #24 #32 #33 #35 #39 #41 #44 #45 …) — an exam-wide repeated frame",
+    "c3": 3,
+    "c3_note": "#33 open '빈칸 바로 뒤에 사자가 나와요 … 그 사자가 증거예요' (evidence spot); #18 open '혜택을 더 주는 까닭을 대' (answer direction); #35 open '이 글의 열쇳말은 거리예요 … 같이 사느냐, 떨어져 사느냐' (answer direction); borderline #26 '결과가 분사구로 끝에 붙어 있거든'"
+  },
+  "pass": false,
+  "problems": [
+    "c1: trap-name label leads the closing line of 87 lure fragments — the 21:55 fix (name once mid-fragment, end on an option-specific remark) is not applied",
+    "analysis jargon read aloud as trap names: 지시어 선행사 절단, 조건-귀결 절단, 열거·병렬 절단, 평가 대상 미도입, 반전 표지 선점, 직접화법 인칭 전환, 최근접 명사 이끌림, 이유절 선행어 절단 (#35-#44)",
+    "c3 open leaks in #18 #33 #35; #33 sampled item capped at 10",
+    "'…요, 여러분.' sentence-final frame repeated across most second open cues",
+    "#30 lures on correct options are labelled '어휘 함정/반대 진술 함정' while saying the option is right — confusing",
+    "facts: #33 checked vs input.json (sentences 5-6, lion/regulate, answer 2) — no fact change found"
+  ]
+}

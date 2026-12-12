@@ -2,6 +2,7 @@
 // R-ORDER(글의 순서) 판단 모델 — 단락 분해 · 이음매 단서 후보 · 학습자 연결 · 배열/선지별 끊긴 연결.
 // 공개 전에는 정답을 모른다: 판정 기준은 오직 학습자가 고른 「단서 → 전제 대상」 연결이다.
 import type { ChoiceAnalysis, EvidenceUnit, JudgmentItem, RevealData } from './types'
+import { lureAsk } from '../method/lure-names'
 
 export type ParaKey = 'G' | 'A' | 'B' | 'C'
 export type Movable = Exclude<ParaKey, 'G'>
@@ -112,10 +113,13 @@ export type Link = { cueId: string; para: Movable; cueText: string; kind: CueKin
 /** 같은 단락 안에서 전제 대상이 해소됨 — 올바른 읽기일 수 있지만 단락 순서의 근거는 아니다 */
 export type InsideLink = { inside: true; cueId: string; antecedent: string; message: string }
 
+/** 같은 단락 안 해소 뒤에 붙일 원장 물음(R-ORDER · 받을 말 없이 잇기). */
+const INSIDE_ASK = lureAsk('R-ORDER', '받을 말 없이 잇기')
+
 export function makeLink(cue: Cue, antecedentUnit: string, model: OrderModel): Link | InsideLink | { error: string } {
   const p = model.unitPara[antecedentUnit]
   if (!p) return { error: '원문에 없는 단위다.' }
-  if (p === cue.para) return { inside: true, cueId: cue.id, antecedent: antecedentUnit, message: `'${cue.text}' 는 같은 단락 안에서 해소된다 — 맞는 읽기일 수 있지만 단락 순서를 정하는 근거는 아니다.` }
+  if (p === cue.para) return { inside: true, cueId: cue.id, antecedent: antecedentUnit, message: `'${cue.text}' 는 같은 단락 안에서 해소된다.${INSIDE_ASK ? ` ${INSIDE_ASK}` : ''}` }
   return { cueId: cue.id, para: cue.para, cueText: cue.text, kind: cue.kind, antecedent: antecedentUnit, antecedentPara: p }
 }
 

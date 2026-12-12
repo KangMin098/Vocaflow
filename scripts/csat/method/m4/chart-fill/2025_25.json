@@ -1,0 +1,54 @@
+{
+  "id": "2025#25",
+  "chart_title": "Percentages of Women Employed Behind the Scenes on Top 100 U.S. Films by Role in 2020, 2021, and 2022",
+  "chart_type": "bar",
+  "unit": "%",
+  "chart_text": "Percentages of Women Employed Behind the Scenes on Top 100 U.S. Films by Role in 2020, 2021, and 2022\n(unit: %)\nCategory | 2020 | 2021 | 2022\nDirector | 16 | 12 | 11\nWriter | 12 | 16 | 17\nEditor | 18 | 21 | 18\nProducer | 28 | 24 | 28",
+  "categories": [
+    "Director",
+    "Writer",
+    "Editor",
+    "Producer"
+  ],
+  "series": [
+    {
+      "name": "2020",
+      "values": [
+        16,
+        12,
+        18,
+        28
+      ]
+    },
+    {
+      "name": "2021",
+      "values": [
+        12,
+        16,
+        21,
+        24
+      ]
+    },
+    {
+      "name": "2022",
+      "values": [
+        11,
+        17,
+        18,
+        28
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

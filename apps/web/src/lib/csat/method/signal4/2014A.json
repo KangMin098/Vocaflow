@@ -1,0 +1,112 @@
+{
+ "2014A#23": {
+  "anchor_k": 8,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2014A#24": {
+  "anchor_k": 4,
+  "marker": "So",
+  "signal": "연결어"
+ },
+ "2014A#25": {
+  "anchor_k": 3,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2014A#26": {
+  "anchor_k": 7,
+  "marker": "should",
+  "signal": "판단·요청 표현"
+ },
+ "2014A#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2014A#28": {
+  "anchor_k": 2,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2014A#29": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2014A#30": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2014A#31": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2014A#32": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2014A#33": {
+  "anchor_k": 1,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2014A#34": {
+  "anchor_k": 5,
+  "marker": "also",
+  "signal": "연결어"
+ },
+ "2014A#35": {
+  "anchor_k": 0,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2014A#36": {
+  "anchor_k": 7,
+  "marker": "For example",
+  "signal": "연결어"
+ },
+ "2014A#37": {
+  "anchor_k": 6,
+  "marker": "it",
+  "signal": "지시어"
+ },
+ "2014A#38": {
+  "anchor_k": 5,
+  "marker": "should",
+  "signal": "판단·요청 표현"
+ },
+ "2014A#39": {
+  "anchor_k": 5,
+  "marker": "the bus stop bench",
+  "signal": "지시어"
+ },
+ "2014A#40": {
+  "anchor_k": 9,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2014A#41": {
+  "anchor_k": 13,
+  "marker": "so",
+  "signal": "연결어"
+ },
+ "2014A#42": {
+  "anchor_k": 10,
+  "marker": "not ... but",
+  "signal": "대조·전환"
+ },
+ "2014A#43": {
+  "anchor_k": 14,
+  "marker": "these",
+  "signal": "지시어"
+ },
+ "2014A#45": {
+  "anchor_k": 14,
+  "marker": "",
+  "signal": "되풀이"
+ }
+}

@@ -1,0 +1,1677 @@
+{
+ "exam": "2018",
+ "items": [
+  {
+   "id": "2018#18",
+   "no": 18,
+   "type_id": "R-PURPOSE",
+   "stem": "다음 글의 목적으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Dear Ms. Diane Edwards, I am a teacher working at East End High School."
+    },
+    {
+     "k": 1,
+     "text": "I have read from your notice that the East End Seaport Museum is now offering a special program, the 2017 Bug Lighthouse Experience."
+    },
+    {
+     "k": 2,
+     "text": "The program would be a great opportunity for our students to have fun and experience something new."
+    },
+    {
+     "k": 3,
+     "text": "I estimate that 50 students and teachers from our school would like to participate in it."
+    },
+    {
+     "k": 4,
+     "text": "Would you please let me know if it is possible to make a group reservation for the program for Saturday, November 18?"
+    },
+    {
+     "k": 5,
+     "text": "We don’t want to miss this great opportunity."
+    },
+    {
+     "k": 6,
+     "text": "I look forward to hearing from you soon."
+    },
+    {
+     "k": 7,
+     "text": "Best regards, Joseph Loach"
+    }
+   ],
+   "choices": [
+    "단체 관람 시 유의 사항을 안내하려고",
+    "교내 행사에 초청할 강사 추천을 부탁하려고",
+    "프로그램 단체 예약이 가능한지를 문의하려고",
+    "새로운 체험 학습 프로그램을 소개하려고",
+    "견학 예정 인원수의 변경을 요청하려고"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2018#19",
+   "no": 19,
+   "type_id": "R-MOOD",
+   "stem": "다음 글에 드러난 ‘I’의 심경 변화로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The start of the boat tour was far from what I had expected."
+    },
+    {
+     "k": 1,
+     "text": "None of the wildlife I saw was exotic."
+    },
+    {
+     "k": 2,
+     "text": "I could only see dull gray rocks."
+    },
+    {
+     "k": 3,
+     "text": "It was also so hot and humid that I could not enjoy the tour fully."
+    },
+    {
+     "k": 4,
+     "text": "However, as the boat slid into the Bay Park Canal, all of a sudden my mother shouted, “Look at the mangroves!”"
+    },
+    {
+     "k": 5,
+     "text": "A whole new world came into sight."
+    },
+    {
+     "k": 6,
+     "text": "The mangrove forest alongside the canal thrilled me as we entered its cool shade."
+    },
+    {
+     "k": 7,
+     "text": "I was fascinated by the beautiful leaves and flowers of the mangroves."
+    },
+    {
+     "k": 8,
+     "text": "But best of all, I was charmed by the native birds, monkeys, and lizards moving among the branches."
+    },
+    {
+     "k": 9,
+     "text": "“What a wonderful adventure!”"
+    },
+    {
+     "k": 10,
+     "text": "I exclaimed."
+    }
+   ],
+   "choices": [
+    "ashamed → relaxed",
+    "disappointed → excited",
+    "delighted → confused",
+    "pleased → lonely",
+    "scared → relieved"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2018#20",
+   "no": 20,
+   "type_id": "R-CLAIM",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "At the 2015 Fortune Most Powerful Women Summit, Ginni Rometty offered this advice: “When did you ever learn the most in your life?"
+    },
+    {
+     "k": 1,
+     "text": "What experience?"
+    },
+    {
+     "k": 2,
+     "text": "I guarantee you’ll tell me it was a time you felt at risk.”"
+    },
+    {
+     "k": 3,
+     "text": "To become a better leader, you have to step out of your comfort zone."
+    },
+    {
+     "k": 4,
+     "text": "You have to challenge the conventional ways of doing things and search for opportunities to innovate."
+    },
+    {
+     "k": 5,
+     "text": "Exercising leadership not only requires you to challenge the organizational status quo but also requires you to challenge your internal status quo."
+    },
+    {
+     "k": 6,
+     "text": "You have to challenge yourself."
+    },
+    {
+     "k": 7,
+     "text": "You have to venture beyond the boundaries of your current experience and explore new territory."
+    },
+    {
+     "k": 8,
+     "text": "Those are the places where there are opportunities to improve, innovate, experiment, and grow."
+    },
+    {
+     "k": 9,
+     "text": "Growth is always at the edges, just outside the boundaries of where you are right now."
+    }
+   ],
+   "choices": [
+    "지도자는 기존의 방식과 새로운 방식을 조화시켜야 한다.",
+    "지도자는 현재의 자신을 넘어서는 도전을 해야 한다.",
+    "지도자는 조직의 현재 상태를 철저히 분석해야 한다.",
+    "지도자는 새로운 제도를 적극적으로 도입해야 한다.",
+    "지도자는 실현 가능한 목표를 설정해야 한다."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2018#21",
+   "no": 21,
+   "type_id": "R-GIST",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "One exercise in teamwork I do at a company retreat is to put the group in a circle."
+    },
+    {
+     "k": 1,
+     "text": "At one particular retreat, there were eight people in the circle, and I slowly handed tennis balls to one person to start throwing around the circle."
+    },
+    {
+     "k": 2,
+     "text": "If N equals the number of people in the circle, then the maximum number of balls you can have in motion is N minus 1."
+    },
+    {
+     "k": 3,
+     "text": "Why?"
+    },
+    {
+     "k": 4,
+     "text": "Because it’s almost impossible to throw and catch at the same time."
+    },
+    {
+     "k": 5,
+     "text": "The purpose of the exercise is to demonstrate the importance of an individual’s action."
+    },
+    {
+     "k": 6,
+     "text": "People are much more concerned about catching the ball than throwing it."
+    },
+    {
+     "k": 7,
+     "text": "What this demonstrates is that it’s equally important to the success of the exercise that the person you’re throwing to catches the ball as that you are able to catch the ball."
+    },
+    {
+     "k": 8,
+     "text": "If you’re less concerned about how you deliver information than with how you receive it, you’ll ultimately fail at delegation."
+    },
+    {
+     "k": 9,
+     "text": "You have to be equally skilled at both."
+    }
+   ],
+   "choices": [
+    "협업에서는 정보를 전달하는 방식에도 능숙할 필요가 있다.",
+    "여가 활동을 함께하는 것도 협업의 효율성을 증가시킨다.",
+    "자유로운 의사소통 문화는 직무 만족도 향상에 기여한다.",
+    "정확한 정보 이해는 신속한 업무 수행을 가능하게 한다.",
+    "구성원 간의 공통된 목표 의식이 협업의 필수 조건이다."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2018#22",
+   "no": 22,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Sensory-specific satiety is defined as a decrease in appetite, or the subjective liking for the food that is consumed, with little change in the hedonics of uneaten food."
+    },
+    {
+     "k": 1,
+     "text": "As a result of sensory-specific satiety, when people consume a variety of foods, they tend to overeat."
+    },
+    {
+     "k": 2,
+     "text": "A greater variety of food leads people to eat more than they would otherwise."
+    },
+    {
+     "k": 3,
+     "text": "So, being full and feeling sated are separate matters."
+    },
+    {
+     "k": 4,
+     "text": "The recovery of appetite or the motivation to eat is apparent to anyone who has consumed a large meal and is quite full, and does not require additional energy or nutrients to meet their daily needs, but decides to consume additional calories after seeing the dessert cart."
+    },
+    {
+     "k": 5,
+     "text": "Small changes in the sensory properties of foods are sufficient to increase food intake."
+    },
+    {
+     "k": 6,
+     "text": "For example, subjects who were presented with different shapes of pasta showed increased hedonic ratings and increased energy consumption relative to subjects eating only a single shape of pasta."
+    }
+   ],
+   "choices": [
+    "necessity of consuming a varied diet in daily life",
+    "reasons for people’s rejection of unfamiliar foods",
+    "changes in people’s preference for basic food items",
+    "impact of food variety on the amount of food people consume",
+    "importance of maintaining food diversity to prevent overeating"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2018#23",
+   "no": 23,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Individual authors and photographers have rights to their intellectual property during their lifetimes, and their heirs have rights for 70 years after the creator’s death, so any publication less than 125 years old has to be checked for its copyright status."
+    },
+    {
+     "k": 1,
+     "text": "The duration of copyright protection has increased steadily over the years; the life-plus-70-years standard was set by the Copyright Term Extension Act of 1998, which increased the 50-year limit established by the 1976 Copyright Act."
+    },
+    {
+     "k": 2,
+     "text": "Supporters of such legislation like to defend these increases with tales of starving writers and their impoverished descendants, but in reality the beneficiaries are more likely to be transnational publishing companies."
+    },
+    {
+     "k": 3,
+     "text": "And note that copyright laws serve a dual purpose."
+    },
+    {
+     "k": 4,
+     "text": "In addition to protecting the rights of authors so as to encourage the publication of new creative works, copyright is also supposed to place reasonable time limits on those rights so that outdated works may be incorporated into new creative efforts."
+    },
+    {
+     "k": 5,
+     "text": "Therefore, the extended copyright protection frustrates new creative endeavors such as including poetry and song lyrics on Internet sites."
+    }
+   ],
+   "choices": [
+    "Does Extended Copyright Truly Enhance Protection and Creation?",
+    "Who Smiles at Copyright Protection, Writers or Publishers?",
+    "More Is Not Enough: No Limits to Copyright Coverage",
+    "Creativity Leaps with Longer Copyright Protection!",
+    "The Untold Origin of Copyright Protection"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2018#24",
+   "no": 24,
+   "type_id": "R-CHART",
+   "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The above graph shows the sales of four types of ethical produce in the UK in 2010 and 2015."
+    },
+    {
+     "k": 1,
+     "text": "① In 2015, the sales of each of the four types of ethical produce showed an increase from the sales of its corresponding type in 2010."
+    },
+    {
+     "k": 2,
+     "text": "② Among the four types of ethical produce, the sales of Organic ranked the highest in 2010 but ranked the second highest in 2015."
+    },
+    {
+     "k": 3,
+     "text": "③ Among the four types of ethical produce, Rainforest Alliance recorded the second highest sales in 2010 and recorded the highest sales in 2015."
+    },
+    {
+     "k": 4,
+     "text": "④ The sales of Fairtrade in 2015 were twice as high as those in 2010."
+    },
+    {
+     "k": 5,
+     "text": "⑤ In both 2010 and 2015, the sales of Vegetarian meat alternatives were the lowest among the four types of ethical produce."
+    }
+   ],
+   "choices": [
+    "In 2015, the sales of each of the four types of ethical produce showed an increase from the sales of its corresponding type in 2010.",
+    "Among the four types of ethical produce, the sales of Organic ranked the highest in 2010 but ranked the second highest in 2015.",
+    "Among the four types of ethical produce, Rainforest Alliance recorded the second highest sales in 2010 and recorded the highest sales in 2015.",
+    "The sales of Fairtrade in 2015 were twice as high as those in 2010.",
+    "In both 2010 and 2015, the sales of Vegetarian meat alternatives were the lowest among the four types of ethical produce."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2018#25",
+   "no": 25,
+   "type_id": "R-FACT",
+   "stem": "Jim Marshall에 관한 다음 글의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The late photographer Jim Marshall is regarded as one of the most celebrated photographers of the 20th century."
+    },
+    {
+     "k": 1,
+     "text": "He holds the distinction of being the first and only photographer to be presented with the Grammy Trustees Award."
+    },
+    {
+     "k": 2,
+     "text": "He started as a professional photographer in 1959."
+    },
+    {
+     "k": 3,
+     "text": "He was given unrivaled access to rock’s biggest artists, including the Rolling Stones, Bob Dylan, and Ray Charles."
+    },
+    {
+     "k": 4,
+     "text": "He was the only photographer granted backstage access for the Beatles’ final full concert and also shot the Rolling Stones on their historic 1972 tour."
+    },
+    {
+     "k": 5,
+     "text": "He formed special bonds with the artists he worked with and those relationships helped him capture some of his most vivid and iconic imagery."
+    },
+    {
+     "k": 6,
+     "text": "Over a 50-year career, the photographs he took appeared on more than 500 album covers."
+    },
+    {
+     "k": 7,
+     "text": "He was passionate about his work up until the end."
+    },
+    {
+     "k": 8,
+     "text": "“I have no kids,” he used to say."
+    },
+    {
+     "k": 9,
+     "text": "“My photographs are my children.”"
+    }
+   ],
+   "choices": [
+    "Grammy Trustees Award가 수여된 최초이자 유일한 사진작가이다.",
+    "1959년에 직업 사진작가로 일하기 시작했다.",
+    "Rolling Stones의 역사적인 1972년 투어에서 그들을 촬영했다.",
+    "함께 작업한 예술가들과 특별한 유대 관계를 맺지 않았다.",
+    "500개가 넘는 앨범 커버에 그가 촬영한 사진들이 실렸다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2018#26",
+   "no": 26,
+   "type_id": "R-NOTICE",
+   "stem": "2018 CVL Volleyball Camp에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "2018 CVL Volleyball Camp The College Volleyball League (CVL) is hosting a camp for high school students from January 23 to 27."
+    },
+    {
+     "k": 1,
+     "text": "Training Program After a brief skills test, participants will be trained based on their levels. ∙ Basic Level: serving, tossing, and spiking ∙ Advanced Level: individual plays and team strategies Daily Schedule ∙ 9 a.m. － 11 a.m.: one-on-one skills training ∙ 1 p.m. － 4 p.m.: practice game sessions Note ∙ Participation fee is $100. ∙ Participants will receive a volleyball and a camp T-shirt. ∙ College volleyball players will visit to offer advice to participants on the final day of the camp."
+    },
+    {
+     "k": 2,
+     "text": "For more information, visit our website at www.CVL.org."
+    }
+   ],
+   "choices": [
+    "고등학생을 대상으로 한다.",
+    "참가자들은 수준에 따라 훈련을 받을 것이다.",
+    "오전에 연습 경기를 실시한다.",
+    "참가자들은 배구공과 캠프 티셔츠를 받을 것이다.",
+    "마지막 날에 대학 배구 선수들이 방문할 것이다."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2018#27",
+   "no": 27,
+   "type_id": "R-NOTICE",
+   "stem": "Eugene Community Charity Fun Hike에 관한 다음 안내문의 내용과 일치하는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "All donations this year go toward purchasing new books for the children’s library! ∙ Date: Saturday, December 2, 2017 ∙ Place: Peterson National Park ∙ Registration & Safety Instruction: 9:00 a.m. － 9:30 a.m. ∙ Start Time: 10:00 a.m."
+    },
+    {
+     "k": 1,
+     "text": "How to Participate ∙ Each participant should set a goal for donation by choosing only one of the following courses: － Course A: 2 miles ($20) － Course B: 3 miles ($30) － Course C: 5 miles ($50 or more) ∙ Participants should make their donations before the start."
+    },
+    {
+     "k": 2,
+     "text": "What to Bring ∙ Participants should bring comfortable shoes and sunscreen. ∙ Lunch is not provided, so please bring your own refreshments."
+    },
+    {
+     "k": 3,
+     "text": "Participants who complete their hike will receive a medal."
+    },
+    {
+     "k": 4,
+     "text": "For more information, please call 234-567-1234."
+    }
+   ],
+   "choices": [
+    "올해의 기부금 전액은 어린이 도서관 공사비로 사용된다.",
+    "안전 교육은 오전 10시에 시작한다.",
+    "각 참가자는 두 개의 코스를 선택할 수 있다.",
+    "점심 식사가 제공된다.",
+    "하이킹을 완료한 참가자들은 메달을 받을 것이다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2018#28",
+   "no": 28,
+   "type_id": "R-GRAMMAR",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Psychologists who study giving behavior ① have noticed that some people give substantial amounts to one or two charities, while others give small amounts to many charities."
+    },
+    {
+     "k": 1,
+     "text": "Those who donate to one or two charities seek evidence about what the charity is doing and ② what it is really having a positive impact."
+    },
+    {
+     "k": 2,
+     "text": "If the evidence indicates that the charity is really helping others, they make a substantial donation."
+    },
+    {
+     "k": 3,
+     "text": "Those who give small amounts to many charities are not so interested in whether what they are ③ doing helps others ─ psychologists call them warm glow givers."
+    },
+    {
+     "k": 4,
+     "text": "Knowing that they are giving makes ④ them feel good, regardless of the impact of their donation."
+    },
+    {
+     "k": 5,
+     "text": "In many cases the donation is so small ─ $10 or less ─ that if they stopped ⑤ to think, they would realize that the cost of processing the donation is likely to exceed any benefit it brings to the charity."
+    }
+   ],
+   "choices": [
+    "have noticed that some people give substantial amounts to one or two charities, while others give small amounts to many charities. Those who donate to one or two charities seek evidence about what the charity is doing and",
+    "what it is really having a positive impact. If the evidence indicates that the charity is really helping others, they make a substantial donation. Those who give small amounts to many charities are not so interested in whether what they are",
+    "doing helps others ─ psychologists call them warm glow givers. Knowing that they are giving makes",
+    "them feel good, regardless of the impact of their donation. In many cases the donation is so small ─ $10 or less ─ that if they stopped",
+    "to think, they would realize that the cost of processing the donation is likely to exceed any benefit it brings to the charity."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2018#29",
+   "no": 29,
+   "type_id": "R-VOCAB",
+   "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Some prominent journalists say that archaeologists should work with treasure hunters because treasure hunters have accumulated valuable historical artifacts that can reveal much about the past."
+    },
+    {
+     "k": 1,
+     "text": "But archaeologists are not asked to cooperate with tomb robbers, who also have valuable historical artifacts."
+    },
+    {
+     "k": 2,
+     "text": "The quest for profit and the search for knowledge cannot coexist in archaeology because of the ① time factor."
+    },
+    {
+     "k": 3,
+     "text": "Rather incredibly, one archaeologist employed by a treasure hunting firm said that as long as archaeologists are given six months to study shipwrecked artifacts before they are sold, no historical knowledge is ② found!"
+    },
+    {
+     "k": 4,
+     "text": "On the contrary, archaeologists and assistants from the INA (Institute of Nautical Archaeology) needed more than a decade of year-round conservation before they could even ③ catalog all the finds from an eleventh-century AD wreck they had excavated."
+    },
+    {
+     "k": 5,
+     "text": "Then, to interpret those finds, they had to ④ learn Russian, Bulgarian, and Romanian, without which they would never have learned the true nature of the site."
+    },
+    {
+     "k": 6,
+     "text": "Could a “commercial archaeologist” have ⑤ waited more than a decade or so before selling the finds?"
+    }
+   ],
+   "choices": [
+    "time factor. Rather incredibly, one archaeologist employed by a treasure hunting firm said that as long as archaeologists are given six months to study shipwrecked artifacts before they are sold, no historical knowledge is",
+    "found! On the contrary, archaeologists and assistants from the INA (Institute of Nautical Archaeology) needed more than a decade of year-round conservation before they could even",
+    "catalog all the finds from an eleventh-century AD wreck they had excavated. Then, to interpret those finds, they had to",
+    "learn Russian, Bulgarian, and Romanian, without which they would never have learned the true nature of the site. Could a “commercial archaeologist” have",
+    "waited more than a decade or so before selling the finds? * prominent : 저명한 ** excavate : 발굴하다"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2018#30",
+   "no": 30,
+   "type_id": "R-REFER",
+   "stem": "밑줄 친 부분이 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Scott Adams, the creator of Dilbert, one of the most successful comic strips of all time, says that two personal letters dramatically changed his life."
+    },
+    {
+     "k": 1,
+     "text": "One night ① he was watching a PBS-TV program about cartooning, when he decided to write to the host of the show, Jack Cassady, to ask for his advice about becoming a cartoonist."
+    },
+    {
+     "k": 2,
+     "text": "Much to ② his surprise, he heard back from Cassady within a few weeks in the form of a handwritten letter."
+    },
+    {
+     "k": 3,
+     "text": "The letter advised Adams not to be discouraged if he received early rejections."
+    },
+    {
+     "k": 4,
+     "text": "Adams got inspired and submitted some cartoons, but ③ he was quickly rejected."
+    },
+    {
+     "k": 5,
+     "text": "Not following Cassady’s advice, ④ he became discouraged, put his materials away, and decided to forget cartooning as a career."
+    },
+    {
+     "k": 6,
+     "text": "About fifteen months later, he was surprised to receive yet another letter from Cassady, especially since he hadn’t thanked ⑤ him for his original advice."
+    },
+    {
+     "k": 7,
+     "text": "He acted again on Cassady’s encouragement, but this time he stuck with it and obviously hit it big."
+    }
+   ],
+   "choices": [
+    "he was watching a PBS-TV program about cartooning, when he decided to write to the host of the show, Jack Cassady, to ask for his advice about becoming a cartoonist. Much to",
+    "his surprise, he heard back from Cassady within a few weeks in the form of a handwritten letter. The letter advised Adams not to be discouraged if he received early rejections. Adams got inspired and submitted some cartoons, but",
+    "he was quickly rejected. Not following Cassady’s advice",
+    "he became discouraged, put his materials away, and decided to forget cartooning as a career. About fifteen months later, he was surprised to receive yet another letter from Cassady, especially since he hadn’t thanked",
+    "him for his original advice. He acted again on Cassady’s encouragement, but this time he stuck with it and obviously hit it big. 5"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2018#31",
+   "no": 31,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Apocalypse Now, a film produced and directed by Francis Ford Coppola, gained widespread popularity, and for good reason."
+    },
+    {
+     "k": 1,
+     "text": "The film is an adaptation of Joseph Conrad’s novel Heart of Darkness, which is set in the African Congo at the end of the 19th century."
+    },
+    {
+     "k": 2,
+     "text": "Unlike the original novel, Apocalypse Now is set in Vietnam and Cambodia during the Vietnam War."
+    },
+    {
+     "k": 3,
+     "text": "The setting, time period, dialogue and other incidental details are changed but the fundamental narrative and themes of Apocalypse Now are the same as those of Heart of Darkness."
+    },
+    {
+     "k": 4,
+     "text": "Both describe a physical journey, reflecting the central character’s mental and spiritual journey, down a river to confront the deranged Kurtz character, who represents the worst aspects of civilisation."
+    },
+    {
+     "k": 5,
+     "text": "By giving Apocalypse Now a setting that was contemporary at the time of its release, audiences were able to experience and identify with its themes more easily than they would have if the film had been ______ ."
+    }
+   ],
+   "choices": [
+    "a critical interpretation of contemporary civilisation",
+    "a vivid dramatisation of a psychological journey",
+    "a faithful depiction of the Vietnam War",
+    "a source of inspiration for the novel",
+    "a literal adaptation of the novel"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2018#32",
+   "no": 32,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "How many of the lunches that you ate over the last week can you recall?"
+    },
+    {
+     "k": 1,
+     "text": "Do you remember what you ate today?"
+    },
+    {
+     "k": 2,
+     "text": "I hope so."
+    },
+    {
+     "k": 3,
+     "text": "Yesterday?"
+    },
+    {
+     "k": 4,
+     "text": "I bet it takes a moment’s effort."
+    },
+    {
+     "k": 5,
+     "text": "And what about the day before yesterday?"
+    },
+    {
+     "k": 6,
+     "text": "What about a week ago?"
+    },
+    {
+     "k": 7,
+     "text": "It’s not so much that your memory of last week’s lunch has disappeared; if provided with the right cue, like where you ate it, or whom you ate it with, you would likely recall what had been on your plate."
+    },
+    {
+     "k": 8,
+     "text": "Rather, it’s difficult to remember last week’s lunch because your brain has filed it away with all the other lunches you’ve ever eaten as just another lunch."
+    },
+    {
+     "k": 9,
+     "text": "When we try to recall something from a category that includes as many instances as “lunch” or “wine,” many memories compete for our attention."
+    },
+    {
+     "k": 10,
+     "text": "The memory of last Wednesday’s lunch isn’t necessarily gone; it’s that you lack ______."
+    },
+    {
+     "k": 11,
+     "text": "But a wine that talks: That’s unique."
+    },
+    {
+     "k": 12,
+     "text": "It’s a memory without rivals."
+    }
+   ],
+   "choices": [
+    "the channel to let it flow into the pool of ordinary memories",
+    "the right hook to pull it out of a sea of lunchtime memories",
+    "the glue to attach it to just another lunch memory",
+    "the memory capacity to keep a box of sleeping memories",
+    "the sufficient number of competitors in a battle for attention"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2018#33",
+   "no": 33,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In the less developed world, the percentage of the population involved in agriculture is declining, but at the same time, those remaining in agriculture are not benefiting from technological advances."
+    },
+    {
+     "k": 1,
+     "text": "The typical scenario in the less developed world is one in which a very few commercial agriculturalists are technologically advanced while the vast majority are incapable of competing."
+    },
+    {
+     "k": 2,
+     "text": "Indeed, this vast majority ______ because of larger global causes."
+    },
+    {
+     "k": 3,
+     "text": "As an example, in Kenya, farmers are actively encouraged to grow export crops such as tea and coffee at the expense of basic food production."
+    },
+    {
+     "k": 4,
+     "text": "The result is that a staple crop, such as maize, is not being produced in a sufficient amount."
+    },
+    {
+     "k": 5,
+     "text": "The essential argument here is that the capitalist mode of production is affecting peasant production in the less developed world in such a way as to limit the production of staple foods, thus causing a food problem."
+    }
+   ],
+   "choices": [
+    "have lost control over their own production",
+    "have turned to technology for food production",
+    "have challenged the capitalist mode of production",
+    "have reduced their involvement in growing cash crops",
+    "have regained their competitiveness in the world market"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2018#34",
+   "no": 34,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Over the past 60 years, as mechanical processes have replicated behaviors and talents we thought were unique to humans, we’ve had to change our minds about what sets us apart."
+    },
+    {
+     "k": 1,
+     "text": "As we invent more species of AI, we will be forced to surrender more of what is supposedly unique about humans."
+    },
+    {
+     "k": 2,
+     "text": "Each step of surrender ─ we are not the only mind that can play chess, fly a plane, make music, or invent a mathematical law ─ will be painful and sad."
+    },
+    {
+     "k": 3,
+     "text": "We’ll spend the next three decades ─ indeed, perhaps the next century ─ in a permanent identity crisis, continually asking ourselves what humans are good for."
+    },
+    {
+     "k": 4,
+     "text": "If we aren’t unique toolmakers, or artists, or moral ethicists, then what, if anything, makes us special?"
+    },
+    {
+     "k": 5,
+     "text": "In the grandest irony of all, the greatest benefit of an everyday, utilitarian AI will not be increased productivity or an economics of abundance or a new way of doing science ─ although all those will happen."
+    },
+    {
+     "k": 6,
+     "text": "The greatest benefit of the arrival of artificial intelligence is that ______ ."
+    }
+   ],
+   "choices": [
+    "humans could also be like AIs",
+    "humans will be liberated from hard labor",
+    "AIs could compensate for a decline in human intelligence",
+    "AIs could lead us in resolving moral dilemmas",
+    "AIs will help define humanity"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2018#35",
+   "no": 35,
+   "type_id": "R-IRRELEVANT",
+   "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In the context of SNS, media literacy has been argued to be especially important “in order to make the users aware of their rights when using SNS tools, and also help them acquire or reinforce human rights values and develop the behaviour necessary to respect other people’s rights and freedoms”."
+    },
+    {
+     "k": 1,
+     "text": "① With regard to peer-to-peer risks such as bullying, this last element is of particular importance."
+    },
+    {
+     "k": 2,
+     "text": "② This relates to a basic principle that children are taught in the offline world as well: ‘do not do to others what you would not want others to do to you’."
+    },
+    {
+     "k": 3,
+     "text": "③ Children’s SNS activities should be encouraged when we help them accumulate knowledge."
+    },
+    {
+     "k": 4,
+     "text": "④ This should also be a golden rule with regard to SNS, but for children and young people it is much more difficult to estimate the consequences and potential serious impact of their actions in this environment."
+    },
+    {
+     "k": 5,
+     "text": "⑤ Hence, raising awareness of children from a very early age about the particular characteristics of SNS and the potential long-term impact of a seemingly trivial act is crucial."
+    }
+   ],
+   "choices": [
+    "With regard to peer-to-peer risks such as bullying, this last element is of particular importance.",
+    "This relates to a basic principle that children are taught in the offline world as well: ‘do not do to others what you would not want others to do to you’.",
+    "Children’s SNS activities should be encouraged when we help them accumulate knowledge.",
+    "This should also be a golden rule with regard to SNS, but for children and young people it is much more difficult to estimate the consequences and potential serious impact of their actions in this environment.",
+    "Hence, raising awareness of children from a very early age about the particular characteristics of SNS and the potential long-term impact of a seemingly trivial act is crucial."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2018#36",
+   "no": 36,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Most consumer magazines depend on subscriptions and advertising."
+    },
+    {
+     "k": 1,
+     "text": "Subscriptions account for almost 90 percent of total magazine circulation."
+    },
+    {
+     "k": 2,
+     "text": "Single-copy, or newsstand, sales account for the rest."
+    },
+    {
+     "k": 3,
+     "text": "(A) For example, the Columbia Journalism Review is marketed toward professional journalists and its few advertisements are news organizations, book publishers, and others."
+    },
+    {
+     "k": 4,
+     "text": "A few magazines, like Consumer Reports, work toward objectivity and therefore contain no advertising."
+    },
+    {
+     "k": 5,
+     "text": "(B) However, single-copy sales are important: they bring in more revenue per magazine, because subscription prices are typically at least 50 percent less than the price of buying single issues."
+    },
+    {
+     "k": 6,
+     "text": "(C) Further, potential readers explore a new magazine by buying a single issue; all those insert cards with subscription offers are included in magazines to encourage you to subscribe."
+    },
+    {
+     "k": 7,
+     "text": "Some magazines are distributed only by subscription."
+    },
+    {
+     "k": 8,
+     "text": "Professional or trade magazines are specialized magazines and are often published by professional associations."
+    },
+    {
+     "k": 9,
+     "text": "They usually feature highly targeted advertising."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2018#37",
+   "no": 37,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "To modern man disease is a biological phenomenon that concerns him only as an individual and has no moral implications."
+    },
+    {
+     "k": 1,
+     "text": "When he contracts influenza, he never attributes this event to his behavior toward the tax collector or his mother-in-law."
+    },
+    {
+     "k": 2,
+     "text": "(A) Sometimes they may not strike the guilty person himself, but rather one of his relatives or tribesmen, to whom responsibility is extended."
+    },
+    {
+     "k": 3,
+     "text": "Disease, action that might produce disease, and recovery from disease are, therefore, of vital concern to the whole primitive community."
+    },
+    {
+     "k": 4,
+     "text": "(B) Disease, as a sanction against social misbehavior, becomes one of the most important pillars of order in such societies."
+    },
+    {
+     "k": 5,
+     "text": "It takes over, in many cases, the role played by policemen, judges, and priests in modern society."
+    },
+    {
+     "k": 6,
+     "text": "(C) Among primitives, because of their supernaturalistic theories, the prevailing moral point of view gives a deeper meaning to disease."
+    },
+    {
+     "k": 7,
+     "text": "The gods who send disease are usually angered by the moral offences of the individual."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2018#38",
+   "no": 38,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Experiments show that rats display an immediate liking for salt the first time they experience a salt deficiency."
+    },
+    {
+     "k": 1,
+     "text": "Both humans and rats have evolved taste preferences for sweet foods, which provide rich sources of calories."
+    },
+    {
+     "k": 2,
+     "text": "A study of food preferences among the Hadza hunter-gatherers of Tanzania found that honey was the most highly preferred food item, an item that has the highest caloric value."
+    },
+    {
+     "k": 3,
+     "text": "( ① ) Human newborn infants also show a strong preference for sweet liquids."
+    },
+    {
+     "k": 4,
+     "text": "( ② ) Both humans and rats dislike bitter and sour foods, which tend to contain toxins."
+    },
+    {
+     "k": 5,
+     "text": "( ③ ) They also adaptively adjust their eating behavior in response to deficits in water, calories, and salt."
+    },
+    {
+     "k": 6,
+     "text": "( ④ ) They likewise increase their intake of sweets and water when their energy and fluids become depleted."
+    },
+    {
+     "k": 7,
+     "text": "( ⑤ ) These appear to be specific evolved mechanisms, designed to deal with the adaptive problem of food selection, and coordinate consumption patterns with physical needs."
+    }
+   ],
+   "choices": [
+    ") Human newborn infants also show a strong preference for sweet liquids. (",
+    ") Both humans and rats dislike bitter and sour foods, which tend to contain toxins. (",
+    ") They also adaptively adjust their eating behavior in response to deficits in water, calories, and salt. (",
+    ") They likewise increase their intake of sweets and water when their energy and fluids become depleted. (",
+    ") These appear to be specific evolved mechanisms, designed to deal with the adaptive problem of food selection, and coordinate consumption patterns with physical needs. 결핍 고갈시키다 * deficiency : ** deplete : 7"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2018#39",
+   "no": 39,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "It is postulated that such contamination may result from airborne transport from remote power plants or municipal incinerators."
+    },
+    {
+     "k": 1,
+     "text": "An incident in Japan in the 1950s alerted the world to the potential problems of organic mercury in fish."
+    },
+    {
+     "k": 2,
+     "text": "Factories were discharging mercury into the waters of Minamata Bay, which also harbored a commercial fishing industry."
+    },
+    {
+     "k": 3,
+     "text": "Mercury was being bioaccumulated in the fish tissue and severe mercury poisoning occurred in many people who consumed the fish."
+    },
+    {
+     "k": 4,
+     "text": "( ① ) The disabling neurological symptoms were subsequently called Minamata disease."
+    },
+    {
+     "k": 5,
+     "text": "( ② ) Control over direct discharge of mercury from industrial operations is clearly needed for prevention."
+    },
+    {
+     "k": 6,
+     "text": "( ③ ) However, it is now recognized that traces of mercury can appear in lakes far removed from any such industrial discharge."
+    },
+    {
+     "k": 7,
+     "text": "( ④ ) Strictly controlled emission standards for such sources are needed to minimize this problem."
+    },
+    {
+     "k": 8,
+     "text": "( ⑤ ) Fish advisories have been issued for many lakes in the United States; these recommend limits on the number of times per month particular species of fish should be consumed."
+    }
+   ],
+   "choices": [
+    ") The disabling neurological symptoms were subsequently called Minamata disease. (",
+    ") Control over direct discharge of mercury from industrial operations is clearly needed for prevention. (",
+    ") However, it is now recognized that traces of mercury can appear in lakes far removed from any such industrial discharge. (",
+    ") Strictly controlled emission standards for such sources are needed to minimize this problem. (",
+    ") Fish advisories have been issued for many lakes in the United States; these recommend limits on the number of times per month particular species of fish should be consumed. * postulate : 가정하다 ** incinerator : 소각로"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2018#40",
+   "no": 40,
+   "type_id": "R-SUMMARY",
+   "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Time spent on on-line interaction with members of one’s own, preselected community leaves less time available for actual encounters with a wide variety of people."
+    },
+    {
+     "k": 1,
+     "text": "If physicists, for example, were to concentrate on exchanging email and electronic preprints with other physicists around the world working in the same specialized subject area, they would likely devote less time, and be less receptive to new ways of looking at the world."
+    },
+    {
+     "k": 2,
+     "text": "Facilitating the voluntary construction of highly homogeneous social networks of scientific communication therefore allows individuals to filter the potentially overwhelming flow of information."
+    },
+    {
+     "k": 3,
+     "text": "But the result may be the tendency to overfilter it, thus eliminating the diversity of the knowledge circulating and diminishing the frequency of radically new ideas."
+    },
+    {
+     "k": 4,
+     "text": "In this regard, even a journey through the stacks of a real library can be more fruitful than a trip through today’s distributed virtual archives, because it seems difficult to use the available “search engines” to emulate efficiently the mixture of predictable and surprising discoveries that typically result from a physical shelf-search of an extensive library collection."
+    },
+    {
+     "k": 5,
+     "text": "Focusing on on-line interaction with people who are engaged in the same specialized area can (A) ______ potential sources of information and thus make it less probable for (B) ______ findings to happen."
+    }
+   ],
+   "choices": [
+    "limit …… distorted",
+    "limit ……unexpected",
+    "diversify …… accidental",
+    "diversify ……misleading",
+    "provide …… novel"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2018#41",
+   "no": 41,
+   "type_id": "X-TITLE",
+   "stem": "윗글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In one sense, every character you create will be yourself."
+    },
+    {
+     "k": 1,
+     "text": "You’ve never murdered, but your murderer’s rage will be drawn from memories of your own extreme anger."
+    },
+    {
+     "k": 2,
+     "text": "Your love scenes will contain hints of your own past kisses and sweet moments."
+    },
+    {
+     "k": 3,
+     "text": "That scene in which your octogenarian feels humiliated will draw on your experience of humiliation in the eighth grade, even though the circumstances are totally different and you’re not even consciously thinking about your middle-school years."
+    },
+    {
+     "k": 4,
+     "text": "Our characters’ emotions, after all, draw on our own emotions."
+    },
+    {
+     "k": 5,
+     "text": "Sometimes, however, you will want to use your life more directly in your fiction, dramatizing actual incidents."
+    },
+    {
+     "k": 6,
+     "text": "Charles Dickens used his desperate experience as a child laborer in Victorian England to write David Copperfield."
+    },
+    {
+     "k": 7,
+     "text": "Should you create a protagonist based directly on yourself?"
+    },
+    {
+     "k": 8,
+     "text": "The problem with this ─ and it is a very large problem ─ is that almost no one can view himself ______ on the page."
+    },
+    {
+     "k": 9,
+     "text": "As the writer, you’re too close to your own complicated makeup."
+    },
+    {
+     "k": 10,
+     "text": "It can thus be easier and more effective to use a situation or incident from your life but make it happen to a character who is not you."
+    },
+    {
+     "k": 11,
+     "text": "In fact, that’s what authors largely have done."
+    },
+    {
+     "k": 12,
+     "text": "You can still, of course, incorporate aspects of yourself: your love of Beethoven, your quick temper, your soccer injuries."
+    },
+    {
+     "k": 13,
+     "text": "But by applying your own experience to a different protagonist, you can take advantage of your insider knowledge of the situation, and yet gain an objectivity and control that the original intense situation, by definition, did not have."
+    }
+   ],
+   "choices": [
+    "A Better Way to Use Yourself in Character Creation",
+    "Character Traits Borrowed from People You Know",
+    "Keep Your Memories Away from Novel Writing!",
+    "Protagonists: A Key to Understanding Novels",
+    "Simplicity: The Essence of Great Novels"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2018#42",
+   "no": 42,
+   "type_id": "X-BLANK",
+   "stem": "윗글의 빈칸에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In one sense, every character you create will be yourself."
+    },
+    {
+     "k": 1,
+     "text": "You’ve never murdered, but your murderer’s rage will be drawn from memories of your own extreme anger."
+    },
+    {
+     "k": 2,
+     "text": "Your love scenes will contain hints of your own past kisses and sweet moments."
+    },
+    {
+     "k": 3,
+     "text": "That scene in which your octogenarian feels humiliated will draw on your experience of humiliation in the eighth grade, even though the circumstances are totally different and you’re not even consciously thinking about your middle-school years."
+    },
+    {
+     "k": 4,
+     "text": "Our characters’ emotions, after all, draw on our own emotions."
+    },
+    {
+     "k": 5,
+     "text": "Sometimes, however, you will want to use your life more directly in your fiction, dramatizing actual incidents."
+    },
+    {
+     "k": 6,
+     "text": "Charles Dickens used his desperate experience as a child laborer in Victorian England to write David Copperfield."
+    },
+    {
+     "k": 7,
+     "text": "Should you create a protagonist based directly on yourself?"
+    },
+    {
+     "k": 8,
+     "text": "The problem with this ─ and it is a very large problem ─ is that almost no one can view himself ______ on the page."
+    },
+    {
+     "k": 9,
+     "text": "As the writer, you’re too close to your own complicated makeup."
+    },
+    {
+     "k": 10,
+     "text": "It can thus be easier and more effective to use a situation or incident from your life but make it happen to a character who is not you."
+    },
+    {
+     "k": 11,
+     "text": "In fact, that’s what authors largely have done."
+    },
+    {
+     "k": 12,
+     "text": "You can still, of course, incorporate aspects of yourself: your love of Beethoven, your quick temper, your soccer injuries."
+    },
+    {
+     "k": 13,
+     "text": "But by applying your own experience to a different protagonist, you can take advantage of your insider knowledge of the situation, and yet gain an objectivity and control that the original intense situation, by definition, did not have."
+    }
+   ],
+   "choices": [
+    "objectively",
+    "intuitively",
+    "devotedly",
+    "emotionally",
+    "favorably"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2018#43",
+   "no": 43,
+   "type_id": "X-ORDER",
+   "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) It was the first day of the new semester."
+    },
+    {
+     "k": 1,
+     "text": "Steve and Dave were excited that they would be back at school again."
+    },
+    {
+     "k": 2,
+     "text": "They rode their bicycles to school together that morning, as they usually did."
+    },
+    {
+     "k": 3,
+     "text": "Dave had math on the first floor, and Steve was on the second with history."
+    },
+    {
+     "k": 4,
+     "text": "On his way to the classroom, Steve’s teacher came up to him to ask if (a) he wanted to run for student president."
+    },
+    {
+     "k": 5,
+     "text": "Steve thought for a moment and answered, “Sure, it’ll be a great experience.”"
+    },
+    {
+     "k": 6,
+     "text": "(B) Steve won the election."
+    },
+    {
+     "k": 7,
+     "text": "Upon hearing the result, Dave went over to Steve and congratulated (b) him, shaking his hand."
+    },
+    {
+     "k": 8,
+     "text": "Steve could still see the disappointment burning in his eyes."
+    },
+    {
+     "k": 9,
+     "text": "It wasn’t until later that evening, on the way home, that Dave said apologetically, “I’m so sorry, Steve!"
+    },
+    {
+     "k": 10,
+     "text": "This election hasn’t damaged our friendship, has it?”"
+    },
+    {
+     "k": 11,
+     "text": "“Of course not, Dave."
+    },
+    {
+     "k": 12,
+     "text": "We’re friends as always!”"
+    },
+    {
+     "k": 13,
+     "text": "Steve responded with a smile."
+    },
+    {
+     "k": 14,
+     "text": "As Steve arrived home, his dad was proudly waiting for him and said, “Congratulations on the win!"
+    },
+    {
+     "k": 15,
+     "text": "How did Dave take it?”"
+    },
+    {
+     "k": 16,
+     "text": "Steve replied, “We’re fine now, best friends for life!”"
+    },
+    {
+     "k": 17,
+     "text": "(c) His dad laughed, “Sounds like you won two battles today!”"
+    },
+    {
+     "k": 18,
+     "text": "(C) After class, Steve spotted Dave in the hallway and ran to him excitedly, “I’ve got good news!"
+    },
+    {
+     "k": 19,
+     "text": "I’m going for student president and I think mine will be the only nomination.”"
+    },
+    {
+     "k": 20,
+     "text": "Dave cleared his throat and replied with surprise, “Actually, I’ve just registered my name, too!”"
+    },
+    {
+     "k": 21,
+     "text": "(d) He continued sharply, “Well, best of luck!"
+    },
+    {
+     "k": 22,
+     "text": "But don’t think you’ll win the election, Steve.”"
+    },
+    {
+     "k": 23,
+     "text": "Dave walked quickly away and from that moment on, there was an uncomfortable air of tension between the two friends."
+    },
+    {
+     "k": 24,
+     "text": "Steve tried to be friendly toward Dave, but he just didn’t seem to care."
+    },
+    {
+     "k": 25,
+     "text": "(D) When the election day came, Steve found that his bicycle had a flat tire, so he started to run to school."
+    },
+    {
+     "k": 26,
+     "text": "Just as he reached the end of the street, Dave’s dad, who was driving Dave to school, pulled over to give him a ride."
+    },
+    {
+     "k": 27,
+     "text": "The dead silence in the car made the drive painful."
+    },
+    {
+     "k": 28,
+     "text": "Noticing the bad atmosphere, Dave’s dad said, “You know, only one of you can win."
+    },
+    {
+     "k": 29,
+     "text": "You have known each other since birth."
+    },
+    {
+     "k": 30,
+     "text": "Don’t let this election ruin your friendship."
+    },
+    {
+     "k": 31,
+     "text": "Try to be happy for each other!”"
+    },
+    {
+     "k": 32,
+     "text": "His words hit Dave hard."
+    },
+    {
+     "k": 33,
+     "text": "Looking at Steve, Dave felt the need to apologize to (e) him later that day."
+    }
+   ],
+   "choices": [
+    "(B) － (D) － (C)",
+    "(C) － (B) － (D)",
+    "(C) － (D) － (B)",
+    "(D) － (B) － (C)",
+    "(D) － (C) － (B)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2018#44",
+   "no": 44,
+   "type_id": "X-REFER",
+   "stem": "밑줄 친 (a)∼(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) It was the first day of the new semester."
+    },
+    {
+     "k": 1,
+     "text": "Steve and Dave were excited that they would be back at school again."
+    },
+    {
+     "k": 2,
+     "text": "They rode their bicycles to school together that morning, as they usually did."
+    },
+    {
+     "k": 3,
+     "text": "Dave had math on the first floor, and Steve was on the second with history."
+    },
+    {
+     "k": 4,
+     "text": "On his way to the classroom, Steve’s teacher came up to him to ask if (a) he wanted to run for student president."
+    },
+    {
+     "k": 5,
+     "text": "Steve thought for a moment and answered, “Sure, it’ll be a great experience.”"
+    },
+    {
+     "k": 6,
+     "text": "(B) Steve won the election."
+    },
+    {
+     "k": 7,
+     "text": "Upon hearing the result, Dave went over to Steve and congratulated (b) him, shaking his hand."
+    },
+    {
+     "k": 8,
+     "text": "Steve could still see the disappointment burning in his eyes."
+    },
+    {
+     "k": 9,
+     "text": "It wasn’t until later that evening, on the way home, that Dave said apologetically, “I’m so sorry, Steve!"
+    },
+    {
+     "k": 10,
+     "text": "This election hasn’t damaged our friendship, has it?”"
+    },
+    {
+     "k": 11,
+     "text": "“Of course not, Dave."
+    },
+    {
+     "k": 12,
+     "text": "We’re friends as always!”"
+    },
+    {
+     "k": 13,
+     "text": "Steve responded with a smile."
+    },
+    {
+     "k": 14,
+     "text": "As Steve arrived home, his dad was proudly waiting for him and said, “Congratulations on the win!"
+    },
+    {
+     "k": 15,
+     "text": "How did Dave take it?”"
+    },
+    {
+     "k": 16,
+     "text": "Steve replied, “We’re fine now, best friends for life!”"
+    },
+    {
+     "k": 17,
+     "text": "(c) His dad laughed, “Sounds like you won two battles today!”"
+    },
+    {
+     "k": 18,
+     "text": "(C) After class, Steve spotted Dave in the hallway and ran to him excitedly, “I’ve got good news!"
+    },
+    {
+     "k": 19,
+     "text": "I’m going for student president and I think mine will be the only nomination.”"
+    },
+    {
+     "k": 20,
+     "text": "Dave cleared his throat and replied with surprise, “Actually, I’ve just registered my name, too!”"
+    },
+    {
+     "k": 21,
+     "text": "(d) He continued sharply, “Well, best of luck!"
+    },
+    {
+     "k": 22,
+     "text": "But don’t think you’ll win the election, Steve.”"
+    },
+    {
+     "k": 23,
+     "text": "Dave walked quickly away and from that moment on, there was an uncomfortable air of tension between the two friends."
+    },
+    {
+     "k": 24,
+     "text": "Steve tried to be friendly toward Dave, but he just didn’t seem to care."
+    },
+    {
+     "k": 25,
+     "text": "(D) When the election day came, Steve found that his bicycle had a flat tire, so he started to run to school."
+    },
+    {
+     "k": 26,
+     "text": "Just as he reached the end of the street, Dave’s dad, who was driving Dave to school, pulled over to give him a ride."
+    },
+    {
+     "k": 27,
+     "text": "The dead silence in the car made the drive painful."
+    },
+    {
+     "k": 28,
+     "text": "Noticing the bad atmosphere, Dave’s dad said, “You know, only one of you can win."
+    },
+    {
+     "k": 29,
+     "text": "You have known each other since birth."
+    },
+    {
+     "k": 30,
+     "text": "Don’t let this election ruin your friendship."
+    },
+    {
+     "k": 31,
+     "text": "Try to be happy for each other!”"
+    },
+    {
+     "k": 32,
+     "text": "His words hit Dave hard."
+    },
+    {
+     "k": 33,
+     "text": "Looking at Steve, Dave felt the need to apologize to (e) him later that day."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2018#45",
+   "no": 45,
+   "type_id": "X-FACT",
+   "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) It was the first day of the new semester."
+    },
+    {
+     "k": 1,
+     "text": "Steve and Dave were excited that they would be back at school again."
+    },
+    {
+     "k": 2,
+     "text": "They rode their bicycles to school together that morning, as they usually did."
+    },
+    {
+     "k": 3,
+     "text": "Dave had math on the first floor, and Steve was on the second with history."
+    },
+    {
+     "k": 4,
+     "text": "On his way to the classroom, Steve’s teacher came up to him to ask if (a) he wanted to run for student president."
+    },
+    {
+     "k": 5,
+     "text": "Steve thought for a moment and answered, “Sure, it’ll be a great experience.”"
+    },
+    {
+     "k": 6,
+     "text": "(B) Steve won the election."
+    },
+    {
+     "k": 7,
+     "text": "Upon hearing the result, Dave went over to Steve and congratulated (b) him, shaking his hand."
+    },
+    {
+     "k": 8,
+     "text": "Steve could still see the disappointment burning in his eyes."
+    },
+    {
+     "k": 9,
+     "text": "It wasn’t until later that evening, on the way home, that Dave said apologetically, “I’m so sorry, Steve!"
+    },
+    {
+     "k": 10,
+     "text": "This election hasn’t damaged our friendship, has it?”"
+    },
+    {
+     "k": 11,
+     "text": "“Of course not, Dave."
+    },
+    {
+     "k": 12,
+     "text": "We’re friends as always!”"
+    },
+    {
+     "k": 13,
+     "text": "Steve responded with a smile."
+    },
+    {
+     "k": 14,
+     "text": "As Steve arrived home, his dad was proudly waiting for him and said, “Congratulations on the win!"
+    },
+    {
+     "k": 15,
+     "text": "How did Dave take it?”"
+    },
+    {
+     "k": 16,
+     "text": "Steve replied, “We’re fine now, best friends for life!”"
+    },
+    {
+     "k": 17,
+     "text": "(c) His dad laughed, “Sounds like you won two battles today!”"
+    },
+    {
+     "k": 18,
+     "text": "(C) After class, Steve spotted Dave in the hallway and ran to him excitedly, “I’ve got good news!"
+    },
+    {
+     "k": 19,
+     "text": "I’m going for student president and I think mine will be the only nomination.”"
+    },
+    {
+     "k": 20,
+     "text": "Dave cleared his throat and replied with surprise, “Actually, I’ve just registered my name, too!”"
+    },
+    {
+     "k": 21,
+     "text": "(d) He continued sharply, “Well, best of luck!"
+    },
+    {
+     "k": 22,
+     "text": "But don’t think you’ll win the election, Steve.”"
+    },
+    {
+     "k": 23,
+     "text": "Dave walked quickly away and from that moment on, there was an uncomfortable air of tension between the two friends."
+    },
+    {
+     "k": 24,
+     "text": "Steve tried to be friendly toward Dave, but he just didn’t seem to care."
+    },
+    {
+     "k": 25,
+     "text": "(D) When the election day came, Steve found that his bicycle had a flat tire, so he started to run to school."
+    },
+    {
+     "k": 26,
+     "text": "Just as he reached the end of the street, Dave’s dad, who was driving Dave to school, pulled over to give him a ride."
+    },
+    {
+     "k": 27,
+     "text": "The dead silence in the car made the drive painful."
+    },
+    {
+     "k": 28,
+     "text": "Noticing the bad atmosphere, Dave’s dad said, “You know, only one of you can win."
+    },
+    {
+     "k": 29,
+     "text": "You have known each other since birth."
+    },
+    {
+     "k": 30,
+     "text": "Don’t let this election ruin your friendship."
+    },
+    {
+     "k": 31,
+     "text": "Try to be happy for each other!”"
+    },
+    {
+     "k": 32,
+     "text": "His words hit Dave hard."
+    },
+    {
+     "k": 33,
+     "text": "Looking at Steve, Dave felt the need to apologize to (e) him later that day."
+    }
+   ],
+   "choices": [
+    "개학 날 아침에 Steve와 Dave는 함께 등교했다.",
+    "Steve는 학생회장으로 당선되었다.",
+    "Steve는 Dave에게 선거 출마 사실을 숨겼다.",
+    "Dave의 아버지는 학교로 뛰어가던 Steve를 차에 태워 주었다.",
+    "Dave의 아버지는 선거로 인해 우정을 잃지 말라고 충고했다."
+   ],
+   "answer": 3
+  }
+ ]
+}

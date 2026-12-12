@@ -1,0 +1,352 @@
+{
+ "exam": "2014B",
+ "crew": "A",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "2014B#23": {
+   "steps": [
+    { "see": "k0~2의 남 비위 맞추기와 그 대가(경계 상실·관계의 고통)", "judge": "문제 제기: 원하지 않는 것도 따르는 함정", "k": [0, 1, 2], "essential": false },
+    { "see": "k3 But 이후 say no의 효과와 k4 So 명령문", "judge": "필자의 결론은 '원치 않는 일은 거절하라'", "k": [3, 4], "essential": true }
+   ],
+   "answer_relation": "k4의 명령문 'don't be afraid to say no'를 '거절할 필요가 있다'는 당위 진술로 옮겼다.",
+   "decisive_marker": "So don't be afraid",
+   "lures": {
+    "1": { "why": "'난관 극복→성취감'은 상식적 격언을 끌어왔다. empowered는 거절의 결과이지 난관 극복이 아니다", "k": [3] },
+    "2": { "why": "지문이 비판하는 함정(남 맞추기)을 거꾸로 권고로 바꿨다", "k": [0] },
+    "4": { "why": "지문은 거절하면 관계가 좋아진다고 했으므로 방향이 반대다", "k": [3] },
+    "5": { "why": "'승낙 전 의도 파악'은 지문 소재에 없는 판단 절차를 얹었다", "k": [] }
+   },
+   "hard": ""
+  },
+  "2014B#24": {
+   "steps": [
+    { "see": "k0 아이가 부모 통제에서 벗어나려면 부모 권위에 안정감이 필요", "judge": "화제: 부모 권위와 아이의 독립", "k": [0], "essential": true },
+    { "see": "k1 communicate that authority와 k5 communicate security 불가 시 독립 실패", "judge": "핵심은 권위를 '전달'하는 것이 독립에 중요하다는 것", "k": [1, 5], "essential": true }
+   ],
+   "answer_relation": "k1·k5의 '권위를 효과적으로 전달할수록 독립'을 '독립을 위한 권위 전달의 중요성'이라는 명사구로 묶었다.",
+   "decisive_marker": "communicate that authority",
+   "lures": {
+    "1": { "why": "safety는 아이가 돌아오는 피난처(k2)일 뿐, 부모의 개입을 다루지 않는다 — 낱말만 겹침", "k": [2] },
+    "2": { "why": "사회성 발달은 지문의 독립 화제 옆의 다른 화제를 끌어왔다", "k": [] },
+    "3": { "why": "감독(supervision)의 결과가 아니라 권위의 전달이 화제다 — 통제 쪽으로 바꿈", "k": [0, 1] },
+    "4": { "why": "disobedient는 k6의 결과 하나를 요지로 올렸다", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2014B#25": {
+   "steps": [
+    { "see": "k1~3 A440은 entirely arbitrary, 다른 값도 가능·모차르트 시대 기준 달랐음", "judge": "440 고정은 필연이 아니다", "k": [2, 3], "essential": true },
+    { "see": "k5~6 다른 조율을 쓰는 밴드·순수주의자 사례", "judge": "440 외 조율을 택하는 이유가 있다 → 의문형 제목", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "k2~6의 '440은 임의적이고 다른 기준을 쓰기도 한다'를 '항상 440이어야 하나?'라는 반문으로 바꿨다.",
+   "decisive_marker": "entirely arbitrary",
+   "lures": {
+    "2": { "why": "arbitrary를 끌어왔지만 '새 유행'은 과거(모차르트·바로크) 기준과 어긋난다", "k": [3, 6] },
+    "3": { "why": "주파수 측정 방법은 지문 소재에 없는 서술", "k": [] },
+    "4": { "why": "음높이 차이 감지 능력은 k4의 소리 차이를 다른 화제로 옮겼다", "k": [4] },
+    "5": { "why": "음높이가 불안정하다는 것이 아니라 기준이 임의적이라는 것", "k": [1, 2] }
+   },
+   "hard": ""
+  },
+  "2014B#26": {
+   "steps": [
+    { "see": "①②③⑤는 표 없이 비행기를 타야 하는 딸의 엄마", "judge": "an angry lady·she·the distressed mother·the woman은 같은 인물", "k": [3, 6, 9, 11], "essential": true },
+    { "see": "④ her ticket: 친구가 나중 비행기를 타겠다고 제안한 맥락", "judge": "여자가 쓸 표는 친구의 표 → ④는 my friend", "k": [10], "essential": true }
+   ],
+   "answer_relation": "k10의 'her'가 앞의 She(친구)를 가리켜 '친구의 표'임을 판별했다.",
+   "decisive_marker": "offered to take a later flight",
+   "lures": {
+    "1": { "why": "k3 표를 요구하는 화난 여자 = 엄마", "k": [3] },
+    "2": { "why": "k5~6 딸이 비행기에 있다고 말하는 I = 엄마", "k": [5, 6] },
+    "3": { "why": "the distressed mother = 엄마", "k": [9] },
+    "5": { "why": "재발급 표를 받는 the woman = 엄마, 친구는 다른 비행편", "k": [11] }
+   },
+   "hard": "her가 the woman 바로 뒤에 붙어 엄마로 읽히기 쉽다"
+  },
+  "2014B#27": {
+   "steps": [
+    { "see": "k4 주어 The combustion ... that keeps us alive and active 뒤 ② sending", "judge": "관계절 뒤에 본동사가 없다 → sends여야 함", "k": [4], "essential": true }
+   ],
+   "answer_relation": "문장의 본동사 자리에 분사 sending이 와서 정동사 sends가 필요하다.",
+   "decisive_marker": "",
+   "lures": {
+    "1": { "why": "that은 mitochondria를 받는 주격 관계대명사, burn은 복수 일치", "k": [2] },
+    "3": { "why": "mobilize to fight: 목적의 to부정사", "k": [7] },
+    "4": { "why": "move를 꾸미는 부사 uncontrollably", "k": [8] },
+    "5": { "why": "radicals가 내장되는(수동) 관계라 과거분사 built", "k": [9] }
+   },
+   "hard": "주어가 길어 keeps를 본동사로 착각하기 쉽다"
+  },
+  "2014B#28": {
+   "steps": [
+    { "see": "k5 But under human management thick coats are unnecessary, as farmers ④", "judge": "두꺼운 껍질이 불필요한 이유는 농부가 저장 책임을 '맡기' 때문", "k": [5], "essential": true },
+    { "see": "evade(회피하다)", "judge": "회피하면 오히려 두꺼운 껍질이 필요 → assume 등으로 바꿔야", "k": [5], "essential": true }
+   ],
+   "answer_relation": "'책임을 진다'(take/assume)를 반의어 evade로 뒤집어 놓았다.",
+   "decisive_marker": "unnecessary, as",
+   "lures": {
+    "1": { "why": "보호받게 되자 진화 압력이 바뀌었다 — 자연스러움", "k": [1] },
+    "2": { "why": "k6 thinner coats preferred와 일치", "k": [6] },
+    "3": { "why": "야생에서 휴면 동안 생존하려면 두꺼운 껍질 필수", "k": [4] },
+    "5": { "why": "먹기 쉽고 빨리 발아해 선호 — 이유와 맞음", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2014B#29": {
+   "steps": [
+    { "see": "선지 ①~⑤ 각각의 수치·비교 진술", "judge": "도표 수치와 대조해야 하나 입력에 도표 자료가 없다", "k": [1, 2, 3, 4, 5], "essential": true },
+    { "see": "④ 55-64와 65-74가 같은 연평균 시간", "judge": "② '나이에 따라 증가(25-34 제외)'와 함께 성립하려면 두 칸이 같을 수 없어 ④가 어긋남 — 선지끼리의 정합성으로만 추정", "k": [2, 4], "essential": true }
+   ],
+   "answer_relation": "도표의 두 연령대 수치가 다른데 ④가 '같다'고 바꿔 말했다(정답 표시로 확인, 도표 직접 확인 불가).",
+   "decisive_marker": "",
+   "lures": {
+    "1": { "why": "도표 자료 없음 — 정답 키 기준 일치로 처리, 직접 대조 불가", "k": [1] },
+    "2": { "why": "도표 자료 없음 — 직접 대조 불가", "k": [2] },
+    "3": { "why": "도표 자료 없음 — 직접 대조 불가", "k": [3] },
+    "5": { "why": "도표 자료 없음 — ② '나이와 함께 증가'와 정합", "k": [5] }
+   },
+   "hard": "도표 자료가 입력에 없어 수치 대조를 직접 할 수 없음; 정답은 선지 간 정합성과 정답 키로만 판단"
+  },
+  "2014B#30": {
+   "steps": [
+    { "see": "⑤ '이집트에서 돌아온 후 병'", "judge": "k9 During his stay in Egypt 병에 걸림 → 시점이 다름", "k": [9], "essential": true },
+    { "see": "k7 귀국 후는 열전도 연구 시작", "judge": "귀국 후 사건과 병의 시점을 바꿔 붙인 오답", "k": [7], "essential": false }
+   ],
+   "answer_relation": "k9의 '이집트 체류 중' 발병을 '귀국 후' 발병으로 시점을 바꿨다.",
+   "decisive_marker": "During his stay in Egypt",
+   "lures": {
+    "1": { "why": "k0과 일치", "k": [0] },
+    "2": { "why": "k3과 일치", "k": [3] },
+    "3": { "why": "k5와 일치", "k": [5] },
+    "4": { "why": "k8과 일치", "k": [8] }
+   },
+   "hard": "k9가 k7 귀국 문장 뒤에 와서 순서대로 읽으면 귀국 후로 오해하기 쉽다"
+  },
+  "2014B#31": {
+   "steps": [
+    { "see": "k0 한 영역의 결과가 다른 결과에 부정적 영향", "judge": "빈칸은 이 일반 진술의 재진술", "k": [0], "essential": true },
+    { "see": "k2~3 작은 폰→쓰기 어려움, 가벼운 톱→힘 부족", "judge": "요청한 해결책이 제품의 다른 기능에 영향", "k": [2, 3, 5], "essential": true }
+   ],
+   "answer_relation": "k0의 'negative effect on other outcomes'와 두 사례를 '다른 제품 기능에 영향'으로 바꿨다.",
+   "decisive_marker": "negative effect on other outcomes",
+   "lures": {
+    "2": { "why": "출시 지연은 지문 소재에 없는 시간 차원을 얹었다", "k": [] },
+    "3": { "why": "다른 고객의 추가 요청 — 한 고객 안의 기능 충돌을 고객 간 문제로 옮김", "k": [4] },
+    "4": { "why": "기업 간 경쟁은 옆 화제를 끌어왔다", "k": [] },
+    "5": { "why": "voice of the customer 낱말만 겹침 — 고객이 생각하지 못하는 대상이 아님", "k": [1] }
+   },
+   "hard": ""
+  },
+  "2014B#32": {
+   "steps": [
+    { "see": "k3~4 선발대는 소수·가볍게, 기술의 sample만 가졌을 것", "judge": "가져간 기술이 일부뿐이었다", "k": [3, 4], "essential": true },
+    { "see": "k6 It was not ... primitive; it was that ___", "judge": "능력 부족이 아니라 원인 = 일부 기술만 가지고 도착", "k": [6], "essential": true }
+   ],
+   "answer_relation": "k4의 'only a sample of the technology'를 'only a subset of technologies'로 바꿔 말했다.",
+   "decisive_marker": "only a sample",
+   "lures": {
+    "1": { "why": "k0·k6은 연결·인구가 '부족'했다는 것 — 방향 반대", "k": [0, 6] },
+    "2": { "why": "탄성 무기는 오히려 없었다(k5)", "k": [5] },
+    "4": { "why": "일부는 가져갔다(sample) — none으로 과장", "k": [4] },
+    "5": { "why": "구세계로의 기술 전파는 방향을 거꾸로 뒤집은 화제", "k": [] }
+   },
+   "hard": ""
+  },
+  "2014B#33": {
+   "steps": [
+    { "see": "k4 과학적 정책도 pitfalls를 피하지 못함", "judge": "k2의 중립성은 환상 → 불평등 문제 존속", "k": [2, 4], "essential": true },
+    { "see": "k7 공익에 반하는 이익에 봉사 + k8 They ___", "judge": "같은 부정적 방향으로 불평등 관계 강화", "k": [7, 8], "essential": true }
+   ],
+   "answer_relation": "k2의 '불평등을 초월한다는 환상'을 뒤집고 k7을 이어 '불평등을 강화할 수 있다'로 만들었다.",
+   "decisive_marker": "does not necessarily escape",
+   "lures": {
+    "1": { "why": "지역 주민 의견은 불필요하게 여겨진다(k3) — 반대", "k": [3] },
+    "2": { "why": "문화적 가치를 고려하지 않는다(k6) — 반대", "k": [6] },
+    "3": { "why": "k2의 '환상' 쪽 주장을 결론으로 가져옴", "k": [2, 4] },
+    "5": { "why": "객관적 해결은 k1의 supposedly 주장 — 필자가 반박하는 쪽", "k": [1] }
+   },
+   "hard": "전반부가 통념, k4부터 반박이라 전환 신호 없이 뒤집힌다"
+  },
+  "2014B#34": {
+   "steps": [
+    { "see": "k2 intentional error, k0 비합리적으로 보이지만 똑똑", "judge": "뇌가 일부러 틀리게 지각한다", "k": [0, 2], "essential": true },
+    { "see": "k6 Being accurate is not always smart", "judge": "빈칸은 '부정확하게 보고 듣는' 뇌", "k": [6], "essential": true }
+   ],
+   "answer_relation": "k2의 'intentional error'를 '의도적으로 세상을 부정확하게 보고 듣는다'로 풀어 썼다.",
+   "decisive_marker": "intentional error",
+   "lures": {
+    "2": { "why": "정확한 평가 — k6의 결론과 반대", "k": [6] },
+    "3": { "why": "rational yet ineffective — 지문은 실제로 효과적이라고 함", "k": [5] },
+    "4": { "why": "위험을 간과 — 오히려 즉시 피하게 함", "k": [3] },
+    "5": { "why": "정확히 감지하되 무시 — 감지 자체가 부정확·회피가 목적", "k": [2, 3] }
+   },
+   "hard": ""
+  },
+  "2014B#35": {
+   "steps": [
+    { "see": "k5 science speaks to others → no longer science", "judge": "말로 설득하면 과학자 정체성을 잃는다", "k": [5], "essential": true },
+    { "see": "k6 수학적 정확성 대신 수사적 모호함", "judge": "과학자를 정의하는 규범(정확성)을 어긴다", "k": [4, 6], "essential": true }
+   ],
+   "answer_relation": "k5 'it is no longer science'를 '과학자로 정의하는 지적 행동 규범을 위반'으로 일반화했다.",
+   "decisive_marker": "no longer science",
+   "lures": {
+    "1": { "why": "판매술에 과학 언어가 필요하다는 것은 반대 — 과학은 판매술에 기댈 수 없다(k4)", "k": [4] },
+    "2": { "why": "수학과 연결해 장벽 극복 — 오히려 수학에서 멀어짐", "k": [6] },
+    "3": { "why": "타인이 과학에 적대 — 필자가 아닌 청중 반응으로 옮김", "k": [0] },
+    "4": { "why": "가교 의무 방기 — 다리를 놓으려 말하는 행위 자체가 문제", "k": [5] }
+   },
+   "hard": "추상적 서술이 길어 과학=수학화된 비발화라는 정의를 붙잡아야 함"
+  },
+  "2014B#36": {
+   "steps": [
+    { "see": "k1 대립하는 두 생각을 함께 품는 능력(Fitzgerald)", "judge": "k3 뇌는 모순을 피함 → (A) opposite", "k": [1, 2, 3], "essential": true },
+    { "see": "k4 반증 증거 무시, k11 정상 생활의 증거", "judge": "확증 편향으로 반대 증거를 거부 → (B) rejected", "k": [4, 11], "essential": true }
+   ],
+   "answer_relation": "k3~4의 '모순 회피·반증 무시'를 (A) 반대 방향, (B) 증거 거부로 적용했다.",
+   "decisive_marker": "avoids confronting contradiction",
+   "lures": {
+    "1": { "why": "(B) retained — 증거를 무시했으므로 반대", "k": [4, 11] },
+    "3": { "why": "(A) wrong은 방향 대비가 없음, (B) validated는 반대", "k": [4] },
+    "4": { "why": "(A) same — 뇌는 모순을 품지 못함(반대 방향)", "k": [3] },
+    "5": { "why": "(A) same이 틀림; (B) overlooked는 가능하나 (A)에서 탈락", "k": [3] }
+   },
+   "hard": "k0 'F.'가 이름 분절로 문장 번호가 하나 밀림"
+  },
+  "2014B#37": {
+   "steps": [
+    { "see": "k0 자원은 기후 변화의 영향 안 받음 vs k1 생산지 폐쇄·탐사 증가", "judge": "대조 → (A) On the other hand", "k": [0, 1], "essential": true },
+    { "see": "k2 접근성이 영향받음 → k3 시베리아", "judge": "일반 진술의 구체 사례 → (B) for instance", "k": [2, 3], "essential": true }
+   ],
+   "answer_relation": "(A)는 '영향 없음/영향 있음' 대조, (B)는 일반 진술→사례 관계를 연결사로 표시했다.",
+   "decisive_marker": "not likely to be impacted",
+   "lures": {
+    "1": { "why": "(B) however — 시베리아는 k2와 같은 방향의 예시, 연결사 방향이 맞지 않음", "k": [2, 3] },
+    "3": { "why": "(A) As a result — k0이 k1의 원인이 아님(대조 관계)", "k": [0, 1] },
+    "4": { "why": "(A) 인과 아님, (B) 대조 아님", "k": [0, 3] },
+    "5": { "why": "(A) 재진술 아님(내용 반대), (B) 결론 아님(사례)", "k": [1, 3] }
+   },
+   "hard": ""
+  },
+  "2014B#38": {
+   "steps": [
+    { "see": "주어진 글 끝 only when viewed directly from the front", "judge": "다음은 '다른 각도'의 상 → (C) At other angles", "k": [1, 6], "essential": true },
+    { "see": "(A) the trapezoid becomes thinner", "judge": "(C)에서 처음 나온 사다리꼴을 정관사로 받음 → C-A", "k": [2, 6], "essential": true },
+    { "see": "(A) 끝 we do not accept them, (B) Similarly 동전", "judge": "문 사례 종결 후 유사 사례 → A-B", "k": [3, 4], "essential": true }
+   ],
+   "answer_relation": "정면→다른 각도(사다리꼴)→더 얇아짐→유사 사례 순으로 지시·연결사를 이었다.",
+   "decisive_marker": "At other angles",
+   "lures": {
+    "1": { "why": "(A)가 처음: the trapezoid가 첫 등장(C)보다 앞에 옴", "k": [2, 6] },
+    "2": { "why": "(B) Similarly가 처음: 지각 항상성을 진술하는 비교 대상(문 사례의 결론)이 아직 없음", "k": [4] },
+    "3": { "why": "(B)가 (C) 앞: Similarly가 비교할 문 사례가 끝나지 않음, (A) 사다리꼴이 첫 등장보다 앞", "k": [4, 6] },
+    "5": { "why": "(C)-(B): 문 사례 중간에 동전이 끼어 (A)의 문 변화가 끊김", "k": [2, 4] }
+   },
+   "hard": ""
+  },
+  "2014B#39": {
+   "steps": [
+    { "see": "주어진 문장 So, ... news media have a responsibility to question", "judge": "앞에 결론의 근거, 뒤에 언론 역할 서술이 와야 함", "k": [0], "essential": true },
+    { "see": "② 뒤 They should be providing scrutiny", "judge": "They가 가리킬 언론이 ② 앞 k3(전쟁 최후수단)에는 없음 → ②에 삽입", "k": [3, 4], "essential": true }
+   ],
+   "answer_relation": "k3 '전쟁은 최후수단'에서 So로 언론 책임을 끌어내고 k4의 They가 news media를 받도록 했다.",
+   "decisive_marker": "They should be",
+   "lures": {
+    "1": { "why": "k3 앞: 전쟁 예시 도입(k2) 직후라 So가 받을 근거가 아직 없음", "k": [2, 3] },
+    "3": { "why": "k4 They가 이미 지시 대상 없이 앞서 끊김 — ③ 뒤 Otherwise는 k4 scrutiny를 받음", "k": [4, 5] },
+    "4": { "why": "k5 Otherwise와 k6 this crucial role이 이미 이어짐 — 끼어들 틈 없음", "k": [5, 6] },
+    "5": { "why": "k6 실패 지적과 k7 Even 근거가 이어짐 — 책임 진술이 되돌아오면 흐름 역전", "k": [6, 7] }
+   },
+   "hard": ""
+  },
+  "2014B#40": {
+   "steps": [
+    { "see": "k4~5 자기지각: 구매 동의로 진심 관심을 추론", "judge": "자기 결정을 정당화한다 → (A) justify", "k": [4, 5], "essential": true },
+    { "see": "k7 인상관리: 철회 시 무책임한 소비자 인상", "judge": "체면을 지키려 함 → (B) face", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "두 이론(자기지각·인상관리)을 각각 '결정 정당화'와 '체면 유지'로 압축했다.",
+   "decisive_marker": "impression management",
+   "lures": {
+    "1": { "why": "(B) time — 시간 절약은 지문 소재에 없음", "k": [7] },
+    "3": { "why": "cherish는 결정을 소중히 함 — 추론해 정당화하는 의미가 약함; time 오답", "k": [4] },
+    "4": { "why": "modify — 결정을 바꾸지 않고 유지함", "k": [8] },
+    "5": { "why": "modify 오류, trouble은 인상 관리와 무관", "k": [7, 8] }
+   },
+   "hard": ""
+  },
+  "2014B#41": {
+   "steps": [
+    { "see": "k1~3 기술은 항상 연결된 상태를 준다", "judge": "가상 속에서 늘 연결", "k": [2, 3], "essential": true },
+    { "see": "k5·k7 고요·사람 목소리를 그리워함, k11 가상이 현실에서 떼어놓음", "judge": "연결되어 있지만 실제로는 분리됨", "k": [7, 11], "essential": true }
+   ],
+   "answer_relation": "k2 'always in touch'와 k7·k11의 상실감을 'Connected yet Detached'로 대비했다.",
+   "decisive_marker": "what we think we want",
+   "lures": {
+    "1": { "why": "외로움과의 작별 — 필자가 의심하는 통념을 제목으로 삼음", "k": [2, 4] },
+    "2": { "why": "윤리 문제는 지문 소재에 없는 옆 화제", "k": [] },
+    "3": { "why": "로봇이 친구냐 적이냐 — k8 로봇 예시를 요지로 올림", "k": [8] },
+    "5": { "why": "현실 너머 탐험 — k11의 현실 유지와 반대", "k": [11] }
+   },
+   "hard": ""
+  },
+  "2014B#42": {
+   "steps": [
+    { "see": "k6 less thickly, infrequent but meaningful ___", "judge": "드물지만 의미 있는 만남", "k": [6], "essential": true },
+    { "see": "k7 human voice, k10 a person who knows firsthand", "judge": "의미 있는 것 = 사람과 직접 만남", "k": [7, 10], "essential": true }
+   ],
+   "answer_relation": "k7·k10의 '사람 목소리·직접 아는 사람'을 '대면 만남'으로 바꿨다.",
+   "decisive_marker": "miss the human voice",
+   "lures": {
+    "1": { "why": "모험적 시도 — stillness and solitude(k5)와 반대 성격", "k": [5] },
+    "2": { "why": "기술 폭발 — 기술에서 벗어나려는 흐름과 반대", "k": [1] },
+    "4": { "why": "로봇과의 대화 — k8에서 부적합하다고 함", "k": [8] },
+    "5": { "why": "초자연적 개입은 지문 소재에 없는 서술", "k": [] }
+   },
+   "hard": ""
+  },
+  "2014B#43": {
+   "steps": [
+    { "see": "(A) 끝 grandpa chose a different path, 단순한 삶 철학", "judge": "다음은 그가 지은 작은 집 → (C) 1950년대 오두막", "k": [2, 4, 14], "essential": true },
+    { "see": "(C) 끝 지붕 없이 입주 → (D) 지붕 없는 집에서 별 보기", "judge": "C-D 연결", "k": [19, 20], "essential": true },
+    { "see": "(D) 끝 큰 집들에 둘러싸임 → (B) Yet 작은 집을 사랑", "judge": "Yet 대조로 D-B", "k": [27, 5], "essential": true }
+   ],
+   "answer_relation": "집 짓기→미완성 집 생활→주변 변화→그래도 만족·교훈의 시간·대조 순서로 이었다.",
+   "decisive_marker": "Yet my grandpa",
+   "lures": {
+    "1": { "why": "(B)가 처음: Yet이 대조할 큰 집 주변(D 끝)이 없음 — 연결사 방향 불일치", "k": [5, 27] },
+    "2": { "why": "(C)-(B): Yet 앞이 '지붕 없이 입주'라 대조 대상 아님, (D) 별 보기가 지붕 없음에서 끊김", "k": [19, 5, 20] },
+    "4": { "why": "(D)가 처음: the roofless house가 첫 등장(C)보다 앞에 옴", "k": [20, 19] },
+    "5": { "why": "(D)가 처음 — 지시 대상 선행 없음, 시간도 거꾸로(집 짓기가 뒤)", "k": [20, 14] }
+   },
+   "hard": ""
+  },
+  "2014B#44": {
+   "steps": [
+    { "see": "(a)~(d) 문맥: 장시간 노동 거부·교훈·구조물 설치·재활용", "judge": "모두 grandpa", "k": [3, 12, 15, 17], "essential": true },
+    { "see": "(e) k21 Dad didn't mind 뒤 He described", "judge": "(e)는 dad", "k": [21, 22], "essential": true }
+   ],
+   "answer_relation": "k21의 주어 Dad를 k22 He가 이어받아 (e)만 아빠를 가리킨다.",
+   "decisive_marker": "Dad didn't mind",
+   "lures": {
+    "1": { "why": "k2 grandpa Otto를 받음", "k": [2, 3] },
+    "2": { "why": "I learned from him — 롤모델 grandpa", "k": [11, 12] },
+    "3": { "why": "오두막을 지은 grandpa", "k": [14, 15] },
+    "4": { "why": "Dad가 말하는 인용 속 he = grandpa(재활용 자재)", "k": [16, 17, 18] }
+   },
+   "hard": "(d)는 Dad의 인용 안에 있어 화자 dad로 오인하기 쉽다"
+  },
+  "2014B#45": {
+   "steps": [
+    { "see": "⑤ 지역 변화를 알아차리지 못했다", "judge": "k24 my dad and grandpa noticed dramatic changes → 불일치", "k": [24], "essential": true }
+   ],
+   "answer_relation": "k24의 noticed를 '알아차리지 못했다'로 부정해 뒤집었다.",
+   "decisive_marker": "noticed dramatic changes",
+   "lures": {
+    "1": { "why": "k4와 일치", "k": [4] },
+    "2": { "why": "k11과 일치", "k": [11] },
+    "3": { "why": "k14와 일치", "k": [14] },
+    "4": { "why": "k18 Oakland docks와 일치", "k": [18] }
+   },
+   "hard": ""
+  }
+ }
+}

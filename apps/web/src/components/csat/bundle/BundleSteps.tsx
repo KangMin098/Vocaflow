@@ -5,9 +5,11 @@
 // 묶음의 장면들 — 공부 문항(먼저 판단 → 갈래 길) · 대조 장 · 전이 문항.
 // 정답 자료는 판단(또는 해설 보기) 뒤 서버에서 받는다(`bundle-api.ts`). 갈래 판정은 순수 함수(`pathOf`).
 
-import { createContext, Fragment, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { JudgeFirst, type JudgeCommit, type JudgeConfidence } from '@/components/csat/theater/JudgeFirst'
+import { LedgerProcess } from '@/components/csat/theater/LedgerProcess'
+import { FitOutBand, LureAsks, PickVsEvidence } from '@/components/csat/theater/ProcessReveal'
 import { track } from '@/lib/analytics/client'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
 import type { Criterion } from '@/lib/csat/attempts/criterion'
@@ -16,7 +18,11 @@ import { keepCriterion } from '@/lib/csat/criteria/my-criteria'
 import { hashTag } from '@/lib/csat/dissect'
 import { persistPrinciple } from '@/lib/csat/principle-save'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
-import { takeawayOf } from '@/lib/csat/takeaway'
+import type { CriteriaSlice } from '@/lib/csat/method/ledger-core'
+import { typeLabelOf } from '@/lib/csat/teaching-contract-core'
+import { fitOutOf } from '@/lib/csat/method/fit-out'
+import { lureAsksOf, pickedSpots, type ScaffoldMode } from '@/lib/csat/method/process'
+import type { Takeaway } from '@/lib/csat/takeaway-core'
 import { CIRCLED_N, TYPE_SCENE_BEATS, lureTapHit, pathOf, stampedTraps, transferOutcome, type BundlePath, type ContrastReveal, type ItemReveal, type PublicBundleItem } from '@/lib/csat/bundles/model'
 
 import { fetchContrast, fetchItemReveal, fragmentUrl, newId, skipToReveal, solidEvidence, submitJudge, type JudgedOutcome } from './bundle-api'
@@ -24,6 +30,7 @@ import { FragmentPlayer, type AdapterFactory } from './FragmentPlayer'
 import { AnswerScene, beatOfCue, GATE_BEATS, ContrastOverlay, LureSet, useSteppedBeat } from './Scenes'
 import { BundlePaper } from './BundlePaper'
 import { SentenceMap } from './SentenceMap'
+import { sceneRenderable } from './TypeScenes'
 import { TakeawayScene } from './Takeaway'
 import styles from './bundle.module.css'
 
@@ -49,7 +56,7 @@ function useTransformBeat(reveal: ItemReveal, wrong: number | null = null, drive
   const [caption, setCaption] = useState<ReactNode | null>(null)
   // 빈칸 틀 통과 장면은 박자 셋(틀 → 통과 → 결과) — 큐를 그 셋에 나눈다
   const gate = reveal.gate
-  const n = gate ? GATE_BEATS : reveal.typeScene ? TYPE_SCENE_BEATS : reveal.pairs?.answer.length ?? 0
+  const n = gate ? GATE_BEATS : reveal.typeScene && sceneRenderable(reveal.typeScene) ? TYPE_SCENE_BEATS : reveal.pairs?.answer.length ?? 0
   const lp = wrong != null ? reveal.pairs?.lures?.[String(wrong)] ?? [] : []
   const gateLure = gate != null && wrong != null && gate.lures?.[String(wrong)] != null
   const ln = gateLure ? GATE_BEATS : lp.reduce((s, p) => s + (p.keep ? 2 : 1), 0) + 1
@@ -96,6 +103,9 @@ export type PaperStatus = 'loading' | 'missing' | 'unreadable' | 'ready'
 export const PaperReadyContext = createContext<ReadonlySet<string> | null>(null)
 export const NO_PAPER_HINT = '시험지 없이 진행 중이에요. 종이 시험지를 옆에 두고, 그 답을 정한 문장의 번호를 고르세요. 번호는 지문의 문장 순서예요.'
 
+/** 곁판이 없을 때 짚기 단추 위 한 줄 — 원문 조각은 막대에 싣지 않으므로 종이 시험지 번호로 맞춘다 */
+export const NO_PAPER_POINTER = '문장 원문은 종이 시험지에서 보세요. 번호는 지문의 문장 순서예요.'
+
 export function usePaperOpen(catalog: LearnerCatalog | null | undefined, item: PublicBundleItem): boolean {
   const ready = useContext(PaperReadyContext)
   return Boolean(catalog) && (ready == null || ready.has(item.id.split('#')[0]))
@@ -123,14 +133,17 @@ function WithPaper({ catalog, item, cfg, paperMain = false, children }: { catalo
 export interface StudyResult {
   path: BundlePath
   outcome: JudgedOutcome
+  /** 공개 뒤 받은 한 줄 — 다음 문항 떠올리기(recall)에 쓴다 */
+  takeaway?: Takeaway | null
 }
 
 /**
  * 공부 문항 — (떠올리기) → 먼저 판단 → 갈래 길 → 가져갈 한 줄(지시문 6 §5 · 문항의 마지막 장면).
  * `recall`: 같은 유형의 앞 문항에서 한 줄을 채웠으면, 판단 전에 한 곳만 비운 같은 채우기로 먼저 떠올린다.
  */
-export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall = false, makeAdapter, paperCatalog, onDone }: { bundleId: string; typeId: string; item: PublicBundleItem; index: number; firstOfType: boolean; recall?: boolean; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; onDone: (r: StudyResult) => void }) {
-  const [phase, setPhase] = useState<'recall' | 'judge' | 'path' | 'take'>(recall && takeawayOf(typeId)?.fill ? 'recall' : 'judge')
+export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall = false, recallTakeaway = null, criteria = null, recheck = null, scaffold, makeAdapter, paperCatalog, onPhase, onDone }: { bundleId: string; typeId: string; item: PublicBundleItem; index: number; firstOfType: boolean; recall?: boolean; /** 떠올리기 한 줄 — 앞 문항 공개 뒤 받은 것(#16) */ recallTakeaway?: Takeaway | null; /** 판단 전 걸음 조각(서버 criteriaSliceOf) */ criteria?: CriteriaSlice | null; /** 재확인(phase=delayed) — 원 문항 slug. 한 줄 · 강의 권유 없이 판단부터 받고 delayed 로 기록한다 */ recheck?: { src: string } | null; /** 판단 전 걸음(PROCESS_V2 §6) — 기본: 공부 문항 full · 재확인 folded. 원장에 유형이 없으면 걸음 없이 예전 판단 */ scaffold?: ScaffoldMode; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; /** 단계가 바뀔 때 — 단독 문항이 「한 줄」 뒤에만 전이 연결을 여는 데 쓴다 */ onPhase?: (p: 'recall' | 'judge' | 'path' | 'take') => void; onDone: (r: StudyResult) => void }) {
+  const [phase, setPhase] = useState<'recall' | 'judge' | 'path' | 'take'>(recall && recallTakeaway?.fill ? 'recall' : 'judge')
+  useEffect(() => { onPhase?.(phase) }, [phase, onPhase])
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [outcome, setOutcome] = useState<JudgedOutcome | null>(null)
@@ -143,6 +156,14 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
   const [pathPaper, setPathPaper] = useState<PaperCfg>({})
   const paperOn = usePaperOpen(paperCatalog, item)
   const [paperStatus, setPaperStatus] = useState<PaperStatus>('loading')
+  // PROCESS_V2 — 판단 전 걸음(원장 v2.2). 걸음을 받은 시도는 숙달에 넣지 않는다(서버에 scaffold 로 알린다)
+  const mode: ScaffoldMode = criteria ? (scaffold ?? (recheck ? 'folded' : 'full')) : 'none'
+  const scaffolded = useRef(mode === 'full')
+  const onScaffold = useCallback((r: boolean) => { scaffolded.current = r }, [])
+  const [stepsActive, setStepsActive] = useState(false)
+  const [tap, setTap] = useState<{ n: number; seq: number } | null>(null)
+  // 걸음에서 짚은 문장 — 공개 뒤 「내가 짚은 곳 ↔ 근거 자리」(서버로 보내지 않는다 · 화면 대조만)
+  const [stepPicks, setStepPicks] = useState<number[][]>([])
 
   const open = async (o: JudgedOutcome, confidence: JudgeConfidence | null, skipped: boolean) => {
     const r = await fetchItemReveal(bundleId, item.slug)
@@ -160,8 +181,9 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
     const key = `${c.choice}|${c.evidenceSentence}|${c.confidence ?? ''}`
     if (mutation.current?.key !== key) mutation.current = { key, id: newId() }
     try {
-      const o = await submitJudge({ bundle: bundleId, slug: item.slug, analysisVersion: item.analysisVersion, sessionId: session.current, mutationId: mutation.current.id, commit: c, phase: 'practice', src: null })
+      const o = await submitJudge({ bundle: bundleId, slug: item.slug, analysisVersion: item.analysisVersion, sessionId: session.current, mutationId: mutation.current.id, commit: c, phase: recheck ? 'delayed' : 'practice', src: recheck?.src ?? null, scaffold: scaffolded.current })
       trackStep('judge', { item: index, hit: o.isCorrect })
+      if (mode !== 'none') track({ name: 'csat_process_step', props: { action: 'submit', step: -1, total: -1, answer: 'none', mode, counted: !scaffolded.current } })
       await open(o, c.confidence, false)
     } catch {
       setError('지금은 채점하지 못했어요. 다시 눌러 주세요')
@@ -184,10 +206,11 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
     }
   }
 
-  if (phase === 'recall') return <TakeawayScene typeId={typeId} mode="recall" onDone={() => setPhase('judge')} onSkip={() => setPhase('judge')} />
+  if (phase === 'recall') return <TakeawayScene typeId={typeId} takeaway={recallTakeaway} mode="recall" onDone={() => setPhase('judge')} onSkip={() => setPhase('judge')} />
   if (phase === 'judge') {
+    const judge = <JudgeFirst steps sentences={item.sentences} phase="practice" underlines={item.underlines} pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
     return (
-      <WithPaper catalog={paperCatalog} item={item} paperMain={paperStatus === 'ready'} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), onStatus: setPaperStatus, mine: picked }}>
+      <WithPaper catalog={paperCatalog} item={item} paperMain={paperStatus === 'ready'} cfg={{ onPick: pending ? undefined : (k) => (stepsActive ? setTap((t) => ({ n: k, seq: (t?.seq ?? 0) + 1 })) : setPicked((p) => (p === k ? null : k))), onStatus: setPaperStatus, mine: stepsActive ? null : picked }}>
       <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="judge">
         {firstOfType ? (
           <div className={styles.recommend} data-testid="bundle-recommend">
@@ -195,22 +218,26 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
               강의와 같이 풀기
               <span aria-hidden="true">→</span>
             </button>
-            <span className={`${styles.hint} break-keep`}>처음 만나는 유형이라 권해요. 혼자 해 보려면 아래에서 답부터 고르세요.</span>
+            <span className={`${styles.hint} break-keep`}>처음 만나는 유형이라 권해요. 혼자 해 보려면 아래에서 {mode === 'full' ? '걸음부터 따라가세요' : '답부터 고르세요'}.</span>
           </div>
         ) : (
           <p className={`${styles.firstStep} break-keep`} data-testid="bundle-first-step">
-            <span aria-hidden="true">1</span> 답 번호부터 고르세요
+            <span aria-hidden="true">1</span> {mode === 'full' ? '걸음부터 따라가세요' : '답 번호부터 고르세요'}
           </p>
         )}
         <div className={styles.judgeWrap} data-first={!firstOfType} data-nopaper={paperCatalog != null && !paperOn}>
-          <JudgeFirst steps sentences={item.sentences} phase="practice" underlines={item.underlines} pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
+          {criteria && mode !== 'none' ? (
+            <LedgerProcess criteria={criteria} sentences={item.sentences} mode={mode} pickPointer={paperOn ? undefined : NO_PAPER_POINTER} tap={tap} onActive={setStepsActive} onPicks={setStepPicks} onScaffold={onScaffold} disabled={pending}>
+              {judge}
+            </LedgerProcess>
+          ) : judge}
         </div>
       </div>
       </WithPaper>
     )
   }
   if (!outcome || !reveal || !path) return null
-  const finish = () => onDone({ path, outcome })
+  const finish = () => onDone({ path, outcome, takeaway: reveal.ledger?.takeaway ?? null })
   if (phase === 'take') {
     const wrong = outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null
     const itemCase = {
@@ -218,15 +245,19 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
       cue: reveal.cue,
       trap: wrong != null ? { how: reveal.lureHow[String(wrong)] ?? null, name: stampedTraps(reveal, outcome.traps)[String(wrong)] ?? null } : null,
     }
-    return <TakeawayScene typeId={typeId} mode="full" itemCase={itemCase} onDone={finish} />
+    return <TakeawayScene typeId={typeId} takeaway={reveal.ledger?.takeaway} mode="full" itemCase={itemCase} onDone={finish} />
   }
   // 유형 한 줄이 있으면 공개 장면 바로 다음이 「가져갈 한 줄」 — 없으면 바로 다음 문항
-  const done = () => (takeawayOf(typeId) ? setPhase('take') : finish())
+  const done = () => (reveal.ledger?.takeaway ? setPhase('take') : finish())
   return (
     <WithPaper catalog={paperCatalog} item={item} cfg={pathPaper}>
     <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="path" data-path={path}>
+      <FitOutBand fit={fitOutOf(item.id)} />
+      {/* 공개 → 오답 거르는 물음 → 짚은 곳 ↔ 근거(INBOX 19:00 #5 순서 — 물음은 공개 뒤에만) */}
+      {mode !== 'none' && outcome.choice != null && lureAsksOf(reveal.ledger ? { lure_questions: reveal.ledger.lureQuestions } : null).length ? <LureAsks asks={lureAsksOf({ lure_questions: reveal.ledger?.lureQuestions ?? [] })} choiceLabel={`${circled(outcome.choice)} 선지`} /> : null}
+      {mode !== 'none' ? <PickVsEvidence mine={pickedSpots(stepPicks, outcome.evidenceSentence)} evidence={solidEvidence(outcome, reveal.evidence)} /> : null}
       {path === 'fast' ? <FastPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
-      {path === 'contrast' ? <ContrastPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
+      {path === 'contrast' ? <ContrastPath typeId={typeId} firstSay={criteria?.method[0]?.say ?? null} bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
       {path === 'guided' ? <GuidedPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
     </div>
     </WithPaper>
@@ -258,7 +289,10 @@ function FastPath({ bundleId, item, reveal, outcome, makeAdapter, paper, onNext 
 }
 
 /** 대조 길 — 내가 고른 오답이 비튼 자리를 먼저 짚고, 그 뒤에 비튼 방식 · 함정 이름 · 역할 이름표가 열린다 */
-function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, paper, onNext }: PathProps & { index: number }) {
+function ContrastPath({ bundleId, item, reveal, outcome, index, typeId, firstSay = null, makeAdapter, paper, onNext }: PathProps & { index: number; typeId?: string; firstSay?: string | null }) {
+  // 대조 지도 머리 — 유형 이름 + 그 유형 첫 걸음 say(PROCESS_PILOT §10-3 · 번호 · 막대만으로 전하지 않는다). 유형 공통 말이라 정답과 무관
+  const typeName = typeLabelOf(typeId)
+  const mapHead = typeName ? { type: typeName, say: firstSay } : null
   const wrong = outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null
   const spots = wrong != null ? reveal.lureSpots[String(wrong)] : undefined
   // 짚을 것: 고른 오답의 비튼 자리 · 맞혔지만 헷갈렸으면 정답 근거 · 비튼 자리 자료가 없으면 짚기 없이 공개
@@ -308,6 +342,7 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
         roleLabels={opened ? reveal.roleLabels : null}
         active={active}
         onTap={opened ? undefined : tap}
+        head={mapHead}
         testId="bundle-contrast-map"
       />
       ) : null}
@@ -677,6 +712,7 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
     <div className={styles.panel} data-testid="bundle-transfer" data-phase="result" data-outcome={kind}>
       <div className={styles.result}>
         <p className={`${styles.panelTitle} break-keep`} role="status" data-testid="bundle-transfer-result">{text}</p>
+        <FitOutBand fit={fitOutOf(item.id)} />
         <SentenceMap sentences={item.sentences} label="근거 자리" evidence={solid} picked={outcome.evidenceSentence} roles={reveal.roles} roleLabels={reveal.roleLabels} testId="bundle-transfer-map" />
         <AnswerScene reveal={reveal} answer={outcome.answer} sentences={item.sentences} />
         <LureSet reveal={reveal} chosen={outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null} traps={stampedTraps(reveal, outcome.traps)} sentences={item.sentences} />

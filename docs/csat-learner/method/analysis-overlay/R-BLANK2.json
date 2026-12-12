@@ -1,0 +1,317 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2014A#36",
+   "field": "design_intent",
+   "value": "자기 관찰이 높은 집단과 낮은 집단을 같은 순서로 두 번 쓰고, 뒤쪽 짝에만 For example 을 남겨 첫째 칸의 관계를 지문 안에서 확인하게 했다. 둘째 칸은 두 집단이 갈리는 자리에 두고, 한 칸만 맞는 쌍을 섞었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2014A#36",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫째 칸 앞뒤 두 문장을 보고 같은 쪽인지 가른다 — 같은 집단의 일반 진술 뒤에 회의 장면이 오면 같은 쪽의 예시다.",
+     "on_fail": "글 뒤쪽에서 같은 틀의 회의 문장을 찾아, 거기 붙은 이음말의 관계를 그대로 대 본다."
+    },
+    {
+     "step": "둘째 칸 앞뒤 문장의 주어를 맞댄다 — 높은 집단에서 낮은 집단으로 바뀌면 반대쪽이다.",
+     "on_fail": "앞 문장 They 가 누구를 받는지 위로 거슬러 올라가 확인한다."
+    },
+    {
+     "step": "두 칸 쌍을 넣어 두 칸 모두 앞 말을 받는지 가르고, 한 칸만 맞는 쌍은 남은 칸으로 지운다.",
+     "on_fail": "남은 쌍이 둘이면 각 쌍의 둘째 칸을 앞 문장 주어에 다시 대 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2014A#36",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "첫째 칸이 정답과 같은 For example 이라 앞 칸만 맞히면 그대로 고르게 된다.",
+     "how_to_reject": "둘째 칸도 그 칸 관계에 맞는가 — 뒤 문장은 앞 집단의 결과가 아니라 반대 집단을 새로 소개하므로 결과 표지가 맞지 않는다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지의 For example 은 3번째 문장 'any social signal' 이라는 일반 진술을 4번째 문장이 'in a meeting ... make suggestions' 라는 한 장면으로 좁히는 관계와 맞고, 같은 틀이 8번째 문장에 For example 을 달고 다시 나와 이를 확인한다. 선지의 In contrast 는 6번째 문장의 주어 'those who have low self-monitoring' 이 앞선 high 집단과 반대 집단이라는 점과 맞는다. 두 칸을 모두 만족하는 쌍은 이 선지 하나다.",
+     "confirmed_at": {
+      "note": "(A)는 4·8번째 문장의 평행 틀, (B)는 6번째 문장의 주어 교체로 확정. 2014A 두 칸 빈칸, units 없음 — 문장 번호는 마침표 기준 1-base 9문장.",
+      "sentence_index": [
+       4,
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "Otherwise 를 「한편」으로 익힌 학습자는 두 집단을 나누는 글이라는 인상에 끌린다.",
+     "how_to_reject": "연결 말 뒤 문장이 앞 말을 받는가 — 앞 문장이 조건문이 아니라 「그렇지 않으면」이 받을 말이 없고, 둘째 칸도 주어 교체와 어긋난다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "둘째 칸 In contrast 는 집단 교체와 맞아, 첫째 칸 Meanwhile 도 그럴듯하게 들린다.",
+     "how_to_reject": "첫째 칸도 그 칸 관계에 맞는가 — 회의 장면은 같은 집단의 같은 행동을 좁힌 예시라 화제 전환이 아니다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "Nevertheless 를 「앞과 반대」로만 기억하면 집단이 바뀌는 둘째 칸에 맞아 보인다.",
+     "how_to_reject": "연결 말 뒤 문장이 앞 말을 받는가 — 두 집단을 나란히 놓은 대조일 뿐 앞 진술에도 불구하고 일어나는 양보 관계가 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2014B#36",
+   "field": "design_intent",
+   "value": "확증 편향의 정의와 사례를 한 글에 넣고 정의 쪽과 사례 끝에 칸을 하나씩 두어, 정의만 읽고 첫째 칸을 맞힌 학습자가 둘째 칸에서 갈리게 했다. 둘째 칸은 목적어에 붙은 관계절까지 읽어야 방향이 정해진다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2014B#36",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫째 칸 앞뒤 두 문장의 동사를 맞대 같은 쪽인지 반대쪽인지 가른다 — 상반된 생각을 붙든다와 모순을 피한다는 반대쪽이다.",
+     "on_fail": "첫째 칸 선지 낱말을 「반대냐 같음이냐」로 묶어 방향 문제로 본다."
+    },
+    {
+     "step": "둘째 칸 문장의 관계절 끝까지 읽고, 그 증거가 실제로 슬픔을 덜어 주었는지 앞 증언에서 확인한다.",
+     "on_fail": "증언에서 「그 뒤 아무 일도 없었다」는 말을 찾아 증거가 받아들여지지 않았음을 확인한다."
+    },
+    {
+     "step": "두 칸 쌍을 넣어 두 칸 모두 앞 말을 받는지 가른다. 한 칸만 맞거나 뜻이 가깝기만 한 쌍이 남았는지 본다.",
+     "on_fail": "둘째 칸 낱말의 강도를 「감정이 너무 강해서」라는 결과절에 대 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2014B#36",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "The emotion was so strong that the brain",
+     "why_tempting": "첫째 칸이 정답과 같은 opposite 라 정의만 읽은 학습자가 그대로 고른다.",
+     "how_to_reject": "둘째 칸도 그 칸 관계에 맞는가 — 뇌가 그 증거를 붙들었다면 슬픔이 덜어졌어야 하는데 증언은 그대로였다고 한다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "(A)에는 opposite 이 들어간다 — 1문장이 일류 지성의 조건을 ‘the ability to hold two opposed ideas in mind at the same time and still function’ 으로 놓는데, 바로 뒤 문장은 ‘Confirmation bias is a term for the way the mind systematically avoids confronting contradiction.’ 으로 뇌가 모순 대면을 피한다고 말한다. 두 진술의 동사가 정반대이므로 The eons shaped our brains 의 방향은 Fitzgerald 의 이상과 반대다. (B)에는 rejected 가 들어간다 — 확증 편향의 정의가 ‘undervaluing or simply disregarding evidence that refutes it’ 이고, 빈칸 문장의 목적어가 evidence of the continued existence of normal, everyday life 이며, Crow 부족 증언이 ‘After this nothing happened’ 로 그 일상의 증거가 실제로 물리쳐졌음을 보인다. 두 칸을 각각 재면 (A)를 opposite 으로 공유하는 다른 선지의 (B) retained 는 증거를 붙들었다는 뜻이라 disregarding 과 어긋나므로, opposite 과 rejected 를 함께 갖춘 선지만 두 칸을 다 만족한다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "the mind systematically avoids confronting contradiction",
+     "why_tempting": "「잘못된 방향」이라는 말이 확증 편향을 나쁘게 보는 글의 인상과 맞는다.",
+     "how_to_reject": "첫째 칸은 옳고 그름이 아니라 같은 쪽인지 반대쪽인지를 받는 자리이고, 둘째 칸 「인정했다」도 반박 증거를 무시한다는 문장과 어긋난다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "the ability to hold two opposed ideas in mind at the same time",
+     "why_tempting": "인용된 작가를 권위로 읽으면 진화도 같은 지성을 만들었다는 쪽이 자연스러워 보인다.",
+     "how_to_reject": "선지를 넣어 읽으면 지문 방향과 같은 쪽인가 — 뇌는 모순 대면을 피한다고 하므로 「같은 방향」은 반대쪽이다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "undervaluing or simply disregarding evidence that refutes it",
+     "why_tempting": "둘째 칸 overlooked 가 「무시한다」와 뜻이 가까워 뒤 칸만 본 학습자에게 정답처럼 보인다.",
+     "how_to_reject": "선지 쌍의 둘째 칸도 그 칸 관계에 맞는가 — 강한 감정의 결과로는 「무심코 지나침」이 너무 약하고, 첫째 칸도 반대쪽 관계와 어긋난다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2014B#37",
+   "field": "design_intent",
+   "value": "자원 자체와 자원에 대한 접근을 갈라 놓고, 첫째 칸에는 영향 없음에서 영향 있음으로 뒤집히는 관계를, 둘째 칸에는 접근 진술을 시베리아로 좁히는 예시 관계를 비웠다. 한 칸만 맞는 쌍과 두 칸 다 틀린 쌍을 섞었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2014B#37",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫째 칸 앞뒤 두 문장의 술어 방향을 맞댄다 — 영향받지 않는다에서 폐쇄를 강제한다로 바뀌면 반대쪽이다.",
+     "on_fail": "다음 문장의 while 절이 두 진술을 맞세우는지 보고 검산한다."
+    },
+    {
+     "step": "둘째 칸 뒤 문장이 예시인지 결론인지 본다 — 접근 문제를 시베리아 한 곳으로 보여 주면 예시 층이다.",
+     "on_fail": "앞 문장 since 절의 대상(접근)과 뒤 문장의 대상이 같은지 적어 맞댄다."
+    },
+    {
+     "step": "두 칸 쌍을 넣어 두 칸 모두 앞 말을 받는지 가르고, 한 칸만 맞는 쌍을 남은 칸으로 지운다.",
+     "on_fail": "남은 쌍의 첫째 칸을 while 대조에 다시 대 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2014B#37",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "첫째 칸이 정답과 같고, 둘째 칸 however 는 삽입 자리에 익숙한 꼴이다.",
+     "how_to_reject": "둘째 칸도 그 칸 관계에 맞는가 — 시베리아 문장은 앞의 접근 진술을 한 곳으로 좁힌 예시라 뒤집지 않는다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "(A)에는 On the other hand 가 들어간다 — 1문장이 ‘Oil and gas resources are not likely to be impacted by climate change’ 로 영향 없음을 말하는데 빈칸 문장은 기후변화가 산지의 폐쇄를 강제하고 ‘increase the possibility of exploration in areas of the Arctic through the reduction in ice cover’ 로 영향을 말하며, 뒤 문장이 ‘while climate change may not impact these resources, oil and gas reserves and known or potential resources could be affected by new climate conditions’ 로 그 둘을 while 로 맞세워 요약한다. (B)에는 for instance 가 들어간다 — 앞이 ‘climate change may affect access to these resources’ 라는 일반 진술이고 빈칸이 든 문장은 In Siberia 라는 한 지역의 1월 기온 수치로 그 접근 문제를 보인다. 두 칸을 각각 재면 (B) for instance 를 공유하는 다른 선지의 (A) As a result 는 1문장을 뒤집지 못하고, (A) On the other hand 를 공유하는 선지의 (B) however 는 지역 사례를 앞 진술과 맞세우게 되므로, On the other hand 와 for instance 를 함께 갖춘 선지만 두 칸을 다 만족한다.",
+     "confirmed_at": {
+      "note": "(A)는 3번 while 절로, (B)는 3번 since 절의 access 와 4번의 access, produce, and deliver 가 같은 대상이라는 점으로 확정된다.",
+      "sentence_index": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "둘째 칸이 정답과 같고, 첫 문장의 because 절이 인과의 글이라는 인상을 남긴다.",
+     "how_to_reject": "연결 말 뒤 문장이 앞 말을 받는가 — 「영향받지 않는다」에서 「폐쇄를 강제한다」는 결과가 나오지 않는다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "결과 표지와 역접 표지가 한 쌍이라 인과 인상과 뒤의 굴곡을 둘 다 담는 듯 들린다.",
+     "how_to_reject": "두 칸을 넣어 읽으면 첫째 칸은 while 대조와 부딪히고, 둘째 칸은 같은 접근 문제를 맞세우게 되어 둘 다 반대 방향이다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "빈칸 문장이 첫 문장과 같은 소재라 같은 말을 풀어 쓴 것처럼 보인다.",
+     "how_to_reject": "같은 말이라면 두 문장의 참거짓이 같아야 하는데 영향 없음과 영향 있음은 정면으로 어긋나고, 둘째 칸도 귀결이 아니라 예시다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2015#34",
+   "field": "design_intent",
+   "value": "새 매체를 네 특성으로 정의한 뒤 그 정의를 실제 매체에 대입해 보이는 구간을 만들어, 첫째 칸에는 일반에서 사례로 넘어가는 관계를, 둘째 칸에는 사례를 하나 더 드는 관계를 비웠다. 둘째 칸 앞뒤 주어가 서로 다른 매체라는 점이 바꿔 말하기를 막는다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2015#34",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫째 칸 앞뒤 문장의 주어를 맞댄다 — 앞은 매체 전체, 뒤는 기존 TV 하나이므로 같은 쪽의 예시 층이다.",
+     "on_fail": "뒤 문장이 새 주장을 세우는지, 정의 항목을 대입해 확인만 하는지 본다."
+    },
+    {
+     "step": "둘째 칸 앞뒤 문장의 주어를 맞대 같은 대상인지 가른다 — 대화형 TV와 전화는 다른 매체이므로 하나 더 드는 관계다.",
+     "on_fail": "뒤 문장이 앞 문장에 없던 정보를 더하는지 확인한다."
+    },
+    {
+     "step": "두 칸 쌍을 넣어 두 칸 모두 앞 말을 받는지 가르고, 한 칸만 맞는 쌍이 남았는지 본다.",
+     "on_fail": "선지 열마다 이음말 종류를 세어 덜 겹치는 칸부터 다시 판정한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "2015#34",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "(A)에는 For example 이 들어간다 — 앞 문장 ‘By using this definition, it is easy to identify media as old or new.’ 는 media 전체에 대한 일반 주장인데, 빈칸 문장은 traditional television 이라는 개별 매체에 정의의 세 항목(integrated · interactive · digital code)을 하나씩 대입해 판정만 한다. (B)에는 Additionally 가 들어간다 — 앞 문장 ‘In contrast, the new medium of interactive television adds interactivity and digital code.’ 와 빈칸 문장의 주어(the new generations of mobile or fixed telephony)가 서로 다른 매체이고, 빈칸 문장이 앞에 없던 항목(text, pictures or video · connected to the Internet)을 더한다. 두 칸을 각각 재면 (A)가 For example 인 선지는 둘인데 다른 하나의 (B) In other words 는 앞 문장을 바꿔 말할 때만 쓰여 새 매체를 더하는 이 자리에 못 오므로, For example 과 Additionally 를 함께 갖춘 선지만 두 칸을 다 만족한다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "but it is not interactive or based on digital code",
+     "why_tempting": "TV 문장 안의 but 을 두 문장 사이의 맞섬으로 옮겨 읽으면 양보 표지가 자연스러워 보인다.",
+     "how_to_reject": "연결 말 뒤 문장이 앞 말을 받는가 — TV 문장은 「식별이 쉽다」를 뒤집지 않고 실제로 해 보인다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장이 「이 정의를 쓰면」으로 시작해 전제처럼 보이고, 둘째 칸은 정답과 같다.",
+     "how_to_reject": "첫째 칸도 그 칸 관계에 맞는가 — 뒤 문장은 정의에서 새 결론을 끌어내지 않고 항목을 대입하는 사례다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "첫째 칸이 정답과 같고, 둘째 칸 앞뒤가 모두 새 매체를 말해 같은 말의 되풀이처럼 보인다.",
+     "how_to_reject": "둘째 칸도 그 칸 관계에 맞는가 — 앞뒤 주어가 다른 매체이고 새 정보가 더해지므로 바꿔 말하기가 아니다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장이 In contrast 로 판정을 끝낸 듯해 뒤를 마무리 결과로 읽게 된다.",
+     "how_to_reject": "연결 말 뒤 문장이 앞 말을 받는가 — 두 문장은 다른 매체를 같은 기준으로 판정한 나란한 항목이라 원인과 결과가 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  },
+  {
+   "item_id": "type-report:R-BLANK2",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 6,
+     "signature": "문장 안의 but · not 같은 뒤집는 말을 두 문장 사이의 맞섬으로 옮겨 읽게 하거나, 앞 문장의 전제 표현에 끌려 사례를 결론으로 읽게 만든다."
+    },
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 4,
+     "signature": "두 칸 쌍 중 한 칸을 정답과 똑같이 두고 나머지 한 칸만 어긋낸다. 한 칸만 맞히고 멈추면 걸린다."
+    },
+    {
+     "trap": "지문 밖에서 끌어오기",
+     "count": 3,
+     "signature": "두 칸 모두 지문이 세운 관계와 다르지만 익숙한 이음말 조합이라 무난해 보이는 쌍이다."
+    },
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 2,
+     "signature": "Otherwise 를 「한편」으로 읽는 것처럼, 이음말의 겉뜻만 기억해 칸의 관계와 맞지 않는 말을 넣게 한다."
+    },
+    {
+     "trap": "한 성분 바꾸기",
+     "count": 1,
+     "signature": "정답과 뜻은 가깝지만 강도가 약한 말로 한 칸을 바꾼다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK2"
+  }
+ ]
+}

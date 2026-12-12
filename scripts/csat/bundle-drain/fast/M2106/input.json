@@ -1,0 +1,215 @@
+{
+  "name": "../bundle-drain/fast/M2106",
+  "items": [
+    {
+      "id": "M2106#25",
+      "type_id": "R-CHART",
+      "gold": true,
+      "bind": {
+        "analysis_id": "af6b8264-f341-41da-9f33-c35aef99d8c5",
+        "version": 6,
+        "passage_sha": "3ad2831ddf71"
+      },
+      "takeaway": {
+        "core": "선지는 도표 값을 비교 · 순위로 말한다.",
+        "method": "범주와 단위를 확인하고 직접 계산한다."
+      },
+      "stem": "다음 표의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Global Plastic Waste Generation by Industry in 2015 Market Sectors Million Tons % Packaging 141 46.69 Textiles 38 12.58 Consumer and Institutional Products 37 12.25 Transportation 17 5.63 Electrical and Electronic 13 4.30 Building and Construction 13 4.30 Industrial Machinery 1 0.33 Others 42 13.91 Total 302 100 Note: Due to rounding, the percentages may not sum to 100%."
+        },
+        {
+          "k": 1,
+          "text": "The above table shows global plastic waste generation by industry in 2015."
+        },
+        {
+          "k": 2,
+          "text": "① The sector that generated plastic waste most was packaging, accounting for 46.69% of all plastic waste generated."
+        },
+        {
+          "k": 3,
+          "text": "② The textiles sector generated 38 million tons of plastic waste, or 12.58% of the total plastic waste generated."
+        },
+        {
+          "k": 4,
+          "text": "③ The consumer and institutional products sector generated 37 million tons of plastic waste, and the amount was more than twice that of plastic waste the transportation sector generated."
+        },
+        {
+          "k": 5,
+          "text": "④ The electrical and electronic sector generated just as much plastic waste as the building and construction sector did, each sector accounting for 8.60% of the total plastic waste generation."
+        },
+        {
+          "k": 6,
+          "text": "⑤ Only one million tons of plastic waste were generated in the industrial machinery sector, representing less than 0.50% of the total plastic waste generated."
+        }
+      ],
+      "choices": [
+        "The sector that generated plastic waste most was packaging, accounting for 46.69% of all plastic waste generated.",
+        "The textiles sector generated 38 million tons of plastic waste, or 12.58% of the total plastic waste generated.",
+        "The consumer and institutional products sector generated 37 million tons of plastic waste, and the amount was more than twice that of plastic waste the transportation sector generated.",
+        "The electrical and electronic sector generated just as much plastic waste as the building and construction sector did, each sector accounting for 8.60% of the total plastic waste generation.",
+        "Only one million tons of plastic waste were generated in the industrial machinery sector, representing less than 0.50% of the total plastic waste generated."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          1,
+          6
+        ],
+        "quote": "Electrical and Electronic 13 4.30 Building and Construction 13 4.30",
+        "reasoning": "표에서 두 부문은 모두 13 million tons, 4.30% 다. [6] 의 'just as much' 는 13 = 13 으로 맞지만 'each sector accounting for 8.60%' 는 각 부문 4.30% 와 다르다. 8.60 은 두 부문을 합친 값이라 each 와 맞지 않는다."
+      },
+      "design_intent": "Electrical and Electronic 과 Building and Construction 은 둘 다 13 million tons · 4.30% 다. [6] 은 'just as much' 는 맞게 두고 'each sector accounting for 8.60%' 로 두 부문 합(4.30+4.30)을 각 부문 값처럼 바꿔 넣었다. 출제자는 each 가 한 부문씩의 값을 요구한다는 점, 그리고 % 열을 직접 읽는지를 가른다.",
+      "choice_analysis": [
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "'generated just as much plastic waste as the building and construction sector did' 는 표의 13 = 13 과 맞지만, 'each sector accounting for 8.60%' 는 표의 각 부문 '4.30' 과 어긋난다. 8.60 = 4.30 + 4.30 으로 두 부문의 합을 each 자리에 넣은 것이다.",
+          "confirmed_at": {
+            "note": "원본 표 확인 — 202106_영어영역_문제지.pdf 4쪽, 읽은 값(Million Tons / %): Packaging 141/46.69, Textiles 38/12.58, Consumer and Institutional Products 37/12.25, Transportation 17/5.63, Electrical and Electronic 13/4.30, Building and Construction 13/4.30, Industrial Machinery 1/0.33, Others 42/13.91, Total 302/100",
+            "sentence_index": [
+              1,
+              6
+            ]
+          }
+        },
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "[3] 은 Packaging 141 이 Million Tons 열의 최대이고(다음은 Others 42) 그 비율이 46.69% 라는 주장이다. 두 값 모두 표와 같아 맞는 진술이다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "[4] 는 Textiles 행의 38 million tons 와 12.58% 를 그대로 옮겼다. 두 열 모두 표와 같아 맞는 진술이다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "[5] 는 Consumer and Institutional Products 37 이 Transportation 17 의 두 배를 넘는지 묻는다. 17 × 2 = 34 이고 37 > 34 이므로 more than twice 가 성립하는 맞는 진술이다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "[7] 은 Industrial Machinery 행의 1 million tons 와 0.33% 를 말한다. 0.33 < 0.50 이므로 less than 0.50% 도 맞는 진술이다."
+        }
+      ]
+    },
+    {
+      "id": "M2106#42",
+      "type_id": "X-VOCAB",
+      "gold": true,
+      "bind": {
+        "analysis_id": "9c072632-c888-4a8b-a10b-4efa3fdac84e",
+        "version": 5,
+        "passage_sha": "122f69e28ae5"
+      },
+      "takeaway": {
+        "core": "문맥이 낱말이 가야 할 방향을 정한다.",
+        "method": "밑줄 낱말을 반대말로 바꿔 읽어 본다."
+      },
+      "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은? [3점]",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "In many mountain regions, rights of access to water are associated with the possession of land ― until recently in the Andes, for example, land and water rights were (a) combined so water rights were transferred with the land."
+        },
+        {
+          "k": 1,
+          "text": "However, through state land reforms and the development of additional sources of supply, water rights have become separated from land, and may be sold at auction."
+        },
+        {
+          "k": 2,
+          "text": "This therefore (b) favours those who can pay, rather than ensuring access to all in the community."
+        },
+        {
+          "k": 3,
+          "text": "The situation arises, therefore, where individuals may hold land with no water."
+        },
+        {
+          "k": 4,
+          "text": "In Peru, the government grants water to communities separately from land, and it is up to the community to allocate it."
+        },
+        {
+          "k": 5,
+          "text": "Likewise in Yemen, the traditional allocation was one measure (tasah) of water to one hundred ‘libnah’ of land."
+        },
+        {
+          "k": 6,
+          "text": "This applied only to traditional irrigation supplies ― from runoff, wells, etc., where a supply was (c) guaranteed."
+        },
+        {
+          "k": 7,
+          "text": "Water derived from the capture of flash floods is not subject to Islamic law as this constitutes an uncertain source, and is therefore free for those able to collect and use it."
+        },
+        {
+          "k": 8,
+          "text": "However, this traditional allocation per unit of land has been bypassed, partly by the development of new supplies, but also by the (d) decrease in cultivation of a crop of substantial economic importance."
+        },
+        {
+          "k": 9,
+          "text": "This crop is harvested throughout the year and thus requires more than its fair share of water."
+        },
+        {
+          "k": 10,
+          "text": "The economic status of the crop (e) ensures that water rights can be bought or bribed away from subsistence crops."
+        }
+      ],
+      "choices": [
+        "(a)",
+        "(b)",
+        "(c)",
+        "(d)",
+        "(e)"
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          9,
+          10,
+          11
+        ],
+        "quote": "This crop is harvested throughout the year and thus requires more than its fair share of water.",
+        "reasoning": "[10]은 그 작물이 연중 수확되어 공정한 몫 이상의 물을 요구한다고 하고, [11]은 그 경제적 지위 때문에 물 권리가 생계 작물로부터 사들여지거나 뇌물로 빼앗긴다고 말한다. 전통적인 토지 단위 배분이 우회된 원인이 되려면 이 작물의 재배는 늘어나야 한다. 재배가 줄었다면 물 수요도 줄어 배분을 우회할 압력이 생기지 않는다."
+      },
+      "design_intent": "물 권리가 토지에서 분리되어 지불 능력 있는 쪽으로 쏠린다는 글에서, 예멘의 토지 단위 배분이 무너진 원인으로 새 공급원 개발과 경제성 높은 작물 재배를 들었다. 물을 많이 먹는 작물이 「늘어서」 배분이 우회됐다는 뜻인데 decrease 로 바꿔, 줄어든 재배가 배분 변화를 일으켰다는 엉뚱한 인과가 문법상 매끄럽게 읽히게 했다. 바뀐 성분은 increase → decrease 하나다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "(a) combined 는 문맥에 맞다. [1] 같은 문장의 so water rights were transferred with the land 가 결과를 밝히는데, 물 권리가 토지와 함께 넘어가려면 두 권리가 「결합되어」 있어야 한다. [2]의 However ... water rights have become separated from land 가 그 결합이 깨진 변화를 대비해 방향을 확인한다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "(b) favours 는 문맥에 맞다. [2]가 물 권리가 경매로 팔릴 수 있게 됐다고 했고, [3]의 rather than ensuring access to all in the community 가 대비 상대를 준다. 경매는 돈을 낼 수 있는 사람에게 「유리하므로」 공동체 전체의 접근 보장과 반대편에 놓이는 것이 맞다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "(c) guaranteed 는 문맥에 맞다. [7]은 전통적 배분이 유출수·우물처럼 공급이 「보장된」 경우에만 적용됐다고 하고, [8]이 홍수를 포착한 물은 uncertain source 라 이슬람법의 적용을 받지 않는다고 대비한다. uncertain 과 대비되려면 guaranteed 여야 하므로 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "[10]이 그 작물은 requires more than its fair share of water 라 하고 [11]이 그 경제적 지위가 물 권리를 생계 작물로부터 빼앗는다고 하므로, 토지 단위 배분을 우회하게 만든 원인은 물을 많이 먹는 작물 재배의 증가다. decrease 는 물 수요가 줄었다는 말이 되어 [10]·[11]의 물 쟁탈과 맞지 않는다.",
+          "confirmed_at": {
+            "note": "[10] 의 물 요구량과 [11] 의 물 권리 매입이 [9] 의 원인 방향을 확정한다. 공식 정답 수정어는 increase.",
+            "sentence_index": [
+              9,
+              10,
+              11
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "(e) ensures 는 문맥에 맞다. [11]은 경제적 가치가 높은 작물의 지위가 물 권리를 사거나 뇌물로 얻을 수 있게 「보장한다」고 말하고, [3]이 앞서 지불할 수 있는 사람이 유리해졌다고 한 흐름과 같은 방향이다. 그래서 고칠 낱말이 아니다."
+        }
+      ]
+    }
+  ]
+}

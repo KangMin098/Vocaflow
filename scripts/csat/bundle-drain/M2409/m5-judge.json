@@ -1,0 +1,14 @@
+{
+  "exam": "M2409",
+  "mode": "light (21:40 update: delivery not scored; pass = 0 fail reasons; condition-branch endings count)",
+  "sampled": ["M2409#18", "M2409#25", "M2409#34"],
+  "scores": {
+    "M2409#18": {"type": "R-PURPOSE", "deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "otherwise [0,1]: 한 일·바랄 일 가르기 → 진짜 부탁 찾기; ending = takeaway.line. Open frames 사정 vs 바람 without naming the answer."},
+    "M2409#25": {"type": "R-CHART", "deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "otherwise [0,1]: 두 값 크기 비교 → 쪼개서 하나씩; ending = takeaway.line. Table values (Black 37/37, Hispanic 35/33) not in input.json — unverifiable from refs, not counted as error."},
+    "M2409#34": {"type": "R-BLANK", "fit": "조건 밖", "deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "branch [3,1]: 뒤가 받는 말 보기 → 같은 뜻 문장 찾기; ending = core + ' ' + branch but (correct). Open's '그림이 무엇을 못 했고' leans toward direction but does not name the answer change — not counted as leak."}
+  },
+  "repeated_open_sentences": 0,
+  "means": {"deliver": null, "transfer": 4.0},
+  "pass": true,
+  "failing_fragments": []
+}

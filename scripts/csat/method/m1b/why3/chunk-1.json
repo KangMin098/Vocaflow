@@ -1,0 +1,162 @@
+[
+ {
+  "n": 0,
+  "item": "M2506#21",
+  "type": "R-IMPLY",
+  "option": "4",
+  "why_X": "극복 방식은 지문에 없는 성분을 얹음 — 지문은 분류의 문제만 다룸",
+  "why_Y": "극복 방법은 언급 없음 — 옆 화제"
+ },
+ {
+  "n": 1,
+  "item": "M2606#35",
+  "type": "R-IRRELEVANT",
+  "option": "1",
+  "why_X": "k1 확장·축소를 받아 현재 녹는 현상으로 이음 — 고리 유지",
+  "why_Y": "고리 유지 — 영구성(0~1) 뒤 '오늘날 녹고 있다'로 화제 도입"
+ },
+ {
+  "n": 2,
+  "item": "2016#37",
+  "type": "R-INSERT",
+  "option": "3",
+  "why_X": "한 번에 한 감각 진술 전 — 근거 문장보다 앞",
+  "why_Y": "But 전환 전 — 지시 대상 없음"
+ },
+ {
+  "n": 3,
+  "item": "M1809#23",
+  "type": "R-TITLE",
+  "option": "3",
+  "why_X": "윤리적 투자는 투자자 쪽 행위로 초점 이동 — 지문은 기업 공시 규제",
+  "why_Y": "윤리적 투자는 투자자 쪽 옆 화제, 지문은 기업 공시 규제"
+ },
+ {
+  "n": 4,
+  "item": "2017#38",
+  "type": "R-INSERT",
+  "option": "4",
+  "why_X": "③→④ 새 정보→So 그것부터로 이미 연결",
+  "why_Y": "④는 new information → start with those 연결이 이미 이어짐"
+ },
+ {
+  "n": 5,
+  "item": "2022#37",
+  "type": "R-ORDER",
+  "option": "1",
+  "why_X": "(A)의 The author가 '다른 의식' 도입 전에 나와 지시 대상 첫 등장보다 앞섬",
+  "why_Y": "(A)의 The author가 등장할 근거(another consciousness)가 아직 없음"
+ },
+ {
+  "n": 6,
+  "item": "M2606#35",
+  "type": "R-IRRELEVANT",
+  "option": "3",
+  "why_X": "Even ... 위성 사진으로 감소 증거 추가 — 연결 유지",
+  "why_Y": "Even으로 짧은 기간 감소까지 확장 — 같은 화제"
+ },
+ {
+  "n": 7,
+  "item": "M2209#31",
+  "type": "R-BLANK",
+  "option": "2",
+  "why_X": "유형 자료의 사실성(k2)을 전체 기록의 속성으로 올림 — 무형은 추론 의존",
+  "why_Y": "유형 자료의 사실성(k2)을 기록 전체 성질로 올림 — 주제와 반대 방향"
+ },
+ {
+  "n": 8,
+  "item": "2016#38",
+  "type": "R-INSERT",
+  "option": "4",
+  "why_X": "k7 Moreover 장점 추가 앞 — Even so 뒤에 다시 장점이 와 방향 거꾸로",
+  "why_Y": "Moreover로 장점 계속 — 사이에 양보 전환이 끼면 흐름 역행"
+ },
+ {
+  "n": 9,
+  "item": "2025#18",
+  "type": "R-PURPOSE",
+  "option": "4",
+  "why_X": "안전(slippery·dangerous)을 규칙 준수 당부로 비틀었음; 경기 자체가 없음",
+  "why_Y": "경기가 열리는 것을 전제한 당부라 취소와 정면으로 어긋난다"
+ },
+ {
+  "n": 10,
+  "item": "M2006#24",
+  "type": "R-TITLE",
+  "option": "5",
+  "why_X": "협력(supporting one another) 한 요소를 스포츠맨십 핵심으로 올림",
+  "why_Y": "협력·스포츠맨십 일반론 — 인종·민족 과제가 빠짐"
+ },
+ {
+  "n": 11,
+  "item": "2022#37",
+  "type": "R-ORDER",
+  "option": "4",
+  "why_X": "(C)→(A)는 개인 정신 → 문학의 차이를 연결할 However 문장(B)을 건너뜀",
+  "why_Y": "(C)→(A)는 '저자'가 필터·다른 의식 소개 없이 등장"
+ },
+ {
+  "n": 12,
+  "item": "M2306#19",
+  "type": "R-MOOD",
+  "option": "3",
+  "why_X": "앞뒤가 뒤바뀐 방향 — 처음엔 걱정, 나중엔 기쁨",
+  "why_Y": "순서가 거꾸로 — 안도는 끝, 짜증은 처음 쪽 감정"
+ },
+ {
+  "n": 13,
+  "item": "2015#20",
+  "type": "R-TOPIC",
+  "option": "4",
+  "why_X": "k3의 insights and intuitions를 따와 '직관이 과학적 발견에 미치는 영향'으로 옆 화제화",
+  "why_Y": "k3의 intuitions를 끌어와 과학 발견으로 연결 — 직관은 해 보기의 결과일 뿐"
+ },
+ {
+  "n": 14,
+  "item": "M2406#35",
+  "type": "R-IRRELEVANT",
+  "option": "1",
+  "why_X": "k1 highly practiced를 these로 받아 인지 부하 감소로 이음 — 고리 연결됨",
+  "why_Y": "k1 자동화의 결과(인지부하↓)로 인과 고리 이어짐"
+ },
+ {
+  "n": 15,
+  "item": "2022#40",
+  "type": "R-SUMMARY",
+  "option": "4",
+  "why_X": "fixed 오류; rules는 근접하나 (A)에서 탈락",
+  "why_Y": "fixed가 minimal과 어긋남"
+ },
+ {
+  "n": 16,
+  "item": "M2406#19",
+  "type": "R-MOOD",
+  "option": "3",
+  "why_X": "지루함 없음; 끝도 흥분이 아니라 편안함",
+  "why_Y": "기다림을 지루함으로 오독; 끝은 흥분이 아니라 안심"
+ },
+ {
+  "n": 17,
+  "item": "M2309#21",
+  "type": "R-IMPLY",
+  "option": "2",
+  "why_X": "다른 청취자와의 연결은 오히려 수렴 쪽 — 밑줄은 서로 멀어짐",
+  "why_Y": "'다른 청취자와의 연결'은 오히려 각자 갈라진다는 밑줄과 반대"
+ },
+ {
+  "n": 18,
+  "item": "M2606#40",
+  "type": "R-SUMMARY",
+  "option": "1",
+  "why_X": "(A)는 맞지만 emptiness는 기술이 없애는 대상이 아니라 결과 — 방향 반대",
+  "why_Y": "(B) emptiness는 일에서 발견하는 것과 반대 — 없어지는 것이 공허일 수 없음"
+ },
+ {
+  "n": 19,
+  "item": "2015#30",
+  "type": "R-VOCAB",
+  "option": "1",
+  "why_X": "(C) undermines(약화시키다)는 k7 'underlying order'와 어긋남",
+  "why_Y": "(C) undermines(약화) — 귀가 밑바탕 질서에 닿게 한다는 흐름과 반대"
+ }
+]

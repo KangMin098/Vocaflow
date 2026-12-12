@@ -1,0 +1,1799 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2014A#40",
+   "field": "design_intent",
+   "value": "감정어는 '인내심을 잃기 시작했다' 한 자리뿐이고, 시계를 가리키는 동작과 커지는 목소리가 같은 감정을 쌓는다. 딸의 감정과 필자의 감정을 가르고, 필자의 반응 표현으로 한 가지 심경을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2014A#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면을 보고 감정의 임자가 필자인지 딸인지 먼저 가른다.",
+     "on_fail": "I 가 주어인 문장만 따로 표시한다."
+    },
+    {
+     "step": "처음 장면의 필자 반응 표현(재촉하기·시계 가리키기)을 보고 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "자원봉사 같은 배경 소재는 감정 근거에서 뺀다."
+    },
+    {
+     "step": "뒤 장면 반응(인내심을 잃음·커지는 목소리)을 보고 같은 방향이 짙어지는지 확인해 한 심경으로 정한다.",
+     "on_fail": "감정어가 나온 문장을 찾아 그 낱말을 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2014A#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "irritated(짜증 난)는 '인내심이 바닥나는' 상태를 한 낱말로 바꾼 말이고, 13번 문장의 커지는 목소리가 그 짜증이 고조되는 정도까지 맞춰 준다. 감정의 주체도 발문이 묻는 필자(I)와 같다.",
+     "confirmed_at": {
+      "note": "10번 인내심 상실 문장과 13번 목소리 문장이 함께 확정한다. 8번 시계를 가리키는 문장은 보강 근거.",
+      "sentence_index": [
+       10,
+       13
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "딸이 가기 싫어하며 천천히 먹는 모습이 지루함으로 읽힌다.",
+     "how_to_reject": "감정의 임자를 맞대면 지루해 보이는 쪽은 딸이고 필자는 재촉하며 조급해 있다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "다른 인물이 나와 비교 감정이 떠오른다.",
+     "how_to_reject": "필자가 누구의 처지를 부러워하는 반응 표현은 지문 어디에도 없다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "딸의 무심한 태도가 반복된다.",
+     "how_to_reject": "선지 감정의 좋고 나쁨을 맞대면 필자는 남의 사정을 생각하라며 강하게 관여해 무관심과 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "자원봉사라는 긍정 소재가 있다.",
+     "how_to_reject": "선지 감정의 좋고 나쁨을 맞대면 필자의 반응은 인내심을 잃는 부정 쪽이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2015#19",
+   "field": "design_intent",
+   "value": "감정 형용사 대신 정시 탑승·이른 도착·발표 성공·승진 제안 같은 결과 사건만 쌓고, 끝의 감탄사와 '믿을 수 없었다'만 감정 표지로 둔다. 감정어 없는 사건 흐름에서 끝 감정을 놀람·기쁨 쪽으로 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2015#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "감정 낱말이 없으니 사건이 바뀐 지점(승진 제안)을 찾고 그 앞뒤를 나눈다.",
+     "on_fail": "상사의 말이 나오는 문장을 경계로 둔다."
+    },
+    {
+     "step": "앞 구간의 사건들이 좋은 쪽으로 쌓이는지 표시한다.",
+     "on_fail": "사실 나열만 보고 담담하다고 정하지 않는다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응 표현(감탄사·꿈이 이루어졌다)을 보고 끝 감정 방향을 가른다.",
+     "on_fail": "could not believe 바로 앞뒤 문장으로 놀람인지 불신인지 정한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2015#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 'This was a dream come true for me' 가 선지의 joyful 과 대응한다 — 바라던 일이 이뤄졌다는 화자 자신의 판정이고, 앞의 감탄 'Wow!' 가 강도를 준다. 뒤따르는 'I couldn’t believe what I had just heard!' 도 느낌표를 달고 이어져 놀람이 기쁨 쪽에 붙고, 앞 구간의 'The presentation went better than expected' 가 같은 부호라 부호가 뒤집히는 자리가 없다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "가정법 제안이 남에게 가는 자리처럼 읽힌다.",
+     "how_to_reject": "제안을 받는 사람은 화자 자신이라 부러워하는 임자가 바뀌었다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "런던 전출을 좌천으로 읽을 수 있다.",
+     "how_to_reject": "선지 감정의 좋고 나쁨을 맞대면 상사는 웃으며 말하고 화자는 꿈이 이루어졌다고 해 분노와 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "믿을 수 없었다를 이해 못 함으로 옮기기 쉽다.",
+     "how_to_reject": "바로 앞이 꿈이 이루어졌다는 문장이라 이 말은 혼란이 아니라 놀람이다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "It arrived at my destination ten minutes early",
+     "why_tempting": "앞 구간이 감정어 없는 사실 나열이다.",
+     "how_to_reject": "끝 장면에 느낌표와 감탄사가 몰려 있어 무관심과 맞지 않는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2016#19",
+   "field": "design_intent",
+   "value": "모기·뱀·거미와 '길고 힘든 여정' 같은 부정 낱말을 깔되, 모두 '함께 즐기고 싶다'와 '앞에 놓여 있다'는 틀 안에 넣어 부호를 뒤집었다. 낱말이 아니라 반응 표현으로 설렘을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2016#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면(드디어 떠난다·늘 원했다)의 반응 표현을 보고 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "finally! 의 느낌표를 표시한다."
+    },
+    {
+     "step": "부정 낱말마다 어떤 틀(바란다·앞에 있다) 안에 있는지 보고 부호를 다시 매긴다.",
+     "on_fail": "I wish·would love to 로 감싼 목록은 바람으로 읽는다."
+    },
+    {
+     "step": "끝 장면 반응(가슴이 부푼다)을 보고 끝 감정 방향을 정한다.",
+     "on_fail": "is ahead of me 로 고됨이 아직 오지 않았음을 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2016#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 'My heart swells' 가 선지의 excited 에 직접 붙는다 — 가슴이 벅차오른다는 신체 묘사이고, 같은 문장의 as much as my chubby bags 가 짐을 다 꾸린 출발 전야에 그 고조를 붙들어 맨다. 'I’m leaving early tomorrow morning, finally!' 의 finally 가 같은 부호를 한 번 더 누르고, 'enjoy the company of mosquitos, snakes, and spiders' 는 부정 소재까지 소망 안에 놓아 방향이 같음을 보인다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "tough 와 sleep 이 피로처럼 보인다.",
+     "how_to_reject": "고된 여정은 아직 앞에 있고 잠은 대비 행동이며 바로 앞이 가슴이 부푼다는 반응이다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "불쾌한 동물 목록이 실제로 있다.",
+     "how_to_reject": "그 목록은 함께 즐기고 싶다는 바람 안에 있어 부호가 좋은 쪽이다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "Freshwater dolphins will escort me on the playful river",
+     "why_tempting": "동물·숲 나열이 담담해 보인다.",
+     "how_to_reject": "선지 감정의 좋고 나쁨을 맞대면 느낌표·늘 원했다·가슴이 부푼다가 모두 고조 신호다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "짐을 다 싸고 잠드는 장면이 안도처럼 보인다.",
+     "how_to_reject": "안도는 부담이 지난 뒤의 감정인데 지문은 여정을 앞에 두어 차례가 맞지 않는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2017#19",
+   "field": "design_intent",
+   "value": "감정 형용사 없이 신체 반응만으로 앞뒤를 만든다. 앞은 웃음·감탄사·침 고임, 뒤는 엄마의 제지 뒤 한숨과 처진 어깨다. 바뀐 사건 앞뒤의 반응 표현으로 두 감정을 각각 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2017#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "감정 낱말이 없으니 사건이 바뀐 지점(엄마가 손을 잡아 막음)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "Suddenly 가 아니라 제지 문장을 경계로 둔다."
+    },
+    {
+     "step": "앞 구간 반응(웃음·감탄사)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "첫 문장 All smiling 을 근거로 삼는다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(한숨·처진 어깨)을 보고 끝 감정 방향을 가른다.",
+     "on_fail": "한숨의 뜻은 바로 뒤 동작으로 정한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2017#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "All smiling, Breaden, a cute three-year-old boy",
+     "why_tempting": "앞 감정이 웃음·감탄사와 맞는다.",
+     "how_to_reject": "뒤 감정 질투는 남이 가진 것을 전제하는데 초콜릿을 대신 갖는 인물이 없다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "Suddenly, she stopped to say hello to her friends.",
+     "why_tempting": "공개된 자리의 제지와 순응을 창피→만족으로 읽는다.",
+     "how_to_reject": "선지 두 감정의 좋고 나쁨을 맞대면 지문은 긍정으로 시작해 처진 어깨로 끝나 방향이 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "한숨을 안도의 한숨으로 옮길 수 있다.",
+     "how_to_reject": "바로 뒤 처진 어깨가 한숨을 낙담으로 정하고 처음도 웃음으로 시작한다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "외동은 외롭다는 통념이 있다.",
+     "how_to_reject": "같은 문장은 아이가 늘 엄마 관심의 중심이었다고 해 외로움 반응은 없다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "심경 변화형이라 앞뒤가 따로 붙는다 — 앞의 excited 는 'All smiling' · 'he exclaimed' · 'With his eyes wide open and his mouth watering' 에, 뒤의 disappointed 는 'he sighed. His shoulders fell.' 에 붙는다. 전환점은 'when he felt a tight grip on his hand' 이고 이어지는 'Breaden, not today!' 가 초콜릿을 못 갖게 됐음을 확정하므로, 부호는 긍정에서 부정으로 한 번만 바뀐다.",
+     "confirmed_at": {
+      "note": "앞 심경은 1~9문장의 신체 묘사에, 전환점은 9문장의 when he felt a tight grip on his hand 에, 뒤 심경은 13~14문장의 sighed·shoulders fell 에 있다",
+      "sentence_index": [
+       1,
+       9,
+       13,
+       14
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2019#19",
+   "field": "design_intent",
+   "value": "앞 심경을 '열 번 넘게 시도해도 못 했다'는 사실과 '결코 못 할 것 같다'로, 뒤 심경을 '기쁘게'와 감탄으로 준다. 두 칸 모두 감정어가 직접 없으므로 사실 서술에서 감정 방향과 강도를 읽는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2019#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면의 반응 표현(못 할 것 같다·포기 직전)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "however 뒤 좌절 문장을 처음 감정 근거로 둔다."
+    },
+    {
+     "step": "사건이 바뀐 지점(파도의 격려 뒤 재시도)을 찾고 그 앞뒤를 나눈다.",
+     "on_fail": "심호흡은 전환 뒤 동작이라 앞 감정 근거에서 뺀다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(기쁘게 나와 환호)을 보고 끝 감정 방향과 강도를 정한다.",
+     "on_fail": "감탄부호가 있는 발화를 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2019#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ①은 'frustrated → delighted' 다. 앞 칸 frustrated 는 3문장 'tried more than ten times ... but never managed it' 과 4문장 'He felt that he would never succeed' 가 주고, 뒤 칸 delighted 는 12문장에 겹쳐 있는 부사·동사·발화 'Walking out of the water joyfully, he cheered, \"Wow, I did it!\"' 이 준다. 셋 다 강한 긍정이므로 뒤 칸이 안도·위안 수준으로 낮아지지 않는다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "He had tried more than ten times to stand up but never managed it.",
+     "why_tempting": "반복 시도가 지루함을, 성공이 위로를 떠올린다.",
+     "how_to_reject": "처음은 지루함이 아니라 포기 직전 좌절이고 끝도 위로보다 강한 환호다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "Taking a deep breath, he picked up his board",
+     "why_tempting": "심호흡이 침착함으로 읽힌다.",
+     "how_to_reject": "심호흡은 전환 뒤 재시도 동작이고 파도와 싸운 결과는 성공이다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "큰 파도에서 공포가 떠오른다.",
+     "how_to_reject": "파도는 한 번 더 해 보라는 격려자로 그려지고 끝은 기쁨이다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "좌절과 기쁨이 둘 다 있다.",
+     "how_to_reject": "선지 감정 순서를 맞대면 지문은 좌절이 먼저, 환호가 끝이라 차례가 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2020#19",
+   "field": "design_intent",
+   "value": "앞 심경을 '침착할 수 없었다'는 부정문으로 주고, 바로 뒤 '고대했다·열심히 신청했다·먼저 탔다'로 그 동요의 방향을 기대 쪽에 고정한다. 부정문을 액면대로 읽지 않고 반응 표현으로 처음과 끝 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2020#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(고대했다·먼저 탔다)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "could not stay calm 바로 뒤 문장들로 방향을 정한다."
+    },
+    {
+     "step": "사건이 바뀐 지점(however, 끝없는 들판)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "창밖 풍경 묘사는 인물 반응과 구분한다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(지루한 들판·한숨)을 보고 끝 감정 방향을 정한다.",
+     "on_fail": "마지막 발화의 평가어를 근거로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2020#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ①은 'excited → disappointed' 다. 앞 칸 excited 는 2문장 'had been looking forward to' 와 4문장 'signed up enthusiastically' 가 주고, 뒤 칸 disappointed 는 10문장의 발화 'What can I learn from these boring fields?' 와 동반 표현 'with a sigh' 가 준다. 9문장 'He had expected to see some old castles ... but now he saw nothing like that' 이 그 탄식을 기대와 실제의 차이로 못박아, 뒤 칸이 공포나 안도가 아니라 기대 미달임을 확정한다."
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "The fields were vast, but hardly appealed to him.",
+     "why_tempting": "무관심 표현과 강한 기대가 둘 다 있다.",
+     "how_to_reject": "선지 감정 순서를 맞대면 지문은 기대가 앞, 실망이 뒤라 차례가 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "The landscape looked fascinating as the bus headed to Alsace.",
+     "why_tempting": "방향은 맞고 강도만 한 단계씩 올렸다.",
+     "how_to_reject": "뒤 반응은 한숨 한 번이라 공포를 받칠 표현이 없다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "Looking out the bus window, Jonas could not stay calm.",
+     "why_tempting": "침착할 수 없었다가 놀람처럼 보인다.",
+     "how_to_reject": "뒤 문장들이 그 동요를 기대로 못박고 끝은 한숨이라 안도와도 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "Looking out the bus window, Jonas could not stay calm.",
+     "why_tempting": "부정 표현이 앞에 있어 걱정으로 시작하는 듯하다.",
+     "how_to_reject": "선지 두 감정의 좋고 나쁨을 맞대면 처음은 기대, 끝은 실망이라 두 칸 모두 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2021#19",
+   "field": "design_intent",
+   "value": "앞은 '괴롭고 불행했다'에 떨림·빠른 심장·붉어진 얼굴이 겹치고, 뒤는 느린 호흡·안정된 손·평온한 마음이 앞 반응을 하나씩 되돌린다. 친구에게 졌다는 사실을 질투로 바꾸지 않고 반응 표현으로 두 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2021#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(괴롭고 불행함·떨림)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "감정어가 직접 나온 문장을 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(선생님 말씀을 떠올림)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "신체 반응이 되돌아가기 시작하는 문장을 찾는다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(느린 호흡·평온한 마음)을 보고 끝 감정 방향을 가른다.",
+     "on_fail": "at peace 를 끝 감정의 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2021#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ‘upset → calm’ 의 앞 칸 upset은 2번 문장 deeply troubled and unhappy와 3번 문장 shaking with uneasiness에, 뒤 칸 calm은 13번 문장 My hands were steady now와 14번 문장 my mind was at peace에 대응한다. 떨리던 몸(3번)이 안정된 손(13번)으로 바뀌는 짝이 두 칸 사이의 변화를 보여 준다.",
+     "confirmed_at": {
+      "note": "4번 문장의 빠른 심장 박동은 12번 문장의 느린 호흡과 함께 흥분이 가라앉는 흐름의 보조 근거",
+      "sentence_index": [
+       2,
+       3,
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "감사와 불행 비슷한 낱말이 둘 다 보인다.",
+     "how_to_reject": "선지 감정 순서를 맞대면 불행은 전환 앞이고 끝은 평온이라 차례가 거꾸로다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "친구에게 졌다는 상황이 질투를 떠올린다.",
+     "how_to_reject": "처음 감정은 괴로움·떨림으로 표현될 뿐 질투 반응은 없다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "또 졌다는 말과 불행이 실망과 닿는다.",
+     "how_to_reject": "실망은 전환 앞 감정이라 끝의 평온을 담지 못한다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "끝 칸 안도가 느린 호흡과 비슷하다.",
+     "how_to_reject": "처음 칸 무료함은 떨림·빠른 심장과 반대 쪽이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2022#19",
+   "field": "design_intent",
+   "value": "도입에 기대를 몰아 두고 however 하나로 뒤집은 뒤, 결말을 '헛걸음했다·시간 낭비'라는 발화로 못박았다. 어두운 배경 묘사에 끌리지 않고 인물 반응 표현으로 처음과 끝 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2022#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(기대로 가득·평생 꿈)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "배경 묘사는 감정 근거에서 뺀다."
+    },
+    {
+     "step": "사건이 바뀐 지점(however, 찾지 못함)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "eagerly 가 어느 구간에 있는지 표시한다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(탄식·시간 낭비)을 보고 끝 감정 방향과 강도를 정한다.",
+     "on_fail": "발화의 평가어가 두려움인지 실망인지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2022#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ①은 'hopeful → disappointed' 다. 앞 칸 hopeful 은 2문장 'she was overflowing with anticipation' 과 4문장 'Her life-long dream to find rare fossils ... was about to come true' 가 직접 주고, 뒤 칸 disappointed 는 8문장의 발화 'I can't believe I came all this way for nothing. What a waste of time!' 과 그 앞의 'she sighed to herself' 가 준다 — 탄식의 대상이 자기 헛수고여서 방향이 실망으로 고정된다. 두 칸의 경계는 6문장 'however, she was unsuccessful' 이다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "After many hours of wandering throughout the deserted lands",
+     "why_tempting": "어두워지는 황량한 배경이 두려움을 떠올린다.",
+     "how_to_reject": "끝 발화는 시간·노력에 대한 평가라 두려움 반응이 없다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "“I can’t believe I came all this way for nothing.",
+     "why_tempting": "끝 칸 짜증이 탄식과 방향이 같다.",
+     "how_to_reject": "처음은 기대로 가득 차 열심히 찾았다고 해 느긋함과 다르다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "She had not travelled this far for the bones of common dinosaur species",
+     "why_tempting": "끝 칸 우울이 탄식과 방향이 같다.",
+     "how_to_reject": "처음은 무관심이 아니라 희귀 화석에 대한 기대이고, 끝도 헛걸음 탄식 한 번이다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Her life-long dream to find rare fossils of dinosaurs was about to come true",
+     "why_tempting": "낙담과 의욕이 둘 다 있다.",
+     "how_to_reject": "선지 감정 순서를 맞대면 기대가 앞, 실패와 탄식이 뒤라 차례가 거꾸로다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2024#19",
+   "field": "design_intent",
+   "value": "'다른 버스'라는 예상 밖 요소를 전환점에 두어 혼란으로 읽힐 여지를 주고, 끝을 기쁨이 아닌 안도(심호흡·드디어 쉰다)로 맺는다. 처음 걱정과 끝 안도를 반응 표현의 강도까지 맞춰 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2024#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(시계와 길을 번갈아 봄·늦으면 안 된다)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "속말의 내용을 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(직장으로 가는 다른 버스가 옴)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "그 버스가 어디로 가는지 같은 문장에서 확인한다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(심호흡·쉴 수 있었다)을 보고 끝 감정 방향과 강도를 정한다.",
+     "on_fail": "감탄사보다 마지막 문장의 서술어를 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2024#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ①의 앞 항 'nervous' 는 2문장 'He kept looking back and forth between his watch and the direction the bus would come from', 3문장 'I can’t be late on my first day', 4문장 'David couldn’t feel at ease' 가 준다. 전환점은 5문장 'he saw a different bus coming that was going right to his work' 이고, 뒤 항 'relieved' 는 7문장 'Phew! Luckily, this bus came just in time' 과 8문장 'took a deep breath, finally able to relax' 라는 신체 반응이 준다. 곧 'nervous → relieved' 의 두 항이 각각 다른 문장에 명시돼 있다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "David was starting a new job in Vancouver",
+     "why_tempting": "낯선 도시에서 혼자 기다리는 상황이 외롭게 느껴진다.",
+     "how_to_reject": "걱정의 내용은 지각이고 외로움 반응은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "he saw a different bus coming",
+     "why_tempting": "다른 버스를 당황으로 읽을 수 있다.",
+     "how_to_reject": "선지 끝 감정의 좋고 나쁨을 맞대면 그 버스는 직장으로 가고 끝은 쉼이라 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Phew! Luckily, this bus came just in time",
+     "why_tempting": "휴, 다행이다를 큰 기쁨으로 올릴 수 있다.",
+     "how_to_reject": "끝 서술어는 심호흡하고 쉰다는 안도라 기쁨과 강도가 다르다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "he was waiting for his bus",
+     "why_tempting": "버스 기다리기는 지루하다는 통념이 있다.",
+     "how_to_reject": "시계와 길을 번갈아 보는 반응은 지루함이 아니라 조바심이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2025#19",
+   "field": "design_intent",
+   "value": "일곱 문장 중 다섯을 확신·미소로 채우고 마지막 두 문장에서만 뒤집어 분량 많은 쪽을 고르는 습관을 노린다. '조용히 말했다'를 무심함으로 읽지 않고 바뀐 사건 뒤 반응으로 끝 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2025#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(확신·미소)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "첫 문장의 certain 을 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(식당 예약이 꽉 참)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "Unfortunately 를 경계로 둔다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(미소가 사라짐·안됐다고 조용히 말함)을 보고 끝 감정 방향을 정한다.",
+     "on_fail": "quietly 가 붙은 말의 내용을 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2025#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "That’s too bad,” he said quietly",
+     "why_tempting": "조용히 말했다가 무심함처럼 보인다.",
+     "how_to_reject": "조용히 한 말이 안됐다는 말이고 앞에 Unfortunately 가 있어 실망이다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "Peter had spent a long time searching online",
+     "why_tempting": "오래 검색한 것을 헤맨 것으로, 찾았다를 결말로 읽는다.",
+     "how_to_reject": "선지 끝 감정의 좋고 나쁨을 맞대면 결말은 예약 실패라 부정 쪽이다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③의 앞 항 'confident' 는 1문장 'Peter was certain that his wife, Amy, was going to love his surprise' 와 4문장 'he was absolutely sure that she would love going to the new, five-star restaurant' 가 준다. 전환점은 6문장 'Unfortunately, his smile quickly disappeared' 이고, 뒤 항 'disappointed' 는 그 이유 'the restaurant was fully reserved' 와 7문장 '“That’s too bad,” he said quietly' 가 준다. 곧 'confident → disappointed' 는 부호가 +에서 -로 가는 유일한 선지이면서 두 항의 낱말까지 지문에 실려 있다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "He smiled as he called the restaurant",
+     "why_tempting": "미소가 실제로 있다.",
+     "how_to_reject": "그 미소는 바로 다음 문장에서 사라지고, 처음 칸 창피함을 받칠 사건도 없다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "his smile quickly disappeared",
+     "why_tempting": "끝 칸 낙담이 결말과 가깝다.",
+     "how_to_reject": "처음 칸은 시샘할 상대가 없고 처음 반응은 확신이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2026#19",
+   "field": "design_intent",
+   "value": "'불확실해 어색하게 둘러봤다'의 어색함을 창피함으로, 전환 직후 '그래, 여기야'를 앞 심경의 확신으로 오독하게 배치했다. 감정 어구가 전환 앞에 있는지 뒤에 있는지 자리를 따지는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2026#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(어디 있지·불확실·망설임)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "awkwardly 를 꾸미는 Uncertain 을 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(담벼락 그림을 알아봄)을 찾고 감정 어구마다 앞인지 뒤인지 표시한다.",
+     "on_fail": "Suddenly 를 경계로 둔다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(환하게 웃음·마침내 찾음)을 보고 끝 감정 방향과 강도를 정한다.",
+     "on_fail": "마지막 문장의 At last 를 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "2026#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ①의 앞 항 'confused' 는 1문장의 물음 '“Where could it be?”' 와 4문장 'Uncertain, she awkwardly looked around', 5문장 'unsure about which way to go' 가 준다. 전환점은 6문장 'Suddenly, Sophie saw a familiar sight' 이고, 뒤 항 'pleased' 는 10문장 'Sophie nodded, smiled brightly' 와 11문장 'At last, she had finally found the house' 가 준다. 'confused → pleased' 의 뒤 항이 excited 가 아니라 pleased 인 근거도 이 조용한 반응(고개 끄덕임·미소)이다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "Uncertain, she awkwardly looked around at her surroundings",
+     "why_tempting": "단정하는 말과 어색함이 확신·창피처럼 보인다.",
+     "how_to_reject": "어색함은 불확실함에서 왔고 단정하는 말은 전환 뒤에 나온다."
+    },
+    {
+     "n": 3,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Although the colors were now faded",
+     "why_tempting": "알아본 장면의 흥분이 인상적이다.",
+     "how_to_reject": "선지 감정 순서를 맞대면 지문은 불확실함이 앞, 환한 웃음이 끝이라 차례가 거꾸로다."
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "At last, she had finally found the house",
+     "why_tempting": "마침내 찾았다는 안도가 실제로 있다.",
+     "how_to_reject": "안도는 끝 문장에 있어 앞자리에 둘 수 없고, 끝에 불안을 두면 환한 웃음과 어긋난다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "좋고 나쁨 순서가 같고 귀향이 설렘을 떠올린다.",
+     "how_to_reject": "처음은 길을 찾아 헤매는 불확실함이라 지루함과 다르다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M1809#19",
+   "field": "design_intent",
+   "value": "첫 문장을 눈물로 열어 부호를 모호하게 두고, 이어지는 '불안했다'와 걱정이 부호를 불안으로 고정한다. 결말은 '차분하고 위안받았다'로 직접 준다. 첫 문장만 보지 않고 처음 장면 반응 표현으로 처음 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M1809#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(눈물·불안했다)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "눈물의 부호는 뒤따르는 anxious 로 정한다."
+    },
+    {
+     "step": "사건이 바뀐 지점(선생님이 나타남)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "Just then 을 경계로 둔다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(차분하고 위안받음)을 보고 끝 감정 방향을 가른다.",
+     "on_fail": "결말의 상태 형용사 둘을 그대로 쓴다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M1809#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "She had ‘show and tell’ in class today",
+     "why_tempting": "발표 수업에 장난감을 가져가면 들뜰 것 같다.",
+     "how_to_reject": "처음 장면은 불안하다고 직접 말하고 끝도 차분함이라 맞지 않는다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "felt calm and comforted now that she had her toy again",
+     "why_tempting": "끝 칸 편안함이 calm 과 같다.",
+     "how_to_reject": "처음 칸 부러움은 남의 것을 탐내는 반응이 지문에 없다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③은 'worried → relieved' 다. 앞 칸 worried 는 3문장 'she was anxious' 와 4문장 'might be angry that she had forgotten to bring it', 7문장 'It was nowhere to be found' 가 주고, 뒤 칸 relieved 는 14문장 'Lindsay felt calm and comforted now that she had her toy again' 이 준다. 'now that she had her toy again' 이 그 안정의 원인을 분실물 회수로 못박아, 앞뒤 두 칸이 같은 사건의 양끝임을 확정한다."
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Mrs. Cline smiled gently",
+     "why_tempting": "편안함과 압박이 둘 다 있다.",
+     "how_to_reject": "선지 감정 순서를 맞대면 지문은 불안이 앞, 차분함이 끝이라 차례가 거꾸로다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "A tear rolled down Lindsay’s cheek.",
+     "why_tempting": "눈물을 감격으로, cried 를 외침으로 읽을 수 있다.",
+     "how_to_reject": "anxious 가 눈물의 부호를 불안으로 고정하고 그 외침의 내용도 장난감을 못 찾았다는 사과다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2006#19",
+   "field": "design_intent",
+   "value": "전환을 역접어가 아니라 '갑자기 뭔가가 발견됐다'는 사건 문장으로 처리하고, 같은 시계 소리의 평가가 뒤집히는 것으로 전환을 알린다. 감정 낱말 대신 사건 흐름으로 경계를 찾아 앞뒤 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2006#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "감정 낱말이 드물니 사건이 바뀐 지점(뜻밖에 무언가를 발견)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "시계 소리 평가가 바뀌는 문장을 경계로 둔다."
+    },
+    {
+     "step": "앞 구간 반응(마감 압박·확신 없음)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "Pressed for time 문장을 근거로 삼는다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(시계가 격려처럼 들림·할 수 있다)을 보고 끝 감정 방향을 가른다.",
+     "on_fail": "마지막 발화를 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2006#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "scribbled words, half sentences, and a pile of seemingly strange",
+     "why_tempting": "밝은 결말이 앞 칸에 긍정을 놓게 한다.",
+     "how_to_reject": "선지 처음 감정의 좋고 나쁨을 맞대면 앞 구간은 압박과 불확신뿐이다."
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "She wasn’t even sure whether she could submit it on time.",
+     "why_tempting": "걱정과 해소가 둘 다 있다.",
+     "how_to_reject": "선지 감정 순서를 맞대면 해소는 뒤쪽에 고정되어 차례가 거꾸로다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③은 'nervous → confident' 다. 앞 칸 nervous 는 2~4문장의 'struggling'·'Pressed for time'·'She wasn't even sure whether she could submit it on time' 이 주고, 뒤 칸 confident 는 12문장의 발화 'Yes, I can do it!' 이 준다 — 능력에 대한 판단이 불확신에서 긍정으로 뒤집힌 것이라 뒤 칸이 기쁨이나 안도로 대체되지 않는다. 전환점은 11문장 'the ticking of the clock sounded encouraging to her' 로, 압박의 상징이던 시계 소리가 격려로 재평가되는 자리다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "“Yes, I can do it!” Claire said as she grabbed her pencil again.",
+     "why_tempting": "끝 칸 설렘이 마지막 발화와 맞다.",
+     "how_to_reject": "처음은 제때 낼 수 있을지 불안해 애쓰는 상태라 무관심과 다르다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "She looked at her writing and began reading it over and over.",
+     "why_tempting": "같은 원고를 반복해 읽는 장면이 지루함을 떠올린다.",
+     "how_to_reject": "반복 읽기는 마감 직전의 해결 시도이고 상태는 압박으로 못박혀 있다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2106#19",
+   "field": "design_intent",
+   "value": "리뷰어의 혹평과 낡은 공연장이라는 부정 정보를 두 겹 깔았지만, 둘 다 인물이 마주한 대상의 속성이다. 대상의 속성이 아니라 인물의 반응(망설임 → 탱고가 시작되자 모든 게 바뀜)으로 처음과 끝 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2106#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(내키지 않음·볼 만할지 다시 궁금해함)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "혹평·낡은 건물은 대상 속성으로 접어 둔다."
+    },
+    {
+     "step": "사건이 바뀐 지점(탱고가 시작되자 모든 게 바뀜)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "everything changed 문장을 경계로 둔다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(몸과 마음을 흔드는 감동)을 보고 끝 감정 방향을 정한다.",
+     "on_fail": "shook 이 결과절에 묶인 긍정임을 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2106#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Sharon received a ticket to an upcoming tango concert",
+     "why_tempting": "표를 선물받은 설렘과 부정 정보가 둘 다 있다.",
+     "how_to_reject": "선지 감정 순서를 맞대면 지문은 망설임이 앞, 감동이 끝이라 차례가 거꾸로다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ②는 'doubtful → amazed' 다. 앞 칸 doubtful 은 4문장 'whether it was worthwhile to go' 와 6문장 'again wondered what kind of show she could expect' 가 주고, 뒤 칸 amazed 는 10문장의 감탄 'What fantastic music!' 과 12문장 'far beyond her expectations' 가 준다. 두 칸을 가르는 전환점은 'But as soon as the tango started, everything changed.' 한 문장이다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "they shook her body and soul",
+     "why_tempting": "shake 가 불쾌한 동요로 읽힌다.",
+     "how_to_reject": "그 낱말은 매우 신나고 감각적이었다는 결과절에 묶인 긍정 반응이다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "a ticket to an upcoming tango concert from her friend",
+     "why_tempting": "표를 준 친구에게 고마웠을 것 같다.",
+     "how_to_reject": "친구를 향한 감사 반응은 없고 평가 대상은 모두 공연이다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "환호하는 청중이 비교 감정을 떠올린다.",
+     "how_to_reject": "환호는 청중의 반응이고 인물의 부러움이나 무관심 표현은 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2109#19",
+   "field": "design_intent",
+   "value": "앞 칸은 '나쁜 일이 생겼나'와 '걱정이 되어'로, 뒤 칸은 '긴장이 풀렸다'와 '이제 괜찮다'로 정해진다. 그 사이 늦은 이유와 상대의 사과에 끌리지 않고 인물 자신의 반응으로 두 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2109#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(나쁜 일을 걱정하며 전화함)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "Getting concerned 를 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(상대가 다가옴)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "늦은 이유 설명은 상대의 말로 표시한다."
+    },
+    {
+     "step": "바뀐 사건 뒤 인물의 반응(긴장이 풀림)을 보고 끝 감정 방향을 정한다.",
+     "on_fail": "미안해한 사람이 누구인지 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2109#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "앞 칸 worried는 5번 문장 Getting concerned와 4번 문장 something bad might have happened to him에, 뒤 칸 relieved는 13번 문장 She started to relax와 8번 문장 Thank goodness!에 대응한다.",
+     "confirmed_at": {
+      "note": "8번·14번 문장은 뒤 칸 보조 근거",
+      "sentence_index": [
+       4,
+       5,
+       13
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "이제 괜찮다가 자신 있는 사람의 말처럼 읽힌다.",
+     "how_to_reject": "선지 두 감정의 좋고 나쁨을 맞대면 처음은 걱정, 끝은 안도라 두 칸 모두 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "교통 체증 같은 나쁜 소식이 뒤에 나온다.",
+     "how_to_reject": "그것은 늦은 이유 설명이고, 선지 순서를 맞대면 걱정이 앞, 안도가 뒤다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "사과와 감사가 그대로 옮겨져 보인다.",
+     "how_to_reject": "미안해한 사람은 상대방이라 감정의 임자가 바뀌었다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "반가운 순간이 놀라움으로 읽힌다.",
+     "how_to_reject": "처음은 걱정이라 지루함이 아니고 끝도 놀람이 아니라 안도다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2206#19",
+   "field": "design_intent",
+   "value": "앞에 '시간을 아낀다'는 긍정 판단과 '도움이 될지 확신이 없다'는 유보를 섞었다. 앞 심경을 정하는 것은 편익 계산이 아니라 인물의 자문과 확신 없음이므로, 그 반응 표현으로 처음 감정을 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2206#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(궁금해함·확신 없음)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "시간 절약 판단과 효과에 대한 의심을 나눠 적는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(걱정이 사라짐)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "concerns went away 를 경계로 둔다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(훨씬 편하다·미소)을 보고 끝 감정 방향과 강도를 정한다.",
+     "on_fail": "with a smile 의 강도를 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2206#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "앞 칸 — wasn’t sure if it would be as helpful as meeting her counselor in person 이라는 유보 진술이 선지 doubtful → satisfied 의 앞 칸 doubtful 에 붙고, 1번 문장의 자문 발화가 그것을 되풀이한다. 뒤 칸 — 전환점 Once the session began, however, her concerns went away 와 마지막 문장 she told him with a smile, I’ll definitely see you online again 이 satisfied 에 붙는다.",
+     "confirmed_at": {
+      "note": "4번 문장 her concerns went away 가 전환점이고, 7번 문장의 with a smile 이라는 동반 표현이 뒤 칸의 부호를 굳힌다",
+      "sentence_index": [
+       4,
+       7
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "온라인 상담 상황이 후회를 떠올린다.",
+     "how_to_reject": "처음 장면에 후회 표현은 없고 유보뿐이며 끝도 혼란이 아니라 편안함이다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "시간을 아낀다는 판단이 확신처럼 읽힌다.",
+     "how_to_reject": "확신의 대상은 시간 절약이고 효과에는 확신이 없었으며 끝 칸도 미소와 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "She actually started thinking that it was much more convenient",
+     "why_tempting": "끝 칸이 긍정이라 방향이 맞다.",
+     "how_to_reject": "처음 칸 지루함은 근거가 없고 끝 칸 설렘은 미소보다 강도가 크다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "변화가 있는 쌍이라 형태가 그럴듯하다.",
+     "how_to_reject": "선지 두 감정의 좋고 나쁨을 맞대면 처음은 확신 없음, 끝은 걱정이 사라짐이라 정확히 뒤집혔다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2209#19",
+   "field": "design_intent",
+   "value": "앞 심경의 근거가 부상 당시 회상과 섞여 있다. 회상 속 '선수 생활이 끝났다'를 그대로 옮기지 않고, 지금 시점의 '얼어붙음·뛸 수 있을지 확신 없음'과 전환 뒤 '돌아왔다'로 두 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2209#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면의 현재 반응(얼어붙음·확신 없음)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "과거완료 회상은 따로 표시해 둔다."
+    },
+    {
+     "step": "사건이 바뀐 지점(However, 팬들의 환호)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "환호가 전환 뒤에 있음을 확인한다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(슛 성공·내가 돌아왔다고 외침)을 보고 끝 감정 방향과 강도를 정한다.",
+     "on_fail": "외침의 강도를 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2209#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "앞 칸 — 신체 반응 froze 와 2번 문장 He was not sure if he could play as well as before 가 선지 anxious → confident 의 앞 칸 anxious 에 붙는다. 뒤 칸 — 전환점 However, upon hearing his fans’ wild cheers 뒤의 he felt his body coming alive 와 마지막 인용 I’m back! I got this 가 confident 에 붙는다.",
+     "confirmed_at": {
+      "note": "5번 문장 However 가 전환점이고, 7~8번 문장 The first five shots ... went in the basket 과 인용이 뒤 칸을 능력에 대한 확신으로 좁힌다",
+      "sentence_index": [
+       5,
+       8
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "회상 속 강한 부정 인용이 있다.",
+     "how_to_reject": "선지 끝 감정의 좋고 나쁨을 맞대면 끝 반응은 돌아왔다는 외침이라 부정과 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "upon hearing his fans’ wild cheers",
+     "why_tempting": "팬들의 환호를 앞으로 당겨 읽는다.",
+     "how_to_reject": "환호는 전환 뒤에 나와, 처음 칸에 놓으면 차례가 어긋난다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "얼어붙음을 조바심으로 읽을 수 있다.",
+     "how_to_reject": "얼어붙음은 뛸 수 있을지 확신 없음으로 풀리고 끝 칸 차분함도 외침과 맞지 않는다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "복귀 경기는 의욕으로 시작한다는 상식이 있다.",
+     "how_to_reject": "처음 반응은 얼어붙음이고 끝도 슛이 연달아 들어가 부끄러움과 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2306#19",
+   "field": "design_intent",
+   "value": "출발 때 '걱정하며 한숨'과 도착 후 감탄을 나란히 두되, 사이에 '포기하려던 참'이라는 두 번째 하강을 끼워 넣었다. 중간에서 멈추지 않고 마지막 직접 인용까지 읽어 끝 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2306#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(걱정하며 한숨)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "sighed with concern 을 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(아직 해가 남아 있음)을 찾고, 두 번째 하강은 전환 앞에 둔다.",
+     "on_fail": "about to give up 뒤 문장을 경계로 둔다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(너무 아름답다·기대보다 낫다)을 보고 끝 감정 방향을 정한다.",
+     "on_fail": "마지막 인용을 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2306#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "앞 칸 — sighed with concern 의 신체 반응과 감정어가 선지 worried → delighted 의 앞 칸 worried 에 붙는다. 뒤 칸 — 전환점 Just then she saw the setting sun 뒤의 직접 인용 The glow of the sun is so beautiful. It’s even better than I expected 가 뒤 칸 delighted 에 붙는다. 두 칸이 각각 다른 문장에서 확정된다.",
+     "confirmed_at": {
+      "note": "6번 문장 She was about to give up 은 두 번째 하강이라 여기서 멈추면 뒤 칸을 부정으로 잡는다. 뒤 칸을 정하는 것은 7번 문장 Just then 과 8번 문장 인용이다",
+      "sentence_index": [
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "was moving slowly toward the ocean cliffs",
+     "why_tempting": "천천히 움직이는 차가 지루함처럼 보인다.",
+     "how_to_reject": "처음 반응은 걱정이라고 직접 적혀 있고 지루함 표현은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Just then she saw the setting sun and it still shone brightly in the sky.",
+     "why_tempting": "포기 직전 해를 보는 안도가 있다.",
+     "how_to_reject": "안도는 전환 뒤 감정이라 처음 칸에 둘 수 없고, 끝 칸 짜증도 아름답다와 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "결말이 밝아 긍정어가 든 쌍이 눈에 띈다.",
+     "how_to_reject": "선지 두 감정의 좋고 나쁨을 맞대면 처음은 걱정, 끝은 감탄이라 정확히 뒤집혔다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "처음 칸이 부정이라 방향은 맞다.",
+     "how_to_reject": "걱정의 원인은 차 막힘이라 후회가 아니고 끝 칸 우울도 기대 이상과 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2309#19",
+   "field": "design_intent",
+   "value": "아이와 어른 두 사람의 감정이 한 문단에 섞여 있고 아이에게도 '자랑스럽게'가 붙어 있다. 발문이 지목한 어른의 반응 표현만 골라 처음 궁금함과 끝 기쁨을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2309#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "감정의 임자가 누구인지 정하고 그 인물이 주어인 문장만 표시한다.",
+     "on_fail": "He 가 주어인 문장과 She 가 주어인 문장을 나눈다."
+    },
+    {
+     "step": "처음 장면 반응(궁금해하며 흥미롭게 봄)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "wondering 과 with interest 를 근거로 삼는다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(그림을 좋아하며 꼭 안아 줌)을 보고 끝 감정 방향을 정한다.",
+     "on_fail": "joy and happiness 문장을 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2309#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "앞 칸 — wondering why she was calling him 과 6번 문장 Nathan asked with interest 가 선지 curious → delighted 의 앞 칸 curious 에 붙는다. 뒤 칸 — 전환점 Taking a closer look, Nathan recognized that it was his face 뒤의 감정어 Filled with joy and happiness 와 동작 gave her a big hug 가 delighted 에 붙는다.",
+     "confirmed_at": {
+      "note": "11번 문장 She held her artwork up proudly 의 proudly 는 Jenny 의 것이라 근거가 아니다. 뒤 칸을 정하는 것은 15번 문장 Filled with joy and happiness 다",
+      "sentence_index": [
+       12,
+       15
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "부정에서 긍정으로 가는 흔한 형태다.",
+     "how_to_reject": "처음 장면에 슬픔 표현은 없고 궁금함과 흥미뿐이다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "대답 없이 그리는 장면이 답답함으로 읽힌다.",
+     "how_to_reject": "그 문장의 주어는 아이이고 어른에게 붙은 말은 궁금함이라 임자가 바뀌었다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "She just kept drawing without reply.",
+     "why_tempting": "아이의 말 없는 그리기가 걱정을 부른다.",
+     "how_to_reject": "선지 두 감정의 좋고 나쁨을 맞대면 처음은 흥미, 끝은 기쁨이라 두려움과 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "처음 칸 기대가 흥미와 가깝다.",
+     "how_to_reject": "처음은 기대가 아니라 궁금함이고 끝 칸 실망은 그림을 좋아했다는 반응과 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2406#19",
+   "field": "design_intent",
+   "value": "앞 칸은 서성임과 '깊이 걱정했다'가 겹치고, 뒤 칸은 '마음이 놓였다'가 직접 나온다. 좋은 소식과 비싼 엔진 소문이 강도를 부풀린 선지의 재료라서, 반응 표현의 방향과 강도를 함께 맞추는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2406#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(서성임·깊이 걱정)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "deeply concerned 를 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(정비사의 좋은 소식)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "엔진 교체 소문은 전환 앞 걱정 재료로 둔다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(비용이 훨씬 적어 마음이 놓임)을 보고 끝 감정 방향과 강도를 정한다.",
+     "on_fail": "at ease 의 강도를 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2406#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "앞 칸 worried는 2번 문장 deeply concerned와 1번 문장 walked back and forth에, 뒤 칸 relieved는 9번 문장 she felt at ease, knowing she could easily afford it에 대응한다. 걱정의 대상(비용)과 안도의 이유(감당 가능한 비용)가 같은 축이라 변화가 한 사건으로 이어진다.",
+     "confirmed_at": {
+      "note": "전환점은 5번·8번 문장",
+      "sentence_index": [
+       2,
+       9
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "비싼 엔진 정보가 공포로 이어진다.",
+     "how_to_reject": "선지 두 감정의 좋고 나쁨을 맞대면 처음은 걱정, 끝은 안도라 두 칸 모두 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "좋은 소식의 밝은 말투가 흥분으로 부풀려진다.",
+     "how_to_reject": "끝 반응은 마음이 놓인 안도라 흥분과 강도가 다르고, 처음 서성임도 지루함이 아니다."
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "서성임을 들뜸으로, 비용 소문을 뒤의 두려움으로 읽는다.",
+     "how_to_reject": "선지 감정 순서를 맞대면 걱정은 전환 앞, 안도가 뒤라 차례가 거꾸로다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "기대보다 적다를 실망으로 읽을 수 있다.",
+     "how_to_reject": "기대보다 적은 것은 비용이라 안도의 이유다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2506#19",
+   "field": "design_intent",
+   "value": "누나의 개입을 전환점으로 삼되 전환 부사를 두지 않고, 마지막 대사를 감사로 읽을지 부러움·부끄러움으로 읽을지에서 갈리게 했다. 사건 흐름으로 경계를 찾고 마지막 반응 표현으로 끝 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2506#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(어디서 시작할지 모름·불가능하다고 외침)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "This is impossible! 을 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(누나가 들어와 생각을 줌)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "전환 부사가 없으니 인물 등장으로 경계를 잡는다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(고마워·최고의 누나)을 보고 끝 감정 방향을 정한다.",
+     "on_fail": "Thank you 가 같은 대사 안에 있음을 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2506#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ①의 앞 항 'frustrated' 는 1문장 'desperately turning the pages of his science book', 2문장 'he had no idea where to start', 3문장 'he closed his book, hit the table, and shouted, “This is impossible!”' 이 준다 — 책상을 치는 신체 반응과 '불가능하다' 는 외침이 두려움이 아니라 막힘·좌절을 가리킨다. 전환점은 4문장 'His sister, Amelia, drawn by the noise, came into his room.' 부터 7문장의 제안까지이고, 뒤 항 'grateful' 은 9문장의 대사 'Thank you. You are the best sister ever!' 가 직접 준다 — 감탄의 대상이 자기 성취가 아니라 누나이고 인사말이 감사이므로 뒤 칸이 thrilled 나 indifferent 로 대체되지 않는다. 곧 'frustrated → grateful' 의 두 항이 각각 3문장과 9문장에 실려 있다.",
+     "confirmed_at": {
+      "note": "전환 부사가 없어 앞뒤 경계를 사건(누나의 등장)으로 잡아야 한다. 마지막 대사에 감탄부호가 셋이라 강도만 보면 ③의 thrilled 쪽으로 끌린다.",
+      "sentence_index": [
+       3,
+       9
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "최고의 누나라는 말이 부러움처럼 들린다.",
+     "how_to_reject": "같은 대사에 고맙다가 있어 감탄이 아니라 감사 인사다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "your idea is fantastic! Thank you. You are the best sister ever!",
+     "why_tempting": "끝 칸 들뜸이 감탄부호와 맞다.",
+     "how_to_reject": "처음 반응은 불가능하다는 막힘이라 희망과 다르다."
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Timothy explained his situation and Amelia immediately had a solution.",
+     "why_tempting": "격려받음이 지문 어딘가에 있다.",
+     "how_to_reject": "격려는 누나가 들어온 뒤 일이라 처음 칸에 놓으면 차례가 어긋난다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "he closed his book, hit the table, and shouted",
+     "why_tempting": "책상을 치고 외치는 장면이 두려움처럼 보인다.",
+     "how_to_reject": "외친 말은 막힘·좌절이고 끝의 감탄부호도 무심함과 어긋난다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2509#19",
+   "field": "design_intent",
+   "value": "보통은 실망스러운 항공편 지연을 전환점에 두고, 바로 뒤 '마침내 마음이 놓였다'로 뒤집는다. 사건의 통념이 아니라 인물의 반응 문장으로 처음 다급함과 끝 안도를 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2509#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(혼란스러운 아침·시계를 연신 봄·서둘러 뜀)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "intense rush 를 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(항공편 지연)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "지연 소식 바로 뒤 문장을 반드시 읽는다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(깊은 한숨·마음이 놓임)을 보고 끝 감정 방향을 정한다.",
+     "on_fail": "한 시간 여유가 생겼다는 이유를 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2509#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "she would have time to relax and browse the airport shops",
+     "why_tempting": "끝 칸 기쁨이 상점 구경과 어울린다.",
+     "how_to_reject": "선지 처음 감정의 좋고 나쁨을 맞대면 처음은 혼란과 다급함이라 차분함과 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "Letting out a deep sigh, she finally felt at ease.",
+     "why_tempting": "쉴 수 있다를 무심함으로 읽는다.",
+     "how_to_reject": "여유가 생긴 이유가 적혀 있어 편안함이지 무관심이 아니다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③의 앞 항 'anxious' 는 1문장 'The whole morning had been chaotic', 4문장 'Sophie kept glancing at her watch', 5문장 'Worried that she could not get to the boarding gate in time' 이 준다. 전환점은 6문장의 안내 방송 'her flight had been “delayed.”' 이고, 뒤 항 'relieved' 는 7문장 'Letting out a deep sigh, she finally felt at ease' 의 한숨과 'at ease' 가 준다. 지연 소식이 여기서는 실망이 아니라 안도로 이어지므로 'anxious → relieved' 가 두 항 모두 맞는다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "she heard an announcement saying that her flight had been",
+     "why_tempting": "지연되면 실망한다는 통념이 있다.",
+     "how_to_reject": "지연 바로 뒤 문장이 마음이 놓였다고 해 지연은 안도의 계기다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "With an unexpected hour to spare, she would have time to relax",
+     "why_tempting": "끝 칸 만족이 여유로운 구경과 맞다.",
+     "how_to_reject": "처음은 시계를 보며 서두르는 다급함이라 다른 감정이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2606#19",
+   "field": "design_intent",
+   "value": "포기 직전에 입질을 넣어 앞 다섯 문장만 읽으면 낙담으로 끝나게 했고, 전환 문장의 tense 를 사람의 긴장으로 읽으면 불안 쪽 선지에 닿게 했다. 전환 뒤 반응까지 읽어 끝 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2606#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(한 마리도 못 잡음·한숨·꿈이 흐려짐)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "but 뒤 문장을 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(낚싯줄이 팽팽해짐)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "tense 의 주어가 무엇인지 확인한다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(신나게 붙잡음·눈이 커지고 심장이 뜀)을 보고 끝 감정 방향과 강도를 정한다.",
+     "on_fail": "마지막 큰 미소까지 읽는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2606#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ①의 앞 항 'disappointed' 는 3문장 'With a deep sigh', 4문장 'Her dream of catching a big fish was fading', 5문장 'I can’t believe I haven’t caught a fish yet' 이 준다. 전환점은 6문장 'the fishing line suddenly became tense' 이고, 뒤 항 'thrilled' 는 7문장 'Jessie excitedly held onto the fishing pole' 와 8문장 'Her eyes widened and her heart began to beat faster with excitement' 라는 신체 반응이 준다 — 'disappointed → thrilled' 의 뒤 항이 ⑤ 의 pleased 가 아닌 근거가 이 강도다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "With a deep sigh, Jessie pulled out the line",
+     "why_tempting": "앞 다섯 문장이 낙담으로 끝난다.",
+     "how_to_reject": "전환 뒤 심장 박동과 큰 미소가 있어 끝 감정은 낙담이 아니다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "the fishing line suddenly became tense",
+     "why_tempting": "tense 가 사람의 긴장처럼 보인다.",
+     "how_to_reject": "tense 의 주어는 낚싯줄이고 인물은 신나게 붙잡는다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "The shoreline was known for having the best fishing spots on the lake.",
+     "why_tempting": "좋은 낚시터를 기대에 찬 출발로 읽는다.",
+     "how_to_reject": "선지 두 감정의 좋고 나쁨을 맞대면 처음은 낙담, 끝은 들뜸이라 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "this was the biggest fish she had ever caught!",
+     "why_tempting": "끝 칸 흡족함이 결말과 어울린다.",
+     "how_to_reject": "처음에 안도할 사건이 없고, 끝 반응도 흡족함보다 강한 들뜸이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2609#19",
+   "field": "design_intent",
+   "value": "전환 부사 없이 교수의 칭찬 대사를 전환점으로 삼고, 첫 동사 shook 을 분노의 떨림으로도 읽히게 골랐다. 떨림의 원인을 뒤 반응(땀 젖은 손·혹평받을까)으로 정하고 끝 감탄으로 끝 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2609#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(떨림·서성임·땀 젖은 손·혹평 걱정)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "What if 자문을 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(교수의 칭찬)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "전환 부사가 없으니 대사 내용으로 경계를 잡는다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(환하게 웃으며 최고의 날이라 외침)을 보고 끝 감정 방향과 강도를 정한다.",
+     "on_fail": "마지막 문장을 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2609#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "shook 을 화나서 떠는 것으로 읽는다.",
+     "how_to_reject": "서성임과 땀 젖은 손이 떨림의 원인을 두려움으로 못박는다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "교수 호출을 혼날 일로 읽는다.",
+     "how_to_reject": "선지 끝 감정의 좋고 나쁨을 맞대면 끝은 최고의 날이라는 긍정이다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③의 앞 항 'nervous' 는 1문장 'Sierra shook as she walked back and forth', 3문장 'What if she thinks my paintings are horrible?', 4문장 'sweating hand' 라는 신체 반응이 준다. 전환점은 5문장의 교수 대사 'your paintings were amazing and so unique!' 이고, 뒤 항 'delighted' 는 6문장 'Sierra smiled brightly as she exclaimed' 와 'This is the best day ever!' 가 준다. 곧 'nervous → delighted' 의 두 항이 교수의 말 앞뒤로 갈린다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "끝 칸 놀람이 뜻밖의 칭찬과 맞다.",
+     "how_to_reject": "처음은 혹평을 걱정하는 상태라 안도와 다르다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Sierra’s sweating hand turned the door handle",
+     "why_tempting": "들뜬 감탄을 앞으로 옮긴다.",
+     "how_to_reject": "선지 감정 순서를 맞대면 떨림이 앞, 들뜬 감탄이 끝이라 차례가 거꾸로다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2706#19",
+   "field": "design_intent",
+   "value": "'졸리기 시작할 즈음' 하나로 앞뒤를 가르되, 앞 심경을 화남·초조로도 읽히는 무료함(시계를 보고 멍하니 창밖을 봄)으로 깔았다. 행동 묘사에서 처음 감정을, 산을 본 반응에서 끝 감정을 정하는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2706#19",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "처음 장면 반응(가기 싫음·시계 확인·멍하니 창밖)을 보고 처음 감정의 좋고 나쁨을 정한다.",
+     "on_fail": "시계 뒤 이어지는 동작을 근거로 삼는다."
+    },
+    {
+     "step": "사건이 바뀐 지점(졸릴 즈음 산이 펼쳐짐)을 찾고 앞뒤를 나눈다.",
+     "on_fail": "Just as 문장을 경계로 둔다."
+    },
+    {
+     "step": "바뀐 사건 뒤 반응(입이 벌어짐·자연이 얼마나 놀라운지)을 보고 끝 감정 방향을 정한다.",
+     "on_fail": "마지막 두 문장을 기준으로 삼는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "M2706#19",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ①의 앞 항 'bored' 는 2문장 'he went because he had nothing better to do' 와 3문장의 'checked his watch'·'blankly looked out the window' 가 준다(할 일이 없어 따라감 + 멍한 시선). 전환점은 5문장 'the monorail rose above the clouds' 이고, 뒤 항 'amazed' 는 6문장의 신체 반응 'He opened his mouth' 와 7문장 'couldn’t believe how marvelous nature could be' 가 준다. 곧 'bored → amazed' 의 두 항이 전환점 앞뒤 문장에 각각 실려 있다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "all he saw was grey for what felt like forever",
+     "why_tempting": "가기 싫음을 반감으로, 회색 시야를 낙담으로 읽는다.",
+     "how_to_reject": "선지 끝 감정의 좋고 나쁨을 맞대면 끝은 아름다운 산에 감탄하는 긍정이다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "Clouds surrounded the monorail, so all he saw was grey",
+     "why_tempting": "구름 속 장면이 불안하고 친구가 부러움 대상처럼 보인다.",
+     "how_to_reject": "친구는 다시 나오지 않고 회색 시야 뒤 반응은 졸림이다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "Mark’s friends had invited him to Sky National Park",
+     "why_tempting": "초대받으면 신나고 모노레일은 무섭다는 통념이 있다.",
+     "how_to_reject": "처음 반응은 가기 싫음으로 못박혀 있고 끝은 감탄이다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "He checked his watch as the monorail departed",
+     "why_tempting": "끝 칸 흡족함이 맞고 시계 확인이 초조처럼 보인다.",
+     "how_to_reject": "시계 뒤 동작은 멍하니 보기와 졸림이라 초조가 아니라 무료함이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  },
+  {
+   "item_id": "type-report:R-MOOD",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "한 성분 바꾸기",
+     "count": 36,
+     "signature": "두 감정 중 하나는 맞히고 다른 하나의 임자나 강도를 바꾼다. 감정의 임자와 반응 표현의 세기를 칸마다 따로 맞대면 걸린다."
+    },
+    {
+     "trap": "지문 밖에서 끌어오기",
+     "count": 27,
+     "signature": "상황에 흔히 붙는 감정 통념(지연은 실망, 외동은 외롭다)을 얹는다. 인물의 반응 표현을 찾으면 그런 감정이 없다."
+    },
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 19,
+     "signature": "한숨·떨림·tense 같은 낱말의 겉뜻으로 감정을 정하게 한다. 바로 뒤 반응 표현이 그 낱말의 방향을 정한다."
+    },
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 19,
+     "signature": "처음이나 끝 감정의 좋고 나쁨을 반대로 놓는다. 선지 두 감정의 좋고 나쁨이 지문 방향과 같은 쪽인지 맞대면 걸린다."
+    },
+    {
+     "trap": "차례 거꾸로 놓기",
+     "count": 9,
+     "signature": "지문에 있는 두 감정을 순서만 바꿔 놓는다. 선지 감정 순서가 지문 처음·끝 차례와 같은지 보면 걸린다."
+    },
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 2,
+     "signature": "전환 앞 구간에서 읽기를 멈추고 그 감정을 끝 감정으로 삼는다. 바뀐 사건 뒤 반응까지 읽어야 걸린다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-MOOD"
+  }
+ ]
+}

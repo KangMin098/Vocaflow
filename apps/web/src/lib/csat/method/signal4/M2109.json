@@ -1,0 +1,142 @@
+{
+ "M2109#18": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2109#19": {
+  "anchor_k": 12,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2109#20": {
+  "anchor_k": 3,
+  "marker": "need",
+  "signal": "판단·요청 표현"
+ },
+ "M2109#21": {
+  "anchor_k": 7,
+  "marker": "not",
+  "signal": "부정어"
+ },
+ "M2109#22": {
+  "anchor_k": 6,
+  "marker": "cultural",
+  "signal": "되풀이"
+ },
+ "M2109#23": {
+  "anchor_k": 3,
+  "marker": "individual",
+  "signal": "되풀이"
+ },
+ "M2109#24": {
+  "anchor_k": 7,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "M2109#25": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2109#26": {
+  "anchor_k": 9,
+  "marker": "thames",
+  "signal": "되풀이"
+ },
+ "M2109#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2109#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2109#29": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2109#30": {
+  "anchor_k": 8,
+  "marker": "however",
+  "signal": "대조·전환"
+ },
+ "M2109#31": {
+  "anchor_k": 4,
+  "marker": "not",
+  "signal": "부정어"
+ },
+ "M2109#32": {
+  "anchor_k": 6,
+  "marker": "because",
+  "signal": "연결어"
+ },
+ "M2109#33": {
+  "anchor_k": 5,
+  "marker": "not",
+  "signal": "부정어"
+ },
+ "M2109#34": {
+  "anchor_k": 10,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "M2109#35": {
+  "anchor_k": 6,
+  "marker": "that",
+  "signal": "지시어"
+ },
+ "M2109#36": {
+  "anchor_k": 3,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2109#37": {
+  "anchor_k": 4,
+  "marker": "they",
+  "signal": "지시어"
+ },
+ "M2109#38": {
+  "anchor_k": 4,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "M2109#39": {
+  "anchor_k": 5,
+  "marker": "it",
+  "signal": "지시어"
+ },
+ "M2109#40": {
+  "anchor_k": 2,
+  "marker": "values",
+  "signal": "되풀이"
+ },
+ "M2109#41": {
+  "anchor_k": 8,
+  "marker": "author",
+  "signal": "되풀이"
+ },
+ "M2109#42": {
+  "anchor_k": 5,
+  "marker": "not",
+  "signal": "부정어"
+ },
+ "M2109#43": {
+  "anchor_k": 8,
+  "marker": "she",
+  "signal": "지시어"
+ },
+ "M2109#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "M2109#45": {
+  "anchor_k": 26,
+  "marker": "",
+  "signal": "없음"
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "reviewed_sha": "fdbb0d436",
+  "sampled": ["M2309#18", "M2309#21", "M2309#29", "M2309#32", "M2309#40", "M2309#43"],
+  "scores": { "M2309#18": 15, "M2309#21": 16, "M2309#29": 16, "M2309#32": 10, "M2309#40": 16, "M2309#43": 16 },
+  "mean": 14.83,
+  "min": 10,
+  "causes": {
+    "lure_trap_name_ending": 0,
+    "yeoreobun_2nd_sentence_or_2nd_cue_head": 3,
+    "open_leak": 1
+  },
+  "pass": false,
+  "problems": [
+    "#32 open leak: 2nd cue answer '팬덤의 즐거움. 스타는 출발점일 뿐이에요.' tells answer direction (away from star) before reading; removes choices 1·2·5 and points to ④. Capped 10.",
+    "#18 open: '어디 와 달라, 뭘 맡아 달라… 기다려도 나오지 않아요' + '부탁하는 말이 끝내 없으면' pre-announces that no request exists — eliminates request-type choices (1·5) in the open. Borderline, not counted as leak, -1.",
+    "여러분 heading 2nd cue: #19, #37, #43 (3 items, at limit, not over). But a new uniform template replaced it: 2nd cue first sentence ending '…, 여러분? //' in #18, #24, #32, #34, #35, #36, #38, #39, #45 (9 items) — same slot, moved to tail; reads mechanical.",
+    "Mild open direction hints (not counted): #34 '패턴을 더 잘 찾으라는 거겠지 — 꼭 그렇진 않아요', #36 'Then… 시간 말이 먼저는 아니에요', #44 '이름이 가까이 있다고 you 가 정해지진 않아요' (pre-rejects lure 3).",
+    "#21 open 2nd cue inserts '음악을 알고리즘이 골라 줄 때, 여러분은 어떤 느낌이 들어요?' after the 답 line — reads as checkbox insertion; #40 open same pattern ('디자이너에게 필요한 능력, 여러분은 무엇이라고 생각해요?').",
+    "Lure endings: whole file zero trap-name one-liner endings; ends are option-specific. Facts in sampled items match input.json (answers #18=3, #21=1, #29=2, #32=4, #40=1, #43 D-C-B)."
+  ]
+}

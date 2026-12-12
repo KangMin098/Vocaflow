@@ -38,6 +38,9 @@ import type { TtsAdapter } from '@/lib/csat/lecture/tts'
 import type { PublicBundle } from '@/lib/csat/bundles/model'
 import { BundleFlow } from '../BundleFlow'
 import { TransferItem } from '../BundleSteps'
+// 서버가 실제로 싣는 자료 — 판단 전 조각(publicBundleOf)과 공개 뒤 원장 묶음(reveal 응답)
+import { criteriaSliceOf } from '@/lib/csat/method/ledger'
+import { lureBundleOf } from '@/lib/csat/method/reveal-ledger'
 import { solidEvidence } from '../bundle-api'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -46,6 +49,7 @@ const BUNDLE: PublicBundle = {
   id: 'purpose-01',
   title: '글의 목적 — 배경과 용건 가르기',
   typeId: 'R-PURPOSE',
+  criteria: criteriaSliceOf('R-PURPOSE'),
   relationLabel: '글의 목적',
   task: { prompt: '이 유형이 재는 관계는 무엇일까요?', options: ['가장 자세한 사실', '배경과 새로 요구하는 문장을 가른다', '마지막 문단 요약'] },
   items: [
@@ -99,7 +103,7 @@ function server(url: string, init?: RequestInit): Response {
   if (u.pathname.endsWith('/reveal') && u.searchParams.get('part') === 'contrast') return ok({ contrast: CONTRAST })
   if (u.pathname.endsWith('/reveal')) {
     const id = BUNDLE.items.find((x) => x.slug === u.searchParams.get('item'))!.id
-    return ok({ reveal: NOTES[id] })
+    return ok({ reveal: { ...NOTES[id], ledger: lureBundleOf('R-PURPOSE') } })
   }
   if (u.pathname.endsWith('/lecture')) return ok({ fragment: FRAG[u.searchParams.get('kind')!] })
   return new Response('{}', { status: 404 })
@@ -142,6 +146,12 @@ const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0))
 async function until(id: string) {
   for (let i = 0; i < 60; i += 1) {
     if (q(id)) return q(id)!
+    // 판단 전 걸음(PROCESS_V2 · LedgerProcess)이 선지를 잠갔으면 키보드로 「걸음 건너뛰고 선지 열기」 — 걸음 흐름 자체는 ledger-process.test 가 본다
+    if (id.startsWith('judge-') && q('ledger-skip')) {
+      const skip = q('ledger-skip')!
+      skip.focus()
+      await act(async () => { skip.click() })
+    }
     await flush()
   }
   throw new Error(`안 보임: ${id} (지금 장면 ${q('bundle-flow')?.dataset.stage})`)
@@ -151,7 +161,8 @@ async function press(id: string) {
   const el = await until(id)
   expect(['BUTTON', 'A']).toContain(el.tagName)
   expect((el as HTMLButtonElement).disabled ?? false).toBe(false)
-  expect(Number(el.getAttribute("tabindex") ?? 0)).toBeGreaterThanOrEqual(0)
+  // 단추 묶음(roving · data-roving)의 칸은 Tab 한 자리 + 화살표로 닿는다 — 그 밖은 저마다 Tab 자리여야 한다
+  if (!el.closest('[data-roving]')) expect(Number(el.getAttribute("tabindex") ?? 0)).toBeGreaterThanOrEqual(0)
   el.focus()
   expect(document.activeElement).toBe(el)
   await act(async () => {
@@ -168,10 +179,26 @@ async function toFirstItem() {
   await press('bundle-start')
   await until('bundle-item-0')
 }
+/** 선지 · 확신은 라디오 묶음 — Tab 으로 묶음의 정지점(하나뿐) 에 들어가 화살표로 옮겨 고른다 */
+async function choose(id: string) {
+  const target = await until(id)
+  const group = target.closest('[role="radiogroup"]')!
+  const stops = [...group.querySelectorAll<HTMLElement>('[role="radio"]')].filter((r) => r.tabIndex === 0)
+  expect(stops).toHaveLength(1)
+  stops[0].focus()
+  const key = async (k: string) => {
+    await act(async () => { document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })) })
+  }
+  await key('Home')
+  for (let i = 0; i < 5 && document.activeElement !== target; i++) await key('ArrowDown')
+  expect(document.activeElement).toBe(target)
+  expect(target.getAttribute('aria-checked')).toBe('true')
+  await flush()
+}
 async function judge(choice: number, sentence: number, confidence: 'sure' | 'unsure' | 'guess' | null) {
-  await press(`judge-choice-${choice}`)
+  await choose(`judge-choice-${choice}`)
   await press(`judge-sentence-${sentence}`)
-  if (confidence) await press(`judge-confidence-${confidence}`)
+  if (confidence) await choose(`judge-confidence-${confidence}`)
   await press('judge-submit')
 }
 /** 같이 가는 강의를 끝까지 — 멈춤 둘(고르기 · 짚기)에 답하며 */
@@ -209,28 +236,30 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
 
     // 문항 1 끝 — 가져갈 한 줄: 보여 주지 않고 채운다. 틀린 조각은 되돌아오고 자막이 왜 아닌지 말한다(정오 색 · 벌점 없음)
     await until('bundle-take')
-    expect(q('bundle-take-line')!.textContent).not.toContain('시키는 일')
+    expect(q('bundle-take-line')!.textContent).not.toContain('바라는 일')
     expect(q('bundle-take-next')).toBeNull()
     await press('bundle-take-piece-많이 나온 일')
-    expect(q('bundle-take-scene')!.textContent).toContain('새로 일어날 일이 아니에요')
+    expect(q('bundle-take-scene')!.textContent).toContain('바라는 일이 아니에요')
     expect(q('bundle-take-piece-많이 나온 일')!.hasAttribute('disabled')).toBe(false)
-    await press('bundle-take-piece-시키는 일')
-    await press('bundle-take-piece-목적어')
+    await press('bundle-take-piece-바라는 일')
+    await press('bundle-take-piece-시키는 행동')
     expect(q('bundle-take')!.dataset.done).toBe('true')
-    expect(q('bundle-take-line')!.textContent).toBe('이미 일어난 일은 배경, 시키는 일이 목적. 선지에서는 동사 하나, 목적어 하나.')
+    expect(q('bundle-take-line')!.textContent).toBe('글쓴이가 받는 이에게 바라는 일이 목적. 이미 된 일을 걸러 내고 시키는 행동을 잡는다.')
     // 채운 뒤 자막이 한 줄을 글자 그대로 · 세 층(맞힌 길이라 「내가 걸린 곳」 없음) + 「단,」
-    expect(q('bundle-take-scene')!.querySelector('figcaption')!.textContent).toContain('이미 일어난 일은 배경, 시키는 일이 목적. 선지에서는 동사 하나, 목적어 하나.')
+    expect(q('bundle-take-scene')!.querySelector('figcaption')!.textContent).toContain('글쓴이가 받는 이에게 바라는 일이 목적. 이미 된 일을 걸러 내고 시키는 행동을 잡는다.')
     expect(q('bundle-take-cases')!.textContent).toContain('학교의 결정은 배경이다')
     expect(q('bundle-take-cases')!.querySelector('[data-k="trap"]')).toBeNull()
     expect(q('bundle-take-cases')!.querySelector('[data-k="but"]')).not.toBeNull()
+    // 네 번째 줄 — 오답은 이 물음으로(원장 ask)
+    expect(q('bundle-take-cases')!.querySelector('[data-k="ask"]')!.textContent).toContain('선지 동사가 글쓴이가 부탁한 동사와 같은가?')
     await press('bundle-take-save')
-    expect(store.formulas[0]).toMatchObject({ text: '이미 일어난 일은 배경, 시키는 일이 목적. 선지에서는 동사 하나, 목적어 하나.', type: 'R-PURPOSE', sources: ['2026#18'], cases: { '2026#18': '학교의 결정은 배경이다' } })
+    expect(store.formulas[0]).toMatchObject({ text: '글쓴이가 받는 이에게 바라는 일이 목적. 이미 된 일을 걸러 내고 시키는 행동을 잡는다.', type: 'R-PURPOSE', sources: ['2026#18'], cases: { '2026#18': '학교의 결정은 배경이다' } })
     await press('bundle-take-next')
 
     // 문항 2 시작 — 여는 말이 한 줄을 다시 말하지 않고, 한 곳만 비운 같은 채우기로 먼저 떠올린다
     await until('bundle-recall')
-    expect(q('bundle-take-piece-목적어')).toBeNull()
-    await press('bundle-take-piece-시키는 일')
+    expect(q('bundle-take-piece-시키는 행동')).toBeNull()
+    await press('bundle-take-piece-바라는 일')
     await press('bundle-recall-go')
 
     // 문항 2 — ④ 를 헷갈린 채 골랐다 → 대조 길: 비튼 자리를 먼저 짚고 나서 비튼 방식 · 함정 이름
@@ -240,10 +269,14 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     await until('bundle-contrast-ask')
     expect(q('bundle-lure-how')).toBeNull()
     expect(q('bundle-contrast-map-tag-4')!.textContent).toBe('')
+    // 대조 지도 머리 — 유형 이름 · 첫 걸음 say 를 글자로(번호 · 막대만이 아니다), 정답 번호는 없다
+    expect(q('bundle-contrast-map-head')!.textContent).toContain('글의 목적')
+    expect(q('bundle-contrast-map-head')!.textContent).not.toMatch(/[①-⑤]|정답/)
+    expect(q('bundle-contrast-map-s0')!.textContent).toContain('1번째')
     await press('bundle-contrast-map-s0')
     expect(q('bundle-contrast-reveal')!.dataset.hit).toBe('true')
     expect(q('bundle-lure-how')!.textContent).toContain('주체를 뒤집었다')
-    expect(q('bundle-trap-name')!.textContent).toBe('주체 역전')
+    expect(q('bundle-trap-name')!.textContent).toBe('한 성분 바꾸기')
     // 한 번에 한 장면: 고른 오답(④) 어긋남만 크게 — 근거 · 정답 · 다른 오답은 아직 없다
     expect(q('bundle-lure-scene-4')!.dataset.size).toBe('big')
     expect(q('bundle-transform')).toBeNull()
@@ -259,9 +292,9 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     await press('bundle-next')
     // 오답을 골랐으니 「내가 걸린 곳」 이 열린다 — 같은 한 줄에 사례만 늘어난다
     await until('bundle-take')
-    await press('bundle-take-piece-시키는 일')
-    await press('bundle-take-piece-목적어')
-    expect(q('bundle-take-cases')!.querySelector('[data-k="trap"]')!.textContent).toContain('주체를 뒤집었다 (주체 역전)')
+    await press('bundle-take-piece-바라는 일')
+    await press('bundle-take-piece-시키는 행동')
+    expect(q('bundle-take-cases')!.querySelector('[data-k="trap"]')!.textContent).toContain('주체를 뒤집었다 (한 성분 바꾸기)')
     await press('bundle-take-save')
     expect(store.formulas[0]).toMatchObject({ sources: ['2026#18', 'M2609#18'], cases: { 'M2609#18': '좌석 부족은 원인이다' } })
     await press('bundle-take-next')
@@ -363,12 +396,14 @@ describe('원문 곁판', () => {
     await press('bundle-start')
     await until('bundle-item-0')
     expect(q('bundle-paper')).not.toBeNull()
+    await press('ledger-skip')
     await press('paper-pick')
-    await press('judge-choice-2')
-    await press('judge-confidence-sure')
+    await choose('judge-choice-2')
+    await choose('judge-confidence-sure')
     await press('judge-submit')
     await until('bundle-fast')
-    expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5 })
+    // 공부 문항 = 걸음 전부(§6 ①) — 걸음을 받은 시도라 숙달 미산입(scaffold)으로 보낸다
+    expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5, scaffold: true })
   })
 
   it('준비 안 된 회차가 있으면 「시험지 없이 진행」을 골라야 시작되고, 그 문항은 곁판 없이 번호 막대로 짚는다', async () => {
@@ -387,10 +422,11 @@ describe('원문 곁판', () => {
       await press('bundle-start')
       await until('bundle-item-0')
       expect(q('bundle-paper')).toBeNull()
+      await press('ledger-skip')
       expect(q('judge-hint')!.textContent).toContain('시험지 없이')
       await press('judge-sentence-5')
-      await press('judge-choice-2')
-      await press('judge-confidence-sure')
+      await choose('judge-choice-2')
+      await choose('judge-confidence-sure')
       await press('judge-submit')
       await until('bundle-fast')
       expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5 })
@@ -404,6 +440,7 @@ describe('원문 곁판', () => {
     await press('bundle-task-1')
     await press('bundle-start')
     await until('bundle-item-0')
+    await press('ledger-skip')
     expect(q('judge-paper-pick')).not.toBeNull()
     expect(q('judge-sentence-0')).toBeNull()
     // 원문이 주 영역(먼저 · 넓은 쪽), 답 · 확신이 곁
@@ -419,7 +456,7 @@ describe('전이 결과 — 실선은 서버가 판정한 근거', () => {
     document.body.appendChild(host)
     root = createRoot(host)
     act(() => root!.render(<TransferItem bundleId="purpose-01" item={BUNDLE.items[2]} onDone={() => {}} />))
-    await press('judge-choice-2')
+    await choose('judge-choice-2')
     await press('judge-sentence-3')
     await press('judge-submit')
     await until('bundle-transfer-result')

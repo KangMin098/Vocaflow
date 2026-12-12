@@ -1,0 +1,1541 @@
+{
+ "exam": "M2506",
+ "items": [
+  {
+   "id": "M2506#18",
+   "no": 18,
+   "type_id": "R-PURPOSE",
+   "stem": "다음 글의 목적으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Hello, everyone!"
+    },
+    {
+     "k": 1,
+     "text": "Welcome back to your favorite online channel, With Ethan."
+    },
+    {
+     "k": 2,
+     "text": "As always, I’m trying to make this channel a place that my followers of all ages can enjoy."
+    },
+    {
+     "k": 3,
+     "text": "Recently, in the comments section, there have been some examples of language that is inappropriate for younger viewers."
+    },
+    {
+     "k": 4,
+     "text": "Also, there have been some comments that are not relevant to this channel."
+    },
+    {
+     "k": 5,
+     "text": "These kinds of comments are unacceptable for a channel like this."
+    },
+    {
+     "k": 6,
+     "text": "I would really like to ask that all of my followers keep these things in mind so that we can all enjoy this channel."
+    },
+    {
+     "k": 7,
+     "text": "I always appreciate your time and support."
+    },
+    {
+     "k": 8,
+     "text": "Please keep watching."
+    }
+   ],
+   "choices": [
+    "새로 개설한 온라인 채널을 홍보하려고",
+    "온라인 생방송 날짜 변경을 공지하려고",
+    "부적절한 댓글을 쓰지 않도록 요청하려고",
+    "온라인 채널 구독 연령 제한을 고지하려고",
+    "온라인 구독자들의 요청 사항을 공유하려고"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2506#19",
+   "no": 19,
+   "type_id": "R-MOOD",
+   "stem": "다음 글에 드러난 Timothy의 심경 변화로 가장 적절한 것은? 적절한 것을 고르시오. [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Timothy sat at his desk, desperately turning the pages of his science book."
+    },
+    {
+     "k": 1,
+     "text": "His science project was due in a few days and he had no idea where to start."
+    },
+    {
+     "k": 2,
+     "text": "Finally, he closed his book, hit the table, and shouted, “This is impossible!”"
+    },
+    {
+     "k": 3,
+     "text": "His sister, Amelia, drawn by the noise, came into his room."
+    },
+    {
+     "k": 4,
+     "text": "“Hey, little brother, can I help?”"
+    },
+    {
+     "k": 5,
+     "text": "Timothy explained his situation and Amelia immediately had a solution."
+    },
+    {
+     "k": 6,
+     "text": "She knew that Timothy enjoyed learning about environmental issues and suggested he do a project about climate change."
+    },
+    {
+     "k": 7,
+     "text": "Timothy thought about the idea and agreed that his sister was right."
+    },
+    {
+     "k": 8,
+     "text": "“Oh, Amelia, your idea is fantastic!"
+    },
+    {
+     "k": 9,
+     "text": "Thank you."
+    },
+    {
+     "k": 10,
+     "text": "You are the best sister ever!”"
+    }
+   ],
+   "choices": [
+    "frustrated → grateful",
+    "disappointed → envious",
+    "hopeful → thrilled",
+    "encouraged → ashamed",
+    "fearful → indifferent"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2506#20",
+   "no": 20,
+   "type_id": "R-CLAIM",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "As the world seems to be increasingly affected by the ever-expanding influence of machines in general and artificial intelligence (AI) specifically, many begin to imagine, with either fear or anticipation, a future with a diminished role for human decision making."
+    },
+    {
+     "k": 1,
+     "text": "Whether it be due to the growing presence of AI assistants or the emergence of self-driving cars, the necessity of the role of humans as the decision makers would appear to be in decline."
+    },
+    {
+     "k": 2,
+     "text": "After all, our capacity for making mistakes is well documented."
+    },
+    {
+     "k": 3,
+     "text": "However, perhaps the saving grace of human determination is to be found here as well."
+    },
+    {
+     "k": 4,
+     "text": "Little evidence exists that suggests modern AI’s infallibility or predicts it in the future."
+    },
+    {
+     "k": 5,
+     "text": "It is crucial that, in light of humanity’s acceptance of our own fallibility, we utilize our capacity to overcome such failures to position ourselves as the overseers of AI’s own growth and applications for the foreseeable future."
+    }
+   ],
+   "choices": [
+    "인간은 AI의 발전 가능성과 불안정성을 동시에 고려해야 한다.",
+    "인간은 창의력을 향상시키기 위해 AI에 의존하지 말아야 한다.",
+    "실수를 보완하기 위해 인간은 AI의 활용 방안을 모색해야 한다.",
+    "AI에 대한 학습을 통해 인간은 미래 사회 변화에 대비해야 한다.",
+    "AI의 영향력 확산에 대비하여 인간은 오류 극복 능력을 활용해야 한다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2506#21",
+   "no": 21,
+   "type_id": "R-IMPLY",
+   "stem": "밑줄 친 Burnout hasn’t had the last word.가 다음 글에서 의미하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "To balance the need for breadth (everyone feels a bit burned out) and depth (some are so burned out, they can no longer do their jobs), we ought to think of burnout not as a state but as a spectrum."
+    },
+    {
+     "k": 1,
+     "text": "In most public discussion of burnout, we talk about workers who “are burned out,” as if that status were black and white."
+    },
+    {
+     "k": 2,
+     "text": "A black-and-white view cannot account for the variety of burnout experience, though."
+    },
+    {
+     "k": 3,
+     "text": "If there is a clear line between burned out and not, as there is with a lightbulb, then we have no good way to categorize people who say they are burned out but still manage to do their work competently."
+    },
+    {
+     "k": 4,
+     "text": "Thinking about burnout as a spectrum solves this problem; those who claim burnout but are not debilitated by it are simply dealing with a partial or less-severe form of it."
+    },
+    {
+     "k": 5,
+     "text": "They are experiencing burnout without being burned out."
+    },
+    {
+     "k": 6,
+     "text": "Burnout hasn’t had the last word."
+    }
+   ],
+   "choices": [
+    "Public discussion of burnout has not reached an end.",
+    "There still exists room for a greater degree of exhaustion.",
+    "All-or-nothing criteria are applicable to burnout symptoms.",
+    "Exhaustion is overcome in different ways based on its severity.",
+    "Degrees of exhaustion are shaped by individuals’ perceptions."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2506#22",
+   "no": 22,
+   "type_id": "R-GIST",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In both the ancient hunter-gatherer band and our intimate speech communities today, the diffusion of speech shaped values."
+    },
+    {
+     "k": 1,
+     "text": "The fact that everyone was going to be able to speak and listen had to be accommodated ethically, and it was via a rough egalitarianism."
+    },
+    {
+     "k": 2,
+     "text": "In terms of communications, people were equal and therefore it was believed they should be equal, or at least relatively so."
+    },
+    {
+     "k": 3,
+     "text": "By this code, ancient Big Men were not allowed to act controllingly and modern office managers are not allowed to silence anyone at will."
+    },
+    {
+     "k": 4,
+     "text": "Moreover, equal access to speech and hearing promoted the notion that property should be held in common, that goods and food in particular should be shared, and that everyone had a duty to take care of everyone else."
+    },
+    {
+     "k": 5,
+     "text": "This was probably more true among hunter-gatherers than it is in the modern family, circle of friends, or workplace."
+    },
+    {
+     "k": 6,
+     "text": "But even in these cases we believe that sharing and mutual aid are right and proper."
+    },
+    {
+     "k": 7,
+     "text": "Remember, if you bring something, you should bring enough for everyone."
+    }
+   ],
+   "choices": [
+    "수렵인과 현대인은 언어에 대한 유사한 가치를 가지고 있다.",
+    "인간은 언어를 사용하여 자원을 보다 효율적으로 배분해 왔다.",
+    "현대 사회는 고대 수렵 사회보다 평등한 체계에 의해 운영된다.",
+    "인간 의사소통의 평등성은 공유와 공조 가치 기반을 형성했다.",
+    "인간은 의사소통을 통해 자원을 공유하는 평등한 사회를 건설했다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2506#23",
+   "no": 23,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "While many city shoppers were clearly drawn to the notion of buying and eating foods associated with nature, the nature claimed by the ads was no longer the nature that created the foods."
+    },
+    {
+     "k": 1,
+     "text": "Indeed, the nature claimed by many ads was associated with food products only by the ads’ attachment."
+    },
+    {
+     "k": 2,
+     "text": "This is clearly a case of what French sociologist Henri Lefebvre has called “the decline of the referentials,” or the tendency of words under the influence of capitalism to become separated from meaningful associations."
+    },
+    {
+     "k": 3,
+     "text": "Increasingly, food ads helped shoppers become accustomed to new definitions of words such as “fresh” and “natural,” definitions that could well be considered opposite of their traditional meanings."
+    },
+    {
+     "k": 4,
+     "text": "The new definitions better served the needs of the emerging industrial food system, which could not supply foods that matched customary meanings and expectations."
+    },
+    {
+     "k": 5,
+     "text": "And they better met shoppers’ desires, although with pretense."
+    }
+   ],
+   "choices": [
+    "decline of reliability in the ads of natural foods",
+    "changes in the senses of words linked to food ads",
+    "influence of capitalism on the industrial food system",
+    "various ways to attract customers in the food industry",
+    "necessity of meaningful word associations in commercials"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2506#24",
+   "no": 24,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "As far back as 32,000 years ago, prehistoric cave artists skillfully used modeling shadows to give their horses and bison volume."
+    },
+    {
+     "k": 1,
+     "text": "A few thousand years ago ancient Egyptian and then ancient Greek art presented human forms in shadow-style silhouette."
+    },
+    {
+     "k": 2,
+     "text": "But cast shadows do not appear in Western art until about 400 BCE in Athens."
+    },
+    {
+     "k": 3,
+     "text": "It was only after shadows had become an established, if controversial, part of representation that classical writers claimed that art itself had begun with the tracing of a human shadow."
+    },
+    {
+     "k": 4,
+     "text": "Greeks and Romans were the first to make the transition from modeling shadows to cast shadows, a practice that implied a consistent light source, a fixed point of view, and an understanding of geometric projection."
+    },
+    {
+     "k": 5,
+     "text": "In fact, what we might now call “shadow studies” ― the exploration of shadows in their various artistic representations ― has its roots in ancient Athens."
+    },
+    {
+     "k": 6,
+     "text": "Ever since, the practice of portraying shadows has evolved along with critical analysis of them, as artists and theoreticians have engaged in an ongoing debate about the significance of shadow representation."
+    }
+   ],
+   "choices": [
+    "The Journey of Shadows in Art from Prehistoric Caves Onward",
+    "Portrayals of Human Shadows from the Artistic Perspective",
+    "Representing Shadows as a Key Part of Contemporary Art",
+    "What Are the Primary Challenges for Shadow Painters?",
+    "Unique Views on Shadows: From Cave Artists to Romans"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2506#25",
+   "no": 25,
+   "type_id": "R-CHART",
+   "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The above graph, based on a survey conducted in 2023, shows the share of respondents who say reading is one of their personal hobbies according to their gender group in five countries."
+    },
+    {
+     "k": 1,
+     "text": "① Among the countries shown in the graph, Spain had the largest share of females who said reading was one of their hobbies, which was 58%."
+    },
+    {
+     "k": 2,
+     "text": "② The gap between the share of females and that of males who selected reading as one of their hobbies was larger in Germany than in Mexico."
+    },
+    {
+     "k": 3,
+     "text": "③ The share of males who selected reading as one of their hobbies in Mexico was 41%, which was smaller than that in the United States."
+    },
+    {
+     "k": 4,
+     "text": "④ The share of females who selected reading as one of their hobbies in the United States was larger than that in South Korea."
+    },
+    {
+     "k": 5,
+     "text": "⑤ As for South Korea, the share of respondents who selected reading as one of their hobbies was the smallest among the countries shown in the graph for each gender, respectively."
+    }
+   ],
+   "choices": [
+    "Among the countries shown in the graph, Spain had the largest share of females who said reading was one of their hobbies, which was 58%.",
+    "The gap between the share of females and that of males who selected reading as one of their hobbies was larger in Germany than in Mexico.",
+    "The share of males who selected reading as one of their hobbies in Mexico was 41%, which was smaller than that in the United States.",
+    "The share of females who selected reading as one of their hobbies in the United States was larger than that in South Korea.",
+    "As for South Korea, the share of respondents who selected reading as one of their hobbies was the smallest among the countries shown in the graph for each gender, respectively."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2506#26",
+   "no": 26,
+   "type_id": "R-FACT",
+   "stem": "Will Rogers에 관한 다음 글의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Will Rogers (1879—1935) was a famous American public figure."
+    },
+    {
+     "k": 1,
+     "text": "He was born as the eighth child."
+    },
+    {
+     "k": 2,
+     "text": "When he was young, he was clever and mature but he dropped out of school after the 10th grade."
+    },
+    {
+     "k": 3,
+     "text": "He was very interested in cowboys and horses, and he even learned how to do rope tricks."
+    },
+    {
+     "k": 4,
+     "text": "He left the U.S. in 1902 and worked as a cowboy and roping artist in South Africa and Australia."
+    },
+    {
+     "k": 5,
+     "text": "After returning to the U.S., he appeared in more than 50 movies and was often heard on the radio as an entertainer."
+    },
+    {
+     "k": 6,
+     "text": "He was also an outstanding newspaper columnist with his wit and humor, writing more than 4,000 columns."
+    },
+    {
+     "k": 7,
+     "text": "He unfortunately died at the height of his career in 1935."
+    },
+    {
+     "k": 8,
+     "text": "Rogers was so popular that after his death his statue was installed in the U.S. Capitol."
+    },
+    {
+     "k": 9,
+     "text": "He will be remembered as a great American of many talents."
+    }
+   ],
+   "choices": [
+    "여덟 번째 아이로 태어났다.",
+    "카우보이와 말에 매우 관심이 있었다.",
+    "미국에 돌아온 후 50편이 넘는 영화에 출연했다.",
+    "뛰어난 신문 칼럼니스트였다.",
+    "생전에 그의 동상이 U.S. Capitol에 설치되었다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2506#27",
+   "no": 27,
+   "type_id": "R-NOTICE",
+   "stem": "Summer Job at Wildlife Rescue Center에 관한 다음 안내문의 지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Summer Job at Wildlife Rescue Center We are looking for summer workers who will take care of the animals rescued from Mount Donovahn."
+    },
+    {
+     "k": 1,
+     "text": "Schedule ∙ Dates: August 1st to 31st ∙ Hours: 10 a.m.—4 p.m. ※ On rainy days, working hours may change."
+    },
+    {
+     "k": 2,
+     "text": "Requirements ∙ Only those aged 18 and over can apply. ∙ Previous experience with animals Tasks ∙ Preparing food for animals and feeding them ∙ Writing reports about animals - Summer workers will get training from our caretakers. - Free shuttle bus service will be provided twice a day."
+    },
+    {
+     "k": 3,
+     "text": "To learn more about the summer job, please visit our website, www.dwildliferescue.org."
+    }
+   ],
+   "choices": [
+    "Mount Donovahn으로부터 구조된 동물을 돌본다.",
+    "우천 시 업무 시간이 변경될 수 있다.",
+    "18세 이상만 지원할 수 있다.",
+    "동물에 관한 보고서를 작성한다.",
+    "무료 셔틀 버스 서비스가 하루에 세 번 제공된다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2506#28",
+   "no": 28,
+   "type_id": "R-NOTICE",
+   "stem": "LCU Geograp 일치하는 것은",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "LCU Geography Field Trip Lionsford City University is offering a one-day geography field trip on June 17th."
+    },
+    {
+     "k": 1,
+     "text": "We believe it is one of the finest field trips in the country."
+    },
+    {
+     "k": 2,
+     "text": "Participants: First-year students majoring in geography Course Options A B Exploring the landscape Examining coastal features while hiking Mount Belena along Lionsford Beach Participation Fee: $70 per person (lunch included) How to Apply ∙ Email the application to geography@lcu.edu or drop it off at the department office. ∙ Deadline: June 4th ※ For further information, please contact us at 607-223-2127."
+    }
+   ],
+   "choices": [
+    "2일 동안 진행된다.",
+    "모든 전공의 학생들이 참여할 수 있다.",
+    "A코스에서는 Lionsford Beach 해안의 특징을 조사한다.",
+    "참가비에 점심이 포함되어 있다.",
+    "지원서는 이메일로만 제출이 가능하다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2506#29",
+   "no": 29,
+   "type_id": "R-GRAMMAR",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "What makes practicing retrieval so much better than review?"
+    },
+    {
+     "k": 1,
+     "text": "One answer comes from the psychologist R."
+    },
+    {
+     "k": 2,
+     "text": "A."
+    },
+    {
+     "k": 3,
+     "text": "Bjork’s concept of desirable difficulty."
+    },
+    {
+     "k": 4,
+     "text": "More difficult retrieval ① leads to better learning, provided the act of retrieval is itself successful."
+    },
+    {
+     "k": 5,
+     "text": "Free recall tests, in which students need to recall as much as they can remember without prompting, tend to result in better retention than cued recall tests, in which students ② give hints about what they need to remember."
+    },
+    {
+     "k": 6,
+     "text": "Cued recall tests, in turn, are better than recognition tests, such as multiple-choice answers, ③ where the correct answer needs to be recognized but not generated."
+    },
+    {
+     "k": 7,
+     "text": "Giving someone a test immediately after they learn something improves retention less than giving them a slight delay, long enough so that answers aren’t in mind when they need ④ them."
+    },
+    {
+     "k": 8,
+     "text": "Difficulty, far from being a barrier to ⑤ making retrieval work, may be part of the reason it does so."
+    }
+   ],
+   "choices": [
+    "leads to better learning, provided the act of retrieval is itself successful. Free recall tests, in which students need to recall as much as they can remember without prompting, tend to result in better retention than cued recall tests, in which students",
+    "give hints about what they need to remember. Cued recall tests, in turn, are better than recognition tests, such as multiple-choice answers",
+    "where the correct answer needs to be recognized but not generated. Giving someone a test immediately after they learn something improves retention less than giving them a slight delay, long enough so that answers aren’t in mind when they need",
+    "them. Difficulty, far from being a barrier to",
+    "making retrieval work, may be part of the reason it does so. * retrieval: 불러오기 ** retention: 보유력"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2506#30",
+   "no": 30,
+   "type_id": "R-VOCAB",
+   "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Internalization depends on supports for autonomy."
+    },
+    {
+     "k": 1,
+     "text": "Contexts that use controlling strategies such as salient rewards and punishments or evaluative, selfesteem-hooking pressures are ① least likely to lead people to value activities as their own."
+    },
+    {
+     "k": 2,
+     "text": "This is not to say that controls don’t ② work to produce behavior ― decades of operant psychology prove that they can."
+    },
+    {
+     "k": 3,
+     "text": "It is rather that the more salient the external control over a person’s behavior, the more the person is likely to be merely externally regulated or introjected in his or her actions."
+    },
+    {
+     "k": 4,
+     "text": "Consequently, the person does not ③ develop a value or investment in the behaviors, but instead remains dependent on external controls."
+    },
+    {
+     "k": 5,
+     "text": "Thus, parents who reward, force, or cajole their child to do homework are more likely to have a child who does so only when rewarded, cajoled, or forced."
+    },
+    {
+     "k": 6,
+     "text": "The salience of external controls ④ drives the acquisition of self-responsibility."
+    },
+    {
+     "k": 7,
+     "text": "Alternatively, parents who supply reasons, show an emotional understanding of difficulties overcoming problems, and use a ⑤ minimum of external incentives are more likely to cultivate a sense of willingness and value for work in their child."
+    }
+   ],
+   "choices": [
+    "least likely to lead people to value activities as their own. This is not to say that controls don’t",
+    "work to produce behavior ― decades of operant psychology prove that they can. It is rather that the more salient the external control over a person’s behavior, the more the person is likely to be merely externally regulated or introjected in his or her actions. Consequently, the person does not",
+    "develop a value or investment in the behaviors, but instead remains dependent on external controls. Thus, parents who reward, force, or cajole their child to do homework are more likely to have a child who does so only when rewarded, cajoled, or forced. The salience of external controls",
+    "drives the acquisition of self-responsibility. Alternatively, parents who supply reasons, show an emotional understanding of difficulties overcoming problems, and use a",
+    "minimum of external incentives are more likely to cultivate a sense of willingness and value for work in their child. * autonomy: 자율성 ** salient: 두드러진 *** introject: 투입하다 5"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2506#31",
+   "no": 31,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "When trying to establish what is meant by digital preservation, the first question that must be addressed is: what are you actually trying to preserve?"
+    },
+    {
+     "k": 1,
+     "text": "This is clear in the analog environment where the information content is inextricably fixed to the physical medium."
+    },
+    {
+     "k": 2,
+     "text": "In the digital environment, the medium is not part of the ______."
+    },
+    {
+     "k": 3,
+     "text": "A bit stream looks the same to a computer regardless of the media it is read from."
+    },
+    {
+     "k": 4,
+     "text": "A physical carrier is necessary, but as long as the source media can be read, bit-perfect copies can be made cheaply and easily on other devices, making the preservation of the original carrier of diminishing importance."
+    },
+    {
+     "k": 5,
+     "text": "As the physical media that carry digital information are quite delicate relative to most analog media, it is expected that digital information will necessarily need to be migrated from one physical carrier to another as part of the ongoing preservation process."
+    },
+    {
+     "k": 6,
+     "text": "It is not the media itself but the information on the media that needs to be preserved."
+    }
+   ],
+   "choices": [
+    "platform",
+    "storage",
+    "message",
+    "challenge",
+    "transformation"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2506#32",
+   "no": 32,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Creativity is commonly defined as the production of ideas that are both novel (original, new) and useful (appropriate, feasible)."
+    },
+    {
+     "k": 1,
+     "text": "Ideas that are original but not useful are irrelevant, and ideas that are useful but not original are unremarkable."
+    },
+    {
+     "k": 2,
+     "text": "While this definition is widely used in research, an important aspect of creativity is often ignored: Generating creative ideas rarely is the final goal."
+    },
+    {
+     "k": 3,
+     "text": "Rather, to successfully solve problems or innovate requires one or a few good ideas that really work, and work better than previous approaches."
+    },
+    {
+     "k": 4,
+     "text": "This requires that people evaluate the products of their own or each other’s imagination, and choose those ideas that seem promising enough to develop further, and abandon those that are unlikely to be successful."
+    },
+    {
+     "k": 5,
+     "text": "Thus, being creative ______."
+    },
+    {
+     "k": 6,
+     "text": "In fact, the ability to generate creative ideas is essentially useless if these ideas subsequently die a silent death."
+    }
+   ],
+   "choices": [
+    "does not stop with idea generation",
+    "rarely originates from practical ideas",
+    "is often regarded as a shortcut to innovation",
+    "frequently gives way to unanticipated success",
+    "brings out tension between novelty and relevancy"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2506#33",
+   "no": 33,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Because the environment plays a significant role in aiding meaningful internal processes, subjective experience and the environment act as a ‘coupled system.’"
+    },
+    {
+     "k": 1,
+     "text": "This coupled system can be seen as a complete cognitive system of its own."
+    },
+    {
+     "k": 2,
+     "text": "In this manner, subjective experience is extended into the external environment and vice versa; the external environment with its disciplinary objects such as institutional laws and equipment becomes mental institutions that ______."
+    },
+    {
+     "k": 3,
+     "text": "A subjectively held belief attains the status of objectivity when the belief is socially shared."
+    },
+    {
+     "k": 4,
+     "text": "That is, even if we are trained as hard-nosed health care rationalists, or no-nonsense bureaucrats, or data-driven scientists, research has shown that our decisions are influenced by various institutional practices."
+    },
+    {
+     "k": 5,
+     "text": "They include bureaucratic structures and procedures, the architectural design of health care institutions, the rules of evidence and the structure of allowable questions in a courtroom trial, the spatial arrangement of kindergartens and supermarkets, and a variety of conventions and practices designed to manipulate our emotions."
+    }
+   ],
+   "choices": [
+    "affect our subjective experience and solutions",
+    "serve as advocates for independent decision-making",
+    "position social experience within the cognitive system",
+    "comprise subjective interpretations of the environment",
+    "facilitate the construction of our concept of subjectivity"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2506#34",
+   "no": 34,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Any attempt to model musical behavior or perception in a general way is filled with difficulties."
+    },
+    {
+     "k": 1,
+     "text": "With regard to models of perception, the question arises of whose perception we are trying to model ― even if we confine ourselves to a particular culture and historical environment."
+    },
+    {
+     "k": 2,
+     "text": "Surely the perception of music varies greatly between listeners of different levels of training; indeed, a large part of music education is devoted to developing and enriching (and therefore likely changing) these listening processes."
+    },
+    {
+     "k": 3,
+     "text": "While this may be true, I am concerned here with fairly basic aspects of perception ― particularly meter and key ― which I believe are relatively consistent across listeners."
+    },
+    {
+     "k": 4,
+     "text": "Anecdotal evidence suggests, for example, that most people are able to ‘‘find the beat’’ in a typical folk song or classical piece."
+    },
+    {
+     "k": 5,
+     "text": "This is not to say that there is complete uniformity in this regard ― there may be occasional disagreements, even among experts, as to how we hear the tonality or meter of a piece."
+    },
+    {
+     "k": 6,
+     "text": "But I believe ______."
+    }
+   ],
+   "choices": [
+    "our devotion to narrowing these differences will emerge",
+    "fundamental musical behaviors evolve within communities",
+    "these varied perceptions enrich shared musical experiences",
+    "the commonalities between us far outweigh the differences",
+    "diversity rather than uniformity in musical processes counts"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2506#35",
+   "no": 35,
+   "type_id": "R-IRRELEVANT",
+   "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Avian song learning occurs in two stages: first, songs must be memorized and, second, they must be practiced."
+    },
+    {
+     "k": 1,
+     "text": "In some species these two events overlap, but in others memorization can occur before practice by several months, providing an impressive example of long-term memory storage."
+    },
+    {
+     "k": 2,
+     "text": "① The young bird’s initial efforts to reproduce the memorized song are usually not successful."
+    },
+    {
+     "k": 3,
+     "text": "② These early songs may have uneven pitch, irregular tempo, and notes that are out of order or poorly reproduced."
+    },
+    {
+     "k": 4,
+     "text": "③ However, sound graphs of songs recorded over several weeks or months reveal that during this practice period the bird fine-tunes his efforts until he produces an accurate copy of the memorized template."
+    },
+    {
+     "k": 5,
+     "text": "④ An important idea to emerge from the study of birdsong is that song learning is shaped by preferences and limitations."
+    },
+    {
+     "k": 6,
+     "text": "⑤ This process requires hearing oneself sing; birds are unable to reproduce memorized songs if they are deafened after memorization but before the practice period."
+    }
+   ],
+   "choices": [
+    "The young bird’s initial efforts to reproduce the memorized song are usually not successful.",
+    "These early songs may have uneven pitch, irregular tempo, and notes that are out of order or poorly reproduced.",
+    "However, sound graphs of songs recorded over several weeks or months reveal that during this practice period the bird fine-tunes his efforts until he produces an accurate copy of the memorized template.",
+    "An important idea to emerge from the study of birdsong is that song learning is shaped by preferences and limitations.",
+    "This process requires hearing oneself sing; birds are unable to reproduce memorized songs if they are deafened after memorization but before the practice period. * avian:"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2506#36",
+   "no": 36,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Wildfire is a natural phenomenon in many Australian environments."
+    },
+    {
+     "k": 1,
+     "text": "The intentional setting of fire to manage the landscape was practised by Aboriginal people for millennia."
+    },
+    {
+     "k": 2,
+     "text": "(A) However, the pattern of burning that stockmen introduced was unlike previous regimes."
+    },
+    {
+     "k": 3,
+     "text": "When conditions allowed, they would set fire to the landscape as they moved their animals out for the winter."
+    },
+    {
+     "k": 4,
+     "text": "This functioned to clear woody vegetation and also stimulated new plant growth in the following spring."
+    },
+    {
+     "k": 5,
+     "text": "(B) Although grasses were the first kinds of plants to recolonize the burnt areas they were soon succeeded by further woody plants and shrubs."
+    },
+    {
+     "k": 6,
+     "text": "About the only strategy to prevent such regrowth was further burning ― essentially using fire to control the consequences of using fire."
+    },
+    {
+     "k": 7,
+     "text": "(C) The young shoots were a ready food source for their animals when they returned."
+    },
+    {
+     "k": 8,
+     "text": "However, the practice also tended to reinforce the scrubby growth it was intended to control."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2506#37",
+   "no": 37,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "There are a number of human resource management practices that are necessary to support organizational learning."
+    },
+    {
+     "k": 1,
+     "text": "(A) Their role should be to assist, consult, and advise teams on how best to approach learning."
+    },
+    {
+     "k": 2,
+     "text": "They must be able to develop new mechanisms for cross-training peers ― team members ― and new systems for capturing and sharing information."
+    },
+    {
+     "k": 3,
+     "text": "To do this, human resource development professionals must be able to think systematically and understand how to promote learning within groups and across the organization."
+    },
+    {
+     "k": 4,
+     "text": "(B) For example, performance evaluation and reward systems that reinforce long-term performance and the development and sharing of new skills and knowledge are particularly important."
+    },
+    {
+     "k": 5,
+     "text": "In addition, the human resource development function may be dramatically changed to keep the emphasis on continuous learning."
+    },
+    {
+     "k": 6,
+     "text": "(C) In a learning organization, every employee must take the responsibility for acquiring and transferring knowledge."
+    },
+    {
+     "k": 7,
+     "text": "Formal training programs, developed in advance and delivered according to a preset schedule, are insufficient to address shifting training needs and encourage timely information sharing."
+    },
+    {
+     "k": 8,
+     "text": "Rather, human resource development professionals must become learning facilitators."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2506#38",
+   "no": 38,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Continuous emissions measurement can be costly, particularly where there are many separate sources of emissions, and for many pollution problems this may be a major disincentive to direct taxation of emissions."
+    },
+    {
+     "k": 1,
+     "text": "Environmental taxes based directly on measured emissions can, in principle, be very precisely targeted to the policy’s environmental objectives."
+    },
+    {
+     "k": 2,
+     "text": "( ① ) If a firm pollutes more, it pays additional tax directly in proportion to the rise in emissions."
+    },
+    {
+     "k": 3,
+     "text": "( ② ) The polluter thus has an incentive to reduce emissions in any manner that is less costly per unit of abatement than the tax on each unit of residual emissions."
+    },
+    {
+     "k": 4,
+     "text": "( ③ ) The great attraction of basing the tax directly on measured emissions is that the actions the polluter can take to reduce tax liability are actions that also reduce emissions."
+    },
+    {
+     "k": 5,
+     "text": "( ④ ) Nevertheless, the technologies available for monitoring the concentrations and flows of particular substances in waste discharges have been developing rapidly."
+    },
+    {
+     "k": 6,
+     "text": "( ⑤ ) In the future, it may be possible to think of taxing measured emissions in a wider range of applications."
+    }
+   ],
+   "choices": [
+    ") If a firm pollutes more, it pays additional tax directly in proportion to the rise in emissions. (",
+    ") The polluter thus has an incentive to reduce emissions in any manner that is less costly per unit of abatement than the tax on each unit of residual emissions. (",
+    ") The great attraction of basing the tax directly on measured emissions is that the actions the polluter can take to reduce tax liability are actions that also reduce emissions. (",
+    ") Nevertheless, the technologies available for monitoring the concentrations and flows of particular substances in waste discharges have been developing rapidly. (",
+    ") In the future, it may be possible to think of taxing measured emissions in a wider range of applications. * abatement: 감소 ** liability: 부담액 7"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2506#39",
+   "no": 39,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "This active involvement provides a basis for depth of aesthetic processing and reflection on the meaning of the work."
+    },
+    {
+     "k": 1,
+     "text": "There are interesting trade-offs in the relative importance of subject matter (i.e., figure) and style (i.e., background)."
+    },
+    {
+     "k": 2,
+     "text": "( ① ) In highly representational paintings, plays, or stories, the focus is on subject matter that resembles everyday life and the role of background style is to facilitate the construction of mental models."
+    },
+    {
+     "k": 3,
+     "text": "( ② ) Feelings of pleasure and uncertainty carry the viewer along to the conclusion of the piece."
+    },
+    {
+     "k": 4,
+     "text": "( ③ ) In highly expressionist works, novel stylistic devices work in an inharmonious manner against the subject matter thereby creating a disquieting atmosphere."
+    },
+    {
+     "k": 5,
+     "text": "( ④ ) Thus, when the work is less “readable” (or easily interpreted), its departure from conventional forms reminds the viewer or reader that an “aesthetic attitude” is needed to appreciate the whole episode."
+    },
+    {
+     "k": 6,
+     "text": "( ⑤ ) An ability to switch between the “pragmatic attitude” of everyday life and an “aesthetic attitude” is fundamental to a balanced life."
+    }
+   ],
+   "choices": [
+    ") In highly representational paintings, plays, or stories, the focus is on subject matter that resembles everyday life and the role of background style is to facilitate the construction of mental models. (",
+    ") Feelings of pleasure and uncertainty carry the viewer along to the conclusion of the piece. (",
+    ") In highly expressionist works, novel stylistic devices work in an inharmonious manner against the subject matter thereby creating a disquieting atmosphere. (",
+    ") Thus, when the work is less “readable” (or easily interpreted), its departure from conventional forms reminds the viewer or reader that an “aesthetic attitude” is needed to appreciate the whole episode. (",
+    ") An ability to switch between the “pragmatic attitude” of everyday life and an “aesthetic attitude” is fundamental to a balanced life. [3 점] * aesthetic: 미학의 ** pragmatic: 실용주의의"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2506#40",
+   "no": 40,
+   "type_id": "R-SUMMARY",
+   "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "There is a tendency, once the dust of an emergency has settled down, to seek the reduction of famine vulnerability primarily in enhanced economic growth, or the revival of the rural economy, or the diversification of economic activities."
+    },
+    {
+     "k": 1,
+     "text": "The potential contribution of greater economic success, if it involves vulnerable groups, cannot be denied."
+    },
+    {
+     "k": 2,
+     "text": "At the same time, it is important to recognize that, no matter how fast they grow, countries where a large part of the population derive their livelihood from uncertain sources cannot hope to prevent famines without specialized entitlement protection mechanisms involving direct public intervention."
+    },
+    {
+     "k": 3,
+     "text": "Rapid growth of the economy in Botswana, or of the agricultural sector in Kenya, or of food production in Zimbabwe, explains at best only a small part of their success in preventing recurrent threats of famine."
+    },
+    {
+     "k": 4,
+     "text": "The real achievements of these countries lie in having provided direct public support to their populations in times of crisis."
+    },
+    {
+     "k": 5,
+     "text": "Although economic growth can be somewhat (A) ______ in diminishing a country’s risk of famine, direct approaches to helping the affected people play a(n) (B) ______ role in this process."
+    }
+   ],
+   "choices": [
+    "productive…… complicated",
+    "fruitful …… critical",
+    "dominant …… comprehensive",
+    "restrictive…… appropriate",
+    "desirable …… cost-effective"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2506#41",
+   "no": 41,
+   "type_id": "X-TITLE",
+   "stem": "윗글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "If we understand critical thinking as: ‘the identification and evaluation of evidence to guide decision-making’, then ethical thinking is about identifying ethical issues and evaluating these issues from different perspectives to guide how to respond."
+    },
+    {
+     "k": 1,
+     "text": "This form of ethics is distinct from higher levels of conceptual ethics or theory."
+    },
+    {
+     "k": 2,
+     "text": "The nature of an ethical issue or problem from this perspective is that there is no clear right or wrong response."
+    },
+    {
+     "k": 3,
+     "text": "It is therefore (a) essential that students learn to think through ethical issues rather than follow a prescribed set of ethical codes or rules."
+    },
+    {
+     "k": 4,
+     "text": "There is a need to (b) encourage recognition that, although being ethical is defined as acting ‘in accordance with the principles of conduct that are considered correct’, these principles vary both between and within individuals."
+    },
+    {
+     "k": 5,
+     "text": "What a person (c) values relates to their social, religious, or civic beliefs influenced by their formal and informal learning experiences."
+    },
+    {
+     "k": 6,
+     "text": "Individual perspectives may also be context (d) dependent, meaning that under different circumstances, at a different time, when they are feeling a different way, the same individual may make different choices."
+    },
+    {
+     "k": 7,
+     "text": "Therefore, in order to analyse ethical issues and think ethically it is necessary to understand the personal factors that influence your own ‘code of behaviour’ and how these may (e) coincide, alongside recognizing and accepting that the factors that drive other people’s codes and decision making may be different."
+    }
+   ],
+   "choices": [
+    "Critical Reasoning: A Road to Ethical Decision-making",
+    "Far-reaching Impacts of Ethics on Behavioural Codes",
+    "Ethical Thinking: A Walk Through Individual Minds",
+    "Exploring Ethical Theory in the Eyes of the Others",
+    "Do Ethical Choices Always Take Priority?"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2506#42",
+   "no": 42,
+   "type_id": "X-VOCAB",
+   "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "If we understand critical thinking as: ‘the identification and evaluation of evidence to guide decision-making’, then ethical thinking is about identifying ethical issues and evaluating these issues from different perspectives to guide how to respond."
+    },
+    {
+     "k": 1,
+     "text": "This form of ethics is distinct from higher levels of conceptual ethics or theory."
+    },
+    {
+     "k": 2,
+     "text": "The nature of an ethical issue or problem from this perspective is that there is no clear right or wrong response."
+    },
+    {
+     "k": 3,
+     "text": "It is therefore (a) essential that students learn to think through ethical issues rather than follow a prescribed set of ethical codes or rules."
+    },
+    {
+     "k": 4,
+     "text": "There is a need to (b) encourage recognition that, although being ethical is defined as acting ‘in accordance with the principles of conduct that are considered correct’, these principles vary both between and within individuals."
+    },
+    {
+     "k": 5,
+     "text": "What a person (c) values relates to their social, religious, or civic beliefs influenced by their formal and informal learning experiences."
+    },
+    {
+     "k": 6,
+     "text": "Individual perspectives may also be context (d) dependent, meaning that under different circumstances, at a different time, when they are feeling a different way, the same individual may make different choices."
+    },
+    {
+     "k": 7,
+     "text": "Therefore, in order to analyse ethical issues and think ethically it is necessary to understand the personal factors that influence your own ‘code of behaviour’ and how these may (e) coincide, alongside recognizing and accepting that the factors that drive other people’s codes and decision making may be different."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2506#43",
+   "no": 43,
+   "type_id": "X-ORDER",
+   "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) Garcia stood outside Frontcountry Mall, waiting for his brother, Jeff."
+    },
+    {
+     "k": 1,
+     "text": "Garcia’s band had been chosen to perform at the welcoming ceremony for a large group of students from their sister university in Singapore."
+    },
+    {
+     "k": 2,
+     "text": "Garcia was hoping to find the perfect clothing for the performance."
+    },
+    {
+     "k": 3,
+     "text": "That was why (a) he had asked Jeff to help him pick out new clothes."
+    },
+    {
+     "k": 4,
+     "text": "“I’m sorry."
+    },
+    {
+     "k": 5,
+     "text": "I’m late because traffic was terrible,” Jeff apologized as he arrived."
+    },
+    {
+     "k": 6,
+     "text": "“Don’t worry."
+    },
+    {
+     "k": 7,
+     "text": "I haven’t waited long,” Garcia replied as they entered the lively shopping center."
+    },
+    {
+     "k": 8,
+     "text": "(B) The band performance was the first event of the ceremony."
+    },
+    {
+     "k": 9,
+     "text": "The host introduced the band, and each member took their place on stage."
+    },
+    {
+     "k": 10,
+     "text": "Garcia stood at the center of the stage."
+    },
+    {
+     "k": 11,
+     "text": "As he started playing, everyone fell silent, fascinated by the music."
+    },
+    {
+     "k": 12,
+     "text": "Garcia’s trumpet playing was flawless."
+    },
+    {
+     "k": 13,
+     "text": "When the band was finished, the audience loudly cheered."
+    },
+    {
+     "k": 14,
+     "text": "After the show, Jeff approached Garcia."
+    },
+    {
+     "k": 15,
+     "text": "“It was fantastic."
+    },
+    {
+     "k": 16,
+     "text": "I think that was the best performance I’ve ever seen,” (b) he said."
+    },
+    {
+     "k": 17,
+     "text": "Garcia beamed with joy at his brother’s praise."
+    },
+    {
+     "k": 18,
+     "text": "(C) Garcia felt good as he arrived at the concert hall for the rehearsal wearing his new clothes."
+    },
+    {
+     "k": 19,
+     "text": "His confidence was, however, quickly changed to nervousness when he thought of how many people would be there."
+    },
+    {
+     "k": 20,
+     "text": "As the rehearsal began, (c) he struggled with the rhythm, making several mistakes."
+    },
+    {
+     "k": 21,
+     "text": "Tom, Garcia’s band mate, came over and put a hand on Garcia’s back, saying, “Don’t worry, I’ll be right behind (d) you.”"
+    },
+    {
+     "k": 22,
+     "text": "He looked at his friend, took a deep breath and started to feel much better."
+    },
+    {
+     "k": 23,
+     "text": "(D) “Aren’t these cool?”"
+    },
+    {
+     "k": 24,
+     "text": "Garcia asked, pointing at a patterned red shirt and yellow pants he had found in the store."
+    },
+    {
+     "k": 25,
+     "text": "“Um, I think they’re a bit too colorful,” Jeff objected."
+    },
+    {
+     "k": 26,
+     "text": "Instead, Jeff picked out a white shirt and black jeans."
+    },
+    {
+     "k": 27,
+     "text": "He asked the store clerk, “Don’t you think these would look great on (e) my brother?”"
+    },
+    {
+     "k": 28,
+     "text": "The clerk stopped her work and looked at the clothes, quickly agreeing with Jeff’s choice."
+    },
+    {
+     "k": 29,
+     "text": "Garcia bought the recommended clothes, saying, “Maybe I’ll wear these for tonight’s rehearsal, too.”"
+    }
+   ],
+   "choices": [
+    "(B) － (D) － (C)",
+    "(C) － (B) － (D)",
+    "(C) － (D) － (B)",
+    "(D) － (B) － (C)",
+    "(D) － (C) － (B)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2506#44",
+   "no": 44,
+   "type_id": "X-REFER",
+   "stem": "밑줄 친 (a)～(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) Garcia stood outside Frontcountry Mall, waiting for his brother, Jeff."
+    },
+    {
+     "k": 1,
+     "text": "Garcia’s band had been chosen to perform at the welcoming ceremony for a large group of students from their sister university in Singapore."
+    },
+    {
+     "k": 2,
+     "text": "Garcia was hoping to find the perfect clothing for the performance."
+    },
+    {
+     "k": 3,
+     "text": "That was why (a) he had asked Jeff to help him pick out new clothes."
+    },
+    {
+     "k": 4,
+     "text": "“I’m sorry."
+    },
+    {
+     "k": 5,
+     "text": "I’m late because traffic was terrible,” Jeff apologized as he arrived."
+    },
+    {
+     "k": 6,
+     "text": "“Don’t worry."
+    },
+    {
+     "k": 7,
+     "text": "I haven’t waited long,” Garcia replied as they entered the lively shopping center."
+    },
+    {
+     "k": 8,
+     "text": "(B) The band performance was the first event of the ceremony."
+    },
+    {
+     "k": 9,
+     "text": "The host introduced the band, and each member took their place on stage."
+    },
+    {
+     "k": 10,
+     "text": "Garcia stood at the center of the stage."
+    },
+    {
+     "k": 11,
+     "text": "As he started playing, everyone fell silent, fascinated by the music."
+    },
+    {
+     "k": 12,
+     "text": "Garcia’s trumpet playing was flawless."
+    },
+    {
+     "k": 13,
+     "text": "When the band was finished, the audience loudly cheered."
+    },
+    {
+     "k": 14,
+     "text": "After the show, Jeff approached Garcia."
+    },
+    {
+     "k": 15,
+     "text": "“It was fantastic."
+    },
+    {
+     "k": 16,
+     "text": "I think that was the best performance I’ve ever seen,” (b) he said."
+    },
+    {
+     "k": 17,
+     "text": "Garcia beamed with joy at his brother’s praise."
+    },
+    {
+     "k": 18,
+     "text": "(C) Garcia felt good as he arrived at the concert hall for the rehearsal wearing his new clothes."
+    },
+    {
+     "k": 19,
+     "text": "His confidence was, however, quickly changed to nervousness when he thought of how many people would be there."
+    },
+    {
+     "k": 20,
+     "text": "As the rehearsal began, (c) he struggled with the rhythm, making several mistakes."
+    },
+    {
+     "k": 21,
+     "text": "Tom, Garcia’s band mate, came over and put a hand on Garcia’s back, saying, “Don’t worry, I’ll be right behind (d) you.”"
+    },
+    {
+     "k": 22,
+     "text": "He looked at his friend, took a deep breath and started to feel much better."
+    },
+    {
+     "k": 23,
+     "text": "(D) “Aren’t these cool?”"
+    },
+    {
+     "k": 24,
+     "text": "Garcia asked, pointing at a patterned red shirt and yellow pants he had found in the store."
+    },
+    {
+     "k": 25,
+     "text": "“Um, I think they’re a bit too colorful,” Jeff objected."
+    },
+    {
+     "k": 26,
+     "text": "Instead, Jeff picked out a white shirt and black jeans."
+    },
+    {
+     "k": 27,
+     "text": "He asked the store clerk, “Don’t you think these would look great on (e) my brother?”"
+    },
+    {
+     "k": 28,
+     "text": "The clerk stopped her work and looked at the clothes, quickly agreeing with Jeff’s choice."
+    },
+    {
+     "k": 29,
+     "text": "Garcia bought the recommended clothes, saying, “Maybe I’ll wear these for tonight’s rehearsal, too.”"
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2506#45",
+   "no": 45,
+   "type_id": "X-FACT",
+   "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) Garcia stood outside Frontcountry Mall, waiting for his brother, Jeff."
+    },
+    {
+     "k": 1,
+     "text": "Garcia’s band had been chosen to perform at the welcoming ceremony for a large group of students from their sister university in Singapore."
+    },
+    {
+     "k": 2,
+     "text": "Garcia was hoping to find the perfect clothing for the performance."
+    },
+    {
+     "k": 3,
+     "text": "That was why (a) he had asked Jeff to help him pick out new clothes."
+    },
+    {
+     "k": 4,
+     "text": "“I’m sorry."
+    },
+    {
+     "k": 5,
+     "text": "I’m late because traffic was terrible,” Jeff apologized as he arrived."
+    },
+    {
+     "k": 6,
+     "text": "“Don’t worry."
+    },
+    {
+     "k": 7,
+     "text": "I haven’t waited long,” Garcia replied as they entered the lively shopping center."
+    },
+    {
+     "k": 8,
+     "text": "(B) The band performance was the first event of the ceremony."
+    },
+    {
+     "k": 9,
+     "text": "The host introduced the band, and each member took their place on stage."
+    },
+    {
+     "k": 10,
+     "text": "Garcia stood at the center of the stage."
+    },
+    {
+     "k": 11,
+     "text": "As he started playing, everyone fell silent, fascinated by the music."
+    },
+    {
+     "k": 12,
+     "text": "Garcia’s trumpet playing was flawless."
+    },
+    {
+     "k": 13,
+     "text": "When the band was finished, the audience loudly cheered."
+    },
+    {
+     "k": 14,
+     "text": "After the show, Jeff approached Garcia."
+    },
+    {
+     "k": 15,
+     "text": "“It was fantastic."
+    },
+    {
+     "k": 16,
+     "text": "I think that was the best performance I’ve ever seen,” (b) he said."
+    },
+    {
+     "k": 17,
+     "text": "Garcia beamed with joy at his brother’s praise."
+    },
+    {
+     "k": 18,
+     "text": "(C) Garcia felt good as he arrived at the concert hall for the rehearsal wearing his new clothes."
+    },
+    {
+     "k": 19,
+     "text": "His confidence was, however, quickly changed to nervousness when he thought of how many people would be there."
+    },
+    {
+     "k": 20,
+     "text": "As the rehearsal began, (c) he struggled with the rhythm, making several mistakes."
+    },
+    {
+     "k": 21,
+     "text": "Tom, Garcia’s band mate, came over and put a hand on Garcia’s back, saying, “Don’t worry, I’ll be right behind (d) you.”"
+    },
+    {
+     "k": 22,
+     "text": "He looked at his friend, took a deep breath and started to feel much better."
+    },
+    {
+     "k": 23,
+     "text": "(D) “Aren’t these cool?”"
+    },
+    {
+     "k": 24,
+     "text": "Garcia asked, pointing at a patterned red shirt and yellow pants he had found in the store."
+    },
+    {
+     "k": 25,
+     "text": "“Um, I think they’re a bit too colorful,” Jeff objected."
+    },
+    {
+     "k": 26,
+     "text": "Instead, Jeff picked out a white shirt and black jeans."
+    },
+    {
+     "k": 27,
+     "text": "He asked the store clerk, “Don’t you think these would look great on (e) my brother?”"
+    },
+    {
+     "k": 28,
+     "text": "The clerk stopped her work and looked at the clothes, quickly agreeing with Jeff’s choice."
+    },
+    {
+     "k": 29,
+     "text": "Garcia bought the recommended clothes, saying, “Maybe I’ll wear these for tonight’s rehearsal, too.”"
+    }
+   ],
+   "choices": [
+    "Jeff는 교통 체증 때문에 늦었다.",
+    "Garcia는 환영식 공연 무대의 중앙에 섰다.",
+    "밴드가 환영식 공연에서 연주를 마치자 관객은 환호했다.",
+    "Garcia는 리허설을 앞두고 긴장감을 느꼈다.",
+    "Garcia는 본인이 가리킨 색상의 옷을 구매했다."
+   ],
+   "answer": 5
+  }
+ ]
+}

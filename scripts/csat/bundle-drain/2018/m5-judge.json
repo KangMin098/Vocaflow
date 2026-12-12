@@ -1,0 +1,13 @@
+{
+  "exam": "2018",
+  "mode": "light (INBOX 21:15), re-judge after revision",
+  "sampled": ["2018#25", "2018#32", "2018#36"],
+  "scores": {
+    "2018#25": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-FACT fit 조건 밖. 맞댈 짝 고르기 → 긍정 부정 먼저 순서, ending = core+' '+but. Open no longer names the 않았다 change; ability line '했다 안 했다를 대요' is generic alongside 연도·숫자 (borderline, not a leak). Facts vs option 4 / sentence 5 correct."},
+    "2018#32": {"deliver": 16, "transfer": 3, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-BLANK fit 조건 밖, steps_k [[7,8],[9]]: 같은 뜻 문장 찾기 → 예들을 묶어 올리기, ending = core+' '+but. Prior fact error fixed (pause now accepts '유난히 잘 기억나는 경험'). Transfer still leans on passage content; '뒤집는 말 없이 … 들어가요' slightly frame-like but has content."},
+    "2018#36": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-ORDER 통함. 받을 말 찾기 → 이음말 방향 → 끝까지 이어 읽기, ending = takeaway.line. Prior Further leak removed from open; Further now only in transform. Facts consistent with (B)-(C)-(A) = ③."}
+  },
+  "means": {"deliver": 16.67, "transfer": 3.67},
+  "pass": true,
+  "failing_fragments": []
+}

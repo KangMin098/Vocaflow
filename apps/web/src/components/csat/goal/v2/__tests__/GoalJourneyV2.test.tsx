@@ -65,9 +65,13 @@ describe('학습지도 여정의 기록 경계', () => {
   it('장문 지칭과 삽입은 첫 판단이 다르며 답이나 성취 판정을 만들지 않는다', () => {
     const refer = renderToStaticMarkup(<JudgmentRouteV2 itemTypes={['long_reference']} />)
     const insert = renderToStaticMarkup(<JudgmentRouteV2 itemTypes={['insert']} />)
-    expect(refer).toContain('인물과 장면 나누기')
-    expect(insert).toContain('주어진 문장의 단서')
-    expect(insert).not.toContain('인물과 장면 나누기')
+    // 판단 걸음은 원장(getCriteria.method)에서 읽는다 — 두 유형의 첫 걸음이 다르다
+    const referFirst = judgmentRoute('long_reference')!.detail[0]
+    const insertFirst = judgmentRoute('insert')!.detail[0]
+    expect(referFirst).not.toBe(insertFirst)
+    expect(refer).toContain(referFirst)
+    expect(insert).toContain(insertFirst)
+    expect(insert).not.toContain(referFirst)
     for (const h of [refer, insert]) {
       expect(h).toContain('풀이·실력 확인으로 세지 않아요')
       expect(h).not.toContain('정답')

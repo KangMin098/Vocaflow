@@ -14,6 +14,8 @@ import { JudgmentShell, judgmentStyles as js } from './JudgmentShell'
 import { RefText } from './RefText'
 import { REVEAL_ERROR_TEXT, revealBinding, useReveal } from './useReveal'
 import s from './SummaryTool.module.css'
+import { lureAsk, trapLabel } from '@/lib/csat/method/lure-names'
+import { getCriteria } from '@/lib/csat/method/ledger'
 
 const SLOTS: Slot[] = ['A', 'B']
 const POL: { v: Polarity; label: string; sym: string }[] = [
@@ -23,21 +25,24 @@ const POL: { v: Polarity; label: string; sym: string }[] = [
 ]
 const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥']
 
-const FLAG_TEXT: Record<Flag['kind'], { title: string; why: string; limit: string }> = {
+// why · limit 의 방법 문장은 원장(R-SUMMARY)에서 읽는다 — 원장에 없으면 그 줄을 비운다.
+const SUMMARY = getCriteria('R-SUMMARY')
+const summaryCond = SUMMARY?.conditions[0] ? `${SUMMARY.conditions[0].when} — ${SUMMARY.conditions[0].then}` : null
+const FLAG_TEXT: Record<Flag['kind'], { title: string; why: string | null; limit: string | null }> = {
   polarity: {
     title: '극성 반전 확인',
-    why: '반대 극성의 두 후보가 같은 문장을 근거로 쓴다. 그 문장의 결과(did better / did worse 같은)가 요약문 주어의 결과인지, 비교 대상의 결과인지 갈라 보라.',
+    why: lureAsk('R-SUMMARY', '방향·극성 뒤집기'),
     limit: '극성이 같아도 비교 방향(more … than)이 뒤집히면 틀린다 — 극성만으로 결론 내리지 않는다.',
   },
   scope: {
     title: '범위 과대 확인',
-    why: '지지 근거가 한 문장뿐이다. 일부 실험 결과·한 사례를 요약문 전체 주장으로 넓히고 있지 않은지, 다른 문장도 같은 쪽을 가리키는지 더 이어 보라.',
+    why: summaryCond,
     limit: '핵심 결론 문장 하나가 실제로 글 전체를 묶는 글도 있다 — 개수가 아니라 그 문장이 무엇을 대표하는지 본다.',
   },
   reuse: {
     title: '원문 낱말 재사용',
-    why: '이 후보어(또는 같은 어간)가 원문에 그대로 나온다. 같은 낱말이라는 사실은 근거가 아니다 — 그 문장에서 그 낱말이 누구에 대해, 어떤 방향으로 쓰였는지 확인하라.',
-    limit: '요약문은 보통 원문을 바꿔 말한다. 그렇다고 그대로 나온 낱말이 늘 함정인 것도 아니다.',
+    why: lureAsk('R-SUMMARY', '한 성분 바꾸기'),
+    limit: SUMMARY?.method[0]?.step ?? null,
   },
   split: {
     title: '지지와 반박이 함께 있다',
@@ -230,8 +235,8 @@ function Flags({ flags, nOf, focus, onPoint }: { flags: Flag[]; nOf: (id: string
       {flags.map((f, i) => (
         <li key={i} data-flag={f.kind}>
           <strong>{FLAG_TEXT[f.kind].title}{f.kind === 'polarity' ? ` — ${f.other} 와 같은 근거` : ''}</strong>
-          <p className={js.note}>{FLAG_TEXT[f.kind].why}</p>
-          <p className={js.note}><span className={s.label}>적용 한계</span> {FLAG_TEXT[f.kind].limit}</p>
+          {FLAG_TEXT[f.kind].why && <p className={`${js.note} break-keep`}>{FLAG_TEXT[f.kind].why}</p>}
+          {FLAG_TEXT[f.kind].limit && <p className={`${js.note} break-keep`}><span className={s.label}>적용 한계</span> {FLAG_TEXT[f.kind].limit}</p>}
           <button type="button" className={js.button} aria-pressed={f.unitIds.every((id) => focus.includes(id))} onClick={() => onPoint(f.unitIds)}>
             {f.unitIds.map((id) => `${nOf(id)}번`).join('·')} 문장 가리키기
           </button>
@@ -270,7 +275,7 @@ function RevealView({ data, item, st, focus, onPoint }: { data: RevealData; item
       <ul className={s.revealChoices}>
         {data.choices.map((c) => (
           <li key={c.n} data-reveal-choice={c.n}>
-            <strong>{CIRCLED[c.n - 1]} {item.choices[c.n - 1]} — {c.verdict === 'correct' ? '정답' : `오답${c.trap ? ` · ${c.trap}` : ''}`}</strong>
+            <strong>{CIRCLED[c.n - 1]} {item.choices[c.n - 1]} — {c.verdict === 'correct' ? '정답' : `오답${c.trap ? ` · ${trapLabel(c.trap)}` : ''}`}</strong>
             {c.verdict === 'correct' ? (
               <p className={s.para}><RefText text={c.why_correct} units={item.units} active={focus} onRef={one} /></p>
             ) : (

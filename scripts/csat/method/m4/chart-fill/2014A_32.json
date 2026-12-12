@@ -1,0 +1,57 @@
+{
+  "id": "2014A#32",
+  "chart_title": "Canadian Volunteer Rates and Hours by Age, 2007",
+  "chart_type": "bar+line",
+  "unit": "Volunteer Rates: % (left axis) / Average Annual Hours: hours (right axis)",
+  "chart_text": "Canadian Volunteer Rates and Hours by Age, 2007\n(unit: Volunteer Rates: % (left axis) / Average Annual Hours: hours (right axis))\nCategory | Volunteer Rates (%) | Average Annual Hours\n15-24 | 58 | 138\n25-34 | 40 | 133\n35-44 | 52 | 158\n45-54 | 48 | 170\n55-64 | 40 | 205\n65-74 | 40 | 216\n75+ | 29 | 222\nCanadian Average | 46 | 166\nNote: x축 Age Groups. 마지막 범주는 Canadian Average(선은 점선으로 연결).",
+  "categories": [
+    "15-24",
+    "25-34",
+    "35-44",
+    "45-54",
+    "55-64",
+    "65-74",
+    "75+",
+    "Canadian Average"
+  ],
+  "series": [
+    {
+      "name": "Volunteer Rates (%)",
+      "values": [
+        58,
+        40,
+        52,
+        48,
+        40,
+        40,
+        29,
+        46
+      ]
+    },
+    {
+      "name": "Average Annual Hours",
+      "values": [
+        138,
+        133,
+        158,
+        170,
+        205,
+        216,
+        222,
+        166
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "x축 Age Groups. 마지막 범주는 Canadian Average(선은 점선으로 연결).",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "../bundle-drain/fast/2015",
+  "items": [
+    {
+      "id": "2015#27",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "c0ab58cb-095f-4b5b-bd29-1ff8709dae88",
+        "version": 5,
+        "passage_sha": "e6dcb2b15a4d"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "After-School Program에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "AFTER-SCHOOL PROGRAM December 1, 2014 － January 30, 2015 Are you looking for fun and exciting classes?"
+        },
+        {
+          "k": 1,
+          "text": "Come on down to the Green Hills Community Center to check out our FREE program for local teens!"
+        },
+        {
+          "k": 2,
+          "text": "Classes ∙ Art, Music, Taekwondo ∙ Classes with fewer than 20 applicants will be canceled."
+        },
+        {
+          "k": 3,
+          "text": "Time & Place ∙ The program will run from Monday to Friday (5:00 pm to 7:00 pm). ∙ All classes will take place in the Simpson Building."
+        },
+        {
+          "k": 4,
+          "text": "How to sign up ∙ Registration forms must be sent by email to the address below by 6:00 pm, November 28."
+        },
+        {
+          "k": 5,
+          "text": "Please download the forms from our website at www.greenhills.org."
+        },
+        {
+          "k": 6,
+          "text": "For additional information, please visit our website or send an email to bill@greenhills.org."
+        }
+      ],
+      "choices": [
+        "지역의 십 대들을 위한 무료 프로그램이다.",
+        "신청자가 20명 미만인 수업은 취소된다.",
+        "모든 수업은 Simpson Building에서 진행된다.",
+        "등록 신청서는 직접 방문하여 제출해야 한다.",
+        "추가 정보는 웹사이트나 이메일을 이용하면 된다."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          5
+        ],
+        "quote": "Registration forms must be sent by email to the address below by 6:00 pm, November 28.",
+        "reasoning": "제출 수단이 'by email'로 지정되어 있다. 방문 제출을 허용하는 문장은 안내문 어디에도 없으므로 '직접 방문하여 제출해야 한다'는 수단 성분이 어긋난다."
+      },
+      "design_intent": "발문이 「일치하지 않는 것」을 묻는다. ①②③⑤는 서두(FREE program for local teens) · Classes · Time & Place · 마지막 안내 문장을 옮긴 참 진술이고, ④는 '등록 신청서를 제출한다'는 행위는 그대로 둔 채 수단을 email에서 '직접 방문'으로 바꿨다. 숫자(20명 · 날짜)보다 수단·조건 성분을 대조하게 만든 설계다.",
+      "choice_analysis": [
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "5번 문장의 'must be sent by email'이 선지 ④의 '직접 방문하여 제출해야 한다'와 수단 자리에서 충돌한다. '제출해야 한다'(must)라는 의무 성분은 같고 email이 방문으로만 바뀌었으므로 일치하지 않는 선지다.",
+          "confirmed_at": {
+            "note": "파서 본문 결함 표시가 있었으나 raw_block 원문과 passage 가 일치함을 확인",
+            "sentence_index": [
+              5
+            ]
+          }
+        },
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장의 'our FREE program for local teens'가 '지역의 십 대들을 위한 무료 프로그램'과 대상·요금 모두 대응해 참이다. 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장의 'Classes with fewer than 20 applicants will be canceled'가 '20명 미만'(fewer than 20)과 '취소'를 그대로 옮겨 참이다. 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장의 'All classes will take place in the Simpson Building'이 '모든 수업'(All classes)과 장소까지 선지와 같아 참이다. 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "7번 문장의 'please visit our website or send an email to bill@greenhills.org'가 '웹사이트나 이메일'과 대응해 참이다. 답이 아니다."
+        }
+      ]
+    }
+  ]
+}

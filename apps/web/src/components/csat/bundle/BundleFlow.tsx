@@ -11,6 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { BundleCriterion, PublicBundle } from '@/lib/csat/bundles/model'
 import { markBundleProgress, nextBundleAfter, readBundleProgress, type BundleEntry } from '@/lib/csat/bundles/progress'
+import { bundleStudyIndex, scaffoldModeOf } from '@/lib/csat/method/process'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
 
 import { gradeTaskPick } from './bundle-api'
@@ -44,6 +45,13 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null,
   const [noPaper, setNoPaper] = useState(false)
   const onPrep = useCallback((s: Record<string, PaperPrepState>) => setPrep(s), [])
   // 준비된 회차만 곁판을 띄운다 — 카탈로그가 없으면 준비 단계도 없다(null = 기존 동작)
+  // 걸음 접힘(PROCESS_V2 §6) — 같은 유형 공부 문항 순번: 이 브라우저에서 끝낸 같은 유형 묶음 × 2 + 묶음 안 순번.
+  // 첫 두 문항 full → 셋째부터 folded → 전이는 걸음 없음(TransferItem). 첫 렌더에서 한 번만 센다(이 묶음을 끝내도 바뀌지 않게)
+  const [doneSameType] = useState(() => {
+    const p = readBundleProgress()
+    return entries.filter((e) => e.typeId === bundle.typeId && e.id !== bundle.id && p[e.id]?.s === 'done').length
+  })
+  const scaffoldAt = (i: number) => scaffoldModeOf({ role: 'study', studyIndex: bundleStudyIndex(doneSameType, i) })
   const ready = useMemo(() => (paperCatalog ? new Set(Object.keys(prep).filter((k) => prep[k] === 'ready')) : null), [paperCatalog, prep])
 
   useEffect(() => {
@@ -114,6 +122,8 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null,
               typeId={bundle.typeId}
               item={study[0]}
               index={0}
+              criteria={bundle.criteria}
+              scaffold={scaffoldAt(0)}
               firstOfType
               makeAdapter={makeAdapter}
               paperCatalog={paperCatalog}
@@ -130,8 +140,11 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null,
               typeId={bundle.typeId}
               item={study[1]}
               index={1}
+              criteria={bundle.criteria}
+              scaffold={scaffoldAt(1)}
               firstOfType={false}
               recall
+              recallTakeaway={results[0]?.takeaway ?? null}
               makeAdapter={makeAdapter}
               paperCatalog={paperCatalog}
               onDone={(r) => {

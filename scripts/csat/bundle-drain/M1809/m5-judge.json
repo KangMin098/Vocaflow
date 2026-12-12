@@ -1,0 +1,16 @@
+{
+  "exam": "M1809",
+  "mode": "light (INBOX 21:15)",
+  "sampled": ["M1809#21", "M1809#25", "M1809#31"],
+  "scores": {
+    "M1809#21": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-GIST otherwise 경로 중 예와 요점 가르기→되풀이한 말 찾기, 끝 = takeaway.line. 열기는 물음만 세우고 답 방향은 말하지 않음."},
+    "M1809#25": {"deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 1, "fact_errors": 0, "auto_fail": ["open 누설"], "notes": "조건 밖(때·차례) 갈래 [맞댈 짝 고르기, 시간 줄 세우기] 순서 맞음. 끝은 core+but 아닌 line — 별도 수정 중이라 기록만. 열기 ability와 pause가 '사건 이름 앞인지 뒤인지'를 지목 — 사건 이름(World War Ⅱ)을 가진 선지는 4번뿐이고 바뀐 것이 바로 앞/뒤라 정답만의 변화를 짚음. '그 섬 이름은? // Guam' 은 내용 없는 되묻기에 가까움(경미)."},
+    "M1809#31": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-BLANK otherwise [같은 뜻 문장 찾기, 예들을 묶어 올리기, 중심 생각 쪽 정하기] 순서, 끝 = line. 빈칸 문장에 isn't…so much as 부정이 있어 [방향부터] 갈래 후보이나 fit=통함이라 감점 안 함. 3번 lure '상상 대신' 은 지문에 없는 대비 표현(경미, 사실 오류로 세지 않음)."}
+  },
+  "means": {"deliver": 16.67, "transfer": 4.0},
+  "repeated_open_sentences": 0,
+  "pass": false,
+  "failing_fragments": [
+    {"id": "M1809#25", "fragment": "open.cues[1] (intro/ability) + open.pauses[0]", "quote": "사건 이름이 나오면 그 앞인지 뒤인지까지 꼭 확인해요. / 사건 이름 옆에서 확인할 것은? → 그 앞인지 뒤인지", "reason": "open 누설: 정답 선지만 가진 변화(사건 기준 앞/뒤)를 열기에서 지목", "fix": "열기는 일반 요령으로: '선지에 때를 알리는 말이 있으면 원문 사건들을 먼저 시간 순으로 세워 봐요' + pause 선택지도 '때 말이 있으면 원문 사건 순서부터 / 낱말 철자부터' 로 바꿔 특정 사건 이름·앞뒤 지목을 빼기"}
+  ]
+}

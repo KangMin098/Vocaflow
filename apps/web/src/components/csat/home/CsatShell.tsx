@@ -28,6 +28,7 @@ export function CsatShell({
   exams,
   bare = false,
   testId,
+  firstStep = false,
   children,
 }: {
   place: RailPlace
@@ -36,12 +37,19 @@ export function CsatShell({
   exams: RailExam[]
   bare?: boolean
   testId?: string
+  /** 문항 걸음 화면 — 앱 내비보다 앞에 「첫 걸음으로 건너뛰기」를 둔다(LedgerProcess 들머리 `#ledger-start` 로 초점) */
+  firstStep?: boolean
   children: ReactNode
 }) {
   // 읽기 전용 — 셸 아래 화면이 기록을 쓴다. 셸이 압축본을 늦게 저장하면 그 쓰기를 덮는다
   const rec = useCsatRecord({ readOnly: true })
   return (
     <div className={`${styles.root} ${system.system}`} data-testid={testId}>
+      {firstStep ? (
+        <a href="#ledger-start" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:flex focus:min-h-11 focus:items-center focus:rounded-[var(--r-md)] focus:bg-[var(--p)] focus:px-4 focus:text-[13px] focus:font-bold focus:text-[var(--on-p)]" data-testid="csat-skip-first-step">
+          첫 걸음으로 건너뛰기
+        </a>
+      ) : null}
       <a
         href="#csat-main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:flex focus:min-h-11 focus:items-center focus:rounded-[var(--r-md)] focus:bg-[var(--p)] focus:px-4 focus:text-[13px] focus:font-bold focus:text-[var(--on-p)]"

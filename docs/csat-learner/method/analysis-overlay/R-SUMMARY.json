@@ -1,0 +1,1836 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2014B#40",
+   "field": "design_intent",
+   "value": "요약문이 or 로 두 이론을 나란히 받게 해, (A)는 자기지각 이론 문장이, (B)는 인상관리 이론 문장이 정한다. 칸마다 대응 문장을 따로 찾아 같은 뜻인지 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2014B#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 '자기 구매 결정에 대해 하는 일', (B)는 '지키려는 것'을 받는다고 정한다.",
+     "on_fail": "by not withdrawing 구절을 보고 결정을 바꾸지 않는다는 조건을 적어 둔다."
+    },
+    {
+     "step": "(A) 칸은 자기지각 이론 문장을 찾아 '추가 비용을 견디며 결정을 정당화한다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "(A) 목적어가 제품인지 결정인지 다시 본다."
+    },
+    {
+     "step": "(B) 칸은 인상관리 이론 문장을 찾아 '무책임해 보이는 인상을 피한다', 곧 체면과 같은 뜻인지 맞댄다.",
+     "on_fail": "시간·번거로움 낱말이 지문에 있는지 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2014B#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고, 다시 알아보면 시간이 든다는 상식이 그럴듯하다.",
+     "how_to_reject": "(B) 낱말을 인상관리 문장과 맞대면 지문은 시간이 아니라 무책임해 보이는 인상을 말한다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "(A)=justify: 5번째 문장 'that behavior might be used by the consumer to infer his sincere interest in the product' 의 '자기 행동에서 이유를 추론한다'와 6번째 문장 'may enable him to endure the increased cost' 의 '오른 값을 견딘다'가 합쳐져 요약문 'justify his purchase decision'(결정을 사후에 정당화한다)으로 압축된다. (B)=face: 8번째 문장 'the rather undesirable impression of being an irresponsible consumer' 의 '나쁜 인상'이 요약문 'tries to save face'(체면을 지킨다)로 바뀌어 들어간다. 지문 낱말 impression 이 선지에서 face 로 바뀐 변환이 이 칸의 설계다.",
+     "confirmed_at": {
+      "note": "문장 번호는 1 Low-balling / 2 For example / 3 These additional / 4 One explanation / 5 When the consumer agrees / 6 This inferred / 7 An alternative / 8 If the consumer were 기준. 2017 원장의 '여섯째·일곱째' 표기를 5·6으로 바로잡음.",
+      "sentence_index": [
+       5,
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "제품에 대한 진지한 관심이 애착처럼 읽힌다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 대상은 물건이 아니라 자기 결정이다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(B)가 맞고, 값이 오르면 결정을 조정할 듯하다.",
+     "how_to_reject": "(A)의 방향을 지문과 맞대면 소비자는 거래를 무르지 않고 결정을 유지한다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "번거로움을 던다는 소비자 심리가 그럴듯하다.",
+     "how_to_reject": "두 이론 어느 대응 문장도 번거로움을 줄이는 얘기가 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2015#40",
+   "field": "design_intent",
+   "value": "요약문이 Although 로 두 사람의 주장과 필자의 반박을 두 층으로 가른다. (A)는 두 사람 쪽 주장, (B)는 '사람마다 반응이 다르다'는 필자 결론을 받으므로, 칸마다 임자와 뜻을 대응 문장과 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2015#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 플라톤·톨스토이가 주장하는 예술 효과의 성질, (B)는 반응의 정도·형태가 어떠한지를 받는다고 정한다.",
+     "on_fail": "Although 절과 주절의 임자를 각각 적는다."
+    },
+    {
+     "step": "(A) 칸은 두 사람 주장 문장(겁쟁이를 그리면 겁쟁이가 된다)을 찾아 '직접적'과 같은 뜻인지 맞댄다.",
+     "on_fail": "필자의 반박 문장을 (A) 자리에 넣지 않았는지 확인한다."
+    },
+    {
+     "step": "(B) 칸은 People vary 문장을 찾아 '사람 사이에 다르다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "세 갈래 반응 사례가 하나로 모이는지 갈리는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2015#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "두 칸을 각각 짚는다. (A)=unavoidable 은 셋째 문장 'we can no more escape than we could escape an infectious disease' 가 정한다 — 전염병처럼 피할 수 없다는 비유가 곧 피할 수 없는 영향이고, 요약문의 'Plato and Tolstoy claim that works of art have a(n) (A) impact' 는 그 두 사람이 하는 주장을 옮긴 자리이므로 Plato 쪽의 'the only way to prevent this effect is to suppress such representations' 와도 방향이 같다. (B)=differ 는 다섯째 문장 'People vary a great deal both in the intensity of their response to art and in the form which that response takes' 가 정한다 — 요약문 뒤 절의 주어 'the degrees and forms of people’s actual responses' 가 이 문장의 the intensity 와 the form 을 degrees·forms 로 바꿔 적은 것이므로 술어도 이 문장의 vary a great deal 을 받아야 하고, 그것이 differ greatly 다. converge 는 이어지는 세 문장이 반응을 셋으로 갈라 놓는 것과 반대 방향이다.",
+     "confirmed_at": {
+      "note": "unavoidable 이 지문에 그 낱말로 나오지 않고 'we can no more escape than we could escape an infectious disease' 라는 비유로만 있어, 지문 낱말 찾기로 풀면 안 잡힌다. (B) 한 칸만 정하면 ⑤(favorable …… differ)가 함께 살아남는다.",
+      "sentence_index": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "neither so certain nor so direct",
+     "why_tempting": "(A) direct 가 지문 낱말 그대로다.",
+     "how_to_reject": "(B) 낱말 방향을 지문과 맞대면 지문은 사람마다 크게 다르다고 해 하나로 모인다와 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "People vary a great deal both in the intensity of their response",
+     "why_tempting": "fluctuate 가 vary 와 뜻이 겹쳐 보인다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 사람과 사람 사이의 차이이고 한 대상이 오르내리는 것이 아니다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "the effects of art are neither so certain nor so direct",
+     "why_tempting": "예측할 수 없다는 말이 지문에 실제로 있다.",
+     "how_to_reject": "그것은 필자의 반박이고 (A) 자리는 두 사람 주장의 임자를 받는다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(B)가 맞고 예술이 좋은 영향을 준다는 통념과 맞다.",
+     "how_to_reject": "(A) 낱말의 좋고 나쁨을 맞대면 두 사람은 겁쟁이가 된다는 해로운 효과를 말한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2016#40",
+   "field": "design_intent",
+   "value": "모두의 실적을 끌어내리는 넓은 요인이 (A) '맥락 요인'으로, 평균 대비 수치 비교가 (B) '수치에만 기대지 말고'로 압축된다. (A)는 여럿이 통하므로 (B)에서 rather than 의 방향을 대응 문장과 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2016#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 고려할 요인의 성질, (B)는 수치를 대하는 태도를 받는다고 정한다.",
+     "on_fail": "rather than 뒤가 버리라는 것인지 기대지 말라는 것인지 표시한다."
+    },
+    {
+     "step": "(A) 칸은 넓은 요인 문장을 찾아 '실적을 끌어내리는 바깥 맥락'과 같은 뜻인지 맞댄다.",
+     "on_fail": "그 요인이 좋은 쪽인지 나쁜 쪽인지 표시한다."
+    },
+    {
+     "step": "(B) 칸은 수치 비교 문장을 찾고, 칸 낱말 방향이 '수치를 쓰되 그것만 보지 말라'와 같은 쪽인지 맞춘다.",
+     "on_fail": "-15%·-3% 비교가 수치를 쓰는지 버리는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2016#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "2번 문장의 broad, influential factors ... of an economic nature 가 (A) contextual factors affecting the individual’s performance 로, 7번 문장의 “good” performance ... is a smaller loss 가 보여 주는 「수치만으로는 판단 불가」가 rather than rely on figures only 로 바뀐다.",
+     "confirmed_at": {
+      "note": "(A)는 2번 문장, (B)는 5~7번 사례의 결론인 7번 문장. 판별 칸은 (B).",
+      "sentence_index": [
+       2,
+       7
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 rather than 이 배제처럼 들린다.",
+     "how_to_reject": "(B) 낱말 방향을 지문 평가와 맞대면 지문은 수치를 비교해 쓰므로 수치를 제쳐 두라는 쪽과 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 통제 아래 있는 것과 뜻이 겹친다.",
+     "how_to_reject": "(B) 낱말 방향을 맞대면 수치를 버리지 말라는 뜻이 되어 지문 쓰임과 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(B)가 배제 뉘앙스와 겹친다.",
+     "how_to_reject": "(A) 낱말의 좋고 나쁨을 맞대면 지문의 요인은 실적을 끌어내리는 쪽이라 긍정 요인과 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(B)가 맞아 뒤 칸이 같다.",
+     "how_to_reject": "(A) 낱말의 좋고 나쁨을 맞대면 지문의 요인은 실적을 누르는 쪽이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2017#40",
+   "field": "design_intent",
+   "value": "주민이 환경 피해를 관광 탓으로 똑같이 돌리지 않는다는 문장이 (A)로, 반응이 엇갈린다는 문장이 (B) '서로 다른 태도'로 압축된다. 칸마다 대응 문장에서 '똑같지 않다·다르다'를 찾아 같은 뜻인지 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2017#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 주민이 환경 영향을 어떻게 하는지, (B)는 주민 태도가 어떤지를 받는다고 정한다.",
+     "on_fail": "identically 가 (A)에 붙어 있음을 표시한다."
+    },
+    {
+     "step": "(A) 칸은 not all residents attribute 문장을 찾아 '똑같이 평가하지 않는다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "통제·관리 같은 행동 동사가 지문에 있는지 본다."
+    },
+    {
+     "step": "(B) 칸은 mixed·variations 문장을 찾아 '서로 다른 태도'와 같은 뜻인지 맞댄다.",
+     "on_fail": "한 주민이 양면을 저울질하는지, 주민끼리 갈리는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2017#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "2번 문장의 reactions ... are mixed 가 (A) do not weigh tourism’s environmental influences identically(똑같이 평가하지 않는다)로, 6번 문장의 variations in residents’ feelings 가 (B) take dissimilar postures(서로 다른 태도를 취한다)로 바뀐다.",
+     "confirmed_at": {
+      "note": "(A)는 2번 문장(1번 not all residents 가 보조), (B)는 6번 문장. (A)만 확정하면 ①②③, (B)만 확정하면 ③만 남는다.",
+      "sentence_index": [
+       2,
+       6
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 commonly 가 '흔히 같은'으로 읽힌다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 commonly 는 경제 영향 얘기이고 환경 반응은 엇갈린다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "긍정과 우려가 함께 나와 균형 잡힌 태도로 읽힌다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 일부와 일부가 서로 다른 입장을 취한다는 말이지 한 사람이 균형 잡는 말이 아니다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(B) favorable 이 일부 긍정 반응과 맞는다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 인식만 다루고 주민이 영향을 통제한다는 말은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(B) conflicting 이 mixed 와 뜻이 가깝다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 원인을 돌리는 인식 동사와 통제는 같은 뜻이 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2019#40",
+   "field": "design_intent",
+   "value": "사람이 먼 산출보다 지금 산출을 더 친다는 문장이 (A) '즉각적 산출'로, 화석연료의 '시간적 이점'이 (B) '더 경쟁력 있다'로 압축된다. (B)를 셋이 공유하므로 (A)에서 시간 축을 대응 문장과 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2019#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 사람이 선호하는 산출의 성질, (B)는 화석연료가 어떠한지를 받는다고 정한다.",
+     "on_fail": "요약문의 '투입과 산출 사이 거리' 기준을 적어 둔다."
+    },
+    {
+     "step": "(A) 칸은 discount distant outputs 문장을 찾아 '지금 얻는 산출'과 같은 뜻인지 맞댄다.",
+     "on_fail": "양·편의 같은 다른 축이 들어왔는지 본다."
+    },
+    {
+     "step": "(B) 칸은 temporal advantage 문장을 찾아 칸 낱말 방향이 유리하다는 평가와 같은 쪽인지 맞춘다.",
+     "on_fail": "화석연료가 비싸다는 서술이 있는지 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2019#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "4번 문장의 preference for current consumption/return 과 1번 문장의 those available at the present time 이 (A) immediate outputs 로, 4번 문장의 also have a “temporal advantage” 가 (B) fossil fuels are more competitive 로 바뀐다.",
+     "confirmed_at": {
+      "note": "(A)는 1번·4번, (B)는 4번 문장. 3번 문장 much sooner 가 화석연료 쪽이 즉각적이라는 연결을 준다.",
+      "sentence_index": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A) available 이 지문 낱말 그대로다.",
+     "how_to_reject": "(B) 낱말의 좋고 나쁨을 맞대면 지문은 화석연료가 유리하다고 해 비싸다는 쪽과 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(B)가 맞고 재생에너지의 지연 이야기가 길다.",
+     "how_to_reject": "(A) 낱말 방향을 맞대면 사람은 먼 산출을 덜 쳐서 지연을 선호한다와 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "저장·운송 편의가 화석연료의 장점으로 나온다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 요약문은 시간 거리 기준이라 편의와 같은 뜻이 아니다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(B)가 맞고 풍부하다는 상식이 그럴듯하다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 산출의 양이 아니라 시점을 다룬다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2020#40",
+   "field": "design_intent",
+   "value": "사회적 유대의 세기가 (A) '사회적으로 묶인 정도'로, 떨어져 지낸 기간이 (B) '얼마나 오래 떨어져 있었나'로 압축된다. 헤어짐·재회 낱말에 끌리지 않고 칸마다 대응 문장의 뜻을 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2020#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 코끼리 사이 관계의 정도, (B)는 어떤 기간인지를 받는다고 정한다.",
+     "on_fail": "인사 강도가 무엇 둘을 반영하는지 지문에서 찾는다."
+    },
+    {
+     "step": "(A) 칸은 social bond 문장을 찾아 '사회적으로 묶인 정도'와 같은 뜻인지 맞댄다.",
+     "on_fail": "책임·경쟁 같은 낱말이 지문에 있는지 본다."
+    },
+    {
+     "step": "(B) 칸은 duration of the separation 문장을 찾아 '떨어져 있던 기간'과 같은 뜻인지 맞댄다.",
+     "on_fail": "함께 있던 기간과 떨어진 기간을 나눠 적는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2020#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "2번 문장의 the social bond 와 5번 문장의 the level of intimacy 가 (A) socially tied(사회적으로 묶인)로, 5번 문장의 the duration of the separation 이 how long they have been parted(얼마나 오래 떨어져 있었나)로 그대로 바뀐다.",
+     "confirmed_at": {
+      "note": "(A)는 2번·5번, (B)는 5번 문장(4번 문장 after long absences 가 보조).",
+      "sentence_index": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "재회 낱말이 united 와 겹친다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 떨어져 있던 기간이라 함께 있던 기간과 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(B) isolated 가 오랜 부재와 방향이 맞다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 유대의 세기를 말하고 책임은 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 코끼리에서 멸종 위기가 떠오른다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 보전 상태가 아니라 떨어진 기간을 말한다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(B) disconnected 가 방향이 맞다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 유대의 세기이지 경쟁 정도가 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2021#40",
+   "field": "design_intent",
+   "value": "정치권력=강제력이라는 등식은 서구의 고정관념일 뿐 보편이 아니라는 주장을 '우리 관념으로 남을 이해하는 것은 (A)하다, 관념이 문화마다 (B)하지 않기 때문'으로 바꿨다. (B) 앞 not 까지 읽어 칸 낱말 방향을 맞추는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2021#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 우리 관념 적용에 대한 평가, (B)는 not 뒤에서 관념이 문화 전반에 어떠한지를 받는다고 정한다.",
+     "on_fail": "(B) 앞 부정어에 동그라미를 친다."
+    },
+    {
+     "step": "(A) 칸은 마지막 문장(편향)을 찾아 칸 낱말의 좋고 나쁨이 부정 평가와 같은 쪽인지 맞춘다.",
+     "on_fail": "bias 가 칭찬인지 비판인지 표시한다."
+    },
+    {
+     "step": "(B) 칸은 not a universal 문장을 찾아 'not+칸'이 '보편이 아니다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "칸 낱말에 not 을 붙여 소리 내어 읽어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2021#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "rational 이 학술 서술에 무난하다.",
+     "how_to_reject": "(A) 낱말의 좋고 나쁨을 맞대면 지문은 그 적용을 편향이라 해 긍정 평가가 올 수 없다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "The conception of political power as a coercive force",
+     "why_tempting": "universal 을 흔하다로 옮겨 놓았다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 보편은 모든 문화에 공통이라는 뜻이지 자주 보인다가 아니다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "confirms": "(A) misguided 는 마지막 문장의 cultural obsessions of our own, a bias 를 받는다. (B) uniform 은 7번째 문장 is not a universal 을 요약문의 not 구문에 맞춰 옮긴 것이다 — 관념이 문화 전반에 걸쳐 한결같지 않다.",
+     "why_correct": "(B) 칸이 ③과 ④를 가르는 자리다 — 근거 문장 'The conception of political power as a coercive force, while it may be a Western fixation, is not a universal' 이 요약문 'ideas of political power are not (B) across cultures' 와 부정문 모양까지 같으므로 (B)에는 universal 과 같은 뜻인 uniform 이 들어간다. varied 를 넣으면 not varied 가 되어 이 문장과 정반대다. (A) 칸은 다른 문장이 받친다 — 마지막 문장의 'cultural obsessions of our own, a bias long reflected in anthropological constructs' 와 앞 문장의 'is a shaky one' 이 우리 관념으로 남의 정치권력을 재는 일을 편향으로 규정하므로 부정 평가어 misguided 가 맞는다. 다만 (A)만으로는 ④ unreasonable 과 갈리지 않는다.",
+     "confirmed_at": {
+      "note": "(A)는 9·10번째 문장이 부정 평가라는 방향만 주고, ③과 ④를 실제로 가르는 것은 7번째 문장이 정하는 (B)다",
+      "sentence_index": [
+       7,
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "ideas of political power are not (B) ______ across cultures",
+     "why_tempting": "(A)가 맞고 varied 가 문화마다 다르다와 겹친다.",
+     "how_to_reject": "(B)에 not 을 붙이면 다양하지 않다가 되어 지문 방향과 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "효과적·객관적이 학문 서술에 흔하다.",
+     "how_to_reject": "지문의 대응 문장은 보편성과 편향뿐이고 효과나 객관성은 논하지 않는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2022#40",
+   "field": "design_intent",
+   "value": "설명 이론의 두 대안 — 최소 수의 일반화로 묶는 통합 견해와 개별 사건에서 규칙성이 흘러나온다는 인과 견해 — 를 either~or 로 묶었다. (A)는 수량 방향, (B)는 마지막 낱말 regularities 를 바꾼 말인지 대응 문장과 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2022#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 첫 견해의 일반화 수, (B)는 둘째 견해에서 개별 현상에서 끌어낸 것을 받는다고 정한다.",
+     "on_fail": "either 쪽과 or 쪽을 각각 어느 단락이 설명하는지 표시한다."
+    },
+    {
+     "step": "(A) 칸은 minimal number 와 비교급 문장을 찾아 '줄일수록 좋다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "고정·제한 같은 말이 줄인다는 방향을 담는지 본다."
+    },
+    {
+     "step": "(B) 칸은 마지막 문장의 regularities 를 찾아 같은 뜻의 낱말인지 맞댄다.",
+     "on_fail": "첫 견해의 낱말이 (B) 자리에 왔는지 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2022#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "confirms": "(A) least 는 'a minimal number of generalizations' + 'the more economical … the deeper' 의 비교급을 그대로 옮긴다. (B) patterns 는 마지막 문장의 regularities 를 바꿔 쓴 말이고, 요약문의 'drawn from individual phenomena' 는 'This view sees the explanation of individual events as primary, with the explanation of generalizations flowing from them' 과 일치한다.",
+     "why_correct": "(A) 칸: 요약문의 '(A) number of principles covering all observations' 는 첫째 견해를 받는데, 그 견해 문장이 'under a minimal number of generalizations' 로 수를 최소화하는 쪽이고 이어지는 'the more economical the systematization, the deeper our understanding' 이 적을수록 낫다는 비교급으로 방향을 못박으므로 least 다 — fixed·limited 는 이 비교급을 담지 못한다. (B) 칸: 다른 문장이 준다 — 마지막 문장 'the explanation of scientific generalizations comes from the causal mechanisms that produce the regularities' 의 regularities 와 'sees the explanation of individual events as primary' 가 개별 현상에서 끌어낸 규칙성을 가리키므로 general patterns 다.",
+     "confirmed_at": {
+      "note": "(A)는 minimal 과 the more economical 두 자리가 함께 확정하고, (B)는 마지막 문장의 regularities 가 단독으로 확정한다 — (A)가 정답과 같은 오답 ⑤ least … assumptions 가 있으므로 (B)를 마지막 문장에서 따로 확인해야 한다",
+      "sentence_index": [
+       2,
+       4,
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "fixed 가 법칙 틀과 어울려 보인다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 더 줄일수록 좋다는 비교급이라 고정과 뜻이 다르다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "under a minimal number of generalizations",
+     "why_tempting": "limited 가 minimal 의 바꿔 쓰기처럼 들린다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 제한은 상한일 뿐 최소로 줄인다는 뜻을 담지 못한다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "an economical framework of laws or generalizations",
+     "why_tempting": "laws 가 지문 낱말처럼 느껴진다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 laws 는 첫 견해 자리 낱말이고 둘째 견해는 규칙성이다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 가정이 과학철학에 자연스럽다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 규칙성이라 했지 가정이라 하지 않았다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2024#40",
+   "field": "design_intent",
+   "value": "(A) 다섯 낱말의 방향을 모두 다르게 깔아 두 칸을 따로 정하게 했다. 평범한 재능으로도 한 과목씩 다루면 뛰어난 성과가 가능하다는 문장과 지식이 압축되어 자리가 남는다는 문장에 칸마다 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2024#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 한 과목씩 다루는 것이 성과에 하는 일, (B)는 지식 압축이 공간에 하는 일을 받는다고 정한다.",
+     "on_fail": "work 가 성과인지 노력인지 표시한다."
+    },
+    {
+     "step": "(A) 칸은 첫 문장을 찾아 칸 낱말 방향이 '가능하게 한다'와 같은 쪽인지 맞춘다.",
+     "on_fail": "막는다·늦춘다 쪽 낱말을 먼저 지운다."
+    },
+    {
+     "step": "(B) 칸은 remains 문장을 찾아 '자리를 남긴다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "압축되는 것이 지식인지 공간인지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2024#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "(A) enables 는 1문장 can produce notable work ... so long as 의 조건-가능 관계를 옮긴 것이고, (B) leaves 는 7문장 sufficient space remains 를 뇌가 공간을 남긴다는 타동 구문으로 옮긴 것이다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(B) spares 가 leaves 와 같은 뜻이다.",
+     "how_to_reject": "(A) 낱말 방향을 지문 평가와 맞대면 한 과목씩 다루면 성과가 가능하다는 쪽이라 방해와 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "although later work will weaken earlier attainments in the other spheres",
+     "why_tempting": "(B) creates 가 새 공간이 생긴다는 결론과 비슷하다.",
+     "how_to_reject": "(A) 낱말 방향을 맞대면 늦춘다는 서술은 없고, 공간도 새로 만드는 게 아니라 남는다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "work 를 노력으로 읽으면 문장이 매끄럽다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 work 는 성과를 옮긴 목적어라 요구한다와 뜻이 맞지 않는다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "diminishes 가 압축 서술과 겹쳐 보인다.",
+     "how_to_reject": "(B) 낱말 방향을 맞대면 압축되는 것은 지식이고 공간은 남는 쪽이라 줄어든다와 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2025#40",
+   "field": "design_intent",
+   "value": "(A)는 '정밀하게 통제되어 만들어진다'의 controlled 를 명사로 바꾼 말, (B)는 '늘 그렇지는 않다'는 부분 부정을 옮긴 말이다. 의미가 가까운 낱말과 강도가 다른 낱말을 대응 문장과 하나씩 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2025#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 합성 성분의 성질, (B)는 그 성질이 천연이 더 안전하다는 통념에 하는 일을 받는다고 정한다.",
+     "on_fail": "통념 문장(not always the case)을 표시한다."
+    },
+    {
+     "step": "(A) 칸은 precisely controlled 문장을 찾아 '통제 가능성'과 같은 뜻인지 맞댄다.",
+     "on_fail": "비용·접근성 낱말이 지문에 있는지 본다."
+    },
+    {
+     "step": "(B) 칸은 not always 문장을 찾고, 칸 낱말 방향과 강도가 '의문을 던진다' 수준인지 맞춘다.",
+     "on_fail": "뒤집다·강화하다처럼 강도나 방향이 다른 낱말을 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2025#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "(A) controllability 는 인용의 precisely controlled fashion 의 controlled 를 공정의 성질 명사로 바꾼 것이고, (B) challenge 는 1번 문장 but this is not always the case 가 통념(합성 성분이 더 해롭다)을 반박하는 태도와 대응한다.",
+     "confirmed_at": {
+      "note": "(A)는 2번 문장, (B)는 1번 문장에서 따로 확정된다.",
+      "sentence_index": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A) predictability 가 성분이 잘 정의됨과 이어진다.",
+     "how_to_reject": "(B) 낱말 방향을 지문과 맞대면 통념을 뒷받침한다가 되어 반박과 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A) manageability 가 controlled 와 뜻이 가깝다.",
+     "how_to_reject": "(B) 낱말 방향을 맞대면 통념을 강화한다가 되어 지문의 반박과 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "reverse 가 반박과 맞아 보인다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 늘 맞지는 않다는 부분 부정이라 뒤집다와 강도가 다르고, 비용 서술도 없다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(B) question 이 첫 문장과 잘 맞다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 정밀한 통제를 말하고 접근성은 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2026#40",
+   "field": "design_intent",
+   "value": "However 하나가 문항을 지탱한다. 그 앞까지만 읽으면 (B)에 잃는다는 동사를 넣고, 뒤까지 읽으면 관객을 유지한다는 동사여야 한다. (A)는 여럿이 통하게 열어 두어 (B)의 방향을 지문 평가와 맞추는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2026#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 외부 자금 의존 때문에 겪는 것, (B)는 공연예술이 관객에게 하는 일을 받는다고 정한다.",
+     "on_fail": "due to 구절이 (A)의 원인임을 표시한다."
+    },
+    {
+     "step": "(A) 칸은 unstable 문장을 찾아 '불확실함·어려움'과 같은 뜻인지 맞댄다.",
+     "on_fail": "안정·불균형 같은 다른 뜻을 지운다."
+    },
+    {
+     "step": "(B) 칸은 However 뒤 retain 문장을 찾아 칸 낱말 방향이 '유지한다'와 같은 쪽인지 맞춘다.",
+     "on_fail": "However 앞 문장에서 멈추지 않았는지 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "2026#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 However 앞에서 멈추면 잃는다가 자연스럽다.",
+     "how_to_reject": "(B) 낱말 방향을 지문과 맞대면 However 뒤에서 관객을 끌어당기는 힘을 지킨다고 한다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "imbalance 가 재정 문제처럼 들린다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 불안정을 말하고, 관객도 분열이 아니라 유지된다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "(A) challenges 는 5문장 economically unstable ... depend on public and corporate funding 을 재정적 난제로 옮긴 것이고, (B) secure 는 6문장 retain their power of fascination for ... audiences, who prize 를 가치를 아는 관객을 확보한다로 옮긴 것이다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(B) reach 가 관객 유지와 방향이 같다.",
+     "how_to_reject": "(A) 낱말 방향을 맞대면 외부 자금 의존 때문에 불안정해진다는 쪽이라 안정과 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "support 가 sustain·funding 과 겹친다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지원하는 쪽은 기관이고 공연예술은 관객을 붙잡는 쪽이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M1809#40",
+   "field": "design_intent",
+   "value": "지역 네트워크의 약점을 자족성으로 규정하고, 결속이 가장 높은 동네가 바깥 동맹과 이어지지 못한 사례를 든다. (A)는 '바깥과의 유대'를 꾸미므로 안쪽 결속을 그대로 옮기지 않고 대응 문장과 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M1809#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 바깥과의 유대가 어떠한지, (B)는 새 정보 노출에서 구성원이 얻는 것을 받는다고 정한다.",
+     "on_fail": "(A)가 꾸미는 명사를 다시 본다."
+    },
+    {
+     "step": "(A) 칸은 바깥 동맹과 이어지지 못한다는 문장을 찾아 '느슨한 유대'와 같은 뜻인지 맞댄다.",
+     "on_fail": "안쪽 결속과 바깥 유대를 나눠 적는다."
+    },
+    {
+     "step": "(B) 칸은 benefit from 문장을 찾아 칸 낱말이 '이득을 얻다'와 같은 뜻·방향인지 맞춘다.",
+     "on_fail": "from 에 붙는 숙어 뜻을 하나씩 대어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M1809#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "confirms": "(A) loose 는 첫 문장의 they lack input as well as outreach 와 둘째 문장의 for lack of ties to possible allies elsewhere in the city 를 받는다(요약문의 한정어가 ties to the outside 이므로 바깥과의 유대가 기준이다). (B) profit 은 다섯째 문장의 members benefit from a constant flow of new information 을 받는다.",
+     "why_correct": "(A) 칸: 2번째 문장 'for lack of ties to possible allies elsewhere in the city' 가 결속이 강한 동네의 바깥 연결을 lack 으로 규정하므로 'whose (A) ties to the outside' 에는 loose 가 온다 — close 를 넣으면 같은 요약문의 'restrict them within their boundaries' 라는 결과가 나오지 않는다. (B) 칸: 다른 문장이 준다 — 5번째 문장 'But members benefit from a constant flow of new information' 이 요약문의 '(B) from exposure to new information' 과 전치사 from 까지 같은 모양이라 benefit 에 해당하는 profit 이다. stem 은 from 이 맞아도 이득이 아니라 기원을 말하게 된다.",
+     "confirmed_at": {
+      "note": "(A)만 같은 오답 ②③(loose … stem / withdraw)이 있으므로 (B)는 5번째 문장의 benefit 에서 따로 확인해야 한다",
+      "sentence_index": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 stem from 숙어가 자동으로 떠오른다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 이득을 얻는다고 해 비롯된다와 뜻이 다르다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "결속이 약하다는 부정 문장이 있다.",
+     "how_to_reject": "(B) 낱말 방향을 지문과 맞대면 But 뒤에서 이득을 얻는다고 해 물러난다와 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(B)가 맞고 결속이 높다는 문장이 있다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 긴밀한 것은 안쪽 결속이고 칸은 바깥 유대를 꾸민다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "neighborhoods with the highest levels of solidarity",
+     "why_tempting": "강한 결속과 형성의 인상과 어울린다.",
+     "how_to_reject": "두 칸 모두 대응 문장과 뜻이 달라, (A)는 바깥 유대가 아니고 (B)는 이득을 담지 못한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2006#40",
+   "field": "design_intent",
+   "value": "sustainability 의 쓰임이 두 시기로 갈린다 — 처음엔 친환경으로 보이고 싶을 뿐 행동은 바꿀 뜻이 없던 사람들의 홍보어, 뒤엔 실제 감축 과제. while 절과 주절의 칸에 시기별 태도 동사를 대응 문장과 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2006#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 앞 시기 사람들의 태도, (B)는 뒤 시기 사람들의 태도를 받는다고 정한다.",
+     "on_fail": "But then 으로 꺾이는 자리를 표시한다."
+    },
+    {
+     "step": "(A) 칸은 첫 문장(보이고 싶었으나 바꿀 뜻은 없었다)을 찾아 '그런 척했다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "보이길 원한 것과 거부한 것을 구분한다."
+    },
+    {
+     "step": "(B) 칸은 마지막 문장(실제 감축 과제)을 찾아 칸 낱말 방향이 '실현한다'와 같은 쪽인지 맞춘다.",
+     "on_fail": "뒤 시기 어조가 진지한지 냉소적인지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2006#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "confirms": "(A) pretended 는 첫 문장의 wanted to be seen as pro-environmental but who did not really intend to change their behavior 와 둘째 문장의 a public relations term 을 받는다. (B) actualize 는 셋째 문장 use the term in a serious manner 와 마지막 문장의 폐기물·오염·탄소 배출 감축 과제를 받는다.",
+     "why_correct": "(A) 칸: 첫 문장 'wanted to be seen as pro-environmental but who did not really intend to change their behavior' 가 초기 사용자를 보이기만 하고 행동할 뜻은 없던 쪽으로 규정하므로 'who (A) to be eco-conscious' 에는 pretended 가 온다 — attempted 로는 but 뒤의 did not really intend 가 설명되지 않는다. (B) 칸: 다른 문장이 준다 — 3번째 문장 'started to use the term in a serious manner' 와 마지막 문장 'making the company more efficient by reducing wastes and pollution' 이 뒤 시기 사용자가 생각을 실제 업무로 옮겼음을 보이므로 actualize 다.",
+     "confirmed_at": {
+      "note": "(A)만 같은 오답 ② pretended … disregard 가 있으므로 (B)는 3·5번째 문장에서 따로 확인해야 한다",
+      "sentence_index": [
+       1,
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 앞의 냉소 어조가 이어질 듯하다.",
+     "how_to_reject": "(B) 낱말 방향을 지문과 맞대면 뒤 시기는 진지하게 실제 감축을 맡아 부정 동사와 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "but who did not really intend to change their behavior",
+     "why_tempting": "(B)가 맞아 절반이 같다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 그렇게 보이길 원했다고 해 거부했다와 뜻이 다르다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "but who did not really intend to change their behavior",
+     "why_tempting": "강한 두 낱말이 대비를 선명하게 한다.",
+     "how_to_reject": "(A)는 보이길 원했다와 다르고, (B)도 구체적 감축 과제와 같은 뜻이 아니다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "attempted 가 wanted 와 겹쳐 보인다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 되려고 시도했다는 뜻이라 바꿀 뜻이 없었다와 부딪친다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2106#40",
+   "field": "design_intent",
+   "value": "화석이 남기 쉬운 환경이 따로 있다는 문장이 (A)의 원인 명사로, '단정할 수 없다'는 문장이 (B) 앞 cannot definitely 와 짝이 되는 동사로 압축된다. (B)는 cannot 과 묶여 극성이 뒤집히므로, 칸 낱말 방향을 지문 평가와 맞추는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2106#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 화석 기록이 치우치는 원인, (B)는 cannot definitely 뒤에서 기록이 사실에 하는 일을 받는다고 정한다.",
+     "on_fail": "cannot 에 동그라미를 쳐 둔다."
+    },
+    {
+     "step": "(A) 칸은 첫 문장(어떤 환경이 화석화에 유리하다)을 찾아 '환경적'과 같은 뜻인지 맞댄다.",
+     "on_fail": "실험·우연 같은 다른 원인이 지문에 있는지 본다."
+    },
+    {
+     "step": "(B) 칸은 cannot assume·조심스런 진술 문장을 찾고, 'cannot+칸'이 '확증하지 못한다'와 같은 쪽인지 맞춘다.",
+     "on_fail": "칸 낱말에 cannot 을 붙여 읽어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2106#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "1번 문장의 environments 가 (A) environmental conditions 로 형용사화되고, 2번 문장의 cannot assume ... more individuals 와 7번 문장의 conservative statements 가 cannot definitely clarify its population size or the times of its appearance and extinction 으로 바뀐다 — clarify 가 cannot 과 묶여 「확정하지 못한다」는 원문 극성을 그대로 유지한다.",
+     "confirmed_at": {
+      "note": "(A)는 1번, (B)는 2번(개체 수)·7번(시점) 두 문장이 함께 확정한다.",
+      "sentence_index": [
+       1,
+       2,
+       7
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(B) confirm 이 cannot 과 묶여 결론과 맞는다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 환경과 상황이지 실험 조건이 아니다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "reveal 이 발견 이미지와 겹친다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 자연 조건이라 실험과 같은 뜻이 아니다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 conceal 이 증거 부재와 이어진다.",
+     "how_to_reject": "(B)에 cannot 을 붙이면 숨기지 못한다가 되어 단정할 수 없다는 지문 방향과 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "우연히 유리했다는 인상이 있다.",
+     "how_to_reject": "(B) mask 도 cannot 과 묶이면 드러낸다가 되어 방향이 반대이고, 원인도 우연이 아니라 환경 차이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2109#40",
+   "field": "design_intent",
+   "value": "물질주의가 사회적 필요 충족을 가로막고 사람들이 가치 중심 삶을 원한다는 문장이 (A)를, 남들도 같은 생각이라 놀랐다는 문장이 (B)를 정한다. 칸마다 막히는 행위와 걱정의 성질을 대응 문장과 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2109#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 물질주의가 막는 행위, (B)는 사람들의 걱정이 실제로 어떠한지를 받는다고 정한다.",
+     "on_fail": "keeps them from 뒤에 무엇이 와야 하는지 적는다."
+    },
+    {
+     "step": "(A) 칸은 첫 문장(물질주의가 사회적 필요 충족을 가로막는다)을 찾아 '가치를 추구하다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "막는 것이 추구인지 부정인지 하나씩 넣어 본다."
+    },
+    {
+     "step": "(B) 칸은 others share 문장을 찾아 칸 낱말이 '함께 갖는 걱정'과 같은 뜻인지 맞댄다.",
+     "on_fail": "as if 로 표시된 착각 문장을 결론으로 쓰지 않았는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2109#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(A) pursuing 이 맞다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 걱정이 공유된다는 말이지 불필요하다는 평가가 아니다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "(A) pursuing 은 1번 문장 comes between them and the satisfaction of their social needs 와 3번 문장 move ... toward a way of life more centred on values 를 물질주의가 가치 추구를 막는다로 옮겼고, (B) common 은 인용의 others share[d] their views 를 여럿이 함께 지닌으로 옮겼다.",
+     "confirmed_at": {
+      "note": "(A)는 ①②③이 성립하므로 판별 칸은 (B)다.",
+      "sentence_index": [
+       1,
+       3,
+       6
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "personal 이 private 과 뜻이 같다.",
+     "how_to_reject": "(B) 낱말 방향을 맞대면 private 은 착각이고 실제로는 남들과 공유된다는 쪽이다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "denying 이 부의 부정적 태도와 이어진다.",
+     "how_to_reject": "(A)에 넣으면 물질주의가 가치를 지키게 한다가 되어 지문 방향과 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "primary 가 다수의 가치 중시 인상과 맞다.",
+     "how_to_reject": "(A) denying 을 넣으면 막히는 행위가 추구에서 부정으로 바뀌어 방향이 뒤집힌다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2206#40",
+   "field": "design_intent",
+   "value": "소유 주장의 영속성과 대대로 보존된다는 문장이 (A) '오래가는'을, 나무 심기가 애국 행위로 여겨졌다는 문장이 (B)를 정한다. 칸마다 대응 문장의 뜻과 좋고 나쁨을 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2206#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 귀족 소유의 성질, (B)는 나무 심기가 충성에 대해 하는 일을 받는다고 정한다.",
+     "on_fail": "나무 심기의 목적 둘을 지문에서 나눠 적는다."
+    },
+    {
+     "step": "(A) 칸은 permanence 문장을 찾아 '오래가는'과 같은 뜻인지 맞댄다.",
+     "on_fail": "공식성·불안정 같은 다른 성분이 들어왔는지 본다."
+    },
+    {
+     "step": "(B) 칸은 patriotic act 문장을 찾고, 칸 낱말의 좋고 나쁨이 진짜 애국 행위라는 평가와 같은 쪽인지 맞춘다.",
+     "on_fail": "과장·조작처럼 부정 평가 낱말을 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2206#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "confirmation 이 충성 확인으로 그럴듯하다.",
+     "how_to_reject": "(A) 낱말 방향을 맞대면 지문은 소유가 오래감을 말해 불안정과 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "과장이 귀족 과시 인상과 맞다.",
+     "how_to_reject": "(A)는 영속성과 반대이고 (B)의 좋고 나쁨도 진짜 애국 행위라는 평가와 어긋난다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "(A) lasting 은 인용의 the permanence of their claim 과 3번 문장 preserved and continued from age to age 를 오래가는으로 옮겼고, (B) exhibition 은 4번 문장 being regarded as a patriotic act 를 나라에 대한 충성을 공개적으로 보여 주는 행위로 옮겼다. 줄지어 심은 나무(2번 문장 usually in lines)는 누구나 보는 표지다.",
+     "confirmed_at": {
+      "note": "(A)는 ③④가 함께 맞으므로 판별 칸은 (B)다.",
+      "sentence_index": [
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A) lasting 이 맞다.",
+     "how_to_reject": "(B) 낱말의 좋고 나쁨을 맞대면 지문은 부족을 메우는 실제 애국 행위라 조작과 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "공식 선언 분위기와 겹친다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문이 강조한 것은 영속성이지 공식성이 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2209#40",
+   "field": "design_intent",
+   "value": "맥락에서 떼어 낸 한 결정에서는 컴퓨터가 놀라운 도구를 준다는 문장이 (A) '뛰어난'을, 시야를 줄이고 사건을 고립시킨다는 문장이 (B) '포괄적'을 정한다. 칸마다 지문 평가의 방향과 맞추는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2209#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 컴퓨터 도구의 평가, (B)는 컴퓨터가 방해하는 판단의 성질을 받는다고 정한다.",
+     "on_fail": "clearly 가 (A) 평가를 받쳐 줌을 표시한다."
+    },
+    {
+     "step": "(A) 칸은 tools unimaginable 문장을 찾아 칸 낱말의 좋고 나쁨이 높은 평가와 같은 쪽인지 맞춘다.",
+     "on_fail": "불완전·비효율 같은 부정어를 지운다."
+    },
+    {
+     "step": "(B) 칸은 시야가 줄고 역사적 흐름을 못 본다는 문장을 찾아 '포괄적'과 같은 뜻인지 맞댄다.",
+     "on_fail": "법·속도 같은 다른 축이 들어왔는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2209#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "(A) competent 는 인용의 tools unimaginable even a decade ago 를 능숙한으로 옮겼고, (B) comprehensive 는 6번 문장 perspective 와 8번 문장 part of a historical continuum 을 전체를 아우르는 판단으로 옮겼다.",
+     "confirmed_at": {
+      "note": "(A)는 ①②④가 성립하므로 판별 칸은 (B)다.",
+      "sentence_index": [
+       5,
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "dominant 가 정보 장악 인상과 맞다.",
+     "how_to_reject": "(B) 낱말 방향을 맞대면 편향된 판단을 막는다가 되어 컴퓨터가 판단을 낫게 한다는 반대 뜻이 된다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "informed 가 정보 글에 그럴듯하다.",
+     "how_to_reject": "(A) 낱말의 좋고 나쁨을 맞대면 지문은 도구를 높이 평가해 불완전과 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(A) impressive 가 맞다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 문제는 법이 아니라 역사적 흐름을 못 보는 시야다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "timely 가 즉각적 소통과 겹친다.",
+     "how_to_reject": "(A) 낱말 방향을 맞대면 비효율은 높은 평가와 반대이고, 즉각성은 오히려 컴퓨터의 장점이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2306#40",
+   "field": "design_intent",
+   "value": "몸은 덜 움직이는데 이동성과 권력은 늘었다는 역설과, 엘리트와 밑바닥 사람들의 이동 권한 차이를 한 요약문에 눌러 담았다. less 가 박힌 (A)와 차이를 받는 (B)의 방향을 대응 문장과 맞추는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2306#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 less 뒤에서 몸의 움직임이 어떠한지, (B)는 이동 권한이 만드는 것을 받는다고 정한다.",
+     "on_fail": "less 에 동그라미를 친다."
+    },
+    {
+     "step": "(A) 칸은 몸이 점점 움직이지 않는 그릇이 된다는 문장을 찾아 'less+칸'이 같은 뜻인지 맞댄다.",
+     "on_fail": "칸 낱말에 less 를 붙여 읽어 본다."
+    },
+    {
+     "step": "(B) 칸은 마지막 두 문장(위아래 집단의 차이)을 찾아 칸 낱말 방향이 차이·배제와 같은 쪽인지 맞춘다.",
+     "on_fail": "성장·서비스처럼 다른 축을 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2306#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "요약문은 bodily movement is less (A) 와 raises the issue of social (B) 두 칸을 서로 다른 대목에서 가져온다. (A)=necessary 는 앞쪽의 passive non-moving container · terminal creatures, who spend most of their time at rest 에 걸리고, (B)=inequality 는 끝의 elites exercise their power to move money, things and people, while they themselves do not need to move at all 과 Others, at the bottom of this power, are victims of mobility-structured social exclusion 의 위아래 대비에 걸린다. 두 칸의 근거가 지문의 서로 다른 극에 있고, necessary 를 쓴 선지가 둘이라 (B)에서 최종 판정이 난다.",
+     "confirmed_at": {
+      "note": "(B)의 근거는 They cannot decide how and where to move 이하 마지막 문장까지 이어진다 — 이동할 권리도 머무를 권리도 없다는 것이 사회적 불평등의 내용이다.",
+      "sentence_index": [
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 growth 가 가속 인상과 맞다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 마지막 두 문장은 성장이 아니라 두 집단의 차이를 말한다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "움직이지 않음을 '제한된'으로 옮겼다.",
+     "how_to_reject": "(A)에 less 를 붙이면 덜 제한된다가 되어 몸이 움직이지 않는다는 지문과 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "두 낱말 다 정보사회 글에 무난하다.",
+     "how_to_reject": "움직임이 바람직한지 평가한 문장도, 서비스를 말한 문장도 지문에 없다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(B) divide 가 배제와 겹쳐 들린다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 쉬고 지낸다는 말은 움직임이 바람직하다는 뜻이 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2309#40",
+   "field": "design_intent",
+   "value": "작은 물건과 큰 규모 프로젝트를 크기로 대비하고, 후자에서는 관리 조직과 절차가 창의성만큼 중요하다고 말한다. (A)는 대비 기준, (B)는 팀 환경을 다루는 동사를 서로 다른 문장에서 찾아 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2309#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 프로젝트를 가르는 기준, (B)는 디자이너가 팀 환경에 대해 해야 하는 일을 받는다고 정한다.",
+     "on_fail": "두 부류의 예시를 각각 적는다."
+    },
+    {
+     "step": "(A) 칸은 small objects 와 larger-scale 문장을 찾아 '크기'와 같은 뜻인지 맞댄다.",
+     "on_fail": "비용·목적 낱말이 지문에 있는지 본다."
+    },
+    {
+     "step": "(B) 칸은 마지막 문장(관리 조직과 절차가 중요)을 찾아 칸 낱말이 '체계화해 다룬다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "파악·조사 같은 약한 동사를 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2309#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "요약문 Depending on the (A) of a project 의 (A)=size 는 지문이 프로젝트를 가르는 기준으로 쓴 relatively small objects 와 In larger-scale projects 두 표현에 걸리고, the capacity of designers to (B) team-based working environments 의 (B)=coordinate 는 In the latter case, management organization and processes can be equally as relevant as designers’ creativity 에 걸린다. 요약문이 팀 역량과 personal qualities 를 대등하게 놓는 것도 이 문장의 equally as relevant as 와 같은 구조다. (A) 열에 같은 낱말이 두 번씩 나오므로 최종 판정은 (B)에서 난다.",
+     "confirmed_at": {
+      "note": "the latter case 가 무엇을 받는지는 바로 앞 문장의 those working in a group 이다 — 앞 문장을 안 보면 (B)의 목적어가 팀 환경이라는 것이 확정되지 않는다.",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "기술적 복잡도가 비용 인상을 준다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문의 기준은 크기이고 비용을 말한 문장은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(A) size 가 맞다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 조직과 절차를 다루는 능력을 요구해 파악과 뜻이 다르다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "비용과 혁신이 디자인 글에 흔하다.",
+     "how_to_reject": "비용 서술은 없고 팀 작업에 요구되는 것은 관리 조직과 절차다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "목적에 따라 성격이 달라진다는 통념이 있다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 예시는 목적이 아니라 크기로 묶였다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2406#40",
+   "field": "design_intent",
+   "value": "뒤의 진화를 묶는 짐과 '정밀한 맞춤도 제약으로 볼 수 있다'는 문장이 (A)를 제약 쪽으로, environment 문장이 (B)를 정한다. 오답은 (A)에 긍정·중립어를 넣었으므로 칸 낱말 방향을 지문 평가와 맞추는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2406#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 생존 특성이 앞으로의 진화에 하는 역할, (B)는 맞춤이 일어나는 자리를 받는다고 정한다.",
+     "on_fail": "may equally be seen 문장의 반전을 표시한다."
+    },
+    {
+     "step": "(A) 칸은 constrain·constraints 문장을 찾아 칸 낱말 방향이 제약과 같은 쪽인지 맞춘다.",
+     "on_fail": "개선·이점 같은 긍정어를 지운다."
+    },
+    {
+     "step": "(B) 칸은 생물과 환경의 맞춤 문장을 찾아 '환경'과 같은 뜻인지 맞댄다.",
+     "on_fail": "코알라 먹이 같은 예시 세부를 칸에 넣지 않았는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2406#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "코알라 먹이 예에서 diet 가 끌려 나온다.",
+     "how_to_reject": "(A) 낱말 방향을 맞대면 지문은 제약이라 개선과 반대이고, 먹이는 한 예의 세부다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "(A) obstacle 은 인용의 constraints 와 5번 문장 constrain 을 적응력에 대한 장애로 옮겼고, (B) surroundings 는 인용의 its environment 를 바꿔 쓴 것이다.",
+     "confirmed_at": {
+      "note": "두 열 모두 정답과 같은 뜻의 오답 낱말이 없어 한 칸만 확인해도 ②로 닫힌다.",
+      "sentence_index": [
+       4,
+       5,
+       7
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "genes 가 첫 문장 낱말이다.",
+     "how_to_reject": "(A) 낱말의 좋고 나쁨을 맞대면 성공처럼 보여도 제약이라는 반전을 놓쳤다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "전문어라 틀린 데가 없어 보인다.",
+     "how_to_reject": "(A) 조절자는 제한의 뜻을 담지 못하고 (B) 기제는 지문에 없으며 자리는 환경이다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "traits 가 characteristics 와 같은 뜻이다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 특성은 제약을 주는 쪽이지 맞춤이 일어나는 자리가 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2506#40",
+   "field": "design_intent",
+   "value": "경제 성장의 기여는 부정할 수 없지만 일부만 설명한다는 문장이 (A)를 '약간 도움이 되는' 정도로, 직접 공공 지원 없이는 기근을 막을 수 없다는 문장이 (B)를 '결정적'으로 정한다. 칸마다 평가의 정도와 방향을 맞추는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2506#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 somewhat 과 함께 경제 성장의 역할, (B)는 직접 지원의 역할을 받는다고 정한다.",
+     "on_fail": "somewhat 에 동그라미를 친다."
+    },
+    {
+     "step": "(A) 칸은 cannot be denied·small part 문장을 찾아 칸 낱말이 '약간 도움이 되는' 쪽인지 맞춘다.",
+     "on_fail": "지배적·방해하는 같은 낱말을 지운다."
+    },
+    {
+     "step": "(B) 칸은 real achievements 문장을 찾아 칸 낱말이 '결정적'과 같은 뜻인지 맞댄다.",
+     "on_fail": "비용·복잡성 같은 다른 축이 들어왔는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2506#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(A) productive 가 기여와 어울린다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 역할의 중요도를 말하고 복잡성은 성질이라 뜻이 다르다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "(A) fruitful 은 2번 문장 potential contribution ... cannot be denied 를 somewhat 과 함께 어느 정도 성과가 있는으로 옮겼고, (B) critical 은 인용의 The real achievements ... lie in 과 3번 문장 cannot ... without 을 결정적인으로 옮겼다.",
+     "confirmed_at": {
+      "note": "(A)는 ①②⑤가 함께 성립하므로 판별 칸은 (B)다.",
+      "sentence_index": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "경제 성장이 주된 해법이라는 경향 문장이 있다.",
+     "how_to_reject": "(A) 낱말 방향을 맞대면 지문은 성장이 일부만 설명한다고 해 지배적과 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(B) appropriate 가 무난하다.",
+     "how_to_reject": "(A) 낱말 방향을 맞대면 성장의 기여는 부정할 수 없다고 해 방해한다와 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "비용 효율은 정책 평가어로 흔하다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 효과의 크기만 말하고 비용은 다루지 않는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2509#40",
+   "field": "design_intent",
+   "value": "동물 울음은 한 소리에 한 메시지라는 문장이 (A) '나타낸다'를, 사람 말은 제한된 수의 소리를 조합한다는 문장이 (B) '유한한'을 정한다. (A) 근처 낱말이 여럿이라 (B)에서 대응 문장과 뜻을 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2509#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 울음이 메시지에 대해 하는 일, (B)는 사람 말의 소리 집합의 성질을 받는다고 정한다.",
+     "on_fail": "동물 체계와 사람 체계를 나눠 적는다."
+    },
+    {
+     "step": "(A) 칸은 one call for one message 문장을 찾아 일대일로 '나타낸다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "왜곡·기록 같은 다른 뜻을 지운다."
+    },
+    {
+     "step": "(B) 칸은 restricted number 문장을 찾아 '유한한'과 같은 뜻인지 맞댄다.",
+     "on_fail": "보편·새로움·복잡함이 지문에 있는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2509#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "(A) represents 는 2번 문장 one call for one message 의 대응 관계(울음 하나가 메시지 하나를 나타냄)를 동사로 바꾼 것이고, (B) finite 는 인용의 a restricted number of sounds 의 restricted number 를 set 앞 형용사로 옮긴 것이다.",
+     "confirmed_at": {
+      "note": "(A) 자리는 symbolizes·expresses 도 성립하므로 판별 칸은 (B)다.",
+      "sentence_index": [
+       2,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "(A) symbolizes 가 그럴듯하다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 언어마다 소리 수를 말할 뿐 보편성은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "fixed 가 정해진 개수와 겹친다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 울음은 메시지를 그대로 나타내 왜곡과 뜻이 다르다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "(A) expresses 가 맞고 novel 이 무한 메시지 인상과 맞다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 새 소리를 들여오는 것은 동물 체계의 성질이다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "사람 말이 훨씬 우월하다는 인상과 이어진다.",
+     "how_to_reject": "(B) 낱말 방향을 맞대면 지문은 소리 집합이 적다는 점을 강조해 복잡하다와 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2606#40",
+   "field": "design_intent",
+   "value": "(A)는 두 선지까지만 좁혀지고 최종 결정은 (B)에서 나게 했다. (B)에 eliminating 과 묶이면 뜻이 뒤집히는 낱말을 놓아, 부정 동사의 작용까지 계산해 칸 낱말 방향을 맞추는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2606#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 기술이 영향을 주는 부의 측면, (B)는 eliminating 뒤에서 일에서 찾는 것을 받는다고 정한다.",
+     "on_fail": "eliminating 에 동그라미를 친다."
+    },
+    {
+     "step": "(A) 칸은 부를 나누는 방식 문장을 찾아 '분배'와 같은 뜻인지 맞댄다.",
+     "on_fail": "집중·투자 같은 다른 측면을 지운다."
+    },
+    {
+     "step": "(B) 칸은 일의 충만감이 비워질 수 있다는 문장을 찾아, 'eliminating+칸'이 나쁜 일이 되는 쪽인지 맞춘다.",
+     "on_fail": "칸 낱말에 없앤다를 붙여 좋은 일인지 나쁜 일인지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2606#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(A)가 맞고 emptiness 가 비워진다와 어감이 겹친다.",
+     "how_to_reject": "(B)에 없앤다를 붙이면 공허를 없애는 좋은 일이 되어 사회 질서를 흔든다는 지문 평가와 반대다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "(A) distribution 은 3문장 share out the fruits of growth 와 4문장의 불평등 서술을 옮긴 것이고, (B) rewards 는 7문장 sense of fulfilment ... might be hollowed out 을 eliminating 의 목적어가 될 수 있는 긍정 명사로 옮긴 것이다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "encouraging an even more extreme version of inequality",
+     "why_tempting": "불평등 글에 부의 집중 상식이 있다.",
+     "how_to_reject": "(A) 낱말을 대응 문장과 맞대면 지문은 부를 나누는 방식이고 갈등은 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "경제 글이라 투자가 눈에 익다.",
+     "how_to_reject": "투자 이야기는 지문에 없고 (B)도 어려움이 사라지는 좋은 일이 되어 평가와 어긋난다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "growth 가 지문에 실제로 나온다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문의 성장은 사회 경제 성장이지 일에서 찾는 감정이 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2609#40",
+   "field": "design_intent",
+   "value": "문학 소설 인물은 후속작에 다시 나오는 일이 드물다는 문장이 (A)를, 여러 손을 거치면 크게 바뀐다는 문장이 (B)를 정한다. (A)만 맞는 낱말과 (B)만 맞는 낱말을 깔아 두 칸 모두 대응 문장과 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2609#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 문학 소설 인물이 후속작에서 드물게 하는 일, (B)는 여러 손을 거친 인물에 생기는 것을 받는다고 정한다.",
+     "on_fail": "rarely 와 often 이 붙은 자리를 표시한다."
+    },
+    {
+     "step": "(A) 칸은 reappear 문장을 찾아 '다시 나타나다'와 같은 뜻인지 맞댄다.",
+     "on_fail": "사라지다를 넣으면 rarely 와 묶여 뜻이 뒤집히는지 본다."
+    },
+    {
+     "step": "(B) 칸은 change considerably 문장을 찾아 '변이'와 같은 뜻인지, 좋고 나쁨 평가가 덧붙지 않았는지 맞댄다.",
+     "on_fail": "단순화·퇴화·고착처럼 방향을 정한 낱말을 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2609#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "resurface 가 reappear 와 거의 같다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 크게 바뀐다고만 해 단순화로 좁힌 것과 뜻이 다르다."
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "여러 손을 거치면 질이 떨어진다는 인상과 맞다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 변화의 정도만 말하고 나빠진다는 평가는 없다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(B) variation 이 맞다.",
+     "how_to_reject": "(A)에 fade 를 넣으면 거의 사라지지 않는다가 되어 다시 나오는 일이 드물다는 지문과 반대다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "(A) feature 는 자동사로 작품에 등장하다는 뜻이며 3번 문장 reappear in subsequent works 를 바꾼 것이다. 3번 문장 series featuring the same central characters 에서는 시리즈가 인물을 등장시키는 타동사였는데 요약문은 인물을 주어로 세워 자동사로 바꿨다. (B) transformation 은 인용의 change considerably 를 명사로 옮긴 것이다.",
+     "confirmed_at": {
+      "note": "(A)는 ①④가, (B)는 ③④가 맞으므로 두 칸을 모두 확인해야 한다.",
+      "sentence_index": [
+       3,
+       8
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "한 작품으로 끝난다는 인상과 이어진다.",
+     "how_to_reject": "(A)는 거의 사라지지 않는다가 되어 반대이고 (B) 고착도 크게 바뀐다와 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2706#40",
+   "field": "design_intent",
+   "value": "neglected 를 두 번 되풀이해 두 칸의 뜻을 모두 정해 둔다. (B)만 보면 두 선지가 남으므로 (A)에서 '방치'와 방향이 반대인 낱말을 대응 문장과 맞대 거르는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2706#40",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "요약문을 먼저 보고 (A)는 자원 불균형이 낳은 결과, (B)는 AI가 새로 포함할 집단을 받는다고 정한다.",
+     "on_fail": "has led to 뒤가 결과 자리임을 표시한다."
+    },
+    {
+     "step": "(A) 칸은 개발도상국 질병이 방치됐다는 문장을 찾아 칸 낱말이 '방치'와 같은 뜻·방향인지 맞춘다.",
+     "on_fail": "예방·확산 같은 다른 뜻을 지운다."
+    },
+    {
+     "step": "(B) 칸은 전통적으로 방치된 집단 문장을 찾아 '주변화된'과 같은 뜻인지 맞댄다.",
+     "on_fail": "부유층처럼 이미 주목받는 쪽을 넣지 않았는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "M2706#40",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "(B) marginalized 가 맞다.",
+     "how_to_reject": "(A) 낱말 방향을 맞대면 불균형이 낳은 것은 방치라 예방과 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "방치된 병은 퍼진다는 상식이 있다.",
+     "how_to_reject": "지문은 확산이 아니라 연구 자원 배분만 다룬다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "overlook 이 방치와 가깝다.",
+     "how_to_reject": "(B) 낱말을 대응 문장과 맞대면 지문은 비용을 감당 못 하는 집단이지 토착민이 아니다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "wealthy 가 지문 낱말이다.",
+     "how_to_reject": "(B) 낱말 방향을 맞대면 부유층은 이미 자원이 몰린 쪽이라 새로 포함할 대상과 반대다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "(A) disregard(무시·방치)는 인용의 neglected health issues 의 neglected 를 the (A) of 자리의 명사로 옮겼고, (B) underserved(충분한 서비스를 못 받은)는 neglected populations 의 neglected 를 의료 맥락의 형용사로 옮겼다. 3번 문장 cannot afford to pay 가 그 집단이 서비스를 못 받은 이유를 대준다.",
+     "confirmed_at": {
+      "note": "(B)는 ①과 ⑤가 함께 성립하므로 판별 칸은 (A)다.",
+      "sentence_index": [
+       3,
+       5
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  },
+  {
+   "item_id": "type-report:R-SUMMARY",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "한 성분 바꾸기",
+     "count": 30,
+     "signature": "한 칸은 맞히고 다른 칸에 뜻이 비슷해 보이는 낱말을 넣는다. 칸 낱말이 대응 문장 말과 같은 뜻인지 칸마다 따로 맞대면 걸린다."
+    },
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 24,
+     "signature": "칸 낱말의 좋고 나쁨이나 not·less 와 묶인 극성을 지문 평가와 반대로 놓는다. However 뒤 결론과 칸 낱말 방향을 맞추면 걸린다."
+    },
+    {
+     "trap": "지문 밖에서 끌어오기",
+     "count": 20,
+     "signature": "비용·시간·확산처럼 소재에 흔히 붙는 축을 칸에 넣는다. 칸마다 대응 문장을 찾으면 그런 축이 없다."
+    },
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 2,
+     "signature": "한 예시의 세부를 요약 칸의 성분으로 올린다. 칸이 받는 성분이 결론 문장의 말인지 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-SUMMARY"
+  }
+ ]
+}

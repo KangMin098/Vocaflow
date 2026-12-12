@@ -1,0 +1,261 @@
+{
+  "name": "../bundle-drain/fast/M2209",
+  "items": [
+    {
+      "id": "M2209#30",
+      "type_id": "R-VOCAB",
+      "gold": true,
+      "bind": {
+        "analysis_id": "905d4fbe-fbb5-47b5-b33a-137561fd2e72",
+        "version": 6,
+        "passage_sha": "374ae9e68ba4"
+      },
+      "takeaway": {
+        "core": "문맥이 낱말이 가야 할 방향을 정한다.",
+        "method": "밑줄 낱말을 반대말로 바꿔 읽어 본다."
+      },
+      "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은? [3점]",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "In economic systems what takes place in one sector has impacts on another; demand for a good or service in one sector is derived from another."
+        },
+        {
+          "k": 1,
+          "text": "For instance, a consumer buying a good in a store will likely trigger the replacement of this product, which will generate ① demands for activities such as manufacturing, resource extraction and, of course, transport."
+        },
+        {
+          "k": 2,
+          "text": "What is different about transport is that it cannot exist alone and a movement cannot be ② stored."
+        },
+        {
+          "k": 3,
+          "text": "An unsold product can remain on the shelf of a store until bought (often with discount incentives), but an unsold seat on a flight or unused cargo capacity in the same flight remains unsold and cannot be brought back as additional capacity ③ later."
+        },
+        {
+          "k": 4,
+          "text": "In this case an opportunity has been ④ seized, since the amount of transport being offered has exceeded the demand for it."
+        },
+        {
+          "k": 5,
+          "text": "The derived demand of transportation is often very difficult to reconcile with an equivalent supply, and actually transport companies would prefer to have some additional capacity to accommodate ⑤ unforeseen demand (often at much higher prices)."
+        }
+      ],
+      "choices": [
+        "demands for activities such as manufacturing, resource extraction and, of course, transport. What is different about transport is that it cannot exist alone and a movement cannot be",
+        "stored. An unsold product can remain on the shelf of a store until bought (often with discount incentives), but an unsold seat on a flight or unused cargo capacity in the same flight remains unsold and cannot be brought back as additional capacity",
+        "later. In this case an opportunity has been",
+        "seized, since the amount of transport being offered has exceeded the demand for it. The derived demand of transportation is often very difficult to reconcile with an equivalent supply, and actually transport companies would prefer to have some additional capacity to accommodate",
+        "unforeseen demand (often at much higher prices). * reconcile: 조화시키다 5"
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          4,
+          5
+        ],
+        "quote": "since the amount of transport being offered has exceeded the demand for it",
+        "reasoning": "5번 문장의 since 절은 제공된 운송량이 수요를 넘었다는 것, 곧 4번의 팔리지 않은 좌석·화물칸이 생겼다는 것이다. 팔리지 않은 좌석은 나중에 되살릴 수 없다고 4번이 말했으므로 그 기회는 잡힌 것이 아니라 잃어버린(lost) 것이어야 한다."
+      },
+      "design_intent": "3번이 운송은 저장될 수 없다고 하고 4번이 팔리지 않은 상품(남겨 둘 수 있음)과 팔리지 않은 좌석(되돌릴 수 없음)을 대조한다. 5번 In this case 는 그 팔리지 않은 좌석 상황이며 since 절이 공급 초과를 이유로 든다. seized 는 「기회」와 자주 붙는 짝말이라 그럴듯하지만 이유절과 반대다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장은 For instance 로 1번의 「한 부문의 수요가 다른 부문에서 파생된다」를 예시한다. 소비자 구매가 제조·자원 추출·운송 활동에 대한 수요(demands)를 만든다는 진술이 파생 수요 설명과 맞다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장의 movement cannot be stored 는 4번에서 팔리지 않은 상품은 선반에 남지만 좌석은 되돌릴 수 없다는 대조로 다시 설명된다. 운송은 저장(stored)되지 않는다는 낱말이 그 대조와 맞다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장의 but 뒤는 팔리지 않은 좌석이 cannot be brought back as additional capacity 라는 내용이다. 「나중에(later)」 추가 용량으로 되돌릴 수 없다는 것이 3번의 저장 불가와 같은 방향이라 맞다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "정답 근거의 the amount of transport being offered has exceeded the demand 가 ④ 문장 In this case 의 상황(팔리지 않은 좌석)이다. 공급이 남아 되살릴 수 없게 된 경우이므로 opportunity 는 seized(잡힌)가 아니라 lost(잃은)여야 한다.",
+          "confirmed_at": {
+            "note": "내부 기록: 저장된 선지 문자열이 밑줄 낱말이 아니라 다음 밑줄까지의 지문 구간이며 끝에 각주·쪽번호가 섞여 있다. 선지 판정은 지문 속 원문자 밑줄 낱말 기준으로 했다.",
+            "sentence_index": [
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "6번 문장은 파생 수요를 공급과 맞추기 어렵다고 하고, 운송 회사가 여분 용량을 두려는 이유를 든다. 맞추기 어려운 수요라 예측하지 못한(unforeseen) 수요에 대비한다는 것이 맞다."
+        }
+      ]
+    },
+    {
+      "id": "M2209#45",
+      "type_id": "X-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "30c1fbb6-100e-4e62-b0c0-124b1c306911",
+        "version": 4,
+        "passage_sha": "2a3f600a28e5"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "(A) When Sally came back home from her photography class, she could hear Katie moving around, chopping things on a wooden cutting board."
+        },
+        {
+          "k": 1,
+          "text": "Wondering what her roommate was doing, (a) she ran to the kitchen."
+        },
+        {
+          "k": 2,
+          "text": "Sally watched Katie cooking something that looked delicious."
+        },
+        {
+          "k": 3,
+          "text": "But Katie didn’t notice her because she was too focused on preparing for her cooking test the next day."
+        },
+        {
+          "k": 4,
+          "text": "She was trying to remember what her professor had said in class that day."
+        },
+        {
+          "k": 5,
+          "text": "(B) Katie, surprised by her roommate’s words, turned her head to Sally and sighed, “I don’t know."
+        },
+        {
+          "k": 6,
+          "text": "This is really hard.”"
+        },
+        {
+          "k": 7,
+          "text": "Stirring her sauce for pasta, Katie continued, “Professor Brown said that visual aspects make up a key part of a meal."
+        },
+        {
+          "k": 8,
+          "text": "My recipe seems good, but I can’t think of any ways to alter the feeling of the final dish.”"
+        },
+        {
+          "k": 9,
+          "text": "Visibly frustrated, (b) she was just about to throw away all of her hard work and start again, when Sally suddenly stopped her."
+        },
+        {
+          "k": 10,
+          "text": "(C) “Wait!"
+        },
+        {
+          "k": 11,
+          "text": "You don’t have to start over."
+        },
+        {
+          "k": 12,
+          "text": "You just need to add some color to the plate.”"
+        },
+        {
+          "k": 13,
+          "text": "Being curious, Katie asked, “How can (c) I do that?”"
+        },
+        {
+          "k": 14,
+          "text": "Sally took out a container of vegetables from the refrigerator and replied, “How about making colored pasta to go with (d) your sauce?”"
+        },
+        {
+          "k": 15,
+          "text": "Smiling, she added, “It’s not that hard, and all you need are brightly colored vegetables to make your pasta green, orange, or even purple.”"
+        },
+        {
+          "k": 16,
+          "text": "Katie smiled, knowing that now she could make her pasta with beautiful colors like a photographer."
+        },
+        {
+          "k": 17,
+          "text": "(D) In that class, Professor Brown said, “You have to present your food properly, considering every stage of the dining experience."
+        },
+        {
+          "k": 18,
+          "text": "Imagine you are a photographer.”"
+        },
+        {
+          "k": 19,
+          "text": "Recalling what the professor had mentioned, Katie said to herself, “We need to see our ingredients as colors that make up a picture.”"
+        },
+        {
+          "k": 20,
+          "text": "Sally could clearly see that Katie was having a hard time preparing for her cooking test."
+        },
+        {
+          "k": 21,
+          "text": "Trying to make (e) her feel better, Sally kindly asked, “Is there anything I can do to help?”"
+        }
+      ],
+      "choices": [
+        "Sally는 사진 수업 후 집으로 돌아왔다.",
+        "Brown 교수님은 음식에서 시각적인 면이 중요하다고 말했다.",
+        "Sally는 냉장고에서 채소가 든 그릇을 꺼냈다.",
+        "Sally는 색깔 있는 파스타를 만드는 것이 어렵다고 말했다.",
+        "Katie는 요리 시험 준비에 어려움을 겪고 있었다."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          15,
+          16
+        ],
+        "quote": "It’s not that hard, and all you need are brightly colored vegetables",
+        "reasoning": "[16]의 she 는 [15]에서 colored pasta 를 제안한 Sally다. Sally는 색깔 파스타 만들기가 not that hard(그렇게 어렵지 않다)라고 말했다. [7]의 'This is really hard.' 는 Katie가 요리 시험 준비 전반에 대해 한 말이다."
+      },
+      "design_intent": "선지 ④는 [16]의 'It’s not that hard' 에서 부정어 not 을 지워 「어렵다고 말했다」로 만들었다. 지문에 Katie의 'This is really hard.'([7])가 따로 있어 hard 라는 낱말이 두 번 나오므로, 누가 무엇에 대해 hard 를 말했는지와 not 의 유무를 함께 확인해야 걸러지도록 짜였다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(A) 단락 [1] 'When Sally came back home from her photography class' 와 대응한다. came back home → 집으로 돌아왔다, from her photography class → 사진 수업 후로 참 진술이다. 원문의 from(~에서 돌아와)이 선지의 「수업 후」와 같은 시간 관계다."
+        },
+        {
+          "n": 2,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(B) 단락 [8] 'Professor Brown said that visual aspects make up a key part of a meal.' 과 대응한다. visual aspects → 시각적인 면, a key part of a meal → 음식에서 중요하다로 참 진술이다."
+        },
+        {
+          "n": 3,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(C) 단락 [15] 'Sally took out a container of vegetables from the refrigerator' 와 대응한다. took out → 꺼냈다, a container of vegetables → 채소가 든 그릇으로 참 진술이다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "근거 [16]의 'It’s not that hard' 는 선지의 「색깔 있는 파스타를 만드는 것이 어렵다」와 같은 대상(colored pasta, [15])을 말하지만, 원문의 부정 not 이 선지에서 빠져 극성이 뒤집혔다. 화자 Sally는 [15] 'Sally ... replied' 로 확정된다.",
+          "confirmed_at": {
+            "note": "[7] 의 hard 는 Katie 의 발화라 이 판정과 무관하다.",
+            "sentence_index": [
+              15,
+              16
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(D) 단락 [21] 'Sally could clearly see that Katie was having a hard time preparing for her cooking test.' 와 대응한다. having a hard time → 어려움을 겪고 있었다, preparing for her cooking test → 요리 시험 준비로 참 진술이다."
+        }
+      ]
+    }
+  ]
+}

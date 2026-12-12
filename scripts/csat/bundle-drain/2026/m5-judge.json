@@ -1,0 +1,13 @@
+{
+  "exam": "2026",
+  "sampled": ["2026#18", "2026#25", "2026#31"],
+  "mode": "light (judge-brief2, INBOX 21:15); no input.json — facts checked against item note only",
+  "scores": {
+    "2026#18": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "목적(R-PURPOSE): 한 일·바랄 일 가르기 → 진짜 부탁 찾기 순서, 끝 takeaway 문장. 오답 1·3·4·5 모두 note lureHow와 일치. '누적합니다, 배경, 배경'은 어색한 군말(감점만)."},
+    "2026#25": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "도표(R-CHART, fit 조건 밖): 순위와 값 따로 → 두 값 크기 비교. 끝 문장은 core+but 형태(조건 갈래 끝맺음은 별도 수정 중 — 실패 아님). open은 범주 칸 기준만, 정답 누설 없음."},
+    "2026#31": {"deliver": 16, "transfer": 3, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "빈칸(R-BLANK, 통함): 같은 뜻 문장 찾기 → 예들을 묶어 올리기 → 중심 생각 쪽 정하기. 오답 설명에서 같은 질문 되묻기가 두 번씩 반복(4·5번) — 딱지 수준은 아님. 전이가 지문 내용 쪽에 기움."}
+  },
+  "means": {"deliver": 16.67, "transfer": 3.67},
+  "pass": true,
+  "failing_fragments": []
+}

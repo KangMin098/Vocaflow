@@ -1,0 +1,118 @@
+{
+  "M2706#18": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#19": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#20": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#21": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#22": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#23": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#24": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#25": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#26": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#27": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#28": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#29": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#30": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#31": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#32": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#33": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#34": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#35": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#36": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#37": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#38": {
+    "pass": false,
+    "problems": [
+      "판단 전 누설: 여는 말이 「앞엔 그 현상이 왜 위험한지 설명이 끝나 있어야 해요. 뒤엔 바람을 헷갈리게 하는 구체적인 방법이요」라고 추론 결론을 말해, 위험 설명(②뒤 문장)과 첫 방법(③ 뒤 문장) 사이라는 정답 위치를 곧바로 준다(§4 ④ 무엇을 볼지만 말한다 위반)"
+    ]
+  },
+  "M2706#39": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#40": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#41": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#42": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#43": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#44": {
+    "pass": true,
+    "problems": []
+  },
+  "M2706#45": {
+    "pass": false,
+    "problems": [
+      "장문 세트 누설: 여는 말 「이 이야기는 첫날 공원, 첫날 벤치 대화, 다음 날 수업으로 이어져요」가 같은 지문 M2706#43(순서) 의 정답 배열 (D)-(C)-(B) 를 판단 전에 말한다(SCENE_DATA_SPEC 장문 세트 누설 기준)"
+    ]
+  }
+}

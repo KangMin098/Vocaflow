@@ -1,0 +1,1561 @@
+{
+ "exam": "M2006",
+ "items": [
+  {
+   "id": "M2006#18",
+   "no": 18,
+   "type_id": "R-PURPOSE",
+   "stem": "다음 글의 목적으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Dear Future Pilots, We are very excited to announce that we will offer the Summer Aviation Flight Camp for student pilot certificates."
+    },
+    {
+     "k": 1,
+     "text": "It will be held from July 20 to August 3, 2019 at O’Ryan Flight School."
+    },
+    {
+     "k": 2,
+     "text": "The summer camp will include programs in which participants can receive flight instruction from professional pilots, go on field trips, try flight simulators, and do a lot more."
+    },
+    {
+     "k": 3,
+     "text": "Because of the aviation regulation for student pilots, the camp is limited to participants over 16 years old."
+    },
+    {
+     "k": 4,
+     "text": "Please see the attached document for registration and tuition information."
+    },
+    {
+     "k": 5,
+     "text": "If you have further questions about the camp, please contact the coordinator at 714-3127-1004."
+    },
+    {
+     "k": 6,
+     "text": "Sincerely, Todd O’Ryan Director"
+    }
+   ],
+   "choices": [
+    "항공 비행 캠프 변경 사항을 알리려고",
+    "항공 비행 캠프 개최에 대해 안내하려고",
+    "항공 조종사 자격시험 장소를 공지하려고",
+    "항공 조종사 면허 신청 방법을 설명하려고",
+    "항공 비행 캠프 참여자 선정 결과를 통보하려고"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2006#19",
+   "no": 19,
+   "type_id": "R-MOOD",
+   "stem": "다음 글에 드러난 Claire의 심경 변화로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "It was two hours before the paper submission."
+    },
+    {
+     "k": 1,
+     "text": "With the deadline close at hand, Claire was still struggling with her writing."
+    },
+    {
+     "k": 2,
+     "text": "Pressed for time and stuck in a deadlock, she had no idea how to finish the paper."
+    },
+    {
+     "k": 3,
+     "text": "She wasn’t even sure whether she could submit it on time."
+    },
+    {
+     "k": 4,
+     "text": "What she found in her paper was scribbled words, half sentences, and a pile of seemingly strange and disjointed ideas."
+    },
+    {
+     "k": 5,
+     "text": "“Nothing makes sense,” she said to herself."
+    },
+    {
+     "k": 6,
+     "text": "She looked at her writing and began reading it over and over."
+    },
+    {
+     "k": 7,
+     "text": "All of a sudden and unexpectedly, something was found in that pile of thoughts: the flow and connection of ideas she had not considered while she was writing."
+    },
+    {
+     "k": 8,
+     "text": "From this moment, the ticking of the clock sounded encouraging to her."
+    },
+    {
+     "k": 9,
+     "text": "“Yes, I can do it!”"
+    },
+    {
+     "k": 10,
+     "text": "Claire said as she grabbed her pencil again."
+    }
+   ],
+   "choices": [
+    "delighted → ashamed",
+    "relieved → worried",
+    "nervous → confident",
+    "indifferent → excited",
+    "bored → embarrassed"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2006#20",
+   "no": 20,
+   "type_id": "R-CLAIM",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Learning a certain concept such as “molecules” requires more than just a single exposure to the idea."
+    },
+    {
+     "k": 1,
+     "text": "If a student is going to remember a science concept, he or she should experience it multiple times and in various contexts."
+    },
+    {
+     "k": 2,
+     "text": "That is one of the strengths of the learning cycle: the students have direct experience with the concept, then they talk about it, and then they have even more direct experience."
+    },
+    {
+     "k": 3,
+     "text": "Reading, watching videos, and listening to others’ thoughts contribute to a more solid understanding of the concept."
+    },
+    {
+     "k": 4,
+     "text": "This suggests more than repetition."
+    },
+    {
+     "k": 5,
+     "text": "Each event allows the student to examine the concept from a different perspective."
+    },
+    {
+     "k": 6,
+     "text": "Ultimately this will lead to a substantive, useful understanding of the complexities and nuances of the concept."
+    }
+   ],
+   "choices": [
+    "과학 개념을 학습하려면 다양한 방식으로 여러 번 접해야 한다.",
+    "복잡한 과학 개념을 이해하기 위해서는 암기가 선행되어야 한다.",
+    "효과적인 과학 학습을 위해 기본 개념을 숙지할 필요가 있다.",
+    "과학 원리는 쉬운 것부터 어려운 것 순으로 가르쳐야 한다.",
+    "다양한 시각 자료를 활용하여 과학 수업을 진행해야 한다."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2006#21",
+   "no": 21,
+   "type_id": "R-IMPLY",
+   "stem": "밑줄 친 “Garbage in, garbage out”이 다음 글에서 의미하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Many companies confuse activities and results."
+    },
+    {
+     "k": 1,
+     "text": "As a consequence, they make the mistake of designing a process that sets out milestones in the form of activities that must be carried out during the sales cycle."
+    },
+    {
+     "k": 2,
+     "text": "Salespeople have a genius for doing what’s compensated rather than what’s effective."
+    },
+    {
+     "k": 3,
+     "text": "If your process has an activity such as “submit proposal” or “make cold call,” then that’s just what your people will do."
+    },
+    {
+     "k": 4,
+     "text": "No matter that the calls were to the wrong customer or went nowhere."
+    },
+    {
+     "k": 5,
+     "text": "No matter that the proposal wasn’t submitted at the right point in the buying decision or contained inappropriate information."
+    },
+    {
+     "k": 6,
+     "text": "The process asked for activity, and activity was what it got."
+    },
+    {
+     "k": 7,
+     "text": "Salespeople have done what was asked for."
+    },
+    {
+     "k": 8,
+     "text": "“Garbage in, garbage out” they will delight in telling you."
+    },
+    {
+     "k": 9,
+     "text": "“It’s not our problem, it’s this dumb process.”"
+    }
+   ],
+   "choices": [
+    "In seeking results, compensation is the key to quality.",
+    "Salespeople should join in a decision-making process.",
+    "Shared understanding does not always result in success.",
+    "Activities drawn from false information produce failure.",
+    "Processes focused on activities end up being ineffective."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2006#22",
+   "no": 22,
+   "type_id": "R-GIST",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The twenty-first century is the age of information and knowledge."
+    },
+    {
+     "k": 1,
+     "text": "It is a century that is characterized by knowledge as the important resource that gains competitive advantage for companies."
+    },
+    {
+     "k": 2,
+     "text": "To acquire all these knowledge and information, organizations must rely on the data that they store."
+    },
+    {
+     "k": 3,
+     "text": "Data, the basic element, is gathered daily from different input sources."
+    },
+    {
+     "k": 4,
+     "text": "Information is extracted or learned from these sources of data, and this captured information is then transformed into knowledge that is eventually used to trigger actions or decisions."
+    },
+    {
+     "k": 5,
+     "text": "By and large, organizations do not have any problem of not having enough data because most organizations are rich with data."
+    },
+    {
+     "k": 6,
+     "text": "The problem however is that many organizations are poor in information and knowledge."
+    },
+    {
+     "k": 7,
+     "text": "This fact translates into one of the biggest challenges faced by organizations: how to transform raw data into information and eventually into knowledge, which if exploited correctly provides the capabilities to predict customers’ behaviour and business trends."
+    }
+   ],
+   "choices": [
+    "고객의 특성은 기업의 데이터 처리 과정에서 주요 고려 사항이다.",
+    "성공하는 기업은 사실에 기반한 판단을 통해 위기를 극복한다.",
+    "기업 경쟁력은 데이터를 정보와 지식으로 변환하는 능력에서 나온다.",
+    "지식 정보화 시대에는 기초 데이터 확보의 중요성이 커지고 있다.",
+    "데이터의 가치는 그것이 가지는 잠재적 수익성에 의해 결정된다."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2006#23",
+   "no": 23,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In the twelfth to thirteenth centuries there appeared the first manuals teaching “table manners” to the offspring of aristocrats."
+    },
+    {
+     "k": 1,
+     "text": "It was a genre that subsequently had a great success in the early modern period with The Courtier by Baldassare Castiglione, The Galateo by Monsignor Della Casa, and many others produced in different European countries."
+    },
+    {
+     "k": 2,
+     "text": "In a variety of ways and meanings, these are all instruments intended to define or distinguish who is in from who is out, separating the participants from the ostracized."
+    },
+    {
+     "k": 3,
+     "text": "It is for this reason that manuals of “good manners” addressed to the aristocracy always have a negative reference to the peasant who behaves badly, who “doesn’t know” what the rules are, and for this reason is excluded from the lordly table."
+    },
+    {
+     "k": 4,
+     "text": "Food etiquette had become a sign of social barriers and of the impossibility of breaking them down."
+    }
+   ],
+   "choices": [
+    "table manners as a marker for class distinction",
+    "publications to bring about equality between classes",
+    "unintended effects of distinguishing insiders from outsiders",
+    "attempts to elaborate food etiquette for educational purposes",
+    "roles of manners in uniting people from different backgrounds"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2006#24",
+   "no": 24,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Racial and ethnic relations in the United States are better today than in the past, but many changes are needed before sports are a model of inclusion and fairness."
+    },
+    {
+     "k": 1,
+     "text": "The challenges today are different from the ones faced twenty years ago, and experience shows that when current challenges are met, a new social situation is created in which new challenges emerge."
+    },
+    {
+     "k": 2,
+     "text": "For example, once racial and ethnic segregation is eliminated and people come together, they must learn to live, work, and play with each other despite diverse experiences and cultural perspectives."
+    },
+    {
+     "k": 3,
+     "text": "Meeting this challenge requires a commitment to equal treatment, plus learning about the perspectives of others, understanding how they define and give meaning to the world, and then determining how to form and maintain relationships while respecting differences, making compromises, and supporting one another in the pursuit of goals that may not always be shared."
+    },
+    {
+     "k": 4,
+     "text": "None of this is easy, and challenges are never met once and for all time."
+    }
+   ],
+   "choices": [
+    "On-going Challenges in Sports: Racial and Ethnic Issues",
+    "Racial and Ethnic Injustice in Sports: Cause and Effect",
+    "The History of Racial and Ethnic Diversity in Sports",
+    "All for One, One for All: The Power of Team Sports",
+    "Cooperation Lies at the Heart of Sportsmanship"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2006#25",
+   "no": 25,
+   "type_id": "R-CHART",
+   "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The graph above shows the average kilocalorie intake from sugar-sweetened beverages by age group and gender on a given day during 2011-2014 in the United States."
+    },
+    {
+     "k": 1,
+     "text": "① In each age group, males had higher average kilocalorie intake from sugar-sweetened beverages than females did."
+    },
+    {
+     "k": 2,
+     "text": "② Among the male groups, the group aged 20-39 had the highest average kilocalorie intake from sugar-sweetened beverages."
+    },
+    {
+     "k": 3,
+     "text": "③ Among the female groups, the group aged 12-19 had the highest average kilocalorie intake from sugar-sweetened beverages, followed by the group aged 20-39."
+    },
+    {
+     "k": 4,
+     "text": "④ Among the male groups, the group aged 2-5 had the lowest average kilocalorie intake from sugar-sweetened beverages."
+    },
+    {
+     "k": 5,
+     "text": "⑤ Among the female groups, likewise, the youngest group had the lowest average kilocalorie intake from sugar-sweetened beverages."
+    }
+   ],
+   "choices": [
+    "In each age group, males had higher average kilocalorie intake from sugar-sweetened beverages than females did.",
+    "Among the male groups, the group aged 20-39 had the highest average kilocalorie intake from sugar-sweetened beverages.",
+    "Among the female groups, the group aged 12-19 had the highest average kilocalorie intake from sugar-sweetened beverages, followed by the group aged 20-39.",
+    "Among the male groups, the group aged 2-5 had the lowest average kilocalorie intake from sugar-sweetened beverages.",
+    "Among the female groups, likewise, the youngest group had the lowest average kilocalorie intake from sugar-sweetened beverages."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2006#26",
+   "no": 26,
+   "type_id": "R-FACT",
+   "stem": "Great Bear Rainforest에 관한 다음 글의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Along the coast of British Columbia lies a land of forest green and sparkling blue."
+    },
+    {
+     "k": 1,
+     "text": "This land is the Great Bear Rainforest, which measures 6.4 million hectares ― about the size of Ireland or Nova Scotia."
+    },
+    {
+     "k": 2,
+     "text": "It is home to a wide variety of wildlife."
+    },
+    {
+     "k": 3,
+     "text": "One of the unique animals living in the area is the Kermode bear."
+    },
+    {
+     "k": 4,
+     "text": "It is a rare kind of bear known to be the official mammal of British Columbia."
+    },
+    {
+     "k": 5,
+     "text": "Salmon are also found here."
+    },
+    {
+     "k": 6,
+     "text": "They play a vital role in this area’s ecosystem as a wide range of animals, as well as humans, consume them."
+    },
+    {
+     "k": 7,
+     "text": "The Great Bear Rainforest is also home to the Western Red Cedar, a tree that can live for several hundred years."
+    },
+    {
+     "k": 8,
+     "text": "The tree’s wood is lightweight and rot-resistant, so it is used for making buildings and furniture."
+    }
+   ],
+   "choices": [
+    "British Columbia의 해안가를 따라 위치한다.",
+    "Ireland와 Nova Scotia를 합친 크기이다.",
+    "Kermode 곰이 살고 있다.",
+    "연어는 이 지역 생태계에서 중요한 역할을 한다.",
+    "Western Red Cedar의 서식지이다."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2006#27",
+   "no": 27,
+   "type_id": "R-NOTICE",
+   "stem": "2019 Fitness EXPO에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "2019 Fitness EXPO The 2019 Fitness EXPO is an annual event where you can experience new wellness products and enjoy fitness classes, competitions, and a lot more."
+    },
+    {
+     "k": 1,
+     "text": "Dates & Time: June 22-23, 2019, 10:00 a.m.-6:00 p.m."
+    },
+    {
+     "k": 2,
+     "text": "Place: Healfit Convention Hall Admission: One-day Pass $10 / Two-day Pass $18 (Ages 12 and under enter for FREE.)"
+    },
+    {
+     "k": 3,
+     "text": "Accommodations Healfit Hotel offers rooms at a special rate."
+    },
+    {
+     "k": 4,
+     "text": "Please book your stay at www.healfithotel.com."
+    },
+    {
+     "k": 5,
+     "text": "Activities ∙ Fitness Classes led by professional trainers ∙ Arm Wrestling Tournament, where the champion is given a trophy ∙ Dance Fitness Contest, where only amateurs can participate For further information, visit our website at www.ibeingfit.com."
+    }
+   ],
+   "choices": [
+    "새로 나온 건강 제품을 체험할 수 있다.",
+    "12세 이하는 무료입장이다.",
+    "Healfit Hotel이 객실을 특별가로 제공한다.",
+    "팔씨름 토너먼트 챔피언에게는 트로피가 수여된다.",
+    "댄스 피트니스 경연은 전문가들이 참가할 수 있다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2006#28",
+   "no": 28,
+   "type_id": "R-NOTICE",
+   "stem": "2019 Mountain Today Wildflower Photo Contest에 관한 다음 안내문의 내용과 일치하는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "2019 Mountain Today Wildflower Photo Contest Mountain Today is hosting a photo contest for local high school students."
+    },
+    {
+     "k": 1,
+     "text": "We want to see your best wildflower photos. ∙ No Entry Fee ∙ Submission Deadline: 18:00 on June 7, 2019 ∙ How to Submit: Upload to www.mountaintoday.com. ▣ Submission Categories ∙ People with Wildflowers ∙ Landscape with Wildflowers ▣ Prizes ∙ First Place: $200 for one person from each category ∙ Second Place: $100 for one person from each category ∙ Winners will be posted on the website on June 21, 2019."
+    },
+    {
+     "k": 2,
+     "text": "Individual notifications will also be issued to winners. ▣ Details ∙ All photos should be uploaded in JPEG format. ∙ No photo editing is allowed. ∙ The total number of photos submitted is limited to four per student."
+    }
+   ],
+   "choices": [
+    "참가비가 있다.",
+    "출품 분야는 세 가지이다.",
+    "입상자들에게 개별 통지는 하지 않을 것이다.",
+    "사진 편집이 허용되지 않는다.",
+    "학생 1인당 출품 사진 수에 제한이 없다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2006#29",
+   "no": 29,
+   "type_id": "R-GRAMMAR",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "An interesting aspect of human psychology is that we tend to like things more and find them more ① appealing if everything about those things is not obvious the first time we experience them."
+    },
+    {
+     "k": 1,
+     "text": "This is certainly true in music."
+    },
+    {
+     "k": 2,
+     "text": "For example, we might hear a song on the radio for the first time that catches our interest and ② decide we like it."
+    },
+    {
+     "k": 3,
+     "text": "Then the next time we hear it, we hear a lyric we didn’t catch the first time, or we might notice ③ what the piano or drums are doing in the background."
+    },
+    {
+     "k": 4,
+     "text": "A special harmony ④ emerges that we missed before."
+    },
+    {
+     "k": 5,
+     "text": "We hear more and more and understand more and more with each listening."
+    },
+    {
+     "k": 6,
+     "text": "Sometimes, the longer ⑤ that takes for a work of art to reveal all of its subtleties to us, the more fond of that thing ― whether it’s music, art, dance, or architecture ― we become."
+    }
+   ],
+   "choices": [
+    "appealing if everything about those things is not obvious the first time we experience them. This is certainly true in music. For example, we might hear a song on the radio for the first time that catches our interest and",
+    "decide we like it. Then the next time we hear it, we hear a lyric we didn’t catch the first time, or we might notice",
+    "what the piano or drums are doing in the background. A special harmony",
+    "emerges that we missed before. We hear more and more and understand more and more with each listening. Sometimes, the longer",
+    "that takes for a work of art to reveal all of its subtleties to us, the more fond of that thing ― whether it’s music, art, dance, or architecture ― we become. * subtleties: 중요한 세부 요소 [ 사항] 들"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2006#30",
+   "no": 30,
+   "type_id": "R-VOCAB",
+   "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Sometimes the awareness that one is distrusted can provide the necessary incentive for self-reflection."
+    },
+    {
+     "k": 1,
+     "text": "An employee who ① realizes she isn’t being trusted by her co-workers with shared responsibilities at work might, upon reflection, identify areas where she has consistently let others down or failed to follow through on previous commitments."
+    },
+    {
+     "k": 2,
+     "text": "Others’ distrust of her might then ② forbid her to perform her share of the duties in a way that makes her more worthy of their trust."
+    },
+    {
+     "k": 3,
+     "text": "But distrust of one who is ③ sincere in her efforts to be a trustworthy and dependable person can be disorienting and might cause her to doubt her own perceptions and to distrust herself."
+    },
+    {
+     "k": 4,
+     "text": "Consider, for instance, a teenager whose parents are ④ suspicious and distrustful when she goes out at night; even if she has been forthright about her plans and is not ⑤ breaking any agreed-upon rules, her identity as a respectable moral subject is undermined by a pervasive parental attitude that expects deceit and betrayal."
+    }
+   ],
+   "choices": [
+    "realizes she isn’t being trusted by her co-workers with shared responsibilities at work might, upon reflection, identify areas where she has consistently let others down or failed to follow through on previous commitments. Others’ distrust of her might then",
+    "forbid her to perform her share of the duties in a way that makes her more worthy of their trust. But distrust of one who is",
+    "sincere in her efforts to be a trustworthy and dependable person can be disorienting and might cause her to doubt her own perceptions and to distrust herself. Consider, for instance, a teenager whose parents are",
+    "suspicious and distrustful when she goes out at night; even if she has been forthright about her plans and is not",
+    "breaking any agreed-upon rules, her identity as a respectable moral subject is undermined by a pervasive parental attitude that expects deceit and betrayal. * forthright: 솔직한, 거리낌 없는 ** pervasive: 널리 스며 있는 5"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2006#31",
+   "no": 31,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Some people have defined wildlife damage management as the science and management of overabundant species, but this definition is too narrow."
+    },
+    {
+     "k": 1,
+     "text": "All wildlife species act in ways that harm human interests."
+    },
+    {
+     "k": 2,
+     "text": "Thus, all species cause wildlife damage, not just overabundant ones."
+    },
+    {
+     "k": 3,
+     "text": "One interesting example of this involves endangered peregrine falcons in California, which prey on another endangered species, the California least tern."
+    },
+    {
+     "k": 4,
+     "text": "Certainly, we would not consider peregrine falcons as being overabundant, but we wish that they would not feed on an endangered species."
+    },
+    {
+     "k": 5,
+     "text": "In this case, one of the negative values associated with a peregrine falcon population is that its predation reduces the population of another endangered species."
+    },
+    {
+     "k": 6,
+     "text": "The goal of wildlife damage management in this case would be to stop the falcons from eating the terns without ______ the falcons."
+    }
+   ],
+   "choices": [
+    "cloning",
+    "harming",
+    "training",
+    "overfeeding",
+    "domesticating"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2006#32",
+   "no": 32,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Through recent decades academic archaeologists have been urged to conduct their research and excavations according to hypothesis-testing procedures."
+    },
+    {
+     "k": 1,
+     "text": "It has been argued that we should construct our general theories, deduce testable propositions and prove or disprove them against the sampled data."
+    },
+    {
+     "k": 2,
+     "text": "In fact, the application of this ‘scientific method’ often ran into difficulties."
+    },
+    {
+     "k": 3,
+     "text": "The data have a tendency to lead to unexpected questions, problems and issues."
+    },
+    {
+     "k": 4,
+     "text": "Thus, archaeologists claiming to follow hypothesis-testing procedures found themselves having to create a fiction."
+    },
+    {
+     "k": 5,
+     "text": "In practice, their work and theoretical conclusions partly developed ______ ."
+    },
+    {
+     "k": 6,
+     "text": "In other words, they already knew the data when they decided upon an interpretation."
+    },
+    {
+     "k": 7,
+     "text": "But in presenting their work they rewrote the script, placing the theory first and claiming to have tested it against data which they discovered, as in an experiment under laboratory conditions."
+    }
+   ],
+   "choices": [
+    "from the data which they had discovered",
+    "from comparisons of data in other fields",
+    "to explore more sites for their future studies",
+    "by supposing possible theoretical frameworks",
+    "by observing the hypothesis-testing procedures"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2006#33",
+   "no": 33,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Digital technology accelerates dematerialization by hastening the migration from products to services."
+    },
+    {
+     "k": 1,
+     "text": "The liquid nature of services means they don’t have to be bound to materials."
+    },
+    {
+     "k": 2,
+     "text": "But dematerialization is not just about digital goods."
+    },
+    {
+     "k": 3,
+     "text": "The reason even solid physical goods ― like a soda can ― can deliver more benefits while inhabiting less material is because their heavy atoms are substituted by weightless bits."
+    },
+    {
+     "k": 4,
+     "text": "The tangible is replaced by intangibles ― intangibles like better design, innovative processes, smart chips, and eventually online connectivity ― that do the work that more aluminum atoms used to do."
+    },
+    {
+     "k": 5,
+     "text": "Soft things, like intelligence, are thus embedded into hard things, like aluminum, that make hard things behave more like software."
+    },
+    {
+     "k": 6,
+     "text": "Material goods infused with bits increasingly act as if ______ ."
+    },
+    {
+     "k": 7,
+     "text": "Nouns morph to verbs."
+    },
+    {
+     "k": 8,
+     "text": "Hardware behaves like software."
+    },
+    {
+     "k": 9,
+     "text": "In Silicon Valley they say it like this: “Software eats everything.”"
+    }
+   ],
+   "choices": [
+    "they were intangible services",
+    "they replaced all digital goods",
+    "hardware could survive software",
+    "digital services were not available",
+    "software conflicted with hardware"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2006#34",
+   "no": 34,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Not all Golden Rules are alike; two kinds emerged over time."
+    },
+    {
+     "k": 1,
+     "text": "The negative version instructs restraint; the positive encourages intervention."
+    },
+    {
+     "k": 2,
+     "text": "One sets a baseline of at least not causing harm; the other points toward aspirational or idealized beneficent behavior."
+    },
+    {
+     "k": 3,
+     "text": "While examples of these rules abound, too many to list exhaustively, let these versions suffice for our purpose here: “What is hateful to you do not do to another” and “Love another as yourself.”"
+    },
+    {
+     "k": 4,
+     "text": "Both versions insist on caring for others, whether through acts of omission, such as not injuring, or through acts of commission, by actively intervening."
+    },
+    {
+     "k": 5,
+     "text": "Yet while these Golden Rules encourage an agent to care for an other, they ______ ."
+    },
+    {
+     "k": 6,
+     "text": "The purposeful displacement of concern away from the ego nonetheless remains partly self-referential."
+    },
+    {
+     "k": 7,
+     "text": "Both the negative and the positive versions invoke the ego as the fundamental measure against which behaviors are to be evaluated."
+    }
+   ],
+   "choices": [
+    "do not lead the self to act on concerns for others",
+    "reveal inner contradiction between the two versions",
+    "fail to serve as a guide when faced with a moral dilemma",
+    "do not require abandoning self-concern altogether",
+    "hardly consider the benefits of social interactions"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2006#35",
+   "no": 35,
+   "type_id": "R-IRRELEVANT",
+   "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "When a dog is trained to detect drugs, explosives, contraband, or other items, the trainer doesn’t actually teach the dog how to smell; the dog already knows how to discriminate one scent from another."
+    },
+    {
+     "k": 1,
+     "text": "Rather, the dog is trained to become emotionally aroused by one smell versus another."
+    },
+    {
+     "k": 2,
+     "text": "① In the step-by-step training process, the trainer attaches an “emotional charge” to a particular scent so that the dog is drawn to it above all others."
+    },
+    {
+     "k": 3,
+     "text": "② And then the dog is trained to search out the desired item on cue, so that the trainer can control or release the behavior."
+    },
+    {
+     "k": 4,
+     "text": "③ This emotional arousal is also why playing tug with a dog is a more powerful emotional reward in a training regime than just giving a dog a food treat, since the trainer invests more emotion into a game of tug."
+    },
+    {
+     "k": 5,
+     "text": "④ As long as the trainer gives the dog a food reward regularly, the dog can understand its “good” behavior results in rewards."
+    },
+    {
+     "k": 6,
+     "text": "⑤ From a dog’s point of view, the tug toy is compelling because the trainer is “upset” by the toy."
+    }
+   ],
+   "choices": [
+    "In the step-by-step training process, the trainer attaches an “emotional charge” to a particular scent so that the dog is drawn to it above all others.",
+    "And then the dog is trained to search out the desired item on cue, so that the trainer can control or release the behavior.",
+    "This emotional arousal is also why playing tug with a dog is a more powerful emotional reward in a training regime than just giving a dog a food treat, since the trainer invests more emotion into a game of tug.",
+    "As long as the trainer gives the dog a food reward regularly, the dog can understand its “good” behavior results in rewards.",
+    "From a dog’s point of view, the tug toy is compelling because the trainer is “upset” by the toy."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2006#36",
+   "no": 36,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Notation was more than a practical method for preserving an expanding repertoire of music."
+    },
+    {
+     "k": 1,
+     "text": "(A) Written notes freeze the music rather than allowing it to develop in the hands of individuals, and it discourages improvisation."
+    },
+    {
+     "k": 2,
+     "text": "Partly because of notation, modern classical performance lacks the depth of nuance that is part of aural tradition."
+    },
+    {
+     "k": 3,
+     "text": "Before notation arrived, in all history music was largely carried on as an aural tradition."
+    },
+    {
+     "k": 4,
+     "text": "(B) It changed the nature of the art itself."
+    },
+    {
+     "k": 5,
+     "text": "To write something down means that people far away in space and time can re-create it."
+    },
+    {
+     "k": 6,
+     "text": "At the same time, there are downsides."
+    },
+    {
+     "k": 7,
+     "text": "(C) Most world music is still basically aural, including sophisticated musical traditions such as Indian and Balinese."
+    },
+    {
+     "k": 8,
+     "text": "Most jazz musicians can read music but often don’t bother, and their art is much involved with improvisation."
+    },
+    {
+     "k": 9,
+     "text": "Many modern pop musicians, one example being Paul McCartney, can’t read music at all."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2006#37",
+   "no": 37,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Marshall McLuhan, among others, noted that clothes are people’s extended skin, wheels extended feet, camera and telescopes extended eyes."
+    },
+    {
+     "k": 1,
+     "text": "Our technological creations are great extrapolations of the bodies that our genes build."
+    },
+    {
+     "k": 2,
+     "text": "(A) The blueprints for our shells spring from our minds, which may spontaneously create something none of our ancestors ever made or even imagined."
+    },
+    {
+     "k": 3,
+     "text": "If technology is an extension of humans, it is not an extension of our genes but of our minds."
+    },
+    {
+     "k": 4,
+     "text": "Technology is therefore the extended body for ideas."
+    },
+    {
+     "k": 5,
+     "text": "(B) In this way, we can think of technology as our extended body."
+    },
+    {
+     "k": 6,
+     "text": "During the industrial age it was easy to see the world this way."
+    },
+    {
+     "k": 7,
+     "text": "Steam-powered shovels, locomotives, television, and the levers and gears of engineers were a fabulous exoskeleton that turned man into superman."
+    },
+    {
+     "k": 8,
+     "text": "(C) A closer look reveals the flaw in this analogy: The extended costume of animals is the result of their genes."
+    },
+    {
+     "k": 9,
+     "text": "They inherit the basic blueprints of what they make."
+    },
+    {
+     "k": 10,
+     "text": "Humans don’t."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2006#38",
+   "no": 38,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Rather, happiness is often found in those moments we are most vulnerable, alone or in pain."
+    },
+    {
+     "k": 1,
+     "text": "We seek out feel-good experiences, always on the lookout for the next holiday, purchase or culinary experience."
+    },
+    {
+     "k": 2,
+     "text": "This approach to happiness is relatively recent; it depends on our capacity both to pad our lives with material pleasures and to feel that we can control our suffering."
+    },
+    {
+     "k": 3,
+     "text": "( ① ) Painkillers, as we know them today, are a relatively recent invention and access to material comfort is now within reach of a much larger proportion of the world’s population."
+    },
+    {
+     "k": 4,
+     "text": "( ② ) These technological and economic advances have had significant cultural implications, leading us to see our negative experiences as a problem and maximizing our positive experiences as the answer."
+    },
+    {
+     "k": 5,
+     "text": "( ③ ) Yet, through this we have forgotten that being happy in life is not just about pleasure."
+    },
+    {
+     "k": 6,
+     "text": "( ④ ) Comfort, contentment and satisfaction have never been the elixir of happiness."
+    },
+    {
+     "k": 7,
+     "text": "( ⑤ ) Happiness is there, on the edges of these experiences, and when we get a glimpse of that kind of happiness it is powerful, transcendent and compelling."
+    }
+   ],
+   "choices": [
+    ") Painkillers, as we know them today, are a relatively recent invention and access to material comfort is now within reach of a much larger proportion of the world’s population. (",
+    ") These technological and economic advances have had significant cultural implications, leading us to see our negative experiences as a problem and maximizing our positive experiences as the answer. (",
+    ") Yet, through this we have forgotten that being happy in life is not just about pleasure. (",
+    ") Comfort, contentment and satisfaction have never been the elixir of happiness. (",
+    ") Happiness is there, on the edges of these experiences, and when we get a glimpse of that kind of happiness it is powerful, transcendent and compelling. * culinary: 요리의 ** elixir: 특효약 *** transcendent: 뛰어난 7"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2006#39",
+   "no": 39,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "That puts you each near a focus, a special point at which the sound of your voice gets focused as it reflects off the passageway’s curved walls and ceiling."
+    },
+    {
+     "k": 1,
+     "text": "Whispering galleries are remarkable acoustic spaces found beneath certain domes or curved ceilings."
+    },
+    {
+     "k": 2,
+     "text": "A famous one is located outside a well-known restaurant in New York City’s Grand Central Station."
+    },
+    {
+     "k": 3,
+     "text": "( ① ) It’s a fun place to take a date: the two of you can exchange romantic words while you’re forty feet apart and separated by a busy passageway."
+    },
+    {
+     "k": 4,
+     "text": "( ② ) You’ll hear each other clearly, but the passersby won’t hear a word you’re saying."
+    },
+    {
+     "k": 5,
+     "text": "( ③ ) To produce this effect, the two of you should stand at diagonally opposite corners of the space, facing the wall."
+    },
+    {
+     "k": 6,
+     "text": "( ④ ) Ordinarily, the sound waves you produce travel in all directions and bounce off the walls at different times and places, scrambling them so much that they are inaudible when they arrive at the ear of a listener forty feet away."
+    },
+    {
+     "k": 7,
+     "text": "( ⑤ ) But when you whisper at a focus, the reflected waves all arrive at the same time at the other focus, thus reinforcing one another and allowing your words to be heard."
+    }
+   ],
+   "choices": [
+    ") It’s a fun place to take a date: the two of you can exchange romantic words while you’re forty feet apart and separated by a busy passageway. (",
+    ") You’ll hear each other clearly, but the passersby won’t hear a word you’re saying. (",
+    ") To produce this effect, the two of you should stand at diagonally opposite corners of the space, facing the wall. (",
+    ") Ordinarily, the sound waves you produce travel in all directions and bounce off the walls at different times and places, scrambling them so much that they are inaudible when they arrive at the ear of a listener forty feet away. (",
+    ") But when you whisper at a focus, the reflected waves all arrive at the same time at the other focus, thus reinforcing one another and allowing your words to be heard. [3 점] * acoustic: 음향의 ** diagonally: 대각선으로"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2006#40",
+   "no": 40,
+   "type_id": "R-SUMMARY",
+   "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "After the United Nations environmental conference in Rio de Janeiro in 1992 made the term “sustainability” widely known around the world, the word became a popular buzzword by those who wanted to be seen as pro-environmental but who did not really intend to change their behavior."
+    },
+    {
+     "k": 1,
+     "text": "It became a public relations term, an attempt to be seen as abreast with the latest thinking of what we must do to save our planet from widespread harm."
+    },
+    {
+     "k": 2,
+     "text": "But then, in a decade or so, some governments, industries, educational institutions, and organizations started to use the term in a serious manner."
+    },
+    {
+     "k": 3,
+     "text": "In the United States a number of large corporations appointed a vice president for sustainability."
+    },
+    {
+     "k": 4,
+     "text": "Not only were these officials interested in how their companies could profit by producing “green” products, but they were often given the task of making the company more efficient by reducing wastes and pollution and by reducing its carbon emissions."
+    },
+    {
+     "k": 5,
+     "text": "While the term “sustainability,” in the initial phase, was popular among those who (A) ______ to be eco-conscious, it later came to be used by those who would (B) ______ their pro-environmental thoughts."
+    }
+   ],
+   "choices": [
+    "pretended …… actualize",
+    "pretended …… disregard",
+    "refused …… realize",
+    "refused …… idealize",
+    "attempted …… mask"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2006#41",
+   "no": 41,
+   "type_id": "X-TITLE",
+   "stem": "윗글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Aristotle did not think that all human beings should be allowed to engage in political activity: in his system, women, slaves, and foreigners were explicitly (a) excluded from the right to rule themselves and others."
+    },
+    {
+     "k": 1,
+     "text": "Nevertheless, his basic idea that politics is a unique collective activity that is directed at certain (b) common goals and ends still resonates today."
+    },
+    {
+     "k": 2,
+     "text": "But which ends?"
+    },
+    {
+     "k": 3,
+     "text": "Many thinkers and political figures since the ancient world have developed different ideas about the goals that politics can or should achieve."
+    },
+    {
+     "k": 4,
+     "text": "This approach is known as political moralism."
+    },
+    {
+     "k": 5,
+     "text": "For moralists, political life is a branch of ethics ― or moral philosophy ― so it is (c) unsurprising that there are many philosophers in the group of moralistic political thinkers."
+    },
+    {
+     "k": 6,
+     "text": "Political moralists argue that politics should be directed toward achieving substantial goals, or that political arrangements should be organized to (d) protect certain things."
+    },
+    {
+     "k": 7,
+     "text": "Among these things are political values such as justice, equality, liberty, happiness, fraternity, or national self-determination."
+    },
+    {
+     "k": 8,
+     "text": "At its most radical, moralism produces descriptions of ideal political societies known as Utopias, named after English statesman and philosopher Thomas More’s book Utopia, published in 1516, which imagined an ideal nation."
+    },
+    {
+     "k": 9,
+     "text": "Utopian political thinking dates back to the ancient Greek philosopher Plato’s book the Republic, but it is still used by modern thinkers such as Robert Nozick to explore ideas."
+    },
+    {
+     "k": 10,
+     "text": "Some theorists consider Utopian political thinking to be a (e) promising undertaking, since it has led in the past to justifications of totalitarian violence."
+    },
+    {
+     "k": 11,
+     "text": "However, at its best, Utopian thinking is part of a process of striving toward a better society, and many thinkers use it to suggest values to be pursued or protected."
+    }
+   ],
+   "choices": [
+    "A Road to Becoming a Great Political Philosopher",
+    "Toward Genuine Liberty, Beyond Fear and Violence",
+    "Moralistic Approach in Politics: In Pursuit of Ideal Values",
+    "How to Identify the Historical Root of Political Moralists",
+    "Why Philosophers Tend to Be Moralists: The Fate of Philosophy"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2006#42",
+   "no": 42,
+   "type_id": "X-VOCAB",
+   "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Aristotle did not think that all human beings should be allowed to engage in political activity: in his system, women, slaves, and foreigners were explicitly (a) excluded from the right to rule themselves and others."
+    },
+    {
+     "k": 1,
+     "text": "Nevertheless, his basic idea that politics is a unique collective activity that is directed at certain (b) common goals and ends still resonates today."
+    },
+    {
+     "k": 2,
+     "text": "But which ends?"
+    },
+    {
+     "k": 3,
+     "text": "Many thinkers and political figures since the ancient world have developed different ideas about the goals that politics can or should achieve."
+    },
+    {
+     "k": 4,
+     "text": "This approach is known as political moralism."
+    },
+    {
+     "k": 5,
+     "text": "For moralists, political life is a branch of ethics ― or moral philosophy ― so it is (c) unsurprising that there are many philosophers in the group of moralistic political thinkers."
+    },
+    {
+     "k": 6,
+     "text": "Political moralists argue that politics should be directed toward achieving substantial goals, or that political arrangements should be organized to (d) protect certain things."
+    },
+    {
+     "k": 7,
+     "text": "Among these things are political values such as justice, equality, liberty, happiness, fraternity, or national self-determination."
+    },
+    {
+     "k": 8,
+     "text": "At its most radical, moralism produces descriptions of ideal political societies known as Utopias, named after English statesman and philosopher Thomas More’s book Utopia, published in 1516, which imagined an ideal nation."
+    },
+    {
+     "k": 9,
+     "text": "Utopian political thinking dates back to the ancient Greek philosopher Plato’s book the Republic, but it is still used by modern thinkers such as Robert Nozick to explore ideas."
+    },
+    {
+     "k": 10,
+     "text": "Some theorists consider Utopian political thinking to be a (e) promising undertaking, since it has led in the past to justifications of totalitarian violence."
+    },
+    {
+     "k": 11,
+     "text": "However, at its best, Utopian thinking is part of a process of striving toward a better society, and many thinkers use it to suggest values to be pursued or protected."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2006#43",
+   "no": 43,
+   "type_id": "X-ORDER",
+   "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) When Master Brooks played a Mozart piece on the violin for his class to learn, the room was filled with waves of beautiful, soul-stirring sound."
+    },
+    {
+     "k": 1,
+     "text": "The class tried to emulate the music played by this renowned guest musician."
+    },
+    {
+     "k": 2,
+     "text": "Among the students in the class, Joe Brooks was by far the best."
+    },
+    {
+     "k": 3,
+     "text": "In fact, Joe was the master’s son."
+    },
+    {
+     "k": 4,
+     "text": "His father had placed a baby violin in his hands at the age of four, and Joe was a natural talent."
+    },
+    {
+     "k": 5,
+     "text": "Now, just twelve years later, he was already on (a) his way to becoming a virtuoso like his father."
+    },
+    {
+     "k": 6,
+     "text": "(B) When they finished practicing, Joe noticed his father standing in the corner."
+    },
+    {
+     "k": 7,
+     "text": "“Wow, that was quite wonderful,” he said with admiration."
+    },
+    {
+     "k": 8,
+     "text": "Master Brooks came toward his son."
+    },
+    {
+     "k": 9,
+     "text": "“I love the way you created those unique sounds while keeping the spirit of the violin."
+    },
+    {
+     "k": 10,
+     "text": "I underestimated the power that crossover music can create,” said Master Brooks to (b) him."
+    },
+    {
+     "k": 11,
+     "text": "Joe and his father returned home, both humming the melody that the band had been practicing."
+    },
+    {
+     "k": 12,
+     "text": "(C) “Well, did you get permission?” asked Brian as soon as Joe entered the practice room the following day."
+    },
+    {
+     "k": 13,
+     "text": "“Um, I’m not sure,” answered Joe without confidence."
+    },
+    {
+     "k": 14,
+     "text": "“(c) You can tell us about it after practice,” Brian said as he placed his fingers on the keyboard."
+    },
+    {
+     "k": 15,
+     "text": "Beside him, Nick was tuning his guitar."
+    },
+    {
+     "k": 16,
+     "text": "Joe thought that he would play just one last time before telling them that (d) he might pull out of the concert."
+    },
+    {
+     "k": 17,
+     "text": "The trio swung into their routine, as easily as only a group that had practiced long and hard together could."
+    },
+    {
+     "k": 18,
+     "text": "(D) After the class, Joe was alone with his father."
+    },
+    {
+     "k": 19,
+     "text": "He had something important to talk about."
+    },
+    {
+     "k": 20,
+     "text": "Joe took a deep breath and said, “I have been asked to play in a concert, and I would like your permission first."
+    },
+    {
+     "k": 21,
+     "text": "It is a crossover concert.”"
+    },
+    {
+     "k": 22,
+     "text": "Master Brooks looked surprised."
+    },
+    {
+     "k": 23,
+     "text": "Indeed, the master’s dislike of crossover music was no secret."
+    },
+    {
+     "k": 24,
+     "text": "“Father,” Joe took a deep breath and continued, “I respect your views, but it is not what (e) you think."
+    },
+    {
+     "k": 25,
+     "text": "Why don’t you come and listen to our practice tomorrow?"
+    },
+    {
+     "k": 26,
+     "text": "If you don’t like it, I will cancel.”"
+    }
+   ],
+   "choices": [
+    "(B) － (D) － (C)",
+    "(C) － (B) － (D)",
+    "(C) － (D) － (B)",
+    "(D) － (B) － (C)",
+    "(D) － (C) － (B)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2006#44",
+   "no": 44,
+   "type_id": "X-REFER",
+   "stem": "밑줄 친 (a)～(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) When Master Brooks played a Mozart piece on the violin for his class to learn, the room was filled with waves of beautiful, soul-stirring sound."
+    },
+    {
+     "k": 1,
+     "text": "The class tried to emulate the music played by this renowned guest musician."
+    },
+    {
+     "k": 2,
+     "text": "Among the students in the class, Joe Brooks was by far the best."
+    },
+    {
+     "k": 3,
+     "text": "In fact, Joe was the master’s son."
+    },
+    {
+     "k": 4,
+     "text": "His father had placed a baby violin in his hands at the age of four, and Joe was a natural talent."
+    },
+    {
+     "k": 5,
+     "text": "Now, just twelve years later, he was already on (a) his way to becoming a virtuoso like his father."
+    },
+    {
+     "k": 6,
+     "text": "(B) When they finished practicing, Joe noticed his father standing in the corner."
+    },
+    {
+     "k": 7,
+     "text": "“Wow, that was quite wonderful,” he said with admiration."
+    },
+    {
+     "k": 8,
+     "text": "Master Brooks came toward his son."
+    },
+    {
+     "k": 9,
+     "text": "“I love the way you created those unique sounds while keeping the spirit of the violin."
+    },
+    {
+     "k": 10,
+     "text": "I underestimated the power that crossover music can create,” said Master Brooks to (b) him."
+    },
+    {
+     "k": 11,
+     "text": "Joe and his father returned home, both humming the melody that the band had been practicing."
+    },
+    {
+     "k": 12,
+     "text": "(C) “Well, did you get permission?” asked Brian as soon as Joe entered the practice room the following day."
+    },
+    {
+     "k": 13,
+     "text": "“Um, I’m not sure,” answered Joe without confidence."
+    },
+    {
+     "k": 14,
+     "text": "“(c) You can tell us about it after practice,” Brian said as he placed his fingers on the keyboard."
+    },
+    {
+     "k": 15,
+     "text": "Beside him, Nick was tuning his guitar."
+    },
+    {
+     "k": 16,
+     "text": "Joe thought that he would play just one last time before telling them that (d) he might pull out of the concert."
+    },
+    {
+     "k": 17,
+     "text": "The trio swung into their routine, as easily as only a group that had practiced long and hard together could."
+    },
+    {
+     "k": 18,
+     "text": "(D) After the class, Joe was alone with his father."
+    },
+    {
+     "k": 19,
+     "text": "He had something important to talk about."
+    },
+    {
+     "k": 20,
+     "text": "Joe took a deep breath and said, “I have been asked to play in a concert, and I would like your permission first."
+    },
+    {
+     "k": 21,
+     "text": "It is a crossover concert.”"
+    },
+    {
+     "k": 22,
+     "text": "Master Brooks looked surprised."
+    },
+    {
+     "k": 23,
+     "text": "Indeed, the master’s dislike of crossover music was no secret."
+    },
+    {
+     "k": 24,
+     "text": "“Father,” Joe took a deep breath and continued, “I respect your views, but it is not what (e) you think."
+    },
+    {
+     "k": 25,
+     "text": "Why don’t you come and listen to our practice tomorrow?"
+    },
+    {
+     "k": 26,
+     "text": "If you don’t like it, I will cancel.”"
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2006#45",
+   "no": 45,
+   "type_id": "X-FACT",
+   "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) When Master Brooks played a Mozart piece on the violin for his class to learn, the room was filled with waves of beautiful, soul-stirring sound."
+    },
+    {
+     "k": 1,
+     "text": "The class tried to emulate the music played by this renowned guest musician."
+    },
+    {
+     "k": 2,
+     "text": "Among the students in the class, Joe Brooks was by far the best."
+    },
+    {
+     "k": 3,
+     "text": "In fact, Joe was the master’s son."
+    },
+    {
+     "k": 4,
+     "text": "His father had placed a baby violin in his hands at the age of four, and Joe was a natural talent."
+    },
+    {
+     "k": 5,
+     "text": "Now, just twelve years later, he was already on (a) his way to becoming a virtuoso like his father."
+    },
+    {
+     "k": 6,
+     "text": "(B) When they finished practicing, Joe noticed his father standing in the corner."
+    },
+    {
+     "k": 7,
+     "text": "“Wow, that was quite wonderful,” he said with admiration."
+    },
+    {
+     "k": 8,
+     "text": "Master Brooks came toward his son."
+    },
+    {
+     "k": 9,
+     "text": "“I love the way you created those unique sounds while keeping the spirit of the violin."
+    },
+    {
+     "k": 10,
+     "text": "I underestimated the power that crossover music can create,” said Master Brooks to (b) him."
+    },
+    {
+     "k": 11,
+     "text": "Joe and his father returned home, both humming the melody that the band had been practicing."
+    },
+    {
+     "k": 12,
+     "text": "(C) “Well, did you get permission?” asked Brian as soon as Joe entered the practice room the following day."
+    },
+    {
+     "k": 13,
+     "text": "“Um, I’m not sure,” answered Joe without confidence."
+    },
+    {
+     "k": 14,
+     "text": "“(c) You can tell us about it after practice,” Brian said as he placed his fingers on the keyboard."
+    },
+    {
+     "k": 15,
+     "text": "Beside him, Nick was tuning his guitar."
+    },
+    {
+     "k": 16,
+     "text": "Joe thought that he would play just one last time before telling them that (d) he might pull out of the concert."
+    },
+    {
+     "k": 17,
+     "text": "The trio swung into their routine, as easily as only a group that had practiced long and hard together could."
+    },
+    {
+     "k": 18,
+     "text": "(D) After the class, Joe was alone with his father."
+    },
+    {
+     "k": 19,
+     "text": "He had something important to talk about."
+    },
+    {
+     "k": 20,
+     "text": "Joe took a deep breath and said, “I have been asked to play in a concert, and I would like your permission first."
+    },
+    {
+     "k": 21,
+     "text": "It is a crossover concert.”"
+    },
+    {
+     "k": 22,
+     "text": "Master Brooks looked surprised."
+    },
+    {
+     "k": 23,
+     "text": "Indeed, the master’s dislike of crossover music was no secret."
+    },
+    {
+     "k": 24,
+     "text": "“Father,” Joe took a deep breath and continued, “I respect your views, but it is not what (e) you think."
+    },
+    {
+     "k": 25,
+     "text": "Why don’t you come and listen to our practice tomorrow?"
+    },
+    {
+     "k": 26,
+     "text": "If you don’t like it, I will cancel.”"
+    }
+   ],
+   "choices": [
+    "Joe는 바이올린에 천부적인 재능이 있었다.",
+    "Master Brooks는 Joe가 속한 밴드의 연습을 보러 갔다.",
+    "Master Brooks는 크로스오버 음악에 대한 자신의 견해를 바꾸었다.",
+    "Joe가 속한 밴드는 두 명의 연주자로 구성되었다.",
+    "Joe는 수업이 끝난 후에 아버지와 단둘이 대화를 나눴다."
+   ],
+   "answer": 4
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+  "name": "../bundle-drain/fast/M2306",
+  "items": [
+    {
+      "id": "M2306#27",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "a5348330-b803-40d0-be46-d2dd9b938a73",
+        "version": 4,
+        "passage_sha": "71ddc7f9fa39"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "2022 Sunbay High School Benefit Concert에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "2022 Sunbay High School Benefit Concert Sunbay High School students will be holding their benefit concert for charity."
+        },
+        {
+          "k": 1,
+          "text": "All profits will be donated to the local children’s hospital."
+        },
+        {
+          "k": 2,
+          "text": "Come and enjoy your family and friends’ performances."
+        },
+        {
+          "k": 3,
+          "text": "Date & Time: Thursday, June 30, 2022 at 6 p.m."
+        },
+        {
+          "k": 4,
+          "text": "Place: Sunbay High School’s Vision Hall Events ∙ singing, dancing, drumming, and other musical performances ∙ special performance by singer Jonas Collins, who graduated from Sunbay High School Tickets ∙ $3 per person ∙ available to buy from 5 p.m. at the front desk of Vision Hall Other Attractions ∙ club students’ artwork on display, but not for purchase ∙ free face-painting For more information about the concert, feel free to contact us at concert@sunbayhighs.edu."
+        }
+      ],
+      "choices": [
+        "수익금 전액은 지역 아동 병원에 기부될 것이다.",
+        "Sunbay 고등학교의 Vision Hall에서 열린다.",
+        "Sunbay 고등학교를 졸업한 가수의 특별 공연이 있다.",
+        "티켓은 오후 5시부터 살 수 있다.",
+        "동아리 학생들의 전시 작품은 구입이 가능하다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          5
+        ],
+        "quote": "club students’ artwork on display, but not for purchase",
+        "reasoning": "on display 뒤에 but not for purchase 가 붙어 전시된 작품의 구입을 명시적으로 부정한다. 선지 ⑤의 「구입이 가능하다」는 이 부정과 정면으로 반대다."
+      },
+      "design_intent": "Other Attractions 줄에서 전시(on display)는 참이고 구입만 but not으로 막혀 있다. 정답 선지는 전시 작품이라는 대상은 그대로 두고 「구입 불가」를 「구입 가능」으로 극성만 뒤집었다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장 All profits will be donated to the local children’s hospital 의 All profits=수익금 전액, local children’s hospital=지역 아동 병원으로 성분이 모두 맞다. 내용이 맞으므로 불일치를 묻는 발문의 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "5번 문장 첫머리 Place: Sunbay High School’s Vision Hall 이 장소를 그대로 준다. 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "5번 문장 Events 항목의 special performance by singer Jonas Collins, who graduated from Sunbay High School 에서 졸업한 주체가 가수 Jonas Collins 이고 선지도 「졸업한 가수의 특별 공연」이라 일치한다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "5번 문장 Tickets 항목의 available to buy from 5 p.m. 이 「오후 5시부터 살 수 있다」와 시각·행위 모두 대응한다. 공연 시작 6 p.m.(4번 문장)과 다른 시각이지만 선지는 판매 시각을 말하므로 맞다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "근거의 'not for purchase' 가 선지의 「구입이 가능하다」와 극성이 반대이고, 'club students’ artwork on display' 는 선지의 「동아리 학생들의 전시 작품」과 대상이 같다 — 대상은 미끼로 맞춰 두고 술어만 뒤집었다.",
+          "confirmed_at": {
+            "note": "5번 문장 안 Other Attractions 줄. 이 줄은 but 이 앞의 허용(on display)을 제한하는 구조라 but 뒤 성분이 구입 여부를 정한다. but 이 있다고 늘 판정 근거가 되는 것은 아니고, 선지가 묻는 성분(구입)이 but 뒤에 있을 때만 그렇다.",
+            "sentence_index": [
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2306#42",
+      "type_id": "X-VOCAB",
+      "gold": true,
+      "bind": {
+        "analysis_id": "73450b56-8582-420e-bb44-6b0714a45883",
+        "version": 4,
+        "passage_sha": "b740451b8051"
+      },
+      "takeaway": {
+        "core": "문맥이 낱말이 가야 할 방향을 정한다.",
+        "method": "밑줄 낱말을 반대말로 바꿔 읽어 본다."
+      },
+      "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Once an event is noticed, an onlooker must decide if it is truly an emergency."
+        },
+        {
+          "k": 1,
+          "text": "Emergencies are not always clearly (a) labeled as such; “smoke” pouring into a waiting room may be caused by fire, or it may merely indicate a leak in a steam pipe."
+        },
+        {
+          "k": 2,
+          "text": "Screams in the street may signal an attack or a family quarrel."
+        },
+        {
+          "k": 3,
+          "text": "A man lying in a doorway may be having a coronary ― or he may simply be sleeping off a drunk."
+        },
+        {
+          "k": 4,
+          "text": "A person trying to interpret a situation often looks at those around him to see how he should react."
+        },
+        {
+          "k": 5,
+          "text": "If everyone else is calm and indifferent, he will tend to remain so; if everyone else is reacting strongly, he is likely to become alert."
+        },
+        {
+          "k": 6,
+          "text": "This tendency is not merely blind conformity; ordinarily we derive much valuable information about new situations from how others around us behave."
+        },
+        {
+          "k": 7,
+          "text": "It’s a (b) rare traveler who, in picking a roadside restaurant, chooses to stop at one where no other cars appear in the parking lot."
+        },
+        {
+          "k": 8,
+          "text": "But occasionally the reactions of others provide (c) accurate information."
+        },
+        {
+          "k": 9,
+          "text": "The studied nonchalance of patients in a dentist’s waiting room is a poor indication of their inner anxiety."
+        },
+        {
+          "k": 10,
+          "text": "It is considered embarrassing to “lose your cool” in public."
+        },
+        {
+          "k": 11,
+          "text": "In a potentially acute situation, then, everyone present will appear more (d) unconcerned than he is in fact."
+        },
+        {
+          "k": 12,
+          "text": "A crowd can thus force (e) inaction on its members by implying, through its passivity, that an event is not an emergency."
+        },
+        {
+          "k": 13,
+          "text": "Any individual in such a crowd fears that he may appear a fool if he behaves as though it were."
+        }
+      ],
+      "choices": [
+        "(a)",
+        "(b)",
+        "(c)",
+        "(d)",
+        "(e)"
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          7,
+          9,
+          10
+        ],
+        "quote": "But occasionally the reactions of others provide (c) accurate information.",
+        "reasoning": "[7]이 ordinarily we derive much valuable information 으로 「대개는 유용하다」를 세웠으므로, [9]의 But occasionally 는 그 반대 경우 곧 「가끔은 잘못된 정보를 준다」를 말해야 대조가 선다. [10]이 환자들의 태연함이 내면의 불안을 제대로 보여 주지 못한다(a poor indication)고 해 그 예외를 구체화한다. accurate 는 대조를 지워 But 와 [10] 사례를 모두 무의미하게 만든다."
+      },
+      "design_intent": "방관자가 주변 반응으로 상황을 해석한다는 글에서, [7]·[8]의 「대개는 유용하다」를 [9] But occasionally 로 꺾은 뒤 [10] 사례로 「때로는 오해를 부른다」를 보이게 설계했다. 그 전환 문장의 핵심 형용사를 accurate 로 바꿔, 앞 문장의 valuable information 과 같은 방향으로 이어 읽으면 매끄럽게 보이게 했다. 문맥상 그 자리는 「오해를 부르는」 쪽 낱말이어야 한다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "(a) labeled 는 문맥에 맞다. [2] 세미콜론 뒤가 smoke 가 화재일 수도 증기관 누출일 수도 있다는 예를 들고, [3]·[4]가 비명과 쓰러진 남자의 두 가지 해석을 잇는다. 응급 상황이 언제나 분명하게 「표시되어」 있지는 않다는 앞 절을 세미콜론 뒤 예들이 풀어 주므로 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "(b) rare 는 문맥에 맞다. [8]은 [7]의 「남들의 행동에서 정보를 얻는다」의 예로, 주차장에 차가 한 대도 없는 식당을 고르는 여행자는 「드물다」고 말해 사람들이 다른 차를 보고 식당을 고른다는 뜻을 만든다. It’s a rare traveler who ... 는 「그런 사람은 거의 없다」는 부정 효과를 내므로 [7]과 같은 방향이다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "[9]의 But occasionally 는 [7] ordinarily we derive much valuable information 과 짝을 이루는 예외 표지인데, 그 예외 자리에 accurate information 을 넣으면 [7]과 같은 말이 되어 But 가 대조할 대상이 사라진다. [10] a poor indication of their inner anxiety 가 그 예외를 보여 주므로 문맥상 「잘못 이끄는」 쪽 낱말이어야 한다.",
+          "confirmed_at": {
+            "note": "[7] 의 ordinarily 와 [9] 의 But occasionally 짝, [10] 의 poor indication 이 함께 확정한다. 공식 정답 수정어는 미확인이라 학습자 필드에 적지 않고 문맥 방향으로만 설명했다.",
+            "sentence_index": [
+              7,
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "(d) unconcerned 는 문맥에 맞다. [12]의 then 은 [11] 공공장소에서 침착함을 잃는 것은 창피하다는 말에서 결론을 이끈다. 창피함을 피하려고 각자 실제보다 더 「태연해」 보이게 되므로 more unconcerned than he is in fact 가 맞고, [10]의 studied nonchalance 와도 같은 방향이다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "(e) inaction 은 문맥에 맞다. [13]의 through its passivity 가 군중의 수동성을 수단으로 밝히고, [14]가 각자 바보처럼 보일까 봐 응급인 듯 행동하지 못한다고 이어 간다. 군중이 구성원에게 강요하는 것은 「행동하지 않음」이므로 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "M2306#45",
+      "type_id": "X-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "6f420823-84df-496e-b5f7-fc67c61b8cfe",
+        "version": 4,
+        "passage_sha": "7ab2877da6dc"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "(A) It was the first day of the semester."
+        },
+        {
+          "k": 1,
+          "text": "Looking around his shared dorm room, Noah thought that it looked exactly like every other dorm room at the university, and he became disappointed."
+        },
+        {
+          "k": 2,
+          "text": "His roommate Steve noticed it and asked what was wrong."
+        },
+        {
+          "k": 3,
+          "text": "Noah answered quietly that he thought their room was totally boring."
+        },
+        {
+          "k": 4,
+          "text": "(a) He wished the space felt a bit more like their space."
+        },
+        {
+          "k": 5,
+          "text": "Steve agreed and suggested that they could start personalizing the room like Noah wanted, the next day."
+        },
+        {
+          "k": 6,
+          "text": "(B) As they walked through a furniture store, Steve found a pretty yellow table."
+        },
+        {
+          "k": 7,
+          "text": "Since he knew that yellow was Noah’s favorite color, Steve asked (b) him what he thought about buying that table."
+        },
+        {
+          "k": 8,
+          "text": "Noah was happy about the yellow table and said it would make their room more unique."
+        },
+        {
+          "k": 9,
+          "text": "Delighted, Noah added, “Well, yesterday our room was just like any other place at this school."
+        },
+        {
+          "k": 10,
+          "text": "But after today, (c) I really feel like it’ll be our place.”"
+        },
+        {
+          "k": 11,
+          "text": "Now, they both knew that the place would provide them with energy and refreshment."
+        },
+        {
+          "k": 12,
+          "text": "(C) Noah hardly slept that night making plans for the room."
+        },
+        {
+          "k": 13,
+          "text": "After Steve woke up, they started to rearrange the furniture."
+        },
+        {
+          "k": 14,
+          "text": "All of the chairs and the sofa in their room were facing the TV."
+        },
+        {
+          "k": 15,
+          "text": "Noah mentioned to Steve that most of their visitors usually just sat and watched TV instead of chatting."
+        },
+        {
+          "k": 16,
+          "text": "In response to (d) his idea, Steve suggested, “How about we put the sofa over there by the wall so it will be easier to have conversations?”"
+        },
+        {
+          "k": 17,
+          "text": "Noah agreed, and they moved it by the wall."
+        },
+        {
+          "k": 18,
+          "text": "(D) After changing the place of the sofa, they could see that they now had a lot of space in the middle of their room."
+        },
+        {
+          "k": 19,
+          "text": "Then, Noah remembered that his brother Sammy had a big table in his living room for playing board games and told Steve about it."
+        },
+        {
+          "k": 20,
+          "text": "Steve and Noah both really enjoyed playing board games."
+        },
+        {
+          "k": 21,
+          "text": "So, Steve replied to Noah, “(e) I think putting a table in the middle of our room would be great for drinking tea as well as playing board games!”"
+        },
+        {
+          "k": 22,
+          "text": "Both Noah and Steve agreed and decided to go shopping for a table."
+        }
+      ],
+      "choices": [
+        "Noah는 학기 첫날 자신의 기숙사 방을 둘러보고 실망했다.",
+        "Noah는 노란색 탁자가 자신들의 방을 더 독특하게 만들 것이라고 말했다.",
+        "Noah는 Steve가 잠든 사이에 가구를 다시 배치했다.",
+        "Noah는 Sammy의 거실에 커다란 탁자가 있던 것을 떠올렸다.",
+        "Noah와 Steve 둘 다 보드게임 하는 것을 즐겼다."
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          13,
+          14
+        ],
+        "quote": "After Steve woke up, they started to rearrange the furniture.",
+        "reasoning": "[14]에서 재배치는 Steve가 깬 「뒤(After)」에 시작되었고 주어도 they(Noah와 Steve)다. [13]에서 Noah가 밤에 한 일은 계획(making plans)이지 가구 이동이 아니다."
+      },
+      "design_intent": "선지 ③은 [13]~[14]의 시간 관계를 뒤집었다. [13]에서 Noah가 밤새 계획을 세우느라 거의 못 잤다는 서술이 있어 밤사이 혼자 옮겼으리라 짐작하기 쉽지만, [14]는 After Steve woke up 이후 they 가 함께 재배치를 시작했다고 적는다. 시간 접속사 After 와 주어 they 를 확인해야 걸러지도록 짜였다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(A) 단락 [1] 'It was the first day of the semester.' 와 [2] 'Looking around his shared dorm room, ... he became disappointed' 를 합친 진술이다. first day of the semester → 학기 첫날, became disappointed → 실망했다로 참 진술이다."
+        },
+        {
+          "n": 2,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(B) 단락 [9] 'Noah was happy about the yellow table and said it would make their room more unique.' 와 대응한다. more unique → 더 독특하게, said → 말했다로 참 진술이다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "근거 [14]의 'they started to rearrange the furniture' 는 선지의 「가구를 다시 배치했다」와 대응하지만, 시점 'After Steve woke up'(Steve가 깬 뒤)이 선지에서 「Steve가 잠든 사이에」로, 주어 they 가 Noah 혼자로 바뀌었다.",
+          "confirmed_at": {
+            "note": "[13] 은 밤사이 Noah가 한 일이 계획뿐임을 보여 확정을 보강한다.",
+            "sentence_index": [
+              13,
+              14
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(D) 단락 [20] 'Noah remembered that his brother Sammy had a big table in his living room' 과 대응한다. 주어 Noah 가 remembered 했고, his living room 의 his 는 Sammy이므로 「Sammy의 거실에 커다란 탁자」로 참 진술이다."
+        },
+        {
+          "n": 5,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(D) 단락 [21] 'Steve and Noah both really enjoyed playing board games.' 와 대응한다. both → 둘 다, enjoyed playing board games → 보드게임 하는 것을 즐겼다로 참 진술이다."
+        }
+      ]
+    }
+  ]
+}

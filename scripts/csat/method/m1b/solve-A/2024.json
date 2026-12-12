@@ -1,0 +1,422 @@
+{
+ "exam": "2024",
+ "crew": "A",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "2024#18": {
+   "steps": [
+    { "see": "1문장 '이 글은 웹툰 기술에 관심 있는 당신을 위한 것'과 2문장 '온라인 강좌를 개설했다'", "judge": "글이 새 상품(강좌)을 소개하는 광고문이다", "k": [1, 2], "essential": true },
+    { "see": "가격·수강 기간과 마지막 문장의 웹사이트 안내", "judge": "구매를 유도하는 홍보로 확정", "k": [5, 7], "essential": true }
+   ],
+   "answer_relation": "강좌 개설·구성·가격·사이트 안내를 묶어 '강좌를 홍보하려고'로 목적을 진술했다",
+   "decisive_marker": "launched special online courses",
+   "lures": {
+    "2": { "why": "웹툰이라는 소재만 같고 채용(작가 모집) 서술은 없다 — 상식적 연상", "k": [2] },
+    "3": { "why": "새 작품 공개가 아니라 강좌 개설이다 — 'new'를 신작으로 옮겼다", "k": [2] },
+    "4": { "why": "대회·출품 서술이 없다 — 마지막 '창작을 시작하라'를 대회 권유로 확대", "k": [7] },
+    "5": { "why": "제작 방법을 직접 설명하지 않고 그것을 가르치는 강좌를 판다 — 강좌 내용을 글의 목적으로 착각", "k": [3] }
+   },
+   "hard": ""
+  },
+  "2024#19": {
+   "steps": [
+    { "see": "앞부분: 시계와 버스 방향을 번갈아 봄, '첫날 늦으면 안 돼', couldn't feel at ease", "judge": "초조·불안", "k": [1, 3, 4], "essential": true },
+    { "see": "뒷부분: Phew, 제때 온 버스, 깊은 숨, finally able to relax", "judge": "안도", "k": [7, 8, 9], "essential": true }
+   ],
+   "answer_relation": "행동·독백 묘사를 감정 형용사 nervous→relieved로 이름 붙였다",
+   "decisive_marker": "couldn’t feel at ease / finally able to relax",
+   "lures": {
+    "2": { "why": "혼자 기다리는 장면에서 외로움을 끌어옴; 뒷부분은 희망이 아니라 이미 해결된 안도", "k": [0, 9] },
+    "3": { "why": "감정 방향이 거꾸로(불안→안도인데 기쁨→혼란)", "k": [4, 9] },
+    "4": { "why": "늦을까 조바심을 내므로 무관심 아님", "k": [3] },
+    "5": { "why": "지루함이 아닌 초조, 끝은 흥분이 아닌 이완", "k": [4, 9] }
+   },
+   "hard": ""
+  },
+  "2024#20": {
+   "steps": [
+    { "see": "'가치만으로는 문화가 안 생긴다', '가치를 행동으로 바꾸는 것은 절반'", "judge": "가치→행동 다음 단계가 핵심이라는 전개", "k": [0, 2], "essential": true },
+    { "see": "행동을 공유·배포하고 기대를 명확히 기술, 시각적 표현, playbook 비유", "judge": "필자 주장 = 행동 공유를 위한 명시적 지침(playbook)", "k": [3, 5, 6], "essential": true }
+   ],
+   "answer_relation": "playbook·시각적 표현·명확한 기술을 '명시적 지침'으로, 행동의 공유를 그대로 옮겨 일반 진술로 올렸다",
+   "decisive_marker": "playbook",
+   "lures": {
+    "1": { "why": "가치 정립은 글이 '그것만으론 부족하다'고 넘긴 앞 단계 — 반박된 출발점을 요지로", "k": [0] },
+    "2": { "why": "지도자의 가치관이라는 성분을 얹었다; 지도자는 코칭 도구 사용자로만 나옴", "k": [5] },
+    "3": { "why": "자발성은 없고 오히려 명시적으로 배포·코칭하라는 글", "k": [3, 5] },
+    "4": { "why": "'말로만으론 부족하다'는 글과 반대로 의사소통을 핵심으로 둠", "k": [4] }
+   },
+   "hard": ""
+  },
+  "2024#21": {
+   "steps": [
+    { "see": "좁은 주의는 스트레스 부분에만 고정, 넓은 주의는 더 넓은 관점에 놓는다", "judge": "글의 처방 = 시야를 넓혀 스트레스 부분에 달라붙지 않기", "k": [1, 4, 5], "essential": true },
+    { "see": "'달걀을 여전히 부칠 수 있지만 들러붙지 않는다'", "judge": "경험(달걀)은 하되 스트레스가 들러붙지 않음 = 스트레스 측면 너머의 큰 시야", "k": [7], "essential": true }
+   ],
+   "answer_relation": "프라이팬 비유를 앞 문장들의 widened focus·bigger picture로 되돌려 풀어 썼다",
+   "decisive_marker": "bigger picture",
+   "lures": {
+    "1": { "why": "'여전히 달걀을 부친다' = 스트레스 경험은 겪는다; 경험이 없다는 건 비유 오독", "k": [7] },
+    "2": { "why": "관점 확장은 맞지만 목적을 '원인 파악'으로 바꿨다 — 글은 놓아버리기", "k": [2] },
+    "3": { "why": "긍정적 측면에 국한하지 않음이라는 반대 방향 진술", "k": [1] },
+    "5": { "why": "스트레스를 넓은 시야의 원천으로 삼는다는 인과 역전", "k": [4] }
+   },
+   "hard": "비유를 앞 문장의 일반 진술과 짝지어야 하며 ②가 그럴듯하다"
+  },
+  "2024#22": {
+   "steps": [
+    { "see": "사람들은 인정받으려 글을 남기고, 긍정 글은 감사 표현", "judge": "칭찬 글에 응답이 기대된다", "k": [2, 3], "essential": false },
+    { "see": "'슬프게도 대부분 브랜드 칭찬은 응답받지 못한다', 'lost opportunities… solid fan'", "judge": "칭찬에 응답해야 관계(팬)가 만들어진다는 요지", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "'응답 안 하면 기회를 잃는다'는 부정 진술을 '응답하는 것이 중요하다'로 뒤집어 요지화했다",
+   "decisive_marker": "go unanswered",
+   "lures": {
+    "2": { "why": "분석은 칭찬 이유 이해로 부수적; 성공 가능성이라는 결과를 얹음", "k": [5] },
+    "3": { "why": "'신속성'이라는 성분을 더함 — 글은 응답 여부를 다룸", "k": [4] },
+    "4": { "why": "부정적 의견이 아니라 긍정적 칭찬이 대상 — 1문장의 upsetting을 끌어옴", "k": [3] },
+    "5": { "why": "경청·새 이미지 창출은 옆 화제; 관계·팬 형성이 핵심", "k": [5] }
+   },
+   "hard": ""
+  },
+  "2024#23": {
+   "steps": [
+    { "see": "시장 유인은 벌목, 생태계 서비스는 주인에게 금전 이익 없음", "judge": "문제 제기", "k": [0, 2], "essential": false },
+    { "see": "'But' 비시장 가치가 목재 가치를 넘을 수 있다, UN 3배 추정, 벌목은 비효율", "judge": "주제 = 숲의 비시장 가치를 따져봐야 함", "k": [3, 4, 5], "essential": true }
+   ],
+   "answer_relation": "But 이후 비시장 가치 > 시장 가치 주장을 '비시장 가치 고려의 중요성'으로 명사화했다",
+   "decisive_marker": "But / non-market values",
+   "lures": {
+    "1": { "why": "생태계 서비스의 '시장' 가치 계산 — 비시장 가치를 시장으로 뒤바꿈", "k": [3] },
+    "3": { "why": "금전 이익 극대화의 영향은 글이 비판하는 쪽을 주제로 올림", "k": [5] },
+    "4": { "why": "균형이 아니라 비시장 가치가 더 크다는 일방 주장", "k": [4, 5] },
+    "5": { "why": "자원 관리 효율 방법은 너무 일반적·방법 제시 없음", "k": [5] }
+   },
+   "hard": "④ 균형과 ② 비중 두기의 구별"
+  },
+  "2024#24": {
+   "steps": [
+    { "see": "overtourism 개념이 사람·장소를 경계가 뚜렷한 것으로 보는 가정에 기댄다", "judge": "그 가정을 문제 삼을 글", "k": [0, 1, 3], "essential": true },
+    { "see": "'However … things become more complex', 과잉은 상대적이고 물리적 수용력 외 요인과 관련", "judge": "과잉관광은 단순히 사람·장소 문제가 아니다", "k": [8, 9], "essential": true }
+   ],
+   "answer_relation": "가정 비판과 complex·relative 결론을 'Not Simply a Matter of People and Places'로 압축했다",
+   "decisive_marker": "However / more complex",
+   "lures": {
+    "1": { "why": "해결책은 없고, 방향도 단순화가 아니라 복잡화", "k": [8] },
+    "2": { "why": "관광지 매력 요인은 옆 화제", "k": [0] },
+    "3": { "why": "관광지가 승자/패자냐는 '피해자' 표현만 빌림", "k": [8] },
+    "4": { "why": "심각성 과장이 아니라 개념의 상대성을 논함", "k": [9] }
+   },
+   "hard": "추상적 전개라 '사람과 장소' 가정을 짚어야 함"
+  },
+  "2024#25": {
+   "steps": [
+    { "see": "선지 ④의 'Finland 2019<2017, Japan도 그렇다' 두 비교", "judge": "도표 수치와 대조해 한쪽(일본 혹은 핀란드)의 증감 방향이 반대 — 불일치", "k": [4], "essential": true },
+    { "see": "①②③⑤의 최고값·30% 미만·증감·15% 이하 조건", "judge": "도표와 일치해 소거", "k": [1, 2, 3, 5], "essential": false }
+   ],
+   "answer_relation": "두 나라 증감 비교를 'which was also true for'로 묶어 한쪽 방향을 틀리게 진술했다",
+   "decisive_marker": "which was also true for Japan",
+   "lures": {
+    "1": { "why": "세 해 모두 아일랜드가 최고 — 도표와 일치(입력에 수치 없음, 정답 기준 판단)", "k": [1] },
+    "2": { "why": "독일 세 해 모두 30% 미만 — 일치", "k": [2] },
+    "3": { "why": "덴마크 2017<2019<2022 — 일치", "k": [3] },
+    "5": { "why": "일본 세 해 모두 15% 이하 — 일치", "k": [5] }
+   },
+   "hard": "입력에 도표 수치가 없어 직접 검증 불가; 복합 비교 선지가 함정 유형"
+  },
+  "2024#26": {
+   "steps": [
+    { "see": "선지 ② 'Bell Labs를 박사 학위 전에'", "judge": "3문장: 1939년 박사 학위 후 'and then' Bell Labs — 순서 역전", "k": [3], "essential": true }
+   ],
+   "answer_relation": "'학위 후 취직'의 시간 순서를 '학위 전'으로 뒤집었다",
+   "decisive_marker": "and then",
+   "lures": {
+    "1": { "why": "grew up on a farm — 일치", "k": [2] },
+    "3": { "why": "1958 proposed the concept of the laser — 일치", "k": [5] },
+    "4": { "why": "1964 Nobel — 일치", "k": [7] },
+    "5": { "why": "Project Apollo 관여 — 일치", "k": [8] }
+   },
+   "hard": ""
+  },
+  "2024#27": {
+   "steps": [
+    { "see": "선지 ③ 당일 예약", "judge": "'투어 2일 전까지 예약 완료' — 당일 불가", "k": [3], "essential": true }
+   ],
+   "answer_relation": "'no later than 2 days before'를 정반대인 당일 예약 가능으로 바꿨다",
+   "decisive_marker": "no later than 2 days before",
+   "lures": {
+    "1": { "why": "주말 운영 시간 두 개(9-1, 1-5) — 일치(표의 배치가 섞여 보임)", "k": [1, 2] },
+    "2": { "why": "17세 이상만 — 일치", "k": [3] },
+    "4": { "why": "출발 후 환불 불가 — 일치", "k": [3] },
+    "5": { "why": "전문 다이버와 스노클링 — 일치", "k": [4] }
+   },
+   "hard": "시간표가 평일/주말 열로 흩어져 ①을 의심하기 쉬움"
+  },
+  "2024#28": {
+   "steps": [
+    { "see": "선지 ③ 3분 초과 불가", "judge": "'Video length cannot exceed three minutes'와 일치", "k": [1], "essential": true },
+    { "see": "주제 Joyful Moments, 12월 1~14일, 1인 1편, 미술 교사 선정", "judge": "①②④⑤ 각각 불일치", "k": [1, 2], "essential": false }
+   ],
+   "answer_relation": "규정 문장을 한국어로 그대로 옮겼다",
+   "decisive_marker": "cannot exceed three minutes",
+   "lures": {
+    "1": { "why": "주제 'Joyful Moments'가 정해져 있음", "k": [1] },
+    "2": { "why": "접수는 2주(1~14일)이지 한 달 아님", "k": [1] },
+    "4": { "why": "1인당 한 편 — 수를 바꿈", "k": [1] },
+    "5": { "why": "선정 주체는 미술 교사 — 주체를 바꿈", "k": [2] }
+   },
+   "hard": ""
+  },
+  "2024#29": {
+   "steps": [
+    { "see": "② 'gestures which they have some difficulty' 뒤에 완전한 절", "judge": "have difficulty with 구조에서 전치사가 빠짐 — 관계대명사 which 뒤 절이 완전하므로 with which(또는 that…with)여야 함", "k": [3], "essential": true },
+    { "see": "①③④⑤ 구조 확인", "judge": "모두 적법", "k": [1, 4, 5, 6], "essential": false }
+   ],
+   "answer_relation": "전치사+관계대명사 자리에 관계대명사만 둬 완전한 절과 충돌시켰다",
+   "decisive_marker": "have some difficulty",
+   "lures": {
+    "1": { "why": "주절 주어 infants의 동시동작 분사구문 — 적법", "k": [1] },
+    "3": { "why": "동사 succeed를 강조하는 조동사 do — 적법", "k": [4] },
+    "4": { "why": "복수 movements를 받는 those — 적법", "k": [5] },
+    "5": { "why": "judge + 목적어(whom) + to be 보어 — 적법", "k": [6] }
+   },
+   "hard": "which 뒤 절의 완전성 판단에 'have difficulty (with)' 지식 필요"
+  },
+  "2024#30": {
+   "steps": [
+    { "see": "비디오 게임은 식품만큼 필수품이 아니다", "judge": "구매자가 절대 필요하다 여기지 않으므로 판매자는 '높은' 가격을 부르지 않게 조심", "k": [4, 5], "essential": true },
+    { "see": "④ 'careful not to ask for very low prices'", "judge": "low → high 이어야 because 절과 맞음", "k": [5], "essential": true }
+   ],
+   "answer_relation": "문맥상 high여야 할 자리를 반의어 low로 바꿨다",
+   "decisive_marker": "at no point … absolute necessity",
+   "lures": {
+    "1": { "why": "서로의 제약(restrictions)을 안다 — 2문장 constraints와 호응", "k": [2] },
+    "2": { "why": "상대의 재정 압박을 가늠(assess)한다 — 적절", "k": [2] },
+    "3": { "why": "게임은 식품 수준의 필수품(necessity)이 아님 — 적절", "k": [4] },
+    "5": { "why": "비슷한(similar) 문화·경제 세계 — 첫 문장 shared culture와 호응", "k": [0, 6] }
+   },
+   "hard": "not·at no point 이중 부정 흐름을 따라가야 함"
+  },
+  "2024#31": {
+   "steps": [
+    { "see": "읽기 대상이 그림·지도·화면으로 확대, 단어와 삽화가 상호 보완", "judge": "읽기는 인쇄된 글자만 해독하는 일이 아니다", "k": [1, 3, 4], "essential": true },
+    { "see": "빈칸 뒤 '문장이 말하는 것이 의미하는 것이 아니다'", "judge": "글자 그대로 = 낱말 인식 이상이어야 함", "k": [6], "essential": true }
+   ],
+   "answer_relation": "'printed text에만 주의하던' 옛 읽기를 word recognition으로 부정 대상으로 놓았다",
+   "decisive_marker": "printed text",
+   "lures": {
+    "1": { "why": "지식 습득은 정보서 언급만 빌림 — 해석 대 해독 대비와 무관", "k": [2] },
+    "3": { "why": "상상 놀이는 그림책 소재에서 끌어온 연상", "k": [4] },
+    "4": { "why": "글은 읽기가 해석이라고 하므로 '단순히 해석이 아니다'는 방향이 반대", "k": [3] },
+    "5": { "why": "이미지 매핑은 확장된 읽기 쪽이라 부정할 대상이 아님", "k": [1] }
+   },
+   "hard": ""
+  },
+  "2024#32": {
+   "steps": [
+    { "see": "'While … interfere with creativity, it in fact ___' 양보 구조", "judge": "빈칸은 친숙한 음악의 긍정적 효과", "k": [3], "essential": true },
+    { "see": "친숙함이 관객을 편안한 공간에 두어 낯선 세계로 이끈다", "judge": "관객이 영화에 접근하도록 돕는다", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "'편안히 위치시켜 낯선 비전으로 이끈다'를 aids in viewer access로 압축했다",
+   "decisive_marker": "in fact",
+   "lures": {
+    "1": { "why": "친숙함에서 해방이라는 반대 방향", "k": [5] },
+    "3": { "why": "이국적 음악 경험은 작곡가가 피한 쪽", "k": [2] },
+    "4": { "why": "주제 안내가 아니라 낯선 세계로의 진입·수용을 돕는 것 — 기능을 바꿈", "k": [5] },
+    "5": { "why": "깊은 사고 유도는 지문 소재에 없는 효과", "k": [5] }
+   },
+   "hard": "④ orient가 그럴듯함"
+  },
+  "2024#33": {
+   "steps": [
+    { "see": "사진 표정 식별 실험 결과가 늘 엇갈린다", "judge": "맥락 없는 얼굴은 감정이 불확정", "k": [1], "essential": true },
+    { "see": "빈칸 뒤 '감정을 확정할 맥락이 빠져 있다'", "judge": "Le Brun 얼굴들도 서로 바꿔도 손실이 없을 만큼 구분 불가", "k": [4], "essential": true }
+   ],
+   "answer_relation": "'맥락 없으면 감정이 확정 안 됨'을 '서로 대체해도 손실 없다'는 결과로 바꿔 말했다",
+   "decisive_marker": "determinate",
+   "lures": {
+    "1": { "why": "일관되게 맞출 수 있다는 정반대(결과는 mixed)", "k": [1] },
+    "2": { "why": "사진 같은 정밀함은 사진 실험 소재를 끌어옴", "k": [0] },
+    "3": { "why": "사회적 서사는 바로 '빠진' 것 — 반대", "k": [4, 5] },
+    "4": { "why": "고유한 특징이면 구별 가능 — 불확정과 반대", "k": [4] }
+   },
+   "hard": "정답이 간접 표현(substituted without loss)이라 추론 한 단계 필요"
+  },
+  "2024#34": {
+   "steps": [
+    { "see": "운전·보행·교통카드 이용자가 모두 자신을 교통 전문가로 여김", "judge": "자기 이동 방식이 시각을 정한다", "k": [0], "essential": true },
+    { "see": "교통은 지역적·극히 개인적, 논쟁은 자기 통근·주차 등 감정적 가정에 뿌리", "judge": "거리 인식은 그 사람의 이동 방식과 밀접", "k": [4, 7], "essential": true }
+   ],
+   "answer_relation": "drives/walks/swipes와 personal commute를 'how she gets around'로 묶었다",
+   "decisive_marker": "intensely personal",
+   "lures": {
+    "1": { "why": "타인의 시각에 의존은 '개인적'과 반대", "k": [4] },
+    "2": { "why": "정책마다 갱신 — 데이터·계획 문제가 아니라는 글과 어긋남", "k": [6] },
+    "3": { "why": "다니는 거리와 독립적이라는 정반대", "k": [7] },
+    "5": { "why": "도시 운영 방식은 개인 대신 체계를 얹음", "k": [4] }
+   },
+   "hard": ""
+  },
+  "2024#35": {
+   "steps": [
+    { "see": "흐름: 빨리 말하기 위험 → 뇌는 선택지 앞에서 멈춤 → 입이 빠르면 filler 발생", "judge": "말 속도 > 뇌 결정 속도라는 인과 사슬", "k": [0, 3, 5, 6], "essential": true },
+    { "see": "③ '좋은 결정이 더 빨리 말하게 돕는다'", "judge": "빨리 말하기를 권장하는 듯한 반대 방향·사슬 단절", "k": [4], "essential": true }
+   ],
+   "answer_relation": "decision·faster 낱말만 공유하고 '빨리 말하기는 위험'이라는 방향을 뒤집었다",
+   "decisive_marker": "high-risk",
+   "lures": {
+    "1": { "why": "뇌가 늘 효율적이진 않다 — ②의 '실제로는'과 이어짐", "k": [2, 3] },
+    "2": { "why": "뇌가 선택지에서 멈춘다 — ④의 멈춤 조건과 이어짐", "k": [3, 5] },
+    "4": { "why": "뇌 멈춤+입 빠름 = filler; ②와 직접 이어짐", "k": [5] },
+    "5": { "why": "filler의 구체 예 — ④ 받음", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2024#36": {
+   "steps": [
+    { "see": "주어진 글: 협상 = 상충 입장을 조정해 수용 가능한 결과", "judge": "(C) 'Whatever the nature of the outcome'이 outcome을 받아 목적 진술", "k": [0, 5], "essential": true },
+    { "see": "(A) 차이는 남을 수 있음, 적대적 관계에선 갈등 노출; (B) 'In these … forms'", "judge": "(C) 공통·갈등 영역 → (A) 차이·적대 사례 → (B) these가 그 사례 지시", "k": [1, 2, 3], "essential": true }
+   ],
+   "answer_relation": "outcome→areas of difference→these instances의 지시 사슬로 (C)-(A)-(B)",
+   "decisive_marker": "In these",
+   "lures": {
+    "1": { "why": "(A)의 'Areas of difference'가 (C)의 'areas of common interest and conflict' 도입보다 먼저 옴 — 첫 등장보다 앞", "k": [1, 5] },
+    "2": { "why": "(B) 'these … forms'가 지시할 적대적 사례가 아직 없음", "k": [3] },
+    "3": { "why": "(B) 시작 — 지시 대상 없음", "k": [3] },
+    "5": { "why": "(C) 뒤 (B)의 these가 받을 '형태'가 (C)에 없음; (A)의 instances 뒤라야 함", "k": [2, 3] }
+   },
+   "hard": "(A)가 Areas of difference로 시작해 (C) 앞에 와도 될 듯해 보임"
+  },
+  "2024#37": {
+   "steps": [
+    { "see": "주어진 글: 규범의 시작은 한 사람이 특정 방식으로 행동", "judge": "(C) 'this behavior'·'initial action'이 바로 받는다", "k": [1, 9, 10], "essential": true },
+    { "see": "(C) 끝 '남들도 그래야 한다고 생각' → (A) Thus 처방 → 일부 순응 → (B) But some others", "judge": "(A)의 'some'에 (B) 'some others'가 대조로 이어짐", "k": [10, 2, 5, 6], "essential": true }
+   ],
+   "answer_relation": "this behavior → Thus she may prescribe → some/some others 대조로 (C)-(A)-(B)",
+   "decisive_marker": "some others",
+   "lures": {
+    "1": { "why": "(A)의 she·them·Thus가 받을 '남들도 그래야 한다는 생각'이 아직 없음", "k": [2, 10] },
+    "2": { "why": "(B) 'some others'가 대조할 앞의 some이 없음; prescribed가 처방 서술보다 앞", "k": [6] },
+    "3": { "why": "(B) 시작 — 대조 짝이 첫 등장보다 앞", "k": [6] },
+    "5": { "why": "(C) 뒤 (B)는 'prescribed'를 부정하는데 처방(A)이 아직 안 나옴 — 연결 방향 불일치", "k": [6, 2] }
+   },
+   "hard": ""
+  },
+  "2024#38": {
+   "steps": [
+    { "see": "주어진 문장 'Yes, some contests are world class(힉스 입자 등)'", "judge": "'소수의 대회만 있다는 건 부정확'에 대한 일부 인정(Yes) — 그 뒤 But many other contests", "k": [0, 4, 5], "essential": true },
+    { "see": "③ 자리 뒤 'But many other contests'", "judge": "some contests ↔ many other contests 대조가 주어진 문장 없이 끊김", "k": [5], "essential": true }
+   ],
+   "answer_relation": "양보(Yes, some)–반박(But many other) 짝의 앞 절을 빼낸 문장",
+   "decisive_marker": "But many other contests",
+   "lures": {
+    "1": { "why": "아직 '소수의 대회' 언급 전이라 Yes가 인정할 대상 없음 — 첫 등장보다 앞", "k": [3] },
+    "2": { "why": "①과 ② 문장은 '부정확하다' 두 이유가 also로 연결 — 끼우면 also 고리 단절", "k": [3, 4] },
+    "4": { "why": "예시(암)는 '여러 부분'을 받는데 world class 예가 끼면 By way of example 대상이 어긋남", "k": [6] },
+    "5": { "why": "결론 '승자가 여럿' 뒤에 단일 대회 인정은 흐름 역행", "k": [7] }
+   },
+   "hard": ""
+  },
+  "2024#39": {
+   "steps": [
+    { "see": "주어진 문장 '다음 단계에서 유비가 무너진다'", "judge": "앞까지는 오탈자–돌연변이 유비가 성립, 뒤에서 차이 제시", "k": [0], "essential": true },
+    { "see": "④ 뒤: 유리한 돌연변이는 다음 세대에 더 많이 남음 vs ⑤ By contrast 책은 안 팔림", "judge": "③까지 유비(just as) 성립, ④부터 생물만의 메커니즘 = 유비 붕괴 시작", "k": [4, 5, 6], "essential": true }
+   ],
+   "answer_relation": "just as로 이어지던 유비가 끝나고 생물에만 있는 전달 메커니즘이 나오는 경계에 '유비가 깨진다'를 놓았다",
+   "decisive_marker": "just as / By contrast",
+   "lures": {
+    "1": { "why": "쉼표 예시는 오탈자 진술의 for instance 뒷받침 — 아직 유비 전", "k": [2] },
+    "2": { "why": "Similarly로 유비가 막 시작되는 자리", "k": [3] },
+    "3": { "why": "③ 문장도 just as로 유비 유지 중 — 붕괴 선언이 이름", "k": [4] },
+    "5": { "why": "⑤의 By contrast 이전에 ④ 문장이 이미 비유비 내용 — 붕괴 선언이 늦음", "k": [5, 6] }
+   },
+   "hard": "④와 ⑤ 사이 선택; 차이는 ④ 문장부터 시작됨을 봐야 함"
+  },
+  "2024#40": {
+   "steps": [
+    { "see": "평범한 재능도 한 과목씩 시기를 나눠 집중하면 주목할 업적", "judge": "(A) = 가능케 하다(enables)", "k": [0, 1], "essential": true },
+    { "see": "이전 지식은 단순화되어 새 학습 공간이 충분히 남는다", "judge": "(B) = 남기다(leaves)", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "'can produce notable work'를 enables로, 'sufficient space remains'를 leaves room으로 옮겼다",
+   "decisive_marker": "sufficient space remains",
+   "lures": {
+    "2": { "why": "challenges는 방해 방향 — 업적이 가능하다는 글과 반대", "k": [0] },
+    "3": { "why": "delays는 지연 — 지문에 없는 부정 방향", "k": [0] },
+    "4": { "why": "removes는 공간 제거 — 공간이 남는다와 반대", "k": [6] },
+    "5": { "why": "diminishes는 공간 축소 — 반대", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2024#41": {
+   "steps": [
+    { "see": "언론 접촉의 장점·위험, '언론과 말할지 결정은 매우 개인적'", "judge": "핵심 = 과학자의 선택", "k": [2, 3], "essential": true },
+    { "see": "과거·현재 대비, 즐기는 과학자 vs 여전히 거부하는 과학자", "judge": "양쪽 선택이 공존 → 노출 여부의 선택", "k": [7, 8], "essential": true }
+   ],
+   "answer_relation": "'highly individualized' 결정과 양측 사례를 'To Be Exposed or Not?' 질문형으로 만들었다",
+   "decisive_marker": "highly individualized",
+   "lures": {
+    "1": { "why": "부정적 관계만 강조 — 장점·즐거움도 다룸", "k": [7] },
+    "3": { "why": "조심하라는 경고는 한쪽 입장만 요지로 올림", "k": [2] },
+    "4": { "why": "과학적 진실 대 관심의 딜레마는 옆 화제", "k": [3] },
+    "5": { "why": "기후 문제 책임 소재는 6문장 소재를 확대", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2024#42": {
+   "steps": [
+    { "see": "(e) 기자와 말하기를 거부하여 과학 시간을 지키고 '오인용 위험을 무릅쓴다'", "judge": "거부하면 오인용 위험을 '피한다'여야 함 — running → avoiding", "k": [8], "essential": true }
+   ],
+   "answer_relation": "언론 회피의 이득(위험 회피)을 반대인 위험 감수로 바꿨다",
+   "decisive_marker": "thereby preserving",
+   "lures": {
+    "1": { "why": "메시지 전달·인정의 장점(advantages) — but 뒤 위험과 대조로 적절", "k": [2] },
+    "2": { "why": "과거엔 언론이 관심 둘 결과가 드물었다(unusual) — 접촉도 적었다와 인과 일치", "k": [4] },
+    "3": { "why": "1970년대 동료에게 비판받음 — 장려되지 않던 분위기와 일치", "k": [4, 5] },
+    "4": { "why": "In addition, 대중 인정을 즐긴다 — 적절", "k": [7] }
+   },
+   "hard": ""
+  },
+  "2024#43": {
+   "steps": [
+    { "see": "(A) 출발 준비 완료 → (D) 자전거에 올라 하얀 절벽으로 출발", "judge": "출발 장면이 먼저", "k": [2, 20], "essential": true },
+    { "see": "(D) 끝 Clara의 과거 비극 회상 → (C) 수영 선수 시절 사연 + 한 시간 뒤 'Look at the white cliff' → (B) 목적지 도착", "judge": "회상의 연속, 절벽 발견 뒤 도착", "k": [24, 15, 19, 7], "essential": true }
+   ],
+   "answer_relation": "출발(D)→과거 회상과 절벽 발견(C)→도착 대화(B)의 시간·회상 연결",
+   "decisive_marker": "One hour later",
+   "lures": {
+    "1": { "why": "(B) 도착이 출발보다 앞 — 시간 역전", "k": [7] },
+    "2": { "why": "(C) 회상이 (D) 끝의 '과거 비극' 언급 없이 시작 — 회상 계기 없음", "k": [15, 24] },
+    "3": { "why": "(C)의 '한 시간 뒤' 이후 (D)의 출발이 오면 시간 역전", "k": [19, 20] },
+    "4": { "why": "(B) 도착 후 (C) '한 시간 뒤 절벽을 보라'는 시간 역전", "k": [7, 19] }
+   },
+   "hard": ""
+  },
+  "2024#44": {
+   "steps": [
+    { "see": "(c) Clara가 'With you'라고 말함 — you는 청자 Emma", "judge": "(a)(b)(d)(e)는 Clara", "k": [14], "essential": true }
+   ],
+   "answer_relation": "대화의 화자·청자 전환으로 you가 Emma를 가리킴",
+   "decisive_marker": "Clara replied",
+   "lures": {
+    "1": { "why": "Clara가 말하는 I", "k": [4, 6] },
+    "2": { "why": "Clara가 덧붙인 말의 me", "k": [11] },
+    "4": { "why": "고통스러운 과거가 성숙시킨 her = Clara", "k": [18] },
+    "5": { "why": "과거 비극을 극복한 she = Clara", "k": [24] }
+   },
+   "hard": ""
+  },
+  "2024#45": {
+   "steps": [
+    { "see": "선지 ③ 올림픽 메달 획득", "judge": "(C) 어깨 부상으로 메달리스트의 꿈을 포기 — 불일치", "k": [15], "essential": true }
+   ],
+   "answer_relation": "'메달리스트 꿈을 포기했다'를 '메달을 땄다'로 뒤집었다",
+   "decisive_marker": "had to give up her dream",
+   "lures": {
+    "1": { "why": "Just after sunrise 준비 완료 — 일치", "k": [2] },
+    "2": { "why": "Quite similar, actually — 일치", "k": [9] },
+    "4": { "why": "하얀 절벽 쪽으로 페달 — 일치", "k": [20] },
+    "5": { "why": "침묵의 의미를 이해 — 일치", "k": [23] }
+   },
+   "hard": ""
+  }
+ }
+}

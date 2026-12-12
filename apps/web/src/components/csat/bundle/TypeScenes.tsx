@@ -23,7 +23,18 @@ import styles from './scenes.module.css'
 const isEn = (s: string) => /[a-z]/i.test(s) && !/[가-힣]/.test(s)
 const Txt = ({ children }: { children: string }) => (isEn(children) ? <em lang="en">{children}</em> : <>{children}</>)
 
+/** 장면 자료가 그 갈래가 받는 꼴인가 — 모르는 꼴이면 장면을 건너뛴다(2025#30 `scene.clues.map` TypeError · FULL_WALK) */
+export function sceneRenderable(scene: unknown): scene is TypeScene {
+  if (!scene || typeof scene !== 'object') return false
+  const s = scene as Record<string, unknown>
+  if (s.kind === 'vocab') return (Array.isArray(s.clues) && typeof s.word === 'string') || (Array.isArray(s.rows) && typeof s.dir === 'string')
+  if (s.kind === 'fact') return Array.isArray(s.rows)
+  return typeof s.kind === 'string'
+}
+
 export function TypeAnswerScene({ scene, answer, beat = null, caption = null }: { scene: TypeScene; answer: number | null; beat?: number | null; caption?: ReactNode | null }) {
+  if (!sceneRenderable(scene)) return null
+  if (scene.kind === 'vocab' && 'rows' in scene) return <VocabRowsScene scene={scene} answer={answer} beat={beat} caption={caption} />
   if (scene.kind === 'blank2' || scene.kind === 'chain') return <BlankOrderScene scene={scene} answer={answer} beat={beat} caption={caption} />
   if (scene.kind === 'calc') return <CalcTypeScene scene={scene} answer={answer} beat={beat} caption={caption} />
   if (scene.kind === 'mood' || scene.kind === 'refer') return <MoodOrRefer scene={scene} answer={answer} beat={beat} caption={caption} />
@@ -34,7 +45,49 @@ function MoodOrRefer({ scene, ...p }: { scene: Extract<TypeScene, { kind: 'mood'
   return scene.kind === 'mood' ? <MoodTypeScene scene={scene} {...p} /> : <ReferTypeScene scene={scene} {...p} />
 }
 
-function CoreScene({ scene, answer, beat, caption }: { scene: Exclude<TypeScene, { kind: 'mood' | 'refer' | 'blank2' | 'chain' | 'calc' }>; answer: number | null; beat: number | null; caption: ReactNode | null }) {
+/** 어휘 선지 줄 꼴 — 문맥 방향 → 선지마다 낱말 · 까닭, 끝 박자에 방향과 어긋난 낱말 하나가 정답으로 잠긴다 */
+function VocabRowsScene({ scene, answer, beat, caption }: { scene: Extract<TypeScene, { kind: 'vocab'; rows: unknown }>; answer: number | null; beat: number | null; caption: ReactNode | null }) {
+  const [replay, setReplay] = useState(0)
+  const total = TYPE_SCENE_BEATS
+  const shown = useBeats(total, beat, replay)
+  const settled = useSettled(shown)
+  const lock = settled >= total
+  const off = scene.rows.find((r) => !r.fit)
+  const announce = shown === 0
+    ? '문맥이 어느 쪽을 요구하는지 봅니다.'
+    : shown === 1
+      ? `문맥 방향은 「${scene.dir}」.`
+      : shown === 2
+        ? '선지 낱말을 하나씩 그 방향에 댑니다.'
+        : `「${off?.word ?? ''}」만 방향과 어긋난다 — 정답 ${circled(answer)}.`
+  return (
+    <Stage testId="bundle-transform" caption={caption} onReplay={() => setReplay((r) => r + 1)} data={{ beat: shown, total, lock, kind: 'vocab' }} announce={announce} label="문맥의 방향에 선지 낱말을 하나씩 대는 장면">
+      <div className={styles.ts} data-testid="bundle-vocab-rows">
+        <div className={styles.tsRow} data-on={shown >= 1}>
+          <span className={styles.tsHead}>문맥 방향</span>
+          <span className={`${styles.tsDir} break-keep`}>{scene.dir}</span>
+        </div>
+        {scene.rows.map((r, i) => (
+          <div key={i} className={styles.tsRow} data-on={shown >= 2} data-clash={lock && !r.fit}>
+            <span className={styles.tsHead}>{r.choice}</span>
+            <span className={styles.tsToks}>
+              <span className={styles.tok} data-kind={lock && !r.fit ? 'was' : 'ink'}>
+                <Txt>{r.word}</Txt>
+              </span>
+            </span>
+            <span className={`${styles.tsDir} break-keep`}>{lock ? `${r.fit ? '맞음' : '어긋남'} — ${r.why}` : r.why}</span>
+          </div>
+        ))}
+      </div>
+      <div className={styles.lock} data-on={lock} aria-hidden={!lock}>
+        <span className={styles.ring} data-testid="bundle-answer">{lock ? circled(answer) : ''}</span>
+        <span className="break-keep">문맥 방향과 어긋난 낱말 하나</span>
+      </div>
+    </Stage>
+  )
+}
+
+function CoreScene({ scene, answer, beat, caption }: { scene: Exclude<TypeScene, { kind: 'mood' | 'refer' | 'blank2' | 'chain' | 'calc' } | { rows: { fit: boolean }[] }>; answer: number | null; beat: number | null; caption: ReactNode | null }) {
   const [replay, setReplay] = useState(0)
   const total = TYPE_SCENE_BEATS
   const shown = useBeats(total, beat, replay)
@@ -97,7 +150,7 @@ function CoreScene({ scene, answer, beat, caption }: { scene: Exclude<TypeScene,
   if (scene.kind === 'fact') {
     const off = scene.rows.find((r) => r.off)
     const announce = shown === 0
-      ? '선지의 성분을 지문의 같은 성분 자리에 맞댑니다.'
+      ? '선지의 누가 · 무엇 · 언제 · 얼마를 지문의 같은 자리에 맞댑니다.'
       : shown === 1
         ? `선지 성분 ${scene.rows.length}개가 지문 자리에 놓였다.`
         : shown === 2

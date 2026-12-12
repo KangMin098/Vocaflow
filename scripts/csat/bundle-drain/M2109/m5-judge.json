@@ -1,0 +1,9 @@
+{"exam":"M2109","mode":"light (INBOX 21:15 + 21:40: delivery not scored; pass = 0 fail reasons)",
+"sampled":["M2109#18","M2109#28","M2109#31"],
+"scores":{
+"M2109#18":{"type":"R-PURPOSE (조건 밖)","deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"한 일·바랄 일 가르기 → 끝 문장 다시 보기(say, 비축자). 끝 = core+' '+but. '동사/목적어'는 금지 목록 밖. '작품은 이미 다 들어왔대요'의 '다'는 약간 과장(오류 아님)."},
+"M2109#28":{"type":"R-NOTICE (사실/안내문)","deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"맞댈 짝 고르기 1걸음(fit 1묶음). 시각·층·금액 사실 일치. 끝 = takeaway.line."},
+"M2109#31":{"type":"R-BLANK (조건 밖)","deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"뒤가 받는 말 보기 → 같은 뜻 문장 찾기 → 중심 생각 쪽 정하기. 끝 = core+branch but. ability의 '빈칸 주어'는 문법어지만 금지 목록 밖(관찰). sentence:6 cue에 문장7(그림 제목) 내용이 섞임 — 사실 오류 아님."}},
+"means":{"deliver":null,"transfer":4.0},
+"open_repeat_scan":"전 시험 open 문장 중복 0",
+"fail_reasons":0,"pass":true,"failing_fragments":[]}

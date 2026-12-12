@@ -1,0 +1,142 @@
+{
+ "2022#18": {
+  "anchor_k": 4,
+  "marker": "ask",
+  "signal": "판단·요청 표현"
+ },
+ "2022#19": {
+  "anchor_k": 7,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2022#20": {
+  "anchor_k": 1,
+  "marker": "not ... but",
+  "signal": "대조·전환"
+ },
+ "2022#21": {
+  "anchor_k": 7,
+  "marker": "But",
+  "signal": "대조·전환"
+ },
+ "2022#22": {
+  "anchor_k": 2,
+  "marker": "require",
+  "signal": "판단·요청 표현"
+ },
+ "2022#23": {
+  "anchor_k": 4,
+  "marker": "without",
+  "signal": "부정어"
+ },
+ "2022#24": {
+  "anchor_k": 4,
+  "marker": "But",
+  "signal": "대조·전환"
+ },
+ "2022#25": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2022#26": {
+  "anchor_k": 5,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "2022#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2022#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2022#29": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2022#30": {
+  "anchor_k": 3,
+  "marker": "In addition",
+  "signal": "연결어"
+ },
+ "2022#31": {
+  "anchor_k": 1,
+  "marker": "not",
+  "signal": "부정어"
+ },
+ "2022#32": {
+  "anchor_k": 1,
+  "marker": "need",
+  "signal": "판단·요청 표현"
+ },
+ "2022#33": {
+  "anchor_k": 5,
+  "marker": "must",
+  "signal": "판단·요청 표현"
+ },
+ "2022#34": {
+  "anchor_k": 3,
+  "marker": "rather",
+  "signal": "대조·전환"
+ },
+ "2022#35": {
+  "anchor_k": 4,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2022#36": {
+  "anchor_k": 1,
+  "marker": "such",
+  "signal": "지시어"
+ },
+ "2022#37": {
+  "anchor_k": 4,
+  "marker": "However",
+  "signal": "대조·전환"
+ },
+ "2022#38": {
+  "anchor_k": 6,
+  "marker": "the",
+  "signal": "지시어"
+ },
+ "2022#39": {
+  "anchor_k": 5,
+  "marker": "such",
+  "signal": "지시어"
+ },
+ "2022#40": {
+  "anchor_k": 1,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2022#41": {
+  "anchor_k": 10,
+  "marker": "therefore",
+  "signal": "연결어"
+ },
+ "2022#42": {
+  "anchor_k": 6,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "2022#43": {
+  "anchor_k": 15,
+  "marker": "the",
+  "signal": "지시어"
+ },
+ "2022#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "2022#45": {
+  "anchor_k": 8,
+  "marker": "",
+  "signal": "없음"
+ }
+}

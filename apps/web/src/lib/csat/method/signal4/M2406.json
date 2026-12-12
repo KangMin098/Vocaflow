@@ -1,0 +1,132 @@
+{
+ "M2406#18": {
+  "anchor_k": 3,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2406#19": {
+  "anchor_k": 1,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2406#20": {
+  "anchor_k": 4,
+  "marker": "therefore",
+  "signal": "연결어"
+ },
+ "M2406#21": {
+  "anchor_k": 4,
+  "marker": "though",
+  "signal": "대조·전환"
+ },
+ "M2406#23": {
+  "anchor_k": 4,
+  "marker": "needs",
+  "signal": "판단·요청 표현"
+ },
+ "M2406#24": {
+  "anchor_k": 5,
+  "marker": "yet",
+  "signal": "대조·전환"
+ },
+ "M2406#25": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2406#26": {
+  "anchor_k": 6,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2406#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2406#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2406#30": {
+  "anchor_k": 3,
+  "marker": "no",
+  "signal": "부정어"
+ },
+ "M2406#31": {
+  "anchor_k": 4,
+  "marker": "need",
+  "signal": "판단·요청 표현"
+ },
+ "M2406#32": {
+  "anchor_k": 1,
+  "marker": "no",
+  "signal": "부정어"
+ },
+ "M2406#33": {
+  "anchor_k": 6,
+  "marker": "artist",
+  "signal": "되풀이"
+ },
+ "M2406#34": {
+  "anchor_k": 3,
+  "marker": "only",
+  "signal": "부정어"
+ },
+ "M2406#35": {
+  "anchor_k": 5,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "M2406#36": {
+  "anchor_k": 2,
+  "marker": "software",
+  "signal": "되풀이"
+ },
+ "M2406#37": {
+  "anchor_k": 7,
+  "marker": "that",
+  "signal": "지시어"
+ },
+ "M2406#38": {
+  "anchor_k": 5,
+  "marker": "they",
+  "signal": "지시어"
+ },
+ "M2406#39": {
+  "anchor_k": 6,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "M2406#40": {
+  "anchor_k": 6,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "M2406#41": {
+  "anchor_k": 2,
+  "marker": "so",
+  "signal": "연결어"
+ },
+ "M2406#42": {
+  "anchor_k": 4,
+  "marker": "also",
+  "signal": "연결어"
+ },
+ "M2406#43": {
+  "anchor_k": 18,
+  "marker": "she",
+  "signal": "지시어"
+ },
+ "M2406#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "M2406#45": {
+  "anchor_k": 7,
+  "marker": "instead",
+  "signal": "대조·전환"
+ }
+}

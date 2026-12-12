@@ -1,0 +1,148 @@
+{
+  "sampled": [
+    "M2506#20",
+    "M2506#22",
+    "M2506#29",
+    "M2506#31",
+    "M2506#36",
+    "M2506#39"
+  ],
+  "full": true,
+  "delivery": 16,
+  "items": {
+    "M2506#18": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#19": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#20": {
+      "pass": false,
+      "problems": [
+        "서수 위치: 「첫 문장」(open.pauses.0.options.1, lures.1/2) · 「마지막 문장」(transform.cues.1, lures.3)",
+        "인용 6낱말 초과: note.typeScene.other.says 「imagine a future with a diminished role」(7낱말)",
+        "판단 전 누설: open.cues.0 이 멈춤 전에 「누구를 지켜봐? // AI지」로 정답 핵심(인간이 AI 감독)을 흘림"
+      ]
+    },
+    "M2506#21": {
+      "pass": false,
+      "problems": [
+        "서수 위치: transform.cues.0 「첫 문장부터」"
+      ]
+    },
+    "M2506#22": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#23": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#24": {
+      "pass": false,
+      "problems": [
+        "서수 위치: open.cues.0 「마지막 문장」 2회 · lures.5.long 「마지막 문장」"
+      ]
+    },
+    "M2506#25": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#26": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#27": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#28": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#29": {
+      "pass": false,
+      "problems": [
+        "서수 위치: lures.3/4.long 「셋째 밑줄」「넷째 밑줄」 — 번호(③④)나 내용으로 가리켜야 함"
+      ]
+    },
+    "M2506#30": {
+      "pass": false,
+      "problems": [
+        "서수 위치: lures.2/3.long 「둘째 밑줄」「셋째 밑줄」"
+      ]
+    },
+    "M2506#31": {
+      "pass": false,
+      "problems": [
+        "서수 위치: note.lureHow.4 「첫 문장」 · case_line.cue 「마지막 문장」 · transform.cues.1 「마지막 문장」"
+      ]
+    },
+    "M2506#32": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#33": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#34": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#35": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#36": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#37": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#38": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#39": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#40": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#41": {
+      "pass": true,
+      "problems": []
+    },
+    "M2506#42": {
+      "pass": false,
+      "problems": [
+        "서수 위치: transform.cues.2 「마지막 문장 밑줄」"
+      ]
+    },
+    "M2506#43": {
+      "pass": false,
+      "problems": [
+        "서수 위치: transform.cues.2 「리허설 단락 첫 문장」"
+      ]
+    },
+    "M2506#44": {
+      "pass": false,
+      "problems": [
+        "서수 위치: note.lureHow.3 「마지막 화자」「새 단락 첫 문장」 · lures.3.short 「새 단락 첫 문장」"
+      ]
+    },
+    "M2506#45": {
+      "pass": false,
+      "problems": [
+        "서수 위치: note.lureHow.4 · lures.4.long 「첫 문장」"
+      ]
+    }
+  }
+}

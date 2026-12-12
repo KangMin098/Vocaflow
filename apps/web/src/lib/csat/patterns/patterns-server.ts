@@ -14,6 +14,7 @@ import { CAUSE_PROBE_TASK_KEY } from '../cause-probe/availability'
 import { selectByChunks } from '../diagnosis/fetch'
 import type { TrapFamily } from '../diagnosis/engine/types'
 import { TRAP_FAMILY_NAME } from '../diagnosis/labels'
+import { lureName } from '../method/lure-names'
 import { loadExamReport } from '../diagnosis/report'
 import { embargoedItemIds } from '../embargo-gate'
 import { OPERATION_LABEL } from '../inquiry/labels'
@@ -80,7 +81,7 @@ export async function loadWrongPatterns(db: SupabaseClient, userId: string, base
   const held = versions.size ? await embargoedItemIds([...versions.keys()]) : new Set<string>()
   const mat = usableMaterial(versions, held, raw)
   const typeName = (t: string) => typeNames[t] ?? t
-  const familyName = (f: string) => TRAP_FAMILY_NAME[f as TrapFamily]?.admin ?? OPERATION_LABEL[f] ?? f
+  const familyName = (f: string) => TRAP_FAMILY_NAME[f as TrapFamily]?.admin ?? lureName(f) ?? OPERATION_LABEL[f] ?? f
   const patterns = buildWrongPatterns(
     report.wrongAll.map((w) => ({ itemId: w.itemId, sessionId: w.sessionId, typeId: w.typeId, family: w.family, chosen: w.chosen })),
     practice.map((a) => ({ itemRef: a.itemRef, typeId: typeOf.get(a.itemRef) ?? null, isCorrect: a.isCorrect, evidenceMatch: a.evidenceMatch, choice: a.choice, evidenceSentence: a.evidenceSentence })),

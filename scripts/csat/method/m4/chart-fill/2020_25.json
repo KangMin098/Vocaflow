@@ -1,0 +1,74 @@
+{
+  "id": "2020#25",
+  "chart_title": "World Population Access to Electricity",
+  "chart_type": "stacked bar(2 panels: 1997, 2017)",
+  "unit": "% of each population (막대 높이는 billion people, 수치 라벨 없음)",
+  "chart_text": "World Population Access to Electricity\n(unit: % of each population (막대 높이는 billion people, 수치 라벨 없음))\nCategory | 1997 with electricity access (%) | 1997 without electricity access (%) | 2017 with electricity access (%) | 2017 without electricity access (%) | 1997 population, billion (막대 높이 눈대중) | 2017 population, billion (막대 높이 눈대중)\nrural | 64 | 36 | 79 | 21 | 3.2 | 3.4\nurban | 95 | 5 | 97 | 3 | 2.7 | 4.1\ntotal | 78 | 22 | 89 | 11 | 5.9 | 7.5\nNote: 비율(%)은 도표에 적힌 값. 인구(billion)는 라벨이 없어 축 눈금으로 읽은 근삿값이며 검증에 쓰지 않았다(partial).",
+  "categories": [
+    "rural",
+    "urban",
+    "total"
+  ],
+  "series": [
+    {
+      "name": "1997 with electricity access (%)",
+      "values": [
+        64,
+        95,
+        78
+      ]
+    },
+    {
+      "name": "1997 without electricity access (%)",
+      "values": [
+        36,
+        5,
+        22
+      ]
+    },
+    {
+      "name": "2017 with electricity access (%)",
+      "values": [
+        79,
+        97,
+        89
+      ]
+    },
+    {
+      "name": "2017 without electricity access (%)",
+      "values": [
+        21,
+        3,
+        11
+      ]
+    },
+    {
+      "name": "1997 population, billion (막대 높이 눈대중)",
+      "values": [
+        3.2,
+        2.7,
+        5.9
+      ]
+    },
+    {
+      "name": "2017 population, billion (막대 높이 눈대중)",
+      "values": [
+        3.4,
+        4.1,
+        7.5
+      ]
+    }
+  ],
+  "partial": true,
+  "notes": "비율(%)은 도표에 적힌 값. 인구(billion)는 라벨이 없어 축 눈금으로 읽은 근삿값이며 검증에 쓰지 않았다(partial).",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

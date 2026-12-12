@@ -1,0 +1,378 @@
+{
+  "id": "insert-04",
+  "version": 1,
+  "typeId": "R-INSERT",
+  "title": "문장 삽입 — 대명사의 수와 지시어의 범위",
+  "items": [
+    {
+      "id": "M2609#38",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "M2606#39",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "2023#38",
+      "role": "transfer",
+      "analysisVersion": 4,
+      "src": "M2609#38"
+    }
+  ],
+  "selection": "두 공부 문항은 같은 관계(대명사 · 지시어가 받을 말이 자리를 정한다)를 쓰지만 단서가 다르다. M2609#38 은 단수 it 으로 이어지던 나무 이야기에서 뒤 문장의 복수 them 이 받을 잎을 주어진 문장만 댄다(뒤 고리 · 수). M2606#39 는 주어진 문장의 all of this · back and forth 가 앞으로 걷기와 뒤로 걷기를 다 요구한다(앞 고리 · 범위). 전이 2023#38 은 such a feeling 이 받을 느낌 문장 뒤를 찾는 글이다. 세 문항 모두 insert-01 에 쓰이지 않았다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "대명사가 나오는 첫 문장 앞에 넣는다",
+      "대명사의 수와 지시어가 묶는 범위를 세어, 받을 말이 바로 앞에 다 있고 뒤 대명사가 주어진 문장의 말을 받는 자리에 넣는다",
+      "주어진 문장과 주어가 같은 문장 뒤에 넣는다"
+    ],
+    "accept": 1,
+    "why": "대명사는 수가, 지시어는 범위가 맞아야 받습니다. 받을 말이 바로 앞에 모두 나와 있고, 뒤 문장의 대명사가 주어진 문장의 말을 받는 자리는 하나뿐입니다."
+  },
+  "scene": {
+    "ask": "고리",
+    "past": "앞 논의",
+    "twist": "끊긴 곳"
+  },
+  "roleLabels": {
+    "given": "주어진 문장",
+    "background": "앞 논의",
+    "claim": "일반 진술",
+    "mechanism": "과정",
+    "support": "뒷받침",
+    "example": "사례",
+    "list": "열거",
+    "feeling": "느낌"
+  },
+  "itemNotes": {
+    "M2609#38": {
+      "frame": "단수 it 구간 → 복수 them 이 받을 말을 주어진 문장이 댄다",
+      "roles": [
+        "given",
+        "claim",
+        "claim",
+        "support",
+        "support",
+        "mechanism",
+        "mechanism",
+        "mechanism"
+      ],
+      "evidence": [
+        5
+      ],
+      "support": [
+        2,
+        4
+      ],
+      "lureSpots": {
+        "1": [
+          3
+        ],
+        "2": [
+          4
+        ],
+        "4": [
+          6
+        ],
+        "5": [
+          7
+        ]
+      },
+      "lureHow": {
+        "1": "겨울이라는 낱말이 겹치지만, 그 자리 앞뒤는 한 가정 아래 묶인 가정과 귀결이다",
+        "2": "뒤 문장이 짧아 끊긴 듯하지만, 앞 문장의 두 위험을 하나씩 되받는 짝이다",
+        "4": "뒤 문장에 trees 가 복수로 나오지만, 그 자리에 넣으면 them · their 가 받을 말 없이 남는다",
+        "5": "낙엽이라는 화제가 맞아 보이지만, 앞뒤가 막힌 통로를 That 으로 되받는 한 쌍이다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "plants, including trees",
+            "to": "them · their 의 선행사",
+            "k": "고리",
+            "hook": "plants, including trees",
+            "link": "It signals to them"
+          },
+          {
+            "from": "can detect this change",
+            "to": "It 이 받는 변화",
+            "k": "고리",
+            "hook": "this change",
+            "link": "It signals"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "would struggle to survive",
+              "to": "가정과 귀결 사이",
+              "k": "고리",
+              "kind": "가정-귀결을 가름",
+              "keep": "winter"
+            }
+          ],
+          "2": [
+            {
+              "from": "If it didn’t blow over",
+              "to": "두 위험 되받기 사이",
+              "k": "고리",
+              "kind": "짝을 가름",
+              "keep": "바람 · 물"
+            }
+          ],
+          "4": [
+            {
+              "from": "First, however, trees",
+              "to": "them 뒤로 밀림",
+              "k": "고리",
+              "kind": "선행사 뒤에 옴",
+              "keep": "trees"
+            }
+          ],
+          "5": [
+            {
+              "from": "That blocked pathway",
+              "to": "되받음 사이",
+              "k": "고리",
+              "kind": "되받음을 가름",
+              "keep": "leaves"
+            }
+          ]
+        }
+      },
+      "cue": "오크 한 그루를 단수 it 으로만 받다가 갑자기 복수 them 이 나오는데, 받을 복수는 주어진 문장에만 있다"
+    },
+    "M2606#39": {
+      "roles": [
+        "given",
+        "claim",
+        "example",
+        "example",
+        "example",
+        "example",
+        "example"
+      ],
+      "evidence": [
+        5
+      ],
+      "accept_evidence": [
+        0
+      ],
+      "frame": "앞으로 걷기 → 뒤로 걷기 → all of this 로 묶기 → 감각으로 넘기기",
+      "lureSpots": {
+        "1": [
+          1,
+          2
+        ],
+        "2": [
+          2,
+          3
+        ],
+        "3": [
+          3,
+          4
+        ],
+        "4": [
+          4,
+          5
+        ]
+      },
+      "lureHow": {
+        "1": "몸과 수학을 잇는 총론 뒤라 화제가 맞아 보이지만, 걷기가 아직 한 번도 나오지 않았다",
+        "2": "a path 와 The path 사이를 갈라, 정관사가 받던 고리가 끊긴다",
+        "3": "걸음 수까지 나와 걷기가 충분해 보이지만, 뒤로 걷기는 아직 나오지 않았다",
+        "4": "But that also 의 that 이 받던 덧셈 걷기와 그 문장 사이에 끼어, 지시가 엇나간다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "all of this walking",
+            "to": "앞 · 뒤 걷기를 묶는다",
+            "k": "앞 고리",
+            "hook": "all of this",
+            "link": "imagine walking backwards"
+          },
+          {
+            "from": "sitting still",
+            "to": "눈을 감고 상상",
+            "k": "뒤 고리",
+            "hook": "imagine",
+            "link": "If they close their eyes"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "걷기 첫 등장 뒤",
+              "to": "걷기 전",
+              "k": "지시",
+              "kind": "받을 말 없음",
+              "keep": "physical experiences"
+            }
+          ],
+          "2": [
+            {
+              "from": "부정관사 a path → 정관사 The path",
+              "to": "사이를 가름",
+              "k": "지시",
+              "kind": "정관사 고리 끊김",
+              "keep": "path"
+            }
+          ],
+          "3": [
+            {
+              "from": "뒤로 걷기 뒤",
+              "to": "앞으로만 걸은 뒤",
+              "k": "요약 범위",
+              "kind": "요약 이름",
+              "keep": "steps"
+            }
+          ],
+          "4": [
+            {
+              "from": "that → 덧셈 걷기",
+              "to": "사이에 낌",
+              "k": "지시",
+              "kind": "지시 엇나감",
+              "keep": "walking 9 steps"
+            }
+          ]
+        }
+      },
+      "cue": "뺄셈을 imagine walking backwards 로 풀어야 back and forth 가 다 채워지니, 묶는 문장은 그 뒤다"
+    },
+    "2023#38": {
+      "roles": [
+        "given",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "example",
+        "example",
+        "feeling",
+        "mechanism"
+      ],
+      "evidence": [
+        7
+      ],
+      "support": [
+        8
+      ],
+      "frame": "지시어 such a feeling + 뒤 this idea",
+      "pairs": {
+        "answer": [
+          {
+            "from": "imagine a sharp separation",
+            "to": "such a feeling 이 받는 느낌",
+            "k": "앞 고리",
+            "hook": "back"
+          },
+          {
+            "from": "What’s behind this idea",
+            "to": "설계자 → 조경가로 이어짐",
+            "k": "뒤 고리",
+            "hook": "fwd"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "느낌 서술",
+              "to": "아직 안 나옴",
+              "k": "앞 고리",
+              "kind": "받을 말 없음",
+              "keep": "such a feeling"
+            }
+          ],
+          "2": [
+            {
+              "from": "범주 → 예시",
+              "to": "사이가 끊김",
+              "k": "뒤 고리",
+              "kind": "범주와 예시 끊음",
+              "keep": "public space"
+            }
+          ],
+          "3": [
+            {
+              "from": "경계의 나무",
+              "to": "구성 요소 나무",
+              "k": "앞 고리",
+              "kind": "낱말만 겹침",
+              "keep": "trees"
+            }
+          ],
+          "4": [
+            {
+              "from": "뒤 문장의 느낌",
+              "to": "앞 문장의 사물",
+              "k": "앞 고리",
+              "kind": "가까운 명사에 붙임",
+              "keep": "that"
+            }
+          ]
+        }
+      },
+      "lureSpots": {
+        "1": [
+          3,
+          4
+        ],
+        "2": [
+          4,
+          5
+        ],
+        "3": [
+          5,
+          6
+        ],
+        "4": [
+          6,
+          7
+        ]
+      },
+      "lureHow": {
+        "1": "이 자리까지는 느낌 서술이 없어 such a feeling 이 받을 대상이 없고, 뒤의 Indeed 가 강화할 앞 문장을 잃는다",
+        "2": "공공 공간이라는 범주와 그 예시 목록 사이를 끊었다",
+        "3": "나무라는 낱말만 겹칠 뿐, 경계용 나무와 구성 요소 나무는 기능이 다르고 느낌 서술도 아직 없다",
+        "4": "that 을 가장 가까운 나무 · 풀에 붙였지만, such a feeling 이 받을 느낌은 그 뒤 문장에서야 나온다"
+      },
+      "cue": "공원에서 확 떨어진다고 상상하는 느낌 문장 뒤라야 그런 느낌을 받고 this idea 로 넘어간다"
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 문항 모두 대명사 · 지시어가 받을 말이 자리를 정했다",
+      "정답 자리에서는 받을 말이 빠짐없이 바로 앞에 있거나, 뒤 대명사가 주어진 문장의 말을 받았다",
+      "오답 자리는 받을 말이 아직 덜 나왔거나 수가 맞지 않았다"
+    ],
+    "different": [
+      "나무 글은 나무 한 그루를 단수 it 으로 받다가 뒤 문장에 복수 them 이 나오고, 받을 잎은 주어진 문장에만 있었다",
+      "걷기 글은 주어진 문장의 all of this · back and forth 가 앞으로 걷기와 뒤로 걷기를 다 요구해, 뺄셈 문장 뒤였다",
+      "나무 글은 뒤 고리의 수를 셌고, 걷기 글은 앞 고리의 범위를 셌다"
+    ],
+    "marks": [
+      {
+        "item": "M2609#38",
+        "at": 5,
+        "note": "them — 복수가 받을 말"
+      },
+      {
+        "item": "M2606#39",
+        "at": 5,
+        "note": "backwards — back and forth 의 뒤쪽"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "대명사의 수와 지시어의 범위를 센다. 받을 말이 바로 앞에 모두 있고, 뒤 문장의 대명사가 주어진 문장의 말을 받는 자리에 넣는다.",
+    "condition": "주어진 문장이나 자리 뒤 문장에 it · them · they · all of this · such 같은 대명사 · 지시어가 있을 때",
+    "shortcut": "대명사가 단수인지 복수인지, 지시어가 몇 가지를 묶는지 먼저 센다",
+    "breaks": "받을 말이 앞에 둘 이상 있을 때, 단수 · 복수가 같은 대상을 번갈아 받을 때",
+    "fallback": "넣고 읽어 앞에서 받은 말이 뒤로 그대로 넘어가는지 본다. 끊기는 자리는 버린다"
+  }
+}

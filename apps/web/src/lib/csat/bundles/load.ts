@@ -6,6 +6,8 @@
 // 로 나눈다. 클라이언트 컴포넌트는 이 파일을 import 하지 않는다(정답이 번들에 들어간다).
 
 import 'server-only'
+import { criteriaSliceOf } from '../method/ledger'
+import { lureBundleOf } from '../method/reveal-ledger'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
@@ -68,6 +70,54 @@ import xfact01 from './xfact-01.json'
 import xfact01Lecture from './xfact-01.lecture.json'
 import chart01 from './chart-01.json'
 import chart01Lecture from './chart-01.lecture.json'
+import purpose02 from './purpose-02.json'
+import purpose02Lecture from './purpose-02.lecture.json'
+import claim02 from './claim-02.json'
+import claim02Lecture from './claim-02.lecture.json'
+import gist02 from './gist-02.json'
+import gist02Lecture from './gist-02.lecture.json'
+import topic02 from './topic-02.json'
+import topic02Lecture from './topic-02.lecture.json'
+import title02 from './title-02.json'
+import title02Lecture from './title-02.lecture.json'
+import summary02 from './summary-02.json'
+import summary02Lecture from './summary-02.lecture.json'
+import grammar02 from './grammar-02.json'
+import grammar02Lecture from './grammar-02.lecture.json'
+import grammar03 from './grammar-03.json'
+import grammar03Lecture from './grammar-03.lecture.json'
+import vocab02 from './vocab-02.json'
+import vocab02Lecture from './vocab-02.lecture.json'
+import imply02 from './imply-02.json'
+import imply02Lecture from './imply-02.lecture.json'
+import irrelevant02 from './irrelevant-02.json'
+import irrelevant02Lecture from './irrelevant-02.lecture.json'
+import order02 from './order-02.json'
+import order02Lecture from './order-02.lecture.json'
+import order03 from './order-03.json'
+import order03Lecture from './order-03.lecture.json'
+import order04 from './order-04.json'
+import order04Lecture from './order-04.lecture.json'
+import insert02 from './insert-02.json'
+import insert02Lecture from './insert-02.lecture.json'
+import insert03 from './insert-03.json'
+import insert03Lecture from './insert-03.lecture.json'
+import insert04 from './insert-04.json'
+import insert04Lecture from './insert-04.lecture.json'
+import blank02 from './blank-02.json'
+import blank02Lecture from './blank-02.lecture.json'
+import blank03 from './blank-03.json'
+import blank03Lecture from './blank-03.lecture.json'
+import blank04 from './blank-04.json'
+import blank04Lecture from './blank-04.lecture.json'
+import blank05 from './blank-05.json'
+import blank05Lecture from './blank-05.lecture.json'
+import blank06 from './blank-06.json'
+import blank06Lecture from './blank-06.lecture.json'
+import blank07 from './blank-07.json'
+import blank07Lecture from './blank-07.lecture.json'
+import blank08 from './blank-08.json'
+import blank08Lecture from './blank-08.lecture.json'
 import { ITEM_FLOW_ID, itemFlowDef, itemFlowId, itemFlowIds, itemFlowLecture, itemV1Of } from '@/lib/csat/items/flow'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
@@ -121,6 +171,30 @@ const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | nul
     { def: notice01 as unknown as BundleDef, lecture: lectureOf(notice01Lecture) },
     { def: xfact01 as unknown as BundleDef, lecture: lectureOf(xfact01Lecture) },
     { def: chart01 as unknown as BundleDef, lecture: lectureOf(chart01Lecture) },
+    { def: purpose02 as unknown as BundleDef, lecture: lectureOf(purpose02Lecture) },
+    { def: claim02 as unknown as BundleDef, lecture: lectureOf(claim02Lecture) },
+    { def: gist02 as unknown as BundleDef, lecture: lectureOf(gist02Lecture) },
+    { def: topic02 as unknown as BundleDef, lecture: lectureOf(topic02Lecture) },
+    { def: title02 as unknown as BundleDef, lecture: lectureOf(title02Lecture) },
+    { def: summary02 as unknown as BundleDef, lecture: lectureOf(summary02Lecture) },
+    { def: grammar02 as unknown as BundleDef, lecture: lectureOf(grammar02Lecture) },
+    { def: grammar03 as unknown as BundleDef, lecture: lectureOf(grammar03Lecture) },
+    { def: vocab02 as unknown as BundleDef, lecture: lectureOf(vocab02Lecture) },
+    { def: imply02 as unknown as BundleDef, lecture: lectureOf(imply02Lecture) },
+    { def: irrelevant02 as unknown as BundleDef, lecture: lectureOf(irrelevant02Lecture) },
+    { def: order02 as unknown as BundleDef, lecture: lectureOf(order02Lecture) },
+    { def: order03 as unknown as BundleDef, lecture: lectureOf(order03Lecture) },
+    { def: order04 as unknown as BundleDef, lecture: lectureOf(order04Lecture) },
+    { def: insert02 as unknown as BundleDef, lecture: lectureOf(insert02Lecture) },
+    { def: insert03 as unknown as BundleDef, lecture: lectureOf(insert03Lecture) },
+    { def: insert04 as unknown as BundleDef, lecture: lectureOf(insert04Lecture) },
+    { def: blank02 as unknown as BundleDef, lecture: lectureOf(blank02Lecture) },
+    { def: blank03 as unknown as BundleDef, lecture: lectureOf(blank03Lecture) },
+    { def: blank04 as unknown as BundleDef, lecture: lectureOf(blank04Lecture) },
+    { def: blank05 as unknown as BundleDef, lecture: lectureOf(blank05Lecture) },
+    { def: blank06 as unknown as BundleDef, lecture: lectureOf(blank06Lecture) },
+    { def: blank07 as unknown as BundleDef, lecture: lectureOf(blank07Lecture) },
+    { def: blank08 as unknown as BundleDef, lecture: lectureOf(blank08Lecture) },
   ].map((b) => [b.def.id, b]),
 )
 
@@ -129,8 +203,9 @@ export const BUNDLE_IDS = Object.keys(BUNDLES)
 /** 묶음 id — 이름에 숫자가 들 수 있다(blank2-01). 단독 흐름 id(item-2017-42)와는 마디 수로 갈린다 */
 export const BUNDLE_ID = /^[a-z][a-z0-9]*-\d{2}$/
 
-/** 기능 스위치 — 꺼져 있으면 화면 · 라우트 모두 404 */
-export const bundlesEnabled = () => process.env.CSAT_BUNDLE_SAMPLES === '1'
+/** 기능 스위치 — 꺼져 있으면 화면 · 라우트 모두 404. 개발 환경은 기본 켜짐(지시 10 P5), '0' 이면 끈다. 그 밖은 '1' 일 때만 */
+export const bundlesSwitch = (v: string | undefined, nodeEnv: string | undefined) => v === '1' || (v !== '0' && nodeEnv === 'development')
+export const bundlesEnabled = () => bundlesSwitch(process.env.CSAT_BUNDLE_SAMPLES, process.env.NODE_ENV)
 
 /** 묶음 id 이거나 단독 문항 흐름 id(item-<slug> · items/flow.ts)인가 — 판단 제출의 bundle 값 검사 */
 export const isFlowId = (id: string) => BUNDLE_ID.test(id) || ITEM_FLOW_ID.test(id)
@@ -225,7 +300,7 @@ export function publicBundleOf(def: BundleDef, info: Record<string, ItemServerIn
       underlines: def.underlines?.[ref.id] ? [...def.underlines[ref.id]] : null,
     }
   })
-  const out: PublicBundle = { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: [...def.task.options] }, items }
+  const out: PublicBundle = { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: [...def.task.options] }, items, criteria: criteriaSliceOf(def.typeId) }
   const more = def.more && itemV1Of(def.more.item) ? { href: `/csat/item/${toItemSlug(def.more.item)}`, label: def.more.label } : null
   if (more) out.more = more
   return out
@@ -253,7 +328,7 @@ export function gradeTask(def: BundleDef, pick: number): TaskGrade {
 export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
   const n = def.itemNotes[itemId]
   if (!n) return null
-  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, gate: n.gate ?? null, typeScene: n.typeScene ?? null, scene: def.scene ?? DEFAULT_SCENE_WORDS, ...(def.noStamp ? { noStamp: true } : {}) }
+  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, gate: n.gate ?? null, typeScene: n.typeScene ?? null, scene: def.scene ?? DEFAULT_SCENE_WORDS, ledger: lureBundleOf(def.typeId), ...(def.noStamp ? { noStamp: true } : {}) }
 }
 
 export function studyItemIds(def: BundleDef): string[] {

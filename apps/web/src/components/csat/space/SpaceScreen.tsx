@@ -33,6 +33,7 @@ import {
 import { JourneyHeader } from '../home/JourneyHeader'
 import { JourneyDialog } from '../home/JourneyDialog'
 import { TypeClue } from '../browse/TypeClue'
+import { RootMap } from '../roots/RootMap'
 import system from '../home/system-workspace.module.css'
 import styles from './space.module.css'
 import home from '../home/home.module.css'
@@ -162,6 +163,9 @@ export function SpaceScreen({
   const openedCount = useRef(0)
 
   const rows = useMemo(() => filterRows(all[tab], filter), [all, tab, filter])
+  // 뿌리 화면(INBOX 18:15 ⓑ #6) — 고른 뿌리와 이어진 유형 줄을 켠다(null = 고른 뿌리 없음)
+  const [rootLinked, setRootLinked] = useState<ReadonlySet<string> | null>(null)
+  const rootTypes = useMemo(() => ATLAS_TYPES.map((t) => ({ id: t.id, name: t.name })), [])
   const counts = useMemo(
     () => ({ type: filterRows(all.type, filter).length, trap: filterRows(all.trap, filter).length }),
     [all, filter],
@@ -336,6 +340,10 @@ export function SpaceScreen({
             </form>
 
 
+            {tab === 'type' && view !== 'continue' ? (
+              <RootMap types={rootTypes} onRootChange={(r, linked) => setRootLinked(r ? linked : null)} />
+            ) : null}
+
             <div className={styles.tableHead} aria-hidden="true" hidden={view === 'continue'}>
               <span>{tab === 'type' ? '유형' : '함정'}</span>
               <span>걸친 범위</span>
@@ -362,6 +370,7 @@ export function SpaceScreen({
                     index={i}
                     open={openKey === row.key}
                     selected={selectedKey === row.key}
+                    rootLit={rootLinked && row.kind === 'type' ? rootLinked.has(row.key) : null}
                     mapContext={mapContext}
                     onToggle={() => openRow(row, i)}
                     buttonRef={i === 0 ? firstRow : undefined}
@@ -395,6 +404,7 @@ function Row({
   index,
   open,
   selected,
+  rootLit,
   mapContext,
   onToggle,
   buttonRef,
@@ -405,6 +415,8 @@ function Row({
   index: number
   open: boolean
   selected: boolean
+  /** 뿌리 화면에서 고른 뿌리와 이어졌나(고른 뿌리 없음 = null) */
+  rootLit: boolean | null
   mapContext: FinderReturnContext
   onToggle: () => void
   buttonRef?: React.RefObject<HTMLButtonElement>
@@ -415,7 +427,7 @@ function Row({
   const [detailTab, setDetailTab] = useState<'clue' | 'steps' | 'source'>('clue')
   return (
     <>
-      <button ref={buttonRef} type="button" className={styles.row} data-selected={selected} aria-haspopup="dialog" aria-expanded={open} onClick={onToggle}>
+      <button ref={buttonRef} type="button" className={styles.row} data-selected={selected} data-root={rootLit == null ? undefined : rootLit ? 'on' : 'off'} aria-haspopup="dialog" aria-expanded={open} onClick={onToggle}>
         <span className={styles.rowName}>
           <span className={`${styles.tile} ${TONE_CLASS[row.tone]}`} aria-hidden="true">
             {String(index + 1).padStart(2, '0')}

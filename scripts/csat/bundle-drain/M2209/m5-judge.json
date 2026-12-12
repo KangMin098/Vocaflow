@@ -1,0 +1,22 @@
+{
+  "exam": "M2209",
+  "mode": "light (judge-brief2 + 21:40 update: delivery not scored; condition-branch endings count)",
+  "sampled": ["M2209#22", "M2209#26", "M2209#34"],
+  "scores": {
+    "M2209#22": {"type": "R-GIST", "deliver": null, "transfer": 3, "steps": "n", "screen_words": "y", "leak": 0, "fact_errors": 0,
+      "auto_fail": ["ending != ledger takeaway.line"],
+      "notes": "Steps 예와 요점 가르기 -> 되풀이한 말 찾기 match say order. Ending is a home-made line ('필자가 되풀이한 말을 한 판단으로 올린 것이 요지. ...'), not ledger R-GIST takeaway.line. Open '주체까지 맞대요' borderline jargon, not failed."},
+    "M2209#26": {"type": "R-FACT (fit 조건 밖)", "deliver": null, "transfer": 3, "steps": "n", "screen_words": "n", "leak": 0, "fact_errors": 0,
+      "auto_fail": ["condition-branch ending uses takeaway.line instead of core+' '+but", "branch step 긍정 부정 먼저 not named (polarity handled only as '극성')", "analysis jargon '극성' (x2)"],
+      "notes": "Condition '선지가 반대말로 바뀐 꼴이면'; lecture_note says check polarity first, but lecture runs 쪼개서 하나씩 대기 then polarity without say name."},
+    "M2209#34": {"type": "R-BLANK", "deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "방향부터 -> 같은 뜻 문장 찾기, ending = takeaway.line. Facts match input."}
+  },
+  "means": {"deliver": null, "transfer": 3.33},
+  "pass": false,
+  "failing_fragments": [
+    {"id": "M2209#22", "fragment": "transform.cues[2] (answer)", "quote": "필자가 되풀이한 말을 한 판단으로 올린 것이 요지. 사례와 요점을 가르고 같은 뜻 말을 한 줄로 묶는다.", "reason": "ending is not ledger R-GIST takeaway.line", "fix": "Replace with the ledger takeaway.line verbatim (or fix the ledger line for 요지 first if 주장-wording is wrong for this item)."},
+    {"id": "M2209#26", "fragment": "transform.cues[1]", "quote": "극성 하나만 뒤집었죠.", "reason": "jargon + branch step not named with say", "fix": "'긍정 부정 먼저 볼게요.' then '지문은 했다, 선지는 못 했다. 방향만 뒤집었죠.'"},
+    {"id": "M2209#26", "fragment": "transform.cues[2] (answer)", "quote": "같은 주어, 극성만 달라요. ... 어긋난 선지는 때 · 곳 · 누가 · 무엇 중 하나를 바꿨다. 선지를 그 넷으로 쪼개 원문 같은 자리에 하나씩 댄다.", "reason": "condition-branch item must end core+' '+but; '극성' jargon", "fix": "'같은 주어, 방향만 달라요.' and end with '어긋난 선지는 때 · 곳 · 누가 · 무엇 중 하나를 바꿨다. 선지에 not · never 같은 뒤집는 말이나 반대말 짝이 있으면, 겹친 낱말보다 긍정 · 부정 방향을 먼저 대 본다.'"}
+  ]
+}

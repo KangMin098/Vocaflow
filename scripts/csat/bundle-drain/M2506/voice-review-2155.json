@@ -1,0 +1,29 @@
+{
+  "reviewed_sha": "694b4d5ee3ae7ddcfafc7936287c2960a5fa785c",
+  "file": "apps/web/src/lib/csat/items/M2506.json",
+  "sampled": ["M2506#18", "M2506#22", "M2506#26", "M2506#31", "M2506#37", "M2506#40"],
+  "scores": {
+    "M2506#18": 15,
+    "M2506#22": 10,
+    "M2506#26": 10,
+    "M2506#31": 10,
+    "M2506#37": 10,
+    "M2506#40": 15
+  },
+  "mean": 11.67,
+  "min": 10,
+  "causes": {
+    "c1": 0,
+    "c2": 11,
+    "c3": 5
+  },
+  "pass": false,
+  "problems": [
+    "c2: all 28 opens contain 「여러분」 and 11/28 put 「여러분, …」 at the head of the 6th open sentence (index 5); the position is a fixed exam-wide frame, and no open omits it (INBOX 21:55 ② asks for mixed position and presence).",
+    "c3 open leaks: #22 open states the answer content (말할 기회가 고르면 → 평등해야 한다고 믿었대) and the pause steers to 'belief vs institution' (the #5 lure split); #26 open pause 'actions → time' points at the answer axis (after his death); #31 open 'medium is a container' + pause 'the opposite side of the medium' gives the blank's direction; #37 open pause 'Their → plural person noun' names the evidence marker; #43 open pause names the linking marker.",
+    "Analysis jargon read aloud in lures/transform: 술어 층위, 사람 지시어 선행사 없음, 옳은 인접쌍 앞당김, For example 의 상위 진술 오인, 지시 대상 혼동, 주체 역전.",
+    "Exam-wide repeated frame: every lure ends with a 3-line recap that repeats the trap name already given mid-fragment (e.g., #18/5, #31/1, #40/3); every transform restates takeaway.core twice (once alone, then core+method). Lure last lines are not trap-name-only (c1=0), but the recap block reads as a template.",
+    "Facts checked against scripts/csat/bundle-drain/M2506/input.json for the 6 sampled items: no fact changes found.",
+    "Per INBOX 21:55 item 4 (session mean <15), open and transform need a rewrite from the models (2026#20, 2024#32), not a wording patch."
+  ]
+}

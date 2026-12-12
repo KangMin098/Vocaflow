@@ -1,0 +1,2044 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2014A#26",
+   "field": "design_intent",
+   "value": "첫 문장과 마지막 결론 문장이 같은 주장을 되풀이하고 가운데는 뱀·벌 사례만 둔다. 결론 문장의 대상과 방향을 제목으로 잡는지, 사례 낱말에 끌리는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2014A#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(작은 생물·등산객)을 보고 제목에 들 핵심어를 정한다.",
+     "on_fail": "첫 문장의 비교 대상 중 어느 쪽이 더 위험하다는지 다시 본다."
+    },
+    {
+     "step": "결론 문장(For these reasons)을 보고 대상과 방향(조심하라)을 가른다.",
+     "on_fail": "결론 표지가 없으면 But 문장을 주장으로 잡는다."
+    },
+    {
+     "step": "But 뒤에서 필자가 세운 쪽(작은 동물이 더 위협적)을 정하고, 그 방향과 같은 제목만 남긴다.",
+     "on_fail": "뱀·벌 통계 문장은 사례이니 제목 근거에서 뺀다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2014A#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "lose their lives from allergic reactions to common bee stings",
+     "why_tempting": "벌 쏘임 사망이 가장 많다는 사례가 인상에 강하게 남는다.",
+     "how_to_reject": "벌 사례는 결론을 받치는 두 번째 예시일 뿐이고 지문에 알레르기 대처법은 없다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "제목 ② 'Watch Out for Small Animals!' 의 두 성분이 마지막 문장에 하나씩 있다 — 'hikers should be careful about' 이 Watch Out for 이고 'small dangerous creatures' 가 Small Animals 다. 3번째 문장 'But smaller animals are actually more threatening than bigger animals' 이 같은 주장을 역접으로 먼저 세우고 마지막 문장이 'For these reasons' 로 근거를 묶어 되풀이하므로, 명령형 제목이 지문의 결론 형태와도 맞는다.",
+     "confirmed_at": {
+      "note": "5·6·7번 문장(호랑이·뱀·벌 사망자 비교)은 근거일 뿐이라 제목으로 올리면 범위가 좁아진다",
+      "sentence_index": [
+       3,
+       8
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "most of these incidents are caused by the people themselves",
+     "why_tempting": "사고 대부분이 사람 탓이라는 문장이 동물을 두둔하는 말처럼 읽힌다.",
+     "how_to_reject": "제목의 행동을 결론과 맞대면 결론은 조심하라는 쪽이라 친구라는 규정과 방향이 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "only a few people are attacked by tigers or bears",
+     "why_tempting": "attack 이라는 낱말이 지문에 실제로 나온다.",
+     "how_to_reject": "제목의 주체가 지문에서 그 일을 하는지 보면, 마을 습격 서술은 없고 무대는 등산로다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "dangerous 와 endangered 의 겉모양이 비슷하다.",
+     "how_to_reject": "위험에 처한 쪽은 등산객이고 동물은 위협하는 쪽이라, 임자 한 성분이 바뀌었다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2014B#25",
+   "field": "design_intent",
+   "value": "앞에 수치를 몰아 측정이 소재처럼 보이게 하고, 논점은 기준이 임의적이라는 짧은 판정문에 둔다. 낱말이 겹치는 제목이 아니라 중심 관계가 같은 제목을 고르는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2014B#25",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(기준음 A의 진동수)을 보고 핵심어를 정한다.",
+     "on_fail": "수치들이 무엇의 값인지 첫 문장에서 다시 본다."
+    },
+    {
+     "step": "판정 문장(entirely arbitrary)을 결론으로 보고, 기준이 고정돼야 하느냐는 방향을 가른다.",
+     "on_fail": "모차르트 시대·옛 조율 사례가 무엇을 받치는지 거꾸로 묶어 본다."
+    },
+    {
+     "step": "의문꼴 제목은 풀어서 '늘 같은 값이어야 하나'가 판정과 같은 뜻인지 맞댄다.",
+     "on_fail": "덧붙은 수식어가 지문에 있는지 하나씩 대조한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2014B#25",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "근거의 'This is entirely arbitrary'(A440 고정은 임의적이다)와 'We could fix ‘A’ at any frequency, such as 439 or 424'가 선지의 'Always ... 440 Hz?'(꼭 440이어야 하나)라는 물음의 의문 대상과 대응한다. 의문형 제목은 답이 '아니다'인 물음을 던져 판정을 표현하는 형식이고, 뒤의 Led Zeppelin(away from the modern A440 standard)과 purists(original tuning standard)가 440 이외 기준을 실제로 쓰는 사례로 그 '아니다'를 받친다. 선지 주어 'A'와 수치 440 Hz 도 지문 둘째 문장의 고정 대상과 같다.",
+     "confirmed_at": {
+      "note": "3·4번 문장이 판정, 6·7번 사례가 440 이외 기준의 실재를 보여 의문형의 답 방향을 확정한다.",
+      "sentence_index": [
+       3,
+       4,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "논점 낱말 arbitrary 를 그대로 담았다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 덧붙은 'A New Trend'를 지문에서 찾으면 없고, 사례는 오히려 과거 기준이다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "수치와 frequency 가 첫 문장부터 반복된다.",
+     "how_to_reject": "지문에 진동수를 재는 방법은 한 줄도 없고 논점은 값이 임의적이라는 판정이다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "기준이 달라지면 소리가 다르다는 문장이 실제로 있다.",
+     "how_to_reject": "그 문장은 판정을 받치는 근거 한 줄이고, 차이를 알아채는 능력은 다루지 않는다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "기준이 시대마다 달랐다는 말이 음정이 불안정하다는 뜻처럼 들린다.",
+     "how_to_reject": "임의적인 것은 기준값을 정하는 일이지 연주된 음정이 아니라서, 대상 한 성분이 바뀌었다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2015#22",
+   "field": "design_intent",
+   "value": "앞 두 문장은 원칙을 믿는 대상으로 말하다가 But 문장에서 행동을 이끄는 동기로 갈아탄다. 전환 표지 뒤를 필자 쪽으로 잡는지, 뒤따르는 감정 낱말에 끌리는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2015#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(도덕 원칙)을 보고 핵심어를 정한다.",
+     "on_fail": "moral principles 가 몇 번 돌아오는지 세어 본다."
+    },
+    {
+     "step": "But 뒤를 보고 필자가 세운 쪽(원칙이 행동의 동기가 된다)을 정한다.",
+     "on_fail": "But 앞 두 문장은 배경으로 접어 둔다."
+    },
+    {
+     "step": "결론 문장의 대상과 방향을 제목과 맞대고, 죄책감·존경 문장은 Likewise 로 붙은 예시로 가른다.",
+     "on_fail": "감정 낱말이 든 제목은 그 낱말의 뜻이 지문과 같은지 다시 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2015#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "guilty·esteem 이 선지 낱말과 겹친다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 중심 관계를 보면, esteem 은 남을 존경한다는 뜻이고 두 문장은 동기의 예시다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "원칙은 흔들리면 안 된다는 통념과 잘 맞는다.",
+     "how_to_reject": "지문은 원칙이 바뀌는지를 논하지 않고, 원칙이 동기로 작동하는 모습만 말한다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "moral·justified 같은 철학 어휘가 있다.",
+     "how_to_reject": "지문은 한 사람의 도덕 규범 안에서 원칙이 작동하는 모습이지 철학 원리 전체가 아니고, integrity 도 없다."
+    },
+    {
+     "n": 4,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "감정·성향 묘사가 성격 형성으로 연상된다.",
+     "how_to_reject": "제목의 행위를 지문에서 찾으면 성격이 만들어지는 과정은 없고, 원칙이 자리잡은 뒤의 결과만 있다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지의 Conduct 는 4번 문장 strongly motivated toward the conduct required by the principle, and against behavior that conflicts with that principle 의 conduct 이고, Guiding 은 그 문장의 toward(권하는 쪽)와 against(막는 쪽) 두 방향을 한 낱말로 묶은 것이다. 3번 문장 But there is more to moral principles than that 이 「중요하다고 믿는 것」을 넘어 원칙이 행동 동기까지 움직인다는 논의를 예고하므로, 제목의 중심도 4번 문장이다.",
+     "confirmed_at": {
+      "note": "5·6번 문장(feel guilty · hold in esteem)은 이 동기의 결과라 제목의 중심어가 되지 못한다",
+      "sentence_index": [
+       4
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2015#23",
+   "field": "design_intent",
+   "value": "뼈대는 '다음 단계에 초점 vs 최종 결과에 초점'이라는 대비 하나이고 스키어 사례가 그것을 되풀이한다. 사례 끝 낱말이나 소재 낱말에 끌리지 않고 대비 축을 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2015#23",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(위험 감수·초점)을 보고 핵심어를 정한다.",
+     "on_fail": "첫 문장이 내건 화제를 다시 본다."
+    },
+    {
+     "step": "실수라고 부른 쪽과 처방한 쪽을 가르고, 결론 문장의 방향(첫 단계에 집중)을 정한다.",
+     "on_fail": "성공한 스키어가 무엇을 했는지 동사만 옮겨 적는다."
+    },
+    {
+     "step": "제목이 실수 쪽을 권하는지, 처방 쪽을 권하는지 맞댄다.",
+     "on_fail": "사례의 인상 깊은 낱말이 든 제목은 기능이 같은지 다시 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2015#23",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "what others thought was an impossible mountain",
+     "why_tempting": "impossible·too steep 이 가능·불가능 판정처럼 읽힌다.",
+     "how_to_reject": "그 낱말은 결과 묘사 자리에만 있고, 성공한 쪽이 한 일은 가능성 구분이 아니라 초점 바꾸기다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "제목 ②의 'Not the Final Result' 는 2번째 문장의 'our tendency to focus on the end result' 를 부정한 것이고 — end result 가 Final Result 다 — 'Focus on the Next Step' 은 5번째 문장의 'change their focus by analyzing what they need to do to master the first step' 과 6번째 문장의 'they concentrate on the next mogul' 이다. focus·next 라는 낱말이 지문에 그대로 있고, 첫 문장의 'the actions you’re taking should be the natural next step' 이 그 표현을 미리 못박아 둔다.",
+     "confirmed_at": {
+      "note": "고칠 것(end result)과 옮길 자리(first step / next mogul)가 서로 다른 문장에 있어 두 자리가 다 필요하다",
+      "sentence_index": [
+       2,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "our tendency to focus on the end result",
+     "why_tempting": "목표를 염두에 두라는 익숙한 문구에 end result 도 나온다.",
+     "how_to_reject": "제목의 행동을 필자가 권하는지 보면, 지문은 최종 결과에 초점 두기를 실수라고 못박는다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "끝까지 내려가는 이야기라 노력 예찬으로 읽힌다.",
+     "how_to_reject": "지문이 가른 것은 노력의 양이 아니라 초점의 자리여서 범위를 바꿔 넓혔다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "시도하지 않는 스키어가 실제로 나온다.",
+     "how_to_reject": "그 스키어는 실수의 예로 나온 한 장면이고 글의 화제는 성공적인 위험 감수다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2016#23",
+   "field": "design_intent",
+   "value": "chronological age 와 biological age 를 겹쳐 놓고, 재는 대상을 바꾼 제목과 이미 밝혀졌다고 바꾼 제목을 나란히 둔다. 필자가 '아직 갖고 싶은 척도'를 말한다는 방향을 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2016#23",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(생물학적 노화를 재는 척도)을 보고 핵심어를 정한다.",
+     "on_fail": "두 나이 낱말 중 재기 어렵다고 한 쪽을 찾는다."
+    },
+    {
+     "step": "결론 문장(would like to have)을 보고 대상과 방향(아직 없어 찾는 중)을 가른다.",
+     "on_fail": "시제를 보고 이미 가진 것인지 갖고 싶은 것인지 표시한다."
+    },
+    {
+     "step": "비유 낱말 mirror 를 '다른 변화를 비추는 척도'로 풀어 결론과 같은지 맞댄다.",
+     "on_fail": "재는 대상이 바뀐 제목을 먼저 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2016#23",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "제목의 In Search of 는 다섯째 문장 「What we would like to have is」 가 아직 갖지 못한 것을 가리키고 넷째 문장 「biological aging resists easy measurement」 가 그것이 없는 까닭을 대는 데서 나온다. a Mirror Reflecting 은 같은 다섯째 문장의 「measurable biological changes that mirror all other biological age changes」 에서 동사 mirror 를 명사로 바꾼 것이고, 뒤의 Biological Aging 은 그 mirror 가 비추는 대상 all other biological age changes 와 같다. 곧 도구(mirror)와 대상(생물학적 노화)의 자리가 지문과 그대로 맞는다.",
+     "confirmed_at": {
+      "note": "탐색인지 완료인지는 다섯째 문장의 would like to have 하나로는 약하고, 넷째 문장 resists easy measurement 가 함께 있어야 확정된다. Mirror 는 지문의 동사 mirror 를 비유로 세운 말이라, 제목을 낱말 뜻으로만 훑으면 지문과의 연결이 얇아 보인다.",
+      "sentence_index": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "has so many more youthful qualities",
+     "why_tempting": "젊어 보인다는 표현이 노화 늦추기로 읽힌다.",
+     "how_to_reject": "지문에 노화를 늦추는 방법이나 시대 비교가 없고, 척도 이야기로만 이어진다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "for his or her chronological age",
+     "why_tempting": "chronological age 가 반복돼 눈에 남는다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면, 재려는 것은 생물학적 나이이고 달력 나이는 이미 아는 값이다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "핵심어 그대로에 증거가 있다는 문장도 있다.",
+     "how_to_reject": "지문은 척도를 아직 갖고 싶다고 하므로 이미 밝혀졌다는 제목은 방향이 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "노화 글에 젊음의 샘이 따라붙는 통념이 있다.",
+     "how_to_reject": "지문이 찾는 것은 젊어지는 법이 아니라 노화를 재는 척도다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2017#22",
+   "field": "design_intent",
+   "value": "첫 문장에 꿀벌 신호가 모호성 없이 우월하다는 반대 진술을 깔고 However 로 뒤집는다. 필자 주장이 어디서 시작되는지 표지로 끊고, 의문꼴 제목도 풀어 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2017#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(언어의 모호성)을 보고 핵심어를 정한다.",
+     "on_fail": "꿀벌과 언어 중 끝까지 돌아오는 쪽을 고른다."
+    },
+    {
+     "step": "However 뒤를 보고 필자가 세운 쪽(모호성이 언어의 힘)을 정한다.",
+     "on_fail": "첫 문장은 반박 대상인 통념으로 접어 둔다."
+    },
+    {
+     "step": "결론 문장에서 대상과 방향을 가르고, 의문꼴 제목은 풀어서 같은 뜻인지 맞댄다.",
+     "on_fail": "속성의 임자가 꿀벌인지 언어인지 하나씩 표시한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2017#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "without any distortion or ambiguity",
+     "why_tempting": "첫 문장이 모호성 없음을 장점으로 말한다.",
+     "how_to_reject": "그 문장은 However 앞 양보문이고, 필자는 모호성을 언어의 강점이라 부른다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "the sign system of honey-bees would probably win easily",
+     "why_tempting": "뒷부분이 소재와 맞고 앞부분은 단순 전달과 겹쳐 보인다.",
+     "how_to_reject": "제목의 행동을 필자가 권하는지 보면, 지문은 소통이 늘 창의적인 공동 작업이라 한다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "As a system for transmitting specific factual information",
+     "why_tempting": "소통·언어 사용이 지문 전면 낱말이다.",
+     "how_to_reject": "지문은 소통이 보편적 목표인지 묻지 않고, 정보 교환을 넘는 값어치를 말한다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "제목 ④ 'What in Language Creates Varied Understanding?' 의 두 자리가 지문 끝에 그대로 있다. 'What in Language' 가 묻는 자리는 강조구문 'It is the inherent ambiguity and adaptability of language' 의 X 이고, 'Varied Understanding' 은 4번째 문장의 'listeners or readers bring their own perspectives to the language they encounter' 와 6번째 문장의 'creating new understanding' 이 가리키는 것이다. 곧 ④는 이 문장의 주어(모호성·적응성)를 의문사로 바꾸고 술어를 그 결과로 바꿔 놓은 것이다.",
+     "confirmed_at": {
+      "note": "6번 문장의 not always reliable 이 '모호성' 을, 7번 문장의 강조구문이 그 모호성을 원인 자리에 놓는다",
+      "sentence_index": [
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "transmitting specific factual information without any distortion",
+     "why_tempting": "왜곡 없는 전달이라는 서술이 첫 문장에 있다.",
+     "how_to_reject": "그 속성의 임자는 꿀벌이고 언어는 정확성을 늘 보장하지 않는다고 해 임자가 바뀌었다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2017#23",
+   "field": "design_intent",
+   "value": "대부분을 필름 편집의 물리적 서술로 채우고, 주장은 '현실에 맞추지 않고 새 현실을 만든다'는 대비 문장에 둔다. 그 관계를 비유 제목으로 풀어 맞대는지, 편집·시공간 낱말에 끌리는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2017#23",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(감독과 현실)을 보고 핵심어를 정한다.",
+     "on_fail": "편집 동작 낱말은 수단으로 표시해 둔다."
+    },
+    {
+     "step": "does not ~ but 문장을 결론으로 보고 대상과 방향(감독이 현실을 다스려 새로 만든다)을 가른다.",
+     "on_fail": "시공간 법칙이 무엇을 하게 되는지(따르게 된다) 확인한다."
+    },
+    {
+     "step": "비유 제목을 '감독 손에 달린 현실'로 풀어 결론과 같은지 맞댄다.",
+     "on_fail": "시공간 낱말이 든 제목은 그 낱말이 주어인지 목적어인지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2017#23",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "영화 글에 미지 탐험류 제목이 그럴듯하다.",
+     "how_to_reject": "지문에 탐험·발견 표현이 없고 말하는 것은 법칙이 따르게 되는 통제다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "filmic time·space 가 두 번 나와 가장 많이 겹친다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 시공간은 잃는 것이 아니라 감독이 세우는 목적어다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "자르고 잇는 편집 서술이 길다.",
+     "how_to_reject": "편집은 새 현실을 만드는 수단일 뿐이고 기술 혁신 서술은 없다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "선지의 A Reality 는 4번 문장 the creation of a new reality 와 5번 문장 a new reality proper only to itself 를, in the Film Director’s Hands(감독의 손안에)는 4번 문장 He does not adapt reality, but uses it 의 「현실을 재료로 쓴다」와 laws of space and time ... become obedient 의 「법칙이 감독에게 복종한다」를 비유로 옮긴 것이다. 2번 문장의 assembled according to his will 과 3번 문장의 according to his desire 도 현실의 조각이 감독의 뜻대로 다뤄진다는 같은 관계를 받친다.",
+     "confirmed_at": {
+      "note": "지배 관계는 4번 문장, 새 현실은 4·5번, 감독의 뜻(his will·his desire)은 2·3번 문장.",
+      "sentence_index": [
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "변하지 않는다는 낱말이 결론 문장 안에 있다.",
+     "how_to_reject": "그 수식은 실제를 다루는 작업에 걸리고, 결론은 법칙이 감독에게 따르게 된다는 쪽이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2019#24",
+   "field": "design_intent",
+   "value": "앞 세 문장은 재해 규모를 숫자로 알리는 노력을 세우고 However 가 그 전제를 무너뜨린다. 한 사람에게는 강하게, 대량 참사에는 약하게 반응한다는 두 쪽을 함께 묶은 제목을 고르는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2019#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(숫자와 반응)을 보고 핵심어를 정한다.",
+     "on_fail": "재해·손실이 수단인지 대상인지 표시한다."
+    },
+    {
+     "step": "However 뒤를 보고 필자가 세운 쪽(큰 숫자는 감정을 못 실어 의미를 잃는다)을 정한다.",
+     "on_fail": "앞 세 문장은 무너뜨릴 전제로 접어 둔다."
+    },
+    {
+     "step": "결론 문장의 대상과 방향(대량 참사를 막지 못함)을 제목과 맞대고, 대비의 한쪽만 담은 제목을 거른다.",
+     "on_fail": "On the one hand·other hand 두 쪽을 각각 적어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2019#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "numbers 와 feelings 가 둘 다 지문 낱말이다.",
+     "how_to_reject": "제목의 방향을 결론과 맞대면 큰 수는 감정을 못 실어 의미를 잃으니 증폭과는 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "기술과 손실 낱말이 전반부에 그대로 있다.",
+     "how_to_reject": "그 문장들은 However 앞 전제부이고 필자가 의심하는 쪽이다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "한 사람을 돕는 문장과 거의 겹친다.",
+     "how_to_reject": "그 문장은 대비의 한쪽이고 지문에 돕는 방법도 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "Numbers·Natural Disasters 가 둘 다 나온다.",
+     "how_to_reject": "재해를 종류별로 나누는 서술은 없고 숫자가 통하지 않는다는 것이 논지다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지 앞부분 Insensitivity to Mass Tragedy 는 9번 문장 we often fail to prevent mass tragedies 를 「무감각」으로 압축한 것이고, 콜론 뒤 We Are Lost in Large Numbers 는 5번 문장 Many people do not understand large numbers 와 6번 문장 large numbers have been found to lack meaning 에 대응한다. 콜론 뒤가 앞의 무감각을 낳은 원인이라는 관계도 지문의 5·6번→9번 순서와 같다.",
+     "confirmed_at": {
+      "note": "무감각은 9번, 큰 수 이해 실패는 5·6번 문장에서 확정된다.",
+      "sentence_index": [
+       5,
+       6,
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2020#24",
+   "field": "design_intent",
+   "value": "앞 두 문장은 배경, 셋째 문장에 가설, 뒤는 근거 셋이다. 근거 문장의 부정·비교 낱말을 부호 없이 옮긴 제목을 거르고 가설의 방향을 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2020#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(다양성과 침입)을 보고 핵심어를 정한다.",
+     "on_fail": "첫 두 문장은 배경으로 접는다."
+    },
+    {
+     "step": "가설 문장을 결론으로 보고 대상과 방향(다양할수록 침입이 어렵다)을 가른다.",
+     "on_fail": "근거 문장마다 더·덜 부호를 붙여 본다."
+    },
+    {
+     "step": "제목마다 다양성과 안정의 방향을 결론과 맞댄다.",
+     "on_fail": "지문 낱말이 든 제목은 그 낱말의 부호가 지문과 같은지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2020#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "empty ecological niches 가 지문에 그대로 있다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 지문은 빈 니치가 줄어 침입을 막는다고 한다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "제목 ②의 Diversity Resists Invasion 은 근거 문장 'high diversity increases the competitive environment of communities and makes them more difficult to invade' 를 주어와 술어 그대로 압축한 것이다. Guardian 은 비유이고 원관념은 'competitors that prevent invasion success' 와 'limit the ability of invaders to establish' 라는 막아 내는 기능이며, 지켜지는 대상 Ecology 는 둘째 문장의 'the consequences for ecosystem functioning' 이 가리킨다.",
+     "confirmed_at": {
+      "note": "제목의 술어는 3번 문장, 비유(Guardian)의 원관념은 5번 문장, 지켜지는 대상은 2번 문장에 있다",
+      "sentence_index": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "species-poor 가 지문 낱말이고 속담 틀이 그럴듯하다.",
+     "how_to_reject": "제목의 권고를 결론과 맞대면 지문은 종이 빈약한 군집을 덜 안정한 쪽으로 놓는다."
+    },
+    {
+     "n": 4,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "가설 이름과 실험 낱말이 그대로 있다.",
+     "how_to_reject": "지문은 실험이 많았다고만 하고 검증의 어려움은 말하지 않는다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "competitive 와 diversity 가 함께 나온다.",
+     "how_to_reject": "지문은 다양할수록 더 안정하다고 해 덜 안전하다는 제목과 방향이 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2021#24",
+   "field": "design_intent",
+   "value": "첫 문장이 '흔히 아니라 여기지만 실은 시간적이다'로 제목 재료를 다 주고, 나머지는 실험 장면으로 채운다. 실험의 구체어를 제목으로 올리지 않고 첫 문장의 관계를 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2021#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(촉각과 시간)을 보고 핵심어를 정한다.",
+     "on_fail": "손가락·물건 같은 실험 낱말은 사례로 표시한다."
+    },
+    {
+     "step": "but 뒤를 보고 필자가 세운 쪽(촉각은 공간만큼 시간에 기댄다)을 정한다.",
+     "on_fail": "시간이 촉각에 더해지는 방향을 실험 결론에서 확인한다."
+    },
+    {
+     "step": "제목의 두 항 방향(무엇이 무엇을 규정하나)을 결론과 맞댄다.",
+     "on_fail": "지문에 없는 확장(인간성·오감·지식)이 붙었는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2021#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "By allowing the fingers to move, you’ve added time",
+     "why_tempting": "촉각과 움직임이 한 문장에 함께 나온다.",
+     "how_to_reject": "인간성으로 넓힌 서술은 없고 움직임은 시간을 더하는 수단일 뿐이다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "촉각과 시간 두 낱말이 다 있다.",
+     "how_to_reject": "지문은 시간이 촉각을 규정한다고 하는데 제목은 촉각이 시간 개념을 만든다고 뒤집었다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "제목 ③의 Time Does Matter 는 근거 문장 뒤 절 'it is every bit as time-based as it is spatial' 을 압축한 것이고, Hidden 은 앞 절 'People don’t usually think of touch as a temporal phenomenon' 의 통념(평소에는 그렇게 생각하지 않음)에서 나온다. Essence of Touch 는 마지막 문장 'depends on continuous time-varying patterns of touch sensation' 이 시간 변화를 촉각 능력의 조건으로 못 박은 데 대응한다.",
+     "confirmed_at": {
+      "note": "Hidden 은 첫 문장의 통념에서, Essence 는 마지막 문장의 조건 진술에서 각각 나온다",
+      "sentence_index": [
+       1,
+       10
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "it is every bit as time-based as it is spatial",
+     "why_tempting": "time 이 Timely 로 되살아나 있다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 다루는 감각은 촉각 하나이고 실용 지침도 없다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "촉각이 인식을 돕는다는 결과가 지식 증진 통념과 이어진다.",
+     "how_to_reject": "지문에 지식이라는 말도 지식 습득 서술도 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2022#24",
+   "field": "design_intent",
+   "value": "첫 문장이 '수리가 제작보다 창의적'이라는 강한 명제로 끌어놓고, But 절에서 기계=제작 / 손=수리라는 진짜 대비를 세운다. But 절까지 읽어 대비를 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2022#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(제작과 수리)을 보고 핵심어를 정한다.",
+     "on_fail": "산업화 전후로 두 일이 어떻게 갈렸는지 표시한다."
+    },
+    {
+     "step": "But 뒤를 보고 필자가 세운 쪽(수리는 계속 전체 이해를 요구한다)을 정한다.",
+     "on_fail": "1896년 인용이 무엇을 되풀이하는지 본다."
+    },
+    {
+     "step": "결론의 대상과 방향을 제목과 맞대고, 행위 주체가 지문과 같은지 확인한다.",
+     "on_fail": "바뀐 것이 제작인지 수리인지 동사(continued)로 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2022#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "With industrialization and eventually with mass production",
+     "why_tempting": "산업화와 고침 두 핵심어를 다 담았다.",
+     "how_to_reject": "제목의 행위 주체를 보면 산업화는 제작을 기계로 옮겼을 뿐 고치는 일을 하지 않는다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "customizing the product, modifying or transforming it according to the user",
+     "why_tempting": "세 동사가 지문 낱말과 그대로 겹친다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 그 동사는 옛 주문 제작 설명이지 수리 단계가 아니다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "often require even more creativity than original production",
+     "why_tempting": "첫 문장의 창의성을 그대로 받았다.",
+     "how_to_reject": "첫 문장 하나만 덮고 제작·수리의 대비를 담지 못하며 요령 문장도 없다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "The preindustrial blacksmith made things to order for people",
+     "why_tempting": "지문이 시간 순서를 밟아 역사 개관처럼 보인다.",
+     "how_to_reject": "수리는 그대로 이어졌고 변한 것은 제작이라 변화의 주체가 바뀌었다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "제목 ⑤의 Still Left 는 근거 문장의 'But repair continued to require' 에서 continued 를, The Art of Repair 는 같은 문장의 'a larger grasp of design and materials, an understanding of the whole' 과 첫 문장의 'require even more creativity than original production' 을 압축한 것이다. Modern Blacksmith 는 비유이고 그 원관념은 'The preindustrial blacksmith' 가 하던 손 작업이 대량생산 시대에도 수리에만 남았다는 인용문 'But all repairing must be done by hand' 이다.",
+     "confirmed_at": {
+      "note": "제목의 세 성분(남아 있음·기술·대장장이)이 각각 다른 문장에서 나온다",
+      "sentence_index": [
+       1,
+       5,
+       8
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2024#24",
+   "field": "design_intent",
+   "value": "첫 문장이 과잉 관광을 '특정 전제에 기댄다'고 규정해 과녁을 현상이 아닌 전제로 옮긴다. 그 규정을 잡는지, 심각성·해결책·승패 같은 현상 층위 제목으로 가는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2024#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(과잉 관광의 전제)을 보고 핵심어를 정한다.",
+     "on_fail": "첫 문장의 assumption 이 무엇을 가리키는지 다시 본다."
+    },
+    {
+     "step": "결론 문장을 보고 대상과 방향(과잉의 기준은 상대적이다)을 가른다.",
+     "on_fail": "수용력 사례(에펠탑)는 예시로 접는다."
+    },
+    {
+     "step": "제목이 전제를 되묻는 쪽인지, 현상의 정도·해법을 말하는 쪽인지 맞댄다.",
+     "on_fail": "제목의 진행 방향이 지문과 같은지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2024#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "복잡해진다는 표현이 눈에 띈다.",
+     "how_to_reject": "제목의 행동을 필자가 권하는지 보면 지문은 단순에서 복잡으로 가고 해결책도 내놓지 않는다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "관광지·볼거리 낱말이 반복된다.",
+     "how_to_reject": "매력의 이유를 말한 문장은 없고 관광지는 수용력 예시로만 쓰인다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "victims 가 승자·패자 구도로 옮겨진다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 victims 는 묘사 인용이고 지문은 그 묘사를 문제 삼는다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "과잉 관광은 심각하다는 통념이 강하다.",
+     "how_to_reject": "지문은 심각성을 재지 않고 과잉의 기준 자체를 되묻는다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "Not Simply a Matter of People and Places 가 첫 문장의 전제(people and places)를 그대로 받아 마지막 문장의 상대화를 부정 형식으로 옮긴다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2025#24",
+   "field": "design_intent",
+   "value": "첫 문장이 '새로워서가 아니라'로 새로움을 부정해 일시적 유행이나 자화상의 끝으로 읽게 끈다. not A but B 의 B 와 마지막 문장의 '새 시대의 첫 서명'을 함께 묶어 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2025#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(셀피와 자화상의 역사)을 보고 핵심어를 정한다.",
+     "on_fail": "첫 문장의 not 뒤 but 쪽만 따로 적는다."
+    },
+    {
+     "step": "마지막 결론 문장을 보고 대상과 방향(자화상 계보를 잇는 새 시대의 서명)을 가른다.",
+     "on_fail": "셀피가 자화상을 잇는지 끝내는지 동사로 확인한다."
+    },
+    {
+     "step": "의문꼴·비유 제목은 풀어서 결론과 같은 뜻인지 맞댄다.",
+     "on_fail": "한 문장에서만 따온 제목을 먼저 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2025#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "새롭지 않다는 말을 잠깐 지나간다로 옮기기 쉽다.",
+     "how_to_reject": "제목의 방향을 결론과 맞대면 지문은 셀피를 새 시대의 첫 서명이라 해 일시성과 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "내면 감정과의 긴장을 말한 문장이 있다.",
+     "how_to_reject": "그 한 문장은 셀피가 담는 내용 설명이고 셀피 속 모습이 가짜라는 판정은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "global visual culture 가 지문 어휘다.",
+     "how_to_reject": "그 말이 걸리는 대상은 우리의 모습이고 자기중심적이라는 평가는 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "reworked 를 갈아치웠다로 읽으면 대체 서사가 된다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 셀피는 자화상의 역사를 이어 넓힌다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지의 Latest 는 6번 문장 the first visual signature of the new era(새 시대의 첫 서명)를, Innovation in Representing Ourselves 는 1번 문장 the long history of the self-portrait 와 5번 문장 more and more people have been able to depict themselves 가 말하는 「자기를 그려 온 방식」의 계보를 받는다. Latest 가 「계보 위의 가장 새 단계」라는 뜻이어서, 1번 문장이 부정한 new(계보와 단절된 새로움)와 충돌하지 않는다.",
+     "confirmed_at": {
+      "note": "Representing Ourselves 의 계보는 1·5번 문장, Latest 의 자리는 6번 문장에서 확정된다.",
+      "sentence_index": [
+       1,
+       5,
+       6
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2026#24",
+   "field": "design_intent",
+   "value": "앞 두 문장은 상업적 이익만, However 뒤 세 문장은 위험만 말하고 마지막 문장에서 둘을 다시 견주게 한다. 한쪽 구간에서 멈추지 않고 '이익과 위험의 균형'을 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2026#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(문화 오락의 상업화)을 보고 핵심어를 정한다.",
+     "on_fail": "낯선 합성어가 무엇을 가리키는지 첫 문장에서 본다."
+    },
+    {
+     "step": "However 뒤를 보고 필자가 세운 쪽(상업화의 위험)을 정한다.",
+     "on_fail": "앞 두 문장은 이익 쪽으로 표시해 둔다."
+    },
+    {
+     "step": "결론 문장의 대상과 방향(위험을 이득에 견줘야 한다)을 제목과 맞댄다.",
+     "on_fail": "제목의 견주는 대상이 지문과 같은지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2026#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "첫 두 문장이 이익만 말한다.",
+     "how_to_reject": "However 뒤로 방향이 꺾이고, 예상 밖이라는 서술도 없다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "Cash 가 economic benefit·financial gain 에, Soul 이 original 'message' 에 대응하고, or 와 물음표가 balance 라는 결론 형식을 그대로 옮긴다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "오락과 문화가 둘 다 지문 낱말이다.",
+     "how_to_reject": "제목의 행위 주체를 보면 지문에서 움직이는 쪽은 정부·정책 담당자다."
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "새 문화와 착취를 이으면 그럴듯한 그림이 된다.",
+     "how_to_reject": "지문은 새 문화가 먼저 생기고 그에 따라 새 경험이 온다고 해 순서가 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "balance 가 Balanced 로 옮겨져 있다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 견주는 것은 위험과 재정 이득이지 투자 배분이 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M1809#23",
+   "field": "design_intent",
+   "value": "첫 문장에 정보 공개 규제라는 목적을 세우고 however 로 규제가 잘 안 통한다고 꺾은 뒤, 마지막 문장이 실패의 결과를 새 규제로 되돌린다. however 문장에서 멈추지 않고 마지막 결론 문장까지 읽어 방향을 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M1809#23",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(기업 정보 공개 규제)을 보고 핵심어를 정한다.",
+     "on_fail": "첫 문장의 주어가 누구인지 다시 본다."
+    },
+    {
+     "step": "however 뒤를 보고 필자가 세운 쪽(규제가 자주 제대로 안 통한다)을 정한다.",
+     "on_fail": "엔론 사례가 무엇의 예인지 묶어 본다."
+    },
+    {
+     "step": "마지막 결론 문장의 대상과 방향(실패가 신뢰성을 높이는 새 규제로 이어짐)을 제목과 맞댄다.",
+     "on_fail": "however 문장과 마지막 문장 중 더 뒤에 오는 쪽을 결론으로 둔다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M1809#23",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "had cooked its books to overstate its profitability",
+     "why_tempting": "profitability 가 지문에 그대로 있다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 수익성은 엔론이 부풀린 대상이지 글이 권하는 목표가 아니다."
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "lure_quote": "the introduction of new regulations designed to improve",
+     "why_tempting": "새 규제의 new 만 떼면 새 기회로 이어진다.",
+     "how_to_reject": "new 가 꾸미는 것은 규제이고 사업 기회가 생긴다는 문장은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "private investors have reliable information",
+     "why_tempting": "reliable 이 지문에 있고 방향도 같아 보인다.",
+     "how_to_reject": "제목의 행위 주체를 보면 신뢰성을 챙기는 쪽은 규제 기관이고 투자자는 정보를 받는 쪽이다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "제목 ④의 Disclosing Truth 는 첫 문장 'governments frequently step in to require that firms provide information' 의 강제 공개를 압축한 것이고, The Push 는 'forces firms to meet certain reporting requirements' 와 근거 문장의 'the introduction of new regulations' 에 대응한다. Market Credibility 의 원관념은 'improve the reliability of the information that companies must provide to the public' 과 'private investors have reliable information' 의 reliability 다.",
+     "confirmed_at": {
+      "note": "공개 강제(1·3번)와 신뢰성(4·7번)이 나뉘어 있고, 마지막 문장이 둘을 잇는다",
+      "sentence_index": [
+       1,
+       3,
+       4,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "수치를 부풀렸다는 문장을 그대로 옮겼다.",
+     "how_to_reject": "부풀린 수치가 낳은 것은 붕괴와 새 규제라서 투자를 북돋았다는 방향과 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2006#24",
+   "field": "design_intent",
+   "value": "첫 문장이 '예전보다 낫다 but 아직 바뀔 게 많다'로 붙고, 마지막 문장이 과제는 한 번에 끝나지 않는다고 뒤쪽 절을 되풀이한다. 긴 예시의 협력 낱말에 끌리지 않고 but 뒤 절을 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2006#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(스포츠 속 인종·민족 관계의 과제)을 보고 핵심어를 정한다.",
+     "on_fail": "스포츠가 무대인지 논점인지 표시한다."
+    },
+    {
+     "step": "but 뒤를 보고 필자가 세운 쪽(아직 바뀔 것이 많다)을 정한다.",
+     "on_fail": "For example 문장은 예시로 접는다."
+    },
+    {
+     "step": "마지막 결론 문장(과제는 끝없이 새로 생긴다)의 대상과 방향을 제목과 맞댄다.",
+     "on_fail": "과거 비교 구절이 몇 문장에 걸치는지 세어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2006#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "제목 ①의 On-going 은 근거 문장 'a new social situation is created in which new challenges emerge' 와 마지막 문장 'challenges are never met once and for all time' 을 압축한 것이고, Challenges in Sports 는 첫 문장의 'many changes are needed before sports are a model of inclusion and fairness' 에서, Racial and Ethnic Issues 는 같은 문장의 'Racial and ethnic relations in the United States' 에서 나온다.",
+     "confirmed_at": {
+      "note": "세 성분이 첫 문장·둘째 문장·마지막 문장에 나뉘어 있다",
+      "sentence_index": [
+       1,
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "lure_quote": "Racial and ethnic relations in the United States are better today",
+     "why_tempting": "인종·민족이 첫 문장 그대로다.",
+     "how_to_reject": "원인과 결과를 담으려면 원인을 짚는 문장이 있어야 하는데 지문에는 없다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "과거와 현재를 견주는 구절이 있다.",
+     "how_to_reject": "과거 비교는 한 구절씩뿐이고 나머지는 모두 남은 과제를 다룬다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "스포츠 글에 팀워크 격언이 잘 붙는다.",
+     "how_to_reject": "스포츠는 인종 관계가 드러나는 무대일 뿐 팀 경기의 힘은 논하지 않는다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "서로 돕고 양보한다는 표현이 협력으로 옮겨졌다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 그 목록은 과제가 어렵다는 근거로 쓰였다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2106#24",
+   "field": "design_intent",
+   "value": "첫 문장에 이기적 유전자 통념을 놓되 흔한 오류라고 미리 부정해 둔다. 그 문장을 주장으로 읽지 않고, 환경 위협에 대한 첫 반응은 행동 변화라는 결론을 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2106#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(행동 적응과 유전 적응)을 보고 핵심어를 정한다.",
+     "on_fail": "첫 문장의 common error 가 무엇을 가리키는지 표시한다."
+    },
+    {
+     "step": "결론 문장(So ~)을 보고 대상과 방향(행동 변화가 먼저 온다)을 가른다.",
+     "on_fail": "효율을 비교한 문장에서 어느 쪽이 더 효율적인지 확인한다."
+    },
+    {
+     "step": "이빨·육식 비유를 '행동이 먼저, 몸은 나중'으로 풀어 결론과 같은지 맞댄다.",
+     "on_fail": "제목의 주어가 유전자인지 행동인지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2106#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지의 두 항 Behaviour·Genes 는 6번 문장 behavioural adaptation ... is vastly more efficient than genetic adaptation 의 두 적응이고, Which Adapts First 의 First 는 7번 문장 behavioural change is the usual first response 의 first 를 받는다. 답(행동이 먼저, 유전은 나중)은 8번 문장 genetic adaptation ... will follow more gradually 의 follow 가 확정한다.",
+     "confirmed_at": {
+      "note": "두 항의 대비는 6번, first 는 7번, 뒤따름(follow)은 8번 문장.",
+      "sentence_index": [
+       6,
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "selfish genes 와 brain 이 첫 문장에 함께 있다.",
+     "how_to_reject": "제목의 방향을 결론과 맞대면 그 내용은 필자가 오류라고 지목한 통념이다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "마지막 문장에 이빨과 고기가 나온다.",
+     "how_to_reject": "육식은 선후를 보이는 비유일 뿐이고 동물이 왜 고기를 먹는지는 말하지 않는다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "유전자 대 자연 구도가 익숙하다.",
+     "how_to_reject": "제목의 행위 주체를 보면 변화의 원동력은 환경 위협이지 유전자가 아니다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "효율과 유전 적응이 함께 나온다.",
+     "how_to_reject": "지문은 행동 적응이 유전 적응보다 훨씬 효율적이라 해 방향이 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2109#24",
+   "field": "design_intent",
+   "value": "완전한 지식은 불가능하다를 세운 뒤 Curiously 로 꺾어 '그래도 다스릴 수 있다'를 되풀이하고, 산 정상 비유로 맺는다. 비유를 풀어 '불완전하지만 나아갈 수 있다'는 결론과 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2109#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(인간 지식의 불완전함)을 보고 핵심어를 정한다.",
+     "on_fail": "19세기 믿음과 지금의 인식을 나눠 적는다."
+    },
+    {
+     "step": "Curiously 뒤를 보고 필자가 세운 쪽(불완전해도 다스릴 수 있다)을 정한다.",
+     "on_fail": "Even if 절 뒤 주절만 모아 본다."
+    },
+    {
+     "step": "산 정상 비유를 '높이는 몰라도 오를 수 있다'로 풀어 결론과 같은지 맞댄다.",
+     "on_fail": "비유 낱말만 겹치는 제목은 뜻이 같은지 다시 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2109#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 we may never know precisely how high is the highest mountain 이 선지 앞부분 Summits Yet to Be Reached(아직 닿지 못한 정상 = 완전한 지식)와, but we continue to be certain that we can get to the top 이 뒷부분 An Onward Journey to Knowledge(그래도 계속 나아가는 여정)와 대응한다. 결정적으로 선지는 to Knowledge 라는 원관념을 붙여 비유를 지식으로 되돌려 놓는다 — 나머지 비유형 선지 ②·③은 산·길이라는 표면에 머문다.",
+     "confirmed_at": {
+      "note": "비유의 원관념은 인용 밖에 있다 — 여섯째 문장 Even if we cannot know the world with absolute precision, we can still control it 이 산 비유가 무엇을 뜻하는지 문자 그대로 적어 둔 자리다.",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "mountain 을 그대로 썼다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 지문은 정상 높이를 끝내 모른다고 한다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "부분과 전체 표현을 그대로 가져왔다.",
+     "how_to_reject": "그것은 19세기가 믿은 것이고 필자는 그 믿음이 불가능하다고 부정한다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "uncertainty 가 지문에 나온다.",
+     "how_to_reject": "사람들 사이의 공존을 말한 문장이 없고 뒤는 다스림·도달로 이어진다."
+    },
+    {
+     "n": 5,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "두 얼굴이 글의 반전 구조와 겹쳐 보인다.",
+     "how_to_reject": "지문의 주어는 줄곧 인간의 지식이고 지식 기반 사회라는 층위는 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2206#24",
+   "field": "design_intent",
+   "value": "첫 문장이 Although 로 손실 어휘를 앞에 몰고 주절에서 이득이 있을 수 있다고 부호를 뒤집는다. 손실이 아니라 노년의 이득과 질적 변화 쪽을 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2206#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(노년의 사회적 능력 변화)을 보고 핵심어를 정한다.",
+     "on_fail": "Although 절과 주절을 나눠 적는다."
+    },
+    {
+     "step": "주절을 보고 필자가 세운 쪽(일부 이득이 있다)을 정한다.",
+     "on_fail": "뒤 문장들의 부호(이득·긍정)를 세어 본다."
+    },
+    {
+     "step": "결론 문장의 대상과 방향을 제목과 맞대고, 처방이나 인과가 덧붙었는지 본다.",
+     "on_fail": "긍정 편향이 원인인지 변화인지 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2206#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "근거의 there may be some gains or qualitative changes 가 선지 뒷부분 It’s Not All Bad News! 와 대응한다 — 전부 나쁜 소식은 아니라는 말은 손실을 부정하지 않으면서 이득도 있다는 뜻이라, may 와 some 이라는 한정까지 그대로 옮긴다. 앞부분 Social Perception in Old Age 는 첫 문장의 impair social perception 과 마지막 문장의 gains in some aspects of social perception 이 공유하는 화제어다.",
+     "confirmed_at": {
+      "note": "넷째 문장의 a positivity bias: that is, a tendency to notice, attend to, and remember more positive compared to negative information 이 「이득」의 내용을 대주므로, 이득 주장이 첫 문장 하나에만 걸려 있는 것이 아니다.",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "부정 정보를 무시한다는 문장과 겹친다.",
+     "how_to_reject": "지문은 긍정 편향을 변화로만 말할 뿐 그것이 사회적 기술을 키운다는 인과는 없다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "goals 가 있어 인생 교훈으로 읽힌다.",
+     "how_to_reject": "그 목표는 동기 이론의 목표이고 인생 교훈 서술은 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "나이 들면 성숙해진다는 통념과 방향이 같다.",
+     "how_to_reject": "지문이 말한 것은 긍정 쪽으로 치우친 편향이라 객관성과는 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "긍정적 마음이 positivity 와 겹친다.",
+     "how_to_reject": "제목의 행동을 지문에서 찾으면 노화를 되돌리는 처방은 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2209#24",
+   "field": "design_intent",
+   "value": "밀려나고 줄어드는 동사를 거듭 써서 '시민 책임이 줄어든다'는 축을 박고, 원인을 정부의 서비스 제공에 둔다. 부정적 결과를 담은 제목과 정부 역할을 긍정하는 제목 사이에서 방향을 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2209#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(시민 책임과 정부)을 보고 핵심어를 정한다.",
+     "on_fail": "주어 자리에 반복되는 낱말을 세어 본다."
+    },
+    {
+     "step": "결론 문장을 보고 대상과 방향(시민 책임이 정부에 밀려난다)을 가른다.",
+     "on_fail": "같은 방향 동사들을 모아 부호를 정한다."
+    },
+    {
+     "step": "제목의 방향과 주체가 결론과 같은지 맞댄다.",
+     "on_fail": "재난 대비 문장은 결과의 확장으로 접는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2209#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "두 핵심어가 그대로 있다.",
+     "how_to_reject": "제목의 방향을 결론과 맞대면 지문은 시민 책임이 밀려난다고 해 건전하다는 쪽과 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "정부가 서비스를 늘려 왔다는 문장이 있다.",
+     "how_to_reject": "정부 역할 확대는 원인이고 주어 자리에 계속 놓인 것은 시민 책임이다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 Responsibility of the citizen is slowly being supplanted 가 선지 앞부분 Decreased Citizen Involvement 와, 그것을 밀어내는 주체 government being the substitute provider 가 뒷부분 A Cost of Governmental Services 와 대응한다. 콜론 앞뒤가 각각 결과와 원인이라 글의 인과 방향도 그대로 보존된다 — 시민 참여의 감소가 정부 서비스가 치르게 하는 「대가」다.",
+     "confirmed_at": {
+      "note": "넷째 문장 Money for services is not a replacement for citizen responsibility 가 「서비스로 대신할 수 없다」를 명시해, 서비스 확대를 대가 없는 이득으로 읽는 ②를 막는다.",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "global 과 citizen 을 붙여 조립했다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 그 문장은 재난 대응이 어려워진다는 결과다."
+    },
+    {
+     "n": 5,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "도시 사회와 공공 혜택 낱말이 겹친다.",
+     "how_to_reject": "제목의 행동을 지문에서 찾으면 처방 문장은 없고 진단만 있다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2306#24",
+   "field": "design_intent",
+   "value": "공동 인지 체계의 정의를 앞에 주고 Rather than 절에서 '동료 행위자'와 대비해 다시 박는다. 예시 셋 중 하나를 제목으로 올리지 않고 정의문을 붙잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2306#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(사람과 로봇의 한 팀)을 보고 핵심어를 정한다.",
+     "on_fail": "정의 문장을 따로 표시한다."
+    },
+    {
+     "step": "Rather than 뒤를 보고 필자가 세운 쪽(로봇은 팀의 일부, 지능은 함께 생긴다)을 정한다.",
+     "on_fail": "예시 문장 셋은 사례로 접는다."
+    },
+    {
+     "step": "결론의 대상과 방향을 제목과 맞대고 협력의 주체가 누구인지 본다.",
+     "on_fail": "비유 대상(봉사견)이 주제인지 수단인지 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2306#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 a human-machine team 이 선지의 Human and Machine 과, the intelligence is synergistic, arising from the contributions of each agent 가 Better Together 및 Collaboration 과 각각 대응한다. 정답 선지는 지문 낱말(joint cognitive systems · mixed team · synergistic)을 하나도 쓰지 않고 역할만 옮겼고, 다섯째 문장 how the agents will cooperate and coordinate with each other to accomplish the team goals 가 Collaboration 을 한 번 더 확인해 준다.",
+     "confirmed_at": {
+      "note": "여섯째 문장의 service animals or sheep dogs 는 로봇의 역할을 나타내는 비유이고 그 원관념은 같은 문장 앞부분의 treat robots as helpers 다. 제목이 옮겨야 할 것은 비유어가 아니라 「조력자로서의 로봇」이다.",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "힘을 합친다·팀 낱말이 가장 많이 겹친다.",
+     "how_to_reject": "제목의 행위 주체를 보면 지문은 로봇끼리가 아니라 사람과 로봇이 한 팀이라 한다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "사람과 기계 짝이 글자까지 같다.",
+     "how_to_reject": "지문은 협력과 좋은 팀원으로 끝나 갈등과는 방향이 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "운전을 켜고 끄는 예시가 있다.",
+     "how_to_reject": "그 문장은 공동 인지 체계의 예시 하나일 뿐이다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "봉사견과 도우미 낱말이 지문에 있다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 동물은 로봇의 역할을 설명하는 비유 대상이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2309#24",
+   "field": "design_intent",
+   "value": "한 개념을 deviation·variations·expressivity 등으로 바꿔 가며 되풀이하고, 끝에서 그 결과(다시 들어도 흥미롭다)를 붙인다. 바꿔 말한 낱말들을 한 축으로 묶어 제목을 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2309#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(연주마다 생기는 표현적 차이)을 보고 핵심어를 정한다.",
+     "on_fail": "바꿔 말한 낱말들을 한 줄로 모아 본다."
+    },
+    {
+     "step": "결론 문장을 보고 대상과 방향(차이가 음악을 계속 흥미롭게 한다)을 가른다.",
+     "on_fail": "Seashore 발견 문장을 근거로 붙인다."
+    },
+    {
+     "step": "비유·추상 제목은 풀어서 결론과 같은지 맞댄다.",
+     "on_fail": "음악 소재만 겹치는 제목을 먼저 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2309#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "전문가·평론가가 첫 문장에 나열된다.",
+     "how_to_reject": "그들은 한 번 언급될 뿐이고 직업·비평 서술은 없다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지의 Never the Same 은 3번 문장 only rarely play two equal notes in exactly the same way 와, Variation in Music Performance 는 4번 문장 a wide potential of variations in tempo, volume, tonal quality and intonation 과 5번 문장 Such variation ... diverges from it individually 와 맞물린다. Value 는 7번 문장 we do not lose interest, 8번 문장 it is worthwhile ... to repeat the same repertoire, 9번 문장 enrich and animate the music scene 이 대준다.",
+     "confirmed_at": {
+      "note": "Never the Same 은 3번, Value 는 7·8·9번 문장에서 확정된다.",
+      "sentence_index": [
+       3,
+       7,
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "expressivity 가 개인적 표현으로 옮겨졌다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 그 표현은 연주 해석이지 치료가 아니다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "연주와 무대 공포가 익숙하게 붙는다.",
+     "how_to_reject": "지문은 연주자의 심리를 다루지 않는다."
+    },
+    {
+     "n": 5,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "New 가 마지막 문장에서 곧장 온다.",
+     "how_to_reject": "그 New 는 새 해석을 꾸밀 뿐이고 업계 동향 서술은 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2406#24",
+   "field": "design_intent",
+   "value": "과잉 이동의 정의와 통계를 길게 놓고 Yet 으로 꺾어, 이동은 늘었는데 접근성은 나빠졌다는 위기를 뒤에 몬다. 앞 구간에서 멈추지 않고 Yet 뒤를 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2406#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(도시 이동과 접근성)을 보고 핵심어를 정한다.",
+     "on_fail": "정의 문장의 대시 사이를 따로 본다."
+    },
+    {
+     "step": "Yet 뒤를 보고 필자가 세운 쪽(이동 증가에도 접근성 위기)을 정한다.",
+     "on_fail": "뒤 문장의 평가어(위기·지속 불가)를 모은다."
+    },
+    {
+     "step": "결론의 대상과 방향을 제목과 맞댄다.",
+     "on_fail": "한 절에서만 따온 제목을 먼저 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2406#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지의 Always Good 에 붙은 물음은 1번 문장이 세운 통념(more travel ... generates greater economic success)을 6번 문장 Yet ... access to places, activities and services has become increasingly difficult 가 뒤집는 구조를 그대로 옮긴 것이고, for Cities 는 6번 문장 urban mobility 와 8번 문장 many of the world’s cities 를 받는다. 물음의 답(「늘 좋지는 않다」)은 8번 문장의 accessibility crisis·unsustainable 이 준다.",
+     "confirmed_at": {
+      "note": "꺾임은 6번, 부정적 결론은 8번 문장에서 확정된다.",
+      "sentence_index": [
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "accessibility 가 열쇳말로 앞에 있다.",
+     "how_to_reject": "제목의 행동을 지문에서 찾으면 안내 서술은 없고 접근성은 위기의 이름이다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "경제적 성공이라는 구절이 첫 문장에 있다.",
+     "how_to_reject": "그것은 통념이고 Yet 이 그 결과를 뒤집어 방향이 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "부작용이라는 부정 표현이 있다.",
+     "how_to_reject": "지역끼리 부딪친다는 서술은 지문에 없다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "인프라가 도시의 뼈대라는 구절이 있다.",
+     "how_to_reject": "그 한 절은 이동을 설명할 뿐이고 결론은 접근성 위기다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2506#24",
+   "field": "design_intent",
+   "value": "선사 동굴에서 고대를 거쳐 그 뒤까지 시간이 이어지게 배열하고, 오답은 그 구간을 다르게 잘랐다. 시작과 끝 구간이 지문 전체와 같은 제목을 고르는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2506#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(그림자 그리기)을 보고 핵심어를 정한다.",
+     "on_fail": "시대 표지를 순서대로 적어 본다."
+    },
+    {
+     "step": "마지막 결론 문장(그 뒤로도 그림자 표현이 분석과 함께 발전)을 보고 끝점과 방향을 가른다.",
+     "on_fail": "첫 문장의 대상이 사람인지 동물인지 본다."
+    },
+    {
+     "step": "From–to 제목은 시작점과 끝점을 지문 처음·끝과 맞댄다.",
+     "on_fail": "대상을 좁히거나 넓힌 제목을 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2506#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "The Journey 가 evolved 와 transition 을, from Prehistoric Caves Onward 가 As far back as 32,000 years ago 부터 Ever since 까지의 시간 범위를 그대로 덮는다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "사람 그림자 표현이 눈에 띈다.",
+     "how_to_reject": "첫 문장은 말과 들소의 그림자로 시작해 대상을 사람으로 좁히면 어긋난다."
+    },
+    {
+     "n": 3,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "lure_quote": "an ongoing debate about the significance of shadow representation",
+     "why_tempting": "지금도 논의가 이어진다는 말이 있다.",
+     "how_to_reject": "현대 미술의 핵심이라는 평가는 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "그림자 그리기가 어렵다는 상식이 그럴듯하다.",
+     "how_to_reject": "화가의 어려움을 말한 문장은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "From–to 꼴이 같고 로마도 지문에 있다.",
+     "how_to_reject": "지문은 로마에서 끝나지 않고 그 뒤 발전까지 이어진다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2509#24",
+   "field": "design_intent",
+   "value": "개방형 사무실을 화제로 놓고 칸막이·현대 사무실 같은 하위 소재를 흩어 둔다. 낱말 대조가 아니라 '배치가 돌고 돈다'는 결론을 관용구 제목으로 풀어 맞대는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2509#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(사무실 배치의 변화)을 보고 핵심어를 정한다.",
+     "on_fail": "연대 표지를 순서대로 적는다."
+    },
+    {
+     "step": "결론 문장(80년을 보면 순환이 반복된다)의 대상과 방향을 가른다.",
+     "on_fail": "1940년대와 지금이 같다는 비교 문장을 근거로 붙인다."
+    },
+    {
+     "step": "관용구 제목을 '돌고 돈다'로 풀어 결론과 같은지 맞댄다.",
+     "on_fail": "지문 낱말이 든 제목은 그 기능이 같은지 다시 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2509#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "개방형이 비용을 아낀다는 통념이 강하다.",
+     "how_to_reject": "비용을 말한 문장은 지문에 없다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "옛 양식으로 돌아왔다는 말이 레트로로 옮겨진다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 지문은 유행이 아니라 되풀이되는 순환을 말한다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "칸막이 낱말이 지문에 있다.",
+     "how_to_reject": "그것은 순환의 중간 구간을 가리키는 삽입구일 뿐이다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "관용구 What Goes Around Comes Around(돌고 돌아 다시 온다)가 6번 문장 a cycle that repeats 와 7번 문장 circled back around to essentially the same style 을 옮긴 것이고, Office Designs 가 1·4번 문장의 office plans 를 받는다. 지문 낱말을 쓰지 않고 「순환」이라는 역할만 일치시킨 선지다.",
+     "confirmed_at": {
+      "note": "순환 주장은 6번, 그 사례 확인은 7번 문장.",
+      "sentence_index": [
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "조언형 제목은 어디에나 얹힌다.",
+     "how_to_reject": "제목의 행동을 지문에서 찾으면 관리 조언은 없고 비교 서술만 있다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2606#24",
+   "field": "design_intent",
+   "value": "앞에 산업 어휘를 깔아 But 전환을 놓치면 산업화 쪽으로, 뒤에는 식당·감식가 소재를 촘촘히 두어 한 소재로 좁히는 제목에 걸리게 한다. But 뒤 '음식이 생존 필수를 넘어섰다'는 전환을 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2606#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(음식의 의미 변화)을 보고 핵심어를 정한다.",
+     "on_fail": "산업 나열은 배경으로 표시한다."
+    },
+    {
+     "step": "But 뒤를 보고 필자가 세운 쪽(18세기 말부터 음식이 필수 이상이 됨)을 정한다.",
+     "on_fail": "식당·감식가 문장이 무엇의 사례인지 묶는다."
+    },
+    {
+     "step": "결론의 대상과 방향을 제목과 맞대고 시작점이 지문과 같은지 본다.",
+     "on_fail": "한 소재만 담은 제목을 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2606#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "change 와 고급스러운 분위기가 겹친다.",
+     "how_to_reject": "지문은 18세기 말에 처음 생긴 변화를 말하므로 되돌아왔다는 순서가 성립하지 않는다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "Beyond Mere Necessity 가 more than just a life necessity 를, The Rise of Food Culture 가 restaurants·socialization·critics of taste 로 이어지는 뒷부분을 그대로 받는다."
+    },
+    {
+     "n": 3,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "식당·식사 선택 낱말이 연달아 나온다.",
+     "how_to_reject": "제목의 행동을 지문에서 찾으면 조언 문장은 없고 식당은 사례로만 나온다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "마지막 인용이 정체성을 말한다.",
+     "how_to_reject": "식사 예절이나 계급을 말한 문장은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "산업 나열이 도입처럼 보인다.",
+     "how_to_reject": "그 나열은 But 앞 배경이고 산업화 서술은 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2609#24",
+   "field": "design_intent",
+   "value": "수도원의 사회적 기여와 자발적 격리를 나눠 말한 뒤, '수도 생활은 더 넓은 사회를 위한 것'이라는 문장으로 둘을 잇는다. 한 구간만 취하지 않고 잇는 결론 문장을 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2609#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(수도원·수도사와 사회)을 보고 핵심어를 정한다.",
+     "on_fail": "기여 구간과 격리 구간을 나눠 표시한다."
+    },
+    {
+     "step": "결론 문장의 대상과 방향(격리된 삶이 사회 전체를 위한 것)을 가른다.",
+     "on_fail": "Both ~ 문장이 무엇과 무엇을 잇는지 본다."
+    },
+    {
+     "step": "제목의 주체와 수혜자가 결론과 같은지 맞댄다.",
+     "on_fail": "지문에 없는 조건·정치 서술이 붙었는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2609#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "benefit·종교·사회 낱말이 가장 많이 겹친다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 지문에 이득을 얻는 방법 서술은 없다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "고립이 핵심어로 반복된다.",
+     "how_to_reject": "제목의 행위 주체를 보면 고립은 시대가 요구한 것이 아니라 수도사가 스스로 택했다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "Detached 가 self-imposed isolation·set apart from the world 에, Attached 가 for the benefit of wider society 에 대응해 두 축을 한 줄에 담는다."
+    },
+    {
+     "n": 4,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "수도원이 중세의 엔진이라는 문장이 있다.",
+     "how_to_reject": "희생하는 지도자 없이는 문명이 못 핀다는 조건 서술은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "힘과 고립이 각각 눈에 띈다.",
+     "how_to_reject": "정치를 말한 문장은 없고 power 는 구원의 힘이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2706#24",
+   "field": "design_intent",
+   "value": "전반부는 호텔·항공·여행사가 따로 영업했다고 하고, 가운데 1950년대 중반 문장에서 여행사의 성장이 산업을 바꿨다고 방향을 알린다. 전반부에서 멈추지 않고 변화 방향(통합·확대)을 제목으로 잡는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2706#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거듭 나오는 대상(관광 산업의 구조)을 보고 핵심어를 정한다.",
+     "on_fail": "첫 문장의 fragmented 를 표시해 둔다."
+    },
+    {
+     "step": "전환 문장 뒤를 보고 필자가 세운 쪽(여행사 성장으로 산업이 묶이고 서비스가 넓어짐)을 정한다.",
+     "on_fail": "So 로 이어지는 원인→결과를 확인한다."
+    },
+    {
+     "step": "결론의 대상과 방향을 제목과 맞댄다.",
+     "on_fail": "부정적 결과를 말한 문장이 있는지 찾아본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "M2706#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "tourism was very much an industry which was fragmented",
+     "why_tempting": "양면 구도가 균형 잡혀 보인다.",
+     "how_to_reject": "부정적 결과를 말한 문장이 없어 어두운 면에 대응할 근거가 없다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "Separate(따로)와 Combined(합쳐짐)가 정답 근거 문장의 individual → integrated 를 그대로 옮긴 것이고, Changes 가 change the nature of the industry 에 대응한다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "tour operators 가 반복된다.",
+     "how_to_reject": "제목의 방향을 결론과 맞대면 지문은 여행사 역할이 커졌다고 해 축소와 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "고객 요구 문장을 실패로 읽을 수 있다.",
+     "how_to_reject": "바로 뒤 So 문장이 요구 인식이 서비스 확대로 이어졌다고 해 방향이 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "새로운 도전은 관광 글의 흔한 결론이다.",
+     "how_to_reject": "도전·문제 계열 낱말이 한 번도 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "type-report:R-TITLE",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 31,
+     "signature": "역접 앞 양보문이나 사례 한 줄, 수단 하나를 제목 크기로 올린다. 결론 문장의 대상과 방향을 보면 범위가 어긋난다."
+    },
+    {
+     "trap": "지문 밖에서 끌어오기",
+     "count": 28,
+     "signature": "소재에 어울리는 상투적 제목이나 통념을 얹는다. 제목의 주체가 지문에서 그 일을 하는지 보면 그런 서술이 없다."
+    },
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 21,
+     "signature": "지문이 실수라 한 것을 처방으로, 강점을 결함으로 바꾸거나 두 항의 인과를 뒤집는다. Yet·But 뒤 필자가 세운 쪽과 맞대면 걸린다."
+    },
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 20,
+     "signature": "지문 낱말을 그대로 쓰되 그 낱말의 자리와 관계를 바꾼다. 지문 낱말이 든 제목일수록 중심 관계가 같은지 본다."
+    },
+    {
+     "trap": "한 성분 바꾸기",
+     "count": 9,
+     "signature": "속성이나 행위의 임자를 바꾼다. 제목의 행위 주체가 지문에서 그 일을 하는지 확인하면 걸린다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  }
+ ]
+}

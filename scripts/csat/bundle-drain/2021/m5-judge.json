@@ -1,0 +1,11 @@
+{"exam":"2021","mode":"light","sampled":["2021#26","2021#21","2021#33"],
+"scores":{
+"2021#26":{"deliver":16,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":["analysis jargon: open '성분 하나만 바뀌어도'"],"notes":"조건 밖 R-FACT. transform 은 쪼개서 하나씩 대기→반대말 짝 맞추기. 끝맺음이 takeaway.line(조건 갈래면 core+but 이어야) — 별도 수정 중이라 감점 안 함."},
+"2021#21":{"deliver":17,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"앞뒤 풀이 보기→결론에서 뜻 찾기→좋고 나쁨 가르기 순서 맞음. 첫 cue '밑줄 문장의 주어부터'는 say 없는 도입이라 경미."},
+"2021#33":{"deliver":15,"transfer":3,"steps":"n","screen_words":"y","leak":1,"fact_errors":0,"auto_fail":["open 누설: pause 정답 '얼마나 자주 쓰였나'가 근거 문장(6) 기준을 open 에서 미리 줌"],"notes":"걸음 방향부터→같은 뜻 문장 찾기→중심 생각 쪽 정하기 = method [0,1,2], 원장 갈래 [0,1] 또는 [1,4,2] 와 불일치. '방향부터'에 실제 방향 표지 없음."}},
+"means":{"deliver":16.0,"transfer":3.67},
+"pass":false,
+"failing_fragments":[
+{"id":"2021#26","fragment":"open.cues[0].s[2]","quote":"근데 성분 하나만 바뀌어도 틀린 선지예요.","reason":"분석 용어 '성분'","fix":"근데 때나 한 일 하나만 바뀌어도 틀린 선지예요."},
+{"id":"2021#33","fragment":"open.pauses[0]","quote":"In this way 가 받는 앞 과정에서 연결을 남기는 기준은 무엇일까요? / 얼마나 자주 쓰였나","reason":"open 에서 근거 문장 기준(답 방향) 누설","fix":"pause 를 지문 화제 수준('뇌는 평생 바뀔까?' 굳어 있다/바뀐다)으로 교체"},
+{"id":"2021#33","fragment":"transform.cues[0]","quote":"방향부터 잡고 들어가요.","reason":"fit 걸음 순서와 원장 갈래 불일치","fix":"otherwise 갈래 [같은 뜻 문장 찾기→예들을 묶어 올리기→중심 생각 쪽 정하기]로 재배열"}]}

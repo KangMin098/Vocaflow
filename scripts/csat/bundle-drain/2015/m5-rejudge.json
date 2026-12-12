@@ -1,0 +1,47 @@
+{
+  "exam": "2015",
+  "mode": "light-rejudge",
+  "sampled": [
+    "2015#22",
+    "2015#25",
+    "2015#31"
+  ],
+  "scores": {
+    "2015#22": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    },
+    "2015#25": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    },
+    "2015#31": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    }
+  },
+  "means": {
+    "deliver": 17,
+    "transfer": 4
+  },
+  "pass": true,
+  "failing_fragments": []
+}

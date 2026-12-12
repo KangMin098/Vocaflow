@@ -1,0 +1,142 @@
+{
+ "2020#18": {
+  "anchor_k": 5,
+  "marker": "ask",
+  "signal": "판단·요청 표현"
+ },
+ "2020#19": {
+  "anchor_k": 9,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2020#20": {
+  "anchor_k": 5,
+  "marker": "have to",
+  "signal": "판단·요청 표현"
+ },
+ "2020#21": {
+  "anchor_k": 10,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "2020#22": {
+  "anchor_k": 1,
+  "marker": "But",
+  "signal": "대조·전환"
+ },
+ "2020#23": {
+  "anchor_k": 7,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2020#24": {
+  "anchor_k": 2,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2020#25": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2020#26": {
+  "anchor_k": 7,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2020#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2020#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2020#29": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2020#30": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2020#31": {
+  "anchor_k": 1,
+  "marker": "only",
+  "signal": "부정어"
+ },
+ "2020#32": {
+  "anchor_k": 4,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2020#33": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2020#34": {
+  "anchor_k": 2,
+  "marker": "whereas",
+  "signal": "대조·전환"
+ },
+ "2020#35": {
+  "anchor_k": 4,
+  "marker": "That",
+  "signal": "지시어"
+ },
+ "2020#36": {
+  "anchor_k": 3,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "2020#37": {
+  "anchor_k": 3,
+  "marker": "This",
+  "signal": "지시어"
+ },
+ "2020#38": {
+  "anchor_k": 5,
+  "marker": "however",
+  "signal": "대조·전환"
+ },
+ "2020#39": {
+  "anchor_k": 4,
+  "marker": "Moreover",
+  "signal": "연결어"
+ },
+ "2020#40": {
+  "anchor_k": 1,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "2020#41": {
+  "anchor_k": 4,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2020#42": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2020#43": {
+  "anchor_k": 6,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "2020#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "2020#45": {
+  "anchor_k": 12,
+  "marker": "not",
+  "signal": "부정어"
+ }
+}

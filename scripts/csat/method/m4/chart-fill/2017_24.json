@@ -1,0 +1,48 @@
+{
+  "id": "2017#24",
+  "chart_title": "Accuracy or Trustworthiness of the Information Found Using Search Engines",
+  "chart_type": "pie(2)",
+  "unit": "%",
+  "chart_text": "Accuracy or Trustworthiness of the Information Found Using Search Engines\n(unit: %)\nCategory | AP & NWP teachers | U.S. adult search users\nAll/Almost all | 5 | 28\nMost | 55 | 45\nSome | 40 | 22\nVery little/None | - | 4\nDon't know | - | 1\nNote: AP: Advanced Placement courses / NWP: National Writing Project. 교사 원그래프에는 Very little/None·Don't know 조각이 없다(null).",
+  "categories": [
+    "All/Almost all",
+    "Most",
+    "Some",
+    "Very little/None",
+    "Don't know"
+  ],
+  "series": [
+    {
+      "name": "AP & NWP teachers",
+      "values": [
+        5,
+        55,
+        40,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "U.S. adult search users",
+      "values": [
+        28,
+        45,
+        22,
+        4,
+        1
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "AP: Advanced Placement courses / NWP: National Writing Project. 교사 원그래프에는 Very little/None·Don't know 조각이 없다(null).",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

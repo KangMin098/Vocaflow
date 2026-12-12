@@ -1,0 +1,1413 @@
+{
+ "exam": "M2306",
+ "items": [
+  {
+   "id": "M2306#18",
+   "no": 18,
+   "type_id": "R-PURPOSE",
+   "stem": "다음 글의 목적으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Dear Hylean Miller, Hello, I’m Nelson Perkins, a teacher and swimming coach at Broomstone High School."
+    },
+    {
+     "k": 1,
+     "text": "Last week, I made a reservation for one of your company’s swimming pools for our summer swim camp."
+    },
+    {
+     "k": 2,
+     "text": "However, due to its popularity, thirty more students are coming to the camp than we expected, so we need one more swimming pool for them."
+    },
+    {
+     "k": 3,
+     "text": "The rental section on your website says that there are two other swimming pools during the summer season: the Splash Pool and the Rainbow Pool."
+    },
+    {
+     "k": 4,
+     "text": "Please let me know if an additional rental would be possible."
+    },
+    {
+     "k": 5,
+     "text": "Thank you in advance."
+    },
+    {
+     "k": 6,
+     "text": "Best Wishes, Nelson Perkins"
+    }
+   ],
+   "choices": [
+    "수영 캠프 참가 날짜를 변경하려고",
+    "수영장 수용 가능 인원을 확인하려고",
+    "수영 캠프 등록 방법에 대해 알아보려고",
+    "수영장 추가 대여 가능 여부를 문의하려고",
+    "수영장 대여 취소에 따른 환불을 요청하려고"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2306#19",
+   "no": 19,
+   "type_id": "R-MOOD",
+   "stem": "다음 글에 나타난 Jessica의 심경 변화로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The island tour bus Jessica was riding on was moving slowly toward the ocean cliffs."
+    },
+    {
+     "k": 1,
+     "text": "Outside, the sky was getting dark."
+    },
+    {
+     "k": 2,
+     "text": "Jessica sighed with concern, “I’m going to miss the sunset because of the traffic.”"
+    },
+    {
+     "k": 3,
+     "text": "The bus arrived at the cliffs’ parking lot."
+    },
+    {
+     "k": 4,
+     "text": "While the other passengers were gathering their bags, Jessica quickly got off the bus and she ran up the cliff that was famous for its ocean views."
+    },
+    {
+     "k": 5,
+     "text": "She was about to give up when she got to the top."
+    },
+    {
+     "k": 6,
+     "text": "Just then she saw the setting sun and it still shone brightly in the sky."
+    },
+    {
+     "k": 7,
+     "text": "Jessica said to herself, “The glow of the sun is so beautiful."
+    },
+    {
+     "k": 8,
+     "text": "It’s even better than I expected.”"
+    }
+   ],
+   "choices": [
+    "worried → delighted",
+    "bored → confident",
+    "relieved → annoyed",
+    "joyful → indifferent",
+    "regretful → depressed"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2306#20",
+   "no": 20,
+   "type_id": "R-CLAIM",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Consider two athletes who both want to play in college."
+    },
+    {
+     "k": 1,
+     "text": "One says she has to work very hard and the other uses goal setting to create a plan to stay on track and work on specific skills where she is lacking."
+    },
+    {
+     "k": 2,
+     "text": "Both are working hard but only the latter is working smart."
+    },
+    {
+     "k": 3,
+     "text": "It can be frustrating for athletes to work extremely hard but not make the progress they wanted."
+    },
+    {
+     "k": 4,
+     "text": "What can make the difference is drive ― utilizing the mental gear to maximize gains made in the technical and physical areas."
+    },
+    {
+     "k": 5,
+     "text": "Drive provides direction (goals), sustains effort (motivation), and creates a training mindset that goes beyond simply working hard."
+    },
+    {
+     "k": 6,
+     "text": "Drive applies direct force on your physical and technical gears, strengthening and polishing them so they can spin with vigor and purpose."
+    },
+    {
+     "k": 7,
+     "text": "While desire might make you spin those gears faster and harder as you work out or practice, drive is what built them in the first place."
+    }
+   ],
+   "choices": [
+    "선수들의 훈련 방식은 장점을 극대화하는 방향으로 이루어져야 한다.",
+    "선수들은 최고의 성과를 얻기 위해 정신적 추진력을 잘 활용해야 한다.",
+    "선수들은 단기적 훈련 성과보다 장기적 목표 달성에 힘써야 한다.",
+    "선수들은 육체적 훈련과 정신적 훈련을 균형 있게 병행해야 한다.",
+    "선수들은 수립한 계획을 실행하면서 꾸준히 수정하여야 한다."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2306#21",
+   "no": 21,
+   "type_id": "R-IMPLY",
+   "stem": "밑줄 친 “view from nowhere”가 다음 글에서 의미하는 바로 가장 적절한 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Our view of the world is not given to us from the outside in a pure, objective form; it is shaped by our mental abilities, our shared cultural perspectives and our unique values and beliefs."
+    },
+    {
+     "k": 1,
+     "text": "This is not to say that there is no reality outside our minds or that the world is just an illusion."
+    },
+    {
+     "k": 2,
+     "text": "It is to say that our version of reality is precisely that: our version, not the version."
+    },
+    {
+     "k": 3,
+     "text": "There is no single, universal or authoritative version that makes sense, other than as a theoretical construct."
+    },
+    {
+     "k": 4,
+     "text": "We can see the world only as it appears to us, not “as it truly is,” because there is no “as it truly is” without a perspective to give it form."
+    },
+    {
+     "k": 5,
+     "text": "Philosopher Thomas Nagel argued that there is no “view from nowhere,” since we cannot see the world except from a particular perspective, and that perspective influences what we see."
+    },
+    {
+     "k": 6,
+     "text": "We can experience the world only through the human lenses that make it intelligible to us."
+    }
+   ],
+   "choices": [
+    "perception of reality affected by subjective views",
+    "valuable perspective most people have in mind",
+    "particular view adopted by very few people",
+    "critical insight that defeats our prejudices",
+    "unbiased and objective view of the world"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2306#22",
+   "no": 22,
+   "type_id": "R-GIST",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Often overlooked, but just as important a stakeholder, is the consumer who plays a large role in the notion of the privacy paradox."
+    },
+    {
+     "k": 1,
+     "text": "Consumer engagement levels in all manner of digital experiences and communities have simply exploded ― and they show little or no signs of slowing."
+    },
+    {
+     "k": 2,
+     "text": "There is an awareness among consumers, not only that their personal data helps to drive the rich experiences that these companies provide, but also that sharing this data is the price you pay for these experiences, in whole or in part."
+    },
+    {
+     "k": 3,
+     "text": "Without a better understanding of the what, when, and why of data collection and use, the consumer is often left feeling vulnerable and conflicted."
+    },
+    {
+     "k": 4,
+     "text": "“I love this restaurant-finder app on my phone, but what happens to my data if I press ‘ok’ when asked if that app can use my current location?”"
+    },
+    {
+     "k": 5,
+     "text": "Armed with tools that can provide them options, the consumer moves from passive bystander to active participant."
+    }
+   ],
+   "choices": [
+    "개인정보 제공의 속성을 심층적으로 이해하면 주체적 소비자가 된다.",
+    "소비자는 디지털 시대에 유용한 앱을 적극 활용하는 자세가 필요하다.",
+    "현명한 소비자가 되려면 다양한 디지털 데이터를 활용해야 한다.",
+    "기업의 디지털 서비스를 이용하면 상응하는 대가가 뒤따른다.",
+    "타인과의 정보 공유로 인해 개인정보가 유출되기도 한다."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2306#23",
+   "no": 23,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Considerable work by cultural psychologists and anthropologists has shown that there are indeed large and sometimes surprising differences in the words and concepts that different cultures have for describing emotions, as well as in the social circumstances that draw out the expression of particular emotions."
+    },
+    {
+     "k": 1,
+     "text": "However, those data do not actually show that different cultures have different emotions, if we think of emotions as central, neurally implemented states."
+    },
+    {
+     "k": 2,
+     "text": "As for, say, color vision, they just say that, despite the same internal processing architecture, how we interpret, categorize, and name emotions varies according to culture and that we learn in a particular culture the social context in which it is appropriate to express emotions."
+    },
+    {
+     "k": 3,
+     "text": "However, the emotional states themselves are likely to be quite invariant across cultures."
+    },
+    {
+     "k": 4,
+     "text": "In a sense, we can think of a basic, culturally universal emotion set that is shaped by evolution and implemented in the brain, but the links between such emotional states and stimuli, behavior, and other cognitive states are plastic and can be modified by learning in a specific cultural context."
+    }
+   ],
+   "choices": [
+    "essential links between emotions and behaviors",
+    "culturally constructed representation of emotions",
+    "falsely described emotions through global languages",
+    "universally defined emotions across academic disciplines",
+    "wider influence of cognition on learning cultural contexts"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2306#24",
+   "no": 24,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The approach, joint cognitive systems, treats a robot as part of a human-machine team where the intelligence is synergistic, arising from the contributions of each agent."
+    },
+    {
+     "k": 1,
+     "text": "The team consists of at least one robot and one human and is often called a mixed team because it is a mixture of human and robot agents."
+    },
+    {
+     "k": 2,
+     "text": "Self-driving cars, where a person turns on and off the driving, is an example of a joint cognitive system."
+    },
+    {
+     "k": 3,
+     "text": "Entertainment robots are examples of mixed teams as are robots for telecommuting."
+    },
+    {
+     "k": 4,
+     "text": "The design process concentrates on how the agents will cooperate and coordinate with each other to accomplish the team goals."
+    },
+    {
+     "k": 5,
+     "text": "Rather than treating robots as peer agents with their own completely independent agenda, joint cognitive systems approaches treat robots as helpers such as service animals or sheep dogs."
+    },
+    {
+     "k": 6,
+     "text": "In joint cognitive system designs, artificial intelligence is used along with human-robot interaction principles to create robots that can be intelligent enough to be good team members."
+    }
+   ],
+   "choices": [
+    "Better Together: Human and Machine Collaboration",
+    "Can Robots Join Forces to Outperform Human Teams?",
+    "Loss of Humanity in the Human and Machine Conflict",
+    "Power Off: When and How to Say No to Robot Partners",
+    "Shifting from Service Animals to Robot Assistants of Humans"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2306#25",
+   "no": 25,
+   "type_id": "R-CHART",
+   "stem": "다음 표의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Resident Patent Applications per Million Population for the Top 6 Origins, in 2009 and in 2019 2009 2019 Resident patent Resident patent Rank Origin applications per Rank Origin applications per million population million population Republic of Republic of 1 2,582 1 3,319 Korea Korea 2 Japan 2,306 2 Japan 1,943 3 Switzerland 975 3 Switzerland 1,122 4 Germany 891 4 China 890 5 U.S. 733 5 Germany 884 6 Finland 609 6 U.S. 869 Note: The top 6 origins were included if they had a population greater than 5 million and if they had more than 100 resident patent applications."
+    },
+    {
+     "k": 1,
+     "text": "The above tables show the resident patent applications per million population for the top 6 origins in 2009 and in 2019."
+    },
+    {
+     "k": 2,
+     "text": "① The Republic of Korea, Japan, and Switzerland, the top three origins in 2009, maintained their rankings in 2019."
+    },
+    {
+     "k": 3,
+     "text": "② Germany, which sat fourth on the 2009 list with 891 resident patent applications per million population, fell to fifth place on the 2019 list with 884 resident patent applications per million population."
+    },
+    {
+     "k": 4,
+     "text": "③ The U.S. fell from fifth place on the 2009 list to sixth place on the 2019 list, showing a decrease in the number of resident patent applications per million population."
+    },
+    {
+     "k": 5,
+     "text": "④ Among the top 6 origins which made the list in 2009, Finland was the only origin which did not make it again in 2019."
+    },
+    {
+     "k": 6,
+     "text": "⑤ On the other hand, China, which did not make the list of the top 6 origins in 2009, sat fourth on the 2019 list with 890 resident patent applications per million population."
+    }
+   ],
+   "choices": [
+    "The Republic of Korea, Japan, and Switzerland, the top three origins in 2009, maintained their rankings in 2019.",
+    "Germany, which sat fourth on the 2009 list with 891 resident patent applications per million population, fell to fifth place on the 2019 list with 884 resident patent applications per million population.",
+    "The U.S. fell from fifth place on the 2009 list to sixth place on the 2019 list, showing a decrease in the number of resident patent applications per million population.",
+    "Among the top 6 origins which made the list in 2009, Finland was the only origin which did not make it again in 2019.",
+    "On the other hand, China, which did not make the list of the top 6 origins in 2009, sat fourth on the 2019 list with 890 resident patent applications per million population."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2306#26",
+   "no": 26,
+   "type_id": "R-FACT",
+   "stem": "William Buckland에 관한 다음 글의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "William Buckland (1784—1856) was well known as one of the greatest geologists in his time."
+    },
+    {
+     "k": 1,
+     "text": "His birthplace, Axminster in Britain, was rich with fossils, and as a child, he naturally became interested in fossils while collecting them."
+    },
+    {
+     "k": 2,
+     "text": "In 1801, Buckland won a scholarship and was admitted to Corpus Christi College, Oxford."
+    },
+    {
+     "k": 3,
+     "text": "He developed his scientific knowledge there while attending John Kidd’s lectures on mineralogy and chemistry."
+    },
+    {
+     "k": 4,
+     "text": "After Kidd resigned his position, Buckland was appointed his successor at the college."
+    },
+    {
+     "k": 5,
+     "text": "Buckland used representative samples and large-scale geological maps in his lectures, which made his lectures more lively."
+    },
+    {
+     "k": 6,
+     "text": "In 1824, he announced the discovery of the bones of a giant creature, and he named it Megalosaurus, or ‘great lizard’."
+    },
+    {
+     "k": 7,
+     "text": "He won the prize from the Geological Society due to his achievements in geology."
+    }
+   ],
+   "choices": [
+    "태어난 곳은 화석이 풍부하였다.",
+    "John Kidd의 강의를 들으며 자신의 과학 지식을 발전시켰다.",
+    "John Kidd의 사임 전에 그의 후임자로 임명되었다.",
+    "자신의 강의에서 대축척 지질학 지도를 사용하였다.",
+    "1824년에 거대 생물 뼈의 발견을 발표하였다."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2306#27",
+   "no": 27,
+   "type_id": "R-NOTICE",
+   "stem": "2022 Sunbay High School Benefit Concert에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "2022 Sunbay High School Benefit Concert Sunbay High School students will be holding their benefit concert for charity."
+    },
+    {
+     "k": 1,
+     "text": "All profits will be donated to the local children’s hospital."
+    },
+    {
+     "k": 2,
+     "text": "Come and enjoy your family and friends’ performances."
+    },
+    {
+     "k": 3,
+     "text": "Date & Time: Thursday, June 30, 2022 at 6 p.m."
+    },
+    {
+     "k": 4,
+     "text": "Place: Sunbay High School’s Vision Hall Events ∙ singing, dancing, drumming, and other musical performances ∙ special performance by singer Jonas Collins, who graduated from Sunbay High School Tickets ∙ $3 per person ∙ available to buy from 5 p.m. at the front desk of Vision Hall Other Attractions ∙ club students’ artwork on display, but not for purchase ∙ free face-painting For more information about the concert, feel free to contact us at concert@sunbayhighs.edu."
+    }
+   ],
+   "choices": [
+    "수익금 전액은 지역 아동 병원에 기부될 것이다.",
+    "Sunbay 고등학교의 Vision Hall에서 열린다.",
+    "Sunbay 고등학교를 졸업한 가수의 특별 공연이 있다.",
+    "티켓은 오후 5시부터 살 수 있다.",
+    "동아리 학생들의 전시 작품은 구입이 가능하다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2306#28",
+   "no": 28,
+   "type_id": "R-NOTICE",
+   "stem": "Shooting Star Viewing Event에 관한 다음 안내문의 내용과 일치하는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Shooting Star Viewing Event Would you like to watch the rare shooting star, coming on Sunday, July 24?"
+    },
+    {
+     "k": 1,
+     "text": "The Downtown Central Science Museum is the perfect spot to catch the vivid view!"
+    },
+    {
+     "k": 2,
+     "text": "Registration ∙ Online only ― www.dcsm.org ∙ From July l to July 14 ∙ The number of participants will be limited to 50."
+    },
+    {
+     "k": 3,
+     "text": "Schedule on July 24 ∙ 8:00 p.m.: Participants will gather at the hall and then move to the rooftop. ∙ 8:30 p.m.: Guides will explain how to observe the shooting star. ∙ 9:00 p.m.—11:00 p.m.: We will share the experience of the shooting star."
+    },
+    {
+     "k": 4,
+     "text": "Notes ∙ If the event is cancelled due to the weather conditions, notice will be given via text message. ∙ Outside food and drinks are not allowed."
+    }
+   ],
+   "choices": [
+    "현장 등록이 가능하다.",
+    "참가 인원에 제한이 없다.",
+    "참가자들은 오후 9시에 홀에서 모여 옥상으로 이동할 것이다.",
+    "기상 상황으로 인한 행사 취소 시 문자 메시지로 공지될 것이다.",
+    "외부 음식과 음료는 허용된다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2306#29",
+   "no": 29,
+   "type_id": "R-GRAMMAR",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Ecosystems differ in composition and extent."
+    },
+    {
+     "k": 1,
+     "text": "They can be defined as ranging from the communities and interactions of organisms in your mouth or ① those in the canopy of a rain forest to all those in Earth’s oceans."
+    },
+    {
+     "k": 2,
+     "text": "The processes ② governing them differ in complexity and speed."
+    },
+    {
+     "k": 3,
+     "text": "There are systems that turn over in minutes, and there are others ③ which rhythmic time extends to hundreds of years."
+    },
+    {
+     "k": 4,
+     "text": "Some ecosystems are extensive (‘biomes’, such as the African savanna); some cover regions (river basins); many involve clusters of villages (micro-watersheds); others are confined to the level of a single village (the village pond)."
+    },
+    {
+     "k": 5,
+     "text": "In each example there is an element of indivisibility."
+    },
+    {
+     "k": 6,
+     "text": "Divide an ecosystem into parts by creating barriers, and the sum of the productivity of the parts will typically be found to be lower than the productivity of the whole, other things ④ being equal."
+    },
+    {
+     "k": 7,
+     "text": "The mobility of biological populations is a reason."
+    },
+    {
+     "k": 8,
+     "text": "Safe passages, for example, enable migratory species ⑤ to survive."
+    }
+   ],
+   "choices": [
+    "those in the canopy of a rain forest to all those in Earth’s oceans. The processes",
+    "governing them differ in complexity and speed. There are systems that turn over in minutes, and there are others",
+    "which rhythmic time extends to hundreds of years. Some ecosystems are extensive (‘biomes’, such as the African savanna); some cover regions (river basins); many involve clusters of villages (micro-watersheds); others are confined to the level of a single village (the village pond). In each example there is an element of indivisibility. Divide an ecosystem into parts by creating barriers, and the sum of the productivity of the parts will typically be found to be lower than the productivity of the whole, other things",
+    "being equal. The mobility of biological populations is a reason. Safe passages, for example, enable migratory species",
+    "to survive. * canopy: 덮개 ** basin: 유역"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2306#30",
+   "no": 30,
+   "type_id": "R-VOCAB",
+   "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In recent years urban transport professionals globally have largely acquiesced to the view that automobile demand in cities needs to be managed rather than accommodated."
+    },
+    {
+     "k": 1,
+     "text": "Rising incomes inevitably lead to increases in motorization."
+    },
+    {
+     "k": 2,
+     "text": "Even without the imperative of climate change, the physical constraints of densely inhabited cities and the corresponding demands of accessibility, mobility, safety, air pollution, and urban livability all ① limit the option of expanding road networks purely to accommodate this rising demand."
+    },
+    {
+     "k": 3,
+     "text": "As a result, as cities develop and their residents become more prosperous, ② persuading people to choose not to use cars becomes an increasingly key focus of city managers and planners."
+    },
+    {
+     "k": 4,
+     "text": "Improving the quality of ③ alternative options, such as walking, cycling, and public transport, is a central element of this strategy."
+    },
+    {
+     "k": 5,
+     "text": "However, the most direct approach to ④ accommodating automobile demand is making motorized travel more expensive or restricting it with administrative rules."
+    },
+    {
+     "k": 6,
+     "text": "The contribution of motorized travel to climate change ⑤ reinforces this imperative."
+    }
+   ],
+   "choices": [
+    "limit the option of expanding road networks purely to accommodate this rising demand. As a result, as cities develop and their residents become more prosperous",
+    "persuading people to choose not to use cars becomes an increasingly key focus of city managers and planners. Improving the quality of",
+    "alternative options, such as walking, cycling, and public transport, is a central element of this strategy. However, the most direct approach to",
+    "accommodating automobile demand is making motorized travel more expensive or restricting it with administrative rules. The contribution of motorized travel to climate change",
+    "reinforces this imperative. * acquiesce: 따르다 ** imperative: 불가피한 것 *** constraint: 압박 5"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2306#31",
+   "no": 31,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Young contemporary artists who employ digital technologies in their practice rarely make reference to computers."
+    },
+    {
+     "k": 1,
+     "text": "For example, Wade Guyton, an abstractionist who uses a word processing program and inkjet printers, does not call himself a computer artist."
+    },
+    {
+     "k": 2,
+     "text": "Moreover, some critics, who admire his work, are little concerned about his extensive use of computers in the art-making process."
+    },
+    {
+     "k": 3,
+     "text": "This is a marked contrast from three decades ago when artists who utilized computers were labeled by critics ― often disapprovingly ― as computer artists."
+    },
+    {
+     "k": 4,
+     "text": "For the present generation of artists, the computer, or more appropriately, the laptop, is one in a collection of integrated, portable digital technologies that link their social and working life."
+    },
+    {
+     "k": 5,
+     "text": "With tablets and cell phones surpassing personal computers in Internet usage, and as slim digital devices resemble nothing like the room-sized mainframes and bulky desktop computers of previous decades, it now appears that the computer artist is finally ______ ."
+    }
+   ],
+   "choices": [
+    "awake",
+    "influential",
+    "distinct",
+    "troublesome",
+    "extinct"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2306#32",
+   "no": 32,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The critic who wants to write about literature from a formalist perspective must first be a close and careful reader who examines all the elements of a text individually and questions how they come together to create a work of art."
+    },
+    {
+     "k": 1,
+     "text": "Such a reader, who respects the autonomy of a work, achieves an understanding of it by ______ ."
+    },
+    {
+     "k": 2,
+     "text": "Instead of examining historical periods, author biographies, or literary styles, for example, he or she will approach a text with the assumption that it is a self-contained entity and that he or she is looking for the governing principles that allow the text to reveal itself."
+    },
+    {
+     "k": 3,
+     "text": "For example, the correspondences between the characters in James Joyce’s short story “Araby” and the people he knew personally may be interesting, but for the formalist they are less relevant to understanding how the story creates meaning than are other kinds of information that the story contains within itself."
+    }
+   ],
+   "choices": [
+    "putting himself or herself both inside and outside it",
+    "finding a middle ground between it and the world",
+    "searching for historical realities revealed within it",
+    "looking inside it, not outside it or beyond it",
+    "exploring its characters’ cultural relevance"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2306#33",
+   "no": 33,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Manufacturers design their innovation processes around the way they think the process works."
+    },
+    {
+     "k": 1,
+     "text": "The vast majority of manufacturers still think that product development and service development are always done by manufacturers, and that their job is always to find a need and fill it rather than to sometimes find and commercialize an innovation that ______ ."
+    },
+    {
+     "k": 2,
+     "text": "Accordingly, manufacturers have set up market-research departments to explore the needs of users in the target market, product-development groups to think up suitable products to address those needs, and so forth."
+    },
+    {
+     "k": 3,
+     "text": "The needs and prototype solutions of lead users ― if encountered at all ― are typically rejected as outliers of no interest."
+    },
+    {
+     "k": 4,
+     "text": "Indeed, when lead users’ innovations do enter a firm’s product line ― and they have been shown to be the actual source of many major innovations for many firms ― they typically arrive with a lag and by an unusual and unsystematic route."
+    }
+   ],
+   "choices": [
+    "lead users tended to overlook",
+    "lead users have already developed",
+    "lead users encountered in the market",
+    "other firms frequently put into use",
+    "both users and firms have valued"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2306#34",
+   "no": 34,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Development can get very complicated and fanciful."
+    },
+    {
+     "k": 1,
+     "text": "A fugue by Johann Sebastian Bach illustrates how far this process could go, when a single melodic line, sometimes just a handful of notes, was all that the composer needed to create a brilliant work containing lots of intricate development within a coherent structure."
+    },
+    {
+     "k": 2,
+     "text": "Ludwig van Beethoven’s famous Fifth Symphony provides an exceptional example of how much mileage a classical composer can get out of a few notes and a simple rhythmic tapping."
+    },
+    {
+     "k": 3,
+     "text": "The opening da-da-da-DUM that everyone has heard somewhere or another ______ throughout not only the opening movement, but the remaining three movements, like a kind of motto or a connective thread."
+    },
+    {
+     "k": 4,
+     "text": "Just as we don’t always see the intricate brushwork that goes into the creation of a painting, we may not always notice how Beethoven keeps finding fresh uses for his motto or how he develops his material into a large, cohesive statement."
+    },
+    {
+     "k": 5,
+     "text": "But a lot of the enjoyment we get from that mighty symphony stems from the inventiveness behind it, the impressive development of musical ideas."
+    }
+   ],
+   "choices": [
+    "makes the composer’s musical ideas contradictory",
+    "appears in an incredible variety of ways",
+    "provides extensive musical knowledge creatively",
+    "remains fairly calm within the structure",
+    "becomes deeply associated with one’s own enjoyment"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2306#35",
+   "no": 35,
+   "type_id": "R-IRRELEVANT",
+   "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The animal in a conflict between attacking a rival and fleeing may initially not have sufficient information to enable it to make a decision straight away."
+    },
+    {
+     "k": 1,
+     "text": "① If the rival is likely to win the fight, then the optimal decision would be to give up immediately and not risk getting injured."
+    },
+    {
+     "k": 2,
+     "text": "② But if the rival is weak and easily defeatable, then there could be considerable benefit in going ahead and obtaining the territory, females, food or whatever is at stake."
+    },
+    {
+     "k": 3,
+     "text": "③ Animals under normal circumstances maintain a very constant body weight and they eat and drink enough for their needs at regular intervals."
+    },
+    {
+     "k": 4,
+     "text": "④ By taking a little extra time to collect information about the opponent, the animal is more likely to reach a decision that maximizes its chances of winning than if it takes a decision without such information."
+    },
+    {
+     "k": 5,
+     "text": "⑤ Many signals are now seen as having this information gathering or ‘assessment’ function, directly contributing to the mechanism of the decision-making process by supplying vital information about the likely outcomes of the various options."
+    }
+   ],
+   "choices": [
+    "If the rival is likely to win the fight, then the optimal decision would be to give up immediately and not risk getting injured.",
+    "But if the rival is weak and easily defeatable, then there could be considerable benefit in going ahead and obtaining the territory, females, food or whatever is at stake.",
+    "Animals under normal circumstances maintain a very constant body weight and they eat and drink enough for their needs at regular intervals.",
+    "By taking a little extra time to collect information about the opponent, the animal is more likely to reach a decision that maximizes its chances of winning than if it takes a decision without such information.",
+    "Many signals are now seen as having this information gathering or ‘assessment’ function, directly contributing to the mechanism of the decision-making process by supplying vital information about the likely outcomes of the various options."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2306#36",
+   "no": 36,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The fossil record provides evidence of evolution."
+    },
+    {
+     "k": 1,
+     "text": "The story the fossils tell is one of change."
+    },
+    {
+     "k": 2,
+     "text": "Creatures existed in the past that are no longer with us."
+    },
+    {
+     "k": 3,
+     "text": "Sequential changes are found in many fossils showing the change of certain features over time from a common ancestor, as in the case of the horse."
+    },
+    {
+     "k": 4,
+     "text": "(A) If multicelled organisms were indeed found to have evolved before single-celled organisms, then the theory of evolution would be rejected."
+    },
+    {
+     "k": 5,
+     "text": "A good scientific theory always allows for the possibility of rejection."
+    },
+    {
+     "k": 6,
+     "text": "The fact that we have not found such a case in countless examinations of the fossil record strengthens the case for evolutionary theory."
+    },
+    {
+     "k": 7,
+     "text": "(B) The fossil record supports this prediction ― multicelled organisms are found in layers of earth millions of years after the first appearance of single-celled organisms."
+    },
+    {
+     "k": 8,
+     "text": "Note that the possibility always remains that the opposite could be found."
+    },
+    {
+     "k": 9,
+     "text": "(C) Apart from demonstrating that evolution did occur, the fossil record also provides tests of the predictions made from evolutionary theory."
+    },
+    {
+     "k": 10,
+     "text": "For example, the theory predicts that single-celled organisms evolved before multicelled organisms."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2306#37",
+   "no": 37,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In economics, there is a principle known as the sunk cost fallacy."
+    },
+    {
+     "k": 1,
+     "text": "The idea is that when you are invested and have ownership in something, you overvalue that thing."
+    },
+    {
+     "k": 2,
+     "text": "(A) Sometimes, the smartest thing a person can do is quit."
+    },
+    {
+     "k": 3,
+     "text": "Although this is true, it has also become a tired and played-out argument."
+    },
+    {
+     "k": 4,
+     "text": "Sunk cost doesn’t always have to be a bad thing."
+    },
+    {
+     "k": 5,
+     "text": "(B) This leads people to continue on paths or pursuits that should clearly be abandoned."
+    },
+    {
+     "k": 6,
+     "text": "For example, people often remain in terrible relationships simply because they’ve invested a great deal of themselves into them."
+    },
+    {
+     "k": 7,
+     "text": "Or someone may continue pouring money into a business that is clearly a bad idea in the market."
+    },
+    {
+     "k": 8,
+     "text": "(C) Actually, you can leverage this human tendency to your benefit."
+    },
+    {
+     "k": 9,
+     "text": "Like someone invests a great deal of money in a personal trainer to ensure they follow through on their commitment, you, too, can invest a great deal up front to ensure you stay on the path you want to be on."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2306#38",
+   "no": 38,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Also, it has become difficult for companies to develop new pesticides, even those that can have major beneficial effects and few negative effects."
+    },
+    {
+     "k": 1,
+     "text": "Simply maintaining yields at current levels often requires new cultivars and management methods, since pests and diseases continue to evolve, and aspects of the chemical, physical, and social environment can change over several decades."
+    },
+    {
+     "k": 2,
+     "text": "( ① ) In the 1960s, many people considered pesticides to be mainly beneficial to mankind."
+    },
+    {
+     "k": 3,
+     "text": "( ② ) Developing new, broadly effective, and persistent pesticides often was considered to be the best way to control pests on crop plants."
+    },
+    {
+     "k": 4,
+     "text": "( ③ ) Since that time, it has become apparent that broadly effective pesticides can have harmful effects on beneficial insects, which can negate their effects in controlling pests, and that persistent pesticides can damage non-target organisms in the ecosystem, such as birds and people."
+    },
+    {
+     "k": 5,
+     "text": "( ④ ) Very high costs are involved in following all of the procedures needed to gain government approval for new pesticides."
+    },
+    {
+     "k": 6,
+     "text": "( ⑤ ) Consequently, more consideration is being given to other ways to manage pests, such as incorporating greater resistance to pests into cultivars by breeding and using other biological control methods."
+    }
+   ],
+   "choices": [
+    ") In the 1960s, many people considered pesticides to be mainly beneficial to mankind. (",
+    ") Developing new, broadly effective, and persistent pesticides often was considered to be the best way to control pests on crop plants. (",
+    ") Since that time, it has become apparent that broadly effective pesticides can have harmful effects on beneficial insects, which can negate their effects in controlling pests, and that persistent pesticides can damage non-target organisms in the ecosystem, such as birds and people. (",
+    ") Very high costs are involved in following all of the procedures needed to gain government approval for new pesticides. (",
+    ") Consequently, more consideration is being given to other ways to manage pests, such as incorporating greater resistance to pests into cultivars by breeding and using other biological control methods. * pesticide: 살충제 ** cultivar: 품종 *** breed: 개량하다 7"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2306#39",
+   "no": 39,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "This makes sense from the perspective of information reliability."
+    },
+    {
+     "k": 1,
+     "text": "The dynamics of collective detection have an interesting feature."
+    },
+    {
+     "k": 2,
+     "text": "Which cue(s) do individuals use as evidence of predator attack?"
+    },
+    {
+     "k": 3,
+     "text": "In some cases, when an individual detects a predator, its best response is to seek shelter."
+    },
+    {
+     "k": 4,
+     "text": "( ① ) Departure from the group may signal danger to nonvigilant animals and cause what appears to be a coordinated flushing of prey from the area."
+    },
+    {
+     "k": 5,
+     "text": "( ② ) Studies on dark-eyed juncos (a type of bird) support the view that nonvigilant animals attend to departures of individual group mates but that the departure of multiple individuals causes a greater escape response in the nonvigilant individuals."
+    },
+    {
+     "k": 6,
+     "text": "( ③ ) If one group member departs, it might have done so for a number of reasons that have little to do with predation threat."
+    },
+    {
+     "k": 7,
+     "text": "( ④ ) If nonvigilant animals escaped each time a single member left the group, they would frequently respond when there was no predator (a false alarm)."
+    },
+    {
+     "k": 8,
+     "text": "( ⑤ ) On the other hand, when several individuals depart the group at the same time, a true threat is much more likely to be present."
+    }
+   ],
+   "choices": [
+    ") Departure from the group may signal danger to nonvigilant animals and cause what appears to be a coordinated flushing of prey from the area. (",
+    ") Studies on dark-eyed juncos (a type of bird) support the view that nonvigilant animals attend to departures of individual group mates but that the departure of multiple individuals causes a greater escape response in the nonvigilant individuals. (",
+    ") If one group member departs, it might have done so for a number of reasons that have little to do with predation threat. (",
+    ") If nonvigilant animals escaped each time a single member left the group, they would frequently respond when there was no predator (a false alarm). (",
+    ") On the other hand, when several individuals depart the group at the same time, a true threat is much more likely to be present. [3 점] * predator: 포식자 ** vigilant: 경계하는 *** flushing: 날아오름"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2306#40",
+   "no": 40,
+   "type_id": "R-SUMMARY",
+   "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Mobilities in transit offer a broad field to be explored by different disciplines in all faculties, in addition to the humanities."
+    },
+    {
+     "k": 1,
+     "text": "In spite of increasing acceleration, for example in travelling through geographical or virtual space, our body becomes more and more a passive non-moving container, which is transported by artefacts or loaded up with inner feelings of being mobile in the so-called information society."
+    },
+    {
+     "k": 2,
+     "text": "Technical mobilities turn human beings into some kind of terminal creatures, who spend most of their time at rest and who need to participate in sports in order to balance their daily disproportion of motion and rest."
+    },
+    {
+     "k": 3,
+     "text": "Have we come closer to Aristotle’s image of God as the immobile mover, when elites exercise their power to move money, things and people, while they themselves do not need to move at all?"
+    },
+    {
+     "k": 4,
+     "text": "Others, at the bottom of this power, are victims of mobility-structured social exclusion."
+    },
+    {
+     "k": 5,
+     "text": "They cannot decide how and where to move, but are just moved around or locked out or even locked in without either the right to move or the right to stay."
+    },
+    {
+     "k": 6,
+     "text": "In a technology and information society, human beings, whose bodily movement is less (A) ______ , appear to have gained increased mobility and power, and such a mobility-related human condition raises the issue of social (B) ______ ."
+    }
+   ],
+   "choices": [
+    "necessary…… inequality",
+    "necessary…… growth",
+    "limited …… consciousness",
+    "desirable …… service",
+    "desirable …… divide"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2306#42",
+   "no": 42,
+   "type_id": "X-VOCAB",
+   "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Once an event is noticed, an onlooker must decide if it is truly an emergency."
+    },
+    {
+     "k": 1,
+     "text": "Emergencies are not always clearly (a) labeled as such; “smoke” pouring into a waiting room may be caused by fire, or it may merely indicate a leak in a steam pipe."
+    },
+    {
+     "k": 2,
+     "text": "Screams in the street may signal an attack or a family quarrel."
+    },
+    {
+     "k": 3,
+     "text": "A man lying in a doorway may be having a coronary ― or he may simply be sleeping off a drunk."
+    },
+    {
+     "k": 4,
+     "text": "A person trying to interpret a situation often looks at those around him to see how he should react."
+    },
+    {
+     "k": 5,
+     "text": "If everyone else is calm and indifferent, he will tend to remain so; if everyone else is reacting strongly, he is likely to become alert."
+    },
+    {
+     "k": 6,
+     "text": "This tendency is not merely blind conformity; ordinarily we derive much valuable information about new situations from how others around us behave."
+    },
+    {
+     "k": 7,
+     "text": "It’s a (b) rare traveler who, in picking a roadside restaurant, chooses to stop at one where no other cars appear in the parking lot."
+    },
+    {
+     "k": 8,
+     "text": "But occasionally the reactions of others provide (c) accurate information."
+    },
+    {
+     "k": 9,
+     "text": "The studied nonchalance of patients in a dentist’s waiting room is a poor indication of their inner anxiety."
+    },
+    {
+     "k": 10,
+     "text": "It is considered embarrassing to “lose your cool” in public."
+    },
+    {
+     "k": 11,
+     "text": "In a potentially acute situation, then, everyone present will appear more (d) unconcerned than he is in fact."
+    },
+    {
+     "k": 12,
+     "text": "A crowd can thus force (e) inaction on its members by implying, through its passivity, that an event is not an emergency."
+    },
+    {
+     "k": 13,
+     "text": "Any individual in such a crowd fears that he may appear a fool if he behaves as though it were."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2306#43",
+   "no": 43,
+   "type_id": "X-ORDER",
+   "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) It was the first day of the semester."
+    },
+    {
+     "k": 1,
+     "text": "Looking around his shared dorm room, Noah thought that it looked exactly like every other dorm room at the university, and he became disappointed."
+    },
+    {
+     "k": 2,
+     "text": "His roommate Steve noticed it and asked what was wrong."
+    },
+    {
+     "k": 3,
+     "text": "Noah answered quietly that he thought their room was totally boring."
+    },
+    {
+     "k": 4,
+     "text": "(a) He wished the space felt a bit more like their space."
+    },
+    {
+     "k": 5,
+     "text": "Steve agreed and suggested that they could start personalizing the room like Noah wanted, the next day."
+    },
+    {
+     "k": 6,
+     "text": "(B) As they walked through a furniture store, Steve found a pretty yellow table."
+    },
+    {
+     "k": 7,
+     "text": "Since he knew that yellow was Noah’s favorite color, Steve asked (b) him what he thought about buying that table."
+    },
+    {
+     "k": 8,
+     "text": "Noah was happy about the yellow table and said it would make their room more unique."
+    },
+    {
+     "k": 9,
+     "text": "Delighted, Noah added, “Well, yesterday our room was just like any other place at this school."
+    },
+    {
+     "k": 10,
+     "text": "But after today, (c) I really feel like it’ll be our place.”"
+    },
+    {
+     "k": 11,
+     "text": "Now, they both knew that the place would provide them with energy and refreshment."
+    },
+    {
+     "k": 12,
+     "text": "(C) Noah hardly slept that night making plans for the room."
+    },
+    {
+     "k": 13,
+     "text": "After Steve woke up, they started to rearrange the furniture."
+    },
+    {
+     "k": 14,
+     "text": "All of the chairs and the sofa in their room were facing the TV."
+    },
+    {
+     "k": 15,
+     "text": "Noah mentioned to Steve that most of their visitors usually just sat and watched TV instead of chatting."
+    },
+    {
+     "k": 16,
+     "text": "In response to (d) his idea, Steve suggested, “How about we put the sofa over there by the wall so it will be easier to have conversations?”"
+    },
+    {
+     "k": 17,
+     "text": "Noah agreed, and they moved it by the wall."
+    },
+    {
+     "k": 18,
+     "text": "(D) After changing the place of the sofa, they could see that they now had a lot of space in the middle of their room."
+    },
+    {
+     "k": 19,
+     "text": "Then, Noah remembered that his brother Sammy had a big table in his living room for playing board games and told Steve about it."
+    },
+    {
+     "k": 20,
+     "text": "Steve and Noah both really enjoyed playing board games."
+    },
+    {
+     "k": 21,
+     "text": "So, Steve replied to Noah, “(e) I think putting a table in the middle of our room would be great for drinking tea as well as playing board games!”"
+    },
+    {
+     "k": 22,
+     "text": "Both Noah and Steve agreed and decided to go shopping for a table."
+    }
+   ],
+   "choices": [
+    "(B) － (D) － (C)",
+    "(C) － (B) － (D)",
+    "(C) － (D) － (B)",
+    "(D) － (B) － (C)",
+    "(D) － (C) － (B)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2306#44",
+   "no": 44,
+   "type_id": "X-REFER",
+   "stem": "밑줄 친 (a)～(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) It was the first day of the semester."
+    },
+    {
+     "k": 1,
+     "text": "Looking around his shared dorm room, Noah thought that it looked exactly like every other dorm room at the university, and he became disappointed."
+    },
+    {
+     "k": 2,
+     "text": "His roommate Steve noticed it and asked what was wrong."
+    },
+    {
+     "k": 3,
+     "text": "Noah answered quietly that he thought their room was totally boring."
+    },
+    {
+     "k": 4,
+     "text": "(a) He wished the space felt a bit more like their space."
+    },
+    {
+     "k": 5,
+     "text": "Steve agreed and suggested that they could start personalizing the room like Noah wanted, the next day."
+    },
+    {
+     "k": 6,
+     "text": "(B) As they walked through a furniture store, Steve found a pretty yellow table."
+    },
+    {
+     "k": 7,
+     "text": "Since he knew that yellow was Noah’s favorite color, Steve asked (b) him what he thought about buying that table."
+    },
+    {
+     "k": 8,
+     "text": "Noah was happy about the yellow table and said it would make their room more unique."
+    },
+    {
+     "k": 9,
+     "text": "Delighted, Noah added, “Well, yesterday our room was just like any other place at this school."
+    },
+    {
+     "k": 10,
+     "text": "But after today, (c) I really feel like it’ll be our place.”"
+    },
+    {
+     "k": 11,
+     "text": "Now, they both knew that the place would provide them with energy and refreshment."
+    },
+    {
+     "k": 12,
+     "text": "(C) Noah hardly slept that night making plans for the room."
+    },
+    {
+     "k": 13,
+     "text": "After Steve woke up, they started to rearrange the furniture."
+    },
+    {
+     "k": 14,
+     "text": "All of the chairs and the sofa in their room were facing the TV."
+    },
+    {
+     "k": 15,
+     "text": "Noah mentioned to Steve that most of their visitors usually just sat and watched TV instead of chatting."
+    },
+    {
+     "k": 16,
+     "text": "In response to (d) his idea, Steve suggested, “How about we put the sofa over there by the wall so it will be easier to have conversations?”"
+    },
+    {
+     "k": 17,
+     "text": "Noah agreed, and they moved it by the wall."
+    },
+    {
+     "k": 18,
+     "text": "(D) After changing the place of the sofa, they could see that they now had a lot of space in the middle of their room."
+    },
+    {
+     "k": 19,
+     "text": "Then, Noah remembered that his brother Sammy had a big table in his living room for playing board games and told Steve about it."
+    },
+    {
+     "k": 20,
+     "text": "Steve and Noah both really enjoyed playing board games."
+    },
+    {
+     "k": 21,
+     "text": "So, Steve replied to Noah, “(e) I think putting a table in the middle of our room would be great for drinking tea as well as playing board games!”"
+    },
+    {
+     "k": 22,
+     "text": "Both Noah and Steve agreed and decided to go shopping for a table."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2306#45",
+   "no": 45,
+   "type_id": "X-FACT",
+   "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) It was the first day of the semester."
+    },
+    {
+     "k": 1,
+     "text": "Looking around his shared dorm room, Noah thought that it looked exactly like every other dorm room at the university, and he became disappointed."
+    },
+    {
+     "k": 2,
+     "text": "His roommate Steve noticed it and asked what was wrong."
+    },
+    {
+     "k": 3,
+     "text": "Noah answered quietly that he thought their room was totally boring."
+    },
+    {
+     "k": 4,
+     "text": "(a) He wished the space felt a bit more like their space."
+    },
+    {
+     "k": 5,
+     "text": "Steve agreed and suggested that they could start personalizing the room like Noah wanted, the next day."
+    },
+    {
+     "k": 6,
+     "text": "(B) As they walked through a furniture store, Steve found a pretty yellow table."
+    },
+    {
+     "k": 7,
+     "text": "Since he knew that yellow was Noah’s favorite color, Steve asked (b) him what he thought about buying that table."
+    },
+    {
+     "k": 8,
+     "text": "Noah was happy about the yellow table and said it would make their room more unique."
+    },
+    {
+     "k": 9,
+     "text": "Delighted, Noah added, “Well, yesterday our room was just like any other place at this school."
+    },
+    {
+     "k": 10,
+     "text": "But after today, (c) I really feel like it’ll be our place.”"
+    },
+    {
+     "k": 11,
+     "text": "Now, they both knew that the place would provide them with energy and refreshment."
+    },
+    {
+     "k": 12,
+     "text": "(C) Noah hardly slept that night making plans for the room."
+    },
+    {
+     "k": 13,
+     "text": "After Steve woke up, they started to rearrange the furniture."
+    },
+    {
+     "k": 14,
+     "text": "All of the chairs and the sofa in their room were facing the TV."
+    },
+    {
+     "k": 15,
+     "text": "Noah mentioned to Steve that most of their visitors usually just sat and watched TV instead of chatting."
+    },
+    {
+     "k": 16,
+     "text": "In response to (d) his idea, Steve suggested, “How about we put the sofa over there by the wall so it will be easier to have conversations?”"
+    },
+    {
+     "k": 17,
+     "text": "Noah agreed, and they moved it by the wall."
+    },
+    {
+     "k": 18,
+     "text": "(D) After changing the place of the sofa, they could see that they now had a lot of space in the middle of their room."
+    },
+    {
+     "k": 19,
+     "text": "Then, Noah remembered that his brother Sammy had a big table in his living room for playing board games and told Steve about it."
+    },
+    {
+     "k": 20,
+     "text": "Steve and Noah both really enjoyed playing board games."
+    },
+    {
+     "k": 21,
+     "text": "So, Steve replied to Noah, “(e) I think putting a table in the middle of our room would be great for drinking tea as well as playing board games!”"
+    },
+    {
+     "k": 22,
+     "text": "Both Noah and Steve agreed and decided to go shopping for a table."
+    }
+   ],
+   "choices": [
+    "Noah는 학기 첫날 자신의 기숙사 방을 둘러보고 실망했다.",
+    "Noah는 노란색 탁자가 자신들의 방을 더 독특하게 만들 것이라고 말했다.",
+    "Noah는 Steve가 잠든 사이에 가구를 다시 배치했다.",
+    "Noah는 Sammy의 거실에 커다란 탁자가 있던 것을 떠올렸다.",
+    "Noah와 Steve 둘 다 보드게임 하는 것을 즐겼다."
+   ],
+   "answer": 3
+  }
+ ]
+}

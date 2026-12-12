@@ -1,0 +1,137 @@
+{
+ "M2306#18": {
+  "anchor_k": 4,
+  "marker": "Please",
+  "signal": "판단·요청 표현"
+ },
+ "M2306#19": {
+  "anchor_k": 2,
+  "marker": "because",
+  "signal": "연결어"
+ },
+ "M2306#20": {
+  "anchor_k": 4,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "M2306#21": {
+  "anchor_k": 5,
+  "marker": "no",
+  "signal": "부정어"
+ },
+ "M2306#22": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "M2306#23": {
+  "anchor_k": 3,
+  "marker": "However",
+  "signal": "대조·전환"
+ },
+ "M2306#24": {
+  "anchor_k": 4,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "M2306#25": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2306#26": {
+  "anchor_k": 4,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2306#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2306#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2306#29": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2306#30": {
+  "anchor_k": 5,
+  "marker": "However",
+  "signal": "대조·전환"
+ },
+ "M2306#31": {
+  "anchor_k": 3,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "M2306#32": {
+  "anchor_k": 2,
+  "marker": "Instead",
+  "signal": "대조·전환"
+ },
+ "M2306#33": {
+  "anchor_k": 3,
+  "marker": "no",
+  "signal": "부정어"
+ },
+ "M2306#34": {
+  "anchor_k": 4,
+  "marker": "n't",
+  "signal": "부정어"
+ },
+ "M2306#35": {
+  "anchor_k": 3,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "M2306#36": {
+  "anchor_k": 7,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "M2306#37": {
+  "anchor_k": 4,
+  "marker": "n't",
+  "signal": "부정어"
+ },
+ "M2306#38": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "M2306#39": {
+  "anchor_k": 6,
+  "marker": "so",
+  "signal": "연결어"
+ },
+ "M2306#40": {
+  "anchor_k": 1,
+  "marker": "for example",
+  "signal": "연결어"
+ },
+ "M2306#42": {
+  "anchor_k": 8,
+  "marker": "But",
+  "signal": "대조·전환"
+ },
+ "M2306#43": {
+  "anchor_k": 18,
+  "marker": "the",
+  "signal": "지시어"
+ },
+ "M2306#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "M2306#45": {
+  "anchor_k": 13,
+  "marker": "",
+  "signal": "없음"
+ }
+}

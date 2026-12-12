@@ -1,0 +1,103 @@
+{
+  "id": "2019#25",
+  "chart_title": "Top Ten Origin Countries of International Students (School Years 1979-1980 and 2016-2017)",
+  "chart_type": "table(2)",
+  "unit": "Number of students",
+  "chart_text": "Top Ten Origin Countries of International Students (School Years 1979-1980 and 2016-2017)\n(unit: Number of students)\nCategory | School Year 1979-1980: Country | School Year 1979-1980: Number | School Year 2016-2017: Country | School Year 2016-2017: Number\n1 | Iran | 51000 | China | 351000\n2 | Taiwan | 18000 | India | 186000\n3 | Nigeria | 16000 | South Korea | 59000\n4 | Canada | 15000 | Saudi Arabia | 53000\n5 | Japan | 12000 | Canada | 27000\n6 | Hong Kong | 10000 | Vietnam | 22000\n7 | Venezuela | 10000 | Taiwan | 22000\n8 | Saudi Arabia | 10000 | Japan | 19000\n9 | India | 9000 | Mexico | 17000\n10 | Thailand | 7000 | Brazil | 13000\nOther countries | Other countries | 129000 | Other countries | 311000\nTotal | Total | 286000 | Total | 1079000\nNote: Detail may not add to total shown because of rounding. 범주는 표의 행 순서(= 순위).",
+  "categories": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "Other countries",
+    "Total"
+  ],
+  "series": [
+    {
+      "name": "School Year 1979-1980: Country",
+      "values": [
+        "Iran",
+        "Taiwan",
+        "Nigeria",
+        "Canada",
+        "Japan",
+        "Hong Kong",
+        "Venezuela",
+        "Saudi Arabia",
+        "India",
+        "Thailand",
+        "Other countries",
+        "Total"
+      ]
+    },
+    {
+      "name": "School Year 1979-1980: Number",
+      "values": [
+        51000,
+        18000,
+        16000,
+        15000,
+        12000,
+        10000,
+        10000,
+        10000,
+        9000,
+        7000,
+        129000,
+        286000
+      ]
+    },
+    {
+      "name": "School Year 2016-2017: Country",
+      "values": [
+        "China",
+        "India",
+        "South Korea",
+        "Saudi Arabia",
+        "Canada",
+        "Vietnam",
+        "Taiwan",
+        "Japan",
+        "Mexico",
+        "Brazil",
+        "Other countries",
+        "Total"
+      ]
+    },
+    {
+      "name": "School Year 2016-2017: Number",
+      "values": [
+        351000,
+        186000,
+        59000,
+        53000,
+        27000,
+        22000,
+        22000,
+        19000,
+        17000,
+        13000,
+        311000,
+        1079000
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: Detail may not add to total shown because of rounding. 범주는 표의 행 순서(= 순위).",
+  "method": "vector-text",
+  "embed": "vector",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

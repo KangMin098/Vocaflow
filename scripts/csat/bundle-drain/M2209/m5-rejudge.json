@@ -1,0 +1,47 @@
+{
+  "exam": "M2209",
+  "mode": "light-rejudge",
+  "sampled": [
+    "M2209#22",
+    "M2209#26",
+    "M2209#34"
+  ],
+  "scores": {
+    "M2209#22": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "끝=takeaway.line 정상. pause 「부정어로 말한 문장」 경미 — 기록만"
+    },
+    "M2209#26": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    },
+    "M2209#34": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    }
+  },
+  "means": {
+    "deliver": 17,
+    "transfer": 4
+  },
+  "pass": true,
+  "failing_fragments": []
+}

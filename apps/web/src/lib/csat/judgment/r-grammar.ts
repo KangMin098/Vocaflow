@@ -6,6 +6,12 @@
 // 선지 위치는 DB choices 문자열이 아니라 units 텍스트의 ①~⑤ 기호 위치로 찾는다.
 // (choices 는 밑줄 구간이 아니라 ①부터 다음 기호까지 잘린 긴 문자열로 저장된 결함이 있다 — choiceDefects 가 기록한다.)
 import type { EvidenceUnit, JudgmentItem, RevealData } from './types'
+import { getCriteria } from '../method/ledger'
+
+// 성분 표시 누락 경고의 방법 문장 — 원장(R-GRAMMAR) method · conditions 에서 읽는다.
+const GRAMMAR = getCriteria('R-GRAMMAR')
+const GAP_STEP = GRAMMAR?.method.find((m) => m.say === '빈 자리 찾기')?.step ?? null
+const AGREE_COND = GRAMMAR?.conditions.find((c) => c.when.includes('동사 수')) ?? null
 
 export const CIRCLED = ['①', '②', '③', '④', '⑤'] as const
 
@@ -207,10 +213,10 @@ export function warningsOf(m: Mark, st: MarkState): Warning[] {
     if (firstV > 0 && !otherSubj) out.push({ id: 'initial-ing', text: `문두 「${first}」를 수식(분사구문)으로 묶었는데, 정동사 앞에 다른 주어를 표시하지 않았다. 그러면 -ing 가 주어(동명사)일 수 있다 — 문두 -ing 를 분사구문으로 단정하는 실패 조건.` })
   }
   if ((st.need === 'rel-gap' || st.need === 'rel-complete') && !entries.some(([i, r]) => i > m.at && (r === 'S' || r === 'V'))) {
-    out.push({ id: 'no-structure', text: '관계사 낱말 하나만으로는 완전/불완전을 말할 수 없다. 기호 뒤 절의 주어·정동사를 먼저 표시해 성분을 센다.' })
+    out.push({ id: 'no-structure', text: `기호 뒤 절의 주어·정동사를 표시하지 않았다.${GAP_STEP ? ` ${GAP_STEP}` : ''}` })
   }
   if (st.need === 'finite-verb' && subj.length === 0) {
-    out.push({ id: 'no-subject', text: '수 일치는 주어를 정해야 판단된다. 이 동사의 주어 낱말을 먼저 표시한다.' })
+    out.push({ id: 'no-subject', text: `이 동사의 주어 낱말을 표시하지 않았다.${AGREE_COND ? ` ${AGREE_COND.when} — ${AGREE_COND.then}` : ''}` })
   }
   return out
 }

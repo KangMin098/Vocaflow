@@ -18,6 +18,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { baselineShare } from './trap-atlas'
+import { lureName, OTHER_BRANCH } from './method/lure-names'
 
 /** 한 함정에 대해 말하려면 이만큼은 만나야 한다. */
 export const MIN_SEEN = 3
@@ -57,7 +58,9 @@ export interface MyAttempt {
  */
 export function summarizeMyTraps(attempts: MyAttempt[]): MyTrapSummary {
   const by = new Map<string, { seen: number; missed: number }>()
-  for (const a of attempts) {
+  for (const a0 of attempts) {
+    // 기록의 옛 함정 이름은 원장 오답 갈래로 읽는다(함정 이름 한 벌)
+    const a = { ...a0, answer_trap: lureName(a0.answer_trap, OTHER_BRANCH) as string }
     const e = by.get(a.answer_trap) ?? { seen: 0, missed: 0 }
     e.seen += 1
     if (!a.is_correct) e.missed += 1

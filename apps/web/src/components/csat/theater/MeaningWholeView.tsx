@@ -18,6 +18,7 @@ import { wholeNarration } from '@/lib/csat/meaning-support/narration'
 
 import styles from './theater.module.css'
 import type { useMeaningNarration } from './useMeaningNarration'
+import { lureBranchOf } from '@/lib/csat/method/lure-names'
 
 /** 명제가 가리키는 원문 문장 번호(앵커 → 문장) */
 function sentencesOfProp(view: MeaningSupportView, p: MsProposition): number[] {
@@ -205,7 +206,7 @@ export function MeaningBoundaryView({ view, onTrace }: { view: MeaningSupportVie
             {stretched.map((u) => (
               <li key={u.id}>
                 <button type="button" className={styles.msInline} onClick={() => onTrace(u.id, null, 'boundary')}>「{u.misunderstanding!.alteredKo}」</button>
-                <span className={styles.quiet}> — {FACET_LABEL[u.misunderstanding!.lostFacet]}이(가) 바뀐다. {u.misunderstanding!.whyWrongKo}</span>
+                <span className={styles.quiet}> — {lureBranchOf('facet', u.misunderstanding!.lostFacet) ?? FACET_LABEL[u.misunderstanding!.lostFacet]} — {u.misunderstanding!.whyWrongKo}</span>
               </li>
             ))}
             {limits.map((l, i) => (<li key={`l${i}`} className={styles.quiet}>이 설명이 다루지 않는 것 · {l}</li>))}

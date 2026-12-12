@@ -28,7 +28,8 @@ describe('buildChecks — 검수된 관계로만 과제를 만든다', () => {
   it('바뀐 성분 과제: 라벨표 안의 라벨만 정답이 되고 보기 넷은 같은 표에서 · 정답 포함 · 중복 없음', () => {
     const lure = buildChecks(base).find((c) => c.kind === 'lure')
     if (!lure || lure.kind !== 'lure') throw new Error('lure check missing')
-    expect(['부분 사실', '반대 진술']).toContain(lure.correct)
+    // 옛 라벨(부분 사실 · 반대 진술)은 원장 오답 갈래로 읽힌다(함정 이름 한 벌)
+    expect(['부분을 전체로 올리기', '방향·극성 뒤집기']).toContain(lure.correct)
     expect(lure.options).toHaveLength(4)
     expect(new Set(lure.options).size).toBe(4)
     expect(lure.options).toContain(lure.correct)

@@ -23,8 +23,9 @@ afterEach(() => {
 })
 
 describe('item-v1 noStamp', () => {
-  it('함정 이름이 빈 다섯 문항에만 켜진다', () => {
-    for (const id of itemFlowIds()) expect(itemV1Of(id)?.noStamp === true, id).toBe(NO_STAMP.includes(id))
+  // 다른 회차도 분석본 오답에 함정 이름이 빈 문항은 noStamp 를 켠다(8a38aace4 · 화법 회차) — 정본 2026 안에서만 정확히 다섯
+  it('2026 에서는 함정 이름이 빈 다섯 문항에만 켜진다', () => {
+    for (const id of itemFlowIds().filter((x) => x.startsWith('2026#'))) expect(itemV1Of(id)?.noStamp === true, id).toBe(NO_STAMP.includes(id))
   })
 
   it('흐름 정의 · 공개 뒤 자료가 noStamp 를 싣고 화면에 찍을 함정 이름이 비워진다', () => {
@@ -43,7 +44,8 @@ describe('item-v1 noStamp', () => {
     expect(itemFlowDef(flow)?.noStamp).toBeUndefined()
     const r = itemRevealOf(getBundle(flow)!, other)!
     expect(r.noStamp).toBeUndefined()
-    expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({ '1': '반대 진술' })
+    // 도장 이름은 원장 오답 갈래 한 벌로 찍힌다
+    expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({ '1': '방향·극성 뒤집기' })
   })
 
   it('도장 없는 문항의 오답 조각은 함정 이름도 「함정」도 말하지 않는다', () => {

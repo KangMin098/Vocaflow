@@ -1,0 +1,307 @@
+{
+  "name": "../bundle-drain/fast/2021",
+  "items": [
+    {
+      "id": "2021#25",
+      "type_id": "R-CHART",
+      "gold": true,
+      "bind": {
+        "analysis_id": "9f5d3e8b-e4bb-4604-ac61-1abd9d4d852a",
+        "version": 5,
+        "passage_sha": "5cb78d45fbf9"
+      },
+      "takeaway": {
+        "core": "선지는 도표 값을 비교 · 순위로 말한다.",
+        "method": "범주와 단위를 확인하고 직접 계산한다."
+      },
+      "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The graph above shows the online shares of retail sales for each of six countries in 2012 and in 2019."
+        },
+        {
+          "k": 1,
+          "text": "The online share of retail sales refers to the percentage of retail sales conducted online in a given country."
+        },
+        {
+          "k": 2,
+          "text": "① For each country, its online share of retail sales in 2019 was larger than that in 2012."
+        },
+        {
+          "k": 3,
+          "text": "② Among the six countries, the UK owned the largest online share of retail sales with 19.7% in 2019."
+        },
+        {
+          "k": 4,
+          "text": "③ In 2019, the U.S. had the second largest online share of retail sales with 16.5%."
+        },
+        {
+          "k": 5,
+          "text": "④ In 2012, the online share of retail sales in the Netherlands was larger than that in France, whereas the reverse was true in 2019."
+        },
+        {
+          "k": 6,
+          "text": "⑤ In the case of Spain and Italy, the online share of retail sales in each country was less than 5.0% both in 2012 and in 2019."
+        }
+      ],
+      "choices": [
+        "For each country, its online share of retail sales in 2019 was larger than that in 2012.",
+        "Among the six countries, the UK owned the largest online share of retail sales with 19.7% in 2019.",
+        "In 2019, the U.S. had the second largest online share of retail sales with 16.5%.",
+        "In 2012, the online share of retail sales in the Netherlands was larger than that in France, whereas the reverse was true in 2019.",
+        "In the case of Spain and Italy, the online share of retail sales in each country was less than 5.0% both in 2012 and in 2019."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          7
+        ],
+        "quote": "In the case of Spain and Italy, the online share of retail sales in each country was less than 5.0% both in 2012 and in 2019.",
+        "reasoning": "[7] 은 Spain 2012 · Spain 2019 · Italy 2012 · Italy 2019 네 칸 모두가 5.0% 미만이라는 주장이다. 도표에서 Spain 2019 막대는 5.4% 로 5.0 을 넘으므로 네 칸 중 하나가 조건을 깨고, 진술 전체가 거짓이 된다."
+      },
+      "design_intent": "Spain 의 2012 값은 2.0% 로 5.0% 미만이지만 2019 값은 5.4% 로 5.0% 를 넘는다. 출제자는 [7] 에 두 나라 × 두 해 네 칸을 한 문장에 묶고, 그중 한 칸(Spain 2019)만 경계값 5.0 을 살짝 넘게 두어, 낮아 보이는 막대 무리를 한꺼번에 「5 미만」으로 처리하는지를 가른다.",
+      "choice_analysis": [
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "'less than 5.0% both in 2012 and in 2019' 는 네 칸 전부에 걸린 조건인데, Spain 2019 막대가 5.4% 다. 나머지 세 칸(Spain 2012 2.0%, Italy 2012 1.5%, Italy 2019 3.7%)은 5.0 미만이라 맞지만, 한 칸이 경계를 넘으므로 'both' 조건이 깨진다.",
+          "confirmed_at": {
+            "note": "원본 도표 확인 — 2021_3교시_영어영역_짝.pdf 4쪽, 읽은 값(2012/2019 %): UK 10.6/19.7, U.S. 9.7/16.5, Netherlands 5.7/9.9, France 5.4/10.9, Spain 2.0/5.4, Italy 1.5/3.7",
+            "sentence_index": [
+              7
+            ]
+          }
+        },
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "[3] 은 For each country 라 여섯 쌍을 모두 본다 — 10.6→19.7, 9.7→16.5, 5.7→9.9, 5.4→10.9, 2.0→5.4, 1.5→3.7 로 여섯 나라 모두 2019 가 크다. 맞는 진술이다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "[4] 의 the largest 는 2019 회색 막대 중 최대를 묻는다. UK 19.7% 가 U.S. 16.5% 등 다른 다섯 나라보다 크고 수치 19.7 도 막대 위 값과 같아 맞는 진술이다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "[5] 의 second largest 는 2019 값 순위 2위를 뜻한다. 19.7(UK) 다음이 U.S. 16.5 이고 그다음 France 10.9 이므로 순위와 수치 모두 맞다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "[6] 은 두 해의 대소 역전을 주장한다. 2012 에 Netherlands 5.7 > France 5.4, 2019 에 Netherlands 9.9 < France 10.9 로 실제로 뒤집혔으므로 the reverse was true 가 맞다."
+        }
+      ]
+    },
+    {
+      "id": "2021#26",
+      "type_id": "R-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "e5b3b82e-2f42-47de-8762-4cf903331f4a",
+        "version": 5,
+        "passage_sha": "0c91686aa61a"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "Frank Hyneman Knight에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Frank Hyneman Knight was one of the most influential economists of the twentieth century."
+        },
+        {
+          "k": 1,
+          "text": "After obtaining his Ph.D. in 1916 at Cornell University, Knight taught at Cornell, the University of Iowa, and the University of Chicago."
+        },
+        {
+          "k": 2,
+          "text": "Knight spent most of his career at the University of Chicago."
+        },
+        {
+          "k": 3,
+          "text": "Some of his students at Chicago later received the Nobel Prize."
+        },
+        {
+          "k": 4,
+          "text": "Knight is known as the author of the book Risk, Uncertainty and Profit, a study of the role of the entrepreneur in economic life."
+        },
+        {
+          "k": 5,
+          "text": "He also wrote a brief introduction to economics entitled The Economic Organization, which became a classic of microeconomic theory."
+        },
+        {
+          "k": 6,
+          "text": "But Knight was much more than an economist; he was also a social philosopher."
+        },
+        {
+          "k": 7,
+          "text": "Later in his career, Knight developed his theories of freedom, democracy, and ethics."
+        },
+        {
+          "k": 8,
+          "text": "After retiring in 1952, Knight remained active in teaching and writing."
+        }
+      ],
+      "choices": [
+        "20세기의 가장 영향력 있는 경제학자들 중 한 명이었다.",
+        "경력의 대부분을 University of Chicago에서 보냈다.",
+        "그의 학생들 중 몇 명은 나중에 노벨상을 받았다.",
+        "Risk, Uncertainty and Profit의 저자로 알려져 있다.",
+        "은퇴 후에는 가르치는 일은 하지 않고 글 쓰는 일에 전념했다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          9
+        ],
+        "quote": "After retiring in 1952, Knight remained active in teaching and writing.",
+        "reasoning": "[9]는 은퇴 뒤에도 teaching 과 writing 두 가지 모두에서 활발했다고 쓴다. 선지는 그중 teaching 을 하지 않았다고 하므로 지문과 어긋난다."
+      },
+      "design_intent": "[9]의 시점(After retiring)과 writing 은 선지에 살리고, teaching 항만 「하지 않고」로 지웠다. 병렬 두 항 중 한 항만 부정해 반쯤 맞는 진술로 만든 설계다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              1
+            ]
+          },
+          "how_to_reject": "[1] 'one of the most influential economists of the twentieth century' 가 '20세기의 가장 영향력 있는 경제학자들 중 한 명' 과 대응한다. 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              3
+            ]
+          },
+          "how_to_reject": "[3] 'spent most of his career at the University of Chicago' 가 '경력의 대부분을 University of Chicago에서 보냈다' 와 대응한다. [2]에 여러 대학이 나열되지만 most 는 [3]이 Chicago 로 한정한다. 일치하므로 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              4
+            ]
+          },
+          "how_to_reject": "[4] 'Some of his students at Chicago later received the Nobel Prize' 에서 상을 받은 주체는 Knight 가 아니라 his students 이고, 선지도 '그의 학생들 중 몇 명' 을 주체로 썼다. 주체가 맞아 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              5
+            ]
+          },
+          "how_to_reject": "[5] 'Knight is known as the author of the book Risk, Uncertainty and Profit' 이 'Risk, Uncertainty and Profit의 저자로 알려져 있다' 와 대응한다. 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "[9]의 'After retiring in 1952' 는 선지의 '은퇴 후에는' 과, 'writing' 은 '글 쓰는 일' 과 맞지만, 'remained active in teaching' 은 선지의 '가르치는 일은 하지 않고' 와 반대다. 병렬 두 항 중 한 항의 극성만 바뀌었다.",
+          "confirmed_at": {
+            "note": "[9] 한 문장에서 바뀐 성분이 확정된다",
+            "sentence_index": [
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2021#27",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "5a5c036a-7397-47c9-aace-cf6223f7679f",
+        "version": 5,
+        "passage_sha": "1dd35cac8ea1"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "City of Sittka Public Bike Sharing Service에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "City of Sittka Public Bike Sharing Service Are you planning to explore the city?"
+        },
+        {
+          "k": 1,
+          "text": "This is the eco-friendly way to do it!"
+        },
+        {
+          "k": 2,
+          "text": "Rent ∙ Register anywhere via our easy app. ∙ Payment can be made only by credit card."
+        },
+        {
+          "k": 3,
+          "text": "Fee ∙ Free for the first 30 minutes ∙ One dollar per additional 30 minutes Use ∙ Choose a bike and scan the QR code on the bike. ∙ Helmets are not provided."
+        },
+        {
+          "k": 4,
+          "text": "Return ∙ Return the bike to the Green Zone shown on the app. ∙ Complete the return by pressing the OK button on the bike."
+        }
+      ],
+      "choices": [
+        "신용 카드 결제만 가능하다.",
+        "처음 30분은 무료이다.",
+        "자전거의 QR 코드를 스캔해서 이용한다.",
+        "헬멧이 제공된다.",
+        "자전거의 OK 버튼을 눌러서 반납을 완료한다."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          4
+        ],
+        "quote": "Helmets are not provided.",
+        "reasoning": "are not provided 가 헬멧 제공을 부정한다. 선지 ④의 「헬멧이 제공된다」는 대상·행위가 같고 극성만 반대다."
+      },
+      "design_intent": "Use 항목의 Helmets are not provided 에서 대상(헬멧)과 행위(제공)는 선지에 그대로 두고 not 하나만 지웠다. 자전거 대여 서비스라면 헬멧이 있을 것이라는 기대를 미끼로 쓴 설계다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장 Payment can be made only by credit card 의 only by credit card 가 「신용 카드 결제만」과 only=만까지 대응한다. 맞는 진술이다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장 Fee 항목 Free for the first 30 minutes 가 「처음 30분은 무료」와 일치한다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장 Use 항목 Choose a bike and scan the QR code on the bike 가 「QR 코드를 스캔해서 이용한다」와 대응한다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "근거의 'not provided' 가 선지 「헬멧이 제공된다」의 「제공된다」와 극성이 반대이고 'Helmets' 는 「헬멧」과 같다. 바뀐 성분은 부정어 not 하나다.",
+          "confirmed_at": {
+            "note": "4번 문장 Use 항목 둘째 줄.",
+            "sentence_index": [
+              4
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "5번 문장 Complete the return by pressing the OK button on the bike 가 「OK 버튼을 눌러서 반납을 완료한다」와 대응한다."
+        }
+      ]
+    }
+  ]
+}

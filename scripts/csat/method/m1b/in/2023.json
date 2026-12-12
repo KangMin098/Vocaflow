@@ -1,0 +1,1609 @@
+{
+ "exam": "2023",
+ "items": [
+  {
+   "id": "2023#18",
+   "no": 18,
+   "type_id": "R-PURPOSE",
+   "stem": "다음 글의 목적으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "To whom it may concern, My name is Michael Brown."
+    },
+    {
+     "k": 1,
+     "text": "I have been a bird-watcher since childhood."
+    },
+    {
+     "k": 2,
+     "text": "I have always enjoyed watching birds in my yard and identifying them by sight and sound."
+    },
+    {
+     "k": 3,
+     "text": "Yesterday, I happened to read an article about your club."
+    },
+    {
+     "k": 4,
+     "text": "I was surprised and excited to find out about a community of passionate bird-watchers who travel annually to go birding."
+    },
+    {
+     "k": 5,
+     "text": "I would love to join your club, but your website appears to be under construction."
+    },
+    {
+     "k": 6,
+     "text": "I could not find any information except for this contact email address."
+    },
+    {
+     "k": 7,
+     "text": "I would like to know how to sign up for the club."
+    },
+    {
+     "k": 8,
+     "text": "I look forward to your reply."
+    },
+    {
+     "k": 9,
+     "text": "Sincerely, Michael Brown"
+    }
+   ],
+   "choices": [
+    "조류 관찰 클럽에 가입하는 방법을 문의하려고",
+    "조류 관찰 시 주의해야 할 사항을 전달하려고",
+    "조류 관찰 협회의 새로운 규정을 확인하려고",
+    "조류 관찰과 관련된 웹 사이트를 소개하려고",
+    "조류 관찰 시 필요한 장비를 알아보려고"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2023#19",
+   "no": 19,
+   "type_id": "R-MOOD",
+   "stem": "다음 글에 드러난 Jamie의 심경 변화로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Putting all of her energy into her last steps of the running race, Jamie crossed the finish line."
+    },
+    {
+     "k": 1,
+     "text": "To her disappointment, she had failed to beat her personal best time, again."
+    },
+    {
+     "k": 2,
+     "text": "Jamie had pushed herself for months to finally break her record, but it was all for nothing."
+    },
+    {
+     "k": 3,
+     "text": "Recognizing how she felt about her failure, Ken, her teammate, approached her and said, “Jamie, even though you didn’t set a personal best time today, your performances have improved dramatically."
+    },
+    {
+     "k": 4,
+     "text": "Your running skills have progressed so much!"
+    },
+    {
+     "k": 5,
+     "text": "You’ll definitely break your personal best time in the next race!”"
+    },
+    {
+     "k": 6,
+     "text": "After hearing his comments, she felt confident about herself."
+    },
+    {
+     "k": 7,
+     "text": "Jamie, now motivated to keep pushing for her goal, replied with a smile."
+    },
+    {
+     "k": 8,
+     "text": "“You’re right!"
+    },
+    {
+     "k": 9,
+     "text": "Next race, I’ll beat my best time for sure!”"
+    }
+   ],
+   "choices": [
+    "indifferent → regretful",
+    "pleased → bored",
+    "frustrated → encouraged",
+    "nervous → fearful",
+    "calm → excited"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2023#20",
+   "no": 20,
+   "type_id": "R-CLAIM",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "At every step in our journey through life we encounter junctions with many different pathways leading into the distance."
+    },
+    {
+     "k": 1,
+     "text": "Each choice involves uncertainty about which path will get you to your destination."
+    },
+    {
+     "k": 2,
+     "text": "Trusting our intuition to make the choice often ends up with us making a suboptimal choice."
+    },
+    {
+     "k": 3,
+     "text": "Turning the uncertainty into numbers has proved a potent way of analyzing the paths and finding the shortcut to your destination."
+    },
+    {
+     "k": 4,
+     "text": "The mathematical theory of probability hasn’t eliminated risk, but it allows us to manage that risk more effectively."
+    },
+    {
+     "k": 5,
+     "text": "The strategy is to analyze all the possible scenarios that the future holds and then to see what proportion of them lead to success or failure."
+    },
+    {
+     "k": 6,
+     "text": "This gives you a much better map of the future on which to base your decisions about which path to choose."
+    }
+   ],
+   "choices": [
+    "성공적인 삶을 위해 미래에 대한 구체적인 계획을 세워야 한다.",
+    "중요한 결정을 내릴 때에는 자신의 직관에 따라 판단해야 한다.",
+    "더 나은 선택을 위해 성공 가능성을 확률적으로 분석해야 한다.",
+    "빠른 목표 달성을 위해 지름길로 가고자 할 때 신중해야 한다.",
+    "인생의 여정에서 선택에 따른 결과를 스스로 책임져야 한다."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2023#21",
+   "no": 21,
+   "type_id": "R-IMPLY",
+   "stem": "밑줄 친 make oneself public to oneself가 다음 글에서 의미 하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Coming of age in the 18th and 19th centuries, the personal diary became a centerpiece in the construction of a modern subjectivity, at the heart of which is the application of reason and critique to the understanding of world and self, which allowed the creation of a new kind of knowledge."
+    },
+    {
+     "k": 1,
+     "text": "Diaries were central media through which enlightened and free subjects could be constructed."
+    },
+    {
+     "k": 2,
+     "text": "They provided a space where one could write daily about her whereabouts, feelings, and thoughts."
+    },
+    {
+     "k": 3,
+     "text": "Over time and with rereading, disparate entries, events, and happenstances could be rendered into insights and narratives about the self, and allowed for the formation of subjectivity."
+    },
+    {
+     "k": 4,
+     "text": "It is in that context that the idea of “the self [as] both made and explored with words” emerges."
+    },
+    {
+     "k": 5,
+     "text": "Diaries were personal and private; one would write for oneself, or, in Habermas’s formulation, one would make oneself public to oneself."
+    },
+    {
+     "k": 6,
+     "text": "By making the self public in a private sphere, the self also became an object for self-inspection and self-critique."
+    }
+   ],
+   "choices": [
+    "use writing as a means of reflecting on oneself",
+    "build one’s identity by reading others’ diaries",
+    "exchange feedback in the process of writing",
+    "create an alternate ego to present to others",
+    "develop topics for writing about selfhood"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2023#22",
+   "no": 22,
+   "type_id": "R-GIST",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Urban delivery vehicles can be adapted to better suit the density of urban distribution, which often involves smaller vehicles such as vans, including bicycles."
+    },
+    {
+     "k": 1,
+     "text": "The latter have the potential to become a preferred ‘last-mile’ vehicle, particularly in high-density and congested areas."
+    },
+    {
+     "k": 2,
+     "text": "In locations where bicycle use is high, such as the Netherlands, delivery bicycles are also used to carry personal cargo (e.g. groceries)."
+    },
+    {
+     "k": 3,
+     "text": "Due to their low acquisition and maintenance costs, cargo bicycles convey much potential in developed and developing countries alike, such as the becak (a three-wheeled bicycle) in Indonesia."
+    },
+    {
+     "k": 4,
+     "text": "Services using electrically assisted delivery tricycles have been successfully implemented in France and are gradually being adopted across Europe for services as varied as parcel and catering deliveries."
+    },
+    {
+     "k": 5,
+     "text": "Using bicycles as cargo vehicles is particularly encouraged when combined with policies that restrict motor vehicle access to specific areas of a city, such as downtown or commercial districts, or with the extension of dedicated bike lanes."
+    }
+   ],
+   "choices": [
+    "도시에서 자전거는 효율적인 배송 수단으로 사용될 수 있다.",
+    "자전거는 출퇴근 시간을 줄이기 위한 대안으로 선호되고 있다.",
+    "자전거는 배송 수단으로의 경제적 장단점을 모두 가질 수 있다.",
+    "수요자의 요구에 부합하는 다양한 용도의 자전거가 개발되고 있다.",
+    "세계 각국에서는 전기 자전거 사용을 장려하는 정책을 추진하고 있다."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2023#23",
+   "no": 23,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "An important advantage of disclosure, as opposed to more aggressive forms of regulation, is its flexibility and respect for the operation of free markets."
+    },
+    {
+     "k": 1,
+     "text": "Regulatory mandates are blunt swords; they tend to neglect diversity and may have serious unintended adverse effects."
+    },
+    {
+     "k": 2,
+     "text": "For example, energy efficiency requirements for appliances may produce goods that work less well or that have characteristics that consumers do not want."
+    },
+    {
+     "k": 3,
+     "text": "Information provision, by contrast, respects freedom of choice."
+    },
+    {
+     "k": 4,
+     "text": "If automobile manufacturers are required to measure and publicize the safety characteristics of cars, potential car purchasers can trade safety concerns against other attributes, such as price and styling."
+    },
+    {
+     "k": 5,
+     "text": "If restaurant customers are informed of the calories in their meals, those who want to lose weight can make use of the information, leaving those who are unconcerned about calories unaffected."
+    },
+    {
+     "k": 6,
+     "text": "Disclosure does not interfere with, and should even promote, the autonomy (and quality) of individual decision-making."
+    }
+   ],
+   "choices": [
+    "steps to make public information accessible to customers",
+    "benefits of publicizing information to ensure free choices",
+    "strategies for companies to increase profits in a free market",
+    "necessities of identifying and analyzing current industry trends",
+    "effects of diversified markets on reasonable customer choices"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2023#24",
+   "no": 24,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Different parts of the brain’s visual system get information on a need-to-know basis."
+    },
+    {
+     "k": 1,
+     "text": "Cells that help your hand muscles reach out to an object need to know the size and location of the object, but they don’t need to know about color."
+    },
+    {
+     "k": 2,
+     "text": "They need to know a little about shape, but not in great detail."
+    },
+    {
+     "k": 3,
+     "text": "Cells that help you recognize people’s faces need to be extremely sensitive to details of shape, but they can pay less attention to location."
+    },
+    {
+     "k": 4,
+     "text": "It is natural to assume that anyone who sees an object sees everything about it ― the shape, color, location, and movement."
+    },
+    {
+     "k": 5,
+     "text": "However, one part of your brain sees its shape, another sees color, another detects location, and another perceives movement."
+    },
+    {
+     "k": 6,
+     "text": "Consequently, after localized brain damage, it is possible to see certain aspects of an object and not others."
+    },
+    {
+     "k": 7,
+     "text": "Centuries ago, people found it difficult to imagine how someone could see an object without seeing what color it is."
+    },
+    {
+     "k": 8,
+     "text": "Even today, you might find it surprising to learn about people who see an object without seeing where it is, or see it without seeing whether it is moving."
+    }
+   ],
+   "choices": [
+    "Visual Systems Never Betray Our Trust!",
+    "Secret Missions of Color-Sensitive Brain Cells",
+    "Blind Spots: What Is Still Unknown About the Brain",
+    "Why Brain Cells Exemplify Nature’s Recovery Process",
+    "Separate and Independent: Brain Cells’ Visual Perceptions"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2023#25",
+   "no": 25,
+   "type_id": "R-CHART",
+   "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The above graph shows the percentages of Americans’ preferred type of place to live by age group, based on a 2020 survey."
+    },
+    {
+     "k": 1,
+     "text": "① In each of the three age groups, Town/Rural Area was the most preferred type of place to live."
+    },
+    {
+     "k": 2,
+     "text": "② In the 18-34 year-olds group, the percentage of those who preferred Big/Small City was higher than that of those who preferred Suburb of Big/Small City."
+    },
+    {
+     "k": 3,
+     "text": "③ In the 35-54 year-olds group, the percentage of those who preferred Suburb of Big/Small City exceeded that of those who preferred Big/Small City."
+    },
+    {
+     "k": 4,
+     "text": "④ In the 55 year-olds and older group, the percentage of those who chose Big/Small City among the three preferred types of place to live was the lowest."
+    },
+    {
+     "k": 5,
+     "text": "⑤ Each percentage of the three preferred types of place to live was higher than 20% across the three age groups."
+    }
+   ],
+   "choices": [
+    "In each of the three age groups, Town/Rural Area was the most preferred type of place to live.",
+    "In the 18-34 year-olds group, the percentage of those who preferred Big/Small City was higher than that of those who preferred Suburb of Big/Small City.",
+    "In the 35-54 year-olds group, the percentage of those who preferred Suburb of Big/Small City exceeded that of those who preferred Big/Small City.",
+    "In the 55 year-olds and older group, the percentage of those who chose Big/Small City among the three preferred types of place to live was the lowest.",
+    "Each percentage of the three preferred types of place to live was higher than 20% across the three age groups."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2023#26",
+   "no": 26,
+   "type_id": "R-FACT",
+   "stem": "Niklas Luhmann에 관한 다음 글의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Niklas Luhmann, a renowned sociologist of the twentieth century, was born in Lüneburg, Germany in 1927."
+    },
+    {
+     "k": 1,
+     "text": "After World War II, he studied law at the University of Freiburg until 1949."
+    },
+    {
+     "k": 2,
+     "text": "Early in his career, he worked for the State of Lower Saxony, where he was in charge of educational reform."
+    },
+    {
+     "k": 3,
+     "text": "In 1960—1961, Luhmann had the chance to study sociology at Harvard University, where he was influenced by Talcott Parsons, one of the most famous social system theorists."
+    },
+    {
+     "k": 4,
+     "text": "Later, Luhmann developed his own social system theory."
+    },
+    {
+     "k": 5,
+     "text": "In 1968, he became a professor of sociology at the University of Bielefeld."
+    },
+    {
+     "k": 6,
+     "text": "He researched a variety of subjects, including mass media and law."
+    },
+    {
+     "k": 7,
+     "text": "Although his books are known to be difficult to translate, they have in fact been widely translated into other languages."
+    }
+   ],
+   "choices": [
+    "제2차 세계 대전 이후에 법을 공부했다.",
+    "State of Lower Saxony에서 교육 개혁을 담당했다.",
+    "Harvard University에 있을 때 Talcott Parsons의 영향을 받았다.",
+    "다양한 주제에 관해 연구했다.",
+    "그의 책은 번역하기가 쉽다고 알려져 있다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2023#27",
+   "no": 27,
+   "type_id": "R-NOTICE",
+   "stem": "다음 Renovation Notice의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Renovation Notice At the Natural Jade Resort, we are continually improving our facilities to better serve our guests."
+    },
+    {
+     "k": 1,
+     "text": "Therefore, we will be renovating some areas of the resort, according to the schedule below."
+    },
+    {
+     "k": 2,
+     "text": "Renovation Period: November 21 to December 18, 2022 ∙ Renovations will take place every day from 9:00 a.m. to 5:00 p.m."
+    },
+    {
+     "k": 3,
+     "text": "Areas to be Closed: Gym and indoor swimming pool Further Information ∙ All outdoor leisure activities will be available as usual. ∙ Guests will receive a 15% discount for all meals in the restaurant. ∙ Guests may use the tennis courts for free."
+    },
+    {
+     "k": 4,
+     "text": "We will take all possible measures to minimize noise and any other inconvenience."
+    },
+    {
+     "k": 5,
+     "text": "We sincerely appreciate your understanding."
+    }
+   ],
+   "choices": [
+    "보수 공사는 2022년 11월 21일에 시작된다.",
+    "보수 공사는 주말에만 진행될 것이다.",
+    "체육관과 실내 수영장은 폐쇄될 것이다.",
+    "모든 야외 레저 활동은 평소와 같이 가능할 것이다.",
+    "손님은 무료로 테니스장을 이용할 수 있다."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2023#28",
+   "no": 28,
+   "type_id": "R-NOTICE",
+   "stem": "2022 Valestown Recycles Poster Contest에 관한 다음 안내문의 내용과 일치하는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "2022 Valestown Recycles Poster Contest Join this year’s Valestown Recycles Poster Contest and show off your artistic talent!"
+    },
+    {
+     "k": 1,
+     "text": "Guidelines 󰠂 Participation is only for high school students in Valestown. 󰠂 Participants should use the theme of “Recycling for the Future.”"
+    },
+    {
+     "k": 2,
+     "text": "Submission Format 󰠂 File type: PDF only 󰠂 Maximum file size: 40MB Judging Criteria 󰠂 Use of theme 󰠂 Creativity 󰠂 Artistic skill Details 󰠂 Submissions are limited to one poster per person. 󰠂 Submissions should be uploaded to the website by 6 p.m., December 19. 󰠂 Winners will be announced on the website on December 28."
+    },
+    {
+     "k": 3,
+     "text": "For more information, please visit www.vtco.org."
+    }
+   ],
+   "choices": [
+    "Valestown의 모든 학생들이 참여할 수 있다.",
+    "참가자는 포스터의 주제 선정에 제약을 받지 않는다.",
+    "출품할 파일 양식은 자유롭게 선택 가능하다.",
+    "심사 기준에 창의성이 포함된다.",
+    "1인당 출품할 수 있는 포스터의 수에는 제한이 없다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2023#29",
+   "no": 29,
+   "type_id": "R-GRAMMAR",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Trends constantly suggest new opportunities for individuals to restage themselves, representing occasions for change."
+    },
+    {
+     "k": 1,
+     "text": "To understand how trends can ultimately give individuals power and freedom, one must first discuss fashion’s importance as a basis for change."
+    },
+    {
+     "k": 2,
+     "text": "The most common explanation offered by my informants as to why fashion is so appealing is ① that it constitutes a kind of theatrical costumery."
+    },
+    {
+     "k": 3,
+     "text": "Clothes are part of how people present ② them to the world, and fashion locates them in the present, relative to what is happening in society and to fashion’s own history."
+    },
+    {
+     "k": 4,
+     "text": "As a form of expression, fashion contains a host of ambiguities, enabling individuals to recreate the meanings ③ associated with specific pieces of clothing."
+    },
+    {
+     "k": 5,
+     "text": "Fashion is among the simplest and cheapest methods of self-expression: clothes can be ④ inexpensively purchased while making it easy to convey notions of wealth, intellectual stature, relaxation or environmental consciousness, even if none of these is true."
+    },
+    {
+     "k": 6,
+     "text": "Fashion can also strengthen agency in various ways, ⑤ opening up space for action."
+    }
+   ],
+   "choices": [
+    "that it constitutes a kind of theatrical costumery. Clothes are part of how people present",
+    "them to the world, and fashion locates them in the present, relative to what is happening in society and to fashion’s own history. As a form of expression, fashion contains a host of ambiguities, enabling individuals to recreate the meanings",
+    "associated with specific pieces of clothing. Fashion is among the simplest and cheapest methods of self-expression: clothes can be",
+    "inexpensively purchased while making it easy to convey notions of wealth, intellectual stature, relaxation or environmental consciousness, even if none of these is true. Fashion can also strengthen agency in various ways",
+    "opening up space for action. * stature:"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2023#30",
+   "no": 30,
+   "type_id": "R-VOCAB",
+   "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Everywhere we turn we hear about almighty “cyberspace”!"
+    },
+    {
+     "k": 1,
+     "text": "The hype promises that we will leave our boring lives, put on goggles and body suits, and enter some metallic, three-dimensional, multimedia otherworld."
+    },
+    {
+     "k": 2,
+     "text": "When the Industrial Revolution arrived with its great innovation, the motor, we didn’t leave our world to go to some ① remote motorspace!"
+    },
+    {
+     "k": 3,
+     "text": "On the contrary, we brought the motors into our lives, as automobiles, refrigerators, drill presses, and pencil sharpeners."
+    },
+    {
+     "k": 4,
+     "text": "This ② absorption has been so complete that we refer to all these tools with names that declare their usage, not their “motorness.”"
+    },
+    {
+     "k": 5,
+     "text": "These innovations led to a major socioeconomic movement precisely because they entered and ③ affected profoundly our everyday lives."
+    },
+    {
+     "k": 6,
+     "text": "People have not changed fundamentally in thousands of years."
+    },
+    {
+     "k": 7,
+     "text": "Technology changes constantly."
+    },
+    {
+     "k": 8,
+     "text": "It’s the one that must ④ adapt to us."
+    },
+    {
+     "k": 9,
+     "text": "That’s exactly what will happen with information technology and its devices under human-centric computing."
+    },
+    {
+     "k": 10,
+     "text": "The longer we continue to believe that computers will take us to a magical new world, the longer we will ⑤ maintain their natural fusion with our lives, the hallmark of every major movement that aspires to be called a socioeconomic revolution."
+    }
+   ],
+   "choices": [
+    "remote motorspace! On the contrary, we brought the motors into our lives, as automobiles, refrigerators, drill presses, and pencil sharpeners. This",
+    "absorption has been so complete that we refer to all these tools with names that declare their usage, not their “motorness.” These innovations led to a major socioeconomic movement precisely because they entered and",
+    "affected profoundly our everyday lives. People have not changed fundamentally in thousands of years. Technology changes constantly. It’s the one that must",
+    "adapt to us. That’s exactly what will happen with information technology and its devices under human-centric computing. The longer we continue to believe that computers will take us to a magical new world, the longer we will",
+    "maintain their natural fusion with our lives, the hallmark of every major movement that aspires to be called a socioeconomic revolution. * hype: 과대광고 ** hallmark: 특징 5"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2023#31",
+   "no": 31,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "There is something deeply paradoxical about the professional status of sports journalism, especially in the medium of print."
+    },
+    {
+     "k": 1,
+     "text": "In discharging their usual responsibilities of description and commentary, reporters’ accounts of sports events are eagerly consulted by sports fans, while in their broader journalistic role of covering sport in its many forms, sports journalists are among the most visible of all contemporary writers."
+    },
+    {
+     "k": 2,
+     "text": "The ruminations of the elite class of ‘celebrity’ sports journalists are much sought after by the major newspapers, their lucrative contracts being the envy of colleagues in other ‘disciplines’ of journalism."
+    },
+    {
+     "k": 3,
+     "text": "Yet sports journalists do not have a standing in their profession that corresponds to the size of their readerships or of their pay packets, with the old saying (now reaching the status of cliché) that sport is the ‘toy department of the news media’ still readily to hand as a dismissal of the worth of what sports journalists do."
+    },
+    {
+     "k": 4,
+     "text": "This reluctance to take sports journalism seriously produces the paradoxical outcome that sports newspaper writers are much read but little ______ ."
+    }
+   ],
+   "choices": [
+    "paid",
+    "admired",
+    "censored",
+    "challenged",
+    "discussed"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2023#32",
+   "no": 32,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "People have always wanted to be around other people and to learn from them."
+    },
+    {
+     "k": 1,
+     "text": "Cities have long been dynamos of social possibility, foundries of art, music, and fashion."
+    },
+    {
+     "k": 2,
+     "text": "Slang, or, if you prefer, “lexical innovation,” has always started in cities ― an outgrowth of all those different people so frequently exposed to one another."
+    },
+    {
+     "k": 3,
+     "text": "It spreads outward, in a manner not unlike trans-missible disease, which itself typically “takes off” in cities."
+    },
+    {
+     "k": 4,
+     "text": "If, as the noted linguist Leonard Bloomfield argued, the way a person talks is a “composite result of what he has heard before,” then language innovation would happen where the most people heard and talked to the most other people."
+    },
+    {
+     "k": 5,
+     "text": "Cities drive taste change because they ______ , who not surprisingly are often the creative people cities seem to attract."
+    },
+    {
+     "k": 6,
+     "text": "Media, ever more global, ever more far-reaching, spread language faster to more people."
+    }
+   ],
+   "choices": [
+    "provide rich source materials for artists",
+    "offer the greatest exposure to other people",
+    "cause cultural conflicts among users of slang",
+    "present ideal research environments to linguists",
+    "reduce the social mobility of ambitious outsiders"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2023#33",
+   "no": 33,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The entrance to a honeybee colony, often referred to as the dancefloor, is a market place for information about the state of the colony and the environment outside the hive."
+    },
+    {
+     "k": 1,
+     "text": "Studying interactions on the dancefloor provides us with a number of illustrative examples of how individuals changing their own behavior in response to local information ______ ."
+    },
+    {
+     "k": 2,
+     "text": "For example, upon returning to their hive honeybees that have collected water search out a receiver bee to unload their water to within the hive."
+    },
+    {
+     "k": 3,
+     "text": "If this search time is short then the returning bee is more likely to perform a waggle dance to recruit others to the water source."
+    },
+    {
+     "k": 4,
+     "text": "Conversely, if this search time is long then the bee is more likely to give up collecting water."
+    },
+    {
+     "k": 5,
+     "text": "Since receiver bees will only accept water if they require it, either for themselves or to pass on to other bees and brood, this unloading time is correlated with the colony’s overall need of water."
+    },
+    {
+     "k": 6,
+     "text": "Thus the individual water forager’s response to unloading time (up or down) regulates water collection in response to the colony’s need."
+    }
+   ],
+   "choices": [
+    "allow the colony to regulate its workforce",
+    "search for water sources by measuring distance",
+    "decrease the colony’s workload when necessary",
+    "divide tasks according to their respective talents",
+    "train workers to acquire basic communication patterns"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2023#34",
+   "no": 34,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "We understand that the segregation of our consciousness into present, past, and future is both a fiction and an oddly self-referential framework; your present was part of your mother’s future, and your children’s past will be in part your present."
+    },
+    {
+     "k": 1,
+     "text": "Nothing is generally wrong with structuring our consciousness of time in this conventional manner, and it often works well enough."
+    },
+    {
+     "k": 2,
+     "text": "In the case of climate change, however, the sharp division of time into past, present, and future has been desperately misleading and has, most importantly, hidden from view the extent of the responsibility of those of us alive now."
+    },
+    {
+     "k": 3,
+     "text": "The narrowing of our consciousness of time smooths the way to divorcing ourselves from responsibility for developments in the past and the future with which our lives are in fact deeply intertwined."
+    },
+    {
+     "k": 4,
+     "text": "In the climate case, it is not that ______ ."
+    },
+    {
+     "k": 5,
+     "text": "It is that the realities are obscured from view by the partitioning of time, and so questions of responsibility toward the past and future do not arise naturally."
+    }
+   ],
+   "choices": [
+    "all our efforts prove to be effective and are thus encouraged",
+    "sufficient scientific evidence has been provided to us",
+    "future concerns are more urgent than present needs",
+    "our ancestors maintained a different frame of time",
+    "we face the facts but then deny our responsibility"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2023#35",
+   "no": 35,
+   "type_id": "R-IRRELEVANT",
+   "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Actors, singers, politicians and countless others recognise the power of the human voice as a means of communication beyond the simple decoding of the words that are used."
+    },
+    {
+     "k": 1,
+     "text": "Learning to control your voice and use it for different purposes is, therefore, one of the most important skills to develop as an early career teacher."
+    },
+    {
+     "k": 2,
+     "text": "① The more confidently you give instructions, the higher the chance of a positive class response."
+    },
+    {
+     "k": 3,
+     "text": "② There are times when being able to project your voice loudly will be very useful when working in school, and knowing that you can cut through a noisy classroom, dinner hall or playground is a great skill to have."
+    },
+    {
+     "k": 4,
+     "text": "③ In order to address serious noise issues in school, students, parents and teachers should search for a solution together."
+    },
+    {
+     "k": 5,
+     "text": "④ However, I would always advise that you use your loudest voice incredibly sparingly and avoid shouting as much as possible."
+    },
+    {
+     "k": 6,
+     "text": "⑤ A quiet, authoritative and measured tone has so much more impact than slightly panicked shouting."
+    }
+   ],
+   "choices": [
+    "The more confidently you give instructions, the higher the chance of a positive class response.",
+    "There are times when being able to project your voice loudly will be very useful when working in school, and knowing that you can cut through a noisy classroom, dinner hall or playground is a great skill to have.",
+    "In order to address serious noise issues in school, students, parents and teachers should search for a solution together.",
+    "However, I would always advise that you use your loudest voice incredibly sparingly and avoid shouting as much as possible.",
+    "A quiet, authoritative and measured tone has so much more impact than slightly panicked shouting."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2023#36",
+   "no": 36,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "A fascinating species of water flea exhibits a kind of flexibility that evolutionary biologists call adaptive plasticity."
+    },
+    {
+     "k": 1,
+     "text": "(A) That’s a clever trick, because producing spines and a helmet is costly, in terms of energy, and conserving energy is essential for an organism’s ability to survive and reproduce."
+    },
+    {
+     "k": 2,
+     "text": "The water flea only expends the energy needed to produce spines and a helmet when it needs to."
+    },
+    {
+     "k": 3,
+     "text": "(B) If the baby water flea is developing into an adult in water that includes the chemical signatures of creatures that prey on water fleas, it develops a helmet and spines to defend itself against predators."
+    },
+    {
+     "k": 4,
+     "text": "If the water around it doesn’t include the chemical signatures of predators, the water flea doesn’t develop these protective devices."
+    },
+    {
+     "k": 5,
+     "text": "(C) So it may well be that this plasticity is an adaptation: a trait that came to exist in a species because it contributed to reproductive fitness."
+    },
+    {
+     "k": 6,
+     "text": "There are many cases, across many species, of adaptive plasticity."
+    },
+    {
+     "k": 7,
+     "text": "Plasticity is conducive to fitness if there is sufficient variation in the environment."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2023#37",
+   "no": 37,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The most commonly known form of results-based pricing is a practice called contingency pricing, used by lawyers."
+    },
+    {
+     "k": 1,
+     "text": "(A) Therefore, only an outcome in the client’s favor is compensated."
+    },
+    {
+     "k": 2,
+     "text": "From the client’s point of view, the pricing makes sense in part because most clients in these cases are unfamiliar with and possibly intimidated by law firms."
+    },
+    {
+     "k": 3,
+     "text": "Their biggest fears are high fees for a case that may take years to settle."
+    },
+    {
+     "k": 4,
+     "text": "(B) By using contingency pricing, clients are ensured that they pay no fees until they receive a settlement."
+    },
+    {
+     "k": 5,
+     "text": "In these and other instances of contingency pricing, the economic value of the service is hard to determine before the service, and providers develop a price that allows them to share the risks and rewards of delivering value to the buyer."
+    },
+    {
+     "k": 6,
+     "text": "(C) Contingency pricing is the major way that personal injury and certain consumer cases are billed."
+    },
+    {
+     "k": 7,
+     "text": "In this approach, lawyers do not receive fees or payment until the case is settled, when they are paid a percentage of the money that the client receives."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2023#38",
+   "no": 38,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "There’s a reason for that: traditionally, park designers attempted to create such a feeling by planting tall trees at park boundaries, building stone walls, and constructing other means of partition."
+    },
+    {
+     "k": 1,
+     "text": "Parks take the shape demanded by the cultural concerns of their time."
+    },
+    {
+     "k": 2,
+     "text": "Once parks are in place, they are no inert stage ― their purposes and meanings are made and remade by planners and by park users."
+    },
+    {
+     "k": 3,
+     "text": "Moments of park creation are particularly telling, however, for they reveal and actualize ideas about nature and its relationship to urban society."
+    },
+    {
+     "k": 4,
+     "text": "( ① ) Indeed, what distinguishes a park from the broader category of public space is the representation of nature that parks are meant to embody."
+    },
+    {
+     "k": 5,
+     "text": "( ② ) Public spaces include parks, concrete plazas, sidewalks, even indoor atriums."
+    },
+    {
+     "k": 6,
+     "text": "( ③ ) Parks typically have trees, grass, and other plants as their central features."
+    },
+    {
+     "k": 7,
+     "text": "( ④ ) When entering a city park, people often imagine a sharp separation from streets, cars, and buildings."
+    },
+    {
+     "k": 8,
+     "text": "( ⑤ ) What’s behind this idea is not only landscape architects’ desire to design aesthetically suggestive park spaces, but a much longer history of Western thought that envisions cities and nature as antithetical spaces and oppositional forces."
+    }
+   ],
+   "choices": [
+    "①",
+    "②",
+    "③",
+    "④",
+    "⑤"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2023#39",
+   "no": 39,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "It may be easier to reach an agreement when settlement terms don’t have to be implemented until months in the future."
+    },
+    {
+     "k": 1,
+     "text": "Negotiators should try to find ways to slice a large issue into smaller pieces, known as using salami tactics."
+    },
+    {
+     "k": 2,
+     "text": "( ① ) Issues that can be expressed in quantitative, measurable units are easy to slice."
+    },
+    {
+     "k": 3,
+     "text": "( ② ) For example, compensation demands can be divided into cents-per-hour increments or lease rates can be quoted as dollars per square foot."
+    },
+    {
+     "k": 4,
+     "text": "( ③ ) When working to fractionate issues of principle or precedent, parties may use the time horizon (when the principle goes into effect or how long it will last) as a way to fractionate the issue."
+    },
+    {
+     "k": 5,
+     "text": "( ④ ) Another approach is to vary the number of ways that the principle may be applied."
+    },
+    {
+     "k": 6,
+     "text": "( ⑤ ) For example, a company may devise a family emergency leave plan that allows employees the opportunity to be away from the company for a period of no longer than three hours, and no more than once a month, for illness in the employee’s immediate family."
+    }
+   ],
+   "choices": [
+    ") Issues that can be expressed in quantitative, measurable units are easy to slice. (",
+    ") For example, compensation demands can be divided into cents-per-hour increments or lease rates can be quoted as dollars per square foot. (",
+    ") When working to fractionate issues of principle or precedent, parties may use the time horizon (when the principle goes into effect or how long it will last) as a way to fractionate the issue. (",
+    ") Another approach is to vary the number of ways that the principle may be applied. (",
+    ") For example, a company may devise a family emergency leave plan that allows employees the opportunity to be away from the company for a period of no longer than three hours, and no more than once a month, for illness in the employee’s immediate family. [3 점] * increment: 증가 ** fractionate: 세분하다"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2023#40",
+   "no": 40,
+   "type_id": "R-SUMMARY",
+   "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "“Craftsmanship” may suggest a way of life that declined with the arrival of industrial society ― but this is misleading."
+    },
+    {
+     "k": 1,
+     "text": "Craftsmanship names an enduring, basic human impulse, the desire to do a job well for its own sake."
+    },
+    {
+     "k": 2,
+     "text": "Craftsmanship cuts a far wider swath than skilled manual labor; it serves the computer programmer, the doctor, and the artist; parenting improves when it is practiced as a skilled craft, as does citizenship."
+    },
+    {
+     "k": 3,
+     "text": "In all these domains, craftsmanship focuses on objective standards, on the thing in itself."
+    },
+    {
+     "k": 4,
+     "text": "Social and economic conditions, however, often stand in the way of the craftsman’s discipline and commitment: schools may fail to provide the tools to do good work, and workplaces may not truly value the aspiration for quality."
+    },
+    {
+     "k": 5,
+     "text": "And though craftsmanship can reward an individual with a sense of pride in work, this reward is not simple."
+    },
+    {
+     "k": 6,
+     "text": "The craftsman often faces conflicting objective standards of excellence; the desire to do something well for its own sake can be weakened by competitive pressure, by frustration, or by obsession."
+    },
+    {
+     "k": 7,
+     "text": "Craftsmanship, a human desire that has (A) ______ over time in diverse contexts, often encounters factors that (B) ______ its full development."
+    }
+   ],
+   "choices": [
+    "persisted … limit",
+    "persisted … cultivate",
+    "evolved … accelerate",
+    "diminished … shape",
+    "diminished … restrict"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2023#41",
+   "no": 41,
+   "type_id": "X-TITLE",
+   "stem": "윗글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "There is evidence that even very simple algorithms can outperform expert judgement on simple prediction problems."
+    },
+    {
+     "k": 1,
+     "text": "For example, algorithms have proved more (a) accurate than humans in predicting whether a prisoner released on parole will go on to commit another crime, or in predicting whether a potential candidate will perform well in a job in future."
+    },
+    {
+     "k": 2,
+     "text": "In over 100 studies across many different domains, half of all cases show simple formulas make (b) better significant predictions than human experts, and the remainder (except a very small handful), show a tie between the two."
+    },
+    {
+     "k": 3,
+     "text": "When there are a lot of different factors involved and a situation is very uncertain, simple formulas can win out by focusing on the most important factors and being consistent, while human judgement is too easily influenced by particularly salient and perhaps (c) irrelevant considerations."
+    },
+    {
+     "k": 4,
+     "text": "A similar idea is supported by further evidence that ‘checklists’ can improve the quality of expert decisions in a range of domains by ensuring that important steps or considerations aren’t missed when people are feeling (d) relaxed."
+    },
+    {
+     "k": 5,
+     "text": "For example, treating patients in intensive care can require hundreds of small actions per day, and one small error could cost a life."
+    },
+    {
+     "k": 6,
+     "text": "Using checklists to ensure that no crucial steps are missed has proved to be remarkably (e) effective in a range of medical contexts, from preventing live infections to reducing pneumonia."
+    }
+   ],
+   "choices": [
+    "The Power of Simple Formulas in Decision Making",
+    "Always Prioritise: Tips for Managing Big Data",
+    "Algorithms’ Mistakes: The Myth of Simplicity",
+    "Be Prepared! Make a Checklist Just in Case",
+    "How Human Judgement Beats Algorithms"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2023#42",
+   "no": 42,
+   "type_id": "X-VOCAB",
+   "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "There is evidence that even very simple algorithms can outperform expert judgement on simple prediction problems."
+    },
+    {
+     "k": 1,
+     "text": "For example, algorithms have proved more (a) accurate than humans in predicting whether a prisoner released on parole will go on to commit another crime, or in predicting whether a potential candidate will perform well in a job in future."
+    },
+    {
+     "k": 2,
+     "text": "In over 100 studies across many different domains, half of all cases show simple formulas make (b) better significant predictions than human experts, and the remainder (except a very small handful), show a tie between the two."
+    },
+    {
+     "k": 3,
+     "text": "When there are a lot of different factors involved and a situation is very uncertain, simple formulas can win out by focusing on the most important factors and being consistent, while human judgement is too easily influenced by particularly salient and perhaps (c) irrelevant considerations."
+    },
+    {
+     "k": 4,
+     "text": "A similar idea is supported by further evidence that ‘checklists’ can improve the quality of expert decisions in a range of domains by ensuring that important steps or considerations aren’t missed when people are feeling (d) relaxed."
+    },
+    {
+     "k": 5,
+     "text": "For example, treating patients in intensive care can require hundreds of small actions per day, and one small error could cost a life."
+    },
+    {
+     "k": 6,
+     "text": "Using checklists to ensure that no crucial steps are missed has proved to be remarkably (e) effective in a range of medical contexts, from preventing live infections to reducing pneumonia."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2023#43",
+   "no": 43,
+   "type_id": "X-ORDER",
+   "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) “Hailey, be careful!”"
+    },
+    {
+     "k": 1,
+     "text": "Camila yelled uneasily, watching her sister carrying a huge cake to the table."
+    },
+    {
+     "k": 2,
+     "text": "“Don’t worry, Camila,” Hailey responded, smiling."
+    },
+    {
+     "k": 3,
+     "text": "Camila relaxed only when Hailey had safely placed the cake on the party table."
+    },
+    {
+     "k": 4,
+     "text": "“Dad will be here shortly."
+    },
+    {
+     "k": 5,
+     "text": "What gift did (a) you buy for his birthday?”"
+    },
+    {
+     "k": 6,
+     "text": "Camila asked out of interest."
+    },
+    {
+     "k": 7,
+     "text": "“Dad will be surprised to find out what it is!”"
+    },
+    {
+     "k": 8,
+     "text": "Hailey answered with a wink."
+    },
+    {
+     "k": 9,
+     "text": "(B) “Dad, these glasses can help correct your red-green color blindness,” said Hailey."
+    },
+    {
+     "k": 10,
+     "text": "He slowly put them on, and stared at the birthday presents on the table."
+    },
+    {
+     "k": 11,
+     "text": "Seeing vivid red and green colors for the first time ever, he started to cry."
+    },
+    {
+     "k": 12,
+     "text": "“Incredible!"
+    },
+    {
+     "k": 13,
+     "text": "Look at those wonderful colors!”"
+    },
+    {
+     "k": 14,
+     "text": "He shouted in amazement."
+    },
+    {
+     "k": 15,
+     "text": "Hailey told him in tears, “Dad, I’m glad you can now finally enjoy the true beauty of rainbows and roses."
+    },
+    {
+     "k": 16,
+     "text": "Red represents love and green represents health."
+    },
+    {
+     "k": 17,
+     "text": "You deserve both.”"
+    },
+    {
+     "k": 18,
+     "text": "Camila nodded, seeing how happy (b) her gift of the glasses had made their dad."
+    },
+    {
+     "k": 19,
+     "text": "(C) “Happy birthday!"
+    },
+    {
+     "k": 20,
+     "text": "You’re fifty today, Dad."
+    },
+    {
+     "k": 21,
+     "text": "We love you!”"
+    },
+    {
+     "k": 22,
+     "text": "Camila said before (c) her sister handed him a small parcel."
+    },
+    {
+     "k": 23,
+     "text": "When he opened it, he discovered a pair of glasses inside."
+    },
+    {
+     "k": 24,
+     "text": "“Hailey, Dad doesn’t have eyesight problems,” Camila said, puzzled."
+    },
+    {
+     "k": 25,
+     "text": "“Actually Camila, I recently found out he has long been suffering from color blindness."
+    },
+    {
+     "k": 26,
+     "text": "He’s kept it a secret so as not to worry us,” Hailey explained."
+    },
+    {
+     "k": 27,
+     "text": "(D) “I bet (d) you bought a wallet or a watch for him,” Camila said."
+    },
+    {
+     "k": 28,
+     "text": "In reply, Hailey answered, “No. I bought something much more personal."
+    },
+    {
+     "k": 29,
+     "text": "By the way, there’s something (e) you should know about Dad...”"
+    },
+    {
+     "k": 30,
+     "text": "They were suddenly interrupted by the doorbell ringing."
+    },
+    {
+     "k": 31,
+     "text": "It was their dad and they were overjoyed to see him."
+    },
+    {
+     "k": 32,
+     "text": "“My lovely ladies, thank you for inviting me to your place for my birthday.”"
+    },
+    {
+     "k": 33,
+     "text": "He walked in joyfully, hugging his daughters."
+    },
+    {
+     "k": 34,
+     "text": "They all walked into the dining room, where he was greeted with a rainbow-colored birthday cake and fifty red roses."
+    }
+   ],
+   "choices": [
+    "(B) － (D) － (C)",
+    "(C) － (B) － (D)",
+    "(C) － (D) － (B)",
+    "(D) － (B) － (C)",
+    "(D) － (C) － (B)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2023#44",
+   "no": 44,
+   "type_id": "X-REFER",
+   "stem": "밑줄 친 (a)～(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) “Hailey, be careful!”"
+    },
+    {
+     "k": 1,
+     "text": "Camila yelled uneasily, watching her sister carrying a huge cake to the table."
+    },
+    {
+     "k": 2,
+     "text": "“Don’t worry, Camila,” Hailey responded, smiling."
+    },
+    {
+     "k": 3,
+     "text": "Camila relaxed only when Hailey had safely placed the cake on the party table."
+    },
+    {
+     "k": 4,
+     "text": "“Dad will be here shortly."
+    },
+    {
+     "k": 5,
+     "text": "What gift did (a) you buy for his birthday?”"
+    },
+    {
+     "k": 6,
+     "text": "Camila asked out of interest."
+    },
+    {
+     "k": 7,
+     "text": "“Dad will be surprised to find out what it is!”"
+    },
+    {
+     "k": 8,
+     "text": "Hailey answered with a wink."
+    },
+    {
+     "k": 9,
+     "text": "(B) “Dad, these glasses can help correct your red-green color blindness,” said Hailey."
+    },
+    {
+     "k": 10,
+     "text": "He slowly put them on, and stared at the birthday presents on the table."
+    },
+    {
+     "k": 11,
+     "text": "Seeing vivid red and green colors for the first time ever, he started to cry."
+    },
+    {
+     "k": 12,
+     "text": "“Incredible!"
+    },
+    {
+     "k": 13,
+     "text": "Look at those wonderful colors!”"
+    },
+    {
+     "k": 14,
+     "text": "He shouted in amazement."
+    },
+    {
+     "k": 15,
+     "text": "Hailey told him in tears, “Dad, I’m glad you can now finally enjoy the true beauty of rainbows and roses."
+    },
+    {
+     "k": 16,
+     "text": "Red represents love and green represents health."
+    },
+    {
+     "k": 17,
+     "text": "You deserve both.”"
+    },
+    {
+     "k": 18,
+     "text": "Camila nodded, seeing how happy (b) her gift of the glasses had made their dad."
+    },
+    {
+     "k": 19,
+     "text": "(C) “Happy birthday!"
+    },
+    {
+     "k": 20,
+     "text": "You’re fifty today, Dad."
+    },
+    {
+     "k": 21,
+     "text": "We love you!”"
+    },
+    {
+     "k": 22,
+     "text": "Camila said before (c) her sister handed him a small parcel."
+    },
+    {
+     "k": 23,
+     "text": "When he opened it, he discovered a pair of glasses inside."
+    },
+    {
+     "k": 24,
+     "text": "“Hailey, Dad doesn’t have eyesight problems,” Camila said, puzzled."
+    },
+    {
+     "k": 25,
+     "text": "“Actually Camila, I recently found out he has long been suffering from color blindness."
+    },
+    {
+     "k": 26,
+     "text": "He’s kept it a secret so as not to worry us,” Hailey explained."
+    },
+    {
+     "k": 27,
+     "text": "(D) “I bet (d) you bought a wallet or a watch for him,” Camila said."
+    },
+    {
+     "k": 28,
+     "text": "In reply, Hailey answered, “No. I bought something much more personal."
+    },
+    {
+     "k": 29,
+     "text": "By the way, there’s something (e) you should know about Dad...”"
+    },
+    {
+     "k": 30,
+     "text": "They were suddenly interrupted by the doorbell ringing."
+    },
+    {
+     "k": 31,
+     "text": "It was their dad and they were overjoyed to see him."
+    },
+    {
+     "k": 32,
+     "text": "“My lovely ladies, thank you for inviting me to your place for my birthday.”"
+    },
+    {
+     "k": 33,
+     "text": "He walked in joyfully, hugging his daughters."
+    },
+    {
+     "k": 34,
+     "text": "They all walked into the dining room, where he was greeted with a rainbow-colored birthday cake and fifty red roses."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2023#45",
+   "no": 45,
+   "type_id": "X-FACT",
+   "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) “Hailey, be careful!”"
+    },
+    {
+     "k": 1,
+     "text": "Camila yelled uneasily, watching her sister carrying a huge cake to the table."
+    },
+    {
+     "k": 2,
+     "text": "“Don’t worry, Camila,” Hailey responded, smiling."
+    },
+    {
+     "k": 3,
+     "text": "Camila relaxed only when Hailey had safely placed the cake on the party table."
+    },
+    {
+     "k": 4,
+     "text": "“Dad will be here shortly."
+    },
+    {
+     "k": 5,
+     "text": "What gift did (a) you buy for his birthday?”"
+    },
+    {
+     "k": 6,
+     "text": "Camila asked out of interest."
+    },
+    {
+     "k": 7,
+     "text": "“Dad will be surprised to find out what it is!”"
+    },
+    {
+     "k": 8,
+     "text": "Hailey answered with a wink."
+    },
+    {
+     "k": 9,
+     "text": "(B) “Dad, these glasses can help correct your red-green color blindness,” said Hailey."
+    },
+    {
+     "k": 10,
+     "text": "He slowly put them on, and stared at the birthday presents on the table."
+    },
+    {
+     "k": 11,
+     "text": "Seeing vivid red and green colors for the first time ever, he started to cry."
+    },
+    {
+     "k": 12,
+     "text": "“Incredible!"
+    },
+    {
+     "k": 13,
+     "text": "Look at those wonderful colors!”"
+    },
+    {
+     "k": 14,
+     "text": "He shouted in amazement."
+    },
+    {
+     "k": 15,
+     "text": "Hailey told him in tears, “Dad, I’m glad you can now finally enjoy the true beauty of rainbows and roses."
+    },
+    {
+     "k": 16,
+     "text": "Red represents love and green represents health."
+    },
+    {
+     "k": 17,
+     "text": "You deserve both.”"
+    },
+    {
+     "k": 18,
+     "text": "Camila nodded, seeing how happy (b) her gift of the glasses had made their dad."
+    },
+    {
+     "k": 19,
+     "text": "(C) “Happy birthday!"
+    },
+    {
+     "k": 20,
+     "text": "You’re fifty today, Dad."
+    },
+    {
+     "k": 21,
+     "text": "We love you!”"
+    },
+    {
+     "k": 22,
+     "text": "Camila said before (c) her sister handed him a small parcel."
+    },
+    {
+     "k": 23,
+     "text": "When he opened it, he discovered a pair of glasses inside."
+    },
+    {
+     "k": 24,
+     "text": "“Hailey, Dad doesn’t have eyesight problems,” Camila said, puzzled."
+    },
+    {
+     "k": 25,
+     "text": "“Actually Camila, I recently found out he has long been suffering from color blindness."
+    },
+    {
+     "k": 26,
+     "text": "He’s kept it a secret so as not to worry us,” Hailey explained."
+    },
+    {
+     "k": 27,
+     "text": "(D) “I bet (d) you bought a wallet or a watch for him,” Camila said."
+    },
+    {
+     "k": 28,
+     "text": "In reply, Hailey answered, “No. I bought something much more personal."
+    },
+    {
+     "k": 29,
+     "text": "By the way, there’s something (e) you should know about Dad...”"
+    },
+    {
+     "k": 30,
+     "text": "They were suddenly interrupted by the doorbell ringing."
+    },
+    {
+     "k": 31,
+     "text": "It was their dad and they were overjoyed to see him."
+    },
+    {
+     "k": 32,
+     "text": "“My lovely ladies, thank you for inviting me to your place for my birthday.”"
+    },
+    {
+     "k": 33,
+     "text": "He walked in joyfully, hugging his daughters."
+    },
+    {
+     "k": 34,
+     "text": "They all walked into the dining room, where he was greeted with a rainbow-colored birthday cake and fifty red roses."
+    }
+   ],
+   "choices": [
+    "Hailey는 생일 케이크를 테이블로 무사히 옮겨 놓았다.",
+    "아버지는 생일 선물로 받은 안경을 직접 써 보았다.",
+    "Hailey는 아버지가 색맹이라는 사실을 최근에 알게 되었다.",
+    "Hailey와 Camila는 아버지의 집을 방문하였다.",
+    "아버지는 자신의 나이와 똑같은 수의 장미를 받았다."
+   ],
+   "answer": 4
+  }
+ ]
+}

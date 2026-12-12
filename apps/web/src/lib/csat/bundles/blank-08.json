@@ -1,0 +1,476 @@
+{
+  "id": "blank-08",
+  "version": 1,
+  "typeId": "R-BLANK",
+  "title": "빈칸 추론 — 인용된 말이 빈칸의 이유를 정하는 글",
+  "items": [
+    {
+      "id": "M2706#32",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "2023#32",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "2024#31",
+      "role": "transfer",
+      "analysisVersion": 4,
+      "src": "M2706#32"
+    }
+  ],
+  "selection": "두 공부 문항은 같은 관계(앞에 인용된 권위의 말이 빈칸 문장의 이유를 정한다)를 쓰지만 이어 주는 표지가 다르다. M2706#32 는 Freud 의 말(누구도 비밀을 지키지 못한다) 뒤 No wonder 가 결과를 낸다. 2023#32 는 언어학자의 말(말투는 들은 것의 합성)을 If … then 으로 받고 because 빈칸이 그 이유를 다시 쓴다. 전이 2024#31 은 뒤 문장(적힌 말이 뜻하는 바가 아니다)이 빈칸을 정하는 글이다. M2706#32 는 최근 회차, 2023#32 · 2024#31 은 어느 묶음에도 쓰이지 않았다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "인용문 속 낱말을 그대로 옮긴 선지를 고른다",
+      "인용된 말이 무엇을 주장하는지 한 줄로 적고, 빈칸 문장이 그 주장의 결과나 이유를 다시 말하는 선지를 넣어 읽어 고른다",
+      "인용한 사람의 유명한 생각과 가장 가까운 선지를 고른다"
+    ],
+    "accept": 1,
+    "why": "인용은 빈칸의 이유를 대려고 나옵니다. No wonder · because 같은 표지가 인용의 주장과 빈칸 문장을 잇고, 빈칸은 그 주장을 다른 말로 다시 씁니다."
+  },
+  "scene": {
+    "ask": "틀",
+    "past": "누적된 말",
+    "twist": "뒤집힌 방향"
+  },
+  "roleLabels": {
+    "background": "도입",
+    "claim": "주장",
+    "concession": "양보",
+    "support": "뒷받침",
+    "example": "사례",
+    "qualifier": "한정",
+    "blank": "빈칸 문장",
+    "evidence": "근거"
+  },
+  "itemNotes": {
+    "M2706#32": {
+      "gate": {
+        "stack": "누구도 비밀을 지키지 못한다 — 몸이 다 드러낸다",
+        "frame": "No wonder it is difficult … to ___",
+        "flips": false,
+        "note": "틀은 뒤집지 않는다 — 인용이 어렵게 만드는 행동이 빈칸",
+        "answer": {
+          "piece": "뜻과 감정을 감추기",
+          "through": "마주 앉은 토론에서 뜻과 감정을 감추기 어렵다",
+          "agree": true
+        },
+        "lures": {
+          "1": {
+            "piece": "듣는 척하기",
+            "through": "마주 앉은 토론에서 듣는 척하기 어렵다",
+            "agree": false
+          },
+          "3": {
+            "piece": "비언어 해석하기",
+            "through": "마주 앉은 토론에서 남의 몸짓을 해석하기 어렵다",
+            "agree": false
+          },
+          "4": {
+            "piece": "비언어 유지하기",
+            "through": "마주 앉은 토론에서 몸짓을 유지하기 어렵다",
+            "agree": false
+          },
+          "5": {
+            "piece": "이해할 기회 만나기",
+            "through": "마주 앉은 토론에서 이해할 기회를 만나기 어렵다",
+            "agree": false
+          }
+        }
+      },
+      "roles": [
+        "claim",
+        "support",
+        "support",
+        "example",
+        "support",
+        "example",
+        "example",
+        "blank"
+      ],
+      "evidence": [
+        5,
+        6
+      ],
+      "accept_evidence": [
+        5,
+        6
+      ],
+      "support": [
+        4,
+        7
+      ],
+      "lureSpots": {
+        "1": [
+          3
+        ],
+        "3": [
+          2
+        ],
+        "4": [
+          6
+        ],
+        "5": [
+          1,
+          5
+        ]
+      },
+      "lureHow": {
+        "1": "회의에서 듣는 척하는 흔한 경험을 빈칸에 넣었다",
+        "3": "앞쪽의 잘못 읽기 쉽다는 말을 끌어와, 새어 나와서 어려운 쪽을 읽어서 어려운 쪽으로 돌렸다",
+        "4": "손끝으로 저절로 떠든다는 말을 몸짓을 애써 유지한다는 말로 바꿨다",
+        "5": "이해할 길이 넘친다는 인용을 이해할 기회가 드물다로 뒤집었다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "no mortal can keep a secret",
+            "to": "conceal",
+            "k": "근거"
+          },
+          {
+            "from": "betrayal oozes out of him",
+            "to": "what they mean and feel",
+            "k": "근거"
+          },
+          {
+            "from": "No wonder",
+            "to": "앞 인용이 이유",
+            "k": "빈칸 틀"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "비밀이 새어 나온다",
+              "to": "듣는 척한다",
+              "k": "내용",
+              "kind": "범위 밖",
+              "keep": "group discussion"
+            }
+          ],
+          "3": [
+            {
+              "from": "말하는 쪽이 드러난다",
+              "to": "듣는 쪽이 해석하기 어렵다",
+              "k": "주체",
+              "kind": "인과 뒤집힘",
+              "keep": "nonverbal"
+            }
+          ],
+          "4": [
+            {
+              "from": "저절로 떠든다",
+              "to": "유지하기 어렵다",
+              "k": "내용",
+              "kind": "내용 바뀜",
+              "keep": "nonverbal communication"
+            }
+          ],
+          "5": [
+            {
+              "from": "알아챌 길이 넘친다",
+              "to": "기회를 만나기 어렵다",
+              "k": "방향",
+              "kind": "방향 뒤집힘",
+              "keep": "understand"
+            }
+          ]
+        }
+      },
+      "cue": "Freud 의 말대로 no mortal can keep a secret 이니 마주 앉은 토론에서 속을 숨기기는 어렵다"
+    },
+    "2023#32": {
+      "roles": [
+        "background",
+        "claim",
+        "support",
+        "support",
+        "evidence",
+        "blank",
+        "support"
+      ],
+      "evidence": [
+        4
+      ],
+      "support": [
+        2
+      ],
+      "frame": "because 절 — 앞에서 말한 이유를 다시 쓴다",
+      "gate": {
+        "stack": "사람이 사람에게 가장 많이 노출되는 곳에서 언어 혁신이 난다",
+        "frame": "Cities drive taste change because they",
+        "flips": false,
+        "note": "틀은 뒤집지 않는다 — 도시가 변화를 이끄는 이유가 빈칸",
+        "answer": {
+          "piece": "노출",
+          "through": "도시는 다른 사람에게 가장 많이 노출시켜 주기 때문에 취향 변화를 이끈다",
+          "agree": true
+        },
+        "lures": {
+          "1": {
+            "piece": "재료",
+            "through": "도시는 예술가에게 재료를 주기 때문에 취향 변화를 이끈다",
+            "agree": false
+          },
+          "3": {
+            "piece": "갈등",
+            "through": "도시는 은어 사용자 사이 갈등을 낳기 때문에 취향 변화를 이끈다",
+            "agree": false
+          },
+          "4": {
+            "piece": "연구 환경",
+            "through": "도시는 언어학자에게 연구 환경을 주기 때문에 취향 변화를 이끈다",
+            "agree": false,
+            "vocab": true
+          },
+          "5": {
+            "piece": "이동 감소",
+            "through": "도시는 외부인의 이동을 줄이기 때문에 취향 변화를 이끈다",
+            "agree": false
+          }
+        }
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "where the most people heard",
+            "to": "가장 많은 사람에게 노출",
+            "k": "근거"
+          },
+          {
+            "from": "because they",
+            "to": "이유 자리",
+            "k": "빈칸 틀",
+            "lid": "because they"
+          },
+          {
+            "from": "so frequently exposed to one another",
+            "to": "서로 자주 노출됨",
+            "k": "뒷받침"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "사람 대 사람 노출",
+              "to": "예술가에게 재료 제공",
+              "k": "이유",
+              "kind": "조각을 이유로 세움",
+              "keep": "art"
+            }
+          ],
+          "3": [
+            {
+              "from": "확산 속도",
+              "to": "은어 사용자 갈등",
+              "k": "이유",
+              "kind": "글에 없는 화제",
+              "keep": "slang"
+            }
+          ],
+          "4": [
+            {
+              "from": "인용된 언어학자",
+              "to": "연구 환경을 받는 언어학자",
+              "k": "대상",
+              "kind": "낱말 끌어옴",
+              "keep": "linguist"
+            }
+          ],
+          "5": [
+            {
+              "from": "끌어들인다",
+              "to": "이동을 줄인다",
+              "k": "방향",
+              "kind": "방향 뒤집힘",
+              "keep": "attract"
+            }
+          ]
+        }
+      },
+      "lureSpots": {
+        "1": [
+          1,
+          5
+        ],
+        "3": [
+          3
+        ],
+        "4": [
+          4
+        ],
+        "5": [
+          0,
+          5
+        ]
+      },
+      "lureHow": {
+        "1": "도시가 낳은 예술과 빈칸 뒤 창의적인 사람들이라는 조각을, 사람 대 사람 노출이라는 이유 자리에 세웠다",
+        "3": "확산 속도를 빗댄 질병 비유에서 지문에 없는 갈등을 끌어냈다",
+        "4": "인용된 언어학자를 도시가 무언가를 주는 대상으로 바꿨다",
+        "5": "사람을 끌어들이는 도시를 외부인의 이동을 줄이는 도시로 뒤집었다"
+      },
+      "cue": "언어 혁신은 가장 많은 사람이 듣고 말하는 곳에서 난다는 조건문이 빈칸의 이유를 정한다"
+    },
+    "2024#31": {
+      "gate": {
+        "stack": "문장이 말하는 것 ≠ 뜻하는 것 — 적힌 낱말을 알아보는 것만으론 뜻에 닿지 않는다",
+        "frame": "not simply",
+        "flips": true,
+        "note": "부정 틀 — 빈칸은 읽기가 「그것만은 아닌」 좁은 쪽, 곧 낱말 수준",
+        "answer": {
+          "piece": "낱말 알아보기",
+          "through": "읽기는 단순히 낱말을 알아보는 일이 아니다",
+          "agree": true
+        },
+        "lures": {
+          "1": {
+            "piece": "지식 습득",
+            "through": "읽기는 단순히 지식을 얻는 일이 아니다",
+            "agree": false
+          },
+          "3": {
+            "piece": "상상 놀이",
+            "through": "읽기는 단순히 상상 놀이가 아니다",
+            "agree": false
+          },
+          "4": {
+            "piece": "주관적 해석",
+            "through": "읽기는 단순히 해석이 아니다",
+            "agree": false,
+            "vocab": true
+          },
+          "5": {
+            "piece": "이미지 대응",
+            "through": "읽기는 단순히 그림을 짝짓는 일이 아니다",
+            "agree": false
+          }
+        }
+      },
+      "roles": [
+        "background",
+        "support",
+        "support",
+        "support",
+        "support",
+        "blank",
+        "claim"
+      ],
+      "evidence": [
+        6
+      ],
+      "support": [
+        3
+      ],
+      "lureSpots": {
+        "1": [
+          0
+        ],
+        "3": [
+          4
+        ],
+        "4": [
+          3
+        ],
+        "5": [
+          1
+        ]
+      },
+      "lureHow": {
+        "1": "읽기는 지식을 얻는 일이라는 통념을 넣었지만, 지식이라는 축은 지문에 없다",
+        "3": "그림책과 아이에서 상상 놀이를 떠올렸지만, 그림책은 글과 그림의 보완을 보여 준다",
+        "4": "바로 앞 문장의 해석을 부정 자리에 넣어, 읽기가 해석이라는 필자 말과 거꾸로 만들었다",
+        "5": "읽는 대상이 넓어졌다는 목록을 읽기의 정의로 옮겼다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "what a sentence ‘says’",
+            "to": "word recognition",
+            "k": "근거"
+          },
+          {
+            "from": "is often not what it means",
+            "to": "not simply",
+            "k": "빈칸 틀"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "표현 형식과 뜻",
+              "to": "knowledge acquisition",
+              "k": "축",
+              "kind": "지문에 없는 축",
+              "keep": "Reading"
+            }
+          ],
+          "3": [
+            {
+              "from": "글과 그림의 보완",
+              "to": "imaginative play",
+              "k": "연상",
+              "kind": "바깥 연상",
+              "keep": "picture book"
+            }
+          ],
+          "4": [
+            {
+              "from": "읽기 = 더 복잡한 해석",
+              "to": "subjective interpretation",
+              "k": "극성",
+              "kind": "부정 자리에 긍정어",
+              "keep": "interpretation"
+            }
+          ],
+          "5": [
+            {
+              "from": "읽는 대상의 목록",
+              "to": "image mapping",
+              "k": "범위",
+              "kind": "근거를 정의로",
+              "keep": "pictures · maps"
+            }
+          ]
+        }
+      },
+      "cue": "적힌 말이 is often not what it means 라 하니, 읽기는 낱말을 알아보는 걸로 끝나지 않는다"
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 글 모두 앞에 인용된 말(누구도 비밀을 못 지킨다, 말투는 들은 것의 합성)이 빈칸의 이유를 댔다",
+      "정답은 그 주장을 빈칸 자리 말로 옮겼다 — 속뜻과 감정을 숨기기 어렵다, 남과 가장 많이 마주친다",
+      "오답은 인용 속 낱말이나 화제(비언어 행동, 예술가)를 빌려 이유와 다른 쪽으로 갔다"
+    ],
+    "different": [
+      "비언어 글은 인용 뒤 No wonder 가 결과를 냈고, 빈칸은 그 결과 쪽이었다",
+      "도시 글은 인용을 If … then 으로 받아 조건을 세우고, because 빈칸이 그 조건을 이유로 다시 썼다",
+      "한 글은 인용에서 결과로 내려갔고, 다른 글은 결과(도시가 취향을 바꾼다)에서 이유로 올라갔다"
+    ],
+    "marks": [
+      {
+        "item": "M2706#32",
+        "at": 5,
+        "note": "secret — 인용된 주장"
+      },
+      {
+        "item": "2023#32",
+        "at": 4,
+        "note": "heard — 들은 것의 합성"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "인용된 말이 무엇을 주장하는지 한 줄로 적고, 빈칸 문장이 그 주장의 결과나 이유를 다시 말하는지 넣어 읽어 본다.",
+    "condition": "빈칸 앞에 학자 · 인물의 말이 인용되고, No wonder · because · If … then 이 빈칸 문장과 잇고 있을 때",
+    "shortcut": "인용 바로 뒤 표지가 결과(No wonder)인지 이유(because)인지 먼저 본다",
+    "breaks": "인용이 필자가 반박하려고 든 말일 때, 인용과 빈칸 사이에 다른 근거 문장이 끼어 있을 때",
+    "fallback": "인용을 빼고 필자 자신의 말만 이어 읽어, 빈칸 문장이 앞 문장들의 결론인지 이유인지 정한 뒤 선지를 넣는다"
+  }
+}

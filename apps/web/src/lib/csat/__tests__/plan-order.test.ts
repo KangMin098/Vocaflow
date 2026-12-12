@@ -30,7 +30,8 @@ describe('riskByType — 내 약점 × 유형 구성', () => {
   it('내가 걸리는 수법이 많이 든 유형이 더 높다', () => {
     // 「지시어 선행사 절단」은 4유형에만 나온다(그중 R-REFER·X-REFER 계열).
     // 그 수법만 놓치는 사람에게는 그 유형이 위로 와야 한다.
-    const bound = TRAPS.find((t) => t.key === '지시어 선행사 절단')
+    // 옛 이름은 원장 오답 갈래(받을 말 없이 잇기)로 합쳐 센다 — 함정 이름 한 벌
+    const bound = TRAPS.find((t) => t.key === '받을 말 없이 잇기')
     expect(bound, '이 검사는 그 함정이 지도에 있어야 성립한다').toBeTruthy()
     const [heavyType] = Object.entries(bound!.by_type).sort((a, b) => b[1] - a[1])[0]!
 
@@ -47,7 +48,7 @@ describe('riskByType — 내 약점 × 유형 구성', () => {
     const r = riskByType({ 무관: 10 })
     for (const [typeId, v] of r) {
       if (v.score <= 0) continue
-      expect(`${typeId}:${v.driver}`).toBe(`${typeId}:무관`)
+      expect(`${typeId}:${v.driver}`).toBe(`${typeId}:지문 밖에서 끌어오기`)
       expect(v.driverShare).toBeGreaterThan(0)
       expect(v.driverShare).toBeLessThanOrEqual(1)
     }

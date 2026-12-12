@@ -1,0 +1,22 @@
+{
+  "reviewed_sha": "5d8e788f8dbe0fb69e033672f9a09b2b8cf7f1a4",
+  "sampled": ["2025#21", "2025#24", "2025#29", "2025#33", "2025#38", "2025#41"],
+  "scores": {"2025#21": 16, "2025#24": 15, "2025#29": 17, "2025#33": 16, "2025#38": 14, "2025#41": 16},
+  "mean": 15.67,
+  "min": 14,
+  "causes": {
+    "c1": 28,
+    "c2": 5,
+    "c3": 3
+  },
+  "pass": false,
+  "problems": [
+    "Facts: answers/lure targets in all 6 samples match input.json (21=3, 24=5, 29=2, 33=2, 38=4, 41=2); no fact changes.",
+    "c1 (28 lure fragments across #18-#36): the last line of the fragment is still the '<trap name>이에요/이죠. <one closing line>' frame, e.g. 2025#21 lure1 long, 2025#24 lures 2/3/4 long, 2025#19 lures 1/2/5 long, 2025#23 lures 1/3/4/5 long. The trap name needs to move into the middle of the fragment.",
+    "c2 (5 items): open puts 「여러분」 at the head of the second sentence. Positions are mixed across the exam (0:7, 1:5, 2:2, 3:1, 4:4, 5:9), so the frame is reduced but not zero.",
+    "c3 (3): 2025#38 open names the given sentence's marker 'however' and points at the boundary where the reasons end (answer location); 2025#39 open names the evidence marker 'In reality'; 2025#18 open says that the sentence after the background is 'the decision made about the race' (answer direction).",
+    "2025#24 (15): three of four long lures close with the label frame. Some summary lines repeat the exam-wide formula '제목은 필자가 거듭 돌아오는 말을 줄인 것…', which is also used verbatim in 2025#41.",
+    "2025#38 (14): open leak (see c3). The rest of the content is sound.",
+    "Strong: 2025#29 grammar has passage-word Q&A with no label closes, and its drive/summary rhythm is good."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "exam": "M2306",
+  "reviewer": "independent-sample",
+  "writer_sha": "cb6b58e806b1859d27db1ed151b1809e177705c9",
+  "sampled": ["M2306#20", "M2306#26", "M2306#29", "M2306#33", "M2306#38", "M2306#44"],
+  "warnings_items": [],
+  "full": false,
+  "delivery": 16,
+  "delivery_note": "화법 하한 통과: 반말·해요 혼용, // 자문자답, 학생 오판을 「」로 되읊는 장치가 문항마다 살아 있음. 감점: 오답 긴 판이 「…N 번 고른 친구들, 이랬죠」 + 「출제자가 뭘 노렸어?」 틀로 거의 같은 순서로 반복되어 리듬이 단조로움.",
+  "items": {
+    "M2306#20": {"pass": true, "problems": []},
+    "M2306#26": {"pass": true, "problems": []},
+    "M2306#29": {"pass": false, "problems": [
+      "판단 전 누설: open head 「관계대명사는 앞에 사물이면 which 지 … 이렇게 고르면 틀려요」와 멈춤 질문 「관계사 밑줄에서 먼저 볼 것은?」이 판단 전에 ③(which) 자리를 오답 자리로 지목한다 — 볼 것이 아니라 결론을 흘림(§4 ④)",
+      "사실 오류: transform answer 「앞 문장의 that 뒤엔 주어가 비어 있었어요」 — systems that turn over 는 같은 문장(sentence:3)의 앞 절이지 앞 문장이 아니다"
+    ]},
+    "M2306#33": {"pass": true, "problems": []},
+    "M2306#38": {"pass": true, "problems": []},
+    "M2306#44": {"pass": true, "problems": []}
+  }
+}

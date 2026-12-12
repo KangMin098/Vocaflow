@@ -1,0 +1,160 @@
+{
+  "exam": "M2309",
+  "reviewer": "independent-sample",
+  "writer_sha": "e84e524b9f7fff2990f52d5bb684d71a6539f28c",
+  "sampled": [
+    "M2309#18",
+    "M2309#22",
+    "M2309#29",
+    "M2309#31",
+    "M2309#38",
+    "M2309#40",
+    "M2309#26",
+    "M2309#27",
+    "M2309#44"
+  ],
+  "full": true,
+  "full_reason": "표본 실패 2건(#29 · #44) → 전 문항 검토(전 문항 open 누설 · 조사 · 서수 · 인용 길이 · 강사명 자동 점검 + #25 · #45 정독)",
+  "delivery": {
+    "voice_floor": "pass",
+    "score": 13,
+    "of": 20,
+    "notes": [
+      "반말 끼어들기 · 학생 생각 인용 · 질문-답 리듬 있음(§5-1 하한 통과, 존대 비율 약 70~77%로 고르게 다듬어진 말투 아님)",
+      "감점: 「봐 봐. //」 「됐지? //」 「그럼 선지에서 뭘 맞춘다?」 「일 번 고른 친구들, 이랬죠.」 틀이 25문항 거의 전부에 똑같이 반복돼 낭독이 기계적",
+      "감점: 결론 줄이 takeaway 문장을 두 번(transform[n].0 · [n].4) 되풀이"
+    ]
+  },
+  "items": {
+    "M2309#18": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#19": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#20": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#21": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#22": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#23": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#24": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#25": {
+      "pass": false,
+      "problems": [
+        "사전 판단 누설: open 첫 줄 「both 가 붙으면 두 해를 다 맞혀야 해요」 — both 는 정답 선지(5)에만 있어 판단 전에 정답을 가리킨다"
+      ]
+    },
+    "M2309#26": {
+      "pass": true,
+      "problems": [
+        "경고(짧은 결론 「선지와 같아요.」): 앞뒤 단서와 함께 쓰여 수용 — 결함 아님"
+      ]
+    },
+    "M2309#27": {
+      "pass": true,
+      "problems": [
+        "경고(짧은 결론): lures.1 「그대로예요」 등 — 결함 아님"
+      ]
+    },
+    "M2309#28": {
+      "pass": true,
+      "problems": [
+        "「둘째 칸 · 셋째 칸」 은 안내문 위치 지칭으로 선지 서수 아님 — 수용"
+      ]
+    },
+    "M2309#29": {
+      "pass": false,
+      "problems": [
+        "사전 판단 누설: open 첫 줄 학생 생각 「Learn 으로 시작하네, 명령문이구나」 가 정답 자리 ②를 판단 전에 짚는다",
+        "lures.1 「출제자가 뭘 노렸어? // 조동사 뒤 수동태 자리라 맞아요」 — 질문과 답이 어긋남(경미)"
+      ]
+    },
+    "M2309#30": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#31": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#32": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#33": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#34": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#35": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#36": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#37": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#38": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#39": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#40": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#41": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#42": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#43": {
+      "pass": true,
+      "problems": []
+    },
+    "M2309#44": {
+      "pass": false,
+      "problems": [
+        "조사 오류: 모음 끝 명사 뒤 「이에요」 6곳 — 「승계이에요」(lures.3·4 long/short) · 「착시이에요」(lures.5 long/short) → 「예요」",
+        "함정 이름(최근접 명사·주어 승계 · 문단 경계 화자 승계 · 주어=목적어 착시)이 학습자 문장으로 그대로 읽힘(경미)",
+        "경고 accept_evidence [17,18]: 분석 근거 문장 그대로라 수용 가능 — 결함 아님"
+      ]
+    },
+    "M2309#45": {
+      "pass": false,
+      "problems": [
+        "사전 판단 누설: open 첫 줄 「기차 얘기에서 때를 나타내는 말 하나를 놓치기 쉬워요」 + open[1.3] 「전, 후」 가 정답 선지(3, 점심 전)의 어긋난 성분을 미리 지목",
+        "조사 오류: lures.1 「범위 과대이에요」 → 「과대예요」"
+      ]
+    }
+  }
+}

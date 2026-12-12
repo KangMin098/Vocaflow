@@ -155,6 +155,15 @@ describe('POST /api/csat/item/[slug]/answer', () => {
     expect(st.calls).not.toContain('save')
   })
 
+  it('판단 전 걸음(비계)을 받은 시도는 scaffolded 로 저장한다 — 숙달(독립 첫 시도) 미산입 · 참만 받는다', async () => {
+    await post(body({ scaffold: true }))
+    expect(st.saved.at(-1)).toMatchObject({ scaffolded: true })
+    await post(body({ scaffold: 'yes' }))
+    expect(st.saved.at(-1)).toMatchObject({ scaffolded: false })
+    await post(body())
+    expect(st.saved.at(-1)).toMatchObject({ scaffolded: false })
+  })
+
   it('dx — 본인 회차의 고른 답으로 채우고 origin exam · 시간 없음', async () => {
     const res = await post(body({ choice: undefined, dx: DX }))
     expect(res.status).toBe(200)

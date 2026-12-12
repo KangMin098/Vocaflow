@@ -1,0 +1,18 @@
+{
+  "reviewed_sha": "a713cb42844884e17c4195b3b22665114e967803",
+  "sampled": ["2022#20", "2022#24", "2022#29", "2022#33", "2022#37", "2022#41"],
+  "scores": {"2022#20": 16, "2022#24": 16, "2022#29": 15, "2022#33": 16, "2022#37": 15, "2022#41": 15},
+  "mean": 15.5,
+  "min": 15,
+  "causes": {"c1": 0, "c2": 0, "c3": 0},
+  "pass": false,
+  "problems": [
+    "facts: sampled answers (5,5,4,5,5,2) and quoted passage words match input.json; no fact change found",
+    "c1=0: no lure long/short fragment ends on a trap-name line (whole-file scan, 28 items)",
+    "c2=0 literally (never the 2nd sentence), but 25/28 opens put '여러분, …' as the LAST sentence of the first open cue (only #23 #32 #34 lack it) — the frame moved, not mixed; exam-wide repeated frame",
+    "c3=0 strict (no case_line quote / answer number / evidence marker in any open); soft hint: #41 open '흐름이 꺾이는 자리를 찾아봅시다' and #20 '판단은 그 뒤에 와요' point at the turn location",
+    "analysis jargon read aloud in lures: #37 '첫 등장 위반' '조건-귀결 절단' '지시어 선행사 절단' '연결사 방향 충돌'; #29 '분사구문 주어 일치 자리' '대동사가 be 를 대신하는 자리'",
+    "repeated lure frame '출제자는 …을 노렸어요 / 출제자가 … 했어요, ○○로요' across #20 #33 #37 #41",
+    "mean 15.5 < 16.0 → fail; fix the open-end '여러분' frame (vary position/omit) and replace read-aloud trap taxonomy with plain description"
+  ]
+}

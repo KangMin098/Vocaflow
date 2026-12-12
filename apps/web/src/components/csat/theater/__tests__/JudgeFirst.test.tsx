@@ -61,7 +61,7 @@ describe('JudgeFirst', () => {
     const h = html({ examChoice: 4 })
     expect(h).toContain('data-origin="exam"')
     expect(h).toContain('시험에서 고른 답')
-    expect(tag(h, 'judge-choice-4')).toContain('aria-pressed="true"')
+    expect(tag(h, 'judge-choice-4')).toContain('aria-checked="true"')
     expect(tag(h, 'judge-choice-4')).toContain('disabled')
     expect(tag(h, 'judge-submit')).not.toContain('disabled')
   })

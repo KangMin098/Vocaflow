@@ -1,0 +1,16 @@
+{
+  "reviewed_sha": "ab075dcd42d3c57d43da9873cd35b1b71489da18",
+  "sampled": ["2021#20", "2021#25", "2021#29", "2021#33", "2021#38", "2021#43"],
+  "scores": {"2021#20": 16, "2021#25": 16, "2021#29": 16, "2021#33": 15, "2021#38": 14, "2021#43": 15},
+  "mean": 15.33,
+  "min": 14,
+  "causes": {"c1": 0, "c2": 7, "c3": 0},
+  "pass": false,
+  "problems": [
+    "c2: 7 items open with the fixed frame 「여러분,」 at the head of the second sentence (#24 #29 #31 #36 #40 #41 #44); counting every 여러분, 24 of 28 sit in sentence slot 2, so the position is not mixed",
+    "Every item closes transform with a type-template analysis line in plain 다-style read aloud, and the same line repeats across the exam (BLANK #31-34 identical, ORDER #36/37, INSERT #38/39, NOTICE #27/28, VOCAB #30/42, FACT #26/45). 22 of 28 end in 다.",
+    "Lure long fragments read analysis jargon aloud: 첫 등장 위반, 연결사 방향 충돌, 지시어 선행사 절단, 어휘 반복 유인, 마무리 문장 위치 오판 (#38 #43). Short lures often end on the trap name (#33: 「최근 기억은 어휘 함정이에요.」).",
+    "「○번 고른 친구들, 이랬죠.」 / 「출제자는 … 했어요. ○○이죠.」 repeat as frames (23 uses of 고른 친구들 across the exam)",
+    "Facts checked against input.json: #20 #29 #33 #38 #43 match; #25 chart values come from the image and could not be verified from the text input"
+  ]
+}

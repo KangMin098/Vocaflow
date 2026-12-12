@@ -19,6 +19,7 @@
 // ⚠️ **`server-only` 를 들이지 않는다** — 정렬 토글이 클라이언트에서 이 함수를 다시 부른다.
 
 import { TRAPS } from './trap-atlas'
+import { lureName, OTHER_BRANCH } from './method/lure-names'
 
 export type PlanOrder = 'exam' | 'weak'
 
@@ -38,6 +39,13 @@ export interface TypeRisk {
  * 그때 화면은 이 정렬을 아예 내놓지 않는다 — 0 으로 줄 세우면 순서가 아니라 잡음이다.
  */
 export function riskByType(missCounts: Record<string, number>): Map<string, TypeRisk> {
+  // 옛 함정 이름 키는 원장 오답 갈래로 합친다(함정 이름 한 벌)
+  const folded: Record<string, number> = {}
+  for (const [k, v] of Object.entries(missCounts)) {
+    const b = lureName(k, OTHER_BRANCH) as string
+    folded[b] = (folded[b] ?? 0) + v
+  }
+  missCounts = folded
   const myTotal = Object.values(missCounts).reduce((a, b) => a + b, 0)
   const out = new Map<string, TypeRisk>()
   if (myTotal <= 0) return out

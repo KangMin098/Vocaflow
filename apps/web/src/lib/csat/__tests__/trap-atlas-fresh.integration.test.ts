@@ -20,7 +20,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { describe, expect, it } from 'vitest'
 
-import { BUILT_AT, CORPUS, TRAPS } from '../trap-atlas'
+import { BUILT_AT, CORPUS, RAW_TRAPS as TRAPS } from '../trap-atlas'
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY

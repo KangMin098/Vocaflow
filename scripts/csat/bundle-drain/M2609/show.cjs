@@ -1,0 +1,10 @@
+// scripts/csat/bundle-drain/M2609/show.cjs — input.json 한 문항씩 보기(작업용)
+const s=require('./input.json')
+for(const id of process.argv.slice(2)){const i=s.items.find(x=>x.id==='M2609#'+id)
+console.log('=== '+i.id,i.type_id,'ans',i.answer,'v',i.bind.version,i.bind.passage_sha)
+console.log('STEM',i.stem)
+for(const x of i.sentences)console.log(x.k,x.text)
+console.log('CHOICES',JSON.stringify(i.choices))
+console.log('LOCUS',JSON.stringify(i.locus))
+for(const c of i.choice_analysis)console.log('CA',JSON.stringify(c))
+console.log('DI',JSON.stringify(i.design_intent).slice(0,400))}

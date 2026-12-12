@@ -1,0 +1,339 @@
+{
+ "exam": "2014A",
+ "crew": "B",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "2014A#23": {
+   "steps": [
+    { "see": "첫머리 청중 호명 'pet shop owners'와 회사명 ABLE Shipping", "judge": "업체가 고객에게 말을 거는 광고문이다", "k": [0, 1], "essential": true },
+    { "see": "포장 방법 설명 뒤 전화·이메일 연락 요청", "judge": "물고기를 안전하게 보내는 배송 서비스 이용을 권한다", "k": [5, 6, 8], "essential": true }
+   ],
+   "answer_relation": "회사 소개·포장 비결·연락처를 묶어 '안전 배송 서비스 광고'라는 목적으로 올렸다.",
+   "decisive_marker": "shipping",
+   "lures": {
+    "1": { "why": "pet shop owners 라는 청중 낱말만 빌려 가맹점 운영이라는 옆 화제를 만들었다", "k": [0] },
+    "2": { "why": "물고기가 편안하다는 서술을 질병 예방이라는 지문 소재에 없는 건강 화제로 바꿨다", "k": [5] },
+    "3": { "why": "애완동물 가게라는 배경에서 먹이라는 상식 연상을 끌어왔다", "k": [0] },
+    "4": { "why": "journey 낱말을 사람과 동반하는 여행으로 바꿨다 — 이동하는 것은 물고기뿐이다", "k": [7] }
+   },
+   "hard": ""
+  },
+  "2014A#24": {
+   "steps": [
+    { "see": "남이 원하는 대로 따르는 덫 → 경계·욕구를 잃는 대가", "judge": "문제 제기: 거절 못 하는 태도의 해로움", "k": [0, 1, 2], "essential": false },
+    { "see": "마지막 명령문 'don’t be afraid to say no'", "judge": "필자 주장은 원치 않는 일을 거절하라는 것", "k": [3, 4], "essential": true }
+   ],
+   "answer_relation": "say no to what we don’t feel like doing 을 '원하지 않는 일은 거절할 필요'로 거의 그대로 옮겼다.",
+   "decisive_marker": "So",
+   "lures": {
+    "1": { "why": "empowered 를 난관 극복의 성취감이라는 상식 명제로 바꿨다 — 거절이 아니라 극복이 주어다", "k": [3] },
+    "2": { "why": "지문이 비판하는 '남을 기쁘게 하는' 태도를 주장으로 뒤집었다", "k": [0] },
+    "4": { "why": "거절하면 관계가 좋아진다는 진술과 방향이 반대다", "k": [3] },
+    "5": { "why": "제안의 의도 파악이라는 성분을 새로 얹었다 — 지문은 자기 욕구 확인만 말한다", "k": [4] }
+   },
+   "hard": ""
+  },
+  "2014A#25": {
+   "steps": [
+    { "see": "시간 압박에서 여가를 끊는 사람 → 성과가 오히려 떨어짐", "judge": "문제 상황 제시", "k": [0, 1, 2], "essential": false },
+    { "see": "'Break out of this pattern' + paying more attention to relaxation", "judge": "압박 아래서 휴식을 하라는 처방이 중심", "k": [3], "essential": true },
+    { "see": "휴식의 효과(창의성·질 높은 일·스트레스 질환 감소)", "judge": "주제 = 압박하의 휴식 필요성 확인", "k": [5, 6, 7], "essential": false }
+   ],
+   "answer_relation": "under pressure 와 relaxation 을 결합해 '시간 압박하의 휴식 필요성'으로 명사화했다.",
+   "decisive_marker": "Break out of this pattern",
+   "lures": {
+    "1": { "why": "게임은 휴식의 예시일 뿐인데 중독이라는 반대 방향 화제로 올렸다", "k": [1, 4] },
+    "2": { "why": "friends 한 낱말에서 직장 내 대인 관계라는 옆 화제를 끌어왔다", "k": [1] },
+    "3": { "why": "creative·mentally fitter 를 집중력·학습 능력 관계로 바꿨다 — 효과 하나를 주제로 올림", "k": [5] },
+    "4": { "why": "without feelings of guilt 라는 부수 조건을 주제로 올렸다", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2014A#26": {
+   "steps": [
+    { "see": "첫 문장·'But' 대조: 작은 동물이 더 위협적", "judge": "상식(큰 동물 위험)을 뒤집는 주장", "k": [0, 1, 2], "essential": true },
+    { "see": "결론 'hikers should be careful about small'", "judge": "제목은 작은 동물 경계 촉구", "k": [7], "essential": true }
+   ],
+   "answer_relation": "결론 문장의 당부를 명령형 제목 'Watch Out for Small Animals!'로 옮겼다.",
+   "decisive_marker": "But",
+   "lures": {
+    "1": { "why": "벌침 알레르기라는 사례 하나를 제목으로 올렸다", "k": [6] },
+    "3": { "why": "동물이 위험하다는 지문과 반대의 상식적 긍정 서술이다", "k": [5] },
+    "4": { "why": "공격 장소를 마을로 바꿨다 — 지문은 등산객이 야생에서 만나는 상황", "k": [0, 4] },
+    "5": { "why": "동물 멸종 위기라는 지문 소재에 없는 환경 화제를 끌어왔다", "k": [3] }
+   },
+   "hard": ""
+  },
+  "2014A#27": {
+   "steps": [
+    { "see": "④ stopped to operate 뒤 'entirely' — 소음 뒤 완전히 멈춤", "judge": "작동하던 것을 그만둔 의미이므로 stop + 동명사(operating)여야 한다", "k": [6], "essential": true },
+    { "see": "나머지 밑줄의 문법 기능 점검", "judge": "모두 맞으므로 ④ 확정", "k": [0, 3, 4, 7], "essential": false }
+   ],
+   "answer_relation": "stop operating 을 목적의 to부정사 stop to operate 로 바꿔 의미를 '작동하려고 멈췄다'로 틀어 놓았다.",
+   "decisive_marker": "stopped",
+   "lures": {
+    "1": { "why": "machine 을 뒤에서 꾸미는 과거분사 — 기계는 '공급된' 수동이 맞다", "k": [0] },
+    "2": { "why": "says 의 목적어 명사절을 이끄는 that — 뒤가 완전한 절이다", "k": [3] },
+    "3": { "why": "sound 는 2형식 감각동사라 형용사 보어 unfair 가 맞다", "k": [4] },
+    "5": { "why": "사역동사 make + 목적어 + 원형부정사 pay 가 맞다", "k": [7] }
+   },
+   "hard": "stop to-v 자체는 문법적으로 가능해 문맥(작동 중단)으로 판정해야 한다"
+  },
+  "2014A#28": {
+   "steps": [
+    { "see": "(A) 'not always easy' + 다음 문장 regularly interrupted", "judge": "조용한 시간은 드물다 → rarely", "k": [0, 1, 2], "essential": true },
+    { "see": "(B) these + 전화·회의·잡담", "judge": "방해 요소 → distractions", "k": [2, 4], "essential": true },
+    { "see": "(C) 'as will the quality' 병렬, 긍정 결론", "judge": "생산성 증가 → increase", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "사무실 방해 → 재택의 해방 → 생산성 향상이라는 흐름을 세 칸의 극성으로 고정했다.",
+   "decisive_marker": "interrupted",
+   "lures": {
+    "1": { "why": "(A) frequently 는 '일하기 쉽지 않다'와 방향이 반대다", "k": [0, 2] },
+    "2": { "why": "(A)(B)(C) 모두 방향 역전 — attractions 는 철자만 비슷한 반대 가치어", "k": [2, 4, 6] },
+    "4": { "why": "(B) attractions·(C) decrease 가 재택의 이점 서술과 어긋난다", "k": [4, 7] },
+    "5": { "why": "(C) decrease 는 quality 향상·만족과 병렬이 안 된다", "k": [6, 7] }
+   },
+   "hard": ""
+  },
+  "2014A#29": {
+   "steps": [
+    { "see": "Parking 항목 'parking discount is available'", "judge": "⑤ 일치", "k": [5, 6], "essential": true },
+    { "see": "나머지 선지를 요금·시간·휴관 항목과 대조", "judge": "①~④ 모두 불일치", "k": [2, 3, 4, 5], "essential": true }
+   ],
+   "answer_relation": "주차 할인 항목을 그대로 한국어로 옮겼다.",
+   "decisive_marker": "discount",
+   "lures": {
+    "1": { "why": "additional fee 를 '추가 비용 없이'로 뒤집었다", "k": [2] },
+    "2": { "why": "주말이 5시 마감으로 평일보다 1시간 짧은데 비교 방향을 바꿨다", "k": [3, 4] },
+    "3": { "why": "'매달 첫째 월요일'을 '매주 월요일'로 빈도를 넓혔다", "k": [4] },
+    "4": { "why": "어린이는 Free 인데 일반 입장료 $5를 옆 칸에서 가져왔다", "k": [5] }
+   },
+   "hard": ""
+  },
+  "2014A#30": {
+   "steps": [
+    { "see": "선지 ③ '월간 뉴스레터'", "judge": "지문은 weekly newsletter — 주기 불일치", "k": [2], "essential": true },
+    { "see": "다른 선지를 혜택 목록과 대조", "judge": "모두 일치", "k": [1, 2, 3], "essential": false }
+   ],
+   "answer_relation": "weekly 를 같은 문단의 monthly(잡지)와 바꿔 끼웠다.",
+   "decisive_marker": "weekly",
+   "lures": {
+    "1": { "why": "only $50 per year 와 일치", "k": [1] },
+    "2": { "why": "monthly magazine for one year 와 일치", "k": [2] },
+    "4": { "why": "10% discount on books 와 일치", "k": [3] },
+    "5": { "why": "Discounted admission to national parks 와 일치", "k": [3] }
+   },
+   "hard": ""
+  },
+  "2014A#31": {
+   "steps": [
+    { "see": "선지 ⑤ '전화로 통지'", "judge": "지문은 final results by e-mail — 수단 불일치", "k": [2], "essential": true }
+   ],
+   "answer_relation": "결과 통지 수단 e-mail 을 전화로 바꿨다.",
+   "decisive_marker": "by e-mail",
+   "lures": {
+    "1": { "why": "Audition Dates December 16th-20th, 2013 과 일치", "k": [0] },
+    "2": { "why": "middle or high school student 와 일치", "k": [1] },
+    "3": { "why": "form 과 recommendation by November 30th 와 일치", "k": [1] },
+    "4": { "why": "audition time and place 를 e-mail 로 받는다와 일치", "k": [2] }
+   },
+   "hard": ""
+  },
+  "2014A#32": {
+   "steps": [
+    { "see": "선지 ④ 35-44 < 45-54, 55-64 = 65-74 비교", "judge": "도표 수치와 대조해야 하나 도표 자료가 없어 직접 확인 불가; ②의 '나이에 따라 증가(25-34 예외)'와 ④의 '55-64 = 65-74 같음'이 서로 긴장 — 증가 추세면 같은 값은 예외가 되어야 함", "k": [2, 4], "essential": true }
+   ],
+   "answer_relation": "두 연령대 시간의 대소·동등 관계 중 하나를 도표와 다르게 진술했다(도표 미제공으로 어느 쪽인지 확인 불가).",
+   "decisive_marker": "the same",
+   "lures": {
+    "1": { "why": "범위·평균 수치 — 도표 없이 검증 불가, 정답 표기상 일치로 처리", "k": [1] },
+    "2": { "why": "증가 추세와 예외 — 도표 없이 검증 불가", "k": [2] },
+    "3": { "why": "최고 참여율·두 번째로 적은 시간 — 도표 없이 검증 불가", "k": [3] },
+    "5": { "why": "최저 참여율·최다 시간 — 도표 없이 검증 불가", "k": [5] }
+   },
+   "hard": "도표 데이터가 입력에 없어 수치 대조를 못 했다 — ②와 ④의 내부 긴장만으로 추정, 정답은 제공값에 의존"
+  },
+  "2014A#33": {
+   "steps": [
+    { "see": "바로 뒤 'entitled to look wherever they want'", "judge": "지배자는 시선을 마음대로 쓴다 → 자유", "k": [1], "essential": true },
+    { "see": "However 뒤 subordinates more restricted · king is free", "judge": "제약과 대비되는 freedom 확정", "k": [2, 6], "essential": true }
+   ],
+   "answer_relation": "wherever they want 와 free to look 을 명사 freedom 으로 압축했다.",
+   "decisive_marker": "However",
+   "lures": {
+    "1": { "why": "불안은 시선을 조심해야 하는 하급자 쪽 성질 — 주체를 바꿨다", "k": [5] },
+    "2": { "why": "지배·복종이라는 소재에서 갈등이라는 상식 연상을 끌어왔다", "k": [4] },
+    "4": { "why": "꺼림은 자유롭게 본다는 진술과 반대 방향", "k": [1] },
+    "5": { "why": "지위가 높으면 책임이 크다는 상식을 얹었다 — 지문은 attentive 의무를 하급자에게 둔다", "k": [5] }
+   },
+   "hard": ""
+  },
+  "2014A#34": {
+   "steps": [
+    { "see": "TV 색을 꺼 흑백으로 보는 비유", "judge": "객관성 필터는 색(감정)을 덜어낸다", "k": [3], "essential": true },
+    { "see": "뒤 문장 turn down the possibility of enjoyment", "judge": "줄어드는 것은 삶의 풍부함", "k": [5], "essential": true }
+   ],
+   "answer_relation": "흑백 TV 의 '색이 빠짐'과 enjoyment 감소를 일반화해 richness of life 로 바꿨다.",
+   "decisive_marker": "filter",
+   "lures": {
+    "2": { "why": "감정을 없앤다는 말에서 인간의 잔인함이라는 옆 화제를 끌어왔다", "k": [2] },
+    "3": { "why": "TV 비유의 문자적 소재(화면 크기)를 가져왔다 — 비유가 가리키는 것이 아님", "k": [3] },
+    "4": { "why": "과학 측정 맥락에서 이론의 오류를 연상 — 필터는 진리를 더하지도 빼지도 않는다", "k": [3, 4] },
+    "5": { "why": "과학 비판이라는 한 성분을 얹었다 — 필자는 과학적 유용성은 인정한다", "k": [3] }
+   },
+   "hard": ""
+  },
+  "2014A#35": {
+   "steps": [
+    { "see": "첫 문장: 한 영역의 결과가 다른 결과에 부정적 영향", "judge": "주제 = 한 기능이 다른 기능을 해친다", "k": [0], "essential": true },
+    { "see": "작은 휴대폰 → 쓰기 어려움, 가벼운 톱 → 힘 부족", "judge": "빈칸은 요청한 해법이 다른 기능에 미칠 영향", "k": [2, 3, 5], "essential": true }
+   ],
+   "answer_relation": "첫 문장의 'negative effect on other outcomes'를 'impact other product functions'로 재진술했다.",
+   "decisive_marker": "other outcomes",
+   "lures": {
+    "2": { "why": "신제품 출시 지연이라는 시간 화제를 얹었다 — 지문은 기능 간 상충만 말한다", "k": [4] },
+    "3": { "why": "requests 낱말을 반복해 다른 고객의 추가 요청으로 주체를 바꿨다", "k": [4, 5] },
+    "4": { "why": "기업 간 경쟁이라는 지문에 없는 시장 화제를 끌어왔다", "k": [1] },
+    "5": { "why": "voice of the customer 낱말만 빌렸다 — 고객이 생각 못 한 것은 기업 태도가 아님", "k": [1] }
+   },
+   "hard": ""
+  },
+  "2014A#36": {
+   "steps": [
+    { "see": "(A) 앞 일반 진술(신호에 맞춘다) → 뒤 회의 상황 구체 사례", "judge": "예시 연결 → For example", "k": [2, 3], "essential": true },
+    { "see": "(B) 앞 high 성향 → 뒤 low 성향", "judge": "대조 → In contrast", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "일반→사례, high→low 두 관계를 각각 예시·대조 연결사로 표지했다.",
+   "decisive_marker": "those who have low",
+   "lures": {
+    "1": { "why": "(B) As a result — low 성향은 high 성향의 결과가 아니라 반대 집단; 인과 방향 오류", "k": [5] },
+    "3": { "why": "(A) Otherwise — 조건 부정 관계가 아님; (B)도 인과로 잘못", "k": [3, 5] },
+    "4": { "why": "(A) Meanwhile — 화제 전환이 아니라 같은 집단의 사례", "k": [3] },
+    "5": { "why": "(A) 화제 전환 오류 + (B) Nevertheless 는 양보 — 두 집단 대비가 아님", "k": [3, 5] }
+   },
+   "hard": ""
+  },
+  "2014A#37": {
+   "steps": [
+    { "see": "(B) 'In 1493, Christopher Columbus' 첫 등장(전체 이름)", "judge": "주어진 글의 병 편지 일반론 다음 사례 도입 → (B) 첫째", "k": [4], "essential": true },
+    { "see": "(B) 폭풍 → (A) 살아 전하지 못할까 두려워 종이에 씀", "judge": "(A)가 (B) 뒤", "k": [2, 3, 5], "essential": true },
+    { "see": "(C) 'He put it' — it = (A)의 piece of paper", "judge": "(C)가 마지막", "k": [3, 6], "essential": true }
+   ],
+   "answer_relation": "사례 도입(B)→원인과 기록(A)→투척과 발견(C)의 시간순으로 고리를 이었다.",
+   "decisive_marker": "it",
+   "lures": {
+    "1": { "why": "(A)가 첫째면 Columbus 가 성 없이 첫 등장 전보다 앞에 오고 폭풍 이유가 없다 — 첫 등장보다 앞에 옴", "k": [2, 4] },
+    "3": { "why": "(B) 다음 (C)면 it 이 가리킬 종이가 아직 없음 — 지시 대상 없음", "k": [6, 3] },
+    "4": { "why": "(C)가 처음이면 He·it 지시 대상이 없음", "k": [6] },
+    "5": { "why": "(C) 첫째 지시 대상 없음 + 투척 후에 폭풍·기록이 와 시간이 거꾸로", "k": [6, 5] }
+   },
+   "hard": ""
+  },
+  "2014A#38": {
+   "steps": [
+    { "see": "도입: 인생 = 롤러코스터 비유", "judge": "각 문장은 롤러코스터 경험을 인생에 빗댄 것이어야 함", "k": [0, 1], "essential": true },
+    { "see": "④ 놀이공원 설계자의 위치 선정", "judge": "타는 사람의 경험이 아니라 설계 관점 — 비유 밖 실물 화제", "k": [5], "essential": true }
+   ],
+   "answer_relation": "roller coaster 낱말만 공유하고 비유의 축(인생 경험)에서 벗어난 문장이다.",
+   "decisive_marker": "design",
+   "lures": {
+    "1": { "why": "궤도 = 인생 사건, 통제 불가 — 비유 고리 유지", "k": [2] },
+    "2": { "why": "바닥/꼭대기 시야 = 인생의 굴곡 — 비유 고리 유지", "k": [3] },
+    "3": { "why": "출발 시 마음가짐 — 탑승 순서(시작) 고리 유지", "k": [4] },
+    "5": { "why": "끝난 뒤 회고 — 시작→중간→끝 시간 고리 완성", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2014A#39": {
+   "steps": [
+    { "see": "주어진 문장: 건너간 뒤 가방을 벤치에 두고 온 것을 깨달음", "judge": "횡단 이후, 가방 언급 이전에 와야 함", "k": [0], "essential": true },
+    { "see": "④ 뒤 'looked back at the bus stop bench … his book bag'", "judge": "가방을 처음 떠올리는 지점 앞 = ④; ③ 뒤는 아직 횡단 시작", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "횡단 시작(③ 뒤)과 벤치를 돌아봄(④) 사이의 시간·인식 공백을 메운다.",
+   "decisive_marker": "book bag",
+   "lures": {
+    "1": { "why": "아직 도와주기 전 — 시간이 거꾸로", "k": [2] },
+    "2": { "why": "도움을 제안하기 전 — 시간이 거꾸로", "k": [3] },
+    "3": { "why": "the blind man readily said yes 앞 — 횡단 완료 전", "k": [4] },
+    "5": { "why": "④ 문장이 이미 가방을 돌아봄 — 깨달음보다 뒤에 와야 할 행동이 앞에 옴", "k": [5] }
+   },
+   "hard": ""
+  },
+  "2014A#40": {
+   "steps": [
+    { "see": "시계를 가리키며 재촉, 'started losing my patience'", "judge": "필자는 짜증이 난다", "k": [7, 9], "essential": true },
+    { "see": "'voice was growing louder'", "judge": "짜증 고조 확정", "k": [12], "essential": false }
+   ],
+   "answer_relation": "losing my patience 와 목소리 커짐을 irritated 한 낱말로 요약했다.",
+   "decisive_marker": "losing my patience",
+   "lures": {
+    "1": { "why": "지루함은 가기 싫어하는 Lily 의 감정 — 인물을 바꿨다", "k": [2, 8] },
+    "3": { "why": "부러워할 대상이 없다 — 상황에 없는 감정", "k": [] },
+    "4": { "why": "재촉·언성 높임은 무관심과 반대", "k": [7, 12] },
+    "5": { "why": "긍정 감정 — 조급함·짜증과 극성 반대", "k": [9] }
+   },
+   "hard": ""
+  },
+  "2014A#41": {
+   "steps": [
+    { "see": "실제 거리보다 뇌가 인식하는 거리가 중요", "judge": "핵심 = 인식이 행동을 바꾼다", "k": [6, 10], "essential": true },
+    { "see": "마지막 'adjust the fences so that it seems easier'", "judge": "울타리를 가깝게 느끼게 하라는 비유적 당부 → ①", "k": [13], "essential": true }
+   ],
+   "answer_relation": "결론 명령 'adjust the fences'를 'Move Your Fences Closer'로 비유 그대로 제목화했다.",
+   "decisive_marker": "Simply adjust the fences",
+   "lures": {
+    "2": { "why": "team 낱말에서 팀워크라는 옆 화제를 끌어왔다", "k": [3] },
+    "3": { "why": "28%·60% 수치를 통계의 필요성으로 올렸다 — 수치는 근거일 뿐", "k": [3, 4] },
+    "4": { "why": "팀 이동은 실험 조건 — 실제 조언은 인식 조정이지 이적이 아님", "k": [3, 13] },
+    "5": { "why": "도입부 구장 조건(크기·바람)을 주제로 올렸다 — 지문은 실제 조건이 아닌 인식이 중요하다고 함", "k": [1, 2, 10] }
+   },
+   "hard": ""
+  },
+  "2014A#42": {
+   "steps": [
+    { "see": "'how achievable you think the goal is'", "judge": "생각(인식)이 스윙을 좌우", "k": [6], "essential": true },
+    { "see": "빈칸 뒤 'what our brains recognize that distance to be'", "judge": "빈칸 = perceptions", "k": [10], "essential": true }
+   ],
+   "answer_relation": "think·recognize 를 명사 perceptions 로 압축했다.",
+   "decisive_marker": "recognize",
+   "lures": {
+    "1": { "why": "실력(강점)은 실제 능력 — 지문은 실제가 아니라 인식이라고 대조", "k": [10] },
+    "3": { "why": "business 낱말에서 소득이라는 상식 연상", "k": [9] },
+    "4": { "why": "희생이라는 지문에 없는 대가 개념을 얹었다", "k": [9] },
+    "5": { "why": "'seems'를 겉모습(appearances)으로 오독 유도 — 남에게 보이는 모습이 아니라 내가 보는 방식", "k": [12, 13] }
+   },
+   "hard": "appearances 가 seem 과 의미상 가까워 보여 주체(나의 인식 vs 외양) 구분이 필요"
+  },
+  "2014A#43": {
+   "steps": [
+    { "see": "(A) 끝 'many traditional stories' → (D) 'these interesting stories'", "judge": "these 의 지시 대상이 (A) 끝 — (D) 첫째", "k": [2, 14], "essential": true },
+    { "see": "(B) 'in return for all she had taught me'", "judge": "이야기로 가르침을 받은 (D) 뒤에 (B)", "k": [4, 18], "essential": true },
+    { "see": "(C) 'My efforts were rewarded only a month later'", "judge": "(B)의 함께 공부한 노력의 결과 → 마지막", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "이야기 회상(D)→읽기 가르침 결심(B)→한 달 뒤 보상(C)의 지시·시간 고리를 이었다.",
+   "decisive_marker": "these interesting stories",
+   "lures": {
+    "1": { "why": "(B) 첫째면 in return for all she had taught me 의 가르침이 아직 안 나옴 + (D) 맨 끝은 these 의 지시 대상과 멀어짐", "k": [4, 14] },
+    "2": { "why": "(B)를 (D)보다 앞에 두면 these stories 가 (A)와 끊김 — 지시 대상 단절", "k": [14] },
+    "3": { "why": "(C)가 (B) 앞 — 노력(공부)보다 보상이 먼저, 시간이 거꾸로", "k": [6, 7] },
+    "5": { "why": "(C)가 (B) 앞 — My efforts 의 지시 대상이 없음", "k": [7] }
+   },
+   "hard": ""
+  },
+  "2014A#45": {
+   "steps": [
+    { "see": "선지 ⑤ '이야기를 듣는 것을 좋아했다'", "judge": "지문은 할머니가 이야기를 '들려주기'를 좋아함 — 행위 방향 뒤집힘", "k": [14], "essential": true },
+    { "see": "다른 선지 대조", "judge": "①~④ 일치", "k": [0, 2, 6, 8], "essential": false }
+   ],
+   "answer_relation": "liked to tell me 의 주체-행위를 '듣기'로 뒤집었다.",
+   "decisive_marker": "tell",
+   "lures": {
+    "1": { "why": "Greek immigrant at eighteen 과 일치", "k": [0] },
+    "2": { "why": "never learned to read in school 과 일치", "k": [2] },
+    "3": { "why": "books for beginners 로 함께 공부와 일치", "k": [6] },
+    "4": { "why": "HAPPY BIRTHDAY BETTY 케이크 장식과 일치", "k": [8] }
+   },
+   "hard": ""
+  }
+ }
+}

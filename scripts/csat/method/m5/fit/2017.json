@@ -1,0 +1,498 @@
+{
+  "exam": "2017",
+  "criteria": "v2.1",
+  "items": {
+    "2017#18": {
+      "type": "R-PURPOSE",
+      "criteria_type": "R-PURPOSE",
+      "fit": "통함",
+      "steps_k": [
+        [
+          2,
+          3
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#19": {
+      "type": "R-MOOD",
+      "criteria_type": "R-MOOD",
+      "fit": "통함",
+      "steps_k": [
+        [
+          0,
+          2
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#20": {
+      "type": "R-GIST",
+      "criteria_type": "R-GIST",
+      "fit": "통함",
+      "steps_k": [
+        [
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#21": {
+      "type": "R-TOPIC",
+      "criteria_type": "R-TOPIC",
+      "fit": "통함",
+      "steps_k": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#22": {
+      "type": "R-TITLE",
+      "criteria_type": "R-TITLE",
+      "fit": "통함",
+      "steps_k": [
+        [
+          5,
+          6
+        ],
+        [
+          1
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#23": {
+      "type": "R-TITLE",
+      "criteria_type": "R-TITLE",
+      "fit": "통함",
+      "steps_k": [
+        [
+          3,
+          4
+        ],
+        []
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#24": {
+      "type": "R-CHART",
+      "criteria_type": "R-CHART",
+      "fit": "통함",
+      "steps_k": [
+        [
+          3
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#25": {
+      "type": "R-FACT",
+      "criteria_type": "R-FACT",
+      "fit": "통함",
+      "steps_k": [
+        [
+          8
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#26": {
+      "type": "R-NOTICE",
+      "criteria_type": "R-NOTICE",
+      "fit": "조건 밖",
+      "steps_k": [
+        [
+          3
+        ]
+      ],
+      "condition": "선지나 항목에 '불가·없음' 표지가 있으면",
+      "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 '않는다' 표지를 원문 항목과 먼저 맞춘다",
+      "root_back": "R4",
+      "why": null
+    },
+    "2017#27": {
+      "type": "R-NOTICE",
+      "criteria_type": "R-NOTICE",
+      "fit": "통함",
+      "steps_k": [
+        [
+          0
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#28": {
+      "type": "R-GRAMMAR",
+      "criteria_type": "R-GRAMMAR",
+      "fit": "조건 밖",
+      "steps_k": [
+        [
+          8
+        ]
+      ],
+      "condition": "밑줄이 동사 수에 걸리면",
+      "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 주어부터 찾아 동사 수를 맞춘다",
+      "root_back": "R4",
+      "why": null
+    },
+    "2017#29": {
+      "type": "R-VOCAB",
+      "criteria_type": "R-VOCAB",
+      "fit": "조건 밖",
+      "steps_k": [
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "condition": "(A)(B)(C) 네모 안 두 낱말을 고르는 꼴이면",
+      "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 네모마다 두 낱말을 넣어 흐름을 본다",
+      "root_back": "R2",
+      "why": null
+    },
+    "2017#30": {
+      "type": "R-REFER",
+      "criteria_type": "R-REFER",
+      "fit": "통함",
+      "steps_k": [
+        [
+          9
+        ],
+        [
+          2,
+          4,
+          5,
+          10
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#31": {
+      "type": "R-BLANK",
+      "criteria_type": "R-BLANK",
+      "fit": "통함",
+      "steps_k": [
+        [
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#32": {
+      "type": "R-BLANK",
+      "criteria_type": "R-BLANK",
+      "fit": "통함",
+      "steps_k": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          3
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#33": {
+      "type": "R-BLANK",
+      "criteria_type": "R-BLANK",
+      "fit": "조건 밖",
+      "steps_k": [
+        [
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "condition": "빈칸 바로 뒤 문장이 빈칸 말을 받아 이을 때",
+      "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 빈칸 뒤 문장이 받는 말부터 거꾸로 본다",
+      "root_back": "R2",
+      "why": null
+    },
+    "2017#34": {
+      "type": "R-BLANK",
+      "criteria_type": "R-BLANK",
+      "fit": "통함",
+      "steps_k": [
+        [
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#35": {
+      "type": "R-IRRELEVANT",
+      "criteria_type": "R-IRRELEVANT",
+      "fit": "통함",
+      "steps_k": [
+        [
+          0,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#36": {
+      "type": "R-ORDER",
+      "criteria_type": "R-ORDER",
+      "fit": "통함",
+      "steps_k": [
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#37": {
+      "type": "R-ORDER",
+      "criteria_type": "R-ORDER",
+      "fit": "통함",
+      "steps_k": [
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          8
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#38": {
+      "type": "R-INSERT",
+      "criteria_type": "R-INSERT",
+      "fit": "통함",
+      "steps_k": [
+        [
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#39": {
+      "type": "R-INSERT",
+      "criteria_type": "R-INSERT",
+      "fit": "통함",
+      "steps_k": [
+        [
+          0,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          0
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#40": {
+      "type": "R-SUMMARY",
+      "criteria_type": "R-SUMMARY",
+      "fit": "통함",
+      "steps_k": [
+        [
+          5
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#41": {
+      "type": "X-TITLE",
+      "criteria_type": "X-TITLE",
+      "fit": "통함",
+      "steps_k": [
+        [
+          5,
+          12,
+          13
+        ],
+        []
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#43": {
+      "type": "X-ORDER",
+      "criteria_type": "X-ORDER",
+      "fit": "통함",
+      "steps_k": [
+        [
+          19
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          4
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#44": {
+      "type": "X-REFER",
+      "criteria_type": "X-REFER",
+      "fit": "통함",
+      "steps_k": [
+        [
+          7
+        ],
+        [
+          2,
+          14,
+          17,
+          21
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    },
+    "2017#45": {
+      "type": "X-FACT",
+      "criteria_type": "X-FACT",
+      "fit": "통함",
+      "steps_k": [
+        [
+          15
+        ]
+      ],
+      "condition": null,
+      "lecture_note": null,
+      "root_back": null,
+      "why": null
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "reviewed_sha": "25ac2410af155ed8892b0ceb19d3b2971b226d18",
+  "sampled": ["M2306#21", "M2306#24", "M2306#31", "M2306#36", "M2306#38", "M2306#43"],
+  "scores": {"M2306#21": 17, "M2306#24": 16, "M2306#31": 16, "M2306#36": 14, "M2306#38": 14, "M2306#43": 10},
+  "mean": 14.5,
+  "min": 10,
+  "causes": {"c1": 0, "c2": 0, "c3": 1},
+  "pass": false,
+  "problems": [
+    "c3 (open leak): M2306#43 open ability names the passage's own sequence markers (그날 밤, 어제, 뒤에, the 가 붙은 물건) = evidence markers -> item fails (10).",
+    "Exam-wide repeated frame: 「여러분」 sits in the LAST sentence of the head cue in 27/27 items (mostly 「여러분, …」 sentence-initial); not the literal 2nd-sentence frame, but the position never varies.",
+    "Repeated lure frame: 「출제자가 뭘 노렸어? // …」 recurs across many items; lure final cue always opens 「<trap name>이에요/죠.」 then a content clause (c1 regex 0, but trap-name-first template is uniform).",
+    "Analysis jargon read aloud: #36 (첫 등장 뒤집힘, 연쇄 고리 절단, 지시어 선행사 없음, 조건-귀결 절단; L4 redundant), #38 (어휘 반복 유인, 지시어 선행사 절단, 시간·인과 순서 역전), #43 (첫 등장 위반, 지시어 선행사 절단).",
+    "#36 open hints answer direction (주어진 글에 예측 이야기가 있어? 아직 없어. 그럼 순서가 보여요) - borderline.",
+    "Facts checked vs input.json for #31 #36 #43: no fact changes found."
+  ]
+}

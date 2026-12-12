@@ -1,0 +1,51 @@
+{
+  "id": "M2006#25",
+  "chart_title": "Average Kilocalorie Intake from Sugar-sweetened Beverages by the U.S. Population, 2011-2014",
+  "chart_type": "bar",
+  "unit": "Average kilocalories on a given day",
+  "chart_text": "Average Kilocalorie Intake from Sugar-sweetened Beverages by the U.S. Population, 2011-2014\n(unit: Average kilocalories on a given day)\nCategory | Male | Female\n2-5 | 65 | 59\n6-11 | 133 | 104\n12-19 | 232 | 162\n20-39 | 249 | 160\n40-59 | 172 | 111\n60 and over | 82 | 55\nNote: x축 Age group.",
+  "categories": [
+    "2-5",
+    "6-11",
+    "12-19",
+    "20-39",
+    "40-59",
+    "60 and over"
+  ],
+  "series": [
+    {
+      "name": "Male",
+      "values": [
+        65,
+        133,
+        232,
+        249,
+        172,
+        82
+      ]
+    },
+    {
+      "name": "Female",
+      "values": [
+        59,
+        104,
+        162,
+        160,
+        111,
+        55
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "x축 Age group.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "exam": "M2206",
+  "reviewer": "independent-sample",
+  "reviewed_sha": "e9c064fa2",
+  "sampled": ["M2206#18", "M2206#26", "M2206#29", "M2206#33", "M2206#38", "M2206#44"],
+  "warnings_items": [],
+  "full": false,
+  "delivery": 16,
+  "delivery_note": "화법 하한 통과 — 반말·존댓말 혼용, // 자문자답, 학생 오답 생각 인용이 고르게 살아 있다. 감점: 마무리 cue 에서 takeaway 문장을 두 번 반복하는 틀이 6문항 모두 같다(-2), 함정 long 의 trap 생각과 eliminate 설명이 어긋나는 곳(#44 lure 1)과 '출제자는 ~했어요' 도입의 기계적 반복(-2).",
+  "items": {
+    "M2206#18": { "pass": true, "problems": [] },
+    "M2206#26": { "pass": true, "problems": [] },
+    "M2206#29": { "pass": true, "problems": [] },
+    "M2206#33": { "pass": true, "problems": ["경미: open 에서 「빈칸도 자연 얘기지」를 미리 틀렸다고 말해 오답 5 를 판정 전에 일부 걷어 낸다(정답 비노출이라 통과)"] },
+    "M2206#38": { "pass": true, "problems": [] },
+    "M2206#44": { "pass": true, "problems": ["경미: lure 1 trap 생각(you 는 아무 청자)과 eliminate 설명(Mia 쪽에 붙임)이 서로 다른 오해를 말한다", "경미: lure 4 의 '단락 순서' 유인 설명이 실제로 누구를 고르게 하는지 밝히지 않는다"] }
+  }
+}

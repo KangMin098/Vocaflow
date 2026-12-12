@@ -1,0 +1,142 @@
+{
+ "M2409#18": {
+  "anchor_k": 3,
+  "marker": "therefore",
+  "signal": "연결어"
+ },
+ "M2409#19": {
+  "anchor_k": 10,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2409#20": {
+  "anchor_k": 10,
+  "marker": "so",
+  "signal": "연결어"
+ },
+ "M2409#21": {
+  "anchor_k": 3,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "M2409#22": {
+  "anchor_k": 6,
+  "marker": "so",
+  "signal": "연결어"
+ },
+ "M2409#23": {
+  "anchor_k": 5,
+  "marker": "radio",
+  "signal": "되풀이"
+ },
+ "M2409#24": {
+  "anchor_k": 2,
+  "marker": "archives",
+  "signal": "되풀이"
+ },
+ "M2409#25": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2409#26": {
+  "anchor_k": 8,
+  "marker": "while",
+  "signal": "대조·전환"
+ },
+ "M2409#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2409#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2409#29": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2409#30": {
+  "anchor_k": 4,
+  "marker": "no",
+  "signal": "부정어"
+ },
+ "M2409#31": {
+  "anchor_k": 4,
+  "marker": "leisure",
+  "signal": "되풀이"
+ },
+ "M2409#32": {
+  "anchor_k": 6,
+  "marker": "n't",
+  "signal": "부정어"
+ },
+ "M2409#33": {
+  "anchor_k": 1,
+  "marker": "only",
+  "signal": "부정어"
+ },
+ "M2409#34": {
+  "anchor_k": 1,
+  "marker": "while",
+  "signal": "대조·전환"
+ },
+ "M2409#35": {
+  "anchor_k": 3,
+  "marker": "must",
+  "signal": "판단·요청 표현"
+ },
+ "M2409#36": {
+  "anchor_k": 3,
+  "marker": "these",
+  "signal": "지시어"
+ },
+ "M2409#37": {
+  "anchor_k": 7,
+  "marker": "also",
+  "signal": "연결어"
+ },
+ "M2409#38": {
+  "anchor_k": 7,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "M2409#39": {
+  "anchor_k": 4,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "M2409#40": {
+  "anchor_k": 6,
+  "marker": "historical",
+  "signal": "되풀이"
+ },
+ "M2409#41": {
+  "anchor_k": 0,
+  "marker": "forget",
+  "signal": "되풀이"
+ },
+ "M2409#42": {
+  "anchor_k": 10,
+  "marker": "n't",
+  "signal": "부정어"
+ },
+ "M2409#43": {
+  "anchor_k": 17,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "M2409#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "M2409#45": {
+  "anchor_k": 9,
+  "marker": "however",
+  "signal": "대조·전환"
+ }
+}

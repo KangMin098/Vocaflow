@@ -1,0 +1,24 @@
+{
+  "exam": "2019",
+  "mode": "light (INBOX 21:15)",
+  "sampled": ["2019#25", "2019#31", "2019#36"],
+  "scores": {
+    "2019#25": {"type": "R-CHART", "fit": "조건 밖", "deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 1, "fact_errors": 0,
+      "auto_fail": ["open 누설"],
+      "notes": "transform: 순위와 값 따로 → 두 값 크기 비교 → 끝 core+but 정상. 수치(9,000→186,000, 351,000, 20배=180,000) input 과 일치. 그러나 open pause 「and 로 두 절이 이어진 선지」는 선지 중 ③ 하나만 해당(⑤는 Although)해 정답을 짚어 줌. head 「배수 계산 하나 맞았다」도 배수+순위가 함께 든 ③을 가리킴."},
+    "2019#31": {"type": "R-BLANK", "fit": "통함", "deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "같은 뜻 문장 찾기 → 예들을 묶어 올리기 → 중심 생각 쪽 정하기, 끝 core+but. 첫 cue 「방향부터」는 otherwise 갈래(1,4,2)에 없는 걸음이지만 표지 없음을 확인해 but 갈래로 넘기는 조건 갈래 처리 — 별도 수정 중이라 기록만. myth 문장(열에 둘도) 시험 내 중복 없음."},
+    "2019#36": {"type": "R-ORDER", "fit": "통함", "deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "받을 말 찾기 → 이음말 방향 → 끝까지 이어 읽기, 끝 = takeaway.line. 함정 이름(지시어 선행사 절단·총론-각론 역전·어휘 반복 유인)은 원본 고정 이름이라 허용. 사실 일치."}
+  },
+  "means": {"deliver": 16.3, "transfer": 4.0},
+  "pass": false,
+  "failing_fragments": [
+    {"id": "2019#25", "fragment": "open.pauses[0] + open.cues[0].s[1]",
+     "quote": "and 로 두 절이 이어진 선지는 어떻게 확인할까요? / 「배수 계산 하나 맞았다. 이 선지는 통과.」",
+     "reason": "open 누설 — 'and 로 이은 두 절'·'배수+자리' 묘사가 정답 ③만 가진 모양을 지목",
+     "fix": "open 을 선지 모양 대신 일반 습관으로: 예) 「한 선지에 말이 둘 들면 어떻게 볼까요?」 옵션 「하나만 맞으면 통과 / 말마다 따로 표에 맞댄다」, head 의 '배수 계산' 문구는 '숫자 하나 맞았다'로"}
+  ]
+}

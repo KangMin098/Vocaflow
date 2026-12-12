@@ -1,0 +1,551 @@
+{
+ "exam": "M2609",
+ "criteria": "v2.1",
+ "items": {
+  "M2609#18": {
+   "type": "R-PURPOSE",
+   "criteria_type": "R-PURPOSE",
+   "fit": "통함",
+   "steps_k": [
+    [
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#19": {
+   "type": "R-MOOD",
+   "criteria_type": "R-MOOD",
+   "fit": "통함",
+   "steps_k": [
+    [
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#20": {
+   "type": "R-CLAIM",
+   "criteria_type": "R-CLAIM",
+   "fit": "통함",
+   "steps_k": [
+    [
+     4
+    ],
+    [
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#21": {
+   "type": "R-IMPLY",
+   "criteria_type": "R-IMPLY",
+   "fit": "통함",
+   "steps_k": [
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     2,
+     3,
+     8
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#22": {
+   "type": "R-GIST",
+   "criteria_type": "R-GIST",
+   "fit": "통함",
+   "steps_k": [
+    [
+     2
+    ],
+    [
+     8
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#23": {
+   "type": "R-TOPIC",
+   "criteria_type": "R-TOPIC",
+   "fit": "통함",
+   "steps_k": [
+    [
+     1
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#24": {
+   "type": "R-TITLE",
+   "criteria_type": "R-TITLE",
+   "fit": "안 통함",
+   "steps_k": [
+    [
+     3
+    ],
+    [
+     3,
+     7
+    ]
+   ],
+   "condition": null,
+   "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 두 축을 함께 담는 제목을 찾는다",
+   "root_back": "R1",
+   "why": "S2의 Yet·But 꺾임이 없고 결론이 떨어짐·이어짐 두 축을 한 문장에 묶어 S1만으로 한쪽 축 제목을 거르지 못한다"
+  },
+  "M2609#25": {
+   "type": "R-CHART",
+   "criteria_type": "R-CHART",
+   "fit": "통함",
+   "steps_k": [
+    [
+     6
+    ],
+    [
+     6
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#26": {
+   "type": "R-FACT",
+   "criteria_type": "R-FACT",
+   "fit": "조건 밖",
+   "steps_k": [
+    [
+     8
+    ]
+   ],
+   "condition": "선지에 때·차례 말이 들어 있으면",
+   "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 사건을 시간 줄로 세운다",
+   "root_back": "R4",
+   "why": null
+  },
+  "M2609#27": {
+   "type": "R-NOTICE",
+   "criteria_type": "R-NOTICE",
+   "fit": "조건 밖",
+   "steps_k": [
+    [
+     7
+    ]
+   ],
+   "condition": "선지나 항목에 '불가·없음' 표지가 있으면",
+   "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 없음 표지부터 확인한다",
+   "root_back": "R4",
+   "why": null
+  },
+  "M2609#28": {
+   "type": "R-NOTICE",
+   "criteria_type": "R-NOTICE",
+   "fit": "통함",
+   "steps_k": [
+    [
+     10
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#29": {
+   "type": "R-GRAMMAR",
+   "criteria_type": "R-GRAMMAR",
+   "fit": "통함",
+   "steps_k": [
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#30": {
+   "type": "R-VOCAB",
+   "criteria_type": "R-VOCAB",
+   "fit": "통함",
+   "steps_k": [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#31": {
+   "type": "R-BLANK",
+   "criteria_type": "R-BLANK",
+   "fit": "통함",
+   "steps_k": [
+    [
+     1
+    ],
+    [
+     7
+    ],
+    [
+     1,
+     7,
+     8
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#32": {
+   "type": "R-BLANK",
+   "criteria_type": "R-BLANK",
+   "fit": "조건 밖",
+   "steps_k": [
+    [
+     3
+    ],
+    [
+     6
+    ],
+    [
+     3,
+     6,
+     8
+    ]
+   ],
+   "condition": "대조 신호 없이 같은 방향으로만 이어질 때",
+   "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 같은 방향 말끼리 맞댄다",
+   "root_back": "R2",
+   "why": null
+  },
+  "M2609#33": {
+   "type": "R-BLANK",
+   "criteria_type": "R-BLANK",
+   "fit": "조건 밖",
+   "steps_k": [
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     2,
+     3,
+     4
+    ]
+   ],
+   "condition": "빈칸 바로 뒤 문장이 빈칸 말을 받아 이을 때",
+   "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 빈칸을 받는 뒤 문장부터 본다",
+   "root_back": "R1",
+   "why": null
+  },
+  "M2609#34": {
+   "type": "R-BLANK",
+   "criteria_type": "R-BLANK",
+   "fit": "조건 밖",
+   "steps_k": [
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "condition": "빈칸 바로 뒤 문장이 빈칸 말을 받아 이을 때",
+   "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 뒤 문장의 실제 관행을 본다",
+   "root_back": "R1",
+   "why": null
+  },
+  "M2609#35": {
+   "type": "R-IRRELEVANT",
+   "criteria_type": "R-IRRELEVANT",
+   "fit": "통함",
+   "steps_k": [
+    [
+     3
+    ],
+    [
+     3,
+     5,
+     6,
+     7
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#36": {
+   "type": "R-ORDER",
+   "criteria_type": "R-ORDER",
+   "fit": "통함",
+   "steps_k": [
+    [
+     6
+    ],
+    [
+     9
+    ],
+    [
+     6,
+     9
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#37": {
+   "type": "R-ORDER",
+   "criteria_type": "R-ORDER",
+   "fit": "통함",
+   "steps_k": [
+    [
+     5
+    ],
+    [
+     2
+    ],
+    [
+     5,
+     2,
+     3,
+     6,
+     7
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#38": {
+   "type": "R-INSERT",
+   "criteria_type": "R-INSERT",
+   "fit": "통함",
+   "steps_k": [
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#39": {
+   "type": "R-INSERT",
+   "criteria_type": "R-INSERT",
+   "fit": "통함",
+   "steps_k": [
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#40": {
+   "type": "R-SUMMARY",
+   "criteria_type": "R-SUMMARY",
+   "fit": "통함",
+   "steps_k": [
+    [
+     3
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#41": {
+   "type": "X-TITLE",
+   "criteria_type": "X-TITLE",
+   "fit": "통함",
+   "steps_k": [
+    [
+     9
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#42": {
+   "type": "X-VOCAB",
+   "criteria_type": "X-VOCAB",
+   "fit": "통함",
+   "steps_k": [
+    [
+     6
+    ],
+    [
+     8
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#43": {
+   "type": "X-ORDER",
+   "criteria_type": "X-ORDER",
+   "fit": "통함",
+   "steps_k": [
+    [
+     8
+    ],
+    [
+     8
+    ],
+    [
+     8
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#44": {
+   "type": "X-REFER",
+   "criteria_type": "X-REFER",
+   "fit": "통함",
+   "steps_k": [
+    [
+     18
+    ],
+    [
+     19
+    ],
+    [
+     18,
+     19
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "M2609#45": {
+   "type": "X-FACT",
+   "criteria_type": "X-FACT",
+   "fit": "통함",
+   "steps_k": [
+    [
+     8
+    ],
+    [
+     8
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  }
+ }
+}

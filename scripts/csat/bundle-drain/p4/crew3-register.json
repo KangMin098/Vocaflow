@@ -1,0 +1,32 @@
+{
+  "crew": 3,
+  "note": "리드가 apps/web/src/lib/csat/bundles/load.ts 에 등록한다. 각 묶음 bundle-check 문제 0건(청크 chunk-bundle-p4c3-merged.json, 커밋하지 않는 작업 폴더).",
+  "bundles": [
+    { "id": "summary-02", "type": "R-SUMMARY", "study": ["2025#40", "M2609#40"], "transfer": "M2509#40" },
+    { "id": "grammar-02", "type": "R-GRAMMAR", "study": ["2026#29", "2025#29"], "transfer": "M2409#29" },
+    { "id": "grammar-03", "type": "R-GRAMMAR", "study": ["M2606#29", "M2206#29"], "transfer": "M2309#29" },
+    { "id": "vocab-02", "type": "R-VOCAB", "study": ["2025#30", "M2706#30"], "transfer": "2024#30" }
+  ],
+  "imports": [
+    "import summary02 from './summary-02.json'",
+    "import summary02Lecture from './summary-02.lecture.json'",
+    "import grammar02 from './grammar-02.json'",
+    "import grammar02Lecture from './grammar-02.lecture.json'",
+    "import grammar03 from './grammar-03.json'",
+    "import grammar03Lecture from './grammar-03.lecture.json'",
+    "import vocab02 from './vocab-02.json'",
+    "import vocab02Lecture from './vocab-02.lecture.json'"
+  ],
+  "entries": [
+    "{ def: summary02 as unknown as BundleDef, lecture: lectureOf(summary02Lecture) },",
+    "{ def: grammar02 as unknown as BundleDef, lecture: lectureOf(grammar02Lecture) },",
+    "{ def: grammar03 as unknown as BundleDef, lecture: lectureOf(grammar03Lecture) },",
+    "{ def: vocab02 as unknown as BundleDef, lecture: lectureOf(vocab02Lecture) },"
+  ],
+  "coverage_recent5": { "R-SUMMARY": "5/5", "R-GRAMMAR": "5/5", "R-VOCAB": "5/5" },
+  "other_types_existing": {
+    "R-MOOD": ["mood-01"], "R-REFER": ["refer-01"], "X-REFER": ["xrefer-01"], "R-FACT": ["fact-01"], "R-NOTICE": ["notice-01"], "R-CHART": ["chart-01"],
+    "X-BLANK": ["xblank-01"], "X-FACT": ["xfact-01"], "X-ORDER": ["xorder-01"], "X-TITLE": ["xtitle-01"], "X-VOCAB": ["xvocab-01"]
+  },
+  "review": "독립 심사는 리드에게 넘긴다(묶음조 자체 심사 없음)"
+}

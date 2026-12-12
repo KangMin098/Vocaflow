@@ -1,0 +1,142 @@
+{
+ "2018#18": {
+  "anchor_k": 4,
+  "marker": "please",
+  "signal": "판단·요청 표현"
+ },
+ "2018#19": {
+  "anchor_k": 0,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2018#20": {
+  "anchor_k": 7,
+  "marker": "have to",
+  "signal": "판단·요청 표현"
+ },
+ "2018#21": {
+  "anchor_k": 8,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2018#22": {
+  "anchor_k": 2,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2018#23": {
+  "anchor_k": 5,
+  "marker": "therefore",
+  "signal": "연결어"
+ },
+ "2018#24": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2018#25": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2018#26": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2018#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2018#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2018#29": {
+  "anchor_k": 4,
+  "marker": "on the contrary",
+  "signal": "대조·전환"
+ },
+ "2018#30": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "2018#31": {
+  "anchor_k": 5,
+  "marker": "apocalypse",
+  "signal": "되풀이"
+ },
+ "2018#32": {
+  "anchor_k": 7,
+  "marker": "so",
+  "signal": "연결어"
+ },
+ "2018#33": {
+  "anchor_k": 5,
+  "marker": "thus",
+  "signal": "연결어"
+ },
+ "2018#34": {
+  "anchor_k": 4,
+  "marker": "n't",
+  "signal": "부정어"
+ },
+ "2018#35": {
+  "anchor_k": 3,
+  "marker": "them",
+  "signal": "지시어"
+ },
+ "2018#36": {
+  "anchor_k": 5,
+  "marker": "they",
+  "signal": "지시어"
+ },
+ "2018#37": {
+  "anchor_k": 2,
+  "marker": "they",
+  "signal": "지시어"
+ },
+ "2018#38": {
+  "anchor_k": 5,
+  "marker": "they",
+  "signal": "지시어"
+ },
+ "2018#39": {
+  "anchor_k": 7,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "2018#40": {
+  "anchor_k": 3,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "2018#41": {
+  "anchor_k": 10,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "2018#42": {
+  "anchor_k": 13,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "2018#43": {
+  "anchor_k": 6,
+  "marker": "steve",
+  "signal": "되풀이"
+ },
+ "2018#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "2018#45": {
+  "anchor_k": 19,
+  "marker": "only",
+  "signal": "부정어"
+ }
+}

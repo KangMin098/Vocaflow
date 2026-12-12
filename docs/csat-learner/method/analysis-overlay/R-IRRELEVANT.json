@@ -1,0 +1,1852 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2014A#38",
+   "field": "design_intent",
+   "value": "첫 문장이 '인생은 롤러코스터 타기'라는 비유를 세우고 나머지는 타는 사람 you 로 그 비유를 잇는다. 같은 낱말을 쓰되 you 를 놀이공원 설계자로 바꾼 문장을 끼워, 겹치는 낱말의 역할이 축과 같은지 보는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2014A#38",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 글의 축(인생을 롤러코스터 타기에 빗댐)을 한 줄로 정한다.",
+     "on_fail": "비유의 두 항(인생·탑승)을 나눠 적는다."
+    },
+    {
+     "step": "표시된 문장마다 you 가 타는 사람인지 다른 역할인지 보고 축에서 벗어난 것을 가른다.",
+     "on_fail": "롤러코스터 낱말이 비유로 쓰였는지 실물로 쓰였는지 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 the ride·it 같은 고리가 남는지 확인한다.",
+     "on_fail": "시작과 끝을 짝짓는 문장을 찾아 고리를 맞춘다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2014A#38",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "트랙이라는 부품 이름이 주어라 놀이기구 설명처럼 보인다.",
+     "how_to_reject": "괄호 안에서 트랙을 인생 사건이라고 직접 이어 비유 축을 지킨다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "인생이라는 낱말이 없고 탑승 묘사만 있다.",
+     "how_to_reject": "이 문장의 you 는 타는 사람이고 아래·위는 첫 문장의 오르내림을 받는다."
+    },
+    {
+     "n": 3,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "여기서만 명령문 조언으로 층위가 바뀐다.",
+     "how_to_reject": "the ride 가 첫 문장의 롤러코스터 타기를 받고 시작 국면을 이어 고리가 남는다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "④는 'When you design an amusement park for children, you should carefully consider the location of the roller coaster.' 로 you 가 놀이공원을 설계하는 사람이고 roller coaster 가 배치할 설비다 — ①③⑤의 you 는 트랙에 실려 가는 사람이라('You can’t control which way the track (or in this case, life events) will take you' · 'try to enjoy the ride') 롤러코스터가 인생을 빗대는 매체인데, ④에서만 you 가 설계자로 바뀌고 비유가 실물 놀이기구로 돌아간다. amusement park · location 은 앞뒤 어디에도 다시 나오지 않는다. ④를 빼면 앞뒤가 곧바로 이어진다 — ⑤의 'When it’s over' 의 it 은 ③의 'try to enjoy the ride' 의 the ride 를 받고, ③의 'When you’re starting out' 과 ⑤의 'When it’s over' 가 한 번의 탑승의 시작과 끝으로 짝을 이룬다. ④가 사이에 끼면 그 it 이 바로 앞의 설계 작업을 받게 된다.",
+     "confirmed_at": {
+      "note": "roller coaster 를 지문에서 유일하게 첫 문장과 똑같이 되풀이하는 문장이라 낱말만 보면 가장 붙어 보인다.",
+      "sentence_index": [
+       5,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "보다를 되풀이하고 구어 평가가 갑자기 나온다.",
+     "how_to_reject": "it 이 앞 문장의 the ride 를 받아 시작·끝의 짝을 완성한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2015#35",
+   "field": "design_intent",
+   "value": "도입이 '기술 탓하기'를 잘못된 통념이라 못 박은 뒤, 오염이 설계 요건이 아니었기 때문 → 깨끗한 차가 요구되면 만들어진다 → 그 선택지는 시간·투자가 든다 → 기술은 사람들 뜻에 반응한다로 한 논증을 세운다. 같은 환경 소재지만 이 사슬에 걸리지 않는 문장을 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2015#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(오염은 기술 탓이 아니라 사람들이 요구하지 않았기 때문)을 정한다.",
+     "on_fail": "misguided 가 무엇을 가리키는지 적는다."
+    },
+    {
+     "step": "표시된 문장마다 이 논증의 어느 고리(원인·대안·비용·일반화)를 말하는지 보고 벗어난 것을 가른다.",
+     "on_fail": "태양광처럼 새 소재가 나온 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 This last option 같은 지시어가 받을 말이 남는지 확인한다.",
+     "on_fail": "열거의 마지막 항목이 어느 문장에 있는지 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2015#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "If 가정문이라 사례 서술처럼 보인다.",
+     "how_to_reject": "귀결부가 오염이 고려 대상이 아니었다고 해 기술 탓이 아니라는 축을 받친다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "②는 'Solar energy can be a practical alternative energy source for us in the foreseeable future.' 로 어떤 에너지원이 실용적인가를 말한다 — 이 글이 다투는 것은 '기술이 사람들이 원하는 바에 반응한다' 이고 ①③④⑤가 모두 자동차라는 한 사례로 그 반응을 따라간다(pollution was not recognized as a problem which engineers had to consider → now that it has been decided that cleaner cars are wanted → This last option ... would require several years and much investment → technology is responsive to the will of the people). ②만 요구와 반응이라는 축을 건드리지 않고 solar energy 는 뒤에서 다시 나오지 않는다. ②를 빼면 앞뒤가 곧바로 이어진다 — ④의 'This last option' 은 앞에 둘 이상 나열된 선택지의 마지막 항을 받는 표현인데, 나열은 ③의 'less polluting cars will be produced; cars which scarcely pollute at all could even be made' 뿐이고 그 마지막이 '아예 오염시키지 않는 차' 다. ②는 단독 진술이라 열거의 항이 되지 못한다.",
+     "confirmed_at": {
+      "note": "②(4번째 문장)를 빼면 ③(5번째)의 열거가 ④(6번째)의 This last option 에 바로 닿는다.",
+      "sentence_index": [
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "한 문장 안에서 방향이 두 번 꺾인다.",
+     "how_to_reject": "뒤 문장의 This last option 이 이 문장의 '거의 오염 없는 차'를 받아, 빼면 선행사가 사라진다."
+    },
+    {
+     "n": 4,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "마지막 선택지가 어디서 나왔는지 바로 안 보인다.",
+     "how_to_reject": "This last option 은 앞 문장 열거의 마지막 항목을 받아 고리가 이어진다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "자동차에서 기술 일반으로 층위가 올라간다.",
+     "how_to_reject": "사람들의 뜻에 반응한다는 말이 앞의 깨끗한 차가 요구된다를 일반화해 축과 같은 쪽이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2016#39",
+   "field": "design_intent",
+   "value": "도입이 '다섯 감각을 다 써 음식의 질을 분석한다'를 세우고 겉모습·냄새 → 입 안 → 복합 판정 → 명칭 문제로 단계를 잇는다. 같은 명사구를 쓰되 기준을 감각이 아니라 영양으로 바꾼 문장을 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2016#39",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(다섯 감각으로 음식을 분석)을 정한다.",
+     "on_fail": "five senses 를 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 판단 기준이 감각인지 다른 것인지 보고 벗어난 것을 가른다.",
+     "on_fail": "비타민·열량 같은 기준 낱말을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 Here·this 같은 지시어 고리가 남는지 확인한다.",
+     "on_fail": "Here 가 받을 장소를 한 칸 더 위에서 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2016#39",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "영양 문장과 같은 명사구를 공유한다.",
+     "how_to_reject": "다음 문장이 이 문장의 겉모습·냄새를 그대로 받아 다음 단계로 넘어간다."
+    },
+    {
+     "n": 2,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "당연한 말이라 빼도 될 것 같다.",
+     "how_to_reject": "뒤 문장의 Here 가 받을 장소는 이 문장의 입 안뿐이다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "③은 'The value of a particular food is an estimation of how good it is, based on its level of vitamins, minerals, or calories.' 로 음식의 가치를 재는 잣대를 영양소 함량으로 정의한다 — 도입이 'humans use all their five senses to analyze food quality' 로 잣대를 감각으로 못 박았고 ①이 'A first judgment about the value of a food source is made on its appearance and smell' 로 같은 명사구(the value of a food)에 감각이라는 기준을 붙여 두었는데, ③만 같은 명사구의 기준을 영양소로 바꾼다. vitamins · minerals · calories 는 ④·⑤에서 한 번도 다시 나오지 않는다. ③을 빼면 앞뒤가 곧바로 이어진다 — ④의 첫 낱말 'Here' 는 앞에 장소가 지정돼 있어야 쓰는 부사이고, 지문에서 장소를 대는 표현은 ②의 'is taken into the mouth' 뿐이다. 그래서 ②-④가 붙으면 '입에 넣는다 → 여기서 삼킬지 뱉을지 결정한다' 로 단계가 이어진다.",
+     "confirmed_at": {
+      "note": "the value of a particular food 라는 ①과 겹치는 명사구로 시작해 본론의 정의문처럼 보이고, 비타민·미네랄·칼로리라는 구체 정보가 있어 정보량이 많아 보인다.",
+      "sentence_index": [
+       5,
+       7
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "바로 앞 문장에서 Here 의 장소를 못 찾는다.",
+     "how_to_reject": "Here 는 두 칸 위의 입 안을 받고 촉각·청각은 다섯 감각의 나머지다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "맛과 풍미라는 용어 구분이 새로 나온다.",
+     "how_to_reject": "this complex interaction 이 앞 문장의 복합 감각 분석을 받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2017#35",
+   "field": "design_intent",
+   "value": "도입이 '직업으로 자기를 소개하는 사람들'을 세우고 믿는 대로 된다 → 개성을 잃는다 → 직업은 영원하지 않다 → 그 경우 충격이 온다로 부정적 귀결을 잇는다. 같은 직업 어휘를 쓰되 평가 방향이 반대인 문장을 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2017#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(직업으로 자신을 규정하는 것의 위험)을 정한다.",
+     "on_fail": "These people 이 무엇을 하는지 적는다."
+    },
+    {
+     "step": "표시된 문장마다 평가 방향이 위험 쪽인지 보고 벗어난 것을 가른다.",
+     "on_fail": "경력이 좋아진다 같은 긍정 평가 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 this practice·In such a case 고리가 남는지 확인한다.",
+     "on_fail": "this practice 후보를 위로 두 칸까지 올려 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2017#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "범죄는 아니라는 양보가 튀어 보인다.",
+     "how_to_reject": "doing this 가 앞 문장의 직업으로 소개하기를 받아 고리가 이어진다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "②는 'Identifying what we can do in the workplace serves to enhance the quality of our professional career.' 로 관행의 귀결을 '경력의 질이 높아진다' 는 이득으로 매긴다 — ①③④⑤는 같은 관행의 귀결을 'we become what we believe' → 'tend to lose their individuality' → 'you may lose your job for countless reasons' → 'suffer from an inevitable social and mental trauma' 로 한 방향의 손실로 몰고 간다. ②를 빼면 앞뒤가 곧바로 이어진다 — ③의 'People who follow this practice' 에서 this practice 가 받아야 할 관행은 도입의 '자기를 직업으로 소개하기' 와 ①의 'doing this' 이고, ② 바로 뒤에 두면 this practice 가 '직장에서 할 수 있는 일을 규정하기' 를 받아 '경력의 질을 높인다던 관행이 개성을 잃게 한다' 는 모순이 된다. ②의 professional career 는 ④·⑤ 어디에서도 다시 나오지 않는다.",
+     "confirmed_at": {
+      "note": "workplace · professional career 처럼 지문의 직업 어휘장을 그대로 써서 화제가 같아 보인다 — 겹치는 낱말이 단서가 아니라 미끼인 자리다.",
+      "sentence_index": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "바로 앞 문장과 충돌해 보인다.",
+     "how_to_reject": "this practice 는 도입의 직업으로 자기 소개하기를 받아 축과 같은 방향이다."
+    },
+    {
+     "n": 4,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "However 로 고용 안정 이야기로 갈아탄 듯하다.",
+     "how_to_reject": "뒤 문장의 In such a case 가 받을 경우는 이 문장의 실직뿐이다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "강한 새 낱말이 끝에 몰려 나온다.",
+     "how_to_reject": "In such a case 가 앞의 실직 상황을 받고 끝 구절이 직업 정체성을 되받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2019#35",
+   "field": "design_intent",
+   "value": "도입이 '사진이 모방을 더 잘해 회화가 위기에 놓였다'로 대립을 세우고, 일부 사례 → But by and large 큰 줄기(추상으로) → 내면과 상상으로 귀결한다. Therefore 를 달고 귀결 자리를 가로채되 방향만 반대인 문장을 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2019#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(사진 때문에 회화가 재현에서 벗어남)을 정한다.",
+     "on_fail": "crisis 다음 문장들이 무엇을 대응으로 내놓는지 본다."
+    },
+    {
+     "step": "표시된 문장마다 평가 방향이 축과 같은 쪽인지 보고 벗어난 것을 가른다.",
+     "on_fail": "결론 표지가 붙은 문장의 내용 방향을 따로 확인한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 But·Since 같은 연결 고리가 남는지 확인한다.",
+     "on_fail": "by and large 가 무엇을 인정하고 돌아오는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2019#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "위기 직후 실용적 사용이 와 평가가 바뀐다.",
+     "how_to_reject": "다음 문장이 인상주의 화가의 도구 사용으로 이 문장을 바로 받는다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "사진·화가 낱말이 가장 많이 겹친다.",
+     "how_to_reject": "도구 용법이 있어야 뒤의 But 이 뒤집을 대상이 생겨 고리가 남는다."
+    },
+    {
+     "n": 3,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "But 이 앞 두 문장을 뒤집고 새 낱말이 나온다.",
+     "how_to_reject": "by and large 는 일부 사례를 인정한 뒤 큰 줄기로 돌아오는 연결 표지다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "④는 'Therefore, the painters of that century put more focus on expressing nature, people, and cities as they were in reality' 로 귀결이 현실 그대로의 재현 쪽이다. 그런데 Therefore 가 받는 바로 앞 ③의 귀결은 'moving away from direct representation and reproduction to the abstract painting' 이고, 뒤 ⑤의 귀결은 'represent things as they were in their imagination' 이다. ④와 ⑤는 'as they were in ~' 이라는 같은 틀을 쓰면서 reality 와 their imagination 한 자리만 갈렸으므로 같은 글의 같은 방향이 될 수 없다. 게다가 도입 2문장이 'The photograph ... did the work of imitating nature better than the painter ever could' 라고 못 박았으므로 화가가 현실 재현을 더 파고들 이유가 지문에서 나오지 않는다. ④를 가리면 ③의 abstract painting of the twentieth century 가 ⑤의 look inward 로 곧장 이어진다.",
+     "confirmed_at": {
+      "note": "④를 한 문장으로 떼어 읽으면 '20세기 화가들이 현실을 더 표현하려 했다' 는 그럴듯한 진술이다. 확정은 ⑤가 같은 틀에 반대 낱말(their imagination)을 넣어 귀결을 다시 대는 자리에서 난다. 이 문항은 이 유형에서 드물게 극성 충돌이 직접 보이는 경우이고, 나머지 두 문항(2021#35 · M2109#35)처럼 '참이지만 딴 이야기' 인 설계와는 결이 다르다.",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "끝의 열거가 새 이야기처럼 보인다.",
+     "how_to_reject": "그 열거는 상상 속 모습을 그리는 수단이라 같은 문장 안 덩이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2020#35",
+   "field": "design_intent",
+   "value": "속담 쌍을 두 번 깔아 형식을 익숙하게 하고, 비판을 '통찰이 적다 → 지침은 더 적다'로 한 단계씩 낮춘다. 인과 표지와 축 명사를 다 갖춘 문장이 받을 앞 문장이 실제로 있는지 보는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2020#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(속담은 서로 모순돼 지침이 못 된다)을 정한다.",
+     "on_fail": "contradicts itself 를 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 비판의 어느 단계을 말하는지 보고 벗어난 것을 가른다.",
+     "on_fail": "속담을 편드는 평가 방향의 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 They·even less·That is why 고리가 남는지 확인한다.",
+     "on_fail": "That is why 가 받을 앞 문장 내용을 소리 내어 이어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2020#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "같은 형식의 쌍이 되풀이된다.",
+     "how_to_reject": "often 은 사례가 둘 이상이어야 성립하고 다음 문장의 Each of these 가 이 쌍을 받는다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "앞 절이 속담을 편드는 말처럼 읽힌다.",
+     "how_to_reject": "but 뒤 주절이 통찰이 적다고 해 비판 쪽에 놓이고 뒤의 even less 가 이를 잇는다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "③은 'That is why we heavily depend on aphorisms whenever we face difficulties and challenges in the long journey of our lives.' 로 격언에 크게 의존한다는 귀결을 낸다 — 그런데 That is why 가 근거로 삼아야 할 바로 앞 ②의 결론은 'aphorisms provide little insight into relations among people' 이라, 통찰을 거의 주지 못한다에서 그래서 크게 의존한다가 나오지 않는다. ③을 빼면 앞뒤가 곧바로 이어진다 — ④의 'They provide even less guidance in situations where we must make decisions.' 에서 even less 는 '이미 적게 준다' 는 진술이 바로 앞에 있어야 성립하는 비교급 강조이고 그 진술이 ②의 provide little insight 다. They 의 선행사도 ②의 aphorisms 다. ③이 끼면 They 가 '의존하는 우리' 를 받고 even less 가 이어받을 앞 항이 뒤집힌다.",
+     "confirmed_at": {
+      "note": "That is why 라는 인과 표지와 aphorisms 라는 축 명사를 갖춰 형식은 이어진 척한다 — 표지가 붙어 있다는 이유로 후보에서 빼기 쉽다.",
+      "sentence_index": [
+       4,
+       6
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "주어가 They 뿐이라 겉돈다.",
+     "how_to_reject": "They 가 앞 문장의 속담을 받고 even less 가 단계를 잇는다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "속담 쌍을 세 번째로 되풀이한다.",
+     "how_to_reject": "이 쌍은 앞 문장의 결정 상황을 받는 예시라 기능이 다르다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2021#35",
+   "field": "design_intent",
+   "value": "앞 세 문장이 '유머가 조직 구성원을 묶는다'를 세우고 이후 문장이 소속감·구성원 자격으로 그 결속을 잇는다. 유머 낱말을 쓰되 '주의를 끌어 광고에 쓰인다'는, 떼어 읽으면 맞는 상식 문장을 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2021#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(유머가 조직 결속을 만든다)을 정한다.",
+     "on_fail": "누구 사이의 유머인지 적는다."
+    },
+    {
+     "step": "표시된 문장마다 유머가 조직 구성원 사이의 결속을 말하는지 다른 측면을 말하는지 가른다.",
+     "on_fail": "광고·소비자처럼 조직 밖 대상을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 공유 사건·소속감 고리가 남는지 확인한다.",
+     "on_fail": "앞 문장 낱말을 되받는 표현을 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2021#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "웃기지 않은 사고를 길게 서술한다.",
+     "how_to_reject": "처음엔 화를 부른 사건도 되풀이해 말하면 유머가 된다는 앞 문장의 사례라 축 안에 있다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "생략이 많고 인용이 끼어 있다.",
+     "how_to_reject": "공유된 사건이 첫 문장의 웃음을 되받고 소속감이 뒤 문장으로 이어진다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "정답 문장은 humor·humorous elements 로 소재를 유지하지만, 효과가 capture people’s attention 이고 무대가 commercials 여서 문장 5(②)의 a sense of belonging, 문장 7(④)의 bonds among organization members 같은 구성원 사이의 관계를 말하지 않는다. 떼어 읽으면 참인 상식이라 틀린 진술 찾기로는 걸리지 않는다.",
+     "confirmed_at": {
+      "note": "⑤ 선지 문자열 끝에 각주(* subservient)가 붙어 있으나 원문 선지는 membership in the organization 에서 끝난다.",
+      "sentence_index": [
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "앞 주장을 중간에 되풀이하는 듯하다.",
+     "how_to_reject": "이 문장의 결속이 앞의 소속감을 일반화하고 뒤 문장의 구성원 자격으로 이어진다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "요구된다·배지 같은 과장된 표현이 있다.",
+     "how_to_reject": "even 이 앞 문장의 결속에서 한 걸음 더 나간 강화를 표시해 고리가 이어진다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2022#35",
+   "field": "design_intent",
+   "value": "units 를 다섯 문장에 모두 심고, 한 문장에서만 그 지시 대상을 '기업 안 수익 부서'로 바꿨다. 그 문장은 협력·통합이라는 축과 반대로 '떼어 내기'를 말하므로, 평가 방향과 지시 대상을 보는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2022#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(정보 체계가 기업 간 협력 방식을 바꿨다)을 정한다.",
+     "on_fail": "This is particularly true 의 This 를 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 units 가 무엇을 가리키는지, 방향이 협력 쪽인지 보고 벗어난 것을 가른다.",
+     "on_fail": "떼어 내기처럼 반대 방향 동사를 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 these different units 같은 지시 고리가 남는지 확인한다.",
+     "on_fail": "마지막 문장의 지시사가 받을 앞 말을 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2022#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "정보 체계를 다시 부르지 않고 새 소재를 꺼낸다.",
+     "how_to_reject": "This 가 첫 문장의 사업 방식 변화를 받아 고리가 이어진다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "units 와 firms 를 되풀이한다.",
+     "how_to_reject": "범위를 한 기업에서 여러 기업으로 넓히는 확장이라 축과 같은 쪽이다."
+    },
+    {
+     "n": 3,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "내부 조직 표현이 이물 문장과 묶여 보인다.",
+     "how_to_reject": "내부 조직만으로는 부족하고 생태계 전체가 중요하다고 해 협력 축을 민다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "④는 'Many major companies are fundamentally changing their business models by focusing on profitable units ... and cutting off less profitable ones.' 로 한 기업이 자기 안의 수익성 낮은 부문을 잘라 내는 이야기다 — ①②③이 쌓아 온 방향은 반대쪽 통합이다('an integration of value chains across multiple units' → 'typically also include multiple units from different firms' → 'take into account the entire ecosystem of units surrounding them'). ④를 빼면 앞뒤가 곧바로 이어진다 — ⑤의 'In order to allow these different units to cooperate successfully' 에서 these different units 는 '서로 다른' 복수 주체를 앞에서 받아야 하고 그것을 내놓는 것은 ③의 'the entire ecosystem of units surrounding them' 이다. ④의 units 는 한 기업 안의 내부 부문이라 different 를 채우지 못하고, ⑤가 요구하는 동사가 cooperate 인데 ④의 동사는 cutting off 로 방향이 반대다.",
+     "confirmed_at": {
+      "note": "major companies · business models · units 로 소재 낱말은 이 지문에서 가장 많이 갖춘 문장이라, 겹침만 세면 후보에서 먼저 빠진다.",
+      "sentence_index": [
+       4,
+       6
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "공통 플랫폼이 마지막에 처음 나온다.",
+     "how_to_reject": "these different units 가 앞의 여러 기업 단위를 받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2024#35",
+   "field": "design_intent",
+   "value": "화제가 다른 문장 대신, 같은 낱말(좋은 결정·빨리 말하기)로 인과를 거꾸로 돌린 문장을 넣었다. 화제 이탈만 찾지 않고 평가 방향이 축(빨리 말하기는 위험하다)과 같은지 보는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2024#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(머리가 따라오지 못할 만큼 빨리 말하면 위험하다)을 정한다.",
+     "on_fail": "도입의 주장을 한 줄로 적는다."
+    },
+    {
+     "step": "표시된 문장마다 평가 방향이 축과 같은 쪽인지 보고 벗어난 것을 가른다.",
+     "on_fail": "빨리 말할수록 좋다는 쪽 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 운전 비유(교차로 → 길 안내 → 접촉 사고)의 고리가 남는지 확인한다.",
+     "on_fail": "비유가 어디서 시작해 어디서 끝나는지 표시한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2024#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "Although 절이 도입과 어긋나 보인다.",
+     "how_to_reject": "양보절은 통념이고 주절이 머리가 그렇게 예리하지 않다고 해 축과 같은 방향이다."
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "운전 낱말이 갑자기 나온다.",
+     "how_to_reject": "앞 문장을 뇌 동작으로 푼 각론이고 뒤 문장이 그 비유를 이어받는다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "③은 'Making a good decision helps you speak faster because it provides you with more time to come up with your responses.' 로 인과가 '좋은 판단 → 더 빨리 말한다' 이다 — 도입의 'Speaking fast is a high-risk proposition' 부터 ②의 'the brain arrives at an intersection ... and sits idling for a couple of seconds', ④의 'the mouth is moving too fast to pause, that’s when you get a verbal fender bender' 까지 나머지는 모두 '판단이 늦다 → 입이 앞서간다 → 필러' 한 방향인데, ③만 빠른 말을 좋은 판단의 보상으로 뒤집는다. ③을 빼면 앞뒤가 곧바로 이어진다 — ②의 운전 비유(an intersection · sits idling)를 ④가 'navigational instructions'·'a verbal fender bender' 로 같은 비유 안에서 받아 공회전하던 뇌와 멈추지 못하는 입이 한 문장에서 충돌 사고로 맺힌다. ③이 사이에 끼면 ④의 'When the brain stops sending navigational instructions' 가 받을 앞 항이 '판단이 좋으면 시간이 는다' 가 되어 그 비유가 끊긴다.",
+     "confirmed_at": {
+      "note": "good decision 과 speak faster 라는 앞뒤 문장의 낱말을 모두 담고 있어 요약처럼 보이고, '판단이 좋으면 말이 빨라진다' 는 진술 자체가 상식적으로 그럴듯하다.",
+      "sentence_index": [
+       4,
+       6
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "길 안내라는 표현이 말하기와 무관해 보인다.",
+     "how_to_reject": "이 비유는 앞의 교차로·공회전에서 시작해 이어진다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "결론 자리에 예시 나열만 있다.",
+     "how_to_reject": "앞 문장이 정의한 군말의 실물을 보여 주며 갈 곳 없는 상황을 되받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2025#35",
+   "field": "design_intent",
+   "value": "관광 성장과 관련된 숙박·식당 확장 문장을 넣어 화제 어휘를 겹치게 했다. 마지막 'As a result, it'이 무엇을 받는지 확인해, 자동차가 스포츠 관광에 준 영향이라는 축에서 벗어난 문장을 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2025#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(자동차가 스포츠 관광에 끼친 영향)을 정한다.",
+     "on_fail": "도입의 철도 → 자동차 흐름을 적는다."
+    },
+    {
+     "step": "표시된 문장마다 자동차의 어느 측면을 말하는지 보고 벗어난 것을 가른다.",
+     "on_fail": "주어가 자동차가 아닌 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 As a result, it 이 받을 말이 남는지 확인한다.",
+     "on_fail": "짐·장비 낱말이 어느 문장에 있는지 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2025#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "보도 현황을 말하는 메타 진술처럼 보인다.",
+     "how_to_reject": "정관사로 도입의 자동차를 받고 스포츠 관광에 준 영향을 말해 축 안에 있다."
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "19세기 말 발명으로 시간이 돌아간다.",
+     "how_to_reject": "it 이 앞 문장의 자동차를 받고 1920년대 대중화로 시간대가 돌아온다."
+    },
+    {
+     "n": 3,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "장점 나열이 군더더기처럼 보인다.",
+     "how_to_reject": "짐과 장비를 실을 수 있다는 장점이 뒤 문장 it 의 고리가 된다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "④의 주어는 'The expansion of reasonably priced, good quality accommodation' 이고 술어는 'the growth of locally based restaurants' 라, ①③이 the car 로 명시하고 ②⑤가 단수 대명사 it 으로 받아 온 화제(자동차)가 ④에만 없다. ④를 빼면 앞뒤가 곧바로 이어진다 — ③의 'allowing the easy transport of luggage and equipment' 를 ⑤가 'those which require the transportation of people and equipment' 로 받고, ⑤ 첫머리의 it 도 ③의 'the car has the additional advantages' 에 그대로 닿아 'As a result' 의 결과가 자동차의 이점에서 나온다. ④를 사이에 두면 그 it 이 바로 앞 주어인 숙박 시설 확대를 받게 되어 '숙박 확대가 사람과 장비 운송에 없어서는 안 되었다'는 성립하지 않는 말이 된다.",
+     "confirmed_at": {
+      "note": "⑤의 it 이 무엇을 받는지 한 곳만 정하면 답이 갈린다. ④는 첫 문장의 The expansion of sports tourism 과 같은 expansion 을 쓰고 tourism growth 까지 담아 도입을 되받는 문장으로 읽히고, also 라는 이음말도 연속성을 흉내 낸다.",
+      "sentence_index": [
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장이 식당 이야기라 결론이 안 맞는다.",
+     "how_to_reject": "it 과 장비 운반이 두 칸 앞 문장을 받으니, 어긋난 것은 사이에 낀 문장이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2026#35",
+   "field": "design_intent",
+   "value": "마감과 목공 수업을 단기 영향으로 견주고 뒤의 But ... in the long term 이 그 단기 양보를 뒤집는다. 그 사이에 목공 수업을 다시 쓰고 '말할 것도 없이'로 당연한 결론처럼 꾸민 문장을 넣어, 반복 낱말이 아니라 축과의 관계를 보는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2026#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(바쁠 때 자기 관리를 가장 먼저 포기하지만 길게 보면 해롭다)을 정한다.",
+     "on_fail": "취미·자기 관리 낱말을 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 자기 관리 포기의 어느 측면을 말하는지 보고 벗어난 것을 가른다.",
+     "on_fail": "수업 등록 순서처럼 다른 문제를 말하는 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 short term ↔ long term 고리가 남는지 확인한다.",
+     "on_fail": "But 이 뒤집는 대상을 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "2026#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "긴 부사절로 별개 마감 이야기를 꺼내는 듯하다.",
+     "how_to_reject": "앞 문장의 메일 홍수가 원인이고 이 문장이 자기 관리 포기라는 귀결을 잇는다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "that happens 가 바로 안 보인다.",
+     "how_to_reject": "that happens 가 앞 문장의 자기 관리가 먼저 포기되는 일을 받는다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "구체 명사가 갑자기 나온다.",
+     "how_to_reject": "that grant deadline 이 앞의 마감을 받고 목공 수업은 취미의 한 예다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "정답 문장은 woodworking class 를 문장 5(③)에서 이어받지만, 비교 상대를 deadline 에서 the design class 로, 판단 기준을 영향의 크기에서 more competitive to get into and more beneficial 로 바꾼다. 문장 7(⑤)의 in the long term 이 맞설 상대는 문장 5의 In the short term 이고, this is the exception 의 this 가 받을 「자기 관리 포기」도 문장 6에는 없다.",
+     "confirmed_at": {
+      "note": "자기 관리라는 낱말의 유무는 판별 근거가 아니다. 문장 4(②)·5(③)에도 self-care 라는 낱말이 없지만 그 두 문장은 자기 관리 포기 상황을 지시어·사례로 잇는다.",
+      "sentence_index": [
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "But 으로 앞 흐름을 뒤집는 듯하다.",
+     "how_to_reject": "But 이 뒤집는 것은 단기 양보이고 장기 영향이 축과 같은 방향이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M1809#35",
+   "field": "design_intent",
+   "value": "말림 정도가 품질 높낮이를 가르는 특징이라고 세운 뒤, '말림은 맛보다 우려냄에 관계된다'로 꺾고 '말림으로 맛을 평가하지 말라'는 처방을 낸다. 그 사이에 말림 낱말을 가장 많이 쓰면서도 맛 판단과 무관한 공정 설명 문장을 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M1809#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(찻잎 말림 정도와 품질·맛 판단의 관계)을 정한다.",
+     "on_fail": "품질이 높은 찻잎과 낮은 찻잎 문장을 짝지어 적는다."
+    },
+    {
+     "step": "표시된 문장마다 맛 판단을 말하는지 제조 공정을 말하는지 보고 벗어난 것을 가른다.",
+     "on_fail": "세포벽·정유 같은 공정 낱말을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 With that said → Therefore 고리가 바로 이어지는지 확인한다.",
+     "on_fail": "Therefore 의 근거를 한 칸 더 앞에서 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M1809#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장 낱말을 반대말로 되풀이한다.",
+     "how_to_reject": "뒤 문장 With that said 가 뒤집을 통념(말림 정도=품질 수준)을 이 문장과 함께 세운다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "낯선 명사로 화제가 바뀐 듯하다.",
+     "how_to_reject": "뒤의 Therefore 가 요구하는 근거(말림은 우려냄과 관계)가 이 문장이다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "③은 'is done by machine or, sometimes, by hand to break the cell walls of the leaves and release essential oils' 로 말림의 공정과 그 목적을 말한다 — 이 글이 다투는 축은 '말림 정도로 무엇을 판단할 수 있는가'(등급 · steepability · taste)이고, ③이 꺼낸 machine · cell walls · essential oils 는 뒤 두 문장에서 한 번도 다시 나오지 않는다. ③을 빼면 앞뒤가 곧바로 이어진다 — ②의 'the tightness of the roll has more to do with the steepability of a leaf than it does with the taste of a tea' 가 ④의 'Therefore, one should not evaluate the tea’s drinkability or taste merely because its leaves are not tightly rolled' 의 전제 그 자체이기 때문이다. Therefore 는 바로 앞에 근거를 요구하는 표지인데 ③에는 맛에 대한 진술이 없어 그 근거가 되지 못한다.",
+     "confirmed_at": {
+      "note": "근거는 ②와 ④의 결론 표지 연결이다 — Therefore 의 전제가 한 칸이 아니라 두 칸 앞에 있다는 것이 사이에 낀 ③을 지목한다. ③은 rolling·leaves 를 지문에서 가장 많이 반복하는 문장이라 낱말 겹침만 보면 본론으로 읽히고, Therefore 가 붙은 ④가 근거 없이 떠 있는 문장으로 읽혀 끊긴 자리를 ④에서 찾게 되기도 한다.",
+      "sentence_index": [
+       3,
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "바로 앞이 공정 이야기라 결론이 떠 보인다.",
+     "how_to_reject": "근거가 두 칸 앞에 있어 이어지고, 사이에 낀 문장이 무관하다는 신호다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "처방 뒤에 사례와 가격 축이 덧붙는다.",
+     "how_to_reject": "헐겁게 말린 차를 더 좋아한다는 근거가 앞 처방을 받쳐 고리가 이어진다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2006#35",
+   "field": "design_intent",
+   "value": "도입에서 '냄새를 가르치는 게 아니라 감정을 붙인다'는 축을 세우고 뒤에서 줄다리기와 먹이 보상의 순위까지 매긴다. 같은 축 낱말을 쓰면서 그 순위를 무너뜨리는 문장을 끼워, 내용의 참·거짓이 아니라 앞뒤 순위와의 정합으로 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2006#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(냄새에 감정을 붙이는 훈련)을 정한다.",
+     "on_fail": "도입의 부정(가르치는 게 아니다)과 긍정을 나눠 적는다."
+    },
+    {
+     "step": "표시된 문장마다 평가 방향(줄다리기가 더 강한 보상)이 축과 같은 쪽인지 보고 벗어난 것을 가른다.",
+     "on_fail": "먹이가 더 낫다는 쪽 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 This emotional arousal·the tug toy 같은 고리가 남는지 확인한다.",
+     "on_fail": "정관사 the 가 받을 앞 말을 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2006#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "방금 부정한 냄새를 다시 꺼낸다.",
+     "how_to_reject": "냄새에 감정을 붙인다는 말이 도입 마지막 문장을 받아 축 안에 있다."
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "신호와 통제 이야기라 감정 축에서 벗어난 듯하다.",
+     "how_to_reject": "And then 이 앞의 단계적 훈련을 잇는 순서 표지다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "새 소재가 한꺼번에 나오고 문장이 길다.",
+     "how_to_reject": "This emotional arousal 이 앞 감정 부여를 받고 뒤의 the tug toy 가 이 문장을 받는다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "④의 'As long as the trainer gives the dog a food reward regularly, the dog can understand its “good” behavior results in rewards' 는 먹이 보상을 학습이 성립하는 조건으로 세운다. 그런데 바로 앞 ③이 'a more powerful emotional reward in a training regime than just giving a dog a food treat' 로 줄다리기를 먹이 위에 놓았으므로, ④는 방금 매긴 등급을 되돌린다. 게다가 ②는 'And then' 으로, ③은 'This emotional arousal' 로 앞 문장을 받는데 ④의 As long as 절에는 앞을 받는 표지가 없다. ④를 빼면 앞뒤가 곧바로 이어진다 — ⑤의 'the tug toy' 가 정관사로 ③의 'playing tug' 를 받고, ⑤의 'because the trainer is “upset” by the toy' 가 ③의 'since the trainer invests more emotion into a game of tug' 를 개의 관점으로 옮겨 같은 이유를 되풀이한다.",
+     "confirmed_at": {
+      "note": "근거는 ③이 매긴 등급(줄다리기 > 먹이)과 ⑤의 정관사 the tug toy 두 곳이다. ④는 trainer·dog·reward 를 다 갖췄고 개 훈련 상식으로도 맞는 말이라 남겨 두게 되지만, 이 유형은 문장의 참·거짓이 아니라 앞뒤와의 연결로 가른다.",
+      "sentence_index": [
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "개의 시점으로 갈아타 결론답지 않다.",
+     "how_to_reject": "the tug toy 가 앞의 줄다리기를 받아 고리가 이어진다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2106#35",
+   "field": "design_intent",
+   "value": "도입 세 문장이 통념 → 도시 비난 → '진실과 거리가 멀다'는 반박으로 방향을 못 박고, 시골·도시 낱말을 다섯 문장에 고루 뿌린다. 그중 한 문장만 평가 방향을 통념 쪽으로 되돌리므로, 소재가 아니라 방향을 보는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2106#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장(그리고 반박 선언)을 보고 축(도시 생활이 오히려 환경에 이롭다)을 정한다.",
+     "on_fail": "nothing could be farther 가 무엇을 부정하는지 적는다."
+    },
+    {
+     "step": "표시된 문장마다 평가 방향이 도시 편인지 보고 벗어난 것을 가른다.",
+     "on_fail": "시골을 편드는 쪽 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 on the other hand·also 같은 연결 고리가 남는지 확인한다.",
+     "on_fail": "대비 짝이 같은 항목(이동 수단 등)인지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2106#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "도시를 편들 글이 시골 묘사로 시작한다.",
+     "how_to_reject": "이 문장의 평가 방향은 시골 생활의 환경 비용을 계산하는 쪽이라 축과 같다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "같은 대비 표지가 반대 방향으로 또 나온다.",
+     "how_to_reject": "on the other hand 가 앞 문장의 자동차 통근을 받아 같은 이동 항목을 대비한다."
+    },
+    {
+     "n": 3,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "새 명사가 몰려 나와 화제가 바뀐 듯하다.",
+     "how_to_reject": "also 가 앞의 연료 비용에 항목을 하나 더 얹는 열거 표지다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "④는 'This illustrates the tendency that most city dwellers get tired of urban lives and decide to settle in the countryside.' 로 사람들이 도시를 떠난다는 경향을 내놓는다 — 도입이 'living “close to nature” out in the country or in a leafy suburb is the best “green” lifestyle' 를 mistaken myth 로 못 박았으므로, ①②③이 세는 시골·교외의 환경 비용은 전부 그 반대쪽 근거인데 ④만 부정된 쪽을 결론처럼 되살린다. ④를 빼면 앞뒤가 곧바로 이어진다 — ⑤의 'It’s clear that the future of the Earth depends on more people gathering together in compact communities.' 가 세 근거의 귀결이고, gathering together in compact communities 는 ②의 'the option of walking or taking transit' 과 ③의 'The larger yards and houses found outside cities also create an environmental cost' 가 곧장 받쳐 준다. ④의 This illustrates 가 받아야 할 ③은 교외 주택의 환경 비용이라 귀촌 경향을 예시하지 않는다.",
+     "confirmed_at": {
+      "note": "city dwellers · urban · countryside 로 소재 낱말을 다 갖췄고 This illustrates 라는 되받는 표현까지 붙어 형식만은 이어진 척한다.",
+      "sentence_index": [
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "새 표현이 결론에 처음 나온다.",
+     "how_to_reject": "도입의 반박 선언을 회수하는 결론이라 평가 방향이 축과 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2109#35",
+   "field": "design_intent",
+   "value": "뒤 문장들은 경관의 상품화가 깊어지는 단계다. 그 사이에 첫 문장의 Landscape·US 를 가져와 '미국의 경관 보호는 산악 황무지에 집중한다'는 문장을 넣어, 겹침이 가장 두꺼운 문장을 연결 근거로 보는 습관을 노린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2109#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(경관이 지역 정체성과 함께 상품이 된다)을 정한다.",
+     "on_fail": "주민의 정체성 형성 문장을 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 상품화의 어느 단계를 말하는지 보고 벗어난 것을 가른다.",
+     "on_fail": "보호 정책처럼 다른 측면을 말하는 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 This process·Thus·these labels 고리가 남는지 확인한다.",
+     "on_fail": "각 지시어가 받을 앞 말을 찾아 잇는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2109#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "This process 가 바로 안 보인다.",
+     "how_to_reject": "This process 가 앞 문장의 정체성 형성 과정을 받아 고리가 이어진다."
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "경관에서 사람 이야기로 범위가 넘친 듯하다.",
+     "how_to_reject": "앞 문장의 more than 이 예고한 내용을 채운다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "정답 문장은 문장 1의 landscapes·the United States 와 Landscape·the US 가 겹쳐 연결되어 보이지만, 술어 focuses on protecting areas of wilderness 는 경관을 시장 가치로 보는 상품화와 반대쪽 관심인 보전을 말한다. 문장 5(②)의 form of a commodity 와 문장 7(④)의 sell the stories of the landscape 사이에서 상품화 사슬의 고리가 되지 못한다.",
+     "confirmed_at": {
+      "note": "이 문항에서는 낱말 겹침이 가장 많은 문장이 정답이지만, 그것은 판별 근거가 아니라 술어(보호 vs 상품화)를 확인해야 하는 미끼다.",
+      "sentence_index": [
+       1,
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "로고라는 광고 용어가 튄다.",
+     "how_to_reject": "경관 정체성이 앞의 정체성을 받고 상품화 단계를 잇는다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "지명 목록이 결론 대신 붙은 듯하다.",
+     "how_to_reject": "Thus 가 앞의 로고를 받고 these labels 가 그 실례다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2206#35",
+   "field": "design_intent",
+   "value": "첫 문장이 용어를 이름 붙이고 이후 문장이 '동거 불필요 → 근접 불필요 → 자유롭게 떠난다'는 한 방향 계단을 이룬다. 모든 문장에 가족 낱말이 있어 소재로는 안 갈리므로, 계단 방향과 지시 대상으로 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2206#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(변형 확대 가족은 같이 살지 않아도 유대가 유지된다)을 정한다.",
+     "on_fail": "용어 이름과 행동 양식을 나눠 적는다."
+    },
+    {
+     "step": "표시된 문장마다 계단의 어느 칸인지, 수식 대상이 변형 쪽인지 보고 벗어난 것을 가른다.",
+     "on_fail": "전통 가족 쪽을 말하는 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 this pattern·It·In contrast to 고리가 남는지 확인한다.",
+     "on_fail": "대비 짝이 문장 안에 있는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2206#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "고유명사가 갑자기 나와 인용 삽입처럼 보인다.",
+     "how_to_reject": "this pattern of behaviour 가 앞 문장의 만남·전화·도움을 받아 이름 붙인다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "정의만 되풀이하는 긴 문장 같다.",
+     "how_to_reject": "It 이 앞에서 이름 붙인 용어를 받고 뒤 문장과 계단을 잇는다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "용어를 두 번 되풀이해 겹침이 크다.",
+     "how_to_reject": "양보 뒤 근접도 필요 없다고 조건을 하나 더 풀어 계단을 올린다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "근거 문장 the modified extended family does not require geographical proximity 를 ⑤가 In contrast to the traditional extended family where kin always live in close proximity 로 이어받는데, 그 사이에 낀 ④의 The oldest member of the family makes the decisions on important issues 는 거리가 아니라 결정권의 소재를 말한다. no matter how far away family members live from each other 라는 거리 표현이 붙어 겹쳐 보이지만, ②가 이미 most extended families do not act as corporate groups 로 위계적 집단 행동을 해제해 둔 터라 결정권 축은 이 글에 자리가 없고, ④를 빼면 ③ 다음에 ⑤가 곧바로 이어진다.",
+     "confirmed_at": {
+      "note": "④는 떼어 읽으면 참인 일반 진술이고 family · members · live 처럼 축 낱말을 셋이나 담아 겹침이 가장 크다. 겹침이 아니라 '해제 계단에 얹히는가'로 갈린다.",
+      "sentence_index": [
+       4,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "전통 가족이라는 새 대상이 나온다.",
+     "how_to_reject": "In contrast to 가 대비 표지이고 결론 짝은 변형 가족이 자유롭게 떠난다는 것이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2209#35",
+   "field": "design_intent",
+   "value": "이익과 비용을 '포함하되 그에 한정되지 않는다'는 같은 틀로 두 번 열거해 대칭을 세우고, 그 사이에 이익·재정 낱말을 갖췄지만 주체가 이주자가 아니고 술어도 결정이 아닌 문장을 끼웠다. 열거의 형식과 주체로 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2209#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(이주 결정은 개인의 비용·이익 계산이다)을 정한다.",
+     "on_fail": "From this perspective 의 this 를 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 이주자의 비용·이익 항목인지 보고 벗어난 것을 가른다.",
+     "on_fail": "주어가 이주자나 비용·이익이 아닌 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 benefits → costs → also 열거 고리가 남는지 확인한다.",
+     "on_fail": "같은 틀(include but are not limited to)을 찾아 짝짓는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2209#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "긴 동격 설명이 앞 문장 되풀이 같다.",
+     "how_to_reject": "this 가 앞 문장의 효용 극대화 가정을 받아 고리가 이어진다."
+    },
+    {
+     "n": 2,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "성격이 다른 항목이 한 줄에 묶여 있다.",
+     "how_to_reject": "앞 문장의 이익을 받아 여는 목록이고 비용 목록과 짝을 이룬다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "근거 문장 Individual costs include but are not limited to 는 ②의 Benefits may include but are not limited to 와 짝을 이루는 목록인데, ③의 People with greater financial benefits tend to use their money to show off their social status by purchasing luxurious items 는 목록 문형도 아니고 주어도 이주를 결정하는 individuals 가 아니다. ①이 정한 축 make migration decisions based on their assessment of the costs as well as benefits 에서 ③의 술어(과시 소비)는 비용도 편익도 아니며, ③을 빼면 ②의 편익 목록 다음에 ④의 비용 목록이 곧바로 붙는다.",
+     "confirmed_at": {
+      "note": "③은 떼어 읽으면 참인 사회학적 진술이고 benefits · financial 이라는 축 낱말까지 갖췄다. 낱말 겹침은 오히려 ③ 쪽이 크므로 겹침으로 고르면 반대로 간다.",
+      "sentence_index": [
+       3,
+       6
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "항목이 길게 이어져 이탈처럼 느껴진다.",
+     "how_to_reject": "비용 쪽을 여는 목록이고 뒤 문장의 also 가 이 목록에 더한다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "낯선 형용사가 결론에 나온다.",
+     "how_to_reject": "비용·이익 평가에 넣어야 한다는 말이 앞 열거를 받아 마무리한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2306#35",
+   "field": "design_intent",
+   "value": "두 문장을 If ... then / But if ... then 대칭 조건쌍으로 묶고, 그 뒤에 주어와 소재가 같은 동물 문장을 놓아 소재 대조를 무력화했다. 싸울지 결정과 정보라는 술어 축 하나로 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2306#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(경쟁자와 싸울지 물러날지 정보로 결정한다)을 정한다.",
+     "on_fail": "attacking·fleeing 갈등을 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 결정과 정보 축을 말하는지 다른 측면을 말하는지 가른다.",
+     "on_fail": "먹고 마시는 일처럼 술어가 다른 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 조건쌍 → 일반화 → this function 고리가 남는지 확인한다.",
+     "on_fail": "this 가 받을 앞 말을 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2306#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "가정이라 층위가 달라 보인다.",
+     "how_to_reject": "도입의 경쟁자를 받고 뒤의 But if 와 짝을 이루는 덩이다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "But 뒤 결론이 신중한 논조와 반대로 들린다.",
+     "how_to_reject": "앞 조건의 즉시 포기와 짝을 이루는 반대항이라 둘이 함께 다음 일반화를 세운다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 collect information about the opponent 가 이어받는 것은 ①②가 세운 상대 평가 조건쌍인데, ③의 술어 maintain a very constant body weight and they eat and drink enough for their needs at regular intervals 는 상대 평가도 결정도 아닌 섭식·체중 습성이다. 도입 문장이 세운 축 may initially not have sufficient information to enable it to make a decision 의 information 도 decision 도 ③에는 없고, ③을 빼면 ②의 But if ~ at stake 다음에 ④의 By taking a little extra time 이 곧바로 이어진다.",
+     "confirmed_at": {
+      "note": "③은 떼어 읽으면 참인 동물학 진술이고 Animals 라는 주어도 앞 문장들과 같은 계열이다. 낱말·주어 겹침으로는 갈리지 않고 술어가 축(결정·정보)에 닿는지로만 갈린다.",
+      "sentence_index": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "조건쌍을 접는 일반화라 되풀이 같다.",
+     "how_to_reject": "정보를 모으는 시간이 도입의 즉각 결정 문제를 받아 축을 잇는다."
+    },
+    {
+     "n": 5,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "신호라는 새 명사가 처음 나온다.",
+     "how_to_reject": "this 평가 기능이 앞 문장의 정보 수집을 받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2309#35",
+   "field": "design_intent",
+   "value": "다섯 문장 모두 식물 명사를 주어로 삼고 환경·재해 낱말을 나눠 가져 낱말 겹침으로는 못 거르게 했다. 둘째 문장을 물음으로 만들어 이후 문장이 그 답이어야 한다고 선언해 두었으므로, 회복 능력의 원인·조건·사례인지로 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2309#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장(물음)을 보고 축(식물은 교란 뒤 어떻게 회복하나)을 정한다.",
+     "on_fail": "물음표 문장을 그대로 옮겨 적는다."
+    },
+    {
+     "step": "표시된 문장마다 그 물음의 답(원인·조건·사례)인지 다른 측면인지 가른다.",
+     "on_fail": "식물이 지구에 주는 영향처럼 다른 측면을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 This ability·this phenomenon 고리가 남는지 확인한다.",
+     "on_fail": "In addition to 가 무엇을 회수하는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2309#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "생물 용어가 갑자기 들어온다.",
+     "how_to_reject": "This ability 가 앞 문장의 새 기관을 만드는 능력을 받는다."
+    },
+    {
+     "n": 2,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "조건절이라 흐름에서 떠 보인다.",
+     "how_to_reject": "앞에서 소개한 분열 조직을 조건의 주어로 받고 회복이라는 귀결을 낸다."
+    },
+    {
+     "n": 3,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "2인칭 어조와 구체어가 결이 다르다.",
+     "how_to_reject": "this phenomenon 이 앞의 회복을 받고 규모를 줄인 예임을 밝힌다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "근거 문장 In addition to regeneration or resprouting of plants 가 더할 대상으로 요구하는 것은 재생·재맹아 이야기인데, ④의 술어는 regulate the cycling of water and adjust the chemical composition of the atmosphere 로 회복이 아니라 식물이 물 순환과 대기에 하는 다른 일이다. 둘째 문장이 던진 물음 Why do plants have this preferential ability to recover from disaster? 의 답이 아니며, ④를 빼면 ③의 forms new branches 다음에 ⑤의 In addition to regeneration or resprouting 이 곧바로 붙는다.",
+     "confirmed_at": {
+      "note": "④는 떼어 읽으면 참인 진술이고 plants 라는 축 낱말도 그대로 들어 있다. 참·거짓이 아니라 '물음의 답인가'와 '뒤 문장이 건너뛰는가' 두 가지로만 갈린다.",
+      "sentence_index": [
+       2,
+       8
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "새 방법이 결론에 나온다.",
+     "how_to_reject": "In addition to 가 앞의 재생 논의를 회수하고 회복 방법을 하나 더한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2406#35",
+   "field": "design_intent",
+   "value": "전문가 쪽 설명을 여러 문장 이어 붙이고 마지막에 초보자를 대비시킨다. 대비 대상이 나오는 순서와 대비 표지의 자리가 맞는지, 지시어·연결사가 앞 말을 받는지로 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2406#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(전문가는 핵심 기술이 몸에 배어 인지 부담이 적다)을 정한다.",
+     "on_fail": "highly practiced 를 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 전문가 설명의 어느 고리(원인·결과·대비)인지 보고 벗어난 것을 가른다.",
+     "on_fail": "인지 자원이 더 많다는 식으로 다른 원인을 대는 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 Thus·This·on the other hand 고리가 남는지 확인한다.",
+     "on_fail": "the same 이 받을 앞 말을 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2406#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "이론 용어가 처음 나온다.",
+     "how_to_reject": "these highly practiced skills 가 앞 문장의 핵심 기술을 받는다."
+    },
+    {
+     "n": 2,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "짧은 요약이라 되풀이 같다.",
+     "how_to_reject": "Thus 가 앞의 부담 감소를 원인으로 받고 뒤의 This 가 이 결론을 받는다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "근거 문장 This is not because they necessarily have more cognitive resources than beginners 의 This 와 they 가 받아야 하는 것은 ②의 experts can perform complex tasks and combine multiple tasks relatively easily 인데, ③의 Furthermore, beginners are excellent at processing the tasks when the tasks are divided and isolated 는 주어를 beginners 로 바꿔 그 선행사를 끊는다. 게다가 ⑤가 Beginners, on the other hand 로 초보자를 처음 대비항으로 꺼내므로, ③에서 이미 초보자를 다뤄 두면 on the other hand 의 대비가 성립하지 않는다. ③을 빼면 ②와 ④가 곧바로 이어진다.",
+     "confirmed_at": {
+      "note": "③은 떼어 읽으면 참인 진술이고 beginners · tasks 라는 축 낱말도 그대로 들어 있으며 Furthermore 라는 이음말까지 달고 있다. 표지가 붙어 있다는 것이 아니라 그 표지가 받을 앞항이 있는지로 갈린다.",
+      "sentence_index": [
+       4,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "인지 자원과 초보자를 함께 담아 겹침이 크다.",
+     "how_to_reject": "앞 결론에 원인(유창함)을 다는 자리라 고리가 이어진다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "주어가 초보자로 바뀐다.",
+     "how_to_reject": "on the other hand 가 대비 표지이고 the same 이 앞의 유창함을 받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2506#35",
+   "field": "design_intent",
+   "value": "새의 노래 학습 과정 서술 사이에 '조류 노래 연구의 중요한 생각'이라는 상위 일반화를 넣었다. 주제어를 그대로 담아 낱말로는 안 갈리므로, 마지막 This process 가 무엇을 받는지로 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2506#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(먼저 기억하고 다음에 연습해 노래를 배운다)을 정한다.",
+     "on_fail": "두 단계를 나눠 적는다."
+    },
+    {
+     "step": "표시된 문장마다 학습 과정의 어느 단계인지 보고 층위가 다른 일반화를 가른다.",
+     "on_fail": "연구 일반을 말하는 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 These early songs·However·This process 고리가 남는지 확인한다.",
+     "on_fail": "This process 가 받을 과정을 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2506#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "첫 시도 문장이 독립돼 보인다.",
+     "how_to_reject": "memorized 가 도입의 기억 단계를 되받아 연습 단계를 연다."
+    },
+    {
+     "n": 2,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "결함만 나열한 곁가지 같다.",
+     "how_to_reject": "These early songs 가 앞의 첫 시도를 받아 실패를 구체화한다."
+    },
+    {
+     "n": 3,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "However 가 과한 역접처럼 느껴진다.",
+     "how_to_reject": "초기 실패와 몇 주에 걸친 개선을 대비해 고리를 잇는다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "④는 'An important idea to emerge from the study of birdsong is that song learning is shaped by preferences and limitations.' 로 연구 전체에서 얻은 일반화를 말한다 — ①②③⑤는 한 마리 새가 기억한 노래를 재현해 가는 시간 순 단계(initial efforts ... are usually not successful → These early songs may have uneven pitch → the bird fine-tunes his efforts → This process)인데, ④만 그 단계 밖의 총평이고 preferences·limitations 는 앞뒤 어디에서도 다시 나오지 않는다. ④를 빼면 앞뒤가 곧바로 이어진다 — ⑤의 첫머리 'This process requires hearing oneself sing' 에서 This process 가 받을 '과정' 은 ③의 'the bird fine-tunes his efforts until he produces an accurate copy of the memorized template' 뿐이고, ④의 an important idea 는 과정이 아니다. ⑤가 대는 근거(기억 뒤 연습 전에 청력을 잃으면 재현하지 못한다)도 그 미세 조정이 청각에 기댄다는 말이다.",
+     "confirmed_at": {
+      "note": "song learning 과 birdsong 이라는 주제어를 그대로 담고 'An important idea' 라는 표현까지 있어 글의 요지 문장으로 읽힌다.",
+      "sentence_index": [
+       5,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "청력 실험이라는 새 사실이 끝에 나온다.",
+     "how_to_reject": "This process 가 앞의 미세 조정 과정을 받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2509#35",
+   "field": "design_intent",
+   "value": "뒤 문장들은 거래상(they)이 정보를 모으고 퍼뜨리는 연결망의 작동을 서술한다. 그 사이에 첫 문장의 넓은 서비스를 '구매 시 맞춤 서비스'로 되풀이해 주제 요약처럼 보이는 문장을 넣어, 주어와 시점이 축과 같은지 보는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2509#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(거래상은 넓은 연결망으로 수집가를 돕는다)을 정한다.",
+     "on_fail": "주어 they 가 누구인지 적는다."
+    },
+    {
+     "step": "표시된 문장마다 연결망 작동의 어느 측면인지, 주어가 거래상인지 보고 벗어난 것을 가른다.",
+     "on_fail": "2인칭 구매자 시점 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 정보를 받음 → In turn 퍼뜨림 고리가 남는지 확인한다.",
+     "on_fail": "In turn 이 되돌리는 앞 동작을 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2509#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "전업이라는 이유를 대며 새 이야기를 꺼내는 듯하다.",
+     "how_to_reject": "넓은 연결망이 앞 문장의 물건 찾기가 어떻게 가능한지 수단을 댄다."
+    },
+    {
+     "n": 2,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "해외까지 넓혀 별개 거래 이야기 같다.",
+     "how_to_reject": "다른 도시 거래상에게 묻는 일이 앞의 넓은 연결망을 채운다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "가격·판매 낱말이 늘어선다.",
+     "how_to_reject": "연결망이 거래상에게 소식을 가져다주는 방향이라 뒤의 In turn 과 짝을 이룬다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "정답 문장의 personalised service 는 문장 1의 broader service 와 뜻이 가까워 주제문처럼 보이지만, 주어가 they(거래상) 가 아닌 The main advantage 이고 on your purchases 로 구매자 시점에 선다. 문장 5(③)의 「정보를 받는다」와 문장 7(⑤)의 「In turn 정보를 돌린다」 사이에 끼면 In turn 이 받을 「받는 쪽」 진술이 바로 앞에서 끊긴다.",
+     "confirmed_at": {
+      "note": "관사(a dealer)는 판별 근거로 쓰지 않았다. 근거는 연결망 사슬의 받음→되돌림 관계가 끊기는 점이다.",
+      "sentence_index": [
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "In turn 이 바로 앞 문장과 안 맞아 보인다.",
+     "how_to_reject": "In turn 은 앞의 소식을 받음에 대한 되돌림이라 고리가 이어진다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2606#35",
+   "field": "design_intent",
+   "value": "빙하 감소 추세를 세우고 알프스 기록 → 위성 사진 확인 → 작은 빙하가 사라질 것으로 잇는다. 그 사이에 빙하 낱말을 쓰되 '빙하 속 암석이 학교 과학 프로젝트 소재가 됐다'는, 추세의 증거도 결과도 아닌 문장을 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2606#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(빙하가 녹고 줄어든다)을 정한다.",
+     "on_fail": "정의 문장의 녹음·축소 낱말을 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 감소 추세의 증거·결과인지 다른 측면인지 가른다.",
+     "on_fail": "교육·취미처럼 다른 측면을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 This·the present warming trend 고리가 남는지 확인한다.",
+     "on_fail": "This 가 받을 추세를 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2606#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "정의에서 온난화로 갑자기 넘어간다.",
+     "how_to_reject": "정의 문장이 이미 녹음과 축소를 끌어들여 추세로 이어진다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "역사 기록 이야기가 문화사 같다.",
+     "how_to_reject": "This 가 앞의 빙하 감소를 받고 지금 크기와 비교하는 증거다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "새 관측 수단과 지명이 나온다.",
+     "how_to_reject": "앞 기록 증거에 두 번째 증거를 더해 축을 받친다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "정답 문장의 주어 rocks and minerals contained in glaciers 는 빙하 소재를 유지하지만, 술어 have become a popular subject of science projects in schools 는 빙하가 줄어드는지·얼마나 빨리 줄어드는지에 대해 아무것도 말하지 않는다. 문장 3~5·7의 술어가 모두 감소를 말하는 것과 대조된다.",
+     "confirmed_at": {
+      "note": "시간 표지 유무는 판별 근거가 아니다 — 문장 4(②)에도 시간 표지가 없다. 근거는 술어가 감소 추세를 말하는지 여부다. 원문의 두 단 배열을 문항 블록에서 읽어 지문과 선지를 확인했다.",
+      "sentence_index": [
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "미래 예측이라 성격이 달라 보인다.",
+     "how_to_reject": "현재 온난화 추세가 앞의 따뜻해지는 기후를 받고 결과를 맺는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2609#35",
+   "field": "design_intent",
+   "value": "'다수·소수 구성원 모두에게'가 두 짝을 예고하고 뒤 두 문장이 그 짝을 채운 뒤 '이 멘토링 기회들'이 묶는다. 그 사이에 멘토링을 긍정 평가하되 수혜자를 고용주로 바꾼 문장을 끼워, 수혜자가 축과 같은지 보는지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2609#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(다양한 멘토 연결망이 모든 노동자에게 이롭다)을 정한다.",
+     "on_fail": "All workers 를 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 누가 이득을 보는지, 두 짝 중 어느 쪽인지 보고 벗어난 것을 가른다.",
+     "on_fail": "수혜자가 노동자가 아닌 문장을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 alike → 소수자·다수자 → these opportunities 고리가 남는지 확인한다.",
+     "on_fail": "these 가 받을 앞 말을 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2609#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "넓은 판단이 끼어든 일반론 같다.",
+     "how_to_reject": "뒤 두 문장이 이 문장의 다수·소수를 차례로 채운다."
+    },
+    {
+     "n": 2,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "소수자 이야기로 범위가 좁아진 듯하다.",
+     "how_to_reject": "alike 가 예고한 두 짝 중 소수자 쪽이라 다수자 문장과 한 덩이다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "diverse 반복과 특권이라는 새 낱말이 있다.",
+     "how_to_reject": "다수자도 다양한 멘토로 이득을 본다는 짝을 채운다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "정답 문장의 Mentoring 은 주제어를 그대로 쓰지만, 앞 문장들의 a diverse network of mentors 에서 diverse 가 빠졌고 수혜자가 workers(문장 1)·group members(문장 3) 가 아닌 employers 다. 술어 has been typically required and praised 는 효과가 아니라 평판이어서, 문장 7(⑤)의 these mentoring opportunities 가 묶을 「기회」를 하나도 보태지 않는다.",
+     "confirmed_at": {
+      "note": "employers(고용주)와 employees(근로자)의 철자 차이를 확인해야 수혜자 전환이 보인다.",
+      "sentence_index": [
+       1,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "근거 없는 총평처럼 보인다.",
+     "how_to_reject": "these mentoring opportunities 가 앞의 기회들을 묶어 받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2706#35",
+   "field": "design_intent",
+   "value": "첫 문장이 '클수록 더 다친다'는 비례를 세우고 아기와 어른을 대비한 뒤 '같은 이유로' 키 큰 사람에게 옮긴다. 그 사이에 질량·건강을 공유하지만 부상 원리가 아니라 건강 점검 도구를 말하는 문장을 넣어, 술어 축으로 가르는지를 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2706#35",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "첫 문장과 둘째 문장을 보고 축(몸이 클수록 넘어질 때 더 다친다)을 정한다.",
+     "on_fail": "The bigger 비교 구문을 표시한다."
+    },
+    {
+     "step": "표시된 문장마다 부상 원리의 어느 고리(아기·어른·이유)인지 보고 벗어난 것을 가른다.",
+     "on_fail": "건강 점검처럼 다른 측면을 표시한다."
+    },
+    {
+     "step": "고른 문장을 빼고 앞뒤를 이어 읽어 Their·their bones·For the same reasons 고리가 남는지 확인한다.",
+     "on_fail": "For the same reasons 가 받을 이유들을 모은다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "M2706#35",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "일상 관찰에서 물리 원리로 뛴다.",
+     "how_to_reject": "Their 가 앞의 아기를 받고 덜 다치는 이유를 댄다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "대상이 갑자기 어른으로 바뀐다.",
+     "how_to_reject": "첫 문장의 크기 비교 축이 이미 세워져 있어 어른 쪽 대비로 이어진다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "낯선 수학적 표현이 나온다.",
+     "how_to_reject": "their bones 가 앞 문장의 어른을 받아 뼈 굵기 관계를 잇는다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "정답 문장의 body mass 와 health 는 문장 4(②)의 mass, 문장 1의 damage 와 소재가 겹치지만, 술어 serve as a convenient way for non-experts to examine their health conditions 는 「넘어질 때 왜 더 다치나」라는 사슬의 원인도 결과도 아니다. 문장 7(⑤)의 For the same reasons 가 받을 이유(문장 4의 질량·높이·반응, 문장 5의 뼈 굵기 관계)를 문장 6이 하나도 내놓지 않는다.",
+     "confirmed_at": {
+      "note": "문장 6을 지우고 문장 5→7을 이어 읽으면 For the same reasons 의 선행 이유가 바로 앞에 놓인다.",
+      "sentence_index": [
+       4,
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "새 대상과 사례가 나온다.",
+     "how_to_reject": "For the same reasons 가 앞의 질량·뼈 굵기 이유를 한꺼번에 받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  },
+  {
+   "item_id": "type-report:R-IRRELEVANT",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "차례 거꾸로 놓기",
+     "count": 43,
+     "signature": "제자리에 있는 마무리·각론 문장을 층위나 시점이 달라 보이게 해 이물로 고르게 한다. 빼고 앞뒤를 이어 읽으면 그 문장이 앞 말을 받아 흐름을 맺는다."
+    },
+    {
+     "trap": "받을 말 없이 잇기",
+     "count": 34,
+     "signature": "지시어·연결사의 선행사가 한두 칸 위에 있어 떠 보이게 만든다. 이 문장의 지시어·연결사가 앞 문장 말을 받는지 위로 올라가 찾으면 고리가 남는다."
+    },
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 18,
+     "signature": "앞과 겹치는 낱말이나 새 용어로 군더더기처럼 보이게 한다. 겹친 낱말이 축의 어느 측면을 말하는지 보면 기능이 다르다."
+    },
+    {
+     "trap": "덩이 가르기",
+     "count": 13,
+     "signature": "열거·조건쌍의 한 항을 따로 떼어 빼도 될 것처럼 보이게 한다. 짝을 이루는 다른 항이 이 문장을 받는지 확인한다."
+    },
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 1,
+     "signature": "같은 낱말로 인과를 거꾸로 돌린 문장을 섞는다. 이 문장의 평가 방향이 축과 같은 쪽인지 맞대면 걸린다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IRRELEVANT"
+  }
+ ]
+}

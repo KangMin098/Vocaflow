@@ -1,0 +1,16 @@
+{
+  "reviewed_sha": "0a28cfea4",
+  "sampled": ["insert-04:M2609#38", "blank-02:2026#32", "blank-05:M2706#33", "blank-07:M2606#34"],
+  "scores": {"insert-04": 17, "blank-02": 17, "blank-05": 16, "blank-07": 16},
+  "mean": 16.5,
+  "min": 16,
+  "causes": {
+    "fact_check": "정답 번호(3·5·2·2)와 근거 문장(evidence 5 / 5,6 / 4 / 4)이 items/<exam>.json note 와 일치. 함정 문장 spot 도 lureSpots 와 일치.",
+    "open_leak": "open 은 방법(고리·다시 말하기·틀)만 주고 방향·자리·표지를 누설하지 않음",
+    "lure_endings": "8묶음 모든 오답 마지막 문장이 근거 복귀 문장 — 함정 이름 틀로 끝나는 것 0",
+    "yeoreobun": "묶음당 1–2/29–39 문장 — 지배적 고정 틀 아님",
+    "deductions": "blank-05·blank-07: 오답 설명이 질문//답 한 줄 반복으로 단조(blank-06·07·08 공통 마감 틀); blank-07 open 이 소재 소개 문장 3개로 길다"
+  },
+  "pass": true,
+  "problems": "교차 묶음 반복: blank-06·07·08 오답 마감이 거의 전부 '질문? // 답' 한 틀(경미, 차단 아님). refrain 문장은 blank 7묶음 공통이나 설계상 의도된 refrain."
+}

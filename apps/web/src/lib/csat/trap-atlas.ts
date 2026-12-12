@@ -23,72 +23,30 @@
 //    (I3 — 200ms 안에 반응해야 한다) 이 모듈이 브라우저 그래프에 들어간다. JSON 은 정적
 //    import 라 조회 왕복이 0 이고, 지문 원문은 애초에 이 파일에 들어오지 않는다.
 
-import raw from './trap-atlas.json'
+import { ATLAS_TYPES, CORPUS, RAW_TRAPS, type TrapEntry, type TrapExample } from './trap-atlas-core'
+import { foldByBranch, LURE_BRANCHES, lureAskAny, lureKeysOf, lureName } from './method/lure-names'
 
+// 원장 없는 핵(타입 · 구운 수치 · RECENT_FROM · ATLAS_TYPES)은 `trap-atlas-core` — 클라이언트는 그쪽을 읽는다.
+export { ATLAS_TYPES, BUILT_AT, CORPUS, RAW_TRAPS, RECENT_FROM } from './trap-atlas-core'
+export type { AtlasCorpus, AtlasType, TrapEntry, TrapExample } from './trap-atlas-core'
+
+const addRec = (a: Record<string, number>, b: Record<string, number>) => {
+  const o = { ...a }
+  for (const [k, v] of Object.entries(b)) o[k] = (o[k] ?? 0) + v
+  return o
+}
 /**
- * 번들로 가는 예시 — **비어 있다**(Reveal Gate G3 · 2026-10-06 — 문항 ↔ 함정 연결 자체가 보류 문항의 오답 계열을 드러낸다).
- * 오답 선지 번호 · 끌리는 이유 · 버리는 법은 서버 전용 `trap-atlas-examples.ts` 가 보류 필터 뒤 내보낸다.
+ * 함정 = 원장 오답 갈래 한 벌(INBOX 18:15 ⓑ#7 · `method/lure-names`). 옛 이름 줄을 갈래로 합친다 —
+ * n · recent · by_type 은 더하고, items 는 더한 값(한 문항이 두 옛 이름에 걸리면 겹쳐 센다 — 상한),
+ * types 는 합친 by_type 의 유형 수.
  */
-export interface TrapExample {
-  slug: string
-  exam_label: string
-  no: number
-  type_id: string
-}
-
-export interface TrapEntry {
-  key: string
-  n: number
-  recent: number
-  items: number
-  types: number
-  by_type: Record<string, number>
-  by_type_recent: Record<string, number>
-  examples: TrapExample[]
-}
-
-export interface AtlasType {
-  id: string
-  name: string
-  status: string
-  distractors: number
-  recent: number
-  items: number
-  named: number
-}
-
-export interface AtlasCorpus {
-  exams: number
-  items: number
-  analyzed: number
-  distractors: number
-  distinct_traps: number
-  named: number
-  named_recent: number
-  recent: number
-  year_min: number
-  year_max: number
-}
-
-interface Atlas {
-  built_at: string
-  recent_from: number
-  min_n: number
-  corpus: AtlasCorpus
-  types: AtlasType[]
-  traps: TrapEntry[]
-}
-
-// ⚠️ `as unknown as` 가 필요하다 — 구운 JSON 은 함정마다 `by_type` 의 **키가 다르므로**
-//    TS 가 32개의 서로 다른 리터럴 타입으로 읽는다. `Record<string, number>` 와 직접
-//    겹치지 않아 한 번에 단언할 수 없다. 모양이 맞는지는 `--check` 와 회귀가 지킨다.
-const atlas = raw as unknown as Atlas
-
-export const CORPUS: AtlasCorpus = atlas.corpus
-export const RECENT_FROM: number = atlas.recent_from
-export const BUILT_AT: string = atlas.built_at
-export const TRAPS: TrapEntry[] = atlas.traps
-export const ATLAS_TYPES: AtlasType[] = atlas.types
+export const TRAPS: TrapEntry[] = [
+  ...foldByBranch(RAW_TRAPS, (t) => t.key, (into, t, branch) =>
+    into
+      ? { ...into, n: into.n + t.n, recent: into.recent + t.recent, items: into.items + t.items, by_type: addRec(into.by_type, t.by_type), by_type_recent: addRec(into.by_type_recent, t.by_type_recent), examples: [...into.examples, ...t.examples] }
+      : { ...t, key: branch, by_type: { ...t.by_type }, by_type_recent: { ...t.by_type_recent }, examples: [...t.examples] },
+  ).values(),
+].map((t) => ({ ...t, types: Object.values(t.by_type).filter((v) => v > 0).length }))
 
 /**
  * 「유형을 가로지른다」의 경계.
@@ -103,35 +61,17 @@ export const UNIVERSAL_MIN_TYPES = 10
 export const UNIVERSAL: TrapEntry[] = TRAPS.filter((t) => t.types >= UNIVERSAL_MIN_TYPES)
 
 /**
- * 함정마다 「어떻게 잡는가」 한 줄.
- *
- * ⚠️ **이것은 센 값이 아니라 우리가 쓴 글이다.** 수치(n·유형 수)와 섞어 읽으면 안 된다.
- *    3,208개 오답의 `how_to_reject` 를 읽고 공통 동작만 남긴 것이고, 각 줄이 실제로 그
- *    함정에서 통하는지는 화면이 함께 내미는 **실제 기출 예시**로 학습자가 검증한다.
- *    (Empathetic Feedback — "이렇게 하세요" 만 있고 근거가 없으면 그것도 외울 것이다.)
+ * 갈래마다 「어떻게 잡는가」 한 줄 — 원장 오답 물음(`lure_questions.ask`)을 읽는다. 손으로 쓴 문장은 없다(INBOX 18:15 ⓑ#7).
+ * 옛 이름 키로 물어도 갈래로 읽어 같은 물음을 준다.
  */
-export const DETECTOR: Record<string, string> = {
-  '어휘 함정': '겹치는 낱말을 지문에서 찾아 그 문장째 읽는다. 낱말이 같아도 문장이 다르면 버린다.',
-  '부분 사실': '선지를 절로 쪼개 절마다 근거를 짚는다. 한 절이라도 못 짚으면 버린다.',
-  '반대 진술': '선지 서술어에 방향(+/−)을 매기고 지문의 같은 자리와 맞댄다.',
-  무관: '근거 문장을 손으로 가리킬 수 없으면 버린다. 그럴듯함은 근거가 아니다.',
-  '지문 밖 상식': '세상에서 맞는지 묻지 말고, 이 글이 그렇게 썼는지만 묻는다.',
-  '주체 역전': '선지의 주어를 지문에서 찾는다. 동사가 같아도 주어가 다르면 버린다.',
-  '범위 과대': '전칭·최상급(all·always·never·most)에 표시하고, 지문이 그 범위를 보증하는지 본다.',
-  '범위 과소': '선지가 한 사례·한 조건만 말하면, 지문이 일반 진술을 했는지 본다.',
-  '인과 역전': 'A→B 인지 B→A 인지 지문의 연결어(because·so·thus)에서 방향을 읽는다.',
-  '지시어 선행사 절단': '지시어를 앞으로 되짚어 가리킬 명사를 찾는다. 앞 덩어리에 없으면 그 자리가 아니다.',
-  '마무리 문장 위치 오판': '마무리 표지(Thus·In short)가 든 덩어리는 끝 후보다. 첫 자리에 두지 않는다.',
-  '어휘 반복 유인': '같은 낱말이 반복된다고 이어지는 것이 아니다. 지시 관계가 이어지는지 본다.',
-  '첫 등장 위반': '고유명사·정관사 없는 명사가 처음 나오는 덩어리가 앞이다.',
-  '총론-각론 역전': '총론이 앞이다. 각론에만 있는 구체어(수치·사례명)를 표시해 순서를 가른다.',
-  '연결사 방향 충돌': '연결사(However·Therefore)가 요구하는 앞뒤 관계를 먼저 쓰고 자리를 고른다.',
-  '조건-귀결 절단': 'if·when 절과 그 귀결은 붙어 있어야 한다. 갈라진 자리를 찾는다.',
-  '시간·인과 순서 역전': '사건에 번호를 매겨 시간 순으로 늘어놓고 선지와 맞댄다.',
-  '국소 어색함': '한 낱말이 어색해 보여도 문장 전체가 앞뒤와 맞으면 정답 후보가 아니다.',
-  '열거·병렬 절단': '열거의 표지(first·also·finally)를 세어 빠진 자리를 찾는다.',
-  '항목 짝 바꾸기': '표·도표의 행과 열을 손으로 짚어 값을 하나씩 맞댄다.',
-}
+export const BRANCH_DETECTOR: Record<string, string> = Object.fromEntries(
+  [...LURE_BRANCHES, ...lureKeysOf('atlas')].flatMap((k) => {
+    const ask = lureAskAny(lureName(k))
+    return ask ? [[k, ask]] : []
+  }),
+)
+/** 예전 이름 — `BRANCH_DETECTOR` 와 같다. */
+export const DETECTOR = BRANCH_DETECTOR
 
 export interface RankRow {
   key: string
@@ -184,7 +124,7 @@ export function rankFor(typeId: string | null, recentOnly = false): Rank {
     pct: total > 0 ? (100 * pick(t)) / total : 0,
     types: t.types,
     universal: t.types >= UNIVERSAL_MIN_TYPES,
-    detector: DETECTOR[t.key] ?? null,
+    detector: BRANCH_DETECTOR[t.key] ?? null,
     // 유형을 고르면 **그 유형의 예시만** 내민다. 다른 유형 예시를 보여 주면 학습자가
     // 「이 유형에서 이렇게 나온다」로 잘못 읽는다. 없으면 전체 예시로 되돌아간다.
     examples:
@@ -223,7 +163,7 @@ export function rankFromCounts(counts: Record<string, number>): Rank {
       pct: total > 0 ? (100 * counts[t.key]!) / total : 0,
       types: t.types,
       universal: t.types >= UNIVERSAL_MIN_TYPES,
-      detector: DETECTOR[t.key] ?? null,
+      detector: BRANCH_DETECTOR[t.key] ?? null,
       examples: t.examples,
     }))
     .sort((a, b) => b.n - a.n || (a.key < b.key ? -1 : 1))

@@ -1,0 +1,36 @@
+{
+  "commit": "42bb39e3a",
+  "reviewer": "independent (Claude Opus 5.5, separate session)",
+  "sample": "each of the 8 bundles holds 2 items; all 16 scored (>=6 across bundles)",
+  "mean": 16.1,
+  "min": 15,
+  "causes": {
+    "lure_ends_on_trap_name": 0,
+    "yeoreobun_second_sentence": 0,
+    "open_names_evidence_or_direction": 1,
+    "notes": [
+      "imply-02 M2609#21 open: '밑줄 문장 끝에 붙은 조건, 그리고 앞 설명에서요' names the specific evidence clause (guide 8/12: belongs in transform).",
+      "borderline, not counted: vocab-02 2025#30 open '경쟁하면 동기가 세진다 ... 밑줄 하나가 그냥 맞아 보여요' hints which underline is wrong; order-04 2024#37 open names 그녀 pronoun cue but immediately negates it.",
+      "residual template (not a counted cause): irrelevant-02 / order-02 long lures repeatedly run '<trap name>이죠. <question>? // <answer>. <passage line>.' — trap name fixed in the penultimate slot."
+    ]
+  },
+  "items": [
+    {"id": "imply-02/2025#21", "score": 17, "why": "open: lure thought -> break -> criterion, no answer spot; lures end on passage words (손기술/학문); trap names mid-fragment."},
+    {"id": "imply-02/M2609#21", "score": 15, "why": "good 속말 opening with 여러분 mid-question, but open points to the evidence clause at end of underline (cause 3); L2 ends cleanly; '무관이에요' repeated across items."},
+    {"id": "insert-02/2026#39", "score": 16, "why": "open avoids answer spot, two-ring criterion answered by passage logic; lure ends are terse quoted-anchor lines, a bit uniform ('[x] 가 앞이에요')."},
+    {"id": "insert-02/2025#39", "score": 16, "why": "open varies (여러분 4th sentence), answers given in passage words; describing the given sentence content is acceptable; lure endings short and same beat."},
+    {"id": "insert-03/2025#38", "score": 17, "why": "scene-question opening, lure fragments end in item-specific lines (발명가, 비용과 시간); trap names placed mid."},
+    {"id": "insert-03/M2609#39", "score": 16, "why": "open stays at criterion level, 여러분 at end; L3/L4 endings are bare anchor statements."},
+    {"id": "irrelevant-02/2025#35", "score": 16, "why": "clear open, no leak; lures answer questions with passage words; slight trap-name-then-question rhythm."},
+    {"id": "irrelevant-02/M2606#35", "score": 15, "why": "open fine; four lures share '<trap>이에요/이죠. Q? // A.' cadence (guide 5 same-beat issue), endings still in passage words."},
+    {"id": "order-02/2025#36", "score": 16, "why": "open stays at method; lures end on item words (농부/지주); repeated '<trap>죠. ... 돼? // 안 돼요' beat."},
+    {"id": "order-02/M2706#37", "score": 16, "why": "question-led opening varies frame; lures repeat 'X죠. ...? // 못 ...요' beat but end on passage claims."},
+    {"id": "order-03/M2606#37", "score": 16, "why": "open: lure + break + criterion, 여러분 mid; lure endings short anchor lines, natural."},
+    {"id": "order-03/M2609#37", "score": 17, "why": "fresh angle (short given text binds harder), Q/A pairs answered; lure endings specific."},
+    {"id": "order-04/2025#37", "score": 16, "why": "open avoids leak; lure endings short and item-specific; opening shape close to order-03 (shared '이미 아는 것처럼 부르는' line)."},
+    {"id": "order-04/2024#37", "score": 15, "why": "open names the 그녀 pronoun cue (borderline direction, negated); lure endings terse ('[some] 을 받아요')."},
+    {"id": "vocab-02/2025#30", "score": 16, "why": "common-sense lure opening is vivid but leans toward the wrong-underline direction (borderline); lure endings in passage words."},
+    {"id": "vocab-02/M2706#30", "score": 16, "why": "open method-only; lure endings are one-line anchors, adequate but flat."}
+  ],
+  "verdict": "FAIL — mean 16.1 >= 16.0 and min 15 >= 14, but one common-cause hit (cause 3, imply-02 M2609#21 open names the evidence clause). Fix that open (drop '밑줄 문장 끝에 붙은 조건' to transform) and it passes."
+}

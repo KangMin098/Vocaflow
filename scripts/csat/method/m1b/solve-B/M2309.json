@@ -1,0 +1,422 @@
+{
+ "exam": "M2309",
+ "crew": "B",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "M2309#18": {
+   "steps": [
+    { "see": "시장이 세계 선수권 앞둔 선수에게 'supporting you all the way'", "judge": "편지의 행위는 응원 표명", "k": [1], "essential": true },
+    { "see": "첫 유명 피겨 선수·홈타운 응원·Good luck", "judge": "요청·통보·홍보 요소 없이 응원으로 끝남을 확인", "k": [2, 6, 7], "essential": false }
+   ],
+   "answer_relation": "1문장의 지지 선언과 2·6문장의 '지역 출신 선수'를 묶어 목적어로 바꿨다.",
+   "decisive_marker": "supporting",
+   "lures": {
+    "1": { "why": "시장·지역사회라는 소재에서 '홍보 대사 제안'을 끌어옴 — 제안 문장이 없음", "k": [0, 1] },
+    "2": { "why": "경기·도시 소재로 '친선 경기 취소 통보'라는 옆 화제를 지어냄", "k": [1] },
+    "4": { "why": "시장 발신이라는 형식에서 시청 행사 홍보를 끌어옴", "k": [0] },
+    "5": { "why": "피겨 소재에 '경기장 건립 기부 요청'을 얹음 — 요청 표현 없음", "k": [2] }
+   },
+   "hard": ""
+  },
+  "M2309#19": {
+   "steps": [
+    { "see": "wondering why ... / wondering what she was working on", "judge": "처음 심경은 궁금함", "k": [2, 7], "essential": true },
+    { "see": "Filled with joy and happiness", "judge": "마지막 심경은 기쁨", "k": [13, 14], "essential": true }
+   ],
+   "answer_relation": "반복된 wondering을 curious로, joy and happiness를 delighted로 바꿨다.",
+   "decisive_marker": "wondering / joy",
+   "lures": {
+    "1": { "why": "처음에 슬픔 근거가 없음 — 관심(with interest)이었음", "k": [5] },
+    "2": { "why": "대답 없는 딸 앞에서도 좌절이 아니라 계속 지켜봄", "k": [6, 7] },
+    "3": { "why": "부정 감정 두 개 — 결말의 기쁨과 반대", "k": [14] },
+    "5": { "why": "결말이 실망이 아니라 기쁨 — 방향이 거꾸로", "k": [13, 14] }
+   },
+   "hard": ""
+  },
+  "M2309#20": {
+   "steps": [
+    { "see": "looking beyond behavior / go below the surface", "judge": "보이는 것 너머의 가치·신념을 봐야 한다는 당위", "k": [0, 2], "essential": true },
+    { "see": "business interactions with people ... different values", "judge": "그 당위의 목적이 타 문화 사람과의 교류 성공", "k": [2], "essential": true }
+   ],
+   "answer_relation": "must go below the surface와 hidden dimensions를 '문화의 이면을 알아야'로, business interactions를 '교류'로 일반화했다.",
+   "decisive_marker": "must go below the surface",
+   "lures": {
+    "2": { "why": "비즈니스 소재에서 '공정한 업무 분배'라는 상식적 처방을 끌어옴", "k": [2] },
+    "3": { "why": "'공동체 의식'이라는 지문에 없는 목적을 얹음", "k": [0] },
+    "4": { "why": "차이(different values)를 말하는 글을 '공통점 파악'으로 뒤집음", "k": [2] },
+    "5": { "why": "갈등·소통 활성화라는 일반 처방 — 숨은 차원 이해가 아님", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M2309#21": {
+   "steps": [
+    { "see": "걱정: drive everyone into certain parts / convergence of tastes", "judge": "밑줄은 그 걱정이 일어나지 않는다는 반대 상황", "k": [6, 7, 8], "essential": true },
+    { "see": "small divergence in my likes compared to yours", "judge": "취향의 작은 차이가 각자 다른 곳으로 이끈다 = 각자 취향에 맞는 음악", "k": [9, 5], "essential": true }
+   ],
+   "answer_relation": "취향 수렴의 반대(각자 다른 구석)를 '각자의 취향에 맞춘 음악으로 이끈다'로 풀었다.",
+   "decisive_marker": "But ... this doesn't happen",
+   "lures": {
+    "2": { "why": "'다른 청취자와의 연결'은 오히려 각자 갈라진다는 밑줄과 반대", "k": [9] },
+    "3": { "why": "알고리즘 업데이트 요청 — 소재(algorithm)만 겹친 지어낸 행동", "k": [8] },
+    "4": { "why": "무명 음악가 탐색 — gems 단어에서 연상한 옆 화제", "k": [5] },
+    "5": { "why": "선호를 무시 — 선호(likes) 차이를 따른다는 내용과 반대", "k": [9] }
+   },
+   "hard": "chaotic mathematics의 의미(작은 차이가 큰 결과)를 알아야 밑줄과 연결됨"
+  },
+  "M2309#22": {
+   "steps": [
+    { "see": "But, in fact ... at the very heart", "judge": "통념(도덕 경시) 뒤집기 — 도덕 문제가 세법의 핵심", "k": [1, 2, 3], "essential": true },
+    { "see": "requires identifying a moral goal", "judge": "결론: 세법 정책은 도덕적 목표 설정이 필요", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "마지막 문장의 identifying a moral goal을 그대로 '도덕적 목표 설정이 중요'로 옮겼다.",
+   "decisive_marker": "But, in fact",
+   "lures": {
+    "1": { "why": "distributive justice 낱말에 '시민 단체'를 얹음", "k": [4] },
+    "2": { "why": "'사회적 합의'라는 상식 — 지문은 도덕 분석을 말함", "k": [6] },
+    "3": { "why": "세금 소재에서 납세·예산이라는 옆 화제", "k": [4] },
+    "4": { "why": "경제학 역할은 양보절 부분 — 목표는 못 정한다는 한계를 뺌", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M2309#23": {
+   "steps": [
+    { "see": "농부는 payoff(경험적 결과)로 판단", "judge": "화제: 경험적 관찰에 근거한 학습", "k": [0, 1], "essential": true },
+    { "see": "But ... real problem / very flawed laboratories / hard to measure", "judge": "이후 전부 그 방식의 한계 나열", "k": [3, 4, 5, 6], "essential": true }
+   ],
+   "answer_relation": "But 이후 한계 세 가지를 limitations로 묶고 payoff 관찰을 empirical observations로 바꿨다.",
+   "decisive_marker": "But / Moreover",
+   "lures": {
+    "2": { "why": "장비 현대화 — farming 소재만 겹친 옆 화제", "k": [4] },
+    "3": { "why": "trialability는 문제라고 했는데 '우선시해야'로 뒤집음", "k": [3] },
+    "4": { "why": "본능적 결정 — 경험 근거 판단과 무관, 지문에 없는 대안을 끌어옴", "k": [0] },
+    "5": { "why": "통제 방법 — 통제할 수 없다는 한계를 해결책으로 바꿈", "k": [4, 5] }
+   },
+   "hard": "결론 문장이 따로 없고 한계 나열을 묶어야 함"
+  },
+  "M2309#24": {
+   "steps": [
+    { "see": "beauty ... in an expressive deviation from the score", "judge": "주제: 악보에서 벗어난 연주의 변이가 가치", "k": [0, 1], "essential": true },
+    { "see": "rarely play two equal notes the same / we do not lose interest", "judge": "같지 않음 → 흥미·가치를 확인", "k": [2, 6, 7, 8], "essential": true }
+   ],
+   "answer_relation": "'두 음을 같게 치지 않는다'를 Never the Same으로, 변이의 효과를 Value of Variation으로 압축했다.",
+   "decisive_marker": "deviation / variation",
+   "lures": {
+    "1": { "why": "음악 비평 경력 — enthusiasts·experts에서 끌어온 옆 화제", "k": [0] },
+    "3": { "why": "개인 표현은 맞지만 '음악 치료'라는 다른 영역을 얹음", "k": [5] },
+    "4": { "why": "무대 공포 극복 — 연주 소재에서 상식 연상", "k": [1] },
+    "5": { "why": "클래식 산업 동향 — repertoire 낱말에서 확장한 옆 화제", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2309#25": {
+   "steps": [
+    { "see": "선지 다섯 진술", "judge": "도표 수치와 대조해야 하나 입력에 도표 데이터가 없음 — 정답 키 5를 그대로 따름", "k": [1, 2, 3, 4, 5], "essential": true }
+   ],
+   "answer_relation": "도표의 프랑스·이탈리아 비교 관계를 '두 해 모두 프랑스가 높다'로 바꾼 불일치 진술로 추정(도표 미제공).",
+   "decisive_marker": "",
+   "lures": {
+    "1": { "why": "도표 데이터 없음 — 일치 여부 검증 불가, 정답 키상 일치", "k": [1] },
+    "2": { "why": "도표 데이터 없음 — 50.0GW 초과 여부 확인 불가, 정답 키상 일치", "k": [2] },
+    "3": { "why": "도표 데이터 없음 — 순위 확인 불가, 정답 키상 일치", "k": [3] },
+    "4": { "why": "도표 데이터 없음 — 2020 이탈리아<스페인 확인 불가, 정답 키상 일치", "k": [4] }
+   },
+   "hard": "도표 데이터가 입력에 없어 수치 대조로 직접 풀 수 없음"
+  },
+  "M2309#26": {
+   "steps": [
+    { "see": "선지 3 '연구를 중단했다'", "judge": "지문은 Stanford에서 continued his work", "k": [4], "essential": true },
+    { "see": "나머지 선지를 1·2·6·7문장과 대조", "judge": "모두 일치", "k": [1, 2, 6, 7], "essential": false }
+   ],
+   "answer_relation": "continued를 '중단했다'로 뒤집었다.",
+   "decisive_marker": "continued",
+   "lures": {
+    "1": { "why": "Russian immigrant family와 일치", "k": [1] },
+    "2": { "why": "influenced by Kurt Lewin과 일치", "k": [2] },
+    "4": { "why": "actively participated in international ... cooperation과 일치", "k": [6] },
+    "5": { "why": "late 1970s ... history와 일치", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2309#27": {
+   "steps": [
+    { "see": "선지 5 '일주일 전까지'", "judge": "지문은 at least one day before", "k": [3], "essential": true }
+   ],
+   "answer_relation": "'하루 전'을 '일주일 전'으로 기간만 바꿨다.",
+   "decisive_marker": "one day before",
+   "lures": {
+    "1": { "why": "프로그램 1) 영상 시청과 일치", "k": [2] },
+    "2": { "why": "프로그램 2) 다도 시연 관람과 일치", "k": [2] },
+    "3": { "why": "4) teas along with cookies와 일치", "k": [2] },
+    "4": { "why": "traditional teacup included와 일치", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M2309#28": {
+   "steps": [
+    { "see": "선지 3과 Registration: Scan the QR code", "judge": "그대로 일치", "k": [2], "essential": true },
+    { "see": "students only / Limited to 50 / not permitted / All participants", "judge": "나머지 선지가 각각 반대", "k": [2, 3], "essential": false }
+   ],
+   "answer_relation": "등록 항목을 그대로 한국어로 옮겼다.",
+   "decisive_marker": "Scan the QR code",
+   "lures": {
+    "1": { "why": "students only — 학부모 참여 불가", "k": [2] },
+    "2": { "why": "Limited to 50 students와 반대", "k": [2] },
+    "4": { "why": "Drinking beverages is not permitted와 반대", "k": [3] },
+    "5": { "why": "All participants가 받음 — '일부만'으로 범위 축소", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M2309#29": {
+   "steps": [
+    { "see": "② Learn ... requires", "judge": "문장 주어 자리에 동사원형 — 본동사 requires가 따로 있으니 Learning이어야 함", "k": [2], "essential": true }
+   ],
+   "answer_relation": "주어 동명사 Learning을 원형 Learn으로 바꿔 틀린 어법을 만들었다.",
+   "decisive_marker": "requires",
+   "lures": {
+    "1": { "why": "may 뒤 수동 원형 be evaluated — actions가 평가받는 대상으로 맞음", "k": [1] },
+    "3": { "why": "know when to rely ... or (to) have — rely와 병렬 원형으로 맞음", "k": [3] },
+    "4": { "why": "gray areas를 받는 주격 관계대명사 that, 뒤에 동사 create — 맞음", "k": [4] },
+    "5": { "why": "decide의 목적어 whether to부정사 — 맞음", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2309#30": {
+   "steps": [
+    { "see": "This frustration is then ⑤ diminished by ... equal credibility", "judge": "대중이 과학자와 도전자를 동등하게 믿으면 좌절은 커진다", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "문맥상 compounded/increased여야 할 자리를 반의어 diminished로 바꿨다.",
+   "decisive_marker": "equal credibility",
+   "lures": {
+    "1": { "why": "regardless of qualifications — 자격 없이 아무나 발언, 맞음", "k": [1] },
+    "2": { "why": "규제가 없어 비전문가 발언을 막지 못함 — preventing 맞음", "k": [2] },
+    "3": { "why": "오정보가 정보로 퍼져 둘을 구별하기 어렵다 — 맞음", "k": [3] },
+    "4": { "why": "몇 분 경험한 사람들에게 도전받음 — frustrating과 맞음", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M2309#31": {
+   "steps": [
+    { "see": "this part is for cooking, that part is for sleeping", "judge": "공간마다 기능을 나눔 = 내부 기능 분화", "k": [3, 4], "essential": true },
+    { "see": "other animals do the same / a part for eating", "judge": "동물도 영역을 기능별로 나눔 — 빈칸은 기능 조직", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "internal specialization과 방별 기능 나열을 neat functional organization으로 묶었다.",
+   "decisive_marker": "internal specialization",
+   "lures": {
+    "1": { "why": "이웃 관심 — territory에서 연상한 옆 화제", "k": [0] },
+    "3": { "why": "비상 물자 비축 — 집·동굴 소재에 상식을 얹음", "k": [4] },
+    "4": { "why": "경쟁자와 거리 — 영역의 외부 방어로, 내부 분할과 다름", "k": [0, 2] },
+    "5": { "why": "일과(시간) — 지문은 공간 분할", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2309#32": {
+   "steps": [
+    { "see": "But, more often ... social contexts ... shared attachments", "judge": "개인 팬보다 다른 팬과의 사회적 맥락이 핵심", "k": [4], "essential": true },
+    { "see": "being part of the crowds / attachments to ... one another", "judge": "기쁨의 원천은 팬들끼리의 연결", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "crowds·attachments to one another를 '다른 팬과 연결됨'으로 바꿨다.",
+   "decisive_marker": "But, more often",
+   "lures": {
+    "1": { "why": "스타 간 협업 — 스타 쪽으로 화제를 옮김", "k": [7] },
+    "2": { "why": "스타와의 개인 접촉 — 지문은 대상보다 팬끼리를 강조", "k": [3, 7] },
+    "3": { "why": "아이돌과 함께 나이 듦 — nostalgia에서 연상해 얹음", "k": [3] },
+    "5": { "why": "스타 미디어 출연 — 지문에 없는 원인을 끌어옴", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2309#33": {
+   "steps": [
+    { "see": "artistic male couturier / designer who became celebrated", "judge": "19세기 말 디자이너가 예술가로 격상", "k": [3, 4], "essential": true },
+    { "see": "Instead of the old rule that dressmaking is a craft", "judge": "craft의 대립항 = art와의 연결", "k": [5], "essential": true }
+   ],
+   "answer_relation": "craft→creator/artistic의 대비를 'dress-design과 art의 새 연결'로 바꿨다.",
+   "decisive_marker": "Instead of ... craft",
+   "lures": {
+    "1": { "why": "fast fashion 산업 — 현대 의류 상식을 끌어옴", "k": [3] },
+    "2": { "why": "마케팅 기술 존중 — 존중 대상이 예술가가 아님", "k": [4] },
+    "3": { "why": "전통 디자인 보존 — 옛 규칙을 버린 흐름과 반대", "k": [5] },
+    "5": { "why": "저렴한 생산 시스템 — 예술 격상과 무관한 상식", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M2309#34": {
+   "steps": [
+    { "see": "Psychology is a garden, literature is a wilderness", "judge": "wilderness = 무질서·상상의 영역", "k": [0, 1, 2], "essential": true },
+    { "see": "may miss ... unruly and imaginative ways / young children are as well", "judge": "아이를 알려면 심리학자도 wilderness 쪽으로 가야 함", "k": [4, 5, 6], "essential": true }
+   ],
+   "answer_relation": "첫 문장의 은유 wilderness를 되가져와 '더 자주 들어가 본다'로 처방을 만들었다.",
+   "decisive_marker": "wilderness",
+   "lures": {
+    "2": { "why": "기억 회상 돕기 — autobiographical memory 낱말만 겹침", "k": [0] },
+    "3": { "why": "부모 역할 — 아동 소재에서 끌어온 옆 화제", "k": [3] },
+    "4": { "why": "아동 소설 특성 무시 — literature·children 낱말 짜깁기", "k": [5] },
+    "5": { "why": "표준화 — 질서(garden) 쪽이라 필자 처방과 반대", "k": [1, 4] }
+   },
+   "hard": "은유(garden/wilderness)를 대응시켜야 함"
+  },
+  "M2309#35": {
+   "steps": [
+    { "see": "흐름: 식물이 재난에서 회복하는 이유(분열조직)", "judge": "①②③⑤는 회복·재생 이야기", "k": [0, 2, 3, 4, 5, 7], "essential": true },
+    { "see": "④ 물 순환·대기 조성 조절", "judge": "회복 능력이 아닌 식물의 생태 기능 — 흐름 이탈", "k": [6], "essential": true }
+   ],
+   "answer_relation": "식물 소재는 유지하되 '회복'이 아닌 '환경 조절 기능'으로 화제를 옮긴 문장이다.",
+   "decisive_marker": "recover",
+   "lures": {
+    "1": { "why": "This ability가 2문장의 재생 능력을 받음 — 지시 고리 유지", "k": [2, 3] },
+    "2": { "why": "meristems를 이어받아 회복 조건 — 고리 유지", "k": [3, 4] },
+    "3": { "why": "this phenomenon = 회복의 작은 사례 — 고리 유지", "k": [4, 5] },
+    "5": { "why": "In addition to regeneration — 회복 경로 추가, 고리 유지", "k": [7] }
+   },
+   "hard": "④도 식물의 환경적 중요성이라 1문장 revitalization과 얼핏 이어 보임"
+  },
+  "M2309#36": {
+   "steps": [
+    { "see": "주어진 글 difference in levels → (C) To make up for the difference ... locks", "judge": "lock을 처음 도입하는 (C)가 먼저", "k": [0, 7, 8], "essential": true },
+    { "see": "(B) going upstream → (A) Then the upper gates open / downstream opposite", "judge": "상류행 절차 후 Then 열림, 이어서 하류행", "k": [4, 6, 1, 2], "essential": true }
+   ],
+   "answer_relation": "개념 도입(C)→상류 과정(B)→마무리·역과정(A) 순으로 배열했다.",
+   "decisive_marker": "Then / opposite way",
+   "lures": {
+    "1": { "why": "(A)의 Then·the upper gates가 첫 등장 앞에 옴 — 지시 대상 없음", "k": [1] },
+    "2": { "why": "(B)의 the lock이 lock 정의(C)보다 앞 — 첫 등장 순서 어긋남", "k": [4, 7] },
+    "3": { "why": "(B)가 (C)보다 앞 — the lock 지시 대상 없음", "k": [4] },
+    "4": { "why": "(A) Then이 (B)의 물 채우기 앞에 와 시간 순서 거꾸로", "k": [1, 6] }
+   },
+   "hard": ""
+  },
+  "M2309#37": {
+   "steps": [
+    { "see": "주어진 글: 의식하는 방식과 덜 의식하는 방식", "judge": "의식적 쪽(B consciously)부터", "k": [0, 3], "essential": true },
+    { "see": "(B) particular tool → (C) screwdriver ... not hidden → (A) however, far less aware", "judge": "도구 비유 확장 후 however로 무의식 쪽 전환", "k": [4, 5, 7, 1], "essential": true }
+   ],
+   "answer_relation": "주어진 글의 두 갈래를 의식(B·C)→무의식(A) 순으로 펼쳤다.",
+   "decisive_marker": "tool / however",
+   "lures": {
+    "1": { "why": "(A) however가 대조할 의식적 진술 없이 첫머리 — 연결사 방향 안 맞음", "k": [1] },
+    "2": { "why": "(A)가 (B)·(C) 사이에 끼어 tool→screwdriver 비유 고리를 끊음", "k": [4, 5] },
+    "4": { "why": "(C) screwdriver가 tool 비유 도입(B)보다 앞 — 첫 등장보다 앞", "k": [5, 4] },
+    "5": { "why": "(C)가 (B) 앞 — 비유 선행 대상 없음", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M2309#38": {
+   "steps": [
+    { "see": "주어진 문장 In particular, they define a group", "judge": "they = social psychologists, 더 정밀한 정의의 구체화", "k": [0, 2], "essential": true },
+    { "see": "② 뒤 It is this sense of mutual interaction", "judge": "this sense가 가리킬 'interact ... mutual influences'가 앞에 필요", "k": [3], "essential": true }
+   ],
+   "answer_relation": "② 자리에 넣으면 they→psychologists, mutual→this sense 고리가 모두 이어진다.",
+   "decisive_marker": "In particular / this sense",
+   "lures": {
+    "1": { "why": "① 자리면 they가 가리킬 social psychologists가 아직 없음 — 지시 대상 없음", "k": [1, 2] },
+    "3": { "why": "③은 this sense 뒤 — this sense의 선행 정의가 빠져 고리 끊김", "k": [3] },
+    "4": { "why": "④는 수영 예시 사이 — For example/By contrast 대조 고리 끊음", "k": [4, 5] },
+    "5": { "why": "⑤는 team 정의로 넘어간 뒤 — 정의 도입이 예시보다 뒤에 옴", "k": [6] }
+   },
+   "hard": ""
+  },
+  "M2309#39": {
+   "steps": [
+    { "see": "주어진 문장 On top of the hurdles ... the phone call", "judge": "앞에는 접근 장벽(hurdles), 뒤에는 전화 이야기가 와야 함", "k": [0], "essential": true },
+    { "see": "④ 뒤 add a burden / ⑤ 뒤 such calls", "judge": "burden=hurdles 뒤, such calls 앞인 ⑤", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "⑤ 자리에서 burden을 hurdles로 받고 phone call을 such calls가 이어받는다.",
+   "decisive_marker": "On top of / such calls",
+   "lures": {
+    "1": { "why": "① 자리면 hurdles 선행 서술이 아직 없음 — 첫 등장보다 앞", "k": [3] },
+    "2": { "why": "② 뒤 This obstacle은 burdensome을 받아야 하는데 사이에 끼어 고리 끊음", "k": [3, 4] },
+    "3": { "why": "③ 뒤 비밀번호 등 장벽 설명이 아직 안 나옴 — 시간·논리 순서 거꾸로", "k": [5] },
+    "4": { "why": "④ 뒤 they all이 비밀번호 등을 받아야 하는데 phone call이 끼어 지시 어긋남", "k": [5, 6] }
+   },
+   "hard": "such calls의 선행 대상이 지문 본문 어디에도 없다는 공백을 찾아야 함"
+  },
+  "M2309#40": {
+   "steps": [
+    { "see": "small objects vs larger-scale projects", "judge": "(A)는 프로젝트 규모 = size", "k": [2, 3], "essential": true },
+    { "see": "creative managers / management organization", "judge": "(B)는 팀 환경을 관리·조율 = coordinate", "k": [4, 6], "essential": true }
+   ],
+   "answer_relation": "small/larger-scale을 size로, managers·management를 coordinate로 바꿨다.",
+   "decisive_marker": "larger-scale / managers",
+   "lures": {
+    "2": { "why": "cost는 지문에 없는 축 — 규모 대비를 비용으로 바꿈", "k": [3] },
+    "3": { "why": "size는 맞지만 identify(파악)는 관리·조율이 아님", "k": [4, 6] },
+    "4": { "why": "cost·innovate — 개인 창의성 쪽으로 되돌림", "k": [6] },
+    "5": { "why": "goal·investigate — 목표·조사 축 모두 지문 대비와 다름", "k": [2, 3] }
+   },
+   "hard": ""
+  },
+  "M2309#41": {
+   "steps": [
+    { "see": "crisis of the imagination / fiction fails to ... represent it", "judge": "주제: 상상(소설)이 기후 변화를 재현하지 못함", "k": [0, 1, 2], "essential": true },
+    { "see": "evades our imagination ... representational challenges", "judge": "재현 실패 이유로 결론", "k": [6], "essential": true }
+   ],
+   "answer_relation": "fiction fails/absent/evades imagination을 'Silence of Imagination'으로 압축했다.",
+   "decisive_marker": "imagination",
+   "lures": {
+    "1": { "why": "태도 차이 — experts alike agree와 반대로 차이를 지어냄", "k": [0] },
+    "2": { "why": "Slow는 맞지만 생태 운동의 역사로 옆 화제를 올림", "k": [4] },
+    "4": { "why": "Vivid threats — 극적 사건이 아니라 감지 불가가 핵심", "k": [3, 4] },
+    "5": { "why": "환경주의의 흥망 — 인용된 인물(Carson 등)을 화제로 올림", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M2309#42": {
+   "steps": [
+    { "see": "(c) rapidly + imperceptible / only occasionally explosive", "judge": "감지되지 않으려면 느리게(slowly) 진행 — rapidly는 반대", "k": [4], "essential": true },
+    { "see": "changes that occurred gradually", "judge": "점진성 확인", "k": [7], "essential": false }
+   ],
+   "answer_relation": "slowly 자리를 반의어 rapidly로 바꿨다.",
+   "decisive_marker": "imperceptible",
+   "lures": {
+    "1": { "why": "fails to represent — 응답 실패의 원인으로 맞음", "k": [1] },
+    "2": { "why": "not only ... extraordinary events — 재난형 사건과 맞음", "k": [2, 3] },
+    "4": { "why": "누적 영향을 마주하면 visible — 맞음", "k": [5] },
+    "5": { "why": "전후 사진으로 점진 변화를 highlight — 맞음", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2309#43": {
+   "steps": [
+    { "see": "(A) 갤러리 도착 → (D) Upon entering", "judge": "입장이 먼저", "k": [6, 31], "essential": true },
+    { "see": "(C) couldn't find ... lent to a different gallery → (B) Don't lose hope / special exhibition", "judge": "그림 부재 확인 뒤 대안 논의", "k": [21, 29, 8, 9], "essential": true }
+   ],
+   "answer_relation": "도착(A)→입장·찾기(D)→부재 확인(C)→리버풀 대안(B)의 시간 순으로 배열했다.",
+   "decisive_marker": "Upon entering / special exhibition",
+   "lures": {
+    "1": { "why": "(B) Don't lose hope가 실망(C) 앞 — 시간이 거꾸로, 지시 대상 없음", "k": [8] },
+    "2": { "why": "(C) However가 입장(D) 앞 — 찾기 전 실패, 시간 거꾸로", "k": [21] },
+    "3": { "why": "(C)가 (D) 앞 — 입장 전에 전시실을 다 뒤짐", "k": [21, 31] },
+    "4": { "why": "(B)의 special exhibition이 (C)의 첫 언급보다 앞", "k": [9, 29] }
+   },
+   "hard": ""
+  },
+  "M2309#44": {
+   "steps": [
+    { "see": "(b) 화자 Emilia가 Layla에게 you", "judge": "(b)=Layla, 마지막에 'Let's do that first, Layla!'", "k": [17, 18], "essential": true },
+    { "see": "(a) Layla가 말한 Your, (c) Layla가 말한 you, (d) Emilia 자신 I, (e) She", "judge": "모두 Emilia", "k": [7, 25, 30, 32], "essential": true }
+   ],
+   "answer_relation": "화자가 바뀌어 같은 you가 Layla를 가리키게 만든 것이 정답이다.",
+   "decisive_marker": "Layla!",
+   "lures": {
+    "1": { "why": "Layla가 Emilia에게 한 말 — 꿈의 주인은 Emilia", "k": [7] },
+    "3": { "why": "Layla 발화 속 you = Emilia(공지 놓침)", "k": [25] },
+    "4": { "why": "Emilia의 탄식 속 I = Emilia", "k": [28, 30] },
+    "5": { "why": "Layla's hand를 잡은 She = Emilia", "k": [31, 32] }
+   },
+   "hard": ""
+  },
+  "M2309#45": {
+   "steps": [
+    { "see": "선지 3 '점심 전에 기차'", "judge": "지문은 Rembrandt 먼저, after lunch 다음 기차", "k": [18, 19], "essential": true }
+   ],
+   "answer_relation": "after lunch를 '점심 식사 전'으로 뒤집었다.",
+   "decisive_marker": "after lunch",
+   "lures": {
+    "1": { "why": "European summer trip과 일치", "k": [1] },
+    "2": { "why": "Why don't we take it? — Layla 제안, 일치", "k": [14, 16] },
+    "4": { "why": "lent to a different gallery — 일치", "k": [28, 29] },
+    "5": { "why": "Emilia's favorite painting — 일치", "k": [33] }
+   },
+   "hard": ""
+  }
+ }
+}

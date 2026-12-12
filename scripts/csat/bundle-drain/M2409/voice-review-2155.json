@@ -1,0 +1,25 @@
+{
+  "reviewed_sha": "c21548a80d115225949297c98e51fd7060c51c5f",
+  "file": "apps/web/src/lib/csat/items/M2409.json",
+  "bars": ["2026#23", "2024#21"],
+  "sampled": ["M2409#21", "M2409#25", "M2409#33", "M2409#36", "M2409#39", "M2409#44"],
+  "types": {"M2409#21": "R-IMPLY", "M2409#25": "R-CHART", "M2409#33": "R-BLANK", "M2409#36": "R-ORDER", "M2409#39": "R-INSERT", "M2409#44": "X-REFER"},
+  "scores": {"M2409#21": 16, "M2409#25": 17, "M2409#33": 16, "M2409#36": 14, "M2409#39": 14, "M2409#44": 15},
+  "mean": 15.33,
+  "min": 14,
+  "causes": {"c1": 0, "c2": 0, "c3": 0},
+  "cause_notes": {
+    "c1": "224 lure fragments (long+short) scanned: last line is always an option-specific content line; trap name sits mid-fragment",
+    "c2": "no open has 「여러분,」 at the head of sentence 2; 여러분 placement varies (여러분이 13, 여러분. 12, others)",
+    "c3": "only #37 and #43 say 첫머리 표지 generically as a method; neither names the marker, answer spot or direction, so counted 0"
+  },
+  "facts": "Checked against scripts/csat/bundle-drain/M2409/input.json: #25 table values (Hispanic 35/39/33, Black 37/36/37, White 45/42/38, Asian 60/58/61, AIAN 24/19/28), #33 35 years and three scientists, #44 speakers. No fact change, no open leak.",
+  "pass": false,
+  "problems": [
+    "Mean 15.33 is below 16.0 (min 14 is at the floor, so no single item fails outright).",
+    "Analysis jargon is read aloud in lure fragments: 지시어 선행사 절단/앞당김, 마무리 문장 위치 오판, 열거·병렬 절단 (#36), 이유절이 설명할 주장 소실, 어휘 반복 유인 (#39), 직접인용 화자·청자 혼동, 단락 전환 뒤 대상 착각 (#44). These are taxonomy labels, not spoken Korean.",
+    "Repeated frame across the exam: 「출제자는 …했어요, <trap>이죠/예요」 opens the second long-lure cue 26 times. Short lures also repeat 「…하면 <trap>이에요.」 as the first line in nearly every item.",
+    "Each transform 'answer' cue ends on a generic method sentence read aloud (e.g. #25 「범주와 단위를 확인하고 직접 계산한다」, #36 「각 단락은 앞에 올 말을 요구한다」). It is in written register and breaks the casual/polite rhythm.",
+    "Strong points to keep: inner-voice quotes in every open and lure, questions answered with passage words (#25 cell-by-cell, #44 speaker tracing), facts accurate."
+  ]
+}

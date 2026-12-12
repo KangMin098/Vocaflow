@@ -1,0 +1,20 @@
+{
+  "reviewed_sha": "07f631996254b9a1d98bf4dfc88cb5aa1f04f145",
+  "sampled": ["M2406#20", "M2406#26", "M2406#32", "M2406#36", "M2406#39", "M2406#44"],
+  "scores": {"M2406#20": 16, "M2406#26": 15, "M2406#32": 10, "M2406#36": 17, "M2406#39": 16, "M2406#44": 17},
+  "mean": 15.17,
+  "min": 10,
+  "causes": {"c1": 0, "c2": 0, "c3": 3},
+  "pass": false,
+  "problems": [
+    "c3 open leak M2406#32: '빈칸 앞뒤 문장이 셈을 누가, 무엇으로 하는지 말해 줘요' names the evidence spot and points to the answer (socially regulated); item capped at 10",
+    "c3 open leak M2406#33: '빈칸 문장의 주어는 누구야? // 예술가 She 예요 ... 과학자 설명은 예술가를 비추는 거울' tells the learner which side owns the blank",
+    "c3 open leak M2406#42: '필자는 고정 파이 생각을 편들어? // 비판해요. 그 방향이 밑줄 다섯의 기준' gives the answer direction before reading",
+    "borderline (not counted): #37 open '평가가 한 번 바뀌어요', #30 '세 칸은 그 자율 하나로 정해지거든'",
+    "c1: no lure fragment ends on a trap-name one-liner (short fragments open with the label and close on an option-specific line)",
+    "c2: '여러분,' as second-sentence head only 2/52 open cues (#21, #38); position and presence vary, not a fixed frame",
+    "M2406#26: correct-statement lure fragments (1,2,3,5) are flat and end on generic method tips ('관계 말로 사람을 나눠요', 'including 뒤를 찾아요') instead of option-specific lines; transform ending stacks two takeaway sentences",
+    "Exam-wide: every transform answer ends on the same declarative '-ㄴ다' takeaway pair read aloud verbatim (from input takeaway); acceptable by design but reads as a repeated frame",
+    "Facts checked vs input.json for all 6 samples: no fact changes found"
+  ]
+}

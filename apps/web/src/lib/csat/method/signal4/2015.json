@@ -1,0 +1,142 @@
+{
+ "2015#18": {
+  "anchor_k": 7,
+  "marker": "Thus",
+  "signal": "연결어"
+ },
+ "2015#19": {
+  "anchor_k": 9,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2015#20": {
+  "anchor_k": 4,
+  "marker": "essential",
+  "signal": "판단·요청 표현"
+ },
+ "2015#21": {
+  "anchor_k": 4,
+  "marker": "without",
+  "signal": "부정어"
+ },
+ "2015#22": {
+  "anchor_k": 2,
+  "marker": "But",
+  "signal": "대조·전환"
+ },
+ "2015#23": {
+  "anchor_k": 0,
+  "marker": "should",
+  "signal": "판단·요청 표현"
+ },
+ "2015#24": {
+  "anchor_k": 2,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2015#25": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2015#26": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2015#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2015#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2015#29": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "2015#30": {
+  "anchor_k": 2,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "2015#31": {
+  "anchor_k": 5,
+  "marker": "only",
+  "signal": "부정어"
+ },
+ "2015#32": {
+  "anchor_k": 6,
+  "marker": "because",
+  "signal": "연결어"
+ },
+ "2015#33": {
+  "anchor_k": 5,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "2015#34": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "연결어"
+ },
+ "2015#35": {
+  "anchor_k": 3,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2015#36": {
+  "anchor_k": 8,
+  "marker": "the same level",
+  "signal": "지시어"
+ },
+ "2015#37": {
+  "anchor_k": 2,
+  "marker": "They",
+  "signal": "지시어"
+ },
+ "2015#38": {
+  "anchor_k": 5,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "2015#39": {
+  "anchor_k": 3,
+  "marker": "the same thing",
+  "signal": "지시어"
+ },
+ "2015#40": {
+  "anchor_k": 2,
+  "marker": "no",
+  "signal": "부정어"
+ },
+ "2015#41": {
+  "anchor_k": 0,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2015#42": {
+  "anchor_k": 13,
+  "marker": "Moreover",
+  "signal": "연결어"
+ },
+ "2015#43": {
+  "anchor_k": 5,
+  "marker": "the reality",
+  "signal": "지시어"
+ },
+ "2015#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "2015#45": {
+  "anchor_k": 21,
+  "marker": "",
+  "signal": "되풀이"
+ }
+}

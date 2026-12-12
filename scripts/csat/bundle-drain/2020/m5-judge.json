@@ -1,0 +1,27 @@
+{
+  "exam": "2020",
+  "mode": "light (INBOX 21:15)",
+  "sampled": ["2020#25", "2020#31", "2020#36"],
+  "scores": {
+    "2020#25": {"deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 1, "fact_errors": 0,
+      "auto_fail": ["open 누설"],
+      "notes": "R-CHART, fit 통함 steps [[4]] = 두 값 크기 비교. transform 첫 cue '범주와 해부터.'는 entry 이고 say 단계는 둘째 cue 에서만 나옴(허용). 값 36/21, 차 15, 선지 20 모두 input 일치. 오프닝 myth 가 정답 선지의 '줄었다/방향 맞음·폭 다름'을 그대로 밝힘."},
+    "2020#31": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "R-BLANK steps [[3],[1,2],[1]] = 방향부터 → 같은 뜻 문장 찾기 → 중심 생각 쪽 정하기, 순서 일치. 끝 = takeaway.line 그대로. sentence:2 cue 는 되묻기 한 줄뿐이라 얇음(딱지 수준은 아님). 사실 일치(answer 2 account)."},
+    "2020#36": {"deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 1, "fact_errors": 0,
+      "auto_fail": ["open 누설"],
+      "notes": "R-ORDER steps [[5,3],[5],[1,2]] = 받을 말 찾기 → 이음말 방향 → 끝까지 이어 읽기. 받을 말 찾기의 sentence:3 cue 가 이음말 방향 뒤에 끼어 있으나 단계 자체는 item 소속. 끝 = takeaway.line. lure 의 '지시어 선행사 절단'·'총론-각론 역전'은 source 고정 trap 명이라 허용. 오프닝 ability 끝 '예시는 나중이에요.'가 (A) 마지막이라는 정답 방향을 밝힘."}
+  },
+  "means": {"deliver": 16.33, "transfer": 4.0},
+  "repeated_open_sentences": [{"ids": ["2020#27", "2020#32"], "sentence": "상식은 빼요.", "note": "표본 밖 · 짧은 행동 문장이라 myth 반복은 아니나 다르게 쓰면 좋음"}],
+  "pass": false,
+  "failing_fragments": [
+    {"id": "2020#25", "fragment": "open.cues[0].s[1]", "quote": "「줄었다잖아, 방향 맞으니 넘어가자.」 근데 방향이 맞아도 폭이 다를 수 있어요.",
+      "reason": "정답 ④만 가진 변화(감소 방향은 맞고 차이 값만 바꿈)를 오프닝에서 지목 — 누설",
+      "fix": "정답과 무관한 일반 myth 로 교체, 예: 「막대 길이 보면 다 보이지.」 근데 눈대중은 칸을 헷갈려요."},
+    {"id": "2020#36", "fragment": "open.cues[1].s[2]", "quote": "예시는 나중이에요.",
+      "reason": "예시 단락 (A)가 마지막이라는 정답 순서 방향을 오프닝에서 밝힘 — 누설 (myth 줄의 '그 예가 무엇의 예인지가 먼저'도 같은 쪽으로 기움)",
+      "fix": "'예시는 나중이에요.' 삭제 또는 '내용 짐작은 빼요.' 같은 방법 문장으로 교체, myth 둘째 절은 '근데 머리말이 무엇을 받는지가 먼저예요.'로."}
+  ]
+}

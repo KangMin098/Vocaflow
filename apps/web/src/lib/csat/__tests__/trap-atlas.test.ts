@@ -16,6 +16,7 @@ import DETAIL from '../trap-atlas-examples.json'
 import {
   ATLAS_TYPES,
   CORPUS,
+  BRANCH_DETECTOR,
   DETECTOR,
   TRAPS,
   UNIVERSAL,
@@ -91,7 +92,7 @@ describe('오답 지도 — 「가로지른다」는 주장', () => {
 
   it('범용 함정에는 「잡는 법」이 빠짐없이 있다', () => {
     // 잡는 법 없는 함정은 학습자에게 **이름만 늘려 준 것**이다.
-    for (const t of UNIVERSAL) expect(`${t.key}:${Boolean(DETECTOR[t.key])}`).toBe(`${t.key}:true`)
+    for (const t of UNIVERSAL) expect(`${t.key}:${Boolean(BRANCH_DETECTOR[t.key] ?? DETECTOR[t.key])}`).toBe(`${t.key}:true`)
   })
 })
 

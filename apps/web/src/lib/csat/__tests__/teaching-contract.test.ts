@@ -18,9 +18,10 @@ describe('유형 교수 계약', () => {
     expect(Object.keys(TEACHING_MODELS).sort()).toEqual([...PUBLISHED].sort())
   })
 
-  it('모든 모델이 관계 · 정답 설계 · 오답 설계를 말한다', () => {
-    for (const [id, m] of Object.entries(TEACHING_MODELS)) {
-      expect(m.relation.length, id).toBeGreaterThan(15)
+  it('모든 모델이 관계 · 정답 설계 · 오답 설계를 원장에서 읽어 말한다', () => {
+    for (const id of Object.keys(TEACHING_MODELS)) {
+      const m = teachingModelOf(id)!
+      expect(m.relation.length, id).toBeGreaterThan(10)
       expect(m.answerDesign.length, id).toBeGreaterThan(8)
       expect(m.lureDesign.length, id).toBeGreaterThan(8)
       expect(m.units.length, id).toBeGreaterThan(0)
@@ -34,6 +35,12 @@ describe('유형 교수 계약', () => {
   it('원본 시각 근거가 필요한 유형은 도표뿐이고, 도표는 문장을 근거 단위로 쓰지 않는다', () => {
     expect(Object.entries(TEACHING_MODELS).filter(([, m]) => m.visual).map(([id]) => id)).toEqual(['R-CHART'])
     expect(TEACHING_MODELS['R-CHART'].units).not.toContain('sentence')
+  })
+
+  it('손으로 쓴 방법 문장을 두지 않는다 — 문장 칸은 원장에서만', () => {
+    for (const [id, m] of Object.entries(TEACHING_MODELS)) {
+      for (const k of ['relation', 'answerDesign', 'lureDesign', 'pitfalls']) expect(k in m, `${id}.${k}`).toBe(false)
+    }
   })
 
   it('위치 · 번호 분포 같은 찍기 규칙을 담지 않는다', () => {

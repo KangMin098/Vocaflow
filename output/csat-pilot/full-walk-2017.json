@@ -1,0 +1,677 @@
+{
+ "sample": [
+  "2017#18",
+  "2017#30",
+  "2017#45"
+ ],
+ "results": [
+  {
+   "id": "2017#18",
+   "type": "R-PURPOSE",
+   "width": 1440,
+   "first": {
+    "steps": 0,
+    "options": 2
+   },
+   "order": [
+    "steps",
+    "options"
+   ],
+   "shots": [
+    "full-walk-2017-18-1440-00-open.png",
+    "full-walk-2017-18-1440-01-steps.png",
+    "full-walk-2017-18-1440-02-options.png",
+    "full-walk-2017-18-1440-03-before-submit.png",
+    "full-walk-2017-18-1440-04-reveal.png"
+   ],
+   "probe": {
+    "data": 0,
+    "js": 2,
+    "ledgerJs": {
+     "group": 2,
+     "ask": 2,
+     "myth": 5,
+     "line": 3
+    },
+    "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 5
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "found": [
+       "text:한 성분 바꾸기",
+       "text:지문 밖에서 끌어오기"
+      ]
+     }
+    ]
+   },
+   "actions": [
+    "branch@15",
+    "pick@16",
+    "next@17",
+    "pick@18",
+    "next@19",
+    "option@20",
+    "evid@21"
+   ],
+   "errors": [],
+   "preHasAnswer": false,
+   "tabsToSubmit": 23,
+   "inOrder": true,
+   "missing": [
+    "공개",
+    "오답 물음",
+    "짚은 곳↔근거",
+    "한 줄",
+    "전이"
+   ]
+  },
+  {
+   "id": "2017#30",
+   "type": "R-REFER",
+   "width": 1440,
+   "first": {
+    "steps": 0,
+    "options": 2,
+    "reveal": 4,
+    "lureAsk": 4,
+    "compare": 4,
+    "takeaway": 7
+   },
+   "order": [
+    "steps",
+    "options",
+    "reveal",
+    "lureAsk",
+    "compare",
+    "takeaway"
+   ],
+   "shots": [
+    "full-walk-2017-30-1440-00-open.png",
+    "full-walk-2017-30-1440-01-steps.png",
+    "full-walk-2017-30-1440-02-options.png",
+    "full-walk-2017-30-1440-03-before-submit.png",
+    "full-walk-2017-30-1440-04-reveal.png",
+    "full-walk-2017-30-1440-05-after-contrast-map-s0.png",
+    "full-walk-2017-30-1440-06-after-scene-answer.png",
+    "full-walk-2017-30-1440-07-after-next.png",
+    "full-walk-2017-30-1440-08-after-take-next.png"
+   ],
+   "probe": {
+    "data": 0,
+    "js": 1,
+    "ledgerJs": {
+     "group": 1,
+     "ask": 1,
+     "myth": 2,
+     "line": 3
+    },
+    "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 1
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 1
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "found": [
+       "text:lures 굵은 갈래 "
+      ]
+     }
+    ]
+   },
+   "actions": [
+    "branch@15",
+    "pick@16",
+    "next@17",
+    "pick@18",
+    "next@19",
+    "option@20",
+    "evid@21",
+    "click:bundle-contrast-map-s0",
+    "click:bundle-scene-answer",
+    "click:bundle-next",
+    "click:bundle-take-next"
+   ],
+   "errors": [],
+   "preHasAnswer": false,
+   "tabsToSubmit": 23,
+   "mapHead": {
+    "text": "지칭 · 첫 걸음 「행동 주인 찾기」",
+    "nos": 11,
+    "sayOk": true
+   },
+   "inOrder": true,
+   "missing": [
+    "전이"
+   ]
+  },
+  {
+   "id": "2017#45",
+   "type": "X-FACT",
+   "width": 1440,
+   "first": {
+    "steps": 0,
+    "options": 2,
+    "reveal": 4,
+    "lureAsk": 4,
+    "compare": 4,
+    "takeaway": 7
+   },
+   "order": [
+    "steps",
+    "options",
+    "reveal",
+    "lureAsk",
+    "compare",
+    "takeaway"
+   ],
+   "shots": [
+    "full-walk-2017-45-1440-00-open.png",
+    "full-walk-2017-45-1440-01-steps.png",
+    "full-walk-2017-45-1440-02-options.png",
+    "full-walk-2017-45-1440-03-before-submit.png",
+    "full-walk-2017-45-1440-04-reveal.png",
+    "full-walk-2017-45-1440-05-after-contrast-map-s0.png",
+    "full-walk-2017-45-1440-06-after-scene-answer.png",
+    "full-walk-2017-45-1440-07-after-next.png"
+   ],
+   "probe": {
+    "data": 0,
+    "js": 2,
+    "ledgerJs": {
+     "group": 2,
+     "ask": 2,
+     "myth": 3,
+     "line": 3
+    },
+    "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "found": [
+       "text:lures 굵은 갈래 ",
+       "text:받을 말 없이 잇기"
+      ]
+     }
+    ]
+   },
+   "actions": [
+    "branch@15",
+    "pick@16",
+    "next@17",
+    "pick@18",
+    "next@19",
+    "option@20",
+    "evid@21",
+    "click:bundle-contrast-map-s0",
+    "click:bundle-scene-answer",
+    "click:bundle-next"
+   ],
+   "errors": [],
+   "preHasAnswer": false,
+   "tabsToSubmit": 23,
+   "mapHead": {
+    "text": "장문 내용 일치 · 첫 걸음 「쪼개서 하나씩 대기」",
+    "nos": 24,
+    "sayOk": true
+   },
+   "inOrder": true,
+   "missing": [
+    "전이"
+   ]
+  },
+  {
+   "id": "2017#18",
+   "type": "R-PURPOSE",
+   "width": 375,
+   "first": {
+    "steps": 0,
+    "options": 2,
+    "reveal": 4,
+    "lureAsk": 4,
+    "compare": 4,
+    "takeaway": 6,
+    "transfer": 6
+   },
+   "order": [
+    "steps",
+    "options",
+    "reveal",
+    "lureAsk",
+    "compare",
+    "takeaway",
+    "transfer"
+   ],
+   "shots": [
+    "full-walk-2017-18-375-00-open.png",
+    "full-walk-2017-18-375-01-steps.png",
+    "full-walk-2017-18-375-02-options.png",
+    "full-walk-2017-18-375-03-before-submit.png",
+    "full-walk-2017-18-375-04-reveal.png",
+    "full-walk-2017-18-375-05-after-contrast-map-s0.png",
+    "full-walk-2017-18-375-06-after-next.png",
+    "full-walk-2017-18-375-07-transfer.png"
+   ],
+   "probe": {
+    "data": 0,
+    "js": 2,
+    "ledgerJs": {
+     "group": 2,
+     "ask": 2,
+     "myth": 5,
+     "line": 3
+    },
+    "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 5
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "found": [
+       "text:한 성분 바꾸기",
+       "text:지문 밖에서 끌어오기"
+      ]
+     }
+    ]
+   },
+   "actions": [
+    "branch@12",
+    "pick@13",
+    "next@14",
+    "pick@15",
+    "next@16",
+    "option@17",
+    "evid@18",
+    "click:bundle-contrast-map-s0",
+    "click:bundle-next"
+   ],
+   "errors": [],
+   "preHasAnswer": false,
+   "tabsToSubmit": 20,
+   "mapHead": {
+    "text": "글의 목적 · 첫 걸음 「한 일·바랄 일 가르기」",
+    "nos": 10,
+    "sayOk": true
+   },
+   "transferHref": "/csat/item/M2306-18",
+   "inOrder": true,
+   "missing": [],
+   "occlusion": {
+    "option": {
+     "ok": true,
+     "by": null,
+     "px": 0,
+     "btnH": 44,
+     "y": 146,
+     "vh": 900,
+     "shot": "full-walk-2017-18-375-viewport-option.png"
+    },
+    "confidence": {
+     "ok": true,
+     "by": null,
+     "px": 0,
+     "btnH": 44,
+     "y": 794,
+     "vh": 900,
+     "shot": "full-walk-2017-18-375-viewport-confidence.png"
+    },
+    "submit": {
+     "ok": true,
+     "by": null,
+     "px": 0,
+     "btnH": 44,
+     "y": 856,
+     "vh": 900,
+     "shot": "full-walk-2017-18-375-viewport-submit.png"
+    }
+   }
+  },
+  {
+   "id": "2017#30",
+   "type": "R-REFER",
+   "width": 375,
+   "first": {
+    "steps": 0,
+    "options": 2,
+    "reveal": 4,
+    "lureAsk": 4,
+    "compare": 4,
+    "takeaway": 7
+   },
+   "order": [
+    "steps",
+    "options",
+    "reveal",
+    "lureAsk",
+    "compare",
+    "takeaway"
+   ],
+   "shots": [
+    "full-walk-2017-30-375-00-open.png",
+    "full-walk-2017-30-375-01-steps.png",
+    "full-walk-2017-30-375-02-options.png",
+    "full-walk-2017-30-375-03-before-submit.png",
+    "full-walk-2017-30-375-04-reveal.png",
+    "full-walk-2017-30-375-05-after-contrast-map-s0.png",
+    "full-walk-2017-30-375-06-after-scene-answer.png",
+    "full-walk-2017-30-375-07-after-next.png",
+    "full-walk-2017-30-375-08-after-take-next.png"
+   ],
+   "probe": {
+    "data": 0,
+    "js": 1,
+    "ledgerJs": {
+     "group": 1,
+     "ask": 1,
+     "myth": 2,
+     "line": 3
+    },
+    "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 1
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 1
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "found": [
+       "text:lures 굵은 갈래 "
+      ]
+     }
+    ]
+   },
+   "actions": [
+    "branch@12",
+    "pick@13",
+    "next@14",
+    "pick@15",
+    "next@16",
+    "option@17",
+    "evid@18",
+    "click:bundle-contrast-map-s0",
+    "click:bundle-scene-answer",
+    "click:bundle-next",
+    "click:bundle-take-next"
+   ],
+   "errors": [],
+   "preHasAnswer": false,
+   "tabsToSubmit": 20,
+   "mapHead": {
+    "text": "지칭 · 첫 걸음 「행동 주인 찾기」",
+    "nos": 11,
+    "sayOk": true
+   },
+   "inOrder": true,
+   "missing": [
+    "전이"
+   ],
+   "occlusion": {
+    "option": {
+     "ok": true,
+     "by": null,
+     "px": 0,
+     "btnH": 44,
+     "y": 98,
+     "vh": 900,
+     "shot": "full-walk-2017-30-375-viewport-option.png"
+    },
+    "confidence": {
+     "ok": true,
+     "by": null,
+     "px": 0,
+     "btnH": 44,
+     "y": 794,
+     "vh": 900,
+     "shot": "full-walk-2017-30-375-viewport-confidence.png"
+    },
+    "submit": {
+     "ok": true,
+     "by": null,
+     "px": 0,
+     "btnH": 44,
+     "y": 856,
+     "vh": 900,
+     "shot": "full-walk-2017-30-375-viewport-submit.png"
+    }
+   }
+  },
+  {
+   "id": "2017#45",
+   "type": "X-FACT",
+   "width": 375,
+   "first": {
+    "steps": 0,
+    "options": 2,
+    "reveal": 4,
+    "lureAsk": 4,
+    "compare": 4,
+    "takeaway": 7
+   },
+   "order": [
+    "steps",
+    "options",
+    "reveal",
+    "lureAsk",
+    "compare",
+    "takeaway"
+   ],
+   "shots": [
+    "full-walk-2017-45-375-00-open.png",
+    "full-walk-2017-45-375-01-steps.png",
+    "full-walk-2017-45-375-02-options.png",
+    "full-walk-2017-45-375-03-before-submit.png",
+    "full-walk-2017-45-375-04-reveal.png",
+    "full-walk-2017-45-375-05-after-contrast-map-s0.png",
+    "full-walk-2017-45-375-06-after-scene-answer.png",
+    "full-walk-2017-45-375-07-after-next.png"
+   ],
+   "probe": {
+    "data": 0,
+    "js": 2,
+    "ledgerJs": {
+     "group": 2,
+     "ask": 2,
+     "myth": 3,
+     "line": 3
+    },
+    "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "found": [
+       "text:lures 굵은 갈래 ",
+       "text:받을 말 없이 잇기"
+      ]
+     }
+    ]
+   },
+   "actions": [
+    "branch@12",
+    "pick@13",
+    "next@14",
+    "pick@15",
+    "next@16",
+    "option@17",
+    "evid@18",
+    "click:bundle-contrast-map-s0",
+    "click:bundle-scene-answer",
+    "click:bundle-next"
+   ],
+   "errors": [],
+   "preHasAnswer": false,
+   "tabsToSubmit": 20,
+   "mapHead": {
+    "text": "장문 내용 일치 · 첫 걸음 「쪼개서 하나씩 대기」",
+    "nos": 24,
+    "sayOk": true
+   },
+   "inOrder": true,
+   "missing": [
+    "전이"
+   ],
+   "occlusion": {
+    "option": {
+     "ok": true,
+     "by": null,
+     "px": 0,
+     "btnH": 44,
+     "y": 428,
+     "vh": 900,
+     "shot": "full-walk-2017-45-375-viewport-option.png"
+    },
+    "confidence": {
+     "ok": true,
+     "by": null,
+     "px": 0,
+     "btnH": 44,
+     "y": 637,
+     "vh": 900,
+     "shot": "full-walk-2017-45-375-viewport-confidence.png"
+    },
+    "submit": {
+     "ok": true,
+     "by": null,
+     "px": 0,
+     "btnH": 44,
+     "y": 699,
+     "vh": 900,
+     "shot": "full-walk-2017-45-375-viewport-submit.png"
+    }
+   }
+  }
+ ]
+}

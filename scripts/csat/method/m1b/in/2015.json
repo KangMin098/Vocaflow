@@ -1,0 +1,1465 @@
+{
+ "exam": "2015",
+ "items": [
+  {
+   "id": "2015#18",
+   "no": 18,
+   "type_id": "R-GIST",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "One difference between winners and losers is how they handle losing."
+    },
+    {
+     "k": 1,
+     "text": "Even for the best companies and most accomplished professionals, long track records of success are punctuated by slips, slides, and mini-turnarounds."
+    },
+    {
+     "k": 2,
+     "text": "Even the team that wins the game might make mistakes and lag behind for part of it."
+    },
+    {
+     "k": 3,
+     "text": "That’s why the ability to recover quickly is so important."
+    },
+    {
+     "k": 4,
+     "text": "Troubles are ubiquitous."
+    },
+    {
+     "k": 5,
+     "text": "Surprises can fall from the sky like volcanic ash and appear to change everything."
+    },
+    {
+     "k": 6,
+     "text": "That’s why one prominent scholar said, “Anything can look like a failure in the middle.”"
+    },
+    {
+     "k": 7,
+     "text": "Thus, a key factor in high achievement is bouncing back from the low points."
+    }
+   ],
+   "choices": [
+    "경영의 전문화는 일류 기업의 조건이다.",
+    "위기 관리에는 전문가의 조언이 필요하다.",
+    "합리적 소비는 필요와 욕구의 구분에서 비롯된다.",
+    "폭넓은 인간 관계는 성공의 필수 요소이다.",
+    "실패를 빨리 극복하는 것이 성공의 열쇠이다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2015#19",
+   "no": 19,
+   "type_id": "R-MOOD",
+   "stem": "다음 글에 드러난 ‘I’의 심경으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "As I walked to the train station, I felt the warm sun on my back."
+    },
+    {
+     "k": 1,
+     "text": "I caught my train on time."
+    },
+    {
+     "k": 2,
+     "text": "It arrived at my destination ten minutes early, which was perfect, as I was due to present my new idea to the company at 10 a.m."
+    },
+    {
+     "k": 3,
+     "text": "The presentation went better than expected, and my manager seemed particularly pleased."
+    },
+    {
+     "k": 4,
+     "text": "Later that day, my manager called me into her office."
+    },
+    {
+     "k": 5,
+     "text": "She smiled at me and said, “James, you’ve been with us for six years now."
+    },
+    {
+     "k": 6,
+     "text": "How would you feel if I were to offer you the Sales Director position in London?”"
+    },
+    {
+     "k": 7,
+     "text": "Sales Director in London!"
+    },
+    {
+     "k": 8,
+     "text": "Wow!"
+    },
+    {
+     "k": 9,
+     "text": "This was a dream come true for me."
+    },
+    {
+     "k": 10,
+     "text": "I couldn’t believe what I had just heard!"
+    }
+   ],
+   "choices": [
+    "joyful",
+    "jealous",
+    "outraged",
+    "confused",
+    "indifferent"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2015#20",
+   "no": 20,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Many disciplines are better learned by entering into the doing than by mere abstract study."
+    },
+    {
+     "k": 1,
+     "text": "This is often the case with the most abstract as well as the seemingly more practical disciplines."
+    },
+    {
+     "k": 2,
+     "text": "For example, within the philosophical disciplines, logic must be learned through the use of examples and actual problem solving."
+    },
+    {
+     "k": 3,
+     "text": "Only after some time and struggle does the student begin to develop the insights and intuitions that enable him to see the centrality and relevance of this mode of thinking."
+    },
+    {
+     "k": 4,
+     "text": "This learning by doing is essential in many of the sciences."
+    },
+    {
+     "k": 5,
+     "text": "For instance, only after a good deal of observation do the sparks in the bubble chamber become recognizable as the specific movements of identifiable particles."
+    }
+   ],
+   "choices": [
+    "history of science education",
+    "limitations of learning strategies",
+    "importance of learning by doing",
+    "effects of intuition on scientific discoveries",
+    "difference between philosophy and science"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2015#21",
+   "no": 21,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The most normal and competent child encounters what seem like insurmountable problems in living."
+    },
+    {
+     "k": 1,
+     "text": "But by playing them out, he may become able to cope with them in a step-by-step process."
+    },
+    {
+     "k": 2,
+     "text": "He often does so in symbolic ways that are hard for even him to understand, as he is reacting to inner processes whose origin may be buried deep in his unconscious."
+    },
+    {
+     "k": 3,
+     "text": "This may result in play that makes little sense to us at the moment, since we do not know the purposes it serves."
+    },
+    {
+     "k": 4,
+     "text": "When there is no immediate danger, it is usually best to approve of the child’s play without interfering."
+    },
+    {
+     "k": 5,
+     "text": "Efforts to assist him in his struggles, while well intentioned, may divert him from seeking and eventually finding the solution that will serve him best."
+    }
+   ],
+   "choices": [
+    "dangers of playing violent games to mental health",
+    "beneficial influence of playing outdoors in childhood",
+    "children’s play as problem solving with minimal intervention",
+    "necessity of intervening in disputes between siblings",
+    "parental roles in children’s physical development"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2015#22",
+   "no": 22,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "At some time in their lives, most people pause to reflect on their own moral principles and on the practical implications of those principles, and they sometimes think about what principles people should have or which moral standards can be best justified."
+    },
+    {
+     "k": 1,
+     "text": "When a person accepts a moral principle, naturally the person believes the principle is important and well justified."
+    },
+    {
+     "k": 2,
+     "text": "But there is more to moral principles than that."
+    },
+    {
+     "k": 3,
+     "text": "When a principle is part of a person’s moral code, that person is strongly motivated toward the conduct required by the principle, and against behavior that conflicts with that principle."
+    },
+    {
+     "k": 4,
+     "text": "The person will tend to feel guilty when his or her own conduct violates that principle and to disapprove of others whose behavior conflicts with it."
+    },
+    {
+     "k": 5,
+     "text": "Likewise, the person will tend to hold in esteem those whose conduct shows an abundance of the motivation required by the principle."
+    }
+   ],
+   "choices": [
+    "Feeling Guilty? Check Your Self-Esteem First",
+    "Do Not Let Your Moral Principles Change!",
+    "Moral Integrity: A Principle of Philosophy",
+    "How Do People Form Their Personalities?",
+    "Moral Principles: Guiding Our Conduct"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2015#23",
+   "no": 23,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The key to successful risk taking is to understand that the actions you’re taking should be the natural next step."
+    },
+    {
+     "k": 1,
+     "text": "One of the mistakes we often make when confronting a risk situation is our tendency to focus on the end result."
+    },
+    {
+     "k": 2,
+     "text": "Skiers who are unsure of themselves often do this."
+    },
+    {
+     "k": 3,
+     "text": "They’ll go to the edge of a difficult slope, look all the way down to the bottom, and determine that the slope is too steep for them to try."
+    },
+    {
+     "k": 4,
+     "text": "The ones that decide to make it change their focus by analyzing what they need to do to master the first step, like getting through the first mogul on the hill."
+    },
+    {
+     "k": 5,
+     "text": "Once they get there, they concentrate on the next mogul, and over the course of the run, they end up at the bottom of what others thought was an impossible mountain."
+    }
+   ],
+   "choices": [
+    "Separating the Possible from the Impossible",
+    "Focus on the Next Step, Not the Final Result",
+    "Start with Ultimate Goals in Mind!",
+    "The Wonders of Committed Efforts",
+    "Success Through Risk Avoidance"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2015#24",
+   "no": 24,
+   "type_id": "R-FACT",
+   "stem": "Georg Dionysius Ehret에 관한 다음 글의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The 18th century is called the Golden Age of botanical painting, and Georg Dionysius Ehret is often praised as the greatest botanical artist of the time."
+    },
+    {
+     "k": 1,
+     "text": "Born in Heidelberg, Germany, he was the son of a gardener who taught him much about art and nature."
+    },
+    {
+     "k": 2,
+     "text": "As a young man, Ehret traveled around Europe, largely on foot, observing plants and developing his artistic skills."
+    },
+    {
+     "k": 3,
+     "text": "In Holland, he became acquainted with the Swedish naturalist Carl Linnaeus."
+    },
+    {
+     "k": 4,
+     "text": "Through his collaborations with Linnaeus and others, Ehret provided illustrations for a number of significant horticultural publications."
+    },
+    {
+     "k": 5,
+     "text": "Ehret’s reputation for scientific accuracy gained him many commissions from wealthy patrons, particularly in England, where he eventually settled."
+    }
+   ],
+   "choices": [
+    "18세기의 가장 위대한 식물 화가로서 칭송받는다.",
+    "정원사의 아들이었다.",
+    "젊은 시절 주로 마차로 유럽을 여행하였다.",
+    "다수의 원예 출판물에 삽화를 제공하였다.",
+    "영국에 정착하였다."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2015#25",
+   "no": 25,
+   "type_id": "R-CHART",
+   "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The above graph shows the percentages of Americans aged 12-17 who posted certain types of personal information on social media sites in 2006 and in 2012."
+    },
+    {
+     "k": 1,
+     "text": "① The year 2012 saw an overall percentage increase in each category of posted personal information."
+    },
+    {
+     "k": 2,
+     "text": "② In both years, the percentage of the young Americans who posted photos of themselves was the highest of all the categories."
+    },
+    {
+     "k": 3,
+     "text": "③ In 2006, the percentage of those who posted city or town names was higher than that of those who posted school names."
+    },
+    {
+     "k": 4,
+     "text": "④ Regarding posted email addresses, the percentage of 2012 was three times higher than that of 2006."
+    },
+    {
+     "k": 5,
+     "text": "⑤ Compared to 2006, 2012 recorded an eighteen percent increase in the category of cell phone numbers."
+    }
+   ],
+   "choices": [
+    "The year 2012 saw an overall percentage increase in each category of posted personal information.",
+    "In both years, the percentage of the young Americans who posted photos of themselves was the highest of all the categories.",
+    "In 2006, the percentage of those who posted city or town names was higher than that of those who posted school names.",
+    "Regarding posted email addresses, the percentage of 2012 was three times higher than that of 2006.",
+    "Compared to 2006, 2012 recorded an eighteen percent increase in the category of cell phone numbers."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2015#26",
+   "no": 26,
+   "type_id": "R-NOTICE",
+   "stem": "Short Film Festival에 관한 다음 안내문의 내용과 일치하는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "SHORT FILM FESTIVAL We will be hosting nine short films, which were written, directed, acted and produced by students from the College of Performing Arts & Film, Pamil University. ∙ Date: Friday, November 21, 2014 ∙ Time: 7:00 pm － 10:00 pm ∙ Place: Pamil Auditorium, Pamil University ∙ Price: $10 (general admission) $5 (discount for all university students with a valid ID) - Tickets can be purchased from the student union office from Monday, November 17, 2014. - All tickets are non-refundable. - FREE beverage included in ticket price ∙ For more information, please call the student union office at (343) 777-8338."
+    }
+   ],
+   "choices": [
+    "교수들이 제작한 영화가 상영된다.",
+    "오전에 세 시간 동안 진행된다.",
+    "영화 전공 학생에게만 입장료를 할인해 준다.",
+    "입장권은 환불이 가능하다.",
+    "무료 음료가 입장료에 포함된다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2015#27",
+   "no": 27,
+   "type_id": "R-NOTICE",
+   "stem": "After-School Program에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "AFTER-SCHOOL PROGRAM December 1, 2014 － January 30, 2015 Are you looking for fun and exciting classes?"
+    },
+    {
+     "k": 1,
+     "text": "Come on down to the Green Hills Community Center to check out our FREE program for local teens!"
+    },
+    {
+     "k": 2,
+     "text": "Classes ∙ Art, Music, Taekwondo ∙ Classes with fewer than 20 applicants will be canceled."
+    },
+    {
+     "k": 3,
+     "text": "Time & Place ∙ The program will run from Monday to Friday (5:00 pm to 7:00 pm). ∙ All classes will take place in the Simpson Building."
+    },
+    {
+     "k": 4,
+     "text": "How to sign up ∙ Registration forms must be sent by email to the address below by 6:00 pm, November 28."
+    },
+    {
+     "k": 5,
+     "text": "Please download the forms from our website at www.greenhills.org."
+    },
+    {
+     "k": 6,
+     "text": "For additional information, please visit our website or send an email to bill@greenhills.org."
+    }
+   ],
+   "choices": [
+    "지역의 십 대들을 위한 무료 프로그램이다.",
+    "신청자가 20명 미만인 수업은 취소된다.",
+    "모든 수업은 Simpson Building에서 진행된다.",
+    "등록 신청서는 직접 방문하여 제출해야 한다.",
+    "추가 정보는 웹사이트나 이메일을 이용하면 된다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2015#28",
+   "no": 28,
+   "type_id": "R-GRAMMAR",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "During the early stages when the aquaculture industry was rapidly expanding, mistakes were made and these were costly both in terms of direct losses and in respect of the industry’s image."
+    },
+    {
+     "k": 1,
+     "text": "High-density rearing led to outbreaks of infectious diseases that in some cases ① devastated not just the caged fish, but local wild fish populations too."
+    },
+    {
+     "k": 2,
+     "text": "The negative impact on local wildlife inhabiting areas ② close to the fish farms continues to be an ongoing public relations problem for the industry."
+    },
+    {
+     "k": 3,
+     "text": "Furthermore, a general lack of knowledge and insufficient care being taken when fish pens were initially constructed ③ meaning that pollution from excess feed and fish waste created huge barren underwater deserts."
+    },
+    {
+     "k": 4,
+     "text": "These were costly lessons to learn, but now stricter regulations are in place to ensure that fish pens are placed in sites ④ where there is good water flow to remove fish waste."
+    },
+    {
+     "k": 5,
+     "text": "This, in addition to other methods that decrease the overall amount of uneaten food, ⑤ has helped aquaculture to clean up its act."
+    }
+   ],
+   "choices": [
+    "devastated not just the caged fish, but local wild fish populations too. The negative impact on local wildlife inhabiting areas",
+    "close to the fish farms continues to be an ongoing public relations problem for the industry. Furthermore, a general lack of knowledge and insufficient care being taken when fish pens were initially constructed",
+    "meaning that pollution from excess feed and fish waste created huge barren underwater deserts. These were costly lessons to learn, but now stricter regulations are in place to ensure that fish pens are placed in sites",
+    "where there is good water flow to remove fish waste. This, in addition to other methods that decrease the overall amount of uneaten food",
+    "has helped aquaculture to clean up its act."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2015#29",
+   "no": 29,
+   "type_id": "R-REFER",
+   "stem": "밑줄 친 부분이 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Nancy was struggling to see the positive when ① her teen daughter was experiencing a negative perspective on her life and abilities."
+    },
+    {
+     "k": 1,
+     "text": "In her desire to parent intentionally, ② she went into her daughter’s room and noted one positive accomplishment she had observed."
+    },
+    {
+     "k": 2,
+     "text": "“I know you’ve been having a hard time lately, and you aren’t feeling really good or positive about your life."
+    },
+    {
+     "k": 3,
+     "text": "But you did a great job cleaning up your room today, and ③ I know that must have been a big effort for you.”"
+    },
+    {
+     "k": 4,
+     "text": "The next day, to Nancy’s surprise, the teen girl seemed somewhat cheerful."
+    },
+    {
+     "k": 5,
+     "text": "In passing, ④ she said, “Mom, thanks for saying the positive thing about me yesterday."
+    },
+    {
+     "k": 6,
+     "text": "I was feeling so down and couldn’t think of anything good about myself."
+    },
+    {
+     "k": 7,
+     "text": "After ⑤ you said that positive thing, it helped me see one good quality in myself, and I’ve been holding onto those words.”"
+    }
+   ],
+   "choices": [
+    "her teen daughter was experiencing a negative perspective on her life and abilities. In her desire to parent intentionally",
+    "she went into her daughter’s room and noted one positive accomplishment she had observed. “I know you’ve been having a hard time lately, and you aren’t feeling really good or positive about your life. But you did a great job cleaning up your room today, and",
+    "I know that must have been a big effort for you.” The next day, to Nancy’s surprise, the teen girl seemed somewhat cheerful. In passing",
+    "she said, “Mom, thanks for saying the positive thing about me yesterday. I was feeling so down and couldn’t think of anything good about myself. After",
+    "you said that positive thing, it helped me see one good quality in myself, and I’ve been holding onto those words.”"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2015#30",
+   "no": 30,
+   "type_id": "R-VOCAB",
+   "stem": "(A), (B), (C)의 각 네모 안에서 문맥에 맞는 낱말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "While the eye sees at the surface, the ear tends to penetrate below the surface."
+    },
+    {
+     "k": 1,
+     "text": "Joachim-Ernst Berendt points out that the ear is the only sense that (A) fuses / replaces an ability to measure with an ability to judge."
+    },
+    {
+     "k": 2,
+     "text": "We can discern different colors, but we can give a precise number to different sounds."
+    },
+    {
+     "k": 3,
+     "text": "Our eyes do not let us perceive with this kind of (B) diversity / precision ."
+    },
+    {
+     "k": 4,
+     "text": "An unmusical person can recognize an octave and, perhaps once instructed, a quality of tone, that is, a C or an F-sharp."
+    },
+    {
+     "k": 5,
+     "text": "Berendt points out that there are few ‘acoustical illusions’ ― something sounding like something that in fact it is not ― while there are many optical illusions."
+    },
+    {
+     "k": 6,
+     "text": "The ears do not lie."
+    },
+    {
+     "k": 7,
+     "text": "The sense of hearing gives us a remarkable connection with the invisible, underlying order of things."
+    },
+    {
+     "k": 8,
+     "text": "Through our ears we gain access to vibration, which (C) underlies / undermines everything around us."
+    },
+    {
+     "k": 9,
+     "text": "The sense of tone and music in another’s voice gives us an enormous amount of information about that person, about her stance toward life, about her intentions."
+    },
+    {
+     "k": 10,
+     "text": "(A) (B) (C) ① fuses …… precision …… undermines ② replaces …… diversity …… underlies ③ fuses …… diversity …… undermines ④ replaces …… precision …… underlies ⑤ fuses …… precision …… underlies"
+    }
+   ],
+   "choices": [
+    "fuses …… precision …… undermines",
+    "replaces …… diversity …… underlies",
+    "fuses …… diversity …… undermines",
+    "replaces …… precision …… underlies",
+    "fuses …… precision …… underlies 5"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2015#31",
+   "no": 31,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The concept of humans doing multiple things at a time has been studied by psychologists since the 1920s, but the term “multitasking” didn’t exist until the 1960s."
+    },
+    {
+     "k": 1,
+     "text": "It was used to describe computers, not people."
+    },
+    {
+     "k": 2,
+     "text": "Back then, ten megahertz was so fast that a new word was needed to describe a computer’s ability to quickly perform many tasks."
+    },
+    {
+     "k": 3,
+     "text": "In retrospect, they probably made a poor choice, for the expression “multitasking” is inherently deceptive."
+    },
+    {
+     "k": 4,
+     "text": "Multitasking is about multiple tasks alternately sharing one resource (the CPU), but in time the context was flipped and it became interpreted to mean multiple tasks being done simultaneously by one resource (a person)."
+    },
+    {
+     "k": 5,
+     "text": "It was a clever turn of phrase that’s misleading, for even computers can process only one piece of code at a time."
+    },
+    {
+     "k": 6,
+     "text": "When they “multitask,” they switch back and forth, alternating their attention until both tasks are done."
+    },
+    {
+     "k": 7,
+     "text": "The speed with which computers tackle multiple tasks ______ that everything happens at the same time, so comparing computers to humans can be confusing."
+    }
+   ],
+   "choices": [
+    "expels the myth",
+    "feeds the illusion",
+    "conceals the fact",
+    "proves the hypothesis",
+    "blurs the conviction"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2015#32",
+   "no": 32,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "My friend was disappointed that scientific progress has not cured the world’s ills by abolishing wars and starvation; that gross human inequality is still widespread; that happiness is not universal."
+    },
+    {
+     "k": 1,
+     "text": "My friend made a common mistake ― a basic misunderstanding in the nature of knowledge."
+    },
+    {
+     "k": 2,
+     "text": "Knowledge is amoral ― not immoral but morality neutral."
+    },
+    {
+     "k": 3,
+     "text": "It can be used for any purpose, but many people assume it will be used to further their favorite hopes for society ― and this is the fundamental flaw."
+    },
+    {
+     "k": 4,
+     "text": "Knowledge of the world is one thing; its uses create a separate issue."
+    },
+    {
+     "k": 5,
+     "text": "To be disappointed that our progress in understanding has not remedied the social ills of the world is a legitimate view, but ______."
+    },
+    {
+     "k": 6,
+     "text": "To argue that knowledge is not progressing because of the African or Middle Eastern conflicts misses the point."
+    },
+    {
+     "k": 7,
+     "text": "There is nothing inherent in knowledge that dictates any specific social or moral application."
+    }
+   ],
+   "choices": [
+    "to confuse this with the progress of knowledge is absurd",
+    "to know the nature of knowledge is to practice its moral value",
+    "to remove social inequality is the inherent purpose of knowledge",
+    "to accumulate knowledge is to enhance its social application",
+    "to make science progress is to make it cure social ills"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2015#33",
+   "no": 33,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "According to a renowned French scholar, the growth in the size and complexity of human populations was the driving force in the evolution of science."
+    },
+    {
+     "k": 1,
+     "text": "Early, small communities had to concentrate all their physical and mental effort on survival; their thoughts were focused on food and religion."
+    },
+    {
+     "k": 2,
+     "text": "As communities became larger, some people had time to reflect and debate."
+    },
+    {
+     "k": 3,
+     "text": "They found that they could understand and predict events better if they reduced passion and prejudice, replacing these with observation and inference."
+    },
+    {
+     "k": 4,
+     "text": "But while a large population may have been necessary, in itself it was not sufficient for science to germinate."
+    },
+    {
+     "k": 5,
+     "text": "Some empires were big, but the rigid social control required to hold an empire together was not beneficial to science, just as it was not beneficial to reason."
+    },
+    {
+     "k": 6,
+     "text": "The early nurturing and later flowering of science ______ to support original thought and freewheeling incentive."
+    },
+    {
+     "k": 7,
+     "text": "The rise in commerce and the decline of authoritarian religion allowed science to follow reason in seventeenth-century Europe."
+    }
+   ],
+   "choices": [
+    "prompted small communities to adopt harsh social norms",
+    "resulted from passion and enthusiasm rather than inference",
+    "occurred in large communities with strict hierarchical structures",
+    "were solely attributed to efforts of survival in a small community",
+    "required a large and loosely structured, competitive community"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2015#35",
+   "no": 35,
+   "type_id": "R-IRRELEVANT",
+   "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "A currently popular attitude is to blame technology or technologists for having brought on the environmental problems we face today, and thus to try to slow technological advance by blocking economic growth."
+    },
+    {
+     "k": 1,
+     "text": "We believe this view to be thoroughly misguided."
+    },
+    {
+     "k": 2,
+     "text": "① If technology produced automobiles that pollute the air, it is because pollution was not recognized as a problem which engineers had to consider in their designs."
+    },
+    {
+     "k": 3,
+     "text": "② Solar energy can be a practical alternative energy source for us in the foreseeable future."
+    },
+    {
+     "k": 4,
+     "text": "③ Obviously, technology that produces pollution is generally cheaper, but now that it has been decided that cleaner cars are wanted, less polluting cars will be produced; cars which scarcely pollute at all could even be made."
+    },
+    {
+     "k": 5,
+     "text": "④ This last option, however, would require several years and much investment."
+    },
+    {
+     "k": 6,
+     "text": "⑤ Although technology is responsive to the will of the people, it can seldom respond instantaneously and is never free."
+    }
+   ],
+   "choices": [
+    "If technology produced automobiles that pollute the air, it is because pollution was not recognized as a problem which engineers had to consider in their designs.",
+    "Solar energy can be a practical alternative energy source for us in the foreseeable future.",
+    "Obviously, technology that produces pollution is generally cheaper, but now that it has been decided that cleaner cars are wanted, less polluting cars will be produced; cars which scarcely pollute at all could even be made.",
+    "This last option, however, would require several years and much investment.",
+    "Although technology is responsive to the will of the people, it can seldom respond instantaneously and is never free."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2015#36",
+   "no": 36,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The impact of color has been studied for decades."
+    },
+    {
+     "k": 1,
+     "text": "For example, in a factory, the temperature was maintained at 72℉ and the walls were painted a cool blue-green."
+    },
+    {
+     "k": 2,
+     "text": "The employees complained of the cold."
+    },
+    {
+     "k": 3,
+     "text": "(A) The psychological effects of warm and cool hues seem to be used effectively by the coaches of the Notre Dame football team."
+    },
+    {
+     "k": 4,
+     "text": "The locker rooms used for half-time breaks were reportedly painted to take advantage of the emotional impact of certain hues."
+    },
+    {
+     "k": 5,
+     "text": "(B) The home-team room was painted a bright red, which kept team members excited or even angered."
+    },
+    {
+     "k": 6,
+     "text": "The visiting-team room was painted a blue-green, which had a calming effect on the team members."
+    },
+    {
+     "k": 7,
+     "text": "The success of this application of color can be noted in the records set by Notre Dame football teams."
+    },
+    {
+     "k": 8,
+     "text": "(C) The temperature was maintained at the same level, but the walls were painted a warm coral."
+    },
+    {
+     "k": 9,
+     "text": "The employees stopped complaining about the temperature and reported they were quite comfortable."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2015#37",
+   "no": 37,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Food plays a large part in how much you enjoy the outdoors."
+    },
+    {
+     "k": 1,
+     "text": "The possibilities are endless, so you can constantly vary your diet."
+    },
+    {
+     "k": 2,
+     "text": "(A) They walk only a few miles each day and may use the same campsite for several nights."
+    },
+    {
+     "k": 3,
+     "text": "Survival eaters eat some dry cereal for breakfast, and are up and walking within minutes of waking."
+    },
+    {
+     "k": 4,
+     "text": "(B) Wilderness dining has two extremes: gourmet eaters and survival eaters."
+    },
+    {
+     "k": 5,
+     "text": "The first like to make camp at lunchtime so they have several hours to set up field ovens; they bake cakes and bread and cook multi-course dinners."
+    },
+    {
+     "k": 6,
+     "text": "(C) They walk dozens of miles every day; lunch is a series of cold snacks eaten on the move."
+    },
+    {
+     "k": 7,
+     "text": "Dinner consists of a freeze-dried meal, “cooked” by pouring hot water into the package."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2015#38",
+   "no": 38,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The researchers had made this happen by lengthening the period of daylight to which the peach trees on whose roots the insects fed were exposed."
+    },
+    {
+     "k": 1,
+     "text": "Exactly how cicadas keep track of time has always intrigued researchers, and it has always been assumed that the insects must rely on an internal clock."
+    },
+    {
+     "k": 2,
+     "text": "Recently, however, one group of scientists working with the 17-year cicada in California have suggested that the nymphs use an external cue and that they can count."
+    },
+    {
+     "k": 3,
+     "text": "( ① ) For their experiments they took 15-year-old nymphs and moved them to an experimental enclosure."
+    },
+    {
+     "k": 4,
+     "text": "( ② ) These nymphs should have taken a further two years to emerge as adults, but in fact they took just one year."
+    },
+    {
+     "k": 5,
+     "text": "( ③ ) By doing this, the trees were “tricked” into flowering twice during the year rather than the usual once."
+    },
+    {
+     "k": 6,
+     "text": "( ④ ) Flowering in trees coincides with a peak in amino acid concentrations in the sap that the insects feed on."
+    },
+    {
+     "k": 7,
+     "text": "( ⑤ ) So it seems that the cicadas keep track of time by counting the peaks."
+    }
+   ],
+   "choices": [
+    ") For their experiments they took 15-year-old nymphs and moved them to an experimental enclosure. (",
+    ") These nymphs should have taken a further two years to emerge as adults, but in fact they took just one year. (",
+    ") By doing this, the trees were “tricked” into flowering twice during the year rather than the usual once. (",
+    ") Flowering in trees coincides with a peak in amino acid concentrations in the sap that the insects feed on. (",
+    ") So it seems that the cicadas keep track of time by counting the peaks. * nymph: 애벌레 ** sap: 수액 7"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2015#39",
+   "no": 39,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "They also rated how generally extroverted those fake extroverts appeared, based on their recorded voices and body language."
+    },
+    {
+     "k": 1,
+     "text": "Some years ago, a psychologist named Richard Lippa called a group of introverts to his lab and asked them to act like extroverts while pretending to teach a math class."
+    },
+    {
+     "k": 2,
+     "text": "( ① ) Then he and his team, with video cameras in hand, measured the length of their strides, the amount of eye contact they made with their “students,” the percentage of time they spent talking, and the volume of their speech."
+    },
+    {
+     "k": 3,
+     "text": "( ② ) Then Lippa did the same thing with actual extroverts and compared the results."
+    },
+    {
+     "k": 4,
+     "text": "( ③ ) He found that although the latter group came across as more extroverted, some of the fake extroverts were surprisingly convincing."
+    },
+    {
+     "k": 5,
+     "text": "( ④ ) It seems that most of us know how to fake it to some extent."
+    },
+    {
+     "k": 6,
+     "text": "( ⑤ ) Whether or not we’re aware that the length of our strides and the amount of time we spend talking and smiling mark us as introverts and extroverts, we know it unconsciously."
+    }
+   ],
+   "choices": [
+    ") Then he and his team, with video cameras in hand, measured the length of their strides, the amount of eye contact they made with their “students,” the percentage of time they spent talking, and the volume of their speech. (",
+    ") Then Lippa did the same thing with actual extroverts and compared the results. (",
+    ") He found that although the latter group came across as more extroverted, some of the fake extroverts were surprisingly convincing. (",
+    ") It seems that most of us know how to fake it to some extent. (",
+    ") Whether or not we’re aware that the length of our strides and the amount of time we spend talking and smiling mark us as introverts and extroverts, we know it unconsciously. [3 점]"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2015#40",
+   "no": 40,
+   "type_id": "R-SUMMARY",
+   "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A)와 (B)에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Plato and Tolstoy both assume that it can be firmly established that certain works have certain effects."
+    },
+    {
+     "k": 1,
+     "text": "Plato is sure that the representation of cowardly people makes us cowardly; the only way to prevent this effect is to suppress such representations."
+    },
+    {
+     "k": 2,
+     "text": "Tolstoy is confident that the artist who sincerely expresses feelings of pride will pass those feelings on to us; we can no more escape than we could escape an infectious disease."
+    },
+    {
+     "k": 3,
+     "text": "In fact, however, the effects of art are neither so certain nor so direct."
+    },
+    {
+     "k": 4,
+     "text": "People vary a great deal both in the intensity of their response to art and in the form which that response takes."
+    },
+    {
+     "k": 5,
+     "text": "Some people may indulge fantasies of violence by watching a film instead of working out those fantasies in real life."
+    },
+    {
+     "k": 6,
+     "text": "Others may be disgusted by even glamorous representations of violence."
+    },
+    {
+     "k": 7,
+     "text": "Still others may be left unmoved, neither attracted nor disgusted."
+    },
+    {
+     "k": 8,
+     "text": "Although Plato and Tolstoy claim that works of art have a(n) (A) ______ impact on people’s feelings, the degrees and forms of people’s actual responses (B) ______ greatly."
+    }
+   ],
+   "choices": [
+    "unavoidable …… differ",
+    "direct …… converge",
+    "temporary …… fluctuate",
+    "unexpected …… converge",
+    "favorable …… differ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2015#41",
+   "no": 41,
+   "type_id": "X-TITLE",
+   "stem": "위 글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Increased size affects group life in a number of ways."
+    },
+    {
+     "k": 1,
+     "text": "There is evidence that larger groups (five or six members) are more productive than smaller groups (two or three members)."
+    },
+    {
+     "k": 2,
+     "text": "Members of larger groups tend to offer more suggestions than members of smaller groups, and although they seem to reach less agreement, they also show less tension."
+    },
+    {
+     "k": 3,
+     "text": "These differences may reflect the greater need of larger groups to solve organizational problems."
+    },
+    {
+     "k": 4,
+     "text": "Members may realize that their behavior must become more goal-directed, since it is unlikely that they can coordinate their actions without making a special effort to do so."
+    },
+    {
+     "k": 5,
+     "text": "Larger groups also put more pressure on their members to conform."
+    },
+    {
+     "k": 6,
+     "text": "In such groups, it is harder for everyone to take part equally in discussions or to have the same amount of influence on decisions."
+    },
+    {
+     "k": 7,
+     "text": "There is evidence that groups with an even number of members differ from groups with an odd number of members."
+    },
+    {
+     "k": 8,
+     "text": "The former disagree more than the latter and suffer more deadlocks as a result."
+    },
+    {
+     "k": 9,
+     "text": "Groups with an even number of members may split into halves."
+    },
+    {
+     "k": 10,
+     "text": "This is impossible in groups with an odd number of members ― one side always has a numerical advantage."
+    },
+    {
+     "k": 11,
+     "text": "According to some researchers, the number five has special significance."
+    },
+    {
+     "k": 12,
+     "text": "Groups of this size usually ______ the problems we have just outlined."
+    },
+    {
+     "k": 13,
+     "text": "Moreover, they are not plagued by the fragility and tensions found in groups of two or three."
+    },
+    {
+     "k": 14,
+     "text": "Groups of five rate high in member satisfaction; because of the odd number of members, deadlocks are unlikely when disagreements occur."
+    }
+   ],
+   "choices": [
+    "Why the Number of Group Members Counts",
+    "Individuality vs. Collectivity in the Workplace",
+    "Equal Opportunities: Toward Maximum Satisfaction",
+    "How to Cope with Conflicts in Groups",
+    "Agreement on Group Size Pays Off!"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2015#42",
+   "no": 42,
+   "type_id": "X-BLANK",
+   "stem": "위 글의 빈칸에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Increased size affects group life in a number of ways."
+    },
+    {
+     "k": 1,
+     "text": "There is evidence that larger groups (five or six members) are more productive than smaller groups (two or three members)."
+    },
+    {
+     "k": 2,
+     "text": "Members of larger groups tend to offer more suggestions than members of smaller groups, and although they seem to reach less agreement, they also show less tension."
+    },
+    {
+     "k": 3,
+     "text": "These differences may reflect the greater need of larger groups to solve organizational problems."
+    },
+    {
+     "k": 4,
+     "text": "Members may realize that their behavior must become more goal-directed, since it is unlikely that they can coordinate their actions without making a special effort to do so."
+    },
+    {
+     "k": 5,
+     "text": "Larger groups also put more pressure on their members to conform."
+    },
+    {
+     "k": 6,
+     "text": "In such groups, it is harder for everyone to take part equally in discussions or to have the same amount of influence on decisions."
+    },
+    {
+     "k": 7,
+     "text": "There is evidence that groups with an even number of members differ from groups with an odd number of members."
+    },
+    {
+     "k": 8,
+     "text": "The former disagree more than the latter and suffer more deadlocks as a result."
+    },
+    {
+     "k": 9,
+     "text": "Groups with an even number of members may split into halves."
+    },
+    {
+     "k": 10,
+     "text": "This is impossible in groups with an odd number of members ― one side always has a numerical advantage."
+    },
+    {
+     "k": 11,
+     "text": "According to some researchers, the number five has special significance."
+    },
+    {
+     "k": 12,
+     "text": "Groups of this size usually ______ the problems we have just outlined."
+    },
+    {
+     "k": 13,
+     "text": "Moreover, they are not plagued by the fragility and tensions found in groups of two or three."
+    },
+    {
+     "k": 14,
+     "text": "Groups of five rate high in member satisfaction; because of the odd number of members, deadlocks are unlikely when disagreements occur."
+    }
+   ],
+   "choices": [
+    "probe",
+    "escape",
+    "mirror",
+    "trigger",
+    "escalate"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2015#43",
+   "no": 43,
+   "type_id": "X-ORDER",
+   "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) In my office, I have a framed letter from a couple of children I have never met."
+    },
+    {
+     "k": 1,
+     "text": "The letter holds a special significance for me."
+    },
+    {
+     "k": 2,
+     "text": "It reads, “Dear Dr. Brown, thanks for teaching Mr. Wills to teach Tisha and Kelly.”"
+    },
+    {
+     "k": 3,
+     "text": "Mr. Wills is Jeremy Wills, and (a) he is one of my former students."
+    },
+    {
+     "k": 4,
+     "text": "A few years back, he took my positive psychology class in college."
+    },
+    {
+     "k": 5,
+     "text": "(B) Before long, the reality hit Jeremy hard."
+    },
+    {
+     "k": 6,
+     "text": "Even after spending many hours each day preparing lesson plans, it became clear that his methods were not working."
+    },
+    {
+     "k": 7,
+     "text": "One of the worst moments was when (b) he distributed a math test."
+    },
+    {
+     "k": 8,
+     "text": "Many students didn’t even look at the exam."
+    },
+    {
+     "k": 9,
+     "text": "They just put their heads on their desks and slept."
+    },
+    {
+     "k": 10,
+     "text": "Jeremy became so stressed that he even dreaded going into his classroom."
+    },
+    {
+     "k": 11,
+     "text": "(C) After graduation, Jeremy joined an organization that recruits future leaders to teach in low-income communities."
+    },
+    {
+     "k": 12,
+     "text": "(c) He was assigned to a small school in a poor rural county in North Carolina."
+    },
+    {
+     "k": 13,
+     "text": "Later, his assistant principal took note of Jeremy’s high expectations and asked him to take over (d) his math class."
+    },
+    {
+     "k": 14,
+     "text": "He took charge of about a dozen failing “special ed” kids, and Tisha and Kelly were among them."
+    },
+    {
+     "k": 15,
+     "text": "His idealism ran high, and he thought he would be able to magically fix all of their problems."
+    },
+    {
+     "k": 16,
+     "text": "(D) Jeremy knew something had to change."
+    },
+    {
+     "k": 17,
+     "text": "(e) He then thought back to my class, remembering how negative emotions can drag you down, leaving positive emotions unnoticed."
+    },
+    {
+     "k": 18,
+     "text": "That’s when he decided to focus more on building positive attitudes within the classroom."
+    },
+    {
+     "k": 19,
+     "text": "He borrowed lessons from my positive psychology class and even mentioned my name to his students."
+    },
+    {
+     "k": 20,
+     "text": "As the students’ attitudes became more optimistic, their confidence with math grew too."
+    },
+    {
+     "k": 21,
+     "text": "At the end of the school year, 80 percent of Jeremy’s students passed the state’s math test."
+    }
+   ],
+   "choices": [
+    "(B) － (D) － (C)",
+    "(C) － (B) － (D)",
+    "(C) － (D) － (B)",
+    "(D) － (B) － (C)",
+    "(D) － (C) － (B)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2015#44",
+   "no": 44,
+   "type_id": "X-REFER",
+   "stem": "밑줄 친 (a)～(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) In my office, I have a framed letter from a couple of children I have never met."
+    },
+    {
+     "k": 1,
+     "text": "The letter holds a special significance for me."
+    },
+    {
+     "k": 2,
+     "text": "It reads, “Dear Dr. Brown, thanks for teaching Mr. Wills to teach Tisha and Kelly.”"
+    },
+    {
+     "k": 3,
+     "text": "Mr. Wills is Jeremy Wills, and (a) he is one of my former students."
+    },
+    {
+     "k": 4,
+     "text": "A few years back, he took my positive psychology class in college."
+    },
+    {
+     "k": 5,
+     "text": "(B) Before long, the reality hit Jeremy hard."
+    },
+    {
+     "k": 6,
+     "text": "Even after spending many hours each day preparing lesson plans, it became clear that his methods were not working."
+    },
+    {
+     "k": 7,
+     "text": "One of the worst moments was when (b) he distributed a math test."
+    },
+    {
+     "k": 8,
+     "text": "Many students didn’t even look at the exam."
+    },
+    {
+     "k": 9,
+     "text": "They just put their heads on their desks and slept."
+    },
+    {
+     "k": 10,
+     "text": "Jeremy became so stressed that he even dreaded going into his classroom."
+    },
+    {
+     "k": 11,
+     "text": "(C) After graduation, Jeremy joined an organization that recruits future leaders to teach in low-income communities."
+    },
+    {
+     "k": 12,
+     "text": "(c) He was assigned to a small school in a poor rural county in North Carolina."
+    },
+    {
+     "k": 13,
+     "text": "Later, his assistant principal took note of Jeremy’s high expectations and asked him to take over (d) his math class."
+    },
+    {
+     "k": 14,
+     "text": "He took charge of about a dozen failing “special ed” kids, and Tisha and Kelly were among them."
+    },
+    {
+     "k": 15,
+     "text": "His idealism ran high, and he thought he would be able to magically fix all of their problems."
+    },
+    {
+     "k": 16,
+     "text": "(D) Jeremy knew something had to change."
+    },
+    {
+     "k": 17,
+     "text": "(e) He then thought back to my class, remembering how negative emotions can drag you down, leaving positive emotions unnoticed."
+    },
+    {
+     "k": 18,
+     "text": "That’s when he decided to focus more on building positive attitudes within the classroom."
+    },
+    {
+     "k": 19,
+     "text": "He borrowed lessons from my positive psychology class and even mentioned my name to his students."
+    },
+    {
+     "k": 20,
+     "text": "As the students’ attitudes became more optimistic, their confidence with math grew too."
+    },
+    {
+     "k": 21,
+     "text": "At the end of the school year, 80 percent of Jeremy’s students passed the state’s math test."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2015#45",
+   "no": 45,
+   "type_id": "X-FACT",
+   "stem": "위 글의 Jeremy에 관한 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) In my office, I have a framed letter from a couple of children I have never met."
+    },
+    {
+     "k": 1,
+     "text": "The letter holds a special significance for me."
+    },
+    {
+     "k": 2,
+     "text": "It reads, “Dear Dr. Brown, thanks for teaching Mr. Wills to teach Tisha and Kelly.”"
+    },
+    {
+     "k": 3,
+     "text": "Mr. Wills is Jeremy Wills, and (a) he is one of my former students."
+    },
+    {
+     "k": 4,
+     "text": "A few years back, he took my positive psychology class in college."
+    },
+    {
+     "k": 5,
+     "text": "(B) Before long, the reality hit Jeremy hard."
+    },
+    {
+     "k": 6,
+     "text": "Even after spending many hours each day preparing lesson plans, it became clear that his methods were not working."
+    },
+    {
+     "k": 7,
+     "text": "One of the worst moments was when (b) he distributed a math test."
+    },
+    {
+     "k": 8,
+     "text": "Many students didn’t even look at the exam."
+    },
+    {
+     "k": 9,
+     "text": "They just put their heads on their desks and slept."
+    },
+    {
+     "k": 10,
+     "text": "Jeremy became so stressed that he even dreaded going into his classroom."
+    },
+    {
+     "k": 11,
+     "text": "(C) After graduation, Jeremy joined an organization that recruits future leaders to teach in low-income communities."
+    },
+    {
+     "k": 12,
+     "text": "(c) He was assigned to a small school in a poor rural county in North Carolina."
+    },
+    {
+     "k": 13,
+     "text": "Later, his assistant principal took note of Jeremy’s high expectations and asked him to take over (d) his math class."
+    },
+    {
+     "k": 14,
+     "text": "He took charge of about a dozen failing “special ed” kids, and Tisha and Kelly were among them."
+    },
+    {
+     "k": 15,
+     "text": "His idealism ran high, and he thought he would be able to magically fix all of their problems."
+    },
+    {
+     "k": 16,
+     "text": "(D) Jeremy knew something had to change."
+    },
+    {
+     "k": 17,
+     "text": "(e) He then thought back to my class, remembering how negative emotions can drag you down, leaving positive emotions unnoticed."
+    },
+    {
+     "k": 18,
+     "text": "That’s when he decided to focus more on building positive attitudes within the classroom."
+    },
+    {
+     "k": 19,
+     "text": "He borrowed lessons from my positive psychology class and even mentioned my name to his students."
+    },
+    {
+     "k": 20,
+     "text": "As the students’ attitudes became more optimistic, their confidence with math grew too."
+    },
+    {
+     "k": 21,
+     "text": "At the end of the school year, 80 percent of Jeremy’s students passed the state’s math test."
+    }
+   ],
+   "choices": [
+    "대학에서 긍정 심리학을 수강했다.",
+    "많은 시간을 들여 수업 계획서를 준비했다.",
+    "스트레스로 인해 교실에 들어가기를 두려워했다.",
+    "저소득 지역에서 가르칠 미래 지도자를 모집하는 단체에 가입했다.",
+    "학년말에 그의 학생의 80퍼센트가 수학 시험에 불합격했다."
+   ],
+   "answer": 5
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "M2309#25",
+  "chart_title": "Top Four European Countries with the Most Renewable Energy Generation Capacity in 2011 and in 2020",
+  "chart_type": "bar",
+  "unit": "Gigawatts",
+  "chart_text": "Top Four European Countries with the Most Renewable Energy Generation Capacity in 2011 and in 2020\n(unit: Gigawatts)\nCategory | 2011 | 2020\nGermany | 67.4 | 131.7\nSpain | 43.9 | 59.1\nItaly | 40.8 | 55.3\nFrance | 34.8 | 55.4\nNote: All numbers are rounded to one decimal place.",
+  "categories": [
+    "Germany",
+    "Spain",
+    "Italy",
+    "France"
+  ],
+  "series": [
+    {
+      "name": "2011",
+      "values": [
+        67.4,
+        43.9,
+        40.8,
+        34.8
+      ]
+    },
+    {
+      "name": "2020",
+      "values": [
+        131.7,
+        59.1,
+        55.3,
+        55.4
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: All numbers are rounded to one decimal place.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

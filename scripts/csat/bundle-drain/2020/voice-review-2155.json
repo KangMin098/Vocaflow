@@ -1,0 +1,19 @@
+{
+  "reviewed_sha": "7b5d1f0fcf0f7a7bda3600882d2852e758b8a4b7",
+  "sampled": ["2020#21", "2020#25", "2020#29", "2020#33", "2020#38", "2020#44"],
+  "scores": {"2020#21": 16, "2020#25": 16, "2020#29": 16, "2020#33": 10, "2020#38": 14, "2020#44": 14},
+  "mean": 14.33,
+  "min": 10,
+  "causes": {
+    "c1": 0,
+    "c2": 0,
+    "c3": 1
+  },
+  "pass": false,
+  "problems": [
+    "c3 2020#33: open pause option 「생각 밖, 물질 쪽 조건」 (accept) names the answer direction (material supplies) before transform; with 「소재를 따라가면 빈칸을 잃어요」 the open leaks → item capped 10.",
+    "Analysis jargon read aloud as trap names in lure bodies and shorts: 2020#38 「지시어 선행사 절단」「연결어 짝 절단」「주장-근거 순서 역전」「대조 짝 절단」, 2020#44 「최근접 명사 이끌림」「분사구문 주어 절단」「단락 순서 오판」「주어 교대 이끌림」; shorts open on the label sentence (… 절단이에요.).",
+    "Exam-wide repeated frames: lure longs open 「N 번 고른 친구들, 이랬죠」/「N 번 속말은」 and close with 「출제자는 …했어요, <label>이죠」 in nearly every item; transform answer cues end on the takeaway core/method verbatim in 합니다-less 한다체 (e.g. #25 「선지는 도표 값을 비교 · 순위로 말한다. …직접 계산한다.」, #29, #33, #38, #44) — reads as a fixed frame, not polite summary.",
+    "Facts: answers match input.json (#21=1, #25=4, #29=4, #33=5, #38=4, #44=2); no fact change found in sampled items. 「여러분」 position varies 2–5 across the file (c2=0); no lure long ends on a trap-name one-liner (c1=0)."
+  ]
+}

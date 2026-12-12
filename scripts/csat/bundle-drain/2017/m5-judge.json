@@ -1,0 +1,19 @@
+{
+  "exam": "2017",
+  "sampled": ["2017#18", "2017#24", "2017#26", "2017#31", "2017#37", "2017#40"],
+  "scores": {
+    "2017#18": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-PURPOSE 기본 갈래 [0,1] 순서 일치, 맺음 takeaway.line. 사흘·날짜·이메일 모두 원문과 맞음. 여는 말의 물음 「알리는 글이야, 시키는 글이야?」는 답을 말하지 않음."},
+    "2017#24": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "도표 유형. 한 걸음 「쪼개서 하나씩」만 사용(steps_k [[3]]). 40·22 값이 원본 도표 확인값과 일치. 여는 말 「앞 숫자 맞네, 통과」는 선지 1·3 둘 다 두 집단 선지라 특정 누설로 보지 않음(경계)."},
+    "2017#26": {"deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "조건 밖 문항. input 없음 → note 로 대조(for sale · 수익 기부 · 입장 무료 맞음). 갈래 [1,2,0] 순서 일치, 맺음 core+but. 조건 문장을 걸음 안에서 쉬운 말로 처리. 여는 말 멈춤의 「무료」는 오답 근거 줄이 아니라 선지5 줄이라 누설 아님."},
+    "2017#31": {"deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "기본 갈래 [1,4,2](같은 뜻→예 묶기→중심 생각) 순서 일치. 맺음이 line 이 아니라 core+but — 그러나 but 이 바로 이 문항이 탄 '뒤집는 말 없음' 갈래를 가르치고 transform 에서 그 조건을 명시해 수용. #34 도 같은 처리."},
+    "2017#37": {"deliver": 16, "transfer": 3, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "기본 갈래 [0,1,2] 순서 일치, 맺음 line. 대구 4살/6~7살 사실 맞음. 여는 말 「예측이야, 관측이야? 아직 예측」은 (B) 쪽 방향을 약하게 가리키는 경계 — 누설로 세지 않음. 전이: 「예측을 받을 단락」은 지문 특화라 3점."},
+    "2017#40": {"deliver": 16, "transfer": 3, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "기본 갈래 [0,1] 순서 일치, 맺음 line. weigh/dissimilar 방향 설명이 원문(s1 mixed, s4 Alternatively, s5 variations)과 맞음. 마지막 큐 「통제가 아니에요」는 transform 이라 허용. 전이는 지문 내용 비중이 커 3점."}
+  },
+  "means": {"deliver": 16.33, "transfer": 3.67},
+  "pass": true,
+  "failing_fragments": [],
+  "observations_outside_sample": [
+    {"id": "2017#28", "fragment": "transform", "reason": "fit '조건 밖'(condition 있음)인데 맺음이 takeaway.line — ㉮ 규칙상 core+' '+but 이어야 함", "fix": "마지막 문자열을 R-GRAMMAR takeaway.core+' '+takeaway.but 로 교체"}
+  ],
+  "checks": {"open_repeated_sentences": 0, "jargon_hits_in_sample": 0}
+}

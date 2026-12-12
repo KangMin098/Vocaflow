@@ -1,0 +1,567 @@
+{
+  "name": "../bundle-drain/fast/M2406",
+  "items": [
+    {
+      "id": "M2406#25",
+      "type_id": "R-CHART",
+      "gold": true,
+      "bind": {
+        "analysis_id": "d1ffa0e5-6498-47ad-b15b-97fd6c607b12",
+        "version": 4,
+        "passage_sha": "eef4403709e1"
+      },
+      "takeaway": {
+        "core": "선지는 도표 값을 비교 · 순위로 말한다.",
+        "method": "범주와 단위를 확인하고 직접 계산한다."
+      },
+      "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The above graph shows the share of the EU-28 population participating in tourism in 2017 by age group and destination category."
+        },
+        {
+          "k": 1,
+          "text": "① The share of people in the No Trips category was over 30% in each of the five age groups."
+        },
+        {
+          "k": 2,
+          "text": "② The percentage of people in the Outbound Trips Only category was higher in the 25—34 age group than in the 35—44 age group."
+        },
+        {
+          "k": 3,
+          "text": "③ In the 35—44 age group, the percentage of people in the Domestic Trips Only category was 34.2%."
+        },
+        {
+          "k": 4,
+          "text": "④ The percentage of people in the Domestic & Outbound Trips category was lower in the 45—54 age group than in the 55—64 age group."
+        },
+        {
+          "k": 5,
+          "text": "⑤ In the 65 or over age group, the percentage of people in the No Trips category was more than 50%."
+        }
+      ],
+      "choices": [
+        "The share of people in the No Trips category was over 30% in each of the five age groups.",
+        "The percentage of people in the Outbound Trips Only category was higher in the 25 — 34 age group than in the 35 — 44 age group.",
+        "In the 35 — 44 age group, the percentage of people in the Domestic Trips Only category was 34.2%.",
+        "The percentage of people in the Domestic & Outbound Trips category was lower in the 45 — 54 age group than in the 55 — 64 age group.",
+        "In the 65 or over age group, the percentage of people in the No Trips category was more than 50%."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          5
+        ],
+        "quote": "Domestic & Outbound Trips category was lower in the 45—54 age group than in the 55—64 age group",
+        "reasoning": "빗금 조각(Domestic & Outbound Trips)의 숫자는 45–54 가 23.3, 55–64 가 22.5 다. 23.3 > 22.5 이므로 45–54 가 더 높아 lower 가 반대 방향이다. 5번 문장이 도표와 일치하지 않는다."
+      },
+      "design_intent": "Domestic & Outbound Trips(빗금) 조각은 45–54 가 23.3, 55–64 가 22.5 로 0.8 차이다. 막대 높이로는 차이가 거의 안 보여 표기된 숫자를 읽어야 하고, lower 가 실제 방향과 반대다. 누적 막대라 같은 범주의 조각 위치가 연령대마다 달라 범례 무늬로 범주를 짝짓는지도 함께 묻는다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "No Trips(맨 위 흰 조각)는 31.1, 31.1, 35.5, 37.3, 52.6 으로 다섯 연령대 모두 30 초과다. 가장 낮은 31.1 도 30 을 넘어 맞는 진술이고 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "Outbound Trips Only(진한 조각)는 25–34 가 15.2, 35–44 가 11.8 이고 15.2 > 11.8 이라 higher 가 맞다. 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "35–44 막대의 Domestic Trips Only(맨 아래 연한 조각) 값은 34.2 로 진술의 34.2% 와 같다. 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "5번 문장의 lower in the 45—54 age group than in the 55—64 age group 을 빗금 조각 값에 대면 23.3 대 22.5 로 45–54 가 0.8 높다. 비교 방향(lower)이 바뀐 성분이다.",
+          "confirmed_at": {
+            "note": "원본 도표 확인 — 202406_영어영역_문제지.pdf 4쪽, 읽은 값(아래→위: Domestic Only / Domestic&Outbound / Outbound Only / No Trips): 25–34 30.2/23.4/15.2/31.1, 35–44 34.2/22.9/11.8/31.1, 45–54 28.8/23.3/12.3/35.5, 55–64 29.4/22.5/10.7/37.3, 65+ 26.3/14.0/7.0/52.6",
+            "sentence_index": [
+              5
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "65 or over 막대의 No Trips 조각은 52.6 이고 52.6 > 50 이라 more than 50% 가 맞다. 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "M2406#26",
+      "type_id": "R-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "c1ced7b5-69a4-4971-b020-514e269144ab",
+        "version": 4,
+        "passage_sha": "e03ad40ed45a"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "Jean Renoir에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Jean Renoir (1894—1979), a French film director, was born in Paris, France."
+        },
+        {
+          "k": 1,
+          "text": "He was the son of the famous painter Pierre-Auguste Renoir."
+        },
+        {
+          "k": 2,
+          "text": "He and the rest of the Renoir family were the models of many of his father’s paintings."
+        },
+        {
+          "k": 3,
+          "text": "At the outbreak of World War I, Jean Renoir was serving in the French army but was wounded in the leg."
+        },
+        {
+          "k": 4,
+          "text": "In 1937, he made La Grande Illusion, one of his better-known films."
+        },
+        {
+          "k": 5,
+          "text": "It was enormously successful but was not allowed to show in Germany."
+        },
+        {
+          "k": 6,
+          "text": "During World War II, when the Nazis invaded France in 1940, he went to Hollywood in the United States and continued his career there."
+        },
+        {
+          "k": 7,
+          "text": "He was awarded numerous honors and awards throughout his career, including the Academy Honorary Award in 1975 for his lifetime achievements in the film industry."
+        },
+        {
+          "k": 8,
+          "text": "Overall, Jean Renoir’s influence as a film-maker and artist endures."
+        }
+      ],
+      "choices": [
+        "유명 화가의 아들이었다.",
+        "제1차 세계대전이 발발했을 때 프랑스 군에 복무 중이었다.",
+        "La Grande Illusion을 1937년에 만들었다.",
+        "제2차 세계대전 내내 프랑스에 머물렀다.",
+        "Academy Honorary Award를 수상하였다."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          7
+        ],
+        "quote": "when the Nazis invaded France in 1940, he went to Hollywood in the United States and continued his career there",
+        "reasoning": "제2차 세계대전 동안 그의 위치를 정하는 것은 주절 동사 went to Hollywood 와 continued his career there 다. France 는 종속절에서 침공당한 나라로만 나온다. 그는 미국으로 가서 거기서 활동을 이어 갔으므로 전쟁 내내 프랑스에 머물렀다는 진술과 충돌한다."
+      },
+      "design_intent": "7번 문장에서 When the Nazis invaded France in 1940 이라는 종속절 뒤에 이동(went to Hollywood in the United States)과 지속(continued his career there)을 붙였다. 선지 ④는 전쟁 이름은 그대로 두고 체류 장소를 프랑스로 바꿨다. 종속절의 France 를 체류지로 읽는 학생이 걸린다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장 He was the son of the famous painter Pierre-Auguste Renoir 가 '유명 화가의 아들'과 그대로 대응한다. 맞는 진술이므로 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장 At the outbreak of World War I, Jean Renoir was serving in the French army 가 발발 시점의 복무 상태를 선지와 같게 적었다. 일치 진술이라 답에서 빠진다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "5번 문장 In 1937, he made La Grande Illusion 이 제작 연도와 작품 이름을 선지와 같게 적었다. 사실과 맞으므로 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "선지 ④의 '프랑스에 머물렀다' 가 7번 문장 주절의 'went to Hollywood in the United States' 를 바꾼 성분이다. '제2차 세계대전'은 During World War II 와 같고, France 는 종속절에서 Nazis 의 침공 대상으로 나온 낱말이다.",
+          "confirmed_at": {
+            "note": "continued his career there 의 there 가 the United States 를 받는다",
+            "sentence_index": [
+              7
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "8번 문장 including the Academy Honorary Award in 1975 가 수상 사실을 적어 선지와 맞는다. 맞는 진술이므로 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "M2406#27",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "6dbec8ae-f3c9-451c-bd7a-1ee8c8ee88cf",
+        "version": 6,
+        "passage_sha": "94f036f05d55"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "2023 Cierra Basketball Day Camp에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "2023 Cierra Basketball Day Camp Cierra Basketball Day Camp provides opportunities for teens to get healthy and have fun."
+        },
+        {
+          "k": 1,
+          "text": "Come and learn a variety of skills from the experts!"
+        },
+        {
+          "k": 2,
+          "text": "Site & Dates ∙ Cierra Sports Center ∙ July 17th—July 21st Ages & Level: 13—18 years, for beginners only Camp Activities ∙ Skill Drills: 1:00 p.m.—2:00 p.m. ∙ Team Games: 2:30 p.m.—3:30 p.m. ∙ Free Throw Shooting Contests: 4:00 p.m.—5:00 p.m."
+        },
+        {
+          "k": 3,
+          "text": "Registration & Cost ∙ Register online at www.crrbbcamp.com. ∙ $40 (Full payment is required when registering.) ※ A towel will be provided for free."
+        }
+      ],
+      "choices": [
+        "전문가들로부터 다양한 기술을 배울 수 있다.",
+        "초급자만을 대상으로 한다.",
+        "팀 경기는 오후 1시에 시작한다.",
+        "온라인으로 등록할 수 있다.",
+        "수건이 무료로 제공될 것이다."
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          3
+        ],
+        "quote": "Team Games: 2:30 p.m.—3:30 p.m.",
+        "reasoning": "[3]에서 팀 경기 시작 시각이 2:30 p.m.으로 적혀 있으므로 오후 1시 시작은 어긋난다."
+      },
+      "design_intent": "Camp Activities에는 1:00 p.m. 시각이 실제로 있지만 그것은 Skill Drills의 시작이고 Team Games는 2:30 p.m.에 시작한다. 선지 ③은 지문에 있는 시각을 다른 활동에 옮겨 붙인 것이라 숫자만 찾으면 참으로 보인다. 전문가 강습·초급자 대상·온라인 등록·무료 수건은 그대로 옮겨 참으로 두었다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "[2] 'Come and learn a variety of skills from the experts!'가 '전문가들로부터 다양한 기술을 배울 수 있다'와 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "[3] 'Ages & Level: 13—18 years, for beginners only'가 '초급자만을 대상'과 only까지 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "선지 ③의 '팀 경기'는 'Team Games'와 같지만 '오후 1시'는 'Skill Drills: 1:00 p.m.'의 시각이고 Team Games는 '2:30 p.m.'에 시작한다 — 바뀐 성분은 활동과 시각의 짝이다.",
+          "confirmed_at": {
+            "note": "활동 일정(3번 문장)에서 확정.",
+            "sentence_index": [
+              3
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "[4] 'Register online at www.crrbbcamp.com.'이 '온라인으로 등록'과 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "[4] 'A towel will be provided for free.'가 '수건이 무료로 제공'과 대응해 참이므로 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "M2406#42",
+      "type_id": "X-VOCAB",
+      "gold": true,
+      "bind": {
+        "analysis_id": "6492b166-c67c-4d6f-bfe6-a2f42dd1932e",
+        "version": 4,
+        "passage_sha": "3c48157f2aa0"
+      },
+      "takeaway": {
+        "core": "문맥이 낱말이 가야 할 방향을 정한다.",
+        "method": "밑줄 낱말을 반대말로 바꿔 읽어 본다."
+      },
+      "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Many negotiators assume that all negotiations involve a fixed pie."
+        },
+        {
+          "k": 1,
+          "text": "Negotiators often approach integrative negotiation opportunities as zero-sum situations or win-lose exchanges."
+        },
+        {
+          "k": 2,
+          "text": "Those who believe in the mythical fixed pie assume that parties’ interests stand in opposition, with no possibility for integrative settlements and mutually beneficial trade-offs, so they (a) suppress efforts to search for them."
+        },
+        {
+          "k": 3,
+          "text": "In a hiring negotiation, a job applicant who assumes that salary is the only issue may insist on $75,000 when the employer is offering $70,000."
+        },
+        {
+          "k": 4,
+          "text": "Only when the two parties discuss the possibilities further do they discover that moving expenses and starting date can also be negotiated, which may (b) block resolution of the salary issue."
+        },
+        {
+          "k": 5,
+          "text": "The tendency to see negotiation in fixed-pie terms (c) varies depending on how people view the nature of a given conflict situation."
+        },
+        {
+          "k": 6,
+          "text": "This was shown in a clever experiment by Harinck, de Dreu, and Van Vianen involving a simulated negotiation between prosecutors and defense lawyers over jail sentences."
+        },
+        {
+          "k": 7,
+          "text": "Some participants were told to view their goals in terms of personal gain (e.g., arranging a particular jail sentence will help your career), others were told to view their goals in terms of effectiveness (a particular sentence is most likely to prevent recidivism), and still others were told to focus on values (a particular jail sentence is fair and just)."
+        },
+        {
+          "k": 8,
+          "text": "Negotiators focusing on personal gain were most likely to come under the influence of fixed-pie beliefs and approach the situation (d) competitively."
+        },
+        {
+          "k": 9,
+          "text": "Negotiators focusing on values were least likely to see the problem in fixed-pie terms and more inclined to approach the situation cooperatively."
+        },
+        {
+          "k": 10,
+          "text": "Stressful conditions such as time constraints contribute to this common misperception, which in turn may lead to (e) less integrative agreements."
+        }
+      ],
+      "choices": [
+        "(a)",
+        "(b)",
+        "(c)",
+        "(d)",
+        "(e)"
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          3,
+          5
+        ],
+        "quote": "moving expenses and starting date can also be negotiated, which may (b) block resolution of the salary issue",
+        "reasoning": "[3]은 고정 파이를 믿는 사람이 통합적 해결(integrative settlements)과 상호 이익 교환(mutually beneficial trade-offs)이 없다고 가정한다고 비판한다. [5]의 Only when ... discuss the possibilities further 는 그 가정을 깨는 장면이라, 다른 쟁점을 발견한 결과는 교환을 통해 연봉 문제를 「풀리게」 하는 쪽이어야 한다. 막는다(block)면 사례가 [3]의 비판을 오히려 뒷받침해 버린다."
+      },
+      "design_intent": "고정 파이 신념이 통합적 합의를 막는다는 글에서, 채용 협상 사례를 「쟁점이 여럿임을 알게 되면 연봉 문제도 풀린다」로 설계했다. 그 결과를 which may (b) ... 에 담고 동사를 block 으로 바꿔, 쟁점이 늘면 복잡해진다는 상식으로 읽으면 맞아 보이게 했다. 바뀐 성분은 facilitate → block 하나다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "(a) suppress 는 문맥에 맞다. [3]의 so 앞은 고정 파이 신봉자가 통합적 해결의 가능성이 없다고 가정한다는 원인이고, 가능성이 없다고 믿으면 그것을 찾으려는 노력을 억누르게 된다. so 가 원인→결과를 잇는 방향과 맞으므로 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "[5]의 which 는 moving expenses and starting date can also be negotiated 라는 발견을 받는데, 이 발견은 [3]이 고정 파이 신봉자에게 없다고 한 mutually beneficial trade-offs 의 가능성이다. 교환 여지가 생긴 결과로 연봉 문제 해결을 「막는다(block)」고 하면 사례가 비판 대상의 가정을 지지하게 되므로, 촉진한다(facilitate)여야 한다.",
+          "confirmed_at": {
+            "note": "같은 단락 [3] 의 trade-offs 와 [5] which 절이 함께 확정한다. 발문이 「적절하지 않은」에서 끊겨 있으나 시험지의 부정형 발문(것은?)으로 읽었다. 공식 정답 수정어는 facilitate.",
+            "sentence_index": [
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "(c) varies 는 문맥에 맞다. [6] 바로 뒤 [7] This was shown in a clever experiment 가 그 경향을 실험으로 보였다고 하고, [9]·[10]이 목표를 개인 이득으로 본 사람과 가치로 본 사람 사이에 고정 파이 인식이 달랐음을 보고한다. 갈등 상황을 어떻게 보느냐에 따라 「달라진다」가 맞아 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "(d) competitively 는 문맥에 맞다. [9]는 개인 이득에 집중한 협상가가 고정 파이 신념의 영향을 가장 많이 받았다고 하고, [10]이 가치에 집중한 쪽은 more inclined to approach the situation cooperatively 라 대비한다. 대비 상대가 cooperatively 이므로 [9]는 경쟁적으로가 맞다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "(e) less integrative 는 문맥에 맞다. [11]의 this common misperception 은 고정 파이 신념이고, [3]이 그 신념은 통합적 해결의 가능성을 없다고 본다고 했다. 그런 오인이 이끄는 결과는 덜 통합적인 합의이므로 방향이 맞아 고칠 낱말이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "M2406#45",
+      "type_id": "X-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "d5c348be-6bf1-4997-a7ea-bf3428fc9f99",
+        "version": 4,
+        "passage_sha": "36a8f081140f"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "(A) When invited by her mother to go shopping after lunch, Ellen hesitantly replied, “Sorry, Mom."
+        },
+        {
+          "k": 1,
+          "text": "I have an English essay assignment I need to finish.”"
+        },
+        {
+          "k": 2,
+          "text": "Her mother persisted, “Come on!"
+        },
+        {
+          "k": 3,
+          "text": "Your father’s birthday is just around the corner, and you wanted to buy his birthday present by yourself.”"
+        },
+        {
+          "k": 4,
+          "text": "Ellen suddenly realized that her father’s birthday was just two days away."
+        },
+        {
+          "k": 5,
+          "text": "So (a) she altered her original plan to do the assignment in the library and decided to go to the shopping mall with her mother."
+        },
+        {
+          "k": 6,
+          "text": "(B) Ellen wanted to get a strawberry smoothie in the cafe, but it was sold out."
+        },
+        {
+          "k": 7,
+          "text": "So she bought a yogurt smoothie instead."
+        },
+        {
+          "k": 8,
+          "text": "The cafe was not very busy for a Saturday afternoon, and Ellen settled at a large table to work on her assignment."
+        },
+        {
+          "k": 9,
+          "text": "However, after a while, a group of students came in, and there weren’t any large tables left."
+        },
+        {
+          "k": 10,
+          "text": "One of them came over to Ellen’s table and politely asked, “Could (b) you possibly move to that smaller table?”"
+        },
+        {
+          "k": 11,
+          "text": "Ellen replied, “It’s okay."
+        },
+        {
+          "k": 12,
+          "text": "I was just leaving anyway.”"
+        },
+        {
+          "k": 13,
+          "text": "She hurriedly gathered her assignment leaving the shoe bag behind under the table."
+        },
+        {
+          "k": 14,
+          "text": "(C) Upon arrival at the shopping center, her mother inquired, “Ellen, have you decided what to buy for his birthday present?”"
+        },
+        {
+          "k": 15,
+          "text": "She quickly replied, “(c) I would like to buy him a pair of soccer shoes.”"
+        },
+        {
+          "k": 16,
+          "text": "Ellen knew that her father had joined the morning soccer club recently and needed some new soccer shoes."
+        },
+        {
+          "k": 17,
+          "text": "She entered a shoe store and selected a pair of red soccer shoes."
+        },
+        {
+          "k": 18,
+          "text": "After buying the present, she told her mother, “Mom, now, I’m going to do my assignment in the cafe while you are shopping.”"
+        },
+        {
+          "k": 19,
+          "text": "(D) “It must be in the cafe,” Ellen suddenly exclaimed when (d) she realized the gift for her father was missing upon returning home."
+        },
+        {
+          "k": 20,
+          "text": "She felt so disheartened, worrying it would be impossible to find it."
+        },
+        {
+          "k": 21,
+          "text": "“Why don’t you call the cafe?” suggested her mother."
+        },
+        {
+          "k": 22,
+          "text": "When she phoned the cafe and asked about the shoe bag, the manager said that she would check and let her know."
+        },
+        {
+          "k": 23,
+          "text": "After a few minutes, she called back and told Ellen that (e) she had just discovered it."
+        },
+        {
+          "k": 24,
+          "text": "Ellen was so pleased that the birthday gift had been found."
+        }
+      ],
+      "choices": [
+        "Ellen은 끝내야 할 영어 과제가 있었다.",
+        "카페에서는 요거트 스무디를 팔지 않았다.",
+        "한 무리의 학생들이 카페에 들어왔다.",
+        "Ellen의 아버지는 최근에 아침 축구 클럽에 가입했다.",
+        "Ellen은 카페에 전화를 걸었다."
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          7,
+          8
+        ],
+        "quote": "So she bought a yogurt smoothie instead.",
+        "reasoning": "[7]에서 품절된 것은 strawberry smoothie 이고, [8]에서 Ellen은 그 대신(instead) yogurt smoothie 를 샀다. 카페가 요거트 스무디를 팔았기 때문에 살 수 있었으므로 「팔지 않았다」는 성립하지 않는다."
+      },
+      "design_intent": "선지 ②는 [7]~[8]의 품절 대상(strawberry smoothie)과 대체 구매 대상(yogurt smoothie)을 뒤섞었다. 원문에 sold out 이라는 「팔지 못함」 표현과 yogurt smoothie 가 연달아 나와, 품절된 것이 어느 스무디였는지 대상을 확인하지 않으면 요거트 스무디가 없었다고 읽히도록 짜였다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(A) 단락 [2] 'I have an English essay assignment I need to finish.' 와 대응한다. English essay assignment → 영어 과제, need to finish → 끝내야 할로 화자 Ellen까지 일치하는 참 진술이다."
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "근거 [8]의 'she bought a yogurt smoothie instead' 는 선지의 「요거트 스무디」와 대응하는데, 원문에서 요거트 스무디는 Ellen이 실제로 산(bought) 음료다. 선지는 [7]의 'it was sold out'(품절)을 strawberry smoothie 가 아닌 yogurt smoothie 에 붙여 「팔지 않았다」로 대상을 바꿨다.",
+          "confirmed_at": {
+            "note": "원장 결함(발문 칸에 (A) 표지와 선지① 문장이 섞여 들어옴 · 모든 선지 근거가 1번 문장으로 적힘)을 확인했다. 발문 실질은 「윗글에 관한 내용으로 적절하지 않은 것은?」이고 선지 다섯은 온전하다. 선지별 근거를 [2]·[7]~[8]·[10]·[17]·[22]~[23]으로 각각 다시 지정했다.",
+            "sentence_index": [
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(B) 단락 [10] 'after a while, a group of students came in' 과 대응한다. a group of students → 한 무리의 학생들, came in → 카페에 들어왔다로 참 진술이다."
+        },
+        {
+          "n": 4,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(C) 단락 [17] 'Ellen knew that her father had joined the morning soccer club recently' 와 대응한다. joined → 가입했다, the morning soccer club → 아침 축구 클럽, recently → 최근에로 참 진술이다."
+        },
+        {
+          "n": 5,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(D) 단락 [23] 'When she phoned the cafe and asked about the shoe bag' 과 대응한다. [22]에서 어머니가 'Why don’t you call the cafe?' 라고 권했고 she 는 Ellen이므로 Ellen이 카페에 전화를 걸었다는 참 진술이다."
+        }
+      ]
+    }
+  ]
+}

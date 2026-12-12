@@ -1,0 +1,20 @@
+{
+  "exam": "M2506",
+  "mode": "light (judge-brief2 + 21:40 update: delivery not scored; pass = 0 fail reasons; condition-branch endings count)",
+  "sampled": ["M2506#25", "M2506#33", "M2506#42"],
+  "scores": {
+    "M2506#25": {"type": "R-CHART", "deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "두 값 크기 비교 → 쪼개서 하나씩, 끝 = takeaway.line. 값 41/30/44 locus 와 일치. 오답 1 의 '출제자는 왜 맞는 선지를 앞에 뒀을까? // 먼저 의심하게 해서' 는 근거 없는 추측(실패 아님, 다듬기 권장)."},
+    "M2506#33": {"type": "R-BLANK", "deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "방향부터 → 예들을 묶어 올리기, 끝 = takeaway.line(조건 없음). open '무엇이 무엇에 힘을 주는지, 화살표' 가 정답 술어(affect) 쪽을 약하게 시사 — 경계선, 실패로 세지 않음."},
+    "M2506#42": {"type": "X-VOCAB (fit 조건 밖)", "deliver": null, "transfer": 3, "steps": "n", "screen_words": "y", "leak": 0, "fact_errors": 0,
+      "auto_fail": ["조건 갈래 끝맺음이 core+' '+but 가 아니라 takeaway.line", "걸음 순서가 say 순서와 다름(결론 방향 대기[3] → 늘림 줄임 정하기[0])"],
+      "notes": "근거 문장 4·6·7 인용 정확. '나머지 밑줄은 다 달라진다는 흐름을 받쳐요' 는 (a)(c) 에 대해 다소 과장. open '글이 원칙에 대해 뭐라고 하는지' 는 근거 쪽을 약하게 가리킴(실패 아님)."}
+  },
+  "means": {"deliver": null, "transfer": 3.67},
+  "pass": false,
+  "failing_fragments": [
+    {"id": "M2506#42", "fragment": "transform.cues[3] (answer)", "quote": "장문 속 낱말 하나가 반대 방향으로 바뀌었다. 앞뒤로 방향을 정하고 뒤 문장으로 다시 확인한다.", "reason": "조건 밖 문항인데 끝이 takeaway.line", "fix": "끝 문장을 '장문 속 낱말 하나가 반대 방향으로 바뀌었다. 밑줄 낱말이 비유나 큰 말로 쓰였으면, 비유를 풀어 본뜻의 방향으로 가른다.'(core+' '+but)로 교체 — 단 이 문항 조건(결론과 닿음)과 ledger but 가 맞지 않으니 fit 조건·ledger branch 정합도 확인"},
+    {"id": "M2506#42", "fragment": "transform.cues[0], cues[2]", "quote": "결론 방향 대기. … / 늘림 줄임 정하기. (e) 가 같은 쪽인지 봐요.", "reason": "걸음이 ledger say 순서(늘림 줄임 정하기 → 결론 방향 대기)와 거꾸로", "fix": "늘림 줄임 정하기 걸음을 먼저(4·6 근거로 방향), 결론 방향 대기를 (e) 판정 걸음으로 뒤에 배치"}
+  ]
+}

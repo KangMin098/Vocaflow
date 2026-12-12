@@ -1,0 +1,301 @@
+{
+  "id": "grammar-03",
+  "version": 1,
+  "typeId": "R-GRAMMAR",
+  "title": "어법 — 앞 구조가 동사의 꼴을 정한다",
+  "items": [
+    {
+      "id": "M2606#29",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "M2206#29",
+      "role": "study",
+      "analysisVersion": 3
+    },
+    {
+      "id": "M2309#29",
+      "role": "transfer",
+      "analysisVersion": 6,
+      "src": "M2606#29"
+    }
+  ],
+  "selection": "두 공부 문항 모두 정답 밑줄이 동사 원형 · 3인칭 단수처럼 정동사 꼴로 서 있지만, 그 앞의 구조가 그 자리를 to 부정사 자리로 정해 둔다. M2606#29 는 가목적어 it 과 의미상 주어 for us 가 뒤 자리를 진목적어 to 부정사로 정하고, M2206#29 는 and 가 멀리 떨어진 앞 항 to see 와 같은 자격을 요구한다. 판정은 둘 다 밑줄 앞의 구조 표지를 찾아 그 표지가 요구하는 꼴과 맞대는 것이다. 전이 M2309#29 는 정동사 앞 덩어리가 주어 자리라 동사 원형이 설 수 없는 경우다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "밑줄 앞의 구조 표지(가목적어 · and 같은 연결)가 그 자리에 요구하는 동사 꼴을 정하고, 밑줄의 꼴과 맞댄다",
+      "밑줄 동사를 바로 앞 낱말과만 이어 읽어 뜻이 통하는지 본다",
+      "동사 원형이 보이면 사역동사 뒤라고 여기고 맞다고 본다"
+    ],
+    "accept": 0,
+    "why": "동사의 꼴은 바로 옆 낱말이 아니라 그 자리를 정한 앞 구조가 결정합니다. 가목적어 it 이나 and 의 앞 항처럼 자리를 정한 표지를 먼저 찾아야 합니다."
+  },
+  "scene": {
+    "ask": "자리를 정한 구조",
+    "past": "앞 구조",
+    "twist": "어긋난 꼴"
+  },
+  "roleLabels": {
+    "claim": "결론",
+    "example": "예시",
+    "support": "뒷받침",
+    "form": "밑줄 자리",
+    "context": "맥락"
+  },
+  "underlines": {
+    "M2606#29": [
+      0,
+      2,
+      5,
+      7,
+      8
+    ],
+    "M2206#29": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "M2309#29": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ]
+  },
+  "itemNotes": {
+    "M2606#29": {
+      "roles": [
+        "claim",
+        "example",
+        "support",
+        "support",
+        "support",
+        "support",
+        "claim",
+        "support",
+        "support"
+      ],
+      "evidence": [
+        5
+      ],
+      "frame": "가목적어 it + 형용사 + for 의미상 주어 → to 부정사",
+      "lureSpots": {
+        "1": [
+          0
+        ],
+        "2": [
+          2
+        ],
+        "4": [
+          7
+        ],
+        "5": [
+          8
+        ]
+      },
+      "lureHow": {
+        "1": "수일치 — 주어는 복수 Changes 이고 in the degree of closeness 는 전치사구라 are 가 맞다",
+        "2": "보어 자리 — make + 목적어 + 보어 구조에서 보어는 형용사라 real 이 맞다",
+        "4": "분사 후치수식 — settings 는 떨어뜨려진 쪽이라 과거분사 distanced 가 맞다",
+        "5": "태 — 폭력은 떼어지는 쪽이라 be + 과거분사 removed 가 맞다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "make it easier for us",
+            "to": "가목적어 it",
+            "k": "구조"
+          },
+          {
+            "from": "perceive",
+            "to": "to perceive",
+            "k": "형태"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "Changes ... are",
+              "to": "are 유지",
+              "k": "수일치",
+              "kind": "가까운 명사 유인",
+              "keep": "closeness"
+            }
+          ],
+          "2": [
+            {
+              "from": "more real",
+              "to": "real 유지",
+              "k": "보어",
+              "kind": "부사 자리 오인",
+              "keep": "making"
+            }
+          ],
+          "4": [
+            {
+              "from": "settings safely distanced",
+              "to": "distanced 유지",
+              "k": "분사",
+              "kind": "정동사 오인",
+              "keep": "settings"
+            }
+          ],
+          "5": [
+            {
+              "from": "it is removed",
+              "to": "removed 유지",
+              "k": "태",
+              "kind": "능동 오인",
+              "keep": "it is"
+            }
+          ]
+        }
+      },
+      "cue": "make it easier for us 는 it 이 가목적어라서 뒤의 진짜 목적어 자리에 to 부정사가 와야 한다"
+    },
+    "M2206#29": {
+      "roles": [
+        "claim",
+        "support",
+        "example",
+        "example",
+        "example",
+        "claim"
+      ],
+      "evidence": [
+        5
+      ],
+      "frame": "and 병렬 — 앞 항 to see 와 같은 자격 → (to) discover",
+      "lureSpots": {
+        "1": [
+          1
+        ],
+        "2": [
+          2
+        ],
+        "3": [
+          3
+        ],
+        "4": [
+          4
+        ]
+      },
+      "lureHow": {
+        "1": "대명사 수 일치 — 소유격이 받는 말은 복수 humans 라 their 가 맞다",
+        "2": "주어-동사 수 일치 — 동격구를 걷으면 주어는 단수 Stonehenge 라 is 가 맞다",
+        "3": "관계부사 — 뒤가 완전한 절이고 선행사가 장소라 where 가 맞다",
+        "4": "태 — 돌은 쓰이는 쪽이라 수동 have been used 가 맞다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "to see behind immediate appearances",
+            "to": "and 앞 항",
+            "k": "병렬"
+          },
+          {
+            "from": "discovers",
+            "to": "discover",
+            "k": "형태"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "gave humans their",
+              "to": "its",
+              "k": "대명사",
+              "kind": "대명사 수 일치",
+              "keep": "humans"
+            }
+          ],
+          "2": [
+            {
+              "from": "Stonehenge ... is",
+              "to": "are",
+              "k": "수 일치",
+              "kind": "주어-동사 수 일치",
+              "keep": "stones"
+            }
+          ],
+          "3": [
+            {
+              "from": "where the sun rises",
+              "to": "which",
+              "k": "관계사",
+              "kind": "관계부사",
+              "keep": "the spots"
+            }
+          ],
+          "4": [
+            {
+              "from": "have been used",
+              "to": "used",
+              "k": "태",
+              "kind": "수동태",
+              "keep": "may even have"
+            }
+          ]
+        }
+      },
+      "cue": "and 앞 항이 ability 를 꾸미는 to see 이므로, 뒤 항도 같은 자격의 원형이어야 한다"
+    },
+    "M2309#29": {
+      "roles": [
+        "claim",
+        "form",
+        "form",
+        "form",
+        "form",
+        "context",
+        "context",
+        "form"
+      ],
+      "evidence": [
+        2
+      ],
+      "support": [
+        1,
+        3
+      ],
+      "frame": "정동사 requires 앞 덩어리 전체가 주어 — 동사원형은 주어가 못 된다",
+      "cue": "requires 가 이 문장의 정동사라, 그 앞 Learn 으로 시작한 덩어리는 주어 자리인데 동사원형으로 서 있다"
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 문항 모두 정답 밑줄은 정동사 꼴로 서 있었지만, 앞 구조가 그 자리를 to 부정사 자리로 정해 두었다",
+      "두 문항 모두 밑줄 바로 앞 낱말만 보면 뜻이 통해 버렸다",
+      "오답 넷은 수 일치 · 보어 자리 · 관계부사처럼 따져 보면 구조상 맞는 자리였다"
+    ],
+    "different": [
+      "한 문항은 가목적어 it 과 의미상 주어가 뒤 자리를 진목적어로 정했다",
+      "다른 문항은 and 가 멀리 떨어진 앞 항과 같은 자격을 요구했다",
+      "한 문항의 덫은 사역동사 make 뒤 원형이라는 익숙한 규칙이었고, 다른 문항의 덫은 and 바로 앞 명사에 수를 맞춘 동사였다"
+    ],
+    "marks": [
+      {
+        "item": "M2606#29",
+        "at": 5,
+        "note": "가목적어 뒤 진목적어 자리"
+      },
+      {
+        "item": "M2206#29",
+        "at": 5,
+        "note": "and 가 잇는 두 항"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "밑줄 동사의 꼴은 그 자리를 정한 앞 구조가 결정한다. 가목적어 it 뒤 진목적어 자리는 to 부정사, 병렬 and 뒤는 앞 항과 같은 꼴이다.",
+    "condition": "밑줄 앞에 가목적어 it, 등위접속사 and · or, 의미상 주어 for 같은 구조 표지가 있을 때",
+    "shortcut": "밑줄 앞에서 it · and · for 를 찾아, 그 표지가 요구하는 꼴을 먼저 적는다",
+    "breaks": "사역동사 뒤 원형처럼 익숙한 규칙과 겉모습이 같을 때, and 의 앞 항이 몇 줄 앞에 떨어져 있을 때",
+    "fallback": "and 가 있으면 앞 항을 거슬러 찾아 같은 자격인지 맞대고, it 이 목적어 자리에 있으면 그 it 이 받는 진짜 목적어 자리를 찾는다"
+  }
+}

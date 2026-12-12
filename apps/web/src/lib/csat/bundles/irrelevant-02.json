@@ -1,0 +1,373 @@
+{
+  "id": "irrelevant-02",
+  "version": 1,
+  "typeId": "R-IRRELEVANT",
+  "title": "무관한 문장 — 지시어와 술어가 건너뛰는 자리",
+  "items": [
+    {
+      "id": "2025#35",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "M2606#35",
+      "role": "study",
+      "analysisVersion": 5
+    },
+    {
+      "id": "2024#35",
+      "role": "transfer",
+      "analysisVersion": 4,
+      "src": "2025#35"
+    }
+  ],
+  "selection": "두 공부 문항은 같은 관계(끼어든 문장이 화제 낱말을 쥐고 있지만, 빼면 뒤 문장이 앞에 바로 닿는다)를 쓰지만 단서가 다르다. 2025#35 는 끝 문장의 it 이 숙박 문장을 건너뛰어 자동차를 받는 지시 고리다. M2606#35 는 빙하가 줄어든다는 술어 사슬 속에 학교 과제라는 다른 술어가 끼어 있는 내용 고리다. 전이 2024#35 는 같은 운전 비유가 끼어든 문장을 건너뛰어 이어지는 글이다. 세 문항 모두 irrelevant-01 에 쓰이지 않았다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "화제 낱말이 가장 적게 든 문장을 고른다",
+      "문장마다 지시어가 받는 말과 술어의 방향을 이어, 빼야 앞뒤가 바로 붙는 문장을 고른다",
+      "글에서 가장 구체적인 예시 문장을 고른다"
+    ],
+    "accept": 1,
+    "why": "끼어든 문장은 대개 화제 낱말을 그대로 씁니다. 흐름은 지시어가 무엇을 받는지, 술어가 같은 쪽을 말하는지로 이어지고, 그 고리를 끊는 문장이 빠질 자리입니다."
+  },
+  "scene": {
+    "ask": "화제 줄기",
+    "past": "이어진 흐름",
+    "twist": "끼어든 곳"
+  },
+  "roleLabels": {
+    "topic": "화제 제시",
+    "cause": "원인",
+    "effect": "결과",
+    "concession": "양보",
+    "preview": "예고",
+    "support": "뒷받침",
+    "contrast": "대비",
+    "off": "끼어든 문장",
+    "conclusion": "결론",
+    "claim": "주장",
+    "history": "내력",
+    "advantage": "장점",
+    "trend": "추세",
+    "evidence": "근거",
+    "irrelevant": "끼어든 문장",
+    "example": "사례"
+  },
+  "itemNotes": {
+    "2025#35": {
+      "roles": [
+        "topic",
+        "topic",
+        "claim",
+        "history",
+        "advantage",
+        "off",
+        "conclusion"
+      ],
+      "evidence": [
+        6
+      ],
+      "support": [
+        4
+      ],
+      "lureSpots": {
+        "1": [
+          2
+        ],
+        "2": [
+          3
+        ],
+        "3": [
+          4
+        ],
+        "5": [
+          6
+        ]
+      },
+      "lureHow": {
+        "1": "자동차가 스포츠 관광 전반에 영향을 줬다는 총론 문장이라 흐름의 출발이다",
+        "2": "자동차가 대중 교통수단이 된 때를 말해 앞의 자동차 이야기와 이어진다",
+        "3": "자동차의 장점을 늘어놓아 뒤 문장의 결과로 이어진다",
+        "5": "As a result 와 it 이 자동차를 받아 결론을 맺는다"
+      },
+      "frame": "마지막 문장의 it 이 숙박 문장을 건너뛰어 자동차를 받는다",
+      "pairs": {
+        "answer": [
+          {
+            "from": "As a result, it was invaluable",
+            "to": "it = 자동차",
+            "k": "뒤 고리"
+          },
+          {
+            "from": "reasonably priced, good quality accommodation",
+            "to": "숙박 · 식당 — 화제가 바뀜",
+            "k": "끼어든 문장"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "the car",
+              "to": "자동차 총론",
+              "k": "화제",
+              "kind": "참 흐름",
+              "keep": "자동차"
+            }
+          ],
+          "2": [
+            {
+              "from": "a mass form of transport",
+              "to": "대중화 시기",
+              "k": "시간",
+              "kind": "참 흐름",
+              "keep": "자동차"
+            }
+          ],
+          "3": [
+            {
+              "from": "the additional advantages",
+              "to": "자동차 장점",
+              "k": "열거",
+              "kind": "참 흐름",
+              "keep": "자동차"
+            }
+          ],
+          "5": [
+            {
+              "from": "As a result",
+              "to": "결론",
+              "k": "마무리",
+              "kind": "참 흐름",
+              "keep": "it"
+            }
+          ]
+        }
+      },
+      "cue": "결론 문장의 it 이 사람과 장비를 실어 나른 것이라 하니, 숙박 문장을 건너뛰어 자동차를 받는다"
+    },
+    "M2606#35": {
+      "roles": [
+        "claim",
+        "support",
+        "trend",
+        "evidence",
+        "evidence",
+        "off",
+        "conclusion"
+      ],
+      "evidence": [
+        5
+      ],
+      "frame": "영구성 정의 → 녹는 추세 → 기록 증거 → 위성 증거 → 전망",
+      "lureSpots": {
+        "1": [
+          2
+        ],
+        "2": [
+          3
+        ],
+        "3": [
+          4
+        ],
+        "5": [
+          6
+        ]
+      },
+      "lureHow": {
+        "1": "정의에서 온난화로 화제가 바뀐 듯 보이지만, 앞 문장이 이미 녹음과 상쇄를 꺼내 두었다",
+        "2": "역사 기록 이야기가 문화사처럼 보이지만, This 가 앞의 빨라지는 녹음을 받는 첫 증거다",
+        "3": "새 관측 수단과 지명이 나와 벗어난 듯 보이지만, 감소 증거를 하나 더 보탠다",
+        "5": "미래 예측이라 성격이 달라 보이지만, 현재 온난화 추세를 받아 사슬을 맺는 전망이다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "have become a popular subject",
+            "to": "흐름 밖 문장",
+            "k": "흐름",
+            "hook": "rocks and minerals",
+            "link": "줄어드는 추세와 무관한 학교 과제"
+          },
+          {
+            "from": "the present warming trend",
+            "to": "③ 뒤 증거 사슬을 바로 이어받음",
+            "k": "연결",
+            "hook": "warming",
+            "link": "warming climate"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "to offset melting",
+              "to": "화제 전환",
+              "k": "연결",
+              "kind": "앞 고리 놓침",
+              "keep": "melting"
+            }
+          ],
+          "2": [
+            {
+              "from": "This has been documented",
+              "to": "문화사 서술",
+              "k": "지시",
+              "kind": "지시 고리 놓침",
+              "keep": "Alps"
+            }
+          ],
+          "3": [
+            {
+              "from": "dramatic reduction",
+              "to": "다른 화제",
+              "k": "연결",
+              "kind": "증거 고리 놓침",
+              "keep": "satellite images"
+            }
+          ],
+          "5": [
+            {
+              "from": "the present warming trend",
+              "to": "성격 다른 문장",
+              "k": "연결",
+              "kind": "결론 고리 놓침",
+              "keep": "disappear"
+            }
+          ]
+        }
+      },
+      "cue": "빙하가 줄어드는 증거 사슬 한가운데에 popular subject of science projects 라는 학교 과제 이야기가 끼어 있다"
+    },
+    "2024#35": {
+      "roles": [
+        "claim",
+        "claim",
+        "support",
+        "support",
+        "irrelevant",
+        "support",
+        "example"
+      ],
+      "evidence": [
+        5
+      ],
+      "support": [
+        3
+      ],
+      "frame": "느린 판단 → 앞서가는 입 → 필러, 한 방향의 운전 비유",
+      "lureSpots": {
+        "1": [
+          2
+        ],
+        "2": [
+          3
+        ],
+        "4": [
+          5
+        ],
+        "5": [
+          6
+        ]
+      },
+      "lureHow": {
+        "1": "Although 양보절이 통념을 세웠다 꺾어, 주절은 빨리 말하기가 위험하다는 주장을 받친다",
+        "2": "갈림길 비유는 머리가 예리하지 않다는 말을 뇌의 실제 동작으로 푼 세부다",
+        "4": "길 안내 비유는 앞의 갈림길 · 공회전에서 이어져, 그 결과인 필러를 정의한다",
+        "5": "감탄사 나열은 앞에서 정의한 필러의 실물을 보여 준다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "sits idling for a couple",
+            "to": "판단이 늦다",
+            "k": "앞 고리",
+            "link": "운전 비유"
+          },
+          {
+            "from": "a verbal fender bender",
+            "to": "입이 앞서 필러가 나온다",
+            "k": "뒤 고리",
+            "link": "운전 비유"
+          },
+          {
+            "from": "helps you speak faster",
+            "to": "좋은 판단 → 빨리 말하기",
+            "k": "끼어든 문장",
+            "link": "방향 반대"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "they just aren’t",
+              "to": "주장과 어긋남",
+              "k": "양보",
+              "kind": "그대로 이어짐",
+              "keep": "Although"
+            }
+          ],
+          "2": [
+            {
+              "from": "arrives at an intersection",
+              "to": "화제 이탈",
+              "k": "세부",
+              "kind": "그대로 이어짐",
+              "keep": "운전 낱말"
+            }
+          ],
+          "4": [
+            {
+              "from": "navigational instructions",
+              "to": "운전 이야기 계속",
+              "k": "비유 귀결",
+              "kind": "그대로 이어짐",
+              "keep": "비유"
+            }
+          ],
+          "5": [
+            {
+              "from": "nowhere to go",
+              "to": "결론 자리 예시",
+              "k": "실물",
+              "kind": "그대로 이어짐",
+              "keep": "filler"
+            }
+          ]
+        }
+      },
+      "cue": "공회전하던 뇌가 navigational instructions 를 멈추면 필러가 나오니, 판단 덕에 빨라진다는 말은 흐름을 거스른다"
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 글 모두 끼어든 문장은 화제 낱말(관광 성장, 빙하)을 그대로 썼다",
+      "끼어든 문장을 빼면 그 뒤 문장이 바로 앞 문장에 붙어 흐름이 이어졌다",
+      "오답 문장들은 화제에서 조금 벗어나 보여도 앞뒤 고리를 하나씩 쥐고 있었다"
+    ],
+    "different": [
+      "자동차 글은 끝 문장의 it 이 숙박 문장을 건너뛰어 자동차를 받는 지시 고리로 갈렸다",
+      "빙하 글은 지시어 대신 녹는다 · 줄었다 · 사라진다는 술어가 줄을 섰고, 학교 과제 문장만 술어가 달랐다",
+      "자동차 글의 함정은 자동차 역사를 다룬 문장이었고, 빙하 글의 함정은 기록 · 사진이라는 구체 증거 문장이었다"
+    ],
+    "marks": [
+      {
+        "item": "2025#35",
+        "at": 6,
+        "note": "it — 숙박을 건너뛰어 자동차로"
+      },
+      {
+        "item": "M2606#35",
+        "at": 5,
+        "note": "science projects — 술어가 다른 문장"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "문장마다 지시어가 받는 말과 술어가 말하는 방향을 이어 본다. 그 고리를 끊고, 빼면 앞뒤가 바로 붙는 문장이 빠질 문장이다.",
+    "condition": "끼어든 후보가 화제 낱말을 그대로 쓰고, 뒤 문장에 지시어나 같은 방향의 술어가 있을 때",
+    "shortcut": "뒤 문장 머리의 지시어가 무엇을 받는지 먼저 본다. 받는 말이 한 문장 건너에 있으면 그 사이 문장이 후보다",
+    "breaks": "지시어가 없거나 앞의 두 문장을 다 받을 수 있을 때, 앞뒤가 원래 느슨하게 나열된 글일 때",
+    "fallback": "문장마다 술어를 한 줄로 적어 방향(늘어남 · 줄어듦, 원인 · 결과)을 표시하고, 혼자 다른 방향이나 다른 관계를 말하는 문장을 뺀다"
+  }
+}

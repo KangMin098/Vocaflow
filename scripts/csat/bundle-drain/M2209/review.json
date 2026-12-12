@@ -1,0 +1,156 @@
+{
+  "exam": "M2209",
+  "sampled": [
+    "M2209#18",
+    "M2209#21",
+    "M2209#25",
+    "M2209#29",
+    "M2209#33",
+    "M2209#38"
+  ],
+  "full": true,
+  "delivery": {
+    "score": 12,
+    "of": 20,
+    "voice_floor": "수동 확인: 속말·되묻기(//)·반말/높임 섞기·출제자 호출 있음 — 기계 하한 미실행",
+    "notes": "모든 open 이 「…」 이랬죠? // 근데 → 여러분 → 봐 봐. // → 됐지? // 같은 틀로 반복되고 transform 끝 「그럼 선지에서 뭘 맞춘다? //」도 거의 전 문항 동일해 기계적이다. 짧은 떨어뜨림은 있으나 문항 고유 장면·「예를 들면」 장면이 드물다. #30·#45(fast)는 반말 비중이 높아 결이 다름."
+  },
+  "items": {
+    "M2209#18": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#19": {
+      "pass": false,
+      "problems": [
+        "판단 전 누설: open 「코트에 서자마자 몸이 먼저 굳어요」가 정답 앞 칸 anxious 를 먼저 말함"
+      ]
+    },
+    "M2209#20": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#21": {
+      "pass": false,
+      "problems": [
+        "판단 전 누설: open 「스위치를 켜는 게 아니라 끄는 쪽일 수도」가 정답 방향(협업 끊기)을 먼저 흘림",
+        "서수 위치: transform 「마지막 문장이 지도자의 일을…」"
+      ]
+    },
+    "M2209#22": {
+      "pass": false,
+      "problems": [
+        "판단 전 누설: open 「이 글의 자율은 공짜로 주어지지 않아요」가 정답 요지(자율↔책임)를 먼저 말함",
+        "서수 위치: 「마지막 문장이 이걸 못 박아요」"
+      ]
+    },
+    "M2209#23": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#24": {
+      "pass": false,
+      "problems": [
+        "판단 전 누설: open 「서비스가 늘수록 줄어드는 게 하나 있어요」가 정답 제목 Decreased…Cost 의 결론을 흘림"
+      ]
+    },
+    "M2209#25": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#26": {
+      "pass": false,
+      "problems": [
+        "서수 위치: 「마지막 문장으로 가요」"
+      ]
+    },
+    "M2209#27": {
+      "pass": false,
+      "problems": [
+        "서수 위치: 「Note 칸 첫 줄」"
+      ]
+    },
+    "M2209#28": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#29": {
+      "pass": false,
+      "problems": [
+        "판단 전 누설: open 속말이 「관계대명사 which」를 짚어 정답 자리 ③을 판단 전에 지목",
+        "noStamp 누락: 분석 오답 4개 모두 trap 비어 있는데 noStamp 미설정"
+      ]
+    },
+    "M2209#30": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#31": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#32": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#33": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#34": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#35": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#36": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#37": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#38": {
+      "pass": false,
+      "problems": [
+        "판단 전 누설: open 「재료를 고르기만 하던 시절이 오래 이어져요」가 삽입 위치가 뒤쪽임을 흘림(§4 ④)"
+      ]
+    },
+    "M2209#39": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#40": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#41": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#42": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#43": {
+      "pass": false,
+      "problems": [
+        "판단 전 누설: open 「(A)에서 Katie 는 Sally 가 온 줄도 몰라요」「고민이 먼저, 해답이 나중」이 단락 차례 결론을 흘림(§4 ④)"
+      ]
+    },
+    "M2209#44": {
+      "pass": true,
+      "problems": []
+    },
+    "M2209#45": {
+      "pass": false,
+      "problems": [
+        "서수 위치: 「첫 문장을 봐요」"
+      ]
+    }
+  },
+  "warnings_reviewed": []
+}

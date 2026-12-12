@@ -18,6 +18,7 @@ import { JudgmentShell, judgmentStyles as js } from './JudgmentShell'
 import { RefText } from './RefText'
 import { REVEAL_ERROR_TEXT, revealBinding, useReveal } from './useReveal'
 import s from './OrderTool.module.css'
+import { trapLabel } from '@/lib/csat/method/lure-names'
 
 const STATUS_TEXT: Record<LinkStatus, { sym: string; text: string }> = {
   closed: { sym: '✓', text: '이음매에서 닫힘' },
@@ -253,7 +254,7 @@ function OrderToolBody({ item, reveal }: JudgmentToolProps) {
                 <li key={n.n} data-reveal-choice={n.n}>
                   <div className={s.choiceHead}>
                     {n.n}. {n.label}
-                    {n.analysis.verdict === 'correct' ? ' — 해설의 정답' : n.analysis.trap ? ` — 함정: ${n.analysis.trap}` : ''}
+                    {n.analysis.verdict === 'correct' ? ' — 해설의 정답' : n.analysis.trap ? ` — 함정: ${trapLabel(n.analysis.trap)}` : ''}
                   </div>
                   {n.extra.length > 0 && <div className={js.note}>이 선지에만 있는 이음매: {n.extra.map(([a, b]) => `${PARA_LABEL[a]} → ${PARA_LABEL[b]}`).join(', ')}</div>}
                   {n.analysis.verdict === 'correct' ? (

@@ -1,0 +1,428 @@
+{
+ "exam": "M1809",
+ "crew": "B",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "M1809#18": {
+   "steps": [
+    { "see": "첫 문장의 introduce our ... training program과 수신인 Dear Teachers", "judge": "회사가 교사에게 새 프로그램을 소개하는 편지다", "k": [0], "essential": true },
+    { "see": "마지막 문장 웹사이트 방문 권유", "judge": "정보 제공이 아니라 수강 유도(홍보)로 끝난다", "k": [5], "essential": true }
+   ],
+   "answer_relation": "프로그램 소개·장점·웹사이트 안내를 묶어 '강좌 홍보'라는 행위로 올렸다.",
+   "decisive_marker": "pleased to introduce",
+   "lures": {
+    "1": { "why": "CPR의 효과(k4)는 장점 서술일 뿐 요령 설명이 없다 — 세부를 목적으로 올림", "k": [4] },
+    "3": { "why": "일정은 학교 사정에 맞춘다는 편의(k2)일 뿐 공지된 일정이 없다 — 한 낱말(schedule)만 끌어옴", "k": [2] },
+    "4": { "why": "강사가 아닌 수강자(교사)를 대상으로 한다 — 대상 역할을 뒤바꿈", "k": [0, 2] },
+    "5": { "why": "아직 수강 전 소개 글이라 만족도 조사가 성립하지 않는다 — 시점이 어긋남", "k": [0] }
+   },
+   "hard": ""
+  },
+  "M1809#19": {
+   "steps": [
+    { "see": "앞부분 anxious, 선생님이 화낼까 걱정, 장난감을 못 찾음", "judge": "처음 심경은 걱정·불안", "k": [2, 3, 6], "essential": true },
+    { "see": "끝 문장 calm and comforted", "judge": "장난감을 되찾고 안도", "k": [17], "essential": true }
+   ],
+   "answer_relation": "anxious와 calm and comforted를 동의어 worried, relieved로 바꿨다.",
+   "decisive_marker": "anxious / calm and comforted",
+   "lures": {
+    "1": { "why": "처음이 흥분이 아니라 불안, 끝이 혼란이 아니라 안정 — 양쪽 다 반대", "k": [2, 17] },
+    "2": { "why": "질투할 상대가 없다 — 앞 감정의 원인(분실)과 무관한 감정을 얹음", "k": [2] },
+    "4": { "why": "방향이 거꾸로(기쁨→스트레스)", "k": [2, 17] },
+    "5": { "why": "방향이 거꾸로(기쁨→속상함)", "k": [2, 17] }
+   },
+   "hard": ""
+  },
+  "M1809#20": {
+   "steps": [
+    { "see": "칭찬을 칠판 긁는 소리에 비유, 끊기 어려운 습관이라고 함", "judge": "필자는 칭찬을 부정적으로 본다", "k": [0, 2], "essential": true },
+    { "see": "time to rethink, 아이들에게 필요한 건 무조건적 지지이며 칭찬의 반대", "judge": "칭찬을 멈추라는 주장", "k": [5, 6, 7], "essential": true }
+   ],
+   "answer_relation": "stop praising·rethink를 당위 문장 '칭찬 습관을 그만두어야 한다'로 옮겼다.",
+   "decisive_marker": "it's time to rethink",
+   "lures": {
+    "2": { "why": "눈높이 조언은 지문 소재에 없는 상식적 양육론을 끌어옴", "k": [6] },
+    "3": { "why": "무조건적 지지는 필자가 필요하다고 한 것 — 극성을 뒤집음", "k": [6] },
+    "4": { "why": "아이가 '잘 칭찬했네'라 말하는 장면(k1)을 교육 목표로 오해 — 비꼬는 비유를 요지로 올림", "k": [1] },
+    "5": { "why": "감정 표현 교육은 옆 화제 — 지문은 어른의 칭찬 습관을 다룸", "k": [3] }
+   },
+   "hard": "k1의 비꼬는 상상과 k6의 unconditional support가 오답(3·4) 재료가 되어 극성 판단이 필요"
+  },
+  "M1809#21": {
+   "steps": [
+    { "see": "k2~4: 우월한 비교 대상만 있을 때도 자기고양이 가능한가 — Yes", "judge": "글의 초점은 상향 상황의 자기고양", "k": [2, 3, 4], "essential": true },
+    { "see": "k6 reflection: 타인의 성취와 연결해 자신을 높임, k7 친구 골 사례", "judge": "타인 성취와의 연합으로 긍정 자아 유지", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "reflection의 정의(association with others' accomplishments)와 maintain favorable self-views를 결합해 일반 진술로 바꿨다.",
+   "decisive_marker": "by association",
+   "lures": {
+    "1": { "why": "객관적 평가는 지문의 '유리한 자기관(favorable)'과 반대 방향", "k": [5] },
+    "2": { "why": "사례(k7)의 축하 장면을 당위적 처세로 바꿈 — 예시를 요지로 올림", "k": [7] },
+    "3": { "why": "하향 비교는 오히려 기분을 좋게 한다(k0); 자기발전 평가는 없음", "k": [0] },
+    "4": { "why": "상향 비교 회피 경향은 지문에 없는 단정 — 지문은 상향 상황에서도 전략을 바꾼다고 함", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M1809#22": {
+   "steps": [
+    { "see": "k0~3 통념: 통찰엔 경험 불필요, 자유롭게", "judge": "반박될 통념 제시", "k": [2, 3], "essential": false },
+    { "see": "Nevertheless + insight is ... ordinary analytical thinking", "judge": "필자 입장: 통찰은 분석적 사고의 산물", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "Nevertheless 뒤 주장을 '통찰을 얻는 데 분석적 사고의 중요성'이라는 명사구로 바꿨다.",
+   "decisive_marker": "Nevertheless",
+   "lures": {
+    "1": { "why": "경험의 단점은 반박되는 통념 쪽(k3) 주장", "k": [3] },
+    "3": { "why": "통찰이 새 관점을 만든다는 방향이 거꾸로 — 지문은 새 정보가 관점을 바꿔 통찰을 낳는다(k6)", "k": [6] },
+    "4": { "why": "통찰과 분석적 사고를 분리하라는 것은 지문 결론의 반대", "k": [4] },
+    "5": { "why": "경험에서 깊은 지식 얻기의 어려움은 지문 소재에 없는 서술", "k": [2] }
+   },
+   "hard": ""
+  },
+  "M1809#23": {
+   "steps": [
+    { "see": "k0~3 정부가 기업의 정보 제공을 의무화", "judge": "주제는 정보 공개 규제", "k": [0, 3], "essential": true },
+    { "see": "Enron 장부 조작 후 신뢰성 높이는 새 규제", "judge": "목적은 시장 정보의 신뢰성 확보", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "의무 보고(provide information)와 reliability 향상을 '진실 공개: 시장 신뢰성 추진'으로 비유적으로 압축했다.",
+   "decisive_marker": "reliability",
+   "lures": {
+    "1": { "why": "수익성 위한 재무 조언 — profitability 낱말만 끌어옴(k5는 부풀린 수익)", "k": [5] },
+    "2": { "why": "새 사업 기회는 지문 소재에 없는 서술", "k": [6] },
+    "3": { "why": "윤리적 투자는 투자자 쪽 행위로 초점 이동 — 지문은 기업 공시 규제", "k": [3] },
+    "5": { "why": "부풀린 수치(Enron)는 실패 사례일 뿐 투자 원동력이라 하지 않음 — 예시를 요지로 올림", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M1809#24": {
+   "steps": [
+    { "see": "선지 ③ 한국: 자동차 산업 최소이면서 기타 산업 최대라는 이중 진술", "judge": "도표 수치 대조가 필요한 선지", "k": [3], "essential": true },
+    { "see": "도표 데이터 없음", "judge": "정답 정보로 ③을 불일치로 확정(수치 대조 불가)", "k": [3], "essential": true }
+   ],
+   "answer_relation": "도표 순위(한국의 자동차 산업 수치)를 '최소'로 뒤바꾼 진술로 추정 — 도표 없이 검증 불가.",
+   "decisive_marker": "",
+   "lures": {
+    "1": { "why": "도표 데이터 없음 — 대조 불가", "k": [1] },
+    "2": { "why": "도표 데이터 없음 — 대조 불가", "k": [2] },
+    "4": { "why": "도표 데이터 없음 — 대조 불가", "k": [4] },
+    "5": { "why": "도표 데이터 없음 — 대조 불가", "k": [5] }
+   },
+   "hard": "도표 데이터가 입력에 없어 수치 대조로 풀 수 없음"
+  },
+  "M1809#25": {
+   "steps": [
+    { "see": "선지 ④ '제2차 세계 대전 이전'", "judge": "시점 확인 필요", "k": [5], "essential": true },
+    { "see": "Shortly after World War II", "judge": "이전이 아니라 직후 — 불일치", "k": [5], "essential": true }
+   ],
+   "answer_relation": "after를 '이전'으로 뒤집었다.",
+   "decisive_marker": "Shortly after",
+   "lures": {
+    "1": { "why": "k0와 일치", "k": [0] },
+    "2": { "why": "k2 light brown background와 일치", "k": [2] },
+    "3": { "why": "k3 about 38 centimeters와 일치", "k": [3] },
+    "5": { "why": "k6 top of its food chain과 일치", "k": [6] }
+   },
+   "hard": ""
+  },
+  "M1809#26": {
+   "steps": [
+    { "see": "선지 ③ 현금 기부", "judge": "기부 품목 항목 확인", "k": [2], "essential": true },
+    { "see": "No cash donations will be accepted", "judge": "현금 불가 — 불일치", "k": [2], "essential": true }
+   ],
+   "answer_relation": "No cash ... accepted의 부정을 긍정으로 뒤집었다.",
+   "decisive_marker": "No cash",
+   "lures": {
+    "1": { "why": "k0 to help local students와 일치", "k": [0] },
+    "2": { "why": "k2 품목 목록과 일치", "k": [2] },
+    "4": { "why": "k3 Put all items into a box와 일치", "k": [3] },
+    "5": { "why": "k5 From September 18과 일치", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M1809#27": {
+   "steps": [
+    { "see": "Judging Standards 목록의 Design originality", "judge": "선지 ②와 일치", "k": [3], "essential": true },
+    { "see": "다른 선지의 참가비·상금·날짜·등록 방법 대조", "judge": "모두 불일치 확인", "k": [1, 3, 4], "essential": false }
+   ],
+   "answer_relation": "Design originality를 그대로 번역했다.",
+   "decisive_marker": "Design originality",
+   "lures": {
+    "1": { "why": "free of charge — 반대", "k": [1] },
+    "3": { "why": "$200은 $100의 두 배 — 배수를 바꿈", "k": [3] },
+    "4": { "why": "시상식은 10월 21일 토요일 — 심사 시작일과 섞음", "k": [3] },
+    "5": { "why": "이메일로 등록 — 부정으로 뒤집음", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M1809#28": {
+   "steps": [
+    { "see": "② waits 앞: the everyday nature ... outside their doors, 뒤에 콤마", "judge": "문장 본동사(is)가 이미 있어 waits는 명사 수식 자리", "k": [1], "essential": true },
+    { "see": "수식 관계 nature가 기다림의 주체", "judge": "waiting(분사) 또는 which waits가 맞다 — 틀림", "k": [1], "essential": true }
+   ],
+   "answer_relation": "명사를 꾸미는 현재분사 자리에 정동사 waits를 넣었다.",
+   "decisive_marker": "",
+   "lures": {
+    "1": { "why": "place가 채워지는 수동 관계 — 과거분사 filled 맞음", "k": [0] },
+    "3": { "why": "비교급 more를 꾸미는 부사 substantially 맞음", "k": [2] },
+    "4": { "why": "children을 받는 복수 소유격 their 맞음", "k": [3] },
+    "5": { "why": "of 뒤 called의 목적어가 빠진 명사절 — 관계대명사 what 맞음", "k": [4] }
+   },
+   "hard": "삽입구(―…―)로 주어·동사 사이가 멀어 본동사 is를 찾아야 함"
+  },
+  "M1809#29": {
+   "steps": [
+    { "see": "(A) 사람들은 표정을 자세히 관찰하지 않음 → 의미 파악으로 ___", "judge": "만족한다(satisfied)", "k": [2, 3], "essential": true },
+    { "see": "(B) 예술 애호가는 자연 모방이 아닌 art를 찾는다", "judge": "artistic representation", "k": [5, 6], "essential": true },
+    { "see": "(C) complete, entire와 병렬, irrelevant matters에서", "judge": "free from", "k": [7], "essential": true }
+   ],
+   "answer_relation": "문맥상 세 칸의 극성을 각각 정했다.",
+   "decisive_marker": "not ... for imitations of nature but for art",
+   "lures": {
+    "1": { "why": "(A) disappointed는 '관찰 습관 없음 → 쉽게 받아들임'(k4) 흐름과 반대", "k": [3, 4] },
+    "2": { "why": "(A) disappointed, (B) real은 '모방이 아니라 예술'과 반대", "k": [3, 6] },
+    "3": { "why": "(C) inseparable은 complete·entire와 병렬이 깨지고 entangled(실생활)와 같은 쪽", "k": [7] },
+    "4": { "why": "(B) real과 (C) inseparable 모두 반대 극", "k": [6, 7] }
+   },
+   "hard": ""
+  },
+  "M1809#30": {
+   "steps": [
+    { "see": "①~④ 주변: her mother, 엄마의 위협 발화 I, she never attempted, Louise's mother의 her own mother", "judge": "④는 Louise의 어머니가 배운 상대이므로 외할머니?", "k": [1, 2, 3, 6], "essential": true },
+    { "see": "⑤ If Louise had not learned ..., she would", "judge": "⑤는 Louise 본인", "k": [7], "essential": true }
+   ],
+   "answer_relation": "⑤만 Louise, 나머지는 Louise의 어머니로 본다(정답 기준).",
+   "decisive_marker": "If Louise had not learned",
+   "lures": {
+    "1": { "why": "her mother = Louise의 어머니(her=Louise)이므로 '어머니' 측", "k": [1] },
+    "2": { "why": "위협을 말하는 I = Louise의 어머니", "k": [2] },
+    "3": { "why": "시도하지 않은 she = their mother", "k": [3] },
+    "4": { "why": "her own mother — 엄밀히는 Louise의 외할머니이나 선지 구성상 '어머니' 쪽 인물; 지시 사슬이 하나 위로 올라가 혼동 유발", "k": [6] }
+   },
+   "hard": "④ her own mother가 외할머니로 읽혀 ④와 ⑤ 둘 다 달라 보임 — 정답 ⑤ 기준 ④를 어머니 계열로 처리"
+  },
+  "M1809#31": {
+   "steps": [
+    { "see": "k1~2 많이 시도해야 몇 개 성공, pure numbers game", "judge": "빈칸은 양(量)의 개념", "k": [1, 2], "essential": true },
+    { "see": "k3 천재는 성공률이 높은 게 아니라 simply do more", "judge": "productivity(많이 생산함)", "k": [3, 6], "essential": true }
+   ],
+   "answer_relation": "do more·numbers game·generate a lot을 productivity 한 낱말로 묶었다.",
+   "decisive_marker": "numbers game",
+   "lures": {
+    "1": { "why": "민감성은 지문에 근거 없음 — 상식적 창의 요소를 끌어옴", "k": [3] },
+    "2": { "why": "우월성은 '성공률이 더 높지 않다'(k3)와 반대", "k": [3] },
+    "3": { "why": "상상력은 wild talent 쪽 통념에 가까움 — 대조되는 쪽", "k": [0] },
+    "5": { "why": "성취는 결과 — 지문은 실패까지 포함한 시도의 양을 강조", "k": [4, 8] }
+   },
+   "hard": ""
+  },
+  "M1809#32": {
+   "steps": [
+    { "see": "k3 이것보다 저것을 주목하고 한 측면에 대해 판단", "judge": "빈칸은 개인마다 다른 지각·관점", "k": [3], "essential": true },
+    { "see": "k4~6 같은 가게를 다르게 경험", "judge": "particular take on what is happening", "k": [6], "essential": true }
+   ],
+   "answer_relation": "notices this rather than that·different experiences를 '일어나는 일에 대한 특정한 해석'으로 일반화했다.",
+   "decisive_marker": "this rather than that",
+   "lures": {
+    "1": { "why": "더 나은 선택 욕구 — 지각이 아니라 의사결정으로 옆 화제", "k": [3] },
+    "2": { "why": "타인과 비슷한 관점 — 사례는 두 친구가 다르게 봄(k6)", "k": [6] },
+    "3": { "why": "어디서 쇼핑할지 선호 — 가게 사례를 요지로 올림", "k": [4] },
+    "5": { "why": "전통 고수 경향은 지문 소재에 없는 서술", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M1809#33": {
+   "steps": [
+    { "see": "k4 문제가 아이에게 영향을 주지 않은 때를 찾음", "judge": "These가 받는 대상 = 문제의 예외 시기", "k": [4], "essential": true },
+    { "see": "k5 These ___ help create a new story", "judge": "exceptions to the problem story", "k": [5], "essential": true }
+   ],
+   "answer_relation": "times when the problem has not influenced를 '문제 이야기에 대한 예외'로 바꿔 불렀다.",
+   "decisive_marker": "times when the problem has not",
+   "lures": {
+    "2": { "why": "대안 이야기로부터의 거리 — 새 이야기에 연결해야 한다(k6)와 반대", "k": [6] },
+    "3": { "why": "상담자에게서 비롯된 문제 — 문제는 아이 삶의 것", "k": [2] },
+    "4": { "why": "옛것과 새것 결합 — 지문은 옛 이야기를 해체(k3)", "k": [3] },
+    "5": { "why": "타인의 이야기와 연결 — 지문에 없는 성분을 얹음", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M1809#34": {
+   "steps": [
+    { "see": "k2 however, disadvantages; k3 주민이 산업 기반 정체성에 강한 애착", "judge": "관광 기반 정체성으로의 전환에 부정적", "k": [2, 3], "essential": true },
+    { "see": "in favor of one based on tourism", "judge": "기존 정체성을 잃는 것에 저항", "k": [3], "essential": true }
+   ],
+   "answer_relation": "feel strongly attached의 결과를 '그 정체성 상실에 저항'으로 이었다.",
+   "decisive_marker": "strongly attached",
+   "lures": {
+    "2": { "why": "옛 유대를 그만 고수 — 애착과 반대 극", "k": [3] },
+    "3": { "why": "산업 전환을 용인 — 단점 문맥과 반대", "k": [2] },
+    "4": { "why": "장소로부터 소외 — 오히려 장소에 뿌리내림(k4)", "k": [4] },
+    "5": { "why": "그 산업의 이점 거부 — 거부 대상은 관광 쪽 정체성", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M1809#35": {
+   "steps": [
+    { "see": "k2~6의 흐름: 말림 정도는 등급 기준이지만 맛과는 무관", "judge": "글의 축은 '말림 정도 ≠ 맛'", "k": [3, 5, 6], "essential": true },
+    { "see": "③ 말림 공정(기계/손, 세포벽 파괴)", "judge": "평가 논점이 아닌 제조 방법 — 무관", "k": [4], "essential": true }
+   ],
+   "answer_relation": "③은 rolling 낱말만 공유하고 평가 논지와 끊겼다.",
+   "decisive_marker": "Therefore",
+   "lures": {
+    "1": { "why": "higher-graded와 대조(on the other hand)로 연결 — 고리 유지", "k": [1, 2] },
+    "2": { "why": "With that said로 반전해 ④ Therefore의 근거 제공 — 고리 유지", "k": [3, 5] },
+    "4": { "why": "②를 받는 결론(Therefore) — 연결사 방향 일치", "k": [5] },
+    "5": { "why": "④를 뒷받침하는 선호 사례 — 고리 유지", "k": [6] }
+   },
+   "hard": "③이 ④ Therefore 바로 앞이라 ③ 제거 후 ②→④ 연결을 확인해야 함"
+  },
+  "M1809#36": {
+   "steps": [
+    { "see": "주어진 글: 주의는 눈 움직임 이상 — 독립적 정신 측면", "judge": "첫째 경우(시선 밖 주의)부터", "k": [1, 4], "essential": true },
+    { "see": "(C) 끝 also look directly ... without paying attention → (A) this experience 독서 예 → (B) 결론", "judge": "C-A-B", "k": [6, 2, 3], "essential": true }
+   ],
+   "answer_relation": "(C) 마지막 문장이 (A)의 this experience 지시 대상을 제공한다.",
+   "decisive_marker": "this experience",
+   "lures": {
+    "1": { "why": "(A)가 먼저면 this experience의 지시 대상이 없음", "k": [2] },
+    "2": { "why": "(B) you were looking at the words가 독서 사례(A)보다 앞에 옴 — 첫 등장보다 앞", "k": [3] },
+    "3": { "why": "(B)가 맨 앞이면 the words 지시 대상 없음", "k": [3] },
+    "5": { "why": "(C)→(B): (B)의 words가 (A) 독서 예 없이 나와 고리 끊김", "k": [3] }
+   },
+   "hard": "주어진 글 k4가 (B) 단락에 섞여 있어 단락 경계가 흐림"
+  },
+  "M1809#37": {
+   "steps": [
+    { "see": "주어진 글: artist란 용어가 잘못 일반화됨", "judge": "(B) this term이 이를 받음", "k": [1, 5], "essential": true },
+    { "see": "(B) 개인 성취 인정 전통 → (A) 발명이 창시자에게 귀속, 예술가-작품 하나 → (C) this oneness", "judge": "B-A-C", "k": [6, 2, 4, 7], "essential": true }
+   ],
+   "answer_relation": "this term→individual achievements→entity→this oneness 지시 사슬로 이었다.",
+   "decisive_marker": "this oneness",
+   "lures": {
+    "1": { "why": "(A) 먼저면 개인 성취 전통(B)보다 앞서 귀속 사례가 나와 연결 근거 없음", "k": [2] },
+    "3": { "why": "(B)→(C): this oneness의 지시 대상(entity, A)이 아직 없음", "k": [7] },
+    "4": { "why": "(C)가 처음이면 this oneness 지시 대상 없음", "k": [7] },
+    "5": { "why": "(C) 먼저 — 지시 대상 없음", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M1809#38": {
+   "steps": [
+    { "see": "주어진 문장 But ... accuracy of information obtained in this manner", "judge": "검색으로 얻은 정보(this manner) 직후, 반전 But", "k": [0], "essential": true },
+    { "see": "② 검색어 입력→즉시 링크 / ③ What one often gets is 요약뿐", "judge": "② 뒤(=③ 자리)에 들어가야 Yes...But 양보-반전 성립", "k": [3, 4], "essential": true }
+   ],
+   "answer_relation": "this manner가 k3의 검색 행위를 받고, 뒤 문장이 정확성 문제의 구체화가 된다.",
+   "decisive_marker": "this manner",
+   "lures": {
+    "1": { "why": "①은 But this is fictional 앞 — 아직 '방식'이 제시 전, 지시 대상 없음", "k": [2] },
+    "2": { "why": "② 자리는 Yes 양보 앞 — this manner가 검색 행위보다 앞에 옴", "k": [3] },
+    "4": { "why": "④ 자리는 요약만 얻는다(k4)의 결과 As a consequence 앞 — 이미 문제 제시 후라 반전 But이 중복", "k": [5] },
+    "5": { "why": "⑤ 자리는 조언 결론 앞 — 화제가 이미 독서량으로 넘어감", "k": [6] }
+   },
+   "hard": ""
+  },
+  "M1809#39": {
+   "steps": [
+    { "see": "주어진 문장: 길고 복잡한 곡을 빨리 받아 적는 건 쉽지 않다", "judge": "this를 깨닫게 하는 문장 앞이어야", "k": [0], "essential": true },
+    { "see": "⑤ 뒤 One has only to copy ... to realize this", "judge": "this = 주어진 문장 내용 → ⑤", "k": [6], "essential": true }
+   ],
+   "answer_relation": "⑤ 문장의 this가 주어진 문장의 '받아 적기는 힘든 일'을 가리킨다.",
+   "decisive_marker": "to realize this",
+   "lures": {
+    "1": { "why": "① 앞은 경탄 소개 — But 반전이 이미 k2에 있어 중복", "k": [2] },
+    "2": { "why": "② 자리: 오해 지적(k3) 전이라 But의 대비 대상 불명", "k": [3] },
+    "3": { "why": "③ 자리: 머릿속 작곡 설명(k4) 전 — unpleasant manual labor 언급보다 앞", "k": [4] },
+    "4": { "why": "④ 자리는 Then이 '종이에 옮김'(k4)에 바로 이어져야 해 끊김 — 시간 고리 단절", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M1809#40": {
+   "steps": [
+    { "see": "k0 지역 네트워크는 외부 투입·확장 부족, k7 시 정부와도 연결 없음", "judge": "(A) 외부와의 유대가 약함 = loose", "k": [0, 1, 7], "essential": true },
+    { "see": "k4 members benefit from new information", "judge": "(B) profit from", "k": [4], "essential": true }
+   ],
+   "answer_relation": "lack of ties를 loose ties로, benefit from을 profit from으로 바꿨다.",
+   "decisive_marker": "benefit from",
+   "lures": {
+    "2": { "why": "(B) stem from은 '~에서 비롯되다' — 이익을 얻는다는 k4와 의미 불일치", "k": [4] },
+    "3": { "why": "(B) withdraw from은 정보에서 물러남 — 반대", "k": [4] },
+    "4": { "why": "(A) close는 solidarity(내부)를 외부 유대로 잘못 옮김", "k": [1] },
+    "5": { "why": "(A) close·(B) stem 모두 불일치", "k": [1, 4] }
+   },
+   "hard": "(A) close는 내부 결속과 섞여 끌림"
+  },
+  "M1809#41": {
+   "steps": [
+    { "see": "k0~5 균형 잃은 생태계에 종이 들어와 회복(colonisation)", "judge": "주제는 생태계 균형 회복", "k": [0, 2], "essential": true },
+    { "see": "k8~11 농지 일부를 경작하지 않고 남겨 종이 정착", "judge": "땅을 자연에 돌려줌", "k": [10], "essential": true }
+   ],
+   "answer_relation": "uncultivated land·colonise·balance를 '생태 균형을 위해 땅을 자연에 돌려주기'로 묶었다.",
+   "decisive_marker": "left completely uncultivated",
+   "lures": {
+    "2": { "why": "수치/자랑 평가 — 지문은 colonisation을 가치 판단하지 않음", "k": [3] },
+    "3": { "why": "인간의 잘못 — 훼손(k1)은 출발 조건일 뿐 비난 아님", "k": [1] },
+    "4": { "why": "경제성(k12)은 부수 언급 — 세부를 제목으로 올림", "k": [12] },
+    "5": { "why": "역설 없음 — 친환경 농업은 순조롭게 다양성을 늘림", "k": [9] }
+   },
+   "hard": ""
+  },
+  "M1809#42": {
+   "steps": [
+    { "see": "빈칸 뒤 For example: 보조금 지원 친환경 농업, 땅을 남김", "judge": "인간의 의도적 관리 사례", "k": [7, 8, 10], "essential": true },
+    { "see": "supported by environmental ___", "judge": "management", "k": [6], "essential": true }
+   ],
+   "answer_relation": "농업 방식 변화·보조금·set-aside를 '환경 관리'로 일반화했다.",
+   "decisive_marker": "For example",
+   "lures": {
+    "1": { "why": "평가는 사례(실행)와 맞지 않음", "k": [8] },
+    "2": { "why": "경쟁은 지문 소재에 없음 — 생태학 상식을 끌어옴", "k": [9] },
+    "3": { "why": "불변성은 '변화'(k7)와 반대", "k": [7] },
+    "4": { "why": "forces는 자연적 힘 — 사례는 인간의 정책적 개입", "k": [8] }
+   },
+   "hard": ""
+  },
+  "M1809#43": {
+   "steps": [
+    { "see": "(A) 끝 Ricky hated fishing → (D) His father saw this negatively(어부)", "judge": "(A) 다음 (D)", "k": [4, 17], "essential": true },
+    { "see": "(D) 끝 다른 일들(신문 배달 등) → (C) these jobs; (C) 끝 전설이 됨 → (B) 명예의 전당", "judge": "D-C-B", "k": [21, 9, 16, 5], "essential": true }
+   ],
+   "answer_relation": "this(낚시 혐오)→these jobs→legend→Hall of Fame의 지시·시간 사슬.",
+   "decisive_marker": "these jobs",
+   "lures": {
+    "1": { "why": "(B) 명예의 전당이 맨 앞 — 시간 거꾸로", "k": [5] },
+    "2": { "why": "(C) these jobs의 지시 대상((D) 일 목록)이 아직 없음", "k": [9] },
+    "3": { "why": "(C) 먼저 — these jobs 지시 대상 없음", "k": [9] },
+    "4": { "why": "(D)→(B): 야구 시작(C) 전에 명예의 전당 — 시간 거꾸로", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M1809#44": {
+   "steps": [
+    { "see": "(c) playing baseball with him — 앞 문장 his older brother", "judge": "(c)=형", "k": [12, 13], "essential": true },
+    { "see": "(a)(b)(d)(e)는 Ricky", "judge": "나머지는 Ricky", "k": [3, 8, 16, 22], "essential": true }
+   ],
+   "answer_relation": "(c)만 바로 앞 형(older brother)을 받는다.",
+   "decisive_marker": "older brother",
+   "lures": {
+    "1": { "why": "(a) 아버지가 별명으로 부른 대상 = Ricky", "k": [3] },
+    "2": { "why": "(b) 희망을 붙든 Ricky의 삶", "k": [8] },
+    "4": { "why": "(d) 전설이 된 사람 = Ricky", "k": [16] },
+    "5": { "why": "(e) 일해서 번 수입 = Ricky", "k": [22] }
+   },
+   "hard": ""
+  },
+  "M1809#45": {
+   "steps": [
+    { "see": "선지 ② 아버지가 자랑스러워하지 않음", "judge": "(B) 확인", "k": [7], "essential": true },
+    { "see": "he was finally proud of Ricky", "judge": "불일치", "k": [7], "essential": true }
+   ],
+   "answer_relation": "finally proud를 '자랑스러워하지 않았다'로 뒤집었다.",
+   "decisive_marker": "finally proud",
+   "lures": {
+    "1": { "why": "k1 named after his father와 일치", "k": [1] },
+    "3": { "why": "k15 drop out of school과 일치", "k": [15] },
+    "4": { "why": "k17 he was a fisherman과 일치", "k": [17] },
+    "5": { "why": "k21 not afraid of hard work와 일치", "k": [21] }
+   },
+   "hard": "이전에 아버지가 불만(k23)이었던 점이 ②를 그럴듯하게 만듦"
+  }
+ }
+}

@@ -11,11 +11,12 @@
 // 낱말은 종이 응답지 표시와 같다(sure · unsure · guess). 시험 기록에서 온 진입에는 묻지 않는다 — 서버가 응답지의 표시를 그대로 옮긴다(S7 §1).
 // 응답지에 남긴 표시(헷갈림 · 찍음 · 시간이 없어 못 풂)는 **사실 그대로 한 줄로** 보여 준다(S8) — 다시 고르게 하지 않는다. 표시가 없으면(sure) 아무 말도 하지 않는다.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 
 import { CIRCLED } from '@/lib/csat/theater'
 
 import { judgePickMode } from './judge-paper-pick'
+import { LureAsks } from './ProcessReveal'
 import styles from './theater.module.css'
 import learning from './analysis-learning.module.css'
 import { TypeClue } from '../browse/TypeClue'
@@ -58,6 +59,84 @@ function StepNo({ n, invert = false }: { n: number; invert?: boolean }) {
   )
 }
 
+/**
+ * 선지 · 확신을 **라디오 묶음 하나**로 — Tab 정지점은 묶음마다 1개(고른 것, 없으면 첫 칸) · 위아래/좌우 화살표로 옮기며 고르고 Home/End 로 끝으로 간다
+ * (실화면 시범 PROCESS_PILOT §8 — 단추마다 Tab 이 서서 판단까지 Tab 25회 이상). 누르기(클릭 · Space · Enter)는 예전처럼 같은 칸을 다시 누르면 풀린다.
+ */
+export function RadioRow<T extends string | number>({ label, options, value, disabled, onChange }: {
+  label: string
+  options: { value: T; text: string; aria?: string; testid: string; className?: string }[]
+  value: T | null
+  disabled: boolean
+  onChange: (v: T | null) => void
+}) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const current = options.findIndex((o) => o.value === value)
+  const stop = current >= 0 ? current : 0
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const last = options.length - 1
+    const next = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
+      : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
+      : e.key === 'Home' ? 0
+      : e.key === 'End' ? last
+      : null
+    if (next == null) return
+    e.preventDefault()
+    onChange(options[next].value)
+    refs.current[next]?.focus()
+  }
+  return (
+    <div className={styles.gateRow} role="radiogroup" aria-label={label} aria-disabled={disabled || undefined}>
+      {options.map((o, i) => (
+        <button
+          key={String(o.value)}
+          ref={(el) => { refs.current[i] = el }}
+          type="button"
+          role="radio"
+          aria-checked={value === o.value}
+          aria-label={o.aria}
+          tabIndex={i === stop ? 0 : -1}
+          className={o.className}
+          disabled={disabled}
+          onClick={() => onChange(value === o.value ? null : o.value)}
+          onKeyDown={(e) => onKey(e, i)}
+          data-testid={o.testid}
+        >
+          {o.text}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * 단추 묶음 하나 = Tab 한 자리(roving tabindex) — 근거 문장 목록 · 밑줄 다섯(PROCESS_PILOT §9-2 · Tab 줄이기).
+ * 화살표 · Home/End 로 초점만 옮기고(고르지 않는다) Space/Enter 로 짚는다. 정지점은 고른 칸, 없으면 마지막 초점 칸.
+ */
+function useRoving(count: number, selected: number) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const [cursor, setCursor] = useState(0)
+  const at = selected >= 0 ? selected : Math.min(cursor, Math.max(0, count - 1))
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    const last = count - 1
+    const from = refs.current.findIndex((el) => el === document.activeElement)
+    const i = from >= 0 ? from : at
+    const to = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? Math.min(last, i + 1)
+      : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? Math.max(0, i - 1)
+      : e.key === 'Home' ? 0 : e.key === 'End' ? last : null
+    if (to == null) return
+    e.preventDefault()
+    setCursor(to)
+    refs.current[to]?.focus()
+  }
+  const item = (i: number) => ({
+    ref: (el: HTMLButtonElement | null) => { refs.current[i] = el },
+    tabIndex: i === at ? 0 : -1,
+    onFocus: () => setCursor(i),
+  })
+  return { onKeyDown, item }
+}
+
 export function JudgeFirst({
   sentences,
   examChoice = null,
@@ -81,7 +160,10 @@ export function JudgeFirst({
   barsHint,
   underlines,
   steps = false,
+  lureAsks,
 }: {
+  /** 오답 거르는 물음(유형 원장 lure_questions 두 줄) — 답을 하나 고른 뒤에 보인다. 어느 선지든 같은 물음이라 정답을 알리지 않는다 */
+  lureAsks?: readonly string[]
   /** 기출 묶음 — 입력 칸에 번호(1 답 → 2 문장 → 3 확신 → 4 확정)를 붙인다(지시문 6 §1-8). 문항 화면은 그대로 */
   steps?: boolean
   /** 어법(기출 묶음) — 밑줄 ①~⑤ 가 놓인 문장(0부터). 있으면 근거를 문장 막대 대신 밑줄 다섯에서 고르고, 그 밑줄의 문장으로 제출한다 */
@@ -142,6 +224,9 @@ export function JudgeFirst({
     setSentence(next)
     onSentence?.(next)
   }
+  const underlineAt = underlines?.length && sentence != null ? underlines.indexOf(sentence) : -1
+  const underRove = useRoving(underlines?.length ?? 0, underlineAt)
+  const barRove = useRoving(sentences.length, sentence ?? -1)
   const submit = () => {
     if (picked == null || pending) return
     const now = Date.now()
@@ -156,34 +241,27 @@ export function JudgeFirst({
 
       <fieldset className={styles.gateField}>
         <legend>{steps ? <StepNo n={1} /> : null}{fromExam ? '시험에서 고른 답' : '답'}</legend>
-        <div className={styles.gateRow}>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button
-              key={n}
-              type="button"
-              aria-pressed={picked === n}
-              aria-label={`${n}번 선지`}
-              disabled={fromExam || pending}
-              onClick={() => setChoice(choice === n ? null : n)}
-              data-testid={`judge-choice-${n}`}
-            >
-              {CIRCLED[n]}
-            </button>
-          ))}
-        </div>
+        <RadioRow
+          label={fromExam ? '시험에서 고른 답' : '답 선지'}
+          options={[1, 2, 3, 4, 5].map((n) => ({ value: n, text: CIRCLED[n], aria: `${n}번 선지`, testid: `judge-choice-${n}` }))}
+          value={picked}
+          disabled={fromExam || pending}
+          onChange={setChoice}
+        />
         {fromExam && examMark && examMark !== 'sure' ? (
           <p className={`${styles.judgeHint} break-keep`} data-testid="judge-exam-mark" data-mark={examMark}>
             응답지에 「{EXAM_MARK[examMark]}」 으로 표시한 문항이에요.
           </p>
         ) : null}
+        {lureAsks?.length && picked != null ? <LureAsks asks={lureAsks} choiceLabel={`${CIRCLED[picked]} 선지`} /> : null}
       </fieldset>
 
       {underlines?.length ? (
         <fieldset className={styles.gateField} data-testid="judge-underline-pick">
           <legend className="break-keep">{steps ? <StepNo n={2} /> : null}그 답을 가른 밑줄 하나{sentence != null && underlines.includes(sentence) ? ` · ${CIRCLED[underlines.indexOf(sentence) + 1]}` : ''}</legend>
-          <div className={styles.gateRow}>
+          <div className={styles.gateRow} role="group" aria-label="근거 밑줄 — 화살표로 옮기고 Space 로 골라요" onKeyDown={underRove.onKeyDown} data-roving="">
             {underlines.map((s, i) => (
-              <button key={i} type="button" aria-pressed={sentence === s && underlines.indexOf(s) === i} disabled={pending} onClick={() => pickSentence(s)} aria-label={`근거 밑줄 ${i + 1}번(${s + 1}번째 문장)`} data-testid={`judge-underline-${i + 1}`}>
+              <button key={i} {...underRove.item(i)} type="button" aria-pressed={sentence === s && underlines.indexOf(s) === i} disabled={pending} onClick={() => pickSentence(s)} aria-label={`근거 밑줄 ${i + 1}번(${s + 1}번째 문장)`} data-testid={`judge-underline-${i + 1}`}>
                 {CIRCLED[i + 1]}
               </button>
             ))}
@@ -221,10 +299,11 @@ export function JudgeFirst({
       ) : sentences.length ? (
         <fieldset className={styles.gateField}>
           <legend className="break-keep">{steps ? <StepNo n={2} /> : null}그 답을 정한 문장 하나{sentence != null ? ` · ${sentence + 1}번째 문장` : ''}</legend>
-          <div className={styles.gateSentences}>
+          <div className={styles.gateSentences} role="group" aria-label="근거 문장 — 화살표로 옮기고 Space 로 골라요" onKeyDown={barRove.onKeyDown} data-roving="" data-testid="judge-sentences">
             {sentences.map((chars, i) => (
-              <button key={i} type="button" aria-pressed={sentence === i} disabled={pending} onClick={() => pickSentence(i)} aria-label={givenFirst && i === 0 ? '근거 1번째 문장(주어진 문장)' : `근거 ${i + 1}번째 문장`} data-testid={`judge-sentence-${i}`}>
-                <span className={styles.gateNo}>{i + 1}</span>
+              <button key={i} {...barRove.item(i)} type="button" aria-pressed={sentence === i} disabled={pending} onClick={() => pickSentence(i)} aria-label={givenFirst && i === 0 ? '근거 1번째 문장(주어진 문장)' : `근거 ${i + 1}번째 문장`} data-testid={`judge-sentence-${i}`}>
+                {/* 막대만으로는 어느 문장인지 안 보인다(PROCESS_PILOT §8-2 ①) — 보이는 글자로 「n번째 문장」. 원문 글자는 싣지 않는다 */}
+                <span className={`${styles.gateNo} ${styles.gateNoLabel}`} aria-hidden>{givenFirst && i === 0 ? '1번째(주어진)' : `${i + 1}번째 문장`}</span>
                 <span className={styles.gateBar} style={{ width: `${Math.max(12, Math.round((100 * chars) / max))}%` }} aria-hidden />
               </button>
             ))}
@@ -266,13 +345,13 @@ export function JudgeFirst({
       {!fromExam && phase === 'practice' ? (
         <fieldset className={styles.gateField}>
           <legend className="break-keep">{steps ? <StepNo n={3} /> : null}이 답에 얼마나 확신하나요 (고르지 않아도 돼요)</legend>
-          <div className={styles.gateRow}>
-            {CONFIDENCE.map((c) => (
-              <button key={c.value} type="button" className={styles.gateWord} aria-pressed={confidence === c.value} disabled={pending} onClick={() => setConfidence(confidence === c.value ? null : c.value)} data-testid={`judge-confidence-${c.value}`}>
-                {c.label}
-              </button>
-            ))}
-          </div>
+          <RadioRow
+            label="확신"
+            options={CONFIDENCE.map((c) => ({ value: c.value, text: c.label, testid: `judge-confidence-${c.value}`, className: styles.gateWord }))}
+            value={confidence}
+            disabled={pending}
+            onChange={setConfidence}
+          />
         </fieldset>
       ) : null}
 

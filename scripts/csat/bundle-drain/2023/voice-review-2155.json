@@ -1,0 +1,18 @@
+{
+  "reviewed_sha": "6ae77cf8a17b21b123cdfb2438606f79319d195e",
+  "sampled": ["2023#20", "2023#24", "2023#29", "2023#33", "2023#37", "2023#41"],
+  "scores": {"2023#20": 16, "2023#24": 14, "2023#29": 16, "2023#33": 16, "2023#37": 12, "2023#41": 13},
+  "mean": 14.5,
+  "min": 12,
+  "causes": {"c1": 0, "c2": 0, "c3": 2},
+  "pass": false,
+  "problems": [
+    "c3 2023#37 open: 「근데 장점은 걱정이 먼저 나와야 와닿아요」 tells the (A)->(B) order direction before the learner works it out (answer-direction leak). Score 12.",
+    "c3 2023#41 open: 「그중 글 뒤쪽을 체크리스트가 다 차지하죠 ... 근데 오래 머문다고 주인공은 아니에요」 plus 「사례들이 다 같이 받치는 한 줄」 rules out the checklist lure and points to the answer before reading. Score 13.",
+    "2023#24 open 「제목은 그 당연한 생각과 필자의 말이 부딪히는 곳에서 나와요」 points at the answer spot (borderline, not counted in c3); score 14.",
+    "Exam-wide repeated frame: every transform answer cue ends with the takeaway card read aloud (「X. 선지는/제목은/빈칸은 ... 맞댄다/본다.」); the title rule line is identical in #24 and #41.",
+    "Analysis jargon read aloud in lure long cues: 「연결사 근거 없음이죠」「일반화 문장 위치 오판이죠」「인접쌍 한 칸 밀림이죠」「문제-해결 순서 역전이죠」(#37), 「인과 역전이죠」(#33). Short lure cues open with the trap label (「X는 반대 진술이에요.」) as a fixed frame across the file.",
+    "Facts checked against scripts/csat/bundle-drain/2023/input.json for #20 #29 #37: no fact changes. Whole-file scan: c1 0 (no lure fragment ends on a trap-name line), c2 0 (no open with 「여러분,」 as second sentence).",
+    "Result: mean 14.5 < 16.0, two items < 14, c3 = 2 -> FAIL. Per INBOX 21:55 item 4 (2023 under 15), open/transform should be rewritten from the exemplars, not just reworded."
+  ]
+}

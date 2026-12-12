@@ -5,8 +5,8 @@
 // 어느 /csat 화면이든 navOf 가 메뉴 하나를 돌려준다(길 잃은 화면 0 — 회귀 nav-v3.test.ts).
 
 export type MenuId = 'today' | 'map' | 'kice' | 'note'
-export interface NavSub { id: string; label: string; href: string; match: (p: string, q: URLSearchParams) => boolean; /** 기능 스위치 뒤의 갈래 — 켜졌을 때만 보인다 */ flag?: 'bundles' }
-export interface NavTab { id: string; label: string; href: string; subs?: NavSub[]; match: (p: string, q: URLSearchParams) => boolean }
+export interface NavSub { id: string; label: string; href: string; match: (p: string, q: URLSearchParams) => boolean; /** 기능 스위치 뒤의 갈래 — 켜졌을 때만 보인다 */ flag?: 'bundles'; /** 새 과정에 흡수된 옛 갈래 — 스위치가 켜지면 메뉴에서 뺀다(주소는 이동으로 남는다) */ unflag?: 'bundles' }
+export interface NavTab { id: string; label: string; href: string; /** 스위치가 켜졌을 때의 이름 · 첫 주소 */ bundles?: { label: string; href: string }; subs?: NavSub[]; match: (p: string, q: URLSearchParams) => boolean }
 export interface NavMenu { id: MenuId; label: string; href: string; tabs: NavTab[] }
 
 const at = (...paths: string[]) => (p: string) => paths.some((x) => p === x || p.startsWith(`${x}/`))
@@ -49,9 +49,9 @@ export const MENUS: NavMenu[] = [
         ],
       },
       {
-        id: 'dissect', label: '해부 · 듣기', href: '/csat/dissect', match: at('/csat/dissect', '/csat/listening'),
+        id: 'dissect', label: '해부 · 듣기', href: '/csat/dissect', bundles: { label: '듣기', href: '/csat/listening' }, match: at('/csat/dissect', '/csat/listening'),
         subs: [
-          { id: 'dissect', label: '기출 해부', href: '/csat/dissect', match: at('/csat/dissect') },
+          { id: 'dissect', label: '기출 해부', href: '/csat/dissect', match: at('/csat/dissect'), unflag: 'bundles' },
           { id: 'listening', label: '듣기', href: '/csat/listening', match: at('/csat/listening') },
         ],
       },
@@ -86,6 +86,23 @@ export function navOf(pathname: string, search: URLSearchParams | string = ''): 
   // 학습지도 화면의 모르는 탭 값은 「길」
   if (p === '/csat/goal' || p.startsWith('/csat/goal/')) { const menu = MENUS[1]; return { menu, tab: menu.tabs[0], sub: null } }
   return { menu: MENUS[0], tab: null, sub: null }
+}
+
+/** 레일 메뉴의 첫 주소 — 묶음 스위치가 켜지면 「기출 익히기」는 새 과정(묶음 목록)으로 먼저 간다(지시 10 P5) */
+export function menuHref(m: NavMenu, bundles: boolean): string {
+  return bundles && m.id === 'kice' ? '/csat/bundle' : m.href
+}
+/** 탭의 이름 · 주소 — 스위치가 켜지면 bundles 값으로 */
+export function tabView(t: NavTab, bundles: boolean): { label: string; href: string } {
+  return bundles && t.bundles ? t.bundles : { label: t.label, href: t.href }
+}
+/** 보이는 갈래 — flag 는 켜졌을 때만, unflag 는 꺼졌을 때만 */
+export function visibleSubs(t: NavTab, bundles: boolean): NavSub[] {
+  return (t.subs ?? []).filter((x) => (!x.flag || bundles) && (!x.unflag || !bundles))
+}
+/** 닫힌 옛 해부(/csat/dissect) 의 이동 — 문항을 가리켰으면 그 문항, 아니면 묶음 목록 */
+export function dissectRedirect(item: string | undefined): string {
+  return item && /^[A-Za-z0-9_]{1,16}-\d{1,2}$/.test(item) ? `/csat/item/${item}` : '/csat/bundle'
 }
 
 /** 스위치 — 값이 '0' 이면 옛 메뉴 · 옛 첫 화면(기본 켬) */

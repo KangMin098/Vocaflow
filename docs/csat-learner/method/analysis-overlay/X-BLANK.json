@@ -1,0 +1,376 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2014A#42",
+   "field": "design_intent",
+   "value": "앞 문단을 구장·바람·습도 같은 실제 조건으로 깔아 두고 think 로 원인 축을 인식 쪽으로 옮긴 뒤, 그 결론을 한 말로 합쳐 빈칸에 비웠다. 빈칸 다음 문장의 「실제 거리가 아니라 뇌가 인식하는 것」이 방향을 못 박는다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2014A#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "빈칸 다음 문장의 not A but B 를 찾아 맞선 두 쪽을 적는다 — 실제 거리 쪽과 뇌가 인식하는 쪽이다.",
+     "on_fail": "41번 제목 선지로 이 글이 조건을 바꾸라는 글인지 받아들이는 방식을 바꾸라는 글인지 먼저 가른다."
+    },
+    {
+     "step": "두 문단의 같은 뜻 문장을 찾아 빈칸과 맞댄다 — 「얼마나 이룰 만하다고 생각하느냐」가 같은 항을 되풀이한다.",
+     "on_fail": "if you think 가 붙은 문장을 모두 표시해 공통항을 뽑는다."
+    },
+    {
+     "step": "빈칸 뒤 문장이 받는 말을 한 낱말로 줄여 선지와 맞대고, 실제 조건 쪽 선지를 지운다.",
+     "on_fail": "지문의 seem 과 겹치는 선지는 그 판단의 주체가 자신인지 남인지 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2014A#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "홈런 수는 타자의 실력이 정한다는 야구 상식이 강하다.",
+     "how_to_reject": "선지를 넣어 읽으면 결론 방향과 같은 쪽인가 — 같은 선수가 구장만 바뀌어 결과가 달라졌고, 원인은 인식으로 지정된다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "빈칸 문장은 'In business and life, just as in baseball, our' ___ 'can affect whether we swing for the fences or not' 로, 스윙 여부를 좌우하는 항이 무엇인지를 묻는다. 바로 뒤 11문장이 not A but B 구문으로 그 항을 직접 지정한다 — 'what matters is not the actual distance to the fence but what our brains recognize that distance to be' 에서 A(실제 거리)가 아니라 B(뇌가 그 거리를 무엇으로 인식하는가)가 그 항이라고 못 박는다. 그 B를 한 낱말로 줄인 것이 선지 ② 'perceptions' 다. 같은 항을 7문장 'The answer lies in how achievable you think the goal is' 와 8·9문장의 두 if you think 가 미리 세 번 되풀이하므로, 빈칸에 들어갈 것은 실제 조건(구장 크기·바람)이 아니라 그것에 대한 인식이다.",
+     "confirmed_at": {
+      "note": "확정은 빈칸 뒤 11문장의 not A but B 한 구문에서 난다. 7·8·9문장의 think 는 방향을 미리 알려 주지만 낱말을 고정하지는 않는다.",
+      "sentence_index": [
+       11
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "빈칸 문장이 사업 이야기로 넘어가 수입이라는 말이 어울려 보인다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인가 — 소득·돈을 가리키는 낱말이 지문에 한 번도 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "성취에는 희생이 따른다는 통념이 자기계발 문투와 어울린다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인가 — 희생이나 노력의 양을 말하는 문장이 없고, 시도의 크기는 뇌의 신호가 정한다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "지문에 seem 이 두 번 나와 「겉으로 보이는 것」이 근거를 가진 듯하다.",
+     "how_to_reject": "선지 성분 하나하나가 지문 말과 같은가 — seem 의 판단 주체는 자신이고, 빈칸은 남에게 보이는 외양이 아니라 본인의 인식이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2014B#42",
+   "field": "design_intent",
+   "value": "빈칸 앞뒤에 기술·로봇 낱말을 촘촘히 깔고 빈칸은 그 반대편, 곧 「정말 원하는 것」 쪽에 두었다. 빈칸 내용은 뒤 세 문장이 로봇에게 없다고 꼽는 것들을 한 말로 합쳐 되찾아야 한다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2014B#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "지문을 「원한다고 생각하는 것」과 「정말 원하는 것」 두 편으로 나누고, 빈칸이 뒤 편임을 정한다.",
+     "on_fail": "41번 제목 선지로 글이 가상 연결을 편드는지 먼저 가른다."
+    },
+    {
+     "step": "두 문단의 같은 뜻 문장을 찾아 맞댄다 — 바로 앞 「고요와 혼자 있음」이 같은 편이다.",
+     "on_fail": "빈칸이 기다리는 대상인 명사구 자리임을 확인하고 편 가르기로만 지운다."
+    },
+    {
+     "step": "빈칸 뒤 세 문장이 로봇으로는 안 된다고 꼽은 사람의 목소리·말과 살·직접 겪은 사람을 묶어 공통항과 맞댄다.",
+     "on_fail": "기술·로봇을 담은 선지를 먼저 지우고 남은 것을 넣어 읽는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2014B#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "「드물지만 의미 있는」이라는 수식이 특별한 모험을 떠올리게 한다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인가 — 모험·도전을 가리키는 낱말이 없고, 뒤 문장들은 사람의 목소리와 대화를 채운다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "기술 낱말이 지문에 촘촘해 근거를 가진 듯 읽힌다.",
+     "how_to_reject": "선지를 넣어 읽으면 결론 방향과 같은 쪽인가 — 기술은 「원한다고 생각하는 것」 편이고 빈칸은 반대편이다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "빈칸 문장은 'we may want to live less' thickly 'and wait for more infrequent but meaningful' ___ 로, 앞 문장 'We may want some stillness and solitude.' 와 같은 편, 곧 '정말로 원하는 것' 쪽에 선다. 그 편의 내용을 뒤 세 문장이 채운다 — 8문장 'we may discover that we miss the human voice', 10문장 'to understand desire, one needs language and flesh', 11문장 'we must have a person who knows, firsthand, what it means to be born'. 목소리·몸·직접 겪은 사람이라는 셋의 공통항이 선지 ③ 'face-to-face encounters' 와 그대로 맞물린다. 수식어 infrequent 도 3문장 'always in touch' · 4문장 'plenty of weak ties' 와 대비되어, 늘 연결된 약한 유대가 아니라 드문 대면 만남임을 고정한다.",
+     "confirmed_at": {
+      "note": "확정은 빈칸 뒤 세 문장의 공통항에서 난다. 빈칸 앞 6문장(stillness and solitude)은 편만 정해 줄 뿐이어서, 그것만 보면 고독 쪽 선지와 구분되지 않는다.",
+      "sentence_index": [
+       8,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "사교 로봇·로봇과 체스가 지문에 그대로 있고 「의미 있는」과도 잘 붙는다.",
+     "how_to_reject": "선지를 넣어 읽으면 결론 방향과 같은 쪽인가 — 지문은 로봇이 가족·친구 대화에 맞지 않는다고 정면으로 부정한다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "태어남과 죽음이라는 말이 초자연 담론으로 넘어가게 한다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인가 — 신비를 가리키는 낱말이 없고, 그 문장의 요지는 대화 상대가 사람이어야 한다는 것이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2015#42",
+   "field": "design_intent",
+   "value": "앞 문단에 큰 집단과 짝수 집단의 문제를 길게 쌓아 두고 마지막 문단에서 다섯이라는 수로 넘어가, 문제를 키우는 동사를 넣고 싶게 만들었다. 빈칸 다음 문장의 Moreover 가 이 문장이 「문제 없음」 쪽임을 정한다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2015#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "빈칸이 동사 자리이고 목적어가 「방금 말한 문제들」임을 확인한 뒤, 그 문제가 짝수 집단의 교착과 큰 집단의 동조 압력임을 회수한다.",
+     "on_fail": "목적어가 가리키는 문장을 앞에서 두 개만 찾는다."
+    },
+    {
+     "step": "두 문단의 같은 뜻 문장을 맞댄다 — 마지막 문장의 「교착이 드물다」가 다섯 명 집단의 값을 다시 말한다.",
+     "on_fail": "41번 제목을 먼저 처리해 글의 결론 쪽을 잡는다."
+    },
+    {
+     "step": "빈칸 뒤 문장이 Moreover 로 「시달리지 않는다」를 더하므로 빈칸도 같은 쪽으로 정하고, 문제를 일으키거나 키우는 동사를 지운다.",
+     "on_fail": "중립 동사는 그 주어가 지문에서 다섯 명 집단이었는지 확인해 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2015#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "큰 집단이 조직 문제를 풀어야 한다는 문장이 있어 「문제를 조사한다」가 성립해 보인다.",
+     "how_to_reject": "선지 성분 하나하나가 지문 말과 같은가 — 그 문장은 큰 집단 일반의 말이고, 다섯 명 집단의 값은 만족과 교착 없음이다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "14문장의 not plagued by 와 15문장의 deadlocks are unlikely 가 모두 '문제를 겪지 않는다'이고, Moreover 로 이어지므로 빈칸도 같은 부호다. 문제 목록을 목적어로 받아 '피한다'가 그대로 들어간다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "지문의 reflect 와 같은 뜻인 mirror 가 본 말처럼 읽힌다.",
+     "how_to_reject": "선지 성분 하나하나가 지문 말과 같은가 — reflect 의 주어는 집단 간 차이이고, 다섯 명 집단이 문제를 반영한다면 Moreover 뒤와 방향이 맞지 않는다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "빈칸 앞 열 문장이 문제만 나열해 다음 동사를 문제 발생 쪽으로 읽게 된다.",
+     "how_to_reject": "선지를 넣어 읽으면 결론 방향과 같은 쪽인가 — Moreover 뒤가 「시달리지 않는다」이므로 빈칸은 이점 쪽이다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "짝수 집단이 더 다투고 교착을 겪는 장면이 문제 심화를 뒷받침하는 듯하다.",
+     "how_to_reject": "선지 성분 하나하나가 지문 말과 같은가 — 문제가 심해지는 쪽은 짝수 집단이고, 다섯은 홀수라 교착이 드물다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2016#42",
+   "field": "design_intent",
+   "value": "빈칸 문장과 마지막 문장이 모두 「값지다」 쪽이라 긍정 낱말이 답처럼 보이게 했다. 빈칸의 열쇠는 첫 두 문장의 「알려진 실용적 쓸모가 없다」는 규정이고, seemingly 가 그것을 겉보기로 낮추는 뒤집는 말이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2016#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "빈칸 앞 seemingly 를 보고 빈칸 쪽 방향을 정한다 — 뒤 절과 마지막 문장이 실제 값(값을 매길 수 없음)을 맡으므로 빈칸은 그 반대 겉보기 쪽이다.",
+     "on_fail": "41번 제목 선지로 겉보기 성질과 실제 값이 맞서는 구조를 먼저 확인한다."
+    },
+    {
+     "step": "두 문단의 같은 뜻 문장을 찾아 맞댄다 — 빈칸이 꾸미는 우주탐사 지식이 첫 두 문장에서 무엇으로 규정됐는지 본다.",
+     "on_fail": "목성 탐사를 기초 과학이라 부른 문장의 형용사를 그대로 뽑는다."
+    },
+    {
+     "step": "뽑은 규정의 형용사형을 선지에서 찾고, 지문 낱말과 겹치는 선지는 그 낱말이 놓였던 자리와 빈칸 자리가 같은지 확인한다.",
+     "on_fail": "긍정 낱말 선지를 먼저 지우고 남은 것을 넣어 읽는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "2016#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "기초 연구가 결국 실용으로 이어진다는 문장이 있어 그 결론을 넣고 싶어진다.",
+     "how_to_reject": "선지를 넣어 읽으면 결론 방향과 같은 쪽인가 — seemingly 뒤는 뒤집힐 겉보기 쪽이라 실용 쪽 낱말은 반대다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "1문장의 no known practical value 와 2문장의 no known practical use 를 한 낱말로 줄인 것이 impractical 이고, seemingly 가 그 규정을 '겉보기'로 낮춘다. 겉보기는 무용, 실제는 beyond value 라는 양보 구조가 성립한다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "seemingly 가 「겉보기엔 그렇다」여서 지식이 부정확해 보인다는 문장도 만들어진다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인가 — 정확성을 다루는 문장이 없고 글의 축은 실용적 쓸모의 유무다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "지문이 실제로 이 지식을 값을 매길 수 없다고 말해 참인 진술이다.",
+     "how_to_reject": "선지를 넣어 읽으면 결론 방향과 같은 쪽인가 — 실제 값을 겉보기 자리에 놓으면 반전이 사라진다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "「원재료를 댄다」는 문장이 자원을 떠올리게 해 지문에 근거를 둔 낱말처럼 보인다.",
+     "how_to_reject": "선지 성분 하나하나가 지문 말과 같은가 — 원재료는 기초 연구가 기술에 대는 것이고, resourceful 은 사람의 기지를 뜻해 지식을 꾸미지 못한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "M1809#42",
+   "field": "design_intent",
+   "value": "빈칸 앞 environmental 이 다섯 선지 모두와 그럴듯한 연어를 이루게 해 두었다. 판정은 뒤 영국 농업 예시의 주체, 곧 보조금·경작 중단·휴경지 지정이 모두 사람의 결정이라는 데서만 나오게 했다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "M1809#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "빈칸 문장이 수동태로 「과정을 지원하는 무엇」을 요구함을 보고, 형용사 environmental 은 판정에서 뺀다.",
+     "on_fail": "41번 제목 선지로 사람이 하는 일을 말하는 글인지 자연이 하는 일을 말하는지 먼저 가른다."
+    },
+    {
+     "step": "두 문단의 같은 뜻 문장을 찾아 맞댄다 — 앞 문단의 「자연스럽게는 조건이 맞을 때만」이 지원이 없을 때를 말한다.",
+     "on_fail": "naturally 가 들어간 문장이 조건인지 논지인지 확인한다."
+    },
+    {
+     "step": "빈칸 뒤 For example 아래 주어 셋에 밑줄을 쳐 사람의 결정인지 자연의 작용인지 표시하고, 셋을 다 덮는 선지와 맞댄다.",
+     "on_fail": "자연·자발·상태를 뜻하는 선지를 먼저 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "M1809#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "환경영향평가가 굳어진 연어라 빈칸 앞 형용사와 가장 잘 붙는다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인가 — 뒤 예시에 조사·평가 장면은 없고 보조금과 경작 중단 같은 실행뿐이다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "생태 지문이면 종 간 경쟁이 나온다는 연상이 강하다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인가 — 경쟁을 뜻하는 낱말이 없고, 경쟁은 정착을 지원하는 것도 아니다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "지문의 permanent 를 항상성으로 옮기면 근거가 있는 낱말처럼 보인다.",
+     "how_to_reject": "선지 성분 하나하나가 지문 말과 같은가 — permanent 는 휴경지의 성질을 견주는 말이고, 글의 대상은 느린 변화 과정이다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문단의 「자연스러운 경향」 때문에 자연의 힘이 정착을 돕는다는 것이 논지처럼 읽힌다.",
+     "how_to_reject": "선지 성분 하나하나가 지문 말과 같은가 — 지원의 실물로 든 보조금·경작 중단·휴경지 지정은 모두 사람이 정하는 일이다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "9·11·13문장의 보조금 · 경작 중단 · set-aside 를 한 낱말로 묶는 유일한 선지다. environmental management 는 정책으로 생태 과정을 뒷받침한다는 뜻이라 수동태의 by 자리에 그대로 들어간다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  },
+  {
+   "item_id": "type-report:X-BLANK",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "지문 밖에서 끌어오기",
+     "count": 9,
+     "signature": "소재가 부르는 낱말이나 굳어진 연어·통념을 넣지만 그 말이 지문에 한 번도 없다. 낱말 검색으로 먼저 지운다."
+    },
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 6,
+     "signature": "지문에 글자 그대로 있는 낱말을 옮기되 그 낱말이 지문에서 맡던 자리를 바꾼다. 겹치는 낱말이 아니라 그 낱말의 주어와 절을 본다."
+    },
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 5,
+     "signature": "필자가 부정한 쪽을 빈칸에 넣는다. 부정문 한 문장이나 seemingly 같은 뒤집는 말 하나가 지운다."
+    },
+    {
+     "trap": "한 성분 바꾸기",
+     "count": 2,
+     "signature": "행위는 지문과 같은데 하는 쪽·겪는 쪽을 바꾼다."
+    },
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 2,
+     "signature": "지문에서 참인 진술이지만 빈칸 자리 값이 아니거나, 큰 집단 일반의 서술을 특정 집단에 옮긴다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-BLANK"
+  }
+ ]
+}

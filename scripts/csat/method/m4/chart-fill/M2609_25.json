@@ -1,0 +1,54 @@
+{
+  "id": "M2609#25",
+  "chart_title": "Percentages of Pre-purchase Online Review Readership by Product Category and Age Group in the U.S. in 2015",
+  "chart_type": "bar",
+  "unit": "%",
+  "chart_text": "Percentages of Pre-purchase Online Review Readership by Product Category and Age Group in the U.S. in 2015\n(unit: %)\nCategory | 18-34 | 35-54 | 55+\nElectronics | 66 | 71 | 68\nCars | 47 | 53 | 55\nHousehold appliances | 42 | 57 | 62\nClothes | 33 | 25 | 21\nNote: 범례 Age Group.",
+  "categories": [
+    "Electronics",
+    "Cars",
+    "Household appliances",
+    "Clothes"
+  ],
+  "series": [
+    {
+      "name": "18-34",
+      "values": [
+        66,
+        47,
+        42,
+        33
+      ]
+    },
+    {
+      "name": "35-54",
+      "values": [
+        71,
+        53,
+        57,
+        25
+      ]
+    },
+    {
+      "name": "55+",
+      "values": [
+        68,
+        55,
+        62,
+        21
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "범례 Age Group.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

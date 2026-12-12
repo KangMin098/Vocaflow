@@ -1,0 +1,142 @@
+{
+ "2025#18": {
+  "anchor_k": 4,
+  "marker": "as a result",
+  "signal": "연결어"
+ },
+ "2025#19": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2025#20": {
+  "anchor_k": 4,
+  "marker": "rather",
+  "signal": "대조·전환"
+ },
+ "2025#21": {
+  "anchor_k": 3,
+  "marker": "while",
+  "signal": "대조·전환"
+ },
+ "2025#22": {
+  "anchor_k": 1,
+  "marker": "thus",
+  "signal": "연결어"
+ },
+ "2025#23": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2025#24": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2025#25": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2025#26": {
+  "anchor_k": 7,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2025#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2025#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "2025#29": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2025#30": {
+  "anchor_k": 6,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2025#31": {
+  "anchor_k": 7,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2025#32": {
+  "anchor_k": 3,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2025#33": {
+  "anchor_k": 1,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2025#34": {
+  "anchor_k": 2,
+  "marker": "not",
+  "signal": "부정어"
+ },
+ "2025#35": {
+  "anchor_k": 6,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "2025#36": {
+  "anchor_k": 1,
+  "marker": "similarly",
+  "signal": "연결어"
+ },
+ "2025#37": {
+  "anchor_k": 6,
+  "marker": "the",
+  "signal": "지시어"
+ },
+ "2025#38": {
+  "anchor_k": 5,
+  "marker": "it",
+  "signal": "지시어"
+ },
+ "2025#39": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2025#40": {
+  "anchor_k": 1,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2025#41": {
+  "anchor_k": 8,
+  "marker": "",
+  "signal": "없음"
+ },
+ "2025#42": {
+  "anchor_k": 10,
+  "marker": "",
+  "signal": "되풀이"
+ },
+ "2025#43": {
+  "anchor_k": 9,
+  "marker": "the",
+  "signal": "지시어"
+ },
+ "2025#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "2025#45": {
+  "anchor_k": 8,
+  "marker": "asked",
+  "signal": "판단·요청 표현"
+ }
+}

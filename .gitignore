@@ -25,6 +25,7 @@ exports/
 **/.next/
 # dev 서버를 죽이지 않고 프로덕션 빌드를 검증할 때의 격리 출력 (NEXT_DIST_DIR)
 .next-*/
+.next-dev*
 dist/
 out/
 coverage/
@@ -311,6 +312,9 @@ scripts/csat/map/v62/data/local/
 scripts/source-fit/work/
 scripts/source-order/work/
 scripts/source-genre/work/
+
+# 실화면 걷기 임시 출력(02:58)
+scripts/csat/method/tmp/
 
 # 표지 그림 판 일꾼 실행 기록(그림·로그 — 커밋하지 않는다)
 scripts/textbook/cover-art-runs/

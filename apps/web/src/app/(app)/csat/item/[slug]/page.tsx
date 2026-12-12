@@ -17,11 +17,12 @@ import { notFound } from 'next/navigation'
 
 import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
-import { bundleForItem, getBundle, itemFlowFor, publicBundleOf } from '@/lib/csat/bundles/load'
+import { bundleForItem, bundlesEnabled, getBundle, itemFlowFor, publicBundleOf } from '@/lib/csat/bundles/load'
 import { ItemFlow } from '@/components/csat/bundle/ItemFlow'
 import { teachingModelOf } from '@/lib/csat/teaching-contract'
 
 import { CsatShell } from '@/components/csat/home/CsatShell'
+import { getCriteria } from '@/lib/csat/method/ledger'
 import { AnalysisTheater, type TheaterMap } from '@/components/csat/theater/AnalysisTheater'
 import { railExams } from '@/lib/csat/rail-data'
 import { LectureStage } from '@/components/csat/lecture/LectureStage'
@@ -40,7 +41,9 @@ import { lectureMeta, lectureOutline, loadLecture } from '@/lib/csat/lecture/sto
 import { pickNextItem } from '@/lib/csat/next-item'
 import { loadSessionCatalog, type LearnerCatalog } from '@/lib/csat/session/catalog'
 import { examOrder } from '@/lib/csat/session/model'
-import { examIdOf, isKiceExam } from '@/lib/csat/exam-id'
+import { examIdOf, examLabelOf, isKiceExam } from '@/lib/csat/exam-id'
+import { transferFor } from '@/lib/csat/method/transfer'
+import { TransferLink } from '@/components/csat/transfer/TransferLink'
 import { itemRevealDecision } from '@/lib/csat/embargo-gate'
 import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
 import { loadItemPrinciple } from '@/lib/knowledge/product-server'
@@ -114,6 +117,31 @@ export default async function CsatItemTheaterPage({
     )
   }
 
+  // 전이 연결(INBOX 2026-12-06 18:15 ⓑ #6) — 문항 끝 「같은 방식으로 나온 다른 문항」 하나. 도착 문항이 보류 · 판정 실패면 세우지 않는다
+  const transferData = transferFor(item.id, item.type_id)
+  //   짝 문항이 없어 묶음으로 잇는 문항(INBOX 19:00 ⓐ)은 묶음 화면이 켜져 있고 묶음이 있을 때만 세운다
+  const transferTo = transferData?.to ?? null
+  const transferGate = transferTo ? await itemRevealDecision([transferTo]).catch(() => null) : null
+  const transferBundle = transferData?.bundle && bundlesEnabled() ? getBundle(transferData.bundle) : null
+  const transfer =
+    transferData && transferTo && transferGate && !transferGate.failed && !transferGate.held.has(transferTo) ? (
+      <TransferLink
+        href={itemHrefWithCarry(toItemSlug(transferTo), carry)}
+        label={`${examLabelOf(transferTo) ?? transferTo.split('#')[0]} ${transferTo.split('#')[1]}번`}
+        step={transferData.step}
+        ask={transferData.ask}
+        root={transferData.root}
+      />
+    ) : transferData && transferBundle ? (
+      <TransferLink
+        href={`/csat/bundle/${transferBundle.id}`}
+        label="같은 유형 묶음"
+        step={transferData.step}
+        ask={transferData.ask}
+        root={transferData.root}
+      />
+    ) : null
+
   // 단독 문항 새 과정(지시 10 P5) — item-v1 자료가 있고 스위치가 켜져 있으면 먼저 판단 → 장면 → 한 줄로 연다.
   //   옛 해설 극장은 「전체 분석 보기」(?view=full)로 남는다. 확인 모드 · 지도 복귀 문맥은 옛 화면 그대로 간다(주소 · 기록 계약 유지).
   const flowId = first(sp.view) === 'full' || checkMode || fromMap ? null : itemFlowFor(item.id)
@@ -127,8 +155,9 @@ export default async function CsatItemTheaterPage({
         teachingModelOf(flowDef.typeId)?.label ?? flowDef.typeId,
       )
       return (
-        <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 문항</>}>
-          <ItemFlow flow={flow} bundleLink={bundleForItem(item.id)} fullHref={`/csat/item/${encodeURIComponent(slug)}?view=full${carry}`} />
+        <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 문항</>} firstStep={!flowRecheck(first(sp.phase), first(sp.src), slug) && getCriteria(flowDef.typeId) != null}>
+          <ItemFlow flow={flow} bundleLink={bundleForItem(item.id)} fullHref={`/csat/item/${encodeURIComponent(slug)}?view=full${carry}`} recheck={flowRecheck(first(sp.phase), first(sp.src), slug)} after={transfer} />
+          {/* 전이 연결은 공개 뒤 「한 줄」 다음에만(ItemFlow after) — 제출 전에 다른 문항으로 새지 않게(FULL_WALK) */}
         </CsatShell>
       )
     }
@@ -338,16 +367,19 @@ export default async function CsatItemTheaterPage({
       </CsatShell>
     )
   }
+  // 새 과정 자료가 있는 문항의 「전체 분석 보기」는 참고 자료다 — 묶음 길을 함께 보이고, 옛 통재생 강의는 세우지 않는다(지시 10 P5 · 제외 문항에서만 남는다)
+  const hasNewFlow = itemFlowFor(item.id) != null
+  const bundleNote = inBundle ? (
+    <p className="break-keep" data-testid="item-in-bundle" style={{ margin: '0 0 12px', fontSize: 14 }}>
+      이 문항은 {inBundle.typeLabel} 묶음에 있어요 —{' '}
+      <Link href={`/csat/bundle/${inBundle.id}`} data-testid="item-in-bundle-link" style={{ fontWeight: 700, textDecoration: 'underline', display: 'inline-block', minHeight: 44, lineHeight: '44px' }}>
+        묶음으로 배우기
+      </Link>
+    </p>
+  ) : null
   const body = principle ? (
     <>
-      {inBundle ? (
-        <p className="break-keep" data-testid="item-in-bundle" style={{ margin: '0 0 12px', fontSize: 14 }}>
-          이 문항은 {inBundle.typeLabel} 묶음에 있어요 —{' '}
-          <Link href={`/csat/bundle/${inBundle.id}`} data-testid="item-in-bundle-link" style={{ fontWeight: 700, textDecoration: 'underline', display: 'inline-block', minHeight: 44, lineHeight: '44px' }}>
-            묶음으로 배우기
-          </Link>
-        </p>
-      ) : null}
+      {bundleNote}
       {theater}
       {principle.taskKey === 'option-restate' || principle.taskKey === 'evidence-locate' ? (
         <EvidencePanel slug={toItemSlug(item.id)} principle={principle.principle} why={principle.why} {...(principle.panel as unknown as EvidencePanelProps)} />
@@ -366,16 +398,21 @@ export default async function CsatItemTheaterPage({
           </p>
         </>
       )}
+      {transfer}
     </>
   ) : (
-    theater
+    <>
+      {bundleNote}
+      {theater}
+      {transfer}
+    </>
   )
 
   // 강의가 없는 문항은 무대를 세우지 않는다 — 분석 블록과 지도는 그대로 읽힌다.
   // 2026-10-10 1440 통합: 해설 극장도 기출분석공간 레일 안에 둔다(일반 앱 셸에서는 이어서 · 서가 · 연습으로 가는 길이 없었다).
   return (
     <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />{item.exam_label} {item.no}번</>} bare>
-      {meta ? (
+      {meta && !hasNewFlow ? (
         // key = 문항 — 다른 문항으로 옮기면 강의 무대를 새로 세운다(앞 문항의 발화 · 자동 강조가 이어지지 않게 · 기출 찾기 FND3)
         <LectureStage key={item.id} slug={toItemSlug(item.id)} meta={meta} keys={false}>
           {body}
@@ -403,4 +440,10 @@ function ItemHeldNotice({ failed, retryHref }: { failed: boolean; retryHref: str
       )}
     </div>
   )
+}
+
+/** 단독 새 과정의 재확인 진입 — `?phase=delayed&src=<원 문항>` 만 받는다(형식 검증은 parseJudgeEntry). 그 밖은 null */
+function flowRecheck(phase: string | undefined, src: string | undefined, slug: string): { src: string } | null {
+  const e = parseJudgeEntry({ phase: phase ?? null, src: src ?? null }, slug)
+  return e.phase === 'delayed' && e.src ? { src: e.src } : null
 }

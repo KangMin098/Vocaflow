@@ -1,0 +1,423 @@
+{
+ "exam": "M2606",
+ "crew": "A",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "M2606#18": {
+   "steps": [
+    { "see": "편지 중반의 요청 문장 'I'm wondering if there are volunteer guide positions'", "judge": "전시 관람·과거 경험은 배경이고 요청이 목적이다", "k": [3], "essential": true },
+    { "see": "끝의 'Again'으로 같은 요청 반복", "judge": "반복된 문의가 목적임을 확정", "k": [5], "essential": false }
+   ],
+   "answer_relation": "3·5문장의 '자원봉사 안내자 자리 여부를 알려 달라'를 그대로 '문의하려고'로 옮겼다.",
+   "decisive_marker": "I'm wondering if",
+   "lures": {
+    "2": { "why": "'경력자 모집 지원'은 광고·지원 행위를 얹음 — 필자는 모집 공고 없이 자리 여부를 묻는다", "k": [3] },
+    "3": { "why": "전시물(사진·도구)을 소재로 '기부 요청'을 지어냄", "k": [1] },
+    "4": { "why": "'tools' 낱말에서 끌어온 요청 — 설명서 언급 없음", "k": [1] },
+    "5": { "why": "첫 문장의 전시 주제 소개를 목적으로 올림 — 배경일 뿐", "k": [0] }
+   },
+   "hard": ""
+  },
+  "M2606#19": {
+   "steps": [
+    { "see": "앞부분 'deep sigh', 'dream ... was fading', 'Not a single one'", "judge": "초반 심경은 실망", "k": [2, 3, 5], "essential": true },
+    { "see": "'line suddenly became tense' 뒤 'excitedly', 'heart ... beat faster', 'big smile'", "judge": "후반은 흥분·짜릿함으로 전환", "k": [6, 7, 8, 9], "essential": true }
+   ],
+   "answer_relation": "한숨·희망이 사라짐을 disappointed로, 흥분·미소를 thrilled로 묶었다.",
+   "decisive_marker": "suddenly",
+   "lures": {
+    "2": { "why": "초반은 무관심이 아니라 기대가 꺾인 실망, 후반은 낙담이 아닌 흥분 — 방향이 반대", "k": [3, 8] },
+    "3": { "why": "질투 대상 인물이 없음, 후반 긴장도 불안이 아니라 기쁨", "k": [1, 9] },
+    "4": { "why": "흐름을 뒤집음 — 실망→흥분인데 기쁨→지루함", "k": [3, 9] },
+    "5": { "why": "초반에 안도할 사건이 없음 — 한숨은 실망", "k": [2] }
+   },
+   "hard": ""
+  },
+  "M2606#20": {
+   "steps": [
+    { "see": "4문장 'however' 뒤 걱정이 통제를 넘으면 '불필요한 고통'", "judge": "걱정의 유용성 인정 후 과도한 걱정을 문제 삼는 구조", "k": [3, 4], "essential": true },
+    { "see": "마지막 'worth making a conscious effort ... to stop worrying endlessly about events you may not experience'", "judge": "주장 = 일어나지 않을 일에 대한 과도한 걱정을 멈춰라", "k": [7], "essential": true }
+   ],
+   "answer_relation": "마지막 문장의 'stop worrying endlessly about events you may not experience'를 '일어날 것 같지 않은 일에 지나치게 걱정하지 말라'로 옮겼다.",
+   "decisive_marker": "then",
+   "lures": {
+    "1": { "why": "발표 중 컴퓨터 고장 예시에서 '연습' 처방을 끌어옴 — 지문은 걱정을 멈추라 할 뿐", "k": [2] },
+    "3": { "why": "'시나리오 생각이 도움'에서 계획 수립을 요지로 올림 — 양보 부분", "k": [3] },
+    "4": { "why": "결과 집착·과정 즐기기는 옆 화제", "k": [7] },
+    "5": { "why": "걱정의 원인 탐색은 지문 처방이 아님 — 상식적 조언 끌어옴", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2606#21": {
+   "steps": [
+    { "see": "'Comparison is one source of illusion', 'Environmental factors' 사례", "judge": "성과 느낌이 비교·환경 같은 외부 요인에 좌우되어 착각", "k": [2, 7, 8], "essential": true },
+    { "see": "9문장 'not based on something you can take credit for'", "judge": "그런 성과로 얻은 자존감 상승은 근거 없는 것 = fiction", "k": [9, 10], "essential": true }
+   ],
+   "answer_relation": "'boost ... grounded in fiction'(허구에 기댄 자존감 상승)을 '성취에서 얻는 자부심은 믿을 수 없다'로 풀어 썼다.",
+   "decisive_marker": "In all these cases",
+   "lures": {
+    "1": { "why": "개인차라는 일반론을 얹음 — 지문은 외부 요인에 따른 착각", "k": [9] },
+    "2": { "why": "꾸준한 노력이 자신감을 만든다는 상식 — 지문은 정반대로 자기 공이 아닌 요인을 말함", "k": [9] },
+    "4": { "why": "비교는 착각의 한 원천(예시)일 뿐, 동기 저하가 아니라 신뢰성 문제", "k": [2, 6] },
+    "5": { "why": "'day's objective'에서 야심찬 목표를 끌어옴 — 옆 화제", "k": [8] }
+   },
+   "hard": "밑줄이 추상적이고 사례가 세 갈래라 'not based on ... credit'으로 묶어야 한다"
+  },
+  "M2606#22": {
+   "steps": [
+    { "see": "정보=해석 안 된 자료, 의미=그 해석", "judge": "의미는 정보의 해석으로 생긴다는 구분", "k": [0, 1], "essential": true },
+    { "see": "동전 게임 결과를 행운/속임수로 '해석'하는 예와 마지막 'Interpretation is at the core'", "judge": "요지 = 해석이 의미를 만든다", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "1문장의 정보·의미 정의와 5문장의 해석 중심 진술을 합쳐 '정보를 해석해 의미를 만든다'로 일반화했다.",
+   "decisive_marker": "the latter refers to the interpretation",
+   "lures": {
+    "2": { "why": "'probability'와 동전 확률에서 미래 예측을 끌어옴 — 지문은 해석을 말함", "k": [1, 3] },
+    "3": { "why": "정보의 양·분석 난이도는 지문 소재에 없는 서술", "k": [0] },
+    "4": { "why": "속임수 해석에서 출처 확인이라는 상식적 처방을 끌어옴", "k": [4] },
+    "5": { "why": "감정 개입은 'feel'에 기대어 왜곡 판단을 얹음 — 지문은 해석이 핵심이라는 중립 진술", "k": [5] }
+   },
+   "hard": "1문장이 길고 추상적이라 former/latter 대응을 정확히 잡아야 한다"
+  },
+  "M2606#23": {
+   "steps": [
+    { "see": "토론 중 펜을 내려놓는 현실과 어려움 나열(Admittedly, Also, And)", "judge": "양보 — 토론 필기의 어려움 인정", "k": [4, 5, 6, 7], "essential": false },
+    { "see": "'But note taking in discussions is ... important'와 이유(active and alert)", "judge": "주제 = 토론 참여를 위한 필기의 중요성", "k": [8, 9], "essential": true }
+   ],
+   "answer_relation": "8·9문장의 '토론 중 필기가 중요하고 능동성을 유지시킨다'를 significance ... for active engagement로 명사구화했다.",
+   "decisive_marker": "But",
+   "lures": {
+    "1": { "why": "토론 절차 표준화는 지문 소재에 없는 서술", "k": [0] },
+    "2": { "why": "'prepare you to speak'를 대중 연설 기술로 확대 — 목적이 토론 참여", "k": [9] },
+    "4": { "why": "수업 후 요약·복습은 옆 화제 — 지문은 토론 중 필기", "k": [8] },
+    "5": { "why": "'Writing is an invaluable tool'에서 브레인스토밍·작문 과제를 끌어옴", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M2606#24": {
+   "steps": [
+    { "see": "'But in the late 18th century this began to change', 'more than just a life necessity'", "judge": "음식이 필수품에서 그 이상으로 변화", "k": [3, 4], "essential": true },
+    { "see": "식당의 등장, 미식 비평가·foodie 계층", "judge": "변화 내용 = 음식 문화의 부상", "k": [5, 6, 7], "essential": true }
+   ],
+   "answer_relation": "'more than just a life necessity'를 Beyond Mere Necessity로, 식당·미식가의 등장을 Rise of Food Culture로 묶었다.",
+   "decisive_marker": "But",
+   "lures": {
+    "1": { "why": "'Return'은 시간이 거꾸로 — 지문은 처음 등장한 것", "k": [5] },
+    "3": { "why": "사교 기회를 식당 선택 팁으로 바꿈 — 실용 안내는 없음", "k": [5] },
+    "4": { "why": "'class of diners'의 class를 계층·식사 예절로 잘못 끌어옴", "k": [6] },
+    "5": { "why": "1~2문장의 산업 언급을 산업화 장악으로 확대 — 변화 이전의 배경", "k": [1, 2] }
+   },
+   "hard": ""
+  },
+  "M2606#25": {
+   "steps": [
+    { "see": "각 선지 문장과 도표 수치(본문 입력엔 도표 없음)", "judge": "도표 없이 수치 대조 불가 — 정답 표기에 따라 ④ 이탈리아 2016<2022 진술이 도표와 반대(2016이 더 높음)로 판정", "k": [4], "essential": true }
+   ],
+   "answer_relation": "도표의 이탈리아 2016·2022 대소 관계를 뒤집어 진술했다.",
+   "decisive_marker": "lower than",
+   "lures": {
+    "1": { "why": "도표 미제공 — 네덜란드 최고는 도표와 일치하는 것으로 처리(정답 표기 기준)", "k": [1] },
+    "2": { "why": "독일 2022>2016 — 도표와 일치로 처리", "k": [2] },
+    "3": { "why": "2022 스페인<독일 — 도표와 일치로 처리", "k": [3] },
+    "5": { "why": "그리스 두 해 모두 20% 미만 — 도표와 일치로 처리", "k": [5] }
+   },
+   "hard": "입력에 도표 수치가 없어 직접 대조로 풀 수 없음 — 정답 표기에 의존"
+  },
+  "M2606#26": {
+   "steps": [
+    { "see": "선지 ②의 '1964년 동물학 박사'", "judge": "2문장 동물학은 1954년 석사, 3문장 1964년 박사는 과학교육 — 두 사실을 섞음", "k": [2, 3], "essential": true }
+   ],
+   "answer_relation": "석사(동물학)와 박사(과학교육)의 전공을 맞바꿔 섞었다.",
+   "decisive_marker": "doctorate degree in science education",
+   "lures": {
+    "1": { "why": "middle school student — 일치", "k": [1] },
+    "3": { "why": "directed a program in Harlem — 일치", "k": [5] },
+    "4": { "why": "1990 출판 — 일치", "k": [7] },
+    "5": { "why": "leading figures — 일치", "k": [9] }
+   },
+   "hard": ""
+  },
+  "M2606#27": {
+   "steps": [
+    { "see": "Product Submission 'Bring the product in person ... do not send it by post'", "judge": "우편 제출 금지 — ⑤와 반대", "k": [3], "essential": true }
+   ],
+   "answer_relation": "'우편으로 보내지 말고 직접 가져오라'를 부정을 뒤집어 '우편으로 제출해야 한다'로 바꿨다.",
+   "decisive_marker": "do not send it by post",
+   "lures": {
+    "1": { "why": "Theme: beauty of Hanok — 일치", "k": [1] },
+    "2": { "why": "Applicants: Artists and social enterprises — 일치", "k": [1] },
+    "3": { "why": "sold in Hanok village souvenir shops — 일치", "k": [1] },
+    "4": { "why": "Download the application form from our website — 일치", "k": [2] }
+   },
+   "hard": "표가 줄 단위로 흩어져 열 대응을 맞춰 읽어야 한다"
+  },
+  "M2606#28": {
+   "steps": [
+    { "see": "Guidelines 'Start the first mission at the main gate'", "judge": "②와 일치", "k": [2], "essential": true },
+    { "see": "시간·예약·점심·메달 조건", "judge": "나머지 선지 모두 반대 확인", "k": [1, 3, 4], "essential": false }
+   ],
+   "answer_relation": "안내문 지침 문장을 그대로 우리말로 옮겼다.",
+   "decisive_marker": "main gate",
+   "lures": {
+    "1": { "why": "9:00~11:30은 2시간 30분 — 시간 계산 틀림", "k": [1] },
+    "3": { "why": "Online reservation is required — 부정을 뒤집음", "k": [3] },
+    "4": { "why": "lunch not included — 반대", "k": [4] },
+    "5": { "why": "Only the first participant — '모든'으로 범위 확대", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M2606#29": {
+   "steps": [
+    { "see": "③ 'make it easier for us perceive'", "judge": "가목적어 it의 진주어는 to부정사 — for us 뒤 to perceive여야 함", "k": [5], "essential": true },
+    { "see": "다른 밑줄의 구조 점검", "judge": "①주어 Changes 복수→are, ②make+O+real 형용사 보어, ④settings 수식 과거분사 distanced 수식 부사 safely, ⑤be removed 수동 — 모두 맞음", "k": [0, 2, 7, 8], "essential": false }
+   ],
+   "answer_relation": "가목적어-진주어 구문의 to를 빼 원형동사로 바꿨다.",
+   "decisive_marker": "make it easier for us",
+   "lures": {
+    "1": { "why": "주어는 of 구 앞 Changes(복수) — are 맞음", "k": [0] },
+    "2": { "why": "make의 목적격 보어로 형용사 real 맞음", "k": [2] },
+    "4": { "why": "과거분사 distanced를 꾸미는 부사 safely 맞음", "k": [7] },
+    "5": { "why": "violence가 삶에서 '떨어뜨려진' 수동 is removed 맞음", "k": [8] }
+   },
+   "hard": ""
+  },
+  "M2606#30": {
+   "steps": [
+    { "see": "글 흐름: 독자에게 기억되는 독특한 목소리 만들기(memorable, distinctive)", "judge": "목표는 오래 남는 인상", "k": [1, 5], "essential": true },
+    { "see": "⑤ 'temporary impression'", "judge": "일시적 인상은 memorable·distinctive와 반대 — lasting이어야 함", "k": [6], "essential": true }
+   ],
+   "answer_relation": "'오래 남는(lasting)' 인상을 반의어 temporary로 바꿨다.",
+   "decisive_marker": "memorable",
+   "lures": {
+    "1": { "why": "표적 독자를 정확히 짚기 — 브랜드 구축 방법으로 맞음", "k": [2] },
+    "2": { "why": "학자에게 기업가 개념은 처음엔 낯설다 — While 양보와 맞음", "k": [3] },
+    "3": { "why": "기존 연구의 공백을 부각해 그 '간과된 영역'을 다룸 — 맞음", "k": [4] },
+    "4": { "why": "독특한 목소리를 기르기 — 맞음", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M2606#31": {
+   "steps": [
+    { "see": "빈칸: 가르침은 모델 쪽의 무엇을 함의하는데 동물에서는 측정이 어렵다", "judge": "동물의 내면 상태 — 의도", "k": [0], "essential": true },
+    { "see": "개미 'presumably to assist', 범고래 'why ... if they were not planning to eat'", "judge": "사례 모두 '목적·의도'를 추론하는 것 — intentionality 확정", "k": [2, 3, 4], "essential": true }
+   ],
+   "answer_relation": "사례들이 공통으로 추론하는 '돕거나 가르치려는 의도'를 intentionality로 명사화했다.",
+   "decisive_marker": "presumably to assist",
+   "lures": {
+    "1": { "why": "편안함은 가르침의 본질과 무관한 감정 성분", "k": [0] },
+    "2": { "why": "용기는 지문 소재에 없음 — 사냥 장면의 연상", "k": [3] },
+    "3": { "why": "좌절은 모델의 상태로 언급되지 않음", "k": [0] },
+    "4": { "why": "창의성은 기술 반복 시연과 반대 — 같은 기법 반복", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M2606#32": {
+   "steps": [
+    { "see": "작가는 얼굴을 묘사한 '인상'을 줄 뿐 윤곽만 준다; 외모의 효과를 외모 묘사로 착각", "judge": "독자는 실제로 듣지 않고도 묘사받았다고 느낀다", "k": [0, 3], "essential": true },
+    { "see": "Waugh 예: 'just the kind of appearance one would expect' 외엔 아무것도 없음 + 'still feel as if'", "judge": "그래도 외모를 정확히 들은 것처럼 느낀다", "k": [6], "essential": true }
+   ],
+   "answer_relation": "1·4문장의 '묘사를 받았다는 인상'을 Waugh 예에 적용해 '그의 생김새를 정확히 들은 것처럼'으로 바꿨다.",
+   "decisive_marker": "give us the impression",
+   "lures": {
+    "2": { "why": "'his type'에서 사회 집단 소속을 끌어옴 — 화제는 외모 묘사", "k": [6] },
+    "3": { "why": "줄거리 예측은 옆 화제", "k": [0] },
+    "4": { "why": "행동 세부로 성분을 바꿈 — 지문은 외모", "k": [3] },
+    "5": { "why": "성격으로 화제를 옮김 — 지문은 appearance", "k": [3] }
+   },
+   "hard": "Mallarmé 인용·dentate blankness 등 문학적 표현이 많아 '외모 묘사 착각'의 축을 놓치기 쉽다"
+  },
+  "M2606#33": {
+   "steps": [
+    { "see": "좁히기의 이점 나열 후 'For a brief moment ... worthwhile, but when we ___'", "judge": "짧게는 좋지만 '오래' 하면 문제 — 시간 대조", "k": [5], "essential": true },
+    { "see": "뒤 'stuck narrowed in for too long'", "judge": "빈칸 = 너무 오래 좁혀 있을 때", "k": [7], "essential": true }
+   ],
+   "answer_relation": "7문장 'narrowed in for too long'을 zoomed in for too long으로 바꿔 말했다.",
+   "decisive_marker": "For a brief moment ... but",
+   "lures": {
+    "1": { "why": "산만함은 좁히기의 반대 — 방향이 거꾸로", "k": [3] },
+    "2": { "why": "Wi-Fi·기기 비유를 요지로 올림", "k": [1] },
+    "3": { "why": "작업 전환은 한 길에 갇힘(locked in)과 반대", "k": [6] },
+    "5": { "why": "감정 통제는 지문 소재에 없는 서술", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M2606#34": {
+   "steps": [
+    { "see": "지리학 = where, 공간적 배치·변이·상호연결을 진지하게", "judge": "빈칸은 공간적 배치에 대한 인식", "k": [1, 3], "essential": true },
+    { "see": "뒤 예: 인구 분포·도로 위치, 이주의 공간적 결과", "judge": "현상이 지표에 어떻게 배치되었는가", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "'spatial arrangements'를 how phenomena are arranged on Earth's surface로 풀었다.",
+   "decisive_marker": "spatial arrangements",
+   "lures": {
+    "1": { "why": "문화 간 갈등 증가는 예측 — 지문은 공간 배치", "k": [3] },
+    "3": { "why": "when — 시간 질문으로 바꿈, 자원 고갈은 소재에 없음", "k": [2] },
+    "4": { "why": "기후변화 피해는 옆 화제", "k": [5] },
+    "5": { "why": "'political organization of territory'에서 권한 주체를 끌어옴 — who로 바꿈", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2606#35": {
+   "steps": [
+    { "see": "①~③·⑤의 화제: 빙하가 녹고 있음·기록·감소·소멸 예측", "judge": "흐름 = 온난화로 인한 빙하 감소", "k": [2, 3, 4, 6], "essential": true },
+    { "see": "④ 빙하 속 암석·광물의 학교 과학 프로젝트", "judge": "빙하 낱말만 겹치고 감소 화제와 끊김", "k": [5], "essential": true }
+   ],
+   "answer_relation": "정답은 '빙하'라는 소재만 공유하고 화제(녹는 빙하)에서 벗어난 문장이다.",
+   "decisive_marker": "melting",
+   "lures": {
+    "1": { "why": "고리 유지 — 영구성(0~1) 뒤 '오늘날 녹고 있다'로 화제 도입", "k": [2] },
+    "2": { "why": "This가 ①의 녹는 현상을 지시 — 알프스 기록", "k": [3] },
+    "3": { "why": "Even으로 짧은 기간 감소까지 확장 — 같은 화제", "k": [4] },
+    "5": { "why": "감소 추세의 미래 예측 — 흐름 마무리", "k": [6] }
+   },
+   "hard": ""
+  },
+  "M2606#36": {
+   "steps": [
+    { "see": "주어진 글: 진화적으로 높은 신체 활동 필요", "judge": "(C) 'Even one century ago' 활동 필요가 시간상 이어짐", "k": [0, 5], "essential": true },
+    { "see": "(C) 끝 'engineered such activity out' → (A) 육체노동·도보 감소 구체화, (A) 끝 'problems' → (B) 17가지 질환", "judge": "C-A-B", "k": [6, 1, 2, 3], "essential": true }
+   ],
+   "answer_relation": "과거→현대 변화→그 문제로 시간·인과 고리를 이었다.",
+   "decisive_marker": "Even one century ago",
+   "lures": {
+    "1": { "why": "(A)의 변화 나열이 '현대가 활동을 없앴다'는 (C) 진술보다 앞에 옴 — 지시 대상 없음", "k": [1, 6] },
+    "2": { "why": "(B) 'Lack of ... activity'가 활동 감소 전에 옴 — 첫 등장보다 앞", "k": [3] },
+    "3": { "why": "(B)가 먼저 와 문제가 변화보다 앞섬 — 인과 거꾸로", "k": [3] },
+    "5": { "why": "(C) 뒤 (B)는 (A)의 'problems' 연결 고리를 건너뜀, (A)가 끝에 남음", "k": [2, 3] }
+   },
+   "hard": ""
+  },
+  "M2606#37": {
+   "steps": [
+    { "see": "주어진 글: 진자 장치 설명", "judge": "(B) 'Release the pendulum' 실험 시작이 바로 이어짐", "k": [1, 5], "essential": true },
+    { "see": "(B) 'second time' → (C) 'on the two occasions', (C) 끝 'iteration' → (A) 'the iteration'", "judge": "B-C-A", "k": [6, 8, 9, 2], "essential": true }
+   ],
+   "answer_relation": "장치→실험→결과→일반 원리(반복·비선형)로 정관사 고리를 이었다.",
+   "decisive_marker": "the iteration",
+   "lures": {
+    "1": { "why": "(A) 'the iteration'이 첫 등장(C 끝)보다 앞에 옴", "k": [2, 9] },
+    "2": { "why": "(B) 뒤 (A) — iteration 지시 대상 없음", "k": [2] },
+    "4": { "why": "(C) 'two occasions'가 두 번 놓기(B)보다 앞에 옴", "k": [8] },
+    "5": { "why": "(C)가 실험 시작(B) 앞 — 시간 거꾸로", "k": [8, 5] }
+   },
+   "hard": "(C) 끝 문장이 다음 단락 화제를 여는 구조라 단락 경계를 넘어 고리를 봐야 한다"
+  },
+  "M2606#38": {
+   "steps": [
+    { "see": "주어진 문장 'But ... also have downsides'", "judge": "장점·동기 설명 뒤, 단점 사례 앞에 들어감", "k": [0], "essential": true },
+    { "see": "④ 뒤 귀여운 제품의 성능 기대 저하 — 첫 단점", "judge": "③(아름다운 디자인 동기) 다음 ④ 자리에서 전환", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "긍정 동기 서술과 단점 서술 사이의 전환 지점에 But 문장을 넣었다.",
+   "decisive_marker": "downsides",
+   "lures": {
+    "1": { "why": "① 뒤 However는 두 동기 구분 — 단점 아님, 연결사 방향 불일치", "k": [2] },
+    "2": { "why": "② 뒤는 귀여운 디자인의 양육 동기 — 아직 장점 설명", "k": [3] },
+    "3": { "why": "③ 뒤는 아름다운 디자인의 표현 동기 — 짝 설명 중간에 끼어듦", "k": [4] },
+    "5": { "why": "⑤에 넣으면 귀여운 제품 단점(④)이 But 없이 먼저 나옴 — 전환 표지 누락", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M2606#39": {
+   "steps": [
+    { "see": "주어진 문장 'all of this', 'reliving ... the movement of their feet'", "judge": "앞에 상상 묘사가 여러 개 나와야 함", "k": [0], "essential": true },
+    { "see": "⑤ 앞 'close their eyes ... imagine the shape of the path, the smell ... the sound'", "judge": "all of this가 이 상상들을 가리킴 — ⑤ 뒤(글 끝)", "k": [6], "essential": true }
+   ],
+   "answer_relation": "마지막 감각 상상 문장을 all of this로 받아 '몸의 움직임을 재경험한다'로 마무리한다.",
+   "decisive_marker": "all of this",
+   "lures": {
+    "1": { "why": "① 앞은 연구 소개뿐 — this가 가리킬 상상 장면 없음", "k": [1] },
+    "2": { "why": "② 앞은 비유 제시 — 아직 걷기 상상이 없음", "k": [2] },
+    "3": { "why": "③ 앞 걸음 단위 설명 뒤에 넣으면 덧셈 예와 단절", "k": [3, 4] },
+    "4": { "why": "④에 넣으면 'But that also'의 that(덧셈 걷기)이 끊김", "k": [5] }
+   },
+   "hard": "주어진 문장이 글 끝에 들어가는데 '⑤ 다음' 위치 해석이 필요"
+  },
+  "M2606#40": {
+   "steps": [
+    { "see": "일이 성장의 결실을 나누는 주 방식, 기술 실업이 불평등 심화", "judge": "(A) = 부의 분배", "k": [2, 3], "essential": true },
+    { "see": "일은 의미의 원천, 성취감이 비워짐", "judge": "(B) = 일에서 찾는 정서적 보상", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "'share out the fruits of growth'를 distribution으로, 'sense of fulfilment'를 emotional rewards로 바꿨다.",
+   "decisive_marker": "share out",
+   "lures": {
+    "1": { "why": "(A)는 맞지만 emptiness는 기술이 없애는 대상이 아니라 결과 — 방향 반대", "k": [6] },
+    "3": { "why": "집중은 불평등의 한 면일 뿐 '나눔' 구조와 다름, conflicts는 일에서 발견하는 것 아님", "k": [2, 6] },
+    "4": { "why": "투자는 지문 소재에 없음, challenges는 성취감과 다름", "k": [2] },
+    "5": { "why": "투자 무관, growth는 경제 성장 낱말을 (B)에 옮겨옴", "k": [2, 6] }
+   },
+   "hard": ""
+  },
+  "M2606#41": {
+   "steps": [
+    { "see": "목표: 사람들이 더는 기술을 의식하지 않게(no longer aware)", "judge": "핵심 = 기술이 일상에 녹아 기술로 느껴지지 않음", "k": [0, 1], "essential": true },
+    { "see": "옷 솔기·인터페이스·VR·로봇 사례가 모두 이음새 숨기기", "judge": "Blending In 제목 확정", "k": [2, 4, 7, 8], "essential": false }
+   ],
+   "answer_relation": "'blend seamlessly'·'no longer aware of the technology'를 Blending In / Stops Feeling Like Tech로 옮겼다.",
+   "decisive_marker": "seamlessness",
+   "lures": {
+    "2": { "why": "(d) 복잡한 인터페이스 경험 예를 요지로 올림 — 글은 이음새 없음의 지향", "k": [5] },
+    "3": { "why": "VR 한 사례를 역사로 확대", "k": [6] },
+    "4": { "why": "직장 앱 언급에서 생산성을 끌어옴 — 옆 화제", "k": [5] },
+    "5": { "why": "옷 솔기 비유를 패션 기술 화제로 오독", "k": [2] }
+   },
+   "hard": ""
+  },
+  "M2606#42": {
+   "steps": [
+    { "see": "'Similarly' — 앞과 같은 이음새 없음 지향을 로봇에 적용", "judge": "인간과 구별되지 않게 해야 함", "k": [7, 8], "essential": true },
+    { "see": "(e) distinguishable", "judge": "indistinguishable이어야 함 — 반의어 교체", "k": [8], "essential": true }
+   ],
+   "answer_relation": "'구별할 수 없게'를 반의어 distinguishable로 바꿨다.",
+   "decisive_marker": "Similarly",
+   "lures": {
+    "1": { "why": "더는 기술을 의식하지 않음 — no longer aware 맞음", "k": [1] },
+    "2": { "why": "솔기를 안쪽에 숨김 — 맞음", "k": [2] },
+    "3": { "why": "경험이 매끄럽도록 보장 — 맞음", "k": [4] },
+    "4": { "why": "복잡하게 만드는 '나쁜' 인터페이스 — 맞음", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M2606#43": {
+   "steps": [
+    { "see": "(A) 입구에서 만남 → (C) 'Entering the market'", "judge": "(C)가 바로 이어짐", "k": [1, 13], "essential": true },
+    { "see": "(C) 끝 'I'll ... get some peaches' → (D) 'Wandering away from Laura' 복숭아 구입 → (B) 'Carrying the bags of peaches ... came back'", "judge": "C-D-B", "k": [22, 23, 30, 5], "essential": true }
+   ],
+   "answer_relation": "입장→헤어져 복숭아 구입→돌아와 퇴장의 시간 순서로 이었다.",
+   "decisive_marker": "Entering the market",
+   "lures": {
+    "1": { "why": "(B) 돌아옴·퇴장이 입장보다 앞 — 시간 거꾸로", "k": [5, 11] },
+    "2": { "why": "(B) 'bags of peaches'가 구입(D) 전에 옴 — 첫 등장보다 앞", "k": [5, 30] },
+    "4": { "why": "(D) 'away from Laura'가 헤어지기((C)) 전 — 지시 상황 없음", "k": [23, 22] },
+    "5": { "why": "(D)가 입장 전, (C) 뒤 (B)는 복숭아 구입을 건너뜀", "k": [23, 13] }
+   },
+   "hard": ""
+  },
+  "M2606#44": {
+   "steps": [
+    { "see": "(c) Cathy가 잼 사는 사람에게 'you're buying jam'", "judge": "(c) = Laura", "k": [20, 22], "essential": true },
+    { "see": "(a) her 첫 경험, (b) I 말한 Cathy, (d) she 복숭아, (e) 판매자가 말한 you", "judge": "나머지는 Cathy", "k": [3, 11, 25, 27], "essential": true }
+   ],
+   "answer_relation": "잼을 사는 Laura를 2인칭 you로 가리켰다.",
+   "decisive_marker": "buying jam",
+   "lures": {
+    "1": { "why": "이사 온 Cathy의 첫 경험 — Cathy", "k": [3] },
+    "2": { "why": "Cathy가 감사하며 말한 I — Cathy", "k": [11] },
+    "4": { "why": "Cathy가 복숭아를 고름 — Cathy", "k": [23, 25] },
+    "5": { "why": "판매자가 Cathy에게 하는 you — Cathy", "k": [26, 27] }
+   },
+   "hard": "(c)·(e) 모두 대화 속 you라 화자·청자를 매번 확인해야 한다"
+  },
+  "M2606#45": {
+   "steps": [
+    { "see": "⑤ 복숭아가 비싸다", "judge": "29문장 'They're really cheap!' — 반대", "k": [29], "essential": true }
+   ],
+   "answer_relation": "'really cheap'을 반의어 '비싸다'로 바꿨다.",
+   "decisive_marker": "cheap",
+   "lures": {
+    "1": { "why": "Born and raised in a big city — 일치", "k": [4] },
+    "2": { "why": "make blueberry pancakes together — Yes, 일치", "k": [8, 10] },
+    "3": { "why": "crowded with people of all ages — 일치", "k": [17] },
+    "4": { "why": "found some strawberry jam for sale — 일치", "k": [20] }
+   },
+   "hard": ""
+  }
+ }
+}

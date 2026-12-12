@@ -1,0 +1,9 @@
+{"exam":"M2606","mode":"light-2140","sampled":["M2606#18","M2606#27","M2606#31"],
+"scores":{
+"M2606#18":{"deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"R-PURPOSE 통함. 한 일·바랄 일 가르기→진짜 부탁 찾기→끝 문장 다시 보기, 끝 = takeaway.line."},
+"M2606#27":{"deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"R-NOTICE 조건 밖. 항목 값 대기→되는지 안 되는지, 끝 = core+' '+but. 사실 input 일치."},
+"M2606#31":{"deliver":null,"transfer":3,"steps":"n","screen_words":"n","leak":0,"fact_errors":0,"auto_fail":["condition-branch ending: 끝이 takeaway.line(core+method)이지 core+' '+but가 아님","say 불일치: '예들을 묶어 넓은 말로 올리기' ≠ ledger say '예들을 묶어 올리기'"],"notes":"R-BLANK 조건 밖(한 층 위). 같은 뜻 문장 찾기→예들을 묶어 올리기 순서는 맞음."}},
+"means":{"deliver":null,"transfer":3.67},"pass":false,"fail_reason_count":2,
+"failing_fragments":[
+{"id":"M2606#31","fragment":"transform.cues[4] 끝 문장","quote":"빈칸은 지문 여러 곳의 말을 한 말로 합친 자리. But · not 같은 말로 방향을 잡고 같은 뜻 문장에 맞댄다.","reason":"조건 밖 문항인데 line으로 끝남","fix":"core+' '+but: '빈칸은 지문 여러 곳의 말을 한 말로 합친 자리. 빈칸 문장에 But · not 같은 뒤집는 말이 없으면, 방향 대신 같은 뜻을 말한 지문 문장부터 맞댄다.'"},
+{"id":"M2606#31","fragment":"transform.cues[3] 첫 문장","quote":"예들을 묶어 넓은 말로 올리기.","reason":"화면 낱말(say)과 다름","fix":"'예들을 묶어 올리기.'로 교체"}]}

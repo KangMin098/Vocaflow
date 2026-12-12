@@ -1,0 +1,21 @@
+{
+  "reviewed_sha": "05372275e2f6c822383fefad073d888ebc17abbd",
+  "sampled": ["2017#19", "2017#24", "2017#31", "2017#36", "2017#40", "2017#44"],
+  "scores": { "2017#19": 17, "2017#24": 16, "2017#31": 13, "2017#36": 10, "2017#40": 9, "2017#44": 17 },
+  "mean": 13.67,
+  "min": 9,
+  "causes": {
+    "2017#40": "open leak: the open pause asks whether residents react with one voice or mixed views and accepts 'mixed'. That is the summary answer direction ((A) not identically, (B) dissimilar) before reading.",
+    "2017#36": "open leak: the open pause accepts that only the 'performance decreases' side has appeared by the end of the given text. That is the locus reasoning that puts (B) first.",
+    "2017#31": "answer direction in open: the pause accepts that the text criticizes the toys for predetermined outcomes, which is close to the blank answer 'end'. Transform and lures are otherwise clean.",
+    "2017#19": "facts match input; tags of the 'delight -> disappointment' change are well grounded; lure endings are content sentences.",
+    "2017#24": "values consistent with the choices (40 vs 22 for 'Some'); delivery a bit mechanical in the 'correct statement' lures.",
+    "2017#44": "facts match (Erik / Keith / Manfred); trap names stay mid-cue and lures end on content."
+  },
+  "pass": false,
+  "problems": [
+    "③ open leaks (whole-file scan): 2017#40 open pause gives the summary direction 'mixed'; 2017#36 open pause gives the order hinge ('only the decreasing side so far'); 2017#31 open pause points to the blank direction. Weaker answer-direction pauses in open: 2017#21 ('정확해 보이는 분위기'), 2017#29 ('자기 시각 하나에 갇힌 모습'), 2017#37 (given text ends with a prediction), 2017#38 (readers who already know), 2017#33 ('쓸모가 있는 것').",
+    "② 여러분 frame: every one of 28 opens has exactly one 여러분, and 7 items (18, 21, 23, 26, 33, 35, 43) use the same sentence-final tag '…요, 여러분.' in the ability or head cue. 40 and 45 also share '여러분, 근데'. This is a dominant fixed slot and phrasing.",
+    "① no lure ends on a bare trap-name sentence outside gold 2017#42."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "M2509#25",
+  "chart_title": "Percentages of Respondents Familiar with the Concepts of Virtual Reality and Augmented Reality in Four Countries in 2022",
+  "chart_type": "bar",
+  "unit": "%",
+  "chart_text": "Percentages of Respondents Familiar with the Concepts of Virtual Reality and Augmented Reality in Four Countries in 2022\n(unit: %)\nCategory | Virtual Reality (VR) | Augmented Reality (AR)\nSouth Korea | 77 | 70\nCanada | 74 | 43\nJapan | 67 | 43\nSwitzerland | 57 | 46\nNote: The responses of \"very familiar\" and \"somewhat familiar\" are combined as \"familiar\" in the given data.",
+  "categories": [
+    "South Korea",
+    "Canada",
+    "Japan",
+    "Switzerland"
+  ],
+  "series": [
+    {
+      "name": "Virtual Reality (VR)",
+      "values": [
+        77,
+        74,
+        67,
+        57
+      ]
+    },
+    {
+      "name": "Augmented Reality (AR)",
+      "values": [
+        70,
+        43,
+        43,
+        46
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: The responses of \"very familiar\" and \"somewhat familiar\" are combined as \"familiar\" in the given data.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

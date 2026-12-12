@@ -3,6 +3,10 @@
 // 「빼고 읽기」 다리(앞 문장→뒤 문장)를 세우고, 학습자가 표시한 연결 판단을 모양·경고로 되돌려 준다.
 // 정답을 모르므로 채점하지 않는다. 경고는 「한 표지어만으로 결론」 같은 판단 방식의 실패 조건만 가리킨다.
 import type { EvidenceUnit, JudgmentItem } from './types'
+import { getCriteria } from '../method/ledger'
+
+/** 연결사 오해 — 원장(R-IRRELEVANT) myths 에서 읽는다. 없으면 상태 문장만. */
+const CONNECTIVE_MYTH = getCriteria('R-IRRELEVANT')?.myths.find((m) => m.myth.includes('연결사'))
 
 const CIRCLED = ['①', '②', '③', '④', '⑤'] as const
 
@@ -130,7 +134,7 @@ export function toggleSuspect(state: ToolState, n: number): ToolState {
 export type Warning = { seam: Seam | 'slot'; code: 'connective-only' | 'topic-only-holds' | 'no-cue' | 'limit-removable' | 'one-side'; text: string }
 
 const WARN_TEXT: Record<Warning['code'], string> = {
-  'connective-only': '연결사만 근거로 댔다. However·Similarly 같은 표지는 방향을 약속할 뿐이다 — 뒤 내용이 그 약속을 지키는지 논지 방향을 함께 확인하라.',
+  'connective-only': `연결사만 근거로 댔다.${CONNECTIVE_MYTH ? ` 「${CONNECTIVE_MYTH.myth}」 — ${CONNECTIVE_MYTH.verdict}` : ''}`,
   'topic-only-holds': '같은 화제어만 보고 이어진다고 했다. 표면 화제어가 같아도 논지 방향(무엇을 주장·비교하는가)이 어긋나면 무관할 수 있다.',
   'no-cue': '판단만 있고 근거 종류가 없다. 무엇으로 이어지거나 끊기는지 하나 이상 골라라.',
   'limit-removable': '빼도 이어진다는 것만으로는 무관이 아니다. 앞뒤와 모두 이어지는 귀결·요약·예시 문장도 빼면 매끄럽게 읽힌다 — 원리의 한계다.',

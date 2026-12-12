@@ -24,6 +24,7 @@ import { MeaningRelationView } from './MeaningRelationView'
 import { MeaningBoundaryView, MeaningWholeView } from './MeaningWholeView'
 import { useMeaningNarration } from './useMeaningNarration'
 import styles from './theater.module.css'
+import { lureBranchOf } from '@/lib/csat/method/lure-names'
 
 const ROLE_LABEL: Record<string, string> = { main: '핵심 줄기', modifier: '꾸밈', clause: '절', connector: '연결어' }
 
@@ -297,7 +298,7 @@ export function MeaningSupportPanel({
           {showDeep && unit.misunderstanding ? (
             <p className="break-keep" data-testid="ms-misunderstanding">
               <span className={styles.diagramLabel}>이렇게 읽으면 달라져요</span>
-              「{unit.misunderstanding.alteredKo}」 — {FACET_LABEL[unit.misunderstanding.lostFacet]}이(가) 바뀐다. {unit.misunderstanding.whyWrongKo}
+              「{unit.misunderstanding.alteredKo}」 — {lureBranchOf('facet', unit.misunderstanding.lostFacet) ?? FACET_LABEL[unit.misunderstanding.lostFacet]} — {unit.misunderstanding.whyWrongKo}
             </p>
           ) : null}
 

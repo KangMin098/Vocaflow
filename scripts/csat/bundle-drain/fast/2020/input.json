@@ -1,0 +1,403 @@
+{
+  "name": "../bundle-drain/fast/2020",
+  "items": [
+    {
+      "id": "2020#25",
+      "type_id": "R-CHART",
+      "gold": true,
+      "bind": {
+        "analysis_id": "0a5856b9-5f1f-4c05-9b5b-c5b85177e785",
+        "version": 5,
+        "passage_sha": "0299a48c9149"
+      },
+      "takeaway": {
+        "core": "선지는 도표 값을 비교 · 순위로 말한다.",
+        "method": "범주와 단위를 확인하고 직접 계산한다."
+      },
+      "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The above graph shows the world population access to electricity in 1997 and in 2017."
+        },
+        {
+          "k": 1,
+          "text": "① The percentage of the total world population with electricity access in 2017 was 11 percentage points higher than that in 1997."
+        },
+        {
+          "k": 2,
+          "text": "② Both in 1997 and in 2017, less than 80% of the rural population had access to electricity while over 90% of the urban population had access to electricity."
+        },
+        {
+          "k": 3,
+          "text": "③ In 1997, 36% of the rural population did not have electricity access while 5% of the urban population did not have access to electricity."
+        },
+        {
+          "k": 4,
+          "text": "④ The percentage of the rural population without electricity access in 2017 was 20 percentage points lower than that in 1997."
+        },
+        {
+          "k": 5,
+          "text": "⑤ The percentage of the urban population without electricity access decreased from 5% in 1997 to 3% in 2017."
+        }
+      ],
+      "choices": [
+        "The percentage of the total world population with electricity access in 2017 was 11 percentage points higher than that in 1997.",
+        "Both in 1997 and in 2017, less than 80% of the rural population had access to electricity while over 90% of the urban population had access to electricity.",
+        "In 1997, 36% of the rural population did not have electricity access while 5% of the urban population did not have access to electricity.",
+        "The percentage of the rural population without electricity access in 2017 was 20 percentage points lower than that in 1997.",
+        "The percentage of the urban population without electricity access decreased from 5% in 1997 to 3% in 2017."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          5
+        ],
+        "quote": "The percentage of the rural population without electricity access in 2017 was 20 percentage points lower than that in 1997.",
+        "reasoning": "rural 막대의 without(밝은 윗부분) 값은 1997 년 36%, 2017 년 21% 다. 36 − 21 = 15 이므로 2017 이 1997 보다 15 percentage points 낮다. [5] 의 20 은 이 차이와 다르다."
+      },
+      "design_intent": "rural 의 without electricity 비율은 1997 년 36%, 2017 년 21% 로 차이가 15 percentage points 다. 그런데 rural with 비율 79% 와 1997 total 등 다른 값들이 함께 있어, 64→79(15)나 36−21 을 계산하지 않고 어림하면 20 이라는 둥근 숫자에 끌린다. 출제자는 [5] 에 차이 값만 바꿔 넣어 두 해의 같은 칸을 실제로 빼는지를 가른다.",
+      "choice_analysis": [
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "선지의 'rural population without electricity access' 는 rural 막대 윗부분(1997 36%, 2017 21%)을 가리키고, '20 percentage points lower' 는 그 차이를 주장한다. 실제 차이는 36 − 21 = 15 percentage points 라서 20 이 틀린 값이다. lower 라는 방향은 맞고 차이 값만 바뀌었다.",
+          "confirmed_at": {
+            "note": "원본 도표 확인 — 2020_영어_짝.pdf 4쪽, 읽은 값(with/without %): 1997 rural 64/36, urban 95/5, total 78/22; 2017 rural 79/21, urban 97/3, total 89/11",
+            "sentence_index": [
+              5
+            ]
+          }
+        },
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "[2] 는 total 막대의 with 값 두 개를 비교한다. 1997 78%, 2017 89% 로 89 − 78 = 11 이므로 11 percentage points higher 가 맞는 진술이다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "[3] 은 rural with 값(1997 64%, 2017 79%)이 둘 다 80 미만이고 urban with 값(95%, 97%)이 둘 다 90 초과라는 주장이다. 네 칸 모두 조건을 만족해 맞는 진술이다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "[4] 는 1997 년의 without 값 두 개를 말한다. rural 윗부분 36%, urban 윗부분 5% 로 도표와 같아 맞는 진술이다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "[6] 은 urban without 값이 1997 5% 에서 2017 3% 로 줄었다는 주장이다. 두 해 urban 막대 윗부분 값과 같고 감소 방향도 맞다."
+        }
+      ]
+    },
+    {
+      "id": "2020#26",
+      "type_id": "R-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "7cbbcab8-e906-4327-ab89-426d8a6ecd36",
+        "version": 5,
+        "passage_sha": "9443840720f5"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "The Nuer에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The Nuer are one of the largest ethnic groups in South Sudan, primarily residing in the Nile River Valley."
+        },
+        {
+          "k": 1,
+          "text": "The Nuer are a cattle-raising people, whose everyday lives revolve around their cattle."
+        },
+        {
+          "k": 2,
+          "text": "They have various terms related to cattle, so they can distinguish between hundreds of types of cows, based on color, markings, and shape of horns."
+        },
+        {
+          "k": 3,
+          "text": "They prefer to be called by the names of the cattle they raise."
+        },
+        {
+          "k": 4,
+          "text": "The commonest daily foods for the Nuer are dairy products, especially milk for the young and soured milk, like yogurt, for adults."
+        },
+        {
+          "k": 5,
+          "text": "And wild fruits and nuts are favorite snacks for the Nuer."
+        },
+        {
+          "k": 6,
+          "text": "The Nuer also have a culture of counting only older members of the family."
+        },
+        {
+          "k": 7,
+          "text": "They believe that counting the number of children one has could result in misfortune and prefer to report fewer children than they have."
+        }
+      ],
+      "choices": [
+        "주로 Nile River Valley에 거주한다.",
+        "소와 관련된 다양한 용어를 가지고 있다.",
+        "자신들이 기르는 소의 이름으로 불리는 것을 선호한다.",
+        "가장 일반적인 일상 음식은 유제품이다.",
+        "어린 자녀의 수를 세는 것이 행운을 가져온다고 믿는다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          8
+        ],
+        "quote": "They believe that counting the number of children one has could result in misfortune and prefer to report fewer children than they have.",
+        "reasoning": "[8]은 자녀 수를 세는 것이 불운(misfortune)을 부를 수 있다고 믿어 실제보다 적게 보고한다고 쓴다. 선지는 같은 행위가 행운을 가져온다고 믿는다고 하므로 결과의 극성이 반대다."
+      },
+      "design_intent": "[8]의 대상(아이 수를 세는 일)은 선지에 그대로 두고 결과 명사 misfortune 을 「행운」으로 뒤집었다. [7]의 「나이 든 구성원만 센다」는 관습과 함께 읽어 세지 않는 이유를 확인하게 한 설계다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              1
+            ]
+          },
+          "how_to_reject": "[1] 'primarily residing in the Nile River Valley' 가 '주로 Nile River Valley에 거주한다' 와 대응한다(primarily = 주로). 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              3
+            ]
+          },
+          "how_to_reject": "[3] 'They have various terms related to cattle' 이 '소와 관련된 다양한 용어를 가지고 있다' 와 그대로 대응한다. 일치하므로 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              4
+            ]
+          },
+          "how_to_reject": "[4] 'They prefer to be called by the names of the cattle they raise' 가 '자신들이 기르는 소의 이름으로 불리는 것을 선호한다' 와 대응한다. 맞아서 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              5
+            ]
+          },
+          "how_to_reject": "[5] 'The commonest daily foods for the Nuer are dairy products' 가 '가장 일반적인 일상 음식은 유제품이다' 와 대응한다. 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "[8]의 'counting the number of children one has' 는 선지의 '어린 자녀의 수를 세는 것' 과 대응하지만, 'could result in misfortune' 은 선지의 '행운을 가져온다고 믿는다' 와 반대다. 바뀐 성분은 결과 명사 misfortune 하나다.",
+          "confirmed_at": {
+            "note": "[8] 한 문장에서 바뀐 성분이 확정된다",
+            "sentence_index": [
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2020#27",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "4556a19d-ebe9-4893-bd4c-37e652a3c200",
+        "version": 5,
+        "passage_sha": "d65a173834ed"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "Green Tea Packaging Design Competition에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Green Tea Packaging Design Competition Take the opportunity to design the packaging box for brand-new green tea products of TIIS Tea in the competition!"
+        },
+        {
+          "k": 1,
+          "text": "Deadline: December 2, 2019, 6:00 p.m."
+        },
+        {
+          "k": 2,
+          "text": "Participants: Lokota County residents only Details ∙ Our company name “TIIS Tea” should appear on the design. ∙ The competition theme is “Go Green with Green Tea.” ∙ Entries (JPG format only) should be submitted by email to designmanager@tiistea.com."
+        },
+        {
+          "k": 3,
+          "text": "Evaluation Criteria ∙ Functionality ∙ Creativity ∙ Eco-friendliness Awards ∙ 1st place: $1,000 ∙ 2nd place: $500 ∙ 3rd place: $250 (The first-place winner’s signature will be printed on the packaging box.)"
+        },
+        {
+          "k": 4,
+          "text": "Please visit www.tiistea.com to learn more about the competition."
+        }
+      ],
+      "choices": [
+        "신제품 녹차를 위한 포장 상자 디자인 대회이다.",
+        "Lokota County 주민들만 참가할 수 있다.",
+        "출품작은 직접 방문하여 제출해야 한다.",
+        "평가 기준에 창의성이 포함된다.",
+        "1등 수상자의 서명이 포장 상자에 인쇄될 것이다."
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          3
+        ],
+        "quote": "Entries (JPG format only) should be submitted by email to designmanager@tiistea.com.",
+        "reasoning": "submitted by email 이 제출 수단을 이메일로 정한다. 선지 ③의 「직접 방문하여 제출」은 수단이 다르다."
+      },
+      "design_intent": "Details 셋째 항목 Entries ... should be submitted by email 에서 「출품작」「제출」은 선지에 남기고 수단만 이메일→직접 방문으로 바꿨다. JPG 형식 괄호가 수단 낱말과 술어 사이에 끼어 있다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "1번 문장 design the packaging box for brand-new green tea products 가 「신제품 녹차를 위한 포장 상자 디자인 대회」와 brand-new=신제품까지 대응한다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장 Participants: Lokota County residents only 의 only 가 「주민들만」과 일치한다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "근거의 'submitted by email' 이 선지 「직접 방문하여 제출해야 한다」와 수단이 다르고 'Entries' 는 「출품작」과 같다. 바뀐 성분은 제출 수단 하나다.",
+          "confirmed_at": {
+            "note": "3번 문장 Details 셋째 항목.",
+            "sentence_index": [
+              3
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장 Evaluation Criteria 의 Creativity 가 「평가 기준에 창의성이 포함된다」와 대응한다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장 괄호 The first-place winner’s signature will be printed on the packaging box 가 선지와 주체·행위가 같다."
+        }
+      ]
+    },
+    {
+      "id": "2020#42",
+      "type_id": "X-VOCAB",
+      "gold": true,
+      "bind": {
+        "analysis_id": "5c6e6e99-3f99-4321-8f45-b6fc2841f843",
+        "version": 8,
+        "passage_sha": "acafef782478"
+      },
+      "takeaway": {
+        "core": "문맥이 낱말이 가야 할 방향을 정한다.",
+        "method": "밑줄 낱말을 반대말로 바꿔 읽어 본다."
+      },
+      "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "For quite some time, science educators believed that “hands-on” activities were the answer to children’s understanding through their participation in science-related activities."
+        },
+        {
+          "k": 1,
+          "text": "Many teachers believed that students merely engaging in activities and (a) manipulating objects would organize the information to be gained and the knowledge to be understood into concept comprehension."
+        },
+        {
+          "k": 2,
+          "text": "Educators began to notice that the pendulum had swung too far to the “hands-on” component of inquiry as they realized that the knowledge was not (b) inherent in the materials themselves, but in the thought and metacognition about what students had done in the activity."
+        },
+        {
+          "k": 3,
+          "text": "We now know that “hands-on” is a dangerous phrase when speaking about learning science."
+        },
+        {
+          "k": 4,
+          "text": "The (c) missing ingredient is the “minds-on” part of the instructional experience."
+        },
+        {
+          "k": 5,
+          "text": "(d) Uncertainty about the knowledge intended in any activity comes from each student’s re-creation of concepts ― and discussing, thinking, arguing, listening, and evaluating one’s own preconceptions after the activities, under the leadership of a thoughtful teacher, can bring this about."
+        },
+        {
+          "k": 6,
+          "text": "After all, a food fight is a hands-on activity, but about all you would learn was something about the aerodynamics of flying mashed potatoes!"
+        },
+        {
+          "k": 7,
+          "text": "Our view of what students need to build their knowledge and theories about the natural world (e) extends far beyond a “hands-on activity.”"
+        },
+        {
+          "k": 8,
+          "text": "While it is important for students to use and interact with materials in science class, the learning comes from the sense-making of students’ “hands-on” experiences."
+        }
+      ],
+      "choices": [
+        "(a)",
+        "(b)",
+        "(c)",
+        "(d)",
+        "(e)"
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          5,
+          6
+        ],
+        "quote": "comes from each student’s re-creation of concepts ― and discussing, thinking, arguing, listening, and evaluating one’s own preconceptions after the activities",
+        "reasoning": "[5]가 빠진 재료를 minds-on 이라 했고, [6]은 그 minds-on 활동(re-creation of concepts · discussing, thinking ... evaluating)이 무엇을 낳는지 말한다. 사려 깊은 교사의 지도 아래 개념을 재구성하고 선입견을 평가하는 과정이 만들어 내는 것은 의도된 지식에 대한 확실성이다. 그 과정이 불확실성을 만든다면 [5]가 그것을 빠진 재료라고 권할 이유가 없다."
+      },
+      "design_intent": "「hands-on」만으로는 부족하고 「minds-on」이 빠진 재료라는 글에서, 활동 뒤의 토론·사고·평가가 지식에 대한 확실성을 만든다는 문장을 (d) 첫 낱말 하나로 뒤집었다. 앞 문장들이 hands-on 을 위험한 말이라 부르는 부정적 분위기라 Uncertainty 가 그 분위기와 이어져 보이게 했다. 문맥상 그 자리는 「확실성」 쪽 낱말이어야 한다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "(a) manipulating 은 문맥에 맞다. [2]는 학생들이 활동에 참여하고 물건을 「조작하는」 것만으로 개념 이해가 생긴다고 교사들이 믿었다고 말하는데, [1]의 hands-on activities 가 바로 물건을 손으로 다루는 활동이다. merely engaging in activities 와 나란한 손 활동이라 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "(b) inherent 는 문맥에 맞다. [3]의 not ... in the materials themselves, but in the thought and metacognition 구조에서 지식이 재료 자체에 「내재하지」 않고 사고에 있다는 대비가 선다. 진자가 hands-on 쪽으로 너무 기울었다는 같은 문장의 깨달음과도 맞는다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "(c) missing 은 문맥에 맞다. [4]가 hands-on 은 위험한 말이라 했고, [5]는 교육 경험에서 「빠진」 재료가 minds-on 이라고 짚는다. [3]의 지식은 사고와 메타인지에 있다는 말을 이어받아 그동안 빠져 있던 것을 지목하므로 방향이 맞다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "[6]의 주어 자리가 「(d) about the knowledge intended」이고 그것이 comes from each student’s re-creation of concepts 이며 discussing ... evaluating 이 can bring this about 이라 했으므로, 이 문장은 [5]의 minds-on 이 낳는 결과를 말한다. 개념을 재구성하고 선입견을 평가해 얻는 것은 문맥상 「확실성」 쪽이고, Uncertainty 는 권장되는 과정의 결과를 부정적으로 뒤집는다.",
+          "confirmed_at": {
+            "note": "[5] 의 minds-on 지목과 [6] 의 re-creation · can bring this about 이 함께 확정한다. 공식 정답 수정어는 미확인이라 학습자 필드에 적지 않고 문맥 방향으로만 설명했다.",
+            "sentence_index": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "(e) extends 는 문맥에 맞다. [8]은 학생이 지식을 쌓는 데 필요한 것에 대한 우리의 관점이 hands-on activity 를 훨씬 「넘어선다」고 말하고, [9]가 learning comes from the sense-making 이라 해 손 활동 너머 의미 형성을 강조한다. far beyond 와 [9] 가 같은 방향이라 답이 아니다."
+        }
+      ]
+    }
+  ]
+}
