@@ -1,0 +1,53 @@
+// apps/web/src/lib/play-content/__tests__/companions.test.ts
+import { describe, expect, it } from 'vitest'
+import { availableCompanions, companionState, COMPANIONS } from '../companions'
+import { cleanEquipped, DECORATIONS, decorationStates, toggleEquipped } from '../decorations'
+import type { PlayGrowth } from '../growth'
+
+function growth({ listen = 0, speak = 0, read = 0, write = 0, known = 0, days = 0 } = {}): PlayGrowth {
+  const s = (total: number) => ({ total, today: 0, week: 0 })
+  return { skills: { listen: s(listen), speak: s(speak), read: s(read), write: s(write) }, words: { known, met: known, next: 10, previous: 0 }, listening: { week: null, lastWeek: null }, daysThisWeek: days }
+}
+const byId = (id: string) => COMPANIONS.find(companion => companion.id === id)!
+
+describe('애니풍 동료 — 담당 기능의 실제 놀이(훈련)로만 자란다', () => {
+  it('그 기능을 한 번도 안 했으면 알도 없다', () => {
+    const state = companionState(byId('lumi'), growth({ speak: 50 }), 1)
+    expect(state.stage).toBe(0)
+    expect(state.next).toBe('듣기 훈련 1번이면 알을 받아요')
+  })
+  it('문턱(1·10·30·60·100)마다 한 단계, 남은 횟수는 실제 값', () => {
+    expect(companionState(byId('momo'), growth({ read: 1 }), 1)).toMatchObject({ stage: 1, trained: 1, next: '읽기 훈련 9번 더' })
+    expect(companionState(byId('momo'), growth({ read: 59 }), 1)).toMatchObject({ stage: 3, next: '읽기 훈련 1번 더' })
+    expect(companionState(byId('kiko'), growth({ write: 140 }), 1)).toMatchObject({ stage: 5, next: null })
+  })
+  it('드래곤은 길들이기 규칙을 그대로 쓴다', () => {
+    expect(companionState(byId('dragon'), growth({ speak: 5, listen: 1 }), 1).stage).toBe(2)
+  })
+  it('원화가 없는 동료는 장면에 나오지 않는다', () => {
+    const shown = availableCompanions(growth({ speak: 5, listen: 5, read: 5, write: 5 }), 1).map(state => state.companion.id)
+    expect(shown).toEqual(COMPANIONS.filter(companion => companion.hasArt).map(companion => companion.id))
+  })
+})
+
+describe('꾸미기 아이템 — 실제 이정표로만 해금, 장착은 최대 3개', () => {
+  it('조건에 닿은 아이템만 열린다', () => {
+    const open = decorationStates(growth({ known: 12, days: 3, read: 10 })).filter(state => state.unlocked).map(state => state.decoration.id)
+    expect(open).toEqual(['star-lamp', 'ribbon-cushion', 'flower-pot'])
+    expect(decorationStates(growth({ known: 25 })).find(state => state.decoration.id === 'rainbow-mat')?.left).toBe(5)
+  })
+  it('저장값에서 잠긴·모르는·중복 아이템을 뺀다', () => {
+    expect(cleanEquipped(['star-lamp', 'crown', 'nope', 'star-lamp'], growth({ known: 12 }))).toEqual(['star-lamp'])
+  })
+  it('토글: 넣고 빼고, 넷째는 가장 오래된 것을 밀어낸다', () => {
+    expect(toggleEquipped(['star-lamp'], 'star-lamp')).toEqual([])
+    expect(toggleEquipped(['star-lamp', 'flower-pot', 'mic-flag'], 'crown')).toEqual(['flower-pot', 'mic-flag', 'crown'])
+  })
+  it('등급은 해금 문턱을 따라 단계적으로 오른다(같은 종류 조건 안에서 문턱이 높으면 등급도 같거나 높다)', () => {
+    const key = (rule: (typeof DECORATIONS)[number]['rule']) => rule.kind === 'skill' ? `skill-${rule.skill}` : rule.kind
+    for (const a of DECORATIONS) for (const b of DECORATIONS) {
+      if (key(a.rule) === key(b.rule) && a.rule.at < b.rule.at) expect(a.tier).toBeLessThanOrEqual(b.tier)
+    }
+    expect(DECORATIONS.filter(item => item.tier === 4).map(item => item.id)).toEqual(['treasure'])
+  })
+})

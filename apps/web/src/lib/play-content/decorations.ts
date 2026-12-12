@@ -1,0 +1,68 @@
+// apps/web/src/lib/play-content/decorations.ts
+// 동료 둥지 꾸미기 아이템 — 실제 학습 이정표에 닿아야만 열린다(구매·뽑기·광고 없음).
+// 장착은 이 기기에만 저장하고 최대 3개. 장착은 꾸미기일 뿐 성장에 산입하지 않는다.
+
+import type { PlayGrowth, Skill } from './growth'
+
+export type DecorationId = 'star-lamp' | 'ribbon-cushion' | 'flower-pot' | 'note-mobile' | 'mic-flag' | 'pencil-fence' | 'rainbow-mat' | 'book-tower' | 'moon-bell' | 'star-cape' | 'crown' | 'treasure'
+
+type Rule = { kind: 'words'; at: number } | { kind: 'skill'; skill: Skill; at: number } | { kind: 'days'; at: number }
+
+/** 등급: 해금 문턱이 높을수록 높은 등급 — 1 보통 · 2 반짝 · 3 빛나는 · 4 전설 */
+export type DecorationTier = 1 | 2 | 3 | 4
+export const TIER_NAMES: Record<DecorationTier, string> = { 1: '보통', 2: '반짝', 3: '빛나는', 4: '전설' }
+
+export interface Decoration { id: DecorationId; name: string; rule: Rule; tier: DecorationTier }
+
+export const MAX_EQUIPPED = 3
+
+export const DECORATIONS: readonly Decoration[] = [
+  { id: 'star-lamp', name: '별 등불', rule: { kind: 'words', at: 10 }, tier: 1 },
+  { id: 'ribbon-cushion', name: '리본 방석', rule: { kind: 'days', at: 3 }, tier: 1 },
+  { id: 'flower-pot', name: '꽃 화분', rule: { kind: 'skill', skill: 'read', at: 10 }, tier: 1 },
+  { id: 'mic-flag', name: '마이크 깃발', rule: { kind: 'skill', skill: 'speak', at: 10 }, tier: 1 },
+  { id: 'pencil-fence', name: '연필 울타리', rule: { kind: 'skill', skill: 'write', at: 10 }, tier: 1 },
+  { id: 'note-mobile', name: '음표 모빌', rule: { kind: 'skill', skill: 'listen', at: 20 }, tier: 2 },
+  { id: 'rainbow-mat', name: '무지개 매트', rule: { kind: 'words', at: 30 }, tier: 2 },
+  { id: 'book-tower', name: '책 탑', rule: { kind: 'skill', skill: 'read', at: 30 }, tier: 2 },
+  { id: 'star-cape', name: '별 망토', rule: { kind: 'skill', skill: 'speak', at: 30 }, tier: 2 },
+  { id: 'moon-bell', name: '달 종', rule: { kind: 'skill', skill: 'listen', at: 60 }, tier: 3 },
+  { id: 'crown', name: '반짝 왕관', rule: { kind: 'words', at: 60 }, tier: 3 },
+  { id: 'treasure', name: '보물 상자', rule: { kind: 'words', at: 100 }, tier: 4 },
+]
+
+const SKILL_LABEL: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
+
+function progress(rule: Rule, growth: PlayGrowth): number {
+  if (rule.kind === 'words') return growth.words.known
+  if (rule.kind === 'days') return growth.daysThisWeek
+  return growth.skills[rule.skill].total
+}
+
+/** 해금 조건 문장 */
+export function ruleText(rule: Rule): string {
+  if (rule.kind === 'words') return `낱말 ${rule.at}개 기억하기`
+  if (rule.kind === 'days') return `한 주에 ${rule.at}일 놀기`
+  return `${SKILL_LABEL[rule.skill]} ${rule.at}번`
+}
+
+export interface DecorationState { decoration: Decoration; unlocked: boolean; left: number }
+
+export function decorationStates(growth: PlayGrowth): DecorationState[] {
+  return DECORATIONS.map(decoration => {
+    const now = progress(decoration.rule, growth)
+    return { decoration, unlocked: now >= decoration.rule.at, left: Math.max(0, decoration.rule.at - now) }
+  })
+}
+
+/** 저장된 장착 목록을 정리: 없는 id·잠긴 아이템·중복 제거, 최대 3개 */
+export function cleanEquipped(saved: readonly string[], growth: PlayGrowth): DecorationId[] {
+  const open = new Set(decorationStates(growth).filter(state => state.unlocked).map(state => state.decoration.id))
+  return [...new Set(saved)].filter((id): id is DecorationId => open.has(id as DecorationId)).slice(0, MAX_EQUIPPED)
+}
+
+/** 장착 토글: 이미 있으면 빼고, 없으면 넣는다(가득 차면 가장 오래된 것을 뺀다) */
+export function toggleEquipped(list: readonly DecorationId[], id: DecorationId): DecorationId[] {
+  if (list.includes(id)) return list.filter(item => item !== id)
+  return [...list, id].slice(-MAX_EQUIPPED)
+}

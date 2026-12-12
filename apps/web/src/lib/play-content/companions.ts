@@ -1,0 +1,75 @@
+// apps/web/src/lib/play-content/companions.ts
+// 애니풍 동료들 — 영어 4기능마다 담당 동료가 있고, 그 기능을 실제로 놀아야(= 훈련) 자란다.
+// 드래곤은 말하기·기억 낱말·레벨을 함께 보는 길들이기 규칙(dragon.ts)을 그대로 쓴다.
+// 모든 단계·해금은 실제 기록에서만 계산한다. 쉬어도 내려가지 않는다(누적값만). 벌·뽑기·유료 없음.
+
+import { DRAGON_STAGES, dragonNext, dragonStage } from './dragon'
+import type { PlayGrowth, Skill } from './growth'
+import type { SfxName } from './sfx'
+
+export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko'
+
+export interface Companion {
+  id: CompanionId
+  name: string
+  /** 한 줄 소개 — 무엇을 하면 자라는지 */
+  intro: string
+  /** 담당 기능(드래곤은 말하기) */
+  skill: Skill
+  /** 훈련 이름(그 기능의 놀이를 이렇게 부른다) */
+  training: string
+  stageNames: readonly string[]
+  /** 대표 색 */
+  color: string
+  /** 원화 파일 접두사: /kids/<art>-<stage>.webp */
+  art: string
+  /** 원화가 준비됐는지 — 없으면 도감에 「곧 만나요」로만 보인다 */
+  hasArt: boolean
+  /** 쓰다듬을 때 소리 */
+  voice: SfxName
+}
+
+/** 기능 동료의 단계 문턱: 그 기능 누적 놀이 횟수 */
+export const COMPANION_STAGE_AT = [1, 10, 30, 60, 100] as const
+
+export const COMPANIONS: readonly Companion[] = [
+  { id: 'dragon', name: '영어 드래곤', intro: '말하기로 신뢰를 쌓고 낱말로 훈련해요', skill: 'speak', training: '말하기 훈련', stageNames: DRAGON_STAGES.map(stage => stage.name), color: '#5ed6aa', art: 'dragon', hasArt: true, voice: 'chirp' },
+  { id: 'lumi', name: '루미', intro: '듣기 놀이를 할수록 귀가 밝아져요', skill: 'listen', training: '듣기 훈련', stageNames: ['달빛 알', '아기 루미', '꼬마 루미', '음표 루미', '별빛 루미'], color: '#b8a4ff', art: 'lumi', hasArt: true, voice: 'chime' },
+  { id: 'momo', name: '모모', intro: '책을 읽을수록 지혜가 자라요', skill: 'read', training: '읽기 훈련', stageNames: ['책갈피 알', '아기 모모', '꼬마 모모', '책벌레 모모', '현자 모모'], color: '#ffb347', art: 'momo', hasArt: false, voice: 'page' },
+  { id: 'kiko', name: '키코', intro: '쓰기 놀이를 할수록 붓이 커져요', skill: 'write', training: '쓰기 훈련', stageNames: ['붓끝 알', '아기 키코', '꼬마 키코', '글씨 키코', '마법 붓 키코'], color: '#ff8fb1', art: 'kiko', hasArt: false, voice: 'swish' },
+]
+
+export interface CompanionState {
+  companion: Companion
+  /** 0 = 아직 알도 없음 */
+  stage: number
+  /** 훈련 횟수 = 그 기능의 실제 누적 놀이 수 */
+  trained: number
+  /** 다음 단계까지 남은 실제 조건(마지막이면 null) */
+  next: string | null
+  /** 오늘 훈련했는지 */
+  today: number
+}
+
+export function companionState(companion: Companion, growth: PlayGrowth, levelOrder: number | null | undefined): CompanionState {
+  const skill = growth.skills[companion.skill]
+  if (companion.id === 'dragon') {
+    const now = dragonStage(growth, levelOrder)
+    const stage = now?.stage ?? 0
+    const next = stage === 0 ? '첫 놀이를 하면 알을 받아요' : (() => {
+      const left = dragonNext(growth, levelOrder, stage)
+      if (!left) return null
+      return [left.speak > 0 && `말하기 ${left.speak}번`, left.known > 0 && `낱말 ${left.known}개`, left.level > 0 && `레벨 ${left.level} 더`].filter(Boolean).join(' · ') || null
+    })()
+    return { companion, stage, trained: skill.total, next, today: skill.today }
+  }
+  const stage = COMPANION_STAGE_AT.filter(at => skill.total >= at).length
+  const nextAt = COMPANION_STAGE_AT[stage]
+  const next = nextAt === undefined ? null : stage === 0 ? `${companion.training} 1번이면 알을 받아요` : `${companion.training} ${nextAt - skill.total}번 더`
+  return { companion, stage, trained: skill.total, next, today: skill.today }
+}
+
+/** 장면에 보일 수 있는 동료 — 원화가 있고 알 이상인 동료 */
+export function availableCompanions(growth: PlayGrowth, levelOrder: number | null | undefined): CompanionState[] {
+  return COMPANIONS.map(companion => companionState(companion, growth, levelOrder)).filter(state => state.companion.hasArt && state.stage > 0)
+}

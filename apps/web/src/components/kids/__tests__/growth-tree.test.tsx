@@ -56,6 +56,22 @@ describe('나의 영어 나무', () => {
     expect(host.querySelector('.play-tree-missions > b')?.textContent).toBe('오늘의 미션 2/3')
     expect(host.querySelector('.play-tree-stage-box .play-dragon-pet')).not.toBeNull()
   })
+  it('lets the child pick a companion that grew from real plays and decorate its nest with unlocked items', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} childId="kid-friends" />))
+    const pet = () => host.querySelector<HTMLElement>('.play-tree-stage-box .play-companion-pet')
+    expect(pet()?.dataset.companion).toBe('dragon')
+    const lumi = host.querySelector<HTMLButtonElement>('.play-companion-list li[data-companion="lumi"] button')!
+    expect(lumi.disabled).toBe(false)
+    await act(async () => lumi.click())
+    expect(pet()?.dataset.companion).toBe('lumi')
+    expect(pet()?.dataset.stage).toBe('2')
+    expect(localStorage.getItem('everyen-play-companion:kid-friends')).toBe('lumi')
+    const decor = [...host.querySelectorAll<HTMLButtonElement>('.play-decor-list button')]
+    expect(decor.filter(button => !button.disabled)).toHaveLength(4)
+    await act(async () => decor[0].click())
+    expect(host.querySelectorAll('.play-companion-decor i')).toHaveLength(1)
+    expect(localStorage.getItem('everyen-play-decor:kid-friends')).toBe('["star-lamp"]')
+  })
   it('hides the listening rate when it was not measured', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ listening: { week: null, lastWeek: null } })} />))
     expect(host.querySelector('.play-growth-listen')).toBeNull()

@@ -1,0 +1,131 @@
+// apps/web/src/components/kids/PlayCompanions.tsx
+'use client'
+// 애니풍 동료들: 고른 동료가 나무 옆 둥지에 살고(쓰다듬기·변신), 아래 도감에서 동료 고르기·훈련 현황·둥지 꾸미기.
+// 단계·해금은 실제 기록에서만 계산한다(lib/play-content/companions.ts · decorations.ts). 쓰다듬기·꾸미기는 성장에 산입하지 않는다.
+// 설계: docs/vocaflow-2.0/PLAY_GROWTH_EVENTS.md §4
+import { Bell, BookOpen, Check, Crown, Flower2, Gem, Heart, Lamp, Library, Lock, Mic, Music, Pencil, Rainbow, Ribbon, Sparkles } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { COMPANIONS, companionState, type CompanionId, type CompanionState } from '@/lib/play-content/companions'
+import { cleanEquipped, DECORATIONS, decorationStates, MAX_EQUIPPED, ruleText, TIER_NAMES, toggleEquipped, type DecorationId } from '@/lib/play-content/decorations'
+import type { PlayGrowth } from '@/lib/play-content/growth'
+import { sfx } from '@/lib/play-content/sfx'
+import { PlayBurst } from './PlayBurst'
+
+const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [decoration.id, decoration])) as Record<DecorationId, (typeof DECORATIONS)[number]>
+
+export const DECOR_ICON: Record<DecorationId, ReactNode> = {
+  'star-lamp': <Lamp size={22} aria-hidden="true" />, 'ribbon-cushion': <Ribbon size={22} aria-hidden="true" />, 'flower-pot': <Flower2 size={22} aria-hidden="true" />,
+  'mic-flag': <Mic size={22} aria-hidden="true" />, 'pencil-fence': <Pencil size={22} aria-hidden="true" />, 'note-mobile': <Music size={22} aria-hidden="true" />,
+  'rainbow-mat': <Rainbow size={22} aria-hidden="true" />, 'book-tower': <Library size={22} aria-hidden="true" />, 'star-cape': <Sparkles size={22} aria-hidden="true" />,
+  'moon-bell': <Bell size={22} aria-hidden="true" />, crown: <Crown size={22} aria-hidden="true" />, treasure: <Gem size={22} aria-hidden="true" />,
+}
+
+/** 동료 선택·꾸미기 상태(이 기기에 저장) */
+export function useCompanions(growth: PlayGrowth, childId: string | undefined, levelOrder: number | null | undefined) {
+  const states = COMPANIONS.map(companion => companionState(companion, growth, levelOrder))
+  const ready = states.filter(state => state.companion.hasArt && state.stage > 0)
+  const [picked, setPicked] = useState<CompanionId | null>(null)
+  const [equipped, setEquipped] = useState<DecorationId[]>([])
+  useEffect(() => {
+    if (!childId) return
+    try {
+      setPicked((localStorage.getItem(`everyen-play-companion:${childId}`) as CompanionId | null) ?? null)
+      setEquipped(cleanEquipped(JSON.parse(localStorage.getItem(`everyen-play-decor:${childId}`) ?? '[]') as string[], growth))
+    } catch { /* 저장소 없음 */ }
+  }, [childId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const active = ready.find(state => state.companion.id === picked) ?? ready[0] ?? null
+  const pick = (id: CompanionId) => {
+    setPicked(id)
+    if (childId) { try { localStorage.setItem(`everyen-play-companion:${childId}`, id) } catch { /* 저장소 없음 */ } }
+  }
+  const toggle = (id: DecorationId) => setEquipped(list => {
+    const next = toggleEquipped(list, id)
+    if (childId) { try { localStorage.setItem(`everyen-play-decor:${childId}`, JSON.stringify(next)) } catch { /* 저장소 없음 */ } }
+    return next
+  })
+  return { states, active, pick, equipped, toggle }
+}
+
+/** 둥지의 동료: 누르면 쓰다듬기(반응만), 단계가 오르면 이 기기에서 한 번 변신 연출 */
+export function CompanionPet({ state, childId, equipped, tapped }: { state: CompanionState; childId?: string; equipped: readonly DecorationId[]; tapped?: number }) {
+  const { companion, stage } = state
+  const [pet, setPet] = useState(0)
+  const [evolved, setEvolved] = useState(false)
+  useEffect(() => {
+    setEvolved(false)
+    if (!childId) return
+    const key = companion.id === 'dragon' ? `everyen-play-dragon:${childId}` : `everyen-play-${companion.id}:${childId}`
+    try {
+      const seen = Number(localStorage.getItem(key) ?? 0)
+      if (stage > seen) {
+        localStorage.setItem(key, String(stage))
+        if (seen > 0) { setEvolved(true); sfx(stage === companion.stageNames.length ? 'roar' : 'hatch') }
+      }
+    } catch { /* 저장소 없음 */ }
+  }, [childId, companion.id, stage]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!pet) return
+    const timer = setTimeout(() => setPet(0), 1200)
+    return () => clearTimeout(timer)
+  }, [pet])
+  return <button type="button" className="play-dragon-pet play-companion-pet" data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfx(companion.voice) }}>
+    <span className="play-dragon-glow" aria-hidden="true" />
+    {equipped.length > 0 && <span className="play-companion-decor" aria-hidden="true">{equipped.map((id, index) => <i key={id} data-slot={index} data-tier={DECORATIONS_BY_ID[id].tier}>{DECOR_ICON[id]}</i>)}</span>}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img key={`${companion.id}-${stage}`} src={`/kids/${companion.art}-${stage}.webp`} alt="" draggable={false} />
+    {pet > 0 && <span className="play-dragon-hearts" key={pet} aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Heart key={index} size={20} style={{ '--ht-x': `${10 + index * 18}%`, '--ht-d': `${index * 80}ms` } as React.CSSProperties} />)}</span>}
+    {evolved && <PlayBurst big pieces={20} />}
+    {evolved && <span className="play-dragon-evolved break-keep" role="status">변신했어요!</span>}
+  </button>
+}
+
+/** 동료 도감 + 고르기 + 훈련 현황 + 둥지 꾸미기 */
+export function CompanionBook({ growth, states, active, onPick, equipped, onToggle }: { growth: PlayGrowth; states: CompanionState[]; active: CompanionState | null; onPick: (id: CompanionId) => void; equipped: readonly DecorationId[]; onToggle: (id: DecorationId) => void }) {
+  const decor = decorationStates(growth)
+  const open = decor.filter(state => state.unlocked).length
+  const met = states.filter(state => state.stage > 0).length
+  return <section className="play-companions" aria-labelledby="play-companions-title">
+    <h3 id="play-companions-title" className="break-keep">동료 도감 <em>{met}/{states.length}</em></h3>
+    <ul className="play-companion-list">
+      {states.map(state => {
+        const { companion, stage } = state
+        const ready = companion.hasArt && stage > 0
+        const chosen = active?.companion.id === companion.id
+        return <li key={companion.id} data-companion={companion.id} data-tier={ready ? stage : undefined} data-ready={ready || undefined} data-chosen={chosen || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties}>
+          <button type="button" disabled={!ready} aria-pressed={ready ? chosen : undefined} onClick={() => { if (!chosen) onPick(companion.id); sfx(companion.voice) }} aria-label={ready ? `${companion.name} ${stage}단계 ${companion.stageNames[stage - 1]}${chosen ? ' — 함께하는 중' : ' — 함께하기'}` : `${companion.name} — ${companion.hasArt ? state.next : '곧 만나요'}`}>
+            <span className="play-companion-face">
+              {ready
+                // eslint-disable-next-line @next/next/no-img-element
+                ? <img src={`/kids/${companion.art}-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
+                : companion.hasArt
+                  // eslint-disable-next-line @next/next/no-img-element
+                  ? <img className="play-companion-shadow" src={`/kids/${companion.art}-1.webp`} alt="" aria-hidden="true" draggable={false} />
+                  : <Lock size={30} aria-hidden="true" />}
+            </span>
+            <b className="break-keep">{companion.name}</b>
+            <small className="break-keep">{ready ? companion.stageNames[stage - 1] : companion.hasArt ? '알을 기다려요' : '곧 만나요'}</small>
+            {ready && <span className="play-companion-steps" aria-hidden="true">{companion.stageNames.map((name, index) => <i key={name} data-done={index < stage || undefined} />)}</span>}
+            <span className="play-companion-train break-keep">{companion.training} <em>{state.trained}</em>번{state.today > 0 && <> · 오늘 +{state.today}</>}</span>
+            {state.next && <span className="play-companion-next break-keep">{state.next}</span>}
+            {chosen && <span className="play-companion-badge"><Check size={16} aria-hidden="true" />함께하는 중</span>}
+          </button>
+        </li>
+      })}
+    </ul>
+    <h4 className="break-keep">둥지 꾸미기 <em>{open}/{decor.length}</em> <small>최대 {MAX_EQUIPPED}개</small></h4>
+    <ul className="play-decor-list">
+      {decor.map(({ decoration, unlocked, left }) => {
+        const on = equipped.includes(decoration.id)
+        return <li key={decoration.id} data-tier={decoration.tier} data-unlocked={unlocked || undefined}>
+          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'tap' : 'star') }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '빼기' : '놓기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${ruleText(decoration.rule)}, ${left} 남음`}>
+            <span className="play-decor-icon">{unlocked ? DECOR_ICON[decoration.id] : <Lock size={18} aria-hidden="true" />}</span>
+            <b className="break-keep">{decoration.name}</b>
+            <span className="play-decor-tier">{TIER_NAMES[decoration.tier]}</span>
+            <small className="break-keep">{unlocked ? on ? '놓았어요' : '놓기' : `${ruleText(decoration.rule)} · ${left} 남음`}</small>
+          </button>
+        </li>
+      })}
+    </ul>
+    <p className="play-companions-note break-keep"><BookOpen size={16} aria-hidden="true" /> 동료는 담당 놀이를 할 때만 자라요. 쓰다듬기와 꾸미기는 언제든 할 수 있어요.</p>
+  </section>
+}

@@ -11,7 +11,9 @@ import { nextSpecies, speciesArt, speciesForLevel } from '@/lib/play-content/tre
 import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_AT, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
-import { DragonPet, PlayDragon } from './PlayDragon'
+import { CompanionBook, CompanionPet, useCompanions } from './PlayCompanions'
+import type { CompanionState } from '@/lib/play-content/companions'
+import type { DecorationId } from '@/lib/play-content/decorations'
 import { sfx } from '@/lib/play-content/sfx'
 
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
@@ -41,11 +43,12 @@ export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGr
   const { week, lastWeek } = growth.listening
   const suggest = nextSkillToGrow(growth)
   const goalMet = growth.daysThisWeek >= WEEKLY_DAY_GOAL
+  const companions = useCompanions(growth, childId, levelOrder)
   return <section className="play-growth" aria-labelledby="play-growth-title">
     {childId && <GrowthCelebration childId={childId} growth={growth} levelOrder={levelOrder} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
-    <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} />
-    <PlayDragon growth={growth} childId={childId} levelOrder={levelOrder} />
+    <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} companion={companions.active} equipped={companions.equipped} />
+    <CompanionBook growth={growth} states={companions.states} active={companions.active} onPick={companions.pick} equipped={companions.equipped} onToggle={companions.toggle} />
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>
     <ul className="play-growth-branches">
@@ -88,7 +91,7 @@ export function treeStage(growth: PlayGrowth): number {
  * 움직임 줄이기에서는 페이드만 남는다. */
 const ITEM_ICON: Record<TreeItemId, ReactNode> = { water: <Droplets size={28} aria-hidden="true" />, sun: <Sun size={28} aria-hidden="true" />, feed: <FlaskConical size={28} aria-hidden="true" /> }
 
-export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null }) {
+export function GrowthStageArt({ growth, childId, levelOrder, companion = null, equipped = [] }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; companion?: CompanionState | null; equipped?: readonly DecorationId[] }) {
   const stage = treeStage(growth)
   const species = speciesForLevel(levelOrder)
   const upcoming = nextSpecies(species)
@@ -155,7 +158,7 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
       {active?.id === 'feed' && <span className="play-tree-bottle" aria-hidden="true"><FlaskConical size={56} /></span>}
       {active?.id === 'feed' && <span className="play-tree-glitter" aria-hidden="true">{Array.from({ length: 16 }, (_, index) => <i key={index} style={{ '--gl-x': `${20 + ((index * 41) % 60)}%`, '--gl-d': `${index * 70}ms` } as React.CSSProperties} />)}</span>}
       {watered && <span className="play-tree-rain" aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} style={{ '--rain-x': `${30 + index * 5}%`, '--rain-d': `${index * 90}ms` } as React.CSSProperties} />)}</span>}
-      <DragonPet growth={growth} childId={childId} levelOrder={levelOrder} />
+      {companion && <CompanionPet state={companion} childId={childId} equipped={equipped} />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="play-tree-pip" data-pose={watered ? 'cheer' : grewToday ? 'point' : 'think'} data-form={stage} src={`/kids/pip-evo-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
       <ul className="play-tree-orbs" aria-label="오늘 자란 가지 — 눌러서 나무에 주기">
