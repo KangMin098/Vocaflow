@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/__tests__/play-home.test.tsx
 // @vitest-environment happy-dom
-// 동료의 집 화면 — 벽 줄·바닥 두 줄, 옛 배치 이전, 들었을 때 놓을 수 있는 칸만 열림, 영어 이름 소리·철자, 돌리기(좌우)
+// 동료의 집 화면 — 벽 줄·바닥 두 줄(6칸씩), 옛 배치 이전, 들었을 때 놓을 수 있는 칸만 열림, 영어 이름 소리·철자, 돌리기(좌우),
+// 러그 겹쳐 깔기, 색칠하기, 벽지·바닥재 사서 고르기, 방 미션
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -23,15 +24,18 @@ const growth: PlayGrowth = {
   skills: { listen: { total: 0, today: 0, week: 0 }, speak: { total: 0, today: 0, week: 0 }, read: { total: 0, today: 0, week: 0 }, write: { total: 0, today: 0, week: 0 } },
   words: { known: 0, met: 0, next: 10, previous: 0 }, listening: { week: null, lastWeek: null }, daysThisWeek: 0, playDays: 1,
 }
+const rich: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: { total: 200, today: 0, week: 0 } } }
 const cell = (n: number) => host.querySelector<HTMLButtonElement>(`[data-cell="${n}"]`)!
+const button = (label: string | RegExp) => [...host.querySelectorAll<HTMLButtonElement>('button')].find(el => typeof label === 'string' ? el.getAttribute('aria-label') === label || el.textContent === label : label.test(el.getAttribute('aria-label') ?? ''))!
+const stored = () => JSON.parse(localStorage.getItem('everyen-play-home:kid')!)
 
 describe('동료의 집 화면', () => {
-  it('벽 4칸·바닥 뒤 4칸·앞 4칸으로 그리고, 옛 배치에서 벽 줄에 있던 침대는 가방으로 돌려보낸다', async () => {
+  it('벽 4칸·바닥 뒤 6칸·앞 6칸으로 그리고, 옛 배치에서 벽 줄에 있던 침대는 가방으로 돌려보낸다', async () => {
     localStorage.setItem('everyen-play-home:kid', JSON.stringify({ owned: ['cloud-bed', 'moon-window'], placed: { room: ['cloud-bed', 'moon-window'] }, pose: { room: [{ flip: false, turn: 1 }] } }))
     await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} />))
     expect(host.querySelectorAll('.play-home-wall [data-cell]')).toHaveLength(4)
-    expect(host.querySelectorAll('.play-home-row[data-depth="back"] [data-cell]')).toHaveLength(4)
-    expect(host.querySelectorAll('.play-home-row[data-depth="front"] [data-cell]')).toHaveLength(4)
+    expect(host.querySelectorAll('.play-home-row[data-depth="back"] [data-cell]')).toHaveLength(6)
+    expect(host.querySelectorAll('.play-home-row[data-depth="front"] [data-cell]')).toHaveLength(6)
     expect(cell(0).querySelector('.play-home-slot')).not.toBeNull()
     expect(cell(1).querySelector('img')?.getAttribute('src')).toBe('/kids/home-moon-window.webp')
     expect([...host.querySelectorAll('.play-home-bag small')].map(el => el.textContent)).toEqual(['구름 침대'])
@@ -46,21 +50,24 @@ describe('동료의 집 화면', () => {
     expect(host.querySelector('.play-home-room')?.getAttribute('data-holding')).toBe('floor')
     expect([0, 1, 2, 3].map(n => cell(n).disabled)).toEqual([true, true, true, true])
     expect(cell(0).getAttribute('aria-label')).toContain('벽에 못 놓아요')
-    expect([4, 11].map(n => [cell(n).disabled, cell(n).hasAttribute('data-fit')])).toEqual([[false, true], [false, true]])
-    await act(async () => cell(9).click())
-    expect(cell(9).querySelector('img')?.getAttribute('src')).toBe('/kids/home-cloud-bed.webp')
+    expect([4, 15].map(n => [cell(n).disabled, cell(n).hasAttribute('data-fit')])).toEqual([[false, true], [false, true]])
+    expect(cell(10).getAttribute('aria-label')).toBe('바닥 앞 1번 칸에 구름 침대 놓기')
+    await act(async () => cell(11).click())
+    expect(cell(11).querySelector('img')?.getAttribute('src')).toBe('/kids/home-cloud-bed.webp')
     expect(cell(0).disabled).toBe(false)
     expect(spoken).toEqual(['en-US:bed'])
-    expect(cell(9).querySelector('.play-home-word')?.textContent).toBe('bed')
-    expect(JSON.parse(localStorage.getItem('everyen-play-home:kid')!).placed.room[9]).toBe('cloud-bed')
+    expect(cell(11).querySelector('.play-home-word')?.textContent).toBe('bed')
+    expect(stored().placed.room[11]).toBe('cloud-bed')
+    expect(stored().layout).toBe(2)
   })
 
-  it('놓인 가구를 누르면 영어 이름 듣기·돌리기(좌우 뒤집기)·들기가 나온다', async () => {
+  it('놓인 가구를 누르면 영어 이름 듣기·돌리기(좌우 뒤집기)·들기가 나온다 — 옛 색 가구는 원래 가구 + 색으로 이전', async () => {
     localStorage.setItem('everyen-play-home:kid', JSON.stringify({ owned: ['heart-chair-blue'], placed: { room: [null, null, null, null, null, 'heart-chair-blue'] } }))
     await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} />))
-    const art = () => cell(5).querySelector<HTMLImageElement>('img')!
-    expect(art().style.getPropertyValue('--hue')).toBe('240deg')
-    await act(async () => cell(5).click())
+    const art = () => cell(6).querySelector<HTMLImageElement>('img')!
+    expect(art().getAttribute('src')).toBe('/kids/home-heart-chair.webp')
+    expect(art().style.getPropertyValue('--hue')).toBe('235deg')
+    await act(async () => cell(6).click())
     expect(spoken).toEqual(['en-US:blue chair'])
     const tools = host.querySelector('.play-home-tools')!
     expect(tools.querySelector('.play-home-say')?.textContent).toBe('blue chair')
@@ -71,5 +78,80 @@ describe('동료의 집 화면', () => {
     expect(art().style.transform).toBe('')
     await act(async () => tools.querySelector<HTMLButtonElement>('.play-home-say')!.click())
     expect(spoken).toEqual(['en-US:blue chair', 'en-US:blue chair'])
+  })
+
+  it('색칠하기: 영어 색 이름을 누르면 듣고 그 색으로 바뀐다(무료)', async () => {
+    localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: ['heart-chair'], placed: { room: [null, null, null, null, null, null, 'heart-chair'] } }))
+    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} />))
+    await act(async () => cell(6).click())
+    expect(host.querySelector('.play-home-paint')).toBeNull()
+    await act(async () => button('하트 안락의자 색칠하기').click())
+    const colors = [...host.querySelectorAll('.play-home-paint [lang="en"]')].map(el => el.textContent)
+    expect(colors).toContain('green')
+    expect(colors).not.toContain('pink')
+    await act(async () => button(/^green — /).click())
+    expect(spoken.at(-1)).toBe('en-US:green chair')
+    expect(cell(6).querySelector<HTMLImageElement>('img')!.style.getPropertyValue('--hue')).not.toBe('')
+    expect(stored().paint).toEqual({ 'heart-chair': 'green' })
+    expect(button(/^green — /).getAttribute('aria-pressed')).toBe('true')
+    await act(async () => button('처음 색으로 되돌리기').click())
+    expect(spoken.at(-1)).toBe('en-US:chair')
+    expect(stored().paint).toBeUndefined()
+  })
+
+  it('러그는 가구가 있는 칸 아래에 깔리고, 칸을 다시 누르면 러그를 고른다', async () => {
+    localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: ['cloud-bed', 'sun-rug'], placed: { room: [null, null, null, null, null, null, null, null, null, null, 'cloud-bed'] } }))
+    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} />))
+    const rugInBag = host.querySelector<HTMLButtonElement>('.play-home-bag button')!
+    expect(rugInBag.getAttribute('aria-label')).toBe('해님 러그 들기 — 바닥에 깔아요')
+    await act(async () => rugInBag.click())
+    expect(cell(10).getAttribute('aria-label')).toBe('바닥 앞 1번 칸 구름 침대 아래에 해님 러그 깔기')
+    await act(async () => cell(10).click())
+    expect(cell(10).querySelectorAll('img')).toHaveLength(2)
+    expect(cell(10).querySelector('.play-home-under img')?.getAttribute('src')).toBe('/kids/home-sun-rug.webp')
+    expect(stored().under.room[10]).toBe('sun-rug')
+    expect(stored().placed.room[10]).toBe('cloud-bed')
+    // 놓은 뒤에는 러그가 골라져 있다 → 그만 → 다시 누르면 위 가구, 한 번 더 누르면 러그
+    await act(async () => button('고르기 그만').click())
+    await act(async () => cell(10).click())
+    expect(cell(10).getAttribute('data-selected')).toBe('top')
+    await act(async () => cell(10).click())
+    expect(cell(10).getAttribute('data-selected')).toBe('under')
+    expect(spoken.at(-1)).toBe('en-US:rug')
+    // 러그는 돌리기 없이 들기만
+    expect([...host.querySelectorAll('.play-home-tools button')].some(el => el.textContent === '돌리기')).toBe(false)
+  })
+
+  it('벽지·바닥재: 금화로 사서 이 방에 바르고 영어 이름을 들려준다', async () => {
+    localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: [], placed: {} }))
+    await act(async () => root.render(<PlayHome growth={rich} childId="kid" companion={null} />))
+    await act(async () => button('파랑 줄무늬 벽지(blue striped wallpaper) 금화 30개로 사서 바르기').click())
+    expect(host.querySelector('.play-home-room')?.getAttribute('data-wallpaper')).toBe('blue-stripe')
+    expect(spoken).toEqual(['en-US:blue striped wallpaper'])
+    expect(stored().papers).toEqual(['blue-stripe'])
+    await act(async () => button('나무 마루(wooden floor) 금화 30개로 사서 깔기').click())
+    expect(host.querySelector('.play-home-room')?.getAttribute('data-floor')).toBe('wood')
+    expect(spoken.at(-1)).toBe('en-US:wooden floor')
+    // 산 벽지는 값 없이 다시 고르고, 기본으로 되돌린다
+    expect(button('파랑 줄무늬 벽지(blue striped wallpaper) 내 방에 바르기').getAttribute('aria-pressed')).toBe('true')
+    await act(async () => button('내 방 벽지를 기본으로 되돌리기').click())
+    expect(host.querySelector('.play-home-room')?.hasAttribute('data-wallpaper')).toBe(false)
+    expect(stored().style).toEqual({ room: { floor: 'wood' } })
+  })
+
+  it('방 미션: bed·desk·lamp 를 놓으면 완성 — 동료의 새 대사를 들려주고 기록한다', async () => {
+    localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: ['cloud-bed', 'study-desk', 'star-lamp-tall'], placed: { room: [null, null, null, null, 'study-desk', null, null, null, null, null, 'cloud-bed'] } }))
+    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} />))
+    const chips = () => [...host.querySelectorAll<HTMLButtonElement>('.play-home-mission li button')]
+    expect(chips().map(el => el.textContent)).toEqual(['bed', 'desk', 'lamp'])
+    expect(chips().map(el => el.hasAttribute('data-have'))).toEqual([true, true, false])
+    await act(async () => chips()[2].click())
+    expect(spoken).toEqual(['en-US:lamp'])
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-home-bag button')!.click())
+    await act(async () => cell(5).click())
+    expect(chips().every(el => el.hasAttribute('data-have'))).toBe(true)
+    expect(spoken.at(-1)).toBe('en-US:lamp. I love my cozy room!')
+    expect(host.querySelector('.play-home-reward')?.textContent).toContain('I love my cozy room!')
+    expect(stored().missions).toEqual(['room'])
   })
 })

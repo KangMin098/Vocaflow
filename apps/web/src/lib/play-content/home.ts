@@ -1,33 +1,37 @@
 // apps/web/src/lib/play-content/home.ts
-// 동료의 집 만들기 — 금화로 가구를 사서 방에 놓는다. 방은 벽 줄(창문·등·모빌 같은 벽걸이 4칸)과 바닥 두 줄(뒤 4칸·앞 4칸)로 나뉜다.
+// 동료의 집 만들기 — 금화로 가구를 사서 방에 놓는다. 방은 벽 줄(창문·등·모빌 같은 벽걸이 4칸)과 바닥 두 줄(뒤 6칸·앞 6칸)로 나뉜다.
 // 가구마다 놓이는 면(wall/floor)이 정해져 있어 맞지 않는 면에는 놓지 못한다. 방은 학습 이정표로 넓어진다.
+// 러그·매트처럼 납작한 것은 바닥 칸의 아래층(under)에 깔려, 같은 칸의 다른 가구 밑에 겹쳐 놓인다(층 2개).
 // 가구는 한 번 사면 계속 내 것(되팔기·잃기 없음). 놓기·치우기는 자유. 성장에 산입하지 않는다.
 // 집에 놓는 꾸미기 아이템(decorations.ts place 'home')도 가구 옆에 같은 칸으로 놓는다 — 가진 목록은 인자(extra)로 받는다.
-// 색 바꾼 가구(base + hue)는 같은 원화를 색만 돌려 그린다 — 세트·동료 놀이·한마디는 원래 가구(base)와 같이 친다.
+// 색칠하기: 산 가구에 영어 색 이름을 듣고 골라 색(hue-rotate)을 입힌다(무료). 옛 색 바꾼 가구(base + 색)는 원래 가구 + 칠한 색으로 이전한다.
+// 벽지·바닥재: 금화로 사서 방마다 고른다(원화 없이 CSS 무늬). 방 미션: 방마다 주제 낱말 가구 셋을 놓으면 동료가 새 동작·대사를 한다.
 // 영어 이름(en)은 가구를 누를 때 들려주고 철자를 잠깐 보여 준다(PlayHome).
 
 import { DECORATIONS, type DecorationId } from './decorations'
 import type { PlayGrowth } from './growth'
 
 export type BaseFurnitureId = 'cloud-bed' | 'bookshelf' | 'heart-chair' | 'study-desk' | 'sun-rug' | 'monstera' | 'star-lamp-tall' | 'toy-chest' | 'aquarium' | 'moon-window' | 'mini-piano' | 'word-globe'
-export type VariantFurnitureId = 'cloud-bed-pink' | 'heart-chair-green' | 'heart-chair-blue' | 'study-desk-blue' | 'bookshelf-green' | 'sun-rug-pink' | 'sun-rug-orange' | 'monstera-orange'
+/** 옛 색 바꾼 가구 — 상점에서는 빠졌다(색칠하기로 바뀜). 원래 가구도 함께 가진 기기에만 그 색 그대로 남는다 */
+export type LegacyFurnitureId = 'cloud-bed-pink' | 'heart-chair-green' | 'heart-chair-blue' | 'study-desk-blue' | 'bookshelf-green' | 'sun-rug-pink' | 'sun-rug-orange' | 'monstera-orange'
   | 'star-lamp-tall-blue' | 'moon-window-green' | 'moon-window-blue' | 'moon-window-pink' | 'mini-piano-blue'
-export type FurnitureId = BaseFurnitureId | VariantFurnitureId
+export type FurnitureId = BaseFurnitureId | LegacyFurnitureId
 export type RoomId = 'room' | 'attic' | 'greenhouse' | 'seaside'
 
 /** 놓이는 면 — wall 은 벽 줄, floor 는 바닥 두 줄 */
 export type Surface = 'wall' | 'floor'
 export const SURFACE_LABEL: Record<Surface, string> = { wall: '벽', floor: '바닥' }
 
-/** en: 영어 이름(누르면 들려준다) · surface: 놓이는 면 · base/hue: 같은 원화를 색만 돌린 가구(hue-rotate 각도) */
-export interface Furniture { id: FurnitureId; name: string; en: string; price: number; tier: 1 | 2 | 3; surface: Surface; base?: BaseFurnitureId; hue?: number }
+/** en: 영어 이름(누르면 들려준다) · surface: 놓이는 면 · flat: 납작해서 같은 칸 가구 아래에 깐다 */
+export interface Furniture { id: BaseFurnitureId; name: string; en: string; price: number; tier: 1 | 2 | 3; surface: Surface; flat?: boolean }
 
+/** 상점 가구 — 원화마다 하나(색은 사고 나서 칠한다) */
 export const FURNITURE: readonly Furniture[] = [
   { id: 'cloud-bed', name: '구름 침대', en: 'bed', price: 40, tier: 1, surface: 'floor' },
   { id: 'bookshelf', name: '알록달록 책장', en: 'bookshelf', price: 40, tier: 1, surface: 'floor' },
   { id: 'heart-chair', name: '하트 안락의자', en: 'chair', price: 35, tier: 1, surface: 'floor' },
   { id: 'study-desk', name: '공부 책상', en: 'desk', price: 45, tier: 1, surface: 'floor' },
-  { id: 'sun-rug', name: '해님 러그', en: 'rug', price: 25, tier: 1, surface: 'floor' },
+  { id: 'sun-rug', name: '해님 러그', en: 'rug', price: 25, tier: 1, surface: 'floor', flat: true },
   { id: 'monstera', name: '몬스테라 화분', en: 'plant', price: 30, tier: 1, surface: 'floor' },
   { id: 'star-lamp-tall', name: '별 스탠드', en: 'lamp', price: 60, tier: 2, surface: 'floor' },
   { id: 'toy-chest', name: '무지개 장난감 상자', en: 'toy box', price: 60, tier: 2, surface: 'floor' },
@@ -35,20 +39,65 @@ export const FURNITURE: readonly Furniture[] = [
   { id: 'moon-window', name: '달빛 창문', en: 'window', price: 100, tier: 3, surface: 'wall' },
   { id: 'mini-piano', name: '꼬마 피아노', en: 'piano', price: 140, tier: 3, surface: 'floor' },
   { id: 'word-globe', name: '낱말 지구본', en: 'globe', price: 180, tier: 3, surface: 'floor' },
-  // 색 바꾼 가구 — 원화는 base 그대로, 색 이름을 영어로 함께 익힌다
-  { id: 'sun-rug-pink', name: '분홍 꽃 러그', en: 'pink rug', price: 30, tier: 1, surface: 'floor', base: 'sun-rug', hue: 120 },
-  { id: 'sun-rug-orange', name: '노을 러그', en: 'orange rug', price: 30, tier: 1, surface: 'floor', base: 'sun-rug', hue: 180 },
-  { id: 'monstera-orange', name: '단풍 화분', en: 'orange plant', price: 35, tier: 1, surface: 'floor', base: 'monstera', hue: 300 },
-  { id: 'heart-chair-green', name: '초록 하트 안락의자', en: 'green chair', price: 40, tier: 1, surface: 'floor', base: 'heart-chair', hue: 180 },
-  { id: 'heart-chair-blue', name: '파랑 하트 안락의자', en: 'blue chair', price: 40, tier: 1, surface: 'floor', base: 'heart-chair', hue: 240 },
-  { id: 'cloud-bed-pink', name: '분홍 구름 침대', en: 'pink bed', price: 45, tier: 1, surface: 'floor', base: 'cloud-bed', hue: 300 },
-  { id: 'bookshelf-green', name: '초록 책장', en: 'green bookshelf', price: 45, tier: 1, surface: 'floor', base: 'bookshelf', hue: 120 },
-  { id: 'study-desk-blue', name: '파랑 공부 책상', en: 'blue desk', price: 50, tier: 1, surface: 'floor', base: 'study-desk', hue: 200 },
-  { id: 'star-lamp-tall-blue', name: '하늘 별 스탠드', en: 'blue lamp', price: 65, tier: 2, surface: 'floor', base: 'star-lamp-tall', hue: 180 },
-  { id: 'moon-window-green', name: '봄빛 창문', en: 'green window', price: 70, tier: 2, surface: 'wall', base: 'moon-window', hue: 60 },
-  { id: 'moon-window-blue', name: '바다 창문', en: 'blue window', price: 70, tier: 2, surface: 'wall', base: 'moon-window', hue: 180 },
-  { id: 'moon-window-pink', name: '분홍 창문', en: 'pink window', price: 70, tier: 2, surface: 'wall', base: 'moon-window', hue: 300 },
-  { id: 'mini-piano-blue', name: '하늘 꼬마 피아노', en: 'blue piano', price: 145, tier: 3, surface: 'floor', base: 'mini-piano', hue: 210 },
+]
+
+/** 칠할 수 있는 색 — hue: 목표 색상각(원화의 본디 색상각 TINT 와의 차이만큼 돌린다) */
+export type PaintId = 'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'pink'
+/** 칠한 색 고르기: 색 또는 처음 색(plain) */
+export type PaintChoice = PaintId | 'plain'
+export interface PaintColor { id: PaintId; ko: string; swatch: string; hue: number }
+export const PAINT_COLORS: readonly PaintColor[] = [
+  { id: 'red', ko: '빨간색', swatch: '#e0483e', hue: 0 },
+  { id: 'orange', ko: '주황색', swatch: '#f08a2c', hue: 30 },
+  { id: 'yellow', ko: '노란색', swatch: '#f2c522', hue: 52 },
+  { id: 'green', ko: '초록색', swatch: '#3fae5a', hue: 125 },
+  { id: 'blue', ko: '파란색', swatch: '#3a7fe0', hue: 215 },
+  { id: 'purple', ko: '보라색', swatch: '#8d5ad6', hue: 275 },
+  { id: 'pink', ko: '분홍색', swatch: '#f06aa8', hue: 330 },
+]
+/** 원화마다 가장 넓은 색의 색상각(원화를 보고 잰 값) */
+const TINT: Record<BaseFurnitureId, number> = {
+  'cloud-bed': 265, 'bookshelf': 25, 'heart-chair': 340, 'study-desk': 30, 'sun-rug': 210, 'monstera': 110,
+  'star-lamp-tall': 50, 'toy-chest': 275, 'aquarium': 275, 'moon-window': 280, 'mini-piano': 340, 'word-globe': 205,
+}
+/** 처음 색과 이만큼(도) 가까운 색은 고르기 목록에서 뺀다(칠해도 그대로라서) */
+const SAME_TINT = 30
+
+export interface LegacyFurniture { id: LegacyFurnitureId; name: string; price: number; tier: 1 | 2 | 3; base: BaseFurnitureId; paint: PaintId }
+/** 옛 색 가구 — 이전 때 원래 가구 + 칠한 색이 된다(원래 가구를 이미 가졌으면 이 항목 그대로 남는다) */
+export const LEGACY_FURNITURE: readonly LegacyFurniture[] = [
+  { id: 'sun-rug-pink', name: '분홍 꽃 러그', price: 30, tier: 1, base: 'sun-rug', paint: 'pink' },
+  { id: 'sun-rug-orange', name: '노을 러그', price: 30, tier: 1, base: 'sun-rug', paint: 'orange' },
+  { id: 'monstera-orange', name: '단풍 화분', price: 35, tier: 1, base: 'monstera', paint: 'orange' },
+  { id: 'heart-chair-green', name: '초록 하트 안락의자', price: 40, tier: 1, base: 'heart-chair', paint: 'green' },
+  { id: 'heart-chair-blue', name: '파랑 하트 안락의자', price: 40, tier: 1, base: 'heart-chair', paint: 'blue' },
+  { id: 'cloud-bed-pink', name: '분홍 구름 침대', price: 45, tier: 1, base: 'cloud-bed', paint: 'pink' },
+  { id: 'bookshelf-green', name: '초록 책장', price: 45, tier: 1, base: 'bookshelf', paint: 'green' },
+  { id: 'study-desk-blue', name: '파랑 공부 책상', price: 50, tier: 1, base: 'study-desk', paint: 'blue' },
+  { id: 'star-lamp-tall-blue', name: '하늘 별 스탠드', price: 65, tier: 2, base: 'star-lamp-tall', paint: 'blue' },
+  { id: 'moon-window-green', name: '봄빛 창문', price: 70, tier: 2, base: 'moon-window', paint: 'green' },
+  { id: 'moon-window-blue', name: '바다 창문', price: 70, tier: 2, base: 'moon-window', paint: 'blue' },
+  { id: 'moon-window-pink', name: '분홍 창문', price: 70, tier: 2, base: 'moon-window', paint: 'pink' },
+  { id: 'mini-piano-blue', name: '하늘 꼬마 피아노', price: 145, tier: 3, base: 'mini-piano', paint: 'blue' },
+]
+
+/** 벽지·바닥재 — 원화 없이 CSS 무늬로 그린다(play-home.css 의 data-paper). 한 번 사면 어느 방에든 고른다 */
+export type WallpaperId = 'blue-stripe' | 'pink-dot' | 'green-check' | 'yellow-zigzag' | 'purple-diamond'
+export type FloorId = 'wood' | 'blue-carpet' | 'white-tile' | 'pink-tile' | 'checker'
+export type PaperId = WallpaperId | FloorId
+export type PaperKind = 'wall' | 'floor'
+export interface Paper { id: PaperId; kind: PaperKind; name: string; en: string; price: number }
+export const PAPERS: readonly Paper[] = [
+  { id: 'blue-stripe', kind: 'wall', name: '파랑 줄무늬 벽지', en: 'blue striped wallpaper', price: 30 },
+  { id: 'pink-dot', kind: 'wall', name: '분홍 물방울 벽지', en: 'pink polka dot wallpaper', price: 30 },
+  { id: 'green-check', kind: 'wall', name: '초록 체크 벽지', en: 'green checked wallpaper', price: 40 },
+  { id: 'yellow-zigzag', kind: 'wall', name: '노랑 지그재그 벽지', en: 'yellow zigzag wallpaper', price: 45 },
+  { id: 'purple-diamond', kind: 'wall', name: '보라 마름모 벽지', en: 'purple diamond wallpaper', price: 50 },
+  { id: 'wood', kind: 'floor', name: '나무 마루', en: 'wooden floor', price: 30 },
+  { id: 'blue-carpet', kind: 'floor', name: '파랑 카펫', en: 'blue carpet', price: 35 },
+  { id: 'white-tile', kind: 'floor', name: '하얀 타일 바닥', en: 'white tiled floor', price: 40 },
+  { id: 'pink-tile', kind: 'floor', name: '분홍 타일 바닥', en: 'pink tiled floor', price: 40 },
+  { id: 'checker', kind: 'floor', name: '흑백 체크 바닥', en: 'black and white checked floor', price: 50 },
 ]
 
 export interface Room { id: RoomId; name: string; /** 열리는 조건(누적·줄지 않음) */ open: (growth: PlayGrowth) => boolean; need: string }
@@ -60,71 +109,134 @@ export const ROOMS: readonly Room[] = [
   { id: 'seaside', name: '바닷가 오두막', open: growth => (growth.playDays ?? 0) >= 30, need: '논 날 30일' },
 ]
 
-/** 방 칸: 4열 × 3줄 — 0줄은 벽, 1줄은 바닥 뒤쪽, 2줄은 바닥 앞쪽(칸 번호는 옛 4×3 격자와 같다) */
-export const GRID = { cols: 4, rows: 3 } as const
-export const CELLS = GRID.cols * GRID.rows
-export const WALL_ROWS = 1
-export const WALL_CELLS: readonly number[] = Array.from({ length: GRID.cols * WALL_ROWS }, (_, index) => index)
-export const FLOOR_CELLS: readonly number[] = Array.from({ length: CELLS - WALL_CELLS.length }, (_, index) => WALL_CELLS.length + index)
+/** 방 칸: 벽 4칸(0~3) + 바닥 6열 × 2줄(뒤 4~9, 앞 10~15) */
+export const WALL_COLS = 4
+export const FLOOR_COLS = 6
+export const FLOOR_ROWS = 2
+export const CELLS = WALL_COLS + FLOOR_COLS * FLOOR_ROWS
+export const WALL_CELLS: readonly number[] = Array.from({ length: WALL_COLS }, (_, index) => index)
+export const FLOOR_CELLS: readonly number[] = Array.from({ length: CELLS - WALL_COLS }, (_, index) => WALL_COLS + index)
+/** 저장값의 칸 배치판 번호 — 없으면 옛 4×3(벽 4·바닥 뒤 4·앞 4) */
+export const HOME_LAYOUT = 2
+const OLD_CELLS = 12
 
 export type FloorDepth = 'back' | 'front'
 export function cellSurface(cell: number): Surface {
-  return Math.floor(cell / GRID.cols) < WALL_ROWS ? 'wall' : 'floor'
+  return cell < WALL_COLS ? 'wall' : 'floor'
 }
 /** 바닥 칸의 깊이(뒤쪽 줄은 작게·위쪽에 그린다). 벽 칸은 null */
 export function cellDepth(cell: number): FloorDepth | null {
-  const row = Math.floor(cell / GRID.cols)
-  return row < WALL_ROWS ? null : row === WALL_ROWS ? 'back' : 'front'
+  return cell < WALL_COLS ? null : cell < WALL_COLS + FLOOR_COLS ? 'back' : 'front'
+}
+/** 그 줄 안의 열 번호(0부터) */
+export function cellCol(cell: number): number {
+  return cell < WALL_COLS ? cell : (cell - WALL_COLS) % FLOOR_COLS
+}
+/** 옛 4×3 칸 번호 → 새 칸 번호. 벽은 그대로, 바닥 4칸 줄은 6칸 줄의 가운데(2~5번)로 옮겨 보이는 자리가 같다 */
+export function migrateCell(old: number): number {
+  if (old < WALL_COLS) return old
+  const row = Math.floor((old - WALL_COLS) / 4)
+  return WALL_COLS + row * FLOOR_COLS + ((old - WALL_COLS) % 4) + 1
 }
 
 /** 집에 놓을 수 있는 꾸미기 아이템 */
 export const HOME_DECOR_IDS: readonly DecorationId[] = DECORATIONS.filter(item => item.place === 'home').map(item => item.id)
 /** 방 칸에 놓이는 것: 가구 또는 집 꾸미기 아이템 */
 export type HomeItemId = FurnitureId | DecorationId
+/** 칸의 층 — top 은 보통 가구, under 는 그 아래 깐 납작한 것 */
+export type Layer = 'top' | 'under'
 
-/** 집 꾸미기 아이템의 면·영어 이름 — 목록에 없는 새 아이템은 바닥에 놓고 영어 소리는 내지 않는다 */
-const HOME_DECOR_INFO: Partial<Record<DecorationId, { surface: Surface; en: string }>> = {
+/** 집 꾸미기 아이템의 면·영어 이름·납작함 — 목록에 없는 새 아이템은 바닥에 놓고 영어 소리는 내지 않는다 */
+const HOME_DECOR_INFO: Partial<Record<DecorationId, { surface: Surface; en: string; flat?: boolean }>> = {
   'star-lamp': { surface: 'wall', en: 'lantern' },
   'moon-lantern': { surface: 'wall', en: 'lantern' },
   'note-mobile': { surface: 'wall', en: 'mobile' },
   'moon-bell': { surface: 'wall', en: 'bell' },
   'ribbon-cushion': { surface: 'floor', en: 'cushion' },
   'flower-pot': { surface: 'floor', en: 'flower pot' },
-  'rainbow-mat': { surface: 'floor', en: 'mat' },
+  'rainbow-mat': { surface: 'floor', en: 'mat', flat: true },
   'book-tower': { surface: 'floor', en: 'books' },
   'treasure': { surface: 'floor', en: 'treasure box' },
 }
 
-const BY_ID = new Map<string, Furniture>(FURNITURE.map(item => [item.id, item]))
+const BASE_BY_ID = new Map<string, Furniture>(FURNITURE.map(item => [item.id, item]))
+const LEGACY_BY_ID = new Map<string, LegacyFurniture>(LEGACY_FURNITURE.map(item => [item.id, item]))
+const PAINT_BY_ID = new Map<string, PaintColor>(PAINT_COLORS.map(item => [item.id, item]))
+const PAPER_BY_ID = new Map<string, Paper>(PAPERS.map(item => [item.id, item]))
 
 export function isFurniture(id: string): id is FurnitureId {
-  return BY_ID.has(id)
+  return BASE_BY_ID.has(id) || LEGACY_BY_ID.has(id)
+}
+export function isLegacyFurniture(id: string): id is LegacyFurnitureId {
+  return LEGACY_BY_ID.has(id)
 }
 export function isHomeDecor(id: string): id is DecorationId {
   return (HOME_DECOR_IDS as readonly string[]).includes(id)
 }
-/** 색 바꾼 가구는 원래 가구로 — 세트·동료 놀이·한마디를 함께 친다 */
-export function baseItem(id: HomeItemId): HomeItemId {
-  return BY_ID.get(id)?.base ?? id
+export function isPaper(id: string): id is PaperId {
+  return PAPER_BY_ID.has(id)
 }
-/** 칸 표시용 이름·원화·색 돌림·등급·면·영어 이름 */
+export function paperOf(id: PaperId): Paper {
+  return PAPER_BY_ID.get(id)!
+}
+/** 옛 색 가구는 원래 가구로 — 세트·동료 놀이·한마디·미션을 함께 친다 */
+export function baseItem(id: HomeItemId): HomeItemId {
+  return LEGACY_BY_ID.get(id)?.base ?? id
+}
+function baseInfo(id: HomeItemId): Furniture | undefined {
+  return BASE_BY_ID.get(baseItem(id))
+}
+/** 납작한 것(러그·매트) — 바닥 칸의 아래층에 깐다 */
+export function isFlat(id: HomeItemId): boolean {
+  return !!(baseInfo(id)?.flat ?? HOME_DECOR_INFO[id as DecorationId]?.flat)
+}
+/** 칸 표시용 이름·원화·색·등급·면·영어 이름 */
 export function homeItemName(id: HomeItemId): string {
-  return BY_ID.get(id)?.name ?? DECORATIONS.find(item => item.id === id)?.name ?? ''
+  return LEGACY_BY_ID.get(id)?.name ?? BASE_BY_ID.get(id)?.name ?? DECORATIONS.find(item => item.id === id)?.name ?? ''
 }
 export function homeItemArt(id: HomeItemId): string {
   return isFurniture(id) ? `/kids/home-${baseItem(id)}.webp` : `/kids/decor-${id}.webp`
 }
-export function homeItemHue(id: HomeItemId): number {
-  return BY_ID.get(id)?.hue ?? 0
+/** 지금 칠한 색 — 칠하지 않았으면 null(옛 색 가구는 그 색) */
+export function homeItemPaint(id: HomeItemId, home?: HomeState): PaintId | null {
+  if (!isFurniture(id)) return null
+  const choice = home?.paint?.[id] ?? LEGACY_BY_ID.get(id)?.paint ?? 'plain'
+  return choice === 'plain' ? null : choice
+}
+/** 원화를 color 로 보이게 돌릴 각도(0~359) */
+export function paintHue(id: HomeItemId, color: PaintId): number {
+  const base = baseItem(id) as BaseFurnitureId
+  const tint = TINT[base] ?? 0
+  return (((PAINT_BY_ID.get(color)?.hue ?? tint) - tint) % 360 + 360) % 360
+}
+export function homeItemHue(id: HomeItemId, home?: HomeState): number {
+  const paint = homeItemPaint(id, home)
+  return paint ? paintHue(id, paint) : 0
+}
+/** 이 가구에 고를 수 있는 색(처음 색과 거의 같은 색은 뺀다). 가구가 아니면 빈 목록 */
+export function paletteFor(id: HomeItemId): PaintId[] {
+  const base = baseItem(id)
+  if (!BASE_BY_ID.has(base)) return []
+  const tint = TINT[base as BaseFurnitureId]
+  return PAINT_COLORS.filter(color => {
+    const gap = Math.abs(color.hue - tint) % 360
+    return Math.min(gap, 360 - gap) >= SAME_TINT
+  }).map(color => color.id)
+}
+export function paintColor(id: PaintId): PaintColor {
+  return PAINT_BY_ID.get(id)!
 }
 function homeItemTier(id: HomeItemId): number {
-  return BY_ID.get(id)?.tier ?? DECORATIONS.find(item => item.id === id)?.tier ?? 0
+  return LEGACY_BY_ID.get(id)?.tier ?? BASE_BY_ID.get(id)?.tier ?? DECORATIONS.find(item => item.id === id)?.tier ?? 0
 }
 export function homeItemSurface(id: HomeItemId): Surface {
-  return BY_ID.get(id)?.surface ?? HOME_DECOR_INFO[id as DecorationId]?.surface ?? 'floor'
+  return baseInfo(id)?.surface ?? HOME_DECOR_INFO[id as DecorationId]?.surface ?? 'floor'
 }
-export function homeItemEnglish(id: HomeItemId): string {
-  return BY_ID.get(id)?.en ?? HOME_DECOR_INFO[id as DecorationId]?.en ?? ''
+/** 영어 이름 — 칠한 가구는 색 낱말까지("blue chair"), 모르는 꾸미기는 빈 글자 */
+export function homeItemEnglish(id: HomeItemId, home?: HomeState): string {
+  const en = baseInfo(id)?.en ?? HOME_DECOR_INFO[id as DecorationId]?.en ?? ''
+  const paint = homeItemPaint(id, home)
+  return en && paint ? `${paint} ${en}` : en
 }
 /** 이 칸에 놓을 수 있는 면인지 */
 export function fitsCell(id: HomeItemId, cell: number): boolean {
@@ -135,29 +247,59 @@ export function fitsCell(id: HomeItemId, cell: number): boolean {
 export interface CellPose { flip: boolean }
 export const PLAIN_POSE: CellPose = { flip: false }
 
+export interface RoomStyle { wall?: WallpaperId; floor?: FloorId }
+
 export interface HomeState {
   owned: FurnitureId[]
+  /** 칸마다 놓인 가구(위층) */
   placed: Partial<Record<RoomId, (HomeItemId | null)[]>>
-  /** 칸별 모양(없으면 기본) — 옛 저장값에는 없다 */
+  /** 칸마다 깐 납작한 것(아래층) — 러그·매트. 하나도 없으면 키가 없다 */
+  under?: Partial<Record<RoomId, (HomeItemId | null)[]>>
+  /** 칸별 모양(위층, 없으면 기본) — 옛 저장값에는 없다 */
   pose?: Partial<Record<RoomId, (CellPose | null)[]>>
+  /** 가구마다 칠한 색(없으면 처음 색, 옛 색 가구는 그 색) */
+  paint?: Partial<Record<FurnitureId, PaintChoice>>
+  /** 산 벽지·바닥재 */
+  papers?: PaperId[]
+  /** 방마다 고른 벽지·바닥재(없으면 그 방 기본) */
+  style?: Partial<Record<RoomId, RoomStyle>>
+  /** 미션을 완성한 방 — 한 번 완성하면 가구를 옮겨도 보상이 남는다 */
+  missions?: RoomId[]
+  /** 옛 색 가구를 원래 가구로 이전하며 생긴 값 차이 — 이미 낸 금화를 그대로 두려고 쓴 금화에 더한다 */
+  priceAdjust?: number
+  /** 칸 배치판(HOME_LAYOUT) — 없으면 옛 4×3 */
+  layout?: typeof HOME_LAYOUT
   /** 동료가 마지막으로 놀러 온 날 번호 */
   visitDay?: number
 }
 
-export const EMPTY_HOME: HomeState = { owned: [], placed: {} }
+export const EMPTY_HOME: HomeState = { owned: [], placed: {}, layout: HOME_LAYOUT }
 
+/** 집에 쓴 금화: 가구 값 + 벽지·바닥재 값 + 이전 값 차이(칠하기는 무료) */
 export function homeSpent(home: HomeState): number {
-  return home.owned.reduce((sum, id) => sum + (BY_ID.get(id)?.price ?? 0), 0)
+  const furniture = home.owned.reduce((sum, id) => sum + (LEGACY_BY_ID.get(id)?.price ?? BASE_BY_ID.get(id)?.price ?? 0), 0)
+  const papers = (home.papers ?? []).reduce((sum, id) => sum + (PAPER_BY_ID.get(id)?.price ?? 0), 0)
+  return Math.max(0, furniture + papers + (home.priceAdjust ?? 0))
 }
 
+/** 사기 — 상점 가구(원화마다 하나)만 산다. 같은 가구는 두 번 사지 않는다 */
 export function buyFurniture(home: HomeState, id: FurnitureId): HomeState {
-  return home.owned.includes(id) || !isFurniture(id) ? home : { ...home, owned: [...home.owned, id] }
+  return home.owned.includes(id) || !BASE_BY_ID.has(id) ? home : { ...home, owned: [...home.owned, id] }
 }
 
-/** 방 칸(빈칸 null) — 저장값이 짧거나 길어도 12칸으로 맞춘다 */
+/** 방 칸 위층(빈칸 null) — 저장값이 짧거나 길어도 칸 수로 맞춘다 */
 export function roomCells(home: HomeState, room: RoomId): (HomeItemId | null)[] {
   const cells = home.placed[room] ?? []
   return Array.from({ length: CELLS }, (_, index) => cells[index] ?? null)
+}
+/** 방 칸 아래층(깐 러그·매트) */
+export function roomUnder(home: HomeState, room: RoomId): (HomeItemId | null)[] {
+  const cells = home.under?.[room] ?? []
+  return Array.from({ length: CELLS }, (_, index) => cells[index] ?? null)
+}
+/** 방에 놓인 모든 것(두 층) */
+export function roomItems(home: HomeState, room: RoomId): HomeItemId[] {
+  return [...roomCells(home, room), ...roomUnder(home, room)].filter((id): id is HomeItemId => !!id)
 }
 
 /** 가진 것인지: 산 가구, 또는 extra(열린 집 꾸미기 아이템)에 든 집 아이템 */
@@ -165,18 +307,40 @@ function canPlace(home: HomeState, id: HomeItemId, extra: readonly DecorationId[
   return isFurniture(id) ? home.owned.includes(id) : isHomeDecor(id) && extra.includes(id)
 }
 
-/** 놓기: 가진 가구·집 꾸미기를 맞는 면의 칸에 놓는다. 이미 다른 칸(어느 방이든)에 있으면 옮긴다. 칸에 있던 것은 가방으로 돌아간다.
+/** 아래층 목록을 넣는다 — 하나도 없으면 키를 뺀다 */
+function withUnder(home: HomeState, under: Partial<Record<RoomId, (HomeItemId | null)[]>>): HomeState {
+  const rest: HomeState = { ...home }
+  delete rest.under
+  return Object.values(under).some(list => list?.some(Boolean)) ? { ...rest, under } : rest
+}
+
+/** 놓기: 가진 가구·집 꾸미기를 맞는 면의 칸에 놓는다. 이미 다른 칸(어느 방이든)에 있으면 옮긴다.
+ *  납작한 것(러그·매트)은 아래층에 깔아 같은 칸의 가구와 겹친다. 같은 층 칸에 있던 것은 가방으로 돌아간다.
  *  extra: 지금 가진(열린) 집 꾸미기 아이템 — 정원·착용 아이템은 놓지 못한다. 벽걸이는 바닥에, 바닥 가구는 벽에 놓지 못한다. */
 export function place(home: HomeState, room: RoomId, cell: number, id: HomeItemId, extra: readonly DecorationId[] = []): HomeState {
   if (!canPlace(home, id, extra) || !fitsCell(id, cell)) return home
   const placed: HomeState['placed'] = {}
-  for (const roomItem of ROOMS) placed[roomItem.id] = roomCells(home, roomItem.id).map(item => (item === id ? null : item))
+  const under: HomeState['placed'] = {}
+  for (const roomItem of ROOMS) {
+    placed[roomItem.id] = roomCells(home, roomItem.id).map(item => (item === id ? null : item))
+    under[roomItem.id] = roomUnder(home, roomItem.id).map(item => (item === id ? null : item))
+  }
+  if (isFlat(id)) {
+    under[room]![cell] = id
+    return withUnder({ ...home, placed }, under)
+  }
   placed[room]![cell] = id
-  return withPose({ ...home, placed }, room, cell, null)
+  return withPose(withUnder({ ...home, placed }, under), room, cell, null)
 }
 
-/** 치우기: 칸을 비운다(가구는 가방으로) */
-export function pickUp(home: HomeState, room: RoomId, cell: number): HomeState {
+/** 치우기: 칸의 한 층을 비운다(가구는 가방으로) */
+export function pickUp(home: HomeState, room: RoomId, cell: number, layer: Layer = 'top'): HomeState {
+  if (layer === 'under') {
+    const under: HomeState['placed'] = {}
+    for (const roomItem of ROOMS) under[roomItem.id] = roomUnder(home, roomItem.id)
+    under[room]![cell] = null
+    return withUnder(home, under)
+  }
   const cells = roomCells(home, room)
   cells[cell] = null
   return withPose({ ...home, placed: { ...home.placed, [room]: cells } }, room, cell, null)
@@ -194,7 +358,7 @@ function withPose(home: HomeState, room: RoomId, cell: number, pose: CellPose | 
   return { ...home, pose: { ...home.pose, [room]: list } }
 }
 
-/** 돌리기 = 좌우 뒤집기(옆모습 그대로 반대쪽을 본다) — 빈칸이면 그대로 */
+/** 돌리기 = 좌우 뒤집기(옆모습 그대로 반대쪽을 본다) — 위층이 빈칸이면 그대로 */
 export function flipItem(home: HomeState, room: RoomId, cell: number): HomeState {
   if (!roomCells(home, room)[cell]) return home
   return withPose(home, room, cell, { flip: !cellPose(home, room, cell).flip })
@@ -205,9 +369,47 @@ export function poseTransform(pose: CellPose): string {
   return pose.flip ? 'scaleX(-1)' : 'none'
 }
 
+/** 색칠하기(무료): 가진 가구에 고를 수 있는 색 또는 처음 색을 입힌다. 같은 색이면 그대로 */
+export function paintItem(home: HomeState, id: HomeItemId, choice: PaintChoice): HomeState {
+  if (!isFurniture(id) || !home.owned.includes(id)) return home
+  if (choice !== 'plain' && !paletteFor(id).includes(choice) && LEGACY_BY_ID.get(id)?.paint !== choice) return home
+  if ((homeItemPaint(id, home) ?? 'plain') === choice) return home
+  const paint: Partial<Record<FurnitureId, PaintChoice>> = { ...home.paint }
+  // 옛 색 가구는 기본이 그 색이라 처음 색을 'plain' 으로 적어 둔다
+  if (choice === 'plain' && !isLegacyFurniture(id)) delete paint[id]
+  else paint[id] = choice
+  const rest: HomeState = { ...home }
+  delete rest.paint
+  return Object.keys(paint).length > 0 ? { ...rest, paint } : rest
+}
+
+/** 벽지·바닥재 사기 — 한 번만 산다 */
+export function buyPaper(home: HomeState, id: PaperId): HomeState {
+  return !isPaper(id) || home.papers?.includes(id) ? home : { ...home, papers: [...(home.papers ?? []), id] }
+}
+/** 방의 벽지·바닥재 고르기 — 가진 것만, id 가 null 이면 그 방 기본으로 */
+export function setRoomPaper(home: HomeState, room: RoomId, kind: PaperKind, id: PaperId | null): HomeState {
+  if (id !== null && (!home.papers?.includes(id) || paperOf(id).kind !== kind)) return home
+  const current = roomStyle(home, room)
+  if ((current[kind] ?? null) === id) return home
+  const next: RoomStyle = { ...current }
+  if (id === null) delete next[kind]
+  else if (kind === 'wall') next.wall = id as WallpaperId
+  else next.floor = id as FloorId
+  const style: Partial<Record<RoomId, RoomStyle>> = { ...home.style }
+  if (next.wall || next.floor) style[room] = next
+  else delete style[room]
+  const rest: HomeState = { ...home }
+  delete rest.style
+  return Object.keys(style).length > 0 ? { ...rest, style } : rest
+}
+export function roomStyle(home: HomeState, room: RoomId): RoomStyle {
+  return home.style?.[room] ?? {}
+}
+
 export interface FurnitureSet { id: 'study' | 'sleep' | 'music' | 'nature'; name: string; items: readonly HomeItemId[]; bonus: number }
 
-/** 가구 세트 — 한 방에 모두 놓으면 세트 완성(아늑함 보너스). 색 바꾼 가구도 같은 가구로 친다 */
+/** 가구 세트 — 한 방에 모두 놓으면 세트 완성(아늑함 보너스). 옛 색 가구도 같은 가구로 친다 */
 export const FURNITURE_SETS: readonly FurnitureSet[] = [
   { id: 'study', name: '공부 세트', items: ['study-desk', 'bookshelf', 'star-lamp-tall'], bonus: 3 },
   { id: 'sleep', name: '꿈나라 세트', items: ['cloud-bed', 'moon-window', 'ribbon-cushion'], bonus: 3 },
@@ -223,7 +425,7 @@ export function setProgress(home: HomeState): SetProgress[] {
     let best = 0
     let bestRoom: RoomId | null = null
     for (const room of ROOMS) {
-      const bases = roomCells(home, room.id).map(id => (id ? baseItem(id) : null))
+      const bases = roomItems(home, room.id).map(baseItem)
       const have = set.items.filter(id => bases.includes(id)).length
       if (have > best) { best = have; bestRoom = room.id }
     }
@@ -246,6 +448,35 @@ export function cozyRank(total: number): { rank: 1 | 2 | 3 | 4 | 5; ratio: numbe
   return { rank: rank as 1 | 2 | 3 | 4 | 5, ratio: to > from ? Math.min(1, (total - from) / (to - from)) : 1 }
 }
 
+/** 방 미션 보상 동작 — 동료가 그 방에서 새로 하는 몸짓 */
+export type RewardAction = 'dance' | 'spin' | 'wave' | 'jump'
+/** 방 미션: 주제 낱말 가구 셋을 그 방에 놓으면 완성. line 은 동료의 새 영어 대사(성장에 산입하지 않는다) */
+export interface RoomMission { room: RoomId; items: readonly BaseFurnitureId[]; line: string; ko: string; action: RewardAction; reward: string }
+export const ROOM_MISSIONS: Readonly<Record<RoomId, RoomMission>> = {
+  room: { room: 'room', items: ['cloud-bed', 'study-desk', 'star-lamp-tall'], line: 'I love my cozy room!', ko: '내 방이 정말 좋아!', action: 'dance', reward: '신나는 춤' },
+  attic: { room: 'attic', items: ['bookshelf', 'sun-rug', 'toy-chest'], line: "Let's play in the attic!", ko: '다락에서 놀자!', action: 'spin', reward: '빙글빙글 돌기' },
+  greenhouse: { room: 'greenhouse', items: ['monstera', 'aquarium', 'heart-chair'], line: 'The plants are growing!', ko: '식물이 쑥쑥 자라!', action: 'wave', reward: '손 흔들기' },
+  seaside: { room: 'seaside', items: ['mini-piano', 'word-globe', 'moon-window'], line: 'I can hear the sea!', ko: '바다 소리가 들려!', action: 'jump', reward: '폴짝 뛰기' },
+}
+
+export interface MissionProgress { mission: RoomMission; items: { id: BaseFurnitureId; en: string; name: string; have: boolean }[]; done: boolean; earned: boolean }
+
+/** 방 미션 진행 — 지금 그 방에 놓인 것(두 층·옛 색 가구 포함)으로 센다. earned 는 한 번이라도 완성했는지 */
+export function missionProgress(home: HomeState, room: RoomId): MissionProgress {
+  const mission = ROOM_MISSIONS[room]
+  const bases = roomItems(home, room).map(baseItem)
+  const items = mission.items.map(id => ({ id, en: BASE_BY_ID.get(id)!.en, name: BASE_BY_ID.get(id)!.name, have: bases.includes(id) }))
+  const done = items.every(item => item.have)
+  return { mission, items, done, earned: done || (home.missions ?? []).includes(room) }
+}
+
+/** 지금 완성된 방 미션을 기록한다(누적). 새로 기록할 것이 없으면 그대로 */
+export function recordMissions(home: HomeState): HomeState {
+  const have = home.missions ?? []
+  const fresh = ROOMS.map(room => room.id).filter(room => !have.includes(room) && missionProgress(home, room).done)
+  return fresh.length > 0 ? { ...home, missions: [...have, ...fresh] } : home
+}
+
 const ITEM_COMMENTS: Partial<Record<HomeItemId, string>> = {
   'bookshelf': '책장이 있어서 책 읽고 싶어!',
   'cloud-bed': '구름 침대 포근해 보여!',
@@ -265,7 +496,7 @@ const ITEM_COMMENTS: Partial<Record<HomeItemId, string>> = {
 export function visitComment(home: HomeState, room: RoomId): string {
   const done = setProgress(home).find(item => item.done && item.room === room)
   if (done) return `${done.set.name}가 다 모였네, 정말 멋져!`
-  const items = roomCells(home, room).filter((id): id is HomeItemId => !!id)
+  const items = roomItems(home, room)
   if (items.length === 0) return '뭐부터 놓을까?'
   const withLine = items.filter(id => ITEM_COMMENTS[baseItem(id)])
   if (withLine.length === 0) return `${homeItemName(items[0])} 예쁘다!`
@@ -281,55 +512,134 @@ export function markVisit(home: HomeState, day: number): HomeState {
   return { ...home, visitDay: day }
 }
 
-/** 가방: 가졌지만 어디에도 놓지 않은 가구(+ extra 의 집 꾸미기 아이템) */
+/** 가방: 가졌지만 어디에도(두 층 모두) 놓지 않은 가구(+ extra 의 집 꾸미기 아이템) */
 export function bag(home: HomeState, extra: readonly DecorationId[] = []): HomeItemId[] {
-  const used = new Set(ROOMS.flatMap(room => roomCells(home, room.id)).filter(Boolean))
+  const used = new Set<string>(ROOMS.flatMap(room => roomItems(home, room.id)))
   return [...home.owned, ...extra.filter(isHomeDecor)].filter((id, index, list) => !used.has(id) && list.indexOf(id) === index)
 }
 
 /** 아늑함 점수: 놓인 가구·꾸미기 등급 합 — 방 꾸미기 진척 표시용(성장 아님) */
 export function coziness(home: HomeState): number {
-  return ROOMS.flatMap(room => roomCells(home, room.id)).reduce((sum, id) => sum + (id ? homeItemTier(id) : 0), 0)
+  return ROOMS.flatMap(room => roomItems(home, room.id)).reduce((sum, id) => sum + homeItemTier(id), 0)
 }
 
-/** 저장값 정리·이전 — 모르는 가구·가지지 않은 배치·중복을 빼고, 맞지 않는 면(옛 격자에서 벽 줄의 침대 등)에 있던 것은
- *  칸에서 빼 가방으로 돌려보낸다(가진 목록은 그대로라 잃지 않는다). 옛 90° 돌림(turn)은 버리고 좌우 뒤집기만 남긴다. */
+const ROOM_IDS = new Set<string>(ROOMS.map(room => room.id))
+const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : [])
+const record = (value: unknown): Record<string, unknown> => (value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {})
+
+/** 저장값 정리·이전 — 여러 번 해도 같다.
+ *  - 모르는 가구·가지지 않은 배치·중복을 빼고, 맞지 않는 면에 있던 것은 칸에서 빼 가방으로 돌려보낸다(가진 목록은 그대로라 잃지 않는다).
+ *  - 옛 4×3 배치(layout 없음)는 새 칸 번호로 옮긴다(바닥 4칸 줄 → 6칸 줄 가운데).
+ *  - 위층에 있던 러그·매트는 아래층으로 내린다(아래층이 차 있으면 가방으로).
+ *  - 옛 색 가구는 원래 가구 + 칠한 색으로 바꾼다. 원래 가구를 이미 가졌으면 잃지 않도록 옛 색 가구 그대로 남긴다.
+ *    값 차이는 priceAdjust 에 더해 쓴 금화가 바뀌지 않게 한다.
+ *  - 옛 90° 돌림(turn)은 버리고 좌우 뒤집기만 남긴다. */
 export function cleanHome(saved: unknown): HomeState {
   if (!saved || typeof saved !== 'object') return EMPTY_HOME
-  const raw = saved as { owned?: unknown; placed?: unknown; pose?: unknown; visitDay?: unknown }
-  const owned = Array.isArray(raw.owned) ? [...new Set(raw.owned.filter((id): id is FurnitureId => typeof id === 'string' && isFurniture(id)))] : []
-  const placed: HomeState['placed'] = {}
-  const rawPlaced = (raw.placed && typeof raw.placed === 'object' ? raw.placed : {}) as Record<string, unknown>
+  const raw = saved as Record<string, unknown>
+  const oldGrid = raw.layout !== HOME_LAYOUT
+  const savedOwned = [...new Set(list(raw.owned).filter((id): id is FurnitureId => typeof id === 'string' && isFurniture(id)))]
+
+  // 옛 색 가구 → 원래 가구 + 칠한 색
+  const rawPaint = record(raw.paint)
+  const paint: Partial<Record<FurnitureId, PaintChoice>> = {}
+  for (const [id, value] of Object.entries(rawPaint)) {
+    if (isFurniture(id) && typeof value === 'string' && (value === 'plain' || PAINT_BY_ID.has(value))) paint[id] = value as PaintChoice
+  }
+  let priceAdjust = typeof raw.priceAdjust === 'number' && Number.isFinite(raw.priceAdjust) ? Math.round(raw.priceAdjust) : 0
+  const holds = new Set<string>(savedOwned)
+  const rename = new Map<string, BaseFurnitureId>()
+  const owned: FurnitureId[] = []
+  for (const id of savedOwned) {
+    const legacy = LEGACY_BY_ID.get(id)
+    if (legacy && !holds.has(legacy.base)) {
+      holds.add(legacy.base)
+      rename.set(id, legacy.base)
+      owned.push(legacy.base)
+      paint[legacy.base] = paint[id] ?? legacy.paint
+      delete paint[id]
+      priceAdjust += legacy.price - BASE_BY_ID.get(legacy.base)!.price
+    } else owned.push(id)
+  }
+  for (const id of Object.keys(paint) as FurnitureId[]) {
+    if (!owned.includes(id) || (paint[id] === 'plain' && !isLegacyFurniture(id))) delete paint[id]
+  }
+
+  // 배치(두 층) — 옛 배치판이면 칸 번호를 옮긴다
+  const at = (index: number): number => (oldGrid ? (index < OLD_CELLS ? migrateCell(index) : -1) : index)
+  const rawPlaced = record(raw.placed)
+  const rawUnder = record(raw.under)
+  const rawPose = record(raw.pose)
   const seen = new Set<string>()
-  for (const room of ROOMS) {
-    const cells = Array.isArray(rawPlaced[room.id]) ? rawPlaced[room.id] as unknown[] : []
-    placed[room.id] = Array.from({ length: CELLS }, (_, index) => {
-      const id = cells[index]
-      if (typeof id !== 'string' || seen.has(id)) return null
-      // 꾸미기 아이템은 잃지 않으므로(해금은 누적) 집 아이템이면 남긴다
-      if (!owned.includes(id as FurnitureId) && !isHomeDecor(id)) return null
-      if (!fitsCell(id as HomeItemId, index)) return null
-      seen.add(id)
-      return id as HomeItemId
-    })
+  const take = (value: unknown): HomeItemId | null => {
+    if (typeof value !== 'string') return null
+    const id = rename.get(value) ?? value
+    if (seen.has(id)) return null
+    // 꾸미기 아이템은 잃지 않으므로(해금은 누적) 집 아이템이면 남긴다
+    if (!owned.includes(id as FurnitureId) && !isHomeDecor(id)) return null
+    return id as HomeItemId
   }
+  const placed: HomeState['placed'] = {}
+  const under: HomeState['placed'] = {}
   const pose: HomeState['pose'] = {}
-  const rawPose = (raw.pose && typeof raw.pose === 'object' ? raw.pose : {}) as Record<string, unknown>
-  let anyPose = false
   for (const room of ROOMS) {
-    const list = Array.isArray(rawPose[room.id]) ? rawPose[room.id] as unknown[] : []
-    const cleaned = Array.from({ length: CELLS }, (_, index): CellPose | null => {
-      const value = list[index] as { flip?: unknown } | null | undefined
-      if (!placed[room.id]![index] || !value || typeof value !== 'object') return null
-      return value.flip === true ? { flip: true } : null
+    const top: (HomeItemId | null)[] = Array.from({ length: CELLS }, () => null)
+    const low: (HomeItemId | null)[] = Array.from({ length: CELLS }, () => null)
+    const poses: (CellPose | null)[] = Array.from({ length: CELLS }, () => null)
+    list(rawUnder[room.id]).forEach((value, index) => {
+      const cell = at(index)
+      const id = take(value)
+      if (!id || !isFlat(id) || !fitsCell(id, cell) || low[cell]) return
+      low[cell] = id; seen.add(id)
     })
-    if (cleaned.some(Boolean)) { pose[room.id] = cleaned; anyPose = true }
+    const rawPoses = list(rawPose[room.id])
+    list(rawPlaced[room.id]).forEach((value, index) => {
+      const cell = at(index)
+      const id = take(value)
+      if (!id || !fitsCell(id, cell)) return
+      if (isFlat(id)) {
+        if (low[cell]) return
+        low[cell] = id
+      } else {
+        if (top[cell]) return
+        top[cell] = id
+        const shape = rawPoses[index] as { flip?: unknown } | null | undefined
+        if (shape && typeof shape === 'object' && shape.flip === true) poses[cell] = { flip: true }
+      }
+      seen.add(id)
+    })
+    placed[room.id] = top
+    if (low.some(Boolean)) under[room.id] = low
+    if (poses.some(Boolean)) pose[room.id] = poses
   }
+
+  // 벽지·바닥재
+  const papers = [...new Set(list(raw.papers).filter((id): id is PaperId => typeof id === 'string' && isPaper(id)))]
+  const style: Partial<Record<RoomId, RoomStyle>> = {}
+  const rawStyle = record(raw.style)
+  for (const room of ROOMS) {
+    const value = record(rawStyle[room.id])
+    const next: RoomStyle = {}
+    if (typeof value.wall === 'string' && papers.includes(value.wall as PaperId) && paperOf(value.wall as PaperId).kind === 'wall') next.wall = value.wall as WallpaperId
+    if (typeof value.floor === 'string' && papers.includes(value.floor as PaperId) && paperOf(value.floor as PaperId).kind === 'floor') next.floor = value.floor as FloorId
+    if (next.wall || next.floor) style[room.id] = next
+  }
+  const missions = [...new Set(list(raw.missions).filter((id): id is RoomId => typeof id === 'string' && ROOM_IDS.has(id)))]
   const visitDay = typeof raw.visitDay === 'number' && Number.isFinite(raw.visitDay) ? raw.visitDay : undefined
-  return { owned, placed, ...(anyPose ? { pose } : {}), ...(visitDay !== undefined ? { visitDay } : {}) }
+  return {
+    owned, placed, layout: HOME_LAYOUT,
+    ...(Object.keys(under).length > 0 ? { under } : {}),
+    ...(Object.keys(pose).length > 0 ? { pose } : {}),
+    ...(Object.keys(paint).length > 0 ? { paint } : {}),
+    ...(papers.length > 0 ? { papers } : {}),
+    ...(Object.keys(style).length > 0 ? { style } : {}),
+    ...(missions.length > 0 ? { missions } : {}),
+    ...(priceAdjust !== 0 ? { priceAdjust } : {}),
+    ...(visitDay !== undefined ? { visitDay } : {}),
+  }
 }
 
-/** 방 테마 — 그 방에서 완성한 세트(첫째)의 벽지·불빛. 없으면 null(기본 벽지) */
+/** 방 테마 — 그 방에서 완성한 세트(첫째)의 벽지 색·불빛. 없으면 null(기본 벽지). 고른 벽지가 있으면 벽은 그 벽지가 이긴다 */
 export function roomTheme(home: HomeState, room: RoomId): FurnitureSet['id'] | null {
   return setProgress(home).find(item => item.done && item.room === room)?.set.id ?? null
 }
@@ -343,11 +653,11 @@ const FURNITURE_ACTIONS: Partial<Record<HomeItemId, { action: CompanionAction; c
   'mini-piano': { action: 'listen', caption: '랄라, 피아노 소리' },
 }
 
-/** 동료가 찾아가 노는 바닥 가구 자리(침대에서 자기·의자에 앉기·피아노 듣기) — 칸 순서대로 */
+/** 동료가 찾아가 노는 바닥 가구 자리(침대에서 자기·의자에 앉기·피아노 듣기) — 칸 순서대로. col 은 바닥 줄 안의 열, row 는 1(뒤)·2(앞) */
 export function companionSpots(home: HomeState, room: RoomId): CompanionSpot[] {
   return roomCells(home, room).flatMap((id, cell) => {
     const act = id ? FURNITURE_ACTIONS[baseItem(id)] : undefined
     const depth = cellDepth(cell)
-    return act && depth ? [{ cell, col: cell % GRID.cols, row: Math.floor(cell / GRID.cols), depth, ...act }] : []
+    return act && depth ? [{ cell, col: cellCol(cell), row: depth === 'back' ? 1 : 2, depth, ...act }] : []
   })
 }

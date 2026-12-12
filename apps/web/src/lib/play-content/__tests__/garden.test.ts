@@ -1,11 +1,13 @@
 // apps/web/src/lib/play-content/__tests__/garden.test.ts
 import { describe, expect, it } from 'vitest'
-import { CHEAPEST_SEED, cleanGarden, emptyPlotHint, daysToNext, EMPTY_GARDEN, flowerProfit, flowerSellPrice, gardenBag, gardenDecor, gardenEarned, gardenSpent, harvestChoices, harvestCoins, pickGardenDecor, placeGardenDecor, harvest, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, vaseStarList, water, wateredCount, wateredToday, type GardenState, type SeedId } from '../garden'
+import { BASE_COLOR, bookCounts, breedPairs, CHEAPEST_SEED, cleanGarden, COLOR_MIX, crossResult, GARDEN_EXPANSIONS, HYBRIDS, hybridChoices, MAX_PLOTS, nextExpansion, openPlots, plotCountFor, plotNeighbors, sproutHybrids, type Plot, emptyPlotHint, daysToNext, EMPTY_GARDEN, flowerProfit, flowerSellPrice, gardenBag, gardenDecor, gardenEarned, gardenSpent, harvestChoices, harvestCoins, pickGardenDecor, placeGardenDecor, harvest, plant, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE, SEEDS, seedOf, vaseBestStars, vaseCounts, vaseStarList, water, wateredCount, wateredToday, type GardenState, type SeedId } from '../garden'
 
 describe('garden', () => {
-  it('has 6 seeds and 6 plots, a 1-star harvest alone pays back less than the seed', () => {
+  it('has 6 seeds and 6 open plots (12 stored), a 1-star harvest alone pays back less than the seed', () => {
     expect(SEEDS).toHaveLength(6)
-    expect(EMPTY_GARDEN.plots).toHaveLength(PLOT_COUNT)
+    expect(PLOT_COUNT).toBe(6)
+    expect(EMPTY_GARDEN.plots).toHaveLength(MAX_PLOTS)
+    expect(openPlots(EMPTY_GARDEN, 0)).toBe(PLOT_COUNT)
     for (const seed of SEEDS) expect(harvestCoins(seed.id, 1)).toBeLessThan(seed.price)
   })
 
@@ -46,7 +48,7 @@ describe('garden', () => {
   it('cleans stored values', () => {
     expect(cleanGarden(null)).toEqual(EMPTY_GARDEN)
     const clean = cleanGarden({ plots: [{ seed: 'daisy', plantedAt: 3 }, { seed: 'weed', plantedAt: 1 }, { seed: 'tulip', plantedAt: 1.5 }], vase: ['rose', 'x', 'daisy'], paid: 0, refunded: 4 })
-    expect(clean.plots).toHaveLength(PLOT_COUNT)
+    expect(clean.plots).toHaveLength(MAX_PLOTS)
     expect(clean.plots[0]).toEqual({ seed: 'daisy', plantedAt: 3 })
     expect(clean.plots.slice(1).every(plot => plot === null)).toBe(true)
     expect(clean.vase).toEqual(['rose', 'daisy'])
@@ -254,5 +256,177 @@ describe('거둘 때 듣고 고르기 — 그림 3개', () => {
     const spots = new Set([0, 1, 2].map(salt => harvestChoices('rose', salt).indexOf('rose')))
     expect(spots.size).toBe(3)
     expect(harvestChoices('rose', Number.NaN)).toHaveLength(3)
+  })
+})
+
+/** 별 3 으로 다 자랄 밭(물을 다 준 꽃) */
+const ripe3 = (seed: SeedId, plantedAt = 0): Plot => ({ seed, plantedAt, quality: seedOf(seed).daysPerStage * RIPE_STAGE })
+const withPlots = (list: Record<number, Plot>): GardenState => {
+  const plots = EMPTY_GARDEN.plots.slice()
+  for (const [index, plot] of Object.entries(list)) plots[Number(index)] = plot
+  return { ...EMPTY_GARDEN, plots }
+}
+
+describe('색 교배 — 규칙표(확률 없음)', () => {
+  // 수치 고정: 부모 두 꽃 → 새 색 꽃 id · 영어 이름
+  const RULES: [SeedId, SeedId, string, string][] = [
+    ['tulip', 'sunflower', 'orange-tulip', 'orange tulip'],
+    ['tulip', 'daisy', 'pink-tulip', 'pink tulip'],
+    ['tulip', 'starbell', 'purple-tulip', 'purple tulip'],
+    ['rose', 'sunflower', 'orange-rose', 'orange rose'],
+    ['rose', 'daisy', 'pink-rose', 'pink rose'],
+    ['rose', 'starbell', 'purple-rose', 'purple rose'],
+    ['daisy', 'starbell', 'skyblue-daisy', 'sky blue daisy'],
+    ['sunflower', 'starbell', 'green-sunflower', 'green sunflower'],
+  ]
+
+  it('규칙표가 고정돼 있고, 순서를 바꿔도 같은 새 색 꽃이다', () => {
+    expect(HYBRIDS.map(item => [...item.parents, item.id, item.english])).toEqual(RULES)
+    for (const [a, b, id] of RULES) {
+      expect(crossResult(a, b)?.id).toBe(id)
+      expect(crossResult(b, a)?.id).toBe(id)
+    }
+    // 같은 색끼리 · 같은 꽃끼리 · 규칙에 없는 짝은 새 색이 없다
+    expect(crossResult('tulip', 'rose')).toBeNull()
+    expect(crossResult('tulip', 'tulip')).toBeNull()
+    expect(crossResult('lavender', 'daisy')).toBeNull()
+  })
+
+  it('새 색은 두 부모의 바탕색을 섞은 색(red + yellow = orange)이고, 영어 이름은 「색 + 꽃」이다', () => {
+    expect(COLOR_MIX.find(rule => rule.mix.includes('red') && rule.mix.includes('yellow'))?.makes).toBe('orange')
+    for (const item of HYBRIDS) {
+      const [a, b] = item.parents
+      const rule = COLOR_MIX.find(entry => (entry.mix[0] === BASE_COLOR[a] && entry.mix[1] === BASE_COLOR[b]) || (entry.mix[0] === BASE_COLOR[b] && entry.mix[1] === BASE_COLOR[a]))
+      expect(rule?.makes).toBe(item.hue)
+      expect(item.parents).toContain(item.seed)
+      expect(item.english).toBe(`${item.hue} ${seedOf(item.seed).english}`)
+    }
+    expect(new Set(HYBRIDS.map(item => item.id)).size).toBe(HYBRIDS.length)
+    expect(new Set(HYBRIDS.map(item => item.english)).size).toBe(HYBRIDS.length)
+  })
+
+  it('이웃 밭은 위·아래·왼·오른(대각선 아님), 한 줄 3칸', () => {
+    expect(plotNeighbors(4, 9)).toEqual([1, 3, 5, 7])
+    expect(plotNeighbors(0, 6)).toEqual([1, 3])
+    expect(plotNeighbors(2, 6)).toEqual([1, 5])
+    expect(plotNeighbors(5, 6)).toEqual([2, 4])
+    expect(plotNeighbors(6, 6)).toEqual([])
+  })
+
+  it('별 3 꽃 둘이 다 핀 다음 논 날, 옆 빈 밭에 새 색 꽃 새싹(1단계)이 돋는다 — 한 번만', () => {
+    // 튤립은 논 날 3, 해바라기는 6 에 핀다 → 둘 다 핀 다음 논 날 = 7
+    const state = withPlots({ 0: ripe3('tulip'), 1: ripe3('sunflower') })
+    expect(breedPairs(state, 6)).toEqual([{ a: 0, b: 1, hybrid: 'orange-tulip', day: 7, target: 2 }])
+    expect(sproutHybrids(state, 6)).toBe(state)
+    const next = sproutHybrids(state, 7)
+    expect(next.plots[2]).toEqual({ seed: 'tulip', plantedAt: 6, hue: 'orange-tulip' })
+    expect(plotStage(next.plots[2]!, 7)).toBe(1)
+    expect(next.plots[0]).toMatchObject({ bred: true })
+    expect(next.plots[1]).toMatchObject({ bred: true })
+    // 같은 짝은 되풀이하지 않고, 새 색 꽃은 금화를 쓰지 않는다
+    expect(sproutHybrids(next, 30)).toBe(next)
+    expect(next.paid).toBe(state.paid)
+    // 같은 입력이면 늘 같은 결과(뽑기 아님)
+    expect(sproutHybrids(state, 7)).toEqual(next)
+  })
+
+  it('논 날이 늦게 와도(화면을 늦게 열어도) 새싹은 돋는 날 새싹으로 보인다', () => {
+    const next = sproutHybrids(withPlots({ 0: ripe3('rose'), 3: ripe3('daisy') }), 40)
+    expect(next.plots[1]).toMatchObject({ seed: 'rose', hue: 'pink-rose' })
+    expect(plotStage(next.plots[1]!, 40)).toBe(1)
+  })
+
+  it('별 3 이 아니거나, 덜 피었거나, 이웃이 아니면 교배하지 않는다', () => {
+    expect(breedPairs(withPlots({ 0: { seed: 'tulip', plantedAt: 0 }, 1: ripe3('sunflower') }), 20)).toEqual([])
+    expect(breedPairs(withPlots({ 0: ripe3('tulip'), 1: ripe3('sunflower', 10) }), 12)).toEqual([])
+    expect(breedPairs(withPlots({ 0: ripe3('tulip'), 2: ripe3('sunflower') }), 20)).toEqual([])
+    expect(breedPairs(withPlots({ 0: ripe3('tulip'), 4: ripe3('sunflower') }), 20)).toEqual([])
+    expect(breedPairs(withPlots({ 0: ripe3('tulip'), 1: ripe3('rose') }), 20)).toEqual([])
+  })
+
+  it('옆에 빈 밭이 없으면 기다리고(잃는 것 없음), 빈 밭이 생기면 돋는다', () => {
+    const full = withPlots({ 0: ripe3('tulip'), 1: ripe3('daisy'), 2: { seed: 'lavender', plantedAt: 0 }, 3: { seed: 'lavender', plantedAt: 0 }, 4: { seed: 'lavender', plantedAt: 0 } })
+    expect(breedPairs(full, 8)).toEqual([{ a: 0, b: 1, hybrid: 'pink-tulip', day: 4, target: null }])
+    expect(sproutHybrids(full, 8)).toBe(full)
+    const freed = harvest(full, 3, 8)
+    expect(sproutHybrids(freed, 8).plots[3]).toMatchObject({ hue: 'pink-tulip' })
+  })
+
+  it('새 색 꽃은 거두면 꽃 도감에 모인다 — 금화·꽃병과 섞이지 않는다', () => {
+    const grown = sproutHybrids(withPlots({ 0: ripe3('tulip'), 1: ripe3('sunflower') }), 7)
+    expect(harvest(grown, 2, 8)).toBe(grown)
+    const done = harvest(grown, 2, 9)
+    expect(done.plots[2]).toBeNull()
+    expect(bookCounts(done)['orange-tulip']).toBe(1)
+    expect(done.vase).toEqual(grown.vase)
+    expect(done.refunded).toBe(grown.refunded)
+    expect(gardenEarned(done)).toBe(gardenEarned(grown))
+    expect(gardenSpent(done)).toBe(gardenSpent(grown))
+  })
+
+  it('새 색 꽃을 거둘 때 듣고 고르는 그림은 서로 다른 3개, 정답 포함', () => {
+    for (const item of HYBRIDS) {
+      for (const salt of [0, 1, 2, 5, 11, -3]) {
+        const list = hybridChoices(item.id, salt)
+        expect(list).toHaveLength(3)
+        expect(new Set(list).size).toBe(3)
+        expect(list).toContain(item.id)
+        expect(hybridChoices(item.id, salt)).toEqual(list)
+      }
+    }
+  })
+})
+
+describe('밭 확장 — 영어로 논 날 이정표', () => {
+  it('이정표가 고정돼 있다: 0일 6칸 · 7일 9칸 · 20일 12칸', () => {
+    expect(GARDEN_EXPANSIONS).toEqual([{ days: 0, plots: 6 }, { days: 7, plots: 9 }, { days: 20, plots: 12 }])
+    expect([0, 6, 7, 19, 20, 999, Number.NaN, -5].map(plotCountFor)).toEqual([6, 6, 9, 9, 12, 12, 6, 6])
+    expect(nextExpansion(3)).toEqual({ plots: 9, days: 7, left: 4 })
+    expect(nextExpansion(7)).toEqual({ plots: 12, days: 20, left: 13 })
+    expect(nextExpansion(20)).toBeNull()
+  })
+
+  it('열린 밭에만 심고, 심긴 밭은 숨기지 않는다', () => {
+    expect(plant(EMPTY_GARDEN, 7, 'daisy', 6, 100)).toBe(EMPTY_GARDEN)
+    expect(plant(EMPTY_GARDEN, 7, 'daisy', 7, 100).plots[7]).toEqual({ seed: 'daisy', plantedAt: 7 })
+    expect(plant(EMPTY_GARDEN, 11, 'daisy', 20, 100).plots[11]).toEqual({ seed: 'daisy', plantedAt: 20 })
+    expect(openPlots(withPlots({ 7: { seed: 'daisy', plantedAt: 7 } }), 0)).toBe(9)
+  })
+})
+
+describe('정원 저장값 — 교배·확장 필드는 선택 항목', () => {
+  it('옛 6칸 저장값은 그대로 읽히고 뒤 6칸은 빈 밭, 새 필드는 생기지 않는다', () => {
+    const old = { plots: [{ seed: 'rose', plantedAt: 2 }, null, { seed: 'daisy', plantedAt: 1, quality: 2 }, null, null, null], vase: ['tulip'], paid: 40, refunded: 8, decor: [] }
+    const clean = cleanGarden(old)
+    expect(clean.plots).toHaveLength(MAX_PLOTS)
+    expect(clean.plots.slice(0, 6)).toEqual(old.plots)
+    expect(clean.plots.slice(6).every(plot => plot === null)).toBe(true)
+    expect(clean.book).toBeUndefined()
+    expect(clean.seenPlots).toBeUndefined()
+    expect(clean.paid).toBe(40)
+    expect(bookCounts(clean)['orange-tulip']).toBe(0)
+  })
+
+  it('새 색 꽃 밭은 씨앗값 바닥에 넣지 않고, 모양이 어긋난 새 색 꽃은 비운다', () => {
+    const clean = cleanGarden({ plots: [{ seed: 'tulip', plantedAt: 0, hue: 'orange-tulip' }, { seed: 'rose', plantedAt: 0, hue: 'orange-tulip' }, { seed: 'daisy', plantedAt: 0, hue: 'rainbow' }, { seed: 'daisy', plantedAt: 0, bred: true }], vase: [], paid: 0, refunded: 0 })
+    expect(clean.plots[0]).toEqual({ seed: 'tulip', plantedAt: 0, hue: 'orange-tulip' })
+    expect(clean.plots[1]).toBeNull()
+    expect(clean.plots[2]).toBeNull()
+    expect(clean.plots[3]).toEqual({ seed: 'daisy', plantedAt: 0, bred: true })
+    expect(clean.paid).toBe(seedOf('daisy').price)
+  })
+
+  it('도감·본 밭 수는 정리되고, 저장 후 다시 읽어도 같다', () => {
+    const clean = cleanGarden({ book: { 'orange-tulip': 2, 'pink-rose': -1, weed: 5, 'green-sunflower': 1.5 }, seenPlots: 99 })
+    expect(clean.book).toEqual({ 'orange-tulip': 2 })
+    expect(clean.seenPlots).toBe(MAX_PLOTS)
+    let state: GardenState = sproutHybrids(withPlots({ 0: ripe3('tulip'), 1: ripe3('sunflower') }), 7)
+    state = harvest(state, 2, 9)
+    state = { ...state, seenPlots: 9 }
+    const once = cleanGarden(JSON.parse(JSON.stringify(state)))
+    expect(cleanGarden(JSON.parse(JSON.stringify(once)))).toEqual(once)
+    expect(once.book).toEqual({ 'orange-tulip': 1 })
+    expect(once.seenPlots).toBe(9)
+    expect(once.plots[0]).toMatchObject({ seed: 'tulip', bred: true })
   })
 })

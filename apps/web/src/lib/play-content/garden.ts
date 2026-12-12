@@ -7,6 +7,10 @@
 // 정원 꾸미기 줄(4칸)에는 정원 아이템(decorations.ts place 'garden')을 놓는다 — 가진 목록은 인자로 받는다.
 // 물 주기: 밭마다 하루(일 번호) 한 번. 물만으로는 자라지 않는다 — 논 날에 준 물만 품질 점수가 되어 별(1~3)로 남는다.
 // 물을 거른 날은 아무것도 잃지 않는다.
+// 색 교배(2026-12-12, 뽑기 아님): 별 3 꽃이 다 핀 이웃 밭 두 칸이 규칙표(HYBRIDS)의 짝이면, 둘 다 핀 다음 논 날
+// 옆 빈 밭에 정해진 「새 색」 꽃 새싹이 돋는다(빨강 + 노랑 = 주황). 확률은 없다. 논 날(영어로 논 날)에만 진행된다.
+// 새 색 꽃은 씨앗값이 없고 금화·꽃병·시장과 섞이지 않는다 — 거두면 꽃 도감(book)에 모인다.
+// 밭 확장: 영어로 논 날 이정표(GARDEN_EXPANSIONS)에 따라 6 → 9 → 12칸. 저장 배열은 늘 12칸(열리지 않은 칸은 null).
 // 순수 함수만 둔다 — 논 날 수·일 번호는 인자로 받는다(시계를 읽지 않는다).
 
 import { DECORATIONS, type DecorationId } from './decorations'
@@ -41,11 +45,118 @@ export const SEEDS: readonly Seed[] = [
   { id: 'starbell', name: '별방울꽃 씨앗', flower: '별방울꽃', english: 'bluebell', price: 36, daysPerStage: 4, sell: 10, gain: 22, color: '#6fb6e8' },
 ]
 
+/** 처음 열린 밭 수 */
 export const PLOT_COUNT = 6
+/** 밭 한 줄의 칸 수(이웃 판정과 화면 격자가 같이 쓴다) */
+export const GARDEN_COLUMNS = 3
+/** 영어로 논 날 이정표 → 열린 밭 수 */
+export const GARDEN_EXPANSIONS: readonly { days: number; plots: number }[] = [
+  { days: 0, plots: PLOT_COUNT },
+  { days: 7, plots: 9 },
+  { days: 20, plots: 12 },
+]
+/** 가장 넓은 밭 수(저장 배열 길이) */
+export const MAX_PLOTS = GARDEN_EXPANSIONS[GARDEN_EXPANSIONS.length - 1].plots
+
+/** 논 날 수 → 열린 밭 수 */
+export function plotCountFor(playDays: number): number {
+  const days = Number.isFinite(playDays) ? playDays : 0
+  return GARDEN_EXPANSIONS.reduce((open, step) => (days >= step.days ? Math.max(open, step.plots) : open), PLOT_COUNT)
+}
+
+/** 다음 밭 확장까지(없으면 null): 몇 칸이 되는지 · 논 날 며칠 더 */
+export function nextExpansion(playDays: number): { plots: number; days: number; left: number } | null {
+  const days = Number.isFinite(playDays) ? Math.max(0, playDays) : 0
+  const next = GARDEN_EXPANSIONS.find(step => step.days > days)
+  return next ? { plots: next.plots, days: next.days, left: next.days - days } : null
+}
+
+/** 화면에 보이는 밭 수: 열린 밭 수와 심긴 가장 끝 칸 중 큰 쪽(한 줄 단위로 올림) — 심긴 밭을 숨기지 않는다 */
+export function openPlots(state: GardenState, playDays: number): number {
+  let last = 0
+  state.plots.forEach((plot, index) => { if (plot) last = index + 1 })
+  const rows = Math.ceil(Math.max(plotCountFor(playDays), last) / GARDEN_COLUMNS)
+  return Math.min(MAX_PLOTS, rows * GARDEN_COLUMNS)
+}
+
+/** 격자(GARDEN_COLUMNS 열)에서 위·아래·왼·오른 이웃 칸 */
+export function plotNeighbors(index: number, count: number): number[] {
+  if (!Number.isInteger(index) || index < 0 || index >= count) return []
+  const col = index % GARDEN_COLUMNS
+  const list: number[] = []
+  if (index - GARDEN_COLUMNS >= 0) list.push(index - GARDEN_COLUMNS)
+  if (col > 0) list.push(index - 1)
+  if (col < GARDEN_COLUMNS - 1 && index + 1 < count) list.push(index + 1)
+  if (index + GARDEN_COLUMNS < count) list.push(index + GARDEN_COLUMNS)
+  return list
+}
+
+/** 꽃의 바탕색 이름(영어) — 교배 규칙표의 근거 */
+export type FlowerColor = 'white' | 'red' | 'yellow' | 'purple' | 'blue' | 'orange' | 'pink' | 'sky blue' | 'green'
+export const BASE_COLOR: Record<SeedId, FlowerColor> = { daisy: 'white', tulip: 'red', sunflower: 'yellow', lavender: 'purple', rose: 'red', starbell: 'blue' }
+/** 색 섞기 규칙(순서 없음) — 같은 두 색이면 늘 같은 새 색 */
+export const COLOR_MIX: readonly { mix: readonly [FlowerColor, FlowerColor]; makes: FlowerColor }[] = [
+  { mix: ['red', 'yellow'], makes: 'orange' },
+  { mix: ['red', 'white'], makes: 'pink' },
+  { mix: ['red', 'blue'], makes: 'purple' },
+  { mix: ['white', 'blue'], makes: 'sky blue' },
+  { mix: ['yellow', 'blue'], makes: 'green' },
+]
+
+export type HybridId = 'orange-tulip' | 'pink-tulip' | 'purple-tulip' | 'orange-rose' | 'pink-rose' | 'purple-rose' | 'skyblue-daisy' | 'green-sunflower'
+export interface Hybrid {
+  id: HybridId
+  /** 이웃한 두 부모 꽃(순서 없음) */
+  parents: readonly [SeedId, SeedId]
+  /** 새 색 꽃의 모양(이 꽃의 자라는 기간을 따른다) */
+  seed: SeedId
+  /** 새 색(COLOR_MIX 결과) */
+  hue: FlowerColor
+  /** 한국어 이름 */
+  flower: string
+  /** 영어 이름(색 + 꽃) — 도감에서 들려준다 */
+  english: string
+  /** 꽃잎 색(CSS) */
+  color: string
+}
+
+/** 교배 규칙표 — 확률 없음. 짝이 같으면 늘 같은 새 색 꽃이 난다(튤립 + 장미처럼 같은 색끼리는 새 색이 없다). */
+export const HYBRIDS: readonly Hybrid[] = [
+  { id: 'orange-tulip', parents: ['tulip', 'sunflower'], seed: 'tulip', hue: 'orange', flower: '주황 튤립', english: 'orange tulip', color: '#f28a2e' },
+  { id: 'pink-tulip', parents: ['tulip', 'daisy'], seed: 'tulip', hue: 'pink', flower: '분홍 튤립', english: 'pink tulip', color: '#f6a5c0' },
+  { id: 'purple-tulip', parents: ['tulip', 'starbell'], seed: 'tulip', hue: 'purple', flower: '보라 튤립', english: 'purple tulip', color: '#8b5cc7' },
+  { id: 'orange-rose', parents: ['rose', 'sunflower'], seed: 'rose', hue: 'orange', flower: '주황 장미', english: 'orange rose', color: '#e8742a' },
+  { id: 'pink-rose', parents: ['rose', 'daisy'], seed: 'rose', hue: 'pink', flower: '분홍 장미', english: 'pink rose', color: '#ef8fb0' },
+  { id: 'purple-rose', parents: ['rose', 'starbell'], seed: 'rose', hue: 'purple', flower: '보라 장미', english: 'purple rose', color: '#7a4bb5' },
+  { id: 'skyblue-daisy', parents: ['daisy', 'starbell'], seed: 'daisy', hue: 'sky blue', flower: '하늘색 데이지', english: 'sky blue daisy', color: '#9fd6f5' },
+  { id: 'green-sunflower', parents: ['sunflower', 'starbell'], seed: 'sunflower', hue: 'green', flower: '초록 해바라기', english: 'green sunflower', color: '#9ccc4a' },
+]
+
+export function hybridOf(id: HybridId): Hybrid {
+  return HYBRIDS.find(item => item.id === id)!
+}
+export function isHybrid(value: unknown): value is HybridId {
+  return HYBRIDS.some(item => item.id === value)
+}
+
+/** 두 부모 꽃(순서 없음) → 새 색 꽃(규칙표에 없으면 null) */
+export function crossResult(a: SeedId, b: SeedId): Hybrid | null {
+  return HYBRIDS.find(item => (item.parents[0] === a && item.parents[1] === b) || (item.parents[0] === b && item.parents[1] === a)) ?? null
+}
+
+/** 정원의 꽃 한 송이(씨앗 꽃 또는 새 색 꽃)를 그림·이름으로 */
+export type FlowerKey = SeedId | HybridId
+export function flowerOf(key: FlowerKey): { seed: SeedId; flower: string; english: string; color: string } {
+  if (isHybrid(key)) { const item = hybridOf(key); return { seed: item.seed, flower: item.flower, english: item.english, color: item.color } }
+  const seed = seedOf(key)
+  return { seed: seed.id, flower: seed.flower, english: seed.english, color: seed.color }
+}
+
 /** 단계 0 씨앗 · 1 새싹 · 2 봉오리 · 3 꽃(거둘 수 있음) */
 export const GARDEN_STAGES = ['씨앗', '새싹', '봉오리', '꽃'] as const
 export const RIPE_STAGE = GARDEN_STAGES.length - 1
 const VASE_LIMIT = 300
+const BOOK_LIMIT = 999
 
 export interface Plot {
   seed: SeedId
@@ -54,6 +165,10 @@ export interface Plot {
   wateredDay?: number
   /** 논 날에 물 준 횟수(자라는 동안만 센다) */
   quality?: number
+  /** 교배로 돋은 새 색 꽃(씨앗값 없음 · 거두면 도감으로) */
+  hue?: HybridId
+  /** 이 꽃이 이미 새 색 꽃 새싹을 한 번 냈다(같은 꽃으로 되풀이하지 않는다) */
+  bred?: true
 }
 export type FlowerStars = 1 | 2 | 3
 export const MAX_STARS = 3
@@ -73,6 +188,10 @@ export interface GardenState {
   harvests?: number
   /** 정원 꾸미기 줄(빈칸 null) */
   decor: (DecorationId | null)[]
+  /** 꽃 도감: 거둔 새 색 꽃 수(옛 저장값은 없다 → 빈 도감) */
+  book?: Partial<Record<HybridId, number>>
+  /** 아이가 이미 본 열린 밭 수(밭이 늘었을 때 한 번 알려 준다 · 옛 저장값은 없다 → 6) */
+  seenPlots?: number
 }
 
 export const GARDEN_DECOR_SLOTS = 4
@@ -82,7 +201,7 @@ export function isGardenDecor(id: unknown): id is DecorationId {
   return typeof id === 'string' && (GARDEN_DECOR_IDS as readonly string[]).includes(id)
 }
 
-export const EMPTY_GARDEN: GardenState = { plots: Array<Plot | null>(PLOT_COUNT).fill(null), vase: [], paid: 0, refunded: 0, earned: 0, harvests: 0, decor: Array<DecorationId | null>(GARDEN_DECOR_SLOTS).fill(null) }
+export const EMPTY_GARDEN: GardenState = { plots: Array<Plot | null>(MAX_PLOTS).fill(null), vase: [], paid: 0, refunded: 0, earned: 0, harvests: 0, decor: Array<DecorationId | null>(GARDEN_DECOR_SLOTS).fill(null) }
 
 export function seedOf(id: SeedId): Seed {
   return SEEDS.find(seed => seed.id === id)!
@@ -111,10 +230,10 @@ export function daysToNext(plot: Plot, playDays: number): number {
   return (stage + 1) * seedOf(plot.seed).daysPerStage - Math.max(0, playDays - plot.plantedAt)
 }
 
-/** 씨앗 심기 — 빈 밭이고 금화가 충분할 때만. 아니면 그대로 돌려준다. */
+/** 씨앗 심기 — 열린 빈 밭이고 금화가 충분할 때만. 아니면 그대로 돌려준다. */
 export function plant(state: GardenState, plot: number, seed: SeedId, playDays: number, balance: number): GardenState {
   const info = SEEDS.find(item => item.id === seed)
-  if (!info || plot < 0 || plot >= PLOT_COUNT || state.plots[plot] || balance < info.price) return state
+  if (!info || !Number.isInteger(plot) || plot < 0 || plot >= openPlots(state, playDays) || state.plots[plot] || balance < info.price) return state
   const plots = state.plots.slice()
   plots[plot] = { seed, plantedAt: playDays }
   return { ...state, plots, paid: state.paid + info.price }
@@ -140,12 +259,18 @@ export function flowerProfit(id: SeedId, stars: number): number {
 /** 한 번 거둘 때 씨앗값을 넘는 몫의 최댓값(저장값 정리 상한) */
 const MAX_HARVEST_BONUS = Math.max(...SEEDS.map(seed => harvestCoins(seed.id, MAX_STARS) - seed.price))
 
-/** 거두기 — 다 자란 밭만. 꽃병에 꽃을 더하고 별에 따른 금화를 준다(씨앗값까지는 refunded, 넘는 몫은 earned). */
+/** 거두기 — 다 자란 밭만. 꽃병에 꽃을 더하고 별에 따른 금화를 준다(씨앗값까지는 refunded, 넘는 몫은 earned).
+ *  새 색 꽃은 금화·꽃병 대신 꽃 도감에 한 송이 더한다(씨앗값이 없었으니 돌려받을 것도 없다). */
 export function harvest(state: GardenState, plot: number, playDays: number): GardenState {
   const current = state.plots[plot]
   if (!current || plotStage(current, playDays) < RIPE_STAGE) return state
   const plots = state.plots.slice()
   plots[plot] = null
+  if (current.hue) {
+    const book = { ...(state.book ?? {}) }
+    book[current.hue] = Math.min(BOOK_LIMIT, (book[current.hue] ?? 0) + 1)
+    return { ...state, plots, book }
+  }
   const stars = plotStars(current)
   const coins = harvestCoins(current.seed, stars)
   const back = Math.min(coins, seedOf(current.seed).price)
@@ -156,6 +281,83 @@ export function harvest(state: GardenState, plot: number, playDays: number): Gar
     earned: (state.earned ?? 0) + (coins - back),
     harvests: Math.max(state.harvests ?? 0, state.vase.length) + 1,
   }
+}
+
+/** 새 색 꽃을 거둘 때 듣고 고르는 그림 3개(정답 포함 · 색 이름을 들어야 고를 수 있다) — salt 로 정해진다 */
+export function hybridChoices(id: HybridId, salt: number): HybridId[] {
+  const others = HYBRIDS.map(item => item.id).filter(item => item !== id)
+  const n = others.length
+  const s = Number.isFinite(salt) ? Math.abs(Math.floor(salt)) : 0
+  const first = s % n
+  const list: HybridId[] = [others[first], others[(first + 3) % n]]
+  list.splice(s % 3, 0, id)
+  return list
+}
+
+/** 다 핀 날(논 날 번호) */
+export function ripeDay(plot: Plot): number {
+  return plot.plantedAt + seedOf(plot.seed).daysPerStage * RIPE_STAGE
+}
+
+/** 교배할 수 있는 부모: 씨앗 꽃 · 다 핌 · 별 3 · 아직 새싹을 내지 않음 */
+function canParent(plot: Plot | null | undefined, playDays: number): plot is Plot {
+  return !!plot && !plot.hue && !plot.bred && plotStage(plot, playDays) >= RIPE_STAGE && plotStars(plot) === MAX_STARS
+}
+
+export interface BreedPair {
+  /** 두 부모 밭 번호(a < b) */
+  a: number
+  b: number
+  hybrid: HybridId
+  /** 새싹이 돋는 논 날(둘 다 핀 다음 논 날) */
+  day: number
+  /** 새싹이 돋을 빈 밭(두 부모 중 하나의 이웃 · 가장 앞 칸) — 없으면 null(빈 밭이 생길 때까지 기다린다) */
+  target: number | null
+}
+
+/** 지금 맺어진 짝들(밭 번호 순서로 정한다 — 한 꽃은 한 짝에만, 한 빈 밭은 한 새싹에만) */
+export function breedPairs(state: GardenState, playDays: number): BreedPair[] {
+  const count = openPlots(state, playDays)
+  const used = new Set<number>()
+  const taken = new Set<number>()
+  const pairs: BreedPair[] = []
+  for (let a = 0; a < count; a += 1) {
+    const first = state.plots[a]
+    if (used.has(a) || !canParent(first, playDays)) continue
+    for (const b of plotNeighbors(a, count)) {
+      const second = state.plots[b]
+      if (b < a || used.has(b) || !canParent(second, playDays)) continue
+      const hybrid = crossResult(first.seed, second.seed)
+      if (!hybrid) continue
+      const room = [...plotNeighbors(a, count), ...plotNeighbors(b, count)].filter(index => !state.plots[index] && !taken.has(index)).sort((x, y) => x - y)
+      const target = room.length ? room[0] : null
+      if (target !== null) taken.add(target)
+      used.add(a); used.add(b)
+      pairs.push({ a, b, hybrid: hybrid.id, day: Math.max(ripeDay(first), ripeDay(second)) + 1, target })
+      break
+    }
+  }
+  return pairs
+}
+
+/** 새 색 꽃 새싹 돋기 — 둘 다 핀 다음 논 날이 되었고 옆에 빈 밭이 있는 짝마다 한 번. 새싹은 돋는 날 새싹(1단계)으로 보인다.
+ *  바뀐 것이 없으면 같은 state 를 돌려준다. */
+export function sproutHybrids(state: GardenState, playDays: number): GardenState {
+  const ready = breedPairs(state, playDays).filter(pair => pair.target !== null && playDays >= pair.day)
+  if (!ready.length) return state
+  const plots = state.plots.slice()
+  for (const pair of ready) {
+    const hybrid = hybridOf(pair.hybrid)
+    plots[pair.a] = { ...plots[pair.a]!, bred: true }
+    plots[pair.b] = { ...plots[pair.b]!, bred: true }
+    plots[pair.target!] = { seed: hybrid.seed, plantedAt: Math.max(0, Math.max(pair.day, playDays) - seedOf(hybrid.seed).daysPerStage), hue: hybrid.id }
+  }
+  return { ...state, plots }
+}
+
+/** 꽃 도감: 새 색 꽃마다 거둔 수 */
+export function bookCounts(state: GardenState): Record<HybridId, number> {
+  return Object.fromEntries(HYBRIDS.map(item => [item.id, count(state.book?.[item.id])])) as Record<HybridId, number>
 }
 
 /** 거둘 때 듣고 고르는 그림 3개(정답 포함) — salt(밭 번호·일 번호)로 정해진다(무작위 아님). 연습이며 성장에 산입하지 않는다. */
@@ -263,18 +465,24 @@ function count(value: unknown): number {
   return Number.isInteger(value) && (value as number) >= 0 ? (value as number) : 0
 }
 
-/** 저장값 정리: 아는 씨앗·정수 값만, 밭은 6칸으로 맞추고, 순지출이 남은 밭 값보다 작아지지 않게 한다. */
+/** 저장값 정리: 아는 씨앗·정수 값만, 밭은 12칸으로 맞추고(옛 6칸 값은 뒤를 빈칸으로), 순지출이 남은 밭 값보다 작아지지 않게 한다. */
 export function cleanGarden(saved: unknown): GardenState {
   if (!saved || typeof saved !== 'object') return EMPTY_GARDEN
   const raw = saved as Partial<Record<keyof GardenState, unknown>>
   const list: unknown[] = Array.isArray(raw.plots) ? raw.plots : []
-  const plots = Array.from({ length: PLOT_COUNT }, (_, index): Plot | null => {
+  const plots = Array.from({ length: MAX_PLOTS }, (_, index): Plot | null => {
     const item = list[index] as Partial<Plot> | null | undefined
     if (!item || typeof item !== 'object' || !isSeed(item.seed) || !Number.isInteger(item.plantedAt) || (item.plantedAt as number) < 0) return null
     const plot: Plot = { seed: item.seed, plantedAt: item.plantedAt as number }
     if (Number.isInteger(item.wateredDay)) plot.wateredDay = item.wateredDay as number
     const quality = Math.min(count(item.quality), seedOf(item.seed).daysPerStage * RIPE_STAGE)
     if (quality > 0) plot.quality = quality
+    // 새 색 꽃은 규칙표의 모양과 맞을 때만(아니면 그 칸을 비운다 — 씨앗값 없는 칸이 금화를 만들지 않게)
+    if (item.hue !== undefined) {
+      if (!isHybrid(item.hue) || hybridOf(item.hue).seed !== item.seed) return null
+      plot.hue = item.hue
+    }
+    if (item.bred === true && !plot.hue) plot.bred = true
     return plot
   })
   const rawVase: unknown[] = Array.isArray(raw.vase) ? raw.vase : []
@@ -287,13 +495,19 @@ export function cleanGarden(saved: unknown): GardenState {
   const harvests = Math.max(count(raw.harvests), vase.length)
   const earned = Math.min(count(raw.earned), harvests * MAX_HARVEST_BONUS)
   // 깨진 값으로 금화가 생기지 않게: 지불 누계는 최소한 지금 밭의 씨앗 값 + 돌려받은 금화 이상
-  const floor = plots.reduce((sum, item) => sum + (item ? seedOf(item.seed).price : 0), 0) + refunded
+  const floor = plots.reduce((sum, item) => sum + (item && !item.hue ? seedOf(item.seed).price : 0), 0) + refunded
   const rawDecor: unknown[] = Array.isArray(raw.decor) ? raw.decor : []
   const decor = Array.from({ length: GARDEN_DECOR_SLOTS }, (_, index) => {
     const id = rawDecor[index]
     return isGardenDecor(id) && rawDecor.indexOf(id) === index ? id : null
   })
-  return { plots, vase, vaseStars, paid: Math.max(count(raw.paid), floor), refunded, earned, harvests, decor }
+  const clean: GardenState = { plots, vase, vaseStars, paid: Math.max(count(raw.paid), floor), refunded, earned, harvests, decor }
+  const rawBook = raw.book && typeof raw.book === 'object' ? raw.book as Record<string, unknown> : {}
+  const book: Partial<Record<HybridId, number>> = {}
+  for (const item of HYBRIDS) { const n = Math.min(BOOK_LIMIT, count(rawBook[item.id])); if (n > 0) book[item.id] = n }
+  if (Object.keys(book).length) clean.book = book
+  if (raw.seenPlots !== undefined) clean.seenPlots = Math.min(MAX_PLOTS, Math.max(PLOT_COUNT, count(raw.seenPlots)))
+  return clean
 }
 
 /** 꽃 한 송이를 시장에서 팔 때 받는 금화(고정). 별에 따른 차이는 거둘 때 받는 금화(harvestCoins)에 있다.

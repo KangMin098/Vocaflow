@@ -1,8 +1,8 @@
 /* apps/web/src/components/kids/play-garden.css */
-/* 정원: 밭 6칸(그림 칸 + 아래 띠) · 거두기 전 듣고 고르기 · 씨앗 가게 · 꽃병. 새싹 돋기 · 잎 흔들림 · 거두기 팝 모션 */
+/* 정원: 밭 6~12칸(그림 칸 + 아래 띠) · 거두기 전 듣고 고르기 · 씨앗 가게 · 꽃 도감 · 꽃병. 새싹 돋기 · 잎 흔들림 · 거두기 팝 모션 */
 /* 어두운 허브(.kids-root .play-hub-panel)는 흰 글자를 물려준다 — 밝은 카드 안 글자는 색을 따로 적는다.
    .kids-root button { color: inherit } 보다 강하게 하려고 단추 색은 .play-garden 아래 두 단 선택자로 적는다. */
-.play-garden { display: grid; gap: 12px; padding: 16px; border-radius: 20px; background: linear-gradient(180deg, #e8f6dc, #d6ecc4); color: #2f3a24; }
+.play-garden { container-type: inline-size; display: grid; gap: 12px; padding: 16px; border-radius: 20px; background: linear-gradient(180deg, #e8f6dc, #d6ecc4); color: #2f3a24; }
 .play-garden h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: 1.15rem; color: #2f3a24; }
 .play-garden-coins, .play-garden-price { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
 .play-garden-hint { margin: 0; font-size: .95rem; color: #2f3a24; }
@@ -15,6 +15,13 @@
 .play-garden-field-hint { margin: 0; padding: 6px 12px; border-radius: 12px; background: rgba(255, 250, 238, .9); color: #4a3a24; font-size: .9rem; font-weight: 700; }
 .play-garden-field-hint[data-ready] { background: #eef8e4; color: #2f5a1e; }
 
+/* 밭 확장 이정표: 영어로 논 날이 쌓이면 밭이 늘어난다 */
+.play-garden-grow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; padding: 6px 12px; border-radius: 12px; background: rgba(255, 255, 255, .55); color: #3d4a33; font-size: .9rem; }
+.play-garden-grow b { color: #2f5a1e; }
+.play-garden-grow > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.play-garden-grow-bar { display: inline-block; width: 96px; height: 8px; border-radius: 6px; background: rgba(79, 138, 52, .2); overflow: hidden; }
+.play-garden-grow-bar i { display: block; height: 100%; border-radius: inherit; background: #4f8a34; }
+
 /* 밭 장면: 밭 + 양옆 꾸미기 칸. 거두기 확인은 장면 위에 뜬다 */
 .play-garden-scene { position: relative; display: grid; grid-template-columns: 60px minmax(0, 1fr) 60px; grid-template-rows: auto auto; grid-auto-flow: column; align-items: center; gap: 10px; padding: 12px 10px; border-radius: 18px; background: linear-gradient(180deg, #bfe6a8, #93cc76); }
 .play-garden-scene:not(:has(.play-garden-decor-slot)) { grid-template-columns: minmax(0, 1fr); }
@@ -23,8 +30,30 @@
 
 /* 밭 칸: 위 = 식물 그림(누르면 심기·거두기), 아래 띠 = 물 주기 단추(그림을 가리지 않는다) */
 .play-garden-plots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+/* 밭이 9·12칸으로 늘면 패드 폭에서는 4칸 줄로 낮게 놓아 씨앗 상점이 화면 안에 남게 한다 */
+@container (min-width: 600px) {
+  .play-garden-plots:has(> li:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .play-garden-plots:has(> li:nth-child(7)) .play-garden-plot { grid-template-rows: minmax(112px, 1fr) auto; }
+  .play-garden-plots:has(> li:nth-child(7)) .play-garden-plot-art { min-height: 112px; padding-top: 20px; }
+}
 .play-garden-plot { position: relative; display: grid; grid-template-rows: minmax(150px, 1fr) auto; min-width: 0; border: 2px solid #8a6a43; border-radius: 16px; background: linear-gradient(180deg, #c99f6c, #b88d5a); box-shadow: 0 3px 0 rgba(60, 40, 20, .22); }
-.play-garden-plot[data-empty] { border-color: #7a5532; background: linear-gradient(180deg, #9a744b, #7e5a36); }
+/* 빈 밭: 흙 덩이·이랑 질감(칸마다 무늬 위치가 달라 같은 판이 되풀이돼 보이지 않는다) + 작은 표지판 */
+.play-garden-plot[data-empty] { border-color: #7a5532; background:
+  radial-gradient(circle at 18% 26%, rgba(255, 228, 186, .2) 0 2px, transparent 3px),
+  radial-gradient(circle at 64% 58%, rgba(52, 32, 14, .32) 0 2.5px, transparent 3.5px),
+  radial-gradient(circle at 40% 80%, rgba(255, 228, 186, .14) 0 1.5px, transparent 2.5px),
+  repeating-linear-gradient(176deg, transparent 0 15px, rgba(58, 36, 16, .26) 15px 19px, rgba(255, 222, 176, .12) 19px 21px),
+  linear-gradient(180deg, #9a744b, #7e5a36);
+  background-size: 34px 27px, 41px 33px, 23px 19px, auto, auto; }
+.play-garden-plot[data-empty]:nth-child(3n + 2) { background-position: 11px 7px, 19px 4px, 5px 13px, 0 6px, 0 0; }
+.play-garden-plot[data-empty]:nth-child(3n) { background-position: 23px 15px, 6px 21px, 14px 2px, 0 11px, 0 0; }
+.play-garden-plot[data-new] { animation: play-garden-open .7s cubic-bezier(.2, 1.3, .4, 1) both; }
+.play-garden-sign { position: absolute; top: 12px; left: 50%; z-index: 1; display: grid; justify-items: center; transform: translateX(-50%) rotate(-3deg); pointer-events: none; }
+.play-garden-sign::after { content: ''; width: 6px; height: 26px; margin-top: -2px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, #7a5230, #94683f); box-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
+.play-garden-sign-board { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 3px 8px; border: 2px solid #8a6136; border-radius: 9px; background: linear-gradient(180deg, #f7e6c0, #ecd29e); color: #4a3218; font-weight: 700; box-shadow: 0 3px 0 rgba(60, 40, 20, .25); }
+.play-garden-sign-board b { color: #4a3218; font-size: .9rem; }
+.play-garden-sign-board[data-room] { border-color: #a3324a; background: linear-gradient(180deg, #fff2f5, #fbdde4); }
+.play-garden-sign-board[data-room] .play-garden-flower { filter: saturate(.4) brightness(1.1); opacity: .75; }
 .play-garden-plot[data-empty][data-ready] { border-color: #4f8a34; box-shadow: 0 0 0 3px rgba(79, 138, 52, .45); }
 .play-garden-plot[data-ripe] { box-shadow: 0 0 0 3px #f6d04d, 0 3px 0 rgba(60, 40, 20, .22); }
 .play-garden-plot[data-watered] { background: linear-gradient(180deg, #b48a5a, #8d6740); }
@@ -39,6 +68,13 @@
 .play-garden-plant[data-stage='3'] { width: 104px; height: 138px; }
 .play-garden-stage { position: absolute; top: 4px; left: 6px; padding: 2px 6px; border-radius: 8px; background: rgba(255, 255, 255, .88); color: #2f3a24; font-size: .75rem; }
 .play-garden-plot-stars { position: absolute; top: 4px; right: 6px; padding: 1px 4px; border-radius: 8px; background: rgba(255, 255, 255, .85); }
+/* 새 색 꽃 표시 · 교배 짝 표시(글자 + 그림 — 색만으로 전하지 않는다) */
+.play-garden-hue, .play-garden-pair { position: absolute; display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 8px; background: rgba(255, 255, 255, .9); color: #3a2a12; font-size: .75rem; font-weight: 700; }
+.play-garden-hue { top: 4px; right: 6px; }
+.play-garden-hue i { display: block; width: 10px; height: 10px; border: 1px solid rgba(0, 0, 0, .25); border-radius: 50%; }
+.play-garden-pair { top: 4px; left: 6px; color: #7a2338; }
+.play-garden-plot[data-pair] { box-shadow: 0 0 0 3px #f6d04d, 0 0 0 6px rgba(246, 165, 192, .55), 0 3px 0 rgba(60, 40, 20, .22); }
+.play-garden-plot[data-hybrid] { border-color: #b98a3a; }
 .play-garden-stars { display: inline-flex; gap: 1px; }
 .play-garden-stars svg { color: #a89c80; fill: none; }
 .play-garden-stars svg[data-on] { color: #b5840f; fill: #f6d04d; }
@@ -106,7 +142,10 @@
 .play-garden-seed-meta { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 8px; color: #4a5a3a; font-size: .8rem; }
 .play-garden-seed-meta > span { display: inline-flex; align-items: center; gap: 1px; color: #6b4a00; font-weight: 700; }
 .play-garden-seed-meta svg { flex: none; color: #b5840f; fill: #f6d04d; }
-.play-garden-flower { width: 28px; height: 28px; }
+/* 꽃 그림 크기는 그림의 width/height(자리마다 정한 값)를 따르고, 몇 자리만 CSS 로 정한다 */
+.play-garden-flower { flex: none; }
+/* 씨앗 카드의 꽃: 무엇을 사는지 한눈에(48px 이상) */
+.play-garden-seed-card .play-garden-seed-pick .play-garden-flower { width: 56px; height: 56px; filter: drop-shadow(0 2px 1px rgba(60, 40, 20, .18)); }
 
 /* 꽃 영어 이름 듣기: 아이콘은 줄지 않고(flex: none) 낱말이 줄 안에서 접힌다 */
 .play-garden .play-garden-say { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; max-width: 100%; min-height: 44px; padding: 0 8px; border: 2px solid #c9b8e8; border-radius: 999px; background: #f6f1ff; color: #3d2a6e; font-family: Lora, Georgia, serif; font-weight: 700; cursor: pointer; }
@@ -119,7 +158,23 @@
 .play-garden-vase em { font-style: normal; font-weight: 400; }
 .play-garden-vase p { margin: 4px 0 0; }
 .play-garden-vase li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.play-garden-vase .play-garden-flower { width: 20px; height: 20px; }
+.play-garden-vase .play-garden-flower { width: 28px; height: 28px; }
+
+/* 꽃 도감: 새 색 꽃 8칸. 찾은 칸은 눌러서 영어 이름 듣기, 못 찾은 칸은 짝(부모 꽃·색 섞기)만 보인다 */
+.play-garden-book { container-type: inline-size; padding: 10px; border-radius: 14px; background: #fffaf0; color: #2f3a24; }
+.play-garden-book em { font-style: normal; font-weight: 400; color: #5c554d; }
+.play-garden-book-note { margin: 4px 0 0; color: #3d4a33; font-size: .85rem; }
+.play-garden-book-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.play-garden-book-grid > li { min-width: 0; }
+.play-garden-book-cell { display: grid; justify-items: center; align-content: center; gap: 2px; width: 100%; height: 100%; min-height: 112px; padding: 8px 4px; border: 2px dashed #d8cdb8; border-radius: 16px; background: #f6f1e6; color: #5c554d; text-align: center; }
+.play-garden .play-garden-book-cell[data-found] { border: 2px solid #e9c46a; background: linear-gradient(180deg, #fff, #fff6dc); color: #2f3a24; cursor: pointer; box-shadow: 0 3px 0 rgba(150, 110, 30, .2); }
+.play-garden-book-cell[data-found] svg:last-child { color: #3d2a6e; }
+.play-garden-book-en { color: #3d2a6e; font-family: Lora, Georgia, serif; font-weight: 700; overflow-wrap: anywhere; }
+.play-garden-book-cell small { color: #5c554d; font-size: .78rem; }
+.play-garden-book-parents { display: inline-flex; align-items: center; gap: 2px; }
+.play-garden-book-parents b { color: #7a6a52; }
+.play-garden-book-mix { color: #4a3a24; font-family: Lora, Georgia, serif; font-size: .82rem; font-weight: 700; overflow-wrap: anywhere; }
+@container (max-width: 520px) { .play-garden-book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .play-garden-vase-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 2px; }
 .play-garden-vase-row > ul, .play-garden-vase-row > p { flex: 1 1 220px; margin: 0; }
 .play-garden-jar { position: relative; flex: 0 0 auto; width: 96px; height: 108px; }
@@ -133,12 +188,14 @@
 .play-garden-stem .play-garden-flower, .play-garden-vase .play-garden-stem .play-garden-flower { position: absolute; left: 50%; top: -14px; width: 28px; height: 28px; margin-left: -14px; }
 .play-garden-stem[data-new] { animation: play-garden-into-vase .8s cubic-bezier(.2, 1.3, .4, 1) both; }
 
-/* 정원 꾸미기: 밭 양옆 4칸(빈칸은 작은 흙 자리), 가방에서 들어 놓으면 떨어져 통통 튄다 */
+/* 정원 꾸미기: 밭 양옆 4칸. 빈칸은 테두리 없는 은은한 풀 자리(풀잎 몇 가닥 + 그늘) — 들고 있을 때만 점선으로 부른다.
+   가방에서 들어 놓으면 떨어져 통통 튄다 */
 .play-garden-decor-slot[data-side='left'] { grid-column: 1; }
 .play-garden-decor-slot[data-side='right'] { grid-column: 3; }
-.play-garden .play-garden-decor-slot { display: grid; place-items: center; width: 60px; height: 60px; padding: 4px; border: 2px dashed rgba(60, 110, 40, .32); border-radius: 16px; background: radial-gradient(ellipse 60% 22% at 50% 80%, rgba(110, 74, 43, .35), transparent 72%), rgba(255, 255, 255, .22); cursor: pointer; }
-.play-garden .play-garden-decor-slot[data-filled] { border-style: solid; border-color: transparent; background: transparent; }
-.play-garden-scene[data-holding] .play-garden-decor-slot { border-color: #4f8a34; animation: play-garden-invite 1.4s ease-in-out infinite; }
+.play-garden .play-garden-decor-slot { position: relative; display: grid; place-items: center; width: 60px; height: 60px; padding: 4px; border: 2px solid transparent; border-radius: 16px; background: radial-gradient(ellipse 44% 16% at 50% 80%, rgba(58, 110, 36, .3), transparent 75%); cursor: pointer; }
+.play-garden .play-garden-decor-slot:not([data-filled])::before { content: ''; position: absolute; left: 50%; bottom: 14px; width: 30px; height: 16px; margin-left: -15px; background: linear-gradient(180deg, #74b852, #4f8a34); opacity: .5; clip-path: polygon(0 100%, 10% 35%, 20% 100%, 32% 0, 44% 100%, 56% 22%, 68% 100%, 82% 40%, 100% 100%); }
+.play-garden .play-garden-decor-slot[data-filled] { background: transparent; }
+.play-garden-scene[data-holding] .play-garden-decor-slot { border-style: dashed; border-color: #4f8a34; animation: play-garden-invite 1.4s ease-in-out infinite; }
 .play-garden-decor-slot .play-decor-art { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .2)); }
 .play-garden-decor-slot[data-dropped] .play-decor-art { animation: play-garden-drop .6s cubic-bezier(.3, 1.6, .5, 1); }
 .play-garden-decor { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; padding: 6px 10px; border-radius: 16px; background: linear-gradient(180deg, #cfeec0, #9fd384); color: #2f3a24; }
@@ -162,6 +219,7 @@
 @keyframes play-garden-drip-soft { 0% { opacity: 0; } 40% { opacity: .9; } 100% { opacity: 0; } }
 @keyframes play-garden-into-vase { 0% { transform: translateX(-50%) translateY(-60px) rotate(calc(var(--i) * 11deg)) scale(.5); opacity: 0; } 60% { opacity: 1; transform: translateX(-50%) translateY(6px) rotate(calc(var(--i) * 11deg)) scale(1.1); } 100% { transform: translateX(-50%) rotate(calc(var(--i) * 11deg)); } }
 @keyframes play-garden-drop { 0% { transform: translateY(-40px) scale(.9); opacity: 0; } 60% { transform: translateY(4px) scale(1.05, .92); opacity: 1; } 100% { transform: none; } }
+@keyframes play-garden-open { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes play-garden-invite { 0%, 100% { background-color: rgba(255, 255, 255, .25); } 50% { background-color: rgba(255, 255, 255, .55); } }
 
 /* 움직임 줄이기: 끄지 않고 낮춘다 — 이동·회전·스케일 대신 제자리 페이드(잎·꽃은 은은하게 밝아졌다 어두워진다) */
@@ -180,4 +238,5 @@
   .play-garden-check { animation: play-garden-fade .3s ease-out both; }
   .play-garden-scene[data-holding] .play-garden-decor-slot { animation: play-garden-fade 1.4s ease-in-out infinite alternate; }
   .play-garden-decor-slot[data-dropped] .play-decor-art { animation: play-garden-fade .4s ease-out both; }
+  .play-garden-plot[data-new] { animation: play-garden-fade .5s ease-out both; }
 }

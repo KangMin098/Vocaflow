@@ -3,11 +3,29 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { PlayGrowth } from '../growth'
-import { chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACE_SCENES, PLACE_UNLOCKS, PLACES, placeUnlock, postcardFor, souvenirShelf, startTrip, storyLine, TRIP_LENGTH, tripProgress, tripRemaining } from '../expedition'
+import {
+  cardSouvenir, chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACE_SCENES, PLACE_SHOTS, PLACE_UNLOCKS, PLACES, placeUnlock, postcardFor,
+  postcardShot, souvenirFor, souvenirShelf, startTrip, storyLine, TRIP_LENGTH, tripDone, tripLeadSkill, tripProgress, tripRemaining, tripReturnLabel, type TripState,
+} from '../expedition'
 
 function growth(plays: number, playDays: number): PlayGrowth {
   const s = { total: 0, today: 0, week: 0 }
   return { skills: { listen: { ...s, total: plays }, speak: s, read: s, write: s }, words: { known: 0, met: 0, next: 10, previous: 0 }, listening: { week: null, lastWeek: null }, daysThisWeek: 0, playDays }
+}
+/** 기능별 누적 놀이 수로 만든 성장 기록 */
+function bySkill(listen: number, speak: number, read: number, write: number, playDays = 0): PlayGrowth {
+  const s = (total: number) => ({ total, today: 0, week: 0 })
+  return { ...growth(0, playDays), skills: { listen: s(listen), speak: s(speak), read: s(read), write: s(write) } }
+}
+/** 출발한 날(일 번호)과 그 다음 날 — 시계를 읽지 않고 값으로 넘긴다 */
+const DAY0 = 20_000
+const DAY1 = DAY0 + 1
+
+/** 모든 갈림길을 고른 상태 */
+function allForks(state: TripState): TripState {
+  let next = state
+  for (let step = 1; step <= TRIP_LENGTH; step++) next = chooseFork(next, step, 0)
+  return next
 }
 
 describe('expedition', () => {
@@ -17,7 +35,7 @@ describe('expedition', () => {
   })
 
   it('counts progress from departure by days or plays, whichever is larger', () => {
-    const state = startTrip(EMPTY_TRIP, 'sound-beach', 'lumi', 2, growth(10, 3))
+    const state = startTrip(EMPTY_TRIP, 'sound-beach', 'lumi', 2, growth(10, 3), DAY0)
     expect(tripProgress(state.trip!, growth(10, 3))).toBe(0)
     expect(tripProgress(state.trip!, growth(12, 5))).toBe(2)
     expect(tripProgress(state.trip!, growth(14, 4))).toBe(4)
@@ -26,18 +44,18 @@ describe('expedition', () => {
   })
 
   it('does not overwrite a trip in progress', () => {
-    const a = startTrip(EMPTY_TRIP, 'sound-beach', 'lumi', 2, growth(0, 0))
-    expect(startTrip(a, 'star-sky', 'nova', 1, growth(0, 0))).toBe(a)
+    const a = startTrip(EMPTY_TRIP, 'sound-beach', 'lumi', 2, growth(0, 0), DAY0)
+    expect(startTrip(a, 'star-sky', 'nova', 1, growth(0, 0), DAY0)).toBe(a)
   })
 
   it('collects a postcard only when back, and keeps the album', () => {
-    const a = startTrip(EMPTY_TRIP, 'word-forest', 'momo', 1, growth(0, 0))
-    expect(collectTrip(a, growth(4, 0)).card).toBeNull()
-    const { state, card } = collectTrip(a, growth(5, 0))
+    const a = startTrip(EMPTY_TRIP, 'word-forest', 'momo', 1, growth(0, 0), DAY0)
+    expect(collectTrip(a, growth(4, 0), DAY1).card).toBeNull()
+    const { state, card } = collectTrip(a, growth(5, 0), DAY1)
     expect(card?.en).toBe(PLACES[0].easy[0].en)
     expect(state.trip).toBeNull()
-    const b = startTrip(state, 'word-forest', 'momo', 4, growth(5, 0))
-    const second = collectTrip(b, growth(5, 5))
+    const b = startTrip(state, 'word-forest', 'momo', 4, growth(5, 0), DAY1)
+    const second = collectTrip(b, growth(5, 5), DAY1 + 1)
     expect(second.state.album).toHaveLength(2)
     expect(second.card?.en).toBe(PLACES[0].hard[1].en)
   })
@@ -54,6 +72,120 @@ describe('expedition', () => {
   })
 })
 
+describe('expedition return time (5 plays and the next day, whichever is later)', () => {
+  it('waits for the next day even after 5 plays on the departure day', () => {
+    const trip = startTrip(EMPTY_TRIP, 'word-forest', 'momo', 1, growth(0, 0), DAY0).trip!
+    expect(trip.startDay).toBe(DAY0)
+    expect(tripDone(trip, growth(5, 1), DAY0)).toBe(false)
+    expect(tripDone(trip, growth(5, 1), DAY1)).toBe(true)
+    expect(tripDone(trip, growth(5, 1), DAY1 + 3)).toBe(true)
+  })
+
+  it('waits for 5 plays even on a later day', () => {
+    const trip = startTrip(EMPTY_TRIP, 'word-forest', 'momo', 1, growth(0, 0), DAY0).trip!
+    expect(tripDone(trip, growth(3, 2), DAY1 + 5)).toBe(false)
+    expect(collectTrip({ trip, album: [] }, growth(3, 2), DAY1 + 5).card).toBeNull()
+  })
+
+  it('does not return while the day is unknown (before the clock is read)', () => {
+    const trip = startTrip(EMPTY_TRIP, 'word-forest', 'momo', 1, growth(0, 0), DAY0).trip!
+    expect(tripDone(trip, growth(5, 1), null)).toBe(false)
+    expect(startTrip(EMPTY_TRIP, 'word-forest', 'momo', 1, growth(0, 0), Number.NaN)).toBe(EMPTY_TRIP)
+  })
+
+  it('keeps old saved trips (no start day) working: 5 plays bring them back without a date', () => {
+    const old = cleanTrip({ trip: { place: 'sound-beach', companionId: 'momo', stage: 2, startDays: 1, startPlays: 3 }, album: [] })
+    expect(old.trip?.startDay).toBeUndefined()
+    expect(old.trip?.startSkills).toBeUndefined()
+    expect(tripDone(old.trip!, growth(8, 1), null)).toBe(true)
+    expect(tripDone(old.trip!, growth(7, 1), DAY1)).toBe(false)
+    const { card } = collectTrip(old, growth(8, 1), null)
+    expect(card?.souvenir).toBe('소리 조개껍데기')
+    expect(card?.souvenirId).toBe('sound-shell')
+    expect(card?.skill).toBeUndefined()
+  })
+
+  it('keeps start day and skills through save and drops broken values', () => {
+    const state = startTrip(EMPTY_TRIP, 'story-castle', 'lumi', 2, bySkill(1, 2, 3, 4), DAY0)
+    const restored = cleanTrip(JSON.parse(JSON.stringify(state)))
+    expect(restored.trip).toMatchObject({ startDay: DAY0, startSkills: { listen: 1, speak: 2, read: 3, write: 4 } })
+    const broken = cleanTrip({ trip: { ...state.trip, startDay: 'x', startSkills: { listen: 1 } }, album: [] })
+    expect(broken.trip).not.toBeNull()
+    expect(broken.trip?.startDay).toBeUndefined()
+    expect(broken.trip?.startSkills).toBeUndefined()
+  })
+
+  it('tells when the companion comes back', () => {
+    const trip = startTrip(EMPTY_TRIP, 'word-forest', 'momo', 1, growth(0, 0), DAY0).trip!
+    expect(tripReturnLabel(trip, growth(2, 1), DAY0)).toBe('놀이 3번 더 하고, 내일 돌아와요')
+    expect(tripReturnLabel(trip, growth(5, 1), DAY0)).toBe('내일 돌아와요')
+    expect(tripReturnLabel(trip, growth(2, 2), DAY1)).toBe('놀이 3번 더 하면 돌아와요')
+    expect(tripReturnLabel(trip, growth(5, 2), DAY1)).toBe('돌아왔어요')
+    expect(tripRemaining(trip, growth(5, 1), DAY0).wait).toBe(1)
+  })
+})
+
+describe('expedition souvenirs (5 kinds per place, decided without draws)', () => {
+  it('has 5 kinds per place: one per skill and one special, unique ids, English names, the original kept', () => {
+    const ids = new Set<string>()
+    for (const place of PLACES) {
+      expect(place.souvenirs).toHaveLength(5)
+      expect(place.souvenirs.map(item => item.rule)).toEqual(['listen', 'speak', 'read', 'write', 'special'])
+      expect(place.souvenirs.some(item => item.name === place.souvenir && item.en === place.souvenirEn)).toBe(true)
+      for (const item of place.souvenirs) {
+        expect(ids.has(item.id)).toBe(false); ids.add(item.id)
+        expect(item.en).toMatch(/^an? [a-z ]+$/)
+        expect(item.name.trim().length).toBeGreaterThan(0)
+      }
+    }
+    expect(ids.size).toBe(30)
+  })
+
+  it('brings the souvenir of the skill played most during the trip', () => {
+    const start = bySkill(10, 10, 10, 10)
+    for (const [after, rule] of [[bySkill(14, 11, 10, 10), 'listen'], [bySkill(10, 14, 11, 10), 'speak'], [bySkill(11, 10, 14, 10), 'read'], [bySkill(10, 11, 10, 14), 'write']] as const) {
+      const state = startTrip(EMPTY_TRIP, 'letter-mountain', 'momo', 1, start, DAY0)
+      const { card } = collectTrip(state, after, DAY1)
+      expect(placeOf('letter-mountain').souvenirs.find(item => item.id === card?.souvenirId)?.rule).toBe(rule)
+      expect(card?.skill).toBe(rule)
+      expect(card?.souvenir).toBe(cardSouvenir(card!).name)
+    }
+  })
+
+  it('breaks ties toward a kind not found yet, and is deterministic', () => {
+    const state = startTrip(EMPTY_TRIP, 'sound-beach', 'momo', 1, bySkill(0, 0, 0, 0), DAY0)
+    const tie = bySkill(3, 3, 0, 0)
+    expect(tripLeadSkill(state.trip!, tie)).toBe('listen')
+    const withShell: TripState = { ...state, album: [{ place: 'sound-beach', companionId: 'momo', souvenir: '소리 조개껍데기', en: 'x', ko: 'y', n: 1 }] }
+    expect(tripLeadSkill(withShell.trip!, tie, withShell.album)).toBe('speak')
+    expect(souvenirFor(withShell.trip!, tie, withShell.album)).toEqual(souvenirFor(withShell.trip!, tie, withShell.album))
+  })
+
+  it('gives the special souvenir to a stage 3+ companion that took every fork, once the skill souvenir is found', () => {
+    const start = bySkill(0, 0, 0, 0)
+    const after = bySkill(5, 0, 0, 0)
+    const first = collectTrip(allForks(startTrip(EMPTY_TRIP, 'star-sky', 'nova', 3, start, DAY0)), after, DAY1)
+    expect(first.card?.souvenirId).toBe('firefly-jar')
+    const second = collectTrip(allForks(startTrip(first.state, 'star-sky', 'nova', 3, start, DAY1)), after, DAY1 + 1)
+    expect(second.card?.souvenirId).toBe('rainbow-comet')
+    // 단계가 낮거나 갈림길을 다 고르지 않으면 같은 기능 기념품
+    expect(collectTrip(allForks(startTrip(first.state, 'star-sky', 'nova', 2, start, DAY1)), after, DAY1 + 1).card?.souvenirId).toBe('firefly-jar')
+    expect(collectTrip(chooseFork(startTrip(first.state, 'star-sky', 'nova', 3, start, DAY1), 1, 0), after, DAY1 + 1).card?.souvenirId).toBe('firefly-jar')
+  })
+
+  it('reads old cards as the original souvenir and keeps valid kinds through save', () => {
+    const old = cleanTrip({ trip: null, album: [{ place: 'word-forest', companionId: 'momo', souvenir: '낱말 나뭇잎', en: 'I see a big tree.', ko: '큰 나무가 보여.', n: 1 }] })
+    expect(cardSouvenir(old.album[0]).id).toBe('word-leaf')
+    const kept = cleanTrip({ album: [{ ...old.album[0], souvenirId: 'twig-pencil', skill: 'write' }, { ...old.album[0], n: 2, souvenirId: 'sound-shell', skill: 'dance' }] })
+    expect(kept.album[0]).toMatchObject({ souvenirId: 'twig-pencil', skill: 'write' })
+    expect(kept.album[1].souvenirId).toBeUndefined()
+    expect(kept.album[1].skill).toBeUndefined()
+    expect(souvenirShelf(kept.album)[0]).toMatchObject({ found: 2, total: 5 })
+  })
+})
+
+function placeOf(id: string) { return PLACES.find(place => place.id === id)! }
+
 describe('expedition crossroads', () => {
   it('forks are deterministic per place and step, with two different paths', () => {
     for (const place of PLACES) for (let step = 1; step <= TRIP_LENGTH; step++) {
@@ -64,7 +196,7 @@ describe('expedition crossroads', () => {
   })
 
   it('asks a fork per progressed step and persists the choice through cleanTrip', () => {
-    let state = startTrip(EMPTY_TRIP, 'story-castle', 'lumi', 2, growth(0, 0))
+    let state = startTrip(EMPTY_TRIP, 'story-castle', 'lumi', 2, growth(0, 0), DAY0)
     expect(pendingFork(state.trip!, 0)).toBeNull()
     expect(pendingFork(state.trip!, 2)).toBe(1)
     state = chooseFork(state, 1, 1)
@@ -76,15 +208,15 @@ describe('expedition crossroads', () => {
   })
 
   it('no option is worse: same postcard and souvenir, one path line and one sticker per choice', () => {
-    const base = startTrip(EMPTY_TRIP, 'song-village', 'momo', 1, growth(0, 0))
-    const results = ([0, 1] as const).map(choice => collectTrip(chooseFork(base, 1, choice), growth(5, 0)).card!)
+    const base = startTrip(EMPTY_TRIP, 'song-village', 'momo', 1, growth(0, 0), DAY0)
+    const results = ([0, 1] as const).map(choice => collectTrip(chooseFork(base, 1, choice), growth(5, 0), DAY1).card!)
     expect(results[0].en).toBe(results[1].en)
     expect(results[0].souvenir).toBe(results[1].souvenir)
     expect(results[0].stickers).toHaveLength(1)
     expect(results[1].stickers).toHaveLength(1)
     expect(results[0].pathEn).toBeTruthy()
     expect(results[0].pathEn).not.toBe(results[1].pathEn)
-    expect(collectTrip(base, growth(5, 0)).card?.en).toBe(results[0].en)
+    expect(collectTrip(base, growth(5, 0), DAY1).card?.en).toBe(results[0].en)
   })
 
   it('tells a story line per step', () => {
@@ -108,10 +240,10 @@ describe('expedition unlocks', () => {
     for (const place of PLACES) expect(PLACE_UNLOCKS[place.id]).toBeDefined()
   })
 
-  it('reports remaining steps', () => {
-    const state = startTrip(EMPTY_TRIP, 'sound-beach', 'lumi', 2, growth(10, 3))
-    expect(tripRemaining(state.trip!, growth(12, 3))).toEqual({ steps: 3, plays: 3, days: 3 })
-    expect(tripRemaining(state.trip!, growth(20, 3)).steps).toBe(0)
+  it('reports remaining steps and nights', () => {
+    const state = startTrip(EMPTY_TRIP, 'sound-beach', 'lumi', 2, growth(10, 3), DAY0)
+    expect(tripRemaining(state.trip!, growth(12, 3), DAY0)).toEqual({ steps: 3, plays: 3, days: 3, wait: 1 })
+    expect(tripRemaining(state.trip!, growth(20, 3), DAY1)).toMatchObject({ steps: 0, wait: 0 })
   })
 })
 
@@ -144,8 +276,8 @@ describe('expedition photo postcards', () => {
   })
 
   it('stores the companion stage on new cards and keeps old cards without it', () => {
-    const a = startTrip(EMPTY_TRIP, 'star-sky', 'nova', 9, growth(0, 0))
-    const { state, card } = collectTrip(a, growth(5, 0))
+    const a = startTrip(EMPTY_TRIP, 'star-sky', 'nova', 9, growth(0, 0), DAY0)
+    const { state, card } = collectTrip(a, growth(5, 0), DAY1)
     expect(card?.stage).toBe(5)
     expect(cleanTrip(JSON.parse(JSON.stringify(state))).album[0].stage).toBe(5)
     const old = { trip: null, album: [{ place: 'word-forest', companionId: 'momo', souvenir: '낱말 나뭇잎', en: 'I see a big tree.', ko: '큰 나무가 보여.', n: 1 }] }
@@ -163,13 +295,30 @@ describe('expedition photo postcards', () => {
     }
   })
 
-  it('counts souvenirs per place for the shelf, in place order', () => {
-    const { state } = collectTrip(startTrip(EMPTY_TRIP, 'song-village', 'momo', 1, growth(0, 0)), growth(5, 0))
-    const again = collectTrip(startTrip(state, 'song-village', 'momo', 1, growth(5, 0)), growth(10, 0)).state
+  it('has 2-3 compositions per place with different times of day, cycling per visit', () => {
+    for (const place of PLACES) {
+      const shots = PLACE_SHOTS[place.id]
+      expect(shots.length).toBeGreaterThanOrEqual(2)
+      expect(shots.length).toBeLessThanOrEqual(3)
+      expect(new Set(shots.map(shot => shot.time)).size).toBeGreaterThanOrEqual(2)
+      expect(new Set(shots.map(shot => `${shot.pose}:${shot.mood}:${shot.prop}`)).size).toBe(shots.length)
+    }
+    const album = [1, 2, 3, 4, 5].map(n => ({ place: (n === 2 ? 'star-sky' : 'word-forest') as 'word-forest' | 'star-sky', n }))
+    const forest = album.filter(card => card.place === 'word-forest').map(card => postcardShot(card, album).index)
+    expect(forest).toEqual([0, 1, 2, 0])
+    expect(postcardShot(album[1], album).index).toBe(0)
+    expect(postcardShot(album[2], album)).toEqual(postcardShot(album[2], album))
+  })
+
+  it('counts souvenirs per place and per kind for the shelf, in place order', () => {
+    const { state } = collectTrip(startTrip(EMPTY_TRIP, 'song-village', 'momo', 1, growth(0, 0), DAY0), growth(5, 0), DAY1)
+    const again = collectTrip(startTrip(state, 'song-village', 'momo', 1, growth(5, 0), DAY1), growth(10, 0), DAY1 + 1).state
     const shelf = souvenirShelf(again.album)
-    expect(shelf.map(item => item.place)).toEqual(PLACES.map(place => place.id))
-    expect(shelf.find(item => item.place === 'song-village')).toMatchObject({ count: 2, souvenir: '작은 종', souvenirEn: 'a little bell' })
-    expect(shelf.filter(item => item.count > 0)).toHaveLength(1)
+    expect(shelf.map(row => row.place)).toEqual(PLACES.map(place => place.id))
+    const village = shelf.find(row => row.place === 'song-village')!
+    expect(village).toMatchObject({ found: 1, total: 5 })
+    expect(village.items.find(item => item.count > 0)).toMatchObject({ count: 2, name: '작은 종', en: 'a little bell', rule: 'listen' })
+    expect(shelf.filter(row => row.found > 0)).toHaveLength(1)
     for (const place of PLACES) expect(place.souvenirEn).toMatch(/^an? [a-z ]+$/)
   })
 

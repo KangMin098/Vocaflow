@@ -1,6 +1,7 @@
 /* apps/web/src/components/kids/play-home.css
-   동료의 집 — 벽 줄 + 원근 바닥 두 줄 방 장면, 빈칸 점선 자리, 놓을 수 있는 칸 강조, 영어 이름 말풍선,
-   돌리기(좌우) 도구, 가구 세트, 동료 방문 말풍선, 아늑함 단계(play-screens.css 의 play-home 규칙 위에 덧씌운다) */
+   동료의 집 — 벽 줄 + 원근 바닥 두 줄(6칸씩) 방 장면, 평소엔 아주 은은한 빈칸(들었을 때만 강하게), 러그 아래층,
+   영어 이름 말풍선, 색칠하기·돌리기(좌우) 도구, 벽지·바닥재 CSS 무늬, 방 미션, 가구 세트, 동료 방문 말풍선,
+   아늑함 단계(play-screens.css 의 play-home 규칙 위에 덧씌운다) */
 
 .play-home .play-home-art { width: 100%; height: 100%; object-fit: contain; filter: hue-rotate(var(--hue, 0deg)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.2)); transition: transform var(--dur-base, 240ms) cubic-bezier(0.34, 1.56, 0.64, 1); }
 
@@ -64,21 +65,34 @@
     linear-gradient(180deg, rgba(60, 30, 10, 0.2), rgba(60, 30, 10, 0) 45%),
     repeating-linear-gradient(90deg, var(--floor) 0 46px, var(--floor-2) 46px 48px); }
 .play-home-floor::after { content: ''; position: absolute; top: -3px; left: calc(9% - 10px); right: calc(9% - 10px); height: 6px; border-radius: 3px; background: var(--trim); opacity: 0.75; }
-.play-home-row { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; list-style: none; }
+.play-home-row { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 0; list-style: none; }
 .play-home-row[data-depth='back'] { z-index: 1; padding: 0 12%; }
-.play-home-row[data-depth='back'] .play-home-cell { height: clamp(76px, 14cqw, 124px); }
+.play-home-row[data-depth='back'] .play-home-cell { height: clamp(72px, 12cqw, 116px); }
 .play-home-row[data-depth='front'] { z-index: 3; padding: 0 3%; margin-top: -2px; }
-.play-home-row[data-depth='front'] .play-home-cell { height: clamp(92px, 18cqw, 160px); }
+.play-home-row[data-depth='front'] .play-home-cell { height: clamp(88px, 15cqw, 148px); }
 
-/* 칸 — 테두리 없이 투명, 빈칸은 은은한 점선 자리(벽은 액자 모양, 바닥은 둥근 자리) */
+/* 칸 — 테두리 없이 투명, 빈칸은 평소 아주 은은한 점선 자리(벽은 액자 모양, 바닥은 둥근 자리) — 빈 방이 어수선하지 않게 */
 .play-home .play-home-cell { position: relative; display: grid; place-items: center; width: 100%; min-width: 44px; min-height: 44px; padding: 4px; border: 0; border-radius: 14px; background: transparent; color: inherit; cursor: pointer; transition: opacity var(--dur-base, 240ms) ease, background-color var(--dur-base, 240ms) ease; }
 .play-home .play-home-cell:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 2px; }
 .play-home .play-home-cell:disabled { cursor: not-allowed; }
 .play-home-row .play-home-art { object-position: center bottom; }
-.play-home-slot { position: absolute; pointer-events: none; border: 2px dashed rgba(120, 72, 30, 0.24); transition: border-color var(--dur-base, 240ms) ease, background-color var(--dur-base, 240ms) ease; }
-.play-home-wall .play-home-slot { inset: 14% 20%; border-radius: 12px; background: rgba(255, 255, 255, 0.16); }
-.play-home-row .play-home-slot { left: 12%; right: 12%; bottom: 8%; height: 34%; border-radius: 50%; background: rgba(255, 255, 255, 0.1); }
+.play-home-slot { position: absolute; pointer-events: none; border: 2px dashed rgba(120, 72, 30, 0.07); transition: border-color var(--dur-base, 240ms) ease, background-color var(--dur-base, 240ms) ease; }
+.play-home-wall .play-home-slot { inset: 14% 20%; border-radius: 12px; }
+.play-home-row .play-home-slot { left: 12%; right: 12%; bottom: 8%; height: 34%; border-radius: 50%; }
+.play-home-cell[data-rug] .play-home-slot { border-color: transparent; }
+.play-home .play-home-cell:hover .play-home-slot, .play-home .play-home-cell:focus-visible .play-home-slot { border-color: rgba(120, 72, 30, 0.28); }
 .play-home .play-home-cell[data-selected] { outline: 3px dashed #c9853a; outline-offset: -2px; background: rgba(255, 244, 214, 0.6); }
+.play-home .play-home-cell[data-selected='under'] { outline-style: dotted; background: rgba(255, 244, 214, 0.35); }
+.play-home .play-home-cell[data-selected='under'] .play-home-under { outline: 3px solid #c9853a; outline-offset: 1px; border-radius: 50%; }
+
+/* 아래층(러그·매트) — 같은 칸 가구 밑에 납작하게 깔린다. 혼자 있으면 조금 크게 */
+.play-home-under { position: absolute; left: 2%; right: 2%; bottom: 0; z-index: 0; height: 52%; pointer-events: none; }
+.play-home-wall .play-home-under { display: none; }
+.play-home-cell:not([data-filled]) .play-home-under { height: 66%; }
+.play-home-under .play-home-art { object-position: center bottom; }
+.play-home .play-home-cell > .play-home-art { position: relative; z-index: 1; }
+.play-home-cell[data-filled][data-rug] > .play-home-art { height: 92%; align-self: end; }
+.play-home-ghost[data-flat] { inset: auto 2% 0; height: 52%; }
 .play-home .play-home-cell[data-dropped] .play-home-art { animation: play-home-drop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
 
 /* 들거나 끌 때 — 놓을 수 있는 칸만 밝고 숨쉬듯, 못 놓는 칸은 흐리게(글자 안내도 함께) */
@@ -189,4 +203,87 @@
   .play-home .play-home-pet[data-act='sit'] img { transform: translateY(6px); }
   .play-home .play-home-pet[data-act='listen'] img { animation: play-home-breathe 3.2s ease-in-out infinite; }
   .play-home-drag, .play-home-drag[data-over] { transform: translate(-50%, -60%); }
+}
+
+/* 벽지 — 원화 없이 CSS 무늬. 방 장면(data-wallpaper)과 고르기 견본(data-paper)이 같은 무늬를 쓴다. 고른 벽지는 방 기본·세트 테마 벽지를 이긴다 */
+.play-home-paper { display: block; width: 52px; height: 44px; border-radius: 10px; border: 2px solid rgba(91, 61, 33, 0.25); background-color: #fff; }
+.play-home-paper[data-kind='wall'][data-paper='plain'] { background: repeating-linear-gradient(90deg, #ffe9cf 0 10px, #ffdcb5 10px 12px); }
+.play-home-paper[data-kind='floor'][data-paper='plain'] { background: repeating-linear-gradient(90deg, #d9a874 0 14px, #c8945f 14px 16px); }
+.play-home .play-home-room[data-wallpaper='blue-stripe'], .play-home-paper[data-paper='blue-stripe'] { background: repeating-linear-gradient(90deg, #e3f0ff 0 18px, #a9cdf5 18px 30px); }
+.play-home .play-home-room[data-wallpaper='pink-dot'], .play-home-paper[data-paper='pink-dot'] {
+  background: radial-gradient(circle, #f59cc3 0 5px, transparent 5.5px) 0 0 / 26px 26px, radial-gradient(circle, #f59cc3 0 5px, transparent 5.5px) 13px 13px / 26px 26px, #ffeaf3; }
+.play-home .play-home-room[data-wallpaper='green-check'], .play-home-paper[data-paper='green-check'] {
+  background: linear-gradient(90deg, rgba(76, 160, 90, 0.32) 50%, transparent 0) 0 0 / 32px 32px, linear-gradient(0deg, rgba(76, 160, 90, 0.32) 50%, transparent 0) 0 0 / 32px 32px, #eef9ea; }
+.play-home .play-home-room[data-wallpaper='yellow-zigzag'], .play-home-paper[data-paper='yellow-zigzag'] {
+  background: linear-gradient(135deg, #f6cd4c 25%, transparent 25%) -14px 0 / 28px 28px, linear-gradient(225deg, #f6cd4c 25%, transparent 25%) -14px 0 / 28px 28px,
+    linear-gradient(315deg, #f6cd4c 25%, transparent 25%) 0 0 / 28px 28px, linear-gradient(45deg, #f6cd4c 25%, transparent 25%) 0 0 / 28px 28px, #fff7da; }
+.play-home .play-home-room[data-wallpaper='purple-diamond'], .play-home-paper[data-paper='purple-diamond'] {
+  background: conic-gradient(from 45deg, #cdb3f2 25%, #f1e8fd 0 50%, #cdb3f2 0 75%, #f1e8fd 0) 0 0 / 30px 40px; }
+
+/* 바닥재 — 사다리꼴 마루(::before) 무늬를 바꾼다. 뒤쪽이 어두운 그늘은 그대로 둔다 */
+.play-home-room[data-floor='wood'] .play-home-floor::before, .play-home-paper[data-paper='wood'] {
+  background: linear-gradient(180deg, rgba(60, 30, 10, 0.2), rgba(60, 30, 10, 0) 45%), repeating-linear-gradient(90deg, transparent 0 58px, rgba(70, 35, 10, 0.4) 58px 60px),
+    repeating-linear-gradient(0deg, #b9773f 0 5px, #a86a36 5px 7px, #c4844b 7px 13px); }
+.play-home-room[data-floor='blue-carpet'] .play-home-floor::before, .play-home-paper[data-paper='blue-carpet'] {
+  background: linear-gradient(180deg, rgba(20, 30, 70, 0.22), rgba(20, 30, 70, 0) 45%), radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.6px) 0 0 / 7px 7px, linear-gradient(180deg, #4f7fc9, #3d6bb3); }
+.play-home-room[data-floor='white-tile'] .play-home-floor::before, .play-home-paper[data-paper='white-tile'] {
+  background: linear-gradient(180deg, rgba(40, 50, 70, 0.16), rgba(40, 50, 70, 0) 45%), linear-gradient(90deg, #c3ccd8 2px, transparent 2px) 0 0 / 40px 40px,
+    linear-gradient(0deg, #c3ccd8 2px, transparent 2px) 0 0 / 40px 40px, #f6f8fb; }
+.play-home-room[data-floor='pink-tile'] .play-home-floor::before, .play-home-paper[data-paper='pink-tile'] {
+  background: linear-gradient(180deg, rgba(90, 30, 50, 0.16), rgba(90, 30, 50, 0) 45%), linear-gradient(90deg, #e7a3bd 2px, transparent 2px) 0 0 / 40px 40px,
+    linear-gradient(0deg, #e7a3bd 2px, transparent 2px) 0 0 / 40px 40px, #ffe6ef; }
+.play-home-room[data-floor='checker'] .play-home-floor::before, .play-home-paper[data-paper='checker'] {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 45%), conic-gradient(#34343c 25%, #f4f1ea 0 50%, #34343c 0 75%, #f4f1ea 0) 0 0 / 48px 48px; }
+
+/* 벽지·바닥재 고르기 — 밝은 카드, 글자색 명시 */
+.play-home-papers { display: grid; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 16px; background: #fffaf2; border: 2px solid #f0d6b0; color: #4a3220; }
+.play-home-paper-row > b { display: block; margin-bottom: 6px; font-size: 0.95rem; color: #5b3d21; }
+.play-home-paper-row ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.play-home-paper-row button { display: grid; justify-items: center; gap: 3px; width: 100%; min-height: 44px; height: 100%; padding: 8px 6px; border: 2px solid transparent; border-radius: 14px; background: #fff; color: #3b2a1c; cursor: pointer; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1); }
+.play-home-paper-row button small { font-size: 0.78rem; font-weight: 700; line-height: 1.2; color: #5b3d21; text-align: center; }
+.play-home-paper-en { font-size: 0.74rem; font-weight: 700; line-height: 1.2; color: #2f5d9c; text-align: center; }
+.play-home-paper-row button[aria-pressed='true'] { border-color: #e07a2c; background: #fff3e0; }
+.play-home-paper-row button:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 2px; }
+.play-home-paper-row button:disabled { opacity: 0.55; cursor: default; }
+.play-home-shop-note { display: block; margin-top: 6px; font-size: 0.82rem; font-weight: 600; color: #6b4a2b; }
+
+/* 색칠하기 — 영어 색 이름 단추(색 점 + 글자, 색만으로 전하지 않는다) */
+.play-home-paint { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 10px; border-radius: 16px; background: #fffaf2; border: 2px solid #f0d6b0; animation: play-home-tools-in var(--dur-base, 240ms) ease-out; }
+.play-home-paint button { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid #e6c9a0; background: #fff; color: #2b1d12; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+.play-home-paint button[aria-pressed='true'] { border-color: #c2581f; background: #fff0d8; box-shadow: 0 0 0 2px #ffd9a8; }
+.play-home-paint button:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 2px; }
+.play-home-paint button > span { font-size: 0.95rem; }
+.play-home-paint-dot { display: inline-block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.2); }
+.play-home-paint-dot[data-plain] { background: conic-gradient(#e0483e, #f2c522, #3fae5a, #3a7fe0, #8d5ad6, #e0483e); }
+
+/* 방 미션 — 영어 낱말 칩(누르면 듣기), 놓은 것은 체크 */
+.play-home-mission { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; padding: 8px 12px; border-radius: 16px; background: #fffaf2; border: 2px solid #f0d6b0; color: #4a3220; }
+.play-home-mission > b { font-size: 0.95rem; color: #5b3d21; }
+.play-home-mission ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.play-home-mission button { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px dashed #d9b98c; background: #fff; color: #5b3d21; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+.play-home-mission button[data-have] { border-style: solid; border-color: #4f9a5b; background: #e9f7e6; color: #1f5a2b; }
+.play-home-mission button:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 2px; }
+.play-home-mission small { flex-basis: 100%; font-size: 0.86rem; font-weight: 600; color: #6b4a2b; }
+.play-home-mission[data-earned] { background: #fff4cf; border-color: #e3b33f; }
+
+/* 방 미션 완성 알림 — 방 위쪽 */
+.play-home-reward { position: absolute; left: 50%; top: 10px; z-index: 8; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; max-width: calc(100% - 24px); margin: 0; padding: 8px 16px; border-radius: 18px; background: linear-gradient(90deg, #fff1a8, #ffd2a1); color: #4d2c05; font-weight: 800; text-align: center; transform: translateX(-50%); pointer-events: none; animation: play-home-banner var(--dur-slow, 420ms) cubic-bezier(0.34, 1.56, 0.64, 1), play-home-reward-out 600ms ease-in 5s forwards; }
+@keyframes play-home-reward-out { to { opacity: 0; visibility: hidden; } }
+.play-home-reward span { color: #8a3b0c; }
+
+/* 동료 미션 보상 동작 — 바닥 가운데에서 춤·돌기·손 흔들기·뛰기 */
+.play-home .play-home-pet[data-act='dance'] img { animation: play-home-dance 0.9s ease-in-out 1.1s infinite; }
+.play-home .play-home-pet[data-act='spin'] img { animation: play-home-spin 1.6s ease-in-out 1.1s infinite; }
+.play-home .play-home-pet[data-act='wave'] img { animation: play-home-sway 0.8s ease-in-out 1.1s infinite; }
+.play-home .play-home-pet[data-act='jump'] img { animation: play-home-hop 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) 1.1s infinite; }
+@keyframes play-home-dance { 0%, 100% { transform: rotate(-8deg) translateY(0); } 25% { transform: rotate(0) translateY(-10px); } 50% { transform: rotate(8deg) translateY(0); } 75% { transform: rotate(0) translateY(-10px); } }
+@keyframes play-home-spin { 0% { transform: scaleX(1); } 25% { transform: scaleX(0.1); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(0.1); } 100% { transform: scaleX(1); } }
+
+/* 움직임 줄이기(추가분): 끄지 않고 낮춘다 */
+@media (prefers-reduced-motion: reduce) {
+  .play-home-paint { animation: play-home-fade 200ms ease-out; }
+  .play-home-reward { animation: play-home-fade 200ms ease-out, play-home-reward-out 600ms linear 5s forwards; }
+  .play-home-reward { transform: translateX(-50%); }
+  .play-home .play-home-pet[data-act='dance'] img, .play-home .play-home-pet[data-act='spin'] img,
+  .play-home .play-home-pet[data-act='wave'] img, .play-home .play-home-pet[data-act='jump'] img { animation: play-home-breathe 3.2s ease-in-out infinite; }
 }

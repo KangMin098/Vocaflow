@@ -1,5 +1,9 @@
 /* apps/web/src/components/kids/play-expedition.css */
-.play-trip { display: grid; align-content: start; min-height: 100%; box-sizing: border-box; gap: 12px; padding: 16px; border-radius: 20px; background: #fffdf7; color: #2c2418; }
+.play-trip { display: flex; flex-direction: column; min-height: 100%; box-sizing: border-box; gap: 12px; padding: 16px; border-radius: 20px; background: #fffdf7; color: #2c2418; }
+/* 남는 세로 칸은 지도(고르기) 또는 여행 칸이 받는다 — 패드 세로에서 아래가 비지 않게 */
+.play-trip > .play-trip-pick { flex: 1 0 auto; display: flex; flex-direction: column; }
+.play-trip > .play-trip-pick > .play-isle { flex: 1 0 auto; }
+.play-trip > .play-trip-now { display: grid; gap: 10px; }
 :where(.play-trip) :where(p, h3) { color: #3a2e1c; }
 .play-trip-place strong { color: #2c2418; }
 .play-trip h3 { margin: 0; font-size: 1.15rem; }
@@ -28,12 +32,40 @@
 .play-postcard { padding: 10px; border-radius: 14px; background: #fff; color: #2c2418; border: 2px dashed var(--trip-color); box-shadow: 0 4px 12px rgb(0 0 0 / 0.08); display: grid; gap: 10px; align-content: start; }
 .play-postcard-photo {
   position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; border: 5px solid #fff;
-  box-shadow: 0 0 0 1px #e5d9c2, 0 3px 8px rgb(0 0 0 / 0.12); background-repeat: no-repeat; background-position: center bottom; background-size: cover;
+  box-shadow: 0 0 0 1px #e5d9c2, 0 3px 8px rgb(0 0 0 / 0.12);
 }
-.play-postcard-photo[data-fit='band'] { background-size: 100% auto; }
+/* 바탕(빌린 장면 원화 + 장소 풍경) — 시간대 색조는 이 층에만 입힌다 */
+.play-postcard-scene { position: absolute; inset: 0; display: block; background-repeat: no-repeat; background-position: center bottom; background-size: cover; }
+.play-postcard-photo[data-fit='band'] .play-postcard-scene { background-size: 100% auto; }
+.play-postcard-scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.play-postcard-scenery { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.play-postcard-photo[data-time='morning'] .play-postcard-scene { filter: saturate(1.08) brightness(1.04); }
+.play-postcard-photo[data-time='morning'] .play-postcard-scene::after { background: linear-gradient(to bottom, rgb(255 244 200 / 0.4), transparent 55%); }
+.play-postcard-photo[data-time='sunset'] .play-postcard-scene { filter: sepia(0.28) saturate(1.35) hue-rotate(-14deg) brightness(0.98); }
+.play-postcard-photo[data-time='sunset'] .play-postcard-scene::after { background: linear-gradient(to bottom, rgb(255 140 90 / 0.38), rgb(255 190 120 / 0.12) 60%, transparent); }
+.play-postcard-photo[data-time='night'] .play-postcard-scene { filter: brightness(0.66) saturate(0.85) hue-rotate(12deg); }
+.play-postcard-photo[data-time='night'] .play-postcard-scene::after { background: linear-gradient(to bottom, rgb(28 30 84 / 0.4), rgb(28 30 84 / 0.15)); }
+.play-postcard-photo[data-time='night'][data-dark] .play-postcard-scene { filter: none; }
+.play-postcard-photo[data-time='night'][data-dark] .play-postcard-scene::after { background: none; }
 .play-postcard-landmark { position: absolute; right: 7%; top: 9%; width: 34%; }
+.play-postcard-photo[data-pose='right'] .play-postcard-landmark { right: auto; left: 7%; top: 14%; }
+.play-postcard-photo[data-pose='center'] .play-postcard-landmark { width: 26%; top: 6%; }
 .play-postcard-landmark svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.15)); }
-.play-postcard-buddy { position: absolute; left: 8%; bottom: 3%; width: 46%; height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.18)); }
+.play-postcard-photo[data-time='night'] .play-postcard-landmark svg { filter: brightness(0.8) drop-shadow(0 3px 0 rgb(0 0 0 / 0.2)); }
+/* 동료 — 자리(왼쪽·가운데·오른쪽) · 기분 표시 · 소품 */
+.play-postcard-buddy-wrap { position: absolute; left: 6%; bottom: 3%; width: 46%; aspect-ratio: 1; }
+.play-postcard-photo[data-pose='right'] .play-postcard-buddy-wrap { left: auto; right: 6%; }
+.play-postcard-photo[data-pose='center'] .play-postcard-buddy-wrap { left: 50%; width: 44%; transform: translateX(-50%); }
+.play-postcard-buddy { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.18)); }
+.play-postcard-photo[data-pose='right'] .play-postcard-buddy { transform: scaleX(-1); }
+.play-postcard-photo[data-time='night'] .play-postcard-buddy { filter: brightness(0.92) drop-shadow(0 0 10px rgb(255 226 122 / 0.45)); }
+.play-postcard-mood { position: absolute; top: -6%; right: 0; width: 28%; animation: play-postcard-mood 2.4s ease-in-out infinite; }
+.play-postcard-photo[data-pose='right'] .play-postcard-mood { right: auto; left: 0; }
+.play-postcard-mood svg, .play-postcard-prop svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.15)); }
+@keyframes play-postcard-mood { 50% { translate: 0 -5%; } }
+.play-postcard-prop { position: absolute; bottom: 0; right: -22%; width: 32%; }
+.play-postcard-photo[data-pose='right'] .play-postcard-prop { right: auto; left: -22%; }
+.play-postcard-photo[data-time='night'] .play-postcard-prop[data-prop='lantern'] svg { filter: drop-shadow(0 0 10px #ffe27a); }
 .play-postcard-stamp {
   position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px;
   background: rgb(255 253 247 / 0.94); color: #2c2418; font-size: 0.875rem; font-weight: 800; box-shadow: 0 2px 0 color-mix(in srgb, var(--trip-color) 60%, #6b5a3a);
@@ -41,8 +73,11 @@
 .play-postcard-body { display: grid; gap: 4px; padding: 0 4px 4px; }
 .play-postcard-place { display: flex; align-items: center; gap: 6px; font-size: 0.875rem; color: #5c5040; }
 .play-postcard-place b { color: #2c2418; }
-.play-postcard-souvenir { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--trip-color) 16%, #fff); }
-.play-postcard-souvenir svg { width: 32px; height: 32px; }
+.play-postcard-souvenir { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--trip-color) 16%, #fff); color: #2c2418; }
+.play-postcard-souvenir svg { width: 38px; height: 38px; }
+button.play-postcard-souvenir { cursor: pointer; border: 2px solid var(--trip-color); }
+button.play-postcard-souvenir:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+.play-postcard-skill { display: block; font-size: 0.8125rem; color: #6a5a42; }
 .play-postcard-souvenir-en { font-family: Lora, serif; color: #6a5a42; }
 .play-postcard-en { font-family: Lora, serif; font-size: 1.2rem; font-weight: 600; color: #2c2418; }
 .play-postcard-ko { color: #5c5040; }
@@ -86,6 +121,8 @@
   .play-trip-traveller > * { animation: none; }
   .play-trip-dots li[data-on] { transform: none; }
   .play-postcard[data-fresh] { animation: play-postcard-fade 400ms ease both; }
+  .play-postcard-mood { animation-duration: 6s; }
+  @keyframes play-postcard-mood { 50% { translate: 0 0; opacity: 0.8; } }
   @keyframes play-postcard-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 
@@ -99,7 +136,8 @@
   box-shadow: 0 6px 0 color-mix(in srgb, var(--trip-color) 55%, #6b5a3a); transition: transform var(--dur-base, 300ms) var(--ease, ease), box-shadow var(--dur-base, 300ms);
 }
 .play-isle-spot strong { font-size: 1rem; color: #2c2418; white-space: nowrap; word-break: keep-all; }
-.play-isle-pic { position: relative; display: block; width: 48px; height: 45px; }
+.play-isle-pic { position: relative; display: block; width: 64px; height: 60px; }
+.play-isle-got { padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--trip-color) 18%, #fff); color: #3a2e1c; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
 /* 소개는 표지 밖 말풍선 — 올려 두거나 키보드로 가면 보인다(작은 표지로 섬을 가리지 않는다) */
 .play-isle-tip {
   position: absolute; left: 50%; z-index: 3; width: max-content; max-width: 13em; padding: 6px 10px; border-radius: 12px;
@@ -118,7 +156,7 @@
 .play-isle-spot[data-locked] { border-style: dashed; border-color: #b9b0a2; box-shadow: 0 4px 0 #cfc6b6; background: rgb(246 242 234 / 0.95); cursor: not-allowed; }
 .play-isle-spot[data-locked] strong { color: #4a4036; }
 .play-isle-spot[aria-disabled='true']:not([data-locked]) { cursor: default; }
-.play-isle-lock { position: absolute; right: -6px; bottom: -2px; padding: 2px; box-sizing: content-box; border-radius: 50%; background: #4a4036; color: #fff; }
+.play-isle-lock { position: absolute; right: -4px; bottom: 0; padding: 2px; box-sizing: content-box; border-radius: 50%; background: #4a4036; color: #fff; }
 .play-isle-spot:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 3px; }
 @media (max-width: 700px) {
   .play-isle { aspect-ratio: auto; min-height: 0; padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -186,13 +224,21 @@
 @media (orientation: portrait) and (min-width: 701px) {
   .play-isle { aspect-ratio: auto; min-height: 500px; }
 }
-/* 기념품 진열장 — 나무 선반 위 곳마다 한 칸 */
-.play-trip-souvenirs { display: grid; gap: 8px; margin-top: 4px; padding: 10px 10px 0; border-radius: 12px; background: #fff8ea; border-bottom: 8px solid #c08a4e; box-shadow: inset 0 -2px 0 #a8743c; }
-.play-trip-shelf .play-trip-souvenirs ul { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; }
-.play-trip-shelf .play-trip-souvenirs li { display: block; padding: 0; border: 0; background: none; rotate: 0deg; }
-.play-trip-shelf .play-trip-souvenirs li[data-empty] { background: none; }
+/* 기념품 진열장 — 곳마다 나무 선반 한 줄(다섯 칸: 듣기·말하기·읽기·쓰기·반짝) + 수집률 */
+.play-trip-souvenirs { display: grid; gap: 8px; margin-top: 4px; padding: 10px; border-radius: 12px; background: #fff8ea; color: #3a2e1c; }
+.play-trip-souvenir-rule { font-size: 0.875rem; color: #5c5040; }
+.play-trip-shelf-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.play-trip-shelf-row { display: grid; gap: 4px; padding: 8px 8px 0; border-radius: 12px; background: #fffdf7; border-bottom: 8px solid #c08a4e; box-shadow: inset 0 -2px 0 #a8743c, 0 0 0 2px color-mix(in srgb, var(--trip-color) 35%, #fff); }
+.play-trip-shelf-row-title { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; color: #2c2418; }
+.play-trip-shelf-row-name { font-weight: 800; white-space: nowrap; word-break: keep-all; }
+.play-trip-shelf-row-title b { flex: none; color: #2c2418; font-size: 0.875rem; }
+.play-trip-shelf-meter { flex: 1; height: 8px; border-radius: 999px; background: #ece3d2; overflow: hidden; }
+.play-trip-shelf-meter i { display: block; height: 100%; border-radius: inherit; background: var(--trip-color); }
+.play-trip-shelf .play-trip-shelf-row ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; align-items: end; }
+.play-trip-shelf .play-trip-shelf-row li { display: block; padding: 0; border: 0; background: none; rotate: 0deg; }
+.play-trip-shelf .play-trip-shelf-row li[data-empty] { background: none; }
 .play-trip-souvenir {
-  width: 100%; min-height: 44px; display: grid; justify-items: center; gap: 2px; padding: 6px 2px 8px; border: 0; border-radius: 10px;
+  width: 100%; min-height: 44px; box-sizing: border-box; display: grid; justify-items: center; gap: 2px; padding: 4px 2px 6px; border: 0; border-radius: 10px;
   background: none; color: #3a2e1c; font: inherit; font-size: 0.8125rem; text-align: center; word-break: keep-all;
 }
 button.play-trip-souvenir { cursor: pointer; transition: transform var(--dur-base, 300ms) var(--ease, ease), background var(--dur-base, 300ms); }
@@ -201,14 +247,35 @@ button.play-trip-souvenir:focus-visible { outline: 3px solid #2b6cb0; outline-of
 .play-trip-souvenir-pic { display: block; width: 44px; height: 44px; }
 .play-trip-souvenir-pic svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.12)); }
 li:not([data-empty]) .play-trip-souvenir-pic { animation: play-souvenir-shine 3.2s ease-in-out infinite; }
+li:not([data-empty]):nth-child(2n) .play-trip-souvenir-pic { animation-delay: -1.2s; }
 @keyframes play-souvenir-shine { 50% { translate: 0 -2px; } }
 li[data-empty] .play-trip-souvenir { color: #6a5a42; }
 li[data-empty] .play-trip-souvenir-pic svg { filter: none; }
-.play-trip-souvenir-en { font-family: Lora, serif; font-size: 0.8125rem; color: #5c5040; }
+.play-trip-souvenir-tag { padding: 0 6px; border-radius: 999px; background: #f1e7d4; color: #4a3a20; font-size: 0.75rem; font-weight: 700; }
+.play-trip-souvenir-tag[data-rule='special'] { background: #fff0b8; color: #6b4a00; }
+.play-trip-souvenir-en { font-family: Lora, serif; font-size: 0.75rem; line-height: 1.2; color: #4a3a20; }
+.play-trip-souvenir-wait { font-size: 0.75rem; color: #6a5a42; }
 .play-trip-souvenir-count { padding: 0 8px; border-radius: 999px; background: #3a2e1c; color: #fff8ea; font-size: 0.75rem; font-weight: 700; }
 @media (max-width: 700px) {
-  .play-trip-shelf .play-trip-souvenirs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .play-trip-shelf-rows { grid-template-columns: minmax(0, 1fr); }
 }
+/* 돌아오는 때 · 도착해 하룻밤 · 기념품 예고 */
+.play-trip-eta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; justify-self: center; padding: 6px 14px; border-radius: 999px; background: #3a2e1c; color: #fff8ea; font-weight: 800; }
+.play-trip-tent { animation: play-trip-tent 2.8s ease-in-out infinite; transform-box: fill-box; }
+@keyframes play-trip-tent { 50% { opacity: 0.85; } }
+.play-trip-hint-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #f7efe0; color: #3a2e1c; }
+.play-trip-hint-pic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: #fffdf7; box-shadow: inset 0 0 0 2px #e5d4b0; }
+.play-trip-hint-pic svg { width: 46px; height: 46px; }
+.play-trip-hint-body { display: grid; gap: 6px; min-width: 0; flex: 1; }
+.play-trip-hint-body p b { color: #2c2418; }
+.play-trip-skill-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; padding: 0; margin: 0; list-style: none; }
+.play-trip-skill-bars li { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; color: #4a3a20; }
+.play-trip-skill-bars li > span:first-child { flex: none; width: 3.2em; word-break: keep-all; }
+.play-trip-skill-bars li b { flex: none; min-width: 1.4em; text-align: right; color: #2c2418; }
+.play-trip-skill-bar { flex: 1; height: 8px; border-radius: 999px; background: #e3dbcc; overflow: hidden; }
+.play-trip-skill-bar i { display: block; height: 100%; border-radius: inherit; background: #b08a4a; transition: width var(--dur-slow, 600ms) var(--ease, ease); }
+.play-trip-skill-bars li[data-lead] .play-trip-skill-bar i { background: #f0a92e; }
+.play-trip-skill-bars li[data-lead] > span:first-child { font-weight: 800; color: #2c2418; }
 @media (prefers-reduced-motion: reduce) {
   .play-isle-tip { transform: translate(-50%, 0); transition: opacity var(--dur-base, 300ms), visibility var(--dur-base, 300ms); }
   .play-isle-spot:is(:hover, :focus-visible) .play-isle-tip { transform: translate(-50%, 0); }
@@ -216,4 +283,6 @@ li[data-empty] .play-trip-souvenir-pic svg { filter: none; }
   @keyframes play-souvenir-shine { 50% { translate: 0 0; opacity: 0.85; } }
   button.play-trip-souvenir:hover { transform: none; }
   .play-postcard-say:active { transform: none; opacity: 0.85; }
+  .play-trip-tent { animation-duration: 6s; }
+  .play-trip-skill-bar i { transition: none; }
 }
