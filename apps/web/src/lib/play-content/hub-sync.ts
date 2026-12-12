@@ -50,20 +50,41 @@ function parse(raw: string): unknown {
 const isPlain = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
 /** 같은 키의 두 값을 합친다. 결과는 저장 문자열. */
-export function mergeValue(server: string, local: string): string {
-  if (server === local) return local
-  const a = parse(server), b = parse(local)
+const same = (x: unknown, y: unknown) => JSON.stringify(x) === JSON.stringify(y)
+
+/** 파싱된 두 값을 합친다. base 가 있으면 객체는 칸마다 세 갈래로(한쪽만 바뀐 칸은 바뀐 쪽), 없으면 이 기기가 이긴다. */
+function mergeParsed(a: unknown, b: unknown, base: unknown): unknown {
   if (Array.isArray(a) && Array.isArray(b)) {
     const seen = new Set<string>(), out: unknown[] = []
     for (const item of [...a, ...b]) {
       const id = JSON.stringify(item)
       if (!seen.has(id)) { seen.add(id); out.push(item) }
     }
-    return JSON.stringify(out)
+    return out
   }
-  if (typeof a === 'number' && typeof b === 'number') return String(Math.max(a, b))
-  if (isPlain(a) && isPlain(b)) return JSON.stringify({ ...a, ...b })
-  return local
+  if (typeof a === 'number' && typeof b === 'number') return Math.max(a, b)
+  if (isPlain(a) && isPlain(b)) {
+    const from = isPlain(base) ? base : null
+    const out: Record<string, unknown> = {}
+    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const s = a[key], l = b[key], o = from?.[key]
+      if (s === undefined) { out[key] = l; continue }
+      if (l === undefined) { out[key] = s; continue }
+      // 정원 밭 배열처럼 자리 순서가 뜻인 배열은 합집합이 아니라 바뀐 쪽을 고른다
+      out[key] = from && same(l, o) ? s : from && same(s, o) ? l : isPlain(s) && isPlain(l) ? mergeParsed(s, l, o) : Array.isArray(s) && Array.isArray(l) && from ? l : mergeParsed(s, l, undefined)
+    }
+    return out
+  }
+  return b
+}
+
+/** 같은 키의 두 값을 합친다(base: 마지막으로 맞춘 값). 결과는 저장 문자열. */
+export function mergeValue(server: string, local: string, base?: string): string {
+  if (server === local) return local
+  const a = parse(server), b = parse(local)
+  if (a === undefined || b === undefined) return local
+  const merged = mergeParsed(a, b, base === undefined ? undefined : parse(base))
+  return typeof merged === 'number' ? String(merged) : JSON.stringify(merged)
 }
 
 /**
@@ -75,7 +96,7 @@ export function mergeHubState(server: HubState, local: HubState, base: HubState 
   const out: Record<string, string> = {}
   for (const key of [...new Set([...Object.keys(server), ...Object.keys(local)])].sort()) {
     const s = server[key], l = local[key], b = base[key]
-    const value = s === undefined ? l : l === undefined ? s : l === b ? s : s === b ? l : mergeValue(s, l)
+    const value = s === undefined ? l : l === undefined ? s : l === b ? s : s === b ? l : mergeValue(s, l, b)
     if (value !== undefined) out[key] = value
   }
   return out

@@ -69,3 +69,20 @@ describe('hub-sync validation', () => {
     for (const bad of [null, [], 'x', { 'everyen-play-paid:*': 1 }, { 'bad-key': 'x' }, { 'everyen-play-paid:*': 'x'.repeat(90_001) }]) expect(validHubState(bad)).toBe(false)
   })
 })
+
+describe('hub-sync nested three-way merge', () => {
+  it('keeps both pads\' edits to different fields of one object', () => {
+    const base = '{"plots":[null,null],"vases":0,"decor":[]}'
+    const server = '{"plots":["daisy",null],"vases":0,"decor":[]}'
+    const local = '{"plots":[null,null],"vases":0,"decor":["flag"]}'
+    expect(JSON.parse(mergeValue(server, local, base))).toEqual({ plots: ['daisy', null], vases: 0, decor: ['flag'] })
+  })
+  it('positional arrays changed on both pads take this pad\'s version, never a union', () => {
+    const base = '{"plots":[null,null]}'
+    expect(JSON.parse(mergeValue('{"plots":["daisy",null]}', '{"plots":[null,"rose"]}', base))).toEqual({ plots: [null, 'rose'] })
+  })
+  it('still unions without a base and keeps non-JSON strings from this pad', () => {
+    expect(mergeValue('{"a":[1]}', '{"a":[2]}')).toBe('{"a":[1,2]}')
+    expect(mergeValue('dragon', 'kiko', 'dragon')).toBe('kiko')
+  })
+})
