@@ -119,8 +119,25 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
     await page.waitForTimeout(500)
     await page.screenshot({ path: path.join(shotDir, `tab-${id}-1280.png`), fullPage: true })
   }
-  for (const width of [1280]) {
-    await page.setViewportSize({ width, height: 900 })
+  // 주 기기 = 패드: 가로(1180×820, 두 칸) 탭 사진, 세로(820×1180, 장면 + 시트) 사진
+  await page.setViewportSize({ width: 1180, height: 820 })
+  for (const [id, label] of TAB_SHOTS) {
+    await showTab(label)
+    await page.waitForTimeout(500)
+    await page.screenshot({ path: path.join(shotDir, `tab-${id}-pad-land.png`), fullPage: true })
+  }
+  await page.setViewportSize({ width: 820, height: 1180 })
+  await page.waitForTimeout(800)
+  await page.screenshot({ path: path.join(shotDir, 'growth-pad-port.png') })
+  for (const [id, label] of TAB_SHOTS) {
+    await showTab(label)
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: path.join(shotDir, `tab-${id}-pad-port.png`) })
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(200)
+  }
+  for (const width of [820, 1180, 1280]) {
+    await page.setViewportSize({ width, height: width === 820 ? 1180 : 820 })
     await page.waitForTimeout(800)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     const height = await page.evaluate(() => document.documentElement.scrollHeight)

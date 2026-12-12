@@ -69,9 +69,6 @@
 /* 1024px 미만: 첫 화면 = 장면 + 오늘의 미션 + 다음 놀이 1번. 나머지는 아래 아이콘 줄 → 전체 화면 시트 */
 @media (max-width: 1023.98px) {
   .kids-root .play-hub { padding-bottom: 96px; }
-  .kids-root .play-hub-hero .play-growth-stage-path,
-  .kids-root .play-hub-hero .play-tree-gauge,
-  .kids-root .play-hub-hero .play-tree-gauge[data-gate],
   .kids-root .play-hub-hero .play-growth-more,
   .kids-root .play-hub-hero .play-buddy-say,
   .kids-root .play-hub-hero .play-growth-cando,
@@ -120,5 +117,13 @@
 
 /* 밝은 패널은 어두운 허브의 흰 글자를 물려받지 않는다(집 탭 방 이름·가구 이름·가방, 돌보기 이름표·일기가 흰 바탕에 사라지던 문제) */
 .kids-root .play-hub-panel .play-home,
-.kids-root .play-hub-panel .play-care { color: #3b2a1c; }
+.kids-root .play-hub-panel .play-care,
+.kids-root .play-hub-panel .play-shop button { color: #3b2a1c; }
 .kids-root .play-hub-panel .play-home-tabs button:not([aria-selected='true']) { color: #5b3d21; }
+
+/* 휴대폰만 단계 길·게이지를 접는다 — 패드 세로(768~1023px)는 화면이 넉넉해 성장 단계·남은 조건을 첫 화면에 보인다 */
+@media (max-width: 767.98px) {
+  .kids-root .play-hub-hero .play-growth-stage-path,
+  .kids-root .play-hub-hero .play-tree-gauge,
+  .kids-root .play-hub-hero .play-tree-gauge[data-gate] { display: none; }
+}
