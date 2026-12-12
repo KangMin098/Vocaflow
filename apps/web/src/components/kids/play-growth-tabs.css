@@ -71,6 +71,7 @@
   .kids-root .play-hub { padding-bottom: 96px; }
   .kids-root .play-hub-hero .play-growth-stage-path,
   .kids-root .play-hub-hero .play-tree-gauge,
+  .kids-root .play-hub-hero .play-tree-gauge[data-gate],
   .kids-root .play-hub-hero .play-growth-more,
   .kids-root .play-hub-hero .play-buddy-say,
   .kids-root .play-hub-hero .play-growth-cando,
