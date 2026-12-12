@@ -63,7 +63,7 @@ export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childI
       {Array.from({ length: 7 }, (_, index) => <span key={index} data-on={index < growth.daysThisWeek || undefined} aria-hidden />)}
       <span className="play-growth-days-text" aria-hidden>이번 주 {growth.daysThisWeek}일 · {goalMet ? '이번 주 목표 달성!' : `목표 ${WEEKLY_DAY_GOAL}일`}</span>
     </p>
-    {suggest && <div className="play-buddy-say"><PlayBuddy size={88} mood="cheer" /><p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} 이번 주는 <b>{SKILL_VIEW[suggest].label}</b> 가지를 키워 볼까요? {SUGGEST_HINT[suggest]}</p></div>}
+    {suggest && <div className="play-buddy-say"><PlayBuddy size={88} mood="cheer" /><p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} 이번 주는 <b>{SKILL_VIEW[suggest].label}</b> 가지를 키워요!</p></div>}
     {lines.length > 0 && <ul className="play-growth-cando" aria-label="할 수 있게 된 것">{lines.map(line => <li key={line}>{line}</li>)}</ul>}
   </section>
 }
@@ -147,13 +147,6 @@ export function TodayGrowthStrip({ kinds }: { kinds: readonly string[] }) {
     <h2 className="play-today-growth-title">오늘 자란 것</h2>
     <ul>{grown.map(skill => <li key={skill} data-skill={skill} aria-label={`${SKILL_VIEW[skill].label} ${counts[skill]}번`}>{SKILL_VIEW[skill].icon}<span>{SKILL_VIEW[skill].label}</span><b aria-hidden>+{counts[skill]}</b></li>)}</ul>
   </section>
-}
-
-const SUGGEST_HINT: Record<Skill, string> = {
-  listen: '소리 듣고 고르기 놀이를 해 봐요.',
-  speak: '따라 말하기에서 모루에게 말해 봐요.',
-  read: '그림책을 한 권 읽어 봐요.',
-  write: '글자 따라 쓰기를 해 봐요.',
 }
 
 const seenKey = (childId: string) => `everyen-play-growth-seen:${childId}`

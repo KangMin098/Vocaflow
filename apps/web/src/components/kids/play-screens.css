@@ -1236,3 +1236,7 @@ html[data-reduced-motion=on] .kids-root .play-growth-stage-now{animation:none!im
 .kids-root .play-space[data-space=theater]{background-image:url(/kids/scene/band-story.webp);background-color:#2c2a4a}
 .kids-root .play-space[data-space=inbox]{background-image:url(/kids/scene/band-inbox.webp);background-color:#2c2a4a}
 .kids-root .play-space[data-space=stickers]{background-image:url(/kids/scene/band-stickers.webp);background-color:#2c2a4a}
+
+/* 비교 우위 74 — 위쪽 빈 공간 제거(내용을 위로, 장면 띠가 아래에 보이게) · 성장 화면 글 줄이기 */
+.kids-root .play-space>.play-space-body{justify-content:flex-start;padding-top:clamp(8px,2vw,24px)}
+.kids-root .play-growth .play-growth-cando{display:none}
