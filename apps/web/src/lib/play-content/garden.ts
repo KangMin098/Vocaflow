@@ -160,3 +160,15 @@ export function cleanGarden(saved: unknown): GardenState {
   })
   return { plots, vase, paid: Math.max(count(raw.paid), floor), refunded, decor }
 }
+
+/** 꽃 한 송이를 시장에서 팔 때 받는 금화(고정가 — 씨앗값보다 적어 사고팔기로 금화가 불어나지 않는다) */
+export function flowerSellPrice(id: SeedId): number {
+  return Math.max(1, Math.floor(seedOf(id).refund / 2))
+}
+
+/** 꽃병에서 아직 팔거나 선물하지 않은 꽃 수(종류별) — used 는 시장이 기록한 판/선물한 수 */
+export function vaseAvailable(state: GardenState, used: Partial<Record<SeedId, number>>): Record<SeedId, number> {
+  const counts = vaseCounts(state)
+  for (const seed of SEEDS) counts[seed.id] = Math.max(0, counts[seed.id] - (used[seed.id] ?? 0))
+  return counts
+}

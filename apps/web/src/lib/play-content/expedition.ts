@@ -106,3 +106,10 @@ export function cleanTrip(raw: unknown): TripState {
     : []
   return { trip, album }
 }
+
+/** 기념품 한 개를 시장에서 팔 때 받는 금화(고정가). 팔아도 엽서는 앨범에 남는다. */
+export const SOUVENIR_PRICE = 4
+/** 앨범 카드마다 기념품 하나 — n(앨범 순번)으로 센다 */
+export function souvenirIds(state: TripState): number[] {
+  return state.album.map(card => card.n).filter(n => Number.isInteger(n) && n > 0)
+}

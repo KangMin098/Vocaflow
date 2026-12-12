@@ -1,0 +1,44 @@
+/* apps/web/src/components/kids/play-market.css */
+.play-market { position: relative; display: grid; gap: 14px; padding: 16px; border-radius: 20px; background: #fff8ea; color: #3b2a1c; }
+.play-market h3, .play-market h4 { margin: 0; }
+.play-market-head { position: relative; display: flex; align-items: center; gap: 12px; }
+.play-market-owl { width: 84px; height: 84px; flex: none; }
+.play-market-owl-body { transform-origin: 60px 108px; animation: play-market-sway 3.2s ease-in-out infinite; }
+.play-market-owl-eyes { transform-origin: 60px 53px; animation: play-market-blink 4.6s infinite; }
+.play-market-owl-wing { transform-origin: 28px 68px; animation: play-market-wave 3.2s ease-in-out infinite; }
+.play-market-wallet { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: 1.2rem; }
+.play-market-arc { position: absolute; left: 96px; top: 0; display: flex; align-items: center; gap: 4px; color: #b97d10; pointer-events: none; animation: play-market-arc 0.9s cubic-bezier(0.3, 0.8, 0.4, 1) forwards; }
+.play-market-stall, .play-market-wish, .play-market-sell { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #fff; }
+.play-market-stall { background: #fdeccb; }
+.play-market-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.play-market-list, .play-market-chips { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.play-market-chips { display: flex; flex-wrap: wrap; }
+.play-market-price { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }
+.play-market-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 14px; border: 2px solid #8a5a3c; border-radius: 999px; background: #fff; color: inherit; font: inherit; cursor: pointer; transition: transform var(--dur-fast, 0.15s) ease, background 0.15s ease; }
+.play-market-btn:hover { background: #fdeccb; }
+.play-market-btn:active { transform: scale(0.95); }
+.play-market-btn[aria-pressed='true'] { background: #3f8a6a; border-color: #3f8a6a; color: #fff; }
+.play-market-btn:focus-visible { outline: 3px solid #1d5fd1; outline-offset: 2px; }
+.play-market-bar { height: 16px; overflow: hidden; border-radius: 999px; background: #efe3cc; }
+.play-market-bar i { display: block; height: 100%; background: linear-gradient(90deg, #f2b632, #e0a526); transform-origin: left; transition: transform 0.8s cubic-bezier(0.3, 1.2, 0.5, 1); }
+.play-market-note { margin: 0; font-size: 0.92rem; color: #6b5440; }
+.play-market-flower { width: 22px; height: 22px; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.45), 0 0 0 2px rgba(0, 0, 0, 0.12); }
+.play-market-flower[data-cheer] { animation: play-market-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+@keyframes play-market-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes play-market-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes play-market-wave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes play-market-arc { 0% { opacity: 0; transform: translate(0, 30px) scale(0.6); } 40% { opacity: 1; transform: translate(24px, -16px) scale(1.15); } 100% { opacity: 0; transform: translate(48px, 6px) scale(0.9); } }
+@keyframes play-market-pop { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
+@keyframes play-market-fade { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes play-market-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
+
+/* 움직임 줄이기: 끄지 않고 낮춘다 — 이동·회전·스케일 대신 페이드 */
+@media (prefers-reduced-motion: reduce) {
+  .play-market-owl-body { animation: play-market-glow 3.2s ease-in-out infinite; }
+  .play-market-owl-wing, .play-market-owl-eyes { animation: none; }
+  .play-market-arc { animation: play-market-fade 0.9s ease forwards; }
+  .play-market-flower[data-cheer] { animation: play-market-fade 0.6s ease; }
+  .play-market-bar i { transition-duration: 0.3s; transition-timing-function: ease; }
+  .play-market-btn:active { transform: none; }
+}
