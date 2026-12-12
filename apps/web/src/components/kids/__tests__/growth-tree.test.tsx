@@ -70,6 +70,7 @@ describe('나의 영어 나무', () => {
     expect(decor.filter(button => !button.disabled)).toHaveLength(4)
     await act(async () => decor[0].click())
     expect(host.querySelectorAll('.play-companion-decor i')).toHaveLength(1)
+    expect(host.querySelector('.play-companion-say')?.textContent).toBe('반짝반짝, 밤에도 환해!')
     expect(localStorage.getItem('everyen-play-decor:kid-friends')).toBe('["star-lamp"]')
   })
   it('plays the evolution scene once when a companion has grown since last seen, and can be skipped', async () => {

@@ -38,16 +38,18 @@ export function useCompanions(growth: PlayGrowth, childId: string | undefined, l
     setPicked(id)
     if (childId) { try { localStorage.setItem(`everyen-play-companion:${childId}`, id) } catch { /* 저장소 없음 */ } }
   }
-  const toggle = (id: DecorationId) => setEquipped(list => {
-    const next = toggleEquipped(list, id)
+  const [cheer, setCheer] = useState<{ id: DecorationId; n: number } | null>(null)
+  const toggle = (id: DecorationId) => {
+    const next = toggleEquipped(equipped, id)
+    setEquipped(next)
+    if (next.includes(id)) setCheer(prev => ({ id, n: (prev?.n ?? 0) + 1 }))
     if (childId) { try { localStorage.setItem(`everyen-play-decor:${childId}`, JSON.stringify(next)) } catch { /* 저장소 없음 */ } }
-    return next
-  })
-  return { states, active, pick, equipped, toggle }
+  }
+  return { states, active, pick, equipped, toggle, cheer }
 }
 
 /** 둥지의 동료: 누르면 쓰다듬기(반응만), 단계가 오르면 이 기기에서 한 번 변신 연출 */
-export function CompanionPet({ state, childId, equipped, tapped }: { state: CompanionState; childId?: string; equipped: readonly DecorationId[]; tapped?: number }) {
+export function CompanionPet({ state, childId, equipped, tapped, cheer }: { state: CompanionState; childId?: string; equipped: readonly DecorationId[]; tapped?: number; cheer?: { id: DecorationId; n: number } | null }) {
   const { companion, stage } = state
   const [pet, setPet] = useState(0)
   const [evolved, setEvolved] = useState(false)
@@ -63,6 +65,13 @@ export function CompanionPet({ state, childId, equipped, tapped }: { state: Comp
       }
     } catch { /* 저장소 없음 */ }
   }, [childId, companion.id, stage]) // eslint-disable-line react-hooks/exhaustive-deps
+  const [said, setSaid] = useState<string | null>(null)
+  useEffect(() => {
+    if (!cheer || !equipped.includes(cheer.id)) return
+    setSaid(DECORATIONS_BY_ID[cheer.id].cheer); setPet(count => count + 1)
+    const timer = setTimeout(() => setSaid(null), 2200)
+    return () => clearTimeout(timer)
+  }, [cheer?.n]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!pet) return
     const timer = setTimeout(() => setPet(0), 1200)
@@ -71,9 +80,11 @@ export function CompanionPet({ state, childId, equipped, tapped }: { state: Comp
   return <>
   <button type="button" className="play-dragon-pet play-companion-pet" data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfx(companion.voice) }}>
     <span className="play-dragon-glow" aria-hidden="true" />
-    {equipped.length > 0 && <span className="play-companion-decor" aria-hidden="true">{equipped.map((id, index) => <i key={id} data-slot={index} data-tier={DECORATIONS_BY_ID[id].tier}><DecorArt id={id} /></i>)}</span>}
+    {equipped.some(id => !DECORATIONS_BY_ID[id].wear) && <span className="play-companion-decor" aria-hidden="true">{equipped.filter(id => !DECORATIONS_BY_ID[id].wear).map((id, index) => <i key={id} data-slot={index} data-tier={DECORATIONS_BY_ID[id].tier}><DecorArt id={id} /></i>)}</span>}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img key={`${companion.id}-${stage}`} src={`/kids/${companion.art}-${stage}.webp`} alt="" draggable={false} />
+    {equipped.filter(id => DECORATIONS_BY_ID[id].wear === 'head').map(id => <span key={id} className="play-companion-wear" data-wear="head" aria-hidden="true"><DecorArt id={id} /></span>)}
+    {said && <span className="play-companion-say break-keep" role="status">{said}</span>}
     {pet > 0 && <span className="play-dragon-hearts" key={pet} aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Heart key={index} size={20} style={{ '--ht-x': `${10 + index * 18}%`, '--ht-d': `${index * 80}ms` } as React.CSSProperties} />)}</span>}
     {evolved && <PlayBurst big pieces={20} />}
     {evolved && <span className="play-dragon-evolved break-keep" role="status">변신했어요!</span>}
