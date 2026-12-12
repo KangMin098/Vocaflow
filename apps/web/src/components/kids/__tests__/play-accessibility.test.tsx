@@ -68,4 +68,15 @@ describe('Play guardian device accessibility', () => {
     expect(button('움직임 더 줄이기').getAttribute('aria-pressed')).toBe('true')
     expect(host.querySelector('[role=alert]')?.textContent).toContain('지금 화면에는 적용')
   })
+  it('keeps voice commands off until a guardian turns them on, and explains where the voice goes', async () => {
+    await render()
+    const talk = (label: string) => [...host.querySelectorAll<HTMLButtonElement>('[aria-label="말로 부르기 선택"] button')].find(item => item.textContent === label)!
+    expect(talk('끄기').getAttribute('aria-pressed')).toBe('true')
+    expect(localStorage.getItem('everyen-play-voice-commands')).toBeNull()
+    expect(host.textContent).toContain('브라우저 회사 서버')
+    await act(async () => talk('켜기').click())
+    expect(localStorage.getItem('everyen-play-voice-commands')).toBe('on')
+    await render('reopen'); expect(talk('켜기').getAttribute('aria-pressed')).toBe('true')
+    await act(async () => talk('끄기').click()); expect(localStorage.getItem('everyen-play-voice-commands')).toBe('off')
+  })
 })

@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { CARE_ITEMS } from '../pet-care'
 import { COMPANIONS } from '../companions'
 import {
-  BALL_HOME, chaserX, clampPoint, commandsFor, FAVOURITE_PHRASE, FETCH_STEPS, inZone, isHeard, isSnack, isToy, landingFor, listenTarget, nextPower, nextStar,
-  PET_HOME, rolledOut, rollStep, rollTo, SNACK_PHRASES, snackPhrase, STAR_POINTS, starHit, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, TUB, YARN_END, YARN_START, yarnSpin,
+  BALL_HOME, chaserX, clampPoint, COMMAND_WORDS, commandsFor, FAVOURITE_PHRASE, FETCH_STEPS, heardCommand, inZone, isHeard, isSnack, isToy, landingFor, listenTarget, nextPower, nextStar,
+  PET_HOME, rolledOut, rollStep, rollTo, SNACK_PHRASES, snackPhrase, spokenWords, STAR_POINTS, starHit, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, TUB, YARN_END, YARN_START, yarnSpin,
 } from '../pet-play'
 
 describe('간식·장난감 구분과 영어 한 마디', () => {
@@ -129,5 +129,41 @@ describe('영어로 부르기', () => {
     const target = listenTarget(0, cards)
     expect(isHeard(target, target)).toBe(true)
     expect(isHeard(target, cards.find(card => card.action !== target.action)!)).toBe(false)
+  })
+})
+
+describe('말해서 부르기 — 인식된 글에서 명령 낱말 찾기(채점 아님)', () => {
+  it('카드의 영어를 그대로 말하면 그 명령으로 알아듣는다', () => {
+    for (const id of ['dragon', 'sera'] as const) {
+      const cards = commandsFor(id)
+      for (const card of cards) expect(heardCommand(card.en, cards)?.action).toBe(card.action)
+    }
+  })
+  it('대소문자·문장부호·앞뒤 말이 섞여도 핵심 낱말만 있으면 된다', () => {
+    const cards = commandsFor('dragon')
+    expect(heardCommand('OK, JUMP please', cards)?.action).toBe('jump')
+    expect(heardCommand('can you sit down now', cards)?.action).toBe('sit')
+    expect(heardCommand('hi there', cards)?.action).toBe('hello')
+    expect(heardCommand('turn around', cards)?.action).toBe('spin')
+    expect(heardCommand('let’s dance', cards)?.action).toBe('dance')
+  })
+  it('여러 명령이 들리면 먼저 말한 것', () => {
+    expect(heardCommand('dance and then jump', commandsFor('lumi'))?.action).toBe('dance')
+  })
+  it('낱말 일부만 겹치는 다른 말이나 빈 글은 알아듣지 않는다', () => {
+    const cards = commandsFor('momo')
+    expect(heardCommand('this is a jumper', cards)).toBeNull()
+    expect(heardCommand('high', cards)).toBeNull()
+    expect(heardCommand('', cards)).toBeNull()
+    expect(spokenWords(undefined as unknown as string)).toEqual([])
+  })
+  it('카드에 없는 명령은 고르지 않는다(Fly 가 없는 동료)', () => {
+    expect(heardCommand('fly', commandsFor('sera'))).toBeNull()
+    expect(heardCommand('fly', commandsFor('nova'))?.action).toBe('fly')
+  })
+  it('모든 동작에 핵심 낱말이 있고 서로 겹치지 않는다', () => {
+    const all = Object.values(COMMAND_WORDS).flat()
+    expect(new Set(all).size).toBe(all.length)
+    for (const words of Object.values(COMMAND_WORDS)) expect(words.length).toBeGreaterThan(0)
   })
 })

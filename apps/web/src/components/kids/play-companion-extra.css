@@ -199,3 +199,16 @@
 @media (orientation: landscape) and (min-width: 1000px) { .play-buddy-stage .play-companion-pet { width: min(240px, 80%); } }
 .kids-root .play-hub-panel .play-book-toggle { color: #2b2118; }
 .kids-root .play-hub-panel .play-book-toggle small { color: #5c554d; }
+
+/* 성장 허브 장면(히어로): 동료 머리 위 기분 말풍선이 오른쪽 위 말하기(마이크) 방울 바로 아래에 걸쳤다 — 동료 그림의 왼쪽 옆(머리 높이)에 둔다.
+   큰 무대(.play-buddy-stage)의 말풍선은 그대로 머리 위. */
+.kids-root .play-hub-hero .play-tree-stage-box .play-mood-bubble { left: auto; right: calc(100% - 14px); top: 14%; translate: 0 0; z-index: 5; max-width: none; padding: 5px 12px; font-size: 14px; white-space: nowrap; }
+
+/* 잠긴 꾸미기 카드: 조건 글자(「낱말 150개 기억하기 · 90 남음」)가 12px 세 줄로 접혀 읽기 어려웠다 —
+   패드(768px 이상)에서는 칸을 넓혀(최소 168px) 조건 글자를 15px · 두 줄 이내로 둔다 */
+@media (min-width: 768px) {
+  .kids-root .play-decor-list { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
+  .kids-root .play-decor-list small { font-size: 14px; line-height: 1.3; }
+  .kids-root .play-decor-list li:not([data-unlocked]) small { font-size: 15px; font-weight: 800; line-height: 1.3; }
+  .kids-root .play-decor-list b { font-size: 16px; }
+}

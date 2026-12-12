@@ -15,12 +15,43 @@
 .kids-root .play-hub-hero .play-growth-stage-path li[data-state=now] img { width: 40px; height: 40px; max-width: 100%; object-fit: contain; }
 .kids-root .play-hub-hero .play-growth-stage-path li[data-state=now] { background: rgba(255, 201, 60, .18); box-shadow: inset 0 0 0 2px #ffc93c; color: #ffc93c; }
 
-/* 동료 아래 아이콘 목록(오늘 자란 가지·미션)은 칩으로 */
+/* 동료 아래 아이콘 목록(오늘 자란 가지)은 칩으로 */
 .kids-root .play-hub-hero .play-tree-orbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.kids-root .play-hub-hero .play-tree-missions ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
-.kids-root .play-hub-hero .play-tree-missions li { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff; font-weight: 700; }
-.kids-root .play-hub-hero .play-tree-missions li[data-done] { background: rgba(34, 181, 115, .35); }
-.kids-root .play-hub-hero .play-tree-missions li svg { flex: none; }
+
+/* 오늘 목표 한 줄(나무 위 고정): 「오늘 2/3 · 이번 주 4일」 큰 숫자 + 미션 세 칸. 값은 오늘·이번 주 실제 기록에서만 */
+.kids-root .play-today-goal { position: relative; display: grid; gap: 8px; width: 100%; box-sizing: border-box; margin: 0; padding: 10px 14px 12px; border-radius: 22px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 2px rgba(255, 201, 60, .35); color: #fff; }
+.kids-root .play-today-goal[data-complete] { background: rgba(34, 181, 115, .22); box-shadow: inset 0 0 0 3px #5ee0a0; }
+.kids-root .play-today-goal-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin: 0; color: #fff; font-size: 20px; font-weight: 900; line-height: 1.1; word-break: keep-all; }
+.kids-root .play-today-goal-line > span { display: inline-flex; align-items: baseline; gap: 6px; }
+.kids-root .play-today-goal-line b { color: #ffd23f; font-size: 36px; font-weight: 900; line-height: 1; }
+.kids-root .play-today-goal-line small { margin-left: -4px; color: #e8e3f7; font-size: 22px; font-weight: 900; }
+.kids-root .play-today-goal[data-complete] .play-today-goal-today b { color: #7dffbf; }
+.kids-root .play-today-goal-today svg { align-self: center; color: #7dffbf; }
+.kids-root .play-today-goal-sep { color: rgba(255, 255, 255, .5); }
+.kids-root .play-today-goal-line > .play-today-goal-dots { display: inline-flex; align-items: center; gap: 4px; }
+.kids-root .play-today-goal-dots i { display: block; width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, .18); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); }
+.kids-root .play-today-goal-dots i[data-on] { background: #22b573; box-shadow: 0 0 0 2px #fff; }
+.kids-root .play-today-missions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.kids-root .play-today-missions li { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 8px; border-radius: 14px; background: rgba(255, 255, 255, .12); color: #fff; font-size: 15px; font-weight: 800; line-height: 1.2; text-align: center; word-break: keep-all; }
+.kids-root .play-today-missions li[data-done] { background: rgba(34, 181, 115, .45); }
+.kids-root .play-today-missions li svg { flex: none; }
+.kids-root .play-today-goal-cheer { position: absolute; z-index: 3; left: 50%; top: 100%; translate: -50% 6px; width: max-content; max-width: calc(100% - 16px); margin: 0; padding: 8px 16px; border-radius: 999px; background: #ffc93c; color: #2c2a4a; font-size: 17px; font-weight: 900; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); pointer-events: none; animation: play-week-pop var(--dur-slow, .6s) var(--ease, ease-out) both; }
+
+/* 오늘 미션을 다 채운 날 한 번: 나무가 펄쩍 뛰고 빛 고리가 퍼진다(움직임 줄이기 = 제자리 빛만) */
+.kids-root .play-tree-live[data-goal-cheer] .play-tree-tap { animation: play-goal-hop 1.2s cubic-bezier(.3, 1.4, .5, 1) both; transform-origin: 50% 100%; }
+.kids-root .play-tree-goal-glow { position: absolute; z-index: 0; left: 50%; bottom: 8%; width: 70%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 228, 120, .75), rgba(255, 201, 60, .25) 45%, transparent 70%); pointer-events: none; animation: play-goal-glow 1.6s var(--ease, ease-out) both; }
+@keyframes play-goal-hop { 0% { transform: none; } 22% { transform: translateY(-14%) scale(1.08, .94); } 42% { transform: translateY(0) scale(.96, 1.05); } 62% { transform: translateY(-5%) rotate(-2deg); } 82% { transform: rotate(1.5deg); } 100% { transform: none; } }
+@keyframes play-goal-glow { 0% { opacity: 0; transform: scale(.4); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.3); } }
+@keyframes play-goal-shine { 0%, 100% { filter: none; } 40% { filter: brightness(1.35) drop-shadow(0 0 18px #ffe478); } }
+@keyframes play-goal-glow-fade { 0%, 100% { opacity: 0; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .kids-root .play-tree-live[data-goal-cheer] .play-tree-tap { animation-name: play-goal-shine; animation-timing-function: ease-in-out; }
+  .kids-root .play-tree-goal-glow { animation-name: play-goal-glow-fade; }
+  .kids-root .play-today-goal-cheer { animation-name: play-week-fade; }
+}
+html[data-reduced-motion=on] .kids-root .play-tree-live[data-goal-cheer] .play-tree-tap { animation-name: play-goal-shine; animation-timing-function: ease-in-out; }
+html[data-reduced-motion=on] .kids-root .play-tree-goal-glow { animation-name: play-goal-glow-fade; }
+html[data-reduced-motion=on] .kids-root .play-today-goal-cheer { animation-name: play-week-fade; }
 
 /* 탭 */
 .kids-root .play-hub-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 6px; border-radius: 20px; background: rgba(255, 255, 255, .1); scrollbar-width: none; }
@@ -30,11 +61,19 @@
 .kids-root .play-hub-panel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .kids-root .play-hub-panel > section { margin: 0; width: 100%; max-width: 100%; }
 
+/* 넓은 화면(패드 가로 1180 포함): 두 칸이 같은 높이(화면 높이까지)로 끝나고 각 칸이 스스로 스크롤한다.
+   왼쪽 성장 열이 먼저 끝나 그 아래가 빈 남색 띠로 남던 문제(동료·시장 탭) — 탭 줄은 오른쪽 칸 위에 늘 보인다.
+   패널이 짧으면 두 칸 모두 내용 높이로 줄어든다(grid 행 = minmax(0, 1fr) + max-height). */
 @media (min-width: 1024px) {
-  .kids-root .play-hub { grid-template-columns: minmax(360px, 5fr) minmax(0, 7fr); align-items: start; gap: 28px; }
-  .kids-root .play-hub-hero { position: sticky; top: 12px; }
-  .kids-root .play-hub-panel[data-tab=buddy], .kids-root .play-hub-panel[data-tab=event] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .kids-root .play-hub-panel[data-tab=buddy] > :last-child, .kids-root .play-hub-panel[data-tab=event] > :first-child { grid-column: 1 / -1; }
+  .kids-root .play-hub { grid-template-columns: minmax(360px, 5fr) minmax(0, 7fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; gap: 28px; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .kids-root .play-hub-hero, .kids-root .play-hub-main { min-height: 0; }
+  .kids-root .play-hub-hero { overflow-y: auto; padding: 4px 6px 16px 4px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .3) transparent; }
+  .kids-root .play-hub-main > .play-hub-tabs { flex: none; }
+  .kids-root .play-hub-main > .play-hub-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 6px 16px 4px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .3) transparent; }
+  .kids-root .play-hub-main > .play-hub-panel > * { flex-shrink: 0; }
+  /* 동료 탭은 한 줄씩(돌보기 → 금화 상점 → 도감): 돌보기 칸이 패널 폭 전체를 쓰고, 상점 아래 빈칸이 생기지 않는다 */
+  .kids-root .play-hub-panel[data-tab=event] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; align-items: start; }
+  .kids-root .play-hub-panel[data-tab=event] > :first-child { grid-column: 1 / -1; }
 }
 .kids-root .play-hub-hero .play-tree-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 100%; }
 .kids-root .play-hub-hero .play-tree-items .play-tree-item { flex: 1 1 96px; min-width: 0; min-height: 48px; }
@@ -71,12 +110,7 @@
   .kids-root .play-hub { padding-bottom: 96px; }
   .kids-root .play-hub-hero .play-growth-more,
   .kids-root .play-hub-hero .play-buddy-say,
-  .kids-root .play-hub-hero .play-growth-cando,
-  .kids-root .play-hub-hero .play-tree-week { display: none; }
-  /* 미션은 한 줄 세 칸으로 — 다음 놀이 버튼이 첫 화면(아래 줄 위)에 들어오게 */
-  .kids-root .play-hub-hero .play-tree-missions { padding: 10px 12px; }
-  .kids-root .play-hub-hero .play-tree-missions ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .kids-root .play-hub-hero .play-tree-missions li { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 4px; border-radius: 14px; font-size: 13px; line-height: 1.2; text-align: center; }
+  .kids-root .play-hub-hero .play-growth-cando { display: none; }
   .kids-root .play-hub-hero .play-tree-live { gap: 10px; }
   .kids-root .play-hub-main[data-layout=scene] .play-hub-tabs { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; gap: 2px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #2c2a4a; box-shadow: 0 -6px 20px rgba(0, 0, 0, .3); overflow: visible; }
   .kids-root .play-hub-main[data-layout=scene] .play-hub-tab { flex: 1 1 0; min-width: 44px; min-height: 60px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 13px; }
@@ -126,6 +160,15 @@
   .kids-root .play-hub-hero .play-growth-stage-path,
   .kids-root .play-hub-hero .play-tree-gauge,
   .kids-root .play-hub-hero .play-tree-gauge[data-gate] { display: none; }
+  /* 오늘 목표 한 줄은 휴대폰에서 한 줄에 들어가게 줄이고, 미션 칸은 아이콘 위 · 글자 아래(옛 미션 칸과 같은 높이 — 다음 놀이 1번이 첫 화면에 남는다) */
+  .kids-root .play-today-goal { gap: 6px; padding: 8px 10px 10px; }
+  .kids-root .play-today-goal-line { gap: 2px 8px; font-size: 16px; }
+  .kids-root .play-today-goal-line b { font-size: 28px; }
+  .kids-root .play-today-goal-line small { font-size: 18px; }
+  .kids-root .play-today-goal-today svg { width: 22px; height: 22px; }
+  .kids-root .play-today-goal-line > .play-today-goal-dots { gap: 3px; }
+  .kids-root .play-today-goal-dots i { width: 9px; height: 9px; }
+  .kids-root .play-today-missions li { flex-direction: column; gap: 2px; padding: 6px 4px; font-size: 14px; }
 }
 
 /* 돌보기 버튼(물·햇빛·영양제) — 패드 가로 왼쪽 열에서 「영양제 / 2」로 줄이 바뀌지 않게 */
@@ -139,12 +182,14 @@
 .kids-root .play-tree-level-bar { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
 .kids-root .play-tree-level-bar i { display: block; width: var(--level, 0%); min-width: 6px; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--sp-fruit, #ff9a1f), var(--sp-glow, #ffd23f)); transform-origin: left; animation: play-week-grow var(--dur-slow, .6s) var(--ease, ease-out) both; }
 
-/* 패드 세로 첫 화면 칩(기억한 낱말 · 이번 주 놀이) — 휴대폰은 첫 화면 높이를 지키고, 넓은 화면은 「가지별 기록」이 같은 수를 보여 준다 */
-.kids-root .play-hub-stats { display: none; }
+/* 주간 성장 칩(기억한 낱말 · 이번 주 놀이) + 자기 비교 한 줄 — 패드 세로·가로에서 보인다. 휴대폰은 첫 화면 높이(다음 놀이 1번)를 지킨다 */
+.kids-root .play-hub-stats, .kids-root .play-week-self { display: none; }
 .kids-root .play-hub-stats li { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 8px; min-height: 52px; padding: 10px 20px; border-radius: 999px; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18); color: #fff; font-size: 18px; font-weight: 800; word-break: keep-all; }
 .kids-root .play-hub-stats li b { color: #ffd23f; font-size: 26px; font-weight: 900; line-height: 1; }
 .kids-root .play-hub-stats li small { padding: 2px 10px; border-radius: 999px; background: rgba(34, 181, 115, .3); color: #b9f5d8; font-size: 15px; font-weight: 900; }
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (min-width: 768px) {
+  .kids-root .play-hub-hero .play-week-self { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 10px; margin: 0; padding: 10px 16px; border-radius: 18px; background: rgba(34, 181, 115, .2); box-shadow: inset 0 0 0 2px rgba(94, 224, 160, .45); color: #fff; font-size: 18px; font-weight: 800; word-break: keep-all; }
+  .kids-root .play-week-self b { color: #b9f5d8; font-size: 20px; font-weight: 900; }
   .kids-root .play-hub-hero .play-hub-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; animation: play-week-pop var(--dur-slow, .6s) var(--ease, ease-out) both; }
 }
 @media (max-width: 767.98px) {

@@ -211,3 +211,28 @@ export function weekGoalCheer(seen: WeekGoalSeen | null, daysThisWeek: number, w
   const already = seen.week === weekStart && seen.met === true
   return { next: { week: weekStart, met: met || already }, cheer: met && !already }
 }
+
+/** 오늘 목표 한 줄(「오늘 2/3 · 이번 주 4일」): 미션 묶음(기능 목록)마다 오늘 한 놀이가 있으면 한 칸, 이번 주 논 날. 실제 기록에서만 센다. */
+export interface TodayGoal { done: number; total: number; complete: boolean; days: number }
+export function todayGoal(growth: PlayGrowth, missions: readonly (readonly Skill[])[]): TodayGoal {
+  const done = missions.filter(skills => skills.some(skill => growth.skills[skill].today > 0)).length
+  return { done, total: missions.length, complete: missions.length > 0 && done === missions.length, days: Math.max(0, Math.min(7, growth.daysThisWeek)) }
+}
+
+/** 오늘 미션을 다 채운 날 한 번만 나무가 반응한다. 기기에 마지막으로 반응한 날 칸(seoulDay)을 둔다 — 같은 날 다시 열어도 다시 터지지 않는다. */
+export function todayGoalCheer(seenDay: number | null, complete: boolean, today: number): { next: number | null; cheer: boolean } {
+  const seen = seenDay !== null && Number.isFinite(seenDay) ? seenDay : null
+  if (!complete || seen === today) return { next: seen, cheer: false }
+  return { next: today, cheer: true }
+}
+
+/** 「지난주보다 듣기 +3번」: 이번 주와 지난주 주별 기록에서 늘어난 기능만(줄어든 것은 말하지 않는다).
+ * 주별 기록이 두 주 미만이거나 지난주 활동이 0이면 비교할 기준이 없으므로 null. */
+export interface SkillGain { skill: Skill; n: number }
+export function weekSkillGains(growth: PlayGrowth): SkillGain[] | null {
+  const weeks = growth.weeks
+  if (!weeks || weeks.length < 2) return null
+  const now = weeks[weeks.length - 1], last = weeks[weeks.length - 2]
+  if (SKILLS.every(skill => last.skills[skill] === 0)) return null
+  return SKILLS.map(skill => ({ skill, n: now.skills[skill] - last.skills[skill] })).filter(gain => gain.n > 0)
+}

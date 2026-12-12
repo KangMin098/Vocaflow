@@ -1,5 +1,5 @@
 // apps/web/src/lib/play-content/pet-play.ts
-// 동료와 직접 노는 짧은 놀이 — 장난감 놀이(공 물어 오기·털실 굴리기·오리 목욕·요술봉 별 긋기)와 「영어로 부르기」 명령 카드.
+// 동료와 직접 노는 짧은 놀이 — 장난감 놀이(공 물어 오기·털실 굴리기·오리 목욕·요술봉 별 긋기)와 「영어로 부르기」 명령 카드(누르기·말하기).
 // 모두 10초 안에 끝나고, 성장·숙달·기분·금화에 산입하지 않는다(놀이 반응만). 무작위·뽑기·손실 없음 — 위치와 차례는 입력과 차례 번호로만 정해진다.
 // 좌표는 놀이 마당 안의 비율(0~1)이다. 화면 그리기는 components/kids/PetPlay.tsx.
 
@@ -190,3 +190,35 @@ export function listenTarget(turn: number, commands: readonly PetCommand[]): Pet
 
 /** 듣고 고른 카드가 맞는지 — 틀려도 잃는 것 없이 다시 들을 수 있다 */
 export function isHeard(target: PetCommand, picked: PetCommand): boolean { return target.action === picked.action }
+
+// ── 말해서 부르기(음성 인식 글 → 명령) ─────────────────────────
+
+/** 명령마다 알아듣는 핵심 낱말(소문자). 인식된 글에 하나라도 있으면 그 동작을 한다 — 채점이 아니라 알아듣기만 */
+export const COMMAND_WORDS: Record<PetAction, readonly string[]> = {
+  sit: ['sit', 'sits', 'sitting', 'seat'],
+  jump: ['jump', 'jumps', 'jumping', 'jumped'],
+  fly: ['fly', 'flies', 'flying'],
+  run: ['run', 'runs', 'running', 'ran'],
+  hello: ['hello', 'hi', 'hey', 'hallo', 'hullo'],
+  spin: ['turn', 'turns', 'turning', 'around', 'spin', 'spins', 'spinning'],
+  dance: ['dance', 'dances', 'dancing', 'danced'],
+}
+
+/** 인식된 글을 낱말로 나눈다(소문자 · 영문자와 ' 만) */
+export function spokenWords(transcript: string): string[] {
+  if (typeof transcript !== 'string') return []
+  return transcript.toLowerCase().replace(/’/g, "'").split(/[^a-z']+/).map(word => word.replace(/^'+|'+$/g, '')).filter(Boolean)
+}
+
+/**
+ * 인식된 글에서 이 동료 카드 중 알아들은 명령. 여러 개가 들리면 먼저 말한 것. 없으면 null.
+ * 카드에 없는 명령(예: Fly 가 없는 동료에게 fly)은 고르지 않는다.
+ */
+export function heardCommand(transcript: string, commands: readonly PetCommand[]): PetCommand | null {
+  const words = spokenWords(transcript)
+  for (const word of words) {
+    const hit = commands.find(command => COMMAND_WORDS[command.action].includes(word))
+    if (hit) return hit
+  }
+  return null
+}

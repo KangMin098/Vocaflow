@@ -30,6 +30,7 @@ import { ACTION_MS, isSnack, isToy, snackPhrase, TOY_GAMES, type PetAction, type
 import { speakEnglish } from '@/lib/play-content/speak'
 import { josa } from '@/lib/play-content/josa'
 import { PetCommandPlay, PetToyPlay } from './PetPlay'
+import { PetWishCard, usePetWish } from './PetWish'
 
 
 const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [decoration.id, decoration])) as Record<DecorationId, (typeof DECORATIONS)[number]>
@@ -765,6 +766,8 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
   const [petName, savePetName] = usePetName(childId, companion?.id ?? 'dragon')
   const diary = useDiary(childId, growth, today)
   const buddy = useActiveBuddy()
+  // 오늘의 부탁(금화·성장 미산입) — 「이거예요!」로 맞히거나, 돌봄 칸에서 그 물건을 주어도 들어준 것이 된다
+  const wish = usePetWish(childId, companion?.id ?? null, today)
   // 장난감 놀이(10초 이내, 성장·기분·금화 미산입) — 한 번 준 장난감은 언제든 다시 논다
   const [toyPlay, setToyPlay] = useState<ToyId | null>(null)
   const lastToy = useRef<ToyId | null>(null)
@@ -798,6 +801,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     setGiven(prev => ({ id, n: (prev?.n ?? 0) + 1 }))
     emitCare(id)
     sfx(CARE_ITEMS.find(item => item.id === id)!.kind === 'snack' ? 'feed' : 'flip')
+    if (wish.wish?.want === id) wish.grant()
     if (isToy(id)) setToyPlay(id)
   }
   const onStage = buddy && buddy.state.companion.name === companionName ? buddy : null
@@ -814,7 +818,10 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     : null
   return <section className="play-care" aria-labelledby="play-care-title">
     {onStage && <div className="play-buddy-stage" data-playing={toyGame ? true : undefined} style={{ '--cp-color': onStage.state.companion.color } as React.CSSProperties}>
-      {toyGame ?? <div className="play-pet-act" data-act={act?.action}><CompanionPet state={onStage.state} childId={childId} equipped={onStage.equipped} growth={growth} /></div>}
+      {toyGame ?? <div className="play-pet-act" data-act={act?.action} data-wish={wish.joy !== null || undefined}>
+        <CompanionPet state={onStage.state} childId={childId} equipped={onStage.equipped} growth={growth} />
+        {wish.joy !== null && <span key={wish.joy} className="play-wish-stage-hearts" aria-hidden="true">{Array.from({ length: 8 }, (_, index) => <Heart key={index} size={26} style={{ '--wh-x': `${8 + index * 12}%`, '--wh-d': `${index * 70}ms` } as React.CSSProperties} />)}</span>}
+      </div>}
       <p className="play-buddy-stage-name break-keep"><b>{petName ?? companionName}</b> <small>{onStage.state.stage}단계 {onStage.state.companion.stageNames[onStage.state.stage - 1]}</small></p>
     </div>}
     <h3 id="play-care-title" className="break-keep">{companionName} 돌보기 <em>금화 {balance}</em></h3>
@@ -822,6 +829,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
       {Array.from({ length: 4 }, (_, index) => <Heart key={index} size={22} data-on={index < mood || undefined} data-pop={(given && index === mood - 1) || undefined} aria-hidden="true" />)}
       <b className="break-keep">{MOOD_NAMES[mood]}</b>
     </div>
+    {toyArt && <PetWishCard state={wish} petName={petName ?? companionName} petArt={toyArt.art} color={toyArt.color} />}
     {given && CARE_ITEMS.find(item => item.id === given.id)?.kind === 'snack' && <div key={given.n} className="play-care-react" role="status">
       <b className="break-keep">{petName ?? companionName}{josa(petName ?? companionName, '이', '가')} {CARE_ITEMS.find(item => item.id === given.id)!.name}{josa(CARE_ITEMS.find(item => item.id === given.id)!.name, '을', '를')} 냠냠 맛있게 먹었어요!</b>
     </div>}

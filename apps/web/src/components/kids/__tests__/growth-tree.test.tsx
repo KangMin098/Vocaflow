@@ -2,9 +2,9 @@
 // @vitest-environment happy-dom
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { canDoLines, PlayGrowthTree } from '../PlayGrowthTree'
-import type { PlayGrowth } from '@/lib/play-content/growth'
+import { seoulDay, type PlayGrowth } from '@/lib/play-content/growth'
 
 let host: HTMLDivElement, root: Root
 beforeEach(() => { host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
@@ -51,10 +51,40 @@ describe('나의 영어 나무', () => {
   })
   it('checks today missions only from real plays today and puts the dragon in the scene', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth()} childId="kid-mission" />))
-    const missions = [...host.querySelectorAll<HTMLLIElement>('.play-tree-missions li')]
+    const missions = [...host.querySelectorAll<HTMLLIElement>('.play-today-missions li')]
     expect(missions.map(li => [li.dataset.item, li.dataset.done !== undefined])).toEqual([['water', true], ['sun', false], ['feed', true]])
-    expect(host.querySelector('.play-tree-missions > b')?.textContent).toBe('오늘의 미션 2/3')
     expect(host.querySelector('.play-tree-stage-box .play-dragon-pet')).not.toBeNull()
+  })
+  it('pins today’s goal above the tree as one big line from real records, with the week dots next to it', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} childId="kid-goal-line" />))
+    const goal = host.querySelector<HTMLElement>('.play-tree-live > .play-today-goal')!
+    expect(host.querySelector('.play-tree-live')?.firstElementChild).toBe(goal) // 레벨 줄보다 위
+    expect(goal.querySelector('.play-today-goal-line')?.textContent).toBe('오늘 2/3·이번 주 3일')
+    expect(goal.getAttribute('aria-label')).toBe('오늘의 미션 3개 중 2개 완료 · 이번 주 3일')
+    expect(goal.querySelector('.play-today-goal-dots')?.getAttribute('aria-label')).toBe('이번 주 3일 놀았어요')
+    expect(goal.querySelectorAll('.play-today-goal-dots i[data-on]')).toHaveLength(3)
+    expect(goal.dataset.complete).toBeUndefined()
+    expect(host.querySelector('.play-hub-next .play-week-ring')).toBeNull() // 흩어져 있던 작은 고리는 한 줄로 모았다
+    expect(host.querySelector('.play-tree-live')?.hasAttribute('data-goal-cheer')).toBe(false)
+  })
+  it('makes the tree react once on the day all of today’s missions are done', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-10T15:00:00+09:00'))
+    try {
+      localStorage.removeItem('everyen-play-today-goal:kid-goal-done')
+      const all = growth({ skills: { listen: { total: 20, today: 3, week: 8 }, speak: { total: 5, today: 1, week: 2 }, read: { total: 12, today: 1, week: 4 }, write: { total: 2, today: 0, week: 1 } } })
+      await act(async () => root.render(<PlayGrowthTree growth={all} childId="kid-goal-done" />))
+      expect(host.querySelector<HTMLElement>('.play-today-goal')?.dataset.complete).toBe('true')
+      expect(host.querySelector('.play-today-goal-line')?.textContent).toBe('오늘 3/3·이번 주 3일')
+      expect(host.querySelector('.play-tree-live')?.getAttribute('data-goal-cheer')).toBe('true')
+      expect(host.querySelector('.play-tree-goal-glow')).not.toBeNull()
+      expect(host.querySelector('.play-today-goal-cheer')?.textContent).toBe('오늘 미션을 다 했어요! 나무가 기뻐해요')
+      expect(localStorage.getItem('everyen-play-today-goal:kid-goal-done')).toBe(String(seoulDay(new Date('2026-12-10T15:00:00+09:00'))))
+      await act(async () => root.unmount())
+      root = createRoot(host)
+      await act(async () => root.render(<PlayGrowthTree growth={all} childId="kid-goal-done" />))
+      expect(host.querySelector('.play-tree-live')?.hasAttribute('data-goal-cheer')).toBe(false) // 같은 날 다시 열면 반응하지 않는다
+    } finally { vi.useRealTimers() }
   })
   it('lets the child pick a companion that grew from real plays and dress it with unlocked wearables only', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 25, met: 40, next: 30, previous: 10 } })} childId="kid-friends" />))
@@ -109,8 +139,13 @@ describe('나의 영어 나무', () => {
     const chips = [...host.querySelectorAll<HTMLLIElement>('.play-hub-stats li')]
     expect(chips.map(li => [li.dataset.stat, li.textContent])).toEqual([['words', '기억한 낱말 18지난주보다 +8'], ['plays', '이번 주 놀이 9번지난주보다 +5']])
     expect(host.querySelector('.play-hub-next + .play-hub-stats')).not.toBeNull()
+    // 주간 성장 카드의 자기 비교 한 줄: 늘어난 가지와 기억 낱말만
+    const self = host.querySelector('.play-hub-stats + .play-week-self')!
+    expect([...self.querySelectorAll('b')].map(b => b.textContent)).toEqual(['듣기 +2번', '말하기 +1번', '읽기 +1번', '쓰기 +1번', '낱말 +8'])
+    expect(self.textContent?.startsWith('지난주보다')).toBe(true)
     await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 0, met: 0, next: 10, previous: 0 } })} />))
     expect(host.querySelector('.play-hub-stats')).toBeNull()
+    expect(host.querySelector('.play-week-self')).toBeNull() // 주별 기록이 없으면 숨긴다
   })
   it('cheers the weekly goal once through the shared celebration queue', async () => {
     localStorage.setItem('everyen-play-week-goal:kid-week', JSON.stringify({ week: 100, met: false }))

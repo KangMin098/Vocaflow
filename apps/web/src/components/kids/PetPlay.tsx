@@ -1,12 +1,12 @@
 // apps/web/src/components/kids/PetPlay.tsx
 'use client'
-// 동료와 직접 노는 짧은 놀이 — 장난감 놀이(끌어서 던지기·굴리기·물통에 넣기·별 긋기, 키보드 대안 포함)와 「영어로 부르기」 명령 카드.
+// 동료와 직접 노는 짧은 놀이 — 장난감 놀이(끌어서 던지기·굴리기·물통에 넣기·별 긋기, 키보드 대안 포함)와 「영어로 부르기」 명령 카드(누르기 · 말해서 부르기).
 // 한 판은 10초 안에 끝난다. 성장·숙달·기분·금화에 산입하지 않는다. 움직임은 transform/opacity 만 쓰고, 동작 줄이기에서는 페이드만 남긴다.
 // 규칙·좌표 계산: lib/play-content/pet-play.ts
-import { Check, Ear, Megaphone, Volume2, X } from 'lucide-react'
+import { Check, Ear, Megaphone, Mic, MicOff, Volume2, X } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import {
-  ACTION_MS, BALL_HOME, chaserX, clampPoint, commandsFor, DUCK_FLOAT, DUCK_HOME, FETCH_STEPS, inZone, isHeard, landingFor, listenTarget, nextPower, nextStar,
+  ACTION_MS, BALL_HOME, chaserX, clampPoint, commandsFor, DUCK_FLOAT, DUCK_HOME, FETCH_STEPS, heardCommand, inZone, isHeard, landingFor, listenTarget, nextPower, nextStar,
   PET_HOME, POWER_LABEL, rolledOut, rollStep, rollTo, STAR_POINTS, starHit, THROW_POWERS, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, TUB, YARN_START, yarnSpin,
   type PetAction, type PetCommand, type Point, type ThrowPower, type ToyId,
 } from '@/lib/play-content/pet-play'
@@ -14,6 +14,8 @@ import type { CompanionId } from '@/lib/play-content/companions'
 import type { Phrase } from '@/lib/play-content/companion-phrases'
 import { sfx } from '@/lib/play-content/sfx'
 import { speakEnglish } from '@/lib/play-content/speak'
+import { createRecognizer, isSpeechRecognitionSupported, type Recognizer } from '@/lib/workspace/speech-recognition'
+import { voiceCommandsEnabled } from '@/lib/play-device/voice-commands'
 import './play-pet-play.css'
 
 /** 마당 안 비율 좌표에 놓기 — 마당 전체 크기의 층을 옮겨 transform 만으로 자리를 바꾼다 */
@@ -281,7 +283,18 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose }: { toy: ToyI
   </div>
 }
 
-/** 「영어로 부르기」: 카드를 고르면 영어로 들려주고 동료가 그 동작을 한다. 「듣고 맞히기」는 소리만 듣고 카드를 고른다(음성 인식·채점 없음, 성장 미산입) */
+/** 음성 인식을 이 기기에서 쓸 수 없게 된 오류(권한 거부·마이크 없음 등) — 이후로는 카드로만 부른다 */
+const VOICE_BLOCKED = new Set(['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'])
+/** 한 번 듣는 최대 길이 — 넘으면 조용히 멈춘다 */
+export const VOICE_LISTEN_MS = 7_000
+
+type VoiceState = { state: 'listening' | 'heard' | 'again' | 'cards'; said: string; n: number; action?: PetAction }
+
+/**
+ * 「영어로 부르기」: 카드를 고르면 영어로 들려주고 동료가 그 동작을 한다. 음성 인식(en-US)이 되는 기기에서는 「말해서 부르기」로
+ * 아이가 직접 말하면, 인식된 글에 명령의 핵심 낱말이 있을 때 동료가 움직인다(채점·저장·성장 산입 없음, 녹음 파일을 만들지 않는다).
+ * 마이크 권한은 그 버튼을 누를 때만 묻는다. 「듣고 맞히기」는 소리만 듣고 카드를 고른다.
+ */
 export function PetCommandPlay({ companionId, petName, onAct }: { companionId: CompanionId; petName: string; onAct: (action: PetAction) => void }) {
   const commands = commandsFor(companionId)
   const [mode, setMode] = useState<'call' | 'listen'>('call')
@@ -295,6 +308,49 @@ export function PetCommandPlay({ companionId, petName, onAct }: { companionId: C
     const timer = setTimeout(() => setBusy(false), ACTION_MS)
     return () => clearTimeout(timer)
   }, [busy])
+
+  // 말해서 부르기 — 브라우저 음성 인식은 소리를 브라우저 회사 서버로 보낼 수 있어 보호자가 켠 기기에서만 보인다(기본 끔).
+  // 지원 여부는 화면이 뜬 뒤에 본다(서버 그리기와 어긋나지 않게). 여기서는 권한을 묻지 않는다
+  const [canTalk, setCanTalk] = useState(false)
+  const [voice, setVoice] = useState<VoiceState | null>(null)
+  const recognizer = useRef<Recognizer | null>(null)
+  const act = useRef(onAct)
+  act.current = onAct
+  useEffect(() => {
+    setCanTalk(voiceCommandsEnabled() && isSpeechRecognitionSupported())
+    return () => { recognizer.current?.abort(); recognizer.current = null }
+  }, [])
+  useEffect(() => {
+    if (voice?.state !== 'listening') return
+    const timer = setTimeout(() => recognizer.current?.stop(), VOICE_LISTEN_MS)
+    return () => clearTimeout(timer)
+  }, [voice?.state, voice?.n])
+  const stopTalking = () => { recognizer.current?.abort(); setVoice(null) }
+  const talk = () => {
+    if (voice?.state === 'listening') { recognizer.current?.stop(); return }
+    try { window.speechSynthesis?.cancel() } catch { /* 음성 출력 없음 */ }
+    const rec = recognizer.current ?? (recognizer.current = createRecognizer('en-US'))
+    const n = (voice?.n ?? 0) + 1
+    let handled = false
+    const hear = (text: string): boolean => {
+      if (handled) return true
+      const hit = heardCommand(text, commands)
+      if (!hit) return false
+      handled = true
+      setVoice({ state: 'heard', said: text, n, action: hit.action })
+      act.current(hit.action); sfx('correct')
+      rec.stop()
+      return true
+    }
+    setVoice({ state: 'listening', said: '', n })
+    const started = rec.start({
+      onInterim: text => { if (!hear(text)) setVoice(prev => prev && prev.n === n && prev.state === 'listening' ? { ...prev, said: text } : prev) },
+      onFinal: text => { hear(text) },
+      onError: error => { if (VOICE_BLOCKED.has(error)) { handled = true; setCanTalk(false); setVoice({ state: 'cards', said: '', n }) } },
+      onEnd: () => { setVoice(prev => prev && prev.n === n && prev.state === 'listening' ? { ...prev, state: 'again' } : prev) },
+    })
+    if (!started) { setCanTalk(false); setVoice({ state: 'cards', said: '', n }) }
+  }
 
   const call = (command: PetCommand) => { speakEnglish(command.en); onAct(command.action); sfx('tap') }
   const listen = () => { speakEnglish(target.en) }
@@ -311,9 +367,13 @@ export function PetCommandPlay({ companionId, petName, onAct }: { companionId: C
     }
   }
   const switchMode = (next: 'call' | 'listen') => {
+    stopTalking()
     setMode(next); setResult(null); setMissed([])
     if (next === 'listen') speakEnglish(listenTarget(turn, commands).en)
   }
+  const listening = voice?.state === 'listening'
+  const heardAction = voice?.state === 'heard' ? voice.action : undefined
+  const subject = `${petName}${josa(petName, '이', '가')}`
 
   return <section className="play-command" aria-labelledby="play-command-title">
     <h4 id="play-command-title" className="break-keep"><Megaphone size={20} aria-hidden="true" /> 영어로 부르기</h4>
@@ -325,17 +385,36 @@ export function PetCommandPlay({ companionId, petName, onAct }: { companionId: C
       ? <div className="play-command-listen">
           <button type="button" className="play-command-replay break-keep" onClick={listen}><Volume2 size={20} aria-hidden="true" />다시 듣기</button>
           <p className="break-keep" role="status">{result?.kind === 'yes'
-            ? <><Check size={16} aria-hidden="true" /> 맞았어요! {petName}{josa(petName, '이', '가')} 해요. 다음 말을 들어 보세요</>
+            ? <><Check size={16} aria-hidden="true" /> 맞았어요! {subject} 해요. 다음 말을 들어 보세요</>
             : result?.kind === 'again' ? '다시 들어 볼까요? 천천히 들려줄게요' : '무슨 말인지 듣고 카드를 골라요'}</p>
         </div>
-      : <p className="play-command-how break-keep">카드를 누르면 영어로 불러요. {petName}{josa(petName, '이', '가')} 듣고 움직여요</p>}
+      : <>
+          <p className="play-command-how break-keep">{canTalk
+            ? <>카드를 누르면 영어로 들려줘요. 「말해서 부르기」를 누르고 카드의 영어를 직접 말하면 {subject} 듣고 움직여요</>
+            : <>카드를 누르면 영어로 불러요. {subject} 듣고 움직여요</>}</p>
+          {canTalk && <div className="play-command-talk" data-listening={listening || undefined}>
+            <button type="button" className="play-command-mic break-keep" aria-pressed={listening} onClick={talk}>
+              {listening ? <MicOff size={22} aria-hidden="true" /> : <Mic size={22} aria-hidden="true" />}{listening ? '그만 듣기' : '말해서 부르기'}
+            </button>
+            {listening && <span className="play-command-ear" aria-hidden="true"><i /><i /><i /></span>}
+          </div>}
+          {voice && <p className="play-command-voice break-keep" role="status" data-state={voice.state}>
+            {voice.state === 'listening'
+              ? voice.said ? <>들리는 말 <q lang="en">{voice.said}</q></> : <>듣고 있어요. 카드의 영어를 크게 말해 보세요</>
+              : voice.state === 'heard'
+                ? <><Check size={16} aria-hidden="true" /> <q lang="en">{voice.said}</q> — {subject} 알아들었어요!</>
+                : voice.state === 'again'
+                  ? <>{subject} 귀를 쫑긋 세웠어요. 한 번 더 말하거나 카드를 눌러 불러요</>
+                  : <>지금은 카드를 눌러서 불러요</>}
+          </p>}
+        </>}
     <ul className="play-command-cards">
       {commands.map(command => <li key={command.action}>
         <button
           type="button"
           data-action={command.action}
           data-missed={(mode === 'listen' && missed.includes(command.action)) || undefined}
-          data-yes={(mode === 'listen' && result?.kind === 'yes' && result.picked === command.action) || undefined}
+          data-yes={(mode === 'listen' && result?.kind === 'yes' && result.picked === command.action) || (mode === 'call' && heardAction === command.action) || undefined}
           onClick={() => mode === 'call' ? call(command) : pick(command)}
           aria-label={mode === 'call' ? `${command.en} — ${command.ko} 부르기` : `${command.en} 고르기`}
         >
@@ -345,6 +424,6 @@ export function PetCommandPlay({ companionId, petName, onAct }: { companionId: C
         </button>
       </li>)}
     </ul>
-    <p className="play-command-note break-keep">부르기 놀이는 기분·성장에 더해지지 않아요. 마음껏 불러 보세요.</p>
+    <p className="play-command-note break-keep">부르기 놀이는 기분·성장에 더해지지 않아요. 말한 소리는 저장하지 않아요. 마음껏 불러 보세요.</p>
   </section>
 }
