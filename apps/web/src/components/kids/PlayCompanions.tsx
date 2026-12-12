@@ -3,12 +3,13 @@
 // 애니풍 동료들: 고른 동료가 나무 옆 둥지에 살고(쓰다듬기·변신), 아래 도감에서 동료 고르기·훈련 현황·둥지 꾸미기.
 // 단계·해금은 실제 기록에서만 계산한다(lib/play-content/companions.ts · decorations.ts). 쓰다듬기·꾸미기는 성장에 산입하지 않는다.
 // 설계: docs/vocaflow-2.0/PLAY_GROWTH_EVENTS.md §4
-import { BookOpen, Check, Heart, Lock } from 'lucide-react'
+import { BookOpen, Check, Gift, Heart, Lock } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { AGE_LABEL, COMPANIONS, companionState, type CompanionId, type CompanionState } from '@/lib/play-content/companions'
 import { cleanEquipped, DECORATIONS, decorationStates, MAX_EQUIPPED, ruleText, TIER_NAMES, toggleEquipped, type DecorationId } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { sfx } from '@/lib/play-content/sfx'
+import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
 import { PlayBurst } from './PlayBurst'
 
 const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [decoration.id, decoration])) as Record<DecorationId, (typeof DECORATIONS)[number]>
@@ -149,5 +150,40 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
       })}
     </ul>
     <p className="play-companions-note break-keep"><BookOpen size={16} aria-hidden="true" /> 동료는 담당 놀이를 할 때만 자라요. 쓰다듬기와 꾸미기는 언제든 할 수 있어요.</p>
+  </section>
+}
+
+/** 주간 응원 상자: 한 주 3일 놀면 한 번 열린다. 내용은 앨범의 다음 카드(정해진 순서 — 뽑기 아님). */
+export function WeeklyBox({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
+  const key = childId ? `everyen-play-box:${childId}` : null
+  const [opened, setOpened] = useState<number[]>([])
+  const [justOpened, setJustOpened] = useState(false)
+  useEffect(() => {
+    if (!key) return
+    try { setOpened(cleanOpened(JSON.parse(localStorage.getItem(key) ?? '[]'))) } catch { /* 저장소 없음 */ }
+  }, [key])
+  const box = weeklyBox(growth, opened)
+  if (box.weekId === null) return null
+  const open = () => {
+    if (!box.ready || box.weekId === null) return
+    const next = [...opened, box.weekId]
+    setOpened(next); setJustOpened(true); sfx('gift')
+    if (key) { try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* 저장소 없음 */ } }
+  }
+  const art = COMPANIONS.find(companion => companion.id === box.card.companion)!
+  return <section className="play-weekly-box" aria-labelledby="play-weekly-box-title" data-ready={box.ready || undefined} data-opened={box.openedThisWeek || undefined}>
+    <h3 id="play-weekly-box-title" className="break-keep">주간 응원 상자 <em>카드 {box.collected}/{CHEER_CARDS.length}</em></h3>
+    {box.openedThisWeek
+      ? <div className="play-cheer-card" data-new={justOpened || undefined} style={{ '--cp-color': art.color } as React.CSSProperties}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/kids/${art.art}-3.webp`} alt="" aria-hidden="true" draggable={false} />
+          <p className="break-keep" role={justOpened ? 'status' : undefined}><b>{art.name}</b>{box.card.line}</p>
+          {justOpened && <PlayBurst pieces={16} />}
+        </div>
+      : <button type="button" className="play-weekly-box-btn" disabled={!box.ready} onClick={open} aria-label={box.ready ? '주간 응원 상자 열기' : `주간 응원 상자 — 이번 주 ${box.daysLeft}일 더 놀면 열려요`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/kids/decor-treasure.webp" alt="" aria-hidden="true" draggable={false} />
+          <span className="break-keep">{box.ready ? <><Gift size={18} aria-hidden="true" /> 열어 보기</> : <><Lock size={16} aria-hidden="true" /> 이번 주 {box.daysLeft}일 더 놀면 열려요</>}</span>
+        </button>}
   </section>
 }
