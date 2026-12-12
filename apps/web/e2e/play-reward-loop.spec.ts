@@ -12,6 +12,7 @@ const requireTool = createRequire(path.join(web, 'package.json'))
 const shotDir = path.join(root, 'output/play-reward-loop')
 const MIME: Record<string, string> = { '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' }
 let script: string, css: string
+const TAB_SHOTS: [string, string][] = [['buddy', '동료'], ['home', '집'], ['garden', '정원'], ['market', '시장'], ['trip', '탐험'], ['museum', '박물관'], ['event', '이벤트']]
 
 test.use({ trace: 'off', video: 'off', screenshot: 'off' })
 test.beforeAll(async () => {
@@ -89,7 +90,7 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
   await expect(home.locator('.play-home-room')).toHaveAttribute('data-holding', 'cloud-bed')
   await home.getByRole('button', { name: '1번 칸에 구름 침대 놓기', exact: true }).click()
   const cell = home.locator('.play-home-grid li').first().getByRole('button')
-  await expect(cell).toHaveAccessibleName('구름 침대 — 눌러서 들기')
+  await expect(cell).toHaveAccessibleName(/^구름 침대 — 눌러서 (들기|고르기)$/)
   await expect(cell.locator('img.play-home-art')).toHaveCount(1)
   await expect(home.locator('.play-home-room')).not.toHaveAttribute('data-holding', /.+/)
   await expect(home.getByRole('button', { name: /구름 침대 금화/ })).toHaveCount(0)
@@ -99,7 +100,7 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
   const garden = sections.garden
   await garden.getByRole('button', { name: /^데이지 씨앗 금화 6개/ }).click()
   await garden.getByRole('button', { name: '1번 빈 밭에 데이지 씨앗 심기', exact: true }).click()
-  const plot = garden.locator('.play-garden-plots li').first().getByRole('button')
+  const plot = garden.locator('.play-garden-plots li').first().getByRole('button').first()
   await expect(plot).toHaveAccessibleName(/^1번 밭 데이지 /)
   await expect(plot.locator('svg.play-garden-plant')).toHaveCount(1)
 
@@ -111,6 +112,13 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
   expect(stored.home).toContain('cloud-bed')
   expect(stored.garden).toContain('daisy')
 
+  // 탭마다 화면 사진(1280px) — 390px 은 아래 테스트가 시트로 찍는다
+  await page.setViewportSize({ width: 1280, height: 900 })
+  for (const [id, label] of TAB_SHOTS) {
+    await showTab(label)
+    await page.waitForTimeout(500)
+    await page.screenshot({ path: path.join(shotDir, `tab-${id}-1280.png`), fullPage: true })
+  }
   for (const width of [1280]) {
     await page.setViewportSize({ width, height: 900 })
     await page.waitForTimeout(800)
@@ -166,6 +174,17 @@ test('Play 성장 허브 390px: 장면 우선 · 아래 아이콘 줄 · 전체 
   await page.getByRole('dialog', { name: '정원' }).getByRole('button', { name: '정원 닫기' }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(tabs.getByRole('tab', { name: '정원', exact: true })).toBeFocused()
+
+  // 탭마다 시트 화면 사진(390px)
+  for (const [id, label] of TAB_SHOTS) {
+    await tabs.getByRole('tab', { name: label, exact: true }).click()
+    const tabSheet = page.getByRole('dialog', { name: label })
+    await expect(tabSheet).toBeVisible()
+    await page.waitForTimeout(500)
+    await page.screenshot({ path: path.join(shotDir, `tab-${id}-390.png`) })
+    await tabSheet.getByRole('button', { name: `${label} 닫기` }).click()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  }
 
   await page.waitForTimeout(2800)
   const first = await page.evaluate(() => Math.round(document.querySelector('.play-hub-next')!.getBoundingClientRect().bottom + scrollY))

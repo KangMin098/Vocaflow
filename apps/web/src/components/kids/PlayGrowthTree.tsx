@@ -8,7 +8,7 @@ import { itemCount, itemTotal, TREE_ITEMS, type TreeItem, type TreeItemId } from
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
 import { nextSpecies, speciesArt, speciesForLevel } from '@/lib/play-content/tree-species'
-import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_AT, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, treeNext, wordsSinceYesterday, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
 import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
@@ -114,6 +114,47 @@ export function canDoLines(growth: PlayGrowth): string[] {
   return lines.slice(0, 3)
 }
 
+/** 이번 주 vs 지난주: 기능별 실제 활동 수(최근 주 기록에서만). 지난주 기록이 없으면 그리지 않는다. */
+function WeekCompare({ growth }: { growth: PlayGrowth }) {
+  const weeks = growth.weeks
+  if (!weeks || weeks.length < 2) return null
+  const now = weeks[weeks.length - 1], before = weeks[weeks.length - 2]
+  const max = Math.max(1, ...SKILLS.flatMap(skill => [now.skills[skill], before.skills[skill]]))
+  return <div className="play-week-compare">
+    <p className="play-week-compare-title break-keep">이번 주 · 지난주 활동</p>
+    <ul>
+      {SKILLS.map(skill => {
+        const a = now.skills[skill], b = before.skills[skill]
+        return <li key={skill} data-skill={skill} aria-label={`${SKILL_VIEW[skill].label}: 이번 주 ${a}번, 지난주 ${b}번`}>
+          <span className="play-week-compare-label break-keep" aria-hidden>{SKILL_VIEW[skill].label}</span>
+          <span className="play-week-compare-bars" aria-hidden>
+            <i data-week="now" style={{ width: `${(a / max) * 100}%` }} />
+            <i data-week="last" style={{ width: `${(b / max) * 100}%` }} />
+          </span>
+          <b aria-hidden>{a}<small> / {b}</small></b>
+        </li>
+      })}
+    </ul>
+  </div>
+}
+
+/** 「어제보다 기억 낱말 +N」: 기기에 마지막으로 본 기억 낱말 수를 두고 어제와 비교한다. 줄었거나 처음이면 보이지 않는다. */
+function WordsGain({ childId, known }: { childId: string; known: number }) {
+  const [gain, setGain] = useState<number | null>(null)
+  useEffect(() => {
+    const key = `everyen-play-words-seen:${childId}`
+    try {
+      const raw = localStorage.getItem(key)
+      const seen = raw ? JSON.parse(raw) as WordsSeen : null
+      const { next, gain: n } = wordsSinceYesterday(seen, known, seoulDay(new Date()))
+      localStorage.setItem(key, JSON.stringify(next))
+      setGain(n)
+    } catch { setGain(null) }
+  }, [childId, known])
+  if (gain === null || gain <= 0) return null
+  return <p className="play-words-gain break-keep" role="status">어제보다 기억 낱말 <b>+{gain}</b></p>
+}
+
 /** 「다음 놀이 1번」이 갈 곳을 받지 못했을 때 가는 곳: 아이 놀이 홈(추천 놀이 타일이 있는 곳) */
 export const KIDS_PLAY_ROUTE = '/kids'
 
@@ -133,6 +174,7 @@ export function PlayGrowthTree({ growth, childId, levelOrder, onNextPlay, nextPl
     <div className="play-hub">
     <div className="play-hub-hero">
     {childId && <GrowthGain childId={childId} growth={growth} />}
+    {childId && <WordsGain childId={childId} known={known} />}
     <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} />
     <div className="play-hub-next">
       <WeekRing days={growth.daysThisWeek} />
@@ -159,6 +201,7 @@ export function PlayGrowthTree({ growth, childId, levelOrder, onNextPlay, nextPl
       <div className="play-growth-bar" role="progressbar" aria-label="다음 낱말 목표까지" aria-valuemin={previous} aria-valuemax={next} aria-valuenow={known}><span style={{ width: `${ladder}%` }} /></div>
       <p className="play-growth-note">초등 교육과정 권장 낱말: 3~4학년 300개 · 6학년까지 600개</p>
     </div>
+    <WeekCompare growth={growth} />
     {week !== null && <p className="play-growth-listen">듣고 한 번에 맞힘: 이번 주 <b>{week}%</b>{lastWeek !== null && <> · 지난주 {lastWeek}%</>}</p>}
     <p className="play-growth-days" aria-label={`이번 주 ${growth.daysThisWeek}일 공부했어요`}>
       {Array.from({ length: 7 }, (_, index) => <span key={index} data-on={index < growth.daysThisWeek || undefined} aria-hidden />)}
@@ -209,9 +252,7 @@ export function GrowthStageArt({ growth, childId, levelOrder, companion = null, 
   const grewToday = todayTotal > 0
   const ahead = SKILLS.filter(skill => skillStage(skill, growth).stage > stage).length
   // 다음 나무 단계까지: 아직 그 단계에 못 간 가지들이 문턱까지 더 해야 하는 실제 횟수의 합(모자라면 재지 않는다 — 문턱이 없으면 0)
-  const nextAt = stage < STAGE_AT.length ? STAGE_AT[stage] : null
-  const toGo = nextAt === null ? 0 : SKILLS.reduce((sum, skill) => sum + Math.max(0, nextAt - growth.skills[skill].total), 0)
-  const percent = nextAt === null ? 100 : Math.round((SKILLS.reduce((sum, skill) => sum + Math.min(1, growth.skills[skill].total / nextAt), 0) / SKILLS.length) * 100)
+  const { nextAt, toGo, percent, listenGate } = treeNext(growth)
   // 돌보기 아이템: 놀이 종류마다 다른 아이템(물·햇빛·영양제), 개수는 실제 놀이 기록에서만 센다
   const [used, setUsed] = useState<Record<TreeItemId, number | null>>({ water: null, sun: null, feed: null })
   useEffect(() => {
@@ -291,9 +332,11 @@ export function GrowthStageArt({ growth, childId, levelOrder, companion = null, 
       </li>)}
     </ol>
     <div className="play-tree-care">
-      <div className="play-tree-gauge" role="progressbar" aria-label={`다음 「${STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)]}」 단계까지`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+      <div className="play-tree-gauge" data-gate={listenGate ? 'listen' : undefined} role="progressbar" aria-label={`다음 「${STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)]}」 단계까지`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
         <span style={{ '--gauge': `${percent}%` } as React.CSSProperties} />
-        <p className="break-keep">{nextAt !== null ? <>「{STAGE_NAMES[stage]}」까지 <b>{percent}%</b> · 놀이 {toGo}번 더</> : <>나무가 다 자랐어요!</>}</p>
+        <p className="break-keep">{nextAt === null ? <>나무가 다 자랐어요!</>
+          : listenGate ? <>{toGo > 0 && <>놀이 {toGo}번 더 · </>}듣고 바로 맞히기 <b>{listenGate.need}%</b> 넘으면 「{STAGE_NAMES[stage]}」{((STAGE_NAMES[stage].charCodeAt(STAGE_NAMES[stage].length - 1) - 0xac00) % 28) ? '이' : '가'} 돼요<small className="play-tree-gate-now">{listenGate.rate !== null ? <>지금 {listenGate.rate}%</> : <>듣기 5번 넘게 하면 재요</>}</small></>
+          : <>「{STAGE_NAMES[stage]}」까지 <b>{percent}%</b> · 놀이 {toGo}번 더</>}</p>
       </div>
       <div className="play-tree-items">
         {TREE_ITEMS.map(item => {

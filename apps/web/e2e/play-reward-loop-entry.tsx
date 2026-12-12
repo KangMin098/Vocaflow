@@ -9,7 +9,7 @@ const skill = (total: number) => ({ total, today: 2, week: 10 })
 const growth: PlayGrowth = {
   skills: { listen: skill(100), speak: skill(100), read: skill(100), write: skill(100) },
   words: { known: 60, met: 120, next: 80, previous: 50 },
-  listening: { week: 0.8, lastWeek: 0.7 },
+  listening: { week: 62, lastWeek: 55 },
   daysThisWeek: 4,
   playDays: 25,
 }

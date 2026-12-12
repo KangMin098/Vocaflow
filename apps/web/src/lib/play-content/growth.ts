@@ -147,3 +147,32 @@ export function growthCelebrations(seen: GrowthMarks | null, now: GrowthMarks): 
   if (!seen) return { skills: [], words: null }
   return { skills: SKILLS.filter(skill => now.stages[skill] > (seen.stages[skill] ?? 0)), words: now.words > seen.words ? now.words : null }
 }
+
+/**
+ * 나무 다음 단계 게이지. 나무 단계 = 네 가지 단계 평균(내림)이므로 횟수가 다 차도 듣기 정답률 문턱에 막히면 자라지 않는다.
+ * 그때는 100%·「0번 더」 대신 실제로 남은 조건(듣기 첫 시도 정답률)을 돌려준다 — 게이지는 99%에서 멈춘다.
+ */
+export interface TreeNext { stage: number; nextAt: number | null; percent: number; toGo: number; listenGate: { need: number; rate: number | null } | null }
+export function treeNext(growth: PlayGrowth): TreeNext {
+  const sum = SKILLS.reduce((total, skill) => total + skillStage(skill, growth).stage, 0)
+  const stage = Math.max(1, Math.min(STAGE_NAMES.length, Math.floor(sum / SKILLS.length)))
+  const nextAt = stage < STAGE_AT.length ? STAGE_AT[stage] : null
+  if (nextAt === null) return { stage, nextAt, percent: 100, toGo: 0, listenGate: null }
+  const toGo = SKILLS.reduce((total, skill) => total + Math.max(0, nextAt - growth.skills[skill].total), 0)
+  let percent = Math.round((SKILLS.reduce((total, skill) => total + Math.min(1, growth.skills[skill].total / nextAt), 0) / SKILLS.length) * 100)
+  // 다음 나무 단계가 「꽃」(4) 이상이고 듣기 가지가 문턱에 막혀 있으면 횟수만으로는 못 자란다
+  const listen = skillStage('listen', growth)
+  const blocked = stage + 1 >= 4 && listen.gated && listen.stage <= stage
+  const listenGate = blocked ? { need: LISTEN_STAGE_GATE, rate: growth.listening.week ?? growth.listening.lastWeek } : null
+  if (listenGate) percent = Math.min(percent, 99)
+  else if (toGo > 0) percent = Math.min(percent, 99)
+  return { stage, nextAt, percent, toGo, listenGate }
+}
+
+/** 「어제보다 기억 낱말 +N」: 기기에 둔 {day, known, base}로 오늘의 기준(어제까지 마지막으로 본 수)을 잡는다. 기준이 없으면 null. */
+export interface WordsSeen { day: number; known: number; base: number | null }
+export function wordsSinceYesterday(seen: WordsSeen | null, known: number, today: number): { next: WordsSeen; gain: number | null } {
+  if (!seen || !Number.isFinite(seen.day) || !Number.isFinite(seen.known)) return { next: { day: today, known, base: null }, gain: null }
+  const base = seen.day < today ? seen.known : seen.base
+  return { next: { day: today, known, base }, gain: base === null ? null : known - base }
+}
