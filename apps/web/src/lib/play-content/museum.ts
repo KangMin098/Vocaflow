@@ -12,7 +12,10 @@ export const MUSEUM_HALLS = [
   { id: 'food', name: '음식관', words: GROUP.food },
   { id: 'color', name: '색깔관', words: GROUP.color },
   { id: 'action', name: '움직임관', words: GROUP.action },
-  { id: 'feeling', name: '마음관', words: ['happy', 'sad'] },
+  // 마음관: 낱말 자료(words.ts EXPANSION_DEFINITIONS)에 뜻이 있는 마음·느낌 낱말만 쓴다.
+  { id: 'feeling', name: '마음관', words: ['happy', 'sad', 'hot', 'cold', 'big', 'small'] },
+  { id: 'family', name: '가족관', words: GROUP.family },
+  { id: 'body', name: '몸관', words: GROUP.body },
 ] as const satisfies readonly { id: string; name: string; words: readonly string[] }[]
 
 export type MuseumHallId = (typeof MUSEUM_HALLS)[number]['id']
@@ -59,4 +62,18 @@ export function parseSeen(raw: string | null): string[] {
     const value: unknown = raw ? JSON.parse(raw) : []
     return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
   } catch { return [] }
+}
+
+/** 전시실 완성을 처음 본 기록 키(본 칸 기록과 같은 저장소에 함께 둔다) */
+export const hallSeenId = (hallId: string) => `hall:${hallId}`
+
+/** 완성됐지만 아직 완성 의식을 보지 않은 전시실 */
+export function newlyCompleted(museum: Museum, seen: readonly string[]): MuseumHallId[] {
+  const had = new Set(seen)
+  return museum.halls.filter(hall => hall.complete && !had.has(hallSeenId(hall.id))).map(hall => hall.id)
+}
+
+/** 완성한 전시실 수 / 전체 */
+export function completedHalls(museum: Museum): { done: number; total: number } {
+  return { done: museum.halls.filter(hall => hall.complete).length, total: museum.halls.length }
 }
