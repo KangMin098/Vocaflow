@@ -45,7 +45,7 @@ export function sameDiary(a: DiaryLog, b: DiaryLog): boolean {
   return ka.length === kb.length && ka.every((key, i) => key === kb[i] && SKILLS.every(skill => a[key][skill] === b[key][skill]))
 }
 
-export interface DiaryEntry { day: number; date: string; parts: string[] }
+export interface DiaryEntry { day: number; date: string; parts: string[]; sentence: string }
 
 /** 일 번호(로컬 자정 기준, pet-care dayNumber) → 「12월 11일」 */
 export function dayLabel(day: number): string {
@@ -65,7 +65,21 @@ export function diaryEntries(log: DiaryLog, care: readonly CareRecord[], today: 
       const item = CARE_ITEMS.find(entry => entry.id === id)
       if (item) parts.push(`${item.kind === 'snack' ? '간식' : '장난감'} ${item.name}`)
     }
-    if (parts.length) out.push({ day, date: dayLabel(day), parts })
+    if (parts.length) out.push({ day, date: dayLabel(day), parts, sentence: diarySentence(counts, given) })
   }
   return out
+}
+
+/** 하루 기록 → 짧은 한 문장(실제 기록에서만). 예: 「읽기 3번, 말하기 2번 놀고 별 꿀쿠키를 먹었어요.」 */
+export function diarySentence(counts: DayCounts | undefined, given: readonly string[]): string {
+  const plays = counts ? SKILLS.filter(skill => counts[skill] > 0).map(skill => `${SKILL_NAME[skill]} ${counts[skill]}번`) : []
+  const items = given.map(id => CARE_ITEMS.find(entry => entry.id === id)).filter((item): item is NonNullable<typeof item> => Boolean(item))
+  const snacks = items.filter(item => item.kind === 'snack').map(item => item.name)
+  const toys = items.filter(item => item.kind !== 'snack').map(item => item.name)
+  const tail: string[] = []
+  if (snacks.length) tail.push(`${snacks.join(', ')}을(를) 먹었어요`)
+  if (toys.length) tail.push(`${toys.join(', ')}(으)로 놀았어요`)
+  if (plays.length && tail.length) return `${plays.join(', ')} 놀고 ${tail.join(', ')}.`
+  if (plays.length) return `영어 놀이를 ${plays.join(', ')} 했어요.`
+  return `${tail.join(', ')}.`
 }

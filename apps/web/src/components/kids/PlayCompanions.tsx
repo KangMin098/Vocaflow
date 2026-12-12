@@ -810,6 +810,11 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
       {Array.from({ length: 4 }, (_, index) => <Heart key={index} size={22} data-on={index < mood || undefined} data-pop={(given && index === mood - 1) || undefined} aria-hidden="true" />)}
       <b className="break-keep">{MOOD_NAMES[mood]}</b>
     </div>
+    {given && CARE_ITEMS.find(item => item.id === given.id)?.kind === 'snack' && <div key={given.n} className="play-care-react" role="status">
+      <span className="play-care-react-face" aria-hidden="true"><i /><i /><u /></span>
+      <span className="play-care-react-hearts" aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Heart key={index} size={26} style={{ '--hr-i': index } as React.CSSProperties} />)}</span>
+      <b className="break-keep">{petName ?? companionName}이(가) {CARE_ITEMS.find(item => item.id === given.id)!.name}을(를) 냠냠 맛있게 먹었어요!</b>
+    </div>}
     <ul className="play-care-list">
       {CARE_ITEMS.map(item => <li key={item.id} data-kind={item.kind}>
         <button type="button" disabled={balance < item.price} onClick={() => give(item.id, item.price)} data-given={(given?.id === item.id) || undefined} key={given?.id === item.id ? given.n : 0} aria-label={balance >= item.price ? `${item.name} 주기 — 금화 ${item.price}개` : `${item.name} — 금화 ${item.price - balance}개 더 모으면 줄 수 있어요`}>
@@ -826,7 +831,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
         const entries = diaryEntries(diary, care, today)
         return entries.length === 0
           ? <p className="break-keep">놀이를 하거나 간식을 주면 여기에 하루씩 적혀요.</p>
-          : <ol>{entries.map(entry => <li key={entry.day} className="break-keep"><b>{entry.date}</b> · {entry.parts.join(' · ')}</li>)}</ol>
+          : <ol>{entries.map(entry => <li key={entry.day} className="break-keep"><b>{entry.date}</b> {entry.sentence}</li>)}</ol>
       })()}
     </section>
     <p className="play-care-note break-keep">돌봄은 기분만 올려요. {companionName}이(가) 자라는 건 영어 놀이를 할 때예요.</p>
