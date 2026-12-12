@@ -10,14 +10,15 @@ describe('museum', () => {
     expect(m.donated).toBe(0)
     expect(m.halls.every(h => !h.complete && h.plaque === null)).toBe(true)
   })
-  it('문턱 방식: 기억 수만큼 순서대로 채우고 낱말은 밝히지 않는다', () => {
+  it('문턱 방식: 기억 수만큼 순서대로 채우고 칸마다 전시실 낱말을 놓는다', () => {
     const m = buildMuseum(g(10))
     expect(m.mode).toBe('count')
     expect(m.donated).toBe(10)
     expect(m.halls[0].complete).toBe(true)
     expect(m.halls[0].plaque).toContain('동물관')
     expect(m.halls[1].filled).toBe(2)
-    expect(m.halls.flatMap(h => h.slots).every(s => s.word === null)).toBe(true)
+    expect(m.halls[0].slots.map(s => s.word)).toEqual([...MUSEUM_HALLS[0].words])
+    expect(m.halls.flatMap(h => h.slots).every(s => typeof s.word === 'string' && s.word.length > 0)).toBe(true)
   })
   it('기억 수가 전체를 넘어도 전체에서 멈춘다', () => {
     expect(buildMuseum(g(999)).donated).toBe(MUSEUM_TOTAL)

@@ -1,7 +1,8 @@
 // apps/web/src/lib/play-content/museum.ts
 // 낱말 박물관: 전시실마다 진열 칸이 있고, 아이가 실제로 기억하는 낱말(growth.words.known)로만 채워진다.
 // 낱말 목록(knownWords)이 주어지면 그 낱말만 해당 전시실에 놓고, 없으면 기억한 낱말 수를 전시실 순서대로 누적 문턱으로 나눈다.
-// 문턱 방식에서는 어떤 낱말인지 표시하지 않는다(숙달을 지어내지 않는다). 성장에 산입하지 않는다.
+// 칸마다 전시실이 정한 낱말이 있다. 문턱 방식은 채운 칸 수만 실제 기억 수에서 오고, 칸에는 그 칸의 낱말을 전시한다.
+// 채운 칸 수는 실제 기억 기록을 넘지 않는다(숙달을 지어내지 않는다). 성장에 산입하지 않는다.
 import { WORD_GROUPS } from './word-groups'
 import type { PlayGrowth } from './growth'
 
@@ -19,7 +20,8 @@ export const MUSEUM_HALLS = [
 ] as const satisfies readonly { id: string; name: string; words: readonly string[] }[]
 
 export type MuseumHallId = (typeof MUSEUM_HALLS)[number]['id']
-export interface MuseumSlot { id: string; filled: boolean; word: string | null }
+/** word: 이 칸이 전시하는 낱말(전시실 정의). 빈 칸은 화면에서 실루엣으로만 보인다. */
+export interface MuseumSlot { id: string; filled: boolean; word: string }
 export interface MuseumHall { id: MuseumHallId; name: string; slots: MuseumSlot[]; filled: number; complete: boolean; plaque: string | null }
 export interface Museum { halls: MuseumHall[]; donated: number; total: number; mode: 'words' | 'count' }
 
@@ -33,7 +35,7 @@ export function buildMuseum(growth: Pick<PlayGrowth, 'words'>, knownWords?: read
   const halls = MUSEUM_HALLS.map(hall => {
     const slots = hall.words.map((word, index): MuseumSlot => {
       const filled = set ? set.has(word) : offset + index < known
-      return { id: `${hall.id}:${index}`, filled, word: set && filled ? word : null }
+      return { id: `${hall.id}:${index}`, filled, word }
     })
     offset += hall.words.length
     const filled = slots.filter(slot => slot.filled).length
