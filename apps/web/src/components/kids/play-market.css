@@ -56,15 +56,13 @@
 .play-market-dream-body p { margin: 0; }
 .play-market-ring { width: 76px; height: 76px; flex: none; }
 .play-market-ring-fill { transition: stroke-dashoffset 0.9s cubic-bezier(0.3, 1.1, 0.5, 1); }
-.play-market-ledger h5 { margin: 0; font-size: 0.95rem; }
+.play-market-ledger h5 { margin: 0; font-size: 1rem; }
 .play-market-ledger-group { display: grid; gap: 6px; }
 .play-market-ledger-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .play-market-ledger-row { display: grid; grid-template-columns: minmax(5.5rem, 7rem) 1fr auto; align-items: center; gap: 8px; }
 .play-market-ledger-label { display: grid; line-height: 1.2; }
-.play-market-ledger-label small { font-size: 0.75rem; color: #8a7058; }
 .play-market-ledger-track { height: 12px; overflow: hidden; border-radius: 999px; background: #f4ead8; }
 .play-market-ledger-track i { display: block; height: 100%; transform-origin: left; background: #e0a526; transition: transform 0.8s cubic-bezier(0.3, 1.1, 0.5, 1); }
-.play-market-ledger-track i[data-tone='out'] { background: #c9785a; }
 
 /* 움직임 줄이기: 감사 인사·고리·막대도 페이드·짧은 전환으로 낮춘다 */
 @media (prefers-reduced-motion: reduce) {
@@ -81,3 +79,24 @@
 .play-market-hint { margin: 0; padding: 10px 12px; border-radius: 12px; border: 2px dashed #c9a77c; background: #fdf3df; color: #3b2a1c; font-size: 0.95rem; }
 .play-market-hint b { display: block; color: #8a5a3c; }
 .play-market-stall, .play-market-wish, .play-market-sell, .play-market-dream, .play-market-ledger { color: #3b2a1c; }
+
+/* 장부 두 칸: 들어온 금화(초록) · 쓴 금화(주황) — 글자 14px 이상, 막대는 칸 안에서만 비교 */
+.play-market-ledger-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.play-market-ledger-side { display: grid; align-content: start; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 2px solid; font-size: 0.95rem; }
+.play-market-ledger-side[data-tone='in'] { background: #eaf6ee; border-color: #7fbf98; }
+.play-market-ledger-side[data-tone='out'] { background: #fcefe6; border-color: #e0a684; }
+.play-market-ledger-side[data-tone='in'] h5 { color: #24613f; }
+.play-market-ledger-side[data-tone='out'] h5 { color: #8a3f1f; }
+.play-market-ledger-side[data-tone='in'] .play-market-ledger-track i { background: #3f8a6a; }
+.play-market-ledger-side[data-tone='out'] .play-market-ledger-track i { background: #c9653f; }
+.play-market-ledger-scope { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 0.875rem; color: #4a3626; }
+.play-market-ledger-row { grid-template-columns: minmax(5rem, 6.5rem) 1fr auto; font-size: 0.95rem; }
+.play-market-ledger-side .play-market-ledger-track { background: rgba(255, 255, 255, 0.85); }
+
+/* 추천 꿈 · 정하기 · 팔 것 만들기 한 줄 */
+.play-market-suggest { margin: 0; font-size: 0.95rem; color: #3b2a1c; }
+.play-market-suggest b { margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: #fdeccb; color: #8a5a3c; }
+.play-market-btn-main { margin-top: 6px; background: #3f8a6a; border-color: #3f8a6a; color: #fff; font-weight: 700; }
+.play-market-btn-main:hover { background: #33755a; }
+.play-market-make { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 12px; border-radius: 12px; background: #fff; color: #3b2a1c; }
+.play-market-make h4 { font-size: 1rem; }

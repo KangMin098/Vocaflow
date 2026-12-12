@@ -238,3 +238,29 @@ export function owlGreeting(hour: number): string {
   if (h >= 17 && h < 21) return '저녁 장터에 온 걸 환영해요. 노을빛 물건을 골라 봐요.'
   return '밤 부엉이 장터예요. 조용히 둘러봐요, 호-호.'
 }
+
+/**
+ * 장부 한 편(들어온 금화 또는 쓴 금화)의 한 기준(scope) 줄 — 막대는 그 편·그 기준 안의 최댓값으로만 잰다.
+ * 들어온 것과 쓴 것, 이번 주와 지금까지를 한 눈금에 섞지 않아 길이 비교가 잘못 읽히지 않는다.
+ */
+export function ledgerSide(ledger: CoinLedger, tone: 'in' | 'out', scope: LedgerScope): ScaledLine[] {
+  const lines = (tone === 'in' ? ledger.income : ledger.spend).filter(line => line.scope === scope)
+  const ratios = ledgerRatios(lines)
+  return lines.map((line, i) => ({ ...line, tone, ratio: ratios[i] }))
+}
+
+/** 장부 한 편의 합계(그 기준만) */
+export function ledgerSum(ledger: CoinLedger, tone: 'in' | 'out', scope: LedgerScope): number {
+  return (tone === 'in' ? ledger.income : ledger.spend).filter(line => line.scope === scope).reduce((sum, line) => sum + line.amount, 0)
+}
+
+/**
+ * 추천 꿈의 목표 — 아직 안 가진 물건 중 지금 금화로는 못 사는 가장 싼 것(같은 값이면 id 순, 결정적).
+ * 다 살 수 있으면 null.
+ */
+export function recommendDream(items: readonly DreamItem[], balance: number): DreamItem | null {
+  const have = Number.isFinite(balance) ? Math.max(0, Math.floor(balance)) : 0
+  const pool = items.filter(item => Number.isFinite(item.price) && item.price > have)
+    .sort((a, b) => a.price - b.price || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+  return pool[0] ?? null
+}

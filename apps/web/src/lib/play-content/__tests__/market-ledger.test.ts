@@ -86,3 +86,28 @@ describe('ledgerByScope · 찜 하나', () => {
     expect(cleanMarket({ wish: ['crown', 'hat'] }).wish).toBe('crown')
   })
 })
+
+describe('ledgerSide · recommendDream', () => {
+  it('scales income and spending separately within one scope', async () => {
+    const { ledgerSide, ledgerSum } = await import('../market')
+    const ledger = coinLedger(base, COIN_RULES)
+    expect(ledgerSide(ledger, 'in', 'total').map(line => [line.key, line.ratio])).toEqual([['words', 7 / 40], ['market', 1], ['events', 25 / 40]])
+    expect(ledgerSide(ledger, 'out', 'total').map(line => line.ratio)).toEqual([80 / 140, 1, 12 / 140])
+    expect(ledgerSide(ledger, 'out', 'week').every(line => line.tone === 'out')).toBe(true)
+    expect(ledgerSum(ledger, 'in', 'week')).toBe(16)
+    expect(ledgerSum(ledger, 'out', 'total')).toBe(232)
+  })
+  it('recommends the cheapest item the child cannot yet afford, deterministically', async () => {
+    const { recommendDream } = await import('../market')
+    const pool = [
+      { id: 'b', name: 'B', price: 50, kind: 'decor' as const },
+      { id: 'a', name: 'A', price: 50, kind: 'furniture' as const },
+      { id: 'c', name: 'C', price: 20, kind: 'decor' as const },
+      { id: 'd', name: 'D', price: 300, kind: 'furniture' as const },
+    ]
+    expect(recommendDream(pool, 30)?.id).toBe('a')
+    expect(recommendDream(pool, 50)?.id).toBe('d')
+    expect(recommendDream(pool, 300)).toBeNull()
+    expect(recommendDream(pool, Number.NaN)?.id).toBe('c')
+  })
+})
