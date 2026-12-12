@@ -62,16 +62,18 @@ export function ruleText(rule: Rule): string {
 
 export interface DecorationState { decoration: Decoration; unlocked: boolean; left: number }
 
-export function decorationStates(growth: PlayGrowth): DecorationState[] {
+/** granted: 도장 선물로 직접 고른 아이템(기록과 관계없이 열림) */
+export function decorationStates(growth: PlayGrowth, granted: readonly DecorationId[] = []): DecorationState[] {
   return DECORATIONS.map(decoration => {
     const now = progress(decoration.rule, growth)
-    return { decoration, unlocked: now >= decoration.rule.at, left: Math.max(0, decoration.rule.at - now) }
+    const gift = granted.includes(decoration.id)
+    return { decoration, unlocked: gift || now >= decoration.rule.at, left: gift ? 0 : Math.max(0, decoration.rule.at - now) }
   })
 }
 
 /** 저장된 장착 목록을 정리: 없는 id·잠긴 아이템·중복 제거, 최대 3개 */
-export function cleanEquipped(saved: readonly string[], growth: PlayGrowth): DecorationId[] {
-  const open = new Set(decorationStates(growth).filter(state => state.unlocked).map(state => state.decoration.id))
+export function cleanEquipped(saved: readonly string[], growth: PlayGrowth, granted: readonly DecorationId[] = []): DecorationId[] {
+  const open = new Set(decorationStates(growth, granted).filter(state => state.unlocked).map(state => state.decoration.id))
   return [...new Set(saved)].filter((id): id is DecorationId => open.has(id as DecorationId)).slice(0, MAX_EQUIPPED)
 }
 

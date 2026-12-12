@@ -1780,3 +1780,16 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 @media (prefers-reduced-motion: reduce) {
   .play-companion-wear[data-wear='head'], .play-companion-wear[data-wear='side'], .play-companion-wear[data-wear='back'] { animation: play-wear-breathe 3s ease-in-out infinite; }
 }
+
+/* 도장 선물 고르기 */
+.play-gift-pick { margin-top: 12px; padding: 12px; border-radius: 18px; background: color-mix(in srgb, #ffd23f 22%, #fff); box-shadow: inset 0 0 0 2px #ffd23f; }
+.play-gift-pick > p { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-weight: 700; }
+.play-gift-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.play-gift-options button { display: grid; justify-items: center; gap: 4px; min-height: 120px; padding: 10px; border: 0; border-radius: 16px; background: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15); transition: transform var(--dur-fast, 150ms) var(--ease, ease-out); }
+.play-gift-options button:hover { transform: translateY(-2px); }
+.play-gift-options button:focus-visible { outline: 3px solid #4fb3ff; outline-offset: 2px; }
+.play-gift-options button img { width: 64px; height: 64px; object-fit: contain; }
+.play-gift-options button[data-tier='3'], .play-gift-options button[data-tier='4'] { box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15), 0 0 14px #c77dff; }
+.play-gift-done { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 700; }
+.play-gift-done img { width: 36px; height: 36px; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .play-gift-options button:hover { transform: none; } }

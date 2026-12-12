@@ -51,7 +51,7 @@ export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGr
     <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} />
     <WeeklyBox growth={growth} childId={childId} />
     <DayStampBook growth={growth} childId={childId} />
-    <CompanionBook growth={growth} states={companions.states} active={companions.active} onPick={companions.pick} equipped={companions.equipped} onToggle={companions.toggle} />
+    <CompanionBook growth={growth} states={companions.states} active={companions.active} onPick={companions.pick} equipped={companions.equipped} onToggle={companions.toggle} childId={childId} />
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>
     <ul className="play-growth-branches">

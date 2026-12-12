@@ -4,17 +4,43 @@
 // 단계·해금은 실제 기록에서만 계산한다(lib/play-content/companions.ts · decorations.ts). 쓰다듬기·꾸미기는 성장에 산입하지 않는다.
 // 설계: docs/vocaflow-2.0/PLAY_GROWTH_EVENTS.md §4
 import { BookOpen, Check, Gift, Heart, Lock, Stamp } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { AGE_LABEL, COMPANIONS, companionState, type CompanionId, type CompanionState } from '@/lib/play-content/companions'
 import { cleanEquipped, DECORATIONS, decorationStates, MAX_EQUIPPED, ruleText, TIER_NAMES, toggleEquipped, type DecorationId } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
 import { dayStamps } from '@/lib/play-content/play-days'
+import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayBurst } from './PlayBurst'
 
 const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [decoration.id, decoration])) as Record<DecorationId, (typeof DECORATIONS)[number]>
+
+/** 도장 선물로 고른 아이템 — 기기 저장, 도감·장착·선물 칸이 같은 값을 본다 */
+const grantListeners = new Set<() => void>()
+const grantCache = new Map<string, { raw: string | null; list: DecorationId[] }>()
+const NO_GRANTS: DecorationId[] = []
+function readGranted(childId: string | undefined): DecorationId[] {
+  if (!childId) return NO_GRANTS
+  let raw: string | null = null
+  try { raw = localStorage.getItem(`everyen-play-gifts:${childId}`) } catch { /* 저장소 없음 */ }
+  const hit = grantCache.get(childId)
+  if (hit && hit.raw === raw) return hit.list
+  let list: DecorationId[] = []
+  try { list = cleanGranted(JSON.parse(raw ?? '[]')) } catch { /* 깨진 값 */ }
+  grantCache.set(childId, { raw, list })
+  return list
+}
+export function useGranted(childId: string | undefined): [DecorationId[], (id: DecorationId) => void] {
+  const list = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readGranted(childId), () => NO_GRANTS)
+  const grant = (id: DecorationId) => {
+    if (!childId || list.includes(id)) return
+    try { localStorage.setItem(`everyen-play-gifts:${childId}`, JSON.stringify([...list, id])) } catch { /* 저장소 없음 */ }
+    for (const listener of grantListeners) listener()
+  }
+  return [list, grant]
+}
 
 /** 꾸미기 아이템 3D 원화(/kids/decor-<id>.webp) — 등급이 높을수록 재질·빛이 화려하다 */
 export function DecorArt({ id }: { id: DecorationId }) {
@@ -32,7 +58,7 @@ export function useCompanions(growth: PlayGrowth, childId: string | undefined, l
     if (!childId) return
     try {
       setPicked((localStorage.getItem(`everyen-play-companion:${childId}`) as CompanionId | null) ?? null)
-      setEquipped(cleanEquipped(JSON.parse(localStorage.getItem(`everyen-play-decor:${childId}`) ?? '[]') as string[], growth))
+      setEquipped(cleanEquipped(JSON.parse(localStorage.getItem(`everyen-play-decor:${childId}`) ?? '[]') as string[], growth, readGranted(childId)))
     } catch { /* 저장소 없음 */ }
   }, [childId]) // eslint-disable-line react-hooks/exhaustive-deps
   const active = ready.find(state => state.companion.id === picked) ?? ready[0] ?? null
@@ -118,8 +144,9 @@ export function EvolveScene({ state, onDone }: { state: CompanionState; onDone: 
 }
 
 /** 동료 도감 + 고르기 + 훈련 현황 + 둥지 꾸미기 */
-export function CompanionBook({ growth, states, active, onPick, equipped, onToggle }: { growth: PlayGrowth; states: CompanionState[]; active: CompanionState | null; onPick: (id: CompanionId) => void; equipped: readonly DecorationId[]; onToggle: (id: DecorationId) => void }) {
-  const decor = decorationStates(growth)
+export function CompanionBook({ growth, states, active, onPick, equipped, onToggle, childId }: { growth: PlayGrowth; states: CompanionState[]; active: CompanionState | null; onPick: (id: CompanionId) => void; equipped: readonly DecorationId[]; onToggle: (id: DecorationId) => void; childId?: string }) {
+  const [granted] = useGranted(childId)
+  const decor = decorationStates(growth, granted)
   const open = decor.filter(state => state.unlocked).length
   const met = states.filter(state => state.stage > 0).length
   return <section className="play-companions" aria-labelledby="play-companions-title">
@@ -245,5 +272,27 @@ export function DayStampBook({ growth, childId }: { growth: PlayGrowth; childId?
     </ol>
     <p className="play-stamps-note break-keep">{next ? `「${next.name}」까지 ${left}일 — 쉬어도 줄지 않아요` : '모든 도장을 모았어요!'}</p>
     {stampTurn && <PlayBurst pieces={14} />}
+    <GiftPick growth={growth} childId={childId} />
   </section>
+}
+
+/** 도장 선물 고르기: 도장마다 곧 열릴 꾸미기 둘 중 하나를 직접 고른다(정해진 후보 · 뽑기 없음) */
+function GiftPick({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
+  const [granted, grant] = useGranted(childId)
+  const [last, setLast] = useState<DecorationId | null>(null)
+  const { pending, offer } = giftPick(growth, granted)
+  if (!childId) return null
+  if (pending === 0 || offer.length === 0) return last
+    ? <p className="play-gift-done break-keep" role="status"><DecorArt id={last} /> {DECORATIONS_BY_ID[last].name}을(를) 받았어요! 동료 꾸미기에서 써 보세요</p>
+    : null
+  return <div className="play-gift-pick" role="group" aria-labelledby="play-gift-pick-title">
+    <p id="play-gift-pick-title" className="break-keep"><Gift size={18} aria-hidden="true" /> 도장 선물 — 하나를 골라요{pending > 1 ? ` (${pending}개 남음)` : ''}</p>
+    <div className="play-gift-options">
+      {offer.map(id => <button key={id} type="button" data-tier={DECORATIONS_BY_ID[id].tier} onClick={() => { grant(id); setLast(id); sfx(`wear-${DECORATIONS_BY_ID[id].tier}`) }} aria-label={`${TIER_NAMES[DECORATIONS_BY_ID[id].tier]} 등급 ${DECORATIONS_BY_ID[id].name} 고르기`}>
+        <DecorArt id={id} />
+        <b className="break-keep">{DECORATIONS_BY_ID[id].name}</b>
+        <small className="break-keep">{TIER_NAMES[DECORATIONS_BY_ID[id].tier]}</small>
+      </button>)}
+    </div>
+  </div>
 }
