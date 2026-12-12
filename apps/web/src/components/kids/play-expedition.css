@@ -1,5 +1,7 @@
 /* apps/web/src/components/kids/play-expedition.css */
-.play-trip { display: grid; gap: 12px; padding: 16px; border-radius: 20px; background: #fffdf7; }
+.play-trip { display: grid; gap: 12px; padding: 16px; border-radius: 20px; background: #fffdf7; color: #2c2418; }
+:where(.play-trip) :where(p, h3) { color: #3a2e1c; }
+.play-trip-place strong { color: #2c2418; }
 .play-trip h3 { margin: 0; font-size: 1.15rem; }
 .play-trip h3 em { margin-left: 8px; font-style: normal; font-size: 0.9rem; color: #8a6d3b; }
 .play-trip p { margin: 0; }
@@ -31,7 +33,22 @@
   from { opacity: 0; transform: perspective(600px) rotateX(-90deg) translateY(-20px); }
   to { opacity: 1; transform: none; }
 }
+.play-trip-story { text-align: center; font-weight: 600; color: #4a3a20; }
+.play-trip-branch-flow { animation: play-trip-flow 1.2s linear infinite; }
+@keyframes play-trip-flow { to { stroke-dashoffset: -32; } }
+.play-trip-fork { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #fff3d6; }
+.play-trip-fork small { margin-left: 4px; font-weight: 400; color: #7a6a52; }
+.play-trip-fork-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.play-trip-fork-option { min-height: 44px; display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; border: 2px solid #e0a526; background: #fff; color: #2c2418; font: inherit; cursor: pointer; text-align: center; transition: transform var(--dur-base, 300ms) var(--ease, ease); }
+.play-trip-fork-option span { font-size: 0.85rem; color: #5c5040; }
+.play-trip-fork-option:hover { transform: translateY(-2px); }
+.play-trip-fork-option:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+.play-postcard-path { font-size: 1rem; margin-top: 4px; }
+.play-postcard-stickers { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: 4px 0 0; list-style: none; }
+.play-postcard-stickers li { padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: color-mix(in srgb, var(--trip-color) 18%, #fff); color: #4a3a20; }
 @media (prefers-reduced-motion: reduce) {
+  .play-trip-branch-flow { animation-duration: 4s; }
+  .play-trip-fork-option:hover { transform: none; }
   .play-trip-traveller { transition: opacity var(--dur-base, 300ms); }
   .play-trip-traveller > * { animation: none; }
   .play-trip-dots li[data-on] { transform: none; }

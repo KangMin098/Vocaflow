@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/expedition.test.ts
 import { describe, expect, it } from 'vitest'
 import type { PlayGrowth } from '../growth'
-import { cleanTrip, collectTrip, EMPTY_TRIP, PLACES, postcardFor, startTrip, TRIP_LENGTH, tripProgress } from '../expedition'
+import { chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACES, postcardFor, startTrip, storyLine, TRIP_LENGTH, tripProgress } from '../expedition'
 
 function growth(plays: number, playDays: number): PlayGrowth {
   const s = { total: 0, today: 0, week: 0 }
@@ -49,5 +49,45 @@ describe('expedition', () => {
   it('cleans stored values', () => {
     expect(cleanTrip(null)).toEqual(EMPTY_TRIP)
     expect(cleanTrip({ trip: { place: 'nowhere' }, album: [{ place: 'star-sky', en: 'a', ko: 'b' }, 3] })).toEqual({ trip: null, album: [{ place: 'star-sky', en: 'a', ko: 'b' }] })
+  })
+})
+
+describe('expedition crossroads', () => {
+  it('forks are deterministic per place and step, with two different paths', () => {
+    for (const place of PLACES) for (let step = 1; step <= TRIP_LENGTH; step++) {
+      const a = forkAt(place.id, step)
+      expect(forkAt(place.id, step)).toEqual(a)
+      expect(a[0].id).not.toBe(a[1].id)
+    }
+  })
+
+  it('asks a fork per progressed step and persists the choice through cleanTrip', () => {
+    let state = startTrip(EMPTY_TRIP, 'story-castle', 'lumi', 2, growth(0, 0))
+    expect(pendingFork(state.trip!, 0)).toBeNull()
+    expect(pendingFork(state.trip!, 2)).toBe(1)
+    state = chooseFork(state, 1, 1)
+    expect(chooseFork(state, 1, 0)).toBe(state)
+    expect(pendingFork(state.trip!, 2)).toBe(2)
+    const restored = cleanTrip(JSON.parse(JSON.stringify(state)))
+    expect(restored.trip?.choices?.[0]).toBe(1)
+    expect(cleanTrip({ trip: { place: 'star-sky', companionId: 'x', stage: 1, startDays: 0, startPlays: 0 }, album: [] }).trip?.choices).toBeUndefined()
+  })
+
+  it('no option is worse: same postcard and souvenir, one path line and one sticker per choice', () => {
+    const base = startTrip(EMPTY_TRIP, 'song-village', 'momo', 1, growth(0, 0))
+    const results = ([0, 1] as const).map(choice => collectTrip(chooseFork(base, 1, choice), growth(5, 0)).card!)
+    expect(results[0].en).toBe(results[1].en)
+    expect(results[0].souvenir).toBe(results[1].souvenir)
+    expect(results[0].stickers).toHaveLength(1)
+    expect(results[1].stickers).toHaveLength(1)
+    expect(results[0].pathEn).toBeTruthy()
+    expect(results[0].pathEn).not.toBe(results[1].pathEn)
+    expect(collectTrip(base, growth(5, 0)).card?.en).toBe(results[0].en)
+  })
+
+  it('tells a story line per step', () => {
+    expect(storyLine('word-forest', 0, '루미')).toContain('출발')
+    expect(storyLine('word-forest', TRIP_LENGTH, '루미')).toContain('도착')
+    expect(storyLine('word-forest', 2, '루미')).toBe(storyLine('word-forest', 2, '루미'))
   })
 })

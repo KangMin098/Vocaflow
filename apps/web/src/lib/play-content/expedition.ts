@@ -45,8 +45,89 @@ export const PLACES: readonly Place[] = [
     hard: [{ en: 'Everyone danced to a happy song.', ko: '모두 신나는 노래에 맞춰 춤췄어.' }, { en: 'I learned a new song with friends.', ko: '친구들과 새 노래를 배웠어.' }] },
 ]
 
-export interface Trip { place: PlaceId; companionId: string; stage: number; startDays: number; startPlays: number }
-export interface AlbumCard { place: PlaceId; companionId: string; souvenir: string; en: string; ko: string; n: number }
+/** 갈림길 선택 — 걸음(1~TRIP_LENGTH)마다 0 또는 1. 아직 고르지 않은 걸음은 null. */
+export type PathChoice = 0 | 1 | null
+export interface Trip { place: PlaceId; companionId: string; stage: number; startDays: number; startPlays: number; choices?: PathChoice[] }
+export interface AlbumCard {
+  place: PlaceId; companionId: string; souvenir: string; en: string; ko: string; n: number
+  /** 고른 길에서 덧붙은 한 문장(없으면 갈림길을 고르지 않은 여행) */
+  pathEn?: string; pathKo?: string
+  /** 고른 길 스티커(길 이름) */
+  stickers?: string[]
+}
+
+/** 갈림길에 나오는 길 — 어느 쪽도 손해가 없다(같은 엽서·같은 기념품 + 길마다 다른 한 문장·스티커). */
+export interface TrailPath { id: string; name: string; sticker: string; en: string; ko: string }
+export const TRAILS: readonly TrailPath[] = [
+  { id: 'brook', name: '반짝이는 개울', sticker: '물방울 스티커', en: 'The water was cold and shiny.', ko: '물이 차갑고 반짝였어.' },
+  { id: 'hill', name: '바람 부는 언덕', sticker: '바람개비 스티커', en: 'The wind blew my hair.', ko: '바람이 내 머리카락을 날렸어.' },
+  { id: 'bridge', name: '흔들 다리', sticker: '다리 스티커', en: 'I walked across a long bridge.', ko: '긴 다리를 건너갔어.' },
+  { id: 'meadow', name: '꽃 핀 들판', sticker: '꽃 스티커', en: 'I smelled pretty flowers.', ko: '예쁜 꽃 냄새를 맡았어.' },
+  { id: 'cave', name: '반딧불 동굴', sticker: '반딧불 스티커', en: 'Little lights danced in the cave.', ko: '동굴에서 작은 불빛들이 춤췄어.' },
+  { id: 'lake', name: '거울 호수', sticker: '오리 스티커', en: 'A duck said hello to me.', ko: '오리가 나에게 인사했어.' },
+  { id: 'orchard', name: '사과 과수원', sticker: '사과 스티커', en: 'I picked a red apple.', ko: '빨간 사과를 하나 땄어.' },
+  { id: 'rainbow', name: '무지개 길', sticker: '무지개 스티커', en: 'I saw a rainbow after the rain.', ko: '비가 온 뒤 무지개를 봤어.' },
+]
+
+/** 작은 결정적 해시 — 같은 곳·같은 걸음이면 늘 같은 값 */
+function seed(text: string): number {
+  let h = 7
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) >>> 0
+  return h
+}
+
+/** 이 곳·이 걸음(1~TRIP_LENGTH)의 갈림길 두 갈래 — 결정적이고 서로 다르다. */
+export function forkAt(place: PlaceId, step: number): [TrailPath, TrailPath] {
+  const h = seed(`${place}:${step}`)
+  const a = h % TRAILS.length
+  const b = (a + 1 + ((h >>> 8) % (TRAILS.length - 1))) % TRAILS.length
+  return [TRAILS[a], TRAILS[b]]
+}
+
+/** 지금 골라야 할 갈림길 걸음(1~progress 중 아직 안 고른 첫 걸음), 없으면 null */
+export function pendingFork(trip: Trip, progress: number): number | null {
+  for (let step = 1; step <= Math.min(progress, TRIP_LENGTH); step++) {
+    const choice = trip.choices?.[step - 1]
+    if (choice !== 0 && choice !== 1) return step
+  }
+  return null
+}
+
+/** 길 고르기 — 이미 고른 걸음은 바꾸지 않는다. 고르지 않아도 여행은 그대로 돌아온다(잃는 것 없음). */
+export function chooseFork(state: TripState, step: number, choice: 0 | 1): TripState {
+  const trip = state.trip
+  if (!trip || !Number.isInteger(step) || step < 1 || step > TRIP_LENGTH || (choice !== 0 && choice !== 1)) return state
+  const choices: PathChoice[] = Array.from({ length: TRIP_LENGTH }, (_, i) => trip.choices?.[i] ?? null)
+  if (choices[step - 1] !== null) return state
+  choices[step - 1] = choice
+  return { ...state, trip: { ...trip, choices } }
+}
+
+/** 고른 길 목록(걸음 순) */
+export function chosenTrails(trip: Trip): TrailPath[] {
+  const out: TrailPath[] = []
+  ;(trip.choices ?? []).forEach((choice, i) => { if (choice === 0 || choice === 1) out.push(forkAt(trip.place, i + 1)[choice]) })
+  return out
+}
+
+const STORY: readonly ((who: string, place: string) => string)[] = [
+  (who, place) => `${who}이(가) 가방을 메고 ${place}(으)로 출발했어요`,
+  (who) => `${who}이(가) 다리를 건넜어요`,
+  (who) => `${who}이(가) 나무 그늘에서 쉬며 물을 마셨어요`,
+  (who) => `${who}이(가) 길에서 새 친구를 만났어요`,
+  (who, place) => `${who}이(가) 저 멀리 ${place}을(를) 보았어요`,
+  (who, place) => `${who}이(가) ${place}에 도착했어요`,
+]
+
+/** 걸음(0~TRIP_LENGTH)마다 짧은 이야기 한 줄 — 곳과 걸음으로 결정적으로 고른다. */
+export function storyLine(place: PlaceId, step: number, who: string): string {
+  const s = Math.max(0, Math.min(TRIP_LENGTH, Math.floor(step)))
+  const name = placeOf(place).name
+  if (s === 0) return STORY[0](who, name)
+  if (s >= TRIP_LENGTH) return STORY[STORY.length - 1](who, name)
+  const middle = STORY.slice(1, -1)
+  return middle[(seed(place) + s) % middle.length](who, name)
+}
 export interface TripState { trip: Trip | null; album: AlbumCard[] }
 
 export const EMPTY_TRIP: TripState = { trip: null, album: [] }
@@ -86,7 +167,10 @@ export function collectTrip(state: TripState, growth: PlayGrowth): { state: Trip
   if (!trip || !tripDone(trip, growth)) return { state, card: null }
   const visits = state.album.filter(card => card.place === trip.place).length
   const postcard = postcardFor(trip, visits)
+  const trails = chosenTrails(trip)
+  const last = trails[trails.length - 1]
   const card: AlbumCard = { place: trip.place, companionId: trip.companionId, souvenir: placeOf(trip.place).souvenir, en: postcard.en, ko: postcard.ko, n: state.album.length + 1 }
+  if (last) { card.pathEn = last.en; card.pathKo = last.ko; card.stickers = trails.map(trail => trail.sticker) }
   return { state: { trip: null, album: [...state.album, card] }, card }
 }
 
@@ -98,11 +182,19 @@ export function cleanTrip(raw: unknown): TripState {
   const t = value.trip as Partial<Trip> | null | undefined
   const trip: Trip | null = t && typeof t === 'object' && ids.has(String(t.place)) && typeof t.companionId === 'string'
     && Number.isFinite(t.stage) && Number.isFinite(t.startDays) && Number.isFinite(t.startPlays)
-    ? { place: t.place as PlaceId, companionId: t.companionId, stage: Number(t.stage), startDays: Number(t.startDays), startPlays: Number(t.startPlays) }
+    ? { place: t.place as PlaceId, companionId: t.companionId, stage: Number(t.stage), startDays: Number(t.startDays), startPlays: Number(t.startPlays),
+      ...(Array.isArray(t.choices) ? { choices: Array.from({ length: TRIP_LENGTH }, (_, i) => { const c = (t.choices as unknown[])[i]; return c === 0 || c === 1 ? c : null }) } : {}) }
     : null
   const album = Array.isArray(value.album)
     ? value.album.filter((card): card is AlbumCard => !!card && typeof card === 'object'
       && ids.has(String((card as AlbumCard).place)) && typeof (card as AlbumCard).en === 'string' && typeof (card as AlbumCard).ko === 'string')
+      .map(card => {
+        const { pathEn, pathKo, stickers, ...rest } = card
+        const out: AlbumCard = { ...rest }
+        if (typeof pathEn === 'string' && typeof pathKo === 'string') { out.pathEn = pathEn; out.pathKo = pathKo }
+        if (Array.isArray(stickers)) { const list = stickers.filter((x): x is string => typeof x === 'string'); if (list.length) out.stickers = list }
+        return out
+      })
     : []
   return { trip, album }
 }
