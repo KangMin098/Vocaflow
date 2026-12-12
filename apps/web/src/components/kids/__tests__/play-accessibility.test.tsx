@@ -12,7 +12,23 @@ vi.mock('@/hooks/useReduceMotion', () => ({ useReduceMotion: () => mocks.osReduc
 let host: HTMLDivElement, root: Root
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 beforeEach(() => { vi.restoreAllMocks(); mocks.track.mockClear(); mocks.osReduced = false; localStorage.clear(); document.documentElement.removeAttribute('data-reduced-motion'); host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
-afterEach(async () => { await act(async () => root.unmount()); host.remove(); vi.restoreAllMocks(); localStorage.clear(); document.documentElement.removeAttribute('data-reduced-motion') })
+afterEach(async () => { await act(async () => root.unmount()); host.remove(); vi.restoreAllMocks(); localStorage.clear(); document.documentElement.removeAttribute('data-reduced-motion'); delete (window as unknown as SpeechWindow).webkitSpeechRecognition })
+type SpeechWindow = { webkitSpeechRecognition?: unknown }
+/** 기기 안 인식을 아는 인식기 흉내 — available()/install() 은 정적, processLocally 는 프로토타입 속성 */
+function fakeRecognition(initial: string, opts: { install?: boolean } = {}) {
+  const state = { status: initial, installs: [] as unknown[], made: 0, finish: null as null | ((value: unknown) => void), fail: null as null | ((error: unknown) => void) }
+  class Fake {
+    static available() { return Promise.resolve(state.status) }
+    get processLocally() { return true }
+    set processLocally(_on: boolean) { /* 흉내 */ }
+    constructor() { state.made += 1 }
+    start() {} stop() {} abort() {}
+  }
+  if (opts.install !== false) Object.assign(Fake, { install: (options: unknown) => { state.installs.push(options); return new Promise((resolve, reject) => { state.finish = resolve; state.fail = reject }) } })
+  ;(window as unknown as SpeechWindow).webkitSpeechRecognition = Fake
+  return state
+}
+const voiceNote = () => host.querySelector('[data-voice-on-device]')
 async function render(key = 'mount') { await act(async () => root.render(<PlayAccessibilityProvider key={key}><PlayAccessibilitySettings /><div lang="en">S · sun · moon</div></PlayAccessibilityProvider>)) }
 function button(text: string) { return [...host.querySelectorAll<HTMLButtonElement>('button')].find(item => item.textContent?.includes(text))! }
 async function click(text: string) { await act(async () => button(text).click()) }
@@ -73,10 +89,71 @@ describe('Play guardian device accessibility', () => {
     const talk = (label: string) => [...host.querySelectorAll<HTMLButtonElement>('[aria-label="말로 부르기 선택"] button')].find(item => item.textContent === label)!
     expect(talk('끄기').getAttribute('aria-pressed')).toBe('true')
     expect(localStorage.getItem('everyen-play-voice-commands')).toBeNull()
-    expect(host.textContent).toContain('브라우저 회사 서버')
+    expect(host.textContent).toContain('이 기기 안에서만')
+    expect(host.textContent).not.toContain('브라우저 회사 서버')
+    // 이 시험 환경에는 기기 안 인식(SpeechRecognition.available)이 없다 — 보호자에게 못 쓰는 이유를 한 줄로 알린다.
+    expect(host.querySelector('[data-voice-on-device=unavailable]')?.textContent).toContain('기기 안에서 처리하지 못해')
     await act(async () => talk('켜기').click())
     expect(localStorage.getItem('everyen-play-voice-commands')).toBe('on')
     await render('reopen'); expect(talk('켜기').getAttribute('aria-pressed')).toBe('true')
     await act(async () => talk('끄기').click()); expect(localStorage.getItem('everyen-play-voice-commands')).toBe('off')
+  })
+  it('shows the on-device state the browser reports, without offering a download when the pack is ready or arriving', async () => {
+    fakeRecognition('available'); await render()
+    expect(voiceNote()?.getAttribute('data-voice-on-device')).toBe('available')
+    expect(voiceNote()?.textContent).toBe('이 기기 안에서 인식해요.')
+    expect(host.textContent).not.toContain('받았어요')
+    expect(button('받기')).toBeUndefined()
+    fakeRecognition('downloading'); await render('downloading')
+    expect(voiceNote()?.getAttribute('data-voice-on-device')).toBe('downloading')
+    expect(voiceNote()?.textContent).toContain('받는 중이에요')
+    expect(button('받기')).toBeUndefined()
+  })
+  it('lets a guardian download the English pack from a click and claims success only after the browser confirms it', async () => {
+    const speech = fakeRecognition('downloadable'); await render()
+    expect(voiceNote()?.getAttribute('data-voice-on-device')).toBe('downloadable')
+    expect(voiceNote()?.textContent).toContain('약 60MB')
+    expect(host.querySelector('[data-voice-on-device=unavailable]')).toBeNull()
+    await act(async () => {
+      button('받기').click()
+      // 클릭 처리 안에서 곧바로 install 을 불러야 브라우저가 내려받기를 허락한다
+      expect(speech.installs).toEqual([{ langs: ['en-US'], processLocally: true }])
+    })
+    expect(button('받는 중').disabled).toBe(true)
+    expect(host.textContent).toContain('받고 있어요')
+    expect(host.textContent).not.toContain('받았어요')
+    speech.status = 'available'
+    await act(async () => speech.finish?.(true))
+    expect(voiceNote()?.getAttribute('data-voice-on-device')).toBe('available')
+    expect(voiceNote()?.getAttribute('role')).toBe('status')
+    expect(voiceNote()?.textContent).toContain('받았어요')
+    expect(host.querySelector('[data-voice-pack=failed]')).toBeNull()
+    // 마이크(인식기)는 만들지 않는다
+    expect(speech.made).toBe(0)
+  })
+  it('never claims success when the download fails, is refused, or does not leave the pack available', async () => {
+    const speech = fakeRecognition('downloadable'); await render()
+    await act(async () => button('받기').click())
+    await act(async () => speech.finish?.(false))
+    expect(host.textContent).not.toContain('받았어요')
+    expect(host.querySelector('[data-voice-pack=failed]')?.getAttribute('role')).toBe('alert')
+    expect(button('받기').disabled).toBe(false)
+    await act(async () => button('받기').click())
+    await act(async () => speech.fail?.(new DOMException('no gesture', 'NotAllowedError')))
+    expect(host.textContent).not.toContain('받았어요')
+    expect(host.querySelector('[data-voice-pack=failed]')).not.toBeNull()
+    // 브라우저가 true 라고 해도 다시 확인한 상태가 'available' 이 아니면 받았다고 말하지 않는다
+    await act(async () => button('받기').click())
+    await act(async () => speech.finish?.(true))
+    expect(host.textContent).not.toContain('받았어요')
+    expect(host.querySelector('[data-voice-pack=failed]')).not.toBeNull()
+    expect(speech.installs).toHaveLength(3)
+  })
+  it('offers no download button when the browser cannot install language packs', async () => {
+    const speech = fakeRecognition('downloadable', { install: false }); await render()
+    expect(voiceNote()?.getAttribute('data-voice-on-device')).toBe('downloadable')
+    expect(voiceNote()?.textContent).toContain('아직 없어')
+    expect(button('받기')).toBeUndefined()
+    expect(speech.installs).toHaveLength(0)
   })
 })

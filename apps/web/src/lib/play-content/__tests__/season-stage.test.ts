@@ -47,7 +47,7 @@ describe('시즌 시작 스냅샷 — 주 기록 저장소에 아이별로, 한 
   it('learnedWords 가 있을 때만 열린 시즌마다 만든다(누적 낱말 · 누적 놀이 · 주 · 앞 4주 평균)', () => {
     expect(nextSeasonStarts({}, growth(), {}, NOW)).toEqual({})
     const start = nextSeasonStarts({}, growth({ learnedWords: ['Moon', 'moon', 'star'] }, 30), {}, NOW)
-    expect(start).toEqual({ [WINTER_KEY]: { learned: 2, plays: 30, week: winterCal.week, avg: 0 } })
+    expect(start).toEqual({ [WINTER_KEY]: { learned: 2, plays: 30, week: winterCal.week, avg: 0, words: ['moon', 'star'] } })
     // 다시 봐도(낱말이 늘어도) 바꾸지 않는다 — 같은 객체
     expect(nextSeasonStarts(start, growth({ learnedWords: words(9) }, 80), {}, NOW)).toBe(start)
   })

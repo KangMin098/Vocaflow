@@ -11,21 +11,23 @@
 // 축제 주간(시즌 마지막 주)에는 시즌 회고로 붙인 스티커 · 모은 도장 · 공연 등급 · 새로 기억한 낱말 수를 돌아본다.
 // 단 문턱은 그 주 앞 4주 실제 평균에 맞춰 오른다(기본값 아래로 내려가지 않고 상한이 있다). 시즌 낱말을 기억하면 낱말마다 스티커 한 장,
 // 축제 주간(시즌 마지막 주) 4단은 도장과 함께 시즌 낱말 챈트를 연다. 지난 시즌 기록은 요약 누계로 접는다(허브 동기화 상한).
+// 「받기」를 누르면 보상 그림이 카드 머리의 보관함(지갑 · 옷장 · 도장 · 스티커 앨범)으로 날아가 닿는 순간 숫자가 오른다(움직임 줄이기는 페이드).
 // 시각은 now 로 주입한다(없으면 처음 그릴 때 한 번 읽는다).
 import {
   Anchor, Apple, Backpack, Bell, Bird, BookOpen, Candy, CandyCane, Carrot, Cat, Check, Cherry, CloudRain, CloudSnow, Coffee, Cookie, Drama, Drum, Egg, Feather, Fish, Flower, Flower2,
-  Ghost, Gift, Glasses, Grape, Headphones, House, IceCreamCone, Leaf, Lock, Moon, MoonStar, MountainSnow, Music2, Nut, Pencil, Popsicle, Rabbit, Rainbow, RotateCcw, Sailboat, Scroll, Shell, Shrimp,
+  Ghost, Gift, Glasses, Grape, Headphones, House, IceCreamCone, Leaf, Lock, Moon, MoonStar, MountainSnow, Music2, Nut, Pencil, Popsicle, Rabbit, Rainbow, RotateCcw, Sailboat, Scroll, Shell, Shirt, Shrimp,
   Snowflake, Sparkles, Sprout, Squirrel, Stamp, Star, Sticker, Store, Sun, Sunrise, Tent, TreeDeciduous, TreePalm, TreePine, Trophy, Turtle, Umbrella, Volume2, Waves, Wheat, Wind,
   type LucideIcon,
 } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
 import { chantLyric } from '@/lib/play-content/chant-lines'
 import { DECORATIONS, decorationStates, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import {
   activeEvents, cleanSeasonStarts, cleanShopLog, cleanStageLog, cleanStickerLog, cleanWeekLog, eventDaysLeft, foldEventStore, foldShopLog, foldStageLog, foldStickerLog, nextSeasonStarts, nextTierGap, nextWeekLog,
   practiceChoices, rewardLabel, SEASON_STICKERS, seasonView, STAGE_NAMES,
-  seasonWordRecord, seasonWordsForWeek, STAMP_NAME, STAMP_VALUE, stampShop, stickerTotal, tierPhases,
+  seasonWordRecord, seasonWordsForWeek, STAMP_NAME, STAMP_VALUE, stampShop, stampValue, stickerTotal, tierPhases,
   type SeasonChant, type SeasonEvent, type SeasonEventId, type SeasonStage, type SeasonStarts, type SeasonSticker, type SeasonWeekView, type StageTierState, type SeasonWordHarvest, type ShopOffer, type StampShop, type StickerAlbum, type StickerIcon, type TrackReward,
   type TrackTierState, type WeekLog,
 } from '@/lib/play-content/seasons'
@@ -35,7 +37,8 @@ import { speakEnglish } from '@/lib/play-content/speak'
 import { PLAY_WORDS } from '@/lib/play-content/words'
 import type { KidsWord } from './contracts'
 import { KidsFigure } from './KidsFigure'
-import { CoinMark, DecorArt, useGranted, useTrackClaims } from './PlayCompanions'
+import { CoinMark, DecorArt, useGranted, useTrackClaims, useWallet } from './PlayCompanions'
+import { HUB_WALLET_SELECTOR, useHubWallet } from './HubWalletContext'
 import { ChantSingAlong } from './PlayChantLibrary'
 import { usePlayRecall } from './PlayRecall'
 import { useKidsAudio } from './useKidsAudio'
@@ -49,6 +52,7 @@ const USE_WHERE: Record<DecorPlace, string> = { wear: '동료 꾸미기에서 �
 /**
  * 이 기기에 남기는 시즌 기록(everyen-play-event-weeks:<아이>): 주별 실제 기록(지난 주 미수령 단을 시즌 안에서 지키는 데만 쓴다)과
  * 시즌 시작 스냅샷(`start:<이벤트>:<해>` — 그 시즌에 새로 기억한 낱말을 세는 기준 · 한 번 정하면 바꾸지 않는다).
+ * 스냅샷은 그때 이미 기억하던 낱말 목록이라, 두 패드가 따로 만들어도 허브 동기화가 합집합으로 합쳐 같은 수·등급을 본다.
  */
 function useSeasonLog(childId: string | undefined, growth: PlayGrowth, now: Date): { log: WeekLog; starts: SeasonStarts } {
   const [raw, setRaw] = useState('{}')
@@ -187,6 +191,111 @@ function RewardArt({ event, reward }: { event: SeasonEvent; reward: TrackReward 
   </span>
 }
 
+/**
+ * 받는 순간 손맛: 「받기」를 누르면 보상 그림이 그 칸에서 튀어나와 이벤트 카드 머리의 보관함(지갑 · 옷장 · 도장 수 · 스티커 앨범)으로 날아가고,
+ * 닿는 순간 보관함 숫자가 오른다(날아가는 동안은 받기 전 숫자를 보인다). 움직임 줄이기에서는 이동 없이 보관함 자리에서 페이드만.
+ * 기록은 누른 순간 이미 저장된다 — 연출은 보이는 숫자만 잠깐 늦춘다(금화·도장을 줄이거나 바꾸지 않는다).
+ * 성장 허브 안(useHubWallet)에서는 카드에 지갑 칸이 없다 — 금화는 허브 머리 지갑(HUB_WALLET_SELECTOR)으로 날아가고(dest 'hub' · 화면 좌표),
+ * 그 지갑을 찾지 못하면 받은 칸 자리에서 페이드만 한다. 「+N」은 허브 지갑 옆(못 찾으면 비행이 끝난 자리)에 잠깐 뜬다.
+ */
+type VaultId = 'wallet' | 'wardrobe' | 'stamp' | 'album'
+type FlightDest = 'card' | 'hub'
+interface Point { x: number; y: number }
+interface RewardFlightState { id: number; eventId: SeasonEventId; key: string; reward: TrackReward; to: VaultId; delta: number; motion: 'fly' | 'fade'; dest: FlightDest }
+interface VaultBump { id: number; eventId: SeasonEventId; to: VaultId; delta: number; dest: FlightDest; at: Point | null }
+/** 날아가는 시간(ms) — CSS 의 play-st-fly 와 같다. 애니메이션 끝 신호가 오지 않아도 이 시간 + 여유 뒤에 닿는다 */
+const FLY_MS = 720
+const LAND_FALLBACK_MS = FLY_MS + 380
+/** 닿은 보관함이 튀고 「+N」이 떠 있는 시간(ms) — CSS play-st-plus 와 같다 */
+const BUMP_MS = 1100
+
+function vaultOf(reward: TrackReward): VaultId {
+  if (reward.kind === 'coins') return 'wallet'
+  if (reward.kind === 'decor') return 'wardrobe'
+  if (reward.kind === 'sticker') return 'album'
+  return 'stamp'
+}
+
+function prefersReducedMotion(): boolean {
+  try { return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
+}
+
+/** 보관함 칸의 보이는 숫자: 그 보관함으로 날아가는 중이면 받기 전 숫자 */
+function shownCount(count: number, vault: VaultId, eventId: SeasonEventId, flight: RewardFlightState | null): number {
+  return flight && flight.eventId === eventId && flight.to === vault ? Math.max(0, count - flight.delta) : count
+}
+
+/** 보관함 칸 속성: 날아오는 중(data-incoming) · 막 닿음(data-bump — 숫자가 톡 오른다) */
+function vaultAttrs(vault: VaultId, eventId: SeasonEventId, flight: RewardFlightState | null, bump: VaultBump | null) {
+  return {
+    'data-vault': vault,
+    'data-incoming': (flight && flight.eventId === eventId && flight.to === vault) || undefined,
+    'data-bump': (bump && bump.eventId === eventId && bump.to === vault) || undefined,
+  }
+}
+
+/** 닿은 보관함 옆에 잠깐 떠오르는 「+N」(같은 수는 role=status 안내 문구에 이미 있어 읽지 않는다) */
+function VaultPlus({ vault, eventId, bump }: { vault: VaultId; eventId: SeasonEventId; bump: VaultBump | null }) {
+  if (!bump || bump.eventId !== eventId || bump.to !== vault || bump.delta <= 0) return null
+  return <em key={bump.id} className="play-st-plus" aria-hidden="true">+{bump.delta}</em>
+}
+
+/** 허브 쪽 금화의 「+N」: 허브 머리 지갑 오른쪽 위(못 찾으면 비행이 끝난 자리)에 화면 좌표로 잠깐 띄운다 — 스스로 스크롤하는 패널 밖이라 문서 맨 위 층에 그린다 */
+function HubPlus({ bump }: { bump: VaultBump }) {
+  const [at, setAt] = useState<Point | null>(null)
+  useLayoutEffect(() => {
+    const hub = document.querySelector(HUB_WALLET_SELECTOR)?.getBoundingClientRect()
+    setAt(hub ? { x: hub.right, y: hub.top } : bump.at)
+  }, [bump])
+  if (!at || bump.delta <= 0) return null
+  return createPortal(<em className="play-st-plus" data-dest="hub" aria-hidden="true"
+    style={{ '--plus-x': `${Math.round(at.x)}px`, '--plus-y': `${Math.round(at.y)}px` } as CSSProperties}>+{bump.delta}</em>, document.body)
+}
+
+/**
+ * 날아가는 보상 그림: 카드 안에서 받은 칸의 그림 자리(data-reward-key)에서 보관함 칸(data-vault)까지.
+ * 자리는 그리기 직전(useLayoutEffect)에 재서 CSS 변수로 넘긴다 — 시각·무작위 없음.
+ */
+function RewardFlight({ flight, event, onLand, onAim }: { flight: RewardFlightState; event: SeasonEvent; onLand: (id: number) => void; onAim: (id: number, at: Point) => void }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  // 허브로 날 때 그림은 문서 맨 위 층에 있으므로, 카드는 카드 안에 남긴 표식(anchor)으로 찾는다
+  const anchor = useRef<HTMLSpanElement>(null)
+  const hub = flight.dest === 'hub'
+  useLayoutEffect(() => {
+    const self = ref.current
+    const card = (hub ? anchor.current : self)?.closest('.play-st-event')
+    if (!self || !card) return
+    // 카드 안 비행은 카드 기준 좌표, 허브 비행은 화면(fixed) 좌표
+    const box = hub ? { left: 0, top: 0 } : card.getBoundingClientRect()
+    const source = [...card.querySelectorAll('[data-reward-key]')].find(node => node.getAttribute('data-reward-key') === flight.key)
+    const from = (source?.querySelector('.play-st-node') ?? source)?.getBoundingClientRect() ?? null
+    const target = (hub ? document.querySelector(HUB_WALLET_SELECTOR) : card.querySelector(`[data-vault="${flight.to}"]`))?.getBoundingClientRect() ?? null
+    const center = (rect: DOMRect | null) => (rect ? { x: rect.left - box.left + rect.width / 2, y: rect.top - box.top + rect.height / 2 } : null)
+    // 도착 칸이 없으면(허브 안인데 허브 지갑을 못 찾음) 받은 칸 자리에서 페이드
+    const end = center(target) ?? center(from)
+    const start = flight.motion === 'fade' ? end : center(from) ?? end
+    if (!start) return
+    if (end) onAim(flight.id, { x: end.x + box.left, y: end.y + box.top })
+    self.style.setProperty('--fly-x', `${Math.round(start.x)}px`)
+    self.style.setProperty('--fly-y', `${Math.round(start.y)}px`)
+    self.style.setProperty('--fly-dx', `${end ? Math.round(end.x - start.x) : 0}px`)
+    self.style.setProperty('--fly-dy', `${end ? Math.round(end.y - start.y) : 0}px`)
+  }, [flight, hub, onAim])
+  useEffect(() => {
+    const timer = setTimeout(() => onLand(flight.id), LAND_FALLBACK_MS)
+    return () => clearTimeout(timer)
+  }, [flight.id, onLand])
+  const art = <span ref={ref} className="play-st-fly" data-to={flight.to} data-motion={flight.motion} data-dest={flight.dest} aria-hidden="true"
+    onAnimationEnd={eventArg => { if (eventArg.target === eventArg.currentTarget) onLand(flight.id) }}>
+    <RewardArt event={event} reward={flight.reward} />
+  </span>
+  if (!hub) return art
+  return <>
+    <span ref={anchor} className="play-st-fly-anchor" hidden />
+    {createPortal(art, document.body)}
+  </>
+}
+
 /** 계절·명절 이벤트: 주간 보상 길 + 도장 교환소 + 시즌 영어 미션 */
 export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; childId?: string; now?: Date }) {
   const [owned, grantEvent] = useGranted(childId, 'events')
@@ -203,8 +312,47 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
   const [justGot, setJustGot] = useState<string | null>(null)
   const [note, setNote] = useState<string | null>(null)
   const unlocked = useMemo(() => decorationStates(growth, [...gifts, ...owned, ...bought]).filter(state => state.unlocked).map(state => state.decoration.id), [growth, gifts, owned, bought])
+  const wallet = useWallet(growth, childId)
+  // 성장 허브 안이면 허브 머리 지갑이 금화를 보인다 — 카드 보관함에는 지갑 칸을 두지 않는다
+  const hubWallet = useHubWallet()
+  const [flight, setFlight] = useState<RewardFlightState | null>(null)
+  /** 비행 도착 자리(화면 좌표) — 허브 지갑을 못 찾았을 때 「+N」을 띄울 자리 */
+  const aimRef = useRef<{ id: number; at: Point } | null>(null)
+  const aim = useCallback((id: number, at: Point) => { aimRef.current = { id, at } }, [])
+  const [bump, setBump] = useState<VaultBump | null>(null)
+  const flightRef = useRef<RewardFlightState | null>(null)
+  const flightSeq = useRef(0)
+  /** 날던 보상이 보관함에 닿았다 — 숫자를 올리고 보관함을 톡 튀긴다(같은 비행은 한 번만) */
+  const land = useCallback((id: number) => {
+    const current = flightRef.current
+    if (!current || current.id !== id) return
+    flightRef.current = null
+    setFlight(null)
+    const at = aimRef.current && aimRef.current.id === current.id ? aimRef.current.at : null
+    setBump({ id: current.id, eventId: current.eventId, to: current.to, delta: current.delta, dest: current.dest, at })
+  }, [])
+  // 보관함의 톡 튀기·「+N」은 잠깐만(다음에 같은 칸으로 와도 다시 튄다)
+  useEffect(() => {
+    if (!bump) return
+    const timer = setTimeout(() => setBump(current => (current && current.id === bump.id ? null : current)), BUMP_MS)
+    return () => clearTimeout(timer)
+  }, [bump])
   const events = activeEvents(growth, owned, today)
   if (!childId || events.length === 0) return null
+  /** 받은 보상을 보관함으로 날린다 — 앞서 날던 것은 바로 닿게 한다 */
+  const launch = (event: SeasonEvent, key: string, reward: TrackReward) => {
+    const to = vaultOf(reward)
+    const delta = reward.kind === 'coins' ? reward.amount : reward.kind === 'decor' ? (owned.includes(reward.id) ? 0 : 1) : reward.kind === 'sticker' ? 1 : stampValue(reward)
+    if (flightRef.current) land(flightRef.current.id)
+    flightSeq.current += 1
+    // 허브 안의 금화: 허브 지갑으로 날린다 — 그 지갑을 못 찾으면 카드 안 받은 칸 자리에서 페이드
+    const toHub = to === 'wallet' && hubWallet
+    const hubNode = toHub ? document.querySelector(HUB_WALLET_SELECTOR) : null
+    const motion = prefersReducedMotion() || (toHub && !hubNode) ? 'fade' : 'fly'
+    const next: RewardFlightState = { id: flightSeq.current, eventId: event.id, key, reward, to, delta, motion, dest: hubNode ? 'hub' : 'card' }
+    flightRef.current = next
+    setFlight(next)
+  }
   const take = (event: SeasonEvent, key: string, reward: TrackReward) => {
     const sticker = reward.kind === 'sticker' && reward.index !== null ? SEASON_STICKERS[event.id][reward.index] : null
     // 스티커는 스티커 기록에만 남긴다(금화 기록 track 키를 만들지 않는다 — 그 단 금화는 없다)
@@ -215,11 +363,13 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
       : reward.kind === 'stamp' && reward.chant ? '축제 주간 선물! 도장과 함께 시즌 낱말 챈트가 열렸어요' : '보상을 받았어요! 받은 것은 사라지지 않아요')
     if (sticker) speakEnglish(sticker.en)
     sfx(reward.kind === 'stamp' || sticker ? 'stamp' : 'gift')
+    launch(event, key, reward)
   }
   /** 공연 등급: 새로 기억한 낱말로 닿은 등급의 도장을 공연 기록에 남긴다(금화 없음 · 받은 것은 사라지지 않는다) */
   const takeStage = (event: SeasonEvent, tier: StageTierState) => {
     addStage(tier.key)
     setJustGot(tier.key)
+    launch(event, tier.key, tier.reward)
     setNote(`공연 등급 「${tier.name}」에 올랐어요! 새로 기억한 낱말로 ${STAMP_NAME[event.id]} ${tier.reward.kind === 'stamp' && tier.reward.big ? '큰 도장' : '도장'}을 받았어요`)
     sfx('stamp')
   }
@@ -260,8 +410,10 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
               <small className="break-keep">{calendar.week}주째 · 모두 {calendar.weeks}주 · 주마다 새 보상이 열려요</small>
               <span className="play-st-badges">
                 {left > 0 && <span className="play-st-badge break-keep" data-tone="time">{left === 1 ? '오늘이 마지막 날이에요' : `${left}일 남았어요`}</span>}
-                <span className="play-st-badge break-keep" data-tone="stamp"><Stamp size={14} aria-hidden="true" /> 모은 {STAMP_NAME[event.id]} 도장 {stamps}개</span>
-                {album.size > 0 && <span className="play-st-badge break-keep" data-tone="stamp"><Sticker size={14} aria-hidden="true" /> 스티커 {album.collected.length}/{album.size}</span>}
+                {!hubWallet && <span className="play-st-badge break-keep" data-tone="coin" {...vaultAttrs('wallet', event.id, flight, bump)}><CoinMark size={14} /> 금화 {shownCount(wallet, 'wallet', event.id, flight)}<VaultPlus vault="wallet" eventId={event.id} bump={bump} /></span>}
+                <span className="play-st-badge break-keep" data-tone="wardrobe" {...vaultAttrs('wardrobe', event.id, flight, bump)}><Shirt size={14} aria-hidden="true" /> 옷장 {shownCount(owned.length, 'wardrobe', event.id, flight)}<VaultPlus vault="wardrobe" eventId={event.id} bump={bump} /></span>
+                <span className="play-st-badge break-keep" data-tone="stamp" {...vaultAttrs('stamp', event.id, flight, bump)}><Stamp size={14} aria-hidden="true" /> 모은 {STAMP_NAME[event.id]} 도장 {shownCount(stamps, 'stamp', event.id, flight)}개<VaultPlus vault="stamp" eventId={event.id} bump={bump} /></span>
+                {album.size > 0 && <span className="play-st-badge break-keep" data-tone="stamp" {...vaultAttrs('album', event.id, flight, bump)}><Sticker size={14} aria-hidden="true" /> 스티커 {shownCount(album.collected.length, 'album', event.id, flight)}/{album.size}<VaultPlus vault="album" eventId={event.id} bump={bump} /></span>}
                 {stage.grade > 0 && <span className="play-st-badge break-keep" data-tone="stage"><Drama size={14} aria-hidden="true" /> 공연 등급 {STAGE_LABEL(stage.grade)}</span>}
               </span>
             </div>
@@ -286,6 +438,8 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
           {calendar.week === calendar.weeks && <SeasonRecap event={event} album={album} stamps={stamps} stage={stage} daysLeft={left} />}
           <SeasonChantCard key={`chant:${event.id}`} event={event} chant={chant} week={calendar.week} />
           <SeasonWords key={`${event.id}:${calendar.week}`} event={event} week={calendar.week} learnedWords={growth.learnedWords} knownWords={growth.knownWords} />
+          {flight && flight.eventId === event.id && <RewardFlight key={flight.id} flight={flight} event={event} onLand={land} onAim={aim} />}
+          {bump && bump.eventId === event.id && bump.to === 'wallet' && hubWallet && <HubPlus key={bump.id} bump={bump} />}
         </li>
       })}
     </ul>
@@ -341,7 +495,7 @@ function WeekPanel({ event, week, justGot, onTake }: { event: SeasonEvent; week:
         const label = rewardLabel(event, tier.reward, decorName)
         const ready = week.open && tier.reached && !tier.claimed
         const left = tier.at - (tier.unit === 'days' ? counts.days : counts.plays)
-        return <li key={tier.tier} data-phase={phase} data-kind={tier.reward.kind} data-unit={tier.unit}>
+        return <li key={tier.tier} data-phase={phase} data-kind={tier.reward.kind} data-unit={tier.unit} data-reward-key={tier.key}>
           <span className="play-st-node" aria-hidden="true"><RewardArt event={event} reward={tier.reward} /></span>
           <span className="play-st-tier-text">
             <b className="play-st-name break-keep">{label}</b>
@@ -357,7 +511,7 @@ function WeekPanel({ event, week, justGot, onTake }: { event: SeasonEvent; week:
         </li>
       })}
     </ol>
-    <div className="play-st-bonus" data-ready={(week.open && week.bonus.reached && !week.bonus.claimed) || undefined} data-claimed={week.bonus.claimed || undefined}>
+    <div className="play-st-bonus" data-ready={(week.open && week.bonus.reached && !week.bonus.claimed) || undefined} data-claimed={week.bonus.claimed || undefined} data-reward-key={week.bonus.key}>
       <span className="play-st-node" aria-hidden="true"><RewardArt event={event} reward={week.bonus.reward} /></span>
       <span className="play-st-bonus-text break-keep">
         <b>보너스 단 · {rewardLabel(event, week.bonus.reward, decorName)}</b>
@@ -505,7 +659,7 @@ function SeasonWordHarvestPanel({ event, harvest, justGot, onTake }: { event: Se
       {harvest.words.map(entry => {
         const word = PLAY_WORDS[entry.word] as KidsWord | undefined
         const sticker = entry.index === null ? null : SEASON_STICKERS[event.id][entry.index] ?? null
-        return <li key={entry.word} data-learned={entry.learned || undefined} data-claimed={entry.claimed || undefined}>
+        return <li key={entry.word} data-learned={entry.learned || undefined} data-claimed={entry.claimed || undefined} data-reward-key={entry.key ?? undefined}>
           {word?.picture ? <KidsFigure word={word} size={48} /> : <span className="play-st-harvest-blank" aria-hidden="true" />}
           <b lang="en">{entry.word}</b>
           {entry.claimed && sticker
@@ -554,7 +708,7 @@ function SeasonStagePanel({ event, stage, justGot, onTake }: { event: SeasonEven
       {stage.tiers.map(tier => {
         const label = rewardLabel(event, tier.reward, decorName)
         const ready = tier.reached && !tier.claimed
-        return <li key={tier.grade} data-phase={tier.claimed ? 'claimed' : ready ? 'ready' : tier === next && stage.newWords !== null ? 'next' : 'locked'}>
+        return <li key={tier.grade} data-phase={tier.claimed ? 'claimed' : ready ? 'ready' : tier === next && stage.newWords !== null ? 'next' : 'locked'} data-reward-key={tier.key}>
           <span className="play-st-node" aria-hidden="true"><RewardArt event={event} reward={tier.reward} /></span>
           <span className="play-st-tier-text">
             <b className="play-st-name break-keep">{tier.grade}등급 · {tier.name}</b>

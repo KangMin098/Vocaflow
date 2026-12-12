@@ -48,6 +48,14 @@ describe('bindHome', () => {
     expect(props.rewards).toBeUndefined()
     expect(props.expansion).toBeUndefined()
   })
+  it('passes the server recall-correct total to the home (null when missing)', () => {
+    const { port } = fakePort()
+    const data = { ...base, mode: 'curriculum', books: [], originals: [], rewardsEnabled: false, growth: null } as unknown as PlayHomeData
+    expect(bindHome({ ...data, recallCorrect: 12 } as PlayHomeData, port).recallCorrect).toBe(12)
+    expect(bindHome({ ...data, recallCorrect: 0 } as PlayHomeData, port).recallCorrect).toBe(0)
+    expect(bindHome(data, port).recallCorrect).toBeNull()
+    expect(bindHome({ ...base, mode: 'legacy' }, port).recallCorrect).toBeUndefined()
+  })
   it('no rewards wiring when rewards are off', () => {
     const { port } = fakePort()
     const props = bindHome({ ...base, mode: 'curriculum', books: [], originals: [], rewardsEnabled: false } as unknown as PlayHomeData, port)

@@ -275,6 +275,43 @@ html[data-reduced-motion=on] .kids-root .play-week-cheer { animation-name: play-
   .kids-root .play-hub-hero .play-tree-stage-box .play-companion-pet { bottom: 3%; max-height: calc(94% - 148px); }
 }
 
+/* Round 9 (1180×820 가로): 세로에선 보이는 「기억한 낱말 · 다시 만날 낱말 · 지난주보다」가 가로 첫 화면 밖이었다.
+   오늘 목표 칸 맨 아래에 한 줄 요약(play-hub-glance, 약 25px + 칸 안 간격 6px = 31px)을 넣고, 같은 열의 다른 요소를 줄여 자리를 만든다.
+   px 예산(820 높이, 장면 260px 그대로): 단계 띠 64 → 38(그림 26px + 이름을 한 줄로) −26 · 레벨 이름표 아래 여백 8 → 0 −8 ·
+   미션 칸 두 줄 48 → 40 −8 · 게이지 46 → 42 −4 = −46, 요약 줄 +31 → 열 전체 15px 줄어 「다음 놀이 1번」이 여유 있게 화면 안(sticky 그대로).
+   가지 단추의 「+2」 배지(단추 위 −12px · 오른쪽 −14px, 떠다니는 움직임 위 −16px · 옆 ±6px)가 장면 위·오른쪽 끝에서 잘리지 않게 단추를 안쪽으로 옮긴다. */
+.kids-root .play-hub-glance { display: none; }
+@media (min-width: 1024px) {
+  .kids-root .play-hub-hero .play-hub-glance { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 14px; margin: 0; padding: 4px 6px 0; border-top: 1px solid rgba(255, 255, 255, .18); color: #e8e3f7; font-size: 15px; font-weight: 800; line-height: 1.25; word-break: keep-all; animation: play-week-pop var(--dur-slow, .6s) var(--ease, ease-out) both; }
+  .kids-root .play-hub-glance > span { position: relative; display: inline-flex; align-items: baseline; gap: 5px; }
+  .kids-root .play-hub-glance > span + span::before { content: ''; position: absolute; left: -9px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: rgba(255, 255, 255, .45); }
+  .kids-root .play-hub-glance b { color: #ffd23f; font-size: 18px; font-weight: 900; line-height: 1; }
+  .kids-root .play-hub-glance [data-stat=fading] b { color: #9fe0ff; }
+  .kids-root .play-hub-glance [data-stat=week] b { color: #b9f5d8; }
+  .kids-root .play-hub-hero .play-today-missions li { min-height: 40px; padding: 4px 6px; font-size: 14px; line-height: 1.15; }
+  .kids-root .play-hub-hero .play-tree-live > .play-tree-species { margin-bottom: 0; }
+  /* 단계 띠: 그림 + 이름을 한 줄로. 칸은 내용 폭만 쓰고 띠 색 배경을 깔아, 진척 선은 칸 사이에서만 보인다 */
+  .kids-root .play-hub-hero .play-growth-stage-path li { flex-direction: row; justify-self: center; padding: 2px 8px 2px 4px; gap: 4px; background: #3a3760; }
+  .kids-root .play-hub-hero .play-growth-stage-path li[data-state=now] { background: linear-gradient(rgba(255, 201, 60, .18), rgba(255, 201, 60, .18)) #3a3760; }
+  .kids-root .play-hub-hero .play-growth-stage-path img,
+  .kids-root .play-hub-hero .play-growth-stage-path li[data-state=now] img { width: 26px; height: 26px; }
+  .kids-root .play-hub-hero .play-growth-stage-path::before { top: calc(50% - 3px); }
+  .kids-root .play-hub-hero .play-tree-gauge { height: 42px; }
+  .kids-root .play-hub-hero .play-tree-gauge p { line-height: 42px; }
+  .kids-root .play-hub-hero .play-tree-gauge[data-gate] { min-height: 42px; }
+  .kids-root .play-hub-hero .play-tree-gauge[data-gate] p { padding: 3px 14px; line-height: 1.2; }
+  /* 위 줄 배지 꼭대기 = 3% + 30 − 12 − 16 ≥ 0 · 오른쪽 배지 끝 = 4% + 12 − 14 − 6 ≥ 0. 동료는 두 번째 줄(3% + 96 + 60px) 아래에서 시작 */
+  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(1) { top: calc(3% + 30px); }
+  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(2) { top: calc(3% + 30px); right: calc(4% + 12px); }
+  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(3) { top: calc(3% + 96px); }
+  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(4) { top: calc(3% + 96px); right: calc(4% + 12px); }
+  .kids-root .play-hub-hero .play-tree-stage-box .play-companion-pet { max-height: calc(94% - 162px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kids-root .play-hub-hero .play-hub-glance { animation-name: play-week-fade; }
+}
+html[data-reduced-motion=on] .kids-root .play-hub-hero .play-hub-glance { animation-name: play-week-fade; }
+
 /* 4주 동안 놀이(패드 세로·가로): 주마다 실제 활동 수 막대 + 숫자 + 주 이름. 휴대폰은 첫 화면 높이(다음 놀이 1번)를 지킨다 */
 .kids-root .play-week-trend { display: none; }
 @media (min-width: 768px) {
@@ -296,3 +333,99 @@ html[data-reduced-motion=on] .kids-root .play-week-cheer { animation-name: play-
   .kids-root .play-week-trend-bar i { animation-name: play-week-fade; }
 }
 html[data-reduced-motion=on] .kids-root .play-week-trend-bar i { animation-name: play-week-fade; }
+
+/* Cycle 8 묶음 B ─────────────────────────────────────────────────────────── */
+/* E8 한 지갑 머리띠: 성장 허브 모든 탭 머리의 같은 자리(넓은 화면 = 탭 줄 오른쪽 한 칸 · 시트 = 시트 머리 가운데).
+   금화가 바뀌면 숫자가 바뀐 쪽으로 세어 가고(useCountTo), 늘면 위로 · 줄면 아래로 살짝 튄다. 움직임 줄이기는 숫자를 바로 바꾸고 빛만 남긴다. */
+.kids-root .play-hub-wallet { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 44px; margin: 0; padding: 4px 14px 4px 8px; border-radius: 999px; background: rgba(255, 201, 60, .16); box-shadow: inset 0 0 0 2px rgba(255, 201, 60, .5); color: #fff; font-size: 20px; font-weight: 900; line-height: 1; white-space: nowrap; }
+.kids-root .play-hub-wallet b { min-width: 2ch; color: #ffd23f; font-variant-numeric: tabular-nums; text-align: right; }
+.kids-root .play-hub-wallet[data-dir=up] b { color: #7dffbf; animation: play-wallet-up .4s var(--ease, ease-out) infinite alternate; }
+.kids-root .play-hub-wallet[data-dir=down] b { color: #ffb4a8; animation: play-wallet-down .4s var(--ease, ease-out) infinite alternate; }
+.kids-root .play-hub-wallet[data-dir] { box-shadow: inset 0 0 0 2px #ffc93c, 0 0 14px rgba(255, 201, 60, .55); }
+@keyframes play-wallet-up { from { transform: none; } to { transform: translateY(-3px) scale(1.08); } }
+@keyframes play-wallet-down { from { transform: none; } to { transform: translateY(3px) scale(.95); } }
+@keyframes play-wallet-glow { from { opacity: 1; } to { opacity: .7; } }
+@media (min-width: 1024px) {
+  /* 탭 줄과 지갑이 한 줄: 탭은 남은 폭을 나눠 쓰고(좁으면 가로 스크롤 그대로), 지갑은 오른쪽 끝. 패널은 두 칸 아래 전체 폭 */
+  .kids-root .play-hub-main[data-layout=wide][data-wallet] { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); column-gap: 8px; row-gap: 14px; align-items: center; }
+  .kids-root .play-hub-main[data-layout=wide][data-wallet] > .play-hub-panel { grid-column: 1 / -1; align-self: stretch; }
+  .kids-root .play-hub-main[data-layout=wide][data-wallet] .play-hub-tab { padding-left: 8px; padding-right: 8px; }
+}
+.kids-root .play-hub-sheet-head .play-hub-wallet { margin-left: auto; font-size: 18px; }
+
+/* V10 허브 탭 알림 점: 수를 함께 쓰고(색만으로 알리지 않는다) 탭 이름표에 「받을 보상 3」을 붙인다. 수가 바뀌면 한 번 톡 튄다 */
+.kids-root .play-hub-tab { position: relative; }
+.kids-root .play-hub-tab-dot { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #ff4f6d; box-shadow: 0 0 0 2px #2c2a4a; color: #fff; font-size: 13px; font-weight: 900; line-height: 1; pointer-events: none; animation: play-tab-dot-pop var(--dur-slow, .6s) cubic-bezier(.3, 1.6, .5, 1) both, play-tab-dot-breathe 2.4s ease-in-out .6s infinite; }
+.kids-root .play-hub-tab[aria-selected=true] .play-hub-tab-dot { box-shadow: 0 0 0 2px #ffc93c; }
+@media (max-width: 1023.98px) {
+  .kids-root .play-hub-main[data-layout=scene] .play-hub-tab-dot { top: 0; right: calc(50% - 26px); }
+}
+@keyframes play-tab-dot-pop { from { transform: scale(0); } to { transform: none; } }
+@keyframes play-tab-dot-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.12); } }
+@keyframes play-tab-dot-fade { 0%, 100% { opacity: 1; } 50% { opacity: .75; } }
+
+/* L10 막힌 단계 바로 연습: 듣기 문턱 게이지 위에 겹친 단추(게이지 높이 그대로 · 위아래 2px 넓혀 44px 이상) + 숨 쉬는 테두리 */
+.kids-root .play-tree-care[data-go] { position: relative; }
+.kids-root .play-tree-care[data-go] .play-tree-gauge { animation: play-gate-call 2.2s ease-in-out infinite; }
+.kids-root .play-tree-gauge-go { position: absolute; z-index: 1; inset: -2px 0; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer; }
+.kids-root .play-tree-gauge-go:hover { background: rgba(255, 255, 255, .08); }
+.kids-root .play-tree-gauge-go:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.kids-root .play-tree-gauge-go:active { background: rgba(255, 255, 255, .16); }
+.kids-root .play-tree-gate-go { color: #fff; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
+@keyframes play-gate-call { 0%, 100% { box-shadow: 0 0 0 0 rgba(159, 224, 255, 0); } 50% { box-shadow: 0 0 0 3px rgba(159, 224, 255, .65); } }
+
+/* L8 업적 배지판(접힘): 왼쪽 열 맨 아래 — 첫 화면 높이를 늘리지 않는다. 받은 배지는 금빛으로 반짝이고, 아직인 배지는 자물쇠 + 흐림(이름표에도 「아직」) */
+.kids-root .play-badges { margin: 0; border-radius: 22px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 2px rgba(255, 201, 60, .3); color: #fff; }
+.kids-root .play-badges > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 52px; padding: 8px 16px; border-radius: 22px; cursor: pointer; list-style: none; font-size: 18px; font-weight: 800; word-break: keep-all; }
+.kids-root .play-badges > summary::-webkit-details-marker { display: none; }
+.kids-root .play-badges > summary:focus-visible { outline: 3px solid #ffc93c; outline-offset: 2px; }
+.kids-root .play-badges-medal { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 55%, #d99a10); color: #6b3d00; animation: play-badge-sway 3.2s ease-in-out infinite; }
+.kids-root .play-badges-count b { color: #ffd23f; font-size: 24px; font-weight: 900; }
+.kids-root .play-badges-count small { color: #cfc8e3; font-size: 15px; }
+.kids-root .play-badges-next { flex-basis: 100%; color: #e8e3f7; font-size: 15px; font-weight: 800; }
+.kids-root .play-badges-next b, .kids-root .play-badges-left b { color: #b9f5d8; }
+.kids-root .play-badges-families { display: grid; gap: 12px; margin: 0; padding: 4px 14px 14px; list-style: none; }
+.kids-root .play-badges-family { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 16px; }
+.kids-root .play-badges-family small { margin-left: auto; color: #cfc8e3; font-size: 14px; font-weight: 800; }
+.kids-root .play-badges-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.kids-root .play-badges-row li { display: grid; justify-items: center; gap: 4px; width: 72px; text-align: center; }
+.kids-root .play-badge-coin { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25); color: rgba(255, 255, 255, .55); }
+.kids-root .play-badges-row li[data-earned] .play-badge-coin { background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 55%, #d99a10); box-shadow: 0 3px 0 #b07a08; color: #6b3d00; animation: play-badge-shine 2.8s ease-in-out infinite; }
+.kids-root .play-badges-row li:nth-child(3n+2)[data-earned] .play-badge-coin { animation-delay: -.9s; }
+.kids-root .play-badges-row li:nth-child(3n)[data-earned] .play-badge-coin { animation-delay: -1.8s; }
+.kids-root .play-badge-mark { position: absolute; right: -2px; bottom: -2px; padding: 2px; border-radius: 50%; background: #2c2a4a; color: #cfc8e3; }
+.kids-root .play-badges-row li[data-earned] .play-badge-mark { background: #22b573; color: #fff; }
+.kids-root .play-badge-name { color: #cfc8e3; font-size: 12px; font-weight: 800; line-height: 1.2; }
+.kids-root .play-badges-row li[data-earned] .play-badge-name { color: #fff; }
+.kids-root .play-badges-left { margin: 8px 0 0; color: #e8e3f7; font-size: 14px; font-weight: 800; }
+.kids-root .play-badges-left[data-done] { color: #b9f5d8; }
+@keyframes play-badge-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes play-badge-shine { 0%, 100% { filter: none; transform: none; } 50% { filter: brightness(1.18); transform: translateY(-2px); } }
+@keyframes play-badge-glow { 0%, 100% { filter: none; } 50% { filter: brightness(1.18); } }
+/* 새 배지 축하(차례표 4순위): 주간 목표 축하와 같은 자리 · 누르는 것을 막지 않는다 */
+.kids-root .play-badges-cheer { position: fixed; z-index: 45; left: 50%; bottom: 32px; translate: -50% 0; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); padding: 10px 24px 10px 10px; border-radius: 30px; background: #2c2a4a; box-shadow: 0 0 0 3px #ffc93c, 0 14px 32px rgba(0, 0, 0, .35); color: #fff; pointer-events: none; animation: play-week-cheer-in var(--dur-slow, .6s) cubic-bezier(.3, 1.4, .5, 1) both; }
+.kids-root .play-badges-cheer-medal { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 55%, #d99a10); color: #6b3d00; animation: play-badge-sway 1.2s ease-in-out infinite; }
+.kids-root .play-badges-cheer p { display: grid; gap: 2px; margin: 0; word-break: keep-all; }
+.kids-root .play-badges-cheer b { color: #ffd23f; font-size: 22px; font-weight: 900; }
+.kids-root .play-badges-cheer small { color: #e8e3f7; font-size: 15px; font-weight: 800; }
+@media (max-width: 1023.98px) { .kids-root .play-badges-cheer { bottom: calc(96px + env(safe-area-inset-bottom)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kids-root .play-hub-wallet[data-dir] b { animation-name: play-wallet-glow; }
+  .kids-root .play-hub-tab-dot { animation: play-week-fade var(--dur-slow, .6s) both, play-tab-dot-fade 2.4s ease-in-out .6s infinite; }
+  .kids-root .play-tree-care[data-go] .play-tree-gauge { animation-name: play-gate-call; }
+  .kids-root .play-badges-medal, .kids-root .play-badges-cheer-medal { animation-name: play-tab-dot-fade; }
+  .kids-root .play-badges-row li[data-earned] .play-badge-coin { animation-name: play-badge-glow; }
+  .kids-root .play-badges-cheer { animation-name: play-week-fade; }
+}
+html[data-reduced-motion=on] .kids-root .play-hub-wallet[data-dir] b { animation-name: play-wallet-glow; }
+html[data-reduced-motion=on] .kids-root .play-hub-tab-dot { animation: play-week-fade var(--dur-slow, .6s) both, play-tab-dot-fade 2.4s ease-in-out .6s infinite; }
+html[data-reduced-motion=on] .kids-root .play-badges-medal,
+html[data-reduced-motion=on] .kids-root .play-badges-cheer-medal { animation-name: play-tab-dot-fade; }
+html[data-reduced-motion=on] .kids-root .play-badges-row li[data-earned] .play-badge-coin { animation-name: play-badge-glow; }
+html[data-reduced-motion=on] .kids-root .play-badges-cheer { animation-name: play-week-fade; }
+
+/* 넓은 탭 줄: 알림 점이 탭 이름 글자를 가리지 않게 탭 모서리 위로 올리고 조금 작게(탭 줄 안쪽 여백 6px 안에 머문다). */
+@media (min-width: 701px) {
+  .kids-root .play-hub-main[data-layout=wide] .play-hub-tab-dot { top: -4px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 12px; }
+}

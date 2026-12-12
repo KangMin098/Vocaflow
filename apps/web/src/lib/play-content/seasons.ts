@@ -581,6 +581,29 @@ export function seasonView(event: SeasonEvent, growth: PlayGrowth, claims: reado
   return { calendar, weeks: withStickers, stamps: seasonStamps(event, calendar.year, claims) + stageStamps(event, calendar.year, stageLog), album, words, chant, stage }
 }
 
+/**
+ * 지금 「받기」를 누를 수 있는 보상 수 — 열린 주의 닿고 안 받은 단(보너스 포함) + 닿고 안 받은 공연 등급 + 기억했고 번호가 정해진 시즌 낱말 스티커.
+ * 화면의 「받기」 단추 수와 같다(도장 교환소·시즌 끝 큰 선물은 넣지 않는다 — 교환은 받을 보상이 아니라 고르는 일이다).
+ * 허브 탭 알림 점(「받을 보상 N」)이 이 수를 쓴다. 0 이면 알림 없음.
+ */
+export function seasonRewardsWaiting(view: Pick<SeasonView, 'weeks' | 'stage' | 'words'>): number {
+  const track = view.weeks.filter(week => week.open).reduce((sum, week) => sum + week.waiting, 0)
+  const stage = view.stage.tiers.filter(tier => tier.reached && !tier.claimed).length
+  const words = view.words ? view.words.words.filter(entry => entry.learned && !entry.claimed && entry.index !== null && entry.key !== null).length : 0
+  return track + stage + words
+}
+
+/**
+ * 지금 열린 모든 이벤트의 받을 보상 수 합 — seasonView 와 같은 입력(보상 길 기록 · 이벤트 보관함 · 주 기록 · 스티커 기록 · 스냅샷/공연 기록).
+ * 시즌이 없거나 받을 것이 없으면 0.
+ */
+export function pendingSeasonRewards(growth: PlayGrowth, claims: readonly string[], ownedItems: readonly DecorationId[], log: WeekLog, now: Date, stickerLog: readonly string[] = [], extra: SeasonViewExtra = {}): number {
+  return activeEvents(growth, ownedItems, now).reduce((sum, { event }) => {
+    const view = seasonView(event, growth, claims, ownedItems, log, now, stickerLog, extra)
+    return sum + (view ? seasonRewardsWaiting(view) : 0)
+  }, 0)
+}
+
 const chunkWords = (words: readonly string[]) => Array.from({ length: Math.ceil(words.length / SEASON_WORDS_PER_WEEK) }, (_, index) => words.slice(index * SEASON_WORDS_PER_WEEK, (index + 1) * SEASON_WORDS_PER_WEEK))
 
 // ── 시즌 스티커 앨범 ────────────────────────────────────────────────
@@ -1031,11 +1054,16 @@ export function seasonWordRecord(words: readonly string[], learnedWords: readonl
 }
 
 // ── 시즌 공연 등급(새로 기억한 낱말로 여는 상위 등급) ──────────────
-// 시즌 시작 스냅샷: 그 시즌을 이 기기에서 처음 본 때의 누적 기억 낱말 수(growth.learnedWords — 쉬어도 줄지 않는다)와
+// 시즌 시작 스냅샷: 그 시즌을 이 기기에서 처음 본 때의 누적 기억 낱말(growth.learnedWords — 쉬어도 줄지 않는다) 목록·수와
 // 누적 놀이 수 · 시즌 주 · 그 주 앞 4주 평균 놀이 횟수. 주 기록 저장소(everyen-play-event-weeks:<아이>)에
-// `start:<이벤트>:<시즌 해>` → { learned, plays, week, avg } 로 남는다. 한 번 정하면 바꾸지 않고, 열린 시즌이 아니면 지운다.
+// `start:<이벤트>:<시즌 해>` → { learned, plays, week, avg, words } 로 남는다. 한 번 정하면 바꾸지 않고, 열린 시즌이 아니면 지운다.
 // 낱말 기록(learnedWords)이 없으면 스냅샷을 만들지 않는다(0으로 꾸미지 않는다).
-// 새로 기억한 낱말 = 지금 learnedWords 수 − 스냅샷 learned(0 이상). 공연 등급 셋은 이 수로만 열린다 — 놀이 횟수·접속한 날·시간으로는 열리지 않는다.
+// 새로 기억한 낱말 = 지금 learnedWords 중 스냅샷 낱말 목록(words)에 없는 낱말 수. 공연 등급 셋은 이 수로만 열린다 — 놀이 횟수·접속한 날·시간으로는 열리지 않는다.
+// 두 패드가 저마다 스냅샷을 만들어도 허브 동기화(hub-sync mergeParsed)가 같은 키를 칸마다 합친다 — 숫자는 큰 쪽, 낱말 목록은 합집합.
+// 합집합 스냅샷은 「시즌 시작 때 어느 한 기기에서라도 이미 기억하던 낱말」이라 새 낱말을 적게 보는(보수적) 쪽이고,
+// 합친 뒤에는 두 기기가 같은 목록에서 같은 수·같은 등급을 본다(목록은 정리할 때 정렬해 순서도 같다).
+// 낱말 목록은 START_WORDS_MAX 개까지만 남긴다 — 그보다 많으면 목록 없이 수(learned)만 남기고, 목록이 없는 스냅샷(예전 형식 포함)은
+// 예전처럼 「지금 수 − learned(0 이상)」로 센다(합치면 learned 는 큰 쪽이라 두 기기가 같은 값).
 // 문턱은 tierNeeds 와 같은 방식: 기본값(스냅샷부터 남은 주가 3주 이하면 짧은 기본값) 아래로 내려가지 않고, 개인 속도
 // (스냅샷까지 놀이 한 번당 기억 낱말 × 그 주 앞 4주 평균 놀이 횟수 × 남은 주)의 30·60·100% 로 올리되 상한을 넘지 않는다.
 // 문턱은 스냅샷에서 정해져 시즌 동안 움직이지 않는다. 보상은 시즌 도장(교환소·큰 선물로 이어진다) — 금화는 주지 않는다.
@@ -1050,12 +1078,23 @@ export interface SeasonStart {
   week: number
   /** 그 주 앞 4주 평균 놀이 횟수(모르면 0) */
   avg: number
+  /** 스냅샷 때 이미 기억하던 낱말(소문자 · 중복 없음 · 정렬). 없으면(예전 형식 · 상한 초과) 수(learned)로 센다 */
+  words?: readonly string[]
 }
 export type SeasonStarts = Readonly<Record<string, SeasonStart>>
 const START_KEY = /^start:([a-z]+):(\d{4})$/
 export function seasonStartKey(eventId: SeasonEventId, seasonYear: number): string { return `start:${eventId}:${seasonYear}` }
+/** 스냅샷에 남기는 낱말 목록 상한(허브 동기화 크기 · 한 시즌 스냅샷 몇 KB) */
+export const START_WORDS_MAX = 600
+/** 두 기기 합집합까지 받아 주는 목록 길이 — 이보다 길면(깨진 값) 목록을 버리고 수로 센다 */
+const START_WORDS_KEEP = START_WORDS_MAX * 2
 
-/** 주 기록 저장값에서 시즌 시작 스냅샷만 골라 정리한다(주 칸 · 깨진 값은 버린다) */
+/** 낱말 목록 정리: 문자열만 · 앞뒤 공백 제거 · 소문자 · 중복 제거 · 정렬(두 기기가 같은 목록이면 같은 값) */
+function wordList(list: readonly unknown[]): string[] {
+  return [...new Set(list.filter((word): word is string => typeof word === 'string').map(word => word.trim().toLowerCase()).filter(Boolean))].sort()
+}
+
+/** 주 기록 저장값에서 시즌 시작 스냅샷만 골라 정리한다(주 칸 · 깨진 값은 버린다). 낱말 목록은 정렬해 둔다 */
 export function cleanSeasonStarts(saved: unknown): SeasonStarts {
   if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {}
   const out: Record<string, SeasonStart> = {}
@@ -1065,15 +1104,34 @@ export function cleanSeasonStarts(saved: unknown): SeasonStarts {
     const [learned, plays, week, avg] = (['learned', 'plays', 'week', 'avg'] as const).map(field => Number((value as Record<string, unknown>)[field] ?? 0))
     if (![learned, plays, week, avg].every(number => Number.isFinite(number) && number >= 0)) continue
     if (week < 1 || week > MAX_SEASON_WEEKS) continue
-    out[key] = { learned: Math.floor(learned), plays: Math.floor(plays), week: Math.floor(week), avg: Math.round(avg * 100) / 100 }
+    const start: SeasonStart = { learned: Math.floor(learned), plays: Math.floor(plays), week: Math.floor(week), avg: Math.round(avg * 100) / 100 }
+    const rawWords = (value as Record<string, unknown>).words
+    const words = Array.isArray(rawWords) ? wordList(rawWords) : null
+    out[key] = words && words.length <= START_WORDS_KEEP ? { ...start, learned: Math.max(start.learned, words.length), words } : start
   }
   return out
 }
 
+/** 누적 기억 낱말(learnedWords · 소문자 중복 제거 · 정렬). 기록이 서버에서 오지 않았으면 null */
+function learnedList(growth: Pick<PlayGrowth, 'learnedWords'>): string[] | null {
+  return Array.isArray(growth.learnedWords) ? wordList(growth.learnedWords.map(word => String(word))) : null
+}
+
 /** 누적 기억 낱말 수(learnedWords · 소문자 중복 제거). 기록이 서버에서 오지 않았으면 null */
 export function learnedCount(growth: Pick<PlayGrowth, 'learnedWords'>): number | null {
-  if (!Array.isArray(growth.learnedWords)) return null
-  return new Set(growth.learnedWords.map(word => String(word).trim().toLowerCase()).filter(Boolean)).size
+  return learnedList(growth)?.length ?? null
+}
+
+/**
+ * 스냅샷 대비 새로 기억한 낱말 수: 목록이 있으면 지금 낱말 중 목록에 없는 수, 없으면 지금 수 − learned(0 이상).
+ * 스냅샷이나 낱말 기록이 없으면 null(0으로 꾸미지 않는다)
+ */
+export function newLearnedWords(growth: Pick<PlayGrowth, 'learnedWords'>, start: Pick<SeasonStart, 'learned' | 'words'> | null): number | null {
+  const now = learnedList(growth)
+  if (!start || !now) return null
+  if (!start.words) return Math.max(0, now.length - start.learned)
+  const before = new Set(start.words)
+  return now.filter(word => !before.has(word)).length
 }
 
 /** 누적 놀이 수(네 영역 total 합) */
@@ -1086,7 +1144,8 @@ export function totalPlays(growth: Pick<PlayGrowth, 'skills'>): number {
  * 있는 스냅샷은 바꾸지 않는다. 바뀐 것이 없으면 같은 객체(쓰기 생략).
  */
 export function nextSeasonStarts(starts: SeasonStarts, growth: PlayGrowth, log: WeekLog, now: Date): SeasonStarts {
-  const learned = learnedCount(growth)
+  const list = learnedList(growth)
+  const learned = list?.length ?? null
   const open = new Map<string, SeasonCalendar>()
   for (const event of SEASON_EVENTS) {
     const calendar = seasonCalendar(event, now)
@@ -1102,7 +1161,8 @@ export function nextSeasonStarts(starts: SeasonStarts, growth: PlayGrowth, log: 
     for (const [key, calendar] of open) {
       if (out[key]) continue
       const avg = weekBaseline(growth, log, calendar.weekStarts[calendar.week - 1], now).plays
-      out[key] = { learned, plays: totalPlays(growth), week: calendar.week, avg: avg === null ? 0 : Math.round(avg * 100) / 100 }
+      const start: SeasonStart = { learned, plays: totalPlays(growth), week: calendar.week, avg: avg === null ? 0 : Math.round(avg * 100) / 100 }
+      out[key] = list && list.length <= START_WORDS_MAX ? { ...start, words: list } : start
       changed = true
     }
   }
@@ -1193,8 +1253,7 @@ export interface SeasonStage {
 /** 그 시즌의 공연 등급 상태 — 새로 기억한 낱말 수로만 닿는다(받은 등급은 그대로 남는다) */
 export function seasonStage(event: SeasonEvent, calendar: Pick<SeasonCalendar, 'year' | 'week' | 'weeks'>, growth: Pick<PlayGrowth, 'learnedWords'>, starts: SeasonStarts, log: readonly string[]): SeasonStage {
   const start = starts[seasonStartKey(event.id, calendar.year)] ?? null
-  const learned = learnedCount(growth)
-  const newWords = start && learned !== null ? Math.max(0, learned - start.learned) : null
+  const newWords = newLearnedWords(growth, start)
   const weeksLeft = Math.max(1, calendar.weeks - (start?.week ?? calendar.week) + 1)
   const needs = stageNeeds(weeksLeft, start)
   const base = stageNeeds(weeksLeft)

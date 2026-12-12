@@ -231,7 +231,18 @@ it('듣고 맞히기: 틀리면 다시 들려주고(잃는 것 없음), 맞히�
 type FakeResult = { isFinal: boolean; length: number; 0: { transcript: string; confidence: number } }
 class FakeRecognition {
   static made: FakeRecognition[] = []
+  /** 브라우저가 답하는 기기 안 인식 상태(SpeechRecognition.available) — Error 면 확인 실패 */
+  static status: string | Error = 'available'
+  static asked: unknown[] = []
+  static available(options: unknown): Promise<string> {
+    FakeRecognition.asked.push(options)
+    return FakeRecognition.status instanceof Error ? Promise.reject(FakeRecognition.status) : Promise.resolve(FakeRecognition.status)
+  }
   lang = ''; continuous = true; interimResults = false; maxAlternatives = 3
+  // 실제 브라우저처럼 processLocally 는 프로토타입의 속성(IDL attribute)이다
+  private local = false
+  get processLocally() { return this.local }
+  set processLocally(on: boolean) { this.local = on }
   started = 0; stopped = 0
   onresult: ((event: { resultIndex: number; results: FakeResult[] }) => void) | null = null
   onerror: ((event: { error: string }) => void) | null = null
@@ -243,34 +254,82 @@ class FakeRecognition {
   abort() { this.stopped += 1 }
   say(text: string, isFinal = false) { this.onresult?.({ resultIndex: 0, results: [{ isFinal, length: 1, 0: { transcript: text, confidence: 0.9 } }] }) }
 }
-const withRecognition = (guardianOn = true) => { FakeRecognition.made = []; (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition = FakeRecognition; localStorage.setItem('everyen-play-voice-commands', guardianOn ? 'on' : 'off') }
+const withRecognition = (guardianOn = true, status: string | Error = 'available', ctor: unknown = FakeRecognition) => {
+  FakeRecognition.made = []; FakeRecognition.asked = []; FakeRecognition.status = status
+  ;(window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition = ctor
+  localStorage.setItem('everyen-play-voice-commands', guardianOn ? 'on' : 'off')
+}
+/** 기기 안 처리를 모르는 예전 인식기(소리를 서버로 보내는 기본 인식만) */
+class ServerOnlyRecognition {
+  static made = 0
+  lang = ''; continuous = true; interimResults = false; maxAlternatives = 3
+  onresult = null; onerror = null; onend = null; onstart = null
+  constructor() { ServerOnlyRecognition.made += 1 }
+  start() {}
+  stop() {}
+  abort() {}
+}
+/** 기기 안 인식 확인(비동기)까지 마친 화면 */
+const renderCommands = async (element: React.ReactElement) => { await act(async () => { root.render(element) }) }
+const hasTalkButton = () => [...host.querySelectorAll('button')].some(entry => /말해서 부르기/.test(entry.textContent ?? ''))
 const withoutRecognition = () => { delete (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition; delete (window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition }
 
-it('음성 인식이 없는 기기: 「말해서 부르기」 없이 지금처럼 카드로 부른다', () => {
+it('음성 인식이 없는 기기: 「말해서 부르기」 없이 지금처럼 카드로 부른다', async () => {
   withoutRecognition()
-  act(() => { root.render(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />) })
+  localStorage.setItem('everyen-play-voice-commands', 'on')
+  await renderCommands(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />)
   expect([...host.querySelectorAll('button')].some(entry => /말해서 부르기/.test(entry.textContent ?? ''))).toBe(false)
   expect(host.textContent).toContain('카드를 누르면 영어로 불러요')
+  localStorage.removeItem('everyen-play-voice-commands')
 })
 
-it('보호자가 켜지 않은 기기: 음성 인식이 있어도 「말해서 부르기」를 숨긴다(기본 끔)', () => {
+it('기기 안 인식을 모르는 브라우저(서버 인식만): 보호자가 켜도 「말해서 부르기」를 보이지 않고 인식기를 만들지 않는다', async () => {
+  ServerOnlyRecognition.made = 0
+  withRecognition(true, 'available', ServerOnlyRecognition)
+  await renderCommands(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />)
+  expect(hasTalkButton()).toBe(false)
+  expect(host.textContent).toContain('카드를 누르면 영어로 불러요')
+  expect(ServerOnlyRecognition.made).toBe(0)
+  withoutRecognition()
+})
+
+it.each([
+  ['언어 팩 없음', 'downloadable'],
+  ['언어 팩 받는 중', 'downloading'],
+  ['기기 안 인식 불가', 'unavailable'],
+  ['확인 실패', new Error('boom')],
+] as const)('기기 안 인식이 확인되지 않으면(%s) 「말해서 부르기」를 숨기고 인식기를 만들지 않는다', async (_label, status) => {
+  withRecognition(true, status)
+  await renderCommands(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />)
+  expect(FakeRecognition.asked).toEqual([{ langs: ['en-US'], processLocally: true }])
+  expect(hasTalkButton()).toBe(false)
+  expect(FakeRecognition.made).toHaveLength(0)
+  withoutRecognition()
+})
+
+it('보호자가 켜지 않은 기기: 음성 인식이 있어도 「말해서 부르기」를 숨긴다(기본 끔)', async () => {
   withRecognition(false)
   localStorage.removeItem('everyen-play-voice-commands')
-  act(() => { root.render(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />) })
+  await renderCommands(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />)
   expect([...host.querySelectorAll('button')].some(entry => /말해서 부르기/.test(entry.textContent ?? ''))).toBe(false)
   expect(FakeRecognition.made).toHaveLength(0)
+  // 꺼 둔 동안에는 기기 확인도 하지 않는다
+  expect(FakeRecognition.asked).toHaveLength(0)
 })
 
-it('말해서 부르기: 버튼을 누를 때만 듣기 시작하고, 핵심 낱말이 들리면 동료가 그 동작을 한다(앱이 대신 말하지 않음)', () => {
+it('말해서 부르기: 버튼을 누를 때만 듣기 시작하고, 핵심 낱말이 들리면 동료가 그 동작을 한다(앱이 대신 말하지 않음)', async () => {
   withRecognition()
   const acts: PetAction[] = []
-  act(() => { root.render(<PetCommandPlay companionId="sera" petName="세라" onAct={action => acts.push(action)} />) })
+  await renderCommands(<PetCommandPlay companionId="sera" petName="세라" onAct={action => acts.push(action)} />)
   // 화면이 떠도 마이크(인식)는 시작하지 않는다
   expect(FakeRecognition.made).toHaveLength(0)
   act(() => { button(/말해서 부르기/).click() })
   const rec = FakeRecognition.made[0]
   expect(rec.started).toBe(1)
   expect(rec.lang).toBe('en-US')
+  // 기기 안에서만 인식한다(소리를 서버로 보내지 않는 요청)
+  expect(rec.processLocally).toBe(true)
+  expect(FakeRecognition.asked).toEqual([{ langs: ['en-US'], processLocally: true }])
   expect(host.textContent).toContain('듣고 있어요')
   act(() => { rec.say('ok jump') })
   expect(acts).toEqual(['jump'])
@@ -283,10 +342,10 @@ it('말해서 부르기: 버튼을 누를 때만 듣기 시작하고, 핵심 낱
   withoutRecognition()
 })
 
-it('말해서 부르기: 알아듣지 못하면 탓하지 않고 다시 말하거나 카드를 누르게 한다', () => {
+it('말해서 부르기: 알아듣지 못하면 탓하지 않고 다시 말하거나 카드를 누르게 한다', async () => {
   withRecognition()
   const acts: PetAction[] = []
-  act(() => { root.render(<PetCommandPlay companionId="lumi" petName="루미" onAct={action => acts.push(action)} />) })
+  await renderCommands(<PetCommandPlay companionId="lumi" petName="루미" onAct={action => acts.push(action)} />)
   act(() => { button(/말해서 부르기/).click() })
   const rec = FakeRecognition.made[0]
   act(() => { rec.say('banana', true); rec.onend?.() })
@@ -298,10 +357,10 @@ it('말해서 부르기: 알아듣지 못하면 탓하지 않고 다시 말하�
   withoutRecognition()
 })
 
-it('말해서 부르기: 마이크를 쓸 수 없으면 카드로 넘어가고 버튼을 거둔다', () => {
+it('말해서 부르기: 마이크를 쓸 수 없으면 카드로 넘어가고 버튼을 거둔다', async () => {
   withRecognition()
   const acts: PetAction[] = []
-  act(() => { root.render(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={action => acts.push(action)} />) })
+  await renderCommands(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={action => acts.push(action)} />)
   act(() => { button(/말해서 부르기/).click() })
   const rec = FakeRecognition.made[0]
   act(() => { rec.onerror?.({ error: 'not-allowed' }); rec.onend?.() })
@@ -312,9 +371,9 @@ it('말해서 부르기: 마이크를 쓸 수 없으면 카드로 넘어가고 �
   withoutRecognition()
 })
 
-it('말해서 부르기: 조용하면 정해진 시간 뒤 스스로 멈춘다', () => {
+it('말해서 부르기: 조용하면 정해진 시간 뒤 스스로 멈춘다', async () => {
   withRecognition()
-  act(() => { root.render(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />) })
+  await renderCommands(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />)
   act(() => { button(/말해서 부르기/).click() })
   act(() => { vi.advanceTimersByTime(VOICE_LISTEN_MS) })
   expect(FakeRecognition.made[0].stopped).toBe(1)
@@ -371,14 +430,14 @@ it('기억 놀이: 날지 못하는 동료는 하늘 낱말을 높이 뛰기로 
   expect(spoken.at(-1)).toBe('Yes! Bird! Jump high!')
 })
 
-it('말해서 부르기: 보호자가 설정을 켜거나 끄면 열려 있는 재주 카드에 바로 반영한다', () => {
+it('말해서 부르기: 보호자가 설정을 켜거나 끄면 열려 있는 재주 카드에 바로 반영한다', async () => {
   withRecognition(false)
-  act(() => { root.render(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />) })
+  await renderCommands(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />)
   const hasMic = () => [...host.querySelectorAll('button')].some(entry => /말해서 부르기|그만 듣기/.test(entry.textContent ?? ''))
   expect(hasMic()).toBe(false)
   // 다른 탭에서 켬(storage 이벤트)
   localStorage.setItem('everyen-play-voice-commands', 'on')
-  act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'everyen-play-voice-commands' })) })
+  await act(async () => { window.dispatchEvent(new StorageEvent('storage', { key: 'everyen-play-voice-commands' })) })
   expect(hasMic()).toBe(true)
   // 듣는 중에 같은 탭에서 끔(설정 변경 이벤트) — 듣기를 멈추고 버튼을 거둔다
   act(() => { button(/말해서 부르기/).click() })

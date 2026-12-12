@@ -7,6 +7,9 @@ import { createRequire } from 'node:module'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
+/** 탭 이름 — 알림 점이 있으면 aria-label 이 「이벤트 — 받을 보상 3」 처럼 늘어나므로 앞머리로 맞춘다. */
+const tabName = (label: string) => new RegExp(`^${label}( — |$)`)
+
 const web = path.resolve(__dirname, '..'), root = path.resolve(web, '../..')
 const requireTool = createRequire(path.join(web, 'package.json'))
 const shotDir = path.join(root, 'output/play-reward-loop')
@@ -61,12 +64,12 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
     museum: page.locator('section[aria-labelledby="play-museum-title"]'),
   }
   const tabs = page.getByRole('tablist', { name: '성장 놀이터' })
-  const showTab = (label: string) => tabs.getByRole('tab', { name: label, exact: true }).click()
+  const showTab = (label: string) => tabs.getByRole('tab', { name: tabName(label) }).click()
   // 탭마다 그 패널만 그린다
   const byTab: [string, (keyof typeof sections)[]][] = [['집', ['home']], ['정원', ['garden']], ['탐험', ['expedition']], ['박물관', ['museum']], ['이벤트', []], ['동료', ['petCare', 'coinShop']]]
   for (const [label, names] of byTab) {
     await showTab(label)
-    await expect(tabs.getByRole('tab', { name: label, exact: true })).toHaveAttribute('aria-selected', 'true')
+    await expect(tabs.getByRole('tab', { name: tabName(label) })).toHaveAttribute('aria-selected', 'true')
     for (const name of names) await expect(sections[name], name).toBeVisible()
     await expect(page.locator('.play-hub-panel')).toHaveCount(1)
   }
@@ -78,11 +81,11 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
   await expect(market.locator('.play-market-stall')).toBeVisible()
   await expect(market.locator('.play-market-goals')).toBeVisible()
   // 화살표 키로 다음 탭
-  await tabs.getByRole('tab', { name: '동료', exact: true }).focus()
+  await tabs.getByRole('tab', { name: tabName('동료') }).focus()
   await page.keyboard.press('ArrowRight')
-  await expect(tabs.getByRole('tab', { name: '집', exact: true })).toBeFocused()
+  await expect(tabs.getByRole('tab', { name: tabName('집') })).toBeFocused()
   await showTab('동료')
-  await expect(sections.coinShop.locator('.play-wallet-count b')).toHaveText('510', { timeout: 10_000 })
+  await expect(page.locator('[data-hub-wallet] b')).toHaveText('510', { timeout: 10_000 })
 
   // 가구 구매 → 들고 있는 상태 → 1번 칸에 놓기
   await showTab('집')
@@ -101,6 +104,10 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
   // 씨앗 심기
   await showTab('정원')
   const garden = sections.garden
+  // G8: 씨앗 가게는 접혀 있다 — 씨앗 없이 빈 밭을 누르면 열린다
+  await expect(garden.locator('.play-garden-shop-toggle')).toHaveAttribute('aria-expanded', 'false')
+  await garden.locator('.play-garden-plots li[data-empty] .play-garden-plot-art').first().click()
+  await expect(garden.locator('.play-garden-shop-toggle')).toHaveAttribute('aria-expanded', 'true')
   await garden.getByRole('button', { name: /^데이지 씨앗 금화 6개/ }).click()
   await garden.getByRole('button', { name: '1번 빈 밭에 데이지 씨앗 심기', exact: true }).click()
   const plot = garden.locator('.play-garden-plots li').first().getByRole('button').first()
@@ -108,9 +115,9 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
   await expect(plot.locator('svg.play-garden-plant')).toHaveCount(1)
 
   // 지갑 = 510 − 침대 40 − 데이지 6
-  await expect(garden.locator('.play-garden-coins')).toHaveText('464')
+  await expect(page.locator('[data-hub-wallet] b')).toHaveText('464', { timeout: 10_000 })
   await showTab('동료')
-  await expect(sections.coinShop.locator('.play-wallet-count b')).toHaveText('464', { timeout: 10_000 })
+  await expect(page.locator('[data-hub-wallet] b')).toHaveText('464', { timeout: 10_000 })
   const stored = await page.evaluate(() => ({ home: localStorage.getItem('everyen-play-home:e2e-reward-child'), garden: localStorage.getItem('everyen-play-garden:e2e-reward-child') }))
   expect(stored.home).toContain('cloud-bed')
   expect(stored.garden).toContain('daisy')
@@ -176,7 +183,7 @@ test('Play 성장 허브 390px: 장면 우선 · 아래 아이콘 줄 · 전체 
   for (const tab of await tabs.getByRole('tab').all()) { const b = (await tab.boundingBox())!; expect(b.height).toBeGreaterThanOrEqual(44); expect(b.width).toBeGreaterThanOrEqual(44) }
 
   // 탭 → 시트 · 초점 가둠 · Esc 로 닫고 탭으로 초점 복귀
-  const homeTab = tabs.getByRole('tab', { name: '집', exact: true })
+  const homeTab = tabs.getByRole('tab', { name: tabName('집') })
   await homeTab.click()
   const sheet = page.getByRole('dialog', { name: '집' })
   await expect(sheet).toBeVisible()
@@ -190,14 +197,14 @@ test('Play 성장 허브 390px: 장면 우선 · 아래 아이콘 줄 · 전체 
   await expect(homeTab).toBeFocused()
 
   // 닫기 버튼
-  await tabs.getByRole('tab', { name: '정원', exact: true }).click()
+  await tabs.getByRole('tab', { name: tabName('정원') }).click()
   await page.getByRole('dialog', { name: '정원' }).getByRole('button', { name: '정원 닫기' }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(tabs.getByRole('tab', { name: '정원', exact: true })).toBeFocused()
+  await expect(tabs.getByRole('tab', { name: tabName('정원') })).toBeFocused()
 
   // 탭마다 시트 화면 사진(390px)
   for (const [id, label] of TAB_SHOTS) {
-    await tabs.getByRole('tab', { name: label, exact: true }).click()
+    await tabs.getByRole('tab', { name: tabName(label) }).click()
     const tabSheet = page.getByRole('dialog', { name: label })
     await expect(tabSheet).toBeVisible()
     await page.waitForTimeout(500)
@@ -224,7 +231,7 @@ test('Play 성장 허브 기능 상태: 패드 가로·세로 탭마다 화면 �
   await page.setViewportSize({ width: 1180, height: 820 })
   await open(page, missing, errors, 'features')
   const tabs = page.getByRole('tablist', { name: '성장 놀이터' })
-  const tab = (label: string) => tabs.getByRole('tab', { name: label, exact: true })
+  const tab = (label: string) => tabs.getByRole('tab', { name: tabName(label) })
 
   // 가로: 「다음 놀이 1번」이 첫 화면 안에 다 보인다(Round 8 지적 1) · 흐려진 낱말 칩
   await page.evaluate(() => window.scrollTo(0, 0))
@@ -241,6 +248,14 @@ test('Play 성장 허브 기능 상태: 패드 가로·세로 탭마다 화면 �
     await page.waitForTimeout(600)
     await page.screenshot({ path: path.join(shotDir, `tab-${id}-features-pad-land.png`) })
   }
+  // 이벤트(심사 Round 9 과제 6): 시즌 시작 스냅샷 대비 새로 기억한 낱말 4개로 첫 무대가 열린 공연 무대까지 내려 찍는다
+  await expect(tab('이벤트')).toHaveAttribute('aria-selected', 'true')
+  const stage = page.locator('section.play-st-stage').first()
+  await stage.scrollIntoViewIfNeeded()
+  await expect(stage).toContainText('새로 기억한 낱말 4개')
+  await expect(stage.locator('li[data-phase="ready"]').first()).toBeVisible()
+  await page.waitForTimeout(600)
+  await page.screenshot({ path: path.join(shotDir, 'tab-event-stage-features-pad-land.png') })
   // 박물관: 지금 기억 목록에 없는 전시물은 빛이 바랜 채 남는다 · 동료: 흐려진 낱말 「Remember ___?」 놀이
   await tab('박물관').click()
   await expect(page.locator('.play-museum-case[data-dim]').first()).toBeVisible()

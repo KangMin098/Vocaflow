@@ -3,8 +3,11 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { canDoLines, GrowthTabs, PlayGrowthTree } from '../PlayGrowthTree'
+import { canDoLines, GrowthTabs, hubAlertCounts, nextPlaySkill, PlayGrowthTree, useCountTo } from '../PlayGrowthTree'
 import { seoulDay, type PlayGrowth } from '@/lib/play-content/growth'
+import { calendarDay, cleanSeasonStarts, cleanWeekLog, mondayOf, nextSeasonStarts, nextWeekLog, pendingSeasonRewards, SEASON_EVENTS, seasonView } from '@/lib/play-content/seasons'
+import { EMPTY_GARDEN, plant } from '@/lib/play-content/garden'
+import { dayNumber } from '@/lib/play-content/pet-care'
 
 let host: HTMLDivElement, root: Root
 beforeEach(() => { host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
@@ -147,6 +150,25 @@ describe('나의 영어 나무', () => {
     expect(host.querySelector('.play-hub-stats')).toBeNull()
     expect(host.querySelector('.play-week-self')).toBeNull() // 주별 기록이 없으면 숨긴다
   })
+  it('sums up remembered words, faded words and this week’s 4-skill gain in one line inside today’s goal card (pad landscape first screen)', async () => {
+    const weeks = [{ start: 93, skills: { listen: 2, speak: 3, read: 1, write: 0 }, listening: null }, { start: 100, skills: { listen: 4, speak: 1, read: 2, write: 1 }, listening: null }]
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks, words: { known: 30, learned: 38, fading: 8, met: 50, next: 60, previous: 30 } })} />))
+    const glance = host.querySelector<HTMLElement>('.play-tree-live > .play-today-goal > .play-hub-glance')!
+    expect(glance).not.toBeNull()
+    expect(glance.previousElementSibling?.className).toBe('play-today-missions') // 오늘 목표 칸 맨 아래 — 새 칸을 더하지 않는다
+    const parts = [...glance.children] as HTMLElement[]
+    expect(parts.map(part => [part.dataset.stat, part.querySelector('b')?.textContent])).toEqual([['words', '38'], ['fading', '8'], ['week', '+4']])
+    // 같은 값이 아래 주간 칩과 자기 비교 줄에도 — 숫자가 서로 어긋나지 않는다(말하기는 줄었으니 늘어난 가지만 더한다: 듣기 2 + 읽기 1 + 쓰기 1)
+    expect(host.querySelector('.play-hub-stats li[data-stat=words] b')?.textContent).toBe('38')
+    expect(host.querySelector('.play-hub-stats li[data-stat=fading] b')?.textContent).toBe('8')
+    expect([...host.querySelectorAll('.play-week-self b')].map(b => b.textContent)).toEqual(['듣기 +2번', '읽기 +1번', '쓰기 +1번'])
+    expect(glance.querySelector('[data-stat=week] .sr-only')?.textContent).toBe(' (듣기 +2번, 읽기 +1번, 쓰기 +1번)')
+    expect(glance.querySelector('button')).toBeNull() // 누르는 칸은 아래 「다시 만날 낱말」 칩 하나
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 18, learned: 18, fading: 0, met: 40, next: 30, previous: 10 } })} />))
+    expect([...host.querySelectorAll<HTMLElement>('.play-hub-glance > span')].map(part => part.dataset.stat)).toEqual(['words']) // 주별 기록·흐려진 낱말이 없으면 그 칸은 뺀다
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 0, met: 0, next: 10, previous: 0 } })} />))
+    expect(host.querySelector('.play-hub-glance')).toBeNull()
+  })
   it('cheers the weekly goal once through the shared celebration queue', async () => {
     localStorage.setItem('everyen-play-week-goal:kid-week', JSON.stringify({ week: 100, met: false }))
     const weeks = [{ start: 93, skills: { listen: 1, speak: 0, read: 0, write: 0 }, listening: null }, { start: 100, skills: { listen: 3, speak: 0, read: 1, write: 0 }, listening: null }]
@@ -175,7 +197,7 @@ describe('나의 영어 나무', () => {
     const gauge = host.querySelector<HTMLElement>('.play-tree-gauge[data-gate=listen]')!
     expect(gauge.getAttribute('aria-valuenow')).toBe('89')
     expect(gauge.querySelector<HTMLElement>('span')?.style.getPropertyValue('--gauge')).toBe('89%')
-    expect(gauge.querySelector('.play-tree-gate-now')?.textContent).toBe('지금 62%')
+    expect(gauge.querySelector('.play-tree-gate-now')?.textContent).toBe('지금 62% · 눌러서 듣기 놀이') // 성장 허브는 게이지를 눌러 듣기 놀이로 간다(L10)
     expect(gauge.textContent).toContain('70%')
   })
   it('shows a 4-week play card from real weekly records only', async () => {
@@ -301,5 +323,216 @@ describe('나의 영어 나무', () => {
   it('builds can-do lines only from real counts, never level labels', () => {
     expect(canDoLines(growth())).toEqual(['영어 낱말 18개를 기억하고 있어요', '이번 주에는 처음 듣고 바로 맞힌 게 지난주보다 많아요', '영어 그림책과 문장을 12번 읽었어요'])
     expect(canDoLines(growth({ words: { known: 0, met: 0, next: 10, previous: 0 }, listening: { week: 40, lastWeek: 60 }, skills: { listen: { total: 0, today: 0, week: 0 }, speak: { total: 0, today: 0, week: 0 }, read: { total: 0, today: 0, week: 0 }, write: { total: 0, today: 0, week: 0 } } }))).toEqual([])
+  })
+})
+
+describe('성장 허브 묶음 B — 배지판 · 막힌 단계 바로 연습 · 한 지갑 · 탭 알림 점', () => {
+  const wideScreen = (reduce = false) => vi.fn((query: string) => ({ matches: query.includes('min-width: 1024px') || (reduce && query.includes('reduce')), media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() })) as unknown as typeof window.matchMedia
+  const panels = { buddy: <p>buddy</p>, home: <p>home</p>, garden: <p>garden</p>, market: <p>market</p>, trip: <p>trip</p>, museum: <button type="button" className="panel-press">museum</button>, event: <button type="button" className="panel-press">event</button> }
+  const TABS = ['buddy', 'home', 'garden', 'market', 'trip', 'museum', 'event']
+  const tab = (id: string) => host.querySelector<HTMLButtonElement>(`#play-growth-tab-${id}`)!
+  let original: typeof window.matchMedia
+  beforeEach(() => { original = window.matchMedia; window.matchMedia = wideScreen() })
+  afterEach(() => { window.matchMedia = original; vi.unstubAllGlobals() })
+
+  it('L8: shows earned badges and 「다음 배지까지 n」 from real records in a folded board, and keeps them when records drop', async () => {
+    const rich = growth({ words: { known: 33, learned: 33, met: 50, next: 60, previous: 30 }, playDays: 8, listening: { week: null, lastWeek: null } })
+    await act(async () => root.render(<PlayGrowthTree growth={rich} childId="kid-badges" />))
+    const board = host.querySelector<HTMLDetailsElement>('.play-hub-hero > details.play-badges')!
+    expect(board).not.toBeNull()
+    expect(board.open).toBe(false) // 접혀 있어 첫 화면 높이를 늘리지 않는다
+    expect(board.previousElementSibling?.className).not.toBe('play-tree-live') // 다음 놀이 1번(장면 덩어리) 뒤
+    // 받은 배지: 낱말 10·30 · 논 날 7 — 그 밖은 아직(자물쇠 + 이름표 「아직」)
+    const earned = () => [...board.querySelectorAll<HTMLLIElement>('li[data-badge][data-earned]')].map(li => li.dataset.badge)
+    expect(earned()).toEqual(['words-10', 'words-30', 'days-7'])
+    expect(board.querySelector('li[data-badge=words-60]')?.getAttribute('aria-label')).toBe('낱말 60개 아직')
+    expect(board.querySelector('li[data-badge=words-30]')?.getAttribute('aria-label')).toBe('낱말 30개 받았어요')
+    expect(board.querySelector('.play-badges-count')?.textContent).toBe('업적 배지 3/23') // 떠올리기 기록이 없으면 그 묶음(2개)은 세지 않는다
+    // 다음 배지까지: 논 날 14일까지 6일(6/14) · 낱말 60개까지 27개(27/60) · 듣기 꽃까지 놀이 80번(80/100) · 듣기 70% 주 1주(1/1) → 남은 비율이 가장 작은 것
+    expect(board.querySelector('.play-badges-next')?.textContent).toBe('다음 배지까지 6일 · 논 날 14일')
+    expect([...board.querySelectorAll('.play-badges-families > li')].map(li => [li.getAttribute('data-family'), li.querySelector('.play-badges-left')?.textContent])).toEqual([
+      ['words', '다음 배지까지 27개 · 낱말 60개'], ['days', '다음 배지까지 6일 · 논 날 14일'], ['skills', '다음 배지까지 80번 · 듣기 꽃'], ['listen', '다음 배지까지 1주 · 듣기 70% 첫 주'],
+    ])
+    expect(JSON.parse(localStorage.getItem('everyen-local-play-badges:kid-badges')!)).toMatchObject({ v: 1, words: 33, days: 8 })
+    // 서버 값이 잠시 작아져도(낱말 33 → 12, 논 날 8 → 2) 받은 배지는 그대로
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 12, learned: 12, met: 50, next: 30, previous: 10 }, playDays: 2, listening: { week: null, lastWeek: null } })} childId="kid-badges" />))
+    expect(earned()).toEqual(['words-10', 'words-30', 'days-7'])
+    // 떠올리기 정답 기록이 오면 그 묶음을 그린다
+    await act(async () => root.render(<PlayGrowthTree growth={rich} childId="kid-badges" recallCorrect={11} />))
+    expect(earned()).toContain('recall-10')
+    expect(board.querySelector('.play-badges-count')?.textContent).toBe('업적 배지 4/25')
+  })
+
+  it('L8: cheers a badge once through the celebration queue at the moment it is earned (not on the first visit)', async () => {
+    localStorage.removeItem('everyen-local-play-badges:kid-badge-cheer')
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 28, learned: 28, met: 50, next: 30, previous: 10 } })} childId="kid-badge-cheer" />))
+    expect(host.querySelector('.play-badges-cheer')).toBeNull() // 처음 보는 기기: 기준만
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 31, learned: 31, met: 50, next: 60, previous: 30 } })} childId="kid-badge-cheer" />))
+    await act(async () => new Promise<void>(resolve => setTimeout(resolve, 0)))
+    const cheers = [...host.querySelectorAll('.play-badges-cheer')]
+    // 성장 축하(0순위 — 낱말 이정표)가 먼저 차례를 쥐면 배지 축하는 그 뒤에 온다 — 차례표가 비면 한 번 뜬다
+    if (!cheers.length) {
+      await act(async () => host.querySelector<HTMLButtonElement>('.play-growth-party .kids-button')?.click())
+      await act(async () => new Promise<void>(resolve => setTimeout(resolve, 0)))
+    }
+    const cheer = host.querySelector('.play-badges-cheer')!
+    expect(cheer.getAttribute('role')).toBe('status')
+    expect(cheer.textContent).toBe('새 배지!낱말 30개')
+  })
+
+  it('L10: the listening-gate gauge is a button that goes straight to the existing next-play entry (listening practice)', async () => {
+    const onNextPlay = vi.fn()
+    const skills = { listen: { total: 120, today: 0, week: 0 }, speak: { total: 120, today: 0, week: 0 }, read: { total: 120, today: 0, week: 0 }, write: { total: 120, today: 0, week: 0 } }
+    const held = growth({ skills, listening: { week: 62, lastWeek: null } })
+    await act(async () => root.render(<PlayGrowthTree growth={held} onNextPlay={onNextPlay} />))
+    const care = host.querySelector<HTMLElement>('.play-tree-care')!
+    const go = care.querySelector<HTMLButtonElement>('.play-tree-gauge-go')!
+    expect(go.parentElement).toBe(care)
+    expect(care.dataset.go).toBe('listen')
+    expect(go.dataset.skill).toBe('listen')
+    expect(go.getAttribute('aria-label')).toBe('듣기 놀이 하러 가기 — 듣고 바로 맞히기 70% 넘으면 「꽃」이 돼요. 지금 62%')
+    expect(care.querySelector('.play-tree-gauge[role=progressbar]')?.getAttribute('aria-valuenow')).toBe('89') // 막대는 그대로(새 줄을 더하지 않는다)
+    await act(async () => go.click())
+    expect(onNextPlay).toHaveBeenCalledOnce()
+    // 그 입구가 듣기를 추천하도록 넘길 값
+    expect(nextPlaySkill(held)).toBe('listen')
+    expect(nextPlaySkill(growth())).toBe('write')
+    // 문턱에 막히지 않았으면 게이지는 막대일 뿐
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} onNextPlay={onNextPlay} />))
+    expect(host.querySelector('.play-tree-gauge-go')).toBeNull()
+    expect(host.querySelector<HTMLElement>('.play-tree-care')?.dataset.go).toBeUndefined()
+  })
+
+  it('E8: keeps one and the same wallet node on all seven tab heads (outside the panel)', async () => {
+    await act(async () => root.render(<GrowthTabs childId="kid-wallet" growth={growth()} panels={panels} />))
+    const wallet = host.querySelector<HTMLElement>('.play-hub-wallet')!
+    expect(wallet.parentElement?.className).toBe('play-hub-main')
+    expect(wallet.previousElementSibling?.getAttribute('role')).toBe('tablist')
+    const coins = Number(wallet.querySelector('b')?.textContent)
+    expect(coins).toBeGreaterThan(0)
+    expect(wallet.querySelector('.sr-only')?.textContent).toBe(`금화 ${coins}개`)
+    for (const id of TABS) {
+      await act(async () => tab(id).click())
+      expect(host.querySelector('[role=tabpanel]')?.getAttribute('data-tab')).toBe(id)
+      expect(host.querySelectorAll('.play-hub-wallet')).toHaveLength(1)
+      expect(host.querySelector('.play-hub-wallet')).toBe(wallet)
+      expect(wallet.closest('.play-hub-panel')).toBeNull()
+    }
+    // 좁은 화면: 시트 머리의 같은 자리
+    await act(async () => root.unmount())
+    root = createRoot(host)
+    window.matchMedia = vi.fn(() => ({ matches: false, media: '', addEventListener: vi.fn(), removeEventListener: vi.fn() })) as unknown as typeof window.matchMedia
+    await act(async () => root.render(<GrowthTabs childId="kid-wallet" growth={growth()} panels={panels} />))
+    expect(host.querySelector('.play-hub-wallet')).toBeNull() // 시트가 닫혀 있으면 머리도 없다
+    await act(async () => tab('trip').click())
+    expect(host.querySelector('.play-hub-sheet-head > .play-hub-wallet b')?.textContent).toBe(String(coins))
+    // 성장 값이 없으면(옛 호출) 지갑을 그리지 않는다
+    await act(async () => root.render(<GrowthTabs childId="kid-wallet" panels={panels} />))
+    expect(host.querySelector('.play-hub-wallet')).toBeNull()
+  })
+
+  it('E8: counts the wallet number up as coins grow (a few frames), and the counter also runs down; reduced motion jumps', async () => {
+    const frames: FrameRequestCallback[] = []
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => { frames.push(cb); return frames.length })
+    vi.stubGlobal('cancelAnimationFrame', vi.fn())
+    const flush = async (t: number) => { await act(async () => { for (const cb of frames.splice(0)) cb(t) }) }
+    await act(async () => root.render(<GrowthTabs childId="kid-count" growth={growth()} panels={panels} />))
+    const wallet = host.querySelector<HTMLElement>('.play-hub-wallet')!
+    const before = Number(wallet.querySelector('b')?.textContent)
+    const more = growth({ skills: { listen: { total: 40, today: 3, week: 8 }, speak: { total: 5, today: 0, week: 2 }, read: { total: 12, today: 1, week: 4 }, write: { total: 2, today: 0, week: 1 } } })
+    await act(async () => root.render(<GrowthTabs childId="kid-count" growth={more} panels={panels} />))
+    const after = Number(wallet.querySelector('.sr-only')?.textContent?.replace(/\D/g, ''))
+    expect(after).toBeGreaterThan(before)
+    expect(wallet.dataset.dir).toBe('up')
+    expect(Number(wallet.querySelector('b')?.textContent)).toBe(before) // 아직 세기 전
+    await flush(1000)
+    await flush(1400)
+    const middle = Number(wallet.querySelector('b')?.textContent)
+    expect(middle).toBeGreaterThan(before)
+    expect(middle).toBeLessThan(after)
+    await flush(1800)
+    expect(Number(wallet.querySelector('b')?.textContent)).toBe(after)
+    expect(wallet.dataset.dir).toBeUndefined()
+
+    // 내려가는 쪽(꾸미기를 사서 줄면)과 움직임 줄이기: 같은 세기 훅
+    function Count({ value }: { value: number }) { const { shown, dir } = useCountTo(value); return <output data-dir={dir ?? undefined}>{shown}</output> }
+    await act(async () => root.render(<Count value={50} />))
+    await act(async () => root.render(<Count value={20} />))
+    const out = host.querySelector<HTMLOutputElement>('output')!
+    expect([out.textContent, out.dataset.dir]).toEqual(['50', 'down'])
+    await flush(0)
+    await flush(400)
+    expect(Number(out.textContent)).toBeLessThan(50)
+    expect(Number(out.textContent)).toBeGreaterThan(20)
+    await flush(800)
+    expect([out.textContent, out.dataset.dir]).toEqual(['20', undefined])
+    window.matchMedia = wideScreen(true)
+    await act(async () => root.render(<Count value={90} />))
+    expect([out.textContent, out.dataset.dir]).toEqual(['90', undefined]) // 동작 줄이기는 즉시
+    expect(frames).toHaveLength(0)
+  })
+
+  it('V10: puts a numbered dot and 「받을 보상 N」 on the event tab from the season rewards waiting, and recounts after a claim', async () => {
+    const NOW = new Date('2027-01-13T10:00:00') // 겨울 7주째
+    const THIS = mondayOf(calendarDay(NOW))
+    const week = (start: number, listen: number) => ({ start, skills: { listen, speak: 0, read: 0, write: 0 }, listening: null })
+    const g = growth({ skills: { listen: { total: 2, today: 0, week: 2 }, speak: { total: 0, today: 0, week: 0 }, read: { total: 0, today: 0, week: 0 }, write: { total: 0, today: 0, week: 0 } }, daysThisWeek: 1, weeks: [week(THIS - 7, 5), week(THIS, 2)], words: { known: 0, met: 0, next: 10, previous: 0 } })
+    const kid = 'kid-alert'
+    const stored = { [String(THIS - 7)]: { plays: 5, speak: 0, read: 0, days: 4 } }
+    localStorage.setItem(`everyen-play-event-weeks:${kid}`, JSON.stringify(stored))
+    const log = nextWeekLog(cleanWeekLog(stored), g, NOW)
+    const starts = nextSeasonStarts(cleanSeasonStarts(stored), g, log, NOW)
+    const waiting = pendingSeasonRewards(g, [], [], log, NOW, [], { starts, stageLog: [] })
+    expect(waiting).toBeGreaterThan(1)
+    await act(async () => root.render(<GrowthTabs childId={kid} growth={g} now={NOW} panels={panels} />))
+    expect(tab('event').getAttribute('aria-label')).toBe(`이벤트 — 받을 보상 ${waiting}`)
+    expect(tab('event').querySelector('.play-hub-tab-dot')?.textContent).toBe(String(waiting))
+    expect(tab('event').querySelector('.play-hub-tab-dot')?.getAttribute('aria-hidden')).toBe('true') // 수는 이름표가 읽는다
+    expect(tab('home').hasAttribute('aria-label')).toBe(false) // 알림 없는 탭은 그대로
+    expect(tab('home').querySelector('.play-hub-tab-dot')).toBeNull()
+    // 이벤트 탭에서 한 단을 받으면(보상 길 기록) 패널을 누른 뒤 다시 센다
+    const view = seasonView(SEASON_EVENTS.find(event => event.id === 'winter')!, g, [], [], log, NOW, [], { starts, stageLog: [] })!
+    const tier = view.weeks.flatMap(item => item.tiers).find(item => item.reached && !item.claimed && item.reward.kind !== 'sticker')!
+    await act(async () => tab('event').click())
+    localStorage.setItem(`everyen-play-events:${kid}`, JSON.stringify([tier.key]))
+    await act(async () => host.querySelector<HTMLButtonElement>('.panel-press')!.click())
+    await act(async () => new Promise<void>(resolve => setTimeout(resolve, 0)))
+    expect(tab('event').getAttribute('aria-label')).toBe(`이벤트 — 받을 보상 ${waiting - 1}`)
+  })
+
+  it('V10: counts the museum’s new donations on the tab and clears it after the ritual is seen', async () => {
+    const kid = 'kid-museum-dot'
+    const g = growth({ knownWords: ['cat', 'dog'], learnedWords: ['cat', 'dog'], words: { known: 2, learned: 2, met: 2, next: 10, previous: 0 } })
+    await act(async () => root.render(<GrowthTabs childId={kid} growth={g} now={new Date('2026-12-13T10:00:00')} panels={panels} />))
+    expect(tab('museum').getAttribute('aria-label')).toBe('박물관 — 새 기증 2')
+    localStorage.setItem(`everyen-play-museum-donated:${kid}`, JSON.stringify(['cat', 'dog']))
+    await act(async () => tab('museum').click())
+    expect(tab('museum').hasAttribute('aria-label')).toBe(false)
+    expect(tab('museum').querySelector('.play-hub-tab-dot')).toBeNull()
+  })
+
+  it('V10: hubAlertCounts reads garden (fully bloomed), expedition (arrived postcard) and museum with the genre functions only', () => {
+    const now = new Date('2026-12-13T10:00:00')
+    const today = dayNumber(now)
+    const g = growth({ playDays: 10 })
+    const garden = plant(EMPTY_GARDEN, 0, 'daisy', 0, 99) // 데이지: 하루 한 단계 → 논 날 10이면 다 핀 꽃
+    const growing = plant(garden, 1, 'starbell', 9, 99)
+    const store = new Map<string, string>([[`everyen-play-trip:kid-x`, JSON.stringify({ trip: { place: 'word-forest', companionId: 'lumi', stage: 1, startDays: 10, startPlays: 30, startDay: today - 1 }, album: [] })]])
+    const read = (key: string) => store.get(key) ?? null
+    // 놀이 39번(30에서 +9 ≥ 5) · 출발 다음 날 → 돌아와 엽서를 받을 차례
+    // (이벤트 수는 그날 열린 시즌에 따라 붙는다 — 여기서는 정원·탐험·박물관만 본다)
+    const genre = (alerts: ReturnType<typeof hubAlertCounts>) => ({ garden: alerts.garden, trip: alerts.trip, museum: alerts.museum })
+    expect(genre(hubAlertCounts(g, 'kid-x', now, { track: [], owned: [], garden: growing }, read))).toEqual({ garden: 1, trip: 1, museum: undefined })
+    // 아직 하룻밤이 안 지났으면 엽서는 없다 · 정원이 비면 없다
+    store.set('everyen-play-trip:kid-x', JSON.stringify({ trip: { place: 'word-forest', companionId: 'lumi', stage: 1, startDays: 10, startPlays: 30, startDay: today }, album: [] }))
+    expect(genre(hubAlertCounts(g, 'kid-x', now, { track: [], owned: [], garden: EMPTY_GARDEN }, read))).toEqual({ garden: undefined, trip: undefined, museum: undefined })
+    // 저장값이 깨져도 다른 장르 수는 낸다
+    store.set('everyen-play-trip:kid-x', '{not json')
+    expect(genre(hubAlertCounts(g, 'kid-x', now, { track: [], owned: [], garden }, read))).toEqual({ garden: 1, trip: undefined, museum: undefined })
+    // 박물관: 기증 의식을 아직 보지 않은 새 기억 낱말 수
+    const words = growth({ knownWords: ['cat', 'dog'], learnedWords: ['cat', 'dog'], words: { known: 2, learned: 2, met: 2, next: 10, previous: 0 } })
+    expect(hubAlertCounts(words, 'kid-x', now, { track: [], owned: [], garden: EMPTY_GARDEN }, read).museum).toBe(2)
+    store.set('everyen-play-museum-donated:kid-x', JSON.stringify(['cat']))
+    expect(hubAlertCounts(words, 'kid-x', now, { track: [], owned: [], garden: EMPTY_GARDEN }, read).museum).toBe(1)
   })
 })

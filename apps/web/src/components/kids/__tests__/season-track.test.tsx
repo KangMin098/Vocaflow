@@ -8,6 +8,7 @@ import { act } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { SeasonQuest } from '../PlaySeasonTrack'
 import { PlayRecallProvider } from '../PlayRecall'
+import { HubWalletProvider } from '../HubWalletContext'
 import { calendarDay, mondayOf, trackKey } from '@/lib/play-content/seasons'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 
@@ -62,6 +63,12 @@ it('단 카드에 보상 이름이 보이고, 2주부터 1단 스티커를 받�
   expect(JSON.parse(localStorage.getItem('everyen-play-events:kid-1') ?? '[]')).not.toContain('track:winter:2026:w7:1')
   expect(byLabel('이번 주 1단 소나무 스티커 받기')).toBeUndefined()
   expect(spoken).toEqual(['pine tree'])
+  // 받은 스티커가 앨범 칸으로 날아가는 동안은 받기 전 숫자 — 닿으면(애니메이션 끝) 오른다
+  const fly = host.querySelector('.play-st-fly')!
+  expect(fly.getAttribute('data-to')).toBe('album')
+  expect(host.textContent).toContain('스티커 0/12')
+  act(() => { fly.dispatchEvent(new Event('animationend', { bubbles: true })) })
+  expect(host.querySelector('.play-st-fly')).toBeNull()
   expect(host.textContent).toContain('스티커 1/12')
   // 앨범에서 누르면 다시 들려준다
   act(() => { byLabel('pine tree, 소나무 스티커 — 영어로 듣기')!.click() })
@@ -243,6 +250,8 @@ it('공연 무대: 시즌 시작 스냅샷 대비 새로 기억한 낱말로만 
   act(() => { byLabel('공연 1등급 첫 무대 눈꽃 도장 받기')!.click() })
   expect(JSON.parse(localStorage.getItem('everyen-play-season-stage:kid-1') ?? '[]')).toEqual(['stage:winter:2026:1'])
   expect(host.textContent).toContain('공연 등급 「첫 무대」에 올랐어요')
+  // 공연 도장도 그 등급 칸에서 도장 보관함으로 날아간다
+  expect(host.querySelector('.play-st-fly')?.getAttribute('data-to')).toBe('stamp')
   expect(host.querySelector('.play-st-badge[data-tone="stage"]')?.textContent).toContain('첫 무대')
   expect(host.textContent).toContain('쓸 수 있는 도장 1개')
   // 금화 기록(track 키)은 만들지 않고, 스냅샷은 그대로 남는다
@@ -250,9 +259,18 @@ it('공연 무대: 시즌 시작 스냅샷 대비 새로 기억한 낱말로만 
   expect(JSON.parse(localStorage.getItem('everyen-play-event-weeks:kid-1') ?? '{}')['start:winter:2026']).toEqual({ learned: 2, plays: 3, week: 1, avg: 0 })
 })
 
+it('공연 무대: 두 기기 스냅샷이 합쳐진 목록(합집합)이면 지금 낱말 중 목록에 없는 낱말만 센다', () => {
+  // 합쳐진 목록에는 이 기기가 스냅샷을 만든 뒤 다른 패드가 먼저 본 낱말(cold)도 있다 → 새 낱말은 hat·tree·milk 셋
+  localStorage.setItem('everyen-play-event-weeks:kid-1', JSON.stringify({ 'start:winter:2026': { learned: 3, plays: 3, week: 1, avg: 0, words: ['star', 'moon', 'cold'] } }))
+  act(() => { root.render(<SeasonQuest growth={{ ...growth, learnedWords: learned(6) }} childId="kid-1" now={NOW} />) })
+  expect(host.querySelector('.play-st-stage')?.textContent).toContain('새로 기억한 낱말 3개')
+  expect(byLabel('공연 1등급 첫 무대 눈꽃 도장 받기')).toBeTruthy()
+})
+
 it('공연 무대: 처음 보면 지금 기록으로 스냅샷을 남겨 0부터 센다 · 낱말 기록이 없으면 스냅샷 없이 잠근다', () => {
   act(() => { root.render(<SeasonQuest growth={{ ...growth, learnedWords: learned(5) }} childId="kid-1" now={NOW} />) })
-  expect(JSON.parse(localStorage.getItem('everyen-play-event-weeks:kid-1') ?? '{}')['start:winter:2026']).toMatchObject({ learned: 5, plays: 2, week: 7 })
+  // 스냅샷은 그때 이미 기억하던 낱말 목록(정렬)까지 남긴다 — 두 패드의 스냅샷이 동기화로 합쳐져도 같은 수를 본다
+  expect(JSON.parse(localStorage.getItem('everyen-play-event-weeks:kid-1') ?? '{}')['start:winter:2026']).toMatchObject({ learned: 5, plays: 2, week: 7, words: ['cold', 'hat', 'moon', 'star', 'tree'] })
   expect(host.querySelector('.play-st-stage')?.textContent).toContain('새로 기억한 낱말 0개')
   expect(buttons().some(button => button.getAttribute('aria-label')?.startsWith('공연 '))).toBe(false)
   act(() => root.unmount())
@@ -352,4 +370,166 @@ it('시즌 회고(축제 주간): 이번 시즌 새로 기억한 낱말 수를 �
   expect(soft.textContent).toContain('새 낱말은 다음 시즌에 함께 키워요')
   expect(soft.textContent).not.toMatch(/\d/)
   expect(eventCard('holiday').querySelector('.play-st-recap')?.textContent).toContain('스티커는 다음 시즌 앨범에서 함께 모아요')
+})
+
+// ── 받는 순간 손맛(V9): 받은 보상이 보관함으로 날아가고, 닿는 순간 숫자가 오른다 ─────────────
+
+const vault = (id: string, eventId = 'winter') => eventCard(eventId).querySelector(`.play-st-head [data-vault="${id}"]`)!
+/** 보관함 칸의 숫자(「+N」 떠오름은 빼고 첫 숫자) */
+const numberIn = (node: Element) => Number([...node.childNodes].filter(child => !(child instanceof HTMLElement && child.classList.contains('play-st-plus'))).map(child => child.textContent).join('').match(/\d+/)?.[0])
+
+it('V9: 받기 → 보상 그림이 그 칸에서 튀어나와 도장 보관함으로 날아가고, 닿는 순간 숫자가 오른다(기록은 누른 순간 저장)', () => {
+  vi.useFakeTimers()
+  try {
+    seedLastWeek()
+    act(() => { root.render(<SeasonQuest growth={growth} childId="kid-1" now={NOW} />) })
+    // 머리 띠의 보관함 네 칸: 지갑 · 옷장 · 도장 · 스티커 앨범
+    expect(['wallet', 'wardrobe', 'stamp', 'album'].map(id => Boolean(vault(id)))).toEqual([true, true, true, true])
+    act(() => { byLabel('6주, 받을 보상 5개')!.click() })
+    act(() => { byLabel('6주 5단 눈꽃 큰 도장 받기')!.click() })
+    expect(JSON.parse(localStorage.getItem('everyen-play-events:kid-1') ?? '[]')).toContain('track:winter:2026:w6:5')
+    const fly = eventCard('winter').querySelector('.play-st-fly')!
+    // 카드 바로 아래에 그려 카드 기준 자리로 난다
+    expect(fly.parentElement).toBe(eventCard('winter'))
+    expect(fly.getAttribute('data-to')).toBe('stamp')
+    expect(fly.getAttribute('data-motion')).toBe('fly')
+    expect(fly.getAttribute('aria-hidden')).toBe('true')
+    // 날아가는 그림 = 받은 보상 그림(큰 도장) · 출발점은 받은 칸(data-reward-key)에서 잰다
+    expect(fly.querySelector('.play-st-stamp[data-big]')).toBeTruthy()
+    expect(host.querySelector('[data-reward-key="track:winter:2026:w6:5"]')).toBeTruthy()
+    expect((fly as HTMLElement).style.getPropertyValue('--fly-dx')).toMatch(/px$/)
+    // 날아가는 동안: 도장 칸은 받기 전 숫자 + 날아오는 중 표시
+    expect(vault('stamp').hasAttribute('data-incoming')).toBe(true)
+    expect(vault('stamp').textContent).toContain('모은 눈꽃 도장 0개')
+    expect(vault('stamp').hasAttribute('data-bump')).toBe(false)
+    // 닿는다(애니메이션 끝 신호가 없어도 시간이 지나면 닿는다)
+    act(() => { vi.advanceTimersByTime(1100) })
+    expect(eventCard('winter').querySelector('.play-st-fly')).toBeNull()
+    expect(vault('stamp').hasAttribute('data-incoming')).toBe(false)
+    expect(vault('stamp').hasAttribute('data-bump')).toBe(true)
+    expect(vault('stamp').textContent).toContain('모은 눈꽃 도장 3개')
+    expect(vault('stamp').querySelector('.play-st-plus')?.textContent).toBe('+3')
+    // 톡 튀기·「+N」은 잠깐만
+    act(() => { vi.advanceTimersByTime(1100) })
+    expect(vault('stamp').hasAttribute('data-bump')).toBe(false)
+    expect(vault('stamp').querySelector('.play-st-plus')).toBeNull()
+    expect(vault('stamp').textContent).toContain('모은 눈꽃 도장 3개')
+  } finally { vi.useRealTimers() }
+})
+
+it('V9: 금화 단은 지갑으로, 꾸미기 단은 옷장으로 날아가 닿으면 수가 오른다 · 잇달아 받으면 앞의 것은 바로 닿는다', () => {
+  vi.useFakeTimers()
+  try {
+    const first = new Date('2026-12-02T10:00:00') // 겨울 1주째
+    const start = mondayOf(calendarDay(first))
+    const busy: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: s(6) }, daysThisWeek: 4, weeks: [{ start, skills: { listen: 6, speak: 0, read: 0, write: 0 }, listening: null }] }
+    act(() => { root.render(<SeasonQuest growth={busy} childId="kid-1" now={first} />) })
+    const coinsBefore = numberIn(vault('wallet'))
+    const wardrobeBefore = numberIn(vault('wardrobe'))
+    act(() => { byLabel('이번 주 1단 금화 5 받기')!.click() })
+    expect(eventCard('winter').querySelector('.play-st-fly')?.getAttribute('data-to')).toBe('wallet')
+    expect(eventCard('winter').querySelector('.play-st-fly .play-coin')).toBeTruthy()
+    expect(numberIn(vault('wallet'))).toBe(coinsBefore)
+    act(() => { vi.advanceTimersByTime(1100) })
+    expect(numberIn(vault('wallet'))).toBe(coinsBefore + 5)
+    expect(vault('wallet').querySelector('.play-st-plus')?.textContent).toBe('+5')
+    // 꾸미기 단 → 옷장. 날아가는 중에 다른 단을 받으면 앞의 비행은 바로 닿고 새 비행이 뜬다
+    const decor = buttons().find(button => /^이번 주 5단 .+ 받기$/.test(button.getAttribute('aria-label') ?? ''))!
+    act(() => { decor.click() })
+    expect(eventCard('winter').querySelector('.play-st-fly')?.getAttribute('data-to')).toBe('wardrobe')
+    expect(numberIn(vault('wardrobe'))).toBe(wardrobeBefore)
+    act(() => { byLabel('이번 주 2단 눈꽃 도장 받기')!.click() })
+    expect(numberIn(vault('wardrobe'))).toBe(wardrobeBefore + 1)
+    expect(eventCard('winter').querySelectorAll('.play-st-fly')).toHaveLength(1)
+    expect(eventCard('winter').querySelector('.play-st-fly')?.getAttribute('data-to')).toBe('stamp')
+  } finally { vi.useRealTimers() }
+})
+
+it('V9: 움직임 줄이기에서는 날지 않고 보관함 자리에서 페이드만(CSS 도 이동·확대 없이 페이드)', () => {
+  const original = window.matchMedia
+  Object.defineProperty(window, 'matchMedia', { configurable: true, value: (query: string) => ({ matches: query.includes('prefers-reduced-motion'), media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }) })
+  try {
+    seedLastWeek()
+    act(() => { root.render(<SeasonQuest growth={growth} childId="kid-1" now={NOW} />) })
+    act(() => { byLabel('이번 주 1단 소나무 스티커 받기')!.click() })
+    const fly = eventCard('winter').querySelector('.play-st-fly')!
+    expect(fly.getAttribute('data-motion')).toBe('fade')
+    expect((fly as HTMLElement).style.getPropertyValue('--fly-dx')).toBe('0px')
+    expect((fly as HTMLElement).style.getPropertyValue('--fly-dy')).toBe('0px')
+    act(() => { fly.dispatchEvent(new Event('animationend', { bubbles: true })) })
+    expect(vault('album').textContent).toContain('스티커 1/12')
+  } finally { Object.defineProperty(window, 'matchMedia', { configurable: true, value: original }) }
+  const css = readFileSync(join(__dirname, '../play-season-track.css'), 'utf8')
+  const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
+  const flyRule = reduced.split('\n').find(line => line.includes('.play-st-fly'))!
+  expect(flyRule).toMatch(/transform: none/)
+  expect(flyRule).toMatch(/animation: play-st-fly-fade/)
+  const fade = css.match(/@keyframes play-st-fly-fade \{.*\}/)?.[0] ?? ''
+  expect(fade).toMatch(/opacity/)
+  expect(fade).not.toMatch(/transform/)
+  expect(reduced.split('\n').find(line => line.includes('.play-st-badge[data-bump]'))).toMatch(/play-st-fade/)
+})
+
+// ── 성장 허브 안: 머리 지갑(HubWallet) 하나만 금화를 보인다 ─────────────
+
+it('허브 안: 카드 보관함에 지갑 칸이 없고, 금화 단은 허브 머리 지갑으로 날아가 그 옆에 「+N」이 뜬다', () => {
+  vi.useFakeTimers()
+  const hub = document.createElement('p')
+  hub.setAttribute('data-hub-wallet', '')
+  document.body.appendChild(hub)
+  try {
+    const first = new Date('2026-12-02T10:00:00') // 겨울 1주째
+    const start = mondayOf(calendarDay(first))
+    const busy: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: s(6) }, daysThisWeek: 4, weeks: [{ start, skills: { listen: 6, speak: 0, read: 0, write: 0 }, listening: null }] }
+    act(() => { root.render(<HubWalletProvider shown><SeasonQuest growth={busy} childId="kid-1" now={first} /></HubWalletProvider>) })
+    // 지갑 칸만 빠지고 옷장·도장 칸은 그대로
+    expect(eventCard('winter').querySelector('.play-st-head [data-vault="wallet"]')).toBeNull()
+    expect(eventCard('winter').querySelector('.play-st-head [data-tone="coin"]')).toBeNull()
+    expect(Boolean(vault('wardrobe')) && Boolean(vault('stamp'))).toBe(true)
+    act(() => { byLabel('이번 주 1단 금화 5 받기')!.click() })
+    // 날아가는 그림은 카드 밖(문서 맨 위 층)에서 허브 지갑으로 — 카드 안에는 없다
+    expect(eventCard('winter').querySelector('.play-st-fly')).toBeNull()
+    const fly = [...document.body.children].find(node => node.classList.contains('play-st-fly'))!
+    expect(fly.getAttribute('data-dest')).toBe('hub')
+    expect(fly.getAttribute('data-to')).toBe('wallet')
+    expect(fly.getAttribute('data-motion')).toBe('fly')
+    expect(fly.querySelector('.play-coin')).toBeTruthy()
+    act(() => { vi.advanceTimersByTime(1100) })
+    expect(document.body.querySelector('.play-st-fly')).toBeNull()
+    const plus = [...document.body.children].find(node => node.matches('.play-st-plus[data-dest="hub"]'))!
+    expect(plus.textContent).toBe('+5')
+    expect(plus.getAttribute('aria-hidden')).toBe('true')
+    act(() => { vi.advanceTimersByTime(1100) })
+    expect(document.body.querySelector('.play-st-plus')).toBeNull()
+    // 금화 아닌 보상은 예전처럼 카드 안 보관함으로
+    const decor = buttons().find(button => /^이번 주 5단 .+ 받기$/.test(button.getAttribute('aria-label') ?? ''))!
+    act(() => { decor.click() })
+    expect(eventCard('winter').querySelector('.play-st-fly')?.getAttribute('data-to')).toBe('wardrobe')
+    expect(eventCard('winter').querySelector('.play-st-fly')?.getAttribute('data-dest')).toBe('card')
+  } finally { hub.remove(); vi.useRealTimers() }
+})
+
+it('허브 안인데 허브 지갑을 찾지 못하면: 금화 그림은 카드 안 받은 칸 자리에서 페이드하고 「+N」은 그 자리에 뜬다', () => {
+  vi.useFakeTimers()
+  try {
+    const first = new Date('2026-12-02T10:00:00')
+    const start = mondayOf(calendarDay(first))
+    const busy: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: s(6) }, daysThisWeek: 4, weeks: [{ start, skills: { listen: 6, speak: 0, read: 0, write: 0 }, listening: null }] }
+    act(() => { root.render(<HubWalletProvider shown><SeasonQuest growth={busy} childId="kid-1" now={first} /></HubWalletProvider>) })
+    act(() => { byLabel('이번 주 1단 금화 5 받기')!.click() })
+    const fly = eventCard('winter').querySelector('.play-st-fly')!
+    expect(fly.parentElement).toBe(eventCard('winter'))
+    expect(fly.getAttribute('data-dest')).toBe('card')
+    expect(fly.getAttribute('data-motion')).toBe('fade')
+    expect((fly as HTMLElement).style.getPropertyValue('--fly-dx')).toBe('0px')
+    act(() => { vi.advanceTimersByTime(1100) })
+    expect(document.body.querySelector('.play-st-plus[data-dest="hub"]')?.textContent).toBe('+5')
+  } finally { vi.useRealTimers() }
+})
+
+it('허브 밖(감싸지 않음)에서는 카드 보관함에 지갑 칸이 그대로 있다', () => {
+  seedLastWeek()
+  act(() => { root.render(<HubWalletProvider shown={false}><SeasonQuest growth={growth} childId="kid-1" now={NOW} /></HubWalletProvider>) })
+  expect(vault('wallet')).toBeTruthy()
+  expect(vault('wallet').textContent).toMatch(/금화 \d+/)
 })

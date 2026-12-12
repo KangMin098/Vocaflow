@@ -153,22 +153,54 @@ export async function loadPlayGrowth(childId: string, now: Date): Promise<PlayGr
   try {
     const { db, guardianId } = await guardianClient()
     await ownedChild(db, guardianId, childId)
-    const [{ evidence, missing }, receipts] = await Promise.all([
-      readPlayWordEvidence(db, guardianId, childId),
-      readNewestRows<GrowthRow>((from, to) => db.from('play_activity_receipts').select('response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
-        .order('created_at', { ascending: false }).order('course_id', { ascending: false }).order('revision', { ascending: false }).order('activity_id', { ascending: false }).range(from, to)),
-    ])
-    const growthReceipts: GrowthReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
-      ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at) }]
-      : [])
-    const memory = [...wordMemory(evidence, now).values()]
-    const growth = computeGrowth(growthReceipts, memory, now)
-    if (receipts.truncated) {
-      const totals = await skillTotals(db, guardianId, childId)
-      for (const skill of SKILLS) growth.skills[skill].total = Math.max(growth.skills[skill].total, totals[skill] ?? 0)
-    }
-    // 낱말 박물관은 기억한 낱말 이름이 있어야 실제 낱말로 진열한다 — 같은 보호자 소유 확인·같은 기록에서 같은 기준으로만 뽑는다.
-    // 읽지 못한 영수증이 있으면 알린다(없으면 필드 생략) — 기기 쪽 바닥값(useGrowthFloor)이 줄어든 수를 그대로 그리지 않는다.
-    return { ...growth, knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), ...(missing > 0 ? { degraded: { missing } } : {}) }
+    return await readPlayGrowth(db, guardianId, childId, now)
   } catch { return null }
+}
+
+/**
+ * 성장 허브 한 번에: 나무(growth)와 다시 떠올리기 정답 누계(recallCorrect)를 같은 보호자 소유 확인 한 번으로 함께 읽는다.
+ * 둘은 서로 실패를 옮기지 않는다 — 나무를 못 읽어도 누계는, 누계를 못 세도 나무는 그대로 온다. 소유 확인이 실패하면 둘 다 null.
+ */
+export async function loadPlayGrowthHub(childId: string, now: Date): Promise<{ growth: PlayGrowth | null; recallCorrect: number | null }> {
+  try {
+    const { db, guardianId } = await guardianClient()
+    await ownedChild(db, guardianId, childId)
+    const [growth, recallCorrect] = await Promise.all([
+      readPlayGrowth(db, guardianId, childId, now).catch(() => null),
+      countRecallCorrect(db, guardianId, childId),
+    ])
+    return { growth, recallCorrect }
+  } catch { return { growth: null, recallCorrect: null } }
+}
+
+/**
+ * 다시 떠올리기·다시 만나기 첫 응답 중 서버가 「맞음」으로 판정한 기록 수(play_review_receipts.correct = true, 행은 읽지 않는다).
+ * 세지 못하면(오류·수 없음) null — 0 으로 삼키지 않는다(그 배지 묶음을 그리지 않는다).
+ */
+export async function countRecallCorrect(db: SupabaseClient, guardianId: string, childId: string): Promise<number | null> {
+  try {
+    const { count, error } = await db.from('play_review_receipts').select('id', { count: 'exact', head: true }).eq('child_id', childId).eq('guardian_id', guardianId).eq('correct', true)
+    return error || typeof count !== 'number' || !Number.isFinite(count) || count < 0 ? null : count
+  } catch { return null }
+}
+
+/** 소유 확인을 마친 뒤의 나무 계산. 실패는 던진다(부르는 쪽이 null 로 숨긴다). */
+async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: string, now: Date): Promise<PlayGrowth> {
+  const [{ evidence, missing }, receipts] = await Promise.all([
+    readPlayWordEvidence(db, guardianId, childId),
+    readNewestRows<GrowthRow>((from, to) => db.from('play_activity_receipts').select('response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
+      .order('created_at', { ascending: false }).order('course_id', { ascending: false }).order('revision', { ascending: false }).order('activity_id', { ascending: false }).range(from, to)),
+  ])
+  const growthReceipts: GrowthReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
+    ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at) }]
+    : [])
+  const memory = [...wordMemory(evidence, now).values()]
+  const growth = computeGrowth(growthReceipts, memory, now)
+  if (receipts.truncated) {
+    const totals = await skillTotals(db, guardianId, childId)
+    for (const skill of SKILLS) growth.skills[skill].total = Math.max(growth.skills[skill].total, totals[skill] ?? 0)
+  }
+  // 낱말 박물관은 기억한 낱말 이름이 있어야 실제 낱말로 진열한다 — 같은 보호자 소유 확인·같은 기록에서 같은 기준으로만 뽑는다.
+  // 읽지 못한 영수증이 있으면 알린다(없으면 필드 생략) — 기기 쪽 바닥값(useGrowthFloor)이 줄어든 수를 그대로 그리지 않는다.
+  return { ...growth, knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), ...(missing > 0 ? { degraded: { missing } } : {}) }
 }

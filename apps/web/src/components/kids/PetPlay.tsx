@@ -20,8 +20,8 @@ import { PLAY_WORDS } from '@/lib/play-content/words'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { sfx } from '@/lib/play-content/sfx'
 import { speakEnglish } from '@/lib/play-content/speak'
-import { createRecognizer, isSpeechRecognitionSupported, type Recognizer } from '@/lib/workspace/speech-recognition'
-import { PLAY_VOICE_COMMAND_KEY, voiceCommandsEnabled } from '@/lib/play-device/voice-commands'
+import { createRecognizer, type Recognizer } from '@/lib/workspace/speech-recognition'
+import { PLAY_VOICE_COMMAND_KEY, VOICE_COMMAND_LANG, voiceCommandsEnabled, voiceCommandsOnDevice } from '@/lib/play-device/voice-commands'
 import { readMotionPreference } from '@/components/layout/DevicePreferences'
 import { PLAY_HAND_KEY } from './PlayAccessibility'
 import { KidsFigure } from './KidsFigure'
@@ -388,12 +388,14 @@ function useVoiceCommandsOn(): boolean {
 /**
  * 「영어 재주」: 말하기 누적 횟수로 배운 재주만 카드로 보이고, 카드를 고르면 영어로 들려주고 동료가 그 동작을 한다.
  * 다음 재주까지 「말하기 n번 더」를 보이고, 새 재주를 배우면 이 기기에서 한 번 축하한다(영어 음성 + 동작).
- * 음성 인식(en-US)이 되고 보호자가 켠 기기에서는 「말해서 부르기」로 아이가 직접 말하면, 인식된 글에 명령의 핵심 낱말이 있을 때
+ * 영어(en-US)를 기기 안에서 인식할 수 있다고 브라우저가 확인해 주고 보호자가 켠 기기에서는 「말해서 부르기」로 아이가 직접 말하면,
+ * 인식된 글에 명령의 핵심 낱말이 있을 때
  * 동료가 움직인다(채점·저장·성장 산입 없음, 녹음 파일을 만들지 않는다). 마이크 권한은 그 버튼을 누를 때만 묻는다.
  * 「듣고 맞히기」는 재주가 셋 이상일 때 소리만 듣고 카드를 고른다.
  * speakTotal 을 넘기지 않으면 재주 표 전체를 카드로 보인다(성장 기록이 없는 화면).
+ * onCheer 는 새 재주 축하가 시작되는 순간 한 번 — 이 카드를 감싼 칸이 닫혀 있으면 열어 축하가 보이게 한다(돌봄 독).
  */
-export function PetCommandPlay({ companionId, petName, onAct, speakTotal, childId }: { companionId: CompanionId; petName: string; onAct: (action: PetAction) => void; speakTotal?: number; childId?: string }) {
+export function PetCommandPlay({ companionId, petName, onAct, speakTotal, childId, onCheer }: { companionId: CompanionId; petName: string; onAct: (action: PetAction) => void; speakTotal?: number; childId?: string; onCheer?: () => void }) {
   const commands = commandsFor(companionId, speakTotal)
   const upcoming = speakTotal === undefined ? null : nextTrick(companionId, speakTotal)
   const canListen = commands.length >= LISTEN_MIN_TRICKS
@@ -409,6 +411,7 @@ export function PetCommandPlay({ companionId, petName, onAct, speakTotal, childI
   const cheerTurn = useCelebrationTurn(cheerKey, fresh !== null, 4)
   useEffect(() => {
     if (!cheerTurn || !fresh) return
+    onCheer?.()
     speakEnglish(`New trick! ${fresh.en}`)
     perform.current(fresh.action); sfx('evolve')
     const timer = setTimeout(() => finishCelebration(cheerKey), TRICK_CHEER_MS)
@@ -436,19 +439,23 @@ export function PetCommandPlay({ companionId, petName, onAct, speakTotal, childI
     return () => clearTimeout(timer)
   }, [busy])
 
-  // 말해서 부르기 — 브라우저 음성 인식은 소리를 브라우저 회사 서버로 보낼 수 있어 보호자가 켠 기기에서만 보인다(기본 끔).
-  // 지원 여부는 화면이 뜬 뒤에 본다(서버 그리기와 어긋나지 않게). 여기서는 권한을 묻지 않는다.
+  // 말해서 부르기 — 아이 목소리는 기기 안에서만 글자로 바꾼다. 보호자가 켰고(기본 끔) 브라우저가 기기 안 인식(processLocally)을
+  // 지금 쓸 수 있다고 확인해 줄 때만 단추를 보인다. 판정 불가·미지원·언어 팩 없음은 숨긴다(서버 인식으로 새지 않게).
+  // 확인은 화면이 뜬 뒤·보호자가 켤 때 한다(서버 그리기와 어긋나지 않게). 여기서는 권한을 묻지 않는다.
   // 보호자 설정은 바뀌는 즉시 따른다(useVoiceCommandsOn) — 끄면 듣던 것도 멈춘다
   const voiceOn = useVoiceCommandsOn()
-  const [supported, setSupported] = useState(false)
+  const [onDevice, setOnDevice] = useState(false)
   const [blocked, setBlocked] = useState(false)
-  const canTalk = voiceOn && supported && !blocked
+  const canTalk = voiceOn && onDevice && !blocked
   const [voice, setVoice] = useState<VoiceState | null>(null)
   const recognizer = useRef<Recognizer | null>(null)
+  useEffect(() => () => { recognizer.current?.abort(); recognizer.current = null }, [])
   useEffect(() => {
-    setSupported(isSpeechRecognitionSupported())
-    return () => { recognizer.current?.abort(); recognizer.current = null }
-  }, [])
+    if (!voiceOn) { setOnDevice(false); return }
+    let live = true
+    voiceCommandsOnDevice().then(ok => { if (live) setOnDevice(ok) }, () => { if (live) setOnDevice(false) })
+    return () => { live = false }
+  }, [voiceOn])
   useEffect(() => {
     if (voiceOn) return
     recognizer.current?.abort()
@@ -463,7 +470,7 @@ export function PetCommandPlay({ companionId, petName, onAct, speakTotal, childI
   const talk = () => {
     if (voice?.state === 'listening') { recognizer.current?.stop(); return }
     try { window.speechSynthesis?.cancel() } catch { /* 음성 출력 없음 */ }
-    const rec = recognizer.current ?? (recognizer.current = createRecognizer('en-US'))
+    const rec = recognizer.current ?? (recognizer.current = createRecognizer(VOICE_COMMAND_LANG, { processLocally: true }))
     const n = (voice?.n ?? 0) + 1
     let handled = false
     const hear = (text: string): boolean => {

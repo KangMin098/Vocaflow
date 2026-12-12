@@ -2,7 +2,7 @@
 // 시즌 패스 성장판: 개인 문턱 · 시즌 낱말 결산 스티커 · 축제 주간 챈트 · 지난 시즌 접기(누계 보존)
 import { describe, expect, it } from 'vitest'
 import {
-  calendarDay, CHANT_TIER, cleanShopLog, cleanStickerLog, cleanTrackClaims, expandTrackClaims, foldEventStore, foldShopLog, foldStickerLog, isPersonalTrack, mondayOf, openSeasons,
+  activeEvents, calendarDay, CHANT_TIER, pendingSeasonRewards, seasonRewardsWaiting, cleanShopLog, cleanStickerLog, cleanTrackClaims, expandTrackClaims, foldEventStore, foldShopLog, foldStickerLog, isPersonalTrack, mondayOf, openSeasons,
   PERSONAL_CAP, rewardLabel, SEASON_EVENTS, seasonCalendar, seasonStamps, seasonView, seasonWordPool, seasonWordRecord, shopKey, stampShop, stickerAlbum, stickerKey, stickerTotal,
   tierNeeds, trackCoins, trackKey, trackState, trackSumKey, weekBaseline, weekTrack, wordStickerKey, type WeekLog,
 } from '../seasons'
@@ -238,5 +238,32 @@ describe('지난 시즌 접기 — 요약 누계(줄지 않고 두 번 세지 �
     expect(JSON.stringify(saved).length).toBeGreaterThan(90_000)
     expect(JSON.stringify(folded).length).toBeLessThan(8_000)
     expect(trackCoins(folded)).toBe(trackCoins(saved))
+  })
+})
+
+describe('받을 보상 수(허브 탭 알림 점) — 화면의 「받기」 단추 수와 같다', () => {
+  const log: WeekLog = { [String(THIS - 7)]: { plays: 5, speak: 0, read: 0, days: 4 } }
+  const extra = { starts: { 'start:winter:2026': { learned: 0, plays: 0, week: 1, avg: 0 } } }
+
+  it('열린 주의 닿고 안 받은 단(보너스 포함) + 닿은 공연 등급 + 기억한 시즌 낱말 스티커', () => {
+    const g = growth(2, 1, [week(THIS - 7, 5), week(THIS, 2)], { learnedWords: ['star', 'moon', 'apple'] })
+    const view = seasonView(winter, g, [], [], log, NOW, [], extra)!
+    const track = view.weeks.filter(item => item.open).reduce((sum, item) => sum + item.waiting, 0)
+    const stage = view.stage.tiers.filter(tier => tier.reached && !tier.claimed).length
+    const words = view.words!.words.filter(entry => entry.learned && !entry.claimed && entry.key !== null).length
+    // 6주 5단 + 이번 주 1단 · 새 낱말 3개 → 1등급 · 기억한 시즌 낱말 star·moon
+    expect([track, stage, words]).toEqual([6, 1, 2])
+    expect(seasonRewardsWaiting(view)).toBe(9)
+    // 받으면 준다
+    const claims = [trackKey('winter', 2026, 6, 2), trackKey('winter', 2026, 6, 4)]
+    expect(seasonRewardsWaiting(seasonView(winter, g, claims, [], log, NOW, [], { ...extra, stageLog: ['stage:winter:2026:1'] })!)).toBe(6)
+  })
+
+  it('열린 모든 이벤트 합 · 받을 것이 없으면 0(낱말 기록·놀이 기록이 없으면 꾸미지 않는다)', () => {
+    const g = growth(2, 1, [week(THIS - 7, 5), week(THIS, 2)])
+    const sum = activeEvents(g, [], NOW).reduce((total, { event }) => total + seasonRewardsWaiting(seasonView(event, g, [], [], log, NOW)!), 0)
+    expect(pendingSeasonRewards(g, [], [], log, NOW)).toBe(sum)
+    expect(sum).toBeGreaterThan(0)
+    expect(pendingSeasonRewards(growth(0, 0), [], [], {}, NOW)).toBe(0)
   })
 })

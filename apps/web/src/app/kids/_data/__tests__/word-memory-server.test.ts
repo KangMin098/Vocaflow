@@ -3,16 +3,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-const m = vi.hoisted(() => ({ db: null as unknown, loadCourse: null as null | ((id?: string, revision?: string) => Promise<unknown>) }))
+const m = vi.hoisted(() => ({ db: null as unknown, loadCourse: null as null | ((id?: string, revision?: string) => Promise<unknown>), notOwned: false }))
 vi.mock('server-only', () => ({}))
-vi.mock('../profiles', () => ({ guardianClient: async () => ({ db: m.db, guardianId: 'g1' }), ownedChild: async () => undefined }))
+vi.mock('../profiles', () => ({ guardianClient: async () => ({ db: m.db, guardianId: 'g1' }), ownedChild: async () => { if (m.notOwned) throw new Error('not owned') } }))
 const sunCourse = { activities: [
   { id: 'a1', kind: 'listen', target: { word: 'sun', ko: '해', audio: '/sun.wav' }, choices: [{ word: 'moon', ko: '달', audio: '/moon.wav' }], instruction: '', instructionAudio: '' },
 ] }
 vi.mock('../load-course', () => ({
   loadKidsCourse: (id?: string, revision?: string) => m.loadCourse ? m.loadCourse(id, revision) : Promise.resolve({ course: sunCourse }),
 }))
-import { loadPlayGrowth, readNewestRows, readPlayWordEvidence, rescuedActivity, RECEIPT_CEILING, RECEIPT_PAGE } from '../word-memory-server'
+import { countRecallCorrect, loadPlayGrowth, loadPlayGrowthHub, readNewestRows, readPlayWordEvidence, rescuedActivity, RECEIPT_CEILING, RECEIPT_PAGE } from '../word-memory-server'
 import type { KidsActivity } from '@/components/kids/contracts'
 
 type Row = Record<string, unknown> & { created_at: string }
@@ -180,5 +180,53 @@ describe('readPlayWordEvidence — 코스·옛 판을 못 읽을 때 (Round 8)',
     expect(growth).not.toBeNull()
     expect(growth?.degraded).toEqual({ missing: 3 })
     expect(growth?.skills.listen.total).toBe(3) // 활동 수는 코스 없이도 센다
+  })
+})
+
+describe('다시 떠올리기 정답 누계 (성장 허브 배지)', () => {
+  beforeEach(() => { m.db = null; m.loadCourse = null; m.notOwned = false })
+  const now = new Date(Date.UTC(2026, 0, 30))
+  const review = (i: number, extra: Record<string, unknown>) => ({ id: i, child_id: 'c1', guardian_id: 'g1', word: 'sun', correct: true, created_at: at(i), ...extra })
+  const reviews = [review(1, {}), review(2, {}), review(3, { correct: false }), review(4, { child_id: 'c2' }), review(5, { guardian_id: 'g2' }), review(6, {})]
+  /** 수만 세는 쿼리에 오류·빈 수를 돌려주는 가짜 DB */
+  const countDb = (result: { count: number | null; error: unknown }) => ({ from: () => { const b = { select: () => b, eq: () => b, then: (resolve: (value: unknown) => unknown) => Promise.resolve(resolve({ data: null, ...result })) }; return b } }) as unknown as SupabaseClient
+
+  it('counts only this child and guardian correct receipts with a head count (rows are not read)', async () => {
+    const fake = fakeDb({ play_review_receipts: reviews })
+    expect(await countRecallCorrect(fake.db, 'g1', 'c1')).toBe(3)
+    expect(fake.calls).toHaveLength(1)
+    expect(fake.calls[0]).toMatchObject({ table: 'play_review_receipts', head: true })
+    expect(fake.calls[0].filters).toEqual(expect.arrayContaining([['child_id', 'c1'], ['guardian_id', 'g1'], ['correct', true]]))
+    expect(fake.calls[0].range).toBeUndefined()
+  })
+  it('returns 0 for a child with no correct receipts, but null (not 0) when the count fails', async () => {
+    expect(await countRecallCorrect(fakeDb({ play_review_receipts: [] }).db, 'g1', 'c1')).toBe(0)
+    expect(await countRecallCorrect(countDb({ count: null, error: { message: 'boom' } }), 'g1', 'c1')).toBeNull()
+    expect(await countRecallCorrect(countDb({ count: 7, error: { message: 'boom' } }), 'g1', 'c1')).toBeNull()
+    expect(await countRecallCorrect(countDb({ count: null, error: null }), 'g1', 'c1')).toBeNull()
+    const throwing = { from: () => { throw new Error('network') } } as unknown as SupabaseClient
+    expect(await countRecallCorrect(throwing, 'g1', 'c1')).toBeNull()
+  })
+  it('loadPlayGrowthHub returns the tree and the total from one ownership check', async () => {
+    m.db = fakeDb({ play_activity_receipts: receipts(3), play_review_receipts: reviews }).db
+    const hub = await loadPlayGrowthHub('c1', now)
+    expect(hub.recallCorrect).toBe(3)
+    expect(hub.growth?.skills.listen.total).toBe(3)
+    expect(hub.growth).toEqual(await loadPlayGrowth('c1', now))
+  })
+  it('a failed count hides only the badge group; a failed tree keeps the total', async () => {
+    const rows = fakeDb({ play_activity_receipts: receipts(2), play_review_receipts: [] }).db as unknown as { from: (table: string) => unknown }
+    m.db = { from: (table: string) => { const b = rows.from(table) as Record<string, unknown>; return { ...b, select: (cols: string, opts?: { head?: boolean }) => opts?.head ? { eq: () => ({ eq: () => ({ eq: () => Promise.resolve({ data: null, count: null, error: { message: 'boom' } }) }) }) } : (b.select as (c: string) => unknown)(cols) } } }
+    const hub = await loadPlayGrowthHub('c1', now)
+    expect(hub.recallCorrect).toBeNull()
+    expect(hub.growth?.skills.listen.total).toBe(2)
+
+    m.db = { from: () => { const b: Record<string, unknown> = { select: (_c: string, opts?: { head?: boolean }): unknown => opts?.head ? countDb({ count: 4, error: null }).from('play_review_receipts').select() : b, eq: () => b, order: () => b, range: () => Promise.resolve({ data: null, error: { message: 'boom' } }) }; return b } }
+    expect(await loadPlayGrowthHub('c1', now)).toEqual({ growth: null, recallCorrect: 4 })
+  })
+  it('returns both null when the child is not owned by this guardian', async () => {
+    m.db = fakeDb({ play_activity_receipts: receipts(2), play_review_receipts: reviews }).db
+    m.notOwned = true
+    expect(await loadPlayGrowthHub('c1', now)).toEqual({ growth: null, recallCorrect: null })
   })
 })

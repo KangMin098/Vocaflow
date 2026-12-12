@@ -3,7 +3,7 @@
 // 두 장면:
 //  - 기본(/): 보상 루프 확인용 — 빈 기기(금화 510에서 가구·씨앗을 사 본다). 낱말은 learned 60 · known 52(흐려진 8).
 //  - 기능 상태(/?fixture=features): 심사 화면 확인용 — 낱말 목록(흐려진 낱말·빛이 바랜 전시물), 정원 밭(꽃 별 1~3),
-//    집 가구와 손님 스티커, 탐험 엽서·먼 곳(무지개 정원)·진행 중 여행, 동료 재주(말하기 112번), 4주 기록(시즌 문턱·주간 카드)을
+//    집 가구와 손님 스티커, 탐험 엽서·먼 곳(무지개 정원)·진행 중 여행, 동료 재주(말하기 112번), 4주 기록(시즌 문턱·주간 카드), 시즌 시작 스냅샷(공연 무대 첫 무대)을
 //    각 화면 lib 의 실제 저장 형식(`everyen-play-<이름>:<아이>`)으로 기기에 심어 둔다.
 import { createRoot } from 'react-dom/client'
 import { PlayGrowthTree } from '../src/components/kids/PlayGrowthTree'
@@ -12,6 +12,7 @@ import { EMPTY_GARDEN, MAX_PLOTS, type GardenState, type Plot } from '../src/lib
 import { HOME_LAYOUT, type HomeState } from '../src/lib/play-content/home'
 import type { TripState } from '../src/lib/play-content/expedition'
 import { museumDonatedKey } from '../src/lib/play-content/museum'
+import { SEASON_EVENTS, seasonCalendar, seasonStartKey, type SeasonStart } from '../src/lib/play-content/seasons'
 
 const skill = (total: number) => ({ total, today: 2, week: 10 })
 // 금화 = 놀이 400 + 낱말 60 + 논 날 25×2 = 510 (금화·해금은 learned 기준 — 흐려진 낱말이 있어도 줄지 않는다)
@@ -96,6 +97,15 @@ function seedFeatures() {
   localStorage.setItem(museumDonatedKey(childId), JSON.stringify(LEARNED))
   // 이번 주 목표 축하는 이미 본 것으로(화면 사진에 띠가 겹치지 않게)
   set('week-goal', { week: weekStart, met: true })
+  // 이벤트: 지금 열린 시즌마다 시즌 시작 스냅샷 — 그때 이미 기억하던 낱말 16개(마지막 4개 red·rice·sad·yellow 는 이번 시즌에 새로 기억)
+  // → 공연 무대 「새로 기억한 낱말 4개」로 첫 무대가 열린 장면. 남은 주로 문턱이 정해지도록 지금 주에 만든 것으로 둔다(픽스처만 기기 시계를 읽는다)
+  const before = LEARNED.slice(0, LEARNED.length - 4)
+  const starts: Record<string, SeasonStart> = {}
+  for (const event of SEASON_EVENTS) {
+    const calendar = seasonCalendar(event, new Date())
+    if (calendar) starts[seasonStartKey(event.id, calendar.year)] = { learned: before.length, plays: 0, week: calendar.week, avg: 0, words: [...before].sort() }
+  }
+  set('event-weeks', starts)
 }
 
 if (features) { try { seedFeatures() } catch { /* 저장소 없음 */ } }

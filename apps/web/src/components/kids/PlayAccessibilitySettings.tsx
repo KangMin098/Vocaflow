@@ -1,10 +1,11 @@
 // apps/web/src/components/kids/PlayAccessibilitySettings.tsx
 'use client'
-import { useEffect, useState } from 'react'
-import { Hand, Mic, MicOff, Smartphone, SmartphoneNfc, Sparkles, Volume2, VolumeX } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Download, Hand, Mic, MicOff, Smartphone, SmartphoneNfc, Sparkles, Volume2, VolumeX } from 'lucide-react'
 import { haptic, hapticsEnabled, hapticsSupported, setHapticsEnabled } from '@/lib/play-device/haptics'
 import { setSfxEnabled, sfx, sfxEnabled } from '@/lib/play-content/sfx'
-import { setVoiceCommandsEnabled, voiceCommandsEnabled } from '@/lib/play-device/voice-commands'
+import { installVoiceCommandsOnDevice, setVoiceCommandsEnabled, voiceCommandsEnabled, voiceCommandsInstallSupported, voiceCommandsOnDeviceStatus, VOICE_COMMANDS_ON_DEVICE_UNAVAILABLE } from '@/lib/play-device/voice-commands'
+import type { OnDeviceRecognitionStatus } from '@/lib/workspace/speech-recognition'
 import { applyMotionPreference, readMotionPreference, MOTION_CHANGE_EVENT, MOTION_STORAGE_KEY, type MotionPreference } from '@/components/layout/DevicePreferences'
 import { useReduceMotion } from '@/hooks/useReduceMotion'
 import { track } from '@/lib/analytics/client'
@@ -15,7 +16,23 @@ export function PlayAccessibilitySettings() {
   const { hand, ready, setHand } = usePlayAccessibility()
   const [effects, setEffects] = useState(true)
   const [buzz, setBuzz] = useState(true), [canBuzz, setCanBuzz] = useState(false)
-  const [talk, setTalk] = useState(false)
+  const [talk, setTalk] = useState(false), [onDevice, setOnDevice] = useState<OnDeviceRecognitionStatus | null>(null)
+  const [canInstall, setCanInstall] = useState(false), [pack, setPack] = useState<'idle' | 'working' | 'done' | 'failed'>('idle')
+  const live = useRef(true)
+  useEffect(() => {
+    live.current = true; setCanInstall(voiceCommandsInstallSupported())
+    voiceCommandsOnDeviceStatus().then(status => { if (live.current) setOnDevice(status) }, () => { if (live.current) setOnDevice('unavailable') })
+    return () => { live.current = false }
+  }, [])
+  /** 보호자의 클릭 안에서 곧바로 설치를 요청한다(내려받기에는 사용자 동작이 필요). 다시 확인한 상태가 'available' 일 때만 받았다고 말한다. */
+  function installPack() {
+    if (pack === 'working') return
+    setPack('working')
+    installVoiceCommandsOnDevice().then(({ installed, status }) => {
+      if (!live.current) return
+      setOnDevice(status); setPack(installed && status === 'available' ? 'done' : status === 'downloading' ? 'idle' : 'failed')
+    }, () => { if (live.current) setPack('failed') })
+  }
   useEffect(() => { setEffects(sfxEnabled()); setBuzz(hapticsEnabled()); setCanBuzz(hapticsSupported()); setTalk(voiceCommandsEnabled()) }, [])
   function changeTalk(on: boolean) { const saved = setVoiceCommandsEnabled(on); setTalk(on); feedback(saved) }
   function changeEffects(on: boolean) { const saved = setSfxEnabled(on); setEffects(on); if (on) sfx('correct'); feedback(saved) }
@@ -57,7 +74,17 @@ export function PlayAccessibilitySettings() {
     <fieldset disabled={!ready}><legend>동료에게 말로 부르기</legend><div className="play-accessibility-options" role="group" aria-label="말로 부르기 선택">
       <button type="button" aria-pressed={!talk} onClick={() => changeTalk(false)}><MicOff aria-hidden />끄기</button>
       <button type="button" aria-pressed={talk} onClick={() => changeTalk(true)}><Mic aria-hidden />켜기</button>
-    </div><p className="break-keep">켜면 동료 놀이에 「말해서 부르기」 단추가 생겨, 아이가 「Sit!」처럼 영어로 말해 동료를 움직입니다. 이 기능은 브라우저의 음성 인식을 쓰며, 브라우저에 따라 아이 목소리가 브라우저 회사 서버로 보내져 글자로 바뀔 수 있습니다. everyEn은 목소리를 저장하지 않습니다. 기본은 꺼져 있고, 꺼 두어도 카드를 눌러 똑같이 놀 수 있습니다.</p></fieldset>
+    </div><p className="break-keep">켜면 동료 놀이에 「말해서 부르기」 단추가 생겨, 아이가 「Sit!」처럼 영어로 말해 동료를 움직입니다. 음성은 이 기기 안에서만 글자로 바뀌고, 기기 안 인식을 쓸 수 없는 기기에서는 단추가 나타나지 않습니다. everyEn은 목소리를 저장하거나 보내지 않습니다. 기본은 꺼져 있고, 꺼 두어도 카드를 눌러 똑같이 놀 수 있습니다.</p>
+      {onDevice === 'available' && <p className="break-keep" role={pack === 'done' ? 'status' : 'note'} data-voice-on-device="available">{pack === 'done' ? '영어 음성 인식 팩을 받았어요. 이제 이 기기 안에서 인식해요.' : '이 기기 안에서 인식해요.'}</p>}
+      {onDevice === 'downloadable' && <div data-voice-on-device="downloadable">
+        <p className="break-keep">{canInstall ? '영어 음성 인식 팩(약 60MB)을 이 기기에 받으면 쓸 수 있어요. 받을 때 마이크는 쓰지 않아요.' : '이 기기에 영어 음성 인식 팩이 아직 없어 지금은 쓸 수 없어요.'}</p>
+        {canInstall && <div className="play-accessibility-options"><button type="button" onClick={installPack} disabled={pack === 'working'} aria-busy={pack === 'working'}><Download aria-hidden />{pack === 'working' ? '받는 중' : '받기'}</button></div>}
+        {pack === 'working' && <p className="break-keep" role="status">영어 음성 인식 팩을 받고 있어요. 다 받을 때까지 이 화면을 열어 두세요.</p>}
+      </div>}
+      {onDevice === 'downloading' && <p className="break-keep" role="note" data-voice-on-device="downloading">영어 음성 인식 팩을 이 기기에 받는 중이에요. 다 받으면 이 화면을 다시 열어 확인해 주세요.</p>}
+      {onDevice === 'unavailable' && <p className="break-keep" role="note" data-voice-on-device="unavailable">{VOICE_COMMANDS_ON_DEVICE_UNAVAILABLE}</p>}
+      {pack === 'failed' && <p className="break-keep" role="alert" data-voice-pack="failed">영어 음성 인식 팩을 받지 못했어요. 인터넷 연결과 저장 공간을 확인한 뒤 다시 받아 주세요.</p>}
+    </fieldset>
     {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
   </details></section>
 }

@@ -16,7 +16,7 @@ import { loadPlayWorksheets } from './worksheets-server'
 import { projectPlayMagazine } from './magazine'
 import { loadPublishedPlayStories } from './published-stories'
 import { loadPlayOriginalBooks } from './original-books'
-import { loadPlayGrowth, loadPlayReview } from './word-memory-server'
+import { loadPlayGrowthHub, loadPlayReview } from './word-memory-server'
 
 export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
   const account = await loadKidsAccount()
@@ -48,9 +48,11 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
   } : undefined
   const originals = child ? await loadPlayOriginalBooks() : []
   const rewardsEnabled = kidsRewardsEnabled() && !!child
+  // 나무와 다시 떠올리기 정답 누계는 같은 소유 확인 한 번으로 함께 읽는다(왕복을 늘리지 않는다).
+  const hub = child ? await loadPlayGrowthHub(child, now) : { growth: null, recallCorrect: null }
   return {
     mode: 'curriculum', ...base, availability, curriculum, books, originals, expansion, review, rewardsEnabled,
-    growth: child ? await loadPlayGrowth(child, now) : null,
+    growth: hub.growth, recallCorrect: hub.recallCorrect,
     rewards: rewardsEnabled && child ? await loadKidsRewards(child) : undefined,
   }
 }
