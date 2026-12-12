@@ -1,7 +1,9 @@
 // apps/web/src/lib/play-content/home.ts
 // 동료의 집 만들기 — 금화로 가구를 사서 방 격자(4×3)에 놓는다. 방은 학습 이정표로 넓어진다.
 // 가구는 한 번 사면 계속 내 것(되팔기·잃기 없음). 놓기·치우기는 자유. 성장에 산입하지 않는다.
+// 집에 놓는 꾸미기 아이템(decorations.ts place 'home')도 가구 옆에 같은 격자로 놓는다 — 가진 목록은 인자(extra)로 받는다.
 
+import { DECORATIONS, type DecorationId } from './decorations'
 import type { PlayGrowth } from './growth'
 
 export type FurnitureId = 'cloud-bed' | 'bookshelf' | 'heart-chair' | 'study-desk' | 'sun-rug' | 'monstera' | 'star-lamp-tall' | 'toy-chest' | 'aquarium' | 'moon-window' | 'mini-piano' | 'word-globe'
@@ -35,7 +37,29 @@ export const ROOMS: readonly Room[] = [
 export const GRID = { cols: 4, rows: 3 } as const
 export const CELLS = GRID.cols * GRID.rows
 
-export interface HomeState { owned: FurnitureId[]; placed: Partial<Record<RoomId, (FurnitureId | null)[]>> }
+/** 집에 놓을 수 있는 꾸미기 아이템 */
+export const HOME_DECOR_IDS: readonly DecorationId[] = DECORATIONS.filter(item => item.place === 'home').map(item => item.id)
+/** 방 격자에 놓이는 것: 가구 또는 집 꾸미기 아이템 */
+export type HomeItemId = FurnitureId | DecorationId
+
+export function isFurniture(id: string): id is FurnitureId {
+  return FURNITURE.some(item => item.id === id)
+}
+export function isHomeDecor(id: string): id is DecorationId {
+  return (HOME_DECOR_IDS as readonly string[]).includes(id)
+}
+/** 격자 표시용 이름·원화·등급 */
+export function homeItemName(id: HomeItemId): string {
+  return isFurniture(id) ? FURNITURE.find(item => item.id === id)!.name : DECORATIONS.find(item => item.id === id)?.name ?? ''
+}
+export function homeItemArt(id: HomeItemId): string {
+  return isFurniture(id) ? `/kids/home-${id}.webp` : `/kids/decor-${id}.webp`
+}
+function homeItemTier(id: HomeItemId): number {
+  return isFurniture(id) ? FURNITURE.find(item => item.id === id)!.tier : DECORATIONS.find(item => item.id === id)?.tier ?? 0
+}
+
+export interface HomeState { owned: FurnitureId[]; placed: Partial<Record<RoomId, (HomeItemId | null)[]>> }
 
 export const EMPTY_HOME: HomeState = { owned: [], placed: {} }
 
@@ -48,14 +72,20 @@ export function buyFurniture(home: HomeState, id: FurnitureId): HomeState {
 }
 
 /** 방 격자(빈칸 null) — 저장값이 짧거나 길어도 12칸으로 맞춘다 */
-export function roomCells(home: HomeState, room: RoomId): (FurnitureId | null)[] {
+export function roomCells(home: HomeState, room: RoomId): (HomeItemId | null)[] {
   const cells = home.placed[room] ?? []
   return Array.from({ length: CELLS }, (_, index) => cells[index] ?? null)
 }
 
-/** 놓기: 가진 가구를 칸에 놓는다. 이미 다른 칸(어느 방이든)에 있으면 옮긴다. 칸에 있던 가구는 가방으로 돌아간다. */
-export function place(home: HomeState, room: RoomId, cell: number, id: FurnitureId): HomeState {
-  if (!home.owned.includes(id) || cell < 0 || cell >= CELLS) return home
+/** 가진 것인지: 산 가구, 또는 extra(열린 집 꾸미기 아이템)에 든 집 아이템 */
+function canPlace(home: HomeState, id: HomeItemId, extra: readonly DecorationId[]): boolean {
+  return isFurniture(id) ? home.owned.includes(id) : isHomeDecor(id) && extra.includes(id)
+}
+
+/** 놓기: 가진 가구·집 꾸미기를 칸에 놓는다. 이미 다른 칸(어느 방이든)에 있으면 옮긴다. 칸에 있던 것은 가방으로 돌아간다.
+ *  extra: 지금 가진(열린) 집 꾸미기 아이템 — 정원·착용 아이템은 놓지 못한다. */
+export function place(home: HomeState, room: RoomId, cell: number, id: HomeItemId, extra: readonly DecorationId[] = []): HomeState {
+  if (!canPlace(home, id, extra) || cell < 0 || cell >= CELLS) return home
   const placed: HomeState['placed'] = {}
   for (const roomItem of ROOMS) placed[roomItem.id] = roomCells(home, roomItem.id).map(item => (item === id ? null : item))
   placed[room]![cell] = id
@@ -69,15 +99,15 @@ export function pickUp(home: HomeState, room: RoomId, cell: number): HomeState {
   return { ...home, placed: { ...home.placed, [room]: cells } }
 }
 
-/** 가방: 가졌지만 어디에도 놓지 않은 가구 */
-export function bag(home: HomeState): FurnitureId[] {
+/** 가방: 가졌지만 어디에도 놓지 않은 가구(+ extra 의 집 꾸미기 아이템) */
+export function bag(home: HomeState, extra: readonly DecorationId[] = []): HomeItemId[] {
   const used = new Set(ROOMS.flatMap(room => roomCells(home, room.id)).filter(Boolean))
-  return home.owned.filter(id => !used.has(id))
+  return [...home.owned, ...extra.filter(isHomeDecor)].filter((id, index, list) => !used.has(id) && list.indexOf(id) === index)
 }
 
-/** 아늑함 점수: 놓인 가구 등급 합 — 방 꾸미기 진척 표시용(성장 아님) */
+/** 아늑함 점수: 놓인 가구·꾸미기 등급 합 — 방 꾸미기 진척 표시용(성장 아님) */
 export function coziness(home: HomeState): number {
-  return ROOMS.flatMap(room => roomCells(home, room.id)).reduce((sum, id) => sum + (id ? FURNITURE.find(item => item.id === id)!.tier : 0), 0)
+  return ROOMS.flatMap(room => roomCells(home, room.id)).reduce((sum, id) => sum + (id ? homeItemTier(id) : 0), 0)
 }
 
 export function cleanHome(saved: unknown): HomeState {
@@ -87,11 +117,16 @@ export function cleanHome(saved: unknown): HomeState {
   const owned = Array.isArray(raw.owned) ? [...new Set(raw.owned.filter((id): id is FurnitureId => typeof id === 'string' && ids.has(id)))] : []
   const placed: HomeState['placed'] = {}
   const rawPlaced = (raw.placed && typeof raw.placed === 'object' ? raw.placed : {}) as Record<string, unknown>
+  const seen = new Set<string>()
   for (const room of ROOMS) {
     const cells = Array.isArray(rawPlaced[room.id]) ? rawPlaced[room.id] as unknown[] : []
     placed[room.id] = Array.from({ length: CELLS }, (_, index) => {
       const id = cells[index]
-      return typeof id === 'string' && owned.includes(id as FurnitureId) ? id as FurnitureId : null
+      if (typeof id !== 'string' || seen.has(id)) return null
+      // 꾸미기 아이템은 잃지 않으므로(해금은 누적) 집 아이템이면 남긴다
+      if (!owned.includes(id as FurnitureId) && !isHomeDecor(id)) return null
+      seen.add(id)
+      return id as HomeItemId
     })
   }
   return { owned, placed }

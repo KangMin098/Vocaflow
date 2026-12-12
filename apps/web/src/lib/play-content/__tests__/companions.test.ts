@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/companions.test.ts
 import { describe, expect, it } from 'vitest'
 import { availableCompanions, companionState, COMPANIONS } from '../companions'
-import { cleanEquipped, DECORATIONS, decorationStates, toggleEquipped } from '../decorations'
+import { cleanEquipped, DECORATIONS, decorationsFor, decorationStates, placeOf, toggleEquipped } from '../decorations'
 import type { PlayGrowth } from '../growth'
 
 function growth({ listen = 0, speak = 0, read = 0, write = 0, known = 0, days = 0 } = {}): PlayGrowth {
@@ -53,16 +53,28 @@ describe('꾸미기 아이템 — 실제 이정표로만 해금, 장착은 최�
   it('리본 방석은 누적 논 날로 열려 주가 바뀌어도 다시 잠기지 않는다', () => {
     const g = { ...growth({ days: 0 }), playDays: 5 }
     expect(decorationStates(g).find(state => state.decoration.id === 'ribbon-cushion')?.unlocked).toBe(true)
-    expect(cleanEquipped(['ribbon-cushion'], g)).toEqual(['ribbon-cushion'])
+    expect(decorationsFor('home', g)).toContain('ribbon-cushion')
   })
-  it('저장값에서 잠긴·모르는·중복 아이템을 뺀다', () => {
-    expect(cleanEquipped(['star-lamp', 'crown', 'nope', 'star-lamp'], growth({ known: 12 }))).toEqual(['star-lamp'])
+  it('저장값에서 잠긴·모르는·중복·착용이 아닌(옛 집·정원) 아이템을 뺀다', () => {
+    expect(cleanEquipped(['explorer-hat', 'crown', 'nope', 'explorer-hat'], { ...growth({ known: 12 }), playDays: 7 })).toEqual(['explorer-hat'])
+    expect(cleanEquipped(['star-lamp', 'moon-lantern', 'new-year-kite', 'abc-bag'], growth({ known: 25 }), ['moon-lantern', 'new-year-kite'])).toEqual(['abc-bag'])
   })
   it('토글: 넣고 빼고, 다섯째는 가장 오래된 것을 밀어내고, 같은 착용 자리는 바꿔 쓴다', () => {
-    expect(toggleEquipped(['star-lamp'], 'star-lamp')).toEqual([])
-    expect(toggleEquipped(['star-lamp', 'flower-pot', 'mic-flag', 'book-tower'], 'treasure')).toEqual(['flower-pot', 'mic-flag', 'book-tower', 'treasure'])
-    expect(toggleEquipped(['crown', 'star-lamp'], 'wizard-hat')).toEqual(['star-lamp', 'wizard-hat'])
+    expect(toggleEquipped(['crown'], 'crown')).toEqual([])
+    expect(toggleEquipped(['crown', 'red-glasses', 'green-scarf', 'abc-bag'], 'star-cape')).toEqual(['red-glasses', 'green-scarf', 'abc-bag', 'star-cape'])
+    expect(toggleEquipped(['crown', 'red-glasses'], 'wizard-hat')).toEqual(['red-glasses', 'wizard-hat'])
     expect(toggleEquipped(['crown'], 'red-glasses')).toEqual(['crown', 'red-glasses'])
+  })
+  it('집·정원 아이템은 동료에게 입히지 못한다', () => {
+    expect(toggleEquipped(['crown'], 'holiday-tree')).toEqual(['crown'])
+    expect(toggleEquipped([], 'star-lamp')).toEqual([])
+  })
+  it('아이템마다 쓰는 곳이 정해져 있다 — 착용 자리가 있는 것만 wear', () => {
+    for (const item of DECORATIONS) expect(item.place === 'wear').toBe(Boolean(item.wear))
+    expect(DECORATIONS.filter(item => item.place === 'garden').map(item => item.id)).toEqual(['mic-flag', 'pencil-fence', 'new-year-kite', 'holiday-tree', 'pumpkin-lantern'])
+    expect(placeOf('moon-lantern')).toBe('home')
+    expect(placeOf('treasure')).toBe('home')
+    expect(decorationsFor('garden', growth({}), ['holiday-tree', 'crown'])).toEqual(['holiday-tree'])
   })
   it('등급은 해금 문턱을 따라 단계적으로 오른다(같은 종류 조건 안에서 문턱이 높으면 등급도 같거나 높다)', () => {
     const key = (rule: (typeof DECORATIONS)[number]['rule']) => rule.kind === 'skill' ? `skill-${rule.skill}` : rule.kind

@@ -48,3 +48,23 @@ describe('동료의 집 — 금화로 사서 격자에 놓기', () => {
     expect(cleanHome('x')).toEqual(EMPTY_HOME)
   })
 })
+
+describe('동료의 집 — 집 꾸미기 아이템도 가구 옆에 놓는다', () => {
+  it('가진 집 꾸미기만 가방에 들고 격자에 놓는다(정원·착용 아이템은 못 놓는다)', () => {
+    const extra = ['star-lamp', 'treasure'] as const
+    expect(bag(EMPTY_HOME, [...extra])).toEqual(['star-lamp', 'treasure'])
+    let home = place(EMPTY_HOME, 'room', 0, 'star-lamp', [...extra])
+    expect(roomCells(home, 'room')[0]).toBe('star-lamp')
+    expect(bag(home, [...extra])).toEqual(['treasure'])
+    expect(coziness(home)).toBe(1)
+    expect(place(home, 'room', 1, 'moon-lantern', [...extra])).toBe(home)
+    expect(place(home, 'room', 1, 'holiday-tree', ['holiday-tree'])).toBe(home)
+    expect(place(home, 'room', 1, 'crown', ['crown'])).toBe(home)
+    home = pickUp(home, 'room', 0)
+    expect(bag(home, [...extra])).toEqual(['star-lamp', 'treasure'])
+  })
+  it('저장값의 집 꾸미기는 남기고, 정원·착용·중복은 뺀다', () => {
+    const home = cleanHome({ owned: [], placed: { room: ['moon-bell', 'holiday-tree', 'crown', 'moon-bell'] } })
+    expect(roomCells(home, 'room').slice(0, 4)).toEqual(['moon-bell', null, null, null])
+  })
+})

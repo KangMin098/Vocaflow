@@ -1,7 +1,10 @@
 // apps/web/src/lib/play-content/garden.ts
 // 정원 가꾸기 — 금화로 씨앗을 사서 밭에 심으면, 심은 뒤 실제로 논 날(growth.playDays 증가분)만큼 4단계로 자란다.
 // 시들거나 잃는 것은 없다 — 쉬어도 그대로 기다린다. 다 자라면 거둬서 금화 일부를 돌려받고 꽃을 꽃병에 모은다.
+// 정원 꾸미기 줄(4칸)에는 정원 아이템(decorations.ts place 'garden')을 놓는다 — 가진 목록은 인자로 받는다.
 // 순수 함수만 둔다 — 논 날 수는 인자로 받는다(시계를 읽지 않는다).
+
+import { DECORATIONS, type DecorationId } from './decorations'
 
 export type SeedId = 'daisy' | 'tulip' | 'sunflower' | 'lavender' | 'rose' | 'starbell'
 
@@ -42,9 +45,18 @@ export interface GardenState {
   paid: number
   /** 거둘 때 돌려받은 금화 누계 */
   refunded: number
+  /** 정원 꾸미기 줄(빈칸 null) */
+  decor: (DecorationId | null)[]
 }
 
-export const EMPTY_GARDEN: GardenState = { plots: Array<Plot | null>(PLOT_COUNT).fill(null), vase: [], paid: 0, refunded: 0 }
+export const GARDEN_DECOR_SLOTS = 4
+/** 정원에 놓을 수 있는 꾸미기 아이템 */
+export const GARDEN_DECOR_IDS: readonly DecorationId[] = DECORATIONS.filter(item => item.place === 'garden').map(item => item.id)
+export function isGardenDecor(id: unknown): id is DecorationId {
+  return typeof id === 'string' && (GARDEN_DECOR_IDS as readonly string[]).includes(id)
+}
+
+export const EMPTY_GARDEN: GardenState = { plots: Array<Plot | null>(PLOT_COUNT).fill(null), vase: [], paid: 0, refunded: 0, decor: Array<DecorationId | null>(GARDEN_DECOR_SLOTS).fill(null) }
 
 export function seedOf(id: SeedId): Seed {
   return SEEDS.find(seed => seed.id === id)!
@@ -81,6 +93,33 @@ export function harvest(state: GardenState, plot: number, playDays: number): Gar
   return { ...state, plots, vase: [...state.vase, current.seed].slice(-VASE_LIMIT), refunded: state.refunded + seedOf(current.seed).refund }
 }
 
+/** 꾸미기 놓기: 가진(owned) 정원 아이템만. 다른 칸에 있으면 옮기고, 칸에 있던 것은 가방으로. */
+export function placeGardenDecor(state: GardenState, slot: number, id: DecorationId, owned: readonly DecorationId[]): GardenState {
+  if (!isGardenDecor(id) || !owned.includes(id) || slot < 0 || slot >= GARDEN_DECOR_SLOTS) return state
+  const decor = gardenDecor(state).map(item => (item === id ? null : item))
+  decor[slot] = id
+  return { ...state, decor }
+}
+
+/** 꾸미기 치우기: 칸을 비운다(아이템은 가방으로) */
+export function pickGardenDecor(state: GardenState, slot: number): GardenState {
+  const decor = gardenDecor(state)
+  if (slot < 0 || slot >= GARDEN_DECOR_SLOTS) return state
+  decor[slot] = null
+  return { ...state, decor }
+}
+
+/** 꾸미기 줄(4칸으로 맞춤) */
+export function gardenDecor(state: GardenState): (DecorationId | null)[] {
+  return Array.from({ length: GARDEN_DECOR_SLOTS }, (_, index) => state.decor?.[index] ?? null)
+}
+
+/** 정원 가방: 가진 정원 아이템 중 줄에 놓지 않은 것 */
+export function gardenBag(state: GardenState, owned: readonly DecorationId[]): DecorationId[] {
+  const used = new Set(gardenDecor(state))
+  return owned.filter(id => isGardenDecor(id) && !used.has(id))
+}
+
 /** 정원에 쓴 금화(돌려받은 금화를 뺀 순지출) — 지갑이 뺀다 */
 export function gardenSpent(state: GardenState): number {
   return Math.max(0, state.paid - state.refunded)
@@ -114,5 +153,10 @@ export function cleanGarden(saved: unknown): GardenState {
   const refunded = count(raw.refunded)
   // 깨진 값으로 금화가 생기지 않게: 지불 누계는 최소한 지금 밭의 씨앗 값 + 돌려받은 금화 이상
   const floor = plots.reduce((sum, item) => sum + (item ? seedOf(item.seed).price : 0), 0) + refunded
-  return { plots, vase, paid: Math.max(count(raw.paid), floor), refunded }
+  const rawDecor: unknown[] = Array.isArray(raw.decor) ? raw.decor : []
+  const decor = Array.from({ length: GARDEN_DECOR_SLOTS }, (_, index) => {
+    const id = rawDecor[index]
+    return isGardenDecor(id) && rawDecor.indexOf(id) === index ? id : null
+  })
+  return { plots, vase, paid: Math.max(count(raw.paid), floor), refunded, decor }
 }

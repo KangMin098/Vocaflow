@@ -6,7 +6,7 @@
 import { BookOpen, Check, Gift, Heart, Lock, Stamp } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { AGE_LABEL, COMPANIONS, companionState, type CompanionId, type CompanionState } from '@/lib/play-content/companions'
-import { cleanEquipped, DECORATIONS, decorationStates, MAX_EQUIPPED, ruleText, TIER_NAMES, toggleEquipped, type DecorationId } from '@/lib/play-content/decorations'
+import { cleanEquipped, DECORATIONS, decorationStates, MAX_EQUIPPED, PLACE_LABEL, ruleText, TIER_NAMES, toggleEquipped, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
@@ -22,6 +22,8 @@ import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-cont
 import { PlayBurst } from './PlayBurst'
 
 const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [decoration.id, decoration])) as Record<DecorationId, (typeof DECORATIONS)[number]>
+/** 받거나 산 뒤 어디서 쓰는지 안내 */
+const USE_WHERE: Record<DecorPlace, string> = { wear: '동료 꾸미기에서 입혀 보세요', home: '동료의 집에 놓아 보세요', garden: '나의 정원에 놓아 보세요' }
 
 /** 도장 선물로 고른 아이템 — 기기 저장, 도감·장착·선물 칸이 같은 값을 본다 */
 const grantListeners = new Set<() => void>()
@@ -241,7 +243,6 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer }: { stat
   return <>
   <button type="button" className="play-dragon-pet play-companion-pet" data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} data-eating={eating ? CARE_ITEMS.find(entry => entry.id === eating.item)!.kind : undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfxVoice(companion.voice, stage); speak() }}>
     <span className="play-dragon-glow" aria-hidden="true" />
-    {equipped.some(id => !DECORATIONS_BY_ID[id].wear) && <span className="play-companion-decor" aria-hidden="true">{equipped.filter(id => !DECORATIONS_BY_ID[id].wear).map((id, index) => <i key={id} data-slot={index} data-tier={DECORATIONS_BY_ID[id].tier}><DecorArt id={id} /></i>)}</span>}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img key={`${companion.id}-${stage}`} src={`/kids/${companion.art}-${stage}.webp`} alt="" draggable={false} />
     {equipped.filter(id => DECORATIONS_BY_ID[id].wear).map(id => <span key={id} className="play-companion-wear" data-wear={DECORATIONS_BY_ID[id].wear} aria-hidden="true"><DecorArt id={id} /></span>)}
@@ -283,7 +284,8 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
   const [events] = useGranted(childId, 'events')
   const [bought] = useGranted(childId, 'bought')
   const decor = decorationStates(growth, [...gifts, ...events, ...bought])
-  const open = decor.filter(state => state.unlocked).length
+  const wearable = decor.filter(state => state.decoration.place === 'wear')
+  const open = wearable.filter(state => state.unlocked).length
   const met = states.filter(state => state.stage > 0).length
   return <section className="play-companions" aria-labelledby="play-companions-title">
     <h3 id="play-companions-title" className="break-keep">동료 도감 <em>{met}/{states.length}</em></h3>
@@ -314,16 +316,17 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
         </li>
       })}
     </ul>
-    <h4 className="break-keep">둥지 꾸미기 <em>{open}/{decor.length}</em> <small>최대 {MAX_EQUIPPED}개</small></h4>
+    <h4 className="break-keep">동료 꾸미기 <em>{open}/{wearable.length}</em> <small>최대 {MAX_EQUIPPED}개</small></h4>
+    <p className="play-decor-where break-keep">집 아이템은 동료의 집, 정원 아이템은 나의 정원에 놓아요</p>
     <ul className="play-decor-list">
-      {decor.map(({ decoration, unlocked, left }) => {
+      {wearable.map(({ decoration, unlocked, left }) => {
         const on = equipped.includes(decoration.id)
         return <li key={decoration.id} data-tier={decoration.tier} data-unlocked={unlocked || undefined}>
-          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'unwear' : `wear-${decoration.tier}`) }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '빼기' : '놓기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${decoration.rule.kind === 'event' ? ruleText(decoration.rule) : `${ruleText(decoration.rule)}, ${left} 남음`}`}>
+          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'unwear' : `wear-${decoration.tier}`) }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '벗기' : '입히기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${decoration.rule.kind === 'event' ? ruleText(decoration.rule) : `${ruleText(decoration.rule)}, ${left} 남음`}`}>
             <span className="play-decor-icon">{unlocked ? <DecorArt id={decoration.id} /> : <Lock size={18} aria-hidden="true" />}</span>
             <b className="break-keep">{decoration.name}</b>
             <span className="play-decor-tier">{TIER_NAMES[decoration.tier]}</span>
-            <small className="break-keep">{unlocked ? on ? '놓았어요' : '놓기' : (decoration.rule.kind === 'event' ? ruleText(decoration.rule) : `${ruleText(decoration.rule)} · ${left} 남음`)}</small>
+            <small className="break-keep">{unlocked ? on ? '입었어요' : '입히기' : (decoration.rule.kind === 'event' ? ruleText(decoration.rule) : `${ruleText(decoration.rule)} · ${left} 남음`)}</small>
           </button>
         </li>
       })}
@@ -419,7 +422,7 @@ function GiftPick({ growth, childId }: { growth: PlayGrowth; childId?: string })
   const { pending, offer } = giftPick(growth, granted)
   if (!childId) return null
   if (pending === 0 || offer.length === 0) return last
-    ? <p className="play-gift-done break-keep" role="status"><DecorArt id={last} /> {DECORATIONS_BY_ID[last].name}을(를) 받았어요! 동료 꾸미기에서 써 보세요</p>
+    ? <p className="play-gift-done break-keep" role="status"><DecorArt id={last} /> {DECORATIONS_BY_ID[last].name}을(를) 받았어요! {USE_WHERE[DECORATIONS_BY_ID[last].place]}</p>
     : null
   return <div className="play-gift-pick" role="group" aria-labelledby="play-gift-pick-title">
     <p id="play-gift-pick-title" className="break-keep"><Gift size={18} aria-hidden="true" /> 도장 선물 — 하나를 골라요{pending > 1 ? ` (${pending}개 남음)` : ''}</p>
@@ -528,9 +531,10 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
     {items.length > 0
       ? <ul className="play-shop-list">
           {items.map(({ id, price, affordable }) => <li key={id} data-tier={DECORATIONS_BY_ID[id].tier}>
-            <button type="button" disabled={!affordable} onClick={() => { buy(id); setJustBought(id); setSpend(price); sfx(`wear-${DECORATIONS_BY_ID[id].tier}`) }} aria-label={affordable ? `${DECORATIONS_BY_ID[id].name} 금화 ${price}개로 사기` : `${DECORATIONS_BY_ID[id].name} — 금화 ${price - balance}개 더 모으면 살 수 있어요`}>
+            <button type="button" disabled={!affordable} onClick={() => { buy(id); setJustBought(id); setSpend(price); sfx(`wear-${DECORATIONS_BY_ID[id].tier}`) }} aria-label={affordable ? `${PLACE_LABEL[DECORATIONS_BY_ID[id].place]} 아이템 ${DECORATIONS_BY_ID[id].name} 금화 ${price}개로 사기` : `${PLACE_LABEL[DECORATIONS_BY_ID[id].place]} 아이템 ${DECORATIONS_BY_ID[id].name} — 금화 ${price - balance}개 더 모으면 살 수 있어요`}>
               <span className="play-shop-art"><DecorArt id={id} /></span>
               <b className="break-keep">{DECORATIONS_BY_ID[id].name}</b>
+              <span className="play-shop-place break-keep" data-place={DECORATIONS_BY_ID[id].place}>{PLACE_LABEL[DECORATIONS_BY_ID[id].place]}</span>
               <span className="play-shop-price"><CoinMark size={16} />{price}</span>
             </button>
           </li>)}
@@ -538,7 +542,7 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
       : <p className="play-shop-empty break-keep">상점의 아이템을 모두 모았어요!</p>}
     {justBought && <div className="play-shop-got" role="status">
       <span className="play-shop-got-art"><DecorArt id={justBought} /></span>
-      <p className="break-keep"><b>{DECORATIONS_BY_ID[justBought].name}</b>을(를) 샀어요! 동료 꾸미기에서 써 보세요</p>
+      <p className="break-keep"><b>{DECORATIONS_BY_ID[justBought].name}</b>을(를) 샀어요! {USE_WHERE[DECORATIONS_BY_ID[justBought].place]}</p>
       <PlayBurst pieces={12} />
     </div>}
   </section>

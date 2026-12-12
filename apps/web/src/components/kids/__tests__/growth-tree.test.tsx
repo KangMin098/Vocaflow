@@ -56,8 +56,8 @@ describe('나의 영어 나무', () => {
     expect(host.querySelector('.play-tree-missions > b')?.textContent).toBe('오늘의 미션 2/3')
     expect(host.querySelector('.play-tree-stage-box .play-dragon-pet')).not.toBeNull()
   })
-  it('lets the child pick a companion that grew from real plays and decorate its nest with unlocked items', async () => {
-    await act(async () => root.render(<PlayGrowthTree growth={growth()} childId="kid-friends" />))
+  it('lets the child pick a companion that grew from real plays and dress it with unlocked wearables only', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 25, met: 40, next: 30, previous: 10 } })} childId="kid-friends" />))
     const pet = () => host.querySelector<HTMLElement>('.play-tree-stage-box .play-companion-pet')
     expect(pet()?.dataset.companion).toBe('dragon')
     const lumi = host.querySelector<HTMLButtonElement>('.play-companion-list li[data-companion="lumi"] button')!
@@ -67,11 +67,14 @@ describe('나의 영어 나무', () => {
     expect(pet()?.dataset.stage).toBe('2')
     expect(localStorage.getItem('everyen-play-companion:kid-friends')).toBe('lumi')
     const decor = [...host.querySelectorAll<HTMLButtonElement>('.play-decor-list button')]
-    expect(decor.filter(button => !button.disabled)).toHaveLength(4)
-    await act(async () => decor[0].click())
-    expect(host.querySelectorAll('.play-companion-decor i')).toHaveLength(1)
-    expect(host.querySelector('.play-companion-say')?.textContent).toBe('반짝반짝, 밤에도 환해!')
-    expect(localStorage.getItem('everyen-play-decor:kid-friends')).toBe('["star-lamp"]')
+    const open = decor.filter(button => !button.disabled)
+    expect(open).toHaveLength(1)
+    expect(host.querySelector('.play-decor-list')?.textContent).not.toContain('별 등불')
+    await act(async () => open[0].click())
+    expect(host.querySelectorAll('.play-companion-decor i')).toHaveLength(0)
+    expect(host.querySelector('.play-companion-wear')?.getAttribute('data-wear')).toBe('side')
+    expect(host.querySelector('.play-companion-say')?.textContent).toBe('낱말 카드 넣고 출발!')
+    expect(localStorage.getItem('everyen-play-decor:kid-friends')).toBe('["abc-bag"]')
   })
   it('plays the evolution scene once when a companion has grown since last seen, and can be skipped', async () => {
     localStorage.setItem('everyen-play-companion:kid-evo', 'lumi')
