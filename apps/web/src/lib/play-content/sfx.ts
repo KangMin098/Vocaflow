@@ -14,7 +14,20 @@ export type SfxName =
   | 'voice-sera' | 'voice-jun' | 'voice-mina' | 'voice-doha' | 'voice-ara' | 'voice-rio' | 'coin'
 
 /** noise: 음 대신 대역 통과 잡음(f = 중심 주파수) — 종이·바람·쿵 같은 질감 층 */
-type Note = { f: number; at: number; d: number; wave?: OscillatorType; g?: number; slide?: number; noise?: boolean }
+/**
+ * detune: 센트 단위 고정 어긋남 · vib: 주파수 LFO(rate Hz, depth 센트) · harm: 겹칠 배음 비(2 = 옥타브, 1.5 = 완전5도)와 상대 음량
+ * env: ADSR(a·dcy 초, 유지 레벨 s 는 peak 대비 비율) — 해제는 음 끝까지의 남은 구간이라 at+d 를 넘지 않는다.
+ */
+export type Note = {
+  f: number; at: number; d: number; wave?: OscillatorType; g?: number; slide?: number; noise?: boolean
+  detune?: number; vib?: { rate: number; depth: number }; harm?: { ratio: number; g: number }
+  env?: { a: number; dcy: number; s: number }
+}
+
+/** 축하음에 겹치는 화음 반짝임: 장3화음(근음·장3도·완전5도)을 고음에서 살짝 떨며 엇갈려 울린다 */
+function shimmer(root: number, at: number, d: number, g = 0.025): Note[] {
+  return [1, 1.26, 1.5].map((ratio, i) => ({ f: root * ratio, at: at + i * 0.02, d: d - i * 0.02, g, vib: { rate: 7 + i, depth: 12 }, env: { a: 0.01, dcy: 0.06, s: 0.6 } }))
+}
 
 // 음 높이(Hz): C5 523 · D5 587 · E5 659 · G5 784 · A5 880 · C6 1047 · E6 1319 · G6 1568
 export const SFX: Record<SfxName, Note[]> = {
@@ -36,7 +49,7 @@ export const SFX: Record<SfxName, Note[]> = {
   // 도장: 낮은 쿵 + 종이 바스락 + 짧은 확인음
   stamp: [{ f: 220, at: 0, d: 0.1, wave: 'triangle', g: 0.09, slide: 140 }, { f: 2600, at: 0.02, d: 0.05, wave: 'square', g: 0.01, slide: 1500 }, { f: 1047, at: 0.14, d: 0.1, g: 0.04 }, { f: 300, at: 0, d: 0.09, noise: true, g: 0.08 }],
   mail: [{ f: 1047, at: 0, d: 0.08, g: 0.05 }, { f: 1319, at: 0.08, d: 0.14, g: 0.05 }],
-  gift: [{ f: 784, at: 0, d: 0.08 }, { f: 988, at: 0.08, d: 0.08 }, { f: 1175, at: 0.16, d: 0.08 }, { f: 1568, at: 0.24, d: 0.26 }, { f: 2500, at: 0, d: 0.1, noise: true, g: 0.04 }],
+  gift: [{ f: 784, at: 0, d: 0.08 }, { f: 988, at: 0.08, d: 0.08 }, { f: 1175, at: 0.16, d: 0.08 }, { f: 1568, at: 0.24, d: 0.26 }, { f: 2500, at: 0, d: 0.1, noise: true, g: 0.04 }, ...shimmer(1568, 0.3, 0.3)],
   flip: [{ f: 600, at: 0, d: 0.06, wave: 'triangle', g: 0.04, slide: 900 }],
   // 나무 돌보기: 물(졸졸 내려가는 방울) · 햇빛(올라가는 반짝임) · 영양제(보글보글) · 흔들기(사각) · 성장(상승 팡파르)
   water: [{ f: 1319, at: 0, d: 0.07, g: 0.04, slide: 988 }, { f: 1175, at: 0.09, d: 0.07, g: 0.04, slide: 880 }, { f: 1047, at: 0.18, d: 0.07, g: 0.04, slide: 784 }, { f: 1319, at: 0.3, d: 0.07, g: 0.04, slide: 988 }, { f: 988, at: 0.4, d: 0.12, g: 0.04, slide: 659 }],
@@ -50,7 +63,7 @@ export const SFX: Record<SfxName, Note[]> = {
   chime: [{ f: 1568, at: 0, d: 0.18, wave: 'sine' }, { f: 2093, at: 0.12, d: 0.24, wave: 'sine' }],
   page: [{ f: 3000, at: 0, d: 0.06, wave: 'square', g: 0.01, slide: 1200 }, { f: 880, at: 0.1, d: 0.14 }, { f: 3500, at: 0, d: 0.12, noise: true, g: 0.04 }],
   // 진화 징글: 아르페지오(C·E·G·C)를 화음으로 쌓아 올린 뒤 높은 C 장3화음으로 맺는다(0.7초 안)
-  evolve: [{ f: 523, at: 0, d: 0.12 }, { f: 659, at: 0.08, d: 0.12 }, { f: 784, at: 0.16, d: 0.12 }, { f: 1047, at: 0.24, d: 0.14 }, { f: 1319, at: 0.32, d: 0.14 }, { f: 1047, at: 0.44, d: 0.26, g: 0.05 }, { f: 1319, at: 0.44, d: 0.26, g: 0.04 }, { f: 1568, at: 0.44, d: 0.26, g: 0.04 }],
+  evolve: [{ f: 523, at: 0, d: 0.12 }, { f: 659, at: 0.08, d: 0.12 }, { f: 784, at: 0.16, d: 0.12 }, { f: 1047, at: 0.24, d: 0.14 }, { f: 1319, at: 0.32, d: 0.14 }, { f: 1047, at: 0.44, d: 0.26, g: 0.05 }, { f: 1319, at: 0.44, d: 0.26, g: 0.04 }, { f: 1568, at: 0.44, d: 0.26, g: 0.04 }, ...shimmer(2093, 0.46, 0.22)],
   swish: [{ f: 600, at: 0, d: 0.16, wave: 'triangle', slide: 1800 }, { f: 1320, at: 0.16, d: 0.12 }],
   // 착용: 등급이 오를수록 음이 늘고 높아진다(보통 톡 → 레어 반짝 → 빛나는 아르페지오 → 전설 화음)
   'wear-1': [{ f: 659, at: 0, d: 0.06, wave: 'triangle', g: 0.05, slide: 988 }],
@@ -59,14 +72,20 @@ export const SFX: Record<SfxName, Note[]> = {
   'wear-4': [{ f: 1047, at: 0, d: 0.07 }, { f: 1319, at: 0.06, d: 0.07 }, { f: 1568, at: 0.12, d: 0.07 }, { f: 2093, at: 0.18, d: 0.08 }, { f: 1319, at: 0.3, d: 0.36, g: 0.04 }, { f: 1568, at: 0.3, d: 0.36, g: 0.04 }, { f: 2093, at: 0.3, d: 0.36, g: 0.035 }],
   unwear: [{ f: 880, at: 0, d: 0.08, wave: 'triangle', g: 0.04, slide: 523 }],
   // 파트너 목소리: 사람마다 고유 리듬·음역(세라 밝은 상행 · 준 힘찬 도약 · 미나 통통 튀는 고음 · 도하 장난스러운 미끄럼 · 아라 따뜻한 중음 · 리오 기계음 섞인 또박또박)
-  'voice-sera': [{ f: 784, at: 0, d: 0.08 }, { f: 988, at: 0.08, d: 0.08 }, { f: 1319, at: 0.16, d: 0.16 }],
-  'voice-jun': [{ f: 392, at: 0, d: 0.08, wave: 'triangle', g: 0.08 }, { f: 784, at: 0.09, d: 0.16, wave: 'triangle', g: 0.07 }],
-  'voice-mina': [{ f: 1319, at: 0, d: 0.06, g: 0.05 }, { f: 1568, at: 0.07, d: 0.06, g: 0.05 }, { f: 1319, at: 0.14, d: 0.06, g: 0.05 }, { f: 2093, at: 0.21, d: 0.12, g: 0.05 }],
-  'voice-doha': [{ f: 523, at: 0, d: 0.12, wave: 'triangle', slide: 880 }, { f: 1047, at: 0.14, d: 0.1, wave: 'triangle', slide: 784 }],
-  'voice-ara': [{ f: 587, at: 0, d: 0.12, wave: 'triangle' }, { f: 740, at: 0.1, d: 0.12, wave: 'triangle' }, { f: 880, at: 0.2, d: 0.2, wave: 'triangle' }],
-  'voice-rio': [{ f: 988, at: 0, d: 0.05, wave: 'square', g: 0.02 }, { f: 1319, at: 0.07, d: 0.05, wave: 'square', g: 0.02 }, { f: 1568, at: 0.16, d: 0.14 }, { f: 4000, at: 0.14, d: 0.05, noise: true, g: 0.02 }],
+  // 세라(고학년 여): 사인 · 중고음 · 느린 비브라토, 매끄럽게 오르는 선율
+  'voice-sera': [{ f: 659, at: 0, d: 0.1, vib: { rate: 4.5, depth: 14 }, harm: { ratio: 2, g: 0.2 }, env: { a: 0.02, dcy: 0.05, s: 0.7 } }, { f: 784, at: 0.1, d: 0.1, vib: { rate: 4.5, depth: 14 }, harm: { ratio: 2, g: 0.2 }, env: { a: 0.02, dcy: 0.05, s: 0.7 } }, { f: 988, at: 0.2, d: 0.2, vib: { rate: 4.5, depth: 18 }, harm: { ratio: 2, g: 0.2 }, env: { a: 0.02, dcy: 0.08, s: 0.7 } }],
+  // 준(고학년 남): 삼각파 · 가장 낮은 음역 · 비브라토 거의 없음, 힘찬 옥타브 도약
+  'voice-jun': [{ f: 196, at: 0, d: 0.1, wave: 'triangle', g: 0.09, vib: { rate: 3, depth: 4 }, harm: { ratio: 1.5, g: 0.3 }, env: { a: 0.01, dcy: 0.04, s: 0.8 } }, { f: 392, at: 0.11, d: 0.18, wave: 'triangle', g: 0.08, vib: { rate: 3, depth: 4 }, harm: { ratio: 1.5, g: 0.3 }, env: { a: 0.01, dcy: 0.06, s: 0.8 } }],
+  // 미나(저학년 여): 사인 · 가장 높은 음역 · 빠른 비브라토, 통통 튀는 오르내림
+  'voice-mina': [{ f: 1319, at: 0, d: 0.06, g: 0.05, vib: { rate: 9, depth: 30 }, env: { a: 0.005, dcy: 0.02, s: 0.5 } }, { f: 1760, at: 0.07, d: 0.06, g: 0.05, vib: { rate: 9, depth: 30 }, env: { a: 0.005, dcy: 0.02, s: 0.5 } }, { f: 1319, at: 0.14, d: 0.06, g: 0.05, vib: { rate: 9, depth: 30 }, env: { a: 0.005, dcy: 0.02, s: 0.5 } }, { f: 2093, at: 0.21, d: 0.12, g: 0.05, vib: { rate: 10, depth: 35 }, env: { a: 0.005, dcy: 0.03, s: 0.5 } }],
+  // 도하(저학년 남): 톱니파(얇게) · 중음 · 빠른 비브라토, 장난스러운 미끄럼 위아래
+  'voice-doha': [{ f: 440, at: 0, d: 0.12, wave: 'sawtooth', g: 0.03, slide: 740, vib: { rate: 8, depth: 25 }, env: { a: 0.008, dcy: 0.03, s: 0.6 } }, { f: 880, at: 0.14, d: 0.12, wave: 'sawtooth', g: 0.03, slide: 587, vib: { rate: 8, depth: 25 }, env: { a: 0.008, dcy: 0.03, s: 0.6 } }],
+  // 아라(고학년 여): 삼각파 · 중저음 · 느리고 깊은 비브라토, 따뜻하게 내려앉는 선율
+  'voice-ara': [{ f: 523, at: 0, d: 0.14, wave: 'triangle', vib: { rate: 5, depth: 10 }, harm: { ratio: 1.5, g: 0.25 }, env: { a: 0.03, dcy: 0.05, s: 0.75 } }, { f: 659, at: 0.12, d: 0.12, wave: 'triangle', vib: { rate: 5, depth: 10 }, harm: { ratio: 1.5, g: 0.25 }, env: { a: 0.03, dcy: 0.05, s: 0.75 } }, { f: 587, at: 0.24, d: 0.22, wave: 'triangle', vib: { rate: 5, depth: 14 }, harm: { ratio: 1.5, g: 0.25 }, env: { a: 0.03, dcy: 0.08, s: 0.75 } }],
+  // 리오(저학년 남): 사각파 · 중고음 · 비브라토 없이 살짝 어긋난 또박또박 기계음
+  'voice-rio': [{ f: 988, at: 0, d: 0.05, wave: 'square', g: 0.02, detune: 8, env: { a: 0.003, dcy: 0.01, s: 0.9 } }, { f: 1175, at: 0.07, d: 0.05, wave: 'square', g: 0.02, detune: 8, env: { a: 0.003, dcy: 0.01, s: 0.9 } }, { f: 1319, at: 0.14, d: 0.05, wave: 'square', g: 0.02, detune: 8, env: { a: 0.003, dcy: 0.01, s: 0.9 } }, { f: 1568, at: 0.22, d: 0.12, wave: 'square', g: 0.018, detune: -8, env: { a: 0.003, dcy: 0.02, s: 0.8 } }, { f: 4000, at: 0.2, d: 0.05, noise: true, g: 0.02 }],
   // 금화: 짤랑 — 높은 두 음 + 금속성 잡음
-  coin: [{ f: 1976, at: 0, d: 0.07, g: 0.05 }, { f: 2637, at: 0.06, d: 0.18, g: 0.05 }, { f: 7000, at: 0, d: 0.06, noise: true, g: 0.02 }, { f: 2637, at: 0.2, d: 0.14, g: 0.03 }],
+  coin: [{ f: 1976, at: 0, d: 0.07, g: 0.05 }, { f: 2637, at: 0.06, d: 0.18, g: 0.05 }, { f: 7000, at: 0, d: 0.06, noise: true, g: 0.02 }, { f: 2637, at: 0.2, d: 0.14, g: 0.03 }, ...shimmer(1976, 0.12, 0.2, 0.02)],
 }
 
 export function sfxEnabled(): boolean {
@@ -112,16 +131,35 @@ function bus(ctx: AudioContext): AudioNode {
   return tone
 }
 
-/** 한 음: 부드러운 시작(8ms)·짧은 유지·지수 감쇠, 사인·삼각파에는 한 옥타브 위 배음을 얇게 겹쳐 반짝임을 더한다. */
-function voice(ctx: AudioContext, out: AudioNode, note: Note, now: number, f: number, peak: number, wave: OscillatorType): void {
+/** 움직임 줄이기 설정이면 떨림·겹배음을 빼 차분하게 낸다(소리 자체는 낸다) */
+function calm(): boolean {
+  try { return typeof document !== 'undefined' && document.documentElement.dataset.reducedMotion === 'on' } catch { return false }
+}
+
+/**
+ * 한 음: ADSR(기본 a 8ms · dcy 22ms · s 1.0) 뒤 음 끝까지 지수 해제, 선택적 detune·비브라토 LFO.
+ * 끝 시각은 언제나 start + d 라서 at+d 한도를 지킨다.
+ */
+function voice(ctx: AudioContext, out: AudioNode, note: Note, now: number, f: number, peak: number, wave: OscillatorType, still: boolean): void {
   const osc = ctx.createOscillator(), gain = ctx.createGain()
   const start = now + note.at, end = start + note.d
+  const env = note.env ?? { a: 0.008, dcy: Math.min(0.022, note.d * 0.3), s: 1 }
+  const attackEnd = start + Math.min(env.a, note.d * 0.4)
+  const decayEnd = Math.min(attackEnd + env.dcy, start + note.d * 0.7)
   osc.type = wave
   osc.frequency.setValueAtTime(f, start)
   if (note.slide) osc.frequency.exponentialRampToValueAtTime(note.slide * (f / note.f), end)
+  if (note.detune) osc.detune.setValueAtTime(note.detune, start)
+  if (note.vib && !still) {
+    const lfo = ctx.createOscillator(), depth = ctx.createGain()
+    lfo.frequency.value = note.vib.rate
+    depth.gain.value = note.vib.depth
+    lfo.connect(depth).connect(osc.detune)
+    lfo.start(start); lfo.stop(end + 0.02)
+  }
   gain.gain.setValueAtTime(0.0001, start)
-  gain.gain.exponentialRampToValueAtTime(peak, start + 0.008)
-  gain.gain.setValueAtTime(peak, start + Math.min(0.03, note.d * 0.3))
+  gain.gain.exponentialRampToValueAtTime(peak, attackEnd)
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * env.s), decayEnd)
   gain.gain.exponentialRampToValueAtTime(0.0001, end)
   osc.connect(gain).connect(out)
   osc.start(start); osc.stop(end + 0.02)
@@ -159,7 +197,7 @@ export function sfx(name: SfxName): void {
 export function voiceNotes(name: SfxName, stage: number): Note[] {
   const base = SFX[name]
   const layers = stage >= 5 ? [1.26, 1.5] : stage >= 3 ? [1.26] : []
-  return [...base, ...layers.flatMap(ratio => base.map(note => ({ ...note, f: note.f * ratio, slide: note.slide ? note.slide * ratio : undefined, g: (note.g ?? 0.07) * 0.5 })))]
+  return [...base, ...layers.flatMap(ratio => base.map(note => ({ ...note, f: note.f * ratio, slide: note.slide ? note.slide * ratio : undefined, g: (note.g ?? 0.07) * 0.5, harm: undefined })))]
 }
 
 export function sfxVoice(name: SfxName, stage: number): void {
@@ -173,12 +211,15 @@ function play(notes: readonly Note[]): void {
   try {
     const now = ctx.currentTime
     const out = bus(ctx)
+    const still = calm()
     for (const note of notes) {
       if (note.noise) { noise(ctx, out, note, now); continue }
       const wave = note.wave ?? 'sine'
       const peak = note.g ?? 0.07
-      voice(ctx, out, note, now, note.f, peak, wave)
-      if ((wave === 'sine' || wave === 'triangle') && note.f * 2 < 4200) voice(ctx, out, note, now, note.f * 2, peak * 0.22, 'sine')
+      voice(ctx, out, note, now, note.f, peak, wave, still)
+      if (still) continue
+      if (note.harm) { if (note.f * note.harm.ratio < 4200) voice(ctx, out, note, now, note.f * note.harm.ratio, peak * note.harm.g, 'sine', still) }
+      else if ((wave === 'sine' || wave === 'triangle') && note.f * 2 < 4200) voice(ctx, out, note, now, note.f * 2, peak * 0.22, 'sine', still)
     }
   } catch { /* 소리 실패는 놀이를 막지 않는다 */ }
 }
