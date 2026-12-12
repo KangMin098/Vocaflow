@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/museum.test.ts
 import { describe, expect, it } from 'vitest'
 import { HUB_STATE_MAX_CHARS } from '../hub-sync'
-import { compactDonated, compactSeen, MUSEUM_SEEN_MAX, museumRevivedKey, museumSentence, parseRevived, reviveQuestion, reviveWord, serializeRevived } from '../museum'
+import { compactDonated, compactSeen, donationCheck, hallClaimable, MUSEUM_SEEN_MAX, museumRevivedKey, museumSentence, parseRevived, reviveQuestion, reviveWord, sentenceCheck, serializeRevived } from '../museum'
 import { balancedColumns, buildMuseum, completedHalls, curatorLine, CURATOR_LINES, donatedFromSeenSlots, donationBatch, donationLine, donationSpeech, hallNeighbors, hallOfWord, hallSeenId, museumDonatedKey, museumTour, museumWords, newlyDonated, stripEdges, MISC_BASE, MISC_WING_NAME, MUSEUM_GOAL, MUSEUM_HALLS, markSeen, museumPreview, museumQuiz, newlyCompleted, MUSEUM_TOTAL, museumSeenKey, newlyFilled, openHalls, parseSeen, THEMED_TOTAL, TOPIC_WING_TOTAL, TOPIC_WINGS, visibleSlotCount, WING_COUNT, WING_ROW } from '../museum'
 import { SPECIMEN_TOPICS, topicWords } from '../museum-specimen'
 import { PLAY_WORDS } from '../words'
@@ -27,6 +27,11 @@ describe('museum', () => {
     expect(m.halls.flatMap(h => h.slots).every(s => s.word === '')).toBe(true)
     expect(museumWords(m)).toEqual([])
     expect(museumTour(m.halls[0])).toEqual([])
+    // 칸이 다 켜져도 낱말 이름 없이 「전시실 완성」을 주장하지 않는다(의식·완성 수 없음)
+    expect(hallClaimable(m, m.halls[0])).toBe(false)
+    expect(newlyCompleted(m, [])).toEqual([])
+    expect(completedHalls(m).done).toBe(0)
+    expect(hallClaimable(buildMuseum(g(0), [...MUSEUM_HALLS[0].words]), buildMuseum(g(0), [...MUSEUM_HALLS[0].words]).halls[0])).toBe(true)
     // learned 가 있으면 수는 learned(쉬어도 줄지 않는 누계)
     expect(buildMuseum({ words: { known: 2, learned: 9, met: 9, next: 10, previous: 0 } }).donated).toBe(9)
   })
@@ -438,5 +443,24 @@ describe('museum 영구 전시 · 빛이 바랜 전시물 · 예문 · 상한', 
     const donated = compactDonated(newlyDonated(m, []))
     expect(donated).toHaveLength(many.length)
     expect(JSON.stringify(seen).length + JSON.stringify(donated).length).toBeLessThan(HUB_STATE_MAX_CHARS / 2)
+  })
+  it('문장 속 낱말 찾기: 예문을 낱말 조각으로 나누고 그 낱말(복수형 포함) 자리를 정한다, 헷갈리면 만들지 않는다', () => {
+    expect(sentenceCheck('cat')).toEqual({ word: 'cat', sentence: 'I see a cat.', tokens: ['I', 'see', 'a', 'cat.'], answer: 3 })
+    expect(sentenceCheck('Egg')).toEqual({ word: 'egg', sentence: 'I like eggs.', tokens: ['I', 'like', 'eggs.'], answer: 2 })
+    expect(sentenceCheck('monday')?.answer).toBe(2)
+    expect(sentenceCheck('quokka')).toBeNull()
+    // 두 조각뿐인 예문(Look up!)은 고를 거리가 모자라 만들지 않는다
+    expect(sentenceCheck('up')).toBeNull()
+    // 그 밖의 주제 전시실 낱말은 모두 한 문제를 만들고, 정답 조각은 정확히 그 낱말(또는 복수형)이다
+    for (const word of MUSEUM_HALLS.flatMap(h => [...h.words]).filter(word => word !== 'up' && word !== 'down')) {
+      const check = sentenceCheck(word)
+      expect(check, word).not.toBeNull()
+      expect(check!.tokens.length, word).toBeGreaterThanOrEqual(3)
+      expect([word, `${word}s`, `${word}es`], word).toContain(check!.tokens[check!.answer].toLowerCase().replace(/[^a-z']/g, ''))
+    }
+    // 기증 묶음: 보이는 낱말 차례로 문장을 만들 수 있는 첫 낱말
+    expect(donationCheck(['quokka', 'dog'])?.word).toBe('dog')
+    expect(donationCheck(['quokka'])).toBeNull()
+    expect(donationCheck(['a1', 'b2', 'c3', 'cat'])).toBeNull()
   })
 })

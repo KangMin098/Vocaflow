@@ -333,3 +333,49 @@ export function heardCommand(transcript: string, commands: readonly PetCommand[]
   }
   return null
 }
+
+// ── 낱말 몸짓(기억 놀이 반응) ─────────────────────────────
+// 아이가 「Remember ___?」에서 떠올린(또는 흐려진) 낱말을 동료가 몸으로 흉내 낸다 — 재주 표(TRICKS)의 동작만 쓴다.
+// 표는 고정이고(무작위 없음), 낱말은 실제 기억 기록(learnedWords)에서 나온 것만 화면이 넘긴다. 표에 없는 낱말은 몸짓 없음(null).
+// 성장·금화·숙달에는 산입하지 않는다(반응만).
+
+/** 낱말 → 그 낱말을 흉내 내는 재주 동작(검토된 놀이 낱말 사전에 있는 낱말만) */
+export const WORD_ACTIONS: Readonly<Record<string, PetAction>> = {
+  // 하늘·위 → 날기(날지 못하는 동료는 높이 뛰기)
+  bird: 'fly', up: 'fly', star: 'fly', moon: 'fly',
+  // 달리고 뛰는 것 → 높이 뛰기
+  horse: 'jump', run: 'jump', foot: 'jump', leg: 'jump', big: 'jump', hot: 'jump',
+  // 쉬고 앉는 것 → 앉기
+  sit: 'sit', bed: 'sit', sleep: 'sit', down: 'sit', book: 'sit', eat: 'sit', small: 'sit',
+  // 손·가족 → 손 흔들기
+  hand: 'wave', arm: 'wave', mom: 'wave', dad: 'wave', baby: 'wave', family: 'wave', brother: 'wave', sister: 'wave',
+  // 빙글 도는 것 → 한 바퀴
+  car: 'spin', fish: 'spin', cat: 'spin', dog: 'spin', mouse: 'spin',
+  // 머리·모자 → 꾸벅 인사
+  hat: 'bow', head: 'bow',
+  // 기쁜 날 → 춤
+  happy: 'dance', rain: 'dance', cake: 'dance', sun: 'dance',
+}
+
+export interface WordAct {
+  /** 흉내 낸 낱말(소문자) */
+  word: string
+  /** 동료 동작 */
+  action: PetAction
+  /** 동료가 하는 영어 한 마디 — 「Bird! Fly high!」 */
+  phrase: Phrase
+}
+
+/**
+ * 낱말 몸짓: 표에 있는 낱말이면 그 낱말을 흉내 내는 재주와 영어 한 마디. 날지 못하는 동료의 날기는 「Jump high!」로 바꾼다.
+ * companionId 를 모르면 재주 표 기본(날기 그대로). 표에 없거나 낱말 모양이 아니면 null.
+ */
+export function wordAct(word: unknown, companionId?: CompanionId): WordAct | null {
+  if (typeof word !== 'string') return null
+  const key = word.trim().toLowerCase()
+  if (!Object.prototype.hasOwnProperty.call(WORD_ACTIONS, key)) return null
+  const wanted = WORD_ACTIONS[key]
+  const action: PetAction = wanted === 'fly' && companionId && !FLYERS.includes(companionId) ? 'jump' : wanted
+  const trick = action === 'fly' ? FLY_HIGH : TRICKS.find(entry => entry.action === action)!
+  return { word: key, action, phrase: { en: `${key[0].toUpperCase()}${key.slice(1)}! ${trick.en}`, ko: trick.ko } }
+}

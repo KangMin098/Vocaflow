@@ -11,5 +11,8 @@ export function voiceCommandsEnabled(): boolean {
 
 /** 저장에 성공하면 true — 실패를 숨기지 않고 화면이 알릴 수 있게 돌려준다. */
 export function setVoiceCommandsEnabled(on: boolean): boolean {
-  try { localStorage.setItem(PLAY_VOICE_COMMAND_KEY, on ? 'on' : 'off'); return true } catch { return false }
+  try { localStorage.setItem(PLAY_VOICE_COMMAND_KEY, on ? 'on' : 'off') } catch { return false }
+  // 같은 탭의 동료 화면이 바로 따라오게 알린다(storage 이벤트는 다른 탭에만 온다).
+  try { window.dispatchEvent(new Event('everyen-play-voice-commands-change')) } catch { /* 알림 실패는 다음 focus 때 반영 */ }
+  return true
 }

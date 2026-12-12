@@ -4,7 +4,7 @@
 //   한 번 전시된 낱말은 사라지지 않고 완성 명판도 남는다. 지금 기억 목록에 없는 전시물은 dim(「빛이 바랜 전시물」) —
 //   잃은 것이 아니라 다시 만나자는 표시다. 듣고 고르기(reviveQuestion)를 맞히면 오늘 하루 다시 반짝인다(기기 표시만 · 성장 미산입).
 // - 수 방식(낱말 목록 없음): 기억한 낱말 수를 전시실 순서대로 누적 문턱으로 나눠 칸 수만 켠다. 어떤 낱말인지 모르므로
-//   칸에 낱말을 적지 않는다(아이가 안다는 증거 없는 낱말을 「기증」으로 보이지 않는다).
+//   칸에 낱말을 적지 않는다(아이가 안다는 증거 없는 낱말을 「기증」으로 보이지 않는다). 칸이 다 켜져도 「전시실 완성」을 주장하지 않는다(hallClaimable).
 // - 주제 전시실 10개: 앱이 실제로 가르치는 낱말(PLAY_WORDS) 전부를 뜻 묶음으로 나눈다. 앞 7개 전시실의 기존 낱말 순서는
 //   그대로 두고 뒤에만 붙인다 — 기기에 남은 본 칸 기록(`animal:3` 같은 id)이 같은 낱말을 가리킨다.
 // - 표본실(새 낱말관): 주제 전시실 밖에서 기억한 낱말(다른 꾸러미 코스 낱말)을 분류표(SPECIMEN_TOPICS)의 대분류별
@@ -14,6 +14,7 @@
 // - 전시실은 단계별로 열린다: 기증 수가 문턱에 닿거나 그 전시실 낱말을 하나라도 기억하면 열린다.
 // - 완성한 전시실: 관장 부엉이 영어 해설(CURATOR_LINES · WING_CURATOR_LINES)과 그 전시실 낱말로 듣고 고르는 관람 투어(museumTour, 3문항).
 // - 기증 의식: 낱말이 새로 「기억」이 되면 관장 부엉이가 낱말 + 영어 한마디(donationSpeech)를 들려준다. 기기·아이마다 낱말당 한 번(museumDonatedKey).
+//   이어서 그 낱말의 예문 한 줄을 들려주고 문장 속에서 그 낱말을 한 번 찾게 한다(donationCheck · 연습).
 // 채운 칸 수는 실제 기억 기록을 넘지 않는다(숙달을 지어내지 않는다). 성장에 산입하지 않는다. 시계·난수를 쓰지 않는다.
 import { WORD_GROUPS } from './word-groups'
 import { WORD_MILESTONES, type PlayGrowth, learnedCount } from './growth'
@@ -205,15 +206,21 @@ export function compactDonated(donated: readonly string[]): string[] {
 export const hallSeenId = (hallId: string, size?: number) =>
   size === undefined || LEGACY_SIZE[hallId] === size ? `hall:${hallId}` : `hall:${hallId}:${size}`
 
-/** 완성됐지만 아직 완성 의식을 보지 않은 전시실 */
+/**
+ * 「전시실 완성」을 주장해도 되는가: 낱말 방식에서 모든 칸이 실제 낱말로 찼을 때만.
+ * 수 방식은 칸이 다 켜져도 어떤 낱말인지 모르므로 완성 패·명판·의식을 보이지 않는다(낱말 이름 없이 완성을 주장하지 않는다).
+ */
+export const hallClaimable = (museum: Pick<Museum, 'mode'>, hall: Pick<MuseumHall, 'complete'>) => museum.mode === 'words' && hall.complete
+
+/** 완성됐지만 아직 완성 의식을 보지 않은 전시실(수 방식은 없다 — hallClaimable) */
 export function newlyCompleted(museum: Museum, seen: readonly string[]): MuseumHallId[] {
   const had = new Set(seen)
-  return museum.halls.filter(hall => hall.complete && !had.has(hallSeenId(hall.id, hall.slots.length))).map(hall => hall.id)
+  return museum.halls.filter(hall => hallClaimable(museum, hall) && !had.has(hallSeenId(hall.id, hall.slots.length))).map(hall => hall.id)
 }
 
-/** 완성한 전시실 수 / 전체 */
+/** 완성한 전시실 수 / 전체(수 방식은 완성을 세지 않는다) */
 export function completedHalls(museum: Museum): { done: number; total: number } {
-  return { done: museum.halls.filter(hall => hall.complete).length, total: museum.halls.length }
+  return { done: museum.halls.filter(hall => hallClaimable(museum, hall)).length, total: museum.halls.length }
 }
 
 /** 열린 전시실: 첫 전시실, 한 칸이라도 채운 전시실, 또는 기증 수가 문턱에 닿은 전시실 */
@@ -509,6 +516,35 @@ export function museumSentence(raw: string): string | null {
   const hall = hallOfWord(word)
   const frame = hall ? SENTENCE_FRAME[hall] : undefined
   return frame ? frame(word) : null
+}
+
+/**
+ * 기증 순간 「문장 속 낱말 찾기」: 예문(museumSentence)을 낱말 조각으로 나누고 그 낱말 자리(answer)를 정한다.
+ * 복수형(egg → eggs)도 그 낱말로 친다. 낱말이 문장에 정확히 한 번 나오지 않거나 조각이 3개보다 적으면 null(헷갈리는 문제를 만들지 않는다).
+ * 연습이다 — 성장·숙달에 넣지 않는다. 결정적.
+ */
+export interface SentenceCheck { word: string; sentence: string; tokens: string[]; answer: number }
+const bareToken = (token: string) => token.toLowerCase().replace(/[^a-z']/g, '')
+export function sentenceCheck(raw: string): SentenceCheck | null {
+  const word = raw.trim().toLowerCase()
+  const sentence = museumSentence(word)
+  if (!sentence) return null
+  const tokens = sentence.split(' ').filter(Boolean)
+  const hits = tokens.flatMap((token, index) => {
+    const bare = bareToken(token)
+    return bare === word || bare === `${word}s` || bare === `${word}es` ? [index] : []
+  })
+  if (hits.length !== 1 || tokens.length < 3) return null
+  return { word, sentence, tokens, answer: hits[0] }
+}
+
+/** 기증 묶음에서 문장 찾기를 할 첫 낱말(보이는 낱말 차례 · 문장을 만들 수 있는 것만) */
+export function donationCheck(words: readonly string[]): SentenceCheck | null {
+  for (const word of donationBatch(words).shown) {
+    const check = sentenceCheck(word)
+    if (check) return check
+  }
+  return null
 }
 
 export interface TourQuestion { word: string; choices: string[] }

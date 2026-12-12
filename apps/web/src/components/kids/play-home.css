@@ -438,3 +438,56 @@
   .play-home-guest:not([data-heard]):not([data-done]) .play-home-guest-actions button:first-child { animation: play-home-soft 2.4s ease-in-out infinite; }
   .play-home-guest-joy { animation: play-home-fade 200ms ease-out; }
 }
+
+/* ── 화면 배치(패드): 방이 먼저 보인다 ──
+   마크업 순서 = 방·도구·가방(stage) → 손님·미션·아늑함·상점·벽지(side). 세로(820×1180)는 한 줄로 방이 첫 화면에,
+   가로(1180×820)는 방을 왼쪽 큰 칸(위에 붙어 따라온다), 손님 주문·상점·목록을 오른쪽 열로 */
+.play-home-stage, .play-home-side { min-width: 0; }
+.play-home-side { display: grid; gap: 8px; margin-top: 10px; }
+.play-home-side > * { margin-top: 0; margin-bottom: 0; }
+@media (orientation: landscape) and (min-width: 960px) {
+  .play-home { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); grid-template-areas: 'title title' 'stage side'; gap: 0 16px; align-items: start; }
+  .play-home > h3 { grid-area: title; }
+  .play-home-stage { grid-area: stage; position: sticky; top: 8px; z-index: 1; }
+  .play-home-side { grid-area: side; margin-top: 0; }
+  .play-home-side .play-home-cozy-bar { min-width: 120px; }
+  .play-home-side .play-home-dex-list { grid-template-columns: 1fr; }
+}
+
+/* 가구를 놓을 때 — 발밑에 먼지 고리가 퍼졌다 사라진다(그림은 위에서 떨어져 통통) */
+.play-home-puff { position: absolute; left: 8%; right: 8%; bottom: 0; z-index: 0; height: 26%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255, 246, 225, 0.9), rgba(255, 226, 180, 0.5) 45%, transparent 70%);
+  animation: play-home-puff 0.7s ease-out 0.25s both; }
+.play-home-wall .play-home-puff { bottom: 10%; }
+@keyframes play-home-puff { 0% { opacity: 0; transform: scale(0.4, 0.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5, 1.1); } }
+
+/* 손님이 기뻐할 때 — 들어준 칸 위로 손님이 폴짝 나타나 빛 고리·색종이와 함께 사라진다 */
+.play-home-cheer { position: absolute; left: 50%; bottom: 40%; z-index: 7; width: 64px; height: 72px; margin-left: -32px; pointer-events: none;
+  animation: play-home-cheer 1.8s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.play-home-cheer::before { content: ''; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%;
+  border: 4px solid #ffcf5a; box-shadow: 0 0 18px rgba(255, 196, 70, 0.7); animation: play-home-ring 1s ease-out both; }
+.play-home-cheer img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.2)); }
+.play-home-cheer .play-burst { position: absolute; left: 50%; top: 50%; }
+.play-home-cell[data-cheer] .play-home-slot { border-color: transparent; }
+.play-home .play-home-row .play-home-cell[data-cheer] { z-index: 4; }
+.play-home-row:has(.play-home-cheer) { z-index: 5; }
+@keyframes play-home-cheer {
+  0% { opacity: 0; transform: translateY(20px) scale(0.6); }
+  25% { opacity: 1; transform: translateY(-14px) scale(1.05); }
+  40% { transform: translateY(0) scale(1); }
+  55% { transform: translateY(-10px); }
+  70% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes play-home-ring { 0% { opacity: 0.9; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.4); } }
+@keyframes play-home-fade-out { 0% { opacity: 0; } 20%, 70% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 자리 주문 칩 — 자리 말까지 한 줄 */
+.play-home-guest-wants[data-spot] li { min-height: 40px; }
+
+/* 움직임 줄이기(배치·놓기·손님 기쁨): 이동·크기 변화 없이 페이드만 */
+@media (prefers-reduced-motion: reduce) {
+  .play-home-puff { animation: play-home-fade-out 0.6s linear both; transform: none; }
+  .play-home-cheer { animation: play-home-fade-out 1.6s linear both; }
+  .play-home-cheer::before { animation: play-home-fade-out 1s linear both; }
+}

@@ -4,7 +4,8 @@ import React from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { act } from 'react-dom/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { PetCommandPlay, PetRecallPlay, PetToyPlay, VOICE_LISTEN_MS } from '../PetPlay'
+import { PetCommandPlay, PetRecallPlay, PetToyPlay, VOICE_COMMANDS_CHANGE_EVENT, VOICE_LISTEN_MS } from '../PetPlay'
+import { PlayRecallProvider } from '../PlayRecall'
 import { commandsFor, listenTarget, ORDER_PRAISE, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, toyOrder, type PetAction } from '@/lib/play-content/pet-play'
 
 const spoken: string[] = []
@@ -155,7 +156,8 @@ it('기억 놀이: 흐려진 낱말을 「Remember ___?」로 묻고, 틀려도 
   act(() => { button(/^침대$/).click() })
   expect(button(/^침대/).hasAttribute('data-yes')).toBe(true)
   expect(host.querySelector('.play-recall-spark')).not.toBeNull()
-  expect(spoken.at(-1)).toBe('Yes! bed!')
+  // bed 는 「앉기」 몸짓 낱말 — 동료가 흉내 내며 영어로 말한다
+  expect(spoken.at(-1)).toBe('Yes! Bed! Sit!')
   expect(host.querySelector('.play-recall-note')!.textContent).toContain('성장·금화에 더해지지 않아요')
 })
 
@@ -317,5 +319,74 @@ it('말해서 부르기: 조용하면 정해진 시간 뒤 스스로 멈춘다',
   act(() => { vi.advanceTimersByTime(VOICE_LISTEN_MS) })
   expect(FakeRecognition.made[0].stopped).toBe(1)
   expect(host.querySelector('.play-command-voice')!.getAttribute('data-state')).toBe('again')
+  withoutRecognition()
+})
+
+// ── 기억 놀이: 첫 답 기록 · 낱말 몸짓 ─────────────────────────
+const fading = { learnedWords: ['bag', 'bed', 'box'], knownWords: ['bag', 'box'] }
+
+it('기억 놀이: 처음 고른 답 하나만 보기 수와 함께 보내고, 서버가 기록하면 「기억 기록」을 보인다', async () => {
+  const submit = vi.fn(async () => ({ correct: false }))
+  const acts: PetAction[] = []
+  act(() => { root.render(<PlayRecallProvider childId="c" submit={submit}><PetRecallPlay growth={fading} petName="세라" petArt="/kids/sera-1.webp" companionId="sera" onAct={action => acts.push(action)} /></PlayRecallProvider>) })
+  expect(host.querySelector('.play-recall-note')!.textContent).toContain('기억 기록에 남아요')
+  // 첫 답(틀림) — 보낸다. 동료는 정답 낱말(bed → 앉기)을 몸짓 힌트로 보여 준다(큰 무대는 움직이지 않는다)
+  await act(async () => { button(/^가방$/).click() })
+  expect(submit).toHaveBeenCalledTimes(1)
+  expect(submit).toHaveBeenCalledWith('c', 'bed', 'bag', 3)
+  expect(host.querySelector('.play-recall-pet')!.getAttribute('data-act')).toBe('sit')
+  expect(host.querySelector('.play-recall-bubble')!.textContent).toContain('몸짓으로 힌트')
+  expect(acts).toEqual([])
+  expect(host.querySelector('.play-recall-record')!.textContent).toBe('기억 기록')
+  // 다시 고른 답은 보내지 않는다. 맞히면 그 낱말을 흉내 내고 큰 무대의 동료도 같은 동작을 한다
+  await act(async () => { button(/^침대$/).click() })
+  expect(submit).toHaveBeenCalledTimes(1)
+  expect(acts).toEqual(['sit'])
+  expect(host.querySelector('.play-recall-bubble')!.textContent).toContain('Bed! Sit!')
+  expect(host.querySelector('.play-recall-pet')!.getAttribute('data-act')).toBe('sit')
+  act(() => { vi.advanceTimersByTime(1_500) })
+  expect(host.querySelector('.play-recall-pet')!.hasAttribute('data-act')).toBe(false)
+})
+
+it('기억 놀이: 기록이 거절되거나 입구가 없으면 「기억 기록」을 보이지 않고 그대로 논다', async () => {
+  const submit = vi.fn(async () => { throw new Error('limit') })
+  act(() => { root.render(<PlayRecallProvider childId="c" submit={submit}><PetRecallPlay growth={fading} petName="세라" /></PlayRecallProvider>) })
+  await act(async () => { button(/^침대$/).click() })
+  expect(submit).toHaveBeenCalledTimes(1)
+  expect(button(/^침대/).hasAttribute('data-yes')).toBe(true)
+  expect(host.querySelector('.play-recall-record')).toBeNull()
+  // 입구 없음(체험·비로그인)
+  act(() => { root.render(<PetRecallPlay key="plain" growth={fading} petName="세라" />) })
+  await act(async () => { button(/^침대$/).click() })
+  expect(host.querySelector('.play-recall-record')).toBeNull()
+  expect(host.querySelector('.play-recall-note')!.textContent).toContain('성장·금화에 더해지지 않아요')
+})
+
+it('기억 놀이: 날지 못하는 동료는 하늘 낱말을 높이 뛰기로 흉내 낸다', async () => {
+  // bird 만 흐려졌다(cat·dog 는 기억)
+  const acts: PetAction[] = []
+  act(() => { root.render(<PetRecallPlay growth={{ learnedWords: ['bird', 'cat', 'dog'], knownWords: ['cat', 'dog'] }} petName="세라" petArt="/kids/sera-1.webp" companionId="sera" onAct={action => acts.push(action)} />) })
+  await act(async () => { button(/^새$/).click() })
+  expect(acts).toEqual(['jump'])
+  expect(spoken.at(-1)).toBe('Yes! Bird! Jump high!')
+})
+
+it('말해서 부르기: 보호자가 설정을 켜거나 끄면 열려 있는 재주 카드에 바로 반영한다', () => {
+  withRecognition(false)
+  act(() => { root.render(<PetCommandPlay companionId="dragon" petName="드래곤" onAct={() => {}} />) })
+  const hasMic = () => [...host.querySelectorAll('button')].some(entry => /말해서 부르기|그만 듣기/.test(entry.textContent ?? ''))
+  expect(hasMic()).toBe(false)
+  // 다른 탭에서 켬(storage 이벤트)
+  localStorage.setItem('everyen-play-voice-commands', 'on')
+  act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'everyen-play-voice-commands' })) })
+  expect(hasMic()).toBe(true)
+  // 듣는 중에 같은 탭에서 끔(설정 변경 이벤트) — 듣기를 멈추고 버튼을 거둔다
+  act(() => { button(/말해서 부르기/).click() })
+  const rec = FakeRecognition.made[0]
+  localStorage.setItem('everyen-play-voice-commands', 'off')
+  act(() => { window.dispatchEvent(new Event(VOICE_COMMANDS_CHANGE_EVENT)) })
+  expect(hasMic()).toBe(false)
+  expect(rec.stopped).toBeGreaterThan(0)
+  expect(host.querySelector('.play-command-voice')).toBeNull()
   withoutRecognition()
 })

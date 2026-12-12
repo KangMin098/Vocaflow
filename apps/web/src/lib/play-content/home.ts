@@ -13,6 +13,9 @@
 // 영어 손님 주문: 사흘 묶음마다 방마다 손님 동료가 영어로 가구를 주문한다(날 번호·방·손님 기록으로만 정한다 — 뽑기 없음).
 // 낱말은 아이가 가진 가구의 영어 이름에서 고르고, 기억한 낱말(learnedCount)이 늘면 낱말 1개 → 2개 → 색 낱말까지 길어진다.
 // 들은 뒤 맞는 가구를 그 방에 놓으면 손님 스티커(기기 저장 everyen-play-home-visitors:<아이>)와 아늑함을 받는다. 틀려도 잃는 것 없음.
+// 자리 주문(한 묶음 걸러): "Put the lamp next to the bed." 처럼 위치 낱말(on·under·next to·in the corner)을 듣고 가구를 그 자리에 놓는다.
+// 판정은 칸 좌표로만(spotMatch) — on/under 는 같은 칸의 위층·아래층(러그), next to 는 같은 바닥 줄의 바로 옆 칸, in the corner 는 바닥 줄의 맨 끝 칸.
+// 가구를 담는 원화가 없어 "in the box" 대신 "in the corner" 를 쓴다. 주문은 집에 있는 가구로만 만든다.
 
 import { COMPANIONS, type CompanionId } from './companions'
 import { DECORATIONS, type DecorationId } from './decorations'
@@ -825,10 +828,26 @@ export const VISITOR_LEVEL_LABEL: Record<VisitorLevel, string> = { 1: '가구 �
 export interface VisitorGuest { id: CompanionId; /** 한국어 이름 */ name: string; /** 영어로 부르는 이름 */ en: string; /** 원화(/kids/<art>-3.webp) */ art: string }
 /** 주문한 것 하나 — color 가 있으면 그 색으로 칠한 것이어야 한다 */
 export interface VisitorWant { id: BaseFurnitureId; color: PaintId | null; /** 영어("blue lamp") */ en: string; /** 한국어("파란색 별 스탠드") */ name: string }
+/** 자리 낱말 — in 은 "in the corner"(바닥 줄 맨 끝 칸) */
+export type SpotRelation = 'on' | 'under' | 'next to' | 'in'
+/** 자리 주문: item 을 anchor 기준 relation 자리에 놓는다(in 은 anchor 없음) */
+export interface VisitorSpot {
+  item: BaseFurnitureId
+  relation: SpotRelation
+  anchor: BaseFurnitureId | null
+  /** 영어 자리 말("next to the bed") */
+  en: string
+  /** 한국어 자리 말("구름 침대 옆") */
+  ko: string
+}
 export interface VisitorRequest {
   round: number
   room: RoomId
   guest: VisitorGuest
+  /** items: 가구 낱말 주문 · place: 자리 낱말 주문(spot) */
+  kind: 'items' | 'place'
+  /** 자리 주문일 때만 */
+  spot: VisitorSpot | null
   level: VisitorLevel
   wants: VisitorWant[]
   /** 손님이 하는 영어 주문 전체(인사 + 주문) */
@@ -885,10 +904,11 @@ function parseSticker(token: string): VisitorSticker | null {
   return { round: Number(round), room: room as RoomId, guest: guest as CompanionId, items: ids as BaseFurnitureId[], color: color === 'none' ? null : color as PaintId }
 }
 
-/** 주문 → 기록 한 줄(`묶음:방:손님:가구+가구:색`) */
+/** 주문 → 기록 한 줄(`묶음:방:손님:가구+가구:색`) — 자리 주문은 놓을 가구+기준 가구 */
 export function visitorToken(request: VisitorRequest): string {
   const color = request.wants.find(want => want.color)?.color ?? 'none'
-  return `${request.round}:${request.room}:${request.guest.id}:${request.wants.map(want => want.id).join('+')}:${color}`
+  const items = request.spot ? [request.spot.item, ...(request.spot.anchor ? [request.spot.anchor] : [])] : request.wants.map(want => want.id)
+  return `${request.round}:${request.room}:${request.guest.id}:${items.join('+')}:${color}`
 }
 
 /** 저장값 정리 — 모양이 맞는 줄만, 같은 묶음·방은 하나만(hub-sync 합치기로 같은 줄이 겹쳐 와도 한 장), 묶음 순서, 최근 VISITOR_LOG_MAX 장 */
@@ -954,8 +974,28 @@ export function visitorRequest(day: number, room: RoomId, home: HomeState, learn
   const returning = mine.length
   const favorite = favoriteOf(guest.id, history)
   const level = visitorLevel(learned)
-  const need = Math.min(level === 1 ? 1 : 2, pool.length)
   const last = mine[mine.length - 1]?.items ?? []
+  const thanks = THANKS[vmod(round + vseed(guest.id), THANKS.length)]
+  // 두 묶음씩 번갈아(방마다 엇갈려) 자리 주문 — 놓을 수 있는 가구가 있을 때만. 묶음 홀짝과 엮지 않아 어느 손님이든 두 가지 주문을 다 한다
+  const roomIndex = ROOM_ORDER.indexOf(room)
+  if (vmod(Math.floor(round / 2) + roomIndex, 2) === 1) {
+    // 자리 주문 차례 번호(그 방에서 몇 번째 자리 주문인지)로 자리 낱말을 돌린다
+    const turn = Math.floor(round / 4) * 2 + vmod(round, 2)
+    const spot = pickSpot(pool, turn + roomSeed + history.length, round * 5 + roomSeed + history.length * 3 + vseed(guest.id), last)
+    if (spot) {
+      const info = BASE_BY_ID.get(spot.item)!
+      const greet = returning === 0 ? `Hi, I'm ${guest.en}!` : `Hi again, it's ${guest.en}!`
+      const order = PLACE_ORDER[vmod(round + roomSeed + history.length, PLACE_ORDER.length)](info.en, spot.en)
+      const verb = spot.relation === 'under' ? '깔아' : '놓아'
+      const ko = `${eul(info.name)} ${spot.ko}에 ${verb} 주세요`
+      return {
+        round, room, guest, kind: 'place', spot, level,
+        wants: [{ id: spot.item, color: null, en: info.en, name: info.name }],
+        line: `${greet} ${order}`, ko, thanks, returning, favorite,
+      }
+    }
+  }
+  const need = Math.min(level === 1 ? 1 : 2, pool.length)
   const fresh = pool.filter(id => !last.includes(id))
   const candidates = fresh.length >= need ? fresh : pool
   const start = vmod(round * 5 + roomSeed + history.length * 3 + vseed(guest.id), candidates.length)
@@ -976,12 +1016,77 @@ export function visitorRequest(day: number, room: RoomId, home: HomeState, learn
   const ko = wants.length === 1
     ? `${eul(wants[0].name)} 놓아 주세요`
     : `${wants[0].name}${josa(wants[0].name, '과', '와')} ${eul(wants[1].name)} 놓아 주세요`
-  return { round, room, guest, level, wants, line: `${greet} ${order}`, ko, thanks: THANKS[vmod(round + vseed(guest.id), THANKS.length)], returning, favorite }
+  return { round, room, guest, kind: 'items', spot: null, level, wants, line: `${greet} ${order}`, ko, thanks, returning, favorite }
+}
+
+const PLACE_ORDER: readonly ((item: string, spot: string) => string)[] = [
+  (item, spot) => `Please put the ${item} ${spot}.`,
+  (item, spot) => `Can you put the ${item} ${spot}?`,
+]
+const RELATION_ORDER: readonly SpotRelation[] = ['on', 'next to', 'under', 'in']
+const RELATION_KO: Record<SpotRelation, string> = { on: '위', under: '아래', 'next to': '옆', in: '구석' }
+
+/** 서 있는 바닥 가구(러그·벽걸이 빼고) */
+function standsOnFloor(id: BaseFurnitureId): boolean {
+  const info = BASE_BY_ID.get(id)
+  return !!info && info.surface === 'floor' && !info.flat
+}
+
+/** 자리 주문 고르기 — 가진 가구(pool)로 만들 수 있는 자리 낱말 중 하나(relSeed 로 낱말, pickSeed 로 가구). 지난번 놓은 가구(last)는 되도록 피한다 */
+function pickSpot(pool: readonly BaseFurnitureId[], relSeed: number, pickSeed: number, last: readonly BaseFurnitureId[]): VisitorSpot | null {
+  const floor = pool.filter(standsOnFloor)
+  const rugs = pool.filter(id => !!BASE_BY_ID.get(id)?.flat)
+  const options: Record<SpotRelation, [BaseFurnitureId, BaseFurnitureId | null][]> = {
+    on: rugs.flatMap(rug => floor.map(item => [item, rug] as [BaseFurnitureId, BaseFurnitureId])),
+    under: rugs.flatMap(rug => floor.map(item => [rug, item] as [BaseFurnitureId, BaseFurnitureId])),
+    'next to': floor.flatMap(item => floor.filter(other => other !== item).map(other => [item, other] as [BaseFurnitureId, BaseFurnitureId])),
+    in: floor.map(item => [item, null] as [BaseFurnitureId, null]),
+  }
+  const feasible = RELATION_ORDER.filter(relation => options[relation].length > 0)
+  if (feasible.length === 0) return null
+  const relation = feasible[vmod(relSeed, feasible.length)]
+  const all = options[relation]
+  const fresh = all.filter(([item]) => !last.includes(item))
+  const list = fresh.length > 0 ? fresh : all
+  const [item, anchor] = list[vmod(pickSeed, list.length)]
+  const anchorInfo = anchor ? BASE_BY_ID.get(anchor)! : null
+  return {
+    item, relation, anchor,
+    en: anchorInfo ? `${relation} the ${anchorInfo.en}` : 'in the corner',
+    ko: anchorInfo ? `${anchorInfo.name} ${RELATION_KO[relation]}` : '방 구석',
+  }
+}
+
+/**
+ * 자리 판정(칸 좌표로만) — 맞으면 관련 칸 번호들, 아니면 null. 그 방 안에서만 본다(옛 색 가구는 원래 가구로 친다).
+ * - on: item 이 위층에 놓인 바닥 칸의 아래층에 anchor(러그)가 깔려 있다
+ * - under: item(러그)이 깔린 칸의 위층에 anchor 가 놓여 있다
+ * - next to: item 과 anchor 가 같은 바닥 줄(뒤/앞)에서 바로 옆 칸(열 차이 1)
+ * - in: item 이 바닥 줄의 맨 끝 칸(첫 열 또는 마지막 열) — "in the corner"
+ */
+export function spotMatch(home: HomeState, room: RoomId, spot: Pick<VisitorSpot, 'item' | 'relation' | 'anchor'>): number[] | null {
+  const top = roomCells(home, room)
+  const low = roomUnder(home, room)
+  const is = (id: HomeItemId | null, want: BaseFurnitureId | null) => !!id && !!want && baseItem(id) === want
+  for (const cell of FLOOR_CELLS) {
+    if (spot.relation === 'on' && is(top[cell], spot.item) && is(low[cell], spot.anchor)) return [cell]
+    if (spot.relation === 'under' && is(low[cell], spot.item) && is(top[cell], spot.anchor)) return [cell]
+    if (spot.relation === 'in' && is(top[cell], spot.item) && (cellCol(cell) === 0 || cellCol(cell) === FLOOR_COLS - 1)) return [cell]
+    if (spot.relation === 'next to' && is(top[cell], spot.item)) {
+      const near = FLOOR_CELLS.find(other => is(top[other], spot.anchor) && cellDepth(other) === cellDepth(cell) && Math.abs(cellCol(other) - cellCol(cell)) === 1)
+      if (near !== undefined) return [cell, near]
+    }
+  }
+  return null
 }
 
 export interface VisitorStatus { have: boolean[]; done: boolean }
-/** 주문한 것이 그 방에 있는지(두 층·옛 색 가구 포함, 색 주문은 그 색으로 칠한 것만) */
+/** 주문한 것이 그 방에 있는지(두 층·옛 색 가구 포함, 색 주문은 그 색으로 칠한 것만). 자리 주문은 그 자리에 놓였는지 */
 export function visitorStatus(home: HomeState, request: VisitorRequest): VisitorStatus {
+  if (request.spot) {
+    const ok = spotMatch(home, request.room, request.spot) !== null
+    return { have: [ok], done: ok }
+  }
   const items = roomItems(home, request.room)
   const have = request.wants.map(want => items.some(id => baseItem(id) === want.id && (!want.color || homeItemPaint(id, home) === want.color)))
   return { have, done: have.every(Boolean) }

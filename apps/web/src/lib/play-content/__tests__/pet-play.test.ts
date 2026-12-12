@@ -5,8 +5,9 @@ import { COMPANIONS } from '../companions'
 import {
   BALL_HOME, chaserX, clampPoint, COMMAND_WORDS, commandsFor, FAVOURITE_PHRASE, FETCH_STEPS, freshTrick, heardCommand, inZone, isHeard, isSnack, isToy, landingFor, LISTEN_MIN_TRICKS, listenTarget, nextPower, nextStar, nextTrick,
   matchesOrder, ORDER_PRAISE, PET_HOME, rolledOut, rollStep, rollTo, SNACK_PHRASES, snackPhrase, spokenWords, STAR_POINTS, starHit, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_ORDERS, TOY_SESSION_MS, toyOrder, toySessionMs, TRICKS, tricksFor, TUB,
-  YARN_END, YARN_NEAR, YARN_START, yarnGoal, yarnSpin, type ToyId,
+  WORD_ACTIONS, wordAct, YARN_END, YARN_NEAR, YARN_START, yarnGoal, yarnSpin, type ToyId,
 } from '../pet-play'
+import { PLAY_WORDS } from '../words'
 
 describe('간식·장난감 구분과 영어 한 마디', () => {
   it('돌봄 아이템 8종이 간식 4 · 장난감 4 로 빠짐없이 나뉜다', () => {
@@ -269,5 +270,28 @@ describe('말해서 부르기 — 인식된 글에서 명령 낱말 찾기(채�
     const all = Object.values(COMMAND_WORDS).flat()
     expect(new Set(all).size).toBe(all.length)
     for (const words of Object.values(COMMAND_WORDS)) expect(words.length).toBeGreaterThan(0)
+  })
+})
+
+describe('낱말 몸짓(기억 놀이 반응)', () => {
+  it('몸짓 낱말은 모두 검토된 놀이 낱말 사전에 있고, 동작은 재주 표의 동작만 쓴다', () => {
+    const actions = new Set([...TRICKS.map(trick => trick.action), 'fly'])
+    for (const [word, action] of Object.entries(WORD_ACTIONS)) {
+      expect(PLAY_WORDS[word]?.ko, word).toBeTruthy()
+      expect(actions.has(action)).toBe(true)
+    }
+  })
+  it('표의 낱말이면 재주 동작과 영어 한 마디, 아니면 null(무작위 없음)', () => {
+    expect(wordAct('bed')).toEqual({ word: 'bed', action: 'sit', phrase: { en: 'Bed! Sit!', ko: '앉아!' } })
+    expect(wordAct(' Hand ')).toMatchObject({ word: 'hand', action: 'wave', phrase: { en: 'Hand! Wave hello!' } })
+    expect(wordAct('red')).toBeNull()
+    expect(wordAct('constructor')).toBeNull()
+    expect(wordAct(42)).toBeNull()
+    expect(wordAct('bird')).toEqual(wordAct('bird'))
+  })
+  it('나는 동료는 하늘 낱말을 날아서, 날지 못하는 동료는 높이 뛰어서 흉내 낸다', () => {
+    expect(wordAct('bird', 'dragon')).toMatchObject({ action: 'fly', phrase: { en: 'Bird! Fly high!' } })
+    expect(wordAct('bird', 'sera')).toMatchObject({ action: 'jump', phrase: { en: 'Bird! Jump high!' } })
+    expect(wordAct('bird')!.action).toBe('fly')
   })
 })

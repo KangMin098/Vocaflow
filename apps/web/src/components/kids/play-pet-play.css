@@ -342,3 +342,17 @@
   .play-recall-choices button:active { transform: none; }
   .play-recall-spark i { transform: none; animation-name: play-wish-fade; }
 }
+
+/* 기억 놀이 낱말 몸짓 — 떠올린 낱말(또는 힌트)을 동료가 재주 동작으로 흉내 낸다. 첫 답이 기억 기록에 남으면 작은 표시 */
+.play-recall-pet[data-act='sit'] img { animation: play-act-sit 1.4s ease-in-out; }
+.play-recall-pet[data-act='jump'] img { animation: play-act-jump 1.4s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.play-recall-pet[data-act='fly'] img { animation: play-act-fly 1.4s ease-in-out; }
+.play-recall-pet[data-act='bow'] img { animation: play-act-bow 1.4s ease-in-out; }
+.play-recall-pet[data-act='wave'] img { animation: play-act-wave 1.4s ease-in-out; }
+.play-recall-pet[data-act='spin'] img { animation: play-act-spin 1.4s ease-in-out; }
+.play-recall-pet[data-act='dance'] img { animation: play-act-dance 1.4s ease-in-out; }
+.play-recall-record { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 10px; border-radius: 999px; background: #e7f6ee; color: #1d6b48; font-size: 0.8rem; font-weight: 800; animation: play-toy-pop 0.3s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .play-recall-pet[data-act] img { animation: play-act-fade 1.4s ease-in-out; }
+  .play-recall-record { animation: play-toy-fade-a 0.3s ease-out; }
+}
