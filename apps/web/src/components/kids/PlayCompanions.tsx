@@ -11,6 +11,7 @@ import type { PlayGrowth } from '@/lib/play-content/growth'
 import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
 import { dayStamps } from '@/lib/play-content/play-days'
+import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayBurst } from './PlayBurst'
 
 const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [decoration.id, decoration])) as Record<DecorationId, (typeof DECORATIONS)[number]>
@@ -62,10 +63,12 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer }: { stat
       const seen = Number(localStorage.getItem(key) ?? 0)
       if (stage > seen) {
         localStorage.setItem(key, String(stage))
-        if (seen > 0) { setEvolved(true); sfx(stage === companion.stageNames.length ? 'roar' : 'evolve') }
+        if (seen > 0) setEvolved(true)
       }
     } catch { /* 저장소 없음 */ }
   }, [childId, companion.id, stage]) // eslint-disable-line react-hooks/exhaustive-deps
+  const evolveTurn = useCelebrationTurn(`evolve-${companion.id}`, evolved, 1)
+  useEffect(() => { if (evolveTurn) sfx(stage === companion.stageNames.length ? 'roar' : 'evolve') }, [evolveTurn]) // eslint-disable-line react-hooks/exhaustive-deps
   const [said, setSaid] = useState<string | null>(null)
   useEffect(() => {
     if (!cheer || !equipped.includes(cheer.id)) return
@@ -87,10 +90,10 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer }: { stat
     {equipped.filter(id => DECORATIONS_BY_ID[id].wear === 'head').map(id => <span key={id} className="play-companion-wear" data-wear="head" aria-hidden="true"><DecorArt id={id} /></span>)}
     {said && <span className="play-companion-say break-keep" role="status">{said}</span>}
     {pet > 0 && <span className="play-dragon-hearts" key={pet} aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Heart key={index} size={20} style={{ '--ht-x': `${10 + index * 18}%`, '--ht-d': `${index * 80}ms` } as React.CSSProperties} />)}</span>}
-    {evolved && <PlayBurst big pieces={20} />}
-    {evolved && <span className="play-dragon-evolved break-keep" role="status">변신했어요!</span>}
+    {evolveTurn && <PlayBurst big pieces={20} />}
+    {evolveTurn && <span className="play-dragon-evolved break-keep" role="status">변신했어요!</span>}
   </button>
-  {evolved && <EvolveScene state={state} onDone={() => setEvolved(false)} />}
+  {evolveTurn && <EvolveScene state={state} onDone={() => setEvolved(false)} />}
   </>
 }
 
@@ -109,7 +112,7 @@ export function EvolveScene({ state, onDone }: { state: CompanionState; onDone: 
     <span className="play-evolve-flash" aria-hidden="true" />
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img className="play-evolve-new" src={`/kids/${companion.art}-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
-    <p className="play-evolve-card break-keep" role="status"><small>{stage}단계</small><b>{companion.stageNames[stage - 1]}</b></p>
+    <p className="play-evolve-card break-keep" role="status"><small>{stage}단계</small><b>{companion.stageNames[stage - 1]}</b>{state.next ? <span className="play-evolve-next">다음: {state.next}</span> : <span className="play-evolve-next">마지막 단계까지 자랐어요!</span>}</p>
     <button type="button" className="play-evolve-skip" onClick={onDone}>건너뛰기</button>
   </div>
 }
@@ -212,19 +215,26 @@ export function DayStampBook({ growth, childId }: { growth: PlayGrowth; childId?
     const key = `everyen-play-stamps:${childId}`
     try {
       const seen = Number(localStorage.getItem(key) ?? 0)
-      if (got > seen) { localStorage.setItem(key, String(got)); if (seen > 0) { setFresh(got); sfx('stamp') } }
+      if (got > seen) { localStorage.setItem(key, String(got)); if (seen > 0) setFresh(got) }
     } catch { /* 저장소 없음 */ }
   }, [childId, got])
+  const stampTurn = useCelebrationTurn('stamps', fresh > 0, 2)
+  useEffect(() => {
+    if (!stampTurn) return
+    sfx('stamp')
+    const timer = setTimeout(() => setFresh(0), 1600)
+    return () => clearTimeout(timer)
+  }, [stampTurn])
   if (days === 0) return null
   return <section className="play-stamps" aria-labelledby="play-stamps-title">
     <h3 id="play-stamps-title" className="break-keep">모험 일지 <em>논 날 {days}일</em></h3>
     <ol className="play-stamp-list">
-      {stamps.map(({ stamp, got: on, tier }, index) => <li key={stamp.at} data-got={on || undefined} data-tier={tier} data-fresh={fresh === index + 1 || undefined} aria-label={on ? `${stamp.name} 도장 — ${stamp.at}일` : `${stamp.name} — 논 날 ${stamp.at}일이면 찍혀요`}>
+      {stamps.map(({ stamp, got: on, tier }, index) => <li key={stamp.at} data-got={on || undefined} data-tier={tier} data-fresh={(stampTurn && fresh === index + 1) || undefined} aria-label={on ? `${stamp.name} 도장 — ${stamp.at}일` : `${stamp.name} — 논 날 ${stamp.at}일이면 찍혀요`}>
         <span className="play-stamp-mark" aria-hidden="true">{on ? <Stamp size={20} /> : <Lock size={14} />}</span>
         <small className="break-keep">{stamp.at}일</small>
       </li>)}
     </ol>
     <p className="play-stamps-note break-keep">{next ? `「${next.name}」까지 ${left}일 — 쉬어도 줄지 않아요` : '모든 도장을 모았어요!'}</p>
-    {fresh > 0 && <PlayBurst pieces={14} />}
+    {stampTurn && <PlayBurst pieces={14} />}
   </section>
 }

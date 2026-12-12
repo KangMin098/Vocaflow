@@ -1758,3 +1758,5 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .play-stamps-note { margin: 10px 0 0; font-size: 14px; opacity: 0.85; }
 @keyframes play-stamp-slam { 0% { transform: scale(2.4); opacity: 0; } 60% { transform: scale(0.9); opacity: 1; } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .play-stamp-list li[data-fresh] .play-stamp-mark { animation: play-tree-fade 0.5s ease-out; } }
+
+.play-evolve-next { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; color: color-mix(in srgb, var(--cp-color, #ffb347) 70%, #2c2a4a); }
