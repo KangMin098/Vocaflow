@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/museum.test.ts
 import { describe, expect, it } from 'vitest'
-import { balancedColumns, buildMuseum, completedHalls, hallSeenId, MUSEUM_GOAL, MUSEUM_HALLS, markSeen, museumPreview, museumQuiz, newlyCompleted, MUSEUM_TOTAL, museumSeenKey, newlyFilled, openHalls, parseSeen, THEMED_TOTAL, visibleSlotCount, WING_COUNT, WING_SIZE } from '../museum'
+import { balancedColumns, buildMuseum, completedHalls, curatorLine, hallNeighbors, hallSeenId, museumTour, stripEdges, MUSEUM_GOAL, MUSEUM_HALLS, markSeen, museumPreview, museumQuiz, newlyCompleted, MUSEUM_TOTAL, museumSeenKey, newlyFilled, openHalls, parseSeen, THEMED_TOTAL, visibleSlotCount, WING_COUNT, WING_SIZE } from '../museum'
 import { PLAY_WORDS } from '../words'
 import { knownWordList } from '../growth'
 
@@ -174,5 +174,47 @@ describe('knownWordList', () => {
       { word: 'dog', reviews: 2, retrievability: 0.97 },
     ])
     expect(list).toEqual(['cat', 'dog'])
+  })
+})
+
+describe('museum curator · tour · strip · route', () => {
+  it('관장 해설: 주제 전시실마다 영어 한 문장, 새 낱말관은 같은 해설', () => {
+    for (const hall of MUSEUM_HALLS) expect(curatorLine(hall.id).en).toMatch(/^[A-Z][A-Za-z ,'!]+!$/)
+    expect(curatorLine('animal').en).toBe('These are animals you know!')
+    expect(curatorLine('wing-3')).toEqual(curatorLine('wing-1'))
+  })
+  it('관람 투어: 완성 전시실 낱말로 3문제, 보기 3개(정답 포함·중복 없음·같은 전시실), 결정적', () => {
+    const hall = buildMuseum(g(0), [...MUSEUM_HALLS[0].words]).halls[0]
+    const tour = museumTour(hall)
+    expect(tour).toHaveLength(3)
+    expect(new Set(tour.map(q => q.word)).size).toBe(3)
+    for (const q of tour) {
+      expect(q.choices).toHaveLength(3)
+      expect(new Set(q.choices).size).toBe(3)
+      expect(q.choices).toContain(q.word)
+      for (const choice of q.choices) expect(MUSEUM_HALLS[0].words).toContain(choice)
+    }
+    expect(new Set(tour.map(q => q.choices.indexOf(q.word))).size).toBeGreaterThan(1)
+    expect(museumTour(hall)).toEqual(tour)
+  })
+  it('관람 투어: 진열 낱말이 3개 미만이거나 낱말이 없는 칸(문턱 방식 새 낱말관)은 문제를 만들지 않는다', () => {
+    expect(museumTour({ slots: [{ id: 'a', filled: true, word: 'cat' }, { id: 'b', filled: true, word: 'dog' }] })).toEqual([])
+    expect(museumTour(buildMuseum(g(9999)).halls.find(h => h.id === 'wing-1')!)).toEqual([])
+    const three = museumTour({ slots: ['cat', 'dog', 'cow'].map(word => ({ id: word, filled: true, word })) })
+    expect(three).toHaveLength(3)
+    for (const q of three) expect([...q.choices].sort()).toEqual(['cat', 'cow', 'dog'])
+  })
+  it('칩 띠 끝 표시: 넘칠 때만, 끝까지 밀면 사라진다', () => {
+    expect(stripEdges(0, 800, 800)).toEqual({ start: false, end: false })
+    expect(stripEdges(0, 800, 1400)).toEqual({ start: false, end: true })
+    expect(stripEdges(300, 800, 1400)).toEqual({ start: true, end: true })
+    expect(stripEdges(600, 800, 1400)).toEqual({ start: true, end: false })
+    expect(stripEdges(599.5, 800, 1400)).toEqual({ start: true, end: false })
+  })
+  it('동선: 열린 전시실 차례의 앞·뒤', () => {
+    const open = openHalls(buildMuseum(g(6)))
+    expect(hallNeighbors(open, 'animal')).toEqual({ prev: null, next: expect.objectContaining({ id: 'food' }) })
+    expect(hallNeighbors(open, 'color')).toEqual({ prev: expect.objectContaining({ id: 'food' }), next: null })
+    expect(hallNeighbors(open, 'body')).toEqual({ prev: null, next: null })
   })
 })

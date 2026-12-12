@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { EMPTY_GARDEN, flowerSellPrice, harvestCoins, SEEDS, type GardenState } from '../garden'
 import { SOUVENIR_PRICE, type TripState } from '../expedition'
 import type { ShopItem } from '../coins'
-import { cleanMarket, dailyPick, EMPTY_MARKET, flowersLeft, giftFlower, giftMoodToday, marketEarned, sellFlower, sellSouvenir, setWish, souvenirsLeft, wishProgress } from '../market'
+import { BIG_GOAL_MIN, clearGoal, cleanMarket, dailyPick, EMPTY_MARKET, flowersLeft, giftFlower, giftMoodToday, goalPrice, goalProgress, goalSlotOf, marketEarned, sellFlower, sellSouvenir, setGoal, souvenirsLeft } from '../market'
 
 const garden: GardenState = { ...EMPTY_GARDEN, vase: ['daisy', 'rose', 'daisy'] }
 const trips: TripState = { trip: null, album: [
@@ -53,13 +53,50 @@ describe('market', () => {
     expect(giftMoodToday(state, 'fox', 101)).toBe(0)
   })
 
-  it('wishlist progress', () => {
-    expect(wishProgress(80, 20)).toEqual({ price: 80, have: 20, left: 60, ratio: 0.25, ready: false })
-    expect(wishProgress(80, 200)).toMatchObject({ left: 0, ratio: 1, ready: true })
-    expect(wishProgress(80, -5)).toMatchObject({ have: 0, left: 80 })
-    const pinned = setWish(EMPTY_MARKET, 'crown')
-    expect(pinned.wish).toBe('crown')
-    expect(setWish(pinned, 'crown').wish).toBeNull()
+  it('goal progress', () => {
+    expect(goalProgress(80, 20)).toEqual({ price: 80, have: 20, left: 60, ratio: 0.25, ready: false })
+    expect(goalProgress(80, 200)).toMatchObject({ left: 0, ratio: 1, ready: true })
+    expect(goalProgress(80, -5)).toMatchObject({ have: 0, left: 80 })
+    expect(goalProgress(80, Number.NaN)).toMatchObject({ have: 0, left: 80 })
+  })
+
+  it('saving goals: price decides the slot, so one item never sits in both', () => {
+    expect(goalSlotOf(BIG_GOAL_MIN - 1)).toBe('small')
+    expect(goalSlotOf(BIG_GOAL_MIN)).toBe('big')
+    expect(goalPrice('star-lamp')).toBe(30)
+    expect(goalPrice('aquarium')).toBe(120)
+    expect(goalPrice('nope')).toBeNull()
+    let state = setGoal(EMPTY_MARKET, 'star-lamp')
+    state = setGoal(state, 'treasure')
+    expect(state.goals).toEqual({ small: 'star-lamp', big: 'treasure' })
+    // 같은 칸의 다른 물건은 바꿔 끼운다 · 같은 것을 다시 누르면 비운다
+    expect(setGoal(state, 'sun-rug').goals).toEqual({ small: 'sun-rug', big: 'treasure' })
+    expect(setGoal(state, 'treasure').goals).toEqual({ small: 'star-lamp', big: null })
+    expect(setGoal(state, 'nope')).toBe(state)
+    expect(clearGoal(state, 'small').goals).toEqual({ small: null, big: 'treasure' })
+    expect(clearGoal(EMPTY_MARKET, 'big')).toBe(EMPTY_MARKET)
+  })
+
+  it('migrates the old wish and dream keys into the two goal slots', () => {
+    // 찜(작은 값) + 꿈(큰 값) → 두 칸
+    expect(cleanMarket({ wish: 'star-lamp', dream: 'word-globe' }).goals).toEqual({ small: 'star-lamp', big: 'word-globe' })
+    // 찜과 꿈이 같은 물건(보물 상자)이면 값에 맞는 한 칸에만 들어간다
+    expect(cleanMarket({ wish: 'treasure', dream: 'treasure' }).goals).toEqual({ small: null, big: 'treasure' })
+    // 둘 다 큰 값이면 큰 칸은 꿈이 먼저
+    expect(cleanMarket({ wish: 'crown', dream: 'aquarium' }).goals).toEqual({ small: null, big: 'aquarium' })
+    // 둘 다 작은 값이면 작은 칸은 찜이 먼저
+    expect(cleanMarket({ wish: 'star-lamp', dream: 'sun-rug' }).goals).toEqual({ small: 'star-lamp', big: null })
+    // 예전 목록 저장(wishes 배열 · wish 배열)은 첫 번째 아는 꾸미기
+    expect(cleanMarket({ wishes: ['nope', 'crown', 'hat'] }).goals).toEqual({ small: null, big: 'crown' })
+    expect(cleanMarket({ wish: ['star-lamp', 'crown'] }).goals).toEqual({ small: 'star-lamp', big: null })
+    // 새 goals 가 있으면 예전 키는 다시 읽지 않는다(서버 합치기로 남은 wish 가 되살아나지 않게) · 칸에 안 맞는 값은 버린다
+    expect(cleanMarket({ wish: 'star-lamp', goals: { small: null, big: null } }).goals).toEqual({ small: null, big: null })
+    expect(cleanMarket({ goals: { small: 'treasure', big: 'treasure' } }).goals).toEqual({ small: null, big: 'treasure' })
+    expect(cleanMarket({ goals: { small: 'sun-rug', big: 'nope' } }).goals).toEqual({ small: 'sun-rug', big: null })
+    // 저장 → 다시 읽기가 같은 값
+    const saved = cleanMarket({ wish: 'star-lamp', dream: 'word-globe' })
+    expect(cleanMarket(JSON.parse(JSON.stringify(saved)))).toEqual(saved)
+    expect('wish' in saved || 'dream' in saved).toBe(false)
   })
 
   it('daily pick is deterministic and independent of list order', () => {
@@ -79,6 +116,6 @@ describe('market', () => {
   it('cleans saved values', () => {
     expect(cleanMarket(null)).toEqual(EMPTY_MARKET)
     expect(cleanMarket({ soldFlowers: { daisy: 2, nope: 3, rose: -1 }, soldSouvenirs: [1, 1, 'x', 0], gifts: [{ seed: 'tulip', companionId: 'a', day: 3 }, { seed: 'x' }], wish: 'nope' }))
-      .toEqual({ soldFlowers: { daisy: 2 }, soldSouvenirs: [1], gifts: [{ seed: 'tulip', companionId: 'a', day: 3 }], wish: null })
+      .toEqual({ soldFlowers: { daisy: 2 }, soldSouvenirs: [1], gifts: [{ seed: 'tulip', companionId: 'a', day: 3 }], goals: { small: null, big: null } })
   })
 })

@@ -1,21 +1,29 @@
 // apps/web/src/lib/play-content/market.ts
-// 장터(동물의 숲 상점 방식의 양방향 경제): 꽃·기념품 팔기 · 동료에게 꽃 선물 · 갖고 싶은 것 찜(저금 목표) · 오늘의 가판대 · 부엉이 주문서.
-// 원칙: 한 번 판 것은 다시 못 판다 · 팔아 번 금화는 지갑 수입(marketEarned) · 잃는 것 없음(찜은 언제든 바꿀 수 있다).
-// 부엉이 주문서: 일 번호로 정해지는 영어 주문 하루 한 장 — 맞게 납품하면 판 값 + 보너스. 틀려도 잃는 것 없이 다시 해 본다.
+// 장터(동물의 숲 상점 방식의 양방향 경제): 꽃·기념품 팔기 · 동료에게 꽃 선물 · 저금 목표(작은 목표 · 큰 목표) · 오늘의 가판대 · 부엉이 주문서.
+// 원칙: 한 번 판 것은 다시 못 판다 · 팔아 번 금화는 지갑 수입(marketEarned) · 잃는 것 없음(목표는 언제든 바꿀 수 있다).
+// 부엉이 주문서: 사흘(ORDER_WINDOW)마다 바뀌는 「큰 주문」 한 장 + 지금 가진 꽃·기념품으로 채울 수 있는 「쉬운 주문」 한 장.
+// 영어 주문을 듣고·읽고 맞게 납품하면 판 값 + 보너스. 틀려도 잃는 것 없이 다시 해 본다.
 // 순수 함수만 둔다 — 일 번호는 인자로 받는다(시계를 읽지 않는다).
 
 import { DECORATIONS, type DecorationId } from './decorations'
 import { flowerSellPrice, gardenEarned, gardenSpent, SEEDS, seedOf, vaseAvailable, type GardenState, type SeedId } from './garden'
 import { SOUVENIR_PRICE, souvenirIds, type TripState } from './expedition'
-import { COIN_RULES, decorSpent, type ShopItem } from './coins'
+import { COIN_RULES, decorSpent, priceOf, type ShopItem } from './coins'
 import { CARE_ITEMS, type CareRecord } from './pet-care'
-import { homeSpent, type HomeState } from './home'
+import { FURNITURE, homeSpent, type HomeState } from './home'
 import { trackCoins } from './seasons'
 import type { PlayGrowth } from './growth'
 
 export interface GiftRecord { seed: SeedId; companionId: string; day: number }
-/** 납품한 부엉이 주문(하루 한 장) — 꽃이면 seed·count, 기념품이면 souvenir(앨범 순번) */
-export interface OrderRecord { day: number; seed?: SeedId; count: number; souvenir?: number }
+/** 큰 주문(main) · 쉬운 주문(easy). 칸이 없는 기록은 예전 하루짜리 주문서다 */
+export type OrderSlot = 'main' | 'easy'
+/**
+ * 납품한 부엉이 주문 — 꽃이면 seed·count, 기념품이면 souvenir(앨범 순번).
+ * slot 이 있으면 day 는 그 주문의 첫날(사흘 묶음의 시작). slot 이 없으면 예전 하루짜리 주문을 낸 날이다.
+ */
+export interface OrderRecord { day: number; seed?: SeedId; count: number; souvenir?: number; slot?: OrderSlot }
+/** 저금 목표 두 칸 — 작은 목표(값이 BIG_GOAL_MIN 아래) · 큰 목표(그 이상). 꾸미기 또는 가구 id */
+export interface MarketGoals { small: string | null; big: string | null }
 export interface MarketState {
   /** 판 꽃 수(종류별) */
   soldFlowers: Partial<Record<SeedId, number>>
@@ -23,15 +31,14 @@ export interface MarketState {
   soldSouvenirs: number[]
   /** 동료에게 선물한 꽃 */
   gifts: GiftRecord[]
-  /** 찜한 상점 아이템(저금 목표) */
-  wish: DecorationId | null
-  /** 꿈의 목표(가장 비싼 물건 중 하나 — 가구 또는 꾸미기 id) */
-  dream?: string | null
+  /** 저금 목표(예전 찜 wish · 꿈 dream 은 cleanMarket 이 여기로 옮긴다) */
+  goals: MarketGoals
   /** 납품한 부엉이 주문서 */
   orders?: OrderRecord[]
 }
 
-export const EMPTY_MARKET: MarketState = { soldFlowers: {}, soldSouvenirs: [], gifts: [], wish: null }
+export const EMPTY_GOALS: MarketGoals = { small: null, big: null }
+export const EMPTY_MARKET: MarketState = { soldFlowers: {}, soldSouvenirs: [], gifts: [], goals: EMPTY_GOALS }
 const GIFT_LIMIT = 300
 const ORDER_LIMIT = 400
 
@@ -88,7 +95,7 @@ export function salesEarned(state: MarketState, garden?: GardenState): number {
   return total + new Set(state.soldSouvenirs).size * SOUVENIR_PRICE
 }
 
-/** 주문서 수입 — 납품한 주문마다 판 값 + 보너스. 꽃은 (판 것 + 앞선 납품)을 빼고도 꽃병에 남아 있던 만큼만 센다. */
+/** 주문서 수입 — 납품한 주문마다 판 값 + 그 칸의 보너스. 꽃은 (판 것 + 앞선 납품)을 빼고도 꽃병에 남아 있던 만큼만 센다. */
 export function orderEarned(state: MarketState, garden?: GardenState): number {
   const vase = garden ? vaseAvailable(garden, {}) : null
   const room = Object.fromEntries(SEEDS.map(seed => [seed.id, vase ? Math.max(0, vase[seed.id] - (state.soldFlowers[seed.id] ?? 0)) : Infinity])) as Record<SeedId, number>
@@ -98,10 +105,10 @@ export function orderEarned(state: MarketState, garden?: GardenState): number {
     if (order.seed) {
       if (order.count > room[order.seed]) continue
       room[order.seed] -= order.count
-      total += order.count * flowerSellPrice(order.seed) + ORDER_BONUS
+      total += order.count * flowerSellPrice(order.seed) + orderBonus(order.slot)
     } else if (order.souvenir && !sold.has(order.souvenir)) {
       sold.add(order.souvenir)
-      total += SOUVENIR_PRICE + ORDER_BONUS
+      total += SOUVENIR_PRICE + orderBonus(order.slot)
     }
   }
   return total
@@ -116,20 +123,44 @@ export function marketEarned(state: MarketState, garden?: GardenState): number {
 export const GROWTH_TAB_EVENT = 'everyen-play-growth-tab'
 export type ShopTab = 'buddy' | 'home' | 'garden' | 'trip'
 
-/* ── 부엉이 주문서(하루 한 장 · 결정적) ─────────────────────────────── */
+/* ── 부엉이 주문서(사흘 한 장 + 쉬운 주문 · 결정적) ─────────────────────── */
 
-/** 주문서 보너스 — 판 값 위에 얹는다. 영어 주문을 알아들은 보상(놀이 3번 정도) */
-export const ORDER_BONUS = 3
+/** 주문서 한 장이 유효한 날 수 — 사흘 묶음은 일 번호로 정해진다(누구에게나 같은 날 같은 묶음) */
+export const ORDER_WINDOW = 3
+/** 예전 하루짜리 주문서의 보너스 — 이미 납품한 기록은 이 값 그대로 센다(지갑이 줄지 않게) */
+export const LEGACY_ORDER_BONUS = 3
+/** 큰 주문 보너스(사흘에 한 번) */
+export const MAIN_ORDER_BONUS = 6
+/** 쉬운 주문 보너스(사흘에 한 번) */
+export const EASY_ORDER_BONUS = 2
+/** 하루 보너스 상한 기준 — 예전 하루짜리 주문서(LEGACY_ORDER_BONUS)와 같다. 사흘 보너스 합(6 + 2 = 8)은 3 × 3 = 9 를 넘지 않는다 */
+export const ORDER_BONUS_PER_DAY_CAP = LEGACY_ORDER_BONUS
+
+export function orderBonus(slot: OrderSlot | undefined): number {
+  return slot === 'main' ? MAIN_ORDER_BONUS : slot === 'easy' ? EASY_ORDER_BONUS : LEGACY_ORDER_BONUS
+}
+
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three'] as const
 const FLOWER_WORDS: Record<SeedId, readonly [string, string]> = {
   daisy: ['daisy', 'daisies'], tulip: ['tulip', 'tulips'], sunflower: ['sunflower', 'sunflowers'],
   lavender: ['lavender flower', 'lavender flowers'], rose: ['rose', 'roses'], starbell: ['bluebell', 'bluebells'],
 }
-/** 오래 자라는 꽃은 적게 주문한다 */
-const MAX_ORDER: Record<SeedId, number> = { daisy: 3, tulip: 3, sunflower: 2, lavender: 2, rose: 1, starbell: 1 }
+/**
+ * 큰 주문에 나오는 꽃 — 사흘 안에 키울 수 있는 짧은 꽃(데이지·튤립)이 더 자주 나온다.
+ * 장미(9일)·별방울꽃(12일)은 큰 주문에 넣지 않는다 — 이미 가진 아이에게 쉬운 주문으로만 온다.
+ */
+const MAIN_SEEDS: readonly SeedId[] = ['daisy', 'daisy', 'tulip', 'tulip', 'sunflower', 'lavender']
+/** 큰 주문의 최대 송이 수(오래 자라는 꽃은 적게) */
+const MAX_MAIN: Partial<Record<SeedId, number>> = { daisy: 3, tulip: 2, sunflower: 2, lavender: 1 }
+/** 쉬운 주문의 최대 송이 수 */
+const MAX_EASY = 2
 
 export interface OwlOrder {
+  /** 이 주문의 첫날(사흘 묶음의 시작 일 번호) */
   day: number
+  /** 이 주문의 마지막 날(day + ORDER_WINDOW − 1) */
+  until: number
+  slot: OrderSlot
   kind: 'flower' | 'souvenir'
   /** 꽃 주문이면 꽃 종류 */
   seed: SeedId | null
@@ -144,30 +175,96 @@ export interface OwlOrder {
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
-/** 오늘의 주문서 — 일 번호만으로 정해진다(누구에게나 같은 날 같은 주문). 여섯 날에 한 번쯤 기념품 주문. */
-export function owlOrder(day: number): OwlOrder {
-  const d = Math.floor(Number.isFinite(day) ? day : 0)
-  // 32비트 섞기(murmur3 fmix) — 이웃한 날도 주문이 고르게 달라진다
-  let hash = ((d >>> 0) ^ 0x9e3779b9) >>> 0
+/** 32비트 섞기(murmur3 fmix) — 이웃한 묶음도 주문이 고르게 달라진다 */
+function mix(n: number): number {
+  let hash = ((n >>> 0) ^ 0x9e3779b9) >>> 0
   hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b)
   hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35)
-  hash = (hash ^ (hash >>> 16)) >>> 0
-  const style = (hash >>> 12) % 3
-  if (hash % 6 === 5) {
+  return (hash ^ (hash >>> 16)) >>> 0
+}
+
+/** 이 날이 든 사흘 묶음의 첫날 */
+export function orderWindowStart(day: number): number {
+  const d = Math.floor(Number.isFinite(day) ? day : 0)
+  return d - (((d % ORDER_WINDOW) + ORDER_WINDOW) % ORDER_WINDOW)
+}
+
+/** 이 주문을 낼 수 있는 남은 날(오늘 포함, 1~3) */
+export function orderDaysLeft(order: Pick<OwlOrder, 'until'>, today: number): number {
+  return Math.max(0, order.until - Math.floor(today) + 1)
+}
+
+type OrderWant = { seed: SeedId; count: number } | { souvenir: true }
+
+/** 주문 한 장 만들기 — 영어 문장 꼴(style 0~2)은 묶음 번호로 정한다 */
+function makeOrder(start: number, slot: OrderSlot, want: OrderWant, style: number): OwlOrder {
+  const base = { day: start, until: start + ORDER_WINDOW - 1, slot }
+  if ('souvenir' in want) {
     const english = ['A souvenir from your trip, please.', 'Can I have a souvenir from your trip?', 'I would like a souvenir from your trip.'][style]
-    return { day: d, kind: 'souvenir', seed: null, count: 1, english, korean: '탐험 기념품 하나 주세요.', reward: SOUVENIR_PRICE + ORDER_BONUS }
+    return { ...base, kind: 'souvenir', seed: null, count: 1, english, korean: '탐험 기념품 하나 주세요.', reward: SOUVENIR_PRICE + orderBonus(slot) }
   }
-  const seed = SEEDS[(hash >>> 3) % SEEDS.length].id
-  const count = 1 + ((hash >>> 8) % MAX_ORDER[seed])
+  const { seed, count } = want
   const noun = FLOWER_WORDS[seed][count === 1 ? 0 : 1]
   const amount = count === 1 ? 'a' : NUMBER_WORDS[count]
   const english = style === 0 ? `${capital(NUMBER_WORDS[count])} ${noun}, please.` : style === 1 ? `Can I have ${amount} ${noun}?` : `I would like ${amount} ${noun}.`
-  return { day: d, kind: 'flower', seed, count, english, korean: `${seedOf(seed).flower} ${count}송이 주세요.`, reward: count * flowerSellPrice(seed) + ORDER_BONUS }
+  return { ...base, kind: 'flower', seed, count, english, korean: `${seedOf(seed).flower} ${count}송이 주세요.`, reward: count * flowerSellPrice(seed) + orderBonus(slot) }
 }
 
-/** 오늘 주문서를 이미 납품했나 */
-export function orderDone(state: MarketState, day: number): boolean {
-  return (state.orders ?? []).some(order => order.day === Math.floor(day))
+/** 큰 주문 — 이 날이 든 사흘 묶음 번호만으로 정해진다(누구에게나 같은 묶음에 같은 주문). 여섯 묶음에 한 번쯤 기념품 주문. */
+export function owlOrder(day: number): OwlOrder {
+  const start = orderWindowStart(day)
+  const hash = mix(start / ORDER_WINDOW)
+  const style = (hash >>> 12) % 3
+  if (hash % 6 === 5) return makeOrder(start, 'main', { souvenir: true }, style)
+  const seed = MAIN_SEEDS[(hash >>> 3) % MAIN_SEEDS.length]
+  const count = 1 + ((hash >>> 8) % (MAX_MAIN[seed] ?? 1))
+  return makeOrder(start, 'main', { seed, count }, style)
+}
+
+/**
+ * 쉬운 주문 — 지금 가진 꽃(left)·기념품(souvenirs)으로 바로 채울 수 있는 것 하나(결정적: 같은 묶음·같은 가진 것이면 같은 주문).
+ * 큰 주문에 쓸 것과 겹치지 않는 것을 먼저 고른다. 가진 것이 없으면 null.
+ */
+export function easyOrder(day: number, left: Readonly<Record<SeedId, number>>, souvenirs: readonly number[]): OwlOrder | null {
+  const start = orderWindowStart(day)
+  const main = owlOrder(start)
+  const hash = mix((start / ORDER_WINDOW) ^ 0x5bd1e995)
+  const style = (hash >>> 12) % 3
+  type Option = { want: OrderWant; clash: boolean }
+  const options: Option[] = [
+    ...SEEDS.filter(seed => (left[seed.id] ?? 0) >= 1).map(seed => ({ want: { seed: seed.id, count: 1 }, clash: main.seed === seed.id })),
+    ...(souvenirs.length ? [{ want: { souvenir: true as const }, clash: main.kind === 'souvenir' }] : []),
+  ]
+  const free = options.filter(option => !option.clash)
+  const pool = free.length ? free : options
+  if (!pool.length) return null
+  const pick = pool[hash % pool.length].want
+  if ('souvenir' in pick) return makeOrder(start, 'easy', pick, style)
+  const count = Math.min(left[pick.seed] ?? 1, 1 + ((hash >>> 8) % MAX_EASY))
+  return makeOrder(start, 'easy', { seed: pick.seed, count }, style)
+}
+
+/** 납품한 기록으로 주문 한 장을 다시 만든다(납품 완료 칸에 무엇을 냈는지 보여 줄 때) */
+export function orderFromRecord(record: OrderRecord): OwlOrder | null {
+  const slot: OrderSlot = record.slot ?? 'main'
+  const start = record.slot ? record.day : orderWindowStart(record.day)
+  const style = (mix(start / ORDER_WINDOW) >>> 12) % 3
+  if (record.seed) return makeOrder(start, slot, { seed: record.seed, count: record.count }, style)
+  if (record.souvenir) return makeOrder(start, slot, { souvenir: true }, style)
+  return null
+}
+
+/** 이 칸(큰·쉬운)의 이번 묶음 납품 기록. 예전 하루짜리 기록은 그날이 든 묶음의 큰 주문으로 센다(보너스를 두 번 받지 않게) */
+export function orderRecord(state: MarketState, day: number, slot: OrderSlot = 'main'): OrderRecord | null {
+  const start = orderWindowStart(day)
+  return (state.orders ?? []).find(order => order.slot
+    ? order.slot === slot && order.day === start
+    : slot === 'main' && orderWindowStart(order.day) === start) ?? null
+}
+
+/** 이번 묶음의 이 칸 주문서를 이미 납품했나 */
+export function orderDone(state: MarketState, day: number, slot: OrderSlot = 'main'): boolean {
+  return orderRecord(state, day, slot) !== null
 }
 
 export type OrderPick = { seed: SeedId; count: number } | { souvenir: number }
@@ -175,7 +272,7 @@ export type OrderCheck = 'ok' | 'done' | 'wrong-kind' | 'wrong-count' | 'not-eno
 
 /** 납품 확인 — 고른 것이 주문과 맞는지(종류 → 수 → 가진 수 순서). 벌칙 없음: 틀리면 그대로 다시 고른다 */
 export function checkOrder(state: MarketState, garden: GardenState, trips: TripState, order: OwlOrder, pick: OrderPick): OrderCheck {
-  if (orderDone(state, order.day)) return 'done'
+  if (orderDone(state, order.day, order.slot)) return 'done'
   if ('souvenir' in pick) {
     if (order.kind !== 'souvenir') return 'wrong-kind'
     return souvenirsLeft(state, trips).includes(pick.souvenir) ? 'ok' : 'not-enough'
@@ -188,25 +285,96 @@ export function checkOrder(state: MarketState, garden: GardenState, trips: TripS
 /** 납품 — 맞을 때만 기록한다(금화는 orderEarned 로 지갑에 더해진다). 아니면 같은 상태를 돌려준다 */
 export function deliverOrder(state: MarketState, garden: GardenState, trips: TripState, order: OwlOrder, pick: OrderPick): MarketState {
   if (checkOrder(state, garden, trips, order, pick) !== 'ok') return state
-  const record: OrderRecord = 'souvenir' in pick ? { day: order.day, count: 1, souvenir: pick.souvenir } : { day: order.day, seed: pick.seed, count: pick.count }
+  const record: OrderRecord = 'souvenir' in pick
+    ? { day: order.day, slot: order.slot, count: 1, souvenir: pick.souvenir }
+    : { day: order.day, slot: order.slot, seed: pick.seed, count: pick.count }
   return { ...state, orders: [...(state.orders ?? []), record].slice(-ORDER_LIMIT) }
 }
 
-export interface WishProgress { price: number; have: number; left: number; ratio: number; ready: boolean }
+/* ── 저금 목표(작은 목표 · 큰 목표) ─────────────────────────────── */
 
-/** 찜 진행: 가진 금화 / 값, 남은 금화(0 이상) */
-export function wishProgress(price: number, balance: number): WishProgress {
+export type GoalSlot = keyof MarketGoals
+/** 이 값부터 큰 목표 — 보통 학습자(하루 11)로 아흐레쯤. 그 아래는 일주일 안쪽의 작은 목표 */
+export const BIG_GOAL_MIN = 100
+
+/** 목표로 고를 수 있는 물건의 값(꾸미기 또는 가구). 모르는 id 면 null */
+export function goalPrice(id: unknown): number | null {
+  if (typeof id !== 'string') return null
+  if (DECORATIONS.some(item => item.id === id)) return priceOf(id as DecorationId)
+  return FURNITURE.find(item => item.id === id)?.price ?? null
+}
+
+/** 값으로 정해지는 칸 — 같은 물건이 두 칸에 함께 들어갈 수 없다 */
+export function goalSlotOf(price: number): GoalSlot {
+  return price >= BIG_GOAL_MIN ? 'big' : 'small'
+}
+
+/** 목표 정하기 — 값에 맞는 칸에 넣는다. 같은 것을 다시 누르면 그 칸을 비운다. 모르는 물건은 무시 */
+export function setGoal(state: MarketState, id: string): MarketState {
+  const price = goalPrice(id)
+  if (price === null) return state
+  const slot = goalSlotOf(price)
+  return { ...state, goals: { ...state.goals, [slot]: state.goals[slot] === id ? null : id } }
+}
+
+/** 한 칸 비우기 */
+export function clearGoal(state: MarketState, slot: GoalSlot): MarketState {
+  return state.goals[slot] === null ? state : { ...state, goals: { ...state.goals, [slot]: null } }
+}
+
+export interface GoalProgress { price: number; have: number; left: number; ratio: number; ready: boolean }
+
+/** 목표 진행: 가진 금화 / 값, 남은 금화(0 이상) */
+export function goalProgress(price: number, balance: number): GoalProgress {
   const safePrice = Math.max(1, Math.floor(price))
-  const have = Math.max(0, Math.floor(balance))
+  const have = Number.isFinite(balance) ? Math.max(0, Math.floor(balance)) : 0
   const left = Math.max(0, safePrice - have)
   return { price: safePrice, have, left, ratio: Math.min(1, have / safePrice), ready: left === 0 }
 }
 
-/** 찜하기 — 아는 아이템만, 같은 것을 다시 누르면 해제 */
-export function setWish(state: MarketState, id: DecorationId | null): MarketState {
-  if (id === null || state.wish === id) return { ...state, wish: null }
-  if (!DECORATIONS.some(item => item.id === id)) return state
-  return { ...state, wish: id }
+export interface GoalItem { id: string; name: string; price: number; kind: 'furniture' | 'decor' }
+
+const byPrice = (a: GoalItem, b: GoalItem) => a.price - b.price || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+
+/** 한 칸에 맞는 후보(값 순) */
+export function goalPool(items: readonly GoalItem[], slot: GoalSlot): GoalItem[] {
+  return items.filter(item => Number.isFinite(item.price) && item.price > 0 && goalSlotOf(item.price) === slot).sort(byPrice)
+}
+
+/**
+ * 한 칸에 보여 줄 고르기 칩 — 결정적.
+ * 작은 목표: 지금 금화로 못 사는 가장 싼 것부터 n개(모자라면 바로 아래 값으로 채운다).
+ * 큰 목표: 못 사는 가장 싼 것 하나 + 가장 비싼 것들(꿈) — n개, 값 순.
+ */
+export function goalChoices(items: readonly GoalItem[], slot: GoalSlot, balance: number, n: number): GoalItem[] {
+  const pool = goalPool(items, slot)
+  const have = Number.isFinite(balance) ? Math.max(0, Math.floor(balance)) : 0
+  const from = pool.findIndex(item => item.price > have)
+  if (slot === 'small') {
+    const start = from < 0 ? Math.max(0, pool.length - n) : Math.max(0, Math.min(from, pool.length - n))
+    return pool.slice(start, start + n)
+  }
+  const picks = [...(from < 0 ? [] : [pool[from]]), ...[...pool].reverse()]
+  const out: GoalItem[] = []
+  for (const item of picks) if (out.length < n && !out.some(entry => entry.id === item.id)) out.push(item)
+  return out.sort(byPrice)
+}
+
+/**
+ * 추천 목표 — 아직 안 가진 물건 중 지금 금화로는 못 사는 가장 싼 것(같은 값이면 id 순, 결정적).
+ * 다 살 수 있으면 null.
+ */
+export function recommendGoal(items: readonly GoalItem[], balance: number): GoalItem | null {
+  const have = Number.isFinite(balance) ? Math.max(0, Math.floor(balance)) : 0
+  return items.filter(item => Number.isFinite(item.price) && item.price > have).sort(byPrice)[0] ?? null
+}
+
+/** 이 속도면 며칠 — 남은 금화 / 하루 평균(올림). 이미 모았으면 0, 하루 수입이 없으면 null */
+export function daysToGoal(price: number, balance: number, perDay: number): number | null {
+  const left = Math.max(0, Math.ceil(price) - Math.max(0, Math.floor(balance)))
+  if (left === 0) return 0
+  if (!Number.isFinite(perDay) || perDay <= 0) return null
+  return Math.ceil(left / perDay)
 }
 
 /** 오늘의 가판대 — 일 번호로 살 수 있는 목록에서 하나(결정적). 목록이 비면 null. */
@@ -219,6 +387,30 @@ export function dailyPick(items: readonly ShopItem[], day: number): ShopItem | n
 
 function isSeed(value: unknown): value is SeedId {
   return SEEDS.some(seed => seed.id === value)
+}
+
+/**
+ * 목표 정리 — goals 가 있으면 그것을(값에 맞는 칸만), 없으면 예전 찜(wish · wishes)과 꿈(dream)을 옮긴다.
+ * 옮길 때 작은 칸은 찜을 먼저, 큰 칸은 꿈을 먼저 본다. 값으로 칸이 갈리므로 같은 물건이 두 칸에 들어가지 않는다.
+ */
+function cleanGoals(raw: Record<string, unknown>): MarketGoals {
+  const fits = (id: unknown, slot: GoalSlot): id is string => {
+    const price = goalPrice(id)
+    return price !== null && goalSlotOf(price) === slot
+  }
+  if (raw.goals && typeof raw.goals === 'object' && !Array.isArray(raw.goals)) {
+    const goals = raw.goals as Record<string, unknown>
+    return { small: fits(goals.small, 'small') ? goals.small : null, big: fits(goals.big, 'big') ? goals.big : null }
+  }
+  // 예전 찜은 하나만: 목록 저장(wishes 배열·wish 배열)은 첫 번째 아는 꾸미기만 본다
+  const isDecor = (value: unknown): value is DecorationId => DECORATIONS.some(item => item.id === value)
+  const legacy = Array.isArray(raw.wish) ? raw.wish as unknown[] : Array.isArray(raw.wishes) ? raw.wishes as unknown[] : []
+  const wish = isDecor(raw.wish) ? raw.wish : legacy.find(isDecor) ?? null
+  const dream = typeof raw.dream === 'string' && raw.dream.length > 0 && raw.dream.length < 40 ? raw.dream : null
+  return {
+    small: [wish, dream].find((id): id is string => fits(id, 'small')) ?? null,
+    big: [dream, wish].find((id): id is string => fits(id, 'big')) ?? null,
+  }
 }
 
 /** 저장값 정리 */
@@ -238,30 +430,33 @@ export function cleanMarket(saved: unknown): MarketState {
     ? (raw.gifts as unknown[]).filter((gift): gift is GiftRecord => !!gift && typeof gift === 'object'
       && isSeed((gift as GiftRecord).seed) && typeof (gift as GiftRecord).companionId === 'string' && Number.isInteger((gift as GiftRecord).day)).slice(-GIFT_LIMIT)
     : []
-  // 찜은 하나만: 예전 목록 저장(wishes 배열·wish 배열)은 첫 번째 아는 물건만 남긴다
-  const isDecor = (value: unknown): value is DecorationId => DECORATIONS.some(item => item.id === value)
-  const legacy = Array.isArray(raw.wish) ? raw.wish as unknown[] : Array.isArray(raw.wishes) ? raw.wishes as unknown[] : []
-  const wish = isDecor(raw.wish) ? raw.wish : legacy.find(isDecor) ?? null
-  const dream = typeof raw.dream === 'string' && raw.dream.length > 0 && raw.dream.length < 40 ? raw.dream : null
-  const days = new Set<number>()
+  // 주문 한 칸에 한 장: 예전 기록은 하루 한 장(d:일), 새 기록은 묶음·칸마다 한 장(main:첫날 · easy:첫날)
+  const seen = new Set<string>()
   const orders = (Array.isArray(raw.orders) ? raw.orders as unknown[] : []).flatMap((value): OrderRecord[] => {
     if (!value || typeof value !== 'object') return []
     const order = value as Partial<OrderRecord>
-    if (!Number.isInteger(order.day) || days.has(order.day as number)) return []
+    if (!Number.isInteger(order.day)) return []
+    // 모르는 칸 값은 버린다(예전 기록으로 잘못 세어 한 묶음에 보너스를 두 번 받지 않게)
+    if (order.slot !== undefined && order.slot !== 'main' && order.slot !== 'easy') return []
+    const slot = order.slot
+    const day = slot ? orderWindowStart(order.day as number) : order.day as number
+    const key = slot ? `${slot}:${day}` : `d:${day}`
+    if (seen.has(key)) return []
+    const tag = slot ? { slot } : {}
     if (isSeed(order.seed) && Number.isInteger(order.count) && (order.count as number) >= 1 && (order.count as number) <= 3) {
-      days.add(order.day as number)
-      return [{ day: order.day as number, seed: order.seed, count: order.count as number }]
+      seen.add(key)
+      return [{ day, ...tag, seed: order.seed, count: order.count as number }]
     }
     if (Number.isInteger(order.souvenir) && (order.souvenir as number) > 0) {
-      days.add(order.day as number)
-      return [{ day: order.day as number, count: 1, souvenir: order.souvenir as number }]
+      seen.add(key)
+      return [{ day, ...tag, count: 1, souvenir: order.souvenir as number }]
     }
     return []
   }).slice(-ORDER_LIMIT)
-  return { soldFlowers, soldSouvenirs, gifts, wish, ...(dream ? { dream } : {}), ...(orders.length ? { orders } : {}) }
+  return { soldFlowers, soldSouvenirs, gifts, goals: cleanGoals(raw), ...(orders.length ? { orders } : {}) }
 }
 
-/* ── 금화 장부 · 꿈의 목표 · 부엉이 인사 ─────────────────────────────── */
+/* ── 금화 장부 · 부엉이 인사 ─────────────────────────────── */
 
 /** 장부 한 줄: scope 가 week 면 이번 주 값, total 이면 시점 기록이 없어 「지금까지」 값 */
 export type LedgerScope = 'week' | 'total'
@@ -348,6 +543,30 @@ export function ledgerTotals(ledger: CoinLedger): { income: number; spend: numbe
   return { income, spend, balance: income - spend }
 }
 
+/** 학습 행동으로 번 금화 줄 — 영어 놀이 · 논 날 · 기억한 낱말 */
+export const LEARNING_KEYS: readonly string[] = ['plays', 'days', 'before', 'words']
+
+export interface LedgerHeadline {
+  /** 이번 주 가장 많이 번 곳(이번 주 기록이 있는 줄 중 가장 큰 것 · 같으면 앞 줄). 없으면 null */
+  top: LedgerLine | null
+  /** 이번 주 학습 행동으로 번 금화 */
+  learnWeek: number
+  /** 지금까지 학습 행동으로 번 금화 */
+  learnTotal: number
+  /** 지금까지 번 금화(「0에서 멈춘 금화」 맞춤 줄은 뺀다) */
+  earnedTotal: number
+}
+
+/** 장부 맨 위 한 문장 요약 — 장부 줄 값만으로 계산한다 */
+export function ledgerHeadline(ledger: CoinLedger): LedgerHeadline {
+  const learn = (line: LedgerLine) => LEARNING_KEYS.includes(line.key)
+  const week = ledger.income.filter(line => line.scope === 'week' && line.amount > 0)
+  const top = week.reduce<LedgerLine | null>((best, line) => (!best || line.amount > best.amount ? line : best), null)
+  const earned = ledger.income.filter(line => line.key !== 'floor')
+  const sum = (lines: readonly LedgerLine[]) => lines.reduce((total, line) => total + line.amount, 0)
+  return { top, learnWeek: sum(week.filter(learn)), learnTotal: sum(earned.filter(learn)), earnedTotal: sum(earned) }
+}
+
 /** 장부에 쓰는 기록 묶음 — 지갑(useWallet)이 보는 저장값과 같은 것 */
 export interface LedgerRecords {
   growth: PlayGrowth
@@ -402,29 +621,6 @@ export function ledgerByScope(ledger: CoinLedger, scope: LedgerScope): ScaledLin
   return lines.map((line, i) => ({ ...line, ratio: ratios[i] }))
 }
 
-export interface DreamItem { id: string; name: string; price: number; kind: 'furniture' | 'decor' }
-
-/** 꿈의 목표 후보 — 아직 안 가진 살 수 있는 물건 중 가장 비싼 3개(같은 값이면 id 순) */
-export function dreamCandidates(items: readonly DreamItem[]): DreamItem[] {
-  return [...items].filter(item => Number.isFinite(item.price) && item.price > 0)
-    .sort((a, b) => b.price - a.price || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, 3)
-}
-
-/** 이 속도면 며칠 — 남은 금화 / 하루 평균(올림). 이미 모았으면 0, 하루 수입이 없으면 null */
-export function daysToGoal(price: number, balance: number, perDay: number): number | null {
-  const left = Math.max(0, Math.ceil(price) - Math.max(0, Math.floor(balance)))
-  if (left === 0) return 0
-  if (!Number.isFinite(perDay) || perDay <= 0) return null
-  return Math.ceil(left / perDay)
-}
-
-/** 꿈의 목표 저장(아는 후보 id 만, 같은 것을 다시 고르면 해제) */
-export function setDream(state: MarketState, id: string | null, known: readonly string[]): MarketState {
-  if (id === null || state.dream === id) return { ...state, dream: null }
-  if (!known.includes(id)) return state
-  return { ...state, dream: id }
-}
-
 /** 부엉이 인사 — 시각(0~23)은 주입 */
 export function owlGreeting(hour: number): string {
   const h = ((Math.floor(hour) % 24) + 24) % 24
@@ -448,15 +644,4 @@ export function ledgerSide(ledger: CoinLedger, tone: 'in' | 'out', scope: Ledger
 /** 장부 한 편의 합계(그 기준만) */
 export function ledgerSum(ledger: CoinLedger, tone: 'in' | 'out', scope: LedgerScope): number {
   return (tone === 'in' ? ledger.income : ledger.spend).filter(line => line.scope === scope).reduce((sum, line) => sum + line.amount, 0)
-}
-
-/**
- * 추천 꿈의 목표 — 아직 안 가진 물건 중 지금 금화로는 못 사는 가장 싼 것(같은 값이면 id 순, 결정적).
- * 다 살 수 있으면 null.
- */
-export function recommendDream(items: readonly DreamItem[], balance: number): DreamItem | null {
-  const have = Number.isFinite(balance) ? Math.max(0, Math.floor(balance)) : 0
-  const pool = items.filter(item => Number.isFinite(item.price) && item.price > have)
-    .sort((a, b) => a.price - b.price || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
-  return pool[0] ?? null
 }

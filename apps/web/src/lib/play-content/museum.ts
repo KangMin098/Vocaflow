@@ -6,6 +6,7 @@
 // - 새 낱말관: 주제 전시실 밖에서 기억한 낱말(다른 꾸러미 코스 낱말)을 가나다순으로 48칸씩 담는다.
 //   전체 칸 수는 초등 누계 권장 어휘(WORD_MILESTONES 끝, 600) 이상이 되도록 정한다.
 // - 전시실은 단계별로 열린다: 기증 수가 문턱에 닿거나 그 전시실 낱말을 하나라도 기억하면 열린다.
+// - 완성한 전시실: 관장 부엉이 영어 해설(CURATOR_LINES)과 그 전시실 낱말로 듣고 고르는 관람 투어(museumTour, 3문항).
 // 채운 칸 수는 실제 기억 기록을 넘지 않는다(숙달을 지어내지 않는다). 성장에 산입하지 않는다. 시계·난수를 쓰지 않는다.
 import { WORD_GROUPS } from './word-groups'
 import { WORD_MILESTONES, type PlayGrowth } from './growth'
@@ -176,6 +177,63 @@ export function visibleSlotCount(hall: Pick<MuseumHall, 'kind' | 'filled' | 'slo
   if (hall.kind === 'theme') return hall.slots.length
   const step = Math.max(1, cols)
   return Math.min(hall.slots.length, Math.ceil((hall.filled + 1) / step) * step)
+}
+
+/**
+ * 관장 부엉이 해설: 전시실을 완성하면 영어 한 문장(en-US 음성)으로 소개한다. ko 는 화면 도움말(소리로 내지 않는다).
+ * 새 낱말관은 모두 같은 해설을 쓴다.
+ */
+export const CURATOR_LINES: Readonly<Record<ThemedHallId | 'wing', { en: string; ko: string }>> = {
+  animal: { en: 'These are animals you know!', ko: '네가 아는 동물들이에요!' },
+  food: { en: 'Look at all this yummy food!', ko: '맛있는 음식이 가득해요!' },
+  color: { en: 'What a colorful room you made!', ko: '알록달록한 방을 만들었어요!' },
+  action: { en: 'You know so many ways to move!', ko: '움직이는 말을 이렇게 많이 알아요!' },
+  feeling: { en: 'You can say how you feel!', ko: '내 마음을 영어로 말할 수 있어요!' },
+  family: { en: 'Say hello to the whole family!', ko: '가족 모두에게 인사해요!' },
+  body: { en: 'You know your body from head to foot!', ko: '머리부터 발끝까지 알아요!' },
+  number: { en: 'You can count from one to ten!', ko: '하나부터 열까지 셀 수 있어요!' },
+  sky: { en: 'Look up! You know the sky and the trees!', ko: '하늘과 나무 낱말을 알아요!' },
+  thing: { en: 'You know the things all around you!', ko: '내 주변 물건 이름을 알아요!' },
+  wing: { en: 'Wow, look at all the new words you know!', ko: '새 낱말을 이렇게 많이 알아요!' },
+}
+
+export const curatorLine = (hallId: MuseumHallId) => CURATOR_LINES[(hallId.startsWith('wing-') ? 'wing' : hallId) as ThemedHallId | 'wing']
+
+export interface TourQuestion { word: string; choices: string[] }
+
+/**
+ * 관람 투어: 완성한 전시실 낱말로 「듣고 고르기」 count 문제(기본 3). 연습이다 — 성장·숙달에 넣지 않는다.
+ * 정답 낱말은 전시실에 고르게 퍼진 자리에서, 오답 2개는 같은 전시실의 다른 낱말에서 고른다. 정답 자리는 문제마다 바뀐다.
+ * 결정적(시계·난수 없음). 진열된 낱말이 3개가 안 되면 빈 목록(없는 문제를 만들지 않는다).
+ */
+export function museumTour(hall: Pick<MuseumHall, 'slots'>, count = 3): TourQuestion[] {
+  const words = [...new Set(hall.slots.filter(slot => slot.filled && slot.word).map(slot => slot.word))]
+  const n = words.length
+  if (n < 3) return []
+  const step = Math.max(1, Math.floor(n / 3))
+  const total = Math.min(count, n)
+  return Array.from({ length: total }, (_, q) => {
+    const at = Math.floor(((q + 0.5) * n) / total) % n
+    const word = words[at]
+    // 전시실을 step 간격으로 건너뛰며 고르고, 모자라면(간격이 n 과 맞물릴 때) 차례대로 채운다
+    const candidates = [...Array.from({ length: n }, (_, k) => words[(at + (k + 1) * step) % n]), ...words]
+    const choices = [...new Set(candidates.filter(other => other !== word))].slice(0, 2)
+    choices.splice((q + at) % 3, 0, word)
+    return { word, choices }
+  })
+}
+
+/** 가로로 넘치는 띠의 양 끝 표시: 앞쪽·뒤쪽에 더 볼 칩이 있는지(1px 오차는 끝으로 본다). */
+export function stripEdges(scrollLeft: number, clientWidth: number, scrollWidth: number): { start: boolean; end: boolean } {
+  if (!(scrollWidth > clientWidth + 1)) return { start: false, end: false }
+  return { start: scrollLeft > 1, end: scrollLeft + clientWidth < scrollWidth - 1 }
+}
+
+/** 동선: 열린 전시실 중 지금 전시실의 앞·뒤 */
+export function hallNeighbors(open: readonly Pick<MuseumHall, 'id' | 'name'>[], id: MuseumHallId): { prev: Pick<MuseumHall, 'id' | 'name'> | null; next: Pick<MuseumHall, 'id' | 'name'> | null } {
+  const at = open.findIndex(hall => hall.id === id)
+  if (at < 0) return { prev: null, next: null }
+  return { prev: open[at - 1] ?? null, next: open[at + 1] ?? null }
 }
 
 export interface MuseumQuiz { word: string; answer: string; choices: string[] }

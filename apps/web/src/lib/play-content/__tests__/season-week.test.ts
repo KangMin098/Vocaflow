@@ -17,12 +17,14 @@ const NOW = new Date('2027-01-13T10:00:00') // 겨울 시즌 7주째(수요일)
 const THIS = mondayOf(calendarDay(NOW))
 
 describe('주간 단계 — 주마다 새 단 묶음, 지난 주 미수령은 남는다', () => {
-  it('이번 주까지 열리고 다음 주는 미리보기 하나, 단은 그 주 놀이 횟수로 열린다', () => {
-    const view = seasonView(winter, growth({ listen: 3, speak: 0, read: 0, days: 1 }), [], [], {}, NOW)!
+  it('이번 주까지 열리고 다음 주는 미리보기 하나, 단은 그 주 놀이 횟수·논 날로 열린다', () => {
+    const view = seasonView(winter, growth({ listen: 3, speak: 0, read: 0, days: 2 }), [], [], {}, NOW)!
     expect(view.calendar.week).toBe(7)
     expect(view.weeks).toHaveLength(8)
-    expect(view.weeks[6]).toMatchObject({ current: true, open: true, plays: 3 })
+    expect(view.weeks[6]).toMatchObject({ current: true, open: true, plays: 3, days: 2, seasonDays: 7 })
     expect(view.weeks[6].tiers.map(tier => tier.reached)).toEqual([true, true, true, false, false])
+    // 하루에 몰아서 놀면 3단부터는 열리지 않는다
+    expect(seasonView(winter, growth({ listen: 9, speak: 0, read: 0, days: 1 }), [], [], {}, NOW)!.weeks[6].tiers.map(tier => tier.reached)).toEqual([true, true, false, false, false])
     expect(view.weeks[7]).toMatchObject({ open: false, plays: null, waiting: 0 })
     expect(view.weeks[7].tiers.every(tier => !tier.reached)).toBe(true)
   })
@@ -32,16 +34,22 @@ describe('주간 단계 — 주마다 새 단 묶음, 지난 주 미수령은 �
     const claims = [trackKey('winter', 2026, 6, 1)]
     const view = seasonView(winter, growth({ listen: 0, speak: 0, read: 0, days: 0 }, [week(lastWeek, 5)]), claims, [], {}, NOW)!
     const w6 = view.weeks[5]
-    expect(w6).toMatchObject({ week: 6, open: true, current: false, plays: 5 })
-    expect(w6.tiers.map(tier => [tier.reached, tier.claimed])).toEqual([[true, true], [true, false], [true, false], [true, false], [true, false]])
-    expect(w6.waiting).toBe(4)
+    // growth.weeks 는 논 날 수가 없다 — 놀았으면 적어도 하루만 인정한다(꾸미지 않는다)
+    expect(w6).toMatchObject({ week: 6, open: true, current: false, plays: 5, days: 1 })
+    expect(w6.tiers.map(tier => [tier.reached, tier.claimed])).toEqual([[true, true], [true, false], [false, false], [false, false], [false, false]])
+    expect(w6.waiting).toBe(1)
+    // 그 주를 이 기기가 봤으면(논 날 4일 기록) 날 단까지 열린다
+    const seen: WeekLog = { [String(lastWeek)]: { plays: 5, speak: 0, read: 0, days: 4 } }
+    const withLog = seasonView(winter, growth({ listen: 0, speak: 0, read: 0, days: 0 }, [week(lastWeek, 5)]), claims, [], seen, NOW)!.weeks[5]
+    expect(withLog.tiers.map(tier => tier.reached)).toEqual([true, true, true, true, true])
+    expect(withLog.waiting).toBe(4)
     // 기록이 없는 지난 주는 모른다(null) — 0으로 꾸미지 않고 열린 단도 없다
     expect(view.weeks[0]).toMatchObject({ plays: null, waiting: 0 })
   })
 
   it('growth.weeks 밖(4주보다 오래된) 주는 기기 기록으로 지킨다 · 미션 셋을 채운 주는 보너스가 남는다', () => {
     const old = String(THIS - 7 * 5) // 2주째
-    const log: WeekLog = { [old]: { plays: 6, speak: 4, read: 3, days: 2 } }
+    const log: WeekLog = { [old]: { plays: 6, speak: 4, read: 3, days: 4 } }
     const view = seasonView(winter, growth({ listen: 0, speak: 0, read: 0, days: 0 }), [], [], log, NOW)!
     const w2 = view.weeks[1]
     expect(w2).toMatchObject({ week: 2, plays: 6 })
@@ -50,9 +58,9 @@ describe('주간 단계 — 주마다 새 단 묶음, 지난 주 미수령은 �
     expect(w2.waiting).toBe(6)
   })
 
-  it('받은 도장 수를 시즌별로 센다', () => {
+  it('받은 도장 수를 시즌별로 센다(큰 도장은 3개)', () => {
     const claims = [trackKey('winter', 2026, 1, 2), trackKey('winter', 2026, 3, 4), trackKey('winter', 2026, 3, 5), trackKey('winter', 2026, 3, 1), trackKey('winter', 2025, 1, 2)]
-    expect(seasonView(winter, growth({ listen: 0, speak: 0, read: 0, days: 0 }), claims, [], {}, NOW)!.stamps).toBe(3)
+    expect(seasonView(winter, growth({ listen: 0, speak: 0, read: 0, days: 0 }), claims, [], {}, NOW)!.stamps).toBe(1 + 1 + 3)
   })
 })
 

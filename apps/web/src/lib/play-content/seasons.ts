@@ -120,15 +120,19 @@ export function seasonCalendar(event: SeasonEvent, now: Date): SeasonCalendar | 
 }
 
 // ── 주간 보상 길 ────────────────────────────────────────────────────
-// 시즌 안에서 주마다 새 단 묶음(5단 + 보너스 단)이 열린다. 단은 그 주 실제 놀이 횟수(네 영역 합)로 열린다.
+// 시즌 안에서 주마다 새 단 묶음(5단 + 보너스 단)이 열린다. 1·2단은 그 주 실제 놀이 횟수(네 영역 합), 3·4·5단은 그 주에 논 날 수로 열린다.
 // 지난 주에 닿았지만 못 받은 단은 사라지지 않고 시즌 안에서 언제든 받는다(벌칙·소멸 없음).
 // 보상: 금화 · 시즌 도장(그 시즌 전용 수집 도장) · 1주 5단만 그 시즌 아이템. 초반 해금 꾸미기는 주지 않는다.
 // 받은 기록은 이벤트 보관함에 `track:<이벤트>:<시즌 시작 해>:w<주>:<단>` 으로 영구히 남는다(6단 = 보너스).
 // 예전 키 `track:<이벤트>:<해>:<단>` 은 그 해 시즌의 1주 같은 단으로 옮긴다 — 1주 금화 값이 예전 값과 같아 지갑이 바뀌지 않는다.
 
 export type TrackReward = { kind: 'decor'; id: DecorationId } | { kind: 'coins'; amount: number } | { kind: 'stamp'; big: boolean }
-export interface TrackTier { tier: number; at: number; reward: TrackReward }
+/** 단 문턱의 단위: 그 주 놀이 횟수(네 영역 합) 또는 그 주에 논 날 수 */
+export type TierUnit = 'plays' | 'days'
+export interface TrackTier { tier: number; at: number; unit: TierUnit; reward: TrackReward }
 export interface TrackTierState extends TrackTier { reached: boolean; claimed: boolean; key: string }
+/** 한 주의 실제 기록 중 단을 여는 값 */
+export interface WeekCounts { plays: number; days: number }
 
 /** 시즌 도장 이름(그 시즌 전용 수집 도장 — 새 원화 없이 도장 모양으로 그린다) */
 export const STAMP_NAME: Record<SeasonEventId, string> = {
@@ -147,7 +151,7 @@ export function bonusReward(week: number): TrackReward {
   return { kind: 'coins', amount: week === 1 ? 15 : 5 }
 }
 
-/** 5단 문턱: 1번 → … → 목표 횟수, 단마다 반드시 커진다 */
+/** 5단 문턱(횟수만): 1번 → … → 목표 횟수, 단마다 반드시 커진다 — 시즌 날이 4일보다 적은 짧은 주에 쓴다 */
 export function trackThresholds(goal: number): number[] {
   const raw = [1, Math.ceil(goal * 0.4), Math.ceil(goal * 0.6), Math.ceil(goal * 0.8), goal]
   const out: number[] = []
@@ -155,9 +159,20 @@ export function trackThresholds(goal: number): number[] {
   return out
 }
 
-/** 한 주의 단 묶음 */
-export function weekTrack(event: SeasonEvent, week: number): TrackTier[] {
-  const at = trackThresholds(event.goal)
+/**
+ * 한 주 단 문턱: 1·2단은 놀이 횟수, 3·4·5단은 그 주에 논 날 2·3·4일 — 한 번 앉아서 끝나지 않고 여러 날에 나눠 오게 한다.
+ * 그 주의 시즌 날(seasonDays)이 4일보다 적으면(시즌 첫·끝 주가 짧을 때) 날 문턱을 채울 수 없으므로 예전처럼 횟수만 쓴다.
+ */
+export const DAY_TIERS = [2, 3, 4] as const
+export function tierNeeds(goal: number, seasonDays = 7): { at: number; unit: TierUnit }[] {
+  const plays = trackThresholds(goal)
+  if (seasonDays < DAY_TIERS[DAY_TIERS.length - 1]) return plays.map(at => ({ at, unit: 'plays' }))
+  return [{ at: 1, unit: 'plays' }, { at: Math.ceil(goal * 0.6), unit: 'plays' }, ...DAY_TIERS.map(at => ({ at, unit: 'days' as const }))]
+}
+
+/** 한 주의 단 묶음. seasonDays = 그 주 안의 시즌 날 수(기본 7) */
+export function weekTrack(event: SeasonEvent, week: number, seasonDays = 7): TrackTier[] {
+  const needs = tierNeeds(event.goal, seasonDays)
   const coins = week === 1 ? FIRST_WEEK_COINS : LATER_WEEK_COINS
   const rewards: TrackReward[] = [
     { kind: 'coins', amount: coins[0] },
@@ -166,7 +181,18 @@ export function weekTrack(event: SeasonEvent, week: number): TrackTier[] {
     { kind: 'stamp', big: false },
     week === 1 ? { kind: 'decor', id: event.item } : { kind: 'stamp', big: true },
   ]
-  return rewards.map((reward, index) => ({ tier: index + 1, at: at[index], reward }))
+  return rewards.map((reward, index) => ({ tier: index + 1, ...needs[index], reward }))
+}
+
+/** 단 하나가 그 주 기록으로 닿았는지 */
+export function tierReached(tier: Pick<TrackTier, 'at' | 'unit'>, counts: WeekCounts): boolean {
+  return (tier.unit === 'days' ? counts.days : counts.plays) >= tier.at
+}
+
+/** 시즌 도장 값: 작은 도장 1개, 큰 도장은 도장 3개 몫 */
+export const STAMP_VALUE = { small: 1, big: 3 } as const
+export function stampValue(reward: TrackReward): number {
+  return reward.kind === 'stamp' ? (reward.big ? STAMP_VALUE.big : STAMP_VALUE.small) : 0
 }
 
 /** 보상 이름(화면에 그대로 보인다) */
@@ -217,14 +243,21 @@ export function trackCoins(claims: readonly string[]): number {
   return total
 }
 
-/** 한 주의 보상 길 상태. plays = 그 주 실제 놀이 횟수 */
-export function trackState(event: SeasonEvent, week: number, plays: number, claims: readonly string[], ownedItems: readonly DecorationId[], seasonYear: number): TrackTierState[] {
-  return weekTrack(event, week).map(tier => {
+/** 한 주의 보상 길 상태. counts = 그 주 실제 놀이 횟수와 논 날 수 · seasonDays = 그 주 안의 시즌 날 수 */
+export function trackState(event: SeasonEvent, week: number, counts: WeekCounts, claims: readonly string[], ownedItems: readonly DecorationId[], seasonYear: number, seasonDays = 7): TrackTierState[] {
+  return weekTrack(event, week, seasonDays).map(tier => {
     const key = trackKey(event.id, seasonYear, week, tier.tier)
     // 시즌 아이템을 예전 「받기」로 이미 받았으면 받은 것으로 본다(하위 호환)
     const legacy = tier.reward.kind === 'decor' && ownedItems.includes(tier.reward.id)
-    return { ...tier, key, reached: plays >= tier.at, claimed: claims.includes(key) || legacy }
+    return { ...tier, key, reached: tierReached(tier, counts), claimed: claims.includes(key) || legacy }
   })
+}
+
+/** 그 주(월요일 날짜 칸 weekStart) 안에 시즌이 열린 날 수 */
+export function seasonDaysInWeek(calendar: Pick<SeasonCalendar, 'startDay' | 'endDay'>, weekStart: number): number {
+  const from = Math.max(weekStart, calendar.startDay)
+  const to = Math.min(weekStart + 6, calendar.endDay)
+  return Math.max(0, to - from + 1)
 }
 
 /** 놀이 횟수(네 영역 이번 주 합) */
@@ -357,6 +390,10 @@ export interface SeasonWeekView {
   open: boolean
   /** 그 주 놀이 횟수 — 기록이 없으면 null(0으로 꾸미지 않는다) */
   plays: number | null
+  /** 그 주에 논 날 수 — 기록이 없으면 null. 횟수만 남은 지난 주는 「놀았으면 적어도 하루」만 인정한다 */
+  days: number | null
+  /** 그 주 안에 시즌이 열린 날 수(4일보다 적으면 단은 횟수만 본다) */
+  seasonDays: number
   tiers: TrackTierState[]
   bonus: BonusTierState
   /** 그 주 미션 3개(기록이 없으면 빈 목록) */
@@ -376,18 +413,157 @@ export function seasonView(event: SeasonEvent, growth: PlayGrowth, claims: reado
     const week = index + 1
     const open = week <= calendar.week
     const record = open ? weekRecord(growth, log, start, now) : null
-    const tiers = trackState(event, week, record?.plays ?? 0, claims, ownedItems, calendar.year)
+    const days = record ? Math.max(record.days, record.plays > 0 ? 1 : 0) : null
+    const seasonDays = seasonDaysInWeek(calendar, start)
+    const tiers = trackState(event, week, { plays: record?.plays ?? 0, days: days ?? 0 }, claims, ownedItems, calendar.year, seasonDays)
     const missions = record ? missionsFor(event, record) : []
     const bonus = bonusTier(event, week, missions.length > 0 && missions.every(mission => mission.complete), claims, calendar.year)
     const waiting = tiers.filter(tier => tier.reached && !tier.claimed).length + (bonus.reached && !bonus.claimed ? 1 : 0)
-    return { week, start, current: week === calendar.week, open, plays: record?.plays ?? null, tiers, bonus, missions, waiting }
+    return { week, start, current: week === calendar.week, open, plays: record?.plays ?? null, days, seasonDays, tiers, bonus, missions, waiting }
   })
-  const prefix = `track:${event.id}:${calendar.year}:`
-  const stamps = cleanTrackClaims(claims).filter(key => key.startsWith(prefix)).filter(key => {
+  return { calendar, weeks, stamps: seasonStamps(event, calendar.year, claims) }
+}
+
+/** 그 시즌(이벤트 · 시즌 시작 해)에 받은 도장 수 — 큰 도장은 3개로 센다 */
+export function seasonStamps(event: SeasonEvent, seasonYear: number, claims: readonly string[]): number {
+  const prefix = `track:${event.id}:${seasonYear}:`
+  let total = 0
+  for (const key of cleanTrackClaims(claims)) {
+    if (!key.startsWith(prefix)) continue
     const [, , , week, tier] = TRACK_KEY.exec(key)!
-    return Number(tier) !== BONUS_TIER && weekTrack(event, Number(week))[Number(tier) - 1].reward.kind === 'stamp'
-  }).length
-  return { calendar, weeks, stamps }
+    if (Number(tier) !== BONUS_TIER) total += stampValue(weekTrack(event, Number(week))[Number(tier) - 1].reward)
+  }
+  return total
+}
+
+/** 지금 주에서 다음으로 닿을 단까지 남은 것(없으면 null = 끝 단까지 다 닿음) */
+export function nextTierGap(tiers: readonly TrackTierState[], counts: WeekCounts): { tier: number; unit: TierUnit; left: number } | null {
+  const next = tiers.find(tier => !tier.reached)
+  if (!next) return null
+  return { tier: next.tier, unit: next.unit, left: next.at - (next.unit === 'days' ? counts.days : counts.plays) }
+}
+
+// ── 도장 교환소 ─────────────────────────────────────────────────────
+// 시즌 도장을 시즌 한정 보상과 바꾼다(정해진 가격 · 뽑기·확률·현금 없음). 바꾼 것은 사라지지 않는다.
+// 칭호·액자는 새 원화 없이 글자·테두리로 그린다. 꾸미기는 기존 원화 중 늦게 열리는(3·4등급) 아이템만 — 초반 해금(1·2등급)과
+// 이벤트 아이템(보상 길 1주 5단)과 겹치지 않는다. 이미 가진 것은 건너뛰고 다음 후보를 정해진 순서로 고른다.
+// 시즌 끝 큰 보상은 쓰지 않고 「모은」 도장 수로 받는다 — 바꿔 써도 큰 보상까지 가는 길은 줄지 않는다.
+// 기록은 `everyen-play-stamp-shop:<아이>` 에 `shop:<이벤트>:<시즌 해>:<칸>[:<꾸미기 id>]` 문자열 목록으로 남긴다.
+
+export type ShopSlot = 'title' | 'frame' | 'decor' | 'grand'
+/** 석 달 계절 이벤트와 2~3주 축제의 가격(도장 수). 축제는 꾸미기 칸 없이 큰 보상이 꾸미기다 */
+export const SHOP_PRICES = {
+  season: { title: 8, frame: 16, decor: 24, grand: 30 },
+  festival: { title: 2, frame: 4, grand: 6 },
+} as const
+export const isFestival = (event: SeasonEvent) => event.goal >= 6
+
+/** 칭호(바꾸면 이벤트 머리에 띠로 보인다) · 큰 보상 칭호 · 액자 이름 */
+export const SHOP_TITLE: Record<SeasonEventId, { title: string; grand: string; frame: string }> = {
+  winter: { title: '눈꽃 모험가', grand: '눈꽃 전설 모험가', frame: '얼음 결정 액자' },
+  holiday: { title: '별빛 지킴이', grand: '은하수 별빛 지킴이', frame: '반짝 전구 액자' },
+  spring: { title: '꽃길 모험가', grand: '봄바람 꽃길 대장', frame: '벚꽃 가지 액자' },
+  summer: { title: '파도 탐험가', grand: '바다의 전설 탐험가', frame: '조개 물결 액자' },
+  autumn: { title: '단풍 산책가', grand: '황금 들판 산책 대장', frame: '단풍잎 액자' },
+  chuseok: { title: '보름달 친구', grand: '한가위 보름달 대장', frame: '달빛 구름 액자' },
+  seollal: { title: '방패연 날리미', grand: '새해 하늘 연 대장', frame: '색동 액자' },
+  pumpkin: { title: '호박등 친구', grand: '호박등 축제 대장', frame: '보라 별밤 액자' },
+}
+
+/** 꾸미기 후보(늦게 열리는 3·4등급만, 정해진 순서) — 앞에서부터 아직 안 가진 것 하나 */
+const DECOR_PICKS: Record<SeasonEventId, readonly DecorationId[]> = {
+  winter: ['moon-bell', 'wizard-hat', 'crown'],
+  holiday: ['moon-bell', 'crown', 'wizard-hat'],
+  spring: ['crown', 'moon-bell', 'wizard-hat'],
+  summer: ['crown', 'wizard-hat', 'moon-bell'],
+  autumn: ['wizard-hat', 'moon-bell', 'crown'],
+  chuseok: ['moon-bell', 'wizard-hat', 'crown'],
+  seollal: ['crown', 'moon-bell', 'wizard-hat'],
+  pumpkin: ['wizard-hat', 'crown', 'moon-bell'],
+}
+/** 계절 이벤트 큰 보상: 전설(4등급) 보물 상자부터 */
+const GRAND_PICKS: readonly DecorationId[] = ['treasure', 'crown', 'wizard-hat', 'moon-bell']
+export const SHOP_DECOR_POOL: readonly DecorationId[] = [...new Set([...Object.values(DECOR_PICKS).flat(), ...GRAND_PICKS])]
+
+export function shopKey(eventId: SeasonEventId, seasonYear: number, slot: ShopSlot, decor?: DecorationId | null): string {
+  return `shop:${eventId}:${seasonYear}:${slot}${decor ? `:${decor}` : ''}`
+}
+const SHOP_KEY = /^shop:([a-z]+):(\d{4}):(title|frame|decor|grand)(?::([a-z-]+))?$/
+
+/** 저장값 정리: 바른 교환 기록만, 한 시즌 한 칸에 하나(먼저 것) */
+export function cleanShopLog(saved: unknown): string[] {
+  if (!Array.isArray(saved)) return []
+  const out: string[] = []
+  const seen = new Set<string>()
+  for (const item of saved) {
+    if (typeof item !== 'string') continue
+    const match = SHOP_KEY.exec(item)
+    if (!match || !isEventId(match[1])) continue
+    const decor = match[4] as DecorationId | undefined
+    if (decor && !SHOP_DECOR_POOL.includes(decor)) continue
+    const slotKey = `${match[1]}:${match[2]}:${match[3]}`
+    if (seen.has(slotKey)) continue
+    seen.add(slotKey)
+    out.push(item)
+  }
+  return out
+}
+
+export interface ShopOffer {
+  slot: ShopSlot
+  key: string
+  /** 도장 가격(큰 보상은 모아야 할 수) */
+  price: number
+  name: string
+  /** 꾸미기 보상이면 그 아이템(이미 다 가져 줄 것이 없으면 null) */
+  decor: DecorationId | null
+  /** 이미 바꿨는지(큰 보상은 받았는지) */
+  owned: boolean
+  /** 지금 바꿀 수 있는지(큰 보상: 모은 도장이 닿았는지) */
+  ready: boolean
+  /** 바꾸려면 더 모을 도장 수 */
+  need: number
+}
+export interface StampShop { collected: number; spent: number; balance: number; offers: ShopOffer[]; grand: ShopOffer; title: string | null; frame: boolean }
+
+function pickDecor(list: readonly DecorationId[], unlocked: readonly DecorationId[], taken: readonly DecorationId[]): DecorationId | null {
+  return list.find(id => !unlocked.includes(id) && !taken.includes(id)) ?? null
+}
+
+/**
+ * 한 시즌의 교환소 상태. collected = 그 시즌에 모은 도장(seasonStamps) · log = 교환 기록 · unlocked = 지금 열린 꾸미기 전부(기록·선물·이벤트·구매).
+ * 잔액 = 모은 도장 − 바꾼 칸 가격 합(음수 없음).
+ */
+export function stampShop(event: SeasonEvent, seasonYear: number, collected: number, log: readonly string[], unlocked: readonly DecorationId[], decorName: (id: DecorationId) => string = id => id): StampShop {
+  const mine = new Map<ShopSlot, string>()
+  for (const key of cleanShopLog(log)) {
+    const match = SHOP_KEY.exec(key)!
+    if (match[1] === event.id && Number(match[2]) === seasonYear) mine.set(match[3] as ShopSlot, key)
+  }
+  const decorOf = (slot: ShopSlot) => (mine.get(slot) ? (SHOP_KEY.exec(mine.get(slot)!)![4] as DecorationId | undefined) ?? null : null)
+  const festival = isFestival(event)
+  const prices: Partial<Record<ShopSlot, number>> = festival ? SHOP_PRICES.festival : SHOP_PRICES.season
+  const names = SHOP_TITLE[event.id]
+  const slots: ShopSlot[] = festival ? ['title', 'frame'] : ['title', 'frame', 'decor']
+  const spent = slots.reduce((sum, slot) => sum + (mine.has(slot) ? prices[slot] ?? 0 : 0), 0)
+  const balance = Math.max(0, collected - spent)
+  const boughtDecor = (['decor', 'grand'] as const).map(decorOf).filter((id): id is DecorationId => Boolean(id))
+  const offers = slots.map((slot): ShopOffer => {
+    const price = prices[slot] ?? 0
+    const owned = mine.has(slot)
+    const decor = slot === 'decor' ? (owned ? decorOf(slot) : pickDecor(DECOR_PICKS[event.id], unlocked, boughtDecor)) : null
+    const name = slot === 'title' ? `칭호 「${names.title}」` : slot === 'frame' ? names.frame : decor ? decorName(decor) : '꾸미기 선물'
+    const usable = slot !== 'decor' || decor !== null
+    return { slot, key: shopKey(event.id, seasonYear, slot, decor), price, name, decor, owned, ready: !owned && usable && balance >= price, need: owned ? 0 : Math.max(0, price - balance) }
+  })
+  const grandAt = prices.grand ?? 0
+  const grandOwned = mine.has('grand')
+  const grandDecor = grandOwned ? decorOf('grand') : pickDecor(festival ? DECOR_PICKS[event.id] : GRAND_PICKS, unlocked, boughtDecor)
+  const grand: ShopOffer = {
+    slot: 'grand', key: shopKey(event.id, seasonYear, 'grand', grandDecor), price: grandAt, name: names.grand, decor: grandDecor,
+    owned: grandOwned, ready: !grandOwned && collected >= grandAt, need: grandOwned ? 0 : Math.max(0, grandAt - collected),
+  }
+  return { collected, spent, balance, offers, grand, title: grandOwned ? names.grand : mine.has('title') ? names.title : null, frame: mine.has('frame') }
 }
 
 // ── 시즌 영어 미션: 듣고 그림 고르기 ────────────────────────────────

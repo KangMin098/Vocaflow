@@ -8,7 +8,7 @@
 .play-market-owl-wing { transform-origin: 28px 68px; animation: play-market-wave 3.2s ease-in-out infinite; }
 .play-market-wallet { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: 1.2rem; }
 .play-market-arc { position: absolute; left: 96px; top: 0; display: flex; align-items: center; gap: 4px; color: #b97d10; pointer-events: none; animation: play-market-arc 0.9s cubic-bezier(0.3, 0.8, 0.4, 1) forwards; }
-.play-market-stall, .play-market-wish, .play-market-sell { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #fff; }
+.play-market-stall, .play-market-sell { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #fff; }
 .play-market-stall { background: #fdeccb; }
 .play-market-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .play-market-list, .play-market-chips { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -50,12 +50,8 @@
 @keyframes play-market-thanks { 0% { opacity: 0; transform: translateY(8px) scale(0.9); } 100% { opacity: 1; transform: none; } }
 @keyframes play-market-bow { 0% { transform: rotate(0); } 35% { transform: rotate(10deg) translateY(4px); } 70% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
 
-/* 꿈의 목표 · 금화 장부 */
-.play-market-dream, .play-market-ledger { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #fff; }
-.play-market-dream-body { display: flex; align-items: center; gap: 12px; }
-.play-market-dream-body p { margin: 0; }
-.play-market-ring { width: 76px; height: 76px; flex: none; }
-.play-market-ring-fill { transition: stroke-dashoffset 0.9s cubic-bezier(0.3, 1.1, 0.5, 1); }
+/* 금화 장부 */
+.play-market-ledger { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #fff; }
 .play-market-ledger h5 { margin: 0; font-size: 1rem; }
 .play-market-ledger-group { display: grid; gap: 6px; }
 .play-market-ledger-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -68,17 +64,17 @@
 @media (prefers-reduced-motion: reduce) {
   .play-market-greet[data-thanks] { animation: play-market-fade-in 0.4s ease; }
   .play-market-owl[data-thanks] .play-market-owl-body { animation: play-market-glow 0.8s ease, play-market-glow 3.2s ease-in-out 0.8s infinite; }
-  .play-market-ring-fill, .play-market-ledger-track i { transition-duration: 0.3s; transition-timing-function: ease; }
+  .play-market-ledger-track i { transition-duration: 0.3s; transition-timing-function: ease; }
 }
 @keyframes play-market-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* 꿈의 목표 저금통 · 빈 목록 다음 할 일 */
+/* 저금 목표 막대 · 빈 목록 다음 할 일 */
 .play-market-save { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; margin: 4px 0; }
 .play-market-save-text { font-weight: 700; color: #3b2a1c; font-variant-numeric: tabular-nums; }
 .play-market-save-text[data-ready] { color: #fff; background: #3f8a6a; padding: 2px 10px; border-radius: 999px; }
 .play-market-hint { margin: 0; padding: 10px 12px; border-radius: 12px; border: 2px dashed #c9a77c; background: #fdf3df; color: #3b2a1c; font-size: 0.95rem; }
 .play-market-hint b { display: block; color: #8a5a3c; }
-.play-market-stall, .play-market-wish, .play-market-sell, .play-market-dream, .play-market-ledger { color: #3b2a1c; }
+.play-market-stall, .play-market-sell, .play-market-ledger { color: #3b2a1c; }
 
 /* 장부 두 칸: 들어온 금화(초록) · 쓴 금화(주황) — 글자 14px 이상, 막대는 칸 안에서만 비교 */
 .play-market-ledger-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
@@ -93,7 +89,7 @@
 .play-market-ledger-row { grid-template-columns: minmax(5rem, 6.5rem) 1fr auto; font-size: 0.95rem; }
 .play-market-ledger-side .play-market-ledger-track { background: rgba(255, 255, 255, 0.85); }
 
-/* 추천 꿈 · 정하기 · 팔 것 만들기 한 줄 */
+/* 추천 목표 · 정하기 · 팔 것 만들기 한 줄 */
 .play-market-suggest { margin: 0; font-size: 0.95rem; color: #3b2a1c; }
 .play-market-suggest b { margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: #fdeccb; color: #8a5a3c; }
 .play-market-btn-main { margin-top: 6px; background: #3f8a6a; border-color: #3f8a6a; color: #fff; font-weight: 700; }
@@ -106,10 +102,23 @@
 .play-market p { margin: 0; }
 .play-market-head > div { flex: 1 1 auto; min-width: 0; }
 .play-market-wallet { flex: none; margin: 0; padding: 6px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 2px #f0d9a8; font-size: 1.4rem; font-variant-numeric: tabular-nums; color: #3b2a1c; }
-.play-market-btn:disabled { cursor: default; opacity: 0.55; }
-.play-market-btn:disabled:hover { background: #fff; }
-.play-market-btn-main:disabled, .play-market-btn-main:disabled:hover { background: #8a7d70; border-color: #8a7d70; color: #fff; opacity: 1; }
+/* 아직 못 누르는 단추: 흐리게(opacity) 하지 않고 밝은 바탕 + 진한 글자 + 점선 테두리 — 글자 대비 9:1 이상(WCAG AA), 테두리 3:1 이상 */
+.play-market-btn:disabled, .play-market-btn:disabled:hover,
+.play-market-btn-main:disabled, .play-market-btn-main:disabled:hover { cursor: not-allowed; opacity: 1; border-style: dashed; border-color: #8a7d70; background: #f3ede4; color: #4a3626; font-weight: 700; }
+.play-market-btn:disabled:active { transform: none; }
 .play-market h4 { font-size: 1.05rem; color: #3b2a1c; }
+
+/* 부엉이 주문서 — 큰 주문(사흘) · 쉬운 주문 두 장. 가로 패드(1180)는 나란히, 세로 패드(820)는 위아래 */
+.play-market-orders { display: grid; gap: 8px; color: #3b2a1c; }
+.play-market-orders-grid { display: grid; gap: 10px; }
+@media (min-width: 1000px) { .play-market-orders-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.play-market-order-title { display: grid; gap: 0; margin-right: auto; }
+.play-market-order-title h5 { margin: 0; font-size: 1.05rem; color: #3b2a1c; }
+.play-market-order-title small { font-size: 0.85rem; color: #5c4632; }
+.play-market-order-days { padding: 2px 10px; border-radius: 999px; background: #e6f4ea; color: #24613f; font-weight: 700; font-size: 0.9rem; }
+.play-market-order-days[data-last] { background: #fbe3d6; color: #8a3f1f; }
+.play-market-order-need { flex: 1 1 200px; font-size: 0.9rem; color: #5c4632; }
+.play-market-order[data-slot='easy'] { background: #fffaf0; }
 
 /* 부엉이 주문서 — 종이 쪽지 */
 .play-market-order { display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: #fffdf6; border: 2px dashed #c9a77c; color: #3b2a1c; }
@@ -164,12 +173,40 @@
 .play-market-make { align-items: center; }
 .play-market-make-go { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* 찜 · 꿈 — 넓으면 두 칸 */
-.play-market-goals { display: grid; gap: 14px; }
-@media (min-width: 700px) { .play-market-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
-.play-market-wish-item { display: flex; align-items: center; gap: 10px; }
+/* 저금 목표 — 작은 목표 · 큰 목표 두 칸(넓으면 나란히) */
+.play-market-goals { display: grid; gap: 10px; padding: 12px; border-radius: 14px; background: #fff; color: #3b2a1c; }
+.play-market-goals-head { display: grid; gap: 2px; }
+.play-market-goals-grid { display: grid; gap: 10px; }
+@media (min-width: 700px) { .play-market-goals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.play-market-goal { display: grid; align-content: start; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 2px solid #ecd6ad; background: #fffaf0; color: #3b2a1c; }
+.play-market-goal[data-slot='big'] { border-color: #d8b56a; background: #fdf3df; }
+.play-market-goal-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
+.play-market-goal-head h5 { margin: 0; font-size: 1rem; color: #3b2a1c; }
+.play-market-goal-head small { font-size: 0.85rem; color: #5c4632; }
+.play-market-goal-body { display: flex; align-items: flex-start; gap: 10px; }
+.play-market-goal-info { display: grid; flex: 1 1 auto; min-width: 0; gap: 2px; }
+.play-market-goal-info .play-market-save { grid-template-columns: minmax(0, 1fr) auto; }
+.play-market-goal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.play-market-goal-actions .play-market-btn-main { margin-top: 0; }
+.play-market-goal .play-market-note { color: #5c4632; }
 .play-market-wish-art { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 12px; background: #fff4dc; }
-.play-market-dream-body { align-items: flex-start; }
+.play-market-wish-art img { width: 82%; height: 82%; object-fit: contain; }
+
+/* 장부 맨 위 한 문장 요약 · 학습 행동으로 번 몫 막대(초록 = 놀이·논 날·낱말, 금색 = 장터·주문·보상 — 글자로도 적는다) */
+.play-market-headline { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #eaf6ee; color: #1f3d2c; }
+.play-market-headline-top { font-size: 1.05rem; line-height: 1.4; }
+.play-market-headline-top b { color: #24613f; }
+.play-market-headline-top .play-market-price { color: #3b2a1c; }
+.play-market-learnbar { display: flex; height: 14px; overflow: hidden; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #7fbf98; }
+.play-market-learnbar i { display: block; height: 100%; transition: width 0.8s cubic-bezier(0.3, 1.1, 0.5, 1); }
+.play-market-learnbar i[data-part='learn'] { background: #3f8a6a; }
+.play-market-learnbar i[data-part='other'] { background: #e0a526; }
+.play-market-learn-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.9rem; color: #1f3d2c; }
+.play-market-learn-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.play-market-learn-legend span::before { content: ''; width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.play-market-learn-legend [data-part='learn']::before { background: #3f8a6a; }
+.play-market-learn-legend [data-part='other']::before { background: #e0a526; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .play-market-learnbar i { transition-duration: 0.3s; transition-timing-function: ease; } }
 
 /* 장부 식: 들어온 − 쓴 = 지금 */
 .play-market-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-radius: 12px; background: #fff8ea; font-size: 1rem; color: #3b2a1c; font-variant-numeric: tabular-nums; }

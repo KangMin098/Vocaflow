@@ -1,5 +1,5 @@
 // apps/web/src/lib/play-content/__tests__/market-shop.test.ts
-// 장터 한 곳 상점: 장부 = 지갑(들어온 합 − 쓴 합 = 잔액) · 0 줄 숨김 · 부엉이 주문서(하루 한 장, 결정적, 벌칙 없음)
+// 장터 한 곳 상점: 장부 = 지갑(들어온 합 − 쓴 합 = 잔액) · 0 줄 숨김 · 부엉이 주문서(사흘짜리 큰 주문 + 쉬운 주문, 결정적, 벌칙 없음)
 import { describe, expect, it } from 'vitest'
 import { coinBalance } from '../coins'
 import { EMPTY_GARDEN, flowerSellPrice, gardenEarned, gardenSpent, SEEDS, type GardenState, type SeedId } from '../garden'
@@ -10,8 +10,9 @@ import { SOUVENIR_PRICE, type TripState } from '../expedition'
 import type { DecorationId } from '../decorations'
 import type { PlayGrowth } from '../growth'
 import {
-  checkOrder, cleanMarket, deliverOrder, EMPTY_MARKET, flowersLeft, ledgerFromRecords, ledgerSide, ledgerTotals, marketEarned,
-  ORDER_BONUS, orderDone, orderEarned, owlOrder, salesEarned, sellFlower, souvenirsLeft, type LedgerRecords, type MarketState,
+  checkOrder, cleanMarket, deliverOrder, EASY_ORDER_BONUS, easyOrder, EMPTY_MARKET, flowersLeft, LEGACY_ORDER_BONUS, ledgerFromRecords, ledgerHeadline, ledgerSide, ledgerTotals,
+  MAIN_ORDER_BONUS, marketEarned, ORDER_BONUS_PER_DAY_CAP, ORDER_WINDOW, orderBonus, orderDaysLeft, orderDone, orderEarned, orderFromRecord, orderWindowStart, owlOrder,
+  salesEarned, sellFlower, souvenirsLeft, type LedgerRecords, type MarketState,
 } from '../market'
 
 function growth(total: number, week: number, playDays: number, daysThisWeek: number, known: number): PlayGrowth {
@@ -56,11 +57,20 @@ describe('금화 장부 = 지갑', () => {
       { paid: { 'star-lamp': 24 } as Partial<Record<DecorationId, number>> },
       { growth: growth(0, 0, 0, 0, 0), bought: [], care: [], home: EMPTY_HOME, garden: EMPTY_GARDEN, market: EMPTY_MARKET, claims: [] },
       { market: { ...EMPTY_MARKET, orders: [{ day: TODAY - 1, seed: 'tulip', count: 2 }, { day: TODAY, count: 1, souvenir: 1 }] } },
+      // 예전 하루짜리 기록 + 새 큰 주문 · 쉬운 주문 기록이 섞여 있어도
+      { market: { ...EMPTY_MARKET, orders: [{ day: TODAY - 7, seed: 'tulip', count: 1 }, { day: orderWindowStart(TODAY), slot: 'main', seed: 'tulip', count: 2 }, { day: orderWindowStart(TODAY), slot: 'easy', seed: 'daisy', count: 1 }] } },
+      // 목표를 정해도 잔액은 그대로
+      { market: { ...EMPTY_MARKET, goals: { small: 'star-lamp', big: 'treasure' } } },
       { growth: growth(12, 30, 2, 5, 3) }, // 깨진 기록: 이번 주가 누적보다 크다
     ]
     for (const over of cases) {
       const r = records(over)
-      expect(ledgerTotals(ledgerFromRecords(r)).balance).toBe(wallet(r))
+      const ledger = ledgerFromRecords(r)
+      expect(ledgerTotals(ledger).balance).toBe(wallet(r))
+      // 맨 위 요약도 장부 값에서 나온다 — 학습 몫은 번 금화를 넘지 않는다
+      const head = ledgerHeadline(ledger)
+      expect(head.learnTotal).toBeLessThanOrEqual(head.earnedTotal)
+      expect(head.earnedTotal).toBeLessThanOrEqual(ledgerTotals(ledger).income)
     }
   })
 
@@ -82,29 +92,45 @@ describe('금화 장부 = 지갑', () => {
   })
 })
 
-describe('부엉이 주문서', () => {
-  it('일 번호만으로 정해지고 하루 한 장이다', () => {
-    expect(owlOrder(TODAY)).toEqual(owlOrder(TODAY))
-    const week = Array.from({ length: 60 }, (_, i) => owlOrder(TODAY + i))
-    expect(new Set(week.map(order => order.english)).size).toBeGreaterThan(10)
-    expect(week.some(order => order.kind === 'souvenir')).toBe(true)
-    for (const order of week) {
+describe('부엉이 주문서 — 사흘짜리 큰 주문', () => {
+  it('사흘 묶음 번호만으로 정해지고, 묶음 안에서는 같은 주문이다', () => {
+    const start = orderWindowStart(TODAY)
+    expect(TODAY - start).toBeGreaterThanOrEqual(0)
+    expect(TODAY - start).toBeLessThan(ORDER_WINDOW)
+    for (let i = 0; i < ORDER_WINDOW; i++) expect(owlOrder(start + i)).toEqual(owlOrder(start))
+    expect(owlOrder(start)).toMatchObject({ day: start, until: start + ORDER_WINDOW - 1, slot: 'main' })
+    expect(orderWindowStart(-1)).toBe(-3)
+    expect([0, 1, 2].map(i => orderDaysLeft(owlOrder(start + i), start + i))).toEqual([3, 2, 1])
+  })
+
+  it('여러 묶음에 걸쳐 고르게 달라지고, 오래 자라는 장미·별방울꽃은 큰 주문에 나오지 않는다', () => {
+    const orders = Array.from({ length: 80 }, (_, i) => owlOrder(TODAY + i * ORDER_WINDOW))
+    expect(new Set(orders.map(order => order.english)).size).toBeGreaterThan(10)
+    expect(orders.some(order => order.kind === 'souvenir')).toBe(true)
+    for (const order of orders) {
       expect(order.english).toMatch(/^[A-Z][A-Za-z ,']+[.?]$/)
       if (order.kind === 'flower') {
+        expect(['daisy', 'tulip', 'sunflower', 'lavender']).toContain(order.seed)
         expect(order.count).toBeGreaterThanOrEqual(1)
         expect(order.count).toBeLessThanOrEqual(3)
-        expect(order.reward).toBe(order.count * flowerSellPrice(order.seed!) + ORDER_BONUS)
+        expect(order.reward).toBe(order.count * flowerSellPrice(order.seed!) + MAIN_ORDER_BONUS)
         if (order.count > 1) expect(order.english).toMatch(/\b(two|three|Two|Three)\b/)
       } else {
-        expect(order.reward).toBe(SOUVENIR_PRICE + ORDER_BONUS)
+        expect(order.reward).toBe(SOUVENIR_PRICE + MAIN_ORDER_BONUS)
       }
     }
   })
 
-  const flowerDay = Array.from({ length: 200 }, (_, i) => TODAY + i).find(day => owlOrder(day).kind === 'flower' && owlOrder(day).count >= 2)!
-  const souvenirDay = Array.from({ length: 200 }, (_, i) => TODAY + i).find(day => owlOrder(day).kind === 'souvenir')!
+  it('보너스 합(큰 주문 + 쉬운 주문)은 사흘에 하루 상한 × 3 을 넘지 않는다(coins.ts 균형 유지)', () => {
+    expect(MAIN_ORDER_BONUS + EASY_ORDER_BONUS).toBeLessThanOrEqual(ORDER_BONUS_PER_DAY_CAP * ORDER_WINDOW)
+    expect(ORDER_BONUS_PER_DAY_CAP).toBe(LEGACY_ORDER_BONUS)
+    expect([orderBonus('main'), orderBonus('easy'), orderBonus(undefined)]).toEqual([MAIN_ORDER_BONUS, EASY_ORDER_BONUS, LEGACY_ORDER_BONUS])
+  })
 
-  it('틀리면 그대로(벌칙 없음), 맞으면 한 번만 납품되고 꽃이 줄고 금화가 는다', () => {
+  const flowerDay = Array.from({ length: 300 }, (_, i) => TODAY + i * ORDER_WINDOW).find(day => owlOrder(day).kind === 'flower' && owlOrder(day).count >= 2)!
+  const souvenirDay = Array.from({ length: 300 }, (_, i) => TODAY + i * ORDER_WINDOW).find(day => owlOrder(day).kind === 'souvenir')!
+
+  it('틀리면 그대로(벌칙 없음), 맞으면 묶음에 한 번만 납품되고 꽃이 줄고 금화가 는다', () => {
     const order = owlOrder(flowerDay)
     const seed = order.seed as SeedId
     const other = SEEDS.find(item => item.id !== seed)!.id
@@ -115,13 +141,18 @@ describe('부엉이 주문서', () => {
     expect(checkOrder(market, EMPTY_GARDEN, trips, order, { seed, count: order.count })).toBe('not-enough')
     expect(deliverOrder(market, vase, trips, order, { seed: other, count: order.count })).toBe(market)
     const done = deliverOrder(market, vase, trips, order, { seed, count: order.count })
-    expect(orderDone(done, flowerDay)).toBe(true)
+    expect(done.orders).toEqual([{ day: order.day, slot: 'main', seed, count: order.count }])
+    // 묶음의 어느 날에도 납품 완료로 보이고, 다음 묶음에는 새 주문이다
+    for (let i = 0; i < ORDER_WINDOW; i++) expect(orderDone(done, order.day + i)).toBe(true)
+    expect(orderDone(done, order.day + ORDER_WINDOW)).toBe(false)
+    expect(orderDone(done, flowerDay, 'easy')).toBe(false)
     expect(flowersLeft(done, vase)[seed]).toBe(3 - order.count)
     expect(marketEarned(done, vase) - marketEarned(market, vase)).toBe(order.reward)
     expect(orderEarned(done, vase)).toBe(order.reward)
     expect(salesEarned(done, vase)).toBe(0)
     expect(checkOrder(done, vase, trips, order, { seed, count: order.count })).toBe('done')
     expect(deliverOrder(done, vase, trips, order, { seed, count: order.count })).toBe(done)
+    expect(orderFromRecord(done.orders![0])?.korean).toBe(order.korean)
   })
 
   it('기념품 주문은 아직 안 판 기념품 하나로 납품하고, 납품한 기념품은 다시 팔 수 없다', () => {
@@ -130,7 +161,7 @@ describe('부엉이 주문서', () => {
     expect(checkOrder({ ...EMPTY_MARKET, soldSouvenirs: [1] }, EMPTY_GARDEN, trips, order, { souvenir: 1 })).toBe('not-enough')
     const done = deliverOrder(EMPTY_MARKET, EMPTY_GARDEN, trips, order, { souvenir: 1 })
     expect(souvenirsLeft(done, trips)).toEqual([])
-    expect(marketEarned(done)).toBe(SOUVENIR_PRICE + ORDER_BONUS)
+    expect(marketEarned(done)).toBe(SOUVENIR_PRICE + MAIN_ORDER_BONUS)
   })
 
   it('판 꽃과 납품 꽃을 합쳐 꽃병보다 많이 세지 않는다', () => {
@@ -140,10 +171,78 @@ describe('부엉이 주문서', () => {
     expect(orderEarned(forged, vase)).toBe(0)
     expect(marketEarned(forged, vase)).toBe(2 * flowerSellPrice('tulip'))
   })
+})
 
-  it('저장값 정리: 하루 한 장 · 아는 꽃 · 1~3송이만', () => {
-    const cleaned = cleanMarket({ orders: [{ day: 5, seed: 'tulip', count: 2 }, { day: 5, seed: 'rose', count: 1 }, { day: 6, seed: 'nope', count: 1 }, { day: 7, seed: 'daisy', count: 9 }, { day: 8, souvenir: 2, count: 1 }, 'x'] })
-    expect(cleaned.orders).toEqual([{ day: 5, seed: 'tulip', count: 2 }, { day: 8, count: 1, souvenir: 2 }])
+describe('부엉이 주문서 — 쉬운 주문', () => {
+  const start = orderWindowStart(TODAY)
+  const none = Object.fromEntries(SEEDS.map(seed => [seed.id, 0])) as Record<SeedId, number>
+
+  it('지금 가진 꽃·기념품으로 바로 채울 수 있는 것만 주문한다', () => {
+    for (let w = 0; w < 40; w++) {
+      const day = start + w * ORDER_WINDOW
+      for (const seed of SEEDS) {
+        const left = { ...none, [seed.id]: 1 }
+        const order = easyOrder(day, left, [])!
+        expect(order).toMatchObject({ slot: 'easy', kind: 'flower', seed: seed.id, count: 1, day })
+        expect(order.reward).toBe(flowerSellPrice(seed.id) + EASY_ORDER_BONUS)
+        const vase: GardenState = { ...EMPTY_GARDEN, vase: [seed.id] }
+        expect(checkOrder(EMPTY_MARKET, vase, trips, order, { seed: seed.id, count: 1 })).toBe('ok')
+      }
+      const many = easyOrder(day, { ...none, rose: 5 }, [])!
+      expect(many.count).toBeGreaterThanOrEqual(1)
+      expect(many.count).toBeLessThanOrEqual(2)
+      expect(easyOrder(day, none, [3])).toMatchObject({ kind: 'souvenir', slot: 'easy' })
+    }
+    expect(easyOrder(start, none, [])).toBeNull()
+  })
+
+  it('결정적이고 묶음 안에서는 같은 주문 · 큰 주문의 꽃과 겹치지 않는 것을 먼저 고른다', () => {
+    const left = { ...none, daisy: 2, tulip: 2, sunflower: 1, lavender: 1, rose: 1, starbell: 1 }
+    for (let w = 0; w < 40; w++) {
+      const day = start + w * ORDER_WINDOW
+      const order = easyOrder(day, left, [1])!
+      expect(easyOrder(day + 2, left, [1])).toEqual(order)
+      const main = owlOrder(day)
+      if (main.kind === 'flower') expect(order.seed).not.toBe(main.seed)
+      else expect(order.kind).toBe('flower')
+    }
+  })
+
+  it('큰 주문과 따로 한 번씩 납품되고, 보너스는 각자 한 번', () => {
+    const vase: GardenState = { ...EMPTY_GARDEN, vase: ['daisy', 'daisy', 'daisy', 'rose'] }
+    const easy = easyOrder(start, flowersLeft(EMPTY_MARKET, vase), [])!
+    const pick = { seed: easy.seed!, count: easy.count }
+    const done = deliverOrder(EMPTY_MARKET, vase, trips, easy, pick)
+    expect(orderDone(done, start, 'easy')).toBe(true)
+    expect(orderDone(done, start, 'main')).toBe(false)
+    expect(checkOrder(done, vase, trips, easy, pick)).toBe('done')
+    expect(orderEarned(done, vase)).toBe(easy.reward)
+  })
+})
+
+describe('부엉이 주문서 — 예전 기록과 저장값', () => {
+  it('예전 하루짜리 기록은 보너스 3 그대로 세고(지갑이 줄지 않는다), 그날이 든 묶음의 큰 주문을 채운 것으로 본다', () => {
+    const vase: GardenState = { ...EMPTY_GARDEN, vase: ['tulip', 'tulip'] }
+    const legacy: MarketState = { ...EMPTY_MARKET, orders: [{ day: TODAY, seed: 'tulip', count: 2 }] }
+    expect(orderEarned(legacy, vase)).toBe(2 * flowerSellPrice('tulip') + LEGACY_ORDER_BONUS)
+    const start = orderWindowStart(TODAY)
+    for (let i = 0; i < ORDER_WINDOW; i++) expect(orderDone(legacy, start + i)).toBe(true)
+    expect(orderDone(legacy, TODAY, 'easy')).toBe(false)
+    expect(checkOrder(legacy, vase, trips, owlOrder(TODAY), { seed: 'tulip', count: 1 })).toBe('done')
+    expect(orderFromRecord(legacy.orders![0])?.korean).toBe('튤립 2송이 주세요.')
+    // 저장 → 다시 읽어도 그대로
+    expect(cleanMarket(JSON.parse(JSON.stringify(legacy))).orders).toEqual(legacy.orders)
+  })
+
+  it('저장값 정리: 예전 기록은 하루 한 장, 새 기록은 묶음·칸마다 한 장 · 아는 꽃 · 1~3송이만', () => {
+    const cleaned = cleanMarket({ orders: [
+      { day: 5, seed: 'tulip', count: 2 }, { day: 5, seed: 'rose', count: 1 }, { day: 6, seed: 'nope', count: 1 }, { day: 7, seed: 'daisy', count: 9 }, { day: 8, souvenir: 2, count: 1 },
+      { day: 10, slot: 'main', seed: 'daisy', count: 3 }, { day: 9, slot: 'main', seed: 'tulip', count: 1 }, { day: 11, slot: 'easy', souvenir: 3, count: 1 }, { day: 9, slot: 'weird', seed: 'daisy', count: 1 }, 'x',
+    ] })
+    expect(cleaned.orders).toEqual([
+      { day: 5, seed: 'tulip', count: 2 }, { day: 8, count: 1, souvenir: 2 },
+      { day: 9, slot: 'main', seed: 'daisy', count: 3 }, { day: 9, slot: 'easy', count: 1, souvenir: 3 },
+    ])
     expect('orders' in cleanMarket({})).toBe(false)
   })
 })
