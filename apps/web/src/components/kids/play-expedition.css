@@ -10,6 +10,8 @@
 .play-trip h3 em { margin-left: 8px; font-style: normal; font-size: 0.9rem; color: #8a6d3b; }
 .play-trip p { margin: 0; }
 .play-trip-map { width: 100%; height: auto; display: block; }
+/* 지나온 길 — 놀이 한 번마다 길의 1/5 씩 칠해진다 */
+.play-trip-walked { transition: stroke-dasharray var(--dur-slow, 600ms) var(--ease, ease); }
 .play-trip-traveller { transition: transform var(--dur-slow, 600ms) var(--ease, ease); }
 .play-trip-traveller > * { animation: play-trip-bob 1.6s ease-in-out infinite; }
 @keyframes play-trip-bob { 50% { translate: 0 -4px; } }
@@ -132,8 +134,9 @@ button.play-postcard-souvenir:focus-visible { outline: 3px solid #2b6cb0; outlin
 .play-isle-spot {
   position: absolute; transform: translate(-50%, -50%); width: clamp(104px, 19%, 144px); min-height: 44px;
   display: grid; justify-items: center; gap: 2px; padding: 6px 6px 8px; border: 3px solid var(--trip-color); border-radius: 16px;
-  background: rgb(255 253 247 / 0.94); color: #2c2418; font: inherit; cursor: pointer; text-align: center;
-  box-shadow: 0 6px 0 color-mix(in srgb, var(--trip-color) 55%, #6b5a3a); transition: transform var(--dur-base, 300ms) var(--ease, ease), box-shadow var(--dur-base, 300ms);
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.97), rgb(255 248 232 / 0.95)); color: #2c2418; font: inherit; cursor: pointer; text-align: center;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.9), inset 0 -3px 0 rgb(58 36 16 / 0.06), 0 6px 0 color-mix(in srgb, var(--trip-color) 55%, #6b5a3a), 0 10px 14px rgb(58 36 16 / 0.14);
+  transition: transform var(--dur-base, 300ms) var(--ease, ease), box-shadow var(--dur-base, 300ms);
 }
 .play-isle-spot strong { font-size: 1rem; color: #2c2418; white-space: nowrap; word-break: keep-all; }
 .play-isle-pic { position: relative; display: block; width: 64px; height: 60px; }
@@ -149,7 +152,7 @@ button.play-postcard-souvenir:focus-visible { outline: 3px solid #2b6cb0; outlin
 .play-isle-spot[data-row='low'] .play-isle-tip { bottom: calc(100% + 8px); }
 .play-isle-spot:is(:hover, :focus-visible) { z-index: 2; }
 .play-isle-spot:is(:hover, :focus-visible) .play-isle-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-.play-isle-art { width: 100%; height: 100%; display: block; }
+.play-isle-art { width: 100%; height: 100%; display: block; overflow: visible; }
 .play-isle-spot:not([data-locked]):not([aria-disabled='true']) .play-isle-art { animation: play-isle-bob 2.4s ease-in-out infinite; }
 @keyframes play-isle-bob { 50% { translate: 0 -3px; } }
 .play-isle-spot:not([aria-disabled='true']):hover { transform: translate(-50%, -54%); }
@@ -285,4 +288,80 @@ li[data-empty] .play-trip-souvenir-pic svg { filter: none; }
   .play-postcard-say:active { transform: none; opacity: 0.85; }
   .play-trip-tent { animation-duration: 6s; }
   .play-trip-skill-bar i { transition: none; }
+}
+/* 점토 입체감 — 그림 안 필터(광택·안쪽 그늘)에 바깥 그림자를 더해 허브 3D 원화와 같은 결로 */
+.play-postcard-souvenir svg[data-clay], .play-trip-hint-pic svg[data-clay] { filter: drop-shadow(0 3px 2px rgb(58 36 16 / 0.22)); }
+.play-trip-souvenir-pic svg[data-clay] { filter: drop-shadow(0 3px 2px rgb(58 36 16 / 0.2)); }
+.play-isle-pic .play-isle-art { filter: drop-shadow(0 3px 2px rgb(58 36 16 / 0.18)); }
+.play-isle-spot[data-locked] .play-isle-art { filter: none; }
+
+/* 배지 — 지도 표지 모서리 메달 · 진열장 배지 판 · 줄마다 메달 */
+.play-badge-art { width: 100%; height: 100%; display: block; overflow: visible; }
+.play-badge-art[data-earned] { filter: drop-shadow(0 3px 2px rgb(58 36 16 / 0.25)); }
+.play-isle-medal { position: absolute; top: -16px; right: -14px; width: 40px; height: 40px; animation: play-badge-glint 3.6s ease-in-out infinite; }
+@keyframes play-badge-glint { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
+.play-isle-got[data-full] { background: #fff0b8; color: #6b4a00; }
+.play-isle-world { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 4px; border-radius: 999px; background: #3a2e1c; color: #fff8ea; font-size: 0.8125rem; font-weight: 800; white-space: nowrap; }
+.play-isle-world svg { width: 26px; height: 26px; }
+.play-trip-badges { display: grid; gap: 8px; padding: 10px; border-radius: 12px; background: linear-gradient(to bottom, #fffdf7, #fbf1dc); box-shadow: inset 0 0 0 2px #efe1c2; }
+.play-trip-badge-world { display: flex; align-items: center; gap: 10px; color: #3a2e1c; }
+.play-trip-badge-world b { color: #2c2418; }
+.play-trip-badge-world small { display: block; font-size: 0.8125rem; color: #5c5040; }
+.play-trip-badge-world .play-trip-badge-pic { width: 52px; height: 52px; }
+.play-trip-badge-world[data-earned] .play-trip-badge-pic { animation: play-badge-glint 3.6s ease-in-out infinite; }
+.play-trip-badge-en { font-family: Lora, serif; font-size: 0.875rem; color: #6a5a42; }
+.play-trip-badge-pic { flex: none; display: block; width: 44px; height: 44px; }
+.play-trip-badges .play-trip-badge-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 0; margin: 0; list-style: none; }
+.play-trip-badges .play-trip-badge-list li { display: grid; justify-items: center; gap: 2px; min-height: 44px; padding: 6px 2px; border: 0; border-radius: 10px; background: #fff; rotate: 0deg; font-size: 0.75rem; color: #4a3a20; text-align: center; word-break: keep-all; }
+.play-trip-badges .play-trip-badge-list li[data-earned] { background: color-mix(in srgb, var(--trip-color) 16%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--trip-color) 55%, #fff); }
+.play-trip-badge-name { font-weight: 800; color: #2c2418; line-height: 1.2; }
+.play-trip-badge-left { color: #6a5a42; }
+.play-trip-shelf-medal { flex: none; display: block; width: 30px; height: 30px; }
+.play-trip-shelf-row[data-full] { box-shadow: inset 0 -2px 0 #a8743c, 0 0 0 3px #f0c040; }
+@media (max-width: 700px) {
+  .play-trip-badges .play-trip-badge-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 엽서 도착 듣기 문제 — 영어 한 문장을 듣고 그림 셋 중 고르기(틀리면 다시) */
+.play-trip-quiz { display: grid; justify-items: center; gap: 10px; padding: 16px; border-radius: 18px; background: linear-gradient(to bottom, #fff8e6, #fff1d0); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--trip-color) 45%, #fff), 0 6px 0 color-mix(in srgb, var(--trip-color) 35%, #e5d4b0); text-align: center; }
+.play-trip-quiz-title { display: grid; gap: 2px; color: #3a2e1c; font-weight: 700; }
+.play-trip-quiz-en { font-family: Lora, serif; font-size: 1.5rem; font-weight: 700; color: #2c2418; }
+.play-trip-quiz-clue { font-family: Lora, serif; font-size: 1.25rem; font-weight: 600; color: #2c2418; padding: 6px 14px; border-radius: 12px; background: #fff; }
+.play-trip-quiz .play-postcard-listen { justify-content: center; margin-top: 0; }
+.play-trip-quiz-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 520px; padding: 0; margin: 0; list-style: none; }
+.play-trip-quiz-option {
+  position: relative; width: 100%; aspect-ratio: 1; min-height: 88px; display: grid; place-items: center; padding: 10px; border-radius: 20px;
+  border: 3px solid var(--trip-color); background: linear-gradient(to bottom, #fff, color-mix(in srgb, var(--trip-color) 12%, #fff)); cursor: pointer;
+  box-shadow: inset 0 2px 0 #fff, 0 6px 0 color-mix(in srgb, var(--trip-color) 55%, #6b5a3a);
+  transition: transform var(--dur-base, 300ms) var(--ease, ease), box-shadow var(--dur-base, 300ms), opacity var(--dur-base, 300ms);
+}
+.play-trip-quiz-option:hover { transform: translateY(-3px); }
+.play-trip-quiz-option:active { transform: translateY(3px); box-shadow: inset 0 2px 0 #fff, 0 3px 0 color-mix(in srgb, var(--trip-color) 55%, #6b5a3a); }
+.play-trip-quiz-option:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 3px; }
+.play-trip-quiz-option[data-missed] { border-style: dashed; opacity: 0.6; box-shadow: none; animation: play-trip-quiz-nope 420ms ease both; }
+@keyframes play-trip-quiz-nope { 25% { translate: -6px 0; } 50% { translate: 6px 0; } 75% { translate: -3px 0; } }
+.play-trip-quiz-pic { display: block; width: 78%; height: 78%; }
+.play-trip-quiz-pic svg { width: 100%; height: 100%; display: block; }
+.play-trip-quiz-mark { position: absolute; right: 8px; top: 8px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: #6a5a42; color: #fff; }
+.play-trip-quiz-feedback { font-size: 0.9375rem; color: #4a3a20; font-weight: 600; }
+.play-trip-quiz-skip { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: #5c5040; font: inherit; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.play-trip-quiz-skip:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+.play-trip-fresh { display: grid; gap: 10px; border-radius: 16px; }
+.play-trip-fresh:focus { outline: none; }
+.play-trip-fresh:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 4px; }
+.play-trip-quiz-right { display: inline-flex; align-items: center; justify-content: center; gap: 6px; justify-self: center; padding: 6px 14px; border-radius: 999px; background: #dff3e4; color: #1f5a32; font-weight: 800; }
+.play-trip-quiz-right span { font-family: Lora, serif; font-weight: 600; }
+.play-trip-newbadge { display: grid; gap: 6px; justify-items: center; }
+.play-trip-newbadge p { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 14px; background: #fff0b8; color: #4a3500; font-weight: 700; animation: play-trip-badge-pop 700ms var(--ease, ease) both; }
+.play-trip-newbadge p b { color: #2c2418; }
+.play-trip-newbadge .play-trip-badge-pic { width: 52px; height: 52px; }
+@keyframes play-trip-badge-pop { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } 60% { transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .play-trip-walked { transition: none; }
+  .play-isle-medal, .play-trip-badge-world[data-earned] .play-trip-badge-pic { animation-duration: 10s; }
+  .play-trip-quiz-option:hover, .play-trip-quiz-option:active { transform: none; }
+  .play-trip-quiz-option[data-missed] { animation: none; }
+  .play-trip-newbadge p { animation: play-trip-newbadge-fade 400ms ease both; }
+  @keyframes play-trip-newbadge-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes play-badge-glint { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
 }

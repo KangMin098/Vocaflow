@@ -1,14 +1,16 @@
 // apps/web/src/components/kids/PlayMuseum.tsx
 'use client'
-// 낱말 박물관: 기억한 낱말로만 채워지는 전시실. 처음 보는 칸은 조명이 비추며 드러나고, 기증 의식에서 그 낱말을
-// 영어 음성(en-US)으로 들려준 뒤 「따라 말해 봐요」를 안내한다(음성을 못 쓰는 기기는 소리·안내를 생략).
+// 낱말 박물관: 기억한 낱말로만 채워지는 전시실. 처음 보는 칸은 조명이 비추며 드러나고, 낱말이 새로 「기억」이 되면
+// 기증 의식에서 관장 부엉이가 그 낱말과 영어 한마디를 들려준 뒤 「따라 말해 봐요」를 안내한다(기기·아이마다 낱말당 한 번,
+// 여럿이면 앞 3개 + 「외 n개」. 음성을 못 쓰는 기기는 소리·안내를 생략).
+// 주제 전시실 10개 뒤에는 분류별 표본실(동물 표본실·장소 표본실…)과 「여러 낱말관」이 이어진다.
 // 진열품 그림: 검토된 낱말 그림 → 색·수 견본 → 분류 아이콘의 「주제 표본」 → 중립 「낱말 카드」 순(MuseumSpecimen).
 // 전시실을 완성하면 관장 부엉이가 영어 한 문장으로 해설하고, 그 전시실 낱말로 듣고 고르는 「관람 투어」(3문항)를 연다.
 // 투어·되짚기는 연습이다 — 성장·숙달에 산입하지 않는다(기록을 쓰지 않는다).
 import { Award, ChevronLeft, ChevronRight, Landmark, Lock, Mic, Route, Volume2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import type { PlayGrowth } from '@/lib/play-content/growth'
-import { balancedColumns, buildMuseum, completedHalls, curatorLine, hallNeighbors, hallSeenId, markSeen, museumPreview, museumQuiz, museumSeenKey, museumTour, newlyCompleted, newlyFilled, openHalls, parseSeen, stripEdges, visibleSlotCount, type MuseumHall, type MuseumHallId, type MuseumSlot, type TourQuestion } from '@/lib/play-content/museum'
+import { balancedColumns, buildMuseum, completedHalls, curatorLine, donatedFromSeenSlots, donationBatch, donationSpeech, hallNeighbors, hallOfWord, hallSeenId, markSeen, museumDonatedKey, museumPreview, museumQuiz, museumSeenKey, museumTour, newlyCompleted, newlyDonated, newlyFilled, openHalls, parseSeen, stripEdges, visibleSlotCount, WING_ROW, type MuseumHall, type MuseumHallId, type MuseumSlot, type TourQuestion } from '@/lib/play-content/museum'
 import { specimenCaption } from '@/lib/play-content/museum-specimen'
 import { PLAY_WORDS } from '@/lib/play-content/words'
 import { canSpeakEnglish, speakEnglish, subscribeVoices } from '@/lib/play-content/speak'
@@ -19,14 +21,24 @@ import './play-museum.css'
 
 /** 새로 기증한 낱말 띠에 한 번에 보이는 카드 수(첫 연결 때 수십 개가 한꺼번에 쏟아지지 않게) */
 const FRESH_STRIP = 12
-/** 새 낱말관 줄 단위: 세로 4열·가로 6열 모두 나누어떨어지는 수 */
-const WING_ROW = 12
+/** 이 칸 수 이하인 표본실은 줄을 접지 않고 다 보인다(작은 방은 빈 받침대가 몇 개 남았는지 한눈에) */
+const WING_SHOW_ALL = 24
 
 function readSeen(childId: string): string[] {
   try { return parseSeen(window.localStorage.getItem(museumSeenKey(childId))) } catch { return [] }
 }
 function writeSeen(childId: string, seen: string[]) {
   try { window.localStorage.setItem(museumSeenKey(childId), JSON.stringify(seen)) } catch { /* 저장 불가: 다음에 다시 비춘다 */ }
+}
+/** 기증 의식을 본 낱말. 기록이 아직 없으면(이 기능 이전 기기) null — 예전 본 칸 기록에서 출발한다. */
+function readDonated(childId: string): string[] | null {
+  try {
+    const raw = window.localStorage.getItem(museumDonatedKey(childId))
+    return raw === null ? null : parseSeen(raw)
+  } catch { return [] }
+}
+function writeDonated(childId: string, words: string[]) {
+  try { window.localStorage.setItem(museumDonatedKey(childId), JSON.stringify(words)) } catch { /* 저장 불가: 다음에 다시 의식을 연다 */ }
 }
 const useCanSpeak = () => useSyncExternalStore(subscribeVoices, canSpeakEnglish, () => false)
 const reducedMotion = () => { try { return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false } catch { return false } }
@@ -86,32 +98,44 @@ function ExhibitCard({ slot, index }: { slot: MuseumSlot; index: number }) {
 }
 
 /**
- * 기증 의식: 새로 채운 칸의 낱말을 하나씩 받침대에 올리며 영어로 들려준다. 음성을 쓸 수 있으면 「따라 말해 봐요」 안내와
- * 「다시 듣기」를 보이고, 없으면 소리·안내 없이 낱말만 보인다. 따라 말하기는 녹음·채점하지 않는다(성장에 넣지 않는다).
+ * 기증 의식: 낱말이 새로 「기억」이 되어 박물관에 들어오면 관장 부엉이가 그 낱말과 영어 한마디를 들려준다(en-US 한 문장).
+ * 한꺼번에 많이 들어오면 앞 3개만 받침대에 올리고 나머지는 「외 n개」로 알린다. 받침대를 누르면 그 낱말을 다시 듣는다.
+ * 음성을 쓸 수 있으면 「따라 말해 봐요」와 「다시 듣기」를 보이고, 없으면 글로만. 따라 말하기는 녹음·채점하지 않는다.
  */
-function DonationRitual({ slots, canSpeak, counted, onDone }: { slots: MuseumSlot[]; canSpeak: boolean; counted: boolean; onDone: () => void }) {
-  const [at, setAt] = useState(0)
-  const slot = slots[Math.min(at, slots.length - 1)]
-  const word = slot?.word
-  useEffect(() => { if (canSpeak && word) speakEnglish(word) }, [canSpeak, word])
-  if (!slot) return null
-  const caption = specimenCaption(slot.word)
-  const last = at >= slots.length - 1
-  return <div className="play-museum-ritual" role="region" aria-label="새 낱말 기증">
+function DonationCeremony({ words, canSpeak, counted, say, onDone }: { words: string[]; canSpeak: boolean; counted: boolean; say: (word: string) => void; onDone: () => void }) {
+  const speech = donationSpeech(words)
+  const en = speech?.en ?? ''
+  // 묶음이 바뀔 때만 말한다(다시 그려도 되풀이하지 않는다)
+  useEffect(() => { if (canSpeak && en) speakEnglish(en) }, [canSpeak, en])
+  if (!speech) return null
+  const { shown, more } = donationBatch(words)
+  return <div className="play-museum-ritual" role="region" aria-label="새 낱말 기증" data-count={shown.length}>
     <span className="play-museum-ritual-spot" aria-hidden="true" />
-    <p className="play-museum-ritual-title break-keep">{counted ? '새 받침대에 불이 켜졌어요' : '새 진열품 기증'} <small>{at + 1}/{slots.length}</small></p>
-    <div className="play-museum-ritual-stage" key={slot.id}>
-      <span className="play-museum-ritual-art"><SpecimenArt word={slot.word} size={96} /></span>
-      <span className="play-museum-ritual-plinth" aria-hidden="true" />
+    <p className="play-museum-ritual-title break-keep">{counted ? '새 받침대에 불이 켜졌어요' : '새 진열품 기증'} <small>낱말 {words.length}개</small></p>
+    <div className="play-museum-ritual-curator">
+      <MuseumOwl size={72} talking />
+      <p className="play-museum-ritual-bubble"><b className="break-keep">관장 부엉이</b><strong lang="en">{speech.en}</strong><small className="break-keep">{speech.ko}</small></p>
     </div>
-    <p className="play-museum-ritual-word"><strong lang="en">{slot.word}</strong>{caption && <small className="break-keep">{caption}</small>}</p>
-    {canSpeak && <p className="play-museum-ritual-say break-keep" role="status"><Mic size={20} aria-hidden="true" /> 따라 말해 봐요: <b lang="en">{slot.word}</b></p>}
+    <ul className="play-museum-ritual-gifts">
+      {shown.map((word, index) => {
+        const caption = specimenCaption(word)
+        const body = <>
+          <span className="play-museum-ritual-art"><SpecimenArt word={word} size={88} /></span>
+          <span className="play-museum-ritual-plinth" aria-hidden="true" />
+          <span className="play-museum-ritual-word"><strong lang="en">{word}</strong>{caption && <small className="break-keep">{caption}</small>}</span>
+        </>
+        return <li key={word} className="play-museum-ritual-gift" style={{ animationDelay: `${index * 180}ms` }}>
+          {canSpeak || PLAY_WORDS[word]?.audio
+            ? <button type="button" aria-label={`${word}${caption ? ` ${caption}` : ''} 듣기`} onClick={() => say(word)}>{body}</button>
+            : <span>{body}</span>}
+        </li>
+      })}
+    </ul>
+    {more > 0 && <p className="play-museum-ritual-more break-keep">외 {more}개 낱말도 전시실에 놓였어요</p>}
+    {canSpeak && <p className="play-museum-ritual-say break-keep" role="status"><Mic size={20} aria-hidden="true" /> 따라 말해 봐요: <b lang="en">{shown.join(', ')}</b></p>}
     <div className="play-museum-ritual-actions">
-      {canSpeak && <button type="button" className="break-keep" onClick={() => speakEnglish(slot.word)}><Volume2 size={20} aria-hidden="true" /> 다시 듣기</button>}
-      {last
-        ? <button type="button" className="break-keep" data-primary onClick={onDone}>전시실 둘러보기</button>
-        : <button type="button" className="break-keep" data-primary onClick={() => { setAt(value => value + 1); sfx('tap') }}>다음 낱말 <ChevronRight size={20} aria-hidden="true" /></button>}
-      {!last && <button type="button" className="break-keep" onClick={onDone}>그만 보기</button>}
+      {canSpeak && <button type="button" className="break-keep" onClick={() => speakEnglish(speech.en)}><Volume2 size={20} aria-hidden="true" /> 다시 듣기</button>}
+      <button type="button" className="break-keep" data-primary onClick={onDone}>전시실 둘러보기</button>
     </div>
   </div>
 }
@@ -195,15 +219,18 @@ function CuratorDesk({ hall, canSpeak, tourReady, onTour }: { hall: MuseumHall; 
   </div>
 }
 
-/** 진열 열 수: 세로(패드)는 최대 4열, 가로는 최대 6열에서 마지막 줄이 비지 않는 수. 새 낱말관은 4·6열 고정. */
+/**
+ * 진열 열 수: 세로(패드)는 최대 4열, 가로는 최대 6열에서 마지막 줄이 비지 않는 수.
+ * 큰 표본실(24칸 넘게)은 4·6열 고정에 채운 칸 + 다음 줄까지만, 작은 표본실은 주제 전시실처럼 다 보인다.
+ */
 function hallColumns(hall: MuseumHall): { cols: number; wide: number; visible: number } {
-  if (hall.kind === 'wing') return { cols: 4, wide: 6, visible: visibleSlotCount(hall, WING_ROW) }
+  if (hall.kind === 'wing' && hall.slots.length > WING_SHOW_ALL) return { cols: 4, wide: 6, visible: visibleSlotCount(hall, WING_ROW) }
   const n = hall.slots.length
   return { cols: balancedColumns(n, 4), wide: balancedColumns(n, 6), visible: n }
 }
 
-/** 새 낱말관 장식 차례(4가지 방을 돌려 쓴다) */
-const wingTheme = (hall: MuseumHall) => hall.kind === 'wing' ? String((Number(hall.id.slice('wing-'.length)) - 1) % 4) : undefined
+/** 표본실 장식 차례(4가지 방을 표본실 차례대로 돌려 쓴다) */
+const wingTheme = (halls: readonly MuseumHall[], hall: MuseumHall) => hall.kind === 'wing' ? String(halls.filter(item => item.kind === 'wing').findIndex(item => item.id === hall.id) % 4) : undefined
 
 /** knownWords: 실제 기억 기록의 낱말 목록이 있을 때만 넘긴다. 없으면 기억한 낱말 수로 채운다. */
 export function PlayMuseum({ growth, childId, knownWords = null }: { growth: PlayGrowth; childId?: string; knownWords?: readonly string[] | null }) {
@@ -211,6 +238,7 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
   const [hall, setHall] = useState<MuseumHallId>('animal')
   const [reveal, setReveal] = useState<string[]>([])
   const [ritual, setRitual] = useState(false)
+  const [gifts, setGifts] = useState<string[]>([])
   const [ceremony, setCeremony] = useState<MuseumHallId[]>([])
   const [pick, setPick] = useState<string | null>(null)
   const [tour, setTour] = useState<MuseumHallId | null>(null)
@@ -231,15 +259,23 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
     const seen = readSeen(childId)
     const fresh = newlyFilled(museum, seen)
     const done = newlyCompleted(museum, seen)
-    if (!fresh.length && !done.length) return
+    // 낱말 방식: 새로 「기억」이 된 낱말(이 기기에서 처음)만 기증 의식에. 문턱 방식: 새로 켠 주제 칸의 낱말을 그대로 보인다.
+    const donated = museum.mode === 'words' ? readDonated(childId) ?? donatedFromSeenSlots(museum, seen) : []
+    const freshSet = new Set(fresh)
+    const arrived = museum.mode === 'words'
+      ? newlyDonated(museum, donated)
+      : museum.halls.flatMap(item => item.slots.filter(slot => freshSet.has(slot.id) && slot.word).map(slot => slot.word))
+    if (!fresh.length && !done.length && !arrived.length) return
     setReveal(fresh)
-    setRitual(fresh.length > 0)
+    setGifts(arrived)
+    setRitual(arrived.length > 0)
     setCeremony(done)
-    const first = done[0] ?? museum.halls.find(item => item.slots.some(slot => fresh.includes(slot.id)))?.id
+    const first = done[0] ?? (arrived[0] ? hallOfWord(arrived[0]) : null) ?? museum.halls.find(item => item.slots.some(slot => freshSet.has(slot.id)))?.id
     if (first) setHall(first)
-    sfx('chime')
+    sfx(arrived.length ? 'gift' : 'chime')
     const sizes = new Map(museum.halls.map(item => [item.id, item.slots.length]))
     writeSeen(childId, markSeen(seen, [...fresh, ...done.map(id => hallSeenId(id, sizes.get(id)))]))
+    if (museum.mode === 'words' && arrived.length) writeDonated(childId, markSeen(donated, arrived))
   }, [childId, museum])
   useEffect(() => {
     // 고른 전시실 칩이 한 줄 띠 밖에 있으면 보이는 곳으로(세로 스크롤은 건드리지 않는다)
@@ -261,8 +297,7 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
     return () => observer.disconnect()
   }, [measure, museum, childId])
   const freshSlots = museum.halls.flatMap(item => item.slots.filter(slot => reveal.includes(slot.id)))
-  const ritualSlots = freshSlots.filter(slot => slot.word)
-  const ritualOn = ritual && ritualSlots.length > 0
+  const ritualOn = ritual && gifts.length > 0
   const crowned = ritualOn ? undefined : museum.halls.find(item => item.id === ceremony[0])
   useEffect(() => {
     // 전시실 완성 의식: 관장 부엉이가 영어 한 문장으로 해설한다(음성을 못 쓰는 기기는 글로만)
@@ -297,7 +332,7 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
     <div className="play-museum-meter" role="progressbar" aria-label="기증한 낱말" aria-valuemin={0} aria-valuemax={museum.total} aria-valuenow={museum.donated}>
       <span style={{ width: `${(museum.donated / museum.total) * 100}%` }} />
     </div>
-    {ritualOn && <DonationRitual slots={ritualSlots} canSpeak={canSpeak} counted={museum.mode === 'count'} onDone={() => setRitual(false)} />}
+    {ritualOn && <DonationCeremony words={gifts} canSpeak={canSpeak} counted={museum.mode === 'count'} say={say} onDone={() => setRitual(false)} />}
     {!ritualOn && freshSlots.length > 0 && <div className="play-museum-fresh">
       <strong className="break-keep">오늘 새로 기증 {freshSlots.length > FRESH_STRIP && <small>{freshSlots.length}개 중 {FRESH_STRIP}개</small>}</strong>
       <ul>{freshSlots.slice(0, FRESH_STRIP).map((slot, index) => <ExhibitCard key={slot.id} slot={slot} index={index} />)}</ul>
@@ -325,7 +360,7 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
       </div>
       {edges.end && <button type="button" className="play-museum-more" data-dir="end" aria-label="전시실 칩 더 보기" onClick={() => scrollStrip(1)}><ChevronRight size={24} aria-hidden="true" /></button>}
     </div>
-    <div className="play-museum-hall" data-hall={current.id} data-kind={current.kind} data-wing={wingTheme(current)} role="tabpanel" aria-label={current.name}>
+    <div className="play-museum-hall" data-hall={current.id} data-kind={current.kind} data-wing={wingTheme(museum.halls, current)} role="tabpanel" aria-label={current.name}>
       <div className="play-museum-wall" aria-hidden="true" />
       <div className="play-museum-lights" aria-hidden="true"><i /><i /><i /></div>
       <div className="play-museum-floor" aria-hidden="true" />
@@ -342,7 +377,9 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
       {touring
         ? <MuseumTour key={current.id} hall={current} questions={questions} say={say} onClose={() => setTour(null)} />
         : <CuratorDesk hall={current} canSpeak={canSpeak} tourReady={tourReady} onTour={() => { setTour(current.id); setPick(null) }} />}
-      {!current.complete && current.kind === 'wing' && <p className="play-museum-hint break-keep">다른 놀이에서 만난 새 낱말을 기억하면 여기에 진열돼요. 그림이 없는 낱말은 무리 표시(주제 표본)나 낱말 카드로 놓여요.</p>}
+      {!current.complete && current.kind === 'wing' && <p className="play-museum-hint break-keep">{current.id === 'wing-misc'
+        ? '다른 놀이에서 만난 낱말 중 표본실 분류에 없는 낱말을 기억하면 여기에 진열돼요. 그림이 없는 낱말은 낱말 카드나 색·수 견본으로 놓여요.'
+        : `다른 놀이에서 만난 ${current.name.replace(/ 표본실$/, '')} 낱말을 기억하면 여기에 진열돼요. 이 표본실 받침대는 모두 ${current.slots.length}개예요.`}</p>}
       {museum.mode === 'count' && <p className="play-museum-hint break-keep">켜진 진열장 수는 기억한 낱말 수예요. 진열장의 낱말은 이 전시실에서 배울 낱말이에요 — 눌러서 들어 봐요.</p>}
       {(route.prev || route.next) && <nav className="play-museum-route" aria-label="전시실 이동">
         {route.prev && <button type="button" className="break-keep" data-dir="prev" onClick={() => go(route.prev!.id)}><ChevronLeft size={22} aria-hidden="true" /> {route.prev.name}</button>}

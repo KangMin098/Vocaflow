@@ -31,24 +31,52 @@ const seedLastWeek = () => localStorage.setItem('everyen-play-event-weeks:kid-1'
 const buttons = () => [...host.querySelectorAll('button')]
 const byLabel = (label: string) => buttons().find(button => button.getAttribute('aria-label') === label)
 
-it('단 카드에 보상 이름과 금화가 보이고, 이번 주 단을 받으면 시즌 해 · 주 키로 남는다', () => {
+/** 영어 음성 대역 — 들려준 말을 모은다 */
+const spoken: string[] = []
+beforeEach(() => {
+  spoken.length = 0
+  Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { cancel() {}, speak(say: { text: string }) { spoken.push(say.text) }, getVoices: () => [] } })
+  Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable: true, value: class { text: string; lang = ''; rate = 1; constructor(text: string) { this.text = text } } })
+})
+
+it('단 카드에 보상 이름이 보이고, 2주부터 1단 스티커를 받으면 스티커 기록에만 남고 영어 이름을 들려준다', () => {
   seedLastWeek()
   act(() => { root.render(<SeasonQuest growth={growth} childId="kid-1" now={NOW} />) })
   const text = host.textContent ?? ''
   expect(text).toContain('겨울 눈꽃 모험')
   expect(text).toContain('7주째')
-  expect(text).toContain('금화 2')
   expect(text).toContain('눈꽃 도장')
   expect(text).toContain('보너스 단 · 금화 5')
+  expect(text).toContain('스티커 0/12')
   // 지난 주(6주)에 닿고 안 받은 단 안내
   expect(text).toContain('지난 주에 받을 보상이 5개 기다려요')
-  const take = byLabel('이번 주 1단 금화 2 받기')
+  // 6주 1·3단이 눈송이·눈구름을 먼저 잡고, 이번 주 1단은 그다음 소나무
+  const take = byLabel('이번 주 1단 소나무 스티커 받기')
   expect(take).toBeTruthy()
   act(() => { take!.click() })
-  expect(JSON.parse(localStorage.getItem('everyen-play-events:kid-1') ?? '[]')).toContain('track:winter:2026:w7:1')
-  expect(byLabel('이번 주 1단 금화 2 받기')).toBeUndefined()
+  expect(JSON.parse(localStorage.getItem('everyen-play-season-stickers:kid-1') ?? '[]')).toEqual(['sticker:winter:2026:w7:1:2'])
+  // 금화 기록(track 키)은 만들지 않는다 — 그 단 금화는 없다
+  expect(JSON.parse(localStorage.getItem('everyen-play-events:kid-1') ?? '[]')).not.toContain('track:winter:2026:w7:1')
+  expect(byLabel('이번 주 1단 소나무 스티커 받기')).toBeUndefined()
+  expect(spoken).toEqual(['pine tree'])
+  expect(host.textContent).toContain('스티커 1/12')
+  // 앨범에서 누르면 다시 들려준다
+  act(() => { byLabel('pine tree, 소나무 스티커 — 영어로 듣기')!.click() })
+  expect(spoken).toEqual(['pine tree', 'pine tree'])
   // 주 기록이 기기에 남는다
   expect(Object.keys(JSON.parse(localStorage.getItem('everyen-play-event-weeks:kid-1') ?? '{}'))).toContain(String(THIS - 7))
+})
+
+it('칭호 띠와 액자는 계절 무늬로 그린다 — 교환소 미리 보기도 같은 모양', () => {
+  localStorage.setItem('everyen-play-stamp-shop:kid-1', JSON.stringify(['shop:winter:2026:title', 'shop:winter:2026:frame']))
+  act(() => { root.render(<SeasonQuest growth={growth} childId="kid-1" now={NOW} />) })
+  const ribbon = host.querySelector('.play-st-title-ribbon')!
+  expect(ribbon.textContent).toContain('눈꽃 모험가')
+  expect(ribbon.querySelector('svg')).toBeTruthy()
+  expect(ribbon.querySelectorAll('.play-st-dot').length).toBeGreaterThan(0)
+  expect(host.querySelectorAll('.play-st-frame-corners svg')).toHaveLength(4)
+  expect(host.querySelector('.play-st-shop-items [data-slot="title"] .play-st-ribbon-swatch svg')).toBeTruthy()
+  expect(host.querySelectorAll('.play-st-shop-items [data-slot="frame"] .play-st-frame-swatch .play-st-dot')).toHaveLength(4)
 })
 
 it('지난 주를 고르면 그 주 단을 받을 수 있다(소멸 없음)', () => {
@@ -64,16 +92,25 @@ it('지난 주를 고르면 그 주 단을 받을 수 있다(소멸 없음)', ()
   expect(JSON.parse(localStorage.getItem('everyen-play-events:kid-1') ?? '[]')).toContain('track:winter:2026:w6:5')
 })
 
-it('시즌 영어 미션: 듣고 그림을 고르면 다음 낱말로 넘어간다', () => {
+it('시즌 영어 미션: 7주째 낱말(주마다 바뀜)을 듣고 그림을 고르면 다음 낱말로 넘어간다 · 기록이 없으면 기억 상태를 꾸미지 않는다', () => {
   act(() => { root.render(<SeasonQuest growth={growth} childId="kid-1" now={NOW} />) })
+  expect(host.textContent).toContain('7주째 시즌 낱말')
+  expect(host.textContent).not.toContain('기억해요')
   const start = buttons().find(button => button.textContent?.includes('듣고 시작하기'))
   act(() => { start!.click() })
   expect(host.textContent).toContain('1 / 3')
-  const wrong = byLabel('차가운')
+  const wrong = byLabel('신발')
   act(() => { wrong!.click() })
   expect(host.textContent).toContain('다시 들어 볼까요')
-  act(() => { byLabel('별')!.click() })
+  act(() => { byLabel('달')!.click() })
   expect(host.textContent).toContain('2 / 3')
+})
+
+it('시즌 영어 미션: 실제 낱말 기록(knownWords)이 있으면 그 기록으로만 「기억해요」를 보인다', () => {
+  act(() => { root.render(<SeasonQuest growth={{ ...growth, knownWords: ['moon', 'cat'] }} childId="kid-1" now={NOW} />) })
+  expect(host.textContent).toContain('기억해요 1/3')
+  const items = [...host.querySelectorAll('.play-st-words-record li')]
+  expect(items.map(item => item.hasAttribute('data-known'))).toEqual([true, false, false])
 })
 
 it('지난 주 논 날 기록이 없으면 놀았던 하루만 인정한다 — 날 단은 꾸며 열지 않는다', () => {

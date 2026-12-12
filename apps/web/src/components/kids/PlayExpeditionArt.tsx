@@ -1,10 +1,44 @@
 // apps/web/src/components/kids/PlayExpeditionArt.tsx
-// 탐험 그림(자체 제작 평면 벡터): 기념품 30종 · 엽서 장소 풍경 · 엽서 소품 · 동료 기분 표시.
+// 탐험 그림(자체 제작 벡터): 기념품 30종 · 장소 표지 · 배지 · 엽서 장소 풍경 · 엽서 소품 · 동료 기분 표시.
 // 기념품은 48×48 칸에 굵은 바깥선(2) + 채움 + 흰 디테일 한두 줄 — 처음 기념품 6종과 같은 그림체.
-// 아직 못 찾은 기념품은 같은 모양의 회색 실루엣(디테일은 흰 선, 글자는 숨긴다).
+// 허브의 3D 점토 원화와 어울리게 「점토 입체감」 필터(위·왼쪽 가장자리 광택 + 아래·오른쪽 안쪽 그늘)를 그림마다 안에 정의해 입힌다
+// (원화를 새로 만들지 않고 몇 줄 SVG 필터만 — 파일이 커지지 않는다. 그림마다 혼자 서므로 다른 화면에 옮겨도 그대로 보인다).
+// 아직 못 찾은 기념품은 같은 모양의 회색 실루엣(디테일은 흰 선, 글자는 숨긴다) — 실루엣은 입체감 없이 납작하게 둔다.
 
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import type { PlaceId, ShotMood, ShotProp, ShotTime } from '@/lib/play-content/expedition'
+
+/** 그림마다 겹치지 않는 SVG id(useId 의 콜론은 url(#…) 참조에서 빼 둔다) */
+function useSvgId(prefix: string): string {
+  return `${prefix}-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+}
+
+/**
+ * 점토 입체감 필터 — 흐린 알파를 높이 지도로 삼아 왼쪽 위 빛의 광택(평평한 안쪽은 거의 그대로)과
+ * 아래·오른쪽 가장자리 안쪽 그늘을 더한다. 모양 밖으로는 번지지 않는다(바깥 그림자는 CSS drop-shadow 가 맡는다).
+ */
+export function ClayFilter({ id, soft = 1.6 }: { id: string; soft?: number }) {
+  return <filter id={id} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation={soft} result="soft" />
+    <feSpecularLighting in="soft" surfaceScale={3} specularConstant={0.8} specularExponent={22} lightingColor="#ffffff" result="shine">
+      <feDistantLight azimuth={225} elevation={40} />
+    </feSpecularLighting>
+    <feComposite in="shine" in2="SourceAlpha" operator="in" result="shineIn" />
+    <feOffset in="soft" dx={-soft * 0.8} dy={-soft} result="lift" />
+    <feComposite in="SourceAlpha" in2="lift" operator="out" result="underEdge" />
+    <feFlood floodColor="#3a2410" floodOpacity="0.24" />
+    <feComposite in2="underEdge" operator="in" result="under" />
+    <feMerge result="lit"><feMergeNode in="SourceGraphic" /><feMergeNode in="under" /></feMerge>
+    <feComposite in="lit" in2="shineIn" operator="arithmetic" k1={0} k2={1} k3={0.6} k4={0} />
+  </filter>
+}
+
+/** 점토 입체감을 입힌 묶음 — 필터 정의와 적용을 한 SVG 안에 둔다 */
+function Clay({ children, soft, off }: { children: ReactNode; soft?: number; off?: boolean }) {
+  const id = useSvgId('clay')
+  if (off) return <>{children}</>
+  return <><defs><ClayFilter id={id} soft={soft} /></defs><g filter={`url(#${id})`}>{children}</g></>
+}
 
 type Paint = { f: (color: string) => string; d: (color: string) => string; ink: string | undefined }
 
@@ -52,7 +86,7 @@ export function SouvenirArt({ id, found = true }: { id: string; found?: boolean 
   const ink = found ? undefined : '#cfc6b6'
   const paint: Paint = { f: color => ink ?? color, d: color => (ink ? '#fff' : color), ink }
   const body = (SOUVENIR_BODIES[id] ?? SOUVENIR_BODIES['star-piece'])(paint)
-  return <svg viewBox="0 0 48 48" className="play-souvenir-art" aria-hidden="true" focusable="false">{body}</svg>
+  return <svg viewBox="0 0 48 48" className="play-souvenir-art" data-clay={found || undefined} aria-hidden="true" focusable="false"><Clay off={!found}>{body}</Clay></svg>
 }
 
 /** 기념품 그림이 있는 id 목록(테스트·누락 확인용) */
@@ -88,7 +122,7 @@ export function ShotPropArt({ prop }: { prop: ShotProp }) {
     flag: <><path d="M10 38 V4" stroke="#6b4520" strokeWidth="2.6" strokeLinecap="round" /><path d="M11 5 L34 11 L11 18 Z" fill="#d64545" stroke="#9c2f2f" strokeWidth="2" strokeLinejoin="round" /></>,
     balloon: <><ellipse cx="20" cy="14" rx="11" ry="13" fill="#ff8f6b" stroke="#c4553a" strokeWidth="2" /><path d="M15 8 C16 6 18 5 20 5" stroke="#fff" strokeWidth="2" strokeLinecap="round" fill="none" /><path d="M20 27 C16 32 24 34 20 40" stroke="#7d7466" strokeWidth="1.6" fill="none" /></>,
   }[prop]
-  return <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">{body}</svg>
+  return <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><Clay soft={1.3}>{body}</Clay></svg>
 }
 
 /** 동료 기분 표시 — 머리 위 작은 기호(반짝·음표·하트·졸음·미소) */
@@ -100,5 +134,43 @@ export function ShotMoodArt({ mood }: { mood: ShotMood }) {
     sleepy: <><text x="8" y="30" fontSize="16" fontWeight="800" fill="#5b6fe0" stroke="#fff" strokeWidth="0.6">z</text><text x="20" y="20" fontSize="12" fontWeight="800" fill="#5b6fe0" stroke="#fff" strokeWidth="0.6">z</text></>,
     heart: <path d="M20 34 C8 26 4 18 8 12 C12 6 18 8 20 13 C22 8 28 6 32 12 C36 18 32 26 20 34 Z" fill="#ff6b8a" stroke="#c4334f" strokeWidth="2" strokeLinejoin="round" />,
   }[mood]
-  return <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">{body}</svg>
+  return <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><Clay soft={1.3}>{body}</Clay></svg>
+}
+
+/** 장소 표지(섬 지도·앨범·엽서 사진) — 점토 입체감 + 바닥 그림자. 잠긴 곳은 회색으로 받아 그대로 그린다. */
+export function PlaceLandmark({ place, color, flat }: { place: PlaceId; color: string; flat?: boolean }) {
+  const body = {
+    'word-forest': <><rect x="28" y="40" width="8" height="16" rx="2" fill="#8a5a2b" /><circle cx="18" cy="38" r="11" fill={color} opacity="0.8" /><circle cx="46" cy="38" r="11" fill={color} opacity="0.8" /><circle cx="32" cy="26" r="18" fill={color} /><text x="32" y="31" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">ABC</text></>,
+    'sound-beach': <><path d="M4 46 Q 18 36 32 46 T 60 46 V 58 H 4 Z" fill={color} /><path d="M18 40 Q 32 8 46 40 Z" fill="#ffd9b8" stroke="#d99a6c" strokeWidth="2" /><path d="M24 40 L32 18 M32 40 V18 M40 40 L32 18" stroke="#d99a6c" strokeWidth="2" /></>,
+    'story-castle': <><rect x="12" y="24" width="40" height="32" fill={color} /><rect x="8" y="14" width="12" height="16" fill={color} /><rect x="44" y="14" width="12" height="16" fill={color} /><path d="M8 14 L14 4 L20 14 Z M44 14 L50 4 L56 14 Z" fill="#ff8fa3" /><path d="M26 56 V42 a6 6 0 0 1 12 0 V56 Z" fill="#5a3d8a" /></>,
+    'letter-mountain': <><path d="M2 56 L24 12 L38 36 L46 24 L62 56 Z" fill={color} /><path d="M18 24 L24 12 L30 24 Z" fill="#fff" /><text x="32" y="50" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">A b</text></>,
+    'star-sky': <><circle cx="32" cy="32" r="24" fill={color} /><path d="M32 14 l5 11 12 1 -9 8 3 12 -11 -7 -11 7 3 -12 -9 -8 12 -1 Z" fill="#ffe27a" /><circle cx="14" cy="16" r="2" fill="#fff" /><circle cx="50" cy="48" r="2" fill="#fff" /></>,
+    'song-village': <><path d="M8 34 L22 20 L36 34 Z" fill="#c4553a" /><rect x="12" y="34" width="20" height="20" fill="#fff1e0" /><path d="M30 30 L44 16 L58 30 Z" fill={color} /><rect x="34" y="30" width="20" height="24" fill="#fff1e0" /><path d="M42 6 v12 a4 4 0 1 1 -2 -3" stroke="#3a2e1c" strokeWidth="2.5" fill="none" /></>,
+  }[place]
+  return <svg viewBox="0 0 64 60" className="play-isle-art" aria-hidden="true" focusable="false">
+    <ellipse cx="32" cy="57.5" rx="24" ry="2.5" fill="#3a2410" opacity="0.14" />
+    <Clay soft={2} off={flat}>{body}</Clay>
+  </svg>
+}
+
+/** 배지 메달 — 곳 배지(그 곳 색 + 별)와 세계 탐험가(무지개 테 + 지구). 못 받은 배지는 회색 실루엣. */
+export function BadgeArt({ kind, color = '#f0b429', earned = true }: { kind: PlaceId | 'world'; color?: string; earned?: boolean }) {
+  const grad = useSvgId('badge')
+  const ink = earned ? undefined : '#cfc6b6'
+  const world = kind === 'world'
+  const face = ink ?? `url(#${grad})`
+  const medal = <>
+    <path d="M15 27 L9 45 L15 41.5 L19 46 L24 30 Z" fill={ink ?? (world ? '#5b6fe0' : '#d64545')} />
+    <path d="M33 27 L39 45 L33 41.5 L29 46 L24 30 Z" fill={ink ?? (world ? '#4fb3e8' : '#b83a3a')} />
+    {world && earned && <circle cx="24" cy="20" r="17" fill="none" stroke="#ff8fa3" strokeWidth="2" />}
+    {world && earned && <circle cx="24" cy="20" r="15.4" fill="none" stroke="#ffd84d" strokeWidth="1.6" />}
+    <circle cx="24" cy="20" r={world ? 14 : 16} fill={face} stroke={ink ?? '#b7791f'} strokeWidth="2" />
+    {world
+      ? <><circle cx="24" cy="20" r="9" fill={ink ? '#fff' : '#7fc4ef'} opacity={ink ? 0.6 : 1} /><path d="M18 16 q4 -2 6 1 q2 3 -2 5 q-3 1 -4 -2 Z M26 22 q3 -1 5 1 q-1 4 -4 4 Z" fill={ink ? '#cfc6b6' : '#5fbf7a'} /><path d="M15 20 H33 M24 11 V29" stroke="#fff" strokeWidth="1" opacity="0.7" /></>
+      : <><circle cx="24" cy="20" r="11.5" fill="none" stroke="#fff" strokeWidth="1.4" strokeDasharray="2 2.4" opacity="0.8" /><path d="M24 11 l2.9 6 6.6 .8 -4.9 4.5 1.3 6.5 -5.9 -3.3 -5.9 3.3 1.3 -6.5 -4.9 -4.5 6.6 -.8 Z" fill={ink ? '#fff' : '#fff6c8'} stroke={ink ? 'none' : '#d4a017'} strokeWidth="1" strokeLinejoin="round" /></>}
+  </>
+  return <svg viewBox="0 0 48 48" className="play-badge-art" data-earned={earned || undefined} aria-hidden="true" focusable="false">
+    {earned && <defs><radialGradient id={grad} cx="35%" cy="30%" r="75%"><stop offset="0" stopColor="#ffffff" stopOpacity="0.9" /><stop offset="0.35" stopColor={world ? '#ffe27a' : color} /><stop offset="1" stopColor={world ? '#e0a526' : color} /></radialGradient></defs>}
+    <Clay soft={1.6} off={!earned}>{medal}</Clay>
+  </svg>
 }

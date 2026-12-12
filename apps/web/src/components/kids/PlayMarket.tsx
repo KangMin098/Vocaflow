@@ -11,7 +11,7 @@ import { DECORATIONS, type DecorationId } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { COIN_RULES, economyProjection, LEARNER_PROFILES, shopItems } from '@/lib/play-content/coins'
 import { FURNITURE, homeItemArt } from '@/lib/play-content/home'
-import { cleanCare, type CareRecord } from '@/lib/play-content/pet-care'
+import { cleanCareStore, EMPTY_CARE } from '@/lib/play-content/pet-care'
 import { cleanTrackClaims } from '@/lib/play-content/seasons'
 import { CHEAPEST_SEED, flowerSellPrice, SEEDS, seedOf, type SeedId } from '@/lib/play-content/garden'
 import { cleanTrip, EMPTY_TRIP, SOUVENIR_PRICE, type TripState } from '@/lib/play-content/expedition'
@@ -62,7 +62,6 @@ function readJson<T>(key: string | null, clean: (value: unknown) => T, empty: T)
   return value
 }
 const subscribeStorage = (listener: () => void) => { window.addEventListener('storage', listener); return () => window.removeEventListener('storage', listener) }
-const NO_CARE: CareRecord[] = []
 const NO_CLAIMS: string[] = []
 const NO_PAID: Partial<Record<DecorationId, number>> = {}
 function cleanClaims(value: unknown): string[] {
@@ -141,10 +140,12 @@ function GoalArt({ item }: { item: GoalItem }) {
   return item.kind === 'decor' ? <DecorArt id={item.id as DecorationId} /> : <img src={homeItemArt(item.id as Parameters<typeof homeItemArt>[0])} alt="" aria-hidden="true" draggable={false} />
 }
 
+/** empty: 이 칸에 고를 물건이 하나도 안 남았을 때만. 남았는데 지금 금화로 다 살 수 있으면(부엉이 추천 없음) AFFORD_ALL */
 const GOAL_TEXT: Record<GoalSlot, { title: string; sub: string; empty: string }> = {
   small: { title: '작은 목표', sub: `금화 ${BIG_GOAL_MIN}개 아래 · 며칠이면 모여요`, empty: '작은 목표로 고를 물건을 모두 모았어요.' },
   big: { title: '큰 목표', sub: `금화 ${BIG_GOAL_MIN}개부터 · 오래 모아요`, empty: '큰 목표로 고를 물건을 모두 모았어요.' },
 }
+const AFFORD_ALL = '지금 금화로 모두 살 수 있어서 부엉이 추천은 없어요. 아래에서 직접 골라요.'
 
 /** 저금 목표 한 칸 — 고른 목표(없으면 부엉이 추천)의 진척 막대 · 약 N일 · 다음 할 일, 아래에 고르기 칩 */
 function GoalCard({ slot, chosen, suggested, choices, balance, perDay, ready, onPick, onClear }: {
@@ -173,9 +174,9 @@ function GoalCard({ slot, chosen, suggested, choices, balance, perDay, ready, on
           </span>
           <span className="play-market-save-text break-keep" data-ready={progress.ready || undefined}>{progress.ready ? '살 수 있어요' : `${Math.min(progress.have, progress.price)} / ${progress.price}`}</span>
         </div>
-        <p className="play-market-note break-keep">{days === 0 ? '벌써 다 모았어요!' : days === null ? '놀이를 하면 금화가 모여요.' : `금화 ${progress.left}개 더 · 하루 ${perDay}개쯤이면 약 ${days}일`}</p>
+        <p className="play-market-note break-keep">{days === 0 ? '금화를 벌써 다 모았어요!' : days === null ? '놀이를 하면 금화가 모여요.' : `금화 ${progress.left}개 더 · 하루 ${perDay}개쯤이면 약 ${days}일`}</p>
       </div>
-    </div> : <p className="play-market-note break-keep">{text.empty}</p>}
+    </div> : <p className="play-market-note break-keep">{choices.length ? AFFORD_ALL : text.empty}</p>}
     {shown && <div className="play-market-goal-actions">
       {chosen
         ? <>
@@ -194,7 +195,10 @@ function GoalCard({ slot, chosen, suggested, choices, balance, perDay, ready, on
   </section>
 }
 
-/** 장터 주인 — 동그란 부엉이(원작 캐릭터, SVG) */
+/**
+ * 장터 주인 — 동그란 부엉이(원작 캐릭터, SVG).
+ * public/kids 에 부엉이 입체 원화가 없다(lumi-* 는 날개 달린 고양이 동료라 주인으로 쓰면 동료와 헷갈린다) — 원화가 생기면 바꾼다.
+ */
 function OwlKeeper({ thanks }: { thanks?: number }) {
   return <svg key={thanks ?? 0} className="play-market-owl" data-thanks={thanks ? true : undefined} viewBox="0 0 120 120" aria-hidden="true">
     <ellipse cx="60" cy="112" rx="34" ry="5" fill="rgba(0,0,0,0.12)" />
@@ -334,7 +338,7 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
   const [got, setGot] = useState<{ n: number; id: DecorationId } | null>(null)
   const [hour] = useState(() => new Date().getHours())
   const [home] = useHome(childId)
-  const care = useStored(childId ? `everyen-play-care:${childId}` : null, cleanCare, NO_CARE)
+  const careStore = useStored(childId ? `everyen-play-care:${childId}` : null, cleanCareStore, EMPTY_CARE)
   const paid = useStored(childId ? `everyen-play-paid:${childId}` : null, cleanPaid, NO_PAID)
   const claims = useStored(childId ? `everyen-play-events:${childId}` : null, cleanClaims, NO_CLAIMS)
   if (!childId) return null
@@ -347,7 +351,7 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
   // 이번 주 특가 물건은 동료 금화 상점에서 할인가로 판다 — 가판대는 정가 물건만
   const onSale = new Set(weeklySale(weekOfDay(today)).map(entry => entry.id))
   const featured = dailyPick(items.filter(item => !onSale.has(item.id)), today)
-  const ledger = ledgerFromRecords({ growth, bought, paid, care, home, garden, market, claims, today })
+  const ledger = ledgerFromRecords({ growth, bought, paid, care: careStore.log, careFolded: careStore.foldedCoins, home, garden, market, claims, today })
   const totals = ledgerTotals(ledger)
   // 저금 목표 후보: 아직 안 가진 가구 + 상점의 꾸미기. 값으로 작은·큰 칸이 갈려 같은 물건이 두 칸에 나오지 않는다
   const goalItems: GoalItem[] = [
@@ -456,7 +460,13 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
             <Pin size={18} aria-hidden="true" /><span className="break-keep">{market.goals[featuredSlot] === featured.id ? '목표 풀기' : '목표로'}</span>
           </button>
         </div>
-      </div> : <p className="play-market-note break-keep">오늘 가판대 물건을 모두 모았어요.</p>}
+      </div> : items.length
+        // 남은 꾸미기가 모두 이번 주 특가면 가판대는 비지만 다 모은 것은 아니다 — 특가를 파는 동료 상점으로 안내
+        ? <div className="play-market-stall-empty">
+          <p className="play-market-note break-keep">남은 꾸미기는 모두 이번 주 특가예요. 동료 상점에서 살 수 있어요.</p>
+          <button type="button" className="play-market-btn" onClick={() => goTab('buddy')}><span className="break-keep">동료 상점 가기</span></button>
+        </div>
+        : <p className="play-market-note break-keep">상점의 꾸미기를 모두 모았어요.</p>}
       {got && <p key={got.n} className="play-market-got break-keep" role="status">
         <span className="play-market-got-art"><DecorArt id={got.id} /></span>
         <span><b>{NAME(got.id)}</b> 샀어요! 동료 탭에서 달아 줄 수 있어요.</span>

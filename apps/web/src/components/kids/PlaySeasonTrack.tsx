@@ -4,17 +4,26 @@
 // 지난 주에 닿았지만 못 받은 단은 시즌 안에서 언제든 받는다(소멸·벌칙 없음 · 뽑기·구매·유료 가속 없음).
 // 1·2단은 그 주 실제 놀이 횟수, 3·4·5단은 그 주에 논 날 수로 열린다(lib/play-content/seasons.ts) — 여러 날에 나눠 오게 한다.
 // 모은 시즌 도장은 도장 교환소에서 시즌 한정 칭호·액자·꾸미기로 바꾸고, 모은 수가 닿으면 시즌 끝 큰 선물을 받는다.
-// 시즌 영어 미션(듣고 그림 고르기)은 연습이라 성장·금화에 넣지 않는다. 시각은 now 로 주입한다(없으면 처음 그릴 때 한 번 읽는다).
-import { Award, Check, Headphones, Lock, RotateCcw, Stamp, Store, Trophy, Volume2 } from 'lucide-react'
+// 2주부터 보상 길 1·3단은 시즌 스티커(아이콘 스티커 · 누르면 영어 이름)를 주고, 시즌 스티커 앨범에 모인다(앨범을 다 채우면 그 단은 금화로 돌아간다).
+// 시즌 영어 미션(이번 주 시즌 낱말 3개 · 주마다 바뀜)의 듣고 그림 고르기는 연습이라 성장·금화에 넣지 않는다. 기억 상태는 실제 기록(knownWords)이 있을 때만 보인다.
+// 시각은 now 로 주입한다(없으면 처음 그릴 때 한 번 읽는다).
+import {
+  Anchor, Apple, Backpack, Bell, Bird, BookOpen, Candy, CandyCane, Carrot, Cat, Check, Cherry, CloudRain, CloudSnow, Coffee, Cookie, Drum, Egg, Feather, Fish, Flower, Flower2,
+  Ghost, Gift, Glasses, Grape, Headphones, House, IceCreamCone, Leaf, Lock, Moon, MoonStar, MountainSnow, Nut, Pencil, Popsicle, Rabbit, Rainbow, RotateCcw, Sailboat, Scroll, Shell, Shrimp,
+  Snowflake, Sparkles, Sprout, Squirrel, Stamp, Star, Sticker, Store, Sun, Sunrise, Tent, TreeDeciduous, TreePalm, TreePine, Trophy, Turtle, Umbrella, Volume2, Waves, Wheat, Wind,
+  type LucideIcon,
+} from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { DECORATIONS, decorationStates, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import {
-  activeEvents, cleanShopLog, cleanWeekLog, eventDaysLeft, nextTierGap, nextWeekLog, practiceChoices, rewardLabel, SEASON_WORDS, seasonView, STAMP_NAME, STAMP_VALUE, stampShop, tierPhases,
-  type SeasonEvent, type SeasonWeekView, type ShopOffer, type StampShop, type TrackReward, type TrackTierState, type WeekLog,
+  activeEvents, cleanShopLog, cleanStickerLog, cleanWeekLog, eventDaysLeft, nextTierGap, nextWeekLog, practiceChoices, rewardLabel, SEASON_STICKERS, seasonView, seasonWordRecord, seasonWordsForWeek,
+  STAMP_NAME, STAMP_VALUE, stampShop, tierPhases,
+  type SeasonEvent, type SeasonEventId, type SeasonSticker, type SeasonWeekView, type ShopOffer, type StampShop, type StickerAlbum, type StickerIcon, type TrackReward, type TrackTierState, type WeekLog,
 } from '@/lib/play-content/seasons'
 import { josa } from '@/lib/play-content/josa'
 import { sfx } from '@/lib/play-content/sfx'
+import { speakEnglish } from '@/lib/play-content/speak'
 import { PLAY_WORDS } from '@/lib/play-content/words'
 import type { KidsWord } from './contracts'
 import { KidsFigure } from './KidsFigure'
@@ -43,37 +52,66 @@ function useWeekLog(childId: string | undefined, growth: PlayGrowth, now: Date):
   return useMemo(() => { try { return cleanWeekLog(JSON.parse(raw)) } catch { return {} } }, [raw])
 }
 
-/** 도장 교환 기록(everyen-play-stamp-shop:<아이>) — 바꾼 것은 지워지지 않는다. 허브 서버 동기화가 같은 키를 맞춘다 */
-const shopListeners = new Set<() => void>()
-const shopCache = new Map<string, { raw: string | null; list: string[] }>()
-const NO_SHOP: string[] = []
-function readShop(childId: string | undefined): string[] {
-  if (!childId) return NO_SHOP
-  const key = `everyen-play-stamp-shop:${childId}`
+/**
+ * 늘기만 하는 기록 목록(everyen-play-<이름>:<아이>) — 넣은 것은 지워지지 않는다. 허브 서버 동기화가 같은 키를 맞춘다.
+ * 도장 교환 기록(stamp-shop) · 시즌 스티커 기록(season-stickers)이 쓴다.
+ */
+const listListeners = new Set<() => void>()
+const listCache = new Map<string, { raw: string | null; list: string[] }>()
+const NO_LIST: string[] = []
+function readList(name: string, clean: (saved: unknown) => string[], childId: string | undefined): string[] {
+  if (!childId) return NO_LIST
+  const key = `everyen-play-${name}:${childId}`
   let raw: string | null = null
   try { raw = localStorage.getItem(key) } catch { /* 저장소 없음 */ }
-  const hit = shopCache.get(key)
+  const hit = listCache.get(key)
   if (hit && hit.raw === raw) return hit.list
   let list: string[] = []
-  try { list = cleanShopLog(JSON.parse(raw ?? '[]')) } catch { /* 깨진 값 */ }
-  shopCache.set(key, { raw, list })
+  try { list = clean(JSON.parse(raw ?? '[]')) } catch { /* 깨진 값 */ }
+  listCache.set(key, { raw, list })
   return list
 }
-function useStampShopLog(childId: string | undefined): [string[], (key: string) => void] {
+function useGrowOnlyList(name: string, clean: (saved: unknown) => string[], childId: string | undefined): [string[], (key: string) => void] {
   const list = useSyncExternalStore(listener => {
-    shopListeners.add(listener)
+    listListeners.add(listener)
     window.addEventListener('storage', listener)
-    return () => { shopListeners.delete(listener); window.removeEventListener('storage', listener) }
-  }, () => readShop(childId), () => NO_SHOP)
+    return () => { listListeners.delete(listener); window.removeEventListener('storage', listener) }
+  }, () => readList(name, clean, childId), () => NO_LIST)
   const add = (key: string) => {
     if (!childId) return
-    const now = readShop(childId)
-    const next = cleanShopLog([...now, key])
+    const now = readList(name, clean, childId)
+    const next = clean([...now, key])
     if (next.length === now.length) return
-    try { localStorage.setItem(`everyen-play-stamp-shop:${childId}`, JSON.stringify(next)) } catch { /* 저장소 없음 */ }
-    for (const listener of shopListeners) listener()
+    try { localStorage.setItem(`everyen-play-${name}:${childId}`, JSON.stringify(next)) } catch { /* 저장소 없음 */ }
+    for (const listener of listListeners) listener()
   }
   return [list, add]
+}
+
+/** 계절 무늬(입자와 같은 모양의 아이콘) — 칭호 띠 · 액자 · 스티커 앨범에 쓴다 */
+const MOTIF: Record<SeasonEventId, LucideIcon> = {
+  winter: Snowflake, spring: Flower2, summer: Shell, autumn: Leaf, chuseok: Moon, seollal: Sunrise, holiday: Star, pumpkin: Candy,
+}
+const STICKER_ICON: Record<StickerIcon, LucideIcon> = {
+  snowflake: Snowflake, 'cloud-snow': CloudSnow, 'tree-pine': TreePine, 'mountain-snow': MountainSnow, star: Star, 'moon-star': MoonStar, bell: Bell, cookie: Cookie, coffee: Coffee,
+  house: House, wind: Wind, sparkles: Sparkles, flower: Flower, 'flower-2': Flower2, sprout: Sprout, leaf: Leaf, bird: Bird, rabbit: Rabbit, 'cloud-rain': CloudRain, umbrella: Umbrella,
+  rainbow: Rainbow, sun: Sun, cherry: Cherry, egg: Egg, waves: Waves, shell: Shell, fish: Fish, sailboat: Sailboat, 'ice-cream-cone': IceCreamCone, 'tree-palm': TreePalm, turtle: Turtle,
+  anchor: Anchor, glasses: Glasses, tent: Tent, shrimp: Shrimp, popsicle: Popsicle, apple: Apple, squirrel: Squirrel, nut: Nut, wheat: Wheat, grape: Grape, feather: Feather,
+  carrot: Carrot, 'tree-deciduous': TreeDeciduous, 'book-open': BookOpen, pencil: Pencil, backpack: Backpack, moon: Moon, sunrise: Sunrise, drum: Drum, scroll: Scroll, gift: Gift,
+  'candy-cane': CandyCane, cat: Cat, ghost: Ghost, candy: Candy,
+}
+
+/** 계절 무늬 점(입자와 같은 모양) — 자리는 정해진 값 */
+function MotifDots({ count = 4 }: { count?: number }) {
+  return <>{Array.from({ length: count }, (_, index) => <i key={index} className="play-st-dot" aria-hidden="true" />)}</>
+}
+
+/** 시즌 스티커: 아이콘을 흰 테두리 스티커로(새 원화 없음). 번호마다 색조·기울기가 정해져 있다 */
+function StickerArt({ sticker, index, size = 30 }: { sticker: SeasonSticker | null; index: number; size?: number }) {
+  const Icon = sticker ? STICKER_ICON[sticker.icon] : Sticker
+  return <span className="play-st-sticker" data-tone={index % 4} data-blank={sticker ? undefined : true} aria-hidden="true">
+    <Icon size={size} strokeWidth={2.2} />
+  </span>
 }
 
 /** 계절 입자(눈·꽃잎·단풍·물방울·별빛) — 자리·속도는 정해진 값(무작위 없음). 움직임 줄이기에서는 멈추고 은은한 페이드만 */
@@ -98,6 +136,7 @@ function SeasonSky({ count = PARTICLES.length }: { count?: number }) {
 function RewardArt({ event, reward }: { event: SeasonEvent; reward: TrackReward }) {
   if (reward.kind === 'coins') return <CoinMark size={30} />
   if (reward.kind === 'decor') return <DecorArt id={reward.id} />
+  if (reward.kind === 'sticker') return <StickerArt sticker={reward.index === null ? null : SEASON_STICKERS[event.id][reward.index] ?? null} index={reward.index ?? 0} />
   return <span className="play-st-stamp" data-event={event.id} data-big={reward.big || undefined}>
     <Stamp size={reward.big ? 26 : 20} aria-hidden="true" />
     {reward.big && <em>×{STAMP_VALUE.big}</em>}
@@ -110,20 +149,25 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
   const [gifts] = useGranted(childId, 'gifts')
   const [bought] = useGranted(childId, 'bought')
   const [track, claimTier] = useTrackClaims(childId)
-  const [shopLog, addShop] = useStampShopLog(childId)
+  const [shopLog, addShop] = useGrowOnlyList('stamp-shop', cleanShopLog, childId)
+  const [stickerLog, addSticker] = useGrowOnlyList('season-stickers', cleanStickerLog, childId)
   const [today] = useState(() => now ?? new Date())
   const log = useWeekLog(childId, growth, today)
   const [picked, setPicked] = useState<Partial<Record<string, number>>>({})
   const [justGot, setJustGot] = useState<string | null>(null)
-  const [shopNote, setShopNote] = useState<string | null>(null)
+  const [note, setNote] = useState<string | null>(null)
   const unlocked = useMemo(() => decorationStates(growth, [...gifts, ...owned, ...bought]).filter(state => state.unlocked).map(state => state.decoration.id), [growth, gifts, owned, bought])
   const events = activeEvents(growth, owned, today)
   if (!childId || events.length === 0) return null
-  const take = (key: string, reward: TrackReward) => {
-    claimTier(key, reward.kind === 'decor' ? reward.id : null)
+  const take = (event: SeasonEvent, key: string, reward: TrackReward) => {
+    const sticker = reward.kind === 'sticker' && reward.index !== null ? SEASON_STICKERS[event.id][reward.index] : null
+    // 스티커는 스티커 기록에만 남긴다(금화 기록 track 키를 만들지 않는다 — 그 단 금화는 없다)
+    if (sticker) addSticker(key)
+    else claimTier(key, reward.kind === 'decor' ? reward.id : null)
     setJustGot(key)
-    setShopNote(null)
-    sfx(reward.kind === 'stamp' ? 'stamp' : 'gift')
+    setNote(sticker ? `${sticker.ko} 스티커(${sticker.en})를 앨범에 붙였어요! 앨범에서 누르면 영어로 들려줘요` : '보상을 받았어요! 받은 것은 사라지지 않아요')
+    if (sticker) speakEnglish(sticker.en)
+    sfx(reward.kind === 'stamp' || sticker ? 'stamp' : 'gift')
   }
   const exchange = (offer: ShopOffer) => {
     // 꾸미기는 기존 이벤트 보관함으로 열어 동료 꾸미기·집·정원에서 그대로 쓴다
@@ -131,7 +175,7 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
     addShop(offer.key)
     setJustGot(null)
     const item = offer.decor ? DECOR_BY_ID[offer.decor] : null
-    setShopNote(offer.slot === 'grand'
+    setNote(offer.slot === 'grand'
       ? `시즌 끝 큰 선물을 받았어요! 칭호 「${offer.name}」${item ? ` · ${item.name} — ${USE_WHERE[item.place]}` : ''}`
       : item ? `${item.name}${josa(item.name, '을', '를')} 받았어요 — ${USE_WHERE[item.place]}`
         : offer.slot === 'frame' ? `${offer.name}${josa(offer.name, '으로', '로')} 이벤트 카드를 꾸몄어요` : `${offer.name.replace('칭호 ', '')} 칭호를 달았어요`)
@@ -141,9 +185,10 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
     <h3 id="play-season-title" className="break-keep">이벤트 모험</h3>
     <ul className="play-st-events">
       {events.map(({ event }) => {
-        const view = seasonView(event, growth, track, owned, log, today)
+        const view = seasonView(event, growth, track, owned, log, today, stickerLog)
         if (!view) return null
-        const { calendar, weeks, stamps } = view
+        const { calendar, weeks, stamps, album } = view
+        const Motif = MOTIF[event.id]
         const shop = stampShop(event, calendar.year, stamps, shopLog, unlocked, decorName)
         const selected = weeks.find(week => week.week === (picked[event.id] ?? calendar.week)) ?? weeks[calendar.week - 1]
         const pastWaiting = weeks.filter(week => !week.current && week.open && week.waiting > 0)
@@ -151,16 +196,18 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
         const pick = (week: number) => setPicked(current => ({ ...current, [event.id]: week }))
         return <li key={event.id} className="play-st-event" data-event={event.id} data-frame={shop.frame || undefined}>
           <SeasonSky count={10} />
+          {shop.frame && <span className="play-st-frame-corners" aria-hidden="true">{[0, 1, 2, 3].map(corner => <span key={corner}><Motif size={16} strokeWidth={2.4} /></span>)}</span>}
           <div className="play-st-head">
             <SeasonSky count={12} />
             <span className="play-st-head-art" aria-hidden="true"><DecorArt id={event.item} /></span>
             <div className="play-st-head-text">
               <b className="break-keep">{event.name}</b>
-              {shop.title && <span className="play-st-title-ribbon break-keep"><Award size={16} aria-hidden="true" /> {shop.title}</span>}
+              {shop.title && <span className="play-st-title-ribbon break-keep"><MotifDots count={2} /><Motif size={16} strokeWidth={2.4} aria-hidden="true" /> {shop.title}</span>}
               <small className="break-keep">{calendar.week}주째 · 모두 {calendar.weeks}주 · 주마다 새 보상이 열려요</small>
               <span className="play-st-badges">
                 {left > 0 && <span className="play-st-badge break-keep" data-tone="time">{left === 1 ? '오늘이 마지막 날이에요' : `${left}일 남았어요`}</span>}
                 <span className="play-st-badge break-keep" data-tone="stamp"><Stamp size={14} aria-hidden="true" /> 모은 {STAMP_NAME[event.id]} 도장 {stamps}개</span>
+                {album.size > 0 && <span className="play-st-badge break-keep" data-tone="stamp"><Sticker size={14} aria-hidden="true" /> 스티커 {album.collected.length}/{album.size}</span>}
               </span>
             </div>
           </div>
@@ -175,15 +222,15 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
             </button>)}
           </div>
           <div className="play-st-body">
-            <WeekPanel event={event} week={selected} justGot={justGot} onTake={take} />
+            <WeekPanel event={event} week={selected} justGot={justGot} onTake={(key, reward) => take(event, key, reward)} />
             <StampShopPanel event={event} shop={shop} onExchange={exchange} />
           </div>
-          <SeasonWords event={event} />
+          {album.size > 0 && <StickerAlbumPanel event={event} album={album} justGot={justGot} />}
+          <SeasonWords key={`${event.id}:${calendar.week}`} event={event} week={calendar.week} knownWords={growth.knownWords} />
         </li>
       })}
     </ul>
-    {justGot && <p className="play-st-note break-keep" role="status">보상을 받았어요! 받은 것은 사라지지 않아요</p>}
-    {shopNote && <p className="play-st-note break-keep" role="status">{shopNote}</p>}
+    {note && <p className="play-st-note break-keep" role="status">{note}</p>}
   </section>
 }
 
@@ -271,10 +318,12 @@ function WeekPanel({ event, week, justGot, onTake }: { event: SeasonEvent; week:
 
 const SLOT_NOTE: Record<'title' | 'frame', string> = { title: '이벤트 이름 아래에 칭호 띠가 생겨요', frame: '이 이벤트 카드에 시즌 액자 테두리를 둘러요' }
 
+/** 교환소 그림: 칭호는 시즌 색 띠 + 계절 무늬, 액자는 시즌 색 테두리 + 네 귀퉁이 계절 무늬(실제로 붙는 모양과 같다) */
 function OfferArt({ event, offer }: { event: SeasonEvent; offer: ShopOffer }) {
+  const Motif = MOTIF[event.id]
   if (offer.decor) return <DecorArt id={offer.decor} />
-  if (offer.slot === 'title') return <span className="play-st-shop-icon" data-slot="title"><Award size={28} aria-hidden="true" /></span>
-  if (offer.slot === 'frame') return <span className="play-st-frame-swatch" data-event={event.id} />
+  if (offer.slot === 'title') return <span className="play-st-ribbon-swatch"><MotifDots /><Motif size={22} strokeWidth={2.4} aria-hidden="true" /></span>
+  if (offer.slot === 'frame') return <span className="play-st-frame-swatch"><MotifDots /><Motif size={18} strokeWidth={2.4} aria-hidden="true" /></span>
   return <span className="play-st-shop-icon" data-slot="grand"><Trophy size={30} aria-hidden="true" /></span>
 }
 
@@ -341,9 +390,46 @@ function StampShopPanel({ event, shop, onExchange }: { event: SeasonEvent; shop:
   </section>
 }
 
-/** 시즌 영어 미션: 시즌 낱말 3개를 하나씩 듣고 그림을 고른다(연습 — 기록·금화에 넣지 않는다) */
-function SeasonWords({ event }: { event: SeasonEvent }) {
-  const words = useMemo(() => SEASON_WORDS[event.id].map(word => PLAY_WORDS[word]).filter((word): word is KidsWord => Boolean(word?.picture)), [event.id])
+/**
+ * 시즌 스티커 앨범: 붙인 스티커는 누르면 영어 이름을 들려주고, 아직 없는 칸은 흐린 모양만 보인다(무엇이 올지 알 수 있다).
+ * 스티커는 2주부터 보상 길 1·3단에서 정해진 순서로 받는다(뽑기 없음). 앨범을 다 채우면 그 단은 금화로 돌아간다.
+ */
+function StickerAlbumPanel({ event, album, justGot }: { event: SeasonEvent; album: StickerAlbum; justGot: string | null }) {
+  const titleId = `play-st-album-${event.id}`
+  const got = album.collected.filter(index => index < album.size).length
+  const fresh = justGot?.startsWith(`sticker:${event.id}:`) ? Number(justGot.split(':').pop()) : null
+  return <section className="play-st-album" aria-labelledby={titleId}>
+    <p className="play-st-album-head break-keep" id={titleId}>
+      <Sticker size={20} aria-hidden="true" /><b>{STAMP_NAME[event.id]} 스티커 앨범</b><strong>{got}/{album.size}</strong>
+      <small>{album.complete ? '앨범을 다 채웠어요! 이제 보상 길 1·3단은 금화로 받아요' : '2주부터 보상 길 1·3단에서 스티커를 받아요 · 붙인 스티커를 누르면 영어로 들려줘요'}</small>
+    </p>
+    <span className="play-st-bar" role="progressbar" aria-valuemin={0} aria-valuemax={album.size} aria-valuenow={got} aria-label={`스티커 앨범 ${got}/${album.size}장`}>
+      <i style={{ width: `${(got / Math.max(1, album.size)) * 100}%` }} />
+    </span>
+    <ul className="play-st-album-grid">
+      {album.stickers.map((sticker, index) => <li key={index}>
+        {album.collected.includes(index)
+          ? <button type="button" className="play-st-album-card" data-pop={fresh === index || undefined} onClick={() => speakEnglish(sticker.en)} aria-label={`${sticker.en}, ${sticker.ko} 스티커 — 영어로 듣기`}>
+            <StickerArt sticker={sticker} index={index} size={34} />
+            <b lang="en">{sticker.en}</b>
+            <small className="break-keep">{sticker.ko}</small>
+          </button>
+          : <span className="play-st-album-card" data-empty role="img" aria-label={`${index + 1}번 칸 · 아직 붙이지 않은 스티커`}>
+            <StickerArt sticker={sticker} index={index} size={34} />
+            <small className="break-keep" aria-hidden="true">{index + 1}번 칸</small>
+          </span>}
+      </li>)}
+    </ul>
+  </section>
+}
+
+/**
+ * 시즌 영어 미션: 이번 주 시즌 낱말 3개(주마다 바뀐다)를 하나씩 듣고 그림을 고른다(연습 — 기록·금화·숙달에 넣지 않는다).
+ * 실제 낱말 기록(knownWords)이 있으면 낱말마다 「기억해요」를 그 기록으로만 보인다. 기록이 없으면 상태를 꾸미지 않는다.
+ */
+function SeasonWords({ event, week, knownWords }: { event: SeasonEvent; week: number; knownWords?: readonly string[] }) {
+  const words = useMemo(() => seasonWordsForWeek(event.id, week).map(word => PLAY_WORDS[word]).filter((word): word is KidsWord => Boolean(word?.picture)), [event.id, week])
+  const record = useMemo(() => seasonWordRecord(words.map(word => word.word), knownWords), [words, knownWords])
   const audio = useKidsAudio()
   const [step, setStep] = useState<number | null>(null)
   const [miss, setMiss] = useState<string | null>(null)
@@ -352,6 +438,7 @@ function SeasonWords({ event }: { event: SeasonEvent }) {
   if (words.length < 3) return null
   const target = step !== null && step < words.length ? words[step] : null
   const titleId = `play-st-words-${event.id}`
+  const knownCount = record ? record.filter(entry => entry.known).length : 0
   const start = () => { setStep(0); setMiss(null); void audio.play(words[0].audio) }
   const pick = (word: KidsWord) => {
     if (!target || step === null) return
@@ -366,7 +453,20 @@ function SeasonWords({ event }: { event: SeasonEvent }) {
     }
   }
   return <section className="play-st-words" aria-labelledby={titleId}>
-    <p className="play-st-words-head break-keep" id={titleId}><Headphones size={20} aria-hidden="true" /><b>시즌 영어 미션</b><small>낱말 3개를 듣고 그림을 골라요 · 연습이라 기록에 넣지 않아요</small></p>
+    <p className="play-st-words-head break-keep" id={titleId}>
+      <Headphones size={20} aria-hidden="true" /><b>{week}주째 시즌 낱말</b>
+      {record && <strong className="play-st-words-known">기억해요 {knownCount}/{words.length}</strong>}
+      <small>{record ? '「기억해요」는 낱말 기록에서 와요 · 듣고 고르기는 연습이라 기록에 넣지 않아요' : '낱말 3개를 듣고 그림을 골라요 · 연습이라 기록에 넣지 않아요'} · 다음 주에 새 낱말로 바뀌어요</small>
+    </p>
+    {record && <ul className="play-st-words-record" aria-label="이번 주 시즌 낱말 기록">
+      {words.map(word => {
+        const known = record.find(entry => entry.word === word.word)?.known ?? false
+        return <li key={word.word} data-known={known || undefined}>
+          <b lang="en">{word.word}</b>
+          <small className="break-keep">{known ? <><Check size={14} aria-hidden="true" /> 기억해요</> : '아직 연습 중'}</small>
+        </li>
+      })}
+    </ul>}
     {step === null && <button type="button" className="play-st-primary break-keep" onClick={start}><Volume2 size={20} aria-hidden="true" /> 듣고 시작하기</button>}
     {target && step !== null && <>
       <p className="play-st-words-step break-keep" role="status">{step + 1} / {words.length} · {miss ? '다시 들어 볼까요? 다른 그림이에요' : '소리를 듣고 맞는 그림을 골라요'}</p>
@@ -381,7 +481,7 @@ function SeasonWords({ event }: { event: SeasonEvent }) {
       </div>
     </>}
     {step !== null && step >= words.length && <div className="play-st-words-done" role="status">
-      <p className="break-keep"><Check size={18} aria-hidden="true" /> 다 들었어요! 오늘 만난 시즌 낱말</p>
+      <p className="break-keep"><Check size={18} aria-hidden="true" /> 다 들었어요! 이번 주 시즌 낱말</p>
       <ul>{words.map(word => <li key={word.word}><KidsFigure word={word} size={56} /><b lang="en">{word.word}</b><small className="break-keep">{word.ko}</small></li>)}</ul>
       <button type="button" className="play-st-replay break-keep" onClick={start}><RotateCcw size={18} aria-hidden="true" /> 한 번 더</button>
     </div>}

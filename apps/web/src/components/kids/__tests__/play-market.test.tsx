@@ -131,7 +131,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     const small = host.querySelector('.play-market-goal[data-slot="small"]')!
     const big = host.querySelector('.play-market-goal[data-slot="big"]')!
     expect(small.querySelector('.play-market-goal-info b')?.textContent).toBe('꽃 화분')
-    expect(big.querySelector('.play-market-goal-info b')?.textContent).toBe('보물 상자')
+    expect(big.querySelector('.play-market-goal-info b')?.textContent).toBe('보석 보관함')
     // 칸마다 진척 막대 + 약 N일
     for (const slot of [small, big]) {
       expect(slot.querySelector('[role="progressbar"]')).not.toBeNull()
@@ -139,10 +139,24 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     }
     const names = (el: Element) => [...el.querySelectorAll('.play-market-chips .play-market-btn .break-keep')].map(span => span.textContent)
     expect(names(small).filter(name => names(big).includes(name))).toEqual([])
-    expect(small.textContent).not.toContain('보물 상자')
+    expect(small.textContent).not.toContain('보석 보관함')
     // 큰 목표 풀기 → 저장값이 새 모양(goals)으로 바뀐다
     await click([...big.querySelectorAll('button')].find(b => b.textContent === '목표 풀기'))
     expect(saved().goals).toEqual({ small: 'flower-pot', big: null })
+  })
+
+  it('저금 목표: 고를 물건이 남았는데 다 살 수 있으면 「모두 모았어요」 대신 직접 고르라고 한다', async () => {
+    const rich: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: { total: 100_000, today: 0, week: 0 } } }
+    await act(async () => root.render(<PlayMarket growth={rich} childId={KID} />))
+    const slots = [...host.querySelectorAll('.play-market-goal')]
+    expect(slots).toHaveLength(2)
+    for (const slot of slots) {
+      // 부엉이 추천이 없고 고르기 칩이 남아 있다 — 모두 모았다고 하지 않는다
+      expect(slot.querySelector('.play-market-suggest')).toBeNull()
+      expect(slot.querySelectorAll('.play-market-chips .play-market-btn').length).toBeGreaterThan(0)
+      expect(slot.textContent).not.toContain('모두 모았어요')
+      expect(slot.textContent).toContain('아래에서 직접 골라요')
+    }
   })
 
   it('장부 맨 위: 이번 주 가장 많이 번 곳과 학습 행동으로 번 몫을 장부 값으로 보여 준다', async () => {

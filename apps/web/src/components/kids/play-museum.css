@@ -113,17 +113,31 @@ button.play-museum-case-art:focus-visible { outline: 3px solid #1f6feb; outline-
   button.play-museum-case-art:hover, .play-museum-case[data-active] button.play-museum-case-art { transform: none; }
   .play-museum-detail { animation-name: play-museum-fade; }
 }
-/* 기증 의식: 받침대에 새 진열품이 오르고, 영어로 들은 뒤 따라 말해 본다 */
+/* 기증 의식: 관장 부엉이가 새 낱말과 한마디를 들려주고, 받침대(최대 3개)에 새 진열품이 오른다. 따라 말해 본다 */
 .play-museum-ritual { position: relative; display: grid; justify-items: center; gap: 10px; padding: 22px 16px 16px; border-radius: 18px; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #4a3826, #1e140d 78%); color: #fffaf1; }
 .play-museum-ritual-spot { position: absolute; inset: 0; background: radial-gradient(ellipse 40% 80% at 50% 0%, rgba(255, 236, 170, .7), transparent 70%); animation: play-museum-spot 1.4s var(--ease, ease) forwards; pointer-events: none; }
 .play-museum-ritual-title { position: relative; margin: 0; font-weight: 800; color: #ffe7a6; }
 .play-museum-ritual-title small { margin-left: 6px; font-weight: 700; color: #f4e6cf; }
-.play-museum-ritual-stage { position: relative; display: grid; justify-items: center; }
-.play-museum-ritual-art { display: grid; place-items: center; width: 120px; height: 120px; border: 4px solid #e9c56b; border-radius: 50% 50% 16px 16px; background: radial-gradient(circle at 50% 35%, #fff, #fff4dc); overflow: hidden; color: #2a1e16; animation: play-museum-rise 900ms var(--ease, ease) both; }
-.play-museum-ritual-plinth { width: 140px; height: 24px; margin-top: -2px; border-radius: 4px; background: linear-gradient(#f4ead8, #cdb894); box-shadow: 0 6px 0 rgba(0, 0, 0, .35); }
-.play-museum-ritual-word { position: relative; display: grid; justify-items: center; margin: 0; }
-.play-museum-ritual-word strong { font-size: 2rem; line-height: 1.2; color: #fffaf1; }
-.play-museum-ritual-word small { font-size: 1rem; font-weight: 700; color: #f4e6cf; }
+.play-museum-ritual-curator { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; max-width: 640px; }
+.play-museum-ritual-bubble { position: relative; flex: 1; min-width: 0; display: grid; gap: 2px; margin: 0; padding: 10px 14px; border-radius: 14px; background: #fffaf1; color: #2a1e16; box-shadow: inset 0 0 0 2px #e9c56b; animation: play-museum-plaque 500ms var(--ease, ease) both; }
+.play-museum-ritual-bubble::before { content: ''; position: absolute; left: -9px; top: 22px; border: 9px solid transparent; border-left: 0; border-right-color: #e9c56b; }
+.play-museum-ritual-bubble b { font-size: .85rem; color: #8a5a1f; }
+.play-museum-ritual-bubble strong { font-size: 1.25rem; line-height: 1.35; overflow-wrap: anywhere; }
+.play-museum-ritual-bubble small { font-size: .9rem; font-weight: 700; color: #5e3d14; }
+.play-museum-ritual-gifts { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.play-museum-ritual-gift { animation: play-museum-rise 900ms var(--ease, ease) both; }
+.play-museum-ritual-gift > button, .play-museum-ritual-gift > span { display: grid; justify-items: center; min-width: 44px; min-height: 44px; padding: 4px; border: 0; border-radius: 16px; background: none; color: inherit; font: inherit; }
+.play-museum-ritual-gift > button { cursor: pointer; transition: transform var(--dur-fast, 150ms) var(--ease, ease); }
+.play-museum-ritual-gift > button:hover { transform: translateY(-3px); }
+.play-museum-ritual-gift > button:focus-visible { outline: 3px solid #8fc1ff; outline-offset: 2px; }
+.play-museum-ritual-art { display: grid; place-items: center; width: 112px; height: 112px; border: 4px solid #e9c56b; border-radius: 50% 50% 16px 16px; background: radial-gradient(circle at 50% 35%, #fff, #fff4dc); overflow: hidden; color: #2a1e16; }
+.play-museum-ritual-plinth { width: 128px; height: 22px; margin-top: -2px; border-radius: 4px; background: linear-gradient(#f4ead8, #cdb894); box-shadow: 0 6px 0 rgba(0, 0, 0, .35); }
+.play-museum-ritual-word { position: relative; display: grid; justify-items: center; max-width: 140px; margin-top: 8px; }
+.play-museum-ritual-word strong { font-size: 1.6rem; line-height: 1.2; color: #fffaf1; overflow-wrap: anywhere; }
+.play-museum-ritual-word small { font-size: .95rem; font-weight: 700; color: #f4e6cf; }
+.play-museum-ritual[data-count="1"] .play-museum-ritual-art { width: 132px; height: 132px; }
+.play-museum-ritual[data-count="1"] .play-museum-ritual-word strong { font-size: 2rem; }
+.play-museum-ritual-more { position: relative; margin: 0; padding: 6px 14px; border-radius: 999px; background: rgba(255, 250, 241, .14); color: #ffe7a6; font-weight: 800; }
 .play-museum-ritual-say { position: relative; display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border-radius: 999px; background: #fffaf1; color: #2a1e16; font-weight: 800; }
 .play-museum-ritual-say b { color: #8a5a1f; }
 .play-museum-ritual-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -132,7 +146,8 @@ button.play-museum-case-art:focus-visible { outline: 3px solid #1f6feb; outline-
 .play-museum-ritual-actions button:focus-visible { outline: 3px solid #8fc1ff; outline-offset: 2px; }
 .play-museum-fresh strong small { margin-left: 6px; font-weight: 600; color: #5e3d14; }
 @media (prefers-reduced-motion: reduce) {
-  .play-museum-ritual-art { animation-name: play-museum-fade; }
+  .play-museum-ritual-gift, .play-museum-ritual-bubble { animation-name: play-museum-fade; }
+  .play-museum-ritual-gift > button:hover { transform: none; }
   .play-museum-ritual-spot { animation-duration: .8s; }
   .play-museum-tabs { scroll-behavior: auto; }
 }
