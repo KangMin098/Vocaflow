@@ -14,7 +14,10 @@ import { dayStamps } from '@/lib/play-content/play-days'
 import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
 import { activeEvents } from '@/lib/play-content/seasons'
 import { COMPANION_PHRASES, phraseFor, type Phrase } from '@/lib/play-content/companion-phrases'
-import { coinBalance, coinsEarned, priceOf, shopItems } from '@/lib/play-content/coins'
+import { COIN_RULES, coinBalance, coinsEarned, decorSpent, shopItems } from '@/lib/play-content/coins'
+import { cleanPaid, saleDaysLeft, weeklySale, weekOfDay } from '@/lib/play-content/shop-rotation'
+import { companionMood, MOOD_BUBBLE } from '@/lib/play-content/companion-mood'
+import './play-companion-mood.css'
 import { cleanGarden, EMPTY_GARDEN, gardenSpent, type GardenState } from '@/lib/play-content/garden'
 import { cleanHome, EMPTY_HOME, homeSpent, type HomeState } from '@/lib/play-content/home'
 import { CARE_ITEMS, careSpent, cleanCare, dayNumber, MOOD_NAMES, moodToday, type CareId, type CareRecord } from '@/lib/play-content/pet-care'
@@ -53,6 +56,30 @@ export function useGranted(childId: string | undefined, store: GrantStore = 'gif
     for (const listener of grantListeners) listener()
   }
   return [list, grant]
+}
+
+/** 꾸미기를 살 때 실제로 낸 금화(특가 반영) — 기록이 없으면 정가로 계산한다 */
+const paidCache = new Map<string, { raw: string | null; map: Partial<Record<DecorationId, number>> }>()
+const NO_PAID: Partial<Record<DecorationId, number>> = {}
+function readPaid(childId: string | undefined): Partial<Record<DecorationId, number>> {
+  if (!childId) return NO_PAID
+  const key = `everyen-play-paid:${childId}`
+  let raw: string | null = null
+  try { raw = localStorage.getItem(key) } catch { /* 저장소 없음 */ }
+  const hit = paidCache.get(key)
+  if (hit && hit.raw === raw) return hit.map
+  let map: Partial<Record<DecorationId, number>> = {}
+  try { map = cleanPaid(JSON.parse(raw ?? '{}')) } catch { /* 깨진 값 */ }
+  paidCache.set(key, { raw, map })
+  return map
+}
+function usePaid(childId: string | undefined): [Partial<Record<DecorationId, number>>, (id: DecorationId, price: number) => void] {
+  const map = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readPaid(childId), () => NO_PAID)
+  const record = (id: DecorationId, price: number) => {
+    if (!childId) return
+    try { localStorage.setItem(`everyen-play-paid:${childId}`, JSON.stringify({ ...readPaid(childId), [id]: price })) } catch { /* 저장소 없음 */ }
+  }
+  return [map, record]
 }
 
 /** 돌봄 기록 — 기기 저장, 지갑·돌봄 칸이 같은 값을 본다 */
@@ -142,7 +169,8 @@ function useOtherSpent(childId: string | undefined): number {
 /** 지갑: 남은 금화(꾸미기·돌봄·집 지출 반영) */
 export function useWallet(growth: PlayGrowth, childId: string | undefined): number {
   const [bought] = useGranted(childId, 'bought')
-  return coinBalance(growth, bought, useOtherSpent(childId))
+  const [paid] = usePaid(childId)
+  return coinBalance(growth, bought, useOtherSpent(childId), paid)
 }
 
 /** 돌봄 반응 신호 — 돌봄 칸에서 주면 둥지의 동료가 받아서 먹기·놀기 반응을 한다 */
@@ -184,8 +212,16 @@ export function useCompanions(growth: PlayGrowth, childId: string | undefined, l
 }
 
 /** 둥지의 동료: 누르면 쓰다듬기(반응만), 단계가 오르면 이 기기에서 한 번 변신 연출 */
-export function CompanionPet({ state, childId, equipped, tapped, cheer }: { state: CompanionState; childId?: string; equipped: readonly DecorationId[]; tapped?: number; cheer?: { id: DecorationId; n: number } | null }) {
+export function CompanionPet({ state, childId, equipped, tapped, cheer, growth }: { state: CompanionState; childId?: string; equipped: readonly DecorationId[]; tapped?: number; cheer?: { id: DecorationId; n: number } | null; growth?: PlayGrowth }) {
   const { companion, stage } = state
+  const [care] = useCare(childId)
+  const [clock, setClock] = useState<{ day: number; hour: number } | null>(null)
+  useEffect(() => {
+    const read = () => { const now = new Date(); setClock({ day: dayNumber(now), hour: now.getHours() }) }
+    read()
+    const timer = setInterval(read, 10 * 60_000)
+    return () => clearInterval(timer)
+  }, [])
   const [pet, setPet] = useState(0)
   const [evolved, setEvolved] = useState(false)
   useEffect(() => {
@@ -240,12 +276,23 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer }: { stat
     const timer = setTimeout(() => setPet(0), 1200)
     return () => clearTimeout(timer)
   }, [pet])
+  const playedToday = growth ? (growth.skills.listen.today + growth.skills.speak.today + growth.skills.read.today + growth.skills.write.today) > 0 : state.today > 0
+  const mood = clock ? companionMood({
+    careMood: moodToday(care, clock.day),
+    playedToday,
+    snackToday: care.some(record => record.day === clock.day && CARE_ITEMS.find(entry => entry.id === record.item)?.kind === 'snack'),
+    recent: eating ? CARE_ITEMS.find(entry => entry.id === eating.item)!.kind : null,
+    levelledUp: !!evolveTurn,
+    hour: clock.hour,
+  }) : 'calm'
   return <>
-  <button type="button" className="play-dragon-pet play-companion-pet" data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} data-eating={eating ? CARE_ITEMS.find(entry => entry.id === eating.item)!.kind : undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfxVoice(companion.voice, stage); speak() }}>
+  <button type="button" className="play-dragon-pet play-companion-pet" data-mood={mood} data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} data-eating={eating ? CARE_ITEMS.find(entry => entry.id === eating.item)!.kind : undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfxVoice(companion.voice, stage); speak() }}>
     <span className="play-dragon-glow" aria-hidden="true" />
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img key={`${companion.id}-${stage}`} src={`/kids/${companion.art}-${stage}.webp`} alt="" draggable={false} />
     {equipped.filter(id => DECORATIONS_BY_ID[id].wear).map(id => <span key={id} className="play-companion-wear" data-wear={DECORATIONS_BY_ID[id].wear} aria-hidden="true"><DecorArt id={id} /></span>)}
+    {mood === 'sleepy' && <span className="play-mood-sleep" aria-hidden="true"><i /><i /><b>z</b><b>z</b></span>}
+    {!said && !spoken?.shown && <span className="play-mood-bubble break-keep" data-mood={mood}>{MOOD_BUBBLE[mood]}</span>}
     {eating && <span className="play-care-fly" key={eating.n} data-kind={CARE_ITEMS.find(entry => entry.id === eating.item)!.kind} aria-hidden="true"><CareArt id={eating.item} /></span>}
     {said
       ? <span className="play-companion-say break-keep" role="status">{said}</span>
@@ -491,9 +538,12 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
   const [gifts] = useGranted(childId)
   const [events] = useGranted(childId, 'events')
   const [bought, buy] = useGranted(childId, 'bought')
+  const [paid, recordPaid] = usePaid(childId)
   const cared = useOtherSpent(childId)
   const earned = coinsEarned(growth)
-  const balance = coinBalance(growth, bought, cared)
+  const balance = coinBalance(growth, bought, cared, paid)
+  const [day, setDay] = useState<number | null>(null)
+  useEffect(() => { setDay(dayNumber(new Date())) }, [])
   const [seen, setSeen] = useState<number | null>(null)
   const [gain, setGain] = useState(0)
   const [justBought, setJustBought] = useState<DecorationId | null>(null)
@@ -504,7 +554,7 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
     try {
       const before = Number(localStorage.getItem(key) ?? NaN)
       localStorage.setItem(key, String(earned.total))
-      if (Number.isFinite(before) && earned.total > before) { setSeen(Math.max(0, before - bought.reduce((sum, id) => sum + priceOf(id), 0) - cared)); setGain(earned.total - before); sfx('coin') }
+      if (Number.isFinite(before) && earned.total > before) { setSeen(Math.max(0, before - decorSpent(bought, paid) - cared)); setGain(earned.total - before); sfx('coin') }
     } catch { /* 저장소 없음 */ }
   }, [childId, earned.total]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -519,19 +569,34 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
   }, [justBought])
   const shown = useCountUp(balance, seen)
   if (!childId) return null
-  const items = shopItems(growth, [...gifts, ...events], bought, cared).slice(0, 6)
+  const owned = decorationStates(growth, [...gifts, ...events, ...bought]).filter(entry => entry.unlocked).map(entry => entry.decoration.id)
+  const sale = day === null ? [] : weeklySale(weekOfDay(day)).filter(entry => !owned.includes(entry.id))
+  const items = shopItems(growth, [...gifts, ...events], bought, cared, paid).filter(entry => !sale.some(onSale => onSale.id === entry.id)).slice(0, 6)
+  const purchase = (id: DecorationId, price: number) => { recordPaid(id, price); buy(id); setJustBought(id); setSpend(price); sfx(`wear-${DECORATIONS_BY_ID[id].tier}`) }
   return <section className="play-shop" aria-labelledby="play-shop-title">
     <div className="play-wallet" data-gain={gain > 0 || undefined} data-spend={spend > 0 || undefined}>
       <h3 id="play-shop-title" className="break-keep">금화 상점</h3>
       <p className="play-wallet-count" aria-live="polite"><CoinMark size={28} /><b>{shown}</b><span className="sr-only">금화</span></p>
       {gain > 0 && <span className="play-wallet-gain" aria-hidden="true">+{gain}{Array.from({ length: Math.min(8, gain) }, (_, index) => <CoinMark key={index} size={18} />)}</span>}
       {spend > 0 && <span className="play-wallet-spend" aria-hidden="true">-{spend}</span>}
-      <small className="play-wallet-how break-keep">놀이 1번 +1 · 기억한 낱말 +2 · 논 날 +5 — 쉬어도 줄지 않아요</small>
+      <small className="play-wallet-how break-keep">놀이 1번 +{COIN_RULES.play} · 기억한 낱말 +{COIN_RULES.word} · 논 날 +{COIN_RULES.day} — 쉬어도 줄지 않아요</small>
     </div>
+    {sale.length > 0 && day !== null && <div className="play-sale" role="group" aria-labelledby="play-sale-title">
+      <p id="play-sale-title" className="play-sale-title break-keep"><b>이번 주 특가</b><span className="play-sale-left">{saleDaysLeft(day)}일 남음</span></p>
+      <ul className="play-sale-list">
+        {sale.map(({ id, price, salePrice }) => { const affordable = balance >= salePrice; return <li key={id} data-tier={DECORATIONS_BY_ID[id].tier}>
+          <button type="button" disabled={!affordable} onClick={() => purchase(id, salePrice)} aria-label={affordable ? `이번 주 특가 ${DECORATIONS_BY_ID[id].name} 금화 ${salePrice}개로 사기(원래 ${price}개)` : `이번 주 특가 ${DECORATIONS_BY_ID[id].name} — 금화 ${salePrice - balance}개 더 모으면 살 수 있어요`}>
+            <span className="play-shop-art"><DecorArt id={id} /></span>
+            <b className="break-keep">{DECORATIONS_BY_ID[id].name}</b>
+            <span className="play-sale-price"><s>{price}</s><CoinMark size={16} />{salePrice}</span>
+          </button>
+        </li> })}
+      </ul>
+    </div>}
     {items.length > 0
       ? <ul className="play-shop-list">
           {items.map(({ id, price, affordable }) => <li key={id} data-tier={DECORATIONS_BY_ID[id].tier}>
-            <button type="button" disabled={!affordable} onClick={() => { buy(id); setJustBought(id); setSpend(price); sfx(`wear-${DECORATIONS_BY_ID[id].tier}`) }} aria-label={affordable ? `${PLACE_LABEL[DECORATIONS_BY_ID[id].place]} 아이템 ${DECORATIONS_BY_ID[id].name} 금화 ${price}개로 사기` : `${PLACE_LABEL[DECORATIONS_BY_ID[id].place]} 아이템 ${DECORATIONS_BY_ID[id].name} — 금화 ${price - balance}개 더 모으면 살 수 있어요`}>
+            <button type="button" disabled={!affordable} onClick={() => purchase(id, price)} aria-label={affordable ? `${PLACE_LABEL[DECORATIONS_BY_ID[id].place]} 아이템 ${DECORATIONS_BY_ID[id].name} 금화 ${price}개로 사기` : `${PLACE_LABEL[DECORATIONS_BY_ID[id].place]} 아이템 ${DECORATIONS_BY_ID[id].name} — 금화 ${price - balance}개 더 모으면 살 수 있어요`}>
               <span className="play-shop-art"><DecorArt id={id} /></span>
               <b className="break-keep">{DECORATIONS_BY_ID[id].name}</b>
               <span className="play-shop-place break-keep" data-place={DECORATIONS_BY_ID[id].place}>{PLACE_LABEL[DECORATIONS_BY_ID[id].place]}</span>
