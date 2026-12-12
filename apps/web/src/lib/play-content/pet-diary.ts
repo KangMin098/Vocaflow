@@ -6,8 +6,13 @@
 import { CARE_ITEMS, type CareRecord } from './pet-care'
 import { SKILLS, type PlayGrowth, type Skill } from './growth'
 
-export type DayCounts = Record<Skill, number>
+export type DayCounts = Record<Skill, number> & { word?: string }
 export type DiaryLog = Record<string, DayCounts>
+
+/** 그날 실제로 연습한 낱말(입력에 있을 때만) — 영문 낱말 1~30자만 받는다 */
+export function cleanWord(word: unknown): string | undefined {
+  return typeof word === 'string' && /^[A-Za-z][A-Za-z' -]{0,29}$/.test(word.trim()) ? word.trim() : undefined
+}
 
 const KEEP_DAYS = 14
 const SKILL_NAME: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
@@ -23,16 +28,20 @@ export function cleanDiary(saved: unknown): DiaryLog {
       const n = (value as Record<string, unknown>)[skill]
       counts[skill] = typeof n === 'number' && Number.isInteger(n) && n > 0 ? n : 0
     }
+    const word = cleanWord((value as Record<string, unknown>).word)
+    if (word) counts.word = word
     out[key] = counts
   }
   return out
 }
 
-/** 오늘 기록을 일기에 남긴다(같은 날은 더 큰 값으로 · 오래된 날은 지운다) */
-export function recordDiaryDay(log: DiaryLog, today: number, growth: PlayGrowth): DiaryLog {
+/** 오늘 기록을 일기에 남긴다(같은 날은 더 큰 값으로 · 오래된 날은 지운다). practised = 오늘 실제로 연습한 낱말(있을 때만) */
+export function recordDiaryDay(log: DiaryLog, today: number, growth: PlayGrowth, practised?: string): DiaryLog {
   const prev = log[String(today)]
   const counts = {} as DayCounts
   for (const skill of SKILLS) counts[skill] = Math.max(prev?.[skill] ?? 0, growth.skills[skill].today)
+  const word = cleanWord(practised) ?? prev?.word
+  if (word) counts.word = word
   const next: DiaryLog = {}
   for (const [key, value] of Object.entries(log)) if (Number(key) > today - KEEP_DAYS && Number(key) <= today) next[key] = value
   next[String(today)] = counts
@@ -42,10 +51,10 @@ export function recordDiaryDay(log: DiaryLog, today: number, growth: PlayGrowth)
 export function sameDiary(a: DiaryLog, b: DiaryLog): boolean {
   const ka = Object.keys(a).sort()
   const kb = Object.keys(b).sort()
-  return ka.length === kb.length && ka.every((key, i) => key === kb[i] && SKILLS.every(skill => a[key][skill] === b[key][skill]))
+  return ka.length === kb.length && ka.every((key, i) => key === kb[i] && a[key].word === b[key].word && SKILLS.every(skill => a[key][skill] === b[key][skill]))
 }
 
-export interface DiaryEntry { day: number; date: string; parts: string[]; sentence: string }
+export interface DiaryEntry { day: number; date: string; parts: string[]; sentence: string; voice: string; word?: string }
 
 /** 일 번호(로컬 자정 기준, pet-care dayNumber) → 「12월 11일」 */
 export function dayLabel(day: number): string {
@@ -65,7 +74,7 @@ export function diaryEntries(log: DiaryLog, care: readonly CareRecord[], today: 
       const item = CARE_ITEMS.find(entry => entry.id === id)
       if (item) parts.push(`${item.kind === 'snack' ? '간식' : '장난감'} ${item.name}`)
     }
-    if (parts.length) out.push({ day, date: dayLabel(day), parts, sentence: diarySentence(counts, given) })
+    if (parts.length) out.push({ day, date: dayLabel(day), parts, sentence: diarySentence(counts, given), voice: diaryVoice(counts, given), ...(counts?.word ? { word: counts.word } : {}) })
   }
   return out
 }
@@ -82,4 +91,16 @@ export function diarySentence(counts: DayCounts | undefined, given: readonly str
   if (plays.length && tail.length) return `${plays.join(', ')} 놀고 ${tail.join(', ')}.`
   if (plays.length) return `영어 놀이를 ${plays.join(', ')} 했어요.`
   return `${tail.join(', ')}.`
+}
+
+/** 동료가 1인칭으로 말하는 하루 한 줄(실제 기록에서만). 그날 연습한 낱말이 기록에 있을 때만 그 낱말을 넣는다 — 지어내지 않는다. */
+export function diaryVoice(counts: DayCounts | undefined, given: readonly string[]): string {
+  const plays = counts ? SKILLS.filter(skill => counts[skill] > 0).map(skill => `${SKILL_NAME[skill]} ${counts[skill]}번`) : []
+  const snacks = given.map(id => CARE_ITEMS.find(entry => entry.id === id)).filter((item): item is NonNullable<typeof item> => item?.kind === 'snack').map(item => item.name)
+  const lines: string[] = []
+  if (plays.length) lines.push(`오늘 너랑 ${plays.join(', ')} 해서 신났어!`)
+  if (counts?.word) lines.push(`같이 연습한 「${counts.word}」, 나도 기억할게.`)
+  if (snacks.length) lines.push(`${snacks.join(', ')} 고마워, 정말 맛있었어.`)
+  if (!lines.length) lines.push('오늘 같이 놀아 줘서 고마워!')
+  return lines.join(' ')
 }

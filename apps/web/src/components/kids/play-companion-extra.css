@@ -140,3 +140,55 @@
 .kids-root .play-season .play-track-tiers li { display: grid; grid-template-columns: none; justify-items: center; align-content: start; gap: 4px; min-width: 0; padding: 6px 2px; }
 .kids-root .play-season .play-track-tiers li > * { margin: 0; }
 .kids-root .play-hub-panel .play-season > h3 { color: #3b2a1c; }
+
+/* 판정 보정(2026-12-12 2차) — 동료 탭 큰 무대 · 도감 접기 · 꾸미기 이름 · 간식 칸 · 보상 길 단계 · 모험 일지 폭 */
+.play-buddy-stage { position: relative; display: grid; justify-items: center; gap: 6px; margin: 0 0 14px; padding: 64px 12px 12px; border-radius: 24px; background: radial-gradient(ellipse at 50% 80%, color-mix(in srgb, var(--cp-color) 35%, #fffaf0), #fffaf0 70%); color: #2b2118; overflow: hidden; }
+.play-buddy-stage .play-companion-pet { position: relative; inset: auto; width: min(320px, 70%); max-width: none; height: auto; aspect-ratio: 1; --dg-scale: 1; }
+.play-buddy-stage .play-companion-pet > img { width: 100%; height: 100%; object-fit: contain; }
+.play-buddy-stage .play-mood-bubble { top: 0; max-width: 240px; padding: 8px 16px; font-size: 16px; white-space: normal; }
+.play-buddy-stage .play-companion-say { color: #2b2118; }
+.play-buddy-stage .play-dragon-hearts svg, .play-buddy-stage .play-fav-burst svg { width: 30px; height: 30px; color: #ff5c9a; fill: currentColor; }
+.play-buddy-stage .play-companion-pet:focus-visible { outline: 3px solid #1f6feb; outline-offset: 4px; border-radius: 24px; }
+.play-buddy-stage .play-companion-pet[data-eating='snack'] > img { animation: play-buddy-eat 0.32s ease-in-out 6; transform-origin: 50% 90%; }
+.play-buddy-stage-name { margin: 0; font-size: 1.15rem; color: #2b2118; }
+.play-buddy-stage-name small { color: #5c554d; font-size: 0.9rem; }
+@keyframes play-buddy-eat { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.06, 0.92) translateY(4%); } }
+@media (orientation: landscape) and (min-width: 1000px) { .play-buddy-stage .play-companion-pet { width: min(300px, 40%); } }
+
+.play-book-toggle { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 48px; margin: 0 0 12px; padding: 8px 18px; border: 0; border-radius: 16px; background: #fffaf0; color: #2b2118; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15); }
+.play-book-toggle small { font-weight: 600; color: #5c554d; }
+.play-book-toggle:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+.play-companion-list[hidden] { display: none; }
+
+/* 꾸미기 카드: 그림은 칸 안에, 이름은 그 아래 */
+.kids-root .play-decor-list .play-decor-icon { flex: 0 0 auto; width: 64px; height: 64px; margin-bottom: 6px; overflow: hidden; }
+.kids-root .play-decor-list .play-decor-art { width: 100%; height: 100%; }
+.kids-root .play-decor-list button { justify-content: flex-start; padding: 10px 6px; }
+.kids-root .play-decor-list b { display: block; position: relative; z-index: 1; line-height: 1.25; text-align: center; }
+
+/* 간식·장난감 8칸: 4칸씩 두 줄(빈 칸 없음), 좁으면 2칸씩 */
+.kids-root .play-care-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 520px) { .kids-root .play-care-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 보상 길: 그림 칸 고정 → N번 → 단추. 단계(받음 · 받기 · 다음 · 잠김)가 한눈에 */
+.kids-root .play-season .play-track-node { flex: 0 0 auto; width: 52px; height: 52px; overflow: hidden; box-sizing: border-box; }
+.kids-root .play-season .play-track-node img, .kids-root .play-season .play-track-node .play-decor-art { width: 38px; height: 38px; }
+.kids-root .play-season .play-track-at { display: block; position: relative; z-index: 1; margin-top: 2px; line-height: 1.2; }
+.play-track-tiers li[data-phase='next'] { background: #fff; box-shadow: inset 0 0 0 2px #4fb3ff; opacity: 1; }
+.play-track-tiers li[data-phase='next'] .play-track-node { opacity: 0.85; filter: grayscale(0.2); border-color: #4fb3ff; }
+.play-track-tiers li[data-phase='next'] button:disabled { background: #e3f2ff; color: #134a7a; }
+.play-track-left { font-size: 0.8rem; font-weight: 800; white-space: nowrap; }
+
+/* 도장 선물 제목 한 줄 · 모험 일지는 패널 가로 전체 */
+.kids-root .play-hub-panel .play-gift-pick > p { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kids-root .play-hub-panel .play-gift-pick > p small { font-weight: 700; color: #7a4300; }
+.kids-root .play-hub-panel .play-stamps { grid-column: 1 / -1; width: 100%; max-width: none; box-sizing: border-box; }
+
+/* 일기: 동료의 1인칭 한 줄 + 기록 */
+.play-diary li { display: grid; gap: 2px; color: #2b2118; }
+.play-diary-voice { font-weight: 700; quotes: '\201C' '\201D'; }
+.play-diary li small { color: #5c554d; font-size: 0.8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .play-buddy-stage .play-companion-pet[data-eating='snack'] > img { animation: play-diary-fade 0.6s ease-out 2; }
+}

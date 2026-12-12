@@ -38,3 +38,16 @@ describe('계절·명절 이벤트 — 달력 기간에만 열리고, 실제 놀
     expect(decorationStates(growth(), ['straw-hat']).find(state => state.decoration.id === 'straw-hat')?.unlocked).toBe(true)
   })
 })
+
+describe('보상 길 단계 표시', () => {
+  it('받음 · 받기(닿은 단만) · 다음 목표 하나 · 잠김', async () => {
+    const { tierPhases } = await import('../seasons')
+    expect(tierPhases([
+      { reached: true, claimed: true },
+      { reached: true, claimed: false },
+      { reached: false, claimed: false },
+      { reached: false, claimed: false },
+    ])).toEqual(['claimed', 'ready', 'next', 'locked'])
+    expect(tierPhases([{ reached: false, claimed: true }, { reached: false, claimed: false }])).toEqual(['claimed', 'next'])
+  })
+})

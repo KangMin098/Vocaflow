@@ -31,3 +31,24 @@ describe('함께한 일기 — 실제 놀이·돌봄 기록만', () => {
     expect(cleanDiary({ abc: {}, 5: { speak: 2, read: -1, listen: 'a' } })).toEqual({ 5: { listen: 0, speak: 2, read: 0, write: 0 } })
   })
 })
+
+describe('동료 1인칭 일기 — 낱말은 기록에 있을 때만', () => {
+  it('낱말 기록이 없으면 낱말을 넣지 않는다', () => {
+    const log = recordDiaryDay({}, DEC11, growth(2))
+    const [entry] = diaryEntries(log, [{ item: 'cookie', day: DEC11 }], DEC11)
+    expect(entry.voice).toBe('오늘 너랑 말하기 2번 해서 신났어! 별 꿀쿠키 고마워, 정말 맛있었어.')
+    expect(entry.word).toBeUndefined()
+    expect(entry.voice).not.toMatch(/「/)
+  })
+  it('그날 실제로 연습한 낱말이 있으면 그 낱말을 말한다', () => {
+    const log = recordDiaryDay({}, DEC11, growth(0, 1), 'apple')
+    const [entry] = diaryEntries(log, [], DEC11)
+    expect(entry.word).toBe('apple')
+    expect(entry.voice).toContain('「apple」')
+    expect(recordDiaryDay(log, DEC11, growth(0, 2))[String(DEC11)].word).toBe('apple')
+  })
+  it('이상한 낱말 값은 버린다', () => {
+    expect(cleanDiary({ 5: { speak: 1, word: '<script>' } })[5].word).toBeUndefined()
+    expect(recordDiaryDay({}, DEC11, growth(1), '사과')[String(DEC11)].word).toBeUndefined()
+  })
+})

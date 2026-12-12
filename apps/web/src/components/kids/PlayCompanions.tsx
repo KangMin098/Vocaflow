@@ -12,7 +12,7 @@ import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
 import { dayStamps } from '@/lib/play-content/play-days'
 import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
-import { activeEvents, bonusTier, cleanTrackClaims, eventDaysLeft, eventMissions, eventPlays, trackCoins, trackState, type TrackTierState } from '@/lib/play-content/seasons'
+import { activeEvents, bonusTier, cleanTrackClaims, eventDaysLeft, eventMissions, eventPlays, tierPhases, trackCoins, trackState, type TrackTierState } from '@/lib/play-content/seasons'
 import { cleanDiary, diaryEntries, recordDiaryDay, sameDiary } from '@/lib/play-content/pet-diary'
 import { cleanPetName, COMPANION_PHRASES, FAVOURITE_LINE, favouriteSnack, isRecallTurn, PET_NAME_MAX, phraseFor, recallLine, type Phrase } from '@/lib/play-content/companion-phrases'
 import { COIN_RULES, coinBalance, coinsEarned, decorSpent, shopItems } from '@/lib/play-content/coins'
@@ -270,6 +270,19 @@ export function DecorArt({ id }: { id: DecorationId }) {
   return <img className="play-decor-art" src={`/kids/decor-${id}.webp`} alt="" aria-hidden="true" draggable={false} />
 }
 
+/** 지금 함께하는 동료(동료 탭 큰 무대가 본다) — useCompanions 가 알린다 */
+type ActiveBuddy = { state: CompanionState; equipped: readonly DecorationId[] } | null
+let activeBuddy: ActiveBuddy = null
+const buddyListeners = new Set<() => void>()
+function publishBuddy(next: ActiveBuddy) {
+  if (activeBuddy?.state === next?.state && activeBuddy?.equipped === next?.equipped) return
+  activeBuddy = next
+  for (const listener of buddyListeners) listener()
+}
+function useActiveBuddy(): ActiveBuddy {
+  return useSyncExternalStore(listener => { buddyListeners.add(listener); return () => { buddyListeners.delete(listener) } }, () => activeBuddy, () => null)
+}
+
 /** 동료 선택·꾸미기 상태(이 기기에 저장) */
 export function useCompanions(growth: PlayGrowth, childId: string | undefined, levelOrder: number | null | undefined) {
   const states = COMPANIONS.map(companion => companionState(companion, growth, levelOrder))
@@ -295,6 +308,10 @@ export function useCompanions(growth: PlayGrowth, childId: string | undefined, l
     if (next.includes(id)) setCheer(prev => ({ id, n: (prev?.n ?? 0) + 1 }))
     if (childId) { try { localStorage.setItem(`everyen-play-decor:${childId}`, JSON.stringify(next)) } catch { /* 저장소 없음 */ } }
   }
+  const activeKey = active ? `${active.companion.id}:${active.stage}:${active.trained}:${active.today}` : ''
+  const activeRef = useRef(active)
+  activeRef.current = active
+  useEffect(() => { publishBuddy(activeRef.current ? { state: activeRef.current, equipped } : null) }, [activeKey, equipped])
   return { states, active, pick, equipped, toggle, cheer }
 }
 
@@ -430,9 +447,13 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
   const wearable = decor.filter(state => state.decoration.place === 'wear')
   const open = wearable.filter(state => state.unlocked).length
   const met = states.filter(state => state.stage > 0).length
+  const [bookOpen, setBookOpen] = useState(false)
   return <section className="play-companions" aria-labelledby="play-companions-title">
     <h3 id="play-companions-title" className="break-keep">동료 도감 <em>{met}/{states.length}</em></h3>
-    <ul className="play-companion-list">
+    <button type="button" className="play-book-toggle break-keep" aria-expanded={bookOpen} aria-controls="play-companion-book" onClick={() => setBookOpen(open => !open)}>
+      <BookOpen size={20} aria-hidden="true" />{bookOpen ? '동료 도감 닫기' : '동료 도감 열기'}{active && !bookOpen && <small>지금 {active.companion.name}{josa(active.companion.name, '과', '와')} 함께해요</small>}
+    </button>
+    <ul className="play-companion-list" id="play-companion-book" hidden={!bookOpen}>
       {states.map(state => {
         const { companion, stage } = state
         const ready = companion.hasArt && stage > 0
@@ -568,7 +589,7 @@ function GiftPick({ growth, childId }: { growth: PlayGrowth; childId?: string })
     ? <p className="play-gift-done break-keep" role="status"><DecorArt id={last} /> {DECORATIONS_BY_ID[last].name}{josa(DECORATIONS_BY_ID[last].name, '을', '를')} 받았어요! {USE_WHERE[DECORATIONS_BY_ID[last].place]}</p>
     : null
   return <div className="play-gift-pick" role="group" aria-labelledby="play-gift-pick-title">
-    <p id="play-gift-pick-title" className="break-keep"><Gift size={18} aria-hidden="true" /> 도장 선물 — 하나를 골라요{pending > 1 ? ` (${pending}개 남음)` : ''}</p>
+    <p id="play-gift-pick-title" className="break-keep"><Gift size={18} aria-hidden="true" /> 도장 선물 고르기{pending > 1 && <small> {pending}개</small>}</p>
     <div className="play-gift-options">
       {offer.map(id => <button key={id} type="button" data-tier={DECORATIONS_BY_ID[id].tier} onClick={() => { grant(id); setLast(id); sfx(`wear-${DECORATIONS_BY_ID[id].tier}`) }} aria-label={`${TIER_NAMES[DECORATIONS_BY_ID[id].tier]} 등급 ${DECORATIONS_BY_ID[id].name} 고르기`}>
         <DecorArt id={id} />
@@ -625,16 +646,17 @@ export function SeasonQuest({ growth, childId }: { growth: PlayGrowth; childId?:
             <span className="play-track-bar" aria-hidden="true"><i style={{ width: `${fill * 100}%` }} /></span>
           </div>
           <ol className="play-track-tiers">
-            {tiers.map(tier => {
+            {tiers.map((tier, index) => {
+              const phase = tierPhases(tiers)[index]
               const label = tier.reward.kind === 'coins' ? `금화 ${tier.reward.amount}개` : DECORATIONS_BY_ID[tier.reward.id].name
-              return <li key={tier.tier} data-reached={tier.reached || undefined} data-claimed={tier.claimed || undefined}>
+              return <li key={tier.tier} data-phase={phase} data-reached={tier.reached || undefined} data-claimed={tier.claimed || undefined}>
                 <span className="play-track-node" aria-hidden="true">
                   {tier.reward.kind === 'coins' ? <CoinMark size={26} /> : <DecorArt id={tier.reward.id} />}
                 </span>
-                <small className="break-keep">{tier.at}번</small>
+                <small className="play-track-at break-keep">{tier.at}번</small>
                 {tier.claimed
                   ? <span className="play-track-got" data-pop={justGot === tier.key || undefined}><Check size={14} aria-hidden="true" /> 받음</span>
-                  : <button type="button" disabled={!tier.reached} onClick={() => take(tier)} aria-label={tier.reached ? `${tier.tier}단 보상 ${label} 받기` : `${tier.tier}단 ${label}, ${tier.at - plays}번 더 놀면 열려요`}>{tier.reached ? '받기' : <Lock size={14} aria-hidden="true" />}</button>}
+                  : <button type="button" disabled={!tier.reached} onClick={() => take(tier)} aria-label={tier.reached ? `${tier.tier}단 보상 ${label} 받기` : `${tier.tier}단 ${label}, ${tier.at - plays}번 더 놀면 열려요`}>{tier.reached ? '받기' : phase === 'next' ? <span className="play-track-left">{tier.at - plays}번 더</span> : <Lock size={14} aria-hidden="true" />}</button>}
               </li>
             })}
           </ol>
@@ -801,6 +823,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
   const companion = COMPANIONS.find(entry => entry.name === companionName) ?? null
   const [petName, savePetName] = usePetName(childId, companion?.id ?? 'dragon')
   const diary = useDiary(childId, growth, today)
+  const buddy = useActiveBuddy()
   if (!childId || !companionName) return null
   const mood = moodToday(care, today)
   const give = (id: CareId, price: number) => {
@@ -811,14 +834,16 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     sfx(CARE_ITEMS.find(item => item.id === id)!.kind === 'snack' ? 'feed' : 'flip')
   }
   return <section className="play-care" aria-labelledby="play-care-title">
+    {buddy && buddy.state.companion.name === companionName && <div className="play-buddy-stage" style={{ '--cp-color': buddy.state.companion.color } as React.CSSProperties}>
+      <CompanionPet state={buddy.state} childId={childId} equipped={buddy.equipped} growth={growth} />
+      <p className="play-buddy-stage-name break-keep"><b>{petName ?? companionName}</b> <small>{buddy.state.stage}단계 {buddy.state.companion.stageNames[buddy.state.stage - 1]}</small></p>
+    </div>}
     <h3 id="play-care-title" className="break-keep">{companionName} 돌보기 <em>금화 {balance}</em></h3>
     <div className="play-care-mood" role="meter" aria-valuemin={0} aria-valuemax={4} aria-valuenow={mood} aria-label={`오늘 기분 ${MOOD_NAMES[mood]}`}>
       {Array.from({ length: 4 }, (_, index) => <Heart key={index} size={22} data-on={index < mood || undefined} data-pop={(given && index === mood - 1) || undefined} aria-hidden="true" />)}
       <b className="break-keep">{MOOD_NAMES[mood]}</b>
     </div>
     {given && CARE_ITEMS.find(item => item.id === given.id)?.kind === 'snack' && <div key={given.n} className="play-care-react" role="status">
-      <span className="play-care-react-face" aria-hidden="true"><i /><i /><u /></span>
-      <span className="play-care-react-hearts" aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Heart key={index} size={26} style={{ '--hr-i': index } as React.CSSProperties} />)}</span>
       <b className="break-keep">{petName ?? companionName}{josa(petName ?? companionName, '이', '가')} {CARE_ITEMS.find(item => item.id === given.id)!.name}{josa(CARE_ITEMS.find(item => item.id === given.id)!.name, '을', '를')} 냠냠 맛있게 먹었어요!</b>
     </div>}
     <ul className="play-care-list">
@@ -837,7 +862,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
         const entries = diaryEntries(diary, care, today)
         return entries.length === 0
           ? <p className="break-keep">놀이를 하거나 간식을 주면 여기에 하루씩 적혀요.</p>
-          : <ol>{entries.map(entry => <li key={entry.day} className="break-keep"><b>{entry.date}</b> {entry.sentence}</li>)}</ol>
+          : <ol>{entries.map(entry => <li key={entry.day} className="break-keep"><b>{entry.date}</b> <q className="play-diary-voice">{entry.voice}</q><small>{entry.sentence}</small></li>)}</ol>
       })()}
     </section>
     <p className="play-care-note break-keep">돌봄은 기분만 올려요. {companionName}{josa(companionName, '이', '가')} 자라는 건 영어 놀이를 할 때예요.</p>

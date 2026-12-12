@@ -186,3 +186,10 @@ export function eventDaysLeft(event: SeasonEvent, now: Date): number {
   while (event.active(day) && left < 120) { left++; day.setDate(day.getDate() + 1) }
   return left
 }
+
+/** 보상 길 단계 표시: 받음 · 지금 받기 · 다음 목표(처음 닿지 않은 단 하나) · 잠김. 「받기」는 닿은 단에만 나온다. */
+export type TierPhase = 'claimed' | 'ready' | 'next' | 'locked'
+export function tierPhases(tiers: readonly Pick<TrackTierState, 'reached' | 'claimed'>[]): TierPhase[] {
+  const firstLocked = tiers.findIndex(tier => !tier.reached && !tier.claimed)
+  return tiers.map((tier, index) => tier.claimed ? 'claimed' : tier.reached ? 'ready' : index === firstLocked ? 'next' : 'locked')
+}
