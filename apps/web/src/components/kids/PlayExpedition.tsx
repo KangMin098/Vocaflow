@@ -109,12 +109,12 @@ function PostcardView({ card, fresh }: { card: AlbumCard; fresh?: boolean }) {
 
 /** 섬 지도 위 장소 자리(%) — 원본 도형으로 그린 표지 */
 const SPOTS: Record<PlaceId, { x: number; y: number }> = {
-  'word-forest': { x: 21, y: 30 },
-  'story-castle': { x: 50, y: 22 },
-  'letter-mountain': { x: 79, y: 30 },
-  'sound-beach': { x: 21, y: 74 },
-  'song-village': { x: 50, y: 66 },
-  'star-sky': { x: 79, y: 74 },
+  'word-forest': { x: 21, y: 27 },
+  'story-castle': { x: 50, y: 20 },
+  'letter-mountain': { x: 79, y: 27 },
+  'sound-beach': { x: 21, y: 73 },
+  'song-village': { x: 50, y: 80 },
+  'star-sky': { x: 79, y: 73 },
 }
 
 function Landmark({ place, color }: { place: PlaceId; color: string }) {
@@ -157,6 +157,7 @@ function IslandMap({ growth, canGo, onGo, art, name }: { growth: PlayGrowth; can
       </button>
     })}
     <div className="play-isle-buddy" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <span className="play-isle-buddy-pic">{art ? <img src={art} alt="" width={56} height={56} /> : <MapPin size={26} />}</span>
       <span className="play-isle-buddy-name break-keep">{name}</span>
     </div>

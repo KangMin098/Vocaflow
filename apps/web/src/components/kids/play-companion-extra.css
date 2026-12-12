@@ -192,3 +192,10 @@
 @media (prefers-reduced-motion: reduce) {
   .play-buddy-stage .play-companion-pet[data-eating='snack'] > img { animation: play-diary-fade 0.6s ease-out 2; }
 }
+
+/* 패드 확인(2026-12-12): 큰 무대의 기분 말풍선이 좁은 그림 폭에 접혀 무대 위로 잘렸다 — 한 줄로 그림 위에 둔다. 도감 단추는 어두운 허브 글자색(흰색)을 물려받아 보이지 않았다. */
+.play-buddy-stage .play-mood-bubble { top: -4px; translate: -50% -100%; max-width: none; white-space: nowrap; }
+/* 가로 패드에서는 동료 칸이 좁아 40%면 그림이 손톱만 해지고 말풍선이 세 줄로 접혀 위로 잘렸다 */
+@media (orientation: landscape) and (min-width: 1000px) { .play-buddy-stage .play-companion-pet { width: min(240px, 80%); } }
+.kids-root .play-hub-panel .play-book-toggle { color: #2b2118; }
+.kids-root .play-hub-panel .play-book-toggle small { color: #5c554d; }

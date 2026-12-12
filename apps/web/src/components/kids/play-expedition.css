@@ -114,7 +114,7 @@
 .play-isle-send { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; margin-top: 2px; padding: 0 16px; border-radius: 999px; background: var(--trip-color); color: #2c2418; font-size: 0.95rem; font-weight: 800; box-shadow: 0 3px 0 color-mix(in srgb, var(--trip-color) 60%, #3a2e1c); }
 .play-isle-send[data-off] { background: #ece6db; box-shadow: none; font-size: 0.875rem; }
 /* 지도 가운데 동료 */
-.play-isle-buddy { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; pointer-events: none; }
+.play-isle-buddy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; pointer-events: none; }
 .play-isle-buddy-pic { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #fff; border: 3px solid #f0a92e; color: #a86b2d; animation: play-isle-bob 2s ease-in-out infinite; }
 .play-isle-buddy-pic img { width: 52px; height: 52px; object-fit: contain; }
 .play-isle-buddy-name { padding: 1px 10px; border-radius: 999px; background: rgb(255 253 247 / 0.92); font-size: 0.875rem; font-weight: 700; color: #2c2418; }
@@ -128,7 +128,7 @@
 .play-trip-shelf-wait { font-size: 0.875rem; color: #6a5a42; }
 /* 태블릿 가로 — 지도를 키워 세로 칸을 채운다 */
 @media (orientation: landscape) and (min-width: 900px) {
-  .play-isle { aspect-ratio: auto; min-height: 520px; }
+  .play-isle { aspect-ratio: auto; min-height: 640px; }
   .play-trip-map { max-height: 420px; }
 }
 @media (max-width: 700px) {

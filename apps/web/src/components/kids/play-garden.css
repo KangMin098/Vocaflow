@@ -185,3 +185,7 @@ button[data-sprout] .play-garden-plant { transform-origin: 50% 100%; animation: 
   .play-garden-scene[data-holding] .play-garden-decor-slot { animation: play-garden-fade 1.4s ease-in-out infinite alternate; }
   .play-garden-decor-slot[data-dropped] .play-decor-art { animation: play-garden-fade .4s ease-out both; }
 }
+
+/* 물 주기 단추는 밭 칸 안에 겹친다 — 위의 `.play-garden-plots button` 규칙(위치·격자·크기)을 물려받아 밭 아래 따로 쌓이던 문제 */
+.play-garden-plots .play-garden-plot { position: relative; display: block; }
+.play-garden-plots .play-garden-water { position: absolute; z-index: 2; right: 8px; bottom: 8px; display: inline-flex; place-items: initial; width: auto; min-height: 44px; padding: 0 12px; border: 2px solid #7fb4de; border-radius: 999px; background: #eef7ff; color: #1f5582; }
