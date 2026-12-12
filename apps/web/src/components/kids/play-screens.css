@@ -1604,3 +1604,7 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
   .kids-root .play-tree-fly i { animation: play-dragon-heart-fade 1s ease-out var(--fly-d) forwards; }
   .kids-root .play-tree-tap[data-shake] .play-growth-stage-now { animation: play-tree-fade 0.6s ease-out; }
 }
+
+/* 비교 우위 87 — 날아가는 아이템을 넓게 흩뿌림·준 버튼은 꺼진 모양이 아니라 「완료」 배지 */
+@keyframes play-item-fly { 0% { opacity: 0; transform: translate(var(--fly-x), 0) scale(0.6); } 15% { opacity: 1; } 55% { opacity: 1; transform: translate(calc(var(--fly-x) * 0.8), -170px) scale(1.1); } 100% { opacity: 0; transform: translate(calc(var(--fly-x) * 0.15), -120px) scale(0.2); } }
+.kids-root .play-tree-item[disabled][aria-label$='!'] { opacity: 1; background: #fff; color: #1f8a5c; box-shadow: 0 0 0 4px #5ed6aa, 0 6px 0 rgba(0, 0, 0, 0.2); }
