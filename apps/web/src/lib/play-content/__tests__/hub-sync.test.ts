@@ -77,9 +77,26 @@ describe('hub-sync nested three-way merge', () => {
     const local = '{"plots":[null,null],"vases":0,"decor":["flag"]}'
     expect(JSON.parse(mergeValue(server, local, base))).toEqual({ plots: ['daisy', null], vases: 0, decor: ['flag'] })
   })
-  it('positional arrays changed on both pads take this pad\'s version, never a union', () => {
+  it('positional arrays merge slot by slot — each pad\'s own plot survives', () => {
     const base = '{"plots":[null,null]}'
-    expect(JSON.parse(mergeValue('{"plots":["daisy",null]}', '{"plots":[null,"rose"]}', base))).toEqual({ plots: [null, 'rose'] })
+    expect(JSON.parse(mergeValue('{"plots":["daisy",null]}', '{"plots":[null,"rose"]}', base))).toEqual({ plots: ['daisy', 'rose'] })
+  })
+  it('a plot harvested on another pad is not revived by this pad\'s stale copy', () => {
+    const base = '{"plots":["daisy",null],"earned":10}'
+    const server = '{"plots":[null,null],"earned":16}'
+    const local = '{"plots":["daisy","rose"],"earned":10}'
+    expect(JSON.parse(mergeValue(server, local, base))).toEqual({ plots: [null, 'rose'], earned: 16 })
+  })
+  it('keeps identical log entries made on two pads (same snack twice is two purchases)', () => {
+    const base = '[{"d":5,"i":"cookie"}]'
+    const server = '[{"d":5,"i":"cookie"},{"d":6,"i":"cake"}]'
+    const local = '[{"d":5,"i":"cookie"},{"d":6,"i":"cake"},{"d":6,"i":"cake"}]'
+    expect(JSON.parse(mergeValue(server, local, base))).toHaveLength(4)
+    expect(JSON.parse(mergeValue('[{"d":6,"i":"cake"}]', '[{"d":6,"i":"cake"},{"d":6,"i":"cake"}]'))).toHaveLength(2)
+  })
+  it('adds both pads\' growth to spent/earned counters but keeps max for seen levels', () => {
+    expect(JSON.parse(mergeValue('{"paid":30,"stage":3}', '{"paid":25,"stage":3}', '{"paid":20,"stage":2}'))).toEqual({ paid: 35, stage: 3 })
+    expect(JSON.parse(mergeValue('{"refunded":4}', '{"refunded":6}', '{"refunded":2}'))).toEqual({ refunded: 8 })
   })
   it('still unions without a base and keeps non-JSON strings from this pad', () => {
     expect(mergeValue('{"a":[1]}', '{"a":[2]}')).toBe('{"a":[1,2]}')

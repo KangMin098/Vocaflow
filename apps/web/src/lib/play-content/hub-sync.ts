@@ -1,8 +1,8 @@
 // apps/web/src/lib/play-content/hub-sync.ts
 // 성장 허브 놀이 상태(localStorage `everyen-play-<이름>:<아이>[:<보조>]`)를 서버 한 줄과 맞추는 순수 함수.
 // 저장 키에서 아이 id 를 `*` 로 바꾼 꼴로 주고받는다 — 서버 줄은 아이마다 하나라 id 를 되풀이할 필요가 없다.
-// 합치기 규칙(mergeHubState): 마지막 맞춤 이후 한쪽만 바뀐 키는 바뀐 쪽. 둘 다 바뀌면 배열은 합집합(서버 순서 뒤에
-// 기기에만 있던 것), 숫자는 큰 쪽(본 수·단계는 줄지 않는다), 객체는 얕게 합치되 같은 칸은 이 기기 값, 나머지는 이 기기 값.
+// 합치기 규칙(mergeHubState): 마지막 맞춤 이후 한쪽만 바뀐 키는 바뀐 쪽. 둘 다 바뀌면 mergeParsed — 기록 배열은 개수를 지켜
+// 붙이고, 자리 배열은 칸마다, 쌓이는 금화 숫자는 늘어난 만큼 더하고, 객체는 칸마다 세 갈래로 합친다.
 // 금화 잔액은 저장하지 않는다(기록에서 계산) — 쓴 금화(paid)가 합집합이라 두 기기에서 따로 써도 둘 다 빠진다.
 
 export type HubState = Readonly<Record<string, string>>
@@ -52,26 +52,48 @@ const isPlain = (value: unknown): value is Record<string, unknown> => typeof val
 /** 같은 키의 두 값을 합친다. 결과는 저장 문자열. */
 const same = (x: unknown, y: unknown) => JSON.stringify(x) === JSON.stringify(y)
 
-/** 파싱된 두 값을 합친다. base 가 있으면 객체는 칸마다 세 갈래로(한쪽만 바뀐 칸은 바뀐 쪽), 없으면 이 기기가 이긴다. */
-function mergeParsed(a: unknown, b: unknown, base: unknown): unknown {
-  if (Array.isArray(a) && Array.isArray(b)) {
-    const seen = new Set<string>(), out: unknown[] = []
-    for (const item of [...a, ...b]) {
-      const id = JSON.stringify(item)
-      if (!seen.has(id)) { seen.add(id); out.push(item) }
-    }
-    return out
+/** 쌓이는 기록 숫자(쓴·번·돌려받은 금화 등) — 두 기기에서 모두 늘었으면 늘어난 만큼을 더한다. 나머지 숫자는 큰 쪽(본 단계는 줄지 않는다). */
+const COUNTER = /paid|spent|earned|refund|cost|trimmed|used|bonus/i
+
+/** b 에만 더 있는 것(개수 기준) — 같은 날 같은 간식 두 번처럼 똑같은 기록도 하나로 줄이지 않는다. */
+function extra(b: readonly unknown[], from: readonly unknown[]): unknown[] {
+  const left = new Map<string, number>()
+  for (const item of from) { const id = JSON.stringify(item); left.set(id, (left.get(id) ?? 0) + 1) }
+  const out: unknown[] = []
+  for (const item of b) {
+    const id = JSON.stringify(item), n = left.get(id) ?? 0
+    if (n > 0) left.set(id, n - 1); else out.push(item)
   }
-  if (typeof a === 'number' && typeof b === 'number') return Math.max(a, b)
+  return out
+}
+
+/**
+ * 파싱된 두 값(a 서버 · b 이 기기)을 합친다. base 는 마지막으로 맞춘 값.
+ * - 배열: 자리 배열(빈 칸 null 이 있고 세 길이가 같음 — 정원 밭)은 칸마다 세 갈래, 나머지는 서버 + 이 기기에서 새로 생긴 것(개수 기준).
+ * - 숫자: 한쪽만 바뀌면 바뀐 쪽, 둘 다 늘어난 쌓이는 기록은 늘어난 만큼 더하기, 그 밖은 큰 쪽.
+ * - 객체: 칸마다 세 갈래(한쪽만 바뀐 칸은 바뀐 쪽), 둘 다 바뀐 칸은 다시 합친다. 그 밖은 이 기기 값.
+ */
+function mergeParsed(a: unknown, b: unknown, base: unknown, key = ''): unknown {
+  if (same(a, b)) return b
+  if (base !== undefined && same(b, base)) return a
+  if (base !== undefined && same(a, base)) return b
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const from = Array.isArray(base) ? base : null
+    if (from && a.length === b.length && b.length === from.length && [...a, ...b, ...from].some(item => item === null))
+      return b.map((item, i) => same(item, from[i]) ? a[i] : same(a[i], from[i]) ? item : mergeParsed(a[i], item, from[i]))
+    // base 가 있으면 이 기기에서 새로 생긴 것만, 없으면 서버에 없는 것만 붙인다
+    return [...a, ...extra(b, from ?? a)]
+  }
+  if (typeof a === 'number' && typeof b === 'number') {
+    if (typeof base === 'number' && COUNTER.test(key) && a >= base && b >= base) return base + (a - base) + (b - base)
+    return Math.max(a, b)
+  }
   if (isPlain(a) && isPlain(b)) {
-    const from = isPlain(base) ? base : null
+    const from = isPlain(base) ? base : undefined
     const out: Record<string, unknown> = {}
-    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
-      const s = a[key], l = b[key], o = from?.[key]
-      if (s === undefined) { out[key] = l; continue }
-      if (l === undefined) { out[key] = s; continue }
-      // 정원 밭 배열처럼 자리 순서가 뜻인 배열은 합집합이 아니라 바뀐 쪽을 고른다
-      out[key] = from && same(l, o) ? s : from && same(s, o) ? l : isPlain(s) && isPlain(l) ? mergeParsed(s, l, o) : Array.isArray(s) && Array.isArray(l) && from ? l : mergeParsed(s, l, undefined)
+    for (const sub of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const s = a[sub], l = b[sub]
+      out[sub] = s === undefined ? l : l === undefined ? s : mergeParsed(s, l, from?.[sub], sub)
     }
     return out
   }
