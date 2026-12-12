@@ -27,6 +27,12 @@ import { CARE_ITEMS, careSpent, cleanCare, dayNumber, MOOD_NAMES, moodToday, typ
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayBurst } from './PlayBurst'
 
+/** 받침에 맞춘 조사(을/를, 이/가) — 한글이 아니면 받침 없음으로 본다 */
+function josa(word: string, withFinal: string, withoutFinal: string): string {
+  const code = word.charCodeAt(word.length - 1) - 0xac00
+  return code >= 0 && code <= 11171 && code % 28 ? withFinal : withoutFinal
+}
+
 const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [decoration.id, decoration])) as Record<DecorationId, (typeof DECORATIONS)[number]>
 /** 받거나 산 뒤 어디서 쓰는지 안내 */
 const USE_WHERE: Record<DecorPlace, string> = { wear: '동료 꾸미기에서 입혀 보세요', home: '동료의 집에 놓아 보세요', garden: '나의 정원에 놓아 보세요' }
@@ -559,7 +565,7 @@ function GiftPick({ growth, childId }: { growth: PlayGrowth; childId?: string })
   const { pending, offer } = giftPick(growth, granted)
   if (!childId) return null
   if (pending === 0 || offer.length === 0) return last
-    ? <p className="play-gift-done break-keep" role="status"><DecorArt id={last} /> {DECORATIONS_BY_ID[last].name}을(를) 받았어요! {USE_WHERE[DECORATIONS_BY_ID[last].place]}</p>
+    ? <p className="play-gift-done break-keep" role="status"><DecorArt id={last} /> {DECORATIONS_BY_ID[last].name}{josa(DECORATIONS_BY_ID[last].name, '을', '를')} 받았어요! {USE_WHERE[DECORATIONS_BY_ID[last].place]}</p>
     : null
   return <div className="play-gift-pick" role="group" aria-labelledby="play-gift-pick-title">
     <p id="play-gift-pick-title" className="break-keep"><Gift size={18} aria-hidden="true" /> 도장 선물 — 하나를 골라요{pending > 1 ? ` (${pending}개 남음)` : ''}</p>
@@ -757,7 +763,7 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
       : <p className="play-shop-empty break-keep">상점의 아이템을 모두 모았어요!</p>}
     {justBought && <div className="play-shop-got" role="status">
       <span className="play-shop-got-art"><DecorArt id={justBought} /></span>
-      <p className="break-keep"><b>{DECORATIONS_BY_ID[justBought].name}</b>을(를) 샀어요! {USE_WHERE[DECORATIONS_BY_ID[justBought].place]}</p>
+      <p className="break-keep"><b>{DECORATIONS_BY_ID[justBought].name}</b>{josa(DECORATIONS_BY_ID[justBought].name, '을', '를')} 샀어요! {USE_WHERE[DECORATIONS_BY_ID[justBought].place]}</p>
       <PlayBurst pieces={12} />
     </div>}
   </section>
@@ -813,7 +819,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     {given && CARE_ITEMS.find(item => item.id === given.id)?.kind === 'snack' && <div key={given.n} className="play-care-react" role="status">
       <span className="play-care-react-face" aria-hidden="true"><i /><i /><u /></span>
       <span className="play-care-react-hearts" aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Heart key={index} size={26} style={{ '--hr-i': index } as React.CSSProperties} />)}</span>
-      <b className="break-keep">{petName ?? companionName}이(가) {CARE_ITEMS.find(item => item.id === given.id)!.name}을(를) 냠냠 맛있게 먹었어요!</b>
+      <b className="break-keep">{petName ?? companionName}{josa(petName ?? companionName, '이', '가')} {CARE_ITEMS.find(item => item.id === given.id)!.name}{josa(CARE_ITEMS.find(item => item.id === given.id)!.name, '을', '를')} 냠냠 맛있게 먹었어요!</b>
     </div>}
     <ul className="play-care-list">
       {CARE_ITEMS.map(item => <li key={item.id} data-kind={item.kind}>
@@ -834,6 +840,6 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
           : <ol>{entries.map(entry => <li key={entry.day} className="break-keep"><b>{entry.date}</b> {entry.sentence}</li>)}</ol>
       })()}
     </section>
-    <p className="play-care-note break-keep">돌봄은 기분만 올려요. {companionName}이(가) 자라는 건 영어 놀이를 할 때예요.</p>
+    <p className="play-care-note break-keep">돌봄은 기분만 올려요. {companionName}{josa(companionName, '이', '가')} 자라는 건 영어 놀이를 할 때예요.</p>
   </section>
 }
