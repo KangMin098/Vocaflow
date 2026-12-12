@@ -6,7 +6,7 @@
 import { BookOpen, Droplets, Ear, Mic, PenLine, Sprout } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
-import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_AT, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
 
@@ -40,7 +40,7 @@ export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childI
   return <section className="play-growth" aria-labelledby="play-growth-title">
     {childId && <GrowthCelebration childId={childId} growth={growth} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
-    <GrowthStageArt growth={growth} />
+    <GrowthStageArt growth={growth} childId={childId} />
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>
     <ul className="play-growth-branches">
@@ -81,11 +81,21 @@ export function treeStage(growth: PlayGrowth): number {
 /** 살아 있는 성장 나무(은행 앱 「키우기」 비교 우위 작업): 장면 속 나무 + 늘 움직이는 생기 + 매일 「물 주기」 + 가지 방울 먹이기 + 단계 축하.
  * 물·방울은 오늘 실제로 한 학습 횟수에서만 나온다 — 누르는 행동은 이미 한 학습을 나무에 「보여 주는」 연출이지 성장을 새로 만들지 않는다.
  * 움직임 줄이기에서는 페이드만 남는다. */
-export function GrowthStageArt({ growth }: { growth: PlayGrowth }) {
+export function GrowthStageArt({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
   const stage = treeStage(growth)
   const todayTotal = SKILLS.reduce((total, skill) => total + growth.skills[skill].today, 0)
   const grewToday = todayTotal > 0
   const ahead = SKILLS.filter(skill => skillStage(skill, growth).stage > stage).length
+  // 다음 나무 단계까지: 아직 그 단계에 못 간 가지들이 문턱까지 더 해야 하는 실제 횟수의 합(모자라면 재지 않는다 — 문턱이 없으면 0)
+  const nextAt = stage < STAGE_AT.length ? STAGE_AT[stage] : null
+  const toGo = nextAt === null ? 0 : SKILLS.reduce((sum, skill) => sum + Math.max(0, nextAt - growth.skills[skill].total), 0)
+  const percent = nextAt === null ? 100 : Math.round((SKILLS.reduce((sum, skill) => sum + Math.min(1, growth.skills[skill].total / nextAt), 0) / SKILLS.length) * 100)
+  const totalNow = SKILLS.reduce((sum, skill) => sum + growth.skills[skill].total, 0)
+  // 물은 새 학습이 생길 때마다 한 번: 마지막으로 물 준 때의 누적 횟수를 기억한다(같은 기록으로 두 번 못 준다)
+  const waterKey = childId ? `everyen-play-tree-water:${childId}` : null
+  const [wateredAt, setWateredAt] = useState<number | null>(null)
+  useEffect(() => { if (!waterKey) return; try { const raw = localStorage.getItem(waterKey); setWateredAt(raw === null ? null : Number(raw)) } catch { /* 저장소 없음 */ } }, [waterKey])
+  const alreadyWatered = wateredAt !== null && wateredAt >= totalNow
   const [shake, setShake] = useState(0)
   const [watered, setWatered] = useState(false)
   const [fed, setFed] = useState<Skill[]>([])
@@ -95,7 +105,7 @@ export function GrowthStageArt({ growth }: { growth: PlayGrowth }) {
     return () => clearTimeout(timer)
   }, [shake])
   const fill = ((stage - 1 + ahead / SKILLS.length) / (STAGE_NAMES.length - 1)) * 100
-  const water = () => { setWatered(true); setFed(SKILLS.filter(skill => growth.skills[skill].today > 0)); setShake(count => count + 1) }
+  const water = () => { if (waterKey) { try { localStorage.setItem(waterKey, String(totalNow)) } catch { /* 저장소 없음 */ } } setWateredAt(totalNow); setWatered(true); setFed(SKILLS.filter(skill => growth.skills[skill].today > 0)); setShake(count => count + 1) }
   return <div className="play-tree-live" data-stage={stage} data-grew={grewToday || undefined} data-watered={watered || undefined}>
     <div className="play-tree-stage-box">
       <span className="play-tree-sky" aria-hidden="true" />
@@ -127,14 +137,15 @@ export function GrowthStageArt({ growth }: { growth: PlayGrowth }) {
       {grewToday && <p className="play-tree-ribbon break-keep" aria-hidden="true">오늘도 자랐어요!</p>}
     </div>
     <div className="play-tree-care">
-      <div className="play-tree-gauge" role="progressbar" aria-label={`다음 「${STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)]}」 단계까지`} aria-valuemin={0} aria-valuemax={SKILLS.length} aria-valuenow={ahead}>
-        <span style={{ '--gauge': `${(ahead / SKILLS.length) * 100}%` } as React.CSSProperties} />
-        <p className="break-keep">{stage < STAGE_NAMES.length ? <>다음 「{STAGE_NAMES[stage]}」까지 가지 <b>{ahead}</b>/{SKILLS.length}</> : <>나무가 다 자랐어요!</>}</p>
+      <div className="play-tree-gauge" role="progressbar" aria-label={`다음 「${STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)]}」 단계까지`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+        <span style={{ '--gauge': `${percent}%` } as React.CSSProperties} />
+        <p className="break-keep">{nextAt !== null ? <>「{STAGE_NAMES[stage]}」까지 <b>{percent}%</b> · 놀이 {toGo}번 더</> : <>나무가 다 자랐어요!</>}</p>
       </div>
-      <button type="button" className="kids-button play-tree-water" disabled={!grewToday || watered} onClick={water}>
-        <Droplets size={30} aria-hidden="true" /><span className="break-keep">{watered ? '물 줬어요!' : grewToday ? `물 주기 ${todayTotal}` : '놀이하면 물이 생겨요'}</span>
+      <button type="button" className="kids-button play-tree-water" disabled={!grewToday || watered || alreadyWatered} onClick={water}>
+        <Droplets size={30} aria-hidden="true" /><span className="break-keep">{watered ? '물 줬어요!' : alreadyWatered ? '놀이하면 물이 또 생겨요' : grewToday ? `물 주기 ${todayTotal}` : '놀이하면 물이 생겨요'}</span>
       </button>
     </div>
+    <p className="play-tree-week" aria-label={`이번 주 ${growth.daysThisWeek}일 물 줬어요`}>{Array.from({ length: 7 }, (_, index) => <span key={index} data-on={index < growth.daysThisWeek || undefined} aria-hidden="true"><Droplets size={18} /></span>)}<b aria-hidden="true">이번 주 {growth.daysThisWeek}일</b></p>
     <ol className="play-growth-stage-path" aria-label="나무가 자라는 다섯 단계" style={{ '--path-fill': `${fill}%` } as React.CSSProperties}>
       {STAGE_NAMES.map((name, index) => <li key={name} data-state={index + 1 < stage ? 'done' : index + 1 === stage ? 'now' : 'next'} aria-current={index + 1 === stage ? 'step' : undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
