@@ -11,6 +11,7 @@ import { nextSpecies, speciesArt, speciesForLevel } from '@/lib/play-content/tre
 import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_AT, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
+import { PlayDragon } from './PlayDragon'
 import { sfx } from '@/lib/play-content/sfx'
 
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
@@ -44,6 +45,7 @@ export function PlayGrowthTree({ growth, childId, levelOrder }: { growth: PlayGr
     {childId && <GrowthCelebration childId={childId} growth={growth} levelOrder={levelOrder} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
     <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} />
+    <PlayDragon growth={growth} childId={childId} levelOrder={levelOrder} />
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>
     <ul className="play-growth-branches">

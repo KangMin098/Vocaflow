@@ -1476,3 +1476,41 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
   .kids-root .play-growth-party-pip{animation:play-pip-evolve 1.6s cubic-bezier(.2,.9,.3,1.3) .6s both}
 }
 @keyframes play-pip-evolve{0%{opacity:0;transform:scale(.4);filter:brightness(0) drop-shadow(0 0 20px #fff)}45%{opacity:1;filter:brightness(0) drop-shadow(0 0 30px #fff)}60%{transform:scale(1.15);filter:brightness(3)}100%{transform:scale(1);filter:none}}
+
+/* 비교 우위 83 — 영어 드래곤 둥지 */
+.play-dragon { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin: 14px auto 0; max-width: 640px; padding: 14px 20px; border-radius: 28px; background: radial-gradient(120% 140% at 0% 100%, rgba(94, 214, 170, 0.28), transparent 60%), rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 2px rgba(126, 232, 190, 0.25); }
+.play-dragon-pet { position: relative; width: 150px; height: 150px; display: grid; place-items: end center; border: 0; background: none; cursor: pointer; border-radius: 24px; }
+.play-dragon-pet:focus-visible { outline: 3px solid #ffd23f; outline-offset: 4px; }
+.play-dragon-pet img { position: relative; max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); animation: play-dragon-idle 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
+.play-dragon[data-stage='1'] .play-dragon-pet img { animation: play-dragon-wobble 2.4s ease-in-out infinite; }
+.play-dragon[data-stage='5'] .play-dragon-pet img { animation: play-dragon-fly 3s ease-in-out infinite; }
+.play-dragon-glow { position: absolute; inset: 20% 10% 0; border-radius: 50%; background: radial-gradient(circle, rgba(126, 232, 190, 0.55), transparent 70%); animation: play-dragon-glow 2.8s ease-in-out infinite; }
+.play-dragon-pet[data-pet] img { animation: play-dragon-happy 0.9s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.play-dragon[data-evolved] .play-dragon-pet img { animation: play-dragon-evolve 1.4s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.play-dragon-hearts svg { position: absolute; left: var(--ht-x); bottom: 40%; color: #ff6fa5; fill: #ff6fa5; opacity: 0; animation: play-dragon-heart 1.1s ease-out var(--ht-d) forwards; }
+.play-dragon-name { margin: 0; font-size: 1.35rem; color: #fff; }
+.play-dragon-name small { margin-left: 6px; font-size: 0.85rem; color: #9ee8c8; }
+.play-dragon-why { margin: 4px 0 8px; color: #dff7ec; }
+.play-dragon-steps { display: flex; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.play-dragon-steps li { width: 28px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.15); }
+.play-dragon-steps li[data-done] { background: linear-gradient(90deg, #5ed6aa, #ffd23f); }
+.play-dragon-next { margin: 0; font-size: 0.95rem; color: #c9c3ff; }
+.play-dragon-next em { font-style: normal; color: #ffd23f; font-weight: 700; }
+@keyframes play-dragon-idle { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-4px) scale(1.02, 0.98); } }
+@keyframes play-dragon-wobble { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-7deg); } 84% { transform: rotate(6deg); } 92% { transform: rotate(-3deg); } }
+@keyframes play-dragon-fly { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
+@keyframes play-dragon-glow { 0%, 100% { opacity: 0.55; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes play-dragon-happy { 0% { transform: scale(1); } 30% { transform: scale(1.15, 0.85); } 60% { transform: scale(0.92, 1.1) translateY(-10px); } 100% { transform: scale(1); } }
+@keyframes play-dragon-evolve { 0% { transform: scale(0.3); filter: brightness(4) drop-shadow(0 0 30px #fff); } 60% { transform: scale(1.15); filter: brightness(1.6) drop-shadow(0 0 20px #7ee8be); } 100% { transform: scale(1); } }
+@keyframes play-dragon-heart { 0% { opacity: 0; transform: translateY(0) scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-70px) scale(1.2); } }
+@media (max-width: 520px) { .play-dragon { grid-template-columns: 1fr; justify-items: center; text-align: center; } .play-dragon-steps { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) {
+  .play-dragon-pet img, .play-dragon-glow, .play-dragon-pet[data-pet] img, .play-dragon[data-evolved] .play-dragon-pet img { animation: play-tree-fade 0.6s ease-out; }
+  .play-dragon-hearts svg { animation: play-dragon-heart-fade 1s ease-out forwards; }
+}
+@keyframes play-dragon-heart-fade { 0%, 100% { opacity: 0; } 40% { opacity: 1; } }
+@keyframes play-tree-fade { from { opacity: 0.4; } to { opacity: 1; } }
+.play-dragon-pet img { scale: var(--dg-scale, 1); }
+.play-dragon[data-stage='1'], .play-dragon[data-stage='2'] { --dg-scale: 2.3; }
+.play-dragon[data-stage='3'] { --dg-scale: 1.8; }
+.play-dragon[data-stage='4'] { --dg-scale: 1.3; }

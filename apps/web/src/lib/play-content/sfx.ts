@@ -9,7 +9,7 @@ export const PLAY_SFX_KEY = 'everyen-play-sfx'
 export type SfxName =
   | 'tap' | 'correct' | 'retry' | 'hint' | 'combo' | 'combo-hot' | 'start' | 'half' | 'last'
   | 'burst' | 'best' | 'star' | 'finish' | 'again' | 'open' | 'stamp' | 'mail' | 'gift' | 'flip'
-  | 'water' | 'sun' | 'feed' | 'rustle' | 'grow'
+  | 'water' | 'sun' | 'feed' | 'rustle' | 'grow' | 'chirp' | 'hatch' | 'roar'
 
 type Note = { f: number; at: number; d: number; wave?: OscillatorType; g?: number; slide?: number }
 
@@ -40,6 +40,9 @@ export const SFX: Record<SfxName, Note[]> = {
   feed: [{ f: 523, at: 0, d: 0.05, g: 0.05, slide: 784 }, { f: 659, at: 0.08, d: 0.05, g: 0.05, slide: 988 }, { f: 784, at: 0.16, d: 0.05, g: 0.05, slide: 1175 }, { f: 1047, at: 0.26, d: 0.18, g: 0.05 }],
   rustle: [{ f: 2400, at: 0, d: 0.05, wave: 'square', g: 0.012, slide: 1800 }, { f: 2200, at: 0.06, d: 0.05, wave: 'square', g: 0.012, slide: 1600 }],
   grow: [{ f: 392, at: 0, d: 0.12 }, { f: 523, at: 0.12, d: 0.12 }, { f: 659, at: 0.24, d: 0.12 }, { f: 784, at: 0.36, d: 0.12 }, { f: 1047, at: 0.48, d: 0.22 }],
+  chirp: [{ f: 1320, at: 0, d: 0.08, slide: 1760 }, { f: 1560, at: 0.1, d: 0.1, slide: 2100 }],
+  hatch: [{ f: 900, at: 0, d: 0.04, wave: 'square', g: 0.02 }, { f: 700, at: 0.08, d: 0.04, wave: 'square', g: 0.02 }, { f: 523, at: 0.2, d: 0.12 }, { f: 784, at: 0.32, d: 0.14 }, { f: 1047, at: 0.46, d: 0.2 }],
+  roar: [{ f: 220, at: 0, d: 0.3, wave: 'sawtooth', g: 0.05, slide: 330 }, { f: 440, at: 0.25, d: 0.3, wave: 'triangle', slide: 660 }],
 }
 
 export function sfxEnabled(): boolean {
