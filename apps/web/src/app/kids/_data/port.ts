@@ -4,7 +4,7 @@ import type { PlayCommands } from '@/lib/play-port/contract'
 import { createKidsProfile, loadKidsProgress, saveKidsProgress, selectKidsProfile, submitKidsQuizSupportStep, submitKidsUnitQuiz } from '../actions'
 import { loadPlayAssessment, openPlayPraise, sendPlayPraise, setPlayBookFavorite, setPlayLevel, submitPlayAssessment } from './expansion-actions'
 import { savePlayLearningSchedule } from './learning-schedule-actions'
-import { submitPlayReview } from './review-actions'
+import { submitPlayRecall, submitPlayReview } from './review-actions'
 import { beginKidsBookRead, beginKidsCourse, equipKidsRoomItem, purchaseKidsRoomItem, recordKidsBookPage, reloadKidsRewards, setKidsDailyLimit } from './rewards-actions'
 import { reloadPlayWorksheets } from './worksheets-actions'
 
@@ -13,7 +13,7 @@ export const serverActionPort: PlayCommands = {
   submitUnitQuiz: submitKidsUnitQuiz, submitQuizSupportStep: submitKidsQuizSupportStep,
   setBookFavorite: setPlayBookFavorite, sendPraise: sendPlayPraise, openPraise: openPlayPraise, setLevel: setPlayLevel,
   loadAssessment: loadPlayAssessment, submitAssessment: submitPlayAssessment,
-  saveLearningSchedule: savePlayLearningSchedule, submitReview: submitPlayReview,
+  saveLearningSchedule: savePlayLearningSchedule, submitReview: submitPlayReview, submitRecall: submitPlayRecall,
   reloadRewards: reloadKidsRewards, beginCourse: beginKidsCourse, purchaseRoomItem: purchaseKidsRoomItem, equipRoomItem: equipKidsRoomItem,
   setDailyLimit: setKidsDailyLimit, beginBookRead: beginKidsBookRead, recordBookPage: recordKidsBookPage, reloadWorksheets: reloadPlayWorksheets,
 }

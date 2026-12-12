@@ -1,14 +1,15 @@
 // apps/web/src/app/kids/_data/word-memory-server.ts
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { KidsWord } from '@/components/kids/contracts'
-import { activityWords } from '@/components/kids/contracts'
+import type { KidsActivity, KidsWord } from '@/components/kids/contracts'
+import { activityWords, expectedActivityResponse } from '@/components/kids/contracts'
 import { guardianClient, ownedChild } from './profiles'
 import { loadKidsCourse } from './load-course'
 import { receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
 import { computeGrowth, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
-type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: { correct?: unknown; assisted?: unknown } | null; created_at: string }
+type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
+type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: ReceiptResponse | null; created_at: string }
 type GrowthRow = { response: { kind?: unknown; correct?: unknown; assisted?: unknown } | null; created_at: string }
 export type ReviewRow = { word: string; correct: boolean; created_at: string }
 export type PlayReviewWeekItem = { word: string; ko: string; correct: boolean; at: string }
@@ -48,7 +49,11 @@ export function reviewWeek(rows: ReviewRow[], words: Map<string, KidsWord>, now:
 }
 
 /** 코스 첫 응답 + 다시 만나기 응답 → 낱말 증거와 이 아이가 만난 낱말 그림 모음. 기록은 쪽으로 끝까지 읽는다(최근 기록이 잘리지 않게). */
-export async function readPlayWordEvidence(db: SupabaseClient, guardianId: string, childId: string): Promise<{ evidence: WordEvidence[]; words: Map<string, KidsWord>; reviews: ReviewRow[] }> {
+/**
+ * missing: 코스·판을 못 읽었거나 활동을 찾지 못해(최신 판으로도 살리지 못해) 증거에 넣지 못한 영수증 수(다시 만나기 영수증 포함).
+ * 0 이 아니면 낱말 수가 실제보다 작게 계산됐을 수 있다 — 나무가 degraded 로 알린다.
+ */
+export async function readPlayWordEvidence(db: SupabaseClient, guardianId: string, childId: string): Promise<{ evidence: WordEvidence[]; words: Map<string, KidsWord>; reviews: ReviewRow[]; missing: number }> {
   const [{ rows }, { rows: reviewRows }] = await Promise.all([
     // 같은 시각의 기록도 쪽 경계에서 빠지거나 겹치지 않게 기본 키로 순서를 고정한다
     readNewestRows<ReceiptRow>((from, to) => db.from('play_activity_receipts').select('course_id,revision,activity_id,response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
@@ -56,21 +61,57 @@ export async function readPlayWordEvidence(db: SupabaseClient, guardianId: strin
     readNewestRows<ReviewRow>((from, to) => db.from('play_review_receipts').select('word,correct,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
       .order('created_at', { ascending: false }).order('id', { ascending: false }).range(from, to)),
   ]).catch(() => { throw new Error('word evidence unavailable') })
-  const courses = new Map<string, Awaited<ReturnType<typeof loadKidsCourse>>['course']>()
+  // 코스 하나를 못 읽어도(던짐·null) 그 코스만 건너뛴다 — 나머지 기록으로 계산한다.
+  const courses = new Map<string, KidsCourse | null>()
   for (const key of new Set(rows.map(row => `${row.course_id}\u0000${row.revision}`))) {
     const [id, revision] = key.split('\u0000')
-    courses.set(key, (await loadKidsCourse(id, revision)).course)
+    courses.set(key, await safeCourse(id, revision))
   }
+  const latest = new Map<string, KidsCourse | null>()
   const evidence: WordEvidence[] = []
   const words = new Map<string, KidsWord>()
+  let missing = 0
   for (const row of rows) {
-    const activity = courses.get(`${row.course_id}\u0000${row.revision}`)?.activities.find(item => item.id === row.activity_id)
-    if (!activity || !row.response) continue
+    if (!row.response) continue
+    let activity: KidsActivity | null = courses.get(`${row.course_id}\u0000${row.revision}`)?.activities.find(item => item.id === row.activity_id) ?? null
+    if (!activity) {
+      // 그 판을 못 읽었거나(정적 카탈로그에서 빠진 옛 판·사전 확인 실패) 활동이 없다 → 같은 코스의 최신 판에서 같은 활동을 찾아 살린다.
+      if (!latest.has(row.course_id)) latest.set(row.course_id, await safeCourse(row.course_id))
+      activity = rescuedActivity(latest.get(row.course_id)?.activities.find(item => item.id === row.activity_id), row.response)
+    }
+    if (!activity) { missing++; continue }
     for (const word of activityWords(activity)) if (!words.has(word.word)) words.set(word.word, word)
     evidence.push(...receiptEvidence(activity, row.response, new Date(row.created_at)))
   }
-  for (const row of reviewRows) if (words.has(row.word)) evidence.push({ word: row.word, correct: row.correct, at: new Date(row.created_at) })
-  return { evidence, words, reviews: reviewRows }
+  for (const row of reviewRows) {
+    if (words.has(row.word)) evidence.push({ word: row.word, correct: row.correct, at: new Date(row.created_at) })
+    else missing++ // 받을 때는 만난 낱말이었다 — 지금 그 낱말의 코스를 못 읽어 빠진 증거다
+  }
+  return { evidence, words, reviews: reviewRows, missing }
+}
+
+type KidsCourse = NonNullable<Awaited<ReturnType<typeof loadKidsCourse>>['course']>
+async function safeCourse(id: string, revision?: string): Promise<KidsCourse | null> {
+  try { return (await loadKidsCourse(id, revision)).course } catch { return null }
+}
+
+/**
+ * 옛 판의 영수증을 최신 판의 같은 활동(activity_id)으로 계산해도 되는지.
+ * 판이 바뀌면 같은 id 라도 틀(kind)·정답 낱말(target)이 달라질 수 있다. 그래서 다음을 모두 만족할 때만 쓴다:
+ * - 저장된 틀(response.kind)이 최신 활동의 틀과 같다.
+ * - 저장된 첫 응답(firstResponse)을 최신 활동으로 다시 채점한 결과가 저장된 정답 여부(correct)와 같다
+ *   → 맞힌 영수증은 아이가 고른 것이 최신 판의 정답과 같다는 뜻이라 같은 낱말의 증거다.
+ * 판단할 수 없는 영수증(노출·도움·첫 응답 없음)은 살리지 않는다 — 만난 낱말 목록도 추측으로 늘리지 않는다.
+ * 한계: 틀린 영수증은 옛 정답이 최신 판과 달라도 다시 채점이 「틀림」으로 같을 수 있다(그 낱말 기억을 조금 낮추는 쪽 — 보상을 부풀리지 않는다).
+ */
+export function rescuedActivity(activity: KidsActivity | undefined, response: ReceiptResponse): KidsActivity | null {
+  if (!activity || response.kind !== activity.kind || typeof response.correct !== 'boolean' || response.assisted !== false) return null
+  const first = response.firstResponse
+  if (!Array.isArray(first) || first.some(value => typeof value !== 'string')) return null
+  const expected = expectedActivityResponse(activity)
+  if (!expected) return null
+  const regraded = expected.length === first.length && expected.every((value, index) => value === first[index])
+  return regraded === response.correct ? activity : null
 }
 
 /**
@@ -112,7 +153,7 @@ export async function loadPlayGrowth(childId: string, now: Date): Promise<PlayGr
   try {
     const { db, guardianId } = await guardianClient()
     await ownedChild(db, guardianId, childId)
-    const [{ evidence }, receipts] = await Promise.all([
+    const [{ evidence, missing }, receipts] = await Promise.all([
       readPlayWordEvidence(db, guardianId, childId),
       readNewestRows<GrowthRow>((from, to) => db.from('play_activity_receipts').select('response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
         .order('created_at', { ascending: false }).order('course_id', { ascending: false }).order('revision', { ascending: false }).order('activity_id', { ascending: false }).range(from, to)),
@@ -127,6 +168,7 @@ export async function loadPlayGrowth(childId: string, now: Date): Promise<PlayGr
       for (const skill of SKILLS) growth.skills[skill].total = Math.max(growth.skills[skill].total, totals[skill] ?? 0)
     }
     // 낱말 박물관은 기억한 낱말 이름이 있어야 실제 낱말로 진열한다 — 같은 보호자 소유 확인·같은 기록에서 같은 기준으로만 뽑는다.
-    return { ...growth, knownWords: knownWordList(memory), learnedWords: learnedWordList(memory) }
+    // 읽지 못한 영수증이 있으면 알린다(없으면 필드 생략) — 기기 쪽 바닥값(useGrowthFloor)이 줄어든 수를 그대로 그리지 않는다.
+    return { ...growth, knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), ...(missing > 0 ? { degraded: { missing } } : {}) }
   } catch { return null }
 }

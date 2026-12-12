@@ -31,7 +31,8 @@ test.beforeAll(async () => {
   mkdirSync(shotDir, { recursive: true })
 })
 
-async function open(page: Page, missing: string[], errors: string[]) {
+/** fixture: 기본(보상 루프 · 빈 기기) 또는 'features'(기능 상태를 기기에 심은 장면 — play-reward-loop-entry.tsx) */
+async function open(page: Page, missing: string[], errors: string[], fixture: 'reward-loop' | 'features' = 'reward-loop') {
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*', async route => {
     const url = new URL(route.request().url())
@@ -41,7 +42,7 @@ async function open(page: Page, missing: string[], errors: string[]) {
     missing.push(url.pathname)
     return route.fulfill({ status: 404, body: '' })
   })
-  await page.goto('/')
+  await page.goto(fixture === 'features' ? '/?fixture=features' : '/')
   await page.addScriptTag({ content: script })
   await expect(page.locator('[data-fixture-only="no-db"] .play-growth')).toBeVisible()
 }
@@ -212,5 +213,60 @@ test('Play 성장 허브 390px: 장면 우선 · 아래 아이콘 줄 · 전체 
   console.log(`[390px] first view (to 다음 놀이 1번) ${first}px · page height ${height}px · horizontal overflow ${overflow}px`)
   expect(overflow).toBeLessThanOrEqual(0)
   await page.screenshot({ path: path.join(shotDir, 'growth-390.png'), fullPage: true })
+  expect(errors).toEqual([])
+})
+
+// 심사 Round 8: 고정 데이터에 이번 기능 상태(흐려진 낱말 · 정원 밭 · 박물관 · 탐험 엽서/먼 곳 · 시즌 진행 · 집 손님 · 동료 재주)를 심고
+// 패드 가로(1180×820)·세로(820×1180)에서 탭(장르)마다 화면 사진 — 파일명 tab-<장르>-features-pad-<land|port>.png
+test('Play 성장 허브 기능 상태: 패드 가로·세로 탭마다 화면 사진', async ({ page }) => {
+  test.setTimeout(180_000)
+  const missing: string[] = [], errors: string[] = []
+  await page.setViewportSize({ width: 1180, height: 820 })
+  await open(page, missing, errors, 'features')
+  const tabs = page.getByRole('tablist', { name: '성장 놀이터' })
+  const tab = (label: string) => tabs.getByRole('tab', { name: label, exact: true })
+
+  // 가로: 「다음 놀이 1번」이 첫 화면 안에 다 보인다(Round 8 지적 1) · 흐려진 낱말 칩
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.waitForTimeout(600)
+  const next = page.locator('.play-hub-hero .play-hub-next-play')
+  await expect(next).toBeInViewport({ ratio: 1 })
+  const nextBox = (await next.boundingBox())!
+  expect(nextBox.y + nextBox.height).toBeLessThanOrEqual(820)
+  await expect(page.locator('.play-hub-stats li[data-stat=fading]')).toContainText('다시 만날 낱말 8')
+  await page.screenshot({ path: path.join(shotDir, 'growth-features-pad-land.png') })
+  for (const [id, label] of TAB_SHOTS) {
+    await tab(label).click()
+    await expect(tab(label)).toHaveAttribute('aria-selected', 'true')
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: path.join(shotDir, `tab-${id}-features-pad-land.png`) })
+  }
+  // 박물관: 지금 기억 목록에 없는 전시물은 빛이 바랜 채 남는다 · 동료: 흐려진 낱말 「Remember ___?」 놀이
+  await tab('박물관').click()
+  await expect(page.locator('.play-museum-case[data-dim]').first()).toBeVisible()
+  await tab('동료').click()
+  await expect(page.locator('section.play-recall')).toBeVisible()
+
+  // 세로: 장면 + 아래 아이콘 줄 → 탭마다 전체 화면 시트. 닫으면 어느 탭도 강조되지 않는다(Round 8 지적 2)
+  await page.setViewportSize({ width: 820, height: 1180 })
+  await page.waitForTimeout(800)
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.screenshot({ path: path.join(shotDir, 'growth-features-pad-port.png') })
+  for (const [id, label] of TAB_SHOTS) {
+    await tab(label).click()
+    const sheet = page.getByRole('dialog', { name: label })
+    await expect(sheet).toBeVisible()
+    await expect(tab(label)).toHaveAttribute('aria-selected', 'true')
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: path.join(shotDir, `tab-${id}-features-pad-port.png`) })
+    await sheet.getByRole('button', { name: `${label} 닫기` }).click()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(tab(label)).toHaveAttribute('aria-selected', 'false')
+    await expect(tabs.locator('[aria-selected="true"]')).toHaveCount(0)
+  }
+  await page.screenshot({ path: path.join(shotDir, 'growth-features-pad-port-closed.png') })
+  const broken = await page.evaluate(() => [...document.images].filter(img => img.complete && img.naturalWidth === 0).map(img => img.getAttribute('src')))
+  console.log('missing requests:', JSON.stringify([...new Set(missing)]))
+  console.log('broken images:', JSON.stringify(broken))
   expect(errors).toEqual([])
 })

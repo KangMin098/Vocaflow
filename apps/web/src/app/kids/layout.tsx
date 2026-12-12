@@ -14,6 +14,8 @@ import '@/components/kids/play-library.css'
 import '@/components/kids/play-screens.css'
 import { KidsUsageSession } from '@/components/kids/KidsUsage'
 import { PlayLocalRecordingsProvider } from '@/components/kids/PlayLocalRecordings'
+import { PlayRecallProvider } from '@/components/kids/PlayRecall'
+import { submitPlayRecall } from './_data/review-actions'
 import { loadKidsAccount } from './_data/profiles'
 import { PlayAccessibilityProvider } from '@/components/kids/PlayAccessibility'
 import { kidsRewardsEnabled, loadKidsRewards } from './_data/rewards-server'
@@ -33,5 +35,5 @@ export default async function KidsLayout({ children }: { children: React.ReactNo
   const account = await loadKidsAccount()
   if (!account.selectedId) return <div className="kids-root"><PlayAccessibilityProvider>{children}</PlayAccessibilityProvider></div>
   const state = await loadKidsRewards(account.selectedId)
-  return <div className="kids-root"><PlayAccessibilityProvider><PlayLocalRecordingsProvider key={account.selectedId} childId={account.selectedId}><KidsUsageSession key={account.selectedId} childId={account.selectedId} initialBudget={state.available ? state.timeBudget : null}>{children}</KidsUsageSession></PlayLocalRecordingsProvider></PlayAccessibilityProvider></div>
+  return <div className="kids-root"><PlayAccessibilityProvider><PlayLocalRecordingsProvider key={account.selectedId} childId={account.selectedId}><KidsUsageSession key={account.selectedId} childId={account.selectedId} initialBudget={state.available ? state.timeBudget : null}><PlayRecallProvider childId={account.selectedId} submit={submitPlayRecall}>{children}</PlayRecallProvider></KidsUsageSession></PlayLocalRecordingsProvider></PlayAccessibilityProvider></div>
 }

@@ -7,6 +7,7 @@ import { BellRing, CloudOff, Download, KeyRound, LogOut, RotateCcw, Settings2, U
 import { Moru } from '../Moru'
 import { PlayAccessibilityProvider } from '../PlayAccessibility'
 import { PlayLocalRecordingsProvider } from '../PlayLocalRecordings'
+import { PlayRecallProvider } from '../PlayRecall'
 import { KidsUsageSession } from '../KidsUsage'
 import { ParentalGate, PLAY_BACK_EVENT, useParentalGate } from './ParentalGate'
 import { appMedia } from '@/lib/play-port/media'
@@ -83,7 +84,7 @@ export function PlayAppProvider({ session, baseUrl, appVersion, storeUrl, openEx
   else if (phase === 'update') body = <PlayAppUpdate storeUrl={storeUrl} />
   else if (phase === 'offline') body = <PlayAppOffline onRetry={() => void boot()} />
   else if (phase === 'signed-out') body = <PlayAppLogin onSignIn={async (email, password) => { const result = await session.signIn(email, password); if (result === 'ok') setPhase('ready'); return result }} />
-  else body = <><GuardianCorner />{child ? <PlayLocalRecordingsProvider key={child} childId={child}><KidsUsageSession key={child} childId={child} initialBudget={budget}>{children}</KidsUsageSession></PlayLocalRecordingsProvider> : children}</>
+  else body = <><GuardianCorner />{child ? <PlayLocalRecordingsProvider key={child} childId={child}><KidsUsageSession key={child} childId={child} initialBudget={budget}><PlayRecallProvider childId={child} submit={port.submitRecall}>{children}</PlayRecallProvider></KidsUsageSession></PlayLocalRecordingsProvider> : children}</>
   return <div className="kids-root"><PlayAccessibilityProvider><AppContext.Provider value={value}><ParentalGate open={openExternal}>{body}</ParentalGate></AppContext.Provider></PlayAccessibilityProvider></div>
 }
 

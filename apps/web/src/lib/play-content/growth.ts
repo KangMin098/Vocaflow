@@ -49,14 +49,20 @@ export interface PlayGrowth {
   knownWords?: string[]
   /** 한 번이라도 기억한 낱말 목록(learned 기준, 소문자·정렬). 서버 기록에서 왔을 때만 있다. */
   learnedWords?: string[]
+  /** 코스·판을 못 읽어 증거에 넣지 못한 영수증이 있었다(missing = 그 수). 이때 낱말 수는 실제보다 작을 수 있다. 없으면 필드가 없다. */
+  degraded?: { missing: number }
 }
 export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null }
 
 const DAY = 86400000
 const KNOWN_RETRIEVABILITY = 0.9
-/** 「기억하는 낱말」 기준 한 곳: 두 번 넘게 만나 지금 떠올릴 가능성 90% 이상. */
-export const isKnownMemory = (item: GrowthMemory): boolean => item.reviews >= 2 && item.retrievability >= KNOWN_RETRIEVABILITY
-/** 「한 번이라도 기억한 낱말」 기준: 지금 기억하거나, 기억 기준을 넘은 적이 있다. */
+/**
+ * 「기억하는 낱말」 기준 한 곳: 두 번 넘게 만나 지금 떠올릴 가능성 90% 이상.
+ * everKnown 을 아는 기록(서버)에서는 기억 기준을 넘은 적이 있어야 한다 — 한 코스 안에서 연달아 맞히거나(간격 규칙 전)
+ * 두 번 연달아 틀린 직후처럼 「지금 확률」만 높은 낱말을 기억으로 세지 않는다. 그래서 known ⊆ learned, fading ≥ 0 이 늘 맞는다.
+ */
+export const isKnownMemory = (item: GrowthMemory): boolean => item.reviews >= 2 && item.retrievability >= KNOWN_RETRIEVABILITY && item.everKnown !== false
+/** 「한 번이라도 기억한 낱말」 기준: 지금 기억하거나(everKnown 을 모르는 기기 계산), 기억 기준을 넘은 적이 있다. */
 export const isLearnedMemory = (item: GrowthMemory): boolean => isKnownMemory(item) || item.everKnown === true
 /** 보상·해금이 읽는 누적 기억 낱말 수. 옛 저장값(learned 없음)은 known 으로 대신한다. */
 export const learnedCount = (growth: Pick<PlayGrowth, 'words'>): number => Math.max(0, Math.floor(growth.words.learned ?? growth.words.known ?? 0))
@@ -68,6 +74,74 @@ export function knownWordList(memory: readonly (GrowthMemory & { word: string })
 export function learnedWordList(memory: readonly (GrowthMemory & { word: string })[]): string[] {
   return [...new Set(memory.filter(isLearnedMemory).map(item => item.word.trim().toLowerCase()).filter(Boolean))].sort()
 }
+/**
+ * 기기 바닥값: 이 기기에서 지금까지 본 가장 큰 「기억한 낱말」 수와 낱말 합집합.
+ * 서버 계산이 (코스를 못 읽는 등으로) 잠시 작아져도 화면의 기억 낱말·사다리·보상 수가 줄어 보이지 않게 한다.
+ * 모양은 최대값·합집합으로 바로 합칠 수 있게 단순하다(다른 기기 동기화에서도 combineGrowthFloors 로 합친다).
+ */
+export interface GrowthFloor { v: 1; learned: number; words: string[] }
+/** 바닥값에 두는 낱말 수 상한(먼저 들어온 낱말을 남긴다 — 수는 learned 로 따로 지켜 상한 때문에 줄지 않는다). */
+export const GROWTH_FLOOR_WORDS = 2000
+
+const floorWord = (word: unknown): string | null => typeof word === 'string' && word.trim() ? word.trim().toLowerCase() : null
+const floorWords = (cap: number, ...lists: readonly (readonly unknown[] | undefined)[]): string[] => {
+  const seen = new Set<string>()
+  for (const list of lists) for (const raw of list ?? []) {
+    if (seen.size >= cap) break
+    const word = floorWord(raw)
+    if (word) seen.add(word)
+  }
+  return [...seen].sort()
+}
+
+/** 저장된 값 → 바닥값. 모양이 다르면 null(없는 것으로 본다). */
+export function parseGrowthFloor(raw: unknown): GrowthFloor | null {
+  if (!raw || typeof raw !== 'object') return null
+  const value = raw as { v?: unknown; learned?: unknown; words?: unknown }
+  if (value.v !== 1 || typeof value.learned !== 'number' || !Number.isFinite(value.learned) || !Array.isArray(value.words)) return null
+  const words = floorWords(GROWTH_FLOOR_WORDS, value.words)
+  return { v: 1, learned: Math.max(0, Math.floor(value.learned), words.length), words }
+}
+
+/** 두 바닥값 합치기: 수는 큰 쪽, 낱말은 합집합(a 의 낱말을 먼저 남긴다). */
+export function combineGrowthFloors(a: GrowthFloor | null, b: GrowthFloor | null): GrowthFloor {
+  const words = floorWords(GROWTH_FLOOR_WORDS, a?.words, b?.words)
+  return { v: 1, learned: Math.max(a?.learned ?? 0, b?.learned ?? 0, words.length), words }
+}
+
+/** 지금 서버 성장을 바닥값에 더한다 — 바닥값은 절대 줄지 않는다. */
+export function mergeGrowthFloor(floor: GrowthFloor | null, growth: Pick<PlayGrowth, 'words' | 'learnedWords'>): GrowthFloor {
+  return combineGrowthFloors(floor, { v: 1, learned: learnedCount(growth), words: floorWords(GROWTH_FLOOR_WORDS, growth.learnedWords) })
+}
+
+/**
+ * 화면에 넘길 성장: learned = max(서버, 바닥값), learnedWords = 합집합, fading = learned − known(0 이상), 사다리(next/previous)도 learned 기준으로 다시 잡는다.
+ * 바닥값이 없으면 서버 값 그대로(같은 객체).
+ */
+export function applyGrowthFloor<T extends PlayGrowth>(growth: T, floor: GrowthFloor | null): T {
+  if (!floor) return growth
+  // 화면 목록은 상한 없이 합친다(서버 목록이 상한보다 길어도 잘라 보이지 않는다). 상한은 기기 저장에만 둔다.
+  const words = floorWords(Infinity, growth.learnedWords, floor.words)
+  const server = learnedCount(growth)
+  const learned = Math.max(server, floor.learned, words.length)
+  const sameWords = (growth.learnedWords?.length ?? 0) === words.length
+  if (learned === server && sameWords && growth.words.learned !== undefined) return growth
+  const known = Math.max(0, Math.floor(growth.words.known ?? 0))
+  return {
+    ...growth,
+    words: { ...growth.words, learned, fading: Math.max(0, learned - known), ...ladder(learned) },
+    ...(growth.learnedWords || words.length ? { learnedWords: words } : {}),
+  }
+}
+
+/** learned 기준 낱말 사다리 칸. */
+export function ladder(learned: number): { next: number; previous: number } {
+  return {
+    next: WORD_MILESTONES.find(mark => mark > learned) ?? WORD_MILESTONES[WORD_MILESTONES.length - 1],
+    previous: [...WORD_MILESTONES].reverse().find(mark => mark <= learned) ?? 0,
+  }
+}
+
 export const TREND_WEEKS = 4
 
 /** 날짜 칸(한국 시간 기준 하루). */
@@ -106,8 +180,7 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
   }
   const known = memory.filter(isKnownMemory).length
   const learned = memory.filter(isLearnedMemory).length
-  const next = WORD_MILESTONES.find(mark => mark > learned) ?? WORD_MILESTONES[WORD_MILESTONES.length - 1]
-  const previous = [...WORD_MILESTONES].reverse().find(mark => mark <= learned) ?? 0
+  const { next, previous } = ladder(learned)
   const rate = ([right, all]: number[]) => (all >= 5 ? Math.round((right / all) * 100) : null)
   return {
     skills,

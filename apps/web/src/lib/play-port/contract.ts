@@ -7,7 +7,7 @@
 import type { createKidsProfile, loadKidsProgress, saveKidsProgress, selectKidsProfile, submitKidsQuizSupportStep, submitKidsUnitQuiz } from '@/app/kids/actions'
 import type { loadPlayAssessment, openPlayPraise, sendPlayPraise, setPlayBookFavorite, setPlayLevel, submitPlayAssessment } from '@/app/kids/_data/expansion-actions'
 import type { savePlayLearningSchedule } from '@/app/kids/_data/learning-schedule-actions'
-import type { submitPlayReview } from '@/app/kids/_data/review-actions'
+import type { submitPlayRecall, submitPlayReview } from '@/app/kids/_data/review-actions'
 import type { beginKidsBookRead, beginKidsCourse, equipKidsRoomItem, purchaseKidsRoomItem, recordKidsBookPage, reloadKidsRewards, setKidsDailyLimit } from '@/app/kids/_data/rewards-actions'
 import type { reloadPlayWorksheets } from '@/app/kids/_data/worksheets-actions'
 
@@ -27,6 +27,7 @@ export interface PlayCommands {
   submitAssessment: typeof submitPlayAssessment
   saveLearningSchedule: typeof savePlayLearningSchedule
   submitReview: typeof submitPlayReview
+  submitRecall: typeof submitPlayRecall
   reloadRewards: typeof reloadKidsRewards
   beginCourse: typeof beginKidsCourse
   purchaseRoomItem: typeof purchaseKidsRoomItem
@@ -44,5 +45,5 @@ export const PLAY_COMMAND_NAMES = [
   'createProfile', 'selectProfile', 'loadProgress', 'saveProgress', 'submitUnitQuiz', 'submitQuizSupportStep',
   'setBookFavorite', 'sendPraise', 'openPraise', 'setLevel', 'loadAssessment', 'submitAssessment',
   'saveLearningSchedule', 'submitReview', 'reloadRewards', 'beginCourse', 'purchaseRoomItem', 'equipRoomItem',
-  'setDailyLimit', 'beginBookRead', 'recordBookPage', 'reloadWorksheets',
+  'setDailyLimit', 'beginBookRead', 'recordBookPage', 'reloadWorksheets', 'submitRecall',
 ] as const satisfies readonly PlayCommandName[]

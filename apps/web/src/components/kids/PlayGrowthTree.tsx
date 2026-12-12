@@ -23,6 +23,7 @@ import { SeasonQuest } from './PlaySeasonTrack'
 import type { CompanionState } from '@/lib/play-content/companions'
 import type { DecorationId } from '@/lib/play-content/decorations'
 import { sfx } from '@/lib/play-content/sfx'
+import { useGrowthFloor } from './useGrowthFloor'
 import './play-growth-tabs.css'
 
 const GROWTH_TABS = [
@@ -106,10 +107,13 @@ export function GrowthTabs({ childId, panels }: { childId?: string; panels: Reco
     event.preventDefault(); choose(GROWTH_TABS[next].id, true)
   }
   const label = GROWTH_TABS.find(entry => entry.id === tab)?.label ?? ''
+  // 좁은 화면(장면 우선)에서 탭은 시트를 여는 단추다 — 시트가 닫혀 있으면 어느 탭도 「선택됨」이 아니다(강조·aria-selected 모두 해제).
+  // 마지막 탭(tab)은 기억해 두고 키보드 차례(tabIndex 0)·닫은 뒤 초점 복귀에만 쓴다.
+  const shown = wide || sheet ? tab : null
   const panel = <div ref={panelRef} className="play-hub-panel" role="tabpanel" id={`play-growth-panel-${tab}`} aria-labelledby={`play-growth-tab-${tab}`} data-tab={tab}>{panels[tab]}</div>
   return <div className="play-hub-main" data-layout={wide ? 'wide' : 'scene'}>
     <div className="play-hub-tabs" role="tablist" aria-label="성장 놀이터" onKeyDown={onKey}>
-      {GROWTH_TABS.map(entry => <button key={entry.id} type="button" role="tab" id={`play-growth-tab-${entry.id}`} aria-selected={entry.id === tab} aria-controls={wide || sheet ? `play-growth-panel-${entry.id}` : undefined} tabIndex={entry.id === tab ? 0 : -1} className="play-hub-tab break-keep" onClick={() => { choose(entry.id); if (!wide) setSheet(true) }}><span className="play-hub-tab-icon" aria-hidden>{entry.icon}</span><span className="play-hub-tab-label">{entry.label}</span></button>)}
+      {GROWTH_TABS.map(entry => <button key={entry.id} type="button" role="tab" id={`play-growth-tab-${entry.id}`} aria-selected={entry.id === shown} aria-controls={entry.id === shown ? `play-growth-panel-${entry.id}` : undefined} tabIndex={entry.id === tab ? 0 : -1} className="play-hub-tab break-keep" onClick={() => { choose(entry.id); if (!wide) setSheet(true) }}><span className="play-hub-tab-icon" aria-hidden>{entry.icon}</span><span className="play-hub-tab-label">{entry.label}</span></button>)}
     </div>
     {wide ? panel : sheet && <div className="play-hub-sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={label} onKeyDown={onSheetKey}>
       <div className="play-hub-sheet-head"><b className="break-keep">{label}</b><button type="button" className="play-hub-sheet-close" aria-label={`${label} 닫기`} onClick={close}><X size={28} aria-hidden /></button></div>
@@ -290,7 +294,9 @@ function WeekGoalCheer({ childId, growth }: { childId: string; growth: PlayGrowt
 export const KIDS_PLAY_ROUTE = '/kids'
 
 /** levelProgress: 지금 레벨 코스 진척(lib/play-content/tree-species levelProgress) — 주지 않으면 레벨 막대를 그리지 않는다. */
-export function PlayGrowthTree({ growth, childId, levelOrder, levelProgress = null, onNextPlay, nextPlayHref }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; levelProgress?: LevelProgress | null; onNextPlay?: () => void; nextPlayHref?: string }) {
+export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, levelProgress = null, onNextPlay, nextPlayHref }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; levelProgress?: LevelProgress | null; onNextPlay?: () => void; nextPlayHref?: string }) {
+  // 서버가 다시 계산한 기억 낱말 수가 (옛 코스 판을 못 읽는 등으로) 내려가도 이 기기에서 이미 본 수 아래로 그리지 않는다 — 아래 모든 장르가 같은 값을 받는다
+  const growth = useGrowthFloor(serverGrowth, childId)
   // 사다리(next/previous)는 한 번이라도 기억한 낱말 기준 — 보이는 수도 같은 값을 쓴다(쉬어도 줄지 않는다)
   const { next, previous } = growth.words
   const learned = learnedCount(growth)

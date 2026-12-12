@@ -3,7 +3,7 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { canDoLines, PlayGrowthTree } from '../PlayGrowthTree'
+import { canDoLines, GrowthTabs, PlayGrowthTree } from '../PlayGrowthTree'
 import { seoulDay, type PlayGrowth } from '@/lib/play-content/growth'
 
 let host: HTMLDivElement, root: Root
@@ -254,6 +254,49 @@ describe('나의 영어 나무', () => {
       await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 12, learned: 33, fading: 21, met: 40, next: 60, previous: 30 } })} childId="kid-gain" />))
       expect(host.querySelector('.play-words-gain')).toBeNull() // 기준보다 적어도 「-N」을 보이지 않는다
     } finally { vi.useRealTimers() }
+  })
+  it('clears the tab highlight when the bottom sheet closes on a narrow screen, and keeps one selected tab on a wide screen', async () => {
+    const original = window.matchMedia
+    const panels = { buddy: <p>buddy</p>, home: <p>home</p>, garden: <p>garden</p>, market: <p>market</p>, trip: <p>trip</p>, museum: <p>museum</p>, event: <p>event</p> }
+    const selected = () => [...host.querySelectorAll<HTMLButtonElement>('[role=tab]')].filter(tab => tab.getAttribute('aria-selected') === 'true').map(tab => tab.id)
+    const tab = (id: string) => host.querySelector<HTMLButtonElement>(`#play-growth-tab-${id}`)!
+    try {
+      // 좁은 화면(패드 세로·휴대폰): 탭 = 시트를 여는 단추
+      window.matchMedia = vi.fn(() => ({ matches: false, media: '', addEventListener: vi.fn(), removeEventListener: vi.fn() })) as unknown as typeof window.matchMedia
+      localStorage.removeItem('everyen-play-growth-tab:kid-sheet')
+      await act(async () => root.render(<GrowthTabs childId="kid-sheet" panels={panels} />))
+      expect(host.querySelector('.play-hub-main')?.getAttribute('data-layout')).toBe('scene')
+      expect(selected()).toEqual([]) // 시트가 닫혀 있으면 어느 탭도 강조하지 않는다
+      expect(tab('buddy').tabIndex).toBe(0) // 키보드 차례는 남긴다
+      expect(tab('buddy').hasAttribute('aria-controls')).toBe(false)
+      await act(async () => tab('home').click())
+      expect(host.querySelector('[role=dialog]')?.getAttribute('aria-label')).toBe('집')
+      expect(selected()).toEqual(['play-growth-tab-home'])
+      expect(tab('home').getAttribute('aria-controls')).toBe('play-growth-panel-home')
+      // 닫기 단추로 닫으면 강조가 풀리고, 기억한 탭(집)으로 초점·키보드 차례가 돌아간다
+      await act(async () => host.querySelector<HTMLButtonElement>('.play-hub-sheet-close')!.click())
+      await act(async () => new Promise<void>(resolve => requestAnimationFrame(() => resolve())))
+      expect(host.querySelector('[role=dialog]')).toBeNull()
+      expect(selected()).toEqual([])
+      expect(tab('home').getAttribute('aria-selected')).toBe('false')
+      expect(tab('home').tabIndex).toBe(0)
+      expect(document.activeElement).toBe(tab('home'))
+      // Esc 로 닫아도 같다
+      await act(async () => tab('garden').click())
+      expect(selected()).toEqual(['play-growth-tab-garden'])
+      await act(async () => host.querySelector('[role=dialog]')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+      expect(host.querySelector('[role=dialog]')).toBeNull()
+      expect(selected()).toEqual([])
+      expect(localStorage.getItem('everyen-play-growth-tab:kid-sheet')).toBe('garden')
+      // 넓은 화면(패드 가로): 패널이 늘 보이므로 마지막 탭 하나가 선택된 채다
+      await act(async () => root.unmount())
+      root = createRoot(host)
+      window.matchMedia = vi.fn(() => ({ matches: true, media: '', addEventListener: vi.fn(), removeEventListener: vi.fn() })) as unknown as typeof window.matchMedia
+      await act(async () => root.render(<GrowthTabs childId="kid-sheet" panels={panels} />))
+      expect(host.querySelector('.play-hub-main')?.getAttribute('data-layout')).toBe('wide')
+      expect(selected()).toEqual(['play-growth-tab-garden'])
+      expect(host.querySelector('[role=tabpanel]')?.textContent).toBe('garden')
+    } finally { window.matchMedia = original }
   })
   it('builds can-do lines only from real counts, never level labels', () => {
     expect(canDoLines(growth())).toEqual(['영어 낱말 18개를 기억하고 있어요', '이번 주에는 처음 듣고 바로 맞힌 게 지난주보다 많아요', '영어 그림책과 문장을 12번 읽었어요'])

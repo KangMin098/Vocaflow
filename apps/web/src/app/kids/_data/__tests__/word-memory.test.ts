@@ -1,6 +1,7 @@
 // apps/web/src/app/kids/_data/__tests__/word-memory.test.ts
 import { describe, expect, it } from 'vitest'
-import { receiptEvidence, reviewWords, scoredWords, wordMemory, type WordEvidence } from '../word-memory'
+import { EVER_KNOWN_SPACING_FROM, receiptEvidence, reviewWords, scoredWords, wordMemory, type WordEvidence } from '../word-memory'
+import { computeGrowth, learnedWordList } from '@/lib/play-content/growth'
 import type { KidsActivity } from '@/components/kids/contracts'
 
 const day = (n: number) => new Date(Date.UTC(2026, 11, 1 + n, 1))
@@ -49,6 +50,38 @@ describe('wordMemory / reviewWords', () => {
     const many = ['a', 'b', 'c', 'd'].map(w => ({ word: w, correct: false, at: day(0) }))
     expect(reviewWords(many, day(5), 2)).toEqual(reviewWords(many, day(5), 2))
     expect(reviewWords(many, day(5), 2)).toHaveLength(2)
+  })
+})
+
+describe('everKnown 간격 규칙 (Round 8)', () => {
+  const after = (hours: number) => new Date(EVER_KNOWN_SPACING_FROM + 3600000 + hours * 3600000) // 컷오버 1시간 뒤부터
+  const ok = (w: string, at: Date): WordEvidence => ({ word: w, correct: true, at })
+  it('does not count back-to-back correct answers in one session as remembered', () => {
+    const memory = wordMemory([ok('sun', after(0)), ok('sun', after(0.05)), ok('sun', after(0.1))], after(1)).get('sun')!
+    expect(memory.reviews).toBe(3)
+    expect(memory.everKnown).toBe(false)
+  })
+  it('counts a correct retrieval a day later (another session) as remembered', () => {
+    expect(wordMemory([ok('sun', after(0)), ok('sun', after(24))], after(25)).get('sun')!.everKnown).toBe(true)
+    // 8시간 경계: 그 이상이면 다른 회기
+    expect(wordMemory([ok('sun', after(0)), ok('sun', after(8))], after(9)).get('sun')!.everKnown).toBe(true)
+    expect(wordMemory([ok('sun', after(0)), ok('sun', after(7.9))], after(9)).get('sun')!.everKnown).toBe(false)
+  })
+  it('measures the gap from the immediately previous record (a same-session miss resets it) and needs a correct answer', () => {
+    expect(wordMemory([ok('sun', after(0)), { word: 'sun', correct: false, at: after(24) }, ok('sun', after(24.1))], after(25)).get('sun')!.everKnown).toBe(false)
+    expect(wordMemory([{ word: 'sun', correct: false, at: after(0) }, ok('sun', after(24))], after(25)).get('sun')!.everKnown).toBe(true)
+    expect(wordMemory([ok('sun', after(0)), { word: 'sun', correct: false, at: after(24) }], after(25)).get('sun')!.everKnown).toBe(false)
+  })
+  it('keeps the old rule for evidence before the cutover — already earned memories are not taken away', () => {
+    const before = new Date(EVER_KNOWN_SPACING_FROM - 2 * 3600000)
+    const same = [ok('sun', before), ok('sun', new Date(before.getTime() + 60000))]
+    expect(wordMemory(same, after(48)).get('sun')!.everKnown).toBe(true)
+  })
+  it('growth counts same-session repeats as neither known nor learned, and a spaced success as both', () => {
+    const now = after(1)
+    const memory = [...wordMemory([ok('sun', after(0)), ok('sun', after(0.1)), ok('moon', after(-30)), ok('moon', after(0))], now).values()]
+    expect(computeGrowth([], memory, now).words).toMatchObject({ known: 1, learned: 1, fading: 0, met: 2 })
+    expect(learnedWordList(memory)).toEqual(['moon'])
   })
 })
 

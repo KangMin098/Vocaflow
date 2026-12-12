@@ -241,19 +241,38 @@ html[data-reduced-motion=on] .kids-root .play-week-cheer { animation-name: play-
 /* 패드 가로(1024px 이상): 왼쪽 열은 스스로 스크롤한다. 돌보기 덩어리는 게이지 바로 아래 제자리에 둔다(sticky 아님) —
    열 아래에 붙여 두면 1180×820에서 단계 이름 띠(씨앗~열매)와 「듣고 바로 맞히기 70%」 문턱 문구를 덮었다.
    대신 장면 높이를 화면 높이에 맞춰 줄여(820 → 330px, 큰 화면은 그대로 400px) 단계 띠와 문턱 문구가 첫 화면에 들어오게 한다. */
+/* Round 8: 1180×820 에서 「다음 놀이 1번」이 왼쪽 열 아래로 잘렸다(제목·여백을 빼지 않은 허브 높이 + 330px 장면).
+   ① 성장 칸 전체(여백·제목·허브)를 화면 높이 안에 묶고 허브가 남은 높이만 쓴다 → 왼쪽 열 바닥이 화면 안에 온다.
+   ② 장면·오늘 목표·단계 띠·게이지를 조금씩 줄여 820 높이에서 돌보기 덩어리까지 한 화면에 들어오게 한다(장면 820 → 260px).
+   ③ 그래도 넘치는 화면(레벨 막대가 붙은 날 · 더 낮은 창)에서는 돌보기 덩어리가 열 바닥에 붙는다(sticky) — 「다음 놀이 1번」은 늘 보인다. */
 @media (min-width: 1024px) {
-  .kids-root .play-hub-hero .play-hub-dock { gap: 10px; }
-  .kids-root .play-hub-hero .play-hub-dock .play-hub-next-play { min-height: 60px; }
-  .kids-root .play-hub-hero .play-tree-stage-box { height: clamp(300px, calc(100vh - 490px), 400px); height: clamp(300px, calc(100dvh - 490px), 400px); }
-  .kids-root .play-hub-hero .play-tree-tap .play-growth-stage-now { height: clamp(200px, calc((100vh - 490px) * .72), 300px); height: clamp(200px, calc((100dvh - 490px) * .72), 300px); }
-  .kids-root .play-hub-hero .play-tree-stage-box .play-tree-pip { height: clamp(88px, calc((100vh - 490px) * .32), 130px); height: clamp(88px, calc((100dvh - 490px) * .32), 130px); }
+  .kids-root section.play-growth { display: flex; flex-direction: column; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding-bottom: 20px; }
+  .kids-root .play-growth > .play-growth-title { flex: none; margin-bottom: 10px; }
+  .kids-root .play-growth > .play-hub { flex: 0 1 auto; min-height: 0; }
+  .kids-root .play-hub-hero .play-tree-live { gap: 8px; margin-top: 0; }
+  .kids-root .play-hub-hero .play-today-goal { gap: 6px; padding: 8px 12px; }
+  .kids-root .play-hub-hero .play-today-goal-line b { font-size: 30px; }
+  .kids-root .play-hub-hero .play-growth-stage-path { padding: 4px 10px; }
+  .kids-root .play-hub-hero .play-growth-stage-path li { padding: 2px; gap: 2px; }
+  .kids-root .play-hub-hero .play-growth-stage-path img,
+  .kids-root .play-hub-hero .play-growth-stage-path li[data-state=now] img { width: 32px; height: 32px; }
+  .kids-root .play-hub-hero .play-growth-stage-path::before { top: 22px; }
+  .kids-root .play-hub-hero .play-tree-gauge { height: 46px; }
+  .kids-root .play-hub-hero .play-tree-gauge p { line-height: 46px; }
+  .kids-root .play-hub-hero .play-tree-gauge[data-gate] { min-height: 46px; }
+  .kids-root .play-hub-hero .play-tree-gauge[data-gate] p { padding: 5px 14px; line-height: 1.25; }
+  .kids-root .play-hub-hero .play-hub-dock { position: sticky; bottom: 0; z-index: 7; gap: 8px; padding: 10px 0 2px; background: linear-gradient(to bottom, rgba(44, 42, 74, 0), #2c2a4a 10px); }
+  .kids-root .play-hub-hero .play-hub-dock .play-hub-next-play { min-height: 56px; }
+  .kids-root .play-hub-hero .play-tree-stage-box { height: clamp(250px, calc(100vh - 560px), 400px); height: clamp(250px, calc(100dvh - 560px), 400px); }
+  .kids-root .play-hub-hero .play-tree-tap .play-growth-stage-now { height: clamp(180px, calc((100vh - 560px) * .78), 300px); height: clamp(180px, calc((100dvh - 560px) * .78), 300px); }
+  .kids-root .play-hub-hero .play-tree-stage-box .play-tree-pip { height: clamp(80px, calc((100vh - 560px) * .34), 130px); height: clamp(80px, calc((100dvh - 560px) * .34), 130px); }
   /* 가지 단추 네 개는 장면 위쪽 두 줄(왼쪽 듣기·읽기 / 오른쪽 말하기·쓰기), 동료는 그 아래 바닥에 — 쓰기(연필) 단추가 동료(드래곤) 머리를 덮지 않는다.
      키 큰 사람 동료도 두 번째 줄 아래에서 시작하도록 높이를 묶는다(장면 높이 − 위 두 줄 − 여백) */
-  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(1) { left: 4%; right: auto; top: calc(3% + 18px); bottom: auto; }
-  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(2) { right: 4%; left: auto; top: calc(3% + 18px); bottom: auto; }
-  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(3) { --fly-y: 60px; left: 4%; right: auto; top: calc(3% + 94px); bottom: auto; }
-  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(4) { --fly-y: 60px; right: 4%; left: auto; top: calc(3% + 94px); bottom: auto; }
-  .kids-root .play-hub-hero .play-tree-stage-box .play-companion-pet { bottom: 3%; max-height: calc(94% - 160px); }
+  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(1) { left: 4%; right: auto; top: calc(3% + 14px); bottom: auto; }
+  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(2) { right: 4%; left: auto; top: calc(3% + 14px); bottom: auto; }
+  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(3) { --fly-y: 60px; left: 4%; right: auto; top: calc(3% + 84px); bottom: auto; }
+  .kids-root .play-hub-hero .play-tree-orbs li:nth-child(4) { --fly-y: 60px; right: 4%; left: auto; top: calc(3% + 84px); bottom: auto; }
+  .kids-root .play-hub-hero .play-tree-stage-box .play-companion-pet { bottom: 3%; max-height: calc(94% - 148px); }
 }
 
 /* 4주 동안 놀이(패드 세로·가로): 주마다 실제 활동 수 막대 + 숫자 + 주 이름. 휴대폰은 첫 화면 높이(다음 놀이 1번)를 지킨다 */

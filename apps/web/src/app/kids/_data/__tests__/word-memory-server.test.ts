@@ -3,15 +3,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-const m = vi.hoisted(() => ({ db: null as unknown }))
+const m = vi.hoisted(() => ({ db: null as unknown, loadCourse: null as null | ((id?: string, revision?: string) => Promise<unknown>) }))
 vi.mock('server-only', () => ({}))
 vi.mock('../profiles', () => ({ guardianClient: async () => ({ db: m.db, guardianId: 'g1' }), ownedChild: async () => undefined }))
+const sunCourse = { activities: [
+  { id: 'a1', kind: 'listen', target: { word: 'sun', ko: '해', audio: '/sun.wav' }, choices: [{ word: 'moon', ko: '달', audio: '/moon.wav' }], instruction: '', instructionAudio: '' },
+] }
 vi.mock('../load-course', () => ({
-  loadKidsCourse: async () => ({ course: { activities: [
-    { id: 'a1', kind: 'listen', target: { word: 'sun', ko: '해', audio: '/sun.wav' }, choices: [{ word: 'moon', ko: '달', audio: '/moon.wav' }], instruction: '', instructionAudio: '' },
-  ] } }),
+  loadKidsCourse: (id?: string, revision?: string) => m.loadCourse ? m.loadCourse(id, revision) : Promise.resolve({ course: sunCourse }),
 }))
-import { loadPlayGrowth, readNewestRows, readPlayWordEvidence, RECEIPT_CEILING, RECEIPT_PAGE } from '../word-memory-server'
+import { loadPlayGrowth, readNewestRows, readPlayWordEvidence, rescuedActivity, RECEIPT_CEILING, RECEIPT_PAGE } from '../word-memory-server'
+import type { KidsActivity } from '@/components/kids/contracts'
 
 type Row = Record<string, unknown> & { created_at: string }
 type Call = { table: string; select: string; filters: [string, unknown][]; orders: [string, boolean][]; range?: [number, number]; head: boolean; in?: [string, unknown[]] }
@@ -128,5 +130,55 @@ describe('loadPlayGrowth', () => {
   it('returns null when the receipts cannot be read', async () => {
     m.db = { from: () => { const b = { select: () => b, eq: () => b, order: () => b, range: () => Promise.resolve({ data: null, error: { message: 'boom' } }) }; return b } }
     expect(await loadPlayGrowth('c1', now)).toBeNull()
+  })
+})
+
+describe('readPlayWordEvidence — 코스·옛 판을 못 읽을 때 (Round 8)', () => {
+  beforeEach(() => { m.loadCourse = null })
+  const row = (course: string, revision: string, activity: string, response: Record<string, unknown>, i: number) =>
+    ({ child_id: 'c1', guardian_id: 'g1', course_id: course, revision, activity_id: activity, response, created_at: at(i) })
+  const sunListen = (correct: boolean, firstResponse: string[] | null = [correct ? 'sun' : 'moon']) => ({ activityId: 'a1', kind: 'listen', firstResponse, assisted: false, correct })
+  const starCourse = { activities: [{ id: 'b1', kind: 'listen', target: { word: 'star', ko: '별', audio: '/star.wav' }, choices: [{ word: 'sky', ko: '하늘', audio: '/sky.wav' }], instruction: '', instructionAudio: '' }] }
+
+  it('skips only the course whose load throws, counts what it dropped, and keeps the rest', async () => {
+    m.loadCourse = async id => { if (id === 'broken') throw new Error('catalog down'); return { course: starCourse } }
+    const { db } = fakeDb({ play_activity_receipts: [row('broken', 'r1', 'a1', sunListen(true), 0), row('star', 'r1', 'b1', { ...sunListen(true, ['star']), kind: 'listen' }, 1)], play_review_receipts: [{ id: 1, child_id: 'c1', guardian_id: 'g1', word: 'sun', correct: true, created_at: at(2) }] })
+    const { evidence, words, missing } = await readPlayWordEvidence(db, 'g1', 'c1')
+    expect(evidence.map(item => item.word)).toEqual(['star'])
+    expect([...words.keys()]).toEqual(['star', 'sky'])
+    expect(missing).toBe(2) // 코스 영수증 1 + 그 코스 낱말의 다시 만나기 영수증 1
+  })
+  it('rescues an old revision from the latest revision only when kind and the re-graded first response agree', async () => {
+    m.loadCourse = async (_id, revision) => ({ course: revision === 'old' ? null : sunCourse })
+    const rows = [
+      row('course', 'old', 'a1', sunListen(true), 0), // 최신 판으로 다시 채점해도 정답 → 살린다
+      row('course', 'old', 'a1', sunListen(false), 1), // 틀림 → 다시 채점해도 틀림 → 살린다
+      row('course', 'old', 'a1', { ...sunListen(true), kind: 'listen-find' }, 2), // 틀이 다르다 → 버리고 센다
+      row('course', 'old', 'a1', sunListen(true, ['moon']), 3), // 옛 판에서 정답이던 것이 최신 판에서는 틀림 → 다른 낱말이었다 → 버리고 센다
+      row('course', 'old', 'zz', sunListen(true), 4), // 최신 판에 없는 활동
+    ]
+    const { db } = fakeDb({ play_activity_receipts: rows, play_review_receipts: [] })
+    const { evidence, missing } = await readPlayWordEvidence(db, 'g1', 'c1')
+    expect(evidence.map(item => [item.word, item.correct])).toEqual([['sun', true], ['sun', false]])
+    expect(missing).toBe(3)
+  })
+  it('rescuedActivity refuses assisted, exposure and answerless receipts', () => {
+    const activity = sunCourse.activities[0] as unknown as KidsActivity
+    expect(rescuedActivity(activity, sunListen(true))).toBe(activity)
+    expect(rescuedActivity(activity, { ...sunListen(true), assisted: true })).toBeNull()
+    expect(rescuedActivity(activity, { ...sunListen(true), correct: null })).toBeNull()
+    expect(rescuedActivity(activity, sunListen(true, null))).toBeNull()
+    expect(rescuedActivity(undefined, sunListen(true))).toBeNull()
+  })
+  it('loadPlayGrowth reports degraded only when receipts were dropped', async () => {
+    const now = new Date(Date.UTC(2026, 0, 30))
+    m.db = fakeDb({ play_activity_receipts: receipts(3), play_review_receipts: [] }).db
+    expect((await loadPlayGrowth('c1', now))?.degraded).toBeUndefined()
+    m.loadCourse = async () => ({ course: null })
+    m.db = fakeDb({ play_activity_receipts: receipts(3), play_review_receipts: [] }).db
+    const growth = await loadPlayGrowth('c1', now)
+    expect(growth).not.toBeNull()
+    expect(growth?.degraded).toEqual({ missing: 3 })
+    expect(growth?.skills.listen.total).toBe(3) // 활동 수는 코스 없이도 센다
   })
 })
