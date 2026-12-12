@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest'
 import { getBundle, getBundleLecture, pickFragment, publicBundleOf } from '@/lib/csat/bundles/load'
 import { itemFlowId, itemFlowIds, itemV1Of } from '@/lib/csat/items/flow'
 
-const EXAMS = ['2014A', '2014B', '2015', '2017', '2018', '2019', '2020', '2022', '2023', '2024', '2025', '2026', 'M1809', 'M2006', 'M2106', 'M2109', 'M2206', 'M2209', 'M2306', 'M2309', 'M2406', 'M2409', 'M2506', 'M2509', 'M2606', 'M2609', 'M2706']
+const EXAMS = ['2014A', '2014B', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026', 'M1809', 'M2006', 'M2106', 'M2109', 'M2206', 'M2209', 'M2306', 'M2309', 'M2406', 'M2409', 'M2506', 'M2509', 'M2606', 'M2609', 'M2706']
 
 /** 문항 메모의 문자열(근거 · 함정 문구 · 변환 짝) — 8자 이상만. 밑줄 구절(문제지에 이미 보임) · 역할 이름(구조 라벨)은 뺀다 */
 function noteTexts(v: unknown, out: string[] = []): string[] {
@@ -22,11 +22,10 @@ function noteTexts(v: unknown, out: string[] = []): string[] {
 describe('제출 전 응답 정답 보호 — 등록 회차 전부', () => {
   const ids = itemFlowIds()
 
-  it('지정 회차가 모두 등록되어 있다 (2016 · 2021 제외)', () => {
+  it('지정 회차 29개가 모두 등록되어 있다 (2016 · 2021 은 M5 강의 심사 통과 뒤 12-12 등록)', () => {
     const exams = new Set(ids.map((id) => id.split('#')[0]))
     for (const ex of EXAMS) expect(exams.has(ex), ex).toBe(true)
-    expect(exams.has('2016')).toBe(false)
-    expect(exams.has('2021')).toBe(false)
+    expect(EXAMS).toHaveLength(29)
   })
 
   it.each(EXAMS)('%s — 제출 전 응답에 정답 · 근거 · 함정 문구가 없다', (ex) => {

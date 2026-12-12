@@ -80,7 +80,14 @@ function doneBefore(exam, verdict) {
 /** 회차당 표본 수 — 22:45 지시로 3 → 2(앞 · 가운데) */
 const PER_EXAM = 2
 /** 다시 잴 문항(이미 끝난 회차 안) — 그 폭만 다시 걷고 full-walk-<회차>-rewalk.json 에 쓴다 */
-const REWALK = { '2014A': { ids: ['2014A#36'], widths: [375] } }
+//   12-12: 12-07 걷기에서 끝에 못 닿은 행(문항 자료 있음 · 옛 극장이 떴거나 채점 실패 — 일시 실패로 보고 다시 잰다). 2014A#36 은 12-07 다시 걸음 끝.
+const REWALK = {
+  '2016': { ids: ['2016#18', '2016#30'], widths: [1440, 375] },
+  '2021': { ids: ['2021#18', '2021#30'], widths: [1440, 375] },
+  '2023': { ids: ['2023#18'], widths: [1440] },
+  M2006: { ids: ['M2006#18'], widths: [375] },
+  M2409: { ids: ['M2409#30'], widths: [375] },
+}
 /** 회차당 유형이 서로 다른 PER_EXAM 문항 — 강의가 있는 문항을 번호 순으로 놓고 앞 · 가운데(· 뒤)에서 고른다 */
 export function sampleOf(items) {
   const ids = Object.keys(items)
@@ -161,6 +168,8 @@ function stagesIn(tids, submitted) {
 
 const all = {}
 for (const { exam, verdict } of plan) {
+  // WALK_ONLY_EXTRA=1 이면 회차 걷기를 건너뛰고 묶음 표본 · pilot 만 걷는다
+  if (process.env.WALK_ONLY_EXTRA === '1') continue
   const done = doneBefore(exam, verdict)
   if (done && !REWALK[exam]) {
     console.log(JSON.stringify({ skip: exam, verdict }))
@@ -172,6 +181,8 @@ for (const { exam, verdict } of plan) {
   const results = []
   for (const w of widths) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 } })
+    // 12-12: 스크립트 밖 Playwright 의 click 등은 기본 시간 제한이 없다(0) — 눌리지 않는 단추에서 영영 멈춘다(묶음 걷기 21:40 정지). 90초로 묶는다.
+    ctx.setDefaultTimeout(90000)
     const lp = await ctx.newPage()
     await lp.goto(`${BASE}/login`, { waitUntil: 'networkidle', timeout: 600000 })
     await lp.fill('input[type="email"]', email)
@@ -329,7 +340,7 @@ for (const { exam, verdict } of plan) {
 }
 
 // ── 묶음 표본 6 · /csat/pilot ────────────────────────────────────────────
-const BUNDLE_SAMPLE = ['blank-01', 'chart-01', 'grammar-01', 'order-01', 'imply-01', 'xfact-01']
+const BUNDLE_SAMPLE = process.env.WALK_BUNDLES ? process.env.WALK_BUNDLES.split(',') : ['blank-01', 'chart-01', 'grammar-01', 'order-01', 'imply-01', 'xfact-01']
 const ADVANCE = ['bundle-start', 'bundle-no-paper-go', 'bundle-scene-answer', 'bundle-next', 'bundle-take-next', 'bundle-to-transfer-unsaved', 'bundle-recall-go']
 async function keyboardJudge(p) {
   let tabs = 0
@@ -360,8 +371,10 @@ async function loginCtx(ctx) {
 }
 const errOf = (e) => String(e.stack || e.message).split('\n').slice(0, 4).join(' <- ').slice(0, 400)
 const extra = { bundles: [], pilot: [] }
-for (const w of [1440, 375]) {
+// WALK_SKIP_EXTRA=1 이면 묶음 표본 · pilot 을 건너뛴다(문항 다시 걷기만 할 때)
+for (const w of process.env.WALK_SKIP_EXTRA === '1' ? [] : [1440, 375]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 } })
+  ctx.setDefaultTimeout(90000)
   await loginCtx(ctx)
   const p = await ctx.newPage()
   for (const id of BUNDLE_SAMPLE) {
@@ -373,9 +386,13 @@ for (const w of [1440, 375]) {
     await p.waitForTimeout(1500)
     for (let i = 0; i < 80 && !r.finished; i++) {
       const t = await visibleTids(p)
+      // WALK_TRACE=1: 묶음 걸음마다 보이는 단추 · 누른 것(멈춘 곳 찾기)
+      if (process.env.WALK_TRACE === '1') console.log(JSON.stringify({ trace: id, w, i, at: new Date().toISOString().slice(11, 19), t: t.filter((x) => /^bundle-|^judge-|^ledger-/.test(x)).slice(0, 14) }))
       if (t.includes('bundle-finish')) { r.finished = true; break }
       if (t.includes('bundle-blocked') || t.includes('bundle-signin')) { r.blocked = t.find((x) => /blocked|signin/.test(x)); break }
-      if (t.includes('judge-submit')) {
+      // 새 과정은 판단 걸음(ledger-steps)이 먼저고 제출 단추는 그 뒤에 나온다 — 걸음이 보이면 키보드 판단을 시작한다(keyboardJudge 가 걸음 → 선지 → 제출까지 간다)
+      if (t.includes('judge-submit') || (t.includes('ledger-steps') && !r.clicks.includes(`judged@${r.submits}`))) {
+        r.clicks.push(`judged@${r.submits}`)
         const tabs = await keyboardJudge(p)
         if (tabs == null) { r.stuck = 'judge'; break }
         await p.keyboard.press('Enter')
@@ -384,8 +401,19 @@ for (const w of [1440, 375]) {
         await p.waitForTimeout(2500)
         continue
       }
+      // 첫 화면 물음(bundle-task-n)에 답해야 「첫 문항 열기」가 켜진다 — 답이 아직 없으면 첫 선택지를 고른다(12-12 · 꺼진 단추를 90초씩 누르던 것)
+      if (t.includes('bundle-task-0') && !t.includes('bundle-task-feedback') && !r.clicks.includes('bundle-task-0')) {
+        r.clicks.push('bundle-task-0')
+        await p.locator('[data-testid=bundle-task-0]').first().click().catch(() => {})
+        await p.waitForTimeout(2000)
+        continue
+      }
       const mapPick = t.find((x) => /^bundle-contrast-map-s\d+$/.test(x))
-      const btn = mapPick && !r.clicks.includes(mapPick) ? mapPick : ADVANCE.find((b) => t.includes(b))
+      let btn = mapPick && !r.clicks.includes(mapPick) ? mapPick : null
+      // 꺼진 단추는 건너뛴다(시험지 확인 전 「첫 문항 열기」 등) — 켜진 다음 단추로
+      for (const b of btn ? [] : ADVANCE.filter((x) => t.includes(x))) {
+        if (await p.locator(`[data-testid=${b}]`).first().isEnabled().catch(() => false)) { btn = b; break }
+      }
       if (!btn) { r.stopAt = t.filter((x) => /^bundle-|^judge-/.test(x)).slice(0, 10).join(','); break }
       r.clicks.push(btn)
       await p.locator(`[data-testid=${btn}]`).first().click().catch(() => {})
@@ -435,5 +463,5 @@ for (const w of [1440, 375]) {
   }
   await ctx.close()
 }
-fs.writeFileSync(path.join(OUT, 'full-walk-extra.json'), JSON.stringify(extra, null, 1))
+if (process.env.WALK_SKIP_EXTRA !== '1') fs.writeFileSync(path.join(OUT, 'full-walk-extra.json'), JSON.stringify(extra, null, 1))
 await browser.close()

@@ -1,6 +1,6 @@
 working_seq: 11
-done_seq: 10
-updated: 2026-12-07 04:05 KST
-now: #19 main 합치기 진행 — 충돌 2(csat/page.tsx 브랜치 쪽 · DiagnosisBoard main 쪽 + 새 과정 줄) 해결 · tsc 0 오류 · 전체 vitest 도는 중 → 빌드 1회 → 병합 커밋 → 로컬 main 병합. #18b · 18c 끝(SQL 다시 만듦 apply 402ff644… · §4 ③ 문장 · ⑤ 크기 · 3024 마지막) — 병합 커밋 뒤 커밋(병합 중엔 부분 커밋 불가라 STATE 도 파일만 갱신).
-next: 병합 커밋 → #18b/c · STATE 커밋 → 로컬 main 병합 → done_seq 11. #10 완주는 뒤따라 덧커밋.
-blocked: 없음 — D: 30GB. 서버·폴더 그대로 · overlay DB · 원격은 사용자 결정.
+done_seq: 11
+updated: 2026-12-12 22:15 KST
+now: #10 문항 완주 끝 — 29/29 회차 · 120/120 행(LIVE_WALK.md). 2016 · 2021 새 과정 등록(3a63ca217 · 화법 통과 뒤). 묶음 6 · pilot 은 걷기 스크립트를 고쳤으나 개발 서버 3021 이 500 으로 망가져 미완.
+next: 사용자가 3021(PID 18160)을 내리거나 CSAT_PILOT=1 로 다시 띄우면 WALK_ONLY_EXTRA=1 로 묶음 6 · pilot 걷기 → LIVE_WALK 덧붙임. production 빌드로 제출 전 JS 원장 자료 측정.
+blocked: 개발 서버 3021(PID 18160) 500 — 이 세션은 프로세스 종료 권한 거부됨. 사용자 조치 필요(멈춤 또는 재기동). overlay DB · 원격은 사용자 결정.
