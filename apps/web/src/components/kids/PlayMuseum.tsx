@@ -109,6 +109,7 @@ export function PlayMuseum({ growth, childId, knownWords = null }: { growth: Pla
       {current.plaque
         ? <p className="play-museum-plaque break-keep"><Award size={18} aria-hidden="true" /> {current.plaque}</p>
         : <p className="play-museum-hint break-keep">낱말을 기억하면 진열장이 하나씩 채워져요</p>}
+      {!knownWords && <p className="play-museum-hint break-keep">켜진 진열장 수는 기억한 낱말 수예요. 진열장의 낱말은 이 전시실에서 배울 낱말이에요 — 눌러서 들어 봐요.</p>}
     </div>
   </section>
 }
