@@ -13,6 +13,7 @@ import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-b
 import { dayStamps } from '@/lib/play-content/play-days'
 import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
 import { activeEvents } from '@/lib/play-content/seasons'
+import { COMPANION_PHRASES, phraseFor, type Phrase } from '@/lib/play-content/companion-phrases'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayBurst } from './PlayBurst'
 
@@ -102,6 +103,18 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer }: { stat
   const evolveTurn = useCelebrationTurn(`evolve-${companion.id}`, evolved, 1)
   useEffect(() => { if (evolveTurn) sfx(stage === companion.stageNames.length ? 'roar' : 'evolve') }, [evolveTurn]) // eslint-disable-line react-hooks/exhaustive-deps
   const [said, setSaid] = useState<string | null>(null)
+  // 쓰다듬으면 지금 단계까지 배운 영어 한 마디를 차례로 말한다
+  const [spoken, setSpoken] = useState<{ phrase: Phrase; n: number; shown: boolean } | null>(null)
+  const speak = () => {
+    const n = (spoken?.n ?? 0) + 1
+    const phrase = phraseFor(companion.id, stage, n)
+    if (phrase) setSpoken({ phrase, n, shown: true })
+  }
+  useEffect(() => {
+    if (!spoken) return
+    const timer = setTimeout(() => setSpoken(prev => prev && prev.n === spoken.n ? { ...prev, shown: false } : prev), 2600)
+    return () => clearTimeout(timer)
+  }, [spoken?.n]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!cheer || !equipped.includes(cheer.id)) return
     setSaid(DECORATIONS_BY_ID[cheer.id].cheer); setPet(count => count + 1)
@@ -114,13 +127,15 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer }: { stat
     return () => clearTimeout(timer)
   }, [pet])
   return <>
-  <button type="button" className="play-dragon-pet play-companion-pet" data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfxVoice(companion.voice, stage) }}>
+  <button type="button" className="play-dragon-pet play-companion-pet" data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfxVoice(companion.voice, stage); speak() }}>
     <span className="play-dragon-glow" aria-hidden="true" />
     {equipped.some(id => !DECORATIONS_BY_ID[id].wear) && <span className="play-companion-decor" aria-hidden="true">{equipped.filter(id => !DECORATIONS_BY_ID[id].wear).map((id, index) => <i key={id} data-slot={index} data-tier={DECORATIONS_BY_ID[id].tier}><DecorArt id={id} /></i>)}</span>}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img key={`${companion.id}-${stage}`} src={`/kids/${companion.art}-${stage}.webp`} alt="" draggable={false} />
     {equipped.filter(id => DECORATIONS_BY_ID[id].wear).map(id => <span key={id} className="play-companion-wear" data-wear={DECORATIONS_BY_ID[id].wear} aria-hidden="true"><DecorArt id={id} /></span>)}
-    {said && <span className="play-companion-say break-keep" role="status">{said}</span>}
+    {said
+      ? <span className="play-companion-say break-keep" role="status">{said}</span>
+      : spoken?.shown && <span className="play-companion-say play-companion-say-en break-keep" role="status" lang="en"><b>{spoken.phrase.en}</b><small lang="ko">{spoken.phrase.ko}</small></span>}
     {pet > 0 && <span className="play-dragon-hearts" key={pet} aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Heart key={index} size={20} style={{ '--ht-x': `${10 + index * 18}%`, '--ht-d': `${index * 80}ms` } as React.CSSProperties} />)}</span>}
     {evolveTurn && <PlayBurst big pieces={20} />}
     {evolveTurn && <span className="play-dragon-evolved break-keep" role="status">변신했어요!</span>}
@@ -144,7 +159,7 @@ export function EvolveScene({ state, onDone }: { state: CompanionState; onDone: 
     <span className="play-evolve-flash" aria-hidden="true" />
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img className="play-evolve-new" src={`/kids/${companion.art}-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
-    <p className="play-evolve-card break-keep" role="status"><small>{stage}단계</small><b>{companion.stageNames[stage - 1]}</b>{state.next ? <span className="play-evolve-next">다음: {state.next}</span> : <span className="play-evolve-next">마지막 단계까지 자랐어요!</span>}</p>
+    <p className="play-evolve-card break-keep" role="status"><small>{stage}단계</small><b>{companion.stageNames[stage - 1]}</b>{COMPANION_PHRASES[companion.id][stage - 1] && <span className="play-evolve-phrase break-keep">새로 배운 말 <q lang="en">{COMPANION_PHRASES[companion.id][stage - 1].en}</q></span>}{state.next ? <span className="play-evolve-next">다음: {state.next}</span> : <span className="play-evolve-next">마지막 단계까지 자랐어요!</span>}</p>
     <button type="button" className="play-evolve-skip" onClick={onDone}>건너뛰기</button>
   </div>
 }

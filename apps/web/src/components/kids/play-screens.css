@@ -1808,3 +1808,10 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .play-season-list button:focus-visible { outline: 3px solid #4fb3ff; outline-offset: 2px; }
 .play-season-got { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #2e7d5a; }
 .play-season-note { margin: 10px 0 0; font-weight: 700; }
+
+/* 동료가 배운 영어 한 마디 — 영어 크게, 뜻은 작게 */
+.play-companion-say-en { display: grid; justify-items: center; gap: 2px; font-family: Lora, serif; }
+.play-companion-say-en b { font-size: 15px; }
+.play-companion-say-en small { font-family: Hahmlet, serif; font-size: 12px; font-weight: 500; color: #5a5870; }
+.play-evolve-phrase { display: block; margin-top: 4px; font-size: 14px; }
+.play-evolve-phrase q { font-family: Lora, serif; font-weight: 700; }
