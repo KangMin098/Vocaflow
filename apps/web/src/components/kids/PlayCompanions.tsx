@@ -12,6 +12,7 @@ import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
 import { dayStamps } from '@/lib/play-content/play-days'
 import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
+import { activeEvents } from '@/lib/play-content/seasons'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayBurst } from './PlayBurst'
 
@@ -21,22 +22,27 @@ const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [deco
 const grantListeners = new Set<() => void>()
 const grantCache = new Map<string, { raw: string | null; list: DecorationId[] }>()
 const NO_GRANTS: DecorationId[] = []
-function readGranted(childId: string | undefined): DecorationId[] {
+/** store: gifts = 도장 선물로 고른 것 · events = 계절 이벤트에서 받은 것 */
+type GrantStore = 'gifts' | 'events'
+function readGranted(childId: string | undefined, store: GrantStore = 'gifts'): DecorationId[] {
   if (!childId) return NO_GRANTS
+  const key = `everyen-play-${store}:${childId}`
   let raw: string | null = null
-  try { raw = localStorage.getItem(`everyen-play-gifts:${childId}`) } catch { /* 저장소 없음 */ }
-  const hit = grantCache.get(childId)
+  try { raw = localStorage.getItem(key) } catch { /* 저장소 없음 */ }
+  const hit = grantCache.get(key)
   if (hit && hit.raw === raw) return hit.list
   let list: DecorationId[] = []
   try { list = cleanGranted(JSON.parse(raw ?? '[]')) } catch { /* 깨진 값 */ }
-  grantCache.set(childId, { raw, list })
+  grantCache.set(key, { raw, list })
   return list
 }
-export function useGranted(childId: string | undefined): [DecorationId[], (id: DecorationId) => void] {
-  const list = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readGranted(childId), () => NO_GRANTS)
+/** 도장 선물 + 계절 이벤트로 열린 아이템 전부 */
+function readAllGranted(childId: string | undefined): DecorationId[] { return [...readGranted(childId, 'gifts'), ...readGranted(childId, 'events')] }
+export function useGranted(childId: string | undefined, store: GrantStore = 'gifts'): [DecorationId[], (id: DecorationId) => void] {
+  const list = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readGranted(childId, store), () => NO_GRANTS)
   const grant = (id: DecorationId) => {
     if (!childId || list.includes(id)) return
-    try { localStorage.setItem(`everyen-play-gifts:${childId}`, JSON.stringify([...list, id])) } catch { /* 저장소 없음 */ }
+    try { localStorage.setItem(`everyen-play-${store}:${childId}`, JSON.stringify([...list, id])) } catch { /* 저장소 없음 */ }
     for (const listener of grantListeners) listener()
   }
   return [list, grant]
@@ -58,7 +64,7 @@ export function useCompanions(growth: PlayGrowth, childId: string | undefined, l
     if (!childId) return
     try {
       setPicked((localStorage.getItem(`everyen-play-companion:${childId}`) as CompanionId | null) ?? null)
-      setEquipped(cleanEquipped(JSON.parse(localStorage.getItem(`everyen-play-decor:${childId}`) ?? '[]') as string[], growth, readGranted(childId)))
+      setEquipped(cleanEquipped(JSON.parse(localStorage.getItem(`everyen-play-decor:${childId}`) ?? '[]') as string[], growth, readAllGranted(childId)))
     } catch { /* 저장소 없음 */ }
   }, [childId]) // eslint-disable-line react-hooks/exhaustive-deps
   const active = ready.find(state => state.companion.id === picked) ?? ready[0] ?? null
@@ -145,8 +151,9 @@ export function EvolveScene({ state, onDone }: { state: CompanionState; onDone: 
 
 /** 동료 도감 + 고르기 + 훈련 현황 + 둥지 꾸미기 */
 export function CompanionBook({ growth, states, active, onPick, equipped, onToggle, childId }: { growth: PlayGrowth; states: CompanionState[]; active: CompanionState | null; onPick: (id: CompanionId) => void; equipped: readonly DecorationId[]; onToggle: (id: DecorationId) => void; childId?: string }) {
-  const [granted] = useGranted(childId)
-  const decor = decorationStates(growth, granted)
+  const [gifts] = useGranted(childId)
+  const [events] = useGranted(childId, 'events')
+  const decor = decorationStates(growth, [...gifts, ...events])
   const open = decor.filter(state => state.unlocked).length
   const met = states.filter(state => state.stage > 0).length
   return <section className="play-companions" aria-labelledby="play-companions-title">
@@ -183,11 +190,11 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
       {decor.map(({ decoration, unlocked, left }) => {
         const on = equipped.includes(decoration.id)
         return <li key={decoration.id} data-tier={decoration.tier} data-unlocked={unlocked || undefined}>
-          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'unwear' : `wear-${decoration.tier}`) }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '빼기' : '놓기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${ruleText(decoration.rule)}, ${left} 남음`}>
+          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'unwear' : `wear-${decoration.tier}`) }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '빼기' : '놓기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${decoration.rule.kind === 'event' ? ruleText(decoration.rule) : `${ruleText(decoration.rule)}, ${left} 남음`}`}>
             <span className="play-decor-icon">{unlocked ? <DecorArt id={decoration.id} /> : <Lock size={18} aria-hidden="true" />}</span>
             <b className="break-keep">{decoration.name}</b>
             <span className="play-decor-tier">{TIER_NAMES[decoration.tier]}</span>
-            <small className="break-keep">{unlocked ? on ? '놓았어요' : '놓기' : `${ruleText(decoration.rule)} · ${left} 남음`}</small>
+            <small className="break-keep">{unlocked ? on ? '놓았어요' : '놓기' : (decoration.rule.kind === 'event' ? ruleText(decoration.rule) : `${ruleText(decoration.rule)} · ${left} 남음`)}</small>
           </button>
         </li>
       })}
@@ -295,4 +302,30 @@ function GiftPick({ growth, childId }: { growth: PlayGrowth; childId?: string })
       </button>)}
     </div>
   </div>
+}
+
+/** 계절·명절 이벤트: 달력 기간 동안만 열리는 퀘스트. 이번 주에 정해진 만큼 놀면 그 계절 아이템을 받는다(놓쳐도 다음 해에 다시 열림) */
+export function SeasonQuest({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
+  const [claimed, claim] = useGranted(childId, 'events')
+  const [justGot, setJustGot] = useState(false)
+  const [today] = useState(() => new Date())
+  const events = activeEvents(growth, claimed, today)
+  if (!childId || events.length === 0) return null
+  return <section className="play-season" aria-labelledby="play-season-title">
+    <h3 id="play-season-title" className="break-keep">이벤트 모험</h3>
+    <ul className="play-season-list">
+      {events.map(({ event, done, complete, claimed: got }) => <li key={event.id} data-done={got || undefined}>
+        <DecorArt id={event.item} />
+        <div>
+          <b className="break-keep">{event.name}</b>
+          <small className="break-keep">{got ? event.line : event.quest}</small>
+          {!got && <span className="play-season-meter" role="progressbar" aria-valuemin={0} aria-valuemax={event.goal} aria-valuenow={done} aria-label={`${event.name} 이번 주 ${done}/${event.goal}번`}><i style={{ width: `${(done / event.goal) * 100}%` }} /></span>}
+        </div>
+        {got
+          ? <span className="play-season-got"><Check size={16} aria-hidden="true" /> 받음</span>
+          : <button type="button" disabled={!complete} onClick={() => { claim(event.item); setJustGot(true); sfx('gift') }} aria-label={complete ? `${event.name} 선물 ${DECORATIONS_BY_ID[event.item].name} 받기` : `${event.name} — 이번 주 ${event.goal - done}번 더 놀면 받아요`}>{complete ? '받기' : `${event.goal - done}번 더`}</button>}
+      </li>)}
+    </ul>
+    {justGot && <p className="play-season-note break-keep" role="status">계절 아이템을 받았어요! 동료 꾸미기에서 써 보세요</p>}
+  </section>
 }

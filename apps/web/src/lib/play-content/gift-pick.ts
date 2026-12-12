@@ -25,7 +25,7 @@ export function giftPick(growth: PlayGrowth, granted: readonly DecorationId[]): 
   if (pending === 0) return { earned, pending, offer: [] }
   // 후보: 아직 잠긴 아이템 중 남은 양(비율)이 가장 적은 둘 — 곧 열릴 것부터, 같으면 낮은 등급·목록 순
   const locked = decorationStates(growth, granted)
-    .filter(state => !state.unlocked)
+    .filter(state => !state.unlocked && state.decoration.rule.kind !== 'event')
     .map((state, index) => ({ id: state.decoration.id, share: state.left / state.decoration.rule.at, tier: state.decoration.tier, index }))
     .sort((a, b) => a.share - b.share || a.tier - b.tier || a.index - b.index)
   return { earned, pending, offer: locked.slice(0, 2).map(item => item.id) }

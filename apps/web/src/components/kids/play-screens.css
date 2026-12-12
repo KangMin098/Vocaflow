@@ -1793,3 +1793,18 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .play-gift-done { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 700; }
 .play-gift-done img { width: 36px; height: 36px; object-fit: contain; }
 @media (prefers-reduced-motion: reduce) { .play-gift-options button:hover { transform: none; } }
+
+/* 계절·명절 이벤트 모험 */
+.play-season { margin-top: 16px; padding: 14px; border-radius: 20px; background: linear-gradient(135deg, color-mix(in srgb, #ff8fc8 18%, #fff), color-mix(in srgb, #4fb3ff 16%, #fff)); }
+.play-season h3 { margin: 0 0 10px; }
+.play-season-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.play-season-list li { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px; background: #fff; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12); }
+.play-season-list li img { width: 56px; height: 56px; object-fit: contain; }
+.play-season-list li > div { display: grid; gap: 3px; min-width: 0; }
+.play-season-meter { display: block; height: 8px; border-radius: 999px; background: #eee; overflow: hidden; }
+.play-season-meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff8fc8, #ffd23f); transition: width var(--dur-slow, 400ms) var(--ease, ease-out); }
+.play-season-list button { min-width: 64px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: #ffd23f; font-weight: 800; cursor: pointer; }
+.play-season-list button:disabled { background: #eee; color: #555; cursor: default; }
+.play-season-list button:focus-visible { outline: 3px solid #4fb3ff; outline-offset: 2px; }
+.play-season-got { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #2e7d5a; }
+.play-season-note { margin: 10px 0 0; font-weight: 700; }

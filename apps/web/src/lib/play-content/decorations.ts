@@ -6,9 +6,12 @@ import type { PlayGrowth, Skill } from './growth'
 
 export type DecorationId = 'star-lamp' | 'ribbon-cushion' | 'flower-pot' | 'note-mobile' | 'mic-flag' | 'pencil-fence' | 'rainbow-mat' | 'book-tower' | 'moon-bell' | 'star-cape' | 'crown' | 'treasure'
   | 'explorer-hat' | 'red-glasses' | 'green-scarf' | 'abc-bag' | 'headphones' | 'wizard-hat' | 'laurel' | 'tiara'
+  | 'blossom-crown' | 'straw-hat' | 'maple-scarf' | 'snow-beanie' | 'moon-lantern' | 'new-year-kite' | 'holiday-tree' | 'pumpkin-lantern'
 
 /** 해금 조건은 모두 누적값(쉬어도 줄지 않음) — 한 번 열린 아이템은 다시 잠기지 않는다 */
 type Rule = { kind: 'words'; at: number } | { kind: 'skill'; skill: Skill; at: number } | { kind: 'days'; at: number }
+  /** 계절·명절 이벤트 퀘스트로만 받는다(seasons.ts) — 기록 문턱으로는 열리지 않는다 */
+  | { kind: 'event'; at: number }
 
 /** 등급: 해금 문턱이 높을수록 높은 등급 — 1 보통 · 2 반짝 · 3 빛나는 · 4 전설 */
 export type DecorationTier = 1 | 2 | 3 | 4
@@ -43,6 +46,14 @@ export const DECORATIONS: readonly Decoration[] = [
   { id: 'wizard-hat', name: '달 마법 모자', rule: { kind: 'words', at: 80 }, tier: 3, cheer: '낱말 마법을 부려 볼까?', wear: 'head' },
   { id: 'laurel', name: '금빛 월계관', rule: { kind: 'days', at: 30 }, tier: 3, cheer: '한 달 모험가의 증표야', wear: 'head' },
   { id: 'tiara', name: '무지개 티아라', rule: { kind: 'words', at: 150 }, tier: 4, cheer: '전설의 낱말 왕이다!', wear: 'head' },
+  { id: 'blossom-crown', name: '벚꽃 화관', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '봄바람에 꽃향기가 솔솔', wear: 'head' },
+  { id: 'straw-hat', name: '조개 밀짚모자', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '햇볕 쨍쨍, 바닷가 가자!', wear: 'head' },
+  { id: 'maple-scarf', name: '단풍 목도리', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '단풍처럼 포근해', wear: 'neck' },
+  { id: 'snow-beanie', name: '눈꽃 털모자', rule: { kind: 'event', at: 1 }, tier: 2, cheer: '눈 오는 날에도 따뜻해', wear: 'head' },
+  { id: 'moon-lantern', name: '보름달 등불', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '한가위 달빛이 환해' },
+  { id: 'new-year-kite', name: '새해 방패연', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '연이 하늘 높이 올라가!' },
+  { id: 'holiday-tree', name: '별빛 트리', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '트리에 별이 반짝' },
+  { id: 'pumpkin-lantern', name: '보라 호박등', rule: { kind: 'event', at: 1 }, tier: 3, cheer: '호박등 친구 안녕!' },
 ]
 
 const SKILL_LABEL: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
@@ -50,6 +61,7 @@ const SKILL_LABEL: Record<Skill, string> = { listen: '듣기', speak: '말하기
 function progress(rule: Rule, growth: PlayGrowth): number {
   if (rule.kind === 'words') return growth.words.known
   if (rule.kind === 'days') return growth.playDays ?? growth.daysThisWeek
+  if (rule.kind === 'event') return 0
   return growth.skills[rule.skill].total
 }
 
@@ -57,6 +69,7 @@ function progress(rule: Rule, growth: PlayGrowth): number {
 export function ruleText(rule: Rule): string {
   if (rule.kind === 'words') return `낱말 ${rule.at}개 기억하기`
   if (rule.kind === 'days') return `${rule.at}일 놀기`
+  if (rule.kind === 'event') return '계절 이벤트 선물'
   return `${SKILL_LABEL[rule.skill]} ${rule.at}번`
 }
 
