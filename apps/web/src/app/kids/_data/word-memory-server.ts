@@ -6,7 +6,7 @@ import { activityWords } from '@/components/kids/contracts'
 import { guardianClient, ownedChild } from './profiles'
 import { loadKidsCourse } from './load-course'
 import { receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
-import { computeGrowth, type GrowthReceipt, type PlayGrowth } from '@/lib/play-content/growth'
+import { computeGrowth, knownWordList, type GrowthReceipt, type PlayGrowth } from '@/lib/play-content/growth'
 
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: { correct?: unknown; assisted?: unknown } | null; created_at: string }
 export type ReviewRow = { word: string; correct: boolean; created_at: string }
@@ -84,6 +84,8 @@ export async function loadPlayGrowth(childId: string, now: Date): Promise<PlayGr
     const growthReceipts: GrowthReceipt[] = rows.flatMap(row => typeof row.response?.kind === 'string'
       ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at) }]
       : [])
-    return computeGrowth(growthReceipts, [...wordMemory(evidence, now).values()], now)
+    const memory = [...wordMemory(evidence, now).values()]
+    // 낱말 박물관은 기억한 낱말 이름이 있어야 실제 낱말로 진열한다 — 같은 보호자 소유 확인·같은 기록에서 같은 기준으로만 뽑는다.
+    return { ...computeGrowth(growthReceipts, memory, now), knownWords: knownWordList(memory) }
   } catch { return null }
 }

@@ -26,6 +26,7 @@ import { PlayDeviceSetup } from './PlayDeviceSetup'
 import { AudioRecovery } from './AudioRecovery'
 import { PlayGrowthTree, TodayGrowthStrip } from './PlayGrowthTree'
 import { PlayHubSync } from './PlayHubSync'
+import { levelProgress } from '@/lib/play-content/tree-species'
 import { PlayPraiseButton } from './PlayPraiseVoice'
 import { usePlayLocalRecordings } from './PlayLocalRecordings'
 import { nextSkillToGrow, type PlayGrowth } from '@/lib/play-content/growth'
@@ -167,7 +168,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
       {expansion && (boardSpot || boardDay) && <div className="play-board-band"><span className="play-board-level">{boardSpot ? `${boardSpot.island.title} · 레벨 ${boardSpot.level.order}` : ''}{boardUnit && <small>{boardUnit.title}</small>}</span>{boardDay && <b className="play-board-day">{boardDay}</b>}</div>}
       {expansion && review && onReview && <PlayReview due={review.due} pool={review.pool} choices={review.choices} play={src => void play(src)} stop={stop} onSubmit={(word, choice) => onReview(expansion.childId, word, choice)} />}
       {growth && <PlayHubSync childId={expansion?.childId ?? selectedProfileId ?? undefined} onApplied={() => setHubEpoch(epoch => epoch + 1)} />}
-      {growth && <PlayGrowthTree key={hubEpoch} growth={growth} childId={expansion?.childId ?? selectedProfileId ?? undefined} levelOrder={boardSpot?.level.order ?? null} onNextPlay={() => document.querySelector('.kids-home-footer')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}
+      {growth && <PlayGrowthTree key={hubEpoch} growth={growth} childId={expansion?.childId ?? selectedProfileId ?? undefined} levelOrder={boardSpot?.level.order ?? null} levelProgress={boardSpot && expansion?.units ? levelProgress(boardSpot.level.unitIds, expansion.units, curriculum?.completedCourseIds ?? []) : null} onNextPlay={() => document.querySelector('.kids-home-footer')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}
       {course && (expansion ? <KidsCourseCards course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} /> : <KidsJourney course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />)}
       <div className="kids-moru-home"><Moru mood={complete ? 'happy' : playing ? 'wonder' : 'welcome'} />{course && <button className="kids-button kids-home-ear" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</div>
       <div className="kids-start-wrap">

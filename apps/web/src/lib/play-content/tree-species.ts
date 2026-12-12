@@ -35,6 +35,26 @@ export function nextSpecies(species: TreeSpecies): TreeSpecies | null {
   return TREE_SPECIES[species.level] ?? null
 }
 
+/** 지금 레벨에서 다음 레벨(다음 나무 종)까지의 실제 진척 = 이 레벨 단원들의 코스 중 마친 코스 수.
+ * 종은 코스 레벨로만 바뀌므로 진척도 코스 완료 기록에서만 센다(낱말·놀이 횟수로 대신 재지 않는다).
+ * 레벨 단원을 하나라도 모르거나 코스가 없으면 null — 모르는 진척을 그리지 않는다. */
+export interface LevelProgress { done: number; total: number; left: number; percent: number }
+export function levelProgress(levelUnitIds: readonly string[], units: readonly { id: string; courseIds: readonly string[] }[], completedCourseIds: readonly string[]): LevelProgress | null {
+  if (!levelUnitIds.length) return null
+  const byId = new Map(units.map(unit => [unit.id, unit]))
+  const courses = new Set<string>()
+  for (const id of levelUnitIds) {
+    const unit = byId.get(id)
+    if (!unit) return null
+    for (const course of unit.courseIds) courses.add(course)
+  }
+  if (!courses.size) return null
+  const finished = new Set(completedCourseIds)
+  const done = [...courses].filter(course => finished.has(course)).length
+  const total = courses.size
+  return { done, total, left: total - done, percent: Math.round((done / total) * 100) }
+}
+
 /** 종·단계별 그림 경로 — 전용 원화가 없는 종은 기본 그림을 쓴다 */
 export function speciesArt(species: TreeSpecies, stage: number): string {
   return species.hasArt ? `/kids/tree-${species.id}-${stage}.webp` : `/kids/tree-stage-${stage}.webp`

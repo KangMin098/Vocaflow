@@ -1,6 +1,8 @@
 // apps/web/src/lib/play-content/__tests__/museum.test.ts
 import { describe, expect, it } from 'vitest'
-import { buildMuseum, completedHalls, hallSeenId, MUSEUM_HALLS, markSeen, museumPreview, museumQuiz, newlyCompleted, MUSEUM_TOTAL, museumSeenKey, newlyFilled, openHalls, parseSeen } from '../museum'
+import { balancedColumns, buildMuseum, completedHalls, hallSeenId, MUSEUM_GOAL, MUSEUM_HALLS, markSeen, museumPreview, museumQuiz, newlyCompleted, MUSEUM_TOTAL, museumSeenKey, newlyFilled, openHalls, parseSeen, THEMED_TOTAL, visibleSlotCount, WING_COUNT, WING_SIZE } from '../museum'
+import { PLAY_WORDS } from '../words'
+import { knownWordList } from '../growth'
 
 const g = (known: number) => ({ words: { known, met: known, next: 10, previous: 0 } })
 
@@ -18,19 +20,36 @@ describe('museum', () => {
     expect(m.halls[0].plaque).toContain('동물관')
     expect(m.halls[1].filled).toBe(2)
     expect(m.halls[0].slots.map(s => s.word)).toEqual([...MUSEUM_HALLS[0].words])
-    expect(m.halls.flatMap(h => h.slots).every(s => typeof s.word === 'string' && s.word.length > 0)).toBe(true)
+    expect(m.halls.filter(h => h.kind === 'theme').flatMap(h => h.slots).every(s => s.word.length > 0)).toBe(true)
   })
-  it('기억 수가 전체를 넘어도 전체에서 멈춘다', () => {
-    expect(buildMuseum(g(999)).donated).toBe(MUSEUM_TOTAL)
+  it('기억 수가 전체를 넘어도 전체에서 멈추고, 주제 칸을 넘는 수는 새 낱말관에 이어 놓는다', () => {
+    expect(buildMuseum(g(9999)).donated).toBe(MUSEUM_TOTAL)
     expect(buildMuseum(g(-3)).donated).toBe(0)
+    const m = buildMuseum(g(THEMED_TOTAL + 5))
+    expect(m.halls.find(h => h.id === 'wing-1')!.filled).toBe(5)
+    expect(m.halls.find(h => h.id === 'wing-1')!.slots[0].id).toBe('wing-1:0')
   })
   it('낱말 목록이 있으면 그 낱말만 해당 전시실에 놓는다', () => {
     const m = buildMuseum(g(50), ['Cat', 'happy', 'sad', 'hot', 'cold', 'big', 'small', 'zebra'])
     expect(m.mode).toBe('words')
-    expect(m.donated).toBe(7)
+    expect(m.donated).toBe(8)
     const feeling = m.halls.find(h => h.id === 'feeling')!
     expect(feeling.complete).toBe(true)
     expect(m.halls[0].slots.find(s => s.filled)?.word).toBe('cat')
+    // 주제 밖 낱말(zebra)은 새 낱말관에 낱말 id 로
+    const wing = m.halls.find(h => h.id === 'wing-1')!
+    expect(wing.slots[0]).toEqual({ id: 'new:zebra', filled: true, word: 'zebra' })
+    expect(wing.filled).toBe(1)
+  })
+  it('낱말 방식 새 낱말관: 가나다순, 새 낱말이 앞에 끼어도 본 기록은 그 낱말을 가리킨다', () => {
+    const before = buildMuseum(g(0), ['zebra', 'kite'])
+    const seen = newlyFilled(before, [])
+    expect(seen).toEqual(['new:kite', 'new:zebra'])
+    const after = buildMuseum(g(0), ['zebra', 'kite', 'apple'])
+    expect(newlyFilled(after, seen)).toEqual(['new:apple'])
+    expect(after.halls.find(h => h.id === 'wing-1')!.slots.slice(0, 3).map(s => s.word)).toEqual(['apple', 'kite', 'zebra'])
+    // 낱말 꼴이 아닌 값은 진열하지 않는다
+    expect(buildMuseum(g(0), ['', '  ', '123', '<b>']).donated).toBe(0)
   })
   it('새로 채운 칸과 본 기록', () => {
     const m = buildMuseum(g(3))
@@ -40,39 +59,92 @@ describe('museum', () => {
     expect(parseSeen('["a",1]')).toEqual(['a'])
     expect(museumSeenKey('c1')).toBe('everyen-play-museum-seen:c1')
   })
-  it('전시실 확장: 마음관 6칸 + 가족관·몸관, 낱말 중복 없음', () => {
-    expect(MUSEUM_HALLS.map(h => h.id)).toEqual(['animal', 'food', 'color', 'action', 'feeling', 'family', 'body'])
-    expect(MUSEUM_HALLS.find(h => h.id === 'feeling')!.words.length).toBe(6)
-    expect(MUSEUM_HALLS.find(h => h.id === 'family')!.words.length).toBe(5)
-    expect(MUSEUM_HALLS.find(h => h.id === 'body')!.words.length).toBe(9)
-    expect(MUSEUM_TOTAL).toBe(46)
+  it('기존 7개 전시실의 낱말 순서는 그대로 두고 뒤에만 붙인다(기기의 본 칸 id 유지)', () => {
+    const legacy: Record<string, string[]> = {
+      animal: ['bear', 'bird', 'cat', 'cow', 'dog', 'fish', 'horse', 'mouse'],
+      food: ['bread', 'rice', 'milk', 'water', 'cake'],
+      color: ['red', 'blue', 'yellow', 'green', 'orange', 'pink', 'brown', 'black', 'white'],
+      action: ['run', 'sit', 'eat', 'sleep'],
+      feeling: ['happy', 'sad', 'hot', 'cold', 'big', 'small'],
+      family: ['mom', 'dad', 'brother', 'sister', 'baby'],
+      body: ['hand', 'foot', 'ear', 'eye', 'head', 'mouth', 'arm', 'leg', 'hair'],
+    }
+    for (const [id, words] of Object.entries(legacy)) {
+      const hall = MUSEUM_HALLS.find(h => h.id === id)!
+      expect(hall.words.slice(0, words.length)).toEqual(words)
+    }
+  })
+  it('전시 규모: 앱 낱말 전부가 주제 전시실에 한 번씩, 전체 칸은 초등 누계 목표 이상', () => {
+    expect(MUSEUM_HALLS.map(h => h.id)).toEqual(['animal', 'food', 'color', 'action', 'feeling', 'family', 'body', 'number', 'sky', 'thing'])
     const all = MUSEUM_HALLS.flatMap(h => [...h.words])
     expect(new Set(all).size).toBe(all.length)
+    expect(new Set(all)).toEqual(new Set(Object.keys(PLAY_WORDS)))
+    expect(THEMED_TOTAL).toBe(Object.keys(PLAY_WORDS).length)
+    expect(MUSEUM_GOAL).toBe(600)
+    expect(MUSEUM_TOTAL).toBe(THEMED_TOTAL + WING_COUNT * WING_SIZE)
+    expect(MUSEUM_TOTAL).toBeGreaterThanOrEqual(MUSEUM_GOAL)
+    expect(MUSEUM_TOTAL - WING_SIZE).toBeLessThan(MUSEUM_GOAL)
+    expect(buildMuseum(g(0)).halls).toHaveLength(MUSEUM_HALLS.length + WING_COUNT)
   })
   it('처음 완성한 전시실만 의식 대상이고 본 뒤에는 다시 나오지 않는다', () => {
-    const m = buildMuseum(g(0), ['mom', 'dad', 'brother', 'sister', 'baby', 'cat'])
+    const m = buildMuseum(g(0), ['mom', 'dad', 'brother', 'sister', 'baby', 'family', 'cat'])
     expect(newlyCompleted(m, [])).toEqual(['family'])
-    expect(newlyCompleted(m, [hallSeenId('family')])).toEqual([])
-    expect(completedHalls(m)).toEqual({ done: 1, total: 7 })
-    expect(newlyFilled(m, [hallSeenId('family')])).toHaveLength(6)
+    expect(newlyCompleted(m, [hallSeenId('family', 6)])).toEqual([])
+    expect(completedHalls(m)).toEqual({ done: 1, total: MUSEUM_HALLS.length + WING_COUNT })
+    expect(newlyFilled(m, [])).toHaveLength(7)
     expect(newlyCompleted(buildMuseum(g(0), ['cat']), [])).toEqual([])
+  })
+  it('완성 기록 id: 크기가 그대로인 전시실은 예전 id, 커진 전시실은 새로 축하한다', () => {
+    expect(hallSeenId('animal', 8)).toBe('hall:animal')
+    expect(hallSeenId('animal')).toBe('hall:animal')
+    expect(hallSeenId('family', 6)).toBe('hall:family:6')
+    expect(hallSeenId('number', 10)).toBe('hall:number:10')
+    const animals = buildMuseum(g(0), [...MUSEUM_HALLS[0].words])
+    expect(newlyCompleted(animals, ['hall:animal'])).toEqual([])
+    const family = buildMuseum(g(0), [...MUSEUM_HALLS.find(h => h.id === 'family')!.words])
+    expect(newlyCompleted(family, ['hall:family'])).toEqual(['family'])
   })
 })
 
-describe('museum preview · quiz', () => {
-  it('잠긴 다음 전시실: 문턱 방식은 앞 빈 칸 + 1', () => {
-    const m = buildMuseum(g(3))
-    expect(openHalls(m).map(h => h.id)).toEqual(['animal'])
+describe('museum unlock · preview · quiz', () => {
+  it('전시실은 단계별로 열린다(기증 문턱 또는 그 전시실 낱말 하나)', () => {
+    expect(openHalls(buildMuseum(g(0))).map(h => h.id)).toEqual(['animal'])
+    expect(openHalls(buildMuseum(g(3))).map(h => h.id)).toEqual(['animal', 'food'])
+    expect(openHalls(buildMuseum(g(14))).map(h => h.id)).toEqual(['animal', 'food', 'color', 'action', 'feeling'])
+    expect(openHalls(buildMuseum(g(0), ['ten'])).map(h => h.id)).toEqual(['animal', 'number'])
+    const unlocks = buildMuseum(g(0)).halls.map(h => h.unlockAt)
+    expect(unlocks).toEqual([...unlocks].sort((a, b) => a - b))
+  })
+  it('잠긴 다음 전시실: 문턱까지 남은 수(문턱 방식은 앞 빈 칸 + 1 과 작은 쪽)', () => {
+    const m = buildMuseum(g(1))
     const p = museumPreview(m)
     expect(p?.kind).toBe('locked')
     expect(p?.hall.id).toBe('food')
-    expect(p && p.kind === 'locked' && p.need).toBe(MUSEUM_HALLS[0].words.length - 3 + 1)
+    expect(p && p.kind === 'locked' && p.need).toBe(2)
+    const w = museumPreview(buildMuseum(g(0), ['cat']))
+    expect(w && w.kind === 'locked' && [w.hall.id, w.need]).toEqual(['food', 2])
   })
-  it('모두 열리면 남은 칸, 모두 완성이면 null', () => {
-    const words = MUSEUM_HALLS.map(h => h.words[0])
-    const p = museumPreview(buildMuseum(g(0), words))
-    expect(p?.kind).toBe('progress')
-    expect(museumPreview(buildMuseum(g(999)))).toBeNull()
+  it('모두 완성이면 null', () => {
+    expect(museumPreview(buildMuseum(g(99999)))).toBeNull()
+  })
+  it('열 수: 마지막 줄이 비지 않게, 같으면 열이 많은 쪽', () => {
+    expect(balancedColumns(8, 4)).toBe(4)
+    expect(balancedColumns(8, 6)).toBe(4)
+    expect(balancedColumns(6, 6)).toBe(6)
+    expect(balancedColumns(10, 6)).toBe(5)
+    expect(balancedColumns(9, 6)).toBe(5)
+    expect(balancedColumns(9, 4)).toBe(3)
+    expect(balancedColumns(5, 6)).toBe(5)
+    expect(balancedColumns(2, 4)).toBe(2)
+    for (const hall of MUSEUM_HALLS) expect(balancedColumns(hall.words.length, 6)).toBeGreaterThanOrEqual(3)
+  })
+  it('새 낱말관은 채운 칸 + 다음 빈 줄까지만 보인다', () => {
+    const wing = buildMuseum(g(THEMED_TOTAL + 13)).halls.find(h => h.id === 'wing-1')!
+    expect(visibleSlotCount(wing, 12)).toBe(24)
+    expect(visibleSlotCount({ ...wing, filled: 0 }, 12)).toBe(12)
+    expect(visibleSlotCount({ ...wing, filled: WING_SIZE }, 12)).toBe(WING_SIZE)
+    const theme = buildMuseum(g(0)).halls[0]
+    expect(visibleSlotCount(theme, 4)).toBe(theme.slots.length)
   })
   it('되짚기 문제: 같은 전시실 오답 2개, 정답 포함, 결정적', () => {
     const ko = (w: string) => ({ cat: '고양이', dog: '개', bird: '새' } as Record<string, string>)[w] ?? `뜻-${w}`
@@ -83,5 +155,24 @@ describe('museum preview · quiz', () => {
     expect(new Set(q.choices).size).toBe(3)
     expect(museumQuiz('animal', word, ko)).toEqual(q)
     expect(museumQuiz('animal', word, () => undefined)).toBeNull()
+  })
+  it('새 낱말관 되짚기는 그 관에 진열된 낱말에서만, 뜻이 모자라면 null', () => {
+    const ko = (w: string) => `뜻-${w}`
+    expect(museumQuiz('wing-1', 'kite', ko, ['apple', 'kite', 'zebra'])?.choices).toHaveLength(3)
+    expect(museumQuiz('wing-1', 'kite', ko, ['kite', 'zebra'])).toBeNull()
+    expect(museumQuiz('wing-1', 'kite', ko)).toBeNull()
+  })
+})
+
+describe('knownWordList', () => {
+  it('기억 기준(두 번 넘게 · 90% 이상)과 같은 낱말만, 소문자·정렬·중복 없음', () => {
+    const list = knownWordList([
+      { word: 'Dog', reviews: 3, retrievability: 0.95 },
+      { word: 'cat', reviews: 2, retrievability: 0.9 },
+      { word: 'cow', reviews: 1, retrievability: 0.99 },
+      { word: 'bird', reviews: 4, retrievability: 0.5 },
+      { word: 'dog', reviews: 2, retrievability: 0.97 },
+    ])
+    expect(list).toEqual(['cat', 'dog'])
   })
 })

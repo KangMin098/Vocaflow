@@ -7,8 +7,8 @@ import { BookOpen, Check, Compass, Droplets, Ear, FlaskConical, Flower2, Gift, H
 import { itemCount, itemTotal, TREE_ITEMS, type TreeItem, type TreeItemId } from '@/lib/play-content/tree-items'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
-import { nextSpecies, speciesArt, speciesForLevel } from '@/lib/play-content/tree-species'
-import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, treeNext, wordsSinceYesterday, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { nextSpecies, speciesArt, speciesForLevel, type LevelProgress } from '@/lib/play-content/tree-species'
+import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, treeNext, weekActivity, weekGoalCheer, wordsSinceLastWeek, wordsSinceYesterday, type WeekGoalSeen, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
 import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
@@ -17,7 +17,9 @@ import { PlayMuseum } from './PlayMuseum'
 import { PlayGarden } from './PlayGarden'
 import { PlayExpedition } from './PlayExpedition'
 import { PlayMarket } from './PlayMarket'
-import { CompanionBook, CompanionPet, useCompanions, WeeklyBox, DayStampBook, SeasonQuest, CoinShop, PetCare } from './PlayCompanions'
+import { GROWTH_TAB_EVENT } from '@/lib/play-content/market'
+import { CompanionBook, CompanionPet, useCompanions, WeeklyBox, DayStampBook, CoinShop, PetCare } from './PlayCompanions'
+import { SeasonQuest } from './PlaySeasonTrack'
 import type { CompanionState } from '@/lib/play-content/companions'
 import type { DecorationId } from '@/lib/play-content/decorations'
 import { sfx } from '@/lib/play-content/sfx'
@@ -55,6 +57,23 @@ export function GrowthTabs({ childId, panels }: { childId?: string; panels: Reco
     try { const raw = localStorage.getItem(tabKey(childId)); if (raw && GROWTH_TABS.some(entry => entry.id === raw)) setTab(raw as GrowthTabId) } catch { /* 저장소 없음 */ }
   }, [childId])
   useEffect(() => { if (wide) setSheet(false) }, [wide])
+  // 장터의 상점 바로가기(GROWTH_TAB_EVENT): 그 탭으로 옮기고, 넓은 화면은 탭 단추로 · 시트는 닫기 단추로 초점을 옮긴다
+  useEffect(() => {
+    const onGo = (event: Event) => {
+      const id = (event as CustomEvent<unknown>).detail
+      if (!GROWTH_TABS.some(entry => entry.id === id)) return
+      setTab(id as GrowthTabId)
+      try { localStorage.setItem(tabKey(childId), id as string) } catch { /* 저장소 없음 */ }
+      if (!wide) setSheet(true)
+      requestAnimationFrame(() => {
+        if (wide) { document.getElementById(`play-growth-tab-${id as string}`)?.focus(); return }
+        if (sheetRef.current) sheetRef.current.scrollTop = 0
+        sheetRef.current?.querySelector<HTMLElement>('.play-hub-sheet-close')?.focus()
+      })
+    }
+    window.addEventListener(GROWTH_TAB_EVENT, onGo)
+    return () => window.removeEventListener(GROWTH_TAB_EVENT, onGo)
+  }, [childId, wide])
   const choose = (id: GrowthTabId, focus = false) => {
     setTab(id)
     try { localStorage.setItem(tabKey(childId), id) } catch { /* 저장소 없음 */ }
@@ -155,10 +174,68 @@ function WordsGain({ childId, known }: { childId: string; known: number }) {
   return <p className="play-words-gain break-keep" role="status">어제보다 기억 낱말 <b>+{gain}</b></p>
 }
 
+/** 패드 세로 첫 화면 칩: 「기억한 낱말 62 · 지난주보다 +8」「이번 주 놀이 24번 · 지난주보다 +5」.
+ * 낱말 비교 기준은 이 기기에서 지난주에 마지막으로 본 수(없으면 비교 없이 수만), 놀이 수는 주별 기록에서만. 둘 다 없으면 그리지 않는다.
+ * 넓은 화면은 「가지별 기록」이 같은 수를 보여 주므로 CSS 로 패드 세로(768~1023px)에서만 보인다. */
+function HubStats({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
+  const known = growth.words.known
+  const weekStart = growth.weeks?.at(-1)?.start ?? null
+  const [wordGain, setWordGain] = useState<number | null>(null)
+  useEffect(() => {
+    if (!childId || weekStart === null) return
+    const key = `everyen-play-words-week:${childId}`
+    try {
+      const raw = localStorage.getItem(key)
+      const { next, gain } = wordsSinceLastWeek(raw ? JSON.parse(raw) as WordsSeen : null, known, weekStart)
+      localStorage.setItem(key, JSON.stringify(next))
+      setWordGain(gain)
+    } catch { setWordGain(null) }
+  }, [childId, known, weekStart])
+  const activity = weekActivity(growth)
+  const showWords = known > 0
+  const showActivity = activity !== null && activity.now > 0
+  if (!showWords && !showActivity) return null
+  return <ul className="play-hub-stats" aria-label="이번 주 기록">
+    {showWords && <li data-stat="words" className="break-keep">기억한 낱말 <b>{known}</b>{wordGain !== null && wordGain > 0 && <small>지난주보다 +{wordGain}</small>}</li>}
+    {showActivity && <li data-stat="plays" className="break-keep">이번 주 놀이 <b>{activity.now}</b>번{activity.now > activity.last && <small>지난주보다 +{activity.now - activity.last}</small>}</li>}
+  </ul>
+}
+
+/** 주간 목표를 채운 주에 한 번: 축하 차례표(2순위 — 성장 축하 0 · 동료 진화 1 뒤)로 다른 큰 연출과 겹치지 않게 짧게 띄운다. */
+function WeekGoalCheer({ childId, growth }: { childId: string; growth: PlayGrowth }) {
+  const days = growth.daysThisWeek
+  const weekStart = growth.weeks?.at(-1)?.start ?? null
+  const [cheer, setCheer] = useState(false)
+  useEffect(() => {
+    if (weekStart === null) return
+    const key = `everyen-play-week-goal:${childId}`
+    try {
+      const raw = localStorage.getItem(key)
+      const found = weekGoalCheer(raw ? JSON.parse(raw) as WeekGoalSeen : null, days, weekStart)
+      localStorage.setItem(key, JSON.stringify(found.next))
+      if (found.cheer) setCheer(true)
+    } catch { /* 저장 못 하면 축하하지 않는다 — 같은 주에 여러 번 터지지 않게 */ }
+  }, [childId, days, weekStart])
+  const turn = useCelebrationTurn('week-goal', cheer, 2)
+  useEffect(() => {
+    if (!turn) return
+    sfx('chime')
+    const timer = setTimeout(() => setCheer(false), 2800)
+    return () => clearTimeout(timer)
+  }, [turn])
+  if (!cheer || !turn) return null
+  return <div className="play-week-cheer" role="status">
+    <PlayBurst pieces={16} />
+    <span className="play-week-cheer-ring" aria-hidden="true"><WeekRing days={days} /></span>
+    <p className="break-keep"><b>이번 주 목표 {WEEKLY_DAY_GOAL}일 달성!</b><small>이번 주 {days}일 놀았어요</small></p>
+  </div>
+}
+
 /** 「다음 놀이 1번」이 갈 곳을 받지 못했을 때 가는 곳: 아이 놀이 홈(추천 놀이 타일이 있는 곳) */
 export const KIDS_PLAY_ROUTE = '/kids'
 
-export function PlayGrowthTree({ growth, childId, levelOrder, onNextPlay, nextPlayHref }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; onNextPlay?: () => void; nextPlayHref?: string }) {
+/** levelProgress: 지금 레벨 코스 진척(lib/play-content/tree-species levelProgress) — 주지 않으면 레벨 막대를 그리지 않는다. */
+export function PlayGrowthTree({ growth, childId, levelOrder, levelProgress = null, onNextPlay, nextPlayHref }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; levelProgress?: LevelProgress | null; onNextPlay?: () => void; nextPlayHref?: string }) {
   const { known, next, previous } = growth.words
   const span = Math.max(1, next - previous)
   const ladder = Math.min(100, Math.round(((known - previous) / span) * 100))
@@ -170,18 +247,20 @@ export function PlayGrowthTree({ growth, childId, levelOrder, onNextPlay, nextPl
   const companions = useCompanions(growth, childId, levelOrder)
   return <section className="play-growth" aria-labelledby="play-growth-title">
     {childId && <GrowthCelebration childId={childId} growth={growth} levelOrder={levelOrder} />}
+    {childId && <WeekGoalCheer childId={childId} growth={growth} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
     <div className="play-hub">
     <div className="play-hub-hero">
     {childId && <GrowthGain childId={childId} growth={growth} />}
     {childId && <WordsGain childId={childId} known={known} />}
-    <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} />
+    <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} levelProgress={levelProgress} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} />
     <div className="play-hub-next">
       <WeekRing days={growth.daysThisWeek} />
       {onNextPlay
         ? <button type="button" className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} onClick={onNextPlay}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</button>
         : <a className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} href={nextPlayHref ?? KIDS_PLAY_ROUTE}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</a>}
     </div>
+    <HubStats growth={growth} childId={childId} />
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>
     <ul className="play-growth-branches">
@@ -221,7 +300,7 @@ export function PlayGrowthTree({ growth, childId, levelOrder, onNextPlay, nextPl
       garden: <PlayGarden growth={growth} childId={childId} />,
       market: <PlayMarket growth={growth} childId={childId} companionName={companions.active?.companion.name} />,
       trip: <PlayExpedition growth={growth} childId={childId} companion={companions.active} />,
-      museum: <PlayMuseum growth={growth} childId={childId} />,
+      museum: <PlayMuseum growth={growth} childId={childId} knownWords={growth.knownWords ?? null} />,
       event: <>
         <SeasonQuest growth={growth} childId={childId} />
         <WeeklyBox growth={growth} childId={childId} />
@@ -244,7 +323,7 @@ export function treeStage(growth: PlayGrowth): number {
  * 움직임 줄이기에서는 페이드만 남는다. */
 const ITEM_ICON: Record<TreeItemId, ReactNode> = { water: <Droplets size={28} aria-hidden="true" />, sun: <Sun size={28} aria-hidden="true" />, feed: <FlaskConical size={28} aria-hidden="true" /> }
 
-export function GrowthStageArt({ growth, childId, levelOrder, companion = null, equipped = [], cheer = null }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; companion?: CompanionState | null; equipped?: readonly DecorationId[]; cheer?: { id: DecorationId; n: number } | null }) {
+export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = null, companion = null, equipped = [], cheer = null }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; levelProgress?: LevelProgress | null; companion?: CompanionState | null; equipped?: readonly DecorationId[]; cheer?: { id: DecorationId; n: number } | null }) {
   const stage = treeStage(growth)
   const species = speciesForLevel(levelOrder)
   const upcoming = nextSpecies(species)
@@ -279,6 +358,10 @@ export function GrowthStageArt({ growth, childId, levelOrder, companion = null, 
   }
   return <div className="play-tree-live" data-item={active?.id} data-species={species.id} style={{ '--sp-petal': species.petal, '--sp-fruit': species.fruit, '--sp-glow': species.glow } as React.CSSProperties} data-stage={stage} data-grew={grewToday || undefined} data-watered={watered || undefined}>
     <p className="play-tree-species break-keep"><b>레벨 {species.level}</b> {species.name}{upcoming && <small>다음 레벨: {upcoming.name}</small>}</p>
+    {upcoming && levelProgress && <div className="play-tree-level">
+      <p className="play-tree-level-text break-keep">{levelProgress.left > 0 ? <>{upcoming.name}까지 코스 <b>{levelProgress.left}</b>개</> : <>레벨 {species.level} 코스를 모두 마쳤어요</>}<small>{levelProgress.done}/{levelProgress.total}</small></p>
+      <span className="play-tree-level-bar" role="progressbar" aria-label={`다음 레벨 ${upcoming.name}까지 코스`} aria-valuemin={0} aria-valuemax={levelProgress.total} aria-valuenow={levelProgress.done} style={{ '--level': `${levelProgress.percent}%` } as React.CSSProperties}><i /></span>
+    </div>}
     <div className="play-tree-stage-box" data-tapped={shake || undefined}>
       <span className="play-tree-sky" aria-hidden="true" />
       <span className="play-tree-rays" aria-hidden="true" />

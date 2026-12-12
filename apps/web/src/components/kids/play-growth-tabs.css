@@ -130,3 +130,39 @@
 
 /* 돌보기 버튼(물·햇빛·영양제) — 패드 가로 왼쪽 열에서 「영양제 / 2」로 줄이 바뀌지 않게 */
 .kids-root .play-hub-hero .play-tree-item { white-space: nowrap; padding-left: 10px; padding-right: 10px; gap: 6px; }
+
+/* 레벨(나무 종) 진척: 「귤나무까지 코스 7개」 + 막대 — 실제 코스 완료 기록에서만(받지 못하면 그리지 않는다) */
+.kids-root .play-tree-live > .play-tree-level { display: grid; gap: 6px; width: min(100%, 440px); margin: 0 auto 8px; padding: 8px 14px 10px; border-radius: 18px; background: rgba(255, 255, 255, .08); color: #fff; }
+.kids-root .play-tree-level-text { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; color: #fff; font-size: 17px; font-weight: 800; word-break: keep-all; }
+.kids-root .play-tree-level-text b { color: var(--sp-glow, #ffd23f); font-size: 22px; font-weight: 900; }
+.kids-root .play-tree-level-text small { flex: none; color: #cfc8e3; font-size: 14px; font-weight: 800; }
+.kids-root .play-tree-level-bar { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.kids-root .play-tree-level-bar i { display: block; width: var(--level, 0%); min-width: 6px; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--sp-fruit, #ff9a1f), var(--sp-glow, #ffd23f)); transform-origin: left; animation: play-week-grow var(--dur-slow, .6s) var(--ease, ease-out) both; }
+
+/* 패드 세로 첫 화면 칩(기억한 낱말 · 이번 주 놀이) — 휴대폰은 첫 화면 높이를 지키고, 넓은 화면은 「가지별 기록」이 같은 수를 보여 준다 */
+.kids-root .play-hub-stats { display: none; }
+.kids-root .play-hub-stats li { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 8px; min-height: 52px; padding: 10px 20px; border-radius: 999px; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18); color: #fff; font-size: 18px; font-weight: 800; word-break: keep-all; }
+.kids-root .play-hub-stats li b { color: #ffd23f; font-size: 26px; font-weight: 900; line-height: 1; }
+.kids-root .play-hub-stats li small { padding: 2px 10px; border-radius: 999px; background: rgba(34, 181, 115, .3); color: #b9f5d8; font-size: 15px; font-weight: 900; }
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .kids-root .play-hub-hero .play-hub-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; animation: play-week-pop var(--dur-slow, .6s) var(--ease, ease-out) both; }
+}
+@media (max-width: 767.98px) {
+  .kids-root .play-tree-live > .play-tree-level { display: none; }
+}
+
+/* 주간 목표 달성: 축하 차례표 2순위로 짧게(성장 축하·동료 진화가 끝난 뒤). 누르는 것을 막지 않는다 */
+.kids-root .play-week-cheer { position: fixed; z-index: 45; left: 50%; bottom: 32px; translate: -50% 0; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 32px); padding: 10px 24px 10px 10px; border-radius: 30px; background: #2c2a4a; box-shadow: 0 0 0 3px #ffc93c, 0 14px 32px rgba(0, 0, 0, .35); color: #fff; pointer-events: none; animation: play-week-cheer-in var(--dur-slow, .6s) cubic-bezier(.3, 1.5, .5, 1) both; }
+.kids-root .play-week-cheer p { display: grid; gap: 2px; margin: 0; color: #fff; word-break: keep-all; }
+.kids-root .play-week-cheer b { color: #ffd23f; font-size: 22px; font-weight: 900; }
+.kids-root .play-week-cheer small { color: #e8e3f7; font-size: 15px; font-weight: 800; }
+.kids-root .play-week-cheer-ring { display: inline-flex; flex: none; }
+.kids-root .play-week-cheer .play-week-ring circle[data-on] { fill: #ffc93c; }
+@media (max-width: 1023.98px) { .kids-root .play-week-cheer { bottom: calc(96px + env(safe-area-inset-bottom)); } }
+@keyframes play-week-cheer-in { from { opacity: 0; transform: translateY(30px) scale(.85); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .kids-root .play-tree-level-bar i, .kids-root .play-hub-hero .play-hub-stats, .kids-root .play-week-cheer { animation-name: play-week-fade; }
+}
+html[data-reduced-motion=on] .kids-root .play-tree-level-bar i,
+html[data-reduced-motion=on] .kids-root .play-hub-hero .play-hub-stats,
+html[data-reduced-motion=on] .kids-root .play-week-cheer { animation-name: play-week-fade; }

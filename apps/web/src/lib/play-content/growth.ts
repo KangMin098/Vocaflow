@@ -36,20 +36,30 @@ export interface PlayGrowth {
   weeks?: GrowthWeek[]
   /** 지금까지 논 날의 누적 수(연속 아님 — 쉬어도 줄지 않는다) */
   playDays?: number
+  /** 기억하는 낱말 목록(words.known 과 같은 기준, 소문자·가나다순). 서버 기록에서 왔을 때만 있다 — 낱말 박물관 전시용. */
+  knownWords?: string[]
 }
 export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null }
 
 const DAY = 86400000
 const KNOWN_RETRIEVABILITY = 0.9
+/** 「기억하는 낱말」 기준 한 곳: 두 번 넘게 만나 지금 떠올릴 가능성 90% 이상. */
+export const isKnownMemory = (item: GrowthMemory): boolean => item.reviews >= 2 && item.retrievability >= KNOWN_RETRIEVABILITY
+/** 기억하는 낱말 목록(소문자, 중복 없음, 정렬) — words.known 과 같은 기준. */
+export function knownWordList(memory: readonly (GrowthMemory & { word: string })[]): string[] {
+  return [...new Set(memory.filter(isKnownMemory).map(item => item.word.trim().toLowerCase()).filter(Boolean))].sort()
+}
 export const TREND_WEEKS = 4
 
 /** 날짜 칸(한국 시간 기준 하루). */
 export function seoulDay(at: Date): number { return Math.floor((at.getTime() + 9 * 3600000) / DAY) }
+/** 그 날이 속한 주의 월요일 날짜 칸. (seoulDay 0 = 1970-01-01 목요일 → +3 하면 월요일 기준 요일) */
+export function seoulWeekStart(day: number): number { return day - (((day + 3) % 7) + 7) % 7 }
 
 export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readonly GrowthMemory[], now: Date): PlayGrowth {
   const today = seoulDay(now)
-  // 이번 주 = 한국 시간 월요일부터. (seoulDay 0 = 1970-01-01 목요일 → +3 하면 월요일 기준 요일)
-  const weekStart = today - ((today + 3) % 7)
+  // 이번 주 = 한국 시간 월요일부터
+  const weekStart = seoulWeekStart(today)
   const skills = Object.fromEntries(SKILLS.map(skill => [skill, { total: 0, today: 0, week: 0 }])) as Record<Skill, SkillGrowth>
   const days = new Set<number>()
   const allDays = new Set<number>()
@@ -72,7 +82,7 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
       if (bucket) { bucket[1]++; if (receipt.correct && !receipt.assisted) bucket[0]++ }
     }
   }
-  const known = memory.filter(item => item.reviews >= 2 && item.retrievability >= KNOWN_RETRIEVABILITY).length
+  const known = memory.filter(isKnownMemory).length
   const next = WORD_MILESTONES.find(mark => mark > known) ?? WORD_MILESTONES[WORD_MILESTONES.length - 1]
   const previous = [...WORD_MILESTONES].reverse().find(mark => mark <= known) ?? 0
   const rate = ([right, all]: number[]) => (all >= 5 ? Math.round((right / all) * 100) : null)
@@ -175,4 +185,29 @@ export function wordsSinceYesterday(seen: WordsSeen | null, known: number, today
   if (!seen || !Number.isFinite(seen.day) || !Number.isFinite(seen.known)) return { next: { day: today, known, base: null }, gain: null }
   const base = seen.day < today ? seen.known : seen.base
   return { next: { day: today, known, base }, gain: base === null ? null : known - base }
+}
+
+/** 「기억한 낱말 N · 지난주보다 +M」: 같은 기록 방식을 주 단위로 — day 칸에 그 주 월요일(seoulWeekStart)을 둔다.
+ * 기준 = 지난주(또는 그 전)에 마지막으로 본 기억 낱말 수. 이 기기에서 지난주를 본 적이 없으면 null(재지 않는다). */
+export function wordsSinceLastWeek(seen: WordsSeen | null, known: number, weekStart: number): { next: WordsSeen; gain: number | null } {
+  return wordsSinceYesterday(seen, known, weekStart)
+}
+
+/** 이번 주 · 지난주 놀이 횟수(네 가지를 모두 더한 실제 활동 수). 주별 기록이 두 주 미만이면 null. */
+export function weekActivity(growth: PlayGrowth): { now: number; last: number } | null {
+  const weeks = growth.weeks
+  if (!weeks || weeks.length < 2) return null
+  const sum = (week: GrowthWeek) => SKILLS.reduce((total, skill) => total + week.skills[skill], 0)
+  return { now: sum(weeks[weeks.length - 1]), last: sum(weeks[weeks.length - 2]) }
+}
+
+/** 주간 목표(WEEKLY_DAY_GOAL 일)를 채운 주에 한 번만 축하한다. 기기에 {week, met}을 둔다.
+ * 처음 보는 아이(seen 없음)는 기준만 잡고 축하하지 않는다 — 지난 기록을 새 일처럼 터뜨리지 않는다. */
+export interface WeekGoalSeen { week: number; met: boolean }
+export function weekGoalCheer(seen: WeekGoalSeen | null, daysThisWeek: number, weekStart: number): { next: WeekGoalSeen; cheer: boolean } {
+  const met = daysThisWeek >= WEEKLY_DAY_GOAL
+  const next = { week: weekStart, met }
+  if (!seen || !Number.isFinite(seen.week) || seen.week > weekStart) return { next, cheer: false }
+  const already = seen.week === weekStart && seen.met === true
+  return { next: { week: weekStart, met: met || already }, cheer: met && !already }
 }

@@ -86,14 +86,16 @@ test('Play 보상 루프: 섹션 6종 · 가구 사서 놓기 · 씨앗 심기',
   // 가구 구매 → 들고 있는 상태 → 1번 칸에 놓기
   await showTab('집')
   const home = sections.home
-  await home.getByRole('button', { name: '구름 침대 금화 40개로 사기', exact: true }).click()
-  await expect(home.locator('.play-home-room')).toHaveAttribute('data-holding', 'cloud-bed')
-  await home.getByRole('button', { name: '1번 칸에 구름 침대 놓기', exact: true }).click()
-  const cell = home.locator('.play-home-grid li').first().getByRole('button')
-  await expect(cell).toHaveAccessibleName(/^구름 침대 — 눌러서 (들기|고르기)$/)
+  await home.getByRole('button', { name: /^구름 침대\(.*\) 금화 40개로 사기$/ }).click()
+  await expect(home.locator('.play-home-room')).toHaveAttribute('data-holding', 'floor')
+  // 침대는 바닥 가구 — 벽 칸은 막히고 바닥 칸에만 놓인다
+  await expect(home.getByRole('button', { name: /^벽 1번 칸 — 구름 침대/ })).toBeDisabled()
+  await home.getByRole('button', { name: '바닥 앞 1번 칸에 구름 침대 놓기', exact: true }).click()
+  const cell = home.locator('.play-home-cell[data-cell="8"]')
+  await expect(cell).toHaveAccessibleName(/^바닥 앞 1번 칸 구름 침대.* — 눌러서 고르고 듣기$/)
   await expect(cell.locator('img.play-home-art')).toHaveCount(1)
   await expect(home.locator('.play-home-room')).not.toHaveAttribute('data-holding', /.+/)
-  await expect(home.getByRole('button', { name: /구름 침대 금화/ })).toHaveCount(0)
+  await expect(home.getByRole('button', { name: /^구름 침대\(.*금화 40개로 사기$/ })).toHaveCount(0)
 
   // 씨앗 심기
   await showTab('정원')

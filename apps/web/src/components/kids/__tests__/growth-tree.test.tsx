@@ -90,6 +90,39 @@ describe('나의 영어 나무', () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ listening: { week: null, lastWeek: null } })} />))
     expect(host.querySelector('.play-growth-listen')).toBeNull()
   })
+  it('shows the next tree species progress only from real course completion', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} levelOrder={3} levelProgress={{ done: 3, total: 10, left: 7, percent: 30 }} />))
+    expect(host.querySelector('.play-tree-level-text')?.textContent).toBe('귤나무까지 코스 7개3/10')
+    const bar = host.querySelector<HTMLElement>('.play-tree-level-bar[role=progressbar]')!
+    expect([bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemax'), bar.getAttribute('aria-label')]).toEqual(['3', '10', '다음 레벨 귤나무까지 코스'])
+    expect(bar.style.getPropertyValue('--level')).toBe('30%')
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} levelOrder={3} />))
+    expect(host.querySelector('.play-tree-level')).toBeNull()
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} levelOrder={5} levelProgress={{ done: 1, total: 10, left: 9, percent: 10 }} />))
+    expect(host.querySelector('.play-tree-level')).toBeNull() // 마지막 종은 다음 레벨이 없다
+  })
+  it('puts remembered words and this week’s plays next to the next-play button, only from real records', async () => {
+    localStorage.removeItem('everyen-play-words-week:kid-stats')
+    const weeks = [{ start: 93, skills: { listen: 2, speak: 1, read: 1, write: 0 }, listening: null }, { start: 100, skills: { listen: 4, speak: 2, read: 2, write: 1 }, listening: null }]
+    localStorage.setItem('everyen-play-words-week:kid-stats', JSON.stringify({ day: 93, known: 10, base: null }))
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks })} childId="kid-stats" />))
+    const chips = [...host.querySelectorAll<HTMLLIElement>('.play-hub-stats li')]
+    expect(chips.map(li => [li.dataset.stat, li.textContent])).toEqual([['words', '기억한 낱말 18지난주보다 +8'], ['plays', '이번 주 놀이 9번지난주보다 +5']])
+    expect(host.querySelector('.play-hub-next + .play-hub-stats')).not.toBeNull()
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 0, met: 0, next: 10, previous: 0 } })} />))
+    expect(host.querySelector('.play-hub-stats')).toBeNull()
+  })
+  it('cheers the weekly goal once through the shared celebration queue', async () => {
+    localStorage.setItem('everyen-play-week-goal:kid-week', JSON.stringify({ week: 100, met: false }))
+    const weeks = [{ start: 93, skills: { listen: 1, speak: 0, read: 0, write: 0 }, listening: null }, { start: 100, skills: { listen: 3, speak: 0, read: 1, write: 0 }, listening: null }]
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks, daysThisWeek: 3 })} childId="kid-week" />))
+    expect(host.querySelector('.play-week-cheer')?.textContent).toContain('이번 주 목표 3일 달성!')
+    expect(JSON.parse(localStorage.getItem('everyen-play-week-goal:kid-week')!)).toEqual({ week: 100, met: true })
+    await act(async () => root.unmount())
+    root = createRoot(host)
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks, daysThisWeek: 4 })} childId="kid-week" />))
+    expect(host.querySelector('.play-week-cheer')).toBeNull()
+  })
   it('builds can-do lines only from real counts, never level labels', () => {
     expect(canDoLines(growth())).toEqual(['영어 낱말 18개를 기억하고 있어요', '이번 주에는 처음 듣고 바로 맞힌 게 지난주보다 많아요', '영어 그림책과 문장을 12번 읽었어요'])
     expect(canDoLines(growth({ words: { known: 0, met: 0, next: 10, previous: 0 }, listening: { week: 40, lastWeek: 60 }, skills: { listen: { total: 0, today: 0, week: 0 }, speak: { total: 0, today: 0, week: 0 }, read: { total: 0, today: 0, week: 0 }, write: { total: 0, today: 0, week: 0 } } }))).toEqual([])
