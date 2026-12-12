@@ -1,0 +1,30 @@
+{
+  "kind": "ai_review",
+  "model": "Codex independent content review",
+  "producerId": "/root",
+  "reviewerId": "/root/snack_content_review",
+  "storyId": "pip-snack",
+  "promptSha256": "e5fc3c33db6883162adcefca1643342b99061c001946cedb2e8f340d8656fd5f",
+  "imageSha256": "4cf79e89b00f28f307c8761a951c0ebddc201ad89d0c785e736a70b955e0847c",
+  "clips": [
+    { "asset": "story-snack-v1-1.wav", "sha256": "03fcf43078572303cbbb0079ff59df025f660badcd2ca0df28fde312ece88cbb" },
+    { "asset": "story-snack-v1-2.wav", "sha256": "1f95a10c39f80f268223fd3443cffcb4020b6d28d392de767046cc9181e344a9" },
+    { "asset": "story-snack-v1-3.wav", "sha256": "ea3fdc032e3dccf716cfc5933a203df4f93a68a3c49dcba1cf1bb1bbb8105c6c" },
+    { "asset": "story-snack-v1-4.wav", "sha256": "5a4820b8064a12b8ad334efb260951dd6eb5ec53d60c879937ea58f6a2f3cb27" }
+  ],
+  "checks": {
+    "word_picture": true,
+    "audio_transcript": true,
+    "child_safety": true,
+    "character_style": true
+  },
+  "notes": [
+    "AI independent review of the actual story-snack-v1.webp via image viewing, compared with the actual original story-picnic.webp; not a producer-prompt-only assessment.",
+    "Top-left bread-cup: a recognizable sliced loaf on a plate and a clearly handled empty cup are prominent on the low table beside Pip. Description, Bread. Cup. caption, PLAY_WORDS.bread/cup, and media.json clip 1 transcript agree with the visible scene.",
+    "Top-right milk-cup: Pip and a caring adult jointly hold a clear pitcher pouring a visible white stream into a handled cup. Bread remains on the table. Description, Milk. Cup. caption, PLAY_WORDS.milk/cup, and clip 2 transcript agree. No hot source, knife, or hazardous solo pouring is depicted.",
+    "Bottom-left bread-family: Pip and two familiar family members smile around the table while holding small pieces of bread. Description, Bread. Family. caption, PLAY_WORDS.bread/family, and clip 3 transcript agree. The group is a family gathering without forcing a particular family composition or compelled eating.",
+    "Bottom-right happy-family: the same three characters smile calmly while holding milk cups, with bread still centered on the table. Description, Happy. Family. caption, PLAY_WORDS.happy/family, and clip 4 transcript agree with the happy shared ending.",
+    "Across all four panels Pip retains coral-pink skin, external frilly gills, teal cap with golden shell emblem, yellow explorer vest, teal scarf, navy shorts, and backpack, consistent with the existing original picnic atlas. The adult's round glasses/green vest and the other family member's purple clothing remain consistent within this story. No lettering, branding, sexual content, violence, shaming, or pressure to eat was visible.",
+    "The four actual WAV files have RIFF/WAVE headers and decode as uncompressed mono PCM, 22050 Hz, 16-bit, with 3.139/3.109/3.324/3.344 second durations respectively. Their SHA-256 hashes bind this review to the actual bytes. audio_transcript means source transcript/caption/word and clip identity alignment, not independent speech recognition or human listening. Pronunciation/prosody, physical-child usability, and education effects remain unverified. Story viewing and replay are exposure, not mastery evidence."
+  ]
+}

@@ -1,0 +1,132 @@
+/* apps/web/src/components/kids/play-growth-tabs.css */
+/* 성장 허브: 위(또는 왼쪽) 히어로 = 지금 나무 단계 하나 + 1~5 단계 띠 + 동료, 아래(또는 오른쪽) = 탭 + 한 패널 */
+.kids-root .play-growth { width: 100%; max-width: none; }
+.kids-root .play-hub { display: grid; gap: 20px; width: 100%; min-width: 0; }
+.kids-root .play-hub-hero, .kids-root .play-hub-main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.kids-root .play-hub-hero .play-tree-live { width: 100%; max-width: 100%; }
+.kids-root .play-hub-hero .play-tree-stage-box { width: 100%; max-width: 100%; overflow: hidden; contain: paint; }
+.kids-root .play-hub-hero .play-tree-stage-box .play-companion-pet { max-width: 34%; max-height: 92%; }
+
+/* 단계 띠: 작은 그림 + 그 아래 이름, 지금 단계 강조 */
+.kids-root .play-hub-hero .play-growth-stage-path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; margin: 0; padding: 8px 10px; border-radius: 20px; list-style: none; }
+.kids-root .play-hub-hero .play-growth-stage-path::before { left: 10%; right: 10%; top: 28px; }
+.kids-root .play-hub-hero .play-growth-stage-path li { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 4px 2px; border-radius: 14px; font-size: 14px; text-align: center; word-break: keep-all; }
+.kids-root .play-hub-hero .play-growth-stage-path img,
+.kids-root .play-hub-hero .play-growth-stage-path li[data-state=now] img { width: 40px; height: 40px; max-width: 100%; object-fit: contain; }
+.kids-root .play-hub-hero .play-growth-stage-path li[data-state=now] { background: rgba(255, 201, 60, .18); box-shadow: inset 0 0 0 2px #ffc93c; color: #ffc93c; }
+
+/* 동료 아래 아이콘 목록(오늘 자란 가지·미션)은 칩으로 */
+.kids-root .play-hub-hero .play-tree-orbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.kids-root .play-hub-hero .play-tree-missions ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.kids-root .play-hub-hero .play-tree-missions li { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff; font-weight: 700; }
+.kids-root .play-hub-hero .play-tree-missions li[data-done] { background: rgba(34, 181, 115, .35); }
+.kids-root .play-hub-hero .play-tree-missions li svg { flex: none; }
+
+/* 탭 */
+.kids-root .play-hub-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 6px; border-radius: 20px; background: rgba(255, 255, 255, .1); scrollbar-width: none; }
+.kids-root .play-hub-tab { flex: 1 0 auto; min-height: 48px; min-width: 56px; padding: 8px 14px; border: 0; border-radius: 14px; background: transparent; color: #e8e3f7; font-size: 17px; font-weight: 800; }
+.kids-root .play-hub-tab[aria-selected=true] { background: #ffc93c; color: #2c2a4a; }
+.kids-root .play-hub-tab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.kids-root .play-hub-panel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.kids-root .play-hub-panel > section { margin: 0; width: 100%; max-width: 100%; }
+
+@media (min-width: 1024px) {
+  .kids-root .play-hub { grid-template-columns: minmax(360px, 5fr) minmax(0, 7fr); align-items: start; gap: 28px; }
+  .kids-root .play-hub-hero { position: sticky; top: 12px; }
+  .kids-root .play-hub-panel[data-tab=buddy], .kids-root .play-hub-panel[data-tab=event] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .kids-root .play-hub-panel[data-tab=buddy] > :last-child, .kids-root .play-hub-panel[data-tab=event] > :first-child { grid-column: 1 / -1; }
+}
+.kids-root .play-hub-hero .play-tree-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 100%; }
+.kids-root .play-hub-hero .play-tree-items .play-tree-item { flex: 1 1 96px; min-width: 0; min-height: 48px; }
+
+/* 동료 도감 카드: 원화는 얼굴 칸(84px) 안에만 — 사람 동료 단계 크기 규칙이 카드 글자를 덮지 않게 */
+.kids-root .play-companion-list .play-companion-face { flex: none; overflow: hidden; }
+.kids-root .play-companion-list .play-companion-face img { width: 100%; height: 100%; scale: 1; translate: none; }
+
+/* 다음 놀이 1번 + 이번 주 고리(쉬어도 줄지 않는다) */
+.kids-root .play-hub-hero { position: relative; }
+.kids-root .play-hub-next { display: flex; align-items: center; gap: 14px; }
+.kids-root .play-hub-next-play { flex: 1; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 10px; min-height: 64px; padding: 10px 18px; border-radius: 22px; background: #ffc93c; color: #2c2a4a; font-size: 22px; font-weight: 900; text-decoration: none; box-shadow: 0 6px 0 #d99a10; }
+.kids-root .play-hub-next-play small { flex-basis: 100%; font-size: 15px; font-weight: 800; text-align: center; opacity: .8; }
+.kids-root .play-hub-next-play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.kids-root .play-week-ring { position: relative; flex: none; width: 76px; height: 76px; display: grid; place-items: center; color: #fff; }
+.kids-root .play-week-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kids-root .play-week-ring circle { fill: rgba(255, 255, 255, .18); stroke: rgba(255, 255, 255, .35); stroke-width: 1.5; }
+.kids-root .play-week-ring circle[data-on] { fill: #22b573; stroke: #fff; }
+.kids-root .play-week-ring span { font-size: 15px; font-weight: 900; line-height: 1; margin-top: -8px; }
+.kids-root .play-week-ring span b { font-size: 22px; }
+.kids-root .play-week-ring small { position: absolute; bottom: 20px; font-size: 10px; font-weight: 800; opacity: .85; }
+
+/* 돌아왔을 때 늘어난 만큼: 칩이 아래에서 나무 쪽으로 날아 들어간다(움직임 줄이기 = 제자리 페이드) */
+.kids-root .play-growth-gain { position: absolute; z-index: 6; left: 0; right: 0; top: 30%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.kids-root .play-growth-gain li { padding: 8px 14px; border-radius: 999px; background: var(--orb, #ffc93c); color: #fff; font-size: 18px; font-weight: 900; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); opacity: 0; animation: play-gain-fly 2.2s var(--ease, ease-out) var(--gain-d, 0ms) both; }
+@keyframes play-gain-fly { 0% { opacity: 0; transform: translateY(80px) scale(.7); } 20% { opacity: 1; transform: translateY(0) scale(1.1); } 70% { opacity: 1; transform: translateY(-40px) scale(1); } 100% { opacity: 0; transform: translateY(-120px) scale(.4); } }
+@keyframes play-gain-fade { 0%, 100% { opacity: 0; } 20%, 75% { opacity: 1; } }
+@keyframes play-sheet-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes play-sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+.kids-root .play-hub-tab-icon { display: none; }
+
+/* 1024px 미만: 첫 화면 = 장면 + 오늘의 미션 + 다음 놀이 1번. 나머지는 아래 아이콘 줄 → 전체 화면 시트 */
+@media (max-width: 1023.98px) {
+  .kids-root .play-hub { padding-bottom: 96px; }
+  .kids-root .play-hub-hero .play-growth-more,
+  .kids-root .play-hub-hero .play-buddy-say,
+  .kids-root .play-hub-hero .play-growth-cando,
+  .kids-root .play-hub-hero .play-tree-week { display: none; }
+  /* 미션은 한 줄 세 칸으로 — 다음 놀이 버튼이 첫 화면(아래 줄 위)에 들어오게 */
+  .kids-root .play-hub-hero .play-tree-missions { padding: 10px 12px; }
+  .kids-root .play-hub-hero .play-tree-missions ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .kids-root .play-hub-hero .play-tree-missions li { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 4px; border-radius: 14px; font-size: 13px; line-height: 1.2; text-align: center; }
+  .kids-root .play-hub-hero .play-tree-live { gap: 10px; }
+  .kids-root .play-hub-main[data-layout=scene] .play-hub-tabs { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; gap: 2px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #2c2a4a; box-shadow: 0 -6px 20px rgba(0, 0, 0, .3); overflow: visible; }
+  .kids-root .play-hub-main[data-layout=scene] .play-hub-tab { flex: 1 1 0; min-width: 44px; min-height: 60px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 13px; }
+  .kids-root .play-hub-main[data-layout=scene] .play-hub-tab[aria-selected=true] { background: rgba(255, 201, 60, .16); color: #ffc93c; }
+  .kids-root .play-hub-main[data-layout=scene] .play-hub-tab-icon { display: inline-flex; }
+  .kids-root .play-hub-sheet { position: fixed; z-index: 60; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 0 14px 24px; overflow-y: auto; overscroll-behavior: contain; background: #2c2a4a; animation: play-sheet-in var(--dur-base, .24s) var(--ease, ease-out) both; }
+  .kids-root .play-hub-sheet-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -14px; padding: 10px 14px; background: #2c2a4a; color: #fff; font-size: 22px; }
+  .kids-root .play-hub-sheet-close { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 16px; background: rgba(255, 255, 255, .14); color: #fff; }
+  .kids-root .play-hub-sheet-close:focus-visible { outline: 3px solid #ffc93c; outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kids-root .play-growth-gain li { animation-name: play-gain-fade; }
+  .kids-root .play-hub-sheet { animation-name: play-sheet-fade; }
+}
+
+/* 이번 주 · 지난주 활동 비교(실제 주별 기록) */
+.kids-root .play-week-compare { margin: 10px 0; padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,.7); }
+.kids-root .play-week-compare-title { margin: 0 0 6px; font-weight: 700; font-size: 14px; word-break: keep-all; }
+.kids-root .play-week-compare ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.kids-root .play-week-compare li { display: grid; grid-template-columns: 3.5em 1fr auto; align-items: center; gap: 8px; font-size: 13px; }
+.kids-root .play-week-compare-label { word-break: keep-all; }
+.kids-root .play-week-compare-bars { display: grid; gap: 3px; }
+.kids-root .play-week-compare-bars i { display: block; height: 8px; min-width: 2px; border-radius: 4px; background: #22b573; transform-origin: left; animation: play-week-grow var(--dur-slow, .6s) var(--ease, ease-out) both; }
+.kids-root .play-week-compare-bars i[data-week="last"] { background: #b9c4bd; }
+.kids-root .play-week-compare li > b small { font-weight: 400; color: #6b746f; }
+.kids-root .play-words-gain { margin: 6px 0; padding: 6px 12px; border-radius: 999px; background: #fff4c9; font-size: 15px; word-break: keep-all; width: fit-content; animation: play-week-pop var(--dur-slow, .6s) var(--ease, ease-out) both; }
+@keyframes play-week-grow { from { transform: scaleX(0); opacity: .4; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes play-week-pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes play-week-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .kids-root .play-week-compare-bars i, .kids-root .play-words-gain { animation-name: play-week-fade; }
+}
+
+/* 듣기 문턱에 막힌 게이지: 남은 조건 문장이 잘리지 않게 두 줄 허용 */
+.kids-root .play-tree-gauge[data-gate] { height: auto; min-height: 52px; display: flex; align-items: center; justify-content: center; }
+.kids-root .play-tree-gauge[data-gate] p { line-height: 1.3; padding: 8px 16px; font-size: 18px; word-break: keep-all; }
+.kids-root .play-tree-gauge[data-gate] .play-tree-gate-now { display: block; font-size: 14px; font-weight: 700; opacity: .9; }
+
+/* 밝은 패널은 어두운 허브의 흰 글자를 물려받지 않는다(집 탭 방 이름·가구 이름·가방, 돌보기 이름표·일기가 흰 바탕에 사라지던 문제) */
+.kids-root .play-hub-panel .play-home,
+.kids-root .play-hub-panel .play-care,
+.kids-root .play-hub-panel .play-shop button { color: #3b2a1c; }
+.kids-root .play-hub-panel .play-home-tabs button:not([aria-selected='true']) { color: #5b3d21; }
+
+/* 휴대폰만 단계 길·게이지를 접는다 — 패드 세로(768~1023px)는 화면이 넉넉해 성장 단계·남은 조건을 첫 화면에 보인다 */
+@media (max-width: 767.98px) {
+  .kids-root .play-hub-hero .play-growth-stage-path,
+  .kids-root .play-hub-hero .play-tree-gauge,
+  .kids-root .play-hub-hero .play-tree-gauge[data-gate] { display: none; }
+}
+
+/* 돌보기 버튼(물·햇빛·영양제) — 패드 가로 왼쪽 열에서 「영양제 / 2」로 줄이 바뀌지 않게 */
+.kids-root .play-hub-hero .play-tree-item { white-space: nowrap; padding-left: 10px; padding-right: 10px; gap: 6px; }

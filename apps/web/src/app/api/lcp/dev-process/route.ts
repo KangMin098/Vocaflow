@@ -33,6 +33,7 @@ import {
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
 import { internalTokenMatches } from '@/lib/auth/internal-token'
 import { normalizeAuthor, normalizeTitle } from '@/lib/library/bibliographic'
+import { ARCHIVED_IMAGE_SOURCES, pictureBookAssetColumns, storageUploader } from '@/lib/library/picture-book-assets'
 import { resolveCoverImageUrlWithSeed } from '@/lib/library/cover-image'
 import { autoMapLibriVoxForBook } from '@/lib/library/librivox-automap'
 
@@ -177,15 +178,13 @@ export async function POST(request: Request): Promise<NextResponse> {
       })
       .eq('id', book_id)
 
-    // 그림책 자산 persist (StoryWeaver 등) — 삽화(링크) + 표지 + 낭독 오디오.
-    //   삽화 idx 는 본문 문단 인덱스와 정합 (ingester 가 페이지 순서로 생성).
-    if (raw.source === 'storyweaver' || raw.illustrations || raw.cover_image_url || raw.audio_url) {
-      const assets: Record<string, unknown> = {}
-      if (raw.illustrations && raw.illustrations.length > 0) assets.illustrations = raw.illustrations
-      if (raw.cover_image_url) assets.cover_image_url = raw.cover_image_url
-      if (raw.audio_url) assets.audio_url = raw.audio_url
+    // 그림책 자산(삽화·표지·낭독). StoryWeaver 는 삽화를 자체 저장소에 SHA-256 으로 보관하고 낭독은 저장하지 않는다.
+    //   보관 실패는 throw → 아래 catch 가 failed 로 멈춘다(외부 주소가 섞인 책을 은행에 넣지 않는다).
+    if (ARCHIVED_IMAGE_SOURCES.has(raw.source) || raw.illustrations || raw.cover_image_url || raw.audio_url) {
+      const assets = await pictureBookAssetColumns(raw, storageUploader(client))
       if (Object.keys(assets).length > 0) {
-        await client.from('library_books').update(assets).eq('id', book_id)
+        const { error } = await client.from('library_books').update(assets).eq('id', book_id)
+        if (error) throw new Error(`그림책 자산 저장 실패: ${error.message}`)
       }
     }
 
@@ -197,6 +196,22 @@ export async function POST(request: Request): Promise<NextResponse> {
         const { error } = await client.from('library_books').update({ curation_metadata: merged }).eq('id', book_id)
         if (error) console.warn(`[lcp/dev-process] attribution 저장 실패: ${error.message}`)
       }
+    }
+
+    // StoryWeaver 는 아동 도서 플랫폼 — 연령 판정 없이 kids 로 두고, StoryWeaver 가 붙인 학습 정보
+    //   (레벨·카테고리·Emergent·출판사·한국어 판)를 카탈로그에서 그대로 옮긴다(curation_metadata.storyweaver 키 하나만).
+    if (book.source === 'storyweaver') {
+      const [{ data: seed }, { data: cm }] = await Promise.all([
+        client.from('library_seed_catalog').select('curation_meta').eq('source', 'storyweaver').eq('source_id', book.source_id as string).maybeSingle(),
+        client.from('library_books').select('curation_metadata').eq('id', book_id).single(),
+      ])
+      const sw = (seed as { curation_meta?: { storyweaver?: unknown } } | null)?.curation_meta?.storyweaver
+      const current = ((cm as { curation_metadata?: Record<string, unknown> | null } | null)?.curation_metadata ?? {}) as Record<string, unknown>
+      const { error } = await client
+        .from('library_books')
+        .update({ age_band: 'kids', ...(sw ? { curation_metadata: { ...current, storyweaver: sw } } : {}) })
+        .eq('id', book_id)
+      if (error) console.warn(`[lcp/dev-process] StoryWeaver 학습 정보 저장 실패: ${error.message}`)
     }
 
     // lemma backfill (best-effort) — direct-bind/추출/percentile 정상화 게이트.

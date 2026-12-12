@@ -1,0 +1,55 @@
+{
+  "unitId": "animals",
+  "unitRevision": "unit-6d97ee97c39e03ba5f1e73a7",
+  "artifactRevision": "s1-r2",
+  "specSha256": "5142699d94b8de5bb2b0a8dd8fcb454ae92f388bcec94f7d3fa3bc1d140c1789",
+  "htmlSha256": "b0789716a71bf7158f28cb96211331db4284f90ca557ce28e95213771151c786",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/animals-s1-r2.html",
+  "parentGuide": "첫 장은 bear, bird의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bear–곰, bird–새, cat–고양이. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "animals",
+    "unitRevision": "unit-6d97ee97c39e03ba5f1e73a7",
+    "artifactRevision": "s1-r2",
+    "title": "동물 친구들 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "bear",
+      "bird",
+      "cat"
+    ],
+    "traceWords": [
+      "bear",
+      "bird"
+    ],
+    "matchWords": [
+      "bird",
+      "cat",
+      "bear"
+    ],
+    "labels": {
+      "bear": "곰",
+      "bird": "새",
+      "cat": "고양이"
+    },
+    "createPrompts": []
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/offline_contract_audit",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "실제 PDF 두 쪽에서 bear·bird 모델과 각 두 번의 점선·자유 줄을 보았다. 둥근 귀와 주둥이의 곰, 날개·부리의 새, 뾰족한 귀와 수염의 고양이가 구분되고 둘째 장 새·고양이·곰 순서는 왼쪽 낱말과 정렬되지 않아 연결 답이 유일하다. 한글 안내·그림 전체·푸터가 여백 안에 있다. bear·bird·cat은 원본 V0 유닛 단어이며 2026-12-08 읽기 전용 안전 자료에서 core_v0·kid_safe 참이다. 보호자 안내는 속도·완성도 평가와 숙달 산입을 배제한다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구를 대신했다고 주장하지 않는다.",
+    "specSha256": "5142699d94b8de5bb2b0a8dd8fcb454ae92f388bcec94f7d3fa3bc1d140c1789",
+    "htmlSha256": "b0789716a71bf7158f28cb96211331db4284f90ca557ce28e95213771151c786"
+  }
+}

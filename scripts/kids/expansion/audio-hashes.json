@@ -1,0 +1,1585 @@
+{
+    "process":  "Prerecorded installed SAPI voices; quiz voice differs from training; no uploaded child audio; original chants without music.",
+    "clips":  [
+                  {
+                      "sha256":  "4d19e265198aa2b5841ec3698f3f8b7176b3daea565caf3a2a6f1148bcc7862c",
+                      "asset":  "/kids/media/expansion/arm.wav",
+                      "bytes":  68154
+                  },
+                  {
+                      "sha256":  "fd09ff43683fc1cf18066d52fadf94fddb67e96e038f5979c43ddb09327e1845",
+                      "asset":  "/kids/media/expansion/assessment-done.wav",
+                      "bytes":  258230
+                  },
+                  {
+                      "sha256":  "d564265c2b281d9b4f1470f587b5ee696821c45f779140080d1556757b33b2df",
+                      "asset":  "/kids/media/expansion/baby.wav",
+                      "bytes":  69256
+                  },
+                  {
+                      "sha256":  "848d3ecf2e0075c39a491cc5d89572add179f8898adb61f376206b9198897571",
+                      "asset":  "/kids/media/expansion/bag.wav",
+                      "bytes":  69036
+                  },
+                  {
+                      "sha256":  "ac7ff500b1e36be8d31a80262213f4c78c5544284ed159ae42d4604e5f06988c",
+                      "asset":  "/kids/media/expansion/bear.wav",
+                      "bytes":  68374
+                  },
+                  {
+                      "sha256":  "5291d948c29c14138c7939c874ca1eeb277f8ece9d377b8c573bbb37aa3bf73d",
+                      "asset":  "/kids/media/expansion/bed.wav",
+                      "bytes":  65948
+                  },
+                  {
+                      "sha256":  "26a819d9d7869df47a6504da8c3b8b4015d3b6db4059a2642b2d56586adc3da2",
+                      "asset":  "/kids/media/expansion/big.wav",
+                      "bytes":  69036
+                  },
+                  {
+                      "sha256":  "133ace77c1fb6e3a4645e0a12431ff13bdfdff8f031da6fa2a37fcc9067115ea",
+                      "asset":  "/kids/media/expansion/bird.wav",
+                      "bytes":  67270
+                  },
+                  {
+                      "sha256":  "3e5e33a9c5c4c7ef71a5a9ff1e6148d49f6ead3e2891b1d39b53f671010b6dd5",
+                      "asset":  "/kids/media/expansion/black.wav",
+                      "bytes":  72564
+                  },
+                  {
+                      "sha256":  "d4db6b044325fad6da840a8a292618789073ba63be5fa60140854c5705c461c2",
+                      "asset":  "/kids/media/expansion/blue.wav",
+                      "bytes":  65288
+                  },
+                  {
+                      "sha256":  "e713f1d26b44dcb788a39ed0a34fb83a3765487a394e3c20fd81e134ab683e84",
+                      "asset":  "/kids/media/expansion/book.wav",
+                      "bytes":  69036
+                  },
+                  {
+                      "sha256":  "261bbe2a21e81511bb26dd96d2bc9e16836909ffbbf869b707acfccdeaa6886b",
+                      "asset":  "/kids/media/expansion/box.wav",
+                      "bytes":  77194
+                  },
+                  {
+                      "sha256":  "d3dd15ea2b79a5429ccf4331c4f58a51a4ee62de0016fba5656e5d5f70819ed2",
+                      "asset":  "/kids/media/expansion/bread.wav",
+                      "bytes":  69476
+                  },
+                  {
+                      "sha256":  "7b74412be014d89ac74a2c3839c6538a721dfeca29b290350b9b558c750dd554",
+                      "asset":  "/kids/media/expansion/brother.wav",
+                      "bytes":  71460
+                  },
+                  {
+                      "sha256":  "7d67b78ba728037b3e2efab302f572c1f54a2ffaf900ea951659fad1f8e1e1ef",
+                      "asset":  "/kids/media/expansion/brown.wav",
+                      "bytes":  74328
+                  },
+                  {
+                      "sha256":  "368e97a3a13244e3fb37b31cf184acc7b7d54519a6d72b7577da9338789b2ac6",
+                      "asset":  "/kids/media/expansion/cake.wav",
+                      "bytes":  69036
+                  },
+                  {
+                      "sha256":  "4404d95b262cbb4eb7391eb9f56a4a329f0e24c106e782c7637a8d65f0f79062",
+                      "asset":  "/kids/media/expansion/car.wav",
+                      "bytes":  68374
+                  },
+                  {
+                      "sha256":  "a5f67789491ccd4d7e590006c22855f0b8381b5cabd39fd0e8ec7897f253ced2",
+                      "asset":  "/kids/media/expansion/cat.wav",
+                      "bytes":  68374
+                  },
+                  {
+                      "sha256":  "3f033adf78631983b5b4517b33785ad37019951e7c3cca8c2af22d5711757fbe",
+                      "asset":  "/kids/media/expansion/check-animal-homes-1.wav",
+                      "bytes":  77808
+                  },
+                  {
+                      "sha256":  "88bb9fb64d4ce33b1bb95f963d4ca0e06b383a8a041d255a6d7d0f072a54e4fb",
+                      "asset":  "/kids/media/expansion/check-animal-homes-2.wav",
+                      "bytes":  77456
+                  },
+                  {
+                      "sha256":  "8cbf01628bc6dddfca7ea01960741ac73d28b3221353953747d2f3302e693431",
+                      "asset":  "/kids/media/expansion/check-animal-homes-3.wav",
+                      "bytes":  73708
+                  },
+                  {
+                      "sha256":  "89854cb654ce4d8274af795198e030971c6ec8a3b761ce4e8ab96f074d66f32f",
+                      "asset":  "/kids/media/expansion/check-animal-homes-4.wav",
+                      "bytes":  68020
+                  },
+                  {
+                      "sha256":  "936926eb6449e983e1dd62719475b77b7621dd56ab262f7d9d058eb3687e5302",
+                      "asset":  "/kids/media/expansion/check-animal-homes-5.wav",
+                      "bytes":  66212
+                  },
+                  {
+                      "sha256":  "38d047a14196213c3e1268444a3a1d1dede4584a8c685a7d58587c8cc21e21e5",
+                      "asset":  "/kids/media/expansion/check-animal-sounds-1.wav",
+                      "bytes":  67624
+                  },
+                  {
+                      "sha256":  "405c272690f10fb6262e4cdbd5e36c992f24db9e5ef195b28f4d026da3e1f22b",
+                      "asset":  "/kids/media/expansion/check-animal-sounds-2.wav",
+                      "bytes":  69476
+                  },
+                  {
+                      "sha256":  "3f033adf78631983b5b4517b33785ad37019951e7c3cca8c2af22d5711757fbe",
+                      "asset":  "/kids/media/expansion/check-animal-sounds-3.wav",
+                      "bytes":  77808
+                  },
+                  {
+                      "sha256":  "88bb9fb64d4ce33b1bb95f963d4ca0e06b383a8a041d255a6d7d0f072a54e4fb",
+                      "asset":  "/kids/media/expansion/check-animal-sounds-4.wav",
+                      "bytes":  77456
+                  },
+                  {
+                      "sha256":  "54532d92ea3a9c7d4abef0d08aa9d0a2f0dea95f13df2062963de14cc28b8784",
+                      "asset":  "/kids/media/expansion/check-animal-sounds-5.wav",
+                      "bytes":  73710
+                  },
+                  {
+                      "sha256":  "cb7fccd03116d6fe4aefafa5d723e1c1ef300b71cc5201bc139fe06cc6f19dca",
+                      "asset":  "/kids/media/expansion/check-big-small-1.wav",
+                      "bytes":  62246
+                  },
+                  {
+                      "sha256":  "2a850166c9c7dc6db5eb9df6c45c7c54f9b75a1a5d27d85ce86014a82cf51890",
+                      "asset":  "/kids/media/expansion/check-big-small-2.wav",
+                      "bytes":  73574
+                  },
+                  {
+                      "sha256":  "469c44d0f202993fe61269f1abfcf91b7b130e45a82793ae1a9da30d63ce9a6e",
+                      "asset":  "/kids/media/expansion/check-big-small-3.wav",
+                      "bytes":  65946
+                  },
+                  {
+                      "sha256":  "88bb9fb64d4ce33b1bb95f963d4ca0e06b383a8a041d255a6d7d0f072a54e4fb",
+                      "asset":  "/kids/media/expansion/check-big-small-4.wav",
+                      "bytes":  77456
+                  },
+                  {
+                      "sha256":  "3f033adf78631983b5b4517b33785ad37019951e7c3cca8c2af22d5711757fbe",
+                      "asset":  "/kids/media/expansion/check-big-small-5.wav",
+                      "bytes":  77808
+                  },
+                  {
+                      "sha256":  "238b48cdd0585c87fcf3c94032228116ee123a182370a4f07aa8fdeb23962bb8",
+                      "asset":  "/kids/media/expansion/check-body-friends-1.wav",
+                      "bytes":  73576
+                  },
+                  {
+                      "sha256":  "e6d98c778f7b8689f18aa63ea75853c39be4b9303ba30472ecfbea87f4e83ddd",
+                      "asset":  "/kids/media/expansion/check-body-friends-2.wav",
+                      "bytes":  74238
+                  },
+                  {
+                      "sha256":  "37566e7bc1a48a17ab3016668558511ac34c54a6ce640243faeb46cc39118b77",
+                      "asset":  "/kids/media/expansion/check-body-friends-3.wav",
+                      "bytes":  62688
+                  },
+                  {
+                      "sha256":  "9a77cf68244fff25c27cf9ea985683c80201853e2784c72ef689205fac4d7cfa",
+                      "asset":  "/kids/media/expansion/check-body-friends-4.wav",
+                      "bytes":  65198
+                  },
+                  {
+                      "sha256":  "f73c3a00fb79aeffdc464eefe5e2b09f807e5a1c530b736f31ee50188aadf548",
+                      "asset":  "/kids/media/expansion/check-body-friends-5.wav",
+                      "bytes":  69784
+                  },
+                  {
+                      "sha256":  "30e5b9034c548b440dfab9a88e150d83ab887321297419cef47f33a4f4bbbc42",
+                      "asset":  "/kids/media/expansion/check-breakfast-1.wav",
+                      "bytes":  73354
+                  },
+                  {
+                      "sha256":  "dd0bd73ee3c9d14c5507c3bdca7431a590eee5da31aae3530bb50a3981ae2bbb",
+                      "asset":  "/kids/media/expansion/check-breakfast-2.wav",
+                      "bytes":  79044
+                  },
+                  {
+                      "sha256":  "3c1034fcb5d28c71e85488a0ae5343ad49c3335355f90dc6cc051b7448fc1bc1",
+                      "asset":  "/kids/media/expansion/check-breakfast-3.wav",
+                      "bytes":  62464
+                  },
+                  {
+                      "sha256":  "b4ce8d8c22d1c42af80447952dcf1b435cb5c6c484fc73d0a577b2346c57addf",
+                      "asset":  "/kids/media/expansion/check-breakfast-4.wav",
+                      "bytes":  71724
+                  },
+                  {
+                      "sha256":  "bae57676da1a15d63e94b17f3c5805da41b692f72018f27c1d57f4ecb2636511",
+                      "asset":  "/kids/media/expansion/check-breakfast-5.wav",
+                      "bytes":  68638
+                  },
+                  {
+                      "sha256":  "c99b382cf5b2a855a3e46581dd821259816c49fb5980213ef7e3b015c1829270",
+                      "asset":  "/kids/media/expansion/check-color-room-1.wav",
+                      "bytes":  69078
+                  },
+                  {
+                      "sha256":  "8fd3415719a81ed2f910a09bee952b1a1c589073bd55eb22a73553c4b9fcfe20",
+                      "asset":  "/kids/media/expansion/check-color-room-2.wav",
+                      "bytes":  71150
+                  },
+                  {
+                      "sha256":  "57a375383392b0d5567d9a5f774805f752c9574170d2282977fcb09050989620",
+                      "asset":  "/kids/media/expansion/check-color-room-3.wav",
+                      "bytes":  68680
+                  },
+                  {
+                      "sha256":  "8e2c023868ce586f1d8ac251e8d87e04d62d28b4e8100d8fc004c43fef57d3b4",
+                      "asset":  "/kids/media/expansion/check-color-room-4.wav",
+                      "bytes":  72208
+                  },
+                  {
+                      "sha256":  "8ce6e1bd8995a071071dbcf56db05e531212b7bff29869301774d89dbcbe40ae",
+                      "asset":  "/kids/media/expansion/check-color-room-5.wav",
+                      "bytes":  69474
+                  },
+                  {
+                      "sha256":  "35872fb69e1deaef9925ed45783939bbd41a0847ffcff9e995396e907dd30672",
+                      "asset":  "/kids/media/expansion/check-count-picnic-1.wav",
+                      "bytes":  63392
+                  },
+                  {
+                      "sha256":  "a66904135fa330d6fe88b0bb7ec70623843088a6ea6b93bfb4963514f1e0384d",
+                      "asset":  "/kids/media/expansion/check-count-picnic-2.wav",
+                      "bytes":  61538
+                  },
+                  {
+                      "sha256":  "fc7ed043f8368cf393907ad2facb3c62269b21b02c0583a3b84e2fbf372652d9",
+                      "asset":  "/kids/media/expansion/check-count-picnic-3.wav",
+                      "bytes":  68858
+                  },
+                  {
+                      "sha256":  "756bca82488b74b3f29f6dcbd70c61f53a9d9f8e4991f99319bf39576d23117e",
+                      "asset":  "/kids/media/expansion/check-count-picnic-4.wav",
+                      "bytes":  61496
+                  },
+                  {
+                      "sha256":  "1c943a7f561f1c188b6ce819aec447aa4a89cc2c6bef054af76a085c3c62ab36",
+                      "asset":  "/kids/media/expansion/check-count-picnic-5.wav",
+                      "bytes":  73796
+                  },
+                  {
+                      "sha256":  "4d5c86a393fc268366f66dcb4c31758addbf26284ce96fc46e3984db472a3b63",
+                      "asset":  "/kids/media/expansion/check-dress-up-1.wav",
+                      "bytes":  73798
+                  },
+                  {
+                      "sha256":  "a171e56d709858da6353891402c4d80ae884aa3a4613bcc2c7767333e18254a5",
+                      "asset":  "/kids/media/expansion/check-dress-up-2.wav",
+                      "bytes":  64230
+                  },
+                  {
+                      "sha256":  "5383ea611b32ddec48e5abf72d79a709b5a2b26b27376dc39126b41b37741e22",
+                      "asset":  "/kids/media/expansion/check-dress-up-3.wav",
+                      "bytes":  71282
+                  },
+                  {
+                      "sha256":  "8a21415eacdc00637e38381f7040e527a2beca18b424849eb3d9a5aa0c3a3437",
+                      "asset":  "/kids/media/expansion/check-dress-up-4.wav",
+                      "bytes":  64050
+                  },
+                  {
+                      "sha256":  "f73c3a00fb79aeffdc464eefe5e2b09f807e5a1c530b736f31ee50188aadf548",
+                      "asset":  "/kids/media/expansion/check-dress-up-5.wav",
+                      "bytes":  69784
+                  },
+                  {
+                      "sha256":  "238b48cdd0585c87fcf3c94032228116ee123a182370a4f07aa8fdeb23962bb8",
+                      "asset":  "/kids/media/expansion/check-everyday-review-1.wav",
+                      "bytes":  73576
+                  },
+                  {
+                      "sha256":  "da146c87246a118642e680d977d2521c85dc40644b1bcd949a9abb74fb31fafc",
+                      "asset":  "/kids/media/expansion/check-everyday-review-2.wav",
+                      "bytes":  63742
+                  },
+                  {
+                      "sha256":  "30e5b9034c548b440dfab9a88e150d83ab887321297419cef47f33a4f4bbbc42",
+                      "asset":  "/kids/media/expansion/check-everyday-review-3.wav",
+                      "bytes":  73354
+                  },
+                  {
+                      "sha256":  "af0003ea352b39e027c7f45bbeab685aa7f49768a228cf6fd2436b4cfba7d812",
+                      "asset":  "/kids/media/expansion/check-everyday-review-4.wav",
+                      "bytes":  64094
+                  },
+                  {
+                      "sha256":  "cb7fccd03116d6fe4aefafa5d723e1c1ef300b71cc5201bc139fe06cc6f19dca",
+                      "asset":  "/kids/media/expansion/check-everyday-review-5.wav",
+                      "bytes":  62246
+                  },
+                  {
+                      "sha256":  "0c3c9eeab255f86ddc31fe11abf858003cb3f048ade6407bbfb95c19247451bd",
+                      "asset":  "/kids/media/expansion/check-family-trip-1.wav",
+                      "bytes":  73398
+                  },
+                  {
+                      "sha256":  "da146c87246a118642e680d977d2521c85dc40644b1bcd949a9abb74fb31fafc",
+                      "asset":  "/kids/media/expansion/check-family-trip-2.wav",
+                      "bytes":  63742
+                  },
+                  {
+                      "sha256":  "285eedd2418baf8e6ce862d7cf32802165fe01fbcf07028982aa4d75c70dc153",
+                      "asset":  "/kids/media/expansion/check-family-trip-3.wav",
+                      "bytes":  69166
+                  },
+                  {
+                      "sha256":  "9af53d90f3b6e6b7d691e452a72d74836195f1db316b18f3b9ca6380f39b06f0",
+                      "asset":  "/kids/media/expansion/check-family-trip-4.wav",
+                      "bytes":  78604
+                  },
+                  {
+                      "sha256":  "647af31b85a3cc343c710343256926c5364a2140dff50fec7d38e783fc6d8268",
+                      "asset":  "/kids/media/expansion/check-family-trip-5.wav",
+                      "bytes":  65196
+                  },
+                  {
+                      "sha256":  "78271ba60033996c3bb3e32908eb917668009f320b92942f178866a76e0a8d0d",
+                      "asset":  "/kids/media/expansion/check-feelings-1.wav",
+                      "bytes":  73928
+                  },
+                  {
+                      "sha256":  "a2bbc3f7836596638bf074f86251a0ecbf17037365731e13e1b128b1d7982c13",
+                      "asset":  "/kids/media/expansion/check-feelings-2.wav",
+                      "bytes":  72298
+                  },
+                  {
+                      "sha256":  "0c3c9eeab255f86ddc31fe11abf858003cb3f048ade6407bbfb95c19247451bd",
+                      "asset":  "/kids/media/expansion/check-feelings-3.wav",
+                      "bytes":  73398
+                  },
+                  {
+                      "sha256":  "9af53d90f3b6e6b7d691e452a72d74836195f1db316b18f3b9ca6380f39b06f0",
+                      "asset":  "/kids/media/expansion/check-feelings-4.wav",
+                      "bytes":  78604
+                  },
+                  {
+                      "sha256":  "da146c87246a118642e680d977d2521c85dc40644b1bcd949a9abb74fb31fafc",
+                      "asset":  "/kids/media/expansion/check-feelings-5.wav",
+                      "bytes":  63742
+                  },
+                  {
+                      "sha256":  "e6d98c778f7b8689f18aa63ea75853c39be4b9303ba30472ecfbea87f4e83ddd",
+                      "asset":  "/kids/media/expansion/check-feet-go-1.wav",
+                      "bytes":  74238
+                  },
+                  {
+                      "sha256":  "3fd257a02e40edc43779e721704ca4791a1142ab0cb69cb92f0230299ca02f26",
+                      "asset":  "/kids/media/expansion/check-feet-go-2.wav",
+                      "bytes":  69474
+                  },
+                  {
+                      "sha256":  "af0003ea352b39e027c7f45bbeab685aa7f49768a228cf6fd2436b4cfba7d812",
+                      "asset":  "/kids/media/expansion/check-feet-go-3.wav",
+                      "bytes":  64094
+                  },
+                  {
+                      "sha256":  "5438ccfa8726ec2cf67d5b959b5c45a71a15f13c8788ad22d71767e054db0e6a",
+                      "asset":  "/kids/media/expansion/check-feet-go-4.wav",
+                      "bytes":  77500
+                  },
+                  {
+                      "sha256":  "3bb8faec6c026ad53c21317a5ee17035236d63d5b835ea71cc4eb4ac93ec7070",
+                      "asset":  "/kids/media/expansion/check-feet-go-5.wav",
+                      "bytes":  61100
+                  },
+                  {
+                      "sha256":  "98f87a0f2197181bd8b26512996af7d0d0633ba83877d6da7816787a0f454158",
+                      "asset":  "/kids/media/expansion/check-first-picnic-1.wav",
+                      "bytes":  63742
+                  },
+                  {
+                      "sha256":  "c99b382cf5b2a855a3e46581dd821259816c49fb5980213ef7e3b015c1829270",
+                      "asset":  "/kids/media/expansion/check-first-picnic-2.wav",
+                      "bytes":  69078
+                  },
+                  {
+                      "sha256":  "35872fb69e1deaef9925ed45783939bbd41a0847ffcff9e995396e907dd30672",
+                      "asset":  "/kids/media/expansion/check-first-picnic-3.wav",
+                      "bytes":  63392
+                  },
+                  {
+                      "sha256":  "89854cb654ce4d8274af795198e030971c6ec8a3b761ce4e8ab96f074d66f32f",
+                      "asset":  "/kids/media/expansion/check-first-picnic-4.wav",
+                      "bytes":  68020
+                  },
+                  {
+                      "sha256":  "5383ea611b32ddec48e5abf72d79a709b5a2b26b27376dc39126b41b37741e22",
+                      "asset":  "/kids/media/expansion/check-first-picnic-5.wav",
+                      "bytes":  71282
+                  },
+                  {
+                      "sha256":  "469c44d0f202993fe61269f1abfcf91b7b130e45a82793ae1a9da30d63ce9a6e",
+                      "asset":  "/kids/media/expansion/check-garden-trip-1.wav",
+                      "bytes":  65946
+                  },
+                  {
+                      "sha256":  "405c272690f10fb6262e4cdbd5e36c992f24db9e5ef195b28f4d026da3e1f22b",
+                      "asset":  "/kids/media/expansion/check-garden-trip-2.wav",
+                      "bytes":  69476
+                  },
+                  {
+                      "sha256":  "8e2c023868ce586f1d8ac251e8d87e04d62d28b4e8100d8fc004c43fef57d3b4",
+                      "asset":  "/kids/media/expansion/check-garden-trip-3.wav",
+                      "bytes":  72208
+                  },
+                  {
+                      "sha256":  "c71a540283e3897248e9262f4cd8e6b93abf01af3017fbb21b9e40e8e639bf76",
+                      "asset":  "/kids/media/expansion/check-garden-trip-4.wav",
+                      "bytes":  66214
+                  },
+                  {
+                      "sha256":  "572b25ece53ce0127bcd311cccb430aaddc8989fcd936782a48f07412f49a8ec",
+                      "asset":  "/kids/media/expansion/check-garden-trip-5.wav",
+                      "bytes":  61496
+                  },
+                  {
+                      "sha256":  "238b48cdd0585c87fcf3c94032228116ee123a182370a4f07aa8fdeb23962bb8",
+                      "asset":  "/kids/media/expansion/check-hands-help-1.wav",
+                      "bytes":  73576
+                  },
+                  {
+                      "sha256":  "9c13826a186645d036f7734b6986c61daa86195e05e1baf18f1e300c66523a5a",
+                      "asset":  "/kids/media/expansion/check-hands-help-2.wav",
+                      "bytes":  68504
+                  },
+                  {
+                      "sha256":  "f8df5f4451b87afad8e1f1177fb511e7c94b9424c66afb8f29087049ae32c86e",
+                      "asset":  "/kids/media/expansion/check-hands-help-3.wav",
+                      "bytes":  75250
+                  },
+                  {
+                      "sha256":  "f69659920adb0a33fa0899fd38aeb5947293dd98f7d791cdb60aa30fb19f23b4",
+                      "asset":  "/kids/media/expansion/check-hands-help-4.wav",
+                      "bytes":  62332
+                  },
+                  {
+                      "sha256":  "1c943a7f561f1c188b6ce819aec447aa4a89cc2c6bef054af76a085c3c62ab36",
+                      "asset":  "/kids/media/expansion/check-hands-help-5.wav",
+                      "bytes":  73796
+                  },
+                  {
+                      "sha256":  "c99b382cf5b2a855a3e46581dd821259816c49fb5980213ef7e3b015c1829270",
+                      "asset":  "/kids/media/expansion/check-island-review-1.wav",
+                      "bytes":  69078
+                  },
+                  {
+                      "sha256":  "a66904135fa330d6fe88b0bb7ec70623843088a6ea6b93bfb4963514f1e0384d",
+                      "asset":  "/kids/media/expansion/check-island-review-2.wav",
+                      "bytes":  61538
+                  },
+                  {
+                      "sha256":  "0c3c9eeab255f86ddc31fe11abf858003cb3f048ade6407bbfb95c19247451bd",
+                      "asset":  "/kids/media/expansion/check-island-review-3.wav",
+                      "bytes":  73398
+                  },
+                  {
+                      "sha256":  "3f033adf78631983b5b4517b33785ad37019951e7c3cca8c2af22d5711757fbe",
+                      "asset":  "/kids/media/expansion/check-island-review-4.wav",
+                      "bytes":  77808
+                  },
+                  {
+                      "sha256":  "babb115d78fcbefe52662156ddce9a93354eb058e0863811ea7354569dd44b9e",
+                      "asset":  "/kids/media/expansion/check-island-review-5.wav",
+                      "bytes":  73400
+                  },
+                  {
+                      "sha256":  "9a77cf68244fff25c27cf9ea985683c80201853e2784c72ef689205fac4d7cfa",
+                      "asset":  "/kids/media/expansion/check-look-listen-1.wav",
+                      "bytes":  65198
+                  },
+                  {
+                      "sha256":  "37566e7bc1a48a17ab3016668558511ac34c54a6ce640243faeb46cc39118b77",
+                      "asset":  "/kids/media/expansion/check-look-listen-2.wav",
+                      "bytes":  62688
+                  },
+                  {
+                      "sha256":  "c7df69c047843166feb852d7bdcca4431f3ef8ae8101e3df41b63cdf243e2ed1",
+                      "asset":  "/kids/media/expansion/check-look-listen-3.wav",
+                      "bytes":  77104
+                  },
+                  {
+                      "sha256":  "f73c3a00fb79aeffdc464eefe5e2b09f807e5a1c530b736f31ee50188aadf548",
+                      "asset":  "/kids/media/expansion/check-look-listen-4.wav",
+                      "bytes":  69784
+                  },
+                  {
+                      "sha256":  "8a21415eacdc00637e38381f7040e527a2beca18b424849eb3d9a5aa0c3a3437",
+                      "asset":  "/kids/media/expansion/check-look-listen-5.wav",
+                      "bytes":  64050
+                  },
+                  {
+                      "sha256":  "af0003ea352b39e027c7f45bbeab685aa7f49768a228cf6fd2436b4cfba7d812",
+                      "asset":  "/kids/media/expansion/check-move-together-1.wav",
+                      "bytes":  64094
+                  },
+                  {
+                      "sha256":  "5438ccfa8726ec2cf67d5b959b5c45a71a15f13c8788ad22d71767e054db0e6a",
+                      "asset":  "/kids/media/expansion/check-move-together-2.wav",
+                      "bytes":  77500
+                  },
+                  {
+                      "sha256":  "fe2f1b429614b7f26b4d552eb11c14d3ffedcda0df2000b538274eb430741190",
+                      "asset":  "/kids/media/expansion/check-move-together-3.wav",
+                      "bytes":  72520
+                  },
+                  {
+                      "sha256":  "86b8656d727246860d5263f993e049f1e24c511b48d50f603cefeace840e818d",
+                      "asset":  "/kids/media/expansion/check-move-together-4.wav",
+                      "bytes":  84110
+                  },
+                  {
+                      "sha256":  "3bb8faec6c026ad53c21317a5ee17035236d63d5b835ea71cc4eb4ac93ec7070",
+                      "asset":  "/kids/media/expansion/check-move-together-5.wav",
+                      "bytes":  61100
+                  },
+                  {
+                      "sha256":  "da146c87246a118642e680d977d2521c85dc40644b1bcd949a9abb74fb31fafc",
+                      "asset":  "/kids/media/expansion/check-my-family-1.wav",
+                      "bytes":  63742
+                  },
+                  {
+                      "sha256":  "285eedd2418baf8e6ce862d7cf32802165fe01fbcf07028982aa4d75c70dc153",
+                      "asset":  "/kids/media/expansion/check-my-family-2.wav",
+                      "bytes":  69166
+                  },
+                  {
+                      "sha256":  "61bce589b7763603af85dc5f89cbba0681341612d9bff3a7364b353c9557dbd0",
+                      "asset":  "/kids/media/expansion/check-my-family-3.wav",
+                      "bytes":  68988
+                  },
+                  {
+                      "sha256":  "2ec82bff48957743f1271da28076c0a72b93e2ce8abfe1d371fa83bf370db6d5",
+                      "asset":  "/kids/media/expansion/check-my-family-4.wav",
+                      "bytes":  85438
+                  },
+                  {
+                      "sha256":  "9af53d90f3b6e6b7d691e452a72d74836195f1db316b18f3b9ca6380f39b06f0",
+                      "asset":  "/kids/media/expansion/check-my-family-5.wav",
+                      "bytes":  78604
+                  },
+                  {
+                      "sha256":  "5383ea611b32ddec48e5abf72d79a709b5a2b26b27376dc39126b41b37741e22",
+                      "asset":  "/kids/media/expansion/check-my-room-1.wav",
+                      "bytes":  71282
+                  },
+                  {
+                      "sha256":  "8ce6e1bd8995a071071dbcf56db05e531212b7bff29869301774d89dbcbe40ae",
+                      "asset":  "/kids/media/expansion/check-my-room-2.wav",
+                      "bytes":  69474
+                  },
+                  {
+                      "sha256":  "f8df5f4451b87afad8e1f1177fb511e7c94b9424c66afb8f29087049ae32c86e",
+                      "asset":  "/kids/media/expansion/check-my-room-3.wav",
+                      "bytes":  75250
+                  },
+                  {
+                      "sha256":  "2cb558e407a64a39e27dc7e13ee746eddd98d0803004bd78dbce013ab0d825a4",
+                      "asset":  "/kids/media/expansion/check-my-room-4.wav",
+                      "bytes":  65198
+                  },
+                  {
+                      "sha256":  "f69659920adb0a33fa0899fd38aeb5947293dd98f7d791cdb60aa30fb19f23b4",
+                      "asset":  "/kids/media/expansion/check-my-room-5.wav",
+                      "bytes":  62332
+                  },
+                  {
+                      "sha256":  "c71a540283e3897248e9262f4cd8e6b93abf01af3017fbb21b9e40e8e639bf76",
+                      "asset":  "/kids/media/expansion/check-night-day-1.wav",
+                      "bytes":  66214
+                  },
+                  {
+                      "sha256":  "98f87a0f2197181bd8b26512996af7d0d0633ba83877d6da7816787a0f454158",
+                      "asset":  "/kids/media/expansion/check-night-day-2.wav",
+                      "bytes":  63742
+                  },
+                  {
+                      "sha256":  "82d489b1f513b192e3d86cfd21f7c8168226a4843156ce7d73fa36320e282323",
+                      "asset":  "/kids/media/expansion/check-night-day-3.wav",
+                      "bytes":  77366
+                  },
+                  {
+                      "sha256":  "86b8656d727246860d5263f993e049f1e24c511b48d50f603cefeace840e818d",
+                      "asset":  "/kids/media/expansion/check-night-day-4.wav",
+                      "bytes":  84110
+                  },
+                  {
+                      "sha256":  "8ce6e1bd8995a071071dbcf56db05e531212b7bff29869301774d89dbcbe40ae",
+                      "asset":  "/kids/media/expansion/check-night-day-5.wav",
+                      "bytes":  69474
+                  },
+                  {
+                      "sha256":  "3bb8faec6c026ad53c21317a5ee17035236d63d5b835ea71cc4eb4ac93ec7070",
+                      "asset":  "/kids/media/expansion/check-opposite-play-1.wav",
+                      "bytes":  61100
+                  },
+                  {
+                      "sha256":  "4587682d8581c5e9c95a01c622c53ba2ff4bc1d4d82194fea9cac472da0e2d93",
+                      "asset":  "/kids/media/expansion/check-opposite-play-2.wav",
+                      "bytes":  68108
+                  },
+                  {
+                      "sha256":  "cb7fccd03116d6fe4aefafa5d723e1c1ef300b71cc5201bc139fe06cc6f19dca",
+                      "asset":  "/kids/media/expansion/check-opposite-play-3.wav",
+                      "bytes":  62246
+                  },
+                  {
+                      "sha256":  "2a850166c9c7dc6db5eb9df6c45c7c54f9b75a1a5d27d85ce86014a82cf51890",
+                      "asset":  "/kids/media/expansion/check-opposite-play-4.wav",
+                      "bytes":  73574
+                  },
+                  {
+                      "sha256":  "35d4d0f97fe68e8b14b93a74abb566b5412b7020901bf4b7c57731ffaea10bde",
+                      "asset":  "/kids/media/expansion/check-opposite-play-5.wav",
+                      "bytes":  72032
+                  },
+                  {
+                      "sha256":  "4d5c86a393fc268366f66dcb4c31758addbf26284ce96fc46e3984db472a3b63",
+                      "asset":  "/kids/media/expansion/check-outside-review-1.wav",
+                      "bytes":  73798
+                  },
+                  {
+                      "sha256":  "a171e56d709858da6353891402c4d80ae884aa3a4613bcc2c7767333e18254a5",
+                      "asset":  "/kids/media/expansion/check-outside-review-2.wav",
+                      "bytes":  64230
+                  },
+                  {
+                      "sha256":  "3f033adf78631983b5b4517b33785ad37019951e7c3cca8c2af22d5711757fbe",
+                      "asset":  "/kids/media/expansion/check-outside-review-3.wav",
+                      "bytes":  77808
+                  },
+                  {
+                      "sha256":  "babb115d78fcbefe52662156ddce9a93354eb058e0863811ea7354569dd44b9e",
+                      "asset":  "/kids/media/expansion/check-outside-review-4.wav",
+                      "bytes":  73400
+                  },
+                  {
+                      "sha256":  "78271ba60033996c3bb3e32908eb917668009f320b92942f178866a76e0a8d0d",
+                      "asset":  "/kids/media/expansion/check-outside-review-5.wav",
+                      "bytes":  73928
+                  },
+                  {
+                      "sha256":  "e2f0adf309bf739202ad11354ae9caa2a829b74a5142531b0e6838219ecb482e",
+                      "asset":  "/kids/media/expansion/check-snack-party-1.wav",
+                      "bytes":  65416
+                  },
+                  {
+                      "sha256":  "30e5b9034c548b440dfab9a88e150d83ab887321297419cef47f33a4f4bbbc42",
+                      "asset":  "/kids/media/expansion/check-snack-party-2.wav",
+                      "bytes":  73354
+                  },
+                  {
+                      "sha256":  "3c1034fcb5d28c71e85488a0ae5343ad49c3335355f90dc6cc051b7448fc1bc1",
+                      "asset":  "/kids/media/expansion/check-snack-party-3.wav",
+                      "bytes":  62464
+                  },
+                  {
+                      "sha256":  "b4ce8d8c22d1c42af80447952dcf1b435cb5c6c484fc73d0a577b2346c57addf",
+                      "asset":  "/kids/media/expansion/check-snack-party-4.wav",
+                      "bytes":  71724
+                  },
+                  {
+                      "sha256":  "bae57676da1a15d63e94b17f3c5805da41b692f72018f27c1d57f4ecb2636511",
+                      "asset":  "/kids/media/expansion/check-snack-party-5.wav",
+                      "bytes":  68638
+                  },
+                  {
+                      "sha256":  "9c13826a186645d036f7734b6986c61daa86195e05e1baf18f1e300c66523a5a",
+                      "asset":  "/kids/media/expansion/check-together-review-1.wav",
+                      "bytes":  68504
+                  },
+                  {
+                      "sha256":  "3fd257a02e40edc43779e721704ca4791a1142ab0cb69cb92f0230299ca02f26",
+                      "asset":  "/kids/media/expansion/check-together-review-2.wav",
+                      "bytes":  69474
+                  },
+                  {
+                      "sha256":  "9a77cf68244fff25c27cf9ea985683c80201853e2784c72ef689205fac4d7cfa",
+                      "asset":  "/kids/media/expansion/check-together-review-3.wav",
+                      "bytes":  65198
+                  },
+                  {
+                      "sha256":  "98f87a0f2197181bd8b26512996af7d0d0633ba83877d6da7816787a0f454158",
+                      "asset":  "/kids/media/expansion/check-together-review-4.wav",
+                      "bytes":  63742
+                  },
+                  {
+                      "sha256":  "e2f0adf309bf739202ad11354ae9caa2a829b74a5142531b0e6838219ecb482e",
+                      "asset":  "/kids/media/expansion/check-together-review-5.wav",
+                      "bytes":  65416
+                  },
+                  {
+                      "sha256":  "35d4d0f97fe68e8b14b93a74abb566b5412b7020901bf4b7c57731ffaea10bde",
+                      "asset":  "/kids/media/expansion/check-warm-cold-1.wav",
+                      "bytes":  72032
+                  },
+                  {
+                      "sha256":  "babb115d78fcbefe52662156ddce9a93354eb058e0863811ea7354569dd44b9e",
+                      "asset":  "/kids/media/expansion/check-warm-cold-2.wav",
+                      "bytes":  73400
+                  },
+                  {
+                      "sha256":  "c71a540283e3897248e9262f4cd8e6b93abf01af3017fbb21b9e40e8e639bf76",
+                      "asset":  "/kids/media/expansion/check-warm-cold-3.wav",
+                      "bytes":  66214
+                  },
+                  {
+                      "sha256":  "572b25ece53ce0127bcd311cccb430aaddc8989fcd936782a48f07412f49a8ec",
+                      "asset":  "/kids/media/expansion/check-warm-cold-4.wav",
+                      "bytes":  61496
+                  },
+                  {
+                      "sha256":  "3c1034fcb5d28c71e85488a0ae5343ad49c3335355f90dc6cc051b7448fc1bc1",
+                      "asset":  "/kids/media/expansion/check-warm-cold-5.wav",
+                      "bytes":  62464
+                  },
+                  {
+                      "sha256":  "4b94d739025c9ddffdea532b4111c926528d8e8b268d53cc1efe6de6aa33f8f2",
+                      "asset":  "/kids/media/expansion/cold.wav",
+                      "bytes":  68594
+                  },
+                  {
+                      "sha256":  "c75dd1671a001d64e38c427b55a7f8377d506aff84d29dfb4e9c3cb2e20c4eed",
+                      "asset":  "/kids/media/expansion/cow.wav",
+                      "bytes":  61980
+                  },
+                  {
+                      "sha256":  "00d162f6731d2d144b306e77be2fd51e5402ce24897a301e850416791851fb6e",
+                      "asset":  "/kids/media/expansion/cup.wav",
+                      "bytes":  69036
+                  },
+                  {
+                      "sha256":  "ca81765e5692217a22c7392dbc4876584141e6a9afcd0ed85978a0e6ec3172e6",
+                      "asset":  "/kids/media/expansion/dad.wav",
+                      "bytes":  65948
+                  },
+                  {
+                      "sha256":  "6901bd2f133f492843b0870a7d10fecb609f273b7d2067c134158ccab01e410c",
+                      "asset":  "/kids/media/expansion/dog.wav",
+                      "bytes":  69036
+                  },
+                  {
+                      "sha256":  "b74c7a7d707b5897fd1b755790ed09c3bcb975f6eecaf2ade04bdecc5e27c232",
+                      "asset":  "/kids/media/expansion/door.wav",
+                      "bytes":  68374
+                  },
+                  {
+                      "sha256":  "b568268d16201efdb2452cb6ae3e674aa04ba46eb08237d2a8bb67169bdb06ab",
+                      "asset":  "/kids/media/expansion/down.wav",
+                      "bytes":  70800
+                  },
+                  {
+                      "sha256":  "90f2edd43b7a52298d250320aa087ffef62feaae07b259419fc75f856563c0b3",
+                      "asset":  "/kids/media/expansion/ear.wav",
+                      "bytes":  63744
+                  },
+                  {
+                      "sha256":  "18ca470a7909020858deb3999ee957cef315e41eb09b515e17010a16d7647eed",
+                      "asset":  "/kids/media/expansion/eat.wav",
+                      "bytes":  63524
+                  },
+                  {
+                      "sha256":  "0a1beb8e58d9b7df9e09c9e6a74ccb1c9ef6156dd8377a38476d901a6c8e39d4",
+                      "asset":  "/kids/media/expansion/egg.wav",
+                      "bytes":  64186
+                  },
+                  {
+                      "sha256":  "920d9b1caa12077969086a1f4d6cd4992d6f57fcab23213fc2f00d891dd816c6",
+                      "asset":  "/kids/media/expansion/eight.wav",
+                      "bytes":  63524
+                  },
+                  {
+                      "sha256":  "26d5ecd4eb2ed8561b4bebf228d51b8d3376dae2853002e60bcaf4c08026fba4",
+                      "asset":  "/kids/media/expansion/eye.wav",
+                      "bytes":  57130
+                  },
+                  {
+                      "sha256":  "b44b31732566f8cd5ad201dac2f926ca01712db38d3ccaff967f63cae6d63677",
+                      "asset":  "/kids/media/expansion/family.wav",
+                      "bytes":  77194
+                  },
+                  {
+                      "sha256":  "a417fee400f20a942f00c04db8193a2152f88f97e1504a895dd095c755dd4f3b",
+                      "asset":  "/kids/media/expansion/fish.wav",
+                      "bytes":  75872
+                  },
+                  {
+                      "sha256":  "96dde2792c3a6c73c9ee9e3ab780381644ee11c6f0026aa64ee05c79233e4a5c",
+                      "asset":  "/kids/media/expansion/five.wav",
+                      "bytes":  75872
+                  },
+                  {
+                      "sha256":  "47b7cb66d196392a2b617cafc75ffde0a7427f8223526a36f24e10eb5e8441d4",
+                      "asset":  "/kids/media/expansion/foot.wav",
+                      "bytes":  74328
+                  },
+                  {
+                      "sha256":  "fef5e815753908088e84f67c06d079a0a96d5ca578ce0057d46072851a4a8fb4",
+                      "asset":  "/kids/media/expansion/four.wav",
+                      "bytes":  74548
+                  },
+                  {
+                      "sha256":  "e32a6f24675edccef41f55bd41618aca00a2228c3fce33d15365e2389cfee4a8",
+                      "asset":  "/kids/media/expansion/green.wav",
+                      "bytes":  73886
+                  },
+                  {
+                      "sha256":  "8b3d2ff223e45f431376811c06e72f34fdfbfcf97aed5a864cbfc3dcbf5e175f",
+                      "asset":  "/kids/media/expansion/guide-book.wav",
+                      "bytes":  351212
+                  },
+                  {
+                      "sha256":  "3e272ec9cd321f62d5464a78c3fe12c8639fa9131ae41c3df2e534e063cb22e8",
+                      "asset":  "/kids/media/expansion/guide-chant.wav",
+                      "bytes":  254604
+                  },
+                  {
+                      "sha256":  "9745386ef50dc2fd8ff3df44efc7c49a8e8f44ca4deade8d7a1e48d34728fee4",
+                      "asset":  "/kids/media/expansion/guide-color-red.wav",
+                      "bytes":  270582
+                  },
+                  {
+                      "sha256":  "612f51ad8c14137c48ad07ac307c991879e6f7af3a80d8bcb83876d152e447e1",
+                      "asset":  "/kids/media/expansion/guide-listen-find.wav",
+                      "bytes":  243850
+                  },
+                  {
+                      "sha256":  "8a886ce431c3d769091437c0f9488514ec0abf01fe158c32455e659b190c0cea",
+                      "asset":  "/kids/media/expansion/guide-listen-move.wav",
+                      "bytes":  233718
+                  },
+                  {
+                      "sha256":  "0f66181f674b0c7d3c35a0284c682be4366ef4cb20c1d934027f837caeb8a110",
+                      "asset":  "/kids/media/expansion/guide-listen-order.wav",
+                      "bytes":  402942
+                  },
+                  {
+                      "sha256":  "42c427c1a239ac4802cdc5ce38a3ed5653d3546ed43971c89041cc1589f5f813",
+                      "asset":  "/kids/media/expansion/guide-listen.wav",
+                      "bytes":  168280
+                  },
+                  {
+                      "sha256":  "ea5aef6fefb517997f85a1940ecce1d0483555676715be629c78007248c3174b",
+                      "asset":  "/kids/media/expansion/guide-picture-card.wav",
+                      "bytes":  325336
+                  },
+                  {
+                      "sha256":  "27af81c6a11ba96561b4592b5b27f3ae28eb145ddf9fc65504fb142e46c1dfa9",
+                      "asset":  "/kids/media/expansion/guide-picture-match.wav",
+                      "bytes":  216568
+                  },
+                  {
+                      "sha256":  "db939c8739d0705173ca43335209ed30b9b3d5898c6da26292fef836031773f2",
+                      "asset":  "/kids/media/expansion/guide-repeat.wav",
+                      "bytes":  440542
+                  },
+                  {
+                      "sha256":  "54621f98b756298dfe3b85bca85dafa51b7115fea99ca3cadab41fe2413b8c8a",
+                      "asset":  "/kids/media/expansion/guide-sound-compare.wav",
+                      "bytes":  434948
+                  },
+                  {
+                      "sha256":  "7b4725048350f0ea483ffa8a51206ea90748c67f344415a828715efe175045e5",
+                      "asset":  "/kids/media/expansion/guide-word-bingo.wav",
+                      "bytes":  193416
+                  },
+                  {
+                      "sha256":  "7923dfde8772f2282f8f36d9b1d479d5cd5e0dcdb9283e72b9d2167044e01f78",
+                      "asset":  "/kids/media/expansion/guide-word-find.wav",
+                      "bytes":  178784
+                  },
+                  {
+                      "sha256":  "e996cbccd466f974ccbf0463a82f3f3fbd3a81e1f22bc702091163e1f580cce8",
+                      "asset":  "/kids/media/expansion/hair.wav",
+                      "bytes":  68814
+                  },
+                  {
+                      "sha256":  "a7056ce1f928ffc70ed324e61f479ba119646f429e6965ae5a5281e4e5823d66",
+                      "asset":  "/kids/media/expansion/hand.wav",
+                      "bytes":  72120
+                  },
+                  {
+                      "sha256":  "d4d9678a8e12eb11a00f48d82b7e1f61e22e6fee5acd85b2053a0dd71c9f9889",
+                      "asset":  "/kids/media/expansion/happy.wav",
+                      "bytes":  70358
+                  },
+                  {
+                      "sha256":  "230199a06e4f382342c02daa05feb75abf9713847478a3aae77f6c27615d8388",
+                      "asset":  "/kids/media/expansion/hat.wav",
+                      "bytes":  68594
+                  },
+                  {
+                      "sha256":  "428f723fc8a2943f296c9c918dcd34e1c4a0a7a084d9e51f0bc37f382809ed0f",
+                      "asset":  "/kids/media/expansion/head.wav",
+                      "bytes":  66388
+                  },
+                  {
+                      "sha256":  "168f3fb3701e075ae74922cad84c3aca66ce76d374fc49368b5187e2ff653ba9",
+                      "asset":  "/kids/media/expansion/horse.wav",
+                      "bytes":  79620
+                  },
+                  {
+                      "sha256":  "2f4d42b203ecb573093c3232529c29b04d8f2d959b553c03d5b05cd5cbcbd969",
+                      "asset":  "/kids/media/expansion/hot.wav",
+                      "bytes":  68594
+                  },
+                  {
+                      "sha256":  "b1261ae4865a3d10a06b111e3e60000071df4faed1b0a3051de001c2ee43946d",
+                      "asset":  "/kids/media/expansion/leg.wav",
+                      "bytes":  69036
+                  },
+                  {
+                      "sha256":  "f9836d9382dda72476b2321b37152061ef362c3fe2afa6104e51a4dd50034636",
+                      "asset":  "/kids/media/expansion/magazine-colors-v1.wav",
+                      "bytes":  879184
+                  },
+                  {
+                      "sha256":  "490f9978603fffa561eb3e8c8921ff85534880097bf1c08ee46fa239a51aa3a5",
+                      "asset":  "/kids/media/expansion/magazine-family-v1.wav",
+                      "bytes":  851106
+                  },
+                  {
+                      "sha256":  "74d50d357ceed20cddaa8d6fb8c7ee4b7ae50d6ac82c82c1f66c175338957ec5",
+                      "asset":  "/kids/media/expansion/magazine-nature-v1.wav",
+                      "bytes":  841928
+                  },
+                  {
+                      "sha256":  "595ae0f44311ec7740ce22ea15224e554fd2fb05843dfbe16c7ad8c51b70b872",
+                      "asset":  "/kids/media/expansion/magazine-sky-v1.wav",
+                      "bytes":  821650
+                  },
+                  {
+                      "sha256":  "fddf35071100e9761f8607a66ba56ef47f1814e3594501a4b54aac69ce2b5897",
+                      "asset":  "/kids/media/expansion/map.wav",
+                      "bytes":  346406
+                  },
+                  {
+                      "sha256":  "56a7196e4034ec11cc9a471e22caca1ee369a96370b9157998d163d2a3e836e3",
+                      "asset":  "/kids/media/expansion/milk.wav",
+                      "bytes":  68152
+                  },
+                  {
+                      "sha256":  "fe99adebdcd609170f51981755dc16e3d1c044aa3105bc9032077f3e4c883d00",
+                      "asset":  "/kids/media/expansion/mom.wav",
+                      "bytes":  71020
+                  },
+                  {
+                      "sha256":  "5842c968cf14f46a5c11bd7e24dedb23448ed708bdc4d952c908667036739f24",
+                      "asset":  "/kids/media/expansion/moon.wav",
+                      "bytes":  71240
+                  },
+                  {
+                      "sha256":  "365155e4867404f21d1c8efaca05d7662ce3e95c7623d31990a089b9a4efe71a",
+                      "asset":  "/kids/media/expansion/mouse.wav",
+                      "bytes":  72784
+                  },
+                  {
+                      "sha256":  "4627f381b414d9ce73560ded65e6db4b8b1f690762bd1ba274f7709ea7684b04",
+                      "asset":  "/kids/media/expansion/mouth.wav",
+                      "bytes":  72784
+                  },
+                  {
+                      "sha256":  "ecf5c5885bbc5b6203dd3cbe6b359600d45fe82b99bab8737c8d36999216dba6",
+                      "asset":  "/kids/media/expansion/nine.wav",
+                      "bytes":  70800
+                  },
+                  {
+                      "sha256":  "a2ecf71a7cf78a72db4bc70bbb4819a68a34843c093f7e08ccb5f6920a91d49b",
+                      "asset":  "/kids/media/expansion/offline-connect-v1.wav",
+                      "bytes":  332434
+                  },
+                  {
+                      "sha256":  "dab47959ca118f0e3ef62029bcbd4a0e6d0e64e4c46111483ba659d3d7602bd3",
+                      "asset":  "/kids/media/expansion/offline-error-v1.wav",
+                      "bytes":  370658
+                  },
+                  {
+                      "sha256":  "4cb1aac7790f14cbb78b00860594735547dee2a3336be04a2f9cc37b962cbe80",
+                      "asset":  "/kids/media/expansion/offline-pending-v1.wav",
+                      "bytes":  466104
+                  },
+                  {
+                      "sha256":  "6b95c5ba3be025a7974eedcc53cd4a16827a1810269b33de2cca316bb624bbcb",
+                      "asset":  "/kids/media/expansion/offline-start-v1.wav",
+                      "bytes":  354046
+                  },
+                  {
+                      "sha256":  "edaf61e23d0aef6cd4b1f395aaa36727bee29d26e036c960c58fd4b12b333508",
+                      "asset":  "/kids/media/expansion/one.wav",
+                      "bytes":  71020
+                  },
+                  {
+                      "sha256":  "cb3a67eaeaa22fe936a3bfada45ea83eb6c2833d4f59cb38a654e8487bcd7fba",
+                      "asset":  "/kids/media/expansion/orange.wav",
+                      "bytes":  81824
+                  },
+                  {
+                      "sha256":  "930bb359ab930fbae7f3ec2ff8b4f274be9dddaa4c2da196821943926dd8ed5c",
+                      "asset":  "/kids/media/expansion/pair-arm-leg.wav",
+                      "bytes":  137168
+                  },
+                  {
+                      "sha256":  "76fe5bdc646477b2a0677788b0f58e8df98e8b7d07a73ba3bf0c3d3322ce6e19",
+                      "asset":  "/kids/media/expansion/pair-baby-family.wav",
+                      "bytes":  146428
+                  },
+                  {
+                      "sha256":  "591c6917460a87c25c1a164a45011b7c18be105b634eb61a9705c1c59811af5e",
+                      "asset":  "/kids/media/expansion/pair-bag-bed.wav",
+                      "bytes":  134962
+                  },
+                  {
+                      "sha256":  "fe4fd6e5b8d42afa8132389de759f007a6e6924670a75eeeabc64752b7485d39",
+                      "asset":  "/kids/media/expansion/pair-bag-cup.wav",
+                      "bytes":  138050
+                  },
+                  {
+                      "sha256":  "9aabc2d69d7d84e6431e49116ced16ef5ba960989202520da7c1fa96467fb7f5",
+                      "asset":  "/kids/media/expansion/pair-bag-hair.wav",
+                      "bytes":  137828
+                  },
+                  {
+                      "sha256":  "34d3cf6352c96eae2ef15a5785b958ab35c81c75682c4eee7d4838c5ac2b26fc",
+                      "asset":  "/kids/media/expansion/pair-bear-bird.wav",
+                      "bytes":  135622
+                  },
+                  {
+                      "sha256":  "938ae228483fca85813a846376cbb974bc49323b009a6596df45b4803c9cb303",
+                      "asset":  "/kids/media/expansion/pair-bed-baby.wav",
+                      "bytes":  135182
+                  },
+                  {
+                      "sha256":  "7adee0248edad44ad2d1b9e1a0790b8c7a283f67d2f19518b24308f3cce34591",
+                      "asset":  "/kids/media/expansion/pair-bed-box.wav",
+                      "bytes":  143120
+                  },
+                  {
+                      "sha256":  "a90b10f3ceb8814bfba7a6d4d140211ecc2012f59094745281f22634b01b2af8",
+                      "asset":  "/kids/media/expansion/pair-big-small.wav",
+                      "bytes":  146870
+                  },
+                  {
+                      "sha256":  "f25724b484f68ff6394146aaa36b49e9fdf36575161ae81cabb40c192acf10ab",
+                      "asset":  "/kids/media/expansion/pair-book-cup.wav",
+                      "bytes":  138050
+                  },
+                  {
+                      "sha256":  "ac0620b7770876050b1f0e767f8d0bbd3ca2ccc49c734a1e2be2a983cde310e6",
+                      "asset":  "/kids/media/expansion/pair-box-book.wav",
+                      "bytes":  146208
+                  },
+                  {
+                      "sha256":  "95e4fba72f02daf95ba2c19687b03765f4415bf8b0a1834c0ad0631a5eb3dbe7",
+                      "asset":  "/kids/media/expansion/pair-box-door.wav",
+                      "bytes":  145546
+                  },
+                  {
+                      "sha256":  "8e61f039448c0e2df9bf85a16264066fe243c63cfd52c823923329609da6c698",
+                      "asset":  "/kids/media/expansion/pair-bread-milk.wav",
+                      "bytes":  137606
+                  },
+                  {
+                      "sha256":  "13cef74505af65b03eff2aafa8355d36587f578692e73d41377359958917028b",
+                      "asset":  "/kids/media/expansion/pair-bread-rice.wav",
+                      "bytes":  142238
+                  },
+                  {
+                      "sha256":  "fa40f8e9530416f8a9ef52e8094b8e3bf8ebcc6de9023a516d1ec247a4d15b6f",
+                      "asset":  "/kids/media/expansion/pair-bread-run.wav",
+                      "bytes":  140474
+                  },
+                  {
+                      "sha256":  "af81b68bb31a7a1489e8456a42b20db5801fe44817b0e3a6cb9ebe40ce05fd42",
+                      "asset":  "/kids/media/expansion/pair-brother-sister.wav",
+                      "bytes":  154584
+                  },
+                  {
+                      "sha256":  "9b45ed8affe2757ddea176cd54159aa12876e5a9f0ecc254a85b22a3b67b433f",
+                      "asset":  "/kids/media/expansion/pair-cake-bread.wav",
+                      "bytes":  138490
+                  },
+                  {
+                      "sha256":  "74f80746d4f9a09098e66a01837b3eaa7c779260f74a4848085a13c4414b18d1",
+                      "asset":  "/kids/media/expansion/pair-cake-happy.wav",
+                      "bytes":  139372
+                  },
+                  {
+                      "sha256":  "a8f00bb3394de413065d835b404b1caf70f9632892e3bb8b01c808cfc818cc25",
+                      "asset":  "/kids/media/expansion/pair-car-tree.wav",
+                      "bytes":  134962
+                  },
+                  {
+                      "sha256":  "7096afcd0907449b07908c52a222529021dd1e0df6412b6a4f892638577308ac",
+                      "asset":  "/kids/media/expansion/pair-cat-dog.wav",
+                      "bytes":  137388
+                  },
+                  {
+                      "sha256":  "d775cbdc404d71f20b146f8b62b5bf559f263dea0b05828c16faa5e802eba0a2",
+                      "asset":  "/kids/media/expansion/pair-cold-happy.wav",
+                      "bytes":  138930
+                  },
+                  {
+                      "sha256":  "04c656d481a56af89e9891fb9821d688907a0eca7abefb1495c714326607c713",
+                      "asset":  "/kids/media/expansion/pair-cow-bird.wav",
+                      "bytes":  129228
+                  },
+                  {
+                      "sha256":  "b8177d8834cdf96b802cec900a5b8c9a4aee3b57da07e880f76baa91b66f92ae",
+                      "asset":  "/kids/media/expansion/pair-cup-bread.wav",
+                      "bytes":  138490
+                  },
+                  {
+                      "sha256":  "397cc5c91013cf4348a93b2914b0db278da16f4f6d0e616a06b64f95dcb49daf",
+                      "asset":  "/kids/media/expansion/pair-cup-door.wav",
+                      "bytes":  137388
+                  },
+                  {
+                      "sha256":  "a6000cb5c1651134601cf6748e9d35c1d5a2c3e978ef5737a427d91fb4506b7b",
+                      "asset":  "/kids/media/expansion/pair-dad-baby.wav",
+                      "bytes":  135182
+                  },
+                  {
+                      "sha256":  "345797169f918a14cbbfe292d150c27bc8289cb02ffcfbccab6ae122c3da9fce",
+                      "asset":  "/kids/media/expansion/pair-ear-eye.wav",
+                      "bytes":  120852
+                  },
+                  {
+                      "sha256":  "e9014d6886120008753992c4a9500b4bc187a323da43d77dc1a1bab015b08f39",
+                      "asset":  "/kids/media/expansion/pair-ear-hand.wav",
+                      "bytes":  135842
+                  },
+                  {
+                      "sha256":  "f638456dcd5710105e014d6bf194b00f33fae2b2a219eda112be4ec5e9c9fa4b",
+                      "asset":  "/kids/media/expansion/pair-eat-sleep.wav",
+                      "bytes":  140034
+                  },
+                  {
+                      "sha256":  "94fdd9680ada26277c88b062c25f4f28ea7aae6b9c60469953a1f71e5f7cfe3d",
+                      "asset":  "/kids/media/expansion/pair-egg-cake.wav",
+                      "bytes":  133200
+                  },
+                  {
+                      "sha256":  "97960accc548846624383bcaf8a813bc0c2b1b8a2b5ff6553cce8a2d5d9925eb",
+                      "asset":  "/kids/media/expansion/pair-egg-happy.wav",
+                      "bytes":  134522
+                  },
+                  {
+                      "sha256":  "ac03479aa297d60921a01dc64c0daae986ad7cd9c1c8a9275de1a6b7dc402b3c",
+                      "asset":  "/kids/media/expansion/pair-eye-ear.wav",
+                      "bytes":  120852
+                  },
+                  {
+                      "sha256":  "9c8fcc8d85cd45e48b43773952f66061dbab9336514f6af9e417df10b1268c16",
+                      "asset":  "/kids/media/expansion/pair-eye-moon.wav",
+                      "bytes":  128348
+                  },
+                  {
+                      "sha256":  "ad7cb45d6c6b1989e9b5b100b5a2ba414009febb7b8583aa4af4657fe3780f36",
+                      "asset":  "/kids/media/expansion/pair-family-baby.wav",
+                      "bytes":  146428
+                  },
+                  {
+                      "sha256":  "9f7affa16be7f9afb283faa4a454707c66c4452703a3dd859018a7856e16fdc5",
+                      "asset":  "/kids/media/expansion/pair-family-horse.wav",
+                      "bytes":  156792
+                  },
+                  {
+                      "sha256":  "a9758f0e825220a1a89045951ff53a0b15706defd611b9629dd4a13d0e24ef1f",
+                      "asset":  "/kids/media/expansion/pair-family-mom.wav",
+                      "bytes":  148192
+                  },
+                  {
+                      "sha256":  "d3c50c7f5a757b5019c778b4c8d6297c317a0f2ee2bd80133b3f6b53012f3057",
+                      "asset":  "/kids/media/expansion/pair-fish-cow.wav",
+                      "bytes":  137830
+                  },
+                  {
+                      "sha256":  "b55607272dcf0f44961cdbb50f5a67cd980c2f6b96f73603423b952119471cbb",
+                      "asset":  "/kids/media/expansion/pair-foot-leg.wav",
+                      "bytes":  143342
+                  },
+                  {
+                      "sha256":  "e99a965b57acec020269340c27249e21a30cd9db762cfe93b0339b8ae7978fb8",
+                      "asset":  "/kids/media/expansion/pair-green-yellow.wav",
+                      "bytes":  145104
+                  },
+                  {
+                      "sha256":  "1696a7f7f6a731a3e16b247013bde7c2b358db9afb206c56f29c735cb2447bd1",
+                      "asset":  "/kids/media/expansion/pair-hair-hand.wav",
+                      "bytes":  140912
+                  },
+                  {
+                      "sha256":  "8f1bbb574ee1432c9a5516cd4fb03334aacc5517349576677b09f643379e8a2b",
+                      "asset":  "/kids/media/expansion/pair-hand-arm.wav",
+                      "bytes":  140252
+                  },
+                  {
+                      "sha256":  "d9e94c27397b6150cc2a3279365ac72e2354b5384d2c555f65c013b71385a8dc",
+                      "asset":  "/kids/media/expansion/pair-hand-foot.wav",
+                      "bytes":  146426
+                  },
+                  {
+                      "sha256":  "401f3790885ed8c66ec995cb2110f9cc3ad38541752a31af4cecf709e3c9b099",
+                      "asset":  "/kids/media/expansion/pair-hand-mom.wav",
+                      "bytes":  143118
+                  },
+                  {
+                      "sha256":  "6e2dd166e9a8f21ecdc03ea43b9334d0aa9f9ed8215212657d38f86c639183f9",
+                      "asset":  "/kids/media/expansion/pair-happy-sad.wav",
+                      "bytes":  139150
+                  },
+                  {
+                      "sha256":  "a9a63ddf53117e17186b7d61b780192fa6f0b257fcc984e0f5cda6843a11f51e",
+                      "asset":  "/kids/media/expansion/pair-happy-tree.wav",
+                      "bytes":  136946
+                  },
+                  {
+                      "sha256":  "08a8043154fccdfad5e76601ee86b37fce5a6196d9bfe2333ed9a53e40a1a561",
+                      "asset":  "/kids/media/expansion/pair-hat-shoe.wav",
+                      "bytes":  136506
+                  },
+                  {
+                      "sha256":  "fc90725218b3a6c6f525c5ba9428f616206ee945c6c72224a7ff49172d5e4504",
+                      "asset":  "/kids/media/expansion/pair-head-foot.wav",
+                      "bytes":  140694
+                  },
+                  {
+                      "sha256":  "1822f4c8b0e56e8bfed54ce710070842b54bb2f16c72f087540c87b1932a925e",
+                      "asset":  "/kids/media/expansion/pair-head-mouth.wav",
+                      "bytes":  139150
+                  },
+                  {
+                      "sha256":  "f4e643650c75b3391b7743499fad4d9b164c27d8b4295be677ebadeb7d4a0b5c",
+                      "asset":  "/kids/media/expansion/pair-horse-car.wav",
+                      "bytes":  147972
+                  },
+                  {
+                      "sha256":  "85808d63cfa26eaaf4c5121c192f8966aa93c467f7cbbe55b5a957f7607e0492",
+                      "asset":  "/kids/media/expansion/pair-horse-cold.wav",
+                      "bytes":  148192
+                  },
+                  {
+                      "sha256":  "2811289ff6777fa25a0b14a10fbc88c5f1cb1a08eb3195b18c860c7333a2f8de",
+                      "asset":  "/kids/media/expansion/pair-horse-mouse.wav",
+                      "bytes":  152382
+                  },
+                  {
+                      "sha256":  "81c4a652acb5025d15ee88d6e3604ddb3579f707e5a434bd93ac19db2b95dcd9",
+                      "asset":  "/kids/media/expansion/pair-hot-cold.wav",
+                      "bytes":  137166
+                  },
+                  {
+                      "sha256":  "0bf743348b33378b67fb83eca1e32c11b3fb677c26327b79a913b84101767b38",
+                      "asset":  "/kids/media/expansion/pair-milk-water.wav",
+                      "bytes":  138266
+                  },
+                  {
+                      "sha256":  "01f2755c43c62d17d10fae16c23f7daaa84ba5a832d07f42d3befa7d5c50ce82",
+                      "asset":  "/kids/media/expansion/pair-mom-dad.wav",
+                      "bytes":  136946
+                  },
+                  {
+                      "sha256":  "6826c617f14bec37e156d9357ee7f7a1c235e5da09a088c0a4f7ff4a1369331b",
+                      "asset":  "/kids/media/expansion/pair-moon-red.wav",
+                      "bytes":  137386
+                  },
+                  {
+                      "sha256":  "1df5b3fd15c16cf6b79fd5f8171892145d25bf6dff09cc153fecf106ef340623",
+                      "asset":  "/kids/media/expansion/pair-mouth-head.wav",
+                      "bytes":  139150
+                  },
+                  {
+                      "sha256":  "03eb4afecf2a13271f01d1ce967da252f6f84a46f2ca6570dbb0a37ab7fae054",
+                      "asset":  "/kids/media/expansion/pair-one-dog.wav",
+                      "bytes":  140034
+                  },
+                  {
+                      "sha256":  "0c942e6f93c1f0f8d67d456a56540574692ca2be3f3e2744c0c554e903bf3f6c",
+                      "asset":  "/kids/media/expansion/pair-one-two.wav",
+                      "bytes":  132978
+                  },
+                  {
+                      "sha256":  "dc5868334799117e1babac9a9aeabacc9f90f93212ff8d29d821a4edd34bc0bf",
+                      "asset":  "/kids/media/expansion/pair-rain-car.wav",
+                      "bytes":  139372
+                  },
+                  {
+                      "sha256":  "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b",
+                      "asset":  "/kids/media/expansion/pair-red-blue.wav",
+                      "bytes":  131434
+                  },
+                  {
+                      "sha256":  "dd52ea481c22158996e1f9d4cfbecd159090eeab7a9c87eeb94a1a8167e4b30b",
+                      "asset":  "/kids/media/expansion/pair-red-two.wav",
+                      "bytes":  128126
+                  },
+                  {
+                      "sha256":  "e52594bad856a40ae3f31becb4a3ce8b07ee9ffc1a9d9efee8996e40606c21a3",
+                      "asset":  "/kids/media/expansion/pair-run-sit.wav",
+                      "bytes":  142018
+                  },
+                  {
+                      "sha256":  "c3cf8233434fd8f7b12a9aa99e8b2ca61723478d22999329596c9d6a4ff996b4",
+                      "asset":  "/kids/media/expansion/pair-star-sleep.wav",
+                      "bytes":  154144
+                  },
+                  {
+                      "sha256":  "fb7ecf9b35deb5d60b7318486304d44630754a1aee890794513c9d155e76c643",
+                      "asset":  "/kids/media/expansion/pair-sun-moon.wav",
+                      "bytes":  89098
+                  },
+                  {
+                      "sha256":  "51192289b1d09c76d317312a448b8c517f968f3a8b56a511c88d2127eaf7c540",
+                      "asset":  "/kids/media/expansion/pair-sun-rain.wav",
+                      "bytes":  90642
+                  },
+                  {
+                      "sha256":  "49922f9d0555d8ca63fc9b2a9c1a87e5a26bd71e6050aeb3d6ccc795e14055a4",
+                      "asset":  "/kids/media/expansion/pair-three-four.wav",
+                      "bytes":  143782
+                  },
+                  {
+                      "sha256":  "a0f9cf763405bd5bf86f3e704a39d7df733d6b0465231160057f76c69a4fe9b7",
+                      "asset":  "/kids/media/expansion/pair-tree-bird.wav",
+                      "bytes":  133858
+                  },
+                  {
+                      "sha256":  "9fcf7710497045e8402239f2199df305c7ab7ba9ffe3e443bdd99d30e0b5a74a",
+                      "asset":  "/kids/media/expansion/pair-tree-mouse.wav",
+                      "bytes":  139372
+                  },
+                  {
+                      "sha256":  "356fadae23c1353053b0b4b81926c87344c8c5cd4eec8af42fecf769c7d5bc94",
+                      "asset":  "/kids/media/expansion/pair-up-down.wav",
+                      "bytes":  134964
+                  },
+                  {
+                      "sha256":  "8cd03380e29fbf226acadf08548d5225525270348df94c4266960995e1236d29",
+                      "asset":  "/kids/media/expansion/pair-water-happy.wav",
+                      "bytes":  140472
+                  },
+                  {
+                      "sha256":  "036b96609f88c77136d3589f9a0c10305fc3515794933c4c7a90181f2dc68179",
+                      "asset":  "/kids/media/expansion/pair-yellow-sun.wav",
+                      "bytes":  144884
+                  },
+                  {
+                      "sha256":  "aea8f47f8f46f12d388ace017a5245821f6fdc0fb143136f673fff100e75e95c",
+                      "asset":  "/kids/media/expansion/pink.wav",
+                      "bytes":  73446
+                  },
+                  {
+                      "sha256":  "62e2e12484359fa6ec0265728d1360596d2877775fbb93dc169bf3dee0efeba0",
+                      "asset":  "/kids/media/expansion/placement.wav",
+                      "bytes":  336970
+                  },
+                  {
+                      "sha256":  "fae8b751d3ea55bca381ac47800f8812eb4584df4bc71af14a7ddece2ccdab00",
+                      "asset":  "/kids/media/expansion/praise-heart.wav",
+                      "bytes":  258766
+                  },
+                  {
+                      "sha256":  "5c9dbffc67cc729f83c89b9917e0bb2544860d6a4dbc356ca4702a6d82b8d4e3",
+                      "asset":  "/kids/media/expansion/praise-hug.wav",
+                      "bytes":  247834
+                  },
+                  {
+                      "sha256":  "cd0ef6dccc29c8882a92da0575a48c16b7a80bc6b139fc6de4c180579379594a",
+                      "asset":  "/kids/media/expansion/praise-sun.wav",
+                      "bytes":  276562
+                  },
+                  {
+                      "sha256":  "d1b7b82cb860335c827c7094c1195a8b080c333ad40713cdd232291c7f97a776",
+                      "asset":  "/kids/media/expansion/promotion.wav",
+                      "bytes":  373650
+                  },
+                  {
+                      "sha256":  "263cb516f71b70570bbdf9e79514fc4d8e1fcab9b0e71ce65c654109fef46914",
+                      "asset":  "/kids/media/expansion/rain.wav",
+                      "bytes":  71020
+                  },
+                  {
+                      "sha256":  "d123a4cf5dad7767aeee6f4ae4c8a6d2ed6602fbeb54e2907f64d1565bd36320",
+                      "asset":  "/kids/media/expansion/red.wav",
+                      "bytes":  66168
+                  },
+                  {
+                      "sha256":  "899ae0154f667bf0f76d777d280e5b2ae8b716f1baa93943ae095e1320790b77",
+                      "asset":  "/kids/media/expansion/rice.wav",
+                      "bytes":  72784
+                  },
+                  {
+                      "sha256":  "10b2e7fdd1994873d0e1e0e2d2f35e74558cdd2e2324ce9d88f43e81152db025",
+                      "asset":  "/kids/media/expansion/run.wav",
+                      "bytes":  71020
+                  },
+                  {
+                      "sha256":  "4adb3bbda622b6684528d613dd43b33cdc7ede659785beee71693c02ab91e432",
+                      "asset":  "/kids/media/expansion/sad.wav",
+                      "bytes":  68814
+                  },
+                  {
+                      "sha256":  "e821ce28105602f1919c4ce713f58059c0f6fceddb76f5571b8287bc1014c27a",
+                      "asset":  "/kids/media/expansion/seven.wav",
+                      "bytes":  80060
+                  },
+                  {
+                      "sha256":  "44791c802895913bb376b08361180ebc97d563c866cc45f7b094e577060ea0ad",
+                      "asset":  "/kids/media/expansion/shoe.wav",
+                      "bytes":  67934
+                  },
+                  {
+                      "sha256":  "9b6bb8b0f563b3d3991c3d07535fc4bf148910444063f611fba6211b78bcbab2",
+                      "asset":  "/kids/media/expansion/sister.wav",
+                      "bytes":  83146
+                  },
+                  {
+                      "sha256":  "274b4eb5c950a9c80c44e990700e2ab25e4a5090fdd9ddb123c03a1913c203d4",
+                      "asset":  "/kids/media/expansion/sit.wav",
+                      "bytes":  71020
+                  },
+                  {
+                      "sha256":  "e881ed2940056ca9a76a0379e6948a3faf61193ebbe790609cfbe5d54872a6a6",
+                      "asset":  "/kids/media/expansion/six.wav",
+                      "bytes":  80060
+                  },
+                  {
+                      "sha256":  "766b377f4c6ecffcd70e6e16962bc0ce532d706fdca2891e2482ac59fa5bb3e5",
+                      "asset":  "/kids/media/expansion/sleep.wav",
+                      "bytes":  76532
+                  },
+                  {
+                      "sha256":  "a87655a7e1e9afe88fd3eefefbdf9bf62e8d9a897c0d67767bf0e9a64aa9861b",
+                      "asset":  "/kids/media/expansion/small.wav",
+                      "bytes":  77856
+                  },
+                  {
+                      "sha256":  "cedfdb11b0ee44b533c693974f458090824d94f07c041a32d5d68c065a54e939",
+                      "asset":  "/kids/media/expansion/space-chant.wav",
+                      "bytes":  199578
+                  },
+                  {
+                      "sha256":  "b262554a2033510722d5b2f1c69eb2455453ddcf7c09e31c9ee21aa268279956",
+                      "asset":  "/kids/media/expansion/space-games.wav",
+                      "bytes":  344750
+                  },
+                  {
+                      "sha256":  "17e675a423a988dc0be9502fe10dba578e3cd654d7e093c1ce0fd961fc9eeff5",
+                      "asset":  "/kids/media/expansion/space-inbox.wav",
+                      "bytes":  257260
+                  },
+                  {
+                      "sha256":  "8ee7793925465ff28cb6830367ead456c89d649c3d447bad4ee42c7dcb5bb98d",
+                      "asset":  "/kids/media/expansion/space-stickers.wav",
+                      "bytes":  193238
+                  },
+                  {
+                      "sha256":  "2fcad78705050c52e049bd3be4aebc4039a115a0865a6ed98c1016d91fa2897c",
+                      "asset":  "/kids/media/expansion/space-theater.wav",
+                      "bytes":  734734
+                  },
+                  {
+                      "sha256":  "a471aa42d1a2e78f546e541b97d1476b6a2d9d0ee6a9fdce57e6d4a595f2fc0c",
+                      "asset":  "/kids/media/expansion/space-words.wav",
+                      "bytes":  268282
+                  },
+                  {
+                      "sha256":  "e12a39414d9c14f59728b58b0b7207791b44d192a9864dbb90cbb59294d14c9d",
+                      "asset":  "/kids/media/expansion/star.wav",
+                      "bytes":  77634
+                  },
+                  {
+                      "sha256":  "c41f6302864d7c7a7dd753f44e13585a12cab910b98fb1517d23f50552e5b757",
+                      "asset":  "/kids/media/expansion/story-picnic-1.wav",
+                      "bytes":  377332
+                  },
+                  {
+                      "sha256":  "bbcb2ae37a2fb50e3176173aa07ef1c4cd9814aa8485e58b58e9ce458de44bbf",
+                      "asset":  "/kids/media/expansion/story-picnic-2.wav",
+                      "bytes":  429276
+                  },
+                  {
+                      "sha256":  "01f45e625a0023898be41cb3dda2efe464ee3b7d36cd8366e7149b60f92e0aad",
+                      "asset":  "/kids/media/expansion/story-picnic-3.wav",
+                      "bytes":  437176
+                  },
+                  {
+                      "sha256":  "d89addbe9f4632f154dcc560b22ea3b9f078daec7c93d0b0fe07b6af33dc947b",
+                      "asset":  "/kids/media/expansion/story-picnic-4.wav",
+                      "bytes":  463666
+                  },
+                  {
+                      "sha256":  "03fcf43078572303cbbb0079ff59df025f660badcd2ca0df28fde312ece88cbb",
+                      "asset":  "/kids/media/expansion/story-snack-v1-1.wav",
+                      "bytes":  138490
+                  },
+                  {
+                      "sha256":  "1f95a10c39f80f268223fd3443cffcb4020b6d28d392de767046cc9181e344a9",
+                      "asset":  "/kids/media/expansion/story-snack-v1-2.wav",
+                      "bytes":  137166
+                  },
+                  {
+                      "sha256":  "ea3fdc032e3dccf716cfc5933a203df4f93a68a3c49dcba1cf1bb1bbb8105c6c",
+                      "asset":  "/kids/media/expansion/story-snack-v1-3.wav",
+                      "bytes":  146648
+                  },
+                  {
+                      "sha256":  "5a4820b8064a12b8ad334efb260951dd6eb5ec53d60c879937ea58f6a2f3cb27",
+                      "asset":  "/kids/media/expansion/story-snack-v1-4.wav",
+                      "bytes":  147530
+                  },
+                  {
+                      "sha256":  "38934823e5461d3c4ddedaa49378c4e887a6b30c4a4585e8706ea439213dc75e",
+                      "asset":  "/kids/media/expansion/sun.wav",
+                      "bytes":  73666
+                  },
+                  {
+                      "sha256":  "29f64b7775c9808922cd607e1d6eabcd390a0d9143716c09ce37ffdd0b9d9f27",
+                      "asset":  "/kids/media/expansion/ten.wav",
+                      "bytes":  70800
+                  },
+                  {
+                      "sha256":  "eda47a6d0bf49a63e45507be4138d5f6acdc9825222df1a12aa35e9e252ee842",
+                      "asset":  "/kids/media/expansion/three.wav",
+                      "bytes":  69256
+                  },
+                  {
+                      "sha256":  "86cddb17f2c2bbcd4110142c8880e1e61077276e62bcf9d732e3faa4e9f39135",
+                      "asset":  "/kids/media/expansion/tree.wav",
+                      "bytes":  66610
+                  },
+                  {
+                      "sha256":  "6805303c76eba68cac9abb3d4f1f91552d0ce0c20498339ca5c7ed870e6af5cb",
+                      "asset":  "/kids/media/expansion/two.wav",
+                      "bytes":  61980
+                  },
+                  {
+                      "sha256":  "853bdfd76bbe3ca9d7329b32b22751cbc53398f06868d2d98c9160a3b3257a92",
+                      "asset":  "/kids/media/expansion/up.wav",
+                      "bytes":  64186
+                  },
+                  {
+                      "sha256":  "0a89dc4227a6acbca12ac4a8a86374030df84644c19e7a6539d5416418bcc18f",
+                      "asset":  "/kids/media/expansion/water.wav",
+                      "bytes":  70136
+                  },
+                  {
+                      "sha256":  "202720a65e0a06f9ef7e84293542a329210d15e26c61f1a84388fa897a78812b",
+                      "asset":  "/kids/media/expansion/white.wav",
+                      "bytes":  69256
+                  },
+                  {
+                      "sha256":  "68550d4d7b003537a7fcd15a3d76e8b5c233714978effad7ab27d026c5088177",
+                      "asset":  "/kids/media/expansion/yellow.wav",
+                      "bytes":  71240
+                  }
+              ]
+}

@@ -24,6 +24,12 @@ type LevelValue = 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | null
  * "지문이 샐 수 없다" 의 구조적 근거다.
  */
 export type PublicEvent =
+  | { name: 'course_viewed'; props: { surface: 'map' | 'growth'; enrolled: boolean } }
+  | { name: 'course_action'; props: { surface: 'map' | 'growth'; action: 'unit' | 'evidence' | 'continue' | 'catalog' } }
+  | { name: 'course_viewed'; props: { enrolled: boolean; priority: 'plan' | 'course' | 'unavailable' } }
+  | { name: 'course_action'; props: { action: 'register' | 'open' | 'next' | 'pause' | 'skip'; budget: 20 | 40 | 60 } }
+  | { name: 'kids_viewed'; props: { surface: 'home' | 'course' | 'complete' | 'offline' } }
+  | { name: 'kids_action'; props: { action: 'start' | 'resume' | 'listen' | 'answer' | 'advance' | 'exit' | 'adult_open' | 'profile_preview' | 'complete' | 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit' | 'device_open' | 'device_sound' | 'device_record' | 'device_replay' | 'device_install' | 'space_open' | 'map_open' | 'assessment_open' | 'guardian_schedule' | 'guardian_preview' | 'guardian_accessibility' | 'guardian_notifications' | 'guardian_worksheets' | 'guardian_export' | 'magazine_open' | 'magazine_select' | 'chant_select' | 'story_select' | 'free_choice_open' | 'free_choice_select' | 'challenge_open' | 'challenge_complete' | 'read_aloud_open' | 'read_aloud_replay' | 'offline_prepare' | 'offline_unlock' | 'offline_sync' | 'guardian_account' | 'friends_open' | 'review_listen' | 'once_more' | 'word_find_open' | 'chant_sing' | 'letter_play_open'; activity: 'none' | 'listen' | 'trace' | 'initial' | 'repeat' | 'book' | 'listen-order' | 'listen-color' | 'listen-find' | 'sound-compare' | 'listen-move' | 'picture-card' | 'picture-match' | 'word-find' | 'word-bingo' | 'chant' | 'final' | 'case-match' | 'missing-letter' | 'letter-tiles' | 'spell-pick' | 'sentence-picture' | 'rhyme-match' | 'read-pick' | 'scene-order' | 'sentence-blank' | 'odd-one-out' | 'word-change' | 'sentence-build' | 'read-match' | 'word-sort' | 'sight-pop' | 'initial-sort' | 'learned-listen' | 'learned-read' | 'learned-say' | 'minimal-pair' } }
   | { name: 'csat_summary_opened'; props: { evidence_count: number; conditions_count: number } }
   | { name: 'csat_summary_explored'; props: { action: 'stage' | 'evidence' | 'condition'; index: number } }
   /** `/fit` 진입 — 퍼널의 분모 */
@@ -713,6 +719,7 @@ export type PublicEvent =
         group: 'main' | 'app'
         /** 목록에 있는 화면인가 — `'other'` 비율이 오르면 레지스트리가 낡은 것이다 */
         known: boolean
+        adminInteraction?: 'save' | 'assemble' | 'review' | 'preview' | 'publish' | 'withdraw' | 'media_requests' | 'age_band' | 'story_request' | 'story_intake' | 'shelf_search' | 'shelf_measure' | 'check_edition' | 'submit_edition' | 'edition_review' | 'bundle_book' | 'check_bundle' | 'save_bundle' | 'submit_bundle' | 'bundle_review'
       }
     }
 
@@ -825,6 +832,10 @@ export function trialLinkPropsValid(name: string, props: unknown): boolean | nul
  *    Record 로 적으면 이름을 하나라도 빠뜨렸을 때 **타입 검사가 막는다.**
  */
 const EVENT_REGISTRY: Record<PublicEventName, true> = {
+  kids_viewed: true,
+  course_viewed: true,
+  course_action: true,
+  kids_action: true,
   csat_summary_opened: true,
   csat_summary_explored: true,
   fit_viewed: true,
@@ -970,6 +981,7 @@ export function resolvedDecile(resolvedShare: number): number {
  */
 export function isSafeProps(props: unknown): boolean {
   if (props === null || typeof props !== 'object' || Array.isArray(props)) return false
+  if ('adminInteraction' in props && !['save', 'assemble', 'review', 'preview', 'publish', 'withdraw', 'media_requests', 'age_band', 'story_request', 'story_intake', 'shelf_search', 'shelf_measure', 'check_edition', 'submit_edition', 'edition_review', 'bundle_book', 'check_bundle', 'save_bundle', 'submit_bundle', 'bundle_review'].includes(String((props as Record<string, unknown>).adminInteraction))) return false
 
   // ⚠️ 예전에는 `Object.values` 만 봤다 — **키 이름과 개수는 아무도 안 봤다.**
   //    그래서 4MB 짜리 키 하나를 실어 보내면 값 검사를 통과하고 그대로 jsonb 에 저장됐다.
@@ -991,4 +1003,17 @@ export function isSafeProps(props: unknown): boolean {
     return false
   }
   return true
+}
+
+/** Kids/Course events never accept names, profile ids, transcripts or arbitrary strings. */
+export function kidsPropsValid(name: string, props: unknown): boolean | null {
+  if (name !== 'kids_viewed' && name !== 'kids_action' && name !== 'course_viewed' && name !== 'course_action') return null
+  if (!props || typeof props !== 'object' || Array.isArray(props)) return false
+  const values = props as Record<string, unknown>
+  if (name === 'course_viewed' && 'surface' in values) return Object.keys(values).length === 2 && ['map', 'growth'].includes(String(values.surface)) && typeof values.enrolled === 'boolean'
+  if (name === 'course_action' && 'surface' in values) return Object.keys(values).length === 2 && ['map', 'growth'].includes(String(values.surface)) && ['unit', 'evidence', 'continue', 'catalog'].includes(String(values.action))
+  if (name === 'course_viewed') return Object.keys(values).length === 2 && typeof values.enrolled === 'boolean' && typeof values.priority === 'string' && ['plan', 'course', 'unavailable'].includes(values.priority)
+  if (name === 'course_action') return Object.keys(values).length === 2 && typeof values.action === 'string' && ['register', 'open', 'next', 'pause', 'skip'].includes(values.action) && typeof values.budget === 'number' && [20, 40, 60].includes(values.budget)
+  if (name === 'kids_viewed') return Object.keys(values).length === 1 && ['home', 'course', 'complete', 'offline'].includes(String(values.surface))
+  return Object.keys(values).length === 2 && ['start', 'resume', 'listen', 'answer', 'advance', 'exit', 'adult_open', 'profile_preview', 'complete', 'room_open', 'room_buy', 'room_equip', 'guardian_report', 'guardian_limit', 'device_open', 'device_sound', 'device_record', 'device_replay', 'device_install', 'space_open', 'map_open', 'assessment_open', 'guardian_schedule', 'guardian_preview', 'guardian_accessibility', 'guardian_notifications', 'guardian_worksheets', 'guardian_export', 'magazine_open', 'magazine_select', 'chant_select', 'story_select', 'free_choice_open', 'free_choice_select', 'challenge_open', 'challenge_complete', 'read_aloud_open', 'read_aloud_replay', 'offline_prepare', 'offline_unlock', 'offline_sync', 'guardian_account', 'friends_open', 'review_listen', 'once_more', 'word_find_open', 'chant_sing', 'letter_play_open'].includes(String(values.action)) && ['none', 'listen', 'trace', 'initial', 'repeat', 'book', 'listen-order', 'listen-color', 'listen-find', 'sound-compare', 'listen-move', 'picture-card', 'picture-match', 'word-find', 'word-bingo', 'chant', 'final', 'case-match', 'missing-letter', 'letter-tiles', 'spell-pick', 'sentence-picture', 'rhyme-match', 'read-pick', 'scene-order', 'sentence-blank', 'odd-one-out', 'word-change', 'sentence-build', 'read-match', 'word-sort', 'sight-pop', 'initial-sort', 'learned-listen', 'learned-read', 'learned-say', 'minimal-pair'].includes(String(values.activity))
 }

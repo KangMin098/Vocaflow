@@ -54,7 +54,7 @@ export function SectionHead({ kicker, title, byline, desktopTitle, desktopByline
   align?: 'left' | 'center'
 }) {
   const center = align === 'center'
-  const scene = kicker === 'Read today' ? 'library' : kicker === 'Why Vocaflow?' ? 'vault' : 'journey'
+  const scene = kicker === 'Read today' ? 'library' : kicker === 'Why everyEn?' ? 'vault' : 'journey'
   return (
     <header className={`hub-reference__section-head ${center ? 'mx-auto max-w-[44rem] text-center' : 'max-w-[52rem]'}`}>
       <div>
@@ -107,7 +107,7 @@ function FrameRail({ model, facts }: { model: WayfinderModel | null; facts: HubP
     { href: '/arcade', label: '아케이드', count: null, icon: Gamepad2 },
   ]
   return (
-    <nav aria-label="Vocaflow 둘러보기" className="hidden flex-col gap-1 border-r border-[var(--bd)] bg-[color-mix(in_srgb,var(--tint-lavender)_70%,var(--bg))] p-3 md:flex">
+    <nav aria-label="everyEn 둘러보기" className="hidden flex-col gap-1 border-r border-[var(--bd)] bg-[color-mix(in_srgb,var(--tint-lavender)_70%,var(--bg))] p-3 md:flex">
       {model && model.steps.length > 0 && (
         <>
           <div className="flex items-center justify-between px-2 pb-1 pt-1">

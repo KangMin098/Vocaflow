@@ -8,6 +8,9 @@ import Link from 'next/link'
 
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
+import { PlayCurriculumSupply } from '@/components/admin/PlayCurriculumSupply'
+import { loadAdminPlayPipeline } from '@/lib/admin/play-pipeline'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { parseBand, BAND_LABEL } from '@/lib/admin/users-list-math'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { bandById, isTypical } from '@/lib/curriculum/bands'
@@ -16,7 +19,7 @@ import { ASSET_LABEL, mostLacking, READINESS_LABEL, SUPPLY_ASSETS } from '@/lib/
 import { AUDIENCE_BANDS } from '@/lib/learner/audience'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export const metadata = { title: '커리큘럼 공급 지도 — Vocaflow Admin' }
+export const metadata = { title: '커리큘럼 공급 지도 — everyEn Admin' }
 export const dynamic = 'force-dynamic'
 
 const CHIP =
@@ -33,7 +36,8 @@ export default async function AdminCurriculumPage({
   await requireAdmin('/admin/curriculum')
   const band = parseBand(searchParams?.band)
   const def = bandById(band)
-  const data = await loadCurriculum(createAdminClient())
+  const client = createAdminClient()
+  const [data, play] = await Promise.all([loadCurriculum(client), loadAdminPlayPipeline(client as unknown as SupabaseClient)])
   const rungs = def ? data.rungs.filter((r) => r.level >= def.min && r.level <= def.max) : data.rungs
   const lacking = mostLacking(rungs, 3)
 
@@ -41,6 +45,7 @@ export default async function AdminCurriculumPage({
     <>
       <AdminPageHeader icon={MapIcon} title="공급 지도" description="칸별 발행 수 / 후보 수 · 준비 상태(문턱은 curriculum_rungs.readiness_thresholds, 없으면 기본 10·30·5)" />
       <AdminScreenHelp screen="curriculum" className="-mt-3 mb-6" />
+      <PlayCurriculumSupply data={play} vLevels={def ? Array.from({ length: def.max - def.min + 1 }, (_, i) => def.min + i) : undefined} />
 
       <nav aria-label="구간 필터" className="mb-6 flex flex-wrap gap-2">
         {[null, ...AUDIENCE_BANDS].map((b) => {

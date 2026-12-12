@@ -1,0 +1,40 @@
+{
+  "unitId": "colors",
+  "unitRevision": "unit-1dcdba3b5073a7fde549449e",
+  "artifactRevision": "s1-r2",
+  "specSha256": "7a64f3c3fd944cc66d9b5648b60706388cf002755bb30df9ff07c8eeacd2245c",
+  "htmlSha256": "c5e29f24733ce35ac266eca223b645e06a49f4af085e1e200c4c6588dffea97c",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/colors-s1-r2.html",
+  "parentGuide": "첫 장은 red, blue의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: red–빨강, blue–파랑, yellow–노랑. 안내: 좋아하는 것을 그리고 빨강으로 꾸며 봐요. / 파랑이 떠오르는 것을 그리거나 칠해 봐요. / 노랑으로 꾸미고 싶은 것을 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "colors",
+    "unitRevision": "unit-1dcdba3b5073a7fde549449e",
+    "artifactRevision": "s1-r2",
+    "title": "색깔 정원 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "red",
+      "blue",
+      "yellow"
+    ],
+    "traceWords": [
+      "red",
+      "blue"
+    ],
+    "matchWords": [],
+    "labels": {
+      "red": "빨강",
+      "blue": "파랑",
+      "yellow": "노랑"
+    },
+    "createPrompts": [
+      "좋아하는 것을 그리고 빨강으로 꾸며 봐요.",
+      "파랑이 떠오르는 것을 그리거나 칠해 봐요.",
+      "노랑으로 꾸미고 싶은 것을 그려 봐요."
+    ]
+  },
+  "review": null
+}

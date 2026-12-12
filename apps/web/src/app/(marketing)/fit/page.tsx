@@ -26,7 +26,7 @@ import { absoluteUrl } from '@/lib/seo/site'
 
 import { SHARE_PARAM, SHARE_PATH, decodeProfile } from '@/lib/textfit/share'
 
-const BASE_TITLE = '지문 난이도 진단 · Vocaflow'
+const BASE_TITLE = '지문 난이도 진단 · everyEn'
 const BASE_DESC =
   '영어 지문을 붙여넣으면 중1부터 학술 원서까지 학년별 어휘 커버리지 추정을 바로 보여드립니다. 로그인 없이, 저장하지 않고.'
 

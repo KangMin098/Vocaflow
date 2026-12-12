@@ -1,0 +1,178 @@
+// apps/web/src/lib/play-content/growth.ts
+// 「나의 영어 나무」: 듣기·말하기·읽기·쓰기 네 가지가 나날이 자라는 것을 아이의 실제 기록으로만 보여 준다.
+// 원칙(설계서 PLAY_GROWTH_DESIGN.md):
+// - 매일 보이는 수치는 「실제로 한 학습량」(들은·말한·읽은·쓴 횟수)이다. 능력 점수를 매일 올려 보이지 않는다.
+// - 능력 변화는 주 단위로만: 듣기 첫 시도 정답률(이번 주 vs 지난 주), 기억하는 낱말 수.
+// - 비교는 아이 자신과만(다른 아이·미국 기준표와 비교하지 않는다).
+// - 낱말 사다리 기준은 2022 개정 초등 영어 교육과정 권장 어휘(3–4학년 300 · 초등 누계 600).
+
+export type Skill = 'listen' | 'speak' | 'read' | 'write'
+export const SKILLS: readonly Skill[] = ['listen', 'speak', 'read', 'write']
+
+/** 활동 틀 → 주로 키우는 기능. 목록에 없는 틀은 세지 않는다(모르는 것을 추측하지 않는다). */
+export const SKILL_OF: Readonly<Record<string, Skill>> = {
+  listen: 'listen', 'listen-find': 'listen', 'listen-color': 'listen', 'sound-compare': 'listen', 'rhyme-match': 'listen', initial: 'listen', 'odd-one-out': 'listen', 'picture-card': 'listen',
+  repeat: 'speak', chant: 'speak',
+  book: 'read', 'read-match': 'read', 'read-pick': 'read', 'sight-pop': 'read', 'sentence-picture': 'read', 'sentence-blank': 'read', 'scene-order': 'read', 'word-sort': 'read', 'case-match': 'read',
+  trace: 'write', 'letter-tiles': 'write', 'missing-letter': 'write', 'spell-pick': 'write', 'word-change': 'write', 'sentence-build': 'write', shape: 'write',
+}
+
+/** 낱말 사다리: 교육과정 권장 어휘 기준의 이정표. 600 = 초등 누계 권장 어휘. */
+export const WORD_MILESTONES = [10, 30, 60, 100, 150, 200, 300, 450, 600] as const
+
+export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date }
+export interface GrowthMemory { retrievability: number; reviews: number }
+
+export interface SkillGrowth { total: number; today: number; week: number }
+export interface PlayGrowth {
+  skills: Record<Skill, SkillGrowth>
+  /** 기억하는 낱말: 두 번 넘게 만나 지금 떠올릴 가능성 90% 이상(FSRS). 만난 낱말과 따로 센다. */
+  words: { known: number; met: number; next: number; previous: number }
+  /** 듣기 첫 시도 정답률(도움 없이 한 번에) — 이번 주와 지난 주. 응답이 5개 미만이면 null(재지 않는다). */
+  listening: { week: number | null; lastWeek: number | null }
+  /** 학습한 날(이번 주 월~일 중). 연속 일수가 아니다 — 끊겨도 잃지 않는다. */
+  daysThisWeek: number
+  /** 최근 4주 추이(오래된 주 → 이번 주): 기능별 활동 수와 듣기 첫 시도 정답률(5개 미만 null). */
+  weeks?: GrowthWeek[]
+  /** 지금까지 논 날의 누적 수(연속 아님 — 쉬어도 줄지 않는다) */
+  playDays?: number
+}
+export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null }
+
+const DAY = 86400000
+const KNOWN_RETRIEVABILITY = 0.9
+export const TREND_WEEKS = 4
+
+/** 날짜 칸(한국 시간 기준 하루). */
+export function seoulDay(at: Date): number { return Math.floor((at.getTime() + 9 * 3600000) / DAY) }
+
+export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readonly GrowthMemory[], now: Date): PlayGrowth {
+  const today = seoulDay(now)
+  // 이번 주 = 한국 시간 월요일부터. (seoulDay 0 = 1970-01-01 목요일 → +3 하면 월요일 기준 요일)
+  const weekStart = today - ((today + 3) % 7)
+  const skills = Object.fromEntries(SKILLS.map(skill => [skill, { total: 0, today: 0, week: 0 }])) as Record<Skill, SkillGrowth>
+  const days = new Set<number>()
+  const allDays = new Set<number>()
+  const listenTries = { week: [0, 0], lastWeek: [0, 0] }
+  const weeks = Array.from({ length: TREND_WEEKS }, (_, i) => ({ start: weekStart - 7 * (TREND_WEEKS - 1 - i), skills: { listen: 0, speak: 0, read: 0, write: 0 } as Record<Skill, number>, tries: [0, 0] }))
+  for (const receipt of receipts) {
+    const day = seoulDay(receipt.at)
+    if (day > today) continue
+    const skill = SKILL_OF[receipt.kind]
+    if (!skill) continue
+    const growth = skills[skill]
+    growth.total++
+    if (day === today) growth.today++
+    allDays.add(day)
+    if (day >= weekStart) { growth.week++; days.add(day) }
+    const bucketWeek = weeks.find(item => day >= item.start && day < item.start + 7)
+    if (bucketWeek) { bucketWeek.skills[skill]++; if (skill === 'listen' && receipt.correct !== null) { bucketWeek.tries[1]++; if (receipt.correct && !receipt.assisted) bucketWeek.tries[0]++ } }
+    if (skill === 'listen' && receipt.correct !== null) {
+      const bucket = day >= weekStart ? listenTries.week : day >= weekStart - 7 ? listenTries.lastWeek : null
+      if (bucket) { bucket[1]++; if (receipt.correct && !receipt.assisted) bucket[0]++ }
+    }
+  }
+  const known = memory.filter(item => item.reviews >= 2 && item.retrievability >= KNOWN_RETRIEVABILITY).length
+  const next = WORD_MILESTONES.find(mark => mark > known) ?? WORD_MILESTONES[WORD_MILESTONES.length - 1]
+  const previous = [...WORD_MILESTONES].reverse().find(mark => mark <= known) ?? 0
+  const rate = ([right, all]: number[]) => (all >= 5 ? Math.round((right / all) * 100) : null)
+  return {
+    skills,
+    words: { known, met: memory.length, next, previous },
+    listening: { week: rate(listenTries.week), lastWeek: rate(listenTries.lastWeek) },
+    daysThisWeek: days.size,
+    weeks: weeks.map(item => ({ start: item.start, skills: item.skills, listening: rate(item.tries) })),
+    playDays: allDays.size,
+  }
+}
+
+/** 한 코스(오늘 마친 판)가 키운 기능별 활동 수 — 완료 화면 「오늘 자란 것」. 매핑 없는 틀은 세지 않는다. */
+export function courseGrowth(kinds: readonly string[]): Record<Skill, number> {
+  const counts = { listen: 0, speak: 0, read: 0, write: 0 } as Record<Skill, number>
+  for (const kind of kinds) { const skill = SKILL_OF[kind]; if (skill) counts[skill]++ }
+  return counts
+}
+
+/** 「그때 vs 지금」: 기기에 보관한 목소리 중 가장 오래된 것과 가장 최근 것. 7일 넘게 떨어져 있어야 비교한다. */
+export function thenAndNow<T extends { createdAt: number }>(clips: readonly T[]): { then: T; now: T; days: number } | null {
+  if (clips.length < 2) return null
+  const sorted = [...clips].sort((a, b) => a.createdAt - b.createdAt)
+  const then = sorted[0], now = sorted[sorted.length - 1]
+  const days = Math.floor((now.createdAt - then.createdAt) / DAY)
+  return days >= 7 ? { then, now, days } : null
+}
+
+/**
+ * 기능별 성장 단계(씨앗 → 열매). 레벨 시험이 아니라 「얼마나 해 봤고, 듣기는 한 번에 맞히는가」의 기록 단계다.
+ * 단계 기술은 2022 개정 초등 3–4학년 성취기준의 흐름(소리·낱말 → 어구 → 쉬운 문장)을 따른다(PLAY_GROWTH_DESIGN §9).
+ */
+export const STAGE_NAMES = ['씨앗', '새싹', '줄기', '꽃', '열매'] as const
+export const STAGE_AT = [0, 10, 40, 100, 200] as const
+/** 듣기 4단계(꽃) 이상은 이번 주 첫 시도 정답률이 이 값 이상일 때만 — 횟수만으로 듣기 실력을 올리지 않는다. */
+export const LISTEN_STAGE_GATE = 70
+
+export interface SkillStage { stage: number; name: (typeof STAGE_NAMES)[number]; next: number | null; gated: boolean }
+
+export function skillStage(skill: Skill, growth: PlayGrowth): SkillStage {
+  const total = growth.skills[skill].total
+  let stage = STAGE_AT.filter(at => total >= at).length // 1..5
+  let gated = false
+  if (skill === 'listen' && stage >= 4) {
+    const rate = growth.listening.week ?? growth.listening.lastWeek
+    if (rate === null || rate < LISTEN_STAGE_GATE) { stage = 3; gated = true }
+  }
+  return { stage, name: STAGE_NAMES[stage - 1], next: stage < STAGE_AT.length ? STAGE_AT[stage] : null, gated }
+}
+
+/** 주간 목표: 일주일에 3일(쉬는 날 4일 허용 — 매일 강요하지 않는다). */
+export const WEEKLY_DAY_GOAL = 3
+
+/**
+ * 이번 주 키울 가지: 이번 주 활동이 가장 적은 기능(같으면 듣기→말하기→읽기→쓰기 순).
+ * 모든 가지가 고르게 자랐으면(최소가 최대의 절반 이상이고 3번 이상) null — 제안하지 않는다.
+ */
+export function nextSkillToGrow(growth: PlayGrowth): Skill | null {
+  const counts = SKILLS.map(skill => growth.skills[skill].week)
+  const min = Math.min(...counts), max = Math.max(...counts)
+  if (min >= 3 && min * 2 >= max) return null
+  return SKILLS[counts.indexOf(min)]
+}
+
+/** 축하할 오름: 이전에 본 단계·낱말 이정표보다 지금이 높아진 것. 처음 보는 아이(seen 없음)는 축하하지 않고 기준만 잡는다. */
+export interface GrowthMarks { stages: Record<Skill, number>; words: number }
+export function growthMarks(growth: PlayGrowth): GrowthMarks {
+  return { stages: Object.fromEntries(SKILLS.map(skill => [skill, skillStage(skill, growth).stage])) as Record<Skill, number>, words: growth.words.previous }
+}
+export function growthCelebrations(seen: GrowthMarks | null, now: GrowthMarks): { skills: Skill[]; words: number | null } {
+  if (!seen) return { skills: [], words: null }
+  return { skills: SKILLS.filter(skill => now.stages[skill] > (seen.stages[skill] ?? 0)), words: now.words > seen.words ? now.words : null }
+}
+
+/**
+ * 나무 다음 단계 게이지. 나무 단계 = 네 가지 단계 평균(내림)이므로 횟수가 다 차도 듣기 정답률 문턱에 막히면 자라지 않는다.
+ * 그때는 100%·「0번 더」 대신 실제로 남은 조건(듣기 첫 시도 정답률)을 돌려준다 — 게이지는 99%에서 멈춘다.
+ */
+export interface TreeNext { stage: number; nextAt: number | null; percent: number; toGo: number; listenGate: { need: number; rate: number | null } | null }
+export function treeNext(growth: PlayGrowth): TreeNext {
+  const sum = SKILLS.reduce((total, skill) => total + skillStage(skill, growth).stage, 0)
+  const stage = Math.max(1, Math.min(STAGE_NAMES.length, Math.floor(sum / SKILLS.length)))
+  const nextAt = stage < STAGE_AT.length ? STAGE_AT[stage] : null
+  if (nextAt === null) return { stage, nextAt, percent: 100, toGo: 0, listenGate: null }
+  const toGo = SKILLS.reduce((total, skill) => total + Math.max(0, nextAt - growth.skills[skill].total), 0)
+  let percent = Math.round((SKILLS.reduce((total, skill) => total + Math.min(1, growth.skills[skill].total / nextAt), 0) / SKILLS.length) * 100)
+  // 다음 나무 단계가 「꽃」(4) 이상이고 듣기 가지가 문턱에 막혀 있으면 횟수만으로는 못 자란다
+  const listen = skillStage('listen', growth)
+  const blocked = stage + 1 >= 4 && listen.gated && listen.stage <= stage
+  const listenGate = blocked ? { need: LISTEN_STAGE_GATE, rate: growth.listening.week ?? growth.listening.lastWeek } : null
+  if (listenGate) percent = Math.min(percent, 99)
+  else if (toGo > 0) percent = Math.min(percent, 99)
+  return { stage, nextAt, percent, toGo, listenGate }
+}
+
+/** 「어제보다 기억 낱말 +N」: 기기에 둔 {day, known, base}로 오늘의 기준(어제까지 마지막으로 본 수)을 잡는다. 기준이 없으면 null. */
+export interface WordsSeen { day: number; known: number; base: number | null }
+export function wordsSinceYesterday(seen: WordsSeen | null, known: number, today: number): { next: WordsSeen; gain: number | null } {
+  if (!seen || !Number.isFinite(seen.day) || !Number.isFinite(seen.known)) return { next: { day: today, known, base: null }, gain: null }
+  const base = seen.day < today ? seen.known : seen.base
+  return { next: { day: today, known, base }, gain: base === null ? null : known - base }
+}

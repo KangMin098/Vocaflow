@@ -1,0 +1,56 @@
+// apps/web/src/app/kids/_data/home.ts
+// Play 홈 스냅샷: 화면에 필요한 데이터만(함수 없음) 모은다. 웹 페이지와 패드 앱 API(/api/play/v1/home)가 같은 함수를 쓴다.
+import type { PlayHomeData } from '@/lib/play-port/home'
+import { activityWords } from '@/components/kids/contracts'
+import { projectGuardianPreview } from '@/lib/play-content/guardian-preview'
+import { loadKidsCourse, loadKidsCourses } from './load-course'
+import { loadKidsAccount } from './profiles'
+import { loadKidsProgress } from '../actions'
+import { kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
+import { kidsRewardsEnabled, loadKidsRewards } from './rewards-server'
+import { loadKidsLibrary } from './library'
+import { playBundlesEnabled, loadPlayCatalog } from './bundle-server'
+import { loadPlayExpansion } from './expansion-actions'
+import { loadPlayLearningSchedule } from './learning-schedule-server'
+import { loadPlayWorksheets } from './worksheets-server'
+import { projectPlayMagazine } from './magazine'
+import { loadPublishedPlayStories } from './published-stories'
+import { loadPlayOriginalBooks } from './original-books'
+import { loadPlayGrowth, loadPlayReview } from './word-memory-server'
+
+export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
+  const account = await loadKidsAccount()
+  const base = { profiles: account.profiles, selectedProfileId: account.selectedId, signedIn: account.signedIn }
+  if (!kidsCurriculumEnabled()) {
+    const availability = await loadKidsCourse('sun-moon-v0-01')
+    const initialProgress = availability.course && account.selectedId ? await loadKidsProgress(account.selectedId, availability.course.id, availability.course.revision) : undefined
+    return { mode: 'legacy', ...base, availability, initialProgress }
+  }
+  const curriculum = account.selectedId ? await loadKidsCurriculum(account.selectedId) : undefined
+  const availability = curriculum?.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(curriculum?.courseId ?? undefined, curriculum?.courseRevision)
+  const child = account.selectedId
+  const books = curriculum && child ? await loadKidsLibrary(curriculum) : []
+  const expansionState = playBundlesEnabled() && child ? await loadPlayExpansion(child) : null
+  const publicCatalog = expansionState?.available ? await loadPlayCatalog() : null
+  const previewCourses = publicCatalog ? await loadKidsCourses(publicCatalog.courses.map(course => course.id)) : []
+  const magazineWords = Array.from(new Map(books.flatMap(book => activityWords(book.activity)).map(word => [word.word, word])).values())
+  const worksheets = child && expansionState?.available ? await loadPlayWorksheets(child) : undefined
+  const stories = child && expansionState?.available ? await loadPublishedPlayStories(child) : []
+  const review = child && expansionState?.available ? await loadPlayReview(child, now) : undefined
+  const expansion = child && expansionState?.available && publicCatalog ? {
+    childId: child, state: expansionState, islands: [...publicCatalog.islands], units: [...publicCatalog.units],
+    words: magazineWords, stories, practiceCourses: previewCourses, reviewWeek: review?.week ?? [],
+    magazine: projectPlayMagazine(books, magazineWords, worksheets, now, stories),
+    completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
+    currentUnitId: curriculum?.unitId ?? null,
+    curriculumPreview: previewCourses.length ? projectGuardianPreview({ ...publicCatalog, courses: previewCourses }) : [],
+    learningSchedule: await loadPlayLearningSchedule(child), worksheets,
+  } : undefined
+  const originals = child ? await loadPlayOriginalBooks() : []
+  const rewardsEnabled = kidsRewardsEnabled() && !!child
+  return {
+    mode: 'curriculum', ...base, availability, curriculum, books, originals, expansion, review, rewardsEnabled,
+    growth: child ? await loadPlayGrowth(child, now) : null,
+    rewards: rewardsEnabled && child ? await loadKidsRewards(child) : undefined,
+  }
+}

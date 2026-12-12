@@ -1,0 +1,40 @@
+{
+  "unitId": "body-friends",
+  "unitRevision": "unit-2285831b74760ec2b73dcd94",
+  "artifactRevision": "s1-r2",
+  "specSha256": "908a69975d6a986def705b70feef928223189061ceda0da7c868ce19cdf95a5c",
+  "htmlSha256": "1f05c47218f74bd390bfd5c3b20a94fac46c0db263550ef37cdd965c4e7a221b",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/body-friends-s1-r2.html",
+  "parentGuide": "첫 장은 hand, foot의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hand–손, foot–발, ear–귀. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "body-friends",
+    "unitRevision": "unit-2285831b74760ec2b73dcd94",
+    "artifactRevision": "s1-r2",
+    "title": "내 몸 친구 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "hand",
+      "foot",
+      "ear"
+    ],
+    "traceWords": [
+      "hand",
+      "foot"
+    ],
+    "matchWords": [
+      "foot",
+      "ear",
+      "hand"
+    ],
+    "labels": {
+      "hand": "손",
+      "foot": "발",
+      "ear": "귀"
+    },
+    "createPrompts": []
+  },
+  "review": null
+}

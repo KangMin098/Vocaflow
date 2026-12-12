@@ -1,0 +1,3487 @@
+{
+  "priorBundle": {
+    "id": "sound-island-launch",
+    "revision": "2",
+    "sha256": "f6c2a88fcf70f32b29b53619aff5d9696902941a8bc761383d26db3f278100fc"
+  },
+  "nextBundle": {
+    "id": "sound-island-launch",
+    "revision": "3",
+    "sha256": "d81bc404bb7da626d985a7f901c61c41193b5d02410f70179dc08e84fac231ab"
+  },
+  "oldColophon": {
+    "playWorksheet": {
+      "schemaVersion": 1,
+      "units": [
+        {
+          "unitId": "sky-things",
+          "unitRevision": "unit-e76732c949f46c6183d99751",
+          "artifactRevision": "r2",
+          "specSha256": "ef52713ebcb648afab501baa272ec3af46b007d271f01bc6c3c3f330a6a6ae5a",
+          "htmlSha256": "2f47c4998d6898b3b1d625a6aa9fdab64797290670d1e73ac6387264ab829d62",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/sky-things-r2.html",
+          "parentGuide": "첫 장은 해와 달의 그림을 함께 보고 sun, moon을 말한 뒤 점선을 천천히 따라 씁니다. 둘째 장은 왼쪽 낱말과 오른쪽 그림을 선으로 잇고 그림을 색칠합니다. 정답은 sun–해, moon–달, star–별입니다. 따라 쓰기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 1,
+            "unitId": "sky-things",
+            "unitRevision": "unit-e76732c949f46c6183d99751",
+            "artifactRevision": "r2",
+            "title": "하늘 친구와 손으로 놀아요",
+            "vLevel": 0,
+            "words": [
+              "sun",
+              "moon",
+              "star"
+            ],
+            "traceWords": [
+              "sun",
+              "moon"
+            ],
+            "matchWords": [
+              "star",
+              "sun",
+              "moon"
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root/play_expansion_factory",
+            "reviewerId": "/root",
+            "specSha256": "ef52713ebcb648afab501baa272ec3af46b007d271f01bc6c3c3f330a6a6ae5a",
+            "htmlSha256": "2f47c4998d6898b3b1d625a6aa9fdab64797290670d1e73ac6387264ab829d62",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "별도 제작 에이전트의 r2 명세와 실제 인쇄 결과를 직접 검토했다. sun은 햇살이 있는 원, moon은 초승달, star는 다섯 꼭짓점 별로 구분된다. 세 낱말은 개발 DB에서 V0 핵심·kid_safe=true이며 현재 sky-things 유닛의 낱말이다. 따라 쓰기 두 낱말과 각 두 번의 점선 모델이 모두 잘림 없이 보이고, 잇기는 각 낱말에 대응하는 그림이 정확히 하나다. Chromium 인쇄 PDF는 A4 두 쪽이며 pypdf로 페이지 수·크기를 확인하고 PDFium으로 두 쪽을 렌더해 한글·여백·쪽번호를 검토했다. r1의 잘린 moon과 안내문/쪽번호 간격 문제는 r2에서 해결됐다. 인쇄·색칠·따라 쓰기는 숙달로 산입하지 않는다는 보호자 안내를 확인했다. 이 판정은 독립 AI 내용·인쇄 검토이며 사람 검수·실물 프린터·어린이 사용성·교육 효과·DB 발행 승인은 아니다."
+          }
+        }
+      ]
+    }
+  },
+  "nextColophon": {
+    "playWorksheet": {
+      "schemaVersion": 1,
+      "units": [
+        {
+          "unitId": "sky-things",
+          "unitRevision": "unit-e76732c949f46c6183d99751",
+          "artifactRevision": "s1-r2",
+          "specSha256": "7a94937f3ee9d637a08c9ea6d86944a2997d9ab5730ca14dd6b43a13133ff689",
+          "htmlSha256": "f12e8987418baf9f7c6c084ed65efaf8d1b5ec0d8e0890101d48553bfb6f49fd",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/sky-things-s1-r2.html",
+          "parentGuide": "첫 장은 sun, moon의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: sun–해, moon–달, star–별. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "sky-things",
+            "unitRevision": "unit-e76732c949f46c6183d99751",
+            "artifactRevision": "s1-r2",
+            "title": "하늘과 내 물건 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "sun",
+              "moon",
+              "star"
+            ],
+            "traceWords": [
+              "sun",
+              "moon"
+            ],
+            "matchWords": [
+              "moon",
+              "star",
+              "sun"
+            ],
+            "labels": {
+              "sun": "해",
+              "moon": "달",
+              "star": "별"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽 이미지를 직접 확인했다. sun·moon은 각각 점선 두 번과 자유 줄이 있으며 해·달·별 선화가 서로 구별된다. 둘째 장 그림 순서가 달·별·해이므로 같은 높이의 낱말이 정답을 노출하지 않고 연결 답이 유일하다. 한글 지시·페이지 번호·여백·푸터에 잘림이 없다. 선택어는 원본 V0 유닛에 포함되며 2026-12-08 개발 DB 읽기 전용 word-safety 증거에서 core_v0와 kid_safe가 모두 참이다. 인쇄·따라 쓰기는 숙달 평가가 아니다. 본 기록은 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람 검수·실물 프린터·아동 연구를 뜻하지 않는다.",
+            "specSha256": "7a94937f3ee9d637a08c9ea6d86944a2997d9ab5730ca14dd6b43a13133ff689",
+            "htmlSha256": "f12e8987418baf9f7c6c084ed65efaf8d1b5ec0d8e0890101d48553bfb6f49fd"
+          }
+        },
+        {
+          "unitId": "colors",
+          "unitRevision": "unit-1dcdba3b5073a7fde549449e",
+          "artifactRevision": "s1-r2",
+          "specSha256": "7a64f3c3fd944cc66d9b5648b60706388cf002755bb30df9ff07c8eeacd2245c",
+          "htmlSha256": "c5e29f24733ce35ac266eca223b645e06a49f4af085e1e200c4c6588dffea97c",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/colors-s1-r2.html",
+          "parentGuide": "첫 장은 red, blue의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: red–빨강, blue–파랑, yellow–노랑. 안내: 좋아하는 것을 그리고 빨강으로 꾸며 봐요. / 파랑이 떠오르는 것을 그리거나 칠해 봐요. / 노랑으로 꾸미고 싶은 것을 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "colors",
+            "unitRevision": "unit-1dcdba3b5073a7fde549449e",
+            "artifactRevision": "s1-r2",
+            "title": "색깔 정원 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "red",
+              "blue",
+              "yellow"
+            ],
+            "traceWords": [
+              "red",
+              "blue"
+            ],
+            "matchWords": [],
+            "labels": {
+              "red": "빨강",
+              "blue": "파랑",
+              "yellow": "노랑"
+            },
+            "createPrompts": [
+              "좋아하는 것을 그리고 빨강으로 꾸며 봐요.",
+              "파랑이 떠오르는 것을 그리거나 칠해 봐요.",
+              "노랑으로 꾸미고 싶은 것을 그려 봐요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 red·blue의 점선 각각 두 번과 자유 줄, 빨강·파랑·노랑의 세 창작 칸을 확인했다. 흑백 선화를 색 정답으로 대신하지 않고 보호자가 색 뜻을 말하며 아이가 자유롭게 그리거나 칠하는 논리가 일치한다. unique_match는 해당 없음으로 검토했으며 잇기 정답이 없고 세 그림 자유 창작이고 정해진 그림 평가도 없다. 한글 지시와 마지막 창작 칸·푸터가 모두 여백 안에 보인다. 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거에서 세 낱말이 확인된다. AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+            "specSha256": "7a64f3c3fd944cc66d9b5648b60706388cf002755bb30df9ff07c8eeacd2245c",
+            "htmlSha256": "c5e29f24733ce35ac266eca223b645e06a49f4af085e1e200c4c6588dffea97c"
+          }
+        },
+        {
+          "unitId": "numbers",
+          "unitRevision": "unit-df7701d0072fd58a42f07dca",
+          "artifactRevision": "s1-r2",
+          "specSha256": "c82f1191282da53bd163c817243b258b25e12a3e6a5b3a94319f5f46ed63358b",
+          "htmlSha256": "93d4d2ff3398778ef4b5a21125991e0391c6541e2600a9cdbbf160fd1436334c",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/numbers-s1-r2.html",
+          "parentGuide": "첫 장은 one, two의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: one–하나, two–둘, three–셋. 안내: 좋아하는 것 하나를 그리고 함께 짚어 봐요. / 점이나 물건 둘을 그리고 함께 짚어 봐요. / 점이나 물건 셋을 그리고 함께 짚어 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "numbers",
+            "unitRevision": "unit-df7701d0072fd58a42f07dca",
+            "artifactRevision": "s1-r2",
+            "title": "하나부터 열까지 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "one",
+              "two",
+              "three"
+            ],
+            "traceWords": [
+              "one",
+              "two"
+            ],
+            "matchWords": [],
+            "labels": {
+              "one": "하나",
+              "two": "둘",
+              "three": "셋"
+            },
+            "createPrompts": [
+              "좋아하는 것 하나를 그리고 함께 짚어 봐요.",
+              "점이나 물건 둘을 그리고 함께 짚어 봐요.",
+              "점이나 물건 셋을 그리고 함께 짚어 봐요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 one·two 점선이 각각 두 번이고 자유 쓰기 줄이 따로 있음을 확인했다. 둘째 장은 하나·둘·셋을 직접 그리고 함께 짚는 세 칸이어서 수량 경험을 제공하며 고정된 사물 선화에 의미를 억지로 부여하지 않는다. unique_match는 잇기 정답이 없는 세 그림 자유 창작·무채점 활동이므로 해당 없음으로 검토했다. 한글 지시·세 번째 칸·페이지 번호가 잘리지 않았다. 세 낱말은 원본 V0 유닛 및 2026-12-08 읽기 전용 kid_safe 참 증거에 포함된다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증과 구별한다.",
+            "specSha256": "c82f1191282da53bd163c817243b258b25e12a3e6a5b3a94319f5f46ed63358b",
+            "htmlSha256": "93d4d2ff3398778ef4b5a21125991e0391c6541e2600a9cdbbf160fd1436334c"
+          }
+        },
+        {
+          "unitId": "animals",
+          "unitRevision": "unit-6d97ee97c39e03ba5f1e73a7",
+          "artifactRevision": "s1-r2",
+          "specSha256": "5142699d94b8de5bb2b0a8dd8fcb454ae92f388bcec94f7d3fa3bc1d140c1789",
+          "htmlSha256": "b0789716a71bf7158f28cb96211331db4284f90ca557ce28e95213771151c786",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/animals-s1-r2.html",
+          "parentGuide": "첫 장은 bear, bird의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bear–곰, bird–새, cat–고양이. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "animals",
+            "unitRevision": "unit-6d97ee97c39e03ba5f1e73a7",
+            "artifactRevision": "s1-r2",
+            "title": "동물 친구들 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "bear",
+              "bird",
+              "cat"
+            ],
+            "traceWords": [
+              "bear",
+              "bird"
+            ],
+            "matchWords": [
+              "bird",
+              "cat",
+              "bear"
+            ],
+            "labels": {
+              "bear": "곰",
+              "bird": "새",
+              "cat": "고양이"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 bear·bird 모델과 각 두 번의 점선·자유 줄을 보았다. 둥근 귀와 주둥이의 곰, 날개·부리의 새, 뾰족한 귀와 수염의 고양이가 구분되고 둘째 장 새·고양이·곰 순서는 왼쪽 낱말과 정렬되지 않아 연결 답이 유일하다. 한글 안내·그림 전체·푸터가 여백 안에 있다. bear·bird·cat은 원본 V0 유닛 단어이며 2026-12-08 읽기 전용 안전 자료에서 core_v0·kid_safe 참이다. 보호자 안내는 속도·완성도 평가와 숙달 산입을 배제한다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구를 대신했다고 주장하지 않는다.",
+            "specSha256": "5142699d94b8de5bb2b0a8dd8fcb454ae92f388bcec94f7d3fa3bc1d140c1789",
+            "htmlSha256": "b0789716a71bf7158f28cb96211331db4284f90ca557ce28e95213771151c786"
+          }
+        },
+        {
+          "unitId": "my-room",
+          "unitRevision": "unit-2991631a25d05ac2e998620b",
+          "artifactRevision": "s1-r2",
+          "specSha256": "76c5f92f8a58e2cf16e81f035183dc641e635a299d14d72dbacabdad0ee76a88",
+          "htmlSha256": "47becb24261020a477aa280d6a7bd0940c12249310b4a36d3c53205b462ec4a4",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/my-room-s1-r2.html",
+          "parentGuide": "첫 장은 bag, bed의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bag–가방, bed–침대, box–상자. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "my-room",
+            "unitRevision": "unit-2991631a25d05ac2e998620b",
+            "artifactRevision": "s1-r2",
+            "title": "내 방에서 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "bag",
+              "bed",
+              "box"
+            ],
+            "traceWords": [
+              "bag",
+              "bed"
+            ],
+            "matchWords": [
+              "bed",
+              "box",
+              "bag"
+            ],
+            "labels": {
+              "bag": "가방",
+              "bed": "침대",
+              "box": "상자"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 bag·bed 점선이 각각 두 번이며 자유 줄도 따로 있고 영문·한글 뜻이 대응함을 확인했다. 손잡이 달린 가방·침대·닫힌 상자 그림은 구별되며 둘째 장 침대·상자·가방의 비정렬 배치라 답이 유일하다. 연결 점·그림·하단 지시·푸터에 잘림이 없다. 세 단어는 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거의 승인어다. 활동을 노출로 설명하고 숙달 점수로 저장하지 않는 보호자 안내를 읽었다. 이것은 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증이 아니다.",
+            "specSha256": "76c5f92f8a58e2cf16e81f035183dc641e635a299d14d72dbacabdad0ee76a88",
+            "htmlSha256": "47becb24261020a477aa280d6a7bd0940c12249310b4a36d3c53205b462ec4a4"
+          }
+        },
+        {
+          "unitId": "first-picnic",
+          "unitRevision": "unit-fb59a939e3cf517e891a589e",
+          "artifactRevision": "s1-r2",
+          "specSha256": "c73b1eebaba2d48b21c30ad11c784670567a4cdac3899f8c33707a8333f5741c",
+          "htmlSha256": "2ade335bce60f12363c4f7a8a4480c801ef4229d8e71dbd76ee94f323128803c",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/first-picnic-s1-r2.html",
+          "parentGuide": "첫 장은 moon, dog의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: moon–달, dog–개, bag–가방. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "first-picnic",
+            "unitRevision": "unit-fb59a939e3cf517e891a589e",
+            "artifactRevision": "s1-r2",
+            "title": "소풍 되짚기 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "moon",
+              "dog",
+              "bag"
+            ],
+            "traceWords": [
+              "moon",
+              "dog"
+            ],
+            "matchWords": [
+              "dog",
+              "bag",
+              "moon"
+            ],
+            "labels": {
+              "moon": "달",
+              "dog": "개",
+              "bag": "가방"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 moon·dog 모델과 각 두 번의 점선·자유 줄을 확인했다. 초승달·축 늘어진 귀의 개·손잡이 가방은 서로 다른 대상이며 둘째 장 개·가방·달 순서로 연결 답이 유일하고 행 정렬 힌트가 없다. 소풍 되짚기의 선택어가 원본 유닛 wordIds에 포함되고 V0 및 2026-12-08 읽기 전용 kid_safe 참 증거와 맞는다. 한글 지시와 그림·푸터 모두 잘림 없이 인쇄 영역에 보였다. 보호자 안내는 따라 쓰기·색칠을 숙달 평가로 세지 않는다. AI 내용·인쇄 이미지 독립 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 결과는 아니다.",
+            "specSha256": "c73b1eebaba2d48b21c30ad11c784670567a4cdac3899f8c33707a8333f5741c",
+            "htmlSha256": "2ade335bce60f12363c4f7a8a4480c801ef4229d8e71dbd76ee94f323128803c"
+          }
+        },
+        {
+          "unitId": "body-friends",
+          "unitRevision": "unit-2285831b74760ec2b73dcd94",
+          "artifactRevision": "s1-r2",
+          "specSha256": "908a69975d6a986def705b70feef928223189061ceda0da7c868ce19cdf95a5c",
+          "htmlSha256": "1f05c47218f74bd390bfd5c3b20a94fac46c0db263550ef37cdd965c4e7a221b",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/body-friends-s1-r2.html",
+          "parentGuide": "첫 장은 hand, foot의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hand–손, foot–발, ear–귀. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "body-friends",
+            "unitRevision": "unit-2285831b74760ec2b73dcd94",
+            "artifactRevision": "s1-r2",
+            "title": "내 몸 친구 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "hand",
+              "foot",
+              "ear"
+            ],
+            "traceWords": [
+              "hand",
+              "foot"
+            ],
+            "matchWords": [
+              "foot",
+              "ear",
+              "hand"
+            ],
+            "labels": {
+              "hand": "손",
+              "foot": "발",
+              "ear": "귀"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 hand·foot 점선 각각 두 번과 자유 줄을 확인했다. 손은 펼친 다섯 손가락, 발은 발바닥과 다섯 발가락으로 나타나 장화 오해가 제거됐으며 귀 선화와도 구별된다. 둘째 장 발·귀·손 순서의 연결 답은 유일하다. 한글 지시·발가락·연결 점·하단 안내·푸터가 잘리지 않았다. 단어 세 개는 원본 V0 유닛 및 2026-12-08 개발 DB 읽기 전용 안전 증거와 일치한다. 노출 활동으로만 설명되고 숙달 채점은 없다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증을 뜻하지 않는다.",
+            "specSha256": "908a69975d6a986def705b70feef928223189061ceda0da7c868ce19cdf95a5c",
+            "htmlSha256": "1f05c47218f74bd390bfd5c3b20a94fac46c0db263550ef37cdd965c4e7a221b"
+          }
+        },
+        {
+          "unitId": "my-family",
+          "unitRevision": "unit-dbbad1a0765bf2273ea4d0d0",
+          "artifactRevision": "s1-r2",
+          "specSha256": "0c0a16de50a9f66d1067c79ef47499d8317c6522d921d99221f09d803f28f9d0",
+          "htmlSha256": "edd7c0adffa73dde4777c1b768eee00c7af2a08285dc207bcba5a2df1266cd92",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/my-family-s1-r2.html",
+          "parentGuide": "첫 장은 mom, dad의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: mom–엄마, dad–아빠, family–가족. 안내: 엄마라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요. / 아빠라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요. / 함께 지내거나 보고 싶은 사람을 그려요. 엄마·아빠를 모두 그릴 필요는 없어요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "my-family",
+            "unitRevision": "unit-dbbad1a0765bf2273ea4d0d0",
+            "artifactRevision": "s1-r2",
+            "title": "우리 가족 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "mom",
+              "dad",
+              "family"
+            ],
+            "traceWords": [
+              "mom",
+              "dad"
+            ],
+            "matchWords": [],
+            "labels": {
+              "mom": "엄마",
+              "dad": "아빠",
+              "family": "가족"
+            },
+            "createPrompts": [
+              "엄마라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요.",
+              "아빠라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요.",
+              "함께 지내거나 보고 싶은 사람을 그려요. 엄마·아빠를 모두 그릴 필요는 없어요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 mom·dad 각각 점선 두 번과 자유 쓰기 줄을 확인했다. 둘째 장은 실제나 상상 속 함께 있고 싶은 사람을 허용하고 엄마·아빠를 모두 그릴 필요가 없다고 명시해 가족 외모·성별·구성을 정답으로 판정하지 않는다. unique_match는 잇기 정답 없이 세 그림 자유 창작이며 그림 평가가 없음을 확인한 해당 없음 검토다. 긴 가족 지시문·세 칸·푸터가 모두 잘림 없이 보였다. mom·dad·family는 원본 V0 및 2026-12-08 읽기 전용 안전 증거의 승인어다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+            "specSha256": "0c0a16de50a9f66d1067c79ef47499d8317c6522d921d99221f09d803f28f9d0",
+            "htmlSha256": "edd7c0adffa73dde4777c1b768eee00c7af2a08285dc207bcba5a2df1266cd92"
+          }
+        },
+        {
+          "unitId": "breakfast",
+          "unitRevision": "unit-7e42dfc0f367401e2299bcda",
+          "artifactRevision": "s1-r2",
+          "specSha256": "f1a22d1456edf39ca84dba4280a53c2e7487dbe7657b823cf255b612b486c550",
+          "htmlSha256": "9fdad7b1afc1c5b362c16a1d14663c3c9c913267981c1a94d0ebb25dae6ace48",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/breakfast-s1-r2.html",
+          "parentGuide": "첫 장은 bread, rice의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bread–빵, rice–밥, egg–달걀. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "breakfast",
+            "unitRevision": "unit-7e42dfc0f367401e2299bcda",
+            "artifactRevision": "s1-r2",
+            "title": "아침 식탁 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "bread",
+              "rice",
+              "egg"
+            ],
+            "traceWords": [
+              "bread",
+              "rice"
+            ],
+            "matchWords": [
+              "rice",
+              "egg",
+              "bread"
+            ],
+            "labels": {
+              "bread": "빵",
+              "rice": "밥",
+              "egg": "달걀"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 bread·rice 모델과 각각 두 번의 점선·자유 줄을 확인했다. 식빵 한 조각·밥알이 있는 밥그릇·달걀은 서로 구분되고 둘째 장 밥·달걀·빵 순서가 왼쪽과 비정렬이라 각 연결 답이 유일하다. 따라 쓰기의 긴 bread도 오른쪽에서 잘리지 않고 그림·한글 지시·페이지 푸터가 모두 여백 안에 보인다. 세 낱말은 원본 V0 유닛에 포함되며 2026-12-08 읽기 전용 안전 자료의 core_v0·kid_safe가 참이다. 노출 활동이며 숙달 채점이 없다는 안내를 확인했다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증과 구별한다.",
+            "specSha256": "f1a22d1456edf39ca84dba4280a53c2e7487dbe7657b823cf255b612b486c550",
+            "htmlSha256": "9fdad7b1afc1c5b362c16a1d14663c3c9c913267981c1a94d0ebb25dae6ace48"
+          }
+        },
+        {
+          "unitId": "move-together",
+          "unitRevision": "unit-41a6bcdc1b9ee902363ec52f",
+          "artifactRevision": "s1-r2",
+          "specSha256": "2363ee0cf412c19cf7137d796eda6fa8c62972a4f8d4b8173bb6c6490267b4a9",
+          "htmlSha256": "fd92070baaf1f74e50d4e151fc3e55831f22d14b2e7369a9d640ba32714e5a7d",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/move-together-s1-r2.html",
+          "parentGuide": "첫 장은 run, sit의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: run–달리다, sit–앉다, up–위. 안내: 달리고 있는 나나 상상 속 친구를 그려 봐요. / 편하게 앉아 있는 사람을 그려 봐요. / 그림 위쪽에 두고 싶은 것을 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "move-together",
+            "unitRevision": "unit-41a6bcdc1b9ee902363ec52f",
+            "artifactRevision": "s1-r2",
+            "title": "같이 움직여 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "run",
+              "sit",
+              "up"
+            ],
+            "traceWords": [
+              "run",
+              "sit"
+            ],
+            "matchWords": [],
+            "labels": {
+              "run": "달리다",
+              "sit": "앉다",
+              "up": "위"
+            },
+            "createPrompts": [
+              "달리고 있는 나나 상상 속 친구를 그려 봐요.",
+              "편하게 앉아 있는 사람을 그려 봐요.",
+              "그림 위쪽에 두고 싶은 것을 그려 봐요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 run·sit를 각각 두 번 따라 쓰고 자유 줄에 쓸 수 있음을 확인했다. 달리는 사람·앉은 사람·그림 위쪽에 둘 것을 직접 그리는 세 과제가 행동·위치 맥락에 맞으며 고정 선화로 행동을 임의 판정하지 않는다. unique_match는 잇기 정답 없이 세 그림 자유 창작이고 평가가 없는 해당 없음 검토다. 한글 지시와 세 그리기 칸·페이지 번호·푸터가 잘리지 않았다. run·sit·up은 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거의 승인어다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구를 수행한 기록은 아니다.",
+            "specSha256": "2363ee0cf412c19cf7137d796eda6fa8c62972a4f8d4b8173bb6c6490267b4a9",
+            "htmlSha256": "fd92070baaf1f74e50d4e151fc3e55831f22d14b2e7369a9d640ba32714e5a7d"
+          }
+        },
+        {
+          "unitId": "big-small",
+          "unitRevision": "unit-d1b36543c5ace63b65eb6376",
+          "artifactRevision": "s1-r2",
+          "specSha256": "8365d20a386ac331acb449fcf911a83367266a341085a43c3171259403d89ec9",
+          "htmlSha256": "49cf6708bdbb1b758dbbed0a4e0418e49363393351d141fe097578466c2c2445",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/big-small-s1-r2.html",
+          "parentGuide": "첫 장은 big, small의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: big–큰, small–작은, tree–나무. 안내: 좋아하는 것을 크게 하나 그려 봐요. / 같은 것을 작게 하나 그리고 크기를 이야기해요. / 큰 나무나 작은 나무를 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "big-small",
+            "unitRevision": "unit-d1b36543c5ace63b65eb6376",
+            "artifactRevision": "s1-r2",
+            "title": "크고 작은 세상 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "big",
+              "small",
+              "tree"
+            ],
+            "traceWords": [
+              "big",
+              "small"
+            ],
+            "matchWords": [],
+            "labels": {
+              "big": "큰",
+              "small": "작은",
+              "tree": "나무"
+            },
+            "createPrompts": [
+              "좋아하는 것을 크게 하나 그려 봐요.",
+              "같은 것을 작게 하나 그리고 크기를 이야기해요.",
+              "큰 나무나 작은 나무를 자유롭게 그려 봐요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 big·small 모델과 각각 두 번의 점선·자유 줄을 확인했다. 둘째 장은 먼저 크게 그린 것과 같은 것을 작게 그리도록 해 비교 기준이 있고 나무는 자유 크기로 그리므로 정해진 외형을 답으로 강요하지 않는다. unique_match는 잇기 정답 없이 세 그림 자유 창작·무채점으로 확인한 해당 없음 검토다. small 점선 끝·한글 지시·세 칸·푸터에 잘림이 없었다. big·small·tree는 원본 V0 및 2026-12-08 읽기 전용 kid_safe 참 증거와 일치한다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+            "specSha256": "8365d20a386ac331acb449fcf911a83367266a341085a43c3171259403d89ec9",
+            "htmlSha256": "49cf6708bdbb1b758dbbed0a4e0418e49363393351d141fe097578466c2c2445"
+          }
+        },
+        {
+          "unitId": "everyday-review",
+          "unitRevision": "unit-fb591d8fffd9bed1b71fff50",
+          "artifactRevision": "s1-r2",
+          "specSha256": "1be02d2824b36ea152876924143eb5177a67e7cc1db818fb400b2c4222b7f5cc",
+          "htmlSha256": "13838e5415f7b99e0cab7b8899ebc53d39a5961fd20279fe8f8a2fd46b02de55",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/everyday-review-s1-r2.html",
+          "parentGuide": "첫 장은 hand, bread의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: hand–손, bread–빵, run–달리다. 안내: 손으로 하고 싶은 일을 그려 봐요. / 빵을 먹는 실제나 상상 속 장면을 그려 봐요. / 달리고 싶은 곳을 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "everyday-review",
+            "unitRevision": "unit-fb591d8fffd9bed1b71fff50",
+            "artifactRevision": "s1-r2",
+            "title": "하루 되짚기 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "hand",
+              "bread",
+              "run"
+            ],
+            "traceWords": [
+              "hand",
+              "bread"
+            ],
+            "matchWords": [],
+            "labels": {
+              "hand": "손",
+              "bread": "빵",
+              "run": "달리다"
+            },
+            "createPrompts": [
+              "손으로 하고 싶은 일을 그려 봐요.",
+              "빵을 먹는 실제나 상상 속 장면을 그려 봐요.",
+              "달리고 싶은 곳을 자유롭게 그려 봐요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 hand·bread를 각각 두 번 따라 쓰는 점선과 자유 줄을 확인했다. 손으로 할 일·빵을 먹는 실제나 상상 장면·달리고 싶은 장소의 세 과제는 각 단어 뜻에 관련되고 자유로운 그림을 허용한다. unique_match는 잇기 정답이 없고 세 그림 자유 창작이며 정해진 그림 평가가 없음을 확인한 해당 없음 검토다. 긴 bread 점선·한글 지시·그리기 칸·푸터에 잘림이 없었다. 선택어는 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거에 포함된다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증을 의미하지 않는다.",
+            "specSha256": "1be02d2824b36ea152876924143eb5177a67e7cc1db818fb400b2c4222b7f5cc",
+            "htmlSha256": "13838e5415f7b99e0cab7b8899ebc53d39a5961fd20279fe8f8a2fd46b02de55"
+          }
+        },
+        {
+          "unitId": "dress-up",
+          "unitRevision": "unit-256a7a52905fa8c75513eb0a",
+          "artifactRevision": "s1-r2",
+          "specSha256": "fa914ba8a501b2be8f022eb3353e67015c6171fb1339666f44a1795d7a27e81a",
+          "htmlSha256": "f1f69f8c21e921339e66caa3b5a8f2d86895d1fb577cfd66028227404feedae7",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/dress-up-s1-r2.html",
+          "parentGuide": "첫 장은 hat, shoe의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hat–모자, shoe–신발, bag–가방. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "dress-up",
+            "unitRevision": "unit-256a7a52905fa8c75513eb0a",
+            "artifactRevision": "s1-r2",
+            "title": "외출 준비 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "hat",
+              "shoe",
+              "bag"
+            ],
+            "traceWords": [
+              "hat",
+              "shoe"
+            ],
+            "matchWords": [
+              "shoe",
+              "bag",
+              "hat"
+            ],
+            "labels": {
+              "hat": "모자",
+              "shoe": "신발",
+              "bag": "가방"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 hat·shoe 모델과 각 두 번의 점선·자유 줄을 보았다. 모자의 챙·신발의 끈과 밑창·가방의 손잡이와 주머니가 서로 다른 대상임을 보여 주고 둘째 장 신발·가방·모자 순서이므로 연결 답이 유일하다. 영문 철자·한글 뜻·연결 점·그림·푸터가 잘리지 않았다. 세 낱말은 원본 V0 유닛 및 2026-12-08 읽기 전용 안전 증거의 core_v0·kid_safe 참과 맞는다. 인쇄·색칠·따라 쓰기는 숙달 채점으로 쓰지 않는다는 안내를 확인했다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 결과는 아니다.",
+            "specSha256": "fa914ba8a501b2be8f022eb3353e67015c6171fb1339666f44a1795d7a27e81a",
+            "htmlSha256": "f1f69f8c21e921339e66caa3b5a8f2d86895d1fb577cfd66028227404feedae7"
+          }
+        },
+        {
+          "unitId": "animal-homes",
+          "unitRevision": "unit-19deddcf5b8d9e717e47a16c",
+          "artifactRevision": "s1-r2",
+          "specSha256": "0890a6040e28876054216723ba7d9005df02a88969150b58c044846ae02a4084",
+          "htmlSha256": "76a3fef037fb4c6a1c91a7c29f28b7bda03fe8f417201330e8f1faf46580a67b",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/animal-homes-s1-r2.html",
+          "parentGuide": "첫 장은 horse, mouse의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: horse–말, mouse–생쥐, cat–고양이. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "animal-homes",
+            "unitRevision": "unit-19deddcf5b8d9e717e47a16c",
+            "artifactRevision": "s1-r2",
+            "title": "동물의 집 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "horse",
+              "mouse",
+              "cat"
+            ],
+            "traceWords": [
+              "horse",
+              "mouse"
+            ],
+            "matchWords": [
+              "mouse",
+              "cat",
+              "horse"
+            ],
+            "labels": {
+              "horse": "말",
+              "mouse": "생쥐",
+              "cat": "고양이"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 horse·mouse의 점선이 각각 두 번이고 자유 줄도 있음을 확인했다. 긴 주둥이·갈기의 말, 둥근 귀와 가는 수염·꼬리의 생쥐, 뾰족한 귀의 고양이는 구별되며 둘째 장 생쥐·고양이·말 순서의 답이 유일하다. horse와 mouse의 두 번째 점선도 잘리지 않고 한글 지시·여백·푸터가 유지된다. 세 단어는 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거의 승인어다. 노출 활동 안내와 무숙달 채점 계약을 확인했다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증과 구별한다.",
+            "specSha256": "0890a6040e28876054216723ba7d9005df02a88969150b58c044846ae02a4084",
+            "htmlSha256": "76a3fef037fb4c6a1c91a7c29f28b7bda03fe8f417201330e8f1faf46580a67b"
+          }
+        },
+        {
+          "unitId": "warm-cold",
+          "unitRevision": "unit-7f894e1e76457d40a81203fd",
+          "artifactRevision": "s1-r2",
+          "specSha256": "80ca92ccc96b9bb15bc6964f99ae7807eec5affa9627acd01a9535b2f8ebc9f9",
+          "htmlSha256": "ef4a79ba2c16439cbdcc82ce1dd2fddf94a73d06837b276896c2ee93c83ec01c",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/warm-cold-s1-r2.html",
+          "parentGuide": "첫 장은 hot, cold의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: hot–더운·뜨거운, cold–추운·차가운, water–물. 안내: 덥다고 느끼는 날을 상상해서 그려요. 뜨거운 물건을 만지지는 않아요. / 춥다고 느끼는 날을 상상해서 그려 봐요. / 물로 하고 싶은 일을 그리고 느낌을 이야기해요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "warm-cold",
+            "unitRevision": "unit-7f894e1e76457d40a81203fd",
+            "artifactRevision": "s1-r2",
+            "title": "따뜻하고 시원해 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "hot",
+              "cold",
+              "water"
+            ],
+            "traceWords": [
+              "hot",
+              "cold"
+            ],
+            "matchWords": [],
+            "labels": {
+              "hot": "더운·뜨거운",
+              "cold": "추운·차가운",
+              "water": "물"
+            },
+            "createPrompts": [
+              "덥다고 느끼는 날을 상상해서 그려요. 뜨거운 물건을 만지지는 않아요.",
+              "춥다고 느끼는 날을 상상해서 그려 봐요.",
+              "물로 하고 싶은 일을 그리고 느낌을 이야기해요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/offline_contract_audit",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "실제 PDF 두 쪽에서 hot·cold 각각 점선 두 번과 자유 줄을 확인했다. 더운 날·추운 날·물로 하고 싶은 일을 상상해 그리도록 하며 뜨거운 물건을 만지지 말라는 지시가 실제 인쇄 이미지에 보인다. unique_match는 잇기 정답 없이 세 그림 자유 창작이고 고정 그림 평가가 없는 해당 없음 검토다. 긴 온도 뜻·안전 지시·세 칸·푸터에 잘림이 없었다. hot·cold·water는 원본 V0 유닛 및 2026-12-08 읽기 전용 kid_safe 참 증거와 일치한다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+            "specSha256": "80ca92ccc96b9bb15bc6964f99ae7807eec5affa9627acd01a9535b2f8ebc9f9",
+            "htmlSha256": "ef4a79ba2c16439cbdcc82ce1dd2fddf94a73d06837b276896c2ee93c83ec01c"
+          }
+        },
+        {
+          "unitId": "feelings",
+          "unitRevision": "unit-661f7b6bb40a6975f116a5a8",
+          "artifactRevision": "s1-r2",
+          "specSha256": "042ece3c5b2ca8417732b6c17da05142490b450193defd45fa17dd45482ef637",
+          "htmlSha256": "1678b19d7540611b20b6be1b54946172bcc2a07e1c6db66c19122960015ea7a4",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/feelings-s1-r2.html",
+          "parentGuide": "첫 장은 happy, sad의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: happy–기쁜, sad–슬픈, family–가족. 안내: 기쁜 마음을 색·선·표정으로 그려 봐요. / 슬픈 마음을 색·선·표정으로 그려요. 이야기하지 않아도 괜찮아요. / 함께 있고 싶은 실제나 상상 속 사람을 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "feelings",
+            "unitRevision": "unit-661f7b6bb40a6975f116a5a8",
+            "artifactRevision": "s1-r2",
+            "title": "마음 날씨 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "happy",
+              "sad",
+              "family"
+            ],
+            "traceWords": [
+              "happy",
+              "sad"
+            ],
+            "matchWords": [],
+            "labels": {
+              "happy": "기쁜",
+              "sad": "슬픈",
+              "family": "가족"
+            },
+            "createPrompts": [
+              "기쁜 마음을 색·선·표정으로 그려 봐요.",
+              "슬픈 마음을 색·선·표정으로 그려요. 이야기하지 않아도 괜찮아요.",
+              "함께 있고 싶은 실제나 상상 속 사람을 자유롭게 그려 봐요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "042ece3c5b2ca8417732b6c17da05142490b450193defd45fa17dd45482ef637",
+            "htmlSha256": "1678b19d7540611b20b6be1b54946172bcc2a07e1c6db66c19122960015ea7a4",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "The Korean meanings of happy and sad agree with the words. Children may express feelings with colors, lines, or faces and may decline to talk about sadness. The family task permits real or imagined companions without requiring a fixed family structure. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "garden-trip",
+          "unitRevision": "unit-9bd9d40abc5c7b2a20d79afd",
+          "artifactRevision": "s1-r2",
+          "specSha256": "f6299a22e1c45db36a2cc7b73b259a047236234cfc25ef557a75eb588faa6f11",
+          "htmlSha256": "25b0f00e6218c2c3f6b0d10b451e642631bed3d6a270ca057109a5a155e59612",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/garden-trip-s1-r2.html",
+          "parentGuide": "첫 장은 tree, bird의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: tree–나무, bird–새, sun–해. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "garden-trip",
+            "unitRevision": "unit-9bd9d40abc5c7b2a20d79afd",
+            "artifactRevision": "s1-r2",
+            "title": "정원 산책 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "tree",
+              "bird",
+              "sun"
+            ],
+            "traceWords": [
+              "tree",
+              "bird"
+            ],
+            "matchWords": [
+              "bird",
+              "sun",
+              "tree"
+            ],
+            "labels": {
+              "tree": "나무",
+              "bird": "새",
+              "sun": "해"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "f6299a22e1c45db36a2cc7b73b259a047236234cfc25ef557a75eb588faa6f11",
+            "htmlSha256": "25b0f00e6218c2c3f6b0d10b451e642631bed3d6a270ca057109a5a155e59612",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Tree, bird, and sun agree with the Korean meanings and line drawings. The picture column is bird, sun, tree. Each word has exactly one distinct corresponding picture. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "outside-review",
+          "unitRevision": "unit-8bd10714d1d00da0ffad9650",
+          "artifactRevision": "s1-r2",
+          "specSha256": "be142da36434ccb42a4ed604285ea4fd1bc3f222d283b6372282253059d2199e",
+          "htmlSha256": "26398b27ae018b3a60b6e80f5508b44f351d0ab5e9132d8e3601e34599db4ce9",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/outside-review-s1-r2.html",
+          "parentGuide": "첫 장은 hat, shoe의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hat–모자, shoe–신발, horse–말. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "outside-review",
+            "unitRevision": "unit-8bd10714d1d00da0ffad9650",
+            "artifactRevision": "s1-r2",
+            "title": "바깥 되짚기 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "hat",
+              "shoe",
+              "horse"
+            ],
+            "traceWords": [
+              "hat",
+              "shoe"
+            ],
+            "matchWords": [
+              "shoe",
+              "horse",
+              "hat"
+            ],
+            "labels": {
+              "hat": "모자",
+              "shoe": "신발",
+              "horse": "말"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "be142da36434ccb42a4ed604285ea4fd1bc3f222d283b6372282253059d2199e",
+            "htmlSha256": "26398b27ae018b3a60b6e80f5508b44f351d0ab5e9132d8e3601e34599db4ce9",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Hat, shoe, and horse agree with the Korean meanings and the hat, shoe, and horse head line drawings. The picture column is shoe, horse, hat, with one unique target for each word. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "hands-help",
+          "unitRevision": "unit-ce898975fbaebda94784d447",
+          "artifactRevision": "s1-r2",
+          "specSha256": "3fb3b490323d55382662d10ade7b797b8b3daafee7acedf8027d016457e6b2f2",
+          "htmlSha256": "9f0fd01b3022ffcac50fc94e50214f0a7bf6934b660f2e325c04eb7244215193",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/hands-help-s1-r2.html",
+          "parentGuide": "첫 장은 hand, arm의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hand–손, arm–팔, box–상자. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "hands-help",
+            "unitRevision": "unit-ce898975fbaebda94784d447",
+            "artifactRevision": "s1-r2",
+            "title": "손으로 함께 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "hand",
+              "arm",
+              "box"
+            ],
+            "traceWords": [
+              "hand",
+              "arm"
+            ],
+            "matchWords": [
+              "arm",
+              "box",
+              "hand"
+            ],
+            "labels": {
+              "hand": "손",
+              "arm": "팔",
+              "box": "상자"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "3fb3b490323d55382662d10ade7b797b8b3daafee7acedf8027d016457e6b2f2",
+            "htmlSha256": "9f0fd01b3022ffcac50fc94e50214f0a7bf6934b660f2e325c04eb7244215193",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Hand is an open hand, arm is a bent arm, and box is a three dimensional box. The whole silhouettes distinguish the hand from the arm. Each word has one unique picture target. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "feet-go",
+          "unitRevision": "unit-e75413b27a74999e86adf945",
+          "artifactRevision": "s1-r2",
+          "specSha256": "2d2e58baad3c9abfc10b095f8db3a0cf203f1afb3d995d8d68a6608822e37cf8",
+          "htmlSha256": "01ca8ffd2dd23f6889064acd9b7dd908082d388fc51c83e32c81ec5bbfbed7e9",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/feet-go-s1-r2.html",
+          "parentGuide": "첫 장은 foot, leg의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: foot–발, leg–다리, sit–앉다. 안내: 내 발이나 상상 속 친구의 발을 그려 봐요. / 사람을 그리고 다리를 함께 찾아봐요. 막대 사람도 좋아요. / 편하게 앉아 있는 사람을 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "feet-go",
+            "unitRevision": "unit-e75413b27a74999e86adf945",
+            "artifactRevision": "s1-r2",
+            "title": "발로 출발 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "foot",
+              "leg",
+              "sit"
+            ],
+            "traceWords": [
+              "foot",
+              "leg"
+            ],
+            "matchWords": [],
+            "labels": {
+              "foot": "발",
+              "leg": "다리",
+              "sit": "앉다"
+            },
+            "createPrompts": [
+              "내 발이나 상상 속 친구의 발을 그려 봐요.",
+              "사람을 그리고 다리를 함께 찾아봐요. 막대 사람도 좋아요.",
+              "편하게 앉아 있는 사람을 자유롭게 그려 봐요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "2d2e58baad3c9abfc10b095f8db3a0cf203f1afb3d995d8d68a6608822e37cf8",
+            "htmlSha256": "01ca8ffd2dd23f6889064acd9b7dd908082d388fc51c83e32c81ec5bbfbed7e9",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Foot and leg have distinct Korean meanings. The three tasks ask for a real or imagined foot, a person whose legs can be found together with a caregiver, and a comfortably seated person. Stick figures are explicitly welcome and no finished body drawing is prescribed. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "look-listen",
+          "unitRevision": "unit-8f07905c76d63d72d3b0da2c",
+          "artifactRevision": "s1-r2",
+          "specSha256": "7fdd6e20b885a9f81b4f83f2a473f621846bc19e8e618686d8c175b2867f6075",
+          "htmlSha256": "01407f5521f623a631ebfe13b495af09a0e2fe50690cf1085483ccb32d6b0f7a",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/look-listen-s1-r2.html",
+          "parentGuide": "첫 장은 eye, ear의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: eye–눈, ear–귀, mouth–입. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "look-listen",
+            "unitRevision": "unit-8f07905c76d63d72d3b0da2c",
+            "artifactRevision": "s1-r2",
+            "title": "보고 들어요 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "eye",
+              "ear",
+              "mouth"
+            ],
+            "traceWords": [
+              "eye",
+              "ear"
+            ],
+            "matchWords": [
+              "ear",
+              "mouth",
+              "eye"
+            ],
+            "labels": {
+              "eye": "눈",
+              "ear": "귀",
+              "mouth": "입"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "7fdd6e20b885a9f81b4f83f2a473f621846bc19e8e618686d8c175b2867f6075",
+            "htmlSha256": "01407f5521f623a631ebfe13b495af09a0e2fe50690cf1085483ccb32d6b0f7a",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Eye, ear, and mouth agree with the Korean meanings and clearly distinct organ line drawings. The picture column is ear, mouth, eye, so every word has exactly one target. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "night-day",
+          "unitRevision": "unit-02b4a147ab8d1973123a2bb4",
+          "artifactRevision": "s1-r2",
+          "specSha256": "ab82ad2c9fe69ea1a54de679eebe6714e6d0fd1d569242834e941b1f2018570f",
+          "htmlSha256": "8e9a3de645defb5a4c435a2481a92b53e8191dc5d36ea721cd212eb8cc4a7387",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/night-day-s1-r2.html",
+          "parentGuide": "첫 장은 sun, moon의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: sun–해, moon–달, star–별. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "night-day",
+            "unitRevision": "unit-02b4a147ab8d1973123a2bb4",
+            "artifactRevision": "s1-r2",
+            "title": "낮에서 밤으로 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "sun",
+              "moon",
+              "star"
+            ],
+            "traceWords": [
+              "sun",
+              "moon"
+            ],
+            "matchWords": [
+              "moon",
+              "star",
+              "sun"
+            ],
+            "labels": {
+              "sun": "해",
+              "moon": "달",
+              "star": "별"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "ab82ad2c9fe69ea1a54de679eebe6714e6d0fd1d569242834e941b1f2018570f",
+            "htmlSha256": "8e9a3de645defb5a4c435a2481a92b53e8191dc5d36ea721cd212eb8cc4a7387",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "The sun has rays, the moon is a crescent, and the star has a star outline. The Korean meanings agree. The picture column is moon, star, sun and provides one unique target per word. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "snack-party",
+          "unitRevision": "unit-8ebb32bbff74eb3254d84426",
+          "artifactRevision": "s1-r2",
+          "specSha256": "2f3b05ae49684c1253549972c161fd8824a217ef800c9fbadaeae2a0bf4db550",
+          "htmlSha256": "07ae5d8deeb9004a57726a44f9e7d9218ba080086e061a27898b7d08933b6512",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/snack-party-s1-r2.html",
+          "parentGuide": "첫 장은 cake, bread의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: cake–케이크, bread–빵, egg–달걀. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "snack-party",
+            "unitRevision": "unit-8ebb32bbff74eb3254d84426",
+            "artifactRevision": "s1-r2",
+            "title": "간식 잔치 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "cake",
+              "bread",
+              "egg"
+            ],
+            "traceWords": [
+              "cake",
+              "bread"
+            ],
+            "matchWords": [
+              "bread",
+              "egg",
+              "cake"
+            ],
+            "labels": {
+              "cake": "케이크",
+              "bread": "빵",
+              "egg": "달걀"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "2f3b05ae49684c1253549972c161fd8824a217ef800c9fbadaeae2a0bf4db550",
+            "htmlSha256": "07ae5d8deeb9004a57726a44f9e7d9218ba080086e061a27898b7d08933b6512",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Cake is a slice with a candle, bread is a loaf slice, and egg has an egg outline. The Korean meanings agree. The picture column is bread, egg, cake with three distinct unique targets. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "together-review",
+          "unitRevision": "unit-ad24aa438d747be9f27884c7",
+          "artifactRevision": "s1-r2",
+          "specSha256": "849d0b44f85c6e58841b123d2f559e3294c80e02fc575504c568febbb1361a31",
+          "htmlSha256": "fe71f6b5ca78bd4de6670aeb2f0e2c7c4ad74361f189bbbabdb2918ac36f3a02",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/together-review-s1-r2.html",
+          "parentGuide": "첫 장은 arm, leg의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: arm–팔, leg–다리, eye–눈. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "together-review",
+            "unitRevision": "unit-ad24aa438d747be9f27884c7",
+            "artifactRevision": "s1-r2",
+            "title": "함께 되짚기 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "arm",
+              "leg",
+              "eye"
+            ],
+            "traceWords": [
+              "arm",
+              "leg"
+            ],
+            "matchWords": [
+              "leg",
+              "eye",
+              "arm"
+            ],
+            "labels": {
+              "arm": "팔",
+              "leg": "다리",
+              "eye": "눈"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "849d0b44f85c6e58841b123d2f559e3294c80e02fc575504c568febbb1361a31",
+            "htmlSha256": "fe71f6b5ca78bd4de6670aeb2f0e2c7c4ad74361f189bbbabdb2918ac36f3a02",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Arm is a bent arm, leg includes the knee and foot, and eye is an eye outline. The Korean meanings agree. The picture column is leg, eye, arm with one distinct target for each word. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "color-room",
+          "unitRevision": "unit-c38500ddd1bbcee62c1a9f8b",
+          "artifactRevision": "s1-r2",
+          "specSha256": "d86e303ec23510202f5e837e9f88b99d96c7fa595bc13cbc91a09bf0ed11a542",
+          "htmlSha256": "8988f2b593a6c9e7faa0ca20664460dddba426064f14667832397504c3fd8e67",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/color-room-s1-r2.html",
+          "parentGuide": "첫 장은 red, blue의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: red–빨강, blue–파랑, bed–침대. 안내: 상상 속 방에서 빨강으로 꾸미고 싶은 것을 그려요. / 같은 방에서 파랑으로 꾸미고 싶은 것을 그려요. / 침대와 이불을 그리고 원하는 색으로 꾸며 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "color-room",
+            "unitRevision": "unit-c38500ddd1bbcee62c1a9f8b",
+            "artifactRevision": "s1-r2",
+            "title": "알록달록 내 방 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "red",
+              "blue",
+              "bed"
+            ],
+            "traceWords": [
+              "red",
+              "blue"
+            ],
+            "matchWords": [],
+            "labels": {
+              "red": "빨강",
+              "blue": "파랑",
+              "bed": "침대"
+            },
+            "createPrompts": [
+              "상상 속 방에서 빨강으로 꾸미고 싶은 것을 그려요.",
+              "같은 방에서 파랑으로 꾸미고 싶은 것을 그려요.",
+              "침대와 이불을 그리고 원하는 색으로 꾸며 봐요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "d86e303ec23510202f5e837e9f88b99d96c7fa595bc13cbc91a09bf0ed11a542",
+            "htmlSha256": "8988f2b593a6c9e7faa0ca20664460dddba426064f14667832397504c3fd8e67",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Red and blue are applied to objects chosen by the child in an imagined room. The bed and blanket can be decorated with any preferred colors. These three tasks address color through caregiver conversation and original drawing rather than a monochrome color guessing exercise. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "count-picnic",
+          "unitRevision": "unit-939df57842b0bddacf99a17a",
+          "artifactRevision": "s1-r2",
+          "specSha256": "7794b1790ccfce3293d00194537511ba5aa0949a03107067a7100ec5300a987e",
+          "htmlSha256": "4208532fe1470c4cb9ea0dc217e34cc72b2d93d122c1aba2670575d5525d4d0f",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/count-picnic-s1-r2.html",
+          "parentGuide": "첫 장은 one, two의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: one–하나, two–둘, cup–컵. 안내: 소풍에 가져가고 싶은 것 하나를 그려 봐요. / 소풍에 가져가고 싶은 것 둘을 그려 봐요. / 소풍에서 쓰고 싶은 컵을 그리고 자유롭게 꾸며요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "count-picnic",
+            "unitRevision": "unit-939df57842b0bddacf99a17a",
+            "artifactRevision": "s1-r2",
+            "title": "소풍에서 세기 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "one",
+              "two",
+              "cup"
+            ],
+            "traceWords": [
+              "one",
+              "two"
+            ],
+            "matchWords": [],
+            "labels": {
+              "one": "하나",
+              "two": "둘",
+              "cup": "컵"
+            },
+            "createPrompts": [
+              "소풍에 가져가고 싶은 것 하나를 그려 봐요.",
+              "소풍에 가져가고 싶은 것 둘을 그려 봐요.",
+              "소풍에서 쓰고 싶은 컵을 그리고 자유롭게 꾸며요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "7794b1790ccfce3293d00194537511ba5aa0949a03107067a7100ec5300a987e",
+            "htmlSha256": "4208532fe1470c4cb9ea0dc217e34cc72b2d93d122c1aba2670575d5525d4d0f",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "One and two refer to child selected picnic objects to draw and discuss. The cup is drawn and freely decorated. The tasks communicate quantity and object meaning without prescribing a particular object or judging drawing quality. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "family-trip",
+          "unitRevision": "unit-05228a901ea483a29f196876",
+          "artifactRevision": "s1-r2",
+          "specSha256": "57f94c3b33b1e130a813384bc1aeabbaad176821ae01f9873af0fb2fa6542eb3",
+          "htmlSha256": "e67be14e3b38d1dc42012d5d602fdcc84a830435437104b358d8b9e7a99016bb",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/family-trip-s1-r2.html",
+          "parentGuide": "첫 장은 family, mom의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: family–가족, mom–엄마, dad–아빠. 안내: 함께 나들이하고 싶은 실제나 상상 속 사람을 그려요. / 엄마라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요. / 아빠라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "family-trip",
+            "unitRevision": "unit-05228a901ea483a29f196876",
+            "artifactRevision": "s1-r2",
+            "title": "가족 나들이 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "family",
+              "mom",
+              "dad"
+            ],
+            "traceWords": [
+              "family",
+              "mom"
+            ],
+            "matchWords": [],
+            "labels": {
+              "family": "가족",
+              "mom": "엄마",
+              "dad": "아빠"
+            },
+            "createPrompts": [
+              "함께 나들이하고 싶은 실제나 상상 속 사람을 그려요.",
+              "엄마라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요.",
+              "아빠라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "57f94c3b33b1e130a813384bc1aeabbaad176821ae01f9873af0fb2fa6542eb3",
+            "htmlSha256": "e67be14e3b38d1dc42012d5d602fdcc84a830435437104b358d8b9e7a99016bb",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "The family task allows real or imagined people for an outing. The mom and dad tasks ask children to say the word and draw a destination, explicitly allowing them not to draw a particular person. The activity does not require two parents or disclosure of actual family members. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "animal-sounds",
+          "unitRevision": "unit-43c000e2ba9ce376c241dfd1",
+          "artifactRevision": "s1-r2",
+          "specSha256": "87ed5169a1afef60bfee0245c3d79273137fc7179e473a81e59366800b6ef0d0",
+          "htmlSha256": "60513aeab8c681db66c9b794cba06eb295faabf4487f20d9ce0ed828e4e8ac44",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/animal-sounds-s1-r2.html",
+          "parentGuide": "첫 장은 bear, bird의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bear–곰, bird–새, horse–말. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "animal-sounds",
+            "unitRevision": "unit-43c000e2ba9ce376c241dfd1",
+            "artifactRevision": "s1-r2",
+            "title": "동물 다시 듣기 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-match",
+            "words": [
+              "bear",
+              "bird",
+              "horse"
+            ],
+            "traceWords": [
+              "bear",
+              "bird"
+            ],
+            "matchWords": [
+              "bird",
+              "horse",
+              "bear"
+            ],
+            "labels": {
+              "bear": "곰",
+              "bird": "새",
+              "horse": "말"
+            },
+            "createPrompts": []
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "87ed5169a1afef60bfee0245c3d79273137fc7179e473a81e59366800b6ef0d0",
+            "htmlSha256": "60513aeab8c681db66c9b794cba06eb295faabf4487f20d9ce0ed828e4e8ac44",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Bear has round ears and a muzzle, bird has a beak, wing, and feet, and horse has a long face and mane. The Korean meanings agree. The picture column is bird, horse, bear with three distinct unique targets. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "opposite-play",
+          "unitRevision": "unit-1a64441380860eb8a980c71a",
+          "artifactRevision": "s1-r2",
+          "specSha256": "5ee1b1a376e18bb5385cd58fb999789847e86e33f7a1cc95c5ec609b3b63136c",
+          "htmlSha256": "057c2baf2b7598f5b4c7326f48ce407f040ae818cd836905d4029aa0fe9e6695",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/opposite-play-s1-r2.html",
+          "parentGuide": "첫 장은 big, small의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: big–큰, small–작은, up–위. 안내: 좋아하는 것을 크게 하나 그려 봐요. / 같은 것을 작게 하나 그리고 크기를 이야기해요. / 위쪽에 두고 싶은 것을 아이가 골라 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "opposite-play",
+            "unitRevision": "unit-1a64441380860eb8a980c71a",
+            "artifactRevision": "s1-r2",
+            "title": "반대말 놀이 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "big",
+              "small",
+              "up"
+            ],
+            "traceWords": [
+              "big",
+              "small"
+            ],
+            "matchWords": [],
+            "labels": {
+              "big": "큰",
+              "small": "작은",
+              "up": "위"
+            },
+            "createPrompts": [
+              "좋아하는 것을 크게 하나 그려 봐요.",
+              "같은 것을 작게 하나 그리고 크기를 이야기해요.",
+              "위쪽에 두고 싶은 것을 아이가 골라 그려 봐요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "5ee1b1a376e18bb5385cd58fb999789847e86e33f7a1cc95c5ec609b3b63136c",
+            "htmlSha256": "057c2baf2b7598f5b4c7326f48ce407f040ae818cd836905d4029aa0fe9e6695",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Big and small ask the child to draw the same chosen object at different sizes and discuss the comparison. Up asks the child to choose something to place toward the top. The size contrast and position agree with the word meanings. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        },
+        {
+          "unitId": "island-review",
+          "unitRevision": "unit-432e838f1a2a86f9d34bbf65",
+          "artifactRevision": "s1-r2",
+          "specSha256": "1f5ecb77c661a113d4f69e8a0ddd53f47c4b9656eccb66e08a2d14a0a01a0bd7",
+          "htmlSha256": "71514ebecfcd3fb6977fcb66da7bddfc224e2827858d25a8dcba38df264418cf",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/island-review-s1-r2.html",
+          "parentGuide": "첫 장은 red, two의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: red–빨강, two–둘, happy–기쁜. 안내: 기분 좋아지는 것을 그리고 원하는 곳에 빨강을 더해요. / 상상 속 친구 둘이나 좋아하는 것 둘을 그려 봐요. / 기쁜 마음을 자유로운 색이나 선으로 표현해 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 2,
+            "unitId": "island-review",
+            "unitRevision": "unit-432e838f1a2a86f9d34bbf65",
+            "artifactRevision": "s1-r2",
+            "title": "소리 섬 되짚기 · 손으로 놀아요",
+            "vLevel": 0,
+            "mode": "trace-create",
+            "words": [
+              "red",
+              "two",
+              "happy"
+            ],
+            "traceWords": [
+              "red",
+              "two"
+            ],
+            "matchWords": [],
+            "labels": {
+              "red": "빨강",
+              "two": "둘",
+              "happy": "기쁜"
+            },
+            "createPrompts": [
+              "기분 좋아지는 것을 그리고 원하는 곳에 빨강을 더해요.",
+              "상상 속 친구 둘이나 좋아하는 것 둘을 그려 봐요.",
+              "기쁜 마음을 자유로운 색이나 선으로 표현해 봐요."
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root",
+            "reviewerId": "/root/worksheet_content_review_b",
+            "specSha256": "1f5ecb77c661a113d4f69e8a0ddd53f47c4b9656eccb66e08a2d14a0a01a0bd7",
+            "htmlSha256": "71514ebecfcd3fb6977fcb66da7bddfc224e2827858d25a8dcba38df264418cf",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "Red is added to a location chosen by the child, two refers to imagined friends or two favorite objects, and happy is expressed with freely chosen colors or lines. Each of the three tasks gives the child a meaningful creative choice. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+          }
+        }
+      ]
+    },
+    "playWorksheetHistory": [
+      {
+        "unitId": "sky-things",
+        "unitRevision": "unit-e76732c949f46c6183d99751",
+        "artifactRevision": "r2",
+        "specSha256": "ef52713ebcb648afab501baa272ec3af46b007d271f01bc6c3c3f330a6a6ae5a",
+        "htmlSha256": "2f47c4998d6898b3b1d625a6aa9fdab64797290670d1e73ac6387264ab829d62",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/sky-things-r2.html",
+        "parentGuide": "첫 장은 해와 달의 그림을 함께 보고 sun, moon을 말한 뒤 점선을 천천히 따라 씁니다. 둘째 장은 왼쪽 낱말과 오른쪽 그림을 선으로 잇고 그림을 색칠합니다. 정답은 sun–해, moon–달, star–별입니다. 따라 쓰기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 1,
+          "unitId": "sky-things",
+          "unitRevision": "unit-e76732c949f46c6183d99751",
+          "artifactRevision": "r2",
+          "title": "하늘 친구와 손으로 놀아요",
+          "vLevel": 0,
+          "words": [
+            "sun",
+            "moon",
+            "star"
+          ],
+          "traceWords": [
+            "sun",
+            "moon"
+          ],
+          "matchWords": [
+            "star",
+            "sun",
+            "moon"
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root/play_expansion_factory",
+          "reviewerId": "/root",
+          "specSha256": "ef52713ebcb648afab501baa272ec3af46b007d271f01bc6c3c3f330a6a6ae5a",
+          "htmlSha256": "2f47c4998d6898b3b1d625a6aa9fdab64797290670d1e73ac6387264ab829d62",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "별도 제작 에이전트의 r2 명세와 실제 인쇄 결과를 직접 검토했다. sun은 햇살이 있는 원, moon은 초승달, star는 다섯 꼭짓점 별로 구분된다. 세 낱말은 개발 DB에서 V0 핵심·kid_safe=true이며 현재 sky-things 유닛의 낱말이다. 따라 쓰기 두 낱말과 각 두 번의 점선 모델이 모두 잘림 없이 보이고, 잇기는 각 낱말에 대응하는 그림이 정확히 하나다. Chromium 인쇄 PDF는 A4 두 쪽이며 pypdf로 페이지 수·크기를 확인하고 PDFium으로 두 쪽을 렌더해 한글·여백·쪽번호를 검토했다. r1의 잘린 moon과 안내문/쪽번호 간격 문제는 r2에서 해결됐다. 인쇄·색칠·따라 쓰기는 숙달로 산입하지 않는다는 보호자 안내를 확인했다. 이 판정은 독립 AI 내용·인쇄 검토이며 사람 검수·실물 프린터·어린이 사용성·교육 효과·DB 발행 승인은 아니다."
+        }
+      }
+    ]
+  },
+  "recoveredColophon": {
+    "playWorksheet": {
+      "schemaVersion": 1,
+      "units": [
+        {
+          "unitId": "sky-things",
+          "unitRevision": "unit-e76732c949f46c6183d99751",
+          "artifactRevision": "r2",
+          "specSha256": "ef52713ebcb648afab501baa272ec3af46b007d271f01bc6c3c3f330a6a6ae5a",
+          "htmlSha256": "2f47c4998d6898b3b1d625a6aa9fdab64797290670d1e73ac6387264ab829d62",
+          "pages": 2,
+          "htmlPath": "/worksheets/everyen-play/sky-things-r2.html",
+          "parentGuide": "첫 장은 해와 달의 그림을 함께 보고 sun, moon을 말한 뒤 점선을 천천히 따라 씁니다. 둘째 장은 왼쪽 낱말과 오른쪽 그림을 선으로 잇고 그림을 색칠합니다. 정답은 sun–해, moon–달, star–별입니다. 따라 쓰기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+          "spec": {
+            "schemaVersion": 1,
+            "unitId": "sky-things",
+            "unitRevision": "unit-e76732c949f46c6183d99751",
+            "artifactRevision": "r2",
+            "title": "하늘 친구와 손으로 놀아요",
+            "vLevel": 0,
+            "words": [
+              "sun",
+              "moon",
+              "star"
+            ],
+            "traceWords": [
+              "sun",
+              "moon"
+            ],
+            "matchWords": [
+              "star",
+              "sun",
+              "moon"
+            ]
+          },
+          "review": {
+            "kind": "ai_review",
+            "model": "codex",
+            "producerId": "/root/play_expansion_factory",
+            "reviewerId": "/root",
+            "specSha256": "ef52713ebcb648afab501baa272ec3af46b007d271f01bc6c3c3f330a6a6ae5a",
+            "htmlSha256": "2f47c4998d6898b3b1d625a6aa9fdab64797290670d1e73ac6387264ab829d62",
+            "checks": {
+              "word_picture": true,
+              "word_safety": true,
+              "trace": true,
+              "unique_match": true,
+              "print_layout": true
+            },
+            "notes": "별도 제작 에이전트의 r2 명세와 실제 인쇄 결과를 직접 검토했다. sun은 햇살이 있는 원, moon은 초승달, star는 다섯 꼭짓점 별로 구분된다. 세 낱말은 개발 DB에서 V0 핵심·kid_safe=true이며 현재 sky-things 유닛의 낱말이다. 따라 쓰기 두 낱말과 각 두 번의 점선 모델이 모두 잘림 없이 보이고, 잇기는 각 낱말에 대응하는 그림이 정확히 하나다. Chromium 인쇄 PDF는 A4 두 쪽이며 pypdf로 페이지 수·크기를 확인하고 PDFium으로 두 쪽을 렌더해 한글·여백·쪽번호를 검토했다. r1의 잘린 moon과 안내문/쪽번호 간격 문제는 r2에서 해결됐다. 인쇄·색칠·따라 쓰기는 숙달로 산입하지 않는다는 보호자 안내를 확인했다. 이 판정은 독립 AI 내용·인쇄 검토이며 사람 검수·실물 프린터·어린이 사용성·교육 효과·DB 발행 승인은 아니다."
+          }
+        }
+      ]
+    },
+    "playWorksheetHistory": [
+      {
+        "unitId": "sky-things",
+        "unitRevision": "unit-e76732c949f46c6183d99751",
+        "artifactRevision": "s1-r2",
+        "specSha256": "7a94937f3ee9d637a08c9ea6d86944a2997d9ab5730ca14dd6b43a13133ff689",
+        "htmlSha256": "f12e8987418baf9f7c6c084ed65efaf8d1b5ec0d8e0890101d48553bfb6f49fd",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/sky-things-s1-r2.html",
+        "parentGuide": "첫 장은 sun, moon의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: sun–해, moon–달, star–별. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "sky-things",
+          "unitRevision": "unit-e76732c949f46c6183d99751",
+          "artifactRevision": "s1-r2",
+          "title": "하늘과 내 물건 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "sun",
+            "moon",
+            "star"
+          ],
+          "traceWords": [
+            "sun",
+            "moon"
+          ],
+          "matchWords": [
+            "moon",
+            "star",
+            "sun"
+          ],
+          "labels": {
+            "sun": "해",
+            "moon": "달",
+            "star": "별"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽 이미지를 직접 확인했다. sun·moon은 각각 점선 두 번과 자유 줄이 있으며 해·달·별 선화가 서로 구별된다. 둘째 장 그림 순서가 달·별·해이므로 같은 높이의 낱말이 정답을 노출하지 않고 연결 답이 유일하다. 한글 지시·페이지 번호·여백·푸터에 잘림이 없다. 선택어는 원본 V0 유닛에 포함되며 2026-12-08 개발 DB 읽기 전용 word-safety 증거에서 core_v0와 kid_safe가 모두 참이다. 인쇄·따라 쓰기는 숙달 평가가 아니다. 본 기록은 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람 검수·실물 프린터·아동 연구를 뜻하지 않는다.",
+          "specSha256": "7a94937f3ee9d637a08c9ea6d86944a2997d9ab5730ca14dd6b43a13133ff689",
+          "htmlSha256": "f12e8987418baf9f7c6c084ed65efaf8d1b5ec0d8e0890101d48553bfb6f49fd"
+        }
+      },
+      {
+        "unitId": "colors",
+        "unitRevision": "unit-1dcdba3b5073a7fde549449e",
+        "artifactRevision": "s1-r2",
+        "specSha256": "7a64f3c3fd944cc66d9b5648b60706388cf002755bb30df9ff07c8eeacd2245c",
+        "htmlSha256": "c5e29f24733ce35ac266eca223b645e06a49f4af085e1e200c4c6588dffea97c",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/colors-s1-r2.html",
+        "parentGuide": "첫 장은 red, blue의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: red–빨강, blue–파랑, yellow–노랑. 안내: 좋아하는 것을 그리고 빨강으로 꾸며 봐요. / 파랑이 떠오르는 것을 그리거나 칠해 봐요. / 노랑으로 꾸미고 싶은 것을 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "colors",
+          "unitRevision": "unit-1dcdba3b5073a7fde549449e",
+          "artifactRevision": "s1-r2",
+          "title": "색깔 정원 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "red",
+            "blue",
+            "yellow"
+          ],
+          "traceWords": [
+            "red",
+            "blue"
+          ],
+          "matchWords": [],
+          "labels": {
+            "red": "빨강",
+            "blue": "파랑",
+            "yellow": "노랑"
+          },
+          "createPrompts": [
+            "좋아하는 것을 그리고 빨강으로 꾸며 봐요.",
+            "파랑이 떠오르는 것을 그리거나 칠해 봐요.",
+            "노랑으로 꾸미고 싶은 것을 그려 봐요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 red·blue의 점선 각각 두 번과 자유 줄, 빨강·파랑·노랑의 세 창작 칸을 확인했다. 흑백 선화를 색 정답으로 대신하지 않고 보호자가 색 뜻을 말하며 아이가 자유롭게 그리거나 칠하는 논리가 일치한다. unique_match는 해당 없음으로 검토했으며 잇기 정답이 없고 세 그림 자유 창작이고 정해진 그림 평가도 없다. 한글 지시와 마지막 창작 칸·푸터가 모두 여백 안에 보인다. 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거에서 세 낱말이 확인된다. AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+          "specSha256": "7a64f3c3fd944cc66d9b5648b60706388cf002755bb30df9ff07c8eeacd2245c",
+          "htmlSha256": "c5e29f24733ce35ac266eca223b645e06a49f4af085e1e200c4c6588dffea97c"
+        }
+      },
+      {
+        "unitId": "numbers",
+        "unitRevision": "unit-df7701d0072fd58a42f07dca",
+        "artifactRevision": "s1-r2",
+        "specSha256": "c82f1191282da53bd163c817243b258b25e12a3e6a5b3a94319f5f46ed63358b",
+        "htmlSha256": "93d4d2ff3398778ef4b5a21125991e0391c6541e2600a9cdbbf160fd1436334c",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/numbers-s1-r2.html",
+        "parentGuide": "첫 장은 one, two의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: one–하나, two–둘, three–셋. 안내: 좋아하는 것 하나를 그리고 함께 짚어 봐요. / 점이나 물건 둘을 그리고 함께 짚어 봐요. / 점이나 물건 셋을 그리고 함께 짚어 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "numbers",
+          "unitRevision": "unit-df7701d0072fd58a42f07dca",
+          "artifactRevision": "s1-r2",
+          "title": "하나부터 열까지 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "one",
+            "two",
+            "three"
+          ],
+          "traceWords": [
+            "one",
+            "two"
+          ],
+          "matchWords": [],
+          "labels": {
+            "one": "하나",
+            "two": "둘",
+            "three": "셋"
+          },
+          "createPrompts": [
+            "좋아하는 것 하나를 그리고 함께 짚어 봐요.",
+            "점이나 물건 둘을 그리고 함께 짚어 봐요.",
+            "점이나 물건 셋을 그리고 함께 짚어 봐요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 one·two 점선이 각각 두 번이고 자유 쓰기 줄이 따로 있음을 확인했다. 둘째 장은 하나·둘·셋을 직접 그리고 함께 짚는 세 칸이어서 수량 경험을 제공하며 고정된 사물 선화에 의미를 억지로 부여하지 않는다. unique_match는 잇기 정답이 없는 세 그림 자유 창작·무채점 활동이므로 해당 없음으로 검토했다. 한글 지시·세 번째 칸·페이지 번호가 잘리지 않았다. 세 낱말은 원본 V0 유닛 및 2026-12-08 읽기 전용 kid_safe 참 증거에 포함된다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증과 구별한다.",
+          "specSha256": "c82f1191282da53bd163c817243b258b25e12a3e6a5b3a94319f5f46ed63358b",
+          "htmlSha256": "93d4d2ff3398778ef4b5a21125991e0391c6541e2600a9cdbbf160fd1436334c"
+        }
+      },
+      {
+        "unitId": "animals",
+        "unitRevision": "unit-6d97ee97c39e03ba5f1e73a7",
+        "artifactRevision": "s1-r2",
+        "specSha256": "5142699d94b8de5bb2b0a8dd8fcb454ae92f388bcec94f7d3fa3bc1d140c1789",
+        "htmlSha256": "b0789716a71bf7158f28cb96211331db4284f90ca557ce28e95213771151c786",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/animals-s1-r2.html",
+        "parentGuide": "첫 장은 bear, bird의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bear–곰, bird–새, cat–고양이. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "animals",
+          "unitRevision": "unit-6d97ee97c39e03ba5f1e73a7",
+          "artifactRevision": "s1-r2",
+          "title": "동물 친구들 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "bear",
+            "bird",
+            "cat"
+          ],
+          "traceWords": [
+            "bear",
+            "bird"
+          ],
+          "matchWords": [
+            "bird",
+            "cat",
+            "bear"
+          ],
+          "labels": {
+            "bear": "곰",
+            "bird": "새",
+            "cat": "고양이"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 bear·bird 모델과 각 두 번의 점선·자유 줄을 보았다. 둥근 귀와 주둥이의 곰, 날개·부리의 새, 뾰족한 귀와 수염의 고양이가 구분되고 둘째 장 새·고양이·곰 순서는 왼쪽 낱말과 정렬되지 않아 연결 답이 유일하다. 한글 안내·그림 전체·푸터가 여백 안에 있다. bear·bird·cat은 원본 V0 유닛 단어이며 2026-12-08 읽기 전용 안전 자료에서 core_v0·kid_safe 참이다. 보호자 안내는 속도·완성도 평가와 숙달 산입을 배제한다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구를 대신했다고 주장하지 않는다.",
+          "specSha256": "5142699d94b8de5bb2b0a8dd8fcb454ae92f388bcec94f7d3fa3bc1d140c1789",
+          "htmlSha256": "b0789716a71bf7158f28cb96211331db4284f90ca557ce28e95213771151c786"
+        }
+      },
+      {
+        "unitId": "my-room",
+        "unitRevision": "unit-2991631a25d05ac2e998620b",
+        "artifactRevision": "s1-r2",
+        "specSha256": "76c5f92f8a58e2cf16e81f035183dc641e635a299d14d72dbacabdad0ee76a88",
+        "htmlSha256": "47becb24261020a477aa280d6a7bd0940c12249310b4a36d3c53205b462ec4a4",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/my-room-s1-r2.html",
+        "parentGuide": "첫 장은 bag, bed의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bag–가방, bed–침대, box–상자. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "my-room",
+          "unitRevision": "unit-2991631a25d05ac2e998620b",
+          "artifactRevision": "s1-r2",
+          "title": "내 방에서 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "bag",
+            "bed",
+            "box"
+          ],
+          "traceWords": [
+            "bag",
+            "bed"
+          ],
+          "matchWords": [
+            "bed",
+            "box",
+            "bag"
+          ],
+          "labels": {
+            "bag": "가방",
+            "bed": "침대",
+            "box": "상자"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 bag·bed 점선이 각각 두 번이며 자유 줄도 따로 있고 영문·한글 뜻이 대응함을 확인했다. 손잡이 달린 가방·침대·닫힌 상자 그림은 구별되며 둘째 장 침대·상자·가방의 비정렬 배치라 답이 유일하다. 연결 점·그림·하단 지시·푸터에 잘림이 없다. 세 단어는 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거의 승인어다. 활동을 노출로 설명하고 숙달 점수로 저장하지 않는 보호자 안내를 읽었다. 이것은 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증이 아니다.",
+          "specSha256": "76c5f92f8a58e2cf16e81f035183dc641e635a299d14d72dbacabdad0ee76a88",
+          "htmlSha256": "47becb24261020a477aa280d6a7bd0940c12249310b4a36d3c53205b462ec4a4"
+        }
+      },
+      {
+        "unitId": "first-picnic",
+        "unitRevision": "unit-fb59a939e3cf517e891a589e",
+        "artifactRevision": "s1-r2",
+        "specSha256": "c73b1eebaba2d48b21c30ad11c784670567a4cdac3899f8c33707a8333f5741c",
+        "htmlSha256": "2ade335bce60f12363c4f7a8a4480c801ef4229d8e71dbd76ee94f323128803c",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/first-picnic-s1-r2.html",
+        "parentGuide": "첫 장은 moon, dog의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: moon–달, dog–개, bag–가방. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "first-picnic",
+          "unitRevision": "unit-fb59a939e3cf517e891a589e",
+          "artifactRevision": "s1-r2",
+          "title": "소풍 되짚기 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "moon",
+            "dog",
+            "bag"
+          ],
+          "traceWords": [
+            "moon",
+            "dog"
+          ],
+          "matchWords": [
+            "dog",
+            "bag",
+            "moon"
+          ],
+          "labels": {
+            "moon": "달",
+            "dog": "개",
+            "bag": "가방"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 moon·dog 모델과 각 두 번의 점선·자유 줄을 확인했다. 초승달·축 늘어진 귀의 개·손잡이 가방은 서로 다른 대상이며 둘째 장 개·가방·달 순서로 연결 답이 유일하고 행 정렬 힌트가 없다. 소풍 되짚기의 선택어가 원본 유닛 wordIds에 포함되고 V0 및 2026-12-08 읽기 전용 kid_safe 참 증거와 맞는다. 한글 지시와 그림·푸터 모두 잘림 없이 인쇄 영역에 보였다. 보호자 안내는 따라 쓰기·색칠을 숙달 평가로 세지 않는다. AI 내용·인쇄 이미지 독립 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 결과는 아니다.",
+          "specSha256": "c73b1eebaba2d48b21c30ad11c784670567a4cdac3899f8c33707a8333f5741c",
+          "htmlSha256": "2ade335bce60f12363c4f7a8a4480c801ef4229d8e71dbd76ee94f323128803c"
+        }
+      },
+      {
+        "unitId": "body-friends",
+        "unitRevision": "unit-2285831b74760ec2b73dcd94",
+        "artifactRevision": "s1-r2",
+        "specSha256": "908a69975d6a986def705b70feef928223189061ceda0da7c868ce19cdf95a5c",
+        "htmlSha256": "1f05c47218f74bd390bfd5c3b20a94fac46c0db263550ef37cdd965c4e7a221b",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/body-friends-s1-r2.html",
+        "parentGuide": "첫 장은 hand, foot의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hand–손, foot–발, ear–귀. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "body-friends",
+          "unitRevision": "unit-2285831b74760ec2b73dcd94",
+          "artifactRevision": "s1-r2",
+          "title": "내 몸 친구 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "hand",
+            "foot",
+            "ear"
+          ],
+          "traceWords": [
+            "hand",
+            "foot"
+          ],
+          "matchWords": [
+            "foot",
+            "ear",
+            "hand"
+          ],
+          "labels": {
+            "hand": "손",
+            "foot": "발",
+            "ear": "귀"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 hand·foot 점선 각각 두 번과 자유 줄을 확인했다. 손은 펼친 다섯 손가락, 발은 발바닥과 다섯 발가락으로 나타나 장화 오해가 제거됐으며 귀 선화와도 구별된다. 둘째 장 발·귀·손 순서의 연결 답은 유일하다. 한글 지시·발가락·연결 점·하단 안내·푸터가 잘리지 않았다. 단어 세 개는 원본 V0 유닛 및 2026-12-08 개발 DB 읽기 전용 안전 증거와 일치한다. 노출 활동으로만 설명되고 숙달 채점은 없다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증을 뜻하지 않는다.",
+          "specSha256": "908a69975d6a986def705b70feef928223189061ceda0da7c868ce19cdf95a5c",
+          "htmlSha256": "1f05c47218f74bd390bfd5c3b20a94fac46c0db263550ef37cdd965c4e7a221b"
+        }
+      },
+      {
+        "unitId": "my-family",
+        "unitRevision": "unit-dbbad1a0765bf2273ea4d0d0",
+        "artifactRevision": "s1-r2",
+        "specSha256": "0c0a16de50a9f66d1067c79ef47499d8317c6522d921d99221f09d803f28f9d0",
+        "htmlSha256": "edd7c0adffa73dde4777c1b768eee00c7af2a08285dc207bcba5a2df1266cd92",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/my-family-s1-r2.html",
+        "parentGuide": "첫 장은 mom, dad의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: mom–엄마, dad–아빠, family–가족. 안내: 엄마라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요. / 아빠라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요. / 함께 지내거나 보고 싶은 사람을 그려요. 엄마·아빠를 모두 그릴 필요는 없어요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "my-family",
+          "unitRevision": "unit-dbbad1a0765bf2273ea4d0d0",
+          "artifactRevision": "s1-r2",
+          "title": "우리 가족 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "mom",
+            "dad",
+            "family"
+          ],
+          "traceWords": [
+            "mom",
+            "dad"
+          ],
+          "matchWords": [],
+          "labels": {
+            "mom": "엄마",
+            "dad": "아빠",
+            "family": "가족"
+          },
+          "createPrompts": [
+            "엄마라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요.",
+            "아빠라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요.",
+            "함께 지내거나 보고 싶은 사람을 그려요. 엄마·아빠를 모두 그릴 필요는 없어요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 mom·dad 각각 점선 두 번과 자유 쓰기 줄을 확인했다. 둘째 장은 실제나 상상 속 함께 있고 싶은 사람을 허용하고 엄마·아빠를 모두 그릴 필요가 없다고 명시해 가족 외모·성별·구성을 정답으로 판정하지 않는다. unique_match는 잇기 정답 없이 세 그림 자유 창작이며 그림 평가가 없음을 확인한 해당 없음 검토다. 긴 가족 지시문·세 칸·푸터가 모두 잘림 없이 보였다. mom·dad·family는 원본 V0 및 2026-12-08 읽기 전용 안전 증거의 승인어다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+          "specSha256": "0c0a16de50a9f66d1067c79ef47499d8317c6522d921d99221f09d803f28f9d0",
+          "htmlSha256": "edd7c0adffa73dde4777c1b768eee00c7af2a08285dc207bcba5a2df1266cd92"
+        }
+      },
+      {
+        "unitId": "breakfast",
+        "unitRevision": "unit-7e42dfc0f367401e2299bcda",
+        "artifactRevision": "s1-r2",
+        "specSha256": "f1a22d1456edf39ca84dba4280a53c2e7487dbe7657b823cf255b612b486c550",
+        "htmlSha256": "9fdad7b1afc1c5b362c16a1d14663c3c9c913267981c1a94d0ebb25dae6ace48",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/breakfast-s1-r2.html",
+        "parentGuide": "첫 장은 bread, rice의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bread–빵, rice–밥, egg–달걀. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "breakfast",
+          "unitRevision": "unit-7e42dfc0f367401e2299bcda",
+          "artifactRevision": "s1-r2",
+          "title": "아침 식탁 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "bread",
+            "rice",
+            "egg"
+          ],
+          "traceWords": [
+            "bread",
+            "rice"
+          ],
+          "matchWords": [
+            "rice",
+            "egg",
+            "bread"
+          ],
+          "labels": {
+            "bread": "빵",
+            "rice": "밥",
+            "egg": "달걀"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 bread·rice 모델과 각각 두 번의 점선·자유 줄을 확인했다. 식빵 한 조각·밥알이 있는 밥그릇·달걀은 서로 구분되고 둘째 장 밥·달걀·빵 순서가 왼쪽과 비정렬이라 각 연결 답이 유일하다. 따라 쓰기의 긴 bread도 오른쪽에서 잘리지 않고 그림·한글 지시·페이지 푸터가 모두 여백 안에 보인다. 세 낱말은 원본 V0 유닛에 포함되며 2026-12-08 읽기 전용 안전 자료의 core_v0·kid_safe가 참이다. 노출 활동이며 숙달 채점이 없다는 안내를 확인했다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증과 구별한다.",
+          "specSha256": "f1a22d1456edf39ca84dba4280a53c2e7487dbe7657b823cf255b612b486c550",
+          "htmlSha256": "9fdad7b1afc1c5b362c16a1d14663c3c9c913267981c1a94d0ebb25dae6ace48"
+        }
+      },
+      {
+        "unitId": "move-together",
+        "unitRevision": "unit-41a6bcdc1b9ee902363ec52f",
+        "artifactRevision": "s1-r2",
+        "specSha256": "2363ee0cf412c19cf7137d796eda6fa8c62972a4f8d4b8173bb6c6490267b4a9",
+        "htmlSha256": "fd92070baaf1f74e50d4e151fc3e55831f22d14b2e7369a9d640ba32714e5a7d",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/move-together-s1-r2.html",
+        "parentGuide": "첫 장은 run, sit의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: run–달리다, sit–앉다, up–위. 안내: 달리고 있는 나나 상상 속 친구를 그려 봐요. / 편하게 앉아 있는 사람을 그려 봐요. / 그림 위쪽에 두고 싶은 것을 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "move-together",
+          "unitRevision": "unit-41a6bcdc1b9ee902363ec52f",
+          "artifactRevision": "s1-r2",
+          "title": "같이 움직여 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "run",
+            "sit",
+            "up"
+          ],
+          "traceWords": [
+            "run",
+            "sit"
+          ],
+          "matchWords": [],
+          "labels": {
+            "run": "달리다",
+            "sit": "앉다",
+            "up": "위"
+          },
+          "createPrompts": [
+            "달리고 있는 나나 상상 속 친구를 그려 봐요.",
+            "편하게 앉아 있는 사람을 그려 봐요.",
+            "그림 위쪽에 두고 싶은 것을 그려 봐요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 run·sit를 각각 두 번 따라 쓰고 자유 줄에 쓸 수 있음을 확인했다. 달리는 사람·앉은 사람·그림 위쪽에 둘 것을 직접 그리는 세 과제가 행동·위치 맥락에 맞으며 고정 선화로 행동을 임의 판정하지 않는다. unique_match는 잇기 정답 없이 세 그림 자유 창작이고 평가가 없는 해당 없음 검토다. 한글 지시와 세 그리기 칸·페이지 번호·푸터가 잘리지 않았다. run·sit·up은 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거의 승인어다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구를 수행한 기록은 아니다.",
+          "specSha256": "2363ee0cf412c19cf7137d796eda6fa8c62972a4f8d4b8173bb6c6490267b4a9",
+          "htmlSha256": "fd92070baaf1f74e50d4e151fc3e55831f22d14b2e7369a9d640ba32714e5a7d"
+        }
+      },
+      {
+        "unitId": "big-small",
+        "unitRevision": "unit-d1b36543c5ace63b65eb6376",
+        "artifactRevision": "s1-r2",
+        "specSha256": "8365d20a386ac331acb449fcf911a83367266a341085a43c3171259403d89ec9",
+        "htmlSha256": "49cf6708bdbb1b758dbbed0a4e0418e49363393351d141fe097578466c2c2445",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/big-small-s1-r2.html",
+        "parentGuide": "첫 장은 big, small의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: big–큰, small–작은, tree–나무. 안내: 좋아하는 것을 크게 하나 그려 봐요. / 같은 것을 작게 하나 그리고 크기를 이야기해요. / 큰 나무나 작은 나무를 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "big-small",
+          "unitRevision": "unit-d1b36543c5ace63b65eb6376",
+          "artifactRevision": "s1-r2",
+          "title": "크고 작은 세상 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "big",
+            "small",
+            "tree"
+          ],
+          "traceWords": [
+            "big",
+            "small"
+          ],
+          "matchWords": [],
+          "labels": {
+            "big": "큰",
+            "small": "작은",
+            "tree": "나무"
+          },
+          "createPrompts": [
+            "좋아하는 것을 크게 하나 그려 봐요.",
+            "같은 것을 작게 하나 그리고 크기를 이야기해요.",
+            "큰 나무나 작은 나무를 자유롭게 그려 봐요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 big·small 모델과 각각 두 번의 점선·자유 줄을 확인했다. 둘째 장은 먼저 크게 그린 것과 같은 것을 작게 그리도록 해 비교 기준이 있고 나무는 자유 크기로 그리므로 정해진 외형을 답으로 강요하지 않는다. unique_match는 잇기 정답 없이 세 그림 자유 창작·무채점으로 확인한 해당 없음 검토다. small 점선 끝·한글 지시·세 칸·푸터에 잘림이 없었다. big·small·tree는 원본 V0 및 2026-12-08 읽기 전용 kid_safe 참 증거와 일치한다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+          "specSha256": "8365d20a386ac331acb449fcf911a83367266a341085a43c3171259403d89ec9",
+          "htmlSha256": "49cf6708bdbb1b758dbbed0a4e0418e49363393351d141fe097578466c2c2445"
+        }
+      },
+      {
+        "unitId": "everyday-review",
+        "unitRevision": "unit-fb591d8fffd9bed1b71fff50",
+        "artifactRevision": "s1-r2",
+        "specSha256": "1be02d2824b36ea152876924143eb5177a67e7cc1db818fb400b2c4222b7f5cc",
+        "htmlSha256": "13838e5415f7b99e0cab7b8899ebc53d39a5961fd20279fe8f8a2fd46b02de55",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/everyday-review-s1-r2.html",
+        "parentGuide": "첫 장은 hand, bread의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: hand–손, bread–빵, run–달리다. 안내: 손으로 하고 싶은 일을 그려 봐요. / 빵을 먹는 실제나 상상 속 장면을 그려 봐요. / 달리고 싶은 곳을 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "everyday-review",
+          "unitRevision": "unit-fb591d8fffd9bed1b71fff50",
+          "artifactRevision": "s1-r2",
+          "title": "하루 되짚기 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "hand",
+            "bread",
+            "run"
+          ],
+          "traceWords": [
+            "hand",
+            "bread"
+          ],
+          "matchWords": [],
+          "labels": {
+            "hand": "손",
+            "bread": "빵",
+            "run": "달리다"
+          },
+          "createPrompts": [
+            "손으로 하고 싶은 일을 그려 봐요.",
+            "빵을 먹는 실제나 상상 속 장면을 그려 봐요.",
+            "달리고 싶은 곳을 자유롭게 그려 봐요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 hand·bread를 각각 두 번 따라 쓰는 점선과 자유 줄을 확인했다. 손으로 할 일·빵을 먹는 실제나 상상 장면·달리고 싶은 장소의 세 과제는 각 단어 뜻에 관련되고 자유로운 그림을 허용한다. unique_match는 잇기 정답이 없고 세 그림 자유 창작이며 정해진 그림 평가가 없음을 확인한 해당 없음 검토다. 긴 bread 점선·한글 지시·그리기 칸·푸터에 잘림이 없었다. 선택어는 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거에 포함된다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증을 의미하지 않는다.",
+          "specSha256": "1be02d2824b36ea152876924143eb5177a67e7cc1db818fb400b2c4222b7f5cc",
+          "htmlSha256": "13838e5415f7b99e0cab7b8899ebc53d39a5961fd20279fe8f8a2fd46b02de55"
+        }
+      },
+      {
+        "unitId": "dress-up",
+        "unitRevision": "unit-256a7a52905fa8c75513eb0a",
+        "artifactRevision": "s1-r2",
+        "specSha256": "fa914ba8a501b2be8f022eb3353e67015c6171fb1339666f44a1795d7a27e81a",
+        "htmlSha256": "f1f69f8c21e921339e66caa3b5a8f2d86895d1fb577cfd66028227404feedae7",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/dress-up-s1-r2.html",
+        "parentGuide": "첫 장은 hat, shoe의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hat–모자, shoe–신발, bag–가방. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "dress-up",
+          "unitRevision": "unit-256a7a52905fa8c75513eb0a",
+          "artifactRevision": "s1-r2",
+          "title": "외출 준비 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "hat",
+            "shoe",
+            "bag"
+          ],
+          "traceWords": [
+            "hat",
+            "shoe"
+          ],
+          "matchWords": [
+            "shoe",
+            "bag",
+            "hat"
+          ],
+          "labels": {
+            "hat": "모자",
+            "shoe": "신발",
+            "bag": "가방"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 hat·shoe 모델과 각 두 번의 점선·자유 줄을 보았다. 모자의 챙·신발의 끈과 밑창·가방의 손잡이와 주머니가 서로 다른 대상임을 보여 주고 둘째 장 신발·가방·모자 순서이므로 연결 답이 유일하다. 영문 철자·한글 뜻·연결 점·그림·푸터가 잘리지 않았다. 세 낱말은 원본 V0 유닛 및 2026-12-08 읽기 전용 안전 증거의 core_v0·kid_safe 참과 맞는다. 인쇄·색칠·따라 쓰기는 숙달 채점으로 쓰지 않는다는 안내를 확인했다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 결과는 아니다.",
+          "specSha256": "fa914ba8a501b2be8f022eb3353e67015c6171fb1339666f44a1795d7a27e81a",
+          "htmlSha256": "f1f69f8c21e921339e66caa3b5a8f2d86895d1fb577cfd66028227404feedae7"
+        }
+      },
+      {
+        "unitId": "animal-homes",
+        "unitRevision": "unit-19deddcf5b8d9e717e47a16c",
+        "artifactRevision": "s1-r2",
+        "specSha256": "0890a6040e28876054216723ba7d9005df02a88969150b58c044846ae02a4084",
+        "htmlSha256": "76a3fef037fb4c6a1c91a7c29f28b7bda03fe8f417201330e8f1faf46580a67b",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/animal-homes-s1-r2.html",
+        "parentGuide": "첫 장은 horse, mouse의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: horse–말, mouse–생쥐, cat–고양이. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "animal-homes",
+          "unitRevision": "unit-19deddcf5b8d9e717e47a16c",
+          "artifactRevision": "s1-r2",
+          "title": "동물의 집 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "horse",
+            "mouse",
+            "cat"
+          ],
+          "traceWords": [
+            "horse",
+            "mouse"
+          ],
+          "matchWords": [
+            "mouse",
+            "cat",
+            "horse"
+          ],
+          "labels": {
+            "horse": "말",
+            "mouse": "생쥐",
+            "cat": "고양이"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 horse·mouse의 점선이 각각 두 번이고 자유 줄도 있음을 확인했다. 긴 주둥이·갈기의 말, 둥근 귀와 가는 수염·꼬리의 생쥐, 뾰족한 귀의 고양이는 구별되며 둘째 장 생쥐·고양이·말 순서의 답이 유일하다. horse와 mouse의 두 번째 점선도 잘리지 않고 한글 지시·여백·푸터가 유지된다. 세 단어는 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거의 승인어다. 노출 활동 안내와 무숙달 채점 계약을 확인했다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증과 구별한다.",
+          "specSha256": "0890a6040e28876054216723ba7d9005df02a88969150b58c044846ae02a4084",
+          "htmlSha256": "76a3fef037fb4c6a1c91a7c29f28b7bda03fe8f417201330e8f1faf46580a67b"
+        }
+      },
+      {
+        "unitId": "warm-cold",
+        "unitRevision": "unit-7f894e1e76457d40a81203fd",
+        "artifactRevision": "s1-r2",
+        "specSha256": "80ca92ccc96b9bb15bc6964f99ae7807eec5affa9627acd01a9535b2f8ebc9f9",
+        "htmlSha256": "ef4a79ba2c16439cbdcc82ce1dd2fddf94a73d06837b276896c2ee93c83ec01c",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/warm-cold-s1-r2.html",
+        "parentGuide": "첫 장은 hot, cold의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: hot–더운·뜨거운, cold–추운·차가운, water–물. 안내: 덥다고 느끼는 날을 상상해서 그려요. 뜨거운 물건을 만지지는 않아요. / 춥다고 느끼는 날을 상상해서 그려 봐요. / 물로 하고 싶은 일을 그리고 느낌을 이야기해요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "warm-cold",
+          "unitRevision": "unit-7f894e1e76457d40a81203fd",
+          "artifactRevision": "s1-r2",
+          "title": "따뜻하고 시원해 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "hot",
+            "cold",
+            "water"
+          ],
+          "traceWords": [
+            "hot",
+            "cold"
+          ],
+          "matchWords": [],
+          "labels": {
+            "hot": "더운·뜨거운",
+            "cold": "추운·차가운",
+            "water": "물"
+          },
+          "createPrompts": [
+            "덥다고 느끼는 날을 상상해서 그려요. 뜨거운 물건을 만지지는 않아요.",
+            "춥다고 느끼는 날을 상상해서 그려 봐요.",
+            "물로 하고 싶은 일을 그리고 느낌을 이야기해요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/offline_contract_audit",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "실제 PDF 두 쪽에서 hot·cold 각각 점선 두 번과 자유 줄을 확인했다. 더운 날·추운 날·물로 하고 싶은 일을 상상해 그리도록 하며 뜨거운 물건을 만지지 말라는 지시가 실제 인쇄 이미지에 보인다. unique_match는 잇기 정답 없이 세 그림 자유 창작이고 고정 그림 평가가 없는 해당 없음 검토다. 긴 온도 뜻·안전 지시·세 칸·푸터에 잘림이 없었다. hot·cold·water는 원본 V0 유닛 및 2026-12-08 읽기 전용 kid_safe 참 증거와 일치한다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+          "specSha256": "80ca92ccc96b9bb15bc6964f99ae7807eec5affa9627acd01a9535b2f8ebc9f9",
+          "htmlSha256": "ef4a79ba2c16439cbdcc82ce1dd2fddf94a73d06837b276896c2ee93c83ec01c"
+        }
+      },
+      {
+        "unitId": "feelings",
+        "unitRevision": "unit-661f7b6bb40a6975f116a5a8",
+        "artifactRevision": "s1-r2",
+        "specSha256": "042ece3c5b2ca8417732b6c17da05142490b450193defd45fa17dd45482ef637",
+        "htmlSha256": "1678b19d7540611b20b6be1b54946172bcc2a07e1c6db66c19122960015ea7a4",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/feelings-s1-r2.html",
+        "parentGuide": "첫 장은 happy, sad의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: happy–기쁜, sad–슬픈, family–가족. 안내: 기쁜 마음을 색·선·표정으로 그려 봐요. / 슬픈 마음을 색·선·표정으로 그려요. 이야기하지 않아도 괜찮아요. / 함께 있고 싶은 실제나 상상 속 사람을 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "feelings",
+          "unitRevision": "unit-661f7b6bb40a6975f116a5a8",
+          "artifactRevision": "s1-r2",
+          "title": "마음 날씨 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "happy",
+            "sad",
+            "family"
+          ],
+          "traceWords": [
+            "happy",
+            "sad"
+          ],
+          "matchWords": [],
+          "labels": {
+            "happy": "기쁜",
+            "sad": "슬픈",
+            "family": "가족"
+          },
+          "createPrompts": [
+            "기쁜 마음을 색·선·표정으로 그려 봐요.",
+            "슬픈 마음을 색·선·표정으로 그려요. 이야기하지 않아도 괜찮아요.",
+            "함께 있고 싶은 실제나 상상 속 사람을 자유롭게 그려 봐요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "042ece3c5b2ca8417732b6c17da05142490b450193defd45fa17dd45482ef637",
+          "htmlSha256": "1678b19d7540611b20b6be1b54946172bcc2a07e1c6db66c19122960015ea7a4",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "The Korean meanings of happy and sad agree with the words. Children may express feelings with colors, lines, or faces and may decline to talk about sadness. The family task permits real or imagined companions without requiring a fixed family structure. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "garden-trip",
+        "unitRevision": "unit-9bd9d40abc5c7b2a20d79afd",
+        "artifactRevision": "s1-r2",
+        "specSha256": "f6299a22e1c45db36a2cc7b73b259a047236234cfc25ef557a75eb588faa6f11",
+        "htmlSha256": "25b0f00e6218c2c3f6b0d10b451e642631bed3d6a270ca057109a5a155e59612",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/garden-trip-s1-r2.html",
+        "parentGuide": "첫 장은 tree, bird의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: tree–나무, bird–새, sun–해. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "garden-trip",
+          "unitRevision": "unit-9bd9d40abc5c7b2a20d79afd",
+          "artifactRevision": "s1-r2",
+          "title": "정원 산책 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "tree",
+            "bird",
+            "sun"
+          ],
+          "traceWords": [
+            "tree",
+            "bird"
+          ],
+          "matchWords": [
+            "bird",
+            "sun",
+            "tree"
+          ],
+          "labels": {
+            "tree": "나무",
+            "bird": "새",
+            "sun": "해"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "f6299a22e1c45db36a2cc7b73b259a047236234cfc25ef557a75eb588faa6f11",
+          "htmlSha256": "25b0f00e6218c2c3f6b0d10b451e642631bed3d6a270ca057109a5a155e59612",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Tree, bird, and sun agree with the Korean meanings and line drawings. The picture column is bird, sun, tree. Each word has exactly one distinct corresponding picture. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "outside-review",
+        "unitRevision": "unit-8bd10714d1d00da0ffad9650",
+        "artifactRevision": "s1-r2",
+        "specSha256": "be142da36434ccb42a4ed604285ea4fd1bc3f222d283b6372282253059d2199e",
+        "htmlSha256": "26398b27ae018b3a60b6e80f5508b44f351d0ab5e9132d8e3601e34599db4ce9",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/outside-review-s1-r2.html",
+        "parentGuide": "첫 장은 hat, shoe의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hat–모자, shoe–신발, horse–말. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "outside-review",
+          "unitRevision": "unit-8bd10714d1d00da0ffad9650",
+          "artifactRevision": "s1-r2",
+          "title": "바깥 되짚기 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "hat",
+            "shoe",
+            "horse"
+          ],
+          "traceWords": [
+            "hat",
+            "shoe"
+          ],
+          "matchWords": [
+            "shoe",
+            "horse",
+            "hat"
+          ],
+          "labels": {
+            "hat": "모자",
+            "shoe": "신발",
+            "horse": "말"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "be142da36434ccb42a4ed604285ea4fd1bc3f222d283b6372282253059d2199e",
+          "htmlSha256": "26398b27ae018b3a60b6e80f5508b44f351d0ab5e9132d8e3601e34599db4ce9",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Hat, shoe, and horse agree with the Korean meanings and the hat, shoe, and horse head line drawings. The picture column is shoe, horse, hat, with one unique target for each word. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "hands-help",
+        "unitRevision": "unit-ce898975fbaebda94784d447",
+        "artifactRevision": "s1-r2",
+        "specSha256": "3fb3b490323d55382662d10ade7b797b8b3daafee7acedf8027d016457e6b2f2",
+        "htmlSha256": "9f0fd01b3022ffcac50fc94e50214f0a7bf6934b660f2e325c04eb7244215193",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/hands-help-s1-r2.html",
+        "parentGuide": "첫 장은 hand, arm의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hand–손, arm–팔, box–상자. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "hands-help",
+          "unitRevision": "unit-ce898975fbaebda94784d447",
+          "artifactRevision": "s1-r2",
+          "title": "손으로 함께 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "hand",
+            "arm",
+            "box"
+          ],
+          "traceWords": [
+            "hand",
+            "arm"
+          ],
+          "matchWords": [
+            "arm",
+            "box",
+            "hand"
+          ],
+          "labels": {
+            "hand": "손",
+            "arm": "팔",
+            "box": "상자"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "3fb3b490323d55382662d10ade7b797b8b3daafee7acedf8027d016457e6b2f2",
+          "htmlSha256": "9f0fd01b3022ffcac50fc94e50214f0a7bf6934b660f2e325c04eb7244215193",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Hand is an open hand, arm is a bent arm, and box is a three dimensional box. The whole silhouettes distinguish the hand from the arm. Each word has one unique picture target. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "feet-go",
+        "unitRevision": "unit-e75413b27a74999e86adf945",
+        "artifactRevision": "s1-r2",
+        "specSha256": "2d2e58baad3c9abfc10b095f8db3a0cf203f1afb3d995d8d68a6608822e37cf8",
+        "htmlSha256": "01ca8ffd2dd23f6889064acd9b7dd908082d388fc51c83e32c81ec5bbfbed7e9",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/feet-go-s1-r2.html",
+        "parentGuide": "첫 장은 foot, leg의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: foot–발, leg–다리, sit–앉다. 안내: 내 발이나 상상 속 친구의 발을 그려 봐요. / 사람을 그리고 다리를 함께 찾아봐요. 막대 사람도 좋아요. / 편하게 앉아 있는 사람을 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "feet-go",
+          "unitRevision": "unit-e75413b27a74999e86adf945",
+          "artifactRevision": "s1-r2",
+          "title": "발로 출발 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "foot",
+            "leg",
+            "sit"
+          ],
+          "traceWords": [
+            "foot",
+            "leg"
+          ],
+          "matchWords": [],
+          "labels": {
+            "foot": "발",
+            "leg": "다리",
+            "sit": "앉다"
+          },
+          "createPrompts": [
+            "내 발이나 상상 속 친구의 발을 그려 봐요.",
+            "사람을 그리고 다리를 함께 찾아봐요. 막대 사람도 좋아요.",
+            "편하게 앉아 있는 사람을 자유롭게 그려 봐요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "2d2e58baad3c9abfc10b095f8db3a0cf203f1afb3d995d8d68a6608822e37cf8",
+          "htmlSha256": "01ca8ffd2dd23f6889064acd9b7dd908082d388fc51c83e32c81ec5bbfbed7e9",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Foot and leg have distinct Korean meanings. The three tasks ask for a real or imagined foot, a person whose legs can be found together with a caregiver, and a comfortably seated person. Stick figures are explicitly welcome and no finished body drawing is prescribed. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "look-listen",
+        "unitRevision": "unit-8f07905c76d63d72d3b0da2c",
+        "artifactRevision": "s1-r2",
+        "specSha256": "7fdd6e20b885a9f81b4f83f2a473f621846bc19e8e618686d8c175b2867f6075",
+        "htmlSha256": "01407f5521f623a631ebfe13b495af09a0e2fe50690cf1085483ccb32d6b0f7a",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/look-listen-s1-r2.html",
+        "parentGuide": "첫 장은 eye, ear의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: eye–눈, ear–귀, mouth–입. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "look-listen",
+          "unitRevision": "unit-8f07905c76d63d72d3b0da2c",
+          "artifactRevision": "s1-r2",
+          "title": "보고 들어요 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "eye",
+            "ear",
+            "mouth"
+          ],
+          "traceWords": [
+            "eye",
+            "ear"
+          ],
+          "matchWords": [
+            "ear",
+            "mouth",
+            "eye"
+          ],
+          "labels": {
+            "eye": "눈",
+            "ear": "귀",
+            "mouth": "입"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "7fdd6e20b885a9f81b4f83f2a473f621846bc19e8e618686d8c175b2867f6075",
+          "htmlSha256": "01407f5521f623a631ebfe13b495af09a0e2fe50690cf1085483ccb32d6b0f7a",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Eye, ear, and mouth agree with the Korean meanings and clearly distinct organ line drawings. The picture column is ear, mouth, eye, so every word has exactly one target. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "night-day",
+        "unitRevision": "unit-02b4a147ab8d1973123a2bb4",
+        "artifactRevision": "s1-r2",
+        "specSha256": "ab82ad2c9fe69ea1a54de679eebe6714e6d0fd1d569242834e941b1f2018570f",
+        "htmlSha256": "8e9a3de645defb5a4c435a2481a92b53e8191dc5d36ea721cd212eb8cc4a7387",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/night-day-s1-r2.html",
+        "parentGuide": "첫 장은 sun, moon의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: sun–해, moon–달, star–별. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "night-day",
+          "unitRevision": "unit-02b4a147ab8d1973123a2bb4",
+          "artifactRevision": "s1-r2",
+          "title": "낮에서 밤으로 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "sun",
+            "moon",
+            "star"
+          ],
+          "traceWords": [
+            "sun",
+            "moon"
+          ],
+          "matchWords": [
+            "moon",
+            "star",
+            "sun"
+          ],
+          "labels": {
+            "sun": "해",
+            "moon": "달",
+            "star": "별"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "ab82ad2c9fe69ea1a54de679eebe6714e6d0fd1d569242834e941b1f2018570f",
+          "htmlSha256": "8e9a3de645defb5a4c435a2481a92b53e8191dc5d36ea721cd212eb8cc4a7387",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "The sun has rays, the moon is a crescent, and the star has a star outline. The Korean meanings agree. The picture column is moon, star, sun and provides one unique target per word. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "snack-party",
+        "unitRevision": "unit-8ebb32bbff74eb3254d84426",
+        "artifactRevision": "s1-r2",
+        "specSha256": "2f3b05ae49684c1253549972c161fd8824a217ef800c9fbadaeae2a0bf4db550",
+        "htmlSha256": "07ae5d8deeb9004a57726a44f9e7d9218ba080086e061a27898b7d08933b6512",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/snack-party-s1-r2.html",
+        "parentGuide": "첫 장은 cake, bread의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: cake–케이크, bread–빵, egg–달걀. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "snack-party",
+          "unitRevision": "unit-8ebb32bbff74eb3254d84426",
+          "artifactRevision": "s1-r2",
+          "title": "간식 잔치 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "cake",
+            "bread",
+            "egg"
+          ],
+          "traceWords": [
+            "cake",
+            "bread"
+          ],
+          "matchWords": [
+            "bread",
+            "egg",
+            "cake"
+          ],
+          "labels": {
+            "cake": "케이크",
+            "bread": "빵",
+            "egg": "달걀"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "2f3b05ae49684c1253549972c161fd8824a217ef800c9fbadaeae2a0bf4db550",
+          "htmlSha256": "07ae5d8deeb9004a57726a44f9e7d9218ba080086e061a27898b7d08933b6512",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Cake is a slice with a candle, bread is a loaf slice, and egg has an egg outline. The Korean meanings agree. The picture column is bread, egg, cake with three distinct unique targets. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "together-review",
+        "unitRevision": "unit-ad24aa438d747be9f27884c7",
+        "artifactRevision": "s1-r2",
+        "specSha256": "849d0b44f85c6e58841b123d2f559e3294c80e02fc575504c568febbb1361a31",
+        "htmlSha256": "fe71f6b5ca78bd4de6670aeb2f0e2c7c4ad74361f189bbbabdb2918ac36f3a02",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/together-review-s1-r2.html",
+        "parentGuide": "첫 장은 arm, leg의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: arm–팔, leg–다리, eye–눈. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "together-review",
+          "unitRevision": "unit-ad24aa438d747be9f27884c7",
+          "artifactRevision": "s1-r2",
+          "title": "함께 되짚기 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "arm",
+            "leg",
+            "eye"
+          ],
+          "traceWords": [
+            "arm",
+            "leg"
+          ],
+          "matchWords": [
+            "leg",
+            "eye",
+            "arm"
+          ],
+          "labels": {
+            "arm": "팔",
+            "leg": "다리",
+            "eye": "눈"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "849d0b44f85c6e58841b123d2f559e3294c80e02fc575504c568febbb1361a31",
+          "htmlSha256": "fe71f6b5ca78bd4de6670aeb2f0e2c7c4ad74361f189bbbabdb2918ac36f3a02",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Arm is a bent arm, leg includes the knee and foot, and eye is an eye outline. The Korean meanings agree. The picture column is leg, eye, arm with one distinct target for each word. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "color-room",
+        "unitRevision": "unit-c38500ddd1bbcee62c1a9f8b",
+        "artifactRevision": "s1-r2",
+        "specSha256": "d86e303ec23510202f5e837e9f88b99d96c7fa595bc13cbc91a09bf0ed11a542",
+        "htmlSha256": "8988f2b593a6c9e7faa0ca20664460dddba426064f14667832397504c3fd8e67",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/color-room-s1-r2.html",
+        "parentGuide": "첫 장은 red, blue의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: red–빨강, blue–파랑, bed–침대. 안내: 상상 속 방에서 빨강으로 꾸미고 싶은 것을 그려요. / 같은 방에서 파랑으로 꾸미고 싶은 것을 그려요. / 침대와 이불을 그리고 원하는 색으로 꾸며 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "color-room",
+          "unitRevision": "unit-c38500ddd1bbcee62c1a9f8b",
+          "artifactRevision": "s1-r2",
+          "title": "알록달록 내 방 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "red",
+            "blue",
+            "bed"
+          ],
+          "traceWords": [
+            "red",
+            "blue"
+          ],
+          "matchWords": [],
+          "labels": {
+            "red": "빨강",
+            "blue": "파랑",
+            "bed": "침대"
+          },
+          "createPrompts": [
+            "상상 속 방에서 빨강으로 꾸미고 싶은 것을 그려요.",
+            "같은 방에서 파랑으로 꾸미고 싶은 것을 그려요.",
+            "침대와 이불을 그리고 원하는 색으로 꾸며 봐요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "d86e303ec23510202f5e837e9f88b99d96c7fa595bc13cbc91a09bf0ed11a542",
+          "htmlSha256": "8988f2b593a6c9e7faa0ca20664460dddba426064f14667832397504c3fd8e67",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Red and blue are applied to objects chosen by the child in an imagined room. The bed and blanket can be decorated with any preferred colors. These three tasks address color through caregiver conversation and original drawing rather than a monochrome color guessing exercise. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "count-picnic",
+        "unitRevision": "unit-939df57842b0bddacf99a17a",
+        "artifactRevision": "s1-r2",
+        "specSha256": "7794b1790ccfce3293d00194537511ba5aa0949a03107067a7100ec5300a987e",
+        "htmlSha256": "4208532fe1470c4cb9ea0dc217e34cc72b2d93d122c1aba2670575d5525d4d0f",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/count-picnic-s1-r2.html",
+        "parentGuide": "첫 장은 one, two의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: one–하나, two–둘, cup–컵. 안내: 소풍에 가져가고 싶은 것 하나를 그려 봐요. / 소풍에 가져가고 싶은 것 둘을 그려 봐요. / 소풍에서 쓰고 싶은 컵을 그리고 자유롭게 꾸며요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "count-picnic",
+          "unitRevision": "unit-939df57842b0bddacf99a17a",
+          "artifactRevision": "s1-r2",
+          "title": "소풍에서 세기 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "one",
+            "two",
+            "cup"
+          ],
+          "traceWords": [
+            "one",
+            "two"
+          ],
+          "matchWords": [],
+          "labels": {
+            "one": "하나",
+            "two": "둘",
+            "cup": "컵"
+          },
+          "createPrompts": [
+            "소풍에 가져가고 싶은 것 하나를 그려 봐요.",
+            "소풍에 가져가고 싶은 것 둘을 그려 봐요.",
+            "소풍에서 쓰고 싶은 컵을 그리고 자유롭게 꾸며요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "7794b1790ccfce3293d00194537511ba5aa0949a03107067a7100ec5300a987e",
+          "htmlSha256": "4208532fe1470c4cb9ea0dc217e34cc72b2d93d122c1aba2670575d5525d4d0f",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "One and two refer to child selected picnic objects to draw and discuss. The cup is drawn and freely decorated. The tasks communicate quantity and object meaning without prescribing a particular object or judging drawing quality. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "family-trip",
+        "unitRevision": "unit-05228a901ea483a29f196876",
+        "artifactRevision": "s1-r2",
+        "specSha256": "57f94c3b33b1e130a813384bc1aeabbaad176821ae01f9873af0fb2fa6542eb3",
+        "htmlSha256": "e67be14e3b38d1dc42012d5d602fdcc84a830435437104b358d8b9e7a99016bb",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/family-trip-s1-r2.html",
+        "parentGuide": "첫 장은 family, mom의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: family–가족, mom–엄마, dad–아빠. 안내: 함께 나들이하고 싶은 실제나 상상 속 사람을 그려요. / 엄마라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요. / 아빠라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "family-trip",
+          "unitRevision": "unit-05228a901ea483a29f196876",
+          "artifactRevision": "s1-r2",
+          "title": "가족 나들이 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "family",
+            "mom",
+            "dad"
+          ],
+          "traceWords": [
+            "family",
+            "mom"
+          ],
+          "matchWords": [],
+          "labels": {
+            "family": "가족",
+            "mom": "엄마",
+            "dad": "아빠"
+          },
+          "createPrompts": [
+            "함께 나들이하고 싶은 실제나 상상 속 사람을 그려요.",
+            "엄마라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요.",
+            "아빠라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "57f94c3b33b1e130a813384bc1aeabbaad176821ae01f9873af0fb2fa6542eb3",
+          "htmlSha256": "e67be14e3b38d1dc42012d5d602fdcc84a830435437104b358d8b9e7a99016bb",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "The family task allows real or imagined people for an outing. The mom and dad tasks ask children to say the word and draw a destination, explicitly allowing them not to draw a particular person. The activity does not require two parents or disclosure of actual family members. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "animal-sounds",
+        "unitRevision": "unit-43c000e2ba9ce376c241dfd1",
+        "artifactRevision": "s1-r2",
+        "specSha256": "87ed5169a1afef60bfee0245c3d79273137fc7179e473a81e59366800b6ef0d0",
+        "htmlSha256": "60513aeab8c681db66c9b794cba06eb295faabf4487f20d9ce0ed828e4e8ac44",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/animal-sounds-s1-r2.html",
+        "parentGuide": "첫 장은 bear, bird의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: bear–곰, bird–새, horse–말. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "animal-sounds",
+          "unitRevision": "unit-43c000e2ba9ce376c241dfd1",
+          "artifactRevision": "s1-r2",
+          "title": "동물 다시 듣기 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-match",
+          "words": [
+            "bear",
+            "bird",
+            "horse"
+          ],
+          "traceWords": [
+            "bear",
+            "bird"
+          ],
+          "matchWords": [
+            "bird",
+            "horse",
+            "bear"
+          ],
+          "labels": {
+            "bear": "곰",
+            "bird": "새",
+            "horse": "말"
+          },
+          "createPrompts": []
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "87ed5169a1afef60bfee0245c3d79273137fc7179e473a81e59366800b6ef0d0",
+          "htmlSha256": "60513aeab8c681db66c9b794cba06eb295faabf4487f20d9ce0ed828e4e8ac44",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Bear has round ears and a muzzle, bird has a beak, wing, and feet, and horse has a long face and mane. The Korean meanings agree. The picture column is bird, horse, bear with three distinct unique targets. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "opposite-play",
+        "unitRevision": "unit-1a64441380860eb8a980c71a",
+        "artifactRevision": "s1-r2",
+        "specSha256": "5ee1b1a376e18bb5385cd58fb999789847e86e33f7a1cc95c5ec609b3b63136c",
+        "htmlSha256": "057c2baf2b7598f5b4c7326f48ce407f040ae818cd836905d4029aa0fe9e6695",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/opposite-play-s1-r2.html",
+        "parentGuide": "첫 장은 big, small의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: big–큰, small–작은, up–위. 안내: 좋아하는 것을 크게 하나 그려 봐요. / 같은 것을 작게 하나 그리고 크기를 이야기해요. / 위쪽에 두고 싶은 것을 아이가 골라 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "opposite-play",
+          "unitRevision": "unit-1a64441380860eb8a980c71a",
+          "artifactRevision": "s1-r2",
+          "title": "반대말 놀이 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "big",
+            "small",
+            "up"
+          ],
+          "traceWords": [
+            "big",
+            "small"
+          ],
+          "matchWords": [],
+          "labels": {
+            "big": "큰",
+            "small": "작은",
+            "up": "위"
+          },
+          "createPrompts": [
+            "좋아하는 것을 크게 하나 그려 봐요.",
+            "같은 것을 작게 하나 그리고 크기를 이야기해요.",
+            "위쪽에 두고 싶은 것을 아이가 골라 그려 봐요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "5ee1b1a376e18bb5385cd58fb999789847e86e33f7a1cc95c5ec609b3b63136c",
+          "htmlSha256": "057c2baf2b7598f5b4c7326f48ce407f040ae818cd836905d4029aa0fe9e6695",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Big and small ask the child to draw the same chosen object at different sizes and discuss the comparison. Up asks the child to choose something to place toward the top. The size contrast and position agree with the word meanings. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      },
+      {
+        "unitId": "island-review",
+        "unitRevision": "unit-432e838f1a2a86f9d34bbf65",
+        "artifactRevision": "s1-r2",
+        "specSha256": "1f5ecb77c661a113d4f69e8a0ddd53f47c4b9656eccb66e08a2d14a0a01a0bd7",
+        "htmlSha256": "71514ebecfcd3fb6977fcb66da7bddfc224e2827858d25a8dcba38df264418cf",
+        "pages": 2,
+        "htmlPath": "/worksheets/everyen-play/island-review-s1-r2.html",
+        "parentGuide": "첫 장은 red, two의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: red–빨강, two–둘, happy–기쁜. 안내: 기분 좋아지는 것을 그리고 원하는 곳에 빨강을 더해요. / 상상 속 친구 둘이나 좋아하는 것 둘을 그려 봐요. / 기쁜 마음을 자유로운 색이나 선으로 표현해 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+        "spec": {
+          "schemaVersion": 2,
+          "unitId": "island-review",
+          "unitRevision": "unit-432e838f1a2a86f9d34bbf65",
+          "artifactRevision": "s1-r2",
+          "title": "소리 섬 되짚기 · 손으로 놀아요",
+          "vLevel": 0,
+          "mode": "trace-create",
+          "words": [
+            "red",
+            "two",
+            "happy"
+          ],
+          "traceWords": [
+            "red",
+            "two"
+          ],
+          "matchWords": [],
+          "labels": {
+            "red": "빨강",
+            "two": "둘",
+            "happy": "기쁜"
+          },
+          "createPrompts": [
+            "기분 좋아지는 것을 그리고 원하는 곳에 빨강을 더해요.",
+            "상상 속 친구 둘이나 좋아하는 것 둘을 그려 봐요.",
+            "기쁜 마음을 자유로운 색이나 선으로 표현해 봐요."
+          ]
+        },
+        "review": {
+          "kind": "ai_review",
+          "model": "codex",
+          "producerId": "/root",
+          "reviewerId": "/root/worksheet_content_review_b",
+          "specSha256": "1f5ecb77c661a113d4f69e8a0ddd53f47c4b9656eccb66e08a2d14a0a01a0bd7",
+          "htmlSha256": "71514ebecfcd3fb6977fcb66da7bddfc224e2827858d25a8dcba38df264418cf",
+          "checks": {
+            "word_picture": true,
+            "word_safety": true,
+            "trace": true,
+            "unique_match": true,
+            "print_layout": true
+          },
+          "notes": "Red is added to a location chosen by the child, two refers to imagined friends or two favorite objects, and happy is expressed with freely chosen colors or lines. Each of the three tasks gives the child a meaningful creative choice. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+        }
+      }
+    ]
+  },
+  "brand": "8ded9c49",
+  "units": 30,
+  "pages": 60,
+  "courseBodiesChanged": 0,
+  "worksheetStatus": "rendered",
+  "published": false
+}

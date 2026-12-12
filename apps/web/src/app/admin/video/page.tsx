@@ -20,6 +20,7 @@
 import type { Metadata } from 'next'
 
 import { requireAdmin } from '@/lib/auth/require-admin'
+import { PlayPipelinePanel } from '@/components/admin/PlayPipelinePanel'
 import { createAdminClient } from '@/lib/supabase/admin'
 import {
   evidenceDrift,
@@ -72,6 +73,7 @@ export default async function AdminVideoPage({
   const requests = await loadRequestBoard(db as never, plan)
 
   return (
+    <><PlayPipelinePanel pipeline="video" />
     <VideoConsoleClient
       data={console_}
       drift={drift}
@@ -81,5 +83,6 @@ export default async function AdminVideoPage({
       requests={requests}
       prefill={replacePrefill(requests, searchParams.replace)}
     />
+    </>
   )
 }

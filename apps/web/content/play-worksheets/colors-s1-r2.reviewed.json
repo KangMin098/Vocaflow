@@ -1,0 +1,55 @@
+{
+  "unitId": "colors",
+  "unitRevision": "unit-1dcdba3b5073a7fde549449e",
+  "artifactRevision": "s1-r2",
+  "specSha256": "7a64f3c3fd944cc66d9b5648b60706388cf002755bb30df9ff07c8eeacd2245c",
+  "htmlSha256": "c5e29f24733ce35ac266eca223b645e06a49f4af085e1e200c4c6588dffea97c",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/colors-s1-r2.html",
+  "parentGuide": "첫 장은 red, blue의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: red–빨강, blue–파랑, yellow–노랑. 안내: 좋아하는 것을 그리고 빨강으로 꾸며 봐요. / 파랑이 떠오르는 것을 그리거나 칠해 봐요. / 노랑으로 꾸미고 싶은 것을 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "colors",
+    "unitRevision": "unit-1dcdba3b5073a7fde549449e",
+    "artifactRevision": "s1-r2",
+    "title": "색깔 정원 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "red",
+      "blue",
+      "yellow"
+    ],
+    "traceWords": [
+      "red",
+      "blue"
+    ],
+    "matchWords": [],
+    "labels": {
+      "red": "빨강",
+      "blue": "파랑",
+      "yellow": "노랑"
+    },
+    "createPrompts": [
+      "좋아하는 것을 그리고 빨강으로 꾸며 봐요.",
+      "파랑이 떠오르는 것을 그리거나 칠해 봐요.",
+      "노랑으로 꾸미고 싶은 것을 그려 봐요."
+    ]
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/offline_contract_audit",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "실제 PDF 두 쪽에서 red·blue의 점선 각각 두 번과 자유 줄, 빨강·파랑·노랑의 세 창작 칸을 확인했다. 흑백 선화를 색 정답으로 대신하지 않고 보호자가 색 뜻을 말하며 아이가 자유롭게 그리거나 칠하는 논리가 일치한다. unique_match는 해당 없음으로 검토했으며 잇기 정답이 없고 세 그림 자유 창작이고 정해진 그림 평가도 없다. 한글 지시와 마지막 창작 칸·푸터가 모두 여백 안에 보인다. 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거에서 세 낱말이 확인된다. AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+    "specSha256": "7a64f3c3fd944cc66d9b5648b60706388cf002755bb30df9ff07c8eeacd2245c",
+    "htmlSha256": "c5e29f24733ce35ac266eca223b645e06a49f4af085e1e200c4c6588dffea97c"
+  }
+}

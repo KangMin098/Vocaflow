@@ -2339,3 +2339,60 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 | [20261205220000](../supabase/migrations/20261205220000_segment_supply_age_band_audit.sql) | 단어장 `set_v_level`(P75)·`set_v_min/max`·`age_band` · 도서·글·만화 `age_band` · 만화 읽히는 칸 컬럼 · `shared_dictionary.kid_safe` · `dictionary_exam_frequency` · `curriculum_supply()` · `audit_logs`+`log_audit()` |
 
 적용됨(검수 세션 `execute_sql` · `schema_migrations` 미등록): 위 `20261205220000` · `20261205210000`(curriculum_rungs.can_do_by_area · readiness 키) · `20261205230000`(단어장 `set_learn_v` 배울 칸 P50·`set_v_hist` 칸별 수 — 학습자·추천·공급 지도는 이것을 쓴다). 승인 대기(파일만): `20261205233000`(funnel_events 이벤트 3종). 칸 정의는 코드 `apps/web/src/lib/library/readable-level.ts` 한 곳. 측정 근거 [V_LEVEL_KR_BASELINES](./V_LEVEL_KR_BASELINES.md).
+
+## Kids 20일 과정 영수증 (2026-12-07 · 개발 DB 승인 적용)
+
+- [SQL 정본](../supabase/migrations/20261207200000_kids_curriculum.sql) · 승인 SHA-256 `02bcfed243c469c56e81b181e9478d9cdb33be5a1ae040e74d1fee03221ed042` · MCP `apply_migration` 적용. `shared_dictionary.kid_safe`의 검토된 V0 31개 미판정 값만 true로 채웠다. 기존 true/false를 보존한다.
+- `kids_curriculum_progress`: 자녀·보호자 복합 FK, 0~19 코스 순서, 실제 활동 커서 1~5, 완료 시각. 자녀·한국 날짜의 완료 고유 인덱스로 하루 한 코스만 완료한다. 계산된 낱말 단계·기억 상태는 없다.
+- `kids_curriculum_quiz_receipts`: 유닛·개정·시도 번호, 다섯 원응답과 서버 평가 점수, 도움 여부, 제출 시각, 순서대로 검증한 지원 응답과 완료 시각. 첫 시도는 불변이고 재시도는 항상 assisted다. 통과 여부는 점수 4/5에서 계산하며 FSRS·숙달에 쓰지 않는다.
+- 두 표 모두 RLS 본인 조회만 허용한다. authenticated/anon 직접 쓰기와 RPC 실행은 불가하다. `kids_curriculum_write`는 service_role 전용이며 정상 쿠키 인증·자녀 소유권·안전 콘텐츠·정답 검증을 통과한 서버 액션만 호출한다. 자녀 행 잠금으로 진행·시도·지원 순서를 직렬화한다.
+- 적용 시 기존 `kids_course_progress` 19행을 새 원장에 한 번 보존 복사했다. 원본 19행과 프로필 26행은 적용 전후 동일했다. 날짜 경과는 진행을 증가시키지 않는다. 실패한 퀴즈 뒤에는 지원 응답 다섯 개를 마쳐야 재시도할 수 있다. 실제 청취 여부를 서버에서 입증하는 계약은 아니다.
+- `KIDS_CURRICULUM_ENABLED=1`인 환경에서만 새 원장을 쓴다. 기본 OFF는 기존 첫 코스 경로다. ON에서 오류가 나면 준비 상태로 닫고 옛 원장으로 자동 우회하지 않는다. 복구는 기능 비활성화이며 신규·기존 기록을 삭제하지 않는다.
+
+## Kids B5 보상·보호자 원기록 (2026-12-07 · 개발 DB 승인 적용)
+
+- [SQL 정본](../supabase/migrations/20261207210000_kids_rewards_guardian.sql) · 승인 SHA-256 `eec59bff8b253ffb213868c98321532baa1dfe482d1a3a02934517d1c1dcb852` · MCP `apply_migration` 적용. 기존 데이터 수정·삭제 없이 표 6개와 저장 함수만 추가했다. 적용 전후 프로필 32행·과정 진행 24행·기존 진행 19행·퀴즈 0행이 같았다(후속 테스트 기록은 별도).
+- `kids_course_starts`: 정본 코스·개정의 실제 시작 시각. 첫 활동을 마치기 전 시간 한도에 도달해도 같은 코스를 이어간다. 코스 완료·진행 커서와 구분한다.
+- `kids_guardian_settings`: 보호자가 고른 15·30·45분(기본 30분), 구매한 방 물건의 배치 선택. `kids_room_purchases`: 고정 물건 ID·실제 구매 가격·구매 시각. 자녀 잠금 안에서 잔액을 확인해 중복 구매·초과 지출을 막는다.
+- `kids_book_reads`: 실제 책 식별자·읽기 UUID·코스/개정·순서대로 확인한 페이지·완독 시각. 여러 코스가 같은 책을 써도 한국 날짜·책별 보상은 한 번이다. 노출 기록이며 숙달 근거가 아니다.
+- `kids_usage_sessions`·`kids_usage_receipts`: 세션 UUID·연속 순번·클라이언트 전경 상태·서버 수신 시각·서버가 제한한 구간. 한 구간 최대 30초, 45초 넘는 간격은 미산입, 동시 탭의 겹침은 자녀 잠금 안에서 제외한다. 집중·실제 학습 시간의 증명이 아닌 이용 시간 추정치다.
+- 별 잔액·기억 상태·숙달·일별 합계는 저장하지 않는다. 코스 완료 3개, 유닛 첫 통과 5개, 책별 하루 완독 1개에서 실제 구매를 빼서 계산한다. 오늘·지난주 월~일 리포트도 원기록에서 계산하며 독립 첫 정답과 노출을 구분한다.
+- 표 6개 모두 RLS 소유자 SELECT만 허용한다. `kids_rewards_write`는 service_role 전용이며 자녀 행 잠금으로 직렬화한다. 서버 액션은 정상 쿠키 인증·자녀 소유권·정본/영수증을 확인한다. `/api/kids/usage` POST는 같은 Origin·닫힌 JSON·4KB 제한과 동일 인증을 사용한다.
+- `KIDS_REWARDS_ENABLED=1`에서만 활성화하며 기본 OFF다. 복구는 이 플래그를 끄고 모든 기록을 보존한다. 진행 중인 코스·책은 한도 후 마칠 수 있고 새로운 코스·책 진입은 서버에서 한도를 확인한다.
+
+## everyEn Play 발행 꾸러미·확장 원기록 (2026-12-08 · 개발 DB 승인 적용)
+
+- 승인 SQL: `20261208090000_play_expansion.sql` SHA-256 `b9bc46e2bfd952d13e8dd42131c7ec25749799ec541f9d30daf67f3aad0f926d`, `20261208100000_play_word_reviews.sql` SHA-256 `d77bda7a8330f03db86d0ab60e3c67da9aed88a165695bb9b6d164c43cc5ba9c`, `20261208110000_play_island_one_seed.sql` SHA-256 `551b12f50f61a341c61134cac0499fdab3c7c1fc416e2405f085f5642ed60030`를 MCP `apply_migration`으로 적용했다. 실제 개발 원장 version은 각각 `20261208003405`·`20261208003419`·`20261208003433`이다.
+- `play_content_bundles`: 섬·V-Level·콘텐츠 위치·유닛·코스·퀴즈의 개정별 JSON과 내용 해시·AI 검수 원기록. 발행 뒤 변경·삭제는 트리거로 거절한다. 원본 정답을 포함하므로 RLS를 켜고 anon/authenticated의 표 조회를 회수한다. 쿠키 인증을 거친 서버만 읽어 공개 문항에서 정답을 제거한다. `play_bundle_releases`는 현재 `default` 발행 주소다.
+- `play_factory_drafts`: 명세·조립 결과·해시·검수·미리보기·상태·CAS 개정. `play_factory_save/review/preview/publish`는 service_role만 실행하며 내부에서 활성 admin/curator를 재검사한다. 웹 공정은 제작자와 판정자를 분리하고 `/admin/curriculum/age-band`·`/admin/quality`의 현재 명세 판정과 연결한 플랫폼 원천 ID의 최신 관문을 확인한다. 자체 미디어는 외부 원천 연결 없이 조립할 수 있다.
+- 기존 `kids_curriculum_progress`에 `activity_count` 5~7을 추가했다. 고정 20코스 제약을 발행 주소 기반 계약으로 넓혔다. `play_curriculum_write`·`play_rewards_write`·`play_resolve_course`가 시작한 개정·실제 활동 수·하루 한 코스·책 페이지를 검증한다. 쉰 날짜만으로 진행을 증가시키지 않는다. 이전 함수·기록은 보존한다.
+- `play_activity_receipts`는 활동별 첫 원응답·도움 여부의 중복 방지 원장이다. `play_assessment_receipts`는 배치/승급의 다섯 원응답과 서버 판정·시도 식별자를 보존한다. `play_book_favorites`·`play_praise`·`play_level_assignments`는 즐겨찾기·그림 칭찬·콘텐츠 시작 위치 조정의 원기록이다. `play_expansion_write`는 service_role 전용이며 소유권·공개된 정본·중복 시도를 검증한다. 소유자 RLS 외 직접 쓰기는 없다.
+- 최초 발행은 `sound-island-launch/1`, 30유닛·150코스·30퀴즈, 내용 SHA-256 `40c47676c49b5e4c4b9543b0c489f22e92ca469176fea529d9f4695c3fcbaaae`다. V0 낱말 41개의 NULL 판정만 채워 기존 적합 33개와 합계 74개가 됐다. 첫 네 유닛·20코스의 주소·본문은 같다.
+- `play-expansion-20261208` 전후 체크포인트를 적용 직전·직후 기록했다. 프로필 84행·기존 코스 진행 19행·과정 진행 68행·퀴즈 0행의 기존 열 내용 지문이 같았다. 새 `activity_count`는 기존 행에 모두 5다. 이후 합성 수용 계정 기록은 별도로 추가·보존한다. 신규 표 8개 모두 RLS를 켰고 익명 노출은 없으며, 의도적으로 정책 없는 서버 전용 정답 표는 `no_policy` 진단 수에 포함된다.
+- 활성화는 `PLAY_BUNDLES_ENABLED=1`이며 기본 OFF다. 켠 환경의 DB 실패를 코드 카탈로그로 우회하지 않는다. 관리자 조립은 학습자 전환 플래그와 무관하게 실제 활성 꾸러미를 이어 붙인다. 복구는 새 진입 비활성화·검증한 코드/개정 복귀이며 발행과 학습 기록을 삭제하지 않는다. 낱말 단계·기억 상태·숙달 합계·별 잔액은 저장하지 않는다.
+
+## everyEn Play 워크시트 원자 발행 (2026-12-08 · 개발 DB 승인 적용)
+
+- `20261208190000_play_worksheet_publication.sql` SHA-256 `e25a39568afa259d924bcb7e1690608ba8533fc596afa05c1808ef0368046101`을 정확한 대화 승인 후 MCP `apply_migration`으로 적용했다. 실제 원장 version `20261208090037`, name `play_worksheet_publication`이다.
+- `set_play_worksheet_publication(jsonb,text,integer,integer,text,text,text,timestamptz,jsonb)`은 SECURITY INVOKER·고정 search_path·service_role 전용이다. 기존 표 권한은 확대하지 않는다. 서버 액션의 관리자·현재 파일/원천 검사를 거친 뒤 POST 본문으로 전체 colophon을 보내며, 고정 `everyen-play:0` 행 잠금과 JSONB/브랜드/자동 검사 비교로 동시 변경을 거절한다. 승인 시 빈 실패 배열과 양의 전체 통과를 요구하고 철회 사유는 10자 이상이다. 승인 기록과 상태/colophon.publish 변경은 같은 트랜잭션이므로 실패 시 둘 다 남지 않는다. 기존 history·다른 메타·학습 기록은 보존한다.
+- 실제 개발 발행 후 워크시트 30개는 published, 기본 번들은 `sound-island-launch:3`이다. HTTP414로 남았던 과거 승인 1건과 원자 성공 승인 1건을 보존했다. 정상 보호자 30개 원본 해시/보안 헤더와 익명·비소유 차단을 검증했다. 필요한 복구는 기존 UI 철회 후 승인된 `worksheet-publication-disable.sql`로 새 함수 실행을 비활성화하며 자료·기록·함수는 삭제하지 않는다. 이번에는 복구를 실행하지 않았다.
+
+## everyEn Play 보호자 학습 계획 (2026-12-08 · 개발 DB 승인 적용)
+
+- 승인 SQL `20261208160000_play_learning_schedule.sql`, SHA-256 `d7b6950d8b00c9e87b6f70889b0e65efee9d12713a6ab7375bc90dbc4d2b33b7`을 MCP `apply_migration`으로 한 번 적용했다. 실제 원장 version `20261208014953`, name `play_learning_schedule`이다. SQL 머리말의 PROPOSED는 승인 전 원문이며 승인 바이트를 보존한다.
+- `kids_guardian_settings`에 `learning_days integer[]`(ISO 월~일 1~7, 중복 없는 1~7개, 기본 전 요일), `learning_start_minute smallint`, `learning_end_minute smallint`를 추가했다. 시간은 한국 시간의 같은 날 분 단위이며 둘 다 NULL 또는 0~1439 범위에서 시작<마침이다. 선호 계획일 뿐 코스 제한·밀린 학습·알림을 만들지 않는다.
+- `play_learning_days_valid(integer[])`는 불변 검증 함수다. `play_learning_schedule_write(uuid,uuid,integer[],integer,integer)`는 고정 search_path·service_role 전용 실행, 자녀 행 잠금·소유권 확인 후 요일을 정렬해 upsert한다. 기존 daily_limit/equipped는 보존하며 같은 요청의 재실행은 같은 설정을 만든다.
+- 기존 소유자 SELECT RLS를 유지했다. 익명·authenticated의 새 함수 EXECUTE와 authenticated 직접 UPDATE는 불가하며 service_role의 기존 표 권한은 확대되지 않았다. 서버 액션은 Origin·정상 로그인·자녀 소유권과 저장 후 실제 소유자/값을 다시 확인한다. 없는 migration은 빈 설정으로 위장하지 않는다.
+- 적용 직전/직후 `play-learning-schedule-20261208` 체크포인트를 남겼다. 기존 설정 41행의 이전 열 지문 `60207cfb04df008335d1fac333fc14a6`, 자녀 107행 지문 `78a5a2a0e58efe0a3006b8da61672029`가 동일했다. 과정 진행·퀴즈·시작·구매·책·사용 세션·사용 영수증 7표의 건수와 내용 지문도 동일했다. 기존 설정 41행 모두 전 요일/미지정 시간 기본값이다.
+- 복구는 계획 편집 비활성화와 코드 복귀로 한정하고 설정·학습 기록을 삭제하지 않는다. 운영 반영·외부 공개는 하지 않았다.
+- 적용 후 정상 보호자 UI 수용은 Chrome·iPad WebKit 양방향에서 저장·새 탭/리로드 지속·원래 값 복구를 통과했다. 기존 설정 41행의 일정/갱신 시각 외 열 지문은 모두 같고 새 합성 설정 3행은 기본값으로 보존했다. 정상 사용 시간 영수증은 별도로 남는다.
+
+### Play 따라 읽기 표시 보강 (2026-12-09)
+
+- [SQL 정본](../supabase/migrations/20261209150000_play_read_along_lines.sql) · 승인 SHA-256 `ad271c61d4bd3934e7af1ab5fc2d3a3fcaa48043caf66b89a4b1db362039baca` · MCP `apply_migration` 적용.
+- `play_read_along_lines`: `audio`(공개 WAV 경로 PK) · `audio_sha256` · `line`(jsonb `{text, cues[]}`) · `method`(`installed_voice_respeak_byte_identical`만) · `updated_at`. RLS on, 정책 없음, anon/authenticated 권한 회수 — service role(정렬 적재 스크립트·서버 로더)만 읽고 쓴다. 공개 파일 해시가 같을 때만 책 쪽에 붙는 표시 보강이며 학습 증거·채점에 쓰지 않는다. 되돌리기: `DROP TABLE public.play_read_along_lines;`
+
+### Play 다시 만나기 보기 수 (2026-12-09)
+
+- [SQL 정본](../supabase/migrations/20261209170000_play_review_choice_count.sql) · SHA-256 `d965e4836cc474da26517ffdf6a8763943d141dac917e13be4ca575e3874b119` · MCP `apply_migration` 적용.
+- `play_review_receipts.choice_count smallint NULL CHECK 2~4`: 그 회차 보기 수. 서버 액션이 FSRS 기억 상태로 계산해 기록(클라이언트 값 아님). 기존 행 NULL 유지. 되돌리기: `ALTER TABLE public.play_review_receipts DROP COLUMN choice_count;`

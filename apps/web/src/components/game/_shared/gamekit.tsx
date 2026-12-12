@@ -735,7 +735,7 @@ export function GameDone({
     const url = typeof window !== 'undefined' ? `${window.location.origin}/arcade` : '';
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
-        await navigator.share({ title: 'Vocaflow 아케이드', text, url });
+        await navigator.share({ title: 'everyEn 아케이드', text, url });
         return; // 공유 시트로 처리됨
       }
     } catch (e) {

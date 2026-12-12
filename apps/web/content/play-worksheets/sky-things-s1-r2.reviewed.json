@@ -1,0 +1,55 @@
+{
+  "unitId": "sky-things",
+  "unitRevision": "unit-e76732c949f46c6183d99751",
+  "artifactRevision": "s1-r2",
+  "specSha256": "7a94937f3ee9d637a08c9ea6d86944a2997d9ab5730ca14dd6b43a13133ff689",
+  "htmlSha256": "f12e8987418baf9f7c6c084ed65efaf8d1b5ec0d8e0890101d48553bfb6f49fd",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/sky-things-s1-r2.html",
+  "parentGuide": "첫 장은 sun, moon의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: sun–해, moon–달, star–별. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "sky-things",
+    "unitRevision": "unit-e76732c949f46c6183d99751",
+    "artifactRevision": "s1-r2",
+    "title": "하늘과 내 물건 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "sun",
+      "moon",
+      "star"
+    ],
+    "traceWords": [
+      "sun",
+      "moon"
+    ],
+    "matchWords": [
+      "moon",
+      "star",
+      "sun"
+    ],
+    "labels": {
+      "sun": "해",
+      "moon": "달",
+      "star": "별"
+    },
+    "createPrompts": []
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/offline_contract_audit",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "실제 PDF 두 쪽 이미지를 직접 확인했다. sun·moon은 각각 점선 두 번과 자유 줄이 있으며 해·달·별 선화가 서로 구별된다. 둘째 장 그림 순서가 달·별·해이므로 같은 높이의 낱말이 정답을 노출하지 않고 연결 답이 유일하다. 한글 지시·페이지 번호·여백·푸터에 잘림이 없다. 선택어는 원본 V0 유닛에 포함되며 2026-12-08 개발 DB 읽기 전용 word-safety 증거에서 core_v0와 kid_safe가 모두 참이다. 인쇄·따라 쓰기는 숙달 평가가 아니다. 본 기록은 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람 검수·실물 프린터·아동 연구를 뜻하지 않는다.",
+    "specSha256": "7a94937f3ee9d637a08c9ea6d86944a2997d9ab5730ca14dd6b43a13133ff689",
+    "htmlSha256": "f12e8987418baf9f7c6c084ed65efaf8d1b5ec0d8e0890101d48553bfb6f49fd"
+  }
+}

@@ -16,6 +16,8 @@ import { loadCurriculum, loadRungExcerpts } from '@/lib/curriculum/load'
 import { loadMyPosition } from '@/lib/curriculum/my-position'
 import { buildExplainerInput } from '@/lib/explainer-video/input'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { getCourseProgressSnapshot } from '@/lib/course/progress-server'
+import { CourseProgressSurface } from '@/components/course/CourseProgressSurface'
 
 export const metadata: Metadata = {
   title: '커리큘럼',
@@ -35,10 +37,11 @@ function adminOrNull() {
 
 export default async function CurriculumPage() {
   const db = adminOrNull()
-  const [data, my, excerpts] = await Promise.all([
+  const [data, my, excerpts, courseProgress] = await Promise.all([
     db ? loadCurriculum(db) : Promise.resolve({ rungs: [], supplyAvailable: false, levelsAvailable: false }),
     loadMyPosition(),
     db ? loadRungExcerpts(db) : Promise.resolve([]),
+    getCourseProgressSnapshot(),
   ])
   const explainer = buildExplainerInput(data, excerpts)
 
@@ -62,6 +65,8 @@ export default async function CurriculumPage() {
           </p>
         )}
       </header>
+
+      {courseProgress.viewerId && <CourseProgressSurface snapshot={courseProgress} variant="map" />}
 
       <section aria-label="설명 영상" className="mt-8 grid gap-6 lg:grid-cols-2">
         <ExplainerPlayer videoKey="ladder" input={explainer} />

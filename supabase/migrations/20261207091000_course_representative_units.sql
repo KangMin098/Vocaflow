@@ -1,0 +1,19 @@
+-- supabase/migrations/20261207091000_course_representative_units.sql
+-- Metadata references only; source text, questions, answers and existing grades are not copied.
+-- Selected from live eligible original articles on 2026-12-07 and checked through
+-- cleanItemPayload/itemHygieneReject/isTooShortForPractice/parseItem.
+-- Each unit has four steps across two eligible articles; the second step transfers
+-- shared vocabulary and structures to a different article. No new questions are generated.
+-- Recovery: set published=false for these three IDs (retains every learner record).
+insert into public.course_definitions(id,series,volume_step,title,units,published) values
+('reading-2-study-method-v1','reading',2,'Reading 1 · 이야기 속 두 가지 학습 방법','[{"id":"study-method","goal":"이야기 속 두 학습 방법을 비교하고 결과의 원인을 짚어요.","wordTags":["memory","remember"],"structureTags":["sequence","cause-effect","comparison"],"steps":[{"id":"read-topic","activity":"read","materialId":"856f21f5-2d62-4fe5-a771-2403fa6bf2e8","itemIds":["3ae5abc7-c882-4da2-955d-f9306c49f0f9"],"minutes":5},{"id":"transfer-order","activity":"syntax","materialId":"cf69bb5f-3c52-460f-9d10-955eb000fadb","itemIds":["9a67e327-2276-46e1-9240-08cd3f2b9253"],"minutes":5},{"id":"connect-result","activity":"read","materialId":"856f21f5-2d62-4fe5-a771-2403fa6bf2e8","itemIds":["11adf485-784d-4340-a325-7192c65e0c60"],"minutes":5},{"id":"transfer-connection","activity":"syntax","materialId":"cf69bb5f-3c52-460f-9d10-955eb000fadb","itemIds":["c54ff708-c368-4cf9-9c89-bce796d0b707"],"minutes":5}]}]'::jsonb,true),
+('reading-4-ecological-succession-v1','reading',4,'Reading 3 · 숲이 다시 생기는 과정','[{"id":"ecological-succession","goal":"숲이 다시 자라는 순서와 각 단계의 원인·결과를 연결해요.","wordTags":["slope","lichen"],"structureTags":["sequence","cause-effect"],"steps":[{"id":"read-topic","activity":"read","materialId":"021efd6a-82ba-49a4-a28f-dd26cbdc9d08","itemIds":["b44145df-57f7-478d-a6ae-4bff1905addc"],"minutes":5},{"id":"transfer-events","activity":"syntax","materialId":"8ad5ef35-662c-4885-bd11-d874b61fe5fe","itemIds":["462590b0-e2f2-4674-94c1-eb3e510accd9"],"minutes":5},{"id":"connect-sentence","activity":"syntax","materialId":"021efd6a-82ba-49a4-a28f-dd26cbdc9d08","itemIds":["6a6491b1-02fd-4382-9a06-5e77881ddb59"],"minutes":5},{"id":"transfer-cause","activity":"read","materialId":"8ad5ef35-662c-4885-bd11-d874b61fe5fe","itemIds":["2e4ed5f8-fda4-41d6-80d6-e20301b8b6ba"],"minutes":5}]}]'::jsonb,true),
+('reading-5-controlled-failure-v1','reading',5,'Reading 4 · 일부러 약하게 만드는 설계','[{"id":"controlled-failure","goal":"반례와 사례를 근거로 좋은 설계에 대한 주장을 검토해요.","wordTags":["failure","weakness","design"],"structureTags":["counterargument","example","claim-evidence"],"steps":[{"id":"read-claim","activity":"read","materialId":"b9ff6385-6f31-447f-9a99-7e8957d36a70","itemIds":["8b9d3b8e-769d-4eeb-b424-308e6c57461e"],"minutes":6},{"id":"transfer-claim","activity":"read","materialId":"a4dae9f3-ad11-4ab6-b0d9-f088a30a35e9","itemIds":["411ca340-0975-4890-9af2-5631c3fc6999"],"minutes":6},{"id":"connect-example","activity":"syntax","materialId":"b9ff6385-6f31-447f-9a99-7e8957d36a70","itemIds":["eb89880e-9d06-40ae-b159-e65bc0fabbbe"],"minutes":5},{"id":"transfer-conclusion","activity":"read","materialId":"a4dae9f3-ad11-4ab6-b0d9-f088a30a35e9","itemIds":["7003bd29-df30-4a0e-8ee1-bcab3fa901a5"],"minutes":6}]}]'::jsonb,true)
+on conflict(id) do nothing;
+
+do $$
+begin
+  if not public.course_is_available('reading-2-study-method-v1') then raise exception 'Representative course source is unavailable: reading-2-study-method-v1'; end if;
+  if not public.course_is_available('reading-4-ecological-succession-v1') then raise exception 'Representative course source is unavailable: reading-4-ecological-succession-v1'; end if;
+  if not public.course_is_available('reading-5-controlled-failure-v1') then raise exception 'Representative course source is unavailable: reading-5-controlled-failure-v1'; end if;
+end $$;

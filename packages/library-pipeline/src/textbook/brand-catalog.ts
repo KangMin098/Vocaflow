@@ -93,8 +93,8 @@ import { levelRow } from './level-scale'
 export const BRAND_CATALOG: readonly BrandDef[] = [
   {
     id: 'vocaflow',
-    name: 'Vocaflow',
-    nameKo: '보카플로',
+    name: 'everyEn',
+    nameKo: 'everyEn',
     schoolLevel: '전 학령',
     promise: '한 사다리로 전 학령을 잇는다 — 독해·어휘·구문',
     marketExamples: ['리딩튜터 주니어', '빠른독해 바른독해', '능률VOCA', '천일문'],

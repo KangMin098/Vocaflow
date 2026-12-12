@@ -43,7 +43,7 @@ import { BacklogSection } from './_components/BacklogSection'
 import { QuickActionsSection } from './_components/QuickActionsSection'
 
 export const metadata = {
-  title: '어휘 레벨 (VRL) — Vocaflow Admin',
+  title: '어휘 레벨 (VRL) — everyEn Admin',
   description: '사전DB 종합 모니터링 v3 — 9 차원 × 4 책임 × Critical Defects × Schema Evolution',
 }
 

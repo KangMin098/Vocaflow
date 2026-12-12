@@ -66,6 +66,18 @@ describe('AudioController — 정지가 다음 재생을 죽이지 않는다', (
     vi.unstubAllGlobals()
   })
 
+  it('음성 합성 API가 없는 WebKit에서도 세션 정리와 상태 조회가 안전하다', async () => {
+    vi.stubGlobal('window', {})
+    const controller = new AudioController()
+    expect(() => controller.cancel()).not.toThrow()
+    expect(() => controller.pause()).not.toThrow()
+    expect(() => controller.resume()).not.toThrow()
+    expect(controller.isSpeaking()).toBe(false)
+    expect(controller.isPaused()).toBe(false)
+    await expect(controller.speak({ text: 'unavailable' })).resolves.toBeUndefined()
+    await expect(controller.repeat('unavailable', 1, 1, 0)).resolves.toBeUndefined()
+  })
+
   it('정지한 뒤에도 다시 재생된다 (신고된 결함의 핵심)', async () => {
     const c = new AudioController()
     await c.speak({ text: 'first' })

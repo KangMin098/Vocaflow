@@ -1,0 +1,77 @@
+{
+  "process": "Built-in image_gen; original tactile style reference; lossless WebP encoding.",
+  "images": [
+    {
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-bea19670-d266-494b-86cf-9ec6bbad7513.png",
+      "asset": "apps/web/public/kids/media/expansion/words-1.webp",
+      "width": 1278,
+      "height": 1230,
+      "sha256": "41e367c592a8faf94ebab6f28c47dde097fac1918bbd676751b5726ab1f66f69",
+      "bytes": 1335450
+    },
+    {
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-c87a0a4e-0b97-4e77-85b9-8f5fe7e1d1e3.png",
+      "asset": "apps/web/public/kids/media/expansion/words-2.webp",
+      "width": 1278,
+      "height": 1230,
+      "sha256": "f5a4087a40d19bdc9155377e2210a6784b181b93ab13bbd2660c8e0b75de52ba",
+      "bytes": 1385122
+    },
+    {
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-061257fd-59ef-4e84-a910-6e981bf6b5e4.png",
+      "asset": "apps/web/public/kids/media/expansion/words-3.webp",
+      "width": 1278,
+      "height": 1230,
+      "sha256": "5328f94351f4a5b2dcb318b09ad2694288f7dde0eaceb89b7af7a1d840e3b48d",
+      "bytes": 1323016
+    },
+    {
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-fb952325-46a1-4dd7-a665-40b944c8e612.png",
+      "asset": "apps/web/public/kids/media/expansion/quiz-words-1.webp",
+      "width": 1278,
+      "height": 1230,
+      "sha256": "66b875bb02819a11281c0a9b613d5c2eeb904ceb39f2b2c4acd9e3598e3839d2",
+      "bytes": 1723010
+    },
+    {
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-b5b5c66b-e4d2-4895-a600-7bc16dd07b31.png",
+      "asset": "apps/web/public/kids/media/expansion/quiz-words-2.webp",
+      "width": 1312,
+      "height": 1199,
+      "sha256": "d2ec17c33b51656355736e648c0594b037af06de73aa3f1b9136e8383ff30122",
+      "bytes": 1658140
+    },
+    {
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-a94867e5-fdea-4ab4-81d0-8b3f04c3dd84.png",
+      "asset": "apps/web/public/kids/media/expansion/quiz-words-3.webp",
+      "width": 1265,
+      "height": 1243,
+      "sha256": "07f6684fbe23fb617a8c2e3ec4fffa36c75317a094e7e23c2796c78282e60dfe",
+      "bytes": 1754336
+    },
+    {
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-3e08570b-5c3d-4e95-8b80-76b3e33da154.png",
+      "asset": "apps/web/public/kids/media/expansion/book-stage.webp",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "bytes": 1625738
+    },
+    {
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-4aaf470f-df93-4cff-9fb2-04947e3a9393.png",
+      "asset": "apps/web/public/kids/media/expansion/story-picnic.webp",
+      "width": 1774,
+      "height": 887,
+      "sha256": "7183000317c8801e54cb89da057d1795b990360d8f92c3b449f94677a221d3c0",
+      "bytes": 2358564
+    },
+    {
+      "source": "D:\\cx\\generated_images\\01a24ea2-5d58-7ba2-b080-b583849252f8\\exec-184d1837-c6f7-4026-92f2-4305e1044bb4.png",
+      "asset": "apps/web/public/kids/media/expansion/destinations.webp",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "3d4ce0d6fb3dc49863e736824c80803214c42586ba4acfa1f022c449540e8e1c",
+      "bytes": 1762318
+    }
+  ]
+}

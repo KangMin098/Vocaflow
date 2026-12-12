@@ -11,8 +11,10 @@ import { fetchGuardianLinks } from '@/lib/admin/users-relations'
 import { parsePage } from '@/lib/admin/users-list-math'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { PlayEvidencePanel } from '@/components/admin/PlayEvidencePanel'
+import { loadAdminPlayEvidence } from '@/lib/admin/play-evidence'
 
-export const metadata = { title: '보호자 연결 — Vocaflow Admin', description: '보호자와 자녀 계정 연결 (조회 전용)' }
+export const metadata = { title: '보호자 연결 — everyEn Admin', description: '보호자와 자녀 계정 연결 (조회 전용)' }
 export const dynamic = 'force-dynamic'
 
 const STATUS: Record<string, string> = { pending: '확인 대기', active: '확인됨', revoked: '해제됨' }
@@ -26,11 +28,12 @@ export default async function AdminGuardiansPage({
   await requireAdmin('/admin/users/guardians')
   const page = parsePage(searchParams?.page)
   await auditView('view.guardians', { page })
-  const res = await fetchGuardianLinks(createAdminClient(), page)
+  const [res,play] = await Promise.all([fetchGuardianLinks(createAdminClient(), page),loadAdminPlayEvidence('/admin/users/guardians','profiles')])
   return (
     <div className="pb-10">
       <AdminPageHeader icon={ShieldCheck} title="보호자 연결" description="보호자 계정과 자녀 계정의 연결 상태 (조회 전용)" />
       <AdminScreenHelp screen="users-guardians" className="-mt-3 mb-6" />
+      <PlayEvidencePanel evidence={play} showProfiles />
       <ReadOnlyTable
         caption="보호자 연결 목록"
         columns={['보호자', '자녀', '관계', '상태', '확인 시각', '만든 시각']}
@@ -38,7 +41,7 @@ export default async function AdminGuardiansPage({
         total={res.status === 'ok' ? res.total : 0}
         page={page}
         basePath="/admin/users/guardians"
-        empty="아직 보호자 연결이 없습니다. 보호자 가입 흐름은 아직 열리지 않았습니다."
+        empty="guardian_links에 등록된 계정 연결이 없습니다. Play 자녀 프로필은 위의 전용 원기록에서 확인합니다."
         failed={res.status === 'error'}
       />
     </div>

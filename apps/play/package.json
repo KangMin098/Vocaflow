@@ -1,0 +1,37 @@
+{
+  "name": "play",
+  "version": "0.1.0",
+  "private": true,
+  "description": "everyEn Play pad app shell (Next static export + Capacitor). Screens live in apps/web/src/components/kids.",
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build && node scripts/copy-assets.mjs",
+    "cap:sync": "cap sync",
+    "cap:android": "cap open android",
+    "cap:ios": "cap open ios",
+    "android:dev": "node scripts/android-dev.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@aparajita/capacitor-secure-storage": "^6",
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6",
+    "@capacitor/browser": "^6",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/haptics": "^6.0.2",
+    "@capacitor/ios": "^6.2.0",
+    "@capacitor/local-notifications": "^6",
+    "@capacitor/status-bar": "^6",
+    "@supabase/supabase-js": "^2.104.1",
+    "lucide-react": "^1.11.0",
+    "next": "14.2.35",
+    "react": "^18",
+    "react-dom": "^18"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "@types/react": "^18",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "unitId": "first-picnic",
+  "unitRevision": "unit-fb59a939e3cf517e891a589e",
+  "artifactRevision": "s1-r2",
+  "specSha256": "c73b1eebaba2d48b21c30ad11c784670567a4cdac3899f8c33707a8333f5741c",
+  "htmlSha256": "2ade335bce60f12363c4f7a8a4480c801ef4229d8e71dbd76ee94f323128803c",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/first-picnic-s1-r2.html",
+  "parentGuide": "첫 장은 moon, dog의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: moon–달, dog–개, bag–가방. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "first-picnic",
+    "unitRevision": "unit-fb59a939e3cf517e891a589e",
+    "artifactRevision": "s1-r2",
+    "title": "소풍 되짚기 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "moon",
+      "dog",
+      "bag"
+    ],
+    "traceWords": [
+      "moon",
+      "dog"
+    ],
+    "matchWords": [
+      "dog",
+      "bag",
+      "moon"
+    ],
+    "labels": {
+      "moon": "달",
+      "dog": "개",
+      "bag": "가방"
+    },
+    "createPrompts": []
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/offline_contract_audit",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "실제 PDF 두 쪽에서 moon·dog 모델과 각 두 번의 점선·자유 줄을 확인했다. 초승달·축 늘어진 귀의 개·손잡이 가방은 서로 다른 대상이며 둘째 장 개·가방·달 순서로 연결 답이 유일하고 행 정렬 힌트가 없다. 소풍 되짚기의 선택어가 원본 유닛 wordIds에 포함되고 V0 및 2026-12-08 읽기 전용 kid_safe 참 증거와 맞는다. 한글 지시와 그림·푸터 모두 잘림 없이 인쇄 영역에 보였다. 보호자 안내는 따라 쓰기·색칠을 숙달 평가로 세지 않는다. AI 내용·인쇄 이미지 독립 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 결과는 아니다.",
+    "specSha256": "c73b1eebaba2d48b21c30ad11c784670567a4cdac3899f8c33707a8333f5741c",
+    "htmlSha256": "2ade335bce60f12363c4f7a8a4480c801ef4229d8e71dbd76ee94f323128803c"
+  }
+}

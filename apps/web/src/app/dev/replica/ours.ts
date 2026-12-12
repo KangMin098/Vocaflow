@@ -222,7 +222,7 @@ const BASES = [
   '근거 · 표제어 {headwords} 실측',
 ]
 
-const SHORTS = ['먼저 재 보기', '서가 둘러보기', '교사 허브', '무료로 시작', '학급 만들기', '요금제', '소개', '기출 분석', 'Vocaflow', '로그인']
+const SHORTS = ['먼저 재 보기', '서가 둘러보기', '교사 허브', '무료로 시작', '학급 만들기', '요금제', '소개', '기출 분석', 'everyEn', '로그인']
 
 export type CopyPlan = Map<string, string>
 export type TextSlot = {

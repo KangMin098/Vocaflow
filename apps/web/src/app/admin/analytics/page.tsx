@@ -10,15 +10,18 @@ import { fetchTeacherFunnelGaps } from '@/lib/admin/teacher-funnel'
 import { fmt, getAdminDashboardStats } from '@/lib/admin/dashboard-stats'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { PlayEvidencePanel } from '@/components/admin/PlayEvidencePanel'
+import { loadAdminPlayEvidence } from '@/lib/admin/play-evidence'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: '활동 분석 — Admin' }
 export default async function AdminAnalyticsPage() {
   await requireAdmin('/admin/analytics')
-  const [stats, retention, teacherGaps] = await Promise.all([
+  const [stats, retention, teacherGaps, play] = await Promise.all([
     getAdminDashboardStats(createAdminClient()),
     fetchRetention(),
     fetchTeacherFunnelGaps(),
+    loadAdminPlayEvidence('/admin/analytics','learning'),
   ])
   return (
     <div className="flex flex-col gap-6 p-6">
@@ -50,6 +53,7 @@ export default async function AdminAnalyticsPage() {
       />
       <RetentionPanel report={retention} />
       <TeacherFunnelPanel gaps={teacherGaps} />
+      <PlayEvidencePanel evidence={play} />
     </div>
   )
 }

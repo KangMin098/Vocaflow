@@ -192,9 +192,9 @@ async function main(): Promise<void> {
     return {
       id: v.id,
       // 제목을 지어내지 않는다 — 구성요소의 실제 이름 + 브랜드. 낚시 문구는 Calm UI 위반이다.
-      title: `${v.title} — Vocaflow`,
+      title: `${v.title} — everyEn`,
       description: fs.readFileSync(path.join(DIST, `${v.id}.txt`), 'utf8'),
-      tags: ['Vocaflow', KIND_TAG[v.kind] ?? '영어학습', v.title],
+      tags: ['everyEn', KIND_TAG[v.kind] ?? '영어학습', v.title],
       captions: `${v.id}.vtt`,
       thumbnail: `thumb/${v.id}.jpg`,
       video: v.formats.wide ? `../out/${v.formats.wide.file}` : null,

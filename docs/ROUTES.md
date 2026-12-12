@@ -1,5 +1,29 @@
 # Routes Map
 
+Play 이야기 로컬 발행·제공(2026-12-08): 기존 `/admin/play/story-preview`의 발행 작업대가 `GET /api/admin/play/story-publication?id&revision&briefHash`로 현재 관문·발행/철회 이력을 읽는다. 같은 API의 `POST`는 활성 admin/curator·실제 인증·동일 Origin·실제 16KiB 이하 본문·정확한 키를 요구한다. `publish`는 locator와 `receiptHash,reviewSetHash,previewHashes:{landscape,portrait}`를 현재 파일·독립 검수·양방향 확인·V0/kid_safe에 재결속해 불변 로컬 카탈로그에 저장한다. `withdraw`는 locator와 `publicationHash,reason`으로 20~2000자 근거를 보존하며 삭제하지 않는다. 자료 관문 실패 시에도 기존 발행을 철회할 수 있다. 재시도는 같은 기록을 보존하고 철회한 개정은 다시 발행하지 않는다. 응답은 private/no-store·nosniff이며 DB 꾸러미·운영 배포는 자동 변경하지 않는다.
+
+`GET/HEAD /api/kids/story-media?childId&id&revision&publicationHash&file`는 정상 보호자 계정·선택 자녀 소유권과 가장 높은 활성 발행 개정의 현재 파일·검수·양방향 확인·V0/kid_safe·철회를 확인한다. 정확한 다섯 쿼리와 `file=image|scene-1|scene-2|scene-3|scene-4`만 허용한다. GET은 단일 바이트 범위 206·잘못된 범위 416, HEAD는 Range를 무시한 전체 헤더/빈 본문을 반환하며 private/no-store·nosniff다. 극장·매거진은 같은 서버 목록의 ID·개정·발행 SHA를 사용한다. 최신 개정이 철회·손상되면 이전 개정이나 같은 ID의 정적 이야기로 되돌아가지 않는다.
+
+Play 이야기 패드 미리보기(2026-12-08): `/admin/play/story-preview?id=<이야기 ID>&revision=<제작 개정>&briefHash=<명세 SHA>`는 내용 검수된 실제 원화·네 음원의 학습자 극장을 재사용한다. 기존 품질 판정 작업대에서 현재 관문이 approved_for_preview일 때 연결한다. `GET /api/admin/play/story-preview`는 같은 세 쿼리만 받고 현재 파일·독립 검수 묶음을 재검증해 현재 방향별 확인을 반환한다. `POST`는 같은 locator에 `receiptHash,reviewSetHash,orientation,engine,viewport,scenes,audio,repeat,returned,notes`를 더한 정확한 필드와 동일 Origin·실제 본문 32KiB 이하를 요구한다. 활성 admin/curator·실제 인증 계정만 허용하고 인증 우회를 거부한다. 응답은 private/no-store·nosniff다. 현재 SHA에 결속한 가로/세로·600~3000px viewport·네 장면/음원·따라 말하기·복귀와 20~2000자 근거를 불변 로컬 작업자 확인으로 보존한다. WebKit은 작업자 신고이며 브라우저 자동 증명이 아니다. 재제출은 재실행 안전하고 검수 변경 시 이전 기록을 보존하되 현재 방향 완료에서 제외한다. DB·학습자 기록·음성 업로드·발행은 없다.
+
+Play 이야기 독립 검수(2026-12-08): 기존 `/admin/quality/judge?story=<id>&storyRevision=<개정>&storyHash=<명세 SHA>`에 실제 입고 자료의 검수 작업대를 둔다. `GET /api/admin/play/story-review?id&revision&briefHash`는 영수증·제작자·해시 결속 판정 이력과 집계 상태를 반환한다. 선택적인 `file=image|scene-1|scene-2|scene-3|scene-4`만 실제 비공개 PNG/WebP/WAV를 반환한다. 활성 admin/curator·실제 로그인 계정만 허용하고 인증 우회·임의 경로·중복 쿼리를 거부하며 응답은 private/no-store·nosniff다. 같은 API의 `POST`는 정확한 `{id,revision,briefHash,receiptHash,model,checks,notes}`와 동일 Origin·실제 본문 64KiB 이하를 요구한다. 제작자는 기존 정상 입고 계정으로 불변 기록하고 자기 검수·제작자 미확인·클라이언트 행위자 위조는 거부한다. 다섯 내용 항목의 pass/fail/unknown을 현재 파일 해시에 결속해 보존하며 동일 제출은 재실행 안전하다. 수정 필요 기록이 하나라도 있으면 새 개정이 필요하다. GET 미디어는 전체 파일 해시 검증 후 단일 바이트 범위 206·잘못된 범위 416을 지원하며 HEAD는 Range를 무시하고 전체 헤더/빈 본문을 반환한다. 전체 통과도 미리보기 검수 통과이며 DB 발행·학습자 연결은 후속이다.
+
+Play 이야기 입고(2026-12-08): `POST /api/admin/play/story-assets`는 활성 admin/curator·동일 Origin 전용 multipart 입고다. 전체 스트림 30MiB, 정본 제작 요청·현재 V0/kid_safe, 실제 2:1 PNG/WebP 하나와 네 PCM WAV를 검사해 로컬 비공개 검수 대기 영수증을 반환한다. 중복 필드·변조·기존 바이트 충돌을 거부하고 같은 자료 재시도는 기존 입고를 반환한다. 응답은 private/no-store이며 DB·학습자 꾸러미·공개 미디어 URL을 만들지 않는다. `/admin/play`와 `/admin/compose`의 Play 영역에서 같은 입고 작업대를 사용한다.
+
+Play 오프라인(2026-12-08): `/everyen/play/offline`은 계정 데이터가 없는 공개 정적 셸이며, 보호자가 기기 암호를 입력해야 암호화 IndexedDB의 코스·응답을 연다. `GET /everyen/play/offline-data?childId=<UUID>`는 보호자 로그인·자녀 소유권과 기존 V0/kid_safe·개정·시간/평가 관문을 통과한 오늘 코스 및 같은 유닛 다음 코스의 공개 자산 SHA-256/크기를 반환한다. `POST /everyen/play/offline-sync`는 같은 Origin·JSON 16KiB·계정/자녀 결속·순차 응답 7개 이하를 검사하고 기존 저장 함수로 서버 재채점한다. 저장 전후 원시 첫 응답이 정확히 같아야 확인한다. 두 API는 private/no-store이며 서비스 워커가 캐시하지 않는다. `/everyen-play-sw.js`는 보호자 준비 시에만 `/everyen/play` 범위로 등록하고 공개 셸·허용된 미디어·Next 정적 파일만 전달한다. 다른 기기 응답과 충돌할 때의 암호화 보관·내려받기는 기기 안에서만 동작하며 서버 기록을 바꾸지 않는다.
+
+Play 공용 어드민 연계(2026-12-08): 기존 `/admin/curriculum`·`/admin/curriculum/rungs`·`/admin/curriculum/age-band?asset=play`에 같은 유닛/개정의 공급과 적합성 작업을 표시한다. `/admin/quality/gates`·`/admin/quality/judge?draft=<id>`에서 처리한 판정을 `/admin/play?draft=<id>` 조립·발행이 다시 확인한다. 기존 낱말·도서·재저작·장면·영상·교재 공정에는 Play 초안과 원천 ID를 표시한다. `/admin/users`·`/admin/users/guardians`·`/admin/users/consents`는 보호자 확인 원기록을, `/admin/analytics`는 노출과 평가 시도를 구분한 실측을 제공한다. `/admin/reports`는 설정 화면으로 넘기던 경로에서 읽기 전용 Play 원기록 집계 보고서로 전환한다. 조회 실패는 0이 아니다.
+
+everyEn Play 확장(2026-12-08): `/everyen/play/assessment?kind=placement|promotion&level=<content-position>`는 보호자 인증·선택한 자녀의 서버 평가를 제공한다. `/admin/play`는 활성 admin/curator 전용 명세·조립·검토·발행 작업대, `/admin/play/preview/[id]`는 같은 권한의 5일·퀴즈 미리보기다. `POST /api/admin/play`와 `POST /api/admin/play/preview`는 같은 Origin·역할·개정·내용/미디어 해시를 확인한다. 미리보기는 학습 기록·별·숙달을 쓰지 않는다. 홈의 지도·도서관·극장·챈트·단어·놀이터·스티커·우편함은 같은 Play 셸 안에서 열린다. DB 발행 전환은 `PLAY_BUNDLES_ENABLED`로 분리한다.
+
+Play 워크시트: `GET /everyen/play/worksheets/[id]?childId=<UUID>`는 보호자 로그인·자녀 소유권과 발행 꾸러미의 자료 연결, 교재 발행 상태·현재 규격·검수·원천 개정·실제 HTML 해시를 다시 확인하는 읽기 전용 전달 경로다. `download=1`은 같은 검증 뒤 인쇄용 HTML 첨부 파일을 내려준다. 비공개 원본은 public 아래에 두지 않으며 스크립트 실행·외부 전송·학습 기록 저장을 허용하지 않는다. 보호자 화면의 미리보기에서 인쇄를 실행한다.
+
+Play 패드 앱 API(2026-12-10): `POST /api/play/v1/<PlayCommands 이름>` `{args}` · `GET /api/play/v1/home|course|complete`(웹 페이지와 같은 스냅샷) · `GET /api/play/v1/config`(로그인 불필요, 최소 앱 버전·기능 켜기). Bearer 전용(쿠키 미수용)·`X-Play-Child`·`Idempotency-Key`·닫힌 오류 코드·CORS는 `PLAY_APP_ORIGINS`(기본 `capacitor://localhost`). 기존 `POST /api/kids/usage` · `GET /everyen/play/offline-data` · `GET /everyen/play/records` · `POST /everyen/play/offline-sync`도 `Authorization: Bearer`가 있으면 같은 처리기를 토큰 맥락으로 실행하고(쿠키용 Origin 검사 생략), 없으면 기존 쿠키·Origin 경로 그대로다. 각 경로는 앱 사전 요청용 `OPTIONS`를 둔다. 상세 `docs/vocaflow-2.0/PLAY_APP_ARCHITECTURE.md` §3-10·3-11.
+
+Play 기록 내려받기: `GET /everyen/play/records?childId=<UUID>`는 매 요청 보호자 로그인·자녀 소유권을 검사하고 해당 사용자의 RLS 클라이언트로 읽는다. JSON 첨부(`everyen-play-records`, version 1)의 `records`는 프로필·이전/현재 진행·퀴즈·활동 응답·시작·설정·구매·읽기·사용 세션/구간·즐겨찾기·칭찬·평가·과정 배정 15항목의 서버 보관 전체 기간이며 `counts`, `startedAt`, 범위·제외 항목·해석을 함께 제공한다. 기기 녹음/설정·다른 자녀/본 플랫폼 기록·교재 본문/정답표·인증정보는 제외한다. 명시 컬럼·고유 키 순서로 페이지 조회하고 오류·건수 변화·누락·중복·소유권 불일치 시 전체 요청을 실패시킨다. 항목별 순차 조회이며 원자적 DB 스냅샷을 약속하지 않는다. 400 입력/401 미인증/403 소유권/503 조회 실패, 성공·실패 모두 private/no-store, Cookie Vary와 nosniff를 적용한다. DB 쓰기·숙달 합산은 없다.
+
+everyEn A4(2026-12-07): `/curriculum`은 로그인한 학습자의 활성 과정 경로를, `/dashboard`는 같은 진행 계산과 실제 유닛 점검/지원 근거를 읽는다. 유닛 탐색은 기록을 쓰지 않으며 과정 실행은 `/hub`로 이어진다. 기존 깃발 뒤 `/guardian`의 자녀 과정 요약은 매 조회에서 active 보호자 연결과 과정 적격성을 검증하고 진행 수만 제공한다. 새 라우트·DB 쓰기 권한은 없다. 상세 수용 범위는 [PROGRESS](./vocaflow-2.0/PROGRESS.md).
+
 도서 팝업 미리보기(2026-11-30): `GET /api/library/books/[bookId]/preview`는 호출자 RLS로 `published`·`copyright_safe_in_kr=true`를 확인한 도서의 목차·첫 장·본문 해시에 결속된 삽화만 반환한다(`private, no-store`). 개인 text ID·장 지정은 받지 않고 등록·진도·단어 쓰기를 실행하지 않는다. RLS에 본문이 가려지면 명시적으로 배포한 《주홍색 연구》 첫 장 공개 샘플판만 `edition=public-sample`로 제공하며 화면에 판본·원문 출처를 표시한다. 그 밖의 책은 본문 준비 불가를 안내한다. 숨겨진 DB 본문을 권한 상승으로 조회하지 않는다. 목록/상세의 ‘본문 미리보기’에서 열며 닫으면 원래 상세와 초점으로 돌아온다.
 
 Story 독서 서가 개정(2026-11-16): `/library/stories`는 시리즈→작품→쉬운 판/현대화 판으로 구성한다. `/library/stories/[releaseKey]?unit=0`은 미철회·권리 확인된 첫 회차를 익명에게 공개한다. `unit>=1`은 기존 인증 경로이며 로그인 복귀 주소에 해당 회차를 보존한다. `/api/admin/library/story/operations?kind=series|measurement&version=<uuid>` GET은 쿠키 active curator/admin만 시리즈·계측 보고를 읽는다(no-store). 기존 `/admin/curation?line=story`에서 현황·계측·편성·일괄 등록을 제공한다. [Story 계약](./LCP_STORY.md).
@@ -78,12 +102,15 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 | `(marketing)` | `/about` / `/curriculum` / `/for/*` / `/standards` / `/fit` / `/fit/s/[payload]` / `/join/[code]` / `/pricing` / `/privacy` / `/terms` / `/video` / `/video/[id]` | 공개 | 랜딩 + 지문 진단 + 학급 초대 + 영상 서가(편별 62) |
 | `(main)` | `/hub` / `/text/*` / `/wordvault/*` 등 | 인증 필요 | AppHeader(상단 막대 + 메가메뉴 · 알약 5 + Class) + CompassRibbon + SessionFrame |
 | `(app)` | `/play/wordblitz` / `/play/pirate-quest` | 인증 | 풀스크린 (셸 메뉴 X · SessionFrame ✓) |
+| standalone Play | `/everyen/play` / `/everyen/play/course` / `/everyen/play/complete` | guardian authentication | everyEn Play · child profile · today course and resume |
 | `admin/*` | `/admin/*` | admin/curator only | AdminSidebar |
 | `dev/*` | `/dev/components` | 개발 | 카탈로그 |
 | `dev/tts-probe` | `/dev/tts-probe` | 개발 | **강의 TTS 프로브(Gate 0)** — 강의 재생에 쓰는 어댑터·엔진을 그대로 돌려 음성 목록·경계 이벤트·40초 발화·큐 연속 재생·낭독 속도를 잰다. `?auto=1` 이면 열자마자 돌고 `window.__TTS_PROBE__` 에 남긴다(하네스 `scripts/csat-lecture/tts-probe.mts`) |
 | `dev/replica/*` | `/dev/replica/tines-home` · `/dev/replica/tines-app` · `/dev/replica/ours-home` · `/dev/replica/ours-app` | **개발 전용 · 배포 차단** | **실물 우선 전환(DD-62) Stage 2 의 자** — 참조 사이트의 판면을 `docs/design/refs/tines/computed.json` 실측값에서 그대로 재현한 내부 복제다. 제품 화면이 아니고 어떤 화면도 이것을 import 하지 않는다. 가드 2겹: `dev/replica/layout.tsx` 가 프로덕션에서 `notFound()`(`REPLICA_ROUTES=on` 일 때만 열린다) + robots `noindex`. 완료 판정은 `node scripts/design/replica-diff.mjs`(홈 픽셀 차이 ≤2% · 앱 상자 ±8px). `ours-*` 는 같은 렌더러·같은 청사진에 **치환 네 가지만**(색·서체·그림·문구) 얹은 것이라 `--ours` 검사가 띠·상자 자리 어긋남 **0** 을 요구한다 |
 | `dev/vocab-practice` | `/dev/vocab-practice` | **개발 전용 · 배포 차단** | **어휘 연습 실행기 격리 화면(v6.2 P-F8d)** — 교재 vocab_choice 유형을 기존 `DcpPlayer` + `DcpUnderlineChoiceItem` 으로 푼다. 합성 문항 · 로컬 채점 · 기록 없음. 프로덕션에서 `notFound()`(`DEV_PRACTICE_ROUTES=on` 일 때만). DB 채점 확장(승인안 A3) 전까지 학습자 화면에 이 유형이 나가지 않는다 |
 | `dev/r0-single-mc` | `/dev/r0-single-mc?material=<목록 id>&attempt=<소문자 uuid>` | **개발 전용 · 기본 꺼짐** | **R0 출처 결속 단일 객관식 이음(T-0375/T-0376)** — 프로덕션 `notFound()` · 서버 전용 `R0_SINGLE_MC_DEV=1` 일 때만(관문이 인증 · 저장소보다 먼저). 같은 시도의 자기 상태를 먼저 읽어 stored 는 읽기 전용 최소 결과(제출 0), ready 만 문항(`R0SingleMcTask`). 개인 내용은 `useStoryAuthGuard` 가 same 일 때만. 새 시도 ID 는 「시작」에서만. 현재 자료 HOLD · 자격 UNKNOWN 이라 문항은 열리지 않는다. 메뉴 · 분석 이벤트 없음 · 평가 · 효과 증거 아님 |
+
+이전 `/kids`, `/kids/course`, `/kids/complete`의 GET은 위 정식 주소로 이동한다. 선택한 자녀는 소유권 재확인 후 이어받으며 기존 API·미디어 주소는 호환성을 유지한다. 브랜드 표기는 [BRANDING](./BRANDING.md)를 따른다.
 
 ---
 
@@ -621,3 +648,7 @@ CSAT 분석은 `#analysis-context`, `#analysis-evidence`, `#analysis-distractor`
 
 
 CSAT 데스크톱 판면(2026-09-18): `/csat`의 기출 구조 비교와 `/csat/dissect?item=...`의 원문·구조도 판면만 폭을 넓힌다. 예측 학습과 `/csat/formulas`의 읽기 폭은 유지한다. 기존 `#analysis-evidence` 등 deep link는 해당 관계를 선택하고 설명 위치로 연결한다.
+
+### everyEn Play 이용 시간 API (2026-12-07)
+
+`POST /api/kids/usage`: 로그인한 보호자의 자녀 이용 시간 영수증 전송. 같은 Origin·JSON·4KB 이하·정확한 필드만 허용하며 응답은 `no-store`다. `begin`은 `{childId, operation:'begin', sessionId}`, `tick`은 `{childId, operation:'tick', sessionId, sequence, active}`. 세션/자녀 ID는 UUID이고 tick 순번은 1~1,000,000의 정수, active는 불리언이다. begin은 `{sessionId,nextSequence}`, tick은 서버 원기록에서 계산한 `KidsTimeBudget`을 반환한다. 시각과 이용 초는 클라이언트에서 받지 않는다. 인증·자녀 소유권·멱등 확인은 everyEn Play 서버 액션과 동일하다. JSON/필드 오류는 400, Origin/저장 거부는 일반화된 403이며 GET 변경은 없다. `KIDS_REWARDS_ENABLED` 기본 OFF.

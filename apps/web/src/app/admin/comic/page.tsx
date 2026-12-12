@@ -6,6 +6,7 @@ import { requireAdmin } from '@/lib/auth/require-admin'
 import { createClient } from '@/lib/supabase/server'
 import { fetchComicModels, fetchComicStyles, fetchComicTests, listComicCatalog, summarize } from '@/lib/comic/admin-queries'
 import { AdminComicClient } from './AdminComicClient'
+import { PlayPipelinePanel } from '@/components/admin/PlayPipelinePanel'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Comic Pipeline · Admin' }
@@ -20,5 +21,5 @@ export default async function AdminComicPage() {
     fetchComicStyles(client),
   ])
   const stats = summarize(rows)
-  return <AdminComicClient rows={rows} stats={stats} tests={tests} models={models} styles={styles} />
+  return <><PlayPipelinePanel pipeline="comic" /><AdminComicClient rows={rows} stats={stats} tests={tests} models={models} styles={styles} /></>
 }

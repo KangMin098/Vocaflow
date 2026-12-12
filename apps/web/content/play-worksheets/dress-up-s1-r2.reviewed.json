@@ -1,0 +1,55 @@
+{
+  "unitId": "dress-up",
+  "unitRevision": "unit-256a7a52905fa8c75513eb0a",
+  "artifactRevision": "s1-r2",
+  "specSha256": "fa914ba8a501b2be8f022eb3353e67015c6171fb1339666f44a1795d7a27e81a",
+  "htmlSha256": "f1f69f8c21e921339e66caa3b5a8f2d86895d1fb577cfd66028227404feedae7",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/dress-up-s1-r2.html",
+  "parentGuide": "첫 장은 hat, shoe의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: hat–모자, shoe–신발, bag–가방. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "dress-up",
+    "unitRevision": "unit-256a7a52905fa8c75513eb0a",
+    "artifactRevision": "s1-r2",
+    "title": "외출 준비 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "hat",
+      "shoe",
+      "bag"
+    ],
+    "traceWords": [
+      "hat",
+      "shoe"
+    ],
+    "matchWords": [
+      "shoe",
+      "bag",
+      "hat"
+    ],
+    "labels": {
+      "hat": "모자",
+      "shoe": "신발",
+      "bag": "가방"
+    },
+    "createPrompts": []
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/offline_contract_audit",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "실제 PDF 두 쪽에서 hat·shoe 모델과 각 두 번의 점선·자유 줄을 보았다. 모자의 챙·신발의 끈과 밑창·가방의 손잡이와 주머니가 서로 다른 대상임을 보여 주고 둘째 장 신발·가방·모자 순서이므로 연결 답이 유일하다. 영문 철자·한글 뜻·연결 점·그림·푸터가 잘리지 않았다. 세 낱말은 원본 V0 유닛 및 2026-12-08 읽기 전용 안전 증거의 core_v0·kid_safe 참과 맞는다. 인쇄·색칠·따라 쓰기는 숙달 채점으로 쓰지 않는다는 안내를 확인했다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 결과는 아니다.",
+    "specSha256": "fa914ba8a501b2be8f022eb3353e67015c6171fb1339666f44a1795d7a27e81a",
+    "htmlSha256": "f1f69f8c21e921339e66caa3b5a8f2d86895d1fb577cfd66028227404feedae7"
+  }
+}

@@ -14,6 +14,7 @@ import { ScanLine } from 'lucide-react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import { PlayPipelinePanel } from '@/components/admin/PlayPipelinePanel'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { countPdComicsAdmin, listPdComicsAdmin } from '@/lib/pd-comic/queries'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -37,6 +38,7 @@ export default async function AdminPdComicsPage() {
         description="퍼블릭도메인 스캔 만화 — 소스 대량 취득 · 복원 · 컷분할 · 대사추출 · 검수 · 발행 (AI 생성 만화와 별도)"
       />
       {!ready && <SchemaNotReady />}
+      <PlayPipelinePanel pipeline="comic" />
       <AdminPdComicsClient
         initialRows={list.data.rows}
         initialCounts={counts.data}

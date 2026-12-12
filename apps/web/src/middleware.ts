@@ -20,6 +20,7 @@ import { loadAccountProfile } from '@/lib/auth/profile-cache'
 import { requiresAuth } from '@/lib/auth/protected-routes'
 import { RETURN_PARAM, safeInternalPath } from '@/lib/auth/redirect'
 import { devAdminBypass, devLearnerLogin } from '@/lib/auth/dev-bypass'
+import { LEGACY_PLAY_PATH, LEGACY_PLAY_PROFILE_COOKIE, PLAY_APP_PATH, PLAY_PROFILE_COOKIE } from '@/lib/brand'
 
 /**
  * 계정 상태 조회를 건너뛰는 경로 — 공개 화면과 인증 화면.
@@ -215,6 +216,21 @@ export async function middleware(request: NextRequest) {
     return toLogin()
   }
 
+  // Old bookmarks retain the selected child when crossing the cookie path boundary.
+  // Account status and authentication gates above still run before this redirect.
+  if ([LEGACY_PLAY_PATH, `${LEGACY_PLAY_PATH}/course`, `${LEGACY_PLAY_PATH}/complete`].includes(pathname) && request.method === 'GET') {
+    const url = request.nextUrl.clone()
+    url.pathname = PLAY_APP_PATH + pathname.slice(LEGACY_PLAY_PATH.length)
+    const renamed = NextResponse.redirect(url)
+    for (const cookie of response.cookies.getAll()) renamed.cookies.set(cookie)
+    const selected = request.cookies.get(LEGACY_PLAY_PROFILE_COOKIE)?.value
+    // This is a selection hint, not authentication. The page validates ownership
+    // after sign-in, including when a bookmark was opened while signed out.
+    if (!request.cookies.has(PLAY_PROFILE_COOKIE) && selected && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(selected)) {
+      renamed.cookies.set(PLAY_PROFILE_COOKIE, selected, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 60 * 60 * 24 * 365 })
+    }
+    return renamed
+  }
   return response
 }
 

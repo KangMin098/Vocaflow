@@ -1,0 +1,55 @@
+{
+  "unitId": "everyday-review",
+  "unitRevision": "unit-fb591d8fffd9bed1b71fff50",
+  "artifactRevision": "s1-r2",
+  "specSha256": "1be02d2824b36ea152876924143eb5177a67e7cc1db818fb400b2c4222b7f5cc",
+  "htmlSha256": "13838e5415f7b99e0cab7b8899ebc53d39a5961fd20279fe8f8a2fd46b02de55",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/everyday-review-s1-r2.html",
+  "parentGuide": "첫 장은 hand, bread의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: hand–손, bread–빵, run–달리다. 안내: 손으로 하고 싶은 일을 그려 봐요. / 빵을 먹는 실제나 상상 속 장면을 그려 봐요. / 달리고 싶은 곳을 자유롭게 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "everyday-review",
+    "unitRevision": "unit-fb591d8fffd9bed1b71fff50",
+    "artifactRevision": "s1-r2",
+    "title": "하루 되짚기 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "hand",
+      "bread",
+      "run"
+    ],
+    "traceWords": [
+      "hand",
+      "bread"
+    ],
+    "matchWords": [],
+    "labels": {
+      "hand": "손",
+      "bread": "빵",
+      "run": "달리다"
+    },
+    "createPrompts": [
+      "손으로 하고 싶은 일을 그려 봐요.",
+      "빵을 먹는 실제나 상상 속 장면을 그려 봐요.",
+      "달리고 싶은 곳을 자유롭게 그려 봐요."
+    ]
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/offline_contract_audit",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "실제 PDF 두 쪽에서 hand·bread를 각각 두 번 따라 쓰는 점선과 자유 줄을 확인했다. 손으로 할 일·빵을 먹는 실제나 상상 장면·달리고 싶은 장소의 세 과제는 각 단어 뜻에 관련되고 자유로운 그림을 허용한다. unique_match는 잇기 정답이 없고 세 그림 자유 창작이며 정해진 그림 평가가 없음을 확인한 해당 없음 검토다. 긴 bread 점선·한글 지시·그리기 칸·푸터에 잘림이 없었다. 선택어는 원본 V0 유닛과 2026-12-08 읽기 전용 안전 증거에 포함된다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증을 의미하지 않는다.",
+    "specSha256": "1be02d2824b36ea152876924143eb5177a67e7cc1db818fb400b2c4222b7f5cc",
+    "htmlSha256": "13838e5415f7b99e0cab7b8899ebc53d39a5961fd20279fe8f8a2fd46b02de55"
+  }
+}

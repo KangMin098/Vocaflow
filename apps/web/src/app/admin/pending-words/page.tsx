@@ -22,6 +22,7 @@ import { AlertTriangle, Database as DatabaseIcon, Hash, Clock3 } from 'lucide-re
 
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
+import { PlayPipelinePanel } from '@/components/admin/PlayPipelinePanel'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { BUCKET_META, type PendingBucket } from '@/lib/admin/pending-words/triage'
 import {
@@ -37,7 +38,7 @@ import { createClient } from '@/lib/supabase/server'
 import { PendingWordActions } from './PendingWordActions'
 
 export const metadata = {
-  title: 'Pending Words — Vocaflow Admin',
+  title: 'Pending Words — everyEn Admin',
   description: '미매칭 lemma 큐 — 추출 시 shared_dictionary 부재 lemma 누적',
 }
 
@@ -86,6 +87,7 @@ export default async function AdminPendingWordsPage({
       />
 
       <AdminScreenHelp screen="pending-words" className="-mt-3 mb-6" />
+      <PlayPipelinePanel pipeline="pending" />
 
       {/* KPI strip — null 은 0 이 아니라 "못 쟀음" 으로 그린다 */}
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">

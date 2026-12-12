@@ -1,0 +1,167 @@
+{
+  "schema": "vocaflow/play-read-along@1",
+  "method": "installed_voice_respeak_byte_identical",
+  "voice": "Microsoft Zira Desktop",
+  "lines": {
+    "/kids/media/curriculum/things-page-1.wav": {
+      "text": "Sun. Moon.",
+      "cues": [
+        0.165,
+        2.48
+      ],
+      "sha256": "04dc41fd7bd05523ff56988cba40836941bfd8e2d23ab5cf683d2190a8d83ed8"
+    },
+    "/kids/media/curriculum/things-page-2.wav": {
+      "text": "Star. Rain.",
+      "cues": [
+        0.165,
+        2.59
+      ],
+      "sha256": "12937061fe425e675b79eeae8d72de904890917c34bd644ae74ab806b08ac940"
+    },
+    "/kids/media/curriculum/things-page-3.wav": {
+      "text": "Book. Cup.",
+      "cues": [
+        0.165,
+        2.321
+      ],
+      "sha256": "f25724b484f68ff6394146aaa36b49e9fdf36575161ae81cabb40c192acf10ab"
+    },
+    "/kids/media/curriculum/things-page-4.wav": {
+      "text": "Hat. Egg.",
+      "cues": [
+        0.165,
+        2.308
+      ],
+      "sha256": "d26968cc41ced2938d2d45d95a5e3896ad8f584fb2625591e1bdc29518be38d2"
+    },
+    "/kids/media/curriculum/things-page-5.wav": {
+      "text": "Red. Blue.",
+      "cues": [
+        0.165,
+        2.232
+      ],
+      "sha256": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b"
+    },
+    "/kids/media/curriculum/colors-page-1.wav": {
+      "text": "Red. Blue.",
+      "cues": [
+        0.165,
+        2.232
+      ],
+      "sha256": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b"
+    },
+    "/kids/media/curriculum/colors-page-2.wav": {
+      "text": "Yellow. Green.",
+      "cues": [
+        0.165,
+        2.39
+      ],
+      "sha256": "3f0023dd22848edfc15ee48151aa0a585fbe3ba3db8ece31714f190a5954b1a2"
+    },
+    "/kids/media/curriculum/colors-page-3.wav": {
+      "text": "Orange. Pink.",
+      "cues": [
+        0.165,
+        2.721
+      ],
+      "sha256": "abebde1740446d339724ecd43ffd2fd21f1fbb63d3a267983070d27921e4d3c8"
+    },
+    "/kids/media/curriculum/colors-page-4.wav": {
+      "text": "Brown. Black.",
+      "cues": [
+        0.165,
+        2.487
+      ],
+      "sha256": "0ec8060c9799963d57a9b34a2cd2048a15735406ff733dffba47d556a271560a"
+    },
+    "/kids/media/curriculum/colors-page-5.wav": {
+      "text": "White. Star.",
+      "cues": [
+        0.165,
+        2.328
+      ],
+      "sha256": "f0237872f7bd98aa32b5701e5344324fb9e96027382c7aee511977a39201c660"
+    },
+    "/kids/media/curriculum/numbers-page-1.wav": {
+      "text": "One. Two.",
+      "cues": [
+        0.165,
+        2.383
+      ],
+      "sha256": "0c942e6f93c1f0f8d67d456a56540574692ca2be3f3e2744c0c554e903bf3f6c"
+    },
+    "/kids/media/curriculum/numbers-page-2.wav": {
+      "text": "Three. Four.",
+      "cues": [
+        0.165,
+        2.328
+      ],
+      "sha256": "49922f9d0555d8ca63fc9b2a9c1a87e5a26bd71e6050aeb3d6ccc795e14055a4"
+    },
+    "/kids/media/curriculum/numbers-page-3.wav": {
+      "text": "Five. Six.",
+      "cues": [
+        0.165,
+        2.535
+      ],
+      "sha256": "daaf4e2cce669551792071e79520ee2f3fad85f5f032c95cfc981d67da130b3d"
+    },
+    "/kids/media/curriculum/numbers-page-4.wav": {
+      "text": "Seven. Eight.",
+      "cues": [
+        0.165,
+        2.666
+      ],
+      "sha256": "5cb70731113a27a5c56ca6203bdd6fc1a68f95695d396806065b2d1731f5cfe7"
+    },
+    "/kids/media/curriculum/numbers-page-5.wav": {
+      "text": "Nine. Ten.",
+      "cues": [
+        0.165,
+        2.376
+      ],
+      "sha256": "45aff3e0f99eec409d877236c2030a8a59f94811e5a2dd79a3721b291ffbd974"
+    },
+    "/kids/media/curriculum/animals-page-1.wav": {
+      "text": "Bear. Bird.",
+      "cues": [
+        0.165,
+        2.301
+      ],
+      "sha256": "34d3cf6352c96eae2ef15a5785b958ab35c81c75682c4eee7d4838c5ac2b26fc"
+    },
+    "/kids/media/curriculum/animals-page-2.wav": {
+      "text": "Cat. Cow.",
+      "cues": [
+        0.165,
+        2.301
+      ],
+      "sha256": "51fa9a611bb1a4235b56cae034e08c0b5562bd35a047b170fb0ef02f6e52a805"
+    },
+    "/kids/media/curriculum/animals-page-3.wav": {
+      "text": "Dog. Fish.",
+      "cues": [
+        0.165,
+        2.321
+      ],
+      "sha256": "970ef2a48be00e84009ed60d98a2b4729198ab164c444b4355d76ff642f6ded6"
+    },
+    "/kids/media/curriculum/animals-page-4.wav": {
+      "text": "Sun. Moon.",
+      "cues": [
+        0.165,
+        2.48
+      ],
+      "sha256": "04dc41fd7bd05523ff56988cba40836941bfd8e2d23ab5cf683d2190a8d83ed8"
+    },
+    "/kids/media/curriculum/animals-page-5.wav": {
+      "text": "Red. Blue.",
+      "cues": [
+        0.165,
+        2.232
+      ],
+      "sha256": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b"
+    }
+  }
+}

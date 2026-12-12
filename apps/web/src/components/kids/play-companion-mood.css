@@ -1,0 +1,56 @@
+/* apps/web/src/components/kids/play-companion-mood.css */
+/* 동료 표정 상태(CompanionPet data-mood) + 이번 주 특가 줄. 무대 크기 규칙은 play-screens.css 가 맡는다 —
+   여기서는 버튼 자체의 translate·rotate 개별 속성만 움직여 원화(img)의 기존 transform·scale 애니메이션과 겹치지 않는다. */
+
+.play-companion-pet[data-mood] { animation: var(--mood-anim, none); transform-origin: 50% 100%; }
+.play-companion-pet[data-mood='happy'] { --mood-anim: play-mood-bounce 1.6s ease-in-out infinite; }
+.play-companion-pet[data-mood='sleepy'] { --mood-anim: play-mood-sway 4.8s ease-in-out infinite; }
+.play-companion-pet[data-mood='hungry'] { --mood-anim: play-mood-wobble 2.2s ease-in-out infinite; }
+.play-companion-pet[data-mood='excited'] { --mood-anim: play-mood-spinhop 1.3s cubic-bezier(0.3, 1.5, 0.5, 1) infinite; }
+.play-companion-pet[data-mood='calm'] { --mood-anim: play-mood-breathe 5s ease-in-out infinite; }
+/* 쓰다듬기·먹기 반응 중에는 원래 반응이 주인공 */
+.play-companion-pet[data-pet], .play-companion-pet[data-eating] { --mood-anim: none; }
+
+@keyframes play-mood-bounce { 0%, 100% { translate: 0 0; } 40% { translate: 0 -10px; } 60% { translate: 0 -4px; } }
+@keyframes play-mood-sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+@keyframes play-mood-wobble { 0%, 60%, 100% { rotate: 0deg; translate: 0 0; } 70% { rotate: -2.5deg; translate: -2px 0; } 80% { rotate: 2.5deg; translate: 2px 0; } 90% { rotate: -1.5deg; } }
+@keyframes play-mood-spinhop { 0% { rotate: 0deg; translate: 0 0; } 35% { translate: 0 -18px; } 55% { rotate: 360deg; translate: 0 -8px; } 70%, 100% { rotate: 360deg; translate: 0 0; } }
+@keyframes play-mood-breathe { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+
+/* 졸림: 눈 감은 곡선 두 개 + 떠오르는 z */
+.play-mood-sleep { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.play-mood-sleep i { position: absolute; top: 30%; width: 14%; height: 6%; border-bottom: 3px solid rgba(40, 30, 60, 0.75); border-radius: 0 0 50% 50%; background: color-mix(in srgb, var(--cp-color) 35%, transparent); }
+.play-mood-sleep i:first-child { left: 34%; }
+.play-mood-sleep i:nth-child(2) { right: 34%; }
+.play-mood-sleep b { position: absolute; top: 4%; right: 8%; font: 800 18px/1 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); opacity: 0; animation: play-mood-z 2.8s ease-out infinite; }
+.play-mood-sleep b:last-child { right: 0; font-size: 13px; animation-delay: 1.4s; }
+@keyframes play-mood-z { 0% { opacity: 0; translate: 0 8px; } 30% { opacity: 1; } 100% { opacity: 0; translate: 6px -22px; } }
+
+/* 상태 말풍선 */
+.play-mood-bubble { position: absolute; left: 50%; top: -6px; z-index: 3; translate: -50% -100%; max-width: 160px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); color: #3a2d1f; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); pointer-events: none; }
+.play-mood-bubble[data-mood='excited'] { background: #ffe58a; }
+.play-mood-bubble[data-mood='sleepy'] { background: #dcd6f7; }
+.play-mood-bubble[data-mood='hungry'] { background: #ffe2c7; }
+
+/* 이번 주 특가 */
+.play-sale { margin: 12px 0; padding: 12px; border-radius: 18px; background: linear-gradient(135deg, #fff3c4, #ffd9a8); border: 2px solid #f2b23e; }
+.play-sale-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.play-sale-title b { font-size: 16px; color: #7a4300; }
+.play-sale-left { padding: 2px 10px; border-radius: 999px; background: #7a4300; color: #fff; font-size: 13px; font-weight: 700; }
+.play-sale-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.play-sale-list button { display: grid; justify-items: center; gap: 4px; width: 100%; min-height: 44px; padding: 8px; border: 0; border-radius: 14px; background: #fff; cursor: pointer; }
+.play-sale-list button:disabled { opacity: 0.6; cursor: default; }
+.play-sale-list button:focus-visible { outline: 3px solid #7a4300; outline-offset: 3px; }
+.play-sale-price { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; color: #7a4300; }
+.play-sale-price s { color: #8a8278; font-weight: 600; }
+
+/* 움직임 줄이기: 끄지 않고 낮춘다 — 이동·회전은 작게, 느리게 */
+@media (prefers-reduced-motion: reduce) {
+  .play-companion-pet[data-mood='happy'] { --mood-anim: play-mood-breathe 3.2s ease-in-out infinite; }
+  .play-companion-pet[data-mood='sleepy'] { --mood-anim: play-mood-sway-low 6s ease-in-out infinite; }
+  .play-companion-pet[data-mood='hungry'] { --mood-anim: play-mood-sway-low 4s ease-in-out infinite; }
+  .play-companion-pet[data-mood='excited'] { --mood-anim: play-mood-breathe 1.8s ease-in-out infinite; }
+  .play-companion-pet[data-mood='calm'] { --mood-anim: play-mood-breathe 6s ease-in-out infinite; }
+  .play-mood-sleep b { animation-duration: 4s; }
+}
+@keyframes play-mood-sway-low { 0%, 100% { rotate: -1deg; } 50% { rotate: 1deg; } }

@@ -1,0 +1,421 @@
+{
+  "schema": "vocaflow/play-book-adaptation@1",
+  "book_id": "b0cfe86a-9950-41d5-a574-729bf69e4221",
+  "title": "The Race",
+  "bundle_id": "7419994a-9e39-4526-852e-b319c14bcfb5",
+  "bundle_revision": 1,
+  "placement_sha256": "c306738fb3b5d4df513dbc33203cd8e383d7b0f51f7af1cdbc212599d630c5bc",
+  "voice": {
+    "pipeline": "installed_voice",
+    "voice": "Microsoft Zira Desktop",
+    "pronunciation_review": "pending"
+  },
+  "attribution": {
+    "credit": "The Race (English), written by Kanchan Bannerjee, illustrated by Natasha Mehra, Kavya Singh, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+    "donors": [],
+    "schema": "vocaflow/book-attribution@1",
+    "authors": [
+      "Kanchan Bannerjee"
+    ],
+    "changes": "No changes to the text. Illustrations are stored by everyEN for display.",
+    "license": "CC BY 4.0",
+    "sources": [
+      {
+        "url": "https://storyweaver.org.in/stories/12294-the-race",
+        "title": "The Race"
+      }
+    ],
+    "publisher": "Pratham Books",
+    "illustrators": [
+      "Natasha Mehra",
+      "Kavya Singh"
+    ]
+  },
+  "assets": {
+    "/kids/media/books/the-race-b0cfe86a/page-01.webp": "b5f8337e6a766716207b4dfd2644fe013b336418939d053869eaf5802fc4b8ad",
+    "/kids/media/books/the-race-b0cfe86a/page-02.webp": "a94e20779eaa515ea5f3724d3454f18997336d1c02fad8f47c242173c5ee48eb",
+    "/kids/media/books/the-race-b0cfe86a/page-03.webp": "96f394f9e17505dcb18e02bfb31e56718695b0dc5d990cb013f536bbc38c8492",
+    "/kids/media/books/the-race-b0cfe86a/page-04.webp": "dbf0f2b496924d1a3a1834703e8c50b65e9b57f7040eda4fb15c13274e10b438",
+    "/kids/media/books/the-race-b0cfe86a/page-05.webp": "8b13c48ce32468083468c802c68c5872ad101f1dd26168c629f269e8ee484ac5",
+    "/kids/media/books/the-race-b0cfe86a/page-01.wav": "9620241237b810bd09c772600c8aa53104171694cf9472545b27d4f7d9c3544a",
+    "/kids/media/books/the-race-b0cfe86a/page-02.wav": "76b9b0628f06305f00b42f9f1f59474ada4e968b0c782ccc76b50ae0285fe8f9",
+    "/kids/media/books/the-race-b0cfe86a/page-03.wav": "a243a7a204362289c01f2845377992c9a39030ad371fb8b46a85d8a721a327e6",
+    "/kids/media/books/the-race-b0cfe86a/page-04.wav": "3c1faec0fb4e58cb5b068b2c3a22c85d2c2924392e076eb496d75b1c392eba21",
+    "/kids/media/books/the-race-b0cfe86a/page-05.wav": "70a008b1663e9b0633c8269a2d0a3370a5e45ecf84b4d054fe14e12b7a2a1550"
+  },
+  "activity": {
+    "id": "the-race-b0cfe86a-book",
+    "kind": "book",
+    "ageBand": "kids",
+    "credit": {
+      "text": "The Race (English), written by Kanchan Bannerjee, illustrated by Natasha Mehra, Kavya Singh, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+      "license": "CC BY 4.0"
+    },
+    "guardian": {
+      "talkKo": "너는 무슨 색 차가 좋아?",
+      "answerEn": "I like the red bus.",
+      "missionKo": "집에 있는 장난감의 색을 영어로 말해 봐요"
+    },
+    "instruction": "그림을 보며 이야기를 들어요. 그림 속 낱말을 눌러 봐요.",
+    "instructionAudio": "/kids/media/curriculum/guide-book.wav",
+    "pages": [
+      {
+        "image": "/kids/media/books/the-race-b0cfe86a/page-01.webp",
+        "imageAlt": "Four friends want to have a race with their toys.",
+        "audio": "/kids/media/books/the-race-b0cfe86a/page-01.wav",
+        "words": [
+          {
+            "word": "green",
+            "ko": "초록",
+            "kind": "color",
+            "value": "#3E8E5A",
+            "audio": "/kids/media/curriculum/green.wav"
+          },
+          {
+            "word": "red",
+            "ko": "빨강",
+            "kind": "color",
+            "value": "#C8423A",
+            "audio": "/kids/media/curriculum/red.wav"
+          },
+          {
+            "word": "yellow",
+            "ko": "노랑",
+            "kind": "color",
+            "value": "#E6C23A",
+            "audio": "/kids/media/curriculum/yellow.wav"
+          },
+          {
+            "word": "blue",
+            "ko": "파랑",
+            "kind": "color",
+            "value": "#3A6BC8",
+            "audio": "/kids/media/curriculum/blue.wav"
+          }
+        ],
+        "hotspots": [
+          {
+            "wordIndex": 0,
+            "x": 19,
+            "y": 58
+          },
+          {
+            "wordIndex": 1,
+            "x": 40,
+            "y": 55
+          },
+          {
+            "wordIndex": 2,
+            "x": 58,
+            "y": 60
+          },
+          {
+            "wordIndex": 3,
+            "x": 79,
+            "y": 60
+          }
+        ],
+        "line": {
+          "text": "Four friends want to have a race with their toys.",
+          "cues": [
+            0.165,
+            0.585,
+            1.267,
+            1.687,
+            1.839,
+            2.162,
+            2.321,
+            2.769,
+            3.017,
+            3.258
+          ]
+        }
+      },
+      {
+        "image": "/kids/media/books/the-race-b0cfe86a/page-02.webp",
+        "imageAlt": "Veena has a green car. Meena has a yellow auto.",
+        "audio": "/kids/media/books/the-race-b0cfe86a/page-02.wav",
+        "words": [
+          {
+            "word": "green",
+            "ko": "초록",
+            "kind": "color",
+            "value": "#3E8E5A",
+            "audio": "/kids/media/curriculum/green.wav"
+          },
+          {
+            "word": "yellow",
+            "ko": "노랑",
+            "kind": "color",
+            "value": "#E6C23A",
+            "audio": "/kids/media/curriculum/yellow.wav"
+          }
+        ],
+        "hotspots": [
+          {
+            "wordIndex": 0,
+            "x": 11,
+            "y": 33
+          },
+          {
+            "wordIndex": 1,
+            "x": 88,
+            "y": 88
+          }
+        ],
+        "line": {
+          "text": "Veena has a green car. Meena has a yellow auto.",
+          "cues": [
+            0.165,
+            0.647,
+            1.005,
+            1.095,
+            1.604,
+            3.713,
+            4.298,
+            4.65,
+            4.774,
+            5.401
+          ]
+        }
+      },
+      {
+        "image": "/kids/media/books/the-race-b0cfe86a/page-03.webp",
+        "imageAlt": "Sanju has a red bus. Manju has a blue lorry.",
+        "audio": "/kids/media/books/the-race-b0cfe86a/page-03.wav",
+        "words": [
+          {
+            "word": "red",
+            "ko": "빨강",
+            "kind": "color",
+            "value": "#C8423A",
+            "audio": "/kids/media/curriculum/red.wav"
+          },
+          {
+            "word": "blue",
+            "ko": "파랑",
+            "kind": "color",
+            "value": "#3A6BC8",
+            "audio": "/kids/media/curriculum/blue.wav"
+          }
+        ],
+        "hotspots": [
+          {
+            "wordIndex": 0,
+            "x": 11,
+            "y": 10
+          },
+          {
+            "wordIndex": 1,
+            "x": 76,
+            "y": 89
+          }
+        ],
+        "line": {
+          "text": "Sanju has a red bus. Manju has a blue lorry.",
+          "cues": [
+            0.165,
+            1.019,
+            1.37,
+            1.529,
+            1.887,
+            4.051,
+            4.795,
+            5.146,
+            5.242,
+            5.69
+          ]
+        }
+      },
+      {
+        "image": "/kids/media/books/the-race-b0cfe86a/page-04.webp",
+        "imageAlt": "Ready 1-2-3, GO! Here comes Lucky. Ha-ha, Lucky has joined the race.",
+        "audio": "/kids/media/books/the-race-b0cfe86a/page-04.wav",
+        "words": [
+          {
+            "word": "dog",
+            "ko": "개",
+            "kind": "shape",
+            "value": "dog",
+            "audio": "/kids/media/curriculum/dog.wav",
+            "picture": {
+              "src": "/kids/media/curriculum/objects.webp",
+              "x": 0,
+              "y": 3,
+              "columns": 4,
+              "rows": 4
+            }
+          },
+          {
+            "word": "red",
+            "ko": "빨강",
+            "kind": "color",
+            "value": "#C8423A",
+            "audio": "/kids/media/curriculum/red.wav"
+          },
+          {
+            "word": "green",
+            "ko": "초록",
+            "kind": "color",
+            "value": "#3E8E5A",
+            "audio": "/kids/media/curriculum/green.wav"
+          }
+        ],
+        "hotspots": [
+          {
+            "wordIndex": 0,
+            "x": 19,
+            "y": 16
+          },
+          {
+            "wordIndex": 1,
+            "x": 84,
+            "y": 66
+          },
+          {
+            "wordIndex": 2,
+            "x": 90,
+            "y": 41
+          }
+        ],
+        "line": {
+          "text": "Ready 1-2-3, GO! Here comes Lucky. Ha-ha, Lucky has joined the race.",
+          "cues": [
+            0.165,
+            0.564,
+            3.74,
+            5.58,
+            5.952,
+            6.538,
+            8.674,
+            10.12,
+            10.658,
+            11.002,
+            11.547,
+            11.753
+          ]
+        }
+      },
+      {
+        "image": "/kids/media/books/the-race-b0cfe86a/page-05.webp",
+        "imageAlt": "Look, look! Lucky is the fastest of them all. Lucky wins the race.",
+        "audio": "/kids/media/books/the-race-b0cfe86a/page-05.wav",
+        "words": [
+          {
+            "word": "dog",
+            "ko": "개",
+            "kind": "shape",
+            "value": "dog",
+            "audio": "/kids/media/curriculum/dog.wav",
+            "picture": {
+              "src": "/kids/media/curriculum/objects.webp",
+              "x": 0,
+              "y": 3,
+              "columns": 4,
+              "rows": 4
+            }
+          },
+          {
+            "word": "red",
+            "ko": "빨강",
+            "kind": "color",
+            "value": "#C8423A",
+            "audio": "/kids/media/curriculum/red.wav"
+          },
+          {
+            "word": "green",
+            "ko": "초록",
+            "kind": "color",
+            "value": "#3E8E5A",
+            "audio": "/kids/media/curriculum/green.wav"
+          }
+        ],
+        "hotspots": [
+          {
+            "wordIndex": 0,
+            "x": 29,
+            "y": 68
+          },
+          {
+            "wordIndex": 1,
+            "x": 10,
+            "y": 65
+          },
+          {
+            "wordIndex": 2,
+            "x": 17,
+            "y": 40
+          }
+        ],
+        "line": {
+          "text": "Look, look! Lucky is the fastest of them all. Lucky wins the race.",
+          "cues": [
+            0.165,
+            1.391,
+            3.417,
+            4.023,
+            4.292,
+            4.429,
+            5.366,
+            5.532,
+            5.828,
+            7.785,
+            8.295,
+            8.784,
+            9.011
+          ]
+        }
+      }
+    ]
+  },
+  "bundle": {
+    "try": {
+      "kind": "repeat",
+      "note_ko": "장난감 차를 가리키며 색 낱말을 따라 말해요"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "word": "red",
+      "illustration": 0
+    },
+    "questions": [
+      {
+        "answer": 0,
+        "choices": [
+          4,
+          0
+        ],
+        "prompt_ko": "경주에서 누가 이겼나요?"
+      },
+      {
+        "answer": 1,
+        "choices": [
+          1,
+          2
+        ],
+        "prompt_ko": "빨간 버스를 든 아이는 어디 있나요?"
+      }
+    ],
+    "talk_card": {
+      "answer_en": "I like the red bus.",
+      "question_ko": "너는 무슨 색 차가 좋아?"
+    },
+    "home_mission_ko": "집에 있는 장난감의 색을 영어로 말해 봐요"
+  },
+  "read_along": {
+    "schema": "vocaflow/play-read-along@1",
+    "method": "installed_voice_respeak_byte_identical",
+    "voice": "Microsoft Zira Desktop",
+    "pages_aligned": 5,
+    "activity_sha256": "690a059f0c0baa9476ab0121f3c573bb49d297495c5bd9852cb7b81ed9639ff7"
+  }
+}

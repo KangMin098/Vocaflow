@@ -1769,7 +1769,7 @@ function LevelGuideModal({
           <div>
             <h2 className="font-display text-[17px] font-[700] text-[var(--t1)]">레벨 안내</h2>
             <p className="mt-1 font-body text-[12px] leading-relaxed text-[var(--t2)]">
-              Vocaflow는 어휘를 <strong className="text-[var(--t2)]">V0~V11</strong> 등급으로 나눠요.
+              everyEn은 어휘를 <strong className="text-[var(--t2)]">V0~V11</strong> 등급으로 나눠요.
               한국 학제·수능·시험 기준에 맞춰 설계됐어요.
             </p>
           </div>

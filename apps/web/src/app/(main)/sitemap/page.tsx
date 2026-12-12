@@ -38,7 +38,7 @@ import {
 export const metadata = {
   // 레이아웃이 ' | Vocaflow' 를 붙인다 — 여기서 또 붙이면 두 번 나온다.
   title: '전체 보기',
-  description: 'Vocaflow 학습자 화면 전체 지도 — 읽기·단어·연습·정복·완성 5단계와 그 안의 모든 화면.',
+  description: 'everyEn 학습자 화면 전체 지도 — 읽기·단어·연습·정복·완성 5단계와 그 안의 모든 화면.',
 }
 
 /**
@@ -125,7 +125,7 @@ export default function SitemapPage() {
             전체 보기
           </h1>
           <p className="max-w-[62ch] font-body text-[13px] leading-[1.75] text-[var(--t2)] [word-break:keep-all]">
-            Vocaflow 의 모든 화면입니다. 가운데 다섯 묶음은{' '}
+            everyEn 의 모든 화면입니다. 가운데 다섯 묶음은{' '}
             <strong className="font-display text-[var(--t1)]">순서</strong>대로 이어지지만,
             잠긴 곳은 없습니다 — 어디든 바로 갈 수 있어요.
           </p>

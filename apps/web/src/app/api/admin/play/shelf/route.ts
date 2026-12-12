@@ -1,0 +1,100 @@
+// apps/web/src/app/api/admin/play/shelf/route.ts
+// GET ?unit=<id>              → 도서 선반 후보(카탈로그)
+// GET ?unit=<id>&book=<uuid>  → 은행 책의 아는 낱말 비율·판 추천(조회 때 계산, 저장 없음)
+// GET ?editions=1             → 판 목록(검수 대기 포함)
+// GET ?bundles=1              → 책 꾸러미 목록
+// POST {action:'check_bundle'|'save_bundle'|'submit_bundle', book_id, revision, elements} · {action:'review_bundle', id, revision, decision, note}
+// POST {action:'check_edition'|'submit_edition', artifact} · {action:'review_edition', id, decision, note}
+import { NextResponse } from 'next/server'
+import { requireAdminApi } from '@/lib/auth/require-admin-api'
+import { checkBundleAgainstBook, checkEditionAgainstBook, listPlayBundles, listPlayEditions, loadBundleBook, reviewPlayBundle, savePlayBundle, loadBookFit, loadShelfCandidates, playUnitIds, reviewPlayEdition, submitPlayEdition } from '@/lib/play-factory/book-shelf-server'
+import type { PlayEditionArtifact } from '@vocaflow/library-pipeline/story'
+import type { PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
+
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+export async function GET(request: Request): Promise<NextResponse> {
+  const admin = await requireAdminApi()
+  if (admin instanceof NextResponse) return admin
+  const params = new URL(request.url).searchParams
+  if (params.get('editions') === '1') {
+    try {
+      return NextResponse.json({ editions: await listPlayEditions() })
+    } catch (e) {
+      return NextResponse.json({ error: e instanceof Error ? e.message : '판 목록을 읽지 못했습니다.' }, { status: 500 })
+    }
+  }
+  const bundleBook = params.get('bundle_book')
+  if (bundleBook !== null) {
+    if (!UUID.test(bundleBook)) return NextResponse.json({ error: '책 id 형식이 아닙니다.' }, { status: 400 })
+    try {
+      return NextResponse.json({ book: await loadBundleBook(bundleBook) })
+    } catch (e) {
+      return NextResponse.json({ error: e instanceof Error ? e.message : '책을 읽지 못했습니다.' }, { status: 404 })
+    }
+  }
+  if (params.get('bundles') === '1') {
+    try {
+      return NextResponse.json({ bundles: await listPlayBundles() })
+    } catch (e) {
+      return NextResponse.json({ error: e instanceof Error ? e.message : '꾸러미 목록을 읽지 못했습니다.' }, { status: 500 })
+    }
+  }
+  const unit = params.get('unit') ?? ''
+  const book = params.get('book')
+  if (!playUnitIds().includes(unit as never)) return NextResponse.json({ error: '유닛을 고르세요.', units: playUnitIds() }, { status: 400 })
+  if (book !== null && !UUID.test(book)) return NextResponse.json({ error: '책 id 형식이 아닙니다.' }, { status: 400 })
+  try {
+    if (book) return NextResponse.json({ fit: await loadBookFit(book, unit) })
+    return NextResponse.json({ units: playUnitIds(), candidates: await loadShelfCandidates(unit) })
+  } catch (e) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : '선반을 읽지 못했습니다.' }, { status: 500 })
+  }
+}
+
+export async function POST(request: Request): Promise<NextResponse> {
+  const admin = await requireAdminApi()
+  if (admin instanceof NextResponse) return admin
+  let body: { action?: string; artifact?: PlayEditionArtifact; id?: string; decision?: string; note?: string; book_id?: string; revision?: number; elements?: PlayBookBundleElements }
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'JSON 형식이 아닙니다.' }, { status: 400 })
+  }
+  try {
+    if (body.action === 'check_edition' || body.action === 'submit_edition') {
+      const artifact = body.artifact
+      if (!artifact || typeof artifact !== 'object' || !UUID.test(String(artifact.book_id ?? ''))) return NextResponse.json({ error: '판 JSON(book_id 포함)이 필요합니다.' }, { status: 400 })
+      if (body.action === 'check_edition') return NextResponse.json({ check: await checkEditionAgainstBook(artifact) })
+      const result = await submitPlayEdition(admin.id, artifact)
+      return NextResponse.json(result, { status: result.edition ? 200 : 422 })
+    }
+    if (body.action === 'review_edition') {
+      if (!UUID.test(String(body.id ?? '')) || (body.decision !== 'approved' && body.decision !== 'rejected')) return NextResponse.json({ error: '판 id와 결정이 필요합니다.' }, { status: 400 })
+      const note = String(body.note ?? '').trim()
+      if (note.length < 1 || note.length > 2000) return NextResponse.json({ error: '검수 근거를 1~2000자로 적으세요.' }, { status: 400 })
+      return NextResponse.json({ edition: await reviewPlayEdition(admin.id, body.id!, body.decision, note) })
+    }
+    if (body.action === 'check_bundle' || body.action === 'save_bundle' || body.action === 'submit_bundle') {
+      if (!UUID.test(String(body.book_id ?? '')) || !body.elements || typeof body.elements !== 'object') return NextResponse.json({ error: '책 id와 꾸러미가 필요합니다.' }, { status: 400 })
+      if (body.action === 'check_bundle') return NextResponse.json({ check: await checkBundleAgainstBook(body.book_id!, body.elements) })
+      const revision = Number(body.revision ?? 0)
+      if (!Number.isInteger(revision) || revision < 0) return NextResponse.json({ error: '개정 번호가 올바르지 않습니다.' }, { status: 400 })
+      const result = await savePlayBundle(admin.id, body.book_id!, revision, body.elements, body.action === 'submit_bundle')
+      return NextResponse.json(result, { status: result.bundle ? 200 : 422 })
+    }
+    if (body.action === 'review_bundle') {
+      const revision = Number(body.revision)
+      if (!UUID.test(String(body.id ?? '')) || !Number.isInteger(revision) || (body.decision !== 'approved' && body.decision !== 'rejected')) return NextResponse.json({ error: '꾸러미 id·개정·결정이 필요합니다.' }, { status: 400 })
+      const note = String(body.note ?? '').trim()
+      if (note.length < 1 || note.length > 2000) return NextResponse.json({ error: '검수 근거를 1~2000자로 적으세요.' }, { status: 400 })
+      return NextResponse.json({ bundle: await reviewPlayBundle(admin.id, body.id!, revision, body.decision, note) })
+    }
+    return NextResponse.json({ error: '알 수 없는 동작' }, { status: 400 })
+  } catch (e) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : '처리하지 못했습니다.' }, { status: 500 })
+  }
+}

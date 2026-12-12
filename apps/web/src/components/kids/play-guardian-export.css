@@ -1,0 +1,6 @@
+/* apps/web/src/components/kids/play-guardian-export.css */
+.kids-guardian .play-guardian-export > p { margin:12px 0; font-size:14px; line-height:1.7; }
+.play-guardian-export > .kids-guardian-action { margin:8px 0 12px; }
+.play-guardian-export > details { margin-top:12px; }
+.play-guardian-export > details > summary { font-size:14px; }
+.play-guardian-export > details > p { font-size:13px; line-height:1.7; color:var(--t2); padding:4px 0 8px; }

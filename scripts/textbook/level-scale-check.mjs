@@ -19,7 +19,7 @@ const db = await serviceDb()
 const { data, error } = await db
   .from('vocaflow_levels')
   .select('level, korean_school, kr_reality_line, kr_advanced_line')
-  .gte('level', 1)
+  .gte('level', 0)
   .lte('level', 8)
   .order('level')
 if (error) {

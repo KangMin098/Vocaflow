@@ -1,14 +1,15 @@
 {
-  "source": "select level, korean_school, kr_reality_line, kr_advanced_line from vocaflow_levels where level between 1 and 8",
-  "measuredOn": "2026-12-05",
+  "source": "select level, korean_school, kr_reality_line, kr_advanced_line from vocaflow_levels where level between 0 and 8",
+  "measuredOn": "2026-12-08",
   "rows": [
+    { "level": 0, "koreanSchool": "5-7세 (유치원)", "reality": "5~6세", "advanced": "4~5세" },
     { "level": 1, "koreanSchool": "초등 저학년", "reality": "7세~초1", "advanced": "6세" },
     { "level": 2, "koreanSchool": "초등 고학년", "reality": "초2~3", "advanced": "7세" },
     { "level": 3, "koreanSchool": "중학 1-2학년", "reality": "초4~5", "advanced": "초1~2" },
     { "level": 4, "koreanSchool": "중학 3학년", "reality": "초6~중1", "advanced": "초3~4" },
-    { "level": 5, "koreanSchool": "고1", "reality": "중2~3", "advanced": "초5~6" },
-    { "level": 6, "koreanSchool": "고2", "reality": "고1", "advanced": "초6~중1" },
-    { "level": 7, "koreanSchool": "고3 / 수능 상위", "reality": "고2~3", "advanced": "중2~3" },
-    { "level": 8, "koreanSchool": "대학생·취준생", "reality": "고3 상위", "advanced": "고1" }
+    { "level": 5, "koreanSchool": "중3~고1", "reality": "중2~3", "advanced": "초5~6" },
+    { "level": 6, "koreanSchool": "고1", "reality": "고1", "advanced": "초6~중1" },
+    { "level": 7, "koreanSchool": "고1~고2", "reality": "고2~3", "advanced": "중2~3" },
+    { "level": 8, "koreanSchool": "고2~고3", "reality": "고3 상위", "advanced": "고1" }
   ]
 }

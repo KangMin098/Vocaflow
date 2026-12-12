@@ -138,6 +138,35 @@ export function DictationSessionClient() {
   const itemStartedAtRef = useRef<number>(Date.now())
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
+  // iPad's software keyboard shrinks VisualViewport without changing the
+  // document viewport. Keep the active answer field above the keyboard.
+  useEffect(() => {
+    const viewport = window.visualViewport
+    const input = inputRef.current
+    if (!viewport || !input) return
+
+    const keepInputVisible = () => {
+      if (document.activeElement !== input) return
+      const visibleBottom = viewport.offsetTop + viewport.height
+      const rect = input.getBoundingClientRect()
+      const margin = 20
+      if (rect.bottom > visibleBottom - margin) {
+        window.scrollBy({ top: rect.bottom - visibleBottom + margin, behavior: 'smooth' })
+      } else if (rect.top < viewport.offsetTop + margin) {
+        window.scrollBy({ top: rect.top - viewport.offsetTop - margin, behavior: 'smooth' })
+      }
+    }
+
+    viewport.addEventListener('resize', keepInputVisible)
+    viewport.addEventListener('scroll', keepInputVisible)
+    input.addEventListener('focus', keepInputVisible)
+    return () => {
+      viewport.removeEventListener('resize', keepInputVisible)
+      viewport.removeEventListener('scroll', keepInputVisible)
+      input.removeEventListener('focus', keepInputVisible)
+    }
+  }, [currentItem?.index])
+
   useEffect(() => {
     if (session) {
       setSpeed(session.config.speed)

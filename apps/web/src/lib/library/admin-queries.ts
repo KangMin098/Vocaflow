@@ -875,6 +875,8 @@ export interface ListCatalogOptions {
    *   'all'/undefined  — 적용 안 함 (preferStandardEbooks 정책 그대로)
    */
   dupState?: 'all' | 'shadowed' | 'gutenberg_only'
+  /** 이 source_id 들만(대량 가져오기 한 배치 — 이미 카탈로그에 있던 행 포함) */
+  sourceIds?: string[] | null
 }
 
 /** 연령 버킷 → age_band 값 목록 (curation_meta->>age_band 는 '6+'…'18+' 텍스트) */
@@ -905,6 +907,7 @@ export async function listSeedCatalog(
   }
 
   if (options.source) query = query.eq('source', options.source)
+  if (options.sourceIds) query = query.in('source_id', options.sourceIds.length ? options.sourceIds : ['__none__'])
   if (options.genre) query = query.eq('genre', options.genre)
   // 유형 키워드 — 정규화 장르(genre_norm) ilike (현행화: raw genre 대신 큐레이션 유형 사용)
   if (options.genreKeyword) {

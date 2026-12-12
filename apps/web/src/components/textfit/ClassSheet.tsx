@@ -186,7 +186,7 @@ export function ClassSheet({ profile, tokens, level, variant }: Props) {
         <span>
           <span className="font-english" style={emphasis}>Aa</span> 이 반에서 처음 만나는 낱말 · 숫자는 난외 풀이
         </span>
-        <span>학년 기준 판정 — 개인 기록이 아닙니다 · Vocaflow 지문 난이도 진단</span>
+        <span>학년 기준 판정 — 개인 기록이 아닙니다 · everyEn 지문 난이도 진단</span>
       </footer>
     </article>
   )

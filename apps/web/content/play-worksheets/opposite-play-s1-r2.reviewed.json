@@ -1,0 +1,55 @@
+{
+  "unitId": "opposite-play",
+  "unitRevision": "unit-1a64441380860eb8a980c71a",
+  "artifactRevision": "s1-r2",
+  "specSha256": "5ee1b1a376e18bb5385cd58fb999789847e86e33f7a1cc95c5ec609b3b63136c",
+  "htmlSha256": "057c2baf2b7598f5b4c7326f48ce407f040ae818cd836905d4029aa0fe9e6695",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/opposite-play-s1-r2.html",
+  "parentGuide": "첫 장은 big, small의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: big–큰, small–작은, up–위. 안내: 좋아하는 것을 크게 하나 그려 봐요. / 같은 것을 작게 하나 그리고 크기를 이야기해요. / 위쪽에 두고 싶은 것을 아이가 골라 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "opposite-play",
+    "unitRevision": "unit-1a64441380860eb8a980c71a",
+    "artifactRevision": "s1-r2",
+    "title": "반대말 놀이 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "big",
+      "small",
+      "up"
+    ],
+    "traceWords": [
+      "big",
+      "small"
+    ],
+    "matchWords": [],
+    "labels": {
+      "big": "큰",
+      "small": "작은",
+      "up": "위"
+    },
+    "createPrompts": [
+      "좋아하는 것을 크게 하나 그려 봐요.",
+      "같은 것을 작게 하나 그리고 크기를 이야기해요.",
+      "위쪽에 두고 싶은 것을 아이가 골라 그려 봐요."
+    ]
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/worksheet_content_review_b",
+    "specSha256": "5ee1b1a376e18bb5385cd58fb999789847e86e33f7a1cc95c5ec609b3b63136c",
+    "htmlSha256": "057c2baf2b7598f5b4c7326f48ce407f040ae818cd836905d4029aa0fe9e6695",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "Big and small ask the child to draw the same chosen object at different sizes and discuss the comparison. Up asks the child to choose something to place toward the top. The size contrast and position agree with the word meanings. For this creative mode, word_picture means agreement among the word, Korean meaning, and authored drawing prompt; the pencil symbol is not treated as a semantic picture. unique_match is N/A in meaning: no answer matching, three original creative tasks, and no scoring, as stated by the caregiver guide. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+  }
+}

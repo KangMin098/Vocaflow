@@ -12,6 +12,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/client'
 import {
   enqueueSeedRow,
+  devProcessBook,
   listSeedCatalog,
   getCatalogStats,
   queueSeedCatalogForCuration,
@@ -88,7 +89,9 @@ export function BulkFetchTab() {
   // Fetch state
   const [fetching, setFetching] = useState(false)
   const [fetchOffset, setFetchOffset] = useState(0)
-  const [lastResult, setLastResult] = useState<{ inserted: number; skipped: number; total_available: number | null; next_offset: number | null } | null>(null)
+  const [lastResult, setLastResult] = useState<{ inserted: number; skipped: number; total_available: number | null; next_offset: number | null; fetched_ids?: string[] } | null>(null)
+  // 방금 가져온 배치만 보기(null = 전체 카탈로그)
+  const [batchView, setBatchView] = useState<{ source: string; ids: string[] } | null>(null)
   const [fetchError, setFetchError] = useState<string | null>(null)
 
   // Catalog list state
@@ -106,6 +109,10 @@ export function BulkFetchTab() {
   const [stats, setStats] = useState<{ total: number; bySource: Record<string, number>; imported: number; shadowed: number } | null>(null)
   const [enqueuingId, setEnqueuingId] = useState<string | null>(null)
   const [selectedRow, setSelectedRow] = useState<SeedCatalogRow | null>(null)
+  // 대량 선택 → 순차 큐 등록 / dev-process. 페이지를 넘겨도 선택은 유지(행 객체 보관).
+  const [picked, setPicked] = useState<Map<string, SeedCatalogRow>>(new Map())
+  const [bulkRun, setBulkRun] = useState<{ label: string; done: number; total: number; failed: string[]; running: boolean } | null>(null)
+  const stopBulkRef = useRef(false)
   const [showShadowed, setShowShadowed] = useState(false)
   // 큐레이션 메타 큐잉 (Claude Code 배치가 drain)
   const [queuingCuration, setQueuingCuration] = useState(false)
@@ -137,7 +144,8 @@ export function BulkFetchTab() {
     const vb = V_BANDS.find((b) => b.value === filterVBand) ?? V_BANDS[0]
     const ab = AGE_BUCKETS.find((b) => b.value === filterAge) ?? AGE_BUCKETS[0]
     const { rows, total } = await listSeedCatalog(client, {
-      source: filterSource === 'all' ? null : filterSource,
+      source: batchView ? batchView.source : filterSource === 'all' ? null : filterSource,
+      sourceIds: batchView?.ids ?? null,
       genreKeyword: filterGenre || null,
       search: search || null,
       importedOnly: filterImported === 'imported',
@@ -149,13 +157,13 @@ export function BulkFetchTab() {
       offset: listOffset,
       sort: 'popularity',
       preferStandardEbooks: !showShadowed,
-      dupState: filterDup,
+      dupState: batchView ? 'all' : filterDup,
     })
     setRows(rows)
     setTotal(total)
     const s = await getCatalogStats(client)
     setStats(s)
-  }, [filterSource, filterGenre, filterVBand, filterAge, filterImported, filterDup, search, listOffset, showShadowed])
+  }, [filterSource, filterGenre, filterVBand, filterAge, filterImported, filterDup, search, listOffset, showShadowed, batchView])
 
   useEffect(() => { void loadList() }, [loadList])
 
@@ -186,7 +194,9 @@ export function BulkFetchTab() {
       }
       setLastResult(data)
       setFetchOffset(data.next_offset ?? offset + batchSize)
-      await loadList()
+      // 결과 목록을 이 배치로 좁힌다 — 전부 「중복」이어도 아래에서 바로 큐 등록할 수 있다
+      setListOffset(0)
+      setBatchView(Array.isArray(data.fetched_ids) && data.fetched_ids.length ? { source, ids: data.fetched_ids } : null)
     } catch (e) {
       setFetchError(e instanceof Error ? e.message : 'fetch 실패')
     } finally {
@@ -209,9 +219,62 @@ export function BulkFetchTab() {
     }
   }
 
+  function togglePick(row: SeedCatalogRow) {
+    setPicked((prev) => {
+      const next = new Map(prev)
+      if (next.has(row.id)) next.delete(row.id)
+      else next.set(row.id, row)
+      return next
+    })
+  }
+  function pickPage(on: boolean) {
+    setPicked((prev) => {
+      const next = new Map(prev)
+      for (const r of rows) {
+        if (r.shadowed_by_se) continue
+        if (on) next.set(r.id, r)
+        else next.delete(r.id)
+      }
+      return next
+    })
+  }
+
+  // 선택분 순차 처리 — 큐 등록(이미 등록된 책은 건너뜀), process=true 면 이어서 dev-process.
+  // 한 권 실패는 기록하고 다음 권으로 간다. 「멈춤」은 지금 권을 끝낸 뒤 멈춘다.
+  async function handleBulk(process: boolean) {
+    const targets = [...picked.values()]
+    if (targets.length === 0) return
+    if (process && !confirm(`${targets.length}권을 큐 등록 후 dev-process 로 차례로 처리합니다. 한 권에 수십 초 걸릴 수 있어요. 진행할까요?`)) return
+    stopBulkRef.current = false
+    const label = process ? '큐 등록 + 처리' : '큐 등록'
+    const failed: string[] = []
+    setBulkRun({ label, done: 0, total: targets.length, failed, running: true })
+    const client = createClient() as unknown as SupabaseClient
+    let done = 0
+    for (const row of targets) {
+      if (stopBulkRef.current) break
+      try {
+        const bookId = row.imported_to_books && row.imported_book_id ? row.imported_book_id : await enqueueSeedRow(client, row)
+        if (process) await devProcessBook(bookId)
+        setPicked((prev) => { const next = new Map(prev); next.delete(row.id); return next })
+      } catch (e) {
+        failed.push(`${row.title}: ${e instanceof Error ? e.message : '실패'}`)
+      }
+      done += 1
+      setBulkRun({ label, done, total: targets.length, failed: [...failed], running: true })
+    }
+    setBulkRun({ label, done, total: targets.length, failed: [...failed], running: false })
+    await loadList()
+  }
+
   // 큐레이션 정보(유형·연령·학습도움·추정 V-Level·줄거리) 없는 후보를 인기순 큐잉.
   // 실제 생성은 Claude Code 배치가 curation_status='queued' 행을 drain.
   async function handleQueueCuration() {
+    // StoryWeaver 는 StoryWeaver 의 학습 정보(레벨·카테고리)를 그대로 쓴다 — 큐레이션 메타 생성 대상이 아니다.
+    if (filterSource === 'storyweaver') {
+      alert('StoryWeaver 는 StoryWeaver 학습 정보를 그대로 씁니다. 큐레이션 메타 큐잉이 필요 없어요.')
+      return
+    }
     setQueuingCuration(true)
     try {
       const client = createClient() as unknown as SupabaseClient
@@ -482,11 +545,18 @@ export function BulkFetchTab() {
               <>
                 <CheckCircle2 size={12} className="text-[var(--learn-known-ink)]" />
                 신규 <strong className="text-[var(--learn-known-ink)]">{lastResult.inserted}</strong>건 ·
-                중복 <span className="text-[var(--t2)]">{lastResult.skipped}</span>건
+                이미 카탈로그 <span className="text-[var(--t2)]">{lastResult.skipped}</span>건
+                {batchView && <span>· 아래 목록은 이번 배치 {batchView.ids.length}권(카탈로그에 있던 책 포함) — 바로 큐 등록 가능</span>}
                 {lastResult.total_available != null && (
                   <span>· 소스 전체 ~{lastResult.total_available.toLocaleString()}권</span>
                 )}
               </>
+            )}
+            {batchView && (
+              <button type="button" onClick={() => { setBatchView(null); setListOffset(0) }}
+                className="min-h-[44px] inline-flex items-center rounded-[var(--r-sm)] border border-[var(--bd)] px-3 py-1 font-display text-[11px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">
+                전체 카탈로그 보기
+              </button>
             )}
             {lastResult.next_offset != null && (
               <button type="button" onClick={() => handleFetch(true)} disabled={fetching}
@@ -627,6 +697,34 @@ export function BulkFetchTab() {
         )}
       </section>
 
+      {/* 대량 선택 작업 */}
+      <section aria-label="선택한 책 일괄 작업" className="flex flex-wrap items-center gap-2 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg2)] p-3 font-body text-[12px] text-[var(--t1)]">
+        <span>선택 <strong>{picked.size}</strong>권</span>
+        <button type="button" onClick={() => pickPage(true)} disabled={bulkRun?.running}
+          className="min-h-[44px] rounded-[var(--r-sm)] border border-[var(--bd)] px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-50">이 페이지 전체 선택</button>
+        <button type="button" onClick={() => pickPage(false)} disabled={bulkRun?.running}
+          className="min-h-[44px] rounded-[var(--r-sm)] border border-[var(--bd)] px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-50">이 페이지 선택 해제</button>
+        <button type="button" onClick={() => setPicked(new Map())} disabled={bulkRun?.running || picked.size === 0}
+          className="min-h-[44px] rounded-[var(--r-sm)] border border-[var(--bd)] px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-50">전부 해제</button>
+        <button type="button" onClick={() => void handleBulk(false)} disabled={bulkRun?.running || picked.size === 0}
+          className="min-h-[44px] rounded-[var(--r-sm)] border border-[var(--p)] px-3 font-[600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-50">선택 큐 등록</button>
+        <button type="button" onClick={() => void handleBulk(true)} disabled={bulkRun?.running || picked.size === 0}
+          className="min-h-[44px] rounded-[var(--r-sm)] border border-[var(--p)] bg-[var(--p)] px-3 font-[600] text-[var(--on-p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-50">선택 큐 등록 + 처리(dev-process)</button>
+        {bulkRun?.running && (
+          <button type="button" onClick={() => { stopBulkRef.current = true }}
+            className="min-h-[44px] rounded-[var(--r-sm)] border border-[var(--learn-error)] px-3 text-[var(--learn-error-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">멈춤</button>
+        )}
+        {bulkRun && (
+          <div role="status" className="w-full font-mono text-[11px] text-[var(--t2)]">
+            {bulkRun.running && <Loader2 size={11} className="mr-1 inline animate-spin" />}
+            {bulkRun.label} {bulkRun.done}/{bulkRun.total}{bulkRun.running ? ' 진행 중' : ' 끝'} · 실패 {bulkRun.failed.length}
+            {bulkRun.failed.length > 0 && (
+              <ul className="mt-1 list-disc pl-5 text-[var(--learn-error-ink)]">{bulkRun.failed.map((m) => <li key={m}>{m}</li>)}</ul>
+            )}
+          </div>
+        )}
+      </section>
+
       {/* List */}
       <section className="overflow-hidden rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)]">
         {rows.length === 0 ? (
@@ -642,6 +740,16 @@ export function BulkFetchTab() {
                   key={r.id}
                   className={`group flex items-start gap-3 p-3 transition-colors hover:bg-[var(--bg2)] ${r.shadowed_by_se ? 'opacity-50' : ''}`}
                 >
+                  <label className="-m-3 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center p-3">
+                  <input
+                    type="checkbox"
+                    aria-label={`${r.title} 선택`}
+                    checked={picked.has(r.id)}
+                    disabled={r.shadowed_by_se || bulkRun?.running}
+                    onChange={() => togglePick(r)}
+                    className="mt-1 h-5 w-5 shrink-0 accent-[var(--p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"
+                  />
+                  </label>
                   {/* Cover — 클릭 시 상세 모달 */}
                   <button
                     type="button"

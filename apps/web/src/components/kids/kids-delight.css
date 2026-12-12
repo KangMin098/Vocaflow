@@ -1,0 +1,72 @@
+/* apps/web/src/components/kids/kids-delight.css */
+.kids-character { display:block; position:relative; aspect-ratio:1024/1200; }
+.kids-character-pose { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity var(--dur-normal,200ms) var(--ease,cubic-bezier(.4,0,.2,1)); }
+.kids-character[data-mood=welcome] .kids-character-pose[data-pose=welcome],.kids-character[data-mood=wonder] .kids-character-pose[data-pose=wonder],.kids-character[data-mood=happy] .kids-character-pose[data-pose=happy] { opacity:1; }
+.kids-invitation .kids-invitation-companion { width:90%; height:95%; position:relative; margin-bottom:16px; }
+.kids-course:has(.kids-invitation) .kids-guide>.kids-character { visibility:hidden; }
+.kids-invitation { display:flex; align-items:center; justify-content:center; gap:clamp(48px,9vw,140px); width:min(850px,90vw); }
+.kids-invitation-art { position:relative; display:grid; place-items:center; width:clamp(220px,30vw,350px); height:clamp(220px,30vw,350px); border-radius:44% 56% 56% 44%; background:#d7eee4; color:#317d81; box-shadow:inset 0 0 0 12px #fffdf080,0 18px 40px #326c5210; }
+.kids-invitation[data-kind=trace] .kids-invitation-art { background:#ffe3b0; color:#99602d; }
+.kids-invitation[data-kind=initial] .kids-invitation-art { background:#e1e8f6; color:#617fa0; }
+.kids-invitation[data-kind=repeat] .kids-invitation-art { background:#f8d8cd; color:#b47766; }
+.kids-invitation[data-kind=book] .kids-invitation-art { background:#d9e8b7; color:#507956; }
+.kids-invitation-icon { width:48%; height:48%; }
+.kids-invitation-ring { position:absolute; inset:-15px; border:2px dashed #adc4a0; border-radius:50%; opacity:.65; pointer-events:none; }
+.kids-invitation-token { position:absolute; right:-10px; bottom:8px; display:grid; place-items:center; width:76px; height:76px; border:5px solid #fffdf0; border-radius:50%; background:#fff5d5; color:#356b70; box-shadow:0 6px 0 #b8c9ae; }
+.kids-invitation-letter { font-family:ui-rounded,system-ui,sans-serif; font-size:clamp(125px,17vw,210px); font-weight:750; line-height:1; }
+.kids-invitation-book { position:relative; width:85%; border:8px solid #fffdf0; border-radius:20px; background:#fffdf0; box-shadow:0 12px 0 #93af82; overflow:hidden; transform:rotate(-5deg); }
+.kids-invitation-book img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
+.kids-invitation-book>svg { position:absolute; bottom:4px; left:50%; transform:translateX(-50%); color:#fffdf0; filter:drop-shadow(0 2px 2px #356b70); }
+.kids-invitation .kids-start { flex-shrink:0; }
+.kids-invitation .kids-start[aria-busy=true] { animation:kids-waiting var(--dur-loop-fast,2s) var(--ease,cubic-bezier(.4,0,.2,1)) infinite alternate; }
+.kids-guide[data-speaking=true] .kids-button { outline:5px solid #98cba9; outline-offset:5px; }
+.kids-guide[data-speaking=true]::before { content:''; position:absolute; top:20px; left:-13px; width:18px; height:18px; border:3px solid #79b8a7; border-left-color:transparent; border-bottom-color:transparent; border-radius:50%; transform:rotate(25deg); }
+.kids-guide[data-feedback=correct] .kids-character { animation:kids-pip-welcome var(--dur-slower,500ms) var(--ease-out,cubic-bezier(0,0,.2,1)) both; }
+.kids-guide[data-feedback=retry] .kids-character,.kids-guide[data-feedback=help] .kids-character { animation:kids-pip-listen var(--dur-slower,500ms) var(--ease-out,cubic-bezier(0,0,.2,1)) both; }
+.kids-guide[data-feedback=help] .kids-button { box-shadow:0 0 0 7px #fff1b4,0 6px 0 #a9c6b9; }
+.kids-prompt[data-speaking=true] { outline:5px solid #8abda9; outline-offset:6px; }
+.kids-choice-scene[data-state=solved] .kids-next { animation:kids-next-hello var(--dur-slower,500ms) var(--ease-out,cubic-bezier(0,0,.2,1)) both; }
+.kids-choice-scene[data-state=retry] .kids-answer[data-choice-state=retry] { opacity:.9; transform:none; border-color:#a9c9bc; background:#f1f3df; }
+.kids-course[data-saving=true] .kids-next { outline:4px solid #b6d2c4; outline-offset:5px; }
+.kids-complete { position:relative; gap:24px; overflow:hidden; background:radial-gradient(ellipse at 50% 32%,#fff8d5 0%,#e9f2d5 46%,#d1eae0 100%); }
+.kids-complete::before { content:''; position:absolute; width:min(72vw,640px); height:min(72vw,640px); top:50%; left:50%; border-radius:48% 52% 50% 50%; border:2px solid #ffffff90; box-shadow:0 0 0 28px #ffffff26,0 0 0 56px #ffffff12; transform:translate(-50%,-58%); pointer-events:none; }
+.kids-complete>.kids-character { position:relative; width:clamp(150px,20vw,230px); height:auto; max-height:30dvh; object-fit:contain; filter:drop-shadow(0 10px 8px #6c8c6230); }
+.kids-complete>.kids-reward-stars { position:relative; gap:15px; }
+.kids-complete>.kids-reward-stars svg { width:52px; height:52px; }
+.kids-complete-tools { position:relative; display:flex; align-items:center; justify-content:center; gap:24px; }
+.kids-complete-tools .kids-complete-choice { width:clamp(124px,17vw,174px); height:112px; border:5px solid #fffdf0; border-radius:28px; padding:12px; }
+.kids-complete-choice[data-destination=book] { background:#bbd99a; color:#426e59; }
+.kids-complete-choice[data-destination=home] { background:#ffcf69; color:#7b623a; }
+.kids-complete-choice[data-destination=hello] { width:88px; height:88px; background:#d7e9ec; color:#367580; }
+.kids-complete-choice svg { width:52px; height:52px; }
+.kids-complete-choice .kids-complete-book-cover { position:relative; display:block; width:96px; height:72px; border:4px solid #fffdf0; border-radius:10px; overflow:hidden; box-shadow:0 4px 0 #789967; }
+.kids-complete-book-cover img { display:block; width:100%; height:100%; object-fit:cover; }
+.kids-complete-book-cover svg { position:absolute; right:4px; bottom:2px; width:32px; height:32px; color:#fffdf0; filter:drop-shadow(0 1px 2px #28504d); }
+@keyframes kids-pip-welcome { 0% { transform:translateY(0) rotate(0); } 45% { transform:translateY(-9px) rotate(-4deg); } 100% { transform:translateY(0) rotate(0); } }
+@keyframes kids-pip-listen { 0%,100% { transform:rotate(0); } 45% { transform:rotate(-7deg); } }
+@keyframes kids-next-hello { 0% { transform:scale(.9); opacity:.5; } 65% { transform:scale(1.06); opacity:1; } 100% { transform:scale(1); opacity:1; } }
+@keyframes kids-waiting { from { opacity:1; } to { opacity:.55; } }
+@keyframes kids-gentle-feedback { from { opacity:.7; } to { opacity:1; } }
+@media (orientation:portrait) {
+  .kids-invitation { flex-direction:column; gap:44px; padding-bottom:36px; }
+  .kids-invitation-art { width:min(46vw,330px); height:min(46vw,330px); }
+  .kids-invitation-letter { font-size:clamp(120px,24vw,210px); }
+  .kids-complete>.kids-character { width:clamp(180px,28vw,280px); }
+  .kids-complete-tools .kids-complete-choice { height:116px; width:144px; }
+  .kids-complete-tools .kids-complete-choice[data-destination=hello] { height:88px; width:88px; }
+}
+@media (max-height:650px) and (orientation:landscape) { .kids-invitation-art { width:210px; height:210px; } .kids-complete { gap:14px; } .kids-complete-tools .kids-complete-choice { height:88px; } .kids-complete>.kids-character { max-height:27dvh; } }
+@media (prefers-reduced-motion:reduce) { .kids-guide[data-feedback] .kids-character,.kids-choice-scene[data-state=solved] .kids-next { animation-name:kids-gentle-feedback; } .kids-invitation-book { transform:none; } }
+html[data-reduced-motion=on] .kids-guide[data-feedback] .kids-character,html[data-reduced-motion=on] .kids-choice-scene[data-state=solved] .kids-next { animation-name:kids-gentle-feedback; }
+html[data-reduced-motion=on] .kids-invitation-book { transform:none; }
+
+/* Audio recovery stays at the outer left edge, apart from central next/home controls. */
+.kids-audio-error.kids-audio-recovery { left:24px; bottom:24px; max-width:none; padding:0; border:0; border-radius:26px; background:transparent; }
+.kids-audio-recovery .kids-audio-recovery-button { position:relative; display:grid; place-items:center; width:80px; height:80px; min-width:72px; min-height:72px; padding:12px; color:var(--kids-ink,#173c52); background:var(--bg,#fffaf0); border:3px solid #fffdf1; border-radius:26px; box-shadow:0 6px 0 #255e6b38,0 8px 14px #255e6b18; transition:opacity var(--dur-normal,200ms) var(--ease),filter var(--dur-normal,200ms) var(--ease); }
+.kids-audio-recovery-button:focus-visible { outline:4px solid var(--kids-blue,#246fa8); outline-offset:5px; }
+.kids-audio-recovery-button:not(:disabled):active { filter:brightness(.94); }
+.kids-audio-recovery-button:disabled { opacity:.6; cursor:wait; }
+.kids-audio-recovery-badge { position:absolute; right:-5px; bottom:-5px; display:grid; place-items:center; width:34px; height:34px; border:3px solid #fffdf1; border-radius:50%; background:var(--kids-yellow,#ffd45f); color:var(--kids-ink,#173c52); }
+@media (max-height:650px) { .kids-audio-error.kids-audio-recovery { left:16px; bottom:16px; } .kids-audio-recovery .kids-audio-recovery-button { width:72px; height:72px; } }
+@media (prefers-reduced-motion:reduce) { .kids-audio-recovery .kids-audio-recovery-button { animation:none; transform:none; transition:opacity var(--dur-normal,200ms) var(--ease),filter var(--dur-normal,200ms) var(--ease); } }
+html[data-reduced-motion=on] .kids-audio-recovery .kids-audio-recovery-button { animation:none; transform:none; }

@@ -278,7 +278,7 @@ export function PricingClient({ signals }: { signals: TrustSignal[] | null }) {
               <blockquote className="mt-6 break-keep font-serif text-[24px] leading-[1.4] md:text-[32px]">
                 카드도 계좌도 받지 않습니다 — 받을 화면 자체가 없어요. 유료 플랜을 만들게 되면 시작 전에 알리고, 그 전까지 쓰신 것에는 요금을 붙이지 않습니다.
               </blockquote>
-              <figcaption className="mt-6 font-display text-[13.5px] font-[700]">Vocaflow 요금 약속</figcaption>
+              <figcaption className="mt-6 font-display text-[13.5px] font-[700]">everyEn 요금 약속</figcaption>
             </div>
           </div>
         </figure>

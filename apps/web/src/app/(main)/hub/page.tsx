@@ -49,6 +49,7 @@ import { causeLine, csatTodayLine } from '@/lib/learner/today-blocks'
 import { hubSections } from '@/lib/learner/hub-sections'
 import { buildWayfinder } from '@/lib/learner/wayfinder'
 import { fetchWayfinder } from '@/lib/learner/wayfinder-query'
+import { CourseToday } from '@/components/course/CourseToday'
 
 export const metadata = {
   title: '홈',
@@ -62,6 +63,7 @@ export default async function HubPage() {
     return (
       <Screen width="full" background="bg" padX="none">
         <HubBandScreen data={band} />
+        <CourseToday />
       </Screen>
     )
   }
@@ -109,7 +111,7 @@ export default async function HubPage() {
               className="vf-rise mt-6 max-w-[56ch] break-keep font-serif text-[20px] leading-[1.35] text-[var(--ju)] md:text-[26px]"
               style={{ '--rise-delay': '100ms' } as CSSProperties}
             >
-              {model ? model.now.headline : 'Vocaflow 는 내가 아는 비율을 재고, 지금 읽을 수 있는 것부터 꺼내 줍니다.'}
+              {model ? model.now.headline : 'everyEn은 내가 아는 비율을 재고, 지금 읽을 수 있는 것부터 꺼내 줍니다.'}
             </p>
             <div className="vf-rise mt-8 flex flex-wrap gap-3" style={{ '--rise-delay': '150ms' } as CSSProperties}>
               <PromoLink href={primary.href} slot="hero" index={1} className={BTN.primary}>
@@ -127,6 +129,7 @@ export default async function HubPage() {
           </div>
 
           <ProductFrame model={model} books={portal.newBooks} facts={portal.facts} />
+          <CourseToday />
         </div>
 
         {/* 아래 띠는 방문자용 홍보다 — 로그인 학습자에게는 그리지 않는다(act6 #14 · hub-sections.ts). */}
@@ -134,14 +137,14 @@ export default async function HubPage() {
         {/* ── 플랫폼 색 탭 (참조 HomeUseCasesSection) ── */}
         <section aria-label="플랫폼">
           <SectionHead
-            kicker="Vocaflow platforms"
+            kicker="everyEn platforms"
             title={'한 서가에서, 다섯 갈래로\n이어 배웁니다.'}
             byline="읽기에서 담은 단어가 만화 · 기출 · 게임 · 단어장으로 그대로 이어집니다. 새로 시작할 필요가 없어요."
             desktopTitle="골라서, 이어서 배워요."
             desktopByline="한 글에서 읽기·단어·연습으로."
           />
           <div className="mt-12 md:mt-16">
-            <ToneTabs label="Vocaflow 플랫폼" items={platformTabs(portal)} />
+            <ToneTabs label="everyEn 플랫폼" items={platformTabs(portal)} />
           </div>
         </section>
 
@@ -159,8 +162,8 @@ export default async function HubPage() {
         </section>
 
         {/* ── WHY + 보라 카드 (참조 HomeUSPSection) ── */}
-        <section aria-label="왜 Vocaflow 인가">
-          <SectionHead kicker="Why Vocaflow?" title={'읽은 글이 그대로\n단어장이 됩니다.'} byline="모르는 단어를 따로 적지 않습니다. 글에서 담고, 기억이 흐려질 때쯤 다시 만나고, 같은 글로 확인합니다." desktopTitle="읽은 글이 내 단어장으로." desktopByline="문장 속에서 담고, 기억하며 다시 만나요." />
+        <section aria-label="왜 everyEn 인가">
+          <SectionHead kicker="Why everyEn?" title={'읽은 글이 그대로\n단어장이 됩니다.'} byline="모르는 단어를 따로 적지 않습니다. 글에서 담고, 기억이 흐려질 때쯤 다시 만나고, 같은 글로 확인합니다." desktopTitle="읽은 글이 내 단어장으로." desktopByline="문장 속에서 담고, 기억하며 다시 만나요." />
           <div className="mt-12 md:mt-16">
             <UspCards />
           </div>

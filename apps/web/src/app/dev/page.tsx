@@ -166,7 +166,7 @@ export default function RootIndexPage() {
             <Sparkles size={28} className="text-[var(--p)]" />
           </span>
           <h1 className="mt-5 font-display text-[36px] font-[800] tracking-tight text-[var(--t1)]">
-            Vocaflow
+            everyEn
           </h1>
           <p className="mt-2 font-body text-[16px] text-[var(--t2)]">
             영어 스크립트 기반 종합 학습 플랫폼
@@ -251,7 +251,7 @@ export default function RootIndexPage() {
         {/* ── 푸터 ── */}
         <footer className="mt-12 text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.10em] text-[var(--t2)]">
-            Vocaflow Design System v06.6 · Phase 1.5
+            everyEn Design System v06.6 · Phase 1.5
           </p>
           <p className="mt-2 font-body text-[12px] text-[var(--t2)]">
             완성형 화면은 클릭하여 검증할 수 있습니다 · 대기 화면은 placeholder가 표시됩니다

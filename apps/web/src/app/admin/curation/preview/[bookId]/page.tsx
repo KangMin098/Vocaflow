@@ -32,7 +32,7 @@ interface PageProps {
 }
 
 export const metadata = {
-  title: '책 검수 — Vocaflow Admin',
+  title: '책 검수 — everyEn Admin',
 }
 
 export default async function AdminPreviewPage({ params, searchParams }: PageProps) {

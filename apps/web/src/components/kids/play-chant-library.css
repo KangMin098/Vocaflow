@@ -1,0 +1,22 @@
+/* apps/web/src/components/kids/play-chant-library.css */
+.play-chant-library { width:100%; display:flex; flex-direction:column; align-items:stretch; gap:20px; }
+.play-chant-toolbar,.play-chant-navigation { display:flex; align-items:center; justify-content:center; gap:24px; }
+.play-chant-toolbar { justify-content:space-between; }
+.play-chant-parts { display:flex; align-items:center; gap:12px; }
+.play-chant-parts>span { width:14px; height:14px; border:2px solid #4e827e; border-radius:50%; background:#fff; }
+.play-chant-parts>span[data-active=true] { background:#29675e; outline:3px solid #b1d8c4; outline-offset:2px; }
+.play-chant-records { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.play-chant-record { min-width:64px; min-height:168px; padding:12px; display:flex; align-items:center; justify-content:center; gap:8px; border:4px solid #fff; border-radius:28px; background:#d5eee3; color:#173e59; box-shadow:0 7px 0 #8eaaa0; cursor:pointer; }
+.play-chant-disc { display:grid; place-items:center; position:relative; width:112px; height:112px; border-radius:50%; background:radial-gradient(circle,#fff8df 49%,#5c9b8d 50%,#5c9b8d 56%,#b7d9bf 57%,#b7d9bf 65%,#5c9b8d 66%); }
+.play-chant-disc>svg { position:absolute; right:-7px; bottom:-2px; background:#fff8df; border-radius:50%; padding:3px; }
+.play-chant-record-pictures { display:flex; flex-direction:column; gap:6px; }
+.play-chant-record:focus-visible { outline:5px solid #245d93; outline-offset:5px; }
+.play-chant-record:active { transform:translateY(4px); box-shadow:0 3px 0 #8eaaa0; }
+@media (orientation:portrait) { .play-chant-records { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) { .play-chant-record { flex-direction:column; } .play-chant-record-pictures { flex-direction:row; } }
+@media (prefers-reduced-motion:reduce) { .play-chant-record:active { transform:none; } }
+/* 챈트 함께 부르기: 노래 단추 + 부르는 낱말 밝힘(.kids-book-line 공용 모양) */
+.play-chant-sing { display:flex; align-items:center; justify-content:center; gap:16px; }
+.play-chant-sing .play-chant-line { margin:0; flex:1; }
+.play-chant-sing-button[aria-pressed=true] { outline:4px solid #ffd54a; outline-offset:2px; }
+@media (max-width:600px) { .play-chant-sing { flex-direction:column; } }

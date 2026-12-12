@@ -1,0 +1,13 @@
+{
+  "kind": "ai_review",
+  "model": "Codex independent content review",
+  "manifest_sha256": "40c47676c49b5e4c4b9543b0c489f22e92ca469176fea529d9f4695c3fcbaaae",
+  "checks": {
+    "word_picture": true,
+    "audio": true,
+    "unique_answers": true,
+    "child_safety": true,
+    "character_style": true
+  },
+  "notes": "Original training and distinct transfer atlases visually reviewed. Exact voice transcripts, WAV headers, actual asset hashes, varied answers, 30/150 hierarchy, cumulative review themes and preserved legacy bodies verified by content-review.test.ts. This is AI source/media review, not human pronunciation review or child usability. Native browser activity checks are separate from live Auth/DB acceptance."
+}

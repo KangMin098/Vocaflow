@@ -23,6 +23,7 @@ import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
+import { PlayPipelinePanel } from '@/components/admin/PlayPipelinePanel'
 import {
   fetchDictSearchFacets,
   fetchDictWordDetail,
@@ -37,7 +38,7 @@ import {
 import { VocabularyBrowserClient } from './VocabularyBrowserClient'
 
 export const metadata = {
-  title: '사전 DB 직접 관리 — Vocaflow Admin',
+  title: '사전 DB 직접 관리 — everyEn Admin',
   description: 'shared_dictionary 검색 + 다차원 분류 정합 검토',
 }
 
@@ -72,6 +73,7 @@ export default async function AdminVocabularyPage({ searchParams }: PageProps) {
         description="shared_dictionary 검색 + 다차원 분류 정합 검토 (V-Level / Track / Domain / Skill / CEFR / register)"
       />
       <AdminScreenHelp screen="vocabulary" className="-mt-6" />
+      <PlayPipelinePanel pipeline="vocabulary" />
       <Suspense fallback={<PageFallback />}>
         <PageContent searchParams={sp} />
       </Suspense>

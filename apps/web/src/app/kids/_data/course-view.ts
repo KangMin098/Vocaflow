@@ -1,0 +1,32 @@
+// apps/web/src/app/kids/_data/course-view.ts
+// Play 코스 화면 스냅샷: 지금 띄울 화면(퀴즈·보충·코스·완료·홈·다른 화면으로 이동)을 함수 없이 고른다.
+// 웹 /kids/course 와 패드 앱(/api/play/v1/course)이 같은 함수를 쓴다. 화면 key 도 여기서 정한다(아이·회차가 바뀌면 새로 그린다).
+import type { PlayCourseData } from '@/lib/play-port/course'
+import { PLAY_APP_PATH } from '@/lib/brand'
+import { loadKidsCourse } from './load-course'
+import { loadKidsAccount } from './profiles'
+import { loadKidsProgress } from '../actions'
+import { kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
+import { kidsRewardsEnabled } from './rewards-server'
+
+export async function loadPlayCourse(): Promise<PlayCourseData> {
+  const account = await loadKidsAccount()
+  const child = account.selectedId
+  if (!child) return { view: 'redirect', to: PLAY_APP_PATH }
+  if (!kidsCurriculumEnabled()) {
+    const availability = await loadKidsCourse('sun-moon-v0-01')
+    if (!availability.course) return { view: 'home', availability }
+    const course = availability.course
+    return { view: 'legacy-player', key: `${child}:${course.id}:${course.revision}`, childId: child, course, initialProgress: await loadKidsProgress(child, course.id, course.revision) }
+  }
+  const state = await loadKidsCurriculum(child)
+  if (state.promotionLevelId) return { view: 'redirect', to: `${PLAY_APP_PATH}/assessment?kind=promotion&level=${encodeURIComponent(state.promotionLevelId)}` }
+  if (state.status === 'quiz' && state.quiz) return { view: 'quiz', key: `${child}:${state.quiz.id}:${state.quiz.revision}:${state.quizAttemptNo}`, childId: child, quiz: state.quiz, attemptNo: state.quizAttemptNo }
+  if (state.status === 'support' && state.quiz && state.lastQuiz) return { view: 'support', key: `${child}:${state.quiz.id}:${state.quiz.revision}:${state.lastQuiz.attemptId}:${state.supportIndex ?? 0}`, childId: child, quiz: state.quiz, supportIndex: state.supportIndex, lastQuiz: state.lastQuiz }
+  const availability = state.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(state.courseId ?? undefined, state.courseRevision)
+  if (!availability.course) return { view: 'home', availability, curriculum: state }
+  const course = availability.course
+  const shared = { key: `${child}:${course.id}:${course.revision}`, childId: child, course, rewardsEnabled: kidsRewardsEnabled() }
+  if (state.status === 'done_today' || state.status === 'complete') return { view: 'complete', ...shared }
+  return { view: 'player', ...shared, initialProgress: state.activityIndex }
+}

@@ -17,8 +17,10 @@
 import 'server-only'
 
 import { createServerClient } from '@supabase/ssr'
+import { createClient as createBearerClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 import type { Database } from '@vocaflow/types'
+import { playRequest } from '@/lib/play-api/context'
 
 /**
  * 서버용 Supabase 클라이언트를 생성합니다.
@@ -40,6 +42,18 @@ import type { Database } from '@vocaflow/types'
  * @returns Database 타입 안전 SupabaseClient (서버 쿠키 동기화)
  */
 export async function createClient() {
+  // 패드 앱 요청(/api/play/v1 입구가 연 맥락)만: 쿠키 대신 보호자 세션 토큰. anon 키 + 사용자 JWT 라 RLS 가 그대로 걸린다.
+  const play = playRequest()
+  if (play) {
+    const client = createBearerClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+      global: { headers: { Authorization: `Bearer ${play.token}` } },
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    })
+    // getUser() 는 저장된 세션이 없으므로 토큰을 직접 넘겨 Supabase Auth 서버가 검증하게 한다.
+    const getUser = client.auth.getUser.bind(client.auth)
+    client.auth.getUser = (jwt?: string) => getUser(jwt ?? play.token)
+    return client as unknown as ReturnType<typeof createServerClient<Database>>
+  }
   const cookieStore = await cookies()
 
   return createServerClient<Database>(

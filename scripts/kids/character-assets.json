@@ -1,0 +1,30 @@
+{
+  "process": "Built-in image_gen with our original Pip reference; transparent alpha, lossless WebP encoding only.",
+  "reference": "apps/web/public/kids/pip-guide.png",
+  "images": [
+    {
+      "id": "pip-listening-v2",
+      "source": "D:/cx/generated_images/01a24ea2-5d58-7ba2-b080-b583849252f8/exec-508835bb-3185-4155-9290-bc97c1b378ea.png",
+      "retainedSource": "output/kids/character/pip-listening-v2.png",
+      "asset": "apps/web/public/kids/pip-listening-v2.webp",
+      "prompt": "Create one production-ready transparent PNG character pose for an original children's English learning app. The attached image is our OWN original guide Pip and is the strict character identity/style reference. Keep exactly Pip's coral pink axolotl face, navy eyes, six coral external gills, teal explorer bucket hat with yellow shell emblem, teal scarf and backpack, yellow vest, navy shorts, bare axolotl feet, compass pendant, soft tactile clay-and-storybook rendering and proportions. NEW POSE: Pip is gently listening along with a child: right hand cupped near right gills, head tilted slightly, warm small closed-mouth smile, kindly curious eyebrows, relaxed other hand inviting the child to try again. He must look reassuring and interested, never sad, confused, disappointed or judging. Full body, three-quarter front view, centered, fills 86 percent of canvas height, all hat/gills/tail/feet inside frame. Preserve exact outfit and character identity. A single clean character only, no ear icons, no text, no letters, no symbols floating around, no ground, no background, no cast shadow beyond a subtle character-local edge shadow. True transparent alpha background. This is a polished learning companion sprite, not a UI mockup. Do not resemble any commercial children's character.",
+      "width": 1199,
+      "height": 1312,
+      "alpha": true,
+      "bytes": 963010,
+      "sha256": "6748b47732627a016eadec9b49cc9ae00100cc7c74e31ffdbff153c7516d3d71"
+    },
+    {
+      "id": "pip-happy-v2",
+      "source": "D:/cx/generated_images/01a24ea2-5d58-7ba2-b080-b583849252f8/exec-011277e0-473c-4e49-bf1e-06f85a6d94f6.png",
+      "retainedSource": "output/kids/character/pip-happy-v2.png",
+      "asset": "apps/web/public/kids/pip-happy-v2.webp",
+      "prompt": "Generate one transparent full-body production character sprite. The attached original character Pip is our own app character and the STRICT identity/style reference: coral pink axolotl, six coral gills, large navy eyes, teal explorer hat with yellow seashell, teal scarf and backpack, yellow vest, navy shorts, compass pendant, tactile polished clay/storybook detail. New pose ONLY: Pip is warmly delighted to share a child's small success, both hands raised in an inviting high-five, one foot lifted slightly, bright open friendly grin and happily curved eyes. Gentle grounded joy rather than frantic celebration, no fireworks, trophy, confetti, stars, text or extra props. Keep the same recognizable face, clothing, proportions, colors and rendering. Full hat, gills, tail, hands and feet visible with a clear margin, character centered taking 86 percent height, three-quarter front view. Transparent alpha background with no landscape, platform or floor. No commercial character resemblance. A single character only, suitable at both small guide size and large completion size. Preserve crisp expressive silhouette and beautiful original asset quality.",
+      "width": 1199,
+      "height": 1312,
+      "alpha": true,
+      "bytes": 946188,
+      "sha256": "eafcccb95559f00c4d2e8536959ce8ae9fc61d94bca791bbf2b514cf5f843fbc"
+    }
+  ]
+}

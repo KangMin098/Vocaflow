@@ -23,6 +23,9 @@ export interface BookIllustration {
   idx: number
   url: string
   alt?: string
+  /** 자체 저장소에 보관한 경우 — 보관 바이트의 SHA-256 과 원천 주소(출처 확인용, 화면에서 불러오지 않는다). */
+  sha256?: string
+  source_url?: string
 }
 
 export type LibraryBookStatus =
@@ -67,6 +70,26 @@ export interface RawBook {
    * 키 하나로 보관(mergeAttributionMetadata). 그림책 소스(GDL·Book Dash·Bloom)가 채운다.
    */
   attribution?: string
+  /**
+   * 구조화 출처 — `vocaflow/book-attribution@1`. library_books.curation_metadata.publication_attribution 에
+   * 키 하나로 보관(mergeAttributionMetadata). 화면은 apps/web/src/lib/library/book-attribution.ts 가 읽는다.
+   */
+  publication_attribution?: BookPublicationAttribution
+}
+
+/** 책 끝·보호자 화면의 출처 표기. credit 은 CC BY 표기 문장, 나머지는 검색·검수용 구조 값. */
+export interface BookPublicationAttribution {
+  schema: 'vocaflow/book-attribution@1'
+  credit: string
+  license: string
+  illustrationLicense?: string
+  changes: string
+  sources: { title: string; url: string }[]
+  authors: string[]
+  translators?: string[]
+  illustrators: string[]
+  publisher: string | null
+  donors: string[]
 }
 
 /** Stage S3 NORMALIZE 결과 */

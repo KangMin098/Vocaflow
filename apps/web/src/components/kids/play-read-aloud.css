@@ -1,0 +1,14 @@
+/* apps/web/src/components/kids/play-read-aloud.css */
+.play-read-aloud-modes,.play-read-aloud-controls{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px}
+.play-read-aloud-modes .kids-button,.play-read-aloud-controls .kids-button,.play-read-aloud-dialog header .kids-button{min-width:64px;min-height:64px}
+.play-read-aloud-modes .kids-button{display:flex;align-items:center;gap:8px;padding:8px 16px;border:3px solid transparent}
+.play-read-aloud-modes [aria-pressed="true"]{border-color:currentColor;background:#fff3cf}
+.play-read-aloud-dialog{width:min(960px,96vw);max-height:94dvh;overflow:auto;break-inside:avoid}
+.play-read-aloud-dialog header{display:flex;justify-content:space-between;align-items:center;padding:12px}
+.play-read-aloud-page{position:relative;display:grid;place-items:center;overflow:hidden;background:#f9f0df;border-radius:20px;margin-inline:auto}
+.play-read-aloud-page>img{width:100%;height:100%;object-fit:fill}
+.play-read-aloud-page .play-read-aloud-hotspot{position:absolute;transform:translate(-50%,-50%);min-width:64px;min-height:64px;border:3px solid #fff;box-shadow:0 2px 8px #0003;background:#fff4cf;color:#493e25}
+.play-read-aloud-dialog p{padding-inline:20px;word-break:keep-all}
+.play-read-aloud-dialog .kids-button:focus-visible{outline:4px solid #235b98;outline-offset:4px}
+.play-read-aloud-controls [aria-pressed="true"]{outline:3px solid #235b98;outline-offset:2px}
+@media(max-width:600px){.play-read-aloud-controls{gap:8px;padding:8px}.play-read-aloud-page .play-read-aloud-hotspot{min-width:64px;min-height:64px}}

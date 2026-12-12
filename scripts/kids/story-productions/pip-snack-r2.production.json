@@ -1,0 +1,57 @@
+{
+    "schemaVersion":  1,
+    "kind":  "play_story_production_evidence",
+    "date":  "2026-12-08",
+    "state":  "awaiting_review",
+    "receipt":  "apps/web/content/play-story-assets/pip-snack/r2/5639f1b3c5ad7c01d767148ba3fbcca98229cd14ba109a5c12f4dbf3b8c0d171/receipt.json",
+    "brief_sha256":  "5639f1b3c5ad7c01d767148ba3fbcca98229cd14ba109a5c12f4dbf3b8c0d171",
+    "image":  {
+                  "pipeline":  "codex_image_generation",
+                  "tool":  "image_gen.imagegen",
+                  "source":  "D:/cx/generated_images/01a24ea2-5d58-7ba2-b080-b583849252f8/exec-a7a0349c-5d8e-42f6-a228-bb23de2cc0db.png",
+                  "reference":  "apps/web/public/kids/pip-guide.png",
+                  "reference_sha256":  "0c3ede44adc176a38d0f1273580cc63b349ac2797e5cd7bdbca70d64406ef905",
+                  "prompt_sha256":  "22b965b319be4df44a8b5bf21d893d34d38574e24f1dc627bce5f72d9b5ecdc8",
+                  "sha256":  "b6ebdf62c27182906fc838fc282f14bc35ab19d967458c14497198ac47392c85"
+              },
+    "audio":  {
+                  "transcripts":  [
+                                      "Bread. Cup.",
+                                      "Milk. Cup.",
+                                      "Bread. Family.",
+                                      "Happy. Family."
+                                  ],
+                  "pronunciation_review":  "pending",
+                  "clips":  [
+                                {
+                                    "transcript":  "Bread. Cup.",
+                                    "sceneId":  "pip-snack-scene-1",
+                                    "sha256":  "03fcf43078572303cbbb0079ff59df025f660badcd2ca0df28fde312ece88cbb",
+                                    "file":  "scene-1.wav"
+                                },
+                                {
+                                    "transcript":  "Milk. Cup.",
+                                    "sceneId":  "pip-snack-scene-2",
+                                    "sha256":  "1f95a10c39f80f268223fd3443cffcb4020b6d28d392de767046cc9181e344a9",
+                                    "file":  "scene-2.wav"
+                                },
+                                {
+                                    "transcript":  "Bread. Family.",
+                                    "sceneId":  "pip-snack-scene-3",
+                                    "sha256":  "ea3fdc032e3dccf716cfc5933a203df4f93a68a3c49dcba1cf1bb1bbb8105c6c",
+                                    "file":  "scene-3.wav"
+                                },
+                                {
+                                    "transcript":  "Happy. Family.",
+                                    "sceneId":  "pip-snack-scene-4",
+                                    "sha256":  "5a4820b8064a12b8ad334efb260951dd6eb5ec53d60c879937ea58f6a2f3cb27",
+                                    "file":  "scene-4.wav"
+                                }
+                            ],
+                  "request_sha256":  "5639f1b3c5ad7c01d767148ba3fbcca98229cd14ba109a5c12f4dbf3b8c0d171",
+                  "voice":  "Microsoft Zira Desktop",
+                  "pipeline":  "installed_voice"
+              },
+    "independent_content_review":  "pending",
+    "pronunciation_review":  "pending"
+}

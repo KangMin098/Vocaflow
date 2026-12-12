@@ -1,0 +1,6 @@
+<!-- apps/web/public/everyen-icon.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="48" fill="#173c52"/>
+  <path d="M57 94H133C133 69 119 55 97 55C72 55 55 73 55 98C55 124 73 140 99 140C114 140 125 135 134 126" fill="none" stroke="#fff7dc" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="51" r="11" fill="#ffd45f"/>
+</svg>

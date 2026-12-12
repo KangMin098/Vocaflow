@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "storyId": "pip-snack",
+  "process": "Built-in image_gen with original Pip reference; lossless WebP encoding; original word narrative and installed SAPI speech.",
+  "producerId": "/root",
+  "asset": "apps/web/public/kids/media/expansion/story-snack-v1.webp",
+  "width": 1774,
+  "height": 887,
+  "bytes": 2459742,
+  "imageSha256": "4cf79e89b00f28f307c8761a951c0ebddc201ad89d0c785e736a70b955e0847c",
+  "promptFile": "scripts/kids/expansion/story-snack-v1.prompt.txt",
+  "promptSha256": "e5fc3c33db6883162adcefca1643342b99061c001946cedb2e8f340d8656fd5f",
+  "referenceAsset": "apps/web/public/kids/media/expansion/story-picnic.webp",
+  "referenceSha256": "7183000317c8801e54cb89da057d1795b990360d8f92c3b449f94677a221d3c0",
+  "generatedSource": "D:/cx/generated_images/01a24ea2-5d58-7ba2-b080-b583849252f8/exec-1414f1f7-bdb8-4e71-b502-d3d44d0097dd.png"
+}

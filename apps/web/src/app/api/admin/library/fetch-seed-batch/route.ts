@@ -116,6 +116,8 @@ export async function POST(request: Request): Promise<NextResponse> {
     inserted: upserted.inserted,
     skipped: upserted.skipped,
     fetched: result.fetched.length,
+    // 이미 카탈로그에 있던 행도 이 배치로 다시 보이게 — 「중복」이어도 큐 등록은 가능하다
+    fetched_ids: result.fetched.map((r) => r.source_id),
     total_available: result.total_available,
     next_offset: result.next_offset,
   })

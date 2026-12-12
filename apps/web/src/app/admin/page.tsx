@@ -31,6 +31,7 @@ import Link from 'next/link'
 
 import { AdminKpiGrid, type AdminKpi } from '@/components/admin/AdminKpiGrid'
 import { AdminWorkInbox } from '@/components/admin/AdminWorkInbox'
+import { loadAdminPlayPipeline } from '@/lib/admin/play-pipeline'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { CurriculumReadinessStrip } from '@/components/admin/CurriculumReadinessStrip'
 import { loadCurriculum } from '@/lib/curriculum/load'
@@ -46,7 +47,7 @@ import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 export const metadata = {
-  title: '대시보드 — Vocaflow Admin',
+  title: '대시보드 — everyEn Admin',
   description: '파이프라인 실측 현황 · 처리 대기 · 최근 변경',
 }
 
@@ -269,7 +270,7 @@ export default async function AdminDashboardPage() {
   await requireAdmin('/admin')
   const client = createAdminClient() as unknown as SupabaseClient
   // 공급(콘텐츠)과 수요(학습자)를 나란히 부른다 — 이 화면이 공급만 세고 있던 것이 F4 의 실체다.
-  const [stats, curriculum] = await Promise.all([getAdminDashboardStats(client), loadCurriculum(client)])
+  const [stats, curriculum, play] = await Promise.all([getAdminDashboardStats(client), loadCurriculum(client), loadAdminPlayPipeline(client)])
 
 
   const kpis: AdminKpi[] = [
@@ -364,7 +365,7 @@ export default async function AdminDashboardPage() {
 
       <CurriculumReadinessStrip data={curriculum} />
 
-      <AdminWorkInbox stats={stats} />
+      <AdminWorkInbox stats={stats} play={play} />
       <details className="mb-6 rounded-[var(--r-md)] border border-[var(--bd)] p-4">
         <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--bdf)]">영역별 현황·재고·운영 링크</summary>
       {/* ── KPI ── */}

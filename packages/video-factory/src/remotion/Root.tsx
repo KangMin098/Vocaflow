@@ -28,7 +28,7 @@ import { applyVoiceTiming, type VoiceManifest } from '../voice/timing'
 import { VideoComposition, specDuration } from './VideoComposition'
 import { THUMB_HEIGHT, THUMB_WIDTH, Thumbnail } from './Thumbnail'
 
-const BRAND = 'VOCAFLOW'
+const BRAND = 'everyEn'
 
 const bundle = bundleJson as unknown as SourceBundle
 const voices = voiceIndex as unknown as Record<string, VoiceManifest>

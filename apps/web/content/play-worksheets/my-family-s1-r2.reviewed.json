@@ -1,0 +1,55 @@
+{
+  "unitId": "my-family",
+  "unitRevision": "unit-dbbad1a0765bf2273ea4d0d0",
+  "artifactRevision": "s1-r2",
+  "specSha256": "0c0a16de50a9f66d1067c79ef47499d8317c6522d921d99221f09d803f28f9d0",
+  "htmlSha256": "edd7c0adffa73dde4777c1b768eee00c7af2a08285dc207bcba5a2df1266cd92",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/my-family-s1-r2.html",
+  "parentGuide": "첫 장은 mom, dad의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: mom–엄마, dad–아빠, family–가족. 안내: 엄마라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요. / 아빠라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요. / 함께 지내거나 보고 싶은 사람을 그려요. 엄마·아빠를 모두 그릴 필요는 없어요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "my-family",
+    "unitRevision": "unit-dbbad1a0765bf2273ea4d0d0",
+    "artifactRevision": "s1-r2",
+    "title": "우리 가족 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "mom",
+      "dad",
+      "family"
+    ],
+    "traceWords": [
+      "mom",
+      "dad"
+    ],
+    "matchWords": [],
+    "labels": {
+      "mom": "엄마",
+      "dad": "아빠",
+      "family": "가족"
+    },
+    "createPrompts": [
+      "엄마라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요.",
+      "아빠라는 낱말을 말하고 실제나 상상 속 함께 있고 싶은 사람을 그려요.",
+      "함께 지내거나 보고 싶은 사람을 그려요. 엄마·아빠를 모두 그릴 필요는 없어요."
+    ]
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/offline_contract_audit",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "실제 PDF 두 쪽에서 mom·dad 각각 점선 두 번과 자유 쓰기 줄을 확인했다. 둘째 장은 실제나 상상 속 함께 있고 싶은 사람을 허용하고 엄마·아빠를 모두 그릴 필요가 없다고 명시해 가족 외모·성별·구성을 정답으로 판정하지 않는다. unique_match는 잇기 정답 없이 세 그림 자유 창작이며 그림 평가가 없음을 확인한 해당 없음 검토다. 긴 가족 지시문·세 칸·푸터가 모두 잘림 없이 보였다. mom·dad·family는 원본 V0 및 2026-12-08 읽기 전용 안전 증거의 승인어다. 독립 AI 내용·인쇄 이미지 검수이며 인증 어드민 발행·사람·실물 프린터·아동 연구 검증은 아니다.",
+    "specSha256": "0c0a16de50a9f66d1067c79ef47499d8317c6522d921d99221f09d803f28f9d0",
+    "htmlSha256": "edd7c0adffa73dde4777c1b768eee00c7af2a08285dc207bcba5a2df1266cd92"
+  }
+}

@@ -212,6 +212,7 @@ export interface VolumeReach {
 }
 
 export interface PressVolumeRow {
+  worksheet?: { valid: boolean; issues: string[]; failedChecks?: unknown }
   band: number
   /** 어느 시리즈의 권인가. 계단이 겹치므로(독해 5단 · 어휘 5단 · 구문 5단이 전부 V5) 밴드만으로는 권이 안 정해진다. */
   series: string

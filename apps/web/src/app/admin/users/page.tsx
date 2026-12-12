@@ -27,9 +27,11 @@ import {
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { AUDIENCE_BANDS } from '@/lib/learner/audience'
+import { PlayEvidencePanel } from '@/components/admin/PlayEvidencePanel'
+import { loadAdminPlayEvidence } from '@/lib/admin/play-evidence'
 
 export const metadata = {
-  title: '학습자·보호자 — Vocaflow Admin',
+  title: '학습자·보호자 — everyEn Admin',
   description: '계정 목록 · 구간 · 학년 · 칸 · 목적 · 진단 여부',
 }
 
@@ -66,9 +68,10 @@ export default async function AdminUsersPage({
   await auditView('view.user_list', { band: band ?? 'all', has_q: q !== null, page })
 
   const admin = createAdminClient()
-  const [stats, list] = await Promise.all([
+  const [stats, list, play] = await Promise.all([
     getAdminDashboardStats(admin),
     fetchUsersPage(admin, { band, q, page }),
+    loadAdminPlayEvidence('/admin/users','profiles'),
   ])
 
   const kpis: AdminKpi[] = [
@@ -126,6 +129,7 @@ export default async function AdminUsersPage({
       <AdminScreenHelp screen="users" className="-mt-3 mb-6" />
 
       <AdminKpiGrid kpis={kpis} />
+      <PlayEvidencePanel evidence={play} />
 
       <nav aria-label="구간 필터" className="mb-4 flex flex-wrap gap-2">
         {[null, ...AUDIENCE_BANDS].map((b) => {

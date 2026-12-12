@@ -1,0 +1,55 @@
+{
+  "unitId": "garden-trip",
+  "unitRevision": "unit-9bd9d40abc5c7b2a20d79afd",
+  "artifactRevision": "s1-r2",
+  "specSha256": "f6299a22e1c45db36a2cc7b73b259a047236234cfc25ef557a75eb588faa6f11",
+  "htmlSha256": "25b0f00e6218c2c3f6b0d10b451e642631bed3d6a270ca057109a5a155e59612",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/garden-trip-s1-r2.html",
+  "parentGuide": "첫 장은 tree, bird의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: tree–나무, bird–새, sun–해. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "garden-trip",
+    "unitRevision": "unit-9bd9d40abc5c7b2a20d79afd",
+    "artifactRevision": "s1-r2",
+    "title": "정원 산책 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "tree",
+      "bird",
+      "sun"
+    ],
+    "traceWords": [
+      "tree",
+      "bird"
+    ],
+    "matchWords": [
+      "bird",
+      "sun",
+      "tree"
+    ],
+    "labels": {
+      "tree": "나무",
+      "bird": "새",
+      "sun": "해"
+    },
+    "createPrompts": []
+  },
+  "review": {
+    "kind": "ai_review",
+    "model": "codex",
+    "producerId": "/root",
+    "reviewerId": "/root/worksheet_content_review_b",
+    "specSha256": "f6299a22e1c45db36a2cc7b73b259a047236234cfc25ef557a75eb588faa6f11",
+    "htmlSha256": "25b0f00e6218c2c3f6b0d10b451e642631bed3d6a270ca057109a5a155e59612",
+    "checks": {
+      "word_picture": true,
+      "word_safety": true,
+      "trace": true,
+      "unique_match": true,
+      "print_layout": true
+    },
+    "notes": "Tree, bird, and sun agree with the Korean meanings and line drawings. The picture column is bird, sun, tree. Each word has exactly one distinct corresponding picture. Prior evidence reused: I actually viewed all 15 two page PDF composite images in the original review, one image for this unit. Each of the two tracing words has two dotted models and a free writing line. Korean text, page margins, and the 1/2 and 2/2 footers were visible without clipping or overlap. I compared the source bundle, plan, draft, and HTML. The 2026-12-08 read only database evidence covers 74 words and confirms the relevant words as core V0 and kid_safe; publication must recheck safety. The activity remains exposure without a new level, pronunciation score, or mastery storage. This is AI content and print layout review, not human review, authenticated admin publication, physical printer validation, or child evidence."
+  }
+}

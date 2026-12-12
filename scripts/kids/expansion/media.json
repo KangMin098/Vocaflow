@@ -1,0 +1,1529 @@
+{
+  "voices": {
+    "ko": "Microsoft Heami Desktop",
+    "en": "Microsoft Zira Desktop",
+    "quiz": "Microsoft Heami Desktop"
+  },
+  "process": "Prerecorded installed SAPI voices; quiz voice differs from training; no uploaded child audio; original chants without music.",
+  "clips": [
+    { "id": "story-snack-v1-1", "lang": "en", "text": "Bread. Cup." },
+    { "id": "story-snack-v1-2", "lang": "en", "text": "Milk. Cup." },
+    { "id": "story-snack-v1-3", "lang": "en", "text": "Bread. Family." },
+    { "id": "story-snack-v1-4", "lang": "en", "text": "Happy. Family." },
+    {"id":"offline-start-v1","lang":"ko","text":"연결 없이도 그림과 소리로 놀이할 수 있어. 큰 재생 단추를 눌러 봐."},
+    {"id":"offline-pending-v1","lang":"ko","text":"놀이 응답을 이 기기에 담아 두었어. 어른과 함께 연결하고 구름 화살표를 누르면 기록을 보낼 수 있어."},
+    {"id":"offline-error-v1","lang":"ko","text":"기록을 보관하지 못했어. 어른과 함께 확인하고 같은 단추로 다시 해 보자."},
+    {"id":"offline-connect-v1","lang":"ko","text":"어른과 함께 인터넷에 연결해 줘. 다음 놀이는 온라인 홈에서 만날 수 있어."},
+    { "id": "magazine-sky-v1", "lang": "ko", "text": "이번 주에는 하늘을 만나요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },
+    { "id": "magazine-family-v1", "lang": "ko", "text": "이번 주에는 함께 소풍을 떠나요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },
+    { "id": "magazine-colors-v1", "lang": "ko", "text": "이번 주에는 알록달록 그림 여행을 떠나요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },
+    { "id": "magazine-nature-v1", "lang": "ko", "text": "이번 주에는 나무 아래에서 놀아요. 큰 그림은 이야기, 음표는 챈트, 두 권의 책은 그림책이에요. 가위와 가족 그림은 보호자와 함께 눌러요. 보고 싶은 그림을 골라요." },
+    { "id": "guide-final", "lang": "ko", "text": "그림을 눌러 낱말을 끝까지 들어요. 마지막에 나는 소리의 글자를 골라요." },
+    { "id": "guide-case-match", "lang": "ko", "text": "큰 글자를 눌러 소리를 들어요. 같은 소리의 작은 글자를 골라요." },
+    {
+      "id": "guide-listen",
+      "lang": "ko",
+      "text": "소리를 듣고 맞는 그림을 골라요."
+    },
+    {
+      "id": "guide-listen-find",
+      "lang": "ko",
+      "text": "소리를 듣고 장면 속에서 맞는 그림을 찾아 눌러요."
+    },
+    {
+      "id": "guide-listen-move",
+      "lang": "ko",
+      "text": "소리를 듣고 맞는 그림을 손으로 눌러 집으로 옮겨요."
+    },
+    {
+      "id": "guide-listen-order",
+      "lang": "ko",
+      "text": "첫 번째 소리, 두 번째 소리를 차례대로 들어요. 들은 순서대로 그림을 눌러요."
+    },
+    {
+      "id": "guide-sound-compare",
+      "lang": "ko",
+      "text": "귀 단추 두 개를 차례로 눌러요. 소리가 같으면 같은 그림, 다르면 다른 그림을 눌러요."
+    },
+    {
+      "id": "guide-picture-card",
+      "lang": "ko",
+      "text": "그림을 눌러 소리를 듣고 카드를 뒤집어 봐요. 화살표로 다음에 가요."
+    },
+    {
+      "id": "guide-picture-match",
+      "lang": "ko",
+      "text": "소리를 듣고 어울리는 그림을 차례로 연결해요."
+    },
+    {
+      "id": "guide-word-find",
+      "lang": "ko",
+      "text": "소리를 듣고 어울리는 그림을 찾아요."
+    },
+    {
+      "id": "guide-word-bingo",
+      "lang": "ko",
+      "text": "소리를 차례로 듣고 맞는 그림을 찾아요."
+    },
+    {
+      "id": "guide-repeat",
+      "lang": "ko",
+      "text": "귀 단추로 소리를 듣고 따라 말해요. 마이크를 누르면 이 기기에서만 내 목소리를 들어 볼 수 있어요."
+    },
+    {
+      "id": "guide-chant",
+      "lang": "ko",
+      "text": "그림을 하나씩 눌러 소리를 듣고 손뼉 치며 따라 말해요."
+    },
+    {
+      "id": "guide-book",
+      "lang": "ko",
+      "text": "그림을 누르면 소리가 나요. 귀 단추로 두 낱말을 듣고 화살표로 넘겨요."
+    },
+    {
+      "id": "guide-color-red",
+      "lang": "ko",
+      "text": "그림을 빨강으로 칠해요. 빨강 색 단추를 눌러요."
+    },
+    {
+      "id": "space-theater",
+      "lang": "ko",
+      "text": "큰 재생 단추로 핍의 소풍을 만나요. 화살표로 다음 장면을 보고 귀 단추로 다시 들어요. 글자 단추는 낱말을, 마이크 단추는 내 목소리를 만나요."
+    },
+    {
+      "id": "space-chant",
+      "lang": "ko",
+      "text": "그림을 누르고 손뼉을 치며 함께 말해요."
+    },
+    {
+      "id": "space-words",
+      "lang": "ko",
+      "text": "그림을 누르면 소리가 나요. 내 목소리도 들어 볼까요?"
+    },
+    {
+      "id": "space-games",
+      "lang": "ko",
+      "text": "짝 맞추기, 낱말 낚시, 그림 빙고! 그림을 골라 함께 놀아요."
+    },
+    {
+      "id": "space-stickers",
+      "lang": "ko",
+      "text": "함께 마친 유닛의 그림 친구들이에요."
+    },
+    {
+      "id": "space-inbox",
+      "lang": "ko",
+      "text": "보호자가 보낸 마음이에요. 편지를 눌러 들어요."
+    },
+    {
+      "id": "map",
+      "lang": "ko",
+      "text": "우리가 있는 소리 섬이에요. 둥근 길을 누르면 만날 낱말을 볼 수 있어요."
+    },
+    {
+      "id": "placement",
+      "lang": "ko",
+      "text": "새로운 소리 여행을 시작해요. 귀 단추로 듣고 맞는 그림을 골라요."
+    },
+    {
+      "id": "promotion",
+      "lang": "ko",
+      "text": "소리 섬에서 만난 낱말을 다시 들어요. 귀 단추로 듣고 맞는 그림을 골라요."
+    },
+    {
+      "id": "assessment-done",
+      "lang": "ko",
+      "text": "소리 찾기를 마쳤어요. 집 단추로 돌아가요."
+    },
+    {
+      "id": "praise-heart",
+      "lang": "ko",
+      "text": "사랑해! 네가 함께한 소리 여행이 참 기뻐."
+    },
+    {
+      "id": "praise-sun",
+      "lang": "ko",
+      "text": "오늘도 즐겁게 함께했구나. 밝은 햇살을 보내!"
+    },
+    {
+      "id": "praise-hug",
+      "lang": "ko",
+      "text": "꼭 안아 줄게. 천천히 함께해도 괜찮아."
+    },
+    {
+      "id": "story-picnic-1",
+      "lang": "ko",
+      "text": "따뜻한 햇살 아래 핍이 가방을 들고 소풍을 가요. Sun. Bag."
+    },
+    {
+      "id": "story-picnic-2",
+      "lang": "ko",
+      "text": "비가 톡톡 내려요. 핍은 나무 아래에서 잠깐 기다려요. Rain. Tree."
+    },
+    {
+      "id": "story-picnic-3",
+      "lang": "ko",
+      "text": "비가 그쳤어요. 문 앞에서 가족이 반갑게 맞아 줘요. Family. Door."
+    },
+    {
+      "id": "story-picnic-4",
+      "lang": "ko",
+      "text": "함께 안아 주니 마음이 기뻐요. 내 소풍 이야기를 들려줄래요? Happy. Family."
+    },
+    {
+      "id": "red",
+      "lang": "en",
+      "text": "red"
+    },
+    {
+      "id": "blue",
+      "lang": "en",
+      "text": "blue"
+    },
+    {
+      "id": "yellow",
+      "lang": "en",
+      "text": "yellow"
+    },
+    {
+      "id": "green",
+      "lang": "en",
+      "text": "green"
+    },
+    {
+      "id": "orange",
+      "lang": "en",
+      "text": "orange"
+    },
+    {
+      "id": "pink",
+      "lang": "en",
+      "text": "pink"
+    },
+    {
+      "id": "brown",
+      "lang": "en",
+      "text": "brown"
+    },
+    {
+      "id": "black",
+      "lang": "en",
+      "text": "black"
+    },
+    {
+      "id": "white",
+      "lang": "en",
+      "text": "white"
+    },
+    {
+      "id": "one",
+      "lang": "en",
+      "text": "one"
+    },
+    {
+      "id": "two",
+      "lang": "en",
+      "text": "two"
+    },
+    {
+      "id": "three",
+      "lang": "en",
+      "text": "three"
+    },
+    {
+      "id": "four",
+      "lang": "en",
+      "text": "four"
+    },
+    {
+      "id": "five",
+      "lang": "en",
+      "text": "five"
+    },
+    {
+      "id": "six",
+      "lang": "en",
+      "text": "six"
+    },
+    {
+      "id": "seven",
+      "lang": "en",
+      "text": "seven"
+    },
+    {
+      "id": "eight",
+      "lang": "en",
+      "text": "eight"
+    },
+    {
+      "id": "nine",
+      "lang": "en",
+      "text": "nine"
+    },
+    {
+      "id": "ten",
+      "lang": "en",
+      "text": "ten"
+    },
+    {
+      "id": "sun",
+      "lang": "en",
+      "text": "sun"
+    },
+    {
+      "id": "moon",
+      "lang": "en",
+      "text": "moon"
+    },
+    {
+      "id": "star",
+      "lang": "en",
+      "text": "star"
+    },
+    {
+      "id": "rain",
+      "lang": "en",
+      "text": "rain"
+    },
+    {
+      "id": "book",
+      "lang": "en",
+      "text": "book"
+    },
+    {
+      "id": "cup",
+      "lang": "en",
+      "text": "cup"
+    },
+    {
+      "id": "hat",
+      "lang": "en",
+      "text": "hat"
+    },
+    {
+      "id": "egg",
+      "lang": "en",
+      "text": "egg"
+    },
+    {
+      "id": "bear",
+      "lang": "en",
+      "text": "bear"
+    },
+    {
+      "id": "bird",
+      "lang": "en",
+      "text": "bird"
+    },
+    {
+      "id": "cat",
+      "lang": "en",
+      "text": "cat"
+    },
+    {
+      "id": "cow",
+      "lang": "en",
+      "text": "cow"
+    },
+    {
+      "id": "dog",
+      "lang": "en",
+      "text": "dog"
+    },
+    {
+      "id": "fish",
+      "lang": "en",
+      "text": "fish"
+    },
+    {
+      "id": "bag",
+      "lang": "en",
+      "text": "bag"
+    },
+    {
+      "id": "bed",
+      "lang": "en",
+      "text": "bed"
+    },
+    {
+      "id": "box",
+      "lang": "en",
+      "text": "box"
+    },
+    {
+      "id": "bread",
+      "lang": "en",
+      "text": "bread"
+    },
+    {
+      "id": "cake",
+      "lang": "en",
+      "text": "cake"
+    },
+    {
+      "id": "car",
+      "lang": "en",
+      "text": "car"
+    },
+    {
+      "id": "door",
+      "lang": "en",
+      "text": "door"
+    },
+    {
+      "id": "tree",
+      "lang": "en",
+      "text": "tree"
+    },
+    {
+      "id": "milk",
+      "lang": "en",
+      "text": "milk"
+    },
+    {
+      "id": "rice",
+      "lang": "en",
+      "text": "rice"
+    },
+    {
+      "id": "water",
+      "lang": "en",
+      "text": "water"
+    },
+    {
+      "id": "horse",
+      "lang": "en",
+      "text": "horse"
+    },
+    {
+      "id": "mouse",
+      "lang": "en",
+      "text": "mouse"
+    },
+    {
+      "id": "shoe",
+      "lang": "en",
+      "text": "shoe"
+    },
+    {
+      "id": "hand",
+      "lang": "en",
+      "text": "hand"
+    },
+    {
+      "id": "foot",
+      "lang": "en",
+      "text": "foot"
+    },
+    {
+      "id": "ear",
+      "lang": "en",
+      "text": "ear"
+    },
+    {
+      "id": "eye",
+      "lang": "en",
+      "text": "eye"
+    },
+    {
+      "id": "head",
+      "lang": "en",
+      "text": "head"
+    },
+    {
+      "id": "mouth",
+      "lang": "en",
+      "text": "mouth"
+    },
+    {
+      "id": "hair",
+      "lang": "en",
+      "text": "hair"
+    },
+    {
+      "id": "arm",
+      "lang": "en",
+      "text": "arm"
+    },
+    {
+      "id": "leg",
+      "lang": "en",
+      "text": "leg"
+    },
+    {
+      "id": "baby",
+      "lang": "en",
+      "text": "baby"
+    },
+    {
+      "id": "mom",
+      "lang": "en",
+      "text": "mom"
+    },
+    {
+      "id": "dad",
+      "lang": "en",
+      "text": "dad"
+    },
+    {
+      "id": "brother",
+      "lang": "en",
+      "text": "brother"
+    },
+    {
+      "id": "sister",
+      "lang": "en",
+      "text": "sister"
+    },
+    {
+      "id": "family",
+      "lang": "en",
+      "text": "family"
+    },
+    {
+      "id": "happy",
+      "lang": "en",
+      "text": "happy"
+    },
+    {
+      "id": "sad",
+      "lang": "en",
+      "text": "sad"
+    },
+    {
+      "id": "sleep",
+      "lang": "en",
+      "text": "sleep"
+    },
+    {
+      "id": "run",
+      "lang": "en",
+      "text": "run"
+    },
+    {
+      "id": "sit",
+      "lang": "en",
+      "text": "sit"
+    },
+    {
+      "id": "eat",
+      "lang": "en",
+      "text": "eat"
+    },
+    {
+      "id": "up",
+      "lang": "en",
+      "text": "up"
+    },
+    {
+      "id": "down",
+      "lang": "en",
+      "text": "down"
+    },
+    {
+      "id": "big",
+      "lang": "en",
+      "text": "big"
+    },
+    {
+      "id": "small",
+      "lang": "en",
+      "text": "small"
+    },
+    {
+      "id": "hot",
+      "lang": "en",
+      "text": "hot"
+    },
+    {
+      "id": "cold",
+      "lang": "en",
+      "text": "cold"
+    },
+    {
+      "id": "check-my-room-1",
+      "lang": "quiz",
+      "text": "bag"
+    },
+    {
+      "id": "check-my-room-2",
+      "lang": "quiz",
+      "text": "bed"
+    },
+    {
+      "id": "check-my-room-3",
+      "lang": "quiz",
+      "text": "box"
+    },
+    {
+      "id": "check-my-room-4",
+      "lang": "quiz",
+      "text": "door"
+    },
+    {
+      "id": "check-my-room-5",
+      "lang": "quiz",
+      "text": "book"
+    },
+    {
+      "id": "check-first-picnic-1",
+      "lang": "quiz",
+      "text": "moon"
+    },
+    {
+      "id": "check-first-picnic-2",
+      "lang": "quiz",
+      "text": "red"
+    },
+    {
+      "id": "check-first-picnic-3",
+      "lang": "quiz",
+      "text": "one"
+    },
+    {
+      "id": "check-first-picnic-4",
+      "lang": "quiz",
+      "text": "dog"
+    },
+    {
+      "id": "check-first-picnic-5",
+      "lang": "quiz",
+      "text": "bag"
+    },
+    {
+      "id": "check-body-friends-1",
+      "lang": "quiz",
+      "text": "hand"
+    },
+    {
+      "id": "check-body-friends-2",
+      "lang": "quiz",
+      "text": "foot"
+    },
+    {
+      "id": "check-body-friends-3",
+      "lang": "quiz",
+      "text": "ear"
+    },
+    {
+      "id": "check-body-friends-4",
+      "lang": "quiz",
+      "text": "eye"
+    },
+    {
+      "id": "check-body-friends-5",
+      "lang": "quiz",
+      "text": "head"
+    },
+    {
+      "id": "check-my-family-1",
+      "lang": "quiz",
+      "text": "mom"
+    },
+    {
+      "id": "check-my-family-2",
+      "lang": "quiz",
+      "text": "dad"
+    },
+    {
+      "id": "check-my-family-3",
+      "lang": "quiz",
+      "text": "brother"
+    },
+    {
+      "id": "check-my-family-4",
+      "lang": "quiz",
+      "text": "sister"
+    },
+    {
+      "id": "check-my-family-5",
+      "lang": "quiz",
+      "text": "baby"
+    },
+    {
+      "id": "check-breakfast-1",
+      "lang": "quiz",
+      "text": "bread"
+    },
+    {
+      "id": "check-breakfast-2",
+      "lang": "quiz",
+      "text": "rice"
+    },
+    {
+      "id": "check-breakfast-3",
+      "lang": "quiz",
+      "text": "milk"
+    },
+    {
+      "id": "check-breakfast-4",
+      "lang": "quiz",
+      "text": "water"
+    },
+    {
+      "id": "check-breakfast-5",
+      "lang": "quiz",
+      "text": "egg"
+    },
+    {
+      "id": "check-move-together-1",
+      "lang": "quiz",
+      "text": "run"
+    },
+    {
+      "id": "check-move-together-2",
+      "lang": "quiz",
+      "text": "sit"
+    },
+    {
+      "id": "check-move-together-3",
+      "lang": "quiz",
+      "text": "eat"
+    },
+    {
+      "id": "check-move-together-4",
+      "lang": "quiz",
+      "text": "sleep"
+    },
+    {
+      "id": "check-move-together-5",
+      "lang": "quiz",
+      "text": "up"
+    },
+    {
+      "id": "check-big-small-1",
+      "lang": "quiz",
+      "text": "big"
+    },
+    {
+      "id": "check-big-small-2",
+      "lang": "quiz",
+      "text": "small"
+    },
+    {
+      "id": "check-big-small-3",
+      "lang": "quiz",
+      "text": "tree"
+    },
+    {
+      "id": "check-big-small-4",
+      "lang": "quiz",
+      "text": "mouse"
+    },
+    {
+      "id": "check-big-small-5",
+      "lang": "quiz",
+      "text": "horse"
+    },
+    {
+      "id": "check-everyday-review-1",
+      "lang": "quiz",
+      "text": "hand"
+    },
+    {
+      "id": "check-everyday-review-2",
+      "lang": "quiz",
+      "text": "mom"
+    },
+    {
+      "id": "check-everyday-review-3",
+      "lang": "quiz",
+      "text": "bread"
+    },
+    {
+      "id": "check-everyday-review-4",
+      "lang": "quiz",
+      "text": "run"
+    },
+    {
+      "id": "check-everyday-review-5",
+      "lang": "quiz",
+      "text": "big"
+    },
+    {
+      "id": "check-dress-up-1",
+      "lang": "quiz",
+      "text": "hat"
+    },
+    {
+      "id": "check-dress-up-2",
+      "lang": "quiz",
+      "text": "shoe"
+    },
+    {
+      "id": "check-dress-up-3",
+      "lang": "quiz",
+      "text": "bag"
+    },
+    {
+      "id": "check-dress-up-4",
+      "lang": "quiz",
+      "text": "hair"
+    },
+    {
+      "id": "check-dress-up-5",
+      "lang": "quiz",
+      "text": "head"
+    },
+    {
+      "id": "check-animal-homes-1",
+      "lang": "quiz",
+      "text": "horse"
+    },
+    {
+      "id": "check-animal-homes-2",
+      "lang": "quiz",
+      "text": "mouse"
+    },
+    {
+      "id": "check-animal-homes-3",
+      "lang": "quiz",
+      "text": "cat"
+    },
+    {
+      "id": "check-animal-homes-4",
+      "lang": "quiz",
+      "text": "dog"
+    },
+    {
+      "id": "check-animal-homes-5",
+      "lang": "quiz",
+      "text": "cow"
+    },
+    {
+      "id": "check-warm-cold-1",
+      "lang": "quiz",
+      "text": "hot"
+    },
+    {
+      "id": "check-warm-cold-2",
+      "lang": "quiz",
+      "text": "cold"
+    },
+    {
+      "id": "check-warm-cold-3",
+      "lang": "quiz",
+      "text": "sun"
+    },
+    {
+      "id": "check-warm-cold-4",
+      "lang": "quiz",
+      "text": "rain"
+    },
+    {
+      "id": "check-warm-cold-5",
+      "lang": "quiz",
+      "text": "milk"
+    },
+    {
+      "id": "check-feelings-1",
+      "lang": "quiz",
+      "text": "happy"
+    },
+    {
+      "id": "check-feelings-2",
+      "lang": "quiz",
+      "text": "sad"
+    },
+    {
+      "id": "check-feelings-3",
+      "lang": "quiz",
+      "text": "family"
+    },
+    {
+      "id": "check-feelings-4",
+      "lang": "quiz",
+      "text": "baby"
+    },
+    {
+      "id": "check-feelings-5",
+      "lang": "quiz",
+      "text": "mom"
+    },
+    {
+      "id": "check-garden-trip-1",
+      "lang": "quiz",
+      "text": "tree"
+    },
+    {
+      "id": "check-garden-trip-2",
+      "lang": "quiz",
+      "text": "bird"
+    },
+    {
+      "id": "check-garden-trip-3",
+      "lang": "quiz",
+      "text": "yellow"
+    },
+    {
+      "id": "check-garden-trip-4",
+      "lang": "quiz",
+      "text": "sun"
+    },
+    {
+      "id": "check-garden-trip-5",
+      "lang": "quiz",
+      "text": "rain"
+    },
+    {
+      "id": "check-outside-review-1",
+      "lang": "quiz",
+      "text": "hat"
+    },
+    {
+      "id": "check-outside-review-2",
+      "lang": "quiz",
+      "text": "shoe"
+    },
+    {
+      "id": "check-outside-review-3",
+      "lang": "quiz",
+      "text": "horse"
+    },
+    {
+      "id": "check-outside-review-4",
+      "lang": "quiz",
+      "text": "cold"
+    },
+    {
+      "id": "check-outside-review-5",
+      "lang": "quiz",
+      "text": "happy"
+    },
+    {
+      "id": "check-hands-help-1",
+      "lang": "quiz",
+      "text": "hand"
+    },
+    {
+      "id": "check-hands-help-2",
+      "lang": "quiz",
+      "text": "arm"
+    },
+    {
+      "id": "check-hands-help-3",
+      "lang": "quiz",
+      "text": "box"
+    },
+    {
+      "id": "check-hands-help-4",
+      "lang": "quiz",
+      "text": "book"
+    },
+    {
+      "id": "check-hands-help-5",
+      "lang": "quiz",
+      "text": "cup"
+    },
+    {
+      "id": "check-feet-go-1",
+      "lang": "quiz",
+      "text": "foot"
+    },
+    {
+      "id": "check-feet-go-2",
+      "lang": "quiz",
+      "text": "leg"
+    },
+    {
+      "id": "check-feet-go-3",
+      "lang": "quiz",
+      "text": "run"
+    },
+    {
+      "id": "check-feet-go-4",
+      "lang": "quiz",
+      "text": "sit"
+    },
+    {
+      "id": "check-feet-go-5",
+      "lang": "quiz",
+      "text": "up"
+    },
+    {
+      "id": "check-look-listen-1",
+      "lang": "quiz",
+      "text": "eye"
+    },
+    {
+      "id": "check-look-listen-2",
+      "lang": "quiz",
+      "text": "ear"
+    },
+    {
+      "id": "check-look-listen-3",
+      "lang": "quiz",
+      "text": "mouth"
+    },
+    {
+      "id": "check-look-listen-4",
+      "lang": "quiz",
+      "text": "head"
+    },
+    {
+      "id": "check-look-listen-5",
+      "lang": "quiz",
+      "text": "hair"
+    },
+    {
+      "id": "check-night-day-1",
+      "lang": "quiz",
+      "text": "sun"
+    },
+    {
+      "id": "check-night-day-2",
+      "lang": "quiz",
+      "text": "moon"
+    },
+    {
+      "id": "check-night-day-3",
+      "lang": "quiz",
+      "text": "star"
+    },
+    {
+      "id": "check-night-day-4",
+      "lang": "quiz",
+      "text": "sleep"
+    },
+    {
+      "id": "check-night-day-5",
+      "lang": "quiz",
+      "text": "bed"
+    },
+    {
+      "id": "check-snack-party-1",
+      "lang": "quiz",
+      "text": "cake"
+    },
+    {
+      "id": "check-snack-party-2",
+      "lang": "quiz",
+      "text": "bread"
+    },
+    {
+      "id": "check-snack-party-3",
+      "lang": "quiz",
+      "text": "milk"
+    },
+    {
+      "id": "check-snack-party-4",
+      "lang": "quiz",
+      "text": "water"
+    },
+    {
+      "id": "check-snack-party-5",
+      "lang": "quiz",
+      "text": "egg"
+    },
+    {
+      "id": "check-together-review-1",
+      "lang": "quiz",
+      "text": "arm"
+    },
+    {
+      "id": "check-together-review-2",
+      "lang": "quiz",
+      "text": "leg"
+    },
+    {
+      "id": "check-together-review-3",
+      "lang": "quiz",
+      "text": "eye"
+    },
+    {
+      "id": "check-together-review-4",
+      "lang": "quiz",
+      "text": "moon"
+    },
+    {
+      "id": "check-together-review-5",
+      "lang": "quiz",
+      "text": "cake"
+    },
+    {
+      "id": "check-color-room-1",
+      "lang": "quiz",
+      "text": "red"
+    },
+    {
+      "id": "check-color-room-2",
+      "lang": "quiz",
+      "text": "blue"
+    },
+    {
+      "id": "check-color-room-3",
+      "lang": "quiz",
+      "text": "green"
+    },
+    {
+      "id": "check-color-room-4",
+      "lang": "quiz",
+      "text": "yellow"
+    },
+    {
+      "id": "check-color-room-5",
+      "lang": "quiz",
+      "text": "bed"
+    },
+    {
+      "id": "check-count-picnic-1",
+      "lang": "quiz",
+      "text": "one"
+    },
+    {
+      "id": "check-count-picnic-2",
+      "lang": "quiz",
+      "text": "two"
+    },
+    {
+      "id": "check-count-picnic-3",
+      "lang": "quiz",
+      "text": "three"
+    },
+    {
+      "id": "check-count-picnic-4",
+      "lang": "quiz",
+      "text": "four"
+    },
+    {
+      "id": "check-count-picnic-5",
+      "lang": "quiz",
+      "text": "cup"
+    },
+    {
+      "id": "check-family-trip-1",
+      "lang": "quiz",
+      "text": "family"
+    },
+    {
+      "id": "check-family-trip-2",
+      "lang": "quiz",
+      "text": "mom"
+    },
+    {
+      "id": "check-family-trip-3",
+      "lang": "quiz",
+      "text": "dad"
+    },
+    {
+      "id": "check-family-trip-4",
+      "lang": "quiz",
+      "text": "baby"
+    },
+    {
+      "id": "check-family-trip-5",
+      "lang": "quiz",
+      "text": "car"
+    },
+    {
+      "id": "check-animal-sounds-1",
+      "lang": "quiz",
+      "text": "bear"
+    },
+    {
+      "id": "check-animal-sounds-2",
+      "lang": "quiz",
+      "text": "bird"
+    },
+    {
+      "id": "check-animal-sounds-3",
+      "lang": "quiz",
+      "text": "horse"
+    },
+    {
+      "id": "check-animal-sounds-4",
+      "lang": "quiz",
+      "text": "mouse"
+    },
+    {
+      "id": "check-animal-sounds-5",
+      "lang": "quiz",
+      "text": "fish"
+    },
+    {
+      "id": "check-opposite-play-1",
+      "lang": "quiz",
+      "text": "up"
+    },
+    {
+      "id": "check-opposite-play-2",
+      "lang": "quiz",
+      "text": "down"
+    },
+    {
+      "id": "check-opposite-play-3",
+      "lang": "quiz",
+      "text": "big"
+    },
+    {
+      "id": "check-opposite-play-4",
+      "lang": "quiz",
+      "text": "small"
+    },
+    {
+      "id": "check-opposite-play-5",
+      "lang": "quiz",
+      "text": "hot"
+    },
+    {
+      "id": "check-island-review-1",
+      "lang": "quiz",
+      "text": "red"
+    },
+    {
+      "id": "check-island-review-2",
+      "lang": "quiz",
+      "text": "two"
+    },
+    {
+      "id": "check-island-review-3",
+      "lang": "quiz",
+      "text": "family"
+    },
+    {
+      "id": "check-island-review-4",
+      "lang": "quiz",
+      "text": "horse"
+    },
+    {
+      "id": "check-island-review-5",
+      "lang": "quiz",
+      "text": "cold"
+    },
+    {
+      "id": "pair-bag-bed",
+      "lang": "en",
+      "text": "bag. bed."
+    },
+    {
+      "id": "pair-box-door",
+      "lang": "en",
+      "text": "box. door."
+    },
+    {
+      "id": "pair-book-cup",
+      "lang": "en",
+      "text": "book. cup."
+    },
+    {
+      "id": "pair-moon-red",
+      "lang": "en",
+      "text": "moon. red."
+    },
+    {
+      "id": "pair-one-dog",
+      "lang": "en",
+      "text": "one. dog."
+    },
+    {
+      "id": "pair-bag-cup",
+      "lang": "en",
+      "text": "bag. cup."
+    },
+    {
+      "id": "pair-hand-foot",
+      "lang": "en",
+      "text": "hand. foot."
+    },
+    {
+      "id": "pair-ear-eye",
+      "lang": "en",
+      "text": "ear. eye."
+    },
+    {
+      "id": "pair-head-mouth",
+      "lang": "en",
+      "text": "head. mouth."
+    },
+    {
+      "id": "pair-mom-dad",
+      "lang": "en",
+      "text": "mom. dad."
+    },
+    {
+      "id": "pair-brother-sister",
+      "lang": "en",
+      "text": "brother. sister."
+    },
+    {
+      "id": "pair-baby-family",
+      "lang": "en",
+      "text": "baby. family."
+    },
+    {
+      "id": "pair-bread-rice",
+      "lang": "en",
+      "text": "bread. rice."
+    },
+    {
+      "id": "pair-milk-water",
+      "lang": "en",
+      "text": "milk. water."
+    },
+    {
+      "id": "pair-egg-cake",
+      "lang": "en",
+      "text": "egg. cake."
+    },
+    {
+      "id": "pair-run-sit",
+      "lang": "en",
+      "text": "run. sit."
+    },
+    {
+      "id": "pair-eat-sleep",
+      "lang": "en",
+      "text": "eat. sleep."
+    },
+    {
+      "id": "pair-up-down",
+      "lang": "en",
+      "text": "up. down."
+    },
+    {
+      "id": "pair-big-small",
+      "lang": "en",
+      "text": "big. small."
+    },
+    {
+      "id": "pair-tree-mouse",
+      "lang": "en",
+      "text": "tree. mouse."
+    },
+    {
+      "id": "pair-horse-car",
+      "lang": "en",
+      "text": "horse. car."
+    },
+    {
+      "id": "pair-hand-mom",
+      "lang": "en",
+      "text": "hand. mom."
+    },
+    {
+      "id": "pair-bread-run",
+      "lang": "en",
+      "text": "bread. run."
+    },
+    {
+      "id": "pair-hat-shoe",
+      "lang": "en",
+      "text": "hat. shoe."
+    },
+    {
+      "id": "pair-bag-hair",
+      "lang": "en",
+      "text": "bag. hair."
+    },
+    {
+      "id": "pair-head-foot",
+      "lang": "en",
+      "text": "head. foot."
+    },
+    {
+      "id": "pair-horse-mouse",
+      "lang": "en",
+      "text": "horse. mouse."
+    },
+    {
+      "id": "pair-cat-dog",
+      "lang": "en",
+      "text": "cat. dog."
+    },
+    {
+      "id": "pair-cow-bird",
+      "lang": "en",
+      "text": "cow. bird."
+    },
+    {
+      "id": "pair-hot-cold",
+      "lang": "en",
+      "text": "hot. cold."
+    },
+    {
+      "id": "pair-sun-rain",
+      "lang": "en",
+      "text": "sun. rain."
+    },
+    {
+      "id": "pair-happy-sad",
+      "lang": "en",
+      "text": "happy. sad."
+    },
+    {
+      "id": "pair-family-baby",
+      "lang": "en",
+      "text": "family. baby."
+    },
+    {
+      "id": "pair-tree-bird",
+      "lang": "en",
+      "text": "tree. bird."
+    },
+    {
+      "id": "pair-yellow-sun",
+      "lang": "en",
+      "text": "yellow. sun."
+    },
+    {
+      "id": "pair-rain-car",
+      "lang": "en",
+      "text": "rain. car."
+    },
+    {
+      "id": "pair-horse-cold",
+      "lang": "en",
+      "text": "horse. cold."
+    },
+    {
+      "id": "pair-happy-tree",
+      "lang": "en",
+      "text": "happy. tree."
+    },
+    {
+      "id": "pair-hand-arm",
+      "lang": "en",
+      "text": "hand. arm."
+    },
+    {
+      "id": "pair-box-book",
+      "lang": "en",
+      "text": "box. book."
+    },
+    {
+      "id": "pair-cup-door",
+      "lang": "en",
+      "text": "cup. door."
+    },
+    {
+      "id": "pair-foot-leg",
+      "lang": "en",
+      "text": "foot. leg."
+    },
+    {
+      "id": "pair-eye-ear",
+      "lang": "en",
+      "text": "eye. ear."
+    },
+    {
+      "id": "pair-mouth-head",
+      "lang": "en",
+      "text": "mouth. head."
+    },
+    {
+      "id": "pair-hair-hand",
+      "lang": "en",
+      "text": "hair. hand."
+    },
+    {
+      "id": "pair-sun-moon",
+      "lang": "en",
+      "text": "sun. moon."
+    },
+    {
+      "id": "pair-star-sleep",
+      "lang": "en",
+      "text": "star. sleep."
+    },
+    {
+      "id": "pair-bed-baby",
+      "lang": "en",
+      "text": "bed. baby."
+    },
+    {
+      "id": "pair-cake-bread",
+      "lang": "en",
+      "text": "cake. bread."
+    },
+    {
+      "id": "pair-egg-happy",
+      "lang": "en",
+      "text": "egg. happy."
+    },
+    {
+      "id": "pair-arm-leg",
+      "lang": "en",
+      "text": "arm. leg."
+    },
+    {
+      "id": "pair-eye-moon",
+      "lang": "en",
+      "text": "eye. moon."
+    },
+    {
+      "id": "pair-cake-happy",
+      "lang": "en",
+      "text": "cake. happy."
+    },
+    {
+      "id": "pair-red-blue",
+      "lang": "en",
+      "text": "red. blue."
+    },
+    {
+      "id": "pair-green-yellow",
+      "lang": "en",
+      "text": "green. yellow."
+    },
+    {
+      "id": "pair-bed-box",
+      "lang": "en",
+      "text": "bed. box."
+    },
+    {
+      "id": "pair-one-two",
+      "lang": "en",
+      "text": "one. two."
+    },
+    {
+      "id": "pair-three-four",
+      "lang": "en",
+      "text": "three. four."
+    },
+    {
+      "id": "pair-cup-bread",
+      "lang": "en",
+      "text": "cup. bread."
+    },
+    {
+      "id": "pair-family-mom",
+      "lang": "en",
+      "text": "family. mom."
+    },
+    {
+      "id": "pair-dad-baby",
+      "lang": "en",
+      "text": "dad. baby."
+    },
+    {
+      "id": "pair-car-tree",
+      "lang": "en",
+      "text": "car. tree."
+    },
+    {
+      "id": "pair-bear-bird",
+      "lang": "en",
+      "text": "bear. bird."
+    },
+    {
+      "id": "pair-fish-cow",
+      "lang": "en",
+      "text": "fish. cow."
+    },
+    {
+      "id": "pair-red-two",
+      "lang": "en",
+      "text": "red. two."
+    },
+    {
+      "id": "pair-family-horse",
+      "lang": "en",
+      "text": "family. horse."
+    },
+    {
+      "id": "pair-cold-happy",
+      "lang": "en",
+      "text": "cold. happy."
+    }
+  ]
+}

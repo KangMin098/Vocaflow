@@ -149,7 +149,7 @@ function UnknownCode({ code }: { code: string }) {
         href="/"
         className="inline-flex min-h-[44px] w-fit items-center rounded-[var(--r-md)] border border-[var(--bd)] px-5 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
       >
-        Vocaflow 둘러보기
+        everyEn 둘러보기
       </Link>
     </section>
   )

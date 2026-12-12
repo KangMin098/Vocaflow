@@ -267,7 +267,7 @@ export default async function ArcadePage({
       <div className="arc-inner">
         <header className="arc-head">
           <div>
-          <p className="arc-eyebrow"><span className="lg:hidden">Vocaflow Research Division · {GAME_COUNT} Experiments</span><span className="hidden lg:block">단어 연습 · {GAME_COUNT}가지 게임</span></p>
+          <p className="arc-eyebrow"><span className="lg:hidden">everyEn Research Division · {GAME_COUNT} Experiments</span><span className="hidden lg:block">단어 연습 · {GAME_COUNT}가지 게임</span></p>
           <h1 className="arc-title">Game Lab</h1>
           <p className="arc-sub">
             <span className="lg:hidden">단어를 실험하는 곳. 구역마다 다른 장치가 놓여 있고, 저마다 다른 것을 걸게 합니다 —

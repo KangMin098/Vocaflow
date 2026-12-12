@@ -91,7 +91,7 @@ export function planItems(b: SourceBundle, existingIds: Set<string>): PlanItem[]
   }
 
   // ── 플랫폼 · 커리큘럼 — 각 한 편 고정 ──
-  push(VIDEO_IDS.intro, 'intro', 'Vocaflow', b.platform.dictionary, '사전 표제어')
+  push(VIDEO_IDS.intro, 'intro', 'everyEn', b.platform.dictionary, '사전 표제어')
   push(
     VIDEO_IDS.curriculum,
     'curriculum',

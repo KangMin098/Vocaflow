@@ -1,0 +1,40 @@
+{
+  "unitId": "move-together",
+  "unitRevision": "unit-41a6bcdc1b9ee902363ec52f",
+  "artifactRevision": "s1-r2",
+  "specSha256": "2363ee0cf412c19cf7137d796eda6fa8c62972a4f8d4b8173bb6c6490267b4a9",
+  "htmlSha256": "fd92070baaf1f74e50d4e151fc3e55831f22d14b2e7369a9d640ba32714e5a7d",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/move-together-s1-r2.html",
+  "parentGuide": "첫 장은 run, sit의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: run–달리다, sit–앉다, up–위. 안내: 달리고 있는 나나 상상 속 친구를 그려 봐요. / 편하게 앉아 있는 사람을 그려 봐요. / 그림 위쪽에 두고 싶은 것을 그려 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "move-together",
+    "unitRevision": "unit-41a6bcdc1b9ee902363ec52f",
+    "artifactRevision": "s1-r2",
+    "title": "같이 움직여 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "run",
+      "sit",
+      "up"
+    ],
+    "traceWords": [
+      "run",
+      "sit"
+    ],
+    "matchWords": [],
+    "labels": {
+      "run": "달리다",
+      "sit": "앉다",
+      "up": "위"
+    },
+    "createPrompts": [
+      "달리고 있는 나나 상상 속 친구를 그려 봐요.",
+      "편하게 앉아 있는 사람을 그려 봐요.",
+      "그림 위쪽에 두고 싶은 것을 그려 봐요."
+    ]
+  },
+  "review": null
+}

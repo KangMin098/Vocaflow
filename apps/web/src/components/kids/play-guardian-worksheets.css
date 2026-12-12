@@ -1,0 +1,32 @@
+/* apps/web/src/components/kids/play-guardian-worksheets.css */
+.play-guardian-worksheets{margin-block:20px;border:1px solid #c9dedb;border-radius:20px;background:#f4faf8;color:#203f3d;word-break:keep-all}
+.play-guardian-worksheets summary{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 18px;cursor:pointer;list-style:none;font-weight:700}
+.play-guardian-worksheets summary::-webkit-details-marker{display:none}
+.play-guardian-worksheets summary>svg{flex:none}
+.play-guardian-worksheets summary small{margin-inline-start:10px;font-size:.85em;font-weight:500}
+.play-worksheet-disclosure{margin-inline-start:auto;white-space:nowrap;font-size:.85em}
+.play-worksheet-collapse,.play-guardian-worksheets[open] .play-worksheet-expand{display:none}
+.play-guardian-worksheets[open] .play-worksheet-collapse{display:inline}
+.play-guardian-expansion .play-guardian-worksheets summary>.play-worksheet-disclosure{margin-inline-start:auto}
+.play-guardian-expansion .play-worksheet-disclosure>span{margin:0}
+.play-worksheet-list{padding:0 18px 18px}.play-worksheet-list>p{line-height:1.65}
+.play-worksheet-list ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:12px}
+.play-guardian-worksheets .play-worksheet-list button,.play-guardian-worksheets .play-worksheet-preview button,.play-guardian-worksheets .play-worksheet-preview footer a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;min-width:64px;padding:12px 18px;border:1px solid #739a93;border-radius:16px;background:#fffdf4;color:#203f3d;font:inherit;text-decoration:none;cursor:pointer}
+.play-worksheet-list li button{width:100%;justify-content:flex-start;text-align:start}.play-worksheet-list button svg{flex:none}
+.play-worksheet-list small{display:block;margin-top:4px;color:#45635f;font-size:.85em}
+.play-worksheet-list button:disabled,.play-worksheet-preview button:disabled{opacity:.6;cursor:wait}
+.play-guardian-worksheets summary:focus-visible,.play-worksheet-list button:focus-visible,.play-worksheet-preview button:focus-visible,.play-worksheet-preview a:focus-visible,.play-worksheet-parent-guide summary:focus-visible{outline:3px solid #216e66;outline-offset:3px}
+.play-worksheet-preview{width:min(1080px,calc(100vw - 32px));height:min(1050px,calc(100svh - 32px));max-width:none;max-height:none;padding:0;border:3px solid #315b55;border-radius:24px;background:#fffdf4;color:#203f3d;overflow:hidden;word-break:keep-all}
+.play-worksheet-preview[open]{display:flex;flex-direction:column}.play-worksheet-preview::backdrop{background:#173c5270}
+.play-worksheet-preview header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid #c9dedb;flex:none}
+.play-worksheet-preview header>div{display:flex;align-items:center;gap:12px;min-width:0}.play-worksheet-preview header svg{flex:none}
+.play-worksheet-preview h3{margin:0;font-size:20px;line-height:1.35;overflow-wrap:anywhere}.play-worksheet-preview h3 small{display:block;margin-top:4px;font-size:14px;font-weight:400}
+.play-worksheet-preview header>button{padding:10px;flex:none}
+.play-worksheet-preview-body{padding:12px 20px;overflow:auto;overscroll-behavior:contain;flex:1;min-height:0}
+.play-worksheet-parent-guide{margin-bottom:12px}.play-worksheet-parent-guide summary{min-height:64px;padding:12px 0;cursor:pointer;font-weight:700}
+.play-worksheet-viewport{position:relative;width:100%;max-width:794px;margin-inline:auto;overflow:hidden;border:1px solid #c9dedb;border-radius:12px;background:white}.play-worksheet-viewport[hidden]{display:none}
+.play-worksheet-preview iframe{position:absolute;top:0;left:0;display:block;width:794px;max-width:none;border:0;background:white;transform-origin:top left}
+.play-worksheet-preview footer{display:flex;flex-wrap:wrap;gap:12px;padding:12px 20px;border-top:1px solid #c9dedb;flex:none;background:#f4faf8}
+.play-worksheet-preview footer p{flex-basis:100%;margin:0;font-size:13px;line-height:1.5;color:#45635f}
+.play-worksheet-preview [role=alert]{color:#923d32}.play-worksheet-preview [role=alert] p{line-height:1.6}
+@media(max-width:600px){.play-worksheet-preview header,.play-worksheet-preview footer{padding:12px}.play-worksheet-preview-body{padding:12px}.play-worksheet-preview footer>*:not(p){flex:1 1 160px}}

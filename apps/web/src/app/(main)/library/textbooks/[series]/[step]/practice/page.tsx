@@ -54,7 +54,7 @@ export async function generateMetadata({
   const rung = rungOf(series, Number(step))
   // 권마다 다른 제목을 준다 — 같은 제목이 여럿이면 탭·북마크·공유 카드에서 구별되지 않는다.
   return rung
-    ? { title: `${rung.volumeTitle} 연습 · Vocaflow`, description: `${rung.schoolBand} 계단 수준의 연습 문항을 풀어요` }
+    ? { title: `${rung.volumeTitle} 연습 · everyEn`, description: `${rung.schoolBand} 계단 수준의 연습 문항을 풀어요` }
     : { title: '교재 연습' }
 }
 

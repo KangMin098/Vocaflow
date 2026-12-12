@@ -1,0 +1,51 @@
+/* apps/web/src/components/kids/play-friends.css */
+.play-friends{display:grid;gap:18px;color:#1d4a5c}
+.play-friends-count{display:flex;align-items:center;gap:8px;justify-content:center;font:700 28px ui-rounded,'Arial Rounded MT Bold',sans-serif;margin:0}
+.play-friends-count span{font-size:20px;color:#5c7c86}
+.play-friends-island{padding:14px 16px;border-radius:28px;background:#eaf4df}
+.play-friends-island[data-ready="false"]{background:#f1eee6}
+.play-friends-island h3{margin:0 0 10px;font:700 20px ui-rounded,sans-serif;word-break:keep-all}
+.play-friends-island ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.play-friend{position:relative;display:grid;place-items:center;gap:4px;width:100%;min-height:120px;padding:8px;border:0;border-radius:26px;background:#fffaf0;box-shadow:0 6px 0 #d8c9a8;cursor:pointer}
+.play-friend img{width:100%;max-width:120px;aspect-ratio:1;object-fit:contain}
+.play-friend[data-met="false"]{cursor:default;background:#f6f1e6}
+.play-friend[data-met="false"] img{filter:brightness(0) opacity(.18)}
+.play-friend[data-met="false"] svg{opacity:.25}
+.play-friend[aria-pressed="true"]{outline:4px solid #e49a46;outline-offset:3px}
+.play-friend:focus-visible{outline:4px solid #426e9d;outline-offset:4px}
+.play-friend-name{font:700 16px/1.2 ui-rounded,sans-serif;text-align:center;word-break:keep-all}
+.play-friend-egg{min-height:120px;border-radius:50% 50% 44% 44%/58% 58% 42% 42%;background:repeating-linear-gradient(135deg,#ece6d8 0 10px,#f4efe4 10px 20px);opacity:.8}
+.play-friend-about{margin:0;padding:14px 18px;border-radius:22px;background:#fff3d6;font:600 20px/1.4 ui-rounded,sans-serif;word-break:keep-all;text-align:center}
+@media(orientation:portrait){.play-friends-island ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.play-friend[data-met="true"]{transition:transform var(--dur-fast,150ms) var(--ease,ease)}.play-friend[data-met="true"]:active{transform:scale(.96)}}
+
+/* 신나는 도감: 모은 만큼 차는 막대, 섬마다 색, 물음표 친구·레벨 표, 곧 열리는 섬, 만난 친구 반짝. */
+.kids-root .play-friends-count{color:#fff}.kids-root .play-friends-count b{color:#ffd23f;font-size:34px}.kids-root .play-friends-count span{color:#c9c1ff}
+.kids-root .play-friends-meter{display:block;height:14px;width:min(420px,80%);margin:-6px auto 0;border-radius:999px;background:#ffffff22;overflow:hidden}
+.kids-root .play-friends-meter i{display:block;height:100%;min-width:14px;border-radius:inherit;background:linear-gradient(90deg,#22b573,#ffd23f,#ff4f8b)}
+.kids-root .play-friends-island{position:relative;background:#ffffff14;border:2px solid #ffffff1f;animation:play-friends-rise .45s var(--ease-out,ease-out) backwards}
+.kids-root .play-friends-island:nth-of-type(2){animation-delay:60ms}.kids-root .play-friends-island:nth-of-type(3){animation-delay:120ms}.kids-root .play-friends-island:nth-of-type(n+4){animation-delay:180ms}
+.kids-root .play-friends-island h3{display:flex;align-items:center;gap:10px;color:#fff}
+.kids-root .play-friends-island h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--island,#22b573);box-shadow:0 0 0 4px #ffffff22}
+.kids-root .play-friends-island[data-island="sound-island"]{--island:#22b573}.kids-root .play-friends-island[data-island="letter-island"]{--island:#ff4f8b}.kids-root .play-friends-island[data-island="phonics-island"]{--island:#7b3fe4}
+.kids-root .play-friends-island[data-island="word-island"]{--island:#ff8a1f}.kids-root .play-friends-island[data-island="sentence-island"]{--island:#2f80ed}.kids-root .play-friends-island[data-island="story-island"]{--island:#1fb5a8}
+.kids-root .play-friends-island[data-ready="true"]{border-color:color-mix(in srgb,var(--island) 60%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--island) 22%,transparent),#ffffff0d)}
+.kids-root .play-friends-soon{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#00000033;color:#ffffffcc;font-size:14px}
+.kids-root .play-friend-egg{background:repeating-linear-gradient(135deg,#ffffff10 0 10px,#ffffff1c 10px 20px);opacity:1}
+.kids-root .play-friend[data-met="false"]{background:#ffffff1a;box-shadow:0 6px 0 #00000033}
+.kids-root .play-friend[data-met="false"] img{filter:brightness(0) invert(1) opacity(.16)}
+.kids-root .play-friend-mystery{position:absolute;top:34%;left:50%;translate:-50% -50%;color:#ffd23f;font:900 40px ui-rounded,sans-serif;text-shadow:0 3px 0 #2a2070;animation:play-friend-wonder 2.4s ease-in-out infinite}
+.kids-root .play-friend-level{position:absolute;bottom:8px;padding:2px 10px;border-radius:999px;background:var(--island,#22b573);color:#fff;font:800 13px ui-rounded,sans-serif}
+.kids-root .play-friend[data-met="true"]{background:#fffaf0;overflow:hidden}
+.kids-root .play-friend[data-met="true"]::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffffcc 50%,transparent 65%);background-size:250% 100%;animation:play-friend-shine 3.2s ease-in-out infinite;pointer-events:none}
+.kids-root .play-friend[data-met="true"]:hover{translate:0 -5px}
+.kids-root .play-friend-about{display:flex;align-items:center;gap:14px;text-align:left;color:#2a2070;animation:play-friends-pop 420ms var(--ease-out,ease-out) backwards}
+.kids-root .play-friend-about img{flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffd23f}
+@keyframes play-friends-rise{from{opacity:0;translate:0 14px}}
+@keyframes play-friends-pop{from{opacity:0;scale:.85}}
+@keyframes play-friend-wonder{0%,100%{rotate:-8deg}50%{rotate:8deg;scale:1.1}}
+@keyframes play-friend-shine{0%,60%{background-position:130% 0}100%{background-position:-30% 0}}
+@keyframes play-friends-fade{from{opacity:.6}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.kids-root :is(.play-friends-island,.play-friend-mystery,.play-friend-about),.kids-root .play-friend[data-met="true"]::after{animation-name:play-friends-fade;animation-iteration-count:1}}
+html[data-reduced-motion=on] .kids-root :is(.play-friends-island,.play-friend-mystery,.play-friend-about),html[data-reduced-motion=on] .kids-root .play-friend[data-met="true"]::after{animation-name:play-friends-fade;animation-iteration-count:1}
+.kids-root .play-friend[data-met="false"] > svg{opacity:.1}

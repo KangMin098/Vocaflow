@@ -1,0 +1,33 @@
+{
+  "unitId": "sky-things",
+  "unitRevision": "unit-e76732c949f46c6183d99751",
+  "artifactRevision": "r2",
+  "specSha256": "ef52713ebcb648afab501baa272ec3af46b007d271f01bc6c3c3f330a6a6ae5a",
+  "htmlSha256": "2f47c4998d6898b3b1d625a6aa9fdab64797290670d1e73ac6387264ab829d62",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/sky-things-r2.html",
+  "parentGuide": "첫 장은 해와 달의 그림을 함께 보고 sun, moon을 말한 뒤 점선을 천천히 따라 씁니다. 둘째 장은 왼쪽 낱말과 오른쪽 그림을 선으로 잇고 그림을 색칠합니다. 정답은 sun–해, moon–달, star–별입니다. 따라 쓰기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 1,
+    "unitId": "sky-things",
+    "unitRevision": "unit-e76732c949f46c6183d99751",
+    "artifactRevision": "r2",
+    "title": "하늘 친구와 손으로 놀아요",
+    "vLevel": 0,
+    "words": [
+      "sun",
+      "moon",
+      "star"
+    ],
+    "traceWords": [
+      "sun",
+      "moon"
+    ],
+    "matchWords": [
+      "star",
+      "sun",
+      "moon"
+    ]
+  },
+  "review": null
+}

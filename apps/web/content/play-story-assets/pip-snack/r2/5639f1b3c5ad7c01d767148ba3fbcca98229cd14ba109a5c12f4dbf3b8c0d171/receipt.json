@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "kind": "play_picture_story_assets",
+  "state": "awaiting_review",
+  "brief_sha256": "5639f1b3c5ad7c01d767148ba3fbcca98229cd14ba109a5c12f4dbf3b8c0d171",
+  "prompt_sha256": "22b965b319be4df44a8b5bf21d893d34d38574e24f1dc627bce5f72d9b5ecdc8",
+  "request": {
+    "schemaVersion": 1,
+    "kind": "play_picture_story_request",
+    "state": "requested",
+    "brief": {
+      "id": "pip-snack",
+      "revision": 2,
+      "title": "핍의 간식 나눔",
+      "vLevel": 0,
+      "scenes": [
+        {
+          "description": "핍이 탁자에 빵과 손잡이 컵을 준비해요.",
+          "words": [
+            "bread",
+            "cup"
+          ]
+        },
+        {
+          "description": "어른과 함께 흰 우유를 컵에 천천히 따라요.",
+          "words": [
+            "milk",
+            "cup"
+          ]
+        },
+        {
+          "description": "핍과 가족이 빵 조각을 함께 나누며 웃어요.",
+          "words": [
+            "bread",
+            "family"
+          ]
+        },
+        {
+          "description": "핍과 가족이 컵을 들고 편안하게 웃으며 간식 시간을 마쳐요.",
+          "words": [
+            "happy",
+            "family"
+          ]
+        }
+      ]
+    },
+    "brief_sha256": "5639f1b3c5ad7c01d767148ba3fbcca98229cd14ba109a5c12f4dbf3b8c0d171",
+    "layout": {
+      "columns": 2,
+      "rows": 2,
+      "atlasAspectRatio": "2:1"
+    },
+    "scenes": [
+      {
+        "id": "pip-snack-scene-1",
+        "x": 0,
+        "y": 0,
+        "description": "핍이 탁자에 빵과 손잡이 컵을 준비해요.",
+        "words": [
+          "bread",
+          "cup"
+        ],
+        "caption": "Bread. Cup.",
+        "audioTranscript": "Bread. Cup."
+      },
+      {
+        "id": "pip-snack-scene-2",
+        "x": 1,
+        "y": 0,
+        "description": "어른과 함께 흰 우유를 컵에 천천히 따라요.",
+        "words": [
+          "milk",
+          "cup"
+        ],
+        "caption": "Milk. Cup.",
+        "audioTranscript": "Milk. Cup."
+      },
+      {
+        "id": "pip-snack-scene-3",
+        "x": 0,
+        "y": 1,
+        "description": "핍과 가족이 빵 조각을 함께 나누며 웃어요.",
+        "words": [
+          "bread",
+          "family"
+        ],
+        "caption": "Bread. Family.",
+        "audioTranscript": "Bread. Family."
+      },
+      {
+        "id": "pip-snack-scene-4",
+        "x": 1,
+        "y": 1,
+        "description": "핍과 가족이 컵을 들고 편안하게 웃으며 간식 시간을 마쳐요.",
+        "words": [
+          "happy",
+          "family"
+        ],
+        "caption": "Happy. Family.",
+        "audioTranscript": "Happy. Family."
+      }
+    ],
+    "image": {
+      "pipeline": "codex_image_generation",
+      "reference": "/kids/pip-guide.png",
+      "prompt": "Original Pip guide: coral-pink axolotl explorer with a shell hat and a small compass; preserve the owned /kids/pip-guide.png character reference. Rounded handmade felt/clay and paper texture, warm cream ground, clear isolated object silhouettes and gentle shadows; no lettering, commercial characters or borrowed artwork.\nCreate one original four-scene picture-story atlas in a strict 2 by 2 grid. Overall atlas and each panel have a 2:1 aspect ratio. Equal panels, no gutters, no text or lettering.\nUse the owned Pip character reference consistently in all four panels. Keep important objects inside each panel. Do not imitate commercial characters or artwork.\nPanel 1 (column 1, row 1): 핍이 탁자에 빵과 손잡이 컵을 준비해요. Visible target concepts: bread, cup.\nPanel 2 (column 2, row 1): 어른과 함께 흰 우유를 컵에 천천히 따라요. Visible target concepts: milk, cup.\nPanel 3 (column 1, row 2): 핍과 가족이 빵 조각을 함께 나누며 웃어요. Visible target concepts: bread, family.\nPanel 4 (column 2, row 2): 핍과 가족이 컵을 들고 편안하게 웃으며 간식 시간을 마쳐요. Visible target concepts: happy, family.",
+      "prompt_sha256": "22b965b319be4df44a8b5bf21d893d34d38574e24f1dc627bce5f72d9b5ecdc8"
+    },
+    "audio": {
+      "pipeline": "prerecorded_tts",
+      "language": "en",
+      "pronunciationReviewRequired": true
+    },
+    "next": [
+      "generate_actual_assets",
+      "independent_content_review",
+      "ipad_preview",
+      "revision_publication_and_binding"
+    ]
+  },
+  "image": {
+    "file": "atlas.png",
+    "sha256": "b6ebdf62c27182906fc838fc282f14bc35ab19d967458c14497198ac47392c85",
+    "bytes": 2841091,
+    "width": 1774,
+    "height": 887,
+    "format": "png",
+    "provenance": "codex_image_generation",
+    "source": "codex-imagegen-20261208-owned-pip-canonical-prompt"
+  },
+  "audio": [
+    {
+      "file": "scene-1.wav",
+      "sceneId": "pip-snack-scene-1",
+      "transcript": "Bread. Cup.",
+      "voice": "Microsoft Zira Desktop",
+      "sha256": "03fcf43078572303cbbb0079ff59df025f660badcd2ca0df28fde312ece88cbb",
+      "bytes": 138490,
+      "channels": 1,
+      "sampleRate": 22050,
+      "bitsPerSample": 16,
+      "durationSeconds": 3.1393197278911567
+    },
+    {
+      "file": "scene-2.wav",
+      "sceneId": "pip-snack-scene-2",
+      "transcript": "Milk. Cup.",
+      "voice": "Microsoft Zira Desktop",
+      "sha256": "1f95a10c39f80f268223fd3443cffcb4020b6d28d392de767046cc9181e344a9",
+      "bytes": 137166,
+      "channels": 1,
+      "sampleRate": 22050,
+      "bitsPerSample": 16,
+      "durationSeconds": 3.109297052154195
+    },
+    {
+      "file": "scene-3.wav",
+      "sceneId": "pip-snack-scene-3",
+      "transcript": "Bread. Family.",
+      "voice": "Microsoft Zira Desktop",
+      "sha256": "ea3fdc032e3dccf716cfc5933a203df4f93a68a3c49dcba1cf1bb1bbb8105c6c",
+      "bytes": 146648,
+      "channels": 1,
+      "sampleRate": 22050,
+      "bitsPerSample": 16,
+      "durationSeconds": 3.3243083900226758
+    },
+    {
+      "file": "scene-4.wav",
+      "sceneId": "pip-snack-scene-4",
+      "transcript": "Happy. Family.",
+      "voice": "Microsoft Zira Desktop",
+      "sha256": "5a4820b8064a12b8ad334efb260951dd6eb5ec53d60c879937ea58f6a2f3cb27",
+      "bytes": 147530,
+      "channels": 1,
+      "sampleRate": 22050,
+      "bitsPerSample": 16,
+      "durationSeconds": 3.3443083900226758
+    }
+  ],
+  "review": {
+    "content": "pending",
+    "pronunciation": "pending",
+    "provenance": "operator_supplied_unverified"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "unitId": "color-room",
+  "unitRevision": "unit-c38500ddd1bbcee62c1a9f8b",
+  "artifactRevision": "s1-r2",
+  "specSha256": "d86e303ec23510202f5e837e9f88b99d96c7fa595bc13cbc91a09bf0ed11a542",
+  "htmlSha256": "8988f2b593a6c9e7faa0ca20664460dddba426064f14667832397504c3fd8e67",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/color-room-s1-r2.html",
+  "parentGuide": "첫 장은 red, blue의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: red–빨강, blue–파랑, bed–침대. 안내: 상상 속 방에서 빨강으로 꾸미고 싶은 것을 그려요. / 같은 방에서 파랑으로 꾸미고 싶은 것을 그려요. / 침대와 이불을 그리고 원하는 색으로 꾸며 봐요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "color-room",
+    "unitRevision": "unit-c38500ddd1bbcee62c1a9f8b",
+    "artifactRevision": "s1-r2",
+    "title": "알록달록 내 방 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "red",
+      "blue",
+      "bed"
+    ],
+    "traceWords": [
+      "red",
+      "blue"
+    ],
+    "matchWords": [],
+    "labels": {
+      "red": "빨강",
+      "blue": "파랑",
+      "bed": "침대"
+    },
+    "createPrompts": [
+      "상상 속 방에서 빨강으로 꾸미고 싶은 것을 그려요.",
+      "같은 방에서 파랑으로 꾸미고 싶은 것을 그려요.",
+      "침대와 이불을 그리고 원하는 색으로 꾸며 봐요."
+    ]
+  },
+  "review": null
+}

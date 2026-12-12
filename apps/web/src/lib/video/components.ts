@@ -58,7 +58,7 @@ export function platformComponents(): PlatformComponent[] {
     {
       id: VIDEO_IDS.intro,
       kind: 'intro',
-      name: 'Vocaflow',
+      name: 'everyEn',
       source: '플랫폼 자체 — 한 편 고정',
     },
   ]

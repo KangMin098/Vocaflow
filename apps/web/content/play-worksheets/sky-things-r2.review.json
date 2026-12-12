@@ -1,0 +1,16 @@
+{
+  "kind": "ai_review",
+  "model": "codex",
+  "producerId": "/root/play_expansion_factory",
+  "reviewerId": "/root",
+  "specSha256": "ef52713ebcb648afab501baa272ec3af46b007d271f01bc6c3c3f330a6a6ae5a",
+  "htmlSha256": "2f47c4998d6898b3b1d625a6aa9fdab64797290670d1e73ac6387264ab829d62",
+  "checks": {
+    "word_picture": true,
+    "word_safety": true,
+    "trace": true,
+    "unique_match": true,
+    "print_layout": true
+  },
+  "notes": "별도 제작 에이전트의 r2 명세와 실제 인쇄 결과를 직접 검토했다. sun은 햇살이 있는 원, moon은 초승달, star는 다섯 꼭짓점 별로 구분된다. 세 낱말은 개발 DB에서 V0 핵심·kid_safe=true이며 현재 sky-things 유닛의 낱말이다. 따라 쓰기 두 낱말과 각 두 번의 점선 모델이 모두 잘림 없이 보이고, 잇기는 각 낱말에 대응하는 그림이 정확히 하나다. Chromium 인쇄 PDF는 A4 두 쪽이며 pypdf로 페이지 수·크기를 확인하고 PDFium으로 두 쪽을 렌더해 한글·여백·쪽번호를 검토했다. r1의 잘린 moon과 안내문/쪽번호 간격 문제는 r2에서 해결됐다. 인쇄·색칠·따라 쓰기는 숙달로 산입하지 않는다는 보호자 안내를 확인했다. 이 판정은 독립 AI 내용·인쇄 검토이며 사람 검수·실물 프린터·어린이 사용성·교육 효과·DB 발행 승인은 아니다."
+}

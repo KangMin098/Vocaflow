@@ -13,7 +13,7 @@ import { BANDS } from '@/lib/curriculum/bands'
 import { loadCurriculum } from '@/lib/curriculum/load'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export const metadata = { title: '공개 화면 미리보기 — Vocaflow Admin' }
+export const metadata = { title: '공개 화면 미리보기 — everyEn Admin' }
 export const dynamic = 'force-dynamic'
 
 const LINK =

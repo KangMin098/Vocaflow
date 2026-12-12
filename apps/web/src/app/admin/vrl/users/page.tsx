@@ -13,7 +13,7 @@ import { fetchVrlUsers, type VrlUsersData } from '@/lib/admin/vrl/queries'
 import { VrlEmptyNotice, VrlUnreadableNotice } from '../_components/VrlStateNotice'
 
 export const metadata = {
-  title: 'VRL Users — Vocaflow Admin',
+  title: 'VRL Users — everyEn Admin',
   description: '사용자 V-Level 분포 + 상세',
 }
 

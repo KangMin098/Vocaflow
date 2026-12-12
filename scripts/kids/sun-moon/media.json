@@ -1,0 +1,29 @@
+{
+  "courseId": "sun-moon-v0-01",
+  "revision": "1",
+  "criteria": "docs/curriculum/KID_SAFE_CRITERIA.md",
+  "review": { "kind": "ai_content_review", "reviewer": "Codex", "scope": "어린이 적합 의미·안내 대본·삽화 검토와 브라우저 실제 파일 재생. 사람의 청취 평가나 실제 어린이 사용성 평가는 포함하지 않는다." },
+  "wordReviews": [
+    { "word": "sun", "kid_safe": true, "reason": "어린이 자료의 흔한 뜻은 해·태양이다. 자연 관찰의 일상 명사이며 금지 범주에 해당하지 않는다." },
+    { "word": "moon", "kid_safe": true, "reason": "어린이 자료의 흔한 뜻은 달이다. 자연 관찰의 일상 명사이며 금지 범주에 해당하지 않는다." }
+  ],
+  "voices": { "ko": "Microsoft Heami Desktop", "en": "Microsoft Zira Desktop" },
+  "clips": [
+    { "id": "welcome", "lang": "ko", "text": "안녕! 나는 핍이야. 큰 재생 단추를 누르면 소리 섬으로 출발해!" },
+    { "id": "listen", "lang": "ko", "text": "귀 단추를 눌러 영어 소리를 들어 봐. 들은 소리와 맞는 그림을 골라 줘. 찾으면 오른쪽 화살표를 눌러!" },
+    { "id": "sun", "lang": "en", "text": "Sun." },
+    { "id": "moon", "lang": "en", "text": "Moon." },
+    { "id": "trace", "lang": "ko", "text": "손가락으로 큰 글자를 따라 그려 봐. 위에서 시작해서 구불구불 아래로! 다 그리면 오른쪽 화살표를 눌러. 둥근 화살표를 누르면 다시 그릴 수 있어." },
+    { "id": "letter-s", "lang": "en", "text": "S. S. Sun." },
+    { "id": "letter-m", "lang": "en", "text": "M. M. Moon." },
+    { "id": "initial", "lang": "ko", "text": "해 그림을 누르면 영어 소리가 나와. 첫소리를 잘 듣고, 방금 그린 구불구불한 글자를 골라 봐. 찾으면 오른쪽 화살표를 눌러!" },
+    { "id": "repeat", "lang": "ko", "text": "해 그림을 눌러 듣고, 같은 소리로 말해 봐! 마이크를 누르면 네 목소리를 녹음하고, 네모를 누르면 멈춰. 말했으면 체크 단추를 눌러. 마이크 없이도 말할 수 있어." },
+    { "id": "book", "lang": "ko", "text": "핍과 낮과 밤을 구경하자! 그림 속 작은 소리 단추를 눌러 영어 소리를 들어 봐. 아래 귀 단추는 이야기를 읽어 줘. 다 들으면 오른쪽 화살표를 눌러!" },
+    { "id": "story", "lang": "en", "text": "Sun. Moon. Sun. Moon." },
+    { "id": "complete", "lang": "ko", "text": "해와 달을 만났어! 오늘 소리 놀이를 끝냈어. 집 단추를 누르면 섬으로 돌아가. 다음에 또 만나!" }
+  ],
+  "illustration": {
+    "tool": "image_gen built-in",
+    "prompt": "Use case: illustration-story. Create one landscape 4:3 picture-book illustration for an original preschool English tablet app, no text anywhere. Image 1 is a character reference only: preserve this original coral-pink axolotl explorer Pip with teal hat and scarf, yellow vest. Make a gentle clay-and-paper textured storybook scene as a side-by-side day and night diptych: on the LEFT a large clear warm round SUN in pale blue sky, at x=25%, y=25%; on the RIGHT a large clear crescent MOON in dark indigo sky at x=75%, y=25%. Pond and soft grassy island continue across lower part; one small Pip near bottom center pointing up to the sky. Both celestial bodies unobstructed and recognizable for child tap-to-hear hotspots. Keep composition simple and high contrast, welcoming calm atmosphere, rounded handcrafted shapes, no other stars or distracting objects in sky, no letters or numbers, no UI, no brands or commercial character references. Output will be used as the whole book page with two hotspots."
+  }
+}

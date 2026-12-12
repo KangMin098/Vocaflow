@@ -65,7 +65,7 @@ export const GLOSSARY = {
     word: '시리즈',
     plain: '한 이름 아래 학년 단계마다 한 권씩 이어지는 책 묶음이에요. 지금은 독해 · 어휘 · 구문 셋이 있어요.',
     aka: ['SeriesDef', 'series-catalog'],
-    example: 'Vocaflow Reading 은 초등 저학년부터 고3까지 7권이에요.',
+    example: 'everyEn Reading 은 초등 저학년부터 고3까지 7권이에요.',
     group: 'material',
   },
   ladder: {

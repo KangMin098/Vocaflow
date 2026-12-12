@@ -26,6 +26,7 @@
     "./textbook-series": "./src/textbook/series.ts",
     "./textbook-brand": "./src/textbook/brand.ts",
     "./textbook-evaluation": "./src/textbook/evaluation.ts",
+    "./textbook-play-worksheet": "./src/textbook/play-worksheet.ts",
     "./textbook-press-gate": "./src/textbook/press-gate.ts",
     "./textbook-series-catalog": "./src/textbook/series-catalog.ts",
     "./textbook-brand-catalog": "./src/textbook/brand-catalog.ts",

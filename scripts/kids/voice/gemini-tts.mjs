@@ -1,0 +1,169 @@
+// scripts/kids/voice/gemini-tts.mjs
+// everyEn Play 원어 음성 voice-g1: cast.json 의 배역·말투로 Gemini TTS 를 불러 새 경로에 WAV 를 만든다.
+// - 기존 SAPI 녹음(해시 고정)은 건드리지 않는다. 새 파일은 voice-g1/ 아래, 재생 시 voice-g1.json 으로 바꿔 끼운다.
+// - 만든 소리는 Gemini 로 다시 받아 적어 대본과 맞을 때만 색인에 넣는다(안 맞으면 원래 녹음이 그대로 쓰인다).
+// - 재실행 안전: 색인에 있고 파일 해시가 같은 클립은 건너뛴다. DB 쓰기 없음. 키는 출력하지 않는다.
+// 사용: node scripts/kids/voice/gemini-tts.mjs [--limit N] [--only id,id] [--model name] [--dry]
+import fs from 'node:fs'
+import path from 'node:path'
+import crypto from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(HERE, '../../..')
+const args = process.argv.slice(2)
+const arg = (name, fallback = null) => { const at = args.indexOf(`--${name}`); return at < 0 ? fallback : (args[at + 1] && !args[at + 1].startsWith('--') ? args[at + 1] : true) }
+const cast = JSON.parse(fs.readFileSync(path.join(HERE, 'cast.json'), 'utf8'))
+
+function loadKey() {
+  for (const name of ['GEMINI_API_KEY', 'GOOGLE_API_KEY', 'GOOGLE_AI_STUDIO_KEY']) if (process.env[name]) return process.env[name].trim()
+  for (const file of ['.env.local', '.env', 'apps/web/.env.local', 'apps/web/.env', 'scripts/comic/.gemini-token']) {
+    const full = path.join(ROOT, file)
+    if (!fs.existsSync(full)) continue
+    const text = fs.readFileSync(full, 'utf8')
+    if (file.endsWith('.gemini-token')) { if (text.trim()) return text.trim(); continue }
+    for (const line of text.split(/\r?\n/)) {
+      const match = line.match(/^\s*(GEMINI_API_KEY|GOOGLE_API_KEY|GOOGLE_AI_STUDIO_KEY)\s*=\s*"?([^"\s]+)"?/)
+      if (match) return match[2]
+    }
+  }
+  return ''
+}
+
+/** 모든 대상 클립: 배역·대본·원래 경로·새 경로. */
+export function inventory() {
+  const clips = []
+  for (const source of cast.sources) {
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, source.manifest), 'utf8'))
+    const exclude = source.exclude ? new RegExp(source.exclude) : null
+    for (const clip of manifest.clips ?? []) {
+      const role = source.roles[clip.lang]
+      if (!role || (exclude && exclude.test(clip.id))) continue
+      const original = `${source.media}/${clip.id}.wav`
+      if (!fs.existsSync(path.join(ROOT, 'apps/web/public', original))) continue
+      const set = source.media.split('/').pop()
+      clips.push({ key: original, id: `${set}/${clip.id}`, role, text: clip.text, lang: role === 'pip' ? 'ko' : 'en', out: `/kids/media/${cast.revision}/${set}/${clip.id}.wav` })
+    }
+  }
+  for (const cheer of cast.cheers) clips.push({ key: `cheer:${cheer.id}`, id: `cheers/${cheer.id}`, role: 'cheer', text: cheer.text, lang: 'en', moment: cheer.moment, out: `/kids/media/${cast.revision}/cheers/${cheer.id}.wav` })
+  return clips
+}
+
+const API = 'https://generativelanguage.googleapis.com/v1beta'
+async function call(url, body, key, tries = 5) {
+  for (let attempt = 1; ; attempt++) {
+    const response = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: body ? JSON.stringify(body) : undefined })
+    if (response.ok) return response.json()
+    const detail = (await response.text()).slice(0, 300)
+    if (attempt < tries && (response.status === 429 || response.status >= 500)) { await new Promise(r => setTimeout(r, 2000 * 2 ** attempt)); continue }
+    throw new Error(`HTTP ${response.status}: ${detail}`)
+  }
+}
+
+async function pickModels(key) {
+  const listed = await call(`${API}/models?pageSize=200`, null, key)
+  const names = (listed.models ?? []).map(m => m.name.replace(/^models\//, ''))
+  const tts = names.filter(n => /tts/.test(n))
+  const rank = n => (/pro/.test(n) ? 0 : 10) + (/preview/.test(n) ? 1 : 0) - (Number((n.match(/(\d+(?:\.\d+)?)/) ?? [0, 0])[1]) || 0)
+  const ttsModel = arg('model') || tts.sort((a, b) => rank(a) - rank(b))[0]
+  const listen = names.filter(n => /^gemini-[\d.]+-flash$/.test(n)).sort().reverse()[0] || names.find(n => /flash/.test(n) && !/tts|image|live|audio/.test(n))
+  if (!ttsModel) throw new Error(`TTS 모델을 찾지 못했다. 사용 가능: ${names.slice(0, 20).join(', ')}`)
+  return { ttsModel, listen, tts }
+}
+
+/** PCM s16le 앞뒤 무음을 다듬고 -3 dBFS 로 맞춘 뒤 WAV 로 감싼다. */
+export function toWav(pcm, rate = 24000) {
+  const samples = new Int16Array(pcm.buffer, pcm.byteOffset, Math.floor(pcm.byteLength / 2))
+  const floor = 300
+  let start = 0, end = samples.length - 1
+  while (start < end && Math.abs(samples[start]) < floor) start++
+  while (end > start && Math.abs(samples[end]) < floor) end--
+  const pad = Math.round(rate * 0.06)
+  start = Math.max(0, start - pad); end = Math.min(samples.length - 1, end + pad)
+  const body = samples.slice(start, end + 1)
+  let peak = 1
+  for (const s of body) peak = Math.max(peak, Math.abs(s))
+  const gain = Math.min(4, (32767 * 0.708) / peak)
+  for (let i = 0; i < body.length; i++) body[i] = Math.max(-32768, Math.min(32767, Math.round(body[i] * gain)))
+  const data = Buffer.from(body.buffer)
+  const header = Buffer.alloc(44)
+  header.write('RIFF', 0); header.writeUInt32LE(36 + data.length, 4); header.write('WAVE', 8); header.write('fmt ', 12)
+  header.writeUInt32LE(16, 16); header.writeUInt16LE(1, 20); header.writeUInt16LE(1, 22); header.writeUInt32LE(rate, 24)
+  header.writeUInt32LE(rate * 2, 28); header.writeUInt16LE(2, 32); header.writeUInt16LE(16, 34); header.write('data', 36); header.writeUInt32LE(data.length, 40)
+  return { wav: Buffer.concat([header, data]), seconds: body.length / rate }
+}
+
+export const normalize = text => text.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, '')
+/** 받아 적은 말이 대본과 같은가(문장부호·띄어쓰기·대소문자 무시, 한국어는 한두 글자 오차 허용). */
+export function sameSpeech(expected, heard, lang) {
+  const a = normalize(expected), b = normalize(heard)
+  if (a === b) return true
+  if (lang !== 'ko') return false
+  const d = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) { let prev = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const tmp = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = tmp } }
+  return d[b.length] <= Math.floor(a.length * 0.05)
+}
+
+async function speak(clip, models, key) {
+  const role = cast.roles[clip.role]
+  const body = { contents: [{ parts: [{ text: role.prompt.replace('{text}', clip.text) }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: role.voice } } } } }
+  const result = await call(`${API}/models/${models.ttsModel}:generateContent`, body, key)
+  const part = result.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data)
+  if (!part) throw new Error('소리 없음')
+  const rate = Number((part.inlineData.mimeType.match(/rate=(\d+)/) ?? [0, 24000])[1])
+  return toWav(Buffer.from(part.inlineData.data, 'base64'), rate)
+}
+
+async function listen(wav, clip, models, key) {
+  const body = { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav.toString('base64') } }, { text: `Transcribe this ${clip.lang === 'ko' ? 'Korean' : 'English'} speech exactly as spoken. Output only the transcript, no quotes or notes.` }] }], generationConfig: { temperature: 0 } }
+  const result = await call(`${API}/models/${models.listen}:generateContent`, body, key)
+  return (result.candidates?.[0]?.content?.parts ?? []).map(p => p.text ?? '').join('').trim()
+}
+
+async function main() {
+  const indexFile = path.join(ROOT, cast.index)
+  const index = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, 'utf8')) : { revision: cast.revision, swap: {}, cheers: {}, clips: {} }
+  let clips = inventory()
+  const only = arg('only'); if (typeof only === 'string') { const set = new Set(only.split(',')); clips = clips.filter(c => set.has(c.id)) }
+  const todo = clips.filter(c => { const done = index.clips[c.id]; const file = path.join(ROOT, 'apps/web/public', c.out); return !(done && fs.existsSync(file) && crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') === done.sha256 && done.text === c.text && done.voice === cast.roles[c.role].voice) })
+  const limit = Number(arg('limit', 0)) || todo.length
+  console.log(`대상 ${clips.length} · 남은 ${todo.length} · 이번 ${Math.min(limit, todo.length)}`)
+  if (arg('dry')) { for (const role of Object.keys(cast.roles)) console.log(role, clips.filter(c => c.role === role).length); return }
+  const key = loadKey()
+  if (!key) { console.error('Gemini 키 없음: 셸 환경 GEMINI_API_KEY 또는 .env.local 의 GEMINI_API_KEY= 로 넣어 주세요(https://aistudio.google.com/apikey).'); process.exit(3) }
+  const models = await pickModels(key)
+  console.log(`TTS ${models.ttsModel} · 받아쓰기 ${models.listen}`)
+  const queue = todo.slice(0, limit)
+  const failed = []
+  let done = 0
+  const save = () => { const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b))); fs.writeFileSync(indexFile, JSON.stringify({ revision: cast.revision, provider: cast.provider, model: models.ttsModel, swap: sorted(index.swap), cheers: index.cheers, clips: sorted(index.clips) }, null, 1) + '\n') }
+  async function worker() {
+    for (let clip = queue.shift(); clip; clip = queue.shift()) {
+      let ok = false, last = ''
+      for (let attempt = 1; attempt <= 3 && !ok; attempt++) {
+        try {
+          const { wav, seconds } = await speak(clip, models, key)
+          const maxSeconds = 2.5 + clip.text.length * (clip.lang === 'ko' ? 0.22 : 0.12)
+          if (seconds < 0.25 || seconds > maxSeconds) { last = `길이 ${seconds.toFixed(2)}s`; continue }
+          const heard = await listen(wav, clip, models, key)
+          if (!sameSpeech(clip.text, heard, clip.lang)) { last = `받아쓰기 불일치: "${heard}"`; continue }
+          const file = path.join(ROOT, 'apps/web/public', clip.out)
+          fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, wav)
+          index.clips[clip.id] = { text: clip.text, role: clip.role, voice: cast.roles[clip.role].voice, seconds: Number(seconds.toFixed(2)), sha256: crypto.createHash('sha256').update(wav).digest('hex') }
+          if (clip.role === 'cheer') (index.cheers[clip.moment] ??= []).includes(clip.out) || index.cheers[clip.moment].push(clip.out)
+          else index.swap[clip.key] = clip.out
+          ok = true
+        } catch (error) { last = String(error.message ?? error) }
+      }
+      done++
+      if (!ok) { failed.push({ id: clip.id, text: clip.text, why: last }); delete index.swap[clip.key] }
+      if (done % 10 === 0) { save(); console.log(`${done} 처리 · 실패 ${failed.length}`) }
+    }
+  }
+  await Promise.all(Array.from({ length: Number(arg('concurrency', 4)) }, worker))
+  save()
+  console.log(`끝: ${done} 처리 · 성공 ${done - failed.length} · 실패 ${failed.length}`)
+  for (const f of failed) console.log(`  실패 ${f.id} "${f.text}" — ${f.why}`)
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(error => { console.error(String(error.message ?? error).replace(/key=[^&\s]+/g, 'key=***')); process.exit(1) })

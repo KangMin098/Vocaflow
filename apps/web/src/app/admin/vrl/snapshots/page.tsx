@@ -14,7 +14,7 @@ import { fetchVrlSnapshots, type VrlSnapshotsData } from '@/lib/admin/vrl/querie
 import { VrlEmptyNotice, VrlUnreadableNotice } from '../_components/VrlStateNotice'
 
 export const metadata = {
-  title: 'VRL Snapshots — Vocaflow Admin',
+  title: 'VRL Snapshots — everyEn Admin',
   description: 'user_level_snapshots 감사 로그',
 }
 

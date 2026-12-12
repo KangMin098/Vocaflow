@@ -176,7 +176,7 @@ function introSpec(b: SourceBundle): VideoSpec {
     id: VIDEO_IDS.intro,
     kind: 'intro',
     audience: 'learner',
-    title: 'Vocaflow',
+    title: 'everyEn',
     subtitle: '글의 난이도가 아니라, 내가 아는 비율을 잽니다.',
     accent: 'brand',
     scenes,

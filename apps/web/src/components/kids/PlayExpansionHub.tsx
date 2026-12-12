@@ -1,0 +1,106 @@
+// apps/web/src/components/kids/PlayExpansionHub.tsx
+'use client'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { usePlayNav } from '@/lib/play-port/nav'
+import { ArrowRight, BookOpen, Compass, Ear, Fish, Flag, Heart, Home, Images, Layers3, Mail, Map, Music2, PawPrint, Play, Settings2, Sparkles, Sun } from 'lucide-react'
+import type { KidsCourse, KidsUnit, KidsWord } from './contracts'
+import { PlayFreeChoice } from './PlayFreeChoice'
+import type { PlayIsland } from '@/app/kids/_data/bundles'
+import type { PlayAssessment, PlayExpansionState } from '@/app/kids/_data/expansion'
+import type { QuizAnswer } from '@/app/kids/_data/curriculum'
+import type { PlayLibraryBook } from './PlayLibrary'
+import { KidsFigure } from './KidsFigure'
+import type { Skill } from '@/lib/play-content/growth'
+import { PlaySpaces, type PlaySpaceKind } from './PlaySpaces'
+import { track } from '@/lib/analytics/client'
+import './PlayExpansionHub.css'
+import type { PlayGuardianPreview } from '@/lib/play-content/guardian-preview'
+import type { PlayLearningSchedule, PlayLearningScheduleState } from '@/app/kids/_data/learning-schedule'
+import type { PlayWorksheetState } from '@/app/kids/_data/worksheets-server'
+import type { PlayMagazine as Magazine } from '@/app/kids/_data/magazine'
+import { PlayMagazine } from './PlayMagazine'
+import { PlayFriendsBook } from './PlayFriendsBook'
+import type { PlayStory } from '@/lib/play-content/stories'
+
+export interface PlayExpansionBindings {
+  childId: string
+  state: PlayExpansionState
+  islands: PlayIsland[]
+  units?: KidsUnit[]
+  practiceCourses?: readonly KidsCourse[]
+  words: KidsWord[]
+  reviewWeek?: { word: string; ko: string; correct: boolean; at: string }[]
+  completedUnitIds: string[]
+  currentUnitId: string | null
+  curriculumPreview?: PlayGuardianPreview[]
+  learningSchedule?: PlayLearningScheduleState
+  onSaveSchedule?: (input: PlayLearningSchedule) => Promise<PlayLearningScheduleState>
+  worksheets?: PlayWorksheetState
+  stories?: readonly PlayStory[]
+  magazine?: Magazine
+  onReloadWorksheets?: () => Promise<PlayWorksheetState>
+  onFavorite: (id: string, favorite: boolean) => Promise<PlayExpansionState>
+  onPraise: (kind: 'sun'|'heart'|'hug', requestId: string) => Promise<PlayExpansionState>
+  onOpenPraise: (id: string) => Promise<PlayExpansionState>
+  onLoadAssessment: (kind: 'placement'|'promotion', levelId?: string) => Promise<PlayAssessment|null>
+  onSubmitAssessment: (id: string, answers: QuizAnswer[]) => Promise<PlayExpansionState>
+  onLevel: (id: string, requestId: string) => Promise<PlayExpansionState>
+}
+const audio = (name: string) => `/kids/media/expansion/${name}.wav`
+const visit = (action: 'space_open'|'map_open'|'assessment_open'|'friends_open') => track({name:'kids_action',props:{action,activity:'none'}})
+function Sheet({label,onClose,children}: {label:string;onClose:()=>void;children:ReactNode}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(()=>{const node=dialog.current;node?.showModal();return()=>node?.close()},[])
+  return <dialog ref={dialog} className="play-map-dialog" aria-label={label} onCancel={onClose}><header className="play-map-head"><button className="kids-button play-map-close" aria-label="홈으로" onClick={onClose}><Home size={34}/></button><h2 className="play-map-title break-keep" aria-hidden="true">{label}</h2></header>{children}</dialog>
+}
+export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult,canFree,audioRecovery,playingAudio,audioPosition,focusSkill}: {focusSkill?:Skill|null;bindings:PlayExpansionBindings;books:PlayLibraryBook[];play:(src:string)=>void;stop:()=>void;onBook:()=>void;onRoom:()=>void;onAdult:()=>void;canFree:boolean;audioRecovery?:ReactNode;playingAudio?:string|null;audioPosition?:()=>number}) {
+  const [space,setSpace]=useState<PlaySpaceKind|null>(null), [map,setMap]=useState(false), [island,setIsland]=useState<string|null>(null)
+  const [assessment,setAssessment]=useState<PlayAssessment|null>(null), [busy,setBusy]=useState(false), [error,setError]=useState(false)
+  const [praise,setPraise]=useState(bindings.state.praise)
+  const [unitPreview,setUnitPreview]=useState<string|null>(null)
+  const [artFailed,setArtFailed]=useState(false)
+  const [magazine,setMagazine]=useState(false)
+  const [friends,setFriends]=useState(false)
+  const [practice,setPractice]=useState<'free'|'challenge'|null>(null)
+  const practiceReturn=useRef<HTMLButtonElement|null>(null)
+  const pending=useRef(false), mounted=useRef(true), epoch=useRef(0)
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
+  useEffect(()=>setPraise(bindings.state.praise),[bindings.state.praise])
+  function open(kind:PlaySpaceKind){if(!canFree)return;epoch.current++;stop();setSpace(kind);play(audio(`space-${kind}`));visit('space_open')}
+  function close(){epoch.current++;stop();setSpace(null);setMap(false);setAssessment(null);setError(false);setUnitPreview(null);setMagazine(false);setFriends(false)}
+  async function assess(kind:'placement'|'promotion',levelId?:string){
+    if(pending.current)return;const generation=epoch.current;pending.current=true;setBusy(true);setError(false)
+    try {const next=await bindings.onLoadAssessment(kind,levelId);if(!mounted.current||generation!==epoch.current)return;if(!next)throw new Error('Assessment unavailable');stop();setAssessment(next);setMap(false);play(audio(kind));visit('assessment_open')}
+    catch{if(mounted.current&&generation===epoch.current)setError(true)}finally{pending.current=false;if(mounted.current)setBusy(false)}
+  }
+  const current=bindings.islands.flatMap(i=>i.levels).find(l=>l.unitIds.includes(bindings.currentUnitId??''))
+  const icons=[Sun,BookOpen,Music2,Heart,Images,Sparkles]
+  function openPractice(mode:'free'|'challenge',button:HTMLButtonElement){if(!canFree)return;stop();practiceReturn.current=button;setPractice(mode);track({name:'kids_action',props:{action:mode==='free'?'free_choice_open':'challenge_open',activity:'none'}})}
+  function closePractice(){stop();setPractice(null);requestAnimationFrame(()=>practiceReturn.current?.focus())}
+  return <>
+    <nav className="play-practice-launchers" aria-label="내가 고르는 연습"><button className="kids-button play-launcher-named" aria-label="자유 활동 고르기" disabled={!canFree} onClick={event=>openPractice('free',event.currentTarget)}><Layers3 size={38}/><span aria-hidden="true">자유 활동</span></button><button className="kids-button play-launcher-named" aria-label="세 걸음 소리 도전" disabled={!canFree} onClick={event=>openPractice('challenge',event.currentTarget)}><Flag size={38}/><span aria-hidden="true">소리 도전</span></button></nav>
+    <nav className="play-expansion-dock" aria-label="섬에서 더 놀기" data-art-failed={artFailed}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/kids/media/expansion/destinations.webp" alt="" style={{display:'none'}} onError={()=>setArtFailed(true)}/>
+      {[{Icon:BookOpen,name:'그림책',sub:'Books',label:'그림책 도서관 열기',click:onBook},{Icon:Images,name:'이야기 극장',sub:'Stories',label:'그림 이야기 극장',click:()=>open('theater')},{Icon:BookOpen,name:'그림 사전',sub:'Words',label:'내 단어 그림 사전',click:()=>open('words')},{Icon:Fish,name:'놀이터',sub:'Games',label:'놀이터 열기',click:()=>open('games')},{Icon:Home,name:'나의 방',sub:'My Room',label:'나의 방',click:onRoom},{Icon:Settings2,name:'보호자',sub:'Parents',label:'보호자 안내',click:onAdult}].map(({Icon,name,sub,label,click},index)=><span className="play-dock-slot" key={label}><button className="kids-button play-dock-place" data-place={index} aria-label={label} disabled={index<5&&!canFree} onClick={click}><span className="play-tile-title" aria-hidden="true">{name}<small>{sub}</small></span><Icon className="play-tile-mark" size={42}/><span aria-hidden="true" className="play-place-ground"/></button><span className="play-place-name" aria-hidden="true">{name}</span></span>)}
+    </nav>
+    <nav className="play-world-tools" aria-label="내 여행과 소식"><button className="kids-button" aria-label="세계 지도 열기" onClick={()=>{stop();setMap(true);play(audio('map'));visit('map_open')}}><Map size={32}/><span className="play-tool-name" aria-hidden="true">지도</span></button><button className="kids-button" aria-label="낱말 챈트 열기" disabled={!canFree} onClick={()=>open('chant')}><Music2 size={32}/><span className="play-tool-name" aria-hidden="true">챈트</span></button><button className="kids-button" aria-label="스티커북 열기" onClick={()=>open('stickers')}><Sparkles size={32}/><span className="play-tool-name" aria-hidden="true">스티커</span></button><button className="kids-button" aria-label="섬 친구 도감 열기" onClick={()=>{stop();setFriends(true);visit('friends_open')}}><PawPrint size={32}/><span className="play-tool-name" aria-hidden="true">친구</span></button><button className="kids-button play-mail-button" aria-label="칭찬 우편함 열기" onClick={()=>open('inbox')}><Mail size={32}/><span className="play-tool-name" aria-hidden="true">우편</span>{praise.some(p=>!p.openedAt)&&<i/>}</button>{!bindings.state.assessments.some(a=>a.kind==='placement')&&<button className="kids-button" aria-label="처음 소리 여행 시작 위치 찾기" disabled={busy} onClick={()=>void assess('placement')}><Compass size={32}/></button>}<button className="kids-button" aria-label="레벨 소리 찾기와 빠른 길" disabled={busy} onClick={()=>void assess('promotion',current?.id)}><ArrowRight size={32}/></button></nav>
+    {error&&<div className="play-inline-error" role="status"><Ear size={28}/><button className="kids-button" aria-label="여행 위치 안내 다시 듣기" onClick={()=>play(audio('promotion'))}><Ear/></button><span className="kids-sr">아직 평가를 열 수 없어요. 유닛을 함께 마친 뒤 다시 와요.</span></div>}
+    {space&&<PlaySpaces key={space} kind={space} focusSkill={focusSkill} childId={bindings.childId} stories={bindings.stories} words={bindings.words} units={bindings.units} currentUnitId={bindings.currentUnitId} books={books} completedUnitIds={bindings.completedUnitIds} praise={praise} play={play} stop={stop} onClose={close} audioRecovery={audioRecovery} playingAudio={playingAudio} audioPosition={audioPosition} magazine={bindings.magazine} onMagazine={()=>{if(!canFree||!bindings.magazine?.available)return;stop();setMagazine(true);play(bindings.magazine.guideAudio);track({name:'kids_action',props:{action:'magazine_open',activity:'none'}})}} onOpenPraise={async id=>{const next=await bindings.onOpenPraise(id);if(mounted.current)setPraise(next.praise)}}/>}
+    {magazine&&bindings.magazine?.available&&<PlayMagazine playingAudio={playingAudio} audioPosition={audioPosition} key={bindings.magazine.id} issue={bindings.magazine} stories={bindings.stories} books={books} canStart={canFree} play={play} stop={stop} onClose={close} onGuardian={()=>{close();onAdult()}} audioRecovery={audioRecovery}/>}
+    {friends&&<Sheet label="섬 친구 도감" onClose={close}><PlayFriendsBook assessments={bindings.state.assessments}/></Sheet>}
+    {map&&<Sheet label="세계와 섬 지도" onClose={close}><div className="play-world-map">{!island?<>{['소리 섬','글자 섬','파닉스 섬','낱말 섬','문장 섬','이야기 섬'].map((name,index)=>{const entry=bindings.islands[index],Icon=icons[index];return <button className="play-map-island" data-ready={!!entry} key={name} aria-label={entry?`${name} 길 보기`:`${name} 준비 소식 듣기`} onClick={()=>{if(entry)setIsland(entry.id);else play(audio('map'))}}><Icon size={65}/><span className="play-map-name break-keep" aria-hidden="true">{name}</span>{entry&&<Play size={30}/>}</button>})}</>:<><button className="kids-button" aria-label="세계 지도로" onClick={()=>setIsland(null)}><Map/></button>{bindings.islands.find(i=>i.id===island)?.levels.map(level=><section className="play-level-path" key={level.id} aria-label={level.title}><span className="play-level-marker" aria-label={`여행 묶음 ${level.order}`}>{level.order}</span>{level.unitIds.map(id=><button key={id} className="kids-button" aria-label={`${id} 유닛 소리 듣기`} aria-current={id===bindings.currentUnitId?'step':undefined} onClick={()=>{setUnitPreview(id);play(audio('map'))}}>{bindings.completedUnitIds.includes(id)?<Heart fill="currentColor"/>:<Sun/>}</button>)}</section>)}</>}</div>{unitPreview&&<section className="play-unit-preview" aria-label="유닛에서 만날 그림 낱말"><h2 className="kids-sr">{bindings.units?.find(unit=>unit.id===unitPreview)?.title}</h2>{bindings.words.filter(word=>bindings.units?.find(unit=>unit.id===unitPreview)?.wordIds.includes(word.word)).map(word=><button className="kids-button" aria-label={`${word.ko} 소리 미리 듣기`} key={word.word} onClick={()=>play(word.audio)}><KidsFigure word={word} size={100}/></button>)}</section>}{audioRecovery}</Sheet>}
+    {assessment&&<PlayAssessmentView childId={bindings.childId} assessment={assessment} onClose={close} onSubmit={bindings.onSubmitAssessment} play={play} stop={stop} audioRecovery={audioRecovery}/>}
+    {practice&&<PlayFreeChoice key={`${bindings.childId}:${practice}`} courses={canFree?bindings.practiceCourses??[]:[]} currentUnitId={bindings.currentUnitId} mode={practice} play={play} stop={stop} onClose={closePractice} audioRecovery={audioRecovery}/>}
+  </>
+}
+
+export function PlayAssessmentView({childId,assessment,onSubmit,onClose,play,stop,audioRecovery}: {childId:string;assessment:PlayAssessment;onSubmit:PlayExpansionBindings['onSubmitAssessment'];onClose:()=>void;play:(src:string)=>void;stop:()=>void;audioRecovery?:ReactNode}) {
+  const router=usePlayNav(),key=`everyen-play-assessment:${childId}:${assessment.id}`
+  const [answers,setAnswers]=useState<QuizAnswer[]>([]),[selected,setSelected]=useState<string|null>(null),[begun,setBegun]=useState(false),[done,setDone]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(false)
+  const sending=useRef(false),picked=useRef<string|null>(null),live=useRef(true)
+  useEffect(()=>{live.current=true;try{const saved=JSON.parse(sessionStorage.getItem(key)??'[]') as QuizAnswer[];if(Array.isArray(saved)&&saved.length<5&&saved.every((a,i)=>a.questionId===assessment.quiz.questions[i].id&&assessment.quiz.questions[i].choices.some(w=>w.word===a.choiceWord)))setAnswers(saved)}catch{/* A denied cache never changes server grading. */}return()=>{live.current=false}},[key,assessment.quiz])
+  const question=assessment.quiz.questions[answers.length]
+  async function next(){if(sending.current||!picked.current)return;const result=[...answers,{questionId:question.id,choiceWord:picked.current}];if(result.length<5){try{sessionStorage.setItem(key,JSON.stringify(result))}catch{/* Session-only fallback. */}setAnswers(result);setSelected(null);picked.current=null;play(assessment.quiz.questions[result.length].promptAudio);return}sending.current=true;setBusy(true);setError(false);try{await onSubmit(assessment.id,result);if(!live.current)return;try{sessionStorage.removeItem(key)}catch{/* Server receipt is authoritative. */}setDone(true);stop();play(audio('assessment-done'));router.refresh()}catch{if(live.current)setError(true)}finally{sending.current=false;if(live.current)setBusy(false)}}
+  return <Sheet label={assessment.kind==='placement'?'처음 소리 여행':'레벨 소리 찾기'} onClose={onClose}><div className="play-assessment">{done?<><Heart size={100}/><button className="kids-button" aria-label="소리 여행 홈으로" onClick={onClose}><Home size={46}/></button></>:!begun?<button className="kids-button kids-start" aria-label="평가 소리 듣기 시작" onClick={()=>{stop();setBegun(true);play(question.promptAudio)}}><Play size={65}/></button>:<><div className="kids-progress">{assessment.quiz.questions.map((q,i)=><span key={q.id} data-active={i===answers.length} data-done={i<answers.length}/>)}</div><button className="kids-button" aria-label="평가 소리 다시 듣기" onClick={()=>play(question.promptAudio)}><Ear size={55}/></button><div className="kids-choices">{question.choices.map(word=><button className="kids-answer" key={word.word} aria-label={word.ko} aria-pressed={selected===word.word} disabled={selected!==null||busy} onClick={()=>{if(picked.current!==null)return;picked.current=word.word;setSelected(word.word)}}><KidsFigure word={word} quiz size={145}/></button>)}</div>{selected&&<button className="kids-button kids-next" aria-label={error?'평가 응답 다시 저장':'다음 평가 소리'} disabled={busy} onClick={()=>void next()}><ArrowRight size={44}/></button>}{error&&<span className="kids-sr" role="alert">저장하지 못했어요. 같은 응답을 다시 보내요.</span>}</>}{audioRecovery}</div></Sheet>
+}

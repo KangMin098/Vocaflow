@@ -243,7 +243,7 @@ async function renderOne(
   fs.mkdirSync(path.dirname(outFile), { recursive: true })
 
   const voice = loadVoiceManifest(spec.id)
-  const inputProps = { spec, format, voice, brand: 'VOCAFLOW' }
+  const inputProps = { spec, format, voice, brand: 'everyEn' }
 
   const composition = await selectComposition({ serveUrl, id, inputProps, port })
   await renderMedia({
@@ -344,7 +344,7 @@ async function cmdThumbs(): Promise<number> {
       continue
     }
     const id = `${spec.id}--thumb`
-    const inputProps = { spec, brand: 'VOCAFLOW' }
+    const inputProps = { spec, brand: 'everyEn' }
     try {
       const composition = await selectComposition({ serveUrl, id, inputProps, port })
       await renderStill({

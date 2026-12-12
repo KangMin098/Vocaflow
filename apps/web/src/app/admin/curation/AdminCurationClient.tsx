@@ -203,7 +203,7 @@ export function AdminCurationClient({ catalogs, books, stats }: AdminCurationCli
             {tab === 'wikibooks' && <WikibooksIdTab onPickPreview={handlePickWikibooks} />}
             {tab === 'wikisource' && <WikisourceIdTab onPickPreview={handlePickWikisource} />}
             {tab === 'openstax' && <OpenStaxIdTab onPickPreview={handlePickOpenStax} />}
-            {tab === 'storyweaver' && <StoryWeaverIdTab onPickPreview={handlePickStoryWeaver} />}
+            {tab === 'storyweaver' && <StoryWeaverIdTab onPickPreview={handlePickStoryWeaver} initialId={params.get('sw') ?? ''} />}
           </div>
         )}
         {view !== 'collect' && (

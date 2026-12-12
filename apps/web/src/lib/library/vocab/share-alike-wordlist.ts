@@ -10,7 +10,7 @@ import type { SetAttribution, SetAttributionSummary } from './attributions'
 
 export const CC_BY_SA_4_URL = 'https://creativecommons.org/licenses/by-sa/4.0/'
 export const CC_BY_SA_4_NAME = 'Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)'
-export const SHARE_ALIKE_CHANGES_NOTE = 'Changes: selected and reordered by Vocaflow.'
+export const SHARE_ALIKE_CHANGES_NOTE = 'Changes: selected and reordered by everyEn.'
 
 export function isShareAlike(a: SetAttribution): boolean {
   return a.rightsStatus === 'attribution_required_share_alike' || /BY-SA/i.test(a.license)
@@ -47,7 +47,7 @@ export function buildShareAlikeWordlistCsv(input: {
   }
   lines.push(`# License: ${CC_BY_SA_4_NAME} — ${CC_BY_SA_4_URL}`)
   lines.push(`# ${SHARE_ALIKE_CHANGES_NOTE}`)
-  lines.push('# Meanings, examples and notes independently written by Vocaflow are not part of this list; Vocaflow treats them as separate works not licensed under CC BY-SA.')
+  lines.push('# Meanings, examples and notes independently written by everyEn are not part of this list; everyEn treats them as separate works not licensed under CC BY-SA.')
   if (input.truncated) lines.push(`# Note: truncated to the first ${input.words.length} headwords of the set.`)
   lines.push('word')
   for (const w of input.words) {

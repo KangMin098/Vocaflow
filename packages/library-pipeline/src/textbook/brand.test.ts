@@ -37,7 +37,7 @@ describe('volumeCssVariables — 세 테마 상태를 모두 낸다', () => {
 
 describe('buildColophon — 판권면', () => {
   const base = {
-    title: 'Vocaflow Reading 4',
+    title: 'everyEn Reading 4',
     step: 5,
     schoolBand: '고1',
     vLevel: 5,
@@ -79,7 +79,7 @@ describe('ladderStrip — 뒤표지 시리즈 표시', () => {
 
 describe('SERIES_BRAND', () => {
   it('시리즈 이름은 한 곳에서만 온다', () => {
-    expect(SERIES_BRAND).toBe('Vocaflow Reading')
+    expect(SERIES_BRAND).toBe('everyEn Reading')
   })
 })
 

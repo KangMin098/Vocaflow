@@ -1,0 +1,67 @@
+// apps/web/src/components/kids/useKidsAudio.ts
+'use client'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { voiceSrc } from '@/lib/play-content/voice'
+import { isListenSlow, listenRate } from '@/lib/play-device/listen-speed'
+
+export function useKidsAudio() {
+  const current = useRef<HTMLAudioElement | null>(null)
+  const mounted = useRef(true)
+  const failedSrc = useRef<string | null>(null)
+  // 바로 앞에 들은 소리 — 같은 소리를 다시 누르면 조금 느리게 들려준다.
+  const lastPlayed = useRef<string | null>(null)
+  const retryPending = useRef<Promise<void> | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const [activeSrc, setActiveSrc] = useState<string | null>(null)
+  const stop = useCallback(() => {
+    const audio = current.current
+    current.current = null
+    retryPending.current = null
+    failedSrc.current = null
+    if (audio) { audio.onended = null; audio.onerror = null; audio.pause() }
+    setPlaying(false); setActiveSrc(null); setFailed(false)
+  }, [])
+  useEffect(() => {
+    mounted.current = true
+    const visibility = () => { if (document.visibilityState === 'hidden') stop() }
+    document.addEventListener('visibilitychange', visibility)
+    window.addEventListener('pagehide', stop)
+    return () => { mounted.current = false; document.removeEventListener('visibilitychange', visibility); window.removeEventListener('pagehide', stop); stop() }
+  }, [stop])
+  const play = useCallback(async (src: string) => {
+    if (!mounted.current) return
+    stop()
+    if (document.visibilityState === 'hidden') return
+    let audio: HTMLAudioElement
+    // 원어 음성(voice-g1)이 있으면 그 파일을, 없으면 원래 녹음을 튼다. 화면 비교용 activeSrc 는 원래 경로 그대로.
+    const voiced = voiceSrc(src)
+    try { audio = new Audio(voiced) }
+    catch { failedSrc.current = src; setFailed(true); return }
+    current.current = audio
+    setActiveSrc(src)
+    try { audio.playbackRate = listenRate(src, lastPlayed.current, isListenSlow()) } catch { /* 속도를 못 바꾸는 기기는 보통 속도 */ }
+    lastPlayed.current = src
+    audio.onended = () => { if (current.current === audio) stop() }
+    const fail = () => { if (current.current === audio) { stop(); failedSrc.current = src; setFailed(true) } }
+    // 새 음성 파일이 없거나 깨졌으면 한 번만 원래 녹음으로 돌아간다.
+    audio.onerror = () => { if (voiced !== src && current.current === audio && audio.src.endsWith(voiced)) { audio.src = src; void audio.play().catch(fail) } else fail() }
+    // Call native play before any await: Safari needs the original tap activation.
+    try { await audio.play(); if (current.current === audio) setPlaying(true) }
+    catch { fail() }
+  }, [stop])
+  const retry = useCallback((): Promise<void> => {
+    if (!mounted.current || document.visibilityState === 'hidden') return Promise.resolve()
+    if (retryPending.current) return retryPending.current
+    const src = failedSrc.current
+    if (!src) return Promise.resolve()
+    // Only an explicit retry reuses a failure. A different play() remains free to replace it.
+    const pending = play(src)
+    retryPending.current = pending
+    void pending.finally(() => { if (retryPending.current === pending) retryPending.current = null })
+    return pending
+  }, [play])
+  /** 지금 재생 중인 소리의 위치(초). 따라 읽기 하이라이트에만 쓴다. */
+  const position = useCallback(() => current.current?.currentTime ?? 0, [])
+  return { play, retry, stop, failed, playing, activeSrc, position }
+}

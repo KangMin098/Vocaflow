@@ -84,7 +84,7 @@ export const MENUS: Menu[] = [
     label: '알아보기',
     layout: 'discover',
     cards: [
-      { href: '/video', title: '3분 안에 보는 Vocaflow', body: '영상 보기', image: 'pattern-kaleido-1', illo: 'spot-listening', tone: 'lavender' },
+      { href: '/video', title: '3분 안에 보는 everyEn', body: '영상 보기', image: 'pattern-kaleido-1', illo: 'spot-listening', tone: 'lavender' },
       { href: '/pricing', title: '무료로 시작하고, 필요할 때 넓힙니다', body: '요금제 보기', image: 'pattern-kaleido-2', illo: 'spot-topic-data', tone: 'green' },
       { href: '/teacher', title: '학급으로 쓰기', body: '교사 · 학교 · 기관', illo: 'spot-teacher', tone: 'deep-orange', arrow: 'out' },
     ],

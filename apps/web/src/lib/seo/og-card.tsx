@@ -120,7 +120,7 @@ export function OgCard({ kind, title, subtitle, badges = [], source }: OgCardPro
         >
           V
         </div>
-        <div style={{ display: 'flex', fontSize: 22, fontWeight: 700, color: INK }}>Vocaflow</div>
+        <div style={{ display: 'flex', fontSize: 22, fontWeight: 700, color: INK }}>everyEn</div>
         <div style={{ display: 'flex', fontSize: 20, color: FAINT }}>·</div>
         <div style={{ display: 'flex', fontSize: 20, color: MUTED }}>{kind}</div>
       </div>

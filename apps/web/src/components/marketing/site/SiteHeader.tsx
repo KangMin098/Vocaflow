@@ -87,9 +87,9 @@ export function SiteHeader() {
       </Link>
       <div className="mx-auto flex min-h-[72px] max-w-[1360px] flex-wrap items-center justify-between gap-y-1 px-4 lg:px-10">
         <div className="flex items-center gap-6">
-          <Link href="/" className={`flex min-h-[44px] items-center gap-2 rounded-full ${FOCUS}`} aria-label="Vocaflow 홈">
+          <Link href="/" className={`flex min-h-[44px] items-center gap-2 rounded-full ${FOCUS}`} aria-label="everyEn 홈">
             <LogoMark />
-            <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">vocaflow</span>
+            <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">everyEn</span>
           </Link>
           <span className="hidden lg:inline-flex">
             <NavPill href={CURRICULUM_LINK.href} onEnter={close}>{CURRICULUM_LINK.label}</NavPill>

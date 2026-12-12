@@ -1,0 +1,40 @@
+{
+  "unitId": "garden-trip",
+  "unitRevision": "unit-9bd9d40abc5c7b2a20d79afd",
+  "artifactRevision": "s1-r2",
+  "specSha256": "f6299a22e1c45db36a2cc7b73b259a047236234cfc25ef557a75eb588faa6f11",
+  "htmlSha256": "25b0f00e6218c2c3f6b0d10b451e642631bed3d6a270ca057109a5a155e59612",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/garden-trip-s1-r2.html",
+  "parentGuide": "첫 장은 tree, bird의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 낱말과 그림을 잇고 색칠합니다. 정답 연결: tree–나무, bird–새, sun–해. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "garden-trip",
+    "unitRevision": "unit-9bd9d40abc5c7b2a20d79afd",
+    "artifactRevision": "s1-r2",
+    "title": "정원 산책 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-match",
+    "words": [
+      "tree",
+      "bird",
+      "sun"
+    ],
+    "traceWords": [
+      "tree",
+      "bird"
+    ],
+    "matchWords": [
+      "bird",
+      "sun",
+      "tree"
+    ],
+    "labels": {
+      "tree": "나무",
+      "bird": "새",
+      "sun": "해"
+    },
+    "createPrompts": []
+  },
+  "review": null
+}

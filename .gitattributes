@@ -5,3 +5,9 @@ apps/web/src/test/fixtures/** -text
 # Approved SQL bytes (including CRLF) must match the applied migration exactly.
 supabase/migrations/_pending_csat_map_management.sql -text
 supabase/migrations/20261031111609_csat_map_management.sql -text
+# Reviewed worksheet originals and approved registration SQL are bound to exact bytes.
+apps/web/content/play-worksheets/*.html -text
+scripts/kids/expansion/worksheet-registration.sql -text
+scripts/kids/expansion/worksheet-registration-rollback.sql -text
+# Private story receipts and media are immutable production bytes across checkouts.
+apps/web/content/play-story-assets/** -text

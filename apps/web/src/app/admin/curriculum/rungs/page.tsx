@@ -7,24 +7,29 @@ import { Layers } from 'lucide-react'
 
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
+import { PlayCurriculumSupply } from '@/components/admin/PlayCurriculumSupply'
+import { loadAdminPlayPipeline } from '@/lib/admin/play-pipeline'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { loadCurriculum } from '@/lib/curriculum/load'
 import { canDoIsEmpty } from '@/lib/curriculum/readiness'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export const metadata = { title: '커리큘럼 단계 정의 — Vocaflow Admin' }
+export const metadata = { title: '커리큘럼 단계 정의 — everyEn Admin' }
 export const dynamic = 'force-dynamic'
 
 const fmt = (n: number | null) => (n === null ? '—' : n.toLocaleString('ko-KR'))
 
 export default async function AdminCurriculumRungsPage() {
   await requireAdmin('/admin/curriculum/rungs')
-  const data = await loadCurriculum(createAdminClient())
+  const client = createAdminClient()
+  const [data, play] = await Promise.all([loadCurriculum(client), loadAdminPlayPipeline(client as unknown as SupabaseClient)])
 
   return (
     <>
       <AdminPageHeader icon={Layers} title="단계 정의" description="curriculum_rungs · vocaflow_levels 새 열 — 조회 전용" />
       <AdminScreenHelp screen="curriculum-rungs" className="-mt-3 mb-6" />
+      <PlayCurriculumSupply data={play} />
       <p className="mb-6 rounded-[var(--r-md)] border border-dashed border-[var(--bd)] p-4 font-body text-[13px] text-[var(--t2)]">
         이 화면에는 편집 기능이 없습니다. 고칠 내용은 마이그레이션 SQL 로 올리고 승인 뒤 적용합니다.
       </p>

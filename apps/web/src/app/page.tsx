@@ -43,7 +43,7 @@ import '@/components/marketing/public-reference.css'
 export const metadata: Metadata = {
   // ⚠️ `absolute` — 루트 `title.template`("%s | Vocaflow")을 **거친다.**
   //    그냥 문자열로 두면 "Vocaflow — … | Vocaflow" 로 브랜드가 두 번 나온다.
-  title: { absolute: 'Vocaflow — 내가 아는 비율로 읽기를 설계합니다' },
+  title: { absolute: 'everyEn — 내가 아는 비율로 읽기를 설계합니다' },
   description:
     '글의 난이도가 아니라 "내가 아는 비율"을 잽니다. 이 글이 편하게 읽히기까지 몇 단어가 남았는지 계산해 드려요. 로그인 없이 먼저 재 보세요.',
   alternates: { canonical: '/' },
@@ -166,7 +166,7 @@ export default async function LandingPage() {
               같은 글도 읽는 사람마다 모르는 단어가 다릅니다. 그래서 글의 &lsquo;난이도&rsquo;는 한 숫자로 정해지지 않아요.
             </p>
             <p className="mt-4 break-keep font-serif text-[18px] leading-[1.6] text-[var(--ju)] md:text-[20px]">
-              Vocaflow 는 이 글에서 내가 이미 아는 비율을 재고, 편하게 읽히기까지 남은 단어만 골라 줍니다.
+              everyEn은 이 글에서 내가 이미 아는 비율을 재고, 편하게 읽히기까지 남은 단어만 골라 줍니다.
             </p>
           </div>
         </section>
@@ -177,7 +177,7 @@ export default async function LandingPage() {
           <div className="relative overflow-hidden rounded-[var(--r-2xl)] bg-[var(--ju)] text-[var(--on-ju)] lg:min-h-[800px]">
             <div className="relative z-10 grid gap-12 px-6 pb-[34vw] pt-12 md:px-14 md:pt-14 lg:grid-cols-[1fr_1.1fr] lg:pb-16">
               <div>
-                <p className="font-display text-[14px] font-[700] tracking-[0.04em]">Vocaflow 가 재는 것</p>
+                <p className="font-display text-[14px] font-[700] tracking-[0.04em]">everyEn이 재는 것</p>
                 <h2 className="mt-8 break-keep font-display text-[36px] font-[400] leading-[1.1] tracking-[-0.03em] md:text-[52px]">
                   모르는 단어가 아니라,
                   <br />

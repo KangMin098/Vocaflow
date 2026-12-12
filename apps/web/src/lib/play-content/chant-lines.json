@@ -1,0 +1,1281 @@
+{
+  "schema": "vocaflow/play-read-along@1",
+  "method": "installed_voice_single_pass",
+  "voice": "Microsoft Zira Desktop",
+  "lines": {
+    "/kids/media/chants/sun-moon-star-rain.mp3": {
+      "text": "Sun, sun, sun! Moon, moon, moon! Star, star, star! Rain, rain, rain! Sun, moon, star and rain!",
+      "cues": [
+        0.165,
+        1.563,
+        3.031,
+        5.208,
+        6.497,
+        7.854,
+        9.942,
+        11.375,
+        12.884,
+        15.096,
+        16.467,
+        17.907,
+        20.043,
+        20.945,
+        21.738,
+        22.716,
+        22.964
+      ],
+      "sha256": "d3f113ba49f592da8041241f74a9941bc90af92edabcfa77d8be2b46407d054d"
+    },
+    "/kids/media/chants/book-cup-hat.mp3": {
+      "text": "Book, book, book! Cup, cup, cup! Hat, hat, hat! Book, cup and hat!",
+      "cues": [
+        0.165,
+        1.329,
+        2.556,
+        4.574,
+        5.856,
+        7.137,
+        9.218,
+        10.472,
+        11.733,
+        13.848,
+        14.531,
+        15.33,
+        15.502
+      ],
+      "sha256": "3bb3b7c10d91779b1ea54112ee8aff59749e651f3acb5ca9c2e83493452d7ad3"
+    },
+    "/kids/media/chants/egg-red-blue.mp3": {
+      "text": "Egg, egg, egg! Red, red, red! Blue, blue, blue! Egg, red and blue!",
+      "cues": [
+        0.165,
+        1.253,
+        2.418,
+        4.388,
+        5.56,
+        6.814,
+        8.846,
+        10.093,
+        11.34,
+        13.352,
+        13.959,
+        14.848,
+        15.075
+      ],
+      "sha256": "84b9c466319f6c6ce8f35c0a45eb2e27483ee4d968fbadebf97cc1f8ef0206ab"
+    },
+    "/kids/media/chants/red-blue-yellow-green.mp3": {
+      "text": "Red, red, red! Blue, blue, blue! Yellow, yellow, yellow! Green, green, green! Red, blue, yellow and green!",
+      "cues": [
+        0.165,
+        1.336,
+        2.59,
+        4.622,
+        5.87,
+        7.117,
+        9.129,
+        10.555,
+        11.961,
+        14.152,
+        15.536,
+        16.99,
+        19.154,
+        20.325,
+        21.572,
+        22.151,
+        22.42
+      ],
+      "sha256": "3ff17f46355098917e951f03696b2a70ed3b6bbb9293ba76a116139f64efd70c"
+    },
+    "/kids/media/chants/orange-pink-brown.mp3": {
+      "text": "Orange, orange, orange! Pink, pink, pink! Brown, brown, brown! Orange, pink and brown!",
+      "cues": [
+        0.165,
+        1.715,
+        3.251,
+        5.573,
+        6.896,
+        8.219,
+        10.341,
+        11.781,
+        13.29,
+        15.502,
+        16.57,
+        17.41,
+        17.652
+      ],
+      "sha256": "a2c256aef641b99b4fd6bae5ec2f251a88a7fb09af6d814bee95cb63117bb23d"
+    },
+    "/kids/media/chants/black-white-star.mp3": {
+      "text": "Black, black, black! White, white, white! Star, star, star! Black, white and star!",
+      "cues": [
+        0.165,
+        1.591,
+        3.017,
+        5.236,
+        6.483,
+        7.73,
+        9.852,
+        11.285,
+        12.794,
+        15.006,
+        15.95,
+        16.715,
+        16.928
+      ],
+      "sha256": "931deb52fa7c17659b295ad27fb3e4a100d3ae428456b7850734d1f89c53e320"
+    },
+    "/kids/media/chants/one-two-three-four.mp3": {
+      "text": "One, one, one! Two, two, two! Three, three, three! Four, four, four! One, two, three and four!",
+      "cues": [
+        0.165,
+        1.426,
+        2.686,
+        4.726,
+        5.939,
+        7.151,
+        9.129,
+        10.479,
+        11.83,
+        13.945,
+        15.275,
+        16.612,
+        18.72,
+        19.485,
+        20.215,
+        21.083,
+        21.297
+      ],
+      "sha256": "f0b7bfa4663caec956b2e10de00ebcd200c99a3f5928d451baa5ed02815c2511"
+    },
+    "/kids/media/chants/five-six-seven.mp3": {
+      "text": "Five, five, five! Six, six, six! Seven, seven, seven! Five, six and seven!",
+      "cues": [
+        0.165,
+        1.57,
+        2.969,
+        5.25,
+        6.779,
+        8.302,
+        10.638,
+        12.195,
+        13.738,
+        16.074,
+        16.997,
+        17.975,
+        18.189
+      ],
+      "sha256": "7c2938612a2273767efd1242d6925f198f380dc1a5d24e6d2371aa07db792d3d"
+    },
+    "/kids/media/chants/eight-nine-ten.mp3": {
+      "text": "Eight, eight, eight! Nine, nine, nine! Ten, ten, ten! Eight, nine and ten!",
+      "cues": [
+        0.165,
+        1.281,
+        2.39,
+        4.354,
+        5.725,
+        7.096,
+        9.205,
+        10.486,
+        11.768,
+        13.828,
+        14.462,
+        15.344,
+        15.557
+      ],
+      "sha256": "1425e6ec0b9cfb9625ffbfeace6af75a1ed87e205d5f0745fc212f294bef907d"
+    },
+    "/kids/media/chants/bear-bird-cat-cow.mp3": {
+      "text": "Bear, bear, bear! Bird, bird, bird! Cat, cat, cat! Cow, cow, cow! Bear, bird, cat and cow!",
+      "cues": [
+        0.165,
+        1.398,
+        2.755,
+        4.816,
+        6.014,
+        7.268,
+        9.328,
+        10.603,
+        11.885,
+        14.014,
+        15.192,
+        16.377,
+        18.341,
+        19.106,
+        19.87,
+        20.663,
+        20.876
+      ],
+      "sha256": "638dce2054d3ab921b688a02fa087d92d96b568947d68bfc568770bc054b0dea"
+    },
+    "/kids/media/chants/dog-fish-sun.mp3": {
+      "text": "Dog, dog, dog! Fish, fish, fish! Sun, sun, sun! Dog, fish and sun!",
+      "cues": [
+        0.165,
+        1.426,
+        2.748,
+        4.871,
+        6.283,
+        7.696,
+        9.873,
+        11.272,
+        12.739,
+        14.917,
+        15.695,
+        16.625,
+        16.839
+      ],
+      "sha256": "b2d41a7fe820d750ecee554e375c472145604849017613fa4daba2c67bfaeee2"
+    },
+    "/kids/media/chants/moon-red-blue.mp3": {
+      "text": "Moon, moon, moon! Red, red, red! Blue, blue, blue! Moon, red and blue!",
+      "cues": [
+        0.165,
+        1.453,
+        2.81,
+        4.898,
+        6.069,
+        7.323,
+        9.356,
+        10.603,
+        11.85,
+        13.862,
+        14.655,
+        15.426,
+        15.661
+      ],
+      "sha256": "39efc673774465bb0152d0ad9fb34c56ee40b9f00ae122ab1036a9134f8c49ff"
+    },
+    "/kids/media/chants/bag-bed-box.mp3": {
+      "text": "Bag, bag, bag! Bed, bed, bed! Box, box, box! Bag, bed and box!",
+      "cues": [
+        0.165,
+        1.419,
+        2.735,
+        4.843,
+        5.911,
+        7.117,
+        9.108,
+        10.562,
+        12.064,
+        14.379,
+        15.151,
+        15.874,
+        16.116
+      ],
+      "sha256": "6d4c3ab516c5fc07cf5393247750b3fabb70fe3c1fd4298f39e091107526431b"
+    },
+    "/kids/media/chants/door-book-cup.mp3": {
+      "text": "Door, door, door! Book, book, book! Cup, cup, cup! Door, book and cup!",
+      "cues": [
+        0.165,
+        1.384,
+        2.742,
+        4.809,
+        5.973,
+        7.2,
+        9.218,
+        10.5,
+        11.781,
+        13.862,
+        14.627,
+        15.364,
+        15.578
+      ],
+      "sha256": "f21452e3d31dbb14ee7529d65f6b969fbfa70ebc07b71caea0a86d4e772c5db5"
+    },
+    "/kids/media/chants/moon-red-one.mp3": {
+      "text": "Moon, moon, moon! Red, red, red! One, one, one! Moon, red and one!",
+      "cues": [
+        0.165,
+        1.453,
+        2.81,
+        4.898,
+        6.069,
+        7.323,
+        9.356,
+        10.617,
+        11.878,
+        13.917,
+        15.192,
+        15.537,
+        15.771
+      ],
+      "sha256": "8de43bf9d57b12774c163b653b0d0d0be394c9ed8a828ecfec921b6e0de3a160"
+    },
+    "/kids/media/chants/dog-bag-cup.mp3": {
+      "text": "Dog, dog, dog! Bag, bag, bag! Cup, cup, cup! Dog, bag and cup!",
+      "cues": [
+        0.165,
+        1.426,
+        2.748,
+        4.871,
+        6.125,
+        7.441,
+        9.549,
+        10.831,
+        12.112,
+        14.193,
+        14.971,
+        15.798,
+        16.012
+      ],
+      "sha256": "849cda8cc9adde7b8128e1c04fec9f167ce1b755079d6dfcbf460e00901d0da2"
+    },
+    "/kids/media/chants/hand-foot-ear.mp3": {
+      "text": "Hand, hand, hand! Foot, foot, foot! Ear, ear, ear! Hand, foot and ear!",
+      "cues": [
+        0.165,
+        1.543,
+        2.92,
+        5.098,
+        6.29,
+        7.489,
+        9.535,
+        10.706,
+        11.96,
+        13.959,
+        14.854,
+        15.571,
+        15.757
+      ],
+      "sha256": "46ca770786042b064851a4d4681bb06a4381c3d12cedf9f883ad7383c38611a0"
+    },
+    "/kids/media/chants/eye-head-mouth.mp3": {
+      "text": "Eye, eye, eye! Head, head, head! Mouth, mouth, mouth! Eye, head and mouth!",
+      "cues": [
+        0.165,
+        1.184,
+        2.204,
+        3.989,
+        5.132,
+        6.366,
+        8.378,
+        9.749,
+        11.12,
+        13.318,
+        13.855,
+        14.779,
+        14.965
+      ],
+      "sha256": "d6bb4ba8f8ab7167b8827c352b58ec93a752d3d953e23d620a12110e0c064008"
+    },
+    "/kids/media/chants/mom-dad-brother.mp3": {
+      "text": "Mom, mom, mom! Dad, dad, dad! Brother, brother, brother! Mom, dad and brother!",
+      "cues": [
+        0.165,
+        1.536,
+        2.983,
+        5.132,
+        6.318,
+        7.565,
+        9.597,
+        11.017,
+        12.512,
+        14.682,
+        15.557,
+        16.322,
+        16.563
+      ],
+      "sha256": "00ec6f44009c625c6154ba29509fa055fbbe3c433f3213d3b9d214552ddbfef2"
+    },
+    "/kids/media/chants/sister-baby-family.mp3": {
+      "text": "Sister, sister, sister! Baby, baby, baby! Family, family, family! Sister, baby and family!",
+      "cues": [
+        0.165,
+        1.825,
+        3.548,
+        5.952,
+        7.31,
+        8.701,
+        10.858,
+        12.477,
+        14.096,
+        16.481,
+        17.645,
+        18.554,
+        18.768
+      ],
+      "sha256": "e2ca664046594072da8d4c0d3756cc10dc09b6909db37fcb189188f0b12514be"
+    },
+    "/kids/media/chants/bread-rice-milk.mp3": {
+      "text": "Bread, bread, bread! Rice, rice, rice! Milk, milk, milk! Bread, rice and milk!",
+      "cues": [
+        0.165,
+        1.439,
+        2.714,
+        4.774,
+        6.2,
+        7.627,
+        9.866,
+        11.161,
+        12.456,
+        14.551,
+        15.343,
+        16.287,
+        16.48
+      ],
+      "sha256": "4864c497e26de45042f7774ae115d45f37a74e83bc08cc8760c48c27bb443281"
+    },
+    "/kids/media/chants/water-egg-cake.mp3": {
+      "text": "Water, water, water! Egg, egg, egg! Cake, cake, cake! Water, egg and cake!",
+      "cues": [
+        0.165,
+        1.536,
+        2.99,
+        5.112,
+        6.2,
+        7.365,
+        9.335,
+        10.665,
+        12.002,
+        14.131,
+        14.999,
+        15.688,
+        15.902
+      ],
+      "sha256": "ddb67530d70d3e442c3741a8e2f15b674a3b81a3111449dc3434340bc91e3395"
+    },
+    "/kids/media/chants/run-sit-eat.mp3": {
+      "text": "Run, run, run! Sit, sit, sit! Eat, eat, eat! Run, sit and eat!",
+      "cues": [
+        0.165,
+        1.432,
+        2.7,
+        4.74,
+        6.021,
+        7.289,
+        9.418,
+        10.472,
+        11.526,
+        13.456,
+        14.228,
+        15.02,
+        15.206
+      ],
+      "sha256": "bee34c5ea38bcf194bb6c9677f94e9aefcba4a09104eaecbe06f1de3b18d76e3"
+    },
+    "/kids/media/chants/sleep-up-down.mp3": {
+      "text": "Sleep, sleep, sleep! Up, up, up! Down, down, down! Sleep, up and down!",
+      "cues": [
+        0.165,
+        1.625,
+        3.086,
+        5.332,
+        6.462,
+        7.592,
+        9.514,
+        10.824,
+        12.195,
+        14.345,
+        15.792,
+        16.012,
+        16.281
+      ],
+      "sha256": "ed758d3ca87f39f31a03b9dab135fe13ef278ffb7fa613caf174afad4fa71ed2"
+    },
+    "/kids/media/chants/big-small-tree.mp3": {
+      "text": "Big, big, big! Small, small, small! Tree, tree, tree! Big, small and tree!",
+      "cues": [
+        0.165,
+        1.391,
+        2.68,
+        4.76,
+        6.269,
+        7.771,
+        10.059,
+        11.361,
+        12.663,
+        14.73,
+        15.474,
+        16.522,
+        16.735
+      ],
+      "sha256": "581e9360222721d0f273b3813db7da858f6e3cdc18cfe905a212bf6e05d3fe56"
+    },
+    "/kids/media/chants/mouse-horse-car.mp3": {
+      "text": "Mouse, mouse, mouse! Horse, horse, horse! Car, car, car! Mouse, horse and car!",
+      "cues": [
+        0.165,
+        1.598,
+        3.038,
+        5.284,
+        6.731,
+        8.178,
+        10.472,
+        11.795,
+        13.194,
+        15.295,
+        16.246,
+        17.211,
+        17.417
+      ],
+      "sha256": "fb0368d9333c3a41440fe939b44b6617191a6535656856efec3897ee23c507be"
+    },
+    "/kids/media/chants/hand-mom-bread.mp3": {
+      "text": "Hand, hand, hand! Mom, mom, mom! Bread, bread, bread! Hand, mom and bread!",
+      "cues": [
+        0.165,
+        1.543,
+        2.92,
+        5.098,
+        6.469,
+        7.916,
+        10.066,
+        11.34,
+        12.615,
+        14.675,
+        15.571,
+        16.453,
+        16.687
+      ],
+      "sha256": "daebdf7c96b2909bdecd5b0c7531d217f2ce43529557f278da650877f3bb93b3"
+    },
+    "/kids/media/chants/run-big-small.mp3": {
+      "text": "Run, run, run! Big, big, big! Small, small, small! Run, big and small!",
+      "cues": [
+        0.165,
+        1.432,
+        2.7,
+        4.74,
+        5.966,
+        7.255,
+        9.336,
+        10.844,
+        12.346,
+        14.634,
+        15.888,
+        16.267,
+        16.467
+      ],
+      "sha256": "e6d41dcafc65288903477786fffb444eda3beafdbacf0bce4e71354844f6e10c"
+    },
+    "/kids/media/chants/hat-shoe-bag.mp3": {
+      "text": "Hat, hat, hat! Shoe, shoe, shoe! Bag, bag, bag! Hat, shoe and bag!",
+      "cues": [
+        0.165,
+        1.419,
+        2.68,
+        4.795,
+        6.049,
+        7.303,
+        9.315,
+        10.569,
+        11.885,
+        13.993,
+        14.772,
+        15.537,
+        15.764
+      ],
+      "sha256": "7585587057a1cf247b0e731911fc995022e53c112d2be563fceb767c787b52ca"
+    },
+    "/kids/media/chants/hair-head-foot.mp3": {
+      "text": "Hair, hair, hair! Head, head, head! Foot, foot, foot! Hair, head and foot!",
+      "cues": [
+        0.165,
+        1.46,
+        2.838,
+        4.919,
+        6.063,
+        7.296,
+        9.308,
+        10.5,
+        11.699,
+        13.745,
+        14.593,
+        15.35,
+        15.564
+      ],
+      "sha256": "db03ac136963da0433d4d03485974b19c6ae039d1bff20df731ec45300547a2b"
+    },
+    "/kids/media/chants/horse-mouse-cat.mp3": {
+      "text": "Horse, horse, horse! Mouse, mouse, mouse! Cat, cat, cat! Horse, mouse and cat!",
+      "cues": [
+        0.165,
+        1.612,
+        3.058,
+        5.353,
+        6.786,
+        8.226,
+        10.472,
+        11.747,
+        13.028,
+        15.157,
+        16.122,
+        17.08,
+        17.293
+      ],
+      "sha256": "150fe0400cc15fc8fbe33f0b4f95715019ee7ea9ca98919235b8bf69369bd911"
+    },
+    "/kids/media/chants/dog-cow-bird.mp3": {
+      "text": "Dog, dog, dog! Cow, cow, cow! Bird, bird, bird! Dog, cow and bird!",
+      "cues": [
+        0.165,
+        1.426,
+        2.748,
+        4.871,
+        6.049,
+        7.234,
+        9.198,
+        10.396,
+        11.65,
+        13.711,
+        14.489,
+        15.192,
+        15.426
+      ],
+      "sha256": "efb8b577e659f5311503465a418bd1c3e8961d49ef78d2fa42dbc4476a1b9c30"
+    },
+    "/kids/media/chants/hot-cold-sun.mp3": {
+      "text": "Hot, hot, hot! Cold, cold, cold! Sun, sun, sun! Hot, cold and sun!",
+      "cues": [
+        0.165,
+        1.419,
+        2.68,
+        4.795,
+        6.104,
+        7.413,
+        9.57,
+        10.968,
+        12.436,
+        14.613,
+        15.874,
+        16.418,
+        16.653
+      ],
+      "sha256": "fe606358f85607bad54e65b1edfcdbc61bfcb30e06da9f1948f3850642bfee0a"
+    },
+    "/kids/media/chants/rain-milk-water.mp3": {
+      "text": "Rain, rain, rain! Milk, milk, milk! Water, water, water! Rain, milk and water!",
+      "cues": [
+        0.165,
+        1.536,
+        2.976,
+        5.112,
+        6.407,
+        7.702,
+        9.797,
+        11.168,
+        12.622,
+        14.744,
+        15.619,
+        16.432,
+        16.645
+      ],
+      "sha256": "7dbb0e0a7fdc1aefdc5755a2006d1cdb21820d47dbc4a2a1dde88aa8cec373cf"
+    },
+    "/kids/media/chants/happy-sad-family.mp3": {
+      "text": "Happy, happy, happy! Sad, sad, sad! Family, family, family! Happy, sad and family!",
+      "cues": [
+        0.165,
+        1.549,
+        2.941,
+        5.125,
+        6.504,
+        7.868,
+        10.018,
+        11.637,
+        13.256,
+        15.64,
+        16.542,
+        17.424,
+        17.638
+      ],
+      "sha256": "6026ba53ff9e5e7806b6dfdb204d1cf8bb2c39e022da70cc8dfeda60256e7fbb"
+    },
+    "/kids/media/chants/baby-mom-dad.mp3": {
+      "text": "Baby, baby, baby! Mom, mom, mom! Dad, dad, dad! Baby, mom and dad!",
+      "cues": [
+        0.165,
+        1.522,
+        2.914,
+        5.07,
+        6.442,
+        7.889,
+        10.038,
+        11.224,
+        12.471,
+        14.503,
+        15.385,
+        16.267,
+        16.501
+      ],
+      "sha256": "3c849cc9f35af6490022764017ed9cf0fea76ac8c3f1c7504b2ad689037ac8b5"
+    },
+    "/kids/media/chants/tree-bird-yellow.mp3": {
+      "text": "Tree, tree, tree! Bird, bird, bird! Yellow, yellow, yellow! Tree, bird and yellow!",
+      "cues": [
+        0.165,
+        1.467,
+        2.769,
+        4.836,
+        6.035,
+        7.289,
+        9.349,
+        10.775,
+        12.181,
+        14.372,
+        15.192,
+        15.963,
+        16.177
+      ],
+      "sha256": "e40c214465d1d23b3e2cd1d83fa0ad565b003807be1582981e81f7b92c1a0c43"
+    },
+    "/kids/media/chants/sun-rain-car.mp3": {
+      "text": "Sun, sun, sun! Rain, rain, rain! Car, car, car! Sun, rain and car!",
+      "cues": [
+        0.165,
+        1.563,
+        3.031,
+        5.208,
+        6.579,
+        8.019,
+        10.155,
+        11.478,
+        12.877,
+        14.978,
+        15.881,
+        16.756,
+        16.97
+      ],
+      "sha256": "d1ee1d818d0a9919f3f31bebd5365c35cc15702e20e909452bb5537905c8e666"
+    },
+    "/kids/media/chants/hat-shoe-horse.mp3": {
+      "text": "Hat, hat, hat! Shoe, shoe, shoe! Horse, horse, horse! Hat, shoe and horse!",
+      "cues": [
+        0.165,
+        1.419,
+        2.68,
+        4.795,
+        6.049,
+        7.303,
+        9.315,
+        10.762,
+        12.209,
+        14.503,
+        15.282,
+        16.046,
+        16.219
+      ],
+      "sha256": "ba3fdc9c335e2ac6767139f30cb276bdaf10976194eaf2dd7d7de11b6bc00958"
+    },
+    "/kids/media/chants/cold-happy-tree.mp3": {
+      "text": "Cold, cold, cold! Happy, happy, happy! Tree, tree, tree! Cold, happy and tree!",
+      "cues": [
+        0.165,
+        1.474,
+        2.783,
+        4.939,
+        6.324,
+        7.716,
+        9.9,
+        11.202,
+        12.505,
+        14.572,
+        15.881,
+        16.535,
+        16.769
+      ],
+      "sha256": "71d08aaee79ef24de6968c5bffe81583208923df42fd58cfc780e3589c83741c"
+    },
+    "/kids/media/chants/hand-arm-box.mp3": {
+      "text": "Hand, hand, hand! Arm, arm, arm! Box, box, box! Hand, arm and box!",
+      "cues": [
+        0.165,
+        1.543,
+        2.92,
+        5.098,
+        6.407,
+        7.785,
+        9.845,
+        11.299,
+        12.801,
+        15.116,
+        16.012,
+        16.811,
+        17.038
+      ],
+      "sha256": "76e3dd3ed00a1230185938ffaeb7405f4427c6c809beff73bae459c9709b65e8"
+    },
+    "/kids/media/chants/book-cup-door.mp3": {
+      "text": "Book, book, book! Cup, cup, cup! Door, door, door! Book, cup and door!",
+      "cues": [
+        0.165,
+        1.329,
+        2.556,
+        4.574,
+        5.856,
+        7.137,
+        9.218,
+        10.438,
+        11.795,
+        13.862,
+        14.544,
+        15.344,
+        15.578
+      ],
+      "sha256": "d423cc8bf6848b9d8e06637e00588c7430163429cec114ee1e51fe4f3bb4e798"
+    },
+    "/kids/media/chants/foot-leg-run.mp3": {
+      "text": "Foot, foot, foot! Leg, leg, leg! Run, run, run! Foot, leg and run!",
+      "cues": [
+        0.165,
+        1.357,
+        2.556,
+        4.602,
+        5.808,
+        7.096,
+        9.184,
+        10.452,
+        11.719,
+        13.759,
+        14.468,
+        15.282,
+        15.529
+      ],
+      "sha256": "138f0117ee30abb549e1d260f8bf267038b773954b8acbf1de686cd4b8ae1204"
+    },
+    "/kids/media/chants/sit-up-down.mp3": {
+      "text": "Sit, sit, sit! Up, up, up! Down, down, down! Sit, up and down!",
+      "cues": [
+        0.165,
+        1.446,
+        2.714,
+        4.843,
+        5.973,
+        7.103,
+        9.025,
+        10.334,
+        11.706,
+        13.855,
+        15.137,
+        15.357,
+        15.626
+      ],
+      "sha256": "19de4f15e00dad5af770a544c8af6c6482d60e06c2a2e291efd614f4ddf7dc74"
+    },
+    "/kids/media/chants/eye-ear-mouth.mp3": {
+      "text": "Eye, eye, eye! Ear, ear, ear! Mouth, mouth, mouth! Eye, ear and mouth!",
+      "cues": [
+        0.165,
+        1.184,
+        2.204,
+        3.989,
+        5.16,
+        6.414,
+        8.412,
+        9.783,
+        11.154,
+        13.352,
+        13.89,
+        14.606,
+        14.799
+      ],
+      "sha256": "3495ed6dc57b6ec5bfff967d87a33b8e588143ce99e355a6df13bf4dc2706988"
+    },
+    "/kids/media/chants/head-hair-hand.mp3": {
+      "text": "Head, head, head! Hair, hair, hair! Hand, hand, hand! Head, hair and hand!",
+      "cues": [
+        0.165,
+        1.308,
+        2.542,
+        4.554,
+        5.849,
+        7.227,
+        9.308,
+        10.686,
+        12.064,
+        14.241,
+        14.902,
+        15.75,
+        15.922
+      ],
+      "sha256": "964c6cb1f8b6d615b751a1c3a889cd92d0517fa7b04796fa715bfe6aaeec0790"
+    },
+    "/kids/media/chants/sun-moon-star.mp3": {
+      "text": "Sun, sun, sun! Moon, moon, moon! Star, star, star! Sun, moon and star!",
+      "cues": [
+        0.165,
+        1.563,
+        3.031,
+        5.208,
+        6.497,
+        7.854,
+        9.942,
+        11.375,
+        12.884,
+        15.096,
+        15.998,
+        16.791,
+        17.004
+      ],
+      "sha256": "1c20ddf3cb80973adc306c0765abde8db6dc9bb63ab166bfd2909eed4dd02ada"
+    },
+    "/kids/media/chants/sleep-bed-baby.mp3": {
+      "text": "Sleep, sleep, sleep! Bed, bed, bed! Baby, baby, baby! Sleep, bed and baby!",
+      "cues": [
+        0.165,
+        1.625,
+        3.086,
+        5.332,
+        6.4,
+        7.606,
+        9.597,
+        10.955,
+        12.347,
+        14.503,
+        15.964,
+        16.453,
+        16.715
+      ],
+      "sha256": "a3fd3bd2b08058aa0f82dd77d1a2cc447ac3502e60bd0415ec0e8e6d8276bbb5"
+    },
+    "/kids/media/chants/cake-bread-milk.mp3": {
+      "text": "Cake, cake, cake! Bread, bread, bread! Milk, milk, milk! Cake, bread and milk!",
+      "cues": [
+        0.165,
+        1.494,
+        2.831,
+        4.96,
+        6.235,
+        7.51,
+        9.57,
+        10.865,
+        12.16,
+        14.255,
+        15.102,
+        15.901,
+        16.087
+      ],
+      "sha256": "9ce8e714752af11c1bfb2b59315c92798f5dadfc2234fb3ad85bf357fa94307f"
+    },
+    "/kids/media/chants/water-egg-happy.mp3": {
+      "text": "Water, water, water! Egg, egg, egg! Happy, happy, happy! Water, egg and happy!",
+      "cues": [
+        0.165,
+        1.536,
+        2.99,
+        5.112,
+        6.2,
+        7.365,
+        9.335,
+        10.72,
+        12.112,
+        14.296,
+        15.164,
+        15.853,
+        16.026
+      ],
+      "sha256": "2b94629b9315c78e9e36f5950e1ef3b4b165aa706336bb9adb379cb046aae3a2"
+    },
+    "/kids/media/chants/arm-leg-eye.mp3": {
+      "text": "Arm, arm, arm! Leg, leg, leg! Eye, eye, eye! Arm, leg and eye!",
+      "cues": [
+        0.165,
+        1.474,
+        2.852,
+        4.912,
+        6.118,
+        7.406,
+        9.494,
+        10.514,
+        11.533,
+        13.318,
+        14.131,
+        14.937,
+        15.102
+      ],
+      "sha256": "35e11559d6d683dc88b158497a3470164971d3eb266a11f66b28049b1a00a574"
+    },
+    "/kids/media/chants/moon-cake-happy.mp3": {
+      "text": "Moon, moon, moon! Cake, cake, cake! Happy, happy, happy! Moon, cake and happy!",
+      "cues": [
+        0.165,
+        1.453,
+        2.81,
+        4.898,
+        6.228,
+        7.565,
+        9.694,
+        11.079,
+        12.47,
+        14.654,
+        15.447,
+        16.287,
+        16.46
+      ],
+      "sha256": "884a210682b49dd23cfe080d9f478e99e4cdcffadb2dabfa8a2116e0f90c7d36"
+    },
+    "/kids/media/chants/red-blue-green.mp3": {
+      "text": "Red, red, red! Blue, blue, blue! Green, green, green! Red, blue and green!",
+      "cues": [
+        0.165,
+        1.336,
+        2.59,
+        4.622,
+        5.87,
+        7.117,
+        9.129,
+        10.514,
+        11.967,
+        14.131,
+        14.82,
+        15.585,
+        15.833
+      ],
+      "sha256": "662f9503e4a3bb14d2ebeca9637a13d385131283e6f4ef8e9cd0e879bb288aac"
+    },
+    "/kids/media/chants/yellow-bed-box.mp3": {
+      "text": "Yellow, yellow, yellow! Bed, bed, bed! Box, box, box! Yellow, bed and box!",
+      "cues": [
+        0.165,
+        1.591,
+        2.996,
+        5.188,
+        6.256,
+        7.461,
+        9.453,
+        10.906,
+        12.408,
+        14.724,
+        16.108,
+        16.598,
+        16.86
+      ],
+      "sha256": "ae6508c713d96a55fee8f6c0b7fc5477c61d340edf8a39804296ad320327c603"
+    },
+    "/kids/media/chants/one-two-three.mp3": {
+      "text": "One, one, one! Two, two, two! Three, three, three! One, two and three!",
+      "cues": [
+        0.165,
+        1.426,
+        2.686,
+        4.726,
+        5.939,
+        7.151,
+        9.129,
+        10.479,
+        11.83,
+        13.945,
+        14.71,
+        15.44,
+        15.654
+      ],
+      "sha256": "0d4f7e533ce3dcda0475a995fca9d7110cfbb58701671fd321953317bf67cf3b"
+    },
+    "/kids/media/chants/four-cup-bread.mp3": {
+      "text": "Four, four, four! Cup, cup, cup! Bread, bread, bread! Four, cup and bread!",
+      "cues": [
+        0.165,
+        1.494,
+        2.831,
+        4.94,
+        6.221,
+        7.503,
+        9.583,
+        10.858,
+        12.133,
+        14.193,
+        15.543,
+        15.984,
+        16.239
+      ],
+      "sha256": "1e2a33b397f692ea190cb7d9ec3606c9cb6d3f78131396d0989b957829d08489"
+    },
+    "/kids/media/chants/family-mom-dad.mp3": {
+      "text": "Family, family, family! Mom, mom, mom! Dad, dad, dad! Family, mom and dad!",
+      "cues": [
+        0.165,
+        1.784,
+        3.403,
+        5.787,
+        7.158,
+        8.605,
+        10.755,
+        11.94,
+        13.187,
+        15.22,
+        16.302,
+        17.184,
+        17.418
+      ],
+      "sha256": "bf9816e01570a84c757ed8b05d24cb2e4b95e8dcb447397316d4099f93e240e2"
+    },
+    "/kids/media/chants/baby-car-tree.mp3": {
+      "text": "Baby, baby, baby! Car, car, car! Tree, tree, tree! Baby, car and tree!",
+      "cues": [
+        0.165,
+        1.522,
+        2.914,
+        5.07,
+        6.393,
+        7.792,
+        9.894,
+        11.196,
+        12.498,
+        14.565,
+        15.447,
+        16.301,
+        16.508
+      ],
+      "sha256": "1d2cceff3ad59d986492aaa1bd7cf3245818d051bd8f659c63ce92b128e7a444"
+    },
+    "/kids/media/chants/bear-bird-horse.mp3": {
+      "text": "Bear, bear, bear! Bird, bird, bird! Horse, horse, horse! Bear, bird and horse!",
+      "cues": [
+        0.165,
+        1.398,
+        2.755,
+        4.816,
+        6.014,
+        7.268,
+        9.328,
+        10.775,
+        12.222,
+        14.517,
+        15.282,
+        16.053,
+        16.225
+      ],
+      "sha256": "c3a23450757721e65b055227991e0c1eec805112ca3411d3d6cffc8fff6d4a61"
+    },
+    "/kids/media/chants/mouse-fish-cow.mp3": {
+      "text": "Mouse, mouse, mouse! Fish, fish, fish! Cow, cow, cow! Mouse, fish and cow!",
+      "cues": [
+        0.165,
+        1.598,
+        3.038,
+        5.284,
+        6.696,
+        8.109,
+        10.286,
+        11.465,
+        12.65,
+        14.613,
+        15.564,
+        16.508,
+        16.715
+      ],
+      "sha256": "3e2e9b0112319218c61d54a0075f6cbad47df9c7fb9212cdf135d1e501dbddaf"
+    },
+    "/kids/media/chants/up-down-big.mp3": {
+      "text": "Up, up, up! Down, down, down! Big, big, big! Up, down and big!",
+      "cues": [
+        0.165,
+        1.295,
+        2.424,
+        4.347,
+        5.656,
+        7.027,
+        9.177,
+        10.403,
+        11.692,
+        13.773,
+        14.42,
+        15.289,
+        15.53
+      ],
+      "sha256": "47a152d635fe93edc126ff0357e23255e70c5bb84e8a527854f154ac5671a259"
+    },
+    "/kids/media/chants/small-hot-cold.mp3": {
+      "text": "Small, small, small! Hot, hot, hot! Cold, cold, cold! Small, hot and cold!",
+      "cues": [
+        0.165,
+        1.674,
+        3.176,
+        5.463,
+        6.717,
+        7.978,
+        10.093,
+        11.402,
+        12.711,
+        14.868,
+        16.405,
+        16.839,
+        17.073
+      ],
+      "sha256": "93badc2b4a173c5f7beb52a3cb1c080907d015b43a54604137fcfec665009125"
+    },
+    "/kids/media/chants/red-two-family.mp3": {
+      "text": "Red, red, red! Two, two, two! Family, family, family! Red, two and family!",
+      "cues": [
+        0.165,
+        1.336,
+        2.59,
+        4.622,
+        5.835,
+        7.048,
+        9.025,
+        10.645,
+        12.264,
+        14.648,
+        15.819,
+        16.164,
+        16.405
+      ],
+      "sha256": "ab7f1b5d920dc02adfb92c210acdaee2ced878532c79f946e3a78457b9734c82"
+    },
+    "/kids/media/chants/horse-cold-happy.mp3": {
+      "text": "Horse, horse, horse! Cold, cold, cold! Happy, happy, happy! Horse, cold and happy!",
+      "cues": [
+        0.165,
+        1.612,
+        3.058,
+        5.353,
+        6.662,
+        7.971,
+        10.128,
+        11.512,
+        12.904,
+        15.088,
+        16.053,
+        16.88,
+        17.052
+      ],
+      "sha256": "c3df6e96b6d6a5027fff3e54009a80a6d432d9358b896b1f1b18d2efcaa2dd7d"
+    },
+    "/kids/media/chants/orange-pink-brown-black.mp3": {
+      "text": "Orange, orange, orange! Pink, pink, pink! Brown, brown, brown! Black, black, black! Orange, pink, brown and black!",
+      "cues": [
+        0.165,
+        1.715,
+        3.251,
+        5.573,
+        6.896,
+        8.219,
+        10.341,
+        11.781,
+        13.29,
+        15.502,
+        16.928,
+        18.354,
+        20.573,
+        22.123,
+        23.446,
+        23.997,
+        24.259
+      ],
+      "sha256": "0d0cd8588d93459070fd9ea6a6e49251854a828a6ca70b7355c6683f53c56126"
+    },
+    "/kids/media/chants/white-star-dog.mp3": {
+      "text": "White, white, white! Star, star, star! Dog, dog, dog! White, star and dog!",
+      "cues": [
+        0.165,
+        1.412,
+        2.659,
+        4.781,
+        6.214,
+        7.723,
+        9.935,
+        11.196,
+        12.519,
+        14.641,
+        15.406,
+        16.384,
+        16.618
+      ],
+      "sha256": "eb1a66f41cf98472b9df48646c292cff4d72f29c84598365b76ebbdafdc109b1"
+    }
+  }
+}

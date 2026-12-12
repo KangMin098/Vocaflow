@@ -8,6 +8,7 @@
 //   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs enrich  [popularity|export|import] [--commit]
 //   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs rights  [--commit]
 //   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs dedupe  [--commit]
+//   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs sw-sync [--max-pages N] [--commit]   (StoryWeaver 분류·레벨·한국어 판 · 주 1회)
 //   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs report
 //
 // 기본 dry-run, --commit 일 때만 쓴다. 모든 단계는 재실행 안전(같은 입력이면 변경 0).
@@ -25,7 +26,7 @@ if (fs.existsSync(envPath)) {
 }
 
 const DEV_PROJECT_REF = 'jajenrevcbmrpaliomxv'
-const CMDS = ['harvest', 'load', 'enrich', 'rights', 'dedupe', 'report']
+const CMDS = ['harvest', 'load', 'enrich', 'rights', 'dedupe', 'report', 'sw-sync']
 
 const cmd = process.argv[2]
 if (!CMDS.includes(cmd)) {

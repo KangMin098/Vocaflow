@@ -1,0 +1,40 @@
+{
+  "unitId": "family-trip",
+  "unitRevision": "unit-05228a901ea483a29f196876",
+  "artifactRevision": "s1-r2",
+  "specSha256": "57f94c3b33b1e130a813384bc1aeabbaad176821ae01f9873af0fb2fa6542eb3",
+  "htmlSha256": "e67be14e3b38d1dc42012d5d602fdcc84a830435437104b358d8b9e7a99016bb",
+  "pages": 2,
+  "htmlPath": "/worksheets/everyen-play/family-trip-s1-r2.html",
+  "parentGuide": "첫 장은 family, mom의 뜻을 보호자와 말해 보고 점선을 따라 씁니다. 둘째 장은 보호자가 각 낱말과 안내를 읽어 주고 아이가 자기 그림을 그리거나 색칠합니다. 뜻: family–가족, mom–엄마, dad–아빠. 안내: 함께 나들이하고 싶은 실제나 상상 속 사람을 그려요. / 엄마라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요. / 아빠라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요. 정해진 정답이나 그림 평가는 없습니다. 철자·뜻은 함께 이야기하며 돕고 완성도나 속도로 평가하지 않습니다. 따라 쓰기·그리기·색칠·인쇄는 노출 활동이며 숙달 점수로 저장하지 않습니다.",
+  "spec": {
+    "schemaVersion": 2,
+    "unitId": "family-trip",
+    "unitRevision": "unit-05228a901ea483a29f196876",
+    "artifactRevision": "s1-r2",
+    "title": "가족 나들이 · 손으로 놀아요",
+    "vLevel": 0,
+    "mode": "trace-create",
+    "words": [
+      "family",
+      "mom",
+      "dad"
+    ],
+    "traceWords": [
+      "family",
+      "mom"
+    ],
+    "matchWords": [],
+    "labels": {
+      "family": "가족",
+      "mom": "엄마",
+      "dad": "아빠"
+    },
+    "createPrompts": [
+      "함께 나들이하고 싶은 실제나 상상 속 사람을 그려요.",
+      "엄마라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요.",
+      "아빠라는 낱말을 말하고 함께 가고 싶은 곳을 그려요. 특정 사람을 그리지 않아도 좋아요."
+    ]
+  },
+  "review": null
+}

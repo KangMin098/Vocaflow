@@ -1,0 +1,277 @@
+/* apps/web/src/components/kids/kids-tablet.css */
+/* Tablet world skin: scene art, physical controls and one visible activity. */
+.kids-root { --kids-ink:#173c52; --p:#17667a; --t1:#173c52; --t2:#406274; --bg:#fffaf0; --bg2:#edf6f1; background:#b8e9e5; }
+.kids-root h1, .kids-root h2, .kids-root h3 { font-family:inherit; color:var(--kids-ink); }
+.kids-character { filter:drop-shadow(0 8px 5px #173c5218); }
+.kids-world { width:min(100%,1440px); }
+.kids-button { min-width:76px; min-height:76px; padding:14px; border:3px solid #fffdf1; border-radius:26px; background:#fffdf1; box-shadow:0 7px 0 #255e6b38,0 9px 15px #255e6b12; }
+.kids-button:active { box-shadow:0 3px 0 #255e6b38; }
+.kids-home { height:100svh; min-height:0; max-height:none; background:radial-gradient(ellipse at 50% 10%,#e0faf2 0,#a5e4e3 75%); }
+.kids-home-header { flex:none; min-height:96px; padding:15px 30px 5px; }
+.kids-brand { font-size:20px; font-weight:800; color:#286566; }
+.kids-brand b { color:#d56846; }
+.kids-profile { border-radius:50%; background:#ffdf87; border-color:#fff6cd; }
+.kids-avatar { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; }
+.kids-avatar[data-avatar=seed] { color:#44794d; background:#fff1bb; }
+.kids-avatar[data-avatar=shell] { color:#bc654e; background:#ffe3ce; }
+.kids-avatar[data-avatar=leaf] { color:#2f7861; background:#daf0cd; }
+.kids-avatar svg { width:36px; height:36px; }
+.kids-island { flex:none; width:min(1060px,calc(100vw - 32px),calc((100svh - 200px) * 1.5)); aspect-ratio:3/2; min-height:0; margin:auto; background:transparent; border-radius:42%; }
+.kids-island-art { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; -webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); -webkit-mask-composite:source-in; mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); mask-composite:intersect; }
+.kids-island-ground, .kids-island-path, .kids-map-flower, .kids-island-tree, .kids-cloud { display:none; }
+.kids-journey { position:absolute; inset:0; margin:0; padding:0; list-style:none; }
+.kids-journey-stop { position:absolute; left:var(--node-x); top:var(--node-y); transform:translate(-50%,-50%); }
+.kids-journey-node { width:clamp(64px,7vw,88px); height:clamp(64px,7vw,88px); min-width:64px; min-height:64px; display:grid; place-items:center; border:4px solid #fff7d8; border-radius:50%; color:#37684e; background:#f9eed0; box-shadow:0 6px 0 #93693050,0 9px 12px #273c4220; }
+.kids-journey-node > svg { width:36px; height:36px; }
+.kids-journey-stop[data-state=current] .kids-journey-node { background:#ffd15d; border-color:white; box-shadow:0 0 0 7px #fff6cb80,0 7px 0 #c08a31; }
+.kids-journey-stop[data-state=done] .kids-journey-node { background:#4d9e7c; color:white; border-color:#d7f4b5; }
+.kids-journey-stop[data-state=upcoming] .kids-journey-node { color:#718174; background:#f3ecd6; }
+.kids-moru-home { width:clamp(125px,19vw,220px); left:20%; bottom:11%; transform:rotate(-4deg); pointer-events:none; }
+.kids-home-ear { position:absolute; left:-45%; bottom:8%; pointer-events:auto; width:76px; height:76px; border-radius:50%; background:#fff6d2; }
+.kids-journey-check { position:absolute; bottom:-7px; right:-7px; display:grid; place-items:center; width:30px; height:30px; border:3px solid white; border-radius:50%; background:#568f65; color:white; }
+.kids-journey-node > .kids-journey-check { width:30px; height:30px; padding:4px; }
+.kids-hold-exit[data-holding=true] { background:#ffd15d; box-shadow:0 0 0 7px #ffe9b1; }
+.kids-start-wrap { left:57%; top:73%; }
+.kids-start { width:clamp(138px,16vw,186px); height:clamp(138px,16vw,186px); border-radius:50%; border:6px solid #fff4c3; background:#ffcf54; box-shadow:0 10px 0 #c58935,0 16px 18px #1f62572b; color:#225f68; }
+.kids-start svg { width:54%; height:54%; }
+.kids-start-wrap h1 { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.kids-reward-stars { display:flex; align-items:center; justify-content:center; gap:7px; }
+.kids-reward-stars svg { width:30px; height:30px; fill:#f0f1d8; stroke:#798f80; stroke-width:2; }
+.kids-reward-stars[data-earned="3"] svg { fill:#ffd15d; stroke:#9d692d; }
+.kids-home-header .kids-reward-stars { padding:13px 20px; background:#fff9df; border:3px solid white; border-radius:50px; box-shadow:0 5px 0 #225f6820; }
+.kids-home-footer { flex:none; min-height:108px; gap:24px; padding:8px 24px 20px; }
+.kids-home-nav { display:flex; align-items:center; justify-content:center; gap:24px; }
+.kids-home-nav .kids-button { width:112px; height:82px; border-radius:28px; border-width:4px; }
+.kids-home-nav .kids-button:nth-child(1) { background:#b9df84; border-color:#e6f7c4; }
+.kids-home-nav .kids-button:nth-child(2) { background:#ffc393; border-color:#ffe5c7; }
+.kids-home-nav .kids-button:nth-child(3) { background:#b7dfee; border-color:#e3f5fb; }
+.kids-home-nav svg { width:40px; height:40px; }
+.kids-small-note { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+.kids-course { height:100svh; min-height:0; max-height:none; background:radial-gradient(ellipse at top,#fffdf6,#f4ead3); }
+.kids-course-header { flex:none; grid-template-columns:76px 1fr 76px; padding:18px 26px 10px; }
+.kids-course-header > .kids-button { background:#c6e4e4; }
+.kids-progress { gap:20px; }
+.kids-progress span { width:28px; height:28px; }
+.kids-progress span[data-active=true] { width:44px; height:44px; border:5px solid white; background:#ffd15d; box-shadow:0 0 0 3px #d5a239; }
+.kids-progress span[data-done=true] { background:#6eac83; border-color:#54936c; color:white; }
+.kids-activity-stage { padding:12px 32px 125px; }
+.kids-choice-scene, .kids-trace-scene, .kids-repeat-scene, .kids-book-scene { justify-content:center; gap:16px; }
+.kids-activity-board { max-width:960px; min-height:0; }
+.kids-choice-orbit { display:flex; flex-direction:column; align-items:center; gap:24px; }
+.kids-prompt, .kids-picture { align-items:center; justify-content:center; gap:16px; padding:8px 20px; min-width:84px; min-height:84px; border-radius:32px; background:#fffdf2; box-shadow:0 5px 0 #c6d8d0; }
+.kids-prompt > svg:first-child { width:72px; height:72px; }
+.kids-answer { width:clamp(150px,21vw,228px); height:clamp(150px,21vw,228px); padding:14px; border:4px solid #fff9e9; border-radius:38px; background:#f3cba3; box-shadow:0 9px 0 #c58e5c,0 15px 18px #9d775220; transition:opacity var(--dur-fast,120ms),transform var(--dur-fast,120ms); }
+.kids-answer:nth-child(2n) { background:#a5d8d5; box-shadow:0 9px 0 #71aaa9,0 15px 18px #427b7b20; }
+.kids-card-art { display:grid; place-items:center; width:100%; height:100%; border-radius:26px; background:#fffdf2; box-shadow:inset 0 -5px 0 #eae3d2; }
+.kids-card-art svg, .kids-answer > svg { width:80%; height:80%; }
+.kids-letter { font-size:clamp(76px,9vw,112px); line-height:1; font-weight:800; }
+.kids-answer[data-choice-state=retry] { opacity:.62; transform:scale(.96); }
+.kids-answer.kids-hint, .kids-answer[data-choice-state=hint] { border-style:dashed; border-color:#237e9b; box-shadow:0 0 0 7px #cceaf3,0 9px 0 #71aaa9; }
+.kids-answer[data-choice-state=solved] { border-color:#3e8a60; }
+.kids-answer .kids-correct { width:40px; height:40px; bottom:7px; right:7px; padding:5px; color:#225b3d; border:3px solid white; }
+.kids-response-dock { display:flex; align-items:center; justify-content:center; min-height:76px; }
+.kids-next { background:#acd976; border-color:#e8f7c2; color:#235c42; }
+.kids-guide { right:24px; bottom:12px; gap:8px; }
+.kids-guide > .kids-character { width:98px; height:112px; }
+.kids-guide > .kids-button { background:#d1ebea; border-color:white; }
+.kids-tools { gap:24px; }
+.kids-trace-pad { display:block; width:min(430px,75vw); max-height:34svh; background:#fffdf5; border:5px solid white; border-radius:36px; box-shadow:0 8px 0 #d2c4a1; }
+.kids-trace-guide-road { fill:none; stroke:#d9e9d4; stroke-width:48; stroke-linecap:round; stroke-linejoin:round; }
+.kids-trace-guide-direction { fill:none; stroke:#91b095; stroke-width:3; stroke-dasharray:5 11; stroke-linecap:round; }
+.kids-trace-guide-start { fill:#ffd15d; stroke:#789475; stroke-width:3; }
+.kids-trace-guide-arrow { fill:#497a68; stroke:#497a68; stroke-width:3; }
+.kids-trace-ink { stroke:#258baa; }
+.kids-record { background:#ffc49e; border-color:#ffe7d0; }
+.kids-recording { background:#eb987f; box-shadow:0 0 0 6px #f5ceb4,0 7px 0 #c3765d; }
+.kids-repeat-scene .kids-picture { min-width:240px; min-height:220px; border-radius:48px; background:#fffdf2; border:6px solid white; box-shadow:0 10px 0 #d4c49f; }
+.kids-book-frame { padding:10px; border-radius:30px; background:#fffdf1; box-shadow:0 8px 0 #c7a97c,0 14px 20px #755a3420; max-width:100%; }
+.kids-book-picture img { max-height:40svh; border-radius:23px; }
+.kids-book-hotspot { width:76px; height:76px; border:4px solid white; background:#fff3bee8; box-shadow:0 5px 0 #9b814b70; }
+.kids-book-hotspot[data-active=true] { background:#ffd15d; border-color:#286c75; }
+.kids-complete, .kids-loading { height:100svh; min-height:0; gap:18px; padding:28px; background:radial-gradient(ellipse at 50% 40%,#fff9d6 0,#d4eee3 75%); }
+.kids-complete > .kids-character, .kids-loading > .kids-character { width:clamp(160px,25svh,270px); max-height:36svh; }
+.kids-complete h1 { font-size:36px; }
+.kids-complete p { font-size:22px; margin:0; }
+.kids-complete > .kids-reward-stars svg { width:64px; height:64px; }
+.kids-complete-sun { display:none; }
+.kids-parent-gate, .kids-room-dialog, .kids-library-dialog { color:var(--kids-ink); background:#fffaf0; width:min(680px,calc(100% - 36px)); max-height:calc(100svh - 36px); overflow:auto; padding:32px; border:4px solid white; border-radius:32px; font-family:ui-rounded,sans-serif; word-break:keep-all; box-shadow:0 20px 80px #123f5860; }
+.kids-parent-gate::backdrop, .kids-room-dialog::backdrop, .kids-library-dialog::backdrop { background:#123f5870; backdrop-filter:blur(5px); }
+.kids-book-dialog { position:relative; width:min(960px,calc(100% - 36px)); max-height:calc(100svh - 36px); overflow:auto; padding:22px; background:#fffaf0; color:var(--kids-ink); border:4px solid white; border-radius:32px; box-shadow:0 20px 80px #123f5860; }
+.kids-book-dialog::backdrop { background:#123f5870; backdrop-filter:blur(5px); }
+.kids-book-dialog .kids-book-scene { padding-top:74px; }
+.kids-book-dialog .kids-dialog-close { z-index:2; }
+.kids-book-dialog .kids-book-picture img { max-height:35svh; }
+.kids-parent-gate h2, .kids-room-dialog h2 { font-size:28px; padding-right:70px; }
+.kids-parent-gate p { font-size:17px; line-height:1.6; }
+.kids-gate-digits { display:grid; grid-template-columns:repeat(3,minmax(64px,1fr)); gap:16px; margin:24px auto; max-width:360px; }
+.kids-gate-progress { display:flex; justify-content:center; gap:16px; min-height:24px; }
+.kids-gate-progress span { width:18px; height:18px; border:2px solid #789384; border-radius:50%; font-size:0; }
+.kids-gate-progress span[data-filled=true] { background:#528d75; }
+.kids-room-stage { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; min-height:260px; margin:24px 0; padding:24px; border-radius:40% 40% 24px 24px; background:linear-gradient(#d1e9dc 75%,#d8b78d 75%); }
+.kids-room-stage .kids-character { width:170px; height:200px; }
+.kids-room-stage .kids-reward-stars svg { width:50px; height:50px; }
+.kids-sr { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+@media (orientation:portrait) and (min-width:650px) {
+  .kids-home-header { padding:24px; min-height:116px; }
+  .kids-island { width:calc(100vw - 24px); margin:auto; }
+  .kids-home-footer { padding-bottom:36px; min-height:146px; }
+  .kids-home-nav .kids-button { width:130px; height:96px; }
+  .kids-journey-node { width:76px; height:76px; }
+  .kids-moru-home { width:180px; left:16%; bottom:9%; }
+  .kids-start { width:170px; height:170px; }
+  .kids-activity-stage { padding:24px 28px 152px; }
+  .kids-choice-orbit { gap:36px; }
+  .kids-answer { width:220px; height:220px; }
+  .kids-choice-scene, .kids-trace-scene, .kids-repeat-scene, .kids-book-scene { gap:28px; }
+  .kids-trace-pad { width:min(560px,80vw); max-height:43svh; }
+  .kids-book-picture img { max-height:48svh; }
+  .kids-guide { right:24px; bottom:24px; }
+  .kids-guide > .kids-character { width:130px; height:145px; }
+}
+@media (max-width:649px) {
+  .kids-home-header { padding:16px; min-height:96px; }
+  .kids-brand { font-size:14px; }
+  .kids-brand b { font-size:22px; }
+  .kids-home-header .kids-reward-stars { padding:10px; gap:2px; }
+  .kids-home-header .kids-reward-stars svg { width:22px; height:22px; }
+  .kids-island { width:calc(100vw - 8px); }
+  .kids-journey-node { width:64px; height:64px; min-width:64px; min-height:64px; border-width:3px; }
+  .kids-journey-node > svg { width:25px; height:25px; }
+  .kids-start { width:112px; height:112px; border-radius:50%; }
+  .kids-moru-home { width:100px; }
+  .kids-home-nav .kids-button { width:80px; height:76px; }
+  .kids-course-header { grid-template-columns:64px 1fr 16px; padding:14px; gap:8px; }
+  .kids-button { min-width:64px; min-height:64px; padding:10px; border-radius:22px; }
+  .kids-start { border-radius:50%; }
+  .kids-progress { gap:10px; }
+  .kids-progress span { width:18px; height:18px; }
+  .kids-progress span[data-active=true] { width:30px; height:30px; }
+  .kids-activity-stage { padding:16px 12px 120px; }
+  .kids-answer { width:144px; height:144px; border-radius:28px; }
+  .kids-guide { right:12px; }
+  .kids-guide > .kids-character { width:82px; height:96px; }
+  .kids-book-hotspot { width:64px; height:64px; }
+  .kids-parent-gate, .kids-room-dialog { padding:22px; }
+  .kids-complete h1 { font-size:28px; }
+}
+@media (prefers-reduced-motion:reduce) { .kids-root .kids-answer { transition-property:opacity; } .kids-root .kids-answer[data-choice-state=retry] { transform:none; } }
+html[data-reduced-motion=on] .kids-root .kids-answer { transition-property:opacity; }
+html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=retry] { transform:none; }
+.kids-word-picture { display:inline-block; flex-shrink:0; background-repeat:no-repeat; border-radius:18px; }
+.kids-book-hotspot.kids-book-word-card { width:180px; height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; background:#fffdf6; border-radius:28px; }
+.kids-book-word-card .kids-word-picture { border-radius:16px; }
+.kids-answer[data-selected=true] { border-color:#227f88; outline:5px solid #ffd45f; outline-offset:6px; }
+.kids-answer[data-selected=true]:disabled { opacity:1; }
+.kids-quiz-figure { display:inline-block; transform:rotate(-12deg); }
+.kids-unit-quiz .kids-choice-scene, .kids-quiz-support .kids-choice-scene { gap:20px; }
+.kids-unit-quiz .kids-answer, .kids-quiz-support .kids-answer { width:clamp(150px,23vw,200px); height:clamp(150px,23vw,200px); }
+.kids-word-art { display:inline-flex; align-items:center; justify-content:center; }
+.kids-answer:has([data-kids-word-kind=color]) { background:#fffdf6; }
+@media (orientation:portrait) { .kids-book-hotspot.kids-book-word-card { width:164px; height:180px; } }
+@media (prefers-reduced-motion:reduce) { .kids-quiz-figure { transform:none; } }
+.kids-case-letter { font-size:clamp(96px,11vw,140px); line-height:1; font-weight:800; }
+.kids-book-credit { margin:8px auto 0; max-width:min(100%,900px); padding:8px 12px; border-radius:12px; background:#fffdf1; color:#4a3a24; font-size:13px; line-height:1.4; text-align:center; }
+/* 따라 쓰기 길 밝히기: 지나간 길 칸에 불이 켜지고, 다 밝히면 길 전체가 반짝인다(채점 아님). */
+.kids-trace-lit { fill:#ffd45f; stroke:#fff6c9; stroke-width:3; animation:kids-trace-lit var(--dur-2, 240ms) var(--ease-out, ease-out); }
+.kids-trace-pad[data-lit-all=true] .kids-trace-guide-road { stroke:#fff0b3; transition:stroke var(--dur-3, 360ms); }
+.kids-trace-pad[data-lit-all=true] { box-shadow:0 8px 0 #d2c4a1, 0 0 0 6px #ffd45f; }
+@keyframes kids-trace-lit { from { r:3; opacity:.4 } to { r:9; opacity:1 } }
+@media (prefers-reduced-motion:reduce) { .kids-trace-lit { animation:none; } }
+/* 천천히 듣기: 켜지면 노란 테두리로 「지금 천천히」가 보인다(색만이 아니라 aria-pressed·모양 변화). */
+.kids-listen-slow { opacity:.85; }
+.kids-listen-slow[data-on=true] { opacity:1; outline:4px solid #ffd45f; outline-offset:2px; transform:scale(1.04); }
+@media (prefers-reduced-motion:reduce) { .kids-listen-slow[data-on=true] { transform:none; } }
+/* 모루에게 말하기: 듣는 중엔 귀가 숨 쉬듯, 알아들으면 노란 반짝 테두리. */
+.kids-speak-check[data-state=listening] { animation:kids-speak-listen 1.1s var(--ease-in-out, ease-in-out) infinite; }
+.kids-speak-check[data-state=heard] { outline:4px solid #ffd45f; outline-offset:2px; }
+@keyframes kids-speak-listen { 50% { transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce) { .kids-speak-check[data-state=listening] { animation:none; opacity:.8; } }
+/* 첫 획 전: 시작점이 숨 쉬듯 커졌다 작아져 「여기서 시작」을 알려 준다. */
+.kids-trace-guide-start[data-waiting=true] { transform-box:fill-box; transform-origin:center; animation:kids-trace-start 1.4s var(--ease-in-out, ease-in-out) infinite; }
+@keyframes kids-trace-start { 50% { transform:scale(1.35); } }
+@media (prefers-reduced-motion:reduce) { .kids-trace-guide-start[data-waiting=true] { animation:none; } }
+
+/* 나의 영어 나무 — 네 가지(듣기·말하기·읽기·쓰기)가 실제 기록으로 자란다 */
+.play-growth { margin: 16px auto; max-width: 720px; padding: 18px 20px; border-radius: 28px; background: rgba(255, 255, 255, 0.88); box-shadow: 0 6px 0 rgba(31, 92, 74, 0.16); color: #23443b; }
+.play-growth-title { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 1.35rem; font-weight: 800; word-break: keep-all; }
+.play-growth-branches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.play-growth-branch { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 96px; padding: 10px 6px; border-radius: 20px; background: #eef8f1; }
+.play-growth-branch[data-skill="listen"] { background: #e3f3fb; }
+.play-growth-branch[data-skill="speak"] { background: #fdeee4; }
+.play-growth-branch[data-skill="read"] { background: #eef8e6; }
+.play-growth-branch[data-skill="write"] { background: #f3ecfb; }
+.play-growth-branch b { font-size: 1.5rem; }
+.play-growth-label { font-weight: 700; word-break: keep-all; }
+.play-growth-today { position: absolute; top: -8px; right: -4px; padding: 2px 8px; border-radius: 999px; background: #2e7d5a; color: #fff; font-size: 0.85rem; font-weight: 800; }
+.play-growth-ladder { margin-top: 14px; }
+.play-growth-words { margin: 0 0 6px; font-weight: 700; word-break: keep-all; }
+.play-growth-words b { font-size: 1.4rem; color: #2e7d5a; }
+.play-growth-bar { height: 16px; border-radius: 999px; background: #e1ebe5; overflow: hidden; }
+.play-growth-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7cc47f, #2e7d5a); transition: width var(--dur-slow, 400ms) var(--ease-out, ease-out); }
+.play-growth-note, .play-growth-listen { margin: 6px 0 0; font-size: 0.9rem; color: #4d6a61; word-break: keep-all; }
+.play-growth-days { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; }
+.play-growth-days > span[aria-hidden]:not(.play-growth-days-text) { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #9bc7ad; }
+.play-growth-days > span[data-on] { background: #2e7d5a; border-color: #2e7d5a; }
+.play-growth-days-text { margin-left: 6px; font-weight: 700; }
+.play-growth-cando { margin: 12px 0 0; padding-left: 1.2em; word-break: keep-all; }
+@media (max-width: 560px) { .play-growth-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .play-growth-bar span { transition: none; } }
+
+/* 나의 영어 나무 — 동적 그림(데이터로 그린 SVG + CSS 움직임) */
+.play-growth { background: #2c2a4a; color: #fff; box-shadow: none; }
+.play-growth .play-growth-title { color: #fff; }
+.play-growth-art { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto 8px; overflow: visible; }
+.play-growth-sway { transform-origin: 200px 330px; transform-box: view-box; animation: play-growth-sway 6s ease-in-out infinite alternate; }
+.play-growth-limb path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: play-growth-draw 900ms ease-out forwards; }
+.play-growth-leaf { transform-box: fill-box; transform-origin: left center; animation: play-growth-leaf-in 500ms ease-out backwards; }
+.play-growth-leaf[data-fresh] { animation: play-growth-leaf-in 500ms ease-out backwards, play-growth-fresh 1.6s ease-in-out 1.2s infinite alternate; }
+.play-growth-fruit { animation: play-growth-pop 450ms cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.play-growth-halo { animation: play-growth-halo 4s ease-in-out infinite alternate; }
+.play-growth-spark { opacity: 0; animation: play-growth-spark 2.4s ease-in-out infinite; }
+.play-growth-branch { color: #23443b; }
+.play-growth-words, .play-growth-days-text, .play-growth-cando { color: #fff; }
+.play-growth-note, .play-growth-listen { color: #d6d3f0; }
+.play-growth-words b { color: #ffc93c; }
+.play-growth-bar { background: rgba(255, 255, 255, 0.15); }
+.play-growth-bar span { background: linear-gradient(90deg, #ffc93c, #ff8a1f); }
+.play-growth-days > span[aria-hidden]:not(.play-growth-days-text) { border-color: #7a76b0; }
+.play-growth-days > span[data-on] { background: #ffc93c; border-color: #ffc93c; }
+@keyframes play-growth-sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@keyframes play-growth-draw { to { stroke-dashoffset: 0; } }
+@keyframes play-growth-leaf-in { from { opacity: 0; transform: scale(0); } }
+@keyframes play-growth-fresh { from { filter: brightness(1); } to { filter: brightness(1.45) drop-shadow(0 0 4px #fff); } }
+@keyframes play-growth-pop { from { opacity: 0; transform: scale(0); } }
+@keyframes play-growth-halo { from { opacity: 0.6; } to { opacity: 1; } }
+@keyframes play-growth-spark { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-10px); } }
+@keyframes play-growth-fade { from { opacity: 0; } }
+/* 움직임 줄이기: 이동·회전·확대는 끄고 페이드만 남긴다 */
+@media (prefers-reduced-motion: reduce) {
+  .play-growth-sway, .play-growth-leaf[data-fresh] { animation: none; }
+  .play-growth-limb path { animation: none; stroke-dashoffset: 0; }
+  .play-growth-leaf, .play-growth-fruit { animation: play-growth-fade 400ms ease-out backwards; }
+  .play-growth-spark { display: none; }
+}
+
+/* 완료 화면 「오늘 자란 것」 */
+.play-today-growth { margin: 8px auto; text-align: center; }
+.play-today-growth-title { margin: 0 0 8px; font-size: 1.2rem; font-weight: 800; word-break: keep-all; }
+.play-today-growth ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.play-today-growth li { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 6px 14px; border-radius: 999px; color: #fff; font-weight: 800; animation: play-growth-pop 450ms cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.play-today-growth li:nth-child(2) { animation-delay: 120ms; } .play-today-growth li:nth-child(3) { animation-delay: 240ms; } .play-today-growth li:nth-child(4) { animation-delay: 360ms; }
+.play-today-growth li[data-skill="listen"] { background: #2f80ed; } .play-today-growth li[data-skill="speak"] { background: #ff8a1f; }
+.play-today-growth li[data-skill="read"] { background: #22b573; } .play-today-growth li[data-skill="write"] { background: #7b3fe4; }
+@media (prefers-reduced-motion: reduce) { .play-today-growth li { animation: play-growth-fade 400ms ease-out backwards; } }
+/* 그때 vs 지금 */
+.play-then-now { margin: 12px 0; padding: 12px; border-radius: 16px; background: #fff6df; }
+.play-then-now h4 { margin: 0 0 8px; word-break: keep-all; }
+.play-then-now-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.play-weekly-coach { padding: 10px 12px; border-left: 4px solid #22b573; background: #eefaf3; word-break: keep-all; }
+.play-growth-stage { font-size: 0.8rem; font-weight: 700; color: #4d6a61; word-break: keep-all; }
+.play-growth-suggest { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 10px 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.1); word-break: keep-all; }
+.play-growth-suggest b { color: #ffc93c; }
+.play-growth-party { position: fixed; inset: auto 16px 24px; z-index: 40; max-width: 560px; margin: 0 auto; padding: 18px 20px; border-radius: 24px; background: #ffc93c; color: #2c2a4a; text-align: center; font-weight: 800; animation: play-growth-pop 450ms cubic-bezier(.34, 1.56, .64, 1); }
+.play-growth-party ul { margin: 8px 0 12px; padding: 0; list-style: none; word-break: keep-all; }
+@media (prefers-reduced-motion: reduce) { .play-growth-party { animation: play-growth-fade 400ms ease-out; } }
+/* 소리 이어 붙이기: 지금 소리 나는 글자 칸이 떠오른다 */
+.kids-tile-slot[data-sounding] { transform: translateY(-6px); box-shadow: 0 0 0 4px #ffc93c; transition: transform var(--dur-fast, 150ms) ease-out; }
+@media (prefers-reduced-motion: reduce) { .kids-tile-slot[data-sounding] { transform: none; } }

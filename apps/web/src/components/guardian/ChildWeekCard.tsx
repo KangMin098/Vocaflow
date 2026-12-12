@@ -2,8 +2,10 @@
 // 보호자 화면 — 연결된 아이 한 명의 칸과 이번 주 한 일(읽기 전용, 실측 숫자만).
 
 import type { WeekSummary } from '@/lib/guardian/view-model'
+import type { CourseProgressSnapshot } from '@/lib/course/progress'
+import { GuardianCourseProgress } from '@/components/course/GuardianCourseProgress'
 
-export function ChildWeekCard({ name, rung, week }: { name: string; rung: string; week: WeekSummary }) {
+export function ChildWeekCard({ name, rung, week, course }: { name: string; rung: string; week: WeekSummary; course?: CourseProgressSnapshot }) {
   const cells: Array<[string, number]> = [
     ['활동한 날', week.activeDays],
     ['학습 분', week.minutes],
@@ -24,6 +26,7 @@ export function ChildWeekCard({ name, rung, week }: { name: string; rung: string
           </div>
         ))}
       </dl>
+      {course && <GuardianCourseProgress snapshot={course} />}
     </li>
   )
 }

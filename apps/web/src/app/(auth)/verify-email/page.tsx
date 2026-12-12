@@ -139,7 +139,7 @@ function VerifyEmailInner() {
             </div>
             <div className="flex-1">
               <p className="font-body text-sm leading-relaxed text-t1">
-                메일함에서 <span className="font-semibold">Vocaflow</span>가 보낸 메일을 찾으세요
+                메일함에서 <span className="font-semibold">everyEn</span>이 보낸 메일을 찾으세요
               </p>
               <p className="mt-s-1 font-body text-xs text-t3">보이지 않으면 스팸함도 확인해주세요</p>
             </div>

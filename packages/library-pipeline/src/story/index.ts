@@ -98,3 +98,5 @@ export {
   readableFromCoverage,
 } from './coverage-gate'
 export type { CoverageProvider, CumulativeCoverage, SurfaceFrequency, TargetCoverageResult } from './coverage-gate'
+export { PLAY_EDITION_PROFILES, PLAY_EDITION_SCHEMA, checkPlayEdition, playAdaptationAllowed, playEditionSha256 } from './play-profiles'
+export type { PlayEditionArtifact, PlayEditionCheck, PlayEditionKind, PlayEditionPage, PlayEditionProfile } from './play-profiles'

@@ -1,0 +1,112 @@
+/* apps/web/src/components/kids/play-board.css */
+/* 학습 보드(2026-12-09): 초등 저학년 감성 — 진한 보드, 레벨·DAY 머리띠, 썸네일 활동 카드. 자체 색(남색·노랑·산호·청록). */
+.kids-home.play-board{--board:#12304a;--board-2:#1b4566;--accent:#ffc93c;--coral:#ff7a59;--teal:#1fb5a5;--card:#ffffff;--ink:#10263a;background:linear-gradient(180deg,#e8f1f7 0%,#d7e6f0 100%)}
+.kids-home.play-board .kids-home-header{color:var(--ink)}
+.kids-home.play-board .kids-brand{font-weight:800;letter-spacing:-.01em}
+.kids-home.play-board .kids-island{position:relative;display:grid;grid-template-rows:auto 1fr;gap:18px;padding:0 22px 22px;background:var(--board);border-radius:28px;box-shadow:0 10px 0 #0b2133,0 24px 40px #10263a40;overflow:hidden;aspect-ratio:auto;min-height:min(560px,62svh)}
+.kids-home.play-board .kids-island-art{display:none}
+.kids-home.play-board .kids-moru-home{position:absolute;left:14px;bottom:10px;width:clamp(96px,12vw,140px);z-index:2}.kids-home.play-board .kids-home-ear{display:none}
+.play-board-band{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 -22px;padding:14px 22px;background:linear-gradient(90deg,var(--teal),#2a8fc9);color:#fff}
+.play-board-level{display:flex;flex-direction:column;font:800 clamp(20px,2.2vw,28px)/1.15 ui-rounded,'Arial Rounded MT Bold',sans-serif;word-break:keep-all}
+.play-board-level small{font-size:.62em;font-weight:700;opacity:.9}
+.play-board-day{padding:8px 20px;border-radius:16px;background:var(--accent);color:var(--ink);font:900 clamp(24px,2.8vw,36px)/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;box-shadow:0 5px 0 #c9951c;white-space:nowrap}
+.kids-course-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0 0 0 clamp(0px,10vw,140px);list-style:none;align-content:start}
+.kids-course-card:first-child{grid-row:span 2}
+.kids-course-card button{position:relative;display:grid;grid-template-rows:1fr auto;width:100%;height:100%;min-height:150px;padding:0;border:0;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 6px 0 #0b2133;overflow:hidden;cursor:pointer;text-align:left}
+.kids-card-thumb{display:grid;place-items:center;min-height:110px;background:#eef5fa;overflow:hidden}
+.kids-card-thumb-img{width:100%;height:100%;object-fit:cover}
+.kids-card-label{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--coral);color:#fff;font:800 clamp(15px,1.5vw,19px)/1.2 ui-rounded,sans-serif;word-break:keep-all}
+.kids-course-card[data-kind="book"] .kids-card-label{background:#b44fc9}
+.kids-course-card[data-kind="trace"] .kids-card-label,.kids-course-card[data-kind="initial"] .kids-card-label,.kids-course-card[data-kind="final"] .kids-card-label,.kids-course-card[data-kind="case-match"] .kids-card-label{background:#2a8fc9}
+.kids-course-card[data-kind="repeat"] .kids-card-label,.kids-course-card[data-kind="chant"] .kids-card-label{background:var(--teal)}
+.kids-card-order{position:absolute;top:8px;left:8px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--board);color:#fff;font:800 17px ui-rounded,sans-serif}
+.kids-card-check{position:absolute;top:8px;right:8px;padding:4px;border-radius:50%;background:#2fa86a;color:#fff}
+.kids-course-card[data-state="done"] .kids-card-thumb{filter:saturate(.55) brightness(.92)}
+.kids-course-card[data-state="current"] button{outline:5px solid var(--accent);outline-offset:3px}
+.kids-course-card button:focus-visible{outline:5px solid #ffffff;outline-offset:3px}
+.kids-course-card button[data-speaking="true"]{box-shadow:0 6px 0 #0b2133,0 0 0 6px #ffc93c80}
+.kids-home.play-board .kids-start-wrap{position:absolute;left:clamp(14px,2vw,26px);top:100px;transform:none;z-index:3}.kids-home.play-board .kids-island .kids-start{width:clamp(96px,10vw,120px);height:clamp(96px,10vw,120px);border-width:4px}
+.kids-home.play-board .kids-start{background:var(--accent);color:var(--ink);box-shadow:0 8px 0 #c9951c}
+.kids-home.play-board .kids-home-footer{margin-top:16px}
+@media(orientation:portrait){.kids-course-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:0;padding-bottom:110px}.kids-course-card:first-child{grid-column:span 2;grid-row:auto}.kids-home.play-board .kids-moru-home{display:none}}
+@media(prefers-reduced-motion:no-preference){.kids-course-card button{transition:transform var(--dur-fast,150ms) var(--ease,ease)}.kids-course-card button:active{transform:translateY(3px)}}
+/* 보드 밖 오른쪽 도구 줄 — 머리띠 DAY 와 겹치지 않게 */
+.kids-home.play-board .play-world-tools{top:auto;bottom:auto;right:12px;top:200px;flex-direction:column;max-width:64px}
+@media(orientation:portrait){.kids-home.play-board .play-world-tools{flex-direction:row;top:110px;max-width:none}.kids-home.play-board .kids-start-wrap{left:auto;right:18px;top:auto;bottom:18px;transform:none}}
+
+/* 평면 색 타일(2026-12-09 사용자 지시: 초등 게임형 평면 스타일). 펠트 원화 대신 단색 타일 + 굵은 제목 + 흰 실루엣 기호. */
+.kids-home.play-board{background:#2c2a4a}
+.kids-home.play-board .kids-home-header,.kids-home.play-board .kids-brand{color:#fff}
+.kids-home.play-board .kids-island{background:#3a3760;box-shadow:none;border-radius:22px}
+.kids-home.play-board .play-board-band{background:#1fb5c9}
+.kids-home.play-board .kids-course-card button{border-radius:14px;box-shadow:none}
+.kids-home.play-board .play-expansion-dock{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:min(1060px,94vw)}
+.kids-home.play-board .play-expansion-dock .play-dock-place{position:relative;height:118px;border-radius:14px!important;background-image:none!important;box-shadow:none!important;color:#fff!important;overflow:hidden;display:block;text-align:left}
+.kids-home.play-board .play-expansion-dock .play-dock-place>svg.play-tile-mark{visibility:visible;position:absolute;right:-6px;bottom:-8px;width:72px;height:72px;opacity:.35;stroke-width:1.6}
+.kids-home.play-board .play-place-ground,.kids-home.play-board .play-place-name{display:none}
+.play-tile-title{position:absolute;left:12px;top:10px;display:flex;flex-direction:column;font:900 clamp(17px,1.8vw,23px)/1.1 ui-rounded,'Arial Rounded MT Bold',sans-serif;word-break:keep-all}
+.play-tile-title small{margin-top:3px;font-size:.62em;font-weight:800;opacity:.75}
+.kids-home.play-board .play-dock-place[data-place="0"]{background:#ff4f8b!important}
+.kids-home.play-board .play-dock-place[data-place="1"]{background:#ff8a1f!important}
+.kids-home.play-board .play-dock-place[data-place="2"]{background:#7b3fe4!important}
+.kids-home.play-board .play-dock-place[data-place="3"]{background:#22b573!important}
+.kids-home.play-board .play-dock-place[data-place="4"]{background:#2f80ed!important}
+.kids-home.play-board .play-dock-place[data-place="5"]{background:#5b5f7a!important}
+.kids-home.play-board .play-dock-place:disabled{filter:saturate(.4);opacity:.6}
+.kids-home.play-board .play-practice-launchers .kids-button,.kids-home.play-board .play-world-tools .kids-button{border-radius:999px 0 0 999px;background:#5a4fcf;color:#fff;box-shadow:none}
+.kids-home.play-board .play-world-tools .kids-button:nth-child(2n){background:#1f9bd1}
+.kids-home.play-board .kids-wallet,.kids-home.play-board .kids-profile{box-shadow:none}
+@media(orientation:portrait){.kids-home.play-board .play-expansion-dock{grid-template-columns:repeat(3,minmax(0,1fr))}.kids-home.play-board .play-expansion-dock .play-dock-place{height:104px;aspect-ratio:auto}}
+.kids-home.play-board .play-expansion-dock .play-dock-place,.kids-home.play-board .play-practice-launchers .kids-button,.kids-home.play-board .play-world-tools .kids-button{border:0!important}
+.kids-home.play-board .kids-card-thumb{background:#ffffff}
+
+/* 다듬기 2: 끝낸 카드도 밝게(완료는 체크 배지로), 썸네일은 종류 색의 옅은 단색 바탕, 오늘 미션 줄은 보드 색 */
+.kids-home.play-board .kids-course-card[data-state="done"] .kids-card-thumb{filter:none}
+.kids-home.play-board .kids-card-thumb{background:#ffe3d9}
+.kids-home.play-board .kids-course-card:is([data-kind="trace"],[data-kind="initial"],[data-kind="final"],[data-kind="case-match"]) .kids-card-thumb{background:#dcecfa}
+.kids-home.play-board .kids-course-card:is([data-kind="repeat"],[data-kind="chant"]) .kids-card-thumb{background:#d6f3ef}
+.kids-home.play-board .kids-course-card[data-kind="book"] .kids-card-thumb{background:#f1def6}
+.kids-home.play-board .kids-card-check{background:var(--pb-green,#22b573);box-shadow:0 0 0 3px #fff}
+.kids-home.play-board .play-mission{background:#3a3760;color:#fff;box-shadow:none;border:0}
+.kids-home.play-board .play-mission-steps>span{border:0;background:#ffffff26;color:#fff}
+.kids-home.play-board .play-mission-steps>span[data-earned=true]{background:#22b573;color:#fff;border:0}
+.kids-home.play-board .play-mission-today{background:#ffc93c;color:#22203a}
+.kids-home.play-board .play-home-heading .kids-brand b{color:#ffc93c}
+/* 왼쪽 연습 탭: 화면 왼쪽 가장자리에서 나오는 알약(오른쪽이 둥글게), 글자 크게 */
+.kids-home.play-board .play-practice-launchers{left:0}
+.kids-home.play-board .play-practice-launchers .kids-button{width:104px;min-width:104px;height:76px;padding:8px 14px 8px 12px;border-radius:0 999px 999px 0;font:800 18px/1.15 ui-rounded,'Arial Rounded MT Bold',sans-serif;word-break:keep-all;justify-content:flex-start;text-align:left}
+.kids-home.play-board .play-practice-launchers .kids-button:last-child{background:#1f9bd1}
+/* 세로(iPad 세로): 연습 탭·도구 탭이 머리띠와 1번 카드를 가리지 않게 보드 위 한 줄로 */
+@media(orientation:portrait){
+  .kids-home.play-board .kids-island{margin-top:78px}
+  .kids-home.play-board .play-practice-launchers{top:134px;left:16px;display:flex;gap:10px}
+  .kids-home.play-board .play-practice-launchers .kids-button{width:auto;min-width:0;height:60px;min-height:60px;padding:6px 16px;border-radius:999px;gap:6px;flex-direction:row}
+  .kids-home.play-board .play-practice-launchers .kids-button br{display:none}
+  .kids-home.play-board .play-world-tools{top:134px;right:16px;left:auto;gap:8px}
+  .kids-home.play-board .play-world-tools .kids-button{width:60px;min-width:60px;height:60px;min-height:60px;border-radius:999px}
+}
+
+/* 다시 만나기(FSRS): 잊을 때가 된 낱말을 보드 머리띠 아래 한 줄로. 누르면 소리(노출) */
+.play-review{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:0 0 0 clamp(0px,10vw,140px)}
+.play-review-title{padding:6px 14px;border-radius:999px;background:#ff4f8b;color:#fff;font:900 17px/1.1 ui-rounded,'Arial Rounded MT Bold',sans-serif;word-break:keep-all}
+.play-review-word{display:inline-flex;align-items:center;gap:8px;min-height:64px;padding:4px 16px 4px 6px;border:0;border-radius:14px;background:#fff;color:#22203a;font:900 20px/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;cursor:pointer}
+.play-review-word:focus-visible{outline:5px solid #fff;outline-offset:3px}
+@media(orientation:portrait){.play-review{padding-left:0}}
+.kids-home.play-board .kids-island:has(.play-review){grid-template-rows:auto auto 1fr}
+.play-review-dialog .kids-world.kids-course{min-height:min(620px,74dvh);border-radius:14px}
+.play-review-dialog .play-space-header{justify-content:space-between}
+/* 2026-12-09 마감: 하단 타일 입체감 · 지금 할 코스 강조 */
+.kids-home.play-board .play-expansion-dock .play-dock-place::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 46%),linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,0) 10px)}
+.kids-home.play-board .play-expansion-dock .play-dock-place>svg.play-tile-mark{transform:rotate(-10deg);opacity:.42}
+.kids-home.play-board .play-dock-place .play-tile-title{text-shadow:0 2px 0 rgba(0,0,0,.18)}
+@media(prefers-reduced-motion:no-preference){.kids-home.play-board .play-expansion-dock .play-dock-place{transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out)}.kids-home.play-board .play-expansion-dock .play-dock-place:not(:disabled):hover{transform:translateY(-4px)}.kids-home.play-board .play-expansion-dock .play-dock-place:not(:disabled):hover>svg.play-tile-mark{transform:rotate(0) scale(1.08)}}
+.kids-home.play-board .kids-course-card[data-state="current"] button{outline:5px solid #ffd23f;outline-offset:4px}
+.kids-home.play-board .kids-course-card[data-state="current"] button::before{content:"지금!";position:absolute;top:10px;right:10px;z-index:2;padding:4px 12px;border-radius:999px;background:#ffd23f;color:#2a2070;font:900 15px/1.2 ui-rounded,'Arial Rounded MT Bold',sans-serif;box-shadow:0 3px 0 #c99a12}
+@media(prefers-reduced-motion:no-preference){.kids-home.play-board .kids-course-card[data-state="current"] button{animation:play-now-breathe 2.4s var(--ease,ease-in-out) infinite}@keyframes play-now-breathe{0%,100%{outline-color:#ffd23f}50%{outline-color:#fff3b8}}}
+/* 2026-12-09 묶음 마감 2: 기능 줄 이름 · 왼쪽 버튼 입체감 · 이번 주 발자국 */
+.kids-home.play-board .play-world-tools .kids-button{flex-direction:column;gap:2px;height:auto!important;min-height:64px;padding:8px 6px}
+.play-tool-name{font:900 12px/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kids-home.play-board :is(.play-practice-launchers,.play-world-tools) .kids-button{position:relative;overflow:hidden}
+.kids-home.play-board :is(.play-practice-launchers,.play-world-tools) .kids-button::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 50%),linear-gradient(0deg,rgba(0,0,0,.16) 0,rgba(0,0,0,0) 6px)}
+.play-mission-label,.play-mission-count{font:900 13px/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;color:#cfc6ff;white-space:nowrap}
+.play-mission-count{color:#ffd23f;font-variant-numeric:tabular-nums}

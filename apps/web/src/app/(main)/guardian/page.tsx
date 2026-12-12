@@ -7,6 +7,8 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
 import { ChildWeekCard } from '@/components/guardian/ChildWeekCard'
+import { getGuardianCourseProgress } from '@/lib/course/guardian-progress'
+import type { CourseProgressSnapshot } from '@/lib/course/progress'
 import { logAudit, type AuditRpcClient } from '@/lib/admin/audit'
 import {
   GUARDIAN_CLOSED_LINKS,
@@ -22,7 +24,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: '보호자 — Vocaflow', robots: { index: false } }
+export const metadata = { title: '보호자 — everyEn', robots: { index: false } }
 
 function GuardianClosed() {
   return (
@@ -61,7 +63,7 @@ export default async function GuardianPage() {
   const childIds = linkErr ? [] : activeChildIds((links ?? []) as GuardianLinkRow[], viewer.id)
 
   const range = weekRange(new Date())
-  let cards: Array<{ id: string; name: string; rung: string; week: ReturnType<typeof summarizeWeek> }> = []
+  let cards: Array<{ id: string; name: string; rung: string; week: ReturnType<typeof summarizeWeek>; course: CourseProgressSnapshot }> = []
   let failed = Boolean(linkErr)
 
   if (childIds.length > 0) {
@@ -78,15 +80,16 @@ export default async function GuardianPage() {
     failed = failed || Boolean(prof.error) || Boolean(act.error)
     const profiles = new Map((prof.data ?? []).map((p) => [p.user_id as string, p]))
     const rows = (act.data ?? []) as DailyActivityRow[]
-    cards = childIds.map((id, i) => {
+    cards = await Promise.all(childIds.map(async (id, i) => {
       const p = profiles.get(id)
       return {
         id,
         name: (p?.display_name as string | null) || `아이 ${i + 1}`,
         rung: rungLabel(p?.current_v_level as number | null, p?.v_level_diagnosed_at as string | null),
         week: summarizeWeek(rows, id, range),
+        course: await getGuardianCourseProgress(id),
       }
-    })
+    }))
     const auditClient = supabase as unknown as AuditRpcClient
     await Promise.all(
       childIds.map((id) =>
@@ -107,7 +110,7 @@ export default async function GuardianPage() {
       ) : (
         <ul className="mt-6 space-y-3">
           {cards.map((c) => (
-            <ChildWeekCard key={c.id} name={c.name} rung={c.rung} week={c.week} />
+            <ChildWeekCard key={c.id} name={c.name} rung={c.rung} week={c.week} course={c.course} />
           ))}
         </ul>
       )}

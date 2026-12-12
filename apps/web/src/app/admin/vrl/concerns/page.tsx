@@ -13,7 +13,7 @@ import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { fetchVrlConcerns, type VrlConcernsData } from '@/lib/admin/vrl/queries'
 
 export const metadata = {
-  title: 'VRL Concerns — Vocaflow Admin',
+  title: 'VRL Concerns — everyEn Admin',
   description: 'VRL 데이터 정합 의심 단어 cleanup',
 }
 

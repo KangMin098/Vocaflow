@@ -48,6 +48,8 @@ import { fetchManageOverviewResult } from '@/lib/learner/manage-overview'
 import { fetchMemoryHorizon } from '@/lib/learner/memory-horizon'
 import { fetchRecentActivity } from '@/lib/learner/recent-activity-query'
 import { fetchRecordLadder } from '@/lib/learner/record-ladder-query'
+import { getCourseProgressSnapshot } from '@/lib/course/progress-server'
+import { CourseProgressSurface } from '@/components/course/CourseProgressSurface'
 
 export const metadata = {
   title: 'Growth',
@@ -113,6 +115,7 @@ export default async function DashboardPage() {
   const overview = overviewResult.overview
   // 4막 M — 사다리 기록. 신원이 확인된 뒤에만 조회한다(T-0413: 신원 실패 시 다른 조회 0회). 실패하면 이 구획만 사라진다(null)
   const record = await fetchRecordLadder()
+  const courseProgress = await getCourseProgressSnapshot()
   // 로그인이 확인됐는데 회고가 비었다(null)면 그 조회의 신원 확인이 실패한 것이다 — 「기록 없음」이 아니다
   const horizonFailed = horizonResult === 'failed' || horizonResult === null
   const horizon = horizonFailed ? null : horizonResult
@@ -174,6 +177,8 @@ export default async function DashboardPage() {
             <DurabilityLadder ladder={horizon.ladder} />
           </div>
         )}
+
+        <CourseProgressSurface snapshot={courseProgress} variant="growth" />
 
         {/* 3·4. 되찾은 단어 + 28일 흐름 — 한 줄에 나란히 (좌: 결과 · 우: 노정) */}
         {horizon && (

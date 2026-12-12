@@ -2,6 +2,7 @@
 // LCP v2.0 Phase 12 묶음 D — admin/curation RSC entry
 
 import { Suspense } from 'react';
+import { PlayPipelinePanel } from '@/components/admin/PlayPipelinePanel';
 import { createClient } from '@/lib/supabase/server';
 import { requireAdmin } from '@/lib/auth/require-admin';
 import {
@@ -12,7 +13,7 @@ import {
 import { AdminCurationClient } from './AdminCurationClient';
 
 export const metadata = {
-  title: '도서 — Vocaflow Admin',
+  title: '도서 — everyEn Admin',
   description: '도서 수집·검토·발행',
 };
 
@@ -24,6 +25,7 @@ export default async function AdminCurationPage() {
   return (
     <div className="flex flex-col gap-6 p-6">
       <PageHeader />
+      <PlayPipelinePanel pipeline="book" />
       <Suspense fallback={<ContentFallback />}>
         <CurationContent />
       </Suspense>

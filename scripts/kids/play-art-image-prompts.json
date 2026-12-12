@@ -1,0 +1,14 @@
+{
+  "generated": "2026-12-12",
+  "tool": "ChatGPT image generation (user's ChatGPT session via Claude in Chrome), same conversation as pip-pose-image-prompts.json",
+  "style_note": "2026-12-12 flat style (ChatGPT, unified)", "style": "Same flat vector style as Pip sheet: crisp dark outlines, solid fills, one subtle shading step, lively game-app look, no texture, no text",
+  "postprocess": "edge flood-fill near-white (>232) to alpha, split by empty columns/rows, bbox trim, lossless webp",
+  "sets": {
+    "tree": { "prompt": "One magical learning tree in 5 stages left to right on grassy mounds: seed+sprout, sapling, young tree, full tree with blossoms, grand tree with colorful fruits.",
+      "outputs": { "tree-stage-1.webp": "e90e7fd9abab005ecf8445bee9c930194c6a339c100543b084de82acde7843ce", "tree-stage-2.webp": "a716c1955d141732c65134a77e3cfcd6e0bfde9f2b7aee16023ea95907cf52a8", "tree-stage-3.webp": "8a0d6865d5e9c51344625845919fad71cbfea5487920c9b0db1b8b0af80ff2de", "tree-stage-4.webp": "5389cb5ca8d3bf4536781c89b4740c15e1877f4b48c9bbdf1a52677d5322aa83", "tree-stage-5.webp": "898ae2bb0389d9a0909e4fe79eafec52e7de03758b71339cea92ef3b8fa2d202" } },
+    "game-scenes": { "prompt": "4 square spot illustrations of Pip: flipping match cards (apple), holding a cat picture card and speaking, holding letter tile A by an empty slot, reading an open storybook.",
+      "outputs": { "game-scene-pairs.webp": "0557538531882374ebc42e9ccefbb27b511e738d84309d40cdfd4a7640853269", "game-scene-say.webp": "5e26574a8f7e770a72ca0b626500e4787dec13fa556050edebf2e741f430ca5a", "game-scene-letter.webp": "24758b344ebcfc85e1d81b28b245241b8d3cc7b516932db48abd0b9f0c842061", "game-scene-read.webp": "b64e3d2d9a6128d119636c0c45f4dd4ea533934fd8588e26bdc5cd3a66a70f81" } },
+    "scene-bands": { "prompt": "4 wide ground-scene strips for the bottom of a dark night screen: playground, story corner with giant books and lamp, mailbox path with flying letters, sticker garden with star flowers.",
+      "outputs": { "scene/band-playground.webp": "0a8b75b44849b66adafad89fedbc7beb75f3533621eec36e021d9f47eee7e8ba", "scene/band-story.webp": "cece2bc6f9aea94930176732e3cc79720809b304128554195f739ffed620df6a", "scene/band-inbox.webp": "f5e4f936aa92b4a00956f45bc0b6e8166c048b386c6ebc4d48a799ebfafbdaae", "scene/band-stickers.webp": "039e5f8533f491a8e432c7d1dc79349d1dfea644e23932334ff51094ad2ea7c4" } }
+  }
+}

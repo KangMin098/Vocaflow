@@ -1,0 +1,142 @@
+/* apps/web/src/components/kids/play-companion-extra.css */
+/* 이벤트 보상 길(5단) · 동료 이름 짓기 · 좋아하는 간식 반응 · 오늘 기억 말풍선 */
+
+.play-track-events > li { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.play-track-head { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 10px; }
+.play-track-head small { display: block; }
+.play-track-bar { display: block; height: 10px; border-radius: 999px; background: color-mix(in srgb, #8a8278 22%, #fff); overflow: hidden; }
+.play-track-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffb84d, #ff7ab8); transition: width var(--dur-slow, 600ms) var(--ease, ease); }
+
+.play-track-tiers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.play-track-tiers li { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.play-track-node { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 3px solid color-mix(in srgb, #8a8278 35%, #fff); opacity: 0.6; filter: grayscale(0.6); }
+.play-track-node img { width: 38px; height: 38px; object-fit: contain; }
+.play-track-tiers li[data-reached] .play-track-node { opacity: 1; filter: none; border-color: #ffb84d; animation: play-track-glow 1.8s ease-in-out infinite; }
+.play-track-tiers li[data-claimed] .play-track-node { border-color: #2e7d5a; animation: none; box-shadow: 0 0 0 3px color-mix(in srgb, #2e7d5a 25%, transparent); }
+.play-track-tiers button { min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 14px; border: 0; font-weight: 700; background: #ff7ab8; color: #fff; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18); cursor: pointer; }
+.play-track-tiers button:disabled { background: color-mix(in srgb, #8a8278 25%, #fff); color: #5c554d; box-shadow: none; cursor: default; }
+.play-track-tiers button:focus-visible, .play-petname input:focus-visible, .play-petname button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+.play-track-got { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; font-size: 0.8rem; font-weight: 700; color: #2e7d5a; }
+.play-track-got[data-pop] { animation: play-track-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@keyframes play-track-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 184, 77, 0.55); } 50% { box-shadow: 0 0 14px 4px rgba(255, 184, 77, 0.75); } }
+@keyframes play-track-pop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
+
+/* 동료 이름 짓기 */
+.play-petname { display: grid; gap: 6px; margin-top: 10px; }
+.play-petname label { font-weight: 700; }
+.play-petname label small { font-weight: 400; color: #5c554d; }
+.play-petname > div { display: flex; gap: 8px; }
+.play-petname input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 14px; border: 2px solid color-mix(in srgb, #8a8278 40%, #fff); font-size: 1rem; }
+.play-petname button { min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 14px; border: 0; font-weight: 700; background: #4fb3ff; color: #fff; cursor: pointer; }
+
+/* 제일 좋아하는 간식: 더 크게 뛰고 하트가 사방으로 */
+.play-companion-pet[data-favourite] img { animation: play-fav-hop 700ms ease-in-out 2; }
+.play-fav-burst { position: absolute; inset: 0; pointer-events: none; }
+.play-fav-burst svg { position: absolute; left: 50%; top: 45%; color: #ff5c9a; fill: currentColor; animation: play-fav-fly 1.1s ease-out forwards; }
+@keyframes play-fav-hop { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-18%) scale(1.08); } }
+@keyframes play-fav-fly { from { transform: rotate(var(--fv-a)) translateY(0) scale(0.6); opacity: 1; } to { transform: rotate(var(--fv-a)) translateY(-90px) scale(1.1); opacity: 0; } }
+
+.play-companion-recall { font-weight: 700; }
+
+/* 움직임 줄이기: 끄지 않고 낮춘다 — 이동·크기 변화는 빼고 빛·페이드만 남긴다 */
+@media (prefers-reduced-motion: reduce) {
+  .play-track-tiers li[data-reached] .play-track-node { animation-duration: 3.6s; }
+  .play-track-got[data-pop] { animation: play-track-fade 400ms ease-out; }
+  .play-companion-pet[data-favourite] img { animation: play-track-fade 500ms ease-out; }
+  .play-fav-burst svg { animation: play-fav-fade 900ms ease-out forwards; transform: rotate(var(--fv-a)) translateY(-50px); }
+  .play-track-bar i { transition-duration: 200ms; }
+  @keyframes play-track-fade { from { opacity: 0.3; } to { opacity: 1; } }
+  @keyframes play-fav-fade { from { opacity: 1; } to { opacity: 0; } }
+}
+
+/* 동료 이름 짓기는 돌보기 패널 안(장면 밖)의 한 줄 — 좁으면 단추가 아래로 내려간다 */
+.play-care .play-petname { margin-top: 12px; padding: 10px 12px; border-radius: 16px; background: color-mix(in srgb, #fff 80%, transparent); max-width: 100%; box-sizing: border-box; }
+.play-care .play-petname > div { flex-wrap: wrap; }
+.play-care .play-petname input { flex: 1 1 140px; max-width: 100%; box-sizing: border-box; }
+.play-care .play-petname button { flex: 0 0 auto; }
+
+/* 이벤트 미션 3개 · 남은 날 · 보너스 단 */
+.play-event-left { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: #fff; color: #9c3a30; }
+.play-event-missions { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.play-event-missions li { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 14px; background: color-mix(in srgb, #fff 75%, transparent); }
+.play-event-missions small { font-weight: 700; color: #5c554d; }
+.play-event-check { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid color-mix(in srgb, #8a8278 45%, #fff); background: #fff; color: #fff; }
+.play-event-missions li[data-done] .play-event-check { background: #2e7d5a; border-color: #2e7d5a; animation: play-track-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.play-event-missions li[data-done] small { color: #2e7d5a; }
+.play-event-bonus { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 16px; border: 2px dashed color-mix(in srgb, #ffb84d 60%, #fff); }
+.play-event-bonus[data-reached] .play-track-node { opacity: 1; filter: none; border-color: #ffb84d; animation: play-track-glow 1.8s ease-in-out infinite; }
+.play-event-bonus[data-claimed] .play-track-node { opacity: 1; filter: none; border-color: #2e7d5a; animation: none; }
+.play-event-bonus button { min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 14px; border: 0; font-weight: 700; background: #ff7ab8; color: #fff; cursor: pointer; }
+.play-event-bonus button:disabled { background: color-mix(in srgb, #8a8278 25%, #fff); color: #5c554d; cursor: default; }
+.play-event-bonus button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+
+/* 함께한 일기 */
+.play-diary { margin-top: 12px; }
+.play-diary h4 { margin: 0 0 6px; font-size: 1rem; }
+.play-diary p { margin: 0; font-size: 0.9rem; color: #5c554d; }
+.play-diary ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.play-diary li { padding: 6px 10px; border-radius: 12px; background: color-mix(in srgb, #fff 75%, transparent); font-size: 0.9rem; animation: play-diary-in 360ms ease-out both; }
+@keyframes play-diary-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes play-diary-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .play-diary li { animation-name: play-diary-fade; }
+  .play-event-missions li[data-done] .play-event-check { animation: play-diary-fade 360ms ease-out both; }
+  .play-event-bonus[data-reached] .play-track-node { animation-duration: 3.6s; }
+}
+
+/* 판정 보정(2026-12-12): 어두운 허브(.play-hub-panel)가 흰 글자를 물려주므로 밝은 카드 안 글자색을 명시한다 */
+.kids-root .play-hub-panel .play-season, .kids-root .play-season { color: #2b2118; }
+.kids-root .play-hub-panel .play-season h3 { color: #fff; }
+.kids-root .play-hub-panel .play-track-events > li { box-sizing: border-box; min-width: 0; max-width: 100%; padding: 12px; border-radius: 20px; background: #fffaf0; color: #2b2118; overflow: hidden; }
+.kids-root .play-hub-panel .play-track-head b { color: #2b2118; font-size: 1.05rem; }
+.kids-root .play-hub-panel .play-track-head small { color: #5c554d; }
+.kids-root .play-hub-panel .play-event-missions li { background: #fff; border: 1px solid #eadfcb; color: #2b2118; }
+.kids-root .play-hub-panel .play-event-missions li > span.break-keep { color: #2b2118; font-weight: 700; }
+.kids-root .play-hub-panel .play-event-bonus { color: #2b2118; }
+.kids-root .play-hub-panel .play-season-note { color: #fff; }
+
+/* 보상 길: 칸이 카드 밖으로 나가지 않게 — 넓으면 5칸, 좁으면 줄바꿈 */
+.play-track-tiers { grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); }
+.play-track-tiers li { min-width: 0; padding: 6px 4px; border-radius: 14px; }
+.play-track-tiers li small { color: #5c554d; font-weight: 700; }
+.play-track-tiers button { max-width: 100%; box-sizing: border-box; }
+.play-track-tiers li[data-reached]:not([data-claimed]) { background: #fff1d6; box-shadow: inset 0 0 0 2px #ffb84d; }
+.play-track-tiers li:not([data-reached]):not([data-claimed]) { opacity: 0.7; }
+.play-track-tiers li[data-claimed] { background: #e6f3ec; }
+
+/* 모험 일지 · 도장 선물 */
+.kids-root .play-hub-panel .play-stamps h3 { color: #fff; }
+.kids-root .play-hub-panel .play-gift-pick { padding: 12px; border-radius: 18px; background: #fff3c4; border: 2px solid #f2b23e; color: #3a2400; }
+.kids-root .play-hub-panel .play-gift-pick > p { margin: 0 0 8px; color: #5a3300; font-weight: 800; font-size: 1.05rem; }
+.play-gift-options button { display: grid; justify-items: center; gap: 4px; min-height: 44px; padding: 10px; border-radius: 16px; border: 2px solid #f2b23e; background: #fff; color: #2b2118; cursor: pointer; }
+.play-gift-options button b { color: #2b2118; }
+.play-gift-options button small { color: #5c554d; }
+.play-gift-options button::after { content: '고르기'; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; border-radius: 12px; background: #ff7ab8; color: #fff; font-weight: 800; }
+.play-gift-options button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+.kids-root .play-hub-panel .play-gift-done { color: #fff; }
+
+/* 도감: 아직 못 만난 동료는 실루엣 */
+.play-companion-list li:not([data-ready]) .play-companion-face img { filter: brightness(0) opacity(0.35); }
+
+/* 간식 반응: 큰 표정 + 하트 */
+.play-care-react { position: relative; display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 12px; margin: 10px 0; padding: 12px; border-radius: 18px; background: #ffe2ef; color: #5a1f3a; animation: play-track-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.play-care-react-face { position: relative; width: 72px; height: 72px; border-radius: 50%; background: #ffd27a; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08); }
+.play-care-react-face i { position: absolute; top: 28px; width: 14px; height: 8px; border-top: 4px solid #3a2400; border-radius: 50% 50% 0 0; }
+.play-care-react-face i:first-child { left: 16px; }
+.play-care-react-face i:nth-child(2) { right: 16px; }
+.play-care-react-face u { position: absolute; left: 50%; top: 42px; width: 22px; height: 12px; translate: -50% 0; border-radius: 0 0 22px 22px; background: #c2413a; }
+.play-care-react-hearts { position: absolute; left: 36px; top: 30px; pointer-events: none; }
+.play-care-react-hearts svg { position: absolute; color: #ff5c9a; fill: currentColor; animation: play-care-heart 1.2s ease-out calc(var(--hr-i) * 90ms) both; --hr-x: calc((var(--hr-i) - 2) * 22px); }
+.play-care-react b { font-size: 1.05rem; }
+@keyframes play-care-heart { from { opacity: 1; transform: translate(0, 0) scale(0.5); } to { opacity: 0; transform: translate(var(--hr-x), -70px) scale(1.2); } }
+@media (prefers-reduced-motion: reduce) {
+  .play-care-react { animation: play-diary-fade 400ms ease-out both; }
+  .play-care-react-hearts svg { animation: play-diary-fade 900ms ease-out both; transform: translate(var(--hr-x), -40px); }
+}
+
+/* 패드 가로: 보상 칸이 다른 목록의 가로 배치를 물려받아 「받기」가 잘리던 문제 — 칸 안은 세로(그림 · N번 · 받기) */
+.kids-root .play-season .play-track-tiers li { display: grid; grid-template-columns: none; justify-items: center; align-content: start; gap: 4px; min-width: 0; padding: 6px 2px; }
+.kids-root .play-season .play-track-tiers li > * { margin: 0; }
+.kids-root .play-hub-panel .play-season > h3 { color: #3b2a1c; }

@@ -2,15 +2,16 @@
 // LCP — StoryWeaver (Pratham Books) ingester
 //
 // 다국어 그림책(책마다 라이선스가 뒷장에 있다 — 대개 CC BY 4.0 이지만 **책마다 읽는다**).
-// API: /api/v1/stories/{id|slug}/read (server-side fetch 가능).
+// API: /api/v1/stories/{id|slug}/read?embed=true (embed 없으면 401).
 // 그림책 구조: FrontCoverPage | StoryPage×N | BackCoverPage.
 //   - StoryPage = 1 페이지 = 1 문단(짧은 문장) + 1 삽화(coverImage.sizes 최대).
 //   - 본문 = StoryPage 텍스트 '\n\n' join → 문단 인덱스 == 페이지 순서.
 //   - illustrations = 페이지별 삽화 URL (링크), idx 가 본문 문단과 정합.
-//   - audioPath = readalong mp3 (단일 스트림 낭독 — 워크스페이스 보이스).
+//   - audioPath = readalong mp3 — **CC BY-NC-ND 라 수집하지 않는다**(2026-12-08 설계 §5). 음성은 자체 TTS.
+//   - 뒷장 Story/Illustration Attribution → 구조화 출처(vocaflow/book-attribution@1).
 // UA 필수 (빈 UA → 403). 텍스트는 content div 만 (삽화 div·스크립트·페이지번호 제거).
 
-import type { RawBook, BookIllustration } from '../types'
+import type { RawBook, BookIllustration, BookPublicationAttribution } from '../types'
 import { storyweaverLicense, storyweaverPageText } from '../ingest-article/storyweaver'
 import { licenseClassOf, type LicenseClass } from '../ingest-article/_curation-spec'
 
@@ -31,9 +32,35 @@ const API = 'https://storyweaver.org.in/api/v1'
  *   Cloudflare 가 Node 의 TLS 핸드셰이크를 핑거프린트 차단하므로(curl 은 통과),
  *   admin/dev 서버 작업인 큐레이션 fetch 는 curl 로 폴백한다.
  */
+/** 책 본문(read) API 는 로그인 세션이 필요하다(2026-12 확인). 운영자 계정 세션 쿠키를 .env 의 STORYWEAVER_SESSION_COOKIE 로만 받는다. */
+function swCookie(): string | null {
+  const v = typeof process !== 'undefined' ? process.env.STORYWEAVER_SESSION_COOKIE?.trim() : undefined
+  return v ? v : null
+}
+
+/** {ok:false, data:{errorCode}} 응답을 사유가 보이는 오류로 바꾼다. */
+export function storyweaverApiError(json: unknown): string | null {
+  const body = json as { ok?: unknown; data?: { errorCode?: unknown; errorMessage?: unknown } } | null
+  if (!body || body.ok !== false) return null
+  const code = body.data?.errorCode
+  const msg = typeof body.data?.errorMessage === 'string' ? body.data.errorMessage : 'request refused'
+  return code === 401
+    ? `StoryWeaver ${code}: ${msg} — 책 본문은 로그인 세션이 필요하다(.env STORYWEAVER_SESSION_COOKIE)`
+    : `StoryWeaver ${String(code ?? '?')}: ${msg}`
+}
+
 async function swFetchJson(url: string): Promise<unknown> {
+  const json = await swFetchRaw(url)
+  const err = storyweaverApiError(json)
+  if (err) throw new Error(err)
+  return json
+}
+
+async function swFetchRaw(url: string): Promise<unknown> {
+  const cookie = swCookie()
+  const headers: Record<string, string> = { 'User-Agent': UA, Accept: 'application/json', ...(cookie ? { Cookie: cookie } : {}) }
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } })
+    const res = await fetch(url, { headers })
     if (res.ok) return await res.json()
   } catch {
     /* 네트워크/TLS 오류 → curl 폴백 */
@@ -44,7 +71,7 @@ async function swFetchJson(url: string): Promise<unknown> {
     const run = promisify(execFile)
     const { stdout } = await run(
       'curl',
-      ['-s', '--max-time', '30', '-H', `User-Agent: ${UA}`, '-H', 'Accept: application/json', url],
+      ['-s', '--max-time', '30', '-H', `User-Agent: ${UA}`, '-H', 'Accept: application/json', ...(cookie ? ['-H', `Cookie: ${cookie}`] : []), url],
       { maxBuffer: 32 * 1024 * 1024 },
     )
     if (stdout && stdout.trim()) return JSON.parse(stdout)
@@ -73,8 +100,6 @@ interface SWRead {
   data?: {
     pages?: SWPage[]
     authors?: Array<{ name: string }>
-    audioPath?: string | null
-    isAudio?: boolean
     level?: string | null
     slug?: string
     language?: string
@@ -132,7 +157,7 @@ export function storyweaverBookLicense(pages: ReadonlyArray<{ pageType: string; 
     .join(' ')
   if (!back.trim()) return null
   if (/all rights reserved/i.test(back)) return null
-  const story = back.match(/Story Attribution:([\s\S]*?)(?=\b[A-Z][a-z]+ Attribution:|$)/)?.[1]
+  const story = back.match(/Story Attribution:([\s\S]*?)(?=\b(?:[A-Z][a-z]+ Attributions?|Other Credits):|$)/)?.[1]
   if (!story) return null
   // 라이선스를 말하는 문장 단위로 본다 — "4.0" 의 점에서 자르지 않도록 「점 + 공백」 에서만 끊는다
   // 한 문장에 언급이 여럿이면(「…CC BY 4.0 license; illustrations released under CC BY-NC…」) 언급마다 따로 본다 —
@@ -155,6 +180,73 @@ export function storyweaverBookLicense(pages: ReadonlyArray<{ pageType: string; 
   const v = label!.match(/-(\d[\d.]*)$/)?.[1]
   const kind = label!.replace(/-\d[\d.]*$/, '').replace(/^CC-BY/, 'CC BY')
   return v ? `${kind} ${v}` : kind
+}
+
+const uniq = (values: string[]) => [...new Set(values.map((v) => v.replace(/\s+/g, ' ').trim()).filter(Boolean))]
+
+/**
+ * 뒷장 기여자 구간에서 글·그림 작가, 출판사, 후원처를 읽어 표기 문장을 만든다.
+ * 실측 형식: "Story Attribution: This story: <제목> is written by <글> . © <출판사> , 2019. Some rights reserved.
+ *   Released under CC BY 4.0 license. … Illustration Attribution: Cover page: <설명>, by <그림> © <출판사>, 2019. …"
+ * 글 작가나 출판사를 못 읽으면 null — 표기 의무를 채울 수 없으니 호출자가 멈춘다(빈 값으로 채우지 않는다).
+ */
+export function storyweaverAttribution(
+  pages: ReadonlyArray<{ pageType: string; html?: string | null }>,
+  book: { title: string; license: string; sourceUrl: string },
+): BookPublicationAttribution | null {
+  const back = pages
+    .filter((p) => p.pageType !== 'StoryPage')
+    .map((p) => storyweaverPageText(p.html ?? ''))
+    .join(' ')
+  const story = back.match(/Story Attribution:([\s\S]*?)(?=\b(?:[A-Z][a-z]+ Attributions?|Other Credits):|$)/)?.[1] ?? ''
+  const illustration = back.match(/(?:Illustration|Images) Attributions?:([\s\S]*?)(?=\b(?:Disclaimer|Some rights reserved\. This book is CC)|$)/)?.[1] ?? ''
+  // 이름 사이 구분은 쉼표와 낱말 「and」만 — \b 없이 쓰면 Alexander 같은 이름이 잘린다.
+  const names = (value: string) => value.split(/\s*,\s*|\s+and\s+/)
+  const written = uniq(
+    [...story.matchAll(/\bis (?:written|retold|adapted) by\s+(.+?)\s*\.?\s*(?:©|The ©)/g)].flatMap((m) => names(m[1]!)),
+  )
+  // 번역본: "is translated by <번역> . The © for this translation lies with <출판사> , 2007." + "Based on Original story: '<원제>' , by <원작> . ©"
+  const translators = uniq(
+    [...story.matchAll(/\bis translated by\s+(.+?)\s*\.?\s*(?:©|The ©)/g)].flatMap((m) => names(m[1]!)),
+  )
+  const original = story.match(/Based on Original story:\s*'\s*(.+?)\s*'\s*,\s*by\s+(.+?)\s*\.?\s*©/)
+  const originalAuthors = original ? uniq(names(original[2]!)) : []
+  const authors = uniq([...written, ...originalAuthors])
+  const publisher = story.match(/©(?:\s*for this \w+ lies with)?\s*([^,©]+?)\s*,\s*\d{4}/)?.[1]?.trim() ?? null
+  // 이름은 마침표·콜론 없이 짧게 — 안내 문구("made possible by Pratham Books' StoryWeaver platform. …")를 이름으로 잡지 않는다.
+  const illustrators = uniq(
+    [...illustration.matchAll(/\bby\s+([^©.:]{1,80}?)\s*©/g)].flatMap((m) => names(m[1]!)),
+  )
+  const donors = uniq(
+    [...back.matchAll(/\b(?:supported|funded|sponsored|made possible) by\s+([^.]{2,120})\./gi)]
+      .map((m) => m[1]!)
+      .filter((d) => !/StoryWeaver platform/i.test(d)),
+  )
+  if (authors.length === 0 || !publisher) return null
+  const byline =
+    translators.length && original
+      ? `translated by ${translators.join(', ')} from the original story '${original[1]}' by ${originalAuthors.join(', ')}`
+      : `written by ${authors.join(', ')}`
+  const parts = [
+    `${book.title} (English)`,
+    byline,
+    ...(illustrators.length ? [`illustrated by ${illustrators.join(', ')}`] : []),
+    `published by ${publisher}`,
+    `under a ${book.license} license`,
+    'first released on StoryWeaver.',
+  ]
+  return {
+    schema: 'vocaflow/book-attribution@1',
+    credit: parts.join(', '),
+    license: book.license,
+    changes: 'No changes to the text. Illustrations are stored by everyEN for display.',
+    sources: [{ title: book.title, url: book.sourceUrl }],
+    authors,
+    ...(translators.length ? { translators } : {}),
+    illustrators,
+    publisher,
+    donors,
+  }
 }
 
 /** StoryWeaver 페이지 html → 순수 본문 텍스트 (삽화 div·스크립트·페이지번호 제거). */
@@ -193,7 +285,8 @@ export async function ingestFromStoryWeaver(sourceId: string): Promise<RawBook> 
   const key = sourceId.trim().replace(/^storyweaver:/, '')
   if (!key) throw new Error('StoryWeaver: empty source_id')
 
-  const url = `${API}/stories/${encodeURIComponent(key)}/read`
+  // `?embed=true` 필수 — 없으면 401(상류 로그인 게이팅, 기사 적재기 2026-09-24 실측과 같다). 응답 모양은 같다.
+  const url = `${API}/stories/${encodeURIComponent(key)}/read?embed=true`
   const json = (await swFetchJson(url)) as SWRead
   const d = json?.data
   if (!d || !Array.isArray(d.pages) || d.pages.length === 0) {
@@ -252,11 +345,7 @@ export async function ingestFromStoryWeaver(sourceId: string): Promise<RawBook> 
   // 표지 — front cover 삽화
   const cover_image_url = front ? largestImage(front) ?? undefined : undefined
 
-  // 낭독 오디오 (readalong) — 단일 스트림
-  const audio_url =
-    d.isAudio && typeof d.audioPath === 'string' && /^https?:\/\//.test(d.audioPath)
-      ? d.audioPath
-      : undefined
+  // 낭독 오디오(readalong)는 CC BY-NC-ND — 응답에 있어도 주소를 남기지 않는다(설계 §5).
 
   const slug = typeof d.slug === 'string' && d.slug ? d.slug : key
 
@@ -268,11 +357,16 @@ export async function ingestFromStoryWeaver(sourceId: string): Promise<RawBook> 
   if (!BOOK_LOADABLE.has(licenseClassOf(license))) {
     throw new Error(`StoryWeaver: 도서로 적재할 수 없는 라이선스(${license} · ${licenseClassOf(license)}) — 검수 필요: ${key}`)
   }
+  const source_url = `https://storyweaver.org.in/stories/${slug}`
+  const publication_attribution = storyweaverAttribution(d.pages, { title, license, sourceUrl: source_url })
+  if (!publication_attribution) {
+    throw new Error(`StoryWeaver: 뒷장에서 글 작가·출판사를 읽지 못해 출처를 만들 수 없다 — 검수 필요: ${key}`)
+  }
 
   return {
     source: 'storyweaver',
     source_id: key,
-    source_url: `https://storyweaver.org.in/stories/${slug}`,
+    source_url,
     title,
     author,
     language: 'en',
@@ -281,7 +375,8 @@ export async function ingestFromStoryWeaver(sourceId: string): Promise<RawBook> 
     fetched_at: new Date(),
     illustrations,
     ...(cover_image_url ? { cover_image_url } : {}),
-    ...(audio_url ? { audio_url } : {}),
+    attribution: publication_attribution.credit,
+    publication_attribution,
     ...(description ? { description } : {}),
   }
 }

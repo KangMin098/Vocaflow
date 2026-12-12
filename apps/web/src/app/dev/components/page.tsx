@@ -152,7 +152,7 @@ export default function TokenTestPage() {
       <header className="border-b border-bd bg-bg2 sticky top-0 z-40 backdrop-blur-sm bg-bg2/80">
         <div className="max-w-page mx-auto px-s-6 py-s-4 flex items-center justify-between">
           <h1 className="font-display text-2xl font-extrabold text-t1">
-            Vocaflow
+            everyEn
           </h1>
           <button
             onClick={() => setTheme(theme === "light" ? "dark" : "light")}
@@ -194,9 +194,9 @@ export default function TokenTestPage() {
           <SectionTitle>1. Typography (4종 폰트)</SectionTitle>
           <div className="space-y-s-3 bg-bg2 p-s-6 rounded-lg border border-bd">
             <p className="font-display text-3xl font-extrabold">Plus Jakarta Sans — Display / Heading</p>
-            <p className="font-body text-base">DM Sans — Body 텍스트입니다. 영어 학습 플랫폼 Vocaflow.</p>
+            <p className="font-body text-base">DM Sans — Body 텍스트입니다. 영어 학습 플랫폼 everyEn.</p>
             <p className="font-serif text-lg italic">Lora — The quick brown fox jumps over the lazy dog. (영어 스크립트 전용)</p>
-            <p className="font-mono text-sm">JetBrains Mono — const greeting = &quot;Hello, Vocaflow&quot;;</p>
+            <p className="font-mono text-sm">JetBrains Mono — const greeting = &quot;Hello, everyEn&quot;;</p>
           </div>
         </section>
 
@@ -818,7 +818,7 @@ export default function TokenTestPage() {
 
         <footer className="border-t border-bd pt-s-6 mt-s-16">
           <p className="text-t3 text-sm font-mono text-center">
-            CLAUDE.md v06.2 · Vocaflow UI Component Catalog · 14 Components Complete
+            CLAUDE.md v06.2 · everyEn UI Component Catalog · 14 Components Complete
           </p>
         </footer>
       </div>

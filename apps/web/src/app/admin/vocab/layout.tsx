@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { VcbSectionNav } from '@/components/admin/vcb/VcbSectionNav'
+import { PlayPipelinePanel } from '@/components/admin/PlayPipelinePanel'
 
 export default async function VcbAdminLayout({ children }: { children: ReactNode }) {
   await requireAdmin('/admin/vocab')
@@ -17,6 +18,7 @@ export default async function VcbAdminLayout({ children }: { children: ReactNode
       {/* 데스크톱 전용 */}
       <div className="hidden lg:block max-w-6xl mx-auto px-6 py-10">
         <VcbSectionNav />
+        <PlayPipelinePanel pipeline="vocab" />
         {children}
       </div>
     </>

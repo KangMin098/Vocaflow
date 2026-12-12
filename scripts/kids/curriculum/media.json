@@ -1,0 +1,626 @@
+{
+  "criteria": "docs/curriculum/KID_SAFE_CRITERIA.md",
+  "review": {
+    "kind": "AI content review",
+    "scope": "Basic color, count, weather, object and animal meanings only. Not child testing or independent mastery."
+  },
+  "voices": {
+    "ko": "Microsoft Heami Desktop",
+    "en": "Microsoft Zira Desktop",
+    "quiz": "Microsoft Heami Desktop"
+  },
+  "quizVoiceProcess": "Prerecorded Microsoft Heami voice, distinct from Microsoft Zira training clips; bilingual system voice pronunciation has not been evaluated by children or a human language specialist. Native Piper DLL was blocked by Windows application policy, Edge TTS returned 403, configured cloud provider returned 401; no control was disabled or rejection bypassed.",
+  "pageNarration": "Each new picture-book page reads its exact two V0 English words in the training voice. Korean introductory guidance remains separate.",
+  "clips": [
+    {
+      "id": "welcome",
+      "lang": "ko",
+      "text": "핍과 함께 소리 놀이를 해요. 큰 재생 단추를 누르면 출발해요."
+    },
+    {
+      "id": "complete",
+      "lang": "ko",
+      "text": "오늘 놀이를 모두 마쳤어요. 집 단추를 누르면 섬으로 돌아가요. 내일 또 만나!"
+    },
+    {
+      "id": "listen",
+      "lang": "ko",
+      "text": "귀 단추로 소리를 듣고 맞는 그림을 골라요. 찾으면 오른쪽 화살표를 눌러요."
+    },
+    {
+      "id": "trace",
+      "lang": "ko",
+      "text": "동그란 점에서 시작해 점선을 따라 큰 글자를 그려요. 손을 떼고 다른 획을 그려도 돼요. 다 그리면 오른쪽 화살표를 눌러요."
+    },
+    {
+      "id": "initial",
+      "lang": "ko",
+      "text": "그림을 눌러 영어 소리를 듣고, 그 낱말의 첫 글자를 골라요. 찾으면 오른쪽 화살표를 눌러요."
+    },
+    {
+      "id": "repeat",
+      "lang": "ko",
+      "text": "그림을 눌러 듣고 같은 소리로 말해 봐요. 마이크를 누르면 내 목소리가 녹음되고 네모를 누르면 멈춰요. 말했으면 체크 단추를 눌러요."
+    },
+    {
+      "id": "guide-book",
+      "lang": "ko",
+      "text": "큰 그림 두 개를 누르면 소리가 나요. 아래 귀 단추로 이야기를 듣고 오른쪽 화살표로 다음 장면을 봐요."
+    },
+    {
+      "id": "things",
+      "lang": "ko",
+      "text": "핍과 하늘도 보고 물건도 찾아봐요. 두 그림을 눌러 영어 소리를 들어요."
+    },
+    {
+      "id": "colors",
+      "lang": "ko",
+      "text": "핍의 색깔 정원이에요. 두 그림의 소리를 들어요."
+    },
+    {
+      "id": "numbers",
+      "lang": "ko",
+      "text": "핍과 하나씩 세어 봐요. 두 그림을 눌러 영어 소리를 들어요."
+    },
+    {
+      "id": "animals",
+      "lang": "ko",
+      "text": "핍의 동물 친구들이에요. 두 그림의 소리를 들어요."
+    },
+    {
+      "id": "done-today",
+      "lang": "ko",
+      "text": "오늘 코스는 모두 마쳤어요. 책 단추를 누르면 그림책을 다시 볼 수 있어요. 내일 다음 놀이에서 만나!"
+    },
+    {
+      "id": "quiz-start",
+      "lang": "ko",
+      "text": "다섯 가지 소리를 찾아볼까? 귀 단추로 소리를 듣고 맞는 그림을 골라요. 찾으면 오른쪽 화살표를 눌러요."
+    },
+    {
+      "id": "quiz-support",
+      "lang": "ko",
+      "text": "소리를 함께 다시 만나 보자! 귀 단추를 눌러 듣고 그림들을 모두 눌러 소리가 어떻게 다른지 들어 봐요. 들은 소리의 그림을 한 번 더 누르고 오른쪽 화살표를 눌러요."
+    },
+    {
+      "id": "quiz-pass",
+      "lang": "ko",
+      "text": "다섯 가지 소리 찾기를 끝냈어요. 오늘은 책을 더 읽어도 좋아요. 다음 코스에서 만나!"
+    },
+    {
+      "id": "red",
+      "lang": "en",
+      "text": "red."
+    },
+    {
+      "id": "blue",
+      "lang": "en",
+      "text": "blue."
+    },
+    {
+      "id": "yellow",
+      "lang": "en",
+      "text": "yellow."
+    },
+    {
+      "id": "green",
+      "lang": "en",
+      "text": "green."
+    },
+    {
+      "id": "orange",
+      "lang": "en",
+      "text": "orange."
+    },
+    {
+      "id": "pink",
+      "lang": "en",
+      "text": "pink."
+    },
+    {
+      "id": "brown",
+      "lang": "en",
+      "text": "brown."
+    },
+    {
+      "id": "black",
+      "lang": "en",
+      "text": "black."
+    },
+    {
+      "id": "white",
+      "lang": "en",
+      "text": "white."
+    },
+    {
+      "id": "one",
+      "lang": "en",
+      "text": "one."
+    },
+    {
+      "id": "two",
+      "lang": "en",
+      "text": "two."
+    },
+    {
+      "id": "three",
+      "lang": "en",
+      "text": "three."
+    },
+    {
+      "id": "four",
+      "lang": "en",
+      "text": "four."
+    },
+    {
+      "id": "five",
+      "lang": "en",
+      "text": "five."
+    },
+    {
+      "id": "six",
+      "lang": "en",
+      "text": "six."
+    },
+    {
+      "id": "seven",
+      "lang": "en",
+      "text": "seven."
+    },
+    {
+      "id": "eight",
+      "lang": "en",
+      "text": "eight."
+    },
+    {
+      "id": "nine",
+      "lang": "en",
+      "text": "nine."
+    },
+    {
+      "id": "ten",
+      "lang": "en",
+      "text": "ten."
+    },
+    {
+      "id": "sun",
+      "lang": "en",
+      "text": "sun."
+    },
+    {
+      "id": "moon",
+      "lang": "en",
+      "text": "moon."
+    },
+    {
+      "id": "star",
+      "lang": "en",
+      "text": "star."
+    },
+    {
+      "id": "rain",
+      "lang": "en",
+      "text": "rain."
+    },
+    {
+      "id": "book",
+      "lang": "en",
+      "text": "book."
+    },
+    {
+      "id": "cup",
+      "lang": "en",
+      "text": "cup."
+    },
+    {
+      "id": "hat",
+      "lang": "en",
+      "text": "hat."
+    },
+    {
+      "id": "egg",
+      "lang": "en",
+      "text": "egg."
+    },
+    {
+      "id": "bear",
+      "lang": "en",
+      "text": "bear."
+    },
+    {
+      "id": "bird",
+      "lang": "en",
+      "text": "bird."
+    },
+    {
+      "id": "cat",
+      "lang": "en",
+      "text": "cat."
+    },
+    {
+      "id": "cow",
+      "lang": "en",
+      "text": "cow."
+    },
+    {
+      "id": "dog",
+      "lang": "en",
+      "text": "dog."
+    },
+    {
+      "id": "fish",
+      "lang": "en",
+      "text": "fish."
+    },
+    {
+      "id": "letter-b",
+      "lang": "en",
+      "text": "B."
+    },
+    {
+      "id": "letter-c",
+      "lang": "en",
+      "text": "C."
+    },
+    {
+      "id": "letter-d",
+      "lang": "en",
+      "text": "D."
+    },
+    {
+      "id": "letter-e",
+      "lang": "en",
+      "text": "E."
+    },
+    {
+      "id": "letter-f",
+      "lang": "en",
+      "text": "F."
+    },
+    {
+      "id": "letter-g",
+      "lang": "en",
+      "text": "G."
+    },
+    {
+      "id": "letter-h",
+      "lang": "en",
+      "text": "H."
+    },
+    {
+      "id": "letter-m",
+      "lang": "en",
+      "text": "M."
+    },
+    {
+      "id": "letter-n",
+      "lang": "en",
+      "text": "N."
+    },
+    {
+      "id": "letter-o",
+      "lang": "en",
+      "text": "O."
+    },
+    {
+      "id": "letter-p",
+      "lang": "en",
+      "text": "P."
+    },
+    {
+      "id": "letter-r",
+      "lang": "en",
+      "text": "R."
+    },
+    {
+      "id": "letter-s",
+      "lang": "en",
+      "text": "S."
+    },
+    {
+      "id": "letter-t",
+      "lang": "en",
+      "text": "T."
+    },
+    {
+      "id": "letter-y",
+      "lang": "en",
+      "text": "Y."
+    },
+    {
+      "id": "quiz-red",
+      "lang": "quiz",
+      "text": "red."
+    },
+    {
+      "id": "quiz-blue",
+      "lang": "quiz",
+      "text": "blue."
+    },
+    {
+      "id": "quiz-yellow",
+      "lang": "quiz",
+      "text": "yellow."
+    },
+    {
+      "id": "quiz-green",
+      "lang": "quiz",
+      "text": "green."
+    },
+    {
+      "id": "quiz-orange",
+      "lang": "quiz",
+      "text": "orange."
+    },
+    {
+      "id": "quiz-pink",
+      "lang": "quiz",
+      "text": "pink."
+    },
+    {
+      "id": "quiz-brown",
+      "lang": "quiz",
+      "text": "brown."
+    },
+    {
+      "id": "quiz-black",
+      "lang": "quiz",
+      "text": "black."
+    },
+    {
+      "id": "quiz-white",
+      "lang": "quiz",
+      "text": "white."
+    },
+    {
+      "id": "quiz-one",
+      "lang": "quiz",
+      "text": "one."
+    },
+    {
+      "id": "quiz-two",
+      "lang": "quiz",
+      "text": "two."
+    },
+    {
+      "id": "quiz-three",
+      "lang": "quiz",
+      "text": "three."
+    },
+    {
+      "id": "quiz-four",
+      "lang": "quiz",
+      "text": "four."
+    },
+    {
+      "id": "quiz-five",
+      "lang": "quiz",
+      "text": "five."
+    },
+    {
+      "id": "quiz-six",
+      "lang": "quiz",
+      "text": "six."
+    },
+    {
+      "id": "quiz-seven",
+      "lang": "quiz",
+      "text": "seven."
+    },
+    {
+      "id": "quiz-eight",
+      "lang": "quiz",
+      "text": "eight."
+    },
+    {
+      "id": "quiz-nine",
+      "lang": "quiz",
+      "text": "nine."
+    },
+    {
+      "id": "quiz-ten",
+      "lang": "quiz",
+      "text": "ten."
+    },
+    {
+      "id": "quiz-sun",
+      "lang": "quiz",
+      "text": "sun."
+    },
+    {
+      "id": "quiz-moon",
+      "lang": "quiz",
+      "text": "moon."
+    },
+    {
+      "id": "quiz-star",
+      "lang": "quiz",
+      "text": "star."
+    },
+    {
+      "id": "quiz-rain",
+      "lang": "quiz",
+      "text": "rain."
+    },
+    {
+      "id": "quiz-book",
+      "lang": "quiz",
+      "text": "book."
+    },
+    {
+      "id": "quiz-cup",
+      "lang": "quiz",
+      "text": "cup."
+    },
+    {
+      "id": "quiz-hat",
+      "lang": "quiz",
+      "text": "hat."
+    },
+    {
+      "id": "quiz-egg",
+      "lang": "quiz",
+      "text": "egg."
+    },
+    {
+      "id": "quiz-bear",
+      "lang": "quiz",
+      "text": "bear."
+    },
+    {
+      "id": "quiz-bird",
+      "lang": "quiz",
+      "text": "bird."
+    },
+    {
+      "id": "quiz-cat",
+      "lang": "quiz",
+      "text": "cat."
+    },
+    {
+      "id": "quiz-cow",
+      "lang": "quiz",
+      "text": "cow."
+    },
+    {
+      "id": "quiz-dog",
+      "lang": "quiz",
+      "text": "dog."
+    },
+    {
+      "id": "quiz-fish",
+      "lang": "quiz",
+      "text": "fish."
+    },
+{
+    "id": "things-page-1",
+    "lang": "en",
+    "text": "Sun. Moon."
+  },
+  {
+    "id": "things-page-2",
+    "lang": "en",
+    "text": "Star. Rain."
+  },
+  {
+    "id": "things-page-3",
+    "lang": "en",
+    "text": "Book. Cup."
+  },
+  {
+    "id": "things-page-4",
+    "lang": "en",
+    "text": "Hat. Egg."
+  },
+  {
+    "id": "things-page-5",
+    "lang": "en",
+    "text": "Red. Blue."
+  },
+  {
+    "id": "colors-page-1",
+    "lang": "en",
+    "text": "Red. Blue."
+  },
+  {
+    "id": "colors-page-2",
+    "lang": "en",
+    "text": "Yellow. Green."
+  },
+  {
+    "id": "colors-page-3",
+    "lang": "en",
+    "text": "Orange. Pink."
+  },
+  {
+    "id": "colors-page-4",
+    "lang": "en",
+    "text": "Brown. Black."
+  },
+  {
+    "id": "colors-page-5",
+    "lang": "en",
+    "text": "White. Star."
+  },
+  {
+    "id": "numbers-page-1",
+    "lang": "en",
+    "text": "One. Two."
+  },
+  {
+    "id": "numbers-page-2",
+    "lang": "en",
+    "text": "Three. Four."
+  },
+  {
+    "id": "numbers-page-3",
+    "lang": "en",
+    "text": "Five. Six."
+  },
+  {
+    "id": "numbers-page-4",
+    "lang": "en",
+    "text": "Seven. Eight."
+  },
+  {
+    "id": "numbers-page-5",
+    "lang": "en",
+    "text": "Nine. Ten."
+  },
+  {
+    "id": "animals-page-1",
+    "lang": "en",
+    "text": "Bear. Bird."
+  },
+  {
+    "id": "animals-page-2",
+    "lang": "en",
+    "text": "Cat. Cow."
+  },
+  {
+    "id": "animals-page-3",
+    "lang": "en",
+    "text": "Dog. Fish."
+  },
+  {
+    "id": "animals-page-4",
+    "lang": "en",
+    "text": "Sun. Moon."
+  },
+  {
+    "id": "animals-page-5",
+    "lang": "en",
+    "text": "Red. Blue."
+  },
+    {
+      "lang": "ko",
+      "id": "room-intro",
+      "text": "핍의 방이야! 그림을 누르면 물건을 골라. 별 단추로 데려오고, 손 단추로 놓아 줘."
+    },
+    {
+      "lang": "ko",
+      "id": "room-buy",
+      "text": "새 친구 물건이 왔어! 방에 놓아 볼까?"
+    },
+    {
+      "lang": "ko",
+      "id": "room-equipped",
+      "text": "멋지다! 우리 방이 더 포근해졌어."
+    },
+    {
+      "lang": "ko",
+      "id": "room-error",
+      "text": "아직 저장하지 못했어. 동그란 화살표를 눌러 다시 해 보자."
+    },
+    {
+      "lang": "ko",
+      "id": "room-short-stars",
+      "text": "별을 조금 더 모아 보자. 오늘 코스를 마치면 별 세 개야."
+    },
+    {
+      "lang": "ko",
+      "id": "time-goodbye",
+      "text": "오늘은 여기까지! 하던 코스는 끝까지 해도 좋아. 내일 또 만나!"
+    }
+  ]
+}

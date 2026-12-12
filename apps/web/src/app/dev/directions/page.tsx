@@ -72,7 +72,7 @@ function DirectionA() {
           }}
         >
           <span style={{ fontFamily: 'var(--font-serif)', fontSize: 17, letterSpacing: '.02em', fontWeight: 600 }}>
-            Vocaflow
+            everyEn
           </span>
           <span style={{ fontSize: 11, color: ink2, letterSpacing: '.06em' }}>{DATE}</span>
         </div>
@@ -271,7 +271,7 @@ function DirectionB() {
         }}
       >
         <span style={{ fontFamily: 'var(--font-serif)', fontSize: 15, fontWeight: 600, letterSpacing: '.03em' }}>
-          Vocaflow
+          everyEn
         </span>
         <span style={{ fontFamily: 'var(--font-ko-text)', fontSize: 11, opacity: 0.86 }}>
           {DATE} · {STREAK}일째
@@ -511,7 +511,7 @@ function DirectionC() {
         }}
       >
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.1em' }}>
-          VOCAFLOW
+          everyEn
         </span>
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: ink2 }}>09.16 WED · D+{STREAK}</span>
       </div>
