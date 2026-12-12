@@ -4,7 +4,7 @@
 // 단계·해금은 실제 기록에서만 계산한다(lib/play-content/companions.ts · decorations.ts). 쓰다듬기·꾸미기는 성장에 산입하지 않는다.
 // 설계: docs/vocaflow-2.0/PLAY_GROWTH_EVENTS.md §4
 import { BookOpen, Check, Heart, Lock } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AGE_LABEL, COMPANIONS, companionState, type CompanionId, type CompanionState } from '@/lib/play-content/companions'
 import { cleanEquipped, DECORATIONS, decorationStates, MAX_EQUIPPED, ruleText, TIER_NAMES, toggleEquipped, type DecorationId } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
@@ -67,7 +67,8 @@ export function CompanionPet({ state, childId, equipped, tapped }: { state: Comp
     const timer = setTimeout(() => setPet(0), 1200)
     return () => clearTimeout(timer)
   }, [pet])
-  return <button type="button" className="play-dragon-pet play-companion-pet" data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfx(companion.voice) }}>
+  return <>
+  <button type="button" className="play-dragon-pet play-companion-pet" data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfx(companion.voice) }}>
     <span className="play-dragon-glow" aria-hidden="true" />
     {equipped.length > 0 && <span className="play-companion-decor" aria-hidden="true">{equipped.map((id, index) => <i key={id} data-slot={index} data-tier={DECORATIONS_BY_ID[id].tier}><DecorArt id={id} /></i>)}</span>}
     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -76,6 +77,28 @@ export function CompanionPet({ state, childId, equipped, tapped }: { state: Comp
     {evolved && <PlayBurst big pieces={20} />}
     {evolved && <span className="play-dragon-evolved break-keep" role="status">변신했어요!</span>}
   </button>
+  {evolved && <EvolveScene state={state} onDone={() => setEvolved(false)} />}
+  </>
+}
+
+/** 진화 연출(약 3.4초): 어두워짐 → 이전 모습 흔들림 → 번쩍 → 새 모습 등장 → 이름 카드. 건너뛰기 가능, 동작 줄이기에서는 페이드만. */
+export function EvolveScene({ state, onDone }: { state: CompanionState; onDone: () => void }) {
+  const { companion, stage } = state
+  const done = useRef(onDone)
+  done.current = onDone
+  useEffect(() => {
+    const timer = setTimeout(() => done.current(), 3600)
+    return () => clearTimeout(timer)
+  }, [])
+  return <div className="play-evolve" role="dialog" aria-modal="false" aria-label={`${companion.name} 진화`} style={{ '--cp-color': companion.color } as React.CSSProperties}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    {stage > 1 && <img className="play-evolve-old" src={`/kids/${companion.art}-${stage - 1}.webp`} alt="" aria-hidden="true" draggable={false} />}
+    <span className="play-evolve-flash" aria-hidden="true" />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className="play-evolve-new" src={`/kids/${companion.art}-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
+    <p className="play-evolve-card break-keep" role="status"><small>{stage}단계</small><b>{companion.stageNames[stage - 1]}</b></p>
+    <button type="button" className="play-evolve-skip" onClick={onDone}>건너뛰기</button>
+  </div>
 }
 
 /** 동료 도감 + 고르기 + 훈련 현황 + 둥지 꾸미기 */

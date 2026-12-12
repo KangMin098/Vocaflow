@@ -72,6 +72,16 @@ describe('나의 영어 나무', () => {
     expect(host.querySelectorAll('.play-companion-decor i')).toHaveLength(1)
     expect(localStorage.getItem('everyen-play-decor:kid-friends')).toBe('["star-lamp"]')
   })
+  it('plays the evolution scene once when a companion has grown since last seen, and can be skipped', async () => {
+    localStorage.setItem('everyen-play-companion:kid-evo', 'lumi')
+    localStorage.setItem('everyen-play-lumi:kid-evo', '1')
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} childId="kid-evo" />))
+    const scene = host.querySelector('.play-evolve')
+    expect(scene?.querySelector('.play-evolve-card b')?.textContent).toBe('아기 루미')
+    expect(localStorage.getItem('everyen-play-lumi:kid-evo')).toBe('2')
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-evolve-skip')!.click())
+    expect(host.querySelector('.play-evolve')).toBeNull()
+  })
   it('hides the listening rate when it was not measured', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ listening: { week: null, lastWeek: null } })} />))
     expect(host.querySelector('.play-growth-listen')).toBeNull()

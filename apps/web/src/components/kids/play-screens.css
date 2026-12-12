@@ -1692,3 +1692,25 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .kids-root .play-companion-pet[data-companion='sera'] img, .kids-root .play-companion-pet[data-companion='jun'] img, .kids-root .play-companion-pet[data-companion='mina'] img, .kids-root .play-companion-pet[data-companion='doha'] img { scale: 1; animation: play-dragon-idle 3.4s ease-in-out infinite; }
 .kids-root .play-companion-pet[data-companion='sera'][data-pet] img, .kids-root .play-companion-pet[data-companion='jun'][data-pet] img { animation: play-dragon-happy 0.9s cubic-bezier(0.3, 1.6, 0.5, 1); }
 @media (prefers-reduced-motion: reduce) { .kids-root .play-companion-pet[data-companion='sera'] img, .kids-root .play-companion-pet[data-companion='jun'] img { animation: play-tree-fade 0.6s ease-out; } }
+
+/* 진화 연출 — 어두워짐 → 흔들림 → 번쩍 → 새 모습 → 이름 카드(3.4초) */
+.play-evolve { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(20, 18, 40, 0.86); animation: play-evolve-dim 3.6s ease forwards; }
+.play-evolve img { position: absolute; max-height: 52vh; max-width: 70vw; object-fit: contain; filter: drop-shadow(0 0 24px var(--cp-color, #ffd23f)); }
+.play-evolve-old { animation: play-evolve-shake 1.2s ease-in-out forwards; }
+.play-evolve-flash { position: absolute; inset: 0; background: radial-gradient(circle, #fff 0%, color-mix(in srgb, var(--cp-color, #ffd23f) 60%, transparent) 40%, transparent 70%); opacity: 0; animation: play-evolve-flash 0.7s ease-out 1.1s forwards; }
+.play-evolve-new { opacity: 0; animation: play-evolve-reveal 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) 1.4s forwards; }
+.play-evolve-card { position: absolute; bottom: 12vh; display: grid; gap: 2px; padding: 10px 22px; border-radius: 18px; background: #fff; color: #2c2a4a; text-align: center; box-shadow: 0 0 0 4px var(--cp-color, #ffd23f), 0 10px 30px rgba(0, 0, 0, 0.4); opacity: 0; animation: play-evolve-card 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 2.1s forwards; }
+.play-evolve-card b { font-size: 22px; }
+.play-evolve-skip { position: absolute; top: 16px; right: 16px; min-height: 44px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.18); color: #fff; font-weight: 700; }
+.play-evolve-skip:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+@keyframes play-evolve-dim { 0% { opacity: 0; } 8%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes play-evolve-shake { 0%, 100% { transform: rotate(0); opacity: 1; } 20% { transform: rotate(-6deg); } 40% { transform: rotate(6deg) scale(1.04); } 60% { transform: rotate(-8deg) scale(1.08); } 80% { transform: rotate(8deg) scale(1.12); opacity: 1; } 99% { opacity: 0; } }
+@keyframes play-evolve-flash { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes play-evolve-reveal { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes play-evolve-card { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .play-evolve-old { display: none; }
+  .play-evolve-flash { display: none; }
+  .play-evolve-new { animation: play-tree-fade 0.6s ease-out 0.6s forwards; }
+  .play-evolve-card { animation: play-tree-fade 0.4s ease-out 1s forwards; }
+}
