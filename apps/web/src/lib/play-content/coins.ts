@@ -1,12 +1,14 @@
 // apps/web/src/lib/play-content/coins.ts
-// 금화 — 실제 학습 기록에서만 계산되는 재화. 놀이 1번 = 1, 기억한 낱말 1개 = 2, 논 날 1일 = 5.
+// 금화 — 실제 학습 기록에서만 계산되는 재화. 놀이 1번 = 1, 기억한 낱말 1개 = 1, 논 날 1일 = 2.
 // 번 금화는 기록에서 다시 계산되므로 사라지지 않는다(쉬어도 줄지 않음). 쓴 금화만 이 기기에 저장한다.
 // 상점 가격은 등급별 고정가(뽑기·확률·현금 구매 없음). 이벤트 아이템은 팔지 않는다.
 
 import { DECORATIONS, decorationStates, type DecorationId, type DecorationTier } from './decorations'
 import type { PlayGrowth } from './growth'
 
-export const COIN_RULES = { play: 1, word: 2, day: 5 } as const
+// 균형(economy 테스트): 보통 학습자(하루 놀이 6·낱말 3)는 하루 11 — 1주 77(1단계 장식+간식),
+// 가장 비싼 아이템(300)은 약 28일. 예전 값(1·2·5 → 하루 17)은 18일 만에 전설 아이템이 열려 목표가 너무 빨리 끝났다.
+export const COIN_RULES = { play: 1, word: 1, day: 2 } as const
 
 export const PRICES: Record<DecorationTier, number> = { 1: 30, 2: 80, 3: 160, 4: 300 }
 
@@ -39,4 +41,18 @@ export function shopItems(growth: PlayGrowth, unlockedBy: readonly DecorationId[
     .filter(state => !state.unlocked && state.decoration.rule.kind !== 'event')
     .map(state => ({ id: state.decoration.id, price: PRICES[state.decoration.tier], affordable: balance >= PRICES[state.decoration.tier] }))
     .sort((a, b) => a.price - b.price)
+}
+
+export interface LearnerProfile { playsPerDay: number; wordsPerDay: number }
+
+export const LEARNER_PROFILES = {
+  light: { playsPerDay: 3, wordsPerDay: 1 },
+  typical: { playsPerDay: 6, wordsPerDay: 3 },
+  heavy: { playsPerDay: 15, wordsPerDay: 8 },
+} as const satisfies Record<string, LearnerProfile>
+
+/** 매일 노는 학습자가 days 일 뒤 번 금화 합계(쓰지 않았다고 가정) */
+export function economyProjection(profile: LearnerProfile, days: number): number {
+  const perDay = profile.playsPerDay * COIN_RULES.play + profile.wordsPerDay * COIN_RULES.word + COIN_RULES.day
+  return Math.max(0, Math.floor(days)) * perDay
 }
