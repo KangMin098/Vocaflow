@@ -25,16 +25,16 @@ export function priceOf(id: DecorationId): number {
   return item ? PRICES[item.tier] : Infinity
 }
 
-/** 남은 금화 = 번 것 − 산 것의 가격 합(음수가 되지 않는다) */
-export function coinBalance(growth: PlayGrowth, bought: readonly DecorationId[]): number {
-  return Math.max(0, coinsEarned(growth).total - bought.reduce((sum, id) => sum + priceOf(id), 0))
+/** 남은 금화 = 번 것 − 산 것의 가격 합 − 그 밖에 쓴 금화(돌봄 등). 음수가 되지 않는다 */
+export function coinBalance(growth: PlayGrowth, bought: readonly DecorationId[], otherSpent = 0): number {
+  return Math.max(0, coinsEarned(growth).total - bought.reduce((sum, id) => sum + priceOf(id), 0) - otherSpent)
 }
 
 export interface ShopItem { id: DecorationId; price: number; affordable: boolean }
 
 /** 상점 진열: 아직 잠긴(기록·선물·이벤트·구매 어느 것으로도 안 열린) 일반 아이템, 싼 것부터 */
-export function shopItems(growth: PlayGrowth, unlockedBy: readonly DecorationId[], bought: readonly DecorationId[]): ShopItem[] {
-  const balance = coinBalance(growth, bought)
+export function shopItems(growth: PlayGrowth, unlockedBy: readonly DecorationId[], bought: readonly DecorationId[], otherSpent = 0): ShopItem[] {
+  const balance = coinBalance(growth, bought, otherSpent)
   return decorationStates(growth, [...unlockedBy, ...bought])
     .filter(state => !state.unlocked && state.decoration.rule.kind !== 'event')
     .map(state => ({ id: state.decoration.id, price: PRICES[state.decoration.tier], affordable: balance >= PRICES[state.decoration.tier] }))
