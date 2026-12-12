@@ -25,6 +25,7 @@ import { useKidsAudio } from './useKidsAudio'
 import { PlayDeviceSetup } from './PlayDeviceSetup'
 import { AudioRecovery } from './AudioRecovery'
 import { PlayGrowthTree, TodayGrowthStrip } from './PlayGrowthTree'
+import { PlayHubSync } from './PlayHubSync'
 import { PlayPraiseButton } from './PlayPraiseVoice'
 import { usePlayLocalRecordings } from './PlayLocalRecordings'
 import { nextSkillToGrow, type PlayGrowth } from '@/lib/play-content/growth'
@@ -140,6 +141,8 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   const timeBlocked = !!rewards && (!rewardState?.available || !!budget?.limitReached) && !budget?.mayContinueCourse
   const canPlay = !timeBlocked && (!!curriculum?.promotionLevelId || quizReady || (!!course && !complete && known && (!curriculum || curriculum.status === 'course')))
   const profile = profiles.find(item => item.id === selectedProfileId)
+  // 서버에서 다른 기기의 놀이 상태를 받아 이 기기 저장소에 쓰면, 허브를 다시 그려 새 값을 읽게 한다
+  const [hubEpoch, setHubEpoch] = useState(0)
   const book = course?.activities.find(activity => activity.kind === 'book')
   const hasLibrary = !!library?.length && (library.length > 1 || !book)
   const libraryBooks = library?.map(entry => ({ ...entry, onPage: entry.onPage ? async (readId: string, page: number) => { const next = await entry.onPage!(readId, page); if (next) changed(next); return next } : undefined }))
@@ -163,7 +166,8 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
       <Image className="kids-island-art" src="/kids/media/island/map-v2.webp" alt="" width={1536} height={1024} priority aria-hidden="true" />
       {expansion && (boardSpot || boardDay) && <div className="play-board-band"><span className="play-board-level">{boardSpot ? `${boardSpot.island.title} · 레벨 ${boardSpot.level.order}` : ''}{boardUnit && <small>{boardUnit.title}</small>}</span>{boardDay && <b className="play-board-day">{boardDay}</b>}</div>}
       {expansion && review && onReview && <PlayReview due={review.due} pool={review.pool} choices={review.choices} play={src => void play(src)} stop={stop} onSubmit={(word, choice) => onReview(expansion.childId, word, choice)} />}
-      {growth && <PlayGrowthTree growth={growth} childId={expansion?.childId ?? selectedProfileId ?? undefined} levelOrder={boardSpot?.level.order ?? null} onNextPlay={() => document.querySelector('.kids-home-footer')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}
+      {growth && <PlayHubSync childId={expansion?.childId ?? selectedProfileId ?? undefined} onApplied={() => setHubEpoch(epoch => epoch + 1)} />}
+      {growth && <PlayGrowthTree key={hubEpoch} growth={growth} childId={expansion?.childId ?? selectedProfileId ?? undefined} levelOrder={boardSpot?.level.order ?? null} onNextPlay={() => document.querySelector('.kids-home-footer')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}
       {course && (expansion ? <KidsCourseCards course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} /> : <KidsJourney course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />)}
       <div className="kids-moru-home"><Moru mood={complete ? 'happy' : playing ? 'wonder' : 'welcome'} />{course && <button className="kids-button kids-home-ear" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</div>
       <div className="kids-start-wrap">
