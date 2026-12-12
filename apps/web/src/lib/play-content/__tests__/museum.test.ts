@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/museum.test.ts
 import { describe, expect, it } from 'vitest'
-import { buildMuseum, completedHalls, hallSeenId, MUSEUM_HALLS, markSeen, newlyCompleted, MUSEUM_TOTAL, museumSeenKey, newlyFilled, parseSeen } from '../museum'
+import { buildMuseum, completedHalls, hallSeenId, MUSEUM_HALLS, markSeen, museumPreview, museumQuiz, newlyCompleted, MUSEUM_TOTAL, museumSeenKey, newlyFilled, openHalls, parseSeen } from '../museum'
 
 const g = (known: number) => ({ words: { known, met: known, next: 10, previous: 0 } })
 
@@ -56,5 +56,32 @@ describe('museum', () => {
     expect(completedHalls(m)).toEqual({ done: 1, total: 7 })
     expect(newlyFilled(m, [hallSeenId('family')])).toHaveLength(6)
     expect(newlyCompleted(buildMuseum(g(0), ['cat']), [])).toEqual([])
+  })
+})
+
+describe('museum preview · quiz', () => {
+  it('잠긴 다음 전시실: 문턱 방식은 앞 빈 칸 + 1', () => {
+    const m = buildMuseum(g(3))
+    expect(openHalls(m).map(h => h.id)).toEqual(['animal'])
+    const p = museumPreview(m)
+    expect(p?.kind).toBe('locked')
+    expect(p?.hall.id).toBe('food')
+    expect(p && p.kind === 'locked' && p.need).toBe(MUSEUM_HALLS[0].words.length - 3 + 1)
+  })
+  it('모두 열리면 남은 칸, 모두 완성이면 null', () => {
+    const words = MUSEUM_HALLS.map(h => h.words[0])
+    const p = museumPreview(buildMuseum(g(0), words))
+    expect(p?.kind).toBe('progress')
+    expect(museumPreview(buildMuseum(g(999)))).toBeNull()
+  })
+  it('되짚기 문제: 같은 전시실 오답 2개, 정답 포함, 결정적', () => {
+    const ko = (w: string) => ({ cat: '고양이', dog: '개', bird: '새' } as Record<string, string>)[w] ?? `뜻-${w}`
+    const word = MUSEUM_HALLS[0].words[1]
+    const q = museumQuiz('animal', word, ko)!
+    expect(q.choices).toHaveLength(3)
+    expect(q.choices).toContain(ko(word))
+    expect(new Set(q.choices).size).toBe(3)
+    expect(museumQuiz('animal', word, ko)).toEqual(q)
+    expect(museumQuiz('animal', word, () => undefined)).toBeNull()
   })
 })

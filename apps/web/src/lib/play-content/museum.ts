@@ -79,3 +79,51 @@ export function newlyCompleted(museum: Museum, seen: readonly string[]): MuseumH
 export function completedHalls(museum: Museum): { done: number; total: number } {
   return { done: museum.halls.filter(hall => hall.complete).length, total: museum.halls.length }
 }
+
+/** 열린 전시실: 첫 전시실이거나 한 칸이라도 채운 전시실 */
+export function openHalls(museum: Museum): MuseumHall[] {
+  return museum.halls.filter((hall, index) => index === 0 || hall.filled > 0)
+}
+
+/**
+ * 다음 전시실 미리보기. 아직 열리지 않은 첫 전시실이 있으면 잠긴 미리보기(need: 열리기까지 기억할 낱말 수),
+ * 모두 열렸으면 완성에 가장 가까운 미완성 전시실까지 남은 칸 수. 모두 완성이면 null(없는 전시실을 지어내지 않는다).
+ * 문턱 방식은 앞 전시실의 빈 칸을 모두 채워야 다음 칸이 켜지므로 그 수 + 1, 낱말 방식은 그 전시실 낱말 하나면 열린다.
+ */
+export function museumPreview(museum: Museum): { kind: 'locked'; hall: MuseumHall; need: number } | { kind: 'progress'; hall: MuseumHall; left: number } | null {
+  const open = new Set(openHalls(museum).map(hall => hall.id))
+  const lockedIndex = museum.halls.findIndex(hall => !open.has(hall.id))
+  if (lockedIndex >= 0) {
+    const hall = museum.halls[lockedIndex]
+    const need = museum.mode === 'count'
+      ? museum.halls.slice(0, lockedIndex).reduce((sum, item) => sum + item.slots.length - item.filled, 0) + 1
+      : 1
+    return { kind: 'locked', hall, need }
+  }
+  const pending = museum.halls.filter(hall => !hall.complete).sort((a, b) => (a.slots.length - a.filled) - (b.slots.length - b.filled))
+  return pending[0] ? { kind: 'progress', hall: pending[0], left: pending[0].slots.length - pending[0].filled } : null
+}
+
+export interface MuseumQuiz { word: string; answer: string; choices: string[] }
+
+/**
+ * 진열품 되짚기 한 문제: 뜻 3개 중 고르기. 오답은 같은 전시실 낱말의 뜻에서 고른다(뜻이 같거나 없는 낱말 제외).
+ * 고르기 순서는 낱말 위치로 정해진다(시계·난수 없음). 오답이 2개가 안 되면 null. 성장·숙달에 산입하지 않는다.
+ */
+export function museumQuiz(hallId: MuseumHallId, word: string, meaning: (word: string) => string | undefined): MuseumQuiz | null {
+  const hall = MUSEUM_HALLS.find(item => item.id === hallId)
+  const answer = meaning(word)
+  if (!hall || !answer) return null
+  const words: readonly string[] = hall.words
+  const at = words.indexOf(word)
+  const others: string[] = []
+  for (let step = 1; step < words.length && others.length < 2; step += 1) {
+    const ko = meaning(words[(at + step) % words.length])
+    if (ko && ko !== answer && !others.includes(ko)) others.push(ko)
+  }
+  if (others.length < 2) return null
+  const slot = Math.max(0, at) % 3
+  const choices = [...others]
+  choices.splice(slot, 0, answer)
+  return { word, answer, choices }
+}

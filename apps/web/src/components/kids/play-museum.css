@@ -8,7 +8,7 @@
 .play-museum-tabs button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; min-width: 44px; padding: 0 14px; border: 2px solid #d8c3a0; border-radius: 14px; background: #fffaf1; color: inherit; font-weight: 700; cursor: pointer; }
 .play-museum-tabs button:not([data-done])[aria-selected="true"] { background: #8a5a1f; border-color: #8a5a1f; color: #fff; }
 .play-museum-tabs button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
-.play-museum-hall { --hall-bg: #3a2b20; --hall-bg2: #2a1e16; --case: #fffaf1; --case-edge: #d8c3a0; --hall-ink: #f4e6cf; padding: 16px; border-radius: 18px; background: linear-gradient(var(--hall-bg), var(--hall-bg2)); }
+.play-museum-hall { --hall-bg: #3a2b20; --hall-bg2: #2a1e16; --case: #fffaf1; --case-edge: #d8c3a0; --hall-ink: #f4e6cf; position: relative; overflow: hidden; padding: 16px; border-radius: 18px; background: linear-gradient(var(--hall-bg), var(--hall-bg2)); }
 .play-museum-hall[data-hall="animal"] { --hall-bg: #2f5a3a; --hall-bg2: #1f3d27; --case: #f3fbe9; --case-edge: #9cc48a; }
 .play-museum-hall[data-hall="food"] { --hall-bg: #8a3d22; --hall-bg2: #5e2814; --case: #fff4e6; --case-edge: #e6a874; }
 .play-museum-hall[data-hall="color"] { --hall-bg: #4a3a8a; --hall-bg2: #2e245c; --case: #f6f1ff; --case-edge: #b7a6ea; }
@@ -16,28 +16,13 @@
 .play-museum-hall[data-hall="feeling"] { --hall-bg: #8a3a5c; --hall-bg2: #5c243d; --case: #fff0f6; --case-edge: #e2a0bd; }
 .play-museum-hall[data-hall="family"] { --hall-bg: #7a5a1f; --hall-bg2: #523b12; --case: #fff8e6; --case-edge: #ddb86a; }
 .play-museum-hall[data-hall="body"] { --hall-bg: #2b5f5c; --hall-bg2: #1a3f3d; --case: #eafaf8; --case-edge: #86c9c2; }
-.play-museum-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.play-museum-case { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 10px 6px 8px; border-radius: 14px; background: var(--case); border: 3px solid var(--case-edge); box-shadow: inset 0 10px 18px rgba(255, 255, 255, .7), 0 5px 0 rgba(0, 0, 0, .25); color: #2a1e16; }
-.play-museum-case:not([data-filled]) { background: rgba(255, 255, 255, .08); border-style: dashed; border-color: rgba(255, 255, 255, .35); box-shadow: none; }
-.play-museum-case-art { position: relative; z-index: 1; display: grid; place-items: center; width: 72px; height: 72px; overflow: hidden; }
-.play-museum-case:not([data-filled]) .play-museum-case-art { filter: brightness(0) invert(1); opacity: .22; }
-.play-museum-label { position: relative; z-index: 1; font-weight: 800; font-size: 1rem; color: #2a1e16; text-align: center; }
-.play-museum-ko { position: relative; z-index: 1; font-size: .85rem; color: #5e3d14; text-align: center; }
-.play-museum-label-empty { font-weight: 700; font-size: .85rem; color: var(--hall-ink); opacity: .75; }
 .play-museum-listen { position: relative; z-index: 1; display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 2px solid var(--case-edge); border-radius: 999px; background: #fff; color: #2a1e16; cursor: pointer; }
 .play-museum-listen:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
 .play-museum-tabs button[data-done] { border-color: #c99a3a; background: linear-gradient(#f6dc8f, #e2b552); color: #3b2a1a; }
 .play-museum-tabs button[data-done][aria-selected="true"] { box-shadow: 0 0 0 3px #8a5a1f; }
-@media (orientation: landscape) and (min-width: 1000px) {
-  .play-museum-cases { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
-  .play-museum-case { padding: 14px 8px 10px; }
-  .play-museum-case-art { width: 96px; height: 96px; }
-  .play-museum-label { font-size: 1.15rem; }
-}
 .play-museum-spot { position: absolute; inset: -10px 0 0; z-index: 0; background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(255, 236, 170, .75), transparent 70%); opacity: 0; animation: play-museum-spot 1.6s var(--ease, ease) forwards; }
 .play-museum-case[data-reveal] .play-museum-case-art { animation: play-museum-rise 900ms var(--ease, ease) both; animation-delay: inherit; }
 .play-museum-plaque { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: linear-gradient(#e9c56b, #c99a3a); color: #3b2a1a; font-weight: 700; }
-.play-museum-hint { margin: 12px 0 0; color: #e6d6bc; }
 @keyframes play-museum-spot { 0% { opacity: 0 } 30% { opacity: 1 } 100% { opacity: .35 } }
 @keyframes play-museum-rise { from { opacity: 0; transform: translateY(10px) scale(.6) } to { opacity: 1; transform: none } }
 @keyframes play-museum-fade { from { opacity: 0 } to { opacity: 1 } }
@@ -72,4 +57,52 @@
   .play-museum-exhibit, .play-museum-ceremony-plaque { animation-name: play-museum-fade; }
   .play-museum-stamp { animation-name: play-museum-fade; }
   .play-museum-confetti i { top: calc(8% + var(--i) * 5%); animation: play-museum-twinkle 1.2s calc(var(--i) * 80ms) ease-in-out 2; }
+}
+/* 전시실 장면: 벽·징두리·바닥 위 받침대, 채운 받침대는 위에서 조명 원뿔이 비춘다 */
+.play-museum-wall { position: absolute; inset: 0 0 auto; height: 58%; background: linear-gradient(rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)), repeating-linear-gradient(90deg, transparent 0 120px, rgba(0, 0, 0, .12) 120px 122px); border-bottom: 6px solid rgba(0, 0, 0, .25); pointer-events: none; }
+.play-museum-cases { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; margin: 0; padding: 8px 0 0; list-style: none; }
+.play-museum-case { position: relative; flex: 0 1 132px; display: grid; justify-items: center; align-content: end; gap: 0; padding-top: 14px; color: #2a1e16; }
+.play-museum-cone { position: absolute; z-index: 0; top: -14px; left: 50%; width: 130%; height: 120px; transform: translateX(-50%); background: linear-gradient(rgba(255, 240, 190, .55), rgba(255, 240, 190, 0)); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); pointer-events: none; }
+.play-museum-case-art { position: relative; z-index: 1; display: grid; place-items: center; width: 88px; height: 88px; padding: 0; border: 3px solid var(--case-edge); border-radius: 50% 50% 14px 14px; background: radial-gradient(circle at 50% 35%, #fff, var(--case)); box-shadow: inset 0 -6px 10px rgba(0, 0, 0, .08); overflow: hidden; color: inherit; }
+button.play-museum-case-art { cursor: pointer; min-width: 44px; min-height: 44px; transition: transform var(--dur-fast, 150ms) var(--ease, ease); }
+button.play-museum-case-art:hover, .play-museum-case[data-active] button.play-museum-case-art { transform: translateY(-4px); box-shadow: 0 0 0 4px #ffe7a6, inset 0 -6px 10px rgba(0, 0, 0, .08); }
+button.play-museum-case-art:focus-visible { outline: 3px solid #1f6feb; outline-offset: 3px; }
+.play-museum-case:not([data-filled]) .play-museum-case-art { border-style: dashed; border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .08); }
+.play-museum-case:not([data-filled]) .play-museum-case-art > * { filter: brightness(0) invert(1); opacity: .25; }
+.play-museum-plinth { position: relative; z-index: 1; width: 104px; height: 22px; margin-top: -2px; border-radius: 4px 4px 2px 2px; background: linear-gradient(#f4ead8, #cdb894); box-shadow: 0 6px 0 rgba(0, 0, 0, .3); }
+.play-museum-case:not([data-filled]) .play-museum-plinth { background: linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, .12)); }
+.play-museum-label { position: relative; z-index: 1; display: grid; justify-items: center; margin-top: 10px; padding: 4px 10px; min-width: 88px; border-radius: 6px; background: #fffaf1; color: #2a1e16; font-weight: 800; font-size: 1rem; text-align: center; box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.play-museum-ko { font-size: .85rem; font-weight: 700; color: #5e3d14; }
+.play-museum-label-empty { background: rgba(0, 0, 0, .35); color: #fffaf1; font-size: .85rem; font-weight: 700; box-shadow: none; }
+.play-museum-hint { position: relative; margin: 12px 0 0; padding: 8px 12px; border-radius: 10px; background: rgba(0, 0, 0, .45); color: #fffaf1; font-weight: 600; line-height: 1.5; }
+.play-museum-listen { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; }
+.play-museum-hall .play-museum-plaque { position: relative; }
+@media (orientation: landscape) and (min-width: 1000px) {
+  .play-museum-case { flex-basis: 150px; }
+  .play-museum-case-art { width: 104px; height: 104px; }
+  .play-museum-plinth { width: 120px; }
+  .play-museum-label { font-size: 1.15rem; }
+}
+/* 살펴보기 + 되짚기 한 문제 */
+.play-museum-detail { position: relative; display: grid; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #fffaf1; color: #2a1e16; animation: play-museum-plaque 400ms var(--ease, ease) both; }
+.play-museum-detail-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.play-museum-detail-head strong { font-size: 1.4rem; margin-right: auto; }
+.play-museum-close, .play-museum-choices button { min-height: 44px; min-width: 44px; padding: 0 16px; border: 2px solid #d8c3a0; border-radius: 12px; background: #fff; color: #2a1e16; font-weight: 800; cursor: pointer; }
+.play-museum-close:focus-visible, .play-museum-choices button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+.play-museum-quiz p { margin: 0; font-weight: 700; }
+.play-museum-quiz small { font-weight: 600; color: #5e3d14; }
+.play-museum-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.play-museum-choices button[data-state="right"] { background: #2e7d5a; border-color: #2e7d5a; color: #fff; }
+.play-museum-choices button[data-state="wrong"] { background: #fbe9e6; border-color: #9c3a30; color: #9c3a30; }
+.play-museum-choices button[data-state="wrong"]::before { content: '다시 · '; }
+.play-museum-choices button[data-state="right"]::before { content: '정답 · '; }
+.play-museum-feedback { min-height: 1.5em; }
+/* 다음 전시실 미리보기 */
+.play-museum-next { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 2px dashed #b89c6e; background: repeating-linear-gradient(135deg, #efe3cc 0 12px, #e8dabd 12px 24px); color: #3b2a1a; }
+.play-museum-next p { margin: 0; line-height: 1.5; }
+.play-museum-next strong { margin-right: 6px; }
+.play-museum-next-door { display: grid; place-items: center; flex: 0 0 auto; width: 48px; height: 56px; border-radius: 24px 24px 4px 4px; background: linear-gradient(#6b4a2a, #3b2a1a); color: #ffe7a6; }
+@media (prefers-reduced-motion: reduce) {
+  button.play-museum-case-art:hover, .play-museum-case[data-active] button.play-museum-case-art { transform: none; }
+  .play-museum-detail { animation-name: play-museum-fade; }
 }
