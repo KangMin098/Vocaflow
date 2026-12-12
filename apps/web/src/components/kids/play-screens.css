@@ -1555,3 +1555,28 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .kids-root .play-tree-stage-box .play-tree-rays { opacity: 0.35; }
 .kids-root .play-tree-stage-box .play-dragon-pet { right: 4%; bottom: 15%; }
 .kids-root .play-tree-stage-box .play-tree-pip { left: 9%; bottom: 6%; }
+
+/* 비교 우위 85 — 큰 보상 팝업·누르기 반응·장면 속 나무 확대 */
+.kids-root .play-tree-stage-box .play-growth-stage-now { scale: 1.22; transform-origin: 50% 100%; }
+.kids-root .play-tree-reward-backdrop { position: absolute; inset: 0; z-index: 5; background: radial-gradient(circle at 50% 50%, rgba(255, 214, 90, 0.35), rgba(20, 18, 40, 0.72) 70%); animation: play-reward-dim 3.6s ease-out forwards; }
+.kids-root .play-tree-reward { width: min(86%, 380px); padding: 64px 22px 20px; animation: play-reward-pop 3.6s cubic-bezier(0.3, 1.5, 0.5, 1) forwards; }
+.kids-root .play-tree-reward > b { font-size: 28px; }
+.kids-root .play-tree-reward-icon { position: absolute; left: 50%; top: -46px; translate: -50% 0; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: #2f80ed; color: #fff; box-shadow: 0 0 0 6px #fff, 0 0 30px 8px rgba(255, 214, 90, 0.8); animation: play-reward-spin 1s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.kids-root .play-tree-reward[data-item='sun'] .play-tree-reward-icon { background: #f5a623; }
+.kids-root .play-tree-reward[data-item='feed'] .play-tree-reward-icon { background: #8e44d6; }
+.kids-root .play-tree-reward[data-item='sun'] > b { color: #e08a00; }
+.kids-root .play-tree-reward[data-item='feed'] > b { color: #8e44d6; }
+.kids-root .play-tree-reward-icon svg { width: 52px; height: 52px; }
+.kids-root .play-tree-reward-pip { position: absolute; right: -34px; bottom: -18px; width: 96px; height: auto; animation: play-pip-cheer 0.6s ease-in-out 4; }
+.kids-root .play-tree-tap-ring { position: absolute; left: 50%; bottom: 30%; pointer-events: none; }
+.kids-root .play-tree-tap-ring i { position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; border-radius: 50%; border: 6px solid var(--sp-glow, #8fe36a); opacity: 0; animation: play-tap-ring 0.9s ease-out forwards; }
+.kids-root .play-tree-tap-ring i + i { border-color: #ffd23f; animation-delay: 0.15s; }
+.kids-root .play-tree-stage-box[data-tapped] .play-tree-pip, .kids-root .play-tree-stage-box[data-tapped] .play-dragon-pet img { animation: play-dragon-happy 0.9s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes play-tap-ring { 0% { opacity: 0.95; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes play-reward-dim { 0% { opacity: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes play-reward-pop { 0% { opacity: 0; transform: scale(0.4); } 12% { opacity: 1; transform: scale(1.06); } 20%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.9); visibility: hidden; } }
+@keyframes play-reward-spin { 0% { transform: scale(0) rotate(-180deg); } 100% { transform: scale(1) rotate(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .kids-root .play-tree-reward, .kids-root .play-tree-reward-icon, .kids-root .play-tree-reward-pip, .kids-root .play-tree-stage-box[data-tapped] .play-tree-pip, .kids-root .play-tree-stage-box[data-tapped] .play-dragon-pet img { animation: play-tree-fade 0.6s ease-out; }
+  .kids-root .play-tree-tap-ring i { animation: play-dragon-heart-fade 0.8s ease-out forwards; }
+}

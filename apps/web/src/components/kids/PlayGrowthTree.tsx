@@ -125,7 +125,7 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
   }
   return <div className="play-tree-live" data-item={active?.id} data-species={species.id} style={{ '--sp-petal': species.petal, '--sp-fruit': species.fruit, '--sp-glow': species.glow } as React.CSSProperties} data-stage={stage} data-grew={grewToday || undefined} data-watered={watered || undefined}>
     <p className="play-tree-species break-keep"><b>레벨 {species.level}</b> {species.name}{upcoming && <small>다음 레벨: {upcoming.name}</small>}</p>
-    <div className="play-tree-stage-box">
+    <div className="play-tree-stage-box" data-tapped={shake || undefined}>
       <span className="play-tree-sky" aria-hidden="true" />
       <span className="play-tree-rays" aria-hidden="true" />
       <span className="play-tree-aura" aria-hidden="true" />
@@ -136,9 +136,15 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
       <button type="button" className="play-tree-tap" data-shake={shake || undefined} aria-label={`${species.name} ${stage}단계 ${STAGE_NAMES[stage - 1]}. 눌러서 흔들어 봐요`} onClick={() => { setShake(count => count + 1); sfx('rustle') }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="play-growth-stage-now" src={speciesArt(species, stage)} alt="" draggable={false} />
+        {shake > 0 && <span className="play-tree-tap-ring" key={`ring-${shake}`} aria-hidden="true"><i /><i /></span>}
+        {shake > 0 && <PlayBurst key={`burst-${shake}`} pieces={10} />}
         {shake > 0 && <span className="play-tree-leaves" key={shake} aria-hidden="true">{Array.from({ length: 10 }, (_, index) => <i key={index} style={{ '--leaf-x': `${8 + index * 9}%`, '--leaf-d': `${index * 60}ms` } as React.CSSProperties} />)}</span>}
       </button>
-      {active && <div className="play-tree-reward" role="status">
+      {active && <span className="play-tree-reward-backdrop" aria-hidden="true" />}
+      {active && <div className="play-tree-reward" role="status" data-item={active.id}>
+        <span className="play-tree-reward-icon" aria-hidden="true">{ITEM_ICON[active.id]}</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="play-tree-reward-pip" src={`/kids/pip-evo-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
         <b className="break-keep">{TREE_ITEMS.find(item => item.id === active.id)?.label} {active.given}개 · 나무가 쑥쑥!</b>
         <ul>{active.skills.map(skill => <li key={skill} data-skill={skill}>{SKILL_VIEW[skill].label} <em>+{growth.skills[skill].today}</em></li>)}</ul>
         {growth.words.known > 0 && <p className="break-keep"><i style={{ background: species.fruit }} aria-hidden="true" />기억한 낱말 열매 <em>{growth.words.known}</em>개</p>}
