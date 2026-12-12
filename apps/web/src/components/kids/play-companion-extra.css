@@ -135,3 +135,8 @@
   .play-care-react { animation: play-diary-fade 400ms ease-out both; }
   .play-care-react-hearts svg { animation: play-diary-fade 900ms ease-out both; transform: translate(var(--hr-x), -40px); }
 }
+
+/* 패드 가로: 보상 칸이 다른 목록의 가로 배치를 물려받아 「받기」가 잘리던 문제 — 칸 안은 세로(그림 · N번 · 받기) */
+.kids-root .play-season .play-track-tiers li { display: grid; grid-template-columns: none; justify-items: center; align-content: start; gap: 4px; min-width: 0; padding: 6px 2px; }
+.kids-root .play-season .play-track-tiers li > * { margin: 0; }
+.kids-root .play-hub-panel .play-season > h3 { color: #3b2a1c; }
