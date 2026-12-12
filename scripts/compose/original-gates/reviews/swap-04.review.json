@@ -1,0 +1,345 @@
+{
+  "reviewer": "o-review-swap-04",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T22:00:00+09:00",
+  "chunk": "04",
+  "reviews": [
+    {
+      "article_id": "7f25b9d7-2a38-470b-9af6-c93ac7308041",
+      "content_hash": "f5bd6c835ca5aaf66f34394e6fbb0cb96fc54583931f9c2703d23c5d16c280b1",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인. 주름(골판) 구조가 같은 재료로 굽힘 강성을 크게 높인다는 핵심은 정확. 「추가 비용이 전혀 없다」는 성형 공정을 무시한 단순화이나 비유적 맥락",
+      "evidence": [
+        {
+          "claim": "주름진 금속판은 평판보다 훨씬 큰 하중을 견딘다",
+          "source": "Corrugated sheet — second moment of area increase (standard structural mechanics)",
+          "ok": true
+        },
+        {
+          "claim": "지붕·상자 골판지·잎맥 주름에 같은 원리",
+          "source": "Corrugated roofing/cardboard; leaf folding (biomechanics, e.g. Kobayashi et al. 1998)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "7f25b9d7-2a38-470b-9af6-c93ac7308041",
+      "content_hash": "f5bd6c835ca5aaf66f34394e6fbb0cb96fc54583931f9c2703d23c5d16c280b1",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "800644c6-88db-40d2-9159-c2c43f59f582",
+      "content_hash": "fa1bb9b1ffd7163bc683c8c09ec08a3f4b193d7f8d2980b634a12ba9f41caaf8",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인",
+      "evidence": [
+        {
+          "claim": "지역마다 도량형이 달랐고 공공장소에 표준 분동을 두었다",
+          "source": "History of weights and measures — town standard weights kept in market halls/churches (e.g. Zupko, British Weights and Measures)",
+          "ok": true
+        },
+        {
+          "claim": "더 넓은 지역이 단일 원기를 공유하며 지역 단위가 사라짐",
+          "source": "Metric/imperial standardization, national prototype standards",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "800644c6-88db-40d2-9159-c2c43f59f582",
+      "content_hash": "fa1bb9b1ffd7163bc683c8c09ec08a3f4b193d7f8d2980b634a12ba9f41caaf8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "817783df-6673-4b54-8dbc-8e00c3658172",
+      "content_hash": "7810ea62192eb5fb231646eba3eec72a627a5554f00448d672320103e9a3f4fe",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인",
+      "evidence": [
+        {
+          "claim": "반복 읽기는 익숙함의 착각을 낳고 인출 연습이 더 효과적",
+          "source": "Karpicke & Roediger 2008; Roediger & Karpicke 2006 (testing effect)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "817783df-6673-4b54-8dbc-8e00c3658172",
+      "content_hash": "7810ea62192eb5fb231646eba3eec72a627a5554f00448d672320103e9a3f4fe",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 「the surest path to revision」의 revision 이 어색함(시험 공부 의미면 'to learning it'·'to remembering' 등이 자연스러움). 그 외 문법 오류 없음"
+    },
+    {
+      "article_id": "8378d4bc-bdaf-41a4-b9d7-8a1ef09a6877",
+      "content_hash": "5a0633410dcee279dad462d59ebe1df5cbce34c8dead6423b11346723c406a51",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인",
+      "evidence": [
+        {
+          "claim": "많은 씨앗이 휴면하며 발아 시기를 분산(위험 분산)",
+          "source": "Seed dormancy and bet-hedging (Baskin & Baskin, Seeds)",
+          "ok": true
+        },
+        {
+          "claim": "일부 씨앗은 긴 저온 기간 후에만 발아",
+          "source": "Cold stratification requirement — standard plant physiology",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "8378d4bc-bdaf-41a4-b9d7-8a1ef09a6877",
+      "content_hash": "5a0633410dcee279dad462d59ebe1df5cbce34c8dead6423b11346723c406a51",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "8ba79af6-6a08-47aa-9cff-c9abfa429061",
+      "content_hash": "3e3cbfba028ce871e727526a3a0733b6e5948969c41575f6155908de48529bd7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인(단순화된 설명)",
+      "evidence": [
+        {
+          "claim": "훈련은 근육에 미세 손상을 주고 회복 중 적응이 일어난다",
+          "source": "Supercompensation / training adaptation (exercise physiology)",
+          "ok": true
+        },
+        {
+          "claim": "회복 없는 반복 훈련은 수행 저하",
+          "source": "Overreaching/overtraining syndrome (Meeusen et al. 2013)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "8ba79af6-6a08-47aa-9cff-c9abfa429061",
+      "content_hash": "3e3cbfba028ce871e727526a3a0733b6e5948969c41575f6155908de48529bd7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "8bb5a1f2-d392-493c-a936-4de2c32e7555",
+      "content_hash": "b7d945839142eb62fb100bf0d8fafa303a76a8794c667e72357b735a7eb1ac6c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인",
+      "evidence": [
+        {
+          "claim": "빗물이 균열로 스며 마그마 열에 데워져 상승(온천)",
+          "source": "Hydrothermal systems — meteoric water circulation (USGS)",
+          "ok": true
+        },
+        {
+          "claim": "온천 온도·가스 변화가 분화 전조로 관측됨",
+          "source": "Volcano monitoring of fumarole/spring chemistry (USGS Volcano Hazards Program)",
+          "ok": true
+        },
+        {
+          "claim": "광물 침전 흰 테두리",
+          "source": "Sinter/travertine deposits",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "8bb5a1f2-d392-493c-a936-4de2c32e7555",
+      "content_hash": "b7d945839142eb62fb100bf0d8fafa303a76a8794c667e72357b735a7eb1ac6c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 김(수증기)을 'smoke'로 반복 표현 — 'steam'이 정확·자연스러움. 그 외 문법 오류 없음"
+    },
+    {
+      "article_id": "944fa635-28f6-43e2-814f-fb7996d1bc28",
+      "content_hash": "6f11b87123c6ca3536c3151fdb3cc3c9677e4538b1acc8c2d11e51c2a7e4c8be",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인",
+      "evidence": [
+        {
+          "claim": "초지 제거 후 경작 시 표토 유실",
+          "source": "Soil erosion after removal of cover (USDA NRCS)",
+          "ok": true
+        },
+        {
+          "claim": "등고선 경작·초지 완충대·작물 잔재 보존이 침식 감소",
+          "source": "Contour farming, buffer strips, residue management (USDA NRCS practices)",
+          "ok": true
+        },
+        {
+          "claim": "표토 형성은 매우 느리다",
+          "source": "Soil formation rates — centuries per few cm (FAO)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "944fa635-28f6-43e2-814f-fb7996d1bc28",
+      "content_hash": "6f11b87123c6ca3536c3151fdb3cc3c9677e4538b1acc8c2d11e51c2a7e4c8be",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "965dfcef-3e44-4d17-9565-3a4a8d0cf413",
+      "content_hash": "a01cc7960552d0223ed031fbdf143c1c2b6045ae06b5d19470ae93038030ae90",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인. 「수십 년간 운동선수가 사용」은 일반화 수준",
+      "evidence": [
+        {
+          "claim": "일일 체중 변동 1kg 이상은 주로 수분",
+          "source": "Body water fluctuation — standard physiology",
+          "ok": true
+        },
+        {
+          "claim": "글리코겐은 물과 함께 저장(약 1:3)",
+          "source": "Glycogen-water binding (Olsson & Saltin 1970)",
+          "ok": true
+        },
+        {
+          "claim": "염분 섭취가 수분 보유를 늘림",
+          "source": "Sodium and fluid retention — standard physiology",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "965dfcef-3e44-4d17-9565-3a4a8d0cf413",
+      "content_hash": "a01cc7960552d0223ed031fbdf143c1c2b6045ae06b5d19470ae93038030ae90",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "9667e70e-74fe-44ba-a8bd-3b670ad85218",
+      "content_hash": "ec144d8de3ca9ae5a4966906a599c0d38841780259eff4ef0556dab662fbdf9b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인",
+      "evidence": [
+        {
+          "claim": "도끼·망치 머리 구멍을 위가 넓게 깎고 손잡이 끝을 벌려 고정",
+          "source": "Tapered eye and wedged haft — traditional tool hafting",
+          "ok": true
+        },
+        {
+          "claim": "나무는 건조 시 수축해 헐거워진다",
+          "source": "Wood shrinkage with moisture loss (USDA Wood Handbook)",
+          "ok": true
+        },
+        {
+          "claim": "머리 아래 금속 띠가 쪼개짐을 제한",
+          "source": "Ferrule / collar on tool handles",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "9667e70e-74fe-44ba-a8bd-3b670ad85218",
+      "content_hash": "ec144d8de3ca9ae5a4966906a599c0d38841780259eff4ef0556dab662fbdf9b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "97af61f5-9cb7-4882-b86a-6f5f095fa072",
+      "content_hash": "2b36bdb5900c9ccd1007c3db4c6c7699f48c23af04e65b7b9e6a67344ca68770",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인",
+      "evidence": [
+        {
+          "claim": "대류권은 높이에 따라 냉각, 성층권은 오존의 자외선 흡수로 다시 따뜻해짐",
+          "source": "Atmospheric layers — NOAA/NASA",
+          "ok": true
+        },
+        {
+          "claim": "중간권 냉각 후 열권 고온, 그러나 밀도가 낮아 열을 거의 못 전달",
+          "source": "Thermosphere temperature vs heat content (NASA)",
+          "ok": true
+        },
+        {
+          "claim": "뚜렷한 꼭대기 없이 외기권으로 희박해짐",
+          "source": "Exosphere — NOAA",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "97af61f5-9cb7-4882-b86a-6f5f095fa072",
+      "content_hash": "2b36bdb5900c9ccd1007c3db4c6c7699f48c23af04e65b7b9e6a67344ca68770",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 'one level up there'는 다소 구어적이나 이해에 지장 없음"
+    },
+    {
+      "article_id": "a1c87f7d-f9fd-40ce-9394-a21015816308",
+      "content_hash": "60c420f6240543147c0aec1966bfb590690676df112079aaeefdd44bdab29e5c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 지구력 사냥(persistence hunting) 가설을 확정 사실처럼 서술하고 「오랫동안 유일한 이점」은 과장. 「그 관습은 오래전에 사라졌다」는 20세기 산족 등 기록과 어긋남. 땀·체모 감소의 냉각 이점은 정확",
+      "evidence": [
+        {
+          "claim": "인간은 땀 증발로 체온을 낮춰 장거리 달리기 가능",
+          "source": "Bramble & Lieberman 2004, Nature",
+          "ok": true
+        },
+        {
+          "claim": "지구력 사냥이 인류의 유일한 이점이었다",
+          "source": "Hypothesis only; contested (Liebenberg 2006 vs critics)",
+          "ok": false
+        },
+        {
+          "claim": "지구력 사냥 관습은 오래전 사라짐",
+          "source": "Liebenberg 2006 documents San persistence hunts in 20th century",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "a1c87f7d-f9fd-40ce-9394-a21015816308",
+      "content_hash": "60c420f6240543147c0aec1966bfb590690676df112079aaeefdd44bdab29e5c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "af6cf52f-3423-43d5-9bf3-431ea8a8b732",
+      "content_hash": "1f4edb9e0b886a31806772637b41ddc9da402c5dda99bec770b513efbfc77164",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인",
+      "evidence": [
+        {
+          "claim": "휴식·수면 중 기억 공고화",
+          "source": "Sleep/rest consolidation (Diekelmann & Born 2010; Tambini et al. 2010)",
+          "ok": true
+        },
+        {
+          "claim": "집중 학습은 당일 우세, 분산 학습은 지연 시험에서 우세",
+          "source": "Spacing effect (Cepeda et al. 2006)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "af6cf52f-3423-43d5-9bf3-431ea8a8b732",
+      "content_hash": "1f4edb9e0b886a31806772637b41ddc9da402c5dda99bec770b513efbfc77164",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 
 import type { DcpChoicePayload, DcpInsertPayload, DcpOrderPayload } from '@/lib/learner/dcp'
@@ -300,6 +300,9 @@ export function DcpChoiceItem({
   submitting,
   onSubmit,
   evidenceSentences = null,
+  guide = null,
+  passageView = null,
+  dim = null,
 }: {
   payload: DcpChoicePayload
   submitting: boolean
@@ -307,6 +310,12 @@ export function DcpChoiceItem({
   onSubmit: (answer: { choice: number }, pre?: { sentence: string | null }) => void
   /** R0-PRE-EVIDENCE-01 — 제출 전 짚기 후보(opt-in). null 이면 예전 화면 그대로 */
   evidenceSentences?: string[] | null
+  /** 지문 바로 위에 얹는 판단 단계(opt-in · 학습지도 꼭지). null 이면 예전 화면 그대로 */
+  guide?: ReactNode
+  /** 지문 그림 교체(opt-in · 볼 곳만 밝힌 지문). null 이면 예전 지문 */
+  passageView?: ReactNode
+  /** 지금 단계에서 흐리게 둘 곳(opt-in) — 누를 수는 그대로다 */
+  dim?: { choices: boolean; summary: boolean } | null
 }) {
   const { passage, choices, stemKo, underline, summarySentence } = payload
   const [picked, setPicked] = useState<number | null>(null)
@@ -320,18 +329,20 @@ export function DcpChoiceItem({
     <div className="flex flex-col gap-3">
       <p className="font-display text-[13.5px] font-[700] leading-relaxed text-[var(--t1)]">{stemKo}</p>
 
-      <PassageBody passage={passage} underline={underline} marks={payload.marks ?? null} />
+      {guide}
+
+      {passageView ?? <PassageBody passage={passage} underline={underline} marks={payload.marks ?? null} />}
 
       {/* 요약 유형의 (A)…(B) 문장 — 지문과 선택지를 잇는 다리라 사이에 둔다. */}
       {summarySentence && (
-        <p className="rounded-[var(--r-md)] border border-dashed border-[var(--bd)] bg-[var(--bg)] p-3 font-body text-[13px] leading-relaxed text-[var(--t1)]">
+        <p className="rounded-[var(--r-md)] border border-dashed border-[var(--bd)] bg-[var(--bg)] p-3 font-body text-[13px] leading-relaxed text-[var(--t1)] transition-opacity duration-[var(--dur-normal)]" style={dim?.summary ? { opacity: 0.35 } : undefined} data-dim={dim ? String(dim.summary) : undefined}>
           {summarySentence}
         </p>
       )}
 
       {/* radiogroup 안의 li 는 목록 항목이 아니다 — li 에 role="none" 을 주어 radio 를 radiogroup 이 바로 갖게 한다(axe listitem · LONG_B 4단계) */}
 
-      <ol className="flex flex-col gap-2" role="radiogroup" aria-label="선택지">
+      <ol className="flex flex-col gap-2 transition-opacity duration-[var(--dur-normal)]" role="radiogroup" aria-label="선택지" style={dim?.choices ? { opacity: 0.35 } : undefined} data-dim={dim ? String(dim.choices) : undefined}>
         {choices.map((choice, i) => {
           const no = i + 1
           const selected = picked === no
@@ -391,7 +402,7 @@ export function DcpChoiceItem({
  * ⚠️ 구절이 지문에 **그대로** 있을 때만 자른다. 없으면 밑줄 없이 지문을 그대로 그린다 —
  *   못 찾았다고 지문을 안 그리면 문항이 통째로 사라진다.
  */
-function PassageBody({ passage, underline, marks }: { passage: string; underline: string | null; marks: ReferentMark[] | null }) {
+export function PassageBody({ passage, underline, marks }: { passage: string; underline: string | null; marks: ReferentMark[] | null }) {
   if (marks) return <ReferentPassage passage={passage} marks={marks} />
   // 빈 줄은 문단 나눔이다 — 글의 순서(order_choice)의 주어진 글 · (A)(B)(C) 가 한 덩어리로 붙으면 순서를 매길 수 없다.
   const paragraphs = passageParagraphs(passage)

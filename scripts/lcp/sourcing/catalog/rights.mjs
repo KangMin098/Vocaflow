@@ -13,7 +13,7 @@ import path from 'node:path'
 
 import { SOURCE_ACCESS_HOLD, applyCatalogRights, computeCatalogRights } from '../../../../apps/web/src/lib/library/catalog/rights-apply.ts'
 
-const COLS = 'id,source,source_id,author,author_death_year,published_year,source_url,curation_meta'
+const COLS = 'id,source,source_id,author,author_death_year,published_year,source_url,curation_meta,language'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 export async function run(argv, ctx) {

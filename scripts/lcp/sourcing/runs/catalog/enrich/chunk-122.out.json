@@ -1,0 +1,710 @@
+{
+ "items": [
+  {
+   "id": "8c3acf06-337c-425c-a958-58fc663aee88",
+   "appeal": "『39계단』의 작가 버컨이 전쟁 중에 쓴 솜 전투 2단계 기록. 당시 시선으로 본 참호전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8c5f2169-f493-4c89-83c6-8fa44c2954dc",
+   "appeal": "사이프러스 힐스에서 살아남으려면 각오가 필요하다. 기마경찰 협력자 블루 피트의 서부 모험.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8c672622-45f0-4caa-8621-aaf22b1bf4e5",
+   "appeal": "원주민 언어를 위한 음절 문자를 만든 선교사 제임스 에번스의 짧은 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "8c6df0a2-1eb7-4765-92b4-31647031cd3f",
+   "appeal": "우주정거장에 물자를 싣고 가는 화물선. CRS-25 임무에 무엇이 실리는지 정리한 개요.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8c758431-da92-4581-a967-403b165ded5e",
+   "appeal": "구식 자본가의 두 딸이 아버지에게 반기를 든다. 하얀 손으로는 살 수 없는 세상.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8c87c82a-3444-4628-9233-89660ae76f9b",
+   "appeal": "학교에서 쫓겨난 소녀. 무엇이 잘못되었고 그녀는 어떻게 다시 일어설까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8c8cd305-baca-447e-81db-46df40dc01da",
+   "appeal": "멀퍼드의 마지막 호팔롱 캐시디. 영장을 들고 떠난 카우보이가 범죄의 뒤를 쫓는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8c8e0191-ad7c-4d73-a58f-f40337e6860f",
+   "appeal": "네팔의 약초와 토착 지식이 사라지기 전에 기록하려는 한 아키비스트의 작업.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8c949566-0198-4a52-8b83-ca0de03806ef",
+   "appeal": "빛바랜 갈기의 밤색 조랑말을 볼 때마다 떠오르는 기억. 몽고메리의 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8ce9d711-3eb9-41ec-9d88-b643e58afdd6",
+   "appeal": "열여섯 살 앤이 이번엔 선생님이 되었다. 말 안 듣는 학생들과 이웃 소동이 기다린다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "『빨강머리 앤』 2권",
+     "url": "https://en.wikipedia.org/wiki/Anne_of_Avonlea"
+    }
+   ]
+  },
+  {
+   "id": "8ceef844-d698-46e4-b68d-d4d7c3a4649b",
+   "appeal": "가짜 아슬란이 나니아를 속이고, 세상의 마지막 날이 다가온다. 나니아 연대기 완결편.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "카네기상 수상",
+     "url": "https://en.wikipedia.org/wiki/The_Last_Battle"
+    }
+   ]
+  },
+  {
+   "id": "8cfbf47a-5dae-41f7-9a34-bba8e51eb5e5",
+   "appeal": "로마 가족의 하루, 노예의 삶. 고대 로마 사람들은 실제로 어떻게 살았을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8d1777a2-eeec-49e6-9258-0e79d45cd09f",
+   "appeal": "돌연변이를 죄악으로 여기는 마을에서, 서로의 생각을 읽을 수 있는 아이들이 숨어 산다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "윈덤 대표작",
+     "url": "https://en.wikipedia.org/wiki/The_Chrysalids"
+    }
+   ]
+  },
+  {
+   "id": "8d1e7b83-2186-40ec-ad52-b4924a9c33c5",
+   "appeal": "베네치아에서 펼쳐지는 사랑과 열정의 비극. 1930년대 연애소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8d23ca39-4eee-495a-8a8f-ec80e909df31",
+   "appeal": "우주선에 남은 남자 여덟과 여자 하나, 식량은 떨어져 간다. 윈덤의 섬뜩한 생존 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "8d2e2c46-b7b3-4700-9f9c-3fef347364d4",
+   "appeal": "신은 멍청하다? 사람들의 믿음을 뒤흔드는 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "8d3465ca-2635-477b-824c-6f13646687c0",
+   "appeal": "전 세계 노동운동이 함께 부른 노래 「인터내셔널가」의 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8d3613f2-0368-4e16-b1fa-2c63ca4f4edb",
+   "appeal": "여름 캠프의 오르락내리락 하루하루. 아이들이 처음 집을 떠나 함께 지내는 이야기.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8d7176af-1dce-40be-af87-cec5d93865eb",
+   "appeal": "1차대전에서 돌아와 회복 중인 캐나다 병사들의 모습을 그린 스케치.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8d88f37b-a2c7-4fce-8fcc-358591065fa9",
+   "appeal": "영양은 호르몬과 내분비 건강에 어떤 영향을 줄까? 간호사를 위한 영양학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8d95402c-ff7e-48bf-8a26-410a4622c6bd",
+   "appeal": "보르도 포도밭에서 사라진 처녀와 은밀한 의식. 하노 경감이 오팔 속 수인을 쫓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8d96de3b-160b-45c9-9f34-833c5aac97f8",
+   "appeal": "『위대한 개츠비』의 피츠제럴드가 저물어 가는 재즈 시대를 돌아본 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "8d9d0d43-a8d6-4ab6-80d4-1ad2eb475f2d",
+   "appeal": "전설적인 크리켓 투수 셰인 원이 52세로 갑자기 세상을 떠났다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8da084ff-dbe3-4295-bfaf-68061c8e058c",
+   "appeal": "민간인 피해자를 군사법원이 아닌 일반 법정에서. 인도네시아 법원의 중대한 판결.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8db0e675-e5de-44be-b413-51cc7a604132",
+   "appeal": "20세기 전반 유럽을 누빈 기자가 쓴 연대기. 땅은 아름다울 수 있었는데, 왜 그러지 못했나?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8dbae10e-0e91-485d-9e89-aa91294ffa26",
+   "appeal": "인터넷에서 퍼진 '말포이 걸' 밈을 소개하는 짧은 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "8dcea344-4e65-4987-a91c-9e350296818b",
+   "appeal": "크림 반도 학교 총격 사건 범인에 관한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8ddbc6bf-987f-4702-957b-490f25ce5881",
+   "appeal": "아무도 모른다. 재단 안에서 기억에서 사라진 무언가에 관한 짧은 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ddf4ec2-3d84-474d-b096-1cee8028a38e",
+   "appeal": "우리는 물을 얼마나 쓰고 있을까? 물 부족 압력이 커지는 곳을 데이터로 본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8df7996c-4158-498c-902e-a9cbc0dfddcb",
+   "appeal": "전자담배는 담배보다 덜 해로울까? 자주 묻는 질문에 데이터로 답한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8dfa7469-bcb9-4584-9953-9c1f8d1d2afc",
+   "appeal": "몰락 직전의 오스트리아 제국, 아무런 특성 없는 남자 울리히. 독일어 원문의 거대한 관념 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "독일어 원문"
+   ]
+  },
+  {
+   "id": "8dff35f2-e58f-4d0e-b524-8a51546e9e80",
+   "appeal": "이슬람에서 말하는 예언자와 사도는 누구일까? 쉬운 영어로 정리한 글.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8dff9e48-abc3-4d03-998d-40cd57f0989a",
+   "appeal": "베네수엘라부터 칠레까지, 노동절 시위가 보여 준 노동자들의 투쟁과 연대.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e18e8fa-8cb8-42a4-b238-8858161d4657",
+   "appeal": "직접 고치고 만드는 DIY 문화의 의미와 역사를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e1c207f-392f-4b58-b712-83b929d71c87",
+   "appeal": "이민단속국 요원 총에 맞은 미니애폴리스 여성이 숨졌다는 국토안보부 발표.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8e225079-3c3e-461c-9963-57b65e7f12c7",
+   "appeal": "그레이트풀 데드의 기타리스트 밥 위어가 78세로 세상을 떠났다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e22a884-2709-4b18-9c96-1a05ac713f8a",
+   "appeal": "『제비뽑기』의 셜리 잭슨이 청소년을 위해 쓴 세일럼 마녀재판의 역사.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8e27dfda-8867-46ae-98ef-faef6c6f54a0",
+   "appeal": "조용한 해변 휴양지 이스트렙스에 연쇄살인이 시작된다. 1930년대 고전 추리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8e594553-6671-4d26-bfb6-785c47f8cffa",
+   "appeal": "1차대전 초기, 버컨이 실시간으로 쓴 전쟁사 첫 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8e639e0d-0d73-416d-97a2-ee0b05e0b7c2",
+   "appeal": "마이 케미컬 로맨스의 보컬이자 만화 작가 제러드 웨이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e6fbc2b-a209-4f77-86cf-b09e6f1f8a2e",
+   "appeal": "'still'과 'unless'는 언제 어떻게 쓸까? 헷갈리는 두 단어를 짧게 정리.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e7c08cc-629a-44ff-96a3-3a927e47c1a7",
+   "appeal": "세계는 CO₂를 얼마나 내뿜고, 어느 나라가 가장 많이 낼까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e7e09a7-a407-40a9-ac9d-22dda46422a8",
+   "appeal": "인류 문명을 다시 일으키는 비밀 시설. SCP-2000은 언제 쓰였을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e8d79b0-fcb3-47cf-a4c9-a9b7395e947b",
+   "appeal": "베트남은 어떻게 코로나 초기 확산을 막았을까? 봉쇄와 추적의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e9ccfd7-0287-4404-95b9-c9a4b3f0c299",
+   "appeal": "백인 살해 혐의로 잡힌 흑인 노인. 열여섯 소년은 진실을 밝히려 무덤을 판다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "1949년 영화화",
+     "url": "https://en.wikipedia.org/wiki/Intruder_in_the_Dust"
+    }
+   ]
+  },
+  {
+   "id": "8ec036df-0128-454c-9678-4621af79f23d",
+   "appeal": "쿡 선장의 항해가 북미 내륙 탐험가 피터 폰드에게 남긴 영향을 다룬 이니스의 논문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ec2947d-0ef2-4b24-9148-80391de4c81d",
+   "appeal": "상하이 등불 축제 등 그날의 사진으로 보는 세계. 짧은 사진 기사.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ec56377-c1d8-4f8c-8198-fa1eb969272d",
+   "appeal": "'extend'와 'expand'는 어떻게 다를까? 비슷한 두 동사를 구별하기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ed7709f-4e9b-4cf5-a59c-4c994fbcd423",
+   "appeal": "'on the ball'은 공 위에 있다는 뜻일까? 1분 영어 표현.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ef6bcca-ed6a-45a9-bffa-6d3ff2cdbe5e",
+   "appeal": "상표는 어떻게 생겨났고 무엇을 보호할까? 미국 상표 제도의 기본.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8f0b5163-d572-46bc-8125-cf073d34195c",
+   "appeal": "캐나다 총독과 인도 총독을 지낸 민토 경. 동향 스코틀랜드인 버컨이 쓴 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8f11c28d-a38d-4c23-a5b2-20956b71e04b",
+   "appeal": "사람들은 1년에 몇 시간 일할까? 나라별·시대별 노동시간 변화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8f236260-fa85-4aef-966b-00a9f0da0ea3",
+   "appeal": "나폴레옹 군대에 뛰어든 젊은 귀족 파브리스, 그리고 파르마 궁정의 음모와 사랑.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "스탕달 대표작",
+     "url": "https://en.wikipedia.org/wiki/The_Charterhouse_of_Parma"
+    }
+   ]
+  },
+  {
+   "id": "8f27a66d-2856-499e-b0bf-8da591b2f0ef",
+   "appeal": "나치를 피해 영국에 온 빈의 정신과 의사 루디. 공습 속 런던에서 살아남는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8f5d2fb0-eeb3-4833-a401-19af099d0990",
+   "appeal": "과학이 전쟁을 바꾼다. 퍼프볼 위협과 맞서는 1930년대 펄프 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "8f78211b-310c-4664-85a7-89c062ef015c",
+   "appeal": "여권만으로는 시민권을 증명할 수 없다? 인도 시민권의 법적 모호함.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8f93bf12-50b3-49f8-b9bf-f9bbad9e0cad",
+   "appeal": "동물은 어떻게 숨을 쉴까? 기체 교환과 호흡계를 다루는 생물학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8fa013cd-88f0-4036-859f-2ede5c81a4c6",
+   "appeal": "생일 선물로 고양이를 받고 싶은 쌍둥이 테리와 테시. 짧고 다정한 어린이 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8fd2c52e-7459-4775-b373-da36a3d73621",
+   "appeal": "일상의 기쁨을 엮은 짧은 수필들.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8ff0659e-7a8c-4bf4-877a-55b10d0dc258",
+   "appeal": "문학·정치·역사에 관한 버컨의 에세이 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  }
+ ]
+}

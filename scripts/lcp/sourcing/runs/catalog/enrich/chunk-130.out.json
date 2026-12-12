@@ -1,0 +1,674 @@
+{
+ "items": [
+  {
+   "id": "a637fbb6-e75d-4fa5-94b6-88e9a1eebd27",
+   "appeal": "SCP-001 제안 '데이터베이스'. 재단 기록 그 자체가 가장 큰 비밀이라면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6391f2b-17b2-44e7-b626-e5ecfef4200a",
+   "appeal": "새를 기르고 싶은 아이가 엄마에게 부탁한다. 엄마, 저 새를 불러 줘!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a63b5fc5-a3e5-4fb0-9749-77392b151ce5",
+   "appeal": "존은 어디로 가야 할까? 본드의 작가 플레밍이 자메이카를 소개한 1947년 잡지 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "a644fba1-8f53-41b7-b622-a4ef65e7cdd3",
+   "appeal": "피터, 안나, 페이션스가 머나먼 땅을 향해 떠난다. 『천로역정』을 아이들 눈높이로 옮긴 여행.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a64b7271-93e4-4139-8243-e69a136c57ce",
+   "appeal": "아바나로 가던 쿠바 국영 버스가 사고로 7명이 숨졌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a6530ef6-2b82-4c23-b90d-58917d456924",
+   "appeal": "오빠가 잡은 아름다운 나비를 놓아주고 싶은 버사. 몽고메리의 짧은 동화.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a6626f60-46e6-49f4-aa10-446ead3b88ea",
+   "appeal": "자메이카 외딴섬의 수수께끼 같은 박사. 본드는 노 박사의 요새로 들어간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "첫 본드 영화 원작",
+     "url": "https://en.wikipedia.org/wiki/Dr._No_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "a6740443-7ac2-47e7-8251-de45110d565b",
+   "appeal": "태평양의 이상향 섬 팔라. 『멋진 신세계』를 뒤집은 헉슬리의 마지막 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "약물"
+   ]
+  },
+  {
+   "id": "a685ccf6-056d-4b02-a56c-c2170ebc5f12",
+   "appeal": "인권 보호는 시대에 따라 어떻게 달라졌을까? 데이터로 보는 인권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a69f197a-7939-4758-bdca-e131fcf9f49b",
+   "appeal": "최후의 수단, 핵 옵션. 재단이 버튼을 고민하는 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6a43143-e622-4fe3-93f5-82d73d2f537c",
+   "appeal": "비행기 좌석에 앉았을 때 우리가 모르는 사이 돌아가는 시스템을 NASA가 현대화한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6a44545-4164-41a6-8330-f3de43fed0e6",
+   "appeal": "아빠가 캐러밴 두 대를 사자 가족은 미나리아재비 농장으로 간다. 패밀리 시리즈 5권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a6bff35e-7457-4799-901e-bef84faa1880",
+   "appeal": "훈련된 매의 도움으로 하디 형제가 범죄를 쫓는다. 하디 보이즈 34권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a6d09648-ca01-449a-a8d7-08c67cb707b3",
+   "appeal": "식품 중 비행기로 나르는 건 아주 적다. 그래서 '로컬 푸드'의 기후 효과는 생각보다 작다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6d21359-650d-41fc-83a6-907e8a975767",
+   "appeal": "노래를 좋아하는 매미가 새 노래를 배우러 떠난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6def8a7-d723-4cf4-a752-fa44b93c3f56",
+   "appeal": "식량 생산을 줄이지 않고 비료를 덜 쓸 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6e81058-ea41-4cc3-b1c1-8dc5ce807bd2",
+   "appeal": "수학 천재에서 폭탄 테러범이 된 '유나바머' 시어도어 카진스키.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a6edc749-85fc-40a2-9c64-9a10c662ebd6",
+   "appeal": "중국 애니메이션 「팔선」 시리즈를 소개하는 짧은 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "a70a38c7-9f46-44b5-988f-d33e8e62ddac",
+   "appeal": "하루 동안 온 마을이 잠들었고, 깨어나 보니 여자들이 모두 임신해 있었다. 황금빛 눈의 아이들이 태어난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "공포"
+   ],
+   "known_for": [
+    {
+     "text": "영화 「저주받은 도시」 원작",
+     "url": "https://en.wikipedia.org/wiki/The_Midwich_Cuckoos"
+    }
+   ]
+  },
+  {
+   "id": "a70d80a2-aac1-4989-9063-fa983f854354",
+   "appeal": "'국제 달러'란 무엇이고, 왜 나라 간 소득 비교에 쓸까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7170347-30e3-43a8-8919-d0c1426ead67",
+   "appeal": "달걀 생산이 소·돼지·양고기를 합친 것보다 많은 동물을 죽인다?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7252836-c268-41bf-964d-8a3fa746d0c4",
+   "appeal": "오세아니아와 카리브의 청년들이 기후 격차를 잇는 다리가 되고 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a733267f-8484-4c4d-b27e-292019dfb5a2",
+   "appeal": "자, 보고 배워. 재단 요원의 거래가 시작된다. 블랙 코미디 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a738c0d7-3775-4bbb-8197-9808e55d77ba",
+   "appeal": "말레이시아 정부가 'LGBT' 대신 '일탈 문화'라는 말을 쓰기로 했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a73afa5f-1d8e-418d-96ed-50e4e1f4fcaf",
+   "appeal": "인도네시아가 네덜란드 식민지였던 시절, 네덜란드령 동인도.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a73c7fb5-df28-4ed4-95bc-400e6b5fd631",
+   "appeal": "리얼리티 쇼 출연자이자 배우 카일 리처즈.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "a750b32b-5970-4108-914d-2d20b3242250",
+   "appeal": "크래글우드 공원의 귀여운 놀이 친구들. 그런데 웃음 뒤에 무엇이 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "a7548921-260f-4c25-bd54-93a817b9a68e",
+   "appeal": "아바나에서 술집을 하던 마이크 오도넬. 행운의 동전과 누명 쓴 50인의 사건.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "a7589aea-5e2c-4fe9-9cf3-f231e5e9213b",
+   "appeal": "학업과 연애 사이에서 흔들리는 1920년대 여대생들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a78acbc6-b07c-4c8b-85de-92e96cbe7dda",
+   "appeal": "예술이란 무엇인가? 1차대전 중 모든 규칙을 비웃은 다다이즘.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7906c01-b81e-40b8-9265-513642c4ec1c",
+   "appeal": "원주민의 이야기는 곧 세계의 이야기다. 탈식민 이후에도 남은 문제.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7bed74a-4d4e-4804-ac27-5ab4317729d3",
+   "appeal": "녹으면 위험한 붉은 얼음. SCP-009를 다루는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7bf1b2d-c628-4ec1-912d-65fb044b6fb4",
+   "appeal": "하굣길에 무당벌레를 발견한 두 아이.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7c2c59b-25fb-48a7-8e51-a882149f2664",
+   "appeal": "호주 지방선거 후보 레스 하머 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7c4a27f-3a94-4e22-88eb-b10e0885243b",
+   "appeal": "카다피 시대의 리비아 국가 체제를 정리한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7c55b7e-bfa8-4220-ab92-671b7a1ebd34",
+   "appeal": "점과 막대로만 된 제목. 읽는 방법부터 수수께끼인 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7d4eefc-6a31-4dcd-9873-41e9aeb46e14",
+   "appeal": "생명을 이루는 유기 분자. 탄수화물·지질·단백질을 다룬 미생물학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7f2720d-a685-4eb8-9640-fc42eb030774",
+   "appeal": "누구든 그녀를 만지면 이상한 일이 생긴다. 어린 소녀 SCP-053.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a8179809-28c1-4349-9bcd-4cf1f91dd8e6",
+   "appeal": "다른 새들처럼 날고 싶은 공작. 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8322ac1-39ae-4e88-9aa5-24f1ba56bdd9",
+   "appeal": "허리케인 도리안이 5등급으로 커져 바하마를 덮쳤다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a834515b-cbd6-4e82-a376-bc6447448298",
+   "appeal": "유럽은 쓰레기를 모로코로 보내고 '재활용'이라 부른다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a835da8c-fcdb-447e-9834-9ffd5cf568db",
+   "appeal": "오랜 왕세자에서 왕이 된 찰스 3세.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a83a6319-c12c-4960-82f5-bce4203bcd71",
+   "appeal": "아르헨티나 프로축구 1부 리그.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a85374c5-2a2c-49e2-bca3-9e5d733035ed",
+   "appeal": "경고문이 새겨진 흑요석 오벨리스크. 무엇을 경고하는 걸까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a86b7ba8-2963-4cb2-bd01-63694712c037",
+   "appeal": "「구부러진 남자가 있었네」 동요가 현실이 된다면.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "a87fb950-1883-4dff-902c-e878d7217db1",
+   "appeal": "녹조류에서 육상 식물로. 식물은 어떻게 땅으로 올라왔나?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a893572f-835d-4310-82af-730a974cead8",
+   "appeal": "스물셋에 처형된 인도 독립운동가 바가트 싱.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a898490e-9e66-4b2b-8caf-dda6657acde1",
+   "appeal": "사람 목소리를 흉내 내 사냥하는 눈먼 짐승. 들은 목소리를 믿으면 안 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "공포",
+    "폭력"
+   ]
+  },
+  {
+   "id": "a89f8b60-d67d-4079-89ad-903cd412e796",
+   "appeal": "이야기가 자기 자신이 이야기임을 안다면? 메타픽션 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8afade4-a806-4d66-9a43-ebf5ccd00f18",
+   "appeal": "고대 중국, 초원, 한국·일본·동남아. 동아시아 고대사를 다룬 세계사 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8b6fee4-705a-44a2-a863-d9d4146ba757",
+   "appeal": "아동 폭력과 아동 권리 보호는 나라마다 어떻게 다를까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a8c2bb4f-aaef-494a-ac09-2944350ce8e9",
+   "appeal": "퀘벡 이모 집에 보내진 아홉 살 수재나가 다시 말을 탄다. 수재나 4권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a8cb429e-99b8-4d08-9f17-6e0dd35379ea",
+   "appeal": "초기 인류의 진화와 이동. 인류는 어떻게 세계로 퍼졌나?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8cf6e1c-f166-4761-bb06-49dddfeef856",
+   "appeal": "사슴. 모든 것을 대문자로 외치는 섬뜩한 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "a8d53ccb-296d-4034-ba90-095e61bd54b3",
+   "appeal": "미시간 정치인이자 의사 압둘 엘사예드.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8ed1340-21f4-4528-acbf-e4f1124c102c",
+   "appeal": "흐린 말은 흐린 생각을 낳는다. 정치 언어를 해부한 오웰의 글쓰기 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "글쓰기 고전 에세이",
+     "url": "https://en.wikipedia.org/wiki/Politics_and_the_English_Language"
+    }
+   ]
+  },
+  {
+   "id": "a8eff82c-4743-4cb5-b144-8463d29b5af3",
+   "appeal": "내 뒤에서 들리는 목소리. 신이 되어 가는 존재를 다룬 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a90cce06-be11-40fa-b486-1cebf6673020",
+   "appeal": "세 고양이의 맛있는 빵 세 조각이 사라졌다. 누가 가져갔을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a923f2d0-152a-42c2-a29e-b9ff8bd093b0",
+   "appeal": "식물은 햇빛으로 어떻게 양분을 만들까? 광합성을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a93d7c1c-22e4-4189-80dc-f9dc563d10a5",
+   "appeal": "호주의 꼬마펭귄 수천 마리가 조류 독감 백신을 맞는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

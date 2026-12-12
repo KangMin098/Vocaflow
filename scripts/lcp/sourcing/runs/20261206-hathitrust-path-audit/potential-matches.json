@@ -1,0 +1,1305 @@
+[
+  {
+    "h": {
+      "id": "006058694",
+      "title": "Ethan Frome,",
+      "author": "Edith Wharton",
+      "work": {
+        "key": "ethan frome|wharton",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "edith-wharton/ethan-frome"
+          }
+        ],
+        "owned_book_id": "7b097f6d-1657-4ee8-a734-ddea26912c2d"
+      }
+    },
+    "matches": [
+      {
+        "id": "5c19c54d-6d30-452d-800a-fa17409a3578",
+        "source": "standard_ebooks",
+        "sid": "edith-wharton/ethan-frome",
+        "title": "Ethan Frome",
+        "author": "Edith Wharton",
+        "rights": "pass",
+        "work": {
+          "key": "ethan frome|wharton",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "006058694"
+            }
+          ],
+          "owned_book_id": "7b097f6d-1657-4ee8-a734-ddea26912c2d"
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "102087014",
+      "title": "Mosquitoes, a novel, by William Faulkner",
+      "author": "William Faulkner",
+      "work": {
+        "key": "mosquitoes a novel by william faulkner|faulkner",
+        "primary": true,
+        "alternates": [],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "51f01f8a-5ea9-49cf-b83a-6d13f88f5259",
+        "source": "faded_page",
+        "sid": "20191201",
+        "title": "Mosquitoes",
+        "author": "William Faulkner",
+        "rights": "pass",
+        "work": {
+          "key": "mosquitoes|faulkner",
+          "primary": true,
+          "alternates": [],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "faded_page_bio_life",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_author_sort"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "001028374",
+      "title": "The great days",
+      "author": "John Dos Passos",
+      "work": {
+        "key": "great days|passos",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "faded_page",
+            "source_id": "20250806"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "e0203d43-7282-413e-8023-a11d18403102",
+        "source": "faded_page",
+        "sid": "20250806",
+        "title": "The Great Days",
+        "author": "John Dos Passos",
+        "rights": "reject",
+        "work": {
+          "key": "great days|passos",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "001028374"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "faded_page_bio_life",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_author_sort"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "000571209",
+      "title": "Cup of gold, a life of Sir Henry Morgan,",
+      "author": "John Steinbeck",
+      "work": {
+        "key": "cup of gold|steinbeck",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "john-steinbeck/cup-of-gold"
+          },
+          {
+            "source": "faded_page",
+            "source_id": "20211258"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "0b622989-ac75-45e6-9923-156303ec2b6d",
+        "source": "faded_page",
+        "sid": "20211258",
+        "title": "Cup of Gold",
+        "author": "John Steinbeck",
+        "rights": "reject",
+        "work": {
+          "key": "cup of gold|steinbeck",
+          "primary": false,
+          "alternates": [
+            {
+              "source": "standard_ebooks",
+              "source_id": "john-steinbeck/cup-of-gold"
+            },
+            {
+              "source": "hathitrust",
+              "source_id": "000571209"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_author_sort"
+        ]
+      },
+      {
+        "id": "cddef198-ca49-4419-9380-814db2c932d6",
+        "source": "standard_ebooks",
+        "sid": "john-steinbeck/cup-of-gold",
+        "title": "Cup of Gold",
+        "author": "John Steinbeck",
+        "rights": "reject",
+        "work": {
+          "key": "cup of gold|steinbeck",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "faded_page",
+              "source_id": "20211258"
+            },
+            {
+              "source": "hathitrust",
+              "source_id": "000571209"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "008521292",
+      "title": "Three lives,",
+      "author": "Gertrude Stein",
+      "work": {
+        "key": "three lives|stein",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "gertrude-stein/three-lives"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "4829c5cb-fcb1-4956-81ee-0dd9ed52d0e0",
+        "source": "standard_ebooks",
+        "sid": "gertrude-stein/three-lives",
+        "title": "Three Lives",
+        "author": "Gertrude Stein",
+        "rights": "pass",
+        "work": {
+          "key": "three lives|stein",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "008521292"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "001113480",
+      "title": "The house at Pooh Corner",
+      "author": "A. A Milne",
+      "work": {
+        "key": "house at pooh corner|milne",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "a-a-milne/the-house-at-pooh-corner"
+          },
+          {
+            "source": "faded_page",
+            "source_id": "20250118"
+          }
+        ],
+        "owned_book_id": "bad53629-1808-4159-a5d2-17fbac336cd2"
+      }
+    },
+    "matches": [
+      {
+        "id": "37310264-6f43-4866-9771-28b0991f6258",
+        "source": "faded_page",
+        "sid": "20250118",
+        "title": "The House at Pooh Corner",
+        "author": "A. A. Milne",
+        "rights": "pass",
+        "work": {
+          "key": "house at pooh corner|milne",
+          "primary": false,
+          "alternates": [
+            {
+              "source": "standard_ebooks",
+              "source_id": "a-a-milne/the-house-at-pooh-corner"
+            },
+            {
+              "source": "hathitrust",
+              "source_id": "001113480"
+            }
+          ],
+          "owned_book_id": "bad53629-1808-4159-a5d2-17fbac336cd2"
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "death_year_evidence",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_author_sort"
+        ]
+      },
+      {
+        "id": "52f538a5-aae3-4ef5-873c-e9e68de1dfd3",
+        "source": "standard_ebooks",
+        "sid": "a-a-milne/the-house-at-pooh-corner",
+        "title": "The House at Pooh Corner",
+        "author": "A. A. Milne",
+        "rights": "pass",
+        "work": {
+          "key": "house at pooh corner|milne",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "faded_page",
+              "source_id": "20250118"
+            },
+            {
+              "source": "hathitrust",
+              "source_id": "001113480"
+            }
+          ],
+          "owned_book_id": "bad53629-1808-4159-a5d2-17fbac336cd2"
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "dict_mined",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "001113138",
+      "title": "Death comes for the archbishop",
+      "author": "Willa Cather",
+      "work": {
+        "key": "death comes for the archbishop|cather",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "willa-cather/death-comes-for-the-archbishop"
+          }
+        ],
+        "owned_book_id": "619f05cb-5229-4633-8c53-e5558144d671"
+      }
+    },
+    "matches": [
+      {
+        "id": "d274468d-4d54-40b6-8afe-26681f756728",
+        "source": "standard_ebooks",
+        "sid": "willa-cather/death-comes-for-the-archbishop",
+        "title": "Death Comes for the Archbishop",
+        "author": "Willa Cather",
+        "rights": "pass",
+        "work": {
+          "key": "death comes for the archbishop|cather",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "001113138"
+            }
+          ],
+          "owned_book_id": "619f05cb-5229-4633-8c53-e5558144d671"
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "004493697",
+      "title": "The power-house",
+      "author": "John Buchan",
+      "work": {
+        "key": "power house|buchan",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "faded_page",
+            "source_id": "20201109"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "053b80b6-5174-4d4a-b20a-5c49939adac3",
+        "source": "faded_page",
+        "sid": "20201109",
+        "title": "The Power-House (Sir Edward Leithen #1)",
+        "author": "John Buchan",
+        "rights": "pass",
+        "work": {
+          "key": "power house|buchan",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "004493697"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "faded_page_bio_life",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_author_sort"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "000479523",
+      "title": "A high wind in Jamaica <The innocent voyage>",
+      "author": "Richard Hughes",
+      "work": {
+        "key": "high wind in jamaica|hughes",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "richard-hughes/a-high-wind-in-jamaica"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "73a16182-41c5-4c5a-b9e0-5492ec977543",
+        "source": "standard_ebooks",
+        "sid": "richard-hughes/a-high-wind-in-jamaica",
+        "title": "A High Wind in Jamaica",
+        "author": "Richard Hughes",
+        "rights": "reject",
+        "work": {
+          "key": "high wind in jamaica|hughes",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "000479523"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "000778857",
+      "title": "London pride",
+      "author": "Phyllis Bottome",
+      "work": {
+        "key": "london pride|bottome",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "faded_page",
+            "source_id": "20260822"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "70720ac4-b8b1-4ecb-becf-9087b0db25dd",
+        "source": "faded_page",
+        "sid": "20260822",
+        "title": "London Pride",
+        "author": "Phyllis Bottome",
+        "rights": "reject",
+        "work": {
+          "key": "london pride|bottome",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "000778857"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "illustrators",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "death_year_evidence",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_author_sort"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "006059532",
+      "title": "The girl who sat by the ashes, by Padraic Colum; illustrated by Dugald Stewart Walker",
+      "author": "Padraic Colum",
+      "work": {
+        "key": "girl who sat by the ashes by padraic colum|colum",
+        "primary": true,
+        "alternates": [],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "b010a76e-a7aa-4573-b01d-de87f076d970",
+        "source": "librivox",
+        "sid": "851",
+        "title": "Girl Who Sat by the Ashes",
+        "author": "Pádraic Colum",
+        "rights": "reject",
+        "work": {
+          "key": "girl who sat by the ashes|colum",
+          "primary": true,
+          "alternates": [],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "openlibrary"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "100217333",
+      "title": "The dark forest",
+      "author": "Hugh Walpole",
+      "work": {
+        "key": "dark forest|walpole",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "hugh-walpole/the-dark-forest"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "1dd6bdd7-9d5c-4ee0-acf6-4e42d96e2005",
+        "source": "standard_ebooks",
+        "sid": "hugh-walpole/the-dark-forest",
+        "title": "The Dark Forest",
+        "author": "Hugh Walpole",
+        "rights": "pass",
+        "work": {
+          "key": "dark forest|walpole",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "100217333"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "000387980",
+      "title": "Golden peacock [by] Gertrude Atherton",
+      "author": "Gertrude Franklin Horn Atherton",
+      "work": {
+        "key": "golden peacock|atherton",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "faded_page",
+            "source_id": "20260105"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "159f29be-14c8-40c4-819c-84ee6627ed3b",
+        "source": "faded_page",
+        "sid": "20260105",
+        "title": "Golden Peacock",
+        "author": "Gertrude Franklin Horn Atherton",
+        "rights": "pass",
+        "work": {
+          "key": "golden peacock|atherton",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "000387980"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "faded_page_bio_life",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_author_sort"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "004544797",
+      "title": "Memoirs of a midget",
+      "author": "Walter De la Mare",
+      "work": {
+        "key": "memoirs of a midget|mare",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "walter-de-la-mare/memoirs-of-a-midget"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "d03f1b30-c534-4dd7-9c9e-dcffdb5673bd",
+        "source": "standard_ebooks",
+        "sid": "walter-de-la-mare/memoirs-of-a-midget",
+        "title": "Memoirs of a Midget",
+        "author": "Walter de la Mare",
+        "rights": "pass",
+        "work": {
+          "key": "memoirs of a midget|mare",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "004544797"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "006060766",
+      "title": "The return of Don Quixote",
+      "author": "G. K Chesterton",
+      "work": {
+        "key": "return of don quixote|chesterton",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "faded_page",
+            "source_id": "20240115"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "f41328d3-7be6-4b5b-a9dc-defd5fd686f9",
+        "source": "faded_page",
+        "sid": "20240115",
+        "title": "The Return of Don Quixote",
+        "author": "G. K. (Gilbert Keith) Chesterton",
+        "rights": "pass",
+        "work": {
+          "key": "return of don quixote|chesterton",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "006060766"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_author_sort"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "000585965",
+      "title": "The mother",
+      "author": "Pearl S Buck",
+      "work": {
+        "key": "mother|buck",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "pearl-s-buck/the-mother"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "9ebf6aa3-7f63-4c74-a146-5194e95e2784",
+        "source": "standard_ebooks",
+        "sid": "pearl-s-buck/the-mother",
+        "title": "The Mother",
+        "author": "Pearl S. Buck",
+        "rights": "reject",
+        "work": {
+          "key": "mother|buck",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "000585965"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "000199868",
+      "title": "The candle's glory",
+      "author": "Sylvia Thompson",
+      "work": {
+        "key": "candle s glory|thompson",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "faded_page",
+            "source_id": "20260625"
+          }
+        ],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "eeab4e49-7587-47eb-9408-d04149b82e67",
+        "source": "faded_page",
+        "sid": "20260625",
+        "title": "The Candle’s Glory",
+        "author": "Sylvia Thompson",
+        "rights": "reject",
+        "work": {
+          "key": "candle s glory|thompson",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "000199868"
+            }
+          ],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "death_year_evidence",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_author_sort"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "001417659",
+      "title": "The age of innocence",
+      "author": "Edith Wharton",
+      "work": {
+        "key": "age of innocence|wharton",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "edith-wharton/the-age-of-innocence"
+          },
+          {
+            "source": "librivox",
+            "source_id": "679"
+          }
+        ],
+        "owned_book_id": "2276c143-fde4-4089-bfd4-c6b449fab370"
+      }
+    },
+    "matches": [
+      {
+        "id": "023374b8-f3e6-4dad-9d4a-0cc9215589f5",
+        "source": "librivox",
+        "sid": "679",
+        "title": "Age of Innocence",
+        "author": "Edith Wharton",
+        "rights": "hold",
+        "work": {
+          "key": "age of innocence|wharton",
+          "primary": false,
+          "alternates": [
+            {
+              "source": "standard_ebooks",
+              "source_id": "edith-wharton/the-age-of-innocence"
+            },
+            {
+              "source": "hathitrust",
+              "source_id": "001417659"
+            }
+          ],
+          "owned_book_id": "2276c143-fde4-4089-bfd4-c6b449fab370"
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "rights_hold_reason"
+        ]
+      },
+      {
+        "id": "aa3d620e-8575-4e3e-a571-f649a4deb5d3",
+        "source": "standard_ebooks",
+        "sid": "edith-wharton/the-age-of-innocence",
+        "title": "The Age of Innocence",
+        "author": "Edith Wharton",
+        "rights": "pass",
+        "work": {
+          "key": "age of innocence|wharton",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "hathitrust",
+              "source_id": "001417659"
+            },
+            {
+              "source": "librivox",
+              "source_id": "679"
+            }
+          ],
+          "owned_book_id": "2276c143-fde4-4089-bfd4-c6b449fab370"
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "000281831",
+      "title": "The kingdom in the sky, by Alice Brown",
+      "author": "Alice Brown",
+      "work": {
+        "key": "kingdom in the sky by alice brown|brown",
+        "primary": true,
+        "alternates": [],
+        "owned_book_id": null
+      }
+    },
+    "matches": [
+      {
+        "id": "189dffa3-b3a8-4eba-b15e-f17ff1d3856b",
+        "source": "faded_page",
+        "sid": "20251211",
+        "title": "The Kingdom in the Sky",
+        "author": "Alice Brown",
+        "rights": "pass",
+        "work": {
+          "key": "kingdom in the sky|brown",
+          "primary": true,
+          "alternates": [],
+          "owned_book_id": null
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_author_sort"
+        ]
+      }
+    ]
+  },
+  {
+    "h": {
+      "id": "000005193",
+      "title": "Whose body? : A Lord Peter Wimsey novel",
+      "author": "Dorothy L Sayers",
+      "work": {
+        "key": "whose body|sayers",
+        "primary": false,
+        "alternates": [
+          {
+            "source": "standard_ebooks",
+            "source_id": "dorothy-l-sayers/whose-body"
+          },
+          {
+            "source": "faded_page",
+            "source_id": "20080401"
+          },
+          {
+            "source": "librivox",
+            "source_id": "850"
+          }
+        ],
+        "owned_book_id": "988a4241-cd1f-4c92-a848-8151e7dee9a0"
+      }
+    },
+    "matches": [
+      {
+        "id": "28b53bdc-71ca-44f0-a3b8-2213ca57d223",
+        "source": "faded_page",
+        "sid": "20080401",
+        "title": "Whose Body?",
+        "author": "Dorothy L. Sayers",
+        "rights": "pass",
+        "work": {
+          "key": "whose body|sayers",
+          "primary": false,
+          "alternates": [
+            {
+              "source": "standard_ebooks",
+              "source_id": "dorothy-l-sayers/whose-body"
+            },
+            {
+              "source": "hathitrust",
+              "source_id": "000005193"
+            },
+            {
+              "source": "librivox",
+              "source_id": "850"
+            }
+          ],
+          "owned_book_id": "988a4241-cd1f-4c92-a848-8151e7dee9a0"
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "license",
+          "license_url",
+          "content_type",
+          "origin_country",
+          "attribution_text",
+          "author_nationality",
+          "faded_page_pages_a5",
+          "faded_page_copyright",
+          "faded_page_published",
+          "faded_page_publisher",
+          "first_published_year",
+          "faded_page_collection",
+          "faded_page_author_sort"
+        ]
+      },
+      {
+        "id": "4b5bb6a8-ecfe-4651-833f-9cf844162402",
+        "source": "librivox",
+        "sid": "850",
+        "title": "Whose Body?",
+        "author": "Dorothy L. Sayers",
+        "rights": "hold",
+        "work": {
+          "key": "whose body|sayers",
+          "primary": false,
+          "alternates": [
+            {
+              "source": "standard_ebooks",
+              "source_id": "dorothy-l-sayers/whose-body"
+            },
+            {
+              "source": "faded_page",
+              "source_id": "20080401"
+            },
+            {
+              "source": "hathitrust",
+              "source_id": "000005193"
+            }
+          ],
+          "owned_book_id": "988a4241-cd1f-4c92-a848-8151e7dee9a0"
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "harvest",
+          "rights_hold_reason"
+        ]
+      },
+      {
+        "id": "beafc5bf-4331-4311-8e6f-c06b28b339a6",
+        "source": "standard_ebooks",
+        "sid": "dorothy-l-sayers/whose-body",
+        "title": "Whose Body?",
+        "author": "Dorothy L. Sayers",
+        "rights": "pass",
+        "work": {
+          "key": "whose body|sayers",
+          "primary": true,
+          "alternates": [
+            {
+              "source": "faded_page",
+              "source_id": "20080401"
+            },
+            {
+              "source": "hathitrust",
+              "source_id": "000005193"
+            },
+            {
+              "source": "librivox",
+              "source_id": "850"
+            }
+          ],
+          "owned_book_id": "988a4241-cd1f-4c92-a848-8151e7dee9a0"
+        },
+        "keys": [
+          "work",
+          "value",
+          "rights",
+          "themes",
+          "harvest",
+          "age_band",
+          "est_cefr",
+          "est_basis",
+          "genre_norm",
+          "synopsis_ko",
+          "learning_value",
+          "death_year_evidence"
+        ]
+      }
+    ]
+  }
+]

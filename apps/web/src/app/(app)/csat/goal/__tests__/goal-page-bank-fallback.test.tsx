@@ -4,7 +4,7 @@
 //   목표 자체(loadGoalReachView)가 실패하면 기존 계약대로 「기록을 불러오지 못했어요」 — 이번에 「다시 불러오기」 링크만 더했다. 로그인 확인 실패도 그대로.
 import type { ReactElement, ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
 const h = vi.hoisted(() => ({ goalFails: false, bankFails: false, identity: 'user' as string }))
@@ -39,28 +39,31 @@ const screenOf = (el: ReactElement): Record<string, unknown> | null => {
 }
 
 describe('목표 화면 페이지 — 교재만 실패 · 목표 실패 구분', () => {
-  beforeEach(() => { h.goalFails = false; h.bankFails = false; h.identity = 'user'; vi.spyOn(console, 'error').mockImplementation(() => {}) })
+  // 새 화면 스위치는 이 계약(교재만 실패 · 목표 실패 구분)과 무관하다 — `.env.local` 의 CSAT_MAP_SCREEN_V2=1 이 들어오면
+  // 새 화면 전용 읽기(evidenceSheetsOf → view.map.window)가 이 최소 픽스처에 없는 값을 읽어 catch 로 빠졌다(2건 실패의 원인). 스위치를 꺼서 고정한다
+  beforeEach(() => { vi.stubEnv('CSAT_MAP_SCREEN_V2', '0'); h.goalFails = false; h.bankFails = false; h.identity = 'user'; vi.spyOn(console, 'error').mockImplementation(() => {}) })
+  afterEach(() => { vi.unstubAllEnvs() })
   it('정상: 화면을 내고 교재는 failed 없음', async () => {
-    const props = screenOf((await GoalReachPage()) as ReactElement)
+    const props = screenOf((await GoalReachPage({})) as ReactElement)
     expect(props).not.toBeNull()
     expect((props!.bank as { failed?: true }).failed).toBeUndefined()
   })
   it('교재 조회만 실패: 화면은 그대로 · 교재만 failed', async () => {
     h.bankFails = true
-    const props = screenOf((await GoalReachPage()) as ReactElement)
+    const props = screenOf((await GoalReachPage({})) as ReactElement)
     expect(props).not.toBeNull()
     expect(props!.bank).toMatchObject({ failed: true, offers: {}, week: null })
     expect((props!.initial as { stage: string }).stage).toBe('ready')
   })
   it('목표 자체 조회 실패: 「기록을 불러오지 못했어요」 + 다시 불러오기 링크(기존 계약)', async () => {
     h.goalFails = true
-    const html = renderToStaticMarkup((await GoalReachPage()) as ReactElement)
+    const html = renderToStaticMarkup((await GoalReachPage({})) as ReactElement)
     expect(html).toContain('기록을 불러오지 못했어요')
     expect(html).toContain('href="/csat/goal"')
     expect(html).toContain('data-testid="goal-reload"')
   })
   it('로그인 확인 실패는 그대로', async () => {
     h.identity = 'unavailable'
-    expect(renderToStaticMarkup((await GoalReachPage()) as ReactElement)).toContain('로그인 정보를 지금 확인하지 못했어요')
+    expect(renderToStaticMarkup((await GoalReachPage({})) as ReactElement)).toContain('로그인 정보를 지금 확인하지 못했어요')
   })
 })

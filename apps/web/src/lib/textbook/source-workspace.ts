@@ -161,5 +161,5 @@ export function filterSources(rows: SourceInventoryRow[], state: SourceWorkspace
 }
 
 export function sourceArticlesHref(source: string, status: ArticleStatusFilter = 'all') {
-  return `/admin/articles?${articleConsoleQuery({ stage: 'review', source, status, page: 0 })}`
+  return `/admin/articles?${articleConsoleQuery({ stage: 'review', source, status, band: null, page: 0 })}`
 }

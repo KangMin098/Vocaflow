@@ -1,0 +1,686 @@
+{
+ "items": [
+  {
+   "id": "6e3a49b2-e2c8-42a0-aea6-2ec5a714b88f",
+   "appeal": "화면 속 파란 채널로 빠져드는 백룸의 번호 없는 레벨. 텔레비전 신호 같은 공간의 규칙과 위험을 기록한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포 분위기"
+   ]
+  },
+  {
+   "id": "6e3cd5a7-6219-4ad5-b10e-9a19080f0118",
+   "appeal": "아들을 위한 기도라는 제목 아래 숨은 초자연적 위협. 휴 월폴이 그린 가족과 악의 대결.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": [
+    "공포 분위기"
+   ]
+  },
+  {
+   "id": "6e424082-f0c4-4b33-91b0-36f38b486dd5",
+   "appeal": "피터와 니나가 자기 학교를 소개한다. 우리 학교에는 무엇이 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e52cbdb-cdbe-476e-8803-092d1c3dcc8a",
+   "appeal": "크로케 경기를 하던 사람이 살해된다. 캐럴린 웰스의 고전 추리.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "6e64e797-3361-42f5-a195-7718db4fdbec",
+   "appeal": "미국 법무부가 기자의 계정을 몰래 뒤지면서 언론 보호법을 빠뜨렸다. 팀 버크 사건이 드러낸 문제.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e703165-de7c-455b-a325-b8ec91bc66d4",
+   "appeal": "누군가 경감 덴버스에게 누명을 씌운다. 시드니를 무대로 한 1930년대 범죄 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "6e7655e7-d6bb-476b-8c71-a2af5e55da65",
+   "appeal": "기후 모델은 미래 지구를 어떻게 그려 낼까? 온난화가 가져올 변화를 과학자들이 설명한다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e83773d-4d5b-4391-ac7a-5f597069289a",
+   "appeal": "모든 동물이 우물을 파는데 토끼만 빠진다. 그러고는 물을 몰래 마시려 하는데…",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e86f76e-a14c-4c86-a24c-2f756dd11a8e",
+   "appeal": "허풍쟁이 미친 과학자 멘닥스 소령의 황당한 발명담. 호주 작가 얼 콕스의 풍자 이야기 모음.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6e8d6b2f-6a82-4885-99f6-0c00bb1f688a",
+   "appeal": "런던 최악의 빈민가 '제이고'에서 자라는 소년 딕키. 가난과 폭력이 아이의 앞날을 어떻게 가두는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과: A Child of the Jago",
+     "url": "https://en.wikipedia.org/wiki/A_Child_of_the_Jago"
+    }
+   ]
+  },
+  {
+   "id": "6e8e3c7c-1c87-41b9-9006-3060c27c8f15",
+   "appeal": "중력은 우리 유전체에도 영향을 준다? 우주 여행이 몸에 주는 변화를 이해하는 단서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e9d4e45-a689-4afe-8eec-5a275e3cc1aa",
+   "appeal": "시간을 넘어 잃어버린 세기들로 가는 모험. 오티스 애덜버트 클라인의 펄프 SF.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6eae6c24-74e0-41f0-b295-793f6453adca",
+   "appeal": "성별·나이별로 쪼갠 건강 데이터가 왜 중요할까? WHO가 건강 불평등 자료를 모은다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "6eaee9cd-9e3c-429f-97ee-4996af7e5095",
+   "appeal": "아기 동물들의 학교 첫날. 선생님은 어떤 수업을 준비했을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6eaf3a22-0c20-4024-94dc-cec7075ef9c3",
+   "appeal": "해적 여왕 벨리트와 코난의 운명적 만남. 로버트 E. 하워드의 코난 단편 중 가장 유명한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용",
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과: Queen of the Black Coast",
+     "url": "https://en.wikipedia.org/wiki/Queen_of_the_Black_Coast"
+    }
+   ]
+  },
+  {
+   "id": "6eb33432-f410-4639-b9cd-3599c75035a8",
+   "appeal": "친환경이라는 지열 발전과 니켈 전기차, 그 뒤에서 자연과 주민은 무엇을 잃나? 정의로운 에너지 전환을 묻는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ebaa40e-e903-4fc3-a27e-1800749e3219",
+   "appeal": "작지만 용감한 새가 사악한 까마귀에게서 가족을 구한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ebe4228-554a-4424-8df7-233003e73786",
+   "appeal": "외딴 집의 두 여성이 소녀 납치 혐의를 받는다. 진실은 무엇일까? 조지핀 테이의 대표 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.75
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "위키백과: The Franchise Affair",
+     "url": "https://en.wikipedia.org/wiki/The_Franchise_Affair"
+    }
+   ]
+  },
+  {
+   "id": "6ec17a87-8af1-45fc-a518-1e872f6f9ffc",
+   "appeal": "하늘은 왜 파랬다가 붉어지고 회색이 될까? 하늘 색깔이 바뀌는 이유를 알려 주는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ec8f6b5-d587-4163-b83b-314e6779bd99",
+   "appeal": "아프가니스탄 산악의 잃어버린 계곡으로 향하는 모험. 하워드의 동방 모험 활극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6ecd8550-e41e-409a-b74c-a90ce40eb0fd",
+   "appeal": "마풀라 할머니의 수확물 싸기를 도운 영리한 아이들. 아이들은 어떤 꾀를 냈을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ecec2e8-13f3-4546-8574-9e1e3abe8f9a",
+   "appeal": "귀 기울여 봐, 동물들은 어떤 소리를 낼까? 소리를 따라가는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ed0766d-7497-447f-8f57-eb7c5fe324a9",
+   "appeal": "해밀턴 공공도서관 이사회 회의에서 무엇이 논의될까? 시민 참여와 예산 안건을 미리 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ed08fe2-cca8-4810-af5a-a8b9788f6edc",
+   "appeal": "하와이에서 여배우가 살해된다. 찰리 챈 경감이 풀어 가는 고전 미스터리.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과: The Black Camel",
+     "url": "https://en.wikipedia.org/wiki/The_Black_Camel_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "6ed40c49-0f85-4fd1-9734-1bd2d3a6445c",
+   "appeal": "헨리 8세 시대, 숨겨진 왕족 혈통의 청년이 음모에 휘말린다. 존 버컨의 역사 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "6ed625f0-78de-47a6-911f-8bd3232210ff",
+   "appeal": "종말 이후 세계 어딘가의 카페. 기묘한 손님들이 드나드는 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ed815fd-7073-4f9d-bc3f-089c7ed3d249",
+   "appeal": "귀족의 의무라는 제목처럼 신분과 체면이 얽힌 이야기. 에셀 리나 화이트의 초기 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6ed8a3e3-e5f8-4613-bd1e-c5f9d311656b",
+   "appeal": "밀워키 11월 선거 투표율, 숫자가 말해 주는 것은? 지역 데이터를 풀어 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6edd244a-0c09-4759-8250-b7029ec34611",
+   "appeal": "경계에 걸린 듯한 숲, 백룸 레벨 345. 끝없는 나무 사이에서 무엇이 기다릴까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": [
+    "공포 분위기"
+   ]
+  },
+  {
+   "id": "6ee56923-e63c-4585-809a-3671e84a8d39",
+   "appeal": "세상이 흔들리는 것 같을 때 마음의 중심을 잡는 법. 불안한 뉴스 속 안정감을 찾는 에세이.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ef5784d-be58-4a50-a84a-9f706017043b",
+   "appeal": "신들을 해치는 자, 사후 세계를 넘나드는 액션 모험담.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "6f058571-c1a4-42cc-be50-413e26e2a740",
+   "not_a_work": true,
+   "why": "저자 서지 목록"
+  },
+  {
+   "id": "6f06f7db-2b36-465e-b2fd-0dac8bd75a2b",
+   "appeal": "COP29 기후 재정 합의, 가난한 나라들은 왜 분노했나? 기후 협상의 불평등을 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f0bb8e1-b043-46f6-adb8-aa41713b31a1",
+   "appeal": "밤마다 윙윙대는 작은 모기 한 마리가 얼마나 귀찮은지! 짜증나는 모기 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f0c07ce-189d-4426-9423-57c327d664c8",
+   "appeal": "디지털 기술을 안전하게 쓰는 것이 평화와 정의에 어떻게 이어질까? 사이버 보안을 아이 눈높이로.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f0e9c6e-5ce3-4599-9aa3-006b78409d89",
+   "appeal": "자선이라는 이름 뒤에 숨은 속임수. 가이 부스비의 짧은 범죄 이야기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f10088e-ccf3-47f8-91ce-580ac960b543",
+   "appeal": "부와 행복을 찾아 나선 두 형제가 길을 잃는다. 노인이 내민 선택은 무엇일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f1417d7-9489-4ab2-bc38-bfc3cf0994f1",
+   "appeal": "금빛 돛과 포도주빛 하늘, 그림 한 장에서 출발한 몽환적 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f150b1d-db73-44ef-9f4a-c6283213981d",
+   "appeal": "런던의 무자비한 남자를 둘러싼 범죄극. 맥스 캐러도스 작가 어니스트 브라마의 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f1fd53d-c519-4fbc-83d7-4bf58e3afc42",
+   "appeal": "꽃과 새, 다람쥐까지, 모든 게 새로워 보인다! 세상을 처음 보는 기쁨을 담은 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f20e7d3-da3e-4da9-80f4-b8d3b4efdec8",
+   "appeal": "태어나서 세상을 떠날 때까지 정의를 위해 싸운 남아공의 알베르티나 시술루. 함께하면 강해진다는 실제 이야기.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f3070e0-6a29-4ef1-8b7e-212a9b18601b",
+   "appeal": "들판의 허수아비들이 줄지어 행진한다면? 꼬마 가우르의 상상 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f35e40c-6798-4c79-a112-8c9a63bec8a5",
+   "appeal": "하늘을 지배하려는 미녀 올가 로마노프. 비행선과 세계 전쟁을 그린 19세기 미래 전쟁 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "전쟁",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6f38197a-29f6-49a5-974b-094c2ac046a4",
+   "appeal": "세계를 구한 기계라니? 머리 레인스터가 그린 외계 침공과 오래된 기계의 수수께끼.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f39c2d6-b696-4344-bcdd-cb7c9e3ac4e6",
+   "appeal": "끝없는 아라비아 사막, 백룸 레벨 46. 열기와 신기루 속 생존 기록.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "공포 분위기"
+   ]
+  },
+  {
+   "id": "6f50a838-eb68-496a-942e-6d38590f6c7e",
+   "appeal": "챔난 아주머니의 새끼 돼지가 너무 귀여워서 소피는 돼지를 '심어' 보기로 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f51d263-7ac6-4f01-bbd1-f98b8cdf964a",
+   "appeal": "거울처럼 비치는 물의 공간, 공모전 수상작 백룸 레벨 422.1.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "공포 분위기"
+   ]
+  },
+  {
+   "id": "6f5f82f0-94f0-4290-ac32-2dc7d9e6279b",
+   "appeal": "엑스무어 계곡, 무법자 가문 둔과 그 딸 로나를 사랑한 농부 존 리드. 복수와 사랑의 낭만 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과: Lorna Doone",
+     "url": "https://en.wikipedia.org/wiki/Lorna_Doone"
+    }
+   ]
+  },
+  {
+   "id": "6f796d20-5557-434f-bb3e-879d43f20327",
+   "appeal": "자연의 소리와 풍경만으로 마음 건강이 좋아질까? 새 연구가 밝힌 연결.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f838f89-a11c-42f3-b4ac-aff20ef24454",
+   "appeal": "공포로 모든 동물을 다스리려는 치타 왕. 동물들은 어떻게 맞설까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f8b3a1b-dd78-4e85-9bfc-a8dd114963a7",
+   "appeal": "쇠 목걸이를 둘러싼 서부 추격극. 맥스 브랜드의 실버팁 연작 중 한 편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "6f98d9e5-8a00-4813-a1fa-9422702f9814",
+   "appeal": "유명인 얼굴만 보여도 AI를 더 믿게 된다? 익숙함이 신뢰를 바꾸는 방식.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f9b4892-cf08-434b-9da6-136c3e700339",
+   "appeal": "가게에 간 에피와 아만다, 무엇을 살지 어려운 결정을 내려야 한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f9d42a9-0aa1-4a94-8f1a-672fcb0ca3c2",
+   "appeal": "유령 친구들과 떠난 토퍼의 엉뚱한 여행. 『토퍼』 속편 코미디 판타지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6f9d86d2-5f31-42dd-903f-8584e98a90f6",
+   "appeal": "잊힌 책을 되찾으려는 시도, 범죄와 모험이 뒤섞인 이야기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6fac72e3-120b-4d9a-a654-fe77a60815c0",
+   "appeal": "내각의 비밀을 둘러싼 음모. 가이 부스비의 스릴러.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6faf0201-87e3-40d2-8d7f-de3a4117ebd7",
+   "appeal": "인공 감미료 수크랄로스는 분해되지 않고 환경에 쌓인다. 물속 미생물에게 어떤 영향을 줄까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "6fc1c315-18a9-419d-9d38-d166910b0bf1",
+   "appeal": "바다 위 거대한 항공모함이 백룸 레벨로. 그 안에 자리 잡은 정착지의 기록.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "6fc75868-ba7d-41d4-bb86-96029c408c69",
+   "appeal": "신들의 운명을 건 우주적 이야기. 신화와 인류학이 섞인 기묘한 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6fce672d-b694-45b2-85ab-1aaa0630b195",
+   "appeal": "가정교사와 사랑에 빠진 코페투아 씨. 에셀 리나 화이트의 로맨스 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  }
+ ]
+}

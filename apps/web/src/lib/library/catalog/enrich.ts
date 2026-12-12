@@ -22,6 +22,11 @@ export const HARVEST_SIGNALS: SignalDef[] = [
   { key: 'rank', signal: 'se_rank', rank: true },
   { key: 'ratings_count', signal: 'ol_ratings', rank: false },
   { key: 'want_to_read', signal: 'ol_want_to_read', rank: false },
+  // ⑧ 새 소스(2026-12-05) — 소스 안 백분위로만 쓴다(소스끼리 비교하지 않는다)
+  { key: 'faded_page_downloads', signal: 'faded_page_downloads', rank: false },
+  { key: 'pg_downloads_30d', signal: 'pg_downloads_30d', rank: false },
+  { key: 'rating', signal: 'scp_rating', rank: false },
+  { key: 'pageviews', signal: 'wiki_pageviews', rank: false },
 ]
 
 export interface PopularityInput {
@@ -128,6 +133,7 @@ export function mergePopularity(
 /** 드레인이 아직 안 채운 행인가 */
 export function needsDrain(meta: CatalogCurationMeta | null): boolean {
   const v = meta?.value
+  if (v?.not_a_work) return false
   return !v?.appeal || !v.audience_fit || !Array.isArray(v.cautions)
 }
 
@@ -137,6 +143,23 @@ export interface DrainOut {
   audience_fit?: unknown
   known_for?: unknown
   cautions?: unknown
+  /** 작품이 아니면 true + why — appeal 대신 이 표시만 남긴다 */
+  not_a_work?: unknown
+  why?: unknown
+}
+
+/** 작품이 아님 표시 항목이면 사유, 아니면 null */
+export function notAWorkReason(o: DrainOut): string | null {
+  if (!o || typeof o.id !== 'string' || !o.id || o.not_a_work !== true) return null
+  const why = typeof o.why === 'string' ? o.why.trim() : ''
+  return why || '작품 아님'
+}
+
+/** 작품 아님 표시를 value 에 병합(기존 인기 신호 등 보존). 같으면 null. */
+export function mergeNotAWork(meta: CatalogCurationMeta | null, why: string, at: string): CatalogCurationMeta | null {
+  const prev = meta?.value ?? {}
+  if (prev.not_a_work?.why === why) return null
+  return withMetaKey(meta, 'value', { ...prev, not_a_work: { why, at } })
 }
 
 export type DrainSkip = 'no_id' | 'appeal_missing' | 'appeal_short' | 'appeal_not_korean' | 'appeal_long' | 'audience_fit_invalid' | 'cautions_invalid'

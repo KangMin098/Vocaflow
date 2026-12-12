@@ -9,13 +9,14 @@
 //      `count ?? 0` 을 쓰지 않는다 — 막힌 표도 오류 없이 null 을 주고, 0 으로 접으면 「0권」 이 걸린다.
 //   ③ 하나가 실패해도 페이지는 선다 — 면마다 따로 비고, 다른 면은 그대로다.
 
+import { effectiveVLevel } from '@/lib/learner/v-level-diagnosed'
 import 'server-only'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { cache } from 'react'
 
 import { fetchComicCatalogResult } from '@/lib/comic/catalog'
-import { pickHubBooks } from '@/lib/learner/hub-book-pick'
+import { bookShelfCefr, pickHubBooks, rungOrFilter } from '@/lib/learner/hub-book-pick'
 import { applyArticleCatalogGate, applyBookCatalogGate } from '@/lib/library/publish-gate'
 import { listPdComics } from '@/lib/pd-comic/queries'
 import { createClient } from '@/lib/supabase/server'
@@ -27,6 +28,10 @@ export interface PortalBook {
   cover: string
   cefr: string | null
   minutes: number | null
+  /** 혼자 읽는 칸(readable_from_v) — 학습자 칸 거르기용(6막 2차 #14) */
+  readableFromV?: number | null
+  /** 난이도 지수(book_v_level) — readable_from_v 가 비었을 때 칸 거르기 대체값(6막 3차 R3-2) */
+  bookVLevel?: number | null
 }
 
 export interface PortalComic {
@@ -90,44 +95,48 @@ async function loadLearnerVLevel(db: SupabaseClient): Promise<number | null> {
     const { data: auth } = await db.auth.getUser()
     const uid = auth?.user?.id
     if (!uid) return null
-    const { data, error } = await db.from('user_profiles').select('current_v_level').eq('user_id', uid).maybeSingle()
+    const { data, error } = await db.from('user_profiles').select('current_v_level, v_level_diagnosed_at').eq('user_id', uid).maybeSingle()
     if (error) {
       console.error('[hub-portal] 학습자 레벨 조회 실패', error.message)
       return null
     }
-    const v = (data as { current_v_level?: number | null } | null)?.current_v_level
-    return typeof v === 'number' && v > 0 ? v : null
+    return effectiveVLevel(data as { current_v_level?: number | null; v_level_diagnosed_at?: string | null } | null)
   } catch {
     return null
   }
 }
 
 async function loadBooks(db: SupabaseClient): Promise<PortalBook[]> {
-  const [vLevel, rows] = await Promise.all([loadLearnerVLevel(db), loadRecentBooks(db)])
+  const vLevel = await loadLearnerVLevel(db)
+  const rows = await loadRecentBooks(db, vLevel)
   return pickHubBooks(rows, vLevel, HUB_BOOK_COUNT)
 }
 
-async function loadRecentBooks(db: SupabaseClient): Promise<PortalBook[]> {
-  const { data, error } = await applyBookCatalogGate(
+async function loadRecentBooks(db: SupabaseClient, vLevel: number | null): Promise<PortalBook[]> {
+  let q = applyBookCatalogGate(
     db
       .from('library_books')
-      .select('id, title, author, cover_image_url, cefr_level, reading_minutes'),
-  )
-    .not('cover_image_url', 'is', null)
+      .select('id, title, author, cover_image_url, cefr_level, cefr_band, reading_minutes, readable_from_v, book_v_level'),
+  ).not('cover_image_url', 'is', null)
+  const rung = rungOrFilter(vLevel)
+  if (rung) q = q.or(rung)
+  const { data, error } = await q
     .order('published_at', { ascending: false, nullsFirst: false })
     .limit(HUB_BOOK_POOL)
   if (error) {
     console.error('[hub-portal] 새 도서 조회 실패', error.message)
     return []
   }
-  type Row = { id: string; title: string; author: string | null; cover_image_url: string; cefr_level: string | null; reading_minutes: number | null }
+  type Row = { id: string; title: string; author: string | null; cover_image_url: string; cefr_level: string | null; cefr_band: string | null; reading_minutes: number | null; readable_from_v: number | null; book_v_level: number | null }
   return ((data ?? []) as Row[]).map((r) => ({
     id: r.id,
     title: r.title,
     author: r.author,
     cover: r.cover_image_url,
-    cefr: r.cefr_level,
+    cefr: bookShelfCefr(r),
     minutes: r.reading_minutes,
+    readableFromV: r.readable_from_v,
+    bookVLevel: r.book_v_level,
   }))
 }
 

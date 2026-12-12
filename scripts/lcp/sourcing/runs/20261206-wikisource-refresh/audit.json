@@ -1,0 +1,5354 @@
+{
+  "asOf": "2026-12-06",
+  "month": "2026-11",
+  "categories": 12,
+  "categoryMembers": 1261,
+  "metadata": 1261,
+  "rows": 195,
+  "withViews": 2,
+  "popularityError": null,
+  "existingSourceSnapshot": {
+    "source": "wikisource",
+    "table": "library_seed_catalog",
+    "checked_at": "2026-12-06",
+    "basis": "Supabase dev SELECT: source count 0; pg_constraint seed false, library_books true",
+    "ids": [],
+    "seed_check_allows": false,
+    "books_check_allows": true
+  },
+  "excluded": [
+    {
+      "pageid": 14113,
+      "title": "All things swept sole away",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 30986,
+      "title": "Appeal of the Council of People's Commissars to the Moslems of Russia and the East",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 140375,
+      "title": "Amazing Stories",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 185113,
+      "title": "America's Best Comics/21",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 185221,
+      "title": "America's Best Comics",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 185781,
+      "title": "America's Best Comics/18",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 186772,
+      "title": "Adventures Into Darkness",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 186773,
+      "title": "Adventures Into Darkness/10",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 186848,
+      "title": "America's Best Comics/22",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 186887,
+      "title": "America's Best Comics/23",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 186890,
+      "title": "America's Best Comics/24",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 186947,
+      "title": "America's Best Comics/26",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 265927,
+      "title": "The American Magazine (1906-1956)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 354069,
+      "title": "Aetna",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1854392,
+      "title": "Associated Press/1930/Boy Flier Plans Flight Around World Next June",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2364481,
+      "title": "Analog Science Fiction and Fact",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2595497,
+      "title": "Amazing Stories/Volume 08/Number 02/Aluminum",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3153279,
+      "title": "The Adventures of Paddy the Pelican",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3153298,
+      "title": "The Adventures of Paddy the Pelican/Piggy Bank Robbery",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3176456,
+      "title": "The Adventures of Paddy the Pelican/Two Wet Bears",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3439158,
+      "title": "Arizona Republic/1947/Roy Hahnenkratts, Arizona Pioneers, Observe 50th Wedding Anniversary",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3473755,
+      "title": "Asbury Park Press/1927/10 Years For Slaying",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474079,
+      "title": "Asbury Park Press/1927/Stabbing Trial Opens",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474160,
+      "title": "Asbury Park Press/1926/Two States Watch For a Murderer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474399,
+      "title": "Altoona Tribune/1940/Noted Pilot Dies in Plane Crash",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3476435,
+      "title": "Arizona Silver Belt/1903/Death of Another Pioneer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4043476,
+      "title": "Arthur Rackham: His Life and Work",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4079642,
+      "title": "Anthology of Japanese Literature",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4246064,
+      "title": "Argus Leader/1945/T-Sgt. Ray C. Gill Back From Overseas",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4255876,
+      "title": "The Adventures of Paddy the Pelican/The Land of More",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4258900,
+      "title": "The Adventures of Paddy the Pelican/Pirate Pete",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4263987,
+      "title": "The Adventures of Paddy the Pelican/Swania Foiled Again",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4277636,
+      "title": "The Adventures of Paddy the Pelican/Plum Valley",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4578548,
+      "title": "Ah Q and Others",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4616002,
+      "title": "Arizona Republic/1954/John Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4643881,
+      "title": "Arizona Republic/1949/Polio Fails To Stop Snuffy's Owners",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4645977,
+      "title": "Arizona Republic/1960/Thayer C. Lindauer Weds Miss Cleo L. Robertson",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4709468,
+      "title": "Asbury Park Press/1930/Funeral of Mrs. Rappleyea",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4717826,
+      "title": "Argus Leader/1930/Woman Tries Suicide",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4717841,
+      "title": "Appeal-Democrat/1930/Woman Jumps 8 Floors and Lives",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4749902,
+      "title": "Adolf Hitler's Own Book Mein Kampf (My Battle)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4825920,
+      "title": "The (German-American) Fascist International",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5002255,
+      "title": "Weird Tales/Volume 33/Issue 4/\"Their eyes upturned and begged and burned\"",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5012189,
+      "title": "Albert Lea Tribune/1936/Girl May Join Air Fighter",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5065604,
+      "title": "Galaxy Magazine/Volume 2/Number 5/A Little Journey",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5078046,
+      "title": "Galaxy Magazine/Volume 2/Number 5/Ask A Foolish Question",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5221603,
+      "title": "Anaximander and the Origins of Greek Cosmology (1960)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5246797,
+      "title": "Age of Surrealism",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 6790,
+      "title": "Baptist Faith and Message (1963)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187333,
+      "title": "The Black Terror",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187404,
+      "title": "The Black Terror/25",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187405,
+      "title": "The Black Terror/24",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187610,
+      "title": "The Black Terror/16",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187611,
+      "title": "The Black Terror/11",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187612,
+      "title": "The Black Terror/12",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188264,
+      "title": "Atomic War!",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188265,
+      "title": "Atomic War!/1",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188266,
+      "title": "Atomic War!/2",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188267,
+      "title": "Atomic War!/3",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188268,
+      "title": "Atomic War!/4",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1401203,
+      "title": "Baseball Guide and Record Book 1962",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1703316,
+      "title": "Avon Fantasy Reader/Issue 11/Asleep in Armageddon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2928062,
+      "title": "Behind the Screen",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3439697,
+      "title": "The Bergen Record/1961/Paramus C.D. Aide Ready For Trouble",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3439821,
+      "title": "The Bergen Record/1961/Aloof Disinterest Puts Chill On C.D. Readiness Session",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3439839,
+      "title": "The Bergen Record/1962/Residents Apathetic To Survival Classes",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3440115,
+      "title": "The Bergen Record/1961/C.D. Unit Slates Book Dispersal",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3440140,
+      "title": "The Bergen Record/1961/Class To Study Poison Tonight",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3441293,
+      "title": "The Bergen Record/1962/Defense Group Names Director",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3441297,
+      "title": "The Bergen Record/1961/C.D. Unit Sets School Program",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3446188,
+      "title": "The Bergen Record/1935/Teaneck Driver Held In Bogota On 3 Charges",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3446235,
+      "title": "The Bergen Record/1935/Teaneck Driver Fined As Drunk",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3446474,
+      "title": "The Bergen Record/1935/Cud Of Tobacco New Factor In Lindauer Case",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3448576,
+      "title": "The Bergen Record/1931/One Injured As Cars Crash In Ridgefield",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3497665,
+      "title": "The Bergen Record/1940/Drive By State Inspectors Against Route 4 Speeders Brings Englewood Over $200",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3998337,
+      "title": "Beyond Fantasy Fiction",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4481684,
+      "title": "The Bergen Record/1961/Mothers To Press Board On Shelters",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4626300,
+      "title": "Autobiography (Lovecraft)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4627691,
+      "title": "The Bergen Record/1937/Six Are Fined At Allendale",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4633623,
+      "title": "The Bergen Record/1929/Both Drivers Are Given Tickets",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4633745,
+      "title": "The Bergen Record/1931/Politics In School Board Election Hit",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4634931,
+      "title": "The Bergen Record/1945/Norma Hilgerman Wed To G. Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4655534,
+      "title": "The Bergen Record/1961/Women Prepare In Civil Defense",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4760326,
+      "title": "The Bayonne Times/1938/Round-Up Nets 8 Drivers Here",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4857459,
+      "title": "The Berkshire Eagle/1891/04/30/West Stockbridge",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4862126,
+      "title": "The Big Trip Up Yonder",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4886709,
+      "title": "The Bayonne Times/1961/Mrs. W. H. Haney Sr.",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4886732,
+      "title": "The Bayonne Times/1957/Henry P. Hollenbach Funeral on Sunday",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4888373,
+      "title": "The Bergen Record/1952/Receives Commission",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4951857,
+      "title": "At A Mayfair Luncheon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4955369,
+      "title": "The Bergen Record/1962/Medic Firm Can't Pay Off Employees",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5024937,
+      "title": "Galaxy Magazine/Volume 17/Number 1/Birds of a Feather",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5055236,
+      "title": "Galaxy Magazine/Volume 2/Number 5/Beyond Bedlam",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5059110,
+      "title": "The Atlanta Journal/1940/Worldly Woes of the \"Great I Am's\" Saintly Heir",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 14166,
+      "title": "Climbing to reach the costly Hearts",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 197083,
+      "title": "Boston Evening Transcript (newspaper)/1937/11/12/W Louise Leonard, Aide of Scientist",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 392754,
+      "title": "The Boer War",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 550210,
+      "title": "Harper's Magazine/The Chicago School (Adler)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 579706,
+      "title": "The complete correspondence of Sigmund Freud and Ernest Jones, 1908-1939",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 579838,
+      "title": "The complete correspondence of Sigmund Freud and Ernest Jones, 1908-1939/28",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 785528,
+      "title": "Bride and Gloom",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1317064,
+      "title": "Confederate Veteran",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1680013,
+      "title": "Book of Record of the Time Capsule of Cupaloy",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1853944,
+      "title": "Brownsville Herald/1930/Schneider After Another Record",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1854423,
+      "title": "Circleville Herald/1930/18-Year-Old After Record",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3169581,
+      "title": "Compatible time-sharing system: A programmer's guide",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3178762,
+      "title": "Bucky and Pepito",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3178765,
+      "title": "Bucky and Pepito/The Coyote Catcher",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3464368,
+      "title": "Brooklyn Eagle/1898/Deputy Lattin's Bill",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3464466,
+      "title": "Brooklyn Times-Union/1889/Farmingdale",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474754,
+      "title": "Brooklyn Eagle/1940/Training Flights Scored As Fatal Crash Is Probed",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475594,
+      "title": "The Burlington Free Press/1930/Eddie Schneider Lowers 3 Marks",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475860,
+      "title": "The Cincinnati Enquirer/1930/Youth Lands At Wichita",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3506912,
+      "title": "Brooklyn Eagle/1948/Jacob Lindauer, 86, Retired Barber",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3876142,
+      "title": "Columbia Journalism Review",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3941772,
+      "title": "Brooklyn Eagle/1952/Charles E. Ensko, Ex-Silversmith",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4257332,
+      "title": "Colonel Bleep",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4257361,
+      "title": "Colonel Bleep/Col. Bleep's Arrival on Earth",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4270101,
+      "title": "Colonel Bleep/Building an Island Base",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4288419,
+      "title": "Weird Tales/Volume 24/Issue 4/Children of the Moon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4651463,
+      "title": "Brooklyn Eagle/1932/Static Electricity Caused Plane Fire",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4687035,
+      "title": "Brooklyn Eagle/1940/Mrs. E. J. O'Malley, Wife of Hylan Aide",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4711159,
+      "title": "The Boston Globe/1957/Youth, Girl Die",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4717265,
+      "title": "Brooklyn Eagle/1940/Webb - Cornelia",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4730659,
+      "title": "The Chimes (Rackham)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4791866,
+      "title": "The Clarion Democrat/1925/Court Tells Mother to Relinquish Daughter",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4837253,
+      "title": "Constitution of Syria (1950)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4847249,
+      "title": "Code of Lipit-Ištar",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4852488,
+      "title": "Brooklyn Eagle/1940/Henderson - Ella B.",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4854198,
+      "title": "The Boston Globe/1954/A. D. Henderson Cosmetics Official",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4893215,
+      "title": "Fantastic (magazine)/Volume 8/Number 11/Coming Next Month",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4945459,
+      "title": "Brooklyn Eagle/1941/Mina Lindauer, School Teacher",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5014595,
+      "title": "The Chattanooga News/1934/11/17/Labor Council To Wage Fight For TVA Power",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5014599,
+      "title": "The Chattanooga News/1935/03/09/TVA Projects Bring Benefits To Many Towns",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5014611,
+      "title": "The Chattanooga News/1935/03/09/Labor World Indorses TVA",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5014621,
+      "title": "The Chattanooga News/1935/01/18/Public Power League, Which Will Lead Campaign, Gives Reasons for Support of TVA",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5084374,
+      "title": "Galaxy Magazine/Volume 2/Number 4/Common Denominator",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5137335,
+      "title": "The Central New Jersey Home News/1935/Elwood J. Reeve",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5209898,
+      "title": "Comet (magazine)/Volume 1/Number 5",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 82617,
+      "title": "The Cricket (Tuckerman)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437976,
+      "title": "Don Quixote on Market Street",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1853893,
+      "title": "Coshocton Tribune/1930/Champion Boy Flyer Stops at Columbus On Way to New York",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1854393,
+      "title": "Coshocton Tribune/1930/Boy Flyer Hops Again For Columbus",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3055781,
+      "title": "\"Doc\" Lipes Commandeers a Submarine Officers' Wardroom",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3064133,
+      "title": "Des Moines Tribune/1934/Flyer Schneider, Miss Hahnen Wed",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3428356,
+      "title": "Coshocton Tribune/1930/Jersey City Schoolboy Breaks Goldsborough's Trans-Continental Mark",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3438626,
+      "title": "Daily Freeman/1941/Philip Elting, 77, Dies Sunday Night at Home After Protracted Illness",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3460695,
+      "title": "The Courier-News/1955/Mrs. M. Van Nostrand",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3462754,
+      "title": "The Des Moines Register/1934/Cards Announcing Eastern Wedding",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3463077,
+      "title": "The Des Moines Register/1940/Schneider Dies, A Speed Pilot",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3463490,
+      "title": "Daytona Beach Morning Journal/1936/Lattin Trial Later",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3467038,
+      "title": "The Des Moines Register/1943/Mrs. Hahnen Returns Here To Make Home",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3467044,
+      "title": "Des Moines Tribune/1952/A former Des Moines woman …",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3467052,
+      "title": "Des Moines Tribune/1936/Guest From New York City",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3467095,
+      "title": "Des Moines Tribune/1939/Ends Visit Here",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3470104,
+      "title": "Des Moines Tribune/1911/Bank Clerk May Die Today",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3470110,
+      "title": "Des Moines Tribune/1911/Young Banker Dies After Long Fight",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3470762,
+      "title": "The Des Moines Register/1942/Friends of Gretchen Hahnen Schneider",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3471357,
+      "title": "The Des Moines Register/1940/Shop Sold To Mrs. Hahnen",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3471358,
+      "title": "The Des Moines Register/1962/Zora Hahnen Rites Tuesday",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3471565,
+      "title": "The Des Moines Register/1926/Mrs. Zora Hahnen, Once Resident Here, Marries",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3473036,
+      "title": "The Courier-Journal/1951/Merrill - McPheeters",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474370,
+      "title": "The Daily Standard (Red Bank, New Jersey)/1940/Planes To Salute Eddie Schneider",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474377,
+      "title": "The Daily Register (Red Bank, New Jersey)/1940/Edward Schneider Killed In Crash At Bennett Field",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474397,
+      "title": "Daily News Leader/1940/Schneider Killed During a Routine Training Flight",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474956,
+      "title": "The Des Moines Register/1915/Two Granted Divorces",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475171,
+      "title": "The Des Moines Register/1914/Mrs. Zora Krell Answers Charge",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475183,
+      "title": "The Des Moines Tribune/1914/Mrs. Krell Cited To Inform Court To Where Money Went",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475184,
+      "title": "The Des Moines Register/1914/Zora Hahnen-Krell Applies For Divorce",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475389,
+      "title": "The Daily Record (Long Branch, New Jersey)/1930/Eddie Schneider Averts Chicago Airplane Crash",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3476772,
+      "title": "The Courier-News/1930/Westfield Port Pupil 18, To Try At Plane Record",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3493530,
+      "title": "The Courier-News/1931/A. D. Bruss, Dead At 83",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3571565,
+      "title": "The Courier-News/1929/Joshua Doughty, Long An Engineer, 85, Passes Away",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3578886,
+      "title": "The Daily Register (Red Bank, New Jersey)/1963/Mrs. Jean Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3968853,
+      "title": "Daily News-Post and Monrovia News-Post/1957/Shop Owner Fishes, Thief Makes Catch",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3968919,
+      "title": "Desert Sentinel/1961/Celebrates 75 Years",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4624555,
+      "title": "Delaware County Daily Times/1950/Norton-Burke",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4796527,
+      "title": "The Courier-News/1934/Maxson School Patrol Formed",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4796755,
+      "title": "The Courier-News/1966/7 Elected By Lutherans",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4796796,
+      "title": "The Courier-News/1956/Will Install Officers",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4805333,
+      "title": "Des Moines Tribune/1948/Funeral Rites For Hahnen, 75",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4807197,
+      "title": "Des Moines Tribune/1953/Edward Hahnen Dies Here at 75",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4949871,
+      "title": "Weird Tales/Volume 36/Issue 7/Death Has Red Hair",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4950335,
+      "title": "The Courier-Journal/1952/Merrill - McPheeters",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4960844,
+      "title": "Weird Tales/Volume 29/Issue 2/Dig Me No Grave",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4961305,
+      "title": "Daily Hampshire Gazette/1952/12/18/Judge Hands Over Fines And Costs",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4961306,
+      "title": "Daily Hampshire Gazette/1952/12/18/Art Exhibit At Smith College",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4963012,
+      "title": "The Daily Item (Sunbury, Pennsylvania)/1952/George Lindauer, Native Of County, Passes Away",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 13835,
+      "title": "The Flake the Wind exasperate",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 67012,
+      "title": "The Gifts of Asti",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 77248,
+      "title": "Fist and Fang",
+      "reason": "outside_1931_1963"
+    },
+    {
+      "pageid": 87240,
+      "title": "Fangs of Gold",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 142758,
+      "title": "The Emperor Leaves Ethiopia",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187863,
+      "title": "Four Favorites",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187864,
+      "title": "Four Favorites/Issue 8",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 233221,
+      "title": "The Economic Development of the Jewish People",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 233223,
+      "title": "Eretz Yisrael in our Program and Tactics",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 506317,
+      "title": "Evolution of the Ball",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 551847,
+      "title": "Dreaming On Downs",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 585649,
+      "title": "Dreams Of Nineveh",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1176301,
+      "title": "Go Big Red",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1422817,
+      "title": "Flying (periodical)/1931/Look Out, Lindbergh - Here I Come",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1429300,
+      "title": "Flying (periodical)/1931/I Break a Record and Have a Swell Time Besides",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1732044,
+      "title": "The Dragon of Kao Tsu",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1852296,
+      "title": "Evening Independent, St. Petersburg/1930/Junior Flying Record Broken",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2130001,
+      "title": "Emanuel Swedenborg, Scientist and Mystic",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2479899,
+      "title": "Famous Fantastic Mysteries/Volume 12/Number 3",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2873899,
+      "title": "Fantastic Universe/Volume 08/Number 3",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3470118,
+      "title": "Evening Times-Republican/1911/Des Moines",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3889605,
+      "title": "Duns Scotus, Defender of the Immaculate Conception",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3974888,
+      "title": "Flatland (fifth edition)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4100401,
+      "title": "Golden Fleece (magazine)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4247679,
+      "title": "Erected in Honor of Captain Roald Amundsen",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4264732,
+      "title": "The Farmingdale Post/1941/J. A. Lattin Passes Away",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4268266,
+      "title": "The Farmingdale Post/1959/Alfred W. Poole",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4539140,
+      "title": "Game Called",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4615179,
+      "title": "The Farmingdale Post/1940/Jarvis Lattin In Farmingdale",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4834856,
+      "title": "The Flint Journal/1963/Missionary, Wife Coming To Tuscola",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4854170,
+      "title": "Fort Lauderdale News/1963/Henderson Is Mayor 4th Time",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4863715,
+      "title": "Fantastic (magazine)/Volume 8/Number 1/Fish Talk",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4864722,
+      "title": "Fantastic (magazine)/Volume 8/Number 1/cartoon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4865852,
+      "title": "Fantastic (magazine)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4867227,
+      "title": "Fantastic (magazine)/Volume 8/Number 1/Editorial",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4867230,
+      "title": "Fantastic (magazine)/Volume 8/Number 1/According to You",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4867654,
+      "title": "The European Caravan",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4975295,
+      "title": "Beyond Fantasy Fiction/Volume 2/Number 4/Dragon Lady",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5022531,
+      "title": "Galaxy Magazine/Volume 17/Number 1",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5023922,
+      "title": "Galaxy Magazine/Volume 17/Number 1/For Your Information",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5025480,
+      "title": "Galaxy Magazine/Volume 17/Number 1/Galaxy's Five Star Shelf",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5055268,
+      "title": "Galaxy Magazine/Volume 2/Number 5",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5065289,
+      "title": "Galaxy Magazine/Volume 2/Number 5/Galaxy's Five Star Shelf",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5079911,
+      "title": "Galaxy Magazine/Volume 2/Number 4",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5103034,
+      "title": "Galaxy Magazine/Volume 2/Number 4/Galaxy's Five Star Shelf",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 13834,
+      "title": "I sued the News—yet feared—the News",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 13917,
+      "title": "Hope is a strange invention—",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 90397,
+      "title": "Svenska Tribunen-Nyheter/The Indifference of Our People",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 117090,
+      "title": "A History of Yesterday",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 124383,
+      "title": "Henry Ford radio speech I",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 346418,
+      "title": "History of the Empire From the Death of Marcus",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 393218,
+      "title": "The Holy Faith of the Romanists",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 505958,
+      "title": "Harper's Magazine/This Prewar Generation",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 541969,
+      "title": "Invitation to the Pain of Learning",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 785083,
+      "title": "Gumbasia",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1436698,
+      "title": "The Jelly-Fish (Library of America)",
+      "reason": "outside_1931_1963"
+    },
+    {
+      "pageid": 1437075,
+      "title": "In Thessaly",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1622247,
+      "title": "Heralds of God",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1848159,
+      "title": "Greensboro Record/1930/Youth Captures Flight Record",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1848791,
+      "title": "Ironwood Daily Globe/1937/4 Disillusioned Yank Airmen Desert Spain",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1865191,
+      "title": "How The Roman Catholic Church Would Change the Constitution",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2684732,
+      "title": "The Golden Hamster Manual",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3053258,
+      "title": "Government by Treaty",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3190973,
+      "title": "Jersey Journal/1927/Find Grimaldi Is Guilty Of Manslaughter",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3425782,
+      "title": "The Indianapolis News/1937/4 American Pilots Quit Spanish War as Loyalists Fail to Pay",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3458117,
+      "title": "The Herald-News/1942/Charles F. Freudenberg",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3459351,
+      "title": "The Herald-News/1957/Mrs. Ralph Kohlman",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3473757,
+      "title": "Jersey Journal/1926/Police Seek New Yorker In Slaying",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474055,
+      "title": "Jersey Journal/1927/\"Joe The Wop\" Found Hiding at Carthage",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474127,
+      "title": "Jersey Journal/1926/Police Comb Brooklyn for Alleged Killer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474150,
+      "title": "Jersey Journal/1926/Second Man Is Stabbed In Fight Over Home Brew",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474161,
+      "title": "Jersey Journal/1927/Delahunt Death Puts Off Murder Case",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475541,
+      "title": "Great Falls Tribune/1930/Young Flier Hands Letters to Mayors",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3482612,
+      "title": "The Herald-News/1958/Lindauer Sought For Back Alimony",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3482647,
+      "title": "The Herald-News/1955/Parkway Board Suspends Supervisor of Appraisals",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3482785,
+      "title": "The Herald-News/1955/Lindauer's Wife Asks Divorce",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3482856,
+      "title": "Jersey Journal/1927/\"Joe The Wop\" Faces Murder Trial March 30",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3498202,
+      "title": "Jersey Journal/1921/Schultz - Thompson",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3583872,
+      "title": "The Herald-News/1954/John H. Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4174467,
+      "title": "Japanese Literature",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4401781,
+      "title": "The Herald-News/1957/Ralph Kohlman, 73, Electrotyper Dies",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4604318,
+      "title": "How to Become a Man of Genius",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4606169,
+      "title": "Japanese Peasant Songs",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4661118,
+      "title": "Japan: Past and Present",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4719719,
+      "title": "The Herald-News/1957/3 Charity Funds, Friends Share in Kohlman Estate",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4760315,
+      "title": "The Herald-News/1949/22 Preakness Lots Sold for $49,000",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4774305,
+      "title": "The Herald-News/1957/Lindauer's Ex-Wife Before Grand Jury in Parkway Probe",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4975480,
+      "title": "Beyond Fantasy Fiction/Volume 2/Number 4/It's Colder Inside",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5000968,
+      "title": "Weird Tales/Volume 33/Issue 4/The High Places",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5090629,
+      "title": "How to Get Out or Stay Out of the Insane Asylum",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5248880,
+      "title": "I Wonder About Japan",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5278714,
+      "title": "Great American Girls",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1845009,
+      "title": "Jersey Journal/1940/Local Pilot Killed. Eddie Schneider And Passenger Die in Crash",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3060272,
+      "title": "Jersey Journal/1934/Eddie Schneider, Gretchen Hahnen, Local Fliers, Report Wedding",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3061845,
+      "title": "Jersey Journal/1940/Air Buddies to Strew Rose on Schneider Grave",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3067962,
+      "title": "Jersey Journal/1943/Algernon Skinner",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3068760,
+      "title": "Jersey Journal/1944/PFC. Norton Back in Line",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3081137,
+      "title": "Jersey Journal/1935/Death Claims Heights Gold Star Mother",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3099144,
+      "title": "Jersey Journal/1938/Wesley Sanford",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3099337,
+      "title": "Jersey Journal/1931/Owen McLoughlin",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3103723,
+      "title": "Jersey Journal/1942/Mrs. Linette M. C. Van Dusen",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3105946,
+      "title": "Jersey Journal/1937/Four Injured While Sledding",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3107214,
+      "title": "Jersey Journal/1944/Norton Fighting With 90th Division",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3113442,
+      "title": "Jersey Journal/1927/Slayer Gets 10-Year Term",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3114265,
+      "title": "Jersey Journal/1932/Mother Mine",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3114919,
+      "title": "Jersey Journal/1932/My Friends",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3118065,
+      "title": "Jersey Journal/1932/Tomorrow Never Comes",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3133826,
+      "title": "Jersey Journal/1934/Eddie Schneider, Gretchen Hahnen Are Betrothed",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3147186,
+      "title": "Jersey Journal/1930/Jersey City Boy Pilot A Veteran",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3178809,
+      "title": "Jersey Journal/1927/Grimaldi Faces Murder Jury",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3190975,
+      "title": "Jersey Journal/1932/Platts - Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3191571,
+      "title": "Jersey Journal/1933/Birdwomen Elect Gretchen Hahnen",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3425331,
+      "title": "Jersey Journal/1930/Chamber For Globe Flight By Schneider",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3442736,
+      "title": "Jersey Journal/1930/Westward Bound, Part II",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3442767,
+      "title": "Jersey Journal/1930/Westward Bound, Part III",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3458721,
+      "title": "Jersey Journal/1929/First Graduation At Lyndhurst High",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3458730,
+      "title": "Jersey Journal/1942/Mrs. Thomas Norton",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3458771,
+      "title": "Jersey Journal/1944/Brothers in Service",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3458773,
+      "title": "Jersey Journal/1942/Miss Selma Freudenberg",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3458810,
+      "title": "Jersey Journal/1932/Charles Kahrar",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3458814,
+      "title": "Jersey Journal/1930/Jerome A. Rappleyea",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3463292,
+      "title": "Jersey Journal/1932/Church School Builds Modern Christian City",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475571,
+      "title": "Jersey Journal/1930/City Greets Boy Flier",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3490180,
+      "title": "Jersey Journal/1944/PFC Norton Back in Line",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3496138,
+      "title": "Jersey Journal/1930/Schneider Will Go On Despite Near Disaster",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3967859,
+      "title": "Jersey Journal/1939/John J. Burke, Sr.",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4638148,
+      "title": "Jersey Journal/1943/Draft Board 20 Men Inducted",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4654052,
+      "title": "Jersey Journal/1941/James Langan, Contractor, Dies",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4654108,
+      "title": "Jersey Journal/1931/Irish Fiddlers Play at Golden Wedding of James Langan",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4722379,
+      "title": "Jersey Journal/1944/Charging Beatings, Seeks Divorce",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4858262,
+      "title": "Jersey Journal/1935/Pageant Planned",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4858302,
+      "title": "Jersey Journal/1942/Mrs. Otto Eggers To Entertain Church Society",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4861356,
+      "title": "Jersey Journal/1936/$700 for Woman Injured by Auto",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4863229,
+      "title": "Jersey Journal/1937/Geraldine Enright",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4863552,
+      "title": "Jersey Journal/1935/Miss Loretta Enright Is Tendered Shower",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4866441,
+      "title": "Jersey Journal/1930/On Coast Hop",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4885081,
+      "title": "Jersey Journal/1934/Schneider To Head Airport",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4891204,
+      "title": "Jersey Journal/1935/3,000 Attend Dedication Of Jersey City Airport",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4891815,
+      "title": "Jersey Journal/1935/Two Fliers Saved As Plane Falls Here",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4894667,
+      "title": "Jersey Journal/1942/Mrs. Catherine M. Langan",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4898396,
+      "title": "Jersey Journal/1930/Schneider Off On Last Lap Of Flight To Coast",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4929381,
+      "title": "Jersey Journal/1941/Eddie Schneider",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5389,
+      "title": "Lad of Athens, faithful be",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 78739,
+      "title": "Khazar Correspondence",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188492,
+      "title": "Jo-Jo",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188494,
+      "title": "Jo-Jo/7b",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188500,
+      "title": "Jo-Jo/10",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188501,
+      "title": "Jo-Jo/11",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 203097,
+      "title": "John the Baptist (Corpening)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 233225,
+      "title": "The Jubilee of the Jewish Labor Movement",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 623215,
+      "title": "Labor, Leisure, and Liberal Education",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1176954,
+      "title": "Lamar Alma Mater",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3099890,
+      "title": "Jersey Journal/1955/Emil A. Schneider",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3099902,
+      "title": "Jersey Journal/1945/Sgt. George Steurer Takes California Girl for Bride",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3107533,
+      "title": "Jersey Journal/1944/Wounded Second Time",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3109018,
+      "title": "Jersey Journal/1952/Memorial to J. C. Flier",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3113887,
+      "title": "Jersey Journal/1948/Oscar A. Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3114174,
+      "title": "Jersey Journal/1948/Miss Putz to Be Bride of V. G. Norton",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3114214,
+      "title": "Jersey Journal/1949/Mrs. Mary Norton",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3180388,
+      "title": "Jersey Journal/1958/Weekend Bride",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3425093,
+      "title": "Jersey Journal/1961/James J. Norton, Elevator Operator",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3458708,
+      "title": "Jersey Journal/1963/Widow Has 18 Days to Find Home",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3466811,
+      "title": "Jersey Journal/1963/Owen F. Langan Was Speedy in Life and Death",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3467840,
+      "title": "Jersey Journal/1963/Track Star Owen Langan",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3968205,
+      "title": "Jersey Journal/1951/Mrs. Margaret McLaughlin",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4418669,
+      "title": "Journal of the Optical Society of America/Volume 30",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4418671,
+      "title": "Journal of the Optical Society of America/Volume 30/Issue 12",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4430644,
+      "title": "Jersey Journal/1957/Rev. T. Clark, 48 Years in Ministry",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4643733,
+      "title": "Jersey Journal/1954/Karen Freudenberg, Year Old, of Virus",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4644037,
+      "title": "Jersey Journal/1963/Mrs. Freudenberg",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4644128,
+      "title": "Jersey Journal/1963/Mrs. Rose's Forecast",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4652555,
+      "title": "Jersey Journal/1962/Jersey City Man For Tipsy Driving",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4652633,
+      "title": "Jersey Journal/1956/Freudenberg",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4652685,
+      "title": "Jersey Journal/1948/Jailed as Deserter",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4652705,
+      "title": "Jersey Journal/1963/Two Given Suspended Sentences",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4652707,
+      "title": "Jersey Journal/1946/Former Captain Makes Army His Career, Reenlists for ETO",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4674542,
+      "title": "Jersey Journal/1957/11/16/Patterson",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4684280,
+      "title": "Jersey Journal/1959/Miss C. Freudenberg",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4722776,
+      "title": "Jersey Journal/1945/Bodies of 12 Hudson Men Are Returned",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4746268,
+      "title": "Jersey Journal/1955/Nora Belle Skinner, 81; Rites Tomorrow",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4753323,
+      "title": "Jersey Journal/1959/Charles G. Kahrar",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4757094,
+      "title": "Jersey Journal/1962/Joseph Cancalosi; Film Operator",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4757444,
+      "title": "Jersey Journal/1960/Valentine Outwater",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4760362,
+      "title": "Jersey Journal/1952/12/30/Hudson County Brides",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4764418,
+      "title": "Jersey Journal/1957/Mrs. Ada Kohlman",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4765657,
+      "title": "Jersey Journal/1962/Peter Rice, 53, Model Builder",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4863692,
+      "title": "Fantastic (magazine)/Volume 8/Number 1/Last Laughter",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4886731,
+      "title": "Jersey Journal/1957/Henry Hollenbach, At 78, in Bayonne",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4943824,
+      "title": "Jersey Journal/1956/False Alarm Charge Aired",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4964463,
+      "title": "Jersey Journal/1956/Mrs. Langan, 92, Native of Ireland",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4964613,
+      "title": "Jersey Journal/1956/'Grandma' Langan's Cakes Helped to Build a Church",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5169325,
+      "title": "Jersey Journal/1949/Mrs. Jane Gelchion",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 12311,
+      "title": "The Messenger (Lovecraft)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 79595,
+      "title": "Lilacs (Chopin)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 85804,
+      "title": "The Long Island Rail Road: A Comprehensive History, Part One: South Side R.R. of L.I.",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 86325,
+      "title": "The Long Island Rail Road: A Comprehensive History, Part Two: The Flushing, North Shore & Central Railroad",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 211288,
+      "title": "Letter to Boso",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 505568,
+      "title": "Liberalism and Liberal Education",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 575369,
+      "title": "Liberal Education—Theory and Practice",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1204934,
+      "title": "Letter to Abraham Lincoln from Sarah Josepha Hale",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1204937,
+      "title": "Letter to William H. Seward from Sarah Josepha Hale",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1205549,
+      "title": "Weird Tales/Volume 28/Issue 2/Lycanthropus",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437043,
+      "title": "Weird Tales/Volume 23/Issue 2/The Man Who Returned",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1768764,
+      "title": "Maybe—Tomorrow",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1852477,
+      "title": "Miami News/1931/Official Of Oil Firm Flies Here",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1852557,
+      "title": "Lewiston Daily Sun/1936/Trio of American Fliers to Aid Spanish Loyalists",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1854548,
+      "title": "Milwaukee Journal/1937/Flier Is Questioned on Enlistment for Spanish War Duty",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1854604,
+      "title": "Ludington Daily News/1930/Jersey City Lad Holds Junior Flying Record for Westward Trip",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3161775,
+      "title": "Living My Life",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3162259,
+      "title": "Million watch Legion veterans march for hours",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3472894,
+      "title": "Messenger-Inquirer/1960/Mental Health Group Of Women's Club To Meet Friday At Lunch",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475844,
+      "title": "Miami News-Record/1930/Three Youths In Public Eye At Aviation Races Chicago",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4243368,
+      "title": "The Long Island Rail Road: A Comprehensive History",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4554254,
+      "title": "Modern Japanese Novels and the West",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4584315,
+      "title": "Mein Kampf (Stackpole Sons)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4619639,
+      "title": "The Los Angeles Times/1941/Retired Bank President Dies",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4698349,
+      "title": "Macabre/Number 5",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4699198,
+      "title": "Military Japanese",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4713781,
+      "title": "Liberty (general interest magazine)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4724676,
+      "title": "Middletown Times Herald/1939/David A. Piatt",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4748145,
+      "title": "The Minority of One",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4779486,
+      "title": "The Minority of One/Volume 3/October 1961/Times for Greatness",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4784870,
+      "title": "The Minority of One/Volume 3/September 1961/Another Type of Deterrence",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4784879,
+      "title": "The Minority of One/Volume 3/September 1961/Berlin: Background of a Crisis",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4805114,
+      "title": "The Minneapolis Star/1936/Minneapolis Woman May Fly War Plane",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4827110,
+      "title": "The Mercury/1959/Local Woman, 75, Succumbs After Surgery",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4829576,
+      "title": "The Mercury/1958/Lindauer's Record Tells Of a Hard Job Well Done",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4830510,
+      "title": "The Minority of One/Volume 3/March 1961/Can even Living be Forgotten?",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4830524,
+      "title": "The Minority of One/Volume 3/February 1961/Laos: A Challenge to an Image",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4830765,
+      "title": "The Minority of One/Volume 3/February 1961/Wilhelm Reich and the Book Burners",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4830770,
+      "title": "The Minority of One/Volume 3/February 1961/Work: Its Joys and Frustrations",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4830775,
+      "title": "The Minority of One/Volume 3/January 1961/The Anatomy of a Literary Fraud",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4830779,
+      "title": "The Minority of One/Volume 3/January 1961/Fascism Through Evolution",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4832771,
+      "title": "The Minority of One/Volume 3/March 1961/How We Have Died",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4832781,
+      "title": "The Minority of One/Volume 3/January 1961/Research for Hire",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4949103,
+      "title": "Long Beach Press-Telegram/1954/June Tandberg Exchanges Lines With Charles Baker",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4951783,
+      "title": "Fantastic (magazine)/Volume 8/Number 10/The Magic, Magic Carpet",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5001578,
+      "title": "Weird Tales/Volume 33/Issue 4/Mommy",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5088015,
+      "title": "Galaxy Magazine/Volume 2/Number 4/Mars Child",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 13726,
+      "title": "Of Life to own—",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 13836,
+      "title": "Of their peculiar light",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 14177,
+      "title": "Morning is due to all—",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 14255,
+      "title": "Oh what a Grace is this",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 14397,
+      "title": "Of Glory not a Beam is left",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 578497,
+      "title": "The National Question and the Class Struggle",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1237410,
+      "title": "Old-New Land",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437939,
+      "title": "Necromancy in Naat",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1847185,
+      "title": "Omaha World Herald/1937/Flier Returns from Spain",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1950696,
+      "title": "On and Onward",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2349663,
+      "title": "Plutarch's Moralia (Loeb)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2544583,
+      "title": "Oregon Exchanges",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3461643,
+      "title": "Ocala Banner/1941/McPheeters' Home Is Scene Of Golden Wedding Reception",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3467878,
+      "title": "The New York Sun/1878/Whipping Her for Her Soul's Good",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3474694,
+      "title": "New York Daily News/1940/12/24/Cheated Death In Air Battles, Dies In Crash",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475802,
+      "title": "Napa Valley Register/1930/Eddie Schneider Sets Three Air Records",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475872,
+      "title": "The Nebraska State Journal/1931/Eddie Schneider Is a Plucky Birdman",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3476229,
+      "title": "The News (Paterson, New Jersey)/1930/Westfield Lad to Try for Record",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3480683,
+      "title": "The World (newspaper)/Moroni Olsen Players to Appear Here Feb. 18 for Last Time",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3482596,
+      "title": "The News (Paterson, New Jersey)/1955/Mrs. Lindauer Sues for Divorce",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3504416,
+      "title": "Oakland Tribune/1944/Donald M'Clure Wins Advance",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3504454,
+      "title": "Oakland Tribune/1950/U.C. Student Wins Honor",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3510313,
+      "title": "Oakland Tribune/1945/06/01/Oakland Flier Returns Home",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3511546,
+      "title": "Oakland Tribune/1945/06/08/Cited Pilot Home From Italy Is Wed",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3651981,
+      "title": "Oregon Historical Quarterly/Volume 32",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3651982,
+      "title": "Oregon Historical Quarterly/Volume 33",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3895949,
+      "title": "The New York Herald Tribune/1960/03/05/Leonard Warren Dies at the Met",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4176047,
+      "title": "Nature and Life",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4395322,
+      "title": "The Morning Call/1933/Miss Lindauer Bride Of Rudolph Hecht",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4508590,
+      "title": "The Morning Call/1940/Slain Flier Was Airport Manager",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4615981,
+      "title": "The Morning Call/1955/Lindauer Is Suspended By Highway Authority",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4619667,
+      "title": "The Morning Call/1957/Social Club Sets Fashion Show Tonight At 8:30",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4620174,
+      "title": "The Morning Call/1947/Courter Rites Tomorrow",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4659560,
+      "title": "New England Fallen",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4682771,
+      "title": "The Newtown Register/1897/Col. George Duryea",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4714385,
+      "title": "New Philadelphia Daily Times/1940/Mrs. Frank M. Forbes Dies",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4718773,
+      "title": "The New Philadelphia Daily Times/1943/Bowerston Man Stroke Victim",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4744527,
+      "title": "Weird Tales/Volume 29/Issue 1/Omega",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4757664,
+      "title": "Newsday/1948/David A. Duryea, 84",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4799132,
+      "title": "Oakland Tribune/1944/Flier, Bride Honeymoon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4799281,
+      "title": "Oakland Tribune/1938/Armstrong College Speakers Named",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4814716,
+      "title": "Weird Tales/Volume 26/Issue 3/One Chance",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4866333,
+      "title": "Fantastic (magazine)/Volume 8/Number 1/Nothing But Terror",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4888374,
+      "title": "The Morning Call/1951/Police Nab Man Who Fled Scene Of Paramus Crash",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4930541,
+      "title": "New Pittsburgh Courier",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4958330,
+      "title": "Niagara Gazette/1955/Mrs. Stickles Dies at Age of 88",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4997941,
+      "title": "The Morning Post (Camden, New Jersey)/1940/Klan Rides N.J. Again",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5022918,
+      "title": "Galaxy Magazine/Volume 17/Number 1/No Substitutions",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5054698,
+      "title": "Galaxy Magazine/Volume 2/Number 5/Operation Distress",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 73644,
+      "title": "Orville Wright diary",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 186787,
+      "title": "Oxford Book of English Verse 1250-1900",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 350757,
+      "title": "Our American Holidays - Christmas",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 651162,
+      "title": "Outline of the Post-War New World Map",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2140678,
+      "title": "Oregonian",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2485556,
+      "title": "The Overland Monthly",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2680504,
+      "title": "Oregon Historical Quarterly/Volume 35/Hawaiians in Early Oregon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2680517,
+      "title": "Oregon Historical Quarterly/Volume 35",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2680908,
+      "title": "Oregon Historical Quarterly/Volume 62/The Emergence of Frances Fuller Victor-Historian",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2688644,
+      "title": "Oregon Historical Quarterly/Volume 63/Letters to Mrs. F. F. Victor, 1878-83",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2882727,
+      "title": "Oregon Historical Quarterly/Volume 42",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3040369,
+      "title": "Oregon Historical Quarterly/Volume 63",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3459269,
+      "title": "Orlando Evening Star/1941/Mr. Jarvis A. Lattin",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3470115,
+      "title": "Ottumwa Tri-Weekly Courier/1911/Des Moines Banker Dead",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3649013,
+      "title": "Oregon Historical Quarterly/Volume 37",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3651984,
+      "title": "Oregon Historical Quarterly/Volume 34",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3651986,
+      "title": "Oregon Historical Quarterly/Volume 36",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3652101,
+      "title": "Oregon Historical Quarterly/Volume 38",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3652107,
+      "title": "Oregon Historical Quarterly/Volume 39",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3652115,
+      "title": "Oregon Historical Quarterly/Volume 40",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3822100,
+      "title": "Oregon Historical Quarterly/Volume 64/The Columbian: Washington Territory's First Newspaper",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3830962,
+      "title": "Oregon Historical Quarterly/Volume 41",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3830967,
+      "title": "Oregon Historical Quarterly/Volume 43",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3830968,
+      "title": "Oregon Historical Quarterly/Volume 44",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3830969,
+      "title": "Oregon Historical Quarterly/Volume 45",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3830970,
+      "title": "Oregon Historical Quarterly/Volume 46",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3830971,
+      "title": "Oregon Historical Quarterly/Volume 47",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3830972,
+      "title": "Oregon Historical Quarterly/Volume 48",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3830973,
+      "title": "Oregon Historical Quarterly/Volume 49",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3830974,
+      "title": "Oregon Historical Quarterly/Volume 50",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832099,
+      "title": "Oregon Historical Quarterly/Volume 51",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832100,
+      "title": "Oregon Historical Quarterly/Volume 52",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832101,
+      "title": "Oregon Historical Quarterly/Volume 53",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832102,
+      "title": "Oregon Historical Quarterly/Volume 54",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832103,
+      "title": "Oregon Historical Quarterly/Volume 55",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832104,
+      "title": "Oregon Historical Quarterly/Volume 56",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832105,
+      "title": "Oregon Historical Quarterly/Volume 57",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832106,
+      "title": "Oregon Historical Quarterly/Volume 58",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832107,
+      "title": "Oregon Historical Quarterly/Volume 59",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832108,
+      "title": "Oregon Historical Quarterly/Volume 60",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832140,
+      "title": "Oregon Historical Quarterly/Volume 61",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832141,
+      "title": "Oregon Historical Quarterly/Volume 62",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3832158,
+      "title": "Oregon Historical Quarterly/Volume 64, Number 1-3",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3862523,
+      "title": "Oregonian/1954/August 22/Last Stop for Ferry No. 2",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3863697,
+      "title": "Oregonian/1945/August 26/DDT: Atomic Bomb for Parasites of the Forests",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4051708,
+      "title": "Oregon, End of the Trail",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4064412,
+      "title": "Oriental Stories",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4258342,
+      "title": "Oregon Historical Quarterly/Volume 35/Historic American Buildings Survey",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4571452,
+      "title": "Our Asian Frontiers of Knowledge",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 13924,
+      "title": "Perhaps they do not go so far",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 14205,
+      "title": "Pursuing you in your transitions",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 14254,
+      "title": "Parting with Thee reluctantly",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 32164,
+      "title": "Rational fasting",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 32181,
+      "title": "A Portuguesa",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 67001,
+      "title": "Plague Ship",
+      "reason": "outside_1931_1963"
+    },
+    {
+      "pageid": 80260,
+      "title": "People of the Dark",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 112475,
+      "title": "The Port Huron Statement",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 141315,
+      "title": "People's Ellsworth Regiment",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187867,
+      "title": "Punch and Judy Comics/Volume 3/1",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188894,
+      "title": "Punch and Judy Comics/Volume 1/1",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 188895,
+      "title": "Punch and Judy Comics/Volume 1/4",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 292840,
+      "title": "Postscript of Letter to The Rev. H. F. Cary, 6 February 1818",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 587446,
+      "title": "Oxford Book of English Verse 1250-1918",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1049273,
+      "title": "Red Riding Hood (1931 film)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1088557,
+      "title": "Preliminary Draft of a World Constitution 1948",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1306950,
+      "title": "Proceedings of the United States National Museum",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1854349,
+      "title": "Port Arthur News/1930/Flier Delayed. Youthful Record Seeker Lands at Wichita",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3145015,
+      "title": "Red Bank Register/1937/Eddie Schneider Air Battler For Spanish Loyalists",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3339894,
+      "title": "Putney debates",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3475775,
+      "title": "Record-Journal/1930/New Jersey Flier Makes Two Forced Landings In Pennsylvania",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4189226,
+      "title": "The Peeler",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4268921,
+      "title": "Port Chester Daily Item/1931/Mrs. A. Lindauer Dies In Rye At 91",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4268936,
+      "title": "Port Chester Daily Item/1942/John Wahl, 45, Tree Expert, Dies Suddenly",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4502588,
+      "title": "Port Chester Daily Item/1941/Death Calls W. A. Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4502610,
+      "title": "Port Chester Daily Item/1956/Mrs. Ira Lowe",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4506627,
+      "title": "Port Chester Daily Item/1933/J. Wahl Of Rye Chosen By New County Group",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4507822,
+      "title": "Port Chester Daily Item/1922/Mrs. Minnie Bonn",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4508183,
+      "title": "Port Chester Daily Item/1927/Edward Bonn",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4510339,
+      "title": "Port Chester Daily Item/1937/Mrs. Grace Massey",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4510340,
+      "title": "Port Chester Daily Item/1945/Mrs. Sophie Davis",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4619209,
+      "title": "Port Chester Daily Item/1923/Harry Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4633264,
+      "title": "Port Chester Daily Item/1945/LeBaron Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4633287,
+      "title": "Port Chester Daily Item/1945/Lindauer Funeral",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4633302,
+      "title": "Port Chester Daily Item/1945/Lindauer Left $5,000",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4646436,
+      "title": "Port Chester Daily Item/1944/Arthur S. Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4654766,
+      "title": "Redwood City Tribune/1936/S. M. Youth Hurled Through Windshield",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4682853,
+      "title": "The Press of Atlantic City/1963/Mrs. Hammelbacher",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4682915,
+      "title": "The Press of Atlantic City/1947/John Hammelbacher",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4718105,
+      "title": "The Passaic Daily News/1931/Tired of Life, Girl Dies",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4785776,
+      "title": "Port Chester Daily Item/1935/Crandell House Bought",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4789411,
+      "title": "The Press of Atlantic City/1937/St. Nicholas Parochial Graduation June 20",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4858707,
+      "title": "Planet Comics",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5001397,
+      "title": "Rashomon and Other Stories",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5002205,
+      "title": "Weird Tales/Volume 33/Issue 4/The Red God Laughed",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5021871,
+      "title": "Galaxy Magazine/Volume 17/Number 1/People Soup",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5051898,
+      "title": "Galaxy Magazine/Volume 2/Number 5/Pictures Don't Lie",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5086269,
+      "title": "Galaxy Magazine/Volume 2/Number 4/Pen Pal",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1729,
+      "title": "Solidarity in Liberty",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 14932,
+      "title": "Rules for the Direction of the Mind",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 65409,
+      "title": "Robur the Conqueror (Project Gutenberg)",
+      "reason": "outside_1931_1963"
+    },
+    {
+      "pageid": 133485,
+      "title": "Solitude (Lange)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187614,
+      "title": "Slave Girl Comics",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 187615,
+      "title": "Slave Girl Comics/1",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 189430,
+      "title": "Rulah",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 189433,
+      "title": "Rulah/18",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 189434,
+      "title": "Rulah/19",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 189435,
+      "title": "Rulah/20",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 189436,
+      "title": "Rulah/22",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 189437,
+      "title": "Rulah/23",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 189438,
+      "title": "Rulah/24",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 314762,
+      "title": "The Secret of Happiness",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 692629,
+      "title": "Weird Tales/Volume 36/Issue 1/Reincarnation",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1205521,
+      "title": "Weird Tales/Volume 24/Issue 3/The Return",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1236536,
+      "title": "Sanditon And Other Miscellanea",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1304113,
+      "title": "Smithsonian Miscellaneous Collections/Volume 85",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1304374,
+      "title": "Smithsonian Miscellaneous Collections",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1311198,
+      "title": "Slave Girl Comics/2",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1846725,
+      "title": "Reno Evening Gazette/1937/Hired Soldiers",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1847172,
+      "title": "Seattle Daily Times/1934/Eddie A. Schneider Weds Woman Flyer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1848773,
+      "title": "Richfield Reaper/1935/He Learns to Fly in 55 Minutes",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2925014,
+      "title": "Slayer by Stealth",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3081384,
+      "title": "Rye Chronicle/1944/Arthur Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3081488,
+      "title": "Rye Chronicle/1956/Anna Lowe",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3081559,
+      "title": "Rye Chronicle/1945/LeBaron Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3467013,
+      "title": "The Salt Lake Tribune/1936/Yankee Air Squadron Aids Capital of Spanish Rebels",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3511552,
+      "title": "Santa Cruz Sentinel/1945/07/11/Honeymooners Return",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3514144,
+      "title": "Santa Cruz Sentinel/1945/05/09/Engagement Revealed Sunday",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3514466,
+      "title": "Santa Cruz Sentinel/1945/06/15/Beautiful June Wedding Rites",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3647565,
+      "title": "Scully's Scrapbook of October 8, 1949",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3926479,
+      "title": "The Sermons of the Curé of Ars",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4023966,
+      "title": "Weird Tales/Volume 27/Issue 1/Rendezvous",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4130983,
+      "title": "The Report on Unidentified Flying Objects",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4356970,
+      "title": "Roswell Daily Record/1947/RAAF Captures Flying Saucer on Ranch in Roswell Region",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4381375,
+      "title": "Some Recent Developments in White-Pine Weevil Research in the Northeast",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4613460,
+      "title": "San Francisco Examiner/1920/Byington Ford To Wed Girl Of Chicago",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4790450,
+      "title": "Scarsdale Inquirer/1947/Andrew Hart Weds Miss Loni Cohn",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4790456,
+      "title": "Scarsdale Inquirer/1939/Residents Register at Mount Holyoke",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4812879,
+      "title": "Weird Tales (Canadian, 2nd series)/1946/January/Ride the El to Doom",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4865347,
+      "title": "Fantastic (magazine)/Volume 8/Number 1/Replace The Horse",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4869625,
+      "title": "Fantastic (magazine)/Volume 8/Number 11/The Reward",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4947463,
+      "title": "Smith Alumnae Quarterly/Volume 45/Number 2",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4951858,
+      "title": "Roman Remains",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5021806,
+      "title": "The YWCA Magazine/Volume 54/Number 8/The Rising Tide of Racial Consciousness",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5155328,
+      "title": "The Revolution in Brazil",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 13725,
+      "title": "The things we thought that we should do",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 13826,
+      "title": "To his simplicity",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 77936,
+      "title": "The Treasure of Tartary",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 113102,
+      "title": "St. Francis Xavier",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 135224,
+      "title": "A Statement on Peace, War, and Military Service",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 186616,
+      "title": "A Treasury of Folk Songs",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 212028,
+      "title": "Today's Isms",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 392902,
+      "title": "Stand in the Schoolhouse Door Speech",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1175652,
+      "title": "Southern Historical Society Papers",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1205557,
+      "title": "Weird Tales/Volume 28/Issue 2/Swamp Demons",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1234862,
+      "title": "A Spectacular Feature: Samson and Delilah",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1339867,
+      "title": "Weird Tales/Volume 30/Issue 4/To a Skull on My Bookshelf",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1853159,
+      "title": "St. Petersburg Times/1930/Eighteen Air Tourists End Annual Jaunt",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1853897,
+      "title": "Syracuse Herald/1930/Boy Flier Off On Last Lap",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1853907,
+      "title": "Syracuse Herald/1930/Boy Flier Starts West to East Hop",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1854419,
+      "title": "Syracuse Herald/1930/18-Year-Old Flier Hops from Altoona On Flight to Coast",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2146643,
+      "title": "Thang",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2925016,
+      "title": "Tomtom Tragedy",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3264475,
+      "title": "Statement by D. W. Colvard, president of Mississippi State University, relative to participation in National Collegiate Athletic Association championship competition",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3463065,
+      "title": "The Trenton Times/1934/Schneider, Flier, Wed To Gretchen Hahnen",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3463487,
+      "title": "Star Tribune/1936/Former Minneapolis Girl Plans to Fly Warplane",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3464679,
+      "title": "Springfield Republican/1937/03/28/Mrs. Agnes D. Lattin",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3470013,
+      "title": "The Tablet/1953/Edwin J. O'Malley Dies at 69",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3498857,
+      "title": "The Tablet/1937/Charles A. Webber, a Splendid Layman",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3499752,
+      "title": "The Tablet",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4069011,
+      "title": "Stirring Science Stories",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4070833,
+      "title": "Stirring Science Stories/March 1942",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4555134,
+      "title": "The Thunder-Weapon in Ancient Japan",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4589037,
+      "title": "Tangled Hair",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4621113,
+      "title": "Songs of a Cowherd",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4625468,
+      "title": "The Southwest Wave/1939/Winblad Rites",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4654753,
+      "title": "The Times of San Mateo/1953/Remorseful Dad In 30-mile Hike To Jail",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4654767,
+      "title": "The Times of San Mateo/1940/Peter Whitfield Claims Bride",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4654824,
+      "title": "The Times of San Mateo/1955/Driver Chooses Jail to Fine",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4655419,
+      "title": "The Times of San Mateo/1945/Miss Whitfield and Ensign Burke Wedded on Sunday",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4655468,
+      "title": "The Times of San Mateo/1938/Mrs. Whitfield Dies in San Jose",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4671517,
+      "title": "Springfield Republican/1937/03/29/Mrs. Agnes Lattin",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4671519,
+      "title": "Springfield Republican/1937/03/29/Mrs. Agnes Lattin Dies In Florida",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4815221,
+      "title": "Weird Tales/Volume 26/Issue 3/The Toad Idol",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4828653,
+      "title": "Staten Island Advance/1949/Thomas J. Whitty, Railroad Engineer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5022245,
+      "title": "Galaxy Magazine/Volume 17/Number 1/The Tin Age",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5065279,
+      "title": "Galaxy Magazine/Volume 2/Number 5/The Pilot and the Bushman",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5074200,
+      "title": "Galaxy Magazine/Volume 2/Number 5/The Fire and the Sword",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5083089,
+      "title": "Galaxy Magazine/Volume 2/Number 4/Syndrome Johnny",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5086275,
+      "title": "Galaxy Magazine/Volume 2/Number 4/Appointment in Tomorrow",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5270398,
+      "title": "Springfield Republican/Annotated/1937/03/28/Mrs. Agnes D. Lattin",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 13515,
+      "title": "Trust adjust her \"Peradventure\"—",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 14199,
+      "title": "Upon his Saddle sprung a Bird",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 71490,
+      "title": "Vincent van Gogh suicide note",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 84005,
+      "title": "The Urantia Book",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 183272,
+      "title": "Weird Tales",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 260516,
+      "title": "Uniformity with God's Will",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 506703,
+      "title": "Two Essays on Docility",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1205382,
+      "title": "Weird Tales/Volume 28/Issue 2",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1205383,
+      "title": "Weird Tales/Volume 24/Issue 3",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1219880,
+      "title": "Weird Tales/Volume 24/Issue 3/Naked Lady",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1219921,
+      "title": "Weird Tales/Volume 24/Issue 3/The Pale Man",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1231839,
+      "title": "Weird Tales/Volume 24/Issue 3/The Eyrie",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1235229,
+      "title": "Weird Tales/Volume 28/Issue 2/The Diary of Philip Westerly",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1235230,
+      "title": "Weird Tales/Volume 28/Issue 2/In the Dark",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1271336,
+      "title": "Weird Tales/Volume 28/Issue 2/The Medici Boots",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1305538,
+      "title": "Weird Tales/Volume 28/Issue 2/The Eyrie",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1316552,
+      "title": "Weird Tales/Volume 28/Issue 3",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1318357,
+      "title": "Weird Tales/Volume 28/Issue 3/The Eyrie",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1319655,
+      "title": "Weird Tales/Volume 28/Issue 3/The Lost Temples of Xantoos",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1339504,
+      "title": "Weird Tales/Volume 30/Issue 4",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1339864,
+      "title": "Weird Tales/Volume 30/Issue 4/The Last of Mrs. DeBrugh",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1339882,
+      "title": "Weird Tales/Volume 30/Issue 4/The Eyrie",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1359109,
+      "title": "Weird Tales/Volume 30/Issue 4/The Homicidal Diary",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1372747,
+      "title": "Weird Tales/Volume 30/Issue 4/The Long Arm",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1544854,
+      "title": "Weird Tales (Canadian, 2nd series)/1946/January",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1746696,
+      "title": "Weird Tales (Canadian, 2nd series)/1946/January/The Murderous Steam Shovel",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1852445,
+      "title": "The Washington Post (newspaper)/1940/Two Die After Planes Collide Mid-Air",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1853846,
+      "title": "The Washington Post (newspaper)/1937/Aviator Says New York Attorney Is Leftist Agent",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2591089,
+      "title": "Weird Tales/Volume 31/Issue 2",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2591092,
+      "title": "Weird Tales/Volume 31/Issue 2/The Eyrie",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2591113,
+      "title": "Weird Tales/Volume 31/Issue 2/Old Cornish Litany",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2659733,
+      "title": "Washington Historical Quarterly",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3158797,
+      "title": "Washington Citizen/1936/Max Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4002464,
+      "title": "Washington, A Guide to the Evergreen State",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4161049,
+      "title": "A Week with Gandhi",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4645974,
+      "title": "Tucson Daily Citizen/1949/Three More Polio Cases At Phoenix",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4660685,
+      "title": "Washington Missourian/1952/Marianne Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4661813,
+      "title": "Washington Missourian/1960/Max Lindauer To Sell Boars At State Sale",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4663343,
+      "title": "Washington Missourian/1950/Killed In Auto Accident",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4671448,
+      "title": "Washington Missourian/1946/More Than A Thousand REA Meeting Friday",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4682885,
+      "title": "Washington Times-Herald/1944/Betrothal Announced",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4862808,
+      "title": "Unready to Wear",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4888244,
+      "title": "Vocabulary for Yamagiwa, The Modern Japanese Written Language",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4961178,
+      "title": "Washington Missourian/1954/Julius Lindauer Has Erected Blue Ribbon Type Poultry House",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4961202,
+      "title": "Washington Citizen/1945/Here on Furlough",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5002213,
+      "title": "Weird Tales/Volume 33/Issue 4/Trinities",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5083080,
+      "title": "Galaxy Magazine/Volume 2/Number 4/Venus Is a Man's World",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5100678,
+      "title": "War with the Newts",
+      "reason": "translated_or_non_english_original"
+    },
+    {
+      "pageid": 9899,
+      "title": "Nostradamus: Life and Literature",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 13631,
+      "title": "A Wind that rose",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 27075,
+      "title": "What is Enlightenment?",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 85789,
+      "title": "The Myth of Starbuck",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 92312,
+      "title": "Will of Tadeusz Kościuszko",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 115253,
+      "title": "Idea for a Universal History from a Cosmopolitan Point of View",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 191751,
+      "title": "On What There Is",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 548528,
+      "title": "What Is Basic about English?",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 575698,
+      "title": "Where I Stand",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 695978,
+      "title": "Weird Tales/Volume 36/Issue 1/Where Are You, Mr. Biggs?",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1171695,
+      "title": "Weird Tales/Volume 36/Issue 1/The Eyrie",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1217189,
+      "title": "Zoot Comics/07",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1367285,
+      "title": "Weird Tales/Volume 31/Issue 3",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1367388,
+      "title": "Weird Tales/Volume 31/Issue 3/The Eyrie",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1368661,
+      "title": "Weird Tales/Volume 31/Issue 3/Like one, that on a lonesome road",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1375594,
+      "title": "Weird Tales/Volume 31/Issue 3/Guarded",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1375601,
+      "title": "Weird Tales/Volume 31/Issue 3/The Head in the Window",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1390283,
+      "title": "Weird Tales/Volume 36/Issue 2/It Happened to Me",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1390284,
+      "title": "Weird Tales/Volume 36/Issue 2/The Eyrie",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1399642,
+      "title": "Weird Tales/Volume 36/Issue 2",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1406450,
+      "title": "Weird Tales/Volume 42/Issue 4/At the End of the Corridor",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1452749,
+      "title": "When Wendy Grew Up",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1495108,
+      "title": "Zakhar Berkut",
+      "reason": "outside_1931_1963"
+    },
+    {
+      "pageid": 1514037,
+      "title": "Weird Tales/Volume 42/Issue 4",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1522032,
+      "title": "Weird Tales/Volume 42/Issue 4/Mr. Hyde—and Seek",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1595984,
+      "title": "Alma Mater (Duran)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2039671,
+      "title": "Avon Fantasy Reader/Issue 11/The Inheritors",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2237676,
+      "title": "Whirlwinds of Danger",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2821760,
+      "title": "Oregon Historical Quarterly/Volume 43/The Columbia Gorge",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2925015,
+      "title": "Witch's Moon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2970017,
+      "title": "Toccata (Nancarrow)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3037823,
+      "title": "The Des Moines Register/1955/If the Russians Want More Meat...",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3259316,
+      "title": "A Book of Czech Verse",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3463103,
+      "title": "Winona Daily News/1936/Former Minneapolis Girl May Fight in Spanish War",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3480677,
+      "title": "The World (newspaper)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4113805,
+      "title": "Weird Tales/Volume 29/Issue 1/The Disinterment",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4122568,
+      "title": "Wonder Stories Quarterly",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4128938,
+      "title": "Amazing Stories/Volume 12/Number 06/Discussions/Likes and Dislikes",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4128946,
+      "title": "Amazing Stories/Volume 13/Number 01/Discussions/Best Ever Printed",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4129060,
+      "title": "Amazing Stories/Volume 33/Number 03/An Asimov Surprise!",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4141066,
+      "title": "Wonder Stories Quarterly/Volume 2/Number 2",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4820189,
+      "title": "What's the Difference?",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4881786,
+      "title": "Fantastic (magazine)/Volume 8/Number 10/Winter Boy, Summer Girl",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4935306,
+      "title": "Weird Tales/Volume 27/Issue 2/Yvala",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4963415,
+      "title": "Williamsport Sun-Gazette/1952/George C. Lindauer",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4963537,
+      "title": "Williamsport Sun-Gazette/1943/City Soldier Hurt During Bayonet Drill",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5000952,
+      "title": "Weird Tales/Volume 33/Issue 4/Will-o'-the-Wisp",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5145029,
+      "title": "Galaxy Magazine/Volume 2/Number 4/Getting Personal",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 124927,
+      "title": "The International Jew: The World's Foremost Problem/Introduction by Gerald L. K. Smith",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 227475,
+      "title": "The Challenge from Beyond (Moore, Merritt, Lovecraft, Howard, and Long)",
+      "reason": "translated_or_non_english_original"
+    },
+    {
+      "pageid": 475018,
+      "title": "I, Pencil",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 483219,
+      "title": "Germany Must Perish!",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 719628,
+      "title": "Avon Fantasy Reader/Issue 10/Storm Warning",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 729201,
+      "title": "Weird Tales/Volume 36/Issue 1/The Half-Haunted",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 766074,
+      "title": "Farmhand's Refrain",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 826215,
+      "title": "The Gateless Gate",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 850074,
+      "title": "Avon Fantasy Reader/Issue 10/Omega",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1338376,
+      "title": "The Eyes Have It",
+      "reason": "translated_or_non_english_original"
+    },
+    {
+      "pageid": 1362034,
+      "title": "Motif-Index of Folk-Literature/Volume 1",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1371953,
+      "title": "Motif-Index of Folk-Literature",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1372748,
+      "title": "Weird Tales/Volume 30/Issue 4/The Lake of Life",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1544858,
+      "title": "Weird Tales (Canadian, 2nd series)/1946/January/The Mirror",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1654860,
+      "title": "Man Hunting: The Greatest Sport",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1746676,
+      "title": "Weird Tales (Canadian, 2nd series)/1946/January/Midnight Moon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1775449,
+      "title": "H. P. Lovecraft, An Evaluation",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1775553,
+      "title": "H. P. Lovecraft: A Bibliography",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2476219,
+      "title": "History of Oregon Newspapers",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2898851,
+      "title": "The Hero in History",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2936146,
+      "title": "The Green Window",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3060274,
+      "title": "Famous Fantastic Mysteries/Volume 11/Number 2/Jamieson",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3292919,
+      "title": "The Great Deception",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3351304,
+      "title": "The Arabs: A Short History",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3432981,
+      "title": "May (Mácha, 1932)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3607520,
+      "title": "Constitution of the Soviet Union (1924)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3840139,
+      "title": "History of Oregon Literature",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3851237,
+      "title": "The Flying Saucers are Real",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4215897,
+      "title": "Augustine Herrman, Beginner of the Virginia Tobacco Trade, Merchant of New Amsterdam and First Lord of Bohemia Manor in Maryland",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4676890,
+      "title": "I Am the American Negro (collection)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4701877,
+      "title": "Doom Around the Corner",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4733644,
+      "title": "Weird Tales/Volume 35/Issue 4/The Dreadful Rabbits",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4742459,
+      "title": "The Frontier (journal)/Volume 11/Some of Oregon's Early Newspapers",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5006673,
+      "title": "Weird Tales/Volume 27/Issue 1/The Dark Land",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5107393,
+      "title": "Black Man's Verse",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4001,
+      "title": "On Sense and Reference",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 131808,
+      "title": "The Vatican as a World Power",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 186780,
+      "title": "The Rampa Story",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 321174,
+      "title": "The New York Herald Tribune/1934/07/11/Beam to Kill Army at 200 Miles, Tesla's Claim on 78th Birthday",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 734909,
+      "title": "Syria: A Short History",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1225948,
+      "title": "The Variable Man",
+      "reason": "translated_or_non_english_original"
+    },
+    {
+      "pageid": 1234597,
+      "title": "Weird Tales/Volume 28/Issue 2/The Door into Infinity",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1236991,
+      "title": "Weird Tales/Volume 28/Issue 2/Mask of Death",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1316544,
+      "title": "Weird Tales/Volume 28/Issue 3/Witch-Burning",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1317026,
+      "title": "Weird Tales/Volume 28/Issue 3/The Tree of Life",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1317511,
+      "title": "The Necessity of Atheism (Brooks)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1339839,
+      "title": "Weird Tales/Volume 30/Issue 4/The Golgotha Dancers",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1369464,
+      "title": "Weird Tales/Volume 31/Issue 3/The Teakwood Box",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1375600,
+      "title": "Weird Tales/Volume 31/Issue 3/The Girl from Samarcand",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1389833,
+      "title": "Tony and the Beetles",
+      "reason": "translated_or_non_english_original"
+    },
+    {
+      "pageid": 1463932,
+      "title": "The Story of a Little Gray Mouse",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1746675,
+      "title": "Weird Tales (Canadian, 2nd series)/1946/January/Lost Elysium",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1746678,
+      "title": "Weird Tales (Canadian, 2nd series)/1946/January/The Cranberry Goblet",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2486341,
+      "title": "Natural History (Rackham, Jones, & Eichholz)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2814181,
+      "title": "A Political History of Parthia",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2821753,
+      "title": "Oregon Historical Quarterly/Volume 43/Edward Dickinson Baker: Alien Senator",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2929278,
+      "title": "Weird Tales/Volume 30/Issue 3/School for the Unspeakable",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2930488,
+      "title": "The Smiling Face",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2930490,
+      "title": "The Tree's Wife",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3179516,
+      "title": "The Professor's Teddy Bear",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3845536,
+      "title": "Oregon Historical Quarterly/Volume 39/The Settlement of the Japanese in Oregon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4128139,
+      "title": "Satanella (1932)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4128976,
+      "title": "Planet Stories/Spring 1941/Please, Mr. Asimov, Please Don't Cry, Everything Will Be All Right, Bye and Bye",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4129017,
+      "title": "Planet Stories/Fall 1941/There Wuz 3 in the Beginning—Old Monty Sello, Tex Ako, and Me!",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4129028,
+      "title": "Planet Stories/Spring 1942/Return of the Prodigal",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4129051,
+      "title": "Planet Stories/January 1951/One—Two",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4140554,
+      "title": "Weird Tales/Volume 26/Issue 3/The Shambler from the Stars",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4155230,
+      "title": "The Terrible Meek, An Appreciation of Mohandas K. Gandhi",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4737745,
+      "title": "Weird Tales/Volume 34/Issue 4/The Witch’s Cat",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4745460,
+      "title": "Weird Tales/Volume 35/Issue 10/It All Came True in the Woods",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4746863,
+      "title": "Weird Tales/Volume 34/Issue 2/The Valley Was Still",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4747813,
+      "title": "Weird Tales/Volume 35/Issue 2/The Song of the Slaves",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4997533,
+      "title": "Through Sepia Eyes",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5014987,
+      "title": "Scrambled Eggs Super!",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5118461,
+      "title": "A Tale of Two Kitties",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5186759,
+      "title": "Pale Ink",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 115,
+      "title": "Discourse on Voluntary Servitude",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 42413,
+      "title": "Epistle to Yemen",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 75697,
+      "title": "Harold Nicolson's observations on the signing of Treaty of the Versailles",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 145080,
+      "title": "10 of Woody Guthrie's Songs",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 198945,
+      "title": "Fathers and Sons (Hare)",
+      "reason": "outside_1931_1963"
+    },
+    {
+      "pageid": 425061,
+      "title": "What To Do With Germany",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 605414,
+      "title": "The Rise and Fall of Society",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 745999,
+      "title": "Weird Tales/Volume 36/Issue 1/The Music From Infinity",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1173006,
+      "title": "Western Europe in the Middle Ages",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1345510,
+      "title": "Four O'Clock",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1346118,
+      "title": "Weird Tales/Volume 30/Issue 4/Pledged to the Dead",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1372746,
+      "title": "Weird Tales/Volume 30/Issue 4/The Purple Cincture",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1397724,
+      "title": "Weird Tales/Volume 36/Issue 2/The Liers in Wait",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1405551,
+      "title": "Weird Tales/Volume 42/Issue 4/The Round Tower",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1406264,
+      "title": "Weird Tales/Volume 42/Issue 4/The Monkey Spoons",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1436691,
+      "title": "Cordelia's Song",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1514787,
+      "title": "Weird Tales/Volume 42/Issue 4/The Triangle of Terror",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1514820,
+      "title": "Weird Tales/Volume 42/Issue 4/Djinn and Bitters",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1568091,
+      "title": "Youth (Asimov)",
+      "reason": "translated_or_non_english_original"
+    },
+    {
+      "pageid": 2029202,
+      "title": "Avon Fantasy Reader/Issue 11/Glamour",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2466127,
+      "title": "The Kingdom of Man",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2935224,
+      "title": "Weird Tales/Volume 40/Issue 4/A Death Crown for Mr. Hapworthy",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2938535,
+      "title": "Weird Tales/Volume 45/Issue 1/Night Court",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2939600,
+      "title": "Weird Tales/Volume 43/Issue 2/The Unwanted",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3036917,
+      "title": "Detroit Free Press/1954/An Instance of Costly Cause and Effect Which Detroiters Should Weigh Soberly",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3057796,
+      "title": "Kidnapers Lynched!",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3283047,
+      "title": "A Church, A School",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3287474,
+      "title": "Go for Broke",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3287670,
+      "title": "What A Price For Peace",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3643295,
+      "title": "Willamette Landings",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4150528,
+      "title": "The Magic Carpet Magazine/Volume 3/Issue 1/The Nanking Road",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4150596,
+      "title": "Oriental Stories/Volume 1/Issue 2/The Rug",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4257769,
+      "title": "Little Elephant Catches Cold",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4265742,
+      "title": "Little Elephant's Christmas",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4331300,
+      "title": "Little Elephant's Picnic",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4339223,
+      "title": "Little Elephant Visits the Farm",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4732358,
+      "title": "Weird Tales/Volume 36/Issue 6/Coven",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5021781,
+      "title": "The Measure of a Man (King)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5188151,
+      "title": "The Bequest of the Unity of Brethren",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5213027,
+      "title": "Magic and Mystery in Tibet",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3076,
+      "title": "The Lessons of October",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 30122,
+      "title": "Abandoned Plum-Orchard",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 30131,
+      "title": "Cats in Winter Sunlight",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 40404,
+      "title": "This Land Is Your Land (unsourced)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 143847,
+      "title": "Little Known Facts About the Amish and the Mennonites",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 152308,
+      "title": "Gordon Bostwick Maurer (Epitaph)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 410762,
+      "title": "Your Cabin in the Woods: A Compilation of Cabin Plans and Philosophy for Discovering Life in the Great Out Doors",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 484224,
+      "title": "The Spider Strikes",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 485112,
+      "title": "The Wheel of Death",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 561872,
+      "title": "Articles by Malcolm X from LA Herald-Dispatch",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 896811,
+      "title": "Weird Tales/Volume 36/Issue 1/Birthmark",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 910804,
+      "title": "Weird Tales/Volume 36/Issue 1/The Lost Gods",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1339824,
+      "title": "Weird Tales/Volume 30/Issue 4/Tiger Cat",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1377079,
+      "title": "Weird Tales/Volume 31/Issue 3/The Thing on the Floor",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1395230,
+      "title": "Land Mollusca of North America (north of Mexico)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1395314,
+      "title": "Weird Tales/Volume 36/Issue 2/The Spirits of the Lake",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1399785,
+      "title": "Weird Tales/Volume 36/Issue 2/The Book of the Dead",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1406209,
+      "title": "Weird Tales/Volume 42/Issue 4/The Last Man",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437070,
+      "title": "The Dark Eidolon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437157,
+      "title": "Bacchante",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437947,
+      "title": "Weird Tales/Volume 31/Issue 6/Farewell to Eros",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437970,
+      "title": "Weird Tales/Volume 42/Issue 3/Do You Forget, Enchantress",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1785761,
+      "title": "Adelaide of Brunswick",
+      "reason": "translated_or_non_english_original"
+    },
+    {
+      "pageid": 1897082,
+      "title": "This Land Is Your Land",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2807270,
+      "title": "History of Zoroastrianism",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3036515,
+      "title": "St. Louis Globe-Democrat/1951/Low Estate of Public Morals",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3420694,
+      "title": "Anglo-Saxon Riddles of the Exeter Book",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3611493,
+      "title": "Southern Antiques",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3857708,
+      "title": "The Year Virginia Closed the Schools",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3858161,
+      "title": "The Year Virginia Opened the Schools",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4289053,
+      "title": "The Steeple-Jack",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4626651,
+      "title": "The Dark Frigate",
+      "reason": "outside_1931_1963"
+    },
+    {
+      "pageid": 4744525,
+      "title": "Weird Tales/Volume 29/Issue 1/The Eater of Souls",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5186424,
+      "title": "Forty Yards",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5186438,
+      "title": "Lawing and Jawing",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5194522,
+      "title": "The Chinaberry Tree",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5269177,
+      "title": "Comedy: American Style",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1306,
+      "title": "Autobiography of a Yogi",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 10783,
+      "title": "The Rose (Young)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 109906,
+      "title": "On the shortness of life",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 141546,
+      "title": "Poker!",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 183968,
+      "title": "The Young Moslem Looks at Life",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 227476,
+      "title": "The Battle That Ended the Century",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 389416,
+      "title": "Hitler Dupes the Vatican",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 392954,
+      "title": "Is The Position Of Atheism Growing Stronger?",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 392998,
+      "title": "A Biographical Dictionary of Ancient, Medieval, and Modern Freethinkers",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 612193,
+      "title": "Wings of the Black Death",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 692627,
+      "title": "Weird Tales/Volume 36/Issue 1/Witch-Dance",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 971753,
+      "title": "Weird Tales/Volume 36/Issue 1/Superstitions and Taboos",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1226269,
+      "title": "Weird Tales/Volume 24/Issue 3/Vine Terror",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1318360,
+      "title": "Weird Tales/Volume 28/Issue 3/The Secret of Kralitz",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1321774,
+      "title": "Weird Tales/Volume 28/Issue 3/The Lost Door",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1339862,
+      "title": "Weird Tales/Volume 30/Issue 4/Here Lies",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1364033,
+      "title": "The Hoard of The Wizarrd-Beast",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1375620,
+      "title": "Weird Tales/Volume 31/Issue 3/The Shadow on the Screen",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1390420,
+      "title": "Weird Tales/Volume 36/Issue 2/Haunted Hour",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1394488,
+      "title": "Weird Tales/Volume 36/Issue 2/The Owls",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1399641,
+      "title": "Weird Tales/Volume 36/Issue 2/Chameleon Man",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1405018,
+      "title": "Weird Tales/Volume 42/Issue 4/Luna Aeternalis",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437073,
+      "title": "Weird Tales/Volume 25/Issue 6/Dominion",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437164,
+      "title": "Weird Tales/Volume 39/Issue 1/The Sorcerer to His Love",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437942,
+      "title": "Weird Tales/Volume 30/Issue 3/The Death of Ilalotha",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437949,
+      "title": "Weird Tales/Volume 31/Issue 6/Outlanders",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437955,
+      "title": "Weird Tales/Volume 32/Issue 3/The Prophet Speaks",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437959,
+      "title": "Weird Tales/Volume 36/Issue 7/Who are the Living",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437972,
+      "title": "Weird Tales/Volume 43/Issue 6/The Metamorphosis of Earth",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1437975,
+      "title": "Weird Tales/Volume 45/Issue 4/An Offering to the Moon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1547873,
+      "title": "Weird Tales (Canadian, 2nd series)/1946/January/The Fangs of Tsan-Lo",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2792311,
+      "title": "Oregon Historical Quarterly/Volume 56/Lewis Ankeny McArthur, 1883-1951",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3400709,
+      "title": "Poems of Patriotism",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3693377,
+      "title": "Steamboat Bill, Jr.",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4504014,
+      "title": "Passing (Larsen)",
+      "reason": "outside_1931_1963"
+    },
+    {
+      "pageid": 4751786,
+      "title": "Manifesto for the Atomic Age",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4783626,
+      "title": "High Destiny",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5125044,
+      "title": "Death Points a Finger",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5186484,
+      "title": "Woofing",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 8393,
+      "title": "The Case of Charles Dexter Ward",
+      "reason": "outside_1931_1963"
+    },
+    {
+      "pageid": 14356,
+      "title": "Cats and Dogs",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 72372,
+      "title": "Black Canaan",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 77355,
+      "title": "Alleys of Darkness",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 153107,
+      "title": "The Leviticus of Davidian Seventh-Day Adventists",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 585643,
+      "title": "Babel (Howard)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 585644,
+      "title": "But The Hills Were Ancient Then",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 632216,
+      "title": "The New York World-Telegram/1935/07/11/Nikola Tesla, at 79, Uses Earth to Transmit Signals: Expects to Have $100,000,000 Within Two Years",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 874825,
+      "title": "Weird Tales/Volume 36/Issue 1/Unhallowed Holiday",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 910459,
+      "title": "Avon Fantasy Reader/Issue 10/The Mentanicals",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1316823,
+      "title": "Weird Tales/Volume 28/Issue 3/R. E. H.",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1339875,
+      "title": "Weird Tales/Volume 30/Issue 4/After Two Nights of the Ear-ache",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1364032,
+      "title": "The Slaying of the Monster",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1368664,
+      "title": "Weird Tales/Volume 31/Issue 3/To Howard Phillips Lovecraft",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1375593,
+      "title": "Weird Tales/Volume 31/Issue 3/Beyond the Wall of Sleep",
+      "reason": "outside_1931_1963"
+    },
+    {
+      "pageid": 1397153,
+      "title": "Weird Tales/Volume 36/Issue 2/The Mystery of Uncle Alfred",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1687640,
+      "title": "Anandamath (Dawn over India)",
+      "reason": "translated_or_non_english_original"
+    },
+    {
+      "pageid": 2047950,
+      "title": "The Truth about Marriage",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2475049,
+      "title": "What Is The True Christian Religion?",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2931755,
+      "title": "Doctors Aweigh",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3034189,
+      "title": "Where Is Our Money?",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3064607,
+      "title": "Attic Nights",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3277269,
+      "title": "The Country's Plight—What Can Be Done About It?",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3283468,
+      "title": "Oregonian/1938/October 2/My Country 'Tis of Thee",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3959447,
+      "title": "Oregon Geographic Names (1952)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4119526,
+      "title": "The Blue Book Magazine/Volume 56/Number 5/The Pearl of Price",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4186164,
+      "title": "Spring at Lourdes",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4692900,
+      "title": "Christmas Greeting to Mrs. Phillips Gamwell",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4716390,
+      "title": "Mabel A. Cain (1875-1955) letter of May 27, 1943",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5111164,
+      "title": "Weird Tales/Volume 35/Issue 4/The Artificial Honeymoon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 5198173,
+      "title": "Defender of Democracy: Masaryk of Czechoslovakia",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 8406,
+      "title": "Weird Tales/Volume 28/Issue 5/The Haunter of the Dark",
+      "reason": "translated_or_non_english_original"
+    },
+    {
+      "pageid": 10953,
+      "title": "High Flight",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 12042,
+      "title": "History of the Necronomicon",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 12048,
+      "title": "Fungi from Yuggoth",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 68127,
+      "title": "The Hyborian Age",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 82241,
+      "title": "Graveyard Rats (Howard)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 143076,
+      "title": "De Valera and Britain's War Plans",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 143079,
+      "title": "Irish Free State Capitalism Enters Fourth Year of Economic Year",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 143080,
+      "title": "Eleventh Hour for the Irish Republican Army",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 193053,
+      "title": "The Individual, Society and the State",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 234280,
+      "title": "Durruti is Dead, Yet Living",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 370238,
+      "title": "I Have Found at Last a Savior",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 611447,
+      "title": "The Garden of Fear",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 753673,
+      "title": "A Letter from Freud (to a mother of a homosexual)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1320402,
+      "title": "Weird Tales/Volume 28/Issue 3/The Doors of Death",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1746680,
+      "title": "Weird Tales (Canadian, 2nd series)/1946/January/Homecoming",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1894612,
+      "title": "The Ghost of Camp Colorado",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2357150,
+      "title": "Flowers of Evil (Shanks)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2493606,
+      "title": "Disciplinary Decrees of the General Councils",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2591176,
+      "title": "Weird Tales/Volume 31/Issue 2/From Beyond",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3447894,
+      "title": "De oratore (Sutton–Rackham)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4532199,
+      "title": "The Fun of It",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 61789,
+      "title": "The Purple Heart of Erlik",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 87241,
+      "title": "Names in the Black Book",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 143954,
+      "title": "The Mistakes of Jesus",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 200728,
+      "title": "Notes on Writing Weird Fiction",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 370569,
+      "title": "One Who Comes at Eventide",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474281,
+      "title": "Queen of the Black Coast/Chapter V",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474282,
+      "title": "Queen of the Black Coast/Chapter IV",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474283,
+      "title": "Queen of the Black Coast/Chapter III",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474284,
+      "title": "Queen of the Black Coast/Chapter II",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474285,
+      "title": "Queen of the Black Coast/Chapter I",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474295,
+      "title": "The People of the Black Circle/Chapter X",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474296,
+      "title": "The People of the Black Circle/Chapter IX",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474297,
+      "title": "The People of the Black Circle/Chapter VIII",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474299,
+      "title": "The People of the Black Circle/Chapter VII",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474300,
+      "title": "The People of the Black Circle/Chapter VI",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474301,
+      "title": "The People of the Black Circle/Chapter V",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474302,
+      "title": "The People of the Black Circle/Chapter IV",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474303,
+      "title": "The People of the Black Circle/Chapter III",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474304,
+      "title": "The People of the Black Circle/Chapter II",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 474305,
+      "title": "The People of the Black Circle/Chapter I",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 505280,
+      "title": "The Sands of Time",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 555251,
+      "title": "Robert E. Howard to Weird Tales, Jun 1936",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 632496,
+      "title": "The New York Herald Tribune/1935/08/18/Expanding Sun Will Explode Some Day Tesla Predicts",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1168810,
+      "title": "Night-Gaunts",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1320813,
+      "title": "Weird Tales/Volume 28/Issue 3/Red Nails",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1811129,
+      "title": "The Rutted Road",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 2650459,
+      "title": "The Meditations of the Emperor Marcus Antoninus",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4007418,
+      "title": "Poe's Tales of Mystery and Imagination",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4175683,
+      "title": "Evansville Courier and Press/1942/Mineola, N. Y., June 29 …",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 9663,
+      "title": "Sweet Ermengarde (Beyond the Wall of Sleep)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 80134,
+      "title": "The Tomb's Secret",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 124419,
+      "title": "The Triumph of an Idea",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 133626,
+      "title": "The Tempter",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 225531,
+      "title": "She Devil",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 264274,
+      "title": "Virginia Woolf suicide note",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 370564,
+      "title": "Solomon Kane's Homecoming",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 370571,
+      "title": "To a Woman",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 739751,
+      "title": "The Trap (HP Lovecraft)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 835505,
+      "title": "The War With Catiline",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1205525,
+      "title": "Weird Tales/Volume 24/Issue 3/Sable Revery",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1205634,
+      "title": "Weird Tales/Volume 24/Issue 3/The People of the Black Circle",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1213183,
+      "title": "Song at Midnight",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1231837,
+      "title": "Weird Tales/Volume 24/Issue 3/The Trail of the Cloven Hoof",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1234600,
+      "title": "Weird Tales/Volume 28/Issue 2/Red Nails",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1304129,
+      "title": "Smithsonian Miscellaneous Collections/Volume 85/Addenda to descriptions of Burgess shale fossils",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1336986,
+      "title": "To Clark Ashton Smith, Esq., Upon His Phantastick Tales, Verses, Pictures, and Sculptures",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1894607,
+      "title": "Weird Tales/Volume 28/Issue 4/Black Hound of Death",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 3160004,
+      "title": "There is No Communism in Russia",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4010940,
+      "title": "Weird Tales/Volume 24/Issue 4/The People of the Black Circle",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4014136,
+      "title": "Weird Tales/Volume 24/Issue 5/The People of the Black Circle",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4017783,
+      "title": "Weird Tales/Volume 23/Issue 5/Queen of the Black Coast",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 8610,
+      "title": "With a Set of Rattlesnake Rattles",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 9571,
+      "title": "Weird Tales/Volume 30/Issue 4/The Shunned House",
+      "reason": "translated_or_non_english_original"
+    },
+    {
+      "pageid": 12318,
+      "title": "Where Once Poe Walked",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 76876,
+      "title": "While the Smoke Rolled",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 1436977,
+      "title": "Weird Tales/Volume 30/Issue 3/Psychopompos",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4496755,
+      "title": "When Love Passed By and Other Verses",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4670455,
+      "title": "What the Moon Brings (Beyond the Wall of Sleep)",
+      "reason": "not_confirmed_fiction"
+    },
+    {
+      "pageid": 4688580,
+      "title": "A Year Off",
+      "reason": "not_confirmed_fiction"
+    }
+  ],
+  "requests": 0,
+  "bodyDownloads": 0,
+  "dbWrites": 0
+}

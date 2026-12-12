@@ -1,0 +1,636 @@
+{
+ "items": [
+  {
+   "id": "2d015843-d16c-4703-bf22-d7e8ac295ce2",
+   "appeal": "도시의 거리 밑에서 무언가 공포스러운 것이 움직인다. 1930년대 펄프 잡지 특유의 속도감 있는 위기 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2d09ebc9-6c52-47fe-8c3a-92c6df62a45c",
+   "appeal": "가나 사람들은 왜 푸푸를 야자 수프와 함께 먹을까? 카사바와 야자의 유래를 풀어 주는 옛이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d1b6655-ed24-40e6-8a54-0344d132ea29",
+   "appeal": "동물들이 왕을 뽑는데, 가장 뜻밖의 후보인 작은 개미가 뽑힌다. 몸집이 작아도 일을 잘할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d253a84-318d-46b6-bba1-988cbabd24d3",
+   "appeal": "천재 악당 닥터 니콜라 시리즈의 마지막 권. 수수께끼의 인물이 마침내 작별을 고하는 빅토리아 시대 모험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "2d3061a4-b706-4950-a9e1-1700838a98ae",
+   "appeal": "홍학은 물구나무선 채 부리와 발로 작은 소용돌이를 만들어 먹이를 가둔다. 놀라운 사냥 기술을 밝힌 연구.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d34ebb6-38e5-4e7d-b001-fa6dda166a75",
+   "appeal": "꾀돌이 토끼가 또 장난을 친다! 이번엔 누가 속아 넘어갈까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d3a823c-c2dc-4c62-91d2-4bd993f62cf0",
+   "appeal": "중동의 석유 공급 차질이 미국 가정의 지갑에 어떻게 닿는가? 에너지 위기에 대해 알아야 할 다섯 가지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d3b30d2-1506-4107-902f-0d6db1bc7ddb",
+   "appeal": "'아무것도 아닌 것'과 마주한 1인칭 우주적 공포 이야기. 무(無)는 어떻게 두려움이 되는가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d4a24ab-ccd6-43e2-9c75-818bd51ca3e5",
+   "appeal": "누군가 마우피에 부부의 농작물을 먹어 치우고 있다! 범인을 꼭 잡고 말겠다는 부부의 추적기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d54c9bf-22b3-45bd-9fa7-96e977bec9dd",
+   "appeal": "동물원에서 길을 잃은 강아지. 가장 친한 친구 고마를 함께 찾아 줄래요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d59bf80-2415-454d-bc69-be61688fef9a",
+   "appeal": "금성의 어둠 속에서 만난, 생각은 깊지만 아무것도 원하지 않는 식물 생명체. 와인바움의 지적인 고전 SF 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d69a1ca-4c5b-4265-9a6f-db01ac62771d",
+   "appeal": "어떤 바다에는 사람을 순식간에 먼 곳으로 데려가는 이안류가 있다. 해변에서 안전하게 노는 법을 알려 주는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d6e736d-e20d-4d59-b93b-9059b7518ad2",
+   "appeal": "간은 수백 가지 일을 하는 슈퍼 장기다. 그런데 어떤 아이들은 왜 새 간이 필요할까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d747534-c7dd-4daf-986c-f42b9216a148",
+   "appeal": "네팔의 빈민가 철거로 수천 명이 집을 잃었다. 토지 개혁의 약속은 어쩌다 인권 위기가 되었을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d7e2003-4d21-4a0b-9240-c058547bb26c",
+   "appeal": "표범 왕이 물러난 뒤, 누가 동물의 왕이 될까? 조건은 열까지 셀 수 있어야 한다는 것.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d81d067-2916-49af-9f1d-d6c7e8f33058",
+   "appeal": "산소 없이 질소로 '숨 쉬는' 바다 미생물이 있다. 이 초능력 미생물은 바다 어디에 살까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d8f192b-d805-4668-820f-1cb1aaf646d3",
+   "appeal": "미국의 '황금기'를 약속한 트럼프 2기 1년, 세계는 왜 더 혼란스러워졌는가를 분석한 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d9cb65b-675d-47fe-9955-c8a94dae7ab2",
+   "appeal": "두꺼비 모드의 등은 왜 울퉁불퉁하고, 왜 어둡고 시원한 곳에 숨을까? 유래를 풀어 주는 옛이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2dab9713-2575-4efd-ba57-a43becbcfd42",
+   "appeal": "남극 바다가 따뜻해지면 왜 멀리 북대서양의 해수면이 오를까? 지구 반대편을 잇는 기후 연구.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2db0449d-0a50-4f83-823e-df1e2d60a39f",
+   "appeal": "'못생긴 얼굴 영감'이라 불리는 인물이 등장하는 탤벗 먼디의 동방 모험 소설. 낯선 땅의 음모와 모험이 펼쳐진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "2dbbf816-366d-4686-b721-cfee467235a6",
+   "appeal": "건강하다는 건 정확히 무엇일까? 병이 없다는 것보다 '하고 싶은 일을 할 수 있는 상태'로 건강을 보는 관점.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2dc340de-2478-471b-97eb-74d364374319",
+   "appeal": "아무것도 하지 않는 고요함 대신, 행동하는 순간에 깨어 있는 마음챙김을 제안하는 짧은 글.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "2dc63205-cad8-45f8-859f-9b5b79ab0d3b",
+   "appeal": "마녀 페퍼와 고양이 당근이 물약 대회에 나간다. 다른 마녀들의 화려한 물약 사이에서 페퍼가 내놓은 것은?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2dd20c94-86ba-4920-9b7f-5ccb06aa9178",
+   "appeal": "정전에 대한 분노가 정의와 존엄을 요구하는 청년 봉기로 번진 마다가스카르. Z세대는 어떻게 거리로 나섰나?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2dd441c2-68a7-455a-8759-fe7719e6d9ac",
+   "appeal": "마리키타라는 인물을 중심으로 한 20세기 초 영국 소설. 내용 정보가 적어, 시대 문체를 맛보려는 독자에게 맞는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2de2ccd7-00f6-4d2a-8ee5-4d326fa10ee5",
+   "appeal": "기온이 오르면 동식물은 살 곳을 옮긴다. 그런데 모두 제때 이동할 수 있을까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2de66df0-f0d7-463d-aebd-61af59bfc899",
+   "appeal": "다들 어디로 가는 걸까? 들판으로 향하는 동물들을 따라가 보는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2dfabd57-f66e-401c-85da-327e315fbde7",
+   "appeal": "위험한 유산을 둘러싼 제프리 판올의 낭만 모험 소설. 상속과 정체를 둘러싼 갈등이 이야기를 이끈다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "2dfacbf4-f83e-43ee-a16d-3e7e7b733e7f",
+   "appeal": "메탄을 줄이면 기후 목표를 넘어서는 위험을 낮출 수 있을까? OECD 넷제로 정책 보고서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2dfc78b6-d933-47f1-a5d0-bdcd2132fe52",
+   "appeal": "가장 작고 가장 많은 미세플라스틱이 표준 조사에서는 잡히지 않고 있었다. 우리가 몰랐던 바다 오염.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2dfe13a8-dc59-46f3-97f2-509bdebeac69",
+   "appeal": "냉전과 핵무기의 공포 속에 쓰인 머레이 레인스터의 SF. 세 번째 행성에서 벌어지는 일이 인류의 운명을 가른다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "2e02d456-5af6-4c51-aa51-91bb6d4b8cdb",
+   "appeal": "당구 한 판이 범죄 사건의 실마리가 된다. 아서 모리슨의 짧은 빅토리아 시대 탐정·범죄 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2e035168-e1b4-4fd4-abda-cfd468661053",
+   "appeal": "템비는 집 뒤 큰 나무 아래에서 나무의 노래를 듣는다. 할머니는 왜 그 나무를 걱정할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e04a43f-5e79-4844-abf1-e7c362d730d0",
+   "appeal": "도시 생활에 지친 양. 어떤 처지에서도 영리하고 스스로 서야 한다는 교훈을 담은 옛이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e061ed1-280d-4725-b363-265821f115dd",
+   "appeal": "가족끼리도 가까운 두 친구. 그러나 세속적인 유혹이 그 우정을 시험한다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e1d2fee-7e13-477a-9b7a-68abba92170a",
+   "appeal": "남극 얼음 속 공기 방울에는 수십만 년 전 기후가 갇혀 있다. 얼음으로 지구의 과거를 읽는 법.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e1ff7a2-edef-4aae-8314-43d1987b2580",
+   "appeal": "프랑스 선교사 브레질라크 주교 이후 170년 시에라리온 선교 역사를 전하는 가톨릭 통신 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e212ad8-40b2-4d8a-8ac9-2901ae6ad928",
+   "appeal": "지혜로운 아버지와 통찰력 있는 아들. 아버지가 남긴 진짜 유산은 무엇이었을까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e334a92-fb4d-4a2f-a4c5-b66cc8eb2322",
+   "appeal": "모모가 게보다 작은 동물을 찾았는데, 어느 날 새끼를 낳았다! 그 많은 새끼를 어디서 키워야 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e4804c8-85d8-4c19-99f0-ff31e54d67c5",
+   "appeal": "바케오에게 돼지 몬둘은 동생 같은 존재. 집에 돈이 필요해 몬둘을 팔려 할 때, 바케오는 돈을 벌어 막을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e4c0edb-6590-4b2c-a2f2-f3196015f60e",
+   "appeal": "치매 진단을 받은 노인 대부분이 자신이 진단받았다고 말하지 않는다. 그 이유와 의미를 다룬 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e564b81-2786-4fa4-aa31-f78dc2a590ad",
+   "appeal": "미라클 씨라는 신비한 인물이 등장하는 오펜하임의 소설. 예언과 재난을 둘러싼 1930년대 대중소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2e58c8eb-7b76-4960-9700-b5e50ad10893",
+   "appeal": "알츠하이머 신약 레카네맙은 얼마나 안전할까? 실제 환자 치료 결과를 살핀 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e616c4b-bbd2-4ec3-8701-85dacd62ecce",
+   "appeal": "남아공 암 환자들이 온라인으로 자기 정보를 등록하게 하는 이유는? 데이터가 치료 자원을 바꾸는 방법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e64a7d8-6ef5-4da6-968f-a24d7ca8e07b",
+   "appeal": "전시 파괴 공작원의 죽음을 둘러싼 헐버트 풋너의 추리 소설. 누가, 왜 그를 죽였을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2e6c1262-bb82-4ed0-bcb8-7017b74a264c",
+   "appeal": "늘 혼자였던 코코이가 바닷가에서 작은 생물을 발견한다. 드디어 친구가 생긴 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e70c36c-aef7-4714-82ae-443ce057955c",
+   "appeal": "새로 발견된 박테리아가 생태계의 질소 균형을 지킨다. 눈에 보이지 않는 생물이 하는 큰일.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e714b05-d4a1-406e-8a92-0c3d2daf43e0",
+   "appeal": "링의 여섯 번째 생일. 엄마는 국수를 만들고 아빠는 등을 다는데, 특별한 선물이 기다리고 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e73b662-45f8-41e0-9dfc-66fc5c932612",
+   "appeal": "인류는 언제 처음 호주에 도착했을까? 우리 DNA 속 네안데르탈인의 흔적이 기존 학설에 도전한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e776988-0a48-41a9-b9ac-83bc3e61c33e",
+   "appeal": "아프리카의 날씨·물 관측 시스템이 없거나 낡았다. 기후 위기 대응에 무엇이 빠져 있는지 짚는 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e794606-d29e-4379-9a63-1f6780ee406e",
+   "appeal": "탄소 없는 세상으로 가는 길은 여러 갈래다. 지금 정책으로는 부족한 이유와 가능한 경로를 알려 주는 글.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e7d7482-071d-4d43-83ad-1205d1f841c4",
+   "appeal": "글자 없는 그림책. 우는 아기를 어떻게 돌봐야 할지 그림만 보고 이야기를 만들어 본다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e7eef66-1a3b-4671-b382-5adcb26ba4ca",
+   "appeal": "『토퍼』의 작가 손 스미스의 소동극. 마법의 수영장이 중년 부부를 젊게 되돌리며 벌어지는 엉뚱한 소동.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "성적 내용",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2e8c2e87-2c42-432b-8140-cee9cedd5f2b",
+   "appeal": "산꼭대기 마을에 사는 메이는 바다를 본 적이 없다. 선생님의 바닷가 이야기를 듣고 바다를 찾아 나선다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e8decef-aa38-405a-bb33-6cc00101e43c",
+   "appeal": "죽은 뒤 런던 거리를 떠도는 여인의 혼. 찰스 윌리엄스의 형이상학적 초자연 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "2e90281b-e8d1-4614-82f9-1b189a33106b",
+   "appeal": "스파이크는 스팟이 지루하고 평범하다고 생각한다. 스팟의 영리한 계획을 모른 채로.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e942ec0-fb0a-4ac6-a84a-aa47d528f7ae",
+   "appeal": "성인 사이트 연령 확인을 위한 법안이 왜 모두의 프라이버시를 위협할까? 디지털 권리 단체의 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e9892fe-a46a-49f9-8ae9-875fdcde9f73",
+   "appeal": "일부 언론이 어떻게 호주 지방의 재생에너지 반대 여론을 만들었을까? 언론·화석연료·여론의 연결을 추적한 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e9902b0-456e-4050-8ed1-d5da5fce00b4",
+   "appeal": "파멸을 전하는 사자가 나타난다. 1930년대 펄프 SF의 숨 가쁜 위기 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2e9e59fc-e351-4ec8-b383-b334f187cb76",
+   "appeal": "어린 시절의 힘든 기억이 지금의 인간관계에 따라 달리 떠오른다? 기억과 관계의 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  }
+ ]
+}

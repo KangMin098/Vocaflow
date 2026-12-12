@@ -105,11 +105,16 @@ export function contrastRatio(a: string, b: string): number {
  * 유독 어둡거나 밝아진다.
  */
 export function seriesInk(accent: string, step: number, totalSteps: number): string {
+  const span = Math.max(1, totalSteps - 1)
+  const t = totalSteps <= 1 ? 0.5 : Math.min(1, Math.max(0, (step - 1) / span))
+  return inkAt(accent, t)
+}
+
+/** 깊이 t(0 = 가장 밝음 · 1 = 가장 짙음)의 잉크. `seriesInk` · `levelInk` 가 같은 자를 쓴다. */
+function inkAt(accent: string, t: number): string {
   const { h, s } = rgbToHsl(hexToRgb(accent))
   // 채도가 너무 낮으면 세 시리즈가 다 회색으로 수렴한다 — 하한을 둔다.
   const sat = Math.max(0.22, s)
-  const span = Math.max(1, totalSteps - 1)
-  const t = totalSteps <= 1 ? 0.5 : Math.min(1, Math.max(0, (step - 1) / span))
   const target = CONTRAST_TOP + (CONTRAST_BOTTOM - CONTRAST_TOP) * t
 
   // 대비는 명도에 **단조**라(어두울수록 종이와의 대비가 커진다) 이분 탐색으로 푼다.
@@ -139,4 +144,42 @@ export function rgbDistance(a: string, b: string): number {
   const [r1, g1, b1] = hexToRgb(a)
   const [r2, g2, b2] = hexToRgb(b)
   return Math.hypot(r1 - r2, g1 - g2, b1 - b2)
+}
+
+/** V 수준 눈금의 양 끝. V1 이 가장 밝고 V8 이 가장 짙다(REVIEW-3 1). */
+export const LEVEL_INK_MIN_V = 1
+export const LEVEL_INK_MAX_V = 8
+
+/** V 수준 → 깊이 t = (V − 1) / 7 (범위 밖은 끝에 붙인다). */
+export function levelDepth(vLevel: number): number {
+  if (!Number.isFinite(vLevel)) throw new Error(`V 수준이 수가 아니다: ${vLevel}`)
+  const t = (vLevel - LEVEL_INK_MIN_V) / (LEVEL_INK_MAX_V - LEVEL_INK_MIN_V)
+  return Math.min(1, Math.max(0, t))
+}
+
+/**
+ * **새 시리즈의 표지 잉크 — 깊이를 시리즈 안 순서가 아니라 V 수준에 묶는다**(REVIEW-3 1).
+ *
+ * `seriesInk` 는 시리즈의 첫 권을 가장 밝게, 끝 권을 가장 짙게 푼다 — 그래서 2권짜리 미취학
+ * 시리즈의 2권(V2)이 수능 1권(V7)보다 어두웠다. 여기서는 V1 → V8 한 눈금(t = (V−1)/7)이라
+ * 구간이 저절로 온도를 갖고(미취학 밝음 · 수능 짙음), 한 시리즈 안의 권도 V 가 오를수록 짙어진다.
+ *
+ * 반환은 색면(`fill`)과 그 위 글자색(`text`) 쌍이다. 모든 V 에서 `text` 는 종이색 `COVER_PAPER`
+ * 이다 — 뒤집기(밝은 색면 + 짙은 잉크 글자)는 재서 기각했다(근거: `accents.ts` 머리말 「V 깊이」).
+ * 쌍으로 돌려주는 것은 `cover.ts` 가 글자색을 상수로 박지 않게 하려는 것이다.
+ *
+ * 기존 세 시리즈(Vocaflow Reading·Vocab·Syntax)는 이 함수를 쓰지 않는다 — `seriesInk` 그대로.
+ */
+export interface LevelInk {
+  /** 표지 색면. 종이 대비 5.4(V1) ~ 12.5(V8). */
+  fill: string
+  /** 색면 위 글자색(권 번호 · 깊이 표시). */
+  text: string
+  /** 깊이 t(0~1). */
+  depth: number
+}
+
+export function levelInk(accent: string, vLevel: number): LevelInk {
+  const depth = levelDepth(vLevel)
+  return { fill: inkAt(accent, depth), text: COVER_PAPER, depth }
 }

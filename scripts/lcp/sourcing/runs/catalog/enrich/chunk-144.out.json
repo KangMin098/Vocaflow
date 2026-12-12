@@ -1,0 +1,645 @@
+{
+ "items": [
+  {
+   "id": "d27418e5-8380-41a9-8a22-76481806f7f0",
+   "appeal": "로버트 핑커턴의 로맨스 소설 『아름다운 나라』(줄거리 정보 없음).",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2763fce-e89d-48f4-95a9-63e59dad0d6b",
+   "appeal": "두 변수의 관계를 직선 하나로 — 회귀식과 상관을 다룬 통계 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d27d0d00-3e58-4ac8-8567-7c997095c423",
+   "appeal": "우주에서 실종된 소련 우주비행사의 신호 — 외계와 얽힌 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2893bbc-a0ef-4853-b57d-693d763dc890",
+   "appeal": "그냥 의자일 뿐 — 그런데 그 정보가 세계 종말을 부른다면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d29582b3-b905-429c-bb7f-38317df36f32",
+   "appeal": "네덜란드가 반도체 기술 수출을 더 제한한다 — 미중 갈등의 한 장면.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2a4015d-f64c-462a-b7a3-52bc96374a0c",
+   "appeal": "허리케인 뒤 푸에르토리코 선박 면제가 끝나면 구호는 어떻게 바뀔까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2ad2b48-14eb-4dba-93b2-88f1c306a4a5",
+   "appeal": "전직 교도관이 여성 수감자 13명을 성폭행한 혐의로 기소됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "성적 내용",
+    "폭력"
+   ]
+  },
+  {
+   "id": "d2bb113b-0861-4847-abd6-7ab834ec172f",
+   "appeal": "이름 지워진 박사의 사무실 — 가전과 생체가 뒤섞인 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2bfccdb-9a70-438c-bc14-fe6c55e514c0",
+   "appeal": "사람들은 얼마나 자주 여행을 떠날까? 관광의 경제적 역할을 데이터로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2cf7c8b-4de2-41e8-a470-40d335e4d06d",
+   "appeal": "\"가필드, 넌 네가 얼마나 혼자인지 몰라\" — 만화 고양이를 공포로 비튼 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d2d0bb12-154e-4b1e-b19f-7cfcaa6843ea",
+   "appeal": "터키 로맨틱 코미디 드라마 『무흐테멜 아슥』 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2eca200-06e6-4323-8959-aa365a027091",
+   "appeal": "너무 말썽꾸러기라 다른 장난감들이 떠나려 한다 — 인형 어밀리아 제인 2권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "d31c71a3-adbc-4b2f-93ad-883b0035a6e6",
+   "appeal": "발이 큰 도둑이 피터스우드를 털고 다닌다 — 파이브 파인드아우터스 8권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d3256afd-6459-4a36-96b5-4eea9fc3ad30",
+   "appeal": "토론토 청년 '카운트'가 사이프러스 힐스에서 푸른 늑대와 맞닥뜨리는 모험.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d326dadd-6889-46b1-9242-4926a481610f",
+   "appeal": "깜빡이는 횃불의 비밀 — 하디 형제가 과학자의 의뢰를 받는다. 22권.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d333edf9-43b4-4807-bdf2-9b7c08b7b8d5",
+   "appeal": "친구를 돕다가 방갈로의 비밀에 다가서는 낸시 드루 3권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.45,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d3391dff-843f-46d6-b157-63f011e8a4a0",
+   "appeal": "퀘벡 시골 마을에 나타난 낯선 남자가 가족을 흔든다 — 캐나다 고전 소설 영어판.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d344ec13-d931-4a66-bc99-478ff5cbae8c",
+   "appeal": "눈먼 바보 — 부조리한 2000번대 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d35a6238-000d-40eb-93e7-dc76c6cdb51a",
+   "appeal": "피부 위를 기어다니는 문신 같은 벌레 — 초기 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d36d0cfc-6599-4b60-80b9-dd8f6e288727",
+   "appeal": "\"이 일을 끝내자\" — 바이든 대통령이 2024 재선 도전을 발표했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d3700b2e-c989-4df1-bb05-00d399f644e3",
+   "appeal": "통계 분석에 쓰는 프로그래밍 언어 R — 쉬운 영어 기초 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d386f799-f19c-4198-a570-1185ab96e68d",
+   "appeal": "읽고 이해하고 반응하기 — 소셜 미디어 시대의 작문 첫 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d3946a3a-fac5-465c-bce4-c0ae3563272f",
+   "appeal": "소녀들의 성격을 그린 청소년 소설 — 클레오의 정복.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d397df1f-b1d8-4325-9307-f3b0535223e9",
+   "appeal": "휴대폰과 창의력이면 충분하다 — 알바니아 시골 청년들의 환경 캠페인.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d39be495-77ab-48cc-be32-80f5ecf3be85",
+   "appeal": "또 하나의 살인 괴물 — 그런데 이번엔 무언가 다르다. 추천 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d3a5c9c3-5a4c-432e-9709-5002d994fffb",
+   "appeal": "1983년 이후 가장 강한 토네이도가 로스앤젤레스 카운티를 덮쳤다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "d3a5d06f-1443-4a7d-a0e5-8cd8b9677977",
+   "appeal": "얼음 무덤에서 2,400년을 버틴 세계에서 가장 오래된 양탄자.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d3a987fd-63bc-49d3-ac75-79f97b981424",
+   "appeal": "북동부의 초기 산업화 — 공장과 노동이 미국을 어떻게 바꿨나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d3b4536d-8055-4b6c-9f4f-69b3694b6312",
+   "appeal": "역사상 가장 큰 독감, 스페인 독감 — 세계에 남긴 피해를 데이터로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "d3d3c6bc-a764-46e9-b3fa-08d044b527d7",
+   "appeal": "변덕스러운 사람들 — 라인하트의 인물 단편 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d3d79c9c-856c-411c-9c2f-fd50f4bcc62d",
+   "appeal": "'흄'이 대체 뭐야? 현실의 단단함을 재는 단위를 묻고 답하는 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d3f821cd-f4f5-4e4a-930c-e89e39482d0d",
+   "appeal": "섬 식민지에 부임한 남자가 원주민 소녀 치카를 알게 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "d3fa4f68-652d-41d3-bfaf-f74d2573fc3d",
+   "appeal": "결과가 좋으면 옳은 걸까? 결과주의 등 규범 윤리 이론을 다룬 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d406ffa4-434e-4a47-8451-a2a76cb26643",
+   "appeal": "텍사스 경찰이 테러 혐의로 엄마와 아들을 체포했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d417a824-4d71-4c1a-a73d-eee88dbc70b7",
+   "appeal": "STEM의 날, 학생들이 NASA 우주비행사·크리에이터와 만난다.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4253102-068f-421e-be21-e5b4e8a03919",
+   "appeal": "식인종 '페르낭' — 문명과 야만을 묻는 초기 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d42d9a75-b544-4ce0-b6ad-13055c7d2a72",
+   "appeal": "끝나지 않는 말라리아의 어린 시절 — 고위험 지역 아이들은 얼마나 자주 걸리나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d45ad679-54fd-4651-b2b3-8ea58c258efc",
+   "appeal": "EU가 회원국이 우크라이나 농산물 판매를 막도록 허용하기로 합의했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "d46679fb-2b83-490e-901a-7192327fbf91",
+   "appeal": "맨지오니 사건의 테러 혐의는 법적으로 불충분하다는 판결이 나왔다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d495e494-32ca-41a4-9dc7-87ae53af674f",
+   "appeal": "\"제임스! 감히!\" — 제임스의 계속되는 말썽을 그린 유머 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4a2848a-c23c-4616-89b2-3fb444d64582",
+   "appeal": "종교란 무엇인가 — 성스러운 공간·신화·의례를 다룬 인류학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4a767fd-782c-4cab-b0be-9bc9134218ae",
+   "appeal": "천천히 자라는 닭 품종으로 바꾸면 동물의 고통을 크게 줄일 수 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4b10504-c84c-4cc7-8fae-57e8a763b627",
+   "appeal": "지구에서 온 남자 — 행성 간 여행을 새롭게 그린 1930년대 SF.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d4b39db5-a682-4298-87de-1972182aacfd",
+   "appeal": "기름값이 오르자 호주가 60일간 연료 기준을 낮췄다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4b467a3-195f-4333-adf2-cef6b69375f7",
+   "appeal": "허드슨베이 회사 청년 필 보인턴이 '감옥 같은' 교역소로 쫓겨난다 — 북부 모험.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d4b650aa-ffe0-4d63-9a82-4e3f87ac824d",
+   "appeal": "어둑해질 무렵 로어링 호스 마을로 들어선 짐 채피 — 헤이콕스의 서부극.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d4d27d87-bfa5-4ec0-bdb2-c67014ece317",
+   "appeal": "옆집 아가씨 아일랜드 — 자치를 지지한 영국 기자의 아일랜드 여행기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4dad159-f618-430a-9b5f-8ee465888500",
+   "appeal": "느리게 움직인 허리케인 도리안이 바하마에 남긴 파괴의 흔적.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "d4dd80a4-ea87-42b1-9807-b15d546896ec",
+   "appeal": "세르비아 여성들이 밤길 집까지 안전하게 가도록 돕는 시민 기술 플랫폼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d510830e-e46c-436e-8ac0-d8e9d7d72f85",
+   "appeal": "왜 우리는 기후 '해법'에 집중하기로 했나 — 글로벌 보이스 편집 방침.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5139128-4f85-4a77-bb57-5a6527e1a06b",
+   "appeal": "퇴역 군인 노인과 이웃 몽족 소년 — 이스트우드의 영화 『그랜 토리노』.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "d5186449-bc91-40f9-8029-59b1fb503623",
+   "appeal": "빨간 현실 — 끝없는 공허 속 혼자 남은 박사의 3000번대 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "d538aa60-c5d6-41a5-ac94-c3854377a2f9",
+   "appeal": "자원 보존의 경제학 — 이니스의 짧은 경제 논문(세부 정보 없음).",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "d53cfdf6-d09e-4b68-9411-794037adcf36",
+   "appeal": "망치와 모루 — 깨진 신과 지질이 얽힌 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d55c1f9c-da67-44bb-96e0-00605872d714",
+   "appeal": "대서양 횡단 여객선에서 옛 연인을 다시 만난 올리비아 — 영화화된 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5611c4b-10e7-4513-b389-b49e8d492f15",
+   "appeal": "캘리포니아가 대형 매장에 성 구분 없는 장난감 코너를 의무화했다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d56d3eca-9057-40e2-9d95-314fb222c959",
+   "appeal": "바이오에너지는 얼마나 생산되고 어디에 쓰일까 — 데이터 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d57ed676-9051-4354-9b57-501ee23fff89",
+   "appeal": "종교개혁과 대서양 횡단 — 근대 초기 세계사 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5bb4383-db72-47b8-8eb4-714ae3193c1f",
+   "appeal": "음악에 사로잡힌 삶 — 저자의 개인적 여정을 그린 1900년대 초 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5bb4d28-f58f-4e0d-ad32-cf7cf073af26",
+   "appeal": "음식의 환경 영향에 관한 자주 묻는 질문 — 지역 먹거리·포장·유기농은 정말 중요할까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  }
+ ]
+}

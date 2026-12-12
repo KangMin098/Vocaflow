@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-05T01:57:36.626Z",
+  "commit": false,
+  "rows": 1066,
+  "changed": 1,
+  "written": 0,
+  "total": {
+    "pass": 749,
+    "hold": 257,
+    "reject": 60
+  },
+  "by_source": {
+    "librivox": {
+      "pass": 749,
+      "hold": 257,
+      "reject": 60
+    }
+  },
+  "reasons": {
+    "reject: 한국: 저자 사망 … — 사후 70년 미경과": 60,
+    "hold: 번역서인데 번역자 불명": 92,
+    "hold: 한국: 저자… 사망연도 모름": 157,
+    "hold: 한국: 저자…) 사망연도 모름": 14
+  }
+}

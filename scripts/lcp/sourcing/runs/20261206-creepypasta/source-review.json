@@ -1,0 +1,72 @@
+{
+  "source": "creepypasta_wiki",
+  "reviewed_on": "2026-12-06",
+  "scope": "wiki_author_original_english_stories_metadata_only",
+  "decision": "excluded_access_and_verification_unavailable",
+  "candidate_list_status": "no_verified_candidates",
+  "candidate_count": 0,
+  "receivable_eligible": 0,
+  "original_author_verified_count": 0,
+  "english_verified_count": 0,
+  "teen_safety_verified_count": 0,
+  "item_license_verified_count": 0,
+  "body_source_verified_count": 0,
+  "item_pages_fetched": 0,
+  "api_requests": 0,
+  "dump_downloads": 0,
+  "body_downloads": 0,
+  "db_writes": 0,
+  "access": {
+    "robots_url": "https://creepypasta.fandom.com/robots.txt",
+    "status": "tool_robots_block_non_retryable",
+    "blocked_domains": ["creepypasta.fandom.com", "community.fandom.com", "fandom.com"],
+    "finding_ko": "웹 도구가 robots.txt에 따른 비재시도 차단을 반환했다. robots 원문은 확인하지 못했으며 실제 Disallow 경로를 추정하지 않았다. 다른 클라이언트·호스트·헤더·API로 차단을 우회하지 않았다."
+  },
+  "evidence": [
+    {
+      "url": "https://creepypasta.fandom.com/wiki/Creepypasta_Wiki:Copyrights",
+      "evidence_type": "official_page_search_cache",
+      "search_cache_age": "5 months",
+      "finding_ko": "별도 표시가 없는 위키 텍스트의 기본값은 CC BY-SA 3.0으로 안내된다. 이를 개별 작품의 원작 권리나 예외 확인으로 대체하지 않았다.",
+      "item_verification": false
+    },
+    {
+      "url": "https://creepypasta.fandom.com/wiki/Creepypasta_Wiki:General_Rules_and_Conduct",
+      "evidence_type": "official_page_search_cache",
+      "search_cache_age": "5 months",
+      "finding_ko": "타인의 글도 허락 증거가 있거나 적격 공공영역 저작물인 경우 게시될 수 있다. 따라서 위키 게시자라는 사실만으로 저자 직접 게시 원작 요건을 충족하지 않는다. 열세 살 이상 이용 안내도 개별 작품의 청소년 적합성 보장은 아니다. 자동 접근은 RSS·정책에 맞는 API 예외 외에는 명시적 허락을 요구하는 안내가 검색 캐시에 남아 있다. 현행 전역 약관 확인과는 구별한다."
+    },
+    {
+      "url": "https://www.fandom.com/terms-of-use",
+      "evidence_type": "direct_access_unavailable",
+      "finding_ko": "현행 전역 약관은 접근되지 않았다. 현재 API 이용 허용 조건이 충족되었다고 표시하지 않는다."
+    },
+    {
+      "url": "https://community.fandom.com/wiki/Help:Database_download",
+      "evidence_type": "official_help_search_cache",
+      "search_cache_age": "5 months",
+      "finding_ko": "공식 안내는 Special:Statistics에서 현재 문서 또는 문서·이력의 날짜 링크로 압축 XML 덤프를 내려받는 절차를 설명한다. 덤프에도 위키의 라이선스가 적용되며, 없는 덤프의 생성은 관리자 요청 절차다. 해당 위키의 실제 덤프 URL·현재 가용성은 확인하지 못했다."
+    }
+  ],
+  "dump": {
+    "documented_locator_url": "https://creepypasta.fandom.com/wiki/Special:Statistics",
+    "download_url": null,
+    "availability": "unverified_robots_block",
+    "downloaded": false,
+    "new_dump_requested": false
+  },
+  "required_item_checks_if_allowed_access_is_later_available": [
+    "원저자가 위키에 직접 게시한 원작인지 저자 표기·원문 이력·원작 선언을 확인한다. 업로더·최초 편집자·사용자명이 같다는 사실만으로 판정하지 않는다.",
+    "Reddit 등 외부 전재·기존 게임·영화·만화 파생·출처 불명은 제외한다.",
+    "개별 라이선스 예외와 원저작 권리를 확인하고 제목·원저자 사용자 페이지·작품 URL·라이선스·개작 표지를 보존한다.",
+    "영어 원문 및 실제 내용의 gore·자해·성인 소재를 확인한다. 위키의 최소 이용 연령만으로 teen 적합성을 만들지 않는다.",
+    "합법적이고 지원되는 본문 경로를 확인한 행만 받을 수 있는 통과 후보로 센다. 불명은 eligible 0을 유지한다."
+  ],
+  "validation": {
+    "static_manifest_and_empty_candidate_file": "passed",
+    "collector_implementation": "not_started_access_block",
+    "collector_tests": "not_run_no_collector",
+    "item_checks": "not_run_access_block",
+    "dedupe": "not_applicable_zero_candidates"
+  }
+}

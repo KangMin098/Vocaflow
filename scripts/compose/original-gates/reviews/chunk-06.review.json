@@ -1,0 +1,1021 @@
+{
+  "reviewer": "o-review-chunk-06",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T23:00:00+09:00",
+  "chunk": "06",
+  "reviews": [
+    {
+      "article_id": "dd2c6a1b-adec-4e4e-9958-59a1978ae051",
+      "content_hash": "280ac6d67a1c22d18f9b223415bccc478efd48685ff3fdb0001e3016e06fe957",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 부산물 사례 자체는 사실이나 '각 경우 부산물이 주 제품보다 더 가치가 높아졌다' 는 과장",
+      "evidence": [
+        {
+          "claim": "유청이 단백질 분말로",
+          "source": "Smithers (2008) Int Dairy J",
+          "ok": true
+        },
+        {
+          "claim": "톱밥이 파티클보드로",
+          "source": "Forest Products Laboratory, Wood Handbook",
+          "ok": true
+        },
+        {
+          "claim": "광미 재처리로 금속 회수",
+          "source": "USGS mine waste",
+          "ok": true
+        },
+        {
+          "claim": "모든 경우 주 제품보다 가치↑",
+          "source": "과장 — 확인 불가",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "dd2c6a1b-adec-4e4e-9958-59a1978ae051",
+      "content_hash": "280ac6d67a1c22d18f9b223415bccc478efd48685ff3fdb0001e3016e06fe957",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "사소: 'What changes is rarely the stuff itself, and what changes is the price' 어색"
+    },
+    {
+      "article_id": "deb45f55-99c3-42c6-abb8-2b58c9b6ad0e",
+      "content_hash": "2ffdd928e5bc2bc8ec08e14485cbe54c83fe428a92ee8e893be8f7bfb226b9b7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "돌은 인장에 약하다",
+          "source": "Gordon, Structures (1978)",
+          "ok": true
+        },
+        {
+          "claim": "목재 보는 더 긴 경간을 걸친다",
+          "source": "동일",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "deb45f55-99c3-42c6-abb8-2b58c9b6ad0e",
+      "content_hash": "2ffdd928e5bc2bc8ec08e14485cbe54c83fe428a92ee8e893be8f7bfb226b9b7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "e09ab204-7cb0-4c6e-8cd5-405060ca3e65",
+      "content_hash": "50141414f9169dbf266b79767f2550c9264f8da90fa6a1a644c546eda06a88fd",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "만조는 달 남중 후 지연된다(lunitidal interval)",
+          "source": "NOAA Tides & Currents",
+          "ok": true
+        },
+        {
+          "claim": "조석표는 지점별로 관측 기반",
+          "source": "NOAA",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e09ab204-7cb0-4c6e-8cd5-405060ca3e65",
+      "content_hash": "50141414f9169dbf266b79767f2550c9264f8da90fa6a1a644c546eda06a88fd",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "e0a5833a-c836-43ef-afea-0c99c40f0a32",
+      "content_hash": "ceada11a216ed55e61b6402baf253450a16443cd458461d84a1603a292404328",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "e0a5833a-c836-43ef-afea-0c99c40f0a32",
+      "content_hash": "ceada11a216ed55e61b6402baf253450a16443cd458461d84a1603a292404328",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "e251b6d2-3f08-4a1c-9ef5-e2e91a7e9408",
+      "content_hash": "37f85a7aa34ebbfc705e95951ea04031bdb594b1d6bda9ad9f87a367b9f4dd3e",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "자전거 튜브 양끝만 두껍게(butted tubing)",
+          "source": "Reynolds 531 butted tubes",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e251b6d2-3f08-4a1c-9ef5-e2e91a7e9408",
+      "content_hash": "37f85a7aa34ebbfc705e95951ea04031bdb594b1d6bda9ad9f87a367b9f4dd3e",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "e2ee13dd-a481-429b-9cf5-221ed170f14d",
+      "content_hash": "ec0577483c821817d40aae1f388837c28b34fdb3595c452595d6a32b2b6b170c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "시추로 해빙 두께 직접 측정",
+          "source": "NSIDC",
+          "ok": true
+        },
+        {
+          "claim": "항공/위성 고도계로 수면 위 높이(freeboard)를 재 두께 추정, 부이로 검증",
+          "source": "NASA IceBridge; CryoSat-2",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e2ee13dd-a481-429b-9cf5-221ed170f14d",
+      "content_hash": "ec0577483c821817d40aae1f388837c28b34fdb3595c452595d6a32b2b6b170c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "사소: 'ridge' 는 freeboard 를 뜻하는 단순화"
+    },
+    {
+      "article_id": "e332fa8a-a1c3-4e57-bbfd-18e7424587a2",
+      "content_hash": "54461fa519b74a25e4092308ab86edff4be59eab0421639755e5fcd381b386bc",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "골판지 중간지(flute)가 강성을 준다",
+          "source": "TAPPI corrugated board",
+          "ok": true
+        },
+        {
+          "claim": "샌드위치 구조가 문·항공기에 쓰인다",
+          "source": "Hexcel honeycomb sandwich design",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e332fa8a-a1c3-4e57-bbfd-18e7424587a2",
+      "content_hash": "54461fa519b74a25e4092308ab86edff4be59eab0421639755e5fcd381b386bc",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "e585d473-e175-42d0-a86d-1a1b8047337a",
+      "content_hash": "3068ec17dc85138108259243fc8074d4b9c4ef064274cbc5948fdf8c1a40c950",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "증기선으로 정기 항로 시간표 가능",
+          "source": "Cunard 1840 정기선",
+          "ok": true
+        },
+        {
+          "claim": "석탄 벙커가 화물 공간을 차지하고 급탄항 필요",
+          "source": "Headrick, Tentacles of Progress (1988)",
+          "ok": true
+        },
+        {
+          "claim": "수에즈 운하는 증기선 위주",
+          "source": "Fletcher (1958) J Econ Hist",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e585d473-e175-42d0-a86d-1a1b8047337a",
+      "content_hash": "3068ec17dc85138108259243fc8074d4b9c4ef064274cbc5948fdf8c1a40c950",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "사소: 'on several masts' 는 ships 로 쓰는 편이 자연스러움"
+    },
+    {
+      "article_id": "e689c9fc-b1fe-46e8-95be-df480f179032",
+      "content_hash": "20767a3f7a4f7bdc1a9a9f2240983e55797c74a846aac9cb2fee2754de2e55ef",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "가까이서 찍으면 코가 커지는 원근 왜곡",
+          "source": "Ward et al. (2018) JAMA Facial Plastic Surgery",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e689c9fc-b1fe-46e8-95be-df480f179032",
+      "content_hash": "20767a3f7a4f7bdc1a9a9f2240983e55797c74a846aac9cb2fee2754de2e55ef",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "e9918e6b-83eb-40b7-ad14-24db3050dc83",
+      "content_hash": "8064a97887c04a723ea97d9dc714ad7b03a21dfeb3cee01bbe9acbec66d88186",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "같은 무게면 관이 봉보다 굽힘에 강하다(단면 2차 모멘트)",
+          "source": "Gordon, Structures (1978)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e9918e6b-83eb-40b7-ad14-24db3050dc83",
+      "content_hash": "8064a97887c04a723ea97d9dc714ad7b03a21dfeb3cee01bbe9acbec66d88186",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "ece7d1ab-f403-4e06-a02c-753ba25209e1",
+      "content_hash": "3c39dbfd1250286ac5fb397560c9a0cc89eb3b43ede2b2156c40dcab9af65e3a",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "ece7d1ab-f403-4e06-a02c-753ba25209e1",
+      "content_hash": "3c39dbfd1250286ac5fb397560c9a0cc89eb3b43ede2b2156c40dcab9af65e3a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "ee9a8c6f-4703-4a34-b8c8-492648cd6943",
+      "content_hash": "d0c8b02aa91eb3b09aeb52b701ac16407ced705511dc4c39563a823e61d135fc",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "국소 규칙(거리·속도 맞추기)으로 무리 행동",
+          "source": "Reynolds (1987) Boids; Ballerini et al. (2008) PNAS",
+          "ok": true
+        },
+        {
+          "claim": "군집 로봇이 이를 모방",
+          "source": "Rubenstein et al. (2014) Science Kilobots",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "ee9a8c6f-4703-4a34-b8c8-492648cd6943",
+      "content_hash": "d0c8b02aa91eb3b09aeb52b701ac16407ced705511dc4c39563a823e61d135fc",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "eee4ae3b-d8e3-4202-aa16-d1f7973a567d",
+      "content_hash": "064ddcf9ec855fb62a9085d874aae57981aa5c26069de787a0d87a31b8fefa6f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "급격한 거리 증가는 정강이 통증, 대화 가능한 속도로 줄이면 적응",
+          "source": "Nielsen et al. (2012) JOSPT",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "eee4ae3b-d8e3-4202-aa16-d1f7973a567d",
+      "content_hash": "064ddcf9ec855fb62a9085d874aae57981aa5c26069de787a0d87a31b8fefa6f",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'another quarter of an hour of mileage' 단위 혼용, 'push the mileage further', 'the taper inside them' — taper(경기 전 감량) 용어 오용. 고쳐 쓰기"
+    },
+    {
+      "article_id": "f1423f69-388f-4493-9927-3799cfa48be0",
+      "content_hash": "54b1b5b90977026f6d166e133c60662a9192f58252031789e9695e7b053c8dbc",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "구전 민요는 지역마다 변이",
+          "source": "Child Ballads; Bronson (1959)",
+          "ok": true
+        },
+        {
+          "claim": "인쇄 브로드사이드가 판본을 고정",
+          "source": "Fumerton, Broadside Ballads (2010) — 단순화",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "f1423f69-388f-4493-9927-3799cfa48be0",
+      "content_hash": "54b1b5b90977026f6d166e133c60662a9192f58252031789e9695e7b053c8dbc",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "f528e9e8-e4d5-470a-ae70-6bee74efd407",
+      "content_hash": "42915da6007c7c73b1a26a48a73a47869945d7f082fa52ab64f83af007a70a19",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "f528e9e8-e4d5-470a-ae70-6bee74efd407",
+      "content_hash": "42915da6007c7c73b1a26a48a73a47869945d7f082fa52ab64f83af007a70a19",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "사소: 판지 모형에 'splinters' 어색"
+    },
+    {
+      "article_id": "f6c10889-eaed-4902-8b6d-676f7b48b278",
+      "content_hash": "0b016895abaf32b5e83ed60ecbf9684e00eb749ee6374659cbe3230b2ec6ba2c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 로마 도로의 이정표는 사실이나 '매 마일마다' 는 과장",
+      "evidence": [
+        {
+          "claim": "돌무더기(cairn)가 길 표시",
+          "source": "Historic England",
+          "ok": true
+        },
+        {
+          "claim": "로마 도로에 매 마일 이정표",
+          "source": "Sauer, Roman milestones — 일부 구간만",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "f6c10889-eaed-4902-8b6d-676f7b48b278",
+      "content_hash": "0b016895abaf32b5e83ed60ecbf9684e00eb749ee6374659cbe3230b2ec6ba2c",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'A causeway is only half of a journey' 의미 불명, 'the toll name of the next town' 어색, 'The signpost was cut into an arm and turned to point. A name alone still left the wayfarer guessing.' 논리 모순(이정표가 방향을 가리킨다면서). 고쳐 쓰기"
+    },
+    {
+      "article_id": "f6f1b816-4b1d-4e04-962d-97ec98e946ff",
+      "content_hash": "88c6525bf3d75f613554678d1ddc0000ce16a58325899c86c929b68aa35fc8cf",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "정찰가가 대형 상점에서 확산",
+          "source": "Wanamaker 1870s; 퀘이커 상인 정가제",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "f6f1b816-4b1d-4e04-962d-97ec98e946ff",
+      "content_hash": "88c6525bf3d75f613554678d1ddc0000ce16a58325899c86c929b68aa35fc8cf",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "feacc15c-461b-470a-b755-57bf00a59423",
+      "content_hash": "60d39a556118ef11c3280ff8702e077a7aa9c96a9f6b776eedce0374b1bf11f7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 근막 활주·히알루론산 고밀화·교차결합 설명은 일부 가설 단계(fascial densification)",
+      "evidence": [
+        {
+          "claim": "근막층 사이 히알루론산 윤활",
+          "source": "Stecco et al. (2011) Surg Radiol Anat",
+          "ok": true
+        },
+        {
+          "claim": "사용 안 하면 교차결합이 생긴다",
+          "source": "가설 — 근거 제한적",
+          "ok": false
+        },
+        {
+          "claim": "지속 신장이 가동범위를 늘린다",
+          "source": "Page (2012) IJSPT",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "feacc15c-461b-470a-b755-57bf00a59423",
+      "content_hash": "60d39a556118ef11c3280ff8702e077a7aa9c96a9f6b776eedce0374b1bf11f7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "175862c1-b16f-427c-bf0b-f55fb06121a3",
+      "content_hash": "6e9862fae0820064baceb0cd0cf5446273ee7a9c33a3614aa1baff993af6e7df",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "175862c1-b16f-427c-bf0b-f55fb06121a3",
+      "content_hash": "6e9862fae0820064baceb0cd0cf5446273ee7a9c33a3614aa1baff993af6e7df",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "19678891-01b1-470a-ab33-3b60a1b6ecbd",
+      "content_hash": "0dcda9d4add7d61594a69d83a33f53fb1029038f919c9c4ea26710f55c7759d4",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "19678891-01b1-470a-ab33-3b60a1b6ecbd",
+      "content_hash": "0dcda9d4add7d61594a69d83a33f53fb1029038f919c9c4ea26710f55c7759d4",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "1dcf1809-5d71-4015-8c52-23aa9150cd8c",
+      "content_hash": "a8c9d674b7786bdb77cc61632414c1c96dfb024461c05152969e657d4481da26",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "1dcf1809-5d71-4015-8c52-23aa9150cd8c",
+      "content_hash": "a8c9d674b7786bdb77cc61632414c1c96dfb024461c05152969e657d4481da26",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "1f586554-f4c8-4232-93a2-fcfefe01eeb3",
+      "content_hash": "1f5ace195aa86a5e9af938b6194656561db16658883ca21547e0a28b1679622c",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "1f586554-f4c8-4232-93a2-fcfefe01eeb3",
+      "content_hash": "1f5ace195aa86a5e9af938b6194656561db16658883ca21547e0a28b1679622c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "사소: 'There is bread, eggs, apples, and milk' — 저학년 텍스트로 허용되나 'There are' 고려"
+    },
+    {
+      "article_id": "266689ea-2a48-46ab-b955-64e9aa79a55d",
+      "content_hash": "fbb4e2c99c61710b2e8ce6ed79c2802a56f62db46ed93d211d6973b1420a7836",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "266689ea-2a48-46ab-b955-64e9aa79a55d",
+      "content_hash": "fbb4e2c99c61710b2e8ce6ed79c2802a56f62db46ed93d211d6973b1420a7836",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "29995640-2574-46c5-ba04-a1085aabb860",
+      "content_hash": "7589d011448e4b23dfd9b1fab6d2266dbbf875dd2818c97088e4fd2d00002e19",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "지연성 근육통은 다음날~이틀째 정점",
+          "source": "Cheung et al. (2003) Sports Medicine",
+          "ok": true
+        },
+        {
+          "claim": "반복 시행 효과로 다음엔 덜 아프다",
+          "source": "McHugh (2003) Scand J Med Sci Sports",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "29995640-2574-46c5-ba04-a1085aabb860",
+      "content_hash": "7589d011448e4b23dfd9b1fab6d2266dbbf875dd2818c97088e4fd2d00002e19",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "32595f21-767a-4a8e-961e-2100ae32985a",
+      "content_hash": "2895ea15aba784ea02795683a0533e9db41cbdef1c604d0d11976517f12ee2c6",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "올베르스 역설",
+          "source": "Harrison, Darkness at Night (1987)",
+          "ok": true
+        },
+        {
+          "claim": "먼지 흡수설은 가열로 실패",
+          "source": "동일",
+          "ok": true
+        },
+        {
+          "claim": "우주의 유한한 나이·팽창이 해답, 케플러(1610)부터 약 300년",
+          "source": "동일",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "32595f21-767a-4a8e-961e-2100ae32985a",
+      "content_hash": "2895ea15aba784ea02795683a0533e9db41cbdef1c604d0d11976517f12ee2c6",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "32f8f65a-b2b9-47c2-8d7e-0c3cfaebde8d",
+      "content_hash": "1b152c4291a3410e17d87990305e57804a875d4bf2f92b005aea975089a8b866",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "32f8f65a-b2b9-47c2-8d7e-0c3cfaebde8d",
+      "content_hash": "1b152c4291a3410e17d87990305e57804a875d4bf2f92b005aea975089a8b866",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "34d9c82e-dd6d-4902-a277-02dacbfad59a",
+      "content_hash": "e4c5b40e121ebf0a3558fa8260e4fc34baf06661f4e242baea7a2b6d05877fbd",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "34d9c82e-dd6d-4902-a277-02dacbfad59a",
+      "content_hash": "e4c5b40e121ebf0a3558fa8260e4fc34baf06661f4e242baea7a2b6d05877fbd",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "3c1ea2ef-1efa-4c26-b68d-149a88f7fc2c",
+      "content_hash": "430568f0d8708b3b48ab665c4fc5aa4e1fda192b6e4ce750fe51c51e3740bede",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "3c1ea2ef-1efa-4c26-b68d-149a88f7fc2c",
+      "content_hash": "430568f0d8708b3b48ab665c4fc5aa4e1fda192b6e4ce750fe51c51e3740bede",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "5ac48697-6ea9-4306-983d-4d4314a4e2a1",
+      "content_hash": "5181a889b1fe1ab7da280bbf6ab59404f07f5f07d31a67f3bd81796ac5d410cc",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "5ac48697-6ea9-4306-983d-4d4314a4e2a1",
+      "content_hash": "5181a889b1fe1ab7da280bbf6ab59404f07f5f07d31a67f3bd81796ac5d410cc",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "5bed1a3f-6ae4-4dd7-89cc-0dc7834f0ace",
+      "content_hash": "4420bb123e7cf224e8bdb115e82b7dae4399879f5621b004d4b3315b835f8fce",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "5bed1a3f-6ae4-4dd7-89cc-0dc7834f0ace",
+      "content_hash": "4420bb123e7cf224e8bdb115e82b7dae4399879f5621b004d4b3315b835f8fce",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "60c48d09-1cb9-4682-b1b9-5e9dfed2dfa6",
+      "content_hash": "725759a9ecdf21d660828ebbb77e5cfd3b94e758de43b9b6a0e4fff59b001a8c",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "60c48d09-1cb9-4682-b1b9-5e9dfed2dfa6",
+      "content_hash": "725759a9ecdf21d660828ebbb77e5cfd3b94e758de43b9b6a0e4fff59b001a8c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "64316026-0f9b-4c3e-827a-130e430b6197",
+      "content_hash": "0188626c2e65c88d6d4bafae2a7794ef9e7541185ae8ba1e7b63d92e1d2bb80e",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "64316026-0f9b-4c3e-827a-130e430b6197",
+      "content_hash": "0188626c2e65c88d6d4bafae2a7794ef9e7541185ae8ba1e7b63d92e1d2bb80e",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "670be118-c34b-470d-97bc-fe059fbd9589",
+      "content_hash": "07605e69bff9b4f12a134051deaeb6e31707441a5c0b242bc112bbc504da5df5",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "670be118-c34b-470d-97bc-fe059fbd9589",
+      "content_hash": "07605e69bff9b4f12a134051deaeb6e31707441a5c0b242bc112bbc504da5df5",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "67151884-4aa2-4f28-a675-b2db2a0841e0",
+      "content_hash": "1f90b9d5cfc3fc867d7025c4b7f5ba5f38d69fbeb125d184a0e0cdfe912cb4b4",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "67151884-4aa2-4f28-a675-b2db2a0841e0",
+      "content_hash": "1f90b9d5cfc3fc867d7025c4b7f5ba5f38d69fbeb125d184a0e0cdfe912cb4b4",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "6791df29-1153-4764-9170-0dd64f7a32f7",
+      "content_hash": "b089d1b665a71cee5e043fa54dc97dde16b33e976c3336373d3e4bcce445aa45",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "6791df29-1153-4764-9170-0dd64f7a32f7",
+      "content_hash": "b089d1b665a71cee5e043fa54dc97dde16b33e976c3336373d3e4bcce445aa45",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "67be1b4e-2d1a-485f-978b-14cd637ae69f",
+      "content_hash": "4d078728167be4356904105964d2d96f633eefd291544cdea82ceea52d555ab9",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "67be1b4e-2d1a-485f-978b-14cd637ae69f",
+      "content_hash": "4d078728167be4356904105964d2d96f633eefd291544cdea82ceea52d555ab9",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "8882b991-4579-41b5-aa8b-b4d1946d6293",
+      "content_hash": "7693a973851539f23d3b8393d2bc7986cd0f5134c7cbdce6b9789a95608a0962",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "8882b991-4579-41b5-aa8b-b4d1946d6293",
+      "content_hash": "7693a973851539f23d3b8393d2bc7986cd0f5134c7cbdce6b9789a95608a0962",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "927d32fb-1773-42b6-ace5-f203e124d1bb",
+      "content_hash": "3743a9ab71176505d2b3835ce730069968b20ceceb5cc8ec8c73b1b9a7dabdaa",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "927d32fb-1773-42b6-ace5-f203e124d1bb",
+      "content_hash": "3743a9ab71176505d2b3835ce730069968b20ceceb5cc8ec8c73b1b9a7dabdaa",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "951d1bf1-435b-4a28-bc86-7b294b05a2b1",
+      "content_hash": "1b3975916d0d40f6aaa9f2e81d4186e8a8baf44160e6e18a33b3487e775329d6",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "951d1bf1-435b-4a28-bc86-7b294b05a2b1",
+      "content_hash": "1b3975916d0d40f6aaa9f2e81d4186e8a8baf44160e6e18a33b3487e775329d6",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "9b007bf7-bcf7-46df-b24d-e4ce1ff40468",
+      "content_hash": "4bda6e98832cb35a0f5d18e801dfd26c5ce5d824b3e75bd8921b4344b996cdbc",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "9b007bf7-bcf7-46df-b24d-e4ce1ff40468",
+      "content_hash": "4bda6e98832cb35a0f5d18e801dfd26c5ce5d824b3e75bd8921b4344b996cdbc",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "9b9d2b3e-c8a6-4a87-a578-15866b171099",
+      "content_hash": "9d454995c8216bcb6a51acaa77f01bcac461107bd60129e909a83e00fb42eda9",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "9b9d2b3e-c8a6-4a87-a578-15866b171099",
+      "content_hash": "9d454995c8216bcb6a51acaa77f01bcac461107bd60129e909a83e00fb42eda9",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "9db57776-4b5a-4bd9-9cc9-faee421c3e7b",
+      "content_hash": "97780be54c58d11e1c1507c12c2373fd6d666d1c79311d2118e0229c6ecb65b0",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "9db57776-4b5a-4bd9-9cc9-faee421c3e7b",
+      "content_hash": "97780be54c58d11e1c1507c12c2373fd6d666d1c79311d2118e0229c6ecb65b0",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "a79ec48b-df32-4665-93c1-4058fd0bdb85",
+      "content_hash": "51257305d2741b81b52b433409f981d3e5fa5ab5c1ad3451331e6c8be6d05653",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "a79ec48b-df32-4665-93c1-4058fd0bdb85",
+      "content_hash": "51257305d2741b81b52b433409f981d3e5fa5ab5c1ad3451331e6c8be6d05653",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "abe0ccbc-2170-4904-863e-83be654f1335",
+      "content_hash": "af0cbeb9f80cb91dfddc5f2e36d6022187245e912aabd7af3bddc38dec292d0f",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "abe0ccbc-2170-4904-863e-83be654f1335",
+      "content_hash": "af0cbeb9f80cb91dfddc5f2e36d6022187245e912aabd7af3bddc38dec292d0f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "b4f6ed40-d124-4d1a-9dea-731a1249ac9b",
+      "content_hash": "4abb5c7487dee95352fa5cb65606dc0f8cc5c908d726ae7a199e2187823862f3",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 순서 효과는 실재하나 방향은 맥락마다 다름(초두/최신) — '첫 번째가 더 자주 선택된다' 는 일반화가 과함",
+      "evidence": [
+        {
+          "claim": "두 개 순차 비교에서 첫 항목 선호",
+          "source": "Mantonakis et al. (2009) Psychological Science",
+          "ok": true
+        },
+        {
+          "claim": "면접·그림 평가에서 일관되게 첫 항목 우세",
+          "source": "Bruine de Bruin (2005) — 최신 효과도 보고",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "b4f6ed40-d124-4d1a-9dea-731a1249ac9b",
+      "content_hash": "4abb5c7487dee95352fa5cb65606dc0f8cc5c908d726ae7a199e2187823862f3",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "bbfa2fd2-4c55-4241-9c36-d80634449a2b",
+      "content_hash": "429175edabe289696129dffaa8737f2a019edaefea0b8541212b5eff27b7bc17",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "사막은 건조도로 정의",
+          "source": "USGS Deserts",
+          "ok": true
+        },
+        {
+          "claim": "남극은 가장 큰 사막",
+          "source": "NSIDC",
+          "ok": true
+        },
+        {
+          "claim": "사막의 밤은 급랭",
+          "source": "NOAA",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "bbfa2fd2-4c55-4241-9c36-d80634449a2b",
+      "content_hash": "429175edabe289696129dffaa8737f2a019edaefea0b8541212b5eff27b7bc17",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "c1440790-5f51-4df3-8731-066ec4c5a7cb",
+      "content_hash": "5c55d005f5a671e3dc194fadc4ea5a0d6c409066a41ecb70aded53095c8b7dd8",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "c1440790-5f51-4df3-8731-066ec4c5a7cb",
+      "content_hash": "5c55d005f5a671e3dc194fadc4ea5a0d6c409066a41ecb70aded53095c8b7dd8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "ce925dc0-7d34-45a4-97b2-f4366fe7974d",
+      "content_hash": "0acc8b545ead1f8df738d49d8e7c0903b4873b5c0a612bfc5c2a850f2192318f",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "ce925dc0-7d34-45a4-97b2-f4366fe7974d",
+      "content_hash": "0acc8b545ead1f8df738d49d8e7c0903b4873b5c0a612bfc5c2a850f2192318f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "d638e9c9-56e7-4bd5-8242-d13a0ec11f79",
+      "content_hash": "225b1e9f6ae0b72b0ce7ba960af43db55c9514367e9bf73552fe17d1e7898b72",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "d638e9c9-56e7-4bd5-8242-d13a0ec11f79",
+      "content_hash": "225b1e9f6ae0b72b0ce7ba960af43db55c9514367e9bf73552fe17d1e7898b72",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "df2670cf-0aa4-4181-8e6b-e5aed789bd9c",
+      "content_hash": "62423b05725524e41cfe81440a9b602189d28a244ce502fcfb8a5a32fbf58b38",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "df2670cf-0aa4-4181-8e6b-e5aed789bd9c",
+      "content_hash": "62423b05725524e41cfe81440a9b602189d28a244ce502fcfb8a5a32fbf58b38",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "ec9b80e1-e65e-4f75-b61e-3417f8567cfd",
+      "content_hash": "ca09c485ab67eef94e6a1f381088408636f7802937377dfe0d19de23142f573d",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "ec9b80e1-e65e-4f75-b61e-3417f8567cfd",
+      "content_hash": "ca09c485ab67eef94e6a1f381088408636f7802937377dfe0d19de23142f573d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "ee8252a1-dbf7-4176-aea4-e8ba7b10daa5",
+      "content_hash": "5493e620d094d42429be0522017359e44c0c989cd9bd101a77b39eb829359e99",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "시각은 도약안구운동의 연속",
+          "source": "Rayner (1998) Psych Bull",
+          "ok": true
+        },
+        {
+          "claim": "동작에서 컷하면 편집이 안 보인다",
+          "source": "Smith & Henderson (2008) J Eye Movement Research",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "ee8252a1-dbf7-4176-aea4-e8ba7b10daa5",
+      "content_hash": "5493e620d094d42429be0522017359e44c0c989cd9bd101a77b39eb829359e99",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'One moment a closeup fills the screen. The next closeup shows the same person small and far away' 모순, cut 을 'dissolve' 로 오용, 'A cutter keeps … and let a sound run' 주어-동사 불일치(lets). 고쳐 쓰기"
+    },
+    {
+      "article_id": "f1a6ed3d-c62b-47e1-b1fc-aa72cebd0793",
+      "content_hash": "2629d2d071fc530a46980e1c130dcf8285f8c701f81781bf13505cc5040d8c8f",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "f1a6ed3d-c62b-47e1-b1fc-aa72cebd0793",
+      "content_hash": "2629d2d071fc530a46980e1c130dcf8285f8c701f81781bf13505cc5040d8c8f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "f4784d94-7fd4-443d-8a2a-f454845b1345",
+      "content_hash": "913f4cd75407d68a5a27a6c740933dcca3165e20865cd20417356731f9f42fac",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "노화로 결합조직 수분 감소·교원섬유 교차결합",
+          "source": "Kjaer (2004) Physiol Rev",
+          "ok": true
+        },
+        {
+          "claim": "노인도 스트레칭으로 유연성 회복",
+          "source": "Stathokostas et al. (2012) J Aging Res",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "f4784d94-7fd4-443d-8a2a-f454845b1345",
+      "content_hash": "913f4cd75407d68a5a27a6c740933dcca3165e20865cd20417356731f9f42fac",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Loss follows use, not age.' 앞 단락(노화로 힘줄 변화)과 모순, 'Suppleness is better treated as a habit, and a tendon agrees.', 'The pelvis will open again if it is asked.' 의미 불명. 고쳐 쓰기"
+    }
+  ]
+}

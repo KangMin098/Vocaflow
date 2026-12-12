@@ -4,10 +4,12 @@
 // 등급은 기록에 적힌 등급, 없으면 총점에서 낸 등급만 쓴다(상수 금지 I5). 그래프와 같은 내용을 화면 읽기용 표로도 둔다.
 'use client'
 
+import { motion, useReducedMotion } from 'motion/react'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
-import { plain } from '@/lib/csat/map/v5/plain-words'
+import { SEEN_POINT, useChangedOnce } from './seen'
 import { gradeMetSays, REACHED_NEXT_SAYS, REACHED_SAYS, scorePendingSays } from './GoalHeroV2'
 import { gradeOfScore } from '@/lib/csat/map/v5/definition'
+import { roadOf } from '@/lib/csat/map/v5/goal-evidence'
 import type { ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 
 export interface ResultPoint { key: string; label: string; at: string; grade: number }
@@ -35,7 +37,7 @@ export function leftSays(current: number | null, target: number | null, cellsLef
   // 등급은 목표에 닿았는데 채울 칸이 남았으면 그 사실을 먼저 말한다(엔진의 도달 판정은 그대로 · 칸까지 채워야 도달)
   if (steps !== null && steps <= 0) return gradeMetSays(cellsLeft, scorePending)
   if (!((steps !== null && steps >= 3) || cellsLeft >= MANY_CELLS)) return null
-  return `목표까지 남은 것: ${plain('채울 칸')} ${cellsLeft}개${steps !== null && steps > 0 ? ` · 등급 ${steps}단계` : ''}`
+  return `목표까지 남은 것: 남은 자리 ${cellsLeft}개${steps !== null && steps > 0 ? ` · 등급 ${steps}단계` : ''}`
 }
 
 const W = 560, H = 220, L = 44, R = 16, T = 16, B = 40
@@ -47,12 +49,15 @@ export interface ProgressToGoalV2Props { view: GoalReachView; scoreRecords: read
 export function ProgressToGoalV2({ view, scoreRecords, sessions = [] }: ProgressToGoalV2Props) {
   const points = pointsOf(scoreRecords, sessions)
   const target = view.gap?.targetGrade ?? null
-  const cellsLeft = view.gap?.order.length ?? 0
+  const cellsLeft = roadOf(view, null).missing.length
   const current = points.length ? points[points.length - 1].grade : null
   const reached = view.reached.cellsMet && view.reached.scoreMet === true
   const change = changeSays(points)
   const left = reached ? null : leftSays(current, target, view.reached.cellsMet ? 0 : cellsLeft, scorePendingSays(view.reached))
   const xOf = (i: number) => (points.length < 2 ? (L + W - R) / 2 : L + (i / (points.length - 1)) * (W - L - R))
+  const reduce = useReducedMotion()
+  // 마지막 점의 키를 이 기기에서 지난번에 본 것과 견준다 — 다르면(새 시험 결과) 그 점이 한 번 찍힌다
+  const newPoint = useChangedOnce(SEEN_POINT, points.length ? points[points.length - 1].key : null) !== null
   return (
     <section className="mt-6 rounded-md border border-[var(--bd)] p-4 break-keep" aria-labelledby="progress-v2-h" data-testid="progress-to-goal-v2">
       <h2 id="progress-v2-h" className="text-lg font-semibold text-[var(--t1)]">시험 결과로 본 걸음</h2>
@@ -67,9 +72,14 @@ export function ProgressToGoalV2({ view, scoreRecords, sessions = [] }: Progress
           {[1, 3, 5, 7, 9].map((g) => <g key={g}><line x1={L} x2={W - R} y1={yOf(g)} y2={yOf(g)} stroke="var(--bd)" /><text x={L - 8} y={yOf(g) + 4} textAnchor="end" fontSize="12" fill="var(--t2)">{g}등급</text></g>)}
           {target !== null && <g data-testid="progress-v2-target"><line x1={L} x2={W - R} y1={yOf(target)} y2={yOf(target)} stroke="var(--p)" strokeWidth="2" strokeDasharray="6 4" /><text x={W - R} y={yOf(target) - 6} textAnchor="end" fontSize="12" fill="var(--p)">목표 {target}등급</text></g>}
           {points.length > 1 && <polyline fill="none" stroke="var(--t2)" strokeWidth="1.5" points={points.map((p, i) => `${xOf(i)},${yOf(p.grade)}`).join(' ')} />}
-          {points.map((p, i) => { const met = target !== null && p.grade <= target; return (
-            <g key={p.key} data-testid="progress-v2-point" data-grade={p.grade} data-met={met}>
-              {met ? <circle cx={xOf(i)} cy={yOf(p.grade)} r="6" fill="#2E7D5A" /> : <rect x={xOf(i) - 5} y={yOf(p.grade) - 5} width="10" height="10" fill="#B5803A" />}
+          {points.map((p, i) => { const met = target !== null && p.grade <= target; const fresh = i === points.length - 1 && newPoint; return (
+            <g key={p.key} data-testid="progress-v2-point" data-grade={p.grade} data-met={met} data-fresh={fresh ? 'true' : undefined}>
+              {fresh ? (
+                // 지난번에 없던 마지막 점 — 한 번 찍힌다(05 S7 · 줄이기에서는 바로)
+                <motion.g style={{ transformOrigin: `${xOf(i)}px ${yOf(p.grade)}px`, transformBox: 'view-box' }} initial={reduce ? false : { scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.3, delay: 0.2, ease: 'easeOut' }}>
+                  {met ? <circle cx={xOf(i)} cy={yOf(p.grade)} r="6" fill="#2E7D5A" /> : <rect x={xOf(i) - 5} y={yOf(p.grade) - 5} width="10" height="10" fill="#B5803A" />}
+                </motion.g>
+              ) : met ? <circle cx={xOf(i)} cy={yOf(p.grade)} r="6" fill="#2E7D5A" /> : <rect x={xOf(i) - 5} y={yOf(p.grade) - 5} width="10" height="10" fill="#B5803A" />}
               <text x={xOf(i)} y={H - B + 18} textAnchor="middle" fontSize="11" fill="var(--t2)">{md(p.at)}</text>
             </g>) })}
           <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle" fontSize="11" fill="var(--t2)">시험 본 날</text>

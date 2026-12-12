@@ -1,0 +1,25 @@
+{
+  "source": "vikidia",
+  "source_host": "en.vikidia.org",
+  "language": "en",
+  "language_verification": "English site indexed; article-level language and reading level not verified",
+  "api_path": "/w/api.php",
+  "robots_api_allowed": false,
+  "legal_page_status": 403,
+  "license_verified": false,
+  "item_revision_attribution_verified": false,
+  "seed_check_allows": false,
+  "article_check_allows": false,
+  "body_source_implemented": false,
+  "eligible_for_harvest": false,
+  "catalogue_rows": 0,
+  "api_requests": 0,
+  "article_body_downloads": 0,
+  "db_writes": 0,
+  "reasons": [
+    "robots.txt disallows /w/ including the Action API",
+    "Copyrights page returns HTTP 403 bot challenge; stopped without bypass",
+    "Article license/revision attribution and child/teen level not verified",
+    "No registered seed/article source or local body ingester"
+  ]
+}

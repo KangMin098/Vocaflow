@@ -3,3 +3,15 @@
 .mobileGraph{display:none}@media(max-width:640px){.desktopGraph{display:none}.mobileGraph{display:block;max-width:380px;margin-left:auto;margin-right:auto}}
 .picker{margin-top:14px;display:flex;align-items:center;gap:14px}.picker>p{font-size:.85rem;color:var(--t2);flex-shrink:0}.picker .choices{flex:1;flex-direction:row;flex-wrap:wrap;margin:0}.picker .choices button{flex:1 1 90px;min-width:0;justify-content:center;gap:12px}.graph svg[data-live-motion=true] [data-motion-ink]{stroke-dashoffset:1;opacity:0}.graph [data-motion-packet],.graph [data-motion-focus=ability]{pointer-events:none}@media(max-width:640px){.picker{display:block}.picker>p{margin-bottom:6px}.picker .choices button{flex:1 1 90px;min-width:0;align-items:center;justify-content:center;gap:2px;font-size:.8rem;padding:6px}.picker .choices span{font-size:.75rem}}
 .flowWhy{margin-top:8px;font-size:.9rem;color:var(--t2)}.flowWhy p{margin:4px 0}
+/* 길 탭 다음 한 걸음 — 자막 한 줄 + 채운 단추 하나 */
+/* 단추는 자막 바로 옆 — 화면에 하나뿐인 행동이라 크게(높이 48 이상 · 검수 묶음3 ②) */
+.todayStep{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px;margin:10px 0 4px;font-size:1.05rem;font-weight:600}.todayStep p{margin:0}.todayStep a{display:inline-flex;align-items:center;text-decoration:none;min-height:52px;padding:12px 28px;font-size:1rem;border-radius:12px}
+/* 첫 줄 = 오늘 할 꼭지 하나(검수 첫화면 ①) — 채운 단추 「풀기」 하나 · 그 옆 글자 링크 · 아래 작은 글씨 */
+.todayStep button.primary{min-height:52px;padding:12px 28px;font-size:1rem;border-radius:12px}
+.todayStep a.todayLink{min-height:44px;padding:0 4px;font-size:.92rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;border-radius:4px;color:var(--t1)}
+.todayStep a.todayLink:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+.todayNote{margin:0 0 4px;font-size:.85rem;font-weight:400;color:var(--t2);word-break:keep-all}
+/* 가까운 목적지(검수 첫화면 ②) — 머리 바로 아래 한 줄 */
+.nearGoal{margin:4px 0 0;font-size:1rem;font-weight:600;word-break:keep-all}
+/* 제목 줄 오른쪽 작은 링크(다시 보기 · 지도를 읽는 방법) */
+.headLinks{display:flex;gap:14px;align-items:center;font-size:.8rem}.headLinks a,.headLinks button{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;color:var(--t2);background:none;border:0;padding:0;cursor:pointer;font-size:.8rem}

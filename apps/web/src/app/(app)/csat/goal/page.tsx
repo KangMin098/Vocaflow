@@ -20,13 +20,15 @@ import { GoalEngineOff } from '@/components/csat/nav/GoalEngineOff'
 import { navV3On } from '@/lib/csat/nav-v3'
 import { loadInsertTraining } from '@/lib/csat/map/v5/reading-training-server'
 import { evidenceSheetsOf } from '@/lib/csat/map/v5/goal-evidence'
+import { pastRoundTimesOf } from '@/lib/csat/map/v5/past-rounds'
+import { previewKindOf, previewView } from '@/lib/csat/map/v5/preview'
 import { createAdminClient } from '@/lib/supabase/admin'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 export const metadata: Metadata = { title: '목표까지 — 학습지도' }
 export const dynamic = 'force-dynamic'
 
-export default async function GoalReachPage() {
+export default async function GoalReachPage({ searchParams }: { searchParams?: Record<string, string | string[] | undefined> }) {
   // 엔진 꺼짐: V2 는 첫 화면의 「오답 — 무엇부터」 칸(WrongEntryPanel)으로 바로 — 시험 기록 표는 오답까지 한 번 더 눌러야 했다(F 2026-11-22)
   if (!isV5()) {
     const fallback = process.env.CSAT_ANALYSIS_V2 === '1' ? '/csat#wrong-entry-head' : '/csat'
@@ -55,6 +57,18 @@ export default async function GoalReachPage() {
       .filter((e) => !kice3Only() || (e.kind !== 'hak_g1' && e.kind !== 'hak_g2'))
       .sort((a, b) => order[a.kind] - order[b.kind] || b.year - a.year || (a.id < b.id ? 1 : -1))
     const screenV2 = process.env.CSAT_MAP_SCREEN_V2 === '1'
+    // 검수용 미리보기(?preview=low|mid|one · 개발 서버 · 새 화면만) — 합성 응답지를 실제 계산에 넣은 화면 한 벌. 교재 목록만 실제로 읽는다(쓰기 없음)
+    const previewKind = screenV2 ? previewKindOf(searchParams?.preview) : null
+    if (previewKind) {
+      const pv = previewView(previewKind, now.toISOString())
+      const pg = pv.input.goal!
+      const pvBank = await loadBankViewSafe(bankDb, 'kice3', pv.view)
+      return (<CsatNavFrame exams={railList}>
+        <GoalReachScreen preview={previewKind} evidenceSheets={evidenceSheetsOf(pv.input.records, pv.view)} pastRounds={[]} training={null} screenV2 initial={pv.view}
+          goal={{ versionId: 0, targetGrade: pg.targetGrade, targetScore: null, targetDate: pg.targetDate, weeklyMinutes: pg.weeklyMinutes }}
+          sessions={[]} scoreRecords={[]} exams={exams} hasPlan={false} checks={checks} basicsImpact={null} basis={{ ...data.basis, current: 'kice3', chosen: true }} held={{ sheets: 0, failed: false }} bank={pvBank} kice3Only={kice3Only()} />
+      </CsatNavFrame>)
+    }
     let training: Awaited<ReturnType<typeof loadInsertTraining>> = null
     let trainingUnavailable = false
     if(screenV2)try{training=await loadInsertTraining(db,bankDb,userId,view,data,bank,now)}catch{trainingUnavailable=true}
@@ -66,12 +80,8 @@ export default async function GoalReachPage() {
         <Link href="/csat" className="inline-flex min-h-[44px] items-center font-semibold text-[var(--t1)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">기출 홈</Link>에 그대로 있어요.
       </p></>}
 
-      <GoalReachScreen evidenceSheets={screenV2?evidenceSheetsOf(data.records,view):undefined} trainingUnavailable={trainingUnavailable} training={training} screenV2={screenV2} initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} kice3Only={kice3Only()} />
-      {screenV2 && <>{/* 두 지도를 둘 다 둔다(SWITCH_PLAN §5 #2 ㉠ · S45) — 이 화면이 어느 지도인지 한 줄. 이 페이지는 스위치가 켜졌을 때만 열린다 */}
-      <p className="mx-auto max-w-5xl break-keep px-6 pt-6 text-sm text-[var(--t2)]" data-testid="goal-two-maps">
-        이 화면은 밖에서 푼 시험의 응답지로 칸을 채우는 지도예요. 문항을 풀며 쌓는 학습 지도는{' '}
-        <Link href="/csat" className="inline-flex min-h-[44px] items-center font-semibold text-[var(--t1)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">기출 홈</Link>에 그대로 있어요.
-      </p></>}
+      <GoalReachScreen evidenceSheets={screenV2?evidenceSheetsOf(data.records,view):undefined} pastRounds={screenV2?pastRoundTimesOf(data.records,view):undefined}trainingUnavailable={trainingUnavailable} training={training} screenV2={screenV2} initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} kice3Only={kice3Only()} />
+      {/* 새 화면은 지도가 하나라고 말한다(D14) — 두 지도 안내 줄은 옛 화면에만 */}
     </CsatNavFrame>)
   } catch (e) {
     console.error('[csat-goal]', e)

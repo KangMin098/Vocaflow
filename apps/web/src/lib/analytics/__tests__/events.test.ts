@@ -93,6 +93,20 @@ describe('허용 이벤트 목록', () => {
    * `PublicEventName` 으로 타입돼 있어 **오타는 타입 검사가** 잡고, **빠짐은 아래 테스트가** 잡는다.
    */
   const DEFINED: PublicEventName[] = [
+    'curriculum_viewed',
+    'curriculum_rung_opened',
+    'curriculum_band_clicked',
+    'play_kid_viewed',
+    'play_kid_action',
+    'phonics_viewed',
+    'phonics_board_action',
+    'start_viewed',
+    'start_step',
+    'start_placed',
+    'start_committed',
+    'hub_band_viewed',
+    'hub_band_card_clicked',
+    'hub_band_transition',
     'fit_viewed',
     'fit_analyzed',
     'fit_shared',
@@ -196,6 +210,9 @@ describe('허용 이벤트 목록', () => {
     'csat_goal_check_resolved', 'csat_goal_short_check_started', 'csat_goal_short_check_ended', 'csat_goal_short_check_method',
     // S25 교재 은행 셋 — DB 허용 목록은 20261118131000_funnel_events_csat_goal_bank.sql(개발 DB 적용 · S41)
     'csat_goal_bank_product_added', 'csat_goal_bank_lesson_started', 'csat_goal_bank_lesson_finished',
+    // 2026-12-05 학습지도 새 화면 전달 측정 9종 — DB 허용 목록은 20261205162000_funnel_events_csat_guide.sql(개발 DB 적용 · 2026-12-05)
+    'csat_guide_film', 'csat_guide_sheet_scene', 'csat_guide_first_action', 'csat_guide_next_step', 'csat_guide_card_step',
+    'csat_guide_lesson_next', 'csat_guide_lecture', 'csat_guide_round', 'csat_guide_engine_off',
     // 2026-10-10 — 학습 지도 rev4 Workspace 2종. DB 허용 목록은 20261008160000_learning_sessions_integrated 에 이미 있다
     'csat_workspace_opened',
     'csat_workspace_suggestion_applied',
@@ -217,6 +234,11 @@ describe('허용 이벤트 목록', () => {
     // 속성은 종류·규격(닫힌 열거형)과 길이(초)뿐 — 영상 id 는 넣지 않는다(자유 문자열 금지).
     'video_started',
     'video_completed',
+    // 지시함 3막 J·K — 구문독해 동작판 · 목적 트랙 입구. 행동 종류·개수만(문장 원문 없음).
+    'reading_lab_viewed',
+    'reading_lab_action',
+    'track_viewed',
+    'track_purpose_chosen',
   ]
 
   it('정의된 이벤트가 모두 허용 목록에 있다 — 빠지면 조용히 버려진다', () => {

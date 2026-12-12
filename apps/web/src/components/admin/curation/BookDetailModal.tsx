@@ -322,6 +322,11 @@ export function BookDetailModal({ book, onClose, onChanged, returnTo = '/admin/c
             mono
           />
           <DataRow
+            label="읽히는 칸(95%)"
+            value={book.readable_from_v != null ? `V${book.readable_from_v}` : '—'}
+            mono
+          />
+          <DataRow
             label="V Centroid (정밀)"
             value={book.v_level_centroid_precise ?? '—'}
             mono

@@ -6,6 +6,7 @@
 import type { AnySeedSource } from '../seed-fetchers/types'
 
 export const SOURCING_GENRES = [
+  'fiction',
   'fantasy',
   'adventure',
   'mystery',
@@ -22,10 +23,15 @@ export const SOURCING_GENRES = [
   'science',
   'history',
   'philosophy',
+  /** 시사 — Wikinews·Global Voices (⑧) */
+  'current_affairs',
+  /** 자기계발·습관 — Zen Habits (⑫) */
+  'self_help',
 ] as const
 export type SourcingGenre = (typeof SOURCING_GENRES)[number]
 
-export const SOURCING_KINDS = ['book', 'picture_book', 'short_story', 'nonfiction', 'audiobook'] as const
+/** article = 기사·짧은 글(content_type article·chapter — 위키·뉴스·교과서 장) ⑧ · comic = 만화(content_type comic, 후보 제시까지만) ⑫ */
+export const SOURCING_KINDS = ['book', 'picture_book', 'short_story', 'nonfiction', 'audiobook', 'article', 'comic'] as const
 export const SOURCING_AUDIENCES = ['child', 'teen', 'adult', 'any'] as const
 export const SOURCING_RANKS = ['popularity', 'fit', 'recent', 'balanced'] as const
 export const SOURCING_AFTER = ['candidates_only', 'seed', 'enqueue'] as const
@@ -39,17 +45,23 @@ export interface SourcingRights {
   market: Array<'KR' | 'US'>
   commercial: boolean
   derivatives: boolean
-  /** CC BY-SA(동일조건 전파)를 pass 로 볼지 — 기본 false(hold) */
+  /** CC BY-SA(동일조건 전파)를 pass 로 볼지 — 기본 true(⑧ 2026-12-05: 조건부 pass + share_alike 표지) */
   allowShareAlike: boolean
+  /** 한국 PD·미국 보호(미상)인 책을 territory=kr_only 로 통과시킬지 — 기본 true(⑧) */
+  allowKrOnly?: boolean
 }
 
 export interface SourcingRequest {
   utterance: string
   kind: SourcingKind
   genres: SourcingGenre[]
+  /** SCP 한국 지부의 영어 번역만 요청할 때 사용. 원문 메타데이터가 없으면 결과는 0건이다. */
+  originBranch: 'ko' | null
   audience: SourcingAudience
   level: { vLevelMin: number | null; vLevelMax: number | null }
   length: { minWords: number | null; maxWords: number | null }
+  /** 카탈로그 판의 발행연도·발행국. 최초 발표연도·저자 국적을 뜻하지 않는다. */
+  publication?: { minYear: number | null; maxYear: number | null; country: 'US' | null }
   rank: SourcingRank
   count: number
   sources: 'auto' | AnySeedSource[]
@@ -60,11 +72,12 @@ export interface SourcingRequest {
 
 export const MAX_COUNT = 20
 
-type Input = Partial<Omit<SourcingRequest, 'rights' | 'exclude' | 'level' | 'length'>> & {
+type Input = Partial<Omit<SourcingRequest, 'rights' | 'exclude' | 'level' | 'length' | 'publication'>> & {
   rights?: Partial<SourcingRights>
   exclude?: Partial<SourcingRequest['exclude']>
   level?: Partial<SourcingRequest['level']>
   length?: Partial<SourcingRequest['length']>
+  publication?: Partial<NonNullable<SourcingRequest['publication']>>
 }
 
 function oneOf<T extends string>(list: readonly T[], v: unknown, field: string, errors: string[], fallback: T): T {
@@ -100,14 +113,27 @@ export function normalizeSourcingRequest(
   const utterance = typeof input.utterance === 'string' ? input.utterance.trim() : ''
   if (!utterance) errors.push('utterance: 원문 주문이 비었음')
 
+  // 명시적 한국어 주문 표지는 생성된 필드 해석보다 우선한다.
+  const comicIntent = /옛날\s*만화|고전\s*만화/.test(utterance)
+  const koreanScpIntent = /한국\s*SCP/i.test(utterance)
+  const horrorIntent = /괴담|무서운\s*이야기/.test(utterance)
+  const kindInput = comicIntent ? 'comic' : (koreanScpIntent || horrorIntent) ? 'short_story' : input.kind
+  const genreInput = koreanScpIntent || horrorIntent
+    ? ['horror']
+    : comicIntent
+      ? []
+      : input.genres
+  const originBranch = koreanScpIntent ? 'ko' : (input.originBranch ?? null)
+
   const genres: SourcingGenre[] = []
-  for (const g of input.genres ?? []) {
+  for (const g of genreInput ?? []) {
     if ((SOURCING_GENRES as readonly string[]).includes(g)) genres.push(g as SourcingGenre)
     else errors.push(`genres: '${String(g)}' 는 닫힌 장르 목록 밖`)
   }
   // 그림책은 장르 없이 대상(나이)·길이로만 주문하는 경우가 많다(「초등학생용 짧은 그림책」) — 빈 장르 = 장르 무관
-  const kindIn = input.kind ?? 'book'
-  if (genres.length === 0 && kindIn !== 'picture_book') errors.push('genres: 장르를 하나 이상 지정(그림책은 생략 가능)')
+  const kindIn = kindInput ?? 'book'
+  if (genres.length === 0 && kindIn !== 'picture_book' && kindIn !== 'comic') errors.push('genres: 장르를 하나 이상 지정(그림책·만화는 생략 가능)')
+  if (originBranch !== null && originBranch !== 'ko') errors.push('originBranch: ko 또는 null')
 
   const count = input.count ?? 3
   if (!Number.isInteger(count) || count < 1 || count > MAX_COUNT) errors.push(`count: 1~${MAX_COUNT}`)
@@ -135,14 +161,25 @@ export function normalizeSourcingRequest(
     minWords: intOrNull(input.length?.minWords, 'length.minWords', errors),
     maxWords: intOrNull(input.length?.maxWords, 'length.maxWords', errors),
   }
+  const publication = input.publication ? {
+    minYear: intOrNull(input.publication.minYear, 'publication.minYear', errors),
+    maxYear: intOrNull(input.publication.maxYear, 'publication.maxYear', errors),
+    country: input.publication.country ?? null,
+  } : undefined
+  if (publication) {
+    if (publication.country !== null && publication.country !== 'US') errors.push('publication.country: US 또는 null')
+    if (publication.minYear != null && publication.maxYear != null && publication.minYear > publication.maxYear) errors.push('publication: minYear > maxYear')
+  }
 
   const request: SourcingRequest = {
     utterance,
-    kind: oneOf(SOURCING_KINDS, input.kind, 'kind', errors, 'book'),
+    kind: oneOf(SOURCING_KINDS, kindInput, 'kind', errors, 'book'),
     genres,
+    originBranch,
     audience: oneOf(SOURCING_AUDIENCES, input.audience, 'audience', errors, 'teen'),
     level,
     length,
+    ...(publication ? { publication } : {}),
     rank: oneOf(SOURCING_RANKS, input.rank, 'rank', errors, 'popularity'),
     count,
     sources,
@@ -150,7 +187,8 @@ export function normalizeSourcingRequest(
       market,
       commercial: input.rights?.commercial ?? true,
       derivatives: input.rights?.derivatives ?? true,
-      allowShareAlike: input.rights?.allowShareAlike ?? false,
+      allowShareAlike: input.rights?.allowShareAlike ?? true,
+      allowKrOnly: input.rights?.allowKrOnly ?? true,
     },
     exclude: {
       alreadyInLibrary: input.exclude?.alreadyInLibrary ?? true,

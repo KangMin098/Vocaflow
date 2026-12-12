@@ -1,0 +1,74 @@
+{
+  "source": "stackexchange",
+  "as_of": "2026-12-06",
+  "license": {
+    "official_help": "https://stackapps.com/help/licensing",
+    "public_terms": "https://stackoverflow.com/legal/terms-of-service/public",
+    "terms_observed_last_updated": "2025-11-13",
+    "versions": [
+      {"before_utc":"2011-04-08T00:00:00Z","license":"CC-BY-SA-2.5"},
+      {"from_utc":"2011-04-08T00:00:00Z","before_utc":"2018-05-02T00:00:00Z","license":"CC-BY-SA-3.0"},
+      {"from_utc":"2018-05-02T00:00:00Z","license":"CC-BY-SA-4.0"}
+    ],
+    "revision_warning": "Official Help says the license for each question and answer revision is available in the post timeline. Do not assign every old post CC BY-SA4.0 from the current footer or assign current revision rights from initial question date alone.",
+    "attribution": ["Supplied author/pseudonym and relevant attribution parties", "Specific question or answer source URL, preferably revision link where relevant", "Title if supplied, license version and link, supplied notices", "Indicate modifications as required by the applicable license; adaptations retain ShareAlike terms", "API applications visually identify Stack Exchange Network as source; unavailable-browser environments may use text URLs"],
+    "api_terms": "https://stackoverflow.com/legal/api-terms-of-use",
+    "item_revision_verified": false,
+    "authors_verified": false,
+    "third_party_exceptions_verified": false,
+    "decision": "hold_no_item_rights_review"
+  },
+  "access": {
+    "aup": "https://stackoverflow.com/legal/acceptable-use-policy",
+    "aup_observation": "Content Scraping/Bot Policy restricts automated collection for competitive/substitute services or generative AI/ML-related purposes and harmful volume; express written exceptions are possible. This investigation does not infer clearance for a learning product or AI-assisted curation from an open content license.",
+    "api_docs": "https://api.stackexchange.com/docs",
+    "filters_docs": "https://api.stackexchange.com/docs/filters",
+    "create_filter_docs": "https://api.stackexchange.com/docs/create-filter",
+    "question_schema": "https://api.stackexchange.com/docs/types/question",
+    "throttles_docs": "https://api.stackexchange.com/docs/throttle",
+    "metadata_only_design_documented": true,
+    "metadata_plan": "A custom filter based on none may include only question id/title/link/content_license, selected owner name/link/id, dates/tags/score/views and wrapper backoff/quota/errors. Exclude body, body_markdown, answers, comments, excerpts, profile images and other user data. Filters are immutable and precomputed; no filter was created or invoked.",
+    "throttle_observation": "Official docs require honoring backoff and discourage semantically identical requests more than once per minute; IP/daily quotas apply. No quota is assumed as permission or bypassed.",
+    "actual_robots_status": {"stackexchange.com":418,"stackoverflow.com":418,"api.stackexchange.com":400,"data.stackexchange.com":403},
+    "robots_permission_verified": false,
+    "application_use_permission_verified": false,
+    "runtime_metadata_response_verified": false,
+    "api_calls": 0
+  },
+  "data_explorer": {
+    "help_url": "https://data.stackexchange.com/help",
+    "official_repository": "https://github.com/StackExchange/StackExchange.DataExplorer",
+    "observation": "SEDE is an SQL query/exploration route for public network data. Direct help access through web tool was unavailable and its actual robots request returned403 challenge. Historical official-org repository is not treated as a current service permission or freshness guarantee. SQL can select metadata but also bodies, and running/exporting queries was not authorized in this investigation.",
+    "current_help_and_export_permission_verified": false,
+    "query_or_export_executed": false,
+    "freshness": null,
+    "dump": "No archive, public dump or post table downloaded; no claims about current public dump availability or license enforcement beyond official content policy."
+  },
+  "support": {
+    "live_constraints": [
+      {"conname":"library_articles_source_check","relation":"library_articles","allows_stackexchange":false},
+      {"conname":"library_books_source_check","relation":"library_books","allows_stackexchange":false},
+      {"conname":"library_seed_catalog_source_check","relation":"library_seed_catalog","allows_stackexchange":false}
+    ],
+    "constraint_aliases_checked": ["stackexchange","stack_exchange","stackoverflow"],
+    "code_search": "No Stack Exchange or Stack Overflow source/ingester matches in scripts/acp, scripts/lcp, packages/library-pipeline/src, apps/web/src/lib/library, or migrations before creating this investigation folder",
+    "seed_receiver": false,
+    "article_receiver": false,
+    "qa_receiver": false,
+    "body_receiver": false,
+    "body_source": null,
+    "contract_paths": ["apps/web/src/lib/library/sourcing/committable.ts","apps/web/src/lib/library/sourcing/article-commit.ts","apps/web/src/lib/library/catalog/contract.ts","apps/web/src/lib/library/sourcing/request.ts"]
+  },
+  "format_fit": {
+    "source_format": "Question, independently authored answers, comments, revisions, votes and accepted-answer relationship",
+    "assessment": "Potential explanatory/argument reading needs preserved Q-to-answer context, separate authors and revision licenses, technical markup/code handling, duplicate/closed-question checks and quality review. Votes or accepted status alone do not establish truth or pedagogic suitability. Flattening a thread into a single-author article loses structure.",
+    "youth_fit_verified": false,
+    "reading_age": null,
+    "cefr": null,
+    "age_eligibility_note": "Public terms set minimum service-access ages13 generally/16 EU; these are access conditions, not proof of reading-level or child-safe content."
+  },
+  "scope": {"robots_probes":4,"post_metadata_calls":0,"question_body_requests":0,"answer_body_requests":0,"data_explorer_queries":0,"dump_downloads":0,"image_requests":0,"auth":0,"db_writes":0},
+  "decision": "research_complete_no_harvest",
+  "candidates": 0,
+  "eligible": 0
+}

@@ -27,7 +27,7 @@ export const plain = (old: OldWord): string => PLAIN[old]
 
 /** 처음 한 번 풀이 — 새 화면 머리말에 한 번만 둔다 */
 export const GLOSS: Readonly<Partial<Record<OldWord, string>>> = {
-  칸: '자리는 문제 유형 하나와 난도 한 단계가 만나는 「유형 × 난도 자리」예요.',
+  칸: '자리는 문제 유형 하나와 난도 한 단계를 묶은 것이에요.',
   '채울 칸': '채울 자리는 목표 등급에 필요한데 아직 안정이 아닌 자리예요.',
   응답지: '시험 결과는 밖에서 푼 시험에서 내가 고른 답 45개예요.',
 }

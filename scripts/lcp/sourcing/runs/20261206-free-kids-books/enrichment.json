@@ -1,0 +1,399 @@
+{
+ "11136": {
+  "exclude_reason": "음악이론 교재 — 이번 픽션 확장 대상 밖"
+ },
+ "15859": {
+  "genres": [
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "어린이의 권리는 어른의 허락을 받아야 할까? 나의 기본 권리를 분명하게 읽어보자."
+ },
+ "25748": {
+  "exclude_reason": "자살·성적 학대 등 고위험 소재 — 이번 청소년 재미 중심 후보에서 제외"
+ },
+ "25771": {
+  "genres": [
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.2,
+   "teen": 0.85,
+   "adult": 0.65
+  },
+  "cautions": [
+   "장기기증"
+  ],
+  "appeal": "상자라는 제목의 짧은 희곡이 장기기증의 중요성을 무대의 말로 전한다."
+ },
+ "25814": {
+  "genres": [
+   "school_family",
+   "humor"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [
+   "상실·괴롭힘"
+  ],
+  "appeal": "가족과 학교, 자신감과 상상의 친구까지 자라는 날들의 고민을 익살스러운 시로 만난다."
+ },
+ "25945": {
+  "genres": [
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.2,
+   "teen": 0.85,
+   "adult": 0.65
+  },
+  "cautions": [
+   "감염병 시기 경험"
+  ],
+  "appeal": "격리의 시간에 여덟 살부터 열여덟 살까지의 작가들이 각자의 마음을 글로 남긴다."
+ },
+ "25959": {
+  "exclude_reason": "순수 시집 — 현재 닫힌 장르 지도에 해당 장르 없음"
+ },
+ "25969": {
+  "genres": [
+   "adventure",
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "산꼭대기에 고립된 가족이 잠든 밤, 타니아는 돌집을 혼자 살펴보려 한다."
+ },
+ "26021": {
+  "genres": [
+   "fantasy",
+   "adventure",
+   "mystery"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "거대한 바오바브 밑 동굴을 발견한 네 친구는 암호와 초자연적 비밀을 풀어야 한다."
+ },
+ "26080": {
+  "exclude_reason": "음악이론 교재 — 이번 픽션 확장 대상 밖"
+ },
+ "26138": {
+  "genres": [
+   "biography",
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.2,
+   "teen": 0.85,
+   "adult": 0.65
+  },
+  "cautions": [
+   "심장이식"
+  ],
+  "appeal": "심장 이식과 기증으로 이어진 두 아이의 이야기가 법을 바꾸는 행동으로 나아간다."
+ },
+ "26162": {
+  "genres": [
+   "fantasy",
+   "adventure"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "갑자기 시간이 멈추자 프레드는 마법의 음악가와 함께 세계 시계를 감으러 떠난다."
+ },
+ "26177": {
+  "exclude_reason": "다국어 번역 하이쿠 시집 — 이번 픽션 확장 대상 밖"
+ },
+ "26273": {
+  "genres": [
+   "sci_fi",
+   "humor"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "산타에게 선물을 더 받으려는 꼬마 과학자의 실험에 동생이 휘말린다."
+ },
+ "26300": {
+  "genres": [
+   "biography",
+   "history"
+  ],
+  "audience_fit": {
+   "child": 0.2,
+   "teen": 0.85,
+   "adult": 0.65
+  },
+  "cautions": [],
+  "appeal": "비폭력 저항으로 인도의 길을 연 간디의 삶을 질문과 장면으로 따라가 보자."
+ },
+ "26386": {
+  "exclude_reason": "책 제작 안내 교재 — 이번 픽션 확장 대상 밖"
+ },
+ "26585": {
+  "exclude_reason": "순수 하이쿠 시집 — 현재 닫힌 장르 지도에 해당 장르 없음"
+ },
+ "26603": {
+  "genres": [
+   "fantasy",
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "지구가 보낸 나뭇잎의 메시지를 받은 두 아이는 마을 사람들을 어떻게 모을까?"
+ },
+ "26811": {
+  "exclude_reason": "창작 활동용 워크북 — 완성된 읽기 작품 아님"
+ },
+ "26817": {
+  "exclude_reason": "창작 활동용 워크북 — 완성된 읽기 작품 아님"
+ },
+ "26823": {
+  "exclude_reason": "창작 활동용 워크북 — 완성된 읽기 작품 아님"
+ },
+ "26824": {
+  "exclude_reason": "창작 활동용 워크북 — 완성된 읽기 작품 아님"
+ },
+ "27095": {
+  "genres": [
+   "adventure",
+   "fairy_tale"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "대나무 값 때문에 마을이 위태로워지자 불리는 다른 대나무를 찾아 호랑이와 마주한다."
+ },
+ "27290": {
+  "genres": [
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "세계 어린이들이 가상으로 모여 건네는 말을 통해 내가 지키고 싶은 가치를 생각해 보자."
+ },
+ "27414": {
+  "genres": [
+   "fantasy",
+   "adventure"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "할머니 다락을 좋아하는 호기심 많은 틸리와 마법 찻잔의 세계로 들어가 보자."
+ },
+ "27834": {
+  "exclude_reason": "이중언어 하이쿠 시집 — 픽션 장르와 단일 영어 요건 확인 필요"
+ },
+ "27986": {
+  "exclude_reason": "종교 이야기 선집 — 이번 픽션 장르 확장 대상 밖"
+ },
+ "28076": {
+  "genres": [
+   "school_family",
+   "humor"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [
+   "학교 괴롭힘"
+  ],
+  "appeal": "익숙한 초등학교를 떠난 이샨에게 중학교는 인생의 가장 큰 도전이 된다."
+ },
+ "28210": {
+  "genres": [
+   "humor"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "버스 대신 자전거를 사면 편할 줄 알았는데, 그 간단한 일이 자꾸 꼬이기 시작한다."
+ },
+ "28249": {
+  "genres": [
+   "adventure",
+   "animal",
+   "fantasy"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "말하는 앵무새부터 낯선 나라까지, 동물과 대화하는 둘리틀 선생의 항해를 따라가자."
+ },
+ "28282": {
+  "exclude_reason": "종교 이야기 선집 — 이번 픽션 장르 확장 대상 밖"
+ },
+ "28528": {
+  "exclude_reason": "순수 시집 — 현재 닫힌 장르 지도에 해당 장르 없음"
+ },
+ "28700": {
+  "exclude_reason": "종교 설명 교재 — 이번 픽션 장르 확장 대상 밖"
+ },
+ "29236": {
+  "exclude_reason": "순수 시집 — 현재 닫힌 장르 지도에 해당 장르 없음"
+ },
+ "29478": {
+  "genres": [
+   "fantasy",
+   "adventure"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "사라진 자매를 찾으러 경계를 넘은 아이리스는 흔들리는 세상에서 균형을 배워야 한다."
+ },
+ "29513": {
+  "genres": [
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.2,
+   "teen": 0.85,
+   "adult": 0.65
+  },
+  "cautions": [],
+  "appeal": "숲을 가꾸는 공동체의 작은 오두막에서 삶의 선택에 관한 이야기들을 듣는다."
+ },
+ "29660": {
+  "exclude_reason": "그림 중심 조리법 교재 — 이번 픽션 확장 대상 밖"
+ },
+ "29675": {
+  "exclude_reason": "작성용 목표 워크북 — 읽기용 픽션 아님"
+ },
+ "29699": {
+  "genres": [
+   "school_family",
+   "animal"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "너무 벅찬 일과 뜻대로 안 되는 날을 거북의 짧은 이야기로 돌아보자."
+ },
+ "29707": {
+  "genres": [
+   "adventure",
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [
+   "기후재난·강제이주"
+  ],
+  "appeal": "안전한 곳을 찾아 떠나는 열 살 사무엘과 가족의 눈으로 지구의 변화를 만난다."
+ },
+ "29846": {
+  "exclude_reason": "이번 픽션 장르 확장 범위 밖 종교 묵상 교재"
+ },
+ "29864": {
+  "genres": [
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.2,
+   "teen": 0.85,
+   "adult": 0.65
+  },
+  "cautions": [
+   "전쟁·아동 피해"
+  ],
+  "appeal": "엄마의 이야기에 귀 기울이던 세타라에게 전쟁은 어떤 현실로 다가올까?"
+ },
+ "30056": {
+  "genres": [
+   "humor",
+   "science",
+   "fairy_tale"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "돼지 백열여덟 마리가 늑대에 끄떡없는 집의 재료를 찾으며 화학 원소를 만난다."
+ },
+ "30128": {
+  "genres": [
+   "animal",
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [
+   "상실·슬픔"
+  ],
+  "appeal": "경기의 짜릿함과 가족의 슬픔이 겹친 자리에서 회복의 길을 따라가 보자."
+ },
+ "30194": {
+  "genres": [
+   "adventure",
+   "school_family"
+  ],
+  "audience_fit": {
+   "child": 0.65,
+   "teen": 0.8,
+   "adult": 0.4
+  },
+  "cautions": [],
+  "appeal": "머리카락을 잃는 벨라가 동생과 함께 성장을 되돌린다는 신비한 사람을 찾아 나선다."
+ }
+}

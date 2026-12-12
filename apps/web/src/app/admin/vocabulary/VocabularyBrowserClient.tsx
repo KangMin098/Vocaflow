@@ -24,6 +24,10 @@ interface CurrentFilters {
   pos: string
   source: string
   verified: string
+  kidsafe: string
+  picture: string
+  audio: string
+  exam: string
   page: number
   selected: string
 }
@@ -87,6 +91,10 @@ export function VocabularyBrowserClient({
       pos: null,
       source: null,
       verified: null,
+      kidsafe: null,
+      picture: null,
+      audio: null,
+      exam: null,
     })
   }
 
@@ -112,7 +120,11 @@ export function VocabularyBrowserClient({
     currentFilters.cefr !== '' ||
     currentFilters.pos !== '' ||
     currentFilters.source !== '' ||
-    currentFilters.verified !== ''
+    currentFilters.verified !== '' ||
+    currentFilters.kidsafe !== '' ||
+    currentFilters.picture !== '' ||
+    currentFilters.audio !== '' ||
+    currentFilters.exam !== ''
 
   return (
     <div className="flex flex-col gap-4">
@@ -122,7 +134,7 @@ export function VocabularyBrowserClient({
           <span className="font-display font-[700] text-[var(--t1)]">
             {result.total.toLocaleString()}
           </span>{' '}
-          words · page{' '}
+          words{result.totalIsLowerBound ? '+ (앞에서부터 찾은 수)' : ''} · page{' '}
           <span className="font-display font-[700] text-[var(--t1)]">{result.page}</span> ·
           {result.limit} / page
         </p>
@@ -201,7 +213,61 @@ export function VocabularyBrowserClient({
             onChange={(v) => setParam({ verified: v })}
           />
         </div>
+
+        {/* 지시함 ④-6 — 시험 출현 · 어린이 적합 · 그림 · 음성 */}
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+          <FilterSelect
+            label="시험 출현"
+            value={currentFilters.exam}
+            options={[
+              { value: '', label: '시험 출현 (전체)' },
+              { value: 'any', label: '시험 출현 있음' },
+              { value: 'none', label: '시험 출현 없음' },
+              { value: 'hakpyeong', label: '학평에 나옴' },
+              { value: 'mock', label: '모평에 나옴' },
+              { value: 'suneung', label: '수능에 나옴' },
+            ]}
+            onChange={(v) => setParam({ exam: v })}
+          />
+          <FilterSelect
+            label="어린이 적합"
+            value={currentFilters.kidsafe}
+            options={[
+              { value: '', label: '어린이 적합 (전체)' },
+              { value: 'yes', label: '예' },
+              { value: 'no', label: '아니오' },
+              { value: 'unknown', label: '미판정' },
+            ]}
+            onChange={(v) => setParam({ kidsafe: v })}
+          />
+          <FilterSelect
+            label="그림"
+            value={currentFilters.picture}
+            options={[
+              { value: '', label: '그림 (전체)' },
+              { value: 'has', label: '그림 있음' },
+              { value: 'none', label: '그림 없음' },
+            ]}
+            onChange={(v) => setParam({ picture: v })}
+          />
+          <FilterSelect
+            label="음성"
+            value={currentFilters.audio}
+            options={[
+              { value: '', label: '음성 (전체)' },
+              { value: 'has', label: '음성 있음' },
+              { value: 'none', label: '음성 없음' },
+            ]}
+            onChange={(v) => setParam({ audio: v })}
+          />
+        </div>
       </div>
+
+      {result.examFilterFailed && (
+        <p role="alert" className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-2 font-body text-[12px] text-[var(--t1)] break-keep">
+          시험 출현 집계를 읽지 못해 「시험 출현」 필터를 적용하지 못했습니다. 아래 목록은 그 필터 없이 보입니다.
+        </p>
+      )}
 
       {/* ── Main: Table + Detail panel ── */}
       <div className="flex gap-4">

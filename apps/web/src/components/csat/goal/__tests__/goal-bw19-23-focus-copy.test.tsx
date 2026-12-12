@@ -49,7 +49,7 @@ describe('B-W19 — 다시 읽은 뒤 저장한 구역으로', () => {
     expect(SRC).toContain("reload('goal-h')")
     expect(SRC.split("reload('rec-h')").length - 1).toBe(3)
     expect(SRC).not.toMatch(/[^.]reload\(\)/) // 구역 없는 다시 읽기는 남지 않았다(window.location.reload 만)
-    expect(SRC).toContain('useEffect(() => { restoreFocus() }, [])')
+    expect(SRC).toContain("if (restoreFocus() === 'evidence-path-h')")
   })
   it('계획 저장 · 다시 세우기 뒤 계획 제목으로(다시 읽지 않음)', () => {
     const d = doc(['plan-h'])

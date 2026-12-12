@@ -1,0 +1,662 @@
+{
+ "items": [
+  {
+   "id": "14ba794c-e5d2-43bf-b09f-36e8cd285d0a",
+   "appeal": "학교는 모두에게 같은 기회를 줄까? 세계의 교육과 그 불평등을 사회학으로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "14c2d139-9d39-4901-8169-0f2f83654256",
+   "appeal": "브루실로프 공세와 루마니아 참전 — 버컨이 전쟁 중에 쓴 1차 대전사 15권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "14d48bcf-4f4e-47ab-a5af-44b1599accc2",
+   "appeal": "운하 위 하우스보트 「건방진 제인」호에서 보내는 방학 — 세 남매의 물 위 생활.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "14f174b6-8fbf-4e99-9da2-8694aab9284b",
+   "appeal": "미국 메인주 정치인이자 노동 운동가 트로이 잭슨에 대한 짧은 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "151b3bfe-f1ba-4774-8067-5c37f5a2ba39",
+   "appeal": "666½ — 지옥 불을 둘러싼 클레프·기어스·콘드라키 박사들의 농담 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "152fe282-02a3-45b0-abbc-9b3359563675",
+   "appeal": "OWID의 장기 인구 통계는 어디서 왔을까? 수천 년 인구 추정의 출처를 밝힌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1544c75d-7452-4206-bb89-29401275eb2b",
+   "appeal": "국경 밖으로 쫓겨난 미얀마 기자들 — 안전해졌지만 현장과 멀어진 채로 진실을 쫓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "15519211-eb74-4d4d-a248-0b54e5351e9c",
+   "appeal": "대기근은 인구 증가를 꺾을까? 데이터는 예상 밖의 답을 보여 준다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1560012e-3ffb-46e6-bab1-eb31d47afc99",
+   "appeal": "그림과 함께 외우면 단어가 오래 남는다 — 이미지로 어휘를 익히는 세 가지 방법.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "156586cb-0666-43f5-b72c-b93736682731",
+   "appeal": "이 담배를 피우면 본 적 없는 「푸른 여인」의 꿈을 꾼다 — 정신에 스며드는 SCP-013.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "15808807-da61-4e31-b0af-3ffdad4c404f",
+   "appeal": "쉽게 확인할 수 있는 문제는 쉽게 풀 수도 있을까? 상금 100만 달러가 걸린 수학 난제.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "15876508-dd43-4673-b84e-d346816c1b1b",
+   "appeal": "친구 맬컴에게 보내는 편지 형식으로 기도에 대해 털어놓은 루이스의 마지막 책.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1587e8bd-5e9f-45cf-9a9d-f1802ec7bde6",
+   "appeal": "학교는 늘었는데 배움은 그만큼 늘었을까? 세계 교육의 성과와 격차를 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "15914110-7868-485e-81b4-07755231cdcd",
+   "appeal": "꿀만 좋아하는 곰 푸와 백 에이커 숲 친구들의 엉뚱하고 다정한 하루하루.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "Winnie-the-Pooh",
+     "url": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)"
+    }
+   ]
+  },
+  {
+   "id": "159408f6-1b52-429e-b755-e4cad0dcaea8",
+   "appeal": "선거 때마다 트랜스젠더 혐오가 표를 모으는 수단이 된다 — 여러 나라 사례를 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "15978966-e242-46c0-a705-2fd90ddd808a",
+   "appeal": "모잠비크 정부가 통신망을 끊을 수 있게 한 법령 — 시민사회가 왜 우려할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "159f29be-14c8-40c4-819c-84ee6627ed3b",
+   "appeal": "고대 로마, 젊은 여인 폼포니아가 집안의 배신과 정치 음모에 맞선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "15a02e39-7ecd-43fb-bf73-24c66a9149ec",
+   "appeal": "큰 재앙만 피한다면 인류의 역사는 이제 막 시작된 것이다. 그 사실이 우리 삶에 뜻하는 것은?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "15ae182b-3fcb-4d37-a0dd-3133e2ca0d13",
+   "appeal": "멕시코 소달구지꾼 소년의 고된 삶 — 정체불명의 작가 B. 트라벤의 독일어 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "15b74436-0f50-486f-a1a4-7d4d0ece0b7d",
+   "appeal": "소설과 동화는 어떻게 이어져 있을까? 버컨이 스코틀랜드 문학회에서 한 강연.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "15b89048-4a68-4ebd-9499-7f2c1c71b05f",
+   "appeal": "화학은 어디에나 있다 — 물질의 상태와 변화, 측정의 기초를 다지는 첫 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "15c24f24-39be-44a2-a01b-a7133a29115c",
+   "appeal": "남성과 여성 둘만이 아닌 성 — 세계 여러 전통 속 성별 유동성을 살펴본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "15eb2eb7-04a2-4855-b545-35ffc9a4dc58",
+   "appeal": "온라인 폭력은 일상 속으로 조용히 들어온다 — 아르메니아 청소년들이 직접 만든 대응 운동.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "15f5c985-11f0-435d-9ed9-eeb59cb3ca24",
+   "appeal": "산사태로 독일 남서부에서 열차가 탈선해 세 명이 숨졌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "16071c6e-e291-4889-98b4-67d4d370a3a2",
+   "appeal": "「너무 쉬웠음 ㅋㅋ」 — 미국 뉴올리언스 교도소에서 열 명이 탈옥하며 남긴 낙서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "160830ab-1df8-47d6-acd6-17c2a6c6e2c7",
+   "appeal": "먼 옛날 영웅이 땅속 거대한 「벌레」와 맞선다 — 하워드의 원시 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "16166e37-3198-43fd-9dee-fb0dcfa77ed0",
+   "appeal": "사촌 언니들 옷만 물려 입는 데 질린 재닛 — 새 옷을 향한 작은 반란.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1624fb57-4bf9-4544-bbd4-b00d9b24c0ac",
+   "appeal": "세계 인구 대부분이 오염된 공기를 마신다. 그래도 개인이 할 수 있는 일이 있다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1637e8e6-a043-4391-ab32-7b010021d6ee",
+   "appeal": "길가에 떨어진 물건 하나를 주운 경사 — 그것이 프리스틀리 박사의 살인 사건으로 이어진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1640c202-0365-4ae8-aa17-f539f5dbb720",
+   "appeal": "손뼉을 치며 음절 강세를 익히는 발음 수업.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "16449c73-026f-4070-9f91-03885e2361a5",
+   "appeal": "집을 떠나 먼 곳까지 달려간 행복한 기차의 여행.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "164a34dd-490b-4332-8c25-41808eb6e436",
+   "appeal": "숲을 베어 낸 탄소 배출은 그 나라 소비 때문일까, 수출 때문일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "16519cbe-3b51-4a0c-b269-bc392b547cdb",
+   "appeal": "개구쟁이 세 형제 앤젤, 존, 세라프의 소동 — 드 라 로슈가 그린 어린 시절.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "165600e6-a76f-48b3-9f13-1f360238b65c",
+   "appeal": "21년을 이어 온 시민 뉴스 사이트 위키뉴스가 문을 닫는다 — 위키미디어 재단의 결정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "165f3d79-f5ce-4d62-b7d3-8ae26efdc5af",
+   "appeal": "월급을 받으면 어디에 써야 할까? 예산, 저축, 비상금 — 대학생 돈 관리 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "167135fe-d3ab-4526-8c2c-763dc36458f2",
+   "appeal": "살인 통계는 출처마다 왜 다를까? 데이터를 고르고 읽는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "16747a4b-d37a-4616-9533-5101c6293db2",
+   "appeal": "한 여자의 사랑을 두고 벌어지는 북쪽 숲 남자들의 다툼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "16787487-9f61-4f4a-9afb-60ed4691ac30",
+   "appeal": "70번째 유로비전 송 콘테스트 — 2026년 오스트리아에서 열린 노래 경연.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "167d04d7-8c52-4366-a516-e9952d9c904c",
+   "appeal": "네덜란드 미술관에서 아이가 수백억 원짜리 로스코 그림에 흠집을 냈다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "168878df-ebd6-4c3a-a6e5-7b7d01b67993",
+   "appeal": "느리게, 쉬운 어휘로 읽어 주는 VOA 학습자용 영어 팟캐스트.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1689fdee-4fc3-4ae8-9227-eca51eb27c2a",
+   "appeal": "맨체스터 시장으로 이름을 알린 영국 정치인 앤디 버넘에 대한 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "16979086-b559-4659-af4f-b3f711fcf11f",
+   "appeal": "호주가 이란 여자 축구 국가대표 선수 다섯 명에게 인도주의 비자를 내줬다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "16a02b6e-cdd2-4f32-9dd5-bfa049053752",
+   "appeal": "한 백만장자가 외딴 산장에 사람들을 모아 제국의 미래를 토론한다 — 버컨의 정치 대화 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "170bc342-33f5-471e-ba21-ae392941ba6e",
+   "appeal": "SCP-001 제안 — 클레프 박사가 쓴 「문지기」. 에덴의 문을 지키는 존재는 누구인가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1714b720-471e-4b0d-93a8-1069e76c598d",
+   "appeal": "튈 때마다 더 빨라지는 탱탱볼 — 작은 공 하나가 재앙이 된다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "171c32c0-5cb5-403c-be34-96c230b63aa7",
+   "appeal": "남북전쟁 뒤 생긴 미국 백인우월주의 단체 KKK — 어떻게 생겨나고 무엇을 했을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "17203e36-351b-4873-b44a-56193b713f75",
+   "appeal": "그리스 섬의 저주받은 집과 위험에 빠진 여인 — 변호사 레이선이 신화 같은 음모에 뛰어든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "172c1f0c-917e-4316-aaf4-3a82d36a04aa",
+   "appeal": "배터리에 필요한 핵심 광물은 어느 나라가 캐낼까? 생산 변화를 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "173ecc5a-cad8-48a8-8077-d45da9e048bf",
+   "appeal": "아시아 최고 부자 중 한 명인 인도 재벌 무케시 암바니에 대한 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "17498d68-f4ad-487a-90ea-f69959891fbf",
+   "appeal": "포츠 가족이 고물 차를 샀다. 그런데 이 차가 날고 물에 뜬다! 치티치티뱅뱅 첫 모험.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Chitty-Chitty-Bang-Bang",
+     "url": "https://en.wikipedia.org/wiki/Chitty-Chitty-Bang-Bang"
+    }
+   ]
+  },
+  {
+   "id": "17625a1a-8f9f-4461-8ece-a8ef3dbbf242",
+   "appeal": "넷플릭스 첫 파키스탄 오리지널 — 인도의 「조용한 금지」 속에 공개될 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1777f402-0c84-4210-aee9-b0960dcca868",
+   "appeal": "농땡이에 능한 재치 있는 병사 스미시의 군대 생활 소동.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "177bdd9e-5a44-43f8-82e2-7a7d08ebb0ea",
+   "appeal": "생물학은 무엇을 어떻게 탐구할까? 과학적 방법과 생명의 공통 특징을 다루는 첫 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "177c9d9d-ae05-4f0f-b82e-2bb6d95e44e4",
+   "appeal": "중국 딸들이 부모에게 할 말을 대신하려고 만든 가짜 육아 전문가가 화제가 됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "17a8ee63-eeff-42dd-a9b3-9b67b1474882",
+   "appeal": "이 글을 읽을 수 있다면… — 기억에서 지워지는 존재를 다루는 반밈학 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "17aff01c-0cd0-4eca-9c3e-83475d31b72e",
+   "appeal": "토마토는 과일일까 채소일까? 식물학에서 말하는 「과일」의 정의.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "17c51941-a255-4077-b280-2ad7039b232d",
+   "appeal": "식물은 무엇을 먹고 자랄까? 흙과 양분, 그리고 식물의 영리한 적응.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "17e4027a-6998-4230-b421-d83cdc7b0792",
+   "appeal": "스코틀랜드 고원과 남아프리카를 배경으로 한 버컨의 단편과 시 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "17f1fbd0-1500-48ff-9ef3-7f06ccf4441a",
+   "appeal": "재생에너지에도 광물이 필요하다지만, 석탄 채굴에 비하면 얼마나 될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "17fd5928-c36a-4fd4-a446-501e0606c039",
+   "appeal": "도둑맞은 무전기 부품을 쫓아 하디 형제가 캐나다 허드슨만까지 간다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.45,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  }
+ ]
+}

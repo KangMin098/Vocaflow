@@ -1,0 +1,3738 @@
+{
+ "generated": "2026-12-05",
+ "method": {
+  "dolch": {
+   "source": "Dolch sight words (Edward W. Dolch, 1936/1948) — 220 service words + 95 nouns, public domain; inflected entries mapped to lemma (going→go, ate→eat, ran→run, came→come, went→go, said→say, found→find, made→make, children→child, men→man, feet→foot); dropped: don't, Christmas, Santa Claus",
+   "typed_unique": 303,
+   "matched_in_shared_dictionary": 289,
+   "unmatched": "their your him us my her our me its these his them those got"
+  },
+  "dispersion": {
+   "corpus": "library_books source in (storyweaver, book_dash), excluding the 3 named test books (Goodnight Tinku!, Angry Akku, Leela Learns to Ride!) = 22 books",
+   "split": "row_number over md5(id::text); first round(22*0.7)=15 = build side, remaining 7 = measure side",
+   "rule": "lemma in library_book_vocabularies of >=2 of 15 build books (>=10% -> ceil(1.5)=2)",
+   "count": 152
+  },
+  "tiers": "0 = Dolch (most widely used ~300); 1 = dispersion-only, in >=3 build books (>=20%); 2 = dispersion-only, in 2 build books",
+  "not_used": "dictionary_kid_core rows with source=picture_book_audit (circular)"
+ },
+ "summary": {
+  "total": 371,
+  "tier0": 289,
+  "tier1": 23,
+  "tier2": 59,
+  "coverage_rung_lowered": 310
+ },
+ "words": [
+  {
+   "word": "a",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "about",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "after",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "again",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "all",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "always",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "am",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "an",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "and",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "any",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "apple",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "are",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "around",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "as",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "ask",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 1
+  },
+  {
+   "word": "at",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "away",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 1
+  },
+  {
+   "word": "baby",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "back",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "ball",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "be",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "bear",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "because",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "bed",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 5,
+   "build_books_total": 15,
+   "freq_in_build": 9,
+   "dict_v_level": 1
+  },
+  {
+   "word": "been",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "before",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "bell",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "best",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "better",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "big",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 5,
+   "build_books_total": 15,
+   "freq_in_build": 10,
+   "dict_v_level": 1
+  },
+  {
+   "word": "bird",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "birthday",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "black",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "blue",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "boat",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "both",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "box",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "boy",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "bread",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "bring",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "brother",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "brown",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "but",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "buy",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "by",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "cake",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "call",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "can",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "car",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "carry",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "cat",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 14,
+   "dict_v_level": 1
+  },
+  {
+   "word": "chair",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "chicken",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "child",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "clean",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "coat",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "cold",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "come",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 5,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 1
+  },
+  {
+   "word": "corn",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "could",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "cow",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "cut",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "day",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 8,
+   "build_books_total": 15,
+   "freq_in_build": 17,
+   "dict_v_level": 1
+  },
+  {
+   "word": "did",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "do",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "does",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "dog",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "doll",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "done",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "door",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "down",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "draw",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "drink",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "duck",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "eat",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 5,
+   "build_books_total": 15,
+   "freq_in_build": 12,
+   "dict_v_level": 1
+  },
+  {
+   "word": "egg",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "eight",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "every",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "eye",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "fall",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "far",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "farm",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "farmer",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "fast",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 3
+  },
+  {
+   "word": "father",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "find",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 5,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 1
+  },
+  {
+   "word": "fire",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "first",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "fish",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 6,
+   "dict_v_level": 1
+  },
+  {
+   "word": "five",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "floor",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "flower",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 4
+  },
+  {
+   "word": "fly",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 2
+  },
+  {
+   "word": "foot",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "for",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "four",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "from",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "full",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "funny",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "game",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "garden",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "gave",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "get",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 6,
+   "build_books_total": 15,
+   "freq_in_build": 11,
+   "dict_v_level": 1
+  },
+  {
+   "word": "girl",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "give",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "go",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "goes",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "good",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 7,
+   "build_books_total": 15,
+   "freq_in_build": 12,
+   "dict_v_level": 1
+  },
+  {
+   "word": "goodbye",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "grass",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "green",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "ground",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 4
+  },
+  {
+   "word": "grow",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 6,
+   "dict_v_level": 2
+  },
+  {
+   "word": "had",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "hand",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 10,
+   "dict_v_level": 1
+  },
+  {
+   "word": "has",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "have",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "he",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "head",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "help",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 1
+  },
+  {
+   "word": "here",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "hill",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "hold",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 5,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "home",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "horse",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "hot",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "house",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 12,
+   "dict_v_level": 1
+  },
+  {
+   "word": "how",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "hurt",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 2
+  },
+  {
+   "word": "i",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "if",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "in",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "into",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "is",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "it",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "jump",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 4
+  },
+  {
+   "word": "just",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "keep",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "kind",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "kitty",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 9
+  },
+  {
+   "word": "know",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 6,
+   "build_books_total": 15,
+   "freq_in_build": 9,
+   "dict_v_level": 1
+  },
+  {
+   "word": "laugh",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "leg",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "let",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "letter",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "light",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "like",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 7,
+   "build_books_total": 15,
+   "freq_in_build": 25,
+   "dict_v_level": 1
+  },
+  {
+   "word": "little",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "live",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "long",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 6,
+   "build_books_total": 15,
+   "freq_in_build": 9,
+   "dict_v_level": 1
+  },
+  {
+   "word": "look",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 8,
+   "build_books_total": 15,
+   "freq_in_build": 14,
+   "dict_v_level": 1
+  },
+  {
+   "word": "make",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "man",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "many",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "may",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "milk",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "money",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "morning",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "mother",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "much",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "must",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "myself",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "name",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "nest",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 5
+  },
+  {
+   "word": "never",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "new",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "night",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "no",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "not",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "now",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "of",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "off",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "old",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 6,
+   "dict_v_level": 1
+  },
+  {
+   "word": "on",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "once",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "one",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "only",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "open",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "or",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "out",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "over",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "own",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "paper",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "party",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "pick",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "picture",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "pig",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 4
+  },
+  {
+   "word": "play",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 11,
+   "dict_v_level": 1
+  },
+  {
+   "word": "please",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "pretty",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "pull",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 2
+  },
+  {
+   "word": "put",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "rabbit",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "rain",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "read",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "red",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "ride",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "right",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 5,
+   "build_books_total": 15,
+   "freq_in_build": 9,
+   "dict_v_level": 1
+  },
+  {
+   "word": "ring",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "robin",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 9
+  },
+  {
+   "word": "round",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "run",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "saw",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "say",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 5,
+   "build_books_total": 15,
+   "freq_in_build": 38,
+   "dict_v_level": 1
+  },
+  {
+   "word": "school",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "see",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "seed",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 4
+  },
+  {
+   "word": "seven",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "shall",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "she",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "sheep",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "shoe",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "show",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "sing",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "sister",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "sit",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "six",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "sleep",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 8,
+   "dict_v_level": 1
+  },
+  {
+   "word": "small",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 1
+  },
+  {
+   "word": "snow",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "so",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "some",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "song",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "soon",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "squirrel",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 5
+  },
+  {
+   "word": "start",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "stick",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 17,
+   "dict_v_level": 3
+  },
+  {
+   "word": "stop",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "street",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "sun",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "table",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "take",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "tell",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 6,
+   "build_books_total": 15,
+   "freq_in_build": 11,
+   "dict_v_level": 1
+  },
+  {
+   "word": "ten",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "thank",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "that",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "the",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "then",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "there",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "they",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "thing",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 7,
+   "build_books_total": 15,
+   "freq_in_build": 8,
+   "dict_v_level": 1
+  },
+  {
+   "word": "think",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 5,
+   "build_books_total": 15,
+   "freq_in_build": 17,
+   "dict_v_level": 1
+  },
+  {
+   "word": "this",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "three",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "time",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 1
+  },
+  {
+   "word": "to",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "today",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "together",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "too",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "top",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "toy",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "tree",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "try",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "two",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "under",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "up",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "upon",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 5
+  },
+  {
+   "word": "use",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "very",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "walk",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 6,
+   "dict_v_level": 1
+  },
+  {
+   "word": "want",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "warm",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 4
+  },
+  {
+   "word": "was",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "wash",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 3
+  },
+  {
+   "word": "watch",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "water",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "way",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "we",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "well",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "were",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "what",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "when",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "where",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "which",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "white",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "who",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "why",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "will",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "wind",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 4
+  },
+  {
+   "word": "window",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "wish",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "with",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "wood",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 2
+  },
+  {
+   "word": "work",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "would",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "write",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "yellow",
+   "tier": 0,
+   "source": "dolch+dispersion",
+   "dolch": true,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 2
+  },
+  {
+   "word": "yes",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "you",
+   "tier": 0,
+   "source": "dolch",
+   "dolch": true,
+   "books_in_build": null,
+   "build_books_total": 15,
+   "freq_in_build": null,
+   "dict_v_level": 1
+  },
+  {
+   "word": "air",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 2
+  },
+  {
+   "word": "book",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "bus",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "busy",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "clever",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 5
+  },
+  {
+   "word": "climb",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 3
+  },
+  {
+   "word": "family",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "friend",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 6,
+   "dict_v_level": 1
+  },
+  {
+   "word": "fun",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "happy",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "join",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "leave",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "love",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 1
+  },
+  {
+   "word": "mango",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 4
+  },
+  {
+   "word": "medicine",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 2
+  },
+  {
+   "word": "need",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "oh",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 11,
+   "dict_v_level": 1
+  },
+  {
+   "word": "outside",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 4,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "sky",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 2
+  },
+  {
+   "word": "tired",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "village",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 1
+  },
+  {
+   "word": "wing",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 6,
+   "dict_v_level": 3
+  },
+  {
+   "word": "wrong",
+   "tier": 1,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 3,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 2
+  },
+  {
+   "word": "allow",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "angry",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "arm",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "brave",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 3
+  },
+  {
+   "word": "building",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "butterfly",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 23,
+   "dict_v_level": 3
+  },
+  {
+   "word": "change",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 2
+  },
+  {
+   "word": "choose",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 2
+  },
+  {
+   "word": "city",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "class",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "count",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 2
+  },
+  {
+   "word": "cry",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 2
+  },
+  {
+   "word": "different",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "disappear",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 2
+  },
+  {
+   "word": "dry",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 2
+  },
+  {
+   "word": "easy",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "explore",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 4
+  },
+  {
+   "word": "face",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 2
+  },
+  {
+   "word": "feel",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 19,
+   "dict_v_level": 1
+  },
+  {
+   "word": "follow",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "food",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "forest",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 2
+  },
+  {
+   "word": "furry",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 8
+  },
+  {
+   "word": "giggle",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 6
+  },
+  {
+   "word": "grumpy",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 7
+  },
+  {
+   "word": "hard",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 1
+  },
+  {
+   "word": "healthy",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "hear",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "hide",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 3
+  },
+  {
+   "word": "high",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "hug",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 16,
+   "dict_v_level": 4
+  },
+  {
+   "word": "idea",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 6,
+   "dict_v_level": 2
+  },
+  {
+   "word": "journey",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 2
+  },
+  {
+   "word": "lunch",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "miss",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 9,
+   "dict_v_level": 1
+  },
+  {
+   "word": "near",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "nose",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 4
+  },
+  {
+   "word": "park",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 3
+  },
+  {
+   "word": "pass",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "place",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "reason",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 2
+  },
+  {
+   "word": "room",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "said",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "set",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "share",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "shop",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "short",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "slide",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 5
+  },
+  {
+   "word": "smile",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 9,
+   "dict_v_level": 2
+  },
+  {
+   "word": "stay",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 1
+  },
+  {
+   "word": "stomach",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 2
+  },
+  {
+   "word": "story",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 7,
+   "dict_v_level": 1
+  },
+  {
+   "word": "strong",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "sweet",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 4,
+   "dict_v_level": 2
+  },
+  {
+   "word": "talk",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 3,
+   "dict_v_level": 1
+  },
+  {
+   "word": "tiger",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 5,
+   "dict_v_level": 3
+  },
+  {
+   "word": "truck",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 3
+  },
+  {
+   "word": "visit",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  },
+  {
+   "word": "worry",
+   "tier": 2,
+   "source": "dispersion",
+   "dolch": false,
+   "books_in_build": 2,
+   "build_books_total": 15,
+   "freq_in_build": 2,
+   "dict_v_level": 1
+  }
+ ]
+}

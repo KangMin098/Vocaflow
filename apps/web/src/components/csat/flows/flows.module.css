@@ -1,6 +1,9 @@
 /* apps/web/src/components/csat/flows/flows.module.css — 두 대문의 틀 · 띠 · 다시 보기 팝업 */
 .flow { position: relative; height: clamp(520px, 78svh, 820px); background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--bd, #DCDFE4); }
 .full { height: 100%; border: 0; border-radius: 0; }
+/* 상자 안에 가둔 필름(학습지도 첫 진입) — 원본의 #wrap 은 position:fixed 라 그냥 두면 화면 전체(왼쪽 메뉴 · 위 탭 줄)를 덮는다.
+   transform 이 fixed 의 기준을 이 상자로 바꾼다. 높이는 화면 높이 − 위 탭 줄(--vf-tabs-h, 부르는 쪽이 잰다) */
+.boxed { transform: translateZ(0); height: calc(100svh - var(--vf-tabs-h, 0px) - 16px); min-height: 480px; }
 .host { display: block; height: 100%; outline: none; }
 .example { position: absolute; top: 10px; right: 14px; font-size: 12px; color: #666C77; background: rgba(255, 255, 255, .85); padding: 2px 8px; border-radius: 6px; pointer-events: none; }
 .acts { position: absolute; right: 14px; bottom: 72px; display: flex; gap: 8px; }

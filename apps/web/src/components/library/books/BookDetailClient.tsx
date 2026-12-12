@@ -19,6 +19,7 @@ import { VocabSetPreviewModal } from '@/components/library/vocab/VocabSetPreview
 import { subscribeSet, unsubscribeSet } from '@/app/(main)/library/vocab/actions'
 import { IMPORT_PENDING_COPY, describeSubscribeFailure } from '@/components/library/vocab/subscribe-outcome'
 import type { PublishedVocabSet } from '@/lib/library/vocab/queries'
+import { readableLabel } from '@/lib/library/readable-level'
 import type { BookComposerSet } from '@/lib/library/books/queries'
 
 export interface ChapterSet extends PublishedVocabSet {
@@ -29,6 +30,7 @@ export interface ChapterSet extends PublishedVocabSet {
 interface Props {
   bookId: string
   bookVLevel: number | null
+  readableFromV?: number | null
   chapterSets: ChapterSet[]
   /**
    * 이 책으로 만든 컴포저 단어장 (해금·재등장·도서 동반).
@@ -49,7 +51,7 @@ interface Props {
 
 export function BookDetailClient({
   bookId,
-  bookVLevel,
+  readableFromV,
   chapterSets,
   composerSets = [],
   subscribedIds,
@@ -165,10 +167,10 @@ export function BookDetailClient({
               <span className="font-display font-[700] text-[var(--t1)]">
                 {totalWords.toLocaleString()}단어
               </span>
-              {bookVLevel != null && (
+              {readableFromV != null && (
                 <>
                   <span>·</span>
-                  <span>V{bookVLevel}+</span>
+                  <span>{readableLabel(readableFromV)}</span>
                 </>
               )}
               {cefrLevel && (

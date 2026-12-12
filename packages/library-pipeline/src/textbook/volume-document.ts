@@ -18,6 +18,7 @@
 import {
   COVER_BRAND,
   coverSvg,
+  type CoverArtPlate,
 } from './cover'
 import {
   VOLUME_FONTS,
@@ -26,6 +27,7 @@ import {
   volumeMetricsCss,
   type Colophon,
 } from './brand'
+import type { VolumeIdentity } from './volume-identity'
 
 /** 선택지 번호 표시 — 정답 칸과 지문 밑줄이 **같은 글리프**를 써야 한 책으로 읽힌다. */
 const CIRCLED = ['①', '②', '③', '④', '⑤']
@@ -75,6 +77,16 @@ export interface VolumeDocumentInput {
    * 시리즈가 여럿이면 **같은 단의 세 권이 같은 색**이 되므로 이것을 줘야 갈린다.
    */
   accent?: string
+  /**
+   * 학교급 브랜드 권의 신원(`volumeIdentityOf`) — 브랜드 → 시리즈 → 권 · 대상 · 기본/선행.
+   * **없으면(기존 19권) 문서가 예전과 한 글자도 다르지 않다.**
+   */
+  identity?: VolumeIdentity | null
+  /**
+   * 표지 그림 판(`cover_art_applied` 에서 온다). 학교급 브랜드 권(`identity`)에만 얹힌다.
+   * 없으면 문서가 예전과 같다.
+   */
+  artPlate?: CoverArtPlate | null
   /** 스크립트가 조립해 넘기는 단원 HTML. */
   unitsHtml: string
   answers: VolumeAnswer[]
@@ -100,6 +112,8 @@ export function renderVolumeDocument(input: VolumeDocumentInput): string {
     answers,
     coverBrand,
     accent,
+    identity,
+    artPlate,
   } = input
   return `<title>${esc(colophon.title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -220,8 +234,8 @@ h1{font-size:var(--fs-display);margin:.6rem 0 .3rem;letter-spacing:-.01em;text-w
 </style>
 <div class="wrap">
 <header class="cover">
-  <div class="coverart">${coverSvg({ brand: coverBrand ?? COVER_BRAND, step: step ?? vLevel, totalSteps, schoolBand: schoolBand ?? `V${vLevel}`, accent }, 168)}</div>
-  <p class="brand">${esc(colophon.ladder)}</p>
+  ${identity ? identityCoverHead(identity, accent, artPlate) : `<div class="coverart">${coverSvg({ brand: coverBrand ?? COVER_BRAND, step: step ?? vLevel, totalSteps, schoolBand: schoolBand ?? `V${vLevel}`, accent }, 168)}</div>
+  <p class="brand">${esc(colophon.ladder)}</p>`}
   <h1>${esc(colophon.title)}</h1>
   <p class="meta">${unitCount}단원 · ${itemCount}문항 · 총 ${totalMinutes}분 · 레벨 V${vLevel}</p>
   <div class="scorebar">
@@ -231,11 +245,11 @@ h1{font-size:var(--fs-display);margin:.6rem 0 .3rem;letter-spacing:-.01em;text-w
     <span class="chip">출처 표기</span>
     <span class="chip${proof.defective ? '' : ' ok'}">교정 3회 · 지적 ${proof.defective}/${proof.passages}</span>
   </div>
-  <div class="ladder" aria-label="시리즈 일곱 단 중 이 권의 자리">
+  ${identity ? identityLadder(identity) : `<div class="ladder" aria-label="시리즈 일곱 단 중 이 권의 자리">
     ${ladderStrip(step)
       .map((s) => `<span class="${s.startsWith('[') ? 'here' : ''}">${esc(s)}</span>`)
       .join('')}
-  </div>
+  </div>`}
 </header>
 ${unitsHtml}
 <section class="answers">
@@ -257,7 +271,7 @@ ${unitsHtml}
 <footer class="colophon">
   <dl>
     <dt>제목</dt><dd>${esc(colophon.title)}</dd>
-    <dt>사다리</dt><dd>${esc(colophon.ladder)} — 일곱 단 중 ${step ?? '—'}단</dd>
+    ${identity ? identityColophonRows(identity) : `<dt>사다리</dt><dd>${esc(colophon.ladder)} — 일곱 단 중 ${step ?? '—'}단</dd>`}
     <dt>판차</dt><dd>${esc(colophon.edition)}</dd>
     <dt>발행</dt><dd>${esc(colophon.issued)}</dd>
     <dt>검수</dt><dd>${esc(colophon.review)} · 교정 초교·재교·삼교</dd>
@@ -266,3 +280,55 @@ ${unitsHtml}
 </footer>
 </div>`
 }
+
+// ── 학교급 브랜드 권(`identity` 가 있을 때만) ─────────────────────────────
+// 표지 머리: 표지 그림 + 브랜드 줄(브랜드 → 시리즈 · 권). 사다리 띠: 그 시리즈의 권 수만큼.
+// 판권면: 「n단 · 학령」 대신 브랜드 · 시리즈 · 권 · 대상 · 구분.
+
+function identityCoverHead(
+  id: VolumeIdentity,
+  accent: string | undefined,
+  artPlate?: CoverArtPlate | null,
+): string {
+  const art = coverSvg(
+    {
+      brand: id.seriesName,
+      line: `${id.brandName} · ${id.short}`,
+      step: id.n,
+      volume: String(id.n),
+      totalSteps: id.total,
+      schoolBand: id.audiencePrimary,
+      role: id.role,
+      vLevel: id.vLevel,
+      accent,
+      ...(artPlate ? { artPlate } : {}),
+    },
+    168,
+  )
+  return (
+    `<div class="coverart">${art}</div>` + nl_ +
+    `  <p class="brand">${esc(`${id.brandName} ${id.brandNameKo}`)} · ${esc(id.seriesName)} · ${id.n}권 / 전 ${id.total}권</p>` + nl_ +
+    `  <p class="brand">${esc(id.audienceLabel)} · ${esc(id.role)}</p>`
+  )
+}
+
+function identityLadder(id: VolumeIdentity): string {
+  return (
+    `<div class="ladder" aria-label="${esc(id.seriesName)} ${id.total}권 중 이 권의 자리">` +
+    ladderStrip(id.n, id.total)
+      .map((s) => `<span class="${s.startsWith('[') ? 'here' : ''}">${esc(s)}</span>`)
+      .join('') +
+    `</div>`
+  )
+}
+
+function identityColophonRows(id: VolumeIdentity): string {
+  return [
+    `<dt>브랜드</dt><dd>${esc(id.brandName)} ${esc(id.brandNameKo)}</dd>`,
+    `<dt>시리즈</dt><dd>${esc(id.seriesName)} — ${id.n}권 / 전 ${id.total}권</dd>`,
+    `<dt>대상</dt><dd>${esc(id.audienceLabel)}</dd>`,
+    `<dt>구분</dt><dd>${esc(id.role)} — ${id.role === '기본' ? '이 브랜드 주 대상의 기본 권' : '주 대상보다 앞서 가는 선행 권'}</dd>`,
+  ].join(nl_ + '    ')
+}
+
+const nl_ = '\n'

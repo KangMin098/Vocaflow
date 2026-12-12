@@ -1,0 +1,670 @@
+{
+ "items": [
+  {
+   "id": "5b93fecf-8cd0-46ef-92cd-bb29b6be2393",
+   "appeal": "순진한 대학생이던 랜들이 1차대전을 거치며 어른이 되어 간다. 『혼블로워』의 포리스터가 쓴 성장 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5b96ce81-ad4a-412a-bd69-a363e4b607ed",
+   "appeal": "다섯 살에 작곡을 하고 서른다섯에 세상을 떠난 모차르트. 쉬운 영어로 읽는 천재 음악가의 삶.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b9f2b50-7103-43a9-95a3-e9254a48ff84",
+   "appeal": "러시아가 정보를 조작하는 사이, 아르메니아 시민사회는 미디어 리터러시를 가르친다. AI 시대 가짜뉴스 대응기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "5ba4a12e-f605-4d88-9996-32bd00abc818",
+   "appeal": "우주정거장 74차 원정대가 임무를 돌아보며 지상 팀에 감사를 전했다. 귀환 뒤 행사 소식.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "5ba7e165-3a97-4334-9b87-26a7df0b29f8",
+   "appeal": "개인보다 집단을 앞세우는 생각, 집단주의. 윤리·문화·정치에서 이 개념이 어떻게 쓰이는지 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "5bbb8d9e-6bcd-4d58-af7c-f52d2ed7f524",
+   "appeal": "가파른 골목 끝 다락방에서 밤마다 들리는 기괴한 비올 소리. 노인은 창밖의 무엇을 막으려 연주하는가. 러브크래프트 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: The Music of Erich Zann",
+     "url": "https://en.wikipedia.org/wiki/The_Music_of_Erich_Zann"
+    }
+   ]
+  },
+  {
+   "id": "5bc3c8eb-e418-49a1-8ae1-2c3754d75b83",
+   "appeal": "하늘에 검은 달이 뜬다. SCP-001 제안 중 하나로, 재단이 숨긴 신적 존재에 대한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "5bc3e74e-f250-4395-a665-7f696c494689",
+   "appeal": "벅 메이슨이 살인범으로 몰린다. 증거는 모두 그를 가리키는데, 진범은 누구일까. 버로스의 서부극.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5be825f1-4f95-4a7e-9553-bc871b1c6f94",
+   "appeal": "영국 TV 출연자 잭 트위드를 쉬운 영어로 소개하는 짧은 문서. 폭행 유죄 판결 이력도 담겼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.25
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5c133e29-5a78-446f-8c99-10cf09a75e67",
+   "appeal": "돌 달팽이는 사촌 생일 파티에 늦고 싶지 않다. 그런데 너무 느리다! 어떻게 빨라질 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c16a1b1-1534-45b7-9fb9-22bfeb2e296d",
+   "appeal": "13기지에 무슨 일이 있었나. 버려진 시설을 탐사하며 미스터리를 파헤치는 SCP 장편 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5c3f010f-7867-47c0-afff-a6a53bb5814e",
+   "appeal": "1914년 한 발의 총성이 세계대전으로 번졌다. 1차대전의 원인과 경과를 쉬운 영어로 정리한 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5c4ec585-23dc-4670-84a5-08b622eac68b",
+   "appeal": "시인이자 유머 작가인 매카서가 온타리오 고향 농장으로 돌아와 쓴 시골 산문. 동물과 이웃 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c5e1ec7-1c1d-4d9a-a72f-ea2ecc44da4f",
+   "appeal": "소설이란 정확히 무엇일까. 긴 산문 이야기의 정의와 역사를 쉬운 영어로 풀었다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c68d9c0-9756-4ff5-9b4e-6bb97b9a477b",
+   "appeal": "문제를 찾고 해결책을 제안하는 글은 어떻게 쓸까. 제안서 쓰기를 다루는 글쓰기 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c7f51ce-f205-46c2-a3eb-6cf7de649004",
+   "appeal": "전쟁 빚을 갚으려던 영국의 세금이 식민지 반란을 불렀다. 미국 독립으로 가는 길을 다룬 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c859469-0af8-4ef4-96f0-1d8a511f2834",
+   "appeal": "C. S. 루이스가 스승처럼 여긴 조지 맥도널드의 신앙 글을 골라 엮었다. 루이스의 눈으로 본 맥도널드.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "5c85c138-15b8-4b1a-94fe-c217fd627264",
+   "appeal": "NASA 우주비행사는 어떤 일정으로 뽑힐까. 지원 마감 이후 선발 과정을 정리한 안내.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c85c526-9fb2-4d90-93cb-12d4124be8f7",
+   "appeal": "남편을 잃은 50세 여인이 과부들만 사는 아파트에 들어간다. 그곳에서 무언가 이상한 일이 벌어진다. 서스펜스 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c86253d-6c55-46ad-868b-3002d25b6ac1",
+   "appeal": "퀘벡의 하늘을 나는 카누와 늑대인간, 악마 이야기. 프랑스계 캐나다 민담을 살린 단편 모음.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "5c87576b-6a67-4ef3-89dd-974573534569",
+   "appeal": "뉴스에 나오는 단어 'embers(불씨)'를 예문과 함께 배우는 짧은 어휘 코너.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c9107db-1795-4f0a-bf2a-615d481f5421",
+   "appeal": "대부분의 나라는 국민소득 1%도 해외원조에 쓰지 않는다. 조금만 늘려도 얼마나 많은 삶이 바뀔까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c91e41a-cce3-4a65-82de-3d036757a28d",
+   "appeal": "보지도 듣지도 못한 헬렌 켈러가 신앙을 이야기한다. 그녀가 스베덴보리의 가르침에서 찾은 빛.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5ca7e8a9-6570-4772-b6e6-46b5919a3c41",
+   "appeal": "몸은 침입자를 어떻게 기억하고 다시 막아 낼까. 적응면역과 백신을 다루는 미생물학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5caae2b8-08e0-47f4-96c6-17050f0115c7",
+   "appeal": "이 결과가 우연일까 아닐까. 귀무가설과 오류 유형을 다루는 통계학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5cbae829-45de-4aff-a1f2-cccdb720aa77",
+   "appeal": "부모님은 강아지를 못 키우게 하지만 도널드는 동네 개 사육장에서 일을 돕는다. 개를 꿈꾸는 소년 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5cbc4f11-f036-49ef-9b52-67a6315c497f",
+   "appeal": "미국 범죄율은 50년간 어떻게 변했을까. 1990년대 정점 이후의 흐름을 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5cbc79a5-1a2d-408c-bcfb-b6a368bae595",
+   "appeal": "2026년 헝가리 선거에서 러시아 허위정보와 AI 선전은 왜 먹히지 않았을까. 선거 분석 기고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "5cc17995-6964-42cd-853b-71c78de5516a",
+   "appeal": "영국의 새 핵미사일 문레이커가 시험 발사를 앞뒀다. 그런데 그 책임자의 정체가 수상하다. 본드 시리즈 3편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: Moonraker (novel)",
+     "url": "https://en.wikipedia.org/wiki/Moonraker_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "5cdc5043-d410-450e-b46a-a743dd4d1bfe",
+   "appeal": "아이다호 경찰의 총격을 받은 자폐·뇌성마비 10대 소년이 끝내 숨졌다. 경찰 대응을 묻는 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5ce1e5fb-e62c-4066-a6e1-63db614589f2",
+   "appeal": "면역이 나를 공격할 때. 알레르기·자가면역·장기 거부반응을 다루는 미생물학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5cf61adb-2ecf-40e3-bf24-9e8427e85e75",
+   "appeal": "인도 힌디어 범죄 스릴러 드라마 「훙카르」를 소개하는 짧은 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d174aa1-38b9-475c-9093-3e23e57920ca",
+   "appeal": "「코스비 가족」의 테오로 사랑받은 배우 말컴-자말 워너가 코스타리카에서 익사했다. 부고 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5d21521d-179a-4008-8bc5-937d271a460c",
+   "appeal": "스무 살 천체사진가가 토성에서 일어난 희귀한 일식을 찍었다. 집 뒷마당에서 해낸 관측 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d3ca93a-07ce-4050-86b7-ceb61f312a10",
+   "appeal": "달과 화성에서 돌아오는 우주선은 엄청난 열을 견뎌야 한다. NASA의 차세대 열 차폐 시험 소식.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d43c7cc-f396-4af8-b50d-ebb74c340b0b",
+   "appeal": "원더테인먼트 박사가 만든 장난감 같은 'Mr. 피시'. 사람인지 물고기인지 모를 존재의 SCP 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d479205-f7ce-4e7c-8467-d7014c30c5f8",
+   "appeal": "거미들이 노동자 계급 혁명을 일으킨다면? 기묘한 유머가 담긴 SCP 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d53b752-5b1b-4756-98c6-fa2de95d1b51",
+   "appeal": "가스펠 가수에서 팝 스타가 된 케이티 페리. 그녀의 경력을 쉬운 영어로 소개.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d5be51d-25ba-4ba5-a49f-9f183648e874",
+   "appeal": "E. M. 포스터가 고모할머니 마리앤 손턴의 삶을 그린 전기. 노예제 폐지 운동가 집안의 가정사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d6cce87-526b-4280-8b18-eb5efea6457f",
+   "appeal": "캐나다에서 오래 산 영국 작가 지나 심의 회고. 그녀가 만난 '용감한 영혼들'의 기억.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d74c4aa-358b-486c-91de-500258e8dd0c",
+   "appeal": "NASA와 스페이스X의 35번째 우주정거장 보급 임무. 어떤 실험이 실려 올라가는지 정리한 개요.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d79dd8f-2002-4a88-97d4-1586ad68dd3e",
+   "appeal": "스스로 움직이고 변형되는 레고 블록. 아이들이 좋아할 만한 SCP 안전 등급 개체.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.6,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d8f507c-ae55-4d9c-989a-ae1b18c18c4f",
+   "appeal": "리틀빅혼 전투로 향하는 기병대, 그 안의 사랑과 경쟁. 허구와 실화가 엮인 헤이콕스의 서부 역사소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5d9213c9-1428-44d6-b520-7e156787b14d",
+   "appeal": "에니드 블라이턴의 첫 책. 아이의 눈으로 쓴 짧은 동시 모음.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5d964b8c-7c2c-41ef-997d-3cad05b69ca0",
+   "appeal": "NASA 스페이스 그랜트 학생들이 우주 탐사의 즐거움을 전국에 알린 '영감 투어' 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d96e10f-f952-4981-862d-7db93fe87afc",
+   "appeal": "레바논 곳곳에서 호출기 수천 대가 한꺼번에 폭발했다. 전례 없는 공격을 전한 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5ddfd4e9-778e-4f78-8192-3ffdb6a544fb",
+   "appeal": "「부잣집 아이」「겨울 꿈」 등이 실린 피츠제럴드 단편집. 재즈 시대 젊은이들의 욕망과 상실.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "Wikipedia: All the Sad Young Men",
+     "url": "https://en.wikipedia.org/wiki/All_the_Sad_Young_Men"
+    }
+   ]
+  },
+  {
+   "id": "5df24d50-6b33-49ca-a7f3-7a0b72361a1f",
+   "appeal": "메콩강 운하를 뒤덮은 부레옥잠. 넵의 마을 사람들은 이 골칫거리를 어떻게 바꿨을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5df47a5a-903f-48a9-945a-80656518a8b0",
+   "appeal": "생명을 구하려면 사람들이 무엇으로 죽는지 알아야 한다. 세계의 사망 원인을 데이터로 탐색한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5e065a40-5ac5-4eee-91e4-26998ed77afe",
+   "appeal": "오바마 전 대통령의 큰딸 말리아. 영화 일을 하는 그녀를 쉬운 영어로 소개한다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "5e0d27e5-9545-416c-b573-5754b0e4070f",
+   "appeal": "원자핵은 왜 쪼개지고 방사선을 낼까. 원자 구조와 방사능, 반감기를 다루는 물리 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "5e0d3e12-1572-40c6-ad0b-f6259e144a02",
+   "appeal": "건강을 지키면 경제가 무너진다? 팬데믹 때 둘 다 지킨 나라들을 데이터로 비교한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5e182fe7-f391-43d3-b7f2-ae292ea3746e",
+   "appeal": "젊은 학자가 억지로 첩보전에 끌려들어 쫓기기 시작한다. 냉전기의 추격 소설.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5e282119-1faa-45dd-8996-d3633563bab9",
+   "appeal": "통일교 지도자 한학자가 뇌물 혐의로 한국에서 체포됐다. 종교와 정치를 둘러싼 사건 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5e609a90-591d-4c80-b4bb-2044c87d2bb7",
+   "appeal": "재단이라는 건물 그 자체가 이상 개체라면? SCP-001 제안 중 하나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "5e697926-8a02-43ff-b63b-4b385f8a4d81",
+   "appeal": "사회학자는 어떻게 연구하나. 조사 방법과 연구 윤리를 다루는 사회학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5e6fbc39-a49d-4339-a360-136fd2c06361",
+   "appeal": "호기심 많은 코니가 마법 나무를 찾아오고, 꼭대기에는 매번 다른 나라가 찾아온다. 마법의 먼 나무 3편.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5e80a0fb-76c6-4bb4-bd6c-6124736dd067",
+   "appeal": "1812년 전쟁에서 오대호를 누빈 배들의 이야기를 소설처럼 엮었다. 낸시호와 그 동료들.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5e8cf74e-6ad5-4373-873e-f995e5ddbf1b",
+   "appeal": "웨일스 민담 속 존재를 국제 운송한다고? 모험과 생물학이 섞인 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5e998a31-1af4-4c66-9e28-a730078effe3",
+   "appeal": "'나에게는 꿈이 있습니다.' 비폭력으로 미국 민권운동을 이끈 마틴 루서 킹 목사를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  }
+ ]
+}

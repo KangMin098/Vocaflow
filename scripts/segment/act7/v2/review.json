@@ -1,0 +1,412 @@
+[
+ {
+  "series": "v2-lulu-bo",
+  "episode": 1,
+  "title": "Button Wants to Go Out",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-lulu-bo",
+  "episode": 2,
+  "title": "The White Bird",
+  "O2": "PASS — heron-like bird standing on one leg and catching fish is accurate",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": [
+   "Optional: \"like a king's man\" -> \"like a king\" (smoother)"
+  ]
+ },
+ {
+  "series": "v2-lulu-bo",
+  "episode": 3,
+  "title": "Rain on the Street",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-lulu-bo",
+  "episode": 4,
+  "title": "At the Little Shop",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-lulu-bo",
+  "episode": 5,
+  "title": "The Lost Ball",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-lulu-bo",
+  "episode": 6,
+  "title": "Grandpa Is Sick",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS (WARN: spans morning to night; still one home-day setting)",
+  "verdict": "PASS",
+  "fixes": [
+   "Optional: \"a picture he made\" -> \"a picture he had made\""
+  ]
+ },
+ {
+  "series": "v2-lulu-bo",
+  "episode": 7,
+  "title": "The Bridge",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-lulu-bo",
+  "episode": 8,
+  "title": "Snow Day",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-lulu-bo",
+  "episode": 9,
+  "title": "A Box at the Door",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": [
+   "Optional: \"It was so small that it was the size of her two hands.\" -> \"It was as small as her two hands.\""
+  ]
+ },
+ {
+  "series": "v2-lulu-bo",
+  "episode": 10,
+  "title": "A Name for the Baby Cat",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-tomo-kai",
+  "episode": 1,
+  "title": "The Big Tree",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-tree-house",
+  "episode": 2,
+  "title": "Wood and Nails",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "verdict": "PASS",
+  "fixes": [],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "PASS",
+   "verdict": "PASS"
+  }
+ },
+ {
+  "series": "v2-tomo-kai",
+  "episode": 3,
+  "title": "A Roof and a Flag",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-tomo-kai",
+  "episode": 4,
+  "title": "Who Can Come In?",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS (WARN: \"two long tails\" for pigtails is unusual; vocab-limited, understandable)",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-tomo-kai",
+  "episode": 5,
+  "title": "The Night in the Tree",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-tomo-kai",
+  "episode": 6,
+  "title": "A Letter in the Bucket",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-tomo-kai",
+  "episode": 7,
+  "title": "The Storm",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-tree-house",
+  "episode": 8,
+  "title": "Three Builders",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "verdict": "PASS",
+  "fixes": [],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "PASS",
+   "verdict": "PASS"
+  }
+ },
+ {
+  "series": "v2-tomo-kai",
+  "episode": 9,
+  "title": "The Bird Nest",
+  "O2": "PASS — songbird with small blue eggs, four chicks fed by mother is plausible",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-tomo-kai",
+  "episode": 10,
+  "title": "The Last Day of Summer",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-hana-farm",
+  "episode": 1,
+  "title": "The Long Road",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-hana-farm",
+  "episode": 2,
+  "title": "Eggs for Breakfast",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-hana-farm",
+  "episode": 3,
+  "title": "The Cow Called Moon",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-hana-farm",
+  "episode": 4,
+  "title": "Snow Is Missing",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "FAIL — \"She can be very far now\" is ungrammatical/unnatural",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "FAIL",
+  "fixes": [
+   "\"She can be very far now,\" -> \"She could be very far away now,\""
+  ]
+ },
+ {
+  "series": "v2-hana-farm",
+  "episode": 5,
+  "title": "Night in the Cow House",
+  "O2": "PASS — chicken eggs hatch in about three weeks (21 days)",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-farm-summer",
+  "episode": 6,
+  "title": "Market Day",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS — WARN: 'She made them' — chickens lay eggs; 'made' reads unnatural.",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "verdict": "PASS",
+  "fixes": [
+   "She laid them before she sat on her eggs."
+  ],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "PASS",
+   "verdict": "FAIL"
+  }
+ },
+ {
+  "series": "v2-farm-summer",
+  "episode": 7,
+  "title": "The Big Rain",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS — WARN: 'covered in dirt' — after rain, 'mud' is more natural.",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "verdict": "PASS",
+  "fixes": [
+   "Aunt Rose and May were wet and covered in mud."
+  ],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "PASS",
+   "verdict": "PASS"
+  }
+ },
+ {
+  "series": "v2-farm-summer",
+  "episode": 8,
+  "title": "Four Baby Chickens",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "verdict": "PASS",
+  "fixes": [],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "PASS",
+   "verdict": "PASS"
+  }
+ },
+ {
+  "series": "v2-hana-farm",
+  "episode": 9,
+  "title": "Names",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-hana-farm",
+  "episode": 10,
+  "title": "Goodbye for Now",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "style": "PASS — single scene/situation, no moral or explanatory lines",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "v2-lily-button",
+  "episode": 11,
+  "title": "Wing Goes Out",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "verdict": "PASS",
+  "fixes": [],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05"
+ }
+]

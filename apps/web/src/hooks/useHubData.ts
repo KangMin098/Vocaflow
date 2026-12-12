@@ -18,6 +18,7 @@
 
 import { useEffect, useState } from 'react'
 import useSWR from 'swr'
+import { isVLevelDiagnosed } from '@/lib/learner/v-level-diagnosed'
 
 import { createClient } from '@/lib/supabase/client'
 
@@ -183,7 +184,7 @@ async function fetchHubData(userId: string, userEmail: string | null): Promise<H
     // 0) profile — current_v_level + current_track_levels 포함 (Vocaflow VRL)
     supabase
       .from('user_profiles')
-      .select('display_name, avatar_url, role, current_v_level, current_track_levels')
+      .select('display_name, avatar_url, role, current_v_level, v_level_diagnosed_at, current_track_levels')
       .eq('user_id', userId)
       .maybeSingle(),
 
@@ -263,6 +264,7 @@ async function fetchHubData(userId: string, userEmail: string | null): Promise<H
     avatar_url: string | null
     role: string
     current_v_level: number | null
+    v_level_diagnosed_at?: string | null
     current_track_levels: Record<string, number> | null
   }>(queries[0], 'user_profiles')
   const statsQ = unwrap<{ current_streak: number | null }>(queries[1], 'user_stats')
@@ -320,7 +322,7 @@ async function fetchHubData(userId: string, userEmail: string | null): Promise<H
   const vLevelRaw = profileQ.data?.current_v_level ?? null
   const vrl = {
     currentVLevel: vLevelRaw,
-    isDiagnosed: vLevelRaw !== null && vLevelRaw > 0,
+    isDiagnosed: isVLevelDiagnosed(profileQ.data),
     trackLevels: (profileQ.data?.current_track_levels ?? {}) as Record<string, number>,
     riskWordCount: reviewDueQ.count ?? 0,
   }

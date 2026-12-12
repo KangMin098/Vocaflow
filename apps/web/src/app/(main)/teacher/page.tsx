@@ -6,6 +6,7 @@
 //   새로 만들면 학습자 표면이 22 → 23 이 된다(진단 F5 는 4개 이하가 목표).
 //   역할에 따라 다른 블록을 보여주는 편이 옳다 — 교사는 "보낸 단어", 학생은 "받은 단어".
 
+import { BandDistributionCard } from '@/components/teacher/BandDistributionCard'
 import { ReceivedAssignments } from '@/components/teacher/ReceivedAssignments'
 import { SentAssignments } from '@/components/teacher/SentAssignments'
 import { TeacherClient } from '@/components/teacher/TeacherClient'
@@ -17,6 +18,7 @@ import {
   fetchMyCollectedIds,
   fetchSentAssignments,
 } from '@/lib/teacher/assignment-actions'
+import { fetchClassBandDistribution } from '@/lib/teacher/band-distribution-query'
 import { fetchMyMemberships, fetchTeacherClasses } from '@/lib/teacher/class-actions'
 
 export const metadata = {
@@ -42,6 +44,11 @@ export default async function TeacherPage() {
 
   // 학생 화면에서는 내가 보낸 것(교사 역할)까지 다시 받은 것으로 보이지 않게 거른다 —
   // 교사가 자기 학급 학생이기도 한 경우는 없지만, 여러 학급에 걸친 사람은 있을 수 있다.
+  // 4막 O — 내가 연 학급마다 구간·칸 분포(집계 RPC). 학급이 없으면 카드도 없다
+  const distributions = await Promise.all(
+    taught.classes.map(async (c) => ({ classId: c.id, className: c.name, result: await fetchClassBandDistribution(c.id) })),
+  )
+
   const sentIds = new Set(sent.rows.map((r) => r.assignment.id))
   const receivedOnly = received.assignments.filter((a) => !sentIds.has(a.id))
   // 담음 조회 실패를 「아직 안 담음」으로 그리지 않는다 — 받은 과제가 있을 때 기존 받은 과제 실패 상태로 닫는다(T-0436).
@@ -62,6 +69,8 @@ export default async function TeacherPage() {
           // 빈 목록만 보여주면 교사는 자기 클래스가 사라졌다고 읽는다.
           unavailable={taught.unavailable || joined.unavailable}
         />
+
+        <BandDistributionCard items={distributions} />
 
         <ReceivedAssignments
           assignments={receivedOnly}

@@ -11,7 +11,26 @@
 //   85–95 도전적  — 분투가 필요하나 가능.
 //   <85   어려워요 — 모르는 단어 과다 (frustration zone).
 
+import { judgeByReadableLevel, judgeReadable, readableFromV, type LexicalCoverage, type ReadableFit } from './readable-level';
+import { resolveLevel } from '@/lib/learner/v-level-diagnosed';
+
 export type IPlusOneTier = 'easy' | 'ideal' | 'challenge' | 'hard';
+
+const TIER_VIEW: Record<IPlusOneTier, { label: string; color: string }> = {
+  easy: { label: '수월해요', color: 'var(--t2)' },
+  ideal: { label: '딱 맞아요', color: 'var(--learn-known-ink)' },
+  challenge: { label: '도전적', color: 'var(--learn-review-ink)' },
+  hard: { label: '어려워요', color: 'var(--learn-error-ink)' },
+};
+
+/** 읽히는 칸 판정(readable-level) → i+1 tier. comfortable=수월 · readable=딱 맞아요 · stretch=도전 · hard=어려움. */
+export function tierOfReadableFit(fit: ReadableFit): IPlusOneTier | null {
+  if (fit === 'comfortable') return 'easy';
+  if (fit === 'readable') return 'ideal';
+  if (fit === 'stretch') return 'challenge';
+  if (fit === 'hard') return 'hard';
+  return null;
+}
 
 export interface IPlusOneFit {
   /** 학습자 V레벨 시점의 커버리지(0–100) */
@@ -42,7 +61,9 @@ const ILLUSTRATION_DISCOUNT = 7;
 
 /**
  * 학습자 V레벨 × 도서 coverage → i+1 적합도.
- * 미진단(vLevel < 1) 또는 coverage 데이터 부재 시 null (판정 표시 안 함).
+ * 미진단 또는 coverage 데이터 부재 시 null (판정 표시 안 함).
+ * 미진단 = vLevel null, 또는 `diagnosed` 를 모르는 호출부의 vLevel < 1.
+ * `diagnosed: true` 이면 V0 도 진단 결과 — 커버리지 0% 로 판정한다.
  *
  * @param illustrated 그림책(library_books.is_picture_book) 이면 임계 −7pp 완화.
  *   예: Ammachi V4 81.5% — 텍스트 기준 "어려워요"(<85) → 삽화 보정 "도전적"(≥78),
@@ -50,11 +71,13 @@ const ILLUSTRATION_DISCOUNT = 7;
  */
 export function judgeIPlusOne(
   coverage: Record<string, number> | null | undefined,
-  vLevel: number,
+  vLevel: number | null,
   illustrated = false,
+  diagnosed?: boolean,
 ): IPlusOneFit | null {
-  if (!vLevel || vLevel < 1) return null;
-  const cov = coverageAtLevel(coverage, vLevel);
+  const level = resolveLevel(vLevel, diagnosed);
+  if (level == null) return null;
+  const cov = level === 0 ? (coverage ? 0 : null) : coverageAtLevel(coverage, level);
   if (cov == null) return null;
 
   // color 는 배지의 "글자+테두리" 에 쓰인다 → 잉크 토큰(AA 통과)을 쓴다.
@@ -83,25 +106,98 @@ export interface ArticleIPlusOneFit {
   tier: IPlusOneTier;
   label: string;
   color: string;
-  /** article_v_level − effectiveUserVLevel */
+  /** 갭 — 읽히는 칸(없으면 article_v_level) − effectiveUserVLevel. 커버리지/칸 판정 경로는 tier 에 맞춰 보정된다. */
   gap: number;
   /** 판정에 쓰인 학습자 V레벨 (미진단이면 5) */
   effectiveUserVLevel: number;
 }
 
+/** 글 판정 입력 — 읽히는 칸·커버리지가 있으면 그것으로, 없을 때만 article_v_level 차이로 판정한다. */
+export interface ArticleFitSource {
+  article_v_level?: number | null;
+  readable_from_v?: number | null;
+  lexical_coverage?: LexicalCoverage;
+}
+
+const BASELINE_V = 5;
+
+function view(tier: IPlusOneTier, gap: number, effectiveUserVLevel: number): ArticleIPlusOneFit {
+  return { ...TIER_VIEW[tier], tier, gap, effectiveUserVLevel };
+}
+
+/**
+ * 글(article) i+1.
+ *  1) lexical_coverage 가 있으면 **커버리지 방식** — 학습자 칸에서 95%/98%/90% 경계(readable-level).
+ *  2) 없고 readable_from_v 가 있으면 칸 차이(judgeByReadableLevel).
+ *  3) 둘 다 없을 때만 예전 article_v_level − 학습자 V 갭(+1 딱 맞아요).
+ * 미진단(level null · 옛 호출부의 0)은 한국 학습자 baseline V5. `diagnosed: true` 이면 V0 도 진단 결과.
+ * 첫 인자는 숫자(옛 호출부)이거나 위 세 값을 가진 글 객체다.
+ */
 export function judgeArticleIPlusOne(
-  articleVLevel: number | null | undefined,
-  userVLevel: number,
+  article: number | null | undefined | ArticleFitSource,
+  userVLevel: number | null,
+  diagnosed?: boolean,
 ): ArticleIPlusOneFit | null {
-  if (articleVLevel == null) return null;
-  const effectiveUserVLevel = userVLevel && userVLevel > 0 ? userVLevel : 5;
-  const gap = articleVLevel - effectiveUserVLevel;
-  const base = { gap, effectiveUserVLevel };
+  const src: ArticleFitSource =
+    article != null && typeof article === 'object' ? article : { article_v_level: article ?? null };
+  const level = resolveLevel(userVLevel, diagnosed);
+  const eff = level ?? BASELINE_V;
+
+  const ref = src.readable_from_v ?? readableFromV(src.lexical_coverage) ?? src.article_v_level ?? null;
+  const byCoverage = src.lexical_coverage ? judgeReadable(src.lexical_coverage, eff).fit : 'unknown';
+  const fit: ReadableFit =
+    byCoverage !== 'unknown' ? byCoverage : judgeByReadableLevel(src.readable_from_v ?? null, eff);
+  const tier = tierOfReadableFit(fit);
+  if (tier) {
+    const raw = ref == null ? null : ref - eff;
+    const gap =
+      tier === 'easy' ? Math.min(0, raw ?? 0)
+      : tier === 'ideal' ? 1
+      : tier === 'challenge' ? 2
+      : Math.max(3, raw ?? 3);
+    return view(tier, gap, eff);
+  }
+
+  if (src.article_v_level == null) return null;
+  const gap = src.article_v_level - eff;
   // 책 버전과 동일 규칙 — 배지 글자이므로 잉크 토큰(AA). --t3 는 텍스트 색이 아니다.
-  if (gap <= 0) return { ...base, tier: 'easy', label: '수월해요', color: 'var(--t2)' };
-  if (gap === 1) return { ...base, tier: 'ideal', label: '딱 맞아요', color: 'var(--learn-known-ink)' };
-  if (gap === 2) return { ...base, tier: 'challenge', label: '도전적', color: 'var(--learn-review-ink)' };
-  return { ...base, tier: 'hard', label: '어려워요', color: 'var(--learn-error-ink)' };
+  if (gap <= 0) return view('easy', gap, eff);
+  if (gap === 1) return view('ideal', gap, eff);
+  if (gap === 2) return view('challenge', gap, eff);
+  return view('hard', gap, eff);
+}
+
+/** 책 판정 결과 — 읽히는 칸(readable_from_v)으로 판정하면 coverage 는 칸에서 알 수 있을 때만 채운다. */
+export interface BookFit {
+  tier: IPlusOneTier;
+  label: string;
+  color: string;
+  coverage: number | null;
+  method: 'readable' | 'coverage';
+}
+
+export interface BookFitSource {
+  readable_from_v?: number | null;
+  lexical_coverage?: LexicalCoverage;
+  is_picture_book?: boolean | null;
+}
+
+/**
+ * 책 적합도 — 읽히는 칸(readable_from_v)이 있으면 그것으로, 없을 때만 예전 커버리지 임계(85/95/98 + 삽화 보정)로.
+ * 미진단(level null · 옛 호출부의 0)은 null. `diagnosed: true` 이면 V0 도 진단 결과.
+ */
+export function judgeBookFit(book: BookFitSource, vLevel: number | null, diagnosed?: boolean): BookFit | null {
+  const level = resolveLevel(vLevel, diagnosed);
+  if (level == null) return null;
+  if (book.readable_from_v != null) {
+    const tier = tierOfReadableFit(judgeByReadableLevel(book.readable_from_v, level));
+    if (tier) {
+      const cov = book.lexical_coverage ? (level === 0 ? 0 : coverageAtLevel(book.lexical_coverage, level)) : null;
+      return { tier, ...TIER_VIEW[tier], coverage: cov, method: 'readable' };
+    }
+  }
+  const legacy = judgeIPlusOne(book.lexical_coverage, level, !!book.is_picture_book, true);
+  return legacy ? { tier: legacy.tier, label: legacy.label, color: legacy.color, coverage: legacy.coverage, method: 'coverage' } : null;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -140,10 +236,11 @@ export interface ReadableChapters {
  */
 export function countReadableChapters(
   hist: ChapterVHistogram | null | undefined,
-  userVLevel: number,
+  userVLevel: number | null,
+  diagnosed?: boolean,
 ): ReadableChapters | null {
   if (!hist || Object.keys(hist).length === 0) return null
-  const effectiveUserVLevel = userVLevel && userVLevel > 0 ? userVLevel : 5
+  const effectiveUserVLevel = resolveLevel(userVLevel, diagnosed) ?? 5
   let count = 0
   let ideal = 0
   let total = 0

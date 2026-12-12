@@ -1,0 +1,307 @@
+{
+  "reviewer": "o-review-swap-03",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T22:00:00+09:00",
+  "chunk": "03",
+  "reviews": [
+    {
+      "article_id": "69674a0d-a03d-4e1a-8ea4-025c98ecf072",
+      "content_hash": "997d7ad6b037a85fce45f58779bf2f5e12ea2866472ebcc9f8df156039de250d",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "69674a0d-a03d-4e1a-8ea4-025c98ecf072",
+      "content_hash": "997d7ad6b037a85fce45f58779bf2f5e12ea2866472ebcc9f8df156039de250d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 1문단 \"the thick wood had set\" 의미 불명확(빗물에 부은 나무면 \"had swollen\") — 고치면 좋음. 그 밖 문법 오류 없음"
+    },
+    {
+      "article_id": "6e045b03-b698-405f-8ee1-dada4c135507",
+      "content_hash": "eeb98d9aa2b76dd04cb67eb4da88ddff1018f04dea72feaab6d096fdef754639",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "빙하는 자체 무게로 해마다 조금씩 산 아래로 흐른다",
+          "source": "Glacier flow (Benn & Evans, Glaciers and Glaciation)",
+          "ok": true
+        },
+        {
+          "claim": "바닥에 끼운 돌이 암반에 같은 방향의 긴 줄(빙하 찰흔)을 낸다",
+          "source": "Glacial striations — Benn & Evans",
+          "ok": true
+        },
+        {
+          "claim": "빙하가 녹는 끝에 여러 종류 돌 더미(모레인)를 남긴다",
+          "source": "Terminal moraine — Benn & Evans",
+          "ok": true
+        },
+        {
+          "claim": "멀리서 온 거대한 돌(표석)이 다른 암반 위에 놓이며 빙하 경로·최대 도달점을 알려 준다",
+          "source": "Glacial erratics — Benn & Evans",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "6e045b03-b698-405f-8ee1-dada4c135507",
+      "content_hash": "eeb98d9aa2b76dd04cb67eb4da88ddff1018f04dea72feaab6d096fdef754639",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) \"collect dirt, small stones and broken rock, and pull it along\" 복수 목적어에 it — them 이 맞음. \"a sheet of heavy paper\" 비유는 sandpaper 가 자연스러움. 이해에는 지장 없음"
+    },
+    {
+      "article_id": "6f603ed2-6398-45dc-94c5-97a84415d51f",
+      "content_hash": "02ee5e7a181a72b8534441419367c5f13efef8ff999bf0f9ae715d926396db1d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "계산을 막대에 새김 눈금으로 기록하고 세로로 쪼개 양측이 반씩 보관(split tally)",
+          "source": "Tally stick — Encyclopaedia Britannica; Clanchy, From Memory to Written Record",
+          "ok": true
+        },
+        {
+          "claim": "두 반쪽을 맞춰 눈금 일치로 위조를 확인",
+          "source": "Clanchy, From Memory to Written Record",
+          "ok": true
+        },
+        {
+          "claim": "법정·시장(영국 재무청 포함)에서 오랫동안 신뢰됨",
+          "source": "English Exchequer tallies used until 1826 — Britannica",
+          "ok": true
+        },
+        {
+          "claim": "종이 값과 문해율이 사용 이유",
+          "source": "Clanchy (단순화이나 허용 범위)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "6f603ed2-6398-45dc-94c5-97a84415d51f",
+      "content_hash": "02ee5e7a181a72b8534441419367c5f13efef8ff999bf0f9ae715d926396db1d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "6f7ec3b5-6379-41e8-a205-f5c9f7f5b67f",
+      "content_hash": "644f333a9adc6aa93da10cb8321d28ddb12f6924d21d77c93eb1bf802a2515ff",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "6f7ec3b5-6379-41e8-a205-f5c9f7f5b67f",
+      "content_hash": "644f333a9adc6aa93da10cb8321d28ddb12f6924d21d77c93eb1bf802a2515ff",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "7235bd2a-e9d6-406b-96f7-53ae314e5cd5",
+      "content_hash": "ab8bc7aaf4f0c0daf71c3b06ea26559f902f7bbae98020aa8571e343bb43232c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인(계절 해빈 단면)",
+      "evidence": [
+        {
+          "claim": "폭풍 파도가 모래를 앞바다 사주로 옮긴다",
+          "source": "Seasonal beach profile — Komar, Beach Processes and Sedimentation",
+          "ok": true
+        },
+        {
+          "claim": "잔잔한 파도가 사주를 다시 해안으로 밀어 해빈이 회복된다",
+          "source": "Komar, Beach Processes and Sedimentation",
+          "ok": true
+        },
+        {
+          "claim": "해안선 모래는 연안 이동하는 흐름",
+          "source": "Longshore drift — standard coastal geomorphology",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "7235bd2a-e9d6-406b-96f7-53ae314e5cd5",
+      "content_hash": "ab8bc7aaf4f0c0daf71c3b06ea26559f902f7bbae98020aa8571e343bb43232c",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "2문단 \"missing shingle lying in a long sandbar\"·\"the path down to the shingle\" — 1문단은 pale sand 인데 shingle(자갈)로 바뀌어 모순. sand 로 통일해 고쳐 쓰기. \"a quarter of the shoreline was missing\"도 어색(해변 폭의 4분의 1 등으로)"
+    },
+    {
+      "article_id": "7283a3bc-8822-4106-a02e-c9c6fdcd88e4",
+      "content_hash": "9066ca422bb82301258bdc30447a26507b76b65c70935752166610975251da13",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "영화는 장소 비용 때문에 장소별로 몰아 순서와 다르게 촬영한다",
+          "source": "Shooting out of sequence — standard film production practice (e.g. Honthaner, The Complete Film Production Handbook)",
+          "ok": true
+        },
+        {
+          "claim": "편집에서 순서대로 재구성되고 관객이 생략된 시간을 채운다",
+          "source": "Bordwell & Thompson, Film Art (ellipsis)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "7283a3bc-8822-4106-a02e-c9c6fdcd88e4",
+      "content_hash": "9066ca422bb82301258bdc30447a26507b76b65c70935752166610975251da13",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 2문단 \"the spaces between them do quiet work: without the missing hours, the viewer supplies them\" 구문 어색(viewer supplies the missing hours). 첫 문장 \"The strength of the acting…\" 연결이 약함. 문법 오류는 아님"
+    },
+    {
+      "article_id": "758b3c81-2df1-4096-bf8e-c3b57f5262a7",
+      "content_hash": "ef75abc1e318f4692a602202bd55cf477b6fc35ed1f12f9c1085784bb0f1ce4b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "절차 기억(운동 기술)은 말로 보고하기 어렵고 서술 기억과 다른 뇌 체계에 저장",
+          "source": "Squire, Memory systems of the brain (2004)",
+          "ok": true
+        },
+        {
+          "claim": "기억상실 환자가 연습 기억은 부인하면서 운동 과제가 날마다 향상(H.M. 거울 그리기)",
+          "source": "Milner (1962); Corkin (1968)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "758b3c81-2df1-4096-bf8e-c3b57f5262a7",
+      "content_hash": "ef75abc1e318f4692a602202bd55cf477b6fc35ed1f12f9c1085784bb0f1ce4b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) \"ridden a bicycle in the saddle\" 중복 표현, \"their hands on the pedals disagree\" 손·페달 혼용으로 어색(환자 과제와 자전거 비유가 섞임), \"drills and a cue\" 어색. 문법 오류는 아님"
+    },
+    {
+      "article_id": "761262a2-992d-470c-b403-bc14b24a7de9",
+      "content_hash": "7554cf32edabc202802292d9109898927c9d3a0c65dba365d49dc9d722ecc4a7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인(일반 인간공학)",
+      "evidence": [
+        {
+          "claim": "의자가 높아 발이 바닥에 닿지 않으면 허벅지 뒤에 압력이 몰린다",
+          "source": "Seated posture ergonomics — Pheasant, Bodyspace",
+          "ok": true
+        },
+        {
+          "claim": "발받침이 하중을 분산한다",
+          "source": "Pheasant, Bodyspace",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "761262a2-992d-470c-b403-bc14b24a7de9",
+      "content_hash": "7554cf32edabc202802292d9109898927c9d3a0c65dba365d49dc9d722ecc4a7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) \"the lower back, which rest against the seat\" — 허리는 seat 가 아니라 backrest 에 닿음, 관계절도 다리와 허리를 함께 받아 부정확. \"loads a single knee\" 다소 어색. 이해에는 지장 없음"
+    },
+    {
+      "article_id": "765db976-1c46-4e39-a98e-5b958cb6716f",
+      "content_hash": "1c242a612a89b32aa2f3dbae0888164e88ba32704aae13ec2cc5699091e4d2f2",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "논설형 에세이 — 검증 가능한 사실 주장 없음(여백의 효과는 해석)"
+    },
+    {
+      "article_id": "765db976-1c46-4e39-a98e-5b958cb6716f",
+      "content_hash": "1c242a612a89b32aa2f3dbae0888164e88ba32704aae13ec2cc5699091e4d2f2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "77adb3c6-e0c7-494c-be64-4a97f5e1e8fd",
+      "content_hash": "8d6cf9004524dcc8eaba1731908eddc77842a8e61214234bc19ab61c45b6f09f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "건기에 푸른 식물은 얕은 지하수 지표",
+          "source": "Phreatophytes as groundwater indicators — Meinzer, USGS Water-Supply Paper 577",
+          "ok": true
+        },
+        {
+          "claim": "두 언덕 사이 낮은 땅에 물이 모인다",
+          "source": "Basic hydrogeology — Freeze & Cherry, Groundwater",
+          "ok": true
+        },
+        {
+          "claim": "샘은 투수층·불투수층 경계에서 지하수가 지표로 나오는 곳",
+          "source": "Freeze & Cherry, Groundwater",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "77adb3c6-e0c7-494c-be64-4a97f5e1e8fd",
+      "content_hash": "8d6cf9004524dcc8eaba1731908eddc77842a8e61214234bc19ab61c45b6f09f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 2문단 \"that wet ground\" 가리키는 선행 표현이 없음(water-bearing ground 등으로). 문법 오류는 아님"
+    },
+    {
+      "article_id": "784a7e38-5d7a-4587-8f22-0313ec1bcf34",
+      "content_hash": "c524efd10a7124a025e6f460b4767ea476045f711d130f091d8759c6485ce157",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "캔 재활용은 원광 생산 에너지의 일부(약 5%)만 필요",
+          "source": "Aluminum Association; IAI recycling energy data",
+          "ok": true
+        },
+        {
+          "claim": "많은 플라스틱은 선별 비용 대비 가치가 낮아 수거·재활용되지 않음",
+          "source": "OECD Global Plastics Outlook (2022)",
+          "ok": true
+        },
+        {
+          "claim": "과거 병 보증금 반환·수선 관행",
+          "source": "Strasser, Waste and Want (1999)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "784a7e38-5d7a-4587-8f22-0313ec1bcf34",
+      "content_hash": "c524efd10a7124a025e6f460b4767ea476045f711d130f091d8759c6485ce157",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "7b739e78-fcc7-4878-be1f-bee325c63169",
+      "content_hash": "604dd4300a1f7bd791441a37780c63d50b47cff7ec5a15149014ccdd0acceb74",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "7b739e78-fcc7-4878-be1f-bee325c63169",
+      "content_hash": "604dd4300a1f7bd791441a37780c63d50b47cff7ec5a15149014ccdd0acceb74",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 2문단 \"Vera watched… A drop of sweat ran down her forehead… She wiped it away\" — her/She 가 문법상 Vera 를 가리켜 Ines 와 혼동. Ines 를 명시하면 좋음"
+    }
+  ]
+}

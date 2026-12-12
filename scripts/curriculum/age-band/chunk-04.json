@@ -1,0 +1,528 @@
+{
+  "criteria": "docs/curriculum/AGE_BAND_CRITERIA.md",
+  "bands": [
+    "kids",
+    "teen",
+    "all",
+    "adult"
+  ],
+  "items": [
+    {
+      "asset": "books",
+      "id": "daac06f6-8050-4b7c-876c-b9e779ba7d48",
+      "title": "The Wonderful Wizard of Oz",
+      "author": "L. Frank Baum",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 6
+    },
+    {
+      "asset": "books",
+      "id": "dbd48718-95ee-41d6-99d6-b7a02bf019df",
+      "title": "Hyacinth Halvey",
+      "author": "Lady Gregory",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 6
+    },
+    {
+      "asset": "books",
+      "id": "ddde97fa-6653-479d-b0c7-44f6f5730444",
+      "title": "The Mill on the Floss",
+      "author": "George Eliot",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    },
+    {
+      "asset": "books",
+      "id": "deddbc74-9d2b-4293-b4bd-67e3a1920c4a",
+      "title": "The Poisoned Chocolates Case",
+      "author": "Anthony Berkeley",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "e086d401-26c7-4625-8164-f1b72bde59ba",
+      "title": "The Blue Castle",
+      "author": "L. M. Montgomery",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+      "title": "Angry Akku",
+      "author": "Vinayak Varma",
+      "status": "published",
+      "is_picture_book": true,
+      "book_v_level": 2
+    },
+    {
+      "asset": "books",
+      "id": "e361a0ba-dde7-4016-afc8-2e616f7da7a4",
+      "title": "The Golden Bowl",
+      "author": "Henry James",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "e39f9284-589f-4db7-b40f-afcb76170889",
+      "title": "English as She Is Spoke",
+      "author": "Pedro Carolino",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 6
+    },
+    {
+      "asset": "books",
+      "id": "e3a6e434-c56b-463e-9238-f7f5216d5f20",
+      "title": "Green Meadow Stories",
+      "author": "Thornton W. Burgess",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "e4886200-0a88-4863-9324-b004f98238be",
+      "title": "The Mango Tree",
+      "author": "Kanchan Bannerjee",
+      "status": "published",
+      "is_picture_book": true,
+      "book_v_level": 2
+    },
+    {
+      "asset": "books",
+      "id": "e53f5a19-c9aa-4e5c-b18e-5bc8cfefa76e",
+      "title": "The Memoirs of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "e6416198-be0d-4c33-9e28-6e2effc0610e",
+      "title": "813",
+      "author": "Maurice Leblanc",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "e6f13cae-af14-4906-b57f-47cd39fb681d",
+      "title": "Gallions Reach",
+      "author": "H. M. Tomlinson",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    },
+    {
+      "asset": "books",
+      "id": "e757ae82-afa1-48f9-83e2-f7598370d53e",
+      "title": "Black No More",
+      "author": "George Schuyler",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "e8851c50-e8cc-4294-a1a8-82f9d26d1511",
+      "title": "The Marvelous Land of Oz",
+      "author": "L. Frank Baum",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "eb4feef0-0bb3-44d9-b196-e2834430764d",
+      "title": "Who Stole Bhaiya's Smile?",
+      "author": "Sanjana Kapur",
+      "status": "published",
+      "is_picture_book": true,
+      "book_v_level": 3
+    },
+    {
+      "asset": "books",
+      "id": "ecf67ca5-42a2-4097-a154-627ef8640738",
+      "title": "Let’s have an inside day!",
+      "author": null,
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 5
+    },
+    {
+      "asset": "books",
+      "id": "ed7b654e-c023-445e-8c61-f33c9933a1a8",
+      "title": "Arrowsmith",
+      "author": "Sinclair Lewis",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    },
+    {
+      "asset": "books",
+      "id": "ee08a079-c3fe-403e-82cd-32855b6bb4f5",
+      "title": "Futility",
+      "author": "William Gerhardie",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "efd37d46-e1a8-43d3-82c3-e7334cba4abf",
+      "title": "Festus",
+      "author": "Philip James Bailey",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "f03b0c2e-55b4-4f06-8042-0817dda5080b",
+      "title": "The Railway Children",
+      "author": "E. Nesbit",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "f04be9fa-cfb3-4bc1-94ee-a89c7d29c63a",
+      "title": "Driven Back to Eden",
+      "author": "Edward Payson Roe",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "f21ebe05-92cd-4ad8-821b-a1691521bc9f",
+      "title": "Kidnapped",
+      "author": "Robert Louis Stevenson",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "f34f36d4-d4b7-4d5b-9ce5-9a749304e5c5",
+      "title": "Smoky the Cowhorse",
+      "author": "Will James",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "f4c2effc-b7df-4427-9a21-c0e69b0a61ec",
+      "title": "Tombstone",
+      "author": "Walter Noble Burns",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "f7a7d76c-5627-46dc-a1d8-8e0d149e63c2",
+      "title": "A Voice from the South",
+      "author": "Anna Julia Cooper",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "f876ceb6-a9cf-4826-98f2-86674122a3c9",
+      "title": "A Woman of Thirty",
+      "author": "Honoré de Balzac",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "f8e61712-8647-4ef6-bf59-cf25ec3d20b6",
+      "title": "Allan Quatermain",
+      "author": "H. Rider Haggard",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "fa1f3d50-44b5-4403-bf7c-23116c7a0fe3",
+      "title": "Short Fiction",
+      "author": "Edgar Allan Poe",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    },
+    {
+      "asset": "books",
+      "id": "fb1da33f-4165-4ad6-b244-aeac3ec3ac96",
+      "title": "Mrs. Dalloway",
+      "author": "Virginia Woolf",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "fb476368-7e5c-4d63-b5f5-ee92c107dbe8",
+      "title": "An Enquiry Concerning Human Understanding",
+      "author": "David Hume",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+      "title": "Hugs in the City",
+      "author": null,
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 5
+    },
+    {
+      "asset": "books",
+      "id": "fd327956-9998-45ff-91bd-66d7fd96025a",
+      "title": "The Merry Wives of Windsor",
+      "author": "William Shakespeare",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "feeb01ca-993a-4729-a8d1-de92b150f714",
+      "title": "Principia Ethica",
+      "author": "G. E. Moore",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "ffa757c8-237c-4284-9380-ea744a301f11",
+      "title": "Short Fiction",
+      "author": "Philip K. Dick",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "ffcbd107-2e56-4e11-8702-c20daf1cfe31",
+      "title": "The Survivors",
+      "author": "Tom Godwin",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "fff11297-96b0-46ad-8e4d-7c036ec12ceb",
+      "title": "Winnie-the-Pooh",
+      "author": "A. A. Milne",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 5
+    },
+    {
+      "asset": "articles",
+      "id": "002376bc-544d-4411-bb6d-d84101b1943d",
+      "title": "Luminal epithelial cells integrate variable responses to aging into stereotypical changes that underlie breast cancer susceptibility",
+      "status": "published",
+      "source": "elife",
+      "body_head": "One of the main risk factors for breast cancers is aging. But how exactly aging contributes to breast cancer is not fully understood. The mammary gland is the part of the breast that can produce milk, and is composed of two major cell types: luminal epithelial cells and myoepithelial cells. Most age-related breast cancers are thought to originate from luminal epithelial cells, but some age-related changes in myoepithelial cells may also cause cancer. These changes in breast epithelial cells vary across individuals, which may explain why some individuals are at a higher risk for breast cancer than others. Studying age-related changes in luminal and myoepithelial cells may help scientists pinpoint what causes age-related breast cancers. It may also help scientists to identify those at high risk for breast cancer, or develop alternative treatments. It could also help prevent breast cancers from occuring, getting worse or coming back. Studying age-related changes in gene expression in these two types of breast epithelial cells is the first step. Sayaman et al. showed that aging leads to widespread changes in the genes expressed by luminal and myoepithelial cells. The researchers compared luminal and myoepithelial cells from breast tissue samples taken from postmenopausal women older than 55 years and premenopausal women younger than 30 years. Their experiments and analyses revealed that age-related gene expression changes reduced the cells' ability to maintain their identity and "
+    },
+    {
+      "asset": "articles",
+      "id": "0027e4e2-f686-473a-a410-d274b4a66137",
+      "title": "DNA rewrites when Neanderthals bred with modern humans",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "A new analysis of DNA from ancient modern humans (Homo sapiens) in Europe and Asia has determined, more precisely than ever, the time period during which Neanderthals interbred with modern humans. The findings show the interbreeding started about 50,500 years ago and lasted about 7,000 years—until Neanderthals began to disappear. That interbreeding left Eurasians with many genes inherited from our Neanderthal ancestors, which in total make up between 1% and 2% of our genomes today. A more precise timeline for modern human interactions with Neanderthals can help scientists understand when humans emigrated out of Africa and peopled the globe, while understanding the DNA that Neanderthals shared with our ancestors provides information on the role Neanderthal genes play in human health. The genome-based estimate is consistent with archeological evidence that modern humans and Neanderthals lived side-by-side in Eurasia for between 6,000 and 7,000 years. The analysis, which involved present-day human genomes as well as 58 ancient genomes sequenced from DNA found in modern human bones from around Eurasia, found an average date for Neanderthal-Homo sapiens interbreeding of about 47,000 years ago. Previous estimates for the time of interbreeding ranged from 54,000 to 41,000 years ago. The new dates also imply that the initial migration of modern humans from Africa into Eurasia was basically over 43,500 years ago. “The timing is really important because it has direct implications on ou"
+    },
+    {
+      "asset": "articles",
+      "id": "002c3f5c-ca9f-448f-9228-1155623210a5",
+      "title": "USGS prepares for Hurricane Ian",
+      "status": "published",
+      "source": "usgs",
+      "body_head": "In addition, the USGS has set up the tools that first responders and citizens can use to track the impacts of the storm as it comes ashore. These tools will be updated with more information as it becomes available. Coastal Impacts—What will happen to the shoreline? The leading edge where impacts will be first felt is the shoreline. The National Hurricane Center is currently forecasting that Ian will make landfall as a hurricane along the west coast of Florida, bringing with it life-threatening storm surge. This surge, along with the normal tidal cycle, raises water levels higher on the beach, allowing storm waves to pound protective sand dunes. The combination of surge, tides and waves can result in significant erosion, and may even overtop coastal dunes and inundate areas inland. Storm surge is among the most dangerous natural hazards unleashed by hurricanes and tropical storms and experts are predicting some areas in Ian’s path could get life threatening flooding. Surge can destroy homes and businesses; wipe out roads, bridges, water and sewer systems; and profoundly alter coastal landscapes. To monitor potential storm surge, tide and waves from Ian, crews from the USGS Caribbean Florida Water Science Center and USGS South Atlantic Water Science Center are deploying more than 150 sensors in Florida and along the Georgia coast. These sensors provide essential water level and wave data that local, state and federal officials can use to inform decisions that help protect lives"
+    },
+    {
+      "asset": "articles",
+      "id": "005e7365-77a5-4b69-ab30-89d8ed08fe7f",
+      "title": "Discrimination drives smoking habits and boosts heart disease risks",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "Everyday discrimination can influence unhealthy coping behaviors such as smoking, thereby increasing the risk of heart disease, according to a new study. However, the impact differs depending on one’s identity, with Hispanic women experiencing the greatest risk for heart disease as a result of discrimination. “Experiences of discrimination are framed by individual cultural realities and contexts,” says Stephanie Cook, assistant professor of biostatistics and social and behavioral sciences at the New York University School of Global Public Health and the study’s lead author. “Discrimination at the intersection of multiple marginalized identities may be particularly damaging to health.” Heart disease is the leading cause of death in the US, but some people are at greater risk based on their race, ethnicity, or sex. These disparities can be explained, in part, by social determinants of health—the environmental conditions in which we live that influence our health, from income and education to air pollution and access to healthy foods. Discrimination is another social determinant of health, and research shows that stress caused by this unjust treatment can worsen heart health. This may be because discrimination changes how our physiological stress systems function, which can cause inflammation and lead to the thickening of arteries. Studies also show that being discriminated against can lead to unhealthy coping behaviors, including smoking, a well-known risk factor for heart dise"
+    },
+    {
+      "asset": "articles",
+      "id": "0074a830-e953-41aa-a88f-208e26d15432",
+      "title": "What you should know about 'breakthrough' HIV drug",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "A “significant breakthrough” in HIV prevention could be on the horizon, according to the World Health Organization. Results of an interim analysis from a Phase 3 clinical trial sponsored by Gilead Sciences, Inc., showed that lenacapavir, a twice-yearly injectable drug, is a highly promising tool for thwarting new HIV infections. Here, Onyema Ogbuagu, associate professor of medicine (AIDS) and of pharmacology at Yale School of Medicine and the study’s principal investigator, about the trial, named PURPOSE 2, and the future of lenacapavir: Q What is lenacapavir and how does it work to prevent HIV? A Lenacapavir is a first-in-class HIV drug, which means that it has a mechanism of action that has not previously been utilized for HIV treatments. It inhibits what we call the HIV capsid, a conical structure that houses both the genetic material of HIV and the proteins that [the virus] uses to make copies of itself. By interfering with the capsid, the drug prevents HIV from replicating itself into host cells. Even if the virus evades this process, lenacapavir also prevents HIV from forming mature virions [virus particles] that propagate the infection. So, it actually has multiple mechanisms of action, and that’s why we investigated it not just for HIV prevention, but also for HIV treatment. It is currently approved for HIV treatment for people who have limited treatment options and multi-drug-resistant infections. Q What are the current options for HIV prevention? What added benefits"
+    },
+    {
+      "asset": "articles",
+      "id": "00cb71fc-c0d2-4a73-9e22-bb16cde980b7",
+      "title": "USGS Brown Treesnake Research Continues at Guam National Wildlife Refuge",
+      "status": "published",
+      "source": "usgs",
+      "body_head": "“The USGS has a long history of collaborating with the Department of Defense in support of U.S. facilities and force readiness in the INDOPACOM Area of Responsibility. One of our signature efforts ongoing today is a collaboration with DOD, the U.S. Fish and Wildlife Service, and the local government in minimizing the impacts of the invasive Brown Treesnakes (BTS) and improving BTS controls on military lands on Guam,” said Jim Reilly, director of the USGS. USGS scientists and staff associated with the Brown Treesnake Project are co-located at the Guam National Wildlife Refuge at the northern end of Guam in the western Pacific Ocean. Project staff are developing and testing control tools for invasive Brown Treesnakes, as well as understanding their impacts on Guam's ecosystems. Project staff also lead the multi-agency Brown Treesnake Rapid Response Team, which responds to invasive snake sightings throughout the Pacific and trains personnel from cooperating agencies to increase the capacity of the team. Major partners of the USGS Brown Treesnake Project include DOI Office of Insular Affairs, USDA-APHIS Wildlife Services, Department of Defense, the U.S. Fish and Wildlife Service, and State and Island governments. Accidentally introduced to Guam during or soon after World War II, the Brown Treesnake was a major contributor to the loss of nine of 11 native forest birds and several native lizard and bat species on the island. Some of these lost species are present in captivity or on"
+    },
+    {
+      "asset": "articles",
+      "id": "010b0f22-ac22-4a64-8db9-dbaa7b3b9bfe",
+      "title": "Alaska Earthquake Rattles Florida’s Groundwater Plumbing",
+      "status": "published",
+      "source": "usgs",
+      "body_head": "More than 3,500 miles from the Kodiak Earthquake’s epicenter, water levels at the USGS groundwater well near Madison, Florida, spiked by about two inches, while levels at the USGS groundwater well near Fort Lauderdale, Florida, dropped by an inch and a half. Both recovered to their previous levels within an hour. Hydrogeologic responses to earthquakes have been known for decades, and have occurred both close to, and thousands of miles from earthquake epicenters. Water wells have become turbid, dry or begun flowing, discharge of springs and ground water to streams has increased and new springs have formed, and well and surface-water quality have become degraded as a result of earthquakes. This is not even the first time a major Alaska earthquake caused groundwater effects far from its original epicenter. Water-level fluctuations caused by the 1964 magnitude 8.5 Alaska earthquake were recorded in 716 wells in the United States; the earthquake also was registered on water-level recorders in many other countries. What Happens? One common type of observed ground-water response is an instantaneous water-level offset, or step, which may be either an increase or a decrease and may occur near or far from the epicenter. Recovery to the pre-earthquake water level can be so rapid that no change will be detected if the water level is measured infrequently, or it may take as long as days or months. The other common type of ground-water response is a water-level oscillation, which may occur"
+    },
+    {
+      "asset": "articles",
+      "id": "012a2e12-dc86-4778-a3a8-cc757176eaf8",
+      "title": "Is BMI a bogus measure of health?",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "It may be time to leave BMI in the past, a new commentary argues. For years, BMI—body mass index—has been the go-to tool for plotting our weight into categories: underweight, normal, overweight, or obese. BMI is a number that comes from a formula based on your weight and height. If your number is 25 or higher, you fall into the overweight or obese category. So, does that mean that a BMI over 25 is unhealthy? It’s complicated, says University of Rochester Medicine family medicine physician Holly Russell in her new commentary. Many of us cling to the belief that a thin body is a healthy body, but recent evidence suggests that’s not necessarily true. For example, new research has shown that some people in the “overweight” BMI category have a lower risk of death from heart-related causes than those with a “normal” BMI. Studies have also shown that BMI can mislabel a person’s health when compared to objective measures, like results from tests for cholesterol and blood-sugar levels. “Despite assumptions we’ve come to accept as facts, the evidence linking weight and health is inconsistent,” Russell says. “And using a weight-based tool like BMI to draw conclusions about a person’s health adds to the confusion.” When you consider the odd, Victorian-era beginnings of the modern-day BMI calculator, you’ll understand why. The Myth of the Math Here’s a fact that may surprise you: When it was developed in the 19th century, the BMI formula was never intended as a measurement of health—espec"
+    },
+    {
+      "asset": "articles",
+      "id": "0135c953-bb40-4a77-ab8c-bed594043670",
+      "title": "NOAA leaders, experts and climate science take the world stage at COP28 UN Climate Summit",
+      "status": "published",
+      "source": "noaa",
+      "body_head": "NOAA leadership and climate experts are honored to be part of the U.S. delegation to the 28th United Nations Conference of the Parties (COP28) being held in Dubai, United Arab Emirates (UAE), from November 30 through December 12. Annual U.N. COP climate summits bring nations together to discuss the intersection of climate science and international policymaking — principally, what actions should be taken to reduce harmful human-driven emissions of carbon dioxide and other heat-trapping gases that are accelerating Earth’s warming and causing severe consequences for human lives and livelihoods. In a year of extreme weather events driven by climate change, the ocean will take center stage at COP28. This year’s conference will build on the momentum of previous gatherings to focus on implementing climate commitments from around the world. This work will require not only implementing the commitments and goals countries have already made but also enhancing those that may be insufficient to avoid the worst impacts of climate change. NOAA experts are on the ground in Dubai as part of the U.S. delegation to highlight how the agency’s actionable climate data, information and services empower people to make informed decisions in the face of a growing climate crisis. Top 3 takeaways from COP28 The 28th Conference of the Parties (COP28) has come to a dramatic end, with representatives from nearly 200 countries achieving a groundbreaking climate agreement: a commitment to transition away fro"
+    },
+    {
+      "asset": "articles",
+      "id": "013ec629-55db-4813-b35a-bdcdb66ae3ab",
+      "title": "How plants push roots through hard soil",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "Researchers have discovered how plant roots penetrate compacted soil by deploying a well-known engineering principle. The finding could have major implications for future crop development at a time when pressure on agricultural land is increasing. Across the globe, soil compaction is becoming an ever more serious challenge. Heavy vehicles and machinery in modern agriculture compress the soil to such an extent that crops struggle to grow. In many regions, the problem is aggravated by drought linked to climate change. But plants may in fact be able to solve part of the problem themselves—with a little help from us. It is already known that when soil becomes dense and difficult to penetrate, plants can respond by thickening their roots. Until now, however, it has remained unclear how they manage this, beyond the fact that the plant hormone ethylene plays a key role. Researchers have now pieced together the mechanism. Their results appear in the journal Nature. “Because we now understand how plants ‘tune’ their roots when they encounter compacted soil, we may prime them to do it more effectively,” says Staffan Persson, professor at the University of Copenhagen and senior author of the study. “In other words, the root changes its structure in line with a basic engineering principle: the larger a pipe’s diameter and the stronger its outer wall, the better it can resist buckling when pushed into a compact material,” explains Bipin Pandey, senior author and associate professor at the"
+    },
+    {
+      "asset": "articles",
+      "id": "015caee3-9598-42a4-a122-8c28e3c9e166",
+      "title": "Trees don't benefit health for everyone",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "The biological benefits of nature are not the same for all populations, according to a new study. Being around trees is proven to enhance health, from lowering stress to increasing longevity. “The prevailing thought among urban planners and health professionals has been that if we plant trees, everyone’s health will get better,” says Amber Pearson, professor in the public health department in the Michigan State University College of Human Medicine. “Our study found that the benefits of trees aren’t equally experienced.” Published in the Lancet Regional Health–Americas, the study examined the relationship between residential tree canopy and allostatic load—the cumulative “wear and tear” on the body caused by chronic stress. Using Centers for Disease Control and Prevention data related to 40,307 adults matched with satellite maps of tree cover, Pearson’s team analyzed data for every census block in the country. And they found that while higher tree canopy is generally associated with lower allostatic load, that was not the case for the most vulnerable groups. “Surprisingly, there is an association between trees and better health for those who have a higher income and education and are employed, but there is no association for less-advantaged people,” Pearson says. “The findings were consistent for non-Hispanic white and Hispanic subpopulations, but not for non-Hispanic Black participants.” The study notes that 24% of non-Hispanic Black participants lived in high-canopy neighbor"
+    },
+    {
+      "asset": "articles",
+      "id": "017dc0e5-6fe2-4855-9745-4a1fdb2d30d0",
+      "title": "Laser blasts could solve the world's plastic problem",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "Researchers have developed a way to blast the molecules in plastics and other materials with a laser to break them down into their smallest parts for future reuse. The method involves laying these materials on top of two-dimensional materials called transition metal dichalcogenides and then lighting them up. The discovery has the potential to improve how we dispose of plastics that are nearly impossible to break down with today’s technologies. “By harnessing these unique reactions, we can explore new pathways for transforming environmental pollutants into valuable, reusable chemicals, contributing to the development of a more sustainable and circular economy,” says Yuebing Zheng, professor in the Cockrell School of Engineering’s Walker mechanical engineering department at the University of Texas at Austin and one of the project’s leaders. “This discovery has significant implications for addressing environmental challenges and advancing the field of green chemistry.” Plastic pollution has become a global environmental crisis, with millions of tons of plastic waste accumulating in landfills and oceans each year. Conventional methods of plastic degradation are often energy-intensive, environmentally harmful, and ineffective. The researchers envision using this new discovery to develop efficient plastic recycling technologies to reduce pollution. The researchers used low-power light to break the chemical bonding of the plastics and create new chemical bonds that turned the materi"
+    },
+    {
+      "asset": "articles",
+      "id": "0204c477-2521-4b1a-889e-a1364434f1b7",
+      "title": "These 5 countries have the highest narcissism levels",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "A recent study found that narcissism is a universal trait with consistent patterns across cultures. If you watch TV, read popular books, or even study research articles, you may walk away believing narcissism is a uniquely United States-based characteristic, whether most common in American young adults, professionals in law, business, or entertainment, or politicians. Interestingly, the new findings indicate the US is not even in the top five countries with the highest levels of narcissism—and that rates are higher among young adults and men. Narcissism, which is a psychological trait that involves excessively high self-esteem but relatively low empathy, also involves an excessive positive focus on the self and a low regard for others. The study, published in Self and Identity, included over 45,000 people from 53 countries who provided survey data on how narcissistic they were. This data set used one of the largest and most culturally diverse data collections on psychological characteristics available. The researchers examined how age, gender, and perceived status differences in narcissism manifested across countries, including examining the roles of individualism/collectivism values and each country’s gross domestic product, or GDP. The study found that the five countries with the highest overall narcissism scores didn’t include the United States—which came in at 16 on the list. Rather, the top five countries were Germany, Iraq, China, Nepal, and South Korea, with the five c"
+    },
+    {
+      "asset": "articles",
+      "id": "026e7019-cc35-4fe3-87d4-85c8812ce51f",
+      "title": "From Earth to Sky: How Minerals Create the Dazzling Colors of Independence Day Fireworks",
+      "status": "published",
+      "source": "usgs",
+      "body_head": "From the deep blues of copper to the brilliant greens of barium, these natural elements are responsible for the dazzling palette that defines holiday celebrations. But their impact doesn’t end in the night sky -- many of the same minerals behind these radiant displays also play essential roles in everyday life, powering industries, infrastructure, and technologies across the country. The U.S. Geological Survey plays a key role in our country by examining geological structures, assessing mineral resources, and providing data on the location, quantity and quality of minerals. Explore how the science behind these minerals shapes both the fireworks that light up the night and the technologies and materials we rely on year-round. A Sky of Many Colors - A Nation of Many Minerals Discover Where the Minerals Lighting Up the Sky this 4th of July are Produced in the U.S. Barium: The Green Enigma Barium is the mineral responsible for the vivid green glow in fireworks, sourced from barite mined in Nevada. Beyond its visual impact, barium plays an essential role in the oil and gas sector. In drilling operations, barite helps control well pressure, stabilize the wellbore and transport cuttings to the surface. It is also used in ceramics, glass production and as a filler in various industrial applications. Thanks to its unique properties, barite also enhances corrosion‑resistant coatings for vehicles and equipment. Zinc: The Smoky Trailblazer Zinc creates the billowing smoke effects that ac"
+    },
+    {
+      "asset": "articles",
+      "id": "02c19746-e359-4d11-8216-8f16bc09efa2",
+      "title": "Ma Vesta Smith: why this unsung activist matters 50 years after the Soweto uprising",
+      "status": "published",
+      "source": "the_conversation",
+      "body_head": "While many men are remembered as heroes of political struggles, women seldom get enough attention. Vesta Smith is a good example. She fought for South Africa’s liberation from white minority rule, called apartheid. Historian Maria Suriano has written a biography of this activist. With the 50th anniversary of the momentous 1976 Soweto youth uprising in mind, we asked her to tell us about the woman affectionately known as Ma Vesta. Why is Vesta Smith important? Vesta Smith was a community activist who dedicated her life to the anti-apartheid struggle, social justice, non-racialism and gender equality. She participated in key events in South Africa’s history, attending the Congress of the People in 1955, where the Freedom Charter was adopted, and the historic 1956 Women’s March. Two decades later, during the Soweto uprising, Ma Vesta became a trusted mentor to younger militants. Her political work happened largely outside formal politics. It was grounded in building non-racial and inter-generational networks of care and solidarity. She hid students in her home while they were on the run from the security police and supported the families of political prisoners. She paid the price with four months in prison. Read more: What is apartheid? New book for young readers explains South Africa’s racist system Ma Vesta’s story contributes to efforts to uncover the radical ideas, practices and key figures behind the students’ protests. These helped pave the way for South Africa’s democrati"
+    },
+    {
+      "asset": "articles",
+      "id": "030e4b3c-55f8-4090-a3da-0f2d4d5875a0",
+      "title": "Alpha male baboon stress comes from a surprising source",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "There’s a downside to being a strong and powerful alpha stud—at least if you’re a baboon, researchers report. Studies show that despite their high rank, the number 1 males in baboon society are also some of the most stressed out, as measured by their high levels of glucocorticoids, the hormones involved in the “fight-or-flight” response. But the leaders’ stress burden comes from a surprising source. New research reveals it’s not the time they spend fighting with other males that raises their stress hormone levels. Instead, it’s the effort they put into their mates. That’s according to a new study of wild baboons in Kenya led by Duke University professor Susan Alberts with Catherine Markham at Stony Brook University, as well as senior research scientist Laurence Gesquiere of Duke. As anyone who has climbed the career ladder knows, leaders can face many sources of stress. Office politics. Tough decisions. The constant pressure to perform. Alpha male baboons may not have deadlines to meet, but it doesn’t mean their lives are stress-free, the researchers say. To reach the top spot and stay there, male baboons must rely on their strength and battle skills to jockey for position and earn their place. The dominant male in a group also jealously guards his right to mate, closely monitoring females during their fertile periods and following them around for days at a time to make sure he is the one who fathers any offspring. Since 1971, researchers have monitored individual wild baboon"
+    },
+    {
+      "asset": "articles",
+      "id": "03123aee-526f-4a3a-be9f-b39fec4b0adc",
+      "title": "Sourdough starters shed light on microscopic life",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "New research demonstrates a simple way to predict how microbial species will live together, providing insights that could inform baking, food safety, and human health. The researchers at Tufts University are using the bubbling mixtures of flour and water known as sourdough starters to explore what shapes life at the microscopic level. Their findings appear in Ecology. A major question in ecology is if it’s possible to predict which microbial species will thrive together based on how pairs of species interact, or if more complex group effects are needed to explain the patterns of coexistence of species seen in nature. Some ecologists are skeptical of using “pairwise interactions” to predict real microbial communities because of previous studies, which often featured artificial combinations of species or lab conditions unlike their natural habitats. By studying microbes isolated from real sourdough cultures, the Tufts team showed that a simple pair-based model could reliably forecast how up to nine species of microbes will interact. The same model may help explain how microbial communities behave in food facilities, farms, hospitals, and even our own bodies. Realistic models could help scientists anticipate which species will persist and which will disappear—and foretell dangerous events such as foodborne illness outbreaks or the emergence of antibiotic-resistant bacteria. Sourdough starters work by cultivating wild yeasts and lactic acid bacteria that are already present in fl"
+    },
+    {
+      "asset": "articles",
+      "id": "035b1c37-6ede-4bf6-88bb-ef583aaf6994",
+      "title": "EarthView–Argentina Flooding Has Major Impact on Soybean Production",
+      "status": "published",
+      "source": "usgs",
+      "body_head": "EarthViews is a continuing series in which we share a USGS Image of the Week featuring the USGS/NASA Landsat program. From the artistry of Earth imagery to natural and human-caused land change over time, check back every Friday to finish your week with a visual flourish! The EarthView: Argentina Flooding Has Major Impact on Soybean Production Description: Heavy rains in late December 2016 and early January 2017 are affecting soybean production in Argentina’s bread-basket provinces while impacting soy prices worldwide. Landsat 8’s Operational Land Imager is a valuable tool for confirming weather’s impact on crop production. While rainfall is common in northeastern Argentina from December through February each year, the flooding of soybean fields in that area is dramatic in the January 2017 Landsat image, compared to a similar period in January 2015, when no such inundation covers the landscape. The flooding in the world’s third largest soybean-exporting country caused soybean and soymeal prices to hit six-month highs in mid-January on the Chicago Board of Trade, commodity analysts said. Argentina’s Rosario Grains Exchange has reported that almost 4 million acres of soybeans in that country were damaged by this recent flooding. This image shows a portion of that inundation. As the longest-running satellite system covering the Earth, Landsat is vital to national and international food production. The Landsat imagery not only helps verify crop damage, as it did in this case, but "
+    },
+    {
+      "asset": "articles",
+      "id": "036b55c6-ed63-48f6-84ce-a3a8255fe9c7",
+      "title": "PUFA stabilizes a conductive state of the selectivity filter in IKs channels",
+      "status": "published",
+      "source": "elife",
+      "body_head": "Travelling through the heart are waves of electrical activity that cause muscle cells to contract and pump blood around the body. The waves are generated by charged ions which flow via tiny channels in and out of the muscle cells. This electrical activity spreads quickly from one cell to the next to make sure all the muscle cells contract at the right time. When these ion channels are compromised, this can lead to heart problems such as long QT syndrome (LQTS). In patients with LQTS, electrical activity in the heart does not follow the typical rhythm, which can result in an irregular heartbeat and lead to cardiac arrest. The most common cause of LQTS is mutations in the channel KCNQ1, which allows potassium ions to flow out of heart muscle cells. This outflux of potassium restores the electrical charge inside the cell so that it is ready to receive another electrical wave and contract at the right time. Current treatments for LQTS do not target KCNQ1 channels directly and have side effects. An alternative approach could be to use a group of molecules called polyunsaturated fatty acids (or PUFAs for short) which increase the flow of ions that pass through KCNQ1. However, it is not fully understood how PUFAs achieve this. Previous research showed that PUFAs activate KCNQ1 via two independent sites: one at the voltage sensor which decides whether the channel is open or closed (Site I), and another at the pore domain ions pass through (Site II). While it is well understood how PU"
+    },
+    {
+      "asset": "articles",
+      "id": "0379c4ac-2b50-4d16-b6df-586a55a28566",
+      "title": "Childfree people are more common in some states than others",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "Researchers have found that childfree people are more common in some states than others. “We’ve known that childfree adults were a large and growing group in the United States, but not whether they were concentrated in certain places,” says Zachary Neal, professor of psychology at Michigan State University and coauthor of the study. “These new data show that there’s a lot of variation. One in five are childfree in California and Michigan, but only one in ten are childfree in Louisiana and the Dakotas.” The study in PLOS One used data from the Civic Health and Institutions Project, or CHIP. It focused on surveys from a nationally representative sample of over 20,000 adults covering all 50 US states in 2024. The surveys made it possible to distinguish childfree people from people who plan to have kids in the future or who couldn’t have kids. The study, which is the first to examine the percent of childfree people in each US state, found that although being childfree was more common in states with higher costs of living, individual demographic characteristics were more strongly associated with being childfree. “A state’s cost of living and protection of reproductive rights are related to how many of its residents are childfree,” says Jennifer Watling Neal, professor of psychology at MSU and coauthor of the study. “But those state factors matter much less than individual characteristics like marital status and age.” Some US states, including California and Michigan, have been exp"
+    },
+    {
+      "asset": "articles",
+      "id": "037a8961-f82a-43de-8b93-072c5775b44c",
+      "title": "Team cracks avocado farming origins",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "Avocado farming’s ancient origins hold lessons for a changing climate, researchers report. Lauded for its health benefits and adored as a topping for toast, the humble avocado is a certified A-lister of the produce world. It’s also a powerful economic engine: avocado farming today is a multibillion-dollar industry with global significance. Yet the backstory of this celebrated superfood has been murky. Until now. New research from anthropologists Amber VanDerwarker and Doug Kennett of the University of California, Santa Barbara elucidates the history of avocado domestication, highlighting a prominent tree crop of major economic importance. Their paper appears in the Proceedings of the National Academy of Sciences. “Our work shows that indigenous farmers selected bigger and thicker-skinned avocados through time that made these nutritious fruits more productive and easier to transport,” says Kennett, who specializes in environmental archaeology and human behavioral ecology. “These intentionally selected characteristics promoted their widespread use in Central and South America that set the stage for their global economic importance today.” The researchers’ results show that people in Central America were already tending wild avocados as much as 11,000 years ago and, adds Kennett, that people were intentionally selecting for larger and more robust avocados by 7,500 years ago. “Plant cultivation and domestication underpins the formation of agricultural systems, the global expansio"
+    },
+    {
+      "asset": "articles",
+      "id": "037b263b-6049-4226-bb35-b3bd4e973a83",
+      "title": "Magnitude 6.5 Earthquake Felt in Central Idaho",
+      "status": "published",
+      "source": "usgs",
+      "body_head": "During evening rush hour, at roughly 5:52 p.m. local time, a large earthquake struck about 72 miles northeast of Boise. Perceived shaking for the quake was very strong. The event was widely felt, with close to 16,000 \"Did You Feel It?\" reports thus far submitted, but likely to have low impact. The USGS is coordinating its response with the Idaho Geological Survey. Aftershock Forecast [last updated April 1] According to our forecast, over the next week there is a < 1% chance of one or more aftershocks larger than magnitude 6.5. It is likely there will be smaller earthquakes over the next week, as well, with 5 to 53 magnitude 3 or higher aftershocks. Magnitude 3 and above are large enough to be felt near the epicenter. The number of aftershocks will drop off over time, but a large aftershock can increase the numbers again, temporarily. Seismic Setting The earthquake occurred as the result of strike slip faulting within the shallow crust of the North America plate. The earthquake occurred in the western part of the Centennial Tectonic Belt, an area north of the Snake River Plain that is undergoing southwest-northeast extension. Historic seismicity in the immediate vicinity of the March 31 earthquake is sparse; no earthquakes of M5+ have occurred within 50 km of this event over the past 50 years, and the most notable historic seismicity in the region occurred about 100 km to the east on the Lost River fault zone. This was the site of the 1983 M6.9 Borah Peak earthquake (October 2"
+    },
+    {
+      "asset": "articles",
+      "id": "038574ad-4c9d-4fe3-b790-5a22f6895815",
+      "title": "Patch could allow you to test for skin cancer at home",
+      "status": "published",
+      "source": "futurity",
+      "body_head": "Melanoma testing could one day be done at home with a skin patch and test strip with two lines, similar to COVID-19 home tests, according to researchers. The new silicone patch with star-shaped microneedles, called the ExoPatch, distinguished melanoma from healthy skin in mice. The patch and test move toward rapid at-home melanoma testing, helping patients catch the most aggressive form of skin cancer early without a biopsy or blood draw. “The star-shaped needles make puncture easier and less painful, but they are so small that they only go through the top-most layer of the skin, the epidermis, and do not draw blood,” says Sunitha Nagrath, a professor of chemical engineering at the University of Michigan and co-corresponding author of the study in Biosensors and Bioelectronics. The ExoPatch microneedles, at just 0.6 mm long with a width of less than 100 nanometers (0.0001 mm) at the tip, are coated with a gel that picks up exosomes—tiny packages released by cells—from the interstitial fluid that fills the spaces between cells in the epidermis. Once thought to be trash ejected from cells for cleanup, exosomes actually contain DNA and RNA fragments that cells use to communicate with each other. Cancer cell exosomes can help tumors spread by preparing tissues to accept tumor cells before arrival, and detecting them can catch cancer earlier than past methods. The gel that coats the ExoPatch contains a protein called Annexin V that attracts and sticks exosomes to the microneedles’"
+    }
+  ]
+}

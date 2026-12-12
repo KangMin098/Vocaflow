@@ -1,0 +1,165 @@
+{
+  "bookId": "2107060d-a01c-457d-8da1-69b2cafc202f",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "c01c01a1f5da8cef90c13d4c4c21e03be64e0ec38545072b2f7a4672bddd961f",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 6576,
+          "alt": "맑은 아침의 다른 도쿄 옥상에서 흰 실험복의 데이비드와 보라색 재킷을 입은 삼색 고양이 프림로즈가 만난다.",
+          "imagePosition": "center",
+          "clue": "The cloudy sky had gone clear blue.",
+          "imageBase": "/reading-illustrations/scp-6001/scene-01-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "8c72eac962514f524eb00a1c87b29eec1ba32992ca6eeda1127dcfa07a035ecb",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 2,
+          "start": 0,
+          "end": 12698,
+          "alt": "파리 카페의 두 인물이 푸른 홀로그램 메뉴를 살펴보며 식사하고, 뒤에는 공용 이동 의자와 안드로이드 순례자들이 보인다.",
+          "imagePosition": "center",
+          "clue": "She tapped the table with her paw.",
+          "imageBase": "/reading-illustrations/scp-6001/scene-02-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "40f9dab00e8591d934de6f81b08b493436f9c30c7bd4676ae67e96158b7fafab",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 3,
+          "start": 0,
+          "end": 4076,
+          "alt": "센트럴파크에서 개가 사람에게 공을 돌려주고, 거대한 음악가와 인형을 데리고 노는 가족이 유리 나무형 주거 시설 사이에 함께 머문다.",
+          "imagePosition": "center",
+          "clue": "I watched the dog throw it right back.",
+          "imageBase": "/reading-illustrations/scp-6001/scene-03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "d081e5a1ec6487a47008e7a139984e366bfdfdf7147ceda32b53d24ae6e2c491",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 4,
+          "start": 0,
+          "end": 5002,
+          "alt": "관객들이 유리 천장 아래에서 몸을 뒤로 굽힌 매끈한 조각과 그 위로 피어난 가느다란 금속 가지를 감상한다.",
+          "imagePosition": "center",
+          "clue": "Its arms were held slouched, yet a thousand hair-thin bands of metal curled and blossomed upwards.",
+          "imageBase": "/reading-illustrations/scp-6001/scene-04-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "1447d67c758d6b212ac1ca1667e2ba2e5b5a971c760c88651c62e7e400f83b9b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 5,
+          "start": 0,
+          "end": 6223,
+          "alt": "호주 포인트 제로의 두꺼운 유리 돔 안에서 두 방문객이 여덟 다리와 여러 검은 눈을 지닌 거대한 이모티곤을 바라본다.",
+          "imagePosition": "center",
+          "clue": "All eight of its legs thundered in the ground as it moved.",
+          "imageBase": "/reading-illustrations/scp-6001/scene-05-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "6380b870ec607990b513ba689fc7b4c2950ae2787968a6384f5515964278a4b1",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 6,
+          "start": 0,
+          "end": 7549,
+          "alt": "내슈빌 기술 박물관의 지하에서 데이비드와 프림로즈가 녹슨 대포와 코일이 결합된 옛 무기를 바라본다.",
+          "imagePosition": "center",
+          "clue": "In that dimly lit room sat a large, rusting apparatus; a mix halfway between a howitzer and a Tesla coil.",
+          "imageBase": "/reading-illustrations/scp-6001/scene-06-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "560f6d5d8b6df11247a7215b71821575c446bd572ad371e2c987abdb3cc31252",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 7,
+          "start": 0,
+          "end": 5246,
+          "alt": "페루 해안 전망대에서 두 인물이 바다 아래 빛나는 유리 돔 도시를 바라본다. 하늘에는 깃털 구름 위의 각진 상아빛 도시가 떠 있어 해저의 둥근 도시와 대비된다.",
+          "imagePosition": "center",
+          "clue": "There was a city down there.",
+          "imageBase": "/reading-illustrations/scp-6001/scene-07-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "868077e855d81d88cf66bc72f4bb10e7349c8bca6bec8fbb83e7658a15c748a9",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 8,
+          "start": 0,
+          "end": 8519,
+          "alt": "오사카의 좁은 라멘 가게에서 얼굴 없는 공중의 요리사가 꼬리 끝으로 면을 만들고 데이비드와 프림로즈가 식사한다.",
+          "imagePosition": "center",
+          "clue": "Its tail ended with a wide, sharp spade that was caked with flour and noodle bits.",
+          "imageBase": "/reading-illustrations/scp-6001/scene-08-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "0e76acaf124c080cbed721984f55cd5f239caf8d6a007b4cc1385041bb21d266",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 9,
+          "start": 0,
+          "end": 11151,
+          "alt": "밤의 떡갈나무 아래에 데이비드와 프림로즈가 마주 앉아 그녀가 잃은 친구에 대해 이야기한다.",
+          "imagePosition": "center",
+          "clue": "There was a large oak tree on that hill, and I sat against it for a good long while, alone.",
+          "imageBase": "/reading-illustrations/scp-6001/scene-09-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "6113af5451284bcc9d9abb4b78d59a942faaaec8f5d609acafc6e224f0435933",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 10,
+          "start": 0,
+          "end": 3170,
+          "alt": "두 번째 해가 떠오르는 도쿄 옥상에서 실험복을 다시 입은 데이비드가 작별하며 프림로즈의 머리를 쓰다듬는다.",
+          "imagePosition": "center",
+          "clue": "I pet her head,",
+          "imageBase": "/reading-illustrations/scp-6001/scene-10-v1"
+        }
+      ]
+    }
+  ]
+}

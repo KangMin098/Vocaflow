@@ -17,10 +17,10 @@ export function cefrRank(cefr: string | null | undefined): number | null {
 
 /**
  * V-Level(0–11) → CEFR 순위. `cefrToVLevel`(A1=1 · A2=2 · B1=4 · B2=6 · C1=8 · C2=10)의 역방향 띠.
- * 0·null·음수는 미진단으로 본다.
+ * null·음수는 미진단으로 본다(0 = V0 진단자 → A1 띠).
  */
 export function vLevelToCefrRank(vLevel: number | null | undefined): number | null {
-  if (typeof vLevel !== 'number' || !Number.isFinite(vLevel) || vLevel <= 0) return null
+  if (typeof vLevel !== 'number' || !Number.isFinite(vLevel) || vLevel < 0) return null
   if (vLevel <= 1) return 0
   if (vLevel <= 3) return 1
   if (vLevel <= 5) return 2
@@ -39,12 +39,37 @@ const UNKNOWN_DISTANCE = 99
  * `books` 는 최신 발행 순으로 들어온다. 학습자 띠와의 CEFR 거리 오름차순으로 다시 세우고
  * (거리 ≤ 1 이 먼저 오게 된다) 동률은 원래 순서(최신)를 유지해 `limit` 권을 돌려준다.
  */
-export function pickHubBooks<T extends { cefr: string | null }>(
+/** CEFR 순위 → V-Level(`cefrToVLevel` 과 같은 값: A1=1 · A2=2 · B1=4 · B2=6 · C1=8 · C2=10). */
+const CEFR_V = [1, 2, 4, 6, 8, 10] as const
+
+/**
+ * 학습자 칸 거르기에 쓰는 책 칸 — 혼자 읽는 칸(readable_from_v), 없으면 난이도 지수(book_v_level),
+ * 그것도 없으면 CEFR 띠의 V 값. 셋 다 없으면 null.
+ */
+export function bookRung(b: { readableFromV?: number | null; bookVLevel?: number | null; cefr?: string | null }): number | null {
+  if (typeof b.readableFromV === 'number' && Number.isFinite(b.readableFromV)) return b.readableFromV
+  if (typeof b.bookVLevel === 'number' && Number.isFinite(b.bookVLevel)) return b.bookVLevel
+  const r = cefrRank(b.cefr)
+  return r === null ? null : CEFR_V[r]
+}
+
+export function pickHubBooks<T extends { cefr: string | null; readableFromV?: number | null; bookVLevel?: number | null }>(
   books: readonly T[],
   learnerVLevel: number | null | undefined,
   limit = 12,
 ): T[] {
   const own = vLevelToCefrRank(learnerVLevel)
+  // 학습자 칸을 알면 책 칸(readable_from_v, 없으면 book_v_level)이 칸 + 1 을 넘는 책은 뺀다 —
+  // V4 학습자에게 C1·17시간 고전이 서던 결함(6막 2차 #14 · 3차 R3-2). 칸을 전혀 모르는 책도 뺀다
+  // (readable_from_v 가 비어 통과한 Canterbury Tales). 남는 책이 없으면 빈 띠 — 화면이 줄을 숨긴다.
+  const lv = typeof learnerVLevel === 'number' && Number.isFinite(learnerVLevel) && learnerVLevel >= 0 ? learnerVLevel : null
+  const pool =
+    lv === null
+      ? books
+      : books.filter((b) => {
+          const r = bookRung(b)
+          return r !== null && r <= lv + 1
+        })
   const [lo, hi] = own === null ? DEFAULT_BAND : [own, own]
   const distance = (b: T): number => {
     const r = cefrRank(b.cefr)
@@ -53,9 +78,21 @@ export function pickHubBooks<T extends { cefr: string | null }>(
     if (r > hi) return r - hi
     return 0
   }
-  return books
+  return pool
     .map((b, i) => ({ b, i, d: distance(b) }))
     .sort((x, y) => x.d - y.d || x.i - y.i)
     .slice(0, limit)
     .map((x) => x.b)
+}
+
+/** 학습자 칸 상한을 질의 안에서 건다 — 최신 120권을 자른 뒤 거르면 맞는 책이 잘려 나간다(6막 3차 R3-2). */
+export function rungOrFilter(vLevel: number | null): string | null {
+  if (typeof vLevel !== 'number' || !Number.isFinite(vLevel) || vLevel < 0) return null
+  const cap = Math.floor(vLevel) + 1
+  return `readable_from_v.lte.${cap},and(readable_from_v.is.null,book_v_level.lte.${cap})`
+}
+
+/** 서재 카드(BookGridCard·BookSpotlight)와 같은 수준 표기 — cefr_band 우선, 없으면 cefr_level(6막 4차 R4-1). */
+export function bookShelfCefr(r: { cefr_band?: string | null; cefr_level?: string | null }): string | null {
+  return r.cefr_band ?? r.cefr_level ?? null
 }

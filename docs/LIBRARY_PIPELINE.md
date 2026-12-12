@@ -2,7 +2,7 @@
 
 삽화 작업 기록의 인물 저장·백업 파서는 공통 64명 상한을 사용한다. 기존 52명 규모의 도서도 ID·castVersion·검수 키를 자르지 않고 왕복 보존하며, 과거 `readerView`·`paintingContinuity` 불리언은 당시 검수 메모로만 유지한다. 인물별 나이대 참조는 계속 최대 6개이고, 백업을 불러오는 행위는 원문 복구·새 시각 검수·발행 승인이 아니다. 원문 해시가 달라지면 기존 검수 키와 Reader 범위를 자동 승계하지 않는다.
 
-비로그인 첫 장 미리보기는 호출자의 RLS를 유지한다. DB가 본문을 제공하지 않을 때만 `public-book-sample.ts`의 닫힌 검수 샘플판 목록을 사용하며, 본문 SHA와 실제 도서 ID를 확인한다. 《주홍색 연구》·Ozma of Oz·The Magic City 외 신규 검수 12편의 첫 장도 발행 후 검수용으로 준비되어 있으나, 공개 API는 목록과 별개로 현재 `published`·권리 안전 상태를 먼저 확인하므로 `curating` 도서는 계속 404다. Sugar는 인용 권리 보류로 샘플판 목록에서도 제외한다. 이 준비는 DB 발행·권리 HOLD 해제·임의 도서나 개인 text ID의 우회 조회가 아니다.
+비로그인 첫 장 미리보기는 호출자의 RLS를 유지한다. DB가 본문을 제공하지 않을 때만 `public-book-sample.ts`의 닫힌 검수 샘플판 목록을 사용하며, 본문 SHA와 실제 도서 ID를 확인한다. 《주홍색 연구》·Ozma of Oz·The Magic City 외 신규 검수 12편, 발행된 SCP 15권, 2026-12-06에 검수한 현대 도서 5권의 첫 장을 제공하며, 상세 화면의 초기 HTML과 공개 API가 같은 검수 샘플을 사용한다. 샘플 목록과 별개로 현재 `published`·권리 안전 상태를 먼저 확인하므로 `curating` 도서는 계속 404다. Sugar는 인용 권리 보류로 샘플판 목록에서도 제외한다. 이 준비는 DB 발행·권리 HOLD 해제·임의 도서나 개인 text ID의 우회 조회가 아니다.
 
 검수한 로컬 전체 작품 입력은 `@vocaflow/library-pipeline/reviewed-local`의 순수 함수 `prepareReviewedLocalBook`을 사용한다. 실제 취득 시각·부모 출처 ID·원본/선택 작품 SHA와 작품 전체를 덮는 장/쪽 UTF-16 범위를 받으며, 기존 `normalizeBook`·문단/문장 offset 계약으로 변환한다. 단위 사이 비공백 누락, 오래된 SHA, Unicode 분할, 전체 본문 재현 실패는 거부한다. 부모 선집이 같아도 `manual`의 `reviewed-local:<작품>:<전체 SHA>`로 입력을 구분하며 Gutenberg ID나 fragment를 꾸미지 않는다. 이 함수는 네트워크·DB·등록 UUID 생성·발행을 수행하지 않는다. 기존 원격 수집 `/api/lcp/process`에는 manual 처리 분기가 없으므로 이 결과를 큐에 넣어 자동 재수집시키지 않는다. 반환한 `ChapterSegment`·쪽 결속은 별도 승인한 실제 콘텐츠 저장/장 등록에서 사용하고, 분석·권리·발행 게이트는 그대로 유지한다. 같은 입력의 변환은 재실행 가능하며 DB 재적재·복구의 안전성은 별도 SQL 계약으로 검증한다.
 
@@ -14,7 +14,7 @@
 
 여러 원본 페이지로 이루어진 전체 작품은 로컬 입력의 `provenance.rawSources`에 각 원본의 URL·실제 원본 SHA·취득 시각을 따로 전달한다. 전체 취득 시각은 마지막 원본의 실제 취득 시각과 같아야 한다. 여러 HTTP 응답을 한 번에 받은 것처럼 가짜 단일 원본 SHA를 만들지 않는다. 원래 첫 5편으로 한정한 작품은 그 범위와 다섯 원본 결속을 보존하며 다른 개정판이나 후속편을 섞지 않는다.
 
-CC BY-SA 3.0 작품의 공개 출처 표시는 실제 판본의 `curation_metadata.publication_attribution`(`schema: vocaflow/book-attribution@1`, `credit`, 정확한 `license`, `changes`, `sources`의 제목/공개 URL, 필요한 경우 `illustrationLicense`)를 사용한다. 상세·본문 미리보기·학습 리더는 검증된 표시 필드만 받으며 비공개 권리 검수 메타는 전달하지 않는다. 취득 파일의 3.0을 현재 사이트의 4.0으로 바꾸지 않는다. 이 레코드는 저작자·원본·변경·새 삽화의 이용허락 표시이며, 그 존재나 파싱 성공은 권리 HOLD 해제·발행 승인이 아니다.
+CC BY·CC BY-SA 작품의 공개 출처 표시는 실제 판본의 `curation_metadata.publication_attribution`(`schema: vocaflow/book-attribution@1`, `credit`, `license`, `changes`, `sources`의 제목/공개 URL, 필요한 경우 `illustrationLicense`)를 사용한다. 표시 가능한 버전은 CC BY 3.0·4.0과 CC BY-SA 2.5·3.0·4.0이며, 원문과 새 삽화에 해당하는 버전을 각각 정확히 기록한다. 여러 저자가 집필한 판본에는 장별 저작자와 원문 링크를 최대 48개까지 기록할 수 있다. 상세·본문 미리보기·학습 리더는 공개 출처 표시 필드만 받는다. 발행 전에는 원문의 실제 판본과 이용허락, 변경 범위를 별도로 검수한다.
 
 Story 제작 공정(2026-11-16): 새 easy_reader 과제에 충실한 압축·대화/단서/시점 보존·자연스러운 회차 기준을 포함한다. `story measure`는 기존 WLP·사전 V-Level을 재사용해 편집 목표와 분리한 판본 해시 결속 보고를 생성한다. 새 과제는 독자 관점 검수 profile을 요구하고 기존 검수 결속을 유지한다. 관리자에서 등록 후 계측을 자동 생성하며 실패는 본문 제출과 구분해 재시도한다. 시리즈·첫 회차 공개·활동 목록·판본 전환은 [LCP_STORY](./LCP_STORY.md)의 2026-11-16 개정이 정본이다. 독립 콘텐츠 검수 없는 발행은 계속 거부한다.
 
@@ -99,9 +99,15 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 3. 단일 통합 담당자가 영수증의 도서 ID와 SHA를 실제 판본·원문·승인 범위에 대조한다. 해당 키만 기존 JSONB에 병합하는 정확한 SQL과 원복 SQL을 승인받아 적용하고, 실제 Reader에서 480·720 제공, 장면 위치와 원문을 확인한다.
 4. 원본과 채택된 제공 파일을 별도 보존한 뒤, 실제 전환 확인을 받은 제작 세션이 자기 경로의 중복 이미지 파일만 정리한다. 공유 main의 정적 이미지 삭제는 단일 통합 담당자가 모든 사용처와 롤백 경로를 확인하고 처리한다. 장면 모션 데모나 인물 소개 등 정적 URL을 사용 중인 자산은 해당 사용처 전환도 확인해야 한다. 표지와 미검수 원본은 이 절차의 대상에서 제외한다.
 
+### 독립 도서의 최소 분량
+
+본문이 중심인 신규 단독 도서는 정규화한 전체 영어 본문 **3,000단어 이상**이어야 한다. 모음집은 완결된 작품을 실제로 묶은 한 판본의 본문 합계로 판단한다. 표지·소개·학습 자료·반복 본문으로 분량을 채우지 않는다. 3,000단어 미만은 짧은 글 경로 또는 별도로 검수할 모음집 후보로 분류한다.
+
+그림책 소스(StoryWeaver, GDL, Book Dash, Bloom, Let's Read, African Storybook)의 실제 본문과 원천 본문 그림이 있는 판본은 그림책 공정을 따른다. 일반 도서에 새 삽화를 추가하는 행위는 그림책 판정 근거가 아니다. 확인된 부족 분량은 카탈로그의 단독 도서 후보에서 제외하고, 단어 수가 없는 카탈로그 행은 취득 후 실측한다. 게시 시 단어 수 미확인도 차단한다. DB 발행 게이트는 신규 게시 전이에만 적용한다.
+
 ### LCP 도서 소싱 (정본)
 
-2026-12-04 사용자 지시 ①–⑦로 완성한 구조다. 설계 근거는 [proposals/lcp-sourcing-request](./proposals/lcp-sourcing-request.md)에, 지시 원문은 `proposals/archive/`에 있다. 절차는 [RUNBOOK](../scripts/lcp/sourcing/RUNBOOK.md)을 따르고, 코드는 `apps/web/src/lib/library/{catalog,sourcing}/`에 있다.
+2026-12-04 사용자 지시 ①–⑦로 완성하고 2026-12-05 ⑧–⑩(2축 권리·새 소스·기사형)으로 넓힌 구조다. 설계 근거는 [proposals/lcp-sourcing-request](./proposals/lcp-sourcing-request.md)에, 지시 원문은 `proposals/archive/`에 있다. 절차는 [RUNBOOK](../scripts/lcp/sourcing/RUNBOOK.md)을 따르고, 코드는 `apps/web/src/lib/library/{catalog,sourcing}/`에 있다.
 
 **흐름 — 목록 확보 → 주문 → 확정분만 소스 get → 발행**
 1. **목록 확보**(비정기 — `/book-catalog` · Codex `book-catalog` → `catalog.mjs harvest|enrich|rights|dedupe|report`)
@@ -120,25 +126,81 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 - PG 다운로드 수는 SE 대표 행의 인기 신호로 쓴다. Open Library want_to_read·ratings는 신호가 없는 행만 보강한다.
 - 발행본은 PG→SE로 바꾸지 않는다.
 
-**권리는 분리해서 처리한다**
-- 카탈로그 사전 판정(`rights`)은 KR(사망 ≤1962/사후 70년)·US·CC(NC/ND/SA)·번역자를 본다. 법인 번역자는 공표연도로 본다.
-- 발행본의 권리 재검토는 `rights_review` 표지로만 남긴다. 상태와 `copyright_safe_in_kr`는 바꾸지 않는다.
-- DB 권리 게이트 보강은 SQL 초안만 있고 적용하지 않았다.
-- **본문 접근이 막힌 소스**는 권리가 통과여도 `hold`로 두어 후보에서 뺀다(`SOURCE_ACCESS_HOLD`). 키나 공개 경로가 생기면 `catalog rights`를 다시 돌린다.
+**권리 — 2축 판정(⑧ 2026-12-05)**
+- 카탈로그 사전 판정(`rights`)은 한국·미국을 따로 본다: `kr_status`·`us_status`(pd|protected|licensed|unknown)·`basis`(kr_death_rule · origin_expired_us · license_cc · us_government_work)·`territory`(global|kr_only).
+  - 한국 PD(사망 ≤1962 또는 사후 70년 경과) + 미국 보호 → 통과 + `territory=kr_only`(해외 공개 전 지역 제한 필요).
+  - 본국 미국 + 미국 PD(1930 이전 발행, 또는 PG 「갱신 누락」 판정) → 사망연도와 무관하게 통과 + `basis=origin_expired_us` · `needs_legal_check`(저작권법 제3조 제4항). PG 갱신 누락 근거는 `takedown_on_request`.
+  - CC BY-SA → 통과 + `share_alike`(개작본도 같은 라이선스 표시). NC·ND → 거절. 미국 정부 저작물 → 보류.
+  - 미국 보호 + 한국 미상(사망연도 모름) → 거절이 아니라 보류. 사유 첫 줄은 한국 기준이다.
+- 사망연도 조회는 저자 이름 정규화(`sourcing/author-name.ts`: 괄호 본명·경칭·이니셜 변형)를 거치고, 공동 필명(Carolyn Keene 등)은 조회하지 않고 보류한다.
+- 새 발행은 DB 게이트 `lb_publish_rights_gate`(새로 published 로 바뀔 때만 · `20261205120000`)가 막는다. 발행본의 권리 재검토는 `rights_review` 표지로만 남긴다.
+- **본문 접근이 막힌 소스**는 권리가 통과여도 `hold`(`SOURCE_ACCESS_HOLD`).
+- 작품이 아닌 행(공지·명단)은 `curation_meta.value.not_a_work` 로 표시해 내보내기·주문 후보에서 뺀다(행은 남긴다).
 
-**소스별 현재 상태(2026-12-04 `catalog report` 실측)**
+**기사형(⑨)** — `content_type` article·chapter 행은 도서가 아니라 `library_articles` 로 간다(`kind=article` 주문 → `article-commit.ts`). 출처 표시는 `library_articles.attribution`(마이그레이션 `20261205150000` · 2026-12-05 적용)에 두고 공개 짧은 글 상세(`/library/scripts/[id]`)와 로그인 리더(`/text/[id]`, `article:<uuid>` 글) 하단 `ArticleAttributionBlock` 이 출력한다. SCP 는 teen 이상 주문만. 본문 수집: OWID · Simple Wikipedia · Wikinews · SCP · Global Voices(WordPress REST, Crawl-delay 10초). 처리는 `process-queue.mjs --keep-vocab` — 빠지면 어휘 행이 걷혀 발행이 「추출 0단어」 게이트에 막힌다.
 
-| 소스 | 행 | pass / hold / reject | 상태 |
-|---|---:|---|---|
-| standard_ebooks | 1,560 | 1,184 / 158 / 218 | 사용 가능 — 기본 본문 판본 |
-| gdl | 1,313 | 917 / 27 / 369 | 사용 가능 — 책별 라이선스(목록 API `license`) · CC BY·CC0만 통과 |
-| librivox | 1,066 | 749 / 257 / 60 | 사용 가능 — 오디오 짝 |
-| storyweaver | 288 | 0 / 288 / 0 | **보류** — 본문 `/read` 401(인증 세션 요구) |
-| book_dash | 214 | 214 / 0 / 0 | 사용 가능 |
-| gutenberg | 110 | 85 / 17 / 8 | 사용 가능(SE 없는 작품만 대표) — gutenberg.org 503이 잦다. 복구 후 `/book-catalog 구텐베르크 인기 목록 갱신해줘` |
-| wikibooks · pressbooks · simple_wikipedia | 13 | 0 / 13 / 0 | 보류 — 책별 라이선스 확인 필요 |
-| bloom | 0 | — | **보류** — `BLOOM_API_KEY` 없음(키 없이 받을 경로 없음) |
-| lit2go | — | — | **제거**(사이트 500 지속, `20261204180000_lcp_remove_lit2go_source`) |
+**원문 언어** — 소스가 언어를 주지 않는 행(Faded Page 등)은 `tools/detect-language.mjs` 가 제목·소개·출판사 기능어로 다시 판별하고(`curation_meta.language_evidence`), `language≠en`(English·en-* 는 영어)은 `hold`「영어 원문 아님」.
+
+**큰 책 발행** — 장이 많은 책(약 8만 어 이상)은 발행 트리거의 챕터 단어장 생성이 service-role 연결의 문장 시간 제한에 걸린다(`canceling statement due to statement timeout`). 같은 게이트 조건(`status='ready'` · `copyright_safe_in_kr` · `content_gate_publishable`)으로 `statement_timeout` 을 늘린 연결에서 UPDATE 한 뒤 `request.mjs publish` 를 다시 돌려 단어장·노출을 확인한다.
+
+**소스별 현재 상태(2026-12-06 DB 실측 · 18,284행)**
+
+표지의 KR/SA/법은 각각 `kr_only`·`share_alike`·`needs_legal_check`의 전체 행 수(보류 포함)다. 본문 경로는 명시적 `body_source` 객체 수이며, 0은 원문 URL이나 수집기까지 없다는 뜻은 아니다. 후보는 권리 통과·대표 판본·미보유·비작품 제외 수다. 본문 수집기 없는 소스는 후보 제시까지만 가능하며 도서 commit은 적재 전에 거부한다.
+
+| 소스 | 행 | pass / hold / reject | KR / SA / 법 | 본문 경로 | 후보 | 상태 |
+|---|---:|---|---|---:|---:|---|
+| african_storybook | 994 | 921 / 73 / 0 | 0 / 0 / 0 | 0 | 897 | CC BY · 본문 수집기 필요 |
+| backrooms_wiki | 360 | 0 / 360 / 0 | 0 / 360 / 0 | 0 | 0 | Wikidot 자동열람 약관 · 항목별 검증 전 보류 |
+| book_dash | 214 | 214 / 0 / 0 | 0 / 0 / 0 | 0 | 209 | 본문 수집 가능 |
+| eff | 200 | 198 / 2 / 0 | 0 / 0 / 0 | 0 | 176 | 별도 표기 2 보류 · 본문 수집기 필요 |
+| faded_page | 1,500 | 907 / 61 / 532 | 452 / 0 / 0 | 0 | 797 | 본문 수집 가능 · 한국 전용 표지 유지 |
+| frym | 1,000 | 1000 / 0 / 0 | 0 / 3 / 0 | 0 | 1000 | 청소년 과학 글 · 본문 수집기 필요 |
+| futurity | 800 | 0 / 800 / 0 | 0 / 0 / 0 | 0 | 0 | 개별 항목 근거 미확인 600 + 삭제 승인 대기 중복 200 |
+| gdl | 1,313 | 937 / 7 / 369 | 0 / 20 / 0 | 0 | 811 | 책별 라이선스 · 본문 수집 가능 |
+| global_voices | 400 | 307 / 93 / 0 | 0 / 0 / 0 | 0 | 302 | 본문 수집 가능 · 제휴 전재 보류 |
+| gutenberg | 241 | 203 / 16 / 22 | 86 / 0 / 101 | 0 | 131 | SE 우선 · 갱신 누락분 법률 확인 |
+| gutenberg_au | 700 | 0 / 700 / 0 | 582 / 0 / 0 | 0 | 0 | 사이트 수준 근거 · 개별 항목 확인 전 보류 |
+| hathitrust | 641 | 0 / 424 / 217 | 12 / 0 / 0 | 0 | 0 | 본국·저자 국적 미확인 · 본문 경로 없음 · API 추가 수확 중단 |
+| info360 | 400 | 364 / 36 / 0 | 0 / 0 / 0 | 0 | 364 | 별도 표기 36 보류 · 본문 수집기 필요 |
+| lets_read | 1,287 | 529 / 71 / 687 | 0 / 0 / 0 | 0 | 485 | NC 687 제외 · 본문 수집기 필요 |
+| librivox | 1,029 | 0 / 969 / 60 | 747 / 0 / 0 | 0 | 0 | 텍스트 URL 없는 큐레이션 완료 37행 삭제 · pending 오디오 전용 72행은 후보 제외 |
+| nasa | 157 | 0 / 157 / 0 | 0 / 0 / 0 | 0 | 0 | 미국 정부물 한국 내 지위 미확정 |
+| oecd | 200 | 0 / 200 / 0 | 0 / 0 / 0 | 0 | 0 | 항목별 라이선스 미확인 |
+| open_newswire | 300 | 0 / 300 / 0 | 0 / 124 / 0 | 0 | 0 | 발견용 · 원 매체별 항목 확인/소스 분리 전 보류 |
+| open_textbook_library | 30 | 2 / 0 / 28 | 0 / 1 / 0 | 0 | 2 | 책별 라이선스 · 본문 수집기 필요 |
+| openstax | 518 | 41 / 0 / 477 | 0 / 0 / 0 | 0 | 3 | 장 단위 · NC/ND 제외 · 기사 수집기 필요 |
+| owid | 450 | 450 / 0 / 0 | 0 / 0 / 0 | 0 | 440 | 기사형 본문 수집 가능 |
+| pepper_carrot | 39 | 0 / 39 / 0 | 0 / 0 / 0 | 0 | 0 | 만화 표시 형식 미지원 |
+| pressbooks | 59 | 54 / 5 / 0 | 0 / 2 / 0 | 0 | 32 | 영어 책 55건 추가 · 장 단위 기사 수집기 별도 |
+| room_to_read | 192 | 0 / 192 / 0 | 0 / 0 / 0 | 0 | 0 | 라이선스 확인 필요 |
+| roy_glashan | 700 | 0 / 700 / 0 | 223 / 0 / 0 | 700 | 0 | 표본 수준 근거 · 개별 항목 확인 전 보류 |
+| scidev | 500 | 500 / 0 / 0 | 0 / 0 / 0 | 0 | 479 | 과학 뉴스 · 본문 수집기 필요 |
+| scp_wiki | 480 | 480 / 0 / 0 | 0 / 480 / 0 | 0 | 479 | teen 이상 · 기사형 본문 수집 가능 |
+| simple_wikipedia | 414 | 414 / 0 / 0 | 0 / 414 / 0 | 0 | 413 | 기사형 본문 수집 가능 |
+| standard_ebooks | 1,560 | 1185 / 157 / 218 | 0 / 0 / 0 | 0 | 874 | 기본 본문 판본 |
+| storyweaver | 288 | 0 / 288 / 0 | 0 / 0 / 0 | 0 | 0 | 본문 /read 인증 필요 |
+| voa_learning | 200 | 0 / 200 / 0 | 0 / 0 / 0 | 0 | 0 | 미국 정부물 한국 내 지위 미확정 |
+| wanderers_library | 360 | 0 / 360 / 0 | 0 / 360 / 0 | 0 | 0 | Wikidot 자동열람 약관 · 항목별 검증 전 보류 |
+| wikibooks | 8 | 8 / 0 / 0 | 0 / 8 / 0 | 0 | 8 | 본문 수집 가능 |
+| wikinews | 450 | 450 / 0 / 0 | 0 / 0 / 0 | 0 | 433 | 기사형 본문 수집 가능 |
+| zen_habits | 300 | 300 / 0 / 0 | 0 / 0 / 300 | 0 | 295 | 저자 포기 선언 · 법률 확인 · 본문 수집기 필요 |
+| bloom | 0 | — | — | 0 | 0 | API 키 없음 |
+| digital_comic_museum | 0 | — | — | 0 | 0 | Cloudflare·robots 차단, 우회 없음 |
+| lit2go | — | — | — | — | — | 20261204180000 제거 |
+
+⑫ 재개: 매력 드레인 97청크에서 5,560행을 작성했고 정보 부족·언어 문제 220행은 비워 두었다. 전체 import 8,848행 반영 후 재실행 변경 0이다. 과거 누락을 포함한 미보강 284행은 chunk-310~314로 다시 내보냈으며 통과로 세지 않았다. 본문 수집·적재·발행은 0, Futurity 중복 200행 삭제는 승인 대기 상태다.
+
+고전/현대 비교는 현재 판정 기준으로 ⑫ 확장 소스 집합(Pressbooks 보강 포함)을 제외한 기존 집합 → 전체를 재계산한 값이다(과거 시점 스냅샷과 구분). 고전은 발행연도 <1931, 현대는 ≥1931, 미상은 별도다. 도서류(그림책·오디오 포함)는 고전 455→455 · 현대 1,720→3,217 · 연도 미상 2,014→2,017이고, 기사·장은 고전 0→0 · 현대 1,725→4,066 · 미상 413→413이다. 현대 도서 증가에는 그림책이 포함되며 새 현대 픽션 소스의 보류를 통과 수로 세지 않는다.
+
+⑫ 후보 실증(전부 `candidates_only`, 외부 본문 호출·적재 0): 중학생 과학 글은 통과 1,010·보류 2(상위 10 모두 FYM), 백룸 이야기는 통과 0·보류 110(동일조건·Wikidot 약관 표시), 1950년대 미국 발행 소설은 통과 50·보류 78(HathiTrust 78 본문 경로 없음·전체 법률 확인 48·한국 전용 2). 실행 기록은 `scripts/lcp/sourcing/runs/20261206-12-{science,backrooms,1950}/`.
+
+⑭ 장르 다양성 기준(2026-12-06, LibriVox 오디오 전용 37행 삭제 후): 총 18,284행 중 SE 중복을 제외한 18,224행을 같은 순수 판정기로 전량 재집계했다. 「받을 수 있는 통과 후보」는 영어·권리 pass·지원되는 **텍스트** 본문 경로·분류 완료·대표 작품 조건을 모두 만족하는 행이다. 오디오만 있고 텍스트 원문 경로가 없는 LibriVox 행은 제외한다. 청소년 픽션 목표(책+단편+연작 150)는 판타지 117, 모험 206, 추리 181, SF 184, 공포 58, 로맨스 80, 유머 65, 동화 21, 신화·민담 4, 학교·가족 37, 동물 10, 역사소설 29다. 12개 중 9개가 목표 미달이며 전후 기준선은 동일하다. 전량 분모·장르×대상×형태 값은 `scripts/lcp/sourcing/runs/20261206-genre-map-baseline/baseline.json`.
+
+⑭ 신규 조사 결과: Free Kids Books 256개 목록에서 25개만 심사 대상으로 추렸으나 접근 503으로 전부 hold; Unglue.it은 비영리·비상업 조건으로 적격 0; SCP 연작 60개와 SCP-INT 40개는 개별 저자·번역·순서 권리 미완료로 hold; Creepypasta·RPC Authority는 원작자/항목별 라이선스 근거가 부족해 0; Comic Book Plus는 robots 403이라 생략; Sxlaris·Wayward 후보는 원작성 또는 Wikidot 수집 경로가 확인되지 않아 0. PG Canada는 robots가 공개 랜딩·일부 메타데이터 경로만 허용하고 나머지를 로그인 도서관 회원 영역으로 명시해 신규 후보 0으로 제외했다(ebooks·본문 요청 0). Wikisource 메타데이터 195행은 영어·본문 경로가 있어도 한국 내 권리를 확정하지 못해 전부 hold이며, source CHECK 변경은 별도 migration SHA 승인 훅이 거부해 DB에 넣지 않았다. HathiTrust 641행 중 기존 지원 본문 경로는 13작품·15판본과 일치했으나 원 행의 권리 pass가 0이라 새 받을 수 있는 후보는 0이다. PG Australia 700행은 개별 권리 확인 전 hold 유지, robots 미확인 경로의 수확기는 실행하지 않았다. FYM 기존 1,000행은 연령 979가 검토자 추정치이고 대상 적합도·매력·권리 verdict·eligible 표지가 전부 비어 있어 기존 행을 적격으로 승격하지 않았다. 소스별 근거와 검사 범위는 각 `scripts/lcp/sourcing/runs/20261206-*` 보고서에 있다. 본문·이미지·계정·신규 수확·발행과 카탈로그 행 변경은 없었다.
+
+⑭ 확인 필요 소스 #45–53 조사: WIPO Magazine(호별 CC BY 3.0 IGO/4.0 차이·제3자 예외, 기사별 권리/저자 및 수신기 미검증), Science in School(robots 허용과 별개로 메타 API 401·기사별 권리 및 수신기 미검증), Stack Exchange(버전별 CC BY-SA 귀속 확인, robots 응답 불가·목적 적합성 및 Q&A 수신기 미확인), DOAB/OAPEN(메타데이터만 CC0; 본문은 도서별 권리, robots 미확인·학생 적합성/수신기 미확인), Wikiversity(사이트 CC BY-SA 4.0이나 API robots 차단·문서별 권리 및 수신기 미확인), UCL Press·Open Book Publishers·SpringerOpen·Ubiquity Press(robots 403/429/404/Disallow 조합으로 중단; 책별 CC BY 확인과 수신기 없음), Creative Commons·Wikimedia Diff·Mozilla(정책 예외·도메인별 차이 및 수신 경로 미검증). 각 소스 모두 이번 조사에서 행 생성·본문 요청·DB 쓰기는 0이고, 실제 source CHECK 또는 지원 본문 수신기가 없어 받을 수 있는 후보 0이다. 근거·검사 범위는 각 `scripts/lcp/sourcing/runs/20261206-*` 보고서에 남긴다.
+
+⑭ 카탈로그 드레인 이어받기(2026-12-06): 미완료 appeal export 284행 중 근거가 충분한 21행만 `value.appeal`·`audience_fit`·`cautions`에 반영했고, 제목만으로 줄거리를 추정하거나 비영어·시험용·자리표시자 항목은 출력에서 제외했다. audio-only LibriVox 4행은 이 드레인에서 생략했으며, 나머지 미완료 항목은 추가 메타데이터 근거 전까지 빈 값으로 남겼다. rights 재계산은 pass/hold/reject 전환 없이 기존 10,064/5,610/2,610을 유지했고 사후 드라이런 변경 0; 전체 판정 메타데이터를 최신화했다. dedupe는 11개 `work` 메타데이터를 갱신(삭제 후 LibriVox 대체 목록 및 기존 SCP owned-book 링크 포함)했고 사후 드라이런 0, `library_books` 행·발행 상태 변경은 0. 체크포인트 `catalog-appeal-310-314-20261206`, `catalog-rights-20261206`, `catalog-dedupe-20261206`에서 카탈로그 테이블 크기 동일, 회전 bloat 표본만 교체됐다. 장르 기준선을 재집계했고 teen fiction 12장르 수는 불변(9개 150 미달), child 학교·가족 도서 99→100; 카탈로그 18,284행·unshadowed 18,224행이다.
 
 ### LCP Story 라인
 

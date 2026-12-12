@@ -46,7 +46,7 @@ describe('vocabVerdict — 이 지문은 어휘부터인가', () => {
   it('자료 없음 · 수준 모름(미진단) · 너무 짧은 지문은 판정하지 않는다', () => {
     expect(vocabVerdict(null, 5)).toEqual({ state: 'unknown', why: 'no_data' })
     expect(vocabVerdict(load([0, 100]), null)).toEqual({ state: 'unknown', why: 'no_level' })
-    expect(vocabVerdict(load([0, 100]), 0)).toEqual({ state: 'unknown', why: 'no_level' })
+    expect(vocabVerdict(load([0, 100]), 0).state).toBe('vocab_first') // V0 진단자는 미진단이 아니다
     expect(vocabVerdict(load([0, MIN_VOCAB_WORDS - 1]), 5)).toEqual({ state: 'unknown', why: 'too_short' })
   })
   it('수준 이하 낱말이 90% 에 못 미치면 어휘부터 — 경계 90% 는 어휘부터가 아니다', () => {

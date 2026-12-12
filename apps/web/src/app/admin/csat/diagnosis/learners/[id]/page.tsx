@@ -10,6 +10,7 @@ import { DxHeader, DxNav } from '@/components/admin/csat-diagnosis/ui'
 import { DiagnosisBoard, boardHref, parseBoardTab } from '@/components/csat/diagnosis/DiagnosisBoard'
 import { RecordDetailModal } from '@/components/csat/diagnosis/RecordDetailModal'
 import { RecordModal } from '@/components/csat/diagnosis/RecordModal'
+import { auditView } from '@/lib/admin/audit'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { todayKst } from '@/lib/csat/diagnosis/payload'
 import { loadExamReport, loadPickerExams } from '@/lib/csat/diagnosis/report'
@@ -28,6 +29,7 @@ export default async function DiagnosisLearnerPage({ params, searchParams }: { p
   const db = createAdminClient() as unknown as SupabaseClient
   const { data: user } = await db.auth.admin.getUserById(params.id)
   if (!user?.user) notFound()
+  await auditView('view.user_record', { screen: 'csat_diagnosis_learner' }, { userId: params.id })
   const [{ report, typeNames }, exams] = await Promise.all([
     loadExamReport(db, params.id),
     searchParams.modal === 'new' ? loadPickerExams(db) : Promise.resolve(null),

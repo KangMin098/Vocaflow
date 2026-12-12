@@ -10,6 +10,7 @@ export * from './rights/translation-rights'
 
 // S2 INGEST — Books (LCP)
 export { ingestFromGutenberg } from './ingest/gutenberg'
+export { ingestFromFadedPage, parseFadedPageText } from './ingest/faded-page'
 export { ingestFromStandardEbooks } from './ingest/standard-ebooks'
 export { ingestFromStandardEbooksGit } from './ingest/standard-ebooks-git'
 export { ingestFromStandardEbooksResilient } from './ingest/standard-ebooks-resilient'
@@ -900,6 +901,8 @@ export type { BrandSpecRow, Colophon, ColophonInput, VolumePalette } from './tex
 /** 한 권의 완성 HTML — 순수 함수. 조판 스크립트가 이것만 부른다. */
 export { renderVolumeDocument } from './textbook/volume-document'
 export type { VolumeAnswer, VolumeDocumentInput } from './textbook/volume-document'
+export { volumeIdentityOf } from './textbook/volume-identity'
+export type { VolumeIdentity } from './textbook/volume-identity'
 
 /** 표지 — 매대와 조판기가 **같은 표지**를 쓴다(문자열이라 React·Node 양쪽에서 그대로). */
 export { COVER_BRAND, COVER_LIST_WIDTH, COVER_RATIO, coverSpecOf, coverSvg } from './textbook/cover'

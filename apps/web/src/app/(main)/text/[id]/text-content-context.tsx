@@ -6,6 +6,7 @@
 
 'use client';
 
+import type { ArticleAttribution } from '@/lib/articles/attribution'
 import type { ReaderArticlePractice } from '@/lib/learner/reader-article-practice';
 import { createContext, useContext, type ReactNode } from 'react';
 import type { LibraryText } from '@/types/library';
@@ -63,6 +64,8 @@ export interface TextContentData {
   articlePractice?: ReaderArticlePractice | null;
   /** 본인이 연 기사 글(article:<uuid>)의 공개 원문 주소 — 보이스 유무와 무관. 개인 글·부적합 주소는 null */
   articleSourceHref?: string | null;
+  /** LCP 소싱 기사형의 출처 표시(library_articles.attribution). 없으면 null — 블록을 그리지 않는다 */
+  articleAttribution?: ArticleAttribution | null;
   /** v06.34 — 도서의 모든 챕터 단어장 (Browse 안에서 prev/next chapter nav) */
   allChapterWordSets: Array<{ id: string; chapterIdx: number; title: string }>;
   /** v06.x — 현재 챕터의 LibriVox 원어민 보이스 (큐레이터 연결 + 챕터 정합 시만 non-null) */

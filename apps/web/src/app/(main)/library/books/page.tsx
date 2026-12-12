@@ -4,6 +4,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { BandReadingLines } from '@/components/curriculum/BandReadingLines';
 import { FlowGate } from '@/components/csat/flows/FlowGate';
 import { Screen } from '@/components/ui/ios';
 import { createClient } from '@/lib/supabase/server';
@@ -16,6 +17,9 @@ import { applyBookCatalogGate } from '@/lib/library/publish-gate';
 import { isReadingDoneStatus } from '@/lib/library/reading-lifecycle';
 import { fetchPublishedBookWordSetCounts } from '@/lib/library/word-set-counts';
 import type { PublishedBook } from '@/lib/library/published-book';
+import { asAudienceBand, childLevelCeiling, countShelfReadingKinds, coveredFirst, shelfEntryLevel, shelveForBand } from '@/lib/library/band-shelf-catalog';
+import { shelfReadingLines } from '@/lib/curriculum/reading-lines';
+import type { AudienceBand } from '@/lib/learner/audience';
 import { reviewedBookShowcase, reviewedBookIllustrationStatus } from '@/lib/reader/reviewed-book-illustrations';
 
 /** 만화 히어로에 노출할 최대 도서 수 (커버 조회 상한과 동일) */
@@ -49,18 +53,25 @@ export default async function LibraryBooksPage({
 
   // 학습자 V레벨 — i+1 적합도 판정용 (미진단 시 0 → 배지 미표시)
   let userVLevel = 0;
+  let userDiagnosed = false;
   // 학습자 단계 — 추천 길이/cold-start 가중 (user_stats 미존재 시 cold)
   let userMastery: 'cold' | 'warm' | 'hot' = 'cold';
+  // 구간 서가(지시함 ⑩-2) — 학습자 구간을 모르면 목록을 거르지 않는다.
+  let audienceBand: AudienceBand | null = null;
   const {
     data: { user },
   } = await client.auth.getUser();
   if (user) {
     const { data: profile } = await client
       .from('user_profiles')
-      .select('current_v_level')
+      .select('current_v_level, v_level_diagnosed_at, audience_band')
       .eq('user_id', user.id)
       .maybeSingle();
-    userVLevel = (profile as { current_v_level: number | null } | null)?.current_v_level ?? 0;
+    const prof = profile as { current_v_level: number | null; v_level_diagnosed_at: string | null; audience_band?: string | null } | null;
+    audienceBand = asAudienceBand(prof?.audience_band);
+    userVLevel = prof?.current_v_level ?? 0;
+    // 진단 여부 = 진단 시각이 있거나 V1 이상 (V0 으로 진단받은 학습자도 진단 완료)
+    userDiagnosed = prof?.v_level_diagnosed_at != null || userVLevel > 0;
 
     const { data: stats } = await client
       .from('user_stats')
@@ -93,6 +104,7 @@ export default async function LibraryBooksPage({
   //   미리보기 0% 로 보인다 — 카탈로그는 그대로 그리고, 진행을 읽지 못했다고 따로 말한다.
   let progressUnavailable = false;
   let books: PublishedBook[] = [];
+  const readAlongByBook = new Map<string, { v: number | null; newWords: number | null }>();
   try {
     books = await pagedSelect<PublishedBook>(
       (from, to) =>
@@ -104,15 +116,42 @@ export default async function LibraryBooksPage({
               //   has_audio 불리언 하나를 만드는 것뿐인데, 2026-08-30 실측에서 그 열 하나가
               //   조회 payload 408KB 중 178KB(44%)를 차지했다 — 오디오를 가진 5권이
               //   권당 수십 KB짜리 챕터 매핑을 싣고 오기 때문이다. 아래에서 id 만 따로 받는다.
-              'id, title, author, cefr_level, cefr_band, book_v_level, ' +
+              'id, title, author, cefr_level, cefr_band, book_v_level, readable_from_v, ' +
                 'word_count, chapter_count, reading_minutes, cover_from, cover_to, cover_image_url, lexical_coverage, ' +
-                'is_picture_book, published_at, curation_metadata',
+                'is_picture_book, published_at, curation_metadata, shelf_age:age_band',
             ),
         )
           .order('published_at', { ascending: false })
           .range(from, to),
       '도서 카탈로그',
     );
+    // 함께 읽는 칸(그림책만) — 어린이 구간에서만 따로 읽는다. 열이 없거나 실패해도 카탈로그는 뜬다(빈 맵).
+    if (childLevelCeiling(audienceBand ?? 'general') !== null) {
+      try {
+        const rows = await pagedSelect<{ id: string; read_along_from_v: number | null; new_words_at_read_along: number | null }>(
+          (from, to) =>
+            client
+              .from('library_books')
+              .select('id, read_along_from_v, new_words_at_read_along')
+              .eq('status', 'published')
+              .eq('is_picture_book', true)
+              .not('read_along_from_v', 'is', null)
+              .range(from, to),
+          '도서 함께 읽는 칸',
+        );
+        for (const r of rows) readAlongByBook.set(r.id, { v: r.read_along_from_v, newWords: r.new_words_at_read_along });
+      } catch {
+        readAlongByBook.clear();
+      }
+    }
+    // 구간 서가 — 검색에서도 안 열릴 책은 빼고, 기본 목록에서만 빠질 책(고등·일반의 kids)은 shelf_hidden 으로 넘긴다.
+    // 어린이 구간은 칸 상한도 건다 — 연령대 all 인 V8 희곡이 미취학 서가에 오르지 않게(6막 1차 결함 #3).
+    // 입구 칸은 혼자·함께 읽는 칸 중 낮은 쪽 — 머리의 「함께 읽는 그림책」이 진열에도 오르게(6막 2차 N2).
+    books = shelveForBand(audienceBand, books, (b) => b.shelf_age, (b) =>
+      shelfEntryLevel(b.readable_from_v, readAlongByBook.get(b.id)?.v, b.is_picture_book === true),
+    );
+    // 어린이 서가는 표지 있는 책부터(6막 3차 R3-1).
+    if (childLevelCeiling(audienceBand ?? 'general') !== null) books = coveredFirst(books, (b) => b.cover_image_url);
   } catch {
     // 실패를 빈 목록으로 뭉개지 않는다 — 화면이 「아직 없어요」 대신 「못 불러왔어요」를 말한다.
     catalogFailed = true;
@@ -324,7 +363,14 @@ export default async function LibraryBooksPage({
   //   히어로 route 분기: 등록 → /text/[textId]/comic · 미등록 → 도서 상세(등록 흐름)
   //   커버는 실제로 그려지는 히어로 N개만 (커버 1장 = 전권 payload — lib/comic/catalog.ts 주석 참조)
   const comicCatalog = await fetchComicCatalog(client, { coverLimit: HERO_N });
-  const comicHeroes: ComicHeroItem[] = comicCatalog.slice(0, HERO_N).map((c) => {
+  // 히어로도 구간 서가를 따른다 — 서가에서 빠진(또는 기본 목록에서 숨긴) 책은 히어로에 올리지 않는다.
+  const heroAllowed = audienceBand
+    ? new Set(books.filter((b) => !(b as { shelf_hidden?: boolean }).shelf_hidden).map((b) => b.id))
+    : null;
+  const comicHeroes: ComicHeroItem[] = comicCatalog
+    .filter((c) => heroAllowed === null || heroAllowed.has(c.bookId))
+    .slice(0, HERO_N)
+    .map((c) => {
     const e = enrollmentByBook.get(c.bookId);
     return {
       bookId: c.bookId,
@@ -391,7 +437,8 @@ export default async function LibraryBooksPage({
   }
 
   books = books.map(book => ({ ...book, illustration: reviewedBookIllustrationStatus(book.id, book.chapter_count) }));
-  const totalBooks = books.length;
+  // 서가에 보이는 책만 센다 — shelf_hidden(고등·일반의 kids, 검색으로만 열림)은 빼야 목록 수와 맞는다
+  const totalBooks = books.filter((b) => !(b as { shelf_hidden?: boolean }).shelf_hidden).length;
   const myCount = books.filter(
     (b) =>
       b.enrollment_state === 'enrolled' ||
@@ -436,7 +483,30 @@ export default async function LibraryBooksPage({
       </nav>
     </header>
   );
-  const header = progressNote ? <>{hero}{progressNote}</> : hero;
+  // 미취학·초등 학습자 — 이 구간의 「두 가지 읽기」 두 줄(그 밖의 구간·비로그인은 아무것도 그리지 않는다).
+  // 숫자는 진열된 책을 센 값이다 — 「전체 도서 n」과 같은 정의(6막 2차 N2). 합 = 전체 도서.
+  const ceiling = audienceBand ? childLevelCeiling(audienceBand) : null;
+  const readingLines =
+    ceiling !== null && !catalogFailed ? (
+      <BandReadingLines
+        band={audienceBand}
+        lines={shelfReadingLines(
+          countShelfReadingKinds(
+            books.filter((b) => !(b as { shelf_hidden?: boolean }).shelf_hidden),
+            ceiling,
+            (b) => b.readable_from_v,
+            (b) => readAlongByBook.get(b.id)?.v,
+            (b) => readAlongByBook.get(b.id)?.newWords,
+          ),
+        )}
+      />
+    ) : null;
+  const header = (
+    <>
+      {hero}
+      {progressNote}
+    </>
+  );
   const feature = comicHeroes.length > 0 ? <ComicHeroCard items={comicHeroes} /> : null;
   return (
     <Screen width="shelf" background="bg2" padX="md">
@@ -456,11 +526,13 @@ export default async function LibraryBooksPage({
         ) : (
           <BooksExplorer
             books={books}
-            showcase={reviewedBookShowcase(books.map(book => book.id), illustrationMetadataByBook)}
+            showcase={reviewedBookShowcase(books.filter(book => !(book as { shelf_hidden?: boolean }).shelf_hidden).map(book => book.id), illustrationMetadataByBook)}
             userVLevel={userVLevel}
+            userDiagnosed={userDiagnosed}
             userMastery={userMastery}
             showAll={showAll}
             header={header}
+            lead={readingLines}
             feature={feature}
           />
         )}

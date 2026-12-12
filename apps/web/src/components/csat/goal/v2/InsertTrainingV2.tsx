@@ -34,11 +34,11 @@ export function InsertTrainingV2({training,onBook,summary}:{training:InsertTrain
         <p>먼저 두 위치에서 앞 문장을 잇고, 뒤 문장이 이어 받는지 비교해요. 정답 위치만 고르지 말고 제출 뒤 받은 해설과 대조해요.</p>
         {recheck?<Link className={s.button} href={recheck} data-testid="insert-recheck-open">바꾼 연습 뒤 적격 재확인 · {training.recheck!.label}</Link>:<p>{training.unavailable??'지금 열 수 있는 적격 재확인 자료가 없어요.'}</p>}
         {training.recheckResult&&<p data-testid="insert-recheck-result">후속 재확인: {training.recheckResult.correct?(training.recheckResult.evidenceMatch===true?'이 문항의 답·근거 일치':'답은 맞음 · 근거는 추가 확인 필요'):'이 문항에서 다시 막힘'}. 처음 적용 결과는 바꾸지 않아요.</p>}
-        {laterConfirmed&&training.nextCell&&<button className={s.primary} type="button" onClick={()=>onBook(training.nextCell!)}>후속 근거 확인 · 다음 약점 보기</button>}
+        {laterConfirmed&&training.nextCell&&<button className={s.primary} type="button" onClick={()=>onBook(training.nextCell!)}>후속 근거 확인 · 다음 자리 보기</button>}
         <a className={s.button} href="#rec-h" data-testid="insert-next-sheet">다음 시험 응답지 입력·확인</a>
       </div>}
       {training.outcome==='applied'&&<a className={training.nextCell?s.button:s.primary} href="#chk-h">기존 2주 점검·다음 시험으로 재확인</a>}
-      {training.outcome==='applied'&&training.nextCell&&<button className={s.primary} type="button" onClick={()=>onBook(training.nextCell!)}>다음 약점의 근거·교재 확인</button>}
+      {training.outcome==='applied'&&training.nextCell&&<button className={s.primary} type="button" onClick={()=>onBook(training.nextCell!)}>다음 자리의 근거·교재 확인</button>}
     </div>
     {!independent&&!needsRepair&&training.outcome==='collecting'&&<a className={s.button} href="#rec-h" data-testid="insert-next-sheet">다음 시험 응답지 입력·확인</a>}
     <p className={s.muted}>여기의 선택·힌트·교재 완료는 실력 판정이 아니에요. 목표 도달은 기존 적격 응답지 기준을 그대로 써요.</p>

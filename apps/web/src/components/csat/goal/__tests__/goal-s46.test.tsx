@@ -20,7 +20,7 @@ describe('점수로는 도달 · 칸으로는 아직(S46 §1-1)', () => {
   it('점수 등급 = 목표 · 칸 남음 → 두 사실을 한 문장에', () => {
     expect(met.reached).toEqual({ cellsMet: false, scoreMet: true })
     const said = scoreMetCellsLeftSays(met, 3)!
-    expect(said).toBe(`최근 실제 시험 점수는 목표 등급(3등급)에 닿았어요. 다만 그 등급을 안정적으로 받으려면 채울 칸이 ${met.gap!.order.length}개 남았어요 — 칸은 다음 응답지로 하나씩 확인해요.`)
+    expect(said).toBe(`최근 실제 시험 점수는 목표 등급(3등급) 조건을 채웠어요. 다만 그 등급을 안정적으로 받으려면 채울 칸이 ${met.gap!.order.length}개 남았어요 — 칸은 다음 응답지로 하나씩 확인해요.`)
     expect(said).not.toMatch(/판정|도달했/)
   })
   it('점수가 아직이면 · 점수가 없으면 말하지 않는다', () => {
@@ -29,7 +29,7 @@ describe('점수로는 도달 · 칸으로는 아직(S46 §1-1)', () => {
   })
   it('화면 — 목표 줄에 그 한 문장(「지금과 목표」 안)', () => {
     const html = renderScreen(GoalReachScreen as never, { initial: met, goal: { versionId: 1, targetGrade: 3, targetScore: 70, targetDate: '2026-12-27', weeklyMinutes: 300 } })
-    expect(html).toMatch(/data-testid="current"[\s\S]*data-testid="score-met-cells-left">최근 실제 시험 점수는 목표 등급\(3등급\)에 닿았어요\. 다만 그 등급을 안정적으로 받으려면 채울 칸이 \d+개 남았어요/)
+    expect(html).toMatch(/data-testid="current"[\s\S]*data-testid="score-met-cells-left">최근 실제 시험 점수는 목표 등급\(3등급\) 조건을 채웠어요\. 다만 그 등급을 안정적으로 받으려면 채울 칸이 \d+개 남았어요/)
   })
 })
 

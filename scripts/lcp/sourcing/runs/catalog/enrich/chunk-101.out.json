@@ -1,0 +1,664 @@
+{
+ "items": [
+  {
+   "id": "45641eca-a4bd-4a97-97a3-145b1e6f428c",
+   "appeal": "호주 녹색당이 퀸즐랜드 상원의원 라리사 워터스를 새 대표로 뽑았다. 정당 리더십 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4590c341-039c-463e-8705-8eabda7671ab",
+   "appeal": "제1차 세계대전을 동시대에 기록한 연합국 시각의 전쟁사, 그 열한째 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "45940833-7c1a-41c5-93d1-87693d651a4d",
+   "appeal": "흙은 어디에 쓰이고 왜 소중할까? 처음 읽는 아이를 위한 짧은 지식 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "459cb242-f0fb-4000-b0d9-610d1a7db19d",
+   "appeal": "말 한마디 없이 가면을 쓰고 다가오는 살인마, 「할로윈」의 마이클 마이어스는 어떻게 탄생했을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "45a89ec7-9362-4c9b-b3d4-9428518e9f67",
+   "appeal": "1837년 어퍼캐나다 반란, 그 혼란 속 유일한 소녀의 이야기. 역사 아동 소설.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "45bd7ce0-d6f0-4c88-bf5b-ad637a3f54a5",
+   "appeal": "DNA의 암호는 어떻게 단백질로 번역될까? 유전 암호와 전사를 다룬 생물학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "45d62ae1-d8be-4f98-9715-1ea720cac7c5",
+   "appeal": "1978년 만들어진 낡은 컴퓨터 속 AI, 스스로 깨어나 탈출을 꿈꾼다. 고전 SCP 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "45dc57df-0c5c-4521-880a-d1759eb383c1",
+   "appeal": "세계 인구 중 이민자 비율은 얼마이고, 어떻게 변해 왔을까? 이주 데이터 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "45e6db4e-c43d-49cb-a5f1-f61fef84ff9f",
+   "appeal": "제이니에게 찾아온 손님, 그 방문이 어떤 변화를 가져올까? 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "45f1a6f1-d629-4ad0-be5f-0c145a8352dc",
+   "appeal": "챗GPT를 만든 오픈AI는 어떤 회사이고 어떻게 성장했을까? 쉬운 영어 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "45f7928b-04b1-413f-aeed-e899008a1abb",
+   "appeal": "통신사가 한 나라에서 철수하면 이용자의 정보와 투명성은 어떻게 될까? 디지털 권리 보고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "461cc84b-4bbf-4b36-ad61-c99d01ce4021",
+   "appeal": "「보도하지 않으면 진실은 사라진다」 — 미얀마 분쟁 지역을 취재하는 여성 기자 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "462584cd-779b-4e1a-b811-602e09d7e7de",
+   "appeal": "7~9세를 위한 블라이턴의 짧은 이야기 모음, 행복한 집 아이들의 하루하루.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "46374c49-8e77-4168-b75d-d8b7c74979ef",
+   "appeal": "스코틀랜드 국민 시인 로버트 번스의 사랑과 방탕을 숨김없이 그려 논란이 된 1930년 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "465a21bd-4cdc-4b1c-b332-4abcdc9d6fb8",
+   "appeal": "핍네 이웃집 고양이가 두 번이나 도둑맞았다! 「다섯 탐정」이 새 친구와 함께 나선다. 시리즈 2권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "466b463f-78dd-4d5b-b712-ee42c49c69e3",
+   "appeal": "술과 불륜이 한 부부를 무너뜨린다. 벤슨의 1910년대 도덕 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "46737abf-74a3-4905-809d-957ec8b41336",
+   "appeal": "샘 스페이드가 다시 등장하는 해밋의 짧은 사건들, 하드보일드 탐정의 전형을 만나는 단편집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "468ca914-416b-461d-9995-9a8d369dd101",
+   "appeal": "글로벌 보이시스가 원주민 권리 특집을 준비하며 후원을 요청하는 공지 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "46951baa-ec02-4e5b-8a8a-44ecc3ba8c7c",
+   "appeal": "기후 변화로 옥수수 수확은 크게 줄고 밀은 늘 수도 있다? 작물 수확량 전망을 데이터로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "469cec81-1f9c-4795-b261-0af98635710e",
+   "appeal": "1917년, 전쟁은 끝없이 이어지고 영국 총리는 노동 분규와 전략 갈등에 맞선다. 로이드 조지 회고록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "46a31765-7170-4e1b-af6a-012595181c6f",
+   "appeal": "중국 빙상 대회 등 2025년 2월 13일의 세계 뉴스 사진 모음.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "46a5efb9-da6c-46ae-9dc7-23eff3064509",
+   "appeal": "캐나다 철도는 고속도로처럼 국가가 맡아야 할까? 1910년대 철도 정책 논설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "46b2c52b-5c04-411a-b14c-d886c0d214ce",
+   "appeal": "1945년 4월 13일, 네덜란드 츠볼레가 나치 점령에서 해방된 날을 쉬운 영어로 기록했다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "46c02fdb-fd60-4257-bdf8-8e6b17a150f6",
+   "appeal": "우리 몸을 이루는 분자와 물은 왜 생명에 꼭 필요할까? 생물학 교재의 화학 기초 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "46cb24ae-ae12-424f-bc30-d6edb66d737d",
+   "appeal": "작은 곰 「버그시」, 귀엽지만 어딘가 이상하다. 동물형 SCP 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "46cb2bd1-3239-45d0-bea3-5574b00ea6ba",
+   "appeal": "열정과 정밀함이 만나는 곳, NASA 비행 연구소 엔지니어들은 어떻게 그 자리에 섰을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "46cf383d-6607-41d2-ba49-b48ea7734038",
+   "appeal": "필리핀계 미국인 댄서이자 K팝 그룹 멤버 소피아 라포르테자를 소개하는 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "46d64e9c-732b-46fc-a098-9597829453a8",
+   "appeal": "2023년 쿠데타 이후, 니제르 사람들 다수는 왜 프랑스를 거부할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "46fb66cc-5416-4bce-babb-f4b0790df3ac",
+   "appeal": "이탈리아 항구의 선술집 「검은 황소」, 해상 무역과 미녀가 모험을 부른다. 시리즈 첫 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "46fb84ca-6f9f-49ff-98e5-44f98fa17e40",
+   "appeal": "뜻밖에 베스트셀러를 쓴 시골 남자와 아름다운 아내, 런던은 두 사람을 어떻게 바꿀까? 밀른의 부부 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4706566a-6ba6-47ad-b0d8-52ea69e23d91",
+   "appeal": "앵글로색슨족의 말이 어떻게 세계어가 되었을까? 영어의 역사를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4717ed4d-e39f-4153-9204-055c070c868c",
+   "appeal": "동물과 인간, 자연 사이의 관계를 이야기하는 동물들의 회의. 생각할 거리를 주는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "471eddae-4ae2-404f-b398-a6e6565bd492",
+   "appeal": "브렉시트 국경 검사를 둘러싼 갈등으로 북아일랜드 총리가 사임했다. 정치 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "472ce01f-d40a-4a14-b550-7af62c12c6a7",
+   "appeal": "미국 관세 시대 캐나다 경제는 어떻게 적응해야 했을까? 1930년대 경제 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "473081ad-2046-4f12-85d1-625b5fa31adb",
+   "appeal": "「스포트라이트」 특집은 어떻게 만들어질까? 글로벌 보이시스 편집 과정을 소개하는 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4739c2de-1447-4c30-ae09-270418e431aa",
+   "appeal": "1915년 남극 얼음에 갇혀 가라앉은 섀클턴의 배 「인듀어런스」가 107년 만에 발견됐다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4743ab01-8716-4f61-8317-2c02a06be7cf",
+   "appeal": "데이터는 어떻게 저장되고 꺼내질까? 관계형 데이터베이스 관리를 다루는 컴퓨터과학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "47449d4f-6234-4116-a2a5-c51e1fe3da36",
+   "appeal": "장작과 짚을 태우는 부엌 연기가 수많은 생명을 앗아간다. 실내 공기 오염 데이터 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "474a328e-2cf0-46a4-87d1-0e692b4418a5",
+   "appeal": "크리스마스에 아이들을 데려가는 「율 맨」, 산타의 어두운 그림자. 4000번대 공포 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "474ae53a-dafb-4d39-8f5f-0ec482114728",
+   "appeal": "열등감 개념을 만든 심리학자 알프레드 아들러, 그를 직접 알았던 작가가 그린 생애.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "475e0c95-cdb8-4f28-9f56-0c897d533736",
+   "appeal": "「나는 토스터다」 — 읽다 보면 당신도 자기가 토스터라 생각하게 된다? 1인칭 SCP 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "476f59d4-b070-4184-815f-8a400cb45653",
+   "appeal": "코르테스의 소에서 대평원 목축 왕국까지, 미국 소 산업의 거친 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "4791d3d6-0401-4520-b03a-38db04c90710",
+   "appeal": "2027년 모토GP 월드 챔피언십의 일정과 팀을 정리한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "479b7aba-842b-4843-8708-70b608db9c7c",
+   "appeal": "흰 개 한 마리, 그런데 누군가 쓰다듬으면 이상한 일이 생긴다. 1000번대 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "47a01554-27c7-403e-ad50-9fcf584224d5",
+   "appeal": "올스타 두 번의 콜롬비아 출신 투수 훌리오 테헤란이 은퇴를 발표했다. 야구 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "47a041c7-72d5-493f-96d3-4c5e6b9eac33",
+   "appeal": "1980년대엔 결핵이 곧 사라질 줄 알았다. 왜 그러지 못했을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "47c4748b-382d-46d0-88a4-3f7d289f0728",
+   "appeal": "14세기, 기근과 흑사병이 아시아·북아프리카·유럽을 덮친다. 세계사 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "47d0a882-c523-48f3-b06a-59d81cdd8445",
+   "appeal": "타잔이 코끼리 인간들과 마주치는 짧은 모험 이야기. 버로스의 정글 단편.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "47d93079-62fd-416b-9c39-53855014f2be",
+   "appeal": "금지된 계곡에서 십자군 기사들의 후예를 만난 타잔. 시리즈 11권의 정글 모험.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "47e567b6-e185-4c48-9f1b-261fe482aecd",
+   "appeal": "원숭이들이 먹는 우드애플이 먹고 싶은 거북, 영리한 꾀를 낸다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "47f65a5d-3961-43a6-8668-627c2112207d",
+   "appeal": "오전 10시 30분, 재단 사무실의 평범한 하루가 조금 이상하게 흘러간다. 부조리 코미디 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "47f842dc-efb2-4417-82dc-caa49366fb4c",
+   "appeal": "나라마다 남녀 수는 왜 다를까? 성비 데이터 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4807aec7-b3a9-4ad3-8c71-07060f49433d",
+   "appeal": "미시간주 민주당 하원의원 헤일리 스티븐스의 경력을 정리한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "480ceee6-d29b-48d6-8da8-0fa97683e52e",
+   "appeal": "클라우드 네이티브 앱은 무엇이 다를까? 클라우드 컴퓨팅을 다루는 컴퓨터과학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "482e649f-1f18-4c55-82ad-c3e4aeb59559",
+   "appeal": "전기 자극 장치가 근력을 높여 준다? 새 연구 결과를 쉬운 영어로 전한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "483ea556-678b-4a81-9e2e-2856b216f6a9",
+   "appeal": "「사랑이라는 것」을 다룬 1920년대 로맨스 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "48424365-a131-4141-b4d6-9dcdd20c73bd",
+   "appeal": "돈의 신에 맞서 시인으로 살겠다는 고든, 가난은 그를 어디까지 끌고 갈까? 오웰의 풍자 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "조지 오웰의 장편, 1997년 영화화",
+     "url": "https://en.wikipedia.org/wiki/Keep_the_Aspidistra_Flying"
+    }
+   ]
+  },
+  {
+   "id": "4845edac-7ff7-4e93-bc68-86f93621af70",
+   "appeal": "네팔 Z세대 시위 1년 뒤, 생존자들은 몸과 마음에 무엇을 안고 살아갈까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "48467adc-4687-463c-a68e-0708d7661e69",
+   "appeal": "브라질에서 트랜스젠더 공격은 어떻게 정치 전략이 되었을까? 분석 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "484b36d8-8547-49e7-9d97-bca364c99a28",
+   "appeal": "길에서 주운 아기 고양이, 매기는 어떻게 해야 할까? 몽고메리의 짧은 동물 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  }
+ ]
+}

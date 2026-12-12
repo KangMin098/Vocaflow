@@ -986,6 +986,8 @@ CardBack·WordLookupPopover 가 그린다. 카드가 어떤 예문을 고를지 
 
 ### 4️⃣ 라이브러리 도서 (LCP — Library Curation Pipeline)
 
+새 도서 발행 전환에는 `trg_lb_publish_minimum_words`가 본문 3,000단어 기준을 적용한다. 표시할 원본 삽화와 본문이 있는 지정 그림책 소스는 예외다. 기존 발행 도서는 유지한다. 개발 DB 원장 `20261206051118` · 저장소 SQL `20261206190000_lcp_book_minimum_word_count.sql`.
+
 | 테이블 | rows | size | 비고 |
 |---|---:|---:|---|
 | `library_books` | 20 | 760 kB | 도서 마스터 — status 10 단계 · 4축 난이도 (book_v_level · cefr_band · cefrj_level · flesch_kincaid_grade) · `librivox_audio` JSONB · `cover_image_url` · `copyright_safe_in_kr` · `is_picture_book` (GENERATED · 삽화≥4+단어<5000 · judgeIPlusOne -7pp 보정) · `source` CHECK 16종(gutenberg · standard_ebooks · wikisource · wikibooks · simple_wikipedia · openstax · open_library · hathitrust · voa_learning · librivox · storyweaver · pressbooks · manual · **gdl · book_dash · bloom** — `20261204130000_lcp_new_sources_check`, lit2go 는 `20261204180000_lcp_remove_lit2go_source` 로 제거) · 그림책 소스 표기는 `curation_metadata.attribution`({text,license,source,source_url,fetched_at}) |
@@ -2322,3 +2324,18 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 - 2026-11-27: 라인아트 애니메이션은 영구 폐기했고 앱의 조회·스펙 API·검증 패키지를 제거했다. 이 테이블은 기존 스키마 이력으로 남으며 이번 코드 전환에서 DB 데이터·구조는 변경하지 않았다. 현재 정적 삽화는 이 테이블을 읽지 않는다.
 - 이전 spec의 `lines[].sentence`는 `library_chapters_master.sentence_offsets` 순번, `content_hash`는 원문 sha256이었다. 과거 시드와 검증 코드는 Git 이력에서만 참조하며 현재 제작 계약으로 사용하지 않는다.
 - 되돌리기: `_rollback_20261121160000_book_lineart_specs.sql`(drop table).
+
+
+## 학습자 구간·읽히는 칸 (2026-12-05 · 지시함 segment-design · 사용자 승인 적용)
+
+| 마이그레이션 | 더한 것 |
+|---|---|
+| [20261205130000](../supabase/migrations/20261205130000_s2_readable_level.sql) | `library_books`·`library_articles` 의 `readable_from_v`(95% 첫 칸)·`comfortable_from_v`(98%) · 글 `lexical_coverage` · 함수 `readable_from_cov` · `article_coverage_from_words` · `compute_article_coverage(_batch)` · 트리거 `trg_*_readable_from_v` |
+| [20261205130001](../supabase/migrations/20261205130001_s6_d1_learner_band_fields.sql) | `user_profiles.audience_band`·`school_grade`·`birth_year`·`purposes` + 일관성 CHECK |
+| [20261205130002](../supabase/migrations/20261205130002_s6_d2_v_level_diagnosed.sql) | `user_profiles.v_level_diagnosed_at` · `user_v_level_is_diagnosed(uuid)` · 승급·추출 함수 6개가 V0 진단자를 진단됨으로 읽음(원본 `_s6_fn_backup`) |
+| [20261205130003](../supabase/migrations/20261205130003_s6_d3_curriculum_rungs_level_events.sql) | `curriculum_rungs`(V0~V8 초안) · `level_events` |
+| [20261205130004](../supabase/migrations/20261205130004_s6_d4_guardian_consents.sql) | `guardian_links` · `user_consents`(철회만 허용) |
+| [20261205190000](../supabase/migrations/20261205190000_vocaflow_levels_capability_columns.sql) | `vocaflow_levels.capability_name_ko`·`kr_reality_line`·`kr_advanced_line`·`kr_exam_line`·`kr_public_line`(어드민 전용)·`dict_cumulative_count` |
+| [20261205220000](../supabase/migrations/20261205220000_segment_supply_age_band_audit.sql) | 단어장 `set_v_level`(P75)·`set_v_min/max`·`age_band` · 도서·글·만화 `age_band` · 만화 읽히는 칸 컬럼 · `shared_dictionary.kid_safe` · `dictionary_exam_frequency` · `curriculum_supply()` · `audit_logs`+`log_audit()` |
+
+적용됨(검수 세션 `execute_sql` · `schema_migrations` 미등록): 위 `20261205220000` · `20261205210000`(curriculum_rungs.can_do_by_area · readiness 키) · `20261205230000`(단어장 `set_learn_v` 배울 칸 P50·`set_v_hist` 칸별 수 — 학습자·추천·공급 지도는 이것을 쓴다). 승인 대기(파일만): `20261205233000`(funnel_events 이벤트 3종). 칸 정의는 코드 `apps/web/src/lib/library/readable-level.ts` 한 곳. 측정 근거 [V_LEVEL_KR_BASELINES](./V_LEVEL_KR_BASELINES.md).

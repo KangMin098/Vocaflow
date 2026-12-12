@@ -1,0 +1,644 @@
+{
+ "items": [
+  {
+   "id": "74a9643a-31c1-4abd-89b5-09c3d1fe75dc",
+   "appeal": "개기일식 때 NASA 조종사들이 달 그림자를 비행기로 쫓았다. 하늘 위에서 한 일식 관측 이야기.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "74ae78ab-f2fd-456d-a092-a79347f4b09f",
+   "appeal": "우주왕복선 엔데버가 LA 거리를 지나 박물관으로 옮겨지던 날. NASA 사진가들이 그 장면을 돌아본다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "74ae8601-5ccc-4e92-93ea-58c508473025",
+   "appeal": "학교가 피란소가 된 가자지구. 수백 가족이 한 공간을 나누며 사생활이 사라진 삶을 전한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "74aef7f7-b952-47b3-9fa9-8fdef74a537c",
+   "appeal": "'[형용사] [동물]'처럼 빈칸 채우기 형식으로 쓴 SCP 농담 문서. 재단 형식 자체를 비튼다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "74b12cd0-00fc-460d-8ad7-8207d0566168",
+   "appeal": "어디로도 가지 않는 표. 탈출을 꿈꾸는 아이티 사람들을 노리는 여행 사기를 고발한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "74c145de-4b73-4f94-a00e-d1cc06adfc7a",
+   "appeal": "미식축구 최고 선수에게 주는 NFL MVP상. 그 역사와 수상자를 쉬운 영어로 소개.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "74ce1912-6de1-40a1-a26b-ac68397efdb7",
+   "appeal": "콩고민주공화국 킨샤사 외곽에서 끊어진 전선이 시장에 떨어져 26명이 숨졌다. 사고 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "74e1bd50-5468-446f-8dbb-42d53f4d059e",
+   "appeal": "'strike a chord'는 무슨 뜻일까. 1분 안에 영어 관용구 하나를 익힌다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "75066f59-6317-48b5-b1f1-7e07946296aa",
+   "appeal": "1920년대 번영과 대중문화, 그리고 그 반동. 광란의 20년대를 다루는 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7527fe66-a6f9-46f4-8510-454db9e74d4a",
+   "appeal": "도비는 비밀을 많이 알고 제인은 하나도 모른다. 비밀 하나만 알려 달라는 제인의 부탁. 몽고메리의 어린이 이야기.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "75425530-4fcc-45ae-a6a3-c832b476deca",
+   "appeal": "미국 정부가 망명자 채용을 차별했다며 스페이스X를 고소했다. 법무부 소송 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "75536ce4-2570-4587-ae37-90b9340a6111",
+   "appeal": "결혼식 하객들은 서로 어떤 사이일까. 신부를 둘러싼 사람들의 사연을 엮은 몽고메리의 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "75591909-3b00-4fb9-a007-ff7e4042db3f",
+   "appeal": "대통령을 지낸 뒤 대법원장까지 된 유일한 인물 윌리엄 하워드 태프트. 쉬운 영어로 읽는 전기.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "755e4218-c0fd-44d7-8ed2-c2a3b800d74c",
+   "appeal": "불이 사람의 모양을 하고 스스로 움직인다. 연료를 찾아 퍼지는 SCP-457.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7565df14-ee67-48b1-b5d4-2741b5c2e4e6",
+   "appeal": "모디 인도 총리가 벵골만 국가들의 BIMSTEC 정상회의에 화상으로 참석했다. 외교 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "7584fbac-8836-4c32-a092-efd784583edb",
+   "appeal": "돈도 친구도 없이 파리에 온 음악가 장크리스토프. 예술 시장의 허영과 싸운다. 롤랑 대하소설의 영역본.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "75924768-12db-49a5-af8a-1f8071e8839e",
+   "appeal": "세계의 식량 공급은 어떻게 변했을까. 나라마다 먹을 것이 얼마나 다른지 데이터로 탐색한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "75b274b9-3321-4c18-bd38-31e9a331b329",
+   "appeal": "롤랑이 쓴 베토벤 짧은 전기, 프랑스어 원문. 고통 속에서 음악을 만든 사람의 초상.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "75b617c3-a97e-4f3f-987f-84d5c345b2b1",
+   "appeal": "아기 원숭이의 집은 늘 지저분하다. 배가 고픈데 바나나가 어디 있는지 모르겠다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "75bba81d-7510-45ff-9709-3c67441be7c4",
+   "appeal": "플로리다 학생들이 우주정거장의 NASA 우주비행사에게 질문한다. 교신 일정이 바뀐 안내문.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "75bd54c6-d018-416c-afff-fedb590f4325",
+   "appeal": "아테네 철도청 근처에서 폭탄이 터졌다. 사전 경고 뒤 일어난 폭발 사건 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "75c15c59-397f-4b36-b7ed-e8c20844120a",
+   "appeal": "원하는 건 무엇이든 주는 악마의 거래. 그런데 그 대가는? 협상을 기록한 SCP-738.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "75ce769a-a7fb-4bfb-9b79-abe53e6d11eb",
+   "appeal": "남북전쟁 무렵 컬럼비아강의 증기선 사업. 거대 회사에 맞서는 개인의 싸움. 헤이콕스의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "75d12852-1441-4ec8-878a-f322e8bd8c49",
+   "appeal": "버지니아에서 원숭이두창 의심 사례가 보고됐다. 2022년 확산 초기의 보건 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "75e09a71-0f4a-43b4-ad39-b799e0ab162a",
+   "appeal": "'method' 같은 과학 용어는 어떻게 발음할까. 짧은 발음 수업.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "75e1e33a-5f45-421c-a5e8-e9dc37d1df18",
+   "appeal": "반기억 부서가 마주한 우주적 공포. 기억할 수 없는 빛에 관한 qntm의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7603891f-8f33-4512-9491-dd0cc4e15276",
+   "appeal": "제한된 어휘와 느린 속도의 VOA 학습 영어 팟캐스트 한 회. 듣기 연습용 대본.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "76157b34-2ff8-40b7-8562-f1670cc5bb3c",
+   "appeal": "심리학자는 어떻게 연구할까. 연구 방법과 결과 분석, 연구 윤리를 다루는 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7618e5bd-2023-421b-90ea-3ac10669ed8d",
+   "appeal": "아무것도 아닌 것의 챔피언들. 생각의 세계 '누스피어'를 무대로 한 qntm의 반기억 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7625cbed-cdcf-4620-b4c2-a251b5e7e5de",
+   "appeal": "'재단'이라는 이름의 SCP-3301. 신을 자처하는 존재와 재단의 이야기가 얽힌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7635b545-acf5-4c67-ba47-778698d2213f",
+   "appeal": "마을 노파들이 저주를 퍼붓기 시작하자 아일랜드 청년들은 산으로 올라간다. 던세이니의 유머 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "76556e81-9c0b-4c0d-bf78-cc52b97504d8",
+   "appeal": "아르헨티나 만화 『엘 에테르나우타』와 알고리즘 시대의 시민 저항. 인권 단체가 새 세대와 만나는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "76665a39-5363-4d4a-a9c1-b8232608aac6",
+   "appeal": "주류 판매점에 숨어든 너구리가 술병을 깨고 취해 쓰러져 있었다. 버지니아의 황당한 사건 기사.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7666cd38-abd7-4390-9919-afc408683244",
+   "appeal": "몸은 어떻게 균형을 유지할까. 항상성, 소화, 순환과 호흡을 다루는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "767978b5-d438-42b6-b03a-14eb2c8d9727",
+   "appeal": "크리스마스는 왜, 어떻게 기념할까. 성탄절의 의미와 풍습을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "7695c48d-0ba0-45b4-bef2-1843b4d064a3",
+   "appeal": "겨울 숲과 들판에서 무엇을 볼 수 있을까. 블라이턴이 아이들에게 계절 자연을 소개하는 책.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7695dc46-d853-4304-8965-96eb384fcd40",
+   "appeal": "전자는 정확히 어디에 있을까. 확률로만 말할 수 있는 '전자구름'을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7696e455-f5c0-47c2-a3ba-a5960fa7e965",
+   "appeal": "보험사 CEO 살해 용의자 루이지 맨지오니에게 미국 검찰이 사형을 구형하기로 했다. 사건 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "76b709c9-f011-4686-a096-71df2cff9666",
+   "appeal": "게임용 그래픽카드 회사가 AI 시대의 핵심 기업이 됐다. 엔비디아를 쉬운 영어로 소개.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "76b7ee3e-b5ae-46f9-a0bc-ff28f491df96",
+   "appeal": "1990년 일본 고교생 이시다 료코가 등교 시간에 닫히는 교문에 끼여 숨졌다. 학교 규율을 되묻게 한 사건.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "76bc3c18-dbb9-425a-9ac9-4dba350f04fe",
+   "appeal": "오피오이드, 코카인, 대마는 얼마나 쓰이고 얼마나 많은 이를 해치나. 불법 약물 데이터 주제 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "76d7e584-31b7-46cc-be4a-179c43910bba",
+   "appeal": "2025년 3월 13일 세계 뉴스 사진 모음. 사진 한 장과 짧은 설명으로 하루를 본다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "76db0377-05a2-45a6-ba94-3459c806dbb9",
+   "appeal": "바이러스는 살아 있는 걸까. 바이러스의 구조, 감염, 예방을 다루는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "76ecad20-605f-4972-941e-e194f3eaacfc",
+   "appeal": "아프리카 최다 우승국 이집트 축구 대표팀을 쉬운 영어로 소개하는 문서.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "76f34ae4-ef7e-4b72-a62e-f83bf72c96a8",
+   "appeal": "재단 밈·정보 위해 부서에 들어온 신입. 1인칭으로 듣는 첫날 오리엔테이션은 첩보물 같다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "76fb1c37-fd9b-457f-8018-187393357241",
+   "appeal": "나치가 집권한 독일, 한 가족이 정치 때문에 갈라진다. 영화로도 만들어진 반파시즘 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: The Mortal Storm (novel)",
+     "url": "https://en.wikipedia.org/wiki/The_Mortal_Storm_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "76fbf578-3b66-4ac5-a226-2cd30c134384",
+   "appeal": "동물 왕국에 물이 말랐다. 왕이 회의를 열었는데 토끼가 나선다. 토끼는 어떤 꾀를 낼까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "77070b97-4599-4f3c-a321-73bfd9fd86e2",
+   "appeal": "한때 충돌 확률이 꽤 높다던 소행성 2024 YR4. NASA가 위험을 거의 0으로 낮췄다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7723a3c6-3973-4402-9fee-62c604a354b2",
+   "appeal": "경제 원리를 실제 사례에 바로 적용하며 배우는 미시경제학 교과서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "7726eb20-80b7-4761-a870-e23266784ade",
+   "appeal": "화면을 오래 보면 눈이 지친다. 전문가가 알려 주는 디지털 눈 피로 예방법.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "77359c21-5a51-4031-b0b8-6303a7411601",
+   "appeal": "늙은 선원 사촌 리틀 조지와 빅 조지가 한 집에 산다. 사소한 다툼이 집을 둘로 가른다. 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "774a2090-6ca3-484e-a6d0-a2d3e11fe746",
+   "appeal": "캐나다 경제 발전을 움직인 중요한 요인들. 이니스가 영국 학회에서 발표한 논문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "7758160d-d764-4e11-9531-f606d5a9e57a",
+   "appeal": "호르몬은 어떻게 몸을 조절할까. 내분비계를 다루는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "775a1fe3-1d6b-4f53-bd44-44a1742bc7bf",
+   "appeal": "미국이 아이티인 임시보호 지위를 끝내면 무슨 일이 생길까. 폭력 속의 송환 문제를 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "775b59c4-8319-4e59-a89d-04a299de4617",
+   "appeal": "3~7kW급 홀 추진기를 겨루는 NASA 전기 로켓 챌린지의 개요. 대회 조건을 정리했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "7767be86-b72e-4d5e-b1be-3154ed838462",
+   "appeal": "미국의 연쇄살인범 제프리 다머. 그의 범행과 최후를 쉬운 영어로 기록한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "77702311-de7e-4f76-9092-e0fa41861b4d",
+   "appeal": "화성 너머로 갈 NASA 우주 원자로 SR-1 프리덤. 핵 전력 모듈 개발이 진척됐다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7775be2e-794b-49ae-b6cd-dba9047019f9",
+   "appeal": "유럽연합이 암호자산 규제법(MiCA)에 합의했다. 비트코인 시대의 규칙을 다룬 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "777d05e7-aead-4756-bbd8-ca3c3f8ca596",
+   "appeal": "『푸른 산호초』 작가 스택풀의 1912년 소설. 석방 명령서 한 장이 사람들의 운명을 바꾼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "777db46b-1c8b-4772-a1cf-d33a76bb2baf",
+   "appeal": "extend와 expand는 어떻게 다를까. 늘어남을 뜻하는 동사들을 구별하는 수업.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

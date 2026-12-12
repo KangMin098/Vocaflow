@@ -16,6 +16,7 @@ import { requireAdmin } from '@/lib/auth/require-admin'
 import {
   countAdminArticles,
   getArticleStatusCounts,
+  getArticleRungSupply,
   getPublishedCoverage,
   listAdminArticles,
   listSourceFeedHealth,
@@ -50,7 +51,7 @@ export default async function AdminArticlesPage({ searchParams }: PageProps) {
     <div className="flex flex-col gap-6 p-6">
       <PageHeader />
       {/* key: 뷰가 바뀌면 새 Suspense 경계 → 필터를 눌렀을 때 낡은 표가 남지 않는다. */}
-      <Suspense key={`${view.stage}|${view.status}|${view.source ?? ''}|${view.page}`} fallback={<Fallback />}>
+      <Suspense key={`${view.stage}|${view.status}|${view.source ?? ''}|${view.band ?? ''}|${view.page}`} fallback={<Fallback />}>
         <Content view={view} />
       </Suspense>
     </div>
@@ -62,11 +63,13 @@ async function Content({ view }: { view: ArticleConsoleView }) {
   const listFilter = {
     statuses: statusesForFilter(view.status) ?? undefined,
     source: view.source,
+    band: view.band,
   }
 
-  const [counts, coverage, feedHealth, articles, listTotal] = await Promise.all([
+  const [counts, coverage, rungSupply, feedHealth, articles, listTotal] = await Promise.all([
     getArticleStatusCounts(),
     getPublishedCoverage(),
+    getArticleRungSupply(),
     listSourceFeedHealth(),
     needsList
       ? listAdminArticles({ ...listFilter, page: view.page, pageSize: ARTICLE_LIST_PAGE_SIZE })
@@ -82,6 +85,7 @@ async function Content({ view }: { view: ArticleConsoleView }) {
       counts={counts}
       stats={statsFromCounts(counts)}
       coverage={coverage}
+      rungSupply={rungSupply}
       feedHealth={feedHealth}
     />
   )

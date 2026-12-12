@@ -16,7 +16,13 @@ export const dynamic = 'force-dynamic'
 export default async function AdminCsatNewPage() {
   await requireAdmin('/admin/csat/new')
   const view = await loadOrderView()
-  // 학년 이름은 독해 시리즈의 계단(학령 정본 SERIES_SPINE 의 순서)에서 가져온다 — 여기서 짓지 않는다.
-  const grades = [...new Set(view.volumes.filter((v) => v.seriesId === 'reading').map((v) => v.schoolBand))]
-  return <OrderWizard {...view} guide={<MakeGuide grades={grades} seriesList={view.seriesList} />} />
+  // 수준은 V 눈금 정본(`level-scale` · V1~V8)과 통일 표기에서 온다(2026-12-05). 예전에는 독해 시리즈
+  // 계단의 옛 학령 라벨을 빌렸는데, 새 시리즈는 `step` 이 권 번호라 그 라벨이 수준을 말하지 않는다.
+  const grades = view.levels.map((l) => l.label)
+  return (
+    <OrderWizard
+      {...view}
+      guide={<MakeGuide grades={grades} seriesList={view.seriesList} brandList={view.brandList} />}
+    />
+  )
 }

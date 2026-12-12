@@ -1,0 +1,122 @@
+{
+  "checked_at": "2026-12-06",
+  "inbox_source_number": 51,
+  "scope": "grouped rights/access investigation only; no book/chapter/PDF/image requests",
+  "selection_contract": {
+    "origin": "docs/proposals/lcp-sourcing-request.inbox.md:330",
+    "allowed_license": "CC BY only, exact title-level license required",
+    "excluded_licenses": ["CC BY-NC", "CC BY-ND", "CC BY-NC-ND", "CC BY-NC-SA", "CC BY-SA", "unknown"],
+    "target_cap": 500,
+    "target_cap_is_actual_supply": false,
+    "must_be_additional_to_doab": true,
+    "doab_novelty_checked": false,
+    "individual_titles_screened": 0
+  },
+  "sources": [
+    {
+      "source": "ucl_press",
+      "name": "UCL Press",
+      "robots_url": "https://uclpress.co.uk/robots.txt",
+      "direct_robots_status": 403,
+      "access": "blocked_stop",
+      "further_requests_after_block": 0,
+      "policy_url": "https://uclpress.co.uk/publish-with-us/an-introduction-to-open-access-licensing/",
+      "policy_evidence_level": "official publisher search-index text returned before the access block; policy page not opened",
+      "rights_observation": "공식 안내는 책에 CC BY-NC를 권장하며 다른 라이선스를 개별 협의한다. 무료 내려받기나 UCL 대학의 논문 정책을 UCL Press 도서의 CC BY 증거로 삼을 수 없다.",
+      "individual_titles_screened": 0,
+      "eligible_candidates": 0,
+      "total_catalog_size": null,
+      "reason": "robots endpoint 403; stopped before item metadata and item-level license verification"
+    },
+    {
+      "source": "springeropen",
+      "name": "SpringerOpen books",
+      "robots_url": "https://www.springeropen.com/robots.txt",
+      "direct_robots_status": 404,
+      "access": "robots_unverified_no_item_crawl",
+      "policy_url": "https://www.springernature.com/gp/open-science/policies/book-policies",
+      "policy_evidence_level": "official Springer Nature policy search-index text, not an individual SpringerOpen book",
+      "rights_observation": "현행 책 정책: 기본 CC BY-NC-ND, 선택 CC BY. 책별 확인 필수.",
+      "policy_is_item_license": false,
+      "canonical_body_host_verified": false,
+      "individual_titles_screened": 0,
+      "eligible_candidates": 0,
+      "total_catalog_size": null,
+      "reason": "robots endpoint returned 404; canonical book metadata/body host and its allowed access not verified. Journal article search hits and historical CC BY publisher guidance do not establish current book rights."
+    },
+    {
+      "source": "open_book_publishers",
+      "name": "Open Book Publishers",
+      "robots_url": "https://www.openbookpublishers.com/robots.txt",
+      "cached_web_robots_observation": "User-agent:* followed by empty Disallow was returned by web; not the actual local client response",
+      "direct_robots_status": 429,
+      "access": "rate_limited_stop",
+      "further_requests_after_block": 0,
+      "policy_evidence_level": "not_verified_after_access_block",
+      "rights_observation": "접근 차단 후 정책·개별 책을 추가 요청하지 않았으므로 라이선스 통과를 주장하지 않는다.",
+      "individual_titles_screened": 0,
+      "eligible_candidates": 0,
+      "total_catalog_size": null,
+      "reason": "actual client 429 takes precedence over a cached empty-Disallow view; no retry, alternate host, identity change or bulk metadata requests"
+    },
+    {
+      "source": "ubiquity_press",
+      "name": "Ubiquity Press",
+      "robots_url": "https://www.ubiquitypress.com/robots.txt",
+      "direct_robots_status": 200,
+      "access": "robots_disallow_for_collector_stop",
+      "collector_user_agent": "VocaflowCatalog/1.0 (research)",
+      "applicable_group": "User-agent:* Disallow:/",
+      "named_bot_allow_groups_exist": true,
+      "changed_user_agent_to_allowed_bot": false,
+      "further_direct_requests_after_robot_review": 0,
+      "policy_evidence_level": "no publisher policy or item-level license verification; unrelated indexed book content is not publisher policy",
+      "rights_observation": "현재 수집기 UA는 이름이 명시된 허용 bot이 아니므로 전체 금지 규칙이 적용된다. 다른 bot 이름으로 바꾸지 않았으며 개별 책 권리는 미확인이다.",
+      "individual_titles_screened": 0,
+      "eligible_candidates": 0,
+      "total_catalog_size": null,
+      "reason": "robots wildcard disallows all; APIs and authentication/notification paths are also disallowed in named allow groups. No API or sitemap crawl performed."
+    }
+  ],
+  "attribution_requirements_if_resumed": [
+    "실제 저자·편집자·기여자 역할, 원문 제목·판·출판사·DOI/ISBN·원문 URL을 보존",
+    "책/장마다 표시된 CC BY 버전·근거 URL과 별도 제한을 확인하고 NC·ND·불명은 제외",
+    "제3자 이미지·도표·표지·부가 콘텐츠 권리는 책의 기본 라이선스에 자동 포함시키지 않음",
+    "본문 텍스트와 이미지·미디어를 분리하고 변경·발췌·번역 표시를 보존",
+    "동일 작품·판을 DOI/ISBN 및 저자+제목으로 DOAB와 대조하기 전 신규 공급이라고 세지 않음"
+  ],
+  "receivers": {
+    "source_keys": ["ucl_press", "springeropen", "open_book_publishers", "ubiquity_press"],
+    "seed_fetcher_supported": false,
+    "article_collector_supported": false,
+    "book_body_receiver_supported": false,
+    "article_body_receiver_supported": false,
+    "live_source_checks_verified": true,
+    "live_check_tables": ["library_seed_catalog", "library_article_seed_catalog", "library_books", "library_articles"],
+    "registered_source_count": 0,
+    "manual_or_other_source_substitution_used": false
+  },
+  "counts": {
+    "publishers_investigated": 4,
+    "individual_titles_screened": 0,
+    "title_level_cc_by_verified": 0,
+    "catalog_candidates_created": 0,
+    "receivable_pass_candidates": 0,
+    "publisher_catalog_total": null,
+    "db_metadata_selects": 1,
+    "db_writes": 0,
+    "source_check_changes": 0,
+    "book_or_chapter_body_requests": 0,
+    "pdf_or_epub_downloads": 0,
+    "image_requests": 0,
+    "existing_rows_changed": 0
+  },
+  "disposition": "hold_no_candidates_created",
+  "limits": [
+    "0 is the number of titles screened/created/eligible in this investigation, not a claim that these publishers have no CC BY books.",
+    "500 is the requested upper bound, not an observed count.",
+    "No item-level rights review, body availability test, DOAB overlap test or full publisher inventory was performed.",
+    "Policy and search results may differ by imprint/date; publisher-level claims never replace title-level evidence.",
+    "No requests were made to book-body, image, restricted API, auth or notification routes."
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "chunk": "03",
+  "gates": [
+    "O2",
+    "O6"
+  ],
+  "definition": "docs/curriculum/ORIGINAL_GATES.md",
+  "output": "scripts/compose/original-gates/reviews/chunk-03.review.json",
+  "items": [
+    {
+      "article_id": "22634dee-2bd3-46fe-befb-906b3c136379",
+      "content_hash": "cac5337ef8b0f2a7a21df28e8fca506f10631af2d37ce67b95f8598f6cec89a1",
+      "title": "The Blue Door",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Rosa reached the station of an unfamiliar city with two heavy suitcases. The signboard above the platform was in a language she was unable to read. She stood in the same position for several minutes with a blank look. A woman named Elena stopped beside her and asked a short question. Rosa showed her the address written on a piece of paper. Elena studied it and said the place was not far.\n\nThey walked out onto the pavement together into a cold February wind. Elena carried one bag without being asked, and Rosa let her. The route went under a low, scary bridge and then up a narrow alley. Rosa tried to say thank you, but her spelling of the words was poor. Elena laughed and told her it did not matter at all. They passed a bakery with a red roof and turned left at the corner.\n\nThe street was quiet, and neither of them said very much. Elena pointed at a blue door in the middle of the block. Rosa checked the number against her slip of paper and found it correct. To be honest, she felt a positive kind of relief that made her want to sit down. Elena set the bag on the doorstep and stepped back from it. Rosa asked for her name so that she could write a proper letter of thanks.\n\nElena said her name and then said it did not matter. She was already walking back toward the station by then. Rosa watched her go and waited for her to disappear around the distant corner. That evening Rosa copied the name onto the flap of her notebook. She had learned a lesson about a fear she had brought with her. It was a small thing, and it changed the whole shape of the day."
+    },
+    {
+      "article_id": "2361ed6d-c05a-407e-8ba6-fa388d2d99c5",
+      "content_hash": "8f5501d7c23cd718b3f6f16581ba6c691904e09bc2eceefaad909dfb14b56048",
+      "title": "Stiffness Is Mostly a Habit",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "In the first years of life a child can bend forward at the hip and put both hands flat on the floor. At that age the cartilage and collagen around each sinew hold plenty of moisture and slides over itself. Later that cartilage loses moisture and settles into the shapes we use most. An adult who slouches for long hours is teaching the sinew to stay closed. The change is slow, so most people notice it only when a simple crouch begins to ache. By then it feels settled, and many decide that a stiff spine and hip is part of growing old.\n\nHowever, tests of older movers and their mobility point the other way. Adults who stretch each hamstring and tendon with care get back much of the mobility they gave up. The change arrives slowly, since cartilage answers to steady work rather than one hard afternoon. What changes first is not the muscle but the willingness of the mind to allow the crouch. A short daily squat beats a long weekly hour. Age closes the spine a little, yet most of what we call old age records our posture."
+    },
+    {
+      "article_id": "2409277f-2683-451e-8c18-bbbd7c0526e8",
+      "content_hash": "916b44214dae97fdf5b43036c8b14312a451e4334f8524a297b2f7e4cab07700",
+      "title": "Building for the Ear",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A room decides what it is going to do to a sound before anybody inside it has spoken a word. Hard walls send sound straight back, and a small hard room returns it very quickly indeed. Each word then arrives on top of the word before it, and a listener stops being able to separate them. Soft surfaces take sound in and give very little of it back to the room. A room with too many soft surfaces feels dead, as though the speaker had quietly stepped outside the door. Neither of these is what anyone wants, so the work of building is always a mixture of the two.\n\nConcert halls show that mixture plainly to anyone who looks up at the walls. The walls are hard, because music needs a good deal of the sound to come back to the listener. They are broken into ridges and boxes, so that what returns arrives from many directions at slightly different times. A classroom is built the other way round, since a lesson needs words to be clear more than it needs music to be full. What is worth taking from all this is that a bad room is very rarely bad by accident. It is a room that was built carefully for one job and is now being asked to do another."
+    },
+    {
+      "article_id": "253e9e4b-751e-41f7-87ea-879928346a31",
+      "content_hash": "9dc7c843e896ce1ee14d3f8ede81529b29550eb8dd65d5c75e541305577e8f1d",
+      "title": "Before the Mouth Asks",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A body on a hot walk begins to lose water long before anything feels wrong. In the first hour, breath and skin carry it away quietly, and the walker notices nothing. Only later, when much of it is already gone, does the throat turn dry and thirst appear. That is the first delay, and it means the signal starts behind the loss it reports. A second delay follows the drink itself. Cool water in the mouth and throat calms the feeling of thirst within a minute or two.\n\nYet the water has not reached the rest of the body by then, since it must pass the stomach first. So the walker stops early, satisfied by a mouth that is no longer dry. After the rest, the body is still short of water, and it shows up as a heavy head and slow legs. Because of these two delays, thirst works well for a quiet day but not for a hard one. The usual rule is to drink small amounts on a plan rather than waiting to want them. It also helps to drink a little after the walk, when the body is refilling and asking for nothing."
+    },
+    {
+      "article_id": "2ab351e9-eb18-4c65-9d5e-afc4405bdfe1",
+      "content_hash": "421231b9aa281dd9a481a0699930883cbda1737a9f8e6344fa423e724946e25b",
+      "title": "Reading the Bottom of the Sea",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "For most of history, sailors could not tell how deep the water under their keel was. The seabed was hidden, and a hidden reef could tear open a keel in a moment. The first answer was a rope and a plumb. A sailor dropped a heavy plumb on a long line and counted the marks as the line ran out. Near the shore and over a sandbar that method worked. Far from land the plumb failed. The line took hours to reach the seafloor, and moving water pushed it sideways, so the marks showed more rope than real depth to the seafloor.\n\nA fathom counted that way was often wrong by many fathoms. Later, ships tried sonar. A sonar machine sent a short sound down to the seabed and measured how long the echo took to return. Since sound travels through water at a known speed, that echo could be turned into a depth in fathoms. One ship could take thousands of sonar readings on one crossing of the abyss. The blank space on old charts slowly filled with shape: long ridges, wide silt plains, a reef shelf, and a trench deeper than anything on land."
+    },
+    {
+      "article_id": "2d1781f5-668c-4bae-a42a-2fec193e649b",
+      "content_hash": "3ad53c313eea6df99223269c6e72c74e430416bc6372b6c073c91aa05b41054c",
+      "title": "Cooling Starts Before the Heat",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Most people treat a wet shirt as a sign that the body has lost control of its heat. By that view, sweat appears only after you are already too warm, as a late repair. However, careful watching of people at work shows a rather different order of events. Sweat often begins within a minute of starting to move, while the body is still cool. The brain does not wait for a reading; it acts on what the coming effort is likely to cost. The skin also carries blood closer to the surface at that same early moment.\n\nSo a wet shirt is part of a plan, not proof that the plan has already failed. This correction matters most in cold weather, where the same plan can turn against you. Thick clothing traps the early sweat, and wet cloth pulls heat away far faster than dry cloth. Somebody who stops to rest may then feel colder than the still air alone would explain. The useful rule is not to sweat less, but to let each drop leave the skin. Judged that way, cooling depends on moving air and dry clothing rather than on effort."
+    },
+    {
+      "article_id": "2e502d4c-f996-4c03-a5b1-ed785b8b0b94",
+      "content_hash": "c1487e74f461ac6f3357df77f8a59aa3631b8e50b2085705c2ce0729f9f14ad7",
+      "title": "The Cost of Living Beside Noise",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A city that measures noise usually records how loud a street is, and that number explains less than it appears to. Two streets can show the same reading while the people living on them sleep very differently. What separates them is the pattern rather than the level. A steady sound is mostly ignored after a few weeks, because the body treats an unchanging sound as background. A sudden noise repeated at odd times is never treated that way, and it continues to wake people for years. This is why one truck at three in the morning costs more sleep than an hour of constant traffic.\n\nSleep researchers now measure the number of events rather than the average sound level. The change matters for anyone deciding where to build a screen or a window. A screen that lowers the average by a small amount may remove almost none of the events that actually wake people. A window that seals well removes the sharp edge of each event, and it can help far more than its rating suggests. The lesson is that the ear is not a meter. Its reaction is to surprise, and surprise does not appear in an average at all."
+    },
+    {
+      "article_id": "31a2c3ff-1542-4736-98b7-1aada9e663a2",
+      "content_hash": "8442552c05d1b36df1eb3487032d03035809a553544eb489d5703f7a1d70ea5f",
+      "title": "Living Through Cold and Heat",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "An animal that cannot control the heat inside it faces a hard problem every day of its life. The chemistry of a living body only works across a narrow range, and outside that range it stops working properly. Too cold and everything slows until it comes to a halt, and too warm and the body begins to break itself down. Different animals arrived at different answers, and each of those answers has been paid for in a different way. Some grew a heavy coat that holds still air, which carries heat poorly and so keeps the warmth where it belongs. Some moved instead, walking a thousand miles twice a year in order to stay inside the range they need.\n\nSome gave up the fight for part of the year and let the body cool until it was barely running at all. Each of these answers costs the animal something real, and none of them is free. A heavy coat is useless and dangerous in summer, and moving needs a road that stays open the whole way. Sleeping through the cold means missing whatever happens in the world while you are gone from it. The result is that no single answer has ever won out over the others. In one forest you can find all three at once, and each animal is paying a different price for the same few degrees."
+    },
+    {
+      "article_id": "35f8bd99-c79a-449a-8154-ab0e60a0b4f4",
+      "content_hash": "511deb92b4de15cdcefa666840c94444e82630cc86aab823f5348d434a8bd171",
+      "title": "Changes to the School Bus Route",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": "all",
+      "body": "Dear Parents and Guardians, We would like to inform you that the route of School Bus 3 will change from the first day of next month. The city council has announced that Maple Avenue will be closed for several months while an old water pipe is replaced. As a consequence, the bus can no longer stop at the corner of Maple Avenue and Fifth Street. Instead, it will pick up and drop off students at the public library, which is two blocks away. This new stop has a covered bench, so your child will have shelter on a rainy day. However, the bus will arrive about five minutes earlier than it currently does.\n\nPlease review the attached map with your child and practice the walk to the new stop together. Please also sign the confirmation slip and return it by Friday, since our office must keep an accurate record of every rider. If a disability or any other circumstance makes the longer walk difficult, do not hesitate to contact us directly. We will work with your family to find an appropriate solution. We regret any inconvenience and thank you for your cooperation in keeping every student safe. Respectfully, Thomas Grant Transportation Coordinator"
+    },
+    {
+      "article_id": "3a75ae59-1d53-4320-b8d4-b62eebe67fde",
+      "content_hash": "709fb6514b55275ed0f5cef502f7806faa2c17938466983460dd6d6207079d66",
+      "title": "No River Under the Hill",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Where seepage rises at the foot of a hill, people picture a hidden river below the strata. In that picture the water runs through dark caverns of rock and finds a crevice to escape. A cavern of this kind does exist, and a few famous springs really are fed that way. However, most of the seepage beneath our feet moves nothing like a river. It sits in the narrow gaps between grains of shale and in fine crevices inside bedrock. Pulled by its own weight, it percolates sideways, sometimes only a few steps in a year.\n\nA spring is simply the place where that slow aquifer meets the ground. This correction matters more than it appears. A conduit can be followed and watched, while an aquifer must be measured borehole by borehole. Rain that falls today may percolate to the spring long after the people who welcomed it are gone. An aquifer that has failed cannot be refilled in one wet season. Seeing bedrock as a patient store, rather than a conduit, changes how carefully we draw from it."
+    },
+    {
+      "article_id": "3bf7904e-984e-4426-a4d4-712f0810ac6b",
+      "content_hash": "442aafebda009d7ced511c7d458544f0f5034f0df030f984914ca222a97a06f4",
+      "title": "The Hand and the Tool",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A tool that is too heavy tires the arm, and a tool that is too light forces the hand to supply the missing force. Neither of them is comfortable, and the second one is the more common mistake. A hammer works because its own weight does most of the driving, so the hand only has to guide it. Give the same worker a light hammer and the arm must now provide the energy that the head used to carry. The result is a harder day and a sore wrist, and the tool feels easier while being used. Grip is the second half of the problem, and it is often designed backwards.\n\nA handle that is too thin has to be squeezed, and squeezing is what tires a hand fastest. A thicker handle spreads the load across the palm and lets the fingers merely hold their shape. Museums of old tools show both principles without ever stating them. The handles are fat, the heads are heavy, and the wear marks show the path a hand took for thirty years. Modern designers rediscover the same shapes whenever they measure what a working hand actually does. The tool that feels effortless is rarely the one that weighs the least."
+    },
+    {
+      "article_id": "3c1a1904-dd0d-4fd8-bb0e-f5312766323f",
+      "content_hash": "cf207ae31c40365dcd6dc47ffadef52afcae40b1c93c12bb5c8ff00d8ae69c1b",
+      "title": "The Height That Keeps Changing",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A mountain looks like the most fixed thing on earth, yet its elevation is hard to set on paper. An elevation is counted from sea level, and the sea is far from any tall peak. Early surveyors marked a long flat baseline below and measured that baseline with care. From each end of the baseline they read the angle upward with a theodolite, and triangulation did the rest. The method worked, but refraction bends light in air, so the elevation moved with the weather. Later surveyors carried a theodolite to the top, while machines in orbit worked out where the geoid would lie under the rock. Triangulation gave way to the geoid.\n\nThe newer tools were surer, and a committee could name an elevation most countries accepted. Even that benchmark is not absolute. Tectonic uplift still lifts the bedrock a few millimetres a year. The snowcap rises and falls with the season, so the benchmark moves with it. A mountain's elevation is not a fact you look up once. It is a measurement with a date on it."
+    },
+    {
+      "article_id": "3ebbaf2b-822e-423b-835b-a2577360b7f6",
+      "content_hash": "f7e61a4b10f9074ee25c12a1374891640d8dc66538a2828191082160caa478ad",
+      "title": "The Fire That Was Never Let Out",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "For most of history, striking a blaze from nothing was slow work. The safest plan was never to let the blaze go out. In the evening a family raked the hot embers into a pile and covered them with soot and ash. The ash kept the air away and held the heat till morning. Whoever rose first opened the pile, laid kindling on the red grate, and blew until the blaze rose again. If the embers died anyway, someone walked to a neighbour with a covered pan and carried one home.\n\nThat humble walk was so common that a very short visit is still called borrowing embers. The change came with small sticks whose tips caught fire when struck on flint. They proved cheaper than care. A blaze could now be struck in a second, at midnight, by a child. After that the hearth stopped being something to guard. The last person awake had no further duty, and the skill of banking embers was abandoned within a few years."
+    },
+    {
+      "article_id": "3fde53e6-e3f7-4eed-95ed-2a097406a65e",
+      "content_hash": "7a75133df495d0826b2c5e359bb974ca924b0970fcaec12a259d1439b4fd5da9",
+      "title": "Replace Your Membership Card Before June",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": "all",
+      "body": "Dear Members of Summit Climbing Gym, We would like to invite you to replace your old membership card with our new electronic pass before June 1. The current cards use a magnetic strip that is easily damaged, and many members have faced an awkward delay at the entrance. The new pass contains a chip, so it can be scanned quickly and is far more secure. It also allows you to rent a locker or climbing shoes without any cash transaction. The replacement is free of charge for every active member. Please bring your old card and a photo identification to the front desk during regular weekday hours.\n\nThe process takes less than five minutes, and our staff will confirm your details, and your remaining balance will be transferred automatically. After June 1, the old cards will no longer open the entrance gate. If you cannot visit before the deadline, you may send a signed request by postal mail, and we will mail the new pass to your address. Members who have lost their card should report it immediately as a precaution against misuse. We look forward to seeing you at the gym. Best regards, Summit Climbing Gym"
+    },
+    {
+      "article_id": "426b97d4-c89a-4464-b0ed-9f6b316b387c",
+      "content_hash": "ecdc912798659641d31935501f79fbc27c52987b6b08559392e8f82ef25d6777",
+      "title": "Painting Against the Drying Wall",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A painter who works on a wet wall has a problem that a painter on wood does not. The plaster dries within a day, and colour holds only while the wall is still wet. Once it hardens, the paint sits on the surface and later falls away in flakes. So the work had to be cut into pieces. First, painters covered only as much as they could finish before evening, and they drew the lines of the picture before they began, so that no time was lost in deciding. That habit shaped the picture itself: broad shapes, few small details, and clear edges that could be laid down quickly.\n\nNone of that was a matter of taste; the rule came directly from the wall. Later, some of them tried adding fine touches after the wall was dry. Those touches were the first parts to drop off, and many old walls now show faces with missing eyes. The result of that limit is a form we still know today. The drying of the plaster, not the taste of the painter, decided how such pictures had to look."
+    },
+    {
+      "article_id": "450ad241-c6dd-469b-8c4b-d1feb743fd0f",
+      "content_hash": "1074f109e3f0be5945a3c056b73cab7c13b957fa648411b94683358b543b9086",
+      "title": "The Bag on the Late Bus",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": "all",
+      "body": "Rosa left her canvas bag on the bench of the late bus without noticing. In it were her house keys, a thin notebook, and one of her gloves. The driver, a quiet man named Teo, found the bag under the seat. He carried it into the depot office and locked it in a drawer. Then he opened the notebook, hoping for a name on the first page. There was no name, only an outline in ink of a lane with a broken lamp.\n\nThe next morning Rosa walked to work with her collar up and her wrist bare. She had spent the night on a neighbour's couch, beside a cold stove. Teo drove the same route and watched the queue for a worried face. He had decided that the outline showed the narrow lane behind the fish market. That evening he parked the bus and walked the lane on foot. The lamp above the corner had a crack in it, exactly as her page had shown.\n\nTwo days later Rosa put a notice in the window of the corner shop. Teo saw it while he was paying for bread, and the coin went still in his palm. He knew nothing in the words except the shape of someone in a hurry. Still, he carried the bag on his next shift, folded under his seat. When she climbed aboard, holding the rail, he knew her by her glove. She was wearing only one, and the other lay in the bag at his feet.\n\nHe said nothing until the bus was empty near the end of the lane. After a long pause he set the bag gently on the seat beside her. Rosa opened it and found her keys, her notebook, and the missing glove. Her relief came out as a laugh, and she asked him what she owed him. He shook his head and pointed with a steady thumb at the last page. Someone had fixed the broken lamp there in soft pencil, and she kept it."
+    },
+    {
+      "article_id": "459ad7db-21d4-428d-b376-efcf4f021ae8",
+      "content_hash": "1bff330d4292aee72744aea29f3fe5cbb9f5f1f10cf9fca2bff46d44fe0d84a0",
+      "title": "The Cost of the Way You Sit",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A back that hurts after a day at a desk is very rarely a back that has been damaged by anything. It is a back that has been asked to hold one single position for hour after hour without a change. The parts of the body that carry us are built to take turns with one another throughout the day. A shape held still means that the same few of them are working the whole time while the rest do nothing at all. The first answer anyone tried was to buy a better chair, and chairs did genuinely improve over those years. The gain, however, turned out to be much smaller than almost everyone had expected it to be.\n\nA good chair still holds a person in one shape, and it is only a kinder shape than the last one. The second answer worked considerably better and cost nothing at all to put in place. Change position often: stand for a while, then sit, then lean, then walk across the room to fetch something. Offices that simply asked people to get up every half hour reported more improvement than offices that replaced all the furniture. The rule that came out of this is easy to remember and surprisingly hard to follow. The best position is not a position at all, and the one you want next is always the following one."
+    },
+    {
+      "article_id": "48170ba6-a417-4965-b0c2-c9740cab7c90",
+      "content_hash": "a419c33d23e0d38cfffb0b706fb5a974b45da6c0e8772a4f26fd742293e63127",
+      "title": "Bodies Do Not Start at Full Speed",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A body does not move from rest to full effort in a single step. A tendon works best when it is warm, since heat makes each fibre more flexible and improves the flow of oxygen to each fibre. For that reason a trainer asks a swimmer to raise the effort gradually. The first minutes go in a gentle warmup, with light steps, easy breathing, and slow circles that limber each ligament. One swimmer learned the value of this rule the hard way. Eager to save time, goggles already on, she used to enter the poolside water and sprint at freestyle tempo. For months nothing seemed wrong.\n\nThen a mild ache appeared in one shoulder tendon, and it did not fade. Her trainer did not change the training plan at all. He only added a slow warmup of a quarter of an hour. Within several weeks the ache had gone. Damage from training rarely arrives unexpectedly. It gathers quietly, week after week, while a cold hamstring is asked to produce full power from the first second."
+    },
+    {
+      "article_id": "492d303f-adba-4219-b8a6-ef9fa732c130",
+      "content_hash": "0f7b82b2c9e2f84baa7c6498a779d7a0b7f887e69b1b9a0ad6a68cefeefa78ee",
+      "title": "Sharing the River",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A river that crosses a border makes a problem that no single government can solve on its own. The country nearer the source can take what it likes, and the country below receives whatever is left. Simple ownership fails here, because the water does not stay where it was given. Early treaties tried to fix amounts, and they failed again and again in dry years when those amounts no longer existed. The agreements that lasted did something less obvious than dividing the water. They divided the lack of it instead.\n\nA share written as a part of the actual flow lives through a dry year, while a share written as a fixed amount becomes a promise nobody can keep. Some agreements go further and pay the country above to leave water in the river, which turns holding back into income rather than loss. Others let one side store water behind the other side's dam, so that both need less building. None of these arrangements depends on good feeling lasting for a hundred years. Each one is built so that keeping the agreement is cheaper than breaking it. The rule must live through the bad year, because the good years were never the problem."
+    },
+    {
+      "article_id": "4acd3e90-1e87-4e3c-b4fa-46d20ec80f08",
+      "content_hash": "5433f31a13a12b6502f2fdb44936f48359061d68357eafd8c712342f336d4bdf",
+      "title": "The Free Space Nobody Could Find",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "When a town hands something out for nothing, it usually pays in another form. Anything free at the moment of use will be used until it is full, and after that the cost returns as waiting rather than money. The parking spaces along one old shopping street showed this. They cost nothing, so they filled early and stayed full, and drivers who came later circled the block again, adding traffic to the street the shops lived on. The town then brought in a small hourly charge with a two-hour limit, and the shop owners protested, certain that buyers would use the mall instead.\n\nWithin a year, however, the same spaces served far more people, because each driver left as soon as the business was done. The earnings were tiny, and the earnings were never the point. The case shows that a price can work as a message: it tells people when to leave. Where a charge would be wrong, a queue or a time limit does the same work; such limits are now standard, and we may conclude that a busy location is shared by moving people through it."
+    },
+    {
+      "article_id": "4b52350e-916e-42a3-acbd-d8dbc7327c81",
+      "content_hash": "ca1b730e92cf25e79615b74342e1d74f0c2ae22ff7c15a02892f87e7482d59c9",
+      "title": "Counting Doorways in the Rain",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Arno left the old family umbrella in a shop on the day the rain stopped. He took no notice of the loss until he reached the empty bus stop. The handle was worn wood, thick at one end, and carried a burn mark. He walked back along the wet street, but the shop had already locked up. A man named Felix swept under the awning of the narrow shop beside it. Felix told him the owner opened late, and he gave no further comfort.\n\nThe next morning Arno stood outside that door before the lock turned at ten. The owner searched the back room and produced three umbrellas, none of them his. Arno described the worn handle twice, and the man shook his head both times. Outside, Felix was pushing water off the pavement with a flat wooden board. He asked Arno, without blame, which shops he had entered before the rain stopped. Arno counted seven doorways aloud and felt no pride in his own memory.\n\nThat afternoon Felix closed his shop early and walked the whole street with him. They tried each doorway in order, and behind the fourth a boy remembered it. Someone had carried it to a repair bench two streets in the other direction. Arno reached the bench at dusk and paid a small fee for a new spring. Felix waited outside, because he said the room was too warm for his coat. When Arno came out he raised the handle, and Felix laughed at the sight.\n\nAfter that Arno took the long way home, past the row of small shops. He learned which shop sold bread late, and the slow walk became a routine. Felix saved the front page of his newspaper for him as a quiet favour. Arno brought him coffee in return and stood under the awning while he swept. The umbrella stood in a dry corner and was worth more to him now. He used it only when the sky turned the colour of the wet pavement."
+    },
+    {
+      "article_id": "4fde9684-1dfd-4916-8bd8-865016e22666",
+      "content_hash": "e6ac235ab518c4781cab5f076c5fe70d3b834cf69304c59a6313b9523905fc41",
+      "title": "Before Houses Had Numbers",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "In older towns a house had no number. People found an address by asking: the wide door beside the bakery, the third gate past the well, the corner where the market ends. Everyone in the quarter carried that map in their head, and a stranger had only to ask someone who did. The change came when rulers began counting. A ruler who wanted money, soldiers, or letters delivered needed a way to locate a house without a neighbor's help, so men were sent to walk each street and paint a number on every door. At first the new marks were hated.\n\nIn some towns people protested and scratched them off in the dark, since a number seemed to hand a private home over to a distant office. The counting proved hard to undo, though, and within a few lifetimes the anger was forgotten. Today an address is a public standard that anyone can read, which is why a driver, a stranger, and a fire crew all find the same door. Something quiet went with it: a town that could once be entered only through the people who lived there."
+    },
+    {
+      "article_id": "51475150-312a-43f8-860f-82b08f71fe13",
+      "content_hash": "cde46890baec7421e26f7a0e500fe609d2618eaba8bd238f83c6e1791b48ad5d",
+      "title": "A Wall That Keeps the Fire Until Morning",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A structure that deals with heat moves it, blocks it, or stores it. A pipe moves heat away from the hearth. A thick masonry wall blocks it. Storing heat is the least obvious and the most useful in a cold place. A heavy masonry stove shows how. A short, hot fire burns on the hearth for an hour. The masonry around the hearth takes the heat. The masonry room does not warm at once, because the outer masonry stays mild to the touch.\n\nLong after the embers on the hearth die, that same masonry gives the heat back. The trade is honest: slow to warm, slow to cool. Such a stove is poor for a room that must be warm in ten minutes. It suits a Nordic house where the Nordic winter is long and wood is gathered by hand. A soapstone hearth holds heat even longer. The flue is narrow so little heat escapes. Masonry moves heat from one part of the day to another."
+    },
+    {
+      "article_id": "53df5628-9410-414d-8f11-3d5b4eb64d9c",
+      "content_hash": "59a103d9f5112b33a592728c30b5f2785ec73814bdb1957e3d9cae8490025b65",
+      "title": "The Cost of Every Small Switch",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Many students believe they can read a hard page and answer messages at once. Each distraction seems short, so its latency stays unclear. Careful observation points the other way. After every switch the eye must hunt for the lost sentence, and that resumption is never counted. Before an exam the cost compounds. One reader attacked the distraction by locking her phone in a drawer during revision.\n\nThat attempt worked less well than she expected. The cue had become automatic, and her hand moved before she decided. So she tried a second cue. She set a timer for twenty minutes and answered messages only after the chime. She began to recite the paragraph aloud after each chime. A jotted tally on the desk made each resumption visible.\n\nHer recall returned faster, and the same chapter took a quarter less time. Retrieval of the lost sentence stopped costing a minute, and her fluency held. The illusion of fluency is a separate trap. Attention is a narrow path, and every distraction cuts across it. The latency, not the message, is the cost."
+    },
+    {
+      "article_id": "53f34f7f-497b-405c-a0b1-4e79cd328188",
+      "content_hash": "f6dc0eacc93131a1a98e7dc44100406cbeb381073a14a3291721630b79d100e9",
+      "title": "Seeds That Travel",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A plant cannot move, and so it has exactly one chance to send its young somewhere away from itself. Everything about a seed is arranged around that single trip, and nothing about a seed is decoration. Some seeds are built to fly, and are so light that a single breath of wind will lift them off the ground. Some are wrapped inside fruit that an animal will eat and then carry for a day before dropping the hard middle far away. Some hook onto the coat of any animal that happens to brush past them at the right moment. Some are heavy and simply fall, and those belong to trees that can afford to let their young grow in their own shade.\n\nLook carefully at any seed and you can read which one of these plans it is following. A seed with a small wing has not been decorated at all, because the wing is the whole of the plan. What is easy to miss in all of this is the cost that each plan carries with it. Building fruit takes far more of a plant's food than building a light wing ever does. A plant that pays that price is buying the legs of an animal, and nothing about the deal is free. The shape a seed takes is the record of a price that a plant decided, over a very long time, it could pay."
+    },
+    {
+      "article_id": "594555a9-06e8-4d27-89d8-d2be9b5eb58e",
+      "content_hash": "29de38981528eaa5e9c53339fedf1cdbc658b938760fe3dcca6c2fb768bd067d",
+      "title": "The Bin Is the Last Step",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Sorting waste into bins feels like the end of the problem, and for most people it is. The common picture is a clean circle in which a bottle becomes a bottle again at no cost. Cities have built their rules around that picture, and the bins along the street repeat it daily. However, most materials come back a little weaker each time they go round. Paper fibres grow shorter with every pass, so old paper ends up as boxes rather than paper. Plastic behaves worse, because a cup that mixes two materials in one wall cannot be pulled apart.\n\nThe circle, in practice, looks more like a slope that runs toward the last possible use. This does not mean the bins are useless, but it moves the important decisions much earlier. An item made of a single material, held together by shape rather than glue, comes back almost whole. A jar that a shop will fill a second time never enters the system at all. Repair does the same work quietly, since a mended chair is one that no truck has to carry away. The bin, then, is the last thing to think about rather than the first."
+    },
+    {
+      "article_id": "5d6b9e70-626b-44e2-84b4-0218915f2fdc",
+      "content_hash": "803bf57fbfee9ee9c7b33ab7ba231250124de3cdc931acdc0e0d9616174abb1e",
+      "title": "Taking Turns on a Narrow Road",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A roadway belongs to everybody, and what belongs to everybody needs a rule people can guess without being told. The rule does not have to be the best one. It has to be the same for all. Consider a narrow alley between two rows of houses, wide enough for one wagon but not two. Without a rule, two motorists meet in the middle. Each motorist waits for the other.\n\nOne finally backs out to the kerb, but the whole alley behind has stopped, and it happens again an hour later. A village that marks the alley for one direction removes the meeting entirely. Drivers travel a little farther, yet nobody waits, and the alley carries more wagons than before. A rule about passing is not really about fairness. It is about removing the moment when two people must agree at a blind junction. A roadway works when the choice was made long before anyone arrived."
+    },
+    {
+      "article_id": "61685dcd-5748-4f3f-a21e-b6fca9c60651",
+      "content_hash": "4eb9d7fc827ea9f80189f4883113bd0173e6c5b346ef770775c30b1833c5ffca",
+      "title": "How the Ground Moves",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "An earthquake is usually pictured as the ground shaking up and down, and that picture explains very little about the damage. What travels out from the source is a set of waves of different kinds. They arrive at different times, and they do different things when they get there. The first to reach a building pushes and pulls it along the line of travel, and it causes the least harm. The second shakes the building from side to side, and buildings support weight far better than they support a push from the side. Slower surface waves arrive last, and they can roll the ground like a wave at sea.\n\nThis order is why a distant earthquake gives a warning of several seconds before the worst shaking arrives. Warning systems do nothing more than detect the first wave and send a message faster than the second one travels. The same idea explains why two similar buildings on one street can end up in very different conditions. Soft ground increases the slower waves, and a building whose own rocking matches the shaking absorbs the most energy. Engineers therefore design for a rhythm rather than for a single force. A building that leans and returns slowly may survive a shaking that flattens a stiffer one beside it."
+    },
+    {
+      "article_id": "6429e3c7-4483-4cc0-a466-481f9129f4f4",
+      "content_hash": "9cdcfb3a0311726678bbf253947ad7d403b0a86db9cb0d033d871da5a2800f2d",
+      "title": "The Bench Under the Station Clock",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "On a cold Saturday in October I waited for my brother at the bus station. He had promised to arrive by ten, and I lingered on the concourse with his ticket in my pocket. By eleven the benches had emptied and the kiosk shutter came down with a rattle. I read every timetable twice, then turned a coin over in my pocket. A chime above the doors marked each quarter. A driver crossed the forecourt, glimpsed me, and drove away.\n\nI leaned on a bollard and watched the clock until I began to doubt it. Later a drizzle began, and the wind pushed me under the awning by the turnstile. Puddles spread across the flagstones and ran to the kerb. I ate the biscuit I had saved and folded the paper into a flat square. A hush settled over the concourse, and the gloom under the canopy deepened. At two a bus I had not expected pulled in. My brother stepped down last, weary, holding a loose satchel, and murmured an apology. We walked home along the alley, and the drizzle stopped near the bridge. For years the smell of wet flagstone brought that empty forecourt back."
+    },
+    {
+      "article_id": "644cfcc0-3785-463a-a88a-91a5f9d65cab",
+      "content_hash": "60eda8670a21d5f2b39edb2ad5e7059cbfc628a2089b4d70c0fa12147b47348e",
+      "title": "How a Nickname Became a Family Name",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "In a small hamlet one given name was enough, because everyone knew which person was meant. Trouble began when a hamlet grew into a town. A name started to repeat down one row of houses. Every tithe ledger then began to fail, since a scribe could not tell one tithe from another. The first cure added a describing word, chosen from whatever made the person easy to know. Trade often supplied it.\n\nThe smith who beat iron or the cooper who made barrels gained a second word. Others took a word from their father, from their hamlet, or from unusual height. These additions were still nicknames, and an adult could lose his when he moved. The second cure went further, passing the added word from father to child down the parish ledger. That step is why families now carry the surname of a trade nobody practises: a Smith who never held a hammer. A surname feels personal, yet at root it is an old answer to a counting problem."
+    },
+    {
+      "article_id": "6884816f-e11a-4c51-8f93-8d85982235d9",
+      "content_hash": "e52167850730836864cbcb48919ee807e8c75efca34aa3a7952f8f18ecc93285",
+      "title": "The Door That Is Never Open",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Every plain doorway in a tall block has one winter flaw. Pull the doorway open and warm air escapes. Cold street air pushes in. The boiler must pay for the loss. The first answer was a lobby with two doorways. Shut one doorway, then open the next. The lobby worked while the pavement was quiet. In a busy hour both lobby doorways stood open at once. The flaw came back.\n\nThe second answer changed the doorway itself. In 1888 Van Kannel, of Philadelphia, built a revolving doorway. A revolving doorway has four wings inside a round glass drum. One wing of the drum is always shut. Cold air never finds a straight path through a revolving doorway. The revolving doorway has one flaw of its own. The drum turns slowly, and a traveller with a heavy suitcase cannot pass fast. So a revolving doorway sits in the middle of a wide lobby entrance. A plain doorway still waits at one side."
+    },
+    {
+      "article_id": "688cfd76-bb83-4101-a0d9-c71de0a76f14",
+      "content_hash": "7b281f87d864ec4505cd33923ca09aeb7e0ce7d2d1beb097a8680a7987d41f34",
+      "title": "The Lids Above Our Weather",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Anyone can notice that air grows thinner with height, and that much is true. Temperature, though, does not simply fall as one climbs away from the ground. It falls for a while, then rises, then falls again, then rises once more. Each turn in that pattern marks the top of one layer and the floor of the next. The air is therefore built like a house of four floors, not one tall room. The boundaries are not walls of matter but heights at which the trend turns around.\n\nThose turns matter because warm air is light and cool air is heavy. Where temperature falls with height, the warm air lies underneath and pushes upward. Air rises, cools, comes down again, and the thick layer keeps mixing itself. Where temperature rises with height, the light air is already sitting on top. Nothing wants to climb, the mixing stops, and the boundary acts as a lid. Each layer of the air, then, is a room with a lid above it.\n\nThe lowest lid is the one that shapes our weather most directly. Clouds grow upward until they reach it, and then they spread out flat. The wide flat top of a tall storm cloud is that lid made visible. Smoke and dust behave the same way, and the wind spreads them under that ceiling. Rain washes most of them down to the surface within days, because the room keeps moving. Whatever manages to cross the lid, however, meets air that will not mix.\n\nAbove that boundary fine dust can drift for years instead of days. Ash carried that high stays where it is and slightly dims the sunlight below. The same quiet air holds the thin gas layer that blocks the hardest sunlight. Because that layer is warmed from above by what it blocks, it builds its own lid. So one rule, a turn in temperature, explains both our weather and our shield. The air is layered not because something divides it, but because heating changes direction with height."
+    },
+    {
+      "article_id": "6cdd9b61-979a-4f23-9fd0-0889105ca98d",
+      "content_hash": "688665d43684543960d1eb94545909e1c661e9e3d49b250dca6fc759613813b1",
+      "title": "Four Cuts",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Milan wanted to build a wooden box with a lid for his sister's birthday in February. Dario, who lived in the flat above, said he would help. They measured the wood on a Saturday morning with an old ruler. Milan wrote the numbers down, and Dario cut along the lines. Neither of them checked the numbers a second time. The four sides looked correct to both of them at the beginning.\n\nOn Sunday they tried to fit the sides together and could not. One piece was longer than the others by the width of a thumb. Dario put the blame on the ruler, and Milan said the ruler was fine. They tried it a second time with the same result. Milan felt a cold weight in his stomach when he saw the date. The birthday was on Tuesday, and the box was in five pieces.\n\nDario went home and came back with a saw belonging to his father. He cut a thin strip from the long piece while Milan held it steady. It was still wrong, but the difference was smaller and the edges nearly level. They cut again, more lightly this time, and then a third time. By the fourth cut the piece had become too short to use at all. Milan sat down on the floor and, to be honest, wanted to give up.\n\nDario found a piece of straw board in a space in the corner of the room. He said it would be helpful to line the inside so nobody would see the join. Milan was unable to believe it would work, but he had no better plan. They glued it safely in place and left the box under the window overnight. On Tuesday the birthday came, and the box was called the best in the world. Neither of them told anyone about the four cuts, and neither of them ever did."
+    },
+    {
+      "article_id": "6e045b03-b698-405f-8ee1-dada4c135507",
+      "content_hash": "b1cf7c0b78c105ebd1fe6463b475b306bf6a84385f47bf3c76e8773788219e32",
+      "title": "Stones Left in the Wrong Field",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Ice on a cold mountain does not sit still, even when nothing about it appears to move. Under its own great weight it creeps downhill, only a little in each year. As it travels it can collect dirt, small stones and broken rock, and drag it along the base. Loaded in this way, the ice acts like a sheet of heavy paper pressed hard against stone. It cuts long marks into the rock below, and all of them run the same way. When the ice at last melts, everything it carried is dropped where the ice ends.\n\nA field may be left with a hill of stones of many kinds, higher than the level ground. Sometimes a single block, taller than a person, rests alone on ground made of quite different rock. That block came from a hill far away, set down by ice that has long since gone. Such stones are useful, because they mark both the route the ice took and the furthest point it reached. Read together with the marks, they allow us to write the history of an ice sheet nobody saw. The ice is missing, but its work is still lying on the ground."
+    },
+    {
+      "article_id": "7283a3bc-8822-4106-a02e-c9c6fdcd88e4",
+      "content_hash": "bb896b0932852b49a6b3485e01fd0f00db5fa973632d884fead0ca78c6ee562f",
+      "title": "Filmed Out of Order",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Watch a film being made and the story seems to fall apart. The last meeting between two characters may be filmed on the first morning, and the opening scene weeks later, once the set has been taken down and put up again. The reason is money. A room, a street or a hill is expensive to hold, so everything that happens in that place is shot together, whatever part of the story it belongs to. The schedule is built around places rather than around the story. An actor must carry the whole story in the head at once, knowing each morning exactly how much the character knows and how much is still hidden.\n\nThe strength of the acting often lies in that hidden part. Later, in the cutting room, the pieces are put back in order, and the spaces between them do quiet work: in the absence of the missing hours, the viewer supplies them. So the order we watch is a made thing, not a record of a morning's work. The feeling of a story moving forward is built twice: once on the set, once at the cut."
+    },
+    {
+      "article_id": "75a69c44-a083-4021-a3f0-ecf877f67cff",
+      "content_hash": "0e8d73c8153d9b14252f6e446fe2a6683fdfda4855c87d7f4ce5b41bafdc9973",
+      "title": "Making a Scale Easy to Read",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A bedside instrument can be perfectly accurate and still be read wrongly every day. The fault usually lies in the dial rather than in the works behind it. A graduation mark set too close to the next forces a guess. Guesses drift toward round numbers. A graduation set too far apart waste the accuracy the gauge actually has. There is a further trap.\n\nA dial numbered every seven units is harder to read than one numbered every five, because the clinician must do sums while looking. Studies of ward equipment found that errors fell sharply when a dial was renumbered without changing anything inside. Colour helps, and it helps only when it marks a decision rather than a value. A red bezel band across the region where action is needed removes the need to read the readout at all. The number is not the product; the decision is. A gauge designed for the decision will be read correctly by a tired clinician at three in the morning."
+    },
+    {
+      "article_id": "7661f07f-65de-4554-b60e-f91d14d52c90",
+      "content_hash": "c580a9818bbebb6f521b000fa90d8458754a183521c744ccfcb12656952bcc29",
+      "title": "Standing Where the Painter Stood",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Before the rules of distance were worked out, painters sized a figure by its importance, not its place. A king could stand at the back of a scene and still be the largest shape in the picture. Buildings far behind him were drawn with the same clear lines as those in front. Such pictures were not mistakes, since they answered a different question about what a picture is for. Then painters began to test how the eye actually reports the world to us. They noticed that things shrink in a regular way as they move off, and that far hills turn pale.\n\nWorking from these two habits of the eye, they built each scene around a single point on the horizon. Every edge that ran away from the viewer was then drawn toward that one point. After the change, a painting no longer floated free of the person looking at it. It placed that person at one exact spot in the room, at one exact height. Distance had become a tool, and a figure drawn small could feel far away or alone. The picture had gained a viewer, and the viewer had gained a place to stand."
+    },
+    {
+      "article_id": "77adb3c6-e0c7-494c-be64-4a97f5e1e8fd",
+      "content_hash": "40f5f992d5f35dff95e8dc2a9a9d31d174b3c1fa892048a2ee2869fcec1b8fe0",
+      "title": "Reading the Land for Water",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Long before modern tools, a village that needed a well faced a problem it could not see. Water sits underground in layers of loose sand and cracked rock, and those layers ignore the surface. Digging in the wrong place cost weeks of work and gave back nothing but dry earth. One early answer was to watch the plants through the driest part of the summer. Where the grass stayed green while everything around it turned brown, water was probably close. A second answer was to read the shape of the land, since the low land between two hills gathers what falls above it.\n\nBoth methods failed often enough to keep people arguing about which one to trust. Yet each was pointing, without knowing it, at the same hidden thing below. A spring is simply the place where that hidden layer meets the surface on its own. Once this was understood, villages stopped looking for lucky spots and started following the rock. They learned which layers hold water and which let it pass, then dug where the two meet. The old signs still work, but they are now read as clues about the layer below."
+    },
+    {
+      "article_id": "780780ec-8641-4fa7-8916-f00c76d76234",
+      "content_hash": "61897c365ad604eee86e69dcb69198711edb1134d1cee28e41fb4ba00d9f1dc6",
+      "title": "Mira Walks the Last Stretch",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Mira got off the tram two stops early and walked the last stretch over wet cobbles. The corner stall she remembered was gone, and a bright laundrette stood in its place. She paused under its awning, weary, and shifted her satchel. Then she turned down the alley where she had once counted every fence post. Half the fences had gone, replaced by flat walls, bare and dim, with nothing behind them. Mira slowed at the third gate, laid one hand on the loose latch, and did not push.\n\nA woman watering pots on a stoop looked up and asked whether she was searching for someone. Mira said a name. The woman shook her head, bent over her pots, and murmured nothing more. A hush lay over the alley. For a while Mira lingered there, marking each chimney against a grey haze. A gutter creaked behind a shutter, and a lantern flickered in a lattice window. She took out her phone, held it toward the roofs, then put it away. Before dusk she sat on the bench at the kerb with her satchel on the gravel. When the tram came she got on without one glimpse at the window."
+    },
+    {
+      "article_id": "7864d3d7-8dee-4d20-bfa7-af8b7e38bc92",
+      "content_hash": "8efa1b450843393728c5d28983ad1bd647631e3a9feebdfe6762b44e8e34368e",
+      "title": "The Bare Hill and the Fallen Wood",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "When a forest is cut, rain carries the topsoil away. The bare hill can no longer hold new roots. Planting a sapling alone often fails on such ground. The first attempt was simple: cover the slope with neat rows of one fast sapling. Those rows grew. Yet the topsoil under them stayed thin. A single kind of tree feeds only a narrow set of insects.\n\nSo a second attempt was made. Workers planted a mix of local saplings. They left brushwood on the ground instead of clearing it. That brushwood became mulch, and the mulch fed the humus below. Under the brushwood, rain sank in place of running off. Small animals came back through the young thicket and carried seeds into the mulch. Within a few seasons the mixed thicket, rooted in new humus, was greener than the neat rows. A forest is not a set of trees but a set of relations."
+    },
+    {
+      "article_id": "79e5397d-f098-401b-b05c-faf3f4632d83",
+      "content_hash": "5b3625a9dcaf0571871435eefb65f28169a067a8a799d7b5cd269e6f6c3a835d",
+      "title": "The Log Book and the Red Lamp",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Otto had opened the crossing gate at the same hour for thirty years. Bram arrived in March to learn the routine before the old man retired. Otto handed him a worn key and a board where the hours were written. He expected questions, and Bram asked none during the first whole week. He simply watched Otto lift the flat bar and mark the log each morning. Otto took notice of his silence and refused to judge it as laziness.\n\nThat April a storm knocked a heavy branch across the rails near the gate. Otto was at home with a fever, so Bram handled the trouble alone. He dragged the wood clear of the narrow track and swung a lamp in each direction. The driver stopped in time and thanked him from the open window. Nobody told Otto until the next morning, when he read the log himself. He traced the line twice with his finger and said the writing was neat and fair.\n\nA week later Otto returned and found the gate already open at dawn. Bram had come early without being asked, and he had swept the platform. Otto watched him from the shed and felt an odd pressure in his chest. He had never trained anyone, and the loss cut deeper than his pride. Bram offered him the key back, but the old man shook his head. They stood together until the first train passed, saying almost nothing.\n\nOn his last day Otto walked the whole line from the shed to the bridge. Bram followed him, carrying the log book under his arm like a private record. Otto pointed at a loose bolt near the field and told him to check it each autumn. Then he handed over the lamp, and his hand shook more than he liked. Bram promised to keep the hour, and the promise seemed to comfort him. Otto left through the small gate he had opened for most of his life."
+    },
+    {
+      "article_id": "7e4a00a5-8df0-41ef-a2f5-365486b6e987",
+      "content_hash": "23b04d345337415254ecc579c1f87c3317793a6285a5ad1a3a665502b070ca8d",
+      "title": "The Frog That Freezes and Wakes",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "In the coldest months, some frogs in northern forests stop moving altogether. Their hearts stop beating, and ice forms inside their bodies. Such a frog looks dead, yet when spring arrives it wakes and hops away. This strange sleep works because of a change that begins long before the ice does. As the days grow short, the frog fills its blood with sugar. The sugar keeps the water inside each living cell from turning hard, so the cells are never cut by sharp ice.\n\nIce still forms, but only in the open spaces between the cells, where it does far less harm. Months later the heart starts again, and the animal is unhurt. Because these frogs live through what should kill them, doctors watch them closely. A human heart or another organ spoils quickly once it leaves the body, and cold alone does not save it. If the simple trick of the frog could be copied, such an organ might wait far longer for the person who needs it."
+    },
+    {
+      "article_id": "817783df-6673-4b54-8dbc-8e00c3658172",
+      "content_hash": "a28b3827ba8757fe9ff3ea24872d38219c67810a70e8474cb2603443ad55c392",
+      "title": "The Comfort of Reading It Again",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Many students believe that reading a page over and over is the surest path to revision. One reader tried exactly that for a week, going over the same chapter until midnight and then reading further when sleep would not come. The words began to feel easy and manageable, and she was convinced that she knew them. On the exam day, however, her mind went blank, and the shock of that empty page stayed with her. The flaw was not in her recall but in the way she had studied. So she abandoned the old habit for something that felt much worse.\n\nShe shut the book. She spent a quarter of an hour jotting down all she could recall, and only then opened it to check. Every part that was still unclear showed itself at once. What she scribbled was far from perfect, and she waited uneasily for the next exam. Her first reaction to the new way was that it was useless. Yet the marks proved otherwise, and she concluded that the easy feeling of that cramming week had been a poor guide."
+    },
+    {
+      "article_id": "825f8aaf-59f2-4706-a0fe-04dc0e0660f7",
+      "content_hash": "24a7be2dd587b030b1f6187521e94728b7e825d4779298ba112c3294a35dc10a",
+      "title": "The Hands That Stopped Asking",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Nobody types on a keypad without looking on the first day. In the first hours at a qwerty keyboard the eyes hunt for each letter, the wrist travels a fresh path to every key, and a learner's concentration goes to single letters. After a few weeks something changes. The fingers begin to hold short runs of letters as one chunk of movement, and a common pair arrives as one reaction rather than two choices. Weeks further on the change is complete. An adult typist can talk while the hands drum away absently below.\n\nThe eyes never drop to the keys. What comes afterwards is a mild shock. Most typists are convinced they could draw the qwerty keyboard, yet asked where one letter sits they answer uncertainly, because the knuckle knows the place and the person does not. Worse, ask them to observe their knuckles and the speed falls away while mistakes appear unexpectedly. Years later, after no practice, the keystroke returns almost unchanged. We may conclude that practice does not merely make an action faster; it moves the action out of the part of the mind that watches into the part that acts."
+    },
+    {
+      "article_id": "8378d4bc-bdaf-41a4-b9d7-8a1ef09a6877",
+      "content_hash": "d04b96f77c1b6894a1aa0bd9437fe32b1e42262a5b01913f80df6e7c01724843",
+      "title": "Not Every Seed Is in a Hurry",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "It is easy to think of a seed as a small plant that only needs water and warm soil. Put it in the ground, give it a drink, and it grows. Many seeds do behave that way, and a garden row proves it every spring. However, a great number of seeds refuse the invitation. They sit in the soil through a whole season, and sometimes through several, while the ones beside them come up. This waiting is not a fault.\n\nA seed that starts the moment it lands can be caught by a late frost, and a plant that loses all its young at once loses everything. Seeds that wait spread the risk across time instead of across space. Some of them need a long cold spell before they will open at all, which is a way of asking whether winter has truly ended. So a seed is better understood as a small decision than as a small plant. It carries food, a cover, and a rule about when that cover may open."
+    },
+    {
+      "article_id": "8bb78b0e-c9fa-4cb0-b19a-114319b4de04",
+      "content_hash": "cb87d540b397f0626c318285067bca66221abf475b35f40da13f1292615c21c3",
+      "title": "Before a Painting Had a Name",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "For most of the history of painting, a fresco carried no caption. A fresco that hung in a church was known by its subject. Anyone who needed to speak about it simply described what stood inside the gilt border. That habit worked while the audience was small and local. The change arrived with the public salon and the printed plaque list. Once hundreds of easel works were lined up in one salon, each needed a short caption so a visitor could locate it in the salon.\n\nThe painter, not the patron, began to supply that caption. The caption then stopped being a name and started doing work. A grey pigment landscape called Evening becomes a time of day. The same easel picture called Storm asks the eye to hunt for wind. Modern viewers read the caption first and the brushstroke second, which is why some painters now refuse to give one. A work marked Untitled is not a lazy work. It hands the whole task of reading back to the viewer."
+    },
+    {
+      "article_id": "8db32a22-35c3-4763-85ab-feaa7b393392",
+      "content_hash": "404e2da4cf83531c4a456caf11754849332fa75ac455b37889790ec5296c6bf4",
+      "title": "Machines That Report Their Own Faults",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A lathe that fails without warning is expensive twice over. The overhaul happens at the worst moment, and the damage has already spread. Engineers therefore look for a signal that appears before the failure rather than during it. Heat is the most useful signal. Almost every spindle about to go wrong gets warm first. Vibration is nearly as good, because a worn part moves in a pattern a healthy one does not. Neither signal needs anyone to take the lathe apart.\n\nThe difficulty is not measuring them but deciding when a gauge readout matters. A spindle two degrees warmer than yesterday may be failing, or the room may simply be warmer. A sensor that raises an alarm on every change is switched off within a month by the workshop by the people beside it. The useful designs compare a lathe against itself over time rather than against a fixed threshold. They report a trend instead of a moment, because a trend can be checked. A sensor system succeeds when it is believed, and it is believed only when it has been quiet a long time."
+    },
+    {
+      "article_id": "9667e70e-74fe-44ba-a8bd-3b670ad85218",
+      "content_hash": "ea2c0f5f7334555f4091bd4d0a028f389347d9078f7809e11b488e821491a3a2",
+      "title": "The Handle That Would Not Stay On",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A heavy tool with a wooden handle is really two objects that must behave as one. The head is metal, the handle is dry wood, and the joint between them takes the whole force of the work. Early users met the same problem again and again: after a season of use the head worked loose and flew off, sometimes at the worst moment. The first answer was to cut the hole in the head wider at the top than at the bottom. The end of the handle was then opened out inside that space, so the wood pressed on the metal all around, and the tighter it was squeezed the harder it was to pull free.\n\nThis helped, but wood shrinks in dry air, and a joint that depends only on pressure grows loose as the seasons change. So a second answer was added, a metal ring around the wood just below the head, which limits how far the wood can split. Together the two ideas hold well. Neither removes the need to check the joint before use, and that check is still the first rule of the job."
+    },
+    {
+      "article_id": "97da0599-8192-483d-b91c-cad42a0305fc",
+      "content_hash": "0009646c5f1564c1178ba04eda310a5311ce7d3d09e1a4441e39f1a97758a94a",
+      "title": "The Blank Corners of Old Maps",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "We often accept that an old map was simply a picture of the world as people of that time knew it. History books set these maps beside modern ones, and the differences between them look like plain mistakes. However, that account misses the question of what a map was actually for. A sailor going from one town to another did not need every hill, and he did not need every square mile of empty land. What he needed was a route, and he needed to know where the water was too low to carry a boat. Mapmakers therefore drew the things their readers used, and they left the rest of the paper blank.\n\nAn empty coast on such a map is not always a discovery that is waiting to happen. Very often it is a limit that the maker of the map chose on purpose. Some maps divide the known from the unknown with a heavy line, and beyond it they write neither guesses nor stories. Modern readers tend to believe that these empty spaces show that nobody had ever looked. They may instead show care, and a refusal to draw what had not been seen. Reading an old map well means asking who was meant to hold it, because the mistakes we notice first are often the parts we were never meant to use."
+    },
+    {
+      "article_id": "9859290e-50c2-4289-bb6b-9242bcba59c0",
+      "content_hash": "03a11fb3290a3b421e7a9fb673e9e8610df2b6fcd94ec3fd281576a210d8e438",
+      "title": "The Lane Behind the Old Mill",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Sora left the kitchen window open on the first warm evening of the spring. By dark her grey cat had not come back for its dish of food. She walked the narrow lane twice, calling into every hedge and drain. Dev, who lived above her and rose early to deliver papers, heard her voice. He leaned out over the rail and asked her what the animal looked like. She described its torn ear and loud cry, and he promised to watch at dawn.\n\nThe next morning Dev pushed his bike down the rough lane behind the old mill. Something grey crossed the road and slipped through a gap in the fence boards. He dropped his bag on the ground and crawled after it into the thick weeds. The cat was there, thin and nervous, but it would not let him near. He marked the spot with a stick and rode straight back to tell Sora. She was still in the doorway in her coat, exactly where he had left her.\n\nThat afternoon Sora carried a tin of fish down to the fence Dev had marked. She spread an old blouse there so the smell of home would reach it. Then she sat on a rock with her palms flat on her knees. The cat came out at last and pressed its head against her hand. She lifted it slowly, and the loose weight of it made her arms shake. Dev found her walking home with the animal wrapped inside her coat.\n\nA week later the cat had settled and slept all day on the warm sill. Sora left a tin of fish outside Dev's door with no mark on it. He knew who it was from and set it on his shelf without a word. After that he took the mill lane every morning, even when the wind was cold. Sora began to leave her window shut and her front door unlocked instead. Neither of them said much about it, and neither of them had to."
+    },
+    {
+      "article_id": "9a564e5c-ff2a-438f-b670-9f87d56fd322",
+      "content_hash": "b9baea17ecc86df9ec0b15113c473d8cdbd36a803cb000a053348a3611f42a36",
+      "title": "The Clock That Ran Four Minutes Fast",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "The tall clock in the narrow hall had not moved since Sena was a child. Her aunt Ruta wound it every Sunday anyway, though the hands never moved from one spot. That winter Sena decided to open the wooden case and judge the loss herself. Ruta warned her that a loose spring could sting a careless finger. She said nothing further and left the room with her coat still buttoned. Sena laid each piece on a sheet of paper and counted them twice.\n\nThe next afternoon Sena found a bent wheel with a rough surface under the weight. She carried it to a repair shop where the owner charged a small fee. The man told her the metal was worn but still worth the trouble. Ruta heard about the visit and put the blame on her that evening. Sena answered that the clock had been silent for most of her life. Her aunt looked at the empty case and chose not to press her.\n\nIn February the wheel came back, bright at the edge and thick along one side. Sena fitted it into place while Ruta held the lamp above her hands. Neither of them spoke, and the room smelled of oil and cold stone. When she let go, the clock ticked once and then stopped again. Ruta laughed at her disappointed face and told her to raise the weight. Sena lifted it a finger width, and the ticking settled into a steady beat.\n\nBy spring the steady sound had become a comfort in every room of the house. Ruta stopped winding it on Sundays, since the routine now belonged to Sena. Visitors took notice of the noise and asked what had been wrong with the machine. Ruta always answered, with some pride, that her niece had simply been stubborn. Sena never corrected her, though she remembered the bill in her pocket. The clock kept its own time, running four minutes fast in every week."
+    },
+    {
+      "article_id": "a2ed46bd-1955-453c-895e-c9ed7604dee2",
+      "content_hash": "d0eb6683b45dc25cac15fe77ddf9b9fe502e7b0b3ee3b3dacca5501725e859f9",
+      "title": "How Land Stopped Being Measured in Days",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Long ago a parcel was not measured in numbers. It was measured in work. People said a parcel was one day of ploughing. That meant the ground one farmer and one ox could turn between morning and night. That answer served a hamlet well. Everyone there knew the same soil and the same plough. However, the same day of ploughing covered far more ground on soft earth than on stony earth.\n\nTwo parcels with the same name could differ in size, and a buyer from outside had no way to check. Later, the offices that collected taxes found this a real problem, since a tax needs a fixed acre. They chose one length and cut it into a metal yardstick. The yardstick was kept in a public room where anyone could copy it. From then on a parcel was written down as so many yardsticks across and so many along. After that change an acre could be drawn on a map, sold to a stranger by deed, and divided among children without a quarrel over the deed about whose day of ploughing counted."
+    },
+    {
+      "article_id": "a89347b2-05b4-478e-b35f-d6c0073a5cad",
+      "content_hash": "6724b758be2f74f9bc1ff7f73fb6798ec3d7a48502dc81bc4f9a2be9f983e006",
+      "title": "Counting in Bundles",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Most people believe the mind can hold only a few things at once, and that the number is fixed. The figure usually given is about seven, which is why telephone numbers were once kept short. From that belief follows a simple rule: cut every list down, or the listener drops the end. However, the number counts units, and what makes a unit is not fixed at all. A string of ten digits is heavy while it stays ten separate digits in the head. Broken into three groups, the same string is easy to hold, because the groups have become the units.\n\nA skilled reader shows the same effect, holding whole words where a beginner holds single letters. Practice does not raise the limit, then, but changes how much a single item is able to contain. This is why a long piece of music can be carried in the head quite easily. The player is not storing every note, but a handful of familiar figures that open out into notes. Seen this way, the rule about shortening lists is only half right. The better move is to build the groups first and then let each group carry more."
+    },
+    {
+      "article_id": "aae9fdcb-bada-4a24-9bf0-ee3b6ae46529",
+      "content_hash": "066bca3865d27ab49d710d8c2eccd9dd850ba645ca7ce08d4b0be0153278aadf",
+      "title": "Reading the Ice",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A river of ice moves so slowly that no person has ever been able to watch it happen. For a very long time that simple fact made ice extremely hard to study at all. Early workers wanted to know whether the ice moved in the first place, and if it did, how fast. A whole year of looking at it carefully showed them absolutely nothing worth writing down. The answer came instead from setting a line of marks straight across the ice and coming back the next summer. The line was no longer straight when they returned, and it had been pulled into a long curve.\n\nThat single observation showed both that the ice moved and that the middle of it moved faster than the sides. Later, long sticks were pushed deep down into the ice, and after a time they leaned over. That showed that the top of the ice was moving faster than the bottom of it. None of this work needed a machine of any kind, and none of it needed money. It needed patience and a straight line, which is a rare and cheap combination. What came out of it is the way we now read valleys and stones that a slow river of ice left behind."
+    },
+    {
+      "article_id": "ab57b75f-9152-4979-9426-5ce9eab17e15",
+      "content_hash": "dffbad6f31e164dcf1eb4bace4f4d2f6a7e8bab36862a1bb0dc65713e23000b8",
+      "title": "The Boy at the Corner",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Rina reached the gate, put a hand on the latch, and knew her keys were gone. She set the parcels on the gravel and went through her pockets and satchel. The wind pushed the loose gate on its hinge, and the creak made her count again. She walked back the way she had come, watching the gutter and the cobbles beside the fence. A stall and a kiosk had shuttered their lights, and a board leaned against a narrow window. Her hands trembled in the gloom, and at first she did not glimpse the boy at the kerb. He was clutching her keys, and one had a wet leaf stuck to it.\n\nHe said he had found them by the post box and lingered in case someone came back. She thanked him twice, and he ran off to his friends without answering. On the way home the alley looked shorter, and the cobbles took no time at all. Inside, she put the kettle on the hearth and set the keys in the middle of the table. A lantern flickered on the mantel. For the rest of the evening the flat felt oddly warm, and she never checked the latch."
+    },
+    {
+      "article_id": "bb935306-3d82-4781-9042-d04cbd27dd12",
+      "content_hash": "ba057e68413c8387a3522316f05169aad17d17710f42eebe775dcd9b566f3f18",
+      "title": "One Coat of White Paint",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Halla spent the spring drawing the valley across the back wall of the workshop. Nico, who mixed her colours, climbed the ladder twice a day with fresh paint. The rough surface drank the first layer, so she laid a second over it. The wall belonged to a man who asked only that it be done by summer. Nico thought the river and the narrow field looked better than the real ones. On the last evening she said she needed one more day for the sky.\n\nThat night a man came into the yard with a wide brush and white paint. He had been hired to clean the walls before the fair, and he took no notice. By morning the valley, the river, and the empty sky lay under one flat coat. Nico saw the bare wall first from the top of the lane. He ran to Halla's door and found no soft way to say it. She walked back with him without a coat, though the wind had an edge.\n\nHalla stood in front of the white wall until the sun rose. She did not shout at anybody, and pride kept her from any word of blame. That afternoon she gathered her brushes into a box and pushed it under her bed. For two weeks she made no mark, not even on her own window frame. Nico came each evening with some excuse and sat on the step beside her. He brought no comfort and no apology, because neither would help.\n\nA month later Nico took a thick roll of paper out of his own box. He had kept a trace of the whole wall, drawn while her paint dried. The lines were rough and the corners wrong, but the valley was there. Halla spread the sheets across the floor and stood over them. She rolled them up, put them on a shelf, and never went back to the wall. In the autumn she began a smaller picture on a board that Nico could carry."
+    }
+  ]
+}

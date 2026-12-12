@@ -1,0 +1,699 @@
+{
+ "items": [
+  {
+   "id": "813a98b7-5577-4205-915b-b21acb4feafd",
+   "appeal": "캐나다 최고의 유머 작가를 경제사학자 이니스가 떠나보내며 쓴 추도문. 웃음 뒤에 있던 학자 리콕은 어떤 사람이었을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "813cff1c-1146-4806-9a74-9a3184a76389",
+   "appeal": "새턴이 단 몇 년만 만든 2인승 로드스터. 왜 이 차는 짧게 살다 사라졌을까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "81431620-f78f-4468-ae2d-81dd073629a3",
+   "appeal": "『빨강머리 앤』의 몽고메리가 쓴 이웃 이야기. 탠지 밭 옆 낯선 이웃들과의 소박한 만남을 그린 단편.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "81491307-fffc-4653-9a3a-45f3a8d64e92",
+   "appeal": "지구 속 세계 펠루시다에서 벌어지는 마지막 모험 연작. 원시 부족과 괴수 사이에서 살아남아야 한다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "816ac91c-afad-4bd2-ae10-1269ebdfc4c6",
+   "appeal": "전 세계 사망 원인 1위인 심혈관 질환. 나라마다 사망률이 왜 이렇게 다른지 데이터로 따라가 본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "8170505c-d60a-4ee6-8b5c-352ebaa6f07f",
+   "appeal": "본드 시리즈 중 유일하게 여성 화자가 이끄는 이야기. 외딴 모텔에 혼자 남은 비비안에게 악당들이 찾아온다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "1977년 동명 영화 원작",
+     "url": "https://en.wikipedia.org/wiki/The_Spy_Who_Loved_Me_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "81854ff4-7df4-47f6-8270-377fa8c3450c",
+   "appeal": "화성에서 우주비행사는 무엇을 먹을까? 우주 식량 시스템 공모전 우승작을 소개하는 NASA 소식.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "81cba07b-6cfe-4921-b25a-8024ea041085",
+   "appeal": "모잠비크에서 '원주민'이라는 말은 어떻게 '시민'으로 바뀌었나. 식민 시대 이름표가 남긴 흔적을 따라가는 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "81d59785-5317-495d-a606-73dd2e9fb3ea",
+   "appeal": "봄 숲의 변화를 섬세하게 그린 몽고메리의 수필. 앤의 작가가 사랑한 자연을 직접 들여다본다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "81ecc379-a764-495b-807e-16335456b638",
+   "appeal": "가난한 시골 출신으로 부통령이 된 JD 밴스. 그의 경력을 쉬운 영어로 짧게 정리한 글.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "81fcc4d1-8a79-4a9c-95e5-e329b2ca7c22",
+   "appeal": "정전기는 왜 생길까? 전하와 쿨롱 법칙을 기초부터 다루는 물리 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "821432ed-4e40-4df6-a385-5ce262d5c772",
+   "appeal": "좋은 독자는 무엇이 다른가? C. S. 루이스는 책을 평가하지 말고 읽는 방식을 평가하자고 제안한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "82184659-79c9-48a0-962a-f0b85744303e",
+   "appeal": "토착 철학·인도·중국 고전 철학까지, 서양 바깥의 사유는 어떻게 세계를 이해했을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "821b1202-bebb-4b8d-bc17-72fd3fa8a4cb",
+   "appeal": "교회 종지기 마을의 무덤에서 신원 모를 시신이 나왔다. 종소리와 암호가 얽힌 피터 윔지 경의 수수께끼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "피터 윔지 시리즈 대표작",
+     "url": "https://en.wikipedia.org/wiki/The_Nine_Tailors"
+    }
+   ]
+  },
+  {
+   "id": "821fb076-a1ed-458d-99aa-941f82557ff9",
+   "appeal": "인류 역사상 가장 큰 전쟁을 쉬운 영어로 한눈에. 어떻게 시작되어 어떻게 끝났는지 큰 흐름을 잡는다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "823317b4-d2e5-4a26-82fc-ca7c4433dc8c",
+   "appeal": "'No brainer'는 머리가 없다는 뜻일까? 1분 만에 익히는 영어 표현.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "825206b0-bcab-439a-a67b-fb92f2032173",
+   "appeal": "1949년 탐정 잡지에 실린 단편 추리물. 죽음의 흔적을 쫓는 펄프 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8253d08d-785a-4014-890a-9739f850e4ea",
+   "appeal": "읽기만 해도 죽이는 물체라는데, 문서는 계속 우스꽝스럽게 이어진다. SCP 형식을 비튼 블랙 코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "82664228-7b79-4b75-846f-4a5ee9354992",
+   "appeal": "독수리 눈처럼 날카롭다는 'eagle eyes'. 새의 시력에서 나온 영어 표현의 유래를 알아본다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8268db94-7cf9-45b1-b2f9-b81e82dc3177",
+   "appeal": "인도 영화감독 쇼우리유브의 경력을 소개하는 짧은 인물 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "827c1bd1-263e-4e02-8b86-57e231698944",
+   "appeal": "흔들면 소리가 나는 평범한 카우벨. 그런데 그 소리를 들은 사람 곁에 무언가가 나타나기 시작한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "82a0a7f8-0ee9-43ae-b6d8-3d9656001ce6",
+   "appeal": "SCP-001 제안서 중 하나. '부서진 신'을 둘러싼 재단의 가장 깊은 비밀이 드러난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "82c039f6-737b-4591-990e-79221c9392f0",
+   "appeal": "인류학은 무엇을 연구할까? 네 갈래 분야로 인간을 바라보는 방법을 소개하는 교과서 첫 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "82c6a2e1-e7a5-49b0-b4d8-7c97653cc4df",
+   "appeal": "알래스카 매입 직후, 패전한 남부군 장교가 국무장관의 부름을 받는다. 얼어붙은 땅에서 펼쳐지는 모험 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "82d1b924-a34a-465e-9e25-149d14bff7fb",
+   "appeal": "앤의 작가 몽고메리가 1896년 직접 다닌 대학에서 여성의 자리를 이야기한 글. 당시 여학생은 무엇과 싸웠을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "82e87287-933a-4841-8e3c-79c22c507578",
+   "appeal": "아프리카 여러 나라에서 디지털 권리는 얼마나 위협받고 있을까? 2025 보고서가 보여 준 경고 신호.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "82ee74ff-e27b-4ce2-8b39-aa82c108b6f0",
+   "appeal": "장르를 넘나든 천재 음악가 프린스의 생애를 쉬운 영어로 정리한 글.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "82f66d3c-d408-4735-bd34-d8c912546ac8",
+   "appeal": "민주주의는 어떻게 숫자로 잴 수 있을까? V-Dem 데이터의 측정 방식을 풀어 설명한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "82ff3f26-4949-4282-8cb6-89269b1f2b08",
+   "appeal": "사건이 없어 심심한 다섯 아이들이 '연습 수사'를 하다가 진짜 수상한 일에 휘말린다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8314d3a3-2d18-4186-8752-ed79b2cda40f",
+   "appeal": "마일리 사이러스가 다른 이름으로 낸 2026년 곡을 소개하는 짧은 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "8317098b-cad0-404e-80d8-ebcea2878f04",
+   "appeal": "결혼 속에 자신을 지워 온 아내가 딸을 지키려 필사적으로 애쓴다. '완벽한 아내'의 대가를 묻는 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8317161f-8b86-4cbe-95d4-fe9121353afa",
+   "appeal": "오래 이어진 이스라엘–팔레스타인 갈등의 배경을 쉬운 영어로 정리한 글.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "83278b6a-02ae-4fbc-89c6-21415e2614b9",
+   "appeal": "크툴루가 등장하자 무언가가 그를 쫓아낸다. 제목부터 거친 SCP 코미디 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "거친 언어",
+    "폭력"
+   ]
+  },
+  {
+   "id": "834a3e2c-a00a-4b65-a9c2-9c36352de053",
+   "appeal": "미시시피 시골 마을에 스놉스 가문이 하나둘 파고든다. 탐욕과 몰락을 그린 포크너 3부작의 첫 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.7
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "인종·민족 고정관념",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "스놉스 3부작 1권",
+     "url": "https://en.wikipedia.org/wiki/The_Hamlet"
+    }
+   ]
+  },
+  {
+   "id": "836c1302-f34e-493e-af2d-e4fb9b7fc7ef",
+   "appeal": "바닷가 오두막에서 여름을 보내던 쌍둥이 남매가 수수께끼를 풀어 나간다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8378b6cb-ffa5-45ef-a5f0-d64e192a2429",
+   "appeal": "화재 5년 만에 다시 문을 연 노트르담 대성당. 세계 정상들이 모인 재개관 현장을 전하는 기사.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "837bfe5e-9baf-4fa2-861e-2683090228fb",
+   "appeal": "스페인 내전 중 아이들이 그린 그림 60점. 전쟁은 아이들 눈에 어떻게 보였을까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8380d1f4-d577-4613-a4e2-0295d1d44422",
+   "appeal": "계몽주의와 혁명의 시대. 생각의 교환이 어떻게 세계를 뒤흔들었는지 따라가는 세계사 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8384d7cb-bb1a-4fd8-a66f-f8fd6aa57e72",
+   "appeal": "눈에 보이지 않는 미생물을 인류는 어떻게 알게 되었을까? 미생물학의 출발점을 다룬다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "83973fb9-f436-4e65-9a59-794d111f0678",
+   "appeal": "서머타임으로 한 시간을 잃으면 몸에는 어떤 일이 생길까? 건강과 시간 변경의 관계를 다룬 기사.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "839b01ae-a76b-4c45-8001-bf06cf98f3ca",
+   "appeal": "늘 남의 일에 끼어들다 사고를 치는 미스터 메들의 14가지 소동.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "83ac35c7-6eff-451c-a4ea-ce4897d13a31",
+   "appeal": "해저 케이블과 송유관이 AI·제국·점령을 어떻게 잇는가. 보이지 않는 인프라의 정치학.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "83ae4044-a194-4cf4-b477-266873f8bbea",
+   "appeal": "비에 젖은 뿔 때문에 버팔로 바보에게 생긴 일. 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "83b07cfe-5d84-4d27-acd9-7212a04aa99b",
+   "appeal": "한밤중 키리 오두막에 낯선 아이가 도착하고, 다섯 친구는 납치 음모에 휘말린다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "83b4937f-a0ff-4de2-935e-7809c24b92e8",
+   "appeal": "가뭄으로 땅을 잃은 조드 가족이 캘리포니아로 떠난다. 약속의 땅은 그들을 받아 줄까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "퓰리처상 수상작",
+     "url": "https://en.wikipedia.org/wiki/The_Grapes_of_Wrath"
+    }
+   ]
+  },
+  {
+   "id": "83c126c1-582d-4af5-a396-6e7f080bb82e",
+   "appeal": "해골이 쥐고 있다는 전설의 보석을 찾아 사막의 폐허로 들어간 두 사나이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "83cb7bd5-b223-4e68-b238-7ca12c869fb4",
+   "appeal": "민주주의 속 시위의 여러 형태를 조명하는 기획을 알리는 짧은 공지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "83e6a398-1c58-4d30-82e8-f771f304aade",
+   "appeal": "행성은 왜 타원으로 돌까? 케플러 법칙과 만유인력을 다루는 물리 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "83eefa6f-e6b5-4ff6-aaa3-8fb8ac77c7cc",
+   "appeal": "불탄 오두막 사건을 다섯 아이와 개 한 마리가 경찰보다 먼저 풀려 한다. 파인드아웃 시리즈 첫 권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "83fc5d87-ceba-44cd-9136-17d202d62072",
+   "appeal": "1인칭으로 다가오는 '바삭' 소리. 짧고 불길한 SCP 공포 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포",
+    "폭력"
+   ]
+  },
+  {
+   "id": "84098fab-c09d-4a0b-96c3-6048f9699582",
+   "appeal": "탈레반 치하 헤라트에서 시장 가는 일조차 위험해진 여성들. 체포 사태가 드러낸 억압의 현실.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "842a8d81-ba1f-4324-9552-abd1c1a48c4f",
+   "appeal": "SCP-6000 공모전을 '정말 공식적인 척' 흉내 낸 그림 섞인 코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "842b2e53-c3a8-48dd-bed8-9fe399336745",
+   "appeal": "축제 구경에 들뜬 리마가 사람들 사이에서 길을 잃는다. 용기를 내야 하는 순간의 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "844bd05a-b8b9-44f7-86b7-332e29674994",
+   "appeal": "내 삶을 가장 크게 결정하는 건 내가 누구인가가 아니라 어디서 태어났는가일까? 데이터로 따져 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "845c9dae-b67e-4dc2-916b-656b824ba576",
+   "appeal": "세상을 바꾼 기술 뒤에는 연구개발이 있다. 나라별 R&D 투자를 데이터로 비교한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "845c9e29-4cf5-42b9-9c93-42054395176d",
+   "appeal": "사라진 기계가 인간 마음에 미칠 영향을 다룬 1930년대 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8468ab61-131b-4a15-98fa-55c0d09e609e",
+   "appeal": "캐나다 북부 숲에 갓 졸업한 청년이 들어가고, 프랑스식 구두 자국이 사건의 실마리가 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "847461bb-0ad3-4e4f-83a3-c0a859e8fee0",
+   "appeal": "유로파 클리퍼가 목성의 얼음 위성으로 떠나기까지, NASA+ 다큐가 담은 뒷이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "848aa6de-439a-49fc-8ead-e3b2e2d6cad9",
+   "appeal": "거울에 비친 모습이 면도를 하는 사람과 조금씩 다르게 움직인다. 섬뜩한 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "84977255-b584-4704-a49d-aae84bc33b3d",
+   "appeal": "비행기를 잘못 타 낯선 계곡에 떨어진 아이들이 숨겨진 보물과 악당을 만난다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  }
+ ]
+}

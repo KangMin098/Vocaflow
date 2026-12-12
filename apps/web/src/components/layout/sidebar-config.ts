@@ -42,6 +42,7 @@
 //   영어 라벨 = Reading Room Dual Coding(serif 정체성) + 모듈 브랜드명(Flashcard 등)과 정합. 라우트 URL 은 유지(/hub·/dashboard).
 
 import {
+  AudioLines,
   BarChart3,
   BookImage,
   BookOpen,
@@ -51,14 +52,19 @@ import {
   Home,
   Layers,
   Map,
+  MapPinned,
+  Milestone,
+  Route,
   Mic2,
   ScanLine,
   Scale,
   ScrollText,
   Settings,
+  SpellCheck,
   type LucideIcon,
 } from 'lucide-react'
 
+import { AUDIENCE_BANDS, type AudienceBand } from '@/lib/learner/audience'
 import { LIBRARY_TABS, MY_LIBRARY_TABS } from '@/lib/library/tabs'
 
 export interface NavItem {
@@ -88,6 +94,19 @@ export interface NavItem {
    * 접두사 매칭이므로 `/diagnostic/history` 같은 하위도 함께 잡힌다.
    */
   owns?: string[]
+  /**
+   * 이 항목이 보이는 구간(`user_profiles.audience_band`). 비우면 그 칸을 보는 모든 구간이다.
+   * 구간 없음(미입장)은 `general` 과 같은 목록을 본다 — `visibleTo` 가 정본이다.
+   */
+  stages?: readonly AudienceBand[]
+}
+
+/** 미취학을 뺀 네 구간 — 학교급 이상이 보는 서재·연습·기록 항목의 기본값. */
+export const SCHOOL_AND_UP: readonly AudienceBand[] = ['elementary', 'middle', 'high', 'general']
+
+/** 이 항목이 그 구간에게 보이는가. 구간 없음은 `general` 로 읽는다. */
+export function visibleTo(item: Pick<NavItem, 'stages'>, band: AudienceBand | null): boolean {
+  return !item.stages || item.stages.includes(band ?? 'general')
 }
 
 /** 흐름 단계 키 — 코드 식별자. 학습자가 읽는 이름은 `label` 이다. */
@@ -113,12 +132,15 @@ export interface NavGroup {
 }
 
 export const META_ITEMS: NavItem[] = [
-  { label: 'Today', href: '/hub', icon: Home, ariaLabel: 'Today — 지금 할 학습 (이어하기·모듈·추천)' },
+  { label: '오늘', href: '/hub', icon: Home, ariaLabel: '오늘 — 지금 할 학습 (이어하기·모듈·추천)', stages: AUDIENCE_BANDS },
   {
-    label: 'Growth',
+    label: '기록',
     href: '/dashboard',
     icon: BarChart3,
-    ariaLabel: 'Growth — 단어가 자란 기록·기억·주간 리듬 + 학습 관리(Level·Plan·Report)',
+    ariaLabel: '기록 — 단어가 자란 기록·기억·주간 리듬 + 학습 관리(단계 점검·계획·리포트)',
+    stages: SCHOOL_AND_UP,
+    // 보호자 보기(/guardian, 기본 꺼짐 플래그)는 아이의 기록을 보는 화면이다 — 기록이 맡는다.
+    owns: ['/guardian'],
     // `ariaLabel` 이 이미 "Level·Plan·Report" 를 자기 소관이라고 말하고 있었다 —
     // 그런데 정작 그 세 화면에서는 Growth 에 불이 들어오지 않았다. 말과 동작을 맞춘다.
     //
@@ -128,9 +150,9 @@ export const META_ITEMS: NavItem[] = [
     //      "owns 가 남의 href 를 가로챈다" 로 회귀가 잡는다(wayfinding.test).
     //   메타 peer 로 승격된 것이 아니다: 여전히 Growth **안**이고, 막대에는 Growth 만 선다.
     children: [
-      { label: 'Level', href: '/diagnostic', icon: Compass, ariaLabel: 'Level — 5분 진단으로 V-Level 측정' },
-      { label: 'Plan', href: '/plan', icon: Map, ariaLabel: 'Plan — 요일별 학습 계획' },
-      { label: 'Report', href: '/reports', icon: ScrollText, ariaLabel: 'Report — 주간 리포트 카드' },
+      { label: '단계 점검', href: '/diagnostic', icon: Compass, ariaLabel: '단계 점검 — 5분 진단으로 V-Level 측정', stages: SCHOOL_AND_UP },
+      { label: '계획', href: '/plan', icon: Map, ariaLabel: '계획 — 요일별 학습 계획', stages: SCHOOL_AND_UP },
+      { label: '리포트', href: '/reports', icon: ScrollText, ariaLabel: '리포트 — 주간 리포트 카드', stages: SCHOOL_AND_UP },
     ],
   },
 ]
@@ -159,15 +181,17 @@ export const NAV_GROUPS: NavGroup[] = [
       // Comics(2면)는 이미 평면 2리프로 노출돼 있고, Practice 는 v06.202 가 도구 4개를 한 칸으로
       //   **접은** 자리라 다시 펼치지 않는다(`axes.ts`: 활동은 Surface 가 아니다).
       {
-        label: 'Library',
+        label: '서가',
         href: '/library',
         icon: Compass,
-        ariaLabel: '공용 콘텐츠 라이브러리',
+        ariaLabel: '서가 — 공용 도서·짧은 글·단어장·교재',
+        stages: SCHOOL_AND_UP,
         children: LIBRARY_TABS.map((t) => ({
           label: t.label,
           href: t.href,
           icon: t.icon,
           ariaLabel: `${t.label} — ${t.says}`,
+          stages: SCHOOL_AND_UP,
         })),
       },
       // v08.4 — 'My Scripts' 는 `axes.ts` NAME_DECISIONS 의 **retire 목록**에 올라 있던 표기다
@@ -178,10 +202,11 @@ export const NAV_GROUPS: NavGroup[] = [
       //   `Texts` 는 그중 한 면의 이름으로 자식에 그대로 산다 — 부모·자식에 같은 이름을 두면
       //   층위가 안 읽힌다.
       {
-        label: 'My Library',
+        label: '내 책장',
         href: '/text',
         icon: BookOpen,
-        ariaLabel: 'My Library — 내 책·본문·구독 단어장',
+        ariaLabel: '내 책장 — 내 책·본문·구독 단어장',
+        stages: SCHOOL_AND_UP,
         // `/my/books` 는 이 칸이 말하는 "내 책" 그 자체다 — 주소만 다르다.
         owns: ['/my/books'],
         children: MY_LIBRARY_TABS.map((t) => ({
@@ -189,6 +214,7 @@ export const NAV_GROUPS: NavGroup[] = [
           href: t.href,
           icon: t.icon,
           ariaLabel: `${t.label} — ${t.says}`,
+          stages: SCHOOL_AND_UP,
         })),
       },
     ],
@@ -205,6 +231,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: '/wordvault',
         icon: Layers,
         ariaLabel: '내 단어 자산 — 가져오기 진입점 포함',
+        stages: SCHOOL_AND_UP,
       },
     ],
   },
@@ -236,6 +263,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: '/practice',
         icon: Layers,
         ariaLabel: '연습 — 어느 쪽을 연습할지 고르기',
+        stages: SCHOOL_AND_UP,
         // v06.202 가 도구 4개를 이 한 칸으로 **접었다**. 접힌 것들의 주소는 살아 있고
         // (딥링크·회귀 스펙이 쓴다) 학습자도 거기 착지한다 — 그때 이 칸이 대신 불을 켠다.
         owns: ['/flashcard', '/spellforge', '/pairflip', '/wordblitz'],
@@ -248,6 +276,7 @@ export const NAV_GROUPS: NavGroup[] = [
         icon: Gamepad2,
         // v08.3 — "큐레이션 세계" 는 v07.8 에 사라진 분류축이다(전 게임이 학습자 단어를 쓴다).
         ariaLabel: 'Game Lab — 단어 게임 19종 (Recall · Synthesis · Inference 구역)',
+        stages: SCHOOL_AND_UP,
       },
     ],
   },
@@ -263,6 +292,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: '/scriptquiz',
         icon: ScrollText,
         ariaLabel: '스크립트 독해 검증',
+        stages: SCHOOL_AND_UP,
       },
     ],
   },
@@ -278,6 +308,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: '/dictate',
         icon: Mic2,
         ariaLabel: '받아쓰기 — 다중 채널 통합',
+        stages: SCHOOL_AND_UP,
       },
     ],
   },
@@ -301,12 +332,15 @@ export const ASIDE_GROUP: { label: string; says: string; accent: string; items: 
       href: '/comics/adapted',
       icon: BookImage,
       ariaLabel: 'Book Comics — 읽는 책을 만화로',
+      stages: SCHOOL_AND_UP,
     },
     {
       label: 'Vintage Comics',
       href: '/comics/restored',
       icon: ScanLine,
       ariaLabel: 'Vintage Comics — 1940~50년대 옛 영어 만화책',
+      // 복원 만화는 검수 전까지 어린이 구간에 내지 않는다 — 미취학에는 서재 패널 자체가 없다.
+      stages: SCHOOL_AND_UP,
     },
   ],
 }
@@ -324,19 +358,22 @@ export const FOOTER_ITEMS: NavItem[] = [
   {
     // 2026-09-17 — 「유형 분석」 참조면에서 「오늘의 세션」 루프로 바뀌었다(docs/csat-learner-brief.md).
     // 유형별 분석을 읽는 자리는 관리자 뷰(`/admin/kice`)로 옮겼다.
-    label: 'CSAT',
+    // 2026-12-05 — 고등 구간의 과정 칸이 이 항목을 판다(`COURSE_BY_BAND.high`). 이름은 Cast 그대로.
+    label: 'Cast',
     href: '/csat',
     icon: Scale,
-    ariaLabel: 'CSAT — 출제자의 설계 읽기: 두 문항 대조와 전이',
+    ariaLabel: 'Cast — 출제자의 설계 읽기: 두 문항 대조와 전이',
+    stages: ['high'],
   },
   {
-    label: 'Class',
+    // 막대 오른쪽 「보호자·교사 ↗」 — 지금은 교사 화면 하나로 간다.
+    label: '보호자·교사',
     href: '/teacher',
     icon: GraduationCap,
-    ariaLabel: '클래스 — 교사용 클래스 개설·초대코드 (L3 B2B, P4.2)',
+    ariaLabel: '보호자·교사 — 학급 개설·초대코드',
   },
   {
-    label: 'Settings',
+    label: '설정',
     href: '/settings',
     icon: Settings,
     ariaLabel: '설정 — 데이터 가져오기/내보내기 포함',
@@ -355,9 +392,141 @@ export const FOOTER_ITEMS: NavItem[] = [
    *    화면들은 여전히 길이 하나뿐이라 2.4.5 를 그대로 놓친다.
    */
   {
-    label: 'Sitemap',
+    label: '전체 보기',
     href: '/sitemap',
     icon: Map,
     ariaLabel: '전체 보기 — 학습자 화면 전체 지도',
   },
 ]
+
+// ── 2026-12-05 구간별 다섯 칸(segment-design ⑤) ─────────────────────────────
+//
+// 학습자 막대는 오늘 · 과정 · 서재 · 연습 · 기록 다섯 칸이다. 위의 흐름 다섯 단계(`NAV_GROUPS`)는
+// 그대로 정본이고, 아래는 그것을 **구간에 따라 어느 칸에 앉히는지**만 선언한다.
+// 미취학은 오늘 · 소리 놀이 · 그림책 세 칸만 본다(`learnerSlots`).
+
+/** 막대 칸 키 — 코드 식별자. */
+export type SlotKey = 'today' | 'course' | 'library' | 'practice' | 'records'
+
+/**
+ * 구간별 과정. 고등은 기존 Cast(`/csat`)를 그대로 쓰고, 나머지는 과정 본체가 생기기 전까지
+ * 「준비 중」 안내 화면(`components/learner/CourseComing.tsx`)으로 간다.
+ */
+export const COURSE_BY_BAND: Record<AudienceBand, NavItem> = {
+  preschool: { label: '소리 놀이', href: '/play', icon: AudioLines, ariaLabel: '소리 놀이 — 미취학 과정', stages: ['preschool'] },
+  elementary: { label: '파닉스', href: '/phonics', icon: SpellCheck, ariaLabel: '파닉스 — 초등 과정', stages: ['elementary'] },
+  middle: { label: '구문독해', href: '/reading-lab', icon: Milestone, ariaLabel: '구문독해 — 중등 과정', stages: ['middle'] },
+  high: FOOTER_ITEMS.find((i) => i.href === '/csat')!,
+  general: { label: '목적 트랙', href: '/track', icon: Route, ariaLabel: '목적 트랙 — 일반 과정', stages: ['general'] },
+}
+
+/** 다음 구간 — 과정 패널 아래 줄. 일반 다음은 없다. */
+export const NEXT_BAND: Record<AudienceBand, AudienceBand | null> = {
+  preschool: 'elementary',
+  elementary: 'middle',
+  middle: 'high',
+  high: 'general',
+  general: null,
+}
+
+/** 구간 이름 — 학습자 화면에 쓰는 한국어. */
+export const BAND_LABEL: Record<AudienceBand, string> = {
+  preschool: '미취학',
+  elementary: '초등',
+  middle: '중등',
+  high: '고등',
+  general: '일반',
+}
+
+/** 구간이 없을 때 과정 자리 — 공개 지도(다른 작업이 만든다). */
+export const CURRICULUM_ITEM: NavItem = {
+  label: '커리큘럼',
+  href: '/curriculum',
+  icon: MapPinned,
+  ariaLabel: '커리큘럼 — 12칸 사다리 지도',
+}
+
+/** 기록 패널의 「내 지도」 — 같은 지도에 내 점이 겹친다. 구간이 없으면 과정 자리가 대신 판다. */
+export const MY_MAP_ITEM: NavItem = {
+  label: '내 지도',
+  href: '/curriculum',
+  icon: MapPinned,
+  ariaLabel: '내 지도 — 사다리 위 내 칸과 지나온 칸',
+  stages: SCHOOL_AND_UP,
+}
+
+/** 미취학의 서재 자리 — 그림책. */
+export const PICTURE_BOOK_ITEM: NavItem = {
+  label: '그림책',
+  href: '/library/books',
+  icon: BookImage,
+  ariaLabel: '그림책 — 그림과 함께 읽는 책',
+  stages: ['preschool'],
+}
+
+/** 프로필 메뉴 — 설정 · 전체 보기. 막대 칸이 아니다. */
+export const PROFILE_ITEMS: NavItem[] = FOOTER_ITEMS.filter(
+  (i) => i.href === '/settings' || i.href === '/sitemap',
+)
+
+/** 막대 오른쪽 「보호자·교사 ↗」 */
+export const ROLE_ITEM: NavItem = FOOTER_ITEMS.find((i) => i.href === '/teacher')!
+
+/** 막대 칸 머리 — 데스크톱 막대 이름과 모바일 하단 탭이 같이 읽는다. */
+export interface SlotHead {
+  key: SlotKey
+  label: string
+  href: string
+  icon: LucideIcon
+  /** 이 칸이 켜지는 다른 주소 접두사 */
+  owns: string[]
+}
+
+const PRACTICE_OWNS = [
+  '/wordvault',
+  '/arcade',
+  '/flashcard',
+  '/spellforge',
+  '/pairflip',
+  '/wordblitz',
+  '/scriptquiz',
+  '/dictate',
+]
+
+/** 미취학 놀이 화면 — 보는 사람의 구간과 상관없이 미취학 세 칸 메뉴를 쓴다. */
+const PRESCHOOL_ROUTES = [COURSE_BY_BAND.preschool.href]
+
+/**
+ * 셸 메뉴가 쓸 구간 — 미취학 놀이 화면(`/play`)에서는 어른용 다섯 칸 대신 미취학 세 칸을 보인다
+ * (검수 판정 2026-12-05 19:00 ②). 나머지 주소는 학습자 구간 그대로. `/play/<게임>` 은 (app) 풀스크린이라 해당 없음.
+ */
+export function shellBandForPath(pathname: string | null | undefined, band: AudienceBand | null): AudienceBand | null {
+  const p = pathname && pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname
+  return p && PRESCHOOL_ROUTES.includes(p) ? 'preschool' : band
+}
+
+/** 구간별 막대 칸 — 미취학 셋, 나머지 다섯. 순서가 곧 화면 순서다. */
+export function learnerSlots(band: AudienceBand | null): SlotHead[] {
+  const today: SlotHead = { key: 'today', label: 'Today', href: '/hub', icon: Home, owns: band === 'preschool' ? [] : ['/plan'] }
+  if (band === 'preschool') {
+    const play = COURSE_BY_BAND.preschool
+    return [
+      today,
+      { key: 'course', label: play.label, href: play.href, icon: play.icon, owns: [] },
+      { key: 'library', label: PICTURE_BOOK_ITEM.label, href: PICTURE_BOOK_ITEM.href, icon: BookImage, owns: [] },
+    ]
+  }
+  const course = band ? COURSE_BY_BAND[band] : CURRICULUM_ITEM
+  const recordsOwns = ['/reports', '/diagnostic', '/guardian']
+  // 구간이 있으면 「내 지도」(/curriculum)가 기록 칸에 산다. 없으면 과정 칸이 그 주소다.
+  if (band) recordsOwns.push('/curriculum')
+  // 고등이 아니면 Cast 는 과정 칸이 아니다 — 전체 보기·다음 구간으로 닿아도 위치를 잃지 않게 기록이 맡는다.
+  if (band !== 'high') recordsOwns.push('/csat')
+  return [
+    today,
+    { key: 'course', label: band ? 'Course' : 'Curriculum', href: course.href, icon: course.icon, owns: [] },
+    { key: 'library', label: 'Library', href: '/library', icon: BookOpen, owns: ['/text', '/comics', '/my/books'] },
+    { key: 'practice', label: 'Practice', href: '/practice', icon: Layers, owns: PRACTICE_OWNS },
+    { key: 'records', label: 'Progress', href: '/dashboard', icon: BarChart3, owns: recordsOwns },
+  ]
+}

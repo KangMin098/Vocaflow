@@ -1,0 +1,63 @@
+{
+  "picks": [
+    {
+      "key": "scp 173|moto",
+      "why": "눈을 떼면 움직이는 조각상 — 짧고 규칙이 단순해 첫 SCP로 몰입이 빠르다",
+      "rights_basis": {
+        "author": "Moto42",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://scp-wiki.wikidot.com/scp-173",
+        "translator": null
+      },
+      "cautions": [
+        "공포 소재 · 짧은 폭력 묘사"
+      ]
+    },
+    {
+      "key": "scp 087|zaeyde",
+      "why": "끝없는 계단을 손전등 하나로 내려가는 탐사 기록 — 장면이 눈에 그려지고 긴장이 단계적으로 올라간다",
+      "rights_basis": {
+        "author": "Zaeyde",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://scp-wiki.wikidot.com/scp-087",
+        "translator": null
+      },
+      "cautions": [
+        "공포 소재"
+      ]
+    },
+    {
+      "key": "scp 3008|mortos",
+      "why": "끝없는 이케아에 갇힌 생존기 — 일상 공간이 뒤틀리는 재미와 유머가 함께 있다",
+      "rights_basis": {
+        "author": "Mortos",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://scp-wiki.wikidot.com/scp-3008",
+        "translator": null
+      },
+      "cautions": [
+        "공포 소재 · 위협 묘사"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "scp 3001|ouroboros",
+      "title": "SCP-3001: Red Reality",
+      "reason": "길고 추상적이라 고등학생 첫 괴담으로 진입 장벽이 높음"
+    },
+    {
+      "key": "scp 096|dan",
+      "title": "SCP-096: The \"Shy Guy\"",
+      "reason": "얼굴을 본 사람을 죽이는 서사로 폭력 묘사가 강함"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "고등학생 첫 괴담으로 짧고 장면이 선명한 고전 SCP를 우선 — 길고 추상적인 상위작(3001·2317 등)은 뒤로"
+}

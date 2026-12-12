@@ -83,7 +83,7 @@ export const CSAT_DIAGNOSIS_HELP: HelpRegistry = {
       steps: [
         { title: '대리 기록', detail: '시험을 고르고 학습자의 답을 적어요(entered_by=admin). 회차가 비어 있으면 종류·학년을 바꿔 정답표가 있는 시험을 찾아요. 「다음」으로 답안을 적고 「시험」으로 돌아와 확인할 수 있어요. 저장 전 닫기는 기록을 만들지 않으며, 저장하면 위 진단이 바로 다시 그려져요.' },
       ],
-      cautions: ['대리 입력은 이 화면에서 지울 수 없어요. 잘못 넣지 않게 시험과 응시일을 먼저 확인해요.'],
+      cautions: ['대리 입력은 이 화면에서 지울 수 없어요. 잘못 넣지 않게 시험과 응시일을 먼저 확인해요.', '열람은 audit_logs(view.user_record)에 남아요. 학습자 개인 기록이니 화면을 공유하지 않아요.'],
     },
   },
   'csat-diagnosis-settings': {

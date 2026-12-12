@@ -36,7 +36,7 @@ function req(): Request {
   })
 }
 
-const base = { id: 'b1', copyright_safe_in_kr: true, language: 'en', curation_metadata: null }
+const base = { id: 'b1', copyright_safe_in_kr: true, language: 'en', curation_metadata: null, word_count: 3000, illustrations: null }
 
 describe('force-publish-book 번역 권리 게이트', () => {
   beforeEach(() => {
@@ -91,6 +91,20 @@ describe('force-publish-book 번역 권리 게이트', () => {
     state.row = { ...base, status: 'ready', source: 'gutenberg', source_id: '1342', author: 'Austen, Jane' }
     const res = await POST(req())
     expect(res.status).toBe(200)
+    expect(state.updates).toHaveLength(1)
+  })
+
+  it('짧은 삽화 텍스트는 도서로 발행하지 않는다', async () => {
+    state.row = { ...base, status: 'ready', source: 'manual', word_count: 2999, illustrations: Array(4).fill({ url: '/scene.webp' }) }
+    const res = await POST(req())
+    expect(res.status).toBe(400)
+    expect(await res.json()).toMatchObject({ error: 'BookLengthGate' })
+    expect(state.updates).toEqual([])
+  })
+
+  it('본문과 원천 장면 그림을 갖춘 그림책은 짧아도 발행된다', async () => {
+    state.row = { ...base, status: 'ready', source: 'book_dash', word_count: 78, illustrations: [{ url: '/scene.webp' }] }
+    expect((await POST(req())).status).toBe(200)
     expect(state.updates).toHaveLength(1)
   })
 

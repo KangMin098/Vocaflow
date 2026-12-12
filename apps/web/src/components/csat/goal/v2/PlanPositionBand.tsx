@@ -4,6 +4,7 @@
 // 숫자는 이 교재의 꼭지 목록(bank 진행)에서만 센다 — 칸 상태는 응답지로만 바뀐다는 말을 그대로 둔다.
 'use client'
 
+import { useEffect, useState } from 'react'
 import { typeLabel, type LessonRow } from '@/lib/csat/map/v5/bank'
 import s from './goal-journey.module.css'
 
@@ -16,12 +17,29 @@ export function positionOf(all: readonly LessonRow[], lessonId: string, finished
   return { index, total: open.length, done }
 }
 
+/** 위에 붙는 메뉴 탭 줄(`csat-tabs`, sticky top 0)의 높이 — 띠는 그 줄 아래에 붙는다. 탭 줄이 없으면 0 */
+function useTabsHeight(): number {
+  const [h, setH] = useState(0)
+  useEffect(() => {
+    const el = document.querySelector<HTMLElement>('[data-testid="csat-tabs"]')
+    if (!el) return
+    const read = () => setH(Math.ceil(el.getBoundingClientRect().height))
+    read()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(read)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return h
+}
+
 export function PlanPositionBand({ all, lessonId, finished }: { all: readonly LessonRow[]; lessonId: string; finished: boolean }) {
   const p = positionOf(all, lessonId, finished)
   const open = all.filter((r) => !r.closed)
   const kind = open.find((r) => r.lessonId === lessonId)?.itemType
+  const tabsH = useTabsHeight()
   return (
-    <nav aria-label="내 계획에서 이 꼭지의 자리" className="sticky top-0 z-20 mb-5 rounded-md border border-[var(--bd)] bg-[var(--bg)] p-3" data-testid="plan-position" data-index={p.index} data-total={p.total} data-done={p.done}>
+    <nav aria-label="내 계획에서 이 꼭지의 자리" style={{ top: tabsH }} data-top={tabsH} className="sticky top-0 z-[19] mb-5 rounded-md border border-[var(--bd)] bg-[var(--bg)] p-3" data-testid="plan-position" data-index={p.index} data-total={p.total} data-done={p.done}>
       <p className="text-sm"><span className="text-[var(--t2)]">내 계획</span> · {kind ? `${typeLabel(kind)} 교재` : '교재'} · <strong>{p.total}꼭지 중 {p.index}번째</strong> · 마친 꼭지 {p.done}</p>
       <ol className="mt-2 flex gap-1" aria-hidden="true">
         {open.map((r) => {

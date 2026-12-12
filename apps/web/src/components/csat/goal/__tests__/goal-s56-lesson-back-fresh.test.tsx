@@ -42,7 +42,9 @@ describe('BackLink — 완료 화면의 돌아가기', () => {
 describe('꼭지 화면은 fresh 로 돌아간다', () => {
   it('BankLessonRunner → DcpPlayer backFresh · 돌아갈 곳은 /csat/goal 그대로', () => {
     const src = read('../BankLessonRunner.tsx')
-    expect(src).toContain('backHref="/csat/goal" backCta="학습지도로 돌아가기" backFresh')
+    // 돌아갈 곳은 trainingMapHref(삽입 훈련이 없으면 /csat/goal) — 2026-11-26 삽입 훈련 연결에서 계산값으로 바뀜
+    expect(src).toContain('backHref={backHref} backCta="학습지도로 돌아가기" backFresh')
+    expect(src).toContain('const backHref = trainingMapHref(training, productId)')
     // 마침 저장은 마지막 채점 뒤 한 번(돌아가기와 묶이지 않는다)
     expect(src).toContain('if (graded.current.size >= items.length) void saveFinish()')
   })

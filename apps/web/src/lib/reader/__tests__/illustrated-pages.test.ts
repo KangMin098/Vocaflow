@@ -1,8 +1,9 @@
 // apps/web/src/lib/reader/__tests__/illustrated-pages.test.ts
 import { createHash } from 'node:crypto'
-import { readFileSync, statSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { readerWebpEvidence } from './reader-delivery-evidence'
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
 import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
 import illustratedChapters from '@/lib/reader/scarlet/chapters.json'
@@ -26,8 +27,7 @@ describe('Illustrated reader pages for A Study in Scarlet', () => {
       expect(sentences.find(s => s.id === page.clueSentenceId)?.parts.map(p => p.text).join('')).toContain(entry.pages[i]!.clue)
       expect(page.sceneFocus).toBeUndefined()
       for (const [width, budget] of [[480, 52 * 1024], [720, 100 * 1024]]) {
-        const file = resolve(`public${page.imageBase}-${width}.webp`)
-        expect(statSync(file).size).toBeLessThanOrEqual(budget!)
+        expect(readerWebpEvidence(page.imageBase!, width!).bytes).toBeLessThanOrEqual(budget!)
       }
       if (i > 0) expect(source.content.slice(entry.pages[i - 1]!.end, entry.pages[i]!.start)).toMatch(/^\s*$/)
       const copy = sentences.map(s => s.parts.map(p => p.text).join('')).join(' ')

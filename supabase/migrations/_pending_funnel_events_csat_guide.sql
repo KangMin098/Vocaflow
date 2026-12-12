@@ -1,0 +1,3 @@
+-- supabase/migrations/_pending_funnel_events_csat_guide.sql
+-- 옮겨짐 — 2026-12-05 개발 DB 에 적용된 뒤 정식 이름 20261205162000_funnel_events_csat_guide.sql 로 옮겼다.
+-- 이 파일은 빈 자리표다(실행할 SQL 없음). 지워도 된다.

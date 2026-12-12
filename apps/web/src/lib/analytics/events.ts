@@ -429,6 +429,18 @@ export type PublicEvent =
   | { name: 'csat_goal_short_check_started'; props: { tool: 'vocab_check' | 'speed_check'; repeat: boolean; from_cell: boolean } }
   | { name: 'csat_goal_short_check_ended'; props: { tool: 'vocab_check' | 'speed_check' | 'none'; how: 'submitted' | 'skipped' | 'quit'; repeat: boolean } }
   | { name: 'csat_goal_short_check_method'; props: { tool: 'vocab_check' | 'speed_check'; evidence: 'verified' | 'unverified' } }
+  // 학습지도 새 화면의 전달 측정(06 §5 묶음 7-5) — 장면 · 강의가 실제로 끝까지 가는지, 다음 행동으로 이어지는지만 센다.
+  // 자리 · 정오 · 점수 · 등급 · 회차 · 낱말 · 답 · 강의 문장은 싣지 않는다(csat-guide-events.test.ts 가 고정).
+  // DB 허용 목록은 supabase/migrations/20261205162000_funnel_events_csat_guide.sql(개발 DB 적용 · 2026-12-05).
+  | { name: 'csat_guide_film'; props: { how: 'ended' | 'skipped'; scene: number } }
+  | { name: 'csat_guide_sheet_scene'; props: { how: 'completed' | 'skipped'; first_sheet: boolean } }
+  | { name: 'csat_guide_first_action'; props: { seconds: number; key: 'goal' | 'sheet' | 'save_plan' | 'plan_change' | 'checkpoints' | 'lesson' | 'practice' } }
+  | { name: 'csat_guide_next_step'; props: { key: 'goal' | 'sheet' | 'save_plan' | 'plan_change' | 'checkpoints' | 'lesson' | 'practice' } }
+  | { name: 'csat_guide_card_step'; props: { step: number } }
+  | { name: 'csat_guide_lesson_next'; props: { to: 'next' | 'stop' } }
+  | { name: 'csat_guide_lecture'; props: { lecture: 'l0' | 'l1' | 'l2' | 'l3' | 'l4' | 'l5' | 'l6' | 'l7'; action: 'play' | 'complete' | 'leave' | 'end_action'; cue: number } }
+  | { name: 'csat_guide_round'; props: { index: number; now: boolean } }
+  | { name: 'csat_guide_engine_off'; props: { to: 'practice' | 'wrong' } }
   /**
    * 학습 지도 rev4 「목표까지 필요한 학습」(Workspace 첫 편성) — DB 허용 목록은 이미 있다(20261008160000_learning_sessions_integrated).
    * opened = 대표 Workspace 가 보였다 · suggestion_applied = 그 다음 행동(확인 문항)을 눌렀다. 질문: 제안된 Workspace 에서 실제 확인으로 가는가.
@@ -613,6 +625,86 @@ export type PublicEvent =
         completed: boolean
       }
     }
+  /**
+   * 공개 커리큘럼 화면 진입(2026-12-05 · 구간 설계 ⑥) — `/curriculum` · `/for/*` · `/standards`.
+   * `band` 는 구간 페이지의 구간(그 밖은 none) · `signedIn` 은 내 점이 겹쳐 보였는지의 분모.
+   */
+  | {
+      name: 'curriculum_viewed'
+      props: {
+        page: 'map' | 'band' | 'standards'
+        band: 'preschool' | 'elementary' | 'middle' | 'high' | 'general' | 'none'
+        signedIn: boolean
+      }
+    }
+  /** 사다리의 칸 하나를 눌러 단계 카드를 열었다 — 어느 칸이 궁금한가. */
+  | { name: 'curriculum_rung_opened'; props: { level: number; from: 'map' | 'band' | 'admin' } }
+  /** 구간 카드·다음 구간·시작하기를 눌렀다 — 지도와 대문이 행동으로 이어지는가. */
+  | {
+      name: 'curriculum_band_clicked'
+      props: {
+        band: 'preschool' | 'elementary' | 'middle' | 'high' | 'general' | 'none'
+        from: 'landing' | 'map' | 'band'
+        target: 'band' | 'next_band' | 'start' | 'course' | 'map'
+      }
+    }
+  /** `/play` 소리 놀이 진입 — 쓸 수 있는 낱말 수 · 음성 합성 있음. */
+  | { name: 'play_kid_viewed'; props: { words: number; voice: boolean } }
+  /** 소리 놀이 안 행동 — 놀이판 · 동작. 점수·숙달로 쓰지 않는다. */
+  | {
+      name: 'play_kid_action'
+      props: {
+        board: 'hear' | 'pair' | 'line'
+        act: 'listen' | 'right' | 'retry' | 'line_done' | 'board'
+      }
+    }
+  /**
+   * 파닉스(`/phonics`, 초등 V1~V2) — 단원 표 진입. `units` 는 낱말이 한 개 이상인 단원 수(사전 실측).
+   */
+  | { name: 'phonics_viewed'; props: { units: number; unit: string | null } }
+  /**
+   * 파닉스 동작판 행동 — 닫힌 열거형. 숙달 산입이 아니다(클릭은 기록하지 않는다 · 분석용 카운트만).
+   * `unit` 은 `lib/phonics/units.ts` 의 UNIT_IDS(우리가 지은 짧은 슬러그).
+   */
+  | {
+      name: 'phonics_board_action'
+      props: { action: 'built' | 'listen' | 'sentence' | 'next' | 'reset'; unit: string; keyboard: boolean }
+    }
+  /** `/start` 배치 진입 — 배치 퍼널의 분모. */
+  | { name: 'start_viewed'; props: { signedIn: boolean; resumed: boolean } }
+  /** 배치 한 단계에 들어왔다 — 어느 단계에서 새는가. */
+  | {
+      name: 'start_step'
+      props: {
+        step: 'band' | 'background' | 'check' | 'guardian' | 'excerpt' | 'result'
+        band: 'preschool' | 'elementary' | 'middle' | 'high' | 'general' | 'none'
+      }
+    }
+  /** 배치 결과가 나왔다(저장 전) — 칸 · 가설과의 차 · 벅참 여부. */
+  | {
+      name: 'start_placed'
+      props: {
+        band: 'preschool' | 'elementary' | 'middle' | 'high' | 'general'
+        level: number
+        delta: number
+        hard: boolean
+        asked: number
+      }
+    }
+  /** 「시작」을 눌렀다 — 저장됨 / 로그인으로 감 / 실패. */
+  | { name: 'start_committed'; props: { outcome: 'saved' | 'login' | 'failed' } }
+  /** 오늘(/hub) 구간별 구성이 보였다 — 어느 구성이 몇 번 보이는가(3막 G). */
+  | { name: 'hub_band_viewed'; props: { mode: 'preschool' | 'elementary' | 'ladder' | 'track' | 'default'; transition: boolean } }
+  /** 구간 카드·책·트랙 입구를 눌렀다 — 준비 중 카드도 누른 횟수로 센다. */
+  | { name: 'hub_band_card_clicked'; props: { card: 'sound' | 'picture_word' | 'line_book' | 'phonics' | 'word_cards' | 'sound_play' | 'book' | 'track' | 'ladder'; ready: boolean } }
+  /** 「다음 구간 화면으로 바꿀까요」 응답 — 바꿈 / 그대로 / 저장 실패. */
+  | { name: 'hub_band_transition'; props: { from: 'preschool' | 'elementary' | 'middle' | 'high'; to: 'elementary' | 'middle' | 'high' | 'general'; outcome: 'accepted' | 'dismissed' | 'failed' } }
+  /** 구문독해 `/reading-lab` — 끊어 읽기 동작판(지시함 3막 J). 숙달 산입 없음 — 행동 수만. */
+  | { name: 'reading_lab_viewed'; props: { sentences: number } }
+  | { name: 'reading_lab_action'; props: { action: 'slash' | 'unslash' | 'compare' | 'meaning' | 'next'; chunks: number } }
+  /** 목적 트랙 `/track` — 목적 고르기(지시함 3막 K). */
+  | { name: 'track_viewed'; props: { signed_in: boolean } }
+  | { name: 'track_purpose_chosen'; props: { purpose: 'exam' | 'work' | 'travel' | 'books'; ready: boolean } }
   | {
       name: 'screen_viewed'
       props: {
@@ -802,6 +894,15 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_goal_sheet_saved: true,
   csat_goal_plan_saved: true,
   csat_goal_plan_kept: true,
+  csat_guide_film: true,
+  csat_guide_sheet_scene: true,
+  csat_guide_first_action: true,
+  csat_guide_next_step: true,
+  csat_guide_card_step: true,
+  csat_guide_lesson_next: true,
+  csat_guide_lecture: true,
+  csat_guide_round: true,
+  csat_guide_engine_off: true,
   csat_goal_check_resolved: true,
   csat_goal_bank_product_added: true,
   csat_goal_bank_lesson_started: true,
@@ -818,6 +919,24 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_source_lesson_reflected: true,
   story_catalog_viewed: true,
   story_reader_action: true,
+  curriculum_viewed: true,
+  curriculum_rung_opened: true,
+  curriculum_band_clicked: true,
+  play_kid_viewed: true,
+  play_kid_action: true,
+  phonics_viewed: true,
+  phonics_board_action: true,
+  start_viewed: true,
+  start_step: true,
+  start_placed: true,
+  start_committed: true,
+  hub_band_viewed: true,
+  hub_band_card_clicked: true,
+  hub_band_transition: true,
+  reading_lab_viewed: true,
+  reading_lab_action: true,
+  track_viewed: true,
+  track_purpose_chosen: true,
   screen_viewed: true,
   video_started: true,
   video_completed: true,

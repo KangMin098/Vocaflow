@@ -24,10 +24,17 @@ import {
   SERIES_ITEMS_PER_VOLUME,
 } from '@vocaflow/library-pipeline/textbook-series-catalog'
 import { ITEMS_PER_UNIT, MARKET_UNITS_PER_BOOK } from '@vocaflow/library-pipeline'
+import { BRAND_CATALOG, brandById } from '@vocaflow/library-pipeline/textbook-brand-catalog'
+import { volumeAudience } from '@vocaflow/library-pipeline/textbook-volume-identity'
+import {
+  LEVEL_SCALE_MAX,
+  LEVEL_SCALE_MIN,
+  levelAudienceLabel,
+} from '@vocaflow/library-pipeline/textbook-level-scale'
 
 import { createAdminClient } from '@/lib/supabase/admin'
 
-import { loadDcpInventory } from './item-count'
+import { loadShelfInventory } from './generated-inventory'
 import {
   CSAT_BACKING,
   typeLabel,
@@ -95,7 +102,7 @@ function readMarket(): OrderEvidence['market'] {
 export async function loadOrderView(): Promise<OrderView> {
   const db = createAdminClient() as unknown as SupabaseClient
   const [inv, types, reports, itemRows, analyses, reviews, exams, renders] = await Promise.all([
-    loadDcpInventory(db),
+    loadShelfInventory(db),
     db.from('csat_types').select('id, name'),
     db.from('csat_type_reports').select('type_id, status').eq('organizer', 'kice').eq('grade', 0),
     // 유형별 기출 문항 수 — 802행이라 그대로 세어 접는다(집계 RPC 를 새로 만들 이유가 없다).
@@ -180,9 +187,17 @@ export async function loadOrderView(): Promise<OrderView> {
       return {
         seriesId: s.id,
         brand: s.brand,
+        brandId: s.brandId,
+        short: s.short,
         accent: s.accent,
         step: rung.step,
+        totalSteps: s.rungs.length,
         schoolBand: rung.schoolBand,
+        vLevels: [...rung.vLevels],
+        ...(() => {
+          const a = volumeAudience(brandById(s.brandId), rung.vLevels.length ? rung.vLevels : [rung.step])
+          return { levelLabel: a.label, role: a.role }
+        })(),
         title: rung.volumeTitle,
         recipe: rung.rationale,
         types: assets,
@@ -217,7 +232,19 @@ export async function loadOrderView(): Promise<OrderView> {
       p75: MARKET_UNITS_PER_BOOK.p75,
       max: MARKET_UNITS_PER_BOOK.max,
     },
-    seriesList: SERIES_CATALOG.map((s) => ({ id: s.id, brand: s.brand, accent: s.accent, kind: s.kind })),
+    seriesList: SERIES_CATALOG.map((s) => ({
+      id: s.id,
+      brand: s.brand,
+      brandId: s.brandId,
+      accent: s.accent,
+      kind: s.kind,
+    })),
+    brandList: BRAND_CATALOG.map((b) => ({ id: b.id, name: b.name, nameKo: b.nameKo, schoolLevel: b.schoolLevel })),
+    // 수준은 V 눈금 정본(`level-scale`)에서 온다 — 독해 시리즈의 옛 학령 라벨을 빌리지 않는다.
+    levels: Array.from({ length: LEVEL_SCALE_MAX - LEVEL_SCALE_MIN + 1 }, (_, i) => LEVEL_SCALE_MIN + i).map((n) => ({
+      v: n,
+      label: levelAudienceLabel([n]),
+    })),
     inventoryAt: inv.ok ? inv.refreshedAt : null,
     loadError: inv.ok ? null : `재고를 못 읽었다: ${inv.error}`,
   }

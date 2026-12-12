@@ -32,9 +32,11 @@ import { VFP_HELP } from './video'
 import { VRL_HELP } from './vrl'
 import { WORKFLOW_HELP } from './workflow'
 import { LEARNING_MAP_HELP } from './learning-map'
+import { CURRICULUM_HELP } from './curriculum'
 
 export const HELP_REGISTRY: HelpRegistry = {
   ...LEARNING_MAP_HELP,
+  ...CURRICULUM_HELP,
   ...WORKFLOW_HELP,
   ...ACP_HELP,
   ...COMPOSE_HELP,

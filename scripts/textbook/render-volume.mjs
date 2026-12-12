@@ -69,6 +69,8 @@ const {
   // 문서 전체를 내는 순수 함수. 이 이름이 배럴에 없으면 조판이 즉사하는데,
   // `barrel-exports.test.ts` 가 이 목록을 읽어 대조하므로 커밋 전에 잡힌다.
   renderVolumeDocument,
+  // 학교급 브랜드 권(rung.audience)의 신원 — 브랜드 → 시리즈 → 권 · 대상 · 기본/선행. 기존 19권은 null.
+  volumeIdentityOf,
   // 적격 판정을 조판 쪽에서도 읽는다 — 「문항 없는 원글」을 판정 통과분과 대기분으로 가른다.
   isComposable,
   // 발행 게이트 — **판정을 집행한다.** 이 셋이 붙기 전에는 검수를 돌려 찍기만 하고
@@ -943,6 +945,7 @@ if (!gate.pass && ALLOW_DEFECTS) {
   console.log('\n⚠️ --allow-defects — 차단을 우회해 조판한다. 조판 기록에 forced 로 남는다.')
 }
 
+const identity = rung ? volumeIdentityOf(seriesDef, rung) : null
 const colophon = buildColophon({
   title: rung?.volumeTitle ?? `${seriesDef.brand} V${BAND}`,
   step: rung?.step ?? null,
@@ -950,13 +953,35 @@ const colophon = buildColophon({
   vLevel: BAND,
   autoPassed: passed,
   autoTotal: card.auto.length,
+  identity,
 })
 // ── 문서 조립 ─────────────────────────────────────────────────────────
 // 여기 있던 170줄짜리 템플릿은 `textbook/volume-document.ts` 로 옮겼다(2026-09-06).
 // 스크립트 최상위 스코프에 있으면 **임포트가 안 돼 회귀를 못 붙인다** — 판형·인쇄 규칙·
 // 활자 스케일·판권면이 맞는지 확인하려면 사람이 이걸 돌리는 수밖에 없었다.
 // 이제 스크립트는 DB 에서 모아 온 값을 넘기기만 하고, 문서의 모양은 저쪽이 책임진다.
+// 표지 그림 판 — cover_art_applied 의 현재 그림(+ 검사의 needsScrim). 없거나 못 읽으면 코드 표지(폴백).
+let artPlate = null
+if (identity && rung) {
+  const key = `${SERIES}:${rung.step}`
+  const ap = await db.from('cover_art_applied').select('candidate_id').eq('target_kind', 'textbook_volume')
+    .in('target_key', [key, encodeURIComponent(key)]).is('superseded_at', null).limit(1)
+  const candId = ap.data?.[0]?.candidate_id
+  if (ap.error) console.log(`표지 그림 판 읽기 실패 — 코드 표지로: ${ap.error.message}`)
+  else if (candId) {
+    const c = await db.from('cover_art_candidates').select('storage_path, checks').eq('id', candId).maybeSingle()
+    if (c.data) {
+      const ck = c.data.checks ?? {}
+      artPlate = {
+        url: db.storage.from('cover-art').getPublicUrl(decodeURIComponent(c.data.storage_path)).data.publicUrl,
+        needsScrim: typeof ck.needsScrim === 'boolean' ? ck.needsScrim : ck.checks?.contrast?.needsScrim === true,
+      }
+    }
+  }
+  console.log(`표지 그림 판  ${artPlate ? `있음 · needsScrim ${artPlate.needsScrim}` : '없음 — 코드 표지'}`)
+}
 const html = renderVolumeDocument({
+  artPlate,
   colophon,
   step: rung?.step ?? null,
   schoolBand: rung?.schoolBand ?? null,
@@ -965,6 +990,7 @@ const html = renderVolumeDocument({
   // 표지가 시리즈를 따른다 — 짧은 이름과 액센트. 안 넘기면 어휘 권도 READING 초록으로 찍힌다.
   coverBrand: seriesDef.brand.split(' ').slice(-1)[0] ?? seriesDef.brand,
   accent: seriesDef.accent,
+  identity,
   unitCount: units.length,
   itemCount: qNo,
   totalMinutes: units.reduce((s, u) => s + u.estimated_minutes, 0),
@@ -1189,7 +1215,7 @@ const { data: prior, error: priorErr } = record.units === 0
   ? { data: null, error: null }
   : await db
       .from('textbook_volume_renders')
-      .select('render_count, first_rendered_at')
+      .select('render_count, first_rendered_at, status')
       // 시리즈까지 짚어야 **그 시리즈의** 앞 기록을 읽는다. band 만 보면 남의 권 횟수를 잇는다.
       .eq('series', SERIES)
       .eq('band', BAND)
@@ -1223,6 +1249,10 @@ if (record.units === 0) {
       series: SERIES,
       render_count: renderCount,
       first_rendered_at: prior?.first_rendered_at ?? record.rendered_at,
+      // 새 권은 「찍힘」(rendered)으로만 들어간다 — 매대 노출은 /admin/csat/press 의 발행 승인만
+      // 한다(마이그레이션 20260923060200 의 설계). 이미 있는 권은 지금 상태를 그대로 둔다 —
+      // 다시 찍었다고 발행된 권이 내려가거나 안 낸 권이 올라가면 안 된다.
+      status: prior?.status ?? 'rendered',
     },
     { onConflict: 'series,band' },
   )

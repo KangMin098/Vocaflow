@@ -9,7 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import tailwindConfig from '../../../../../../../tailwind.config'
 
-const h = vi.hoisted(() => ({ bookId: 'b1', sourceUrl: null as string | null, license: null as string | null, curationMetadata: null as unknown }))
+const h = vi.hoisted(() => ({ bookId: 'b1', sourceUrl: null as string | null, license: null as string | null, curationMetadata: null as unknown, contentUnavailable: false }))
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push() {}, refresh() {} }),
@@ -44,7 +44,7 @@ vi.mock('@/lib/supabase/server', () => ({
 }))
 vi.mock('@/lib/library/reader-queries', () => ({
   listChapters: async () => [{ chapter_idx: 1, chapter_title: 'First chapter', group_label: null, word_count: 20, paragraph_count: 1, source_href: null, chapter_v_level: null }],
-  getChapterContent: async () => ({ chapter_idx: 1, chapter_title: 'First chapter', content: 'A curious reader opens a book.', word_count: 6, paragraph_offsets: [0], sentence_offsets: [0] }),
+  getChapterContent: async () => h.contentUnavailable ? null : ({ chapter_idx: 1, chapter_title: 'First chapter', content: 'A curious reader opens a book.', word_count: 6, paragraph_offsets: [0], sentence_offsets: [0] }),
   getSampleWords: async () => [],
   lookupWord: async () => null,
 }))
@@ -65,9 +65,18 @@ async function render() {
   return renderToStaticMarkup(await LibraryBookPreviewPage({ params: { bookId: h.bookId }, searchParams: {} }))
 }
 
-beforeEach(() => { h.bookId = 'b1'; h.sourceUrl = null; h.license = null; h.curationMetadata = null })
+beforeEach(() => { h.bookId = 'b1'; h.sourceUrl = null; h.license = null; h.curationMetadata = null; h.contentUnavailable = false })
 
 describe('book detail metadata reaches the reader', () => {
+  it('renders the released SCP first chapter in initial HTML when anonymous RLS hides chunks', async () => {
+    h.bookId = 'c684fba7-2503-4b76-bf57-31783fdfc206'
+    h.contentUnavailable = true
+    const html = await render()
+    expect(html).toContain('Euclid')
+    expect(html).not.toContain('미리보기를 불러오지 못')
+    h.bookId = 'b1'
+    expect(await render()).not.toContain('Euclid')
+  })
   it('carries the stored exact licensed-edition notice through the real detail page', async () => {
     h.curationMetadata = { private_notes: 'private review', publication_attribution: { schema: 'vocaflow/book-attribution@1', credit: 'Original licensed story by the named creator, © 2014.', license: 'CC BY-SA 3.0', illustrationLicense: 'CC BY-SA 3.0', changes: 'New original AI illustrations added.', sources: [{ title: 'Original source', url: 'https://example.org/original.txt' }] } }
     const html = await render()

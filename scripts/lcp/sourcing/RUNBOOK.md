@@ -10,11 +10,22 @@ Claude Code `/book-source`·`/book-catalog` 와 Codex `book-source`·`book-catal
 ## S0 해석 — 말 → 요청 명세
 
 주문을 `SourcingRequest`(설계 §3)로 옮겨 작업 폴더 밖 임시 파일에 쓰고 **그대로 출력**한다.
-- 장르는 닫힌 목록에서만: fantasy adventure mystery sci_fi horror romance humor fairy_tale myth_folklore school_family animal historical biography science history philosophy
+- 장르는 닫힌 목록에서만: fiction fantasy adventure mystery sci_fi horror romance humor fairy_tale myth_folklore school_family animal historical biography science history philosophy current_affairs self_help. 세부 장르 없는 「소설」은 fiction이다.
+- 형태(`kind`): book · picture_book · short_story · nonfiction · audiobook · **article**(기사·짧은 글 — ⑧) · **comic**(만화 — ⑫, 후보 제시까지만: 리더에 만화 표시 형식 없음).
+- 새 소스로 잇는 말(⑧ 2026-12-05):
+  - 「현대」「요즘」「20세기」 → 고전 SE 외에 Faded Page(20세기 중반, 대부분 `territory=kr_only`)·PG 갱신 누락분이 후보에 들도록 장르만 정하고 `sources: "auto"`.
+  - 「SF 단편」「현대 SF 단편」 → `kind: "short_story"`, `genres: ["sci_fi"]` — PG 갱신 누락 단편(1931–63 미국 잡지)과 SCP 위키 글이 함께 나온다.
+  - 「괴담」「무서운 이야기」 → `kind: "short_story"`, `genres: ["horror"]`(SCP 포함).
+  - ⑫(2026-12-05 20:19): 「백룸」「괴담」 → `kind: "short_story"`, `genres: ["horror"]`(SCP·Backrooms 위키 — teen·adult 만, 성인·잔혹 태그 제외) · 「과학 글」「과학 기사」 → `kind: "article"`, `genres: ["science"]`(Frontiers for Young Minds·Futurity·OWID 등) · 「연구 뉴스」 → `kind: "article"`, `genres: ["science"]`, `sources: ["futurity","scidev"]` · 「자기계발」「습관」 → `kind: "article"`, `genres: ["self_help"]`(Zen Habits — 저자 저작권 포기 선언, 법률 확인 표지) · 「1950년대 소설」「20세기 미국 소설」 → `kind: "book"` + 장르, `sources: "auto"`(HathiTrust 갱신 누락·PG 갱신 누락·Faded Page; HathiTrust 행은 본문 경로가 없으면 「본문 경로 없음」 표지) · 「만화」 → `kind: "comic"`.
+  - ⑭(2026-12-06): 「괴담」「무서운 이야기」 → `kind: "short_story"`, `genres: ["horror"]`(SCP·SCP-INT·Backrooms·Creepypasta; 권리·연령·본문 경로 확인 전 hold) · 「한국 SCP」 → `kind: "short_story"`, `genres: ["horror"]`, `originBranch: "ko"`(영어 번역만) · 「옛날 만화」 → `kind: "comic"`(권리 개별 확인 전 hold).
+  - 「시사」「뉴스」 → `kind: "article"`, `genres: ["current_affairs"]`(Wikinews·Global Voices).
+  - 「과학 기사」「과학 글」 → `kind: "article"`, `genres: ["science"]`(Our World in Data·Simple Wikipedia·Wikinews 과학).
+  - `kind: "article"` 은 commit 이 `library_articles` 에 적재(출처 `attribution`) → `scripts/acp/process-queue.mjs --articles … --commit --keep-vocab` → publish. `--keep-vocab` 이 빠지면 「추출 0단어」 게이트에 막힌다.
+- 확인 단계 경고: 후보에 `rights.territory=kr_only`(미국 보호 중 — 한국 전용) · `needs_legal_check`(본국 만료 규칙만으로 통과) · `share_alike`(개작본도 같은 라이선스 표시) · `takedown_on_request`(PG 갱신 누락)가 있으면 후보 목록에 한 줄 경고를 붙인다.
 - 「학생」→ `audience: "teen"` · 「인기순위」→ `rank: "popularity"` · 「N개」→ `count: N`
 - `after` 를 비우면 주문 말로 정해진다(`defaultAfter`): 「큐레이션해줘/가져와/넣어줘」→ `enqueue` · 「추천해줘/뭐가 있어/골라줘」→ `candidates_only`(목록만 보여 주고 끝 — 받기·적재 없음). 확정은 사용자 말(「1, 3번으로 진행」 → `after: "enqueue"` 로 다시 plan) 또는 `enqueue` 주문일 때 에이전트 선정.
 - 「없으면 찾아와」가 있을 때만 plan 에 `--live`(옛 실시간 수집)를 붙인다.
-- 권리 기본값은 가장 엄격(KR·US 자유, 상업·변경 가능). 느슨하게는 주문에 명시가 있을 때만.
+- 권리 기본값: KR·US 시장, 상업·변경 가능. ⑧부터 한국 PD·미국 보호는 `kr_only` 로 통과(`allowKrOnly` 기본 true), CC BY-SA 는 조건부 통과(`allowShareAlike` 기본 true). 막으려면 주문에 명시(「미국에서도 쓸 수 있는 것만」 → `allowKrOnly:false`).
 
 ## S1–S4 plan (재실행 안전)
 
@@ -78,10 +89,27 @@ pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs dedupe  [--commit]                
 pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs report                                                       # 소스별 행 수·채움률·권리 분포
 ```
 - 순서: harvest → enrich popularity → enrich export/드레인/import → rights → dedupe → report. 소스별 범위는 `scripts/lcp/sourcing/catalog/harvest.mjs` 머리 주석.
+- DB 쓰기 단계는 하나씩 직렬 실행한다. rights·value·work를 쓰기 직전에 다시 읽어도 여러 단계가 같은 행을 동시에 쓰면 형제 키의 이전 값이 돌아갈 수 있다. 마지막 재실행 변경 0으로 확인한다.
 
 - **SE 우선(사용자 규칙 2026-12-04)**: 같은 작품에 Standard Ebooks 판본이 있으면 대표 판본은 항상 SE, Project Gutenberg 는 `work.alternates` 로만 붙고 후보에 따로 나오지 않는다(긴 원제·다른 표제도 `work-key.ts` 의 접두·별칭 규칙으로 묶는다). PG 다운로드 수는 SE 대표 행의 인기 신호로 넘겨 쓴다. 발행본(`published`)은 PG→SE 로 바꾸지 않는다(삽화·단어장·퀴즈 연결 보존). Open Library 신호: `enrich openlibrary --commit`(인기 신호 없는 글 도서만 · 메타데이터 조회만) 뒤 `enrich popularity --commit`.
 - 기본 dry-run, `--commit` 일 때만 쓴다(개발 DB). 모든 단계 재실행 안전 — 같은 입력이면 변경 0.
 - 말 → 인자: 소스 이름(구텐베르크 `gutenberg` · SE `standard_ebooks` · StoryWeaver `storyweaver` …) · 장르 → `--scope` · 「N권」→ `--limit N`. 끝나면 `report` 결과를 보고한다.
+
+## 목록 소스 이용 조건
+
+### HathiTrust 목록 이용 조건(⑫ · 2026-12-06 확인)
+
+1. [Hathifiles](https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/hathifiles/)는 월간 전체·일간 변경 서지/권리 목록이다. 본문이 아니며 기여기관의 제3자 계약 조건은 별도로 따른다.
+2. [Bibliographic API](https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/bibliographic-api/)는 소량 조회용이다. 대량은 Hathifiles/OAI를 쓰고 비회원의 OCLC 레코드 대량 조회는 제공기관 허락 확인이 필요하다. 수확기는 20건 초과 잔여 API 요청을 중단한다.
+3. [권리 코드](https://www.hathitrust.org/the-collection/preservation/rights-database/) `pd/pdus`와 `ren`(갱신 조사)·`ncn`(저작권 표시 없음)을 함께 기록한다. `cdpp`는 서지에 없는 저작권 날짜/장소 정보이며 갱신 누락과 같지 않다.
+4. [접근·이용 정책](https://www.hathitrust.org/the-collection/search-access/access-use-policy/)상 Google 스캔본의 대량 내려받기를 추정 허용하지 않는다. 본문은 받지 않고 적법한 별도 경로를 확인하기 전 `body_source=null`·`body_lookup=unchecked`로 둔다.
+5. 미국 판의 발행지·연도는 저자 국적·최초 발행국의 증거가 아니다. ⑫ 재개분은 기존 캐시에서 641건만 확보해 확인 전 보류/불가로 판정했다. 추가 대량 API 조회는 하지 않았다. 이후 재실행도 같은 입력이면 변경 0이다.
+
+「1950년대 미국 청소년 소설」은 `publication:{minYear:1950,maxYear:1959,country:"US"}`로 판의 발행연도·발행국을 거른다(카탈로그 plan 전용, `--live`와 함께 사용 불가). 저자 국적·최초 발표 시기를 확정하는 필터가 아니며 본국 확인 보류는 유지한다. 「본문 경로 없음」은 후보 출력의 경고에도 표시된다.
+
+⑫ 권리 확인: Futurity·PG Australia·Roy Glashan의 사이트/표본 수준 근거는 개별 항목 통과 근거로 쓰지 않는다. Wikidot의 [약관](https://www.wikidot.com/legal:terms-of-service)(Other prohibited usage 6)은 공식 기능 밖 자동 Content reading을 금지하고 RSS만 예외로 두므로, Backrooms·Wanderer’s Library 개별 페이지 순회는 하지 않았다. `node scripts/lcp/sourcing/tools/verify-wikidot-licenses.mjs --record-hold`는 두 목록에 미검증·약관 보류 근거만 붙이며 재실행 변경 0이다. 공식 경로·허락 전에는 pass로 올리지 않는다.
+
+미국 PD 판정은 발행연도 미상이면 `unknown`이며 한국만 통과하면 `kr_only` 경고를 남긴다(SE는 확인된 1930년 발행 상한 사용). `BOOK_BODY_SOURCES` 밖 도서는 CHECK 허용과 별개로 commit 전에 거부한다. 현재 새 소스는 목록·후보 제시 범위이며 본문 수집기 추가는 별도 작업이다. enrich 출력에서 판단 불가·검증 실패로 빠진 행은 다음 export에 다시 나온다(빈 값은 적재하지 않는다).
 
 ## S8 보고
 

@@ -1,0 +1,62 @@
+{
+  "source": "gutenberg_canada",
+  "reviewed_on": "2026-12-06",
+  "scope": "list_rights_and_path_review_only",
+  "decision": "excluded_no_unauthenticated_eligible_body_route",
+  "candidate_list_status": "no_verified_candidates",
+  "candidate_count": 0,
+  "receivable_eligible": 0,
+  "item_copyright_verified_count": 0,
+  "item_english_verified_count": 0,
+  "eligible_body_route_count": 0,
+  "ebook_requests": 0,
+  "body_downloads": 0,
+  "db_writes": 0,
+  "existing_catalog_mutations": 0,
+  "new_source_id_count": 0,
+  "new_body_path_count": 0,
+  "access_evidence": {
+    "robots_url": "https://gutenberg.ca/robots.txt",
+    "robots_http_status": 200,
+    "policy_comment_dates": ["2026-11-26", "2026-11-30", "2026-12-03"],
+    "crawl_delay_seconds": 30,
+    "allowed_metadata_routes": ["/", "/PGCA-welcome/", "/authors-preview/", "/authors-preview-ca/", "/api/public/welcome", "/sitemap.xml"],
+    "allowed_routes_note": "주요 메타데이터 경로 발췌이며 전체 allow 목록은 access-probe.json의 원문 근거다. 허용 prefix가 실제 자료의 가용성·재이용 권리를 보장하지 않는다.",
+    "default_disallow": "/",
+    "finding_ko": "현행 공식 robots는 공개 랜딩·일부 미리보기 경로만 허용하며 그 외 내부 페이지는 로그인한 도서관 회원을 위한 영역이라고 설명한다. 구 ebooks 카탈로그·본문 경로를 자동 순회할 허용 근거는 없다.",
+    "current_home_url": "https://gutenberg.ca/",
+    "current_home_observed": "Sign in / Get your library card links",
+    "initial_probe_note": "정책 조사 최초 묶음에서 robots 결과를 검토하기 전에 구 /index.html을 한 번 요청했고 현재 랜딩 응답을 받았다. 해당 경로는 현행 robots의 명시 allow가 아니므로 반복하지 않았고 probe.mjs를 robots-only 재확인으로 고쳤다. ebook 경로 요청·본문 요청은 없었다. 최초 세 요청 사이 간격은 1.2초였으므로 현행 30초 준수 증거로 삼지 않는다."
+  },
+  "historical_metadata": {
+    "catalogue_url": "https://gutenberg.ca/ebooks/",
+    "evidence_type": "search_cache_from_last_month",
+    "current_path_verified": false,
+    "finding_ko": "과거 디렉터리와 기존 카탈로그가 검색에 남아 있으나 현재의 허용 경로·무인증 본문·항목 권리 증거로 쓰지 않았다. 다른 호스트나 mail 서브도메인의 과거 화면도 우회 경로로 사용하지 않았다."
+  },
+  "rights": {
+    "site_canadian_pd_claim_is_item_license": false,
+    "site_canadian_pd_claim_is_kr_pd": false,
+    "findings_ko": [
+      "캐나다 내 공공영역이라는 사이트 설명만으로 한국·미국 판정을 만들지 않았다.",
+      "새 항목의 저자·번역자·판본별 권리 근거를 받지 않았으므로 pass 또는 kr_only를 새로 만들지 않았다.",
+      "영어·프랑스어를 함께 안내하는 사이트이므로 도메인이나 표지 제목만으로 각 행의 영어 원문을 확인했다고 하지 않는다."
+    ]
+  },
+  "dedupe": {
+    "status": "not_applicable_zero_new_rows",
+    "finding_ko": "기존 gutenberg_au·roy_glashan·faded_page 행과 개별 판정을 변경하거나 재수행하지 않았다. 새 source_id·body_source를 만들지 않았으므로 중복 판본·본문 경로를 추가하지 않았다.",
+    "future_rule": "접근이 허용되면 Canada의 공식 항목 ID와 원본 URL을 보존하고, 기존 AU/RGL/FP와 정규화 저자·작품 키를 비교한 뒤 대표 판본을 따로 늘리지 않는다. source_url과 실제 body_source는 각각 검증한다."
+  },
+  "follow_up_requirements": [
+    "로그인·접근 제한을 우회하지 않는 공식 메타데이터와 본문 배포 경로를 확인한다.",
+    "항목별 저자·번역자·판본 권리, 영어 상태, 본문 가용성을 확인한 뒤에만 받을 수 있는 통과 후보로 센다."
+  ],
+  "validation": {
+    "static_report_and_zero_counts": "passed",
+    "collector": "not_implemented_report_only_access_restriction",
+    "item_checks": "not_run_no_allowed_body_route",
+    "live_body_access": "not_run",
+    "db_integration": "not_run"
+  }
+}

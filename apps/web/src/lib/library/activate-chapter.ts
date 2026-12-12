@@ -10,6 +10,7 @@
 //   - user_profiles.current_v_level → AdaptiveExtractContext.userVLevel
 //   - learning-value.ts vLevelWeightFor() 가 i+1 zone 단어 부각
 
+import { effectiveVLevel } from '@/lib/learner/v-level-diagnosed'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { adaptiveExtractWords } from './adaptive-extract'
 import { personalizeChapter, type UserCefr, type UserMastery } from './personalize'
@@ -43,7 +44,7 @@ async function fetchLearningProfile(
   const [profileRes, statsRes] = await Promise.all([
     client
       .from('user_profiles')
-      .select('cefr_level, current_v_level')
+      .select('cefr_level, current_v_level, v_level_diagnosed_at')
       .eq('user_id', userId)
       .maybeSingle(),
     client
@@ -70,11 +71,11 @@ async function fetchLearningProfile(
   //   L1 단어가 "i+1 sweet spot" 으로 부각되어 유아 단어가 surface.
   //   → 0 은 "system_default 미해결" 으로 간주, null 로 변환 → CEFR fallback.
   //   진단/자가선언 후 1~11 만 vLevelWeightFor 가중치 활성화.
-  const rawVLevel = profileRes.data?.['current_v_level'] as number | null | undefined
-  const vLevel =
-    typeof rawVLevel === 'number' && rawVLevel >= 1 && rawVLevel <= 11
-      ? rawVLevel
-      : null
+  //   2026-12: V0 진단자(v_level_diagnosed_at 있음)는 진단됨 — 0..11 을 그대로 주입한다.
+  const diagnosedV = effectiveVLevel(
+    profileRes.data as { current_v_level?: number | null; v_level_diagnosed_at?: string | null } | null,
+  )
+  const vLevel = diagnosedV !== null && diagnosedV <= 11 ? diagnosedV : null
 
   return { mastery, cefr, vLevel }
 }

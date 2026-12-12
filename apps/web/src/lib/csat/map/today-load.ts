@@ -12,6 +12,7 @@
 //   · 응시자 정답률은 고르고 정렬하는 데만 쓰고 반환값에 싣지 않는다(공통 계약 §6).
 // 조회 실패는 error 로 알린다 — 「할 일 없음」으로 바꾸지 않는다.
 
+import { effectiveVLevel } from '@/lib/learner/v-level-diagnosed'
 import 'server-only'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -197,9 +198,8 @@ export async function loadCsatToday(
     // 학습자 어휘 수준(진단값) — 「이 지문은 어휘부터」 안내에만 쓴다. 못 읽으면 안내를 생략한다(할 일은 그대로)
     let vLevel: number | null = null
     try {
-      const profile = await db.from('user_profiles').select('current_v_level').eq('user_id', userId).maybeSingle()
-      const v = (profile.data as { current_v_level?: unknown } | null)?.current_v_level
-      vLevel = !profile.error && typeof v === 'number' ? v : null
+      const profile = await db.from('user_profiles').select('current_v_level, v_level_diagnosed_at').eq('user_id', userId).maybeSingle()
+      vLevel = profile.error ? null : effectiveVLevel(profile.data as { current_v_level?: number | null; v_level_diagnosed_at?: string | null } | null)
     } catch {
       vLevel = null
     }

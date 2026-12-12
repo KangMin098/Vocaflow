@@ -75,7 +75,7 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 | 그룹 | URL | 인증 | 레이아웃 |
 |---|---|---|---|
 | `(auth)` | `/login` / `/signup` / `/reset-password` / `/verify-email` | 미인증 | 헤더 없음 |
-| `(marketing)` | `/about` / `/fit` / `/fit/s/[payload]` / `/join/[code]` / `/pricing` / `/privacy` / `/terms` / `/video` / `/video/[id]` | 공개 | 랜딩 + 지문 진단 + 학급 초대 + 영상 서가(편별 62) |
+| `(marketing)` | `/about` / `/curriculum` / `/for/*` / `/standards` / `/fit` / `/fit/s/[payload]` / `/join/[code]` / `/pricing` / `/privacy` / `/terms` / `/video` / `/video/[id]` | 공개 | 랜딩 + 지문 진단 + 학급 초대 + 영상 서가(편별 62) |
 | `(main)` | `/hub` / `/text/*` / `/wordvault/*` 등 | 인증 필요 | AppHeader(상단 막대 + 메가메뉴 · 알약 5 + Class) + CompassRibbon + SessionFrame |
 | `(app)` | `/play/wordblitz` / `/play/pirate-quest` | 인증 | 풀스크린 (셸 메뉴 X · SessionFrame ✓) |
 | `admin/*` | `/admin/*` | admin/curator only | AdminSidebar |
@@ -97,11 +97,30 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 | `/plan` | `(main)/plan/page.tsx` + `components/plan/PlanClient.tsx` | **P1(컴포저+주간보드 2026-06-29)** 주간 보드(담은 자료를 요일 월~일 배치) + 컴포저 2-pane(좌:자료 고르기 4탭·V밴드·표지 / 우:선택 자료 챕터·활동·요일 한 화면). 자료 4종(도서/article/공용단어장/내 글) · study_plan_items(modules/chapters/weekdays). 회고 "학습 계획" 카드로 진입 |
 | `/reports` | `(main)/reports/page.tsx` + `components/reports/ReportsClient.tsx` | **P2** 주간 Report Card(daily_activity 집계 + 격려 코멘트) + "이번 주 갱신" |
 | `/teacher` | `(main)/teacher/page.tsx` + `components/teacher/TeacherClient.tsx` | **P4.2 L3 B2B** 교사 허브(클래스 개설·초대코드·참여·멤버수, classes/class_members) |
+| `/guardian` | `(main)/guardian/page.tsx` + `lib/guardian/view-model.ts` | 보호자 화면 뼈대(4막 N) — 깃발 `GUARDIAN_VIEW_ENABLED` 가 `'true'` 가 아니면 닫힌 상태 「보호자 보기는 아직 열리지 않았어요」 + 다음 걸음(`/dashboard` · `/teacher`, 6막 막다른 길 수정 1ef764c9e). 열리면 본인 세션 RLS 로 연결 확인 · 자녀별 열람 audit_logs. noindex · force-dynamic |
 | `/hub` | `(main)/hub/page.tsx` | **플랫폼 메인**(2026-09-22 · 참조 홈 골격, tines-mapping §21) — 히어로(NEW 알약 · 64px 제목 · 첫 알약 = 셸 나침반 「지금」 CTA) → 흐르는 고전 제목 줄 `TitleMarquee`(멈춤 단추) → 제품 액자 `ProductFrame`(오늘의 흐름 레일 `data-today-flow` · KPI · 기억 4색 도넛 · 7일 예보 · 새 고전 표) → 플랫폼 색 탭 5(`ToneTabs`) → 보라 통판(DB 서가 규모) → 읽을거리 → WHY 보라 카드 4 → 흩어진 물건 CTA. 수치·표지는 `lib/learner/hub-portal-query.ts`. 비로그인은 `/login` 으로. async |
 | `/hub-lab` | `(main)/hub-lab/page.tsx` | **내부 전용** 진입면 후보 랩 (`?v=a\|b\|c\|d`, `?t=<시각대>`). 어디에도 링크 없음. 실데이터를 렌더하므로 `PROTECTED_PREFIXES` 등록. 설계 근거·비교 점수 보존용 |
 | `/dashboard` | `(main)/dashboard/page.tsx` + `layout.tsx` | **메타 "회고"(backward, L7 단독)** — known-word 성장 헤더 · MemoryStatus · WeeklyHeatmap · **학습 관리 3카드(ManageSection: 진단·계획·리포트)** · RecentActivity. /manage 흡수(v06.108) |
 | `/settings` | `(main)/settings/page.tsx` | 계정·테마·TTS·알림 |
 | `/sitemap` | `(main)/sitemap/page.tsx` | **전체 보기** — 학습자 화면 전체 지도. 목록은 `sidebar-config` 의 `META_ITEMS`·`NAV_GROUPS`·`ASIDE_GROUP`·`FOOTER_ITEMS` 를 그대로 읽는다(사본 금지). WCAG 2.2 §2.4.5 Multiple Ways(AA) 의 두 번째 길 — 계측 2026-09-01 에 학습자 52 측정 중 43 이 내비 외 경로가 없었다. 메타 라우트 `sitemap.ts`(→ `/sitemap.xml`) 와는 다른 라우트다 |
+
+### 학습자 셸 — 구간별 다섯 칸 (2026-12-05 · segment-design ⑤)
+
+상단 막대(`AppHeader`)와 하단 탭(`MobileTabBar`)이 같은 칸을 쓴다 — 정본 `components/layout/sidebar-config.ts` 의 `learnerSlots(band)` · 항목별 보이는 구간 `NavItem.stages`, 배치는 `top-nav-data.ts` 의 `learnerNav(band)`. 구간은 `user_profiles.audience_band`(`lib/learner/shell-band-query.ts`).
+
+- 학교급 이상: 오늘(`/hub`) · 과정 ▾ · 서재 ▾(서가 · 내 책장 · 만화) · 연습 ▾(흐름 번호 ②~⑤ 는 이 패널 안에만) · 기록 ▾(`/dashboard` · 단계 점검 `/diagnostic` · 계획 · 리포트 · 내 지도 `/curriculum`) + 오른쪽 「보호자·교사 ↗」(`/teacher`) · 내 계정 ▾(설정 · 전체 보기).
+- 미취학: 오늘 · 소리 놀이(`/play`) · 그림책(`/library/books`) 세 칸.
+- 구간 없음: 과정 자리에 「커리큘럼」(`/curriculum` — 공개 지도, 아래 (marketing) 표).
+- 둘째 줄은 12칸 사다리 띠(`LadderRibbon` · 이전 `CompassRibbon` 자리): 구간 범위(미취학 V0~V2 · 초등 V1~V6 · 중등 V2~V7 · 고등 V3~V8 · 일반 전 칸) · 내 칸 점 · 「구간 · V칸 · 할 수 있는 것」 한 줄 → `/curriculum`. 진단 전에는 「내 위치 찾기」 → `/diagnostic`.
+
+| 경로 | 파일 | 비고 |
+|---|---|---|
+| `/play` | `(main)/play/page.tsx` + `components/learner/CourseComing.tsx` | 미취학 과정 「소리 놀이」 — **준비 중** 안내(도착점 한 줄 · 지금 쓸 수 있는 화면 · 다음 구간). 로그인 필요(`/play` 보호 접두사). 아케이드 `/play/<slug>`(`(app)` 그룹)과 다른 라우트 |
+| `/phonics` | `(main)/phonics/page.tsx` | 초등 과정 「파닉스」 — 준비 중 안내 |
+| `/reading-lab` | `(main)/reading-lab/page.tsx` | 중등 과정 「구문독해」 — 준비 중 안내 |
+| `/track` | `(main)/track/page.tsx` | 일반 과정 「목적 트랙」 — 준비 중 안내 |
+
+고등 과정은 기존 Cast(`/csat`)다. 방문자 막대(`SiteHeader`)는 커리큘럼 · [미취학 · 초등 · 중등 · 고등 · 일반](`/for/preschool` · `/for/elementary` · `/for/middle` · `/for/high` · `/for/adult`) · 서재 ▾ · 요금 + 로그인 · 시작하기이고, 1024px 아래에서는 구간 띠만 막대에 남는다(`/curriculum` · `/for/*` · `/standards` 는 아래 (marketing) 표).
 
 ### 스크립트 (TextViewer · L1 Acquire / L2 Comprehend)
 
@@ -248,11 +267,14 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 
 ---
 
-## (marketing) 공개 페이지 (8)
+## (marketing) 공개 페이지
 
 | 경로 | 비고 |
 |---|---|
 | `/about` | 소개 |
+| **`/curriculum`** | **공개 커리큘럼 지도**(2026-12-05 · segment-design ⑥-1) — 아래에서 위로 12칸 사다리(`capability_name_ko`) + 구간 겹침 띠 다섯. 칸을 누르면 단계 카드(`curriculum_rungs` · 기본/영어유치원 경로 · 시험 요구선 · `curriculum_supply()` 실측 · 샘플 도서 하나). 준비 상태는 문턱과 실측으로 자동 계산, RPC 실패 시 「집계 준비 중」. 로그인하면 내 칸·지나온 칸. 로더 `lib/curriculum/load.ts`(어드민 공용) · 계측 `curriculum_viewed` · `curriculum_rung_opened` |
+| **`/for/preschool` · `/for/elementary` · `/for/middle` · `/for/high` · `/for/adult`** | **구간 페이지**(⑥-2) — 정지 장면(영상 준비 중) → 흔히 닿는 칸 → 작은 지도 → 과정 스텝 → 이 구간 서가의 실제 책(발행 도서 · 읽히는 칸) → 다음 구간 → 시작하기. 과정 화면은 고등만(`/csat` Cast). 본체 `components/curriculum/BandPage.tsx` · 계측 `curriculum_band_clicked` |
+| **`/standards`** | **기준과 실측**(⑥-3) — 칸별 사전 낱말 수(정의 누적 vs 사전 실측 누적)·분류 상태, 시험 요구선 표(`kr_exam_line`), 잠정(V0~V5 경로)과 실측의 구분, 하지 않는 것 |
 | **`/fit`** | **지문 난이도 진단** — 로그인 없이 학년별 어휘 커버리지 곡선. 가입 전 가치 노출(교사 채널 CAC 0). 분석은 `/api/fit`(서버 메모리 맵 + IP 레이트리밋) · 입력 지문 미저장 · 학습자 표면 아님(F5 분모 제외) · 색인 대상. **교육과정 기본 어휘 축**(`curriculum_bands` RPC, 익명) + **인쇄 학습지**(A4 목록·빈칸, `document.body` portal — 결과 화면 안에 두면 빈 장이 딸려 나온다) |
 | `/api/fit/trial` | **고정 예시 체험 기록 · 명시 동의 계정 연결**(T-0359, 기본 꺼짐) — POST `op` record·abandon(익명) · prepare·claim·decline(세션 getUser) · GET 소유자 연결 결과. `__Host-` HttpOnly 회전 체인 쿠키 · 해시만 저장 · 서버 관문 `FIT_TRIAL_LINK_ENABLED`·화면 관문 `NEXT_PUBLIC_FIT_TRIAL_LINK` 꺼지면 404. DB `fit_trial_*` 는 제안 SQL만(미적용) · 계약 `docs/r0/anon-account/CONTRACT.md` |
 | **`/fit/s/[payload]`** | **공유받은 결과** — 결과가 URL 에 통째로 담긴다(서버 저장 0). `opengraph-image.tsx` 가 학년별 곡선을 그린 미리보기 PNG 생성(edge 런타임). `noindex` + canonical→`/fit`. ⚠️ 쿼리(`?r=`)가 아니라 **경로 세그먼트**인 이유: `opengraph-image` 는 `searchParams` 를 못 받는다 |
@@ -284,6 +306,10 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 |---|---|---|
 | `/admin` | `admin/page.tsx` + `layout.tsx` | KPI 4 + 섹션 + 활동 피드 |
 | `/admin/users` | stub | 사용자 관리 |
+| `/admin/curriculum` | `admin/curriculum/page.tsx` | **커리큘럼 영역**(2026-12-05 · ⑦-1, 작업 홈 바로 뒤) — 공급 지도: 12칸 × 자산 발행/후보(`curriculum_supply()`) · 준비 상태 · 구간 필터 `?band=` |
+| `/admin/curriculum/rungs` | `admin/curriculum/rungs/page.tsx` | 단계 정의 — `curriculum_rungs` + `vocaflow_levels` 새 열, 조회 전용(편집은 승인 SQL) |
+| `/admin/curriculum/age-band` | `admin/curriculum/age-band/page.tsx` | 연령 적합성 판정 대기열 — `age_band IS NULL`, 탭 `?asset=book\|article\|word_set\|comic`, 열 없으면 「컬럼 적용 대기」 |
+| `/admin/curriculum/public` | `admin/curriculum/public/page.tsx` | 공개 화면 미리보기 — 대문·지도·구간 다섯·기준 링크 + 지도 사다리 |
 | `/admin/analytics` | stub | 플랫폼 분석 |
 | `/admin/topic-corpus` | `admin/topic-corpus/page.tsx` + `TopicCorpusClient.tsx` | TCP — 주제 코퍼스 적재·드레인·승격 (원문 미저장, 어휘 통계만) |
 | `/admin/csat/sources` (2026-09-06 `/admin/textbook/sources` 에서 이전 — 메뉴는 교재 공장 안인데 URL 만 다른 파이프라인이었다) | `admin/csat/sources/page.tsx` + `SourceEligibilityClient.tsx` | **원문 적격 — 교재에 실을 수 있는 원문인가.** 일곱 축(법적·게재 안전·게시 게이트·학령 분석·내용 판정·지문 규격·어휘) 판정 결과를 등급 6종으로 낸다. 축마다 **자의 출처**를 함께 보여 「왜 이 원문을 골랐나」에 답한다. 실시간 집계가 아니라 스캔 스냅샷(`source-eligibility-snapshot.json`) — 잰 시각을 항상 함께 낸다 |

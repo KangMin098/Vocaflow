@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": "d2eb1bfe-76d6-40f4-a343-0929a0c412ad",
+      "appeal": "미국 서부 모험소설로, Will Henry의 이 작품은 훗날 영화 Pillars of the Sky의 원작이 됐습니다. 책에서 영화로 이어진 변화도 함께 살펴볼 수 있습니다.",
+      "audience_fit": { "child": 0.1, "teen": 0.62, "adult": 0.72 },
+      "cautions": [],
+      "known_for": [{ "text": "1956년 영화 Pillars of the Sky의 원작으로 소개됨", "url": "https://www.latimes.com/archives/la-xpm-1991-10-31-me-628-story.html" }]
+    },
+    {
+      "id": "d5002b38-fca9-49c6-9a93-6b554ba0672c",
+      "appeal": "사람의 귀를 붙드는 세일즈맨 캐스퍼가 구호 선교회와 만납니다. 평화의 말로 시작한 설교가 증오를 팔고 권력을 얻는 도구가 될 때, 군중은 그 변화를 알아챌 수 있을까요?",
+      "audience_fit": { "child": 0.05, "teen": 0.56, "adult": 0.82 },
+      "cautions": ["선동·혐오 조장", "권력 조작"]
+    },
+    {
+      "id": "db818c61-3a59-44ee-a9bc-5341aea4bb5e",
+      "appeal": "한 소년은 부유한 친구와의 우정을 지키려다 절도와 기물 파손, 납치로 이어지는 범죄에 휘말립니다. 실화 사건을 바탕으로 한 다른 소설과 비교하며 허구가 범죄를 어떻게 바꾸어 그리는지 볼 수 있습니다.",
+      "audience_fit": { "child": 0.03, "teen": 0.58, "adult": 0.78 },
+      "cautions": ["청소년 비행·납치", "범죄·폭력"],
+      "known_for": [{ "text": "Loeb–Leopold 사건을 연상시키는 범죄 소설로 동시대 서평에 소개됨", "url": "https://www.kirkusreviews.com/book-reviews/a/james-yaffe-2/nothing-but-the-night-2/" }]
+    },
+    {
+      "id": "e348e968-4569-479c-9468-113e38730202",
+      "appeal": "1937년에 나온 중편 네 편을 한 권에 묶었습니다. 긴 한 줄거리를 따라가기보다, 작품마다 다른 인물과 시선을 만나며 네 서사를 차례로 읽을 수 있습니다.",
+      "audience_fit": { "child": 0.08, "teen": 0.42, "adult": 0.78 },
+      "cautions": [],
+      "known_for": [{ "text": "네 편의 중편을 묶은 1937년 작품", "url": "https://en.wikipedia.org/wiki/E._F._Benson" }]
+    },
+    {
+      "id": "d98d994e-94ea-4424-8066-c5603f52f7d2",
+      "appeal": "페르시아의 아르메니아 마을에서 사춘기 소년 Sassoon의 눈으로 전통 혼례와 성장의 문턱을 따라갑니다. 낯선 공동체의 풍습과 한 소년의 내면을 함께 읽을 수 있습니다.",
+      "audience_fit": { "child": 0.04, "teen": 0.52, "adult": 0.78 },
+      "cautions": ["성적 각성·성인 주제", "문화적 배경"],
+      "known_for": [{ "text": "1973년 아르메니아 문학 자료에서 작품과 줄거리가 소개됨", "url": "https://files.eric.ed.gov/fulltext/ED091303.pdf" }]
+    },
+    {
+      "id": "f08b80de-80fc-491e-97a3-e2db48224fb0",
+      "appeal": "전선에서 다친 공군 장교가 열흘간 귀향합니다. 결혼을 망설이던 Goby와 함께하는 짧은 휴가가 끝나고 다시 전장으로 돌아가기까지, 전쟁 속 사랑과 불안이 어떻게 흔들리는지 좇습니다.",
+      "audience_fit": { "child": 0.06, "teen": 0.55, "adult": 0.78 },
+      "cautions": ["전쟁·부상", "이별·불안"]
+    }
+  ]
+}

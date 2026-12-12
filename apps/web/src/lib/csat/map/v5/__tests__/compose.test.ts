@@ -78,7 +78,11 @@ describe('학습지도는 문항을 내지 않는다 · 칸 상태의 재료는 
     const screen = fs.readFileSync(path.join(root, 'components/csat/goal/GoalReachScreen.tsx'), 'utf8')
     expect(screen).not.toMatch(/place_check|이번 주에 풀 기출|점검 문항 받기|todo-cell|due-check/)
     // 기출분석으로 가는 길은 「분석할 문항」 한 곳뿐이다(풀게 하는 것이 아니라 분석 환경으로 넘긴다)
-    expect(screen.match(/\/csat\/item\//g)?.length).toBe(1)
+    // 새 화면(v2)은 같은 링크에 지도 복귀 정보만 더해 두 갈래로 적는다 — 둘 다 「분석할 문항」(analyze-item) 한 줄 안이다
+    expect(screen.match(/\/csat\/item\//g)?.length).toBe(2)
+    const lines = screen.split('\n').filter((l) => l.includes('/csat/item/'))
+    expect(lines).toHaveLength(1)
+    expect(screen.slice(Math.max(0, screen.indexOf(lines[0]) - 300), screen.indexOf(lines[0]))).toContain('data-testid="analyze-item"')
     const server = fs.readFileSync(path.join(root, 'lib/csat/map/v5/server.ts'), 'utf8')
     expect(server).not.toMatch(/loadCheckPool|loadItemAnswers|pickCheckItems/)
     expect(server).toMatch(/export async function placeCheck\(\): Promise<never>/)

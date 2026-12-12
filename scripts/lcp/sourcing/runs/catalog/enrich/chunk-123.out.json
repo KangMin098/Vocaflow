@@ -1,0 +1,702 @@
+{
+ "items": [
+  {
+   "id": "8ff40609-ca39-4cb9-9fbb-a4039bbfee80",
+   "appeal": "번호만 예약된 채 비어 있는 문서. 그런데 그 '연구원 대기 중'이라는 말이 점점 무겁게 다가온다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "공포",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8ff652df-6c73-4934-83c1-635341578634",
+   "appeal": "호주 선샤인 코스트 여자 크리켓 1부 결승에 글래스하우스가 오른다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "900b1d4b-5543-4cf9-9c92-80e369af8e9e",
+   "appeal": "'잔디 자라는 걸 지켜보기'는 왜 지루함의 대명사가 되었을까? 영어 표현 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "90122ba3-1d05-4b28-a3ee-d8b82e9aa223",
+   "appeal": "1921년 보궐선거, 캐나다 여성 정치인 아이린 팔비의 연설. 진보인가 반동인가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "90233616-305b-4af9-a4d9-c763236ce759",
+   "appeal": "시간 여행부터 외계 만남까지, 윈덤의 SF 단편 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "90344f33-94f8-4993-b5e9-0654df7a81f9",
+   "appeal": "트랙터가 아프자 친구들이 도우러 온다. 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "90561c7b-0352-4278-abb7-f6f688a183f2",
+   "appeal": "SCP-001 자리를 두고 쓴 djkaktus의 첫 제안서. 재단의 근원에 관한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "905ea620-ab17-4473-8f40-9b8f496b22b3",
+   "appeal": "땅을 파면 나오는 무언가. 'Unearth'라는 제목의 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "90619400-0c66-4070-a564-36c0f96194a1",
+   "appeal": "시민 공간이 줄어드는 아프리카에서 영화제는 저항의 이야기를 상영하는 무대가 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "90887434-ffcb-48fb-b66e-2f6dd14e6c91",
+   "appeal": "눈에 보이지 않는 곰팡이가 몸속에서 자란다. 감염이 퍼지는 방식이 섬뜩한 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "90917c91-3e0e-4f16-b308-098d1502d1e7",
+   "appeal": "그녀는 그저 평범한 십대 소녀인데, 자연이 그녀를 따른다. SCP 재단의 소녀 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "90a579db-948c-426b-ba91-8e49cd136fd8",
+   "appeal": "바느질(sew)과 뜨개질(knit), 두 단어의 쓰임을 알아본다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "90b5b4ba-7f23-43a9-8378-79ad25abceaf",
+   "appeal": "부유한 장군의 딸을 둘러싼 협박 사건. 필립 말로가 로스앤젤레스의 어둠 속으로 들어간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "1946년 험프리 보가트 주연 영화",
+     "url": "https://en.wikipedia.org/wiki/The_Big_Sleep"
+    }
+   ]
+  },
+  {
+   "id": "90d01253-ec2b-4e5c-b61e-016f6ffbd275",
+   "appeal": "통계와 확률의 기본 용어부터. 데이터는 어떻게 모으고 읽어야 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "90d21d02-014f-4285-a770-81dde66a02b5",
+   "appeal": "노바스코샤 과수원을 무대로 한 마조 드 라 로슈의 소설. 땅을 소유한다는 것의 의미.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "90d4edad-6521-4369-b59c-063a533c4cf5",
+   "appeal": "좀비 바이러스가 재단 시설에 퍼졌다. 가장 고전적인 공포 시나리오의 SCP판.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "공포"
+   ]
+  },
+  {
+   "id": "90ea5efe-ccf0-4bd8-805d-09bef8132c41",
+   "appeal": "늑대는 어떻게 무리를 지어 살까? 늑대의 생태를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "90f82d78-9abd-4943-8fac-eaec450364bb",
+   "appeal": "눈이 내린 역사를 짧게 기록한 SCP. 차분하지만 쓸쓸한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "910390b0-faae-4b73-8cc0-9be8c68df294",
+   "appeal": "모피 교역 탐험가 피터 폰드에 대한 추가 자료를 정리한 이니스의 짧은 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9106e847-eafb-4c9a-917e-4d206f39d986",
+   "appeal": "시신 안치소에 들어간 시체가 사라진다. 섬뜩한 SCP 시설 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "91088b4a-a116-4e49-8e9e-560243588202",
+   "appeal": "LA 경찰이 위저 베이시스트 아내와의 무장 대치 영상을 공개했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "910a1d4e-5545-45ff-9dd9-bec72acee23f",
+   "appeal": "세계 인구 중 종교를 가진 사람은 얼마나 될까? 그 비율은 어떻게 변하고 있나?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "910b8385-4365-48cc-ab08-deb5b864d3c9",
+   "appeal": "타잔과 사자 친구가 미친 과학자의 실험장을 발견한다. 시리즈 17권.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "9117d2ec-db48-47ad-a869-60e1165895e4",
+   "appeal": "전혀 다른 세계에서 자란 이복 자매 실버와 아탈리. 신앙과 사랑을 다룬 그레이스 리빙스턴 힐의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "91368b06-05fd-4f1f-a5b8-7160f4aa434c",
+   "appeal": "캐나다 광고사 책을 보며 이니스가 마케팅 연구의 필요성을 논한 서평.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9141418f-ff99-45b5-b8a3-ae11dc091e1a",
+   "appeal": "여론은 어떻게 만들어지고 측정될까? 미국 정부 교과서의 여론 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9146aee5-d26c-4e33-88a9-83e13353be31",
+   "appeal": "주문이 잘못 걸려 생긴 소동 등 자연이 배경인 블라이턴의 동화 모음.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "914c30bc-c59f-4a8c-9aea-795858dc7108",
+   "appeal": "어떤 나라에선 사망 원인 1위였던 HIV/AIDS. 세계적 유행의 현재를 데이터로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "917fce9a-5ae4-455f-8643-d73680eef638",
+   "appeal": "인질 셋을 구출해야 하는 리처드 해니. 최면과 범죄 조직이 얽힌 전후 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "9187003c-9a44-4ba4-8a74-bbd38ddde3a8",
+   "appeal": "다른 곳으로 이어지는 구멍. 들어간 것은 돌아오지 않는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "918cc568-a948-4bfe-b2ff-08850c6b7507",
+   "appeal": "화면 뒤에서 시작된 운동. 인도네시아 온라인 활동이 바꾸어 놓은 시민 참여.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9195a3af-3e79-43a2-8524-b3579f0811f3",
+   "appeal": "심혈관 질환 사망률은 어떻게 이렇게 크게 줄었을까? 한 세기의 의학 혁신.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "91b75652-0726-44b2-8b6e-d3d6cd1e1283",
+   "appeal": "친구 말만 믿고 행동한 남자가 겪는 일. 생각하고 움직이라는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "91bb5615-e63e-4e77-b17e-607c8e0f6c76",
+   "appeal": "오하이오 생일파티에서 총격이 벌어져 1명이 죽고 25명이 다쳤다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "91c05e66-d9ac-460d-bf0f-b096d8e2351e",
+   "appeal": "전쟁 5년째, 우크라이나 작은 가게들은 어떻게 버티고 있을까? 작가 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "91f6d71a-8466-4e85-974e-908865c5c4e2",
+   "appeal": "통계 뒤의 사람들. 튀르키예 감옥의 현실을 사람 이야기로 드러낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "91fb6a59-02bc-45c7-95bd-859bde05648f",
+   "appeal": "뉴햄프셔 고속도로에서 세 대가 충돌해 1명이 숨졌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9200aa28-9900-437a-a4f6-ccc9d599b9a8",
+   "appeal": "강아지를 위한 깜짝 생일 파티를 준비하는 송이. 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "921418a6-ee6b-4fe5-bfb7-002255236b2f",
+   "appeal": "나라마다 여성의 경제활동 참여는 왜 이렇게 다를까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9216590c-1678-401f-a5f5-2901c95e8fe1",
+   "appeal": "야생동물 개체수가 평균 73% 줄었다는 지표. 지역마다 어떻게 다를까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9216d4cc-6865-4e31-a852-30c03a8c62e0",
+   "appeal": "라스베이거스 출신 포스트하드코어 밴드 이스케이프 더 페이트.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "922c3a72-9ed8-4d05-b45b-591b4ff9f272",
+   "appeal": "군 씨의 조카 언이 다시 나타나고, 한 왕자가 사라진다. 파인드아웃 9권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "924cd3e5-86a1-4f73-adbe-05a510294fef",
+   "appeal": "캐러밴 가족이 바닷가에서 보내는 여름. 배를 집 삼아 지내는 아이들 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9251f755-b052-4a74-93ac-56cd2e6d7165",
+   "appeal": "로켓 엔진 소리를 들으며 자란 짐 미랜디가 계약직에서 NASA 정규직이 되기까지.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "92639bc1-db4a-4336-842a-9e77b9b680da",
+   "appeal": "브라질 변두리 공동체들이 환경 교육을 넓히려 시도하는 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "926c922d-8c8c-48e1-b3e4-5373fd755b96",
+   "appeal": "텍사스 곳곳을 휩쓴 산불이 남긴 피해.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "926e3b20-d48c-4ece-8dd2-75f5a58c8983",
+   "appeal": "세인트로렌스 강을 거슬러 올라간 프랑스 탐험가 자크 카르티에의 짧은 전기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "926e78e3-3754-4a35-bb69-05aff72cdd5e",
+   "appeal": "방글라데시 난민촌의 로힝야 청년들. 그들의 교육은 왜 끝나지 못하는가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "92743e8a-e590-43ce-9877-ed87762ed53e",
+   "appeal": "버마의 경찰관이 군중 앞에서 코끼리를 쏴야 했던 날. 제국주의의 민낯을 고백한 오웰 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "교과서 단골 수록 에세이",
+     "url": "https://en.wikipedia.org/wiki/Shooting_an_Elephant"
+    }
+   ]
+  },
+  {
+   "id": "927b3b24-76fe-42f7-a557-1ccc1d8f35e8",
+   "appeal": "태평양 북서부의 사건과 전설을 노래한 시와 산문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "927fbc97-bdb5-4efe-bc60-71ebe6de4ecf",
+   "appeal": "세계는 고기와 우유를 얼마나 생산할까? 축산업 변화를 데이터로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "92978ba9-6120-4a38-b7f1-5b40ae147197",
+   "appeal": "다중우주와 민들레 술. 클레프 박사가 쓴 기묘한 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "92addbc7-129c-4686-a748-1ac6baf4f849",
+   "appeal": "차 한 잔이 꿈과 환상으로 이끈다. 동양 배경의 초자연 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "92b16d77-57f0-4f45-a8b1-259ff206d04e",
+   "appeal": "인구는 어떻게 변하고 도시는 왜 커질까? 인구·도시화·환경을 다룬 사회학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "92b56d5e-947c-4851-8ef3-29610753da73",
+   "appeal": "뉴욕 농장의 아홉 살 소년 알만조. 말을 갖고 싶은 소년의 사계절 농장 생활.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "『초원의 집』 시리즈 2권",
+     "url": "https://en.wikipedia.org/wiki/Farmer_Boy"
+    }
+   ]
+  },
+  {
+   "id": "92cba59d-1ee5-409d-af08-fa04ee653ed2",
+   "appeal": "메이플라워호 이후 미국 유머의 명장면들. 유머 작가 리콕이 고르고 해설했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "92d87dc4-5ee3-49c4-ab29-736c4e37b1ee",
+   "appeal": "거울 속 모습이 잠깐씩 다른 시간을 비춘다. 2021년 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "92e02140-b8dc-48ad-9ef2-36131e6e75ba",
+   "appeal": "캘리포니아 살리나스 계곡의 사람들. 「국화」 등 스타인벡의 대표 단편집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "스타인벡 단편집",
+     "url": "https://en.wikipedia.org/wiki/The_Long_Valley"
+    }
+   ]
+  },
+  {
+   "id": "92e0dd7a-e3f2-4cc6-9956-a6ae74b5184e",
+   "appeal": "씩씩한 캐나다 청년의 모험 이야기. 1915년 소년 모험물.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "92f7e380-d87f-419f-8fcb-15ee381d5724",
+   "appeal": "뱀, 무스, 그리고 방랑자의 도서관. SCP-6000 공모전 우승작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

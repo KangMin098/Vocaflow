@@ -1,7 +1,8 @@
 // apps/web/src/components/marketing/site/SiteHeader.tsx
 //
 // 공개 화면 공통 헤더(DD-68 · tines-mapping C1–C6) — 참조 사이트 `SiteNav26` 의 골격:
-// 로고 · 알약 내비(메가메뉴 3 + 요금제) · 오른쪽 로그인/가입 · 채움 알약 CTA · 390 에서는 서랍.
+// 로고 · 커리큘럼 · [미취학 · 초등 · 중등 · 고등 · 일반] 구간 띠 · 서재 ▾ · 요금 · 오른쪽 로그인 · 시작하기.
+// 1024px 아래에서는 구간 띠만 막대에 남고(폰에서는 둘째 줄로 내려간다), 나머지는 서랍이 맡는다(segment-design ⑤-6).
 //
 // 메가메뉴: 올리면 열리고(데스크톱) 누르면 토글한다. Esc · 바깥 누름 · 다른 메뉴로 옮김에 닫힌다.
 // 열림은 `aria-expanded` + `aria-controls` 로 알린다 — 키보드만으로 열고 닫고 안을 돌 수 있다.
@@ -21,7 +22,7 @@ import { track } from '@/lib/analytics/client'
 import { PILL } from '../pill'
 import { LogoMark } from './LogoMark'
 import { SearchButton } from './SearchDialog'
-import { MENUS, TOP_LINKS, type CardTone, type Menu, type MenuLink } from './nav-data'
+import { BAND_STRIP, CURRICULUM_LINK, MENUS, TOP_LINKS, type CardTone, type Menu, type MenuLink } from './nav-data'
 
 // 카드 면(tines-mapping §19) — 글자 그대로 적는다(Tailwind). 면 안 글자색은 .tone-* 가 준다.
 const TONE: Record<CardTone, string> = {
@@ -52,6 +53,8 @@ export function SiteHeader() {
   // 확인 전(isLoading)에는 공개 기본값(로그인 · 가입)을 그대로 보여 준다.
   const { isAuthenticated } = useUser()
   const pathname = usePathname()
+  // 막대에서 여는 메가메뉴는 서재 하나다 — 학습 · 알아보기는 서랍과 푸터가 판다.
+  const barMenus = MENUS.filter((m) => m.id === 'shelf')
 
   const close = useCallback(() => setOpen(null), [])
   const hoverOpen = (id: Menu['id']) => {
@@ -82,14 +85,39 @@ export function SiteHeader() {
         <span className="break-keep">새로 · 로그인 없이, 읽을 글에서 내가 아는 단어 비율을 재 보세요</span>
         <span className="hidden shrink-0 rounded-full bg-[var(--on-deep)] px-3 py-1 text-[12.5px] font-[700] text-[var(--deep-ink)] sm:inline">진단 해보기</span>
       </Link>
-      <div className="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between px-4 lg:px-10">
+      <div className="mx-auto flex min-h-[72px] max-w-[1360px] flex-wrap items-center justify-between gap-y-1 px-4 lg:px-10">
         <div className="flex items-center gap-6">
           <Link href="/" className={`flex min-h-[44px] items-center gap-2 rounded-full ${FOCUS}`} aria-label="Vocaflow 홈">
             <LogoMark />
             <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">vocaflow</span>
           </Link>
-          <nav className="hidden items-center gap-1 md:flex" aria-label="주요">
-            {MENUS.map((m) => (
+          <span className="hidden lg:inline-flex">
+            <NavPill href={CURRICULUM_LINK.href} onEnter={close}>{CURRICULUM_LINK.label}</NavPill>
+          </span>
+        </div>
+        {/* 구간 띠 — 한 덩어리 알약. 폰에서는 둘째 줄 전체 폭, 넓은 화면에서는 막대 안. */}
+        <nav
+          aria-label="구간별 안내"
+          className="order-last mb-2 flex w-full md:order-none md:mb-0 md:w-auto"
+        >
+          <ul className="flex w-full items-stretch rounded-full bg-[var(--bg3)] p-1 md:w-auto">
+            {BAND_STRIP.map((b) => (
+              <li key={b.href} className="flex-1 md:flex-none">
+                <Link
+                  href={b.href}
+                  onMouseEnter={close}
+                  aria-current={pathname === b.href ? 'page' : undefined}
+                  className={`flex min-h-[44px] items-center justify-center break-keep rounded-full px-3 font-display text-[14px] font-[600] text-[var(--ju)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg)] aria-[current=page]:bg-[var(--bg)] aria-[current=page]:font-[700] ${FOCUS}`}
+                >
+                  {b.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="flex items-center gap-1">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="주요">
+            {barMenus.map((m) => (
               <button
                 key={m.id}
                 type="button"
@@ -107,8 +135,6 @@ export function SiteHeader() {
               <NavPill key={l.href} href={l.href} onEnter={close}>{l.label}</NavPill>
             ))}
           </nav>
-        </div>
-        <div className="flex items-center gap-1">
           <span className="mr-1"><SearchButton /></span>
           {isAuthenticated ? (
             <span className="ml-2 hidden sm:block">
@@ -116,16 +142,15 @@ export function SiteHeader() {
             </span>
           ) : (
             <>
-              <span className="hidden sm:inline-flex"><NavPill href="/login">로그인</NavPill></span>
-              <span className="hidden sm:inline-flex"><NavPill href="/signup">가입</NavPill></span>
-              <span className="ml-2 hidden sm:block">
-                <Link href="/signup" className={`${PILL} bg-[var(--p)] text-[var(--on-p)] hover:bg-[var(--p-hover)]`}>무료로 시작</Link>
+              <span className="hidden lg:inline-flex"><NavPill href="/login">로그인</NavPill></span>
+              <span className="ml-2 hidden lg:block">
+                <Link href="/signup" className={`${PILL} break-keep bg-[var(--p)] text-[var(--on-p)] hover:bg-[var(--p-hover)]`}>시작하기</Link>
               </span>
             </>
           )}
           <button
             type="button"
-            className={`ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--bg3)] text-[var(--ju)] md:hidden ${FOCUS}`}
+            className={`ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--bg3)] text-[var(--ju)] lg:hidden ${FOCUS}`}
             aria-expanded={drawer}
             aria-controls={`${baseId}-drawer`}
             aria-label={drawer ? '메뉴 닫기' : '메뉴 열기'}
@@ -137,7 +162,7 @@ export function SiteHeader() {
       </div>
 
       {/* 메가메뉴 — 헤더 바로 아래, 페이지 위에 뜬다 */}
-      {MENUS.map((m) => (
+      {barMenus.map((m) => (
         <div
           key={m.id}
           id={`${baseId}-${m.id}`}
@@ -146,7 +171,7 @@ export function SiteHeader() {
           className="absolute inset-x-0 top-full"
         >
           {/* ⚠️ `hidden` 속성과 같은 요소에 `md:block` 을 두면 class 가 이겨 늘 열린다 — 폭 제한은 안쪽에. */}
-          <div className="mx-auto max-w-[1360px] px-4 max-md:hidden lg:px-10">
+          <div className="mx-auto max-w-[1360px] px-4 max-lg:hidden lg:px-10">
             <MegaPanel menu={m} onNavigate={close} />
           </div>
         </div>
@@ -154,8 +179,11 @@ export function SiteHeader() {
 
       {/* 모바일 서랍 — 참조 390 메뉴(tines-mapping §19): 반투명 라벤더 알약 행이 쌓이고, 누르면 펼친다(<details> — 스크립트 없이 열림).
           맨 아래 로그인 · 가입 반반 알약 + 채움/테두리 CTA. */}
-      <div id={`${baseId}-drawer`} hidden={!drawer} className="px-2 pb-6 pt-1 md:hidden">
+      <div id={`${baseId}-drawer`} hidden={!drawer} className="px-2 pb-6 pt-1 lg:hidden">
         <nav aria-label="모바일 주요" className="flex flex-col gap-1.5">
+          <Link href={CURRICULUM_LINK.href} onClick={() => setDrawer(false)} className={`flex min-h-[48px] items-center rounded-[24px] bg-[color-mix(in_srgb,var(--tint-lavender)_85%,transparent)] px-4 font-display text-[15px] font-[600] text-[var(--ju)] ${FOCUS}`}>
+            {CURRICULUM_LINK.label}
+          </Link>
           {MENUS.map((m) => (
             <details key={m.id} className="group rounded-[24px] bg-[color-mix(in_srgb,var(--tint-lavender)_85%,transparent)] backdrop-blur-[12px]">
               <summary className={`flex min-h-[48px] cursor-pointer list-none items-center justify-between rounded-[24px] px-4 font-display text-[15px] font-[600] text-[var(--ju)] [&::-webkit-details-marker]:hidden ${FOCUS}`}>

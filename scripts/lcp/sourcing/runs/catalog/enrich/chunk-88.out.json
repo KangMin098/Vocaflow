@@ -1,0 +1,673 @@
+{
+ "items": [
+  {
+   "id": "1b3d50b0-259e-4a17-8f44-d92b1fe7503b",
+   "appeal": "「탑건」과 「미션 임파서블」의 톰 크루즈 — 위험한 스턴트를 직접 하는 배우의 이력.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b448de0-627a-4941-a843-b6863657fcb9",
+   "appeal": "산장 호수에서 떠오른 여자의 시체 — 사라진 아내를 찾던 말로는 거짓 신원의 미로에 빠진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "The Lady in the Lake",
+     "url": "https://en.wikipedia.org/wiki/The_Lady_in_the_Lake"
+    }
+   ]
+  },
+  {
+   "id": "1b57b8d4-ab43-4b33-8a48-6326b5d6717e",
+   "appeal": "계단과 턱을 직접 찍어 증거로 모은다 — 키르기스스탄 장애인들이 정부에 책임을 묻는 방법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b5cae9e-f674-41b5-9b12-d9ef4bded2ef",
+   "appeal": "양자 기술로 약의 독성을 예측할 수 있을까? NIH와 NASA가 함께 연 도전 과제 공고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b72ff29-3b22-459e-9b91-76e99e1a984f",
+   "appeal": "지구 궤도의 미세한 흔들림이 빙하기를 부른다 — 새 연구가 밝힌 주기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b7dab60-1e0e-4248-bb1e-5e06ff0d28fc",
+   "appeal": "선거는 어떻게 세계로 퍼졌고, 투표권은 누구에게까지 넓어졌을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1bb1991c-77d9-474e-ae8c-1596300b1cf5",
+   "appeal": "프랑스에서 온 클로딘은 규칙 따위 신경 안 쓴다 — 세인트 클레어스 4학년의 새 얼굴들.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1bcdf970-f334-4c9d-9eca-3e1824e22f2a",
+   "appeal": "한 사람이 내뿜는 이산화탄소는 나라마다 얼마나 다를까? 탄소 발자국의 불평등.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1be0237f-2983-49b6-81c7-7a398af3efc9",
+   "appeal": "보브시 쌍둥이가 서부 목장에 간다 — 말, 카우보이, 그리고 수수께끼.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1bf782ba-b641-4c91-b2d8-012501538173",
+   "appeal": "228명이 숨진 에어프랑스 447편 추락 — 파리 법원은 항공사와 에어버스에 무죄를 선고했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1c0b90bf-7a7a-410d-ba03-fcb3751da467",
+   "appeal": "잠든 사이 다가와 잠을 빼앗는 보이지 않는 존재 — 공포 SCP-966.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "1c216f90-a3ba-44d7-a0a0-4659cd663857",
+   "appeal": "빈집 창문 너머 가구로 꾸민 비밀의 방 — 다섯 탐정단의 세 번째 사건.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1c2648b6-4dee-4c19-ac59-bf34c280da40",
+   "appeal": "군사 정권이 「국민의 뜻」을 내세우는 사헬 — 그럼 누가 국민을 대변할 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c355c9b-0304-4429-aefa-a6968173f21b",
+   "appeal": "「pie in the sky」는 하늘의 파이? 1분 만에 익히는 영어 관용구.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c3e9d58-f100-4451-8034-e83927774103",
+   "appeal": "챗봇이 「답을 주는 기계」가 되면 누구의 진실이 답이 될까? AI와 지정학.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c407007-4f45-4dfa-bcb7-0919e2a31430",
+   "appeal": "비잔티움과 페르시아, 아프리카의 악숨 왕국 — 세계의 중심이 동쪽으로 옮겨 간 시대.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c4f13b2-bec0-4b9a-8789-663a1a9010e5",
+   "appeal": "부서지지 않는 낡은 노트북 — 이 고물에 무엇이 들어 있길래?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c5281f5-6ff4-4bd3-8219-ee58c4649873",
+   "appeal": "조용하던 아이티 켄스코프 마을에 무장 갱단이 들이닥쳤다 — 주민들의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1c53b21c-4bf2-45a1-a2af-a57489cafa51",
+   "appeal": "잉걸스 가족이 마차를 타고 캔자스 초원으로 간다. 통나무집을 짓고, 늑대와 열병과 맞선다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Little House on the Prairie",
+     "url": "https://en.wikipedia.org/wiki/Little_House_on_the_Prairie"
+    }
+   ]
+  },
+  {
+   "id": "1c69b6ee-e4ba-43e0-87bf-382896092775",
+   "appeal": "소닉을 쫓아다니는 분홍 고슴도치 에이미 로즈 — 게임 캐릭터 소개.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.45,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c6a15f1-ec84-42a6-9a13-b42269f9dc3f",
+   "appeal": "명나라는 돌아오지 않는다 — 영국에서 광둥 오페라 「제녀화」를 보며 느낀 무국적의 감정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c6fb4b6-6bdc-4c3f-aa9d-29f283183887",
+   "appeal": "「100년에 한 번」 홍수가 서호주를 덮쳤다 — 헬기로 사람을 대피시키고 식량을 날랐다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c8041fa-5b8c-4cfd-a9d6-527eae052245",
+   "appeal": "「월요일인지 화요일인지」 — 의식의 흐름을 짧게 스케치한 울프의 실험적 소품.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c95130f-e9d5-4733-af93-b17babef6ef5",
+   "appeal": "거울 속 내가 나보다 먼저 눈을 깜빡인다 — 재단 직원을 흉내 내는 SCP-6336.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c99c0e3-7fbb-45b2-9ff8-b2e81c7420a5",
+   "appeal": "5년 뒤, 펠리시티 태버너가 죽었다 — 『광기로 무장하고』의 탐색이 다시 시작된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1c9b0f77-2ef8-425c-b07c-44322777f77a",
+   "appeal": "역사의 끝에 선 존재 — 3000번대 SCP의 기묘한 생물 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cae167a-b893-4d9c-97db-149f50b291b1",
+   "appeal": "눈 덮인 북쪽, 개썰매 경주에서 시작되는 모험과 로맨스.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1cb1f061-98d0-4ace-a2c7-730c4d48fc60",
+   "appeal": "미국 갓 탤런트 출신 가수 겸 댄서, 걸그룹 캣츠아이 멤버 다니엘라에 대한 항목.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cb764f1-8580-4885-a4d6-dface5a9c691",
+   "appeal": "목소리를 빠르게 돌린 노래하는 다람쥐 삼총사 — 앨빈과 슈퍼밴드의 역사.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cbdd8e3-e46b-4e96-9e02-0ff7ca0b4643",
+   "appeal": "바이오연료용 땅에 태양광 패널을 깔면 모든 차를 전기차로 돌릴 수 있다?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cdcbef6-cbe5-4739-9b69-e96f3cc3d4a7",
+   "appeal": "기억에서 지워지는 괴물과 싸우는 반밈학부 — qntm의 우주적 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1cde50f4-6b8c-4d42-bb57-30c518b30f77",
+   "appeal": "갑자기 다른 해에 살고 있는 자신을 발견한 사람들 — 존 윈덤의 시간 SF 단편 여섯 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cf16d41-c05e-429a-ad7f-d4c177a6a231",
+   "appeal": "군 사격장에서 날아온 유탄이 놀이터 아이를 맞혔다 — 한국 육군이 소총 사격 훈련을 멈췄다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d112939-60be-4877-b978-a1c5d29d4fad",
+   "appeal": "카자흐스탄 도시들이 세계 최악의 공기 순위에 오른다 — 중앙아시아의 스모그 대응.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d14f518-662a-4c8c-9a26-2cd4018df2b4",
+   "appeal": "2차 대전 초, 윔지 가문이 주고받은 편지 형식의 신문 연재 — 전시 영국을 바라본 세이어즈.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d336306-653f-46ff-9e2e-b1468fd36ace",
+   "appeal": "늑대로 변해 가는 가전제품들 — 사물인터넷이 감염된다면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "1d36244c-1bdb-4f47-b970-50b05f978cf9",
+   "appeal": "막다른 길에 선 뉴잉글랜드 청년이 대륙을 잇는 전신선 건설에 뛰어든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Western Union",
+     "url": "https://en.wikipedia.org/wiki/Western_Union_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "1d37f4c8-cc0d-4096-932c-9c5d48f84d8b",
+   "appeal": "아들 집으로 들어가 살 처지가 된 할머니가 몰래 「가출」을 한다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1d389350-268e-402c-8d90-96779ee2871b",
+   "appeal": "물속에서 아가미로 숨 쉬는 동물, 물고기 — 쉬운 영어로 읽는 기본 생물 항목.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d44f167-a3d8-49ee-a2e6-0e3ebd15cd21",
+   "appeal": "제임스 본드의 작가가 세계 13개 도시를 돌며 쓴 여행 에세이 — 본드라면 어디를 갔을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1d608cd0-3076-4a15-a0f4-85d23a3c3b22",
+   "appeal": "베네수엘라 지진을 기록하는 현지 기자와 단체들 — 누구를 따라 읽으면 될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d6773c9-16a8-4588-8b99-b8890f874064",
+   "appeal": "광물 가격 내기에서 경제학자가 생물학자를 이겼다. 다른 시대였다면 결과가 달랐을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d67b072-30b8-42e9-94f6-601c73914908",
+   "appeal": "「레이건이 말하면서 잘려 나간다」 — 영상 속 기괴한 현상을 다룬 공포 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "1d80a640-7f55-476d-b8a3-d815ef25e24a",
+   "appeal": "칼을 훔쳤다는 누명을 쓰고 화가 난 퍼시 — 그런데 진실은 다른 데 있었다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.25
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1d89a9ec-9eeb-4322-9302-68f7f75af740",
+   "appeal": "흔들리는 이를 뽑기가 무서운 차루 — 어떻게 용기를 낼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d8afe72-e0ef-4727-bf16-d80e6b3c95f3",
+   "appeal": "여행 브이로거 개비 퍼티토가 약혼자에게 살해된 사건 — 인터넷이 함께 쫓은 실종.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1d94adce-abd4-4d8e-b9d1-10cb50930c50",
+   "appeal": "1850년 타협에서 드레드 스콧 판결까지 — 미국이 남북전쟁으로 치닫는 길.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1d9a3dc6-e04e-458e-a771-c8404c2c11a0",
+   "appeal": "위키뉴스와 위키백과에 오래 기여한 자원봉사자 존 셧을 추모한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d9e3792-bd19-4d9d-9945-e4d91c1b8235",
+   "appeal": "폭염에 가장 약한 사람들을 어떻게 지킬까? 홍콩 시민단체들의 정책 요구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1dbc3f7d-386c-4879-9aea-e8908245a7cb",
+   "appeal": "총을 직접 겨누지 않은 전쟁 — 미국과 소련이 44년 동안 벌인 냉전.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1dd0c0c5-b970-42ad-9202-031e9b1b6e1b",
+   "appeal": "사진만 있으면 그 안의 공간을 보고 손을 뻗는 소녀 아이리스 — 재단의 협력자가 된 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1dd0fa72-f683-4975-91c2-d89e8f11f908",
+   "appeal": "어두운 밤이 엠 이모에게 오래전 용기를 내야 했던 또 다른 밤을 떠올리게 한다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1dd8c104-5a8d-458c-b6fe-befcfddb8126",
+   "appeal": "점잖은 더럼 광장 주민들이 서로의 비밀을 캔다 — 벤슨의 풍자 코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1dd98f14-3b45-4bc7-aa98-2efdc314f7a3",
+   "appeal": "DNA는 어떻게 생겼고 어떻게 복제될까? 이중나선 발견사부터 다루는 생물 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1de5fa13-4f51-4fcd-8321-3461773df4c7",
+   "appeal": "북쪽 황야에서 벌어지는 모험과 심리극 — 네 번째 노우드의 정체는?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1e12818e-18a4-4995-bd25-1550e3d9a174",
+   "appeal": "헛간이 칠 공사에 들어가 쫓겨난 비밀 7인방 — 새 아지트에서 수상한 일이 벌어진다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1e13e358-db4a-46bd-ad48-6681cb665458",
+   "appeal": "추누와 무누가 색을 섞고 그림을 그리며 미술의 세계를 탐험한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e1eaa76-1fdd-41d6-8dc3-a260e7df8b44",
+   "appeal": "달에서 쓰레기를 어떻게 재활용할까? NASA 루나리사이클 챌린지 2단계 우승 소식.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e2d2082-cb86-483d-abfe-b57dec170a5d",
+   "appeal": "「미녀 삼총사」로 이름을 알린 미국 배우 재클린 스미스에 대한 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b24f3c5-667c-4259-94ee-370fbe35090e",
+   "not_a_work": true,
+   "why": "서지 목록"
+  }
+ ]
+}

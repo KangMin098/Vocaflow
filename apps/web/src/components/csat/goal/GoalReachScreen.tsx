@@ -9,7 +9,7 @@
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useNavV3 } from '@/components/csat/nav/CsatNav'
-import { FlowGate } from '@/components/csat/flows/FlowGate'
+import { FlowDialog, FlowGate } from '@/components/csat/flows/FlowGate'
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 
 import { track } from '@/lib/analytics/client'
@@ -35,18 +35,30 @@ import { nextStepOf, type NextStep } from '@/lib/csat/map/v5/next-step'
 import { CheckpointsV2 } from './v2/CheckpointsV2'
 import { DiagnosisMapV2 } from './v2/DiagnosisMapV2'
 import { GoalHeroV2 } from './v2/GoalHeroV2'
-import { pickChoices, PlanWeeksV2, WeekStrip } from './v2/PlanWeeksV2'
+import { nextLessonOf, pickChoices, PlanWeeksV2, WeekStrip } from './v2/PlanWeeksV2'
+import { OPEN_SEAT_KEY } from './v2/GuideSceneV2'
 import { ProgressToGoalV2 } from './v2/ProgressToGoalV2'
 import { StartStepsV2 } from './v2/StartStepsV2'
-import { GoalFocusV2, GoalJourneyV2 } from './v2/GoalFocusV2'
+import { GoalJourneyV2 } from './v2/GoalFocusV2'
+import { CheckNoteV2, RoadStripV2 } from './v2/RoadStripV2'
 import { GoalBookDialogV2 } from './v2/GoalBookDialogV2'
 import { GoalAreaV2, GoalInputPartV2, GoalRecordScrollV2, GoalWorkspaceBodyV2, GoalWorkspaceContext, GoalWorkspaceNavV2, tabForAnchor, type GoalTab } from './v2/GoalWorkspaceV2'
 import { GoalFormDialogV2 } from './v2/GoalFormDialogV2'
+import { OPEN_SHEET_EVENT, openSheetInput } from './v2/sheetEntry'
+import { FirstEntryV2, recallFirstGrade } from './v2/FirstEntryV2'
+import { FIRST_GOAL_NOTICE, FIRST_GOAL_SAVED, firstGoalBody } from './v2/firstGoal'
+import { GuideLecturePlayer } from '../lecture/GuideLecturePlayer'
+import { lectureL2 } from '@/lib/csat/lecture/guide-scripts'
 import journey from './v2/goal-journey.module.css'
 import { noBookNext, noExactBook } from './v2/noBook'
 import { InsertTrainingV2 } from './v2/InsertTrainingV2'
 import type { InsertTraining } from '@/lib/csat/map/v5/reading-training'
 import { GoalEvidencePathV2 } from './v2/GoalEvidencePathV2'
+import { motion } from 'motion/react'
+import { SheetSaveScene, type SaveSceneInput } from './v2/SheetSaveScene'
+import sheetSave from './v2/sheet-save.module.css'
+import { guideSceneDataOf } from './scene/scene-data'
+import type { GuideSceneData } from './scene/types'
 import type { EvidenceSheet } from '@/lib/csat/map/v5/goal-evidence'
 import { PlainContext, withPlain } from './v2/plainTree'
 import { V2_GLOSS_LINE, V2_INTRO, bookTitle } from '@/lib/csat/map/v5/plain-words'
@@ -148,9 +160,13 @@ export function focusAfterBank(from: BankRetryFrom, doc: Pick<Document, 'querySe
   return el.tagName === 'H2' ? 'gap-h' : 'next-step-link'
 }
 
+/** 처음 화면의 「응답지 넣기」가 시험 기준을 저장하고 다시 연 뒤 입력 창을 열라는 표식(한 번 쓰고 지운다) */
+const FIRST_OPEN_SHEET = 'csat-goal-first-open-sheet'
 interface ExamOption { id: string; label: string; kind: ExamKind; year: number }
 interface Props {
   evidenceSheets?: EvidenceSheet[]
+  /** 판정 창 밖(더 옛) 본인 응답지의 본 시각 — 지나온 길 단추만 쓴다(읽기 전용) */
+  pastRounds?: { at: string; date: string }[]
   training?: InsertTraining | null
   trainingUnavailable?: boolean
   initial: GoalReachView
@@ -173,6 +189,8 @@ interface Props {
   bank?: BankView | null
   /** 「고3 · 수능 기준만」(S41 · 서버 환경 변수 CSAT_GOAL_KICE3_ONLY=1) — 기준 바꾸기를 숨긴다. 없으면 꺼짐 */
   kice3Only?: boolean
+  /** 검수용 미리보기 상태(?preview=low|mid|one · 개발 서버에서만 page 가 만든다) — 아무것도 저장하지 않는다 */
+  preview?: 'low' | 'mid' | 'one' | null
 }
 /** 풀고 있는 어휘 확인 — 서버가 준 정답 없는 문항 */
 type CheckRun =
@@ -194,18 +212,27 @@ export function GoalReachScreen(props: Props) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<{ says: string; at: ErrorAt } | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  // 미리보기(?preview=low|mid|one)는 아무것도 저장하지 않는다 — 저장 단추는 모두 이 한 곳을 지난다
+  const previewBlock = props.screenV2 === true && process.env.NODE_ENV !== 'production' && (props.preview ?? null) !== null
   const run = useCallback<Run>(async (fn, where = 'top') => {
+    if (previewBlock) { setNotice('미리보기라 저장하지 않아요.'); return }
     setBusy(true); setError(null); setNotice(null)
     try { await fn() } catch (e) { setError({ says: e instanceof Error ? e.message : '저장하지 못했어요', at: where }) } finally { setBusy(false) }
-  }, [])
+  }, [previewBlock])
   // 저장 뒤 다시 읽어도 초점이 문서 처음으로 가지 않게(B-W19) — 저장한 구역의 제목을 적어 두고 다시 연 뒤 그 제목으로
   // 새 화면: 시험 결과 · 목표를 넣은 뒤에는 바뀐 「목표까지」 머리로 돌아온다(물음 3 · N 15:23) — 넣은 상자가 아니라 결과가 보이게
   const screenV2 = props.screenV2 === true
-  const [activeTab, setActiveTab] = useState<GoalTab>(props.initial.stage === 'ready' ? 'today' : 'inputs')
+  const search = useSearchParams()
+  // 처음 온 학습자의 길 탭(06 묶음 4) — 응답지가 하나도 없을 때. 응답지가 있는 계정의 길은 그대로다.
+  // ?preview=first — 개발 서버에서만 듣는 미리보기(운영 빌드에서는 무시) · 아무것도 저장하지 않는다
+  const previewFirst = screenV2 && process.env.NODE_ENV !== 'production' && search?.get('preview') === 'first'
+  const previewState = screenV2 && process.env.NODE_ENV !== 'production' ? props.preview ?? null : null
+  const firstEntry = screenV2 && (previewFirst || (props.sessions.length === 0 && previewState === null))
+  const [activeTab, setActiveTab] = useState<GoalTab>(firstEntry || props.initial.stage === 'ready' ? 'today' : 'inputs')
   const selectTab = useCallback((tab: GoalTab) => { setActiveTab(tab) }, [])
   // 메뉴 v3 — 위 탭 줄(주소의 ?tab=)이 이 화면의 구역을 고른다. 안의 옛 탭 줄은 그리지 않는다
   const navV3 = useNavV3() && screenV2
-  const v3Tab = useSearchParams()?.get('tab') ?? null
+  const v3Tab = search?.get('tab') ?? null
   useEffect(() => { if (navV3) setActiveTab(V3_TAB[v3Tab ?? ''] ?? 'today') }, [navV3, v3Tab])
   const [bookCell, setBookCell] = useState<CellId | null>(null)
   const [bookPick, setBookPick] = useState<string | null>(null)
@@ -224,11 +251,28 @@ export function GoalReachScreen(props: Props) {
     if (!screenV2) return
     const ctx = parseMapReturn(returnQueryOf(Object.fromEntries(new URLSearchParams(window.location.search))))
     if (ctx.mapOrigin !== 'goal' || !ctx.goalCell) return
-    if (!props.initial.map.cells[ctx.goalCell]) { setNotice('돌아온 약점을 지금 기준에서 찾지 못했어요. 현재 지도를 확인해 주세요.'); return }
+    if (!props.initial.map.cells[ctx.goalCell]) { setNotice('돌아온 자리를 지금 기준에서 찾지 못했어요. 현재 지도를 확인해 주세요.'); return }
     setActiveTab('map'); setRestoredCell(ctx.goalCell); setBookCell(ctx.goalCell); setBookPick(ctx.goalBook)
   }, [screenV2, props.initial.map.cells])
-  const reload = useCallback((to?: string) => { const at = screenV2 && (to === 'rec-h' || to === 'goal-h' || to === 'basis-h') ? 'goal-hero' : to; if (at) rememberFocus(at); window.location.reload() }, [screenV2])
-  useEffect(() => { restoreFocus() }, [])
+  const reload = useCallback((to?: string) => {
+    const at = screenV2 && (to === 'rec-h' || to === 'goal-h' || to === 'basis-h') ? 'goal-hero' : to
+    if (at) rememberFocus(at)
+    // 저장 장면의 「이 자리 보기」 — 길 탭 주소로 다시 연다(?tab=inputs 에 길이 그려지지 않게 · 검수 묶음2 ④)
+    if (screenV2 && to === 'evidence-path-h') {
+      // 「이 자리 보기」 표식 — 다시 연 길이 「먼저」 자리 카드를 연 채로 시작한다(그 밖의 진입은 닫힌 채 · 검수 첫화면 ③)
+      try { window.sessionStorage.setItem(OPEN_SEAT_KEY, '1') } catch { /* 못 쓰면 닫힌 채로 연다 */ }
+      const url = new URL(window.location.href)
+      const hadTab = url.searchParams.has('tab')
+      url.searchParams.delete('tab'); url.hash = ''
+      if (hadTab) { window.location.replace(url.href); return }
+      if (window.location.hash) window.history.replaceState(window.history.state, '', url.href)
+    }
+    window.location.reload()
+  }, [screenV2])
+  useEffect(() => {
+    // 길 머리로 돌아오면 가리킨 자리 줄(「1」 표시)이 화면 안에 오게
+    if (restoreFocus() === 'evidence-path-h') requestAnimationFrame(() => document.querySelector('[data-testid="scene-rank"]')?.closest('button')?.scrollIntoView({ block: 'nearest' }))
+  }, [])
   useEffect(() => {
     if (!screenV2) return
     const reveal = () => {
@@ -308,7 +352,64 @@ export function GoalReachScreen(props: Props) {
 
   const savePlan = (choices: PlanChoice[], dailyBasics: boolean) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null)
               for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice(view.planFrozen ? `고친 계획을 저장했어요. ${planDiffSays(view, out.view as GoalReachView)}` : '계획을 저장했어요. 고른 대로 계획해요.'); if (!bookCell) { if (screenV2) setActiveTab('plan'); window.requestAnimationFrame(() => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; focusSection('plan-h') }) } })
+  /** 길 탭 첫 줄의 「풀기」(검수 첫화면 ①) — 제안된 계획을 계획 표 · 교재 창의 「이 교재로」 와 같은 저장(action plan · pickChoices)으로 시작하고,
+   *  저장 뒤 교재 차례에서 그 교재의 다음 꼭지로 곧장 간다. 꼭지를 못 찾으면 계획 탭에 저장 알림(지금 저장과 같은 끝) */
+  const startToday = (cell: CellId, offer: CellOffer) => {
+    if (previewState) return
+    void run(async () => {
+      const dailyBasics = (view.alloc?.basicsMinutes ?? 0) > 0
+      const out = await post({ action: 'plan', clientKey: uuid(), choices: pickChoices(view, cell, offer), dailyBasics })
+      const next = out.view as GoalReachView
+      const nextBank = 'bank' in out ? ((out.bank ?? null) as BankView | null) : bank
+      setView(next); setBank(nextBank)
+      track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: LESSONS_PER_WEEK.base } })
+      planSaved(next, 'first', dailyBasics)
+      const lesson = nextLessonOf(nextBank, offer.id)
+      if (lesson) { window.location.assign(lesson.href); return }
+      setNotice('계획을 저장했어요. 고른 대로 계획해요.'); setActiveTab('plan')
+    })
+  }
   // 처음 온 학습자(V2) — 지금 걸음 하나만 펼치고 기준 · 다른 입력 · 시험 기록은 접는다(검수 15:45 ②). 다 넣었으면 null(전처럼 모두 펼침)
+  const sceneCtx = useMemo(() => (screenV2 ? { goal: props.goal, bank, sheets: props.evidenceSheets ?? [] } : undefined), [screenV2, props.goal, bank, props.evidenceSheets])
+  const [flowOpen, setFlowOpen] = useState(false)
+  const [howOpen, setHowOpen] = useState(false)
+  const firstToday = firstEntry && activeTab === 'today'
+  // 시험 기준을 저장하고 다시 연 뒤 「시험 결과 입력」 창을 연다(처음 화면의 「응답지 넣기」)
+  useEffect(() => {
+    if (!screenV2) return
+    try { if (sessionStorage.getItem(FIRST_OPEN_SHEET) !== '1') return; sessionStorage.removeItem(FIRST_OPEN_SHEET) } catch { return }
+    window.requestAnimationFrame(() => openSheetInput())
+  }, [screenV2])
+  /** 처음 화면의 「응답지 넣기」 — 고른 시험이 지금 기준과 다를 때만 기준을 저장한다(목표 등급은 입력 창 뒤의 목표 칸에서 정한다) */
+  // 처음 화면에서 목표를 저장했으면 다시 연 뒤 한 줄로 알린다
+  useEffect(() => {
+    if (!screenV2) return
+    try { if (sessionStorage.getItem(FIRST_GOAL_SAVED) !== '1') return; sessionStorage.removeItem(FIRST_GOAL_SAVED) } catch { return }
+    setNotice(FIRST_GOAL_NOTICE)
+  }, [screenV2])
+  /** 처음 화면의 「응답지 넣기」 — 고른 시험이 지금 기준과 다를 때 기준을 저장하고, 고3 · 수능 기준에 등급을 골랐으면 목표(등급 · 다음 수능일)도 저장한다.
+   *  주간 시간은 서버 기본값. 고1 · 고2 기준 · 등급 안 고름 · 목록 밖의 해 · 이미 목표가 있음 · 미리보기 → 목표는 저장하지 않는다 */
+  const startFirst = (b: Basis | null, grade: Grade | null = null) => {
+    const want = b ?? props.basis.current ?? props.basis.suggested ?? 'kice3'
+    if (previewFirst) { if (props.basis.current !== null) openSheetInput(); return }
+    const goalBody = props.goal?.targetGrade == null ? firstGoalBody(want, grade, view.asOf) : null
+    const basisSame = props.basis.current !== null && props.basis.chosen && want === props.basis.current
+    if (basisSame && !goalBody) { openSheetInput(); return }
+    void run(async () => {
+      if (!basisSame) {
+        await post({ action: 'basis', clientKey: uuid(), basis: want, ...(props.basis.suggested ? { suggested: props.basis.suggested } : {}) })
+        track({ name: 'csat_goal_basis_chosen', props: { basis: want, first: !props.basis.chosen, from_suggestion: false } })
+      }
+      if (goalBody) {
+        await post({ ...goalBody, expectedGoalVersion: props.goal?.versionId ?? null, clientKey: uuid() }, '/api/csat/diagnosis/map/goal', 'PUT')
+        track({ name: 'csat_map_goal_set', props: { goal: goalBody.target } })
+        try { sessionStorage.setItem(FIRST_GOAL_SAVED, '1') } catch { /* 알림 한 줄만 못 보일 뿐 */ }
+      }
+      try { sessionStorage.setItem(FIRST_OPEN_SHEET, '1') } catch { /* 못 쓰면 다시 연 뒤 입력 창을 직접 연다 */ }
+      reload('basis-h')
+    })
+  }
+  const slimHead =screenV2 && props.basis.current !== null && view.stage === 'ready' && (props.sessions.length > 0 || previewState !== null)
   const setupNow = props.screenV2 && props.basis.current !== null ? firstSetupStep({ hasGoal: props.goal?.targetGrade != null, hasDate: Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes), hasSheet: props.sessions.length > 0 }) : null
   return (
     <PlainContext.Provider value={props.screenV2 === true}>
@@ -321,26 +422,45 @@ export function GoalReachScreen(props: Props) {
       const tab = tabForAnchor(href.slice(1)); if (tab) setActiveTab(tab)
       for (let node = target?.parentElement; node; node = node.parentElement) if (node instanceof HTMLDetailsElement) node.open = true
     }}>
-      {navV3 && activeTab === 'today' && <FlowGate kind="map" cta={view.stage === 'ready' ? { label: '오늘 꼭지 열기', href: '/csat/goal' } : { label: '목표와 시험 결과 넣기', href: '/csat/goal?tab=inputs' }} />}
-      <header className="mb-6">
+      {navV3 && firstToday && <FlowGate key="first" kind="map" bandless cut="first" words="v2" remember={!previewFirst} forceOpen={previewFirst} cta={{ label: '응답지 넣기', href: '#first-h' }} />}
+      {navV3 && activeTab === 'today' && !firstToday && <FlowGate kind="map" bandless={slimHead} words="v2" cta={view.stage === 'ready' ? { label: '오늘 꼭지 열기', href: '/csat/goal' } : { label: '목표와 시험 결과 넣기', href: '/csat/goal?tab=inputs' }} />}
+      {firstToday && (<>
+        <FirstEntryV2 initialBasis={props.basis.current} kice3Only={props.kice3Only === true} busy={busy} preview={previewFirst} onStart={startFirst} onReplay={() => setFlowOpen(true)} />        {flowOpen && <FlowDialog kind="map" words="v2" onClose={() => setFlowOpen(false)} />}
+      </>)}
+      {firstToday ? null : slimHead ? (
+        // 응답지가 있으면 머리는 제목 한 줄 — 「다시 보기」 · 「지도를 읽는 방법」은 제목 줄 오른쪽 작은 링크(검수 묶음3 ⑤)
+        <header className="mb-3" data-testid="head-slim">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="text-2xl font-semibold">내 학습지도{previewState && <span className="ml-3 rounded border border-[var(--t1)] px-2 py-0.5 align-middle text-sm font-semibold" data-testid="goal-preview-badge">미리보기</span>}</h1>
+            <div className="flex items-center gap-4 text-xs text-[var(--t2)]">
+              {navV3 && <button type="button" className="min-h-[44px] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" aria-haspopup="dialog" onClick={() => setFlowOpen(true)} data-testid="head-flow-again">다시 보기</button>}
+              <button type="button" className="min-h-[44px] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" aria-expanded={howOpen} aria-controls="head-how" onClick={() => setHowOpen((v) => !v)} data-testid="term-cell-more">지도를 읽는 방법</button>
+            </div>
+          </div>
+          {howOpen && <div id="head-how" className="text-sm text-[var(--t2)]"><p>{V2_INTRO}</p><p data-testid="term-cell">{V2_GLOSS_LINE}</p></div>}
+          {flowOpen && <FlowDialog kind="map" words="v2" onClose={() => setFlowOpen(false)} />}
+        </header>
+      ) : <header className="mb-6">
         <h1 className="text-2xl font-semibold">{props.screenV2 ? '내 학습지도' : '목표까지'}</h1>
         {props.screenV2 ? (<>
-        <p className="mt-2 text-sm text-[var(--t2)]" data-testid="intro-v2">시험 결과에서 약점을 찾고, 오늘 연습할 꼭지로 이어 가요.</p>
+        <p className="mt-2 text-sm text-[var(--t2)]" data-testid="intro-v2">시험 결과에서 채울 자리를 찾고, 오늘 연습할 꼭지로 이어 가요.</p>
         <details className="text-sm text-[var(--t2)]" data-testid="term-cell-more"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">지도를 읽는 방법</summary><p>{V2_INTRO}</p><p data-testid="term-cell">{V2_GLOSS_LINE}</p></details>
         </>) : (<>
         <p className="mt-2 text-[var(--t2)]">여기서는 문제를 풀지 않아요. 밖에서 푼 수능 · 모의평가 · 학력평가의 응답지(내가 고른 답 45개)를 넣으면 지금 채워진 칸을 보여 주고, 목표 등급에 필요한 칸을 채울 계획을 세워요. 무엇을 할지는 내가 정해요.</p>
         <p className="mt-1 text-[var(--t2)]" data-testid="term-cell">칸은 문제 유형 하나와 난도 한 단계가 만나는 자리예요. 채울 칸은 목표 등급에 필요한데 아직 안정이 아닌 칸이에요.</p>
         </>)}
-      </header>
+      </header>}
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
-      {props.screenV2 && <GoalJourneyV2 view={view} />}
+      {/* 흐름 띠(4걸음)는 새 길 탭에서 뺀다 — 응답지 전 단계에서만 남긴다(06 묶음 3) */}
+      {props.screenV2 && !firstToday && view.stage !== 'ready' && <GoalJourneyV2 view={view} />}
         {props.trainingUnavailable&&<p role="alert" className={box}>오답과 훈련 자료의 연결을 지금 읽지 못했어요. 기존 지도와 기록은 그대로예요. 목표·시험 기록 또는 교재 목록에서 확인하고 잠시 뒤 다시 열어 주세요.</p>}
-      {screenV2&&(props.basis.current!==null?<GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/>:<GoalHeroV2 view={view} goal={props.goal} busy={busy} next={BASIS_FIRST_STEP}/>)}
-      {screenV2&&props.training&&<GoalAreaV2 tabs={['today']}><details className={box}><summary className="min-h-[44px] cursor-pointer py-3 focus-visible:outline focus-visible:outline-2">문장 삽입 · 내 오답에서 이어서 훈련</summary><InsertTrainingV2 training={props.training} onBook={openBook} summary={{current:view.current.grade,target:props.goal?.targetGrade??null,date:props.goal?.targetDate??null}}/></details></GoalAreaV2>}
+      {/* 길 보드는 길(오늘) 탭에만 — 다른 탭은 한 줄 띠(06 묶음 3 · 탭마다 보드를 되풀이하지 않는다) */}
+      {screenV2&&!firstToday&&(props.basis.current!==null?(view.stage==='ready'?<><GoalAreaV2 tabs={['today']}><GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} older={props.pastRounds} onBook={openBook} onStartToday={startToday} busy={busy} preview={previewState!==null}/></GoalAreaV2><GoalAreaV2 tabs={['inputs','map','plan','review']}><RoadStripV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets}/></GoalAreaV2></>:<GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/>):<GoalHeroV2 view={view} goal={props.goal} busy={busy} next={BASIS_FIRST_STEP}/>)}
+      {screenV2&&!firstToday&&props.training&&<GoalAreaV2 tabs={['today']}><details className={box}><summary className="min-h-[44px] cursor-pointer py-3 focus-visible:outline focus-visible:outline-2">문장 삽입 · 내 오답에서 이어서 훈련</summary><InsertTrainingV2 training={props.training} onBook={openBook} summary={{current:view.current.grade,target:props.goal?.targetGrade??null,date:props.goal?.targetDate??null}}/></details></GoalAreaV2>}
       {screenV2 && !navV3 && <GoalWorkspaceNavV2 view={view}/>}
       <GoalWorkspaceBodyV2>
-      {screenV2 && (props.basis.current === null || view.stage !== 'ready') && <GoalAreaV2 tabs={['today', 'map', 'plan', 'review']}><section className={box} data-testid="workspace-needs-input"><h2 className="text-lg font-semibold">먼저 목표와 시험 결과를 준비해요</h2><p className="mt-2">지도의 기준·목표·시험 결과가 갖춰지면 내 오답, 계획과 점검이 연결돼요. 입력한 내용은 작업면을 옮겨도 그대로예요.</p><a className={`${linkBox} mt-3`} href={props.basis.current === null ? '#basis-first' : props.goal ? '#rec-h' : '#goal-h'}>목표·시험 기록으로 가기</a></section></GoalAreaV2>}
-      <GoalAreaV2 tabs={['today']}>{props.screenV2 && props.basis.current !== null && view.stage === 'ready' && <GoalFocusV2 view={view} onOpen={openBook} />}</GoalAreaV2>
+      {screenV2 && !firstToday && (props.basis.current === null || view.stage !== 'ready') && <GoalAreaV2 tabs={['today', 'map', 'plan', 'review']}><section className={box} data-testid="workspace-needs-input"><h2 className="text-lg font-semibold">먼저 목표와 시험 결과를 준비해요</h2><p className="mt-2">지도의 기준·목표·시험 결과가 갖춰지면 내 오답, 계획과 점검이 연결돼요. 입력한 내용은 작업면을 옮겨도 그대로예요.</p><a className={`${linkBox} mt-3`} href={props.basis.current === null ? '#basis-first' : props.goal ? '#rec-h' : '#goal-h'}>목표·시험 기록으로 가기</a></section></GoalAreaV2>}
+      {/* 「내 오답에서 오늘 할 일로」 3줄은 길 위 순서 표시 1 · 2 · 3 으로 옮겼다(06 묶음 3) — 옛 화면에는 원래 없다 */}
       <GoalAreaV2 tabs={['inputs']}>
       {props.screenV2 && props.basis.current !== null && <StartStepsV2 stage={view.stage} hasGoal={props.goal?.targetGrade != null} hasSheet={props.sessions.length > 0} hasDate={Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes)} />}
       </GoalAreaV2>
@@ -371,7 +491,7 @@ export function GoalReachScreen(props: Props) {
         <p role="status" className={`${box} mt-6`} data-testid="held-note" data-failed={String(props.held.failed)}>{props.held.failed
           ? `넣어 둔 응답지 ${props.held.sheets}개를 지금 보여 줄 수 있는지 확인하지 못해 잠시 가려 두었어요. 저장된 기록은 그대로예요 — 잠시 뒤 다시 열어 주세요. 아래 지도와 채울 칸은 그 응답지 없이 계산한 것이에요.`
           : `넣어 둔 응답지 ${props.held.sheets}개는 아직 공개 전인 시험이라 지금은 지도에 넣지 않았어요. 저장된 기록은 그대로이고, 시험이 공개되면 지도에 들어가요.`}</p>)}
-      <GoalAreaV2 tabs={['inputs']}>{props.basis.current !== null && <PRecords plainOn={props.screenV2 === true} view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} error={error && error.at !== 'top' ? error : null} />}</GoalAreaV2>
+      <GoalAreaV2 tabs={['inputs']}>{props.basis.current !== null && <PRecords plainOn={props.screenV2 === true} view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} error={error && error.at !== 'top' ? error : null} sceneCtx={sceneCtx} />}</GoalAreaV2>
 
       <GoalAreaV2 tabs={['inputs']}>{props.basis.current !== null && view.stage === 'need_goal' && <p className={`${box} mt-6`} data-testid="stage-need-goal">목표 등급 · 목표일 · 주간 시간을 정하고 응답지를 넣으면 채울 칸이 나와요.</p>}
       {view.stage === 'need_record' && (
@@ -393,12 +513,12 @@ export function GoalReachScreen(props: Props) {
       </GoalAreaV2>
       {view.stage === 'ready' && (
         <>
-          <GoalAreaV2 tabs={['review']}>{props.screenV2 && <section id="chk-h" className={box} data-testid="review-next"><h2 className="text-lg font-semibold">연습과 새 시험 결과를 나눠 확인해요</h2><p className="mt-2">{view.checkDue ? '2주가 지난 자리의 실행과 새 응답지를 아래에서 비교해요.' : view.planFrozen ? '계획의 자리마다 2주 뒤에 점검해요. 그 사이 새로 푼 시험 결과가 필요해요.' : '계획을 저장하면 2주 점검이 시작돼요. 새 응답지를 넣어 실력을 확인해요.'}</p><a className={`${linkBox} mt-3`} href="#rec-h">새 시험 결과 넣기</a></section>}<PCurrent plainOn={props.screenV2 === true} view={view} goal={props.goal} />
+          <GoalAreaV2 tabs={['review']}>{props.screenV2 && <section id="chk-h" className={box} data-testid="review-next"><h2 className="text-lg font-semibold">연습과 새 시험 결과를 나눠 확인해요</h2><p className="mt-2">{view.checkDue ? '2주가 지난 자리의 실행과 새 응답지를 아래에서 비교해요.' : view.planFrozen ? '계획의 자리마다 2주 뒤에 점검해요. 그 사이 새로 푼 시험 결과가 필요해요.' : '계획을 저장하면 2주 점검이 시작돼요. 새 응답지를 넣어 실력을 확인해요.'}</p><CheckNoteV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} /><a className={`${linkBox} mt-3`} href="#rec-h">새 시험 결과 넣기</a></section>}<PCurrent plainOn={props.screenV2 === true} view={view} goal={props.goal} />
           {props.screenV2 && <ProgressToGoalV2 view={view} scoreRecords={props.scoreRecords} sessions={props.sessions} />}</GoalAreaV2>
           <GoalAreaV2 tabs={['map']}>{props.screenV2 ? <DiagnosisMapV2 key={restoredCell ?? 'current-map'} defaultCell={restoredCell ?? undefined} view={view} bank={bank} targetGrade={view.gap?.targetGrade ?? null} onOpenBook={openBook} /> : <MapTable view={view} sessions={props.sessions} exams={props.exams} />}</GoalAreaV2>
-          <GoalAreaV2 tabs={['today', 'plan']}>{props.screenV2 && <PlanWeeksV2 view={view} bank={bank} busy={busy} onOpenBook={openBook} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} onChange={(cell) => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' }) }} />}</GoalAreaV2>
-          <GoalAreaV2 tabs={['today', 'plan']}>{bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}</GoalAreaV2>
-          <GoalAreaV2 tabs={['map']}>{(() => { const el = <PGapList plainOn={props.screenV2 === true} view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />; return props.screenV2 && view.gap ? <details className={`${box} mt-6`} data-testid="gap-details"><summary className="min-h-[44px] cursor-pointer py-2 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">채울 자리 {view.gap.order.length}개 — 자세히 보기</summary>{el}</details> : el })()}</GoalAreaV2>
+          <GoalAreaV2 tabs={['plan']}>{props.screenV2 && <PlanWeeksV2 view={view} bank={bank} busy={busy} onOpenBook={openBook} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} onChange={(cell) => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' }) }} />}</GoalAreaV2>
+          <GoalAreaV2 tabs={['today', 'plan']}>{!firstToday && bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}</GoalAreaV2>
+          <GoalAreaV2 tabs={['map']}>{(() => { const el = <PGapList plainOn={props.screenV2 === true} view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />; return props.screenV2 && view.gap ? <details className={`${box} mt-6`} data-testid="gap-details"><summary className="min-h-[44px] cursor-pointer py-2 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">자리별 자세한 근거 보기</summary>{el}</details> : el })()}</GoalAreaV2>
           <GoalAreaV2 tabs={['map']}>{(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
             <PCheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
               onStart={() => startCheck(tool, null)} onQuit={() => skipCheck(tool, checkRun?.cell ?? null)} onSubmit={submitCheck} onMethod={chooseMethod} />))}</GoalAreaV2>
@@ -445,12 +565,16 @@ export function GoalReachScreen(props: Props) {
 
 function GoalForm({ goal, basis, busy, onSave }: { goal: GoalView | null; basis: Basis; busy: boolean; onSave: (g: { grade: Grade; date: string; minutes: number }) => void }) {
   const [grade, setGrade] = useState(String(goal?.targetGrade ?? ''))
+  // 목표가 아직 없으면 처음 화면에서 고른 등급(기기 기억)을 미리 골라 둔다 — 저장은 여기서 「저장」을 눌러야 한다
+  useEffect(() => { if (goal?.targetGrade == null) { const g = recallFirstGrade(); if (g) setGrade((cur) => cur || String(g)) } }, [goal?.targetGrade])
   const [date, setDate] = useState(goal?.targetDate ?? '')
   const [hours, setHours] = useState(goal?.weeklyMinutes != null ? String(Math.round((goal.weeklyMinutes / 60) * 10) / 10) : '')
+  const [goalSaving, markGoal] = usePressed(busy)
   const submit = (e: FormEvent) => {
     e.preventDefault()
     const g = Number(grade) as Grade, minutes = Math.round(Number(hours) * 60)
     if (!scoreTarget(g, basis) || !date || !(minutes > 0)) return
+    markGoal()
     onSave({ grade: g, date, minutes })
   }
   return (
@@ -464,9 +588,34 @@ function GoalForm({ goal, basis, busy, onSave }: { goal: GoalView | null; basis:
         <label className="flex flex-col gap-1"><span>목표일</span><input className={field} type="date" value={date} onChange={(e) => setDate(e.target.value)} required data-testid="goal-date" /></label>
         <label className="flex flex-col gap-1"><span>주간 시간(시간)</span><input className={`${field} w-28`} type="number" min="0.5" max="80" step="0.5" value={hours} onChange={(e) => setHours(e.target.value)} required data-testid="goal-hours" /></label>
         <button type="submit" className={btnMain} disabled={busy} data-testid="goal-save">{goal ? '목표 바꾸기' : '목표 정하기'}</button>
+        <SavingNote on={goalSaving} what="목표를" />
       </form>
       <p className="mt-2 text-[var(--t2)]">이 등급은 {BASIS_LABEL[basis]} 기준의 등급이에요. 다른 기준의 등급으로 바꿔 말하지 않아요.</p>
     </section>
+  )
+}
+
+/** 이 단추로 시작한 저장인가 — 다른 저장(계획 · 응답지)의 busy 에 진행 표시를 붙이지 않게 */
+function usePressed(busy: boolean): [boolean, () => void] {
+  const [mine, setMine] = useState(false)
+  useEffect(() => { if (!busy) setMine(false) }, [busy])
+  return [mine && busy, () => setMine(true)]
+}
+/** 저장 진행 표시(새 화면) — 단추가 흐린 채 멈춘 것처럼 보이지 않게, 움직이는 막대와 지난 초. 다시 계산이 길면 그 까닭을 한 줄 */
+export function SavingNote({ on, what }: { on: boolean; what: string }) {
+  const v2 = useContext(PlainContext)
+  const [sec, setSec] = useState(0)
+  useEffect(() => {
+    if (!on) { setSec(0); return }
+    const t = window.setInterval(() => setSec((v) => v + 1), 1000)
+    return () => window.clearInterval(t)
+  }, [on])
+  if (!v2 || !on) return null
+  return (
+    <span role="status" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[var(--t2)]" data-testid="saving-note">
+      <span className={sheetSave.busyBar} aria-hidden="true"><span /></span>
+      {what} 저장하고 지도를 다시 계산하고 있어요{sec >= 3 ? ` · ${sec}초` : ''}{sec >= 10 ? ' — 응답지가 많으면 조금 더 걸려요' : ''}
+    </span>
   )
 }
 
@@ -486,6 +635,7 @@ const limitsOf = (basis: Basis): string[] => (basis === 'kice3' ? [
 /** 기준 고르기 — 학습자가 고른다. 실제 학년을 묻지 않는다(중학생도 고1 기준부터 시작할 수 있다) */
 function BasisPicker({ info, busy, first, onChoose }: { info: BasisInfo; busy: boolean; first: boolean; onChoose: (b: Basis) => void }) {
   const [pick, setPick] = useState<Basis | ''>(info.current ?? info.suggested ?? '')
+  const [basisSaving, markBasis] = usePressed(busy)
   return (
     <fieldset id={first ? 'basis-first' : undefined} className={first ? box : 'mt-3'} data-testid="basis-picker">
       <legend className="font-semibold">{first ? '지도(유형 × 난도 표)를 어느 시험 기준으로 볼지 골라 주세요' : '기준 바꾸기'}</legend>
@@ -494,7 +644,8 @@ function BasisPicker({ info, busy, first, onChoose }: { info: BasisInfo; busy: b
         <label key={b} className="flex min-h-[44px] items-start gap-2 py-1"><input type="radio" className="mt-1 h-5 w-5" name="basis" checked={pick === b} onChange={() => setPick(b)} data-testid={`basis-${b}`} />
           <span><span className="font-semibold">{BASIS_LABEL[b]} 기준</span>{info.suggested === b && <span className="text-[var(--t2)]"> · 가장 최근에 넣은 응답지가 이 시험이에요</span>}
             <span className="block text-[var(--t2)]">{b === 'kice3' ? '수능 · 모의평가 · 고3 학력평가 응답지로 지도를 채워요' : `${BASIS_LABEL[b]} 응답지로 지도를 채워요`} · {BASIS_TABLE[b]}</span></span></label>))}</div>
-      <button type="button" className={`${btnMain} mt-2`} disabled={busy || pick === '' || (!first && pick === info.current && info.chosen)} onClick={() => pick !== '' && onChoose(pick)} data-testid="basis-save">이 기준으로 보기</button>
+      <button type="button" className={`${btnMain} mt-2`} disabled={busy || pick === '' || (!first && pick === info.current && info.chosen)} onClick={() => { if (pick !== '') { markBasis(); onChoose(pick) } }} data-testid="basis-save">이 기준으로 보기</button>
+      <SavingNote on={basisSaving} what="기준을" />
     </fieldset>
   )
 }
@@ -545,11 +696,32 @@ function StarterExams({ basis, exams }: { basis: Basis; exams: ExamOption[] }) {
 }
 
 type MarkChoice = 'none' | 'guess' | 'timeout'
-function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error = null }: { view: GoalReachView; sessions: SessionView[]; scoreRecords: ScoreRecordView[]; exams: ExamOption[]; busy: boolean; run: Run; reload: (to?: string) => void; error?: { says: string; at: ErrorAt } | null }) {
+/** 새 화면 저장 장면에 쓰는 지금 화면 자료(길을 그리는 것과 같은 값) */
+interface SceneCtx { goal: GoalView | null; bank: BankView | null; sheets: EvidenceSheet[] }
+/** 장면 자료 — 길이 서지 않은 단계(응답지 전 · 목표 전)면 null */
+export function sceneDataOrNull(view: GoalReachView | null | undefined, goal: GoalView | null, bank: BankView | null, sheets: EvidenceSheet[]): GuideSceneData | null {
+  if (!view || view.stage !== 'ready') return null
+  try { return guideSceneDataOf(view, goal, bank, sheets) } catch { return null }
+}
+function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error = null, sceneCtx }: { view: GoalReachView; sessions: SessionView[]; scoreRecords: ScoreRecordView[]; exams: ExamOption[]; busy: boolean; run: Run; reload: (to?: string) => void; error?: { says: string; at: ErrorAt } | null; sceneCtx?: SceneCtx }) {
   const v2 = useContext(PlainContext)
   const { enabled: workspaceEnabled, select: selectWorkspace } = useContext(GoalWorkspaceContext)
   const [mode, setMode] = useState<'none' | 'sheet' | 'score'>('none')
-  const closeInput = useCallback(() => setMode('none'), [])
+  const [sceneState, setSceneState] = useState<'off' | 'on' | 'saved'>('off')
+  const savedRef = useRef(false)
+  // 저장된 뒤 창을 닫으면(장면 중 · 끝) 지도를 다시 읽는다 — 「이 자리 보기」와 같은 끝 화면
+  // 길의 빈 네모에서 열었으면 저장하지 않고 닫을 때 길 탭으로 돌아간다
+  const fromRoad = useRef(false)
+  const closeInput = useCallback(() => {
+    setMode('none'); setSceneState('off')
+    const back = fromRoad.current; fromRoad.current = false
+    if (savedRef.current) { savedRef.current = false; reload('evidence-path-h') } else if (back && workspaceEnabled) selectWorkspace('today')
+  }, [reload, workspaceEnabled, selectWorkspace])
+  const sceneLink = useMemo<SheetSceneLink | undefined>(() => (v2 && sceneCtx ? {
+    before: sceneDataOrNull(view, sceneCtx.goal, sceneCtx.bank, sceneCtx.sheets),
+    afterOf: (json) => { const sheets = Array.isArray(json.sheets) ? (json.sheets as EvidenceSheet[]) : []; return { after: sceneDataOrNull(json.view as GoalReachView, sceneCtx.goal, (json.bank ?? null) as BankView | null, sheets), sheets } },
+    onState: (st) => { setSceneState(st); if (st === 'saved') savedRef.current = true; if (st === 'off') savedRef.current = false },
+  } : undefined), [v2, sceneCtx, view])
   const afterInput = useRef<(() => void) | null>(null)
   const reloadInput = useCallback((to?: string) => {
     if (!v2) { reload(to); return }
@@ -558,6 +730,13 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error
   }, [reload, v2])
   // 넣던 응답지가 이 탭에 남아 있으면(새로 고침) 응답지 칸을 연 채로 시작한다 — 첫 그림 뒤에 본다(서버가 그린 것과 어긋나지 않게)
   useEffect(() => { try { if (readSheetDraft(window.sessionStorage.getItem(SHEET_DRAFT_KEY), view.basis)) { setMode('sheet'); if (workspaceEnabled) selectWorkspace('inputs') } } catch { /* 저장소를 못 쓰는 브라우저 — 되살리지 않을 뿐이다 */ } }, [view.basis, workspaceEnabled, selectWorkspace])
+  // 길의 「다음 시험」 빈 네모를 누르면 이 창이 열린다(새 화면만 · 검수 묶음2 ③)
+  useEffect(() => {
+    if (!v2) return
+    const open = () => { if (workspaceEnabled) { fromRoad.current = true; selectWorkspace('inputs') } setMode('sheet') }
+    window.addEventListener(OPEN_SHEET_EVENT, open)
+    return () => window.removeEventListener(OPEN_SHEET_EVENT, open)
+  }, [v2, workspaceEnabled, selectWorkspace])
   const examLabel = useMemo(() => new Map(exams.map((e) => [e.id, e.label])), [exams])
   const rows = [...sessions.map((s) => ({ key: s.id, takenAt: s.takenAt, enteredAt: s.enteredAt, label: examLabel.get(s.examId) ?? s.examId, kind: 'sheet' as const, s, r: null as ScoreRecordView | null })), ...scoreRecords.map((r) => ({ key: r.id, takenAt: r.takenAt, enteredAt: r.enteredAt, label: r.examLabel, kind: 'score' as const, s: null as SessionView | null, r }))].sort((a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt))
   const lastSheet = [...sessions].sort((a, b) => Date.parse(b.takenAt) - Date.parse(a.takenAt))[0]
@@ -581,11 +760,13 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error
             </tr>))}</tbody>
         </table></GoalRecordScrollV2>
       )}
+      {/* 새 화면: 계획 카드마다 되풀이되던 「찍었는지 표시하지 않은 …」을 이 한 곳으로(계획 카드 까닭에서는 뺀다 · PlanWeeksV2 reasonOf) */}
+      {v2 && sessions.some((s) => s.track === view.basis && !s.marksAsked) && <p className="mt-2 break-keep text-[var(--t2)]" data-testid="record-marks-unknown">「찍음 여부 모름」인 시험 결과에는 찍어서 맞힌 문항이 섞였을 수 있어요.</p>}
       <div className="mt-3 flex flex-wrap gap-3">
         <button type="button" className={btn} onClick={() => setMode(mode === 'sheet' ? 'none' : 'sheet')} aria-expanded={mode === 'sheet'} data-testid="open-sheet">응답지 넣기</button>
         {view.basis === 'kice3' && <button type="button" className={btn} onClick={() => setMode(mode === 'score' ? 'none' : 'score')} aria-expanded={mode === 'score'} data-testid="open-score">점수만 넣기</button>}
       </div>
-      {mode === 'sheet' && (v2 ? <GoalFormDialogV2 title="시험 결과 입력" kind="sheet" onClose={closeInput} form="goal-sheet-form" busy={busy} afterUnwindRef={afterInput}><SheetForm inDialog basis={view.basis} exams={exams} busy={busy} run={run} reload={reloadInput} error={error?.at === 'sheet' ? error.says : null} /></GoalFormDialogV2> : <SheetForm basis={view.basis} exams={exams} busy={busy} run={run} reload={reloadInput} error={error?.at === 'sheet' ? error.says : null} />)}
+      {mode === 'sheet' && (v2 ? <GoalFormDialogV2 title="시험 결과 입력" kind="sheet" onClose={closeInput} form="goal-sheet-form" busy={busy && sceneState !== 'saved'} quiet={sceneState !== 'off'} afterUnwindRef={afterInput}><SheetForm inDialog basis={view.basis} exams={exams} busy={busy} run={run} reload={(to) => { savedRef.current = false; reloadInput(to) }} error={error?.at === 'sheet' ? error.says : null} scene={sceneLink} /></GoalFormDialogV2> : <SheetForm basis={view.basis} exams={exams} busy={busy} run={run} reload={reloadInput} error={error?.at === 'sheet' ? error.says : null} />)}
       {mode === 'score' && (v2 ? <GoalFormDialogV2 title="점수만 입력" kind="score" onClose={closeInput} form="goal-score-form" busy={busy} afterUnwindRef={afterInput}><ScoreForm inDialog busy={busy} run={run} reload={reloadInput} error={error?.at === 'score' ? error.says : null} /></GoalFormDialogV2> : <ScoreForm busy={busy} run={run} reload={reloadInput} error={error?.at === 'score' ? error.says : null} />)}
       {view.changes.since && view.changes.cells.length > 0 && (
         <div className="mt-4" data-testid="changes">
@@ -613,7 +794,18 @@ export function SaveFailed({ says, testid }: { says: string; testid: string }) {
   return <p role="alert" className={`${box} mt-4 border-[var(--danger,#9C3A30)]`} data-testid={testid}>{says} {KEPT_SAYS}</p>
 }
 
-export function SheetForm({ basis, exams, busy, run, reload, error = null, inDialog = false }: { basis: Basis; exams: ExamOption[]; busy: boolean; run: Run; reload: (to?: string) => void; error?: string | null; inDialog?: boolean }) {
+const SHEET_KINDS_OF: Record<Basis, ExamKind[]> = { kice3: ['suneung', 'mock', 'hak_g3'], g2: ['hak_g2'], g1: ['hak_g1'] }
+const MISSING_SAYS: Record<string, string> = { 'sheet-exam': '회차를 골라 주세요', 'sheet-date': '실제로 본 날짜가 빠졌어요' }
+
+/** 저장 장면 연결 — before = 저장 전 길, afterOf = 저장 뒤 다시 읽은 화면 자료 → 새 길(새 화면에서만) */
+export interface SheetSceneLink {
+  before: GuideSceneData | null
+  afterOf: (json: Record<string, unknown>) => { after: GuideSceneData | null; sheets: EvidenceSheet[] }
+  /** on = 장면이 서 있음(창의 저장 단추를 숨긴다) · saved = 저장됨(창을 닫으면 지도를 다시 읽는다) */
+  onState: (s: 'off' | 'on' | 'saved') => void
+}
+
+export function SheetForm({ basis, exams, busy, run, reload, error = null, inDialog = false, scene }: { basis: Basis; exams: ExamOption[]; busy: boolean; run: Run; reload: (to?: string) => void; error?: string | null; inDialog?: boolean; scene?: SheetSceneLink }) {
   const [part, setPart] = useState<'exam' | 'answers' | 'review'>('exam')
   // 저장 전 확인 — blank = 답을 넣지 않은 문항이 있다 · same = 같은 회차 · 같은 날짜의 기록이 이미 있다
   const [ask, setAsk] = useState<null | { kind: 'shift'; read: number; want: number } | { kind: 'blank'; numbers: number[] } | { kind: 'same'; existing: SameSheet[] }>(null)
@@ -639,7 +831,12 @@ export function SheetForm({ basis, exams, busy, run, reload, error = null, inDia
   const [reportGrade, setReportGrade] = useState(draft0?.reportGrade ?? '')
   const [bulk, setBulk] = useState('')
   const [bulkNote, setBulkNote] = useState<string | null>(null)
-  const groups = useMemo(() => (['suneung', 'mock', 'hak_g3', 'hak_g2', 'hak_g1'] as ExamKind[]).map((k) => ({ kind: k, list: exams.filter((e) => e.kind === k) })).filter((g) => g.list.length > 0), [exams])
+  // 새 화면: 고른 기준에 맞는 회차만, 종류별로(수능 / 모의평가 / 학력평가). 옛 화면은 전처럼 다섯 묶음 전부
+  const groups = useMemo(() => (inDialog ? SHEET_KINDS_OF[basis] : (['suneung', 'mock', 'hak_g3', 'hak_g2', 'hak_g1'] as ExamKind[])).map((k) => ({ kind: k, label: inDialog && basis === 'kice3' && k === 'hak_g3' ? '학력평가' : EXAM_KIND_LABEL[k], list: exams.filter((e) => e.kind === k) })).filter((g) => g.list.length > 0), [exams, inDialog, basis])
+  // 빠진 값 — 그 칸 옆에 무엇이 빠졌는지(말없이 첫 단계로 돌아가지 않게)
+  const [missingField, setMissingField] = useState<Record<string, string>>({})
+  // 저장 장면(새 화면) — 저장을 누른 순간부터 점이 화면에 남는다. wrong = 서버 채점, after = 저장 뒤 다시 읽은 길
+  const [saving, setSaving] = useState<SaveSceneInput | null>(null)
   const from = scope === 'reading' ? 18 : 1
   // 넣는 동안 이 탭에만 잠깐 둔다(새로 고쳐도 되살리려고) — 서버에는 저장 전까지 아무것도 보내지 않는다. 저장되면 지운다
   useEffect(() => {
@@ -689,29 +886,51 @@ export function SheetForm({ basis, exams, busy, run, reload, error = null, inDia
     const all = allChoices()
     const flags: Record<number, string> = {}
     if (marksAsked) for (const [no, m] of Object.entries(marks)) if (m !== 'none' && Number(no) >= from) flags[Number(no)] = m
-    const out = await sendSheet((b, url) => post(b, url), sent, { examId, takenAt, choices: all, flags, meta: metaOf() }, uuid)
+    // 새 화면: 창이 접히고 점이 남는다 — 서버 응답 전에도(같은 기록 · 실패면 창으로 돌아간다)
+    const sceneInput: SaveSceneInput | null = scene ? { nos: Array.from({ length: 46 - from }, (_, i) => i + from), wrong: null, before: scene.before, after: null, sheets: [], seen: Object.entries(seen).filter(([no, v]) => v && Number(no) >= from).map(([no]) => Number(no)) } : null
+    if (sceneInput) { setSaving(sceneInput); scene!.onState('on') }
+    const back = () => { if (scene) { setSaving(null); scene.onState('off') } }
+    let out: Awaited<ReturnType<typeof sendSheet>>
+    try { out = await sendSheet((b, url) => post(b, url), sent, { examId, takenAt, choices: all, flags, meta: metaOf() }, uuid) } catch (e) { back(); throw e }
+    if (out.kind === 'same') back()
     if (out.kind === 'same') { setAsk({ kind: 'same', existing: out.existing }); return }
     const saved = out.saved
     const answeredAll = Object.values(all).filter((v) => v !== null).length
     track({ name: 'csat_dx_attempt_saved', props: { ready: Boolean(saved.ready), retake: false, answered: answeredAll } })
     const kind = exams.find((x) => x.id === examId)?.kind
     track({ name: 'csat_goal_sheet_saved', props: { basis, scope, answered: answeredAll, marks_asked: marksAsked, bulk_used: bulkUsed, exam_matches_basis: (kind === 'hak_g1' ? 'g1' : kind === 'hak_g2' ? 'g2' : 'kice3') === basis } })
+    if (scene && sceneInput) {
+      dropDraft()
+      // 채점은 저장 응답의 틀린 문항 번호 그대로 — 화면에서 정답을 계산하지 않는다
+      const wrong = Array.isArray(saved.wrong) ? (saved.wrong as unknown[]).filter((x): x is number => typeof x === 'number') : []
+      setSaving({ ...sceneInput, wrong }); scene.onState('saved')
+      // 자리 · 안정 · 「먼저」는 지도를 다시 읽어 그대로 옮긴다. 못 읽으면 채점까지만 그리고 「이 자리 보기」(다시 열기)로
+      try {
+        const res = await fetch('/api/csat/goal-reach', { cache: 'no-store' })
+        const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
+        if (res.ok && json.view) { const a = scene.afterOf(json); setSaving({ ...sceneInput, wrong, after: a.after, sheets: a.sheets }) }
+      } catch { /* 장면은 채점까지 — 끝 화면(다시 연 지도)은 같다 */ }
+      return
+    }
     dropDraft()
     reload('rec-h')
   }, 'sheet')
   /** 넣어 둔 기록은 그대로 두고 딸린 정보(끝까지 풀었는지 · 표시를 물었는지 · 성적표 점수 · 전에 풀어 본 문항)만 다시 저장한다. 답은 바꾸지 않는다 */
   const fixMeta = (sessionId: string) => run(async () => { await post({ action: 'record_meta', sessionId, ...metaOf() }); dropDraft(); reload('rec-h') }, 'sheet')
   const submit = (e: FormEvent) => { e.preventDefault(); if (inDialog && part !== 'review') { setPart('review'); return } setAsk(null); void save() }
-  return (
-    <form id={inDialog ? 'goal-sheet-form' : undefined} onSubmit={submit} onInvalidCapture={inDialog ? e => { e.preventDefault(); setPart('exam'); const el = e.target as HTMLElement; requestAnimationFrame(() => el.focus()) } : undefined} className="mt-4 border-t border-[var(--bd)] pt-4" data-testid="sheet-form">
+  return (<>
+    {saving && <SheetSaveScene input={saving} onOpen={() => reload('evidence-path-h')} />}
+    <form hidden={saving !== null} id={inDialog ? 'goal-sheet-form' : undefined} onSubmit={submit} onInvalidCapture={inDialog ? e => { e.preventDefault(); setPart('exam'); const el = e.target as HTMLElement; const key = el.getAttribute('data-testid') ?? ''; setMissingField((p) => ({ ...p, [key]: MISSING_SAYS[key] ?? '빠진 값이 있어요' })); requestAnimationFrame(() => el.focus()) } : undefined} className="mt-4 border-t border-[var(--bd)] pt-4" data-testid="sheet-form">
       {inDialog && <nav className={journey.workspaceNav} aria-label="시험 결과 입력 순서">{(['exam', 'answers', 'review'] as const).map((p, i) => <button key={p} type="button" aria-current={part === p ? 'step' : undefined} onClick={() => setPart(p)} data-testid={`sheet-part-${p}`}>{i + 1}. {p === 'exam' ? '시험 정보' : p === 'answers' ? '고른 답' : '저장 전 확인'}</button>)}</nav>}
       {restored && <p role="status" className="mb-3 rounded-md border border-[var(--bd)] p-3" data-testid="sheet-restored">넣던 응답지를 되살렸어요. 아직 저장된 것이 아니에요 — 이 브라우저에만 잠깐 두었던 것이에요. <button type="button" className={`${btn} ml-2`} onClick={clearAll} data-testid="sheet-restored-clear">비우고 새로 넣기</button></p>}
       <GoalInputPartV2 enabled={inDialog} shown={part === 'exam'}>
       <p className="text-[var(--t2)]" data-testid="sheet-scope-note">정답과 문항 정보가 있는 수능 · 모의평가 · 학력평가만 응답지로 넣을 수 있어요. {basis === 'kice3' ? '목록에 없는 회차와 사설 모의고사는 「점수만 넣기」 로 넣어 주세요.' : `목록에 없는 회차와 사설 모의고사는 ${BASIS_LABEL[basis]} 기준에서는 넣을 수 없어요.`}</p>
       <div className="mt-3 flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1"><span>회차</span>
-          <select className={field} value={examId} onChange={(e) => setExamId(e.target.value)} required data-testid="sheet-exam"><option value="">고르기</option>{groups.map((g) => <optgroup key={g.kind} label={EXAM_KIND_LABEL[g.kind]}>{g.list.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</optgroup>)}</select></label>
-        <label className="flex flex-col gap-1"><span>실제로 본 날짜</span><input className={field} type="date" value={takenAt} onChange={(e) => setTakenAt(e.target.value)} required data-testid="sheet-date" /></label>
+          <select className={field} value={examId} onChange={(e) => { setExamId(e.target.value); setMissingField((p) => ({ ...p, 'sheet-exam': '' })) }} required aria-describedby={missingField['sheet-exam'] ? 'sheet-exam-missing' : undefined} data-testid="sheet-exam"><option value="">고르기</option>{groups.map((g) => <optgroup key={g.kind} label={g.label}>{g.list.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</optgroup>)}</select>
+          {missingField['sheet-exam'] && <span id="sheet-exam-missing" role="alert" className="text-sm text-[var(--danger,#9C3A30)]" data-testid="sheet-exam-missing">{missingField['sheet-exam']}</span>}</label>
+        <label className="flex flex-col gap-1"><span>실제로 본 날짜</span><input className={field} type="date" value={takenAt} onChange={(e) => { setTakenAt(e.target.value); setMissingField((p) => ({ ...p, 'sheet-date': '' })) }} required aria-describedby={missingField['sheet-date'] ? 'sheet-date-missing' : undefined} data-testid="sheet-date" />
+          {missingField['sheet-date'] && <span id="sheet-date-missing" role="alert" className="text-sm text-[var(--danger,#9C3A30)]" data-testid="sheet-date-missing">{missingField['sheet-date']}</span>}</label>
         <label className="flex flex-col gap-1"><span>본 시각(선택)</span><input className={field} type="time" value={takenTime} onChange={(e) => setTakenTime(e.target.value)} data-testid="sheet-time" /></label>
         <label className="flex flex-col gap-1"><span>성적표 원점수(선택)</span><input className={`${field} w-24`} type="number" min="0" max="100" value={reportScore} onChange={(e) => setReportScore(e.target.value)} data-testid="sheet-report-score" /></label>
         <label className="flex flex-col gap-1"><span>성적표 등급(선택)</span><input className={`${field} w-20`} type="number" min="1" max="9" value={reportGrade} onChange={(e) => setReportGrade(e.target.value)} /></label>
@@ -732,7 +951,11 @@ export function SheetForm({ basis, exams, busy, run, reload, error = null, inDia
           {finished === 'no' && <label className="flex items-center gap-2">몇 번까지 풀었나요 <input className={`${field} w-20`} type="number" min="0" max="45" value={through} onChange={(e) => setThrough(e.target.value)} data-testid="sheet-through" /></label>}
         </div>
       </fieldset>
-      <label className="mt-3 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={marksAsked} onChange={(e) => setMarksAsked(e.target.checked)} data-testid="sheet-marks" /> 찍은 문항 · 시간이 없어 못 푼 문항을 표시할게요(선택)</label>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4" data-lecture-target="sheet:guess">
+        <label className="flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={marksAsked} onChange={(e) => setMarksAsked(e.target.checked)} data-testid="sheet-marks" /> 찍은 문항 · 시간이 없어 못 푼 문항을 표시할게요(선택)</label>
+        {/* 길 강의 L2(새 화면) — 「찍음」 표시 옆 글자 단추 */}
+        {scene && <GuideLecturePlayer lecture={lectureL2()} present={['sheet:guess']} testid="lecture-l2" />}
+      </div>
       <p className="text-[var(--t2)]">찍어서 맞힌 문항은 맞힌 것으로 세지 않아요. 표시하지 않으면 「찍음 여부 모름」 으로 남아요. 문항별 풀이 시간은 묻지 않아요.</p>
       {inDialog && <button type="button" className={`${btnMain} mt-3`} onClick={() => setPart('answers')}>고른 답 넣기 →</button>}
       </GoalInputPartV2><GoalInputPartV2 enabled={inDialog} shown={part === 'answers'}>
@@ -748,6 +971,14 @@ export function SheetForm({ basis, exams, busy, run, reload, error = null, inDia
         {answered === 46 - from && <button type="button" className={`${btn} mt-2`} onClick={() => { const b = document.getElementById('sheet-save'); b?.scrollIntoView({ block: 'center' }); b?.focus() }} data-testid="sheet-go-save">답을 다 넣었어요 — 저장하러 가기</button>}
       </div>
       <p id="sheet-keys" className="mt-3 text-[var(--t2)]" data-testid="sheet-keys">키보드로 넣기: 문항에서 숫자 1~5 를 누르면 답이 들어가고 다음 문항으로 넘어가요. ↑ ↓ 로 문항을 옮기고, 0 이나 Backspace 로 지워요.{marksAsked ? ' 표시는 G(찍음) · T(시간이 없어 못 풂)를 누르거나 문항 옆에서 골라요.' : ''}</p>
+      {/* 새 화면: 답을 넣을 때마다 속 빈 점 하나(아직 맞고 틀림은 모른다) — 저장하면 이 점들이 그대로 장면으로 간다 */}
+      {scene && !saving && (
+        <div className={sheetSave.inputStrip} aria-hidden="true" data-testid="sheet-strip" data-on={answered}>
+          {Array.from({ length: 46 - from }, (_, i) => i + from).map((no) => (choices[no] ?? null) !== null
+            ? <motion.span key={no} layoutId={`sheet-dot-${no}`} className={sheetSave.dot} />
+            : <span key={no} className={sheetSave.slot} data-on="false" />)}
+        </div>)}
+      {scene && answered === 46 - from && <p className="font-semibold" data-testid="sheet-strip-done">{46 - from}개 다 넣었어요</p>}
       <p className="mt-1" role="status" data-testid="sheet-progress">{46 - from}문항 중 {answered}문항에 답을 넣었어요.</p>
       <div className="mt-2 grid grid-cols-1 gap-x-8 gap-y-1 md:grid-cols-2" role="group" aria-label="고른 답" aria-describedby="sheet-keys">
         {Array.from({ length: 46 - from }, (_, i) => i + from).map((no) => (
@@ -806,7 +1037,7 @@ export function SheetForm({ basis, exams, busy, run, reload, error = null, inDia
       {error && <SaveFailed says={error} testid="sheet-error" />}
       </GoalInputPartV2>{!inDialog && <button type="submit" id="sheet-save" className={`${btnMain} mt-4`} disabled={busy} data-testid="sheet-save">응답지 저장</button>}
     </form>
-  )
+  </>)
 }
 
 export function ScoreForm({ busy, run, reload, error = null, inDialog = false }: { busy: boolean; run: Run; reload: (to?: string) => void; error?: string | null; inDialog?: boolean }) {

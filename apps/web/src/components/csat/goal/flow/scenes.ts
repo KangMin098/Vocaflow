@@ -53,10 +53,10 @@ export function sayOf(data: FlowData): string[] {
   return [
     `${data.sheets.length}번의 응답지, ${data.points.length}문항`,
     `응답이 ${data.cells.length}개 능력으로 모입니다`,
-    `${data.cells.length - gaps}칸은 안정, ${gaps}칸이 남았습니다`,
-    `먼저 볼 칸: ${f.name}. ${rows.map((r, i) => `${data.sheets[i]} ${r.n}문항 중 ${r.c}개`).join(', ')}`,
-    data.book ? `이 칸을 채우는 교재: ${data.book.label}.${today ? ` 오늘은 ${today.unitNo}단원 ${today.lessonNo}꼭지` : ''}` : `${f.name} 칸의 교재는 준비 중입니다`,
-    `목표 ${data.targetGrade ?? ''}${data.targetGrade ? '등급' : ''}까지 ${gaps}칸`,
+    `안정된 자리 ${data.cells.length - gaps}, 남은 자리 ${gaps}`,
+    `먼저 볼 자리: ${f.name}. ${rows.map((r, i) => `${data.sheets[i]} ${r.n}문항 중 ${r.c}개`).join(', ')}`,
+    data.book ? `이 자리를 채우는 교재: ${data.book.label}.${today ? ` 오늘은 ${today.unitNo}단원 ${today.lessonNo}꼭지` : ''}` : `${f.name} 자리의 교재는 준비 중입니다`,
+    `목표 ${data.targetGrade ?? ''}${data.targetGrade ? '등급' : ''}까지 남은 자리 ${gaps}`,
   ]
 }
 
@@ -135,7 +135,7 @@ export function build(data: FlowData, W: number, H: number, measure: Measure): B
   S.push({
     p: P.map((dd, k) => (dd.a < 0 ? fade(k) : GAPS.includes(dd.a) ? { x: m + pitch * (dd.a + 0.5), y: py(dd), r: d * 0.38, a: 1, acc: dd.a === FIRST ? 1 : 0 } : { x: m + pitch * (dd.a + 0.5), y: base, r: d * 0.1, a: 0, acc: 0 })),
     seg: seg(base - 3, 6, 1, 's2'), cells: cellsHidden(),
-    tx: [...head(String(GAPS.length), '칸 남음'), inside({ k: 'first', s: '먼저', x: xA, y: py({ s: firstCount, t: T - 1 }) - d * 0.9 - ls * 0.3, size: ls, w: 700, al: 'center', c: 'acc' }),
+    tx: [...head(String(GAPS.length), '자리 남음'), inside({ k: 'first', s: '먼저', x: xA, y: py({ s: firstCount, t: T - 1 }) - d * 0.9 - ls * 0.3, size: ls, w: 700, al: 'center', c: 'acc' }),
       ...noOverlap(GAPS.map((g): Txt => inside({ k: 'gn' + g, s: data.cells[g].name, x: m + pitch * (g + 0.5), y: base + ls * 2, size: ls, w: g === FIRST ? 700 : 500, al: 'center', c: g === FIRST ? 'acc' : 'sec' })))],
     legend: 1,
   })
@@ -193,7 +193,7 @@ export function build(data: FlowData, W: number, H: number, measure: Measure): B
   const from = data.grade === null ? '지금' : `지금 ${data.grade}등급${data.score === null ? '' : ` · ${data.score}점`}`
   S.push({
     p: P.map((dd) => ({ x: dd.a >= 0 ? m + pitch * (dd.a + 0.5) : W / 2, y: ry + rh / 2, r: 1, a: 0, acc: 0 })), seg: seg(ry, rh, 1, 's5'), cells: cells5,
-    tx: [...head(String(GAPS.length), '칸'),
+    tx: [...head(String(GAPS.length), '자리'),
       { k: 'from', s: from, x: m, y: ry + rh + ls * 2.2, size: ls * 1.08, w: 700, al: 'left', c: 'ink' },
       { k: 'to', s: data.targetGrade ? `목표 ${data.targetGrade}등급` : '목표', x: W - m, y: ry + rh + ls * 2.2, size: ls * 1.08, w: 700, al: 'right', c: 'ink' },
       ...(today >= 0 ? [inside({ k: 'today5', s: '오늘 한 꼭지', x: xA, y: ry - ls, size: ls, w: 700, al: 'center', c: 'acc' })] : [])],

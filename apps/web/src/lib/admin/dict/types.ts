@@ -103,6 +103,8 @@ export interface VrlLevelDistribution {
   targetCount: number | null
   /** vocaflow_levels.cumulative_word_count */
   cumulativeTarget: number | null
+  /** vocaflow_levels.dict_cumulative_count — 사전 실측 누적(정의상 누적과 나란히 본다) */
+  cumulativeActual: number | null
 }
 
 export interface VrlClassificationStatsData {

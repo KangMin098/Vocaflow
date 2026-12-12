@@ -1,0 +1,641 @@
+{
+ "items": [
+  {
+   "id": "0708e2ac-363e-4410-be74-9f522aae6f5d",
+   "appeal": "같은 날 두 마을에서 잔치가 열린다. 욕심쟁이 키운두는 둘 다 챙기려다 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "070c91e4-d2c6-419d-9a78-5ce8ce29b1ba",
+   "appeal": "영지식 증명이면 개인정보 걱정 없이 나이 확인을 할 수 있을까? 만능 해법이 아닌 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "07124e1b-4ec3-48a7-9245-b8c4feaa8dab",
+   "appeal": "파킨슨병은 뇌의 어디서 시작될까—근본 원인을 겨누는 연구자 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "07130fdb-b9fa-451b-ae0f-b031e9859c5c",
+   "appeal": "고대 지중해를 누비는 보랏빛 해적—탤벗 먼디의 역사 모험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "0718df44-ab0e-4f26-b97a-aa68cea9f2ac",
+   "appeal": "넘쳐흐른다는 이름의 레벨—형식을 비튼 백룸 연례 추천작.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "071f5571-811c-424e-b728-816525f1f691",
+   "appeal": "아빠가 만들어 준 나무 위 오두막, 새를 보기 딱 좋다. 그런데 키아라는 새를 어떻게 돌볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0720ea15-a5b0-48d7-9033-d1ff451bd96f",
+   "appeal": "공항 얼굴 인식 데이터, 교통보안청은 제대로 지키고 있었을까? 감찰 결과가 나왔다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0720f3de-ccc4-404a-8993-d8c63a12e183",
+   "appeal": "서아프리카 라사열의 진짜 규모는 알려진 것보다 훨씬 컸다—백신 전략을 다시 짜는 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0721604a-4df6-4df1-b962-75981eb7a7ff",
+   "appeal": "20세기에서 미래로 끌려온 수리공 한 명이 전쟁 예측 기계를 완전히 흔들어 놓는다—필립 K. 딕의 중편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: The Variable Man",
+     "url": "https://en.wikipedia.org/wiki/The_Variable_Man"
+    }
+   ]
+  },
+  {
+   "id": "07219acd-a412-4204-97f8-4a177bb2deea",
+   "appeal": "외계의 피라미드가 지구를 지배하는 미래, 반항하는 한 남자—프레데릭 폴의 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "Wikipedia: Wolfbane (novel)",
+     "url": "https://en.wikipedia.org/wiki/Wolfbane_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "0723c354-efee-4eef-98cd-eef67fda28f0",
+   "appeal": "외계 생명체가 인간의 정신과 결합하려 한다—로버트 셰클리의 기발한 SF 중편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "0729af05-2d7c-420c-a42c-77340a6dc671",
+   "appeal": "대선 토론이 정말 표심을 바꿀까? 전문가가 따져 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "072b2642-a9d3-4b67-99c3-ddbe2420e9e1",
+   "appeal": "해시태그는 상처를 주기도, 치유하기도 한다—인도네시아 온라인 운동의 두 얼굴.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "07314612-f608-4d9a-b8f0-f9baebc899de",
+   "appeal": "성인 문해 교육 5단계 읽기·쓰기 연습 교재—실생활 글로 영어 기초를 다진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "073ea54d-0221-4b4c-b1c0-12bd1615096b",
+   "appeal": "온라인 검열을 기록하던 감시자들이 입을 막힌다—인도의 단속을 고발하는 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "07438528-5e15-4c64-9d68-69392c8a232f",
+   "appeal": "마라의 가족을 쉬운 문장으로 하나씩 소개한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "07461dfd-9632-4046-adee-5c7bbb5b6719",
+   "appeal": "출산 후유증 누공을 안고 수년을 기다리는 라이베리아 여성들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0748c196-edee-4ef4-bd23-fb25ac0492d7",
+   "appeal": "그림 시간! 고양이와 강아지는 무엇을 그릴까? 너도 따라 그려 봐.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0757d343-3260-4f3c-a264-3bc4495fdefd",
+   "appeal": "연구자가 절반 넘게 떠난 베네수엘라, 선거 갈등 뒤 과학이 무너질까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "075a32a4-9cef-4212-b93e-787feba639cd",
+   "appeal": "코끼리 코처럼 말랑했다 단단해지는 로봇 팔 '젤리펀트'.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "075d06f2-e29e-484e-a319-d8e738312e54",
+   "appeal": "마지막 편지—우편 서비스를 소재로 한 프리츠 라이버의 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "07627f25-4b24-4bb0-914a-e5dcfc3f0eb9",
+   "appeal": "카사바 칩이 먹고 싶은 거스와 강아지, 엄마 아빠는 바쁘다. 어떻게 얻을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0770dab9-0929-4429-ad8c-82e5939678e3",
+   "appeal": "작은 조류 규조류가 수백만 년 전 바다의 모습을 알려 준다.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "078bf587-70ea-417a-bd08-85b5bc2b71b3",
+   "appeal": "캐나다 북쪽 오지의 봉인된 계곡, 그 안에 숨겨진 비밀—훌버트 푸트너의 모험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "07915f66-0971-4f62-87f2-f7f4603ead7b",
+   "appeal": "나쁜 특허에 이의를 거는 사람이 급감했다—좋아서가 아니라 길이 막혀서다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "07969df5-906d-429c-97aa-096f2cc28c8c",
+   "appeal": "『레이디 배니시즈』 작가 에설 리나 화이트의 심리 서스펜스 장편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "07998d3b-7bd0-4bdf-bb91-ac4f767aaf51",
+   "appeal": "바다 마을과 숲 마을이 사이좋던 파누아 섬, 이방인이 믿음을 비틀어 둘을 갈라놓는다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "079fdbb8-5b2a-4e14-b359-991721b0bf4d",
+   "appeal": "러시아 최대 핵무기 연구소에서 화재로 5명 사망—'사고'의 실체는?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "07a74ad4-a356-46a5-aa1e-54d7bbb8d56d",
+   "appeal": "진짜 근육을 단 작은 로봇이 뛰고 헤엄치고 물건을 잡는다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "07b59848-9977-45f1-8fa2-b54946cc8eb3",
+   "appeal": "파충류의 에필로그—공저자 둘이 쓴 문서 형식 판타지 조각.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "07bb2d71-193f-4a64-b544-3ef785bd4856",
+   "appeal": "풍선이 펑, 펑! 마지막 풍선이 터지면 무슨 일이 벌어질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "07c1b9c7-f5e6-42b6-9ae4-de178aa34e78",
+   "appeal": "우리 우주에 보이지 않는 '어두운 세계'가 숨어 있다면, 어떻게 찾아낼까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "07ce00c5-206d-49e0-982e-b1093060cc38",
+   "appeal": "엘니뇨가 덮치면 카슈미르의 사프란 농부들은 또 한 번 무너진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "07e1b21e-2363-4216-b1a4-08f8a8121c59",
+   "appeal": "찰스 2세, 뉴턴, 조지 폭스가 한자리에서 논쟁을 벌인다면—버나드 쇼의 토론극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "07e87f15-936e-4847-a968-0d7f6293d40e",
+   "appeal": "사람보다 먼저 지구에 있던 나무들 사이를 걷는다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "07eb9e3f-28a4-4c17-b93a-02a6081a0732",
+   "appeal": "바다를 살리는 방법, 실제로 효과가 있었던 것은 무엇일까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "07ebb30d-152d-4762-9963-fe633b20b54e",
+   "appeal": "코알라 블링키 빌이 군대에 간다—1940년 호주 아동문학 고전 시리즈의 한 권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.2,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "07f05f74-7f8f-4a69-9d81-360867fc5b53",
+   "appeal": "기후·생물다양성·오염을 한꺼번에 막는 보호구역은 가능할까—OECD 정책 요약.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "07f428bf-b845-4939-9750-01db31ca6ef3",
+   "appeal": "팁이 오늘 직접 만든 텐트, 너무 마음에 든다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0800dd3d-62c1-4894-b2a7-782d9fb55a6f",
+   "appeal": "비싸고 느린 신약 개발, 머신러닝이 C형 간염 약을 더 빨리 찾아낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0809a2b0-5020-4ee0-b93d-752ee1fde9e9",
+   "appeal": "구두 표결로 통과된 저작권청 개편안, 무엇이 문제인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "080c5449-5132-4ca1-8345-2f8b7176ca7b",
+   "appeal": "교수형을 넘어—인도가 사형제를 폐지해야 하는 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "081c5534-b8d6-48c0-8d2a-c3725b4bac4c",
+   "appeal": "연날리기도 연습이 필요하다! 지반과 함께 배워 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "081e9cfd-2f2a-4bf0-9060-68cc37888c1b",
+   "appeal": "이식한 장기를 몸이 왜 공격할까? 슈퍼히어로 면역세포 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "081f911a-67d9-40ac-9bac-c8a979a6a272",
+   "appeal": "잠자는 개는 건드리지 말라—캐롤린 웰스의 고전 탐정 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0826b540-ea9d-4ce2-803d-29467c9882f3",
+   "appeal": "자폐는 여자아이와 남자아이에게 다르게 나타날까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "08347412-c1e6-46d7-994a-9adf9d9b3e3d",
+   "appeal": "차원을 넘나드는 구슬 사냥 게임, 몬스터 씨가 친절하게 규칙을 안내한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0836670a-481d-4748-a0e6-d650a62210f6",
+   "appeal": "카누 하나에 사람과 동물이 몇이나 탈 수 있을까? 글 없는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0847c23c-fbb5-4111-a001-8e50d04fc069",
+   "appeal": "청소년기의 직업 흥미가 어른이 된 뒤 삶까지 예측한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0851d489-9a78-47ac-bbd3-11b8e19ccde6",
+   "appeal": "콜레라와 싸우려면 백신 연구를 다시 시작해야 한다는 주장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0851f5c4-7c56-47bb-8350-1534c5520ad8",
+   "appeal": "여러 나라 대학이 함께 가르치려면 어떤 정책이 필요할까—OECD 교육 정책 보고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "085db623-8d11-4e2b-9ed0-a2ae3817c8ac",
+   "appeal": "제임스 힐턴의 1932년 소설—한 영국인의 인생이 운명처럼 꼬여 가는 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "085fcb53-b5c4-468d-8b94-6f581f4accd0",
+   "appeal": "고고 할머니와 모험하고 싶던 레보, 할머니가 다치자 새로운 놀이를 생각해 낸다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0860becc-4216-4fd7-be1c-1c03085754ff",
+   "appeal": "단 147표 차이로 살아남은 현직 시의원—해밀턴 선거 결과 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "086f0de5-d967-481c-aa51-7318b302e12f",
+   "appeal": "해마다 해파리가 늘어나는 것 같은데, 정말일까? 따뜻한 바다를 좋아하는 해파리.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "0870285d-cbaa-4abb-858e-f2887d8e7ae1",
+   "appeal": "30년째 이어진 EFF 상, 올해 디지털 자유를 지킨 수상자는 누구인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "08703ff9-6fa3-4a5f-ac02-5fbc7072a4e6",
+   "appeal": "우리는 왜 모든 일을 실제보다 더 어렵게 만들까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "087fa783-af28-4abf-a78b-424585747f89",
+   "appeal": "수많은 바이러스를 품고 사는 박쥐, 왜 정작 박쥐는 병에 안 걸릴까?",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "08873a00-cb96-4a22-877a-fd87ea065747",
+   "appeal": "조지핀 테이가 쓴 짧은 극작품—부름의 나팔.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "088d0c4d-cfc9-4914-ba0d-59361c4412d9",
+   "appeal": "동물들은 왜 정글에 살게 됐을까? 사람의 해로운 행동이 만든 갈등 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": []
+  }
+ ]
+}

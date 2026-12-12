@@ -1,0 +1,629 @@
+{
+ "items": [
+  {
+   "id": "fc9cbc5d-bc0b-421f-9ee8-042fc5ee1e37",
+   "appeal": "달에서 돌아온 두리틀 선생, 그런데 몸이 거인이 되어 있다. 두리틀 9편.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fcc38e61-3445-4060-93aa-11a7455b91ac",
+   "appeal": "푸들 찰리를 태운 캠핑카로 미국을 한 바퀴. 스타인벡이 직접 만난 미국.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "fccbcf0e-437b-4d1d-bd02-d21a0118c076",
+   "appeal": "세포는 음식에서 에너지를 어떻게 꺼낼까. 세포 호흡을 다룬 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "fcd6876c-1a69-4735-93a2-e6601eaf3a58",
+   "appeal": "쿠초가 땀에 젖어 깨어났다. 무슨 꿈을 꾼 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "fcd7ff28-f3d7-4058-ab52-2b1a5069f065",
+   "appeal": "어떤 병이든 낫게 하는 알약, 남은 건 몇 알뿐. 누구에게 써야 할까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "fce5fc51-fa78-4777-b914-6ff858c6e6aa",
+   "appeal": "이모 손에 자란 고아 엘리스와 과자 파는 노파의 사연. 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fd0d99f3-9acd-47bb-af4c-f2f65e625bbe",
+   "appeal": "호주 앞바다 해초가 세계에서 가장 큰 식물로 밝혀졌다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fd21d53a-3ce0-43f6-b4eb-451d395a6456",
+   "appeal": "언어는 어떻게 생겨나고 생각과 어떻게 엮일까. 인류학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "fd269d8d-e3ca-42c0-9532-26ea383a3ed2",
+   "appeal": "사생활 대행인과 다른 '겸손한 제안'들. 1920년대 사회를 비튼 풍자 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fd3158ad-3812-43bb-adb9-16a4773ee1ca",
+   "appeal": "음악가 크리스토프의 마지막 날들. 『장 크리스토프』 10권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fd331635-56f0-45aa-a4fa-976483babece",
+   "appeal": "미디어와 기술은 사회를 어떻게 바꿀까. 사회학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "fd465d32-45ba-45d6-a3d7-856eac49f090",
+   "appeal": "젊은 스코틀랜드 상인이 식민지 버지니아에서 반란과 모험에 휘말린다. 버컨의 역사 모험.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "fd55b76f-93d4-4374-8f3f-bae4e726f61b",
+   "appeal": "테슬라·스페이스X를 이끄는 일론 머스크를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fd6788fe-b7b2-4498-82ab-95b1c2ff2a72",
+   "appeal": "살아 있는 몸을 시계태엽으로 바꾸는 바이러스. 케테르급 SCP-217.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "fd7a6819-bcc3-4ae8-9a6a-7969fd1c8093",
+   "appeal": "세계 어족 자원은 어떻게 변하고 얼마나 남획되고 있을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "fd987d9b-8e99-4507-94f4-8e1198e5095c",
+   "appeal": "미래를 적은 종이 한 묶음. 초기 SCP-001 제안서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "fda55bbe-617f-4559-9f3e-980b1de4c119",
+   "appeal": "잠수정 타이탄 잔해에서 시신 일부로 보이는 것이 발견됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "fdab4999-e9ae-4e3f-ae5f-717e65f13988",
+   "appeal": "런던의 유리 첨탑 더 샤드. 높이와 역사를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "fdac4f32-1e31-4a9a-8d2b-3f68fca1f052",
+   "appeal": "미국 판사가 재산 공개서에서 주식 보유 회사 이름을 가렸다는 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "fdb8c9ee-a9bf-40c1-a0fd-92ff045ad2bf",
+   "appeal": "열대폭풍 움베르토가 허리케인으로 격상됐다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "fdc32975-508e-4adf-9979-55cfae4a45d1",
+   "appeal": "비료는 세계를 먹여 살리지만 환경을 해친다. 데이터로 보는 비료.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "fdfee744-ed0f-4db5-ab39-2b960ef35c0c",
+   "appeal": "기적은 가능한가? 루이스가 자연주의에 맞서 논증한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "fe129e39-d24d-4db5-8ad4-09db0921cd3c",
+   "appeal": "어떻게 물어도 미국인은 AI에 부정적이다. 다섯 개 설문 비교.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "fe15ebd5-13e0-44ea-8722-e7a89e35956c",
+   "appeal": "남의 죄를 대신 짊어진 남자의 감옥 모험. 패커드의 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "fe20b854-08df-4fbc-88e9-ba8b363545ba",
+   "appeal": "네팔 중부 홍수 다음 날, 무엇이 남았고 무엇이 필요한가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "fe22ce86-4ee2-43fd-a869-1a703006f0a9",
+   "appeal": "선배 악마가 신참 악마에게 인간을 유혹하는 법을 편지로 가르친다. 루이스의 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "fe283260-9901-43b8-b0b6-4cb6dd8dbc18",
+   "appeal": "중매에 능한 처칠 부인의 은밀한 작전. 몽고메리의 로맨스 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fe2941bd-f784-48db-ad21-61cc7186bb88",
+   "appeal": "점잖고 품위 있는 타일러 가문, 그 바구니 속 '레몬' 하나. 암스트롱의 서스펜스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fe2ee56e-9255-4336-8c4c-0f4fe2c7e769",
+   "appeal": "달에서 물을 얻어 살 수 있을까? NASA 데이터가 민간 우주 기업을 돕는다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fe3f339e-035c-4a38-b50e-d28ab21b7dac",
+   "appeal": "세발자전거가 갖고 싶은 차쿠. 어떻게 구할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "fe40d9d4-1d53-414a-851e-d3836a20db5b",
+   "appeal": "지난 200년 동안 아동 사망률은 어떻게 떨어졌나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "fe5c774d-142f-4d52-8e46-b55db50c44a6",
+   "appeal": "더 오래 나는 화성 헬리콥터를 위한 새 날개 설계.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fe766e69-bad1-4d20-9a3f-ee3f2b0ec6df",
+   "appeal": "고아가 되어 외가로 간 미국 소녀 지니. 백합 연못가의 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fe8ba803-efb0-4c48-8577-bea273ea783e",
+   "appeal": "1차대전을 동시대에 기록한 버컨의 전쟁사 13권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fe91ddc8-d529-46a9-bf75-ce51fbd695a5",
+   "appeal": "샹플랭부터 300년, 퀘벡 요새의 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "fe9e69b2-32ba-444c-b32a-f011d6ab0bc4",
+   "appeal": "재생에너지는 왜 이렇게 빨리 싸졌을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "fec06fee-4e12-4f58-b1a2-84ed4aba28d1",
+   "appeal": "진화의 아이라 불리는 소녀 SCP-040. 그녀를 만나면 무엇이 바뀔까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "feca464d-40cc-49c3-9559-419c5e73fb93",
+   "appeal": "물리치료사는 다친 뒤만이 아니라 미리 문제를 막을 수도 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "fed75838-e570-43e3-a2b7-e2efd2bbb432",
+   "appeal": "'뛰는 유전자'를 발견한 노벨상 유전학자 바버라 매클린톡.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "fee4c6dc-43a2-47d6-90b5-1cb6b457eefd",
+   "appeal": "압력에 반응하는 페인트를 바른 날개가 빛난다. NASA 풍동 실험.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "fee65ea6-214b-4085-a8d7-c2b8165c8e8d",
+   "appeal": "옛 전화기에서 온 표현 'dialed in'. 집중한다는 뜻의 영어 이야기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff02ece2-82ec-407a-be40-bb6e3562c87d",
+   "appeal": "NASA 글렌 연구소의 실험 시설 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff0dd29d-58c1-4a0b-b2dd-fc1d6eaad7fd",
+   "appeal": "콩고 동부의 M23 반군은 누구인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ff20c1f2-d533-4e06-8fb7-34f132a51846",
+   "appeal": "맹세한 처녀, 남장 여전사. 발칸 민속 속 성별 넘나들기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff7fc732-0550-4654-b027-d5859019a703",
+   "appeal": "2차대전은 어떻게 시작됐고 미국은 왜 참전했나. 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ff877e84-adc8-4ef8-9887-8d71cab12f0c",
+   "appeal": "루이스와 클라크 탐험, 미주리 위기, 텍사스 독립. 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff8bad05-7e29-4f12-8746-f3eb76086780",
+   "appeal": "지구가 파괴된 뒤, 새 행성에 정착한 생존자들. 『세계가 충돌할 때』 속편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ff955945-a4e0-43e8-89dd-97bbd2e90960",
+   "appeal": "금발의 전사가 머시아의 색슨 마을에 찾아온다. 왕의 사냥개들의 이야기.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ff9eac7c-4cee-454b-8f5f-0b0f6d244a31",
+   "appeal": "매일 830명의 여성이 임신 관련 원인으로 숨진다. 산모 사망을 줄인 나라들의 비결.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ffa973a2-5cde-43ec-a760-48a03a42e175",
+   "appeal": "왜 기술 분야에 성별 다양성이 중요할까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffbd2fe7-821f-4bae-9fbd-4d4a844efac3",
+   "appeal": "황금 사과나무가 나오는 동화 모음. 1920년 판타지.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.25,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ffc83f96-cf6b-464b-8c2f-e4995adf1762",
+   "appeal": "바이든이 전 마스터카드 CEO 아제이 방가를 세계은행 총재로 지명했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffca6f2c-2a1a-4fb0-9f7b-b6be24a9b6c8",
+   "appeal": "마찰계수란 무엇일까. 쉬운 영어 과학 문서.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffd679fa-5216-4cea-965b-a7f5343f7233",
+   "appeal": "도가니 속의 상처, 외계 신과 게임이 얽힌 케테르 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ffd88486-dc8f-436c-a6d8-b624042cc0b9",
+   "appeal": "바빌론에서 페르시아까지, 고대 근동의 제국들. 세계사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffdd69fb-4ec3-49b8-98a7-23d79c656c72",
+   "appeal": "프랑스 리비에라의 매력적인 부부, 그 균열. 피츠제럴드의 자전적 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.65
+   },
+   "cautions": [
+    "성적 내용",
+    "낡은 표현",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ffe2dd23-2d48-4d7b-9d75-620527bbbce9",
+   "appeal": "세이어즈의 종교극 네 편. 파우스트부터 캔터베리 대성당까지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  }
+ ]
+}

@@ -15,6 +15,7 @@ import type { ChapterSet } from '@/components/library/books/BookDetailClient';
 import { UserPreviewClient } from './UserPreviewClient';
 import { BookAttribution } from '@/components/library/reader/BookAttribution';
 import { bookAttributionFromMetadata } from '@/lib/library/book-attribution';
+import { publicBookSample } from '@/lib/reader/public-book-sample';
 import { isAliceFixtureRequest } from '@/components/book-reading-scenes/dev-fixture';
 
 interface PageProps {
@@ -73,7 +74,7 @@ export default async function LibraryBookPreviewPage({
     const { data, error } = await client
       .from('library_books')
       .select(
-        'id, title, author, source_url, license, cefr_level, cefr_band, book_v_level, ' +
+        'id, title, author, source_url, license, cefr_level, cefr_band, book_v_level, readable_from_v, ' +
           'v_level_centroid_precise, cefrj_level, cefrj_confidence, ' +
           'flesch_kincaid_grade, flesch_reading_ease, ' +
           'word_count, chapter_count, reading_minutes, vrl_components, curation_metadata',
@@ -122,6 +123,7 @@ export default async function LibraryBookPreviewPage({
     cefr_level: string | null;
     cefr_band: string | null;
     book_v_level: number | null;
+    readable_from_v: number | null;
     v_level_centroid_precise: string | null;
     cefrj_level: string | null;
     cefrj_confidence: string | null;
@@ -195,6 +197,7 @@ export default async function LibraryBookPreviewPage({
         cefrLevel={b.cefr_level}
         cefrBand={b.cefr_band}
         bookVLevel={b.book_v_level}
+        readableFromV={b.readable_from_v}
         vLevelCentroid={b.v_level_centroid_precise}
         cefrjLevel={b.cefrj_level}
         cefrjConfidence={b.cefrj_confidence}
@@ -207,7 +210,7 @@ export default async function LibraryBookPreviewPage({
         }
         totalWordCount={b.word_count ?? 0}
         readingMinutes={b.reading_minutes ?? 0}
-        initialContent={initialContent}
+        initialContent={initialContent ?? publicBookSample(b.id)}
         chapters={chapters}
         chapterSets={chapterSets}
         composerSets={composerSets}

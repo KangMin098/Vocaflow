@@ -1,0 +1,1466 @@
+{
+  "reviewer": "o-review-chunk-03",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T21:00:00+09:00",
+  "chunk": "03",
+  "reviews": [
+    {
+      "article_id": "22634dee-2bd3-46fe-befb-906b3c136379",
+      "content_hash": "cac5337ef8b0f2a7a21df28e8fca506f10631af2d37ce67b95f8598f6cec89a1",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "22634dee-2bd3-46fe-befb-906b3c136379",
+      "content_hash": "cac5337ef8b0f2a7a21df28e8fca506f10631af2d37ce67b95f8598f6cec89a1",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Rosa tried to say thank you, but her spelling of the words was poor' — 말로 인사하는 장면에 철자(spelling)는 의미가 맞지 않음; 'she felt a positive kind of relief' 부자연스러운 결합 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "2361ed6d-c05a-407e-8ba6-fa388d2d99c5",
+      "content_hash": "8f5501d7c23cd718b3f6f16581ba6c691904e09bc2eceefaad909dfb14b56048",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "연골이 힘줄(sinew)을 둘러싼다는 해부학 서술이 틀림(연골은 관절면, 힘줄은 건초/결합조직), '노화라 부르는 것 대부분은 자세의 기록' 은 근거 없는 과장",
+      "evidence": [
+        {
+          "claim": "cartilage and collagen around each sinew hold moisture",
+          "source": "Gray's Anatomy — 연골은 관절면·연골결합에 있고 힘줄을 둘러싸지 않음",
+          "ok": false
+        },
+        {
+          "claim": "older adults regain much mobility with stretching",
+          "source": "Page 2012 Int J Sports Phys Ther (stretching review)",
+          "ok": true
+        },
+        {
+          "claim": "most of what we call old age records our posture",
+          "source": "근거 문헌 없음 — 노화성 연골 수분 감소·콜라겐 교차결합은 자세와 무관하게 진행",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "2361ed6d-c05a-407e-8ba6-fa388d2d99c5",
+      "content_hash": "8f5501d7c23cd718b3f6f16581ba6c691904e09bc2eceefaad909dfb14b56048",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'the cartilage and collagen ... hold plenty of moisture and slides over itself' 주어-동사 수 불일치(hold/slides); 'Age closes the spine a little' 부자연스러움"
+    },
+    {
+      "article_id": "2409277f-2683-451e-8c18-bbbd7c0526e8",
+      "content_hash": "916b44214dae97fdf5b43036c8b14312a451e4334f8524a297b2f7e4cab07700",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "hard surfaces reflect, soft surfaces absorb sound",
+          "source": "Kuttruff, Room Acoustics 6th ed.",
+          "ok": true
+        },
+        {
+          "claim": "small hard room: fast dense reflections blur speech",
+          "source": "Kuttruff, Room Acoustics",
+          "ok": true
+        },
+        {
+          "claim": "concert hall walls are hard and diffusing (ridges/boxes)",
+          "source": "Beranek, Concert Halls and Opera Houses 2004",
+          "ok": true
+        },
+        {
+          "claim": "classrooms designed for speech clarity (short reverberation)",
+          "source": "ANSI/ASA S12.60 classroom acoustics",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "2409277f-2683-451e-8c18-bbbd7c0526e8",
+      "content_hash": "916b44214dae97fdf5b43036c8b14312a451e4334f8524a297b2f7e4cab07700",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "253e9e4b-751e-41f7-87ea-879928346a31",
+      "content_hash": "9dc7c843e896ce1ee14d3f8ede81529b29550eb8dd65d5c75e541305577e8f1d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "thirst appears after measurable water loss",
+          "source": "Kenefick & Cheuvront 2012 Nutr Rev",
+          "ok": true
+        },
+        {
+          "claim": "drinking relieves thirst before absorption (oropharyngeal metering)",
+          "source": "Figaro & Mack 1997 Am J Physiol",
+          "ok": true
+        },
+        {
+          "claim": "water must pass the stomach before absorption",
+          "source": "Guyton & Hall Physiology — 흡수는 주로 소장",
+          "ok": true
+        },
+        {
+          "claim": "planned drinking advised for hard exertion in heat",
+          "source": "ACSM Position Stand 2007 Exercise and Fluid Replacement",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "253e9e4b-751e-41f7-87ea-879928346a31",
+      "content_hash": "9dc7c843e896ce1ee14d3f8ede81529b29550eb8dd65d5c75e541305577e8f1d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "2ab351e9-eb18-4c65-9d5e-afc4405bdfe1",
+      "content_hash": "421231b9aa281dd9a481a0699930883cbda1737a9f8e6344fa423e724946e25b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "deep-sea line soundings took hours and currents exaggerated depth",
+          "source": "NOAA Office of Coast Survey history — deep-sea sounding",
+          "ok": true
+        },
+        {
+          "claim": "echo sounder measures time of returning sound pulse",
+          "source": "NOAA Ocean Service \"What is sonar?\"",
+          "ok": true
+        },
+        {
+          "claim": "sound speed in seawater known (~1500 m/s)",
+          "source": "NOAA Ocean Explorer",
+          "ok": true
+        },
+        {
+          "claim": "ocean trench deeper than any land is high",
+          "source": "Mariana Trench ~10,935 m vs Everest 8,849 m (NOAA)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "2ab351e9-eb18-4c65-9d5e-afc4405bdfe1",
+      "content_hash": "421231b9aa281dd9a481a0699930883cbda1737a9f8e6344fa423e724946e25b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: \"to the seafloor\" 반복)"
+    },
+    {
+      "article_id": "2d1781f5-668c-4bae-a42a-2fec193e649b",
+      "content_hash": "3ad53c313eea6df99223269c6e72c74e430416bc6372b6c073c91aa05b41054c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "sweating rises within first minute of exercise before core temperature rises",
+          "source": "Kondo et al. 2001 J Appl Physiol (non-thermal sweating at exercise onset)",
+          "ok": true
+        },
+        {
+          "claim": "skin blood flow increases early in exercise",
+          "source": "Johnson 1992 Med Sci Sports Exerc",
+          "ok": true
+        },
+        {
+          "claim": "wet clothing conducts heat away much faster than dry",
+          "source": "Havenith 1999 J Appl Physiol / ISO 9920",
+          "ok": true
+        },
+        {
+          "claim": "evaporation needs moving air",
+          "source": "ASHRAE Fundamentals — evaporative heat loss",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "2d1781f5-668c-4bae-a42a-2fec193e649b",
+      "content_hash": "3ad53c313eea6df99223269c6e72c74e430416bc6372b6c073c91aa05b41054c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "2e502d4c-f996-4c03-a5b1-ed785b8b0b94",
+      "content_hash": "c1487e74f461ac6f3357df77f8a59aa3631b8e50b2085705c2ce0729f9f14ad7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "intermittent noise events disturb sleep more than steady noise of same average",
+          "source": "WHO Environmental Noise Guidelines 2018; Basner et al. 2014 Lancet",
+          "ok": true
+        },
+        {
+          "claim": "sleep research uses number of events / Lmax rather than average",
+          "source": "Basner & McGuire 2018 Int J Environ Res Public Health",
+          "ok": true
+        },
+        {
+          "claim": "habituation to steady sound",
+          "source": "Muzet 2007 Sleep Med Rev",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "2e502d4c-f996-4c03-a5b1-ed785b8b0b94",
+      "content_hash": "c1487e74f461ac6f3357df77f8a59aa3631b8e50b2085705c2ce0729f9f14ad7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "31a2c3ff-1542-4736-98b7-1aada9e663a2",
+      "content_hash": "8442552c05d1b36df1eb3487032d03035809a553544eb489d5703f7a1d70ea5f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "enzymatic chemistry works in a narrow temperature range",
+          "source": "Hochachka & Somero, Biochemical Adaptation 2002",
+          "ok": true
+        },
+        {
+          "claim": "fur traps still air, a poor heat conductor",
+          "source": "Scholander et al. 1950 Biol Bull",
+          "ok": true
+        },
+        {
+          "claim": "some animals migrate thousands of km yearly",
+          "source": "Caribou migration — Joly et al. 2019 Sci Rep",
+          "ok": true
+        },
+        {
+          "claim": "hibernation lowers body temperature",
+          "source": "Geiser 2004 Annu Rev Physiol",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "31a2c3ff-1542-4736-98b7-1aada9e663a2",
+      "content_hash": "8442552c05d1b36df1eb3487032d03035809a553544eb489d5703f7a1d70ea5f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "35f8bd99-c79a-449a-8154-ab0e60a0b4f4",
+      "content_hash": "511deb92b4de15cdcefa666840c94444e82630cc86aab823f5348d434a8bd171",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "안내문(가상 기관·일정) — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "35f8bd99-c79a-449a-8154-ab0e60a0b4f4",
+      "content_hash": "511deb92b4de15cdcefa666840c94444e82630cc86aab823f5348d434a8bd171",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 서명 'Respectfully, Thomas Grant Transportation Coordinator' 이름과 직함 사이 쉼표/줄바꿈 권장)"
+    },
+    {
+      "article_id": "3a75ae59-1d53-4320-b8d4-b62eebe67fde",
+      "content_hash": "709fb6514b55275ed0f5cef502f7806faa2c17938466983460dd6d6207079d66",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인(사소: 셰일은 투수성이 매우 낮아 대수층 예로는 사암이 더 적절)",
+      "evidence": [
+        {
+          "claim": "most groundwater fills pores and fractures, not underground rivers",
+          "source": "USGS Water Science School \"Groundwater: what is it?\"",
+          "ok": true
+        },
+        {
+          "claim": "springs occur where aquifer meets surface",
+          "source": "USGS Springs and the Water Cycle",
+          "ok": true
+        },
+        {
+          "claim": "groundwater velocity can be very slow; deep aquifers recharge over long times",
+          "source": "Heath 1983 USGS WSP 2220",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "3a75ae59-1d53-4320-b8d4-b62eebe67fde",
+      "content_hash": "709fb6514b55275ed0f5cef502f7806faa2c17938466983460dd6d6207079d66",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "3bf7904e-984e-4426-a4d4-712f0810ac6b",
+      "content_hash": "442aafebda009d7ced511c7d458544f0f5034f0df030f984914ca222a97a06f4",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "heavier hammer head delivers more energy per blow",
+          "source": "Kinetic energy ½mv² — 공학 기본",
+          "ok": true
+        },
+        {
+          "claim": "thin handles require more grip force; optimal ~30–50 mm diameter",
+          "source": "Kong & Lowe 2005 Appl Ergon",
+          "ok": true
+        },
+        {
+          "claim": "handle design rediscovered by ergonomic measurement",
+          "source": "Grandjean, Fitting the Task to the Man",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "3bf7904e-984e-4426-a4d4-712f0810ac6b",
+      "content_hash": "442aafebda009d7ced511c7d458544f0f5034f0df030f984914ca222a97a06f4",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'and the tool feels easier while being used' 는 'even though' 로 대조를 명확히 하면 좋음)"
+    },
+    {
+      "article_id": "3c1a1904-dd0d-4fd8-bb0e-f5312766323f",
+      "content_hash": "cf207ae31c40365dcd6dc47ffadef52afcae40b1c93c12bb5c8ff00d8ae69c1b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "elevation referenced to sea level/geoid",
+          "source": "NOAA NGS \"What is the geoid?\"",
+          "ok": true
+        },
+        {
+          "claim": "triangulation from baseline with theodolite; refraction errors",
+          "source": "Great Trigonometrical Survey history (Survey of India)",
+          "ok": true
+        },
+        {
+          "claim": "Everest height 8848.86 m jointly announced by Nepal and China 2020",
+          "source": "Nepal Survey Dept / Xinhua 2020-12-08",
+          "ok": true
+        },
+        {
+          "claim": "tectonic uplift of a few mm/year",
+          "source": "Bilham et al., Himalaya GPS — ~mm/yr uplift",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "3c1a1904-dd0d-4fd8-bb0e-f5312766323f",
+      "content_hash": "cf207ae31c40365dcd6dc47ffadef52afcae40b1c93c12bb5c8ff00d8ae69c1b",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Triangulation gave way to the geoid.' — 측량 방법과 기준면을 대체 관계로 놓은 비문; 'so the benchmark moves with it' benchmark(수준점) 오용 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "3ebbaf2b-822e-423b-835b-a2577360b7f6",
+      "content_hash": "f7e61a4b10f9074ee25c12a1374891640d8dc66538a2828191082160caa478ad",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "두 주장 확인 불가/틀림",
+      "evidence": [
+        {
+          "claim": "banking embers overnight under ash",
+          "source": "Wright, Home Fires Burning (1964)",
+          "ok": true
+        },
+        {
+          "claim": "a very short visit is still called borrowing embers",
+          "source": "현대 영어 관용구로 확인 안 됨(사전 미등재)",
+          "ok": false
+        },
+        {
+          "claim": "early matches caught fire when struck on flint",
+          "source": "마찰 성냥은 거친 면/인 발화면에 긋는다 — 부싯돌(flint) 아님 (Walker 1826 friction match)",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "3ebbaf2b-822e-423b-835b-a2577360b7f6",
+      "content_hash": "f7e61a4b10f9074ee25c12a1374891640d8dc66538a2828191082160caa478ad",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'striking a blaze from nothing', 'A blaze could now be struck in a second' — blaze 와 strike 결합이 부자연스러움(strike a light/fire); 고쳐 쓰기"
+    },
+    {
+      "article_id": "3fde53e6-e3f7-4eed-95ed-2a097406a65e",
+      "content_hash": "7a75133df495d0826b2c5e359bb974ca924b0970fcaec12a259d1439b4fd5da9",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "안내문(가상 기관·일정) — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "3fde53e6-e3f7-4eed-95ed-2a097406a65e",
+      "content_hash": "7a75133df495d0826b2c5e359bb974ca924b0970fcaec12a259d1439b4fd5da9",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'The process takes less than five minutes, and our staff will confirm your details, and your remaining balance...' and 연쇄 — 문장 분리 권장)"
+    },
+    {
+      "article_id": "426b97d4-c89a-4464-b0ed-9f6b316b387c",
+      "content_hash": "ecdc912798659641d31935501f79fbc27c52987b6b08559392e8f82ef25d6777",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "buon fresco: pigment bonds only while plaster wet; daily patches (giornate)",
+          "source": "Mora, Mora & Philippot, Conservation of Wall Paintings 1984",
+          "ok": true
+        },
+        {
+          "claim": "secco additions flake off first",
+          "source": "Getty Conservation Institute — fresco vs secco",
+          "ok": true
+        },
+        {
+          "claim": "drawings prepared beforehand (sinopia/cartoons)",
+          "source": "Cennino Cennini, Il Libro dell'Arte",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "426b97d4-c89a-4464-b0ed-9f6b316b387c",
+      "content_hash": "ecdc912798659641d31935501f79fbc27c52987b6b08559392e8f82ef25d6777",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "450ad241-c6dd-469b-8c4b-d1feb743fd0f",
+      "content_hash": "1074f109e3f0be5945a3c056b73cab7c13b957fa648411b94683358b543b9086",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "450ad241-c6dd-469b-8c4b-d1feb743fd0f",
+      "content_hash": "1074f109e3f0be5945a3c056b73cab7c13b957fa648411b94683358b543b9086",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'He knew nothing in the words except the shape of someone in a hurry.' — 의미가 통하지 않는 문장 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "459ad7db-21d4-428d-b376-efcf4f021ae8",
+      "content_hash": "1bff330d4292aee72744aea29f3fe5cbb9f5f1f10cf9fca2bff46d44fe0d84a0",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "검증 불가한 구체 비교 주장 포함",
+      "evidence": [
+        {
+          "claim": "static posture loads same tissues; changing posture reduces discomfort",
+          "source": "Waongenngarm et al. 2018 Saf Health Work",
+          "ok": true
+        },
+        {
+          "claim": "better chairs give modest gains",
+          "source": "Amick et al. 2003 Spine",
+          "ok": true
+        },
+        {
+          "claim": "offices asking people to stand every half hour reported more improvement than offices replacing all furniture",
+          "source": "특정 비교 연구 확인 불가",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "459ad7db-21d4-428d-b376-efcf4f021ae8",
+      "content_hash": "1bff330d4292aee72744aea29f3fe5cbb9f5f1f10cf9fca2bff46d44fe0d84a0",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "48170ba6-a417-4965-b0c2-c9740cab7c90",
+      "content_hash": "a419c33d23e0d38cfffb0b706fb5a974b45da6c0e8772a4f26fd742293e63127",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "warm-up raises tissue temperature, elasticity and O2 delivery",
+          "source": "Bishop 2003 Sports Med",
+          "ok": true
+        },
+        {
+          "claim": "overuse injury accumulates gradually",
+          "source": "Soligard et al. 2016 BJSM load consensus",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "48170ba6-a417-4965-b0c2-c9740cab7c90",
+      "content_hash": "a419c33d23e0d38cfffb0b706fb5a974b45da6c0e8772a4f26fd742293e63127",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'she used to enter the poolside water' — poolside 는 수영장 가장자리라 물을 꾸밀 수 없음; 어깨 통증 이야기 끝에 'a cold hamstring' 으로 바뀌어 일관성 없음 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "492d303f-adba-4219-b8a6-ef9fa732c130",
+      "content_hash": "0f7b82b2c9e2f84baa7c6498a779d7a0b7f887e69b1b9a0ad6a68cefeefa78ee",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "fixed-volume allocations fail in drought; proportional shares more resilient",
+          "source": "Wolf 1999 / Dinar et al. 2015 International Water Treaties",
+          "ok": true
+        },
+        {
+          "claim": "payments to upstream state for water/benefits",
+          "source": "Columbia River Treaty 1964 downstream benefits",
+          "ok": true
+        },
+        {
+          "claim": "storage in one country's dam for another",
+          "source": "Columbia River Treaty — Canadian storage for US",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "492d303f-adba-4219-b8a6-ef9fa732c130",
+      "content_hash": "0f7b82b2c9e2f84baa7c6498a779d7a0b7f887e69b1b9a0ad6a68cefeefa78ee",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "4acd3e90-1e87-4e3c-b4fa-46d20ec80f08",
+      "content_hash": "5433f31a13a12b6502f2fdb44936f48359061d68357eafd8c712342f336d4bdf",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "free curb parking fills and causes cruising for parking",
+          "source": "Shoup, The High Cost of Free Parking 2005",
+          "ok": true
+        },
+        {
+          "claim": "modest prices/time limits increase turnover",
+          "source": "SFpark evaluation 2014",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "4acd3e90-1e87-4e3c-b4fa-46d20ec80f08",
+      "content_hash": "5433f31a13a12b6502f2fdb44936f48359061d68357eafd8c712342f336d4bdf",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "4b52350e-916e-42a3-acbd-d8dbc7327c81",
+      "content_hash": "ca1b730e92cf25e79615b74342e1d74f0c2ae22ff7c15a02892f87e7482d59c9",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "4b52350e-916e-42a3-acbd-d8dbc7327c81",
+      "content_hash": "ca1b730e92cf25e79615b74342e1d74f0c2ae22ff7c15a02892f87e7482d59c9",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "4fde9684-1dfd-4916-8bd8-865016e22666",
+      "content_hash": "e6ac235ab518c4781cab5f076c5fe70d3b834cf69304c59a6313b9523905fc41",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "house numbering introduced for taxation/conscription by rulers",
+          "source": "Tantner, House Numbers 2015 (Habsburg 1770 conscription numbering)",
+          "ok": true
+        },
+        {
+          "claim": "residents resisted and defaced numbers",
+          "source": "Rose-Redwood & Tantner 2012 J Hist Geogr",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "4fde9684-1dfd-4916-8bd8-865016e22666",
+      "content_hash": "e6ac235ab518c4781cab5f076c5fe70d3b834cf69304c59a6313b9523905fc41",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "51475150-312a-43f8-860f-82b08f71fe13",
+      "content_hash": "cde46890baec7421e26f7a0e500fe609d2618eaba8bd238f83c6e1791b48ad5d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "masonry heaters store heat from short hot fire and release slowly",
+          "source": "Masonry Heater Association of North America",
+          "ok": true
+        },
+        {
+          "claim": "soapstone has high heat capacity",
+          "source": "Tulikivi technical data",
+          "ok": true
+        },
+        {
+          "claim": "used in Nordic cold climates",
+          "source": "Finnish/Swedish kakelugn history",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "51475150-312a-43f8-860f-82b08f71fe13",
+      "content_hash": "cde46890baec7421e26f7a0e500fe609d2618eaba8bd238f83c6e1791b48ad5d",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "반복·오용: 'The masonry room does not warm at once', 'It suits a Nordic house where the Nordic winter is long', masonry 7회 반복 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "53df5628-9410-414d-8f11-3d5b4eb64d9c",
+      "content_hash": "59a103d9f5112b33a592728c30b5f2785ec73814bdb1957e3d9cae8490025b65",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "task switching has a resumption cost",
+          "source": "Monsell 2003 Trends Cogn Sci; Altmann & Trafton 2002",
+          "ok": true
+        },
+        {
+          "claim": "scheduled message checking reduces interruptions",
+          "source": "Kushlev & Dunn 2015 Comput Human Behav",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "53df5628-9410-414d-8f11-3d5b4eb64d9c",
+      "content_hash": "59a103d9f5112b33a592728c30b5f2785ec73814bdb1957e3d9cae8490025b65",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Each distraction seems short, so its latency stays unclear', 'So she tried a second cue', 'The illusion of fluency is a separate trap.'(맥락 없는 문장) — 어휘 오용·흐름 단절, 고쳐 쓰기"
+    },
+    {
+      "article_id": "53f34f7f-497b-405c-a0b1-4e79cd328188",
+      "content_hash": "f6dc0eacc93131a1a98e7dc44100406cbeb381073a14a3291721630b79d100e9",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "seed dispersal by wind, animals (endozoochory), hooks (epizoochory), gravity",
+          "source": "Howe & Smallwood 1982 Annu Rev Ecol Syst",
+          "ok": true
+        },
+        {
+          "claim": "fleshy fruit costs more resources than wings",
+          "source": "Herrera 2002 Seed Dispersal by Vertebrates",
+          "ok": true
+        },
+        {
+          "claim": "large heavy seeds favoured in shade",
+          "source": "Westoby et al. 2002",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "53f34f7f-497b-405c-a0b1-4e79cd328188",
+      "content_hash": "f6dc0eacc93131a1a98e7dc44100406cbeb381073a14a3291721630b79d100e9",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "594555a9-06e8-4d27-89d8-d2be9b5eb58e",
+      "content_hash": "29de38981528eaa5e9c53339fedf1cdbc658b938760fe3dcca6c2fb768bd067d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "paper fibres shorten each recycling pass",
+          "source": "US EPA Paper recycling; ~5–7 cycles",
+          "ok": true
+        },
+        {
+          "claim": "multi-material cups hard to separate",
+          "source": "Ellen MacArthur Foundation New Plastics Economy 2016",
+          "ok": true
+        },
+        {
+          "claim": "waste hierarchy prefers reuse/repair over recycling",
+          "source": "EU Waste Framework Directive 2008/98/EC",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "594555a9-06e8-4d27-89d8-d2be9b5eb58e",
+      "content_hash": "29de38981528eaa5e9c53339fedf1cdbc658b938760fe3dcca6c2fb768bd067d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "5d6b9e70-626b-44e2-84b4-0218915f2fdc",
+      "content_hash": "803bf57fbfee9ee9c7b33ab7ba231250124de3cdc931acdc0e0d9616174abb1e",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "통행 규칙의 개념적 논증 — 검증 가능한 사실 주장 없음"
+    },
+    {
+      "article_id": "5d6b9e70-626b-44e2-84b4-0218915f2fdc",
+      "content_hash": "803bf57fbfee9ee9c7b33ab7ba231250124de3cdc931acdc0e0d9616174abb1e",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'wide enough for one wagon' 과 'two motorists' 를 섞어 시대·대상 불일치; 'the alley carries more wagons than before' — 일관된 어휘로 고쳐 쓰기"
+    },
+    {
+      "article_id": "61685dcd-5748-4f3f-a21e-b6fca9c60651",
+      "content_hash": "4eb9d7fc827ea9f80189f4883113bd0173e6c5b346ef770775c30b1833c5ffca",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "P waves first, compressional, least damaging; S waves shear",
+          "source": "USGS Earthquake Hazards — seismic waves",
+          "ok": true
+        },
+        {
+          "claim": "surface waves arrive last, rolling motion",
+          "source": "USGS",
+          "ok": true
+        },
+        {
+          "claim": "early warning detects P wave before S arrives",
+          "source": "USGS ShakeAlert",
+          "ok": true
+        },
+        {
+          "claim": "soft soil amplifies; resonance with building period",
+          "source": "FEMA P-749",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "61685dcd-5748-4f3f-a21e-b6fca9c60651",
+      "content_hash": "4eb9d7fc827ea9f80189f4883113bd0173e6c5b346ef770775c30b1833c5ffca",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "6429e3c7-4483-4cc0-a466-481f9129f4f4",
+      "content_hash": "9cdcfb3a0311726678bbf253947ad7d403b0a86db9cb0d033d871da5a2800f2d",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "6429e3c7-4483-4cc0-a466-481f9129f4f4",
+      "content_hash": "9cdcfb3a0311726678bbf253947ad7d403b0a86db9cb0d033d871da5a2800f2d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "644cfcc0-3785-463a-a88a-91a5f9d65cab",
+      "content_hash": "60eda8670a21d5f2b39edb2ad5e7059cbfc628a2089b4d70c0fa12147b47348e",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "surnames from occupation, patronym, place, nickname",
+          "source": "Reaney & Wilson, Dictionary of English Surnames",
+          "ok": true
+        },
+        {
+          "claim": "heritable surnames spread for administrative/tax records",
+          "source": "McKinley, A History of British Surnames 1990",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "644cfcc0-3785-463a-a88a-91a5f9d65cab",
+      "content_hash": "60eda8670a21d5f2b39edb2ad5e7059cbfc628a2089b4d70c0fa12147b47348e",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'a scribe could not tell one tithe from another' — 구별 대상은 사람이므로 의미 오류; 고쳐 쓰기"
+    },
+    {
+      "article_id": "6884816f-e11a-4c51-8f93-8d85982235d9",
+      "content_hash": "e52167850730836864cbcb48919ee807e8c75efca34aa3a7952f8f18ecc93285",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "Theophilus Van Kannel of Philadelphia patented the revolving door in 1888",
+          "source": "US Patent 387,571 (1888)",
+          "ok": true
+        },
+        {
+          "claim": "revolving door blocks direct air path",
+          "source": "Cullum et al. 2006 MIT revolving door study",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "6884816f-e11a-4c51-8f93-8d85982235d9",
+      "content_hash": "e52167850730836864cbcb48919ee807e8c75efca34aa3a7952f8f18ecc93285",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Pull the doorway open' — doorway(출입구)는 여닫는 대상이 아님(door); 'revolving doorway' 과도 반복 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "688cfd76-bb83-4101-a0d9-c71de0a76f14",
+      "content_hash": "7b281f87d864ec4505cd33923ca09aeb7e0ce7d2d1beb097a8680a7987d41f34",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "four layers by temperature trend (troposphere…thermosphere)",
+          "source": "NOAA JetStream — Layers of the Atmosphere",
+          "ok": true
+        },
+        {
+          "claim": "anvil cloud tops spread at tropopause",
+          "source": "NOAA JetStream",
+          "ok": true
+        },
+        {
+          "claim": "stratospheric aerosols persist 1–3 years and dim sunlight",
+          "source": "Robock 2000 Rev Geophys (Pinatubo)",
+          "ok": true
+        },
+        {
+          "claim": "ozone absorbs UV and warms stratosphere",
+          "source": "NOAA/NASA Ozone Facts",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "688cfd76-bb83-4101-a0d9-c71de0a76f14",
+      "content_hash": "7b281f87d864ec4505cd33923ca09aeb7e0ce7d2d1beb097a8680a7987d41f34",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "6cdd9b61-979a-4f23-9fd0-0889105ca98d",
+      "content_hash": "688665d43684543960d1eb94545909e1c661e9e3d49b250dca6fc759613813b1",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "6cdd9b61-979a-4f23-9fd0-0889105ca98d",
+      "content_hash": "688665d43684543960d1eb94545909e1c661e9e3d49b250dca6fc759613813b1",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'They glued it safely in place', 'the box was called the best in the world', 'Neither of them told anyone about the four cuts, and neither of them ever did.'(중복) — 부자연스러움, 고쳐 쓰기"
+    },
+    {
+      "article_id": "6e045b03-b698-405f-8ee1-dada4c135507",
+      "content_hash": "b1cf7c0b78c105ebd1fe6463b475b306bf6a84385f47bf3c76e8773788219e32",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "glaciers creep under own weight and carry debris",
+          "source": "Benn & Evans, Glaciers and Glaciation 2010",
+          "ok": true
+        },
+        {
+          "claim": "basal debris cuts parallel striations",
+          "source": "Benn & Evans 2010",
+          "ok": true
+        },
+        {
+          "claim": "erratics and moraines mark flow path and maximum extent",
+          "source": "USGS / Benn & Evans 2010",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "6e045b03-b698-405f-8ee1-dada4c135507",
+      "content_hash": "b1cf7c0b78c105ebd1fe6463b475b306bf6a84385f47bf3c76e8773788219e32",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'collect dirt, small stones and broken rock, and drag it' 대명사 수)"
+    },
+    {
+      "article_id": "7283a3bc-8822-4106-a02e-c9c6fdcd88e4",
+      "content_hash": "bb896b0932852b49a6b3485e01fd0f00db5fa973632d884fead0ca78c6ee562f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "films shot out of sequence, grouped by location to save cost",
+          "source": "Honthaner, The Complete Film Production Handbook",
+          "ok": true
+        },
+        {
+          "claim": "viewers fill elliptical gaps in editing",
+          "source": "Bordwell & Thompson, Film Art",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "7283a3bc-8822-4106-a02e-c9c6fdcd88e4",
+      "content_hash": "bb896b0932852b49a6b3485e01fd0f00db5fa973632d884fead0ca78c6ee562f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "75a69c44-a083-4021-a3f0-ecf877f67cff",
+      "content_hash": "0e8d73c8153d9b14252f6e446fe2a6683fdfda4855c87d7f4ce5b41bafdc9973",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "확인 불가한 연구 주장",
+      "evidence": [
+        {
+          "claim": "scale numbering in 1/2/5 progressions read more accurately",
+          "source": "Sanders & McCormick, Human Factors in Engineering and Design",
+          "ok": true
+        },
+        {
+          "claim": "studies of ward equipment found errors fell sharply after renumbering",
+          "source": "특정 병동 연구 확인 불가",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "75a69c44-a083-4021-a3f0-ecf877f67cff",
+      "content_hash": "0e8d73c8153d9b14252f6e446fe2a6683fdfda4855c87d7f4ce5b41bafdc9973",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'A graduation set too far apart waste the accuracy' 주어-동사 수 불일치 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "7661f07f-65de-4554-b60e-f91d14d52c90",
+      "content_hash": "c580a9818bbebb6f521b000fa90d8458754a183521c744ccfcb12656952bcc29",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "hierarchical scale in medieval art",
+          "source": "Panofsky, Perspective as Symbolic Form",
+          "ok": true
+        },
+        {
+          "claim": "linear perspective with single vanishing point",
+          "source": "Alberti, De pictura 1435; Brunelleschi",
+          "ok": true
+        },
+        {
+          "claim": "aerial perspective: distant hills paler",
+          "source": "Leonardo, Treatise on Painting",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "7661f07f-65de-4554-b60e-f91d14d52c90",
+      "content_hash": "c580a9818bbebb6f521b000fa90d8458754a183521c744ccfcb12656952bcc29",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "77adb3c6-e0c7-494c-be64-4a97f5e1e8fd",
+      "content_hash": "40f5f992d5f35dff95e8dc2a9a9d31d174b3c1fa892048a2ee2869fcec1b8fe0",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "groundwater in aquifers of sand/fractured rock",
+          "source": "USGS Groundwater basics",
+          "ok": true
+        },
+        {
+          "claim": "phreatophyte vegetation indicates shallow water",
+          "source": "Meinzer 1927 USGS WSP 577",
+          "ok": true
+        },
+        {
+          "claim": "springs at permeable/impermeable contacts",
+          "source": "USGS Springs",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "77adb3c6-e0c7-494c-be64-4a97f5e1e8fd",
+      "content_hash": "40f5f992d5f35dff95e8dc2a9a9d31d174b3c1fa892048a2ee2869fcec1b8fe0",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "780780ec-8641-4fa7-8916-f00c76d76234",
+      "content_hash": "61897c365ad604eee86e69dcb69198711edb1134d1cee28e41fb4ba00d9f1dc6",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "780780ec-8641-4fa7-8916-f00c76d76234",
+      "content_hash": "61897c365ad604eee86e69dcb69198711edb1134d1cee28e41fb4ba00d9f1dc6",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'When the tram came she got on without one glimpse at the window.' — glimpse 오용(glance); 'marking each chimney against a grey haze' 어색 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "7864d3d7-8dee-4d20-bfa7-af8b7e38bc92",
+      "content_hash": "8efa1b450843393728c5d28983ad1bd647631e3a9feebdfe6762b44e8e34368e",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "deforestation causes topsoil erosion",
+          "source": "FAO Soil erosion",
+          "ok": true
+        },
+        {
+          "claim": "monoculture plantations support less biodiversity than mixed native",
+          "source": "Brockerhoff et al. 2008 Biodivers Conserv",
+          "ok": true
+        },
+        {
+          "claim": "woody debris/mulch builds humus and infiltration",
+          "source": "Lal, Soil Erosion Research Methods",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "7864d3d7-8dee-4d20-bfa7-af8b7e38bc92",
+      "content_hash": "8efa1b450843393728c5d28983ad1bd647631e3a9feebdfe6762b44e8e34368e",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "79e5397d-f098-401b-b05c-faf3f4632d83",
+      "content_hash": "5b3625a9dcaf0571871435eefb65f28169a067a8a799d7b5cd269e6f6c3a835d",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "79e5397d-f098-401b-b05c-faf3f4632d83",
+      "content_hash": "5b3625a9dcaf0571871435eefb65f28169a067a8a799d7b5cd269e6f6c3a835d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "7e4a00a5-8df0-41ef-a2f5-365486b6e987",
+      "content_hash": "23b04d345337415254ecc579c1f87c3317793a6285a5ad1a3a665502b070ca8d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "wood frogs freeze, heart stops, revive",
+          "source": "Storey & Storey 2017 J Exp Biol",
+          "ok": true
+        },
+        {
+          "claim": "glucose as cryoprotectant; ice extracellular",
+          "source": "Storey 1990 Am J Physiol",
+          "ok": true
+        },
+        {
+          "claim": "organ preservation research draws on freeze tolerance",
+          "source": "Giwa et al. 2017 Nat Biotechnol",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "7e4a00a5-8df0-41ef-a2f5-365486b6e987",
+      "content_hash": "23b04d345337415254ecc579c1f87c3317793a6285a5ad1a3a665502b070ca8d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "817783df-6673-4b54-8dbc-8e00c3658172",
+      "content_hash": "a28b3827ba8757fe9ff3ea24872d38219c67810a70e8474cb2603443ad55c392",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "rereading creates fluency illusion",
+          "source": "Karpicke, Butler & Roediger 2009 Memory",
+          "ok": true
+        },
+        {
+          "claim": "free recall then checking improves exam performance",
+          "source": "Karpicke & Roediger 2008 Science",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "817783df-6673-4b54-8dbc-8e00c3658172",
+      "content_hash": "a28b3827ba8757fe9ff3ea24872d38219c67810a70e8474cb2603443ad55c392",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "825f8aaf-59f2-4706-a0fe-04dc0e0660f7",
+      "content_hash": "24a7be2dd587b030b1f6187521e94728b7e825d4779298ba112c3294a35dc10a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "skilled typists cannot report key locations",
+          "source": "Snyder, Ashitaka, Shimada, Ulrich & Logan 2014 Atten Percept Psychophys",
+          "ok": true
+        },
+        {
+          "claim": "attending to hands slows typing",
+          "source": "Logan & Crump 2009 Psychol Sci",
+          "ok": true
+        },
+        {
+          "claim": "chunking of letter sequences with practice",
+          "source": "Logan 2018 Psychol Rev",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "825f8aaf-59f2-4706-a0fe-04dc0e0660f7",
+      "content_hash": "24a7be2dd587b030b1f6187521e94728b7e825d4779298ba112c3294a35dc10a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'observe their knuckles' 는 fingers 가 자연스러움)"
+    },
+    {
+      "article_id": "8378d4bc-bdaf-41a4-b9d7-8a1ef09a6877",
+      "content_hash": "d04b96f77c1b6894a1aa0bd9437fe32b1e42262a5b01913f80df6e7c01724843",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "seed dormancy spreads germination over time (bet hedging)",
+          "source": "Venable 2007 Ecology",
+          "ok": true
+        },
+        {
+          "claim": "cold stratification requirement",
+          "source": "Baskin & Baskin, Seeds 2014",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "8378d4bc-bdaf-41a4-b9d7-8a1ef09a6877",
+      "content_hash": "d04b96f77c1b6894a1aa0bd9437fe32b1e42262a5b01913f80df6e7c01724843",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "8bb78b0e-c9fa-4cb0-b19a-114319b4de04",
+      "content_hash": "cb87d540b397f0626c318285067bca66221abf475b35f40da13f1292615c21c3",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "프레스코에 관한 사실 오류",
+      "evidence": [
+        {
+          "claim": "a fresco that hung in a church",
+          "source": "프레스코는 벽에 직접 그린 벽화로 걸리지 않으며 금박 액자도 없음",
+          "ok": false
+        },
+        {
+          "claim": "salon catalogues drove the rise of titles",
+          "source": "Yeazell, Art of the Everyday / Picture Titles 2015",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "8bb78b0e-c9fa-4cb0-b19a-114319b4de04",
+      "content_hash": "cb87d540b397f0626c318285067bca66221abf475b35f40da13f1292615c21c3",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'A fresco that hung in a church', 'locate it in the salon'(salon 반복), 'A grey pigment landscape' 부자연스러움 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "8db32a22-35c3-4763-85ab-feaa7b393392",
+      "content_hash": "404e2da4cf83531c4a456caf11754849332fa75ac455b37889790ec5296c6bf4",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "heat and vibration precede machine failure (condition monitoring)",
+          "source": "ISO 17359 Condition monitoring",
+          "ok": true
+        },
+        {
+          "claim": "trend-based alarms beat fixed thresholds; alarm fatigue",
+          "source": "Mobley, An Introduction to Predictive Maintenance 2002",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "8db32a22-35c3-4763-85ab-feaa7b393392",
+      "content_hash": "404e2da4cf83531c4a456caf11754849332fa75ac455b37889790ec5296c6bf4",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'is switched off within a month by the workshop by the people beside it' — by 구 이중, 비문 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "9667e70e-74fe-44ba-a8bd-3b670ad85218",
+      "content_hash": "ea2c0f5f7334555f4091bd4d0a028f389347d9078f7809e11b488e821491a3a2",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "tapered eye and wedge spread handle inside head",
+          "source": "Sloane, A Museum of Early American Tools",
+          "ok": true
+        },
+        {
+          "claim": "wood shrinks in dry air; metal ferrule/collar limits splitting",
+          "source": "USDA Wood Handbook FPL-GTR-190",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "9667e70e-74fe-44ba-a8bd-3b670ad85218",
+      "content_hash": "ea2c0f5f7334555f4091bd4d0a028f389347d9078f7809e11b488e821491a3a2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "97da0599-8192-483d-b91c-cad42a0305fc",
+      "content_hash": "0009646c5f1564c1178ba04eda310a5311ce7d3d09e1a4441e39f1a97758a94a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "portolan charts focused on coasts/routes, interiors blank",
+          "source": "Campbell 1987, History of Cartography vol.1",
+          "ok": true
+        },
+        {
+          "claim": "some maps left unknown regions deliberately blank",
+          "source": "Van Duzer; Harley & Woodward History of Cartography",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "97da0599-8192-483d-b91c-cad42a0305fc",
+      "content_hash": "0009646c5f1564c1178ba04eda310a5311ce7d3d09e1a4441e39f1a97758a94a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "9859290e-50c2-4289-bb6b-9242bcba59c0",
+      "content_hash": "03a11fb3290a3b421e7a9fb673e9e8610df2b6fcd94ec3fd281576a210d8e438",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "9859290e-50c2-4289-bb6b-9242bcba59c0",
+      "content_hash": "03a11fb3290a3b421e7a9fb673e9e8610df2b6fcd94ec3fd281576a210d8e438",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'exactly where he had left her' 는 앞 장면과 위치가 맞지 않음)"
+    },
+    {
+      "article_id": "9a564e5c-ff2a-438f-b670-9f87d56fd322",
+      "content_hash": "b9baea17ecc86df9ec0b15113c473d8cdbd36a803cb000a053348a3611f42a36",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "9a564e5c-ff2a-438f-b670-9f87d56fd322",
+      "content_hash": "b9baea17ecc86df9ec0b15113c473d8cdbd36a803cb000a053348a3611f42a36",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'judge the loss herself', 'put the blame on her' 다소 어색)"
+    },
+    {
+      "article_id": "a2ed46bd-1955-453c-895e-c9ed7604dee2",
+      "content_hash": "d0eb6683b45dc25cac15fe77ddf9b9fe502e7b0b3ee3b3dacca5501725e859f9",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "acre originally land ploughed in a day by a team",
+          "source": "OED \"acre\"; Zupko, British Weights and Measures 1977",
+          "ok": true
+        },
+        {
+          "claim": "public standard measures kept for copying",
+          "source": "Zupko 1977 — standards kept in public places",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "a2ed46bd-1955-453c-895e-c9ed7604dee2",
+      "content_hash": "d0eb6683b45dc25cac15fe77ddf9b9fe502e7b0b3ee3b3dacca5501725e859f9",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'divided among children without a quarrel over the deed about whose day of ploughing counted' — 수식이 엉킨 비문(deed 반복) — 고쳐 쓰기"
+    },
+    {
+      "article_id": "a89347b2-05b4-478e-b35f-d6c0073a5cad",
+      "content_hash": "6724b758be2f74f9bc1ff7f73fb6798ec3d7a48502dc81bc4f9a2be9f983e006",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "통념 서술에 사실 오류 포함",
+      "evidence": [
+        {
+          "claim": "working memory span ~7 (Miller) / chunking",
+          "source": "Miller 1956 Psychol Rev",
+          "ok": true
+        },
+        {
+          "claim": "telephone numbers kept short because of the 7-item limit",
+          "source": "7자리 번호 체계(1947 Bell)는 Miller(1956)보다 앞섬 — 인과 주장 틀림",
+          "ok": false
+        },
+        {
+          "claim": "experts hold larger chunks",
+          "source": "Chase & Simon 1973 Cogn Psychol",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "a89347b2-05b4-478e-b35f-d6c0073a5cad",
+      "content_hash": "6724b758be2f74f9bc1ff7f73fb6798ec3d7a48502dc81bc4f9a2be9f983e006",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "aae9fdcb-bada-4a24-9bf0-ee3b6ae46529",
+      "content_hash": "066bca3865d27ab49d710d8c2eccd9dd850ba645ca7ce08d4b0be0153278aadf",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "line of stakes across glacier curved — centre faster than sides",
+          "source": "Agassiz, Unteraar glacier 1840s; Paterson, Physics of Glaciers",
+          "ok": true
+        },
+        {
+          "claim": "tilting boreholes/pipes show surface faster than bed",
+          "source": "Perutz 1950 Jungfraufirn borehole",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "aae9fdcb-bada-4a24-9bf0-ee3b6ae46529",
+      "content_hash": "066bca3865d27ab49d710d8c2eccd9dd850ba645ca7ce08d4b0be0153278aadf",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "ab57b75f-9152-4979-9426-5ce9eab17e15",
+      "content_hash": "dffbad6f31e164dcf1eb4bace4f4d2f6a7e8bab36862a1bb0dc65713e23000b8",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "ab57b75f-9152-4979-9426-5ce9eab17e15",
+      "content_hash": "dffbad6f31e164dcf1eb4bace4f4d2f6a7e8bab36862a1bb0dc65713e23000b8",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'at first she did not glimpse the boy at the kerb' — glimpse 오용(notice/see); 'the cobbles took no time at all' 부자연스러움 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "bb935306-3d82-4781-9042-d04cbd27dd12",
+      "content_hash": "ba057e68413c8387a3522316f05169aad17d17710f42eebe775dcd9b566f3f18",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "bb935306-3d82-4781-9042-d04cbd27dd12",
+      "content_hash": "ba057e68413c8387a3522316f05169aad17d17710f42eebe775dcd9b566f3f18",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    }
+  ]
+}

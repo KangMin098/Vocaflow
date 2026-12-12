@@ -1,0 +1,365 @@
+{
+ "_note": "PROPOSED ONLY. Nothing generated, uploaded or written to DB. Pilot generation blocked (see docs/curriculum/DICT_MEDIA_PILOT.md). Bucket dict-media does not exist yet.",
+ "updates": [
+  {
+   "word": "child",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/child.png",
+    "audio_us": "dict-media/audio/us/child.mp3",
+    "audio_uk": "dict-media/audio/uk/child.mp3"
+   }
+  },
+  {
+   "word": "man",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/man.png",
+    "audio_us": "dict-media/audio/us/man.mp3",
+    "audio_uk": "dict-media/audio/uk/man.mp3"
+   }
+  },
+  {
+   "word": "school",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/school.png",
+    "audio_us": "dict-media/audio/us/school.mp3",
+    "audio_uk": "dict-media/audio/uk/school.mp3"
+   }
+  },
+  {
+   "word": "house",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/house.png",
+    "audio_us": "dict-media/audio/us/house.mp3",
+    "audio_uk": "dict-media/audio/uk/house.mp3"
+   }
+  },
+  {
+   "word": "woman",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/woman.png",
+    "audio_us": "dict-media/audio/us/woman.mp3",
+    "audio_uk": "dict-media/audio/uk/woman.mp3"
+   }
+  },
+  {
+   "word": "book",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/book.png",
+    "audio_us": "dict-media/audio/us/book.mp3",
+    "audio_uk": "dict-media/audio/uk/book.mp3"
+   }
+  },
+  {
+   "word": "hand",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/hand.png",
+    "audio_us": "dict-media/audio/us/hand.mp3",
+    "audio_uk": "dict-media/audio/uk/hand.mp3"
+   }
+  },
+  {
+   "word": "money",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/money.png",
+    "audio_us": "dict-media/audio/us/money.mp3",
+    "audio_uk": "dict-media/audio/uk/money.mp3"
+   }
+  },
+  {
+   "word": "friend",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/friend.png",
+    "audio_us": "dict-media/audio/us/friend.mp3",
+    "audio_uk": "dict-media/audio/uk/friend.mp3"
+   }
+  },
+  {
+   "word": "building",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/building.png",
+    "audio_us": "dict-media/audio/us/building.mp3",
+    "audio_uk": "dict-media/audio/uk/building.mp3"
+   }
+  },
+  {
+   "word": "student",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/student.png",
+    "audio_us": "dict-media/audio/us/student.mp3",
+    "audio_uk": "dict-media/audio/uk/student.mp3"
+   }
+  },
+  {
+   "word": "room",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/room.png",
+    "audio_us": "dict-media/audio/us/room.mp3",
+    "audio_uk": "dict-media/audio/uk/room.mp3"
+   }
+  },
+  {
+   "word": "head",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/head.png",
+    "audio_us": "dict-media/audio/us/head.mp3",
+    "audio_uk": "dict-media/audio/uk/head.mp3"
+   }
+  },
+  {
+   "word": "car",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/car.png",
+    "audio_us": "dict-media/audio/us/car.mp3",
+    "audio_uk": "dict-media/audio/uk/car.mp3"
+   }
+  },
+  {
+   "word": "person",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/person.png",
+    "audio_us": "dict-media/audio/us/person.mp3",
+    "audio_uk": "dict-media/audio/uk/person.mp3"
+   }
+  },
+  {
+   "word": "city",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/city.png",
+    "audio_us": "dict-media/audio/us/city.mp3",
+    "audio_uk": "dict-media/audio/uk/city.mp3"
+   }
+  },
+  {
+   "word": "train",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/train.png",
+    "audio_us": "dict-media/audio/us/train.mp3",
+    "audio_uk": "dict-media/audio/uk/train.mp3"
+   }
+  },
+  {
+   "word": "water",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/water.png",
+    "audio_us": "dict-media/audio/us/water.mp3",
+    "audio_uk": "dict-media/audio/uk/water.mp3"
+   }
+  },
+  {
+   "word": "mother",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/mother.png",
+    "audio_us": "dict-media/audio/us/mother.mp3",
+    "audio_uk": "dict-media/audio/uk/mother.mp3"
+   }
+  },
+  {
+   "word": "office",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/office.png",
+    "audio_us": "dict-media/audio/us/office.mp3",
+    "audio_uk": "dict-media/audio/uk/office.mp3"
+   }
+  },
+  {
+   "word": "letter",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/letter.png",
+    "audio_us": "dict-media/audio/us/letter.mp3",
+    "audio_uk": "dict-media/audio/uk/letter.mp3"
+   }
+  },
+  {
+   "word": "food",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/food.png",
+    "audio_us": "dict-media/audio/us/food.mp3",
+    "audio_uk": "dict-media/audio/uk/food.mp3"
+   }
+  },
+  {
+   "word": "eye",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/eye.png",
+    "audio_us": "dict-media/audio/us/eye.mp3",
+    "audio_uk": "dict-media/audio/uk/eye.mp3"
+   }
+  },
+  {
+   "word": "body",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/body.png",
+    "audio_us": "dict-media/audio/us/body.mp3",
+    "audio_uk": "dict-media/audio/uk/body.mp3"
+   }
+  },
+  {
+   "word": "paper",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/paper.png",
+    "audio_us": "dict-media/audio/us/paper.mp3",
+    "audio_uk": "dict-media/audio/uk/paper.mp3"
+   }
+  },
+  {
+   "word": "computer",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/computer.png",
+    "audio_us": "dict-media/audio/us/computer.mp3",
+    "audio_uk": "dict-media/audio/uk/computer.mp3"
+   }
+  },
+  {
+   "word": "shop",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/shop.png",
+    "audio_us": "dict-media/audio/us/shop.mp3",
+    "audio_uk": "dict-media/audio/uk/shop.mp3"
+   }
+  },
+  {
+   "word": "father",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/father.png",
+    "audio_us": "dict-media/audio/us/father.mp3",
+    "audio_uk": "dict-media/audio/uk/father.mp3"
+   }
+  },
+  {
+   "word": "table",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/table.png",
+    "audio_us": "dict-media/audio/us/table.mp3",
+    "audio_uk": "dict-media/audio/uk/table.mp3"
+   }
+  },
+  {
+   "word": "bear",
+   "image_url": null,
+   "audio_url_us": null,
+   "audio_url_uk": null,
+   "audio_url": null,
+   "planned": {
+    "image": "dict-media/img/bear.png",
+    "audio_us": "dict-media/audio/us/bear.mp3",
+    "audio_uk": "dict-media/audio/uk/bear.mp3"
+   }
+  }
+ ]
+}

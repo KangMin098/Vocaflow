@@ -22,6 +22,11 @@
 // 실행:
 //   pnpm dlx tsx scripts/textbook/write-drain-import.mjs --band 3          (미리보기)
 //   pnpm dlx tsx scripts/textbook/write-drain-import.mjs --band 3 --commit
+//
+// 옵트인(기본값 불변 · `repaginate.mjs` 의 parseImportOptions):
+//   --min-sentences N --min-words N | --no-quiz-floor   짧은 읽기 글(quiz_eligible=false 로 표시)
+//   --track low_rung_reading                            composed_spec.track
+//   --slot-prefix lr                                    슬롯 접두 강제(기존 교재 슬롯과 겹침 방지)
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -40,7 +45,11 @@ const DIR = path.resolve(arg('dir') ?? `scripts/textbook/write-drain/v${BAND}`)
 
 // 문단 나누기·하한은 `repaginate.mjs` 가 정본이다 — 수율 검사기가 같은 함수를 써야
 // 검사기가 통과시킨 글이 적재 뒤에 문항 0 으로 남는 일이 없다.
-import { MIN_SENTENCES, MIN_WORDS, repaginate } from './repaginate.mjs'
+import { parseImportOptions, repaginate } from './repaginate.mjs'
+// 옵트인 — 옵션이 없으면 하한 12문장·60어 · track 'csat_korean' 그대로다.
+const OPTS = parseImportOptions(process.argv)
+const MIN_SENTENCES = OPTS.minSentences
+const MIN_WORDS = OPTS.minWords
 const sha256 = (s) => crypto.createHash('sha256').update(s, 'utf8').digest('hex')
 /** 문장 세기 — 마침표·물음표·느낌표 뒤 공백. 약어(Dr. 등)를 완벽히 가르지는 않는다(하한 판정용). */
 const countSentences = (t) => t.split(/(?<=[.!?])\s+/).filter((s) => s.trim().length > 1).length
@@ -177,7 +186,9 @@ for (const r of rows) {
   const words = content.split(/\s+/).filter(Boolean).length
   const sentences = countSentences(content)
   const easyWhy = tooEasy(content) // 한 번만 잰다 — 아래 사슬에서 두 번 부르면 두 번 계산한다
-  if (!title) skipped.push([r.slot, '제목이 비었다'])
+  if (OPTS.slotPrefix && !String(r.slot ?? '').startsWith(OPTS.slotPrefix))
+    skipped.push([r.slot, `슬롯이 --slot-prefix ${OPTS.slotPrefix} 로 시작하지 않는다`])
+  else if (!title) skipped.push([r.slot, '제목이 비었다'])
   else if (!content) skipped.push([r.slot, '본문이 비었다'])
   else if (words < MIN_WORDS) skipped.push([r.slot, `${words}어 — ${MIN_WORDS}어 미만`])
   else if (sentences < MIN_SENTENCES)
@@ -194,6 +205,11 @@ for (const r of rows) {
 console.log(`  넣을 수 있는 것 ${ok.length} · **건너뛴 것 ${skipped.length}**`)
 if (MIN_MARKET <= 0)
   console.log('  ⚠️ 시중 하한을 껐다(--min-market 0) — 쉬운 글이 그대로 들어간다')
+if (OPTS.quizFloorLowered)
+  console.log(
+    `  ⚠️ 문항 하한을 낮췄다(${MIN_SENTENCES}문장·${MIN_WORDS}어) — composed_spec.quiz_eligible=false 로 넣는다`
+  )
+if (OPTS.track !== 'csat_korean') console.log(`  track = ${OPTS.track}`)
 {
   // **막은 수만 찍지 않는다** — 통과한 것들이 어디 모여 있는지가 다음 지침을 정한다.
   const ps = ok
@@ -409,8 +425,10 @@ for (const r of fresh) {
     display_only: false,
     llm_cost_usd: 0,
     composed_spec: {
-      track: 'csat_korean',
+      track: OPTS.track,
       written_by: 'claude_code_drain',
+      // 문항 하한을 낮춰 넣은 글은 문항 생성 대상이 아니다(옵션 없으면 키를 넣지 않는다).
+      ...(OPTS.quizFloorLowered ? { quiz_eligible: false } : {}),
       target_v_level: BAND,
       topic_axis: r.topic_axis ?? null,
       shape: r.shape ?? null,

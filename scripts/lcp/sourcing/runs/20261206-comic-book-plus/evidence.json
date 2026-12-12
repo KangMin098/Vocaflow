@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-12-06",
+  "primary_access": {
+    "url": "https://comicbookplus.com/robots.txt",
+    "status": 403,
+    "content_type": "text/html; charset=UTF-8",
+    "challenge_detected": true,
+    "robots_directives": null,
+    "followup_site_requests": 0
+  },
+  "official_search_index_evidence_only": [
+    {
+      "url": "https://comicbookplus.com/?cbplus=contributor_pmackscans_s_s_0",
+      "kind": "contributor listing",
+      "observation": "Search-indexed official page advertises public issue/title/section/cover-date/page-count/upload-date/uploader/rating/views/downloads/comment-count metadata. It says a free account/login is needed to download or join the forum. Not directly fetched in this run.",
+      "limitations": "Search index was crawled five months ago. It does not establish current robots or automated metadata reuse permission. No issue rows were imported."
+    },
+    {
+      "url": "https://comicbookplus.com/?dlid=66485",
+      "kind": "indexed issue metadata, no direct request",
+      "observation": "Official search-indexed issue page exposes English language and title/date/number, uploader, pages/file-format, rating/views/download counts. It allows online reading in its notice but requires free login/register for downloading.",
+      "rights": "Site states an aim to host public-domain material and an infringement-contact process. This is a site claim, not item-by-item jurisdiction/renewal/author nationality verification. Additional metadata credited to Grand Comics Database under a Creative Commons Attribution license is a separate permission from comic artwork/text.",
+      "limitations": "No CC version or API/export reuse contract established; no comic body/image/download requested."
+    }
+  ],
+  "repository_evidence": {
+    "path": "scripts/comic/pd/sources/browser-assist.mjs",
+    "historical_date": "2026-08-09",
+    "observation": "Existing adapter documents bot restrictions and listing/bulk endpoint Disallow; CBP is listed as human-driven browser-assist rather than automated search/harvest.",
+    "limitation": "Historical comments are not substituted for live robots. No browser-assist or account flow was executed."
+  },
+  "current_terms": "Unverified because robots returned challenge; no legal/list endpoint requested afterward",
+  "permitted_api_or_dump": null,
+  "eligible": 0
+}

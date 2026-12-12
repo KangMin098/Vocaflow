@@ -1,0 +1,147 @@
+{
+  "picks": [
+    {
+      "key": "little house in the big woods|wilder",
+      "why": "초원의 집 시리즈 1권 — 사냥·버터 만들기 같은 개척 생활이 장면으로 그려져 쉽게 몰입한다",
+      "rights_basis": {
+        "author": "Laura Ingalls Wilder",
+        "author_death_year": 1957,
+        "death_year_source_url": "https://www.fadedpage.com/showbook.php?pid=20140841",
+        "license": "Public Domain (Canada)",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20140841",
+        "translator": null
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "key": "farmer boy|wilder",
+      "why": "같은 시리즈의 남자아이 이야기 — 말을 갖고 싶은 아홉 살의 사계절, 독립적으로 읽힌다",
+      "rights_basis": {
+        "author": "Laura Ingalls Wilder",
+        "author_death_year": 1957,
+        "death_year_source_url": "https://www.fadedpage.com/showbook.php?pid=20200431",
+        "license": "Public Domain (Canada)",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20200431",
+        "translator": null
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "key": "rainbow valley|montgomery",
+      "why": "앤의 아이들과 목사관 말썽꾸러기들이 무지개 골짜기에서 어울린다 — 또래 아이들의 우정 이야기(앤 1·2권은 이미 서가에 있음)",
+      "rights_basis": {
+        "author": "L. M. (Lucy Maud) Montgomery",
+        "author_death_year": 1942,
+        "death_year_source_url": "https://www.fadedpage.com/showbook.php?pid=20090212",
+        "license": "Public Domain (Canada)",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20090212",
+        "translator": null
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "key": "my life and hard times|thurber",
+      "why": "침대가 무너진 밤 같은 웃긴 가족 회고 — 짧고 유머로 끝까지 읽힌다",
+      "rights_basis": {
+        "author": "James Thurber",
+        "author_death_year": 1961,
+        "death_year_source_url": "https://www.fadedpage.com/showbook.php?pid=20131017",
+        "license": "Public Domain (Canada)",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20131017",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "father brown stories|chesterton",
+      "why": "수수한 신부가 역설로 푸는 추리 단편 모음 — 한 편씩 끊어 읽기 좋다",
+      "rights_basis": {
+        "author": "G. K. (Gilbert Keith) Chesterton",
+        "author_death_year": 1936,
+        "death_year_source_url": "https://www.fadedpage.com/showbook.php?pid=20120749",
+        "license": "Public Domain (Canada)",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20120749",
+        "translator": null
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "key": "adventures of sam spade and other stories|hammett",
+      "why": "하드보일드 탐정 샘 스페이드 단편 — 짧고 빠른 전개",
+      "rights_basis": {
+        "author": "Dashiell Hammett",
+        "author_death_year": 1961,
+        "death_year_source_url": "https://www.fadedpage.com/showbook.php?pid=20120735",
+        "license": "Public Domain (Canada)",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20120735",
+        "translator": null
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "key": "murder must advertise|sayers",
+      "why": "광고 회사에 위장 취업한 탐정 — 직장·광고 문구가 소재라 지금 읽어도 신선하다",
+      "rights_basis": {
+        "author": "Dorothy L. Sayers",
+        "author_death_year": 1957,
+        "death_year_source_url": "https://www.fadedpage.com/showbook.php?pid=20090801",
+        "license": "Public Domain (Canada)",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20090801",
+        "translator": null
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "key": "colour out of space|lovecraft",
+      "why": "운석 이후 농장이 이상해지는 SF 공포 — 짧은 분량, 분위기로 끌고 간다",
+      "rights_basis": {
+        "author": "Howard Phillips Lovecraft",
+        "author_death_year": 1937,
+        "death_year_source_url": "https://www.fadedpage.com/showbook.php?pid=20190920",
+        "license": "Public Domain (Canada)",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20190920",
+        "translator": null
+      },
+      "cautions": [
+        "폭력",
+        "방언·고어 문체"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "1984|orwell",
+      "title": "1984 [Nineteen Eighty-Four]",
+      "reason": "고문·성적 내용 — 무거운 성인 주제라 차점(규칙)"
+    },
+    {
+      "key": "big sleep|chandler",
+      "title": "The Big Sleep",
+      "reason": "폭력·성적 내용 — 차점"
+    },
+    {
+      "key": "long winter|wilder",
+      "title": "The Long Winter (Little House #6)",
+      "reason": "시리즈 6권 — 1권부터 규칙"
+    },
+    {
+      "key": "anne of windy poplars|montgomery",
+      "title": "Anne of Windy Poplars",
+      "reason": "편지 형식이라 장 구분 없음 — 85,705어 한 장으로 분할돼 학습 단위 불가(적재 뒤 failed 처리)"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "teen 기준 — 시리즈는 1권부터, 무거운 성인 주제(1984·빅 슬립)는 차점, 장르(가족·유머·추리·SF공포) 고르게"
+}

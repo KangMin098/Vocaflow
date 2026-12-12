@@ -9,20 +9,34 @@
 //   - 저자 사망연도: author_death_year 열(사망연도 드레인 scripts/lcp/death-year --table seed_catalog 가 채운다).
 //   - 번역자: curation_meta.death_year_evidence.translators(드레인 근거) → 없으면 SE 경로 기여자 조각(사망연도 미상).
 //   - 번역 여부: classifyTranslationRights(packages/library-pipeline) — 번역 신호가 있으면 번역자 규칙 적용.
-// 카탈로그 사전 판정의 기준 요청은 가장 엄격한 기본값(KR·US 시장, 상업·변경 이용, BY-SA 불허)이다.
+// 카탈로그 사전 판정의 기준: KR·US 시장, 상업·변경 이용. ⑧(2026-12-05)부터 BY-SA 는 조건부 pass(share_alike),
+// 한국 PD·미국 보호(미상)는 territory=kr_only 로 pass. 본국(curation_meta.origin_country)·PG 갱신 누락 문구
+// (curation_meta.pg_copyright_note)·삽화가(curation_meta.illustrators)를 2축 판정에 넘긴다.
 
+import { nonEnglishHoldReason } from './language'
 import { classifyTranslationRights } from '@vocaflow/library-pipeline/translation-rights'
 import { SOURCE_LICENSE, seTranslators } from '../sourcing/plan'
 import type { AnySeedSource } from '../seed-fetchers/types'
 import type { SourcingRights } from '../sourcing/request'
-import { rightsVerdict } from '../sourcing/rights'
+import { krFreeByDeath, rightsVerdict } from '../sourcing/rights'
 import { sameJson, withMetaKey, type CatalogCurationMeta, type CatalogRights } from './contract'
 
 export const CATALOG_RIGHTS_BASIS: SourcingRights = {
   market: ['KR', 'US'],
   commercial: true,
   derivatives: true,
-  allowShareAlike: false,
+  allowShareAlike: true,
+  allowKrOnly: true,
+}
+
+/** PG 머리말·책 페이지의 「미국 저작권 갱신 없음」 문구 */
+export function isPgNotRenewedNote(note: unknown): boolean {
+  return typeof note === 'string' && /(not|no evidence[^.]{0,80})\s*renewed|renewal[^.]{0,40}not|did not uncover any evidence/i.test(note)
+}
+
+interface IllustratorMeta {
+  name?: string
+  death_year?: number | null
 }
 
 export const DEATH_YEAR_EVIDENCE_KEY = 'death_year_evidence'
@@ -35,6 +49,8 @@ export interface CatalogRightsRow {
   published_year: number | null
   source_url: string | null
   curation_meta: CatalogCurationMeta | null
+  /** 원문 언어 — 'en' 이 아니면 hold(영어 학습 서가 후보 제외) */
+  language?: string | null
 }
 
 interface EvidencePerson {
@@ -81,13 +97,68 @@ export function computeCatalogRights(
   now: Date,
   accessHold: Readonly<Record<string, string>> = SOURCE_ACCESS_HOLD,
 ): CatalogRights {
-  const base = computeLicenseRights(row, now)
+  const base = dedicationRights(row, now) ?? computeLicenseRights(row, now)
+  const licenseEvidence = row.curation_meta?.['license_evidence']
+  const siteOnly = typeof licenseEvidence === 'string' && /사이트 수준만|site-level statement|checked on sample page/i.test(licenseEvidence)
+  // 수확기가 개별 확인 전이라고 표시한 행(만화 권리 이견·표시 형식 미지원·본국 불명 등)
+  const forced = row.curation_meta?.['rights_hold_reason'] ??
+    (['open_newswire', 'backrooms_wiki', 'wanderers_library'].includes(row.source) && row.curation_meta?.['item_license_verified'] !== true
+      ? (row.source === 'open_newswire' ? '발견용 색인 — 원 매체의 항목별 라이선스 확인 전 보류' : '위키 항목별 라이선스·별도 표기 확인 전 보류')
+      : siteOnly ? '사이트·표본 수준 권리 근거만 있음 — 항목별 라이선스 확인 전 보류' : null)
+  if (base.verdict !== 'reject' && typeof forced === 'string' && forced.trim()) {
+    return { ...base, verdict: 'hold', reasons: [...base.reasons, forced] }
+  }
+  // 제휴 매체 전재 글(Global Voices partner_republish) — 사이트 라이선스가 그 글에 미치는지 불확실
+  if (base.verdict === 'pass' && row.curation_meta?.['partner_republish'] === true) {
+    return { ...base, verdict: 'hold', reasons: [...base.reasons, '제휴 매체 전재 글 — 원 매체 라이선스 확인 전 보류'] }
+  }
+  const notEnglish = nonEnglishHoldReason(row.language)
+  if (notEnglish && base.verdict === 'pass') return { ...base, verdict: 'hold', reasons: [...base.reasons, notEnglish] }
   const blocked = accessHold[row.source]
   if (blocked && base.verdict === 'pass') return { ...base, verdict: 'hold', reasons: [...base.reasons, blocked] }
   return base
 }
 
+/**
+ * 저자의 공개 저작권 포기 선언(⑫ Zen Habits 등) — 라이선스 문서가 아니라 비공식 선언이라 법률 확인 표지를 단다.
+ * curation_meta.author_pd_dedication = 선언 근거 URL.
+ */
+function dedicationRights(row: CatalogRightsRow, now: Date): CatalogRights | null {
+  const url = row.curation_meta?.['author_pd_dedication']
+  if (row.source !== 'zen_habits' || row.author !== 'Leo Babauta' || typeof url !== 'string' || !/^https:\/\/zenhabits\.net\/uncopyright\/?$/.test(url)) return null
+  return {
+    us: 'free',
+    kr: 'free',
+    commercial: true,
+    derivatives: true,
+    verdict: 'pass',
+    reasons: ['저자 저작권 포기 선언(비공식) — 법률 확인 필요'],
+    evidence_urls: [...new Set([row.source_url, url].filter((u): u is string => !!u))],
+    author_death_year: row.author_death_year,
+    decided_at: now.toISOString(),
+    kr_status: 'pd',
+    us_status: 'pd',
+    basis: 'author_pd_dedication',
+    territory: 'global',
+    needs_legal_check: true,
+    share_alike: false,
+    takedown_on_request: true,
+  }
+}
+
+const numOrNull = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+
+/** Faded Page 상세 기여자 중 번역자(사망연도 드레인 전 — 미상) → 번역서 판정·번역자 규칙에 쓴다 */
+function fadedPageTranslators(meta: CatalogCurationMeta | null): Array<{ name: string; death_year: number | null }> {
+  const list = meta?.['faded_page_contributors']
+  if (!Array.isArray(list)) return []
+  return list
+    .filter((c): c is { role: string; name: string } => !!c && typeof c === 'object' && /translat/i.test(String(c.role ?? '')) && typeof c.name === 'string')
+    .map((c) => ({ name: c.name, death_year: null }))
+}
+
 function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
+  const meta = row.curation_meta
   const ev = readEvidence(row.curation_meta)
   const evidenceUrls = new Set<string>()
   if (row.source_url) evidenceUrls.add(row.source_url)
@@ -102,16 +173,25 @@ function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
       commercial: null,
       derivatives: null,
       verdict: 'hold',
-      reasons: [`소스(${row.source}) 라이선스가 책마다 다름 — 개별 확인 전 판정 보류`],
+      reasons: [`소스(${row.source}) 항목별 라이선스 없음 — 개별 확인 전 판정 보류`],
       evidence_urls: [...evidenceUrls],
       author_death_year: row.author_death_year,
       decided_at: now.toISOString(),
+      kr_status: 'unknown',
+      us_status: 'unknown',
+      basis: 'none',
+      territory: null,
+      needs_legal_check: false,
+      share_alike: false,
+      takedown_on_request: false,
     }
   }
 
   const rawTranslators = ev?.translators?.length
     ? ev.translators.map((t) => ({ name: t.name ?? 'unknown', death_year: t.death_year ?? null }))
-    : seTranslators({ source: row.source as AnySeedSource, source_id: row.source_id ?? '' })
+    : row.source === 'faded_page'
+      ? fadedPageTranslators(meta)
+      : seTranslators({ source: row.source as AnySeedSource, source_id: row.source_id ?? '' })
   // SE 기여자 조각에 출판사(법인)가 번역자로 잡히는 경우 — 법인 저작물은 「공표 후 70년」이라 사망연도 자리에
   // 공표연도를 쓴다. SE 는 미국에서 1930년 이전 공표된 판만 싣으므로 공표연도가 없으면 1930(상한)을 쓴다.
   const pubBound = row.published_year ?? (row.source === 'standard_ebooks' ? 1930 : null)
@@ -136,11 +216,15 @@ function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
       author: row.author ? { name: row.author, deathYear: row.author_death_year } : null,
       translated,
       translators: translators.map((t) => ({ name: t.name, deathYear: t.death_year })),
-      publishedYear: row.published_year,
+      publishedYear: row.published_year ?? numOrNull(meta?.['first_published_year']) ?? (row.source === 'standard_ebooks' ? 1930 : null),
+      originCountry: typeof meta?.['origin_country'] === 'string' ? (meta['origin_country'] as string) : null,
+      usNotRenewed: isPgNotRenewedNote(meta?.['pg_copyright_note']) || meta?.['us_not_renewed'] === true,
     },
     CATALOG_RIGHTS_BASIS,
     now,
   )
+  const illustrators = Array.isArray(meta?.['illustrators']) ? (meta['illustrators'] as IllustratorMeta[]) : []
+  const illustrationsExcluded = illustrators.some((p) => krFreeByDeath(p?.death_year ?? null, now) !== 'free')
   const known = translators.filter((t) => t.death_year != null)
   const out: CatalogRights = {
     us: v.us,
@@ -152,7 +236,15 @@ function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
     evidence_urls: [...evidenceUrls],
     author_death_year: row.author_death_year,
     decided_at: now.toISOString(),
+    kr_status: v.kr_status,
+    us_status: v.us_status,
+    basis: v.basis,
+    territory: v.territory,
+    needs_legal_check: v.needs_legal_check,
+    share_alike: v.share_alike,
+    takedown_on_request: v.takedown_on_request,
   }
+  if (illustrationsExcluded) out.illustrations_excluded = true
   if (translated) {
     out.translator_death_year =
       translators.length > 0 && known.length === translators.length ? Math.max(...known.map((t) => t.death_year as number)) : null

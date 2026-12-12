@@ -13,6 +13,9 @@
 
 import { describe, expect, it } from 'vitest'
 
+import { brandById, type SchoolLevel } from './brand-catalog'
+import { MARKET_SURVEY_TOTAL, marketSurvey } from './market-survey'
+import { audienceLabel, audienceOf, LEVEL_SCALE, LEVEL_SCALE_MAX, LEVEL_SCALE_MIN } from './level-scale'
 import { SERIES_BRAND, SERIES_SPINE, SERIES_TYPE_LABEL_KO } from './series'
 import {
   MARKET_SERIES_TOTAL,
@@ -45,13 +48,44 @@ describe('시리즈 목록', () => {
 })
 
 describe('계단이 정본 눈금을 벗어나지 않는다', () => {
-  it('모든 단이 `series.ts` 의 학령·레벨과 같다', () => {
+  // 눈금 정본은 `vocaflow_levels` V1~V8(`level-scale.ts`)이다 — 2026-12-05 V8 단을 열었다.
+  // 눈금이 둘이 되지 않게 하는 뜻은 그대로: 옛 시리즈는 `SERIES_SPINE` 과, 새 시리즈는
+  // 정본 눈금의 대상 표기와 글자 그대로 같아야 한다.
+  it('모든 단이 정본 눈금(vocaflow_levels V1~V8)과 같다', () => {
     for (const s of SERIES_CATALOG) {
       for (const r of s.rungs) {
-        const base = SERIES_SPINE.find((b) => b.step === r.step)
-        expect(base, `${s.brand} ${r.step}단이 정본에 없다`).toBeTruthy()
-        expect(r.schoolBand, `${s.brand} ${r.step}단 학령이 정본과 다르다`).toBe(base!.schoolBand)
-        expect(r.vLevels, `${s.brand} ${r.step}단 레벨이 정본과 다르다`).toEqual(base!.vLevels)
+        for (const v of r.vLevels) {
+          expect(v >= LEVEL_SCALE_MIN && v <= LEVEL_SCALE_MAX, `${s.brand} ${r.step}권 V${v} 가 눈금 밖`).toBe(true)
+        }
+        if (r.audience) {
+          expect(r.vLevels.length, `${r.volumeTitle} — 새 권은 V 한 단이다`).toBe(1)
+          expect(r.audience, `${r.volumeTitle} 대상이 정본과 다르다`).toEqual(audienceOf(r.vLevels[0]!))
+          expect(r.schoolBand, `${r.volumeTitle} 이 옛 학령 라벨을 쓴다`).toBe(audienceLabel(r.audience))
+        } else {
+          const base = SERIES_SPINE.find((b) => b.step === r.step)
+          expect(base, `${s.brand} ${r.step}단이 정본에 없다`).toBeTruthy()
+          expect(r.schoolBand, `${s.brand} ${r.step}단 학령이 정본과 다르다`).toBe(base!.schoolBand)
+          expect(r.vLevels, `${s.brand} ${r.step}단 레벨이 정본과 다르다`).toEqual(base!.vLevels)
+        }
+      }
+    }
+  })
+
+  // 조판 기록은 (series, band=V) 로 덮어쓴다 — 한 시리즈에 같은 V 의 권이 둘이면 기록이 겹친다.
+  it('한 시리즈 안에서 V 가 겹치지 않는다 — 조판 기록 키 (series, V)', () => {
+    for (const s of SERIES_CATALOG) {
+      const vs = s.rungs.flatMap((r) => r.vLevels)
+      expect(new Set(vs).size, `${s.brand} 에 같은 V 의 권이 둘 있다`).toBe(vs.length)
+    }
+  })
+
+  it('브랜드 포트폴리오 시리즈는 옛 학령 라벨을 학습자에게 내지 않는다', () => {
+    const old = new Set(LEVEL_SCALE.map((x) => x.koreanSchool))
+    for (const s of SERIES_CATALOG.filter((x) => x.brandId !== 'vocaflow')) {
+      for (const r of s.rungs) {
+        expect(r.audience, `${r.volumeTitle} 에 대상 표기가 없다`).toBeTruthy()
+        expect(old.has(r.schoolBand), `${r.volumeTitle}`).toBe(false)
+        expect(r.volumeTitle).toBe(`${s.brand} ${r.step}`)
       }
     }
   })
@@ -120,17 +154,47 @@ describe('찍은 것과 정의한 것을 가른다', () => {
     }
   })
 
-  it('정의한 시리즈는 시장보다 적다 — 분모가 뒤집히면 코퍼스를 다시 재야 한다', () => {
+  it('정의한 시리즈는 시장(조사 분모)보다 적다 — 분모가 뒤집히면 시장을 다시 재야 한다', () => {
     const n = seriesDefined()
     // ⚠️ 이 부등식이 이 파일의 존재 이유다. 여기가 뒤집히면(우리가 시장보다 많아지면)
-    //   분모를 다시 재야 한다 — 코퍼스가 낡은 것이지 우리가 이긴 것이 아닐 수 있다.
+    //   분모를 다시 재야 한다 — 조사가 낡은 것이지 우리가 이긴 것이 아닐 수 있다.
+    //   분모는 조사 분모(README 2026-12-05)이고, 코퍼스 실측 22 는 `corpus` 로 따로 실린다.
     expect(n.defined).toBeLessThanOrEqual(n.market)
-    expect(n.market).toBe(MARKET_SERIES_TOTAL)
+    expect(n.market).toBe(MARKET_SURVEY_TOTAL)
+    expect(n.source).toBe('survey')
+    expect(n.corpus).toBe(MARKET_SERIES_TOTAL)
   })
 
-  it('시장 시리즈 수의 합이 총수를 넘지 않는다 — 분모를 부풀리지 않는다', () => {
-    const claimed = SERIES_CATALOG.reduce((n, s) => n + s.marketSeries, 0)
-    expect(claimed).toBeLessThanOrEqual(MARKET_SERIES_TOTAL)
+  it('marketSeries 합이 총수를 넘지 않는다 — (칸, 학교급)마다 한 번만 세고, 못 잰(null) 칸은 합에서 뺀다', () => {
+    // 같은 칸의 두 시리즈가 분모를 두 번 쓰면 부풀린다 — 칸마다 한 번만 센다.
+    // 전 학령(기존 세 시리즈)은 코퍼스 실측 22 를, 학교급 브랜드는 조사 분모를 분모로 쓴다.
+    const cells = new Map<string, { value: number; corpus: boolean }>()
+    for (const s of SERIES_CATALOG) {
+      if (s.marketSeries == null) continue
+      const level = brandById(s.brandId).schoolLevel
+      const key = `${s.kind}|${level}`
+      const prev = cells.get(key)
+      if (prev) {
+        // 같은 칸이면 같은 분모를 가리켜야 한다 — 다르면 어느 쪽이 참인지 모른다.
+        expect(s.marketSeries, `${s.id} 의 칸 ${key} 분모가 이웃과 다르다`).toBe(prev.value)
+        continue
+      }
+      cells.set(key, { value: s.marketSeries, corpus: level === '전 학령' })
+    }
+    let corpus = 0
+    let survey = 0
+    for (const [key, c] of cells) {
+      if (c.corpus) corpus += c.value
+      else {
+        survey += c.value
+        const [kind, level] = key.split('|') as [string, SchoolLevel]
+        const cap = marketSurvey(kind, level)
+        expect(cap, `${key} 은 조사가 못 잰 칸인데 수가 적혔다`).not.toBeNull()
+        expect(c.value, `${key}`).toBeLessThanOrEqual(cap ?? 0)
+      }
+    }
+    expect(corpus).toBeLessThanOrEqual(MARKET_SERIES_TOTAL)
+    expect(survey).toBeLessThanOrEqual(MARKET_SURVEY_TOTAL)
   })
 
   it('내신은 시리즈로 세우지 않고 이유를 남긴다 — 재고가 있다고 상품이 되지 않는다', () => {

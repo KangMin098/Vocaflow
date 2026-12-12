@@ -50,6 +50,11 @@ export const OPS_HELP: HelpRegistry = {
       ],
       fields: [
         {
+          label: '맨 위 12칸 준비 상태 띠',
+          detail:
+            'curriculum_supply() 실측으로 계산한 칸별 준비 상태(열림·부분 열림·준비 중)와 문턱 대비 가장 모자란 칸 3개. 문턱은 curriculum_rungs.readiness_thresholds, 키가 없으면 도서 10·글 30·단어장 5. RPC 를 못 읽으면 「집계 준비 중」이고 0 으로 보이지 않는다. 칸을 누르면 커리큘럼 공급 지도로 간다.',
+        },
+        {
           label: 'KPI 4개가 합산하는 것',
           detail:
             '공개 = 도서+글+CCP 만화+PD 만화의 published. 검수 대기 = 도서/글 ready + PD 만화 review. 실패 = 도서·글·PD·드레인 작업·VCB 큐의 failed 합. 오늘 학습자 = daily_activity 의 KST 오늘 행 수.',
@@ -157,6 +162,16 @@ export const OPS_HELP: HelpRegistry = {
           detail: 'verified=false 뿐 아니라 NULL(검증 여부 미기록)도 함께 잡는다.',
         },
         {
+          label: '시험 출현 열·필터',
+          detail:
+            'dictionary_exam_frequency(기출 지문 토큰을 사전 표제어로 환원한 출현 수)의 학년 합계. 열에는 전체와 학평·모평·수능 구분이 보이고, 「?」는 집계를 못 읽은 것이지 0이 아니다. 필터는 있음·없음·학평·모평·수능 중 하나이며 사전 행을 빈도순으로 훑으며 모으므로, 이 필터를 걸면 상단 words 수가 「N+」(지금까지 찾은 수)로 보일 수 있고 뒤쪽 쪽은 느리다.',
+        },
+        {
+          label: '어린이 적합(kid_safe)·그림·음성 열·필터',
+          detail:
+            'kid_safe 는 예 · 아니오 · 미판정(NULL)이다 — 판정 전 단어는 아니오가 아니라 미판정으로 보인다. 그림은 image_url, 음성은 audio_url · audio_url_uk · audio_url_us 중 하나라도 있으면 「있음」이다. 필터는 주소(kidsafe · picture · audio · exam)에 남아 복사해 넘길 수 있다.',
+        },
+        {
           label: 'sanity 열',
           detail:
             '행마다 자동 정합 검사 결과. critical = meaning_ko 빈칸. warning = v_level NULL · CEFR↔V-Level 충돌(A1/A2인데 V5 이상, C1/C2인데 V4 이하) · freq_rank 1000위 안인데 list_tags 빈칸. info = 재분류 흔적(V?→V?) · cefr_confidence NULL · freq_rank NULL(NGSL 31K 밖).',
@@ -168,6 +183,7 @@ export const OPS_HELP: HelpRegistry = {
         },
       ],
       cautions: [
+        '시험 출현 필터를 읽지 못하면 필터 없이 목록이 보이고 위에 안내 문구가 뜬다 — 필터가 적용된 것으로 착각하지 마라. 필터용 집계는 서버에서 5분간 재사용하므로 기출 재계산 직후에는 옛 값이 보일 수 있다.',
         '읽기 전용이다. 뜻·레벨·검증 플래그를 여기서 고칠 수 없다 — 교정은 VCB·VRL 파이프라인이나 scripts/dict-* 로 한다.',
         '조회가 실패해도 오류 없이 "조건에 맞는 단어 없음" 으로만 보인다. 필터를 다 풀었는데 0건이면 검색 실패를 의심하고 새로고침해라.',
         'POS · Source 드롭다운 후보는 dict_categorical_distributions RPC 로 채운다. 이 RPC 가 실패하면 두 드롭다운이 "(전체)" 하나만 남는데, 역시 조용히 그렇게 된다.',
@@ -324,32 +340,86 @@ export const OPS_HELP: HelpRegistry = {
   // /admin/library — 콘텐츠 관리
   // ───────────────────────────────────────────────────────────
   users: {
-    title: '사용자 관리',
+    title: '학습자·보호자 — 계정 목록',
     screen: {
-      summary: '가입자 목록 — 플랜 · 상태 · 연속 학습일을 한 표에서 훑는 화면.',
+      summary: '가입 계정을 구간·학년·칸·목적·진단 여부와 함께 훑는 조회 전용 목록. 구간 칩과 검색으로 좁힌다.',
       fields: [
         {
+          label: '구간 칩(전체·미취학·초등·중등·고등·일반)',
+          detail:
+            '주소의 ?band= 로 걸린다. 학습자가 입장 때 고른 구간(audience_band)만 본다 — 아직 입장하지 않은 계정은 «미입장» 이라 특정 구간 칩에는 나오지 않고 «전체» 에서만 보인다.',
+        },
+        {
           label: '검색',
+          detail: '이메일 일부 또는 닉네임 일부(2자 이상). 구간 칩과 함께 걸린다. 이메일은 가입 인증 계정(auth) 쪽 값이다.',
+        },
+        {
+          label: '칸',
+          detail: '현재 V-Level(V0~V11). 값이 없으면 —. 진단을 안 했어도 기본값이 들어 있을 수 있어 «진단» 열을 같이 본다.',
+        },
+        {
+          label: '진단',
+          detail: '진단 시각이 있거나 칸이 0 보다 크면 «진단함». 그 밖은 «미진단» — 칸이 자동 배정된 값인지 실제 진단인지는 이 열만으로 가르지 못한다.',
+        },
+        {
+          label: '구분(내부 · 합성 추정 · 검증 외부 · 미분류)',
           detail:
-            '이름 · 이메일 · 내부 ID 를 함께 훑는다. 표에 ID 열은 없지만 ID 로도 걸린다.',
+            '지표와 같은 판정(account-classification)을 쓴다. 운영 역할·서버 설정 목록은 «내부», 목록에 없는데 예약·자사 도메인이면 «합성 추정»(힌트일 뿐 확정이 아니다), 사람이 확인한 외부 목록은 «검증 외부».',
         },
         {
-          label: '연속',
-          detail: '연속 학습일(streak). 끊긴 계정은 — 로 표시된다.',
-        },
-        {
-          label: '제재 칩',
-          detail:
-            'status=suspended 만 모은다. "비활성"(한동안 안 들어온 계정)은 별개 상태라 이 칩에 걸리지 않는다.',
-        },
-        {
-          label: '초대 · 행 우측 ⋯',
-          detail: '핸들러가 없다 — 눌러도 모달이나 메뉴가 열리지 않는다.',
+          label: '구독·제재 KPI',
+          detail: '집계할 테이블이 없어 값 대신 — 로 둔다. 0 이 아니다.',
         },
       ],
       cautions: [
-        'KPI 4개와 7명 목록은 코드 상수다(users/page.tsx 의 KPIS · USERS). "총 사용자 1,247"과 표의 7명이 다른 이유이고, 제재·플랜 변경 같은 실제 조치는 이 화면에서 할 수 없다.',
+        '조회 전용이다 — 제재·플랜 변경·초대 같은 조치는 이 화면에 없다.',
+        '열람은 audit_logs 에 남는다(view.user_list — 구간·검색 유무·쪽만, 이메일은 안 남긴다). 개인 정보가 들어 있으니 화면 캡처를 공유하지 않는다.',
+        '조회가 실패하면 0명이 아니라 «읽지 못했습니다» 로 보인다.',
       ],
+      seeAlso: [
+        { label: '보호자 연결', href: '/admin/users/guardians' },
+        { label: '동의 기록', href: '/admin/users/consents' },
+        { label: '학급', href: '/admin/users/classes' },
+      ],
+    },
+  },
+  'users-guardians': {
+    title: '보호자 연결',
+    screen: {
+      summary: '보호자 계정과 자녀 계정의 연결(guardian_links)을 최신순으로 보는 조회 전용 표.',
+      fields: [
+        { label: '상태', detail: '확인 대기 · 확인됨 · 해제됨. «확인됨» 은 확인 절차를 거친 연결만이며 확인 시각이 함께 있다.' },
+        { label: '보호자·자녀', detail: '닉네임과 계정 ID 앞 8자. 전체 ID·이메일은 올리지 않는다.' },
+      ],
+      cautions: [
+        '보호자 가입 흐름이 아직 열리지 않아 비어 있을 수 있다 — 비어 있는 것과 조회 실패는 문구가 다르다.',
+        '열람은 audit_logs 에 남는다(view.guardians).',
+      ],
+      seeAlso: [{ label: '계정 목록', href: '/admin/users' }],
+    },
+  },
+  'users-consents': {
+    title: '동의 기록',
+    screen: {
+      summary: '계정별 동의 항목·버전과 철회 시각(user_consents)을 최신순으로 보는 조회 전용 표.',
+      fields: [
+        { label: '동의한 사람', detail: '만 14세 미만은 보호자가 대신 동의하므로 계정과 다를 수 있다.' },
+        { label: '철회 시각', detail: '비어 있으면 «유지 중». 철회돼도 행은 지워지지 않고 이력으로 남는다.' },
+      ],
+      cautions: ['동의 화면이 아직 열리지 않아 비어 있을 수 있다.', '열람은 audit_logs 에 남는다(view.consents).'],
+      seeAlso: [{ label: '계정 목록', href: '/admin/users' }],
+    },
+  },
+  'users-classes': {
+    title: '학급',
+    screen: {
+      summary: '교사가 만든 학급(classes)과 구성원 수(class_members)를 보는 조회 전용 표.',
+      fields: [
+        { label: '구성원 수', detail: '학급에 가입한 계정 수. 교사 본인이 구성원 행에 있으면 포함된다.' },
+        { label: '초대 코드', detail: '화면에 올리지 않는다 — 코드를 아는 사람은 누구나 가입할 수 있다.' },
+      ],
+      cautions: ['학급 과제·진도는 이 화면에 없다.'],
+      seeAlso: [{ label: '계정 목록', href: '/admin/users' }],
     },
   },
 

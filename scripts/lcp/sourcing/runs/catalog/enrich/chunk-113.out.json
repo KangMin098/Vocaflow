@@ -1,0 +1,670 @@
+{
+ "items": [
+  {
+   "id": "6cb135d9-c56b-4d5a-9131-0e36fe3d15be",
+   "appeal": "내 사업은 무엇을 위해 존재하는가. 비전·사명을 다듬고 창업 이야기를 들려주는 법을 다루는 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ce3eac4-0c97-4f65-bdcc-7c6539d8a689",
+   "appeal": "거절 편지만 받던 몽고메리가 『빨간 머리 앤』으로 성공하기까지, 펜팔 친구에게 보낸 편지들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6cf3cf00-f110-4504-85cd-1bdff4739687",
+   "appeal": "건강은 개인의 문제일까 사회의 문제일까. 건강과 의료를 사회학으로 보는 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6cf6d9c2-87f8-4fdf-96f1-3559b849af8d",
+   "appeal": "자기가 읽히는 모든 이야기에 끼어드는 캐릭터. 지금 이 글 속에도 있을지 모르는 SCP-423.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6d3b6760-5568-41fa-922c-33fea1563457",
+   "appeal": "안데스 깊은 골짜기에서 황금을 찾던 사내들이 거대한 얼굴이 새겨진 심연을 발견한다. 메리트의 잃어버린 세계 판타지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6d61c57b-8e15-4abb-a064-213543ea93d2",
+   "appeal": "라이언 고슬링이 새 스타워즈 영화에 캐스팅됐다. 도쿄 행사에서 발표된 소식을 다룬 기사.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "6d61fd26-681a-469a-9412-6e13b0a49d36",
+   "appeal": "죽음이 끝나 버린 세상, 아무도 죽지 않는다면? SCP 세계관의 종말 액션 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "6d74b182-526d-47c9-aa94-81d0eb194605",
+   "appeal": "젊은 기사가 1차 십자군에 나서 예루살렘 성채에 이른다. 신앙과 전쟁의 실상을 그린 역사소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "6d7721cc-af69-4063-81ca-78f234558a8a",
+   "appeal": "부유한 런던 가족의 하루를 침대 위 아침 식사부터 따라간다. 1930년대 중산층의 일상과 속내.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6d7aac89-b130-40da-8ed8-ff0b74cd4087",
+   "appeal": "고양이를 모으는 아이의 '컬렉션'을 재단이 관리한다. 귀엽고 엉뚱한 농담 SCP.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "6da9f555-01ca-4217-9685-cd54ad346341",
+   "appeal": "두 번 과부가 된 여인과 유부남의 사랑. 뉴펀들랜드를 배경으로 사랑과 도리가 맞선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6dc0c6a2-4c2c-4224-b14f-8cc1a55c8eb6",
+   "appeal": "동물의 말을 배운 의사 둘리틀이 앵무새 폴리네시아와 함께 아프리카 원숭이들을 치료하러 떠난다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: The Story of Doctor Dolittle",
+     "url": "https://en.wikipedia.org/wiki/The_Story_of_Doctor_Dolittle"
+    }
+   ]
+  },
+  {
+   "id": "6dced6f5-2e46-4a80-aaea-288173869dc5",
+   "appeal": "쿠웨이트와 바레인에서 국적을 빼앗긴 사람들. 학교도 병원도 막힌 무국적자의 삶을 전한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6dd57ef5-a47b-415d-8cfb-9adce59ed709",
+   "appeal": "검은 강 너머 원시림, 개척지 요새를 노리는 픽트족. 코난이 숲속 전쟁에 뛰어든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: Beyond the Black River",
+     "url": "https://en.wikipedia.org/wiki/Beyond_the_Black_River"
+    }
+   ]
+  },
+  {
+   "id": "6de9907b-a8ba-4e34-bb62-e4642d6a9cbf",
+   "appeal": "부잣집 아들과 약혼 직전인 수제트가 그의 가족을 만나러 간다. 거기서 옛날로 가는 길이 열린다. 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "6dfb2c6b-3cc1-4a81-8b88-978f56f091c8",
+   "appeal": "숲은 언제, 어디서 사라졌고 지금은 어떤가. 장기적인 삼림 손실을 데이터로 본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e1dee84-5521-4b24-905c-c9ff95dad660",
+   "appeal": "세상의 마지막 밤이 오늘이라면? 루이스가 악과 종말, 기도를 재치 있게 논한 에세이 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e221527-9bc5-42ba-abac-c2924c9c29e5",
+   "appeal": "죽어서 묻힌 인도 마술사 란지트 싱. 그런데 정말 죽은 걸까? 초자연적 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "6e29bbf7-ef6d-4de2-b64f-ea5e5d231491",
+   "appeal": "청년 존이 먼 섬을 찾아 떠나며 철학과 신앙의 갈래길을 지난다. 『천로역정』을 비튼 루이스의 첫 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "6e2a70ba-a4d1-4a32-8dcb-5d5e4916bf6a",
+   "appeal": "페이머스 파이브의 짧은 이야기 모음. 조지의 머리 길이부터 착한 개 티미까지, 짧게 끊어 읽는 모험.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6e41d8fa-cddd-4f8e-98ae-023f1ca32daa",
+   "appeal": "헝가리는 거리에서 투표함으로 갔다. 세르비아는 그 교훈에서 무엇을 배울 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e44fd3c-e498-4e81-8c2e-b967ad50520f",
+   "appeal": "인권 칭찬을 받은 며칠 뒤 반성소수자법을 통과시킨 가나. 이길 수 있던 싸움에서 지고 있는 운동을 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e56cb92-16ea-448b-8b52-ff628fdea3b4",
+   "appeal": "영국 리얼리티 쇼 「빅 브라더」 우승자 나디아 알마다를 쉬운 영어로 소개.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e59eed6-1e9e-4e4e-944e-e0750e26a65f",
+   "appeal": "소련 첩보 기관 스메르시가 본드를 함정에 빠뜨리려 미녀와 암호기를 미끼로 던진다. 오리엔트 특급의 결투.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: From Russia, with Love (novel)",
+     "url": "https://en.wikipedia.org/wiki/From_Russia,_with_Love_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "6e65e386-86bc-4bd8-b695-a58ffab942f8",
+   "appeal": "라디오파부터 감마선까지, 빛은 하나의 스펙트럼이다. 전자기파를 다루는 물리 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e702b88-5a4e-409d-9b79-911ea1394640",
+   "appeal": "1926년 출간 당시 논란이 된 소설. 결혼과 여성의 자유를 묶는 '족쇄'를 정면으로 다룬다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e949de6-ca80-467d-a350-1d9493a3706f",
+   "appeal": "사이가 틀어진 거미와 요원 트라우스. SCP-3966의 기묘한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e99e8d3-5c35-4b5e-aa68-fc56eae4c792",
+   "appeal": "카메룬 청년들에게 온라인 인지도는 돈이 된다. 공부와 알바, SNS를 함께 굴리는 삶.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ea6ddd4-9717-4003-b4e2-d8a97852bbbe",
+   "appeal": "권력과 권위는 어떻게 다를까. 정부 형태와 정치를 다루는 사회학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6eaef783-420e-4330-a451-bdeae05d1587",
+   "appeal": "DNA는 어떻게 복제되고 단백질이 되는가. 분자생물학의 핵심을 다루는 교과서 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "6eb9bf24-ce93-4eb5-8804-795a2a564717",
+   "appeal": "모델이자 배우 에밀리 라타이코프스키를 쉬운 영어로 소개하는 인물 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ed12e17-0a92-4e29-a6e7-fdb84d72b6b6",
+   "appeal": "홍역은 한때 해마다 수백만 명을 죽였다. 백신이 그 숫자를 어떻게 바꿨는지 데이터로 본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ee0eb4b-1b7b-4d92-9dba-e98286f6b7b7",
+   "appeal": "학교에서 놀림받던 부랴트 소녀가 패션 디자이너가 되어 삶을 다시 꿰맸다. 러시아 소수민족 디자이너 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6eea334c-4818-4d29-b693-cc11baea6d4f",
+   "appeal": "플로리다 학생들이 우주정거장의 NASA 우주비행사에게 직접 질문한다. 교신 행사 안내.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "6eee6a3e-4bc3-4f92-b319-e00a073c9ceb",
+   "appeal": "거의 돈 안 들이고 씨앗 심을 화분을 만드는 법. 집에 있는 것으로 텃밭을 시작한다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ef024d8-c66f-4490-83fb-b1c9097c71e9",
+   "appeal": "팔레스타인 사람들은 디지털 결제와 온라인 경제에서 체계적으로 배제된다. 새 보고서가 밝힌 실태.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ef72923-7e1b-45f3-aacc-b4b8a5d2a134",
+   "appeal": "'dialed in'은 무슨 뜻일까. 일상 표현의 유래와 쓰임을 배우는 어휘 이야기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f2c00c3-940c-43ef-864d-b161a0b5bb34",
+   "appeal": "19세기 중반 인도, 귀족의 사생아로 집시 사이에서 자란 기병 장교 로물루스의 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6f3cecf7-1863-45e8-b904-a533ebbadcb5",
+   "appeal": "극빈곤 감소가 멈추는 걸까. 지난 30년 진전이 끝날 수 있다는 경고를 데이터로 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f684cca-56c7-4791-b0bd-72830ea0e86e",
+   "appeal": "유럽 사교계와 노바스코샤를 오가는 국제 음모. 1903년의 사교계 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6f68a0da-1ba0-4544-8df4-ecd19750ee50",
+   "appeal": "집 뒤 큰 나무 아래에서 혼자 노래를 듣는 템비. 그 나무는 정말 노래할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f6fac36-d0fa-4da5-81d2-87f3a72bdcd0",
+   "appeal": "캐롤라인이 그린 초상, 그리고 그 뒤에 숨은 사랑. 실비아 톰프슨의 로맨스로 내용 정보는 많지 않다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f72ec64-2041-4595-8aa0-5db348e67838",
+   "appeal": "우리 가족 중 누가 키가 크고 누가 작을까? 크다·작다를 비교하며 익히는 첫 단계 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f7ffe0b-1c93-4215-a0d9-1dba8b32ffc0",
+   "appeal": "캐나다 황야에서 모피 농장을 일구는 잭먼 가족 이야기. 은여우를 기르는 삶의 고생과 기쁨.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f964f43-75f9-4148-a9bf-9820cad239f9",
+   "appeal": "성과 왕과 기사들, 그리고 마법이 저물어 가는 시대. 『둘리틀』 작가 로프팅의 중세 동화.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6faa87f1-c2a6-472a-8367-b05fd91b480b",
+   "appeal": "과학을 좋아하는 소년 닐이 후견인을 찾아가 모피 사업의 동업자가 된다. 북쪽 숲의 성장 모험.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "6fbd0c1f-aaae-474e-bd6a-511d943634d1",
+   "appeal": "오바마 부부를 유인원으로 묘사한 영상이 트럼프 계정에 올라왔다 지워졌다. 백악관 게시물 논란 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "6fbdbffb-47f0-41ed-ab47-9b50b3c21f4a",
+   "appeal": "영국 식민지들은 어떻게 생겨났고 어떻게 다스려졌을까. 1903년의 식민 통치사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "6fd2bc2a-2bfb-45d6-aee7-d0831b5d485d",
+   "appeal": "정부는 세금으로 무엇을 할까. 나라별 정부 지출을 데이터로 비교한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6fe5725a-9a22-4d82-91f7-7245e4d502da",
+   "appeal": "하디 형제가 과테말라로 가서 국보를 훔치려는 음모를 막는다. 잿더미 속 단서를 따라가는 추리.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.5,
+    "adult": 0.1
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6feb4808-6f21-4ccf-b876-7226c4d29a9a",
+   "appeal": "콘티넨털 탐정이 한 시간 안에 사건을 해결한다. 해밋 초기의 거칠고 빠른 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6ff88a14-632d-4f37-b65e-6326ac8dacd4",
+   "appeal": "세계 빈곤 감소는 역사적 성취다. 하지만 빈곤 종식의 역사는 이제 막 시작됐을 뿐이다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "70124254-515f-496c-8135-881b2197746d",
+   "appeal": "장로교 목사이자 텍사스 정치인 제임스 탈라리코를 쉬운 영어로 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "70178ff9-a933-4539-ac01-4408439fca4b",
+   "appeal": "온타리오 작은 마을에서 자란 두 형제의 이야기. 그리 멀지 않은 과거를 되돌아본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "701b6c84-be7b-4b1b-aae3-69f7e59d8bb6",
+   "appeal": "킹 박사는 재단에서 늘 이유 없이 죽는다. 그리고 다시 나타난다. 부조리 코미디 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7026f4cd-26c1-4ce7-a202-151caa47fa83",
+   "appeal": "휴스턴 존슨 우주센터 65년. 아폴로부터 오늘까지 유인 우주비행의 역사를 돌아본다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "703064c5-b1b7-4833-82dd-a53a12a2069f",
+   "appeal": "설명이 둘이라면 더 단순한 쪽이 맞을 가능성이 크다. 오컴의 면도날을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "70453c7f-10d7-4690-a83d-6927372f73ff",
+   "appeal": "재단 이야기 속 드물게 따뜻한 일상물. 카포네라는 이름의 존재와의 하루.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "70538f72-9cf4-4184-a6b9-a7648aa03dfc",
+   "appeal": "베네수엘라 퀴어 공동체를 3년간 사진으로 기록한 작가 산티아고 멘데스 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "705cf282-d22b-4967-947e-ac0ac123b0e1",
+   "appeal": "호흡기 건강에 영양은 어떤 역할을 할까. 폐 질환과 영양을 다루는 간호 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  }
+ ]
+}

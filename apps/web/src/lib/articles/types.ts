@@ -40,6 +40,8 @@ export interface ArticleAdminRow {
   audio_url: string | null
   /** P4 — 검수 게이트 V-Level 산정 + iplus 뱃지 산출원 */
   article_v_level: number | null
+  /** 낱말 95%를 아는 칸 — article_v_level 과 나란히 본다(학습자에게는 이 값만 보인다) */
+  readable_from_v?: number | null
   copyright_safe_in_kr: boolean
   published_at: string | null
   llm_cost_usd: string | null

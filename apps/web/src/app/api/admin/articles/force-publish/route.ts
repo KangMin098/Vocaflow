@@ -19,6 +19,7 @@ import { createClient } from '@supabase/supabase-js'
 import { ensureArticleVocab } from '@vocaflow/library-pipeline'
 
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
+import { ageBandPublishBlock } from '@/lib/library/age-band-gate'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -57,7 +58,7 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const { data: art, error: fetchErr } = await client
     .from('library_articles')
-    .select('id, copyright_safe_in_kr, status, source, audio_url')
+    .select('id, copyright_safe_in_kr, status, source, audio_url, age_band')
     .eq('id', body.article_id)
     .maybeSingle()
 
@@ -76,6 +77,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     status: string
     source: string
     audio_url: string | null
+    age_band: string | null
   }
   if (!a.copyright_safe_in_kr) {
     return NextResponse.json(
@@ -94,6 +96,9 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (a.status === 'published') {
     return NextResponse.json({ ok: true, already_published: true })
   }
+  // 「연령대 없으면 발행 불가」 — 설정값(기본 꺼짐) lib/library/age-band-gate.ts
+  const ageBlock = ageBandPublishBlock(a.age_band)
+  if (ageBlock) return NextResponse.json(ageBlock, { status: 400 })
 
   // 어휘 행이 없으면 발행 전에 본문에서 다시 만든다(docs/reports/lav-retention-2026-09-24.md).
   //   없는 채로 발행하면 트리거 안의 품질 게이트 「추출 비어있음」이 막고, 메시지는

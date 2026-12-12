@@ -1,0 +1,632 @@
+{
+ "items": [
+  {
+   "id": "b678da34-7921-4f00-93ae-774f3f1a874b",
+   "appeal": "몸이 아닌 마음 때문에 다리를 쓰지 못하게 된 어맨더 — 그녀를 다시 일으키는 건 무엇일까.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6874aee-857b-470b-94ab-a597cd4613a0",
+   "appeal": "권력은 언제 정당해지는가 — 오늘날 정부 체제와 권위를 비교하는 정치학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b693f384-8fb7-4cf4-bb87-da6bfe8130f8",
+   "appeal": "실존 살인자를 다룬 넷플릭스 범죄 드라마 『몬스터』 시리즈 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b6985c9e-8406-44e3-b805-d8daf93d0704",
+   "appeal": "오키나와의 미군 기지가 류큐 원주민의 권리 주장을 가로막는다 — 자결권을 둘러싼 싸움.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6a974ad-f0bb-4c58-8473-116ea1d81cb6",
+   "appeal": "알래스카 골드러시에 뛰어든 젊은 틸 카터의 모험.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b6ae24aa-5b6a-47f4-8d06-776fb7f6321f",
+   "appeal": "영화를 보며 뜨개질하는 상영회가 유럽과 미국에서 인기 — 왜 사람들은 함께 뜰까.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6b78925-8992-4a55-bf50-380224037f74",
+   "appeal": "SCP-001 농담판 — 어느 모임의 기록이 불과 전염을 둘러싼 우스운 해명이 된다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6c020a4-2f5e-4817-b30c-e5d15c5b9617",
+   "appeal": "기억할 수 없는 것과 싸우는 부서 — qntm의 반(反)밈 연작으로 들어가는 입문 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b6c505f7-17bd-4cea-b0cc-604136ce9c1f",
+   "appeal": "쓰레기를 줍는 사람들에게 존엄을 — 라틴아메리카의 포용적 재활용 프로젝트들.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6e9a110-a192-4003-822d-7e6e0c3b3864",
+   "appeal": "글을 부분으로 쪼개 보면 설득의 장치가 보인다 — 수사적 분석 쓰기 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6ece428-d39d-457b-bb19-bd524008a5d5",
+   "appeal": "루이 15세 궁정의 광대 — 웃음 뒤에 숨은 음모를 그린 역사 모험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6eef5aa-9020-420f-9fec-d2ca08e053c3",
+   "appeal": "창업에 필요한 자원은 무엇이고 외부 환경을 어떻게 분석할까 — PEST 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6fc8989-2dd9-4151-a49a-945bcfdeec24",
+   "appeal": "고고학과 커뮤니케이션은 어떻게 얽혀 있을까 — 경제사학자 이니스의 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b70cd8d1-e382-4794-a00f-04394fbd2765",
+   "appeal": "진저스냅 쿠키를 굽다 벌어지는 일 — 몽고메리의 소박한 단편.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.35,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7103a62-7df1-483f-9de1-7f48226e5a06",
+   "appeal": "플라잉 익스프레스 열차에 숨은 스파이 조직 — 하디 보이즈 20권.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b71d1fe0-2500-4fc9-bac4-9a041c1c4e7c",
+   "appeal": "금주법에 반대한다 — 유머 작가 스티븐 리콕의 날 선 연설문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b71df024-a6e6-4979-a936-ba266fc2c6ef",
+   "appeal": "아파치 전사로 자란 백인 소년 — 『타잔』 작가 버로스의 서부극.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "b730f080-098b-40c2-a0f5-de335a8a53b5",
+   "appeal": "\"행정관 체제는 재앙이었다\" — 호주 지방의회 후보 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "b75661b0-a2fc-413f-a5e1-196cfb7a48e7",
+   "appeal": "국경을 넘는 문제는 누가 다스리나 — 국제법·유엔·세계 거버넌스를 다룬 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7663904-ef51-4c9b-b24c-a172c6bab21f",
+   "appeal": "로버츠 장군과 함께 칸다하르로 — 제2차 아프가니스탄 전쟁 소년 모험 소설.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.25
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b768335c-88a6-4e79-a84e-37617c835224",
+   "appeal": "어느 나라가 핵무기를 갖고 있고 탄두는 몇 개일까? 핵무기의 역사와 현재를 데이터로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7700e60-8023-4546-b6ea-20ecc03d37d0",
+   "appeal": "낸시 그레이스 로먼 우주 망원경은 무엇을 볼까? 학생용 쉬운 설명.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.55,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7778991-d26f-43e5-9028-28cc09a089e4",
+   "appeal": "추운 날 차 시동이 안 걸리듯, 달의 밤에도 배터리는 버텨야 한다 — NASA의 배터리 개발.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b778a09e-0617-44e6-825f-5a363de19476",
+   "appeal": "사람들은 왜 점점 키가 커졌을까? 평균 키로 읽는 영양과 건강의 역사.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b77c7bcf-31bc-4310-8adb-2fdea61c9047",
+   "appeal": "1차 대전 뒤 세계는 어떻게 회복하려 했나 — 소련의 탄생과 전간기 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7816ec1-80d1-44b7-8880-ecd5f2c17d4c",
+   "appeal": "캐나다를 하나로 묶은 대륙횡단철도는 왜, 어떻게 놓였나 — 짧은 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b784e775-fd36-4d77-a7bf-c3be9062cd32",
+   "appeal": "한밤중 조지가 친구들을 깨운다, \"뭔가 있어!\" — 유명한 다섯 15권, 비밀의 길.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b7aa7757-2808-4cd4-856c-15a5d322bca2",
+   "appeal": "보디빌더에서 액션 스타, 캘리포니아 주지사까지 — 아널드 슈워제네거의 생애.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7b6a274-0112-48b5-aef3-71fb1dcc441e",
+   "appeal": "두 소녀가 파란 요정과 친구가 된다 — 짧은 요정 이야기 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7c55f29-1fef-40c0-a79f-033ca324234e",
+   "appeal": "천천히, 쉬운 어휘로 읽어 주는 영어 학습 팟캐스트 대본.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7dbc90e-1d67-46bd-899f-b3975c08c544",
+   "appeal": "정신 건강 문제는 대개 몇 살에 처음 나타날까? 위험한 시기를 알면 일찍 도울 수 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7df8a59-1d7a-4f0f-8e38-7c17887b858d",
+   "appeal": "아빠가 떠난 사이 이모 집에 맡겨진 꼬마 샬럿 — 소녀가 찾아 나선 것은.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7e1e77b-4355-4da3-86cd-ecfe44f55da0",
+   "appeal": "약한 청년 라이지를 괴롭히는 패거리 — 브릭슬리 집의 '유령'이 판을 뒤집는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.45,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7e88922-f72a-470b-b155-11f4a8506ef7",
+   "appeal": "무한 속으로 떠나는 탐험가들 — 레이 커밍스의 초기 SF 판타지 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8012dd8-7664-4125-b59a-c70e17f04da8",
+   "appeal": "좋은 사업과 옳은 사업은 같을까? 창업의 윤리·법·사회적 책임.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b802cb6c-8f92-45ac-8f3e-44a134b8d603",
+   "appeal": "해킹·바이러스로부터 컴퓨터를 지키는 사이버 보안의 기초를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b80b7f42-d36e-4fe9-a364-5c92cb022903",
+   "appeal": "애플을 세우고 쫓겨났다 돌아온 스티브 잡스의 생애를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b80bc7c3-4b9f-4f23-80bb-95f33d8d1a8c",
+   "appeal": "회로 기판의 칩 저항기 몸체에 금이 가는 문제 — NASA 기술 안전 공지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "b80ddef1-1418-4d6c-bcfc-de0a153e993d",
+   "appeal": "텃밭 채소가 우리 몸을 어떻게 지켜 줄까 — 약이 되는 정원 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b82214a6-8124-41b5-a3ae-a95555701525",
+   "appeal": "안경 없이 시력을 되찾을 수 있다? 헉슬리가 직접 겪은 '보는 법' 훈련 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b824eaae-a00a-4f8a-bb41-15579b09ef6b",
+   "appeal": "재단이 직접 만든 '완벽한 SCP' — 격리 문서라는 형식을 비트는 메타 이야기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b855ca6d-5241-46d0-9974-57bce6ba93ab",
+   "appeal": "보는 순간 생각을 오염시키는 '똥글' — 인터넷 문화를 비튼 SCP 농담.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b86eb0cb-5ec0-4465-b1fe-9e3a4c1fef43",
+   "appeal": "\"침묵은 더 위험해졌고 더 공모적이 되었다\" — 레바논계 영국 예술가와의 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b8713101-4584-4655-929e-0419bd39184d",
+   "appeal": "늘 엉뚱한 실수를 하는 트위들 아저씨 — 블라이튼의 웃긴 이야기 2권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8780f3c-a114-45be-9dcf-5e25b9c35108",
+   "appeal": "하늘에서 외로운 해가 친구들과 놀고 싶어 물속으로 들어간다면?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8879aaf-b76d-4b31-b40b-ee7b3dee7ff0",
+   "appeal": "미국 마술 주간에 만난 마술사이자 환상 장치 제작자 브루스 채드윅 인터뷰.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b88ad31e-b3fa-4607-8231-76bfe3c59a10",
+   "appeal": "토머스 페인의 『상식』에서 공화국까지 — 미국 혁명은 얼마나 혁명적이었나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8a27f11-1ff3-40e7-abc8-2976b97e23b5",
+   "appeal": "케임브리지는 짐을 신사로 만들지 못했다 — 계급과 사랑 사이의 1920년대 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b8a403ca-566f-4a0a-8d80-505bf0c95019",
+   "appeal": "전쟁에서 연인을 잃은 수전은 다시 사랑할 수 있을까 — 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b8ab8b95-099f-4628-8fb6-549746ee0d82",
+   "appeal": "식량은 더 늘었는데 농지는 줄기 시작했다 — 세계가 '농지 정점'을 지났다는 분석.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8ad6f67-7c6e-430f-9d37-a56f249565d0",
+   "appeal": "리얼리티 쇼 출연자이자 사업가 얀디 스미스의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8c135db-991f-4a87-87af-afe4f02f8fec",
+   "appeal": "매일 누군가를 놀래 주던 유령 — 어느 날 그 유령이 놀라게 되는데.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8c3cef1-c82c-4150-9e1b-86776fbcd28e",
+   "appeal": "유럽을 순회하는 하프 연주자의 시선으로 본 레뷔단 — 총독상 수상 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8deba34-cb38-4826-a4fa-7d4d23863e9a",
+   "appeal": "로마가 무너진 뒤 서유럽과 셀주크의 이동 — 중세 초기 세계사 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8e237a1-ddd4-4f7b-8abf-fb35ac7704e5",
+   "appeal": "무엇이든 넣으면 '거칠게'부터 '아주 정교하게'까지 바꿔 주는 태엽 기계 — 가장 유명한 SCP 중 하나.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8e8da4a-8c62-4cfa-8af7-c380695b9c25",
+   "appeal": "스코틀랜드 내전의 영웅 몬트로즈 후작 — 『39계단』 작가 버컨이 쓴 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "b8e9f0fb-b4a3-45c0-80a1-81d3e374938f",
+   "appeal": "설사병이 왜 아이들의 주요 사망 원인일까 — 그리고 어떻게 줄일 수 있을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8f9c2e5-45c1-44e5-a7ba-33907aea302b",
+   "appeal": "밀리언·빌리언 다음은? 아주 큰 수를 부르는 두 가지 방식.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8fe691c-aed9-4c68-bdbc-f6920e9390f1",
+   "appeal": "재단 요원이 마법 세계에 들어갈 때 받는 오리엔테이션 — 혼돈의 반란이 얽힌 이야기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b9157fec-4596-413a-a5eb-b5c35342e359",
+   "appeal": "폭탄이 떨어지는 런던에서 쓴 오웰의 에세이 — 영국인다움과 사회주의 혁명을 묻는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

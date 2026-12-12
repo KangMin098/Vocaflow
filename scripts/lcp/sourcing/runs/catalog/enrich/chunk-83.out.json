@@ -1,0 +1,691 @@
+{
+ "items": [
+  {
+   "id": "0904c1f3-8d7a-47f3-915c-db2c02a9170f",
+   "appeal": "먹을거리는 싸야 하지만 농부에겐 수입이다. 세계 식량 가격의 딜레마를 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "090e942b-3a0b-40fe-8fdd-fcff4fb0e8c9",
+   "appeal": "가수이자 배우, 동물권 운동가였던 도리스 데이가 97세로 세상을 떠났다 — 그의 삶을 돌아보는 부고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "09105952-5dba-4e79-949e-27b26b25e0d4",
+   "appeal": "설정 파일에 자주 보이는 YAML — 사람이 읽기 쉬운 데이터 형식은 어떻게 생겼을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "09170a9c-022e-4773-82af-87c8ea1cf4ff",
+   "appeal": "게임 속 폭력이 현실로 튀어나온다면? 게임기 하나를 둘러싼 SCP 재단의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0929173a-8506-4f15-9025-41b5d0a54183",
+   "appeal": "리니와 강아지 부자르는 매일 함께 논다. 그런데 어느 날 부자르가 사라진다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "09509731-1b68-4906-83da-d3cd16ed1737",
+   "appeal": "트럼프 대통령이 이란에 「무조건 항복」을 요구했다 — 2026년 이란 전쟁의 한 장면.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0968780a-ded5-472d-b563-4affad3113b9",
+   "appeal": "창업자는 처음부터 타고나는 걸까? 창업의 여정과 과정을 단계별로 짚는 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "097bc647-2fd7-4ed4-bd85-9018abbaebdf",
+   "appeal": "2025년 2월 7일, 세계 곳곳에서 찍힌 뉴스 사진들 — 짧은 설명과 함께 보는 하루.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "09a4b804-5134-4e56-b3a7-4074313299e9",
+   "appeal": "어떤 나라가 민주주의일까? 데이터 출처마다 답이 다른 이유와 고르는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "09b12243-1694-446d-b7b4-1cd00ccdc332",
+   "appeal": "예술·과학·인간 본성을 넘나드는 헉슬리의 대학 강연 모음 — 인간은 어디로 가는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "09c22d07-5e54-4d55-80f1-7c5e7b6fb2b5",
+   "appeal": "프랑스 혁명의 혼란 속 몽생미셸의 숨겨진 금 — 그것을 노리는 자들의 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "09cdb963-af3c-4994-9097-3b9820f6accb",
+   "appeal": "동전을 넣으면 강아지가 나오는 기계 — 귀여운데 왜 격리해야 할까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "09e01a76-c153-4f0f-990a-c48cee3e61f3",
+   "appeal": "스페인 내전, 다리 하나를 폭파하라는 임무를 받은 미국인 로버트 조던의 사흘. 죽음을 앞둔 사랑.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "For Whom the Bell Tolls",
+     "url": "https://en.wikipedia.org/wiki/For_Whom_the_Bell_Tolls"
+    }
+   ]
+  },
+  {
+   "id": "09e65881-4089-461a-a7bf-0301d100a3eb",
+   "appeal": "유엔이 병원비 지원을 끊은 지 1년 — 레바논의 시리아 난민들은 어떻게 치료받고 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0a001ff6-f771-485b-bdf6-c606fc587883",
+   "appeal": "열아홉에 레알 마드리드로 간 잉글랜드 미드필더 주드 벨링엄 — 쉬운 영어로 읽는 선수 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a0a3ce9-8597-457b-b891-4d5b31db5d69",
+   "appeal": "달에 오래 머물려면 기지가 필요하다. NASA가 휴스턴 행사에서 들려준 달 기지 이야기.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a201ad1-4783-4742-b0dc-e07d223fbd4c",
+   "appeal": "작가 부부가 오두막에서 글을 쓰며 빠듯하게 살아간 이야기 — 신발끈 양 끝을 붙잡은 삶.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a2108fc-9513-44b3-9805-7c4199e08d22",
+   "appeal": "윌로 농장 아이들의 계절 이야기 속편 — 송아지, 양, 그리고 농장의 하루하루.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a28facf-0150-4c87-b916-5b81c79d2a8a",
+   "appeal": "한 편에 1~2분, 휴대폰 세로 화면으로 보는 마이크로드라마 — 중국에서 시작된 인터넷 드라마.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a5377ac-c76f-47ff-9989-a075a46b9a19",
+   "appeal": "금속과 비금속은 왜 그렇게 다를까? 주기율표 원소들의 성질을 다루는 화학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a57b9ac-940e-429c-9895-4e5d4235e58e",
+   "appeal": "일본의 혐오 발언 대책은 왜 효과가 약할까? 온라인 혐오를 막지 못하는 법의 빈틈.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a6f93a0-7851-41b4-aa5c-797b847f067a",
+   "appeal": "미국 털사 시민들이 8억 달러 넘는 인프라 사업을 표로 승인했다. 무엇을 고칠까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a719222-48cc-40d6-ad2d-5c27249ab50b",
+   "appeal": "미국 생화학자 크리스 캔텔모에 대한 짧은 인물 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a7b0112-fdc0-48c4-b46b-4bf1f924eb8b",
+   "appeal": "두 집단의 평균은 정말 다를까? 표본으로 차이를 검정하는 통계 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a803c21-4140-42ce-925a-b44ed95a0e1d",
+   "appeal": "동양 곳곳을 떠돌며 모은 꿈 같은 이야기들 — 서양인의 눈에 비친 이국 단편집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0a90602e-a47c-4c53-a3cb-9714e27b2969",
+   "appeal": "페루 경찰이 불법 금광업자에게 납치된 경비원들의 시신을 찾았다 — 금광을 둘러싼 범죄.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0a9c7a14-160b-4965-97db-30ad3fefed80",
+   "appeal": "유고슬라비아가 일곱 나라로 갈라진 뒤, 어느 나라 국민도 되지 못한 사람들 — 특히 로마인 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "0af7a6b7-04a6-4c6b-a192-8c6031157187",
+   "appeal": "외딴 「죽음의 섬」에서 새어 나오는 불빛 — 네 아이와 앵무새 키키가 수상한 비밀을 쫓는다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "The Island of Adventure",
+     "url": "https://en.wikipedia.org/wiki/The_Island_of_Adventure"
+    }
+   ]
+  },
+  {
+   "id": "0afd27ed-49c7-4ac4-8ec2-c00c25c1cc97",
+   "appeal": "화성의 미친 과학자가 뇌를 바꿔 넣는다 — 지구인 팍스턴이 그 실험실에 들어간다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0b0325b6-6262-4c38-865f-825a3949b5d0",
+   "appeal": "로켓 엔진을 시험하는 NASA 스테니스 센터 직원들이 상을 받았다 — 시상식 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b0ee59a-bbd1-4c60-819a-bf358a270271",
+   "appeal": "아동 노동이 1억 3천8백만 명이라는데, 그 숫자는 정확히 무엇을 뜻할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b20e0a7-ccfe-4cdf-a3db-8ef697471b88",
+   "appeal": "부부와 딸이 배를 타고 7년 동안 브리티시컬럼비아와 알래스카 해안을 오르내린 실제 항해기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b385aa3-c5ea-4aa6-819d-0b6568fb4ff5",
+   "appeal": "포르투갈 영지를 떠나야 하는 후작 — 오펜하임이 쓴 2차 대전기의 음모 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0b432f07-d1d4-4d4b-aaef-2940c2eab8b3",
+   "appeal": "친구들과 놀고 싶은데 지저분한 방에서 공이 안 보인다! 자미는 언제쯤 찾을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b61a0d8-4903-4ddf-8f6a-41aa685f1c9e",
+   "appeal": "장크리스토프 연작 6권 — 무너진 집안에서 동생을 위해 사는 프랑스 소녀 앙투아네트의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0b622989-ac75-45e6-9923-156303ec2b6d",
+   "appeal": "웨일스 소년이 바다로 나가 해적 헨리 모건이 된다. 스타인벡의 첫 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "Cup of Gold",
+     "url": "https://en.wikipedia.org/wiki/Cup_of_Gold"
+    }
+   ]
+  },
+  {
+   "id": "0b7cf703-7d0c-4dc4-9399-090506fb8482",
+   "appeal": "국적 없는 로힝야 소녀들이 「신부」로 팔려 바다를 건넌다 — 결혼이 이주 통로가 된 현실.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "0b9046a9-5a85-4ab8-8878-c481977c0419",
+   "appeal": "알제리 사막을 가로지르는 자동차 추격전으로 치닫는 1920년대 모험 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0b93cf2d-6765-481d-8f84-a572f415d24a",
+   "appeal": "꺼져 버린 빛 하나 — 별을 숭배하는 집단과 얽힌 SCP-3005의 기묘한 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b98fecf-097e-47e8-8bb2-c239efd93bae",
+   "appeal": "브리즈번 올림픽을 위해 유서 깊은 경기장 가바가 새 경기장에 자리를 내준다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0bac9b52-396f-4af7-a8ad-100bb1d799e2",
+   "appeal": "성공한 편집자 매지는 시골 어머니를 부끄러워한다. 몽고메리가 그린 모녀의 화해.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0bb482ca-149a-4140-869f-5b944807baa6",
+   "appeal": "보는 것마다 운을 맞춰 노래하는 할아버지 — 모두를 웃게 하는 말놀이 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0bcfff5f-c6ed-49af-b7ab-bfacc84060cc",
+   "appeal": "우크라이나 침공에 맞서 미국이 러시아 석유·가스·석탄 수입을 막았다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0be55e4d-bf65-4a2b-b60f-84c74cc7b98c",
+   "appeal": "사우디아라비아가 첫 여성 우주인을 뽑았다 — 그는 우주정거장으로 간다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0bf58fb2-3e07-45d0-8b9f-c85fc8d355da",
+   "appeal": "지구 속 세계 펠루시다에서 젊은 족장 타나르와 동굴 소녀 스텔라라가 살아남으려 싸운다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0c0c8534-332e-443c-acfb-726b7359fa89",
+   "appeal": "니아는 늘 애완동물을 못 찾는다. 색칠까지 해 봤는데, 대체 어떤 동물일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c301b2c-26df-40e3-9c8c-2f47ce2014e3",
+   "appeal": "휴스턴 일본 축제에 NASA 직원들이 찾아가 아이들에게 우주를 보여 줬다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c340932-eac6-4599-93a6-6984548e80e6",
+   "appeal": "원자는 왜 서로 붙을까? 이온 결합·공유 결합·루이스 구조를 다루는 화학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c3d9e5f-d021-4469-b57b-eef77377483a",
+   "appeal": "관찰한 결과가 기대와 우연히 다른 걸까? 카이제곱 검정을 다루는 통계 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c5432ee-71b0-4edd-b0ca-15198becf377",
+   "appeal": "개 그림, 낙서, 엉뚱한 일상 — 서버의 대표작을 모은 웃음과 우울의 카니발.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.75
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "The Thurber Carnival",
+     "url": "https://en.wikipedia.org/wiki/The_Thurber_Carnival"
+    }
+   ]
+  },
+  {
+   "id": "0c68f36b-581f-4f92-b326-59b358056093",
+   "appeal": "아내를 잃은 C. S. 루이스가 가명으로 남긴 슬픔의 기록 — 신에게 화를 내도 될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "A Grief Observed",
+     "url": "https://en.wikipedia.org/wiki/A_Grief_Observed"
+    }
+   ]
+  },
+  {
+   "id": "0c6dd031-f8ad-4a31-a983-889573c58431",
+   "appeal": "기계가 도시와 노동을 바꿨다 — 산업 혁명이 만든 새 삶과 강제 노동을 다루는 세계사 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ca2831b-85ea-4aae-95ec-acf6e0a492e6",
+   "appeal": "감옥에 갇힌 아제르바이잔 정치범의 편지 — 세상의 침묵이 왜 치명적인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0caea63a-4213-4406-ad5d-a1a439e668db",
+   "appeal": "다정한 라마 래리가 그려진 옷 — 귀여워 보이지만 SCP 블랙코미디다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0cafec20-e23b-436a-a2ae-60cdc63b09ff",
+   "appeal": "부서진 신을 믿는 이들의 어느 조용한 날 — 쓸쓸한 여운의 SCP 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0cc55cd2-4767-4713-ac18-36ba3f323ee4",
+   "appeal": "대학 시절 NASA 챌린지에 참가한 학생이 드론 회사를 차렸다. 그 시작은 어땠을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d09babb-0a09-46a7-b7c9-d7bc37144979",
+   "appeal": "핑크 플로이드 앨범 표지에서 불붙은 채 악수하던 스턴트맨이 88세로 세상을 떠났다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d13dc11-cbfc-4e82-a046-6ec3d5228470",
+   "appeal": "스티븐 킹의 『그것』 속 춤추는 광대 페니와이즈 — 아이들의 공포를 먹는 괴물.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0d151999-d847-48d4-aa3e-721dbf0b770d",
+   "appeal": "수렵 사회부터 정보 사회까지 — 사회는 어떻게 바뀌어 왔고 현실은 어떻게 만들어질까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d272401-3a2d-45f5-a537-1315c47a4377",
+   "appeal": "버지니아 울프의 짧은 소품 — 빈집을 거니는 유령 부부는 무엇을 찾고 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "A Haunted House and Other Short Stories",
+     "url": "https://en.wikipedia.org/wiki/A_Haunted_House_and_Other_Short_Stories"
+    }
+   ]
+  }
+ ]
+}

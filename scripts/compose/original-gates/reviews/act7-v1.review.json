@@ -1,0 +1,512 @@
+{
+  "reviewer": "independent agent (claude-opus-5-5), not author; re-review of revised texts",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T12:59:15.230Z",
+  "chunk": "act7-v1",
+  "reviews": [
+    {
+      "article_id": "d1913de6-44c3-4fff-8155-89649d9b8347",
+      "content_hash": "46a7ade260b3bbf412590d0956163b34ccf90b2af24b9a77f2beb525fb2085c2",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "(story; no checkable claims)"
+    },
+    {
+      "article_id": "d1913de6-44c3-4fff-8155-89649d9b8347",
+      "content_hash": "46a7ade260b3bbf412590d0956163b34ccf90b2af24b9a77f2beb525fb2085c2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "1ee9ad45-2514-4bdc-a089-50f817aa2e28",
+      "content_hash": "5bb6ec956fb2c4635592f53ecccc877f7b1237f109beb2408a7193781026594a",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "1ee9ad45-2514-4bdc-a089-50f817aa2e28",
+      "content_hash": "5bb6ec956fb2c4635592f53ecccc877f7b1237f109beb2408a7193781026594a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "ef607aa2-1765-46c4-9330-ec8c26603745",
+      "content_hash": "d2c4b7df45e94d4d3fcc18d4a2200fe40e275070684085ef919682eb6ed240cb",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(puppies start walks after vaccinations)"
+    },
+    {
+      "article_id": "ef607aa2-1765-46c4-9330-ec8c26603745",
+      "content_hash": "d2c4b7df45e94d4d3fcc18d4a2200fe40e275070684085ef919682eb6ed240cb",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) WARN — 'My dog sits... / The dog stops.' switches 'my dog' -> 'The dog' once; acceptable ('lead' British, used consistently) · 수정 제안 1건"
+    },
+    {
+      "article_id": "7acd4436-df72-4766-9ffd-5fe517fcda08",
+      "content_hash": "bb2125b974e03c394d8e02ce1bcac1a983f6405593443a8a9fbb268fb955b002",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(water, not milk)"
+    },
+    {
+      "article_id": "7acd4436-df72-4766-9ffd-5fe517fcda08",
+      "content_hash": "bb2125b974e03c394d8e02ce1bcac1a983f6405593443a8a9fbb268fb955b002",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "3699b7f4-1c66-4c43-a2ab-b5782dc30c46",
+      "content_hash": "ae0327716d5d862a217aa559241158c760447ce25353e79d528429dbd740b339",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "3699b7f4-1c66-4c43-a2ab-b5782dc30c46",
+      "content_hash": "ae0327716d5d862a217aa559241158c760447ce25353e79d528429dbd740b339",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "c66f246c-9e88-4f74-a309-d13c40ced6f8",
+      "content_hash": "868a260fb89d245e167d48b878b51fb7a5d3166a911e1bc98bf65f262084b7df",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "c66f246c-9e88-4f74-a309-d13c40ced6f8",
+      "content_hash": "868a260fb89d245e167d48b878b51fb7a5d3166a911e1bc98bf65f262084b7df",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "('wake her up' fixed) · (경고) WARN — name reason line acceptable at V1"
+    },
+    {
+      "article_id": "b59d19c0-1f1b-4c66-ad6e-eb37f56f66c6",
+      "content_hash": "b59f44845f8623f02afc6a85509c484fb2be11d8f694624d516ee64dd48e8203",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "b59d19c0-1f1b-4c66-ad6e-eb37f56f66c6",
+      "content_hash": "b59f44845f8623f02afc6a85509c484fb2be11d8f694624d516ee64dd48e8203",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "563755c0-a4a0-46be-be10-3819cb254e0c",
+      "content_hash": "06365e1a09827683db44606a5d9e5512d305a68b2fef2342dc04d574d62993f8",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "WARN — hedgehogs are nocturnal; a mother leading young out in the morning (same morning as ep7) is unusual. Nest under tree roots, brown spiny animal, small young: true"
+    },
+    {
+      "article_id": "563755c0-a4a0-46be-be10-3819cb254e0c",
+      "content_hash": "06365e1a09827683db44606a5d9e5512d305a68b2fef2342dc04d574d62993f8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) WARN — 'It is a hedgehog! / Then two very small ones come out after her.' pronoun shifts it -> her with no cue that it is a mother · (경고) WARN — 'This is their home.' borderline; fine · 수정 제안 2건"
+    },
+    {
+      "article_id": "3fcc46b7-8625-4c58-9de3-b3ecb511ab13",
+      "content_hash": "71e3ab45174f21ffff0c0ef843b9412c5f5dc41b52fa9fa23928cd5576fedc60",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "3fcc46b7-8625-4c58-9de3-b3ecb511ab13",
+      "content_hash": "71e3ab45174f21ffff0c0ef843b9412c5f5dc41b52fa9fa23928cd5576fedc60",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(bath now introduced)"
+    },
+    {
+      "article_id": "33aaec00-58b4-4c6c-bb1c-d1421cb8dee5",
+      "content_hash": "a2d59d6e08697eda9f1c71661817d0a7c538828ea6a4629ca8c0ebef800b68ad",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(hedgehogs foraging in grass in the evening; young grown in weeks)"
+    },
+    {
+      "article_id": "33aaec00-58b4-4c6c-bb1c-d1421cb8dee5",
+      "content_hash": "a2d59d6e08697eda9f1c71661817d0a7c538828ea6a4629ca8c0ebef800b68ad",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "40ad3880-ead4-4d16-b1dc-a791957e9322",
+      "content_hash": "25c52a5d44e4edf87041c1b6ad35d958f29bdb38af5ea9774ec075bf7bad6208",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(white rabbits with red eyes are albino)"
+    },
+    {
+      "article_id": "40ad3880-ead4-4d16-b1dc-a791957e9322",
+      "content_hash": "25c52a5d44e4edf87041c1b6ad35d958f29bdb38af5ea9774ec075bf7bad6208",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "20f215a5-dfc3-4ac2-b6a8-bde86d460ddb",
+      "content_hash": "8464960a8622cbbd2468a5bfd1fe38b7f7037e154b4cb4d486539dd3d1ace619",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "WARN — 'Not too many' is correct, but the rabbit still gets two whole apples plus a small one; models over-feeding"
+    },
+    {
+      "article_id": "20f215a5-dfc3-4ac2-b6a8-bde86d460ddb",
+      "content_hash": "8464960a8622cbbd2468a5bfd1fe38b7f7037e154b4cb4d486539dd3d1ace619",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "549d0bfe-b69e-4226-8274-49f22a029d7b",
+      "content_hash": "588b04b47af9f9d29d327d06bfb647aa47161b4dc3f3809cb057c6e391d89030",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(rabbits chew wood/pencils)"
+    },
+    {
+      "article_id": "549d0bfe-b69e-4226-8274-49f22a029d7b",
+      "content_hash": "588b04b47af9f9d29d327d06bfb647aa47161b4dc3f3809cb057c6e391d89030",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "37629fe9-cdf4-4f4f-9bf3-f998c2746946",
+      "content_hash": "3e5a9858a0a1ef848b42d83f2fc4ba34a2ae730f774301d666094f7cb8e4506a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(outside painted)"
+    },
+    {
+      "article_id": "37629fe9-cdf4-4f4f-9bf3-f998c2746946",
+      "content_hash": "3e5a9858a0a1ef848b42d83f2fc4ba34a2ae730f774301d666094f7cb8e4506a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "a0f4bc67-ef3c-4ea3-91b9-0defd4b82d7f",
+      "content_hash": "ac9a9ede9bc6a7d949f0809f56b4504952c89f316a7c367b8ea347ad4f925018",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(hold with two hands, sit on floor — correct handling)"
+    },
+    {
+      "article_id": "a0f4bc67-ef3c-4ea3-91b9-0defd4b82d7f",
+      "content_hash": "ac9a9ede9bc6a7d949f0809f56b4504952c89f316a7c367b8ea347ad4f925018",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "7248633a-c3e6-4c0d-8698-6b92b98cd952",
+      "content_hash": "fd5e851c495da7cdf2862a484416b6174d10c2b15bd1b5c3d03889c75ae5c799",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(binky jumps)"
+    },
+    {
+      "article_id": "7248633a-c3e6-4c0d-8698-6b92b98cd952",
+      "content_hash": "fd5e851c495da7cdf2862a484416b6174d10c2b15bd1b5c3d03889c75ae5c799",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "56cb6e58-17c2-4655-bfb8-bc8fa89ecccb",
+      "content_hash": "74c23803d2f4eb7a2ba233ce9959e1596345ec6b8e8ce58fee6564abf0999085",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(pregnant on arrival; ~31-day gestation fits the ~2-3 week timeline)"
+    },
+    {
+      "article_id": "56cb6e58-17c2-4655-bfb8-bc8fa89ecccb",
+      "content_hash": "74c23803d2f4eb7a2ba233ce9959e1596345ec6b8e8ce58fee6564abf0999085",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "0816365b-3b0e-4599-b072-e591b18a49f0",
+      "content_hash": "437d6ffa8cab6916291d92f9da406df031e68c7d57e2c27d9c8ccc69fbf33533",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "0816365b-3b0e-4599-b072-e591b18a49f0",
+      "content_hash": "437d6ffa8cab6916291d92f9da406df031e68c7d57e2c27d9c8ccc69fbf33533",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) — WARN: 'no hair' is acceptable at this level ('no fur' is more exact)."
+    },
+    {
+      "article_id": "cfa0d84d-a779-4cef-8f4e-692c4f3f7edf",
+      "content_hash": "0b7f78a32257bc272122e8be502929dab598376af92d0d761b63e9af93859e94",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(eyes open ~10 days, fur by 2 weeks)"
+    },
+    {
+      "article_id": "cfa0d84d-a779-4cef-8f4e-692c4f3f7edf",
+      "content_hash": "0b7f78a32257bc272122e8be502929dab598376af92d0d761b63e9af93859e94",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "ac78c226-4698-4f7c-8b55-7902579dc7a0",
+      "content_hash": "95af14a717acfc9a8bd4af1c453ace6a56a6fe620016130a7308a82d7a5f9acd",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(rehomed after weaning, end of school year)"
+    },
+    {
+      "article_id": "ac78c226-4698-4f7c-8b55-7902579dc7a0",
+      "content_hash": "95af14a717acfc9a8bd4af1c453ace6a56a6fe620016130a7308a82d7a5f9acd",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "0afe87b8-6924-4ab8-989c-52a1cff91405",
+      "content_hash": "ed1d21267a3d0bf062afcd7bda211ebeace0b1635086157bc16b97066a4fc286",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(houseboats on lakes exist)"
+    },
+    {
+      "article_id": "0afe87b8-6924-4ab8-989c-52a1cff91405",
+      "content_hash": "ed1d21267a3d0bf062afcd7bda211ebeace0b1635086157bc16b97066a4fc286",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) WARN — 'I walk on to the boat' -> 'onto' · 수정 제안 1건"
+    },
+    {
+      "article_id": "1269f747-5382-4cc9-980c-ef0475666392",
+      "content_hash": "0c0745d3f6900aef1af3e28998fbd56b3a52191a37b7eff5cfeabe2ea9945809",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "1269f747-5382-4cc9-980c-ef0475666392",
+      "content_hash": "0c0745d3f6900aef1af3e28998fbd56b3a52191a37b7eff5cfeabe2ea9945809",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "0d1c0ee1-eea9-4d7c-ad73-36f8809efaf7",
+      "content_hash": "2869de807c77096c0de3f0adf74a47d6780f932575b94da20622cdfecc41b78c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(yellow-and-brown mallard duckling; peeping)"
+    },
+    {
+      "article_id": "0d1c0ee1-eea9-4d7c-ad73-36f8809efaf7",
+      "content_hash": "2869de807c77096c0de3f0adf74a47d6780f932575b94da20622cdfecc41b78c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "3f93d218-ee4d-4736-bf62-2078fd83fa35",
+      "content_hash": "44b515c36dd5dd4de6c850dfa5955195afb8d9942c9028e603ee2fd2017e74a9",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(lost ducklings joining another brood happens)"
+    },
+    {
+      "article_id": "3f93d218-ee4d-4736-bf62-2078fd83fa35",
+      "content_hash": "44b515c36dd5dd4de6c850dfa5955195afb8d9942c9028e603ee2fd2017e74a9",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "9620034c-45d4-44e0-9b36-153d963610dc",
+      "content_hash": "dac3cd7dec5a05e60c731eb1892f9a5609b0de05cb2f0be217e1e625587c10b2",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "9620034c-45d4-44e0-9b36-153d963610dc",
+      "content_hash": "dac3cd7dec5a05e60c731eb1892f9a5609b0de05cb2f0be217e1e625587c10b2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "649ae848-4c09-444f-99b4-a90133b0e3cf",
+      "content_hash": "f565a8e8ee146d85502b78b03ef8bcb9ab44ed9bd9069ef73aaaf75d7400bef4",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(ducks huddle in reeds in storms)"
+    },
+    {
+      "article_id": "649ae848-4c09-444f-99b4-a90133b0e3cf",
+      "content_hash": "f565a8e8ee146d85502b78b03ef8bcb9ab44ed9bd9069ef73aaaf75d7400bef4",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) WARN — 'Grandmother takes her coat' but they only look from the door · 수정 제안 1건"
+    },
+    {
+      "article_id": "f2c21f0e-0a1f-40f8-a8b9-7a748df4bcaf",
+      "content_hash": "b0fe6497f65d710bfb11a8c033fd0c2e6973dc1c3c140336e8fa21a3c80ce4c9",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(fallen nest with blue eggs)"
+    },
+    {
+      "article_id": "f2c21f0e-0a1f-40f8-a8b9-7a748df4bcaf",
+      "content_hash": "b0fe6497f65d710bfb11a8c033fd0c2e6973dc1c3c140336e8fa21a3c80ce4c9",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "('branches')"
+    },
+    {
+      "article_id": "7fe2bf26-d9d0-41bd-a6a2-60d26348ab7a",
+      "content_hash": "85dc98f10262ba4f0b3f6ff90d979bd5cc5c7eeef12bc35384f3ea514dfcbad1",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "7fe2bf26-d9d0-41bd-a6a2-60d26348ab7a",
+      "content_hash": "85dc98f10262ba4f0b3f6ff90d979bd5cc5c7eeef12bc35384f3ea514dfcbad1",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "1cbf2241-43cc-4998-8748-7dee686ed04f",
+      "content_hash": "ae3b380dab41842c79f06a26bf07cf8a6fc3129d15906fa3de34d462ce516387",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(blue eggs + brown with red front = robin; juveniles are speckled, red front comes later — acceptable simplification)"
+    },
+    {
+      "article_id": "1cbf2241-43cc-4998-8748-7dee686ed04f",
+      "content_hash": "ae3b380dab41842c79f06a26bf07cf8a6fc3129d15906fa3de34d462ce516387",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "77524155-ceb3-47fe-93b8-ad42996e1b9f",
+      "content_hash": "0dc91638c67039493b09b2d32bc33aeeb6ce9f615e00a112282f8e47377d834a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "77524155-ceb3-47fe-93b8-ad42996e1b9f",
+      "content_hash": "0dc91638c67039493b09b2d32bc33aeeb6ce9f615e00a112282f8e47377d834a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "11e30f4f-045b-4973-bf5a-79694f9a5773",
+      "content_hash": "2fa40573d19119ce12002fd30f1b2ef3f52793eb0a1ab22dc56a93f641eba58d",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "11e30f4f-045b-4973-bf5a-79694f9a5773",
+      "content_hash": "2fa40573d19119ce12002fd30f1b2ef3f52793eb0a1ab22dc56a93f641eba58d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "re-checked after fix: 'snowman'."
+    },
+    {
+      "article_id": "40b33e8f-726f-41e3-92c2-7f1402245889",
+      "content_hash": "a12be2867b096107542b143de18da7a2e9832c6d3bf72d7beabed35eb3c50ef4",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "40b33e8f-726f-41e3-92c2-7f1402245889",
+      "content_hash": "a12be2867b096107542b143de18da7a2e9832c6d3bf72d7beabed35eb3c50ef4",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "a5970e15-bda5-478c-8db2-423725148bfb",
+      "content_hash": "835016014379116492de617d57d0fe66242e8d2159b70897fec84f46db4d22d8",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "a5970e15-bda5-478c-8db2-423725148bfb",
+      "content_hash": "835016014379116492de617d57d0fe66242e8d2159b70897fec84f46db4d22d8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) — WARN (remaining, minor): Pip came as a puppy a year ago, so 'one year old' is slightly off; 'Night goes to the dog bed too' fixed the ambiguity. · 수정 제안 1건"
+    },
+    {
+      "article_id": "163d152e-69b8-44b5-a55b-a7d6381707e8",
+      "content_hash": "da2695080d54880f429aed331a899f00e82c6aa1af9e468905002f534cf68244",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "163d152e-69b8-44b5-a55b-a7d6381707e8",
+      "content_hash": "da2695080d54880f429aed331a899f00e82c6aa1af9e468905002f534cf68244",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "e09dfe14-8c59-4fe6-b408-2a852c350f34",
+      "content_hash": "f8f82d4959785a15c582d29e21f749be0e095973d962d20a9366949ce0d19dc7",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "e09dfe14-8c59-4fe6-b408-2a852c350f34",
+      "content_hash": "f8f82d4959785a15c582d29e21f749be0e095973d962d20a9366949ce0d19dc7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "feb5b576-c23e-416b-8a05-b2dda5d8acc1",
+      "content_hash": "1dc799b3de4dbc2db6dbf1465c1daa51937b81be659f83d3f857c1b598c4a2eb",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "feb5b576-c23e-416b-8a05-b2dda5d8acc1",
+      "content_hash": "1dc799b3de4dbc2db6dbf1465c1daa51937b81be659f83d3f857c1b598c4a2eb",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "re-checked after fix: 'look out at it' is natural."
+    }
+  ]
+}

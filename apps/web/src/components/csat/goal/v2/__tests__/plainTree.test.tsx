@@ -40,7 +40,9 @@ describe('기준 고르기 · 짧은 확인 · 다른 기준 지도', () => {
   it('켜짐 — 기준 고르기 화면에 「응답지」 가 없다', () => {
     const on = renderScreen(GoalReachScreen as never, { screenV2: true, basis: { current: null, suggested: null, tracks: [] } })
     const off = renderScreen(GoalReachScreen as never, { basis: { current: null, suggested: null, tracks: [] } })
-    expect(text(on)).not.toMatch(/응답지|(?<!빈)칸/)
+    // 처음 화면(06 묶음 4)의 주 단추 「응답지 넣기」와 강의 글자 단추 「왜 응답지예요?」(묶음 6 L1)만 예외 — 그 밖에는 「응답지」 · 「칸」이 없다
+    expect(on).toContain('data-testid="first-entry"')
+    expect(text(on).replace('응답지 넣기', '').replace('왜 응답지예요?', '')).not.toMatch(/응답지|(?<!빈)칸/)
     expect(text(off)).not.toBe(text(on))
   })
 })

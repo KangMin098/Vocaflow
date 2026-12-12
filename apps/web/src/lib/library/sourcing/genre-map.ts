@@ -9,11 +9,35 @@
 import type { AnySeedSource, FetchBatchParams } from '../seed-fetchers/types'
 import type { SourcingAudience, SourcingGenre, SourcingKind } from './request'
 
+/** curation_meta.genre_norm 한국어 라벨용 낱말 — plan·관리자 장르 지도 공용. */
+export const GENRE_KEYWORDS_KO: Record<SourcingGenre, RegExp> = {
+  fiction: /소설|이야기/,
+  fantasy: /판타지|환상|마법|동화적/,
+  adventure: /모험/,
+  mystery: /추리|미스터리|탐정/,
+  sci_fi: /공상과학|과학 ?소설|SF/i,
+  horror: /공포|호러|괴기|고딕/,
+  romance: /로맨스|연애/,
+  humor: /유머|풍자|희극|코미디/,
+  fairy_tale: /동화|민담|옛이야기/,
+  myth_folklore: /신화|전설|민담/,
+  school_family: /학교|가족|성장/,
+  animal: /동물/,
+  historical: /역사 ?소설|역사 로맨스/,
+  biography: /전기|회고|자서전/,
+  science: /과학(?! ?소설)/,
+  history: /역사(?! ?소설| 로맨스)/,
+  philosophy: /철학/,
+  current_affairs: /시사|뉴스|사회/,
+  self_help: /자기계발|습관|생활 습관/,
+}
+
 type GenreParams = Partial<FetchBatchParams>
 type SourceMap = Partial<Record<SourcingGenre, GenreParams>>
 
 export const GENRE_MAP: Partial<Record<AnySeedSource, SourceMap>> = {
   gutenberg: {
+    fiction: { genre: 'fiction', sort: 'popular' },
     fantasy: { genre: 'fantasy', sort: 'popular' },
     adventure: { genre: 'adventure', sort: 'popular' },
     mystery: { genre: 'mystery', sort: 'popular' },
@@ -62,7 +86,16 @@ export function paramsForSource(source: AnySeedSource, genres: SourcingGenre[]):
 }
 
 /** 그림책 소스 — kind=picture_book 일 때만 탐색하고, 다른 kind 에서는 건너뛴다(장편 요청에 그림책이 섞이지 않게). */
-export const PICTURE_BOOK_SOURCES = new Set<AnySeedSource>(['storyweaver', 'gdl', 'book_dash', 'bloom'])
+/** 기사·짧은 글 형태(curation_meta.content_type) — kind=article 일 때만, 다른 kind 에는 섞지 않는다(⑧) */
+export const ARTICLE_CONTENT_TYPES = new Set(['article', 'chapter'])
+/** 단편 요청(kind=short_story)에 함께 내는 기사형 소스 — SCP 위키 글은 단편 소설처럼 읽힌다 */
+export const SHORT_STORY_ARTICLE_SOURCES = new Set<string>(['scp_wiki', 'scp_int', 'backrooms_wiki', 'wanderers_library'])
+/** 공포 소재 위키(SCP·백룸) — teen·adult 주문만, 청소년 부적합 태그 제외(⑫) */
+export const HORROR_WIKI_SOURCES = new Set<string>(['scp_wiki', 'scp_int', 'backrooms_wiki'])
+/** 만화(content_type comic) — kind=comic 일 때만 낸다(⑫) */
+export const COMIC_CONTENT_TYPE = 'comic'
+
+export const PICTURE_BOOK_SOURCES = new Set<AnySeedSource>(['storyweaver', 'gdl', 'book_dash', 'bloom', 'lets_read' as AnySeedSource, 'african_storybook' as AnySeedSource])
 
 /** 그림책 소스의 기본 파라미터 — 장르 대신 대상(나이)으로 고른다. StoryWeaver genre=레벨(1–4). */
 function pictureBookParams(source: AnySeedSource, audience: SourcingAudience): GenreParams[] {
@@ -105,11 +138,12 @@ export function routeSource(
 
 /** 장르 일치 강도 판정용 — 후보 subjects/genre 에서 찾을 낱말 */
 export const GENRE_KEYWORDS: Record<SourcingGenre, RegExp> = {
+  fiction: /fiction|novel|juvenile/i,
   fantasy: /fantas|magic|fairy|wizard|dragon|enchant/i,
   adventure: /adventure/i,
   mystery: /myster|detective/i,
-  sci_fi: /science fiction|scientific romance/i,
-  horror: /horror|ghost|gothic/i,
+  sci_fi: /science fiction|scientific romance|\bSCP\b/i,
+  horror: /horror|ghost|gothic|\bSCP\b|backrooms|creepypasta|^Tale$/i,
   romance: /romance|love stor/i,
   humor: /humor|humour|satire|comic/i,
   fairy_tale: /fairy tale|folk/i,
@@ -118,7 +152,9 @@ export const GENRE_KEYWORDS: Record<SourcingGenre, RegExp> = {
   animal: /animal|dogs|horses|cats/i,
   historical: /historical fiction/i,
   biography: /biograph|memoir|autobiograph/i,
-  science: /science/i,
+  science: /science|data journalism|research news|young minds/i,
   history: /history/i,
   philosophy: /philosoph/i,
+  current_affairs: /news|politic|econom|crime|disaster|sports|health|citizen media|wikinews/i,
+  self_help: /self-help|self help|habit|mindful|productiv|simplicity|zen habits/i,
 }

@@ -1,0 +1,605 @@
+{
+ "items": [
+  {
+   "id": "4a4f1a42-d351-4237-8cf7-9ce31e0e6f28",
+   "appeal": "플라스틱이 지구의 새 시대를 정의할 만큼 남고 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a531282-65eb-44ed-a7b1-185a9b2dcbf0",
+   "appeal": "올리브 찌꺼기를 버리는 대신 에너지와 유용한 물건으로 바꿔보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a5389b9-6940-4e37-bc2a-e7241c5361d6",
+   "appeal": "기후 위기의 책임과 피해를 공정하게 나눈다는 것은 무엇일까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a56a06a-22df-465b-ada4-92332da2d33e",
+   "appeal": "돌아옴이라는 짧은 제목이 어떤 만남을 담을지 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a57ce23-97a1-400c-98ba-576a6ca488fd",
+   "appeal": "한 공간의 기록을 확장하며 그리움과 씁쓸한 마음을 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a620cf6-78c0-4cb4-99a0-79f4b1082f29",
+   "appeal": "생활비의 땜질 대신 세금 체계 전체를 바꿔야 할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a6769b7-d312-4616-b53d-61b30a60ffaa",
+   "appeal": "화내기 전에 잠깐 멈추면 상대가 다르게 보일 수 있다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a6f4f9d-af17-470f-a32d-f5c33620e487",
+   "appeal": "사람과 야생동물의 생활 터전이 더 겹치면 어떻게 살아야 할까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a856515-d3f2-458d-9596-f32579fa430a",
+   "appeal": "라트비아는 학생 평가의 체계를 어떻게 더 튼튼히 만들까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a88f60f-29fa-4b89-8539-6e5184a0ddb7",
+   "appeal": "마셜과 카터의 옛 기록에서 범죄와 죽음의 사연을 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "죽음"
+   ]
+  },
+  {
+   "id": "4a8d3f8d-e74b-463a-a50c-50e7788c5299",
+   "appeal": "심한 가뭄을 떠나온 원숭이는 다른 곳에서 낙원을 찾는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a8e0a34-b245-4ac0-a6b2-493d9013c270",
+   "appeal": "진흙 웅덩이를 뛰어넘으라는 친구들의 도전에 보는 성공할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a90b997-5260-4ac5-a0b0-45a2179704b8",
+   "not_a_work": true,
+   "why": "제목 자리표시자만 있는 불완전 서지"
+  },
+  {
+   "id": "4aac5a89-452a-448a-a6f5-fb606f61c751",
+   "appeal": "프랑스의 이민 논쟁은 시민들의 실제 생각과 얼마나 다를까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ab002ce-e3fb-4af4-8bd6-7979a88bf063",
+   "appeal": "나비를 관찰하면 환경의 건강 상태를 빨리 알 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ab01297-93a7-49de-bd7d-f1ae1be00b4a",
+   "appeal": "공개 경쟁 없이 경찰청장을 정하는 과정은 누구의 검증을 받을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ab618d6-e008-4791-a081-08bbf8966b42",
+   "appeal": "멀리 있는 은하의 분포와 충돌에서 우주의 역사를 읽어보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ababc80-b9c3-46ec-800d-4e015d6e32dc",
+   "appeal": "삶을 바꿀 일이 너무 많아 벅찰 때 어디서 시작할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4acc6b40-e795-4bcc-a60f-d6db82b6e6fb",
+   "appeal": "농부가 먹이를 주러 안 오자 배고픈 동물들이 직접 나선다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ad8b4ad-e48f-479a-b7b1-9ffe16254c42",
+   "appeal": "사탄의 침실이라는 제목에 어떤 어두운 상상이 담겼을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ae3e50d-4de7-45c4-bb3f-ada809e14397",
+   "appeal": "윌리엄 존스 부인과 빌이라는 두 이름의 관계를 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ae3e945-ffc8-4a96-b0c5-aa71728bbfcf",
+   "appeal": "여러 해 남은 북극 얼음은 조류의 피난처이자 씨앗 창고가 된다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ae7b80a-5724-4813-ab31-74217003de03",
+   "appeal": "우리 몸의 여러 부분으로 어떤 일을 할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4aecee3a-43b6-4b34-9f71-9637ccac5bab",
+   "appeal": "한 해를 보내며 짐과 할 일을 조금 가볍게 만들어보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4afd3d6a-ba80-4330-a302-bc5671cb2e0d",
+   "appeal": "자기 아빠가 누군지 알고 싶은 작은 병아리의 탐색을 따라가자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b0a03f6-1348-44af-be46-025627dda80e",
+   "appeal": "자랄 수 있다고 믿는 마음은 성취와 어떻게 연결될까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b0c5f05-dcf4-4c02-b2be-0aea7dc57ec8",
+   "appeal": "미국 사람들은 물을 얼마나 어디에 쓰는지 자료로 살펴보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b13e2f4-f493-4278-bfd8-205b61a165b1",
+   "appeal": "여기에 존재하라는 공간의 이름이 물속의 신비를 떠올리게 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b21004d-86d6-4986-8ed7-298a178d5a7f",
+   "appeal": "산간 마을의 겐디스는 밤에 왜 가파른 언덕을 올라야 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b28b999-1cd5-476b-bb46-1f53f7350292",
+   "appeal": "남편을 죽인 범인이 누구인지 제목의 질문에서 추리를 시작하자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "4b2d6a20-5ab4-49ce-bd4c-d5700df55da0",
+   "appeal": "축구는 남자만 한다는 코치에게 안디스와는 무엇을 보여줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b331ab4-c46f-4768-815e-267c37c8accf",
+   "appeal": "삶의 목적이 드러난 소개 글은 연애 상대에게 더 매력적일까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b362abb-75f4-4713-b967-1a8ef9c8882c",
+   "appeal": "원소의 유형을 분류하는 군사적 학술 기록처럼 환상을 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b36ab4d-ebe8-4049-ac49-4fc751bd6860",
+   "appeal": "가자의 학교가 무너진 뒤 교육은 어떻게 다시 시작할 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": [
+    "전쟁",
+    "아동 피해"
+   ]
+  },
+  {
+   "id": "4b37b7f7-92cd-4759-a285-76b5747a497e",
+   "not_a_work": true,
+   "why": "추모 행사 참가 안내"
+  },
+  {
+   "id": "4b3834c7-dde4-4fcd-ab8f-85732b27a6e4",
+   "appeal": "결혼 케이크라는 제목에 어떤 축하와 사연이 담길까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b459c85-3dfe-4f79-bf1c-2c2a11e6c061",
+   "appeal": "꽃과 리본으로 꾸민 이웃집에서 축제의 하루를 만나보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b498449-fdf7-497a-ba88-4af47d641f5c",
+   "appeal": "가짜 정치인 대화록은 어떻게 공포를 퍼뜨리는 선전이 될까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b4bc125-a614-45ea-a282-85e169c0b843",
+   "appeal": "할머니가 바나나를 익히는 모습을 지켜보며 아이가 배운다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b50bedd-3882-4895-a796-4732fbe6fd29",
+   "appeal": "태양 아래의 자리를 찾아가는 짧은 과학소설을 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b5bfe01-78eb-4aeb-b8bb-91dc6a7da3be",
+   "appeal": "경기를 보며 먹는 간식의 값은 어떤 재료에서 더 오를까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b7a68df-1775-4e31-a8fe-27492e3abe48",
+   "appeal": "힘센 악어는 원숭이만큼 영리할까? 이야기 속에서 살펴보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b87710d-378a-471f-a423-59c9fa157ba9",
+   "appeal": "출산 뒤에도 돌봄이 이어져야 할 인도의 현실을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b8d84a4-cd38-441d-9de4-6f97bd8087e6",
+   "appeal": "가뭄의 마을로 이사한 네사는 물 길어 오는 일을 어떻게 볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b940536-fb35-4767-bc85-96adb48e2d2b",
+   "appeal": "교장 선생님이 결혼 피로연에 누구를 초대하는지 문을 두드려보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b9a269a-1837-41ec-abba-57b839dfed0a",
+   "appeal": "감시를 폭로한 스노든과 시민의 사생활 권리를 대화로 살핀다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ba088d0-340b-458f-93ea-14611f734584",
+   "appeal": "홍역 같은 바이러스 질환에 맞설 새 약을 연구자들이 살핀다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ba2f650-4d88-4e2b-921f-4bed68457bfc",
+   "appeal": "기묘한 온라인 논쟁을 문서와 편지 속 웃음으로 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4babd47e-e96f-4622-8cca-b80075b531f4",
+   "appeal": "오토바이 택시의 새 규칙은 인도 도시의 이동을 도울까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bba5f8a-9f6f-40fa-81f2-f560db69024e",
+   "appeal": "몸에 좋은 세균이 단단한 뼈를 지키는 데 관여할까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bbbb476-f6bc-49f8-8d3a-a0741e97370b",
+   "appeal": "원숭이와 쌍둥이가 함께 나오는 옛이야기를 들어보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bbc0d06-cdb4-4483-a3f5-1019427a9ec1",
+   "appeal": "찰리 챈이 이어가는 수사의 길을 따라 읽어 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bbd4516-bf7d-4ea1-a5ce-d4d25dcc5702",
+   "appeal": "의식과 종교적 상상이 일상의 인물을 통해 펼쳐진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bbe1893-7dbf-46f6-981e-95f4de4a829b",
+   "appeal": "잠시 멈춘 인도와 미국의 무역 협상에는 무엇이 걸렸을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bd2c7da-5676-4873-b5e5-6b4b253c775d",
+   "appeal": "기어라 그림자라는 제목이 낯선 공포의 이미지를 만든다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "4bdc5227-4017-4427-a90c-eea3a07d3d27",
+   "appeal": "유명인의 죽음이라는 사건에서 사람들의 관계를 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "죽음"
+   ]
+  },
+  {
+   "id": "4bdf4199-778a-4daf-b955-f60412a88845",
+   "appeal": "빛을 삼킨 듯한 검은 공간의 기록을 더듬어 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4be4217b-a707-49e2-82b4-4e8ea9e9cc89",
+   "appeal": "인도의 조하 쌀 성분과 대사 질환의 관계를 연구자들이 살핀다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4be43666-2794-4545-9641-b5524692227c",
+   "appeal": "국가를 위한 봉사라는 제목이 개인에게 무엇을 요구할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bed49bf-7ae8-46be-bc96-3802fdc1d1d8",
+   "appeal": "새로 임명된 그레나다 주교에 관한 소식을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  }
+ ]
+}

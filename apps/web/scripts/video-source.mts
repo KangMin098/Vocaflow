@@ -32,6 +32,7 @@ import {
 } from '../src/lib/framework/flow'
 import { SERIES_CATALOG } from '@vocaflow/library-pipeline/textbook-series-catalog'
 import { SERIES_SPINE } from '@vocaflow/library-pipeline/textbook-series'
+import { bundleSeries, shippedSeriesOf } from '../src/lib/textbook/video-bundle-series'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.resolve(HERE, '../../..')
@@ -277,10 +278,10 @@ async function main(): Promise<void> {
     // 광고하게 되고, 그것이 방금 고친 바로 그 거짓이다.
     throw new Error(`조판 기록을 못 읽었다 — 시리즈 출고 여부를 모른 채 번들을 굽지 않는다: ${renderErr.message}`)
   }
-  const shippedSeries = new Set<string>(
-    (renderRows ?? []).map((r) => (r as { series: string | null }).series ?? 'reading'),
-  )
-  const series = SERIES_CATALOG.map((s) => ({
+  const shippedSeries = shippedSeriesOf((renderRows ?? []) as Array<{ series: string | null }>)
+  // 낸 권이 하나도 없는 시리즈는 **뺀다**(REVIEW-3 5) — 학교급 브랜드 28 시리즈가 카탈로그에
+  // 들어온 뒤 한 권도 안 찍은 시리즈가 `draft` 로 광고 번들에 실리고 있었다.
+  const series = bundleSeries(SERIES_CATALOG, shippedSeries).map((s) => ({
     id: s.id,
     brand: s.brand,
     question: s.question,

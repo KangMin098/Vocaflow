@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-05T13:16:38.370Z",
+  "commit": true,
+  "rows": 300,
+  "changed": 300,
+  "written": 300,
+  "total": {
+    "pass": 300,
+    "hold": 0,
+    "reject": 0
+  },
+  "by_source": {
+    "zen_habits": {
+      "pass": 300,
+      "hold": 0,
+      "reject": 0
+    }
+  },
+  "reasons": {}
+}

@@ -1,0 +1,609 @@
+{
+ "items": [
+  {
+   "id": "c854a9d3-f232-4629-9d23-2db1aecef5ec",
+   "appeal": "백룸에서 만난 다정한 존재 '신디'. 위험한 세계 속 친절함은 왜 이렇게 씁쓸할까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c85dcbcb-6008-4736-9daf-5f133d8413d4",
+   "appeal": "의료 기록 같은 거대한 데이터로 건강 수수께끼를 푼다. 생물정보학이 하는 일을 소개한다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c85e6440-0e96-4424-8425-feec03f4b914",
+   "appeal": "새벽부터 해 질 녘까지, 학생의 눈으로 본 바쁜 해의 하루.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8627ea5-b0e4-4edd-924c-a48a91497e5d",
+   "appeal": "연을 살 돈이 없는 에디는 직접 만들기로 한다. 과연 하늘 높이 날 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c86a9f94-1ca2-4f18-b49e-cf049526768d",
+   "appeal": "알츠하이머 위험이 큰 사람의 뇌 혈류를 늘린 약물. 뇌의 노화를 늦출 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c86f71aa-a233-433e-9136-dd19ca26bcf5",
+   "appeal": "양치기 소녀가 저주받은 왕자를 사랑하게 된다. 왕자는 영원히 백조로 남을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c894b08a-0965-4578-9971-4b0853528afd",
+   "appeal": "코끼리와 정령 중 누가 더 셀까? 힘겨루기를 다룬 아프리카 옛이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c895586d-d716-4315-9008-a8fad7330d0e",
+   "appeal": "커피를 꾸준히 마시면 장내 세균뿐 아니라 장의 작동 방식까지 바뀐다?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "c897fa07-d623-4689-b0a2-4304a3718e65",
+   "appeal": "음식의 3분의 1이 버려진다. 음식물 쓰레기를 줄이면 돈도 지구도 아낄 수 있다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8aa983b-a219-4879-8176-2a770e8e0612",
+   "appeal": "끝없이 이어진 노란 벽지와 웅웅대는 형광등. 현실에서 '빠져나와' 떨어지는 백룸의 첫 공간.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8acf12b-1c37-4825-ab88-50e2e86c7e22",
+   "appeal": "여러 레벨로 통하는 문들이 모인 '허브'. 이 복도에서 어느 문을 열어야 할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8b8e2c6-dc9a-43f5-99e8-5d52373306b3",
+   "appeal": "공주가 농부가 될 수 있을까? 직접 읽고 답을 찾아보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8bd1e85-1095-406f-a48f-cb081d7399de",
+   "appeal": "찰리 챈의 작가 비거스가 들려주는 열 편의 이야기. 반전과 재치가 담긴 단편 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c8be8927-3146-440b-871a-4a6ab7ed04c1",
+   "appeal": "세계를 찍어 내는 공장? 정체를 알 수 없는 산업 공간을 다룬 미스터리 레벨.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8c08ba4-44fb-4ead-9c5e-68a6f9a1022c",
+   "appeal": "온라인 나이 확인이 오히려 개인정보를 위험에 빠뜨린다. 그 현실을 파헤친 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8c9e49b-0f9b-43ba-93a9-eb3ed5f1b3ba",
+   "appeal": "학교마다 다르다. 도움이 필요한 아이들을 위한 특별한 학교를 소개한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8ca9c0d-f2b0-45f3-aabd-b32cd9981e2b",
+   "appeal": "마을의 물이 바닥나고 있다. 케이트는 물 낭비를 막을 방법을 찾아야 한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8d51e01-e22e-40da-938f-57cd42690900",
+   "appeal": "올챙이들은 궁금하다. 왜 새처럼 날 수 없을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8d9e65f-07ce-4e61-9f35-8eda14ad3d6f",
+   "appeal": "소리가 귀로 들어가면 어디로 갈까? 듣는 과정을 따라가는 과학 글.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8db23a0-2df5-4342-81f5-4a50d1c46999",
+   "appeal": "치유·발견·생존·관계를 다룬 아홉 편의 짧은 이야기. 성인 문해 학습자를 위해 쓴 읽기 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8eb90d1-5d36-4d09-ac83-9a39e12066c0",
+   "appeal": "아프리카 사파리에서 벌어지는 살인. 짐승과 사람 중 무엇이 더 위험할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "c8f065fe-15f2-49c8-8e8f-9e49a281cc9a",
+   "appeal": "코알라 블링키 빌과 함께하는 ABC 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c8f2b776-4fb3-4820-932b-520d8026a110",
+   "appeal": "헬리콥터로 남극 빙붕 아래 바다를 잰다. 따뜻한 바닷물이 얼음을 녹이는 현장.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8fdcaac-9304-435b-b97c-09e414be5364",
+   "appeal": "'소들의 왕자'라는 기묘한 제목의 백룸 이야기. 기억과 상실이 얽힌 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8feb66e-0dbd-4ea6-8de7-8621e49c8416",
+   "appeal": "저주받은 루비에 얽힌 모험. 존 울리히 기지의 펄프 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9067139-15f9-47c0-9d6f-dd5c4d200927",
+   "appeal": "게으른 아난시 때문에 거미 다리가 가늘고 길어졌다고? 유쾌한 유래 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c906c9f7-6def-4c3d-90dc-c183dc9542d2",
+   "appeal": "러시아가 에스토니아·핀란드 국경 근처에 길을 낸다. 위성 사진이 말해 주는 것과 말해 주지 못하는 것.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c907dd7a-6c9b-4797-a559-33a7b7a816ed",
+   "appeal": "학교 종이 울리면 할아버지가 데리러 온다. 파티마의 오후엔 무슨 일이 기다릴까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c90ac8e8-faac-4c71-b545-d0e0c5956f97",
+   "appeal": "도로시 월의 호주 그림 이야기. 숲속 동물 친구들의 씩씩한 모험.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c90fb62d-4ea8-41d5-9989-08935d9694e7",
+   "appeal": "수다쟁이 칼라부셰가 말 때문에 곤경에 빠진다. 그런데 그 말이 그녀를 구하기도 한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c910bc66-6779-41a0-9e2f-b3fa1f8a3131",
+   "appeal": "밤의 불빛이 동물에게 어떤 해를 끼칠까? 불을 꺼야 하는 이유.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c91611e8-fcfb-4606-b56d-5cfd8f5acbdf",
+   "appeal": "백악관의 기자 출입 금지 조치에 법원이 다시 제동을 걸었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c920ad1a-eada-4c84-8f0c-69d6441d5fa6",
+   "appeal": "뇌종양 항암제는 하루 중 언제 먹느냐에 따라 효과가 다를 수 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9247674-d7c6-4cac-8f0c-ccb71876ee85",
+   "appeal": "목장 카우보이들이 엉뚱한 목표에 매달린다. B.M. 바우어의 유쾌한 서부 소설.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c9272f05-4235-4b46-ad11-454cc5bbe008",
+   "appeal": "인도의 터번은 어떻게 만들어지고 무엇을 뜻할까? 다양한 문화를 보여 주는 정보 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "c937b48a-d471-49ce-9fde-34fee15729d1",
+   "appeal": "시시미가 기사 작위를 받는 날, 페퍼와 친구들 사이에 소동이 벌어진다. 마녀 웹툰 한 편.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c93fbbe9-5a42-4a14-9bd1-8b7f02d6a62b",
+   "appeal": "같은 기록자의 또 다른 날의 일지. 낯선 세계의 일상이 조금씩 드러난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9422f03-3efb-4450-ad3f-b0de3a6317f6",
+   "appeal": "기본 방법에 대한 학술 문서 형식의 짧은 글. 무엇의 '방법'인지 따라 읽으며 추리하게 된다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c948ea43-9ba6-4ac9-a909-653791d1cb64",
+   "appeal": "연방 정부 없이 주 정부만으로 기후 변화와 싸울 수 있을까? 의외로 큰 효과를 보여 준다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c94a7d46-0942-4d8c-8613-fe7bfd935e79",
+   "appeal": "탑승 시간을 5분 늘렸더니 정시 출발이 32% 늘었다. 작은 변화의 큰 효과.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c94bdbae-dc91-4909-9660-e22ff3c80d24",
+   "appeal": "나이지리아가 전국 학교에 디지털 도서관을 세운다는 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c94e9a1d-791c-4103-8c0f-04276c65251b",
+   "appeal": "옷을 빨 때마다 미세 섬유가 강과 바다로 흘러간다. 옷이 일으키는 오염.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9524941-68b0-4dc7-bfe8-75b340e66c2b",
+   "appeal": "두 개의 별이 뜬 들판. 형식을 비튼 쓸쓸한 백룸 레벨 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c95632a0-9249-4030-b9a5-ffb3371d2f72",
+   "appeal": "말라위에서 항생제가 듣지 않는 요로감염이 늘고 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c969a3ab-9490-409f-92b8-d47633dcf848",
+   "appeal": "기억을 떠올리는 방식이 기억 자체를 바꾼다? 변하는 기억에 대한 연구.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c97aff58-7b2d-4ca2-a833-0a429d69930a",
+   "appeal": "고양이와 개가 지도를 들고 보물찾기에 나선다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c985d84f-3a54-447f-9fd7-3d0c1b7312dc",
+   "appeal": "할머니가 숨을 거두는 날 쓴 글. 죽음을 피하지 않고 존중하며 맞는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c98df6f3-db59-4f2c-b727-730560c32511",
+   "appeal": "산호초 속으로 풍덩! 기묘하고 아름다운 바다 생물을 만나 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c991863b-32e8-4680-9db2-02ba791783a0",
+   "appeal": "노래가 파킨슨병 환자의 목소리를 되살렸다. 음악과 뇌의 연구.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c99a4559-935f-478c-93c0-cb914d6df3a1",
+   "appeal": "밥 먹고 가슴이 타는 듯한 느낌, 위식도 역류는 왜 생길까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9a0ef65-f7e1-4f28-8ac5-dc40686c14fa",
+   "appeal": "수천만 명이 모인 쿰브 멜라 축제는 쓰레기를 어떻게 처리했을까? 인도 쓰레기 문제의 교훈.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9a82f18-3712-4cb9-a26b-33572cad57e8",
+   "appeal": "두 잠수부가 본 열대 바다. 물속 세상을 자세히 들여다보게 하는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9ab06e6-9236-4e39-968f-024fcb52898a",
+   "appeal": "벼룩은 엄청난 점프 선수지만 병원균도 옮긴다. 반려동물 몸의 작은 곤충 이야기.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9ae3bd2-6eec-4955-b804-c602f2c5e8ed",
+   "appeal": "도도가 엄마와 숨바꼭질을 한다. 도도는 무엇을 찾을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9b1faba-f26d-4b8b-88d1-8fa4c0e9fe74",
+   "appeal": "문제 해결 문서처럼 쓴 백룸 단편 공모전 수상작. 차가운 형식 뒤에 씁쓸한 이야기가 숨어 있다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9b5a7a9-a198-4e1e-b079-ac46480b3516",
+   "appeal": "연쇄 살인범이 도는 밤, 외딴 저택에 갇힌 젊은 하녀. 영화 「나선 계단」의 원작 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c9ba3e04-3a60-40b0-88a8-4d5aeaaecd06",
+   "appeal": "태양의 자기장은 어떻게 생기고 왜 중요할까? 태양의 비밀을 푸는 연구.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9c7b702-d29c-4c3e-ac57-75e5e3285d65",
+   "appeal": "형이상학적 건축 입문서? 공간과 현실을 짓는 법을 다룬 기묘한 학술 문서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9cc04ba-f9c1-478b-bafb-cfd2a524c2f8",
+   "appeal": "시골 마을 소년이 자라 심장 전문의가 되었다. 남아공 의사 봉가니 마요시의 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  }
+ ]
+}

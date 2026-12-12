@@ -1,0 +1,92 @@
+{
+  "bookId": "8211f810-0a54-401e-bdab-b22c49d2abbe",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "ddb6024d06b46457294001a3048b1e02ca340aaddfdc01f5ac562bb644fbf939",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "title": "Containment and hidden instructions",
+          "start": 0,
+          "end": 5129,
+          "alt": "어두운 기록 보관실에서 사람이 없는 단말기만 민트색으로 빛나며 우연히 발견된 기록의 불안을 드러낸다.",
+          "clue": "Notify the Help Desk that your workstation has a DAMMERUNG contamination.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2718/p001-v1"
+        },
+        {
+          "number": 2,
+          "title": "Andrews’s note",
+          "start": 5131,
+          "end": 8258,
+          "alt": "서버 옆의 앤드루스가 코드를 고치며 책상의 음료와 미개봉 약을 앞에 둔다. 쇠사슬은 없는 수정본이다.",
+          "clue": "mostly spent my time trying to slow the algorithm",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2718/p002-v2"
+        },
+        {
+          "number": 3,
+          "title": "The permanent recording",
+          "start": 8260,
+          "end": 11952,
+          "alt": "고령의 미리엄이 마이크 앞에서 기록을 시작하고 젊은 기술자가 자격 토큰을 받는다.",
+          "clue": "Just speak naturally into the microphone.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2718/p003-v1"
+        },
+        {
+          "number": 4,
+          "title": "Roger Sheldon returns",
+          "start": 11954,
+          "end": 16174,
+          "alt": "차분한 로저가 격리실 유리 안에 서 있고 의사와 경비원이 관찰한다.",
+          "clue": "We kept him under quarantine in a containment unit for thirty days.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2718/p004-v1"
+        },
+        {
+          "number": 5,
+          "title": "The search for immortality",
+          "start": 16176,
+          "end": 18183,
+          "alt": "로저와 미리엄이 작은 탁자 너머로 마주 보며 영원한 생명에 관해 묻는다.",
+          "clue": "capable of sustaining life indefinitely.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2718/p005-v1"
+        },
+        {
+          "number": 6,
+          "title": "Roger’s testimony",
+          "start": 18185,
+          "end": 21990,
+          "alt": "녹음기와 바다 위로 흩어지는 파형이 로저가 증언한 고립감을 비유한다. 실제 초자연 현상 장면을 확정한 그림은 아니다.",
+          "clue": "I was certainly, absolutely, totally alone",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2718/p006-v1"
+        },
+        {
+          "number": 7,
+          "title": "The emergency council",
+          "start": 21992,
+          "end": 24144,
+          "alt": "세 감독관이 긴 회의 탁자에서 원격 위원회를 보며, 한 화면은 끊기고 다른 화면에서는 의료진이 위원을 살핀다.",
+          "clue": "an immediate emergency session in teleconference.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2718/p007-v1"
+        },
+        {
+          "number": 8,
+          "title": "Protocol 17 and the final record",
+          "start": 24146,
+          "end": 26730,
+          "alt": "미리엄이 닫힌 격벽 밖에서 손을 대고 안으로 돌아가고 싶어 한다. 문 아래 붉은 빛만 보인다.",
+          "clue": "nearly crushed by the bulkhead as it slammed into place.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2718/p008-v1"
+        }
+      ]
+    }
+  ]
+}

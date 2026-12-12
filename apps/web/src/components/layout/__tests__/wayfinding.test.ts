@@ -18,13 +18,18 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-import { SURFACES, SURFACE_ORDER } from '@/lib/framework/axes'
+import { AUDIENCE_BANDS } from '@/lib/learner/audience'
 
 import {
   ASIDE_GROUP,
+  COURSE_BY_BAND,
+  CURRICULUM_ITEM,
   FOOTER_ITEMS,
   META_ITEMS,
   NAV_GROUPS,
+  PICTURE_BOOK_ITEM,
+  learnerSlots,
+  shellBandForPath,
   type NavItem,
 } from '../sidebar-config'
 
@@ -101,6 +106,10 @@ const allNavItems: NavItem[] = [
   ...NAV_GROUPS.flatMap((g) => g.items.flatMap((i) => i.children ?? [])),
   ...ASIDE_GROUP.items,
   ...FOOTER_ITEMS,
+  // 2026-12-05 — 구간별 과정 칸(segment-design ⑤). 고등의 Cast 는 FOOTER_ITEMS 와 같은 항목이다.
+  ...Object.values(COURSE_BY_BAND).filter((i) => !FOOTER_ITEMS.includes(i)),
+  CURRICULUM_ITEM,
+  PICTURE_BOOK_ITEM,
 ]
 
 const under = (pathname: string, prefix: string) =>
@@ -113,12 +122,11 @@ function sidebarCovers(route: string): boolean {
   )
 }
 
-/** 하단 탭(모바일)이 이 경로에서 켜지는가. */
+/** 하단 탭(모바일)이 이 경로에서 켜지는가 — 어느 구간의 탭 줄에서든(과정 칸은 구간마다 다르다). */
 function tabBarCovers(route: string): boolean {
-  return SURFACE_ORDER.some((id) => {
-    const s = SURFACES[id]
-    return under(route, s.href) || (s.owns ?? []).some((p) => under(route, p))
-  })
+  return [...AUDIENCE_BANDS, null].some((band) =>
+    learnerSlots(band).some((s) => under(route, s.href) || s.owns.some((p) => under(route, p))),
+  )
 }
 
 describe('위치 표시 — 모든 학습자 화면에 소유자가 있다', () => {
@@ -139,12 +147,12 @@ describe('위치 표시 — 모든 학습자 화면에 소유자가 있다', () 
     ).toEqual([])
   })
 
-  it('모바일 — 하단 탭 넷 중 하나가 켜진다', () => {
+  it('모바일 — 하단 탭 중 하나가 켜진다', () => {
     const orphans = routes.filter((r) => !TABBAR_EXEMPT.has(r) && !tabBarCovers(r))
     expect(
       orphans,
       '이 화면들에서는 하단 탭이 전부 꺼진다(모바일에는 셸 메뉴가 없다) — ' +
-        'axes.ts SURFACES 의 알맞은 표면에 owns 를 더할 것',
+        'sidebar-config.ts learnerSlots 의 알맞은 칸에 owns 를 더할 것',
     ).toEqual([])
   })
 
@@ -156,5 +164,21 @@ describe('위치 표시 — 모든 학습자 화면에 소유자가 있다', () 
         expect(stolen, `${item.label} 의 owns '${p}' 가 ${stolen.join(', ')} 를 삼킨다`).toEqual([])
       }
     }
+  })
+})
+
+describe('미취학 놀이 화면 — 셸 메뉴는 세 칸', () => {
+  it('/play 는 보는 사람 구간과 상관없이 미취학 세 칸', () => {
+    for (const band of [null, ...AUDIENCE_BANDS]) {
+      const slots = learnerSlots(shellBandForPath('/play', band))
+      expect(slots.map((s) => s.key)).toEqual(['today', 'course', 'library'])
+    }
+    expect(shellBandForPath('/play/', 'general')).toBe('preschool')
+  })
+
+  it('다른 주소는 학습자 구간 그대로 — /play/<게임> 포함', () => {
+    expect(shellBandForPath('/phonics', 'general')).toBe('general')
+    expect(shellBandForPath('/play/wordblitz', 'high')).toBe('high')
+    expect(shellBandForPath(null, null)).toBeNull()
   })
 })

@@ -119,6 +119,12 @@ export interface SeriesRung {
   types: SeriesItemType[]
   /** 왜 이 유형 구성인가. */
   rationale: string
+  /**
+   * 대상 표기 — `vocaflow_levels.kr_reality_line` · `kr_advanced_line`(`level-scale.ts`).
+   * 브랜드 포트폴리오(2026-12-05) 이후의 새 권만 갖는다. 있으면 `schoolBand` 도 이 표기로 찍힌다.
+   * 기존 세 시리즈는 없다 — 옛 라벨을 옮기는 일은 별도 결정이다(V_LEVEL_KR_BASELINES S1).
+   */
+  audience?: { reality: string; advanced: string }
 }
 
 /**

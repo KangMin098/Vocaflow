@@ -59,7 +59,7 @@ describe('학습지도 여정의 기록 경계', () => {
   it('계획 수행과 재점검의 현재 위치는 기존 상태에서만 온다', () => {
     const html = (over: Record<string, unknown>) =>
       renderToStaticMarkup(<GoalJourneyV2 view={viewOf({ reached: {cellsMet:false,scoreMet:false}, checkpoints: [], ...over })} />)
-    expect(html({ planFrozen: false })).toMatch(/aria-current="step"[^>]*>.*내 오답과 약점/)
+    expect(html({ planFrozen: false })).toMatch(/aria-current="step"[^>]*>.*내 오답과 남은 자리/)
     expect(html({ checkpoints: [{}] })).toMatch(/aria-current="step"[^>]*>.*지도 복귀·재점검/)
   })
   it('장문 지칭과 삽입은 첫 판단이 다르며 답이나 성취 판정을 만들지 않는다', () => {

@@ -12,10 +12,11 @@ import {
   ShieldCheck,
   Users,
   ArrowLeft,
+  Map as MapIcon,
 } from 'lucide-react'
 import { ADMIN_SECTIONS, getAdminLocation } from '@/lib/admin/navigation'
 
-const ICONS = [Gauge, Library, Factory, BookOpenText, Users, Compass, ShieldCheck]
+const ICONS = [Gauge, MapIcon, Library, Factory, BookOpenText, Users, Compass, ShieldCheck]
 /** Compatibility export for source audits. Only the seven parent entries appear in the rail. */
 export const SIDEBAR_NAV = [
   {

@@ -1,0 +1,32 @@
+{
+  "source": "comic_book_plus",
+  "as_of": "2026-12-06",
+  "decision": "skip",
+  "candidates": 0,
+  "hold": 0,
+  "harvest_eligible": 0,
+  "robots_available": false,
+  "robots_listing_permission_verified": false,
+  "terms_listing_permission_verified": false,
+  "skip_reason": "Robots unavailable or access challenge; listing permission cannot be established",
+  "observed_robots_status": 403,
+  "observed_challenge": true,
+  "source_requests": {
+    "robots": 1,
+    "legal": 0,
+    "lists": 0,
+    "item_pages": 0,
+    "images": 0,
+    "body": 0,
+    "downloads": 0,
+    "auth": 0
+  },
+  "account_creation": 0,
+  "db_writes": 0,
+  "body_source": null,
+  "notes": [
+    "No list candidates copied from search results because robots permission was not verified",
+    "No alternate user agent, proxy, session, manual browser or login used to bypass challenge",
+    "Historical repository robots policy is historical evidence only; current robots directives remain unverified"
+  ]
+}

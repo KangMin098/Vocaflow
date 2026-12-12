@@ -13,7 +13,7 @@ const NOW = new Date('2026-12-04T00:00:00Z')
 const STRICT = { market: ['KR', 'US'] as Array<'KR' | 'US'>, commercial: true, derivatives: true, allowShareAlike: false }
 const pd = (deathYear: number | null, extra: Partial<Parameters<typeof rightsVerdict>[0]> = {}) =>
   rightsVerdict(
-    { license: 'PD-US', author: { name: 'A', deathYear }, translated: false, translators: [], publishedYear: null, ...extra },
+    { license: 'PD-US', author: { name: 'A', deathYear }, translated: false, translators: [], publishedYear: 1900, ...extra },
     STRICT,
     NOW,
   )
@@ -21,6 +21,12 @@ const cc = (license: string, rights = STRICT) =>
   rightsVerdict({ license, author: { name: 'A', deathYear: null }, translated: null, translators: [], publishedYear: null }, rights, NOW)
 
 describe('rightsVerdict — §5.2 판정표', () => {
+  it('미국 발행연도 미상은 PD를 추정하지 않고 한국 전용을 명시 허용할 때만 통과한다', () => {
+    expect(pd(1900, { publishedYear: null })).toMatchObject({ us: 'unknown', verdict: 'hold' })
+    const input = { license: 'PD-US', author: { name: 'A', deathYear: 1900 }, translated: false, translators: [], publishedYear: null }
+    expect(rightsVerdict(input, { ...STRICT, allowKrOnly: true }, NOW)).toMatchObject({ us: 'unknown', verdict: 'pass', territory: 'kr_only' })
+    expect(rightsVerdict(input, { ...STRICT, market: ['US'] }, NOW).verdict).toBe('hold')
+  })
   it('공유저작물 + 사망 ≤ 1962 → pass', () => {
     const v = pd(1962)
     expect(v).toMatchObject({ kr: 'free', us: 'free', verdict: 'pass' })
@@ -31,7 +37,7 @@ describe('rightsVerdict — §5.2 판정표', () => {
   })
   it('KR 을 market 에서 빼면 1963 이후 사망도 pass', () => {
     const v = rightsVerdict(
-      { license: 'PD-US', author: { name: 'A', deathYear: 1970 }, translated: false, translators: [], publishedYear: null },
+      { license: 'PD-US', author: { name: 'A', deathYear: 1970 }, translated: false, translators: [], publishedYear: 1900 },
       { ...STRICT, market: ['US'] },
       NOW,
     )
@@ -123,6 +129,15 @@ describe('요청 명세', () => {
     expect(ok.ok && ok.request).toMatchObject({ audience: 'teen', count: 3, rank: 'popularity', after: 'enqueue' })
     const bad = normalizeSourcingRequest({ utterance: 'x', genres: ['dragons' as never], count: 99 }, ['gutenberg'])
     expect(bad.ok).toBe(false)
+  })
+
+  it('괴담·한국 SCP·옛날 만화 표지를 요청 형태에 고정한다', () => {
+    const horror = normalizeSourcingRequest({ utterance: '무서운 이야기 추천해줘', kind: 'book', genres: ['fantasy'] }, ['scp_wiki'])
+    expect(horror.ok && horror.request).toMatchObject({ kind: 'short_story', genres: ['horror'] })
+    const ko = normalizeSourcingRequest({ utterance: '한국 SCP 추천해줘', genres: ['science'] }, ['scp_int'])
+    expect(ko.ok && ko.request).toMatchObject({ kind: 'short_story', genres: ['horror'], originBranch: 'ko' })
+    const comic = normalizeSourcingRequest({ utterance: '옛날 만화 추천해줘' }, ['digital_comic_museum'])
+    expect(comic.ok && comic.request).toMatchObject({ kind: 'comic', genres: [] })
   })
 })
 

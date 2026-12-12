@@ -1,0 +1,597 @@
+{
+ "items": [
+  {
+   "id": "7b2362da-1f4c-4be2-b154-3028519b09d9",
+   "not_a_work": true,
+   "why": "인터뷰 대상 시장 후보를 고르는 편집 방침 공지"
+  },
+  {
+   "id": "7b239af4-d589-4d6a-81b5-69243e952caf",
+   "appeal": "붉은 손톱이라는 제목을 따라 낯선 소설의 세계를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b23e5b2-7431-4a84-9bef-41859b46af7f",
+   "appeal": "졸음이 오는 시간을 몸의 발달과 건강의 관점에서 살펴본다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b3321ab-8ce6-4492-95d6-764507d6e5f4",
+   "appeal": "학교에 갈 준비를 하는 보보가 잊은 것은 없을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b3546bf-7647-4980-82b5-2dfa9ceee905",
+   "appeal": "축제에 가고 싶은데 인형이 없는 팁은 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b3e6de9-e032-4bc4-96ea-6d18aaa5aa0d",
+   "appeal": "궁지에 몰린 불도그 드러먼드의 이야기를 읽어 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b3ea5b2-dffd-4031-8881-878298726ac2",
+   "appeal": "개미가 닿는 곳에 둔 복숭아를 일상의 시로 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b4137c7-9038-4d5c-be9a-85cd955c2617",
+   "appeal": "집으로 향하는 첫 장에서 그리움과 공포의 흔적을 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "7b433ea6-1c78-415c-b8d8-7033bc0e0087",
+   "appeal": "생쥐의 만성 통증을 끄는 뇌의 장치는 무엇일까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b439c77-b3aa-4635-8a4c-ca9e979e57d7",
+   "appeal": "숙제로 잠자리를 관찰하는 두 아이에게 포획은 쉽지 않다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b4c456a-9cb7-4c6e-9e2a-cacb62ed86fa",
+   "appeal": "내가 살던 런던이라는 시선을 따라 도시의 시간을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b4d0a43-d8f9-4e88-9a02-0212c524484e",
+   "appeal": "영리한 아기 고양이와 표범은 왜 친구가 아니게 됐을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b5cb059-5482-4342-9cea-abb92d574c49",
+   "appeal": "함께 내린 두 빗방울 중 하나만 증발하면 다시 만날 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b66414e-4c9d-4fbf-a115-9084d6e26c71",
+   "appeal": "기침 나는 꼬마 마녀가 주문을 외우면 어떤 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b747a63-5c6e-490c-97b2-0eef66367c27",
+   "appeal": "새 교황대사가 돌아온다는 소식은 지역 교회에 어떤 뜻일까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b7a47b3-fd21-41ef-bf95-da99786d5a3b",
+   "not_a_work": true,
+   "why": "작품 제목 대신 TITLE 자리표시자만 있음"
+  },
+  {
+   "id": "7b7e535b-cb35-4dca-a2d8-2c705d616e0f",
+   "appeal": "야영지의 아름다움이라는 제목으로 소설의 장면을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b7e7eb6-f9bf-4d0a-8e44-4d4346f169d9",
+   "appeal": "책 괴물이라는 낯선 존재가 만드는 드라마를 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b8e251b-2225-4180-88bb-04312003d3c4",
+   "appeal": "코난의 세계를 이루는 하이보리아 시대의 발상을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7ba8c7a8-9455-4809-bd3c-0290658e9597",
+   "appeal": "반복하는 생각도 습관이라면 무엇을 연습하고 있는 걸까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7ba9e29f-f531-4684-95ca-66a0c60aba66",
+   "not_a_work": true,
+   "why": "작품 제목 대신 TITLE 자리표시자만 있음"
+  },
+  {
+   "id": "7bad1cef-cf6d-4848-ad45-3291161313b5",
+   "appeal": "병원비 지원이 끝난 난민 가족은 치료를 어떻게 이어갈까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(난민)"
+   ]
+  },
+  {
+   "id": "7bb1155c-7118-4d75-89f2-59f74e4c518e",
+   "appeal": "기후가 변한 시대에도 오래된 물 나누기 약속은 충분할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bc2d45d-c614-44ad-ac13-a98c28a15323",
+   "appeal": "금성에 달이 없는 이유가 삼켜진 달에 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bc4a766-dd0c-480c-85a1-fe0b443f9d9a",
+   "appeal": "밤의 쿵쿵 소리는 어디서 오는 걸까? 잠자리 이야기를 들어보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bc84c52-9533-4172-8d5b-87cf143c1cec",
+   "appeal": "집에서 홀로 배우는 힘은 가정의 형편과 어떻게 이어질까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bc87e9b-9a62-4df4-b91b-72cb8a71bc46",
+   "appeal": "아빠의 오토바이를 아이가 들려주는 말로 만나 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bcada5f-bf1b-4900-9ed5-755b85471230",
+   "appeal": "거미의 가늘고 긴 다리가 게으름 때문이라는 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bce27b5-dbf4-471a-b28a-16109af0c533",
+   "appeal": "첫 십자군전쟁의 이야기를 제목의 외침과 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "7bdd27fc-dce2-44f1-ad8d-383b9190710e",
+   "appeal": "새로 생긴 유전자는 어떻게 작동을 시작할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7be30707-8bbd-471f-a749-d7cbe986a2e0",
+   "appeal": "특별한 씨앗을 심는 것만으로는 충분하지 않다면 무엇이 필요할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7be61a12-15b3-40f6-9b9e-bc01be07202f",
+   "appeal": "아프리카의 디지털 의료에 필요한 투자는 어디에서 올까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7becb6d7-ec12-45f9-bb6a-a744a9373405",
+   "appeal": "한밤중 거미를 따라 걸으면 어떤 생활이 보일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bf49a3d-707b-4533-adce-dd980f3aea0c",
+   "appeal": "씻기 싫은 번티가 꾼 꿈은 마음을 바꿀 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bfd98d4-d196-4a36-b586-fb60ae783f9a",
+   "appeal": "몸값을 노린 납치에 휘말린 두 소년의 모험을 읽는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": [
+    "납치"
+   ]
+  },
+  {
+   "id": "7c0efefe-7d39-4c0a-90f9-ddd3675e64b8",
+   "appeal": "새장 속 새의 노래가 달라지면 분티는 무엇을 깨달을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c14ee3b-a9b0-4797-a273-20aa16438938",
+   "appeal": "뇌라는 제목과 인공지능의 발상이 만나는 소설을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c1516a1-f304-46e1-ba17-5b9fc865827f",
+   "appeal": "말없이 떠난 친구를 기다리는 마음을 양지와 만나 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c1eb9ad-1d77-4d9e-b4a1-e7a005c48c18",
+   "appeal": "먹는 습관이 파킨슨병과 싸우는 데 어떤 도움을 줄까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c2d2b84-730c-49ad-ad2a-689d07e03582",
+   "appeal": "낙심이 발목을 잡을 때 다시 움직일 길을 찾아본다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c322c37-2122-439e-94f6-457544a74d8d",
+   "appeal": "지적 장애가 있는 아이의 불안을 돕는 방법을 알아보자.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c32ce74-cec8-423b-a45d-43942b1d0475",
+   "appeal": "정치 소식의 중심이 방송에서 영상 창작자로 옮겨가면 무엇이 달라질까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c3b0988-c6b2-4a62-8e5d-89a898a02e18",
+   "appeal": "좋아하는 공연을 듣는 동안 뇌에서는 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c3be3dd-600e-4013-9abf-12bb42d24260",
+   "appeal": "중력파로 빛과는 다른 우주의 모습을 볼 수 있을까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c424b29-d548-4a00-b183-761f33784555",
+   "appeal": "토마토의 색 없는 성분에서 간을 지킬 가능성을 찾는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c4904f3-0cef-4a9a-8fde-c361a47c7426",
+   "appeal": "나무와 흙이 탄소를 품는 방식은 기후와 어떻게 이어질까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c4cd500-6598-4265-af19-624e5c8c7fd3",
+   "appeal": "가뭄이 깊어진 남아프리카의 식량을 지킬 새 방법은 무엇일까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c575e94-7a97-4922-a5b8-c7c003657bea",
+   "appeal": "삶 곳곳의 기술을 사람들의 손으로 통제하려면 어떻게 해야 할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c658ea1-80e7-4bfc-98e5-21384b8665fc",
+   "appeal": "해야 할 일이 같아도 하루를 더 가볍게 보낼 수 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c663ee1-8754-41a1-8a19-8d8465e0ae88",
+   "appeal": "더운 날 차갑고 달콤한 음료를 마시는 작은 즐거움을 읽는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c6a85f0-b11f-4c4a-8cdd-ac47c7ae7cf0",
+   "appeal": "다이아몬드 거래 기구의 의장직은 어떤 국제적 역할일까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c7006c8-45b6-4be1-a7bb-1d5f8dfc05cb",
+   "appeal": "자폐인의 직장 고민에 챗봇이 주는 조언은 적절할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c73bcd3-12af-43c8-b277-4a949a02c63e",
+   "appeal": "통합 지점의 교향곡이라는 제목에서 미스터리의 분위기를 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c7a8e97-99c6-4409-bd94-2a2d6ce0455b",
+   "appeal": "도시의 많은 사람에게 먹거리는 어떤 길로 도착할까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c97d761-d291-4158-ab9a-d9ed6904088a",
+   "appeal": "세포라는 제목에 외계 존재와 자연의 태그가 겹친다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c983382-e8b5-45a6-842d-b85e8ef354fe",
+   "appeal": "거짓일지도 모르는 소식도 믿고 싶은 이유는 무엇일까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c9aae92-954c-4e39-a690-98eb2765f5e2",
+   "appeal": "성소수자의 디지털 권리에 관해 어떤 질문들이 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7ca4179e-984e-4757-b539-10ce5ecacc0a",
+   "appeal": "개인 정보를 보고 가격을 바꾸는 기업의 논리는 공정할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7caa065e-61c1-4c91-a696-826675e8504a",
+   "appeal": "코로나 시기를 지나는 아이들의 경험을 들어보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cb4532a-4c86-43b7-be5b-da05d920d5f7",
+   "appeal": "런던의 용사라는 제목을 통해 추리 작품을 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+  "published_at": "2026-12-05T08:49:39.106Z",
+  "books": [
+    {
+      "book_id": "e76066b4-f8e7-4b6a-89f1-87e3a252373f",
+      "title": "The Hanging Stranger",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 2,
+        "published": 2
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "51ea5dbd-95a0-44ff-9eb1-e7d1155b8243",
+      "title": "Omnilingual",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 4,
+        "published": 4
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "5a4a8f1e-4b49-4b21-b7de-595fec54167a",
+      "title": "The Tunnel Under the World",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 3,
+        "published": 3
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "73c0494e-7549-4f9f-814c-49233b133301",
+      "title": "Tony and the Beetles",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "bef735b7-3f79-4c79-9784-931adf4c9abc",
+      "title": "Pictures Don't Lie",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 2,
+        "published": 2
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "79d6f119-cfcd-4972-bbc5-afd44f06efdb",
+      "title": "The Variable Man",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 5,
+        "published": 5
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "89a26551-faae-4b49-8571-0c7d1697431f",
+      "title": "Angel's Egg",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 3,
+        "published": 3
+      },
+      "learner_visible": true
+    }
+  ]
+}

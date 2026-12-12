@@ -53,6 +53,7 @@ import { useToast } from '@/components/ui/Toast'
 import { annotateSupport } from './text-content-helpers'
 import { chapterProgressPercent } from './chapter-progress'
 import { ArticlePracticeEntry } from './article-practice-entry'
+import { ArticleAttributionBlock } from '@/components/articles/ArticleAttributionBlock'
 
 
 const MODE_STATUS: Record<ModeKey, ModeStatus> = {
@@ -832,6 +833,13 @@ export default function WorkspacePage({ params }: PageProps) {
 
         {/* R0 — 이 기사의 발췌 연습: 있음 → 링크 · 없음 → 없음 · 조회 실패 → 안내 + 연습 페이지 링크(T-0204) */}
         {!(isFullscreen && illustratedPage) && <ArticlePracticeEntry practice={ctx?.articlePractice} />}
+
+        {/* LCP 소싱 기사형 — 출처 표시 의무(리더 /library/scripts 와 같은 블록) */}
+        {ctx?.articleAttribution && (
+          <div className="mx-auto max-w-[680px] px-6 pb-8 md:px-8">
+            <ArticleAttributionBlock attribution={ctx.articleAttribution} />
+          </div>
+        )}
 
         {/* Chapter bottom nav — 책 chapter context 만 (사용자 직접 입력 텍스트는 Pagination) */}
         {!illustratedPage && ctx?.libraryBookId && ctx.chapterIdx != null && ctx.chapters.length > 1 && (

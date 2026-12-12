@@ -1,0 +1,149 @@
+{
+  "bookId": "3050838e-b62a-4f80-b86b-10b3871c75db",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "71152105241cb49a6bdff80381dc247859d707ce3e7bff6c6cf26b0556e03050",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 2900,
+          "alt": "지구 너머 열린 웜홀 속에 붉은 항성의 빛을 받는 먼 바다 행성이 보인다.",
+          "clue": "This wormhole links the solar system to GN-z11",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-7999/p001-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "c049ac1d63c50533103a6e89df847076bd3ba329ad38fda9aab0d141cc5353e2",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 2,
+          "start": 0,
+          "end": 965,
+          "alt": "밤의 통신실에서 전파 수신기와 화면에 낯선 신호가 나타난다.",
+          "clue": "Does this world think?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-7999/p002-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "8592feb7d3d9ef4a6b6b3db451513ab7b7789d3e5fb2f7f575aebbfaec261a2a",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 3,
+          "start": 0,
+          "end": 2392,
+          "alt": "시아스와 애시워스가 해독된 신호를 바라보며 답신을 준비한다.",
+          "clue": "Let's draft a response.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-7999/p003-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "edbaf26f51a16667f8e5e15c7786e67cb8c1fa1c205a6dad162bf8197ac0867b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 4,
+          "start": 0,
+          "end": 9365,
+          "alt": "시아스가 여섯 팔다리를 가진 카테칸과 조심스럽게 첫 악수를 나눈다.",
+          "clue": "This is a handshake.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-7999/p004-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "b1764c1d7e7e81fca0097b7d3f855c17e54900cff8e3f68d277a7053c5e9c2d9",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 5,
+          "start": 0,
+          "end": 4371,
+          "alt": "교실에서 학생이 혼자 있던 아이를 모둠으로 초대하고 두 방문자가 지켜본다.",
+          "clue": "motioned to join another group of kids",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-7999/p005-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "de3f9d2be811c37404e8c55ae264f08dcc4e286b3c5a4d6219bfa9a4d1572f64",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 6,
+          "start": 0,
+          "end": 10094,
+          "alt": "카테칸이 세 손가락으로 된 손에 올라온 작은 지구 사마귀를 들여다본다.",
+          "clue": "a praying mantis had crawled from the tree to its hand",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-7999/p006-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "4d906a2f741c49433ad31a5366ab99d3b47c0f11ed495f833a9210789b8fb574",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 7,
+          "start": 0,
+          "end": 8678,
+          "alt": "카테칸이 첫 추상화를 자랑하고 시아스의 팔에는 파란 물감 자국이 남아 있다.",
+          "clue": "haphazard splashing of colors",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-7999/p007-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "fbba5ac298ae278a6b4e8d4dbec09deda372af85f0b448747c2bcdc128c75a02",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 8,
+          "start": 0,
+          "end": 12159,
+          "alt": "Nest의 알 보육실에서 시아스가 손전등으로 알 속 희미한 형체를 살핀다.",
+          "clue": "I kneeled down with a flashlight",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-7999/p008-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "256054333d4eb47ad029b3a60dce6d85ad17e34419d151f38ff0651a12adabf3",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 9,
+          "start": 0,
+          "end": 4545,
+          "alt": "혼자 남은 카테칸이 동굴 벽에 별과 인간, 케라디드를 그린 뒤 붓을 내려놓는다.",
+          "clue": "my landscape of stars with a Keradid and a Human looking to one another",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-7999/p009-v1"
+        }
+      ]
+    }
+  ]
+}

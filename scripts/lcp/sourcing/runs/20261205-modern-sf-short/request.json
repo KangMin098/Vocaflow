@@ -1,0 +1,35 @@
+{
+  "utterance": "학생들이 좋아하는 현대 SF 단편 인기순 3편 큐레이션해줘",
+  "kind": "short_story",
+  "genres": [
+    "sci_fi"
+  ],
+  "audience": "teen",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "popularity",
+  "count": 3,
+  "sources": "auto",
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": true,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}

@@ -1,0 +1,17 @@
+  ⚠ 학년 밖 난이도 원글 137편을 뺐다 (C2 137)
+  원문 적격 934/3,717 — 판정 956편 중 97.7% — 그대로 사용 934 · 내용 판정 없음 2,761 · 사용 불가 22  [강제: 통과분만 싣는다]
+  검수에서 떨어진 문항 4개를 후보에서 뺀다
+위생 판정으로 뺀 문항 4,889 — badSplit 2,797 · badUnderline 814 · longSentence 358 · punctuationLeak 207 · blockLengthLeak 175 · residue 136 · choiceCollision 124 · ambiguousOrder 83 · caseLeak 63 · cutFragment 59 · ambiguousUnderline 47 · sensitive 12 · reviewRejected 4 · chrome 4 · typeMisfit 3 · unprintableReference 3
+  ⚠ 재고가 있었는데 **전량** 떨어진 유형 1종 — implication 1(적격미달)
+시리즈 Zenith Voca 1 — 유형 vocab_choice·unit_vocab·blank_word 로 좁혔다 (문항 12,402 → 6,712)
+  어휘 재생성: 없던 60편 → 만듦 60 · 실패 0
+
+발행 게이트 — 차단
+  ⛔ 3인 검수 미완 — 0/60 — 60문항이 페르소나 3인 통과를 못 받았다
+     ↳ pnpm dlx tsx scripts/textbook/item-review-drain-export.mjs --series zenith-voca --band 7 --volume 10
+  ⚠️ 유형 폭 미달 — 지면 3종 / 시중 권당 중앙 9종 — 문항이 나쁜 것이 아니라 **얇은 책**이다. 발행을 막지 않는다
+  ⚠️ 표기 결함 — 1/40 지문 — 규칙 교정은 시중 지문 3%를 오탐한다. 고칠 것과 둘 것을 사람이 가른다
+검수 실측을 남길 조판 행이 없다 — 이 권은 아직 한 번도 조판된 적이 없다.
+
+⛔ 조판하지 않았다 — 위 차단 1건을 푼 뒤 다시 돌린다.
+   그래도 내야 하면 --allow-defects (조판 기록에 forced 로 남는다).

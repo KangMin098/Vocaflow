@@ -13,6 +13,7 @@ import { track } from '@/lib/analytics/client'
 import type { TodayKind } from '@/lib/csat/map/today'
 import type { CsatToday, TodayRow } from '@/lib/csat/map/today-load'
 
+import { useGoalEntryOn } from './GoalEntry'
 import s from './today.module.css'
 
 const KIND_LABEL: Record<TodayKind, string> = {
@@ -37,6 +38,10 @@ function Row({ row, first }: { row: TodayRow; first: boolean }) {
 }
 
 function GoalLine({ gap }: { gap: NonNullable<Extract<CsatToday, { status: 'ok' }>['goalGap']> }) {
+  // 이 목표 점수는 옛 지도 모델의 값(today-load → goalGapOf(map.model.goal))이다 — 학습지도(목표까지)의 목표 등급과 출처가 다르다.
+  // 새 화면이 켜져 있으면 두 목표가 나란히 보이지 않게 이 줄을 그리지 않는다(검수 묶음7 ③)
+  const goalScreenOn = useGoalEntryOn()
+  if (goalScreenOn) return null
   const goalHref = '/csat/diagnosis?tab=map'
   if (!gap.goalSet) return <p className={`${s.goal} break-keep`} data-testid="csat-goal-gap" data-state="no-goal">목표를 정하면 남은 점수를 보여 드려요. <Link className={s.inline} href={goalHref}>목표 정하기</Link></p>
   if (!gap.latest) return <p className={`${s.goal} break-keep`} data-testid="csat-goal-gap" data-state="no-record"><b>목표 {gap.goal}점</b> · 시험 기록이 없어 남은 점수는 아직 몰라요. <Link className={s.inline} href="/csat/diagnosis?tab=records&modal=new">시험 답안 넣기</Link></p>

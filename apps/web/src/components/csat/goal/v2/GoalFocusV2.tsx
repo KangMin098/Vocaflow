@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Check, ClipboardCheck, Route } from 'lucide-react
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { CellId } from '@/lib/csat/map/v5/definition'
 import { parseCell, taskOf } from '@/lib/csat/map/v5/definition'
+import { roadOf } from '@/lib/csat/map/v5/goal-evidence'
 import s from './goal-journey.module.css'
 
 export const goalCellName = (cell: CellId) => {
@@ -22,7 +23,7 @@ export function GoalJourneyV2({ view }: { view: GoalReachView }) {
   const current = view.stage !== 'ready' ? 0 : view.checkpoints.length || view.reached.cellsMet ? 3 : view.planFrozen ? 2 : 1
   return (
     <ol className={s.journey} aria-label="학습지도 흐름" data-testid="goal-journey">
-      {['목표·시험 결과', '내 오답과 약점', '교재·꼭지 풀이', '지도 복귀·재점검'].map((label, i) => (
+      {['목표·시험 결과', '내 오답과 남은 자리', '교재·꼭지 풀이', '지도 복귀·재점검'].map((label, i) => (
         <li key={label} aria-current={i === current ? 'step' : undefined}>
           <span>{i < current ? <Check size={12} aria-hidden="true" /> : i + 1}</span>
           {label}
@@ -33,16 +34,20 @@ export function GoalJourneyV2({ view }: { view: GoalReachView }) {
   )
 }
 export function GoalFocusV2({ view, onOpen }: { view: GoalReachView; onOpen: (cell: CellId) => void }) {
-  const rows = view.gap?.order.slice(0, 3) ?? []
+  // 길과 같은 목록 · 같은 순서(roadOf). 「먼저」가 맨 앞 — 오답이 드러난 자리가 없으면 「먼저」를 붙이지 않는다(A5)
+  const road = roadOf(view, null)
+  const ordered = road.firstCell ? [road.missing.find((c) => c.id === road.firstCell)!, ...road.missing.filter((c) => c.id !== road.firstCell)] : road.missing
+  const rows = ordered.slice(0, 3).flatMap((c) => view.gap?.order.find((g) => g.cell === c.id) ?? [])
   return (
     <section className={s.focus} aria-labelledby="goal-focus-h" data-testid="goal-focus">
+      {rows.length > 0 && !road.firstCell && <p className="px-6 pt-4" data-testid="goal-focus-undecided">먼저 할 자리는 다음 시험을 넣으면 정해져요.</p>}
       <div className={s.heading}>
         <span className={s.tile}>
           <Route size={20} aria-hidden="true" />
         </span>
         <div>
           <h2 id="goal-focus-h">내 오답에서 오늘 할 일로</h2>
-          <p>목표에 필요한 자리 중 기존 지도 순서로 보여 줘요.</p>
+          <p>목표까지 남은 자리 {road.missing.length}개 중 앞의 {rows.length}개예요.</p>
         </div>
       </div>
       {rows.length ? (

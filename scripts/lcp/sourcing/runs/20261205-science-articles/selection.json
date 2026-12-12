@@ -1,0 +1,85 @@
+{
+  "picks": [
+    {
+      "key": "20 year old astrophotographer captures rare solar eclipse on saturn|contributors",
+      "why": "또래에 가까운 20살이 직접 계획해 토성의 일식을 찍은 이야기 — 과학이 '내가 할 수 있는 일'로 읽힌다",
+      "rights_basis": {
+        "author": "Wikinews contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://en.wikinews.org/wiki/20-year-old_astrophotographer_captures_rare_solar_eclipse_on_Saturn",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "first deep space images from james webb space telescope released|contributors",
+      "why": "제임스 웹 망원경 첫 사진 공개 — 중학 과학 우주 단원과 바로 이어지는 뉴스",
+      "rights_basis": {
+        "author": "Wikinews contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 2.5",
+        "source_url": "https://en.wikinews.org/wiki/First_deep_space_images_from_James_Webb_Space_Telescope_released",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "what are the world s deadliest animals and can we protect ourselves against them|spooner",
+      "why": "가장 위험한 동물이 상어가 아니라 모기라는 반전 — 데이터로 상식을 뒤집는 경험",
+      "rights_basis": {
+        "author": "Hannah Ritchie; Fiona Spooner",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://ourworldindata.org/deadliest-animals",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "just ten species make up almost half the weight of all wild mammals on earth|spooner",
+      "why": "야생 포유류 무게의 절반이 열 종뿐 — 놀라운 숫자 하나로 생물다양성을 생각하게 한다",
+      "rights_basis": {
+        "author": "Hannah Ritchie; Fiona Spooner",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://ourworldindata.org/wild-mammal-biomass-dominance",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "volcano|contributors",
+      "why": "쉬운 영어 위키의 화산 설명 — 중학 지구과학 핵심 개념을 짧은 문장으로",
+      "rights_basis": {
+        "author": "Simple English Wikipedia contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://simple.wikipedia.org/wiki/Volcano",
+        "translator": null
+      },
+      "cautions": [
+        "CC BY-SA — 개작본도 같은 라이선스"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "12 key metrics to understand the state of the world|ritchie",
+      "title": "12 key metrics to understand the state of the world",
+      "reason": "주제가 넓고 지표 나열이라 중학생 흥미가 약함"
+    },
+    {
+      "key": "outer space|contributors",
+      "title": "Outer space",
+      "reason": "화산과 겹치는 백과형 — 하나만 남김"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "점수가 모두 같아(인기 신호 없음) 순위가 사실상 제목 사전순 — 대상 흥미·주제 다양성으로 직접 골랐다"
+}

@@ -1,0 +1,656 @@
+{
+ "items": [
+  {
+   "id": "f6654d9b-1197-4ff9-b418-34407e122eac",
+   "appeal": "디즈니 구피의 목소리, 성우 빌 파머의 경력을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f6708e80-001b-4db2-be0a-c702575fe1f0",
+   "appeal": "옛날에는 그랬지만 지금은 아니다. 노인과 괴물이 얽힌 역사 미스터리 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "f6717037-2e97-4465-bc9a-f216b8e04a7d",
+   "appeal": "볼티모어 프랜시스 스콧 키 다리에 화물선이 충돌해 다리가 무너졌다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "f67cdf96-3987-41a3-b4b8-746568755334",
+   "appeal": "퍼서비어런스가 밝혀낸 초기 화성의 복잡한 물 시스템.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f6867134-3f2b-46b3-8f46-31e4972ad3a1",
+   "appeal": "하와이 마우나케아 산꼭대기의 천문대들, 그리고 그곳을 둘러싼 이야기.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f68ef40e-cbce-4071-b48e-9ed6941d0378",
+   "appeal": "유전자는 언제 켜지고 꺼질까. 유전자 발현 조절을 다룬 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "f693d9ca-0da3-4adb-ab5d-b2b66e9d0d67",
+   "appeal": "제임스 웹 망원경의 첫 심우주 사진이 공개됐다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f6ace06a-7c51-4dff-88b7-edd254ce602f",
+   "appeal": "켄터키 고등학교 총격으로 학생 두 명이 숨졌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "f6cf87b8-79c5-4009-86b2-1a90cab34ac8",
+   "appeal": "소련이 무너지자 에스토니아에서 무국적자가 된 사람의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f6d93e6b-0708-4042-9340-67f3b8c8fce7",
+   "appeal": "마법의 숲 꼭대기까지 닿는 나무, 그 위에는 매번 다른 나라가 찾아온다. 마법의 나무 1편.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f6e52d1d-7832-45ca-9d06-5d3bcf5c9e22",
+   "appeal": "30억 명 가까이가 건강한 식단을 감당하지 못한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f6e66ccc-2c0b-4e7f-b707-6f5c54e73599",
+   "appeal": "돌집에 사는 원주민 소년의 마법 같은 오솔길 이야기. 1920년대 동화.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.25,
+    "adult": 0.15
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f6f4a2e9-6ea6-4242-b5db-cf38aa96fbb9",
+   "appeal": "스트레스는 무엇이고 어떻게 몸을 아프게 할까. 심리학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f70ae91e-41eb-405e-a8a4-91d9d1a8de00",
+   "appeal": "1970년대 이전엔 거의 사형선고였던 소아 백혈병, 어떻게 치료 가능한 병이 됐나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "f70e1bd2-94b1-4016-95c7-60c2d11ffcf5",
+   "appeal": "1차대전을 동시대에 기록한 버컨의 전쟁사 5권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f711c095-3de4-499a-81f5-f3eceb6ee970",
+   "appeal": "금성으로의 '사실적인' 행성 간 여행. 1930년대 SF.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f71361f9-209e-43a3-9c32-ea082b53478c",
+   "appeal": "소련 마지막 지도자 고르바초프가 91세로 별세했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f71cf950-26ef-4f4f-9e96-8cf157666d19",
+   "appeal": "미국 작가이자 블로거 아엘라를 다룬 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0,
+    "adult": 0.3
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "f72072a0-ed30-4074-a465-985a0925225c",
+   "appeal": "개체군은 어떻게 진화할까. 집단유전학을 다룬 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f721330b-cb5c-4e01-accf-08daf6ab9e51",
+   "appeal": "새 백신이 항생제 의존을 줄일 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7501423-6fb2-4507-9784-dd4f2dce8535",
+   "appeal": "은퇴한 식료품상 디킨슨 맥컨이 동유럽 소국의 정치 음모에 휘말린다. 시리즈 마지막 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f7562e50-4f70-4106-b937-9b31455a31b9",
+   "appeal": "1834년 트리니다드 첫 해방의 날, 노예에서 풀려난 사람들은 왜 '반란'으로 불렸나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7596da3-8cf0-44ab-b915-6a9266e9bd68",
+   "appeal": "시민의 자유는 어떻게 지켜지나. 표현·종교·무기 권리를 다룬 미국 정부 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f762e642-932e-4351-99c0-037b8104038b",
+   "appeal": "그림자 실루엣 영상으로 유명해진 동방 프로젝트의 곡 「Bad Apple!!」.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f76484df-b031-4fb7-9184-5fb025c3bd10",
+   "appeal": "천둥 바위에서의 하룻밤 등 블라이튼의 모험 단편 모음.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f77d32bf-6b3f-434f-b2da-b9a602828c71",
+   "appeal": "오대호의 배들에 관한 짧은 글 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "f78a5870-d424-422d-996f-cc2fd4a2094f",
+   "appeal": "17세에 입대한 제렛 하워드가 계약직에서 NASA 공무원이 되기까지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f793ce0f-bdaa-4bfa-a3fd-2e3e9000bd46",
+   "appeal": "부지런한 고아 소녀 베티에게 뜻밖의 유산이 생긴다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f79cc4c6-a81d-4b96-b34c-109480efdfbc",
+   "appeal": "에이셉 라키가 세운 창작 집단이자 레이블 AWGE.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7af402d-0664-4dcf-956d-9e7dd5b8317a",
+   "appeal": "대학생의 시간 관리, 왜 필요하고 어떻게 할까. 대학생활 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7c47c7c-92b8-461d-84b4-c9ba57d01725",
+   "appeal": "남북전쟁 후 재건 시대, 남부는 어떻게 다시 짜였나. 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7c59a54-642d-4a7e-9853-4abad3d2f751",
+   "appeal": "기억은 어떻게 작동하고 시험은 어떻게 준비할까. 대학생활 교재 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7cc6543-4889-4b7f-85d9-272780e2b467",
+   "appeal": "『빨간 머리 앤』 작가 몽고메리가 1911년에 발표한 짧은 단편 「스포티」.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f7d3ef89-cee6-4d34-a0f8-204bf1e0b512",
+   "appeal": "나쁜 공기 속에서 건강을 지키려면? 쉬운 영어 건강 기사.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7d9c505-d59c-47aa-841d-557197646088",
+   "appeal": "뉴욕 다운타운 뮤직 갤러리에서 열린 즉흥 음악가 인터뷰 행사 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7dc22b0-f52a-4c21-a1b8-c5ef60510715",
+   "appeal": "두리틀 선생이 거대한 나방을 타고 달에 간다. 달의 동물과 식물이 그를 부른 이유는?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f7ea0eed-6702-4b89-a4b1-e5e1be0d66f6",
+   "appeal": "할당되지 않은 번호 2439. 그 빈자리에 무언가 있다. 인포해저드 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7f0efba-fef3-473e-8c16-4ccf90cfd853",
+   "appeal": "마술사 후디니가 피라미드 밑에 갇혔다? 러브크래프트가 대필한 공포담.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "f8018703-91d8-440a-b384-030735941423",
+   "appeal": "카자흐스탄 시골 여성들이 협동조합을 만들어 함께 생계를 꾸린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f807e002-6cf7-4e75-be9b-b4cec14879d7",
+   "appeal": "얼음 들판에서 코난이 눈부신 서리 거인의 딸을 쫓는다. 하워드 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "f810257f-e03f-422a-a88a-8a1a2e06fd0e",
+   "appeal": "필리핀 원주민 지도자들이 광산 반대 바리케이드로 형사 기소됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f81b2863-491f-4e9c-95b9-53049bbc54f5",
+   "appeal": "자메이카 시골 소녀 제인이 도시로 나가 일하며 겪는 일. 1913년 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "f8344af4-55c2-4b76-9f59-3ba1043869f3",
+   "appeal": "볼셰비키 러시아에 간 첫 영국 사절 록하트의 회고록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f849ff0d-2321-4072-97c7-c1b6d6044c9a",
+   "appeal": "폴 매카트니의 딸 헤더 매카트니를 다룬 짧은 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "f852134f-76f7-45b1-b86f-de673ae5de99",
+   "appeal": "야생동물을 지키려면 농업 수확량부터 올려야 한다. 특히 아프리카에서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f8668333-8865-46f3-ae41-24a699e4b7a7",
+   "appeal": "일본인 아버지를 찾는 일본계 필리핀 아이들의 고된 국적 찾기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f877866c-6d0a-403a-a652-6087bc74eaf0",
+   "appeal": "5학년이 된 대럴과 친구들이 학교 연극을 준비한다. 말로리 타워스 5편.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.4,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f891ed69-b6c4-4e33-b426-9e02fd91a16e",
+   "appeal": "화성 모의 거주 시설에서 1년을 보낸 NASA 승무원 네 명.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f8af78b6-ce53-4aa5-a80d-237df53de2c4",
+   "appeal": "작고 순해 보이는 신부가 날카로운 추리로 범인을 잡는다. 브라운 신부 첫 단편집.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f8d0fa66-f21f-4862-82f1-7c894746b53e",
+   "appeal": "아마존의 지류 리우네그루가 사상 최저 수위를 기록했다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f8d6386c-fe6a-458a-80fd-00e2677604dd",
+   "appeal": "green은 봄만 뜻할까? 초록에 얽힌 영어 표현들.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f8d92a1e-ff94-4110-ba88-5c0c56f13b44",
+   "appeal": "해외 생산까지 합치면 나라별 에너지 사용은 어떻게 달라질까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f8e2f79c-3edf-4f63-8cfc-7281b9e12f42",
+   "appeal": "시위는 정부를 바꿀 수 있다. 하지만 민주주의도 키울까? 방글라데시 2년 뒤.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f8f4eb5d-8987-4487-b53e-d3e79ed1c7de",
+   "appeal": "세네갈 사법개혁은 법원에선 진전, 꼭대기에선 정체.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f908b2da-fc62-4807-a759-4549e0111709",
+   "appeal": "고아 청년을 부유한 후견인이 이끈다. 그 결혼은 예언처럼 될까. 디핑의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f90e072a-fe19-46ea-8d51-d9f1dbae704d",
+   "appeal": "인류는 어떻게 세계로 퍼졌나. 이동과 문화 교류를 다룬 인류학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f9123781-1be3-47cc-aa4a-56634f8ca8e4",
+   "appeal": "에콰도르에서 AI 규제를 누가 말하고 있나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f921cf27-4bfa-4f8d-9ca1-f265dc413ad5",
+   "appeal": "시위를 테러로 몰아가는 지도자들의 서사를 분석한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f92646ea-b4a4-4703-ba0a-85cd55c2bae7",
+   "appeal": "녹슨 열쇠 12개와 문, 문 너머엔 다른 공간이 있다. 초기 SCP의 탐사 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "f928a366-0671-46f2-af35-7a2a9027b02a",
+   "appeal": "재단의 한 연구원이 남긴 마지막 편지. 음울한 1인칭 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  }
+ ]
+}

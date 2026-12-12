@@ -1,0 +1,644 @@
+{
+ "items": [
+  {
+   "id": "cef34006-08bf-4182-8197-78d5278fb215",
+   "appeal": "중년의 도도와 이디스가 자유의지와 나이 듦을 이야기한다 — 벤슨의 짧은 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cef8caa8-7c9a-42e1-94c2-1d6870388994",
+   "appeal": "사람들은 얼마나 외로울까? 외로움과 사회적 관계를 데이터로 살핀다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf1f8951-001c-454d-8269-490de1670288",
+   "appeal": "인도가 뉴질랜드를 꺾고 2025 챔피언스 트로피 크리켓 우승.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf3a8779-7ab8-4b37-bae3-2bc0abd3cadf",
+   "appeal": "1930년대 경제 민족주의의 흐름 — 이니스의 짧은 경제 논문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf48acbb-287c-4242-9cbe-2941ff4f4203",
+   "appeal": "젠더 권리 공격이 퍼지는 가운데, 공동체는 어떻게 버티고 연대하나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf4970fa-0eaf-442d-9404-52a3f15d5038",
+   "appeal": "시골길 바위에 앉은 진지한 꼬마 피터 — 몽고메리의 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf51da46-214f-49e3-97c1-e657735c1f04",
+   "appeal": "심해의 거인 대왕오징어가 처음으로 자연 서식지에서 촬영됐다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf556ebd-47f6-43b0-a65e-fe6ec62bbb43",
+   "appeal": "가난해서 갇히고 느린 재판에 잊힌 나이지리아 수감자들 — 온라인의 낯선 이들이 구했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf5c6f58-9c74-40df-9b2a-4e386c4106d7",
+   "appeal": "인도가 10대에게 노바백스 코로나 백신 긴급 사용을 승인했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf6c127d-3cc9-417b-abae-faab8a5ec034",
+   "appeal": "예정보다 조금 일찍 죽은 부유한 노부인 — 의심을 품은 의사와 윔지 경의 수사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "cf6e978b-d0ae-4c63-82f3-5b2d673f8c5a",
+   "appeal": "글로벌 보이스의 '인프라로서의 정의' 기획 소개와 후원 안내.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf7105af-1e1b-4fce-b951-90c26e510e78",
+   "appeal": "소크라테스식 문답으로 격리한다? 개념형 4000번대 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf7a2ec0-9154-433e-b49c-1c4e58ad015c",
+   "appeal": "불꽃놀이 밤에 사라진 것은? 시크릿 세븐이 다시 뭉친다 — 6권.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.3,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "cf8f90f2-e277-4264-b412-faeb9d333a34",
+   "appeal": "지구 역사에서 가장 긴 시간 단위 '이언' — 쉬운 영어 과학 문서.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf931ccd-2d95-4976-9f69-46eb1cdc7678",
+   "appeal": "1918년, 독일은 지쳤지만 싸움은 계속된다 — 로이드 조지의 전쟁 회고 마지막 해.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "cf9bc395-ac9d-4bdc-a2a5-3f59e3422da1",
+   "appeal": "과학 단어 'evidence'를 정확히 발음하기 — 짧은 발음 레슨.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cfa1fa23-fa8b-4364-8722-2c2bcd470240",
+   "appeal": "억울한 처지의 청년 벤저민 블레이크가 세상을 떠돌며 겪는 모험과 사회.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "cfa52d21-d9e3-4f05-98c1-675dc50f5bb7",
+   "appeal": "보험사 CEO를 살해한 혐의의 루이지 맨지오니가 테러 혐의로 기소됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "cfb038f6-2f05-458b-a30a-5d3068152e9c",
+   "appeal": "브라이트 박사의 처형들 — 죽어도 죽지 않는 박사의 암울한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "cfd9b151-2384-4dd9-9d12-11b0b01ebf84",
+   "appeal": "엘니뇨로 마른 아마존 — 페루 원주민들이 산불 최전선에 섰다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cfdba0a7-d4fb-458b-9ef5-b1667bf46082",
+   "appeal": "홍콩의 '법의 지배' 점수를 뜯어보면 무엇이 보일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cfdc47b0-6877-45d6-a9bd-1fc79c1ab52b",
+   "appeal": "일터의 심리학 — 산업·조직 심리학은 무엇을 연구하나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "cfe06c45-9add-4bbd-afce-2bf2cb81073d",
+   "appeal": "평범한 가장 호건 씨가 은행을 털기까지 — 2천 단어짜리 스타인벡의 반전 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "cfebc351-53fe-4af2-849e-850443fe0bb3",
+   "appeal": "러시아 사진가가 이국땅의 거리 스케치 사진전을 열었다 — 크림반도 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "cfef7f1c-17c6-4b7c-8262-97a9a0758f8a",
+   "appeal": "미국 대선 판결 '부시 대 고어'를 외계인과 엮은 4000번대 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d01f6c56-675b-4700-a141-7e55ac41458e",
+   "appeal": "해군 예산을 깎으러 온 경제 전문가가 함대에서 겪는 해프닝 — 이언 헤이의 해군 코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d04054df-771c-4038-9a1e-8ea0218ddf5f",
+   "appeal": "생태계 안에서 에너지는 어떻게 흐를까 — 먹이사슬과 물질 순환.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d04f4aaf-5741-46b1-9d24-03e85d539249",
+   "appeal": "심혈관 질환에는 어떤 종류가 있고 각각 얼마나 많은 사람을 죽일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d07a9c96-c7f9-4493-a477-bc51894b8c9f",
+   "appeal": "중세 궁정 연애와 알레고리 문학 — 루이스의 대표 학술서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.35
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "d089867f-46e5-433d-8f14-8bd46a6f750b",
+   "appeal": "NASA 법률고문실 채용 안내 공고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "d09f2961-9b0e-425b-b50d-6ff0360d1222",
+   "appeal": "조지가 맞수를 만났다 — 미스터리 황야로 간 유명한 다섯 13권.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d0b1351e-053f-4a9c-9c25-0067e9a171fd",
+   "appeal": "오래된 물주전자 하나를 누가 물려받나 — 두 집안이 뒤엉키는 몽고메리의 장편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d0c0e85e-3eb2-4cb5-a94e-d6b3d9095f78",
+   "appeal": "조지 5세 즉위 25주년에 버컨이 쓴 국왕의 생애와 시대.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "d0ec35ff-6458-4176-8b23-6a450bbcce7f",
+   "appeal": "월드컵 경기장 청소하는 일본 팬 — 민족주의 연출인가, 무사도 전통인가.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1018953-bf7c-4110-946d-e3598545dc4c",
+   "appeal": "대학 통계학 입문을 위한 협업 교과서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "d120a43b-e886-42c7-9de3-43e6df09daf7",
+   "appeal": "2007년생 한국 가수 정윤채의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1243ead-d652-451a-9d90-1bf95c6801fe",
+   "appeal": "한국 출생아 수가 지난해 늘었다 — 하지만 추세가 바뀐 건지는 불확실하다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d126b765-c91f-4a88-aeeb-42a22004c9f9",
+   "appeal": "생명은 저절로 생길까? 자연발생설 논쟁과 현대 세포설의 기초.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "d142e805-3e17-4cca-958a-2dba54d0da1d",
+   "appeal": "밤마다 캄을 도와주는 작은 등불 — 그 등불이 소중한 이유.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "d14a11d9-d02d-4560-a7e0-8858797ed892",
+   "appeal": "엘리자베스의 추수감사절 저녁 식사 — 몽고메리의 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.3,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d157f214-7768-4312-a26c-1f6bd8c30336",
+   "appeal": "붉은 웅덩이에서 계속 무언가가 나온다 — 그림이 곁들여진 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d18cb75d-0ee9-45de-881e-dc58bf0d704d",
+   "appeal": "사람들은 어떻게 아메리카에 처음 정착했을까 — 초기 아메리카 문명.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1a68ecf-a0ee-434e-ad87-721122f9ce33",
+   "appeal": "본드가 뉴욕에 대해 투덜대는 짧은 이야기 — 플레밍의 여행 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1bfe673-4616-4227-96f7-b96339630c20",
+   "appeal": "비행기와 로켓을 굴러가게 하는 NASA 정비사의 일 소개.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1c714f0-a0da-4297-9fee-2bca9fc0ddfd",
+   "appeal": "구독형 콘텐츠 사이트 온리팬스 — 어떻게 운영되나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "d1cfd3d9-9a3b-4cc8-bcaf-634aa5b886fb",
+   "appeal": "서버의 유머 에세이·소설·그림 모음 — 놀라움과 딴짓이 가득.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1d43bc4-d2b0-4851-886d-593d6eb7be78",
+   "appeal": "부유한 미망인의 금화를 찾던 말로 — 살인 사건에 휘말린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d1d48a6a-796b-4d1e-9484-e6b28510f24e",
+   "appeal": "몰타의 매를 쫓는 자들 — 샘 스페이드가 거짓말쟁이들 사이에서 진실을 가린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "『몰타의 매』",
+     "url": "https://en.wikipedia.org/wiki/The_Maltese_Falcon_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "d1e9e385-15ef-48b8-a4e6-7f14c874997e",
+   "appeal": "연을 날리던 탐부 — 줄이 끊어진 연은 어디로 갔을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1f0ad8e-8f9f-4385-b276-9b4b968eb03d",
+   "appeal": "세계 무역과 세계화는 어떻게 변해 왔나 — 데이터 총정리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1f93d12-2031-432e-a48f-706e0456dd4e",
+   "appeal": "리얼리티 쇼 출연자 케이티 재커라이아의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2187f3b-7407-4dc4-bec8-b1df1239da81",
+   "appeal": "둘리틀 선생의 정원에서 곤충의 말을 듣는다 — 시리즈 7권.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d21c1825-02d9-451d-af02-eddd5db43913",
+   "appeal": "천천히, 쉬운 어휘로 읽어 주는 영어 학습 팟캐스트 대본.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2278077-7f76-4be7-87fa-2bbb47133920",
+   "appeal": "거위 한 마리로 시작된 이웃 간 싸움 — 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "d229e601-d289-4904-b223-dca2d3ef1c10",
+   "appeal": "사람과 야생동물은 오래도록 함께 살아왔다 — 숲속 친구들 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2316d14-db1d-4444-9fbb-177db20819a5",
+   "appeal": "부쿠레슈티 농민 시위가 온라인에서 어떻게 부풀려지고 탈취됐나 — 게시물 1,180건 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2493318-cbf0-4c90-b2e6-e25d3d595503",
+   "appeal": "이란과 미국이 네 번째 협상 일정을 잡았다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "d24c6108-995c-4013-9fac-d55b97350e9f",
+   "appeal": "다른 세상으로 통하는 문 — 그 너머에 갇힌 우주적 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d256808e-dd16-4c40-bd7e-f8671b13f7ff",
+   "appeal": "19세기 캐나다를 잇던 그랜드 트렁크 철도 — 그 역사와 몰락.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "d25ea88c-e42c-4d8f-ab05-883c3f2e9462",
+   "appeal": "전쟁 중 루이스가 한 설교 셋과 강연 둘 — '전이'와 「영광의 무게」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

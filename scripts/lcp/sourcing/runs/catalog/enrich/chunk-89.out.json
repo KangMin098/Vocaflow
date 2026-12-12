@@ -1,0 +1,705 @@
+{
+ "items": [
+  {
+   "id": "1e2db013-ac23-49f5-bb5c-08b4ca340a58",
+   "appeal": "말로리 타워스 2학년이 된 대럴 — 새 친구, 거만한 전학생, 그리고 우정의 시험.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1e2fc21e-3057-4b9a-9a27-8ed7d91ae0f9",
+   "appeal": "『이야기 소녀』 속편 — 아이들이 신문을 만들며 보내는 마지막 어린 시절, 그 끝의 쓸쓸함.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "The Golden Road",
+     "url": "https://en.wikipedia.org/wiki/The_Golden_Road_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "1e36b659-3edd-408c-9565-f8cc22c6e20e",
+   "appeal": "미국 조지아주 애펄래치 고등학교 총격으로 네 명이 숨졌다 — 사건 경위 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1e50f6e7-689c-43c2-9569-3e6f8e45c1bd",
+   "appeal": "사랑스러운 여덟 살 딸이 사실은 살인자라면? 엄마가 조금씩 진실을 알아 가는 심리 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "The Bad Seed",
+     "url": "https://en.wikipedia.org/wiki/The_Bad_Seed"
+    }
+   ]
+  },
+  {
+   "id": "1e6e1180-1b19-41c1-b402-1d5e80d9158b",
+   "appeal": "전기 대부분을 재생에너지와 원자력으로 만드는 나라는 어디일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e775d69-f3ef-4980-ba64-f5615d7c9998",
+   "appeal": "성벽 안에 갇힌 두 부족이 대대로 서로를 죽여 온 도시 — 코난의 마지막 이야기 「붉은 못」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "Red Nails",
+     "url": "https://en.wikipedia.org/wiki/Red_Nails"
+    }
+   ]
+  },
+  {
+   "id": "1e799874-53c6-4f73-9efa-47cfa2dede12",
+   "appeal": "사방치기를 하고 싶은 쥐 — 이웃 염소는 함께 놀아 줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ea9c72b-a093-4580-b086-403a83b0a338",
+   "appeal": "덩치 크고 순한 레니와 그를 돌보는 조지 — 작은 농장을 갖겠다는 둘의 꿈은 이루어질까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "Of Mice and Men",
+     "url": "https://en.wikipedia.org/wiki/Of_Mice_and_Men"
+    }
+   ]
+  },
+  {
+   "id": "1ebe5cfa-9af1-4811-b7c9-0b9a85ed297a",
+   "appeal": "나는 어떻게 「나」가 됐을까? 가족·학교·친구가 만드는 사회화를 다룬 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ecdca26-6845-4b5c-a2fb-9fa99b8b95b9",
+   "appeal": "조부모님이 집을 비운 사이 열 살 쌍둥이가 호박파이 굽기에 도전한다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1ed4ec68-f2d1-4834-93ac-bbe9d4cf6e17",
+   "appeal": "코로나19 초기 오하이오주 보건 책임자로 이름을 알린 의사 에이미 액턴.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ee3c61a-f061-476b-a417-b99c1617502b",
+   "appeal": "두 소년의 보트 여행과 커튼 섬의 수수께끼 — 몽고메리의 모험 단편.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1ef5a818-418c-4fa5-a904-01c0dc75c1ce",
+   "appeal": "2022년 폴란드 사람들은 우크라이나 난민에게 집을 열었다. 5년이 지난 지금은?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ef5d754-7fd2-498b-95b8-1b5ca3bbe0a5",
+   "appeal": "북유럽 탐험가 「행운아」 레이프 에릭손의 전설을 그린 바이킹 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1f02d952-259e-483f-a035-05fb6c3e06e9",
+   "appeal": "영어 교과서의 한 문장에서 시작해 루이스가 묻는다 — 가치를 감정으로만 가르치면 인간은 어떻게 될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.65
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "The Abolition of Man",
+     "url": "https://en.wikipedia.org/wiki/The_Abolition_of_Man"
+    }
+   ]
+  },
+  {
+   "id": "1f0aebbb-0e16-415d-ac04-f606b8424c2d",
+   "appeal": "관광 붐 뒤에 가려진 도미니카공화국의 환경 문제 — 세 청년 활동가를 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f158d29-9064-4d3f-989e-bd9ef95adbda",
+   "appeal": "중국 부동산 거인 헝다가 밀린 이자를 겨우 내 부도를 피했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f4684f0-a7fb-4ce7-a39a-eaa1f176dc64",
+   "appeal": "등나무로 엮은 원뿔 모자 — 모자 하나로 쓰는 짧은 동시.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f480539-0392-4c32-9f9c-3bd3aae9e60e",
+   "appeal": "피 한 방울로 수백 가지 검사를 한다던 테라노스 — 창업자 엘리자베스 홈스는 어떻게 사기범이 됐나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f70e729-4dad-41a6-9980-f99973ccdf5d",
+   "appeal": "영국 록밴드 더 큐어의 키보드·기타 연주자가 65세로 세상을 떠났다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f7216a9-0b4a-4db0-b655-b5a0a4741573",
+   "appeal": "아름답고 위태로운 베라 — 이혼과 재혼 사이 흔들리는 사랑을 그린 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1f74536e-0342-4475-9490-c15cfa2f5089",
+   "appeal": "본드가 쫓는 사람은 자메이카에 숨어 사는 점잖은 영국 소령 — 그의 과거에는 금괴와 살인이 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Octopussy and The Living Daylights",
+     "url": "https://en.wikipedia.org/wiki/Octopussy_and_The_Living_Daylights"
+    }
+   ]
+  },
+  {
+   "id": "1f78a500-4709-47f1-9751-eab9ed8fc923",
+   "appeal": "치솟는 생활비 — 영국 정부가 국내외 대응책을 해명했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f97d847-b5c5-4f61-b04a-3f34d0efaf47",
+   "appeal": "기회와 도전을 붙잡아 아르테미스 계획에 선 NASA 직원 케이티 스파이서 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1fa81644-a67b-4835-b828-fcd51c1aba73",
+   "appeal": "우주생물학 연구를 위한 디지털 아바타 만들기 — NASA 도전 과제 공고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "1fc32b29-c2fc-4aef-9251-36a7c72e71e5",
+   "appeal": "쌍둥이 자매가 우리 학교가 얼마나 멋진지 노래로 주고받는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "1fc5715e-8533-47ce-980b-2c8a348306d0",
+   "appeal": "고등학생 대상 NASA 엔지니어링 챌린지 — 무엇을 설계하고 어떻게 참가할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "1fcf4561-72fa-4a56-a0ce-73d8a91e1182",
+   "appeal": "개체군은 어떻게 늘고 줄까? 인구 통계와 환경의 한계를 다루는 생태학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ff44369-0767-422f-9d2b-6312a587005a",
+   "appeal": "처칠이 직접 만나고 겨룬 정치인과 장군들 — 히틀러부터 로런스까지 인물 스케치.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Great Contemporaries",
+     "url": "https://en.wikipedia.org/wiki/Great_Contemporaries"
+    }
+   ]
+  },
+  {
+   "id": "1ffe09c4-2c02-4934-bd54-cc64c5a47584",
+   "appeal": "로키산맥의 개 뷰글이 회색곰 사냥에 나선다 — 실화를 바탕으로 한 동물 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2035a52e-660c-40ab-8b71-05dc3b1a7aea",
+   "appeal": "러시아 여행작가가 크림반도에서 아프리카 여행기 출간 기념회를 열었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "203ad3c7-ffb8-4d7c-a05b-13068721d9ef",
+   "appeal": "이라크를 덮친 모래폭풍에 3,500명 넘게 병원에 실려 갔다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "204bc5fa-e119-4042-8bb0-868f41a20213",
+   "appeal": "완벽한 정원을 위해 바깥 자연을 철저히 막아 내는 아내 — 흰 메추라기 한 마리가 그것을 흔든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "20572f31-7dfd-4310-bbdf-d69615908f95",
+   "appeal": "감염병은 어떻게 퍼지고, 역학자는 어떻게 추적할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "205bbffa-7080-496e-8191-6407bdebe457",
+   "appeal": "가뭄과 홍수, 산불 — 엘니뇨가 중남미 식량 안보의 약점을 드러낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "205d43ca-0d15-4bb0-ba6d-ab20f99ed61e",
+   "appeal": "기억에서 지워지는 존재와 싸우는 부서 — 반밈학부 연작의 서막, 어두운 qntm 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "There Is No Antimemetics Division",
+     "url": "https://en.wikipedia.org/wiki/There_Is_No_Antimemetics_Division"
+    }
+   ]
+  },
+  {
+   "id": "2066492e-c9ed-4f9a-aeba-c67e742a9b82",
+   "appeal": "열대 태평양 바다와 야자수 섬 — 악마의 망토를 둘러싼 범죄 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2069e634-5701-4467-9fd5-58c099e00d0e",
+   "appeal": "곤충학회가 침입종 나방의 이름을 바꿨다 — 왜 이름을 바꿔야 했을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "209e9e8e-83d7-47d7-8f20-7c068f9a7053",
+   "appeal": "이제 덜 버릇없어진 엘리자베스 — 화이트리프 학교 두 번째 해의 오해와 화해.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "209fa61a-5151-45d5-8503-5f3c1b8d679e",
+   "appeal": "바이킹 왕자의 금팔찌가 대대로 이어진다 — 「왕의 피」는 어디로 흘러갔을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "20b1a0fd-d516-4c69-b6bc-02087b301dd5",
+   "appeal": "정부는 정한 정책을 실제로 실행할 힘이 있을까? 국가 역량을 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "20baefea-a26b-4f63-bc0c-a97ebfc6957f",
+   "appeal": "영국이 투표 연령을 16세로 낮춘다 — 함께 발표된 선거 개혁안.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "20ef224e-cfc3-461c-870d-bde1d7ce083c",
+   "appeal": "고집 센 아버지와 딸 — 추수감사절 하루에 둘은 화해할 수 있을까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "20ff3bce-62d1-4419-bdb8-95a35a234ea0",
+   "appeal": "우리 집을 깨끗하게 지켜 주는 열 친구 — 매일 쓰는 물건들의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "21000aa0-fbf7-4374-a5be-949cba94c000",
+   "appeal": "메스칼린 체험 뒤 헉슬리가 이어 쓴 글 — 환시와 예술, 천국과 지옥의 이미지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2110b176-de0c-4ce0-8964-5dd6e6380545",
+   "appeal": "모든 나라에서 여성이 남성보다 오래 산다. 왜일까, 그리고 그 차이는 왜 나라마다 다를까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "211beeb1-eb11-4075-8878-370f5c886de6",
+   "appeal": "많은 청년이 떠나는 북마케도니아 — 학생들이 익명으로 불만을 털어놓고 바꿔 보려 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2120a4b3-5d09-417c-bb65-559a0afb7413",
+   "appeal": "쉼표, 마침표, 느낌표, 물음표가 함께 여행을 떠난다 — 문장부호들의 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "212b3138-cd8c-4463-8ad7-5ef6fc6136d5",
+   "appeal": "「젖 먹는 자는 어린아이」 — 세이어즈가 쓴 짧은 신학 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "2136adc1-c81d-44da-b470-ae3b98d8469e",
+   "appeal": "비타민과 미네랄, 보충제는 정말 필요할까? 간호사를 위한 영양 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "213cf96a-e3ca-496c-9956-dfb9b2b6cfb7",
+   "appeal": "한국 출생률이 지난해 올랐다 — 연구자들은 왜 아직 확신하지 못할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "214c0123-84dd-4b71-96aa-3e9023badcef",
+   "appeal": "우크라이나 전쟁을 이해하는 데 도움이 될 데이터와 배경 자료 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "21551d06-0c48-4c03-86a5-4ed07a0d0180",
+   "appeal": "17세기부터 20세기까지 열두 번의 유명한 탈출 — 버컨이 들려주는 실제 도주극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "21627b8c-fd7e-41bd-880f-f91735761d3d",
+   "appeal": "남성 생식기관의 발기 현상을 쉬운 영어로 설명하는 생물 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "216aa5c4-3622-4671-b06b-7e63e8d35c52",
+   "appeal": "보잉 우주선 문제로 우주정거장에 묶인 우주인들 — NASA는 스페이스X로 데려오기로 했다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2173b628-c028-49d4-86d1-43d8d540fe93",
+   "appeal": "브라질 거대 철도 사업에 맞서는 원주민 샤반치족 — 그들이 요구하는 것은?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "21746b82-830a-4083-afbb-04c33e9a3623",
+   "appeal": "여행이란, 관광이란 무엇인가 — 헉슬리가 유럽을 돌며 쓴 여행 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "217a9aa3-f56e-4a7e-b869-1f64a6a422c9",
+   "appeal": "완성되지 않은 의식 — 기억에서 사라지는 다른 차원의 도시를 다룬 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "217f54f4-650c-475b-bb44-95625b0c105e",
+   "appeal": "재생에너지는 얼마나 빨리 늘고 있을까? 태양광·풍력의 성장 데이터.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "2072240d-8379-4088-a142-1ae66130d836",
+   "appeal": "여성 생식기 해부 구조를 설명하는 백과 문서로, 보건 교육 자료에 가깝습니다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.2
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  }
+ ]
+}

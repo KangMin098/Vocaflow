@@ -45,7 +45,7 @@ describe('삽입 훈련의 근거·정답·목표 경계',()=>{
     expect(html('collecting')).toContain('원인 후보')
     expect(html('evidence_missing')).toContain('다음 시험 응답지 입력·확인')
     expect(html('retry_judgment')).toContain('방법 조정')
-    expect(html('applied')).toContain('다음 약점의 근거·교재 확인')
+    expect(html('applied')).toContain('다음 자리의 근거·교재 확인')
     for(const mode of ['collecting','evidence_missing','retry_judgment','applied'] as const)expect(html(mode)).toContain('기존 적격 응답지 기준')
   })
   it('바꾼 꼭지와 적격 재확인은 첫 적용을 다시 만들지 않고 안전한 복귀를 싣는다',()=>{

@@ -1,0 +1,88 @@
+{
+  "as_of": "2026-12-06",
+  "sources": [
+    {
+      "source":"creative_commons",
+      "host":"creativecommons.org",
+      "policy_urls":["https://creativecommons.org/policies/","https://creativecommons.org/terms/"],
+      "site_license":"CC-BY-4.0",
+      "license_scope":"Website content unless otherwise marked; legal tools/deeds/notices under CC0, trademarks separately controlled, software has its own license. Third-party media may have other terms.",
+      "attribution":"Retain supplied creator/title/source link and CC BY4.0 link, mark changes and retain supplied notices. Do not treat CC Search's discovered license claims as verified rights.",
+      "robots_status":200,
+      "robots_observation":"Wildcard Disallow is empty; sitemap advertised. No list/sitemap/feed/API invoked.",
+      "permitted_metadata_api_verified":false,
+      "source_receiver":false,
+      "text_receiver":false,
+      "item_rights_verified":false,
+      "body_source":null,
+      "audience_assessment":"Open licensing/culture policy and technical/legal commentary; source-specific youth reading level not established.",
+      "cefr":null,
+      "decision":"hold_research_only",
+      "candidates":0
+    },
+    {
+      "source":"wikimedia_diff",
+      "host":"diff.wikimedia.org",
+      "policy_urls":["https://diff.wikimedia.org/about/","https://diff.wikimedia.org/help/","https://diff.wikimedia.org/guidelines/","https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use/en"],
+      "site_license":"CC-BY-SA-4.0",
+      "license_scope":"Current About footer explicitly CC BY-SA4.0 unless otherwise noted. Code-of-Conduct attribution in Guidelines uses older component licenses; it is not the current global blog default. Help warns archived blogs originated under different editorial/content guidelines. Individual exceptions and translations remain unverified.",
+      "attribution":"Retain all supplied authors/contributors, original article link/title and actual license, mark adaptations and preserve ShareAlike; embedded image credit/license is separate. No authors or images were harvested.",
+      "robots_status":200,
+      "robots_observation":"Disallow /wp-admin/ with admin-ajax exception; sitemap/news-sitemap advertised but not requested.",
+      "permitted_metadata_api_verified":false,
+      "source_receiver":false,
+      "text_receiver":false,
+      "item_rights_verified":false,
+      "body_source":null,
+      "audience_assessment":"Community movement blog; education category alone is not proof of student reading level or all-English content. No item language/CEFR review.",
+      "cefr":null,
+      "decision":"hold_research_only",
+      "candidates":0
+    },
+    {
+      "source":"mozilla",
+      "host":"blog.mozilla.org",
+      "policy_urls":["https://www.mozilla.org/en-US/foundation/licensing/","https://www.mozilla.org/en-US/foundation/licensing/website-content/","https://www.mozilla.org/en-US/about/legal/terms/mozilla/"],
+      "terms_effective":"2026-09-16",
+      "site_license":null,
+      "license_scope":"Official general licensing says website text is generally CC BY or CC BY-SA as individually indicated; site-collection policy specifies CC BY-SA3.0-or-later unless indicated. Current terms permit third-party and explicitly non-open content. This cannot establish one blanket current license for every Mozilla blog/domain. MPL for software is not article-text licensing. Blog About path was unavailable through web tool and not retried.",
+      "attribution":"Use the actual site's/article's stated license and supplied creator/title/source/changes/ShareAlike requirements. Trademarks and look-and-feel remain separate. No author or item license fabricated.",
+      "robots_status":200,
+      "robots_observation":"Disallow /wp-admin/; Crawl-delay10. A later duplicate wildcard empty Disallow does not erase the earlier restriction or delay. Sitemaps advertised, not fetched.",
+      "permitted_metadata_api_verified":false,
+      "source_receiver":false,
+      "text_receiver":false,
+      "item_rights_verified":false,
+      "body_source":null,
+      "audience_assessment":"Mozilla spans general technology, policy and developer communications; particular audience/reading level not verified. MDN/Hacks licensing is not transferred to the main blog.",
+      "cefr":null,
+      "decision":"hold_research_only",
+      "candidates":0
+    }
+  ],
+  "live_pg_constraint": [
+    {"conname":"library_articles_source_check","relation":"library_articles","creative_commons":false,"wikimedia_diff":false,"mozilla":false},
+    {"conname":"library_books_source_check","relation":"library_books","creative_commons":false,"wikimedia_diff":false,"mozilla":false},
+    {"conname":"library_seed_catalog_source_check","relation":"library_seed_catalog","creative_commons":false,"wikimedia_diff":false,"mozilla":false}
+  ],
+  "code_support": {
+    "search":"Source-host/source-key search across ACP, LCP catalog/seed fetchers/sourcing, library-pipeline and migrations found no receiver. Generic creativecommons.org license links and Mozilla browser user-agents are not source implementations.",
+    "contracts":"committable.ts SEED_CATALOG_SOURCES/BOOK_BODY_SOURCES and article-commit.ts ARTICLE_BODY_SOURCES contain none of these source keys"
+  },
+  "scope": {
+    "robots_requests":3,
+    "known_about_policy_requests":1,
+    "list_requests":0,
+    "feed_requests":0,
+    "api_requests":0,
+    "image_requests":0,
+    "downloads":0,
+    "db_writes":0,
+    "intentional_article_body_requests":0,
+    "incidental_article_redirects":1,
+    "incident":"A guessed Diff /terms-of-use/ policy URL opened through web resolved to a 2011 archived news article. It was rejected as current policy evidence; no article text/comments were persisted or made candidates. No guessed legal/article URL was requested afterward. Current footer policy was then independently verified from known About page with redirects disabled."
+  },
+  "candidates":0,
+  "eligible":0,
+  "decision":"group_review_complete_no_harvest"
+}

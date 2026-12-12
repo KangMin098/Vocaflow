@@ -1,0 +1,102 @@
+{
+  "bookId": "f53c0724-fb53-4c1a-af77-17ff1a05a532",
+  "title": "Green Comet",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "59060a108295788f803083e13d6cc5a7f1c478e2fc368848b97a4cb10169f46e",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 623,
+          "clue": "Flashes of light first",
+          "alt": "회색빛 속 Elgin이 침상에서 눈을 뜨고, 주변 가장자리에 색과 형태가 막 피어나는 순간. 원문의 감각 회복 장면을 시각화.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/green-comet/scene-01-elgin-wakes",
+          "end": 971
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "5835f726c32fa0314d008183a0407a2997e0812bdfd0b1cb087930ab66b0bba0",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 9257,
+          "clue": "Seeing the patterns of players flying",
+          "alt": "둥근 빈 구체 안에 빛의 궤적을 겹쳐 보여주는 상상 장면. flashball 경기의 규칙 설명이 아니라 구체가 불러온 시각적 연상을 표현.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/green-comet/scene-02-flashball-globe",
+          "end": 24566
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "sourceHash": "4e80827bacf53bc6a91686c40cb9ca3a56448ba75cb9c38246ef5865144f9cd4",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 12646,
+          "clue": "Elgin couldn't say what they talked about",
+          "alt": "두 인물이 마주 선 장면을 황금빛과 음향을 닮은 추상 리듬으로 구성. Frances의 황금색 감각은 본문 근거, 구체적인 몸짓/광륜은 삽화적 해석.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/green-comet/scene-03-frances-meets-elgin",
+          "end": 24242
+        }
+      ]
+    },
+    {
+      "chapter": 26,
+      "sourceHash": "faa18c2818cb277854ba55a4abb15805ba091d0221ca51d9a6f00e81e29689a6",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 2680,
+          "clue": "move into their place after a month",
+          "alt": "두 우주복 인물이 얼음 외벽을 관찰하고 안쪽의 따뜻한 사각형 빛이 비치는 구도. 혜성 생활권과 외부 작업을 한 컷으로 설명.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/green-comet/scene-04-comet-ice-wall",
+          "end": 22918
+        }
+      ]
+    },
+    {
+      "chapter": 35,
+      "sourceHash": "6d5acc3bb26c27cdc81f3eb953b3589a8cc6267931db38dfcc39b68c5246037f",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 951,
+          "clue": "because it had the music in it",
+          "alt": "Frances의 사고를 반복되는 프랙털 형태와 색의 리듬으로, Elgin의 감응을 시각화. 인물 관계와 감각 교차가 핵심.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/green-comet/scene-05-fractal-music",
+          "end": 15227
+        }
+      ]
+    },
+    {
+      "chapter": 38,
+      "sourceHash": "ac5625d60772ecb0b364d299797a6490dd7d61378ac80e2def9e681d330665bf",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 959,
+          "clue": "broken ice that would refract",
+          "alt": "얼음 파편이 레이더 파형을 휘게 만들어 뒤쪽 관측 지점이 분해되지 않는 모습. 숨은 군사 장비의 정체를 추가로 만들지 않음.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/green-comet/scene-06-radar-ice-shield",
+          "end": 14365
+        }
+      ]
+    }
+  ]
+}

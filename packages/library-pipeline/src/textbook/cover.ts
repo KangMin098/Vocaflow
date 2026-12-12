@@ -30,7 +30,9 @@
 // 그대로 물려받는다 — 테마 전환이 공짜로 따라온다(`<img>` 였다면 둘 다 잃는다).
 
 import { SERIES_BRAND, SERIES_SPINE, type SeriesRung } from './series'
-import { seriesInk } from './series-ink'
+import { levelInk, seriesInk } from './series-ink'
+import { BRAND_CATALOG } from './brand-catalog'
+import { brandMarkSvg, hasBrandMark, type MarkedBrandId } from './brand-marks'
 
 /**
  * 표지에 찍는 시리즈명 — 플랫폼 이름을 뗀 짧은 형태.
@@ -149,6 +151,45 @@ export interface CoverSpec {
    *   되므로(실측 2026-09-06) 액센트를 줘야 매대에서 갈린다.
    */
   accent?: string
+  /**
+   * **브랜드 줄 덮어쓰기** — 학교급 브랜드 권만 준다(「KITE · GRAMMAR」 = 브랜드 → 시리즈).
+   * 없으면 예전처럼 `brand` 를 대문자로 찍는다(기존 19권 출력 불변).
+   */
+  line?: string
+  /** 이 브랜드에서 이 권이 「기본」·「선행」·「최상위」 중 무엇인가. 학교급 브랜드 권만 준다. */
+  role?: '기본' | '선행' | '최상위'
+  /**
+   * **브랜드 표식을 고르는 열쇠**(`brand-marks.ts`). 학교급 브랜드 권만 준다.
+   * 없으면 `line` 의 첫 낱말(「Kite · GRAMMAR」 → Kite)로 브랜드를 찾는다 — 호출자가
+   * 아직 brandId 를 넘기지 않아도 표식이 붙게. 어느 쪽으로도 못 찾으면 표식 없는 예전 배치.
+   */
+  brandId?: string
+  /**
+   * 이 권의 V(1~8). 학교급 브랜드 권만 준다 — 주면 표지 깊이를 **V 눈금**(`levelInk`)으로 푼다
+   * (REVIEW-3 1: 미취학 밝음 → 수능 짙음). 없으면 예전처럼 시리즈 안 순서(`seriesInk`).
+   */
+  vLevel?: number
+  /**
+   * **표지 그림 판**(생성 이미지 · 글자 없음) — 학교급 브랜드 권의 윗면에 한 층으로 깐다.
+   * 신원 층(이름·권 번호·대상·구분·사다리 띠)은 그대로 코드가 얹는다. 없으면 예전 표지와
+   * 바이트까지 같다(폴백). `needsScrim` 이면 그림 위 글자 자리에 종이색 반투명 판을 깐다.
+   * 기존 세 시리즈(표식 없는 예전 배치)는 받지 않는다 — 19권은 개정 결정 전까지 보류.
+   */
+  artPlate?: CoverArtPlate
+}
+
+export interface CoverArtPlate {
+  url: string
+  needsScrim?: boolean
+}
+
+/** 표지 사양에서 표식 브랜드를 찾는다 — brandId 우선, 없으면 브랜드 줄의 첫 낱말. */
+export function coverMarkId(spec: Pick<CoverSpec, 'brandId' | 'line'>): MarkedBrandId | null {
+  if (hasBrandMark(spec.brandId)) return spec.brandId
+  if (spec.line == null) return null
+  const head = spec.line.split('·')[0]!.trim().toLowerCase()
+  const b = BRAND_CATALOG.find((x) => x.name.toLowerCase() === head)
+  return b && hasBrandMark(b.id) ? b.id : null
 }
 
 /** 사다리 한 칸에서 표지 사양을 만든다. 화면이 계단 정보를 다시 조립하지 않게. */
@@ -203,7 +244,8 @@ function depthMark(
   const maxH = Math.max(minH + 2, height * 0.127)
   const bars: string[] = []
   for (let i = 0; i < n; i += 1) {
-    const h = minH + ((maxH - minH) * i) / (n - 1)
+    // 한 권짜리 시리즈(n=1)는 0/0 = NaN 이 SVG 에 찍혔다 — 그 한 칸은 가장 높은 막대다.
+    const h = n > 1 ? minH + ((maxH - minH) * i) / (n - 1) : maxH
     const on = !spec.pending && i + 1 === spec.step
     bars.push(
       `<rect x="${(x + i * (barW + gap)).toFixed(1)}" y="${(baseY - h).toFixed(1)}" ` +
@@ -239,6 +281,9 @@ export function coverSvg(
   width: number = COVER_LIST_WIDTH,
   opts: CoverOptions = {},
 ): string {
+  // 학교급 브랜드 권(표식이 있는 권)은 따로 조판한다 — 기존 세 시리즈의 문자열은 아래 경로 그대로.
+  const markId = spec.line != null ? coverMarkId(spec) : null
+  if (markId) return brandCoverSvg(spec, markId, width, opts)
   const W = Math.round(width)
   const H = Math.round(width / COVER_RATIO)
   const pad = Math.max(7, Math.round(W * 0.1))
@@ -247,6 +292,11 @@ export function coverSvg(
   // 권 번호는 표지에서 가장 큰 것이다 — 서가에서 책등처럼 읽힌다.
   const numSize = Math.round(H * 0.30)
   const brandSize = Math.max(6, Math.round(W * 0.072))
+  // 학교급 브랜드 권 — 오른쪽 위에 기본/선행 꼬리표, 브랜드 줄은 남은 폭에 들어가게 줄인다.
+  // ⚠️ `line`·`role` 이 없으면 아래 두 값은 쓰이지 않는다(기존 표지 문자열 불변).
+  const roleSize = Math.max(6, Math.round(W * 0.06))
+  const roleW = spec.role ? Math.round(spec.role.length * roleSize * 1.05 + roleSize * 1.2) : 0
+  const lineText = spec.line != null ? spec.line.toUpperCase() : spec.brand.toUpperCase()
   const bandSize = Math.max(7, Math.round(W * 0.082))
 
   // 계단 색이 표지의 주인공이다 — 권 번호·책등·깊이 표시가 같은 색을 쓴다.
@@ -275,6 +325,11 @@ export function coverSvg(
   //   `clipPath` 를 쓰면 표지가 여럿일 때 id 가 충돌하므로(매대에 일곱 장이 깔린다)
   //   **왼쪽 두 모서리만 둥근 path** 로 직접 그린다 — id 가 없으니 충돌도 없다.
   const spineW = Math.max(3, Math.round(W * 0.044))
+  // 라틴 대문자 ≈0.7em + 자간 0.22em.
+  const lineFont =
+    spec.line != null
+      ? Math.max(5, Math.min(brandSize, (inner - spineW - roleW - 4) / Math.max(1, lineText.length * 0.92)))
+      : brandSize
 
   // ── 한 줄 주제 ──────────────────────────────────────────────────
   //
@@ -346,8 +401,19 @@ export function coverSvg(
     ` fill="${spec.pending ? 'var(--bg3, #ECE6DA)' : rung}"/>`,
     // 시리즈명 — 종이 쪽에 앉는다.
     `<text x="${pad + spineW}" y="${pad + brandSize}" font-family="Lora, Georgia, serif"`,
-    ` font-size="${brandSize}" font-weight="600" letter-spacing="${(brandSize * 0.22).toFixed(2)}"`,
-    ` fill="${spec.pending ? 'var(--t3, #8A8278)' : rung}">${esc(spec.brand.toUpperCase())}</text>`,
+    spec.line != null
+      ? ` font-size="${lineFont.toFixed(1)}" font-weight="600" letter-spacing="${(lineFont * 0.22).toFixed(2)}"`
+      : ` font-size="${brandSize}" font-weight="600" letter-spacing="${(brandSize * 0.22).toFixed(2)}"`,
+    ` fill="${spec.pending ? 'var(--t3, #8A8278)' : rung}">${esc(lineText)}</text>`,
+    spec.role
+      ? `<rect x="${W - pad - roleW}" y="${(pad + brandSize - roleSize * 1.25).toFixed(1)}" width="${roleW}"` +
+        ` height="${(roleSize * 1.6).toFixed(1)}" rx="${(roleSize * 0.8).toFixed(1)}"` +
+        ` fill="${spec.role === '기본' ? (spec.pending ? 'var(--t3, #8A8278)' : rung) : 'none'}"` +
+        ` stroke="${spec.pending ? 'var(--t3, #8A8278)' : rung}"/>` +
+        `<text x="${(W - pad - roleW / 2).toFixed(1)}" y="${(pad + brandSize - roleSize * 0.05).toFixed(1)}"` +
+        ` text-anchor="middle" font-family="'DM Sans', system-ui, sans-serif" font-size="${roleSize}" font-weight="600"` +
+        ` fill="${spec.role === '기본' ? 'var(--bg, #FBFAF6)' : spec.pending ? 'var(--t3, #8A8278)' : rung}">${esc(spec.role)}</text>`
+      : '',
     subject,
     // 학령 — 종이 쪽. 고르는 사람이 가장 먼저 확인하는 값이라 색면 위에 얹지 않는다.
     `<rect x="${pad + spineW}" y="${chipY}" width="${chipW}" height="${chipH}" rx="${(chipH / 2).toFixed(1)}"`,
@@ -373,4 +439,234 @@ export function coverSvg(
     ),
     `</svg>`,
   ].join('')
+}
+
+/**
+ * **학교급 브랜드 표지** — 윗면(종이 판)에 브랜드 표식을 크게 놓는다(REVIEW-3 3 · 2026-12-05).
+ *
+ * 예전 배치는 브랜드 줄 한 줄 오른쪽에 기본/선행 꼬리표를 붙였다. `KEYSTONE · GRAMMAR` 처럼
+ * 긴 줄은 꼬리표 자리만큼 줄어들어 글자가 작아지고 꼬리표와 맞붙었다. 여기서는:
+ *
+ *   1줄  브랜드 이름(크게)            ← 줄이 둘이라 한 줄의 길이가 반이 된다
+ *   2줄  시리즈 낱말(작게, 자간 넓게)
+ *   가운데  브랜드 표식(윗면의 남는 높이를 다 쓴다 · 오른쪽 정렬)
+ *   칩 줄  대상 칩 · 구분 꼬리표(한 줄에 안 들어가면 꼬리표를 칩 위 줄로)
+ *   색면  권 번호(종이색 반전) · 깊이 표시
+ *
+ * 흑백 인쇄에서도 표식의 실루엣이 브랜드를 가른다(`shots/covers/shelf-gray.png`).
+ */
+function brandCoverSvg(spec: CoverSpec, markId: MarkedBrandId, width: number, opts: CoverOptions): string {
+  return brandCoverParts(spec, markId, width, opts).svg
+}
+
+/**
+ * **글자 자리 사각형** — 그림 판 위에 얹히는 신원 층의 자리(viewBox 좌표, 너비 `width` 기준).
+ *
+ * 자동 검사가 그림 판과 글자 사이의 대비를 이 사각형 안에서 잰다. 표지를 그리는 같은 계산
+ * (`brandCoverParts`)에서 나오므로 그림과 어긋나지 않는다.
+ * 학교급 브랜드 권(표식이 붙는 권)만 그림 판을 받는다 — 그 밖의 권은 빈 배열.
+ */
+export function coverTextZones(spec: CoverSpec, width: number = COVER_LIST_WIDTH): CoverTextZone[] {
+  const markId = spec.line != null ? coverMarkId(spec) : null
+  return markId ? brandCoverParts(spec, markId, width, {}).zones : []
+}
+
+/** 그림 판이 놓이는 상자(viewBox 좌표) — `<image preserveAspectRatio="xMidYMid slice">` 의 자리. */
+interface ArtBox {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/** 그림 판 원본 위의 비율 좌표(0–1) — 자동 검사(`cover-art-checks.mjs` runChecks 의 textZones)가 받는 꼴. */
+export interface ArtPlateZone {
+  id: CoverTextZone['id']
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/**
+ * **그림 판 위 글자 자리 → 그림 원본 비율 좌표.** 표지는 그림을 윗면 상자에 `xMidYMid slice` 로 채우므로
+ * (가로를 맞추고 위아래를 잘라 가운데 정렬), 같은 계산으로 viewBox 의 `over:'art'` 자리를 원본 위로 되돌린다.
+ * 원본 밖(잘린 부분)으로 나가는 부분은 0–1 로 자른다. 그림 판을 받지 않는 권이면 빈 배열.
+ */
+export function artPlateTextZones(
+  spec: CoverSpec,
+  plate: { width: number; height: number },
+  width: number = COVER_LIST_WIDTH,
+): ArtPlateZone[] {
+  const markId = spec.line != null ? coverMarkId(spec) : null
+  if (!markId || !(plate.width > 0) || !(plate.height > 0)) return []
+  const { zones, artBox } = brandCoverParts(spec, markId, width, {})
+  const s = Math.max(artBox.w / plate.width, artBox.h / plate.height)
+  const dw = plate.width * s
+  const dh = plate.height * s
+  const ox = artBox.x + (artBox.w - dw) / 2
+  const oy = artBox.y + (artBox.h - dh) / 2
+  const c = (n: number): number => Math.min(1, Math.max(0, n))
+  const r4 = (n: number): number => Math.round(n * 1e4) / 1e4
+  return zones
+    .filter((z) => z.over === 'art')
+    .map((z) => {
+      const x0 = c((z.x - ox) / dw)
+      const y0 = c((z.y - oy) / dh)
+      const x1 = c((z.x + z.w - ox) / dw)
+      const y1 = c((z.y + z.h - oy) / dh)
+      return { id: z.id, x: r4(x0), y: r4(y0), w: r4(x1 - x0), h: r4(y1 - y0) }
+    })
+    .filter((z) => z.w > 0 && z.h > 0)
+}
+
+export interface CoverTextZone {
+  /** head = 브랜드·시리즈·주제 줄 · chip = 대상 칩 · role = 기본/선행 · volume = 권 번호 · depth = 사다리 띠 */
+  id: 'head' | 'chip' | 'role' | 'volume' | 'depth'
+  x: number
+  y: number
+  w: number
+  h: number
+  /** 이 자리의 바탕 — art 면 그림 판 위(대비 측정 대상), band 면 색면 위. */
+  over: 'art' | 'band'
+}
+
+function brandCoverParts(
+  spec: CoverSpec,
+  markId: MarkedBrandId,
+  width: number,
+  opts: CoverOptions,
+): { svg: string; zones: CoverTextZone[]; artBox: ArtBox } {
+  const W = Math.round(width)
+  const H = Math.round(width / COVER_RATIO)
+  const pad = Math.max(7, Math.round(W * 0.1))
+  const inner = W - pad * 2
+  const spineW = Math.max(3, Math.round(W * 0.044))
+  const x0 = pad + spineW
+  const avail = inner - spineW
+
+  const lv = spec.accent && spec.vLevel != null ? levelInk(spec.accent, spec.vLevel) : null
+  const rung = lv ? lv.fill : spec.accent ? seriesInk(spec.accent, spec.step, spec.totalSteps) : rungInk(spec.step)
+  const onBand = lv ? lv.text : 'var(--bg, #FBFAF6)'
+  const muted = 'var(--t3, #8A8278)'
+  const ink = spec.pending ? muted : rung
+  const ground = spec.pending ? 'var(--bg3, #ECE6DA)' : 'var(--bg2, #F4F0E9)'
+  const bandTop = Math.round(H * 0.58)
+  const bandH = H - bandTop
+
+  // ── 두 줄 이름 ──
+  const [headRaw, ...restRaw] = (spec.line ?? spec.brand).split('·')
+  const head = (headRaw ?? spec.brand).trim().toUpperCase()
+  const tail = restRaw.join('·').trim().toUpperCase()
+  const headMax = Math.max(8, Math.round(W * 0.088))
+  // 라틴 대문자 ≈0.7em + 자간 0.16em.
+  const headFont = Math.max(6, Math.min(headMax, avail / Math.max(1, head.length * 0.88)))
+  const headBase = pad + headFont
+  const tailMax = Math.max(5.5, Math.round(W * 0.052))
+  const tailFont = tail ? Math.max(5, Math.min(tailMax, avail / Math.max(1, tail.length * 0.92))) : 0
+  const tailBase = headBase + (tail ? Math.round(tailFont * 1.6) : 0)
+
+  // ── 한 줄 주제(있을 때만) ──
+  const subjectFont = spec.subject
+    ? Math.max(6, Math.min(Math.max(6.5, Math.round(W * 0.062)), avail / Math.max(1, spec.subject.length)))
+    : 0
+  const subjectBase = tailBase + (spec.subject ? Math.round(subjectFont * 1.8) : 0)
+
+  // ── 칩 줄: 대상 칩 + 구분 꼬리표 ──
+  const bandSize = Math.max(7, Math.round(W * 0.075))
+  const chipPadX = Math.max(4, Math.round(W * 0.045))
+  const roleFont = Math.max(6, Math.round(W * 0.058))
+  const roleW = spec.role ? Math.round(spec.role.length * roleFont * 1.05 + roleFont * 1.4) : 0
+  const roleH = Math.round(roleFont * 1.75)
+  // 구분 꼬리표는 **색면 오른쪽 위**에 종이색으로 앉는다 — 브랜드 줄과도, 대상 칩과도 폭을 나누지 않는다.
+  // (한 줄에 두면 대상 칩 글자가 줄고, 칩 위 줄로 올리면 표식 자리가 반이 됐다 — 견본 실측 2026-12-05.)
+  const chipFont = Math.max(6, Math.min(bandSize, (avail - chipPadX * 2) / (spec.schoolBand.length * 1.02)))
+  const chipH = Math.round(chipFont * 1.9)
+  const chipY = bandTop - Math.round(H * 0.045) - chipH
+  const chipW = Math.min(avail, Math.round(spec.schoolBand.length * chipFont * 1.02) + chipPadX * 2)
+  const roleX = W - pad - roleW
+  const roleY = bandTop + Math.round(pad * 0.7)
+  const rowTop = chipY
+  const onRole = spec.pending ? muted : onBand
+  const role = spec.role
+    ? `<rect x="${roleX.toFixed(1)}" y="${roleY.toFixed(1)}" width="${roleW}" height="${roleH}" rx="${(roleH / 2).toFixed(1)}"` +
+      ` fill="${spec.role === '기본' ? onRole : 'none'}" stroke="${onRole}"/>` +
+      `<text x="${(roleX + roleW / 2).toFixed(1)}" y="${(roleY + roleH * 0.69).toFixed(1)}" text-anchor="middle"` +
+      ` font-family="'DM Sans', system-ui, sans-serif" font-size="${roleFont}" font-weight="600"` +
+      ` fill="${spec.role === '기본' ? ink : onRole}">${esc(spec.role)}</text>`
+    : ''
+  // ⚠️ 「최상위」는 「선행」처럼 테두리만 — 칠한 꼬리표는 「이 브랜드의 본 독자」 하나만 뜻한다.
+
+  // ── 표식: 이름 아래 ~ 칩 줄 위의 남는 높이를 다 쓴다 ──
+  const markGap = Math.max(4, Math.round(H * 0.028))
+  const markTop = subjectBase + markGap
+  const markSize = Math.max(0, Math.min(rowTop - markGap - markTop, avail * 0.72))
+  const markSvg =
+    markSize >= 12 ? brandMarkSvg(markId, W - pad - markSize, markTop, markSize, ink) : ''
+
+  // ── 큰 글자 · 깊이 표시(예전 배치와 같은 자) ──
+  const mark = spec.volume ?? String(spec.step)
+  const numMax = Math.round(bandH * 0.62)
+  const numFit = avail / Math.max(1, mark.length * 0.62)
+  const numSize = Math.max(9, Math.min(numMax, numFit))
+  const depthTop = H - pad - Math.max(minDepth(H) + 2, H * 0.127)
+  const numBase = Math.min(bandTop + Math.round(bandH * 0.62), depthTop - Math.max(3, H * 0.018))
+
+  const r1 = (n: number): number => Math.round(n * 10) / 10
+  const headTop = pad - Math.round(headFont * 0.1)
+  const headBottom = Math.max(headBase, tailBase, subjectBase) + Math.round(Math.max(headFont, tailFont, subjectFont) * 0.3)
+  const zones: CoverTextZone[] = [
+    { id: 'head', x: x0 - 2, y: r1(headTop - 2), w: r1(avail + 2), h: r1(headBottom - headTop + 4), over: 'art' },
+    { id: 'chip', x: x0 - 2, y: chipY - 2, w: chipW + 4, h: chipH + 4, over: 'art' },
+    ...(spec.role ? [{ id: 'role' as const, x: roleX, y: roleY, w: roleW, h: roleH, over: 'band' as const }] : []),
+    { id: 'volume', x: x0, y: r1(numBase - numSize * 0.75), w: avail, h: r1(numSize * 0.8), over: 'band' },
+    { id: 'depth', x: x0, y: r1(depthTop), w: avail, h: r1(H - pad - depthTop), over: 'band' },
+  ]
+
+  // 그림 판 — 윗면(종이 판, 등줄 오른쪽 ~ 색면 위)을 채운다. 없으면 '' 라 출력 바이트가 예전과 같다.
+  // 그림이 표식 자리를 차지하므로 표식은 빠진다(브랜드는 1줄 이름이 계속 말한다).
+  const art = spec.artPlate && !spec.pending ? spec.artPlate : null
+  const artLayer = art
+    ? `<image href="${esc(art.url)}" x="${spineW + 0.5}" y="0.5" width="${W - spineW - 1}" height="${bandTop - 0.5}"` +
+      ` preserveAspectRatio="xMidYMid slice"/>` +
+      (art.needsScrim
+        ? zones
+            .filter((z) => z.over === 'art')
+            .map(
+              (z) =>
+                `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="2" fill="var(--bg2, #F4F0E9)" opacity="0.84"/>`,
+            )
+            .join('')
+        : '')
+    : ''
+
+  const svg = [
+    `<svg viewBox="0 0 ${W} ${H}"${opts.fluid ? ' style="width:100%;height:auto;display:block"' : ` width="${W}" height="${H}"`} role="img"`,
+    ` aria-label="${esc(spec.line ?? spec.brand)} ${spec.step}권 표지 — ${esc(spec.schoolBand)}${spec.role ? ` · ${esc(spec.role)}` : ''}"`,
+    ` xmlns="http://www.w3.org/2000/svg">`,
+    `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="3" fill="${ground}" stroke="var(--bd, #E0DBD0)"/>`,
+    `<path d="M${spineW + 0.5} 0.5 H3.5 a3 3 0 0 0 -3 3 V${H - 3.5} a3 3 0 0 0 3 3 H${spineW + 0.5} Z" fill="${spec.pending ? 'var(--bg3, #ECE6DA)' : rung}"/>`,
+    `<path d="M0.5 ${bandTop} H${W - 0.5} V${H - 3.5} a3 3 0 0 1 -3 3 H3.5 a3 3 0 0 1 -3 -3 Z" fill="${spec.pending ? 'var(--bg3, #ECE6DA)' : rung}"/>`,
+    artLayer,
+    `<text x="${x0}" y="${headBase.toFixed(1)}" font-family="Lora, Georgia, serif" font-size="${headFont.toFixed(1)}"`,
+    ` font-weight="600" letter-spacing="${(headFont * 0.16).toFixed(2)}" fill="${ink}">${esc(head)}</text>`,
+    tail
+      ? `<text x="${x0}" y="${tailBase.toFixed(1)}" font-family="'DM Sans', system-ui, sans-serif" font-size="${tailFont.toFixed(1)}"` +
+        ` font-weight="600" letter-spacing="${(tailFont * 0.24).toFixed(2)}" fill="var(--t2, #4A443E)">${esc(tail)}</text>`
+      : '',
+    spec.subject
+      ? `<text x="${x0}" y="${subjectBase.toFixed(1)}" font-family="Lora, Georgia, serif" font-style="italic"` +
+        ` font-size="${subjectFont.toFixed(1)}" fill="${ink}" opacity="0.82">${esc(spec.subject)}</text>`
+      : '',
+    art ? '' : markSvg,
+    `<rect x="${x0}" y="${chipY}" width="${chipW}" height="${chipH}" rx="${(chipH / 2).toFixed(1)}" fill="none" stroke="var(--bd, #E0DBD0)"/>`,
+    `<text x="${x0 + chipPadX}" y="${chipY + Math.round(chipH * 0.7)}" font-family="'DM Sans', system-ui, sans-serif"`,
+    ` font-size="${chipFont.toFixed(1)}" fill="var(--t2, #4A443E)">${esc(spec.schoolBand)}</text>`,
+    role,
+    `<text x="${x0}" y="${numBase.toFixed(1)}" font-family="Lora, Georgia, serif" font-size="${numSize.toFixed(1)}" font-weight="600"`,
+    ` fill="${spec.pending ? muted : onBand}">${esc(mark)}</text>`,
+    depthMark(spec, x0, H - pad, avail, spec.pending ? 'var(--bd, #E0DBD0)' : onBand, H),
+    `</svg>`,
+  ].join('')
+  return { svg, zones, artBox: { x: spineW + 0.5, y: 0.5, w: W - spineW - 1, h: bandTop - 0.5 } }
 }

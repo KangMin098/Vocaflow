@@ -8830,6 +8830,138 @@
       "policy": "reader-first-20261203",
       "brief": "독자가 선택하고 읽고 싶어지는 현대적인 OTT 키아트 수준의 책 표지. 작품의 장르·유형·내용·연령에 맞는 한 가지 강한 호기심을 표현한다. 고전이라는 이유로 옛 제본·세피아·고전 회화·장식 테두리를 반복하지 않는다. 사진·그래픽·콜라주·3D·일러스트 등에서 책에 맞는 매체를 고르고 서가의 다른 책과 구도·색감·타이포까지 구별한다. 시대 배경과 내용은 왜곡하지 않는다. 작은 썸네일에서 제목과 주제가 읽혀야 한다. 기존 판본·영화 포스터·배우의 얼굴·브랜드를 복제하지 않는다.",
       "generation": "현재 에이전트의 내장 image_gen으로 권당 1회 생성. 전면만 2:3 세로, 제목·저자 정확히, 로고·평점·광고 문구 없음. 그림책도 연령에 맞는 별도 표지로 만들고 내부 삽화는 바꾸지 않는다. 생성 전 개별 장면·매체·색·구도·타이포를 설계하고 같은 서가의 표지와 대조한다. 근거 부족이면 원문/소스 정보를 확인하며 제목만으로 내용을 지어내지 않는다."
+    },
+    {
+      "id": "9e5e497e-f7bd-47ec-820d-2a52003311a6",
+      "title": "The Architecture of Open Source Applications, Volume 1",
+      "author": "Amy Brown and Greg Wilson (editors)",
+      "status": "curating",
+      "source": "manual",
+      "source_id": "reviewed-local:aosa-volume-1:fe75562cbaacc0eae6e66be9e1f0e67bd1c5c798f3650bb8d32d8856b105a07b",
+      "is_picture_book": false,
+      "tags": [
+        "science",
+        "nonfiction",
+        "technology"
+      ],
+      "genre": "science",
+      "synopsis": "음성 편집기에서 파형은 어떻게 바뀌고, 브라우저의 명령은 어디로 전달될까? 각 프로그램의 개발자들이 설계 선택과 시행착오를 설명한다. 익숙한 화면을 만든 내부 원리를 한 장씩 따라가 볼 수 있다.",
+      "themes": [
+        "systems design",
+        "software trade-offs",
+        "open-source collaboration"
+      ],
+      "age_band": null,
+      "evidence_sha256": "65910af96aca94830e6290ac51e850f038b81419993736ec263f751fd795d408",
+      "policy": "reader-first-20261203",
+      "brief": "독자가 선택하고 읽고 싶어지는 현대적인 OTT 키아트 수준의 책 표지. 작품의 장르·유형·내용·연령에 맞는 한 가지 강한 호기심을 표현한다. 고전이라는 이유로 옛 제본·세피아·고전 회화·장식 테두리를 반복하지 않는다. 사진·그래픽·콜라주·3D·일러스트 등에서 책에 맞는 매체를 고르고 서가의 다른 책과 구도·색감·타이포까지 구별한다. 시대 배경과 내용은 왜곡하지 않는다. 작은 썸네일에서 제목과 주제가 읽혀야 한다. 기존 판본·영화 포스터·배우의 얼굴·브랜드를 복제하지 않는다.",
+      "generation": "현재 에이전트의 내장 image_gen으로 권당 1회 생성. 전면만 2:3 세로, 제목·저자 정확히, 로고·평점·광고 문구 없음. 그림책도 연령에 맞는 별도 표지로 만들고 내부 삽화는 바꾸지 않는다. 생성 전 개별 장면·매체·색·구도·타이포를 설계하고 같은 서가의 표지와 대조한다. 근거 부족이면 원문/소스 정보를 확인하며 제목만으로 내용을 지어내지 않는다."
+    },
+    {
+      "id": "80c53d3f-1032-46b4-b100-95ada467ca23",
+      "title": "SCP-2264: In the Court of Alagadda",
+      "author": "Metaphysician",
+      "status": "curating",
+      "source": "manual",
+      "source_id": "reviewed-local:scp-2264-in-the-court-of-alagadda:5ad220fd0a4eb8c1b651f9d83ca522db8809bb8fea22025c4106446f47843f3d",
+      "is_picture_book": false,
+      "tags": [
+        "horror",
+        "mystery",
+        "fantasy"
+      ],
+      "genre": "horror",
+      "synopsis": "런던탑의 숨겨진 방에서 발견된 철문. 조사 기록과 탐사 보고서, 인터뷰가 차례로 더해지며 문 너머의 가면 도시를 둘러싼 기묘한 수수께끼가 펼쳐집니다. 문서의 단서를 따라가며 꿈과 현실의 경계가 흐려지는 분위기를 경험해 보세요.",
+      "themes": [
+        "masked city",
+        "exploration journals",
+        "uncertainty"
+      ],
+      "age_band": "adult",
+      "evidence_sha256": "3cfb1a5887c7bb0e4944ce8e6436afc96bcb89c6ab8303abdb32f70f62e44b1d",
+      "policy": "reader-first-20261203",
+      "brief": "독자가 선택하고 읽고 싶어지는 현대적인 OTT 키아트 수준의 책 표지. 작품의 장르·유형·내용·연령에 맞는 한 가지 강한 호기심을 표현한다. 고전이라는 이유로 옛 제본·세피아·고전 회화·장식 테두리를 반복하지 않는다. 사진·그래픽·콜라주·3D·일러스트 등에서 책에 맞는 매체를 고르고 서가의 다른 책과 구도·색감·타이포까지 구별한다. 시대 배경과 내용은 왜곡하지 않는다. 작은 썸네일에서 제목과 주제가 읽혀야 한다. 기존 판본·영화 포스터·배우의 얼굴·브랜드를 복제하지 않는다.",
+      "generation": "현재 에이전트의 내장 image_gen으로 권당 1회 생성. 전면만 2:3 세로, 제목·저자 정확히, 로고·평점·광고 문구 없음. 그림책도 연령에 맞는 별도 표지로 만들고 내부 삽화는 바꾸지 않는다. 생성 전 개별 장면·매체·색·구도·타이포를 설계하고 같은 서가의 표지와 대조한다. 근거 부족이면 원문/소스 정보를 확인하며 제목만으로 내용을 지어내지 않는다."
+    },
+    {
+      "id": "f53c0724-fb53-4c1a-af77-17ff1a05a532",
+      "title": "Green Comet",
+      "author": "Jim Bowering",
+      "status": "curating",
+      "source": "manual",
+      "source_id": "reviewed-local:green-comet-2012:f3a4affe7fddb86ae30f3053548a4fc19748baa9dfa47519815d17a7d90efdf7",
+      "is_picture_book": false,
+      "tags": [
+        "sci_fi",
+        "adventure",
+        "fiction"
+      ],
+      "genre": "sci_fi",
+      "synopsis": "긴 동면에서 깨어난 엔지니어 Elgin은 혜성 거주 공동체가 달라진 모습을 마주하고, 서로 다른 감각으로 세계를 읽는 법을 다시 배웁니다. 공학적 문제 해결과 공동체의 선택, Frances와의 감각적 교감이 어우러지는 과학소설입니다.",
+      "themes": [
+        "synesthesia",
+        "space habitat",
+        "engineering and community",
+        "relationships"
+      ],
+      "age_band": "adult",
+      "evidence_sha256": "8aa82072147c67f71056a7fdadae8ab0fe55d7febea31b3083158dfb05efeff7",
+      "policy": "reader-first-20261203",
+      "brief": "독자가 선택하고 읽고 싶어지는 현대적인 OTT 키아트 수준의 책 표지. 작품의 장르·유형·내용·연령에 맞는 한 가지 강한 호기심을 표현한다. 고전이라는 이유로 옛 제본·세피아·고전 회화·장식 테두리를 반복하지 않는다. 사진·그래픽·콜라주·3D·일러스트 등에서 책에 맞는 매체를 고르고 서가의 다른 책과 구도·색감·타이포까지 구별한다. 시대 배경과 내용은 왜곡하지 않는다. 작은 썸네일에서 제목과 주제가 읽혀야 한다. 기존 판본·영화 포스터·배우의 얼굴·브랜드를 복제하지 않는다.",
+      "generation": "현재 에이전트의 내장 image_gen으로 권당 1회 생성. 전면만 2:3 세로, 제목·저자 정확히, 로고·평점·광고 문구 없음. 그림책도 연령에 맞는 별도 표지로 만들고 내부 삽화는 바꾸지 않는다. 생성 전 개별 장면·매체·색·구도·타이포를 설계하고 같은 서가의 표지와 대조한다. 근거 부족이면 원문/소스 정보를 확인하며 제목만으로 내용을 지어내지 않는다."
+    },
+    {
+      "id": "d8d90b3a-443c-4a17-8f31-040d29e039c2",
+      "title": "SCP-093: Red Sea Object",
+      "author": "Unknown Author, NekoChris",
+      "status": "curating",
+      "source": "manual",
+      "source_id": "reviewed-local:scp-093-red-sea-object-archive-2020:59498c325aa4d5778fc4bef7ab715f81f320b0e6647b50e20acfd12902605883",
+      "is_picture_book": false,
+      "tags": [
+        "horror",
+        "mystery",
+        "sci_fi"
+      ],
+      "genre": "horror",
+      "synopsis": "거울에 붙어 있어야 얌전한 붉은 원반. 색이 바뀔 때마다 탐사 기록은 낯선 들판과 폐허의 풍경을 하나씩 드러낸다. 현장 영상, 격리 실험, 회수 문서가 맞물리며 하나의 세계를 조각해 가는 기록형 SF 호러다. 2020년 공개 아카이브 판본으로 제공됩니다.",
+      "themes": [
+        "exploration records",
+        "unreliable observation",
+        "abandoned world"
+      ],
+      "age_band": "adult",
+      "evidence_sha256": "22b11f9ff0b0e96ecd33163730d7b77b85710b4c019d9e1768d15dc6267f209f",
+      "policy": "reader-first-20261203",
+      "brief": "독자가 선택하고 읽고 싶어지는 현대적인 OTT 키아트 수준의 책 표지. 작품의 장르·유형·내용·연령에 맞는 한 가지 강한 호기심을 표현한다. 고전이라는 이유로 옛 제본·세피아·고전 회화·장식 테두리를 반복하지 않는다. 사진·그래픽·콜라주·3D·일러스트 등에서 책에 맞는 매체를 고르고 서가의 다른 책과 구도·색감·타이포까지 구별한다. 시대 배경과 내용은 왜곡하지 않는다. 작은 썸네일에서 제목과 주제가 읽혀야 한다. 기존 판본·영화 포스터·배우의 얼굴·브랜드를 복제하지 않는다.",
+      "generation": "현재 에이전트의 내장 image_gen으로 권당 1회 생성. 전면만 2:3 세로, 제목·저자 정확히, 로고·평점·광고 문구 없음. 그림책도 연령에 맞는 별도 표지로 만들고 내부 삽화는 바꾸지 않는다. 생성 전 개별 장면·매체·색·구도·타이포를 설계하고 같은 서가의 표지와 대조한다. 근거 부족이면 원문/소스 정보를 확인하며 제목만으로 내용을 지어내지 않는다."
+    },
+    {
+      "id": "e3691325-9f31-4265-9f6f-62568d27d4c8",
+      "title": "Code: Version 2.0",
+      "author": "Lawrence Lessig",
+      "status": "curating",
+      "source": "manual",
+      "source_id": "reviewed-local:code-version-2:6f3d4f127f3c7a2274c260ce53d54092a930d2d7989b2a19824d64fcc6c1b05e",
+      "is_picture_book": false,
+      "tags": [
+        "nonfiction",
+        "society",
+        "technology"
+      ],
+      "genre": "nonfiction",
+      "synopsis": "온라인에서 누구를 만날 수 있고, 어디에 들어갈 수 있는지는 누가 정할까? 로런스 레식은 법과 시장, 사회 규범, 소프트웨어 설계가 선택에 개입하는 방식을 사례로 설명한다.",
+      "themes": [
+        "digital rights",
+        "law and software design",
+        "privacy",
+        "intellectual property"
+      ],
+      "age_band": "adult",
+      "evidence_sha256": "3ecab8aef33d88f6ba6f09983a09afb205ee31819d2ead761e5ea0043f0e9b9b",
+      "policy": "reader-first-20261203",
+      "brief": "독자가 선택하고 읽고 싶어지는 현대적인 OTT 키아트 수준의 책 표지. 작품의 장르·유형·내용·연령에 맞는 한 가지 강한 호기심을 표현한다. 고전이라는 이유로 옛 제본·세피아·고전 회화·장식 테두리를 반복하지 않는다. 사진·그래픽·콜라주·3D·일러스트 등에서 책에 맞는 매체를 고르고 서가의 다른 책과 구도·색감·타이포까지 구별한다. 시대 배경과 내용은 왜곡하지 않는다. 작은 썸네일에서 제목과 주제가 읽혀야 한다. 기존 판본·영화 포스터·배우의 얼굴·브랜드를 복제하지 않는다.",
+      "generation": "현재 에이전트의 내장 image_gen으로 권당 1회 생성. 전면만 2:3 세로, 제목·저자 정확히, 로고·평점·광고 문구 없음. 그림책도 연령에 맞는 별도 표지로 만들고 내부 삽화는 바꾸지 않는다. 생성 전 개별 장면·매체·색·구도·타이포를 설계하고 같은 서가의 표지와 대조한다. 근거 부족이면 원문/소스 정보를 확인하며 제목만으로 내용을 지어내지 않는다."
     }
   ]
 }

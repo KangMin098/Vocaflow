@@ -4,9 +4,11 @@
 // 키 계약: ../catalog/contract.ts — value/rights/work 는 드레인 중이라 비어 있을 수 있다:
 //   rights 없음 → 권리 미판정 → hold(선정 시 확인) · popularity 없음 → 인기 성분 0 · work 없음 → 묶이지 않은 대표 판본으로 본다.
 
+import { MIN_TEXT_BOOK_WORDS } from '../book-length-gate'
 import type { CatalogCurationMeta } from '../catalog/contract'
 import type { AnySeedSource, SeedRow } from '../seed-fetchers/types'
-import { GENRE_KEYWORDS, PICTURE_BOOK_SOURCES } from './genre-map'
+import { scpAudienceAllowed, scpExcludedReason } from './article-commit'
+import { ARTICLE_CONTENT_TYPES, COMIC_CONTENT_TYPE, GENRE_KEYWORDS, GENRE_KEYWORDS_KO, HORROR_WIKI_SOURCES, PICTURE_BOOK_SOURCES, SHORT_STORY_ARTICLE_SOURCES } from './genre-map'
 import { SOURCE_LICENSE, seTranslators, type PlanResult, type SourceReport, type WorkCandidate } from './plan'
 import type { SourcingGenre, SourcingRequest } from './request'
 import { classifyLicense, type RightsVerdict } from './rights'
@@ -40,28 +42,9 @@ export interface CatalogRow {
   curation_meta: CatalogCurationMeta | null
 }
 
-/** curation_meta.genre_norm(기존 한국어 장르 라벨)용 낱말 */
-export const GENRE_KEYWORDS_KO: Record<SourcingGenre, RegExp> = {
-  fantasy: /판타지|환상|마법|동화적/,
-  adventure: /모험/,
-  mystery: /추리|미스터리|탐정/,
-  sci_fi: /공상과학|과학 ?소설|SF/i,
-  horror: /공포|호러|괴기|고딕/,
-  romance: /로맨스|연애/,
-  humor: /유머|풍자|희극|코미디/,
-  fairy_tale: /동화|민담|옛이야기/,
-  myth_folklore: /신화|전설|민담/,
-  school_family: /학교|가족|성장/,
-  animal: /동물/,
-  historical: /역사 ?소설|역사 로맨스/,
-  biography: /전기|회고|자서전/,
-  science: /과학(?! ?소설)/,
-  history: /역사(?! ?소설| 로맨스)/,
-  philosophy: /철학/,
-}
-
 /** fitScore 가 읽는 영어 표지 — 한국어 라벨로만 걸린 장르를 점수에 반영 */
 const GENRE_TAG: Record<SourcingGenre, string> = {
+  fiction: 'fiction',
   fantasy: 'fantasy',
   adventure: 'adventure',
   mystery: 'mystery',
@@ -78,6 +61,8 @@ const GENRE_TAG: Record<SourcingGenre, string> = {
   science: 'science',
   history: 'history',
   philosophy: 'philosophy',
+  current_affairs: 'news',
+  self_help: 'self-help',
 }
 
 /** 대상별 age_band 상한(「13+」의 13 이 이보다 크면 대상 밖) */
@@ -136,6 +121,13 @@ export function audienceOk(row: CatalogRow, audience: SourcingRequest['audience'
 }
 
 function rangeOk(row: CatalogRow, req: SourcingRequest): boolean {
+  if (req.publication) {
+    const { minYear, maxYear, country } = req.publication
+    if (minYear != null || maxYear != null) {
+      if (row.published_year == null || (minYear != null && row.published_year < minYear) || (maxYear != null && row.published_year > maxYear)) return false
+    }
+    if (country && (row.curation_meta?.['publication_country'] ?? row.curation_meta?.['origin_country']) !== country) return false
+  }
   const { minWords, maxWords } = req.length
   if (row.word_count != null && ((minWords != null && row.word_count < minWords) || (maxWords != null && row.word_count > maxWords))) return false
   const v = row.est_v_level ?? null
@@ -144,17 +136,52 @@ function rangeOk(row: CatalogRow, req: SourcingRequest): boolean {
   return true
 }
 
+const UNDECIDED_AXES = {
+  kr_status: 'unknown',
+  us_status: 'unknown',
+  basis: 'none',
+  territory: null,
+  needs_legal_check: false,
+  share_alike: false,
+  takedown_on_request: false,
+} as const
+
 function toRights(row: CatalogRow, license: string): { rights: RightsVerdict; decided: boolean } {
   const r = row.curation_meta?.rights
   const base = { attribution: null, licenseClass: classifyLicense(license || null) }
   if (!r || (r.verdict !== 'pass' && r.verdict !== 'hold' && r.verdict !== 'reject')) {
     return {
-      rights: { ...base, us: 'unknown', kr: 'unknown', commercial: null, derivatives: null, verdict: 'hold', reasons: ['권리 미판정(catalog rights 미실행) — 선정 시 확인'] },
+      rights: {
+        ...base,
+        ...UNDECIDED_AXES,
+        us: 'unknown',
+        kr: 'unknown',
+        commercial: null,
+        derivatives: null,
+        verdict: 'hold',
+        reasons: ['권리 미판정(catalog rights 미실행) — 선정 시 확인'],
+      },
       decided: false,
     }
   }
   return {
-    rights: { ...base, us: r.us, kr: r.kr, commercial: r.commercial, derivatives: r.derivatives, verdict: r.verdict, reasons: r.reasons ?? [] },
+    rights: {
+      ...base,
+      us: r.us,
+      kr: r.kr,
+      commercial: r.commercial,
+      derivatives: r.derivatives,
+      verdict: r.verdict,
+      reasons: r.reasons ?? [],
+      // ⑧ 2축 — 재판정 전 행은 옛 값에서 유도(미국 보호 → 통과였던 적 없음 = global)
+      kr_status: r.kr_status ?? UNDECIDED_AXES.kr_status,
+      us_status: r.us_status ?? UNDECIDED_AXES.us_status,
+      basis: r.basis ?? 'none',
+      territory: r.territory ?? (r.verdict === 'reject' ? null : 'global'),
+      needs_legal_check: r.needs_legal_check === true,
+      share_alike: r.share_alike === true,
+      takedown_on_request: r.takedown_on_request === true,
+    },
     decided: true,
   }
 }
@@ -208,6 +235,32 @@ export function planFromCatalog(req: SourcingRequest, rows: CatalogRow[], deps: 
     const picture = PICTURE_BOOK_SOURCES.has(row.source)
     if (req.sources !== 'auto' && !req.sources.includes(row.source)) continue
     if (req.kind === 'picture_book' ? !picture : picture) continue
+    if ((row.curation_meta?.['value'] as { not_a_work?: unknown } | undefined)?.not_a_work) continue
+    const ct = row.curation_meta?.['content_type']
+    const originBranch = row.curation_meta?.['origin_branch']
+      ?? (row.curation_meta?.['value'] as { origin_branch?: unknown } | undefined)?.origin_branch
+    if (req.originBranch && originBranch !== req.originBranch) {
+      skip(`원작 지부 ${req.originBranch} 아님`)
+      continue
+    }
+    const articleLike = typeof ct === 'string' && ARTICLE_CONTENT_TYPES.has(ct)
+    if ((req.kind === 'comic') !== (ct === COMIC_CONTENT_TYPE)) continue
+    if (req.kind === 'article' ? !articleLike : articleLike && !(req.kind === 'short_story' && SHORT_STORY_ARTICLE_SOURCES.has(row.source))) continue
+    if (!picture && !articleLike && ct !== COMIC_CONTENT_TYPE && row.word_count != null && row.word_count < MIN_TEXT_BOOK_WORDS) {
+      skip(`단독 도서 최소 ${MIN_TEXT_BOOK_WORDS}단어 미달`)
+      continue
+    }
+    // ⑨ SCP(공포 소재) — teen·adult 주문에만, 청소년 부적합 태그는 다시 거른다(article-commit.ts 와 같은 규칙)
+    if (HORROR_WIKI_SOURCES.has(row.source as string)) {
+      if (!scpAudienceAllowed(req.audience)) {
+        skip('SCP·백룸 — teen·adult 주문만')
+        continue
+      }
+      if (scpExcludedReason(row.subjects)) {
+        skip('SCP 제외 태그(gore·adult·sexual)')
+        continue
+      }
+    }
     if (row.language && !/^(en|eng|english)$/i.test(row.language.trim())) {
       skip('영어 아님')
       continue
@@ -280,6 +333,7 @@ export function planFromCatalog(req: SourcingRequest, rows: CatalogRow[], deps: 
     }
     if (pop == null) notes.push('인기 신호 없음(value.popularity 미채움) — 인기 성분 0')
     if (!decided) notes.push('권리 미판정 — hold')
+    if (row.curation_meta && 'body_source' in row.curation_meta && row.curation_meta['body_source'] === null) notes.push('본문 경로 없음 — 적법한 본문 경로 확인 전 목록만 제시')
     const seed = toSeedRow(row)
     const rightsMeta = row.curation_meta?.rights
     const translators = rightsMeta?.translator_death_year != null

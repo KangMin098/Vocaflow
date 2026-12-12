@@ -1,6 +1,5 @@
 // apps/web/src/lib/reader/__tests__/book-showcase.test.ts
-import { existsSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { readerWebpEvidence } from './reader-delivery-evidence'
 import { describe, expect, it } from 'vitest'
 import { reviewedBookShowcase } from '../reviewed-book-illustrations'
 
@@ -20,7 +19,7 @@ describe('discovery artwork selection', () => {
     for (const image of images) {
       expect(Object.keys(image).sort()).toEqual(['bookId', 'position', 'src'])
       expect(image.bookId).toBe(ANNE)
-      expect(existsSync(resolve('public', image.src.slice(1)))).toBe(true)
+      expect(readerWebpEvidence(image.src.replace(/-720\.webp$/, ''), 720).bytes).toBeGreaterThan(0)
     }
     expect(new Set(images.map(image => image.src)).size).toBe(images.length)
   })

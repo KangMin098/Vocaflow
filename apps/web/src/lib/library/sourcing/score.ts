@@ -96,3 +96,43 @@ export function combinedScore(pop: number | null, fit: number, rank: SourcingReq
   // 인기 신호가 없는 소스는 중간값(0.5)으로 보지 않고 0 — 신호 없는 것을 인기로 꾸미지 않는다
   return Math.round((w.pop * (pop ?? 0) + w.fit * fit) * 1000) / 1000
 }
+
+// ── 보유가 적은 칸 우선 정렬 (지시함 ③-2) ─────────────────────────────────────────
+// 후보의 「읽히는 칸」(0~11)에 발행 도서가 몇 권 있는지 보고, 적은 칸의 후보를 위로 올린다.
+// 읽히는 칸이 없는 후보는 기존 순서를 지킨 채 뒤로 간다. 같은 보유 수·같은 칸 안에서는 기존 순서가 유지된다.
+
+export type RungHeldCounts = ReadonlyMap<number, number> | Record<number, number>
+
+/** 칸별 발행 도서 수 조회 — 목록에 없는 칸은 0권(공급 집계를 읽었을 때만 쓴다). */
+export function heldAtRung(held: RungHeldCounts, rung: number): number {
+  const v = held instanceof Map ? held.get(rung) : (held as Record<number, number>)[rung]
+  return typeof v === 'number' ? v : 0
+}
+
+/** 읽히는 칸 값이 0~11 의 정수일 때만 칸으로 인정한다. */
+export function validRung(v: number | null | undefined): number | null {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 11 ? v : null
+}
+
+export type CandidateSortMode = 'rung-need' | 'original'
+
+/**
+ * 후보 정렬. 'original' 은 입력 순서 그대로(복사본), 'rung-need' 는 칸 보유가 적은 후보 먼저.
+ * 안정 정렬 — 입력 순서(=점수 순)가 동률 해소 기준이다.
+ */
+export function sortByRungNeed<T>(
+  items: readonly T[],
+  getRung: (item: T) => number | null | undefined,
+  held: RungHeldCounts,
+  mode: CandidateSortMode = 'rung-need',
+): T[] {
+  const indexed = items.map((item, i) => ({ item, i, rung: validRung(getRung(item)) }))
+  if (mode === 'original') return indexed.map((x) => x.item)
+  indexed.sort((a, b) => {
+    if (a.rung == null && b.rung == null) return a.i - b.i
+    if (a.rung == null) return 1
+    if (b.rung == null) return -1
+    return heldAtRung(held, a.rung) - heldAtRung(held, b.rung) || a.i - b.i
+  })
+  return indexed.map((x) => x.item)
+}

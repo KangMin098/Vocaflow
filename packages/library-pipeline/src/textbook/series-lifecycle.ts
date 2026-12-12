@@ -28,6 +28,13 @@
 //   `shipping` 에서 멈추면 안 된다. `revising`(개정 사유가 떴다)과 `retired`(접었다)가
 //   있어야 **다음 유형의 발의**가 어디서 오는지 화면이 말할 수 있다.
 
+import { brandById, type SchoolLevel } from './brand-catalog'
+import {
+  MARKET_SURVEY_KINDS,
+  MARKET_SURVEY_TOTAL,
+  marketSurvey,
+  marketSurveyOfKind,
+} from './market-survey'
 import { MARKET_SERIES_TOTAL, type SeriesDef } from './series-catalog'
 
 /* ───────────────────────── 의도 ───────────────────────── */
@@ -203,7 +210,8 @@ export function nextActionOf(
  * 출판사 6곳 · 시리즈 22종 · 기출 제외).
  *
  * 합이 `MARKET_SERIES_TOTAL` 과 같아야 한다 — 회귀가 그것을 잠근다. 둘이 갈리면
- * 「우리 3 / 시장 22」의 분모가 조용히 거짓이 된다.
+ * 「우리 3 / 시장 22」의 분모가 조용히 거짓이 된다. **새 칸을 여기 지어 넣지 않는다** —
+ * 코퍼스가 세지 않은 칸은 조사 분모(`market-survey.ts`)에서 온다.
  */
 export const MARKET_SERIES_BY_KIND: Readonly<Record<string, number>> = {
   reading: 16,
@@ -212,11 +220,42 @@ export const MARKET_SERIES_BY_KIND: Readonly<Record<string, number>> = {
   school: 1,
 }
 
+/** 분모가 어디서 왔나 — 코퍼스 실측(22) / 시중 조사(2026-12-05). 화면이 이 값을 적는다. */
+export type MarketSource = 'corpus' | 'survey'
+
+export interface MarketDenominator {
+  /** 시장 시리즈 수. 못 쟀으면 null — 0 으로 바꾸지 않는다. */
+  market: number | null
+  source: MarketSource
+}
+
+/**
+ * 칸별 시장 분모 — **조사 분모 우선, 조사가 세지 않은 칸만 코퍼스.**
+ *
+ * 31 시리즈(브랜드 포트폴리오 2026-12-05)는 코퍼스 22 를 넘는다. 코퍼스는 출판사 6곳 표본이라
+ * 학교급 전용 브랜드를 다 못 셌다 — 그래서 분모를 조사로 다시 잰다(WORKORDER 2단계).
+ * 조사가 칸을 세지 않았고 코퍼스에도 없으면 `market: null`(못 잼)로 남는다.
+ */
+export const MARKET_DENOMINATOR_BY_KIND: Readonly<Record<string, MarketDenominator>> =
+  Object.fromEntries(
+    [...new Set<string>([...MARKET_SURVEY_KINDS, ...Object.keys(MARKET_SERIES_BY_KIND)])].map(
+      (kind) => {
+        const survey = marketSurveyOfKind(kind)
+        if (survey != null) return [kind, { market: survey, source: 'survey' as const }]
+        const corpus = MARKET_SERIES_BY_KIND[kind]
+        if (corpus != null) return [kind, { market: corpus, source: 'corpus' as const }]
+        return [kind, { market: null, source: 'survey' as const }]
+      },
+    ),
+  )
+
 /** 시장에 있는데 우리에게 없는(또는 모자란) 자리 하나. */
 export interface SeriesGap {
   kind: string
-  /** 시장 시리즈 수 — 분모. */
-  market: number
+  /** 시장 시리즈 수 — 분모. 못 쟀으면 null(빈 자리를 셀 수 없다). */
+  market: number | null
+  /** 분모의 출처 — 코퍼스 실측인지 시중 조사인지. */
+  source: MarketSource
   /** 우리 시리즈 수 — 분자. 접은 것은 안 센다. */
   ours: number
   /** 못 만드는 자리면 그 이유. 만들 수 있으면 null. */
@@ -233,21 +272,64 @@ export function seriesGaps(
   catalog: readonly SeriesDef[],
   blocked: Readonly<Record<string, string>> = {},
 ): SeriesGap[] {
-  return Object.entries(MARKET_SERIES_BY_KIND).map(([kind, market]) => ({
+  return Object.entries(MARKET_DENOMINATOR_BY_KIND).map(([kind, d]) => ({
     kind,
-    market,
+    market: d.market,
+    source: d.source,
     ours: catalog.filter((s) => s.kind === kind && s.intent !== 'retired').length,
     blockedWhy: blocked[kind] ?? null,
   }))
 }
 
-/** 시장 22 대비 우리 몇 — 화면 머리에 쓰는 한 줄. 접은 시리즈는 분자에서 뺀다. */
+/** 조사 분모 한 칸(칸 × 학교급) 대비 우리 몇. */
+export interface SeriesSurveyCell {
+  kind: string
+  level: SchoolLevel
+  /** 조사 분모. 못 잰 칸은 null — 넘었는지 판정하지 않는다. */
+  market: number | null
+  source: 'survey'
+  /** 그 칸에 앉은 우리 시리즈(접은 것 제외) id. */
+  ours: string[]
+}
+
+/**
+ * (칸, 학교급) 칸마다 우리 시리즈를 조사 분모에 맞춰 센다 — **조사 분모만** 쓴다.
+ * 전 학령(기존 세 시리즈)은 조사가 세지 않은 칸이라 여기서 빠지고 코퍼스 분모(`seriesGaps`)가 본다.
+ */
+export function seriesSurveyCells(catalog: readonly SeriesDef[]): SeriesSurveyCell[] {
+  const cells = new Map<string, SeriesSurveyCell>()
+  for (const s of catalog) {
+    if (s.intent === 'retired') continue
+    const level = brandById(s.brandId).schoolLevel
+    if (level === '전 학령') continue
+    const key = `${s.kind}|${level}`
+    const c = cells.get(key) ?? {
+      kind: s.kind,
+      level,
+      market: marketSurvey(s.kind, level),
+      source: 'survey' as const,
+      ours: [],
+    }
+    c.ours.push(s.id)
+    cells.set(key, c)
+  }
+  return [...cells.values()]
+}
+
+/**
+ * 시장 대비 우리 몇 — 화면 머리에 쓰는 한 줄. 접은 시리즈는 분자에서 뺀다.
+ * 분모는 조사 분모 총수(`MARKET_SURVEY_TOTAL`) — 코퍼스 22 는 `corpus` 로 함께 싣는다.
+ */
 export function portfolioCoverage(catalog: readonly SeriesDef[]): {
   ours: number
   market: number
+  source: MarketSource
+  corpus: number
 } {
   return {
     ours: catalog.filter((s) => s.intent !== 'retired').length,
-    market: MARKET_SERIES_TOTAL,
+    market: MARKET_SURVEY_TOTAL,
+    source: 'survey',
+    corpus: MARKET_SERIES_TOTAL,
   }
 }

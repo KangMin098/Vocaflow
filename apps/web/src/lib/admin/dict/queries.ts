@@ -376,7 +376,7 @@ async function fetchVrlClassificationStats(
     countRows(client, 'shared_dictionary', (q) => q.not('v_level', 'is', null)),
     client
       .from('vocaflow_levels')
-      .select('level, new_words_in_level, cumulative_word_count')
+      .select('level, new_words_in_level, cumulative_word_count, dict_cumulative_count')
       .order('level'),
     categorical !== undefined ? Promise.resolve(categorical) : fetchCategoricalDistributions(client),
     client
@@ -391,6 +391,7 @@ async function fetchVrlClassificationStats(
     level: number
     new_words_in_level: number | null
     cumulative_word_count: number | null
+    dict_cumulative_count: number | null
   }
   const levels = (levelsRes.data ?? []) as LevelRow[]
 
@@ -405,6 +406,7 @@ async function fetchVrlClassificationStats(
     classifiedCount: dist.get(l.level) ?? 0,
     targetCount: l.new_words_in_level,
     cumulativeTarget: l.cumulative_word_count,
+    cumulativeActual: l.dict_cumulative_count,
   }))
 
   return {

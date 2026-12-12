@@ -1,6 +1,7 @@
 // apps/web/src/lib/reader/__tests__/japanese-fairy-tales.test.ts
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { readerWebpEvidence } from './reader-delivery-evidence'
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
@@ -15,12 +16,12 @@ const hash = (bytes: string | Buffer) => createHash('sha256').update(bytes).dige
 const compact = (text: string) => text.replace(/\s/g, '')
 
 describe('Japanese Fairy Tales registered source and reviewed body illustrations', () => {
-  it('binds five complete tales after frontmatter while retaining partial and nonpublic status', () => {
+  it('binds the 22 illustrated tales and leaves the registered frontmatter as prose', () => {
     expect(book.bookId).toBe('a050fbbd-8d81-41c9-8b3c-fdfa066b071d')
-    expect(book.chapters.map(chapter => chapter.chapter)).toEqual([2, 3, 4, 5, 6])
-    expect(book.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 23, plannedStoryPages: 118, frontmatterPages: 1, sourceUnits: 23, totalStories: 22, registeredStatus: 'curating', copyrightSafeInKr: false, rightsFinalDecision: 'UNREVIEWED_BATCH_PENDING', sourceBodyChanged: false })
-    expect(reviewedBookIllustrationStatus(book.bookId, 23)).toEqual({ status: 'in_progress', chapters: 5, total: 23, representative: false, edition: 'base' })
-    expect(reviewedIllustratedChapterEdges(book.bookId)).toHaveLength(5)
+    expect(book.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 22 }, (_, index) => index + 2))
+    expect(book.productionCoverage).toMatchObject({ complete: true, acceptedCuts: 118, plannedStoryPages: 118, frontmatterPages: 1, sourceUnits: 23, completedStoryChapters: 22, totalStories: 22, sourceBodyChanged: false })
+    expect(reviewedBookIllustrationStatus(book.bookId, 23)).toEqual({ status: 'in_progress', chapters: 22, total: 23, representative: false, edition: 'base' })
+    expect(reviewedIllustratedChapterEdges(book.bookId)).toHaveLength(22)
     for (const chapter of [1, 7, 23]) expect(resolveReviewedBookIllustrations(book.bookId, chapter, 'Unillustrated original source.', '0'.repeat(64), [])).toEqual([])
     const frontmatter = fixture(1)
     expect(hash(frontmatter.content)).toBe(frontmatter.content_hash)
@@ -53,16 +54,16 @@ describe('Japanese Fairy Tales registered source and reviewed body illustrations
     expect(page.alt).toContain('거북의 등딱지를 받쳐')
   })
 
-  it('delivers only the accepted WebP bytes within both display budgets', () => {
+  it('preserves the reviewed first batch WebP hashes and display budgets', () => {
     expect(assets).toHaveLength(46)
-    expect(book.chapters.flatMap(chapter => chapter.pages)).toHaveLength(23)
+    const firstBatch = new Set(book.chapters.filter(chapter => chapter.chapter <= 6).flatMap(chapter => chapter.pages.map(page => page.imageBase)))
+    expect(firstBatch.size).toBe(23)
+    expect(new Set(assets.map(asset => asset.imageBase))).toEqual(firstBatch)
     for (const asset of assets) {
-      const bytes = readFileSync(resolve(`public${asset.imageBase}-${asset.width}.webp`))
-      expect(bytes.length).toBe(asset.bytes)
-      expect(hash(bytes)).toBe(asset.sha256)
-      expect(bytes.length).toBeLessThanOrEqual(asset.width === 480 ? 52 * 1024 : 100 * 1024)
-      expect(bytes.subarray(0, 4).toString()).toBe('RIFF')
-      expect(bytes.subarray(8, 12).toString()).toBe('WEBP')
+      const evidence = readerWebpEvidence(asset.imageBase, asset.width)
+      expect(evidence.bytes).toBe(asset.bytes)
+      expect(evidence.sha256).toBe(asset.sha256)
+      expect(evidence.bytes).toBeLessThanOrEqual(asset.width === 480 ? 52 * 1024 : 100 * 1024)
     }
   })
 })

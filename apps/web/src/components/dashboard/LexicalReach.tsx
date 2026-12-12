@@ -16,6 +16,15 @@
 
 import type { Reach } from '@/lib/learner/growth-math'
 
+/**
+ * 이 카드가 그릴 것이 있는가 — 실패 안내 또는 순위를 아는 단어 1개 이상.
+ * 페이지가 구획 제목(「어휘의 무게중심」)을 이 판정으로 같이 접는다 —
+ * 카드만 사라지고 제목이 남으면 빈 구획이 된다(6막 round1 #7).
+ */
+export function hasLexicalReach(reach: Reach): boolean {
+  return reach.failed || reach.ranked > 0
+}
+
 export function LexicalReach({ reach }: { reach: Reach }) {
   if (reach.failed) {
     return (

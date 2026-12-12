@@ -14,6 +14,88 @@ export type Database = {
   }
   public: {
     Tables: {
+      _book_refetch_20261112_backup: {
+        Row: {
+          id: string | null
+          lineage_before: Json | null
+          source_fetched_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string | null
+          lineage_before?: Json | null
+          source_fetched_at?: string | null
+        }
+        Update: {
+          id?: string | null
+          lineage_before?: Json | null
+          source_fetched_at?: string | null
+        }
+        Relationships: []
+      }
+      _dict_authored_backup_20261113: {
+        Row: {
+          backed_up_at: string
+          original: NonNullable<Json>
+          word: string
+        }
+        ComputedFields: never
+        Insert: {
+          backed_up_at?: string
+          original: NonNullable<Json>
+          word: string
+        }
+        Update: {
+          backed_up_at?: string
+          original?: NonNullable<Json>
+          word?: string
+        }
+        Relationships: []
+      }
+      _s6_fn_backup: {
+        Row: {
+          def: string
+          fn: string
+          saved_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          def: string
+          fn: string
+          saved_at?: string
+        }
+        Update: {
+          def?: string
+          fn?: string
+          saved_at?: string
+        }
+        Relationships: []
+      }
+      _sw_authored_backup_20261113: {
+        Row: {
+          id: string
+          original: NonNullable<Json>
+          set_id: string
+          synced_at: string
+          word: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          original: NonNullable<Json>
+          set_id: string
+          synced_at?: string
+          word: string
+        }
+        Update: {
+          id?: string
+          original?: NonNullable<Json>
+          set_id?: string
+          synced_at?: string
+          word?: string
+        }
+        Relationships: []
+      }
       archaic_candidates: {
         Row: {
           ai_generated: boolean | null
@@ -27,6 +109,7 @@ export type Database = {
           updated_at: string | null
           word: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           book_count?: number
@@ -76,6 +159,7 @@ export type Database = {
           usage_note: string | null
           word: string
         }
+        ComputedFields: never
         Insert: {
           book_count?: number | null
           created_at?: string | null
@@ -116,6 +200,7 @@ export type Database = {
           topic: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -149,6 +234,7 @@ export type Database = {
           url: string
           wire: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_id?: string | null
           first_seen_at?: string
@@ -198,6 +284,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           enabled?: boolean
@@ -238,6 +325,7 @@ export type Database = {
           severity: string
           verdict: string
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           checked_at?: string
@@ -296,6 +384,7 @@ export type Database = {
           words_max: number
           words_min: number
         }
+        ComputedFields: never
         Insert: {
           activities?: string[]
           article_id?: string | null
@@ -383,7 +472,7 @@ export type Database = {
           access_basis: string
           batch_id: string
           fetched_at: string
-          fingerprint: Json
+          fingerprint: NonNullable<Json>
           id: string
           published_at: string | null
           publisher: string
@@ -391,11 +480,12 @@ export type Database = {
           url: string
           wire: string | null
         }
+        ComputedFields: never
         Insert: {
           access_basis?: string
           batch_id: string
           fetched_at?: string
-          fingerprint: Json
+          fingerprint: NonNullable<Json>
           id?: string
           published_at?: string | null
           publisher: string
@@ -407,7 +497,7 @@ export type Database = {
           access_basis?: string
           batch_id?: string
           fetched_at?: string
-          fingerprint?: Json
+          fingerprint?: NonNullable<Json>
           id?: string
           published_at?: string | null
           publisher?: string
@@ -431,6 +521,7 @@ export type Database = {
           ordinal: number
           source_id: string
         }
+        ComputedFields: never
         Insert: {
           fact_id: string
           ordinal: number
@@ -468,6 +559,7 @@ export type Database = {
           quote: string | null
           quote_is_public: boolean | null
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           claim: string
@@ -492,6 +584,550 @@ export type Database = {
             columns: ["batch_id"]
             isOneToOne: false
             referencedRelation: "article_compose_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      article_practice_receipt: {
+        Row: {
+          answer_key_sha256: string
+          article_id: string
+          attempt_id: string
+          captured_at: string
+          correct: boolean
+          feedback_revision_id: string
+          item_id: string
+          item_type: string
+          presentation: NonNullable<Json>
+          presentation_sha256: string
+          returned_answer_index: number | null
+          returned_explanation: NonNullable<Json>
+          returned_feedback: NonNullable<Json>
+          submitted_choice_index: number
+          text_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer_key_sha256: string
+          article_id: string
+          attempt_id: string
+          captured_at?: string
+          correct: boolean
+          feedback_revision_id?: string
+          item_id: string
+          item_type: string
+          presentation: NonNullable<Json>
+          presentation_sha256: string
+          returned_answer_index?: number | null
+          returned_explanation: NonNullable<Json>
+          returned_feedback: NonNullable<Json>
+          submitted_choice_index: number
+          text_id: string
+          user_id: string
+        }
+        Update: {
+          answer_key_sha256?: string
+          article_id?: string
+          attempt_id?: string
+          captured_at?: string
+          correct?: boolean
+          feedback_revision_id?: string
+          item_id?: string
+          item_type?: string
+          presentation?: NonNullable<Json>
+          presentation_sha256?: string
+          returned_answer_index?: number | null
+          returned_explanation?: NonNullable<Json>
+          returned_feedback?: NonNullable<Json>
+          submitted_choice_index?: number
+          text_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_practice_receipt_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: true
+            referencedRelation: "csat_item_attempts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authored_item: {
+        Row: {
+          annotation_ref: string
+          body: NonNullable<Json>
+          created_at: string
+          created_by: string | null
+          gold: NonNullable<Json>
+          intended_role: string
+          passage_group: string
+          passage_key: string
+          provenance: NonNullable<Json>
+          ref: string
+          role_class: string
+          task_id: string
+          task_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          annotation_ref: string
+          body: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          gold: NonNullable<Json>
+          intended_role: string
+          passage_group: string
+          passage_key: string
+          provenance: NonNullable<Json>
+          ref: string
+          role_class: string
+          task_id: string
+          task_key: string
+        }
+        Update: {
+          annotation_ref?: string
+          body?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          gold?: NonNullable<Json>
+          intended_role?: string
+          passage_group?: string
+          passage_key?: string
+          provenance?: NonNullable<Json>
+          ref?: string
+          role_class?: string
+          task_id?: string
+          task_key?: string
+        }
+        Relationships: []
+      }
+      authored_item_supersession: {
+        Row: {
+          created_at: string
+          reason: string
+          ref: string
+          superseded_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          reason: string
+          ref: string
+          superseded_by: string
+        }
+        Update: {
+          created_at?: string
+          reason?: string
+          ref?: string
+          superseded_by?: string
+        }
+        Relationships: []
+      }
+      bank_attempt: {
+        Row: {
+          csat_attempt_id: string
+          id: string
+          is_correct: boolean
+          item_id: string
+          lesson_id: string
+          received_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          csat_attempt_id: string
+          id?: string
+          is_correct: boolean
+          item_id: string
+          lesson_id: string
+          received_at?: string
+          user_id: string
+        }
+        Update: {
+          csat_attempt_id?: string
+          id?: string
+          is_correct?: boolean
+          item_id?: string
+          lesson_id?: string
+          received_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_attempt_csat_attempt_id_fkey"
+            columns: ["csat_attempt_id"]
+            isOneToOne: false
+            referencedRelation: "csat_item_attempts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_attempt_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "bank_item"
+            referencedColumns: ["item_id"]
+          },
+          {
+            foreignKeyName: "bank_attempt_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "bank_lesson"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_item: {
+        Row: {
+          admitted_at: string | null
+          admitted_digest: string | null
+          created_at: string
+          item_id: string
+          maker_batch: string | null
+          maker_model: string
+          maker_session: string
+          review_summary: NonNullable<Json>
+          run_id: string
+          source_article_id: string
+          source_checked_at: string | null
+          source_policy_version: number | null
+          state: string
+          state_reason: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          admitted_at?: string | null
+          admitted_digest?: string | null
+          created_at?: string
+          item_id: string
+          maker_batch?: string | null
+          maker_model: string
+          maker_session: string
+          review_summary?: NonNullable<Json>
+          run_id: string
+          source_article_id: string
+          source_checked_at?: string | null
+          source_policy_version?: number | null
+          state?: string
+          state_reason?: string | null
+          updated_at?: string
+        }
+        Update: {
+          admitted_at?: string | null
+          admitted_digest?: string | null
+          created_at?: string
+          item_id?: string
+          maker_batch?: string | null
+          maker_model?: string
+          maker_session?: string
+          review_summary?: NonNullable<Json>
+          run_id?: string
+          source_article_id?: string
+          source_checked_at?: string | null
+          source_policy_version?: number | null
+          state?: string
+          state_reason?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_item_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_dcp_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_item_source_article_id_fkey"
+            columns: ["source_article_id"]
+            isOneToOne: false
+            referencedRelation: "csat_source_operations"
+            referencedColumns: ["article_id"]
+          },
+          {
+            foreignKeyName: "bank_item_source_article_id_fkey"
+            columns: ["source_article_id"]
+            isOneToOne: false
+            referencedRelation: "library_articles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_lesson: {
+        Row: {
+          est_minutes: number
+          id: string
+          no: number
+          unit_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          est_minutes: number
+          id?: string
+          no: number
+          unit_id: string
+        }
+        Update: {
+          est_minutes?: number
+          id?: string
+          no?: number
+          unit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_lesson_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "bank_unit"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_lesson_item: {
+        Row: {
+          external_ref: string | null
+          item_digest: string | null
+          item_id: string | null
+          lesson_id: string
+          pos: number
+        }
+        ComputedFields: never
+        Insert: {
+          external_ref?: string | null
+          item_digest?: string | null
+          item_id?: string | null
+          lesson_id: string
+          pos: number
+        }
+        Update: {
+          external_ref?: string | null
+          item_digest?: string | null
+          item_id?: string | null
+          lesson_id?: string
+          pos?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_lesson_item_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "bank_item"
+            referencedColumns: ["item_id"]
+          },
+          {
+            foreignKeyName: "bank_lesson_item_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "bank_lesson"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_lesson_progress: {
+        Row: {
+          explanation_opened: boolean
+          finished_at: string | null
+          lesson_id: string
+          started_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          explanation_opened?: boolean
+          finished_at?: string | null
+          lesson_id: string
+          started_at?: string
+          user_id: string
+        }
+        Update: {
+          explanation_opened?: boolean
+          finished_at?: string | null
+          lesson_id?: string
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_lesson_progress_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "bank_lesson"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_passage_review: {
+        Row: {
+          article_id: string
+          checked: NonNullable<Json>
+          created_at: string
+          fix_note: string | null
+          id: string
+          passage_sha256: string
+          reasons: NonNullable<Json>
+          reviewer_model: string
+          reviewer_session: string
+          run_id: string
+          span_id: string | null
+          verdict: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id: string
+          checked?: NonNullable<Json>
+          created_at?: string
+          fix_note?: string | null
+          id?: string
+          passage_sha256: string
+          reasons?: NonNullable<Json>
+          reviewer_model: string
+          reviewer_session: string
+          run_id: string
+          span_id?: string | null
+          verdict: string
+        }
+        Update: {
+          article_id?: string
+          checked?: NonNullable<Json>
+          created_at?: string
+          fix_note?: string | null
+          id?: string
+          passage_sha256?: string
+          reasons?: NonNullable<Json>
+          reviewer_model?: string
+          reviewer_session?: string
+          run_id?: string
+          span_id?: string | null
+          verdict?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_passage_review_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "csat_source_operations"
+            referencedColumns: ["article_id"]
+          },
+          {
+            foreignKeyName: "bank_passage_review_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "library_articles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bank_passage_review_span_id_fkey"
+            columns: ["span_id"]
+            isOneToOne: false
+            referencedRelation: "source_ledger_span"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bank_product: {
+        Row: {
+          basis: string
+          closed_at: string | null
+          created_at: string
+          edition: number
+          id: string
+          item_types: string[]
+          items_per_lesson: number
+          kind: string
+          lesson_minutes: number
+          lessons_per_unit: number
+          map_task: string
+          method: string
+          opened_at: string | null
+          passage_band: string
+          passage_sent_avg: number | null
+          passage_vl_avg: number | null
+          revision: number
+          run_id: string
+          spec: NonNullable<Json>
+          state: string
+          title: string
+          units: number
+        }
+        ComputedFields: never
+        Insert: {
+          basis: string
+          closed_at?: string | null
+          created_at?: string
+          edition?: number
+          id?: string
+          item_types: string[]
+          items_per_lesson: number
+          kind?: string
+          lesson_minutes: number
+          lessons_per_unit: number
+          map_task: string
+          method?: string
+          opened_at?: string | null
+          passage_band: string
+          passage_sent_avg?: number | null
+          passage_vl_avg?: number | null
+          revision?: number
+          run_id: string
+          spec?: NonNullable<Json>
+          state?: string
+          title: string
+          units: number
+        }
+        Update: {
+          basis?: string
+          closed_at?: string | null
+          created_at?: string
+          edition?: number
+          id?: string
+          item_types?: string[]
+          items_per_lesson?: number
+          kind?: string
+          lesson_minutes?: number
+          lessons_per_unit?: number
+          map_task?: string
+          method?: string
+          opened_at?: string | null
+          passage_band?: string
+          passage_sent_avg?: number | null
+          passage_vl_avg?: number | null
+          revision?: number
+          run_id?: string
+          spec?: NonNullable<Json>
+          state?: string
+          title?: string
+          units?: number
+        }
+        Relationships: []
+      }
+      bank_unit: {
+        Row: {
+          id: string
+          item_type: string
+          no: number
+          product_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          item_type: string
+          no: number
+          product_id: string
+        }
+        Update: {
+          id?: string
+          item_type?: string
+          no?: number
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bank_unit_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "bank_product"
             referencedColumns: ["id"]
           },
         ]
@@ -522,6 +1158,7 @@ export type Database = {
           task_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           book_v_level?: number | null
@@ -591,6 +1228,7 @@ export type Database = {
           rows: number
           words: number
         }
+        ComputedFields: never
         Insert: {
           computed_at?: string
           defect: string
@@ -617,6 +1255,45 @@ export type Database = {
           },
         ]
       }
+      book_lineart_specs: {
+        Row: {
+          book_id: string
+          chapter_idx: number
+          created_at: string
+          id: string
+          spec: NonNullable<Json>
+          status: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          book_id: string
+          chapter_idx: number
+          created_at?: string
+          id?: string
+          spec: NonNullable<Json>
+          status?: string
+          version?: number
+        }
+        Update: {
+          book_id?: string
+          chapter_idx?: number
+          created_at?: string
+          id?: string
+          spec?: NonNullable<Json>
+          status?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "book_lineart_specs_book_id_fkey"
+            columns: ["book_id"]
+            isOneToOne: false
+            referencedRelation: "library_books"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       class_assignment_progress: {
         Row: {
           assignment_id: string
@@ -624,6 +1301,7 @@ export type Database = {
           opened_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id: string
           collected_at?: string | null
@@ -653,15 +1331,16 @@ export type Database = {
           created_by: string
           id: string
           title: string
-          words: Json
+          words: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
           created_by: string
           id?: string
           title: string
-          words: Json
+          words: NonNullable<Json>
         }
         Update: {
           class_id?: string
@@ -669,7 +1348,7 @@ export type Database = {
           created_by?: string
           id?: string
           title?: string
-          words?: Json
+          words?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -688,6 +1367,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           joined_at?: string
@@ -718,6 +1398,7 @@ export type Database = {
           name: string
           teacher_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -734,527 +1415,102 @@ export type Database = {
         }
         Relationships: []
       }
-      comic_books: {
+      content_ai_decision: {
         Row: {
-          backend: string | null
-          book_v_level: number | null
+          artifact_kind: string
+          artifact_ref: string
+          artifact_revision: string
           created_at: string
-          created_by: string | null
-          feature_rank: number | null
-          library_book_id: string
-          panels_pass: boolean
-          panels_total: number
-          preview_from: number
-          published_at: string | null
-          qc_verdict: Json | null
-          status: string
-          style: string | null
-          style_key: string | null
-          updated_at: string
+          decided_by: string
+          decider_role: string
+          gold_hash: string
+          human_review: boolean
+          id: string
+          js_body_sha256: string
+          js_gold_sha256: string
+          js_item_sha256: string
+          receipt_sha256: string
+          reviews: NonNullable<Json>
+          rights_basis: string
+          rights_grant: boolean
+          scope: string[]
+          set_name: string
+          source_file_sha256: string
         }
+        ComputedFields: never
         Insert: {
-          backend?: string | null
-          book_v_level?: number | null
+          artifact_kind: string
+          artifact_ref: string
+          artifact_revision: string
           created_at?: string
-          created_by?: string | null
-          feature_rank?: number | null
-          library_book_id: string
-          panels_pass?: boolean
-          panels_total?: number
-          preview_from?: number
-          published_at?: string | null
-          qc_verdict?: Json | null
-          status?: string
-          style?: string | null
-          style_key?: string | null
-          updated_at?: string
+          decided_by: string
+          decider_role: string
+          gold_hash: string
+          human_review?: boolean
+          id?: string
+          js_body_sha256: string
+          js_gold_sha256: string
+          js_item_sha256: string
+          receipt_sha256: string
+          reviews: NonNullable<Json>
+          rights_basis: string
+          rights_grant?: boolean
+          scope: string[]
+          set_name: string
+          source_file_sha256: string
         }
         Update: {
-          backend?: string | null
-          book_v_level?: number | null
+          artifact_kind?: string
+          artifact_ref?: string
+          artifact_revision?: string
           created_at?: string
-          created_by?: string | null
-          feature_rank?: number | null
-          library_book_id?: string
-          panels_pass?: boolean
-          panels_total?: number
-          preview_from?: number
-          published_at?: string | null
-          qc_verdict?: Json | null
-          status?: string
-          style?: string | null
-          style_key?: string | null
-          updated_at?: string
+          decided_by?: string
+          decider_role?: string
+          gold_hash?: string
+          human_review?: boolean
+          id?: string
+          js_body_sha256?: string
+          js_gold_sha256?: string
+          js_item_sha256?: string
+          receipt_sha256?: string
+          reviews?: NonNullable<Json>
+          rights_basis?: string
+          rights_grant?: boolean
+          scope?: string[]
+          set_name?: string
+          source_file_sha256?: string
+        }
+        Relationships: []
+      }
+      content_ai_decision_revocation: {
+        Row: {
+          created_at: string
+          decision_id: string
+          reason: string
+          revoked_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decision_id: string
+          reason: string
+          revoked_by: string
+        }
+        Update: {
+          created_at?: string
+          decision_id?: string
+          reason?: string
+          revoked_by?: string
         }
         Relationships: [
           {
-            foreignKeyName: "comic_books_library_book_id_fkey"
-            columns: ["library_book_id"]
+            foreignKeyName: "content_ai_decision_revocation_decision_id_fkey"
+            columns: ["decision_id"]
             isOneToOne: true
-            referencedRelation: "library_books"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "comic_books_style_key_fkey"
-            columns: ["style_key"]
-            isOneToOne: false
-            referencedRelation: "comic_styles"
-            referencedColumns: ["key"]
-          },
-        ]
-      }
-      comic_gen_models: {
-        Row: {
-          char_consistency: string | null
-          comic_fit: number | null
-          cost_note: string | null
-          cost_per_image_usd: number | null
-          created_at: string
-          hosting: string | null
-          key: string
-          license: string | null
-          min_vram_gb: number | null
-          multiref: boolean | null
-          name: string
-          provider: string | null
-          run_envs: string[]
-          site: string | null
-          sort: number
-          source_url: string | null
-          status: string
-          strengths: string | null
-          style_consistency: string | null
-          text_control: string | null
-          updated_at: string
-          vram_fit_4090: boolean | null
-          weaknesses: string | null
-        }
-        Insert: {
-          char_consistency?: string | null
-          comic_fit?: number | null
-          cost_note?: string | null
-          cost_per_image_usd?: number | null
-          created_at?: string
-          hosting?: string | null
-          key: string
-          license?: string | null
-          min_vram_gb?: number | null
-          multiref?: boolean | null
-          name: string
-          provider?: string | null
-          run_envs?: string[]
-          site?: string | null
-          sort?: number
-          source_url?: string | null
-          status?: string
-          strengths?: string | null
-          style_consistency?: string | null
-          text_control?: string | null
-          updated_at?: string
-          vram_fit_4090?: boolean | null
-          weaknesses?: string | null
-        }
-        Update: {
-          char_consistency?: string | null
-          comic_fit?: number | null
-          cost_note?: string | null
-          cost_per_image_usd?: number | null
-          created_at?: string
-          hosting?: string | null
-          key?: string
-          license?: string | null
-          min_vram_gb?: number | null
-          multiref?: boolean | null
-          name?: string
-          provider?: string | null
-          run_envs?: string[]
-          site?: string | null
-          sort?: number
-          source_url?: string | null
-          status?: string
-          strengths?: string | null
-          style_consistency?: string | null
-          text_control?: string | null
-          updated_at?: string
-          vram_fit_4090?: boolean | null
-          weaknesses?: string | null
-        }
-        Relationships: []
-      }
-      comic_gen_runs: {
-        Row: {
-          backend: string | null
-          cost_usd: number | null
-          created_at: string
-          created_by: string | null
-          error: string | null
-          finished_at: string | null
-          id: string
-          iterations: number
-          library_book_id: string | null
-          model: string | null
-          note: string | null
-          panels_done: number
-          panels_fail: number
-          panels_pass: number
-          panels_total: number
-          pd_issue_id: string | null
-          rule_violations: number
-          site: string | null
-          started_at: string
-          status: string
-          style: string | null
-          updated_at: string
-          verbatim_mismatch: number
-        }
-        Insert: {
-          backend?: string | null
-          cost_usd?: number | null
-          created_at?: string
-          created_by?: string | null
-          error?: string | null
-          finished_at?: string | null
-          id?: string
-          iterations?: number
-          library_book_id?: string | null
-          model?: string | null
-          note?: string | null
-          panels_done?: number
-          panels_fail?: number
-          panels_pass?: number
-          panels_total?: number
-          pd_issue_id?: string | null
-          rule_violations?: number
-          site?: string | null
-          started_at?: string
-          status?: string
-          style?: string | null
-          updated_at?: string
-          verbatim_mismatch?: number
-        }
-        Update: {
-          backend?: string | null
-          cost_usd?: number | null
-          created_at?: string
-          created_by?: string | null
-          error?: string | null
-          finished_at?: string | null
-          id?: string
-          iterations?: number
-          library_book_id?: string | null
-          model?: string | null
-          note?: string | null
-          panels_done?: number
-          panels_fail?: number
-          panels_pass?: number
-          panels_total?: number
-          pd_issue_id?: string | null
-          rule_violations?: number
-          site?: string | null
-          started_at?: string
-          status?: string
-          style?: string | null
-          updated_at?: string
-          verbatim_mismatch?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "comic_gen_runs_library_book_id_fkey"
-            columns: ["library_book_id"]
-            isOneToOne: false
-            referencedRelation: "library_books"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "comic_gen_runs_pd_issue_id_fkey"
-            columns: ["pd_issue_id"]
-            isOneToOne: false
-            referencedRelation: "pd_comic_issues"
+            referencedRelation: "content_ai_decision"
             referencedColumns: ["id"]
           },
         ]
-      }
-      comic_gen_tests: {
-        Row: {
-          backend: string | null
-          cost_usd: number | null
-          created_at: string
-          created_by: string | null
-          id: string
-          label: string
-          library_book_id: string | null
-          model: string | null
-          note: string | null
-          params: Json | null
-          result: Json | null
-          sample: Json | null
-          site: string | null
-          status: string
-          style: string | null
-          updated_at: string
-        }
-        Insert: {
-          backend?: string | null
-          cost_usd?: number | null
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          label: string
-          library_book_id?: string | null
-          model?: string | null
-          note?: string | null
-          params?: Json | null
-          result?: Json | null
-          sample?: Json | null
-          site?: string | null
-          status?: string
-          style?: string | null
-          updated_at?: string
-        }
-        Update: {
-          backend?: string | null
-          cost_usd?: number | null
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          label?: string
-          library_book_id?: string | null
-          model?: string | null
-          note?: string | null
-          params?: Json | null
-          result?: Json | null
-          sample?: Json | null
-          site?: string | null
-          status?: string
-          style?: string | null
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "comic_gen_tests_library_book_id_fkey"
-            columns: ["library_book_id"]
-            isOneToOne: false
-            referencedRelation: "library_books"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      comic_pages: {
-        Row: {
-          book_v_level: number | null
-          bubbles: Json
-          chapter_idx: number
-          created_at: string
-          id: string
-          image_url: string
-          library_book_id: string
-          page_order: number
-          stave_label: string | null
-          target_vocab: string[]
-          updated_at: string
-        }
-        Insert: {
-          book_v_level?: number | null
-          bubbles?: Json
-          chapter_idx: number
-          created_at?: string
-          id?: string
-          image_url: string
-          library_book_id: string
-          page_order: number
-          stave_label?: string | null
-          target_vocab?: string[]
-          updated_at?: string
-        }
-        Update: {
-          book_v_level?: number | null
-          bubbles?: Json
-          chapter_idx?: number
-          created_at?: string
-          id?: string
-          image_url?: string
-          library_book_id?: string
-          page_order?: number
-          stave_label?: string | null
-          target_vocab?: string[]
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "comic_pages_library_book_id_fkey"
-            columns: ["library_book_id"]
-            isOneToOne: false
-            referencedRelation: "library_books"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      comic_panel_events: {
-        Row: {
-          attempt: number
-          backend: string | null
-          chapter_idx: number | null
-          created_at: string
-          duration_ms: number | null
-          id: string
-          library_book_id: string
-          message: string | null
-          page_order: number | null
-          phase: string | null
-          run_id: string | null
-          score: number | null
-          status: string | null
-          verdict: Json | null
-        }
-        Insert: {
-          attempt?: number
-          backend?: string | null
-          chapter_idx?: number | null
-          created_at?: string
-          duration_ms?: number | null
-          id?: string
-          library_book_id: string
-          message?: string | null
-          page_order?: number | null
-          phase?: string | null
-          run_id?: string | null
-          score?: number | null
-          status?: string | null
-          verdict?: Json | null
-        }
-        Update: {
-          attempt?: number
-          backend?: string | null
-          chapter_idx?: number | null
-          created_at?: string
-          duration_ms?: number | null
-          id?: string
-          library_book_id?: string
-          message?: string | null
-          page_order?: number | null
-          phase?: string | null
-          run_id?: string | null
-          score?: number | null
-          status?: string | null
-          verdict?: Json | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "comic_panel_events_library_book_id_fkey"
-            columns: ["library_book_id"]
-            isOneToOne: false
-            referencedRelation: "library_books"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "comic_panel_events_run_id_fkey"
-            columns: ["run_id"]
-            isOneToOne: false
-            referencedRelation: "comic_gen_runs"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      comic_read_progress: {
-        Row: {
-          completed_at: string | null
-          created_at: string
-          last_index: number
-          library_book_id: string
-          panels_total: number
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          completed_at?: string | null
-          created_at?: string
-          last_index?: number
-          library_book_id: string
-          panels_total?: number
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          completed_at?: string | null
-          created_at?: string
-          last_index?: number
-          library_book_id?: string
-          panels_total?: number
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "comic_read_progress_library_book_id_fkey"
-            columns: ["library_book_id"]
-            isOneToOne: false
-            referencedRelation: "library_books"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      comic_styles: {
-        Row: {
-          age_band: string | null
-          art_prompt: string | null
-          created_at: string
-          difficulty_max: number | null
-          difficulty_min: number | null
-          format: string | null
-          genre: string | null
-          is_default: boolean
-          key: string
-          lettering: string | null
-          name: string
-          negative_prompt: string | null
-          palette: string | null
-          reference: string | null
-          sort: number
-          source_url: string | null
-          status: string
-          updated_at: string
-        }
-        Insert: {
-          age_band?: string | null
-          art_prompt?: string | null
-          created_at?: string
-          difficulty_max?: number | null
-          difficulty_min?: number | null
-          format?: string | null
-          genre?: string | null
-          is_default?: boolean
-          key: string
-          lettering?: string | null
-          name: string
-          negative_prompt?: string | null
-          palette?: string | null
-          reference?: string | null
-          sort?: number
-          source_url?: string | null
-          status?: string
-          updated_at?: string
-        }
-        Update: {
-          age_band?: string | null
-          art_prompt?: string | null
-          created_at?: string
-          difficulty_max?: number | null
-          difficulty_min?: number | null
-          format?: string | null
-          genre?: string | null
-          is_default?: boolean
-          key?: string
-          lettering?: string | null
-          name?: string
-          negative_prompt?: string | null
-          palette?: string | null
-          reference?: string | null
-          sort?: number
-          source_url?: string | null
-          status?: string
-          updated_at?: string
-        }
-        Relationships: []
       }
       content_chunks: {
         Row: {
@@ -1264,6 +1520,7 @@ export type Database = {
           hash: string
           ref_count: number
         }
+        ComputedFields: never
         Insert: {
           byte_size: number
           content: string
@@ -1280,20 +1537,292 @@ export type Database = {
         }
         Relationships: []
       }
+      content_human_decision: {
+        Row: {
+          artifact_kind: string
+          artifact_ref: string
+          artifact_revision: string
+          basis: string
+          created_at: string
+          decided_by: string
+          decider_role: string
+          evidence_ref: string
+          id: string
+          kind: string
+          note: string | null
+          scope: string[]
+          subject_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          artifact_kind: string
+          artifact_ref: string
+          artifact_revision: string
+          basis: string
+          created_at?: string
+          decided_by: string
+          decider_role: string
+          evidence_ref: string
+          id?: string
+          kind: string
+          note?: string | null
+          scope: string[]
+          subject_hash: string
+        }
+        Update: {
+          artifact_kind?: string
+          artifact_ref?: string
+          artifact_revision?: string
+          basis?: string
+          created_at?: string
+          decided_by?: string
+          decider_role?: string
+          evidence_ref?: string
+          id?: string
+          kind?: string
+          note?: string | null
+          scope?: string[]
+          subject_hash?: string
+        }
+        Relationships: []
+      }
+      content_human_decision_revocation: {
+        Row: {
+          created_at: string
+          decision_id: string
+          reason: string
+          revoked_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decision_id: string
+          reason: string
+          revoked_by: string
+        }
+        Update: {
+          created_at?: string
+          decision_id?: string
+          reason?: string
+          revoked_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_human_decision_revocation_decision_id_fkey"
+            columns: ["decision_id"]
+            isOneToOne: true
+            referencedRelation: "content_human_decision"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      content_qualification: {
+        Row: {
+          analysis_revision: string | null
+          annotation_hash: string | null
+          annotation_ref: string | null
+          artifact_kind: string
+          artifact_ref: string
+          artifact_revision: string
+          axes: NonNullable<Json>
+          created_at: string
+          created_by: string | null
+          defects: string[]
+          evidence_ids: string[]
+          gold_hash: string | null
+          gold_revision: string | null
+          id: string
+          method: string
+          role: string
+          rules_version: string
+          source_hash: string | null
+          source_revision: string | null
+          supersedes: string | null
+          task_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          analysis_revision?: string | null
+          annotation_hash?: string | null
+          annotation_ref?: string | null
+          artifact_kind: string
+          artifact_ref: string
+          artifact_revision: string
+          axes: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          defects?: string[]
+          evidence_ids?: string[]
+          gold_hash?: string | null
+          gold_revision?: string | null
+          id?: string
+          method: string
+          role: string
+          rules_version: string
+          source_hash?: string | null
+          source_revision?: string | null
+          supersedes?: string | null
+          task_id: string
+        }
+        Update: {
+          analysis_revision?: string | null
+          annotation_hash?: string | null
+          annotation_ref?: string | null
+          artifact_kind?: string
+          artifact_ref?: string
+          artifact_revision?: string
+          axes?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          defects?: string[]
+          evidence_ids?: string[]
+          gold_hash?: string | null
+          gold_revision?: string | null
+          id?: string
+          method?: string
+          role?: string
+          rules_version?: string
+          source_hash?: string | null
+          source_revision?: string | null
+          supersedes?: string | null
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_qualification_supersedes_fkey"
+            columns: ["supersedes"]
+            isOneToOne: true
+            referencedRelation: "content_qualification"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      content_release_approval: {
+        Row: {
+          approver: string
+          approver_role: string
+          created_at: string
+          id: string
+          note: string | null
+          qualification_id: string
+          scope: string
+        }
+        ComputedFields: never
+        Insert: {
+          approver: string
+          approver_role: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          qualification_id: string
+          scope: string
+        }
+        Update: {
+          approver?: string
+          approver_role?: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          qualification_id?: string
+          scope?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_release_approval_qualification_id_fkey"
+            columns: ["qualification_id"]
+            isOneToOne: false
+            referencedRelation: "content_qualification"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      content_release_revocation: {
+        Row: {
+          approval_id: string
+          created_at: string
+          reason: string
+          revoked_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          approval_id: string
+          created_at?: string
+          reason: string
+          revoked_by: string
+        }
+        Update: {
+          approval_id?: string
+          created_at?: string
+          reason?: string
+          revoked_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_release_revocation_approval_id_fkey"
+            columns: ["approval_id"]
+            isOneToOne: true
+            referencedRelation: "content_release_approval"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_analysis_review_rechecks: {
+        Row: {
+          analysis_id: string
+          checked: NonNullable<Json>
+          findings: NonNullable<Json>
+          id: string
+          persona: string
+          reason: string
+          reviewed_at: string
+          verdict: string
+        }
+        ComputedFields: never
+        Insert: {
+          analysis_id: string
+          checked?: NonNullable<Json>
+          findings?: NonNullable<Json>
+          id?: string
+          persona: string
+          reason: string
+          reviewed_at?: string
+          verdict: string
+        }
+        Update: {
+          analysis_id?: string
+          checked?: NonNullable<Json>
+          findings?: NonNullable<Json>
+          id?: string
+          persona?: string
+          reason?: string
+          reviewed_at?: string
+          verdict?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_analysis_review_rechecks_analysis_id_fkey"
+            columns: ["analysis_id"]
+            isOneToOne: false
+            referencedRelation: "csat_item_analyses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       csat_analysis_reviews: {
         Row: {
           analysis_id: string
-          checked: Json
-          findings: Json
+          checked: NonNullable<Json>
+          findings: NonNullable<Json>
           id: string
           persona: string
           reviewed_at: string
           verdict: string
         }
+        ComputedFields: never
         Insert: {
           analysis_id: string
-          checked?: Json
-          findings?: Json
+          checked?: NonNullable<Json>
+          findings?: NonNullable<Json>
           id?: string
           persona: string
           reviewed_at?: string
@@ -1301,8 +1830,8 @@ export type Database = {
         }
         Update: {
           analysis_id?: string
-          checked?: Json
-          findings?: Json
+          checked?: NonNullable<Json>
+          findings?: NonNullable<Json>
           id?: string
           persona?: string
           reviewed_at?: string
@@ -1318,39 +1847,159 @@ export type Database = {
           },
         ]
       }
+      csat_cause_probe: {
+        Row: {
+          analysis_version: number
+          answer: number | null
+          batch: string
+          content: NonNullable<Json>
+          flags: NonNullable<Json>
+          gen: string
+          item_id: string
+          kind: string
+          loaded_at: string
+          probe_id: string
+          probe_rev: string
+          review: NonNullable<Json>
+          state: string
+          target_option: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          analysis_version: number
+          answer?: number | null
+          batch: string
+          content: NonNullable<Json>
+          flags?: NonNullable<Json>
+          gen: string
+          item_id: string
+          kind: string
+          loaded_at?: string
+          probe_id: string
+          probe_rev: string
+          review: NonNullable<Json>
+          state?: string
+          target_option?: number | null
+        }
+        Update: {
+          analysis_version?: number
+          answer?: number | null
+          batch?: string
+          content?: NonNullable<Json>
+          flags?: NonNullable<Json>
+          gen?: string
+          item_id?: string
+          kind?: string
+          loaded_at?: string
+          probe_id?: string
+          probe_rev?: string
+          review?: NonNullable<Json>
+          state?: string
+          target_option?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_cause_probe_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_cause_probe_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_check_material: {
+        Row: {
+          answer: Json | null
+          batch: string
+          cell: string | null
+          content: NonNullable<Json>
+          gen: string
+          loaded_at: string
+          material_id: string
+          material_rev: string
+          review: NonNullable<Json>
+          seq: number
+          set_id: string
+          state: string
+          stratum: string | null
+          tool: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: Json | null
+          batch: string
+          cell?: string | null
+          content: NonNullable<Json>
+          gen: string
+          loaded_at?: string
+          material_id: string
+          material_rev: string
+          review: NonNullable<Json>
+          seq: number
+          set_id: string
+          state?: string
+          stratum?: string | null
+          tool: string
+        }
+        Update: {
+          answer?: Json | null
+          batch?: string
+          cell?: string | null
+          content?: NonNullable<Json>
+          gen?: string
+          loaded_at?: string
+          material_id?: string
+          material_rev?: string
+          review?: NonNullable<Json>
+          seq?: number
+          set_id?: string
+          state?: string
+          stratum?: string | null
+          tool?: string
+        }
+        Relationships: []
+      }
       csat_dcp_items: {
         Row: {
-          answer_key: Json
+          answer_key: NonNullable<Json>
           created_at: string
           id: string
           item_role: string
           kind: string
           paragraph_idx: number
-          payload: Json
+          payload: NonNullable<Json>
           ref_id: string
           type: string
           v_level: number | null
         }
+        ComputedFields: never
         Insert: {
-          answer_key: Json
+          answer_key: NonNullable<Json>
           created_at?: string
           id?: string
           item_role?: string
           kind: string
           paragraph_idx: number
-          payload: Json
+          payload: NonNullable<Json>
           ref_id: string
           type: string
           v_level?: number | null
         }
         Update: {
-          answer_key?: Json
+          answer_key?: NonNullable<Json>
           created_at?: string
           id?: string
           item_role?: string
           kind?: string
           paragraph_idx?: number
-          payload?: Json
+          payload?: NonNullable<Json>
           ref_id?: string
           type?: string
           v_level?: number | null
@@ -1373,6 +2022,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           args?: string | null
           error?: string | null
@@ -1405,10 +2055,1477 @@ export type Database = {
         }
         Relationships: []
       }
+      csat_dx_answer_key: {
+        Row: {
+          answers: number[]
+          exam_id: string
+          no: number
+          points: number
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers: number[]
+          exam_id: string
+          no: number
+          points: number
+          source: string
+        }
+        Update: {
+          answers?: number[]
+          exam_id?: string
+          no?: number
+          points?: number
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_dx_answer_key_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "csat_exams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_dx_habit_feedback: {
+        Row: {
+          agreed: boolean
+          answered_at: string
+          habit_code: string
+          snapshot_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          agreed: boolean
+          answered_at?: string
+          habit_code: string
+          snapshot_id: string
+          user_id: string
+        }
+        Update: {
+          agreed?: boolean
+          answered_at?: string
+          habit_code?: string
+          snapshot_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_dx_habit_feedback_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_snapshot"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_dx_item_attribute: {
+        Row: {
+          attribute_code: string
+          item_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          source: string
+          weight: number
+        }
+        ComputedFields: never
+        Insert: {
+          attribute_code: string
+          item_id: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source: string
+          weight: number
+        }
+        Update: {
+          attribute_code?: string
+          item_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source?: string
+          weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_dx_item_attribute_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_dx_item_attribute_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_dx_option_trap: {
+        Row: {
+          analysis_version: number | null
+          item_id: string
+          option_no: number
+          reviewed_at: string | null
+          reviewed_by: string | null
+          source: string
+          trap_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          analysis_version?: number | null
+          item_id: string
+          option_no: number
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source: string
+          trap_key: string
+        }
+        Update: {
+          analysis_version?: number | null
+          item_id?: string
+          option_no?: number
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source?: string
+          trap_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_dx_option_trap_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_dx_option_trap_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_dx_option_trap_family: {
+        Row: {
+          agreement: string
+          analysis_version: number
+          family: string | null
+          item_id: string
+          judge_a: string
+          judge_b: string
+          judge_c: string
+          loaded_at: string
+          option_no: number
+          taxonomy_rev: string
+          trap_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          agreement: string
+          analysis_version: number
+          family?: string | null
+          item_id: string
+          judge_a: string
+          judge_b: string
+          judge_c: string
+          loaded_at?: string
+          option_no: number
+          taxonomy_rev?: string
+          trap_key: string
+        }
+        Update: {
+          agreement?: string
+          analysis_version?: number
+          family?: string | null
+          item_id?: string
+          judge_a?: string
+          judge_b?: string
+          judge_c?: string
+          loaded_at?: string
+          option_no?: number
+          taxonomy_rev?: string
+          trap_key?: string
+        }
+        Relationships: []
+      }
+      csat_dx_pool: {
+        Row: {
+          active: boolean
+          added_at: string
+          item_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          added_at?: string
+          item_id: string
+        }
+        Update: {
+          active?: boolean
+          added_at?: string
+          item_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_dx_pool_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_dx_pool_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_dx_profile_hist: {
+        Row: {
+          background: NonNullable<Json>
+          entered_by: string
+          goal_detail: NonNullable<Json>
+          goal_type: string
+          grade_level: string
+          id: string
+          user_id: string
+          valid_from: string
+          weekly_hours: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          background?: NonNullable<Json>
+          entered_by?: string
+          goal_detail?: NonNullable<Json>
+          goal_type: string
+          grade_level: string
+          id?: string
+          user_id: string
+          valid_from?: string
+          weekly_hours?: number | null
+        }
+        Update: {
+          background?: NonNullable<Json>
+          entered_by?: string
+          goal_detail?: NonNullable<Json>
+          goal_type?: string
+          grade_level?: string
+          id?: string
+          user_id?: string
+          valid_from?: string
+          weekly_hours?: number | null
+        }
+        Relationships: []
+      }
+      csat_dx_response: {
+        Row: {
+          chosen_option: number | null
+          confidence: string
+          is_correct: boolean
+          item_id: string | null
+          item_no: number
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chosen_option?: number | null
+          confidence?: string
+          is_correct: boolean
+          item_id?: string | null
+          item_no: number
+          session_id: string
+        }
+        Update: {
+          chosen_option?: number | null
+          confidence?: string
+          is_correct?: boolean
+          item_id?: string | null
+          item_no?: number
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_dx_response_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_dx_response_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_dx_response_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_session"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_dx_session: {
+        Row: {
+          client_key: string
+          created_at: string
+          entered_by: string
+          exam_id: string | null
+          grade: number | null
+          id: string
+          mode: string
+          raw_score: number | null
+          taken_at: string
+          total_minutes: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_key: string
+          created_at?: string
+          entered_by?: string
+          exam_id?: string | null
+          grade?: number | null
+          id?: string
+          mode: string
+          raw_score?: number | null
+          taken_at: string
+          total_minutes?: number | null
+          user_id: string
+        }
+        Update: {
+          client_key?: string
+          created_at?: string
+          entered_by?: string
+          exam_id?: string | null
+          grade?: number | null
+          id?: string
+          mode?: string
+          raw_score?: number | null
+          taken_at?: string
+          total_minutes?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_dx_session_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "csat_exams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_dx_settings: {
+        Row: {
+          active: boolean
+          created_at: string
+          created_by: string | null
+          id: number
+          note: string | null
+          settings: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          created_by?: string | null
+          id?: never
+          note?: string | null
+          settings: NonNullable<Json>
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          created_by?: string | null
+          id?: never
+          note?: string | null
+          settings?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      csat_dx_snapshot: {
+        Row: {
+          adjusted_score: number | null
+          attribute_mastery: NonNullable<Json>
+          computed_at: string
+          confidence: string
+          engine_version: string
+          evidence: NonNullable<Json>
+          forecast: NonNullable<Json>
+          grade_est: number | null
+          habit_flags: NonNullable<Json>
+          id: string
+          inputs_as_of: string
+          raw_score: number | null
+          recommended_lines: NonNullable<Json>
+          session_id: string | null
+          settings_id: number | null
+          trap_vulnerability: NonNullable<Json>
+          trigger: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          adjusted_score?: number | null
+          attribute_mastery?: NonNullable<Json>
+          computed_at?: string
+          confidence: string
+          engine_version: string
+          evidence?: NonNullable<Json>
+          forecast?: NonNullable<Json>
+          grade_est?: number | null
+          habit_flags?: NonNullable<Json>
+          id?: string
+          inputs_as_of: string
+          raw_score?: number | null
+          recommended_lines?: NonNullable<Json>
+          session_id?: string | null
+          settings_id?: number | null
+          trap_vulnerability?: NonNullable<Json>
+          trigger: string
+          user_id: string
+        }
+        Update: {
+          adjusted_score?: number | null
+          attribute_mastery?: NonNullable<Json>
+          computed_at?: string
+          confidence?: string
+          engine_version?: string
+          evidence?: NonNullable<Json>
+          forecast?: NonNullable<Json>
+          grade_est?: number | null
+          habit_flags?: NonNullable<Json>
+          id?: string
+          inputs_as_of?: string
+          raw_score?: number | null
+          recommended_lines?: NonNullable<Json>
+          session_id?: string | null
+          settings_id?: number | null
+          trap_vulnerability?: NonNullable<Json>
+          trigger?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_dx_snapshot_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_session"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_dx_snapshot_settings_id_fkey"
+            columns: ["settings_id"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_settings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_dx_trap_family: {
+        Row: {
+          family: string | null
+          note: string | null
+          trap_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          family?: string | null
+          note?: string | null
+          trap_key: string
+        }
+        Update: {
+          family?: string | null
+          note?: string | null
+          trap_key?: string
+        }
+        Relationships: []
+      }
+      csat_dx_type_attribute: {
+        Row: {
+          attribute_code: string
+          type_id: string
+          weight: number
+        }
+        ComputedFields: never
+        Insert: {
+          attribute_code: string
+          type_id: string
+          weight: number
+        }
+        Update: {
+          attribute_code?: string
+          type_id?: string
+          weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_dx_type_attribute_type_id_fkey"
+            columns: ["type_id"]
+            isOneToOne: false
+            referencedRelation: "csat_types"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_ec_ai_run: {
+        Row: {
+          analyzer_version: string
+          canonical_input: NonNullable<Json>
+          choice_trap_map: string
+          created_at: string
+          failure: string | null
+          id: number
+          input_hash: string
+          item_no: number
+          model: string
+          outcome: string
+          output: NonNullable<Json>
+          prompt_version: string
+          quality_rule_version: string
+          round_id: number
+          session_id: string
+          taxonomy_version: string
+        }
+        ComputedFields: never
+        Insert: {
+          analyzer_version: string
+          canonical_input: NonNullable<Json>
+          choice_trap_map: string
+          created_at?: string
+          failure?: string | null
+          id?: never
+          input_hash: string
+          item_no: number
+          model: string
+          outcome: string
+          output: NonNullable<Json>
+          prompt_version: string
+          quality_rule_version: string
+          round_id: number
+          session_id: string
+          taxonomy_version: string
+        }
+        Update: {
+          analyzer_version?: string
+          canonical_input?: NonNullable<Json>
+          choice_trap_map?: string
+          created_at?: string
+          failure?: string | null
+          id?: never
+          input_hash?: string
+          item_no?: number
+          model?: string
+          outcome?: string
+          output?: NonNullable<Json>
+          prompt_version?: string
+          quality_rule_version?: string
+          round_id?: number
+          session_id?: string
+          taxonomy_version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_ai_run_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_review_round"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_ec_ai_run_session_id_item_no_fkey"
+            columns: ["session_id", "item_no"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_response"
+            referencedColumns: ["session_id", "item_no"]
+          },
+          {
+            foreignKeyName: "csat_ec_ai_run_taxonomy_version_fkey"
+            columns: ["taxonomy_version"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_taxonomy_version"
+            referencedColumns: ["version"]
+          },
+        ]
+      }
+      csat_ec_boundary: {
+        Row: {
+          boundary_key: string
+          code_a: string
+          code_b: string
+          created_at: string
+          decision_note: string
+          probe_key: string | null
+          provenance: NonNullable<Json>
+          status: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          boundary_key: string
+          code_a: string
+          code_b: string
+          created_at?: string
+          decision_note: string
+          probe_key?: string | null
+          provenance?: NonNullable<Json>
+          status: string
+          version: string
+        }
+        Update: {
+          boundary_key?: string
+          code_a?: string
+          code_b?: string
+          created_at?: string
+          decision_note?: string
+          probe_key?: string | null
+          provenance?: NonNullable<Json>
+          status?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_boundary_version_code_a_fkey"
+            columns: ["version", "code_a"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_code"
+            referencedColumns: ["version", "code"]
+          },
+          {
+            foreignKeyName: "csat_ec_boundary_version_code_b_fkey"
+            columns: ["version", "code_b"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_code"
+            referencedColumns: ["version", "code"]
+          },
+          {
+            foreignKeyName: "csat_ec_boundary_version_fkey"
+            columns: ["version"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_taxonomy_version"
+            referencedColumns: ["version"]
+          },
+        ]
+      }
+      csat_ec_boundary_signal: {
+        Row: {
+          ai_run_id: number | null
+          boundary_key: string
+          boundary_status: string
+          created_at: string
+          detector_version: string | null
+          evidence_ids: string[]
+          id: number
+          item_no: number
+          judgment_id: number | null
+          probe_required: boolean
+          session_id: string
+          source: string
+          taxonomy_version: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_run_id?: number | null
+          boundary_key: string
+          boundary_status: string
+          created_at?: string
+          detector_version?: string | null
+          evidence_ids?: string[]
+          id?: never
+          item_no: number
+          judgment_id?: number | null
+          probe_required: boolean
+          session_id: string
+          source: string
+          taxonomy_version: string
+        }
+        Update: {
+          ai_run_id?: number | null
+          boundary_key?: string
+          boundary_status?: string
+          created_at?: string
+          detector_version?: string | null
+          evidence_ids?: string[]
+          id?: never
+          item_no?: number
+          judgment_id?: number | null
+          probe_required?: boolean
+          session_id?: string
+          source?: string
+          taxonomy_version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_boundary_signal_ai_run_id_fkey"
+            columns: ["ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_ai_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_ec_boundary_signal_judgment_id_fkey"
+            columns: ["judgment_id"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_judgment"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_ec_boundary_signal_session_id_item_no_fkey"
+            columns: ["session_id", "item_no"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_response"
+            referencedColumns: ["session_id", "item_no"]
+          },
+          {
+            foreignKeyName: "csat_ec_boundary_signal_taxonomy_version_boundary_key_fkey"
+            columns: ["taxonomy_version", "boundary_key"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_boundary"
+            referencedColumns: ["version", "boundary_key"]
+          },
+        ]
+      }
+      csat_ec_boundary_signal_retraction: {
+        Row: {
+          created_at: string
+          reason: string
+          run_id: number
+          signal_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          reason: string
+          run_id: number
+          signal_id: number
+        }
+        Update: {
+          created_at?: string
+          reason?: string
+          run_id?: number
+          signal_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_boundary_signal_retraction_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_detector_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_ec_boundary_signal_retraction_signal_id_fkey"
+            columns: ["signal_id"]
+            isOneToOne: true
+            referencedRelation: "csat_ec_boundary_signal"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_ec_capture_session: {
+        Row: {
+          closed_at: string | null
+          closed_by: string | null
+          closed_reason: string | null
+          completed_at: string | null
+          config: NonNullable<Json>
+          counts: Json | null
+          evidence_eligible: boolean
+          exam_id: string
+          item_ids: string[]
+          opened_at: string | null
+          required_at: string
+          seal: Json | null
+          session_id: string
+          status: string
+          targets: number[]
+          taxonomy_version: string
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at?: string | null
+          closed_by?: string | null
+          closed_reason?: string | null
+          completed_at?: string | null
+          config: NonNullable<Json>
+          counts?: Json | null
+          evidence_eligible: boolean
+          exam_id: string
+          item_ids: string[]
+          opened_at?: string | null
+          required_at?: string
+          seal?: Json | null
+          session_id: string
+          status?: string
+          targets?: number[]
+          taxonomy_version: string
+        }
+        Update: {
+          closed_at?: string | null
+          closed_by?: string | null
+          closed_reason?: string | null
+          completed_at?: string | null
+          config?: NonNullable<Json>
+          counts?: Json | null
+          evidence_eligible?: boolean
+          exam_id?: string
+          item_ids?: string[]
+          opened_at?: string | null
+          required_at?: string
+          seal?: Json | null
+          session_id?: string
+          status?: string
+          targets?: number[]
+          taxonomy_version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_capture_session_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: true
+            referencedRelation: "csat_dx_session"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_ec_capture_session_taxonomy_version_fkey"
+            columns: ["taxonomy_version"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_taxonomy_version"
+            referencedColumns: ["version"]
+          },
+        ]
+      }
+      csat_ec_capture_tombstone: {
+        Row: {
+          closed_at: string | null
+          closed_by: string | null
+          closed_reason: string | null
+          deleted_at: string
+          exam_id: string
+          id: number
+          item_ids: string[]
+          prior_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at?: string | null
+          closed_by?: string | null
+          closed_reason?: string | null
+          deleted_at?: string
+          exam_id: string
+          id?: never
+          item_ids: string[]
+          prior_status: string
+        }
+        Update: {
+          closed_at?: string | null
+          closed_by?: string | null
+          closed_reason?: string | null
+          deleted_at?: string
+          exam_id?: string
+          id?: never
+          item_ids?: string[]
+          prior_status?: string
+        }
+        Relationships: []
+      }
+      csat_ec_claim: {
+        Row: {
+          ai_run_id: number | null
+          code: string | null
+          confidence: string | null
+          created_at: string
+          evidence: NonNullable<Json>
+          id: string
+          item_input_hash: string | null
+          item_no: number
+          role: string
+          session_id: string
+          source: string
+          student_group: string | null
+          supersedes_id: string | null
+          taxonomy_version: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_run_id?: number | null
+          code?: string | null
+          confidence?: string | null
+          created_at?: string
+          evidence?: NonNullable<Json>
+          id?: string
+          item_input_hash?: string | null
+          item_no: number
+          role: string
+          session_id: string
+          source: string
+          student_group?: string | null
+          supersedes_id?: string | null
+          taxonomy_version: string
+          user_id: string
+        }
+        Update: {
+          ai_run_id?: number | null
+          code?: string | null
+          confidence?: string | null
+          created_at?: string
+          evidence?: NonNullable<Json>
+          id?: string
+          item_input_hash?: string | null
+          item_no?: number
+          role?: string
+          session_id?: string
+          source?: string
+          student_group?: string | null
+          supersedes_id?: string | null
+          taxonomy_version?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_claim_ai_run_id_fkey"
+            columns: ["ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_ai_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_ec_claim_session_id_item_no_fkey"
+            columns: ["session_id", "item_no"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_response"
+            referencedColumns: ["session_id", "item_no"]
+          },
+          {
+            foreignKeyName: "csat_ec_claim_supersedes_id_fkey"
+            columns: ["supersedes_id"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_claim"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_ec_claim_taxonomy_version_code_fkey"
+            columns: ["taxonomy_version", "code"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_code"
+            referencedColumns: ["version", "code"]
+          },
+          {
+            foreignKeyName: "csat_ec_claim_taxonomy_version_fkey"
+            columns: ["taxonomy_version"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_taxonomy_version"
+            referencedColumns: ["version"]
+          },
+        ]
+      }
+      csat_ec_code: {
+        Row: {
+          axis: string
+          code: string
+          definition: string
+          exclusion: string
+          inclusion: string
+          label: string
+          status: string
+          student_group: string | null
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          axis: string
+          code: string
+          definition: string
+          exclusion: string
+          inclusion: string
+          label: string
+          status?: string
+          student_group?: string | null
+          version: string
+        }
+        Update: {
+          axis?: string
+          code?: string
+          definition?: string
+          exclusion?: string
+          inclusion?: string
+          label?: string
+          status?: string
+          student_group?: string | null
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_code_version_fkey"
+            columns: ["version"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_taxonomy_version"
+            referencedColumns: ["version"]
+          },
+        ]
+      }
+      csat_ec_detector_rule: {
+        Row: {
+          assigned_meaning_patterns: string[]
+          created_at: string
+          detector_version: string
+          no_meaning_patterns: string[]
+          note: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_meaning_patterns: string[]
+          created_at?: string
+          detector_version: string
+          no_meaning_patterns: string[]
+          note: string
+        }
+        Update: {
+          assigned_meaning_patterns?: string[]
+          created_at?: string
+          detector_version?: string
+          no_meaning_patterns?: string[]
+          note?: string
+        }
+        Relationships: []
+      }
+      csat_ec_detector_run: {
+        Row: {
+          boundary_keys: string[]
+          created_at: string
+          detector_version: string
+          id: number
+          input_evidence_ids: string[]
+          item_no: number
+          probe_boundary_key: string | null
+          result: string
+          session_id: string
+          taxonomy_version: string | null
+          trigger_evidence_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          boundary_keys?: string[]
+          created_at?: string
+          detector_version: string
+          id?: never
+          input_evidence_ids?: string[]
+          item_no: number
+          probe_boundary_key?: string | null
+          result: string
+          session_id: string
+          taxonomy_version?: string | null
+          trigger_evidence_id?: string | null
+        }
+        Update: {
+          boundary_keys?: string[]
+          created_at?: string
+          detector_version?: string
+          id?: never
+          input_evidence_ids?: string[]
+          item_no?: number
+          probe_boundary_key?: string | null
+          result?: string
+          session_id?: string
+          taxonomy_version?: string | null
+          trigger_evidence_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_detector_run_session_id_item_no_fkey"
+            columns: ["session_id", "item_no"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_response"
+            referencedColumns: ["session_id", "item_no"]
+          },
+          {
+            foreignKeyName: "csat_ec_detector_run_taxonomy_version_fkey"
+            columns: ["taxonomy_version"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_taxonomy_version"
+            referencedColumns: ["version"]
+          },
+        ]
+      }
+      csat_ec_judgment: {
+        Row: {
+          candidate_codes: string[]
+          claim_id: string | null
+          contributing_codes: string[]
+          created_at: string
+          excluded_axes: string[]
+          id: number
+          independent: boolean
+          item_no: number
+          note: string
+          outcome: string | null
+          phase: string
+          primary_code: string | null
+          reviewer_key: string
+          round_id: number
+          session_id: string
+          taxonomy_version: string
+          verdict: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          candidate_codes?: string[]
+          claim_id?: string | null
+          contributing_codes?: string[]
+          created_at?: string
+          excluded_axes?: string[]
+          id?: never
+          independent?: boolean
+          item_no: number
+          note: string
+          outcome?: string | null
+          phase: string
+          primary_code?: string | null
+          reviewer_key: string
+          round_id: number
+          session_id: string
+          taxonomy_version: string
+          verdict?: string | null
+        }
+        Update: {
+          candidate_codes?: string[]
+          claim_id?: string | null
+          contributing_codes?: string[]
+          created_at?: string
+          excluded_axes?: string[]
+          id?: never
+          independent?: boolean
+          item_no?: number
+          note?: string
+          outcome?: string | null
+          phase?: string
+          primary_code?: string | null
+          reviewer_key?: string
+          round_id?: number
+          session_id?: string
+          taxonomy_version?: string
+          verdict?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_judgment_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_claim"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_ec_judgment_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_review_round"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_ec_judgment_round_id_reviewer_key_fkey"
+            columns: ["round_id", "reviewer_key"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_review_assignment"
+            referencedColumns: ["round_id", "reviewer_key"]
+          },
+          {
+            foreignKeyName: "csat_ec_judgment_session_id_item_no_fkey"
+            columns: ["session_id", "item_no"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_response"
+            referencedColumns: ["session_id", "item_no"]
+          },
+          {
+            foreignKeyName: "csat_ec_judgment_taxonomy_version_fkey"
+            columns: ["taxonomy_version"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_taxonomy_version"
+            referencedColumns: ["version"]
+          },
+          {
+            foreignKeyName: "csat_ec_judgment_taxonomy_version_primary_code_fkey"
+            columns: ["taxonomy_version", "primary_code"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_code"
+            referencedColumns: ["version", "code"]
+          },
+        ]
+      }
+      csat_ec_process_evidence: {
+        Row: {
+          created_at: string
+          id: string
+          item_input_hash: string
+          item_no: number
+          kind: string
+          session_id: string
+          supersedes_id: string | null
+          user_id: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          item_input_hash: string
+          item_no: number
+          kind: string
+          session_id: string
+          supersedes_id?: string | null
+          user_id: string
+          value: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_input_hash?: string
+          item_no?: number
+          kind?: string
+          session_id?: string
+          supersedes_id?: string | null
+          user_id?: string
+          value?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_process_evidence_session_id_item_no_fkey"
+            columns: ["session_id", "item_no"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_response"
+            referencedColumns: ["session_id", "item_no"]
+          },
+          {
+            foreignKeyName: "csat_ec_process_evidence_supersedes_id_fkey"
+            columns: ["supersedes_id"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_process_evidence"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_ec_reveal_outbox: {
+        Row: {
+          created_at: string
+          done_at: string | null
+          id: number
+          kind: string
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          done_at?: string | null
+          id?: never
+          kind: string
+          session_id: string
+        }
+        Update: {
+          created_at?: string
+          done_at?: string | null
+          id?: never
+          kind?: string
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_reveal_outbox_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_session"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_ec_review_assignment: {
+        Row: {
+          created_at: string
+          pre_disclosed_items: string[]
+          reviewer_id: string | null
+          reviewer_key: string
+          round_id: number
+          slot: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          pre_disclosed_items?: string[]
+          reviewer_id?: string | null
+          reviewer_key: string
+          round_id: number
+          slot: string
+        }
+        Update: {
+          created_at?: string
+          pre_disclosed_items?: string[]
+          reviewer_id?: string | null
+          reviewer_key?: string
+          round_id?: number
+          slot?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_review_assignment_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_review_round"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_ec_review_round: {
+        Row: {
+          adjudication_at: string | null
+          blind_started_at: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          choice_trap_map: string
+          closed_at: string | null
+          created_at: string
+          created_by: string | null
+          eligibility: NonNullable<Json>
+          evidence_profile: string
+          id: number
+          quality_rule_version: string
+          revealed_at: string | null
+          status: string
+          targets: NonNullable<Json>
+          targets_hash: string | null
+          taxonomy_version: string
+        }
+        ComputedFields: never
+        Insert: {
+          adjudication_at?: string | null
+          blind_started_at?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          choice_trap_map: string
+          closed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          eligibility: NonNullable<Json>
+          evidence_profile?: string
+          id?: never
+          quality_rule_version: string
+          revealed_at?: string | null
+          status?: string
+          targets?: NonNullable<Json>
+          targets_hash?: string | null
+          taxonomy_version: string
+        }
+        Update: {
+          adjudication_at?: string | null
+          blind_started_at?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          choice_trap_map?: string
+          closed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          eligibility?: NonNullable<Json>
+          evidence_profile?: string
+          id?: never
+          quality_rule_version?: string
+          revealed_at?: string | null
+          status?: string
+          targets?: NonNullable<Json>
+          targets_hash?: string | null
+          taxonomy_version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_review_round_taxonomy_version_fkey"
+            columns: ["taxonomy_version"]
+            isOneToOne: false
+            referencedRelation: "csat_ec_taxonomy_version"
+            referencedColumns: ["version"]
+          },
+        ]
+      }
+      csat_ec_session_confirmation: {
+        Row: {
+          answers_hash: string
+          created_at: string
+          judged_each: boolean
+          revision: number
+          session_id: string
+          took_exam: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers_hash: string
+          created_at?: string
+          judged_each: boolean
+          revision: number
+          session_id: string
+          took_exam: boolean
+          user_id: string
+        }
+        Update: {
+          answers_hash?: string
+          created_at?: string
+          judged_each?: boolean
+          revision?: number
+          session_id?: string
+          took_exam?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_ec_session_confirmation_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_session"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_ec_taxonomy_version: {
+        Row: {
+          created_at: string
+          definitions_hash: string | null
+          note: string | null
+          sealed_at: string | null
+          status: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          definitions_hash?: string | null
+          note?: string | null
+          sealed_at?: string | null
+          status?: string
+          version: string
+        }
+        Update: {
+          created_at?: string
+          definitions_hash?: string | null
+          note?: string | null
+          sealed_at?: string | null
+          status?: string
+          version?: string
+        }
+        Relationships: []
+      }
       csat_exams: {
         Row: {
           created_at: string
+          diagnosis_ready: boolean
+          exam_year: number
           form: string | null
+          grade: number
           has_answer_key: boolean
           id: string
           item_count: number
@@ -1416,13 +3533,20 @@ export type Database = {
           label: string
           listening_end: number
           month: number
+          official_grade1_ratio: number | null
+          official_stats_source: string | null
+          organizer: string
           paper_form: string | null
           source_note: string | null
           year: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
+          diagnosis_ready?: boolean
+          exam_year: number
           form?: string | null
+          grade?: number
           has_answer_key?: boolean
           id: string
           item_count?: number
@@ -1430,13 +3554,19 @@ export type Database = {
           label: string
           listening_end?: number
           month: number
+          official_grade1_ratio?: number | null
+          official_stats_source?: string | null
+          organizer?: string
           paper_form?: string | null
           source_note?: string | null
           year: number
         }
         Update: {
           created_at?: string
+          diagnosis_ready?: boolean
+          exam_year?: number
           form?: string | null
+          grade?: number
           has_answer_key?: boolean
           id?: string
           item_count?: number
@@ -1444,18 +3574,506 @@ export type Database = {
           label?: string
           listening_end?: number
           month?: number
+          official_grade1_ratio?: number | null
+          official_stats_source?: string | null
+          organizer?: string
           paper_form?: string | null
           source_note?: string | null
           year?: number
         }
         Relationships: []
       }
+      csat_goal_basis: {
+        Row: {
+          basis: string
+          client_key: string
+          created_at: string
+          id: number
+          kind: string
+          suggested: string | null
+          target_date: string | null
+          target_grade: number | null
+          user_id: string
+          weekly_minutes: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          basis: string
+          client_key: string
+          created_at?: string
+          id?: never
+          kind: string
+          suggested?: string | null
+          target_date?: string | null
+          target_grade?: number | null
+          user_id: string
+          weekly_minutes?: number | null
+        }
+        Update: {
+          basis?: string
+          client_key?: string
+          created_at?: string
+          id?: never
+          kind?: string
+          suggested?: string | null
+          target_date?: string | null
+          target_grade?: number | null
+          user_id?: string
+          weekly_minutes?: number | null
+        }
+        Relationships: []
+      }
+      csat_goal_check: {
+        Row: {
+          cell: string
+          created_at: string
+          due_on: string
+          id: number
+          items: NonNullable<Json>
+          kind: string
+          method: string | null
+          plan_id: number | null
+          resolved_at: string | null
+          result: Json | null
+          short_of_items: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cell: string
+          created_at?: string
+          due_on: string
+          id?: never
+          items?: NonNullable<Json>
+          kind: string
+          method?: string | null
+          plan_id?: number | null
+          resolved_at?: string | null
+          result?: Json | null
+          short_of_items?: boolean
+          user_id: string
+        }
+        Update: {
+          cell?: string
+          created_at?: string
+          due_on?: string
+          id?: never
+          items?: NonNullable<Json>
+          kind?: string
+          method?: string | null
+          plan_id?: number | null
+          resolved_at?: string | null
+          result?: Json | null
+          short_of_items?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_goal_check_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "csat_goal_plan"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_goal_choice: {
+        Row: {
+          cell: string | null
+          created_at: string
+          field: string
+          from_value: Json | null
+          id: number
+          offered: Json | null
+          plan_id: number | null
+          to_value: Json | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cell?: string | null
+          created_at?: string
+          field: string
+          from_value?: Json | null
+          id?: never
+          offered?: Json | null
+          plan_id?: number | null
+          to_value?: Json | null
+          user_id: string
+        }
+        Update: {
+          cell?: string | null
+          created_at?: string
+          field?: string
+          from_value?: Json | null
+          id?: never
+          offered?: Json | null
+          plan_id?: number | null
+          to_value?: Json | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_goal_choice_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "csat_goal_plan"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_goal_done: {
+        Row: {
+          cell: string
+          created_at: string
+          done: boolean
+          id: number
+          plan_id: number | null
+          user_id: string
+          week: number
+        }
+        ComputedFields: never
+        Insert: {
+          cell: string
+          created_at?: string
+          done: boolean
+          id?: never
+          plan_id?: number | null
+          user_id: string
+          week: number
+        }
+        Update: {
+          cell?: string
+          created_at?: string
+          done?: boolean
+          id?: never
+          plan_id?: number | null
+          user_id?: string
+          week?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_goal_done_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "csat_goal_plan"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_goal_plan: {
+        Row: {
+          allocation: NonNullable<Json>
+          as_of: string
+          canon_rev: string
+          client_key: string
+          created_at: string
+          gap: NonNullable<Json>
+          goal: NonNullable<Json>
+          goal_version_id: number | null
+          id: number
+          lines: NonNullable<Json>
+          reason: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          allocation: NonNullable<Json>
+          as_of: string
+          canon_rev: string
+          client_key: string
+          created_at?: string
+          gap: NonNullable<Json>
+          goal: NonNullable<Json>
+          goal_version_id?: number | null
+          id?: never
+          lines: NonNullable<Json>
+          reason: string
+          user_id: string
+        }
+        Update: {
+          allocation?: NonNullable<Json>
+          as_of?: string
+          canon_rev?: string
+          client_key?: string
+          created_at?: string
+          gap?: NonNullable<Json>
+          goal?: NonNullable<Json>
+          goal_version_id?: number | null
+          id?: never
+          lines?: NonNullable<Json>
+          reason?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      csat_goal_response_mark: {
+        Row: {
+          created_at: string
+          item_no: number
+          seen_before: boolean
+          session_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          item_no: number
+          seen_before?: boolean
+          session_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          item_no?: number
+          seen_before?: boolean
+          session_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_goal_response_mark_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "csat_dx_session"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_goal_score_record: {
+        Row: {
+          client_key: string
+          created_at: string
+          exam_id: string | null
+          exam_label: string
+          grade: number | null
+          id: string
+          listening_score: number | null
+          reading_score: number | null
+          taken_at: string
+          taken_time: string | null
+          total_score: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_key: string
+          created_at?: string
+          exam_id?: string | null
+          exam_label: string
+          grade?: number | null
+          id?: string
+          listening_score?: number | null
+          reading_score?: number | null
+          taken_at: string
+          taken_time?: string | null
+          total_score?: number | null
+          user_id: string
+        }
+        Update: {
+          client_key?: string
+          created_at?: string
+          exam_id?: string | null
+          exam_label?: string
+          grade?: number | null
+          id?: string
+          listening_score?: number | null
+          reading_score?: number | null
+          taken_at?: string
+          taken_time?: string | null
+          total_score?: number | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      csat_goal_session_meta: {
+        Row: {
+          created_at: string
+          marks_asked: boolean
+          report_grade: number | null
+          report_raw_score: number | null
+          scope: string
+          session_id: string
+          solved_through: number | null
+          taken_time: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          marks_asked?: boolean
+          report_grade?: number | null
+          report_raw_score?: number | null
+          scope?: string
+          session_id: string
+          solved_through?: number | null
+          taken_time?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          marks_asked?: boolean
+          report_grade?: number | null
+          report_raw_score?: number | null
+          scope?: string
+          session_id?: string
+          solved_through?: number | null
+          taken_time?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_goal_session_meta_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: true
+            referencedRelation: "csat_dx_session"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_goal_short_check: {
+        Row: {
+          cell: string | null
+          client_key: string
+          created_at: string
+          entered_at: string
+          id: number
+          material_rev: string
+          method_chosen: string | null
+          method_chosen_at: string | null
+          methods_offered: Json | null
+          offered: Json | null
+          prior_id: number | null
+          recheck_on: string | null
+          responses: NonNullable<Json>
+          result: Json | null
+          set_id: string
+          skipped_at: string | null
+          taken_at: string
+          tool: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cell?: string | null
+          client_key: string
+          created_at?: string
+          entered_at?: string
+          id?: never
+          material_rev: string
+          method_chosen?: string | null
+          method_chosen_at?: string | null
+          methods_offered?: Json | null
+          offered?: Json | null
+          prior_id?: number | null
+          recheck_on?: string | null
+          responses?: NonNullable<Json>
+          result?: Json | null
+          set_id: string
+          skipped_at?: string | null
+          taken_at: string
+          tool: string
+          user_id: string
+        }
+        Update: {
+          cell?: string | null
+          client_key?: string
+          created_at?: string
+          entered_at?: string
+          id?: never
+          material_rev?: string
+          method_chosen?: string | null
+          method_chosen_at?: string | null
+          methods_offered?: Json | null
+          offered?: Json | null
+          prior_id?: number | null
+          recheck_on?: string | null
+          responses?: NonNullable<Json>
+          result?: Json | null
+          set_id?: string
+          skipped_at?: string | null
+          taken_at?: string
+          tool?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_goal_short_check_prior_id_fkey"
+            columns: ["prior_id"]
+            isOneToOne: false
+            referencedRelation: "csat_goal_short_check"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_independent_reviews: {
+        Row: {
+          analysis_hash: string | null
+          analysis_id: string
+          checked: NonNullable<Json>
+          findings: NonNullable<Json>
+          id: string
+          item_answer_hash: string | null
+          item_input_hash: string | null
+          persona: string
+          review_run_id: string
+          reviewed_at: string | null
+          units_hash: string | null
+          verdict: string
+        }
+        ComputedFields: never
+        Insert: {
+          analysis_hash?: string | null
+          analysis_id: string
+          checked?: NonNullable<Json>
+          findings?: NonNullable<Json>
+          id?: string
+          item_answer_hash?: string | null
+          item_input_hash?: string | null
+          persona: string
+          review_run_id: string
+          reviewed_at?: string | null
+          units_hash?: string | null
+          verdict: string
+        }
+        Update: {
+          analysis_hash?: string | null
+          analysis_id?: string
+          checked?: NonNullable<Json>
+          findings?: NonNullable<Json>
+          id?: string
+          item_answer_hash?: string | null
+          item_input_hash?: string | null
+          persona?: string
+          review_run_id?: string
+          reviewed_at?: string | null
+          units_hash?: string | null
+          verdict?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_independent_reviews_analysis_id_fkey"
+            columns: ["analysis_id"]
+            isOneToOne: false
+            referencedRelation: "csat_item_analyses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_independent_reviews_review_run_id_fkey"
+            columns: ["review_run_id"]
+            isOneToOne: false
+            referencedRelation: "csat_review_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       csat_item_analyses: {
         Row: {
+          analyst_run: string | null
           answer_locus: Json | null
           answer_unknown: boolean
           body_recovered: boolean
-          choice_analysis: Json
+          choice_analysis: NonNullable<Json>
           created_at: string
           design_intent: string
           difficulty: Json | null
@@ -1463,18 +4081,24 @@ export type Database = {
           item_id: string
           measured_ability: string
           required_vocab: string[]
-          solve_procedure: Json
+          solve_procedure: NonNullable<Json>
           source: string
           status: string
           time_budget_sec: number | null
+          units_hash: string | null
+          units_version: number | null
           updated_at: string
           version: number
+          csat_analysis_hash: string | null
+          csat_valid_review_personas_row: string[] | null
         }
+        ComputedFields: "csat_analysis_hash" | "csat_valid_review_personas_row"
         Insert: {
+          analyst_run?: string | null
           answer_locus?: Json | null
           answer_unknown?: boolean
           body_recovered?: boolean
-          choice_analysis?: Json
+          choice_analysis?: NonNullable<Json>
           created_at?: string
           design_intent: string
           difficulty?: Json | null
@@ -1482,18 +4106,21 @@ export type Database = {
           item_id: string
           measured_ability: string
           required_vocab?: string[]
-          solve_procedure?: Json
+          solve_procedure?: NonNullable<Json>
           source?: string
           status?: string
           time_budget_sec?: number | null
+          units_hash?: string | null
+          units_version?: number | null
           updated_at?: string
           version?: number
         }
         Update: {
+          analyst_run?: string | null
           answer_locus?: Json | null
           answer_unknown?: boolean
           body_recovered?: boolean
-          choice_analysis?: Json
+          choice_analysis?: NonNullable<Json>
           created_at?: string
           design_intent?: string
           difficulty?: Json | null
@@ -1501,10 +4128,12 @@ export type Database = {
           item_id?: string
           measured_ability?: string
           required_vocab?: string[]
-          solve_procedure?: Json
+          solve_procedure?: NonNullable<Json>
           source?: string
           status?: string
           time_budget_sec?: number | null
+          units_hash?: string | null
+          units_version?: number | null
           updated_at?: string
           version?: number
         }
@@ -1529,6 +4158,8 @@ export type Database = {
         Row: {
           dcp_item_id: string | null
           error_cause: string | null
+          goal_id: string | null
+          goal_revision: number | null
           id: string
           is_correct: boolean
           item_role: string | null
@@ -1537,9 +4168,12 @@ export type Database = {
           text_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           dcp_item_id?: string | null
           error_cause?: string | null
+          goal_id?: string | null
+          goal_revision?: number | null
           id?: string
           is_correct: boolean
           item_role?: string | null
@@ -1551,6 +4185,8 @@ export type Database = {
         Update: {
           dcp_item_id?: string | null
           error_cause?: string | null
+          goal_id?: string | null
+          goal_revision?: number | null
           id?: string
           is_correct?: boolean
           item_role?: string | null
@@ -1568,6 +4204,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "csat_item_attempts_goal_revision_fkey"
+            columns: ["goal_id", "goal_revision"]
+            isOneToOne: false
+            referencedRelation: "reading_goal_revision"
+            referencedColumns: ["goal_id", "revision"]
+          },
+          {
             foreignKeyName: "csat_item_attempts_question_id_fkey"
             columns: ["question_id"]
             isOneToOne: false
@@ -1576,35 +4219,343 @@ export type Database = {
           },
         ]
       }
+      csat_item_chart_data: {
+        Row: {
+          chart_text: string
+          chart_title: string | null
+          chart_type: string | null
+          data: NonNullable<Json>
+          embed: string
+          item_id: string
+          loaded_at: string
+          method: string
+          notes: string | null
+          partial: boolean
+          source: string
+          unit: string | null
+          verified: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          chart_text: string
+          chart_title?: string | null
+          chart_type?: string | null
+          data: NonNullable<Json>
+          embed: string
+          item_id: string
+          loaded_at?: string
+          method: string
+          notes?: string | null
+          partial?: boolean
+          source?: string
+          unit?: string | null
+          verified: boolean
+        }
+        Update: {
+          chart_text?: string
+          chart_title?: string | null
+          chart_type?: string | null
+          data?: NonNullable<Json>
+          embed?: string
+          item_id?: string
+          loaded_at?: string
+          method?: string
+          notes?: string | null
+          partial?: boolean
+          source?: string
+          unit?: string | null
+          verified?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_item_chart_data_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_item_chart_data_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_item_difficulty_index: {
+        Row: {
+          analysis_id: string
+          analysis_version: number
+          clause_per_sent: number | null
+          computed_at: string
+          driver_categories: string[] | null
+          drivers_mapped: Json | null
+          item_id: string
+          method_version: string
+          modifier_len: number | null
+          observed_source: string
+          observed_wrong_rate: number | null
+          sent_long_share: number | null
+          sent_n: number | null
+          sent_words_mean: number | null
+          sent_words_p90: number | null
+          sentence_level: number | null
+          sentence_score: number | null
+          sentence_source: string | null
+          vocab_cov95_rank: number | null
+          vocab_level: number | null
+          vocab_req_beyond5k: number | null
+          vocab_req_level: number | null
+          vocab_req_level_beyond5k: number | null
+          vocab_req_level_n: number | null
+          vocab_req_level_p80: number | null
+          vocab_req_level_unmatched: number | null
+          vocab_req_matched: number | null
+          vocab_req_n: number | null
+          vocab_req_p80: number | null
+          vocab_tokens: number | null
+          vocab_tokens_matched: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          analysis_id: string
+          analysis_version: number
+          clause_per_sent?: number | null
+          computed_at?: string
+          driver_categories?: string[] | null
+          drivers_mapped?: Json | null
+          item_id: string
+          method_version: string
+          modifier_len?: number | null
+          observed_source?: string
+          observed_wrong_rate?: number | null
+          sent_long_share?: number | null
+          sent_n?: number | null
+          sent_words_mean?: number | null
+          sent_words_p90?: number | null
+          sentence_level?: number | null
+          sentence_score?: number | null
+          sentence_source?: string | null
+          vocab_cov95_rank?: number | null
+          vocab_level?: number | null
+          vocab_req_beyond5k?: number | null
+          vocab_req_level?: number | null
+          vocab_req_level_beyond5k?: number | null
+          vocab_req_level_n?: number | null
+          vocab_req_level_p80?: number | null
+          vocab_req_level_unmatched?: number | null
+          vocab_req_matched?: number | null
+          vocab_req_n?: number | null
+          vocab_req_p80?: number | null
+          vocab_tokens?: number | null
+          vocab_tokens_matched?: number | null
+        }
+        Update: {
+          analysis_id?: string
+          analysis_version?: number
+          clause_per_sent?: number | null
+          computed_at?: string
+          driver_categories?: string[] | null
+          drivers_mapped?: Json | null
+          item_id?: string
+          method_version?: string
+          modifier_len?: number | null
+          observed_source?: string
+          observed_wrong_rate?: number | null
+          sent_long_share?: number | null
+          sent_n?: number | null
+          sent_words_mean?: number | null
+          sent_words_p90?: number | null
+          sentence_level?: number | null
+          sentence_score?: number | null
+          sentence_source?: string | null
+          vocab_cov95_rank?: number | null
+          vocab_level?: number | null
+          vocab_req_beyond5k?: number | null
+          vocab_req_level?: number | null
+          vocab_req_level_beyond5k?: number | null
+          vocab_req_level_n?: number | null
+          vocab_req_level_p80?: number | null
+          vocab_req_level_unmatched?: number | null
+          vocab_req_matched?: number | null
+          vocab_req_n?: number | null
+          vocab_req_p80?: number | null
+          vocab_tokens?: number | null
+          vocab_tokens_matched?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_item_difficulty_index_analysis_id_fkey"
+            columns: ["analysis_id"]
+            isOneToOne: false
+            referencedRelation: "csat_item_analyses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_item_difficulty_index_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_item_difficulty_index_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_item_genre: {
+        Row: {
+          abstraction: string | null
+          field: string | null
+          item_id: string
+          judged_at: string
+          mode: string | null
+          register: string | null
+          rubric: string
+          source: string
+          words: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          abstraction?: string | null
+          field?: string | null
+          item_id: string
+          judged_at?: string
+          mode?: string | null
+          register?: string | null
+          rubric: string
+          source: string
+          words?: number | null
+        }
+        Update: {
+          abstraction?: string | null
+          field?: string | null
+          item_id?: string
+          judged_at?: string
+          mode?: string | null
+          register?: string | null
+          rubric?: string
+          source?: string
+          words?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_item_genre_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_item_genre_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_item_response_stats: {
+        Row: {
+          answer: number | null
+          choice_rates: number[]
+          correct_rate: number
+          difficulty: string | null
+          exam_id: string
+          no: number
+          paper_form: string | null
+          points: number | null
+          retrieved_at: string
+          source_exam_ref: string | null
+          source_id: string
+          unreported_choice_rate: number | null
+          verified: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: number | null
+          choice_rates: number[]
+          correct_rate: number
+          difficulty?: string | null
+          exam_id: string
+          no: number
+          paper_form?: string | null
+          points?: number | null
+          retrieved_at: string
+          source_exam_ref?: string | null
+          source_id: string
+          unreported_choice_rate?: number | null
+          verified?: boolean
+        }
+        Update: {
+          answer?: number | null
+          choice_rates?: number[]
+          correct_rate?: number
+          difficulty?: string | null
+          exam_id?: string
+          no?: number
+          paper_form?: string | null
+          points?: number | null
+          retrieved_at?: string
+          source_exam_ref?: string | null
+          source_id?: string
+          unreported_choice_rate?: number | null
+          verified?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_item_response_stats_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "csat_exams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       csat_item_reviews: {
         Row: {
-          checked: Json
-          findings: Json
+          blind_answer: number | null
+          checked: NonNullable<Json>
+          findings: NonNullable<Json>
           id: string
           item_id: string
           persona: string
           reviewed_at: string
           reviewed_digest: string | null
+          reviewer_model: string | null
+          reviewer_session: string | null
           verdict: string
         }
+        ComputedFields: never
         Insert: {
-          checked?: Json
-          findings?: Json
+          blind_answer?: number | null
+          checked?: NonNullable<Json>
+          findings?: NonNullable<Json>
           id?: string
           item_id: string
           persona: string
           reviewed_at?: string
           reviewed_digest?: string | null
+          reviewer_model?: string | null
+          reviewer_session?: string | null
           verdict: string
         }
         Update: {
-          checked?: Json
-          findings?: Json
+          blind_answer?: number | null
+          checked?: NonNullable<Json>
+          findings?: NonNullable<Json>
           id?: string
           item_id?: string
           persona?: string
           reviewed_at?: string
           reviewed_digest?: string | null
+          reviewer_model?: string | null
+          reviewer_session?: string | null
           verdict?: string
         }
         Relationships: [
@@ -1617,6 +4568,87 @@ export type Database = {
           },
         ]
       }
+      csat_item_skeletons: {
+        Row: {
+          built_at: string
+          data: NonNullable<Json>
+          exam_id: string
+          exam_label: string
+          item_id: string
+          source_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          built_at?: string
+          data: NonNullable<Json>
+          exam_id: string
+          exam_label: string
+          item_id: string
+          source_hash: string
+        }
+        Update: {
+          built_at?: string
+          data?: NonNullable<Json>
+          exam_id?: string
+          exam_label?: string
+          item_id?: string
+          source_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_item_skeletons_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "csat_exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_item_skeletons_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_item_skeletons_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_item_skeletons_s17_bk: {
+        Row: {
+          backed_up_at: string | null
+          built_at: string | null
+          data: Json | null
+          exam_id: string | null
+          exam_label: string | null
+          item_id: string | null
+          source_hash: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          backed_up_at?: string | null
+          built_at?: string | null
+          data?: Json | null
+          exam_id?: string | null
+          exam_label?: string | null
+          item_id?: string | null
+          source_hash?: string | null
+        }
+        Update: {
+          backed_up_at?: string | null
+          built_at?: string | null
+          data?: Json | null
+          exam_id?: string | null
+          exam_label?: string | null
+          item_id?: string | null
+          source_hash?: string | null
+        }
+        Relationships: []
+      }
       csat_item_state: {
         Row: {
           item_id: string
@@ -1626,6 +4658,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           item_id: string
           reason?: string | null
@@ -1659,6 +4692,49 @@ export type Database = {
           },
         ]
       }
+      csat_item_units: {
+        Row: {
+          created_at: string
+          input_hash: string
+          item_id: string
+          units: NonNullable<Json>
+          units_hash: string
+          units_version: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          input_hash: string
+          item_id: string
+          units: NonNullable<Json>
+          units_hash: string
+          units_version: number
+        }
+        Update: {
+          created_at?: string
+          input_hash?: string
+          item_id?: string
+          units?: NonNullable<Json>
+          units_hash?: string
+          units_version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_item_units_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_item_units_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       csat_items: {
         Row: {
           answer: number | null
@@ -1666,11 +4742,13 @@ export type Database = {
           body_ok: boolean
           choices: Json | null
           created_at: string
+          ebs_linked: boolean | null
           exam_id: string
           high_score: boolean
           id: string
           in_scope: boolean
           no: number
+          official_error_rate: number | null
           passage: string | null
           points: number | null
           raw_block: string | null
@@ -1678,17 +4756,20 @@ export type Database = {
           stem: string
           type_id: string | null
         }
+        ComputedFields: never
         Insert: {
           answer?: number | null
           answers?: number[] | null
           body_ok?: boolean
           choices?: Json | null
           created_at?: string
+          ebs_linked?: boolean | null
           exam_id: string
           high_score?: boolean
           id: string
           in_scope?: boolean
           no: number
+          official_error_rate?: number | null
           passage?: string | null
           points?: number | null
           raw_block?: string | null
@@ -1702,11 +4783,13 @@ export type Database = {
           body_ok?: boolean
           choices?: Json | null
           created_at?: string
+          ebs_linked?: boolean | null
           exam_id?: string
           high_score?: boolean
           id?: string
           in_scope?: boolean
           no?: number
+          official_error_rate?: number | null
           passage?: string | null
           points?: number | null
           raw_block?: string | null
@@ -1731,23 +4814,903 @@ export type Database = {
           },
         ]
       }
+      csat_items_s12_untyped_fix_20261115_bk: {
+        Row: {
+          answer: number | null
+          answers: number[] | null
+          backed_up_at: string | null
+          body_ok: boolean | null
+          choices: Json | null
+          created_at: string | null
+          ebs_linked: boolean | null
+          exam_id: string | null
+          high_score: boolean | null
+          id: string | null
+          in_scope: boolean | null
+          no: number | null
+          official_error_rate: number | null
+          passage: string | null
+          points: number | null
+          raw_block: string | null
+          section: string | null
+          stem: string | null
+          type_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: number | null
+          answers?: number[] | null
+          backed_up_at?: string | null
+          body_ok?: boolean | null
+          choices?: Json | null
+          created_at?: string | null
+          ebs_linked?: boolean | null
+          exam_id?: string | null
+          high_score?: boolean | null
+          id?: string | null
+          in_scope?: boolean | null
+          no?: number | null
+          official_error_rate?: number | null
+          passage?: string | null
+          points?: number | null
+          raw_block?: string | null
+          section?: string | null
+          stem?: string | null
+          type_id?: string | null
+        }
+        Update: {
+          answer?: number | null
+          answers?: number[] | null
+          backed_up_at?: string | null
+          body_ok?: boolean | null
+          choices?: Json | null
+          created_at?: string | null
+          ebs_linked?: boolean | null
+          exam_id?: string | null
+          high_score?: boolean | null
+          id?: string | null
+          in_scope?: boolean | null
+          no?: number | null
+          official_error_rate?: number | null
+          passage?: string | null
+          points?: number | null
+          raw_block?: string | null
+          section?: string | null
+          stem?: string | null
+          type_id?: string | null
+        }
+        Relationships: []
+      }
+      csat_items_s17_body_ok_bk: {
+        Row: {
+          backed_up_at: string | null
+          body_ok: boolean | null
+          id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          backed_up_at?: string | null
+          body_ok?: boolean | null
+          id?: string | null
+        }
+        Update: {
+          backed_up_at?: string | null
+          body_ok?: boolean | null
+          id?: string | null
+        }
+        Relationships: []
+      }
+      csat_items_s18_body_ok_bk: {
+        Row: {
+          backed_up_at: string | null
+          body_ok: boolean | null
+          id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          backed_up_at?: string | null
+          body_ok?: boolean | null
+          id?: string | null
+        }
+        Update: {
+          backed_up_at?: string | null
+          body_ok?: boolean | null
+          id?: string | null
+        }
+        Relationships: []
+      }
+      csat_items_s19_body_ok_bk: {
+        Row: {
+          backed_up_at: string | null
+          body_ok: boolean | null
+          id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          backed_up_at?: string | null
+          body_ok?: boolean | null
+          id?: string | null
+        }
+        Update: {
+          backed_up_at?: string | null
+          body_ok?: boolean | null
+          id?: string | null
+        }
+        Relationships: []
+      }
+      csat_items_stem_fix_20261023_bk: {
+        Row: {
+          backed_up_at: string | null
+          id: string | null
+          stem: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          backed_up_at?: string | null
+          id?: string | null
+          stem?: string | null
+        }
+        Update: {
+          backed_up_at?: string | null
+          id?: string | null
+          stem?: string | null
+        }
+        Relationships: []
+      }
+      csat_items_stem_fix_20261023b_bk: {
+        Row: {
+          backed_up_at: string | null
+          id: string | null
+          stem: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          backed_up_at?: string | null
+          id?: string | null
+          stem?: string | null
+        }
+        Update: {
+          backed_up_at?: string | null
+          id?: string | null
+          stem?: string | null
+        }
+        Relationships: []
+      }
+      csat_learner_state: {
+        Row: {
+          record: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          record: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          record?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      csat_listening_items: {
+        Row: {
+          answer: number | null
+          choices: NonNullable<Json>
+          exam_id: string
+          extract_quality: string
+          form: string | null
+          item_id: string
+          listening_type: string
+          loaded_at: string
+          needs_calc: boolean | null
+          no: number
+          notes: string | null
+          points: number | null
+          source: string
+          speakers: number | null
+          stem: string
+          transcript: string
+          transcript_words: number | null
+          type_code: string | null
+          visual: boolean
+          visual_note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: number | null
+          choices: NonNullable<Json>
+          exam_id: string
+          extract_quality: string
+          form?: string | null
+          item_id: string
+          listening_type: string
+          loaded_at?: string
+          needs_calc?: boolean | null
+          no: number
+          notes?: string | null
+          points?: number | null
+          source?: string
+          speakers?: number | null
+          stem: string
+          transcript: string
+          transcript_words?: number | null
+          type_code?: string | null
+          visual?: boolean
+          visual_note?: string | null
+        }
+        Update: {
+          answer?: number | null
+          choices?: NonNullable<Json>
+          exam_id?: string
+          extract_quality?: string
+          form?: string | null
+          item_id?: string
+          listening_type?: string
+          loaded_at?: string
+          needs_calc?: boolean | null
+          no?: number
+          notes?: string | null
+          points?: number | null
+          source?: string
+          speakers?: number | null
+          stem?: string
+          transcript?: string
+          transcript_words?: number | null
+          type_code?: string | null
+          visual?: boolean
+          visual_note?: string | null
+        }
+        Relationships: []
+      }
+      csat_map_control: {
+        Row: {
+          active_release: string | null
+          revision: number
+          singleton: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          active_release?: string | null
+          revision?: number
+          singleton?: boolean
+        }
+        Update: {
+          active_release?: string | null
+          revision?: number
+          singleton?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_control_active_release_fkey"
+            columns: ["active_release"]
+            isOneToOne: false
+            referencedRelation: "csat_map_releases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_map_drafts: {
+        Row: {
+          base_release: string | null
+          created_at: string
+          created_by: string
+          document: NonNullable<Json>
+          id: string
+          note: string
+          release_id: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          revision: number
+          state: string
+          title: string
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_release?: string | null
+          created_at?: string
+          created_by: string
+          document: NonNullable<Json>
+          id?: string
+          note?: string
+          release_id?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          revision?: number
+          state?: string
+          title: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          base_release?: string | null
+          created_at?: string
+          created_by?: string
+          document?: NonNullable<Json>
+          id?: string
+          note?: string
+          release_id?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          revision?: number
+          state?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_drafts_base_release_fkey"
+            columns: ["base_release"]
+            isOneToOne: false
+            referencedRelation: "csat_map_releases"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_map_drafts_release_id_fkey"
+            columns: ["release_id"]
+            isOneToOne: false
+            referencedRelation: "csat_map_releases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_map_edge: {
+        Row: {
+          basis: string
+          basis_claimed: string
+          from_code: string
+          id: number
+          kind: string
+          to_code: string
+        }
+        ComputedFields: never
+        Insert: {
+          basis?: string
+          basis_claimed: string
+          from_code: string
+          id?: never
+          kind: string
+          to_code: string
+        }
+        Update: {
+          basis?: string
+          basis_claimed?: string
+          from_code?: string
+          id?: never
+          kind?: string
+          to_code?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_edge_from_code_fkey"
+            columns: ["from_code"]
+            isOneToOne: false
+            referencedRelation: "csat_map_node"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "csat_map_edge_to_code_fkey"
+            columns: ["to_code"]
+            isOneToOne: false
+            referencedRelation: "csat_map_node"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      csat_map_edge_source: {
+        Row: {
+          edge_id: number
+          source_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          edge_id: number
+          source_id: string
+        }
+        Update: {
+          edge_id?: number
+          source_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_edge_source_edge_id_fkey"
+            columns: ["edge_id"]
+            isOneToOne: false
+            referencedRelation: "csat_map_edge"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_map_edge_source_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "csat_map_source"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_map_events: {
+        Row: {
+          action: string
+          actor_id: string
+          created_at: string
+          draft_id: string | null
+          id: number
+          note: string
+          release_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id: string
+          created_at?: string
+          draft_id?: string | null
+          id?: never
+          note?: string
+          release_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          created_at?: string
+          draft_id?: string | null
+          id?: never
+          note?: string
+          release_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_events_draft_id_fkey"
+            columns: ["draft_id"]
+            isOneToOne: false
+            referencedRelation: "csat_map_drafts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_map_events_release_id_fkey"
+            columns: ["release_id"]
+            isOneToOne: false
+            referencedRelation: "csat_map_releases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_map_goal: {
+        Row: {
+          target_score: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          target_score: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          target_score?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      csat_map_goal_final_assessment: {
+        Row: {
+          assessment_date: string
+          client_key: string
+          created_at: string
+          goal_version_id: number
+          id: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_date: string
+          client_key: string
+          created_at?: string
+          goal_version_id: number
+          id?: never
+          user_id: string
+        }
+        Update: {
+          assessment_date?: string
+          client_key?: string
+          created_at?: string
+          goal_version_id?: number
+          id?: never
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_goal_final_assessment_goal_version_id_fkey"
+            columns: ["goal_version_id"]
+            isOneToOne: true
+            referencedRelation: "csat_map_goal_version"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_map_goal_version: {
+        Row: {
+          client_key: string
+          created_at: string
+          id: number
+          planning_budget: Json | null
+          target_date: string | null
+          target_exam: string | null
+          target_grade: number | null
+          target_score: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_key: string
+          created_at?: string
+          id?: never
+          planning_budget?: Json | null
+          target_date?: string | null
+          target_exam?: string | null
+          target_grade?: number | null
+          target_score: number
+          user_id: string
+        }
+        Update: {
+          client_key?: string
+          created_at?: string
+          id?: never
+          planning_budget?: Json | null
+          target_date?: string | null
+          target_exam?: string | null
+          target_grade?: number | null
+          target_score?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      csat_map_item_rate: {
+        Row: {
+          error_rate: number
+          exam_id: string
+          metric: string
+          no: number
+          rank: number | null
+          retrieved_at: string
+          source_id: string
+          unreported_choice_rate: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          error_rate: number
+          exam_id: string
+          metric?: string
+          no: number
+          rank?: number | null
+          retrieved_at: string
+          source_id: string
+          unreported_choice_rate?: number | null
+        }
+        Update: {
+          error_rate?: number
+          exam_id?: string
+          metric?: string
+          no?: number
+          rank?: number | null
+          retrieved_at?: string
+          source_id?: string
+          unreported_choice_rate?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_item_rate_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "csat_exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_map_item_rate_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "csat_map_source"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_map_line_link: {
+        Row: {
+          line_code: string
+          link_kind: string
+          ref: string
+        }
+        ComputedFields: never
+        Insert: {
+          line_code: string
+          link_kind: string
+          ref: string
+        }
+        Update: {
+          line_code?: string
+          link_kind?: string
+          ref?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_line_link_line_code_fkey"
+            columns: ["line_code"]
+            isOneToOne: false
+            referencedRelation: "csat_map_node"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      csat_map_node: {
+        Row: {
+          axis: string | null
+          code: string
+          color_token: string | null
+          evidence_status: string
+          kind: string
+          name: string
+          signal: string | null
+          sort: number
+          summary: string | null
+          track: string | null
+          why: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          axis?: string | null
+          code: string
+          color_token?: string | null
+          evidence_status?: string
+          kind: string
+          name: string
+          signal?: string | null
+          sort?: number
+          summary?: string | null
+          track?: string | null
+          why?: string | null
+        }
+        Update: {
+          axis?: string | null
+          code?: string
+          color_token?: string | null
+          evidence_status?: string
+          kind?: string
+          name?: string
+          signal?: string | null
+          sort?: number
+          summary?: string | null
+          track?: string | null
+          why?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_node_axis_fkey"
+            columns: ["axis"]
+            isOneToOne: false
+            referencedRelation: "csat_map_node"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "csat_map_node_track_fkey"
+            columns: ["track"]
+            isOneToOne: false
+            referencedRelation: "csat_map_node"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      csat_map_node_source: {
+        Row: {
+          node_code: string
+          source_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          node_code: string
+          source_id: string
+        }
+        Update: {
+          node_code?: string
+          source_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_node_source_node_code_fkey"
+            columns: ["node_code"]
+            isOneToOne: false
+            referencedRelation: "csat_map_node"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "csat_map_node_source_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "csat_map_source"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_map_releases: {
+        Row: {
+          created_at: string
+          created_by: string
+          document: NonNullable<Json>
+          id: string
+          note: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          document: NonNullable<Json>
+          id?: string
+          note: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          document?: NonNullable<Json>
+          id?: string
+          note?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      csat_map_settings: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: number
+          settings: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: never
+          settings: NonNullable<Json>
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: never
+          settings?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      csat_map_source: {
+        Row: {
+          citation: string
+          created_at: string
+          id: string
+          status: string
+          supports: string
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          citation: string
+          created_at?: string
+          id: string
+          status: string
+          supports: string
+          url?: string | null
+        }
+        Update: {
+          citation?: string
+          created_at?: string
+          id?: string
+          status?: string
+          supports?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      csat_map_task: {
+        Row: {
+          cadence: string
+          done_when: string
+          how: string
+          id: string
+          line_code: string
+          material: string
+          method_line: string | null
+          ord: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          cadence: string
+          done_when: string
+          how: string
+          id: string
+          line_code: string
+          material: string
+          method_line?: string | null
+          ord: number
+          title: string
+        }
+        Update: {
+          cadence?: string
+          done_when?: string
+          how?: string
+          id?: string
+          line_code?: string
+          material?: string
+          method_line?: string | null
+          ord?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_task_line_code_fkey"
+            columns: ["line_code"]
+            isOneToOne: false
+            referencedRelation: "csat_map_node"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "csat_map_task_method_line_fkey"
+            columns: ["method_line"]
+            isOneToOne: false
+            referencedRelation: "csat_map_node"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      csat_map_task_done: {
+        Row: {
+          done_at: string
+          task_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          done_at?: string
+          task_id: string
+          user_id: string
+        }
+        Update: {
+          done_at?: string
+          task_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_map_task_done_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "csat_map_task"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       csat_pipeline_approvals: {
         Row: {
           decided_at: string
           decided_by: string
           decision: string
-          evidence: Json
+          evidence: NonNullable<Json>
           id: string
           reason: string | null
           stage: string
           subject_id: string
           subject_kind: string
         }
+        ComputedFields: never
         Insert: {
           decided_at?: string
           decided_by: string
           decision: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           id?: string
           reason?: string | null
           stage: string
@@ -1758,7 +5721,7 @@ export type Database = {
           decided_at?: string
           decided_by?: string
           decision?: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           id?: string
           reason?: string | null
           stage?: string
@@ -1766,6 +5729,154 @@ export type Database = {
           subject_kind?: string
         }
         Relationships: []
+      }
+      csat_review_batches: {
+        Row: {
+          agents: number | null
+          batch: string
+          chunk_size: number | null
+          detail: NonNullable<Json>
+          items: number
+          kind: string
+          note: string | null
+          published: number | null
+          re_rejected: number | null
+          recorded_at: string
+          refused: number | null
+          run_date: string
+          tokens: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          agents?: number | null
+          batch: string
+          chunk_size?: number | null
+          detail?: NonNullable<Json>
+          items: number
+          kind: string
+          note?: string | null
+          published?: number | null
+          re_rejected?: number | null
+          recorded_at?: string
+          refused?: number | null
+          run_date: string
+          tokens?: Json | null
+        }
+        Update: {
+          agents?: number | null
+          batch?: string
+          chunk_size?: number | null
+          detail?: NonNullable<Json>
+          items?: number
+          kind?: string
+          note?: string | null
+          published?: number | null
+          re_rejected?: number | null
+          recorded_at?: string
+          refused?: number | null
+          run_date?: string
+          tokens?: Json | null
+        }
+        Relationships: []
+      }
+      csat_review_followups: {
+        Row: {
+          finding: string
+          finding_key: string
+          item_id: string
+          noted_on: string
+          severity: string
+          source: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          finding: string
+          finding_key: string
+          item_id: string
+          noted_on: string
+          severity: string
+          source: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          finding?: string
+          finding_key?: string
+          item_id?: string
+          noted_on?: string
+          severity?: string
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      csat_review_prechecks: {
+        Row: {
+          analysis_hash: string
+          analysis_id: string
+          checked_at: string
+          commit: string | null
+          errors: NonNullable<Json>
+          input_hash: string
+          item_id: string
+          precheck_version: number
+          units_hash: string
+          units_version: number | null
+          warnings: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          analysis_hash: string
+          analysis_id: string
+          checked_at?: string
+          commit?: string | null
+          errors?: NonNullable<Json>
+          input_hash?: string
+          item_id: string
+          precheck_version: number
+          units_hash?: string
+          units_version?: number | null
+          warnings?: NonNullable<Json>
+        }
+        Update: {
+          analysis_hash?: string
+          analysis_id?: string
+          checked_at?: string
+          commit?: string | null
+          errors?: NonNullable<Json>
+          input_hash?: string
+          item_id?: string
+          precheck_version?: number
+          units_hash?: string
+          units_version?: number | null
+          warnings?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_review_prechecks_analysis_id_fkey"
+            columns: ["analysis_id"]
+            isOneToOne: false
+            referencedRelation: "csat_item_analyses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_review_prechecks_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_review_prechecks_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       csat_review_queue: {
         Row: {
@@ -1776,6 +5887,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           due_at: string
           item_id: string
@@ -1794,6 +5906,330 @@ export type Database = {
         }
         Relationships: []
       }
+      csat_review_runs: {
+        Row: {
+          agent_run: string
+          analysis_id: string | null
+          created_at: string
+          id: string
+          item_id: string
+          kind: string
+          parent_run_id: string | null
+          persona: string | null
+          reveal_analysis_hash: string | null
+          reveal_answer_hash: string | null
+          reveal_input_hash: string | null
+          reveal_units_hash: string | null
+          revealed_at: string | null
+          role: string
+          solve_answer: number | null
+          solve_answer_hash: string | null
+          solve_answer_hash_backfilled: boolean
+          solve_committed_at: string | null
+          solve_input_hash: string | null
+          solve_note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          agent_run: string
+          analysis_id?: string | null
+          created_at?: string
+          id?: string
+          item_id: string
+          kind?: string
+          parent_run_id?: string | null
+          persona?: string | null
+          reveal_analysis_hash?: string | null
+          reveal_answer_hash?: string | null
+          reveal_input_hash?: string | null
+          reveal_units_hash?: string | null
+          revealed_at?: string | null
+          role: string
+          solve_answer?: number | null
+          solve_answer_hash?: string | null
+          solve_answer_hash_backfilled?: boolean
+          solve_committed_at?: string | null
+          solve_input_hash?: string | null
+          solve_note?: string | null
+        }
+        Update: {
+          agent_run?: string
+          analysis_id?: string | null
+          created_at?: string
+          id?: string
+          item_id?: string
+          kind?: string
+          parent_run_id?: string | null
+          persona?: string | null
+          reveal_analysis_hash?: string | null
+          reveal_answer_hash?: string | null
+          reveal_input_hash?: string | null
+          reveal_units_hash?: string | null
+          revealed_at?: string | null
+          role?: string
+          solve_answer?: number | null
+          solve_answer_hash?: string | null
+          solve_answer_hash_backfilled?: boolean
+          solve_committed_at?: string | null
+          solve_input_hash?: string | null
+          solve_note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_review_runs_analysis_id_fkey"
+            columns: ["analysis_id"]
+            isOneToOne: false
+            referencedRelation: "csat_item_analyses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_review_runs_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_review_runs_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_review_runs_parent_run_id_fkey"
+            columns: ["parent_run_id"]
+            isOneToOne: false
+            referencedRelation: "csat_review_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_review_visual_analysis_bindings: {
+        Row: {
+          analysis_id: string
+          analyst_run: string
+          asset_id: string
+          bound_at: string
+          input_hash: string
+          units_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          analysis_id: string
+          analyst_run: string
+          asset_id: string
+          bound_at?: string
+          input_hash: string
+          units_hash: string
+        }
+        Update: {
+          analysis_id?: string
+          analyst_run?: string
+          asset_id?: string
+          bound_at?: string
+          input_hash?: string
+          units_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_review_visual_analysis_bindings_analysis_id_fkey"
+            columns: ["analysis_id"]
+            isOneToOne: true
+            referencedRelation: "csat_item_analyses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_review_visual_analysis_bindings_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "csat_review_visual_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_review_visual_assets: {
+        Row: {
+          created_at: string
+          id: string
+          image_png: string
+          image_sha256: string | null
+          inspected_by: string
+          inspection_note: string
+          item_id: string
+          pdf_page: number
+          pdf_sha256: string
+          source_input_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          image_png: string
+          image_sha256?: never
+          inspected_by: string
+          inspection_note: string
+          item_id: string
+          pdf_page: number
+          pdf_sha256: string
+          source_input_hash: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_png?: string
+          image_sha256?: never
+          inspected_by?: string
+          inspection_note?: string
+          item_id?: string
+          pdf_page?: number
+          pdf_sha256?: string
+          source_input_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_review_visual_assets_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_review_visual_assets_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_review_visual_deliveries: {
+        Row: {
+          asset_id: string
+          delivered_at: string
+          input_hash: string
+          run_id: string
+          units_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          delivered_at?: string
+          input_hash: string
+          run_id: string
+          units_hash: string
+        }
+        Update: {
+          asset_id?: string
+          delivered_at?: string
+          input_hash?: string
+          run_id?: string
+          units_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_review_visual_deliveries_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "csat_review_visual_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_review_visual_deliveries_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: true
+            referencedRelation: "csat_review_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_review_visual_heads: {
+        Row: {
+          activated_at: string
+          asset_id: string
+          generation: string
+          item_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          activated_at?: string
+          asset_id: string
+          generation?: string
+          item_id: string
+        }
+        Update: {
+          activated_at?: string
+          asset_id?: string
+          generation?: string
+          item_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_review_visual_heads_item_id_asset_id_fkey"
+            columns: ["item_id", "asset_id"]
+            isOneToOne: false
+            referencedRelation: "csat_review_visual_assets"
+            referencedColumns: ["item_id", "id"]
+          },
+          {
+            foreignKeyName: "csat_review_visual_heads_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_review_visual_heads_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_review_visual_receipts: {
+        Row: {
+          asset_id: string
+          input_hash: string
+          observation: string
+          observed_at: string
+          run_id: string
+          units_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          input_hash: string
+          observation: string
+          observed_at?: string
+          run_id: string
+          units_hash: string
+        }
+        Update: {
+          asset_id?: string
+          input_hash?: string
+          observation?: string
+          observed_at?: string
+          run_id?: string
+          units_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_review_visual_receipts_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "csat_review_visual_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_review_visual_receipts_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: true
+            referencedRelation: "csat_review_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       csat_session_attempts: {
         Row: {
           answered_at: string
@@ -1805,6 +6241,7 @@ export type Database = {
           type_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answered_at: string
           confused?: boolean
@@ -1827,42 +6264,232 @@ export type Database = {
         }
         Relationships: []
       }
+      csat_skeleton_item_map: {
+        Row: {
+          agreement: string
+          analysis_version: number | null
+          aux_tasks: string[]
+          codebook_rev: string
+          created_at: string
+          item_id: string
+          judges: string[]
+          level: number | null
+          level_boundary: boolean | null
+          level_source: string | null
+          markers: Json | null
+          primary_task: string | null
+          section: string
+          sentence_level: number | null
+          source: string
+          vocab_level: number | null
+          wrong_rate: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          agreement: string
+          analysis_version?: number | null
+          aux_tasks?: string[]
+          codebook_rev: string
+          created_at?: string
+          item_id: string
+          judges?: string[]
+          level?: number | null
+          level_boundary?: boolean | null
+          level_source?: string | null
+          markers?: Json | null
+          primary_task?: string | null
+          section?: string
+          sentence_level?: number | null
+          source: string
+          vocab_level?: number | null
+          wrong_rate?: number | null
+        }
+        Update: {
+          agreement?: string
+          analysis_version?: number | null
+          aux_tasks?: string[]
+          codebook_rev?: string
+          created_at?: string
+          item_id?: string
+          judges?: string[]
+          level?: number | null
+          level_boundary?: boolean | null
+          level_source?: string | null
+          markers?: Json | null
+          primary_task?: string | null
+          section?: string
+          sentence_level?: number | null
+          source?: string
+          vocab_level?: number | null
+          wrong_rate?: number | null
+        }
+        Relationships: []
+      }
+      csat_skeleton_judgment: {
+        Row: {
+          aux_tasks: string[]
+          codebook_rev: string
+          confidence: string
+          created_at: string
+          id: number
+          item_id: string
+          judge: string
+          judge_model: string
+          level: number
+          primary_task: string
+          round: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          aux_tasks?: string[]
+          codebook_rev: string
+          confidence: string
+          created_at?: string
+          id?: never
+          item_id: string
+          judge: string
+          judge_model: string
+          level: number
+          primary_task: string
+          round: string
+          source: string
+        }
+        Update: {
+          aux_tasks?: string[]
+          codebook_rev?: string
+          confidence?: string
+          created_at?: string
+          id?: never
+          item_id?: string
+          judge?: string
+          judge_model?: string
+          level?: number
+          primary_task?: string
+          round?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_skeleton_judgment_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_skeleton_judgment_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_skeleton_marker: {
+        Row: {
+          comb: number
+          created_at: string
+          cue: number
+          ev: number
+          id: number
+          item_id: string
+          judge: string
+          judge_model: string
+          ref: number
+          round: string
+          rs: number
+          scope: number
+        }
+        ComputedFields: never
+        Insert: {
+          comb: number
+          created_at?: string
+          cue: number
+          ev: number
+          id?: never
+          item_id: string
+          judge: string
+          judge_model: string
+          ref: number
+          round: string
+          rs: number
+          scope: number
+        }
+        Update: {
+          comb?: number
+          created_at?: string
+          cue?: number
+          ev?: number
+          id?: never
+          item_id?: string
+          judge?: string
+          judge_model?: string
+          ref?: number
+          round?: string
+          rs?: number
+          scope?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_skeleton_marker_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "csat_skeleton_marker_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       csat_source_eligibility: {
         Row: {
           article_id: string
-          excerpt_evidence: Json
-          input: Json
+          excerpt_evidence: NonNullable<Json>
+          input: NonNullable<Json>
           linked_items: number
           measured_at: string
           policy_version: number
           quality_flags: string[]
-          result: Json
+          result: NonNullable<Json>
           source: string
+          source_input_hash: string | null
           source_updated_at: string
+          uses: string[] | null
         }
+        ComputedFields: never
         Insert: {
           article_id: string
-          excerpt_evidence?: Json
-          input: Json
+          excerpt_evidence?: NonNullable<Json>
+          input: NonNullable<Json>
           linked_items?: number
           measured_at?: string
           policy_version: number
           quality_flags?: string[]
-          result: Json
+          result: NonNullable<Json>
           source: string
+          source_input_hash?: string | null
           source_updated_at: string
+          uses?: string[] | null
         }
         Update: {
           article_id?: string
-          excerpt_evidence?: Json
-          input?: Json
+          excerpt_evidence?: NonNullable<Json>
+          input?: NonNullable<Json>
           linked_items?: number
           measured_at?: string
           policy_version?: number
           quality_flags?: string[]
-          result?: Json
+          result?: NonNullable<Json>
           source?: string
+          source_input_hash?: string | null
           source_updated_at?: string
+          uses?: string[] | null
         }
         Relationships: [
           {
@@ -1885,19 +6512,20 @@ export type Database = {
         Row: {
           article_id: string
           id: number
-          previous: Json
+          previous: NonNullable<Json>
           replaced_at: string
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           id?: never
-          previous: Json
+          previous: NonNullable<Json>
           replaced_at?: string
         }
         Update: {
           article_id?: string
           id?: never
-          previous?: Json
+          previous?: NonNullable<Json>
           replaced_at?: string
         }
         Relationships: []
@@ -1918,6 +6546,7 @@ export type Database = {
           source: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           added_at?: string
@@ -1954,15 +6583,16 @@ export type Database = {
         Row: {
           duration_ms: number
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           rows_total: number
           taken_at: string
           taken_by: string
         }
+        ComputedFields: never
         Insert: {
           duration_ms?: number
           id?: string
-          payload: Json
+          payload: NonNullable<Json>
           rows_total: number
           taken_at?: string
           taken_by?: string
@@ -1970,7 +6600,7 @@ export type Database = {
         Update: {
           duration_ms?: number
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           rows_total?: number
           taken_at?: string
           taken_by?: string
@@ -1985,7 +6615,7 @@ export type Database = {
           created_by: string | null
           key: string
           label: string
-          match: Json
+          match: NonNullable<Json>
           mode: string
           note: string | null
           scope: string
@@ -1993,6 +6623,7 @@ export type Database = {
           target_value: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           basis?: Json | null
@@ -2000,7 +6631,7 @@ export type Database = {
           created_by?: string | null
           key: string
           label: string
-          match?: Json
+          match?: NonNullable<Json>
           mode: string
           note?: string | null
           scope: string
@@ -2015,7 +6646,7 @@ export type Database = {
           created_by?: string | null
           key?: string
           label?: string
-          match?: Json
+          match?: NonNullable<Json>
           mode?: string
           note?: string | null
           scope?: string
@@ -2033,6 +6664,7 @@ export type Database = {
           stage: string
           threshold: number
         }
+        ComputedFields: never
         Insert: {
           is_locked?: boolean
           metric: string
@@ -2060,12 +6692,13 @@ export type Database = {
           picked_trap: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answer_trap: string
           answered_at?: string
           choice: number
           id?: string
-          is_correct?: boolean | null
+          is_correct?: never
           item_id: string
           picked_trap: string
           user_id: string
@@ -2075,7 +6708,7 @@ export type Database = {
           answered_at?: string
           choice?: number
           id?: string
-          is_correct?: boolean | null
+          is_correct?: never
           item_id?: string
           picked_trap?: string
           user_id?: string
@@ -2100,23 +6733,28 @@ export type Database = {
       csat_type_reports: {
         Row: {
           answer_locus_pattern: string | null
-          failure_modes: Json
+          failure_modes: NonNullable<Json>
+          grade: number
           n_analyzed: number
-          open_questions: Json
-          procedure_steps: Json
-          recurring_traps: Json
+          open_questions: NonNullable<Json>
+          organizer: string
+          procedure_steps: NonNullable<Json>
+          recurring_traps: NonNullable<Json>
           status: string
           time_budget_sec: number | null
           type_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer_locus_pattern?: string | null
-          failure_modes?: Json
+          failure_modes?: NonNullable<Json>
+          grade?: number
           n_analyzed?: number
-          open_questions?: Json
-          procedure_steps?: Json
-          recurring_traps?: Json
+          open_questions?: NonNullable<Json>
+          organizer?: string
+          procedure_steps?: NonNullable<Json>
+          recurring_traps?: NonNullable<Json>
           status?: string
           time_budget_sec?: number | null
           type_id: string
@@ -2124,11 +6762,13 @@ export type Database = {
         }
         Update: {
           answer_locus_pattern?: string | null
-          failure_modes?: Json
+          failure_modes?: NonNullable<Json>
+          grade?: number
           n_analyzed?: number
-          open_questions?: Json
-          procedure_steps?: Json
-          recurring_traps?: Json
+          open_questions?: NonNullable<Json>
+          organizer?: string
+          procedure_steps?: NonNullable<Json>
+          recurring_traps?: NonNullable<Json>
           status?: string
           time_budget_sec?: number | null
           type_id?: string
@@ -2138,7 +6778,7 @@ export type Database = {
           {
             foreignKeyName: "csat_type_reports_type_id_fkey"
             columns: ["type_id"]
-            isOneToOne: true
+            isOneToOne: false
             referencedRelation: "csat_types"
             referencedColumns: ["id"]
           },
@@ -2154,6 +6794,7 @@ export type Database = {
           section: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -2174,6 +6815,263 @@ export type Database = {
         }
         Relationships: []
       }
+      csat_vl_calibration: {
+        Row: {
+          created_at: string
+          id: number
+          metrics: NonNullable<Json>
+          params: NonNullable<Json>
+          profile_rev: string
+          run: string
+          synthetic: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: never
+          metrics: NonNullable<Json>
+          params: NonNullable<Json>
+          profile_rev: string
+          run: string
+          synthetic?: boolean
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          metrics?: NonNullable<Json>
+          params?: NonNullable<Json>
+          profile_rev?: string
+          run?: string
+          synthetic?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_vl_calibration_profile_rev_fkey"
+            columns: ["profile_rev"]
+            isOneToOne: false
+            referencedRelation: "csat_vl_profile"
+            referencedColumns: ["rev"]
+          },
+        ]
+      }
+      csat_vl_learner: {
+        Row: {
+          created_at: string
+          grade: number
+          id: number
+          profile_rev: string
+          run: string
+          seed: string
+          synthetic: boolean
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          grade: number
+          id?: never
+          profile_rev: string
+          run: string
+          seed: string
+          synthetic?: boolean
+          type: string
+        }
+        Update: {
+          created_at?: string
+          grade?: number
+          id?: never
+          profile_rev?: string
+          run?: string
+          seed?: string
+          synthetic?: boolean
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_vl_learner_profile_rev_fkey"
+            columns: ["profile_rev"]
+            isOneToOne: false
+            referencedRelation: "csat_vl_profile"
+            referencedColumns: ["rev"]
+          },
+        ]
+      }
+      csat_vl_profile: {
+        Row: {
+          created_at: string
+          data: NonNullable<Json>
+          rev: string
+          synthetic: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data: NonNullable<Json>
+          rev: string
+          synthetic?: boolean
+        }
+        Update: {
+          created_at?: string
+          data?: NonNullable<Json>
+          rev?: string
+          synthetic?: boolean
+        }
+        Relationships: []
+      }
+      csat_vl_response: {
+        Row: {
+          choice: number
+          confidence: number | null
+          created_at: string
+          guessed: boolean
+          id: number
+          item_id: string
+          learner_id: number
+          solver: string | null
+          source: string
+          synthetic: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          choice: number
+          confidence?: number | null
+          created_at?: string
+          guessed?: boolean
+          id?: never
+          item_id: string
+          learner_id: number
+          solver?: string | null
+          source: string
+          synthetic?: boolean
+        }
+        Update: {
+          choice?: number
+          confidence?: number | null
+          created_at?: string
+          guessed?: boolean
+          id?: never
+          item_id?: string
+          learner_id?: number
+          solver?: string | null
+          source?: string
+          synthetic?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "csat_vl_response_learner_id_fkey"
+            columns: ["learner_id"]
+            isOneToOne: false
+            referencedRelation: "csat_vl_learner"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      csat_vl_sheet: {
+        Row: {
+          choices: string
+          created_at: string
+          exam_id: string
+          grade: number
+          id: number
+          item_from: number
+          params_rev: string
+          run: string
+          score: number | null
+          seed: string
+          solver: string | null
+          source: string
+          synthetic: boolean
+          theta: number | null
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          choices: string
+          created_at?: string
+          exam_id: string
+          grade: number
+          id?: never
+          item_from: number
+          params_rev: string
+          run: string
+          score?: number | null
+          seed: string
+          solver?: string | null
+          source: string
+          synthetic?: boolean
+          theta?: number | null
+          type: string
+        }
+        Update: {
+          choices?: string
+          created_at?: string
+          exam_id?: string
+          grade?: number
+          id?: never
+          item_from?: number
+          params_rev?: string
+          run?: string
+          score?: number | null
+          seed?: string
+          solver?: string | null
+          source?: string
+          synthetic?: boolean
+          theta?: number | null
+          type?: string
+        }
+        Relationships: []
+      }
+      curriculum_rungs: {
+        Row: {
+          can_do: NonNullable<Json>
+          created_at: string
+          draft_note: string | null
+          graduation: NonNullable<Json>
+          is_draft: boolean
+          level: number
+          name_ko: string
+          readiness_thresholds: NonNullable<Json>
+          reading_steps: NonNullable<Json>
+          sources: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          can_do?: NonNullable<Json>
+          created_at?: string
+          draft_note?: string | null
+          graduation?: NonNullable<Json>
+          is_draft?: boolean
+          level: number
+          name_ko: string
+          readiness_thresholds?: NonNullable<Json>
+          reading_steps?: NonNullable<Json>
+          sources?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          can_do?: NonNullable<Json>
+          created_at?: string
+          draft_note?: string | null
+          graduation?: NonNullable<Json>
+          is_draft?: boolean
+          level?: number
+          name_ko?: string
+          readiness_thresholds?: NonNullable<Json>
+          reading_steps?: NonNullable<Json>
+          sources?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "curriculum_rungs_level_fkey"
+            columns: ["level"]
+            isOneToOne: true
+            referencedRelation: "vocaflow_levels"
+            referencedColumns: ["level"]
+          },
+        ]
+      }
       daily_activity: {
         Row: {
           avg_accuracy: number | null
@@ -2185,6 +7083,7 @@ export type Database = {
           total_words: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_accuracy?: number | null
           by_module?: Json | null
@@ -2222,6 +7121,7 @@ export type Database = {
           target: string | null
           tier: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string | null
@@ -2261,6 +7161,7 @@ export type Database = {
           note: string | null
           phase: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -2287,6 +7188,7 @@ export type Database = {
           fingerprint: string
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           evidence: string
@@ -2307,7 +7209,7 @@ export type Database = {
         Row: {
           axis: string
           detail: string
-          evidence: Json
+          evidence: NonNullable<Json>
           fingerprint: string
           first_seen_at: string
           id: number
@@ -2320,10 +7222,11 @@ export type Database = {
           suggested_sql: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           axis: string
           detail: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           fingerprint: string
           first_seen_at?: string
           id?: never
@@ -2339,7 +7242,7 @@ export type Database = {
         Update: {
           axis?: string
           detail?: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           fingerprint?: string
           first_seen_at?: string
           id?: never
@@ -2357,15 +7260,16 @@ export type Database = {
       db_health_metrics: {
         Row: {
           axis: string
-          dims: Json
+          dims: NonNullable<Json>
           id: number
           measured_at: string
           metric: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           axis: string
-          dims?: Json
+          dims?: NonNullable<Json>
           id?: never
           measured_at?: string
           metric: string
@@ -2373,7 +7277,7 @@ export type Database = {
         }
         Update: {
           axis?: string
-          dims?: Json
+          dims?: NonNullable<Json>
           id?: never
           measured_at?: string
           metric?: string
@@ -2387,6 +7291,7 @@ export type Database = {
           standard: string
           variant: string
         }
+        ComputedFields: never
         Insert: {
           note?: string | null
           standard: string
@@ -2396,6 +7301,34 @@ export type Database = {
           note?: string | null
           standard?: string
           variant?: string
+        }
+        Relationships: []
+      }
+      dict_authored_antonyms_backup: {
+        Row: {
+          applied_at: string
+          new_antonyms: string[]
+          old_antonyms: string[] | null
+          old_provenance: Json | null
+          run_id: string
+          word: string
+        }
+        ComputedFields: never
+        Insert: {
+          applied_at?: string
+          new_antonyms: string[]
+          old_antonyms?: string[] | null
+          old_provenance?: Json | null
+          run_id: string
+          word: string
+        }
+        Update: {
+          applied_at?: string
+          new_antonyms?: string[]
+          old_antonyms?: string[] | null
+          old_provenance?: Json | null
+          run_id?: string
+          word?: string
         }
         Relationships: []
       }
@@ -2416,8 +7349,9 @@ export type Database = {
           target_words: string[]
           user_id: string
           user_input: string
-          word_results: Json
+          word_results: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number
           created_at?: string
@@ -2434,7 +7368,7 @@ export type Database = {
           target_words?: string[]
           user_id: string
           user_input?: string
-          word_results?: Json
+          word_results?: NonNullable<Json>
         }
         Update: {
           accuracy?: number
@@ -2452,7 +7386,7 @@ export type Database = {
           target_words?: string[]
           user_id?: string
           user_input?: string
-          word_results?: Json
+          word_results?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -2470,7 +7404,7 @@ export type Database = {
           chapter_idx: number | null
           completed_at: string | null
           completed_items: number
-          config: Json
+          config: NonNullable<Json>
           duration_ms: number | null
           id: string
           items: Json | null
@@ -2485,12 +7419,13 @@ export type Database = {
           total_items: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_accuracy?: number | null
           chapter_idx?: number | null
           completed_at?: string | null
           completed_items?: number
-          config?: Json
+          config?: NonNullable<Json>
           duration_ms?: number | null
           id?: string
           items?: Json | null
@@ -2510,7 +7445,7 @@ export type Database = {
           chapter_idx?: number | null
           completed_at?: string | null
           completed_items?: number
-          config?: Json
+          config?: NonNullable<Json>
           duration_ms?: number | null
           id?: string
           items?: Json | null
@@ -2570,6 +7505,7 @@ export type Database = {
           updated_at: string | null
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           cover_emoji?: string | null
           created_at?: string | null
@@ -2616,6 +7552,7 @@ export type Database = {
           source: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string | null
           category_id: string
@@ -2665,6 +7602,7 @@ export type Database = {
           timing_score: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempt_number?: number
           created_at?: string | null
@@ -2719,6 +7657,7 @@ export type Database = {
           user_id: string
           worst_sentence_score: number | null
         }
+        ComputedFields: never
         Insert: {
           avg_energy_score?: number | null
           avg_overall_score?: number | null
@@ -2784,6 +7723,7 @@ export type Database = {
           note: string | null
           pos: string | null
         }
+        ComputedFields: never
         Insert: {
           base: string
           form: string
@@ -2818,6 +7758,7 @@ export type Database = {
           verdict: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           chapter_idx?: number | null
           composite_at: number
@@ -2858,6 +7799,774 @@ export type Database = {
         }
         Relationships: []
       }
+      factory_dcp_admission: {
+        Row: {
+          admitted_by: string
+          artifact_revision: string
+          body: NonNullable<Json>
+          body_hash: string
+          created_at: string
+          dcp_item_id: string
+          id: string
+          order_hash: string
+          order_revision: number
+          product_order_id: string
+          request_key: string
+          review_kind: string
+          review_model: string
+          review_sha256: string
+          role: string
+          source_content_sha256: string
+          source_id: string
+          task_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admitted_by: string
+          artifact_revision: string
+          body: NonNullable<Json>
+          body_hash: string
+          created_at?: string
+          dcp_item_id: string
+          id?: string
+          order_hash: string
+          order_revision: number
+          product_order_id: string
+          request_key: string
+          review_kind: string
+          review_model: string
+          review_sha256: string
+          role: string
+          source_content_sha256: string
+          source_id: string
+          task_id: string
+        }
+        Update: {
+          admitted_by?: string
+          artifact_revision?: string
+          body?: NonNullable<Json>
+          body_hash?: string
+          created_at?: string
+          dcp_item_id?: string
+          id?: string
+          order_hash?: string
+          order_revision?: number
+          product_order_id?: string
+          request_key?: string
+          review_kind?: string
+          review_model?: string
+          review_sha256?: string
+          role?: string
+          source_content_sha256?: string
+          source_id?: string
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "factory_dcp_admission_dcp_item_id_fkey"
+            columns: ["dcp_item_id"]
+            isOneToOne: true
+            referencedRelation: "csat_dcp_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "factory_dcp_admission_product_order_id_order_revision_orde_fkey"
+            columns: ["product_order_id", "order_revision", "order_hash"]
+            isOneToOne: false
+            referencedRelation: "factory_product_order"
+            referencedColumns: [
+              "product_order_id",
+              "order_revision",
+              "order_hash",
+            ]
+          },
+        ]
+      }
+      factory_dcp_attempt: {
+        Row: {
+          answer: NonNullable<Json>
+          answer_hash: string
+          artifact_revision: string
+          csat_attempt_id: string
+          dcp_item_id: string
+          delivery_id: string
+          evidence: boolean
+          grader: string
+          id: string
+          is_correct: boolean
+          mutation_id: string
+          non_evidence_reason: string
+          received_at: string
+          result: NonNullable<Json>
+          role: string
+          task_id: string
+          user_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer: NonNullable<Json>
+          answer_hash: string
+          artifact_revision: string
+          csat_attempt_id: string
+          dcp_item_id: string
+          delivery_id: string
+          evidence?: boolean
+          grader: string
+          id?: string
+          is_correct: boolean
+          mutation_id: string
+          non_evidence_reason?: string
+          received_at?: string
+          result: NonNullable<Json>
+          role: string
+          task_id: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          answer?: NonNullable<Json>
+          answer_hash?: string
+          artifact_revision?: string
+          csat_attempt_id?: string
+          dcp_item_id?: string
+          delivery_id?: string
+          evidence?: boolean
+          grader?: string
+          id?: string
+          is_correct?: boolean
+          mutation_id?: string
+          non_evidence_reason?: string
+          received_at?: string
+          result?: NonNullable<Json>
+          role?: string
+          task_id?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "factory_dcp_attempt_csat_attempt_id_fkey"
+            columns: ["csat_attempt_id"]
+            isOneToOne: false
+            referencedRelation: "csat_item_attempts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "factory_dcp_attempt_dcp_item_id_fkey"
+            columns: ["dcp_item_id"]
+            isOneToOne: false
+            referencedRelation: "factory_dcp_admission"
+            referencedColumns: ["dcp_item_id"]
+          },
+          {
+            foreignKeyName: "factory_dcp_attempt_delivery_id_fkey"
+            columns: ["delivery_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_content_delivery"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      factory_dcp_qualification: {
+        Row: {
+          args_hash: string
+          artifact_revision: string
+          created_at: string
+          dcp_item_id: string
+          qualification_id: string
+          recorded_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          args_hash: string
+          artifact_revision: string
+          created_at?: string
+          dcp_item_id: string
+          qualification_id: string
+          recorded_by: string
+        }
+        Update: {
+          args_hash?: string
+          artifact_revision?: string
+          created_at?: string
+          dcp_item_id?: string
+          qualification_id?: string
+          recorded_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "factory_dcp_qualification_dcp_item_id_fkey"
+            columns: ["dcp_item_id"]
+            isOneToOne: true
+            referencedRelation: "factory_dcp_admission"
+            referencedColumns: ["dcp_item_id"]
+          },
+          {
+            foreignKeyName: "factory_dcp_qualification_qualification_id_fkey"
+            columns: ["qualification_id"]
+            isOneToOne: true
+            referencedRelation: "content_qualification"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      factory_lineage_request: {
+        Row: {
+          action: string
+          actor: string
+          body: NonNullable<Json>
+          created_at: string
+          request_key: string
+          result: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor: string
+          body: NonNullable<Json>
+          created_at?: string
+          request_key: string
+          result: string
+        }
+        Update: {
+          action?: string
+          actor?: string
+          body?: NonNullable<Json>
+          created_at?: string
+          request_key?: string
+          result?: string
+        }
+        Relationships: []
+      }
+      factory_order: {
+        Row: {
+          created_at: string
+          event_seq: number
+          id: string
+          line_id: string
+          order_seq: number
+          parent_order_id: string | null
+          production_run_id: string | null
+          quantity: number
+          reason: string
+          request_key: string
+          role: string
+          state: string
+          task_id: string
+          user_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_seq?: number
+          id?: string
+          line_id: string
+          order_seq: number
+          parent_order_id?: string | null
+          production_run_id?: string | null
+          quantity: number
+          reason: string
+          request_key: string
+          role: string
+          state?: string
+          task_id: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          event_seq?: number
+          id?: string
+          line_id?: string
+          order_seq?: number
+          parent_order_id?: string | null
+          production_run_id?: string | null
+          quantity?: number
+          reason?: string
+          request_key?: string
+          role?: string
+          state?: string
+          task_id?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "factory_order_line_id_user_id_workspace_id_role_task_id_fkey"
+            columns: ["line_id", "user_id", "workspace_id", "role", "task_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_content_demand_line"
+            referencedColumns: [
+              "id",
+              "user_id",
+              "workspace_id",
+              "role",
+              "task_id",
+            ]
+          },
+          {
+            foreignKeyName: "factory_order_parent_order_id_fkey"
+            columns: ["parent_order_id"]
+            isOneToOne: false
+            referencedRelation: "factory_order"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      factory_order_event: {
+        Row: {
+          actor: string | null
+          created_at: string
+          from_state: string | null
+          id: number
+          order_id: string
+          production_run_id: string | null
+          qualification_id: string | null
+          reason: string | null
+          request_key: string
+          seq: number
+          to_state: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor?: string | null
+          created_at?: string
+          from_state?: string | null
+          id?: number
+          order_id: string
+          production_run_id?: string | null
+          qualification_id?: string | null
+          reason?: string | null
+          request_key: string
+          seq: number
+          to_state: string
+        }
+        Update: {
+          actor?: string | null
+          created_at?: string
+          from_state?: string | null
+          id?: number
+          order_id?: string
+          production_run_id?: string | null
+          qualification_id?: string | null
+          reason?: string | null
+          request_key?: string
+          seq?: number
+          to_state?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "factory_order_event_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "factory_order"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "factory_order_event_qualification_id_fkey"
+            columns: ["qualification_id"]
+            isOneToOne: false
+            referencedRelation: "content_qualification"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      factory_order_product_link: {
+        Row: {
+          created_at: string
+          demand_signature: string
+          id: string
+          linked_by: string
+          order_hash: string
+          order_id: string
+          order_revision: number
+          product_order_id: string
+          quantity: number
+          reason: string
+          request_key: string
+          snapshot: NonNullable<Json>
+          snapshot_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          demand_signature: string
+          id?: string
+          linked_by: string
+          order_hash: string
+          order_id: string
+          order_revision: number
+          product_order_id: string
+          quantity: number
+          reason: string
+          request_key: string
+          snapshot: NonNullable<Json>
+          snapshot_hash: string
+        }
+        Update: {
+          created_at?: string
+          demand_signature?: string
+          id?: string
+          linked_by?: string
+          order_hash?: string
+          order_id?: string
+          order_revision?: number
+          product_order_id?: string
+          quantity?: number
+          reason?: string
+          request_key?: string
+          snapshot?: NonNullable<Json>
+          snapshot_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "factory_order_product_link_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "factory_order"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "factory_order_product_link_product_order_id_order_revision_fkey"
+            columns: ["product_order_id", "order_revision", "order_hash"]
+            isOneToOne: false
+            referencedRelation: "factory_product_order"
+            referencedColumns: [
+              "product_order_id",
+              "order_revision",
+              "order_hash",
+            ]
+          },
+        ]
+      }
+      factory_product_order: {
+        Row: {
+          canonical_order: string
+          created_at: string
+          order_hash: string
+          order_revision: number
+          product_order_id: string
+          quantity: number
+          reason: string
+          registered_by: string
+          request_key: string
+          spec: NonNullable<Json>
+          spec_hash: string
+          unit: string
+          validator: string
+        }
+        ComputedFields: never
+        Insert: {
+          canonical_order: string
+          created_at?: string
+          order_hash: string
+          order_revision: number
+          product_order_id: string
+          quantity: number
+          reason: string
+          registered_by: string
+          request_key: string
+          spec: NonNullable<Json>
+          spec_hash: string
+          unit?: string
+          validator?: string
+        }
+        Update: {
+          canonical_order?: string
+          created_at?: string
+          order_hash?: string
+          order_revision?: number
+          product_order_id?: string
+          quantity?: number
+          reason?: string
+          registered_by?: string
+          request_key?: string
+          spec?: NonNullable<Json>
+          spec_hash?: string
+          unit?: string
+          validator?: string
+        }
+        Relationships: []
+      }
+      factory_product_order_withdrawal: {
+        Row: {
+          created_at: string
+          id: string
+          order_hash: string
+          order_revision: number
+          product_order_id: string
+          reason: string
+          request_key: string
+          withdrawn_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          order_hash: string
+          order_revision: number
+          product_order_id: string
+          reason: string
+          request_key: string
+          withdrawn_by: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_hash?: string
+          order_revision?: number
+          product_order_id?: string
+          reason?: string
+          request_key?: string
+          withdrawn_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "factory_product_order_withdra_product_order_id_order_revis_fkey"
+            columns: ["product_order_id", "order_revision", "order_hash"]
+            isOneToOne: false
+            referencedRelation: "factory_product_order"
+            referencedColumns: [
+              "product_order_id",
+              "order_revision",
+              "order_hash",
+            ]
+          },
+        ]
+      }
+      fit_trial_chains: {
+        Row: {
+          created_at: string
+          expires_at: string
+          frozen_reason: string | null
+          head_hash: string | null
+          id: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          frozen_reason?: string | null
+          head_hash?: string | null
+          id?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          frozen_reason?: string | null
+          head_hash?: string | null
+          id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      fit_trial_claims: {
+        Row: {
+          anon_token_hash: string
+          chain_id: string
+          consent_scope: string
+          consent_version: string
+          consented_at: string
+          id: string
+          linked_count: number
+          pending_hash: string
+          record_id: string | null
+          user_id: string
+          withdrawn_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          anon_token_hash: string
+          chain_id: string
+          consent_scope: string
+          consent_version: string
+          consented_at?: string
+          id?: string
+          linked_count: number
+          pending_hash: string
+          record_id?: string | null
+          user_id: string
+          withdrawn_at?: string | null
+        }
+        Update: {
+          anon_token_hash?: string
+          chain_id?: string
+          consent_scope?: string
+          consent_version?: string
+          consented_at?: string
+          id?: string
+          linked_count?: number
+          pending_hash?: string
+          record_id?: string | null
+          user_id?: string
+          withdrawn_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fit_trial_claims_chain_id_fkey"
+            columns: ["chain_id"]
+            isOneToOne: true
+            referencedRelation: "fit_trial_chains"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fit_trial_claims_pending_hash_fkey"
+            columns: ["pending_hash"]
+            isOneToOne: true
+            referencedRelation: "fit_trial_pending"
+            referencedColumns: ["handle_hash"]
+          },
+          {
+            foreignKeyName: "fit_trial_claims_record_id_fkey"
+            columns: ["record_id"]
+            isOneToOne: false
+            referencedRelation: "fit_trial_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fit_trial_pending: {
+        Row: {
+          chain_id: string
+          claim_id: string | null
+          consumed_at: string | null
+          created_at: string
+          declined_at: string | null
+          expires_at: string
+          from_head: string
+          handle_hash: string
+          replaced_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chain_id: string
+          claim_id?: string | null
+          consumed_at?: string | null
+          created_at?: string
+          declined_at?: string | null
+          expires_at?: string
+          from_head: string
+          handle_hash: string
+          replaced_at?: string | null
+          user_id: string
+        }
+        Update: {
+          chain_id?: string
+          claim_id?: string | null
+          consumed_at?: string | null
+          created_at?: string
+          declined_at?: string | null
+          expires_at?: string
+          from_head?: string
+          handle_hash?: string
+          replaced_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fit_trial_pending_chain_id_fkey"
+            columns: ["chain_id"]
+            isOneToOne: false
+            referencedRelation: "fit_trial_chains"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fit_trial_records: {
+        Row: {
+          assistance: string
+          chain_id: string
+          choice: number
+          correct: boolean
+          first_at: string
+          goal_selected: boolean | null
+          id: string
+          item_id: string
+          last_at: string
+          response_count: number
+          source_hash: string
+          user_id: string | null
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          assistance?: string
+          chain_id: string
+          choice: number
+          correct: boolean
+          first_at?: string
+          goal_selected?: boolean | null
+          id?: string
+          item_id: string
+          last_at?: string
+          response_count?: number
+          source_hash: string
+          user_id?: string | null
+          version?: number
+        }
+        Update: {
+          assistance?: string
+          chain_id?: string
+          choice?: number
+          correct?: boolean
+          first_at?: string
+          goal_selected?: boolean | null
+          id?: string
+          item_id?: string
+          last_at?: string
+          response_count?: number
+          source_hash?: string
+          user_id?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fit_trial_records_chain_id_fkey"
+            columns: ["chain_id"]
+            isOneToOne: true
+            referencedRelation: "fit_trial_chains"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fit_trial_tokens: {
+        Row: {
+          chain_id: string
+          issued_at: string
+          token_hash: string
+          used_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          chain_id: string
+          issued_at?: string
+          token_hash: string
+          used_at?: string | null
+        }
+        Update: {
+          chain_id?: string
+          issued_at?: string
+          token_hash?: string
+          used_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fit_trial_tokens_chain_id_fkey"
+            columns: ["chain_id"]
+            isOneToOne: false
+            referencedRelation: "fit_trial_chains"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       frequency_data_sources: {
         Row: {
           citation: string
@@ -2867,6 +8576,7 @@ export type Database = {
           source_key: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           citation: string
           created_at?: string | null
@@ -2887,28 +8597,1035 @@ export type Database = {
       }
       funnel_events: {
         Row: {
+          client_event_id: string | null
           event: string
           id: number
-          meta: Json
+          meta: NonNullable<Json>
           occurred_at: string
           surface: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
+          client_event_id?: string | null
           event: string
           id?: never
-          meta?: Json
+          meta?: NonNullable<Json>
           occurred_at?: string
           surface?: string | null
           user_id?: string | null
         }
         Update: {
+          client_event_id?: string | null
           event?: string
           id?: never
-          meta?: Json
+          meta?: NonNullable<Json>
           occurred_at?: string
           surface?: string | null
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      guardian_links: {
+        Row: {
+          child_user_id: string
+          confirmed_at: string | null
+          created_at: string
+          guardian_user_id: string
+          id: string
+          relation: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          child_user_id: string
+          confirmed_at?: string | null
+          created_at?: string
+          guardian_user_id: string
+          id?: string
+          relation: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          child_user_id?: string
+          confirmed_at?: string | null
+          created_at?: string
+          guardian_user_id?: string
+          id?: string
+          relation?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      knowledge_applications: {
+        Row: {
+          audience: NonNullable<Json>
+          created_at: string
+          created_by: string
+          exclusions: NonNullable<Json>
+          id: string
+          item_id: string
+          release_approved_at: string | null
+          release_approved_by: string | null
+          release_note: string | null
+          released_at: string | null
+          status: string
+          status_reason: string | null
+          surface: string
+          surface_ref: string
+          updated_at: string
+          updated_by: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          audience?: NonNullable<Json>
+          created_at?: string
+          created_by: string
+          exclusions?: NonNullable<Json>
+          id?: string
+          item_id: string
+          release_approved_at?: string | null
+          release_approved_by?: string | null
+          release_note?: string | null
+          released_at?: string | null
+          status?: string
+          status_reason?: string | null
+          surface: string
+          surface_ref: string
+          updated_at?: string
+          updated_by: string
+          version?: number
+        }
+        Update: {
+          audience?: NonNullable<Json>
+          created_at?: string
+          created_by?: string
+          exclusions?: NonNullable<Json>
+          id?: string
+          item_id?: string
+          release_approved_at?: string | null
+          release_approved_by?: string | null
+          release_note?: string | null
+          released_at?: string | null
+          status?: string
+          status_reason?: string | null
+          surface?: string
+          surface_ref?: string
+          updated_at?: string
+          updated_by?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "knowledge_applications_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      knowledge_csat_origin_host: {
+        Row: {
+          classified_at: string
+          evidence_index: number
+          evidence_kind: string | null
+          host: string
+          host_class: string
+          passage_sha256: string
+          rule: string
+          run_id: string | null
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          classified_at?: string
+          evidence_index: number
+          evidence_kind?: string | null
+          host: string
+          host_class: string
+          passage_sha256: string
+          rule: string
+          run_id?: string | null
+          url: string
+        }
+        Update: {
+          classified_at?: string
+          evidence_index?: number
+          evidence_kind?: string | null
+          host?: string
+          host_class?: string
+          passage_sha256?: string
+          rule?: string
+          run_id?: string | null
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "knowledge_csat_origin_host_passage_sha256_fkey"
+            columns: ["passage_sha256"]
+            isOneToOne: false
+            referencedRelation: "knowledge_csat_origins"
+            referencedColumns: ["passage_sha256"]
+          },
+        ]
+      }
+      knowledge_csat_origins: {
+        Row: {
+          audience_level: string | null
+          audit_ref: string
+          audited_at: string
+          evidence: NonNullable<Json>
+          exam_id: string
+          field: string | null
+          grade: string | null
+          item_ids: string[]
+          kind_judged_at: string | null
+          kind_run_id: string | null
+          note: string | null
+          oa_status: string | null
+          passage_sha256: string
+          representative_item_id: string
+          source_authors: string[]
+          source_kind: string | null
+          source_part: string | null
+          source_publisher: string | null
+          source_title: string | null
+          source_year: number | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience_level?: string | null
+          audit_ref: string
+          audited_at: string
+          evidence?: NonNullable<Json>
+          exam_id: string
+          field?: string | null
+          grade?: never
+          item_ids: string[]
+          kind_judged_at?: string | null
+          kind_run_id?: string | null
+          note?: string | null
+          oa_status?: string | null
+          passage_sha256: string
+          representative_item_id: string
+          source_authors?: string[]
+          source_kind?: string | null
+          source_part?: string | null
+          source_publisher?: string | null
+          source_title?: string | null
+          source_year?: number | null
+          status: string
+        }
+        Update: {
+          audience_level?: string | null
+          audit_ref?: string
+          audited_at?: string
+          evidence?: NonNullable<Json>
+          exam_id?: string
+          field?: string | null
+          grade?: never
+          item_ids?: string[]
+          kind_judged_at?: string | null
+          kind_run_id?: string | null
+          note?: string | null
+          oa_status?: string | null
+          passage_sha256?: string
+          representative_item_id?: string
+          source_authors?: string[]
+          source_kind?: string | null
+          source_part?: string | null
+          source_publisher?: string | null
+          source_title?: string | null
+          source_year?: number | null
+          status?: string
+        }
+        Relationships: []
+      }
+      knowledge_evidence: {
+        Row: {
+          applicability: string
+          applicability_note: string | null
+          attribution: string
+          created_at: string
+          created_by: string
+          csat_passage_sha256: string | null
+          evidence_level: string
+          external_title: string | null
+          external_url: string | null
+          grade: string
+          id: string
+          item_id: string
+          locator: string | null
+          note: string | null
+          research_source_id: string | null
+          source_batch_id: string | null
+          source_id: string | null
+          source_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          applicability?: string
+          applicability_note?: string | null
+          attribution: string
+          created_at?: string
+          created_by: string
+          csat_passage_sha256?: string | null
+          evidence_level?: string
+          external_title?: string | null
+          external_url?: string | null
+          grade: string
+          id?: string
+          item_id: string
+          locator?: string | null
+          note?: string | null
+          research_source_id?: string | null
+          source_batch_id?: string | null
+          source_id?: string | null
+          source_type: string
+        }
+        Update: {
+          applicability?: string
+          applicability_note?: string | null
+          attribution?: string
+          created_at?: string
+          created_by?: string
+          csat_passage_sha256?: string | null
+          evidence_level?: string
+          external_title?: string | null
+          external_url?: string | null
+          grade?: string
+          id?: string
+          item_id?: string
+          locator?: string | null
+          note?: string | null
+          research_source_id?: string | null
+          source_batch_id?: string | null
+          source_id?: string | null
+          source_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "knowledge_evidence_csat_passage_sha256_fkey"
+            columns: ["csat_passage_sha256"]
+            isOneToOne: false
+            referencedRelation: "knowledge_csat_origins"
+            referencedColumns: ["passage_sha256"]
+          },
+          {
+            foreignKeyName: "knowledge_evidence_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "knowledge_evidence_research_source_id_fkey"
+            columns: ["research_source_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_research_sources"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "knowledge_evidence_source_batch_id_source_id_fkey"
+            columns: ["source_batch_id", "source_id"]
+            isOneToOne: false
+            referencedRelation: "methodology_sources"
+            referencedColumns: ["batch_id", "id"]
+          },
+        ]
+      }
+      knowledge_gaps: {
+        Row: {
+          affected_count: number | null
+          cause: string
+          closed_at: string | null
+          created_at: string
+          id: string
+          layer: string | null
+          next_action: string
+          question: string
+          skill_ids: string[]
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          affected_count?: number | null
+          cause: string
+          closed_at?: string | null
+          created_at?: string
+          id?: string
+          layer?: string | null
+          next_action: string
+          question: string
+          skill_ids?: string[]
+          status?: string
+        }
+        Update: {
+          affected_count?: number | null
+          cause?: string
+          closed_at?: string | null
+          created_at?: string
+          id?: string
+          layer?: string | null
+          next_action?: string
+          question?: string
+          skill_ids?: string[]
+          status?: string
+        }
+        Relationships: []
+      }
+      knowledge_inquiries: {
+        Row: {
+          conclusion_item_id: string | null
+          created_at: string
+          created_by: string
+          id: string
+          question: string
+          skill_ids: string[]
+          slug: string
+          status: string
+          uncertainty: string | null
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          conclusion_item_id?: string | null
+          created_at?: string
+          created_by: string
+          id?: string
+          question: string
+          skill_ids?: string[]
+          slug: string
+          status?: string
+          uncertainty?: string | null
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          conclusion_item_id?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          question?: string
+          skill_ids?: string[]
+          slug?: string
+          status?: string
+          uncertainty?: string | null
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "knowledge_inquiries_conclusion_item_id_fkey"
+            columns: ["conclusion_item_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      knowledge_inquiry_links: {
+        Row: {
+          created_at: string
+          created_by: string
+          evidence_id: string | null
+          id: string
+          inquiry_id: string
+          item_id: string | null
+          note: string | null
+          role: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          evidence_id?: string | null
+          id?: string
+          inquiry_id: string
+          item_id?: string | null
+          note?: string | null
+          role: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          evidence_id?: string | null
+          id?: string
+          inquiry_id?: string
+          item_id?: string | null
+          note?: string | null
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "knowledge_inquiry_links_evidence_id_fkey"
+            columns: ["evidence_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_evidence"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "knowledge_inquiry_links_inquiry_id_fkey"
+            columns: ["inquiry_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_inquiries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "knowledge_inquiry_links_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      knowledge_items: {
+        Row: {
+          condition_ids: string[]
+          created_at: string
+          created_by: string
+          efficacy: string
+          evidence_version: number
+          id: string
+          kind: string | null
+          layer: string
+          product_modules: string[]
+          skill_ids: string[]
+          slug: string
+          statement: string
+          status: string
+          status_reason: string | null
+          title: string
+          updated_at: string
+          updated_by: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          condition_ids?: string[]
+          created_at?: string
+          created_by: string
+          efficacy?: string
+          evidence_version?: number
+          id?: string
+          kind?: string | null
+          layer: string
+          product_modules?: string[]
+          skill_ids?: string[]
+          slug: string
+          statement: string
+          status?: string
+          status_reason?: string | null
+          title: string
+          updated_at?: string
+          updated_by: string
+          version?: number
+        }
+        Update: {
+          condition_ids?: string[]
+          created_at?: string
+          created_by?: string
+          efficacy?: string
+          evidence_version?: number
+          id?: string
+          kind?: string | null
+          layer?: string
+          product_modules?: string[]
+          skill_ids?: string[]
+          slug?: string
+          statement?: string
+          status?: string
+          status_reason?: string | null
+          title?: string
+          updated_at?: string
+          updated_by?: string
+          version?: number
+        }
+        Relationships: []
+      }
+      knowledge_links: {
+        Row: {
+          created_at: string
+          created_by: string
+          from_id: string
+          id: string
+          kind: string
+          reason: string
+          to_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          from_id: string
+          id?: string
+          kind: string
+          reason: string
+          to_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          from_id?: string
+          id?: string
+          kind?: string
+          reason?: string
+          to_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "knowledge_links_from_id_fkey"
+            columns: ["from_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "knowledge_links_to_id_fkey"
+            columns: ["to_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      knowledge_research_sources: {
+        Row: {
+          citation: string
+          created_at: string
+          created_by: string
+          design: string
+          doi: string | null
+          id: string
+          l2_context: boolean | null
+          note: string | null
+          population: string | null
+          url: string | null
+          year: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          citation: string
+          created_at?: string
+          created_by: string
+          design: string
+          doi?: string | null
+          id?: string
+          l2_context?: boolean | null
+          note?: string | null
+          population?: string | null
+          url?: string | null
+          year?: number | null
+        }
+        Update: {
+          citation?: string
+          created_at?: string
+          created_by?: string
+          design?: string
+          doi?: string | null
+          id?: string
+          l2_context?: boolean | null
+          note?: string | null
+          population?: string | null
+          url?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      knowledge_reviews: {
+        Row: {
+          at: string
+          from_status: string | null
+          id: number
+          item_id: string
+          reason: string | null
+          reviewer: string
+          to_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          at?: string
+          from_status?: string | null
+          id?: never
+          item_id: string
+          reason?: string | null
+          reviewer: string
+          to_status: string
+        }
+        Update: {
+          at?: string
+          from_status?: string | null
+          id?: never
+          item_id?: string
+          reason?: string | null
+          reviewer?: string
+          to_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "knowledge_reviews_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      knowledge_trials: {
+        Row: {
+          analyzed_at: string | null
+          application_id: string
+          created_at: string
+          created_by: string
+          design: NonNullable<Json>
+          id: string
+          result: string | null
+          result_summary: string | null
+          review_required_at: string | null
+          review_required_reason: string | null
+          sample_signature: string | null
+          status: string
+          synthetic: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          analyzed_at?: string | null
+          application_id: string
+          created_at?: string
+          created_by: string
+          design: NonNullable<Json>
+          id?: string
+          result?: string | null
+          result_summary?: string | null
+          review_required_at?: string | null
+          review_required_reason?: string | null
+          sample_signature?: string | null
+          status?: string
+          synthetic?: boolean
+        }
+        Update: {
+          analyzed_at?: string | null
+          application_id?: string
+          created_at?: string
+          created_by?: string
+          design?: NonNullable<Json>
+          id?: string
+          result?: string | null
+          result_summary?: string | null
+          review_required_at?: string | null
+          review_required_reason?: string | null
+          sample_signature?: string | null
+          status?: string
+          synthetic?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "knowledge_trials_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learner_workspace: {
+        Row: {
+          canon_version: string
+          created_at: string
+          id: string
+          status: string
+          template_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          canon_version: string
+          created_at?: string
+          id?: string
+          status?: string
+          template_id: string
+          user_id: string
+        }
+        Update: {
+          canon_version?: string
+          created_at?: string
+          id?: string
+          status?: string
+          template_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      learner_workspace_plan: {
+        Row: {
+          as_of: string
+          canon_version: string
+          client_key: string
+          created_at: string
+          goal_version_id: number | null
+          id: number
+          note: string | null
+          plan: NonNullable<Json>
+          plan_version: number
+          reason: string
+          restored_from: number | null
+          user_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          as_of: string
+          canon_version: string
+          client_key: string
+          created_at?: string
+          goal_version_id?: number | null
+          id?: never
+          note?: string | null
+          plan: NonNullable<Json>
+          plan_version: number
+          reason: string
+          restored_from?: number | null
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          as_of?: string
+          canon_version?: string
+          client_key?: string
+          created_at?: string
+          goal_version_id?: number | null
+          id?: never
+          note?: string | null
+          plan?: NonNullable<Json>
+          plan_version?: number
+          reason?: string
+          restored_from?: number | null
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learner_workspace_plan_goal_version_id_fkey"
+            columns: ["goal_version_id"]
+            isOneToOne: false
+            referencedRelation: "csat_map_goal_version"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learner_workspace_plan_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "learner_workspace"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_decisions: {
+        Row: {
+          action: string
+          applicability: NonNullable<Json>
+          application_id: string | null
+          application_version: number | null
+          created_at: string
+          evidence_ids: string[]
+          find_task_id: string
+          fingerprint: string
+          focus: string | null
+          id: number
+          method_id: string | null
+          method_version: number | null
+          observation: NonNullable<Json>
+          policy_version: string
+          principle_id: string | null
+          principle_version: number | null
+          reason: string
+          step_key: string
+          synthetic: boolean
+          task_id: string | null
+          task_version: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          applicability?: NonNullable<Json>
+          application_id?: string | null
+          application_version?: number | null
+          created_at?: string
+          evidence_ids?: string[]
+          find_task_id: string
+          fingerprint: string
+          focus?: string | null
+          id?: number
+          method_id?: string | null
+          method_version?: number | null
+          observation: NonNullable<Json>
+          policy_version: string
+          principle_id?: string | null
+          principle_version?: number | null
+          reason: string
+          step_key: string
+          synthetic?: boolean
+          task_id?: string | null
+          task_version?: number | null
+          user_id: string
+        }
+        Update: {
+          action?: string
+          applicability?: NonNullable<Json>
+          application_id?: string | null
+          application_version?: number | null
+          created_at?: string
+          evidence_ids?: string[]
+          find_task_id?: string
+          fingerprint?: string
+          focus?: string | null
+          id?: number
+          method_id?: string | null
+          method_version?: number | null
+          observation?: NonNullable<Json>
+          policy_version?: string
+          principle_id?: string | null
+          principle_version?: number | null
+          reason?: string
+          step_key?: string
+          synthetic?: boolean
+          task_id?: string | null
+          task_version?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_decisions_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_decisions_method_id_fkey"
+            columns: ["method_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_decisions_principle_id_fkey"
+            columns: ["principle_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_decisions_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_exposure_tracking: {
+        Row: {
+          id: number
+          started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          started_at?: string
+        }
+        Update: {
+          id?: number
+          started_at?: string
+        }
+        Relationships: []
+      }
+      learning_exposures: {
+        Row: {
+          analysis_version: number | null
+          client_exposure_id: string
+          clock_suspect: boolean
+          cue_id: string | null
+          id: number
+          item_ref: string
+          kind: string
+          lecture_digest: string | null
+          lecture_version: number | null
+          occurred_at: string
+          received_at: string
+          source: string
+          synthetic: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          analysis_version?: number | null
+          client_exposure_id: string
+          clock_suspect?: boolean
+          cue_id?: string | null
+          id?: never
+          item_ref: string
+          kind: string
+          lecture_digest?: string | null
+          lecture_version?: number | null
+          occurred_at: string
+          received_at?: string
+          source: string
+          synthetic?: boolean
+          user_id: string
+        }
+        Update: {
+          analysis_version?: number | null
+          client_exposure_id?: string
+          clock_suspect?: boolean
+          cue_id?: string | null
+          id?: never
+          item_ref?: string
+          kind?: string
+          lecture_digest?: string | null
+          lecture_version?: number | null
+          occurred_at?: string
+          received_at?: string
+          source?: string
+          synthetic?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
+      learning_mutations: {
+        Row: {
+          applied_at: string
+          client_mutation_id: string
+          kind: string
+          payload: NonNullable<Json>
+          target: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          applied_at?: string
+          client_mutation_id: string
+          kind: string
+          payload: NonNullable<Json>
+          target: string
+          user_id: string
+        }
+        Update: {
+          applied_at?: string
+          client_mutation_id?: string
+          kind?: string
+          payload?: NonNullable<Json>
+          target?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -2926,6 +9643,7 @@ export type Database = {
           user_id: string
           vocabulary_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attempted_at?: string | null
           id?: string
@@ -2962,6 +9680,300 @@ export type Database = {
           },
         ]
       }
+      learning_records_dedupe_backup_20261113: {
+        Row: {
+          attempted_at: string | null
+          id: string | null
+          is_correct: boolean | null
+          metadata: Json | null
+          module: Database["public"]["Enums"]["module_id"] | null
+          rating: number | null
+          response_time_ms: number | null
+          retrievability_before: number | null
+          stability_delta: number | null
+          user_id: string | null
+          vocabulary_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempted_at?: string | null
+          id?: string | null
+          is_correct?: boolean | null
+          metadata?: Json | null
+          module?: Database["public"]["Enums"]["module_id"] | null
+          rating?: number | null
+          response_time_ms?: number | null
+          retrievability_before?: number | null
+          stability_delta?: number | null
+          user_id?: string | null
+          vocabulary_id?: string | null
+        }
+        Update: {
+          attempted_at?: string | null
+          id?: string | null
+          is_correct?: boolean | null
+          metadata?: Json | null
+          module?: Database["public"]["Enums"]["module_id"] | null
+          rating?: number | null
+          response_time_ms?: number | null
+          retrievability_before?: number | null
+          stability_delta?: number | null
+          user_id?: string | null
+          vocabulary_id?: string | null
+        }
+        Relationships: []
+      }
+      learning_sessions: {
+        Row: {
+          activity: string
+          application_id: string | null
+          client_kind: string
+          client_session_id: string
+          created_at: string
+          deleted_at: string | null
+          explanation_server_at: string | null
+          explanation_viewed_at: string | null
+          finished_at: string | null
+          help_clock_suspect: boolean
+          help_level: string | null
+          help_received_at: string | null
+          help_server_at: string | null
+          id: string
+          item_ref: string
+          last_active_at: string
+          phase: string
+          revealed_at: string | null
+          review_at: string | null
+          stage: string
+          started_at: string
+          step: number
+          steps: number
+          synthetic: boolean
+          task_key: string | null
+          trial_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          activity: string
+          application_id?: string | null
+          client_kind?: string
+          client_session_id: string
+          created_at?: string
+          deleted_at?: string | null
+          explanation_server_at?: string | null
+          explanation_viewed_at?: string | null
+          finished_at?: string | null
+          help_clock_suspect?: boolean
+          help_level?: string | null
+          help_received_at?: string | null
+          help_server_at?: string | null
+          id?: string
+          item_ref: string
+          last_active_at: string
+          phase?: string
+          revealed_at?: string | null
+          review_at?: string | null
+          stage?: string
+          started_at: string
+          step?: number
+          steps?: number
+          synthetic?: boolean
+          task_key?: string | null
+          trial_id?: string | null
+          user_id: string
+        }
+        Update: {
+          activity?: string
+          application_id?: string | null
+          client_kind?: string
+          client_session_id?: string
+          created_at?: string
+          deleted_at?: string | null
+          explanation_server_at?: string | null
+          explanation_viewed_at?: string | null
+          finished_at?: string | null
+          help_clock_suspect?: boolean
+          help_level?: string | null
+          help_received_at?: string | null
+          help_server_at?: string | null
+          id?: string
+          item_ref?: string
+          last_active_at?: string
+          phase?: string
+          revealed_at?: string | null
+          review_at?: string | null
+          stage?: string
+          started_at?: string
+          step?: number
+          steps?: number
+          synthetic?: boolean
+          task_key?: string | null
+          trial_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_sessions_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_sessions_trial_id_fkey"
+            columns: ["trial_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_trials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      learning_task_attempts: {
+        Row: {
+          activity: string | null
+          answered_at: string
+          application_id: string | null
+          client_mutation_id: string | null
+          content_hash: string | null
+          exposure_order_at: string | null
+          help_level: string | null
+          id: number
+          is_correct: boolean | null
+          item_ref: string | null
+          phase: string
+          received_at: string | null
+          response: NonNullable<Json>
+          sec: number | null
+          session_id: string | null
+          synthetic: boolean
+          task_key: string
+          trial_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          activity?: string | null
+          answered_at?: string
+          application_id?: string | null
+          client_mutation_id?: string | null
+          content_hash?: string | null
+          exposure_order_at?: string | null
+          help_level?: string | null
+          id?: never
+          is_correct?: boolean | null
+          item_ref?: string | null
+          phase: string
+          received_at?: string | null
+          response?: NonNullable<Json>
+          sec?: number | null
+          session_id?: string | null
+          synthetic?: boolean
+          task_key: string
+          trial_id?: string | null
+          user_id: string
+        }
+        Update: {
+          activity?: string | null
+          answered_at?: string
+          application_id?: string | null
+          client_mutation_id?: string | null
+          content_hash?: string | null
+          exposure_order_at?: string | null
+          help_level?: string | null
+          id?: never
+          is_correct?: boolean | null
+          item_ref?: string | null
+          phase?: string
+          received_at?: string | null
+          response?: NonNullable<Json>
+          sec?: number | null
+          session_id?: string | null
+          synthetic?: boolean
+          task_key?: string
+          trial_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_task_attempts_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_task_attempts_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "learning_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "learning_task_attempts_trial_id_fkey"
+            columns: ["trial_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_trials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      level_events: {
+        Row: {
+          created_at: string
+          evidence: NonNullable<Json>
+          from_level: number | null
+          id: string
+          kind: string
+          snapshot_id: string | null
+          to_level: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          evidence?: NonNullable<Json>
+          from_level?: number | null
+          id?: string
+          kind: string
+          snapshot_id?: string | null
+          to_level?: number | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          evidence?: NonNullable<Json>
+          from_level?: number | null
+          id?: string
+          kind?: string
+          snapshot_id?: string | null
+          to_level?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "level_events_from_level_fkey"
+            columns: ["from_level"]
+            isOneToOne: false
+            referencedRelation: "vocaflow_levels"
+            referencedColumns: ["level"]
+          },
+          {
+            foreignKeyName: "level_events_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "user_level_snapshots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "level_events_to_level_fkey"
+            columns: ["to_level"]
+            isOneToOne: false
+            referencedRelation: "vocaflow_levels"
+            referencedColumns: ["level"]
+          },
+        ]
+      }
       lexicon_clean: {
         Row: {
           frequency_rank: number | null
@@ -2976,6 +9988,7 @@ export type Database = {
           updated_at: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           frequency_rank?: number | null
           gloss_en?: string | null
@@ -3019,6 +10032,7 @@ export type Database = {
           year_from: number | null
           year_to: number | null
         }
+        ComputedFields: never
         Insert: {
           appears_every_year?: boolean | null
           computed_at?: string | null
@@ -3071,6 +10085,7 @@ export type Database = {
           metadata: Json | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string | null
           lexicon_id: string
@@ -3113,6 +10128,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           created_at?: string | null
@@ -3193,6 +10209,7 @@ export type Database = {
           library_article_id: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           base_learning_value?: number
           context_pos?: string | null
@@ -3235,6 +10252,7 @@ export type Database = {
           category_tags: string[] | null
           cefr_confidence: number | null
           cefr_level: string | null
+          comfortable_from_v: number | null
           compose_batch_id: string | null
           composed_spec: Json | null
           content: string
@@ -3250,11 +10268,13 @@ export type Database = {
           feed_label: string | null
           id: string
           language: string
+          lexical_coverage: Json | null
           lexical_noise: number | null
           license: string
           license_class: string | null
           llm_cost_usd: number | null
           published_at: string | null
+          readable_from_v: number | null
           reading_minutes: number | null
           register: string | null
           source: string
@@ -3269,7 +10289,9 @@ export type Database = {
           vrl_calculated_at: string | null
           vrl_components: Json | null
           word_count: number | null
+          csat_source_input_fingerprint: string | null
         }
+        ComputedFields: "csat_source_input_fingerprint"
         Insert: {
           adapted_from_id?: string | null
           article_v_level?: number | null
@@ -3278,6 +10300,7 @@ export type Database = {
           category_tags?: string[] | null
           cefr_confidence?: number | null
           cefr_level?: string | null
+          comfortable_from_v?: number | null
           compose_batch_id?: string | null
           composed_spec?: Json | null
           content: string
@@ -3293,11 +10316,13 @@ export type Database = {
           feed_label?: string | null
           id?: string
           language?: string
+          lexical_coverage?: Json | null
           lexical_noise?: number | null
           license: string
           license_class?: string | null
           llm_cost_usd?: number | null
           published_at?: string | null
+          readable_from_v?: number | null
           reading_minutes?: number | null
           register?: string | null
           source: string
@@ -3321,6 +10346,7 @@ export type Database = {
           category_tags?: string[] | null
           cefr_confidence?: number | null
           cefr_level?: string | null
+          comfortable_from_v?: number | null
           compose_batch_id?: string | null
           composed_spec?: Json | null
           content?: string
@@ -3336,11 +10362,13 @@ export type Database = {
           feed_label?: string | null
           id?: string
           language?: string
+          lexical_coverage?: Json | null
           lexical_noise?: number | null
           license?: string
           license_class?: string | null
           llm_cost_usd?: number | null
           published_at?: string | null
+          readable_from_v?: number | null
           reading_minutes?: number | null
           register?: string | null
           source?: string
@@ -3398,6 +10426,7 @@ export type Database = {
           resolved_word: string | null
           word: string
         }
+        ComputedFields: never
         Insert: {
           base_learning_value?: number
           chapter_idx: number
@@ -3464,6 +10493,7 @@ export type Database = {
           cefrj_confidence: number | null
           cefrj_level: string | null
           chapter_count: number | null
+          comfortable_from_v: number | null
           copyright_safe_in_kr: boolean
           cover_from: string | null
           cover_image_url: string | null
@@ -3486,6 +10516,7 @@ export type Database = {
           original_publish_year: number | null
           published_at: string | null
           readability_computed_at: string | null
+          readable_from_v: number | null
           reading_minutes: number | null
           recommended_order: number | null
           search_vector: unknown
@@ -3503,6 +10534,7 @@ export type Database = {
           vrl_components: Json | null
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           audio_url?: string | null
           author?: string | null
@@ -3511,12 +10543,13 @@ export type Database = {
           book_v_level?: number | null
           book_vrl_score?: number | null
           category_tags?: string[] | null
-          cefr_band?: string | null
+          cefr_band?: never
           cefr_confidence?: number | null
           cefr_level?: string | null
           cefrj_confidence?: number | null
           cefrj_level?: string | null
           chapter_count?: number | null
+          comfortable_from_v?: number | null
           copyright_safe_in_kr?: boolean
           cover_from?: string | null
           cover_image_url?: string | null
@@ -3528,7 +10561,7 @@ export type Database = {
           flesch_reading_ease?: number | null
           id?: string
           illustrations?: Json | null
-          is_picture_book?: boolean | null
+          is_picture_book?: never
           language?: string
           lexical_coverage?: Json | null
           lexile_measure?: number | null
@@ -3539,6 +10572,7 @@ export type Database = {
           original_publish_year?: number | null
           published_at?: string | null
           readability_computed_at?: string | null
+          readable_from_v?: number | null
           reading_minutes?: number | null
           recommended_order?: number | null
           search_vector?: unknown
@@ -3564,12 +10598,13 @@ export type Database = {
           book_v_level?: number | null
           book_vrl_score?: number | null
           category_tags?: string[] | null
-          cefr_band?: string | null
+          cefr_band?: never
           cefr_confidence?: number | null
           cefr_level?: string | null
           cefrj_confidence?: number | null
           cefrj_level?: string | null
           chapter_count?: number | null
+          comfortable_from_v?: number | null
           copyright_safe_in_kr?: boolean
           cover_from?: string | null
           cover_image_url?: string | null
@@ -3581,7 +10616,7 @@ export type Database = {
           flesch_reading_ease?: number | null
           id?: string
           illustrations?: Json | null
-          is_picture_book?: boolean | null
+          is_picture_book?: never
           language?: string
           lexical_coverage?: Json | null
           lexile_measure?: number | null
@@ -3592,6 +10627,7 @@ export type Database = {
           original_publish_year?: number | null
           published_at?: string | null
           readability_computed_at?: string | null
+          readable_from_v?: number | null
           reading_minutes?: number | null
           recommended_order?: number | null
           search_vector?: unknown
@@ -3619,7 +10655,7 @@ export type Database = {
           created_at: string
           id: string
           library_book_id: string
-          options: Json
+          options: NonNullable<Json>
           q_order: number
           question: string
           question_ko: string | null
@@ -3628,6 +10664,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           book_v_level?: number | null
           chapter_idx: number
@@ -3635,7 +10672,7 @@ export type Database = {
           created_at?: string
           id?: string
           library_book_id: string
-          options: Json
+          options: NonNullable<Json>
           q_order: number
           question: string
           question_ko?: string | null
@@ -3651,7 +10688,7 @@ export type Database = {
           created_at?: string
           id?: string
           library_book_id?: string
-          options?: Json
+          options?: NonNullable<Json>
           q_order?: number
           question?: string
           question_ko?: string | null
@@ -3686,6 +10723,7 @@ export type Database = {
           source_href: string | null
           word_count: number
         }
+        ComputedFields: never
         Insert: {
           cefr_level?: string | null
           chapter_idx: number
@@ -3761,6 +10799,7 @@ export type Database = {
           title: string
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           author_birth_year?: number | null
@@ -3768,7 +10807,7 @@ export type Database = {
           cover_url?: string | null
           curation_meta?: Json | null
           curation_status?: string
-          dedup_key?: string | null
+          dedup_key?: never
           description?: string | null
           enriched_at?: string | null
           est_v_level?: number | null
@@ -3795,7 +10834,7 @@ export type Database = {
           cover_url?: string | null
           curation_meta?: Json | null
           curation_status?: string
-          dedup_key?: string | null
+          dedup_key?: never
           description?: string | null
           enriched_at?: string | null
           est_v_level?: number | null
@@ -3851,6 +10890,7 @@ export type Database = {
           source: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           api_endpoint?: string | null
           catalog_size?: number | null
@@ -3912,6 +10952,7 @@ export type Database = {
           schema_version: number
           verified_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -3949,6 +10990,7 @@ export type Database = {
           verificationSourceIds: string[]
           verifiedAt: string
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           expertIds: string[]
@@ -3989,6 +11031,7 @@ export type Database = {
           ordinal: number
           text: string
         }
+        ComputedFields: never
         Insert: {
           attribution: string
           batch_id: string
@@ -4030,18 +11073,19 @@ export type Database = {
           claimId: string
           expertIds: string[]
           id: string
-          locator: Json
+          locator: NonNullable<Json>
           note: string
           sourceId: string
           sourceRevision: string
           stance: string
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           claimId: string
           expertIds: string[]
           id: string
-          locator: Json
+          locator: NonNullable<Json>
           note: string
           sourceId: string
           sourceRevision: string
@@ -4052,7 +11096,7 @@ export type Database = {
           claimId?: string
           expertIds?: string[]
           id?: string
-          locator?: Json
+          locator?: NonNullable<Json>
           note?: string
           sourceId?: string
           sourceRevision?: string
@@ -4093,6 +11137,7 @@ export type Database = {
           specialties: string[]
           verifiedAt: string
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           id: string
@@ -4131,6 +11176,7 @@ export type Database = {
           question: string
           taxonomyIds: string[]
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           id: string
@@ -4167,6 +11213,7 @@ export type Database = {
           statement: string
           taxonomyIds: string[]
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           efficacy: string
@@ -4210,6 +11257,7 @@ export type Database = {
           review: string
           toId: string
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           evidenceIds: string[]
@@ -4275,6 +11323,7 @@ export type Database = {
           url: string
           verifiedAt: string
         }
+        ComputedFields: never
         Insert: {
           access: string
           batch_id: string
@@ -4340,6 +11389,7 @@ export type Database = {
           label: string
           parentId: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           dimension: string
@@ -4381,6 +11431,7 @@ export type Database = {
           released_reason: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string | null
@@ -4435,6 +11486,7 @@ export type Database = {
           updated_at: string
           v_level: number | null
         }
+        ComputedFields: never
         Insert: {
           acquire_pages?: number | null
           attempts?: number
@@ -4534,6 +11586,7 @@ export type Database = {
           learner_note: string | null
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           blurb?: string | null
           created_at?: string
@@ -4554,7 +11607,7 @@ export type Database = {
       }
       pd_comic_panels: {
         Row: {
-          bubbles: Json
+          bubbles: NonNullable<Json>
           created_at: string
           id: string
           image_url: string
@@ -4566,8 +11619,9 @@ export type Database = {
           target_vocab: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          bubbles?: Json
+          bubbles?: NonNullable<Json>
           created_at?: string
           id?: string
           image_url: string
@@ -4580,7 +11634,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          bubbles?: Json
+          bubbles?: NonNullable<Json>
           created_at?: string
           id?: string
           image_url?: string
@@ -4613,6 +11667,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           blurb?: string | null
           cover_url?: string | null
@@ -4659,6 +11714,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           context_snippet?: string | null
@@ -4714,6 +11770,7 @@ export type Database = {
           form: string
           occurrences: number | null
         }
+        ComputedFields: never
         Insert: {
           book_count?: number | null
           created_at?: string
@@ -4737,6 +11794,7 @@ export type Database = {
           drift: number | null
           failed_reason: string | null
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           checked_at?: string
@@ -4761,15 +11819,16 @@ export type Database = {
       }
       quality_metrics: {
         Row: {
-          dims: Json
+          dims: NonNullable<Json>
           id: number
           measured_at: string
           metric: string
           stage: string
           value: number
         }
+        ComputedFields: never
         Insert: {
-          dims?: Json
+          dims?: NonNullable<Json>
           id?: never
           measured_at?: string
           metric: string
@@ -4777,7 +11836,7 @@ export type Database = {
           value: number
         }
         Update: {
-          dims?: Json
+          dims?: NonNullable<Json>
           id?: never
           measured_at?: string
           metric?: string
@@ -4792,7 +11851,7 @@ export type Database = {
           created_at: string | null
           id: string
           item_role: string | null
-          options: Json
+          options: NonNullable<Json>
           question: string
           question_ko: string | null
           source_sentence_idx: number | null
@@ -4801,12 +11860,13 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           correct_index: number
           created_at?: string | null
           id?: string
           item_role?: string | null
-          options: Json
+          options: NonNullable<Json>
           question: string
           question_ko?: string | null
           source_sentence_idx?: number | null
@@ -4820,7 +11880,7 @@ export type Database = {
           created_at?: string | null
           id?: string
           item_role?: string | null
-          options?: Json
+          options?: NonNullable<Json>
           question?: string
           question_ko?: string | null
           source_sentence_idx?: number | null
@@ -4859,6 +11919,7 @@ export type Database = {
           user_id: string
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           comprehension_ok?: boolean | null
           created_at?: string
@@ -4885,6 +11946,524 @@ export type Database = {
         }
         Relationships: []
       }
+      reading_goal_revision: {
+        Row: {
+          action: string
+          goal_id: string
+          id: number
+          lifecycle: string
+          previous_revision: number | null
+          recorded_at: string
+          request_key: string
+          revision: number
+          template_id: string
+          template_version: number
+          user_id: string
+          reading_goal_revision_json: Json | null
+        }
+        ComputedFields: "reading_goal_revision_json"
+        Insert: {
+          action: string
+          goal_id: string
+          id?: never
+          lifecycle: string
+          previous_revision?: number | null
+          recorded_at?: string
+          request_key: string
+          revision: number
+          template_id: string
+          template_version: number
+          user_id: string
+        }
+        Update: {
+          action?: string
+          goal_id?: string
+          id?: never
+          lifecycle?: string
+          previous_revision?: number | null
+          recorded_at?: string
+          request_key?: string
+          revision?: number
+          template_id?: string
+          template_version?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      reading_product_order_revision: {
+        Row: {
+          order_hash: string
+          order_id: string
+          order_revision: number
+          registered_at: string
+          registered_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          order_hash: string
+          order_id: string
+          order_revision: number
+          registered_at?: string
+          registered_by: string
+        }
+        Update: {
+          order_hash?: string
+          order_id?: string
+          order_revision?: number
+          registered_at?: string
+          registered_by?: string
+        }
+        Relationships: []
+      }
+      reading_production_agent_review: {
+        Row: {
+          approved_at: string
+          group_id: string
+          producer_agent: string
+          receipt: NonNullable<Json>
+          receipt_hash: string
+          reviewer_id: string
+          snapshot_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string
+          group_id: string
+          producer_agent: string
+          receipt: NonNullable<Json>
+          receipt_hash: string
+          reviewer_id: string
+          snapshot_id: string
+        }
+        Update: {
+          approved_at?: string
+          group_id?: string
+          producer_agent?: string
+          receipt?: NonNullable<Json>
+          receipt_hash?: string
+          reviewer_id?: string
+          snapshot_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reading_production_agent_review_reviewer_id_fkey"
+            columns: ["reviewer_id"]
+            isOneToOne: false
+            referencedRelation: "reading_production_agent_reviewer"
+            referencedColumns: ["reviewer_id"]
+          },
+        ]
+      }
+      reading_production_agent_reviewer: {
+        Row: {
+          active: boolean
+          agent: string
+          public_key: string
+          registered_at: string
+          registered_by: string
+          reviewer_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          agent: string
+          public_key: string
+          registered_at?: string
+          registered_by: string
+          reviewer_id?: string
+        }
+        Update: {
+          active?: boolean
+          agent?: string
+          public_key?: string
+          registered_at?: string
+          registered_by?: string
+          reviewer_id?: string
+        }
+        Relationships: []
+      }
+      reading_production_artifact: {
+        Row: {
+          html: string
+          output_hash: string
+          published_at: string
+          snapshot_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          html: string
+          output_hash: string
+          published_at?: string
+          snapshot_id: string
+        }
+        Update: {
+          html?: string
+          output_hash?: string
+          published_at?: string
+          snapshot_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reading_production_artifact_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: true
+            referencedRelation: "reading_production_snapshot"
+            referencedColumns: ["snapshot_id"]
+          },
+        ]
+      }
+      reading_production_group: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          approved_evidence_hash: string | null
+          approved_output_hash: string | null
+          approved_snapshot_id: string | null
+          evidence_document: NonNullable<Json>
+          group_document: NonNullable<Json>
+          group_id: string
+          group_revision: number
+          produced_by_agent: string | null
+          registered_at: string
+          registered_by: string
+          sections: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          approved_evidence_hash?: string | null
+          approved_output_hash?: string | null
+          approved_snapshot_id?: string | null
+          evidence_document: NonNullable<Json>
+          group_document: NonNullable<Json>
+          group_id: string
+          group_revision: number
+          produced_by_agent?: string | null
+          registered_at?: string
+          registered_by: string
+          sections: NonNullable<Json>
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          approved_evidence_hash?: string | null
+          approved_output_hash?: string | null
+          approved_snapshot_id?: string | null
+          evidence_document?: NonNullable<Json>
+          group_document?: NonNullable<Json>
+          group_id?: string
+          group_revision?: number
+          produced_by_agent?: string | null
+          registered_at?: string
+          registered_by?: string
+          sections?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      reading_production_snapshot: {
+        Row: {
+          captured_at: string
+          evidence: NonNullable<Json>
+          evidence_hash: string
+          expires_at: string
+          finalized_at: string | null
+          group_id: string
+          group_revision: number
+          output_hash: string | null
+          snapshot_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          captured_at?: string
+          evidence: NonNullable<Json>
+          evidence_hash: string
+          expires_at: string
+          finalized_at?: string | null
+          group_id: string
+          group_revision: number
+          output_hash?: string | null
+          snapshot_id?: string
+        }
+        Update: {
+          captured_at?: string
+          evidence?: NonNullable<Json>
+          evidence_hash?: string
+          expires_at?: string
+          finalized_at?: string | null
+          group_id?: string
+          group_revision?: number
+          output_hash?: string | null
+          snapshot_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reading_production_snapshot_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "reading_production_group"
+            referencedColumns: ["group_id"]
+          },
+        ]
+      }
+      reading_production_volume: {
+        Row: {
+          orders: NonNullable<Json>
+          registered_at: string
+          registered_by: string
+          sections: NonNullable<Json>
+          volume_hash: string
+          volume_id: string
+          volume_revision: number
+        }
+        ComputedFields: never
+        Insert: {
+          orders: NonNullable<Json>
+          registered_at?: string
+          registered_by: string
+          sections: NonNullable<Json>
+          volume_hash: string
+          volume_id: string
+          volume_revision: number
+        }
+        Update: {
+          orders?: NonNullable<Json>
+          registered_at?: string
+          registered_by?: string
+          sections?: NonNullable<Json>
+          volume_hash?: string
+          volume_id?: string
+          volume_revision?: number
+        }
+        Relationships: []
+      }
+      reading_promotion_approval: {
+        Row: {
+          approved_at: string
+          approved_by: string
+          article_id: string
+          benchmark_snapshot_hash: string
+          certificate_hash: string
+          consumed_at: string | null
+          eligibility_hash: string
+          evidence_hash: string
+          expires_at: string
+          order_hash: string
+          order_id: string
+          order_revision: number
+          rationale: string
+          request_hash: string
+          request_id: string
+          request_payload: NonNullable<Json>
+          trust_policy_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string
+          approved_by: string
+          article_id: string
+          benchmark_snapshot_hash: string
+          certificate_hash: string
+          consumed_at?: string | null
+          eligibility_hash: string
+          evidence_hash: string
+          expires_at?: string
+          order_hash: string
+          order_id: string
+          order_revision: number
+          rationale: string
+          request_hash: string
+          request_id: string
+          request_payload: NonNullable<Json>
+          trust_policy_hash: string
+        }
+        Update: {
+          approved_at?: string
+          approved_by?: string
+          article_id?: string
+          benchmark_snapshot_hash?: string
+          certificate_hash?: string
+          consumed_at?: string | null
+          eligibility_hash?: string
+          evidence_hash?: string
+          expires_at?: string
+          order_hash?: string
+          order_id?: string
+          order_revision?: number
+          rationale?: string
+          request_hash?: string
+          request_id?: string
+          request_payload?: NonNullable<Json>
+          trust_policy_hash?: string
+        }
+        Relationships: []
+      }
+      reading_promotion_audit: {
+        Row: {
+          article_id: string
+          benchmark_snapshot_hash: string
+          benchmark_version: string
+          certificate_hash: string
+          eligibility_hash: string
+          evidence_hash: string
+          order_hash: string
+          order_id: string
+          order_revision: number
+          promoted_at: string
+          request_hash: string
+          request_id: string
+          request_payload: NonNullable<Json>
+          requested_by: string
+          result_status: string
+          source_id: string
+          trust_policy_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id: string
+          benchmark_snapshot_hash: string
+          benchmark_version: string
+          certificate_hash: string
+          eligibility_hash: string
+          evidence_hash: string
+          order_hash: string
+          order_id: string
+          order_revision: number
+          promoted_at?: string
+          request_hash: string
+          request_id: string
+          request_payload: NonNullable<Json>
+          requested_by: string
+          result_status?: string
+          source_id: string
+          trust_policy_hash: string
+        }
+        Update: {
+          article_id?: string
+          benchmark_snapshot_hash?: string
+          benchmark_version?: string
+          certificate_hash?: string
+          eligibility_hash?: string
+          evidence_hash?: string
+          order_hash?: string
+          order_id?: string
+          order_revision?: number
+          promoted_at?: string
+          request_hash?: string
+          request_id?: string
+          request_payload?: NonNullable<Json>
+          requested_by?: string
+          result_status?: string
+          source_id?: string
+          trust_policy_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reading_promotion_audit_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "csat_source_operations"
+            referencedColumns: ["article_id"]
+          },
+          {
+            foreignKeyName: "reading_promotion_audit_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "library_articles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reading_promotion_audit_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "csat_source_operations"
+            referencedColumns: ["article_id"]
+          },
+          {
+            foreignKeyName: "reading_promotion_audit_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "library_articles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reading_promotion_authority: {
+        Row: {
+          benchmark_snapshot_hash: string
+          benchmark_version: string
+          generation: number
+          previous_benchmark_snapshot_hashes: string[]
+          previous_trust_policy_hashes: string[]
+          registered_at: string
+          registered_by: string
+          revoked_certificate_hashes: string[]
+          revoked_eligibility_hashes: string[]
+          singleton: boolean
+          trust_policy_hash: string
+          valid_until: string
+        }
+        ComputedFields: never
+        Insert: {
+          benchmark_snapshot_hash: string
+          benchmark_version: string
+          generation: number
+          previous_benchmark_snapshot_hashes?: string[]
+          previous_trust_policy_hashes?: string[]
+          registered_at?: string
+          registered_by: string
+          revoked_certificate_hashes?: string[]
+          revoked_eligibility_hashes?: string[]
+          singleton?: boolean
+          trust_policy_hash: string
+          valid_until: string
+        }
+        Update: {
+          benchmark_snapshot_hash?: string
+          benchmark_version?: string
+          generation?: number
+          previous_benchmark_snapshot_hashes?: string[]
+          previous_trust_policy_hashes?: string[]
+          registered_at?: string
+          registered_by?: string
+          revoked_certificate_hashes?: string[]
+          revoked_eligibility_hashes?: string[]
+          singleton?: boolean
+          trust_policy_hash?: string
+          valid_until?: string
+        }
+        Relationships: []
+      }
+      reading_promotion_permit: {
+        Row: {
+          article_id: string
+          created_at: string
+          request_id: string
+          transaction_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          article_id: string
+          created_at?: string
+          request_id: string
+          transaction_id: number
+        }
+        Update: {
+          article_id?: string
+          created_at?: string
+          request_id?: string
+          transaction_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reading_promotion_permit_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "reading_promotion_audit"
+            referencedColumns: ["request_id"]
+          },
+        ]
+      }
       reading_sessions: {
         Row: {
           completed_at: string | null
@@ -4899,6 +12478,7 @@ export type Database = {
           text_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -4960,6 +12540,7 @@ export type Database = {
           total_questions: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number | null
           content_chapter?: number | null
@@ -5036,7 +12617,7 @@ export type Database = {
           domain_levels_rule_v1: Json | null
           example_en: string | null
           example_ko: string | null
-          field_provenance: Json
+          field_provenance: NonNullable<Json>
           frequency_band: string | null
           frequency_rank: number | null
           frequency_sources: Json | null
@@ -5061,7 +12642,7 @@ export type Database = {
           register: string | null
           related_terms: string[] | null
           rhyme_key: string | null
-          senses: Json
+          senses: NonNullable<Json>
           skill_level: number | null
           skill_level_rule_v1: number | null
           skill_type: string | null
@@ -5073,11 +12654,13 @@ export type Database = {
           updated_at: string | null
           v_level: number | null
           v_level_rule_v1: number | null
+          variant_of: string | null
           verified: boolean | null
           vrl_calculated_at: string | null
           word: string
           word_register: string | null
         }
+        ComputedFields: never
         Insert: {
           antonyms?: string[] | null
           archived?: boolean
@@ -5102,7 +12685,7 @@ export type Database = {
           domain_levels_rule_v1?: Json | null
           example_en?: string | null
           example_ko?: string | null
-          field_provenance?: Json
+          field_provenance?: NonNullable<Json>
           frequency_band?: string | null
           frequency_rank?: number | null
           frequency_sources?: Json | null
@@ -5127,7 +12710,7 @@ export type Database = {
           register?: string | null
           related_terms?: string[] | null
           rhyme_key?: string | null
-          senses?: Json
+          senses?: NonNullable<Json>
           skill_level?: number | null
           skill_level_rule_v1?: number | null
           skill_type?: string | null
@@ -5139,6 +12722,7 @@ export type Database = {
           updated_at?: string | null
           v_level?: number | null
           v_level_rule_v1?: number | null
+          variant_of?: string | null
           verified?: boolean | null
           vrl_calculated_at?: string | null
           word: string
@@ -5168,7 +12752,7 @@ export type Database = {
           domain_levels_rule_v1?: Json | null
           example_en?: string | null
           example_ko?: string | null
-          field_provenance?: Json
+          field_provenance?: NonNullable<Json>
           frequency_band?: string | null
           frequency_rank?: number | null
           frequency_sources?: Json | null
@@ -5193,7 +12777,7 @@ export type Database = {
           register?: string | null
           related_terms?: string[] | null
           rhyme_key?: string | null
-          senses?: Json
+          senses?: NonNullable<Json>
           skill_level?: number | null
           skill_level_rule_v1?: number | null
           skill_type?: string | null
@@ -5205,6 +12789,7 @@ export type Database = {
           updated_at?: string | null
           v_level?: number | null
           v_level_rule_v1?: number | null
+          variant_of?: string | null
           verified?: boolean | null
           vrl_calculated_at?: string | null
           word?: string
@@ -5249,6 +12834,7 @@ export type Database = {
           version: number
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           additional_category_ids?: string[]
           auto_curated?: boolean
@@ -5359,6 +12945,7 @@ export type Database = {
           v_level: number | null
           word: string
         }
+        ComputedFields: never
         Insert: {
           antonyms?: string[] | null
           cefr_level?: string | null
@@ -5455,12 +13042,867 @@ export type Database = {
           },
         ]
       }
+      source_demand_plan: {
+        Row: {
+          books: number | null
+          demand_id: string
+          evidence: string | null
+          items_per_book: number | null
+          note: string | null
+          passages_per_book: number | null
+          status: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          books?: number | null
+          demand_id: string
+          evidence?: string | null
+          items_per_book?: number | null
+          note?: string | null
+          passages_per_book?: number | null
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          books?: number | null
+          demand_id?: string
+          evidence?: string | null
+          items_per_book?: number | null
+          note?: string | null
+          passages_per_book?: number | null
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      source_ledger: {
+        Row: {
+          article_id: string
+          chunk_id: string
+          content_sha256: string
+          created_at: string
+          decision: string
+          exclude_reason: string | null
+          id: string
+          judged_at: string
+          model: string | null
+          near_content_fingerprint: NonNullable<Json>
+          representative_article_id: string | null
+          result_sha256: string
+          rubric_version: string
+          run_id: string
+          sent_content_sha256: string
+          sent_mode: string
+          source_note: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id: string
+          chunk_id: string
+          content_sha256: string
+          created_at?: string
+          decision: string
+          exclude_reason?: string | null
+          id?: string
+          judged_at: string
+          model?: string | null
+          near_content_fingerprint: NonNullable<Json>
+          representative_article_id?: string | null
+          result_sha256: string
+          rubric_version: string
+          run_id: string
+          sent_content_sha256: string
+          sent_mode: string
+          source_note: string
+        }
+        Update: {
+          article_id?: string
+          chunk_id?: string
+          content_sha256?: string
+          created_at?: string
+          decision?: string
+          exclude_reason?: string | null
+          id?: string
+          judged_at?: string
+          model?: string | null
+          near_content_fingerprint?: NonNullable<Json>
+          representative_article_id?: string | null
+          result_sha256?: string
+          rubric_version?: string
+          run_id?: string
+          sent_content_sha256?: string
+          sent_mode?: string
+          source_note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_ledger_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "csat_source_operations"
+            referencedColumns: ["article_id"]
+          },
+          {
+            foreignKeyName: "source_ledger_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "library_articles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "source_ledger_representative_article_id_fkey"
+            columns: ["representative_article_id"]
+            isOneToOne: false
+            referencedRelation: "csat_source_operations"
+            referencedColumns: ["article_id"]
+          },
+          {
+            foreignKeyName: "source_ledger_representative_article_id_fkey"
+            columns: ["representative_article_id"]
+            isOneToOne: false
+            referencedRelation: "library_articles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      source_ledger_span: {
+        Row: {
+          adapt_notes_ko: string | null
+          benchmark_position: NonNullable<Json>
+          computed: NonNullable<Json>
+          confidence: string
+          deep: Json | null
+          domain: string
+          edit_need: string
+          factual_check: NonNullable<Json>
+          flags: string[]
+          genre: string
+          id: string
+          item_types: NonNullable<Json>
+          keywords_en: string[]
+          ledger_id: string
+          level: string
+          level_parts: NonNullable<Json>
+          mean_sentence_words: number
+          mean_v: number | null
+          memo_ko: string
+          minhash: number[]
+          p75_v: number | null
+          para_from: number
+          para_to: number
+          passage: boolean
+          quality: number
+          self_contained: string
+          sentence_count: number
+          sentence_from: string
+          sentence_ids: string[]
+          sentence_to: string
+          span_content_sha256: string
+          span_index: number
+          structure: string
+          textbook_use: string[]
+          thesis_en: string | null
+          thesis_ko: string | null
+          topic_ko: string
+          v6_plus_share: number | null
+          word_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          adapt_notes_ko?: string | null
+          benchmark_position: NonNullable<Json>
+          computed: NonNullable<Json>
+          confidence: string
+          deep?: Json | null
+          domain: string
+          edit_need: string
+          factual_check?: NonNullable<Json>
+          flags?: string[]
+          genre: string
+          id?: string
+          item_types: NonNullable<Json>
+          keywords_en: string[]
+          ledger_id: string
+          level: string
+          level_parts: NonNullable<Json>
+          mean_sentence_words: number
+          mean_v?: number | null
+          memo_ko: string
+          minhash: number[]
+          p75_v?: number | null
+          para_from: number
+          para_to: number
+          passage: boolean
+          quality: number
+          self_contained: string
+          sentence_count: number
+          sentence_from: string
+          sentence_ids: string[]
+          sentence_to: string
+          span_content_sha256: string
+          span_index: number
+          structure: string
+          textbook_use: string[]
+          thesis_en?: string | null
+          thesis_ko?: string | null
+          topic_ko: string
+          v6_plus_share?: number | null
+          word_count: number
+        }
+        Update: {
+          adapt_notes_ko?: string | null
+          benchmark_position?: NonNullable<Json>
+          computed?: NonNullable<Json>
+          confidence?: string
+          deep?: Json | null
+          domain?: string
+          edit_need?: string
+          factual_check?: NonNullable<Json>
+          flags?: string[]
+          genre?: string
+          id?: string
+          item_types?: NonNullable<Json>
+          keywords_en?: string[]
+          ledger_id?: string
+          level?: string
+          level_parts?: NonNullable<Json>
+          mean_sentence_words?: number
+          mean_v?: number | null
+          memo_ko?: string
+          minhash?: number[]
+          p75_v?: number | null
+          para_from?: number
+          para_to?: number
+          passage?: boolean
+          quality?: number
+          self_contained?: string
+          sentence_count?: number
+          sentence_from?: string
+          sentence_ids?: string[]
+          sentence_to?: string
+          span_content_sha256?: string
+          span_index?: number
+          structure?: string
+          textbook_use?: string[]
+          thesis_en?: string | null
+          thesis_ko?: string | null
+          topic_ko?: string
+          v6_plus_share?: number | null
+          word_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_ledger_span_ledger_id_fkey"
+            columns: ["ledger_id"]
+            isOneToOne: false
+            referencedRelation: "source_ledger"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      source_ledger_span_band: {
+        Row: {
+          as_type: string | null
+          band_distance: number | null
+          band_fit: string
+          below_est: string | null
+          created_at: string
+          exam_band: string
+          id: string
+          judge_detail: NonNullable<Json>
+          judge_model: string
+          judged_at: string
+          numeric_band: string | null
+          position: string | null
+          ruler_version: string
+          span_content_sha256: string
+          span_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          as_type?: string | null
+          band_distance?: number | null
+          band_fit: string
+          below_est?: string | null
+          created_at?: string
+          exam_band: string
+          id?: string
+          judge_detail: NonNullable<Json>
+          judge_model: string
+          judged_at: string
+          numeric_band?: string | null
+          position?: string | null
+          ruler_version: string
+          span_content_sha256: string
+          span_id: string
+        }
+        Update: {
+          as_type?: string | null
+          band_distance?: number | null
+          band_fit?: string
+          below_est?: string | null
+          created_at?: string
+          exam_band?: string
+          id?: string
+          judge_detail?: NonNullable<Json>
+          judge_model?: string
+          judged_at?: string
+          numeric_band?: string | null
+          position?: string | null
+          ruler_version?: string
+          span_content_sha256?: string
+          span_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_ledger_span_band_span_id_fkey"
+            columns: ["span_id"]
+            isOneToOne: false
+            referencedRelation: "source_ledger_span"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      source_lesson_reflection: {
+        Row: {
+          artifact_revision: string
+          attempt_id: string
+          body: NonNullable<Json>
+          body_hash: string
+          delivery_id: string
+          evidence: boolean
+          id: string
+          lesson_id: string
+          lesson_sha256: string
+          mutation_id: string
+          non_evidence_reason: string
+          order_id: string
+          received_at: string
+          result: NonNullable<Json>
+          source_content_sha256: string
+          source_id: string
+          step: string
+          user_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          artifact_revision: string
+          attempt_id: string
+          body: NonNullable<Json>
+          body_hash: string
+          delivery_id: string
+          evidence?: boolean
+          id?: string
+          lesson_id: string
+          lesson_sha256: string
+          mutation_id: string
+          non_evidence_reason?: string
+          order_id: string
+          received_at?: string
+          result: NonNullable<Json>
+          source_content_sha256: string
+          source_id: string
+          step: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          artifact_revision?: string
+          attempt_id?: string
+          body?: NonNullable<Json>
+          body_hash?: string
+          delivery_id?: string
+          evidence?: boolean
+          id?: string
+          lesson_id?: string
+          lesson_sha256?: string
+          mutation_id?: string
+          non_evidence_reason?: string
+          order_id?: string
+          received_at?: string
+          result?: NonNullable<Json>
+          source_content_sha256?: string
+          source_id?: string
+          step?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_lesson_reflection_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: false
+            referencedRelation: "factory_dcp_attempt"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "source_lesson_reflection_delivery_id_fkey"
+            columns: ["delivery_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_content_delivery"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      source_seed_card: {
+        Row: {
+          closeness: number
+          created_at: string
+          field: string | null
+          id: string
+          key_terms: string[]
+          mode: string | null
+          origin_ref: string
+          picked_by: string | null
+          register: string | null
+          rights_bundle: string
+          source_url: string | null
+          thesis_skeleton: NonNullable<Json>
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          closeness: number
+          created_at?: string
+          field?: string | null
+          id?: string
+          key_terms: string[]
+          mode?: string | null
+          origin_ref: string
+          picked_by?: string | null
+          register?: string | null
+          rights_bundle: string
+          source_url?: string | null
+          thesis_skeleton: NonNullable<Json>
+          topic: string
+        }
+        Update: {
+          closeness?: number
+          created_at?: string
+          field?: string | null
+          id?: string
+          key_terms?: string[]
+          mode?: string | null
+          origin_ref?: string
+          picked_by?: string | null
+          register?: string | null
+          rights_bundle?: string
+          source_url?: string | null
+          thesis_skeleton?: NonNullable<Json>
+          topic?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_seed_card_origin_ref_fkey"
+            columns: ["origin_ref"]
+            isOneToOne: false
+            referencedRelation: "source_seed_origin"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      source_seed_origin: {
+        Row: {
+          audience_level: string | null
+          authors: string[]
+          basis: string | null
+          closeness: number
+          closeness_tier: number | null
+          created_at: string
+          field: string | null
+          from_origin_id: string | null
+          id: string
+          picked_by: string | null
+          public_scope: string
+          publisher: string | null
+          rights_bundle: string
+          series: string | null
+          source_kind: string | null
+          source_url: string | null
+          title: string
+          year: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          audience_level?: string | null
+          authors?: string[]
+          basis?: string | null
+          closeness: number
+          closeness_tier?: number | null
+          created_at?: string
+          field?: string | null
+          from_origin_id?: string | null
+          id?: string
+          picked_by?: string | null
+          public_scope: string
+          publisher?: string | null
+          rights_bundle: string
+          series?: string | null
+          source_kind?: string | null
+          source_url?: string | null
+          title: string
+          year?: number | null
+        }
+        Update: {
+          audience_level?: string | null
+          authors?: string[]
+          basis?: string | null
+          closeness?: number
+          closeness_tier?: number | null
+          created_at?: string
+          field?: string | null
+          from_origin_id?: string | null
+          id?: string
+          picked_by?: string | null
+          public_scope?: string
+          publisher?: string | null
+          rights_bundle?: string
+          series?: string | null
+          source_kind?: string | null
+          source_url?: string | null
+          title?: string
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_seed_origin_from_origin_id_fkey"
+            columns: ["from_origin_id"]
+            isOneToOne: false
+            referencedRelation: "knowledge_csat_origins"
+            referencedColumns: ["passage_sha256"]
+          },
+        ]
+      }
+      source_slot_order: {
+        Row: {
+          band: string
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: string
+          note: string | null
+          progress: NonNullable<Json>
+          result: Json | null
+          source: string | null
+          status: string
+          stop_rule: NonNullable<Json>
+          target_count: number
+          type: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          band: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: string
+          note?: string | null
+          progress?: NonNullable<Json>
+          result?: Json | null
+          source?: string | null
+          status?: string
+          stop_rule?: NonNullable<Json>
+          target_count: number
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          band?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          note?: string | null
+          progress?: NonNullable<Json>
+          result?: Json | null
+          source?: string | null
+          status?: string
+          stop_rule?: NonNullable<Json>
+          target_count?: number
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      source_slot_order_result: {
+        Row: {
+          cost_note: string | null
+          elapsed: string | null
+          id: string
+          inserted: number
+          note: string | null
+          order_id: string
+          passed: number
+          recorded_at: string
+          recorded_by: string | null
+          reject_codes: NonNullable<Json>
+          round: number
+          route: string
+        }
+        ComputedFields: never
+        Insert: {
+          cost_note?: string | null
+          elapsed?: string | null
+          id?: string
+          inserted: number
+          note?: string | null
+          order_id: string
+          passed: number
+          recorded_at?: string
+          recorded_by?: string | null
+          reject_codes?: NonNullable<Json>
+          round?: number
+          route: string
+        }
+        Update: {
+          cost_note?: string | null
+          elapsed?: string | null
+          id?: string
+          inserted?: number
+          note?: string | null
+          order_id?: string
+          passed?: number
+          recorded_at?: string
+          recorded_by?: string | null
+          reject_codes?: NonNullable<Json>
+          round?: number
+          route?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_slot_order_result_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "source_slot_order"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      source_slot_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value: NonNullable<Json>
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      source_slot_spec: {
+        Row: {
+          audience_mix: Json | null
+          authored_only: boolean
+          band: string
+          basis: string
+          decade_mix: Json | null
+          demand_source: string
+          edit_rules_ref: string | null
+          genre_mix: Json | null
+          item_type: string
+          length_window: Json | null
+          source_kind_mix: Json | null
+          status: string
+          structure_req: string[]
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          audience_mix?: Json | null
+          authored_only?: boolean
+          band: string
+          basis: string
+          decade_mix?: Json | null
+          demand_source: string
+          edit_rules_ref?: string | null
+          genre_mix?: Json | null
+          item_type: string
+          length_window?: Json | null
+          source_kind_mix?: Json | null
+          status?: string
+          structure_req?: string[]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          audience_mix?: Json | null
+          authored_only?: boolean
+          band?: string
+          basis?: string
+          decade_mix?: Json | null
+          demand_source?: string
+          edit_rules_ref?: string | null
+          genre_mix?: Json | null
+          item_type?: string
+          length_window?: Json | null
+          source_kind_mix?: Json | null
+          status?: string
+          structure_req?: string[]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      source_span_fit: {
+        Row: {
+          anchor_en: string | null
+          created_at: string
+          fits: string
+          id: string
+          judged_at: string
+          reason_ko: string
+          rubric: string
+          run_id: string
+          span_content_sha256: string
+          span_id: string
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          anchor_en?: string | null
+          created_at?: string
+          fits: string
+          id?: string
+          judged_at?: string
+          reason_ko: string
+          rubric: string
+          run_id: string
+          span_content_sha256: string
+          span_id: string
+          type: string
+        }
+        Update: {
+          anchor_en?: string | null
+          created_at?: string
+          fits?: string
+          id?: string
+          judged_at?: string
+          reason_ko?: string
+          rubric?: string
+          run_id?: string
+          span_content_sha256?: string
+          span_id?: string
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_span_fit_span_id_fkey"
+            columns: ["span_id"]
+            isOneToOne: false
+            referencedRelation: "source_ledger_span"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      source_span_register: {
+        Row: {
+          judged_at: string
+          reason_ko: string
+          register: string
+          run_id: string
+          span_content_sha256: string
+          span_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          judged_at?: string
+          reason_ko: string
+          register: string
+          run_id: string
+          span_content_sha256: string
+          span_id: string
+        }
+        Update: {
+          judged_at?: string
+          reason_ko?: string
+          register?: string
+          run_id?: string
+          span_content_sha256?: string
+          span_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_span_register_span_id_fkey"
+            columns: ["span_id"]
+            isOneToOne: true
+            referencedRelation: "source_ledger_span"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      source_span_structure: {
+        Row: {
+          id: string
+          item_type: string
+          judged_at: string
+          met: string[]
+          missing: string[]
+          reason_ko: string
+          run_id: string
+          span_content_sha256: string
+          span_id: string
+          unsure: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          item_type: string
+          judged_at?: string
+          met?: string[]
+          missing?: string[]
+          reason_ko: string
+          run_id: string
+          span_content_sha256: string
+          span_id: string
+          unsure?: string[]
+        }
+        Update: {
+          id?: string
+          item_type?: string
+          judged_at?: string
+          met?: string[]
+          missing?: string[]
+          reason_ko?: string
+          run_id?: string
+          span_content_sha256?: string
+          span_id?: string
+          unsure?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_span_structure_span_id_fkey"
+            columns: ["span_id"]
+            isOneToOne: false
+            referencedRelation: "source_ledger_span"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       spelling_norm: {
         Row: {
           source: string | null
           standard: string
           variant: string
         }
+        ComputedFields: never
         Insert: {
           source?: string | null
           standard: string
@@ -5478,21 +13920,22 @@ export type Database = {
           created_at: string
           id: string
           name: string
-          sel: Json
+          sel: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           name: string
-          sel?: Json
+          sel?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           created_at?: string
           id?: string
           name?: string
-          sel?: Json
+          sel?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -5509,6 +13952,7 @@ export type Database = {
           user_id: string
           weekdays: number[]
         }
+        ComputedFields: never
         Insert: {
           chapters?: number[]
           created_at?: string
@@ -5533,6 +13977,46 @@ export type Database = {
         }
         Relationships: []
       }
+      supply_current_annotation: {
+        Row: {
+          annotation_hash: string
+          annotation_ref: string
+          artifact_ref: string
+          artifact_revision: string
+          task_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          annotation_hash: string
+          annotation_ref: string
+          artifact_ref: string
+          artifact_revision: string
+          task_id: string
+        }
+        Update: {
+          annotation_hash?: string
+          annotation_ref?: string
+          artifact_ref?: string
+          artifact_revision?: string
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "supply_current_annotation_artifact_ref_fkey"
+            columns: ["artifact_ref"]
+            isOneToOne: false
+            referencedRelation: "csat_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "supply_current_annotation_artifact_ref_fkey"
+            columns: ["artifact_ref"]
+            isOneToOne: false
+            referencedRelation: "csat_items_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sw_comments: {
         Row: {
           created_at: string | null
@@ -5540,6 +14024,7 @@ export type Database = {
           nick: string
           txt: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: never
@@ -5558,19 +14043,20 @@ export type Database = {
         Row: {
           nick: string
           pass_hash: string
-          save: Json
+          save: NonNullable<Json>
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           nick: string
           pass_hash: string
-          save?: Json
+          save?: NonNullable<Json>
           updated_at?: string | null
         }
         Update: {
           nick?: string
           pass_hash?: string
-          save?: Json
+          save?: NonNullable<Json>
           updated_at?: string | null
         }
         Relationships: []
@@ -5580,6 +14066,7 @@ export type Database = {
           id: boolean
           refreshed_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           refreshed_at?: string
@@ -5598,7 +14085,7 @@ export type Database = {
           auto_total: number
           band: number
           brand_fingerprint: string
-          colophon: Json
+          colophon: NonNullable<Json>
           distinct_volumes: number | null
           explained_batch: number
           explained_rule: number
@@ -5618,6 +14105,7 @@ export type Database = {
           units: number
           volume_title: string
         }
+        ComputedFields: never
         Insert: {
           articles_idle?: number | null
           articles_with_items?: number | null
@@ -5625,7 +14113,7 @@ export type Database = {
           auto_total: number
           band: number
           brand_fingerprint: string
-          colophon: Json
+          colophon: NonNullable<Json>
           distinct_volumes?: number | null
           explained_batch?: number
           explained_rule?: number
@@ -5652,7 +14140,7 @@ export type Database = {
           auto_total?: number
           band?: number
           brand_fingerprint?: string
-          colophon?: Json
+          colophon?: NonNullable<Json>
           distinct_volumes?: number | null
           explained_batch?: number
           explained_rule?: number
@@ -5704,6 +14192,7 @@ export type Database = {
           vrl_calculated_at: string | null
           vrl_components: Json | null
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           cefr_level?: string | null
@@ -5789,6 +14278,7 @@ export type Database = {
           unique_words: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           content_hash: string
           external_id: string
@@ -5846,6 +14336,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           claimed_at?: string | null
@@ -5900,6 +14391,7 @@ export type Database = {
           topic_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           created_at?: string
@@ -5949,6 +14441,7 @@ export type Database = {
           term_freq: number
           word: string
         }
+        ComputedFields: never
         Insert: {
           doc_freq?: number
           first_seen_at?: string
@@ -5982,6 +14475,37 @@ export type Database = {
           },
         ]
       }
+      user_consents: {
+        Row: {
+          granted_at: string
+          granted_by: string
+          id: string
+          item: string
+          revoked_at: string | null
+          user_id: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          granted_at?: string
+          granted_by: string
+          id?: string
+          item: string
+          revoked_at?: string | null
+          user_id: string
+          version: string
+        }
+        Update: {
+          granted_at?: string
+          granted_by?: string
+          id?: string
+          item?: string
+          revoked_at?: string | null
+          user_id?: string
+          version?: string
+        }
+        Relationships: []
+      }
       user_diagnostic_results: {
         Row: {
           confidence: number | null
@@ -5990,11 +14514,12 @@ export type Database = {
           estimated_track_levels: Json | null
           estimated_v_level: number | null
           id: string
-          responses: Json
+          responses: NonNullable<Json>
           taken_at: string | null
           test_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           estimated_domain_levels?: Json | null
@@ -6002,7 +14527,7 @@ export type Database = {
           estimated_track_levels?: Json | null
           estimated_v_level?: number | null
           id?: string
-          responses: Json
+          responses: NonNullable<Json>
           taken_at?: string | null
           test_id: string
           user_id: string
@@ -6014,7 +14539,7 @@ export type Database = {
           estimated_track_levels?: Json | null
           estimated_v_level?: number | null
           id?: string
-          responses?: Json
+          responses?: NonNullable<Json>
           taken_at?: string | null
           test_id?: string
           user_id?: string
@@ -6041,7 +14566,7 @@ export type Database = {
           previous_v_level: number | null
           segment: string | null
           skill_levels: Json | null
-          snapshot_meta: Json
+          snapshot_meta: NonNullable<Json>
           snapshot_type: string
           taken_at: string
           taken_reason: string
@@ -6050,13 +14575,14 @@ export type Database = {
           total_words_mastered: number | null
           total_words_seen: number | null
           track_levels: Json | null
-          trigger_details: Json
+          trigger_details: NonNullable<Json>
           triggered_by: string
           user_id: string
           v_level: number
           v_level_delta: number | null
-          v_level_meta: Json
+          v_level_meta: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           cefr_level?: string | null
           diagnostic_result_id?: string | null
@@ -6068,7 +14594,7 @@ export type Database = {
           previous_v_level?: number | null
           segment?: string | null
           skill_levels?: Json | null
-          snapshot_meta?: Json
+          snapshot_meta?: NonNullable<Json>
           snapshot_type: string
           taken_at?: string
           taken_reason: string
@@ -6077,12 +14603,12 @@ export type Database = {
           total_words_mastered?: number | null
           total_words_seen?: number | null
           track_levels?: Json | null
-          trigger_details?: Json
+          trigger_details?: NonNullable<Json>
           triggered_by: string
           user_id: string
           v_level: number
-          v_level_delta?: number | null
-          v_level_meta: Json
+          v_level_delta?: never
+          v_level_meta: NonNullable<Json>
         }
         Update: {
           cefr_level?: string | null
@@ -6095,7 +14621,7 @@ export type Database = {
           previous_v_level?: number | null
           segment?: string | null
           skill_levels?: Json | null
-          snapshot_meta?: Json
+          snapshot_meta?: NonNullable<Json>
           snapshot_type?: string
           taken_at?: string
           taken_reason?: string
@@ -6104,12 +14630,12 @@ export type Database = {
           total_words_mastered?: number | null
           total_words_seen?: number | null
           track_levels?: Json | null
-          trigger_details?: Json
+          trigger_details?: NonNullable<Json>
           triggered_by?: string
           user_id?: string
           v_level?: number
-          v_level_delta?: number | null
-          v_level_meta?: Json
+          v_level_delta?: never
+          v_level_meta?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -6144,7 +14670,9 @@ export type Database = {
       }
       user_profiles: {
         Row: {
+          audience_band: string | null
           avatar_url: string | null
+          birth_year: number | null
           cefr_level: string | null
           created_at: string | null
           current_domain_levels: Json | null
@@ -6164,7 +14692,9 @@ export type Database = {
           notify_email: boolean | null
           notify_push: boolean | null
           notify_streak_risk: boolean | null
+          purposes: string[] | null
           role: string
+          school_grade: string | null
           segment: string
           status: string
           target_track_levels: Json | null
@@ -6177,9 +14707,13 @@ export type Database = {
           tts_voice: string | null
           updated_at: string | null
           user_id: string
+          v_level_diagnosed_at: string | null
         }
+        ComputedFields: never
         Insert: {
+          audience_band?: string | null
           avatar_url?: string | null
+          birth_year?: number | null
           cefr_level?: string | null
           created_at?: string | null
           current_domain_levels?: Json | null
@@ -6199,7 +14733,9 @@ export type Database = {
           notify_email?: boolean | null
           notify_push?: boolean | null
           notify_streak_risk?: boolean | null
+          purposes?: string[] | null
           role?: string
+          school_grade?: string | null
           segment?: string
           status?: string
           target_track_levels?: Json | null
@@ -6212,9 +14748,12 @@ export type Database = {
           tts_voice?: string | null
           updated_at?: string | null
           user_id: string
+          v_level_diagnosed_at?: string | null
         }
         Update: {
+          audience_band?: string | null
           avatar_url?: string | null
+          birth_year?: number | null
           cefr_level?: string | null
           created_at?: string | null
           current_domain_levels?: Json | null
@@ -6234,7 +14773,9 @@ export type Database = {
           notify_email?: boolean | null
           notify_push?: boolean | null
           notify_streak_risk?: boolean | null
+          purposes?: string[] | null
           role?: string
+          school_grade?: string | null
           segment?: string
           status?: string
           target_track_levels?: Json | null
@@ -6247,6 +14788,7 @@ export type Database = {
           tts_voice?: string | null
           updated_at?: string | null
           user_id?: string
+          v_level_diagnosed_at?: string | null
         }
         Relationships: [
           {
@@ -6277,6 +14819,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           current_streak?: number | null
           fsrs_target_retention?: number | null
@@ -6308,6 +14851,7 @@ export type Database = {
           step: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           selected_at?: string
           series?: string
@@ -6330,6 +14874,7 @@ export type Database = {
           subscription_source: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           set_id: string
           source_book_id?: string | null
@@ -6361,6 +14906,46 @@ export type Database = {
           },
         ]
       }
+      video_domains: {
+        Row: {
+          allow_custom_target: boolean
+          created_at: string
+          default_formats: string[]
+          description: string
+          enabled: boolean
+          id: string
+          label: string
+          sort: number
+          target_kinds: string[]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          allow_custom_target?: boolean
+          created_at?: string
+          default_formats?: string[]
+          description?: string
+          enabled?: boolean
+          id: string
+          label: string
+          sort?: number
+          target_kinds?: string[]
+          updated_at?: string
+        }
+        Update: {
+          allow_custom_target?: boolean
+          created_at?: string
+          default_formats?: string[]
+          description?: string
+          enabled?: boolean
+          id?: string
+          label?: string
+          sort?: number
+          target_kinds?: string[]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       video_jobs: {
         Row: {
           bytes: number | null
@@ -6389,6 +14974,7 @@ export type Database = {
           voice_clips: number | null
           voiced_at: string | null
         }
+        ComputedFields: never
         Insert: {
           bytes?: number | null
           captions?: boolean | null
@@ -6445,6 +15031,223 @@ export type Database = {
         }
         Relationships: []
       }
+      video_request_evaluations: {
+        Row: {
+          id: string
+          measured_at: string
+          outcome: NonNullable<Json>
+          request_id: string
+          rev: number
+          spec: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          measured_at?: string
+          outcome?: NonNullable<Json>
+          request_id: string
+          rev: number
+          spec?: NonNullable<Json>
+        }
+        Update: {
+          id?: string
+          measured_at?: string
+          outcome?: NonNullable<Json>
+          request_id?: string
+          rev?: number
+          spec?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_request_evaluations_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "video_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_request_reviews: {
+        Row: {
+          comment: string
+          created_at: string
+          decision: string
+          id: string
+          request_id: string
+          rev: number
+          reviewer: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string
+          created_at?: string
+          decision: string
+          id?: string
+          request_id: string
+          rev: number
+          reviewer?: string | null
+        }
+        Update: {
+          comment?: string
+          created_at?: string
+          decision?: string
+          id?: string
+          request_id?: string
+          rev?: number
+          reviewer?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_request_reviews_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "video_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_request_revisions: {
+        Row: {
+          author: string
+          checks: NonNullable<Json>
+          created_at: string
+          design: NonNullable<Json>
+          id: string
+          plan: NonNullable<Json>
+          request_id: string
+          rev: number
+        }
+        ComputedFields: never
+        Insert: {
+          author?: string
+          checks?: NonNullable<Json>
+          created_at?: string
+          design: NonNullable<Json>
+          id?: string
+          plan: NonNullable<Json>
+          request_id: string
+          rev: number
+        }
+        Update: {
+          author?: string
+          checks?: NonNullable<Json>
+          created_at?: string
+          design?: NonNullable<Json>
+          id?: string
+          plan?: NonNullable<Json>
+          request_id?: string
+          rev?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_request_revisions_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "video_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_requests: {
+        Row: {
+          applied_at: string | null
+          audience: string
+          created_at: string
+          created_by: string | null
+          current_rev: number
+          domain_id: string
+          error: string | null
+          formats: string[]
+          id: string
+          memo: string
+          mode: string
+          phase: string
+          purpose: string
+          target_key: string
+          target_label: string
+          updated_at: string
+          video_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          applied_at?: string | null
+          audience: string
+          created_at?: string
+          created_by?: string | null
+          current_rev?: number
+          domain_id: string
+          error?: string | null
+          formats?: string[]
+          id?: string
+          memo?: string
+          mode?: string
+          phase?: string
+          purpose: string
+          target_key: string
+          target_label: string
+          updated_at?: string
+          video_id?: string | null
+        }
+        Update: {
+          applied_at?: string | null
+          audience?: string
+          created_at?: string
+          created_by?: string | null
+          current_rev?: number
+          domain_id?: string
+          error?: string | null
+          formats?: string[]
+          id?: string
+          memo?: string
+          mode?: string
+          phase?: string
+          purpose?: string
+          target_key?: string
+          target_label?: string
+          updated_at?: string
+          video_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_requests_domain_id_fkey"
+            columns: ["domain_id"]
+            isOneToOne: false
+            referencedRelation: "video_domains"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_retirements: {
+        Row: {
+          purged_at: string | null
+          reason: string
+          rerender_requested_at: string | null
+          restored_at: string | null
+          retired_at: string
+          retired_by: string | null
+          video_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          purged_at?: string | null
+          reason: string
+          rerender_requested_at?: string | null
+          restored_at?: string | null
+          retired_at?: string
+          retired_by?: string | null
+          video_id: string
+        }
+        Update: {
+          purged_at?: string | null
+          reason?: string
+          rerender_requested_at?: string | null
+          restored_at?: string | null
+          retired_at?: string
+          retired_by?: string | null
+          video_id?: string
+        }
+        Relationships: []
+      }
       vocab_collections: {
         Row: {
           id: number
@@ -6457,6 +15260,7 @@ export type Database = {
           title: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           id?: number
           notes?: string | null
@@ -6506,6 +15310,7 @@ export type Database = {
           note: string | null
           queue_id: number
         }
+        ComputedFields: never
         Insert: {
           decided_at?: string | null
           decided_by?: string | null
@@ -6545,6 +15350,7 @@ export type Database = {
           seed_id: number
           source_table: string | null
         }
+        ComputedFields: never
         Insert: {
           checked_at?: string | null
           existing_payload?: Json | null
@@ -6594,6 +15400,7 @@ export type Database = {
           status: Database["public"]["Enums"]["vcb_queue_status"]
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           enriched_at?: string | null
@@ -6650,6 +15457,7 @@ export type Database = {
           run_id: number
           source_id: number | null
         }
+        ComputedFields: never
         Insert: {
           content_bytes?: number | null
           content_hash: string
@@ -6689,17 +15497,18 @@ export type Database = {
         Row: {
           collection_slug: string
           collection_title: string
-          config: Json
+          config: NonNullable<Json>
           created_at: string | null
           created_by: string | null
           id: number
           status: Database["public"]["Enums"]["vcb_run_status"]
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           collection_slug: string
           collection_title: string
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string | null
           created_by?: string | null
           id?: number
@@ -6709,7 +15518,7 @@ export type Database = {
         Update: {
           collection_slug?: string
           collection_title?: string
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string | null
           created_by?: string | null
           id?: number
@@ -6732,6 +15541,7 @@ export type Database = {
           run_id: number
           seed_origin: string
         }
+        ComputedFields: never
         Insert: {
           context_samples?: string[] | null
           created_at?: string | null
@@ -6781,6 +15591,7 @@ export type Database = {
           title: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           citation: string
           created_at?: string | null
@@ -6832,6 +15643,7 @@ export type Database = {
           user_id: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           cefr_level?: string | null
           created_at?: string | null
@@ -6921,6 +15733,7 @@ export type Database = {
           name_ko: string
           total_words: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           data_source_keys?: string[] | null
@@ -6944,6 +15757,7 @@ export type Database = {
       vocaflow_levels: {
         Row: {
           age_range: string | null
+          capability_name_ko: string | null
           cefr_max: string | null
           cefr_min: string | null
           classification_confidence: number | null
@@ -6953,19 +15767,26 @@ export type Database = {
           created_at: string | null
           cumulative_word_count: number | null
           description_ko: string | null
+          dict_cumulative_count: number | null
           display_order: number
           english_name: string | null
           estimated_study_hours: number | null
           external_hints: Json | null
           korean_name: string
           korean_school: string | null
+          kr_advanced_line: string | null
+          kr_exam_line: string | null
+          kr_public_line: string | null
+          kr_reality_line: string | null
           last_classified_at: string | null
           level: number
           new_words_in_level: number | null
           test_score_hints: string | null
         }
+        ComputedFields: never
         Insert: {
           age_range?: string | null
+          capability_name_ko?: string | null
           cefr_max?: string | null
           cefr_min?: string | null
           classification_confidence?: number | null
@@ -6975,12 +15796,17 @@ export type Database = {
           created_at?: string | null
           cumulative_word_count?: number | null
           description_ko?: string | null
+          dict_cumulative_count?: number | null
           display_order: number
           english_name?: string | null
           estimated_study_hours?: number | null
           external_hints?: Json | null
           korean_name: string
           korean_school?: string | null
+          kr_advanced_line?: string | null
+          kr_exam_line?: string | null
+          kr_public_line?: string | null
+          kr_reality_line?: string | null
           last_classified_at?: string | null
           level: number
           new_words_in_level?: number | null
@@ -6988,6 +15814,7 @@ export type Database = {
         }
         Update: {
           age_range?: string | null
+          capability_name_ko?: string | null
           cefr_max?: string | null
           cefr_min?: string | null
           classification_confidence?: number | null
@@ -6997,12 +15824,17 @@ export type Database = {
           created_at?: string | null
           cumulative_word_count?: number | null
           description_ko?: string | null
+          dict_cumulative_count?: number | null
           display_order?: number
           english_name?: string | null
           estimated_study_hours?: number | null
           external_hints?: Json | null
           korean_name?: string
           korean_school?: string | null
+          kr_advanced_line?: string | null
+          kr_exam_line?: string | null
+          kr_public_line?: string | null
+          kr_reality_line?: string | null
           last_classified_at?: string | null
           level?: number
           new_words_in_level?: number | null
@@ -7019,6 +15851,7 @@ export type Database = {
           name_ko: string
           total_words: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description_ko?: string | null
@@ -7051,6 +15884,7 @@ export type Database = {
           name_ko: string
           total_words: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           data_source_keys?: string[] | null
@@ -7092,6 +15926,7 @@ export type Database = {
           suggested_action: string | null
           word: string
         }
+        ComputedFields: never
         Insert: {
           concern_type: string
           detected_at?: string | null
@@ -7137,6 +15972,7 @@ export type Database = {
           test_id: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           difficulty_weight?: number | null
@@ -7188,6 +16024,7 @@ export type Database = {
           target_track_id: string | null
           test_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description_ko?: string | null
@@ -7233,7 +16070,7 @@ export type Database = {
       }
       weekly_reports: {
         Row: {
-          by_module: Json
+          by_module: NonNullable<Json>
           empathetic_note: string | null
           generated_at: string
           id: string
@@ -7243,8 +16080,9 @@ export type Database = {
           user_id: string
           week_start: string
         }
+        ComputedFields: never
         Insert: {
-          by_module?: Json
+          by_module?: NonNullable<Json>
           empathetic_note?: string | null
           generated_at?: string
           id?: string
@@ -7255,7 +16093,7 @@ export type Database = {
           week_start: string
         }
         Update: {
-          by_module?: Json
+          by_module?: NonNullable<Json>
           empathetic_note?: string | null
           generated_at?: string
           id?: string
@@ -7276,6 +16114,7 @@ export type Database = {
           v_level: number | null
           verdict: string
         }
+        ComputedFields: never
         Insert: {
           lemma: string
           source?: string
@@ -7310,6 +16149,7 @@ export type Database = {
           year_from: number | null
           year_to: number | null
         }
+        ComputedFields: never
         Insert: {
           appears_every_year?: boolean | null
           computed_at?: string | null
@@ -7358,6 +16198,7 @@ export type Database = {
           root_id: number
           word: string
         }
+        ComputedFields: never
         Insert: {
           affix_type?: string
           confidence?: number | null
@@ -7393,6 +16234,7 @@ export type Database = {
           root: string
           variants: string[] | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           gloss_ko: string
@@ -7415,45 +16257,377 @@ export type Database = {
         }
         Relationships: []
       }
+      workspace_content_delivery: {
+        Row: {
+          approval_id: string
+          artifact_kind: string
+          artifact_ref: string
+          artifact_revision: string
+          delivered_at: string
+          id: string
+          line_id: string
+          order_id: string | null
+          qualification_id: string
+          request_key: string
+          role: string
+          task_id: string
+          user_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approval_id: string
+          artifact_kind: string
+          artifact_ref: string
+          artifact_revision: string
+          delivered_at?: string
+          id?: string
+          line_id: string
+          order_id?: string | null
+          qualification_id: string
+          request_key: string
+          role: string
+          task_id: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          approval_id?: string
+          artifact_kind?: string
+          artifact_ref?: string
+          artifact_revision?: string
+          delivered_at?: string
+          id?: string
+          line_id?: string
+          order_id?: string | null
+          qualification_id?: string
+          request_key?: string
+          role?: string
+          task_id?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workspace_content_delivery_approval_id_fkey"
+            columns: ["approval_id"]
+            isOneToOne: false
+            referencedRelation: "content_release_approval"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspace_content_delivery_line_id_user_id_workspace_id_ro_fkey"
+            columns: ["line_id", "user_id", "workspace_id", "role", "task_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_content_demand_line"
+            referencedColumns: [
+              "id",
+              "user_id",
+              "workspace_id",
+              "role",
+              "task_id",
+            ]
+          },
+          {
+            foreignKeyName: "workspace_content_delivery_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "factory_order"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspace_content_delivery_qualification_id_artifact_kind__fkey"
+            columns: [
+              "qualification_id",
+              "artifact_kind",
+              "artifact_ref",
+              "artifact_revision",
+              "task_id",
+              "role",
+            ]
+            isOneToOne: false
+            referencedRelation: "content_qualification"
+            referencedColumns: [
+              "id",
+              "artifact_kind",
+              "artifact_ref",
+              "artifact_revision",
+              "task_id",
+              "role",
+            ]
+          },
+        ]
+      }
+      workspace_content_demand: {
+        Row: {
+          canonical: string
+          core_task: string
+          created_at: string
+          definition_version: string
+          goal_version_id: number | null
+          id: string
+          plan_version: number
+          signature: string
+          user_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          canonical: string
+          core_task: string
+          created_at?: string
+          definition_version: string
+          goal_version_id?: number | null
+          id?: string
+          plan_version: number
+          signature: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          canonical?: string
+          core_task?: string
+          created_at?: string
+          definition_version?: string
+          goal_version_id?: number | null
+          id?: string
+          plan_version?: number
+          signature?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workspace_content_demand_goal_version_id_user_id_fkey"
+            columns: ["goal_version_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "csat_map_goal_version"
+            referencedColumns: ["id", "user_id"]
+          },
+          {
+            foreignKeyName: "workspace_content_demand_workspace_id_plan_version_user_id_fkey"
+            columns: ["workspace_id", "plan_version", "user_id"]
+            isOneToOne: false
+            referencedRelation: "learner_workspace_plan"
+            referencedColumns: ["workspace_id", "plan_version", "user_id"]
+          },
+          {
+            foreignKeyName: "workspace_content_demand_workspace_id_user_id_fkey"
+            columns: ["workspace_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "learner_workspace"
+            referencedColumns: ["id", "user_id"]
+          },
+        ]
+      }
+      workspace_content_demand_line: {
+        Row: {
+          demand_id: string
+          id: string
+          line_no: number
+          quantity: number
+          role: string
+          task_id: string
+          user_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          demand_id: string
+          id?: string
+          line_no: number
+          quantity: number
+          role: string
+          task_id: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          demand_id?: string
+          id?: string
+          line_no?: number
+          quantity?: number
+          role?: string
+          task_id?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workspace_content_demand_line_demand_id_user_id_workspace__fkey"
+            columns: ["demand_id", "user_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_content_demand"
+            referencedColumns: ["id", "user_id", "workspace_id"]
+          },
+        ]
+      }
+      workspace_delivery_attempt: {
+        Row: {
+          annotation_hash: string
+          annotation_ref: string
+          approval_id: string
+          artifact_kind: string
+          artifact_ref: string
+          artifact_revision: string
+          attempt_id: number
+          delivery_id: string
+          demand_id: string
+          evidence: boolean
+          exposure_key: string
+          first_exposed_at: string | null
+          first_exposure: boolean
+          help_state: string
+          id: string
+          line_id: string
+          non_evidence_reason: string | null
+          order_id: string | null
+          plan_version: number
+          qualification_id: string
+          recorded_at: string
+          request_key: string
+          role: string
+          session_id: string
+          task_id: string
+          user_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          annotation_hash: string
+          annotation_ref: string
+          approval_id: string
+          artifact_kind: string
+          artifact_ref: string
+          artifact_revision: string
+          attempt_id: number
+          delivery_id: string
+          demand_id: string
+          evidence: boolean
+          exposure_key: string
+          first_exposed_at?: string | null
+          first_exposure: boolean
+          help_state: string
+          id?: string
+          line_id: string
+          non_evidence_reason?: string | null
+          order_id?: string | null
+          plan_version: number
+          qualification_id: string
+          recorded_at?: string
+          request_key: string
+          role: string
+          session_id: string
+          task_id: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          annotation_hash?: string
+          annotation_ref?: string
+          approval_id?: string
+          artifact_kind?: string
+          artifact_ref?: string
+          artifact_revision?: string
+          attempt_id?: number
+          delivery_id?: string
+          demand_id?: string
+          evidence?: boolean
+          exposure_key?: string
+          first_exposed_at?: string | null
+          first_exposure?: boolean
+          help_state?: string
+          id?: string
+          line_id?: string
+          non_evidence_reason?: string | null
+          order_id?: string | null
+          plan_version?: number
+          qualification_id?: string
+          recorded_at?: string
+          request_key?: string
+          role?: string
+          session_id?: string
+          task_id?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workspace_delivery_attempt_approval_id_fkey"
+            columns: ["approval_id"]
+            isOneToOne: false
+            referencedRelation: "content_release_approval"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspace_delivery_attempt_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: true
+            referencedRelation: "learning_first_attempts"
+            referencedColumns: ["attempt_id"]
+          },
+          {
+            foreignKeyName: "workspace_delivery_attempt_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: true
+            referencedRelation: "learning_task_attempts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspace_delivery_attempt_delivery_id_fkey"
+            columns: ["delivery_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_content_delivery"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspace_delivery_attempt_demand_id_fkey"
+            columns: ["demand_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_content_demand"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspace_delivery_attempt_line_id_fkey"
+            columns: ["line_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_content_demand_line"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspace_delivery_attempt_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "factory_order"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspace_delivery_attempt_qualification_id_fkey"
+            columns: ["qualification_id"]
+            isOneToOne: false
+            referencedRelation: "content_qualification"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       csat_items_public: {
         Row: {
           answer: number | null
           exam_id: string | null
+          grade: number | null
           high_score: boolean | null
           id: string | null
           in_scope: boolean | null
           no: number | null
+          organizer: string | null
           points: number | null
           section: string | null
           stem: string | null
           type_id: string | null
         }
-        Insert: {
-          answer?: number | null
-          exam_id?: string | null
-          high_score?: boolean | null
-          id?: string | null
-          in_scope?: boolean | null
-          no?: number | null
-          points?: number | null
-          section?: string | null
-          stem?: string | null
-          type_id?: string | null
-        }
-        Update: {
-          answer?: number | null
-          exam_id?: string | null
-          high_score?: boolean | null
-          id?: string | null
-          in_scope?: boolean | null
-          no?: number | null
-          points?: number | null
-          section?: string | null
-          stem?: string | null
-          type_id?: string | null
-        }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "csat_items_exam_id_fkey"
@@ -7492,6 +16666,7 @@ export type Database = {
           source: string | null
           source_updated_at: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       csat_source_operations_summary: {
@@ -7500,6 +16675,7 @@ export type Database = {
           measured_at: string | null
           policy_version: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       csat_stage_catalog: {
@@ -7516,7 +16692,49 @@ export type Database = {
           title: string | null
           v_level: number | null
         }
+        ComputedFields: never
         Relationships: []
+      }
+      funnel_events_dedup: {
+        Row: {
+          client_event_id: string | null
+          event: string | null
+          id: number | null
+          meta: Json | null
+          occurred_at: string | null
+          surface: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      learning_first_attempts: {
+        Row: {
+          activity: string | null
+          after_explanation: boolean | null
+          after_viewed_first: boolean | null
+          answered_at: string | null
+          attempt_id: number | null
+          help_level: string | null
+          is_correct: boolean | null
+          item_ref: string | null
+          phase: string | null
+          session_id: string | null
+          synthetic: boolean | null
+          task_key: string | null
+          timing_uncertain: boolean | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "learning_task_attempts_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "learning_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       library_seed_catalog_view: {
         Row: {
@@ -7547,6 +16765,7 @@ export type Database = {
           title: string | null
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           author_birth_year?: number | null
@@ -7619,6 +16838,7 @@ export type Database = {
           evidence_occurrences: number | null
           lemma: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "library_book_vocabularies_lemma_fkey"
@@ -7634,6 +16854,7 @@ export type Database = {
           list_tag: string | null
           word_count: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       textbook_shelf_inventory_mv: {
@@ -7643,6 +16864,7 @@ export type Database = {
           item_type: string | null
           v_level: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       textbook_shelf_sources_mv: {
@@ -7651,6 +16873,7 @@ export type Database = {
           source_family: string | null
           v_level: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_book_extraction_stats: {
@@ -7666,6 +16889,7 @@ export type Database = {
           resolved_pct: number | null
           unresolved_count: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "library_book_vocabularies_library_book_id_fkey"
@@ -7694,6 +16918,7 @@ export type Database = {
           user_book_group_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "texts_library_book_id_fkey"
@@ -7715,6 +16940,7 @@ export type Database = {
           topic_total: number | null
           word: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "topic_word_stats_source_id_fkey"
@@ -7734,6 +16960,14 @@ export type Database = {
       }
     }
     Functions: {
+      _assert_admin_or_service: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      _assert_self_or_service: {
+        Args: { p_user_id: string }
+        Returns: undefined
+      }
       _enroll_book_subscribe_word_sets: {
         Args: { p_book_id: string; p_user_id: string }
         Returns: undefined
@@ -7751,8 +16985,23 @@ export type Database = {
         }
         Returns: number
       }
+      _reading_canonical_json: { Args: { p_value: Json }; Returns: string }
+      _reading_json_hash: { Args: { p_value: Json }; Returns: string }
+      _reading_production_evidence: {
+        Args: { p_group_id: string }
+        Returns: Json
+      }
+      _reading_production_volume_check: {
+        Args: { p_orders: Json; p_sections: Json }
+        Returns: Json
+      }
+      _reading_target_key: { Args: { p_target: Json }; Returns: string }
+      _reading_verify_ed25519: {
+        Args: { p_public_key: string; p_record: Json }
+        Returns: boolean
+      }
       acp_article_rollup: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           cefr_level: string
           items: number
@@ -7846,12 +17095,68 @@ export type Database = {
           word_sets_deleted: number
         }[]
       }
-      admin_collect_content_gate_metrics: { Args: never; Returns: number }
-      admin_collect_db_health_integrity: { Args: never; Returns: number }
-      admin_collect_db_health_metrics: { Args: never; Returns: number }
-      admin_collect_db_health_queues: { Args: never; Returns: number }
-      admin_collect_quality_metrics: { Args: never; Returns: undefined }
-      admin_db_health_live: { Args: never; Returns: Json }
+      admin_collect_content_gate_metrics: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      admin_collect_db_health_integrity: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      admin_collect_db_health_metrics: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      admin_collect_db_health_queues: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      admin_collect_quality_metrics: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      admin_create_source_slot_order: {
+        Args: {
+          p_band: string
+          p_kind: string
+          p_note: string
+          p_source: string
+          p_stop_rule?: Json
+          p_target_count: number
+          p_type: string
+        }
+        Returns: string
+      }
+      admin_csat_genre_baseline: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          abstraction: string
+          field: string
+          mode: string
+          n: number
+          register: string
+          retired: boolean
+          type_id: string
+          type_name: string
+          words: number
+          words_n: number
+        }[]
+      }
+      admin_csat_origin_kinds: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          audience_level: string
+          decade: string
+          field: string
+          n: number
+          oa_status: string
+          scope: string
+          source_kind: string
+          type_id: string
+          type_name: string
+        }[]
+      }
+      admin_db_health_live: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_delete_article: {
         Args: { p_article_id: string }
         Returns: {
@@ -7871,7 +17176,6 @@ export type Database = {
           word_sets_deleted: number
         }[]
       }
-      admin_delete_comic: { Args: { p_book_id: string }; Returns: undefined }
       admin_enqueue_article: {
         Args: {
           p_audio_url?: string
@@ -7937,16 +17241,260 @@ export type Database = {
         }
         Returns: Json
       }
-      admin_set_comic_published: {
-        Args: { p_book_id: string; p_published: boolean }
-        Returns: undefined
-      }
       admin_set_db_health_finding_status: {
         Args: { p_id: number; p_note?: string; p_status: string }
         Returns: undefined
       }
+      admin_set_source_demand_plan: {
+        Args: {
+          p_books: number
+          p_demand_id: string
+          p_items_per_book: number
+          p_note: string
+          p_passages_per_book: number
+        }
+        Returns: undefined
+      }
+      admin_set_source_demand_plan_v2: {
+        Args: {
+          p_books: number
+          p_demand_id: string
+          p_evidence: string
+          p_items_per_book: number
+          p_note: string
+          p_passages_per_book: number
+          p_status: string
+        }
+        Returns: undefined
+      }
+      admin_set_source_slot_order_status: {
+        Args: {
+          p_id: string
+          p_progress: Json
+          p_result: Json
+          p_status: string
+        }
+        Returns: undefined
+      }
+      admin_set_source_slot_reuse_rule: {
+        Args: { p_mode: string }
+        Returns: undefined
+      }
+      admin_set_source_slot_setting: {
+        Args: { p_key: string; p_value: Json }
+        Returns: undefined
+      }
+      admin_source_band_mix: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          band_fit: string
+          exam_band: string
+          n: number
+          source: string
+        }[]
+      }
+      admin_source_demand_plans: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          books: number
+          demand_id: string
+          items_per_book: number
+          note: string
+          passages_per_book: number
+          updated_at: string
+        }[]
+      }
+      admin_source_demand_plans_v2: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          books: number
+          demand_id: string
+          evidence: string
+          items_per_book: number
+          note: string
+          passages_per_book: number
+          status: string
+          updated_at: string
+        }[]
+      }
+      admin_source_ledger_gaps: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          expected: number
+          label: string
+          loaded: number
+          missing: number
+        }[]
+      }
+      admin_source_route_pass_rates: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          inserted: number
+          item_type: string
+          last_recorded_at: string
+          orders: number
+          pass_rate: number
+          passed: number
+          reject_codes: Json
+          rough: boolean
+          rounds: number
+          route: string
+        }[]
+      }
+      admin_source_route_typed: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          item_type: string
+          rounds: number
+          route: string
+          typed: number
+          typed_of: number
+        }[]
+      }
+      admin_source_seed_cards: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          card_id: string
+          closeness: number
+          created_at: string
+          field: string
+          key_terms: string[]
+          mode: string
+          origin_closeness: number
+          origin_id: string
+          origin_kind: string
+          origin_publisher: string
+          origin_title: string
+          origin_year: number
+          picked_by: string
+          public_scope: string
+          register: string
+          rights_bundle: string
+          source_url: string
+          thesis_skeleton: Json
+          topic: string
+        }[]
+      }
+      admin_source_slot_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          all_spans: number
+          band: string
+          type: string
+          typed_spans: number
+          used_spans: number
+        }[]
+      }
+      admin_source_slot_fit_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          band: string
+          fit_marked: number
+          fit_yes: number
+          type: string
+        }[]
+      }
+      admin_source_slot_genre_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          band: string
+          genre: string
+          n: number
+          type: string
+        }[]
+      }
+      admin_source_slot_orders: {
+        Args: { p_status?: string }
+        Returns: {
+          band: string
+          created_at: string
+          created_by: string
+          id: string
+          kind: string
+          note: string
+          progress: Json
+          result: Json
+          source: string
+          status: string
+          stop_rule: Json
+          target_count: number
+          type: string
+          updated_at: string
+        }[]
+      }
+      admin_source_slot_settings: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          key: string
+          updated_at: string
+          value: Json
+        }[]
+      }
+      admin_source_slot_spans: {
+        Args: { p_band: string; p_limit?: number; p_type: string }
+        Returns: {
+          article_id: string
+          as_type: string
+          band_fit: string
+          exclude_reason: string
+          level: string
+          quality: number
+          source: string
+          span_id: string
+          title: string
+          used: boolean
+          word_count: number
+        }[]
+      }
+      admin_source_slot_spec: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          audience_mix: Json | null
+          authored_only: boolean
+          band: string
+          basis: string
+          decade_mix: Json | null
+          demand_source: string
+          edit_rules_ref: string | null
+          genre_mix: Json | null
+          item_type: string
+          length_window: Json | null
+          source_kind_mix: Json | null
+          status: string
+          structure_req: string[]
+          updated_at: string
+          updated_by: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "source_slot_spec"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      admin_source_span_fits: {
+        Args: { p_band: string; p_type: string }
+        Returns: {
+          fit: string
+          reason: string
+          span_id: string
+        }[]
+      }
+      admin_source_yield: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          articles: number
+          below: number
+          exclude_reasons: Json
+          in_band: number
+          judged: number
+          not_used: number
+          source: string
+          unjudged: number
+        }[]
+      }
       admin_vrl_cron_jobs: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active: boolean
           jobid: number
@@ -7955,7 +17503,7 @@ export type Database = {
         }[]
       }
       admin_vrl_cron_runs: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           end_time: string
           job_name: string
@@ -7966,7 +17514,7 @@ export type Database = {
         }[]
       }
       admin_vrl_diagnostic_use: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           name_ko: string
           taken_count: number
@@ -7975,7 +17523,7 @@ export type Database = {
         }[]
       }
       admin_vrl_snapshot_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           count: number
           scope: string
@@ -7983,7 +17531,7 @@ export type Database = {
         }[]
       }
       admin_vrl_track_distribution: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           level: number
           track_id: string
@@ -7991,7 +17539,7 @@ export type Database = {
         }[]
       }
       admin_vrl_v_level_distribution: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           count: number
           v_level: number
@@ -8058,11 +17606,106 @@ export type Database = {
         }
         Returns: Json
       }
+      approve_reading_production_output: {
+        Args: {
+          p_output_hash: string
+          p_snapshot_hash: string
+          p_snapshot_id: string
+        }
+        Returns: Json
+      }
+      approve_reading_production_output_by_agent: {
+        Args: {
+          p_output_hash: string
+          p_receipt: Json
+          p_snapshot_hash: string
+          p_snapshot_id: string
+        }
+        Returns: Json
+      }
+      approve_reading_promotion: {
+        Args: { p_rationale: string; p_request: Json }
+        Returns: Json
+      }
       archive_book_pipeline_messages: {
         Args: { p_book_id: string }
         Returns: number
       }
+      article_coverage_from_words: {
+        Args: { p_freqs: number[]; p_words: string[] }
+        Returns: Json
+      }
+      article_practice_availability: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          article_id: string
+          item_count: number
+        }[]
+      }
+      article_practice_items: {
+        Args: { p_article_id: string }
+        Returns: {
+          id: string
+          paragraph_idx: number
+          payload: Json
+          type: string
+        }[]
+      }
+      article_practice_receipt_capture: {
+        Args: {
+          p_answer_key_sha256: string
+          p_article_id: string
+          p_choice: number
+          p_item_id: string
+          p_item_type: string
+          p_presentation: Json
+          p_res: Json
+          p_text_id: string
+        }
+        Returns: Json
+      }
+      article_practice_receipt_presentation: {
+        Args: {
+          p_article_id: string
+          p_choice: number
+          p_item_id: string
+          p_presented: Json
+        }
+        Returns: Record<string, unknown>
+      }
       audit_book_extraction: { Args: { p_book_id: string }; Returns: number }
+      authored_ai_qualify: {
+        Args: {
+          p_annotation_ref: string
+          p_axes: Json
+          p_evidence_ids: string[]
+          p_ref: string
+          p_role: string
+        }
+        Returns: string
+      }
+      authored_group_refs: { Args: { p_ref: string }; Returns: string[] }
+      authored_item_gold_hash: { Args: { p_ref: string }; Returns: string }
+      authored_item_register: {
+        Args: {
+          p_annotation_ref: string
+          p_body: Json
+          p_gold: Json
+          p_group: string
+          p_intended_role: string
+          p_provenance: Json
+          p_ref: string
+          p_role_class: string
+          p_task: string
+          p_task_key: string
+        }
+        Returns: string
+      }
+      authored_item_revision: { Args: { p_ref: string }; Returns: string }
+      authored_supply_decision_state: {
+        Args: { p_qualification: string }
+        Returns: string
+      }
       auto_curate_book: { Args: { p_book_id: string }; Returns: string }
       auto_promote_track_level_for_user: {
         Args: { p_track_id: string; p_user_id: string }
@@ -8088,7 +17731,86 @@ export type Database = {
         }[]
       }
       backfill_book_lemmas: { Args: { p_book_id: string }; Returns: number }
-      book_comic_available: { Args: { p_book_id: string }; Returns: boolean }
+      bank_grade_item: {
+        Args: { p_answer: Json; p_item_id: string; p_lesson_id: string }
+        Returns: Json
+      }
+      bank_item_digest: {
+        Args: { p_answer_key: Json; p_payload: Json }
+        Returns: string
+      }
+      bank_item_is_current: { Args: { p_item_id: string }; Returns: boolean }
+      bank_lesson_finish: {
+        Args: { p_explanation_opened?: boolean; p_lesson_id: string }
+        Returns: string
+      }
+      bank_lesson_items: {
+        Args: { p_lesson_id: string }
+        Returns: {
+          id: string
+          paragraph_idx: number
+          payload: Json
+          pos: number
+          ref_title: string
+          type: string
+        }[]
+      }
+      bank_lesson_open: { Args: { p_lesson_id: string }; Returns: boolean }
+      bank_lesson_start: { Args: { p_lesson_id: string }; Returns: string }
+      bank_product_bands: {
+        Args: { p_product_ids: string[] }
+        Returns: {
+          exam_band: string
+          n: number
+          product_id: string
+        }[]
+      }
+      bank_product_outline: {
+        Args: { p_product_id: string }
+        Returns: {
+          est_minutes: number
+          item_count: number
+          item_type: string
+          lesson_id: string
+          lesson_no: number
+          unit_id: string
+          unit_no: number
+        }[]
+      }
+      bank_products_for: {
+        Args: { p_basis: string; p_item_types?: string[]; p_map_task: string }
+        Returns: {
+          basis: string
+          edition: number
+          id: string
+          item_types: string[]
+          items_per_lesson: number
+          kind: string
+          lesson_minutes: number
+          lessons_per_unit: number
+          map_task: string
+          method: string
+          passage_band: string
+          passage_sent_avg: number
+          passage_vl_avg: number
+          revision: number
+          title: string
+          units: number
+        }[]
+      }
+      bank_progress: {
+        Args: { p_product_id: string }
+        Returns: {
+          attempted: number
+          correct: number
+          done: boolean
+          last_at: string
+          lesson_id: string
+          lesson_no: number
+          seconds: number
+          unit_no: number
+        }[]
+      }
       book_quiz_coverage: {
         Args: { p_book_id: string }
         Returns: {
@@ -8106,7 +17828,7 @@ export type Database = {
         }[]
       }
       bulk_compute_cefrj_for_all_sources: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           cefrj_assigned: number
           errors: number
@@ -8143,6 +17865,10 @@ export type Database = {
           suggested_level: number
         }[]
       }
+      capture_reading_production_snapshot: {
+        Args: { p_group_id: string }
+        Returns: Json
+      }
       claim_topic_corpus_batch: {
         Args: { p_limit?: number; p_source_id?: string }
         Returns: {
@@ -8154,7 +17880,7 @@ export type Database = {
         }[]
       }
       classify_archaic_candidates: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           marked_addable: number
           marked_processed: number
@@ -8169,11 +17895,26 @@ export type Database = {
         Args: { p_book_id: string }
         Returns: number
       }
-      collect_content_gate_metrics: { Args: never; Returns: number }
-      collect_db_health_integrity: { Args: never; Returns: number }
-      collect_db_health_metrics: { Args: never; Returns: number }
-      collect_db_health_queues: { Args: never; Returns: number }
-      collect_quality_metrics: { Args: never; Returns: number }
+      collect_content_gate_metrics: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      collect_db_health_integrity: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      collect_db_health_metrics: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      collect_db_health_queues: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      collect_quality_metrics: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       commit_article_analysis: {
         Args: {
           p_analysis: Json
@@ -8186,6 +17927,18 @@ export type Database = {
       commit_chapter_vocab: {
         Args: { p_book_id: string; p_chapter_idx: number }
         Returns: number
+      }
+      compute_article_coverage: {
+        Args: { p_article_id: string }
+        Returns: boolean
+      }
+      compute_article_coverage_batch: {
+        Args: { p_after?: string; p_limit?: number; p_status: string }
+        Returns: {
+          last_id: string
+          processed: number
+          skipped: number
+        }[]
       }
       compute_article_syntax: {
         Args: { p_article_id: string }
@@ -8209,16 +17962,89 @@ export type Database = {
       compute_book_vrl: { Args: { p_book_id: string }; Returns: undefined }
       compute_frequency_tier: { Args: { p_raw_count: number }; Returns: number }
       compute_syntax_score: { Args: { p_content: string }; Returns: Json }
+      content_ai_decision_ok: {
+        Args: { p_gold_hash: string; p_ref: string; p_revision: string }
+        Returns: boolean
+      }
+      content_ai_decision_record: {
+        Args: { p_receipt: Json; p_ref: string }
+        Returns: string
+      }
+      content_ai_decision_revoke: {
+        Args: { p_decision: string; p_reason: string }
+        Returns: undefined
+      }
       content_gate_publishable: {
         Args: { p_id: string; p_scope: string }
         Returns: boolean
+      }
+      content_human_decision_ok: {
+        Args: {
+          p_artifact_kind: string
+          p_kind: string
+          p_ref: string
+          p_revision: string
+          p_scope: string[]
+          p_subject_hash: string
+        }
+        Returns: boolean
+      }
+      content_human_decision_record: {
+        Args: {
+          p_artifact_kind: string
+          p_attest: string
+          p_basis: string
+          p_evidence_ref: string
+          p_kind: string
+          p_note?: string
+          p_ref: string
+          p_revision: string
+          p_scope: string[]
+          p_subject_hash: string
+        }
+        Returns: string
+      }
+      content_human_decision_revoke: {
+        Args: { p_decision: string; p_reason: string }
+        Returns: undefined
+      }
+      content_qualification_record: {
+        Args: {
+          p_analysis_revision: string
+          p_annotation_hash: string
+          p_annotation_ref: string
+          p_axes: Json
+          p_defects: string[]
+          p_evidence_ids: string[]
+          p_gold_hash: string
+          p_gold_revision: string
+          p_kind: string
+          p_method: string
+          p_ref: string
+          p_revision: string
+          p_role: string
+          p_rules_version: string
+          p_source_hash: string
+          p_source_revision: string
+          p_supersedes?: string
+          p_task: string
+        }
+        Returns: string
+      }
+      content_release_approve: {
+        Args: { p_note?: string; p_qualification: string; p_scope: string }
+        Returns: string
+      }
+      content_release_revoke: {
+        Args: { p_approval: string; p_reason: string }
+        Returns: undefined
       }
       count_article_vocab_prunable: {
         Args: { p_pct?: number }
         Returns: number
       }
       cron_auto_promote_all_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           base_promoted: number
           failed: number
@@ -8226,8 +18052,34 @@ export type Database = {
           track_promoted: number
         }[]
       }
+      csat_analysis_hash: {
+        Args: {
+          a: Omit<
+            Database["public"]["Tables"]["csat_item_analyses"]["Row"],
+            Database["public"]["Tables"]["csat_item_analyses"]["ComputedFields"]
+          >
+        }
+        Returns: string
+      }
+      csat_blind_protocol_valid: { Args: { p_run: string }; Returns: boolean }
+      csat_blind_source_unseen: {
+        Args: { p_actor: string; p_before: string; p_item: string }
+        Returns: boolean
+      }
+      csat_chart_analysis_bindable: {
+        Args: { p_analysis: string; p_input_hash: string }
+        Returns: boolean
+      }
+      csat_chart_analysis_ready: {
+        Args: { p_analysis: string }
+        Returns: boolean
+      }
+      csat_chart_receipt_valid: {
+        Args: { p_before: string; p_run: string }
+        Returns: boolean
+      }
       csat_coverage: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           analyzed: number
           covered_points: number
@@ -8240,14 +18092,532 @@ export type Database = {
           scope_points: number
         }[]
       }
+      csat_coverage_scoped: {
+        Args: { p_grade?: number; p_organizer?: string }
+        Returns: {
+          analyzed: number
+          covered_points: number
+          covers_99: boolean
+          exam_id: string
+          grade: number
+          in_scope_items: number
+          kind: string
+          label: string
+          published: number
+          scope_points: number
+        }[]
+      }
+      csat_current_chart_asset: { Args: { p_item: string }; Returns: string }
+      csat_current_units_hash: { Args: { p_item: string }; Returns: string }
+      csat_current_units_many: {
+        Args: { p_items: string[] }
+        Returns: {
+          input_hash: string
+          item_id: string
+          units: Json
+          units_hash: string
+          units_version: number
+        }[]
+      }
+      csat_dx_activate_settings: {
+        Args: { p_by: string; p_note: string; p_settings: Json }
+        Returns: number
+      }
+      csat_dx_record_session: {
+        Args: { p_responses: Json; p_session: Json }
+        Returns: string
+      }
+      csat_dx_save_item_tagging: {
+        Args: {
+          p_by: string
+          p_ebs: boolean
+          p_error_rate: number
+          p_item_id: string
+          p_traps: Json
+          p_weights: Json
+        }
+        Returns: undefined
+      }
+      csat_ec_add_detector_signal: {
+        Args: {
+          p_boundary_key: string
+          p_detector_version: string
+          p_evidence_ids: string[]
+          p_item_no: number
+          p_probe_required: boolean
+          p_session: string
+          p_taxonomy: string
+        }
+        Returns: number
+      }
+      csat_ec_add_probe_response: {
+        Args: {
+          p_item_no: number
+          p_session: string
+          p_session_cap?: number
+          p_value: Json
+        }
+        Returns: string
+      }
+      csat_ec_add_process_evidence: {
+        Args: {
+          p_item_no: number
+          p_kind: string
+          p_session: string
+          p_supersedes?: string
+          p_value: Json
+        }
+        Returns: string
+      }
+      csat_ec_add_student_claim: {
+        Args: {
+          p_code?: string
+          p_group: string
+          p_item_no: number
+          p_session: string
+          p_supersedes?: string
+          p_taxonomy: string
+        }
+        Returns: string
+      }
+      csat_ec_ai_export: {
+        Args: { p_item_no: number; p_round: number; p_session: string }
+        Returns: Json
+      }
+      csat_ec_ai_import: {
+        Args: { p_claims: Json; p_round: number; p_run: Json }
+        Returns: number
+      }
+      csat_ec_ai_taxonomy: { Args: { p_version: string }; Returns: Json }
+      csat_ec_attach_judgment_boundaries: {
+        Args: {
+          p_boundary_keys: string[]
+          p_judgment: number
+          p_probe_required: boolean
+        }
+        Returns: undefined
+      }
+      csat_ec_blind_queue: {
+        Args: { p_round: number }
+        Returns: {
+          answer: Json
+          choices: Json
+          chosen_option: number
+          item_id: string
+          item_no: number
+          my_judged: boolean
+          passage: string
+          process_evidence: Json
+          session_id: string
+          stem: string
+        }[]
+      }
+      csat_ec_canonical_input:
+        | { Args: { p_item_no: number; p_session: string }; Returns: Json }
+        | {
+            Args: { p_item_no: number; p_profile: string; p_session: string }
+            Returns: Json
+          }
+      csat_ec_capture_close: {
+        Args: { p_exam: string; p_reason: string; p_user: string }
+        Returns: number
+      }
+      csat_ec_capture_event: {
+        Args: { p_event: string; p_meta: Json; p_user: string }
+        Returns: undefined
+      }
+      csat_ec_capture_finish: { Args: { p_session: string }; Returns: Json }
+      csat_ec_capture_open: { Args: { p_session: string }; Returns: string }
+      csat_ec_choice_trap_map_approved: {
+        Args: { p_map: string }
+        Returns: boolean
+      }
+      csat_ec_close_tombstone: {
+        Args: { p_id: number; p_reason: string }
+        Returns: undefined
+      }
+      csat_ec_confirm_session: {
+        Args: {
+          p_judged_each: boolean
+          p_session: string
+          p_took_exam: boolean
+        }
+        Returns: number
+      }
+      csat_ec_detect_boundaries: {
+        Args: { p_item_no: number; p_session: string; p_trigger: string }
+        Returns: string
+      }
+      csat_ec_detect_boundaries_rerun: {
+        Args: { p_item_no: number; p_session: string }
+        Returns: string
+      }
+      csat_ec_effective_answer: {
+        Args: { p_item_no: number; p_session: string }
+        Returns: Json
+      }
+      csat_ec_embargoed_exams: {
+        Args: { p_exams: string[] }
+        Returns: string[]
+      }
+      csat_ec_embargoed_items: {
+        Args: { p_items: string[] }
+        Returns: string[]
+      }
+      csat_ec_item_input_hash: {
+        Args: { p_item_no: number; p_session: string }
+        Returns: string
+      }
+      csat_ec_judgment_input_hash:
+        | { Args: { p_item_no: number; p_session: string }; Returns: string }
+        | {
+            Args: { p_item_no: number; p_profile: string; p_session: string }
+            Returns: string
+          }
+      csat_ec_my_capture_state: { Args: { p_session: string }; Returns: Json }
+      csat_ec_my_key: { Args: Record<PropertyKey, never>; Returns: string }
+      csat_ec_my_pending_probes: {
+        Args: { p_session: string }
+        Returns: {
+          boundary_key: string
+          item_no: number
+          probe_key: string
+          taxonomy_version: string
+        }[]
+      }
+      csat_ec_my_process_evidence: {
+        Args: { p_session: string }
+        Returns: {
+          created_at: string
+          id: string
+          item_no: number
+          kind: string
+          value: Json
+        }[]
+      }
+      csat_ec_outcomes: { Args: { p_scope: string }; Returns: string[] }
+      csat_ec_pilot_eligible: {
+        Args: { p_item_no: number; p_session: string }
+        Returns: boolean
+      }
+      csat_ec_record_quality_rq1: {
+        Args: { p_session: string }
+        Returns: string
+      }
+      csat_ec_record_quality_rq1_signals: {
+        Args: { p_session: string }
+        Returns: Json
+      }
+      csat_ec_record_session_held: {
+        Args: {
+          p_config: Json
+          p_evidence_eligible: boolean
+          p_participant: boolean
+          p_responses: Json
+          p_session: Json
+          p_targets: number[]
+          p_taxonomy: string
+        }
+        Returns: Json
+      }
+      csat_ec_reveal_state: { Args: { p_session: string }; Returns: Json }
+      csat_ec_reveal_view: { Args: { p_round: number }; Returns: Json }
+      csat_ec_round_advance: {
+        Args: { p_reason?: string; p_round: number; p_to: string }
+        Returns: undefined
+      }
+      csat_ec_round_assign: {
+        Args: {
+          p_pre_disclosed?: string[]
+          p_reviewer: string
+          p_round: number
+          p_slot: string
+        }
+        Returns: undefined
+      }
+      csat_ec_round_create:
+        | {
+            Args: {
+              p_choice_trap_map: string
+              p_eligibility: Json
+              p_quality_rule: string
+              p_taxonomy: string
+            }
+            Returns: number
+          }
+        | {
+            Args: {
+              p_choice_trap_map: string
+              p_eligibility: Json
+              p_evidence_profile: string
+              p_quality_rule: string
+              p_taxonomy: string
+            }
+            Returns: number
+          }
+      csat_ec_round_inputs_intact: {
+        Args: { p_item_no?: number; p_round: number; p_session?: string }
+        Returns: boolean
+      }
+      csat_ec_round_material: {
+        Args: { p_round: number }
+        Returns: {
+          answer: Json
+          choices: Json
+          chosen_option: number
+          item_id: string
+          item_no: number
+          passage: string
+          process_evidence: Json
+          session_id: string
+          stem: string
+          student_category: Json
+        }[]
+      }
+      csat_ec_round_reveal: { Args: { p_round: number }; Returns: undefined }
+      csat_ec_round_set_targets: {
+        Args: { p_refs: Json; p_round: number }
+        Returns: number
+      }
+      csat_ec_round_start_blind: { Args: { p_round: number }; Returns: string }
+      csat_ec_submit_adjudication:
+        | {
+            Args: {
+              p_contributing: string[]
+              p_excluded: string[]
+              p_item_no: number
+              p_note: string
+              p_outcome: string
+              p_primary: string
+              p_round: number
+              p_session: string
+            }
+            Returns: number
+          }
+        | {
+            Args: {
+              p_boundary_keys: string[]
+              p_candidates: string[]
+              p_contributing: string[]
+              p_excluded: string[]
+              p_item_no: number
+              p_note: string
+              p_outcome: string
+              p_primary: string
+              p_probe_required: boolean
+              p_round: number
+              p_session: string
+            }
+            Returns: number
+          }
+      csat_ec_submit_blind:
+        | {
+            Args: {
+              p_contributing: string[]
+              p_excluded: string[]
+              p_item_no: number
+              p_note: string
+              p_outcome: string
+              p_primary: string
+              p_round: number
+              p_session: string
+            }
+            Returns: number
+          }
+        | {
+            Args: {
+              p_boundary_keys: string[]
+              p_candidates: string[]
+              p_contributing: string[]
+              p_excluded: string[]
+              p_item_no: number
+              p_note: string
+              p_outcome: string
+              p_primary: string
+              p_probe_required: boolean
+              p_round: number
+              p_session: string
+            }
+            Returns: number
+          }
+      csat_ec_submit_verify: {
+        Args: {
+          p_claim: string
+          p_note: string
+          p_round: number
+          p_verdict: string
+        }
+        Returns: number
+      }
+      csat_ec_taxonomy_seal: { Args: { p_version: string }; Returns: string }
+      csat_ec_valid_process_evidence:
+        | {
+            Args: { p_item_no: number; p_session: string }
+            Returns: {
+              created_at: string
+              id: string
+              kind: string
+              value: Json
+            }[]
+          }
+        | {
+            Args: { p_item_no: number; p_profile: string; p_session: string }
+            Returns: {
+              created_at: string
+              id: string
+              kind: string
+              value: Json
+            }[]
+          }
+      csat_goal_budget_valid: { Args: { p_budget: Json }; Returns: boolean }
+      csat_is_hakpyeong_item: { Args: { p_item: string }; Returns: boolean }
+      csat_item_answer_hash: { Args: { p_item: string }; Returns: string }
+      csat_item_input_hash: { Args: { p_item: string }; Returns: string }
+      csat_item_text_input_hash: { Args: { p_item: string }; Returns: string }
+      csat_map_command: {
+        Args: { p_action: string; p_actor: string; p_input: Json }
+        Returns: Json
+      }
+      csat_map_goal_budget_set: {
+        Args: {
+          p_budget: Json
+          p_client_key: string
+          p_date: string
+          p_exam: string
+          p_expected_goal?: number
+          p_grade: number
+          p_score: number
+          p_user: string
+        }
+        Returns: number
+      }
+      csat_map_goal_final_assessment_bind: {
+        Args: {
+          p_client_key: string
+          p_date: string
+          p_goal: number
+          p_user: string
+        }
+        Returns: number
+      }
+      csat_map_goal_set: {
+        Args: {
+          p_client_key: string
+          p_date: string
+          p_exam: string
+          p_grade: number
+          p_score: number
+          p_user: string
+        }
+        Returns: number
+      }
+      csat_map_seed: { Args: { p: Json }; Returns: Json }
+      csat_publish_hakpyeong: {
+        Args: { p_analyses: string[] }
+        Returns: {
+          analysis_id: string
+          item_id: string
+          ok: boolean
+          reason: string
+        }[]
+      }
+      csat_rereview_parent: {
+        Args: { p_analyst_run: string; p_item: string; p_persona: string }
+        Returns: string
+      }
+      csat_review_ledgers_import: {
+        Args: { p_batches: Json; p_followups: Json }
+        Returns: Json
+      }
+      csat_review_reveal: {
+        Args: { p_run: string }
+        Returns: {
+          analysis: Json
+          analysis_id: string
+          answer: number
+          answers: number[]
+        }[]
+      }
+      csat_review_solve: {
+        Args: { p_answer: number; p_note: string; p_run: string }
+        Returns: undefined
+      }
+      csat_review_sources_overlap: {
+        Args: { p_left: string; p_right: string }
+        Returns: boolean
+      }
+      csat_review_visual_ack: {
+        Args: {
+          p_asset: string
+          p_observation: string
+          p_run: string
+          p_sha256: string
+        }
+        Returns: undefined
+      }
+      csat_review_visual_bind_analysis: {
+        Args: { p_analysis: string; p_input_hash: string }
+        Returns: undefined
+      }
+      csat_review_visual_input: {
+        Args: { p_run: string }
+        Returns: {
+          asset_id: string
+          image_base64: string
+          image_sha256: string
+          input_hash: string
+          item: Json
+          pdf_page: number
+          pdf_sha256: string
+          units: Json
+          units_hash: string
+        }[]
+      }
+      csat_review_visual_register: {
+        Args: {
+          p_expected_asset?: string
+          p_image_base64: string
+          p_inspected_by: string
+          p_inspection: string
+          p_item: string
+          p_pdf_page: number
+          p_pdf_sha256: string
+          p_source_hash: string
+        }
+        Returns: string
+      }
       csat_source_eligibility_tally: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           blocked_by: string
           grade: string
           measured_at: string
           n: number
           v_level: number
+        }[]
+      }
+      csat_source_input_fingerprint: {
+        Args: {
+          a: Omit<
+            Database["public"]["Tables"]["library_articles"]["Row"],
+            Database["public"]["Tables"]["library_articles"]["ComputedFields"]
+          >
+        }
+        Returns: string
+      }
+      csat_source_inventory_live: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          blocked_by: Json
+          first_get: string
+          judged: number
+          last_get: string
+          legal_blocked: number
+          levelled: number
+          n: number
+          raw_purpose: number
+          source: string
+          status: string
         }[]
       }
       csat_source_is_eligible: {
@@ -8258,13 +18628,42 @@ export type Database = {
         Args: { p_article_id: string }
         Returns: boolean
       }
-      csat_source_rollup: { Args: never; Returns: Json }
+      csat_source_live_rollup: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          grade: string
+          measured_max: string
+          measured_min: string
+          n: number
+          policy_max: number
+          policy_min: number
+          source: string
+          with_items: number
+        }[]
+      }
+      csat_source_pipeline_live: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          discard: number
+          hold: number
+          judged: number
+          keep: number
+          keep_pending: number
+          last_get: string
+          levelled: number
+          pieces: number
+          source: string
+          total: number
+          undecided: number
+        }[]
+      }
+      csat_source_rollup: { Args: Record<PropertyKey, never>; Returns: Json }
       csat_source_snapshot_take: {
         Args: { p_by?: string }
         Returns: {
           duration_ms: number
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           rows_total: number
           taken_at: string
           taken_by: string
@@ -8275,6 +18674,35 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      csat_units_build_input: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          input_hash: string
+          passage: string
+          type_id: string
+        }[]
+      }
+      csat_valid_review_personas: {
+        Args: { p_analysis: string }
+        Returns: string[]
+      }
+      csat_valid_review_personas_many: {
+        Args: { p_analyses: string[] }
+        Returns: {
+          analysis_id: string
+          personas: string[]
+        }[]
+      }
+      csat_valid_review_personas_row: {
+        Args: {
+          a: Omit<
+            Database["public"]["Tables"]["csat_item_analyses"]["Row"],
+            Database["public"]["Tables"]["csat_item_analyses"]["ComputedFields"]
+          >
+        }
+        Returns: string[]
       }
       curriculum_bands: {
         Args: { p_words: string[] }
@@ -8315,7 +18743,10 @@ export type Database = {
           subject: string
         }[]
       }
-      db_health_live_snapshot: { Args: never; Returns: Json }
+      db_health_live_snapshot: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       db_health_run_action: {
         Args: {
           p_action: string
@@ -8325,6 +18756,10 @@ export type Database = {
           p_target?: string
         }
         Returns: Json
+      }
+      declare_reading_production_producer: {
+        Args: { p_agent: string; p_group_id: string }
+        Returns: undefined
       }
       decode_entities_in_stored_sentences: {
         Args: { p_book_id: string }
@@ -8358,10 +18793,37 @@ export type Database = {
         }[]
       }
       derive_learner_stage: { Args: { p_user_id: string }; Returns: string }
-      dict_categorical_distributions: { Args: never; Returns: Json }
-      dict_inflections_by_pos: { Args: never; Returns: Json }
-      dict_polysemy_count: { Args: never; Returns: Json }
-      dictation_overview: { Args: never; Returns: Json }
+      dict_authored_antonyms_apply: {
+        Args: { p_mode?: string; p_run_id?: string; payload: Json }
+        Returns: Json
+      }
+      dict_authored_antonyms_rollback: {
+        Args: { p_run_id: string }
+        Returns: Json
+      }
+      dict_authored_apply: { Args: { payload: Json }; Returns: Json }
+      dict_authored_mnemonic_apply: {
+        Args: { p_run_id?: string; payload: Json }
+        Returns: Json
+      }
+      dict_authored_mnemonic_rollback: {
+        Args: { p_run_id?: string }
+        Returns: Json
+      }
+      dict_authored_rollback: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      dict_categorical_distributions: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      dict_inflections_by_pos: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      dict_polysemy_count: { Args: Record<PropertyKey, never>; Returns: Json }
+      dictation_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       dictation_recent_misses: {
         Args: { p_limit?: number }
         Returns: {
@@ -8391,13 +18853,6 @@ export type Database = {
         Returns: boolean
       }
       en_spelling_variants: { Args: { p: string }; Returns: string[] }
-      enqueue_comic_jobs: {
-        Args: { p_book_ids: string[] }
-        Returns: {
-          queued: number
-          skipped: number
-        }[]
-      }
       enqueue_curation_jobs: {
         Args: { p_book_ids: string[] }
         Returns: {
@@ -8507,12 +18962,134 @@ export type Database = {
           word: string
         }[]
       }
+      factory_dcp_admit: {
+        Args: { p_body: Json; p_request_key: string }
+        Returns: Json
+      }
+      factory_dcp_attempt: {
+        Args: { p_answer: Json; p_delivery: string; p_mutation: string }
+        Returns: Json
+      }
+      factory_dcp_deliveries: { Args: { p_template: string }; Returns: Json }
+      factory_dcp_delivery_state: {
+        Args: { p_delivery: string }
+        Returns: string
+      }
+      factory_dcp_learning_current: {
+        Args: { p_order: string }
+        Returns: boolean
+      }
+      factory_dcp_open: { Args: { p_delivery: string }; Returns: Json }
+      factory_dcp_qualify: {
+        Args: { p_args: Json; p_dcp_item: string }
+        Returns: string
+      }
+      factory_lineage_actor: {
+        Args: { p_actor: string; p_write: boolean }
+        Returns: boolean
+      }
+      factory_lineage_canonical: {
+        Args: { depth?: number; v: Json }
+        Returns: string
+      }
+      factory_lineage_personal_current: {
+        Args: { p_order: string }
+        Returns: boolean
+      }
+      factory_lineage_read: {
+        Args: { p_actor: string; p_user: string; p_workspace: string }
+        Returns: Json
+      }
+      factory_lineage_replay: {
+        Args: {
+          p_action: string
+          p_actor: string
+          p_body: Json
+          p_request: string
+        }
+        Returns: string
+      }
+      factory_lineage_snapshot: { Args: { p_order: string }; Returns: Json }
+      factory_lineage_spec: {
+        Args: { p_definition: string; p_line: Json }
+        Returns: Json
+      }
+      factory_order_link_product: {
+        Args: {
+          p_actor: string
+          p_hash: string
+          p_id: string
+          p_order: string
+          p_quantity: number
+          p_reason: string
+          p_request: string
+          p_revision: number
+          p_signature: string
+        }
+        Returns: string
+      }
+      factory_order_open: {
+        Args: {
+          p_line: string
+          p_quantity: number
+          p_reason: string
+          p_request_key: string
+        }
+        Returns: string
+      }
+      factory_order_transition: {
+        Args: {
+          p_expected: string
+          p_order: string
+          p_qualification: string
+          p_reason: string
+          p_request_key: string
+          p_run_id: string
+          p_to: string
+        }
+        Returns: number
+      }
+      factory_product_order_is_current: {
+        Args: { p_id: string; p_revision: number }
+        Returns: boolean
+      }
+      factory_product_order_register: {
+        Args: {
+          p_actor: string
+          p_canonical: string
+          p_hash: string
+          p_quantity: number
+          p_reason: string
+          p_request: string
+          p_spec: Json
+        }
+        Returns: string
+      }
+      factory_product_order_withdraw: {
+        Args: {
+          p_actor: string
+          p_hash: string
+          p_id: string
+          p_reason: string
+          p_request: string
+          p_revision: number
+        }
+        Returns: string
+      }
       fill_lbv_resolution: {
         Args: { p_book_id?: string; p_only_new?: boolean }
         Returns: number
       }
+      finalize_reading_production_snapshot: {
+        Args: {
+          p_output_hash: string
+          p_snapshot_hash: string
+          p_snapshot_id: string
+        }
+        Returns: Json
+      }
       find_derivational_candidates: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           base: string
           base_cefr: string
@@ -8549,6 +19126,51 @@ export type Database = {
           lemma: string
         }[]
       }
+      fit_trial_abandon: { Args: { p_head_hash: string }; Returns: Json }
+      fit_trial_claim: {
+        Args: {
+          p_consent_scope: string
+          p_consent_version: string
+          p_pending_hash: string
+          p_user: string
+        }
+        Returns: Json
+      }
+      fit_trial_decline: {
+        Args: { p_pending_hash: string; p_user: string }
+        Returns: Json
+      }
+      fit_trial_freeze: {
+        Args: { p_chain: string; p_reason: string }
+        Returns: undefined
+      }
+      fit_trial_pending_summary: {
+        Args: { p_pending_hash: string; p_user: string }
+        Returns: Json
+      }
+      fit_trial_prepare: {
+        Args: { p_head_hash: string; p_pending_hash: string; p_user: string }
+        Returns: Json
+      }
+      fit_trial_record: {
+        Args: {
+          p_choice: number
+          p_correct: boolean
+          p_goal_selected: boolean
+          p_head_hash: string
+          p_new_head_hash: string
+        }
+        Returns: Json
+      }
+      fit_trial_result: { Args: { p_user: string }; Returns: Json }
+      fit_trial_summary: {
+        Args: { p_chain: string; p_expires: string }
+        Returns: Json
+      }
+      fit_trial_withdraw: {
+        Args: { p_link: string; p_user: string }
+        Returns: Json
+      }
       fix_chapter_html_entities: {
         Args: { p_book_id: string }
         Returns: {
@@ -8558,6 +19180,8 @@ export type Database = {
           old_len: number
         }[]
       }
+      fq_axes_valid: { Args: { p: Json }; Returns: boolean }
+      fq_role_ok: { Args: { p: Json; p_role: string }; Returns: boolean }
       funnel_summary: {
         Args: { p_days?: number }
         Returns: {
@@ -8592,9 +19216,12 @@ export type Database = {
         }[]
       }
       game_rank_window: { Args: { p_period: string }; Returns: string }
+      get_article_practice_receipt: {
+        Args: { p_attempt_id: string }
+        Returns: Json
+      }
       get_category_path: { Args: { cat_id: string }; Returns: string[] }
       get_chapter_content: { Args: { p_text_id: string }; Returns: string }
-      get_comic_format: { Args: { p_book_id: string }; Returns: string }
       get_judgment_sample: {
         Args: {
           p_chapter_idx?: number
@@ -8611,7 +19238,7 @@ export type Database = {
         }[]
       }
       get_lcp_config: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           internal_token: string
           vercel_base_url: string
@@ -8646,8 +19273,11 @@ export type Database = {
         Args: { p_book_id: string; p_chapters: Json; p_words: Json }
         Returns: undefined
       }
-      is_admin: { Args: never; Returns: boolean }
-      is_admin_or_curator: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_admin_or_curator: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_class_member: {
         Args: { p_class_id: string; p_uid: string }
         Returns: boolean
@@ -8662,12 +19292,153 @@ export type Database = {
       }
       is_valid_assignment_words: { Args: { p_words: Json }; Returns: boolean }
       join_class_by_code: { Args: { p_code: string }; Returns: string }
+      js_canonical_json: { Args: { p: Json }; Returns: string }
+      knowledge_grade_rank: { Args: { g: string }; Returns: number }
+      knowledge_import_claim: {
+        Args: { p_evidence: Json; p_item: Json }
+        Returns: string
+      }
+      knowledge_trial_sample_state: {
+        Args: { p_trial: string }
+        Returns: {
+          post_n: number
+          pre_n: number
+          signature: string
+        }[]
+      }
+      learner_workspace_plan_commit: {
+        Args: {
+          p_as_of: string
+          p_canon: string
+          p_client_key: string
+          p_expected_version: number
+          p_goal_version: number
+          p_note: string
+          p_plan: Json
+          p_reason: string
+          p_restore_of: number
+          p_template: string
+          p_template_tasks: string[]
+          p_user: string
+        }
+        Returns: {
+          plan_version: number
+          reused: boolean
+          workspace_id: string
+        }[]
+      }
+      learning_attempt_independence: {
+        Args: { p_attempt_id: number }
+        Returns: string
+      }
+      learning_attempt_record: {
+        Args: {
+          p_activity: string
+          p_answered_at?: string
+          p_application_id?: string
+          p_content_hash: string
+          p_help_level: string
+          p_is_correct: boolean
+          p_item_ref: string
+          p_mutation: string
+          p_phase: string
+          p_response: Json
+          p_sec: number
+          p_session_id: string
+          p_synthetic: boolean
+          p_task_key: string
+          p_trial_id?: string
+          p_user: string
+        }
+        Returns: {
+          attempt_id: number
+          outcome: string
+        }[]
+      }
+      learning_attempt_submit: {
+        Args: {
+          p_activity: string
+          p_answered_at: string
+          p_application_id: string
+          p_client_session_id: string
+          p_content_hash: string
+          p_help_level: string
+          p_is_correct: boolean
+          p_item_ref: string
+          p_mutation: string
+          p_phase: string
+          p_response: Json
+          p_reveal_mutation: string
+          p_sec: number
+          p_synthetic: boolean
+          p_task_key: string
+          p_trial_id?: string
+          p_user: string
+        }
+        Returns: {
+          attempt_id: number
+          outcome: string
+          session_id: string
+        }[]
+      }
+      learning_exposure_record: {
+        Args: {
+          p_analysis_version: number
+          p_client_exposure_id: string
+          p_cue_id: string
+          p_item_ref: string
+          p_kind: string
+          p_lecture_digest: string
+          p_lecture_version: number
+          p_occurred_at: string
+          p_source: string
+          p_synthetic?: boolean
+          p_user: string
+        }
+        Returns: number
+      }
+      learning_mutation_claim: {
+        Args: {
+          p_kind: string
+          p_mutation: string
+          p_payload: Json
+          p_target: string
+          p_user: string
+        }
+        Returns: string
+      }
+      learning_session_apply: {
+        Args: {
+          p_activity: string
+          p_application_id?: string
+          p_at: string
+          p_client_session_id: string
+          p_deleted?: boolean
+          p_explanation_viewed_at?: string
+          p_help_level: string
+          p_item_ref: string
+          p_mutation: string
+          p_phase: string
+          p_review_at?: string
+          p_stage: string
+          p_step: number
+          p_steps: number
+          p_synthetic?: boolean
+          p_task_key?: string
+          p_trial_id?: string
+          p_user: string
+        }
+        Returns: {
+          outcome: string
+          session_id: string
+        }[]
+      }
       library_seed_dedup_key: {
         Args: { p_author: string; p_title: string }
         Returns: string
       }
       list_book_chapter_quiz_catalog: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           book_id: string
           book_title: string
@@ -8675,16 +19446,6 @@ export type Database = {
           chapter_idx: number
           chapter_title: string
           question_count: number
-        }[]
-      }
-      list_book_comic_catalog: {
-        Args: never
-        Returns: {
-          author: string
-          book_v_level: number
-          library_book_id: string
-          panels_total: number
-          title: string
         }[]
       }
       list_book_support_vocab: {
@@ -8696,28 +19457,8 @@ export type Database = {
           word: string
         }[]
       }
-      list_comic_catalog: {
-        Args: never
-        Returns: {
-          author: string
-          book_chapter_count: number
-          book_v_level: number
-          chapters_total: number
-          cover_url: string
-          feature_rank: number
-          genre_norm: string
-          has_audio: boolean
-          is_picture_book: boolean
-          lexical_coverage: Json
-          library_book_id: string
-          panels_total: number
-          published_at: string
-          reading_minutes: number
-          title: string
-        }[]
-      }
       list_pd_comic_shelf: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           cover_url: string
           issues_published: number
@@ -8785,7 +19526,7 @@ export type Database = {
         }[]
       }
       maintain_reference_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           action: string
           analyzed_at: string
@@ -8798,6 +19539,7 @@ export type Database = {
         Returns: Json
       }
       methodology_read: { Args: { p_id?: string }; Returns: Json }
+      own_topics_apply: { Args: { payload: Json }; Returns: Json }
       peek_class_by_code: {
         Args: { p_code: string }
         Returns: {
@@ -8854,20 +19596,11 @@ export type Database = {
         Args: { p_user_id: string; p_v_levels?: number[] }
         Returns: Json
       }
-      preview_book_comic: {
-        Args: { p_book_id: string; p_limit?: number }
-        Returns: {
-          bubbles: Json
-          chapter_idx: number
-          image_url: string
-          page_order: number
-          stave_label: string
-        }[]
-      }
       process_library_pipeline_batch: {
         Args: { p_batch_size?: number }
         Returns: number
       }
+      promote_reading_adaptation: { Args: { p_request: Json }; Returns: Json }
       prune_article_vocab_sentences: {
         Args: { p_limit?: number }
         Returns: {
@@ -8887,6 +19620,10 @@ export type Database = {
           word_count: number
         }[]
       }
+      publish_reading_production_artifact: {
+        Args: { p_html: string; p_snapshot_hash: string; p_snapshot_id: string }
+        Returns: Json
+      }
       purge_ghost_vocab: { Args: { p_book_id?: string }; Returns: number }
       queue_seed_catalog_for_curation: {
         Args: {
@@ -8901,6 +19638,43 @@ export type Database = {
         }[]
       }
       quiz_target_per_chapter: { Args: { p_v_level: number }; Returns: number }
+      r5_exposure_key: {
+        Args: { p_kind: string; p_ref: string }
+        Returns: string
+      }
+      read_reading_order_production_trace: {
+        Args: { p_order_id: string }
+        Returns: Json
+      }
+      readable_from_cov: {
+        Args: { p_cov: Json; p_threshold: number }
+        Returns: number
+      }
+      reading_goal_append: {
+        Args: {
+          p_action: string
+          p_expected_previous_revision: number
+          p_goal_id: string
+          p_request_key: string
+          p_template_id: string
+          p_template_version: number
+        }
+        Returns: Json
+      }
+      reading_goal_load: { Args: Record<PropertyKey, never>; Returns: Json }
+      reading_goal_revision_json: {
+        Args: {
+          r: Omit<
+            Database["public"]["Tables"]["reading_goal_revision"]["Row"],
+            Database["public"]["Tables"]["reading_goal_revision"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
+      reading_goal_status_by_request_key: {
+        Args: { p_request_key: string }
+        Returns: Json
+      }
       recommend_word_sets_for_user: {
         Args: { p_interests?: string[]; p_user_id: string }
         Returns: {
@@ -8920,15 +19694,26 @@ export type Database = {
         Returns: string
       }
       record_funnel_event: {
-        Args: { p_event: string; p_meta?: Json; p_surface?: string }
+        Args: {
+          p_client_event_id?: string
+          p_event: string
+          p_meta?: Json
+          p_surface?: string
+        }
         Returns: number
       }
       record_pending_words: {
         Args: { p_lemmas: string[]; p_text_id?: string; p_user_id: string }
         Returns: number
       }
-      refresh_lemma_dominant_pos: { Args: never; Returns: undefined }
-      refresh_textbook_shelf_stats: { Args: never; Returns: undefined }
+      refresh_lemma_dominant_pos: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      refresh_textbook_shelf_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       refresh_user_known_word_count: {
         Args: { p_user_id: string }
         Returns: number
@@ -8938,6 +19723,49 @@ export type Database = {
         Returns: number
       }
       regexp_quote: { Args: { p: string }; Returns: string }
+      register_reading_product_order: {
+        Args: {
+          p_order_hash: string
+          p_order_id: string
+          p_order_revision: number
+        }
+        Returns: undefined
+      }
+      register_reading_production_agent_reviewer: {
+        Args: { p_agent: string; p_public_key: string }
+        Returns: string
+      }
+      register_reading_production_group: {
+        Args: {
+          p_evidence_document: Json
+          p_group_document: Json
+          p_group_id: string
+          p_group_revision: number
+          p_sections: Json
+        }
+        Returns: Json
+      }
+      register_reading_production_volume: {
+        Args: {
+          p_orders: Json
+          p_sections: Json
+          p_volume_id: string
+          p_volume_revision: number
+        }
+        Returns: Json
+      }
+      register_reading_promotion_authority: {
+        Args: {
+          p_benchmark_snapshot_hash: string
+          p_benchmark_version: string
+          p_generation: number
+          p_revoked_certificate_hashes: string[]
+          p_revoked_eligibility_hashes: string[]
+          p_trust_policy_hash: string
+          p_valid_until: string
+        }
+        Returns: undefined
+      }
       release_topic_corpus_claim: {
         Args: { p_error?: string; p_id: string; p_status: string }
         Returns: undefined
@@ -8976,15 +19804,6 @@ export type Database = {
           severity: string
           verdict: string
         }[]
-      }
-      save_comic_progress: {
-        Args: {
-          p_book_id: string
-          p_completed: boolean
-          p_last_index: number
-          p_total: number
-        }
-        Returns: undefined
       }
       save_extraction_judgment: {
         Args: {
@@ -9052,25 +19871,11 @@ export type Database = {
         Args: { p_book_id: string; p_chapter_idx: number }
         Returns: {
           id: string
-          q_order: number
-          type: string
-          question: string
-          question_ko: string | null
           options: Json
-        }[]
-      }
-      submit_book_chapter_quiz_answer: {
-        Args: {
-          p_book_id: string
-          p_chapter_idx: number
-          p_question_id: string
-          p_selected_index: number
-        }
-        Returns: {
-          id: string
-          correct: boolean
-          correct_index: number
-          source_snippet: string
+          q_order: number
+          question: string
+          question_ko: string
+          type: string
         }[]
       }
       select_book_chapter_vocab: {
@@ -9092,30 +19897,6 @@ export type Database = {
           v_level: number
           word: string
           word_register: string
-        }[]
-      }
-      select_book_comic: {
-        Args: { p_book_id: string; p_chapter_idx: number }
-        Returns: {
-          book_v_level: number
-          bubbles: Json
-          chapter_idx: number
-          image_url: string
-          page_order: number
-          stave_label: string
-          target_vocab: string[]
-        }[]
-      }
-      select_book_comic_all: {
-        Args: { p_book_id: string }
-        Returns: {
-          book_v_level: number
-          bubbles: Json
-          chapter_idx: number
-          image_url: string
-          page_order: number
-          stave_label: string
-          target_vocab: string[]
         }[]
       }
       select_coverage_for_words: {
@@ -9178,13 +19959,57 @@ export type Database = {
           title: string
         }[]
       }
+      serve_reading_production_artifact: {
+        Args: { p_snapshot_id: string }
+        Returns: Json
+      }
+      serve_reading_production_volume: {
+        Args: { p_volume_id: string }
+        Returns: Json
+      }
       set_word_familiarity: {
         Args: { p_lemma: string; p_v_level?: number; p_verdict: string }
         Returns: undefined
       }
-      show_limit: { Args: never; Returns: number }
+      shared_words_authored_sync: { Args: { p_limit?: number }; Returns: Json }
+      shared_words_authored_sync_rollback: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
       soundex: { Args: { "": string }; Returns: string }
+      source_lesson_check: { Args: { p_delivery: string }; Returns: string }
+      source_lesson_fact_state: {
+        Args: { p_delivery: string; p_user: string }
+        Returns: string
+      }
+      source_lesson_progress: {
+        Args: { p_delivery: string; p_lesson_sha: string }
+        Returns: Json
+      }
+      source_lesson_reflect: {
+        Args: {
+          p_attempt: string
+          p_body: Json
+          p_delivery?: string
+          p_lesson_sha: string
+          p_mutation: string
+        }
+        Returns: Json
+      }
+      source_lesson_repair_receipts: {
+        Args: { p_as_of: string; p_user: string }
+        Returns: Json
+      }
+      source_reject_codes_valid: { Args: { p: Json }; Returns: boolean }
+      source_seed_skeleton_valid: { Args: { p: Json }; Returns: boolean }
+      source_seed_terms_valid: { Args: { p: string[] }; Returns: boolean }
+      source_slot_order_should_stop: {
+        Args: { p_progress: Json; p_stop_rule: Json }
+        Returns: boolean
+      }
+      source_slot_type_of: { Args: { p_as_type: string }; Returns: string }
       stage_book_dict_candidates: {
         Args: { p_book_id: string }
         Returns: {
@@ -9194,9 +20019,328 @@ export type Database = {
         }[]
       }
       store_content_chunk: { Args: { p_content: string }; Returns: string }
+      story_admin_get_bundle: {
+        Args: { p_edition_version_id: string }
+        Returns: Json
+      }
+      story_admin_list_slots: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          coverage: string
+          edition_key: string
+          kind: string
+          latest_version_id: string
+          live_release_key: string
+          policy_id: string
+          qualifying_review_count: number
+          review_count: number
+          slot_id: string
+          source_id: string
+          version_count: number
+          withdrawn_release_count: number
+          work_key: string
+        }[]
+      }
+      story_admin_measurement: { Args: { p_version_id: string }; Returns: Json }
+      story_admin_publish: {
+        Args: { p_edition_version_id: string }
+        Returns: {
+          release_id: string
+          release_key: string
+        }[]
+      }
+      story_admin_record_rights: {
+        Args: {
+          p_asset: string
+          p_basis: string
+          p_evidence_ref: string
+          p_source_id: string
+          p_status: string
+        }
+        Returns: string
+      }
+      story_admin_register_policy: {
+        Args: { p_policy: Json; p_source_id: string }
+        Returns: {
+          created: boolean
+          edition_key: string
+          policy_id: string
+          policy_sha256: string
+          slot_id: string
+          target_sha256: string
+        }[]
+      }
+      story_admin_register_source: {
+        Args: { p_snapshot: Json }
+        Returns: {
+          created: boolean
+          identity_sha256: string
+          source_id: string
+          text_sha256: string
+        }[]
+      }
+      story_admin_series: { Args: Record<PropertyKey, never>; Returns: Json }
+      story_admin_set_series: {
+        Args: {
+          p_position: number
+          p_release_key: string
+          p_series_key: string
+          p_title: string
+        }
+        Returns: Json
+      }
+      story_admin_store_measurement: {
+        Args: { p_report: Json; p_version_id: string }
+        Returns: Json
+      }
+      story_admin_submit_edition: {
+        Args: { p_artifact: Json; p_slot_id: string }
+        Returns: {
+          activities_sha256: string
+          created: boolean
+          edition_sha256: string
+          edition_version_id: string
+        }[]
+      }
+      story_admin_submit_review: {
+        Args: { p_edition_version_id: string; p_review: Json }
+        Returns: {
+          created: boolean
+          qualifies: boolean
+          review_id: string
+          review_sha256: string
+        }[]
+      }
+      story_admin_withdraw: {
+        Args: { p_reason: string; p_release_key: string }
+        Returns: {
+          changed: boolean
+          release_key: string
+          withdrawn_at: string
+        }[]
+      }
+      story_catalog: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          completion_label: string
+          coverage: string
+          edition_key: string
+          hook_text: string
+          kind: string
+          published_at: string
+          release_key: string
+          target_cefr: string
+          title: string
+          unit_count: number
+          work_key: string
+        }[]
+      }
+      story_complete_unit: {
+        Args: { p_release_key: string; p_unit_index: number }
+        Returns: {
+          completed: boolean
+          completed_unit_count: number
+          completion_label: string
+          release_key: string
+          unit_count: number
+          unit_index: number
+        }[]
+      }
+      story_discovery: { Args: Record<PropertyKey, never>; Returns: Json }
+      story_my_progress: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          completed_at: string
+          completed_unit_count: number
+          completion_label: string
+          counts_as_original_text_completion: boolean
+          counts_as_work_completion: boolean
+          edition_key: string
+          furthest_unit_index: number
+          last_unit_index: number
+          release_available: boolean
+          release_key: string
+          unit_count: number
+          work_key: string
+        }[]
+      }
+      story_preview_unit: {
+        Args: { p_release_key: string; p_unit_index?: number }
+        Returns: Json
+      }
+      story_read_unit: {
+        Args: { p_release_key: string; p_unit_index: number }
+        Returns: {
+          release_key: string
+          unit_count: number
+          unit_index: number
+          unit_text: string
+          unit_title: string
+        }[]
+      }
+      story_reader_context: {
+        Args: { p_release_key: string; p_unit_index: number }
+        Returns: Json
+      }
+      story_reading_totals: { Args: Record<PropertyKey, never>; Returns: Json }
+      story_record_position: {
+        Args: { p_release_key: string; p_unit_index: number }
+        Returns: {
+          completed: boolean
+          completed_unit_count: number
+          furthest_unit_index: number
+          last_unit_index: number
+          release_key: string
+          unit_count: number
+        }[]
+      }
+      story_release_extras: { Args: { p_release_key: string }; Returns: Json }
+      story_release_guidance: {
+        Args: { p_release_key?: string }
+        Returns: {
+          background_load: string
+          cautions: Json
+          cognitive_demand: string
+          release_key: string
+          target_cefr: string
+        }[]
+      }
+      story_service_attest_validation: {
+        Args: { p_attestation: Json; p_edition_version_id: string }
+        Returns: {
+          attestation_id: string
+          binding_sha256: string
+          created: boolean
+        }[]
+      }
+      story_service_validation_input: {
+        Args: { p_edition_version_id: string }
+        Returns: Json
+      }
+      story_unit_activity: {
+        Args: {
+          p_activity_id: string
+          p_choice?: string
+          p_release_key: string
+        }
+        Returns: Json
+      }
+      story_unit_context_notes: {
+        Args: { p_release_key: string; p_unit_index: number }
+        Returns: Json
+      }
+      story_unit_reading_supports: {
+        Args: { p_release_key: string; p_unit_index: number }
+        Returns: Json
+      }
+      submit_article_practice: {
+        Args: {
+          p_article_id: string
+          p_choice: number
+          p_item_id: string
+          p_text_id: string
+        }
+        Returns: Json
+      }
+      submit_article_practice_receipted: {
+        Args: {
+          p_article_id: string
+          p_choice: number
+          p_item_id: string
+          p_presented: Json
+          p_text_id: string
+        }
+        Returns: Json
+      }
+      submit_article_practice_with_goal: {
+        Args: {
+          p_article_id: string
+          p_choice: number
+          p_goal_id: string
+          p_goal_revision: number
+          p_item_id: string
+          p_text_id: string
+        }
+        Returns: Json
+      }
+      submit_article_practice_with_goal_receipted: {
+        Args: {
+          p_article_id: string
+          p_choice: number
+          p_goal_id: string
+          p_goal_revision: number
+          p_item_id: string
+          p_presented: Json
+          p_text_id: string
+        }
+        Returns: Json
+      }
+      submit_book_chapter_quiz_answer: {
+        Args: {
+          p_book_id: string
+          p_chapter_idx: number
+          p_question_id: string
+          p_selected_index: number
+        }
+        Returns: {
+          correct: boolean
+          correct_index: number
+          id: string
+          source_snippet: string
+        }[]
+      }
       subscribe_article_word_set: {
         Args: { p_article_id: string }
         Returns: undefined
+      }
+      supply_annotation_matches: {
+        Args: { p_qualification: string }
+        Returns: boolean
+      }
+      supply_annotation_matches_i2: {
+        Args: { p_qualification: string }
+        Returns: boolean
+      }
+      supply_artifact_revision: {
+        Args: { p_kind: string; p_ref: string }
+        Returns: string
+      }
+      supply_artifact_revision_i1: {
+        Args: { p_kind: string; p_ref: string }
+        Returns: string
+      }
+      supply_artifact_revision_pre_dcp_admission: {
+        Args: { p_kind: string; p_ref: string }
+        Returns: string
+      }
+      supply_dcp_source_policy_ok: {
+        Args: { p_qualification: string }
+        Returns: boolean
+      }
+      supply_delivery_valid: { Args: { p_delivery: string }; Returns: boolean }
+      supply_delivery_valid_i1: {
+        Args: { p_delivery: string }
+        Returns: boolean
+      }
+      supply_delivery_valid_i2: {
+        Args: { p_delivery: string }
+        Returns: boolean
+      }
+      supply_human_decisions_ok: {
+        Args: { p_qualification: string }
+        Returns: boolean
+      }
+      supply_human_decisions_ok_human: {
+        Args: { p_qualification: string }
+        Returns: boolean
+      }
+      supply_learner_exposure: {
+        Args: { p_kind: string; p_ref: string; p_uid: string }
+        Returns: string
+      }
+      supply_learner_exposure_i1: {
+        Args: { p_kind: string; p_ref: string; p_uid: string }
+        Returns: string
       }
       surface_variants: { Args: { s: string }; Returns: string[] }
       sync_published_set_examples: {
@@ -9205,7 +20349,7 @@ export type Database = {
       }
       text_soundex: { Args: { "": string }; Returns: string }
       textbook_curriculum_vocab_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           list_tag: string
           word_count: number
@@ -9222,7 +20366,7 @@ export type Database = {
         }[]
       }
       textbook_shelf_inventory: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           explained_count: number
           item_count: number
@@ -9230,9 +20374,12 @@ export type Database = {
           v_level: number
         }[]
       }
-      textbook_shelf_refreshed_at: { Args: never; Returns: string }
+      textbook_shelf_refreshed_at: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       textbook_shelf_sources: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           item_count: number
           source_family: string
@@ -9256,7 +20403,7 @@ export type Database = {
         }[]
       }
       topic_corpus_overview: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           category_id: string
           claimed: number
@@ -9334,6 +20481,10 @@ export type Database = {
         }
         Returns: number
       }
+      user_v_level_is_diagnosed: {
+        Args: { p_user_id: string }
+        Returns: boolean
+      }
       validate_axis_level_entry: {
         Args: { p_axis_id: string; p_axis_type: string; p_level: number }
         Returns: boolean
@@ -9352,7 +20503,7 @@ export type Database = {
         Returns: Json
       }
       video_eval_overview: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           clean: number
           evaluated: number
@@ -9362,6 +20513,7 @@ export type Database = {
           total: number
         }[]
       }
+      video_is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       video_job_advance: {
         Args: {
           p_error?: string
@@ -9446,13 +20598,375 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      video_job_restart: {
+        Args: { p_kind: string; p_video_id: string }
+        Returns: {
+          bytes: number | null
+          captions: boolean | null
+          created_at: string
+          error: string | null
+          eval_at: string | null
+          eval_axes: Json | null
+          eval_fail: number | null
+          eval_pass: number | null
+          eval_unknown: number | null
+          formats_rendered: number | null
+          id: string
+          kind: string
+          note: string | null
+          packaged_at: string | null
+          published_at: string | null
+          rendered_at: string | null
+          scenes: number | null
+          seconds: number | null
+          stage: string
+          stage_before_fail: string | null
+          thumb: boolean | null
+          updated_at: string
+          video_id: string
+          voice_clips: number | null
+          voiced_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_jobs"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       video_jobs_overview: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           n: number
           newest: string
           oldest: string
           stage: string
+        }[]
+      }
+      video_request_add_revision: {
+        Args: {
+          p_author: string
+          p_checks: Json
+          p_design: Json
+          p_id: string
+          p_plan: Json
+        }
+        Returns: {
+          author: string
+          checks: NonNullable<Json>
+          created_at: string
+          design: NonNullable<Json>
+          id: string
+          plan: NonNullable<Json>
+          request_id: string
+          rev: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_request_revisions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      video_request_advance: {
+        Args: {
+          p_error: string
+          p_id: string
+          p_phase: string
+          p_video_id: string
+        }
+        Returns: {
+          applied_at: string | null
+          audience: string
+          created_at: string
+          created_by: string | null
+          current_rev: number
+          domain_id: string
+          error: string | null
+          formats: string[]
+          id: string
+          memo: string
+          mode: string
+          phase: string
+          purpose: string
+          target_key: string
+          target_label: string
+          updated_at: string
+          video_id: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_requests"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      video_request_cancel: {
+        Args: { p_id: string }
+        Returns: {
+          applied_at: string | null
+          audience: string
+          created_at: string
+          created_by: string | null
+          current_rev: number
+          domain_id: string
+          error: string | null
+          formats: string[]
+          id: string
+          memo: string
+          mode: string
+          phase: string
+          purpose: string
+          target_key: string
+          target_label: string
+          updated_at: string
+          video_id: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_requests"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      video_request_create: {
+        Args: {
+          p_audience: string
+          p_domain: string
+          p_formats: string[]
+          p_memo: string
+          p_mode?: string
+          p_purpose: string
+          p_target_key: string
+          p_target_label: string
+        }
+        Returns: {
+          applied_at: string | null
+          audience: string
+          created_at: string
+          created_by: string | null
+          current_rev: number
+          domain_id: string
+          error: string | null
+          formats: string[]
+          id: string
+          memo: string
+          mode: string
+          phase: string
+          purpose: string
+          target_key: string
+          target_label: string
+          updated_at: string
+          video_id: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_requests"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      video_request_record_evaluation: {
+        Args: { p_id: string; p_outcome: Json; p_spec: Json }
+        Returns: {
+          id: string
+          measured_at: string
+          outcome: NonNullable<Json>
+          request_id: string
+          rev: number
+          spec: NonNullable<Json>
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_request_evaluations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      video_request_review: {
+        Args: {
+          p_comment: string
+          p_decision: string
+          p_id: string
+          p_rev: number
+        }
+        Returns: {
+          applied_at: string | null
+          audience: string
+          created_at: string
+          created_by: string | null
+          current_rev: number
+          domain_id: string
+          error: string | null
+          formats: string[]
+          id: string
+          memo: string
+          mode: string
+          phase: string
+          purpose: string
+          target_key: string
+          target_label: string
+          updated_at: string
+          video_id: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_requests"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      video_restore: {
+        Args: { p_video_id: string }
+        Returns: {
+          purged_at: string | null
+          reason: string
+          rerender_requested_at: string | null
+          restored_at: string | null
+          retired_at: string
+          retired_by: string | null
+          video_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_retirements"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      video_retire: {
+        Args: { p_reason: string; p_video_id: string }
+        Returns: {
+          purged_at: string | null
+          reason: string
+          rerender_requested_at: string | null
+          restored_at: string | null
+          retired_at: string
+          retired_by: string | null
+          video_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_retirements"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      video_retire_mark_purged: {
+        Args: { p_video_id: string }
+        Returns: {
+          purged_at: string | null
+          reason: string
+          rerender_requested_at: string | null
+          restored_at: string | null
+          retired_at: string
+          retired_by: string | null
+          video_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_retirements"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      video_retire_rerendered: {
+        Args: { p_video_id: string }
+        Returns: {
+          purged_at: string | null
+          reason: string
+          rerender_requested_at: string | null
+          restored_at: string | null
+          retired_at: string
+          retired_by: string | null
+          video_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "video_retirements"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      workspace_delivery_attempt_record: {
+        Args: { p_attempt: number; p_delivery: string; p_request_key: string }
+        Returns: string
+      }
+      workspace_delivery_current: {
+        Args: { p_delivery: string }
+        Returns: boolean
+      }
+      workspace_delivery_record: {
+        Args: {
+          p_approval: string
+          p_line: string
+          p_order: string
+          p_qualification: string
+          p_request_key: string
+        }
+        Returns: string
+      }
+      workspace_delivery_record_i1: {
+        Args: {
+          p_approval: string
+          p_line: string
+          p_order: string
+          p_qualification: string
+          p_request_key: string
+        }
+        Returns: string
+      }
+      workspace_delivery_record_i2: {
+        Args: {
+          p_approval: string
+          p_line: string
+          p_order: string
+          p_qualification: string
+          p_request_key: string
+        }
+        Returns: string
+      }
+      workspace_delivery_record_pre_ai_review: {
+        Args: {
+          p_approval: string
+          p_line: string
+          p_order: string
+          p_qualification: string
+          p_request_key: string
+        }
+        Returns: string
+      }
+      workspace_delivery_record_pre_dcp_admission: {
+        Args: {
+          p_approval: string
+          p_line: string
+          p_order: string
+          p_qualification: string
+          p_request_key: string
+        }
+        Returns: string
+      }
+      workspace_delivery_record_pre_supersession: {
+        Args: {
+          p_approval: string
+          p_line: string
+          p_order: string
+          p_qualification: string
+          p_request_key: string
+        }
+        Returns: string
+      }
+      workspace_demand_record: {
+        Args: { p_canonical: string }
+        Returns: string
+      }
+      workspace_line_fulfillment: {
+        Args: { p_line: string }
+        Returns: {
+          delivered_total: number
+          delivered_valid: number
+          requested: number
+          shortfall: number
         }[]
       }
     }

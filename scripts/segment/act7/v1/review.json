@@ -1,0 +1,502 @@
+{
+ "rereviewed": true,
+ "reviewer": "independent agent (claude-opus-5-5), not author; re-review of revised texts",
+ "date": "2026-12-05",
+ "scope": "scripts/segment/act7/v1/texts.json — 30 texts, 3 series x 10 (v1-nina-pip, v1-lulu-class, v1-lake-boat)",
+ "definitions": "docs/curriculum/ORIGINAL_GATES.md (O2, O6) · docs/curriculum/AGE_BAND_CRITERIA.md · segment-design.inbox.md 7막",
+ "summary": {
+  "PASS": 29,
+  "FAIL": 1,
+  "items_with_WARN": 12
+ },
+ "leftover_check": "No Rose, Happy, Will, Snow, Bell, farm, old dog or river remain in any body. Baby-rabbit duplication within V1 resolved (hedgehogs in nina-pip). Kit name Corn removed from lulu-class (now Cake), so no clash with the duckling Corn.",
+ "items": [
+  {
+   "series": "v1-nina-pip",
+   "episode": 1,
+   "title": "A Box at the Door",
+   "O2": "NA (story; no checkable claims)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS (Nina named by Mom; dog named Pip in last line)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 2,
+   "title": "Dad's Sock",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "FAIL — 'look under his ball': a dog's ball cannot hide three socks; the scene's reveal does not make physical sense",
+    "verdict": "PASS"
+   }
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 3,
+   "title": "The First Walk",
+   "O2": "PASS (puppies start walks after vaccinations)",
+   "O6": "WARN — 'My dog sits... / The dog stops.' switches 'my dog' -> 'The dog' once; acceptable ('lead' British, used consistently)",
+   "age_band": "PASS (Dad present)",
+   "continuity": "PASS",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": [
+    "Optional: 'Pip stops. The cat stops.'"
+   ]
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 4,
+   "title": "The Cat on the Wall",
+   "O2": "PASS (water, not milk)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS (cat's white foot removed; green eyes)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 5,
+   "title": "Out in the Rain",
+   "O2": "NA",
+   "O6": "PASS",
+   "age_band": "WARN — child runs alone into a flooded street to a parked car; Mom is home but not with her",
+   "continuity": "PASS",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": [
+    "Optional: 'Mom and I put on our coats and run after him.'"
+   ]
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 6,
+   "title": "Two Friends",
+   "O2": "NA",
+   "O6": "PASS ('wake her up' fixed)",
+   "age_band": "PASS",
+   "continuity": "PASS (cat named Night here, used from ep7)",
+   "style": "WARN — name reason line acceptable at V1",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 7,
+   "title": "Where Is Pip?",
+   "O2": "NA",
+   "O6": "PASS",
+   "age_band": "WARN — child follows the cat alone down the street to behind a stranger's house",
+   "continuity": "PASS",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": [
+    "Optional: 'Dad and I go after her.'"
+   ]
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 8,
+   "title": "Who Lives Under the Tree?",
+   "O2": "WARN — hedgehogs are nocturnal; a mother leading young out in the morning (same morning as ep7) is unusual. Nest under tree roots, brown spiny animal, small young: true",
+   "O6": "WARN — 'It is a hedgehog! / Then two very small ones come out after her.' pronoun shifts it -> her with no cue that it is a mother",
+   "age_band": "PASS",
+   "continuity": "PASS (two young; matches ep10)",
+   "style": "WARN — 'This is their home.' borderline; fine",
+   "verdict": "PASS",
+   "fixes": [
+    "'It is a mother hedgehog!' (fixes the pronoun)",
+    "Optional: move ep7 to 'This evening' so the hedgehogs are out at dusk"
+   ]
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 9,
+   "title": "Washing Pip",
+   "O2": "NA",
+   "O6": "PASS (bath now introduced)",
+   "age_band": "PASS (Mom present)",
+   "continuity": "PASS (dirty from ep7)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 10,
+   "title": "Our Street Party",
+   "O2": "PASS (hedgehogs foraging in grass in the evening; young grown in weeks)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS (mother + two young, as ep8; old house/tree from ep7)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 1,
+   "title": "A New Friend in Class",
+   "O2": "PASS (white rabbits with red eyes are albino)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS (Ben, Lulu introduced)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 2,
+   "title": "Food for Lulu",
+   "O2": "WARN — 'Not too many' is correct, but the rabbit still gets two whole apples plus a small one; models over-feeding",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": [
+    "'My friend gives her a piece of apple.' / 'Then he gives her another piece.' / '...gives her one more, a very small one.'"
+   ]
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 3,
+   "title": "The Open Door",
+   "O2": "PASS (rabbits chew wood/pencils)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 4,
+   "title": "A House for Lulu",
+   "O2": "PASS (outside painted)",
+   "O6": "PASS",
+   "age_band": "PASS (teacher present)",
+   "continuity": "PASS",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 5,
+   "title": "Lulu Comes Home with Me",
+   "O2": "PASS (hold with two hands, sit on floor — correct handling)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS (her house taken home)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 6,
+   "title": "In the Garden",
+   "O2": "PASS (binky jumps)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 7,
+   "title": "Is Lulu Sick?",
+   "O2": "PASS (pregnant on arrival; ~31-day gestation fits the ~2-3 week timeline)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS (pregnancy cue added)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 8,
+   "title": "Five Little Rabbits",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — WARN: 'no hair' is acceptable at this level ('no fur' is more exact).",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "PASS",
+    "verdict": "PASS"
+   }
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 9,
+   "title": "Names for the Babies",
+   "O2": "PASS (eyes open ~10 days, fur by 2 weeks)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS (2 white + 2 black + 1 brown = 5; Milk, Bread, Cake, Apple, Little Foot = 5)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 10,
+   "title": "Goodbye, Little Ones",
+   "O2": "PASS (rehomed after weaning, end of school year)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS (four rehomed: Milk, Bread, Cake, Apple; Little Foot stays)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lake-boat",
+   "episode": 1,
+   "title": "A House on the Water",
+   "O2": "PASS (houseboats on lakes exist)",
+   "O6": "WARN — 'I walk on to the boat' -> 'onto'",
+   "age_band": "PASS (grandmother present)",
+   "continuity": "PASS (narrator is a boy)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": [
+    "'I walk onto the boat.'"
+   ]
+  },
+  {
+   "series": "v1-lake-boat",
+   "episode": 2,
+   "title": "Morning Ducks",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "PASS",
+    "verdict": "PASS"
+   }
+  },
+  {
+   "series": "v1-lake-boat",
+   "episode": 3,
+   "title": "The Little Duck",
+   "O2": "PASS (yellow-and-brown mallard duckling; peeping)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS (Corn named)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lake-boat",
+   "episode": 4,
+   "title": "Where Is Corn?",
+   "O2": "PASS (lost ducklings joining another brood happens)",
+   "O6": "PASS",
+   "age_band": "WARN — child in a small boat with Grandmother (supervised) but no life jacket",
+   "continuity": "PASS (mother + four little ones)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": [
+    "Optional: 'We put on our life jackets and get in her small boat.'"
+   ]
+  },
+  {
+   "series": "v1-lake-boat",
+   "episode": 5,
+   "title": "Fish for Dinner",
+   "O2": "NA",
+   "O6": "PASS",
+   "age_band": "WARN — small boat, supervised, no life jacket; fish falls into boat, not child into water",
+   "continuity": "PASS",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": [
+    "Optional: life-jacket line as ep4"
+   ]
+  },
+  {
+   "series": "v1-lake-boat",
+   "episode": 6,
+   "title": "The Night of the Wind",
+   "O2": "PASS (ducks huddle in reeds in storms)",
+   "O6": "WARN — 'Grandmother takes her coat' but they only look from the door",
+   "age_band": "PASS (stay inside)",
+   "continuity": "PASS (Corn with new family)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": [
+    "Optional: drop the coat sentence or 'Grandmother takes her little light.'"
+   ]
+  },
+  {
+   "series": "v1-lake-boat",
+   "episode": 7,
+   "title": "The Tree After the Wind",
+   "O2": "PASS (fallen nest with blue eggs)",
+   "O6": "PASS ('branches')",
+   "age_band": "PASS (with Grandmother)",
+   "continuity": "PASS (two eggs)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lake-boat",
+   "episode": 8,
+   "title": "Two Small Birds",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "PASS",
+    "verdict": "PASS"
+   }
+  },
+  {
+   "series": "v1-lake-boat",
+   "episode": 9,
+   "title": "First Time in the Sky",
+   "O2": "PASS (blue eggs + brown with red front = robin; juveniles are speckled, red front comes later — acceptable simplification)",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-lake-boat",
+   "episode": 10,
+   "title": "The Last Day",
+   "O2": "PASS",
+   "O6": "PASS",
+   "age_band": "PASS",
+   "continuity": "PASS (Corn bigger with brood; birds with red fronts as ep9; nest from ep7)",
+   "style": "PASS",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 11,
+   "title": "Snow on Our Street",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — re-checked after fix: 'snowman'.",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 12,
+   "title": "The Lost Ball",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 13,
+   "title": "Happy Birthday, Pip",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — WARN (remaining, minor): Pip came as a puppy a year ago, so 'one year old' is slightly off; 'Night goes to the dog bed too' fixed the ambiguity.",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [
+    "Today it is one year since my dog came to us."
+   ],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 11,
+   "title": "Back to School",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 12,
+   "title": "A New Boy",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 13,
+   "title": "Three Friends",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — re-checked after fix: 'look out at it' is natural.",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  }
+ ],
+ "cross_rung": {
+  "previous_overlaps_resolved": [
+   "Rose/Happy -> Nina/Pip; shoe plot -> Dad's sock",
+   "Will/Snow -> Ben/Lulu",
+   "Grandparent farm -> Grandmother's houseboat on a lake (no farm, no old dog, no river)",
+   "Within-V1 baby rabbits -> hedgehog family in nina-pip"
+  ]
+ }
+}

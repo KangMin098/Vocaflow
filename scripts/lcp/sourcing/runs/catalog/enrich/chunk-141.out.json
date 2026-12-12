@@ -1,0 +1,630 @@
+{
+ "items": [
+  {
+   "id": "c8dab466-40ed-4d92-963d-d77dd49c3f3e",
+   "appeal": "인류는 수천 년간 숲을 없앴다 — 숲이 다시 넓어지는 첫 세대가 될 수 있을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8e012da-c9c3-4432-9fa5-76b443084faf",
+   "appeal": "호주 의원 바너비 조이스가 국민당을 탈당했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8ed484d-4ab1-48f6-969f-8265281170f4",
+   "appeal": "보는 사람의 눈에 달렸다 — 관료제와 음성 기록이 얽힌 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8ee320f-0cab-4d68-acde-a98904746834",
+   "appeal": "대서양 연안 캐나다의 초기 기독교 선교사 여섯 명의 짧은 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8f2ca58-40f9-41cd-8b76-3918a27162f6",
+   "appeal": "자기가 신이라고 말하는 노인 — 재단은 그를 어떻게 다룰까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8f4869c-ae28-4df9-94b6-f76608bfd243",
+   "appeal": "빨간 지붕 새집에 이사 온 네 남매 — 블라이튼의 가족 이야기.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c90fd56e-67e0-45fb-9cf5-974388558617",
+   "appeal": "\"한 번도 투표해 본 적 없다\" — 아이티 의사가 시민 참여를 가르치기 시작했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c91d108f-c13d-4ca8-a652-106084b5f96a",
+   "appeal": "세계는 최근 덜 민주적이 되었다 — 데이터로 본 후퇴.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c921584e-d6f6-4513-8969-5d3e0b515c5f",
+   "appeal": "극장 강도 사건과 이상한 꾸러미 — 파이브 파인드아우터스 10권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c9361f57-41e6-40d5-aa57-232b463ef510",
+   "appeal": "17세기 프랑스 탐험가 다니엘 뒤 뤼의 짧은 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c959ac62-7b4e-4d5e-8d25-338217c471fb",
+   "appeal": "기후 불의 앞에서 아프리카는 COP31에서 무엇을 요구해야 하나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c961fa0f-e7b2-49ab-a076-9f6d34cf0315",
+   "appeal": "다섯 대통령을 경호한 비밀경호국 요원 스탈링의 백악관 회고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c96211af-f4ce-4cc7-bede-6f489e9dec5d",
+   "appeal": "체르노빌과 후쿠시마로 실제 몇 명이 숨졌을까 — 데이터로 본 원자력 안전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "c965b2bc-a4f9-4cc4-9a40-847c04b30426",
+   "appeal": "아이들 캠프의 라마가 사육 중 세계 최고령으로 인정받았다.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "c966d4cb-702c-4277-951f-48a015895385",
+   "appeal": "사람 뼈 속에 사는 곤충 군집 — 소름 돋는 초기 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c9756687-3085-4f4e-921a-c02de7b82011",
+   "appeal": "2025년 2월 19일 세계 뉴스 사진 모음 — 사진 설명을 짧은 영어로.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "c97ab621-0ba1-468f-ac3b-fe3cce16015d",
+   "appeal": "NASA 에임스 연구소의 9월 이달의 연구자 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "c990849e-080e-4ea7-8430-33daf5c30fc9",
+   "appeal": "부패 사건에서 도망친 화학자가 황야에서 만난 위험한 꿀 — 모험 소설.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c9bca689-bbb6-43e9-a5ae-7f4b8f818e8d",
+   "appeal": "스네이크강 목장에 가축 도둑이 들끓는다 — 헤이콕스의 서부 활극.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c9d66bb0-b322-440a-a631-79bddc362d69",
+   "appeal": "플레이할 수 있는 SCP — 직접 선택하며 읽는 RPG형 문서.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9db6470-70c7-4e18-9917-363fec42491f",
+   "appeal": "누가 투표하고 왜 안 할까 — 유권자 등록·투표율·선거운동을 다룬 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9ed08b5-808b-4e10-91dc-953f9f47e364",
+   "appeal": "에너지 전환에 필요한 핵심 광물은 어느 나라에 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9f06a6b-4e01-4435-932f-ff2d9293d341",
+   "appeal": "뮌헨을 배경으로 한 사랑과 고통의 이야기 — 독일어 단편집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca0d1aae-9cef-4863-bab1-e66962ae497a",
+   "appeal": "가장 많은 사람을 죽이는 동물은 상어가 아니라 모기다 — 막을 수 있을까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca1189b3-5c37-4c93-8ad5-1031e8f558d2",
+   "appeal": "우즈베키스탄이 아르테미스 협정의 77번째 서명국이 됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca22162a-72b2-4413-a508-2dcb44196b54",
+   "appeal": "텍사스 작은 마을의 재향군인의 날 행사를 위키뉴스가 직접 취재했다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca24643a-0634-4466-bca3-f5565d8ce0a1",
+   "appeal": "헨리 8세의 딸 엘리자베스, 위험한 궁정에서 살아남은 어린 시절 — 영화화된 역사소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "ca26dc56-d5cd-4cb1-a482-5a8cca2bc3de",
+   "appeal": "종이 위 그림 속에 사는 소녀 캐시 — 쓸쓸하고 다정한 SCP.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca2d51cc-42ad-4522-8584-a2bcb32d80ec",
+   "appeal": "소말리아 난민에서 미국 하원의원이 된 일한 오마르의 프로필.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca3281f2-0616-47d7-83a3-9dcca97b82b2",
+   "appeal": "미국의 기대수명은 왜 다른 부국보다 낮을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca3b1f0c-a194-4c11-8e40-acdb0d82e220",
+   "appeal": "떠나지 않는 손님 — 강박과 공포가 얽힌 6000번대 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ca3b61fc-5142-40ad-91ed-ae13d28bb7cf",
+   "appeal": "『데카메론』의 보카치오 — 르네상스 인문주의자의 생애와 작품.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca3e81c0-da5f-4f61-98c8-aea03d75486c",
+   "appeal": "토끼는 어떻게 사자를 속이고 살아남았을까? 지혜로 이긴 옛이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca622082-7bf1-4da6-8270-2f34b7ad9b3f",
+   "appeal": "일과 고용에 관한 모든 데이터와 글을 모은 주제 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca790fc2-40df-4542-8bf9-ad46341f64e4",
+   "appeal": "\"세상에서 제일 짱인 도마뱀\" — SCP-682를 아이처럼 쓴 농담 문서.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca7ef522-b76c-4018-bc1b-6ea681edb01b",
+   "appeal": "궤도 위 물체를 더 선명하게 보는 기술을 찾는 NASA 상금 공모.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca84a718-aa0e-4d5c-b539-fb3604dbc64f",
+   "appeal": "실패 직전으로 몰린 평범한 남자가 범죄에 발을 들인다 — 청소년 범죄 소설.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "cab0d877-48e7-49c2-8543-56d0f69835f9",
+   "appeal": "말라 버린 행성에서 잠든 화성인들 — 『화성 밀항자』 후속 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cabe49ff-4d14-4637-bc25-19239ee071a2",
+   "appeal": "프랑스 후작과 영국 상속녀의 이국적 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "caf7d701-80d8-49c1-9797-7bf3a74a88ae",
+   "appeal": "\"AI 거버넌스는 원주민을 존중해야 한다\" — 차드 환경운동가 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cafffd24-1acf-4cbe-adbc-05e548addda2",
+   "appeal": "푸른 눈과 다이아몬드 — 짧은 판타지 단편(줄거리 정보 없음).",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb0276ad-79da-4024-9bfb-a34ae3c17c86",
+   "appeal": "라코스테가 악어 로고를 멸종위기 동물로 바꾼 한정판을 낸다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb051fda-e716-4de1-9f74-8d2bb15bf45f",
+   "appeal": "I, V, X, L, C — 로마 숫자는 어떻게 읽고 쓸까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb114e98-b224-4859-8b0e-68b7225571e9",
+   "appeal": "휴스턴 존슨 우주센터 65년 — 그때와 지금.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb167150-b94a-4a18-a892-43bb7599b147",
+   "appeal": "아삼주의 시민권 개정법 경로는 왜 외면받았나 — 국적의 경계에 선 사람들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb1f54b9-36ab-40f3-92c1-5f17fee91fb4",
+   "appeal": "남자가 여자보다 많은 금성 — 어맨더는 어떤 선택을 할까. 윈덤의 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb2b3592-2327-481d-9cd6-1a7f25f89cc6",
+   "appeal": "스코틀랜드 황야의 프랑스 귀족 — 버컨의 첫 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "cb48cd86-83b8-407a-be80-678a970b36bb",
+   "appeal": "아주 현대적인 결혼, 그리고 이혼 — 1920년대 재즈 시대 여성의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "cb568dda-df85-474b-8b82-90e1418c6dbf",
+   "appeal": "무엇이든 먹어 치우는 토끼 월터 — 귀엽지만 위험한 SCP.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb5cbb66-8c74-4bf9-8a37-d434516a13b1",
+   "appeal": "20세기 초 캐나다 시골의 옛 과수원을 배경으로 한 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb5da9a9-4e17-4be3-8b78-74e1e2d22cdd",
+   "appeal": "세상에서 가장 오래된 종교 중 하나, 힌두교 — 쉬운 영어 기초 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb5ea3dd-3b71-486f-b831-253f1ae6c481",
+   "appeal": "컨트리 소녀에서 세계 최고 팝스타로 — 테일러 스위프트를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.7,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb6641aa-24f4-4664-a3f4-7a3a4c86d8c5",
+   "appeal": "끝없이 이어지는 노란 방 '백룸' — 인터넷 괴담에서 나온 A24 공포 영화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb6e7043-650f-4b4e-81ea-8434f8b4e574",
+   "appeal": "두려움만이 — 진홍 왕 세계관 속 따뜻한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb73172c-8c3f-47fa-8677-00f9389e80a2",
+   "appeal": "유리벽 같은 계층 사이를 오가는 사람들 — 보텀의 단편 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb78a658-14e8-4d92-8a3c-508549d2969e",
+   "appeal": "어느 날 남자와 여자가 서로의 세계에서 사라졌다 — 성별로 갈라진 인류의 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "cb7bace7-cb86-4305-ba6d-a837900d6ec5",
+   "appeal": "거기 없었던 건물 — 공감과 인지 위해가 얽힌 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb8bec7e-e055-4fd2-b6e4-5c820e98cb4c",
+   "appeal": "은퇴한 목사가 영적 문제에 사로잡힌 가족 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbab3cad-fa8f-4365-9835-9c350b130d57",
+   "appeal": "화성을 향하던 로켓이 금성에 떨어졌다 — 카슨 내피어의 모험 1권.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "cbae85a6-f362-4b5b-8f62-c14625c203ff",
+   "appeal": "화학을 처음 배우는 이들을 위한 입문 교과서.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  }
+ ]
+}

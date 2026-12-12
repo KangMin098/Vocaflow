@@ -7,6 +7,7 @@ import { Check, Volume2 } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { ComicBadge } from '@/components/comic/ComicBadge'
 import { bookCover } from '@/lib/library/book-cover'
+import { readableLabel } from '@/lib/library/readable-level'
 import { resolveBookCoverImageUrl } from '@/lib/library/generated-book-covers'
 import { GradientBookCover } from '@/components/library/shared/GradientBookCover'
 import { countReadableChapters, judgeIPlusOne } from '@/lib/library/i-plus-one'
@@ -59,7 +60,7 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
           </p>}
           <p className="book-title-card__author">{book.author ?? '\u00a0'}</p>
           <p className="book-title-card__metadata" data-book-card-metadata>
-            {[level, book.genre_norm ?? (book.book_v_level != null ? `V${book.book_v_level}` : null)].filter(Boolean).join(' · ')}
+            {[level, book.genre_norm ?? (book.readable_from_v != null ? readableLabel(book.readable_from_v) : null)].filter(Boolean).join(' · ')}
             {book.has_audio && <span><Volume2 size={12} aria-hidden />오디오</span>}
             {book.has_comic && <ComicBadge variant="tile" />}
           </p>

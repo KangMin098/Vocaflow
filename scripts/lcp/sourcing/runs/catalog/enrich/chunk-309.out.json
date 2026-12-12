@@ -1,0 +1,320 @@
+{
+ "items": [
+  {
+   "id": "eed5b1d5-5069-407a-9199-a7c652c5cbe1",
+   "appeal": "중국에서 살아온 선교사의 자서전. 가족과 전도가 만나는 생활을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ef0920b6-ab2f-4015-b1c0-0b1b422cfdad",
+   "appeal": "미국 섬유 노동자의 생애들. 일하는 사람들의 시간을 전기로 만난다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ef70ee81-2af1-4b69-81ee-96258354d052",
+   "appeal": "시카고의 사람과 사회 조건을 읽는다. 도시의 삶을 전기로 살펴보는 책.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "efcc9e72-f986-4135-a370-685c7bbbf71e",
+   "appeal": "어린이를 위해 모은 이야기들. 여러 작품을 만나 취향을 찾아본다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  },
+  {
+   "id": "f052cc6e-ffc3-4b82-a988-f67958e06abb",
+   "not_a_work": true,
+   "why": "고교 소설 독서를 위한 주제 색인·서지 목록"
+  },
+  {
+   "id": "f16c7608-f692-4789-bb0b-83a46fe0090e",
+   "not_a_work": true,
+   "why": "소설 1,400편을 분류·주석한 독서 안내·서지 목록"
+  },
+  {
+   "id": "f1dedd16-0746-4b74-80e4-221488b8917e",
+   "appeal": "미시간 잭슨 카운티에서 가브리엘이 찾는 것. 지역을 배경으로 한 소설을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "f2315765-32c6-4694-b162-276ff929886b",
+   "appeal": "1838년 대관식의 여름. 역사적 축일이 인물들의 일상과 만나는 소설.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "f242615e-abea-4faa-9635-da275e129db8",
+   "appeal": "테리와 해적들의 모험. 연속되는 사건을 따라가는 청소년 이야기를 만난다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  },
+  {
+   "id": "f2850d83-91a7-41d2-8c82-c42448be3c76",
+   "appeal": "피터 파이퍼의 발음 연습. 비슷한 소리를 또렷하게 말하는 재미를 찾아본다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  },
+  {
+   "id": "f2edf992-4230-40fc-b3f6-7c40cd0e4e98",
+   "appeal": "펠리시아나 지역의 옛 정치와 사람들. 한 장소의 역사를 생애로 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "f30e0bc9-261a-45b4-83e1-3226b151a16c",
+   "appeal": "아르메니아 학살을 겪은 이민자의 기록. 살아남아 건너온 삶을 당사자의 말로 읽는다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": [
+    "학살"
+   ]
+  },
+  {
+   "id": "f4616370-9e17-4dbf-ab24-0bbca5d35a9d",
+   "appeal": "세계대전 속 쓰러지는 사람들. 전쟁을 배경으로 한 인간의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "f4d8d577-e9f2-471a-b61b-a44b259dfa7a",
+   "appeal": "모스크바 전투를 배경으로 살아남으려는 사람들. 전쟁의 시간을 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "f4e0d36c-e88a-4850-9316-50ec454da2d7",
+   "appeal": "루이스와 클라크를 도운 사카가위아. 원주민 소녀를 소설의 시선으로 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "f571a423-caa4-47d5-ab05-83e9972e6fef",
+   "appeal": "전쟁 중 간호사의 윤리는 무엇일까? 에디스 카벨의 돌봄과 선택을 읽는다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "f59a779a-5d86-4676-b60b-841534b52d6e",
+   "appeal": "네덜란드 섭정 마르가레타를 소설로 만난다. 역사 속 여성의 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "f5f206d4-15e4-4e69-8fbd-4717f633f687",
+   "appeal": "볼리바르와 그를 둘러싼 사람들. 한 세계가 태어나는 역사를 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "f6ea5e21-ffd5-47ad-b699-5c4c61e94ae3",
+   "appeal": "베치 다우디의 기마 여정. 말을 타고 나선 소녀의 이야기를 만난다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  },
+  {
+   "id": "f9268234-e1fd-4bc2-9d95-e454d57b9d2a",
+   "appeal": "무대의 배우들과 함께한 생애. 금발과 갈색 머리, 총알을 내건 회고를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "f9528bc5-8db8-4da7-8665-8128252c601c",
+   "appeal": "가족의 욕심으로 경력을 잃은 건축가. 가까운 관계가 일에 남기는 상처를 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "f9860e17-d658-47d4-ab04-d92399663cde",
+   "appeal": "1892년 타이터스빌의 큰 석유 화재. 강을 따라 번지는 재난을 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "화재·재난"
+   ]
+  },
+  {
+   "id": "faa027bb-f0a7-4a61-8d30-17f1d47db5d0",
+   "appeal": "운구인을 예고하는 제목의 전쟁소설. 세계대전의 삶과 죽음을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁·죽음"
+   ]
+  },
+  {
+   "id": "fb006d1a-44a4-401b-afa7-ade227808c83",
+   "appeal": "독일 첩자라는 제목. 숨어 일하는 인물의 정체를 궁금해하며 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "fb2a94e5-72ac-4277-b48f-be8978974c36",
+   "appeal": "침례교 목사 매드리의 자서전. 신앙과 함께한 삶을 자신의 말로 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "fb3a4637-38b1-4e3a-a02d-0074cca4f592",
+   "appeal": "자유롭게 태어났다는 말과 인종 관계. 아프리카계 미국인의 삶을 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "fb74ef9a-8dd5-4619-83db-be663a632dbd",
+   "appeal": "고아 상춘과 친구들이 학교 짓기를 돕는다. 한국 아이들의 놀이와 일을 만난다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": [
+    "고아"
+   ]
+  },
+  {
+   "id": "fcb54163-80d3-4025-b42e-54ee55803cc2",
+   "appeal": "건축가의 욕실에 낯선 시신이 있다. 피터 윔지 경은 사라진 금융가와 연결할까?",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인·시신"
+   ]
+  },
+  {
+   "id": "fda8cc8f-5c9e-4287-b8eb-e152a1e5e720",
+   "appeal": "하늘을 향해 나아간 글렌 커티스. 항공 개척자의 생애를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "fddce7ac-736c-458f-a837-43977a6f10cb",
+   "appeal": "유명한 사람들과 만난 기억. 격식 밖에서 바라본 인물들의 모습을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "fe0a6050-4b5a-4a17-8dee-87e87255aa85",
+   "appeal": "오늘 밤의 극장을 만든 사람들. 배우의 생애로 무대 뒤 시간을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  }
+ ]
+}

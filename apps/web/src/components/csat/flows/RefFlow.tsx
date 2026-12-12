@@ -5,7 +5,7 @@
 // 페이지와 섞이지 않게 하고 떠날 때 모두 멈춘다. 값은 정답의 예시 값이다(실제 자료 연결은 다음 차수 — README).
 // 접근성: 장면 설명 aria-live(정답의 #live) · canvas aria-hidden · 진짜 button · 동작 줄이기면 자동 재생 없이 장면만 바뀐다(정답 그대로).
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import * as MAP from './ref/map.generated'
 import * as KICE from './ref/kice.generated'
@@ -17,20 +17,52 @@ import s from './flows.module.css'
 export type FlowKind = 'map' | 'kice' | 'library' | 'wordvault' | 'arcade'
 const SRC = { map: MAP, kice: KICE, library: LIBRARY, wordvault: WORDVAULT, arcade: ARCADE } as const
 
-export function RefFlow({ kind, cta, onEnd, onSkip, full = false }: {
+export function RefFlow({ kind, cta, onEnd, onSkip, onScene, full = false, cut, words, boxed = false }: {
   kind: FlowKind
+  /** 학습지도 필름만 — 'first' = 첫 진입 8장면(원본 상자의 data-cut). 없으면 전체판 */
+  cut?: 'first'
+  /** 학습지도 필름만 — 'v2' = 새 화면의 낱말(「자리」)과 화면이 해 주는 약속만. 없으면 원본 문구 그대로 */
+  words?: 'v2'
   /** 닫는 장면의 주 행동 하나 */
   cta: { label: string; href: string }
   /** 마지막 장면에 닿았을 때 한 번 */
   onEnd?: () => void
-  /** 「건너뛰기」 — 없으면 단추를 그리지 않는다 */
-  onSkip?: () => void
+  /** 「건너뛰기」 — 없으면 단추를 그리지 않는다. 인자는 누른 때의 장면 번호(자막 「n / N」의 n · 못 읽었으면 0) — 받지 않는 호출은 그대로 */
+  onSkip?: (scene: number) => void
+  /** 학습지도 첫 진입 8장면판만 — 장면이 바뀔 때(원본이 상자에 쏘는 flow-scene). n 은 1부터 */
+  onScene?: (n: number, total: number) => void
   full?: boolean
+  /** 본문 폭 · 위 탭 줄 아래 상자 안에 가둔다(원본 #wrap 의 fixed 가 화면 전체를 덮지 않게) — 학습지도 첫 진입 필름 */
+  boxed?: boolean
 }) {
   const host = useRef<HTMLDivElement>(null)
+  const [tabsH, setTabsH] = useState(0)
+  useEffect(() => {
+    if (!boxed) return
+    const tabs = document.querySelector<HTMLElement>('[data-testid="csat-tabs"]')
+    if (!tabs) return
+    const measure = () => setTabsH(Math.round(tabs.getBoundingClientRect().height))
+    measure()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(measure)
+    ro.observe(tabs)
+    return () => ro.disconnect()
+  }, [boxed])
   const [ended, setEnded] = useState(false)
   const endRef = useRef(onEnd)
   endRef.current = onEnd
+  /** 지금 장면 번호 — 자막이 바뀔 때 읽는다(건너뛰기에 넘김) */
+  const sceneRef = useRef(0)
+  const sceneCb = useRef(onScene)
+  sceneCb.current = onScene
+  // 원본 스크립트가 상자에 쏘는 장면 알림 — 스크립트보다 먼저 들어야 첫 장면을 놓치지 않는다
+  useEffect(() => {
+    const el = host.current
+    if (!el) return
+    const on = (e: Event) => { const d = (e as CustomEvent<{ n: number; total: number }>).detail; if (d && typeof d.n === 'number') sceneCb.current?.(d.n, d.total) }
+    el.addEventListener('flow-scene', on)
+    return () => el.removeEventListener('flow-scene', on)
+  }, [])
 
   useEffect(() => {
     const el = host.current
@@ -38,6 +70,9 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false }: {
     const root = el.shadowRoot ?? el.attachShadow({ mode: 'open' })
     const src = SRC[kind]
     root.innerHTML = `<style>${src.CSS}</style>${src.HTML}`
+    // 원본 스크립트가 document.documentElement(= 이 상자)의 data-cut · data-words 를 읽는다 — 학습지도 필름만
+    if (kind === 'map' && cut) el.dataset.cut = cut; else delete el.dataset.cut
+    if (kind === 'map' && words) el.dataset.words = words; else delete el.dataset.words
     el.style.setProperty('--vf-flow-sans', getComputedStyle(el).fontFamily || 'system-ui, sans-serif')
     const family = getComputedStyle(el).fontFamily || 'system-ui, sans-serif'
 
@@ -81,6 +116,7 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false }: {
     const mo = new MutationObserver(() => {
       const m = /(\d+)\s*\/\s*(\d+)/.exec(cap?.textContent ?? '')
       const last = !!m && m[1] === m[2]
+      sceneRef.current = m ? Number(m[1]) || 0 : sceneRef.current
       setEnded(last)
       if (last) endRef.current?.()
     })
@@ -95,14 +131,14 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false }: {
       listeners.forEach(([t, f]) => window.removeEventListener(t, f))
       root.innerHTML = ''
     }
-  }, [kind])
+  }, [kind, cut, words])
 
   return (
-    <div className={full ? `${s.flow} ${s.full}` : s.flow} data-testid={`flow-${kind}`}>
+    <div className={full ? `${s.flow} ${s.full}` : boxed ? `${s.flow} ${s.boxed}` : s.flow} data-testid={`flow-${kind}`} data-boxed={boxed ? 'true' : undefined} style={boxed && tabsH ? ({ '--vf-tabs-h': `${tabsH}px` } as CSSProperties) : undefined}>
       <div ref={host} className={s.host} tabIndex={-1} />
       <span className={s.example}>예시로 보여 드려요</span>
       <div className={s.acts}>
-        {onSkip && !ended ? <button type="button" className={s.skip} onClick={onSkip} data-testid={`flow-${kind}-skip`}>건너뛰기</button> : null}
+        {onSkip && !ended ? <button type="button" className={s.skip} onClick={() => onSkip(sceneRef.current)} data-testid={`flow-${kind}-skip`}>건너뛰기</button> : null}
         {ended ? <Link href={cta.href} className={s.cta} data-testid={`flow-${kind}-cta`}>{cta.label}</Link> : null}
       </div>
     </div>

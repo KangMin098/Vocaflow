@@ -1,0 +1,462 @@
+{
+ "items": [
+  {
+   "id": "bcf1a139-6536-4528-892f-31f66366e41d",
+   "appeal": "중간 항로를 내건 미국 모험소설. 이동과 선택이 만드는 긴장을 궁금해하며 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "bcf23627-f21c-4e42-940d-372a8370c3f3",
+   "appeal": "밀턴의 생애를 원자료로 따라간다. 시인의 삶이 기록으로 남는 방식을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd323eed-0500-4f72-86d4-c57b67408f99",
+   "appeal": "상상의 전쟁으로 나라의 위기를 그린다. 배신과 구원을 내건 소설을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "bdf7f936-97e6-49ba-901c-4701ac5268a2",
+   "appeal": "중국의 언론이 세계와 만나는 시작. 기자의 삶으로 보도 관계의 역사를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "be26df50-9f86-4710-bd14-d0600fa986c2",
+   "appeal": "세계대전 속 해군의 선택과 희생. 제임스 배싯의 전쟁소설을 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "be821e74-46a2-4f67-8f8a-f785265c3b5b",
+   "appeal": "원탁의 살인 사건이라는 제목. 모인 사람들 사이의 수수께끼를 궁금해한다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "bf25d1fd-c302-47ad-a2a9-b15b84d62a44",
+   "appeal": "영화사 중역의 딸로 자란 어린 시절. 화려한 할리우드의 일상을 안쪽에서 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "c00738d6-3e26-4fdd-ba61-b8abe66d3912",
+   "appeal": "1874년 네바다의 광산 시절. 광물을 찾아 모인 사람들의 삶을 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0163784-a773-4ddf-95b4-620bfb0b5600",
+   "appeal": "서로 다른 두 소년의 우정과 감정. 접힌 잎처럼 여린 관계의 변화를 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "c08b1006-2fc8-468f-8a22-3170df8569bb",
+   "appeal": "후기성도 앤드루 젠슨의 자서전. 믿음과 함께 살아온 시간을 당사자의 말로 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "c08b6734-9c9c-41c0-8bdd-84b8fc9599ad",
+   "appeal": "산림을 돌보던 사람들의 편지. 개척자의 삶을 기록으로 들여다본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0a123fd-c600-4b70-8c54-78cfd704200e",
+   "appeal": "보스턴에서 자란 은행가 스토로. 뉴잉글랜드 인물의 삶과 가족의 기록을 만난다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "c19bf18e-479f-431d-b6f7-72e6592b5c8e",
+   "appeal": "히틀러 휘하 장군들의 생애. 독일 군 지휘관과 세계대전을 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": [
+    "전쟁·나치"
+   ]
+  },
+  {
+   "id": "c2067945-a347-47ce-b6c8-de385da3ce04",
+   "appeal": "보르자와 마키아벨리가 사는 르네상스. 실제 인물을 소설의 갈등 속에서 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "권력 갈등"
+   ]
+  },
+  {
+   "id": "c26f3f93-88f4-47cd-b45c-6c1bea0db158",
+   "appeal": "아프리카계 미국인의 세계를 그린 듀보이스. 인종과 삶의 관계를 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2d24dc4-bfc4-40cf-8370-56449c5d3b8d",
+   "appeal": "취재 마감과 전선 사이에 선 기자. 제1차 세계대전의 경험을 직접 들려준다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "c301a373-3b26-491d-929b-0c21ec305ed8",
+   "appeal": "그린란드의 역사를 배경으로 든 칼. 섬의 과거가 인물과 만나는 소설.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3044cd8-1673-43ea-82a8-62c6ba080705",
+   "appeal": "폴 로브슨을 소설의 인물로 만난다. 현실의 이름이 허구 안에서 어떻게 그려질까?",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3664c6b-a0e7-4e17-8fa8-18e90e0c6fdb",
+   "appeal": "샌드크리크 학살을 다룬 소설. 실제 인물과 역사적 폭력의 관계를 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "학살"
+   ]
+  },
+  {
+   "id": "c3d905fe-9ea1-4db1-a4d7-c4e2db0079bf",
+   "appeal": "캘리포니아의 화가 윌리엄 키스. 풍경과 초상으로 남긴 생애를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "c42b1c1e-3ae4-4135-a90b-d30ede04a7f0",
+   "appeal": "고전음악을 만든 작곡가들의 삶. 익숙한 소리 뒤의 사람을 만나 본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4b988ef-fa75-412b-b8db-764cc170d038",
+   "appeal": "배우 줄리아 말로가 들려주는 이야기. 미국 무대의 인물을 생애로 만난다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5971b3c-6916-4119-bcef-1949d53cc342",
+   "appeal": "한 칼럼니스트의 동의와 반대. 논평가 켈시의 목소리와 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "c665a22b-b610-4d8d-8c85-23c4cede05bd",
+   "appeal": "남북전쟁을 배경으로 한 왕들의 꿈. 갈라진 미국의 시대를 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "c68debd3-5eeb-457d-9a85-290a3167a71c",
+   "appeal": "기자 스턴스가 알고 지낸 거리. 개인의 기억으로 도시와 언론의 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6d8f708-2b45-4073-bb06-7b74a5a4a142",
+   "appeal": "아주 작은 체구의 화자가 남기는 회고. 사람을 크기로 보는 세상에 질문한다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "c898b197-2691-46b6-bd2e-820616cafdcd",
+   "appeal": "덩케르크의 전쟁 속 만난 소녀와 화가. 눈기러기가 잇는 짧은 관계를 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁·죽음"
+   ]
+  },
+  {
+   "id": "c922d798-ca79-4f30-8d48-f8ffe6cb65ac",
+   "appeal": "발레 무용수들을 생애로 만난다. 무대의 동작 뒤에 살아온 시간을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "caa45893-d53f-4fbb-ae2f-df4b1d0fb0df",
+   "appeal": "재즈와 인종 관계가 엮인 소설. 음악 속에서 만나는 미국인의 관계를 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "cab9ab57-aa99-43cd-abcd-24a8f9899014",
+   "appeal": "기자가 보수주의자가 되는 과정. 세계 정치와 개인의 변화를 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc4a1a8b-9148-4f4d-bd84-0d38a2067435",
+   "appeal": "한적한 지선 철도 곁에서 시작되는 사랑. 시골의 리듬과 인물의 관계를 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd9cff77-6909-4c46-b01f-66457b8d8784",
+   "appeal": "성악가 메리 가든이 들려주는 생애. 무대와 목소리를 만든 시간을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce36ca99-b691-4241-a30c-b11ee12b845e",
+   "appeal": "돈키호테가 다시 나타난다면? 현대의 역할과 이상을 뒤집어 보는 소설.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf23d86e-56cd-4b06-9cd9-9e00e39fe04a",
+   "appeal": "미국 대통령들을 새롭게 평가한다. 같은 지위를 거친 서로 다른 생애를 비교한다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d174a20b-7dd8-4423-93cb-8ecc56b44888",
+   "appeal": "동양의 소년과 소녀를 소개하는 책. 다른 시대가 지역의 아이들을 그리는 방식을 읽는다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": [
+    "오래된 지역 관점"
+   ]
+  },
+  {
+   "id": "d1df71e0-feca-443c-9c85-9e3c41c62e59",
+   "appeal": "기자 프레이저 헌트가 겪은 교육. 배우는 사람으로 남은 시도를 회고로 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2613b67-93b0-4afd-8601-f68ed865319b",
+   "appeal": "순교한 안드레이 보볼라의 생애. 폴란드 예수회 성인의 믿음과 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": [
+    "종교적 박해·죽음"
+   ]
+  },
+  {
+   "id": "d301ae8d-752f-4531-a42a-afc32bd44661",
+   "appeal": "전쟁 중 행방불명과 유대인, 여성 사진가. 서로 얽힌 주제로 시대의 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "d3605b21-7810-4054-881c-5b3c7d51c524",
+   "appeal": "역마차를 중심으로 펼쳐지는 서사. 낡은 이동 수단이 잇는 사람들의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5e4430d-e1b7-469e-91a1-1cc625f9a876",
+   "appeal": "산하신토로 향하는 텍사스의 역사. 실제 전투와 인물을 소설로 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "d65ec17c-fc61-4d61-8fbf-ca35647f26d6",
+   "appeal": "예수는 왜 죽었을까? 생애와 종교적 의미를 연결해 읽는 전기.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": [
+    "종교적 죽음"
+   ]
+  },
+  {
+   "id": "d69e9caa-e5f5-4f50-a6aa-c5bf155a9fa3",
+   "appeal": "중국 농촌의 어머니가 견디는 삶. 이름보다 역할로 불리는 여성을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "d6a29bf3-a0fd-47b5-8d14-e581b7384cf2",
+   "appeal": "미래 사회를 상상한 벨러미의 생애. 작가와 유토피아 사회주의의 관계를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -1,0 +1,640 @@
+{
+ "items": [
+  {
+   "id": "b5187147-453d-4a4a-8fb9-615ee418c503",
+   "appeal": "에섹스의 황량한 소금 습지, 거친 처녀 메할라와 그녀를 집착적으로 사랑하는 사촌 — 비극으로 치닫는 19세기 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b51f0b6d-0f86-4598-9a70-53f3df2458ee",
+   "appeal": "기적이라 불린 사건 뒤에는 무엇이 있었을까 — 아서 개스크의 탐정 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b52c1945-4d8f-41cb-9e29-6bf113cfc0f6",
+   "appeal": "호주 이민 제도는 숙련 노동자를 우선해야 할까, 가족 재결합을 우선해야 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5315c71-b72d-4a9d-8333-4d165a43c3c0",
+   "appeal": "커피나무를 지키려면 달팽이가 몇 마리나 필요할까? 수학 모델로 푸는 생태 문제.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5423581-c446-4f0a-b55d-e0c1f7de41a8",
+   "appeal": "낯선 달력 속 하루의 일지, 점점 공포로 기울어 가는 1인칭 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "b544ca72-b097-4a0b-9394-677e4be6e709",
+   "appeal": "공포의 호텔 — 끝없는 복도와 객실 속에 무언가가 도사리는 백룸의 대표 레벨.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "b5466d69-dded-4506-960b-e3d7cc66cf21",
+   "appeal": "마녀 페퍼가 치유사가 된다면? 오픈소스 판타지 웹코믹의 한 화.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5477184-2005-410d-9512-e67f511b9bef",
+   "appeal": "재난 뒤 대피소, 더 적은 자원으로 어떻게 더 잘 지을까? 수치로 보는 과제.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b55b5dc6-8341-4263-8243-9e88031a3984",
+   "appeal": "낯선 세계의 날짜가 붙은 일지 — 조금씩 드러나는 그 세계의 규칙.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b55d5525-34fa-4067-ac63-a16665c1ff3d",
+   "appeal": "병상에 누운 형사가 리처드 3세의 초상화 한 장으로 500년 전 왕자 살해의 진범을 다시 추리한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b561d4ab-d50f-431a-aa48-a403286f18fc",
+   "appeal": "숲에서 늑대를 만난 염소 — 춤으로 위기를 넘길 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b572c90e-4a11-4044-9cb2-25815b294d78",
+   "appeal": "놀이터에 가고 싶지만 수줍은 오각형, 삼각형이 다가오면 친구가 될 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b57654bb-578f-4be1-984a-14cc3bc0c78a",
+   "appeal": "사막 도시 잠불라의 여관에서 사람이 사라진다 — 코난이 식인 의식과 음모에 맞서는 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b57878ed-1fd9-4634-9a82-6fce58100d0a",
+   "appeal": "북케이프의 사촌 집에 간 리흘레와 르완들레, 봄에 핀 들꽃의 장관을 만난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b57ad81c-c31f-4567-a2f6-1ea97b6f47c4",
+   "appeal": "최고의 몸 상태에서 무너졌다가 다시 몸을 만들어 가는 과정의 솔직한 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "b587c4e5-29e4-4886-b7b0-aa6cbc3e868f",
+   "not_a_work": true,
+   "why": "지역 행사 안내"
+  },
+  {
+   "id": "b5976261-510c-4951-9f7b-ca5755d68a51",
+   "appeal": "황금 호수를 찾아 나선 모험 — 19세기 말 그리피스의 공상 모험 소설.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b5a76020-5f17-462c-813d-58f105b419fd",
+   "appeal": "노벨상 수상자 미셸 마요르가 직접 설명하는 외계 행성 찾기, 그곳에 생명이 있을까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5b0ab20-7014-4c24-b7f7-61be31459789",
+   "appeal": "두 배 빠르게 더워지는 유럽, 기후 행동이 어떻게 건강을 지킬까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5b1c8aa-7d04-454f-88bb-00b24d83c6b5",
+   "appeal": "읽을 때 머리가 얼마나 애쓰는지 눈의 움직임으로 알 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5c84a43-f79c-4f46-a848-c201a44b07bb",
+   "appeal": "시간 속에서 길을 잃다 — 1930년대 펄프 시간 여행 SF.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b5cc9d55-fd52-4bd4-9907-676256f3d92b",
+   "appeal": "금성에 불시착한 카슨 네이피어, 전체주의 도시와 맞서는 버로스의 행성 모험.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b5d35f13-93e2-45f7-a670-d21a56f21c70",
+   "appeal": "심한 화상을 입었을 때 피부 이식은 어떻게 상처를 덮어 줄까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5de594e-6a84-4f39-a5f9-03a49b63791f",
+   "appeal": "개인정보 침해로 받은 FTC 명령을 X가 면제해 달라고 한다 — 왜 거부해야 하는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5ebe906-354d-4d95-a24b-f3af6c8aa224",
+   "appeal": "조류가 바닷속 규소를 다 먹어 치웠을까? 바다 성분의 역사를 추적한다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5f8e20e-8554-4cba-8218-0d0f66758030",
+   "appeal": "가장 외딴 대륙 남극에도 인간의 흔적은 짙다 — 사람이 남긴 여러 영향.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5ff8edf-5edd-4131-b11d-05173b1c1b95",
+   "appeal": "거북은 왜 집을 지고 다니고 지렁이는 왜 안 그럴까? 서로를 궁금해하는 두 친구.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b60b4bd5-3960-4b12-9216-49b6bad0a2d1",
+   "appeal": "컴퓨터는 어떻게 작동하고 인터넷은 어떻게 안전하게 쓸까? 기초 어휘를 익히는 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b60f1e0e-d086-435c-bbc6-92b16b40d235",
+   "appeal": "우리는 땅속으로 얼마나 깊이 들어갈 수 있을까? 『지구 속 여행』에서 실제 시추까지.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b61946d4-1b91-4ca2-9bcf-a22e4d20824a",
+   "appeal": "교회에서 몰래 빠져나온 루워, 그런데 집을 찾는 게 생각보다 어렵다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6244525-c502-43ff-978a-ede1b5a4e371",
+   "appeal": "궁금한 건 무엇이든 물어보는 카리자, 질문이 새로운 발견으로 이어진다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6258570-c537-412d-a669-6d80a6dbd203",
+   "appeal": "1976년 6월 16일 소웨토에서 무슨 일이 있었을까? 남아공 '청년의 날'의 역사.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b629ad38-fcfd-4e0d-94dc-28da71e06b8e",
+   "appeal": "지구가 살아 있다고 믿은 챌린저 교수가 땅속 깊이 구멍을 뚫는다 — 그때 세상이 비명을 지른다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b631663c-e68c-41c0-beb2-721b05a14cee",
+   "appeal": "마녀 페퍼가 '화합의 나무'를 만들려다 벌어지는 소동 — 오픈소스 판타지 웹코믹.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b63551df-44ef-4d4c-b50e-cf2e3e269e92",
+   "appeal": "나무에 새로운 새가 나타났다. 모두 그 새가 궁금하다 — 너도 그렇지?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b63f1913-3d7f-495b-a67c-d4d83751fcca",
+   "appeal": "체스를 배우며 깨달은 새 기술 익히는 법 — 몰입과 연습에 관한 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6510e77-1d91-46f1-8c7c-3718ff6ebfb2",
+   "appeal": "원조가 끊기면 2030년까지 HIV 신규 감염이 최대 1천만 건 넘게 늘 수 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b661beb4-ab77-47ec-a37e-c7adf49c361a",
+   "appeal": "식물 찌꺼기로 만든 숯 '바이오차'가 목화밭 흙을 살린다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b671a154-5f76-4167-9c5f-b8a0d553841e",
+   "appeal": "기후·분쟁·약물 내성·예산 삭감 — 아시아태평양의 말라리아 퇴치가 멀어진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b67e3e2a-e217-4ee3-abd5-bc3a60858e83",
+   "appeal": "시체 공장 — 1930년대 펄프 잡지의 괴기 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "공포",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b6961b75-ca0b-4e5c-8cd0-98280555de5d",
+   "appeal": "무심한 살인자 — 헐버트 풋너의 뉴욕 배경 범죄 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b69b4346-9f2d-4ba3-bbec-44b998eab2f0",
+   "appeal": "나이지리아 모성 사망을 60% 줄이겠다는 연구자, 게이츠재단 500만 달러 지원을 받았다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6b71814-ce23-4765-8ea8-6243e8864d63",
+   "appeal": "HIV 치료에서 화산 감시까지 — 미국 원조 삭감이 남긴 인간적 비용을 현장에서 조사했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b6b7eb37-ed1a-436a-ae4f-ae48345a3c90",
+   "appeal": "해야 할 일에 짓눌린 하루를 더 넓고 여유로운 하루로 바꾸는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6bf28d6-2d11-4bc4-92a0-678976f55564",
+   "appeal": "화성에 불시착한 탐험가가 기묘한 외계인 친구 '트윌'과 함께 걸어서 돌아가는 여정 — SF 고전 단편.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6d17dbb-1e06-4cea-b971-66c2066ba828",
+   "appeal": "매기와 고양이 도리스의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6d1c0ab-b2ea-4594-bef0-c59bd930a3eb",
+   "appeal": "동물을 사랑하는 파나 — 색칠하며 읽는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6ddd702-e47e-465f-8151-b1a7c8d4c764",
+   "appeal": "시내버스 정책 '일시 중단' 동의안을 낸 해밀턴 시의원의 발언 전문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6e816b2-3700-4b28-a605-19fad82fdd9c",
+   "appeal": "코로나19 팬데믹에서 우리는 무엇을 배웠을까? 더 건강한 미래를 위한 교훈.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6fba9e3-96fd-4a53-a6c3-ad895a4c7ec0",
+   "appeal": "별 모양 입자로 피부를 뚫고 약을 넣는다 — 새로운 피부 치료 방식.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6fc8183-21ca-44fd-b165-2b2eaf510923",
+   "appeal": "라틴아메리카는 늙어 갈 준비가 됐을까? 고령화 속도를 못 따라가는 사회 안전망.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b70beb83-cc6b-4d8f-b7e4-38cb5b925111",
+   "appeal": "1920년대 호주 범죄 소설 — 제목부터 중국인을 비하하는 시대 편견이 짙게 배어 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b70e0b7a-24aa-41ee-af63-9bcd0620ab7e",
+   "appeal": "아이를 갖지 못하는 부부도 있다 — 왜 그런지 생식 기관의 과학으로 풀어 본다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b71902aa-ed6a-408d-bdee-4e1c3fd2d932",
+   "appeal": "움직이는 종양을 방사선으로 정확히 맞히려면? 암 치료의 물리학.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b71f5e7b-3a94-499f-9a6a-fdefbf429319",
+   "appeal": "가위 하나가 아비와 토토의 하루를 뒤집는다. 장난꾸러기 남매는 혼이 날까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b720ad4a-8ed6-4eab-856a-79ce821bd1d0",
+   "appeal": "매운 고추가 통증의 비밀을 풀어 준다 — 노벨상 수상자 데이비드 줄리어스의 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b72f2019-107f-4ad4-af5b-eced121035a9",
+   "appeal": "인도 엔지니어들에게 코딩 말고 무엇이 더 필요할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b75169aa-f7e5-4e4c-a6b0-81c48c3282d2",
+   "appeal": "악성 — 공모전 수상작인 백룸 레벨 1의 변종, 복도에 스며든 악의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "b760ed48-3038-49c2-a913-577829032bde",
+   "appeal": "도둑과 처벌에 관하여 — 학술 문서 형식을 빌린 낯선 세계의 법 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7625ae2-5ed9-4781-abd0-c1e5d8f5d93a",
+   "appeal": "AI가 글쓰기를 더 쉽게 해 줄까? 오히려 머리를 더 쓰게 만든다는 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  }
+ ]
+}

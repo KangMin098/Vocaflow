@@ -1,0 +1,8 @@
+{
+  "url": "https://scienceinschool.org/wp-json/wp/v2/posts?per_page=5&_fields=id%2Cdate%2Cslug%2Clink%2Ctitle%2Cauthor%2Ccategories%2Ctags",
+  "status": 401,
+  "content_type": "application/json; charset=UTF-8",
+  "location": null,
+  "rows": [],
+  "note": "Non-success or non-JSON response: did not read or store body; no retry or alternative route."
+}

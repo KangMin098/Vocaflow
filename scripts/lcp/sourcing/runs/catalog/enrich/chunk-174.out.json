@@ -1,0 +1,635 @@
+{
+ "items": [
+  {
+   "id": "1cca20fd-b06a-416f-af8d-638e46588ccb",
+   "appeal": "우리가 행복해지는 이유를 잘못 알고 있다면? 그 착각이 치르게 하는 비용을 짚는 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ce34192-ec63-48c1-bf00-e283bf7b66f9",
+   "appeal": "인도네시아 원주민 공동체는 왜 과학의 증거가 필요할까? 땅과 권리를 지키기 위한 목소리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ce64484-288c-4c94-870b-d031d3348101",
+   "appeal": "코로나 봉쇄 기간, 교육이 주는 사회적 효과는 어떤 역할을 했을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cf11ab2-36dc-4fe8-9932-116f5cf38cd8",
+   "appeal": "미시시피강 위에 나타난 비행접시, 소년은 무엇을 목격했을까? 1950년대 SF 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cfe908e-45e1-4b73-896d-134bd7622093",
+   "appeal": "질서와 확실함을 좋아하는 마음이 삶의 기적을 평범하게 만든다. 다시 삶에 매혹되는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d07164d-e287-4fea-93e7-1c606cb75638",
+   "appeal": "가짜 치즈에서 독성 향신료까지, 인도의 불량 식품은 얼마나 위험한가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d088620-17d7-48ac-b846-6aecac0070b3",
+   "appeal": "개발 금융으로 민간 자금을 더 끌어오려면? 효과를 키우는 방안을 정리한 브리프.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d15a8bc-6186-4987-8ad8-14b8de276b37",
+   "appeal": "라오스에는 어떤 집과 사원이 있을까? 학생들이 직접 소개하는 우리 동네.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d20450e-2ca5-49e5-a28a-7286dd53b02a",
+   "appeal": "로마 제국 시대, 그리스도교로 향하는 한 남자의 내면. 「플랫랜드」 작가 애벗의 역사 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "1d252620-1d4a-4a10-b447-0bc19541cbc9",
+   "appeal": "생명체가 소행성 파편을 타고 다른 행성으로 건너갈 수 있다? 생명의 기원에 대한 생각을 뒤흔드는 연구.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d29ef2f-2e50-4e9b-9b06-dd1974ec86d9",
+   "appeal": "거물 스파이의 정체를 쫓는 탐정 래리. 아서 개스크의 첩보 추리 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1d326701-4ad9-4f27-a54a-cc729dbacdf9",
+   "appeal": "정직한 소녀의 이야기, 진실을 말하는 것이 왜 중요할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d376d51-ad04-4a2c-a489-831cb54e1a30",
+   "appeal": "너무 평범해서 외로운 작은 돌, 그런데 그에게도 특별한 점이 있다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d377936-4ce2-4dac-830a-8634e6330608",
+   "appeal": "빅토리아 호수의 물고기 떼죽음, AI 경보가 막을 수 있을까? 케냐 양식 농가의 실험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d428254-d084-46fc-b2c9-d6c3f32cdf6a",
+   "appeal": "사냥에서 돌아온 바바와 바르하, 고기를 마을과 나누는 전통.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d541513-48fe-4a53-be66-0cd130e89a38",
+   "appeal": "공포의 하룻밤, 살아남을 수 있을까? 1930년대 펄프 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1d581d43-03cb-409e-a5dd-fae60ef23026",
+   "appeal": "인도의 IT 규칙은 어떻게 알고리즘 검열을 가능하게 하는가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d5abd57-d29e-49ce-886e-850b7dc34387",
+   "appeal": "수줍음은 무엇이고 어떻게 극복할 수 있을까? 심리학이 알려 주는 방법.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d5c5ee9-4314-4920-8293-448f0207c7e5",
+   "appeal": "한 은하의 초대질량 블랙홀이 수백만 광년 떨어진 은하의 별 탄생을 늦춘다?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d712887-8e41-4e96-9d3c-20372df9538b",
+   "appeal": "공룡 시대부터 살아온, 파란 피를 가진 투구게는 어떻게 사람의 목숨을 구했을까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d75ad50-a209-4b45-8ade-97639e2b92d6",
+   "appeal": "코로나를 겪은 10살 두마가 알려 주는 손 씻기와 감염 예방.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d769f62-8e30-4110-b794-4e6f07ce31ad",
+   "appeal": "다른 지구의 식물을 관찰하는 기묘한 일지 형식의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d77b9a3-62ac-4008-91f6-3f265cf394a5",
+   "appeal": "플라잉 U 목장의 다크호스, 서부 카우보이들의 소동. 바우어의 웨스턴 연작.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1d7eef4b-29f4-4a44-8833-e5b0e998271d",
+   "appeal": "우리 고양이 셀 수 있니? 0부터 9까지 세는 책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d8d8876-6f9b-4e1d-a720-c340190359f1",
+   "appeal": "말라리아 백신만으로는 퇴치할 수 없다. 기존 수단과 함께 써야 하는 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d8e26e8-0d31-47e8-b1d5-e9a3b7db001c",
+   "appeal": "카리브해 섬들을 갑자기 덮치는 '돌발 가뭄', 새 지수로 더 잘 잡아낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d95373c-0908-48ae-bc18-c416b324d1d4",
+   "appeal": "러시아가 미국 기반 단체 대표를 '외국 대리인'으로 지정했다. 러시아 언론 통제 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d9de471-7e8d-4319-835b-c7ab161451ef",
+   "appeal": "스트레스 많은 쥐가 대마를 더 찾는다? 스트레스와 약물 사용의 관계를 다룬 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "약물"
+   ]
+  },
+  {
+   "id": "1db23b73-4ff9-4d9f-bf5f-b4c6f2a0ded0",
+   "appeal": "몸속 시계를 바로잡으면 뇌졸중 회복이 빨라질까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1db48d05-b12e-4fdb-ac24-1d9be2bbc6d6",
+   "appeal": "로마 제국은 어떻게 무너졌는가. 기번의 대작 「로마 제국 쇠망사」 제4권, 유스티니아누스 시대를 그린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "로마 제국 쇠망사",
+     "url": "https://en.wikipedia.org/wiki/The_History_of_the_Decline_and_Fall_of_the_Roman_Empire"
+    }
+   ]
+  },
+  {
+   "id": "1dba3eb6-997d-432c-b3d1-909bb37689ee",
+   "appeal": "럭비와 학교를 좋아하는 아홉 살 토마시, 그런데 무언가 달라지기 시작한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "1dd4f815-bf11-4836-a01f-974d23fb8e05",
+   "appeal": "법적 나이도 안 된 사촌이 결혼하게 됐다. 미나는 사촌을 도울 수 있을까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1df0fb32-e78a-4825-aec1-4546e11109fb",
+   "appeal": "가방이 도난당했는데 아무도 훔쳤다고 하지 않는다. 진짜 도둑은 누구일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "1dfcb4ce-fa85-4684-a500-ebc132e5af89",
+   "appeal": "에볼라 치료에 아직 희망이 있다. 콩고의 에볼라 과학자가 말하는 항체 치료.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e038e9f-56d7-4fdb-9f32-38cd0fc32fc4",
+   "appeal": "바다의 물고기는 어떻게 셀까? 수학으로 물고기를 지키는 방법.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e08b650-933a-4a1e-a560-617c02115949",
+   "appeal": "죽음의 붉은 손가락이 도시를 덮친다. 1930년대 펄프 SF 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1e112148-6f20-482a-b36d-1a9d83c93b5e",
+   "appeal": "농구는 생각보다 운이 덜 작용하는 스포츠다? 3월의 광란을 숫자로 본다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e12f003-d2db-4fb8-a54e-7f41cc725707",
+   "appeal": "광고에 나온 아기 한 명이 일으킨 소동. 에설 리나 화이트의 초기 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1e181a8f-8af9-4e55-9eb6-abe5eeba69c5",
+   "appeal": "지구 온난화를 막는 열대 숲 지붕, 그 숲 위층이 위험하다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e19e9b5-7983-4fda-8c30-56d053383642",
+   "appeal": "학력은 실제 능력과 일자리로 얼마나 이어질까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e1e0ee7-d062-43c8-a3cf-d8e38dc894fc",
+   "appeal": "몸이 아프면 체온부터 잰다. 지구도 2도의 차이가 큰 문제다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e213ed5-9e7d-42fc-80eb-2913e209533e",
+   "appeal": "연말 조명, 에너지와 돈을 아끼며 밝히는 법.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e28fc52-5f5d-40a9-8fe8-bcabb67f4b70",
+   "appeal": "일 스트레스에 지친 직장인을 위한 연구자의 실용 조언.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e2bc068-bf81-4183-9245-f4a45aef54b4",
+   "appeal": "모두를 위한 백신, 아프리카 국가들이 힘을 모아야 하는 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e2f29dc-dd95-48d2-9628-f9b221948140",
+   "appeal": "2차 대전 중 부상병들을 이끌고 탈출한 시골 의사 웨셀의 실화. 영화로도 만들어진 제임스 힐턴의 작품.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "1944년 영화 「The Story of Dr. Wassell」",
+     "url": "https://en.wikipedia.org/wiki/The_Story_of_Dr._Wassell"
+    }
+   ]
+  },
+  {
+   "id": "1e34cf63-1e60-4f9e-bbb7-ce325c9c8f04",
+   "appeal": "모두가 무서워하던 거인 쿠라콕, 달이 하늘을 떠나지 않을 때 그가 나선다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e36c46a-13fb-4ecc-b36f-c7eb13b51321",
+   "appeal": "가상 정당의 선언문, 진지한 척하는 정치 풍자 코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e489305-5a89-4893-bcf8-c9d02f6c894f",
+   "appeal": "거대한 벌레의 계곡에서 고대 영웅이 괴물과 맞선다. 하워드의 신화적 판타지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1e4e5bc1-3827-41a8-adb3-362e00e82ea6",
+   "appeal": "집을 더 짓기만 하면 주거 문제가 풀릴까? 호주 주택 정책의 한계.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e59e0e9-dd5f-419f-ba7f-95fa5a6457e0",
+   "appeal": "복잡하게 얽힌 사랑과 운명, 사바티니가 그린 매듭 풀기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1e6113fb-93b2-4ed7-a91a-354ff281d9a1",
+   "appeal": "스토아 철학과 선(禪)에서 가져온, 저자가 믿는 다섯 가지 실천.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e64beeb-58dc-46b5-a339-22a7362941c9",
+   "appeal": "중국이 연구비 배분을 공개하기로 했다. 부패를 줄이려는 2001년의 시도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e72d834-f6a4-4458-8642-b4e30b24ac1d",
+   "appeal": "보호무역은 누가 대가를 치를까? 국제 무역과 보호주의를 다룬 경제학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e7bf441-0e5d-4f46-a3ec-d98bb5cc7506",
+   "appeal": "우간다 생선 훈제 화덕, 암 위험은 줄이고 수입은 늘린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e7ca6b0-a9e7-4767-a0e8-38c810e2822f",
+   "appeal": "벽에 둘러싸인 꿈속 세계, 기묘한 생물과 함께하는 드라마 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e7ef455-d9e3-4904-9a4c-c5c6870b9585",
+   "appeal": "낯선 세계의 날짜 형식으로 남긴 기록, 기묘한 조우를 담은 일지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e88a08f-8feb-44c3-8d7d-2043b455d9ab",
+   "appeal": "아빠 농장에선 할 일이 많다! 동물 먹이 주기, 채소 따기, 젖 짜기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e8971d4-71d3-47d2-ad3f-4be799b223f0",
+   "appeal": "모두가 틀렸다고 한 결정을 발견한 과학자. 노벨상 수상자 셰흐트만이 들려주는 준결정 이야기.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e8f67bb-e497-4d12-8b0a-2bf4c52c3324",
+   "not_a_work": true,
+   "why": "매체 자체 홍보 기사"
+  },
+  {
+   "id": "1e922426-ad86-47a1-bdc8-0733f5221330",
+   "not_a_work": true,
+   "why": "후원 요청 서한"
+  }
+ ]
+}

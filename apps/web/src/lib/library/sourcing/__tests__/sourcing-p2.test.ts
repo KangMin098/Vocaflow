@@ -298,6 +298,12 @@ describe('Open Library 메타', () => {
 })
 
 describe('committableSources', () => {
+  it('CHECK에 허용된 새 소스도 본문 수집기가 없으면 queued·보유 링크 생성 전에 거부한다', () => {
+    const result = committableSources(['lets_read', 'african_storybook', 'hathitrust', 'roy_glashan'])
+    expect(result.ok).toEqual([])
+    expect(result.refused).toHaveLength(4)
+    expect(result.refused.every((r) => r.reason.includes('본문 수집기 없음'))).toBe(true)
+  })
   it('그림책 소스 3종(20261204130000 제약 확장)은 적재 가능', () => {
     const r = committableSources(['standard_ebooks', 'gdl', 'storyweaver', 'book_dash', 'gdl', 'bloom'])
     expect(r.ok).toEqual(['standard_ebooks', 'gdl', 'storyweaver', 'book_dash', 'bloom'])

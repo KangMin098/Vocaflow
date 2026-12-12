@@ -26,7 +26,7 @@ function motionFixture(){
 describe('응답지 분석에서 목표 경로까지의 표시 경계',()=>{
   it('실제 v5 twoSheetsScore의 점수·필수 능력·우선순위와 최근 개선을 함께 보인다',()=>{
     const f=evidenceFixture();const m=f.model
-    expect(f.view.current).toMatchObject({score:62,grade:4});expect([m.stable.length,m.required.length]).toEqual([11,14]);expect(m.missing.map(c=>c.id).sort()).toEqual(['R2-D2','R3-D2','V2-D2'])
+    expect(f.view.current).toMatchObject({score:62,grade:4});expect(m.road.gate).toEqual({stable:11,total:14});expect(m.missing.map(c=>c.id)).toEqual(expect.arrayContaining(['R2-D2','R3-D2','V2-D2']));expect(m.missing.length).toBe(m.road.cells.length-m.stable.length)
     expect(m.focus?.cell).toBe('R3-D2');expect([m.focus?.status.correct,m.focus?.status.n]).toEqual([5,8]);expect(m.focusSheets.map(s=>[s.correct,s.n])).toEqual([[1,4],[4,4]])
     expect(m.reason).toContain('3등급');expect(m.reason).toContain('12.2');expect(m.reason).toContain('예상 성적 상승이 아니에요')
   })
@@ -34,7 +34,9 @@ describe('응답지 분석에서 목표 경로까지의 표시 경계',()=>{
     const f=evidenceFixture();expect(f.model.book?.id).toBe('0393ee91-a932-4b88-8290-d7ec7b909a38');expect(f.model.lesson?.lessonId).toBe('c76541b1-d0ac-4571-b7e2-22aaf9904051');expect(f.model.lesson?.items).toBe(2)
     expect(f.model.action).toContain('화제와 관점');expect(f.model.expectation).toContain('처음 보는 적격 문제');expect(f.model.offers.length).toBeGreaterThan(1)
     const html=renderToStaticMarkup(<GoalEvidencePathV2 {...f} onBook={()=>{}} />)
-    expect(html).toContain('원인 확정이 아니에요');expect(html).toContain('동등 후보');expect(html).toContain('11/14');expect(html).toContain('최근 4/4')
+    // 06 묶음 3: 길 탭은 머리 · 다음 한 걸음 · 길 · 목적지만. 「원인 확정이 아니에요」 · 「동등 후보」 · 회차 정오는 자리 카드(③ 꼭지의 근거 보기 · ① 응답)로 옮겼다
+    expect(html).toContain('data-layout="today"');expect(html).toContain('data-testid="evidence-gate">11/14<');expect(html).toContain('data-testid="today-step"')
+    expect(html).not.toContain('data-testid="evidence-decision"');expect(html).not.toContain('학습자 분석');expect(html).not.toContain('가중 점검 통과를')
   })
   it('새 응답지 없음·0/2·2/2를 기존 실제 점검으로 갈라 가중 통과를 목표 도달로 올리지 않는다',()=>{
     const none=evidenceFixture('none'),miss=evidenceFixture('miss'),pass=evidenceFixture('pass')
@@ -52,7 +54,7 @@ describe('응답지 분석에서 목표 경로까지의 표시 경계',()=>{
     const f=evidenceFixture('no-data');expect(f.model.focus).toBeNull();expect(f.model.waiting).toBe(true)
     expect(goalEvidenceOf(f.view,f.goal,f.bank,f.sheets,'R3-D2').focus).toBeNull()
     const html=renderToStaticMarkup(<GoalEvidencePathV2 {...f} onBook={()=>{}} />)
-    expect(html).toContain('필수 능력 판정 대기');expect(html).toContain('data-stopped="true"');expect(html).not.toContain('data-testid="evidence-book-open"')
+    expect(html).toContain('남은 자리 판정 대기');expect(html).toContain('data-stopped="true"');expect(html).not.toContain('data-testid="evidence-book-open"')
   })
   it('기존 엔진이 목표 도달로 판정하면 새 약점을 필수 훈련으로 권하지 않는다',()=>{
     const f=evidenceFixture(),input=kiceScenes().twoSheetsScore

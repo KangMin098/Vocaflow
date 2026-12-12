@@ -17,7 +17,7 @@
 import { cueFocus } from './focus'
 import { enWords, estimateSec, koSentences, segmentIssues, syllables } from './speakable'
 import { isValidTarget, type TargetSet } from './targets'
-import { ROLE_ORDER, V3_SCENES, V3_SCENE_ROLES, type Lecture, type LectureCue, type LectureRole, type LectureV3 } from './types'
+import { GUIDE_ROLES, ROLE_ORDER, V3_SCENES, V3_SCENE_ROLES, type GuideCue, type GuideLecture, type Lecture, type LectureCue, type LectureRole, type LectureV3 } from './types'
 
 export interface ValidateContext {
   targets: TargetSet
@@ -331,6 +331,66 @@ function speechAndLength(
       quoteHits,
     },
   }
+}
+
+// ── 길 강의(학습지도) 검사 ─────────────────────────────────────────────────────────────────────
+// 문항 해설 강의와 같은 원칙(화면에 없는 대상 거부 · 낭독 표기 · 문장 길이)을 쓰되, 짧은 강의라 큐 수 · 총 길이 ·
+// 「여러분」 · 지시어 규칙은 쓰지 않는다. 대신 이 화면의 경계를 문장마다 잰다 — 예상 점수 · 원인 확정 · 효과 우열.
+
+export const GUIDE_LIMITS = { cuesMin: 1, cuesMax: 9, cueSecMax: 20, totalSecMax: 100, pauseMin: 300, pauseMax: 900 } as const
+
+/** 경계 — 걸리면 적재하지 않는다. 부정문(「오른다는 얘기가 아니에요」)은 걸리지 않게 단정 꼴만 잡는다 */
+export const GUIDE_BOUNDARY: { code: string; re: RegExp; why: string }[] = [
+  { code: 'score-promise', re: /(점수|등급)[이가은는도]?\s*(오를|올라갈|올라요|오릅니다|오를 거|올려 줄|올려줘|오르게 돼)|(\d+|몇)\s*점\s*(오를 거|올라요|오릅니다)|합격할 거/, why: '예상 점수 · 등급 상승' },
+  { code: 'cause-claim', re: /때문에 틀렸(어|어요|다|습니다)|틀린 (이유|까닭|원인)는\s|원인은 .{0,12}(이에요|예요|이야|입니다)/, why: '오답 원인 확정' },
+  { code: 'effect-rank', re: /효과(가|는)?\s*(더|가장|제일)?\s*(크|커|좋|높)|(더|가장|제일) 효과적|이 방법이 (더|제일|가장) (좋|낫)/, why: '방법 · 교재 효과 우열' },
+]
+/** 화면 낱말 — 강의 글에도 같은 규칙(06 §3 · 지시문 낱말 금지 · 「칸」 대신 「자리」 · 「얘들아」 없음) */
+export const GUIDE_WORDS = /얘들아|(?<!빈)칸|엔진|여유 판|필수|묶음|장면 번호/
+
+export interface GuideIssue { code: string; cue?: string; msg: string }
+
+/**
+ * 길 강의 검사 — `present` 는 지금 화면에 그려지는(그려질) 요소 키 목록. 하나라도 없는 대상을 가리키면 거부한다 —
+ * 화면은 거부된 강의의 단추를 그리지 않는다(06 묶음 6 완료 기준).
+ */
+export function validateGuideLecture(lec: GuideLecture, present: readonly string[]): { ok: boolean; issues: GuideIssue[]; totalSec: number } {
+  const issues: GuideIssue[] = []
+  const add = (code: string, msg: string, cue?: { id: string }) => issues.push({ code, msg, cue: cue?.id })
+  const cues = lec.cues ?? []
+  const set: TargetSet = { analysis: [], anchor: [], useMap: false, guide: [...present] }
+  if (cues.length < GUIDE_LIMITS.cuesMin || cues.length > GUIDE_LIMITS.cuesMax) add('cue-count', `큐 ${cues.length}개 — ${GUIDE_LIMITS.cuesMin}~${GUIDE_LIMITS.cuesMax} 밖`)
+  if (cues.length && cues[0].role !== 'intro') add('first-role', '첫 큐는 intro')
+  // 한 큐짜리(L1 의 「등급부터 골라 봐요」 — 04 대체 문장)는 그 큐가 곧 행동이다
+  if (cues.length > 1 && cues[cues.length - 1].role !== 'wrapup') add('last-role', '마지막 큐는 wrapup(행동으로 끝난다)')
+  const ids = new Set<string>()
+  cues.forEach((c, i) => {
+    if (ids.has(c.id)) add('dup-id', `큐 id 중복 ${c.id}`, c)
+    ids.add(c.id)
+    if (c.order !== i + 1) add('order', `order ${c.order} ≠ ${i + 1}`, c)
+    if (!(GUIDE_ROLES as readonly string[]).includes(c.role)) add('role', `쓰지 않는 역할 ${c.role}`, c)
+    if (!c.target || !isValidTarget(set, c.target)) add('target', `화면에 없는 대상 ${c.target?.kind}:${c.target?.id}`, c)
+    if (!(c.pause_after_ms >= GUIDE_LIMITS.pauseMin && c.pause_after_ms <= GUIDE_LIMITS.pauseMax)) add('pause', `pause_after_ms ${c.pause_after_ms}`, c)
+    if (!c.segments?.length) add('empty', '조각이 없다', c)
+    for (const g of c.segments ?? []) {
+      if (!g.text.trim()) add('empty', '빈 조각', c)
+      if (/[{}]/.test(g.text)) add('slot', '채우지 않은 자리표시({…})가 남았다', c)
+      if (GUIDE_WORDS.test(g.text)) add('words', `화면에 쓰지 않는 낱말 「${GUIDE_WORDS.exec(g.text)?.[0]}」`, c)
+      for (const k of koSentences(g.text)) {
+        for (const b of GUIDE_BOUNDARY) if (b.re.test(k)) add(b.code, b.why, c)
+        if (syllables(k) > LIMITS.sentenceHard) add('sentence-long', `한 문장 ${syllables(k)}음절`, c)
+      }
+    }
+    const sec = estimateSec(c.segments ?? [])
+    if (sec > GUIDE_LIMITS.cueSecMax) add('cue-long', `${sec}초 — ${GUIDE_LIMITS.cueSecMax}초 초과`, c)
+  })
+  const totalSec = guideTotalSec(cues)
+  if (totalSec > GUIDE_LIMITS.totalSecMax) add('total', `총 ${totalSec}초 — ${GUIDE_LIMITS.totalSecMax}초 초과`)
+  return { ok: issues.length === 0, issues, totalSec }
+}
+
+export function guideTotalSec(cues: Pick<GuideCue, 'segments' | 'pause_after_ms'>[]): number {
+  return Math.round(cues.reduce((a, c) => a + estimateSec(c.segments) + c.pause_after_ms / 1000, 0))
 }
 
 /** 적재가 덮어쓰는 값 — 쓰는 쪽의 어림을 믿지 않는다 */

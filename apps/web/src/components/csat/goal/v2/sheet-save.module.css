@@ -1,0 +1,33 @@
+/* apps/web/src/components/csat/goal/v2/sheet-save.module.css */
+/* 응답지 저장 장면 · 입력 띠 — 흰 바탕 · 검정. 점 하나 = 답 하나. 맞음 ● / 틀림 ○ (모양으로도 구분: 틀림은 속이 빈 채 굵은 테두리) */
+.scene{--ink:#151412;--soft:#5b5852;color:var(--ink);background:#fff;padding:8px 0 4px;word-break:keep-all}
+.caption{font-size:1.05rem;font-weight:700;margin:0 0 14px;line-height:1.5;min-height:1.6em}
+.strip{display:flex;flex-wrap:wrap;gap:6px;max-width:640px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;transition:background-color 180ms ease,border-width 180ms ease}
+.dot[data-good=true]{background:var(--ink)}
+.dot[data-good=false]{background:#fff;border-width:2.5px}
+.columns{list-style:none;margin:0;padding:0;display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;min-height:120px}
+.col{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:40px}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.prior{width:14px;border-radius:3px;background:repeating-linear-gradient(0deg,#dedbd5 0 3px,#fff 3px 4px)}
+.base{display:block;background:var(--ink);border-radius:2px}
+.col[data-lying=true] .stack{opacity:.25}
+.col[data-first=true] .base{outline:2px solid var(--ink);outline-offset:3px}
+.firstTag{font-size:.75rem;font-weight:800;border:1.5px solid var(--ink);border-radius:999px;padding:0 6px;background:#fff}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.primary{min-height:48px;padding:12px 24px;border-radius:12px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+.secondary{min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:600;cursor:pointer}
+.secondary:disabled{opacity:.45;cursor:default}
+.skip{min-height:44px;background:none;border:0;padding:0 4px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:.9rem}
+.primary:focus-visible,.secondary:focus-visible,.skip:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 입력 띠 — 답을 넣은 문항만 속 빈 점(아직 맞고 틀림은 모른다) */
+.inputStrip{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:18px;margin:8px 0 4px}
+.slot{display:inline-block;width:12px;height:12px;border-radius:50%}
+.slot[data-on=false]{border:1px dashed #dedbd5}
+.slot[data-on=true]{border:1.5px solid var(--ink)}
+/* 저장 진행 막대 — 움직임 줄이기에서는 멈춘 반쯤 찬 막대(숫자 초가 진행을 말한다) */
+.busyBar{position:relative;display:inline-block;width:64px;height:4px;border-radius:2px;background:#dedbd5;overflow:hidden}
+.busyBar span{position:absolute;top:0;bottom:0;width:40%;background:var(--t1,#151412);border-radius:2px;animation:busySlide 1.1s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes busySlide{from{left:-40%}to{left:100%}}
+@media (prefers-reduced-motion:reduce){.dot{transition:none}.busyBar span{animation:none;left:0;width:50%}}

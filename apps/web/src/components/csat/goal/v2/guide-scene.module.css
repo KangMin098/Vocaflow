@@ -17,4 +17,46 @@
 .why{margin-top:8px;font-size:.85rem;color:var(--soft)}
 .why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ink);font-weight:600}
 .why p{margin:0 0 6px;line-height:1.6}
+/* 채운 단추는 화면에 하나(「풀기」) — 장면 안 단추는 테두리만 */
+.secondary{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:600;font-size:.95rem;cursor:pointer}
+.secondary:focus-visible,.pillar:focus-visible,.fold:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rank{position:absolute;right:-30px;top:2px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ink)}
+.rest{display:flex;align-items:flex-end;gap:22px;margin-top:4px;flex-wrap:wrap}
+.restLabel{font-size:.85rem;color:var(--soft);margin-right:4px;align-self:center}
+.pillar{position:relative;width:22px;min-height:44px;border:1.5px dashed var(--ink);border-radius:4px;background:#fff;cursor:pointer;padding:0}
+/* 보이는 기둥은 22px 그대로, 누르는 자리는 좌우 11px씩 넓혀 44px(.rest 간격 22px — 이웃과 겹치지 않는다) */
+.pillar::before{content:'';position:absolute;top:0;bottom:0;left:-11px;right:-11px}
+.pillar[data-faded=true]{opacity:.5}
+.pillar[aria-expanded=true]{border-style:solid;border-width:2px}
+.fold{min-height:44px;background:none;border:0;padding:0 4px;font-size:.9rem;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.foldList{margin:0 0 8px;padding:0;list-style:none;font-size:.85rem;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 16px}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #dedbd5;padding-top:8px;margin-bottom:6px}
+.bars{margin:4px 0 8px;padding:0;list-style:none;display:grid;gap:6px;font-size:.85rem}
+.bars li{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;align-items:center;gap:10px;color:var(--soft)}
+.bars li[aria-current=true]{color:var(--ink);font-weight:700}
+.bar{height:10px;border-radius:5px;background:#dedbd5;position:relative;overflow:hidden}
+.bar span{position:absolute;inset:0 auto 0 0;background:var(--soft);border-radius:5px}
+.bars li[aria-current=true] .bar span{background:var(--ink)}
+/* 길 칸 묶음 아래 수 — 「채운 자리 N」(검은 칸 · 누르면 목록) · 「남은 자리 N」(점선 칸) */
+.groupLabel,.groupText{position:absolute;min-height:44px;display:flex;align-items:flex-start;padding:4px 0 0;font-size:.82rem;font-weight:700;color:var(--ink);background:none;border:0;white-space:nowrap}
+.groupLabel{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.groupLabel:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pendingHit{position:absolute;background:transparent;border:0;border-radius:6px;cursor:pointer;z-index:2}
+.pendingHit:hover{background:rgba(21,20,18,.05)}
+.pendingHit:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* 걸음은 찼는데 확인이 아직인 자리 — 한 번 가볍게 흔들림(05 S7). 줄이기에서는 움직임 없이 점선 테두리만 */
+.waiting{animation:waitingWobble .6s ease-in-out .4s 1;outline:1.5px dashed var(--ink);outline-offset:-2px}
+@keyframes waitingWobble{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion: reduce){.waiting{animation:none}}
+.groupText{pointer-events:none;color:var(--soft);background:#fff;padding:4px 4px 0;align-self:flex-start;min-height:0;z-index:1}
+/* ② 까닭 — 열린 줄 안. 응답 표시 위를 덮는다 */
+.reasonBox{position:absolute;left:0;right:0;background:#fff;overflow:auto;padding:0 4px}
+.reasonBox .bars{margin:0;gap:3px;font-size:.8rem}
+.reasonBox .bars li{min-height:20px}
+.bars li[data-faded=true]{opacity:.5}
+.more{margin:4px 0 0;font-size:.8rem;color:var(--soft)}
+/* 네모 뜻 한 줄 — 길 띠 바로 위(검수 첫화면 ④) */
+.legend{margin:0 0 4px;font-size:.85rem;color:var(--soft);line-height:1.5}
+/* 닫힌 자리 줄 아래 「왜 이 자리예요?」 — 줄 전체가 단추, 이 글은 그 단추의 보이는 이름(검수 첫화면 ③) */
+.whyLink{position:absolute;left:0;bottom:2px;font-size:.82rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;background:#fff;padding-right:4px}
 @media (prefers-reduced-motion:reduce){.primary{transition:none}.primary:active{transform:none}}

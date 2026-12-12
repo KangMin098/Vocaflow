@@ -1,0 +1,428 @@
+{
+  "reviewer": "independent re-review (seg review agent, did not write texts)",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T12:59:19.275Z",
+  "chunk": "act7-v3",
+  "reviews": [
+    {
+      "article_id": "4a05b1c5-47e3-4dc9-800d-3896582b71f7",
+      "content_hash": "3eb10bad18c11885e1f35e3c346d515a5965ac07ba914e05fba297e043ab0fff",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "4a05b1c5-47e3-4dc9-800d-3896582b71f7",
+      "content_hash": "3eb10bad18c11885e1f35e3c346d515a5965ac07ba914e05fba297e043ab0fff",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "aecdd672-8261-474d-9a04-716e8d8f5335",
+      "content_hash": "23e852485eb560a5c438eccdbebeb82fad0e6492bc018291ebcfb97ef98f248e",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "aecdd672-8261-474d-9a04-716e8d8f5335",
+      "content_hash": "23e852485eb560a5c438eccdbebeb82fad0e6492bc018291ebcfb97ef98f248e",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "e815dc6a-8857-4ed2-85d8-8b96375915b1",
+      "content_hash": "bc0ea82a937894bec08d18270696d820030b1f78c1c8776709661d977a6fd9c9",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "e815dc6a-8857-4ed2-85d8-8b96375915b1",
+      "content_hash": "bc0ea82a937894bec08d18270696d820030b1f78c1c8776709661d977a6fd9c9",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "2aa3ecc0-7fc0-4fe1-a705-422f27fe674e",
+      "content_hash": "6279ea5bd81313e611af2040fa477b2ceabbe48cbfb919217c3d287b38a04b3c",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "2aa3ecc0-7fc0-4fe1-a705-422f27fe674e",
+      "content_hash": "6279ea5bd81313e611af2040fa477b2ceabbe48cbfb919217c3d287b38a04b3c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "24c0024d-6729-4a13-a83b-9d8298657dc5",
+      "content_hash": "81b5d0cd543a2d0b4961b9e3cc6ab5590033fe835d587c1b14a94e7bad64ebe7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "24c0024d-6729-4a13-a83b-9d8298657dc5",
+      "content_hash": "81b5d0cd543a2d0b4961b9e3cc6ab5590033fe835d587c1b14a94e7bad64ebe7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "cf93d526-e62f-42f5-8616-2424f2736cc2",
+      "content_hash": "71e5028fae54db2477c988b50b3b6da03879e18a36141157a561e459db788929",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "cf93d526-e62f-42f5-8616-2424f2736cc2",
+      "content_hash": "71e5028fae54db2477c988b50b3b6da03879e18a36141157a561e459db788929",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "ef4b3f40-de4a-4bc0-9444-00846efc9084",
+      "content_hash": "ab2d5d5d6219eda56b49c28ee7f915fac3c8474d24110fc5ae2cefa2845239e7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "ef4b3f40-de4a-4bc0-9444-00846efc9084",
+      "content_hash": "ab2d5d5d6219eda56b49c28ee7f915fac3c8474d24110fc5ae2cefa2845239e7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "41674dfa-fdf0-405c-a024-fb0131b289ed",
+      "content_hash": "fdd80462bed9ae3e4e4caa146c49de75febccc66536e442bec8477a23ec3c3c0",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "41674dfa-fdf0-405c-a024-fb0131b289ed",
+      "content_hash": "fdd80462bed9ae3e4e4caa146c49de75febccc66536e442bec8477a23ec3c3c0",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(rechecked: \"a print of his dirty foot\", \"the girl from across the road\", \"walking stick\" — prior fixes applied)"
+    },
+    {
+      "article_id": "eb161b43-14b7-4311-8a81-d4cab322b0cb",
+      "content_hash": "80eb0bd84b8c581f4629cb6a81a1c918bcd8949906da6e504fd17657a80e0d11",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "eb161b43-14b7-4311-8a81-d4cab322b0cb",
+      "content_hash": "80eb0bd84b8c581f4629cb6a81a1c918bcd8949906da6e504fd17657a80e0d11",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "fb176269-862d-4b14-bb27-ba362814ac43",
+      "content_hash": "7703d440cf75db37bfee8c17aba88ef3333f5511cbaef96eb15832584334e8fe",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "fb176269-862d-4b14-bb27-ba362814ac43",
+      "content_hash": "7703d440cf75db37bfee8c17aba88ef3333f5511cbaef96eb15832584334e8fe",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "a85d2015-2ee5-4ad4-8115-ff1db18ccb79",
+      "content_hash": "8e73c577ad2dda6e5b7d104809554919417abd4b163a86304949f03ebbd6ef6b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "a85d2015-2ee5-4ad4-8115-ff1db18ccb79",
+      "content_hash": "8e73c577ad2dda6e5b7d104809554919417abd4b163a86304949f03ebbd6ef6b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "943796da-ad0e-4f33-8a28-87dbaa4ee81a",
+      "content_hash": "7b4862558632787f726e4ede39cac4e503e93a00e396f289df8b944e7d1b7f31",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "943796da-ad0e-4f33-8a28-87dbaa4ee81a",
+      "content_hash": "7b4862558632787f726e4ede39cac4e503e93a00e396f289df8b944e7d1b7f31",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "09b8dc77-9ee4-4998-bf42-c4eb8f277546",
+      "content_hash": "309ee870b552fbc372f28c868518014cdffa2e490dd35736e1ef9559d4c28ce8",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "09b8dc77-9ee4-4998-bf42-c4eb8f277546",
+      "content_hash": "309ee870b552fbc372f28c868518014cdffa2e490dd35736e1ef9559d4c28ce8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "re-checked after fix: floor now 'flat and strong ... smelled like old wood and sun', consistent with old boards."
+    },
+    {
+      "article_id": "a0fa5463-087a-434f-9916-0499b7be5094",
+      "content_hash": "2c39b430b3ff1361487eccc7e8a4d2a9d3d1fe2ceed2a91110a728d4ef4753e7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(newborn kittens eyes closed — true)"
+    },
+    {
+      "article_id": "a0fa5463-087a-434f-9916-0499b7be5094",
+      "content_hash": "2c39b430b3ff1361487eccc7e8a4d2a9d3d1fe2ceed2a91110a728d4ef4753e7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(rechecked: \"kittens\" once, then \"little ones\" — natural)"
+    },
+    {
+      "article_id": "19aa8d17-9dd0-4d15-8ce9-a177abfe0774",
+      "content_hash": "66f6f0d5bfb08c4c14dc806a9f881bc523d1537729e050d776c7a83c30db334b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "19aa8d17-9dd0-4d15-8ce9-a177abfe0774",
+      "content_hash": "66f6f0d5bfb08c4c14dc806a9f881bc523d1537729e050d776c7a83c30db334b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(rechecked: \"four little ones\"; retitled \"A Dish at the Tree\")"
+    },
+    {
+      "article_id": "924a2218-d30b-4348-8d19-4fbedf713843",
+      "content_hash": "ddcb6d50bac14093704440e920eeccd68ccf65b7627b494f807f0ef8a35c4af0",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(kitten eyes open ~2 weeks, blue at first — true)"
+    },
+    {
+      "article_id": "924a2218-d30b-4348-8d19-4fbedf713843",
+      "content_hash": "ddcb6d50bac14093704440e920eeccd68ccf65b7627b494f807f0ef8a35c4af0",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(rechecked: \"The kittens had grown\", \"the smallest\", \"the little one\")"
+    },
+    {
+      "article_id": "943a8404-e5bd-41a6-bdc4-16a4792ed7be",
+      "content_hash": "fdd56e9628894e76060d5a948eb99452c14ad49c6bb44980af0cd88d3024b6de",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "943a8404-e5bd-41a6-bdc4-16a4792ed7be",
+      "content_hash": "fdd56e9628894e76060d5a948eb99452c14ad49c6bb44980af0cd88d3024b6de",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(rechecked: \"little cats\")"
+    },
+    {
+      "article_id": "e4e8f94b-afdc-404d-9788-896a400de847",
+      "content_hash": "1dc49ea7142c8ca50e8cbd3bc2e7720b82d0aa6e86a03c6e5d775d0d286e272b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "e4e8f94b-afdc-404d-9788-896a400de847",
+      "content_hash": "1dc49ea7142c8ca50e8cbd3bc2e7720b82d0aa6e86a03c6e5d775d0d286e272b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(rechecked: \"little cats\", \"the little one\", \"her little ones\")"
+    },
+    {
+      "article_id": "d1010bcb-cb9f-4a78-af25-2c424c77c159",
+      "content_hash": "c05fb0d7edeac3b2956556b302dc163d7a891853e3254d989974c2e0dc2d34a5",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "d1010bcb-cb9f-4a78-af25-2c424c77c159",
+      "content_hash": "c05fb0d7edeac3b2956556b302dc163d7a891853e3254d989974c2e0dc2d34a5",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(rechecked: \"With the cats gone\"; title \"Not One Drop\")"
+    },
+    {
+      "article_id": "9f290157-17f8-4dbd-af70-09c91fdcbc5c",
+      "content_hash": "775edf6d1401ba0a657cc0c94620891bfc6792285914e2d923ceed0155c5ce1a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "9f290157-17f8-4dbd-af70-09c91fdcbc5c",
+      "content_hash": "775edf6d1401ba0a657cc0c94620891bfc6792285914e2d923ceed0155c5ce1a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "a6dc9142-f32d-4d13-9d4a-05116482017d",
+      "content_hash": "e75c0e83c8b0979d1b15bcda1a6892929401cfa0bc642c00b59238464877bbf6",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "a6dc9142-f32d-4d13-9d4a-05116482017d",
+      "content_hash": "e75c0e83c8b0979d1b15bcda1a6892929401cfa0bc642c00b59238464877bbf6",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(barn used as the real word; coverage holds)"
+    },
+    {
+      "article_id": "1e26d429-bbf3-4e6b-aa98-9484d128a8c0",
+      "content_hash": "a1813630534bd9a007e5bb4d5e3cb21a31540684bd84d1f22d4032c7c0d052fa",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "1e26d429-bbf3-4e6b-aa98-9484d128a8c0",
+      "content_hash": "a1813630534bd9a007e5bb4d5e3cb21a31540684bd84d1f22d4032c7c0d052fa",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(rechecked: \"put food in front of them\", \"a handful of grass\" — no dry-grass repetition)"
+    },
+    {
+      "article_id": "8acdebd2-7f4c-41a3-8258-1125d30cb7f5",
+      "content_hash": "6aaaea54b34aa5047d758bb926348252d078b975032905fa0d65d19620f8536e",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "8acdebd2-7f4c-41a3-8258-1125d30cb7f5",
+      "content_hash": "6aaaea54b34aa5047d758bb926348252d078b975032905fa0d65d19620f8536e",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(rechecked: \"made an angry sound and hit her hand, fast and hard\"; \"soft with grass\")"
+    },
+    {
+      "article_id": "89d9f40b-0b7d-4c51-976f-667cbd7112b6",
+      "content_hash": "4e699ea5145dd5f6b0e5b02fb67fa7c98fe9e72c634fa4d7997a186c8e60b47b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "89d9f40b-0b7d-4c51-976f-667cbd7112b6",
+      "content_hash": "4e699ea5145dd5f6b0e5b02fb67fa7c98fe9e72c634fa4d7997a186c8e60b47b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(barn)"
+    },
+    {
+      "article_id": "d68b9b58-3e63-4e88-8e52-9cb64a32ecd6",
+      "content_hash": "ee32e0ac24acabaa0a78b7ba8c3285b42cfe304719e352a28a36b94d5455b37d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "d68b9b58-3e63-4e88-8e52-9cb64a32ecd6",
+      "content_hash": "ee32e0ac24acabaa0a78b7ba8c3285b42cfe304719e352a28a36b94d5455b37d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(barn)"
+    },
+    {
+      "article_id": "3973d0b6-1d5f-4fba-98fc-11dab2297d56",
+      "content_hash": "b1d6bcd0d8ed1dcfb48f43f6cbe5bddc7368c23932730e3de1f12983ce4dcd71",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "3973d0b6-1d5f-4fba-98fc-11dab2297d56",
+      "content_hash": "b1d6bcd0d8ed1dcfb48f43f6cbe5bddc7368c23932730e3de1f12983ce4dcd71",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "40d16ffc-72c3-40b4-b008-167971b8c636",
+      "content_hash": "05865dfe2a560f925c28e79cb947c9fcbc0908d44124d417a3d0db9ee07f0a66",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "40d16ffc-72c3-40b4-b008-167971b8c636",
+      "content_hash": "05865dfe2a560f925c28e79cb947c9fcbc0908d44124d417a3d0db9ee07f0a66",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "5deac7ee-3c15-4758-8f43-f0f93c95ec78",
+      "content_hash": "7473c5e07b00118303f4e54b5cf30cddb4650ef40e26bd27af709c387f1ee045",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(goats like high places and climb roofs/walls; eat tree leaves; lured down by food — true)"
+    },
+    {
+      "article_id": "5deac7ee-3c15-4758-8f43-f0f93c95ec78",
+      "content_hash": "7473c5e07b00118303f4e54b5cf30cddb4650ef40e26bd27af709c387f1ee045",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "4b9c4ddf-61e0-4f46-adba-0cf32c2683bf",
+      "content_hash": "d859c7de5e4f89ce21c6be8f4e8cea57674574a7603e3d7eac0e702d0efce77a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "with note: a star \"always over the barn\" is only true of the North Star; framed as Grandpa's name, acceptable"
+    },
+    {
+      "article_id": "4b9c4ddf-61e0-4f46-adba-0cf32c2683bf",
+      "content_hash": "d859c7de5e4f89ce21c6be8f4e8cea57674574a7603e3d7eac0e702d0efce77a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(barn)"
+    },
+    {
+      "article_id": "c1fbc6f4-75e2-409e-809b-bc76de28e841",
+      "content_hash": "92d6cd6faa07b80d963b70e18292ceafba7cd01ffc3caf88a3763611fb49c153",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인"
+    },
+    {
+      "article_id": "c1fbc6f4-75e2-409e-809b-bc76de28e841",
+      "content_hash": "92d6cd6faa07b80d963b70e18292ceafba7cd01ffc3caf88a3763611fb49c153",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(rechecked: \"brown from the sun\", \"gave grass to the cows\", \"grass and sun\", \"Not the one for the cows\")"
+    }
+  ]
+}

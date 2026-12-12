@@ -6,6 +6,7 @@
 import { existsSync } from 'node:fs'
 
 import { arg } from '../../dict-common.mjs'
+import { authorNameVariants, isHousePseudonym } from '../../../apps/web/src/lib/library/sourcing/author-name.ts'
 import { cachedJson, chunkFiles, normName, readJson, titleMatch, writeJson } from './common.mjs'
 
 const WD = 'https://www.wikidata.org/w/api.php'
@@ -170,10 +171,28 @@ function splitAuthors(a) {
 }
 
 const memo = new Map()
-async function person(name, titles, pubYear, opts) {
+async function personOnce(name, titles, pubYear, opts) {
   const k = `${normName(name)}|${opts?.translator ? 't' : 'a'}|${titles.join('|')}`
   if (!memo.has(k)) memo.set(k, await resolvePerson(name, titles, pubYear, opts))
   return memo.get(k)
+}
+
+/**
+ * 이름 정규화 변형(괄호 본명·경칭·성/이름 순서·이니셜·가운데 이름 생략, 소스 정렬명)을 차례로 조회해
+ * 처음 사망연도가 나온 것을 쓴다. 동명이인·P570 충돌이면 거기서 멈춘다(다른 변형으로 우회하지 않는다).
+ * 공동·출판사 필명은 조회하지 않는다(house_pseudonym → hold).
+ */
+async function person(name, titles, pubYear, opts) {
+  if (isHousePseudonym(name)) return { name, death_year: null, reason: 'house_pseudonym' }
+  const variants = authorNameVariants(name, opts?.legalName ?? null)
+  let first = null
+  for (const v of variants) {
+    const r = await personOnce(v, titles, pubYear, opts)
+    if (r.death_year != null) return v === name ? r : { ...r, name, queried_as: v }
+    first ??= r
+    if (r.reason === 'ambiguous_namesake' || r.reason === 'conflicting_p570') break
+  }
+  return { ...first, name, tried: variants }
 }
 
 const files = chunkFiles('in').filter((f) => !only || f.endsWith(`chunk-${String(only).padStart(2, '0')}.json`))
@@ -188,8 +207,12 @@ for (const f of files) {
     const pubYears = g.books.map((b) => b.original_publish_year).filter((y) => y != null)
     const pubYear = pubYears.length ? Math.min(...pubYears) : null
     let author
+    const legalNames = [...new Set(g.books.map((b) => b.legal_name).filter(Boolean))]
+    const legalName = legalNames.length === 1 ? legalNames[0] : null
     if (g.author === '(null)' || /^(anonymous|unknown|various|anon\.?)$/i.test(g.author)) {
       author = { death_year: null, reason: 'anonymous_or_no_author' }
+    } else if (isHousePseudonym(g.author)) {
+      author = { name: g.author, death_year: null, reason: 'house_pseudonym' }
     } else {
       const names = splitAuthors(g.author)
       if (names.length > 1) {
@@ -197,7 +220,7 @@ for (const f of files) {
         for (const n of names) persons.push(await person(n, titles, pubYear))
         author = { death_year: null, reason: 'joint_authors', persons }
       } else {
-        author = await person(names[0], titles, pubYear)
+        author = await person(names[0], titles, pubYear, { legalName })
       }
     }
     const nonEnglish = g.books.some((b) => b.translation_signals.includes('known_non_english_author'))

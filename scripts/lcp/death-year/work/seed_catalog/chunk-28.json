@@ -1,0 +1,303 @@
+{
+  "chunk": 28,
+  "exported_at": "2026-12-05T01:48:38.440Z",
+  "groups": [
+    {
+      "author": "W. Somerset (William Somerset) Maugham",
+      "books": [
+        {
+          "id": "e2136121-b3d6-4690-bbeb-75998afa88d8",
+          "title": "The Vagrant Mood",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260234",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1940,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Maugham, W. Somerset (William Somerset)"
+        }
+      ]
+    },
+    {
+      "author": "Warwick (George) Deeping",
+      "books": [
+        {
+          "id": "dad454a8-8301-41a0-8f02-7d8799f3a276",
+          "title": "The House of Spies",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260634",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1913,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Deeping, Warwick (George)"
+        },
+        {
+          "id": "f908b2da-fc62-4807-a759-4549e0111709",
+          "title": "The Prophetic Marriage",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260839",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1920,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Deeping, Warwick (George)"
+        }
+      ]
+    },
+    {
+      "author": "William Craft",
+      "books": [
+        {
+          "id": "837488b4-1b9a-4bd8-ae34-13284a7138cb",
+          "title": "Running a Thousand Miles for Freedom",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "william-craft_ellen-craft/running-a-thousand-miles-for-freedom",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "William Ralph Inge",
+      "books": [
+        {
+          "id": "18e13da1-4136-4819-8164-826ef8346b44",
+          "title": "England",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20251026",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1926,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Inge, William Ralph"
+        }
+      ]
+    },
+    {
+      "author": "Winchester Young Wirt",
+      "books": [
+        {
+          "id": "ed95ae29-49e6-4798-8cc4-b61e35bbc6db",
+          "title": "Stopping 'Em With Lead",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20261014",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1929,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Wirt, Winchester Young"
+        }
+      ]
+    },
+    {
+      "author": "Winnifred Eaton Reeve",
+      "books": [
+        {
+          "id": "5a961d50-f897-405c-b369-54d460bba516",
+          "title": "His Royal Nibs",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "winnifred-eaton-reeve/his-royal-nibs",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "World English Bible",
+      "books": [
+        {
+          "id": "053cb9d0-4884-42fd-a64e-a6d5277a5024",
+          "title": "Bible (WEB) NT 01: Matthew",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "506",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "0a1aa263-30b6-4913-8905-85f1c201275c",
+          "title": "Bible (WEB) 19: Psalms - Selections",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "255",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "0f0d8f27-387f-48cf-8176-16a3e1ea2b74",
+          "title": "Bible (WEB) NT 02: The Good News According to Mark",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1162",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "28066912-96de-4b01-ae3b-68d7291fedf4",
+          "title": "Bible (WEB) 32: Jonah",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "521",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "496cde80-00db-4c7b-8da2-cfcce713cb52",
+          "title": "Bible (WEB) NT 18: Philemon",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1032",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "6c2aa640-6d2e-4514-9348-e7e5405283d3",
+          "title": "Bible (WEB) NT 10: Ephesians",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1089",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "a7aa9005-bdbc-42b0-8174-5e0a6058f288",
+          "title": "Bible (WEB) NT 04: John",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "324",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "bb0eb124-5dd7-4d36-b96c-a1b453e9771e",
+          "title": "Bible (WEB) NT 20: James",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1348",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "ff1b0a3b-a22c-4de3-ba98-e632ba21a6f2",
+          "title": "Bible (WEB) NT 09: Galatians",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "687",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Yung Wing",
+      "books": [
+        {
+          "id": "024c1598-1639-49c5-bd9c-e08ede4ad119",
+          "title": "My Life in China and America",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "yung-wing/my-life-in-china-and-america",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Zane Grey",
+      "books": [
+        {
+          "id": "1d36244c-1bdb-4f47-b970-50b05f978cf9",
+          "title": "Western Union",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20251214",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1939,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Grey, Zane"
+        }
+      ]
+    }
+  ]
+}

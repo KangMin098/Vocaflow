@@ -131,8 +131,41 @@ const METHOD_BADGE: Record<string, { label: string; color: string; bg: string }>
   unverified: { label: '미검증', color: 'var(--t3)', bg: 'var(--bg3)' },
 }
 
+function KrLinesTable({ rows }: { rows: VrlTaxonomyData['levels'] }) {
+  return (
+    <div className="mt-6 overflow-x-auto">
+      <h3 className="mb-2 font-display text-[12px] font-[700] text-[var(--t1)]">
+        한국 경로 4선 · 기본 / 영어유치원 / 시험 / 공교육(공교육 선은 관리자 전용)
+      </h3>
+      <table className="w-full min-w-[900px] border-collapse text-left">
+        <thead>
+          <tr className="border-b border-[var(--bd)] font-display text-[11px] font-[700] uppercase tracking-[0.06em] text-[var(--t2)]">
+            <th className="py-2 pr-2 text-center">L</th>
+            <th className="py-2 pr-2">기본 경로</th>
+            <th className="py-2 pr-2">영어유치원 경로</th>
+            <th className="py-2 pr-2">시험 요구선</th>
+            <th className="py-2 pr-2">공교육 선(관리자 전용)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((l) => (
+            <tr key={l.level} className="border-b border-[var(--bd)] align-top font-body text-[12px] text-[var(--t2)]">
+              <td className="py-2 pr-2 text-center font-display font-[700] text-[var(--p)]">{l.level}</td>
+              <td className="py-2 pr-2 break-keep">{l.krRealityLine ?? '—'}</td>
+              <td className="py-2 pr-2 break-keep">{l.krAdvancedLine ?? '—'}</td>
+              <td className="py-2 pr-2 break-keep">{l.krExamLine ?? '—'}</td>
+              <td className="py-2 pr-2 break-keep">{l.krPublicLine ?? '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function LevelsTable({ rows }: { rows: VrlTaxonomyData['levels'] }) {
   return (
+    <>
     <div className="overflow-x-auto">
       <table className="w-full min-w-[900px] border-collapse text-left">
         <thead>
@@ -143,7 +176,8 @@ function LevelsTable({ rows }: { rows: VrlTaxonomyData['levels'] }) {
             <th className="py-2 pr-2">English</th>
             <th className="py-2 pr-2">CEFR</th>
             <th className="py-2 pr-2">시험 힌트</th>
-            <th className="py-2 pr-2 text-right">누적</th>
+            <th className="py-2 pr-2 text-right">누적(정의상)</th>
+            <th className="py-2 pr-2 text-right">누적(사전 실측)</th>
             <th className="py-2 pr-2 text-right">신규</th>
             <th className="py-2 pr-2 text-right">시간</th>
             <th className="py-2 pr-2">연령</th>
@@ -168,6 +202,11 @@ function LevelsTable({ rows }: { rows: VrlTaxonomyData['levels'] }) {
                 </td>
                 <td className="py-2 pr-2 font-display font-[600] text-[var(--t1)]">
                   {l.koreanName}
+                  {l.capabilityNameKo && (
+                    <span className="block font-body text-[11px] font-[400] text-[var(--t2)]">
+                      학습자 표시: {l.capabilityNameKo}
+                    </span>
+                  )}
                 </td>
                 <td className="py-2 pr-2">{l.koreanSchool ?? '—'}</td>
                 <td className="py-2 pr-2 font-english italic text-[var(--t2)]">
@@ -183,6 +222,9 @@ function LevelsTable({ rows }: { rows: VrlTaxonomyData['levels'] }) {
                 </td>
                 <td className="py-2 pr-2 text-right font-mono text-[11px]">
                   {l.cumulativeWordCount?.toLocaleString() ?? '—'}
+                </td>
+                <td className="py-2 pr-2 text-right font-mono text-[11px]">
+                  {l.dictCumulativeCount?.toLocaleString() ?? '—'}
                 </td>
                 <td className="py-2 pr-2 text-right font-mono text-[11px]">
                   {l.newWordsInLevel?.toLocaleString() ?? '—'}
@@ -210,6 +252,8 @@ function LevelsTable({ rows }: { rows: VrlTaxonomyData['levels'] }) {
         </tbody>
       </table>
     </div>
+    <KrLinesTable rows={rows} />
+    </>
   )
 }
 

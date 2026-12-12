@@ -46,19 +46,33 @@ describe('「목표까지」 입구 — 스위치에 묶임', () => {
     expect(goalHrefs(html)).toEqual(['/csat/goal'])
   })
 
-  it('켜짐(v5)이면 홈에 레일 링크 + 지도 곁 두 지도 안내 한 줄과 링크가 있다(「판정」 낱말 없음)', () => {
+  it('켜짐(v5)이면 홈에 레일 링크 + 「연습 기록」 머리 한 줄과 링크가 있다 — 지도는 하나라고 말한다(06 D14 · 「판정」 낱말 없음)', () => {
     vi.stubEnv('CSAT_MAP_ENGINE', 'v5')
     vi.stubEnv('CSAT_MAP_SCREEN_V2', '1')
     const html = home()
     expect(goalHrefs(html)).toEqual(['/csat/goal', '/csat/goal'])
     const note = html.match(/<p\b[^>]*data-testid="home-two-maps"[^>]*>[\s\S]*?<\/p>/)?.[0] ?? ''
-    expect(note).toContain('문항을 풀며 쌓는 지도')
-    expect(note).toContain('응답지로 칸을 채우는 지도')
+    expect(note).toContain('연습 기록')
+    expect(note).not.toContain('지도예요')
+    expect(html).toContain('aria-label="연습 기록"')
     expect(note).toContain('break-keep')
     expect(note).toContain('href="/csat/goal"')
     expect(note).not.toContain('판정')
     // 안내 줄은 학습 지도 구역 안에 있다
     expect(html.indexOf('data-testid="home-two-maps"')).toBeGreaterThan(html.indexOf('data-testid="home-map"'))
+  })
+
+  it('켜짐이면 「오늘」에 학습지도의 다음 한 줄(서버가 넘긴 그대로) · #자리는 목표까지 안으로 · 꺼짐이면 없음', () => {
+    const step = { key: 'save_plan', says: '아래 계획을 확인하고 「이 계획으로 시작」 을 눌러요.', cta: '계획으로 가기', href: '#plan-h' }
+    const draw = () => renderToStaticMarkup(<CsatLayout><HomeLanding goalToday={step} exams={exams} map="ok" mapData={null} focusKind="step" returned={null} /></CsatLayout>)
+    vi.stubEnv('CSAT_MAP_ENGINE', 'v5')
+    vi.stubEnv('CSAT_MAP_SCREEN_V2', '1')
+    const on = draw()
+    expect(on).toContain('data-testid="home-goal-today"')
+    expect(on).toContain(step.says)
+    expect(on).toContain('href="/csat/goal#plan-h"')
+    vi.stubEnv('CSAT_MAP_ENGINE', 'v4')
+    expect(draw()).not.toContain('home-goal-today')
   })
 
   it('엔진 v5 여도 화면 v2 스위치가 꺼져 있으면 레일에 「목표까지」 가 없다', () => {

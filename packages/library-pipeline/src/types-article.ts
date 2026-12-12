@@ -35,6 +35,9 @@ export type ArticleSource =
   // 'gutenberg' 는 **퇴출됐다**(2026-09-24). DB 제약에서도 빠졌으므로 이 유니언에도 없다 —
   //   이 타입은 `library_articles_source_check` 의 거울이고, 갈리면 관리 화면과 DB 가 다른 목록을 든다.
   | 'worldbank' // World Bank 개방 보고서 (CC BY). CHECK 는 열려 있고 재고는 아직 0
+  // LCP 소싱 P3(2026-12-05) — 카탈로그 기사형 주문이 넣는다(request.mjs commit kind=article). ACP 수집 소스가 아니라 SourceKey 에는 없다
+  | 'scp_wiki' // SCP 위키 (CC BY-SA 3.0 · teen 이상 · 공포 소재)
+  | 'open_textbook_library' // Open Textbook Library 장 단위 (책마다 CC)
   | 'manual'
 
 import type { RightsEvidence } from './ingest-article/rights-tag'

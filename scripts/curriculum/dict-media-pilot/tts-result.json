@@ -1,0 +1,310 @@
+{
+ "voices": {
+  "us": "en-US-AriaNeural",
+  "uk": "en-GB-SoniaNeural"
+ },
+ "items": [],
+ "failed": [
+  {
+   "word": "child",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "child",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "man",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "man",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "school",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "school",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "house",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "house",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "woman",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "woman",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "book",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "book",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "hand",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "hand",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "money",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "money",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "friend",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "friend",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "building",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "building",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "student",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "student",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "room",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "room",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "head",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "head",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "car",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "car",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "person",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "person",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "city",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "city",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "train",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "train",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "water",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "water",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "mother",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "mother",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "office",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "office",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "letter",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "letter",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "food",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "food",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "eye",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "eye",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "body",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "body",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "paper",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "paper",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "computer",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "computer",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "shop",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "shop",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "father",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "father",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "table",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "table",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "bear",
+   "accent": "us",
+   "error": "Unexpected server response: 403"
+  },
+  {
+   "word": "bear",
+   "accent": "uk",
+   "error": "Unexpected server response: 403"
+  }
+ ],
+ "total_ms": 14791
+}

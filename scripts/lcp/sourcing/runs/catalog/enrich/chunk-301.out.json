@@ -1,0 +1,453 @@
+{
+ "items": [
+  {
+   "id": "31efc51c-31ad-4715-8590-05694ded5a8c",
+   "appeal": "형제자매가 서른하나라면 가족의 하루는 어떤 모습일까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "31f5ec2f-03e6-4292-ae95-d0abac315575",
+   "appeal": "옛 서부의 개척민 생활을 그린 장면들을 살펴보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3206ae85-f690-4430-b33d-99f9461e28bb",
+   "appeal": "해적에서 자메이카 총독이 된 헨리 모건을 소설로 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "해적"
+   ]
+  },
+  {
+   "id": "32be1064-32eb-40bc-a4ea-1b6e09b190c6",
+   "appeal": "스페인 내전 속 사람들을 벽에 빗댄 소설을 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "32e41a08-5158-4acf-bbf9-aceb4001691a",
+   "appeal": "창사의 전투를 소재로 한 소설에서 전쟁의 시대를 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "32fa7c2e-7659-401e-889f-77a3a36a2166",
+   "appeal": "십육세기 런던 극장을 무대로 놀라운 겨울의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3346d360-a662-4fc6-a902-6dcc2496e249",
+   "appeal": "거트루드 스타인이 그리는 세 여인의 삶과 문장의 리듬을 만난다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3394eee6-cc88-4358-9e6c-0917ac1995d7",
+   "appeal": "옛 버몬트의 역사를 아침의 날개라는 소설로 따라가 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "339cfb4d-ab18-4b48-b374-859be4e459fd",
+   "appeal": "작가 조지 엘리엇의 삶에서 여성과 문학의 시대를 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "33ad79fa-e59f-474a-a852-aebc700a7500",
+   "appeal": "보석 도둑과 골동품상이 얽힌 남작의 사건을 추리해 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "341fe38e-3e0a-4e8f-a002-a246409dcbce",
+   "appeal": "솔로몬 왕과 그 시대를 역사소설의 인물들로 만나보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "345cb9d3-7bf1-417e-8765-75cf9f1f8431",
+   "appeal": "기자가 남긴 편지와 회고에서 격변기의 유럽을 바라보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "355db565-912e-474f-a205-b525170160fd",
+   "appeal": "엿듣는 사람이라는 제목이 타인의 말과 비밀을 떠올리게 한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "360ea24f-5f19-41ba-b154-be8d6857f59d",
+   "appeal": "초기 페루의 잉카인들을 로맨스의 시선으로 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "36b4290a-9cf5-4b3e-9b87-97d5afb1405b",
+   "appeal": "미국 사람들의 삶을 기록한 글에서 오늘이라는 순간을 바라보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "39b717f3-7a9b-42b5-a295-dbd9889d639b",
+   "appeal": "종교개혁기의 성직자 휴 래티머는 어떤 길을 걸었을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a0619f4-d130-483c-b6c6-931a880d2392",
+   "appeal": "개척지 의사의 삶과 산과 진료 경험을 함께 읽어보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a31f138-e144-494c-9a00-5b94fac35bc8",
+   "appeal": "예수의 메시아 정체성과 수난을 슈바이처의 시선으로 살펴보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a66fde2-bbf0-4561-8578-bb4d29577cc2",
+   "appeal": "초기 교회 인물들의 생애로 신앙의 길을 따라가 보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b9ff80e-805e-4cd8-8326-d8fe78caac15",
+   "appeal": "서부 국경의 기병대원에게 개척의 시대는 어떤 경험이었을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "옛 군사·식민지 시선"
+   ]
+  },
+  {
+   "id": "3c8bf126-bead-4c06-b361-9d5792dab752",
+   "appeal": "그 전날이라는 제목의 낭만적 연대기를 차분히 읽어보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3d3926f6-8bfa-4b80-8a3a-b89b92e9c01d",
+   "appeal": "기자의 편지와 삶에서 격동하던 시절의 목소리를 듣는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3d8dbd30-4663-4074-ac4d-6287774f3804",
+   "appeal": "사회주의 사상가 생시몽의 삶을 프랑스의 변화와 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e046616-74df-4a42-adda-b305da83d02a",
+   "appeal": "여러 미국인의 생애를 통해 한 나라의 다양한 모습을 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e1e7fa3-5e6c-4af6-82d4-13b1aa4037be",
+   "appeal": "독일의 편집자가 들려주는 유럽 지식인의 고백을 들어보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e7fe9ac-bd27-4eca-9a99-7024f1cbe80f",
+   "appeal": "샌타페로 이어지는 길이라는 제목에서 서부의 여정을 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e83d7ca-5aa8-4ba3-a7d3-fcd84cd644a4",
+   "appeal": "플라미니아 거리의 소녀라는 인물과 장소를 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e9a0df2-21cb-4b3d-adb4-613e740f0d04",
+   "appeal": "옛 원주민 길을 따라 미시간의 천팔백여 년대 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f0b317a-e7dc-4aab-9a2e-f22abc7519c1",
+   "appeal": "오래된 수족 세계의 삶을 이야기꾼의 시선으로 만나보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f67bbec-7c70-4696-9eb3-0dbb74ebeef9",
+   "appeal": "아일랜드 작가 올리버 골드스미스의 생애와 시대를 들여다보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3fe91afd-a7c6-444f-805a-3182d3636103",
+   "appeal": "큰 입을 가진 나라는 제목의 기자는 어떤 사연을 전할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4071d9c0-7170-4464-8304-cfe00a222b76",
+   "appeal": "크리스티나를 소설 속 인물로 만나는 비행의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "415eb111-e395-4add-9fcf-72c546062b4e",
+   "appeal": "해방자라 불린 토머스 페인의 삶과 생각을 따라가 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "419fcfa0-1ed7-4c4e-83d3-aaf33aa2f894",
+   "appeal": "아프리카 지도자들의 생애를 짧은 초상으로 비교해 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "41c3dc77-853b-4e67-8d14-12fea13be86d",
+   "appeal": "미국 남부의 영웅과 민담 속 인물을 나란히 만나보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "41f0bccd-7ecf-4f25-9027-6a69e886a307",
+   "appeal": "국경 지대의 멕시코계 농업 노동자가 겪는 삶을 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 비하 표현"
+   ]
+  },
+  {
+   "id": "420e230e-25ad-40e5-90bb-0f970add1c64",
+   "appeal": "마야의 땅을 가리키는 제목에서 이야기의 실마리를 찾아보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "423e63d5-1d51-445a-b460-5cd6813ead68",
+   "appeal": "차의 땅 중국을 따라 한 잔의 차에 담긴 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4366b27e-6d64-499a-9dff-a445f923b712",
+   "appeal": "탐정과 유령이 등장하는 여러 짧은 수수께끼를 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "유령 이야기"
+   ]
+  },
+  {
+   "id": "4397fba2-c01e-4c1d-b73b-b6e86d27f53d",
+   "appeal": "가난과 차별을 겪는 여성의 삶을 스메들리의 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "빈곤",
+    "차별"
+   ]
+  },
+  {
+   "id": "43a036f7-e336-4fb2-8b9b-ced90c17c008",
+   "appeal": "혁명기의 소련을 여든일곱 날의 소설로 따라가 보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "혁명"
+   ]
+  },
+  {
+   "id": "43c3ffba-89a3-48b4-b78a-ebc3aed44100",
+   "appeal": "미국 남북전쟁을 밝은 칼이라는 소설의 시선으로 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "4464aaae-b3cb-470e-97de-8a2414ba5c1e",
+   "appeal": "기항지라는 제목이 머무름과 떠남의 이야기를 떠올리게 한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

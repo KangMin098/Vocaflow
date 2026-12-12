@@ -1,0 +1,669 @@
+{
+ "items": [
+  {
+   "id": "7b360463-d2b3-4848-9cdf-a77656f34889",
+   "appeal": "젊은 공군 생도 빌리 호킨스가 우연히 위험천만한 공중 모험에 휘말린다. 1930년대 비행 모험 소설.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.55,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7b4db367-92b7-4fc1-9e54-048a300cf9a7",
+   "appeal": "자존심 세고 고집스러운 두 젊은이가 서로 사랑하면서도 엇나간다. 내일은 올까? 몽고메리의 단편.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b4e937b-559b-4d5a-b2d0-e1232ff00720",
+   "appeal": "죽은 어머니를 고향에 묻으려 관을 싣고 미시시피를 건너는 번드런 가족. 15명의 목소리로 엮은 포크너의 걸작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: As I Lay Dying",
+     "url": "https://en.wikipedia.org/wiki/As_I_Lay_Dying"
+    }
+   ]
+  },
+  {
+   "id": "7b6243d0-bafb-40a3-aacf-6cd4196e5615",
+   "appeal": "2차대전을 배경으로 쥐잡이의 집에서 시작되는 베드퍼드존스의 판타지 단편. 내용 정보는 많지 않다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7b715880-a843-404b-a60d-2dd4db24039e",
+   "appeal": "가족과 몇 년간 배에서 산 저자가 좁은 선상 부엌에서 요리하는 노하우를 알려 준다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b76b3e8-e22b-415f-b57f-9a08c3f3f9ca",
+   "appeal": "1차 투표에서 220만 표 뒤졌던 룰라가 역전승했다. 거리와 SNS가 만든 브라질 선거 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b7db6b8-9bf6-4ef7-9129-cccbabb43b3a",
+   "appeal": "줄리언, 딕, 조지, 앤 그리고 티미가 비밀스러운 섬의 수수께끼를 푼다. 페이머스 파이브 20편.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7b941203-23eb-49c7-b5d8-47e71d19f34a",
+   "appeal": "하디 형제가 뉴멕시코에서 '굽은 화살' 강도단을 쫓는다. 서부를 배경으로 한 소년 탐정 모험.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.5,
+    "adult": 0.1
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7bb3e547-8475-480f-8924-b3ebf6d407ac",
+   "appeal": "방글라데시 과도정부 수반 무함마드 유누스가 나흘간의 런던 방문을 마치고 귀국했다. 외교 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bba4be4-dae3-4613-b71d-ffd50cb8a7bc",
+   "appeal": "재단이 무엇을 '종결'하려 한다. 그런데 그 시도가 기억조차 남지 않는다면? 반기억 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bbf0a48-de96-49ac-a5bc-d8ff2df39306",
+   "appeal": "삶에 싫증난 세 명사가 스코틀랜드 지주들에게 '사슴과 연어를 훔쳐 가겠다'고 예고장을 보낸다. 버컨의 유쾌한 모험.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: John Macnab",
+     "url": "https://en.wikipedia.org/wiki/John_Macnab"
+    }
+   ]
+  },
+  {
+   "id": "7bc66ce2-775e-4fba-9a95-03b52dbabb95",
+   "appeal": "트리니다드 토바고 총선에서 통합국민회의당이 이겨 새 내각이 첫 회의를 열었다. 정치 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bddfde2-45ec-4a8b-9b0f-c902bd4af9e9",
+   "appeal": "더위로 죽는 사람이 늘고 있다. 랜싯 카운트다운 보고서가 기후와 건강의 경고를 전한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7beb2922-e59c-4c0e-8d03-9c4ee0840de7",
+   "appeal": "올리브 나무에서 출발해 문명과 개인을 사유하는 헉슬리의 에세이 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c046568-b11e-4e89-bc2c-8a1274a93aa3",
+   "appeal": "시민권은 무엇이고 누가 어떻게 얻어 왔을까. 흑인·여성 등의 권리 투쟁을 다루는 미국 정부 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "7c223713-61cf-4f07-b4bf-917281f2f64e",
+   "appeal": "신이 선하고 전능하다면 왜 고통이 있는가. C. S. 루이스가 이 오래된 질문에 정면으로 답한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7c231ddb-bd75-4e24-91a7-306b7661bb5c",
+   "appeal": "1789년 프랑스에서 왕정이 무너졌다. 프랑스 혁명의 원인과 결과를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7c28ba81-7051-49bf-bffe-c1e767803458",
+   "appeal": "미국 최초의 퍼스트레이디 마사 워싱턴. 그녀는 어떤 사람이었을까, 쉬운 영어로 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "7c399f0c-3be9-4f53-a8e4-8dfdb5ee4acc",
+   "appeal": "아비가 아끼는 인형이 사라졌다! 아비는 어떻게 찾을까? 첫 단계 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c3c6106-10c4-4fe4-87ec-bf59ec49ccf8",
+   "appeal": "데번셔 오두막에서 웃는 얼굴로 죽은 남자. 자살일까, 사고일까, 살인일까? 편지와 문서로만 풀리는 세이어스의 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7c412e18-f40e-4505-ae6b-aab0343949a8",
+   "appeal": "새로운 종은 어떻게 생겨날까. 진화와 종 분화를 다루는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c4da759-e38a-4011-80c2-d93e0f42da67",
+   "appeal": "동맹과 확장이 부른 충돌, 오스만 제국의 몰락. 1차대전 전후를 다루는 세계사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7c57545e-7ace-4d65-ad7b-22f16f2147e2",
+   "appeal": "케냐에서 빅테크가 국가 통제의 도구가 될 때. 인터넷 차단과 선거를 짚는 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c63391c-daea-43b0-ba20-7735e947246e",
+   "appeal": "시골 저택의 옷장 문을 열자 눈 덮인 나니아가 나타난다. 하얀 마녀의 영원한 겨울을 끝낼 사자 아슬란과 네 남매.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: The Lion, the Witch and the Wardrobe",
+     "url": "https://en.wikipedia.org/wiki/The_Lion,_the_Witch_and_the_Wardrobe"
+    }
+   ]
+  },
+  {
+   "id": "7c6da70c-16d7-437b-9371-9fe444dcac19",
+   "appeal": "엄마 새가 먹이를 찾으러 간 사이 개가 둥지의 알을 발견한다. 개는 알을 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c76b7ae-3870-44eb-bdce-d83b7581e2a0",
+   "appeal": "지구의 공기와 바다가 점점 뜨거워진다. 지구 온난화의 원인과 영향을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c99ff89-ba60-4482-99f2-a108622ea1e0",
+   "appeal": "남편이 죽자 여든여덟의 레이디 슬레인은 처음으로 자기 뜻대로 살기로 한다. BBC 드라마로도 만들어진 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cc284f1-ca87-4760-99a6-33fa8ab5870c",
+   "appeal": "가진 것의 일부를 가난한 이에게 나누는 이슬람의 의무 자카트. 쉬운 영어로 소개한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cc717a0-d11c-46a2-b17d-6fd968216129",
+   "appeal": "오늘의 4일 예보는 30년 전 1일 예보만큼 정확하다. 일기예보의 발전과 남은 과제를 데이터로 본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cc72cdc-9b26-45f2-879d-73919ca57266",
+   "appeal": "계약직에서 NASA 공무원이 된 재러드 스파이어스. 스테니스 우주센터에서 일하는 사람의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cd4a213-6066-4220-bc4d-35f9a9081d77",
+   "appeal": "C에서 갈라져 나온 프로그래밍 언어 C++. 그 역사와 쓰임을 쉬운 영어로 설명한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cd8f4c4-e969-4db4-8eca-65eab50aec3c",
+   "appeal": "죽은 아버지의 꿈을 이뤄 캘리포니아에 농장을 일구는 조셉. 그는 땅과 나무에 신을 느끼기 시작한다. 스타인벡의 초기작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7cf7a45d-1085-4dff-bae2-fbc516ecb327",
+   "appeal": "패턴을 알아챈 사람은 비명을 듣는다. 재단 세계를 뒤흔든 SCP-3930 '패턴 스크리머'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7cfd3385-2804-4aef-9cb8-b48e59ce32d9",
+   "appeal": "교양 있는 신사 블레츠워디가 난파해 식인 부족의 섬에 닿는다. 인간 사회를 비꼬는 웰스의 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "7d049b13-fd5c-44f4-b7ce-e1fb17d845e0",
+   "appeal": "헤드라인을 장식하는 '살아있는 지구 지수'. 그 숫자가 정말 의미하는 것은 무엇일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d0ea6f8-3670-4d62-beef-6a73fbdb859d",
+   "appeal": "환경을 지키는 것도 나라를 사랑하는 방법일까? 도미니카공화국 생태학자 세 명의 생각.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d14e27c-2140-499e-8155-581c3c1619f9",
+   "appeal": "유령도 사탕 받으러 오는 아이도 없지만 우주정거장에도 핼러윈이 있다. 우주비행사들의 핼러윈.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d1a355e-9505-45c4-884d-e54324cc1897",
+   "appeal": "물고기에서 영장류까지 척추동물은 어떻게 다양해졌나. 동물 계통을 다루는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d1a362a-0794-495e-a3e3-5b3cdef65b07",
+   "appeal": "인간의 온실가스 배출이 기후 변화의 주범이다. 나라별 배출량을 데이터로 탐색한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d1a381b-aa94-485d-8cd7-eb9563dadd8f",
+   "appeal": "알바니아 독재자가 지은 핵 벙커가 박물관이 됐다. 공산 정권의 유산과 마주하는 방법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d2ebff1-ed94-431a-b164-4a1342048532",
+   "appeal": "시위를 넘어 군중 폭력이 늘고 있는 방글라데시. 제도는 어떻게 대응해야 할까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7d312988-3c8a-4200-8d91-ece0acf217f2",
+   "appeal": "배트맨과 조커의 대결을 그린 크리스토퍼 놀런의 「다크 나이트」. 영화를 쉬운 영어로 소개한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7d386cbd-bfaf-4a07-9011-59d14ec87997",
+   "appeal": "여러 집단의 평균을 한 번에 비교하는 법. 분산분석과 F분포를 다루는 통계학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d3fb7dc-0c56-4e43-a866-fe764b80d14c",
+   "appeal": "무언가의 '안'에 있는 개념적 존재. 쉽게 없앨 수 없는 파충류와 얽힌 SCP-2719.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d44f44f-4c28-47e2-a5a0-3997fc8feeec",
+   "appeal": "브라질리아 주변 빈민가 주민들이 극심한 더위에 맞설 해결책을 직접 키운다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d4c9edb-0bed-4ce0-8d77-7664a761d0f4",
+   "appeal": "드라마 「리처」의 주연 앨런 리치슨을 쉬운 영어로 소개하는 짧은 문서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d4efa56-7b56-4d0b-80bd-dddb474e7664",
+   "appeal": "잡지 속에 묻혀 있던 몽고메리의 잊힌 단편들을 되살렸다. 『빨간 머리 앤』 작가의 숨은 이야기들.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d516c7c-839b-4b28-a26e-fa48bc625278",
+   "appeal": "'네트워크 권위주의' 다음에는 무엇이 올까. 빅테크와 권위주의의 관계를 정리하는 칼럼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d60f3d2-c081-47b3-afd9-facb625e7c3c",
+   "appeal": "10대에 스페인 대표팀 주전이 된 라민 야말. 축구 천재의 경력을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.65,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d6d8173-a8b0-495d-9841-5cb737865684",
+   "appeal": "아일랜드 집값은 왜 이렇게 비쌀까. 더블린 공대 교수가 주택 시장을 설명하는 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d6e94e9-c063-42e7-9300-9799026f6c44",
+   "appeal": "NASA가 스페이스X에 우주정거장 유인 비행 3회를 추가로 맡겼다. 계약 소식.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d728772-8578-497d-8c6c-89b45bdfa4ab",
+   "appeal": "먹은 음식은 어떻게 에너지가 될까. 소화계와 영양을 다루는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d7aaec8-498d-4d49-9107-12a403c31a62",
+   "appeal": "로저먼드의 새 집 '로즈 앤 스쿼럴'에 온 소녀들. 애비 시리즈 22편의 우정 이야기.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7d831ac5-8cc9-4717-a41d-ae64938bc59e",
+   "appeal": "복제와 유전자 조작은 의학과 농업을 어떻게 바꾸나. 생명공학을 다루는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d8d5142-cbac-47f2-9460-c74c1b3af29e",
+   "appeal": "'파스타 물리학과' 오리엔테이션에 오신 것을 환영합니다. 관료제를 비꼬는 SCP 코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7da92997-343e-4965-be98-f09cf7d050d2",
+   "appeal": "바비는 어떻게 소풍에 갈 수 있었을까. 몽고메리가 쓴 짧은 어린이 이야기.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7db0d7af-c8d4-4290-8d2e-b7e77a77c615",
+   "appeal": "100년 넘은 컴퓨터 회사 IBM. 천공카드에서 인공지능까지를 쉬운 영어로 훑는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7db64756-533e-49da-95a0-e1e2bfde5387",
+   "appeal": "성당에서 모스크로, 박물관에서 다시 모스크로. 이스탄불 아야소피아의 1500년을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7dcf989f-2724-4dba-96b2-db562e4d1b97",
+   "appeal": "집이 불탄 뒤 도시 아이 셋이 시골 사촌들의 농장으로 간다. 도시 아이와 농장 아이의 충돌과 화해.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7dd7537e-b952-4955-8969-a2cd62fa45e8",
+   "appeal": "사람들은 조직 안에서 왜 그렇게 행동할까. 이론과 실무를 잇는 조직행동론 교과서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  }
+ ]
+}

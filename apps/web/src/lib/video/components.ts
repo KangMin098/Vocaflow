@@ -28,6 +28,7 @@ import {
 } from '@vocaflow/video-factory/ids'
 
 import { FACETS, FACET_ORDER, STAGES, STAGE_ORDER } from '@/lib/framework/axes'
+import { seriesHasContents } from '@/lib/textbook/volume-contents'
 import { activities } from '@/lib/framework/registry'
 import { DIFFERENTIATORS } from '@/lib/marketing/differentiators'
 import { TYPE_GUIDE } from '@/lib/textbook/type-guide'
@@ -78,7 +79,10 @@ export function platformComponents(): PlatformComponent[] {
     source: 'SERIES_SPINE (학령 사다리)',
   })
 
+  // 낸 권이 없는 시리즈는 「영상이 있어야 할 것」이 아니다 — 빈 서가를 광고하게 된다.
+  // 판정은 학습자 표지판과 같은 실측(구워진 목차 = 조판 기록)이다(2026-12-05 · 3 → 31 시리즈).
   for (const s of SERIES_CATALOG) {
+    if (s.intent === 'retired' || !seriesHasContents(s.id)) continue
     out.push({
       id: seriesVideoId(s.id),
       kind: 'series',

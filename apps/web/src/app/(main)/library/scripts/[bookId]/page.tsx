@@ -36,8 +36,11 @@ import {
   type ArticleVocabPreview,
 } from '@/lib/library/article-vocab'
 import { formatReadingTime } from '@/lib/library/reading-time'
+import { readableLabel } from '@/lib/library/readable-level'
 import { articleJsonLd } from '@/lib/seo/structured-data'
 import { createClient } from '@/lib/supabase/server'
+import { ArticleAttributionBlock } from '@/components/articles/ArticleAttributionBlock'
+import { parseArticleAttribution, type ArticleAttribution } from '@/lib/articles/attribution'
 
 interface PageProps {
   params: { bookId: string }
@@ -56,7 +59,10 @@ interface ArticleRow {
   reading_minutes: number | null
   cefr_level: string | null
   article_v_level: number | null
+  readable_from_v: number | null
   license_class: string | null
+  /** LCP 소싱 기사형의 출처 표시(library_articles.attribution) — 없으면 아래 기본 출처 줄 */
+  attribution?: ArticleAttribution
 }
 
 /** 라이선스 코드 → 화면 표기. 모르는 값은 그대로 보여준다(숨기면 출처 표시가 깨진다). */
@@ -84,18 +90,34 @@ const articleOnce = cache(async (id: string): Promise<ArticleRead> => {
     .from('library_articles')
     .select(
       'id, title, author, content, source, source_url, feed_label, published_at, ' +
-        'word_count, reading_minutes, cefr_level, article_v_level, license_class',
+        'word_count, reading_minutes, cefr_level, article_v_level, readable_from_v, license_class',
     )
     .eq('id', id)
     .eq('status', 'published')
     .eq('copyright_safe_in_kr', true)
     .maybeSingle()
     if (error) return { status: 'error' }
-    return data ? { status: 'ok', row: data as unknown as ArticleRow } : { status: 'missing' }
+    if (!data) return { status: 'missing' }
+    const attribution = await attributionOf(supabase, id)
+    return { status: 'ok', row: { ...(data as unknown as ArticleRow), ...(attribution ? { attribution } : {}) } }
   } catch {
     return { status: 'error' }
   }
 })
+
+/**
+ * 출처 표시 jsonb 는 따로 읽는다 — 열(20261205150000)이 아직 없는 DB 에서도 본문 조회가 깨지지 않게,
+ * 실패는 「표시 블록 없음」으로 접는다(기본 출처 줄은 그대로 나온다).
+ */
+async function attributionOf(supabase: SupabaseClient, id: string): Promise<ArticleAttribution | null> {
+  try {
+    const { data, error } = await supabase.from('library_articles').select('attribution').eq('id', id).maybeSingle()
+    if (error || !data) return null
+    return parseArticleAttribution((data as { attribution?: unknown }).attribution)
+  } catch {
+    return null
+  }
+}
 
 interface NextUpRow {
   id: string
@@ -313,8 +335,8 @@ function ArticlePreview({
           {a.cefr_level && (
             <span className="font-mono text-[11px]">{a.cefr_level}</span>
           )}
-          {a.article_v_level != null && (
-            <span className="font-mono text-[11px]">V{a.article_v_level}</span>
+          {a.readable_from_v != null && (
+            <span className="font-mono text-[11px]">{readableLabel(a.readable_from_v)}</span>
           )}
           {a.word_count != null && a.word_count > 0 && (
             <span className="font-mono text-[11px] tabular-nums">
@@ -355,7 +377,9 @@ function ArticlePreview({
       </article>
 
       {/* 출처·라이선스 — CC 는 표시가 **조건**이다. 장식이 아니라 준수 사항. */}
-      {(a.source_url || licenseLabel) && (
+      {a.attribution ? (
+        <ArticleAttributionBlock attribution={a.attribution} />
+      ) : (a.source_url || licenseLabel) && (
         <footer className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--bd)] pt-4 font-body text-[11.5px] text-[var(--t3)]">
           {a.source_url && (
             <a

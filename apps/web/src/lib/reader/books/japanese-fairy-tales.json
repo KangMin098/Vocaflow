@@ -1,12 +1,12 @@
 {
   "bookId": "a050fbbd-8d81-41c9-8b3c-fdfa066b071d",
   "productionCoverage": {
-    "complete": false,
-    "acceptedCuts": 23,
+    "complete": true,
+    "acceptedCuts": 118,
     "plannedStoryPages": 118,
     "frontmatterPages": 1,
     "sourceUnits": 23,
-    "completedStoryChapters": 5,
+    "completedStoryChapters": 22,
     "totalStories": 22,
     "registeredStatus": "curating",
     "copyrightSafeInKr": false,
@@ -253,6 +253,980 @@
           "alt": "가을 연못가에 앉은 고테이가 물 위의 잎에 올라탄 작은 거미를 유심히 바라본다.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/japanese-fairy-tales/t05-p02"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "ced4044ea74294c5cbaba4152f36559935ffae394f101748e423601fb8e6cf5d",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3336,
+          "clue": "Then his mother gave him a large ax, and he used to go out in the forest and help the woodcutters, who called him\n\"Wonder-child,\" and his mother the \"Old Nurse of the Mountains,\" for they did not know her high rank.",
+          "alt": "숲속 집 앞에서 어머니가 어린 킨타로에게 그루터기에 받친 커다란 도끼를 건넨다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t06-p01"
+        },
+        {
+          "number": 2,
+          "start": 3338,
+          "end": 6685,
+          "clue": "Kintaro then opened his luncheon box",
+          "alt": "킨타로가 씨름에서 이긴 토끼에게 주먹밥을 주고, 원숭이와 곰과 사슴이 곁에서 지켜본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t06-p02"
+        },
+        {
+          "number": 3,
+          "start": 6687,
+          "end": 9999,
+          "clue": "It is quite safe, so follow me,\" and he stepped across first.",
+          "alt": "킨타로가 쓰러진 나무로 만든 다리를 먼저 건너고 네 동물이 뒤따르며, 나무꾼이 바위 위에서 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t06-p03"
+        },
+        {
+          "number": 4,
+          "start": 10001,
+          "end": 13223,
+          "clue": "Then Kintaro and the woodcutter both put out their right arms and grasped each other's hands.",
+          "alt": "킨타로와 나무꾼이 오른손을 맞잡고 힘을 겨루는 모습을 어머니가 지켜본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t06-p04"
+        },
+        {
+          "number": 5,
+          "start": 13225,
+          "end": 16498,
+          "clue": "He now kept his promise and built a comfortable home for his old mother, who lived happily with him in the Capital to the end of her days.",
+          "alt": "성장한 킨타로가 도성의 새 집 툇마루에서 늙은 어머니를 반갑게 맞는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t06-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "74a83284b71646af76feb78541c2540233a8512ae22131ac22d5cd5c2a9fdce2",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3549,
+          "clue": "A little before she breathed her last she called her daughter to her, and gently stroking her head, said:",
+          "alt": "병상에 누운 어머니가 어린 하세 공주의 머리를 쓰다듬으며 마지막 당부를 한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t07-p01"
+        },
+        {
+          "number": 2,
+          "start": 3551,
+          "end": 6828,
+          "clue": "Hase-Hime was a skilled musician though so young, and often astonished her masters by her wonderful memory and talent.",
+          "alt": "벚꽃 잔치에서 하세 공주가 고토를 연주하고, 곁의 계모가 긴장한 얼굴로 피리를 분다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t07-p02"
+        },
+        {
+          "number": 3,
+          "start": 6830,
+          "end": 10559,
+          "clue": "she read the poem she had composed, aloud, lifting it heavenwards in her two hands.",
+          "alt": "비 내리는 강가에서 하세 공주가 두 손으로 시를 적은 종이를 높이 들고, 아버지와 관리들이 뒤에서 지켜본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t07-p03"
+        },
+        {
+          "number": 4,
+          "start": 10561,
+          "end": 14249,
+          "clue": "She was so intent on what she was saying that she neither heard nor saw her father till he spoke.",
+          "alt": "아버지가 산속 오두막의 작은 정원 문에 도착하지만, 하세 공주는 책에 몰두해 아직 알아채지 못한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t07-p04"
+        },
+        {
+          "number": 5,
+          "start": 14251,
+          "end": 16651,
+          "clue": "Her father stroked her dark hair, asking her gently to tell him all that had happened, but she only wept on, and he wondered if he were not really dreaming.",
+          "alt": "하세 공주가 아버지의 두꺼운 소매에 얼굴을 묻고 울자 아버지가 딸의 머리를 쓰다듬는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t07-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "49056e1fc061158303c2a79fc29afa11eb38977b73d9309f206ce73cd448bb2f",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3316,
+          "clue": "He traveled through all the mountainous regions of the land, climbing to the tops of the highest peaks, but never a hermit did he find.",
+          "alt": "센타로가 바위에 한 발을 올린 채 손으로 눈을 가리고 높은 산봉우리들을 살핀다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t08-p01"
+        },
+        {
+          "number": 2,
+          "start": 3318,
+          "end": 6709,
+          "clue": "It then spread its wings, rose high in the air, and flew away over the mountains right out to sea.",
+          "alt": "거대한 종이학이 센타로를 태우고 산을 지나 바다를 향해 날아간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t08-p02"
+        },
+        {
+          "number": 3,
+          "start": 6711,
+          "end": 10504,
+          "clue": "and then at last he began to grow tired of life in this country, and he longed to see his own land and his old home.",
+          "alt": "센타로가 상인 책상 앞에 앉아 근심 어린 얼굴로 장부와 물건들을 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t08-p03"
+        },
+        {
+          "number": 4,
+          "start": 10506,
+          "end": 13885,
+          "clue": "The messenger held a book in his hand, and spoke to Sentaro:",
+          "alt": "밤의 신사에서 센타로가 빛나는 사자를 마주하고, 사자는 남색 책 한 권을 내민다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t08-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "46cab33ba92c850603df75d41bde0510cae8325419008d20931108bd76b60c00",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3235,
+          "clue": "On nearer approach he saw that this soft splendor came from a hollow in the green bamboo stem",
+          "alt": "대나무꾼이 빛나는 대나무 속의 아주 작은 아이를 발견하고 그 아래로 손을 내민다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t09-p01"
+        },
+        {
+          "number": 2,
+          "start": 3237,
+          "end": 6825,
+          "clue": "For three days the festival was kept up with song and dance and music.",
+          "alt": "이름을 축하하는 잔치에서 성장한 공주가 양부모 사이에 앉아 춤과 음악을 즐긴다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t09-p02"
+        },
+        {
+          "number": 3,
+          "start": 6827,
+          "end": 10165,
+          "clue": "I have no wish to marry now.",
+          "alt": "공주가 손바닥을 살짝 들어 결혼을 원하지 않는 뜻을 밝히고, 백발의 아버지가 걱정스럽게 듣는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t09-p03"
+        },
+        {
+          "number": 4,
+          "start": 10167,
+          "end": 13548,
+          "clue": "She took the bowl from its gold wrapping, expecting it to make the room full of light, but it did not shine at all",
+          "alt": "공주가 금빛 천에서 꺼낸 빛나지 않는 회색 돌그릇을 살펴본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t09-p04"
+        },
+        {
+          "number": 5,
+          "start": 13550,
+          "end": 16233,
+          "clue": "Princess Moonlight took the branch in her hand and looked at it carefully.",
+          "alt": "공주가 금줄기와 은가지에 보석 열매가 달린 가지를 살펴보고, 아버지가 열린 상자를 받친다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t09-p05"
+        },
+        {
+          "number": 6,
+          "start": 16235,
+          "end": 19605,
+          "clue": "So she took off the crape wrapper and opened the box",
+          "alt": "공주가 천을 걷어 상자를 열고 그 안에 든 털가죽을 들여다본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t09-p06"
+        },
+        {
+          "number": 7,
+          "start": 19607,
+          "end": 23063,
+          "clue": "Her figure faded from his sight while he looked.",
+          "alt": "공주의 옷 입은 모습이 서서히 투명해지는 동안 황제가 손을 뻗은 채 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t09-p07"
+        },
+        {
+          "number": 8,
+          "start": 23065,
+          "end": 26663,
+          "clue": "One night the old man found her thus weeping as if her heart were broken",
+          "alt": "공주가 밤의 달을 올려다보며 눈물짓고, 늙은 아버지가 곁에서 사연을 묻는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t09-p08"
+        },
+        {
+          "number": 9,
+          "start": 26665,
+          "end": 30348,
+          "clue": "The Princess took off her embroidered outer garment and gave it to him as a keepsake.",
+          "alt": "구름 수레에 올라탄 공주가 별도의 툇마루에 무릎 꿇은 아버지에게 수놓은 겉옷을 건넨다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t09-p09"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "c26252ab7416cd0dcb28d7a4fa26ec6cf77683e2f5375662b7ad5e7df6c9e619",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3031,
+          "clue": "She ran to his side, and caught hold of his long sleeve to keep him a moment.",
+          "alt": "어린 딸이 여행을 떠나는 아버지의 긴 소매를 붙잡고, 어머니가 눈물 어린 얼굴로 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t10-p01"
+        },
+        {
+          "number": 2,
+          "start": 3033,
+          "end": 6379,
+          "clue": "took out a beautiful doll and a lacquer box full of cakes.",
+          "alt": "돌아온 아버지가 딸에게 인형을 건네며, 곁에는 여행 바구니와 과자 상자가 놓여 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t10-p02"
+        },
+        {
+          "number": 3,
+          "start": 6381,
+          "end": 9649,
+          "clue": "I see somebody looking at me in this round thing!",
+          "alt": "어머니가 새로 받은 둥근 거울 속 자기 얼굴을 놀라 바라보고 아버지가 곁에서 웃는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t10-p03"
+        },
+        {
+          "number": 4,
+          "start": 9651,
+          "end": 12127,
+          "clue": "With these words the dying woman handed the mirror to her daughter.",
+          "alt": "병상에 누운 어머니가 자란 딸에게 손잡이가 있는 둥근 거울을 건넨다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t10-p04"
+        },
+        {
+          "number": 5,
+          "start": 12129,
+          "end": 15712,
+          "clue": "she lifted the mirror out and gazed into its smooth face.",
+          "alt": "딸이 상자에서 꺼낸 거울에 비친 자기 얼굴을 눈물 어린 눈으로 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t10-p05"
+        },
+        {
+          "number": 6,
+          "start": 15714,
+          "end": 19010,
+          "clue": "The woman herself was a little frightened too at what she had seen.",
+          "alt": "계모가 눈물지으며 딸에 대한 걱정을 이야기하고, 아버지가 마주 앉아 묻는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t10-p06"
+        },
+        {
+          "number": 7,
+          "start": 19012,
+          "end": 22383,
+          "clue": "She put out her hand on his knee deprecatingly:",
+          "alt": "딸이 아버지의 무릎에 손을 얹고 자신의 결백을 호소한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t10-p07"
+        },
+        {
+          "number": 8,
+          "start": 22385,
+          "end": 25902,
+          "clue": "With an exclamation of sudden understanding the father smote his two hands together.",
+          "alt": "아버지가 사정을 깨닫고 두 손을 맞부딪치며, 딸은 손잡이 달린 거울을 들고 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t10-p08"
+        },
+        {
+          "number": 9,
+          "start": 25904,
+          "end": 27822,
+          "clue": "Thus did the unkind step-mother humble herself and ask forgiveness of the girl she had so wronged.",
+          "alt": "계모가 딸 앞에서 두 손을 바닥에 대고 고개를 숙여 사과하고, 딸이 열린 손으로 답한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t10-p09"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "65f4f32ddfbd432e31439293e3feb03dae33664e5119fdcf718eb34ec99cbeb1",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3303,
+          "clue": "The pilgrim called to her across the bamboo fence and said:",
+          "alt": "늦가을 밤 순례자가 낡은 대나무 울타리 밖에서 오두막의 노파에게 하룻밤 묵기를 청한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t11-p01"
+        },
+        {
+          "number": 2,
+          "start": 3305,
+          "end": 6775,
+          "clue": "With trembling hands he pushed back the sliding door and looked in.",
+          "alt": "순례자가 떨리는 손으로 금지된 미닫이문을 열고 어둠 속을 들여다본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t11-p02"
+        },
+        {
+          "number": 3,
+          "start": 6777,
+          "end": 8792,
+          "clue": "And after him rushed the dreadful old hag, her hair flying in the wind,",
+          "alt": "순례자가 모자와 지팡이를 들고 달아나고, 흩날리는 백발의 노파가 칼을 아래로 든 채 뒤쫓는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t11-p03"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "9b85687fecf1f81996f9b4d1e82e1e5cdd133f4718b6ea9223ce18d24e9b1b36",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3273,
+          "clue": "The boar was pleased at the flattery and determined to help the monkey.",
+          "alt": "늙은 원숭이가 숲속 멧돼지에게 두 손으로 사정을 설명하며 도움을 구한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t12-p01"
+        },
+        {
+          "number": 2,
+          "start": 3275,
+          "end": 4774,
+          "clue": "their gratitude knew no bounds when the faithful monkey brought the child safely back to their arms.",
+          "alt": "원숭이가 안전하게 데려온 아기를 어머니가 안고, 아버지도 곁에서 기뻐한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t12-p02"
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "sourceHash": "85891fc461bec23c41e93dd0eec3a46e81a0d3a4768076b62e924fd483b28dfd",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3570,
+          "clue": "Drawing up his line for the last time before going home, he found that he had lost his hook without even knowing when he had dropped it.",
+          "alt": "호호데미가 저녁 바닷가 바위에서 낚싯줄을 끌어올리고 낚싯바늘이 없어진 끝을 살핀다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t13-p01"
+        },
+        {
+          "number": 2,
+          "start": 3572,
+          "end": 7038,
+          "clue": "But if I tell you what I think, the hook is nowhere here--it is either at the bottom of the sea or in the body of some fish who has swallowed it, and for this reason, though you spend your whole life in looking for it here, you will never find it.\"",
+          "alt": "근심하는 호호데미에게 지팡이를 든 노인이 해변에서 조언한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t13-p02"
+        },
+        {
+          "number": 3,
+          "start": 7040,
+          "end": 10586,
+          "clue": "He bade good by to the kind old man who had helped him so much, and told him that he would certainly reward him as soon as he found his hook and could return to Japan without fear of his brother's anger.",
+          "alt": "호호데미가 작은 배 모양의 바구니를 타고 해변을 떠나고 노인이 손을 흔든다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t13-p03"
+        },
+        {
+          "number": 4,
+          "start": 10588,
+          "end": 13625,
+          "clue": "When he had finished his long draught he set the cup down on the edge of the well, and drawing his short sword he cut off one of the strange curved jewels (magatama), a necklace of which hung round his neck and fell over his breast.",
+          "alt": "바닷속 궁전 문 앞 우물가에서 호호데미가 두 공주에게 보석을 담은 잔을 돌려준다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t13-p04"
+        },
+        {
+          "number": 5,
+          "start": 13627,
+          "end": 16963,
+          "clue": "In a few moments the Princess Tayotama and the Happy Hunter reached the entrance, and the Sea King and his wife bowed to the ground and thanked him for the honor he did them in coming to see them.",
+          "alt": "바닷속 궁전 입구에서 용왕 부부와 호호데미가 서로 몸을 숙여 인사한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t13-p05"
+        },
+        {
+          "number": 6,
+          "start": 16965,
+          "end": 20243,
+          "clue": "The time passed so pleasantly that the Happy Hunter seemed to forget his trouble and why he had come at all to the Sea King's Realm, and he gave himself up to the enjoyment of this wonderful place, the land of fairy fishes!",
+          "alt": "궁전의 잔치에서 한 공주가 고토를 연주하고 다른 공주가 노래하며 춤춘다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t13-p06"
+        },
+        {
+          "number": 7,
+          "start": 20245,
+          "end": 23707,
+          "clue": "Ryn Jin took the hook from his subject, and then respectfully returned it to the Happy Hunter (the Mikoto or Augustness, the fishes called him), who was overjoyed at getting back his hook.",
+          "alt": "용왕이 깨끗한 천 위에 놓인 되찾은 낚싯바늘을 호호데미에게 내보인다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t13-p07"
+        },
+        {
+          "number": 8,
+          "start": 23709,
+          "end": 26976,
+          "clue": "When the Sea King had finished speaking he turned to his two daughters and bade them bring him the two Tide-Jewels of the Sea.",
+          "alt": "두 공주가 각각 빛나는 보석 하나씩을 두 손에 받쳐 들고, 호호데미가 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t13-p08"
+        },
+        {
+          "number": 9,
+          "start": 26978,
+          "end": 30435,
+          "clue": "Like the wonderful basket which Shiwozuchino Okina had made, it could travel faster than any steamboat, and in this strange way, riding on the back of a crocodile, the Happy Hunter returned to his own land.",
+          "alt": "호호데미가 거대한 악어의 등에 올라타 바다를 건너 고향으로 돌아간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t13-p09"
+        },
+        {
+          "number": 10,
+          "start": 30437,
+          "end": 32651,
+          "clue": "No sooner did he hold it up as high as his forehead than the sea ran back and back, and ere long the tossing rolling floods had vanished, and the farms and fields and dry land appeared as before.",
+          "alt": "호호데미가 이마 높이로 보석을 들어 올리자 물이 물러나 논과 땅이 드러나고 형이 젖은 채 무릎 꿇어 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t13-p10"
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "sourceHash": "a5a2db6a3dab39c5e88c00fc3ecc6c4b08b62f30f8c531820e5598b019fc77b3",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3259,
+          "clue": "Shiro sat by erect with pride and looking fondly at his master as if to say, \"You see, though only a dog, I can make some return for all the kindness you show me.\"",
+          "alt": "노인이 파낸 금화 곁에서 흰 개 시로가 자랑스럽게 앉아 있고, 이웃이 울타리 너머로 몰래 엿본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t14-p01"
+        },
+        {
+          "number": 2,
+          "start": 3261,
+          "end": 6720,
+          "clue": "His wife put the rice into the mortar, and no sooner had he begun to pound it to make the cakes, than it began to increase in quantity gradually till it was about five times the original amount, and the cakes were turned out of the mortar as if an invisible hand were at work.",
+          "alt": "노부부가 나무 절구로 떡을 찧자 떡이 마법처럼 불어나 절구 밖으로 쏟아진다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t14-p02"
+        },
+        {
+          "number": 3,
+          "start": 6722,
+          "end": 9930,
+          "clue": "Not long after this the old man accidentally scattered some of the ashes made by the burning of the mortar on the trees of his garden.",
+          "alt": "노인이 바구니에서 재를 쏟자 앙상한 정원 나뭇가지에 분홍빛과 흰 꽃이 피어난다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t14-p03"
+        },
+        {
+          "number": 4,
+          "start": 9932,
+          "end": 13268,
+          "clue": "At last he climbed to the spot where the tree divided into two great branches, and taking up his position here, the old man sat down and scattered the ashes right and left all over the branches and twigs.",
+          "alt": "노인이 큰 두 갈래 나무 사이에 앉아 재를 뿌리고, 아래의 영주가 활짝 핀 꽃을 반긴다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t14-p04"
+        },
+        {
+          "number": 5,
+          "start": 13270,
+          "end": 14403,
+          "clue": "This made him very angry, and he ordered his retainers to arrest the false Hana-Saka-Jijii at once and put him in prison for an impostor.",
+          "alt": "이웃 노인이 마른 나무에 재를 뿌리지만 꽃은 피지 않고, 날아간 재에 영주가 얼굴을 가린다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t14-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "sourceHash": "1e9b1c31bf4aab8f76771e905001de98ec1472a561ca904db620d5bbc786535d",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3551,
+          "clue": "Each fish carried a phosphorescent lantern and was dressed in ceremonial robes, gleaming blue and pink and silver; and the waves as they rose and fell and broke that night seemed to be rolling masses of white and green fire, for the phosphorus shone with double brilliancy in honor of the event.",
+          "alt": "바닷속 산호 궁전에서 용왕과 젊은 신부가 기쁜 눈빛을 나누고 물고기들이 등을 든다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t15-p01"
+        },
+        {
+          "number": 2,
+          "start": 3553,
+          "end": 6969,
+          "clue": "\"Well,\" said the chief steward, \"if you depend on your strength or dexterity you will never catch a monkey.",
+          "alt": "궁전의 관리가 걱정스러운 표정의 등딱지 달린 쿠라게에게 원숭이를 데려올 계책을 설명한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t15-p02"
+        },
+        {
+          "number": 3,
+          "start": 6971,
+          "end": 10267,
+          "clue": "When they were about half-way, the jelly fish, who knew very little of anatomy, began to wonder if the monkey had his liver with him or not!",
+          "alt": "원숭이가 쿠라게의 등에 타고 소나무 섬을 떠나 바다를 건넌다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t15-p03"
+        },
+        {
+          "number": 4,
+          "start": 10269,
+          "end": 13684,
+          "clue": "The jelly fish did not at all like the idea of going all the way back to the island again; but the monkey assured him that if he would be so kind as to take him back he would get his very best liver, and bring it with him the next time.",
+          "alt": "원숭이가 소나무 섬을 가리키고, 쿠라게가 방향을 돌려 돌아간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t15-p04"
+        },
+        {
+          "number": 5,
+          "start": 13686,
+          "end": 16710,
+          "clue": "The monkey replied laughingly that he couldn't afford to lose his liver: it was too precious.",
+          "alt": "원숭이가 해변의 소나무 가지 위에서 웃으며 거절하고, 쿠라게가 아래에서 실망한 얼굴로 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t15-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "sourceHash": "043c1dd6c7d048a75ee5a84eaa4a790e1d4006e9e391dfa6c397b8d3304e5bad",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3321,
+          "clue": "He at last gave in and consented to the monkey's proposal, and the exchange was made.",
+          "alt": "강가에서 원숭이가 감씨 하나를 건네고 아버지 게가 주먹밥 하나를 내주어 교환한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t16-p01"
+        },
+        {
+          "number": 2,
+          "start": 3323,
+          "end": 6746,
+          "clue": "He quickly climbed the tree and began to pluck and eat, as fast as he could, one persimmon after another.",
+          "alt": "원숭이가 감나무 위에서 익은 감을 먹고, 아래의 아버지 게가 집게를 들어 항의한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t16-p02"
+        },
+        {
+          "number": 3,
+          "start": 6748,
+          "end": 10009,
+          "clue": "In a short time the bee and the chestnut arrived.",
+          "alt": "아들 게가 돌절구에게 조언을 구하고, 벌과 밤이 함께 모여 의논한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t16-p03"
+        },
+        {
+          "number": 4,
+          "start": 10011,
+          "end": 13252,
+          "clue": "He found all the members of the crab's family and his relatives waiting to receive and welcome him.",
+          "alt": "옷을 갈아입은 원숭이가 게의 집 입구에서 인사하고, 아들 게와 친척 게들이 맞는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t16-p04"
+        },
+        {
+          "number": 5,
+          "start": 13254,
+          "end": 14252,
+          "clue": "Now the stone mortar had hidden himself with several other stones on the top of the crab's gate,",
+          "alt": "돌절구와 돌들이 빈 대문 위에 얹혀 기다리고 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t16-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 18,
+      "sourceHash": "654a4620c02f0e06e3b748d2dbb5e39823ee59777baa3a3c52fb09143597214c",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3241,
+          "clue": "The crocodile came out of the sea and sat on the shore, and the two played together for some time.",
+          "alt": "오키섬의 해변에서 건강한 흰 토끼와 악어 한 마리가 마주 보며 이야기를 나눈다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t17-p01"
+        },
+        {
+          "number": 2,
+          "start": 3243,
+          "end": 6485,
+          "clue": "So the hare hopped off the island on to the strange bridge of crocodiles, counting as he jumped from one crocodile's back to the other:",
+          "alt": "흰 토끼가 이나바를 향해 줄지어 선 악어들의 등 사이를 뛰어 건넌다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t17-p02"
+        },
+        {
+          "number": 3,
+          "start": 6487,
+          "end": 9785,
+          "clue": "To his amazement, even while he was doing this, he saw his nice white fur growing again, the pain ceased, and he felt just as he had done before all his misfortunes.",
+          "alt": "회복한 흰 토끼가 민물 연못의 부들 곁에서 기뻐하고, 오쿠니가 다정하게 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t17-p03"
+        },
+        {
+          "number": 4,
+          "start": 9787,
+          "end": 11054,
+          "clue": "she went straight up to him and said:",
+          "alt": "야카미가 집 대문에서 오쿠니에게 다가가 스스로 열린 손을 내민다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t17-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 19,
+      "sourceHash": "8caa8d9db17af5b2595d56335af28e00736a94fd00948c0eef2b398ff80776fe",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3717,
+          "clue": "The young Prince bowed low before his aunt, and received her gracious gift with much pleasure and many respectful bows.",
+          "alt": "젊은 왕자가 이세에서 고모에게 인사하며 접힌 붉은색과 금빛 비단옷을 받는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t18-p01"
+        },
+        {
+          "number": 2,
+          "start": 3719,
+          "end": 7202,
+          "clue": "When he had finished his unusual toilet, Ototachibana brought him her mirror.",
+          "alt": "왕자가 붉은 비단옷과 장신구를 착용하고, 아내가 든 거울로 자신의 변장을 살핀다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t18-p02"
+        },
+        {
+          "number": 3,
+          "start": 7204,
+          "end": 10738,
+          "clue": "he managed to change swords, putting his wooden one in place of the keen steel sword of Takeru.",
+          "alt": "강가에서 왕자가 바위 위의 칼집 든 검 두 자루를 바꾸고, 멀리서 헤엄치는 상대를 살핀다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t18-p03"
+        },
+        {
+          "number": 4,
+          "start": 10740,
+          "end": 14102,
+          "clue": "and reappeared bearing a sword and a beautiful bag which she had made herself, and which was full of flints,",
+          "alt": "성장한 왕자가 고모에게 칼집에 든 신검을 받고, 곁에는 꽃무늬 부싯돌 주머니가 놓여 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t18-p04"
+        },
+        {
+          "number": 5,
+          "start": 14104,
+          "end": 17529,
+          "clue": "Then drawing the sword of Murakumo from its sheath he set to work to cut down the grass on either side of him with all speed.",
+          "alt": "왕자가 다가오는 들불 앞에서 뽑은 검으로 높은 풀을 베어 빈 땅을 만든다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t18-p05"
+        },
+        {
+          "number": 6,
+          "start": 17531,
+          "end": 20974,
+          "clue": "she was ever ready with a smile to welcome her husband back or usher him forth wherever he went.",
+          "alt": "아내가 천막 문을 열고 손을 내밀어 배웅하고, 왕자가 캠프 길을 떠나며 돌아본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t18-p06"
+        },
+        {
+          "number": 7,
+          "start": 20976,
+          "end": 24395,
+          "clue": "The terrified crew lowered the sails and looked after the rudder, and worked for their dear lives' sake,",
+          "alt": "폭풍 속 배에서 선원들이 돛과 조타 장치를 다루고, 왕자와 아내가 배 위에서 몸을 지탱한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t18-p07"
+        },
+        {
+          "number": 8,
+          "start": 24397,
+          "end": 27603,
+          "clue": "a monster serpent appeared before him and stopped the way.",
+          "alt": "왕자가 산길을 가로막은 거대한 뱀 앞에서 멈추고, 칼을 뽑지 않은 채 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t18-p08"
+        },
+        {
+          "number": 9,
+          "start": 27605,
+          "end": 28428,
+          "clue": "His aunt, priestess of the shrine,\nwho had blessed him on his setting out, now came to welcome him back.",
+          "alt": "건강을 회복한 왕자가 이세로 돌아와 고모의 환영을 받는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t18-p09"
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "sourceHash": "58001d8835244ca400b13e9166fdfebee012c0b5834b935229ebf6792cc5199f",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3116,
+          "clue": "she was able to take it up in her hands.",
+          "alt": "늙은 어머니가 맑은 강물에서 커다란 복숭아 하나를 두 손으로 들어 올린다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t19-p01"
+        },
+        {
+          "number": 2,
+          "start": 3118,
+          "end": 6344,
+          "clue": "the peach split in two of itself and a clear voice said:",
+          "alt": "커다란 복숭아가 저절로 두 쪽으로 갈라지고, 옷 입은 어린아이가 나오자 노부부가 놀란다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t19-p02"
+        },
+        {
+          "number": 3,
+          "start": 6346,
+          "end": 9464,
+          "clue": "The old man and woman at once set to work to pound rice in the kitchen mortar",
+          "alt": "부모가 절구로 여행용 떡을 만들고, 열다섯 살 모모타로가 짐을 준비한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t19-p03"
+        },
+        {
+          "number": 4,
+          "start": 9466,
+          "end": 12767,
+          "clue": "he sent the dog on ahead with a flag and put the monkey behind with a sword,",
+          "alt": "깃발을 든 개가 앞장서고, 모모타로가 철 부채를 들고 걸으며 원숭이가 뒤따른다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t19-p04"
+        },
+        {
+          "number": 5,
+          "start": 12769,
+          "end": 16028,
+          "clue": "All the three promised not to quarrel.",
+          "alt": "모모타로가 손을 펴서 개와 원숭이와 새로 합류한 꿩에게 사이좋게 지내라고 당부한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t19-p05"
+        },
+        {
+          "number": 6,
+          "start": 16030,
+          "end": 19370,
+          "clue": "The pheasant flew to one side to escape the blow,",
+          "alt": "꿩이 철봉을 치켜든 두 도깨비의 공격을 피해 성 위로 날아간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t19-p06"
+        },
+        {
+          "number": 7,
+          "start": 19372,
+          "end": 22612,
+          "clue": "he went into all the rooms of the castle and set the prisoners free",
+          "alt": "승리한 모모타로가 갇힌 사람들을 위해 감옥의 문을 열어 준다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t19-p07"
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "sourceHash": "1a5f8fc00c5a2d92acc2a6bd6e36f2931dbaba82d7197080ef9728852e6e65a2",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3560,
+          "clue": "the four comrades wrote their names on a piece of paper.",
+          "alt": "와타나베와 네 동료가 탁자에 둘러앉고, 한 동료가 증표로 삼을 종이에 붓으로 이름을 쓴다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t20-p01"
+        },
+        {
+          "number": 2,
+          "start": 3562,
+          "end": 6764,
+          "clue": "He fastened the piece of paper, signed by all his four companions, on the gate,",
+          "alt": "폭풍우 속에서 말을 탄 와타나베가 라쇼몽 문에 종이를 붙인다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t20-p02"
+        },
+        {
+          "number": 3,
+          "start": 6766,
+          "end": 10050,
+          "clue": "Watanabe was very troubled at the old woman's pleading, but he still persisted in refusing.",
+          "alt": "와타나베가 손바닥을 들어 노파의 간청을 거절하고, 노파는 두 손을 무릎 위에 모은 채 앉아 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t20-p03"
+        },
+        {
+          "number": 4,
+          "start": 10052,
+          "end": 11419,
+          "clue": "the ogre sprang up to the ceiling, and bursting through the roof,\ndisappeared in the mist and clouds.",
+          "alt": "와타나베가 아래에서 바라보는 가운데 거대한 도깨비가 지붕을 뚫고 안개 속으로 뛰어오른다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t20-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "sourceHash": "d76e00cecc59b7fe01c33c5cebaa02d5f1bb962462a65c536797b4275277df66",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3308,
+          "clue": "he crept in easily, and sat down in hopes",
+          "alt": "노인이 비를 피해 커다란 나무의 빈 구멍에 앉고, 밖에는 장작과 도끼가 놓여 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t21-p01"
+        },
+        {
+          "number": 2,
+          "start": 3310,
+          "end": 6932,
+          "clue": "came out before the whole party of demons and began to dance at once.",
+          "alt": "노인이 도깨비들 앞으로 나서서 빈손으로 흥겹게 춤추기 시작한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t21-p02"
+        },
+        {
+          "number": 3,
+          "start": 6934,
+          "end": 10253,
+          "clue": "The old man now stood up and opened his fan and began to dance.",
+          "alt": "다른 노인이 부채를 펼쳐 도깨비들 앞에서 춤을 추기 시작한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t21-p03"
+        },
+        {
+          "number": 4,
+          "start": 10255,
+          "end": 11225,
+          "clue": "He put up first one hand and then the other to each side of his face",
+          "alt": "두 볼에 혹이 생긴 노인이 양손으로 얼굴을 만지며 놀란다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t21-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 23,
+      "sourceHash": "ac9c3505e53a9030d9f34ebcb684c0da4037f42048e2b5edfb7c21ba091fb4ad",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3364,
+          "clue": "Hako was made commander of the left wing of the front army, and Eiko of the right.",
+          "alt": "거대한 여왕 조카가 궁정에서 서로 다른 갑옷을 입은 하코와 에이코에게 군대를 지휘하도록 명한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t22-p01"
+        },
+        {
+          "number": 2,
+          "start": 3366,
+          "end": 6734,
+          "clue": "As soon as his feet touched the flood it divided, and a good road appeared,",
+          "alt": "흰 수염의 노인이 물에 발을 디디자 홍수가 갈라지고 두 장수가 드러난 길에서 그를 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t22-p02"
+        },
+        {
+          "number": 3,
+          "start": 6736,
+          "end": 10091,
+          "clue": "as soon as the ashes mingled with the water a stiff mud was formed,",
+          "alt": "불의 왕이 지켜보는 가운데 병사들이 재를 물에 뿌려 단단한 진흙이 생기게 한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t22-p03"
+        },
+        {
+          "number": 4,
+          "start": 10093,
+          "end": 13470,
+          "clue": "she mounted them, and rode heavenwards, carrying in her hands the vase containing the paste",
+          "alt": "조카 여왕이 항아리를 두 손으로 받쳐 들고 구름을 타고 갈라진 하늘을 향해 올라간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t22-p04"
+        },
+        {
+          "number": 5,
+          "start": 13472,
+          "end": 16388,
+          "clue": "They set out in good spirits, riding above the clouds,",
+          "alt": "서로 다른 옷을 입은 두 사자가 각자의 수레를 타고 구름 위를 날아간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t22-p05"
         }
       ]
     }

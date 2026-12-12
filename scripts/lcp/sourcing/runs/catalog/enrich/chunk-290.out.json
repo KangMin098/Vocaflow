@@ -1,0 +1,622 @@
+{
+ "items": [
+  {
+   "id": "f00d78b4-57a9-4385-aefa-567924acd63a",
+   "appeal": "지진·홍수가 대도시가 아닌 중소 도시를 덮칠 때, 예산도 인력도 부족한 도시는 어떻게 버틸 수 있을까? 재난 대비 정책의 현실적 선택지를 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0148c91-a0b5-47d2-98b8-5f1b39392a85",
+   "appeal": "다도에서 말하는 「일생에 한 번뿐인 만남」처럼, 지금 이 순간을 다시 오지 않을 것으로 대하면 일상은 어떻게 달라질까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "f01800dd-d1fb-41bc-bd5b-9d0ca93d0433",
+   "appeal": "평범한 사무 서신처럼 시작하지만 행간에 낯선 미래 지구의 흔적이 배어 나오는 짧은 문서형 픽션.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f021c187-c6ce-41fc-8ac3-522c74ec2f87",
+   "appeal": "수십 년 전 찍힌 항공사진 더미가 미래 해수면 예측을 정확하게 만든다면? 잊힌 자료가 과학을 바꾸는 순간.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0220907-3837-45b4-aa06-c8cc372b9425",
+   "appeal": "동양에서 온 수수께끼의 여인을 둘러싼 범죄 — 에드거 월리스 특유의 빠른 전개로 끝까지 범인을 의심하게 만드는 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "f023efe4-2fea-4b8f-a1f7-72566d50fe0c",
+   "appeal": "거대 태양광 사업이 들어서는데 정작 지역 주민에게 돌아가는 몫은 없다? 에너지 계약 법을 바꾸자는 현장 고발.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f035fa88-5dd6-4c91-a910-0eaaf2093b9e",
+   "appeal": "정글의 왕 타잔이 마법을 부린다는 부족과 맞선다. 신비한 보석과 두 부족의 대립 속으로 뛰어드는 모험.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "f0394790-29ad-4bc8-9979-d90b13eaea1b",
+   "appeal": "하루 동안 불평·비난·짜증을 한 마디도 하지 않는다면? 관계를 바꾸는 「부정 제로」 실천법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "f040dfb9-c2c5-444a-9088-9da8d3a35bae",
+   "appeal": "건물보다 큰 풀과 나무가 뒤덮은 세계에서 살아남아야 한다. 거대 식물의 숲이 무엇을 숨기고 있는지 기록한 백룸 레벨 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "f046405b-9ec9-47ec-b67a-d4c40da1985c",
+   "appeal": "오래 기다려 온 재회가 드디어 찾아온다 — 그러나 백룸에서의 만남은 결코 평범하지 않다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f049c70d-dc53-4333-9a84-a63113faa3d0",
+   "appeal": "태어나기도 전에 아기의 뇌는 이미 얼굴을 알아볼 준비를 한다? 얼굴 인식 뇌 회로의 기원을 추적한 연구.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f05248ac-5328-45d4-b309-966ddd6826a3",
+   "appeal": "방이 엉망인 키모, 청소를 도와주러 온 친구와 함께라면 청소도 춤이 될 수 있을까? (인도네시아어 그림책)",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0529e56-6a34-44eb-b94b-1eca27354e77",
+   "appeal": "이상향을 꿈꾸는 사람들 사이에서 벌어진 살인 — 플레밍 스톤 탐정이 「유토피아」의 이면을 파헤친다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f06d2124-00b3-44fe-a959-19dba306f08f",
+   "appeal": "수줍은 코뿔소가 숨바꼭질에 초대받았다. 몸집 큰 코뿔소는 대체 어디에 숨을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f075b194-2fa0-49dd-9171-cfa452395d90",
+   "appeal": "탈옥을 돕는 비밀 조직과 그 뒤를 쫓는 경찰 — 누가 감옥 문을 여는지 추적하는 범죄 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "f07b5368-5567-4d72-b767-30f7f8cab0d8",
+   "appeal": "흔한 비타민 D 한 알이 당뇨병을 막을 수 있을까? 개인 맞춤 의료로 이어질 새 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f07e1fba-c8f9-402b-bbfa-ab6a7634dbb4",
+   "appeal": "악기를 배우면 뇌가 악보를 읽는 방식 자체가 바뀐다? 음악 훈련과 뇌의 관계를 청소년 눈높이로 설명한다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f083b6fc-c936-47eb-be55-6bf96619cdd3",
+   "appeal": "1차대전 뒤 영국, 법이 손대지 못하는 악당들을 가면 쓴 「블랙 갱」이 몰래 처단한다. 불독 드러먼드 시리즈의 자경단 활극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f0847890-997a-408a-9a39-50a4b0cada53",
+   "appeal": "세 친구가 장터에서 처음 본 방글라데시 전통 막대 겨루기, 라티 켈라에 빠져든다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f08c28da-cbd7-41c1-ab2a-61500ae8ff21",
+   "appeal": "이사·이직·이별처럼 삶이 흔들리는 전환기, 불확실함 속에서 길을 잃지 않는 법을 묻는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "f09c200f-6863-4a3d-9f1f-169e4d4d9b98",
+   "appeal": "아버지가 일기에 적는다 — 내 딸은 다섯 살인데 뫼비우스 띠를 이해한다. 천재 아이를 지켜보는 아버지의 불안한 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0a4796d-26c1-4b68-92de-f3e492f2baea",
+   "appeal": "지구 속 세계 펠루시다에서 젊은 전사 타나르가 납치당하고, 낯선 섬나라와 해적 사이를 헤쳐 나간다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "f0ab415b-93f9-4754-8882-edf80f1b667b",
+   "appeal": "춤으로 짝을 고르는 푸른발부비새로 태어났는데, 자카담은 춤을 못 춘다. 그럼 어떻게 해야 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0b92917-84d2-4a52-95bd-6bcd7549160b",
+   "appeal": "아버지를 잃고 거리로 나선 소년 마고즈웨. 책 한 권과 한 어른의 손길이 그의 삶을 바꿀 수 있을까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "f0bc580c-ba6f-401c-b3b8-c4c1d4889aae",
+   "appeal": "할머니가 담푸 북을 두드리며 노래를 시작한다. 그 노래에는 어떤 이야기가 담겨 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0c25a08-eb25-42ae-8dd8-00aa2daa1e7f",
+   "appeal": "화단의 금잔화가 차세대 식물성 단백질원이 된다면? 꽃에서 먹거리를 찾는 연구.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0c85b3e-0fac-491d-8296-4114e212dd43",
+   "appeal": "유방암 검사 사진 한 장으로 심장 질환 위험까지 읽어 낸다? AI가 발견한 숨은 신호.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0cb4871-3d3e-4262-8d95-6279361577ac",
+   "appeal": "낯선 달력의 날짜로 기록된 이국 세계의 아침 — 인류학자의 현장 일지처럼 써 내려간 연작 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0d127f0-f9e2-4354-99b3-38b060c0b61f",
+   "appeal": "대마를 자주 피우면 치아가 망가진다? 기호용 대마와 구강 건강의 관계를 밝힌 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "약물"
+   ]
+  },
+  {
+   "id": "f0d5d862-00b6-45fe-9ded-c7310798e160",
+   "appeal": "하나씩, 하나씩 사라져 간다 — 죽음을 정면으로 다루는 짧은 드라마.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "f0de5f6c-233e-40ce-a810-23b97de93b35",
+   "appeal": "달라이 라마 이후 티베트는 누가 이끌까? 후계 문제를 둘러싼 중국·인도의 지정학 게임.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0deb337-83a4-4565-ac67-865dbf1d081b",
+   "appeal": "명절 로맨스 영화를 볼수록 연애에 대한 기대가 비현실적이 된다? 영화와 사랑 기대의 관계.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0dfc17d-c734-4b9a-95db-3c9c6be46ef1",
+   "appeal": "비만과 기후변화, 전혀 달라 보이는 두 문제가 같은 해법을 공유한다? 식탁에서 시작하는 연결 고리.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0f86fb0-4bf6-4d44-99d8-ac9372ed1452",
+   "appeal": "작은 변화가 한순간 폭발적으로 퍼지는 「긍정적 티핑 포인트」를 탄소중립에 활용할 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0faf23b-9165-47f7-8710-f7c039cdc90a",
+   "appeal": "땅을 파면 금이 나온다는 말, 진짜 보물은 무엇일까? 흙 속의 부를 찾는 우화.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f10ae3bd-cdde-420d-bc99-842d30e31297",
+   "appeal": "자두는 아프리카 이야기책 속 사람들과 장소를 찾아가고 싶다. 누구를 만나러 갈까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f114d045-28b8-455e-9143-7167b413a866",
+   "appeal": "탄소중립 전환은 정부만의 일이 아니다 — 시민을 어떻게 참여시키고 힘을 실어 줄 것인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f126f3d1-6e32-4ad8-bcec-25b90a680e11",
+   "appeal": "「빅 레드」라 불린 존재와 죽음을 둘러싼 짧고 강렬한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "f12fbc4c-5507-4f07-9f43-d7a2bf583dd6",
+   "appeal": "요하네스버그에 사는 두 개, 애비와 레일라. 성격이 다른 두 강아지의 하루.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1310506-9c58-4b6f-8f0d-a729fdb16118",
+   "appeal": "마을에 버려진 플라스틱 병이 넘쳐 난다. 콩케아는 그걸로 배를 만들 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f135d066-8536-4e6d-9732-6d92f88c455e",
+   "appeal": "COP31 개막, 약속만 하고 지키지 않은 기후 재원은 이번에야말로 실행될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f13c6760-9899-48b1-923f-2e7de152ea0c",
+   "appeal": "AI가 내 그림을 학습해 흉내 낸다면? 예술가가 작품을 지키려고 만든 새 도구 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1445c07-a8a5-4110-bc73-cffc6ed12478",
+   "appeal": "지쳐 버린 면역 세포에 에스프레소 한 잔 같은 자극을 준다? 피로한 면역계를 깨우는 치료.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f146a1b8-2b02-40e3-9c5b-2e9b6003a9bf",
+   "appeal": "불독 드러먼드가 오래된 탑에 숨어 있는 정체불명의 악당과 맞선다. 고딕 분위기의 모험 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f14822e2-9f16-4b18-830c-10fdbb5871d5",
+   "appeal": "좋은 봇과 나쁜 봇을 가린다던 법안이 오히려 열린 웹 전체를 해친다? 디지털 권리 단체의 반론.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f148bda4-0a89-440b-b197-0d5112be798d",
+   "appeal": "생애 처음으로 신발을 갖게 된 아카이. 작은 선물이 만드는 큰 기쁨.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f148c546-e90f-48f5-9ac2-e8b410a1e2d6",
+   "appeal": "25세기, 미국을 지배하는 한족 공중 군단에 맞선 반격 — 「벅 로저스」의 원조가 된 전쟁 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f15a8588-37fc-4aba-9a5e-63c65e6d84c2",
+   "appeal": "이민 논쟁이 왜 극단주의자에게 노다지가 될까? 분노가 이용되는 방식을 분석한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f15d6091-f0ed-4461-8f7d-5f9d40abe253",
+   "appeal": "파도와 폭풍을 막아 주는 섬들이 해수면 상승에 흔들린다. 보초섬은 어떻게 살아남을까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f164ed34-b1ed-4c6d-b41f-d75c08fc6b9c",
+   "appeal": "역사적으로 탄소를 많이 뿜은 부국이 갚아야 할 기후 청구서가 170조 달러라면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f17445f7-16cc-4b93-87c7-9e0c46fa1a53",
+   "appeal": "AI가 메디케어 진료 승인을 가로막는다? 소송으로 드러난 실험의 문제점.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1761f67-757f-40cf-9edd-373be08902e0",
+   "appeal": "거북의 등딱지는 왜 단단하고, 하이에나 등엔 왜 얼룩이 생겼을까? 아프리카 유래담.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1794d06-b625-45d7-be9b-f82ad9eb4d2f",
+   "appeal": "1.5도와 2도, 겨우 0.5도 차이가 우리 미래를 얼마나 바꿀까? 기후 시나리오를 알기 쉽게.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f17a72fb-a28c-462b-9129-0ff845864bfb",
+   "appeal": "분명하던 목표가 흐려지는 이유 — 명료함을 가로막는 세 가지 적을 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "f17c4761-987c-47aa-bf68-df6bf425cd52",
+   "appeal": "오즈의 작가 L. 프랭크 바움이 그린 사라진 섬들의 모험.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f18be0a5-b31e-4f8e-8f14-8601fd0ec94a",
+   "appeal": "라이벌 같은 친구 닭과 노래기, 한쪽이 경쟁에서 지면 우정은 어떻게 될까? 아프리카 우화.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1a0d06b-c98f-4470-a416-d14b27ba2a0f",
+   "appeal": "노숙인 텐트촌 철거 소송에서 법원이 시에 7만 달러 비용을 물렸다. 주거권 다툼의 현장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1ae1614-908a-4c8f-9ddc-40c10223dc2e",
+   "appeal": "「클린」이라는 화장품 라벨, 믿어도 될까? 마케팅 문구 뒤 숨은 유해 성분.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -32,6 +32,8 @@ import Link from 'next/link'
 import { AdminKpiGrid, type AdminKpi } from '@/components/admin/AdminKpiGrid'
 import { AdminWorkInbox } from '@/components/admin/AdminWorkInbox'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
+import { CurriculumReadinessStrip } from '@/components/admin/CurriculumReadinessStrip'
+import { loadCurriculum } from '@/lib/curriculum/load'
 import {
   fmt,
   getAdminDashboardStats,
@@ -267,7 +269,7 @@ export default async function AdminDashboardPage() {
   await requireAdmin('/admin')
   const client = createAdminClient() as unknown as SupabaseClient
   // 공급(콘텐츠)과 수요(학습자)를 나란히 부른다 — 이 화면이 공급만 세고 있던 것이 F4 의 실체다.
-  const stats = await getAdminDashboardStats(client)
+  const [stats, curriculum] = await Promise.all([getAdminDashboardStats(client), loadCurriculum(client)])
 
 
   const kpis: AdminKpi[] = [
@@ -359,6 +361,8 @@ export default async function AdminDashboardPage() {
       </header>
 
       <AdminScreenHelp screen="dashboard" className="-mt-4 mb-6" />
+
+      <CurriculumReadinessStrip data={curriculum} />
 
       <AdminWorkInbox stats={stats} />
       <details className="mb-6 rounded-[var(--r-md)] border border-[var(--bd)] p-4">

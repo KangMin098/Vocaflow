@@ -1,0 +1,101 @@
+{
+  "published_at": "2026-12-05T08:47:17.998Z",
+  "books": [
+    {
+      "book_id": "cc87e4f8-a05a-4838-b2ed-7cfe1d0611dd",
+      "title": "Little House in the Big Woods (Little House #1)",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 13,
+        "published": 13
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "c61242f1-4aa9-484e-9f91-ab487fd0f7a2",
+      "title": "Farmer Boy (Little House #2)",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 29,
+        "published": 29
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "b441655d-5692-419e-82f7-7ad8fc97ca09",
+      "title": "Rainbow Valley (Anne of Green Gables #7)",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 35,
+        "published": 35
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "c10c0958-36ef-4932-abd7-d40714c7b2f7",
+      "title": "My Life and Hard Times",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 4,
+        "published": 4
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "d5792598-c90f-4e78-bb1a-63472a37398e",
+      "title": "The Father Brown Stories",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 68,
+        "published": 68
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "cfbb4470-59d8-4cbf-9070-561bb00e9acb",
+      "title": "The Adventures of Sam Spade and other stories",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 9,
+        "published": 9
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "a93fade4-bc40-4a92-a9da-4e9efe714d8e",
+      "title": "Murder Must Advertise",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 21,
+        "published": 21
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "ae5fa332-166a-4618-8e2c-a75cec865980",
+      "title": "The Colour Out of Space",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 3,
+        "published": 3
+      },
+      "learner_visible": true
+    }
+  ]
+}

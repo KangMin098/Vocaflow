@@ -2,7 +2,8 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { cardLine, cardLines, CheckpointsV2, nextOpen, sortCards, summaryOf } from '../CheckpointsV2'
+import { validateGuideLecture } from '@/lib/csat/lecture/validate'
+import { cardLine, cardLines, CheckpointsV2, l6Of, nextOpen, sortCards, summaryOf } from '../CheckpointsV2'
 import { viewOf } from './fixture'
 
 const cp = (cell: string, outcome: string, proposals: { kind: string; label: string; method?: string }[] = []) => ({
@@ -37,6 +38,21 @@ describe('CheckpointsV2', () => {
     expect(nextOpen('R3-D2|x', 'R1-D1|x')).toBe('R1-D1|x')
     expect(nextOpen('R1-D1|x', 'R1-D1|x')).toBeNull()
     expect(nextOpen(null, 'R1-D1|x')).toBe('R1-D1|x')
+  })
+  it('길 강의 L6 — 「더 해야 해요」 · 새 문항 있음 · 펼친 카드에서만 · 카드 수와 같은 말', () => {
+    const nf = { ...cards[2], result: { ...cards[2].result, newItems: [1, 3] } }
+    const v = viewOf({ checkDue: true, checkpoints: [nf, cards[1]] })
+    const html = renderToString(<CheckpointsV2 view={v} lessons={{}} busy={false} onChoose={noop} onKeepAll={noop} />)
+    expect(html).toContain('data-testid="lecture-l6-R3-D2"')
+    expect(html).toContain('data-lecture-target="check:card:R3-D2"')
+    expect(html).toContain('data-lecture-target="check:options"')
+    const l = l6Of(nf as never)!
+    expect(l.lecture.cues[0].segments[0].text).toContain('1주 연습했고, 새 시험에서 3문제 중에 1개.')
+    expect(validateGuideLecture(l.lecture, l.present).issues).toEqual([])
+    // 새 문항이 없거나(시험 결과가 더 필요) 다른 결과면 내지 않는다
+    expect(l6Of(cards[2] as never)).toBeNull()
+    expect(l6Of({ ...cards[4], result: { ...cards[4].result, newItems: [1, 3] } } as never)).toBeNull()
+    expect(renderToString(<CheckpointsV2 view={view} lessons={{}} busy={false} onChoose={noop} onKeepAll={noop} />)).not.toContain('lecture-l6')
   })
   it('점검이 없으면 그리지 않는다', () => {
     expect(renderToString(<CheckpointsV2 view={viewOf({ checkDue: false, checkpoints: [] })} lessons={{}} busy={false} onChoose={noop} onKeepAll={noop} />)).toBe('')

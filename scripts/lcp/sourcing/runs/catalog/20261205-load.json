@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-05T13:14:43.662Z",
+  "commit": true,
+  "summary": [
+    {
+      "file": "open_newswire.jsonl",
+      "rows": 300,
+      "inserted": 300,
+      "updated": 0,
+      "same": 0,
+      "skipped": {}
+    },
+    {
+      "file": "oecd.jsonl",
+      "rows": 200,
+      "inserted": 200,
+      "updated": 0,
+      "same": 0,
+      "skipped": {}
+    },
+    {
+      "file": "eff.jsonl",
+      "rows": 200,
+      "inserted": 200,
+      "updated": 0,
+      "same": 0,
+      "skipped": {}
+    },
+    {
+      "file": "zen_habits.jsonl",
+      "rows": 300,
+      "inserted": 300,
+      "updated": 0,
+      "same": 0,
+      "skipped": {}
+    }
+  ]
+}

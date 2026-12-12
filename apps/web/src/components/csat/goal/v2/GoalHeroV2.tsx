@@ -8,6 +8,7 @@ import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { GoalView } from '@/lib/csat/map/v5/load'
 import type { NextStep } from '@/lib/csat/map/v5/next-step'
 import { plainText } from '@/lib/csat/map/v5/plain-words'
+import { roadOf } from '@/lib/csat/map/v5/goal-evidence'
 import s from './goal-journey.module.css'
 
 const GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const
@@ -22,7 +23,7 @@ export function daysLeft(targetDate: string | null, asOf: string): number | null
 }
 
 /** 도달 표시 말(머리 · 진행 그래프가 같은 말을 쓴다) */
-export const REACHED_SAYS = '목표에 닿았어요'
+export const REACHED_SAYS = '목표 조건을 모두 채웠어요'
 export const REACHED_NEXT_SAYS = '다음 시험 결과로 한 번 더 확인해요.'
 /** 점수 조건이 아직인 까닭 — 규칙이 「두 번 · 세 번 연속」 이면 그 말, 아니면 null */
 export function scorePendingSays(r: Pick<GoalReachView['reached'], 'scoreMet' | 'scoreRule'>): string | null {
@@ -31,17 +32,17 @@ export function scorePendingSays(r: Pick<GoalReachView['reached'], 'scoreMet' | 
 }
 /** 등급은 목표에 닿았는데 도달 전 — 남은 것을 한 줄로(채울 자리 · 점수 조건). 남은 것이 없으면 null */
 export function gradeMetSays(cellsLeft: number, scorePending: string | null): string | null {
-  const left = [cellsLeft > 0 ? `채울 자리 ${cellsLeft}개` : null, scorePending].filter((x): x is string => x !== null)
-  return left.length ? `등급은 닿았지만 아직 안정 전이에요 — 남은 것: ${left.join(' · ')}` : null
+  const left = [cellsLeft > 0 ? `남은 자리 ${cellsLeft}개` : null, scorePending].filter((x): x is string => x !== null)
+  return left.length ? `등급은 목표 등급이지만 아직 안정 전이에요 — 남은 것: ${left.join(' · ')}` : null
 }
 
 /** 남은 거리 한 줄 — 등급 단계 · 채울 칸 수 */
 export function distanceSays(current: number | null, target: number | null, cellsLeft: number, scorePending: string | null = null): string {
   if (target === null) return '목표 등급을 정하면 남은 거리가 보여요.'
-  if (current === null) return cellsLeft > 0 ? `채울 자리 ${cellsLeft}개 남음 · 지금 등급은 시험 결과를 넣으면 보여요.` : '지금 등급은 시험 결과를 넣으면 보여요.'
+  if (current === null) return cellsLeft > 0 ? `남은 자리 ${cellsLeft}개 · 지금 등급은 시험 결과를 넣으면 보여요.` : '지금 등급은 시험 결과를 넣으면 보여요.'
   const steps = current - target
-  if (steps <= 0) return gradeMetSays(cellsLeft, scorePending) ?? '목표 등급에 닿았어요.'
-  return `${steps}등급 더 올라가면 돼요${cellsLeft > 0 ? ` · 채울 자리 ${cellsLeft}개` : ''}`
+  if (steps <= 0) return gradeMetSays(cellsLeft, scorePending) ?? '지금 등급이 목표 등급이에요.'
+  return `${steps}등급 더 올라가면 돼요${cellsLeft > 0 ? ` · 남은 자리 ${cellsLeft}개` : ''}`
 }
 
 /** 계획을 아직 시작하지 않았을 때 머리의 단추가 바로 「이 계획으로 시작」 을 누른다(N 15:27 — 시작 단추가 계획 표 아래에 묻혀 막다름) */
@@ -53,7 +54,8 @@ export function GoalHeroV2({ view, goal, next, onStartPlan, onChooseBook, busy =
   const startHere = step.key === 'save_plan' && onStartPlan !== undefined
   const target = view.gap?.targetGrade ?? goal?.targetGrade ?? null
   const current = view.gap?.currentGrade ?? view.current.grade ?? null
-  const cellsLeft = view.gap?.order.length ?? 0
+  // 남은 자리 = 목표 등급 필수 자리 중 안정 전(roadOf — 길 · 자리 카드 · 점검과 같은 수)
+  const cellsLeft = roadOf(view, goal).missing.length
   const days = daysLeft(goal?.targetDate ?? null, view.asOf)
   return (
     <section id="goal-hero" className={`${s.hero} mb-6 scroll-mt-4 border border-[var(--bd)]`} aria-labelledby="hero-h" data-testid="goal-hero" data-current={current ?? ''} data-target={target ?? ''}>

@@ -103,7 +103,7 @@ describe('서버 잇기(followPlanEditions) — 서비스 키로 읽기만 · �
   type Q = { data: unknown; error: null | { message: string } }
   function fakeDb(tables: Record<string, Q>) {
     const calls: string[] = []
-    const chain = (t: string) => { const q: Record<string, unknown> = {}; for (const m of ['select', 'in', 'eq', 'limit']) q[m] = () => q; q.then = (res: (v: Q) => unknown) => res(tables[t]); return q }
+    const chain = (t: string) => { const q: Record<string, unknown> = {}; for (const m of ['select', 'in', 'eq', 'gt', 'order', 'limit']) q[m] = () => q; q.then = (res: (v: Q) => unknown) => res(tables[t]); return q }
     return { calls, db: { from: (t: string) => { calls.push(t); return chain(t) } } as never }
   }
   const plan = { lines: [line('R3-D2', A1), line('R4-D3', B1)], choices: [choice('R3-D2', A1), choice('R4-D3', B1)] }

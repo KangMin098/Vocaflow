@@ -1,0 +1,1518 @@
+{
+  "chunk": 23,
+  "exported_at": "2026-12-05T01:48:38.432Z",
+  "groups": [
+    {
+      "author": "(null)",
+      "books": [
+        {
+          "id": "2a90fc2a-6e73-435a-b7e2-7c1cb0c67851",
+          "title": "Sir Gawain and the Green Knight",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/sir-gawain-and-the-green-knight/s-o-andrew",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "s-o-andrew",
+              "name": "S. O. Andrew"
+            }
+          ],
+          "legal_name": null
+        },
+        {
+          "id": "4197e71b-6dbc-44ad-951e-a0b497b6e603",
+          "title": "Gudrun",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/gudrun/mary-pickering-nichols",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "mary-pickering-nichols",
+              "name": "Mary Pickering Nichols"
+            }
+          ],
+          "legal_name": null
+        },
+        {
+          "id": "6ee4c21e-1ad5-43a0-8309-a53a8bdda6d3",
+          "title": "Barlaam and Ioasaph",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/barlaam-and-ioasaph/george-ratcliffe-woodward_harold-mattingly",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-ratcliffe-woodward",
+              "name": "George Ratcliffe Woodward"
+            },
+            {
+              "slug": "harold-mattingly",
+              "name": "Harold Mattingly"
+            }
+          ],
+          "legal_name": null
+        },
+        {
+          "id": "958b51d5-dd6c-4de7-b202-beebaba6d46c",
+          "title": "Mother Goose's Nursery Rhymes: A Collection of Alphabets, Rhymes, Tales, and Jingles",
+          "status": "pending",
+          "source": "gutenberg",
+          "source_id": "39784",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "b5d777b8-4d94-495f-a66c-fb114266bd5a",
+          "title": "The Life of Lazarillo de Tormes",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/the-life-of-lazarillo-de-tormes/clements-markham",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "clements-markham",
+              "name": "Clements Markham"
+            }
+          ],
+          "legal_name": null
+        },
+        {
+          "id": "c4d008c3-4602-4c4f-b485-47106d3a5233",
+          "title": "The Pearl",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/the-pearl/sophie-jewett",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "sophie-jewett",
+              "name": "Sophie Jewett"
+            }
+          ],
+          "legal_name": null
+        },
+        {
+          "id": "cef07914-77ac-46ae-96a9-b181af7f8483",
+          "title": "The Nibelungenlied",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/the-nibelungenlied/alice-horton",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alice-horton",
+              "name": "Alice Horton"
+            }
+          ],
+          "legal_name": null
+        },
+        {
+          "id": "dbe7eec7-770a-4b4e-ac6a-7ff43f67e521",
+          "title": "Beowulf",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/beowulf/john-lesslie-hall",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-lesslie-hall",
+              "name": "John Lesslie Hall"
+            }
+          ],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "A. (Abraham Grace) Merritt",
+      "books": [
+        {
+          "id": "6d3b6760-5568-41fa-922c-33fea1563457",
+          "title": "The Face in the Abyss",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20261025",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1923,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Merritt, A. (Abraham Grace)"
+        }
+      ]
+    },
+    {
+      "author": "A. A. Milne",
+      "books": [
+        {
+          "id": "15914110-7868-485e-81b4-07755231cdcd",
+          "title": "Winnie-the-Pooh",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20150606",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1926,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Milne, A. A."
+        },
+        {
+          "id": "37310264-6f43-4866-9771-28b0991f6258",
+          "title": "The House at Pooh Corner",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20250118",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1928,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Milne, A. A."
+        },
+        {
+          "id": "46fb84ca-6f9f-49ff-98e5-44f98fa17e40",
+          "title": "Two People",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260916",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1931,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Milne, A. A."
+        },
+        {
+          "id": "5a7d0239-c333-404f-9e2a-1dd298b1cab4",
+          "title": "War With Honour (Macmillan War Pamphlets #2)",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20221207",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1930,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Milne, A. A."
+        },
+        {
+          "id": "ded951ba-8e60-4695-9ed9-782249cd1075",
+          "title": "Now We Are Six",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20210748",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1927,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Milne, A. A."
+        },
+        {
+          "id": "fa933ce3-fdd7-4303-aff4-d16c64c9cc6c",
+          "title": "By Way of Introduction",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260666",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1929,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Milne, A. A."
+        }
+      ]
+    },
+    {
+      "author": "A. de Herries Smith",
+      "books": [
+        {
+          "id": "bbac23b4-471d-4491-9c15-3c73d7f07013",
+          "title": "The Arctic Legions",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20250910",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1929,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Smith, A. de Herries"
+        }
+      ]
+    },
+    {
+      "author": "A. E. W. (Alfred Edward Woodley) Mason",
+      "books": [
+        {
+          "id": "8d95402c-ff7e-48bf-8a26-410a4622c6bd",
+          "title": "The Prisoner in the Opal (Inspector Hanaud #3)",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260832",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1928,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Mason, A. E. W. (Alfred Edward Woodley)"
+        },
+        {
+          "id": "983f1b85-a58b-4cb1-8ba3-dcacb7f5c4d8",
+          "title": "The Dean’s Elbow",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260610",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1935,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Mason, A. E. W. (Alfred Edward Woodley)"
+        },
+        {
+          "id": "a036574a-9365-4369-84f2-6f6f07c18ffd",
+          "title": "Königsmark",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20261135",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1938,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Mason, A. E. W. (Alfred Edward Woodley)"
+        },
+        {
+          "id": "c6d4d5c0-bc37-4371-9b01-c655ee620dd8",
+          "title": "The Life of Francis Drake",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20261126",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1941,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Mason, A. E. W. (Alfred Edward Woodley)"
+        },
+        {
+          "id": "c6f633d9-6cf0-4d80-a7bc-28fc6d67cf15",
+          "title": "They Wouldn’t Be Chessmen (Inspector Hanaud #5)",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260609",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1935,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Mason, A. E. W. (Alfred Edward Woodley)"
+        }
+      ]
+    },
+    {
+      "author": "A. N. Afanasyev",
+      "books": [
+        {
+          "id": "c3b22298-3681-423c-a8ef-66ec1b726492",
+          "title": "Russian Folktales",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "a-n-afanasyev/russian-folktales/leonard-a-magnus",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "leonard-a-magnus",
+              "name": "Leonard A. Magnus"
+            }
+          ],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Abel Watetch",
+      "books": [
+        {
+          "id": "cdd103fa-0e34-491c-972f-6ed482ff52a7",
+          "title": "Payepot and His People",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260344",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1959,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Watetch, Abel"
+        }
+      ]
+    },
+    {
+      "author": "Alexander Mackenzie",
+      "books": [
+        {
+          "id": "efd9d429-7181-46ae-9249-b7fbdd87c5a7",
+          "title": "Journals",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "alexander-mackenzie/journals",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Alexandre Dumas and Auguste Maquet",
+      "books": [
+        {
+          "id": "2dd495bb-37d4-4a1f-acc2-ad9b0d93ab95",
+          "title": "The Count of Monte Cristo",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "1184",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "69a38eed-b111-4e55-b6c5-df9e2e9ea0f5",
+          "title": "Twenty years after",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "1259",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Alfred Duggan",
+      "books": [
+        {
+          "id": "626f759e-d7b2-40e6-bc3b-65b7a3b66cee",
+          "title": "Julius Caesar",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20251238",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1955,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Duggan, Alfred"
+        },
+        {
+          "id": "6d74b182-526d-47c9-aa94-81d0eb194605",
+          "title": "Knight With Armour",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20251012",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1950,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Duggan, Alfred"
+        },
+        {
+          "id": "eb183425-2a19-4c79-96ef-4c381b970c29",
+          "title": "Lord Geoffrey’s Fancy",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20250911",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1962,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Duggan, Alfred"
+        }
+      ]
+    },
+    {
+      "author": "Alfred Walter Barrett",
+      "books": [
+        {
+          "id": "438c2cef-7aaa-4819-a614-e2cc58ab0ddc",
+          "title": "The Same Old Troddles—A Book of Laughter",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260422",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1919,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Barrett, Alfred Walter"
+        }
+      ]
+    },
+    {
+      "author": "Alice Askew",
+      "books": [
+        {
+          "id": "67e656a5-94af-403a-9f58-b08f6dc9ae49",
+          "title": "Barbara",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20251124",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1913,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Askew, Alice"
+        }
+      ]
+    },
+    {
+      "author": "Ameen Rihani",
+      "books": [
+        {
+          "id": "1efd3b70-78f8-4dd4-90d7-748a5815e14a",
+          "title": "The Book of Khalid",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "ameen-rihani/the-book-of-khalid",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "de14cc0d-e4c8-425a-b450-280096ef024a",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ameen-rihani/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "American Standard Version",
+      "books": [
+        {
+          "id": "08b2fb51-d909-4709-b40e-e10d1db151d3",
+          "title": "Bible (ASV) 18: Job",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "520",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "3012c9c0-e7c7-4912-b5ac-1e8e1385fdf6",
+          "title": "Bible (ASV) 21: Ecclesiastes",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "273",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "46130bd2-f063-459e-acd1-5f7fe1c186c0",
+          "title": "Bible (ASV) NT 18: Epistle to Philemon",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1308",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "5c3f11b3-bfc7-4845-a845-041226aeab98",
+          "title": "Bible (ASV) NT 20: James",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1365",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "83ed29cf-4c13-4189-8128-08e73bb4ef30",
+          "title": "Bible (ASV) NT 02: Mark",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1346",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "9f6cacc8-f66d-4e0c-8f1e-bd7b33bf8baa",
+          "title": "Bible (ASV) NT 19: Hebrews",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1363",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "acde6e51-6389-47fc-90c7-e574e0a4c00e",
+          "title": "Bible (ASV) NT 26: Epistle of Jude",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1309",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "b13964db-e536-41fe-873d-ddb3ae401d2d",
+          "title": "Bible (ASV) NT 21: 1 Peter",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1374",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "c260aa74-a8ac-4086-809e-444c83591237",
+          "title": "Bible (ASV) NT 10: Ephesians",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1380",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "ca5b6a2f-3ab5-4ebf-ba8b-7ae69e10c33f",
+          "title": "Bible (ASV) NT 06: Romans",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1274",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "d4782990-b627-4c1b-80a5-de3af353786b",
+          "title": "Bible (ASV) NT 22: 2 Peter",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1375",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "d49e3be3-bdd9-40f3-a944-19532ddc905a",
+          "title": "Bible (ASV) NT 09: Galatians",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1230",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "dbf0dbe3-ccf3-437b-beec-063402b84c4d",
+          "title": "Bible (ASV) 22: Song of Solomon",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "411",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "deb0d77e-72f1-4d42-a1bd-946359f75815",
+          "title": "Bible (ASV) NT 23: 1 John",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1305",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "df1c582a-a686-40f7-832d-3947669280a6",
+          "title": "Bible (ASV) NT 24: 2 John",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1306",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "e308e4c4-2d89-4483-9e44-6b1990ddb792",
+          "title": "Bible (ASV) NT 12: Colossians",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1383",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "e3097fc7-010d-4eb0-b98b-27ee7b5def80",
+          "title": "Bible (ASV) NT 11: Philippians",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1381",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "f9df1541-cdc8-4fa1-9db6-a3c77d4a6c8f",
+          "title": "Bible (ASV) NT 25: 3 John",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1307",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Angela Margaret Thirkell",
+      "books": [
+        {
+          "id": "dbd63985-cc1c-4916-b76f-4d0202a479db",
+          "title": "O, These Men, These Men",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20250923",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1935,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Thirkell, Angela Margaret"
+        }
+      ]
+    },
+    {
+      "author": "Ann Head",
+      "books": [
+        {
+          "id": "5984ff78-dfc5-4177-a519-3b69b9bb18e4",
+          "title": "Always in August",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260618",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1961,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Morse, Anne Christensen"
+        },
+        {
+          "id": "b31176d1-488d-4f50-bb44-3fc3290a4f68",
+          "title": "Mr. and Mrs. Bo Jo Jones",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260408",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1967,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Morse, Anne Christensen"
+        }
+      ]
+    },
+    {
+      "author": "Anonymous",
+      "books": [
+        {
+          "id": "5756a771-3b17-4efb-bdad-b2193a6ac3f5",
+          "title": "An Accurate and Authentic Journal of the Siege of Quebec 1759",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20250803",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1912,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Anonymous"
+        },
+        {
+          "id": "7313287f-861b-4c60-9f48-8461acbaba26",
+          "title": "Eirik the Red's Saga",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "638",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "943070be-9ccc-4b14-b2d9-a92bbac25c2b",
+          "title": "Arabian Nights Entertainments, Volume 01",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "958",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Antoine de Saint-Exupéry",
+      "books": [
+        {
+          "id": "3b1d840e-a3f1-4880-b6bd-d1ad658a3639",
+          "title": "Vol de nuit",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20150364",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1931,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [],
+          "legal_name": "Saint-Exupéry, Antoine de"
+        }
+      ]
+    },
+    {
+      "author": "Antonio Colmenero de Ledesma",
+      "books": [
+        {
+          "id": "196390b5-2176-44b6-a456-833721fc5b1e",
+          "title": "Chocolate: or, An Indian Drinke",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1214",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Archibald Alexander",
+      "books": [
+        {
+          "id": "521378f7-4e0a-47b3-ab6e-853722bd429c",
+          "title": "A Day at a Time",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "archibald-alexander/a-day-at-a-time",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Arthur Conan Doyle",
+      "books": [
+        {
+          "id": "f577d0f3-d773-4042-85a8-2cbebc388865",
+          "title": "The Maracot Deep",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20250845",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1927,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Doyle, Arthur Conan"
+        }
+      ]
+    },
+    {
+      "author": "Arthur G. (Arthur George) Doughty, Sir",
+      "books": [
+        {
+          "id": "f331bf10-e530-43d6-8448-e6c021abe48d",
+          "title": "[Makers of Canada] Index and Dictionary of Canadian History",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20250817",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1912,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Doughty, Arthur G. (Arthur George), Sir"
+        }
+      ]
+    },
+    {
+      "author": "B. Traven",
+      "books": [
+        {
+          "id": "15ae182b-3fcb-4d37-a0dd-3133e2ca0d13",
+          "title": "Der Karren",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20251112",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1931,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Traven, B."
+        }
+      ]
+    },
+    {
+      "author": "Bai Li 李白",
+      "books": [
+        {
+          "id": "cc942425-6ec9-40f2-ae2b-6b223494fea4",
+          "title": "Drinking Alone by Moonlight",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1130",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Bernard K Sandwell",
+      "books": [
+        {
+          "id": "fd269d8d-e3ca-42c0-9532-26ea383a3ed2",
+          "title": "The Privacity Agent and other Modest Proposals",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20251116",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1928,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Sandwell, Bernard K"
+        }
+      ]
+    },
+    {
+      "author": "Biblia Sacra Vulgata",
+      "books": [
+        {
+          "id": "e55da725-2ca5-4841-b7f4-c7c6cc6ab181",
+          "title": "Bible (Biblia Sacra Vulgata) 19: Psalmi XXII",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "153",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Black Hawk",
+      "books": [
+        {
+          "id": "54c2bfe5-7a74-4e59-965e-8b36bbf25eaf",
+          "title": "The Autobiography of Ma-Ka-Tai-Me-She-Kia-Kiak, or Black Hawk",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "black-hawk/the-autobiography-of-ma-ka-tai-me-she-kia-kiak-or-black-hawk",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Brewster Kahle",
+      "books": [
+        {
+          "id": "36cf0f33-3dcd-4fc5-b5bf-57a8b18859b6",
+          "title": "Open Library",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "358",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "C. E. Montague",
+      "books": [
+        {
+          "id": "41924395-7606-49f1-874f-052dca3b1480",
+          "title": "Disenchantment",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "c-e-montague/disenchantment",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "C. Kay Scott",
+      "books": [
+        {
+          "id": "8cbc17bc-db68-445f-bca5-0336a488c081",
+          "title": "Blind Mice",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "c-kay-scott/blind-mice",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "C. R. W. (Charles Robert Webster) Biggar",
+      "books": [
+        {
+          "id": "afd4d2ec-7033-44af-8c16-db98e17339a1",
+          "title": "Sir Oliver Mowat, Volume 1 of 2",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20251111",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1905,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Biggar, C. R. W. (Charles Robert Webster)"
+        },
+        {
+          "id": "f1174714-827b-4962-b906-6fd38f7cf064",
+          "title": "Sir Oliver Mowat, Volume 2 of 2",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20251117",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1905,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Biggar, C. R. W. (Charles Robert Webster)"
+        }
+      ]
+    },
+    {
+      "author": "Caedmon",
+      "books": [
+        {
+          "id": "7e26d97c-1dcc-445a-9df0-8d380c4cabd1",
+          "title": "Caedmon's Hymn",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "157",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Calvin Coolidge",
+      "books": [
+        {
+          "id": "4036df71-7005-42f0-b5c7-e5562c12db4a",
+          "title": "The Autobiography of Calvin Coolidge",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "calvin-coolidge/the-autobiography-of-calvin-coolidge",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Captain Charles Johnson",
+      "books": [
+        {
+          "id": "def38391-e0d5-4433-95bb-bd2bcd1ef9eb",
+          "title": "A General History of the Pirates",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "captain-charles-johnson/a-general-history-of-the-pirates",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Carey Rockwell",
+      "books": [
+        {
+          "id": "f7c5dbf6-067a-4257-9f78-103874d82c82",
+          "title": "Stand by for Mars!",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carey-rockwell/stand-by-for-mars",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Carolyn Keene",
+      "books": [
+        {
+          "id": "0f3f78c6-9932-48f0-985e-e80bd646d121",
+          "title": "The Hidden Staircase",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-keene/the-hidden-staircase",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "25dde68f-de3e-40a3-bb63-826899a81b8f",
+          "title": "The Mystery at Lilac Inn",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-keene/the-mystery-at-lilac-inn",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "444b3846-a83e-4f79-a27a-1df7d79e6fe5",
+          "title": "The Mystery at Lilac Inn (Nancy Drew Mystery #4)",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20250820",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1930,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Benson, Mildred A. Wirt"
+        },
+        {
+          "id": "d333edf9-43b4-4807-bdf2-9b7c08b7b8d5",
+          "title": "The Bungalow Mystery (Nancy Drew Mystery #3)",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260503",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1930,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Benson, Mildred A. Wirt"
+        },
+        {
+          "id": "daaae684-7cab-4774-b208-49d118ca86f7",
+          "title": "The Bungalow Mystery",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-keene/the-bungalow-mystery",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "f4a26990-5821-4937-9842-6ae9a3ab7120",
+          "title": "The Secret of the Old Clock",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-keene/the-secret-of-the-old-clock",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Carolyn Wells",
+      "books": [
+        {
+          "id": "da6e8f8d-13c9-4c22-a068-a4452cffcbc4",
+          "title": "The Clue",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-wells/the-clue",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        },
+        {
+          "id": "db1d5840-78ae-447d-ab32-b8187e7ac5fc",
+          "title": "The Gold Bag",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-wells/the-gold-bag",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    },
+    {
+      "author": "Catherine Carswell",
+      "books": [
+        {
+          "id": "2972bdd6-7eff-440d-a37a-4254db23e090",
+          "title": "Open the Door",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260456",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1920,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Carswell, Catherine"
+        },
+        {
+          "id": "46374c49-8e77-4168-b75d-d8b7c74979ef",
+          "title": "The Life of Robert Burns",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20250907",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1930,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Carswell, Catherine"
+        },
+        {
+          "id": "ca3b61fc-5142-40ad-91ed-ae13d28bb7cf",
+          "title": "The Tranquil Heart. Portrait of Giovanni Boccaccio",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20250810",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1937,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Carswell, Catherine"
+        }
+      ]
+    },
+    {
+      "author": "Charles Duval Decker",
+      "books": [
+        {
+          "id": "a7548921-260f-4c25-bd54-93a817b9a68e",
+          "title": "The Framed Fifty",
+          "status": "pending",
+          "source": "faded_page",
+          "source_id": "20260801",
+          "license": "Public Domain (Canada)",
+          "original_publish_year": 1929,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": "Decker, Charles Duval"
+        }
+      ]
+    },
+    {
+      "author": "Charles M. Grinstead; J. Laurie Snell",
+      "books": [
+        {
+          "id": "0d560fa4-4aa3-470e-b8ea-41ea90efedf1",
+          "title": "Introduction to Probability",
+          "status": "pending",
+          "source": "open_textbook_library",
+          "source_id": "21",
+          "license": "Free Documentation License (GNU)",
+          "original_publish_year": 2006,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": [],
+          "legal_name": null
+        }
+      ]
+    }
+  ]
+}

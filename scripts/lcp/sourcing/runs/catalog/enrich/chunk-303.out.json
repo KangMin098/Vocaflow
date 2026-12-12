@@ -1,0 +1,303 @@
+{
+ "items": [
+  {
+   "id": "5b9edd02-8dc0-479b-94a2-b480279384f0",
+   "appeal": "진주를 거래하는 세계를 통해 보석의 가치와 사람의 일을 살펴본다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "5bc5e2fb-f1e0-409d-acd3-a960163ce53d",
+   "appeal": "링컨 가족의 크리스마스를 어린 태드의 이야기로 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c17b170-9cd1-4136-ba32-c10aad39217a",
+   "appeal": "새뮤얼 브래넌의 삶을 소설 형식으로 그린 전기를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c37dbfe-c0b9-4dda-85bb-d5e4bf577d79",
+   "appeal": "도시를 포위하던 데메트리오스의 시대를 역사소설로 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "5dffd9a8-ef73-4c8d-9cfe-fbae89d276ee",
+   "appeal": "일곱 할머니라는 설정의 어린이 이야기를 만나 보자.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5f48c4e9-9d9a-4b34-987e-f56aa52070e9",
+   "appeal": "한 미국 의사가 자신의 삶을 돌아보는 목소리를 들어본다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "617a489b-c905-417d-82a0-f1ccb8812438",
+   "appeal": "감리교 주교 로버트 페인의 삶에서 한 지역과 신앙의 역사를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "61fbd72a-9991-4ecb-b909-8714a13bd569",
+   "appeal": "기독교 초기의 역사를 소설 속 사람들의 이야기로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "63a6c5ad-02df-414a-8b90-92bc81d815c5",
+   "appeal": "미국인 사제가 소련에서 보낸 두 해의 경험을 회고한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "6488d08b-c263-476c-911a-44d170dbd4e9",
+   "appeal": "렘브란트의 삶을 소설의 형식으로 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "65b59b5f-957f-4f0f-a01e-eae97c81cfa5",
+   "not_a_work": true,
+   "why": "미국 생활상을 다룬 소설의 주석 달린 서지 목록"
+  },
+  {
+   "id": "6669bc62-3aba-47e1-aa52-ab74df880067",
+   "appeal": "몬태나의 역사와 인물들을 통해 한 지역이 만들어진 시간을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "677719a9-918c-4ed4-896b-6453f9a87220",
+   "appeal": "로켓을 타고 구름 속 추격에 나선 아이들의 모험을 읽는다.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.8,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "685b3ef8-2e30-401c-ba11-92bc8afce173",
+   "appeal": "선교사 마르케트의 삶을 소재로 한 소설을 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "68ce6986-5574-4024-a5a3-8c06829d73c9",
+   "appeal": "리치먼드의 의사당에 남은 초상과 조각에서 인물의 역사를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "696c30e2-4289-4529-a79f-a17b0c24d0a6",
+   "appeal": "나비의 모습을 어린 독자를 위한 설명으로 만나 보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "6999a889-9fd8-41d5-935e-6cf2a70bfca3",
+   "appeal": "일리노이 의사가 돌아보는 또 하나의 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "69a8a597-862f-4fb1-89ff-43e0cf0c7154",
+   "appeal": "이스라엘로 이주한 여러 사람들의 삶에서 이주의 의미를 살핀다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "6d0c06ac-3d1b-4d54-8aed-073fa3d274b5",
+   "appeal": "영업의 세계로 간 록니의 경력에서 운동장 밖의 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "6d317ece-0c6f-42d0-a00d-a91be8099225",
+   "appeal": "예수의 삶을 인간의 생애라는 관점에서 읽어 본다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "709f8292-ea2b-40bb-94df-a45fb5b83858",
+   "appeal": "은행가 깁슨이 직접 기록한 삶에서 일과 시대를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "70f9f852-de10-403e-806b-98dd098cd948",
+   "appeal": "뉴올리언스와 팻 애벗을 배경으로 남빛 목걸이의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7116409f-2e65-4b55-8193-9cf88231798a",
+   "appeal": "여성 의사의 삶을 통해 수술실에 들어서는 길을 살펴본다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "71d9fc4b-af92-4d94-b7e2-9046fabd75c0",
+   "appeal": "피렌체의 미켈란젤로가 소설 속에서 어떤 삶으로 그려질까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "73759ac3-913c-47ab-9445-04f01720bea7",
+   "appeal": "아들이 쓴 선교사 아버지의 파푸아 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": [
+    "시대적·식민적 시선"
+   ]
+  },
+  {
+   "id": "73e24880-83cc-49cc-9a59-5bd10789add0",
+   "appeal": "고대의 아내들을 소설로 그린 책에서 다른 시대의 삶을 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "73f975d4-fa27-4172-b7c3-8c4a2e05f688",
+   "appeal": "시를 다른 언어로 옮긴 번역가의 생애를 따라가 본다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7493d200-5c8e-44cf-8164-4a71737eace5",
+   "appeal": "힘을 가진 비밀 집단과 맞서는 뷰컨의 긴장 어린 모험을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "751e27f4-e6ee-47d6-92ad-bc265ddacf6b",
+   "appeal": "뉴욕의 주택을 제목으로 삼은 소설에서 도시의 삶을 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7578be76-cc6d-4e9b-8635-939fc6a1d6fc",
+   "appeal": "곰인데 곰이 아니라고 불리는 상황은 무엇을 묻게 할까?",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -54,11 +54,14 @@ import type { LearnerLevel } from '@vocaflow/library-pipeline/curation-spec'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { GET_TAB_SOURCES, SOURCE_LABEL, type GetTabSource } from '@/lib/articles/source-guide'
 import { CoverageMatrix } from './CoverageMatrix'
+import { RungSupplyTable } from './RungSupplyTable'
+import type { ArticleRungSupply } from '@/lib/articles/rung-supply'
 import { SourceFeedList } from './SourceFeedList'
 import { GetGuidePanel } from './GetGuidePanel'
 import { SourceGetView } from './SourceGetView'
 import { CuratedArticlesTab } from './CuratedArticlesTab'
 import { BulkArticlesTab } from './BulkArticlesTab'
+import { BandFilterNav } from '@/components/admin/BandFilterNav'
 
 type Stage = ArticleStage
 // SourceKey 사본은 2026-09-14 에 지웠다 — 정본은 source-guide 의 GET_TAB_SOURCES 하나뿐이다.
@@ -78,6 +81,8 @@ interface Props {
   stats: ArticleStats
   /** 발행 커버리지 30칸 서버 카운트. */
   coverage: CoverageCounts
+  /** 읽히는 칸별 ready·published(RPC curriculum_supply) — null = 못 읽음. */
+  rungSupply: ArticleRungSupply | null
   feedHealth: SourceFeedHealth[]
 }
 
@@ -132,6 +137,7 @@ export function CurationConsole({
   counts,
   stats,
   coverage,
+  rungSupply,
   feedHealth,
 }: Props) {
   const router = useRouter()
@@ -150,7 +156,7 @@ export function CurationConsole({
   // 단계를 바꾸면 상태 칩과 페이지는 그 단계의 기본값으로 되돌린다 —
   //   검수(ready)에서 발행 탭으로 넘어갔는데 ready 필터가 따라오면 빈 표만 보인다.
   const setStage = (s: Stage): void =>
-    go({ stage: s, status: defaultStatusFilter(s), source: view.source, page: 0 })
+    go({ stage: s, status: defaultStatusFilter(s), source: view.source, band: view.band, page: 0 })
   const setStatusFilter = (f: ArticleStatusFilter): void =>
     go({ ...view, status: f, page: 0 })
   const setSource = (src: string | null): void => go({ ...view, source: src, page: 0 })
@@ -182,6 +188,7 @@ export function CurationConsole({
           <div className="flex flex-col gap-6">
             <StatsBar stats={stats} />
             <CoverageMatrix coverage={coverage} onCellClick={() => setStage('get')} />
+            <RungSupplyTable supply={rungSupply} />
             <SourceFeedList feedHealth={feedHealth} onPickSource={jumpToGet} />
           </div>
         )}
@@ -192,6 +199,16 @@ export function CurationConsole({
             onEnqueued={goReview}
             coverage={coverage}
             feedHealth={feedHealth}
+          />
+        )}
+        {(stage === 'review' || stage === 'publish') && (
+          <BandFilterNav
+            band={view.band}
+            hrefFor={(b) => {
+              const qs = articleConsoleQuery({ ...view, band: b, page: 0 })
+              return qs ? `${pathname}?${qs}` : pathname
+            }}
+            className="mb-0"
           />
         )}
         {(stage === 'review' || stage === 'publish') && (

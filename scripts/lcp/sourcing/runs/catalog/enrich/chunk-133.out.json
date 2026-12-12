@@ -1,0 +1,650 @@
+{
+ "items": [
+  {
+   "id": "af9a3b3c-7c9f-48d3-ac64-82a9d8543896",
+   "appeal": "중요한 야구 경기를 앞두고 이모 심부름이 겹친 테드 — 이상한 소년 섕키가 하루를 구하는 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "afab3596-6f5d-4c70-a825-3183fe6b7826",
+   "appeal": "미국에서 연방 사형이 집행된 여성 수감자 리사 몽고메리 — 범죄와 재판을 다룬 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "afc23116-3b28-427a-8d49-290a65ab86de",
+   "appeal": "공산화 직후 중국 안에서 서로 부딪치는 힘들 — 1950년대 시선으로 쓴 역사소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "afc30142-a3ee-4de3-b114-eceaa17a1de0",
+   "appeal": "애슐리 주드·휴 잭맨 주연 로맨틱 코미디 『섬원 라이크 유』를 쉬운 영어로 소개한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "afc559a5-01ec-4fb6-be2d-86ecb8e05c9e",
+   "appeal": "호기심 많은 아이가 동물 친구들에게 집을 나눠 준다 — 이건 누구의 집일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "afc5e789-9006-4073-ab30-e3fde96af1eb",
+   "appeal": "장난꾸러기 필과 버트가 꾸민 장난이 두 겹으로 되돌아온다 — 몽고메리의 유쾌한 단편.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "afd18f45-861f-477d-ab84-0e842befcafc",
+   "appeal": "새 색연필들이 겁을 먹었다 — 토토가 너무 거칠게 쓰지 않을까? 아이 눈높이 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "afd4d2ec-7033-44af-8c16-db98e17339a1",
+   "appeal": "온타리오를 24년간 이끈 정치가 올리버 모와트의 전기 1권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.35
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "afd5d548-fed6-4557-8f92-0bec31112c42",
+   "appeal": "모퉁이 집은 다른 집과 무엇이 다를까? 한 가족이 함께 꾸려 가는 블라이튼의 가정 이야기.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "afe03a6c-0292-4ac0-8200-98ce96cc9b03",
+   "appeal": "아프리카 도시는 커지는데 가난한 주민은 쫓겨난다 — 도시를 누가 설계해야 하는가에 대한 회의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b00d6f85-b75e-4a3c-8757-8dd2797d8356",
+   "appeal": "빌보의 모험을 세 편으로 늘린 피터 잭슨의 호빗 영화 시리즈를 쉬운 영어로 정리했다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.65,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b01701f9-2564-4e53-84dd-5c3e40dbc0d5",
+   "appeal": "뮤지컬 영화 스타이자 『패트리지 패밀리』의 어머니 셜리 존스의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "b0226606-204c-4cef-a545-6a86d9c0d0aa",
+   "appeal": "베아트리스 레드패스의 단편 — 알시아 드레이크라는 한 여성의 이야기(줄거리 정보 없음).",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b03af776-acdb-4749-bbef-326f83cfa7a0",
+   "appeal": "기관차 차고의 막일꾼에서 철도의 거물이 되기까지 — 옛 철도 사나이의 생애를 그린 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b04a099b-4ea1-4d95-b760-61efcf006abb",
+   "appeal": "한 건물 안에서 같은 시간이 계속 되풀이된다 — 바깥에서 관찰할 수 있는 시간 고리 SCP.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b04b34ff-07a8-4796-af5a-bc23fde4bc3e",
+   "appeal": "투우사·권투선수·참전 군인 — 헤밍웨이의 간결한 문장이 남자들의 상처를 비추는 단편집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b0563fc9-94cf-4885-a574-4a882c4a542b",
+   "appeal": "확진자 다섯 명에 주 전체가 일주일 봉쇄 — 델타 변이 대응을 전한 짧은 뉴스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b06c03cb-adc6-490d-825e-6f2c88959225",
+   "appeal": "태국 북부 콕강에 독이 흐른다 — 원주민 공동체가 강을 지키려 싸우는 이야기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b077b093-8a65-47d3-b779-b879ffe7a9b7",
+   "appeal": "아이들이 맡게 된 거만한 외국 소년의 정체는? 서커스와 납치가 얽힌 블라이튼 모험 7권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b07f2c5e-bf9c-450a-9a66-94c3180ea2ca",
+   "appeal": "내가 무엇을 중요하게 여기는지 알면 진로가 보인다 — 가치·목표·학위 계획을 세우는 대학 생활 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b08cecef-7cee-48ee-b01a-e771ad948692",
+   "appeal": "버지니아 울프의 단편 — 탐조등과 망원경 속 기억이 겹치는 짧고 실험적인 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b0aef4c8-32ce-4d86-80ba-8db953b04aaf",
+   "appeal": "중국의 AI 감시 기술이 베네수엘라에 들어온다면? 디지털 권위주의의 위험을 경고한 보고서 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b0b86fec-451d-4328-841c-d5abdb3808dd",
+   "appeal": "\"인간은 집에 가라\" — 외계와 건물이 얽힌 우스운 SCP 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b0ee5b89-70c4-40b5-aa03-f87fad081d4c",
+   "appeal": "\"그거 어디 있지?\" — 원더테인먼트 박사의 장난감 세계관을 빌린 농담 SCP.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1052551-1679-4e85-af43-c66a60bea30d",
+   "appeal": "로저·다이애나·스너비와 바니가 종 울리는 마을의 수수께끼를 푸는 바니 미스터리 3권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b1109f1a-17d9-4060-a101-37409a730b95",
+   "appeal": "영혼을 먹는다는 거창한 이름의 간식 괴물 — 과장된 공포를 웃음으로 비튼 SCP.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b141b53a-e9be-4122-aa4b-a3d1690ed40a",
+   "appeal": "토론토가 도시가 되기 전, 프랑스 탐험가와 원주민의 길목이었던 시절의 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b143c44c-51d8-47ac-b8ba-17caa9ed6e33",
+   "appeal": "도·레·미의 첫 음 'C' — 음계와 음 이름의 기초를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1454c9a-9706-439e-a94d-4825a8c0c1f6",
+   "appeal": "캐나다 극북의 수수께끼 광산을 찾아 떠난 젊은이들의 모험.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "b14b30d1-07a6-4408-8b58-32da43c30c8b",
+   "appeal": "스코틀랜드 고원을 배경으로 한 존 버컨의 초자연 단편 여덟 편 — 문턱 너머를 지켜보는 것.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b160bbe5-af37-496f-a7d4-011c4640e4dc",
+   "appeal": "옐로스톤 근처에서 벌어진, 기억을 건드리는 이변 — SCP 사건 문서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b172dc68-1c3b-438e-b55b-2ad1e334396b",
+   "appeal": "캐나다 오지 벌목 캠프를 떠맡게 된 젊은 감독 — 거친 일꾼들 사이에서 버틸 수 있을까.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.5,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1768e39-1d65-4fc6-938e-2b409994336e",
+   "appeal": "배트맨 3부작의 마지막 『다크 나이트 라이즈』를 쉬운 영어로 정리한 문서.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b19d476d-ca34-4584-942c-363a2778c69e",
+   "appeal": "터키는 어떻게 아랍 문자를 버리고 라틴 문자를 받아들였을까? 터키 알파벳 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1ab2b73-58b6-492f-aafd-1e71e67b65f0",
+   "appeal": "1838년 한 선교사가 카누로 슈피리어호까지 가는 여정 — 일기로 남은 캐나다 개척기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1b2d4b1-3141-469f-81a5-c7a5b4d6c8e8",
+   "appeal": "콩고민주공화국 동부 분쟁 속 피란 여성들이 겪는 성폭력 위험을 전하는 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "성적 내용",
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b1b98c5a-672b-47de-948a-007f40b575f9",
+   "appeal": "의사들은 대변 모양을 일곱 가지로 나눈다 — 웃기지만 실제로 쓰이는 브리스톨 척도.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1bc6234-0bf0-435a-a4a2-1c3286988ba4",
+   "appeal": "광고 회사 계단에서 떨어져 죽은 신입 카피라이터 — 피터 윔지 경이 위장 취업해 수사한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "소설 『광고하는 살인』",
+     "url": "https://en.wikipedia.org/wiki/Murder_Must_Advertise"
+    }
+   ]
+  },
+  {
+   "id": "b1bd37dc-7005-4b22-88d6-ff4fd9746c94",
+   "appeal": "노조 지도자 지미 호파는 1975년 사라진 뒤 끝내 찾지 못했다 — 미스터리로 남은 생애.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1bffd8a-b1f3-4886-afc1-e0af9a776fd9",
+   "appeal": "캐스피언 왕과 함께 세상 끝 동쪽 바다로 항해한다 — 나니아 연대기 3권 『새벽 출정호의 항해』.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "『새벽 출정호의 항해』",
+     "url": "https://en.wikipedia.org/wiki/The_Voyage_of_the_Dawn_Treader"
+    }
+   ]
+  },
+  {
+   "id": "b1c05861-dc0f-4434-bc01-8545feb6bf4b",
+   "appeal": "브루클린 다리는 어떻게 뉴욕의 상징이 되었을까 — 건설 이야기를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1c94d28-4130-48a1-8fc6-520e00bf6be6",
+   "appeal": "NASA 항공기가 콜로라도 상공을 낮게 나는 이유 — 연구 비행 안내 기사.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1e7b555-c04b-4812-aa28-a8b973b576f2",
+   "appeal": "우크라이나 빌로필리아에서 드론이 승합차를 공격해 민간인이 숨졌다는 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b1e87800-4e0b-47a6-80d8-1700c9581435",
+   "appeal": "콘크리트로 된 사람이 말을 한다 — 초기 SCP 문서의 단순하고 기묘한 상상.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b205c8dd-fdad-4098-8a3f-db7d2a756f1d",
+   "appeal": "달 착륙 전, 우주비행사들이 착륙선과 도킹을 미리 연습한다 — 아르테미스 III 임무 소개.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b20ba013-baf5-4e76-bfe5-60fde85269dd",
+   "appeal": "역사가는 어떻게 원인을 따지고 사료를 읽을까? 세계사를 지구적 관점으로 보는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b2265f2f-9089-4802-a9de-6e8295d6fa75",
+   "appeal": "이미지를 '읽는다'는 건 무엇일까? 그림·사진을 분석해 글로 쓰는 법을 다룬 작문 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b2520eec-2d94-4400-9047-483c1509e900",
+   "appeal": "\"아기를 위한 케테르급 안내서\" — 어느 박사의 하드디스크에서 나온 엉뚱한 그림 문서들.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b254b51d-9f39-4e4f-b170-80ac876041c6",
+   "appeal": "끓는점 차이로 섞인 액체를 나누는 분별 증류 — 원유 정제의 원리를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "b25c50ba-04a0-46de-95e5-4049345777e1",
+   "appeal": "평범한 사람 '조 슈모'가 왜 케테르급일까? 정체가 서서히 드러나는 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b26076ee-f0d0-4333-a99c-f356a5a0c00a",
+   "appeal": "지진 뒤 베네수엘라를 다시 세우는 데 얼마가 들까? 엇갈리는 피해 추정을 따져 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b2618cfa-a6a9-4774-bf6a-0be4162838f6",
+   "appeal": "인류는 생각보다 훨씬 일찍 뼈로 도구를 만들었다 — 새 발굴이 밝힌 것.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b2901da5-3cd2-4e20-b5c2-6da3f87fa68c",
+   "appeal": "쌍둥이처럼 닮은 사촌 모리스와 테드 — 크리스마스에 벌어진 바꿔치기 소동.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.4,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "b291025d-2317-4d4f-a012-19fc0d929130",
+   "appeal": "레이건 혁명에서 냉전 종식까지 — 1980~90년대 미국의 정치와 문화를 다룬 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b294566f-a35c-4b31-a259-378923fcb9ba",
+   "appeal": "캘리포니아가 주민들에게 경기 부양금을 준다 — 새 예산안 서명 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b294dfd4-1a64-48fd-8441-0940dbb4f1e2",
+   "appeal": "AI 연구 도구가 브라질에서 경찰 폭력을 지지하는 여론에 어떻게 맞섰나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b2a4d598-af8a-4636-855e-4091ce7ca6cb",
+   "appeal": "식민화는 인류학과 원주민을 어떻게 바꿨나 — 원주민의 주체성을 다룬 인류학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b2a8c619-b630-4792-a4ba-e38d0091a4c5",
+   "appeal": "오래된 글자 속에서 깨어나는 짐승들 — 판타지풍 공동 집필 SCP 이야기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b2ad4a04-24be-45f7-8624-23b6c92e838b",
+   "appeal": "일반 독자를 위해 쓴 예수의 생애 — 복음서 이야기를 쉽게 풀어 쓴 책.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b2b4a8a4-113d-4c78-b09d-8cb5225cc8cb",
+   "appeal": "죽지 않는 도마뱀 SCP-682를 죽이려는 시도들 — 갈수록 황당해지는 코미디.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  }
+ ]
+}

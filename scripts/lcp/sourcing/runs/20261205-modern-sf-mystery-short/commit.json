@@ -1,0 +1,69 @@
+{
+  "committed_at": "2026-12-05T08:47:30.458Z",
+  "seed": [
+    {
+      "source": "gutenberg",
+      "inserted": 0,
+      "skipped": 7,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "hanging stranger|dick",
+      "title": "The Hanging Stranger",
+      "source": "gutenberg",
+      "source_id": "41562",
+      "book_id": "e76066b4-f8e7-4b6a-89f1-87e3a252373f",
+      "state": "신규"
+    },
+    {
+      "key": "omnilingual|piper",
+      "title": "Omnilingual",
+      "source": "gutenberg",
+      "source_id": "19445",
+      "book_id": "51ea5dbd-95a0-44ff-9eb1-e7d1155b8243",
+      "state": "신규"
+    },
+    {
+      "key": "tunnel under the world|pohl",
+      "title": "The Tunnel Under the World",
+      "source": "gutenberg",
+      "source_id": "31979",
+      "book_id": "5a4a8f1e-4b49-4b21-b7de-595fec54167a",
+      "state": "신규"
+    },
+    {
+      "key": "tony and the beetles|dick",
+      "title": "Tony and the Beetles",
+      "source": "gutenberg",
+      "source_id": "40964",
+      "book_id": "73c0494e-7549-4f9f-814c-49233b133301",
+      "state": "신규"
+    },
+    {
+      "key": "pictures don t lie|maclean",
+      "title": "Pictures Don't Lie",
+      "source": "gutenberg",
+      "source_id": "51193",
+      "book_id": "bef735b7-3f79-4c79-9784-931adf4c9abc",
+      "state": "신규"
+    },
+    {
+      "key": "variable man|dick",
+      "title": "The Variable Man",
+      "source": "gutenberg",
+      "source_id": "32154",
+      "book_id": "79d6f119-cfcd-4972-bbc5-afd44f06efdb",
+      "state": "신규"
+    },
+    {
+      "key": "angel s egg|pangborn",
+      "title": "Angel's Egg",
+      "source": "gutenberg",
+      "source_id": "51408",
+      "book_id": "89a26551-faae-4b49-8571-0c7d1697431f",
+      "state": "신규"
+    }
+  ]
+}

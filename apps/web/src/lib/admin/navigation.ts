@@ -24,6 +24,37 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
     "workspaces": []
   },
   {
+    "id": "curriculum",
+    "label": "커리큘럼",
+    "href": "/admin/curriculum",
+    "description": "12칸별 공급과 준비 상태, 단계 정의, 연령 적합성 판정, 공개 화면을 봅니다.",
+    "workspaces": [
+      {
+        "id": "curriculum.supply",
+        "label": "공급 지도",
+        "href": "/admin/curriculum",
+        "paths": [
+          "/admin/curriculum"
+        ]
+      },
+      {
+        "id": "curriculum.rungs",
+        "label": "단계 정의",
+        "href": "/admin/curriculum/rungs"
+      },
+      {
+        "id": "curriculum.age-band",
+        "label": "연령 적합성 판정",
+        "href": "/admin/curriculum/age-band"
+      },
+      {
+        "id": "curriculum.public",
+        "label": "공개 화면 미리보기",
+        "href": "/admin/curriculum/public"
+      }
+    ]
+  },
+  {
     "id": "content",
     "label": "콘텐츠",
     "href": "/admin/curation",
@@ -125,6 +156,7 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
         "paths": [
           "/admin/csat/authoring",
           "/admin/csat/explain",
+          "/admin/csat/covers",
           "/admin/csat/new",
           "/admin/csat/press",
           "/admin/csat/review",
@@ -161,6 +193,11 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
             "id": "review",
             "label": "검수",
             "href": "/admin/csat/review"
+          },
+          {
+            "id": "covers",
+            "label": "표지",
+            "href": "/admin/csat/covers"
           },
           {
             "id": "press",
@@ -259,9 +296,9 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
   },
   {
     "id": "learners",
-    "label": "학습자·진단",
-    "href": "/admin/csat/diagnosis/learners",
-    "description": "원천별 학습자 기록과 진단·저장 계획을 확인합니다.",
+    "label": "학습자·보호자",
+    "href": "/admin/users",
+    "description": "계정·구간·보호자 연결과 원천별 학습자 기록, 진단·저장 계획을 확인합니다.",
     "workspaces": [
       {
         "id": "learners.records",
@@ -274,6 +311,26 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
           "/admin/vrl/users"
         ],
         "tools": [
+          {
+            "id": "accounts",
+            "label": "계정 목록",
+            "href": "/admin/users"
+          },
+          {
+            "id": "guardians",
+            "label": "보호자 연결",
+            "href": "/admin/users/guardians"
+          },
+          {
+            "id": "consents",
+            "label": "동의 기록",
+            "href": "/admin/users/consents"
+          },
+          {
+            "id": "classes",
+            "label": "학급",
+            "href": "/admin/users/classes"
+          },
           {
             "id": "english-records",
             "label": "영어 진단 참여자",
@@ -288,11 +345,6 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
             "id": "history",
             "label": "수준 이력",
             "href": "/admin/vrl/snapshots"
-          },
-          {
-            "id": "accounts",
-            "label": "사용자 집계",
-            "href": "/admin/users"
           }
         ]
       },
@@ -547,6 +599,7 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
 ]
 
 const OWNERS: readonly [string, string][] = [
+  ['/admin/curriculum', 'curriculum'],
   ['/admin/csat/learning-map', 'learners'],
   ['/admin/csat/metrics', 'learners'],
   ['/admin/csat/diagnosis', 'learners'],

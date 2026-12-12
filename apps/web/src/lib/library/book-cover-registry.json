@@ -2,6 +2,11 @@
   "policy": "reader-first-20261203",
   "assets": [
     {
+      "id": "bf8a2582-5b27-4584-87fb-73ffa4cc6db7",
+      "title": "[REDACTED PER PROTOCOL 4000-ESHU]",
+      "url": "/images/book-covers/bf8a2582-5b27-4584-87fb-73ffa4cc6db7-5c872f9b5209d2f8.webp"
+    },
+    {
       "id": "e6416198-be0d-4c33-9e28-6e2effc0610e",
       "title": "813",
       "url": "/images/book-covers/e6416198-be0d-4c33-9e28-6e2effc0610e-c7dd9b0d620e759d.webp"
@@ -342,6 +347,11 @@
       "url": "/images/book-covers/55ff4c9d-c6b1-4279-b962-1ae0c6756766-ad20b48e3648c212.webp"
     },
     {
+      "id": "e3691325-9f31-4265-9f6f-62568d27d4c8",
+      "title": "Code: Version 2.0",
+      "url": "/images/book-covers/e3691325-9f31-4265-9f6f-62568d27d4c8-b4ec79da86cae256.webp"
+    },
+    {
       "id": "0a5fc83a-2588-4158-898b-376ba101d8b4",
       "title": "Coriolanus",
       "url": "/images/book-covers/0a5fc83a-2588-4158-898b-376ba101d8b4-ffb162602b3f1901.webp"
@@ -560,6 +570,11 @@
       "id": "4e5376a7-16e6-4591-ab7f-763b70b862ad",
       "title": "Great Expectations",
       "url": "/images/book-covers/4e5376a7-16e6-4591-ab7f-763b70b862ad-85d84b8f4dba9f80.webp"
+    },
+    {
+      "id": "f53c0724-fb53-4c1a-af77-17ff1a05a532",
+      "title": "Green Comet",
+      "url": "/images/book-covers/f53c0724-fb53-4c1a-af77-17ff1a05a532-a025ceb88d072920.webp"
     },
     {
       "id": "2966167a-5a7d-40f0-a6e2-88e66ba65125",
@@ -997,9 +1012,89 @@
       "url": "/images/book-covers/2c764be0-0e74-45ed-9614-72877b439051-558c0ad4dbf981c4.webp"
     },
     {
+      "id": "c684fba7-2503-4b76-bf57-31783fdfc206",
+      "title": "SCP-049: Plague Doctor",
+      "url": "/images/book-covers/c684fba7-2503-4b76-bf57-31783fdfc206-3c7b6a074c9714b3.webp"
+    },
+    {
+      "id": "d8d90b3a-443c-4a17-8f31-040d29e039c2",
+      "title": "SCP-093: Red Sea Object",
+      "url": "/images/book-covers/d8d90b3a-443c-4a17-8f31-040d29e039c2-f5e3f11dbc874fde.webp"
+    },
+    {
+      "id": "5866ce8c-de38-41ca-8adf-2100237267cf",
+      "title": "SCP-1425: Star Signals",
+      "url": "/images/book-covers/5866ce8c-de38-41ca-8adf-2100237267cf-ffa771731409d3e3.webp"
+    },
+    {
       "id": "256011a9-2ef5-49c4-9977-01d2ad2c9f4e",
       "title": "SCP-1730 — What Happened to Site-13?",
       "url": "/images/book-covers/256011a9-2ef5-49c4-9977-01d2ad2c9f4e-e491c74d01093343.webp"
+    },
+    {
+      "id": "80c53d3f-1032-46b4-b100-95ada467ca23",
+      "title": "SCP-2264: In the Court of Alagadda",
+      "url": "/images/book-covers/80c53d3f-1032-46b4-b100-95ada467ca23-b84a0b715211adfb.webp"
+    },
+    {
+      "id": "8211f810-0a54-401e-bdab-b22c49d2abbe",
+      "title": "SCP-2718: What Happens After",
+      "url": "/images/book-covers/8211f810-0a54-401e-bdab-b22c49d2abbe-6a75dba093e9bc6a.webp"
+    },
+    {
+      "id": "fad32faa-e2df-47ce-bbf9-f290349cdde8",
+      "title": "SCP-2935: O, Death",
+      "url": "/images/book-covers/fad32faa-e2df-47ce-bbf9-f290349cdde8-1263d8377ad872a2.webp"
+    },
+    {
+      "id": "3ca7fe44-b41d-5263-ab2d-a7cefc822e27",
+      "title": "SCP-3000: Anantashesha",
+      "url": "/images/book-covers/3ca7fe44-b41d-5263-ab2d-a7cefc822e27-51ecca2e7671d667.webp"
+    },
+    {
+      "id": "3a407855-6f93-4d60-aa53-47a77ce0675c",
+      "title": "SCP-3001: Red Reality",
+      "url": "/images/book-covers/3a407855-6f93-4d60-aa53-47a77ce0675c-9c95290efd0e82e1.webp"
+    },
+    {
+      "id": "94cdccaa-5630-4601-b931-0d5da31d1da5",
+      "title": "SCP-3008: A Perfectly Normal, Regular Old IKEA",
+      "url": "/images/book-covers/94cdccaa-5630-4601-b931-0d5da31d1da5-f7804ca76ef26806.webp"
+    },
+    {
+      "id": "f5f980f2-0201-434b-94e7-1ba3f03f0571",
+      "title": "SCP-3333: Tower",
+      "url": "/images/book-covers/f5f980f2-0201-434b-94e7-1ba3f03f0571-04828af87a036122.webp"
+    },
+    {
+      "id": "2e461da2-a917-4966-bfc9-db1e5442c603",
+      "title": "SCP-3812: A Voice Behind Me",
+      "url": "/images/book-covers/2e461da2-a917-4966-bfc9-db1e5442c603-aea8ec0480fdd8ca.webp"
+    },
+    {
+      "id": "01b5b37c-f62f-4039-9705-12acbd8341c1",
+      "title": "SCP-3930: The Pattern Screamer",
+      "url": "/images/book-covers/01b5b37c-f62f-4039-9705-12acbd8341c1-c770146632cd0629.webp"
+    },
+    {
+      "id": "ea00705c-f037-4827-a805-bb001784b10c",
+      "title": "SCP-5000: Why?",
+      "url": "/images/book-covers/ea00705c-f037-4827-a805-bb001784b10c-7ab46f81d83d73b3.webp"
+    },
+    {
+      "id": "2107060d-a01c-457d-8da1-69b2cafc202f",
+      "title": "SCP-6001: Avalon",
+      "url": "/images/book-covers/2107060d-a01c-457d-8da1-69b2cafc202f-21588f7f7cb4044c.webp"
+    },
+    {
+      "id": "e815046c-ea64-4614-a0b5-3a893eb6493b",
+      "title": "SCP-7000: The Loser",
+      "url": "/images/book-covers/e815046c-ea64-4614-a0b5-3a893eb6493b-c35a8b17668b9d4e.webp"
+    },
+    {
+      "id": "3050838e-b62a-4f80-b86b-10b3871c75db",
+      "title": "SCP-7999: Meet Me in the Stars",
+      "url": "/images/book-covers/3050838e-b62a-4f80-b86b-10b3871c75db-c91a4a0e5393893c.webp"
     },
     {
       "id": "d93788c1-a6f1-410f-90d3-51b5b979db91",
@@ -1125,6 +1220,11 @@
       "id": "2276c143-fde4-4089-bfd4-c6b449fab370",
       "title": "The Age of Innocence",
       "url": "/images/book-covers/2276c143-fde4-4089-bfd4-c6b449fab370-8517db1c19e6bb47.webp"
+    },
+    {
+      "id": "9e5e497e-f7bd-47ec-820d-2a52003311a6",
+      "title": "The Architecture of Open Source Applications, Volume 1",
+      "url": "/images/book-covers/9e5e497e-f7bd-47ec-820d-2a52003311a6-1e6b157543fcd6ea.webp"
     },
     {
       "id": "8526b93b-124b-4408-b056-3d65f2615469",

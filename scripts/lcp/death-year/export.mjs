@@ -35,11 +35,19 @@ import { makeClient } from '../../dict-common.mjs'
 import { classifyTranslationRights, standardEbooksUnresolvedContributorSlugs } from '../../../packages/library-pipeline/src/rights/translation-rights.ts'
 import { EVIDENCE_KEY, IS_CATALOG, TARGET, WORK_DIR, chunkFiles, ensureDirs, readJson, slugToName, writeJson } from './common.mjs'
 
+/** 「Rolland, Romain」 → 「Romain Rolland」 (쉼표 하나일 때만) */
+const unsortName = (s) => {
+  const m = /^([^,]+),\s*([^,]+)$/.exec(String(s).trim())
+  return m ? `${m[2].trim()} ${m[1].trim()}` : String(s).trim()
+}
+
 const CHUNK = 40
 // 카탈로그에는 license 열이 없다 — 사망연도가 판정에 쓰이는 PD 소스만(정본 SOURCE_LICENSE: apps/web/src/lib/library/sourcing/plan.ts).
 // plan.ts 는 확장자 없는 import 라 node 로 직접 못 읽어 PD 소스 목록만 둔다. CC·개별 확인 소스는 사망연도와 무관.
 const PD_CATALOG_SOURCES = new Set(['gutenberg', 'standard_ebooks', 'librivox'])
 const fresh = process.argv.includes('--fresh')
+// --retry-unresolved: 앞선 청크에서 사망연도를 못 찾은 행(저자 빈 값)을 다시 내보낸다 — 이름 정규화(⑨-2) 뒤 재조회용.
+const retryUnresolved = process.argv.includes('--retry-unresolved')
 const nowYear = new Date().getUTCFullYear()
 
 const sb = makeClient()
@@ -70,6 +78,8 @@ if (fresh) {
 } else {
   // books: 저자 단위 · seed_catalog: 행 id 단위(수확 뒤 재실행에서 기존 저자의 새 행도 잡는다)
   for (const f of chunkFiles('out')) for (const g of readJson(f).groups ?? []) {
+    const unresolved = retryUnresolved && g.author_result?.death_year == null
+    if (unresolved) continue
     if (IS_CATALOG) for (const b of g.books ?? []) done.add(b.id)
     else done.add(g.author)
   }
@@ -95,6 +105,12 @@ for (const r of rows) {
   if (done.has(IS_CATALOG ? r.id : key)) continue
   const g = groups.get(key) ?? { author: key, books: [] }
   const contribSlugs = r.source === 'standard_ebooks' ? standardEbooksUnresolvedContributorSlugs(r.source_id) : []
+  // Faded Page: 상세 기여자 중 번역자(정렬명 「Last, First」) · 필명 뒤 실명(정렬명)
+  const meta = r.curation_metadata ?? {}
+  const fpTranslators = r.source === 'faded_page' && Array.isArray(meta.faded_page_contributors)
+    ? meta.faded_page_contributors.filter((c) => /translat/i.test(c?.role ?? '') && c?.name).map((c) => ({ slug: `faded_page:${c.name}`, name: unsortName(c.name) }))
+    : []
+  const legalName = typeof meta.faded_page_author_sort === 'string' ? meta.faded_page_author_sort : null
   g.books.push({
     id: r.id,
     title: r.title,
@@ -106,7 +122,8 @@ for (const r of rows) {
     author_death_year: r.author_death_year,
     need_author: needAuthor,
     translation_signals: tr.signals,
-    contributor_candidates: contribSlugs.map((s) => ({ slug: s, name: slugToName(s) })),
+    contributor_candidates: [...contribSlugs.map((s) => ({ slug: s, name: slugToName(s) })), ...fpTranslators],
+    legal_name: legalName,
   })
   groups.set(key, g)
 }

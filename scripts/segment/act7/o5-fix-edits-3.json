@@ -1,0 +1,15 @@
+{
+  "note": "7막 재검수(act7-o5-rereviewer) FAIL 4편 고침 + 경고 일부 — 어휘 칸을 올리지 않는 낱말만 쓴다.",
+  "edits": [
+    { "rung": 0, "title": "Little Duck Is Sick", "from": "She swims to the water.", "to": "She goes to the water and swims." },
+    { "rung": 3, "title": "Wood from the Garage", "from": "It was new and yellow and smelled like new wood.", "to": "It was flat and strong, and it smelled like old wood and sun." },
+    { "rung": 4, "title": "Two Weeks Later", "from": "and then she put on her big boots.", "to": "and then she put on her coat and her big boots." },
+    { "rung": 4, "title": "Two Weeks Later", "from": "Below them, Aunt April took two cups out of the big pockets of her coat. She had filled them in the kitchen before they came out.", "to": "Below them, Aunt April had two small bottles in the big pockets of her coat. She had made hot chocolate in the kitchen before they came out." },
+    { "rung": 4, "title": "Two Weeks Later", "from": "She climbed up the ladder very carefully, with a cup in each pocket, and sat on Mark's other side. She gave him one cup. It was hot chocolate. She kept the other one for herself.", "to": "She climbed up the ladder very carefully and sat on Mark's other side. She gave him one bottle. She kept the other one for herself." },
+    { "rung": 4, "title": "First Snow on Green Lane", "from": "four cups,", "to": "five cups," },
+    { "rung": 1, "title": "Snow on Our Street", "from": "a big snow man.", "to": "a big snowman." },
+    { "rung": 1, "title": "Happy Birthday, Pip", "from": "Night goes to his bed too.", "to": "Night goes to the dog bed too." },
+    { "rung": 1, "title": "Three Friends", "from": "Every morning, Lulu and Little Foot sit under it.", "to": "Every morning, Lulu and Little Foot look out at it." },
+    { "rung": 4, "title": "The Rainy Monday", "from": "the best she ever had.", "to": "the best she had ever had." }
+  ]
+}

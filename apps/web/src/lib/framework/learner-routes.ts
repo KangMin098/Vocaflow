@@ -340,6 +340,11 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
     section: '학습 관리',
   },
   { path: '/dictate', screen: 'dictate', label: 'Dictation', group: 'main', kind: 'screen' },
+  // 2026-12-05 — 구간별 과정 칸(segment-design ⑤-2). 본체 전까지 「준비 중」 안내 화면이다.
+  { path: '/play', screen: 'course-play', label: '소리 놀이', group: 'main', kind: 'screen' },
+  { path: '/phonics', screen: 'course-phonics', label: '파닉스', group: 'main', kind: 'screen' },
+  { path: '/reading-lab', screen: 'course-reading-lab', label: '구문독해', group: 'main', kind: 'screen' },
+  { path: '/track', screen: 'course-track', label: '목적 트랙', group: 'main', kind: 'screen' },
   {
     path: '/dictate/results',
     screen: 'dictate-results',

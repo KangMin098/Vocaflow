@@ -1,0 +1,551 @@
+{
+  "criteria": "docs/curriculum/AGE_BAND_CRITERIA.md",
+  "bands": [
+    "kids",
+    "teen",
+    "all",
+    "adult"
+  ],
+  "items": [
+    {
+      "asset": "books",
+      "id": "0085b9ef-6a70-4865-b7e4-787bd175ef79",
+      "title": "The Mystery of Cabin Island",
+      "author": "Franklin W. Dixon",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "00fadc0a-c94b-4bea-b126-5d2fccae60b5",
+      "title": "Around the World in Eighty Days",
+      "author": "Jules Verne",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "01e7be33-f2ef-47f5-bd32-34d06c33acef",
+      "title": "Backwater",
+      "author": "Dorothy M. Richardson",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "0200698f-d55f-473c-9337-19ab383e9f5c",
+      "title": "A Vindication of the Rights of Woman",
+      "author": "Mary Wollstonecraft",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "02b2a7e2-1ecd-4f38-8ea5-d242e93e7d9c",
+      "title": "The Greedy Mouse",
+      "author": "Herminder Ohri",
+      "status": "published",
+      "is_picture_book": true,
+      "book_v_level": 2
+    },
+    {
+      "asset": "books",
+      "id": "03d906d3-b71f-4198-95c2-2eb98514addd",
+      "title": "The Red House Mystery",
+      "author": "A. A. Milne",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 6
+    },
+    {
+      "asset": "books",
+      "id": "04f7dceb-fc85-4472-b038-281ac40aa2e9",
+      "title": "Paradise Lost",
+      "author": "John Milton",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    },
+    {
+      "asset": "books",
+      "id": "04fda0cd-99b3-40ed-993c-704fdc023565",
+      "title": "Dead Souls",
+      "author": "Nikolai Gogol",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "05739782-e1b5-4a3e-bccc-acbee9b9de73",
+      "title": "Figures of Earth",
+      "author": "James Branch Cabell",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "058b9d94-3039-42cd-9720-f7770a40df94",
+      "title": "Ralestone Luck",
+      "author": "Andre Norton",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "05ca9187-2fe3-46d3-b151-45a2fe983fe9",
+      "title": "Poetry",
+      "author": "Fernando Pessoa",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "0793464b-8211-455e-963f-045fc98ce301",
+      "title": "Sleepy Mr Sloth",
+      "author": null,
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 3
+    },
+    {
+      "asset": "books",
+      "id": "07dce428-ef57-4e34-9849-8d5c28cdae14",
+      "title": "A Voyage to Arcturus",
+      "author": "David Lindsay",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "081c63b7-c6f4-4c77-bf4f-fd55b08a734e",
+      "title": "The Odyssey",
+      "author": "Homer",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "082505a8-67f8-46dd-b5a5-735e12b34549",
+      "title": "Practical Mysticism",
+      "author": "Evelyn Underhill",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "0a5fc83a-2588-4158-898b-376ba101d8b4",
+      "title": "Coriolanus",
+      "author": "William Shakespeare",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "0a8f8486-2705-4c86-a075-9db2e40d0ff5",
+      "title": "Leela Learns to Ride!",
+      "author": "Sai Keskar",
+      "status": "published",
+      "is_picture_book": true,
+      "book_v_level": 2
+    },
+    {
+      "asset": "books",
+      "id": "0aa30fe1-f1b3-4f48-8777-e431b130f920",
+      "title": "The Adventures of Huckleberry Finn",
+      "author": "Mark Twain",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "0b84a368-4ab4-418a-b959-a399e6c9108c",
+      "title": "Mike",
+      "author": "P. G. Wodehouse",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "0bb2ab34-5865-4acd-9eba-c8a3ae9faf25",
+      "title": "The Confessions of Arsène Lupin",
+      "author": "Maurice Leblanc",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "0d41159f-00fc-4634-9512-297fbbfb39a7",
+      "title": "All’s Well That Ends Well",
+      "author": "William Shakespeare",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "0ee1cb3d-d24a-4936-b63e-8a19c5f8cf7e",
+      "title": "An Inquiry Into the Accordancy of War with the Principles of Christianity",
+      "author": "Jonathan Dymond",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "0fe40f3f-9d90-4e4a-8a2a-b2dfc20f36b7",
+      "title": "The Prince and the Pauper",
+      "author": "Mark Twain",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "123508b4-b804-452d-8c70-7d54e263a528",
+      "title": "Philosophical Works",
+      "author": "René Descartes",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "1374500f-cc2f-4459-a6cb-ff270e6c97cb",
+      "title": "The Decameron",
+      "author": "Giovanni Boccaccio",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    },
+    {
+      "asset": "books",
+      "id": "1486c4cb-0ac1-4147-8984-7607c1c525ee",
+      "title": "Tractatus Logico-Philosophicus",
+      "author": "Ludwig Wittgenstein",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 6
+    },
+    {
+      "asset": "books",
+      "id": "14be9f44-5c00-4396-bd9a-9f7b107e67e5",
+      "title": "Short Fiction",
+      "author": "Robert Sheckley",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "14c6bc9b-c415-45b1-91a6-dd878320e5ec",
+      "title": "Niels Lyhne",
+      "author": "J. P. Jacobsen",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "18a72f75-a6f7-48ad-bb28-1d8e1a417cdd",
+      "title": "Sweet Sunday",
+      "author": "Geetha Rao",
+      "status": "published",
+      "is_picture_book": true,
+      "book_v_level": 3
+    },
+    {
+      "asset": "books",
+      "id": "1983fc74-31cb-4fb9-a997-ec3fdd2a8477",
+      "title": "The Gambler",
+      "author": "Fyodor Dostoevsky",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "1b697cc9-5c03-4553-8f7e-c08a1c1e81e3",
+      "title": "The Purple Cloud",
+      "author": "M. P. Shiel",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    },
+    {
+      "asset": "books",
+      "id": "1caae460-89ae-428a-a53f-20a1f4b50e79",
+      "title": "Lost Illusions",
+      "author": "Honoré de Balzac",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    },
+    {
+      "asset": "books",
+      "id": "1dbb3093-dc4d-4e09-a85a-2eef0cf7fc78",
+      "title": "Harding’s Luck",
+      "author": "E. Nesbit",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "1ecdfc96-496c-4b4a-b70a-11c28e1d0951",
+      "title": "Hunting for Hidden Gold",
+      "author": "Franklin W. Dixon",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "2073fd09-30ff-45b3-915f-eebecbdcfbc7",
+      "title": "Pericles",
+      "author": "William Shakespeare",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "2276c143-fde4-4089-bfd4-c6b449fab370",
+      "title": "The Age of Innocence",
+      "author": "Edith Wharton",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "228264ab-509f-4ea3-9667-96a239275300",
+      "title": "Henry VI, Part III",
+      "author": "William Shakespeare",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "23262506-f2a5-4614-b598-ff5e4b0faa6e",
+      "title": "Five Children and It",
+      "author": "E. Nesbit",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "236e78ab-cb2c-477b-9efd-3b81faced48e",
+      "title": "The History of the Decline and Fall of the Roman Empire",
+      "author": "Edward Gibbon",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    },
+    {
+      "asset": "books",
+      "id": "256011a9-2ef5-49c4-9977-01d2ad2c9f4e",
+      "title": "SCP-1730 — What Happened to Site-13?",
+      "author": "djkaktus",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "25a1a127-719c-4834-a446-3c5617489b72",
+      "title": "Goodnight, Tinku!",
+      "author": "Preethi Nambiar",
+      "status": "published",
+      "is_picture_book": true,
+      "book_v_level": 3
+    },
+    {
+      "asset": "books",
+      "id": "261e53e1-2e6b-4c1d-aa43-b4e1ca0f7718",
+      "title": "The Comedy of Errors",
+      "author": "William Shakespeare",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "28179095-5a2e-4284-a8c1-22eecca9f96e",
+      "title": "Allan Quatermain Stories",
+      "author": "H. Rider Haggard",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "282428c2-d520-41a1-b558-ad6d92128ffe",
+      "title": "An Ideal Husband",
+      "author": "Oscar Wilde",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 6
+    },
+    {
+      "asset": "books",
+      "id": "28d8bbb3-b5e8-4c31-921c-f94f50712322",
+      "title": "Unspoken Sermons",
+      "author": "George MacDonald",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "294e13f7-85c1-4281-aa54-2fbc35c1de42",
+      "title": "Anne of Green Gables",
+      "author": "L. M. Montgomery",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "2966167a-5a7d-40f0-a6e2-88e66ba65125",
+      "title": "Green Forest Stories",
+      "author": "Thornton W. Burgess",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 6
+    },
+    {
+      "asset": "books",
+      "id": "29f37272-6c65-46b0-9e43-85b31324358d",
+      "title": "Richard III",
+      "author": "William Shakespeare",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "2a0ebb17-91c0-4da2-9e23-646e92c40bdb",
+      "title": "Edward III",
+      "author": "William Shakespeare",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "2b48a4b8-0b1e-4981-b346-932b47c00400",
+      "title": "Poetry",
+      "author": "William Shakespeare",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "2d00d34f-b0a0-4d37-9daf-59f5954719c1",
+      "title": "Quo Vadis",
+      "author": "Henryk Sienkiewicz",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "2db5c18d-5594-45cd-94d5-29e7db339e77",
+      "title": "Henry V",
+      "author": "William Shakespeare",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "2e5a72b8-c681-4ceb-882a-f9915bf04e19",
+      "title": "A Yankee in the Trenches",
+      "author": "Robert Derby Holmes",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "2e7d6d4f-20ca-4af3-a553-510dc4a475f1",
+      "title": "The Princess and Curdie",
+      "author": "George MacDonald",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "2eb33b1f-2af0-47d8-9c7d-c12d73a6c636",
+      "title": "Religion and the Rise of Capitalism",
+      "author": "R. H. Tawney",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "2ee87d41-2fd1-4017-9156-d5c861d17b1b",
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    },
+    {
+      "asset": "books",
+      "id": "303e85d5-9e60-4dde-b3c4-be65b15882ce",
+      "title": "Night and Day",
+      "author": "Virginia Woolf",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "30b2ed2b-3987-4b31-8502-fc3ecd5348a1",
+      "title": "The Head of Kay’s",
+      "author": "P. G. Wodehouse",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 7
+    },
+    {
+      "asset": "books",
+      "id": "31c64cfe-8fcf-413d-9ce0-7d04044277ab",
+      "title": "Gulliver’s Travels",
+      "author": "Jonathan Swift",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 8
+    },
+    {
+      "asset": "books",
+      "id": "32774309-0d73-4b53-bca0-48f464f4f758",
+      "title": "The Venetians",
+      "author": "M. E. Braddon",
+      "status": "published",
+      "is_picture_book": false,
+      "book_v_level": 9
+    }
+  ]
+}

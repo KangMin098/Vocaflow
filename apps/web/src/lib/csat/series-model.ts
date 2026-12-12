@@ -9,7 +9,13 @@
 //   그래서 화면과 서버가 함께 쓰는 것은 전부 여기 둔다.
 
 import {
-  SERIES_CATALOG,
+  BRAND_CATALOG,
+  SCHOOL_LEVEL_ORDER,
+  type BrandDef,
+  type BrandId,
+  type SchoolLevel,
+} from '@vocaflow/library-pipeline/textbook-brand-catalog'
+import {
   SERIES_ITEMS_PER_VOLUME,
   type SeriesId,
 } from '@vocaflow/library-pipeline/textbook-series-catalog'
@@ -46,8 +52,23 @@ export const VOLUME_STATUS_KO: Record<VolumeStatus, { label: string; mark: strin
   }
 
 export interface VolumeCell {
+  /** 시리즈 안의 권 번호(= 조판기 `--band`). 시리즈마다 따로 센다 — 시리즈 사이 공통 단이 아니다. */
   step: number
+  /**
+   * 조판 기록의 학령 라벨(`SeriesRung.schoolBand`). **카탈로그에 내지 않는다** — 기존 세 시리즈는
+   * 옛 `korean_school` 라벨이라 새 시리즈의 대상 표기와 섞이면 같은 수준이 두 말로 읽힌다.
+   * 화면은 `levelLabel` 을 쓴다.
+   */
   schoolBand: string
+  /** 이 권이 쓰는 V 단. */
+  vLevels: number[]
+  /** 권 대상 표기 — `volumeAudience().label`(기본 「V3 · 초4~5 · 선행 초1~2」 · 선행 「7세 선행 · 제 학년 초2~3 · V2」 · 최상위 「고3 상위 · 최상위 · V8」). */
+  levelLabel: string
+  /**
+   * 이 브랜드에서 이 권이 누구 책인가(기본·선행·최상위) — `rungRole(brand, v)`. 같은 V6 에 Acorn(초등 선행) · Anchor(중등 선행) ·
+   * Prime(고등 기본)이 서므로 V 만 적으면 세 권이 한 칸으로 뭉쳐 읽힌다.
+   */
+  role: '기본' | '선행' | '최상위'
   /** 이 시리즈에 그 단이 있으면 권 이름. 없으면 null. */
   title: string | null
   /** 그 권이 쓰는 유형의 재고 합. 못 쟀으면 null. */
@@ -67,7 +88,11 @@ export interface VolumeCell {
 
 export interface SeriesRow {
   id: SeriesId
+  /** 시리즈 이름(표지에 찍히는 이름). 브랜드 층은 `brandId`. */
   brand: string
+  brandId: BrandId
+  /** 표지 짧은 이름(SeriesDef.short). 없으면 이름의 마지막 낱말. */
+  short?: string
   question: string
   accent: string
   /**
@@ -83,7 +108,8 @@ export interface SeriesRow {
   nextAction: string
   /** 나갔지만 옛 규격으로 찍힌 권. 못 쟀으면 null. 0 보다 크면 생애가 `revising` 이다. */
   stale: number | null
-  marketSeries: number
+  /** 시장 분모. null = **못 잼**(조사가 없는 칸) — 0 으로 그리지 않는다. */
+  marketSeries: number | null
   marketExamples: readonly string[]
   volumes: VolumeCell[]
   /** 이 시리즈에서 찍을 수 있는 권 / 정의된 단. */
@@ -98,7 +124,15 @@ export interface SeriesCatalogView {
    * 우리 시리즈 / 시장 시리즈. 이 화면의 분모다.
    * `shipping` 은 **조판 기록에서 센 수**이고 카탈로그 상수에서 오지 않는다.
    */
-  counts: { shipping: number; defined: number; market: number }
+  counts: {
+    shipping: number
+    defined: number
+    /** 분모 — 출처는 `source`. */
+    market: number
+    source: 'corpus' | 'survey'
+    /** 코퍼스 실측 총수(조사 분모와 따로 싣는다). 없으면 null. */
+    corpus: number | null
+  }
   /**
    * 시장에 있는데 우리에게 없는 자리 — **다음 유형의 후보.**
    *
@@ -143,16 +177,63 @@ export function judgeVolume(f: {
   return 'ready'
 }
 
-/** 모든 시리즈가 쓰는 학령 축 — 가장 긴 시리즈의 단을 그대로 쓴다. */
-export const SERIES_STEPS = SERIES_CATALOG.reduce<{ step: number; schoolBand: string }[]>(
-  (acc, s) => {
-    for (const r of s.rungs) {
-      if (!acc.some((a) => a.step === r.step)) acc.push({ step: r.step, schoolBand: r.schoolBand })
+/**
+ * **구간 → 브랜드 → 시리즈로 묶는다** (2026-12-05 · brand-portfolio 5단계).
+ *
+ * ⚠️ 예전에는 `SERIES_STEPS`(가장 긴 시리즈의 단)를 모든 시리즈의 공통 열로 썼다. 새 28 시리즈는
+ *   `step` 이 **시리즈 안의 권 번호**(1,2,3…)라 그 가정이 틀린다 — Phonics 1권과 Reading 1단이 같은
+ *   열에 서면 V1 과 V4 가 한 칸으로 읽힌다. 그래서 공통 열을 버리고 권마다 자기 V 표기를 단다.
+ *
+ * 순서: 구간은 `SCHOOL_LEVEL_ORDER`, 브랜드는 `BRAND_CATALOG` 순서, 시리즈는 받은 순서.
+ * 정본에 없는 브랜드 id 는 버리지 않고 「전 학령」 끝에 붙인다(숨으면 잊은 것처럼 읽힌다).
+ */
+export interface BrandGroup<T> {
+  brand: Pick<BrandDef, 'id' | 'name' | 'nameKo' | 'promise' | 'schoolLevel'>
+  items: T[]
+}
+export interface LevelGroup<T> {
+  level: SchoolLevel
+  brands: BrandGroup<T>[]
+}
+
+export function groupByBrand<T>(items: readonly T[], brandIdOf: (t: T) => string): LevelGroup<T>[] {
+  const byBrand = new Map<string, T[]>()
+  for (const it of items) {
+    const id = brandIdOf(it)
+    const list = byBrand.get(id) ?? []
+    list.push(it)
+    byBrand.set(id, list)
+  }
+  const known = new Set<string>(BRAND_CATALOG.map((b) => b.id))
+  const out: LevelGroup<T>[] = []
+  for (const level of SCHOOL_LEVEL_ORDER) {
+    const brands: BrandGroup<T>[] = BRAND_CATALOG.filter((b) => b.schoolLevel === level && byBrand.has(b.id)).map(
+      (b) => ({
+        brand: { id: b.id, name: b.name, nameKo: b.nameKo, promise: b.promise, schoolLevel: b.schoolLevel },
+        items: byBrand.get(b.id)!,
+      }),
+    )
+    if (level === '전 학령') {
+      for (const [id, list] of byBrand) {
+        if (known.has(id)) continue
+        brands.push({
+          brand: { id: id as BrandId, name: id, nameKo: id, promise: '브랜드 정본에 없는 id', schoolLevel: '전 학령' },
+          items: list,
+        })
+      }
     }
-    return acc
-  },
-  [],
-).sort((a, b) => a.step - b.step)
+    if (brands.length) out.push({ level, brands })
+  }
+  return out
+}
+
+/**
+ * 격자의 열 — **V 단**(2026-12-05 · REVIEW-1 B). 권 번호(`step`)는 시리즈마다 따로 세므로 열이 될 수 없다
+ * (Compass Reading 1 = V4, Apex Reading 1 = V7). 받은 권들이 쓰는 V 를 오름차순으로 돌려준다.
+ */
+export function levelColumns(vLevelLists: readonly (readonly number[])[]): number[] {
+  return [...new Set(vLevelLists.flat())].sort((a, b) => a - b)
+}
 
 /** 격자 전체에서 **찍기만 하면 되는 권**. 이 화면에서 가장 행동을 부르는 수다. */
 export function readyToPrint(rows: readonly SeriesRow[]): number {

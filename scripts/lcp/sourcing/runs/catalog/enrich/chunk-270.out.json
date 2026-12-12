@@ -1,0 +1,604 @@
+{
+ "items": [
+  {
+   "id": "cba96951-19ff-427b-b2f5-679222105b76",
+   "appeal": "틱톡은 어떻게 내 취향을 그렇게 잘 알까? 추천 알고리즘의 작동과 거기서 벗어나는 법.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbabca35-7b85-46ea-bcca-69517fa55fd0",
+   "appeal": "식물원에 간 두 친구가 퀴즈 대결을 벌인다. 우리에게 벌이 꼭 필요한 이유는?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbabf191-a5ec-4ac4-9788-6f7c36176162",
+   "appeal": "시나몬을 많이 먹는 아이는 납 노출 위험이 커질까? 부엌 향신료에 숨은 위험.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbba21cf-1746-41da-aa18-0ebec696029c",
+   "appeal": "전쟁을 겪은 보스니아에서 '예방'이란 무엇일까? 폭력을 막는 시민사회의 긴 노력.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "cbd2d006-efd1-41b2-bf78-a770ab2eb0ed",
+   "appeal": "몸이 불편한 소년 콰메가 학교에서 해낸 일들. 장애를 넘어선 배움 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbe99b12-a28a-417b-8eed-d39cf94eedcd",
+   "appeal": "좋아하는 간식을 멈출 수 없다면? 청소년 폭식에 대한 연구를 쉽게 설명한다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbefc454-7aed-400e-9f62-4e890f5e5e65",
+   "appeal": "아빠처럼 사진가가 되고 싶은 툴루. 생각보다 어렵지만 새로운 눈을 얻는다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbf0cfbb-2283-440a-bea9-8527f649e8a2",
+   "appeal": "개의 집 앞에 노란 고양이가 왔다. 왜 노랗게 됐을까? 코끼리는 알까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbf11997-0a55-420c-af78-b9b26e45c099",
+   "appeal": "중남미 20개국이 윤리적 AI 로드맵에 합의했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc03ae61-a46c-4a23-8bf0-db8d238a7393",
+   "appeal": "새 동네로 이사 온 페드노이. 새 친구를 사귈 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc0741ba-0d23-4d84-9d79-ec9e8a8df8ba",
+   "appeal": "게임 이론은 게임 이야기가 아니다. 노벨상 수상자가 직접 설명하는 갈등과 협력의 수학.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc0e1af1-d851-4cc4-baac-b613aee83670",
+   "appeal": "살을 갉아먹는 병이 퍼진 세계. 종말의 공포 속 인간 드라마.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "cc12fad4-f83c-4641-8609-5662dc84dd56",
+   "appeal": "뜨겁고 메마른 브라질 카칭가에서 선인장은 어떻게 살아남을까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc175089-793e-4715-8084-d9b1ab25c270",
+   "appeal": "블랙홀에서는 왜 빛조차 빠져나오지 못할까? 시공간의 휘어짐을 쉽게 설명한다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc26625b-19be-4dd9-9e30-f40c91190f49",
+   "appeal": "나이 들면 왜 병이나 부상에서 회복이 느릴까? 근육 회복의 새 단서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc29aa8d-0348-4c94-9eb4-8742a06dda5e",
+   "appeal": "제임스 힐턴의 소설. 금융가의 투기와 사람들의 운명이 얽힌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc32f04f-930f-4040-a959-31e76627c08a",
+   "appeal": "역사는 AI 시대에 대해 무엇을 말해 줄까? 과거 기술 혁명에서 얻는 시각.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc34c392-7900-4a20-a075-32d9a209b50f",
+   "appeal": "지속 가능한 농업 생산성은 어떻게 재고 높일까? OECD 정책 보고서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc3b52dd-541c-4887-aaa3-17780c3ce9fa",
+   "appeal": "마을 아이들과 어울리기 힘든 아티에노는 뜻밖의 친구를 찾는다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc47c134-4fc2-4fb3-b088-e54448db7778",
+   "appeal": "축구부에 들어간 알도. 좋은 공격수라는 걸 증명할 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc4de744-690e-457d-9672-11c36d948276",
+   "appeal": "정부 회의의 비공개 세션은 어떻게 돌아갈까? 시민이 알아야 할 규칙.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc5bc25d-5339-4df7-ac88-af85feae5088",
+   "appeal": "나이지리아 교육기금이 45개 대학에 혁신 허브를 세운다는 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc6cd3fa-e06a-4133-b5fe-89771b8a2843",
+   "appeal": "엄마가 없는 아침, 아빠가 죽을 끓인다. 괜찮을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc7b9d64-4ea7-478a-b842-fa7e08c56f0b",
+   "appeal": "이런 동물 본 적 있니? 상상력을 자극하는 동물 질문 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc7d5167-abe2-44bf-8b98-3d1f7eed306f",
+   "appeal": "장난감 바구니가 꽉 찼다. 자동차와 인형은 서로 나가라고 다툰다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc8d2432-9b31-4153-8f0e-b2cb42f474c9",
+   "appeal": "백룸에서 가장 흔하고 가장 예측 불가한 존재는 바로 '인간'이다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc8d90d4-ca2e-4471-a36c-ca301f457b5f",
+   "appeal": "교사를 꿈꾸던 킨 윈 큐는 의사가 되었다. 그녀가 걸어온 길.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc9aca98-be1b-4e53-81a6-2958e54eea31",
+   "appeal": "배고픈 사자가 강아지를 잡았는데 너무 말랐다. 살찌울 때까지 기다리기로 하는데…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccb174bd-6eda-4010-a814-81449cd44137",
+   "appeal": "모든 감각이 사라지는 공간. 형식을 비튼 백룸 레벨 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccb45dbf-2a10-4d4f-a436-29f54148d405",
+   "appeal": "준비됐다고 느끼지 않아도 시작할 수 있다. 막막한 일 앞에서 첫걸음 떼는 법.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccb97f1d-bb9f-4a07-9391-0692a5985423",
+   "appeal": "시민 과학자들이 찾은 '노란 공'은 별이 태어나는 곳이었다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccc55554-5555-474b-b266-ec30a0d695e8",
+   "appeal": "SNS를 보다 충동구매를 했다면? 충동 소비를 줄이는 마음 습관.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccc6d62e-abd8-45b7-91f2-9dfafd01d457",
+   "appeal": "형에게 창을 선물 받은 타바니. 그 창을 쓸 용기가 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccc7d10a-b141-428b-a244-06404281f9e6",
+   "appeal": "해충과 병에 맞서 식물이 스스로 싸우게 돕는 법.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cccff321-ad8b-4e97-9c06-494098f9bffb",
+   "appeal": "건기가 오기 전, 매미 지휘자 팡풍이 콘서트를 준비한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccd59b7b-af5b-43ed-b2a2-1ee0f13286de",
+   "appeal": "물약 대회에서 1등을 하려는 페퍼의 천재적(?) 한 수. 마녀 웹툰.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccdc9d18-7be9-4f66-a1c3-7742e68520c7",
+   "appeal": "죽음 이후 신적인 존재를 만나는 이야기. 알껍데기라는 제목이 무엇을 뜻할까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cce5763e-4fcd-4e2d-b8ea-c753d693f946",
+   "appeal": "1850년대 버지니아, 질투에 사로잡힌 안주인이 노예 소녀를 괴롭힌다. 윌라 캐더의 마지막 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "cce7db75-a384-4b65-8b09-e1e776de104c",
+   "appeal": "놀 공간이 좁은 아이가 꿈꾸는 도시. 내가 도시를 설계한다면?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccebe97a-ca82-4a7c-a498-906e0e9435d2",
+   "appeal": "모잠비크 소녀의 할아버지가 아프다. 코로나 시기를 가족이 함께 견디는 법.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccf84423-c946-4a88-9d87-242bc69593ae",
+   "appeal": "아프리카와 남미가 시민이 만든 데이터를 정책에 쓰고 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd0121d9-87dc-4a37-ac93-f45088d38045",
+   "appeal": "습관을 바꾸는 단계는 쉽다. 어려운 건 내가 그 습관이 되는 것이다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd0bbc01-fed2-4b6d-ab6e-7ab07383904a",
+   "appeal": "나이지리아 아이들이 만든 영리한 원숭이 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd0f8686-6dcd-4ede-89ab-86a5ae8eaa06",
+   "appeal": "목마른 개미가 강에 빠지자 비둘기가 구해 준다. 개미는 은혜를 갚을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd15b51b-29ac-4926-b4b1-f0c0f5a10c7d",
+   "appeal": "물고기와 채소를 함께 키우는 아쿠아포닉스. 친환경 농사의 새 방법.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd1fad88-27e8-47ba-ae1c-175f459ddf24",
+   "appeal": "유전자를 바꾼 모기로 말라리아를 잡을 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd2878fc-4eee-4ad3-b66d-687b6a1ae645",
+   "appeal": "세계의 경계를 넘는 사랑. 사후 세계를 배경으로 한 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd307b96-d553-4d7a-baed-a2c64c3b9c43",
+   "appeal": "무엇도 잘하지 못한다고 생각한 누샤가 하늘로 날아오른다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd31363b-6655-4aff-a600-593eaab5ddbb",
+   "appeal": "우주 비행이 심장과 혈관에 어떤 영향을 줄까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd360279-01e7-46b0-a371-5a70d4f2f20c",
+   "appeal": "아이들이 스스로 느끼는 행복을 왜, 어떻게 재야 할까? OECD 보고서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd3c6fa1-ce49-44fc-96c9-ebe8d382b696",
+   "appeal": "레보는 옷이 다 작아졌다. 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd3c9d0a-ac1f-4764-a612-544f609bac22",
+   "appeal": "소행성대 광부들과 지구 사이의 경제 갈등. 폴 앤더슨의 하드 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd41062a-5948-4bef-894d-9858d6bc6e15",
+   "appeal": "해밀턴 경찰위원회가 지휘부 승계를 논의하는 특별 회의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd4b6a0f-1f1a-4b05-828b-3a619f4217a2",
+   "appeal": "노숙인 야영지 판결 항소에 해밀턴 시가 참가한다는 짧은 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd4bb168-44c3-4af6-b085-72c590617e13",
+   "appeal": "삼촌이 시골 아이들을 배에 태워 도시로 데려간다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd4e8195-52a6-425a-9a05-038ac5999e8d",
+   "appeal": "덜 산만하고 덜 반응적으로 살고 싶다면? 하루의 의도를 정하는 간단한 연습.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd5d1a7d-dc16-4b66-b34e-a83803dcb4fa",
+   "appeal": "캐나다 기마경찰이 맡은 추적극. B.M. 바우어의 서부 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "cd6127ce-8603-4e9a-b6ae-a55ba98b9947",
+   "appeal": "단세포 미생물이 산호의 더위 견디기를 돕는다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd62e612-5d61-4316-ad93-4453901af798",
+   "appeal": "털 난 쥐와 컴퓨터 마우스가 만났다! 엉뚱한 두 '쥐' 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  }
+ ]
+}

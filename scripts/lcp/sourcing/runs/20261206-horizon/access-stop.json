@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-06",
+ "status": 429,
+ "listing_page": 2,
+ "basis": "Actual harvest.mjs process returned Listing HTTP 429 after two successful cached listing pages",
+ "retry_attempted": false,
+ "subsequent_processing": "offline cache only",
+ "article_body_downloads": 0,
+ "db_writes": 0
+}

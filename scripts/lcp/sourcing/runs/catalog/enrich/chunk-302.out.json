@@ -1,0 +1,438 @@
+{
+ "items": [
+  {
+   "id": "44c1841f-7454-48e9-b966-a6fad9a30eca",
+   "appeal": "행복한 결혼의 기록이라는 소설에서 부부의 일상을 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "455ccf11-fb4f-4ad5-acd5-dac003a82fc8",
+   "appeal": "모드 노크스가 직접 전한다는 모험의 목소리를 들어보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "457f761e-e9e4-493b-8969-28ce226b5982",
+   "appeal": "미국에서 자유를 요구하며 비판한 사람들의 한 세기를 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "45b93b65-1c6c-4265-bce2-5ac5d6c074af",
+   "appeal": "전시 프랑스에 내려선 비행사의 삶과 사랑을 이야기로 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "46a03e68-d3df-4cd7-b922-56baa087ab68",
+   "appeal": "외국의 개입을 겪던 멕시코의 역사를 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "역사적 분쟁"
+   ]
+  },
+  {
+   "id": "46b43e80-f659-47d0-a48f-216fd1d2d148",
+   "not_a_work": true,
+   "why": "학교·일반 독자용 역사소설 서지 안내"
+  },
+  {
+   "id": "46daab31-4234-41d5-9f5f-f31ee58952ec",
+   "appeal": "결핵과 싸운 의사가 자신의 경험을 직접 돌아본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "472f716a-538e-4850-af09-b15cc7333716",
+   "appeal": "음악가 바그너가 긴 시간에 걸쳐 이루려 한 삶과 작업을 살펴보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "48499857-c12b-42ca-9779-1a284075633e",
+   "appeal": "크리스마스와 보위 칼을 둘러싼 미국 옛이야기를 들어보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "48dd6eba-c8c3-4679-b718-a4562c0792fb",
+   "appeal": "이민자 레빈스키의 성공은 원래의 자신과 어떤 긴장을 만들까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "49d19c43-0562-4cd8-9db0-3d38111adb8c",
+   "appeal": "처칠 곁에서 일한 정치인들의 삶을 함께 살펴보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a6f3bdd-790b-4a32-9940-dbb5c414e241",
+   "appeal": "미래의 별들을 무대로 하는 소설에서 앞날의 상상을 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a7db21f-c078-4649-8c7b-2dbfcdeca108",
+   "appeal": "아서왕과 기사들의 모험을 어린 독자도 따라갈 이야기로 만난다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b0863d2-eb97-43e0-ab3a-d562d83ef093",
+   "appeal": "굴복하지 않는 유럽의 사람들을 이차대전 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "4b447647-893f-436f-b859-ecf3b76adab5",
+   "appeal": "밸리 포지를 떠나는 이야기를 미국 독립혁명의 시간 속에서 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "4ccf3e2e-1140-44b9-bff6-d88694339ace",
+   "appeal": "아이네이스부터 전원시까지 베르길리우스의 목소리를 영어로 만난다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "4d037238-a2d6-4af0-bbb3-e745019e5f93",
+   "appeal": "큰 과제를 앞두고 스프링필드를 떠나는 링컨을 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "4dfd38d1-47ab-4b1e-ac80-c7f224adb6dc",
+   "appeal": "푸와 피글렛, 티거가 나누는 우정과 숲속 일상을 만나보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e96fc05-2ff3-47c3-8b39-902c777bf9c1",
+   "not_a_work": true,
+   "why": "교체용 소설 도서·추천 시리즈 서지 목록"
+  },
+  {
+   "id": "4ec042c5-55ea-408d-9c72-18fc582ba0ca",
+   "appeal": "군종 성직자가 직접 전하는 전시의 신앙과 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "5028b215-49a1-4c81-b130-63fea82cb2da",
+   "appeal": "어린 독자를 위한 플로리다 탐험 이야기로 새 땅을 만나보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "5031743b-d1d0-4695-a3a2-94169fa2f8a0",
+   "appeal": "나이 든 여인이 말한다는 제목의 목소리를 들어보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "5047528d-ccc3-477e-9dc8-5253dbb1614c",
+   "appeal": "이탈리아 경마를 무대로 한 말 가우덴치아의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "5075c62e-f7f7-45f4-a8cd-80a910b9c3b3",
+   "appeal": "여러 도시의 신문을 낸 발행인이 반세기를 직접 돌아본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "50b99b36-57ba-4989-b7b8-61f95f47c4d6",
+   "appeal": "미국 이십세기의 선동적 정치인들은 사람들을 어떻게 움직였을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "52019daf-35c3-4921-8fa0-30c845d3f099",
+   "appeal": "대학 이년생의 해외 경험이라는 제목에서 낯선 여행을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "521eeb9f-a13a-4b15-b2f2-c123d00253f7",
+   "appeal": "스웨덴과 일리노이를 이은 성직자 안드렌의 생애를 만나보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "53436a23-9859-4d4c-a377-981a2f73d403",
+   "appeal": "뉴잉글랜드가 미국의 문명에 남긴 영향을 인물과 문화로 살펴보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "53533384-033b-47eb-8f34-a1dd97433c4c",
+   "appeal": "사상가와 발명가, 음악가의 삶에서 문명의 방향을 되묻는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "5385acf7-95ca-4163-831e-d6042cc60dca",
+   "appeal": "뉴멕시코를 무대로 성직자의 삶과 땅의 변화를 따라가 보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "종교적 주제"
+   ]
+  },
+  {
+   "id": "5455e2b1-2607-4608-8a8a-c6143105b58c",
+   "appeal": "북극 탐험대의 여정에 천 년 전 노르드인의 세계가 겹쳐진다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "54598c04-ff36-47f2-b22f-16c7b5f2f155",
+   "appeal": "존 윌크스 부스를 소설의 인물로 다루는 비밀 법정의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "560b1cd6-5e6f-4785-babd-c48b95ea157d",
+   "appeal": "기억상실과 살인이 얽힌 천사의 비행을 추리로 따라가자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "57189fac-b476-46dc-aac5-5d170d047911",
+   "appeal": "서른 이후의 사랑이라는 제목이 성인의 관계를 되묻는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "57293cf8-fe37-4adf-be48-625848f966df",
+   "appeal": "먼 미래 이천육백여 년의 발명과 사랑을 과학소설로 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "5780732c-b122-46f2-8bcb-44e658aa1fb4",
+   "appeal": "링컨 개인뿐 아니라 가족의 삶을 옹호하는 관점을 살펴보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "580f12b4-3aea-458d-9dab-145240bbc8d6",
+   "appeal": "리처드슨 경감의 세 번째 사건이 어떤 수수께끼를 던질까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "583131f5-b695-4ba1-ad89-7323852cde02",
+   "appeal": "초기 미국의 앙투아네트를 제목으로 한 역사 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "58361328-eda7-465f-9ecd-c7f6e055538e",
+   "appeal": "버마의 코끼리를 이야기와 일화 속에서 만나보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "58e17117-e524-45cc-9bed-393135a96ddc",
+   "appeal": "캘리포니아의 신문 편집자와 그가 살던 도시를 함께 들여다보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "59ff05c3-35ae-4ef8-82c4-03879e7b1eef",
+   "appeal": "오십 년간의 내과·외과 경험을 의사가 직접 돌아본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a06e2cc-e9bd-45ca-8a2a-ade6bb656c98",
+   "appeal": "수비라는 화산을 중심으로 하는 이야기를 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a9e5691-88af-4fe2-85e0-3963e838c5a4",
+   "appeal": "정치인 프랭크 켈로그의 생애를 따라 미국 역사의 한 면을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  }
+ ]
+}

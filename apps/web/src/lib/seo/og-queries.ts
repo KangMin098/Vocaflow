@@ -31,7 +31,7 @@ export const OG_QUERIES = {
   /** 짧은 글 — 화면과 같은 조건(published + copyright_safe). */
   article: {
     table: 'library_articles',
-    select: 'title,author,cefr_level,article_v_level,word_count,feed_label,source',
+    select: 'title,author,cefr_level,article_v_level,readable_from_v,word_count,feed_label,source',
     filter: (id: string) =>
       `id=eq.${encodeURIComponent(id)}&status=eq.published&copyright_safe_in_kr=is.true`,
     sampleFilter: 'status=eq.published&copyright_safe_in_kr=is.true',

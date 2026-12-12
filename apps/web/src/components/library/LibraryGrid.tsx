@@ -17,6 +17,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
 import { bookCover } from '@/lib/library/book-cover'
+import { readableLabel } from '@/lib/library/readable-level'
 import { coverFitFor } from '@/lib/library/cover-fit'
 import { isGeneratedBookCover, resolveBookCoverImageUrl } from '@/lib/library/generated-book-covers'
 import { GradientBookCover } from '@/components/library/shared/GradientBookCover'
@@ -313,14 +314,14 @@ export function LibraryGrid({ books, userVLevel = 0, loadError = false }: Librar
               {activeBook.cefr_band ?? activeBook.cefr_level}
             </span>
           )}
-          {activeBook.book_v_level != null && (
+          {activeBook.readable_from_v != null && (
             // 하드코딩 앰버(#92400E on #FBBF24/15)는 다크에서 1.87:1 이었다(2026-08-09 axe).
             // 면=tint 토큰 · 글자=ink 토큰으로 분리하면 양 테마 모두 AA.
             <span
               className="rounded-[var(--r-sm)] px-2 py-1 font-display text-[10px] font-[700]"
               style={{ background: 'var(--ios-yellow-tint)', color: 'var(--ios-yellow-ink)' }}
             >
-              V{activeBook.book_v_level}
+              {readableLabel(activeBook.readable_from_v)}
             </span>
           )}
           {activeBook.chapter_count != null && <span>{activeBook.chapter_count}장</span>}

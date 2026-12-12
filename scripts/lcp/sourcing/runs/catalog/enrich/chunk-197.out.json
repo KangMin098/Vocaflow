@@ -1,0 +1,621 @@
+{
+ "items": [
+  {
+   "id": "4535f053-9509-4938-b761-018394be855b",
+   "appeal": "법무부가 방송사들의 '담합'을 조사한다는데, 언론 단체는 왜 이것을 언론 압박이라고 부를까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4538d419-855a-4199-b789-b3b1819ea4f9",
+   "appeal": "동지중해에 콜레라가 번지고 있지만, 우리는 이미 끝낼 도구를 가지고 있다는 WHO 관계자의 주장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "453e9d22-8590-4905-82cf-7120f904005d",
+   "appeal": "새끼를 모두 잃은 엄마 원숭이, 다시 아기를 낳았을 때 사냥꾼의 아내와 얽히게 된다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "454167a5-d054-4950-ab14-7ac1008685b3",
+   "appeal": "과거 석유 파동은 에너지 정책을 바꿨다. 전기차와 재생에너지 시대의 2026년 위기는 어디로 갈까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "454551d8-40b8-46be-9b20-6dd3bd20769e",
+   "appeal": "연말 지출 스트레스를 줄이고 돈을 아끼는 전문가의 현실적인 팁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "454782bd-c1f5-4e4d-87db-825adc7df5cd",
+   "appeal": "규제가 더 유연해지면 바이오 혁신이 빨라질까? OECD의 규제·금융 정책 제안.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "454aae46-7345-49bc-a21a-4b448b05d058",
+   "appeal": "형은 일하는데 동생은 놀기만 한다 — 투덜대는 형과 게으른 동생 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "455d432e-b71d-491b-b4c6-568d21a34f8f",
+   "appeal": "캄보디아 바닷가에서 새우 아저씨가 사라졌다 — 기후 변화는 바다에 무슨 일을 하고 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "455e2198-cf06-4821-9c3d-3ad582acfe1b",
+   "appeal": "기후 재정 합의에 '손실과 피해' 기금이 빠지면 가난한 나라는 어떻게 될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "455fe712-25cc-4593-8d84-2bd7213a21bb",
+   "appeal": "얼룩말의 줄무늬와 표범의 점, 서로 다른 무늬가 각자를 지켜 주었다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "4576ed74-27e1-4cde-aa3b-d706917e5546",
+   "appeal": "늘 책을 읽던 라라, 더 이상 배울 수 없게 되었을 때 새로운 방법을 찾아낼 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "458ef5d2-e4d6-4379-835d-efad2949e543",
+   "appeal": "4조 달러에서 5조 달러 경제로 — 인도 2026 예산이 풀어야 할 큰 질문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "459032b9-e640-4d89-bdd3-6b4e0e628583",
+   "appeal": "인스타그램을 오래 쓰면 '나'라는 감각 자체가 바뀔 수 있다는 새 연구.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "45975567-63e2-4dc5-bc5b-36bb8a9837d9",
+   "appeal": "과거를 바꿀 수 있는 시간 여행자, 그런데 바꾼 과거가 계속 엉킨다면? 패러독스 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "45a3d0b7-c9d9-465a-bbf8-ad4713f52e3b",
+   "appeal": "대륙이 부딪히면 산이 솟고 깊은 암석이 위로 올라온다 — 대륙의 탄생과 몰락.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "45a69102-6f89-495b-a551-83c4daafa2f2",
+   "appeal": "사자, 코끼리, 표범 — 빅5를 찾아 떠나는 사파리 여행.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "45af44b2-68e4-46cc-9712-780a48149744",
+   "appeal": "산에 올라 본 적 있니? 아이들이 직접 만든 등산 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "45b12830-776f-42d3-bbca-32b1ff171125",
+   "appeal": "백룸 어딘가에 있는 '집' — 형식 자체가 일그러지는 기묘한 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "45b51f84-f7f9-4b9c-bbf5-587acaef4a9a",
+   "appeal": "사람의 말을 문자 그대로 알아듣는 로봇 우주선 맥과이어, 그 때문에 첩보 임무가 엉뚱하게 꼬인다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "45c14115-10c3-4f17-a2fa-09c7a9aff3e1",
+   "appeal": "사교계를 휘젓는 소란스러운 공작부인 — 오펜하임의 음모와 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "45c3ed28-4c9d-409f-8cb7-af741a3962d0",
+   "appeal": "폭염이 임신 합병증을 늘리고 있다 — 의료인 1천여 명 설문이 울린 경고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "45d5dbc6-3d87-43c7-9f11-d9f232ba3759",
+   "appeal": "인도의 폭염 속 지표 오존이 사망자를 더 늘린다는 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "45d729a9-a4a5-4bc5-859c-64ab15a1f1d8",
+   "appeal": "해파리에서 찾아낸 초록 형광 단백질이 어떻게 생물학을 밝히는 손전등이 되었나 — 노벨상 수상자의 설명.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "45e7b953-7b42-4cc4-bb7e-7769914192e3",
+   "appeal": "용돈을 모아 온 티눅, 엄마의 약초가 팔리지 않자 어떤 선택을 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "45ec1fa6-f5a1-47ed-92df-cb61edc854da",
+   "appeal": "텔레파시를 가진 요원들이 외국 첩자의 손이 닿은 범죄를 쫓는다 — 첩보 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "45f54563-7b95-4986-8f08-82e75b8017ac",
+   "appeal": "아이스크림을 혼자 다 먹으려던 아쿠가 쓴맛을 보게 되는 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "45f9429d-cec1-44b1-bada-35c41c047e83",
+   "appeal": "보츠와나에 새 연구 기금이 생겨 다른 나라와 공동 연구를 할 수 있게 되었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "45fec02c-7747-44c4-ae7c-1d19aea3d591",
+   "appeal": "축구 스타 네이마르가 아프리카를 방문한다면? 상상으로 꾸민 방문기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "46096399-bbc0-4a9c-a8be-ae9eaacd2be0",
+   "appeal": "10대 사이에서 늘고 있는 입에 넣는 니코틴 파우치, 건강에는 어떤 영향을 줄까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.8,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4609bbca-8646-420a-bd70-eacb9943ba8d",
+   "appeal": "블랑시의 할로윈 파티에 초대받았다 — 백룸 세계관의 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "46137b76-2af3-478f-84cb-7b9425729351",
+   "appeal": "사악한 까마귀 카카가 참새 문니의 알을 노린다, 하지만 문니는 훨씬 영리하다 — 펀자브 옛이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "4618db02-132a-4824-aa0f-53fe03056c70",
+   "appeal": "달에 집을 짓는다면 무엇이 가장 중요할까? 결정을 따져 보는 과학 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4627a3a3-374e-4d99-a6f7-a979ec19b854",
+   "appeal": "'우리 대 그들'로 나누는 분열 정치의 다섯 가지 신호와 대응법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4633f0bd-aee1-46fe-8d6b-bf6c7a106462",
+   "appeal": "빠르게 오르는 바다 앞에서 몰디브의 맹그로브 숲이 '익사'하고 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "463b061a-f756-49a8-98f4-3670cba70dcb",
+   "appeal": "직업 만족도가 일의 위험도와 어떻게 연결되는지를 새로운 방식으로 잰 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "463e4e77-7281-4b2d-9ac3-e23bba2b3b54",
+   "appeal": "강한 말은 넘쳤지만 행동은 없었다 — 도하 정상회의로 본 이슬람협력기구의 한계.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "463f40a6-219a-45d6-afaa-ca63c6d7ac3f",
+   "appeal": "네팔에서 산사태가 언제 날지 AI가 미리 알려 준다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "46486b38-6e2f-4959-8559-bfb87d6a24c9",
+   "appeal": "투명하게 태어난 로리 도리, 아무도 그녀가 있다는 걸 믿지 않는다 — 어떻게 보여줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "4649a1ed-1560-4c4e-b844-edb09b587ab4",
+   "appeal": "떠다니는 함대 — 종말 뒤 바다 위 문명에 대한 인류학적 기록.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "464d7889-3d02-4f8b-87d7-9439d9444479",
+   "appeal": "케냐 투르카나의 돌기둥 19개는 어떻게 거기 서게 되었을까? 옛 전설이 들려주는 답.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "46568db5-90f1-42a3-98f7-ab6d03e6ca29",
+   "appeal": "AI 열풍을 이유로 저작권을 다시 써서는 안 된다는 EFF의 법원 의견서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4662195f-5f1a-43ec-ab76-8815db9fd0ab",
+   "appeal": "AI 유방암 진단은 정확해지지만, 가난한 여성은 그 혜택에서 밀려날 수 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "466c5e83-ffef-4f3e-8e59-40a7ddb5285a",
+   "appeal": "까마귀는 왜 까맣게 되었을까? 까마귀와 하이에나의 우정이 깨진 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "466fb083-25c9-407e-93b7-c4740c4b222b",
+   "appeal": "이끼가 땅을 만든다? 이탄지를 되살려 지구를 지키는 법.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "46736a5c-df8d-4be5-9d55-e50fc28d840a",
+   "appeal": "더 많은 정보와 완벽한 방법이 아니라, 모든 것을 바꾸는 단 하나는 무엇일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "468ec4c1-bbc9-4f0c-9e3d-2b377a91454c",
+   "appeal": "플라잉 U 목장의 카우보이 칩, 동부에서 온 여의사에게 반하면서 목장 생활이 흔들린다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "46907e6c-5a43-4948-a3af-ee0e1e37cbf3",
+   "appeal": "혜성 파편이 공중에서 터지는 '우주 공중 폭발'이 생각보다 자주 일어났을 수 있다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4697fa0f-b22f-46bd-9b47-a63f4985549f",
+   "appeal": "이 세상 어딘가에 나와 똑같은 누군가가 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "46b42a1c-078a-4b56-a2e5-372ca54097a6",
+   "appeal": "밀랍 인형관에서 밤을 보낸 사람들이 차례로 사라진다 — 에설 리나 화이트의 서스펜스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "46c18a88-67d3-4143-96a3-f63db2a1d69c",
+   "appeal": "남아프리카 마지막 야생지 근처에 다시 석탄 광산이 들어오려 하자 마을 주민들이 맞선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "46c4dc46-c119-4f19-9bb2-b89983f96622",
+   "appeal": "사무실 조명이 눈만이 아니라 건강 전체에 영향을 준다 — 점심 산책이 해법?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "46c53dd6-9418-4e10-98bb-28c533fe981c",
+   "appeal": "가장 부유한 과부를 둘러싼 음모 — 1930년대 펄프 범죄 중편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "46cdc433-7522-40c4-a528-d590224ab7a4",
+   "appeal": "영광을 위하여 — 죽은 뒤에도 끝나지 않는 싸움을 그린 모험 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "46ce1e38-80be-4fd8-9073-35bb7e6f6dc2",
+   "appeal": "귀가 먹먹해지는 메니에르병과 편두통, 이 '형제' 질환은 서로 어떻게 영향을 줄까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "46cf5cf5-edba-4397-9542-5d1e30cc2787",
+   "appeal": "1912년 작가가 상상한 2112년의 세계는 어떤 모습이었을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "46d170fb-236b-44ad-972e-70e573fc4be8",
+   "appeal": "라일라처럼 멋진 세발자전거가 갖고 싶은 차쿠, 어떻게 구할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "46d31a0f-ab23-48da-a02a-cf682f034de4",
+   "appeal": "뇌세포가 주고받는 전기 신호를 엿듣는 법 — 전기생리학의 세계.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "46f144c3-678e-492c-aed6-cbe0f39c31b0",
+   "appeal": "비유가 뒤엉킨 자연의 기록 — 원더러스 라이브러리의 짧은 환상 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "46fa779f-db98-432d-b263-283291150363",
+   "appeal": "초가공식품이 위험한 이유는 영양 성분이 아니라 만드는 방식에 있을지 모른다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4700c9cd-6db1-43fe-8214-db7c9b7246c5",
+   "appeal": "해밀턴 시의원 후보 등록 마감일, 시청에서 전하는 짧은 현장 메모.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  }
+ ]
+}

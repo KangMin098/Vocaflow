@@ -114,3 +114,19 @@ describe('앞뒤 권 — 실제 교재의 뒤표지', () => {
     expect(next!.step).toBe(5)
   })
 })
+
+describe('새 대상 표기(브랜드 포트폴리오) — 권마다 제 매대가 서지 않는다', () => {
+  it('「실제 · 선행」 표기는 실제 수준의 하한으로 매대를 고른다', () => {
+    expect(stageOf('7세~초1 · 선행 6세')).toBe('elementary')
+    expect(stageOf('초4~5 · 선행 초1~2')).toBe('elementary')
+    expect(stageOf('초6~중1 · 선행 초3~4')).toBe('elementary')
+    expect(stageOf('중2~3 · 선행 초5~6')).toBe('middle')
+    expect(stageOf('고1 · 선행 초6~중1')).toBe('high')
+    expect(stageOf('고3 상위 · 선행 고1')).toBe('high')
+  })
+
+  it('형식이 아닌 문자열은 여전히 모른다', () => {
+    expect(stageOf('초등 중간')).toBeNull()
+    expect(stageOf('대학생 · 선행 고1')).toBeNull()
+  })
+})

@@ -331,7 +331,7 @@ const A: Blueprint[] = [
         segment: p.segment ?? 'general',
         cefr: p.cefr_levels ?? ['A2', 'B1'],
         population: { kind: 'list', tags: p.tags ?? ['ngsl_1.2'], mode: 'any' },
-        filters: { freq_bands: ['top1k', 'top2k'] },
+        filters: { freq_bands: ['top1k', 'top2k'], v_level_min: (p.v_level_min ?? null) as never, v_level_max: (p.v_level_max ?? null) as never },
         objective: { kind: 'count', n: p.count ?? 2000 },
         group_by: 'freq_band',
         group_order: 'alpha',
@@ -578,7 +578,8 @@ const B: Blueprint[] = [
         segment: p.segment ?? 'general',
         cefr: p.cefr_levels ?? ['B1', 'B2', 'C1'],
         population: { kind: 'roots', root_ids: p.root_ids },
-        filters: { v_level_min: 3 as never, v_level_max: 11 as never },
+        // 칸은 기본 V3~V11 — 구간 프리셋(band-presets.ts)이 넘기면 그 범위를 따른다.
+        filters: { v_level_min: (p.v_level_min ?? 3) as never, v_level_max: (p.v_level_max ?? 11) as never },
         objective: { kind: 'count', n: p.count ?? 1500 },
         group_by: 'root',
         group_order: 'size_desc',
@@ -711,7 +712,8 @@ const B: Blueprint[] = [
         //   **읽는 사람에게는 이미 넘은 벽이 아직 못 넘은 벽으로 보였다.** 실측 2026-08-31:
         //   28,067/28,775 = **97.5% 채워져 있고 아래 `order_within` 이 실제로 그것을 쓴다.**
         //   (나머지 708행은 백필 뒤에 새로 들어온 것이라 순위가 없다 — 정렬에서 뒤로 간다.)
-        filters: { v_level_min: 3 as never, v_level_max: 11 as never },
+        // 칸은 기본 V3~V11 — 구간 프리셋(band-presets.ts)이 넘기면 그 범위를 따른다.
+        filters: { v_level_min: (p.v_level_min ?? 3) as never, v_level_max: (p.v_level_max ?? 11) as never },
         objective: { kind: 'count', n: p.count ?? 500 },
         group_by: 'topic',
         group_order: 'size_desc',
@@ -961,7 +963,7 @@ const B: Blueprint[] = [
         segment: p.segment ?? 'elementary',
         cefr: p.cefr_levels ?? ['A1', 'A2'],
         population: { kind: 'dictionary' },
-        filters: { require_fields: ['rhyme_key'], freq_bands: ['top1k', 'top2k'] },
+        filters: { require_fields: ['rhyme_key'], freq_bands: ['top1k', 'top2k'], v_level_min: (p.v_level_min ?? null) as never, v_level_max: (p.v_level_max ?? null) as never },
         objective: { kind: 'count', n: p.count ?? 300 },
         group_by: 'rhyme',
         group_order: 'size_desc',
@@ -1136,7 +1138,7 @@ const D: Blueprint[] = [
         segment: p.segment ?? 'general',
         cefr: p.cefr_levels ?? ['A2', 'B1'],
         population: { kind: 'list', tags: p.tags ?? ['ngsl_1.2'], mode: 'any' },
-        filters: { freq_bands: ['top1k', 'top2k'] },
+        filters: { freq_bands: ['top1k', 'top2k'], v_level_min: (p.v_level_min ?? null) as never, v_level_max: (p.v_level_max ?? null) as never },
         objective: { kind: 'count', n: days * perDay },
         group_by: 'day',
         group_order: 'source_order',

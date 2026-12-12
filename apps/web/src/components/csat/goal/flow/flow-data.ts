@@ -4,7 +4,7 @@ import type { GoalReachView } from '../../../../lib/csat/map/v5/compose'
 import type { GoalView } from '../../../../lib/csat/map/v5/load'
 import type { BankView } from '../../../../lib/csat/map/v5/bank-server'
 import { parseCell, taskOf, type CellId } from '../../../../lib/csat/map/v5/definition'
-import { goalEvidenceOf, type EvidenceSheet } from '../../../../lib/csat/map/v5/goal-evidence'
+import { cellBookOf, goalEvidenceOf, type EvidenceSheet } from '../../../../lib/csat/map/v5/goal-evidence'
 import { shortBookLabel } from '../scene/scene-data'
 import type { FlowData, FlowPoint } from './types'
 
@@ -12,8 +12,8 @@ import type { FlowData, FlowPoint } from './types'
 export function goalFlowDataOf(view: GoalReachView, goal: GoalView | null, bank: BankView | null, sheets: EvidenceSheet[]): FlowData | null {
   if (view.stage !== 'ready') return null
   const base = goalEvidenceOf(view, goal, bank, sheets)
-  const required = base.required as CellId[]
-  const firstId = base.priority?.cell ?? null
+  const required = base.road.cells
+  const firstId = base.road.firstCell
   const first = firstId ? required.indexOf(firstId) : -1
   if (!required.length || first < 0) return null
   const index = new Map(required.map((id, i) => [id, i]))
@@ -32,15 +32,14 @@ export function goalFlowDataOf(view: GoalReachView, goal: GoalView | null, bank:
     })
   })
   if (!points.length) return null
-  const m = goalEvidenceOf(view, goal, bank, sheets, firstId)
-  const lessons = m.book && m.lesson && m.targetCell === firstId ? bank?.lessons[m.book.id] ?? [] : []
+  const cb = cellBookOf(view, bank, firstId!)
   return {
     score: view.current.score, grade: view.current.grade, targetGrade: goal?.targetGrade ?? null,
     sheets: used.map((_, i) => `${i + 1}회`),
-    cells: required.map((id) => ({ id, name: taskOf(parseCell(id)!.task).name, stable: base.stable.includes(id) })),
+    cells: required.map((id) => ({ id, name: `${taskOf(parseCell(id)!.task).name} · 난도 ${parseCell(id)!.level}`, stable: base.stable.includes(id) })),
     points, first,
-    book: m.book && m.lesson && lessons.length
-      ? { label: shortBookLabel(m.book.title), lessons: lessons.map((x) => ({ unitNo: x.unitNo, lessonNo: x.lessonNo, today: x.lessonId === m.lesson!.lessonId })) }
+    book: cb.book && cb.lessons.length
+      ? { label: shortBookLabel(cb.book.title), lessons: cb.lessons.map((x) => ({ unitNo: x.unitNo, lessonNo: x.lessonNo, today: x.lessonId === cb.lesson?.lessonId })) }
       : null,
   }
 }

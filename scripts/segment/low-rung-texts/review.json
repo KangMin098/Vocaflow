@@ -1,0 +1,43 @@
+{
+ "reviewed": "2026-12-05",
+ "reviewer": "independent AI reviewer (ai_review, not producer)",
+ "criteria": "segment-design.inbox.md item 3: grammar, naturalness, young-child suitability, one scene, no moral/explanatory tone",
+ "idx_note": "idx = 1-based position in texts.json texts[]",
+ "global_issues": [
+  "'can not' is used in several texts; standard is 'cannot' or (early readers) 'can't'. Simple replace.",
+  "No moral lines or explanatory tone in any text. All topics age-appropriate."
+ ],
+ "counts": {"pass": 13, "fix": 17, "reject": 0},
+ "reviews": [
+  {"idx":1,"title":"The Red Ball","rung":0,"verdict":"pass","issues":["'I let the ball go' slightly flat but correct."],"fix":null},
+  {"idx":2,"title":"Bath Time","rung":0,"verdict":"pass","issues":[],"fix":null},
+  {"idx":3,"title":"The Little Cat","rung":0,"verdict":"pass","issues":[],"fix":null},
+  {"idx":4,"title":"Rain Day","rung":0,"verdict":"pass","issues":["Title more natural as 'A Rainy Day' (optional)."],"fix":null},
+  {"idx":5,"title":"My Big Box","rung":0,"verdict":"pass","issues":[],"fix":null},
+  {"idx":6,"title":"Cake for Mom","rung":0,"verdict":"fix","issues":["'The cake gets big in the hot box' is an odd circumlocution for an oven."],"fix":"-> 'The cake goes in the oven.' (if oven is above rung: 'Dad puts the cake in to bake.')"},
+  {"idx":7,"title":"At the Farm","rung":0,"verdict":"pass","issues":[],"fix":null},
+  {"idx":8,"title":"Night Night","rung":0,"verdict":"pass","issues":[],"fix":null},
+  {"idx":9,"title":"Two Birds","rung":0,"verdict":"pass","issues":[],"fix":null},
+  {"idx":10,"title":"Snow","rung":0,"verdict":"fix","issues":["'It is snow.' is ungrammatical.","'snow man' should be 'snowman'."],"fix":"'It is snow.' -> 'It is snowing.' ; 'snow man' -> 'snowman'"},
+  {"idx":11,"title":"The Lost Shoe","rung":1,"verdict":"fix","issues":["'can not' spelling."],"fix":"'I can not find' -> 'I can't find'"},
+  {"idx":12,"title":"A House of Boxes","rung":1,"verdict":"pass","issues":[],"fix":null},
+  {"idx":13,"title":"A Picnic in the Park","rung":1,"verdict":"pass","issues":["'There is bread, eggs, apples, and milk' acceptable colloquially."],"fix":null},
+  {"idx":14,"title":"The Dog Next Door","rung":1,"verdict":"pass","issues":["'two times' fine ('twice' more native)."],"fix":null},
+  {"idx":15,"title":"Hide and Seek","rung":1,"verdict":"pass","issues":[],"fix":null},
+  {"idx":16,"title":"Washing the Car","rung":1,"verdict":"fix","issues":["'can not' spelling.","'turns the water on me' / 'take the water and turn it on him' - a hose is implied but never named; confusing."],"fix":"'Dad gets the water' -> 'Dad gets the hose'; 'turns the water on me' -> 'turns the hose on me'; 'I take the water' -> 'I take the hose'; 'can not' -> 'can't' (re-measure coverage for hose)"},
+  {"idx":17,"title":"The Fish Tank","rung":1,"verdict":"pass","issues":["Closing 'Good.' abrupt but natural child voice."],"fix":null},
+  {"idx":18,"title":"Ten Seeds","rung":1,"verdict":"fix","issues":["'I put the ground back on top' unnatural."],"fix":"-> 'Then I cover it up.'"},
+  {"idx":19,"title":"The Paper Bird","rung":1,"verdict":"fix","issues":["'can not' spelling."],"fix":"'we can not get it down' -> 'we can't get it down'"},
+  {"idx":20,"title":"Bedtime for Bear","rung":1,"verdict":"fix","issues":["'can not' spelling."],"fix":"'I can not find him' -> 'I can't find him'"},
+  {"idx":21,"title":"The First Day of Swimming","rung":2,"verdict":"pass","issues":[],"fix":null},
+  {"idx":22,"title":"The Nest in Our Tree","rung":2,"verdict":"fix","issues":["Breaks one-scene rule: last paragraph jumps days ahead to hatching."],"fix":"Delete last paragraph ('Every morning, I look...very busy.'), optionally end with 'From my window, I can see her. She sits on her eggs.'"},
+  {"idx":23,"title":"The Birthday Party","rung":2,"verdict":"fix","issues":["'a lot of sweet white on top' unnatural."],"fix":"-> 'a lot of white cream on top'"},
+  {"idx":24,"title":"Feeding the Ducks","rung":2,"verdict":"fix","issues":["'can not' spelling.","'swim fast to us' slightly awkward."],"fix":"'can not get' -> 'can't get'; 'start to swim fast to us' -> 'swim to us fast'"},
+  {"idx":25,"title":"A House in the Living Room","rung":2,"verdict":"fix","issues":["'can not' spelling.","'a big cover from Mom's bed' - natives say sheet/blanket."],"fix":"'can not go' -> 'can't go'; 'cover' -> 'sheet' (both occurrences)"},
+  {"idx":26,"title":"The Bike Ride","rung":2,"verdict":"fix","issues":["'can not' spelling.","'hold on hard' -> 'hold on tight'."],"fix":"'I can not ride' -> 'I can't ride'; 'hold on hard' -> 'hold on tight'"},
+  {"idx":27,"title":"The New Kitten","rung":2,"verdict":"pass","issues":["Mom's instruction is in-scene dialogue, not a moral."],"fix":null},
+  {"idx":28,"title":"Leaves in the Garden","rung":2,"verdict":"fix","issues":["'the leaves get to be a big hill' awkward.","'one more big load' adult register."],"fix":"-> 'Slowly, the leaves make a big hill.' ; -> 'Dad puts a lot more on top.'"},
+  {"idx":29,"title":"The Lost Glove","rung":2,"verdict":"fix","issues":["'Not mine, too.' ungrammatical in negative."],"fix":"-> 'Not mine, either.'"},
+  {"idx":30,"title":"The Horses","rung":2,"verdict":"fix","issues":["'farm house' -> 'farmhouse' (minor)."],"fix":"'farm house' -> 'farmhouse'"}
+ ]
+}

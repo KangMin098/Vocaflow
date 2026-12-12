@@ -1,0 +1,456 @@
+{
+  "reviewer": "independent (did not author; re-review of revised texts)",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T12:59:20.334Z",
+  "chunk": "act7-v4",
+  "reviews": [
+    {
+      "article_id": "f5c35b97-0bb9-4e7f-81cf-86c9b43f6a98",
+      "content_hash": "c266fc1767af3841bd361cd05c340510b8047d0ab49f2efce0e22749598ae26b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "f5c35b97-0bb9-4e7f-81cf-86c9b43f6a98",
+      "content_hash": "c266fc1767af3841bd361cd05c340510b8047d0ab49f2efce0e22749598ae26b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "4a2cf873-e0e3-4810-a5df-f0ee270d4892",
+      "content_hash": "05f9aa67ad133985f17066f4f126a9ebc546cc9a38dabdf1381e2cdfe36ab44f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "4a2cf873-e0e3-4810-a5df-f0ee270d4892",
+      "content_hash": "05f9aa67ad133985f17066f4f126a9ebc546cc9a38dabdf1381e2cdfe36ab44f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "f89d906e-8b91-463a-b01d-720f82199a42",
+      "content_hash": "9ee28e1a25e6510dfc4ed6656663520c24a2a0cc6c0238c761cdf93c2146bc6a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "f89d906e-8b91-463a-b01d-720f82199a42",
+      "content_hash": "9ee28e1a25e6510dfc4ed6656663520c24a2a0cc6c0238c761cdf93c2146bc6a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "12076509-5811-4944-9655-25dbc30e70ce",
+      "content_hash": "c2ebe734b1c6de3b68a471dc3de93ee46a9e96b7856166bd3966d8256ee06e4d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok: newborn puppies with closed eyes fit a dog lost two weeks ago"
+    },
+    {
+      "article_id": "12076509-5811-4944-9655-25dbc30e70ce",
+      "content_hash": "c2ebe734b1c6de3b68a471dc3de93ee46a9e96b7856166bd3966d8256ee06e4d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "af25aa78-43e1-4502-8554-3b933f470bb4",
+      "content_hash": "b8c30ec29be73f403c51ee60d723565542ddb89c281362e9f76822876d66bc72",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "af25aa78-43e1-4502-8554-3b933f470bb4",
+      "content_hash": "b8c30ec29be73f403c51ee60d723565542ddb89c281362e9f76822876d66bc72",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "cbfac67d-0ec3-4eb1-8802-22d1ffac20d0",
+      "content_hash": "e9b5ae9137fb0bb87257f2389aa19b9720cd81600a1527fd29966c146cd7834d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "cbfac67d-0ec3-4eb1-8802-22d1ffac20d0",
+      "content_hash": "e9b5ae9137fb0bb87257f2389aa19b9720cd81600a1527fd29966c146cd7834d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · (경고) FAIL: the tag reads PEPPER, a leftover of the old dog name. The collar is made 'For Toast' and the dog is Toast everywhere else. · 수정 제안 1건"
+    },
+    {
+      "article_id": "9632ba7b-8524-43b0-a996-07f6240f0a9f",
+      "content_hash": "32b1b8831f13be1f91c77aff216e443da9410b06c1415130f4a5a65cc9dd44fd",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok: a gray mouse looks white under flour; humane release"
+    },
+    {
+      "article_id": "9632ba7b-8524-43b0-a996-07f6240f0a9f",
+      "content_hash": "32b1b8831f13be1f91c77aff216e443da9410b06c1415130f4a5a65cc9dd44fd",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "6ce6d10a-eaf4-40ca-a491-59f77785cda7",
+      "content_hash": "1536adf622712cc15829ce699bd85d5e02ed9e3c95770fe7faea9e7123e44379",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "6ce6d10a-eaf4-40ca-a491-59f77785cda7",
+      "content_hash": "1536adf622712cc15829ce699bd85d5e02ed9e3c95770fe7faea9e7123e44379",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) — WARN: a child staying up until two in the morning is a mild age-band note; fine for a story."
+    },
+    {
+      "article_id": "e1fbfbb4-bf5e-4c1f-a38f-a477992398b5",
+      "content_hash": "313029eb3c68ca8aa7f0df8583d0d0b9e12e4efe91dce7c72cf000f20a713056",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "e1fbfbb4-bf5e-4c1f-a38f-a477992398b5",
+      "content_hash": "313029eb3c68ca8aa7f0df8583d0d0b9e12e4efe91dce7c72cf000f20a713056",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "65d6d200-aceb-4630-bb59-fb169964ecb7",
+      "content_hash": "7bf2136cfbf09fad42c01aac2ccda8bb4741f2b9e1641885debb5fadb82f6e82",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "65d6d200-aceb-4630-bb59-fb169964ecb7",
+      "content_hash": "7bf2136cfbf09fad42c01aac2ccda8bb4741f2b9e1641885debb5fadb82f6e82",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "216b4f60-65e2-44a9-9aad-7eb0736652a9",
+      "content_hash": "45dbc295689a894c2c9e3c775290d129f4616fdb380ff4ca231e6bc612302614",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok: goats do climb roofs"
+    },
+    {
+      "article_id": "216b4f60-65e2-44a9-9aad-7eb0736652a9",
+      "content_hash": "45dbc295689a894c2c9e3c775290d129f4616fdb380ff4ca231e6bc612302614",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "b4a756c3-35f3-4faa-a339-f7fb50e6b85a",
+      "content_hash": "61084a42d5d69e4eaaf07969a1976b7b47d009f7924f61b9eb54a4509ce24930",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "b4a756c3-35f3-4faa-a339-f7fb50e6b85a",
+      "content_hash": "61084a42d5d69e4eaaf07969a1976b7b47d009f7924f61b9eb54a4509ce24930",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "4c22b477-06d9-43ea-a1eb-3c78423f4b34",
+      "content_hash": "870ed9b413450d310bb3271afc7ac8a556ef2e65358337cf5a18bf8e154abc34",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok: sheep follow a shaken feed bucket"
+    },
+    {
+      "article_id": "4c22b477-06d9-43ea-a1eb-3c78423f4b34",
+      "content_hash": "870ed9b413450d310bb3271afc7ac8a556ef2e65358337cf5a18bf8e154abc34",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "24384ffa-d3a3-4472-8aea-462e5c0b9ebb",
+      "content_hash": "fb584155ce9b210ecc41bbfc0099b4275d17181dd1de5430c2728b2a0d7020b9",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "24384ffa-d3a3-4472-8aea-462e5c0b9ebb",
+      "content_hash": "fb584155ce9b210ecc41bbfc0099b4275d17181dd1de5430c2728b2a0d7020b9",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) — WARN: an adult climbing a ladder onto a roof during lightning; acceptable in story (child is told not to climb) but worth noting."
+    },
+    {
+      "article_id": "0e07a77c-80c7-4e88-8845-2ace49f95d06",
+      "content_hash": "3238c230579f716cd329b23d4a8b8ed88d5dea3937327afc01649e11199f0bb2",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok: cheese is now sheep cheese; brown and white eggs are the same inside"
+    },
+    {
+      "article_id": "0e07a77c-80c7-4e88-8845-2ace49f95d06",
+      "content_hash": "3238c230579f716cd329b23d4a8b8ed88d5dea3937327afc01649e11199f0bb2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "de8f5450-6b4d-41f0-8681-125413e71fc3",
+      "content_hash": "9629d62d25afb80315c103ad4914cd583acddc068707227cb7dcfdc468de1e5b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok: wool caught in thorns is a real hazard"
+    },
+    {
+      "article_id": "de8f5450-6b4d-41f0-8681-125413e71fc3",
+      "content_hash": "9629d62d25afb80315c103ad4914cd583acddc068707227cb7dcfdc468de1e5b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "1181b6e5-fdf4-41fa-b870-ed614284da62",
+      "content_hash": "ed895d147516bfc10d8f69fb139b7c09a44d228beadfa0612770d2d880b29971",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok: goats generally avoid water"
+    },
+    {
+      "article_id": "1181b6e5-fdf4-41fa-b870-ed614284da62",
+      "content_hash": "ed895d147516bfc10d8f69fb139b7c09a44d228beadfa0612770d2d880b29971",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "65d11684-4045-498b-be4b-21aa2046b81d",
+      "content_hash": "7414b0f814f2a9672ee8ae951b28c30535b46987fba3cd39206a130717d7addf",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "65d11684-4045-498b-be4b-21aa2046b81d",
+      "content_hash": "7414b0f814f2a9672ee8ae951b28c30535b46987fba3cd39206a130717d7addf",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "c6c775b2-f50a-408c-a707-8958c1315856",
+      "content_hash": "2382a1ec753ee0171e7123186cd6611b06710d5c15ed71506eca6db5dec6a8f8",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "c6c775b2-f50a-408c-a707-8958c1315856",
+      "content_hash": "2382a1ec753ee0171e7123186cd6611b06710d5c15ed71506eca6db5dec6a8f8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": ": 'very reliable like that' is in-character humour, not a moral line"
+    },
+    {
+      "article_id": "ca03aabe-2d54-4f3d-87c1-078df442c610",
+      "content_hash": "75d12447271d5b8b93b5e0ffd54057140af7eb9eaefdc28445b03c8024d9a02f",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "ca03aabe-2d54-4f3d-87c1-078df442c610",
+      "content_hash": "75d12447271d5b8b93b5e0ffd54057140af7eb9eaefdc28445b03c8024d9a02f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "re-checked after fix: she puts on coat and boots; two small bottles of hot chocolate carried in coat pockets; sequence consistent."
+    },
+    {
+      "article_id": "c070b34e-e267-4d48-8075-339cbf4b09c8",
+      "content_hash": "05fd30fcb776143d623d03b6e851638f7ee26d6fad428748dcc2229115509264",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "c070b34e-e267-4d48-8075-339cbf4b09c8",
+      "content_hash": "05fd30fcb776143d623d03b6e851638f7ee26d6fad428748dcc2229115509264",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "9131fe90-b972-4039-9cef-40a1baad4647",
+      "content_hash": "5b716e7e2bdf4662a6e375d8d0e06237bf855872868f9af8cc0d69bf893df949",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "9131fe90-b972-4039-9cef-40a1baad4647",
+      "content_hash": "5b716e7e2bdf4662a6e375d8d0e06237bf855872868f9af8cc0d69bf893df949",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "e4ed8a72-e04f-469d-8018-e5c207272e1c",
+      "content_hash": "94eeeeb5cde16b96dbde043c562dc4a0a120f893da66bb61a07b2c0b8a947ff2",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "e4ed8a72-e04f-469d-8018-e5c207272e1c",
+      "content_hash": "94eeeeb5cde16b96dbde043c562dc4a0a120f893da66bb61a07b2c0b8a947ff2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "39c99daa-15ab-4db6-ac7e-40823296e38b",
+      "content_hash": "cc3528ead7bc5ba6706f5dd5e22401faf205861de92931f4eb198857b06f8a49",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "39c99daa-15ab-4db6-ac7e-40823296e38b",
+      "content_hash": "cc3528ead7bc5ba6706f5dd5e22401faf205861de92931f4eb198857b06f8a49",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "cb979ee0-edf5-4088-9d43-e37c25c949c5",
+      "content_hash": "fecb6b9d33ea21add1b10fbc90517918940d675ecad32dd531a386e24939ea6b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok: raccoons climb, have hand-like paws and take fruit"
+    },
+    {
+      "article_id": "cb979ee0-edf5-4088-9d43-e37c25c949c5",
+      "content_hash": "fecb6b9d33ea21add1b10fbc90517918940d675ecad32dd531a386e24939ea6b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "aa5ebd64-eb55-4d19-8283-e8b259229ac0",
+      "content_hash": "146df696bb097ee615db675550a321f4630c30d211036e5b1f2b7332a6e30b5f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "aa5ebd64-eb55-4d19-8283-e8b259229ac0",
+      "content_hash": "146df696bb097ee615db675550a321f4630c30d211036e5b1f2b7332a6e30b5f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "7c5bc0b7-c4e9-4a77-a8e0-9defdd0034b0",
+      "content_hash": "50246df600dce41385b55e43abb2918dc14208e68ded82885a729aab05bf86c3",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "7c5bc0b7-c4e9-4a77-a8e0-9defdd0034b0",
+      "content_hash": "50246df600dce41385b55e43abb2918dc14208e68ded82885a729aab05bf86c3",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) minor: Sunny's father 'reached out from the boat with the old cup' and then 'put his hand in the water'; the cup goes nowhere · (경고) FAIL: Ray says to Sunny 'Your father's knot held', but in ep4 the knots were tied by Ray's father · 수정 제안 2건"
+    },
+    {
+      "article_id": "35313d67-ac7f-4c0b-9d8d-bf330143586b",
+      "content_hash": "02327da5eb72ad172c3b30f204e1387cb7c27831229ad9b0bd72030abc9c2b33",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "35313d67-ac7f-4c0b-9d8d-bf330143586b",
+      "content_hash": "02327da5eb72ad172c3b30f204e1387cb7c27831229ad9b0bd72030abc9c2b33",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "619b624b-eedd-4570-8ba8-5f2096883511",
+      "content_hash": "da55e7f6badb94e6636cca603da7f51bee68ec329bc8ef573d5562d7c99de0f0",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok: leaves turn gold in October"
+    },
+    {
+      "article_id": "619b624b-eedd-4570-8ba8-5f2096883511",
+      "content_hash": "da55e7f6badb94e6636cca603da7f51bee68ec329bc8ef573d5562d7c99de0f0",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "aa4dd8e4-349e-4ec8-9918-2efef983df1f",
+      "content_hash": "4e11bf05dc39560888e84126ee185e91d0b6bd58ed0ce44416e49d522bf0447a",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "aa4dd8e4-349e-4ec8-9918-2efef983df1f",
+      "content_hash": "4e11bf05dc39560888e84126ee185e91d0b6bd58ed0ce44416e49d522bf0447a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "re-checked after fix: five cups for five people."
+    },
+    {
+      "article_id": "2fca16db-713d-47d3-929e-5159a1715568",
+      "content_hash": "a5a32d585f5de2f35739c22e47054da398d9cdeb101ac393fe51e57edd64319e",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "2fca16db-713d-47d3-929e-5159a1715568",
+      "content_hash": "a5a32d585f5de2f35739c22e47054da398d9cdeb101ac393fe51e57edd64319e",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "re-checked after fix: 'had ever had'."
+    },
+    {
+      "article_id": "d9177ae7-7121-45a4-8896-d96e5b99668c",
+      "content_hash": "b1a44a21e83fc695af48d2c0ce464321388e2e8e06e5fa20eb11e8f148deb0d3",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "d9177ae7-7121-45a4-8896-d96e5b99668c",
+      "content_hash": "b1a44a21e83fc695af48d2c0ce464321388e2e8e06e5fa20eb11e8f148deb0d3",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-12-06",
+  "observations": [
+    {
+      "source": "ucl_press",
+      "url": "https://uclpress.co.uk/robots.txt",
+      "status": 403,
+      "content_type": "text/html",
+      "location": null,
+      "access_block": true,
+      "action": "no_more_requests_to_this_source",
+      "text": null
+    },
+    {
+      "source": "springeropen",
+      "url": "https://www.springeropen.com/robots.txt",
+      "status": 404,
+      "content_type": "text/html",
+      "location": null,
+      "access_block": false,
+      "action": "no_more_requests_to_this_source",
+      "text": null
+    },
+    {
+      "source": "open_book_publishers",
+      "url": "https://www.openbookpublishers.com/robots.txt",
+      "status": 429,
+      "content_type": "text/plain; charset=utf-8",
+      "location": null,
+      "access_block": true,
+      "action": "no_more_requests_to_this_source",
+      "text": null
+    },
+    {
+      "source": "ubiquity_press",
+      "url": "https://www.ubiquitypress.com/robots.txt",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "location": null,
+      "access_block": false,
+      "action": "robots_recorded_no_book_requests",
+      "text": "# Amzn-SearchBot\nUser-agent: Amzn-SearchBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Amzn-User\nUser-agent: Amzn-User\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Applebot\nUser-agent: Applebot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# archive.org_bot\nUser-agent: archive.org_bot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Baiduspider\nUser-agent: Baiduspider\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Bingbot\nUser-agent: Bingbot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# ChatGPT-User\nUser-agent: ChatGPT-User\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Claude-SearchBot\nUser-agent: Claude-SearchBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Claude-User\nUser-agent: Claude-User\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# CrossrefEventDataBot\nUser-agent: CrossrefEventDataBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Discordbot\nUser-agent: Discordbot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# DuckAssistBot\nUser-agent: DuckAssistBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# DuckDuckBot\nUser-agent: DuckDuckBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# facebookexternalhit\nUser-agent: facebookexternalhit\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Googlebot\nUser-agent: Googlebot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# ia_archiver\nUser-agent: ia_archiver\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# LinkedInBot\nUser-agent: LinkedInBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Meta-ExternalFetcher\nUser-agent: Meta-ExternalFetcher\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# MistralAI-Index\nUser-agent: MistralAI-Index\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# MistralAI-User\nUser-agent: MistralAI-User\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# OAI-SearchBot\nUser-agent: OAI-SearchBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Perplexity-User\nUser-agent: Perplexity-User\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# PerplexityBot\nUser-agent: PerplexityBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# SemanticScholarBot\nUser-agent: SemanticScholarBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Slackbot-LinkExpanding\nUser-agent: Slackbot-LinkExpanding\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# TurnitinBot\nUser-agent: TurnitinBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Twitterbot\nUser-agent: Twitterbot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# YandexBot\nUser-agent: YandexBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# Yeti\nUser-agent: Yeti\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# YouBot\nUser-agent: YouBot\nDisallow: /auth\nDisallow: /api/*\nDisallow: /book-notifications/confirm\nDisallow: /*/book-notifications/confirm\nDisallow: /book-notifications/unsubscribe\nDisallow: /*/book-notifications/unsubscribe\nAllow: /\n\n# All other bots\nUser-agent: *\nDisallow: /\n\nSitemap: https://ubiquitypress.com/sitemap/sitemap.xml\n"
+    }
+  ]
+}

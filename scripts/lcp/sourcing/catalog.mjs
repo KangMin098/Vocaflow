@@ -4,6 +4,7 @@
 // 키 계약: apps/web/src/lib/library/catalog/contract.ts (curation_meta.value · rights · work)
 //
 //   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs harvest --source <s> [--scope …] [--limit N] [--commit]
+//   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs load    --file <src.jsonl>[,…] [--commit]   (tools/harvest-*.mjs 결과)
 //   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs enrich  [popularity|export|import] [--commit]
 //   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs rights  [--commit]
 //   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs dedupe  [--commit]
@@ -24,7 +25,7 @@ if (fs.existsSync(envPath)) {
 }
 
 const DEV_PROJECT_REF = 'jajenrevcbmrpaliomxv'
-const CMDS = ['harvest', 'enrich', 'rights', 'dedupe', 'report']
+const CMDS = ['harvest', 'load', 'enrich', 'rights', 'dedupe', 'report']
 
 const cmd = process.argv[2]
 if (!CMDS.includes(cmd)) {

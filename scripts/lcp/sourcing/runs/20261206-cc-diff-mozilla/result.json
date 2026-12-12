@@ -1,0 +1,47 @@
+{
+  "as_of": "2026-12-06",
+  "sources": [
+    {
+      "source": "creative_commons",
+      "site_license": "CC-BY-4.0",
+      "eligible": false,
+      "candidates": 0,
+      "body_source": null,
+      "robots": {
+        "disallow": [],
+        "crawl_delay_seconds": null
+      }
+    },
+    {
+      "source": "wikimedia_diff",
+      "site_license": "CC-BY-SA-4.0",
+      "eligible": false,
+      "candidates": 0,
+      "body_source": null,
+      "robots": {
+        "disallow": [
+          "/wp-admin/"
+        ],
+        "crawl_delay_seconds": null
+      }
+    },
+    {
+      "source": "mozilla",
+      "site_license": null,
+      "eligible": false,
+      "candidates": 0,
+      "body_source": null,
+      "robots": {
+        "disallow": [
+          "/wp-admin/"
+        ],
+        "crawl_delay_seconds": 10
+      }
+    }
+  ],
+  "eligible": 0,
+  "candidates": 0,
+  "external_calls": 0,
+  "incidental_article_redirects": 1,
+  "decision": "group_review_complete_no_harvest"
+}

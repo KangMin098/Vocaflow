@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-12-06",
+  "source": "gutenberg_au",
+  "mode": "read_only_offline_audit",
+  "original_file": "scripts/lcp/sourcing/runs/catalog/gutenberg_au.jsonl",
+  "original_sha256": "67f0a27ea4db9a879066688a4ae40b98a125035794e373683814061768db74f1",
+  "original_rows": 700,
+  "unique_source_ids": 700,
+  "site_only_evidence_rows": 700,
+  "item_license_verified_rows": 0,
+  "english_metadata_rows": 700,
+  "language_basis": "Existing harvester sets en for every row; this audit does not infer item language from downloaded bodies.",
+  "existing_db_metadata_snapshot": {
+    "file": "scripts/lcp/sourcing/runs/20261206-hathitrust-path-audit/catalog-metadata.json",
+    "rows": 700,
+    "verdicts": {
+      "hold": 700
+    },
+    "note": "Reused prior same-day SELECT snapshot. This task makes no DB requests or rights re-evaluations."
+  },
+  "effective_body_adapter_supported": false,
+  "receivable_pass_candidates": 0,
+  "new_harvest_rows": 0,
+  "item_body_requests": 0,
+  "item_body_downloads": 0,
+  "item_head_requests": 0,
+  "db_requests": 0,
+  "rights_recalculations": 0,
+  "original_rows_changed": 0,
+  "robots": {
+    "url": "https://gutenberg.net.au/robots.txt",
+    "state": "unverified",
+    "observation": "web open returned inaccessible; HTTP status and robots directives were not supplied. No allow claim."
+  },
+  "access": {
+    "metadata_pages_opened": [
+      "https://gutenberg.net.au/",
+      "https://gutenberg.net.au/licence.html",
+      "https://gutenberg.net.au/help.html",
+      "https://gutenberg.net.au/plusfifty.html",
+      "https://gutenberg.net.au/plusfifty-a-m.html",
+      "https://gutenberg.net.au/newsandreviews.html"
+    ],
+    "blocked_url": "https://gutenberg.net.au/plusfifty-n-z.html",
+    "blocked_response_title": "One moment, please...",
+    "http_status": null,
+    "action": "Stopped further source requests. Did not change clients, IPs, authentication, or use mirrors to bypass the challenge."
+  },
+  "disposition": "retain_existing_hold_no_new_harvest",
+  "constraints": [
+    "Country-specific copyright and item exceptions remain unverified.",
+    "The source has no currently supported book-body adapter.",
+    "Listing access challenge and unverified robots prevent a new automatic-harvest allow claim.",
+    "Technical file links documented by the help page are not verified item availability or rights."
+  ]
+}

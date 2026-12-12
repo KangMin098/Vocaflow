@@ -59,6 +59,7 @@ import {
   topRecommended,
   type UserMastery,
 } from '@/lib/library/recommend-books'
+import { withinRung } from '@/lib/library/band-shelf-catalog'
 import type { PublishedBook } from '@/lib/library/published-book'
 import type { BookShowcaseImage } from '@/lib/reader/reviewed-book-illustrations'
 
@@ -144,11 +145,15 @@ interface Props {
   books: PublishedBook[]
   showcase?: BookShowcaseImage[]
   userVLevel: number
+  /** 진단 완료 여부 — 미지정이면 userVLevel>=1 로 추정 */
+  userDiagnosed?: boolean
   userMastery: UserMastery
   /** `?show=all` 로 들어왔는가 — 그러면 전체 탐색 그리드를 처음부터 전량 그린다. */
   showAll?: boolean
   header?: ReactNode
   feature?: ReactNode
+  /** 히어로보다 먼저 보일 줄(어린이 구간 「두 가지 읽기」 — 6막 2차 N3) */
+  lead?: ReactNode
 }
 
 function nullsLast(a: number | null | undefined, b: number | null | undefined, dir: 1 | -1) {
@@ -166,15 +171,18 @@ function compareIllustratedPopularity(a: PublishedBook, b: PublishedBook) {
   return illustrated || nullsLast(a.popularity_rank, b.popularity_rank, 1)
 }
 
-export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, showAll = false, header, feature }: Props) {
+export function BooksExplorer({ books: catalog, showcase = [], userVLevel, userDiagnosed, userMastery, showAll = false, header, feature, lead }: Props) {
   const router = useRouter()
-  const diagnosed = userVLevel >= 1
+  const diagnosed = userDiagnosed ?? userVLevel >= 1
   const ctx = useMemo(() => ({ userVLevel, userMastery }), [userVLevel, userMastery])
 
   // 고르던 자리는 주소가 기억한다 — 상세로 나갔다 돌아와도, 새로고침해도, 링크를 받아도 같다.
   const { searchParams, setParams } = useShelfUrlState()
 
   const [filters, setFiltersState] = useState<BookFilters>(() => readFilters(searchParams))
+  // 구간 서가(지시함 ⑩-2) — shelf_hidden 책(고등·일반의 kids)은 기본 목록에서 빼고, 검색어가 있을 때만 연다.
+  const searching = filters.search.trim() !== ''
+  const books = useMemo(() => (searching ? catalog : catalog.filter((b) => !b.shelf_hidden)), [catalog, searching])
   const [sort, setSortState] = useState<BookSort>(
     () => readEnumParam<BookSort>(searchParams, 'sort', SORT_KEYS) ?? 'popular',
   )
@@ -307,7 +315,11 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, s
     [books],
   )
 
-  const illustrated = useMemo(() => rankBooks(books.filter(book => book.illustration), ctx).map(row => row.book).slice(0, RAIL_N), [books, ctx])
+  // 진단한 학습자에게는 칸 + 1 위의 책을 빼고 세운다 — V4 학습자의 첫 줄이 V8·V9 희곡으로 시작하던 결함(6막 2차 N1).
+  const illustrated = useMemo(
+    () => withinRung(rankBooks(books.filter(book => book.illustration), ctx).map(row => row.book), diagnosed ? userVLevel : null, book => book.readable_from_v ?? book.book_v_level).slice(0, RAIL_N),
+    [books, ctx, diagnosed, userVLevel],
+  )
   const shortBooks = useMemo(() => rankBooks(books.filter(book => lengthBucket(book.reading_minutes) === 'short'), ctx).map(row => row.book).slice(0, RAIL_N), [books, ctx])
 
   function browseCategory(patch: Partial<BookFilters>) {
@@ -448,7 +460,7 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, s
   }
 
   if (books.length === 0) {
-    return <>{header}{feature}<LibraryGrid books={[]} userVLevel={userVLevel} /></>
+    return <>{lead}{header}{feature}<LibraryGrid books={[]} userVLevel={userVLevel} /></>
   }
 
   const filtering = showAll || Object.values(filters).some((value) => value !== null && value !== false && value !== '')
@@ -456,6 +468,7 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, s
   return (
     <div className="books-reference" data-filtering={filtering}>
       <div className="books-reference__body flex min-w-0 flex-col gap-8 lg:gap-0">
+      {lead && <div className="books-reference__lead">{lead}</div>}
       <div className="books-reference__hero">{header}</div>
       <nav className="book-discovery-categories" aria-label="읽고 싶은 도서 분류">
         <button type="button" aria-pressed={!filtering} onClick={() => { applyFilters(EMPTY_FILTERS); requestAnimationFrame(() => document.querySelector('.books-reference__recommendations')?.scrollIntoView({ behavior: 'instant' })) }}>추천</button>

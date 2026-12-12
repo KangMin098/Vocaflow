@@ -38,7 +38,17 @@ test('카탈로그 보기와 소싱 요청 라인이 뜬다', async ({ page }) =
   await expect(catalog).toBeVisible({ timeout: 60_000 })
   await expect(catalog.getByRole('status')).toHaveText(/[1-9][0-9,]*건/, { timeout: 60_000 })
   await expect(catalog.getByRole('listitem').first()).toBeVisible()
+  // 깔때기 요약(DB 즉석 집계)과 소스 × 권리 행렬
+  await expect(catalog.getByRole('list', { name: '카탈로그 깔때기' }).getByRole('button', { name: /권리 통과/ })).toContainText(/[1-9]/, { timeout: 60_000 })
+  await expect(catalog.getByRole('button', { name: /^gdl 통과 [1-9]/ })).toBeVisible()
   await expect(catalog.getByRole('combobox', { name: '소스' }).locator('option[value="gdl"]')).toHaveCount(1)
+  for (const source of ['hathitrust', 'backrooms_wiki', 'frym', 'zen_habits']) {
+    await expect(catalog.getByRole('combobox', { name: '소스' }).locator(`option[value="${source}"]`)).toHaveCount(1)
+  }
+  await expect(catalog.getByRole('combobox', { name: '형태' }).locator('option[value="comic"]')).toHaveCount(1)
+  await catalog.getByRole('combobox', { name: '소스' }).selectOption('hathitrust')
+  await expect(catalog.locator('tbody[role="list"] > tr[role="listitem"]').first()).toContainText('hathitrust', { timeout: 60_000 })
+  await expect(catalog.getByText('본문 경로 없음', { exact: true }).first()).toBeVisible()
 
   await page.getByRole('navigation', { name: '작업 라인' }).getByRole('button', { name: '소싱 요청' }).click()
   await expect(page.locator('[data-curation-line="sourcing"]')).toBeVisible({ timeout: 60_000 })

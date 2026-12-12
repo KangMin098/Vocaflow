@@ -63,7 +63,8 @@ export const MENUS: Menu[] = [
   },
   {
     id: 'shelf',
-    label: '서가',
+    // 방문자 막대 「서재」 — 학습자 막대의 같은 칸과 이름을 맞춘다(segment-design ⑤-6).
+    label: '서재',
     layout: 'solutions',
     cardsLabel: '자료별',
     cards: [
@@ -96,7 +97,22 @@ export const MENUS: Menu[] = [
 ]
 
 /** 메뉴 밖 최상위 링크 */
-export const TOP_LINKS = [{ href: '/pricing', label: '요금제' }] as const
+export const TOP_LINKS = [{ href: '/pricing', label: '요금' }] as const
+
+/** 방문자 막대 맨 앞 — 12칸 사다리 지도(다른 작업이 화면을 만든다) */
+export const CURRICULUM_LINK = { href: '/curriculum', label: '커리큘럼' } as const
+
+/**
+ * 구간 띠 — 다섯 구간을 **한 덩어리**로 보인다(segment-design ⑤-6). 1024px 아래에서도 이 띠만은 남는다.
+ * 주소의 `adult` 는 학습자 구간 `general` 의 공개 이름이다.
+ */
+export const BAND_STRIP = [
+  { href: '/for/preschool', label: '미취학' },
+  { href: '/for/elementary', label: '초등' },
+  { href: '/for/middle', label: '중등' },
+  { href: '/for/high', label: '고등' },
+  { href: '/for/adult', label: '일반' },
+] as const
 
 export const FOOTER_COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   { title: '학습', links: [

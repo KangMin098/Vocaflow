@@ -7,12 +7,12 @@ import { RoadPath } from './RoadPath'
 import { ResponseMarks } from './ResponseMarks'
 import { BookPiece } from './BookPiece'
 
-export function GuideScene({ data, width, selected, p, title }: { data: GuideSceneData; width: number; selected: string | null; p: number; title?: string }) {
+export function GuideScene({ data, width, selected, p, title, near = null }: { data: GuideSceneData; width: number; selected: string | null; p: number; title?: string; near?: readonly string[] | null }) {
   const l = sceneLayout(data, width, selected, selected ? p : 0)
   const sel = data.missing.find((c) => c.id === selected) ?? null
   return (
     <svg width={width} height={l.height} viewBox={`0 0 ${width} ${l.height}`} role="img" aria-label={title} style={{ display: 'block', fontFamily: 'inherit' }}>
-      <RoadPath data={data} layout={l} selected={sel?.id ?? null} p={sel ? p : 0} hasBook={!!sel?.book} />
+      <RoadPath data={data} layout={l} selected={sel?.id ?? null} p={sel ? p : 0} hasBook={!!sel?.book} near={near} />
       <ResponseMarks data={data} layout={l} selected={sel?.id ?? null} p={sel ? p : 0} />
       {sel && <BookPiece cell={sel} layout={l} p={p} />}
     </svg>

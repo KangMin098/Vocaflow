@@ -108,6 +108,14 @@ describe('② 실패는 저장 단추 옆에서', () => {
     expect(html.slice(err, save)).toContain(KEPT_SAYS)
     expect(html).toMatch(/role="alert"[^>]*data-testid="sheet-error"/)
   })
+  it('길 강의 L2 — 새 화면(장면 연결)에서만 「찍음」 표시 옆 글자 단추 · 옛 화면은 그대로', () => {
+    const scene = { before: null, afterOf: () => ({ after: null, sheets: [] }), onState: () => {} }
+    const on = renderToStaticMarkup(<SheetForm basis="kice3" exams={[]} busy={false} run={noop} reload={() => {}} scene={scene} />)
+    expect(on).toContain('data-lecture-target="sheet:guess"')
+    expect(on).toContain('data-testid="lecture-l2"')
+    expect(on).toContain('찍은 건 왜 안 세요?')
+    expect(renderToStaticMarkup(<SheetForm basis="kice3" exams={[]} busy={false} run={noop} reload={() => {}} />)).not.toContain('lecture-l2')
+  })
   it('실패가 없으면 그런 말 없음', () => {
     expect(renderToStaticMarkup(<SheetForm basis="kice3" exams={[]} busy={false} run={noop} reload={() => {}} />)).not.toContain('sheet-error')
     expect(renderToStaticMarkup(<ScoreForm busy={false} run={noop} reload={() => {}} />)).not.toContain('score-error')

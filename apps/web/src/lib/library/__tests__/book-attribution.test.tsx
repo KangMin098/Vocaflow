@@ -23,8 +23,25 @@ describe('stored exact-edition book attribution', () => {
   it.each(['javascript:alert(1)', 'https://example.org/?token=private', 'https://user:secret@example.org/', '/relative'])('rejects unsafe source %s', url => {
     expect(parseBookAttribution({ ...notice, sources: [{ title: 'Original', url }] })).toBeNull()
   })
+  it.each([
+    ['CC BY 3.0', 'by/3.0/'],
+    ['CC BY 4.0', 'by/4.0/'],
+    ['CC BY-SA 2.5', 'by-sa/2.5/'],
+    ['CC BY-SA 4.0', 'by-sa/4.0/'],
+  ])('renders %s text and illustration notices with their own links', (license, path) => {
+    const html = renderToStaticMarkup(<BookAttribution attribution={{ ...notice, license }} />)
+    expect(html).toContain(`href="https://creativecommons.org/licenses/${path}" target="_blank" rel="noopener noreferrer">원문: ${license}`)
+    expect(html).toContain('href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">새 삽화: CC BY-SA 3.0')
+  })
+  it('keeps all source credits available for a multi-author volume', () => {
+    const sources = Array.from({ length: 38 }, (_, index) => ({ title: `Chapter by author ${index + 1}`, url: `https://example.org/chapter-${index + 1}` }))
+    const html = renderToStaticMarkup(<BookAttribution attribution={{ ...notice, sources }} />)
+    expect(html).toContain('<details>')
+    for (const source of sources) expect(html).toContain(`href="${source.url}"`)
+    expect(parseBookAttribution({ ...notice, sources: [...sources, ...sources] })).toBeNull()
+  })
   it('rejects incomplete notices and unsupported license changes rather than inventing terms', () => {
-    for (const changes of [{ credit: '' }, { changes: '' }, { sources: [] }, { license: 'CC BY-SA 4.0' }, { illustrationLicense: 'all rights reserved' }]) {
+    for (const changes of [{ credit: '' }, { changes: '' }, { sources: [] }, { license: 'CC BY-NC 4.0' }, { license: 'constructor' }, { illustrationLicense: 'all rights reserved' }]) {
       expect(parseBookAttribution({ ...notice, ...changes })).toBeNull()
     }
     expect(renderToStaticMarkup(<BookAttribution attribution={null} />)).toBe('')

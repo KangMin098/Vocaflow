@@ -14,7 +14,7 @@ export async function run(_argv, ctx) {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await ctx.client
       .from('library_seed_catalog')
-      .select('source, imported_book_id, curation_meta')
+      .select('source, source_id, imported_book_id, curation_meta')
       .order('id')
       .range(from, from + 999)
     if (error) throw new Error(`library_seed_catalog 조회 실패: ${error.message}`)
@@ -31,9 +31,11 @@ export async function run(_argv, ctx) {
       else if (s.mode === 'jsonl') notes.push(`${s.source}: source CHECK 밖 — runs/catalog/${s.source}.jsonl ${s.kept}행(DB 미기록)`)
     }
   }
+  const loaded = new Set(rows.map((r) => `${r.source}\u0000${r.source_id}`))
   for (const f of fs.readdirSync(ctx.runsDir).filter((f) => f.endsWith('.jsonl'))) {
-    const n = fs.readFileSync(path.join(ctx.runsDir, f), 'utf8').split('\n').filter(Boolean).length
-    if (!notes.some((x) => x.includes(f))) notes.push(`${f}: ${n}행(dry-run 파일 — source CHECK 적용 전)`)
+    const items = fs.readFileSync(path.join(ctx.runsDir, f), 'utf8').split('\n').filter((line) => line.trim()).map((line) => JSON.parse(line))
+    const present = items.filter((r) => loaded.has(`${r.source}\u0000${r.source_id}`)).length
+    if (!notes.some((x) => x.includes(f))) notes.push(`${f}: ${items.length}행 · 카탈로그 일치 ${present}행(목록 파일, 본문 없음)`)
   }
   const md = renderReport(aggregate(rows), date, notes)
   console.log(md)

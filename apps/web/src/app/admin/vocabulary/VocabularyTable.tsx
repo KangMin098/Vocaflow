@@ -5,6 +5,7 @@
 import { ChevronLeft, ChevronRight, Database } from 'lucide-react'
 import type { DictSearchRow } from '@/lib/admin/dict/word-search'
 import { inlineSanityIssues } from './_sanity'
+import { EXAM_KIND_LABEL, EXAM_KINDS, kidSafeLabel } from '@/lib/admin/dict/exam-frequency'
 
 interface VocabularyTableProps {
   rows: DictSearchRow[]
@@ -54,7 +55,7 @@ export function VocabularyTable({
   return (
     <div className="flex flex-col gap-3">
       <div className="overflow-x-auto rounded-[var(--r-xl)] border border-[var(--bd)] bg-[var(--bg)] shadow-[var(--sh-sm)]">
-        <table className="w-full min-w-[900px] border-collapse">
+        <table className="w-full min-w-[1200px] border-collapse">
           <thead>
             <tr className="border-b border-[var(--bd)] bg-[var(--bg2)]">
               <th className="px-3 py-2 text-left font-display text-[10px] font-[700] uppercase tracking-[0.06em] text-[var(--t2)]">
@@ -80,6 +81,18 @@ export function VocabularyTable({
               </th>
               <th className="px-3 py-2 text-center font-display text-[10px] font-[700] uppercase tracking-[0.06em] text-[var(--t2)]">
                 ✓
+              </th>
+              <th className="px-3 py-2 text-center font-display text-[10px] font-[700] uppercase tracking-[0.06em] text-[var(--t2)]">
+                시험 출현
+              </th>
+              <th className="px-3 py-2 text-center font-display text-[10px] font-[700] uppercase tracking-[0.06em] text-[var(--t2)]">
+                어린이 적합
+              </th>
+              <th className="px-3 py-2 text-center font-display text-[10px] font-[700] uppercase tracking-[0.06em] text-[var(--t2)]">
+                그림
+              </th>
+              <th className="px-3 py-2 text-center font-display text-[10px] font-[700] uppercase tracking-[0.06em] text-[var(--t2)]">
+                음성
               </th>
               <th className="px-3 py-2 text-left font-display text-[10px] font-[700] uppercase tracking-[0.06em] text-[var(--t2)]">
                 sanity
@@ -189,6 +202,32 @@ export function VocabularyTable({
                         —
                       </span>
                     )}
+                  </td>
+                  <td className="px-3 py-2 text-center font-mono text-[10px] tabular-nums text-[var(--t2)]">
+                    {row.exam == null ? (
+                      <span title="시험 출현 집계를 읽지 못함">?</span>
+                    ) : row.exam.total > 0 ? (
+                      <span
+                        title={EXAM_KINDS.map((k) => `${EXAM_KIND_LABEL[k]} ${row.exam![k]}`).join(' · ')}
+                        className="text-[var(--t1)]"
+                      >
+                        {row.exam.total.toLocaleString('ko-KR')}
+                        <span className="block text-[9px] text-[var(--t2)]">
+                          {EXAM_KINDS.map((k) => `${EXAM_KIND_LABEL[k]} ${row.exam![k]}`).join(' · ')}
+                        </span>
+                      </span>
+                    ) : (
+                      '0'
+                    )}
+                  </td>
+                  <td className="px-3 py-2 text-center font-mono text-[10px] text-[var(--t2)]">
+                    {kidSafeLabel(row.kid_safe)}
+                  </td>
+                  <td className="px-3 py-2 text-center font-mono text-[10px] text-[var(--t2)]">
+                    {row.image_url ? '있음' : '없음'}
+                  </td>
+                  <td className="px-3 py-2 text-center font-mono text-[10px] text-[var(--t2)]">
+                    {row.audio_url || row.audio_url_uk || row.audio_url_us ? '있음' : '없음'}
                   </td>
                   <td className="px-3 py-2">
                     {issues.length > 0 ? (

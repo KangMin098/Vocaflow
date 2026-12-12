@@ -3,6 +3,7 @@
 // 목표 도달 관리(v5) — 학습자 본인의 화면 한 벌과 쓰기. 엔진 스위치(CSAT_MAP_ENGINE=v5)가 켜져 있을 때만 연다(아니면 404).
 // **학습지도는 결과 입력만 받는다(설계서 §0-보)** — 문항을 내는 동작은 없다.
 //   GET  → { view }
+//   GET ?asOf=<내 응답지의 본 시각> → { view, sheets } 그 시각의 길(같은 계산을 그 시각으로 · 읽기만)
 //   POST { action: 'record_meta', sessionId, scope?: full|reading, takenTime?, reportRawScore?, reportGrade?, solvedThrough?, marksAsked, seenBefore?: number[] }
 //   POST { action: 'score_record', clientKey, examLabel, takenAt, takenTime?, total?, listening?, reading?, grade? }
 //   POST { action: 'plan', clientKey, choices: [{ cell, method?, itemsPerWeek?, included?, priority? }], dailyBasics }
@@ -35,6 +36,7 @@ import { CheckInputError, loadShortChecksView, skipCheck, startCheck, submitChec
 import { isV5 } from '@/lib/csat/map/v5/engine'
 import { BankInputError, bankClient, lessonFinish, lessonGrade, lessonStart, loadBankViewSafe } from '@/lib/csat/map/v5/bank-server'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
+import { evidenceSheetsOf } from '@/lib/csat/map/v5/goal-evidence'
 import type { Basis } from '@/lib/csat/map/v5/definition'
 import { basicsImpactOf, chooseAfterCheck, chooseBasis, keepAllCollecting, chooseCheckMethod, precheckSheet, saveBasisGoal, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
 
@@ -49,14 +51,37 @@ const needSession = async () => { const db = await bankClient(); if (!db) throw 
 
 const off = () => NextResponse.json({ error: '지금은 쓸 수 없는 화면이에요' }, { status: 404 })
 
-export async function GET() {
+/**
+ * 지나온 길(?asOf=<그 응답지의 본 시각>) — 같은 화면 한 벌 계산(loadGoalReachView)을 그 시각으로 부른 것뿐이다(새 계산 없음 · 읽기만).
+ * 그 시각에 있던 응답지의 시각만 받는다. 목표 · 계획은 지금 것 그대로라 길(자리 · 안정 · 「먼저」)만 화면에 쓴다.
+ */
+async function pastView(asOfRaw: string) {
+  const ctx = await learnerContext()
+  if (ctx instanceof NextResponse) return ctx
+  const t = Date.parse(asOfRaw)
+  const now = goalNow()
+  if (!Number.isFinite(t) || t > now.getTime()) return NextResponse.json({ error: '시각이 맞지 않아요' }, { status: 400 })
+  const { view, data } = await loadGoalReachView(ctx.db, ctx.userId, new Date(t))
+  const own = (data.records ?? []).some((r) => r.kind === 'exam' && Date.parse(r.takenAt) === t)
+  if (!own) return NextResponse.json({ error: '내 응답지의 시각이 아니에요' }, { status: 400 })
+  let sheets: ReturnType<typeof evidenceSheetsOf> = []
+  try { sheets = evidenceSheetsOf(data.records ?? [], view) } catch { /* 길만 그린다 */ }
+  return NextResponse.json({ view, sheets }, { headers: { 'cache-control': 'no-store' } })
+}
+
+export async function GET(req: Request) {
   if (!isV5()) return off()
+  const asOf = new URL(req.url).searchParams.get('asOf')
+  if (asOf) { try { return await pastView(asOf) } catch (e) { return failure(e) } }
   const ctx = await learnerContext()
   if (ctx instanceof NextResponse) return ctx
   try {
     const now = goalNow()
     const { view, data } = await loadGoalReachView(ctx.db, ctx.userId, now)
-    return NextResponse.json({ view, checks: await loadShortChecksView(ctx.db, ctx.userId, now, data.basis.current ?? 'kice3'), basicsImpact: basicsImpactOf(data, now), bank: await bankOf(view, data.basis.current ?? 'kice3') }, { headers: { 'cache-control': 'no-store' } })
+    // sheets = 화면(page)이 길을 그릴 때 쓰는 응답지 자리별 정오와 같은 값 — 저장 장면이 저장 뒤의 길을 다시 그린다(문항 글 · 고른 답은 없음)
+    let sheets: ReturnType<typeof evidenceSheetsOf> = []
+    try { sheets = evidenceSheetsOf(data.records ?? [], view) } catch { /* 없으면 장면은 채점까지만 그린다 */ }
+    return NextResponse.json({ view, sheets, checks: await loadShortChecksView(ctx.db, ctx.userId, now, data.basis.current ?? 'kice3'), basicsImpact: basicsImpactOf(data, now), bank: await bankOf(view, data.basis.current ?? 'kice3') }, { headers: { 'cache-control': 'no-store' } })
   } catch (e) {
     return failure(e)
   }

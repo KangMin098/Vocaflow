@@ -1,0 +1,391 @@
+{
+  "at": "2026-12-06T08:54:14.463Z",
+  "commit": true,
+  "rows": 18284,
+  "changed": 45,
+  "written": 33,
+  "total": {
+    "pass": 10064,
+    "hold": 5610,
+    "reject": 2610
+  },
+  "by_source": {
+    "african_storybook": {
+      "pass": 921,
+      "hold": 73,
+      "reject": 0
+    },
+    "gdl": {
+      "pass": 937,
+      "hold": 7,
+      "reject": 369
+    },
+    "scidev": {
+      "pass": 500,
+      "hold": 0,
+      "reject": 0
+    },
+    "owid": {
+      "pass": 450,
+      "hold": 0,
+      "reject": 0
+    },
+    "lets_read": {
+      "pass": 529,
+      "hold": 71,
+      "reject": 687
+    },
+    "wikinews": {
+      "pass": 450,
+      "hold": 0,
+      "reject": 0
+    },
+    "standard_ebooks": {
+      "pass": 1185,
+      "hold": 157,
+      "reject": 218
+    },
+    "storyweaver": {
+      "pass": 0,
+      "hold": 288,
+      "reject": 0
+    },
+    "simple_wikipedia": {
+      "pass": 414,
+      "hold": 0,
+      "reject": 0
+    },
+    "book_dash": {
+      "pass": 214,
+      "hold": 0,
+      "reject": 0
+    },
+    "zen_habits": {
+      "pass": 300,
+      "hold": 0,
+      "reject": 0
+    },
+    "faded_page": {
+      "pass": 907,
+      "hold": 61,
+      "reject": 532
+    },
+    "wanderers_library": {
+      "pass": 0,
+      "hold": 360,
+      "reject": 0
+    },
+    "open_newswire": {
+      "pass": 0,
+      "hold": 300,
+      "reject": 0
+    },
+    "room_to_read": {
+      "pass": 0,
+      "hold": 192,
+      "reject": 0
+    },
+    "oecd": {
+      "pass": 0,
+      "hold": 200,
+      "reject": 0
+    },
+    "backrooms_wiki": {
+      "pass": 0,
+      "hold": 360,
+      "reject": 0
+    },
+    "hathitrust": {
+      "pass": 0,
+      "hold": 424,
+      "reject": 217
+    },
+    "global_voices": {
+      "pass": 307,
+      "hold": 93,
+      "reject": 0
+    },
+    "frym": {
+      "pass": 1000,
+      "hold": 0,
+      "reject": 0
+    },
+    "futurity": {
+      "pass": 600,
+      "hold": 200,
+      "reject": 0
+    },
+    "gutenberg_au": {
+      "pass": 0,
+      "hold": 700,
+      "reject": 0
+    },
+    "voa_learning": {
+      "pass": 0,
+      "hold": 200,
+      "reject": 0
+    },
+    "eff": {
+      "pass": 198,
+      "hold": 2,
+      "reject": 0
+    },
+    "librivox": {
+      "pass": 0,
+      "hold": 969,
+      "reject": 60
+    },
+    "roy_glashan": {
+      "pass": 0,
+      "hold": 700,
+      "reject": 0
+    },
+    "openstax": {
+      "pass": 41,
+      "hold": 0,
+      "reject": 477
+    },
+    "scp_wiki": {
+      "pass": 480,
+      "hold": 0,
+      "reject": 0
+    },
+    "info360": {
+      "pass": 364,
+      "hold": 36,
+      "reject": 0
+    },
+    "gutenberg": {
+      "pass": 203,
+      "hold": 16,
+      "reject": 22
+    },
+    "pepper_carrot": {
+      "pass": 0,
+      "hold": 39,
+      "reject": 0
+    },
+    "nasa": {
+      "pass": 0,
+      "hold": 157,
+      "reject": 0
+    },
+    "pressbooks": {
+      "pass": 54,
+      "hold": 5,
+      "reject": 0
+    },
+    "open_textbook_library": {
+      "pass": 2,
+      "hold": 0,
+      "reject": 28
+    },
+    "wikibooks": {
+      "pass": 8,
+      "hold": 0,
+      "reject": 0
+    }
+  },
+  "reasons": {
+    "hold: 소스… 항목별 라이선스 없음 — 개별 확인 전 판정 보류": 584,
+    "hold: back-cover license line not found": 73,
+    "reject: CC NC — 상업 이용 불가": 1558,
+    "hold: 본문 접근 인증 필요… — 공개 경로 확보 전 후보 제외": 288,
+    "reject: 한국: 저자 사망 … — 사후 70년 미경과": 1033,
+    "reject: 미국: … 발표 > … 경계": 482,
+    "hold: CC BY-SA — 개작본도 같은 라이선스로 표시": 844,
+    "hold: Wikidot 약관상 비공식 자동 페이지 열람 금지… — 항목별 권리 검증 허락·공식 경로 확보 전 보류": 720,
+    "hold: 발견용 색인 — 원 매체의 항목별 라이선스 확인 전 보류": 300,
+    "hold: 발행 …-07-08…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 한국: 저자… 사망연도 모름 — 확인 불가": 453,
+    "hold: 미국: … 발표 — PG 갱신 누락 판정…": 403,
+    "hold: 미국 발행·저자 미국 국적·최초 발행국 미확인 — 본국 확인 전 보류": 20,
+    "hold: 제휴 매체 전재 글 — 원 매체 라이선스 확인 전 보류": 93,
+    "hold: 중복 행…": 200,
+    "hold: 미국: … 발표 > … 경계": 822,
+    "hold: 미국 보호 중·미상 — 한국 전용…": 1565,
+    "hold: 사이트·표본 수준 권리 근거만 있음 — 항목별 라이선스 확인 전 보류": 1400,
+    "hold: 미국 정부 저작물 — 한국 내 지위 미확정": 357,
+    "hold: 미국: 발행연도 미상 — 보호기간 확인 전 미상": 1027,
+    "hold: 오디오 전용 항목: 카탈로그에 연결된 원문 텍스트 경로 없음 — 텍스트 기반 도서 큐레이션 보류": 969,
+    "hold: 저자 미국 국적·최초 미국 발행 미확인 — 본국 확인 전 보류": 404,
+    "hold: 글별 CC 표기 미확인": 36,
+    "reject: 미국: 발행연도 미상 — 보호기간 확인 전 미상": 68,
+    "hold: 번역서인데 번역자 불명": 110,
+    "hold: 한국: 번역자… 사망연도 모름": 95,
+    "hold: 표시 형식 미지원…": 39,
+    "reject: 미국: … 발표 — PG 갱신 누락 판정…": 221,
+    "hold: license field missing or unrecognised": 71,
+    "hold: 발행 …-09-27…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-03-17…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "reject: 한국: 번역자 Basil Creighton 사망 … — 사후 70년 미경과": 2,
+    "reject: 라이선스 표기 없음": 2,
+    "hold: 한국: 저자… 사망연도 모름 — 필명·공동 저자": 118,
+    "hold: 발행 …-10-26…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 3,
+    "hold: 발행 …-05-23…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 3,
+    "hold: 발행 …-02-20…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-12-17…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-02-25… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-02-09… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-03-27…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-03-10…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-03-09… — OECD CC BY 4.0 전환 이전 출판물": 2,
+    "hold: 발행 …-10-20… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "reject: 한국: 번역자 Emilie Jackson 사망 … — 사후 70년 미경과": 1,
+    "hold: 발행 …-03-08… — OECD CC BY 4.0 전환 이전 출판물": 2,
+    "hold: 발행 …-10-13…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 3,
+    "hold: 발행 …-09-22…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-06-15…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "reject: 한국: 번역자 Bernard Guilbert Guerney 사망 … — 사후 70년 미경과": 1,
+    "hold: 발행 …-01-07…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-05-04… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-06-25…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-05-12… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-06-30…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 3,
+    "hold: 한국: 저자…) 사망연도 모름 — 확인 불가": 14,
+    "hold: 발행 …-12-09…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-05-18…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-12-16…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 3,
+    "hold: 발행 …-07-06… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-10-19…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-09-30…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-09-10…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 4,
+    "hold: 발행 …-12-19…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-02-19…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 6,
+    "hold: 영어 원문 아님… — 영어 학습 서가 후보 제외": 5,
+    "hold: 발행 …-11-12…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 3,
+    "hold: 발행 …-06-10…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-04-24… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-04-30…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-10-07…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-03-11…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-08-27… — OECD CC BY 4.0 전환 이전 출판물": 2,
+    "hold: 한국: 저자… 사망연도 모름 — 단체 저자": 3,
+    "hold: 발행 …-02-24…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-10-10…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-07-18… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-03-31…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-06-09…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-09-29…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-05-07… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-09-19…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-02-06…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-12-02…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 3,
+    "hold: 발행 …-10-28…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-10-08…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "reject: 한국: 번역자 John Cournos 사망 … — 사후 70년 미경과": 2,
+    "hold: 발행 …-11-23…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-10-20…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 4,
+    "hold: 발행 …-08-27…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-12-11…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "reject: 한국: 번역자 H. T. Lowe Porter 사망 … — 사후 70년 미경과": 2,
+    "reject: 한국: 번역자… 사망연도 모름": 5,
+    "hold: 발행 …-06-16…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-10-29…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-06-23…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-09-05…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-07-15…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-03-14…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-12-05…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "reject: 한국: 번역자 Paul Selver 사망 … — 사후 70년 미경과": 1,
+    "hold: 발행 …-09-25…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-06-08…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-02-23…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-12-01… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "reject: 한국: 번역자 Talcott Parsons 사망 … — 사후 70년 미경과": 1,
+    "hold: 발행 …-11-22…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-02-20… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-05-26…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-02-28…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-04-01…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-09-24…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 본문에 별도 표기:  d their lawsuit in …. The following year, in …, Cisco first published its Global Human Rights Policy. Since then, the company has never provided redress to the plaintiffs, de": 1,
+    "hold: 발행 …-09-09…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-06-11…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-09-22… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-05-30…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-04-08… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-10-15…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-09-17… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-12-04…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 4,
+    "hold: 발행 …-11-10…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-07-30…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-05-05…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-03-16…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-02-07…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-13…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-06-26…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "reject: 한국: 번역자 Richard M. Gummere 사망 … — 사후 70년 미경과": 1,
+    "reject: 한국: 번역자 Charles Wharton Stork 사망 … — 사후 70년 미경과": 1,
+    "hold: 발행 …-08-01…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-02-17…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-07-09… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-07-17…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-10-09…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-09-18…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-27…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-09-17…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-01-18… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-06-11… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-04-25…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-01-13…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-03-12…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-10-22… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-10-27…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-07-31…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-01-24… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-11-09…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-06…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-10-23…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-11-30…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-10-08… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-08-13… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-11-12… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-05-15…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-06-19…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-04-20…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-04-04…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-12-08…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-01-28…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-10-30…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "reject: CC ND — 변경… 불가": 1,
+    "hold: 발행 …-05-03… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 본문에 별도 표기: CC by-nc/4.0": 1,
+    "hold: 발행 …-03-20…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-24…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-05-15… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-12-18…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-07-25…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "reject: 한국: 번역자 Elisabeth P. Stork 사망 … — 사후 70년 미경과": 2,
+    "hold: 발행 …-05-27…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-04-29…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-04…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-05…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-08…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-17…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-02…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-02-07… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-09-29… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-01-28… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-01-20…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "reject: 한국: 번역자 Willa Muir 사망 … — 사후 70년 미경과": 1,
+    "hold: 발행 …-04-14…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
+    "hold: 발행 …-05-28…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-02-04…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-03-13…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "reject: 한국: 번역자 Pedro Pineda 사망 … — 사후 70년 미경과": 1,
+    "reject: 한국: 번역자 Pauline Bancroft Flach 사망 … — 사후 70년 미경과": 1,
+    "hold: 발행 …-07-29…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-07-24…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-04-27…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-09-23…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-05-13…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-04-18…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-04-11…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-06-03…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-24… — OECD CC BY 4.0 전환 이전 출판물": 1,
+    "hold: 발행 …-05-14…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-11-16…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
+    "hold: 발행 …-07-06…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1
+  }
+}

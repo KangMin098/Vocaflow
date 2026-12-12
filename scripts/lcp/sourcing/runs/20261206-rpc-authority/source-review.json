@@ -1,0 +1,69 @@
+{
+  "source": "rpc_authority",
+  "reviewed_on": "2026-12-06",
+  "scope": "policy_and_public_metadata_research_only",
+  "decision": "excluded_wikidot_automated_read_terms",
+  "candidate_list_status": "no_verified_candidates",
+  "candidate_count": 0,
+  "receivable_eligible": 0,
+  "item_license_verified_count": 0,
+  "author_verified_count": 0,
+  "english_verified_count": 0,
+  "teen_safety_verified_count": 0,
+  "rating_verified_count": 0,
+  "body_path_verified_count": 0,
+  "item_page_requests": 0,
+  "bulk_list_requests": 0,
+  "body_downloads": 0,
+  "db_writes": 0,
+  "policy": {
+    "url": "https://www.wikidot.com/legal:terms-of-service",
+    "section": "Other prohibited usage 6",
+    "evidence_checked_on": "2026-12-06",
+    "evidence_reused_from": "same-session official Wikidot terms verification; scripts/lcp/sourcing/tools/verify-wikidot-licenses.mjs",
+    "finding_ko": "공식 제공되지 않은 자동 Content reading은 금지되며 RSS 접근은 예외다. RPC의 개별 항목이나 평점 목록을 페이지 순회로 수집할 별도 공식 허용 근거가 확인되지 않아 구현·수확을 시작하지 않았다."
+  },
+  "source_license": {
+    "reported_default": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "evidence_type": "official_site_search_cache_footer",
+    "evidence_url": "https://rpcauthority.wikidot.com/rpcb4k",
+    "cache_age": "4 months",
+    "scope": "site_default_only",
+    "finding_ko": "공식 사이트 검색 캐시에 별도 표기 외 기본 CC BY-SA 3.0 바닥글이 남아 있다. 전용 라이선스 지침과 항목별 예외·저자 귀속은 확인되지 않았으며 기본값을 pass로 사용하지 않았다. 해당 캐시 본문을 후보 데이터로 저장하지 않았다."
+  },
+  "robots": {
+    "url": "https://rpcauthority.wikidot.com/robots.txt",
+    "status": "unverified_web_tool_inaccessible",
+    "finding_ko": "웹 도구로 robots 원문을 확인하지 못했다. 이를 허용 판정으로 삼지 않았다. 플랫폼 약관의 자동 열람 제한만으로도 항목 수확을 진행하지 않는 조건이 충족된다."
+  },
+  "list_and_ratings": {
+    "evidence_url": "https://rpcauthority.wikidot.com/archived-pages",
+    "evidence_type": "official_site_search_cache",
+    "finding_ko": "공식 검색 캐시에서 Legacy Top Rated 및 제목·저자·날짜별 이야기 목록 명칭은 확인되지만 현행 목록 API·평점 데이터 스키마·항목 URL은 검증하지 않았다. 페이지의 Rate 표기를 SCP의 정수 추천수·투표수와 같은 신호로 가정하지 않았다.",
+    "verified_current_list_url": null,
+    "verified_metadata_api_url": null,
+    "verified_rating_units": null
+  },
+  "body_route": {
+    "public_html_route_known_in_principle": "Wikidot article pages",
+    "permitted_automated_body_route": null,
+    "supported_app_ingester": false,
+    "app_evidence": "apps/web/src/lib/library/sourcing/article-commit.ts ARTICLE_BODY_SOURCES does not include rpc_authority",
+    "finding_ko": "공개 웹페이지가 존재하는 것과 허용된 자동 본문 경로는 구별했다. SCP 수집기를 호스트만 바꿔 재사용하거나 다른 호스트로 우회하지 않았다."
+  },
+  "follow_up_requirements": [
+    "제공자의 명시적 허락 또는 공식 허용 목록·본문 전달 경로",
+    "항목별 저자·라이선스 예외·제삼자 이미지 분리 확인",
+    "영어 원문 및 실제 내용의 청소년 부적합 소재 확인",
+    "평점의 단위·투표수·정렬 의미를 확인한 메타데이터 계약",
+    "허용 경로와 별도 수집기 계약 확인 뒤에만 코드·수확 테스트 진행"
+  ],
+  "validation": {
+    "static_policy_report_and_zero_counts": "passed",
+    "collector": "not_implemented_terms_restriction",
+    "collector_tests": "not_run_no_collector",
+    "live_item_validation": "not_run_terms_restriction",
+    "db_integration": "not_run"
+  }
+}

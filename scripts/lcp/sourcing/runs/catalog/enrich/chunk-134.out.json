@@ -1,0 +1,649 @@
+{
+ "items": [
+  {
+   "id": "b2e856fd-54d9-4b24-a13b-35ed17e53bc3",
+   "appeal": "두 세계대전 사이 영국 중산층의 얕은 물가 — 이언 헤이의 가벼운 풍자 단편 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b2eb31f9-7d24-4e9a-af87-d067ea170fdb",
+   "appeal": "재단이 전설의 섬 아발론을 찾아 나선다 — 대체 역사가 얽힌 6000번대 대표 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b30484b7-0d21-43c0-b127-55878c843f6c",
+   "appeal": "몬테네그로 사람들은 쓰레기 문제를 어떻게 풀고 있을까 — 시민들이 시작한 청소 운동.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b308e3f0-5b9a-4f24-94eb-b0df59e75fa2",
+   "appeal": "이탈리아 나폴리 남쪽 산에서 케이블카가 추락해 관광객들이 숨졌다는 뉴스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b309181d-5d0a-4374-ab57-5e0f2d42d960",
+   "appeal": "러시아 정부가 프스코프의 중세 성화를 전쟁 선전에 끌어쓴다 — 예술은 어떻게 동원되는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b30a7a0e-764e-404c-89b4-8cfbeff386d2",
+   "appeal": "'야생동물이 69% 줄었다'는 지표는 무엇을 뜻할까? 리빙 플래닛 데이터의 속을 읽는 법.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "b31176d1-488d-4f50-bb44-3fc3290a4f68",
+   "appeal": "열여섯 살 신부와 고3 신랑의 갑작스러운 결혼 — 어린 부부가 어른이 되어 가는 청소년 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "b3251ea4-ce53-4c65-841c-743203100e17",
+   "appeal": "산꼭대기 마을에 사는 메이가 멀리 있는 바다를 찾아 나선다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b32629d1-1148-46bd-b1cd-42cfbde9fb3d",
+   "appeal": "버지니아 울프의 단편 — 사냥 모임과 몰락하는 귀족 저택의 인상을 겹쳐 그린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b335379e-228f-4f45-8fb9-d0a96d91eb7d",
+   "appeal": "홍역은 앓고 끝나는 병이 아니다 — 면역 기억을 지워 몇 년간 다른 병에 약하게 만든다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "b344e026-b80e-4105-b261-4c38dacddcf6",
+   "appeal": "가을 숲과 들에서 무엇을 볼 수 있을까? 블라이튼이 아이들을 위해 쓴 계절 자연 안내서.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b351ad5f-50fa-41f9-b0e4-0067f23bb7b7",
+   "appeal": "네팔 원주민 음식의 역사를 되찾으려는 요리 연구가와의 인터뷰.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3522072-e06d-459b-9553-43a7e0f0b155",
+   "appeal": "새 학교로 전학 온 토끼는 친구를 사귈 수 있을까? 1등이 전부는 아니라는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b35b27f6-4635-48ba-8cad-6f8cc2525366",
+   "appeal": "베테랑 투수 맥스 셔저가 토론토 블루제이스로 돌아온다 — 짧은 야구 뉴스.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b36cff78-26dc-4ba3-8792-6d249889b04e",
+   "appeal": "컴퓨터처럼 생각한다는 건 무엇일까? 문제를 쪼개고 해법을 설계하는 컴퓨팅 사고.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b373ac36-e2a3-4511-9e35-3b55204bd7cd",
+   "appeal": "버지니아 울프의 단편 — 파티 밤 정원에서 한 여인이 삶을 정리해 보는 순간.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b37d5711-405e-4f7a-85b1-ccd2cf009e6b",
+   "appeal": "아내를 잃고 무너진 본드가 일본으로 — 죽음의 정원에 숨은 숙적을 쫓는 007 12권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "『007 두 번 산다』",
+     "url": "https://en.wikipedia.org/wiki/You_Only_Live_Twice_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "b3a9cf66-1ec3-48ec-a7f3-ea5b31468043",
+   "appeal": "신장 질환 환자는 무엇을 먹어야 할까? 생애 주기별 신장 건강과 영양 간호.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3b96e86-8dd5-4fc2-b48f-24d2feada7a5",
+   "appeal": "반(反)젠더 흐름이 세계로 번지며 레즈비언·양성애·퀴어 공동체가 받는 타격.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3de199d-aa5f-4509-bc7d-096840321f68",
+   "appeal": "말하는 동물들이 가득한 탑 — 언어가 뒤엉키는 바벨탑 패러디 SCP.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3eeded0-bc71-43af-9a4a-fb0e66a09072",
+   "appeal": "NASA가 달에 기지를 짓는다면 어떤 모습일까? 학생용 쉬운 설명.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3ff813e-aa5c-403d-a53c-809a651fa99d",
+   "appeal": "국장 끝에 엘리자베스 2세가 안장됐다 — 70년 재위를 마감한 날의 기록.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b40c1225-dac9-4f64-8d41-25ca596f0ef0",
+   "appeal": "보비 쌍둥이가 라디오 드라마에 출연하게 된다 — 오래된 시리즈 30권.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b4112046-0afa-4475-b84d-a2c6004976b3",
+   "appeal": "『원 배틀 애프터 어나더』가 작품상 포함 오스카 6관왕 — 올해 시상식 결과 뉴스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b41c62f5-5400-47da-8026-389d0aa36885",
+   "appeal": "미국인은 실제로 무엇으로 죽는가, 그리고 뉴스는 무엇을 다루는가 — 둘 사이의 큰 차이.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "b41c8bc9-9ef6-40a9-b911-f935c89ae20e",
+   "appeal": "'에르도안 모욕' 죄로 징역형을 받은 스웨덴 기자 — 언론 자유를 둘러싼 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b453895f-89e4-4bd3-bdd7-6f8835ca2713",
+   "appeal": "건물 안에서 웃는 남자들 — 웃음이 공포가 되는 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b469fb7b-10b3-40a0-ba0f-95833bd72159",
+   "appeal": "파푸아뉴기니를 강타한 강진 소식 — 피해와 여진을 전한 짧은 뉴스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b4928d31-d5a5-40fa-ab9a-2a68fb5d5fc1",
+   "appeal": "SCP-001 후보 제안서 — 오컬트 전쟁과 음성 기록이 얽힌 거대한 서사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b4a2c1dd-eb8c-422e-8158-476c56ac6758",
+   "appeal": "차고에서 온라인 서점을 시작해 세계 최고 부자가 된 제프 베이조스의 생애.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b4ba1a66-f05a-40e5-88ab-c4b12d9f5af1",
+   "appeal": "스페인·프랑스·네덜란드는 아메리카에서 어떻게 경쟁했나 — 식민지 쟁탈의 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b4be63ff-7f83-4bbb-ae90-b7dc44a6d7e6",
+   "appeal": "방콕 항구에서 불법 전자 폐기물 238톤이 압수됐다 — 버려진 전자제품은 어디로 가는가.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b4be75ac-1585-43b4-8275-e65921f4351f",
+   "appeal": "\"나쁜 학생은 반항하는 학생일지도\" — 무대를 새 투쟁의 장으로 삼은 태국 학생 극단.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b4e57f57-dfdb-441c-897e-010a75428dab",
+   "appeal": "노예로 팔려 갈 처지의 소년 샤스타와 말하는 말 브리가 나니아를 향해 도망친다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "『말과 소년』",
+     "url": "https://en.wikipedia.org/wiki/The_Horse_and_His_Boy"
+    }
+   ]
+  },
+  {
+   "id": "b51ed00e-fb91-4767-8b08-6ca30bc4ee92",
+   "appeal": "화성에 첫 착륙하면 거액의 상금 — 우주선에 몰래 탄 밀항자의 1930년대 SF.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b521b83f-041f-4ed5-ad70-5a66448bd37a",
+   "appeal": "사진 한 장, 태그 하나가 정체를 드러낼 수 있다 — 세르비아 성소수자들의 온라인 생존 전략.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b521fad0-eac7-4563-b93a-5d589c3f7494",
+   "appeal": "로랑티드 출신 장 베뤼베가 아카디아 블로미동 곶에서 뿌리를 찾는 프랑스어 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "b52d035b-2f3e-4e06-88ea-dca91fffa554",
+   "appeal": "결승에서 세 번 진 카메룬 여자 축구팀이 마침내 아프리카 정상에 올랐다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b53bf689-f867-4f0a-aa63-4da5d02ae089",
+   "appeal": "무엇을 먹느냐가 심장에 어떤 영향을 줄까? 심혈관 건강을 위한 영양 간호.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b551ef60-4844-4d22-9089-aa66ffa242bb",
+   "appeal": "WWE에서 활약한 레슬러 존 후버가 41세로 세상을 떠났다는 부고.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b55c2036-b191-4252-8527-460fa80fed85",
+   "appeal": "왕국에 큰 문제가 생겼다 — 어린 공주 바하티가 직접 해결에 나선다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b55fa266-1afc-4c95-a3d3-e18a9e56e5e8",
+   "appeal": "할아버지 댁에서 방학을 보내는 열다섯 살 사촌 윈과 가이의 장난이 엉뚱하게 흘러간다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "b56951c8-a843-4984-8e56-9e22c86cecf0",
+   "appeal": "\"나는 어디에나 있고 너는 매일 나를 쓴다\" — 정답을 맞혀 보는 수수께끼 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5833b03-d579-4abe-969d-7b089040cfb0",
+   "appeal": "글로벌 보이스가 이달 조명하는 '디지털 공동체' — 기획 소개와 후원 안내.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5878295-fa24-419f-b8ba-3a6f37a09b49",
+   "appeal": "확진자 세 명에 학교가 열흘 문을 닫았다 — 북마리아나 제도의 코로나 대응.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5a27636-29dc-4ccb-92b2-bc499f7f5285",
+   "appeal": "모래폭풍에 묻혀 혹만 보이는 낙타 — 사람들은 그걸 걸어 다니는 산으로 착각한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5a91a31-d41f-4510-9615-f2d71666b528",
+   "appeal": "가장 건강한 나라 수준이면 매년 30만 명의 산모를 살릴 수 있다 — 모성 사망 데이터.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b5b701b8-79a7-4096-ab96-b01192fbd024",
+   "appeal": "천재 음악가 장 크리스토프의 생애 대하소설 8권 — 프랑스어 원문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "b5d817ea-c218-4ec7-8a5d-e449ce13e0bd",
+   "appeal": "어느 지도에도 없는 '동사모트라케 이슬람 공화국' — 존재하지 않는 나라 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5df2b8c-ba35-4b20-af10-91ca3629bde5",
+   "appeal": "\"사무실로 돌아오지 않으면 사직한 걸로 간주\" — 일론 머스크의 이메일이 유출됐다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5e0b8f5-b136-49f6-97fc-054faded5c3d",
+   "appeal": "식물은 빛을 어떻게 당분으로 바꿀까? 광합성의 명반응과 캘빈 회로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5fa0808-5657-4c17-99dc-0773cb3f7605",
+   "appeal": "\"매우 힘겨운 투쟁\" — 김정은이 경제 어려움을 직접 경고한 연설 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5fd84c0-09fe-43ce-b697-b8f09cc61c2e",
+   "appeal": "10초마다 한 아이가 백신 덕분에 산다 — 50년 동안 1억 5천만 명.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "b622d8e7-afe2-4ad3-9920-c0247dd93ca5",
+   "appeal": "뉴욕을 들썩이게 한 빨간 머리 밀리의 이야기 — 1930년대의 대담한 연애 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b636a8aa-a7d4-4d3b-a49c-37a1fb396ad7",
+   "appeal": "입사 지원서를 낸 존재가 '기괴한 고대의 것'이라면? 부조리 코미디 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b64acafc-ee7d-4067-b9ac-6ecc2c4df8fe",
+   "appeal": "캐나다 포스트하드코어 밴드 알렉시스온파이어를 쉬운 영어로 소개한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6506612-54da-40cb-a944-5d71cdfe917e",
+   "appeal": "땔감을 구하러 간 세 친구가 어둠 속에서 길을 잃었다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b651c777-62c1-4359-9823-f29a890cdebc",
+   "appeal": "호텔 야간 탐정이 지켜보는 기다리는 여자 — 챈들러 특유의 쓸쓸한 누아르 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b658a39a-540a-4548-9a98-ca5026b8f009",
+   "appeal": "열대 폭풍을 감시할 NASA의 작은 위성이 뉴질랜드에서 처음 발사됐다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6679fe5-337e-4c7b-b28c-8f91849a873f",
+   "appeal": "엉덩이는 몸에서 무슨 일을 할까? 근육과 해부를 쉬운 영어로 설명한 문서.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  }
+ ]
+}

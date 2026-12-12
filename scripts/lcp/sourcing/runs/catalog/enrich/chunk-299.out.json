@@ -1,0 +1,429 @@
+{
+ "items": [
+  {
+   "id": "009e21d2-bfc7-4295-a2b6-861900fce0ba",
+   "appeal": "오래된 집의 주인들을 따라 애너폴리스의 사람과 역사를 만난다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "00a9a89a-0a67-4798-ba90-600de2cda257",
+   "appeal": "기사도 소설은 어떻게 스페인에서 식민지의 독자에게 건너갔을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "00c511fe-22c3-4048-946a-b25329157928",
+   "appeal": "텔레비전과 그 안의 인물들을 백과의 시선으로 살펴보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "028cb3b8-9212-4314-bcdd-892e01102640",
+   "appeal": "배우 메이 머리의 삶으로 한 시대의 영화계를 들여다보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "03bd3a17-1917-406d-b6dd-5bfba6b0d934",
+   "appeal": "회고록이라는 형식을 택한 소설 속 메이지의 목소리를 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "03c46e1f-2b09-4d0b-be04-198fa08bcc4d",
+   "not_a_work": true,
+   "why": "근세 영어 소설의 서지 목록"
+  },
+  {
+   "id": "0493cc86-7041-4391-9031-a87357b1fa96",
+   "appeal": "자유를 향한 채닝의 생애를 성직자의 삶과 함께 읽어보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "04f120fc-dcc6-4c5b-bd7d-7ea8bd5cfee4",
+   "appeal": "시카고를 무대로 한다는 소설에서 도시와 삶의 만남을 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0534f886-e4df-4080-b370-16dbcdbb75bb",
+   "appeal": "가난한 시골의 결혼과 마음의 갈등을 뉴잉글랜드의 겨울에서 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "자살 시도",
+    "빈곤"
+   ]
+  },
+  {
+   "id": "05587b1d-4910-4180-b3bc-7252f58c12a6",
+   "appeal": "피아노와 소외의 연감이라는 두 제목이 어떤 형식을 열까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "05e36191-73b3-4b82-a230-68020f51df83",
+   "appeal": "기독교적 금욕의 삶을 다룬 소설은 평화를 어떻게 물을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0669d253-b388-48ed-a16e-638776d33622",
+   "appeal": "리처드 새비지라는 인물을 소설로 다시 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "07278394-778c-45c4-9dbf-add549299adb",
+   "appeal": "펜과 잉크로 그린 초상과 함께 유명 인사들의 삶을 들여다보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "074e9286-2d6a-4b2f-93d5-f1035bbabad1",
+   "appeal": "세네카인과 개척민의 역사를 포로가 된 사람의 이야기로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "식민지·포로 생활"
+   ]
+  },
+  {
+   "id": "080474b9-812b-426a-a6e9-01be989f2d48",
+   "appeal": "작은 체구의 카우보이는 크기와 키의 문제를 어떻게 마주할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "08a30ce3-520b-4f29-9640-cbce35057b54",
+   "appeal": "함께 계속 갔다는 제목이 어떤 인연의 여운을 남길까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "08f0f997-ce58-4544-bce8-593b19bb1e04",
+   "appeal": "해외 특파원들이 공적인 보도 뒤에서 들려주는 사연을 모아 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "09ad6237-1358-45df-93e5-4434f07af659",
+   "appeal": "소녀와 거위, 예술가가 만나는 뉘른베르크의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "09e38163-b476-46c5-843d-b9d827480c72",
+   "appeal": "포크너의 풍자 소설에서 모여든 사람들의 대화를 살펴보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b56334e-5fce-46f1-9675-6ef3b85b6513",
+   "appeal": "미국의 멕시코인 이주 경험을 판초라는 인물의 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 비하 표현"
+   ]
+  },
+  {
+   "id": "0bf8ae9a-bf6e-43e7-9099-6fa2f01bf6b8",
+   "appeal": "대통령의 아들 태드 링컨을 소설의 인물로 만나보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c3b1442-7054-49b3-bcdd-674deb09d1a3",
+   "appeal": "에티오피아 황후 타이투의 삶을 소설로 따라가 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c77786e-d6ac-4746-bdb8-2427fee5c05d",
+   "appeal": "옛 캘리포니아의 인물과 역사가 바람 위 외침의 이야기에 담긴다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0cbe9bf7-793d-4c83-89e1-7dc97a64b27e",
+   "appeal": "버마의 카렌 사람들을 소재로 한 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ce1c705-be8e-40bb-a7aa-a551b308e8c8",
+   "appeal": "돛단배를 가리키는 제목과 함께 바다 이야기로 향해보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d206906-75be-4d32-a261-236e2a58efe5",
+   "appeal": "브래들리 의사가 기억하는 삶이라는 제목에 귀 기울여 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e329fd5-01b2-41e2-ba2d-67146069d99a",
+   "appeal": "미국 남북전쟁을 소재로 삼은 여러 단편의 시선을 비교해 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "0e5511a3-f07e-4ec6-8e5c-bdeaf10e796c",
+   "appeal": "시인 로버트 헤릭을 소설 속 인물로 새롭게 만나보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f048f5d-6e39-4edb-bbb4-4495e71e15b7",
+   "appeal": "미시간 구리 광산 지역에 정착한 사람들의 삶을 소설로 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f378643-5a17-4f93-ade4-79d2a171e802",
+   "appeal": "뉴욕 북부의 삼백 년을 가로지르는 기록과 서사를 따라가자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "10858d20-2106-4ede-bb67-a411f59360ca",
+   "appeal": "넬슨 듀이를 소설 속에서 만나는 거울의 그림자를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "10f37282-cbb4-4e26-9fec-79a3ef0834b1",
+   "appeal": "역사도서관 전시 인형이 가리키는 인물들의 생애를 살펴보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "125e2bdc-ce62-40a7-b74c-a329ed64ea55",
+   "appeal": "전시 런던의 소방대 이야기를 통해 위기의 도시를 만난다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "127c8d83-4128-421a-b177-7501334c0c8a",
+   "appeal": "포트 커니의 학살과 캐링턴을 서부의 역사소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "학살"
+   ]
+  },
+  {
+   "id": "134e3547-13bc-47e8-8638-4cdb8d7c57de",
+   "appeal": "엘리자베스 시대의 영어 이야기들에서 옛 서사의 결을 만나보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "135f8b27-2ed5-4fb9-bf2c-527f4e6dd54c",
+   "appeal": "중국에서 시작된 여정을 작가 마이마이 쯔의 삶으로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "1374270d-3742-440c-98d5-ffd1d869c38c",
+   "appeal": "어린 낙타를 주인공으로 한 이야기의 시선을 따라가 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "13a1d416-b9e5-4768-a8f7-7a2abe909bcb",
+   "appeal": "애플턴 가족의 연대기를 읽으며 세대가 이어지는 시간을 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "13f20369-47d0-441c-a0b8-6a5b4a4a83d6",
+   "appeal": "버지니아 농장 생활과 아프리카계 미국인 민담을 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "옛 농장 사회"
+   ]
+  },
+  {
+   "id": "145c61ed-1754-48df-93cd-b9e8665c44f9",
+   "appeal": "초기 기독교와 로마의 역사를 소설 속에서 마주해 보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1585c68b-bd42-4c25-9a30-e2713eb39995",
+   "not_a_work": true,
+   "why": "초기 뉴욕 대출 도서관의 소설 서지 목록"
+  },
+  {
+   "id": "1621a864-98e6-420b-8ab4-08eaa55507f9",
+   "appeal": "찰스와 메리 램의 삶을 전기소설의 목소리로 만나보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

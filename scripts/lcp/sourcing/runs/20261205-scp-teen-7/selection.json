@@ -1,0 +1,122 @@
+{
+  "picks": [
+    {
+      "key": "scp 096|dan",
+      "why": "얼굴을 본 사람을 끝까지 쫓는 「수줍은 남자」 — 가장 유명한 SCP, 규칙 하나로 긴장",
+      "rights_basis": {
+        "author": "Dr Dan",
+        "author_death_year": null,
+        "death_year_source_url": "https://scp-wiki.wikidot.com/scp-096",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://scp-wiki.wikidot.com/scp-096",
+        "translator": null
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "key": "scp 049|gabrieljade",
+      "why": "「역병」을 고친다는 역병 의사 — 대화 기록으로 인물을 읽는 재미",
+      "rights_basis": {
+        "author": "Gabriel Jade, djkaktus",
+        "author_death_year": null,
+        "death_year_source_url": "https://scp-wiki.wikidot.com/scp-049",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://scp-wiki.wikidot.com/scp-049",
+        "translator": null
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "key": "scp 035|crow",
+      "why": "말을 거는 가면 — 설득과 조종을 다루는 심리 공포",
+      "rights_basis": {
+        "author": "Kain Pathos Crow",
+        "author_death_year": null,
+        "death_year_source_url": "https://scp-wiki.wikidot.com/scp-035",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://scp-wiki.wikidot.com/scp-035",
+        "translator": null
+      },
+      "cautions": [
+        "공포",
+        "폭력"
+      ]
+    },
+    {
+      "key": "scp 093|unknownauthor",
+      "why": "거울 너머 다른 세계 탐사 기록 — 모험형 SCP",
+      "rights_basis": {
+        "author": "Unknown Author, NekoChris",
+        "author_death_year": null,
+        "death_year_source_url": "https://scp-wiki.wikidot.com/scp-093",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://scp-wiki.wikidot.com/scp-093",
+        "translator": null
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "key": "scp 2006|weizhong",
+      "why": "무서워지려 애쓰는데 하나도 안 무서운 존재 — 유머로 읽는 SCP",
+      "rights_basis": {
+        "author": "weizhong",
+        "author_death_year": null,
+        "death_year_source_url": "https://scp-wiki.wikidot.com/scp-2006",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://scp-wiki.wikidot.com/scp-2006",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "scp 2317|drclef",
+      "why": "다른 세상으로 통하는 문과 그 너머에 갇힌 존재 — 격리 절차가 점점 무거워지는 서사",
+      "rights_basis": {
+        "author": "DrClef",
+        "author_death_year": null,
+        "death_year_source_url": "https://scp-wiki.wikidot.com/scp-2317",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://scp-wiki.wikidot.com/scp-2317",
+        "translator": null
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "key": "scp 895|aelanna",
+      "why": "카메라에 찍히면 영상이 일그러진다 — 짧고 기묘한 관찰 기록",
+      "rights_basis": {
+        "author": "Aelanna",
+        "author_death_year": null,
+        "death_year_source_url": "https://scp-wiki.wikidot.com/scp-895",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://scp-wiki.wikidot.com/scp-895",
+        "translator": null
+      },
+      "cautions": [
+        "공포"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "scp 682|drgears",
+      "title": "SCP-682: Hard-to-Destroy Reptile",
+      "reason": "폭력 묘사가 많아 차점"
+    },
+    {
+      "key": "scp 3001|ouroboros",
+      "title": "SCP-3001: Red Reality",
+      "reason": "길고 추상적 — 차점"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "이미 발행한 173·087·3008 제외 · 유명 고전 + 유머·모험·관찰 기록으로 고르게 · 폭력 강한 682 차점"
+}

@@ -1,0 +1,663 @@
+{
+ "items": [
+  {
+   "id": "24c1b47e-30f6-440a-8e80-4d4cc7d0154e",
+   "appeal": "이름이 모두 「스미스」인 백만장자들이 맑은 하늘에서 떨어진 번개에 쓰러진다 — 닥 새비지의 추리 모험.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "24d1a659-aefe-4aa8-bbd6-489bc950b757",
+   "appeal": "달을 돌고 온 아르테미스 2호의 열 방패는 제대로 버텼을까? NASA의 정밀 분석 결과.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "24d1a65f-c862-4fa5-951c-0fdf61bfeba0",
+   "appeal": "추수철, 마을 아이들이 들판에 모여 연을 날린다 — 높이 날아라, 연아!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "24d77ebc-3e4e-47ed-8edc-e3f4054cdf48",
+   "appeal": "쓰면 다른 차원으로 가는 방독면 — 그곳에서 기다리는 존재는?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "24e92e90-8479-4bae-9b8b-2b656dc8b499",
+   "appeal": "경쟁과 규칙이 있는 몸놀이, 스포츠 — 무엇을 스포츠라 부를까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "24ed59a5-626a-4eb0-99bc-8d061e777a72",
+   "appeal": "#스톰사이트19 — 사람들이 재단 기지로 몰려간다면? 소셜미디어 시대의 대체역사 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "24f7c9aa-3fbc-4f35-916f-27ef774f9d88",
+   "appeal": "죽은 뒤 무슨 일이 일어날까? 이 문서는 그 답을 알려 주지만, 알고 싶지 않을지도 모른다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "24fd60cc-3253-493a-938d-a5e9307bc9dc",
+   "appeal": "미국 부동산 중개인이자 리얼리티 TV 출연자 마우리시오 우만스키에 대한 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "2504e09a-919f-4123-b321-54e6b5642861",
+   "appeal": "영국이 정크푸드 할인과 광고 제한을 미뤘다 — 생활비 위기와 건강 정책 사이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "250fd254-711d-422d-9b90-6eb544037cd2",
+   "appeal": "「지속 가능한 고기」라도 덜 먹는 쪽이 대개 낫다 — 탄소 발자국 비교.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "251017f7-e874-461f-b2a7-a8697d4fa42d",
+   "appeal": "콜레라가 휩쓴 프로방스, 지붕 위로 피신한 이탈리아 기병 장교 앙젤로 — 지오노의 프랑스어 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "Le Hussard sur le toit",
+     "url": "https://en.wikipedia.org/wiki/Le_Hussard_sur_le_toit"
+    }
+   ]
+  },
+  {
+   "id": "2514ce1a-9f33-41a2-a30f-c592a81c0717",
+   "appeal": "처형 명령 — 클레프 박사가 등장하는 액션 범죄물 SCP 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "25150ba3-114a-4314-9761-e51de8086b4e",
+   "appeal": "정부는 코로나 검사 데이터를 어떻게 공개해야 쓸모 있을까? 실무 권고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "2520092a-3419-4f95-bc6f-b2b0aa68f6e4",
+   "appeal": "언덕과 금문교, 케이블카의 도시 샌프란시스코 — 골드러시부터 오늘까지.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "252f9832-dd29-4681-b788-c866e171407e",
+   "appeal": "코로나19 팬데믹이 세계를 어떻게 바꿨는지 데이터로 정리한 주제 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "252fc0eb-9321-4fee-a735-6baf9df1724d",
+   "appeal": "페르시아 고양이를 맡은 조카, 제인의 아기 — 에이번리 사람들의 소소하고 따뜻한 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Further Chronicles of Avonlea",
+     "url": "https://en.wikipedia.org/wiki/Further_Chronicles_of_Avonlea"
+    }
+   ]
+  },
+  {
+   "id": "2549f36d-4851-41cc-8478-c6c075d6978b",
+   "appeal": "「누가 응답할까?」 — 10년형을 받은 홍콩 민주화 운동가 조슈아 웡은 잊힐까 두렵다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "254d79cf-e045-4523-8082-e57232e9913b",
+   "appeal": "남아공 출신 인권 변호사 나비 필레이 — 유엔 인권최고대표를 지낸 인물.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "2581e847-71c4-40b0-84c3-76c71b990319",
+   "appeal": "이스라엘의 법이 어떻게 불평등을 합법화하는가 — 강한 주장을 담은 비판 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "258acf7d-a103-482c-a44c-8630307908d6",
+   "appeal": "나라마다 무엇을 얼마나 키울까? 세계 농업 생산을 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "258f9ccc-80be-482d-abca-6e1cbe275a93",
+   "appeal": "현실이 무너질 때 살아남는 법 — 클레프 박사의 「책」에서 뽑은 웃긴 발췌.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2597a3eb-3713-4d23-971c-bc9986a3ca3d",
+   "appeal": "생각 자체를 암살하려는 시도 — 3000번대 종말 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "259d0769-4249-46c6-ba82-248eb8b84977",
+   "appeal": "파티에서 처음 만난 두 사람이 나누는 짧은 대화와 그 아래 흐르는 마음 — 울프의 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "25bc74bb-2bdd-46e5-b510-a32553b12f72",
+   "appeal": "캐나다 개척지 정착 문제를 다룬 연구 보고서들을 이니스가 검토한 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "25be87b1-c0ac-4530-b725-4a3b999a1fe0",
+   "appeal": "메기와 함께 바다를 탐험하던 쿠쿠 — 갑자기 악어가 쫓아온다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "25c1c4cd-34ba-41b6-8c10-db3ec403727d",
+   "appeal": "코로나19로 세계에서 몇 명이 숨졌을까? 나라별 사망 데이터.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "25c886c3-8f92-419c-9a92-02c2655e0d33",
+   "appeal": "땅속 마그마가 터져 나오는 산, 화산 — 어떻게 생기고 왜 폭발할까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "25d0996b-2a33-40d7-b0f3-480782ba96e1",
+   "appeal": "누가 원조를 주고 누가 받을까? 해외 원조가 실제로 효과를 낸 사례까지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "25dd2ec3-94e0-4da6-9555-b5143a25aa32",
+   "appeal": "텃밭에 새로 심어 볼 만한 과일과 채소 — 이번엔 무엇을 키워 볼까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "25e7ffbe-c68a-4630-b6c7-f15b98f16cf2",
+   "appeal": "「상어의 부재」 — 상어가 없는 곳에 상어가 있다? 말장난 같은 SCP.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "25f4cd1e-a311-4588-94fa-c41fbb845463",
+   "appeal": "1880년대 전에는 왜 높은 건물을 못 지었을까? 미국에서 탄생한 마천루 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "25fe97df-5b1b-4609-9eac-12475b6ae5ba",
+   "appeal": "어떤 수프도 아빠가 끓여 준 맛 — 아이를 위로하는 그릇 SCP-348, 가슴 아픈 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "26220506-a89a-4454-b7e1-414dabde27df",
+   "appeal": "우크라이나와 미국이 광물 협정을 맺었다 — 전쟁과 자원이 얽힌 거래.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "262ee746-f500-41ab-8289-70dbf1e4f00e",
+   "appeal": "모이기도 위험해진 토고 — 시민들은 시위 방식을 어떻게 새로 만들까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "263ac944-15b4-4fdd-a436-48f3a1fd0e04",
+   "appeal": "고장 난 외계 파괴 병기 — 다행일까, 더 큰 재앙의 전조일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "2642384c-ec55-43b3-8d98-42d1d7557f84",
+   "appeal": "이 문서의 대상이 무엇인지는 아무도 기억 못 한다 — 「무엇이 아닌지」만 남은 SCP-055.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "26570422-e6b3-4cc5-8e65-a97ae09f5815",
+   "appeal": "카이사르, 몬트로즈, 고든 장군… 버컨이 쓴 역사 인물 평전 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "26612696-bfab-43a9-bf7c-ab9374f2d443",
+   "appeal": "우울증은 복잡하다 — 우울증에 대한 이해가 시대에 따라 어떻게 바뀌었을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "267b8f37-5e3a-4da4-a77c-4304e3a2b6e1",
+   "appeal": "스페인, 프랑스, 원주민, 멕시코, 미국이 미 남서부를 두고 다툰 역사 — 영광, 신, 금.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "2686d6d6-aa30-48f7-8b3f-a5c3714673ef",
+   "appeal": "에너지 생산과 소비는 나라마다 얼마나 다를까? 데이터 탐색.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "269e5698-6e59-4deb-a93c-05acda549375",
+   "appeal": "아일랜드 에너지 회사가 가스·전기 요금을 올렸다 — 가정이 얼마나 더 낼까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "269f57d8-0e0f-4ca7-88f7-7e7e70f24437",
+   "appeal": "런던을 공포에 몰아넣는 수수께끼 살인마 「잭 오 랜턴」을 스코틀랜드 야드가 쫓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "26a0e6f6-7150-488d-a975-c8eafc2c040e",
+   "appeal": "페이스와 데이비드는 정말 납치됐을까? 브링킨 탑에 숨겨진 이상한 루비의 비밀.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "26ac41d0-7da6-4146-8b55-572aff7fd74e",
+   "appeal": "키르기스스탄에서 대통령과의 공개 만남이 「정의를 구하는 자리」가 되고 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "26be42e4-1fa8-40f2-840e-4fcf8e99a2a7",
+   "appeal": "해변 너머의 바다 — 도미니카공화국이 심해 채굴 논쟁에서 내린 선택.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "26dfb79d-4867-4ebe-b33f-e0fc0cf61250",
+   "appeal": "힘은 운동을 어떻게 바꿀까? 뉴턴의 세 법칙을 다루는 물리 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "26e5116a-a14a-415b-8ce2-77885c677cc6",
+   "appeal": "곰이 통치하는 동물 왕국 — 진지한 SCP-1845의 기묘한 기록.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "26fbe9a9-097c-499f-9208-08faf5a821f4",
+   "appeal": "뉴질랜드가 남아공을 꺾고 2024 여자 T20 크리켓 월드컵에서 우승했다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "27231f98-645e-487d-8295-ccc4ce4d4c14",
+   "appeal": "등대 「악마의 바위」로 간 다섯 친구 — 폭풍과 숨겨진 보물.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "272387a1-361d-482d-8730-9f4da866444a",
+   "appeal": "워런 비티와 애닛 베닝의 딸, 배우 엘라 비티에 대한 짧은 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "274b364b-5272-48b3-b78a-63e7f833d41b",
+   "appeal": "세인트 롤로스 학교에 새로 온 남매 — 블라이턴이 가명으로 쓴 학교 소동극.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2791d796-00f6-4a7c-abcf-023748d2a033",
+   "appeal": "1909~1922년 몽고메리가 잡지에 실은 단편 모음 — 캐나다 시골 사람들의 작은 사건들.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "27981140-6ab9-47db-8c1f-1aa113607361",
+   "appeal": "대공황에서 캐나다는 어떻게 회복했나 — 원자재 생산의 역할을 분석한 1934년 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "2799fce2-2a74-48a1-b6b6-c9fb7fef715a",
+   "appeal": "웹사이트를 만드는 언어 PHP — 어떻게 생겨났고 무엇에 쓰일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "279f4f5b-672d-4c43-9080-f3029cf6460e",
+   "appeal": "OWID 그래프의 「아시아」「아프리카」 등 세계 지역은 어떤 나라로 이뤄질까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "27a5fe0d-88bb-4b05-99c2-c5a6cac814c7",
+   "appeal": "오키나와 헤노코 앞바다에서 교토 학생들을 태운 배가 뒤집혀 사망자가 나왔다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "27cc117f-29e8-4de9-bb74-9cb1a6afe92c",
+   "appeal": "악역 단골 조연이었던 미국 배우 에드 로터에 대한 짧은 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "27d52d93-8c24-4b22-9261-44de18f9cb1e",
+   "appeal": "「세상에서 가장 영리한 여자」 등 단막극 아홉 편 — 무대에 올리기 좋은 희극들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "27fa02fb-2615-4dd3-a91f-dd60ef4875b8",
+   "appeal": "소설가가 되기 전 헉슬리는 시인이었다 — 신화 「레다」를 다시 쓴 초기 시집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "2801fcad-77b1-44f3-81af-e31728027256",
+   "appeal": "「곰에 대해 풀어라」 — 수학 문제처럼 생긴 부조리 SCP.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  }
+ ]
+}

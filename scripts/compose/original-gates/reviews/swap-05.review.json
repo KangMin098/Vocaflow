@@ -1,0 +1,351 @@
+{
+  "reviewer": "o-review-swap-05",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T22:00:00+09:00",
+  "chunk": "05",
+  "reviews": [
+    {
+      "article_id": "b7615541-cfad-467a-adfc-1b2623236942",
+      "content_hash": "a2991363958c2a3402febf1624abdba17882c21d6ef8eea13edeb0b10a235df7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 핵심 기제(해류의 열 운반·멕시코 만류/래브라도 해류 대비)는 맞으나 세부 표현이 부정확: \"Norway lies further north than most of Canada\"는 면적 기준으로 과장(노르웨이 58–71°N, 캐나다 영토 상당 부분이 60°N 이북), 만류는 \"멕시코 근처\"보다 플로리다 해협 발원이며 노르웨이 해안에는 북대서양 해류·노르웨이 해류로 이어짐, \"Norway, on the northern edge of Scandinavia\"는 지리적으로 어색(스칸디나비아 반도 서부). 내륙 피오르는 일부 결빙함",
+      "evidence": [
+        {
+          "claim": "해수는 공기보다 열을 오래 보존(비열이 큼)",
+          "source": "Specific heat of seawater — standard oceanography",
+          "ok": true
+        },
+        {
+          "claim": "멕시코 만류 계열 난류가 노르웨이 해안을 따뜻하게 해 항구가 겨울에도 얼지 않음",
+          "source": "NOAA Ocean Service, \"What is the Gulf Stream?\"; Norwegian Atlantic Current literature",
+          "ok": true
+        },
+        {
+          "claim": "래브라도 해류가 북극 찬물을 그린란드·캐나다 쪽으로 운반",
+          "source": "NOAA / Encyclopaedia Britannica \"Labrador Current\"",
+          "ok": true
+        },
+        {
+          "claim": "노르웨이가 캐나다 대부분보다 북쪽",
+          "source": "Britannica 위도 자료 — 면적 기준 부정확",
+          "ok": false
+        },
+        {
+          "claim": "만류가 멕시코 근처에서 시작",
+          "source": "Britannica \"Gulf Stream\" — 플로리다 해협·멕시코만 순환에서 시작, 단순화",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "b7615541-cfad-467a-adfc-1b2623236942",
+      "content_hash": "a2991363958c2a3402febf1624abdba17882c21d6ef8eea13edeb0b10a235df7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 문법 오류는 없음. \"on the northern edge of Scandinavia and the European continent\"는 부자연스럽고 사실상도 어색 — \"in the north of Europe\" 등으로 고칠 것 권장"
+    },
+    {
+      "article_id": "b8e176ff-6230-4a7b-8002-c03ed1c397b3",
+      "content_hash": "0cd77dccdce00600cfdbad3bb63b6090013e0738219186ba416cd433b6e14183",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "방열판의 열은 금속에서 접촉 공기로 전달되고 공기가 빠져나가야 계속 냉각됨",
+          "source": "Incropera, Fundamentals of Heat and Mass Transfer — convection",
+          "ok": true
+        },
+        {
+          "claim": "핀 간격이 너무 좁으면 유동이 막혀 성능 저하",
+          "source": "Bar-Cohen & Rohsenow (1984) optimum fin spacing",
+          "ok": true
+        },
+        {
+          "claim": "핀 수를 늘리면 어느 지점 이후 오히려 온도 상승",
+          "source": "Optimal fin spacing studies — heat sink design literature",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "b8e176ff-6230-4a7b-8002-c03ed1c397b3",
+      "content_hash": "0cd77dccdce00600cfdbad3bb63b6090013e0738219186ba416cd433b6e14183",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 마지막 문장의 콤마 연결(\"two needs ..., area to give ...\")은 다소 길지만 이해 가능"
+    },
+    {
+      "article_id": "bc4af213-07a4-4f1d-b13a-cc35ad0493bc",
+      "content_hash": "c448e4bf6a3ea40d7d4a19691c9395de93fab3657f002ae6baaf01e62fecf60a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "통증은 조직 손상 이전에 과부하를 알리는 보호 신호",
+          "source": "Melzack & Wall; IASP pain definition; Butler & Moseley, Explain Pain",
+          "ok": true
+        },
+        {
+          "claim": "선천성 무통증 환자는 수명이 짧은 경우가 많음",
+          "source": "Nagasako et al., Pain 2003 \"Congenital insensitivity to pain: an update\"",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "bc4af213-07a4-4f1d-b13a-cc35ad0493bc",
+      "content_hash": "c448e4bf6a3ea40d7d4a19691c9395de93fab3657f002ae6baaf01e62fecf60a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "bdef367c-bd7a-4b7e-a771-717d51908fd2",
+      "content_hash": "ad698d60f7995c0e778529f2b6fd974168098859116d88216cd22ef3a21fd1e2",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인(헤지 표현 포함). 단 \"숙주를 빨리 죽이는 기생체가 불리하다\"는 진화생물학에서 trade-off 가설로 단서가 붙는 일반화이며 \"usually\"로 완화됨",
+      "evidence": [
+        {
+          "claim": "숙주를 빨리 죽이는 기생체는 전파 기회를 잃음",
+          "source": "Anderson & May (1982) virulence–transmission trade-off",
+          "ok": true
+        },
+        {
+          "claim": "상리공생은 조건(계절·자원)에 따라 기생 쪽으로 바뀔 수 있음",
+          "source": "Bronstein (1994) conditional outcomes in mutualism; Johnson et al. (1997) mycorrhizal continuum",
+          "ok": true
+        },
+        {
+          "claim": "식물이 건조할 때 공생균에 양분을 주고 물을 얻으나 비가 오면 이득이 줄어듦",
+          "source": "Johnson, Graham & Smith (1997) New Phytologist",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "bdef367c-bd7a-4b7e-a771-717d51908fd2",
+      "content_hash": "ad698d60f7995c0e778529f2b6fd974168098859116d88216cd22ef3a21fd1e2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"well known\"은 한정적 용법에서 하이픈(\"well-known\")이 표준이나 사소함"
+    },
+    {
+      "article_id": "c7102393-6edf-4959-94ef-218d5771b4e5",
+      "content_hash": "00d062aea31aee6ace41f0f1a4d12b7fad4b8a6d457b6a8b2b385f8de8abeab7",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "c7102393-6edf-4959-94ef-218d5771b4e5",
+      "content_hash": "00d062aea31aee6ace41f0f1a4d12b7fad4b8a6d457b6a8b2b385f8de8abeab7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 첫 문단 trestle 한 개/두 개 묘사가 약간 엇갈리나 이해에 지장 없음"
+    },
+    {
+      "article_id": "ccc5b373-fbd3-41a7-b583-d943add16d1d",
+      "content_hash": "cc5b91c4b158b7052bc8cf945dea9ad43eb065126bad7598f2eda2a9e93b3198",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "ccc5b373-fbd3-41a7-b583-d943add16d1d",
+      "content_hash": "cc5b91c4b158b7052bc8cf945dea9ad43eb065126bad7598f2eda2a9e93b3198",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 문법 오류는 없으나 낱말을 끼워 넣은 듯한 어색한 표현이 여럿: \"grey with gloom\", sleet 장면의 \"white drizzle\", \"The steep hill had no track on it\", \"the verge and the kerb\"(kerb 반복). 다듬기 권장"
+    },
+    {
+      "article_id": "cf9b5346-c55b-4afd-b78e-17be7e83da3f",
+      "content_hash": "a38854d7d61f051f18704d0c28b33d04b2f189d649fe5f5e52dff7c88e59c8a0",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "과거에 샘이 바다에서 공급된다고 믿었음",
+          "source": "Biswas, History of Hydrology (1970) — 고대·중세 해수 기원설",
+          "ok": true
+        },
+        {
+          "claim": "빗물이 투수성 암석으로 스며 불투수층 위로 흐르다 사면에서 용출",
+          "source": "USGS Water Science School \"Springs and the Water Cycle\"",
+          "ok": true
+        },
+        {
+          "claim": "샘물은 수년 전 내린 비일 수 있어 가뭄에도 흐름",
+          "source": "USGS groundwater residence time",
+          "ok": true
+        },
+        {
+          "claim": "먼 곳·과거의 오염이 샘을 오염시킬 수 있음",
+          "source": "USGS / EPA groundwater contamination",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "cf9b5346-c55b-4afd-b78e-17be7e83da3f",
+      "content_hash": "a38854d7d61f051f18704d0c28b33d04b2f189d649fe5f5e52dff7c88e59c8a0",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"does not all run away across the ground as it appears to\"는 약간 어색하나 허용"
+    },
+    {
+      "article_id": "d1a3fcc7-a43f-4e68-a80c-7cf907faafe2",
+      "content_hash": "45d31b70ba4c1a90cd7d014d68bd474dc963d73abf8cb52fc511449b68fa9c63",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "고장 후 수리(사후 정비)에서 계획 교체(예방 정비)로 발전",
+          "source": "Mobley, An Introduction to Predictive Maintenance (2002)",
+          "ok": true
+        },
+        {
+          "claim": "센서로 열·소리 변화를 감지해 고장 전 교체(예측 정비)",
+          "source": "Mobley (2002); ISO 17359 condition monitoring",
+          "ok": true
+        },
+        {
+          "claim": "계획 정비가 돌발 정지보다 비용·수명 면에서 유리",
+          "source": "Mobley (2002) maintenance cost comparisons",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "d1a3fcc7-a43f-4e68-a80c-7cf907faafe2",
+      "content_hash": "45d31b70ba4c1a90cd7d014d68bd474dc963d73abf8cb52fc511449b68fa9c63",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "d20f56f5-379d-48d3-b063-5cb02000bf8b",
+      "content_hash": "38888a1c1b25b994062f49170292a5efe20c4aa43c19d0981ff919e51c08a10c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인(나머지는 논증)",
+      "evidence": [
+        {
+          "claim": "새치기는 손해가 적은 낯선 사람들에게도 즉시 제지당함",
+          "source": "Milgram et al. (1986) JPSP \"Response to intrusion into waiting lines\"",
+          "ok": true
+        },
+        {
+          "claim": "줄서기는 선착순 규범으로 자기 감시됨",
+          "source": "Mann (1969) American Journal of Sociology \"Queue culture\"",
+          "ok": true
+        },
+        {
+          "claim": "서로 보이지 않으면 줄 질서가 무너짐",
+          "source": "Schmitt et al. (1992) / queue visibility studies; Larson (1987) Operations Research",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "d20f56f5-379d-48d3-b063-5cb02000bf8b",
+      "content_hash": "38888a1c1b25b994062f49170292a5efe20c4aa43c19d0981ff919e51c08a10c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"Anyone standing there can keep the tally\" 등 표현 자연스러움"
+    },
+    {
+      "article_id": "d282ccc7-c3dd-4999-8f0c-8dc0691ebabc",
+      "content_hash": "40d287e6be87e709da6a4a016b41673c1f1414a2b3b7d235cdf04e5d716d0362",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인(학교 팀 사례는 예시)",
+      "evidence": [
+        {
+          "claim": "경기 전 정적 스트레칭만으로는 부상 예방 효과가 거의 없음",
+          "source": "Thacker et al. (2004) Med Sci Sports Exerc systematic review",
+          "ok": true
+        },
+        {
+          "claim": "근육 온도가 높으면 파열 전 더 늘어남",
+          "source": "Safran et al. (1988) Am J Sports Med",
+          "ok": true
+        },
+        {
+          "claim": "동적 워밍업 프로그램이 부상을 크게 줄임(약 30–50%)",
+          "source": "Soligard et al. (2008) BMJ FIFA 11+",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "d282ccc7-c3dd-4999-8f0c-8dc0691ebabc",
+      "content_hash": "40d287e6be87e709da6a4a016b41673c1f1414a2b3b7d235cdf04e5d716d0362",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"raises the heat level inside the body\", \"a typical practice began\"은 약간 어색하나 사소함"
+    },
+    {
+      "article_id": "db3845d0-ed41-4029-81b5-e5973b768632",
+      "content_hash": "c117c5f4dc4fcbb80952eddeb617bb4d9f6f0907507dde547b2a093193680d61",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "진동 절연(고무 받침)으로 구조 전달음 차단",
+          "source": "Beranek & Vér, Noise and Vibration Control Engineering",
+          "ok": true
+        },
+        {
+          "claim": "작은 틈이 크기에 비해 많은 소리를 새게 함",
+          "source": "Bies & Hansen, Engineering Noise Control — transmission loss with leaks",
+          "ok": true
+        },
+        {
+          "claim": "팬 날개 형상으로 공력 소음 감소",
+          "source": "Bies & Hansen — fan noise",
+          "ok": true
+        },
+        {
+          "claim": "조용한 기기에 의도적으로 소리를 추가(버튼 클릭, 경고음)",
+          "source": "EU Regulation 540/2014 AVAS; product sound design literature",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "db3845d0-ed41-4029-81b5-e5973b768632",
+      "content_hash": "c117c5f4dc4fcbb80952eddeb617bb4d9f6f0907507dde547b2a093193680d61",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류·부자연스러운 표현 없음"
+    },
+    {
+      "article_id": "de682291-0eca-428e-9feb-adb1fd59f1bc",
+      "content_hash": "bf8105c4184a78ac7e1a5a5b054966a5c9f825fd5f28ef2d3d2ae8eef7df91e3",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "검증 가능한 사실 주장 1개 확인(나머지는 논증)",
+      "evidence": [
+        {
+          "claim": "짧은 시(소네트)는 아홉째 줄에서 전환(볼타)",
+          "source": "Preminger & Brogan, Princeton Encyclopedia of Poetry and Poetics — Petrarchan sonnet volta",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "de682291-0eca-428e-9feb-adb1fd59f1bc",
+      "content_hash": "bf8105c4184a78ac7e1a5a5b054966a5c9f825fd5f28ef2d3d2ae8eef7df91e3",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"A writer writing about\"은 중복 느낌이나 사소함; \"recognises\"는 영국식 철자"
+    }
+  ]
+}
