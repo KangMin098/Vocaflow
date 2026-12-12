@@ -37,7 +37,7 @@ export const COMPANIONS: readonly Companion[] = [
   { id: 'dragon', name: '영어 드래곤', intro: '말하기로 신뢰를 쌓고 낱말로 훈련해요', skill: 'speak', training: '말하기 훈련', stageNames: DRAGON_STAGES.map(stage => stage.name), color: '#5ed6aa', art: 'dragon', hasArt: true, voice: 'chirp' },
   { id: 'lumi', name: '루미', intro: '듣기 놀이를 할수록 귀가 밝아져요', skill: 'listen', training: '듣기 훈련', stageNames: ['달빛 알', '아기 루미', '꼬마 루미', '음표 루미', '별빛 루미'], color: '#b8a4ff', art: 'lumi', hasArt: true, voice: 'chime' },
   { id: 'momo', name: '모모', intro: '책을 읽을수록 지혜가 자라요', skill: 'read', training: '읽기 훈련', stageNames: ['책갈피 알', '아기 모모', '꼬마 모모', '책벌레 모모', '현자 모모'], color: '#ffb347', art: 'momo', hasArt: true, voice: 'page' },
-  { id: 'kiko', name: '키코', intro: '쓰기 놀이를 할수록 붓이 커져요', skill: 'write', training: '쓰기 훈련', stageNames: ['붓끝 알', '아기 키코', '꼬마 키코', '글씨 키코', '마법 붓 키코'], color: '#ff8fb1', art: 'kiko', hasArt: false, voice: 'swish' },
+  { id: 'kiko', name: '키코', intro: '쓰기 놀이를 할수록 붓이 커져요', skill: 'write', training: '쓰기 훈련', stageNames: ['붓끝 알', '아기 키코', '꼬마 키코', '글씨 키코', '마법 붓 키코'], color: '#ff8fb1', art: 'kiko', hasArt: true, voice: 'swish' },
   { id: 'nova', name: '노바', intro: '낱말을 기억할수록 별빛이 모여요', skill: 'listen', measure: 'words', training: '낱말 기억', stageNames: ['별똥 알', '아기 노바', '꼬마 노바', '별자리 노바', '은하 노바'], color: '#5ec8ff', art: 'nova', hasArt: false, voice: 'star' },
 ]
 
