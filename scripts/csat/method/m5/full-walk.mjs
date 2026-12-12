@@ -170,7 +170,10 @@ const all = {}
 for (const { exam, verdict } of plan) {
   // WALK_ONLY_EXTRA=1 이면 회차 걷기를 건너뛰고 묶음 표본 · pilot 만 걷는다
   if (process.env.WALK_ONLY_EXTRA === '1') continue
-  const done = doneBefore(exam, verdict)
+  // WALK_EXAMS=2015,M2409 이면 그 회차만 새로 걷는다(이어 걷기 무시 · production 서버 측정용) · 결과 이름에 WALK_TAG 를 붙인다
+  const forced = process.env.WALK_EXAMS ? process.env.WALK_EXAMS.split(',') : null
+  if (forced && !forced.includes(exam)) continue
+  const done = forced ? false : doneBefore(exam, verdict)
   if (done && !REWALK[exam]) {
     console.log(JSON.stringify({ skip: exam, verdict }))
     continue
@@ -225,7 +228,9 @@ for (const { exam, verdict } of plan) {
             .text()
             .then((body) => {
               const found = secrets.filter((x) => body.includes(x)).map((x) => `text:${x.slice(0, 12)}`)
-              for (const re of KEY_PATTERNS) if (re.test(body)) found.push(`key:${re.source.slice(0, 18)}`)
+              // 통계 칸 {"items":n,"correct":n}(재확인 · 적용 맞힌 수 — /csat 홈 RSC 미리받기)은 정답 키가 아니다(12-13 production 오탐)
+              const keyBody = body.replace(/"items"\s*:\s*\d+\s*,\s*"correct"\s*:\s*\d+/g, '')
+              for (const re of KEY_PATTERNS) if (re.test(keyBody)) found.push(`key:${re.source.slice(0, 18)}`)
               // 결정 ①(INBOX 21:15): JS 조각에 원장 오답 갈래 이름 · 오답 물음 · 통념 · 한 줄이 0개인가
               if (isJs) {
                 for (const [k, list] of Object.entries(ledgerJs)) {
@@ -305,7 +310,7 @@ for (const { exam, verdict } of plan) {
           const mapPick = t.find((x) => /^bundle-contrast-map-s\d+$/.test(x))
           let btn = null
           if (mapPick && !clicked.has('map')) { clicked.add('map'); btn = mapPick }
-          else btn = ['bundle-scene-answer', 'bundle-next', 'bundle-take-next', 'bundle-to-transfer-unsaved', 'bundle-recall-go'].find((b) => t.includes(b) && !clicked.has(`${b}${i}`))
+          else btn = ['bundle-scene-answer', 'bundle-next', 'bundle-take-next', 'bundle-to-transfer-unsaved', 'bundle-recall-go', 'bundle-finish-go'].find((b) => t.includes(b) && !clicked.has(`${b}${i}`))
           if (!btn) break
           clicked.add(`${btn}${i}`)
           r.actions.push(`click:${btn}`)
@@ -336,12 +341,23 @@ for (const { exam, verdict } of plan) {
     await ctx.close()
   }
   all[exam] = { walkVersion: WALK_VERSION, verdict, sample, results }
-  fs.writeFileSync(path.join(OUT, done ? `full-walk-${exam}-rewalk.json` : `full-walk-${exam}.json`), JSON.stringify(all[exam], null, 1))
+  fs.writeFileSync(path.join(OUT, done ? `full-walk-${exam}-rewalk.json` : `full-walk-${exam}${process.env.WALK_TAG ? '-' + process.env.WALK_TAG : ''}.json`), JSON.stringify(all[exam], null, 1))
 }
 
 // ── 묶음 표본 6 · /csat/pilot ────────────────────────────────────────────
 const BUNDLE_SAMPLE = process.env.WALK_BUNDLES ? process.env.WALK_BUNDLES.split(',') : ['blank-01', 'chart-01', 'grammar-01', 'order-01', 'imply-01', 'xfact-01']
-const ADVANCE = ['bundle-start', 'bundle-no-paper-go', 'bundle-scene-answer', 'bundle-next', 'bundle-take-next', 'bundle-to-transfer-unsaved', 'bundle-recall-go']
+const ADVANCE = ['bundle-start', 'bundle-no-paper-go', 'bundle-overlay-go', 'bundle-scene-answer', 'bundle-next', 'bundle-take-next', 'bundle-to-transfer-unsaved', 'bundle-recall-go', 'bundle-finish-go']
+async function fillTake(p) {
+  for (let i = 0; i < 40; i++) {
+    if (await p.locator('[data-testid=bundle-take-next], [data-testid=bundle-recall-go]').count()) return true
+    const pcs = p.locator('[data-testid^="bundle-take-piece-"]:enabled')
+    const n = await pcs.count()
+    if (!n) return false
+    await pcs.nth(i % n).click().catch(() => {})
+    await p.waitForTimeout(400)
+  }
+  return false
+}
 async function keyboardJudge(p) {
   let tabs = 0
   let conf = false
@@ -384,7 +400,7 @@ for (const w of process.env.WALK_SKIP_EXTRA === '1' ? [] : [1440, 375]) {
     const resp = await p.goto(`${BASE}/csat/bundle/${id}`, { waitUntil: 'networkidle', timeout: 600000 }).catch(() => null)
     r.status = resp ? resp.status() : null
     await p.waitForTimeout(1500)
-    for (let i = 0; i < 80 && !r.finished; i++) {
+    for (let i = 0; i < 120 && !r.finished; i++) {
       const t = await visibleTids(p)
       // WALK_TRACE=1: 묶음 걸음마다 보이는 단추 · 누른 것(멈춘 곳 찾기)
       if (process.env.WALK_TRACE === '1') console.log(JSON.stringify({ trace: id, w, i, at: new Date().toISOString().slice(11, 19), t: t.filter((x) => /^bundle-|^judge-|^ledger-/.test(x)).slice(0, 14) }))
@@ -408,13 +424,35 @@ for (const w of process.env.WALK_SKIP_EXTRA === '1' ? [] : [1440, 375]) {
         await p.waitForTimeout(2000)
         continue
       }
-      const mapPick = t.find((x) => /^bundle-contrast-map-s\d+$/.test(x))
-      let btn = mapPick && !r.clicks.includes(mapPick) ? mapPick : null
-      // 꺼진 단추는 건너뛴다(시험지 확인 전 「첫 문항 열기」 등) — 켜진 다음 단추로
-      for (const b of btn ? [] : ADVANCE.filter((x) => t.includes(x))) {
+      // 「가져갈 한 줄」 · 「떠올리기」 빈 곳(12-13) — 다음 단추가 나올 때까지 켜진 조각을 차례로 누른다(틀린 조각은 왜 아닌지 말만 하고 점수에 들지 않는다)
+      if (t.some((x) => x.startsWith('bundle-take-piece-')) && !t.includes('bundle-take-next') && !t.includes('bundle-recall-go')) {
+        r.clicks.push('take-fill')
+        if (!(await fillTake(p))) { r.stuck = 'take'; break }
+        continue
+      }
+      // 켜진 진행 단추가 먼저 — 꺼진 단추는 건너뛴다(시험지 확인 전 「첫 문항 열기」 등)
+      let btn = null
+      for (const b of ADVANCE.filter((x) => t.includes(x))) {
         if (await p.locator(`[data-testid=${b}]`).first().isEnabled().catch(() => false)) { btn = b; break }
       }
+      // 진행 단추가 없을 때만 대조 지도 문장을 짚는다 — 문항(제출 차례)마다 아직 안 누른 문장부터(12-13: 공개 뒤에도 남은 지도를 다 눌러 둘째 문항에서 고를 문장이 없던 것)
+      if (!btn) {
+        const mapPick = t.find((x) => /^bundle-contrast-map-s\d+$/.test(x) && !r.clicks.includes(`${x}@${r.submits}`))
+        if (mapPick) {
+          r.clicks.push(`${mapPick}@${r.submits}`)
+          await p.locator(`[data-testid=${mapPick}]`).first().click().catch(() => {})
+          await p.waitForTimeout(2000)
+          continue
+        }
+      }
+      // 불러오는 중(「두 문항을 겹치는 중이에요…」 등)이면 단추가 나올 때까지 최대 60초 기다린다 — 기다린 시간을 남긴다(12-13: 2초 만에 멈추던 것)
+      if (!btn && (r.waited ?? 0) < 60000) {
+        r.waited = (r.waited ?? 0) + 3000
+        await p.waitForTimeout(3000)
+        continue
+      }
       if (!btn) { r.stopAt = t.filter((x) => /^bundle-|^judge-/.test(x)).slice(0, 10).join(','); break }
+      if (r.waited) { r.waits = [...(r.waits ?? []), r.waited]; r.waited = 0 }
       r.clicks.push(btn)
       await p.locator(`[data-testid=${btn}]`).first().click().catch(() => {})
       await p.waitForTimeout(2000)
@@ -463,5 +501,5 @@ for (const w of process.env.WALK_SKIP_EXTRA === '1' ? [] : [1440, 375]) {
   }
   await ctx.close()
 }
-if (process.env.WALK_SKIP_EXTRA !== '1') fs.writeFileSync(path.join(OUT, 'full-walk-extra.json'), JSON.stringify(extra, null, 1))
+if (process.env.WALK_SKIP_EXTRA !== '1') fs.writeFileSync(path.join(OUT, `full-walk-extra${process.env.WALK_TAG ? '-' + process.env.WALK_TAG : ''}.json`), JSON.stringify(extra, null, 1))
 await browser.close()

@@ -14,8 +14,13 @@
 - 묶음 둘째 문항의 「떠올리기」는 첫 문항 공개 뒤 받은 한 줄(`StudyResult.takeaway`)을 쓴다.
 
 래칫 수치(2026-12-07): item 진입 50 → **23**, 전체 60 → 29.
+래칫 수치(2026-12-13): item 진입 23 → **0** — 문항 페이지가 극장 갈래(`AnalysisTheater` · `CohesionPanel`)를 `components/csat/theater/lazy.tsx`(next/dynamic)로 받는다. 래칫은 `toEqual([])` 로 고정했다.
 
-## 남은 경로 — 옛 theater(?view=full) · 23개
+production 실측(2026-12-13 · `next start` · `CSAT_BUNDLE_SAMPLES=1`):
+- 정적 — 빌드 산출물의 `/csat/item/[slug]` 진입 청크 28개에 원장 오답 갈래 이름 · 오답 물음 · 통념 · 한 줄 **0**(`scripts/csat/method/m5/chunk-leak.mjs`). 원장 자료가 실린 청크 6개는 모두 진입 청크 밖이다(극장 · admin 동적 조각).
+- 걷기 — 2017 · M2409 × 1440 · 375 8행, 제출 전 JS 응답의 원장 오답 자료 **0** · 행 통과 8/8([LIVE_WALK](./LIVE_WALK.md)).
+
+## 남은 경로 — 옛 theater(?view=full) · 23개(정적 진입 경로 0 · 극장을 그릴 때 받는 동적 조각에만 남는다)
 
 | 묶음 | 파일 | 원장에 닿는 이유 |
 |---|---|---|
@@ -27,13 +32,13 @@
 
 ## 알려진 주의
 
-- 문항 페이지(`app/(app)/csat/item/[slug]/page.tsx`)는 서버 컴포넌트에서 `AnalysisTheater` 와 하위 패널을 정적으로 import 한다.
-  App Router 는 실제로 그린 클라이언트 컴포넌트의 청크만 내려보내므로 흐름 모드에서는 극장 청크가 실리지 않는 것이 기대값이지만,
-  **실측(#10 탐침: 제출 전 page.js·묶음 응답의 오답 이름/물음/통념/한 줄 수)으로 확인해야 한다.** 남으면 `?view=full` 분기를 `next/dynamic` 으로 떼는 것이 다음 조치다.
+- 문항 페이지는 극장 갈래를 `next/dynamic`(`components/csat/theater/lazy.tsx`)으로 받는다(2026-12-13). 흐름 모드(ItemFlow)는 그 조각을 받지 않는다 — 위 production 실측.
+  옛 극장(`?view=full` · 스위치 꺼짐)을 그리면 동적 조각과 함께 원장 자료가 제출 전에도 내려간다 — 아래 D조가 남은 일이다.
+- 개발 서버(`next dev`)는 청크를 나누지 않아 page.js 하나에 다 실린다 — 개발 서버 탐침 값(LIVE_WALK 참고 줄)은 production 판정에 쓰지 않는다.
 - 다른 화면(전체 목록 `all`): admin 원문 화면 · `TrapAtlas` · `CsatWorkspace` · 진단 기록 · goal v2 판단 경로(`judgment-routes.ts` 의 `getCriteria`) · `SpaceScreen` · `RecordScreen` · `ContinuePanel` 은 목록만 유지한다(이번 범위 밖).
 
 ## 다음 조치(옛 theater · D조)
 
 1. 판단 도구 7종이 `getCriteria` 대신 서버가 넘기는 `CriteriaSlice`(판단 전)와 reveal 응답(공개 뒤)을 쓰게 바꾼다.
 2. `AnalysisTheater` 와 하위 패널의 오답 이름·한 줄·통념을 공개 뒤 자료로 옮긴다.
-3. 래칫 기준의 `item` 을 `[]` 로 고정한다(`toEqual([])`).
+3. ~~래칫 기준의 `item` 을 `[]` 로 고정한다(`toEqual([])`).~~ 2026-12-13 완료(next/dynamic 분리).
