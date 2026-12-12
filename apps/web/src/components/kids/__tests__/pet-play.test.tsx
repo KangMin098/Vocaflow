@@ -5,7 +5,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { act } from 'react-dom/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { PetCommandPlay, PetToyPlay, VOICE_LISTEN_MS } from '../PetPlay'
-import { commandsFor, listenTarget, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, type PetAction } from '@/lib/play-content/pet-play'
+import { commandsFor, listenTarget, ORDER_PRAISE, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, toyOrder, type PetAction } from '@/lib/play-content/pet-play'
 
 const spoken: string[] = []
 vi.mock('@/lib/play-content/speak', () => ({ speakEnglish: (text: string) => { spoken.push(text) } }))
@@ -42,6 +42,55 @@ it('공 놀이: Enter(클릭)로 던지면 날아감 → 쫓아감 → 물고 �
   act(() => { vi.advanceTimersByTime(800) })
   expect(field.getAttribute('data-phase')).toBe('cheer')
   expect(host.querySelector('.play-toy-rounds')!.getAttribute('aria-label')).toBe(`${TOY_GAMES.ball.rounds}번 중 1번 했어요`)
+})
+
+it('장난감 놀이를 열면 이번 차례 영어 지시를 한 줄로 보여 주고 소리로 들려준다', () => {
+  act(() => { root.render(<PetToyPlay toy="ball" petArt="/kids/dragon-2.webp" petName="드래곤" color="#5ed6aa" onClose={() => {}} />) })
+  const order = toyOrder('ball', 0)
+  expect(spoken).toEqual([order.en])
+  expect(host.querySelector('.play-toy-order')!.textContent).toContain(order.en)
+  // 목표 거리 표시와 거리 버튼이 지시를 따른다
+  expect(host.querySelector('.play-toy-marks i[data-target]')).not.toBeNull()
+  expect(host.querySelector('.play-toy-power button[data-target]')!.textContent).toBe('멀리')
+  // 다시 듣기
+  spoken.length = 0
+  act(() => { host.querySelector<HTMLButtonElement>('.play-toy-order-say')!.click() })
+  expect(spoken).toEqual([order.en])
+})
+
+/** 날아감 → 쫓아감 → 물고 돌아옴(단계마다 따로 흘려 보낸다) */
+function fetchBack() { for (const ms of [700, 700, 800]) act(() => { vi.advanceTimersByTime(ms) }) }
+
+it('공 놀이: 지시한 거리로 던지면 그 거리를 칭찬하고, 다음 차례에는 새 지시를 들려준다', () => {
+  act(() => { root.render(<PetToyPlay toy="ball" petArt="/kids/dragon-2.webp" petName="드래곤" color="#5ed6aa" onClose={() => {}} />) })
+  act(() => { button(/^멀리$/).click() })
+  fetchBack()
+  expect(spoken).toContain(ORDER_PRAISE.far.en)
+  act(() => { vi.advanceTimersByTime(800) })
+  expect(spoken.at(-1)).toBe(toyOrder('ball', 1).en)
+  expect(host.querySelector('.play-toy-order')!.textContent).toContain(toyOrder('ball', 1).en)
+  // 지시와 다른 거리로 던져도 잡아 오고 한 번으로 센다(잃는 것 없음)
+  act(() => { button(/^멀리$/).click() })
+  fetchBack()
+  expect(spoken.at(-1)).toBe('Got it!')
+  expect(host.querySelector('.play-toy-rounds')!.getAttribute('aria-label')).toBe(`${TOY_GAMES.ball.rounds}번 중 2번 했어요`)
+})
+
+it('털실 놀이: 「Roll it far!」 지시에는 끝 선까지 굴려야 성공한다', () => {
+  act(() => { root.render(<PetToyPlay toy="yarn" petArt="/kids/lumi-1.webp" petName="루미" color="#b8a4ff" onClose={() => {}} />) })
+  expect(spoken).toEqual([toyOrder('yarn', 0).en])
+  const field = host.querySelector('.play-toy-field')!
+  const yarn = button(/털실 굴리기/)
+  for (let i = 0; i < 3; i += 1) act(() => { yarn.click() })
+  expect(field.getAttribute('data-phase')).toBe('ready')
+  act(() => { yarn.click() })
+  expect(field.getAttribute('data-phase')).toBe('cheer')
+  // 다음 차례는 「조금」 — 목표선이 가운데로 옮겨 가고, 세 번이면 닿는다
+  act(() => { vi.advanceTimersByTime(1_000) })
+  expect(spoken.at(-1)).toBe(toyOrder('yarn', 1).en)
+  expect(host.querySelector('.play-toy-goal')!.hasAttribute('data-near')).toBe(true)
+  for (let i = 0; i < 3; i += 1) act(() => { yarn.click() })
+  expect(field.getAttribute('data-phase')).toBe('cheer')
 })
 
 it('한 판은 10초 안에 스스로 끝난다', () => {

@@ -8,7 +8,7 @@ import { itemCount, itemTotal, TREE_ITEMS, type TreeItem, type TreeItemId } from
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
 import { nextSpecies, speciesArt, speciesForLevel, type LevelProgress } from '@/lib/play-content/tree-species'
-import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, todayGoal, todayGoalCheer, treeNext, weekActivity, weekGoalCheer, weekSkillGains, wordsSinceLastWeek, wordsSinceYesterday, type WeekGoalSeen, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, todayGoal, todayGoalCheer, treeNext, weekActivity, weekGoalCheer, weekSkillGains, weekTrend, wordsSinceLastWeek, wordsSinceYesterday, type WeekGoalSeen, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
 import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
@@ -160,6 +160,25 @@ function WeekCompare({ growth }: { growth: PlayGrowth }) {
   </div>
 }
 
+/** 4주 동안 놀이(패드 화면 주간 카드): 주마다 네 가지를 더한 실제 활동 수를 막대로. 숫자·주 이름을 글자로 함께 쓴다(색만으로 말하지 않는다).
+ * 주별 기록이 없거나 4주 모두 0이면 그리지 않는다. 휴대폰은 첫 화면 높이를 지키려고 CSS 로 숨긴다. */
+function WeekTrend({ growth }: { growth: PlayGrowth }) {
+  const trend = weekTrend(growth)
+  if (!trend) return null
+  const last = trend.weeks.length - 1
+  const name = (index: number) => index === last ? '이번 주' : index === last - 1 ? '지난주' : `${last - index}주 전`
+  return <section className="play-week-trend" aria-labelledby="play-week-trend-title">
+    <p id="play-week-trend-title" className="play-week-trend-title break-keep">{trend.weeks.length}주 동안 놀이<small>듣기·말하기·읽기·쓰기를 모두 더한 수</small></p>
+    <ol>
+      {trend.weeks.map((week, index) => <li key={week.start} data-now={index === last || undefined} aria-label={`${name(index)} ${week.total}번`}>
+        <b aria-hidden="true">{week.total}</b>
+        <span className="play-week-trend-bar" aria-hidden="true"><i style={{ '--bar': `${Math.round((week.total / trend.max) * 100)}%` } as React.CSSProperties} /></span>
+        <small className="break-keep" aria-hidden="true">{name(index)}</small>
+      </li>)}
+    </ol>
+  </section>
+}
+
 /** 「어제보다 기억 낱말 +N」: 기기에 마지막으로 본 기억 낱말 수를 두고 어제와 비교한다. 줄었거나 처음이면 보이지 않는다. */
 function WordsGain({ childId, known }: { childId: string; known: number }) {
   const [gain, setGain] = useState<number | null>(null)
@@ -262,13 +281,14 @@ export function PlayGrowthTree({ growth, childId, levelOrder, levelProgress = nu
     <div className="play-hub-hero">
     {childId && <GrowthGain childId={childId} growth={growth} />}
     {childId && <WordsGain childId={childId} known={known} />}
-    <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} levelProgress={levelProgress} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} />
-    <div className="play-hub-next">
+    {/* 「다음 놀이 1번」은 돌보기 단추(물·햇빛·영양제)와 한 덩어리(play-hub-dock)로 장면 바로 아래 — 패드 가로는 왼쪽 열 아래에 붙어 늘 보인다 */}
+    <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} levelProgress={levelProgress} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} dock={<div className="play-hub-next">
       {onNextPlay
         ? <button type="button" className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} onClick={onNextPlay}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</button>
         : <a className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} href={nextPlayHref ?? KIDS_PLAY_ROUTE}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</a>}
-    </div>
+    </div>} />
     <HubStats growth={growth} childId={childId} />
+    <WeekTrend growth={growth} />
     <details className="play-growth-more">
       <summary className="break-keep">가지별 기록 보기</summary>
     <ul className="play-growth-branches">
@@ -331,7 +351,8 @@ export function treeStage(growth: PlayGrowth): number {
  * 움직임 줄이기에서는 페이드만 남는다. */
 const ITEM_ICON: Record<TreeItemId, ReactNode> = { water: <Droplets size={28} aria-hidden="true" />, sun: <Sun size={28} aria-hidden="true" />, feed: <FlaskConical size={28} aria-hidden="true" /> }
 
-export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = null, companion = null, equipped = [], cheer = null }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; levelProgress?: LevelProgress | null; companion?: CompanionState | null; equipped?: readonly DecorationId[]; cheer?: { id: DecorationId; n: number } | null }) {
+/** dock: 돌보기 단추 바로 아래에 함께 둘 것(성장 허브의 「다음 놀이 1번」). 패드 가로 왼쪽 열에서는 이 덩어리가 열 아래에 붙는다(CSS sticky). */
+export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = null, companion = null, equipped = [], cheer = null, dock = null }: { growth: PlayGrowth; childId?: string; levelOrder?: number | null; levelProgress?: LevelProgress | null; companion?: CompanionState | null; equipped?: readonly DecorationId[]; cheer?: { id: DecorationId; n: number } | null; dock?: ReactNode }) {
   const stage = treeStage(growth)
   const species = speciesForLevel(levelOrder)
   const upcoming = nextSpecies(species)
@@ -463,6 +484,8 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
           : listenGate ? <>{toGo > 0 && <>놀이 {toGo}번 더 · </>}듣고 바로 맞히기 <b>{listenGate.need}%</b> 넘으면 「{STAGE_NAMES[stage]}」{((STAGE_NAMES[stage].charCodeAt(STAGE_NAMES[stage].length - 1) - 0xac00) % 28) ? '이' : '가'} 돼요<small className="play-tree-gate-now">{listenGate.rate !== null ? <>지금 {listenGate.rate}%</> : <>듣기 5번 넘게 하면 재요</>}</small></>
           : <>「{STAGE_NAMES[stage]}」까지 <b>{percent}%</b> · 놀이 {toGo}번 더</>}</p>
       </div>
+    </div>
+    <div className="play-hub-dock">
       <div className="play-tree-items">
         {TREE_ITEMS.map(item => {
           const count = itemCount(item, growth, used[item.id])
@@ -472,6 +495,7 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
           </button>
         })}
       </div>
+      {dock}
     </div>
   </div>
 }

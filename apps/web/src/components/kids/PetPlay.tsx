@@ -1,13 +1,14 @@
 // apps/web/src/components/kids/PetPlay.tsx
 'use client'
 // 동료와 직접 노는 짧은 놀이 — 장난감 놀이(끌어서 던지기·굴리기·물통에 넣기·별 긋기, 키보드 대안 포함)와 「영어로 부르기」 명령 카드(누르기 · 말해서 부르기).
+// 장난감 놀이는 차례마다 영어 지시 한 줄(「Throw it far!」 등)을 소리로 들려주고, 공·털실은 지시에 따라 목표 거리가 바뀐다.
 // 한 판은 10초 안에 끝난다. 성장·숙달·기분·금화에 산입하지 않는다. 움직임은 transform/opacity 만 쓰고, 동작 줄이기에서는 페이드만 남긴다.
 // 규칙·좌표 계산: lib/play-content/pet-play.ts
 import { Check, Ear, Megaphone, Mic, MicOff, Volume2, X } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import {
-  ACTION_MS, BALL_HOME, chaserX, clampPoint, commandsFor, DUCK_FLOAT, DUCK_HOME, FETCH_STEPS, heardCommand, inZone, isHeard, landingFor, listenTarget, nextPower, nextStar,
-  PET_HOME, POWER_LABEL, rolledOut, rollStep, rollTo, STAR_POINTS, starHit, THROW_POWERS, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, TUB, YARN_START, yarnSpin,
+  ACTION_MS, BALL_HOME, chaserX, clampPoint, commandsFor, DUCK_FLOAT, DUCK_HOME, FETCH_STEPS, heardCommand, inZone, isHeard, landingFor, listenTarget, matchesOrder, nextPower, nextStar,
+  ORDER_PRAISE, PET_HOME, POWER_LABEL, rolledOut, rollStep, rollTo, STAR_POINTS, starHit, THROW_POWERS, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, toyOrder, TUB, yarnGoal, YARN_START, yarnSpin,
   type PetAction, type PetCommand, type Point, type ThrowPower, type ToyId,
 } from '@/lib/play-content/pet-play'
 import type { CompanionId } from '@/lib/play-content/companions'
@@ -72,6 +73,17 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose }: { toy: ToyI
   const talk = (phrase: Phrase) => { setSay(prev => ({ phrase, n: (prev?.n ?? 0) + 1 })); speakEnglish(phrase.en) }
   const score = () => { setHop(count => count + 1); setDone(count => count + 1) }
   const [held, setHeld] = useState(false)
+  // 이번 차례의 영어 지시 — 차례 번호(오리는 물에 떴는지)로만 정한다
+  const order = toyOrder(toy, done, floating)
+  const goal = yarnGoal(order.target)
+  const thrown = useRef<ThrowPower>('mid')
+  const spokeRound = useRef(-1)
+  // 차례가 시작될 때(준비 자세) 지시를 한 번 소리로 들려준다 — 끝난 뒤에는 말하지 않는다
+  useEffect(() => {
+    if (ended || phase !== 'ready' || done >= game.rounds || spokeRound.current === done) return
+    spokeRound.current = done
+    speakEnglish(order.en)
+  }, [done, phase, ended]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // 정한 횟수를 다 하면 축하를 잠깐 보여 주고 끝낸다
   useEffect(() => {
@@ -100,13 +112,15 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose }: { toy: ToyI
     let timer: ReturnType<typeof setTimeout> | undefined
     if (phase === 'fly') timer = setTimeout(() => { setPhase('chase'); setPet({ x: item.x - 0.07, y: PET_HOME.y }); sfx('swish') }, FETCH_STEPS.fly)
     else if (phase === 'chase') timer = setTimeout(() => { setPhase('back'); setPet(PET_HOME); setItem({ x: PET_HOME.x + 0.09, y: PET_HOME.y + 0.04 }) }, FETCH_STEPS.chase)
-    else if (phase === 'back') timer = setTimeout(() => { setPhase('cheer'); talk(GOT_IT); sfx('correct'); score() }, FETCH_STEPS.back)
+    // 지시한 거리에 던졌으면 그 거리를 영어로 한 번 더 칭찬한다(아니어도 잡아 오고 한 번으로 센다 — 잃는 것 없음)
+    else if (phase === 'back') timer = setTimeout(() => { setPhase('cheer'); talk(matchesOrder(order, thrown.current) ? ORDER_PRAISE[thrown.current] : GOT_IT); sfx('correct'); score() }, FETCH_STEPS.back)
     else if (phase === 'cheer') timer = setTimeout(() => { setPhase('ready'); setItem(BALL_HOME) }, 700)
     return () => clearTimeout(timer)
   }, [phase, toy, ended]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const throwBall = (landing: Point) => {
+  const throwBall = (landing: Point, thrownPower: ThrowPower) => {
     if (phase !== 'ready' && phase !== 'drag') return
+    thrown.current = thrownPower
     setItem(landing); setPhase('fly'); talk(game.cheer); sfx('tap')
   }
 
@@ -126,7 +140,7 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose }: { toy: ToyI
     const next = rollTo(x)
     setItem({ x: next, y: BALL_HOME.y })
     setPet({ x: chaserX(next), y: PET_HOME.y })
-    if (rolledOut(next)) { setPhase('cheer'); setPet({ x: Math.min(0.8, next - 0.08), y: PET_HOME.y }); talk(game.cheer); sfx('correct'); score() }
+    if (rolledOut(next, goal)) { setPhase('cheer'); setPet({ x: Math.min(0.8, next - 0.08), y: PET_HOME.y }); talk(game.cheer); sfx('correct'); score() }
   }
 
   const duckIntoTub = () => { setFloating(true); setItem(DUCK_FLOAT); setPet({ x: 0.5, y: PET_HOME.y }); talk(SPLASH); sfx('water') }
@@ -169,7 +183,7 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose }: { toy: ToyI
     const at = localPoint(field.current, event)
     if (!current.moved || !at) { if (toy === 'ball') setPhase('ready'); return }
     swallowClick.current = true
-    if (toy === 'ball') throwBall(throwLanding(current.from, at.point).landing)
+    if (toy === 'ball') { const thrownBall = throwLanding(current.from, at.point); throwBall(thrownBall.landing, thrownBall.power) }
     else if (toy === 'duck') { if (inZone(at.point, TUB)) duckIntoTub(); else setItem(DUCK_HOME) }
   }
   const onItemCancel = () => { drag.current = null; setHeld(false); if (toy === 'ball' && phase === 'drag') { setPhase('ready'); setItem(BALL_HOME) } }
@@ -178,7 +192,7 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose }: { toy: ToyI
   const onItemClick = () => {
     if (swallowClick.current) { swallowClick.current = false; return }
     if (ended) return
-    if (toy === 'ball') throwBall(landingFor(power))
+    if (toy === 'ball') throwBall(landingFor(power), power)
     else if (toy === 'yarn') rollYarn(rollStep(item.x, 1))
     else if (toy === 'duck') { if (floating) quack(); else duckIntoTub() }
   }
@@ -212,8 +226,8 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose }: { toy: ToyI
   const litCount = lit.filter(Boolean).length
   const following = toy === 'wand' ? nextStar(lit) : null
   const itemLabel = toy === 'ball'
-    ? `공 던지기 — 지금 거리 ${POWER_LABEL[power]}. 끌었다 놓거나 Enter 로 던져요`
-    : toy === 'yarn' ? `털실 굴리기 — 끌거나 오른쪽 화살표로 굴려요`
+    ? `공 던지기 — ${order.target ? `지시 ${POWER_LABEL[order.target]}, ` : ''}지금 거리 ${POWER_LABEL[power]}. 끌었다 놓거나 Enter 로 던져요`
+    : toy === 'yarn' ? `털실 굴리기 — ${order.target === 'near' ? '가운데 선까지' : '끝 선까지'} 끌거나 오른쪽 화살표로 굴려요`
       : floating ? '오리 누르기 — 꽥!' : '오리를 물통에 넣기'
 
   return <div className="play-toy" role="group" aria-labelledby={`play-toy-title-${toy}`} data-ended={ended || undefined} style={{ '--cp-color': color } as React.CSSProperties}>
@@ -221,6 +235,11 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose }: { toy: ToyI
       <p id={`play-toy-title-${toy}`} className="break-keep"><b>{petName}{josa(petName, '과', '와')} {game.title}</b><small>{game.how}</small></p>
       <button type="button" className="play-toy-close break-keep" onClick={() => close.current()}><X size={18} aria-hidden="true" />그만 놀기</button>
     </div>
+    <p className="play-toy-order" aria-live="polite" data-ended={ended || undefined}>
+      <button type="button" className="play-toy-order-say" onClick={() => speakEnglish(order.en)} aria-label={`지시 다시 듣기 — ${order.en}`}><Volume2 size={20} aria-hidden="true" /></button>
+      <b lang="en">{order.en}</b>
+      <small className="break-keep">{order.ko}</small>
+    </p>
     <div
       ref={field}
       className="play-toy-field"
@@ -234,8 +253,8 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose }: { toy: ToyI
       onPointerCancel={onFieldUp}
     >
       <span className="play-toy-clock" aria-hidden="true"><i /></span>
-      {toy === 'ball' && phase === 'ready' && <span className="play-toy-marks" aria-hidden="true">{THROW_POWERS.map(entry => <i key={entry} data-on={entry === power || undefined} style={{ '--mx': `${landingFor(entry).x * 100}%` } as React.CSSProperties} />)}</span>}
-      {toy === 'yarn' && <span className="play-toy-goal" aria-hidden="true" />}
+      {toy === 'ball' && phase === 'ready' && <span className="play-toy-marks" aria-hidden="true">{THROW_POWERS.map(entry => <i key={entry} data-on={entry === power || undefined} data-target={entry === order.target || undefined} style={{ '--mx': `${landingFor(entry).x * 100}%` } as React.CSSProperties} />)}</span>}
+      {toy === 'yarn' && <span className="play-toy-goal" data-near={order.target === 'near' || undefined} style={{ '--goal': `${goal * 100}%` } as React.CSSProperties} aria-hidden="true" />}
       {toy === 'duck' && <span className="play-toy-tub" data-full={floating || undefined} aria-hidden="true"><i /></span>}
       {toy === 'wand' && <svg className="play-toy-star-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <polygon points={STAR_POINTS.map(point => `${point.x * 100},${point.y * 100}`).join(' ')} />
@@ -274,7 +293,7 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose }: { toy: ToyI
     </div>
     <div className="play-toy-foot">
       {toy === 'ball' && <div className="play-toy-power" role="group" aria-label="던질 거리">
-        {THROW_POWERS.map(entry => <button key={entry} type="button" aria-pressed={entry === power} disabled={phase !== 'ready'} onClick={() => { setPower(entry); throwBall(landingFor(entry)) }} className="break-keep">{POWER_LABEL[entry]}</button>)}
+        {THROW_POWERS.map(entry => <button key={entry} type="button" aria-pressed={entry === power} data-target={entry === order.target || undefined} disabled={phase !== 'ready'} onClick={() => { setPower(entry); throwBall(landingFor(entry), entry) }} className="break-keep">{POWER_LABEL[entry]}</button>)}
       </div>}
       {toy === 'wand' && <span className="play-toy-count break-keep">별 {litCount}/{STAR_POINTS.length}</span>}
       <span className="play-toy-rounds" aria-label={`${game.rounds}번 중 ${done}번 했어요`}>{Array.from({ length: game.rounds }, (_, index) => <i key={index} data-on={index < done || undefined} aria-hidden="true">{index < done && <Check size={14} />}</i>)}</span>

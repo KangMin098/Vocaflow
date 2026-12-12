@@ -1,11 +1,12 @@
 // apps/web/src/components/kids/PetWish.tsx
 'use client'
-// 「오늘의 부탁」 — 하루 한 번 동료가 영어로 원하는 것을 말한다(처음 보는 날에는 소리로도). 아이가 듣고 맞는 간식·장난감을
-// 「이거예요!」로 고르면 동료가 특별 반응(전용 모션·고마움 한 마디·하트)을 한다. 금화를 쓰지 않고, 틀려도 잃는 것 없이 다시 듣는다.
+// 「오늘의 부탁」 — 하루 한 번 동료가 영어로 원하는 것을 말한다. 처음에는 「듣기」 버튼만 보이고 영어 글자는 숨긴다(듣기 과제).
+// 한 번 들으면 고를 카드가 열리고, 아이가 고르면(틀려도) 영어 글자를 보여 준다. 맞는 간식·장난감을 「이거예요!」로 고르면
+// 동료가 특별 반응(전용 모션·고마움 한 마디·하트)을 한다. 금화를 쓰지 않고, 틀려도 잃는 것 없이 다시 듣는다.
 // 성장·숙달·기분·금화에 산입하지 않는다. 들었는지·들어줬는지만 everyen-play-wish:<아이> 에 남긴다(hub-sync 가 기기 사이를 맞춘다).
 // 규칙: lib/play-content/pet-wish.ts
-import { Check, Gift, Heart, Volume2 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { Check, Ear, Gift, Heart, Volume2 } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { CARE_ITEMS, type CareId } from '@/lib/play-content/pet-care'
 import type { CompanionId } from '@/lib/play-content/companions'
 import { cleanWishLog, hasWishMark, isWished, markWish, wishChoices, wishFor, type PetWish, type WishMark } from '@/lib/play-content/pet-wish'
@@ -25,7 +26,7 @@ function readLog(childId: string): string[] {
 export interface PetWishState {
   wish: PetWish | null
   choices: CareId[]
-  /** 저장값을 읽었는지(읽기 전에는 처음 소리를 내지 않는다) */
+  /** 저장값을 읽었는지 */
   loaded: boolean
   heard: boolean
   done: boolean
@@ -87,29 +88,21 @@ function subject(word: string): string {
   return `${word}${code >= 0 && code <= 11171 && code % 28 ? '이' : '가'}`
 }
 
-/** 오늘의 부탁 카드 */
+/** 오늘의 부탁 카드 — 먼저 듣고(영어 글자 숨김), 고른 뒤에 글자를 본다 */
 export function PetWishCard({ state, petName, petArt, color }: { state: PetWishState; petName: string; petArt: string; color: string }) {
-  const { wish, choices, loaded, heard, done, joy } = state
+  const { wish, choices, heard, done, joy } = state
   const [missed, setMissed] = useState<CareId[]>([])
-  const first = useRef(false)
-  const markHeard = useRef(state.markHeard)
-  markHeard.current = state.markHeard
-  // 처음 보는 날에는 한 번 소리로 들려준다
-  useEffect(() => {
-    if (!loaded || !wish || heard || first.current) return
-    first.current = true
-    speakEnglish(wish.en)
-    markHeard.current()
-  }, [loaded, wish?.want, heard]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!wish) return null
-  const listen = (slow: boolean) => speakEnglish(wish.en, slow ? 0.7 : 0.85)
+  // 영어 글자는 고른 뒤(틀렸거나 들어줬을 때)에만 — 먼저 보이면 듣지 않고 읽어서 고른다
+  const shown = done || missed.length > 0
+  const listen = (slow: boolean) => { speakEnglish(wish.en, slow ? 0.7 : 0.85); state.markHeard() }
   const pick = (id: CareId) => {
-    if (done) return
+    if (done || !heard) return
     if (isWished(wish, id)) { setMissed([]); state.grant() }
     else { setMissed(prev => prev.includes(id) ? prev : [...prev, id]); sfx('retry') }
   }
   const nameOf = (id: CareId) => CARE_ITEMS.find(item => item.id === id)!.name
-  return <section className="play-wish" aria-labelledby="play-wish-title" data-done={done || undefined} style={{ '--cp-color': color } as React.CSSProperties}>
+  return <section className="play-wish" aria-labelledby="play-wish-title" data-done={done || undefined} data-heard={heard || undefined} style={{ '--cp-color': color } as React.CSSProperties}>
     <h4 id="play-wish-title" className="break-keep"><Gift size={20} aria-hidden="true" /> 오늘의 부탁</h4>
     <div className="play-wish-talk">
       <span className="play-wish-pet" data-joy={joy ?? undefined} aria-hidden="true">
@@ -120,19 +113,25 @@ export function PetWishCard({ state, petName, petArt, color }: { state: PetWishS
       <p className="play-wish-bubble" role="status" aria-live="polite">
         {joy !== null
           ? <span key={`thanks-${joy}`} className="play-wish-line"><b lang="en">{wish.thanks.en}</b><small className="break-keep">{wish.thanks.ko}</small></span>
-          : <span className="play-wish-line"><b lang="en">{wish.en}</b>{done && <small className="break-keep">{wish.ko}</small>}</span>}
+          : shown
+            ? <span className="play-wish-line"><b lang="en">{wish.en}</b>{done && <small className="break-keep">{wish.ko}</small>}</span>
+            : <span className="play-wish-line play-wish-hidden"><span className="play-wish-wave" aria-hidden="true"><i /><i /><i /><i /></span><small className="break-keep">{heard ? '무엇을 원했는지 떠올리며 골라요' : `${subject(petName)} 영어로 부탁하고 있어요`}</small></span>}
       </p>
-      <button type="button" className="play-wish-replay break-keep" onClick={() => listen(false)} aria-label={`${petName}의 부탁 다시 듣기`}><Volume2 size={20} aria-hidden="true" />다시 듣기</button>
+      <button type="button" className="play-wish-replay break-keep" data-first={!heard || undefined} onClick={() => listen(false)} aria-label={heard ? `${petName}의 부탁 다시 듣기` : `${petName}의 부탁 듣기`}>
+        {heard ? <Volume2 size={20} aria-hidden="true" /> : <Ear size={22} aria-hidden="true" />}{heard ? '다시 듣기' : '듣기'}
+      </button>
     </div>
     {done
       ? <p className="play-wish-done break-keep"><Check size={18} aria-hidden="true" /> 오늘 부탁을 들어줬어요! 내일 {subject(petName)} 또 부탁할 거예요.</p>
       : <>
           <p className="play-wish-how break-keep" aria-live="polite">{missed.length > 0
             ? <button type="button" className="play-wish-again break-keep" onClick={() => listen(true)}><Volume2 size={18} aria-hidden="true" />다시 들어 봐요</button>
-            : <>{subject(petName)} 무엇을 원하는지 듣고 골라요. 고르기만 하면 돼요 — 금화는 쓰지 않아요.</>}</p>
+            : heard
+              ? <>{subject(petName)} 무엇을 원하는지 듣고 골라요. 고르기만 하면 돼요 — 금화는 쓰지 않아요.</>
+              : <>「듣기」를 눌러 {petName}의 부탁을 먼저 들어 봐요. 금화는 쓰지 않아요.</>}</p>
           <ul className="play-wish-choices">
             {choices.map(id => <li key={id}>
-              <button type="button" data-missed={missed.includes(id) || undefined} onClick={() => pick(id)} aria-label={`${nameOf(id)} — 이거예요!`}>
+              <button type="button" disabled={!heard} data-missed={missed.includes(id) || undefined} onClick={() => pick(id)} aria-label={heard ? `${nameOf(id)} — 이거예요!` : `${nameOf(id)} — 먼저 부탁을 들어요`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/kids/care-${id}.webp`} alt="" aria-hidden="true" draggable={false} />
                 <b className="break-keep">이거예요!</b>

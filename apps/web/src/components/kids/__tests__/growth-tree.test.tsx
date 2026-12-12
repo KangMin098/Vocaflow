@@ -138,7 +138,7 @@ describe('나의 영어 나무', () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks })} childId="kid-stats" />))
     const chips = [...host.querySelectorAll<HTMLLIElement>('.play-hub-stats li')]
     expect(chips.map(li => [li.dataset.stat, li.textContent])).toEqual([['words', '기억한 낱말 18지난주보다 +8'], ['plays', '이번 주 놀이 9번지난주보다 +5']])
-    expect(host.querySelector('.play-hub-next + .play-hub-stats')).not.toBeNull()
+    expect(host.querySelector('.play-hub-hero > .play-tree-live + .play-hub-stats')).not.toBeNull() // 다음 놀이 1번(장면 덩어리) 바로 아래
     // 주간 성장 카드의 자기 비교 한 줄: 늘어난 가지와 기억 낱말만
     const self = host.querySelector('.play-hub-stats + .play-week-self')!
     expect([...self.querySelectorAll('b')].map(b => b.textContent)).toEqual(['듣기 +2번', '말하기 +1번', '읽기 +1번', '쓰기 +1번', '낱말 +8'])
@@ -157,6 +157,41 @@ describe('나의 영어 나무', () => {
     root = createRoot(host)
     await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks, daysThisWeek: 4 })} childId="kid-week" />))
     expect(host.querySelector('.play-week-cheer')).toBeNull()
+  })
+  it('keeps the care buttons and the next-play button together right after the scene (one dock)', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} onNextPlay={() => undefined} />))
+    const dock = host.querySelector<HTMLElement>('.play-tree-live > .play-hub-dock')!
+    expect(dock).not.toBeNull()
+    expect(host.querySelector('.play-tree-live')?.lastElementChild).toBe(dock)
+    expect([...dock.children].map(child => child.className)).toEqual(['play-tree-items', 'play-hub-next'])
+    expect(dock.querySelectorAll('.play-tree-item')).toHaveLength(3)
+    expect(dock.querySelector('.play-hub-next-play')?.textContent).toContain('다음 놀이 1번')
+    expect(host.querySelector('.play-tree-care .play-tree-items')).toBeNull() // 게이지 칸에는 게이지만
+    expect(host.querySelector('.play-tree-stage-box + .play-growth-stage-path + .play-tree-care + .play-hub-dock')).not.toBeNull()
+  })
+  it('draws the gauge as listening rate ÷ gate when the listening gate holds the tree', async () => {
+    const skills = { listen: { total: 120, today: 0, week: 0 }, speak: { total: 120, today: 0, week: 0 }, read: { total: 120, today: 0, week: 0 }, write: { total: 120, today: 0, week: 0 } }
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ skills, listening: { week: 62, lastWeek: null } })} />))
+    const gauge = host.querySelector<HTMLElement>('.play-tree-gauge[data-gate=listen]')!
+    expect(gauge.getAttribute('aria-valuenow')).toBe('89')
+    expect(gauge.querySelector<HTMLElement>('span')?.style.getPropertyValue('--gauge')).toBe('89%')
+    expect(gauge.querySelector('.play-tree-gate-now')?.textContent).toBe('지금 62%')
+    expect(gauge.textContent).toContain('70%')
+  })
+  it('shows a 4-week play card from real weekly records only', async () => {
+    const weeks = [{ start: 79, skills: { listen: 1, speak: 0, read: 0, write: 0 }, listening: null }, { start: 86, skills: { listen: 0, speak: 0, read: 0, write: 0 }, listening: null }, { start: 93, skills: { listen: 2, speak: 1, read: 1, write: 0 }, listening: null }, { start: 100, skills: { listen: 4, speak: 2, read: 2, write: 0 }, listening: null }]
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks })} />))
+    const card = host.querySelector('.play-hub-hero .play-week-trend')!
+    expect(card.querySelector('.play-week-trend-title')?.textContent).toContain('4주 동안 놀이')
+    const items = [...card.querySelectorAll<HTMLLIElement>('li')]
+    expect(items.map(li => li.getAttribute('aria-label'))).toEqual(['3주 전 1번', '2주 전 0번', '지난주 4번', '이번 주 8번'])
+    expect(items.map(li => li.querySelector('b')?.textContent)).toEqual(['1', '0', '4', '8'])
+    expect(items.map(li => li.querySelector<HTMLElement>('.play-week-trend-bar i')?.style.getPropertyValue('--bar'))).toEqual(['13%', '0%', '50%', '100%'])
+    expect(items[3].dataset.now).toBe('true')
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} />))
+    expect(host.querySelector('.play-week-trend')).toBeNull() // 주별 기록이 없으면 숨긴다
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks: weeks.map(week => ({ ...week, skills: { listen: 0, speak: 0, read: 0, write: 0 } })) })} />))
+    expect(host.querySelector('.play-week-trend')).toBeNull() // 4주 모두 0이면 숨긴다
   })
   it('builds can-do lines only from real counts, never level labels', () => {
     expect(canDoLines(growth())).toEqual(['영어 낱말 18개를 기억하고 있어요', '이번 주에는 처음 듣고 바로 맞힌 게 지난주보다 많아요', '영어 그림책과 문장을 12번 읽었어요'])

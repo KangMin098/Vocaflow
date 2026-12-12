@@ -23,7 +23,7 @@ import './play-companion-extra.css'
 import { cleanGarden, EMPTY_GARDEN, gardenEarned, gardenSpent, type GardenState } from '@/lib/play-content/garden'
 import { cleanMarket, EMPTY_MARKET, marketEarned, type MarketState } from '@/lib/play-content/market'
 import { cleanHome, EMPTY_HOME, homeSpent, type HomeState } from '@/lib/play-content/home'
-import { CARE_ITEMS, careSpent, cleanCare, dayNumber, MOOD_NAMES, moodToday, type CareId, type CareRecord } from '@/lib/play-content/pet-care'
+import { appendCare, CARE_HEARTS, CARE_ITEMS, careHeartsLabel, careToSave, careTotalSpent, cleanCareStore, dayNumber, EMPTY_CARE, moodToday, ownedToys as toysOwned, type CareId, type CareRecord, type CareStore } from '@/lib/play-content/pet-care'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayBurst } from './PlayBurst'
 import { ACTION_MS, isSnack, isToy, snackPhrase, TOY_GAMES, type PetAction, type ToyId } from '@/lib/play-content/pet-play'
@@ -142,29 +142,32 @@ function usePaid(childId: string | undefined): [Partial<Record<DecorationId, num
   return [map, record]
 }
 
-/** 돌봄 기록 — 기기 저장, 지갑·돌봄 칸이 같은 값을 본다 */
-const careCache = new Map<string, { raw: string | null; list: CareRecord[] }>()
-const NO_CARE: CareRecord[] = []
-function readCare(childId: string | undefined): CareRecord[] {
-  if (!childId) return NO_CARE
+/**
+ * 돌봄 기록 — 기기 저장, 지갑·돌봄 칸이 같은 값을 본다. 오래된 기록은 덜어 내되 그 금화는 foldedCoins 로 남겨
+ * 쓴 금화 합이 줄지 않는다(201번째 돌봄부터 금화가 되살아나던 문제 — lib/play-content/pet-care.ts appendCare).
+ */
+const careCache = new Map<string, { raw: string | null; store: CareStore }>()
+function readCare(childId: string | undefined): CareStore {
+  if (!childId) return EMPTY_CARE
   const key = `everyen-play-care:${childId}`
   let raw: string | null = null
   try { raw = localStorage.getItem(key) } catch { /* 저장소 없음 */ }
   const hit = careCache.get(key)
-  if (hit && hit.raw === raw) return hit.list
-  let list: CareRecord[] = []
-  try { list = cleanCare(JSON.parse(raw ?? '[]')) } catch { /* 깨진 값 */ }
-  careCache.set(key, { raw, list })
-  return list
+  if (hit && hit.raw === raw) return hit.store
+  let store = EMPTY_CARE
+  try { store = cleanCareStore(JSON.parse(raw ?? '[]')) } catch { /* 깨진 값 */ }
+  careCache.set(key, { raw, store })
+  return store
 }
-function useCare(childId: string | undefined): [CareRecord[], (record: CareRecord) => void] {
-  const list = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readCare(childId), () => NO_CARE)
+function useCare(childId: string | undefined): [CareStore, (record: CareRecord) => void] {
+  const store = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readCare(childId), () => EMPTY_CARE)
   const add = (record: CareRecord) => {
     if (!childId) return
-    try { localStorage.setItem(`everyen-play-care:${childId}`, JSON.stringify([...list, record].slice(-200))) } catch { /* 저장소 없음 */ }
+    // 다른 기기에서 맞춰 온 값이 있을 수 있어 저장소의 최신 값 위에 더한다
+    try { localStorage.setItem(`everyen-play-care:${childId}`, JSON.stringify(careToSave(appendCare(readCare(childId), record)))) } catch { /* 저장소 없음 */ }
     for (const listener of grantListeners) listener()
   }
-  return [list, add]
+  return [store, add]
 }
 
 /** 집 상태 — 기기 저장 */
@@ -251,7 +254,7 @@ function useOtherSpent(childId: string | undefined): number {
   const [market] = useMarket(childId)
   // 보상 길 금화는 번 금화로 더해진다(지출에서 뺀다)
   // 정원: 씨앗 순지출은 지출, 별 3 꽃으로 씨앗값보다 더 받은 금화는 수입
-  return careSpent(care) + homeSpent(home) + gardenSpent(garden) - gardenEarned(garden) - trackCoins(track) - marketEarned(market, garden)
+  return careTotalSpent(care) + homeSpent(home) + gardenSpent(garden) - gardenEarned(garden) - trackCoins(track) - marketEarned(market, garden)
 }
 
 /** 지갑: 남은 금화(꾸미기·돌봄·집 지출 반영) */
@@ -327,7 +330,7 @@ export function useCompanions(growth: PlayGrowth, childId: string | undefined, l
 /** 둥지의 동료: 누르면 쓰다듬기(반응만), 단계가 오르면 이 기기에서 한 번 변신 연출 */
 export function CompanionPet({ state, childId, equipped, tapped, cheer, growth }: { state: CompanionState; childId?: string; equipped: readonly DecorationId[]; tapped?: number; cheer?: { id: DecorationId; n: number } | null; growth?: PlayGrowth }) {
   const { companion, stage } = state
-  const [care] = useCare(childId)
+  const care = useCare(childId)[0].log
   const [clock, setClock] = useState<{ day: number; hour: number } | null>(null)
   useEffect(() => {
     const read = () => { const now = new Date(); setClock({ day: dayNumber(now), hour: now.getHours() }) }
@@ -758,7 +761,8 @@ function CareArt({ id }: { id: CareId }) {
 
 /** 동료 돌보기: 금화로 간식·장난감을 주면 둥지의 동료가 받아 먹고 논다. 기분은 오늘 돌봄으로만 오르고 떨어지지 않는다. */
 export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth; childId?: string; companionName?: string }) {
-  const [care, add] = useCare(childId)
+  const [careStore, add] = useCare(childId)
+  const care = careStore.log
   const balance = useWallet(growth, childId)
   const [today] = useState(() => dayNumber(new Date()))
   const [given, setGiven] = useState<{ id: CareId; n: number } | null>(null)
@@ -793,8 +797,9 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     requestAnimationFrame(() => setAct({ action, n }))
   }
   if (!childId || !companionName) return null
-  const mood = moodToday(care, today)
-  const ownedToys = new Set(care.map(record => record.item).filter(isToy))
+  // 하트는 「오늘 받은 돌봄」 수만 센다 — 큰 무대의 표정 말풍선(기분)과 다른 값이라 기분 이름을 붙이지 않는다
+  const hearts = moodToday(care, today)
+  const ownedToys = toysOwned(careStore)
   const give = (id: CareId, price: number) => {
     if (balance < price) return
     add({ item: id, day: today })
@@ -825,9 +830,9 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
       <p className="play-buddy-stage-name break-keep"><b>{petName ?? companionName}</b> <small>{onStage.state.stage}단계 {onStage.state.companion.stageNames[onStage.state.stage - 1]}</small></p>
     </div>}
     <h3 id="play-care-title" className="break-keep">{companionName} 돌보기 <em>금화 {balance}</em></h3>
-    <div className="play-care-mood" role="meter" aria-valuemin={0} aria-valuemax={4} aria-valuenow={mood} aria-label={`오늘 기분 ${MOOD_NAMES[mood]}`}>
-      {Array.from({ length: 4 }, (_, index) => <Heart key={index} size={22} data-on={index < mood || undefined} data-pop={(given && index === mood - 1) || undefined} aria-hidden="true" />)}
-      <b className="break-keep">{MOOD_NAMES[mood]}</b>
+    <div className="play-care-mood" role="meter" aria-valuemin={0} aria-valuemax={CARE_HEARTS} aria-valuenow={hearts} aria-label={careHeartsLabel(hearts)}>
+      {Array.from({ length: CARE_HEARTS }, (_, index) => <Heart key={index} size={22} data-on={index < hearts || undefined} data-pop={(given && index === hearts - 1) || undefined} aria-hidden="true" />)}
+      <b className="break-keep">{careHeartsLabel(hearts)}</b>
     </div>
     {toyArt && <PetWishCard state={wish} petName={petName ?? companionName} petArt={toyArt.art} color={toyArt.color} />}
     {given && CARE_ITEMS.find(item => item.id === given.id)?.kind === 'snack' && <div key={given.n} className="play-care-react" role="status">

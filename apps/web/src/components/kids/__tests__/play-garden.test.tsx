@@ -4,7 +4,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlayGarden } from '../PlayGarden'
-import { harvestCoins, HYBRIDS, seedOf, SEEDS } from '@/lib/play-content/garden'
+import { CHEAPEST_SEED, harvestCoins, HYBRIDS, plotNeighbors, seedOf, SEEDS } from '@/lib/play-content/garden'
 import { speakEnglish } from '@/lib/play-content/speak'
 
 vi.mock('@/lib/play-content/speak', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/play-content/speak')>()), speakEnglish: vi.fn() }))
@@ -42,6 +42,10 @@ describe('나의 정원', () => {
     expect(water.closest('.play-garden-band')).not.toBeNull()
     expect(water.closest('.play-garden-plot-art')).toBeNull()
     expect(growing.querySelector('.play-garden-plot-art svg.play-garden-plant')?.getAttribute('data-seed')).toBe('sunflower')
+    // 물 주기는 아이콘 + 짧은 말(한 줄 — CSS nowrap) · 이름은 aria-label 이 가진다
+    expect(water.querySelector('svg')).not.toBeNull()
+    expect(water.querySelector('.play-garden-water-label')?.textContent).toBe('물 주기')
+    expect(water.getAttribute('aria-label')).toContain('물 주기')
     // 다 핀 밭은 물 대신 거두기 안내
     expect(plots[0].querySelector('.play-garden-water')).toBeNull()
     expect(plots[0].querySelector('.play-garden-band-note')?.textContent).toBe('눌러서 거두기')
@@ -101,12 +105,48 @@ describe('나의 정원', () => {
     }
   })
 
-  it('빈 밭에는 심을 수 있는 꽃을 보여 주는 작은 표지판이 있다', async () => {
+  it('빈 밭은 첫 칸에만 표지판을 세우고, 나머지는 맨흙 + 작은 「심기」로 조용히 둔다', async () => {
     seedGarden()
     await act(async () => root.render(<PlayGarden growth={growth} childId="kid-g" />))
     const empty = [...host.querySelectorAll('.play-garden-plots > li[data-empty]')]
-    expect(empty.length).toBeGreaterThan(0)
-    for (const plot of empty) expect(plot.querySelector('.play-garden-sign .play-garden-sign-board')).not.toBeNull()
+    expect(empty).toHaveLength(7)
+    const [lead, ...rest] = empty
+    expect(lead.getAttribute('data-plot')).toBe('2')
+    expect(lead.hasAttribute('data-quiet')).toBe(false)
+    expect(lead.querySelector('.play-garden-sign .play-garden-sign-board')).not.toBeNull()
+    expect(host.querySelectorAll('.play-garden-plots .play-garden-sign')).toHaveLength(1)
+    const affordable = coins() >= CHEAPEST_SEED
+    for (const plot of rest) {
+      expect(plot.getAttribute('data-quiet')).toBe('true')
+      expect(plot.querySelector('.play-garden-sign')).toBeNull()
+      expect(plot.querySelector('.play-garden-band-note')).toBeNull()
+      expect(plot.querySelector('.play-garden-plant-cue')?.textContent ?? null).toBe(affordable ? '심기' : null)
+      // 누르는 곳(밭 그림 단추)과 이름은 그대로
+      expect(plot.querySelector('.play-garden-plot-art')?.getAttribute('aria-label')).toContain('빈 밭')
+    }
+  })
+
+  it('12칸 밭은 어느 폭에서나 4열로 그리고, 화면 자리 = 교배 이웃이다', async () => {
+    await act(async () => root.render(<PlayGarden growth={{ ...growth, playDays: 25 }} childId="kid-g" />))
+    const list = host.querySelector<HTMLOListElement>('.play-garden-plots')!
+    expect(list.getAttribute('data-cols')).toBe('4')
+    expect(list.style.gridTemplateColumns).toBe('repeat(4, minmax(0, 1fr))')
+    const order = [...list.children].map(li => Number(li.getAttribute('data-plot')))
+    expect(order).toEqual([0, 1, 2, 9, 3, 4, 5, 10, 6, 7, 8, 11])
+    // 4열 자동 배치에서 위·아래·왼·오른으로 붙은 칸 = plotNeighbors
+    order.forEach((index, position) => {
+      const near = [position - 4, position + 4, position % 4 > 0 ? position - 1 : -1, position % 4 < 3 ? position + 1 : -1]
+        .filter(at => at >= 0 && at < order.length).map(at => order[at]).sort((a, b) => a - b)
+      expect([...plotNeighbors(index, 12)].sort((a, b) => a - b)).toEqual(near)
+    })
+  })
+
+  it('6·9칸 밭은 3열이다', async () => {
+    await act(async () => root.render(<PlayGarden growth={{ ...growth, playDays: 2 }} childId="kid-g" />))
+    const list = host.querySelector<HTMLOListElement>('.play-garden-plots')!
+    expect(list.getAttribute('data-cols')).toBe('3')
+    expect(list.style.gridTemplateColumns).toBe('repeat(3, minmax(0, 1fr))')
+    expect(list.children).toHaveLength(6)
   })
 
   it('논 날 이정표로 밭이 늘고, 늘어난 것을 한 번 알려 준다', async () => {
