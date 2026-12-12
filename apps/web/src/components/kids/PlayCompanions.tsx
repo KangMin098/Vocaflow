@@ -87,7 +87,7 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer }: { stat
     {equipped.some(id => !DECORATIONS_BY_ID[id].wear) && <span className="play-companion-decor" aria-hidden="true">{equipped.filter(id => !DECORATIONS_BY_ID[id].wear).map((id, index) => <i key={id} data-slot={index} data-tier={DECORATIONS_BY_ID[id].tier}><DecorArt id={id} /></i>)}</span>}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img key={`${companion.id}-${stage}`} src={`/kids/${companion.art}-${stage}.webp`} alt="" draggable={false} />
-    {equipped.filter(id => DECORATIONS_BY_ID[id].wear === 'head').map(id => <span key={id} className="play-companion-wear" data-wear="head" aria-hidden="true"><DecorArt id={id} /></span>)}
+    {equipped.filter(id => DECORATIONS_BY_ID[id].wear).map(id => <span key={id} className="play-companion-wear" data-wear={DECORATIONS_BY_ID[id].wear} aria-hidden="true"><DecorArt id={id} /></span>)}
     {said && <span className="play-companion-say break-keep" role="status">{said}</span>}
     {pet > 0 && <span className="play-dragon-hearts" key={pet} aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Heart key={index} size={20} style={{ '--ht-x': `${10 + index * 18}%`, '--ht-d': `${index * 80}ms` } as React.CSSProperties} />)}</span>}
     {evolveTurn && <PlayBurst big pieces={20} />}
@@ -222,9 +222,11 @@ export function DayStampBook({ growth, childId }: { growth: PlayGrowth; childId?
   useEffect(() => {
     if (!stampTurn) return
     sfx('stamp')
+    const tier = stamps[fresh - 1]?.tier ?? 1
+    if (tier >= 2) sfxVoice('chime', tier >= 4 ? 5 : tier >= 3 ? 3 : 1)
     const timer = setTimeout(() => setFresh(0), 1600)
     return () => clearTimeout(timer)
-  }, [stampTurn])
+  }, [stampTurn]) // eslint-disable-line react-hooks/exhaustive-deps
   if (days === 0) return null
   return <section className="play-stamps" aria-labelledby="play-stamps-title">
     <h3 id="play-stamps-title" className="break-keep">모험 일지 <em>논 날 {days}일</em></h3>

@@ -14,7 +14,7 @@ export type DecorationTier = 1 | 2 | 3 | 4
 export const TIER_NAMES: Record<DecorationTier, string> = { 1: '보통', 2: '반짝', 3: '빛나는', 4: '전설' }
 
 /** wear: 동료가 직접 쓰는 아이템(머리) — 나머지는 둥지에 놓인다. cheer: 놓았을 때 동료가 하는 말 */
-export interface Decoration { id: DecorationId; name: string; rule: Rule; tier: DecorationTier; cheer: string; wear?: 'head' }
+export interface Decoration { id: DecorationId; name: string; rule: Rule; tier: DecorationTier; cheer: string; wear?: 'head' | 'back' }
 
 export const MAX_EQUIPPED = 3
 
@@ -27,7 +27,7 @@ export const DECORATIONS: readonly Decoration[] = [
   { id: 'note-mobile', name: '음표 모빌', rule: { kind: 'skill', skill: 'listen', at: 20 }, tier: 2, cheer: '딩동딩동, 노래 같아' },
   { id: 'rainbow-mat', name: '무지개 매트', rule: { kind: 'words', at: 30 }, tier: 2, cheer: '무지개 위에서 뒹굴뒹굴' },
   { id: 'book-tower', name: '책 탑', rule: { kind: 'skill', skill: 'read', at: 30 }, tier: 2, cheer: '책이 이렇게 높아!' },
-  { id: 'star-cape', name: '별 망토', rule: { kind: 'skill', skill: 'speak', at: 30 }, tier: 2, cheer: '망토 펄럭, 별이 쏟아져' },
+  { id: 'star-cape', name: '별 망토', rule: { kind: 'skill', skill: 'speak', at: 30 }, tier: 2, cheer: '망토 펄럭, 별이 쏟아져', wear: 'back' },
   { id: 'moon-bell', name: '달 종', rule: { kind: 'skill', skill: 'listen', at: 60 }, tier: 3, cheer: '달 종소리가 들려' },
   { id: 'crown', name: '반짝 왕관', rule: { kind: 'words', at: 60 }, tier: 3, cheer: '왕관이다! 어울려?', wear: 'head' },
   { id: 'treasure', name: '보물 상자', rule: { kind: 'words', at: 100 }, tier: 4, cheer: '전설의 보물이야!' },

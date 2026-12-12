@@ -1762,3 +1762,9 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .play-evolve-next { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; color: color-mix(in srgb, var(--cp-color, #ffb347) 70%, #2c2a4a); }
 
 .play-cheer-done { display: block; margin-top: 4px; font-style: normal; font-weight: 800; color: #c2410c; }
+
+/* 등에 입는 아이템(별 망토) — 동료 뒤에 크게, 살랑 */
+.play-companion-wear[data-wear='back'] { position: absolute; left: 50%; bottom: 6%; width: 78%; translate: -50% 0; z-index: 0; opacity: 0.95; pointer-events: none; transform-origin: 50% 0; animation: play-cape-sway 3.2s ease-in-out infinite; }
+.play-companion-pet > img { z-index: 1; }
+@keyframes play-cape-sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) { .play-companion-wear[data-wear='back'] { animation: none; } }
