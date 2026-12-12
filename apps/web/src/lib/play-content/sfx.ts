@@ -11,7 +11,7 @@ export type SfxName =
   | 'burst' | 'best' | 'star' | 'finish' | 'again' | 'open' | 'stamp' | 'mail' | 'gift' | 'flip'
   | 'water' | 'sun' | 'feed' | 'rustle' | 'grow' | 'chirp' | 'hatch' | 'roar' | 'chime' | 'page' | 'swish' | 'evolve'
   | 'wear-1' | 'wear-2' | 'wear-3' | 'wear-4' | 'unwear'
-  | 'voice-sera' | 'voice-jun' | 'voice-mina' | 'voice-doha' | 'voice-ara' | 'voice-rio'
+  | 'voice-sera' | 'voice-jun' | 'voice-mina' | 'voice-doha' | 'voice-ara' | 'voice-rio' | 'coin'
 
 /** noise: 음 대신 대역 통과 잡음(f = 중심 주파수) — 종이·바람·쿵 같은 질감 층 */
 type Note = { f: number; at: number; d: number; wave?: OscillatorType; g?: number; slide?: number; noise?: boolean }
@@ -65,6 +65,8 @@ export const SFX: Record<SfxName, Note[]> = {
   'voice-doha': [{ f: 523, at: 0, d: 0.12, wave: 'triangle', slide: 880 }, { f: 1047, at: 0.14, d: 0.1, wave: 'triangle', slide: 784 }],
   'voice-ara': [{ f: 587, at: 0, d: 0.12, wave: 'triangle' }, { f: 740, at: 0.1, d: 0.12, wave: 'triangle' }, { f: 880, at: 0.2, d: 0.2, wave: 'triangle' }],
   'voice-rio': [{ f: 988, at: 0, d: 0.05, wave: 'square', g: 0.02 }, { f: 1319, at: 0.07, d: 0.05, wave: 'square', g: 0.02 }, { f: 1568, at: 0.16, d: 0.14 }, { f: 4000, at: 0.14, d: 0.05, noise: true, g: 0.02 }],
+  // 금화: 짤랑 — 높은 두 음 + 금속성 잡음
+  coin: [{ f: 1976, at: 0, d: 0.07, g: 0.05 }, { f: 2637, at: 0.06, d: 0.18, g: 0.05 }, { f: 7000, at: 0, d: 0.06, noise: true, g: 0.02 }, { f: 2637, at: 0.2, d: 0.14, g: 0.03 }],
 }
 
 export function sfxEnabled(): boolean {

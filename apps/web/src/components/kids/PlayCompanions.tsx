@@ -14,6 +14,7 @@ import { dayStamps } from '@/lib/play-content/play-days'
 import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
 import { activeEvents } from '@/lib/play-content/seasons'
 import { COMPANION_PHRASES, phraseFor, type Phrase } from '@/lib/play-content/companion-phrases'
+import { coinBalance, coinsEarned, priceOf, shopItems } from '@/lib/play-content/coins'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayBurst } from './PlayBurst'
 
@@ -24,7 +25,7 @@ const grantListeners = new Set<() => void>()
 const grantCache = new Map<string, { raw: string | null; list: DecorationId[] }>()
 const NO_GRANTS: DecorationId[] = []
 /** store: gifts = 도장 선물로 고른 것 · events = 계절 이벤트에서 받은 것 */
-type GrantStore = 'gifts' | 'events'
+type GrantStore = 'gifts' | 'events' | 'bought'
 function readGranted(childId: string | undefined, store: GrantStore = 'gifts'): DecorationId[] {
   if (!childId) return NO_GRANTS
   const key = `everyen-play-${store}:${childId}`
@@ -38,7 +39,7 @@ function readGranted(childId: string | undefined, store: GrantStore = 'gifts'): 
   return list
 }
 /** 도장 선물 + 계절 이벤트로 열린 아이템 전부 */
-function readAllGranted(childId: string | undefined): DecorationId[] { return [...readGranted(childId, 'gifts'), ...readGranted(childId, 'events')] }
+function readAllGranted(childId: string | undefined): DecorationId[] { return [...readGranted(childId, 'gifts'), ...readGranted(childId, 'events'), ...readGranted(childId, 'bought')] }
 export function useGranted(childId: string | undefined, store: GrantStore = 'gifts'): [DecorationId[], (id: DecorationId) => void] {
   const list = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readGranted(childId, store), () => NO_GRANTS)
   const grant = (id: DecorationId) => {
@@ -168,7 +169,8 @@ export function EvolveScene({ state, onDone }: { state: CompanionState; onDone: 
 export function CompanionBook({ growth, states, active, onPick, equipped, onToggle, childId }: { growth: PlayGrowth; states: CompanionState[]; active: CompanionState | null; onPick: (id: CompanionId) => void; equipped: readonly DecorationId[]; onToggle: (id: DecorationId) => void; childId?: string }) {
   const [gifts] = useGranted(childId)
   const [events] = useGranted(childId, 'events')
-  const decor = decorationStates(growth, [...gifts, ...events])
+  const [bought] = useGranted(childId, 'bought')
+  const decor = decorationStates(growth, [...gifts, ...events, ...bought])
   const open = decor.filter(state => state.unlocked).length
   const met = states.filter(state => state.stage > 0).length
   return <section className="play-companions" aria-labelledby="play-companions-title">
@@ -344,3 +346,88 @@ export function SeasonQuest({ growth, childId }: { growth: PlayGrowth; childId?:
     {justGot && <p className="play-season-note break-keep" role="status">계절 아이템을 받았어요! 동료 꾸미기에서 써 보세요</p>}
   </section>
 }
+
+/** 금화 숫자를 from → to 로 굴린다(약 0.9초). 움직임 줄이기에서는 바로 바뀐다(페이드만). */
+function useCountUp(to: number, from: number | null): number {
+  const [shown, setShown] = useState(to)
+  useEffect(() => {
+    if (from === null || from >= to || typeof window === 'undefined') { setShown(to); return }
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setShown(to); return }
+    let frame = 0
+    const start = performance.now()
+    const step = (t: number) => {
+      const k = Math.min(1, (t - start) / 900)
+      setShown(Math.round(from + (to - from) * (1 - (1 - k) ** 3)))
+      if (k < 1) frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [to, from])
+  return shown
+}
+
+/** 금화 한 닢(그림 대신 CSS 원형 — 이모지 없음) */
+function CoinMark({ size = 22 }: { size?: number }) {
+  return <i className="play-coin" style={{ width: size, height: size }} aria-hidden="true" />
+}
+
+/** 금화 지갑 + 상점: 실제 놀이로 번 금화가 날아 들어오고(+N), 고정가로 꾸미기를 산다. 산 아이템은 상자에서 튀어나온다. */
+export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
+  const [gifts] = useGranted(childId)
+  const [events] = useGranted(childId, 'events')
+  const [bought, buy] = useGranted(childId, 'bought')
+  const earned = coinsEarned(growth)
+  const balance = coinBalance(growth, bought)
+  const [seen, setSeen] = useState<number | null>(null)
+  const [gain, setGain] = useState(0)
+  const [justBought, setJustBought] = useState<DecorationId | null>(null)
+  const [spend, setSpend] = useState(0)
+  useEffect(() => {
+    if (!childId) return
+    const key = `everyen-play-coins-seen:${childId}`
+    try {
+      const before = Number(localStorage.getItem(key) ?? NaN)
+      localStorage.setItem(key, String(earned.total))
+      if (Number.isFinite(before) && earned.total > before) { setSeen(before - bought.reduce((sum, id) => sum + priceOf(id), 0)); setGain(earned.total - before); sfx('coin') }
+    } catch { /* 저장소 없음 */ }
+  }, [childId, earned.total]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!gain) return
+    const timer = setTimeout(() => setGain(0), 1800)
+    return () => clearTimeout(timer)
+  }, [gain])
+  useEffect(() => {
+    if (!justBought) return
+    const timer = setTimeout(() => { setJustBought(null); setSpend(0) }, 2200)
+    return () => clearTimeout(timer)
+  }, [justBought])
+  const shown = useCountUp(balance, seen)
+  if (!childId) return null
+  const items = shopItems(growth, [...gifts, ...events], bought).slice(0, 6)
+  return <section className="play-shop" aria-labelledby="play-shop-title">
+    <div className="play-wallet" data-gain={gain > 0 || undefined} data-spend={spend > 0 || undefined}>
+      <h3 id="play-shop-title" className="break-keep">금화 상점</h3>
+      <p className="play-wallet-count" aria-live="polite"><CoinMark size={28} /><b>{shown}</b><span className="sr-only">금화</span></p>
+      {gain > 0 && <span className="play-wallet-gain" aria-hidden="true">+{gain}{Array.from({ length: Math.min(8, gain) }, (_, index) => <CoinMark key={index} size={18} />)}</span>}
+      {spend > 0 && <span className="play-wallet-spend" aria-hidden="true">-{spend}</span>}
+      <small className="play-wallet-how break-keep">놀이 1번 +1 · 기억한 낱말 +2 · 논 날 +5 — 쉬어도 줄지 않아요</small>
+    </div>
+    {items.length > 0
+      ? <ul className="play-shop-list">
+          {items.map(({ id, price, affordable }) => <li key={id} data-tier={DECORATIONS_BY_ID[id].tier}>
+            <button type="button" disabled={!affordable} onClick={() => { buy(id); setJustBought(id); setSpend(price); sfx(`wear-${DECORATIONS_BY_ID[id].tier}`) }} aria-label={affordable ? `${DECORATIONS_BY_ID[id].name} 금화 ${price}개로 사기` : `${DECORATIONS_BY_ID[id].name} — 금화 ${price - balance}개 더 모으면 살 수 있어요`}>
+              <span className="play-shop-art"><DecorArt id={id} /></span>
+              <b className="break-keep">{DECORATIONS_BY_ID[id].name}</b>
+              <span className="play-shop-price"><CoinMark size={16} />{price}</span>
+            </button>
+          </li>)}
+        </ul>
+      : <p className="play-shop-empty break-keep">상점의 아이템을 모두 모았어요!</p>}
+    {justBought && <div className="play-shop-got" role="status">
+      <span className="play-shop-got-art"><DecorArt id={justBought} /></span>
+      <p className="break-keep"><b>{DECORATIONS_BY_ID[justBought].name}</b>을(를) 샀어요! 동료 꾸미기에서 써 보세요</p>
+      <PlayBurst pieces={12} />
+    </div>}
+  </section>
+}
+

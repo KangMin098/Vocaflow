@@ -1815,3 +1815,45 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
 .play-companion-say-en small { font-family: Hahmlet, serif; font-size: 12px; font-weight: 500; color: #5a5870; }
 .play-evolve-phrase { display: block; margin-top: 4px; font-size: 14px; }
 .play-evolve-phrase q { font-family: Lora, serif; font-weight: 700; }
+
+/* 금화 지갑·상점 — 번 금화가 날아 들어오고 숫자가 굴러 오른다, 산 아이템은 상자에서 튀어나온다 */
+.play-coin { display: inline-block; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c2 0 18%, #ffd23f 40%, #e0a526 75%, #b97d10 100%); box-shadow: inset 0 0 0 2px #c98d14, 0 2px 0 rgba(0, 0, 0, 0.2); }
+.play-shop { position: relative; margin-top: 16px; padding: 14px; border-radius: 20px; background: linear-gradient(160deg, #fff8dc, #ffe9a8); box-shadow: inset 0 0 0 2px #f3c74a; }
+.play-wallet { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; }
+.play-wallet h3 { margin: 0; }
+.play-wallet-count { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 26px; font-weight: 900; color: #7a5200; font-variant-numeric: tabular-nums; }
+.play-wallet-count .play-coin { animation: play-coin-spin 2.8s ease-in-out infinite; }
+.play-wallet[data-gain] .play-wallet-count { animation: play-coin-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.6s; }
+.play-wallet-how { grid-column: 1 / -1; color: #7a5a20; }
+.play-wallet-gain { position: absolute; right: 8px; top: -6px; display: flex; align-items: center; gap: 2px; font-weight: 900; color: #2e7d5a; pointer-events: none; animation: play-coin-gain 1.6s ease-out forwards; }
+.play-wallet-gain .play-coin { animation: play-coin-fly 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.play-wallet-gain .play-coin:nth-of-type(2) { animation-delay: 60ms; } .play-wallet-gain .play-coin:nth-of-type(3) { animation-delay: 120ms; } .play-wallet-gain .play-coin:nth-of-type(4) { animation-delay: 180ms; }
+.play-wallet-gain .play-coin:nth-of-type(5) { animation-delay: 240ms; } .play-wallet-gain .play-coin:nth-of-type(6) { animation-delay: 300ms; } .play-wallet-gain .play-coin:nth-of-type(7) { animation-delay: 360ms; } .play-wallet-gain .play-coin:nth-of-type(8) { animation-delay: 420ms; }
+.play-wallet-spend { position: absolute; right: 12px; top: 8px; font-weight: 900; color: #9c3a30; pointer-events: none; animation: play-coin-spend 1.2s ease-out forwards; }
+.play-shop-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.play-shop-list button { display: grid; justify-items: center; gap: 4px; width: 100%; min-height: 128px; padding: 10px 6px; border: 0; border-radius: 16px; background: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14); transition: transform var(--dur-fast, 150ms) var(--ease, ease-out); }
+.play-shop-list button:hover:not(:disabled) { transform: translateY(-3px); }
+.play-shop-list button:active:not(:disabled) { transform: scale(0.96); }
+.play-shop-list button:disabled { opacity: 0.6; cursor: default; }
+.play-shop-list button:focus-visible { outline: 3px solid #4fb3ff; outline-offset: 2px; }
+.play-shop-art { display: grid; place-items: center; width: 64px; height: 64px; animation: play-decor-bob 3s ease-in-out infinite; }
+.play-shop-art img { width: 100%; height: 100%; object-fit: contain; }
+.play-shop-list li[data-tier='3'] .play-shop-art, .play-shop-list li[data-tier='4'] .play-shop-art { filter: drop-shadow(0 0 8px #c77dff); }
+.play-shop-price { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; color: #7a5200; }
+.play-shop-empty { margin: 10px 0 0; font-weight: 700; }
+.play-shop-got { position: relative; display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 2px #ffd23f, 0 6px 16px rgba(224, 165, 38, 0.35); overflow: hidden; animation: play-evolve-card 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.play-shop-got p { margin: 0; }
+.play-shop-got-art { width: 56px; height: 56px; flex: none; animation: play-shop-drop 0.8s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.play-shop-got-art img { width: 100%; height: 100%; object-fit: contain; }
+@keyframes play-coin-spin { 0%, 70%, 100% { transform: scaleX(1); } 80% { transform: scaleX(0.2); } 90% { transform: scaleX(1); } }
+@keyframes play-coin-pop { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes play-coin-fly { 0% { opacity: 0; transform: translate(-60px, 50px) scale(0.6); } 60% { opacity: 1; } 100% { opacity: 1; transform: translate(0, 0) scale(1); } }
+@keyframes play-coin-gain { 0%, 70% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes play-coin-spend { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(18px); } }
+@keyframes play-shop-drop { 0% { opacity: 0; transform: translateY(-40px) rotate(-20deg) scale(0.5); } 60% { opacity: 1; transform: translateY(4px) rotate(6deg) scale(1.1); } 100% { transform: translateY(0) rotate(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .play-wallet-count .play-coin, .play-shop-art { animation: play-wear-breathe 3s ease-in-out infinite; }
+  .play-wallet[data-gain] .play-wallet-count, .play-shop-got, .play-shop-got-art, .play-wallet-gain .play-coin { animation: play-tree-fade 0.4s ease-out; }
+  .play-wallet-gain, .play-wallet-spend { animation: play-tree-fade 1.2s ease-out reverse forwards; }
+  .play-shop-list button:hover:not(:disabled), .play-shop-list button:active:not(:disabled) { transform: none; }
+}
