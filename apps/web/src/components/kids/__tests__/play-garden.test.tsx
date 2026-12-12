@@ -352,7 +352,7 @@ describe('낱말 팻말 물주기', () => {
     expect(plot1().querySelector('.play-garden-word-sign')?.getAttribute('data-today')).toBe('true')
     expect(plot1().querySelectorAll('.play-garden-word-sign-days i[data-on]')).toHaveLength(1)
     expect(submit).toHaveBeenCalledTimes(1)
-    expect(submit).toHaveBeenCalledWith('kid-g', 'bag', 'bag', 3)
+    expect(submit).toHaveBeenCalledWith('kid-g', 'bag', 'bag', expect.arrayContaining(['bag', 'bag']))
     const hint = host.querySelector('.play-garden-hint')!
     expect(hint.textContent).toContain('물이 흙에 쏙 스며들었어요')
     expect(hint.textContent).toContain('다른 날 한 번 더 맞히면')
@@ -384,7 +384,7 @@ describe('낱말 팻말 물주기', () => {
     expect(stored.plots[1]).toMatchObject({ wateredDay: DAY, signTry: DAY, signDays: [] })
     expect(stored.plots[1].quality).toBeUndefined()
     expect(stored.paid).toBe(24)
-    expect(submit).toHaveBeenCalledWith('kid-g', 'bag', 'bed', 3)
+    expect(submit).toHaveBeenCalledWith('kid-g', 'bag', 'bed', expect.arrayContaining(['bag', 'bed']))
     const quiz = host.querySelector('.play-garden-signquiz')!
     expect(quiz.querySelector('button[data-wrong]')?.getAttribute('aria-label')).toContain('고른 그림')
     expect(quiz.querySelector('button[data-answer]')?.getAttribute('aria-label')).toContain('팻말 낱말이에요')

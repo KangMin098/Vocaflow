@@ -636,7 +636,7 @@ function PostcardWordCheckView({ card, onAnswered, onDone }: { card: AlbumCard; 
   const choose = (word: string) => {
     if (!sent.current) {
       sent.current = true
-      if (recall) void recall(check.target, word, check.options.length).then(result => onAnswered(card.n, result))
+      if (recall) void recall(check.target, word, check.options).then(result => onAnswered(card.n, result))
     }
     if (word === check.target) { sfx('correct'); onDone(); return }
     if (!wrong.includes(word)) setWrong(list => [...list, word])

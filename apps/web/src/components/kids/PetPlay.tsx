@@ -623,7 +623,7 @@ export function PetRecallPlay({ growth, petName, petArt, color, companionId, onA
       setPinned({ turn, quiz })
       if (recall) {
         const at = { turn, word: quiz.word }
-        void recall(quiz.word, word, quiz.options.length).then(result => { if (alive.current && result !== null) setRecord(at) })
+        void recall(quiz.word, word, quiz.options).then(result => { if (alive.current && result !== null) setRecord(at) })
       }
     }
     if (isRecalled(quiz, word)) {

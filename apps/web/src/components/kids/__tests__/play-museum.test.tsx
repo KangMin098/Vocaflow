@@ -316,7 +316,7 @@ describe('낱말 박물관 · 다시 떠올리기 기록 · 문장 속 낱말 �
     await act(async () => choices.find(b => b.dataset.choice === 'bear')!.click())
     await settle()
     expect(submit).toHaveBeenCalledTimes(1)
-    expect(submit).toHaveBeenCalledWith('c11', 'bear', 'bear', 3)
+    expect(submit).toHaveBeenCalledWith('c11', 'bear', 'bear', expect.arrayContaining(['bear', 'bear']))
     expect(host.querySelector('.play-museum-revive')?.getAttribute('data-record')).toBe('remembered')
     expect(host.querySelector('.play-museum-record .play-museum-recorded')?.textContent).toBe('기억 기록')
     const relit = host.querySelector('.play-museum-case[data-relit]')!
@@ -334,7 +334,7 @@ describe('낱말 박물관 · 다시 떠올리기 기록 · 문장 속 낱말 �
     const wrong = choices.find(b => b.dataset.choice !== 'bear')!
     await act(async () => wrong.click())
     await settle()
-    expect(submit).toHaveBeenCalledWith('c12', 'bear', wrong.dataset.choice, 3)
+    expect(submit).toHaveBeenCalledWith('c12', 'bear', wrong.dataset.choice, expect.arrayContaining(['bear', wrong.dataset.choice]))
     expect(host.querySelector('.play-museum-revive')?.getAttribute('data-record')).toBe('retry')
     expect(host.querySelector('.play-museum-revive .play-museum-feedback')?.textContent).toContain('괜찮아요')
     expect(host.querySelector('.play-museum-record')?.textContent).toContain('잃는 건 없어요')

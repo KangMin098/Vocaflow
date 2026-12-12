@@ -231,7 +231,7 @@ describe('PlayExpedition photo postcards', () => {
     await act(async () => { options()[check.options.indexOf('tree')].click() })
     // 첫 답만(다시 고른 답은 보내지 않는다), 보기 수 = 3
     expect(submit).toHaveBeenCalledTimes(1)
-    expect(submit).toHaveBeenCalledWith('kid-1', 'tree', check.options[wrongAt], 3)
+    expect(submit).toHaveBeenCalledWith('kid-1', 'tree', check.options[wrongAt], check.options)
     const fresh = host.querySelector('.play-trip-fresh')!
     expect(fresh.querySelector('.play-trip-word-recorded')?.textContent).toContain('기록됨')
     const chips = [...fresh.querySelectorAll('.play-postcard-words li')]

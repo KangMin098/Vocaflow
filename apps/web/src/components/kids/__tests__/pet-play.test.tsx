@@ -333,7 +333,7 @@ it('기억 놀이: 처음 고른 답 하나만 보기 수와 함께 보내고, �
   // 첫 답(틀림) — 보낸다. 동료는 정답 낱말(bed → 앉기)을 몸짓 힌트로 보여 준다(큰 무대는 움직이지 않는다)
   await act(async () => { button(/^가방$/).click() })
   expect(submit).toHaveBeenCalledTimes(1)
-  expect(submit).toHaveBeenCalledWith('c', 'bed', 'bag', 3)
+  expect(submit).toHaveBeenCalledWith('c', 'bed', 'bag', expect.arrayContaining(['bed', 'bag']))
   expect(host.querySelector('.play-recall-pet')!.getAttribute('data-act')).toBe('sit')
   expect(host.querySelector('.play-recall-bubble')!.textContent).toContain('몸짓으로 힌트')
   expect(acts).toEqual([])

@@ -654,7 +654,7 @@ function SeasonChantCard({ event, chant, week }: { event: SeasonEvent; chant: Se
     // 첫 응답만 보낸다(다시 고른 답은 보내지 않는다)
     if (recall && !answered.current.has(group)) {
       answered.current.add(group)
-      void recall(made.target.word, word.word, made.choices.length).then(result => {
+      void recall(made.target.word, word.word, made.choices).then(result => {
         if (result !== null) setQuiz(current => (current && current.group === group ? { ...current, recorded: result } : current))
       })
     }
@@ -755,7 +755,7 @@ function SeasonWords({ event, week, learnedWords, knownWords }: { event: SeasonE
     if (recall && !answered.current.has(target.word)) {
       answered.current.add(target.word)
       const asked = target.word
-      void recall(asked, word.word, words.length).then(result => {
+      void recall(asked, word.word, words).then(result => {
         if (result !== null) setRecorded(current => (current.includes(asked) ? current : [...current, asked]))
       })
     }

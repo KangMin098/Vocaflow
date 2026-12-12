@@ -124,7 +124,7 @@ function ReviveDetail({ hall, word, say, recall, onRevived, onRecorded, onOpen, 
     answered.current = true
     if (!recall) { setRecord('none'); return }
     const target = word
-    void recall(word, choice, question.choices.length).then(result => {
+    void recall(word, choice, question.choices).then(result => {
       if (result === true) onRecorded(target)
       if (live.current !== target) return
       setRecord(result === true ? 'remembered' : result === false ? 'retry' : 'none')

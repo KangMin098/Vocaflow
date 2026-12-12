@@ -396,7 +396,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
     // 첫 응답만 서버 증거로(내 낱말일 때만 · 결과 null 이면 「기록됨」을 보이지 않는다)
     if (signQuiz.mine && recall) {
       const word = signQuiz.answer
-      void recall(word, choice, signChoiceList.length).then(result => { if (result !== null) setRecorded(word) })
+      void recall(word, choice, signChoiceList).then(result => { if (result !== null) setRecorded(word) })
     }
     setSigned(prev => ({ plot: index, n: (prev?.n ?? 0) + 1, speak: signQuiz.speak, ko: signKo(signQuiz.mine, signQuiz.answer), correct }))
     if (!wateredToday(plot, day)) setWatering(prev => ({ plot: index, n: (prev?.n ?? 0) + 1, scored: correct && playedToday }))

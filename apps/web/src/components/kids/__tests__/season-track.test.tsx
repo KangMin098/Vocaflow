@@ -270,10 +270,10 @@ it('시즌 낱말 미션: 낱말마다 처음 고른 답만 다시 떠올리기�
   act(() => { buttons().find(button => button.textContent?.includes('듣고 시작하기'))!.click() })
   await act(async () => { byLabel('신발')!.click() })
   await act(async () => { byLabel('달')!.click() })
-  expect(submit.mock.calls).toEqual([['c', 'moon', 'shoe', 3]])
+  expect(submit.mock.calls).toEqual([['c', 'moon', 'shoe', expect.arrayContaining(['moon', 'shoe'])]])
   await act(async () => { byLabel('신발')!.click() })
   await act(async () => { byLabel('잠자다')!.click() })
-  expect(submit.mock.calls).toEqual([['c', 'moon', 'shoe', 3], ['c', 'shoe', 'shoe', 3], ['c', 'sleep', 'sleep', 3]])
+  expect(submit.mock.calls).toEqual([['c', 'moon', 'shoe', expect.arrayContaining(['moon', 'shoe'])], ['c', 'shoe', 'shoe', expect.arrayContaining(['shoe', 'shoe'])], ['c', 'sleep', 'sleep', expect.arrayContaining(['sleep', 'sleep'])]])
   expect(host.querySelectorAll('.play-st-words-done .play-st-recorded')).toHaveLength(3)
   // 「한 번 더」의 답은 다시 보내지 않는다
   act(() => { buttons().find(button => button.textContent?.includes('한 번 더'))!.click() })
@@ -310,7 +310,7 @@ it('축제 챈트 뒤 「방금 노래한 낱말 고르기」 1회: 첫 답만 �
   expect(quiz.textContent).toContain('다시 들어 볼까요')
   await act(async () => { choice('나무').click() })
   expect(quiz.textContent).toContain('맞았어요! 방금 노래한 낱말 tree')
-  expect(submit.mock.calls).toEqual([['c', 'tree', 'box', 3]])
+  expect(submit.mock.calls).toEqual([['c', 'tree', 'box', expect.arrayContaining(['tree', 'box'])]])
   expect(quiz.textContent).toContain('처음 고른 답을 낱말 기록에 남겼어요')
   // 한 묶음에 한 번 — 다시 노래해도 고르기 버튼은 다시 나오지 않는다
   act(() => { byLabel('star, tree, box 챈트 박자 맞춰 듣기')!.click() })
