@@ -126,7 +126,10 @@ export function cleanMarket(saved: unknown): MarketState {
     ? (raw.gifts as unknown[]).filter((gift): gift is GiftRecord => !!gift && typeof gift === 'object'
       && isSeed((gift as GiftRecord).seed) && typeof (gift as GiftRecord).companionId === 'string' && Number.isInteger((gift as GiftRecord).day)).slice(-GIFT_LIMIT)
     : []
-  const wish = DECORATIONS.some(item => item.id === raw.wish) ? raw.wish as DecorationId : null
+  // 찜은 하나만: 예전 목록 저장(wishes 배열·wish 배열)은 첫 번째 아는 물건만 남긴다
+  const isDecor = (value: unknown): value is DecorationId => DECORATIONS.some(item => item.id === value)
+  const legacy = Array.isArray(raw.wish) ? raw.wish as unknown[] : Array.isArray(raw.wishes) ? raw.wishes as unknown[] : []
+  const wish = isDecor(raw.wish) ? raw.wish : legacy.find(isDecor) ?? null
   const dream = typeof raw.dream === 'string' && raw.dream.length > 0 && raw.dream.length < 40 ? raw.dream : null
   return dream ? { soldFlowers, soldSouvenirs, gifts, wish, dream } : { soldFlowers, soldSouvenirs, gifts, wish }
 }
@@ -191,6 +194,17 @@ export function coinLedger(input: LedgerInput, rules: { play: number; word: numb
 export function ledgerRatios(lines: readonly LedgerLine[]): number[] {
   const max = Math.max(0, ...lines.map(line => line.amount))
   return lines.map(line => (max > 0 ? line.amount / max : 0))
+}
+
+/** 장부 한 기준(scope)의 줄 — 들어온·쓴 금화를 같은 눈금(그 기준의 최댓값)으로 잰다 */
+export interface ScaledLine extends LedgerLine { tone: 'in' | 'out'; ratio: number }
+export function ledgerByScope(ledger: CoinLedger, scope: LedgerScope): ScaledLine[] {
+  const lines: Array<LedgerLine & { tone: 'in' | 'out' }> = [
+    ...ledger.income.filter(line => line.scope === scope).map(line => ({ ...line, tone: 'in' as const })),
+    ...ledger.spend.filter(line => line.scope === scope).map(line => ({ ...line, tone: 'out' as const })),
+  ]
+  const ratios = ledgerRatios(lines)
+  return lines.map((line, i) => ({ ...line, ratio: ratios[i] }))
 }
 
 export interface DreamItem { id: string; name: string; price: number; kind: 'furniture' | 'decor' }

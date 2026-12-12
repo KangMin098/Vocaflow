@@ -73,3 +73,16 @@ describe('owl greeting', () => {
     expect(owlGreeting(2)).toBe(owlGreeting(23))
   })
 })
+
+describe('ledgerByScope · 찜 하나', () => {
+  it('한 기준의 들어온·쓴 금화를 같은 눈금으로 잰다', async () => {
+    const { ledgerByScope, cleanMarket } = await import('../market')
+    const ledger = { income: [{ key: 'a', label: 'a', amount: 50, scope: 'week' as const }, { key: 'b', label: 'b', amount: 900, scope: 'total' as const }],
+      spend: [{ key: 'c', label: 'c', amount: 100, scope: 'week' as const }] }
+    const week = ledgerByScope(ledger, 'week')
+    expect(week.map(line => [line.key, line.tone, line.ratio])).toEqual([['a', 'in', 0.5], ['c', 'out', 1]])
+    expect(ledgerByScope(ledger, 'total').map(line => line.ratio)).toEqual([1])
+    expect(cleanMarket({ wishes: ['nope', 'crown', 'hat'] }).wish).toBe('crown')
+    expect(cleanMarket({ wish: ['crown', 'hat'] }).wish).toBe('crown')
+  })
+})

@@ -12,7 +12,7 @@ import { CARE_ITEMS, cleanCare, type CareRecord } from '@/lib/play-content/pet-c
 import { cleanTrackClaims, trackCoins } from '@/lib/play-content/seasons'
 import { flowerSellPrice, gardenSpent, SEEDS, type SeedId } from '@/lib/play-content/garden'
 import { cleanTrip, EMPTY_TRIP, SOUVENIR_PRICE, type TripState } from '@/lib/play-content/expedition'
-import { coinLedger, daysToGoal, dreamCandidates, ledgerRatios, marketEarned, owlGreeting, setDream, weekStartOf, type DreamItem, type LedgerLine } from '@/lib/play-content/market'
+import { coinLedger, daysToGoal, dreamCandidates, ledgerByScope, marketEarned, owlGreeting, setDream, weekStartOf, type DreamItem, type ScaledLine } from '@/lib/play-content/market'
 import { dailyPick, flowersLeft, giftFlower, giftMoodToday, sellFlower, sellSouvenir, setWish, souvenirsLeft, wishProgress, type MarketState } from '@/lib/play-content/market'
 import { dayNumber } from '@/lib/play-content/pet-care'
 import { sfx } from '@/lib/play-content/sfx'
@@ -70,16 +70,16 @@ function useStored<T>(key: string | null, clean: (value: unknown) => T, empty: T
   return useSyncExternalStore(subscribeStorage, () => readJson(key, clean, empty), () => empty)
 }
 
-/** 가로 막대 묶음 — 실제 장부 값만 그린다 */
-function LedgerBars({ title, lines, tone }: { title: string; lines: readonly LedgerLine[]; tone: 'in' | 'out' }) {
-  const ratios = ledgerRatios(lines)
+/** 가로 막대 묶음 — 한 기준(이번 주 또는 지금까지)의 들어온·쓴 금화를 같은 눈금으로 그린다 */
+function LedgerBars({ title, lines }: { title: string; lines: readonly ScaledLine[] }) {
+  if (!lines.length) return null
   return <div className="play-market-ledger-group">
     <h5 className="break-keep">{title}</h5>
     <ul className="play-market-ledger-list">
-      {lines.map((line, i) => <li key={line.key} className="play-market-ledger-row">
-        <span className="play-market-ledger-label break-keep">{line.label}<small className="break-keep">{line.scope === 'week' ? '이번 주' : '지금까지'}</small></span>
-        <span className="play-market-ledger-track" aria-hidden="true"><i data-tone={tone} style={{ transform: `scaleX(${ratios[i]})` }} /></span>
-        <span className="play-market-price"><CoinMark size={14} />{line.amount}<span className="sr-only">금화</span></span>
+      {lines.map(line => <li key={line.key} className="play-market-ledger-row">
+        <span className="play-market-ledger-label break-keep">{line.label}<small className="break-keep">{line.tone === 'in' ? '들어옴' : '씀'}</small></span>
+        <span className="play-market-ledger-track" aria-hidden="true"><i data-tone={line.tone} style={{ transform: `scaleX(${line.ratio})` }} /></span>
+        <span className="play-market-price"><CoinMark size={14} />{line.tone === 'in' ? '+' : '-'}{line.amount}<span className="sr-only">금화</span></span>
       </li>)}
     </ul>
   </div>
@@ -207,7 +207,7 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
     </div>}
 
     <div className="play-market-wish">
-      <h4 className="break-keep">찜한 물건</h4>
+      <h4 className="break-keep">찜한 물건 하나</h4>
       {wishItem && wish ? <>
         <p className="break-keep">{NAME[wishItem.id]} <span className="play-market-price"><CoinMark size={14} />{wish.price}</span></p>
         <div className="play-market-bar" role="progressbar" aria-valuemin={0} aria-valuemax={wish.price} aria-valuenow={Math.min(wish.have, wish.price)} aria-label={`${NAME[wishItem.id]} 모으기`}>
@@ -215,10 +215,11 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
         </div>
         <p className="play-market-note break-keep">{wish.ready ? '다 모았어요! 상점에서 살 수 있어요.' : `금화 ${wish.left}개 얼마 남았어요.`}</p>
       </> : <p className="play-market-note break-keep">상점 물건을 하나 찜하면 얼마나 모았는지 보여 줘요.</p>}
-      {items.length > 0 && <ul className="play-market-chips">
+      {items.length > 0 && <p className="play-market-note break-keep">찜은 하나만 할 수 있어요. 다른 것을 고르면 바뀌어요.</p>}
+      {items.length > 0 && <ul className="play-market-chips" aria-label="찜할 물건 고르기">
         {items.map(item => <li key={item.id}>
           <button type="button" className="play-market-btn" aria-pressed={market.wish === item.id} onClick={() => saveMarket(setWish(market, item.id))}>
-            <span className="break-keep">{NAME[item.id]}</span>
+            {market.wish === item.id && <Pin size={16} aria-hidden="true" />}<span className="break-keep">{NAME[item.id]}</span>
           </button>
         </li>)}
       </ul>}
@@ -230,6 +231,10 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
         <DreamRing ratio={dreamRatio} label={`${dream.name} 모으기 ${Math.round(dreamRatio * 100)}퍼센트`} />
         <div>
           <p className="break-keep"><b>{dream.name}</b> <span className="play-market-price"><CoinMark size={14} />{dream.price}</span></p>
+          <div className="play-market-save" role="progressbar" aria-valuemin={0} aria-valuemax={dream.price} aria-valuenow={Math.min(balance, dream.price)} aria-label={`${dream.name} 저금통`}>
+            <span className="play-market-bar" aria-hidden="true"><i style={{ transform: `scaleX(${dreamRatio})` }} /></span>
+            <span className="play-market-save-text break-keep" data-ready={dreamRatio >= 1 || undefined}>{dreamRatio >= 1 ? '살 수 있어요' : `${Math.min(balance, dream.price)} / ${dream.price}`}</span>
+          </div>
           <p className="play-market-note break-keep">{dreamDays === 0 ? '벌써 다 모았어요! 사러 가 볼까요?' : dreamDays === null ? '놀이를 하면 금화가 모여요.' : `이 속도면 약 ${dreamDays}일`}</p>
           <p className="play-market-note break-keep">보통 하루 놀이로 금화 {perDay}개쯤 모여요.</p>
         </div>
@@ -245,9 +250,9 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
 
     <div className="play-market-ledger">
       <h4 className="break-keep">금화 장부</h4>
-      <LedgerBars title="들어온 금화" lines={ledger.income} tone="in" />
-      <LedgerBars title="쓴 금화" lines={ledger.spend} tone="out" />
-      <p className="play-market-note break-keep">언제 생겼는지 기록이 없는 것은 지금까지 모은 값으로 보여 줘요.</p>
+      <LedgerBars title="이번 주 (월요일부터)" lines={ledgerByScope(ledger, 'week')} />
+      <LedgerBars title="지금까지 모두" lines={ledgerByScope(ledger, 'total')} />
+      <p className="play-market-note break-keep">막대는 같은 묶음끼리만 길이를 비교해요. 언제 생겼는지 기록이 없는 것은 「지금까지 모두」에 있어요.</p>
     </div>
 
     <div className="play-market-sell">
@@ -263,7 +268,7 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
             <Heart size={18} aria-hidden="true" /><span className="break-keep">선물</span>
           </button>}
         </li>)}
-      </ul> : <p className="play-market-note break-keep">정원에서 꽃을 거두면 여기서 팔거나 선물할 수 있어요.</p>}
+      </ul> : <p className="play-market-hint break-keep"><b>다음에 할 일</b> 정원에서 꽃 기르기 — 씨앗을 심고 꽃을 거두면 여기서 팔거나 선물할 수 있어요.</p>}
       {companionName && <p className="play-market-note break-keep" aria-live="polite">
         {cheer ? `${companionName}이(가) 꽃을 받고 기뻐해요.` : `${companionName}에게 꽃을 주면 기분이 좋아져요.`} 오늘 받은 꽃 {mood}송이
       </p>}
@@ -278,7 +283,7 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
             <span className="break-keep">팔기</span><span className="play-market-price"><CoinMark size={14} />{SOUVENIR_PRICE}</span>
           </button>
         </li>)}
-      </ul> : <p className="play-market-note break-keep">탐험에서 돌아오면 기념품을 팔 수 있어요. 엽서는 앨범에 그대로 남아요.</p>}
+      </ul> : <p className="play-market-hint break-keep"><b>다음에 할 일</b> 탐험 떠나기 — 돌아오면 기념품을 팔 수 있어요. 엽서는 앨범에 그대로 남아요.</p>}
     </div>
   </section>
 }

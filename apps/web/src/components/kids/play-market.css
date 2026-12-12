@@ -73,3 +73,11 @@
   .play-market-ring-fill, .play-market-ledger-track i { transition-duration: 0.3s; transition-timing-function: ease; }
 }
 @keyframes play-market-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* 꿈의 목표 저금통 · 빈 목록 다음 할 일 */
+.play-market-save { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; margin: 4px 0; }
+.play-market-save-text { font-weight: 700; color: #3b2a1c; font-variant-numeric: tabular-nums; }
+.play-market-save-text[data-ready] { color: #fff; background: #3f8a6a; padding: 2px 10px; border-radius: 999px; }
+.play-market-hint { margin: 0; padding: 10px 12px; border-radius: 12px; border: 2px dashed #c9a77c; background: #fdf3df; color: #3b2a1c; font-size: 0.95rem; }
+.play-market-hint b { display: block; color: #8a5a3c; }
+.play-market-stall, .play-market-wish, .play-market-sell, .play-market-dream, .play-market-ledger { color: #3b2a1c; }
