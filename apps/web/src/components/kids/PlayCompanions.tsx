@@ -12,13 +12,15 @@ import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
 import { dayStamps } from '@/lib/play-content/play-days'
 import { cleanGranted, giftPick } from '@/lib/play-content/gift-pick'
-import { activeEvents } from '@/lib/play-content/seasons'
-import { COMPANION_PHRASES, phraseFor, type Phrase } from '@/lib/play-content/companion-phrases'
+import { activeEvents, cleanTrackClaims, eventPlays, trackCoins, trackState, type TrackTierState } from '@/lib/play-content/seasons'
+import { cleanPetName, COMPANION_PHRASES, FAVOURITE_LINE, favouriteSnack, isRecallTurn, PET_NAME_MAX, phraseFor, recallLine, type Phrase } from '@/lib/play-content/companion-phrases'
 import { COIN_RULES, coinBalance, coinsEarned, decorSpent, shopItems } from '@/lib/play-content/coins'
 import { cleanPaid, saleDaysLeft, weeklySale, weekOfDay } from '@/lib/play-content/shop-rotation'
 import { companionMood, MOOD_BUBBLE } from '@/lib/play-content/companion-mood'
 import './play-companion-mood.css'
+import './play-companion-extra.css'
 import { cleanGarden, EMPTY_GARDEN, gardenSpent, type GardenState } from '@/lib/play-content/garden'
+import { cleanMarket, EMPTY_MARKET, marketEarned, type MarketState } from '@/lib/play-content/market'
 import { cleanHome, EMPTY_HOME, homeSpent, type HomeState } from '@/lib/play-content/home'
 import { CARE_ITEMS, careSpent, cleanCare, dayNumber, MOOD_NAMES, moodToday, type CareId, type CareRecord } from '@/lib/play-content/pet-care'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
@@ -52,10 +54,61 @@ export function useGranted(childId: string | undefined, store: GrantStore = 'gif
   const list = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readGranted(childId, store), () => NO_GRANTS)
   const grant = (id: DecorationId) => {
     if (!childId || list.includes(id)) return
-    try { localStorage.setItem(`everyen-play-${store}:${childId}`, JSON.stringify([...list, id])) } catch { /* 저장소 없음 */ }
+    // events 보관함에는 보상 길 기록(track:…)도 함께 있다 — 덮어쓰지 않게 보존한다
+    const keep = store === 'events' ? readTrackClaims(childId) : []
+    try { localStorage.setItem(`everyen-play-${store}:${childId}`, JSON.stringify([...keep, ...list, id])) } catch { /* 저장소 없음 */ }
     for (const listener of grantListeners) listener()
   }
   return [list, grant]
+}
+
+/** 이벤트 보상 길에서 받은 단 기록 — 이벤트 보관함(everyen-play-events)에 아이템 id 와 함께 저장된다 */
+const trackCache = new Map<string, { raw: string | null; list: string[] }>()
+const NO_TRACK: string[] = []
+function readTrackClaims(childId: string | undefined): string[] {
+  if (!childId) return NO_TRACK
+  const key = `everyen-play-events:${childId}`
+  let raw: string | null = null
+  try { raw = localStorage.getItem(key) } catch { /* 저장소 없음 */ }
+  const hit = trackCache.get(key)
+  if (hit && hit.raw === raw) return hit.list
+  let list: string[] = []
+  try { list = cleanTrackClaims(JSON.parse(raw ?? '[]')) } catch { /* 깨진 값 */ }
+  trackCache.set(key, { raw, list })
+  return list
+}
+/** 보상 길 한 단 받기: 기록 + (꾸미기면) 아이템을 한 번에 저장. 받은 것은 지워지지 않는다 */
+function useTrackClaims(childId: string | undefined): [string[], (key: string, decor: DecorationId | null) => void] {
+  const list = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readTrackClaims(childId), () => NO_TRACK)
+  const claim = (key: string, decor: DecorationId | null) => {
+    if (!childId || list.includes(key)) return
+    const items = readGranted(childId, 'events')
+    const nextItems = decor && !items.includes(decor) ? [...items, decor] : items
+    try { localStorage.setItem(`everyen-play-events:${childId}`, JSON.stringify([...list, key, ...nextItems])) } catch { /* 저장소 없음 */ }
+    for (const listener of grantListeners) listener()
+  }
+  return [list, claim]
+}
+
+/** 동료 이름(아이·동료별, 기기 저장). 비면 기본 이름 */
+function readPetName(childId: string | undefined, id: CompanionId): string | null {
+  if (!childId) return null
+  let raw: string | null = null
+  try { raw = localStorage.getItem(`everyen-play-petname:${childId}:${id}`) } catch { /* 저장소 없음 */ }
+  return cleanPetName(raw)
+}
+export function usePetName(childId: string | undefined, id: CompanionId): [string | null, (name: string) => void] {
+  const name = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readPetName(childId, id), () => null)
+  const save = (input: string) => {
+    if (!childId) return
+    const clean = cleanPetName(input)
+    try {
+      const key = `everyen-play-petname:${childId}:${id}`
+      if (clean) localStorage.setItem(key, clean); else localStorage.removeItem(key)
+    } catch { /* 저장소 없음 */ }
+    for (const listener of grantListeners) listener()
+  }
+  return [name, save]
 }
 
 /** 꾸미기를 살 때 실제로 낸 금화(특가 반영) — 기록이 없으면 정가로 계산한다 */
@@ -158,12 +211,39 @@ export function useGarden(childId: string | undefined): [GardenState, (next: Gar
   return [garden, save]
 }
 
-/** 꾸미기 구매 외에 쓴 금화(돌봄 + 집 + 정원) */
+/** 장터 상태(everyen-play-market:<childId>) — 판 꽃·기념품 금화는 지갑 수입이 된다. PlayMarket 도 이 훅을 쓴다 */
+const marketCache = new Map<string, { raw: string | null; state: MarketState }>()
+function readMarket(childId: string | undefined): MarketState {
+  if (!childId) return EMPTY_MARKET
+  const key = `everyen-play-market:${childId}`
+  let raw: string | null = null
+  try { raw = localStorage.getItem(key) } catch { /* 저장소 없음 */ }
+  const hit = marketCache.get(key)
+  if (hit && hit.raw === raw) return hit.state
+  let state = EMPTY_MARKET
+  try { state = cleanMarket(JSON.parse(raw ?? 'null')) } catch { /* 깨진 값 */ }
+  marketCache.set(key, { raw, state })
+  return state
+}
+export function useMarket(childId: string | undefined): [MarketState, (next: MarketState) => void] {
+  const state = useSyncExternalStore(listener => { grantListeners.add(listener); return () => { grantListeners.delete(listener) } }, () => readMarket(childId), () => EMPTY_MARKET)
+  const save = (next: MarketState) => {
+    if (!childId) return
+    try { localStorage.setItem(`everyen-play-market:${childId}`, JSON.stringify(next)) } catch { /* 저장소 없음 */ }
+    for (const listener of grantListeners) listener()
+  }
+  return [state, save]
+}
+
+/** 꾸미기 구매 외에 쓴 금화(돌봄 + 집 + 정원) − 장터·보상 길 수입 */
 function useOtherSpent(childId: string | undefined): number {
   const [care] = useCare(childId)
   const [home] = useHome(childId)
   const [garden] = useGarden(childId)
-  return careSpent(care) + homeSpent(home) + gardenSpent(garden)
+  const [track] = useTrackClaims(childId)
+  const [market] = useMarket(childId)
+  // 보상 길 금화는 번 금화로 더해진다(지출에서 뺀다)
+  return careSpent(care) + homeSpent(home) + gardenSpent(garden) - trackCoins(track) - marketEarned(market, garden)
 }
 
 /** 지갑: 남은 금화(꾸미기·돌봄·집 지출 반영) */
@@ -240,23 +320,29 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth }
   useEffect(() => { if (evolveTurn) sfx(stage === companion.stageNames.length ? 'roar' : 'evolve') }, [evolveTurn]) // eslint-disable-line react-hooks/exhaustive-deps
   const [said, setSaid] = useState<string | null>(null)
   const [eating, setEating] = useState<{ item: CareId; n: number } | null>(null)
+  const [favourite, setFavourite] = useState(false)
+  const [petName, savePetName] = usePetName(childId, companion.id)
   useEffect(() => {
     const onCare = (item: CareId) => {
       setEating(prev => ({ item, n: (prev?.n ?? 0) + 1 }))
-      setSaid(CARE_ITEMS.find(entry => entry.id === item)!.line); setPet(count => count + 1)
+      const fav = item === favouriteSnack(companion.id)
+      setFavourite(fav)
+      setSaid(fav ? FAVOURITE_LINE : CARE_ITEMS.find(entry => entry.id === item)!.line); setPet(count => count + (fav ? 3 : 1))
     }
     careListeners.add(onCare)
     return () => { careListeners.delete(onCare) }
-  }, [])
+  }, [companion.id])
   useEffect(() => {
     if (!eating) return
-    const timer = setTimeout(() => { setEating(null); setSaid(null) }, 2200)
+    const timer = setTimeout(() => { setEating(null); setSaid(null); setFavourite(false) }, 2200)
     return () => clearTimeout(timer)
   }, [eating?.n]) // eslint-disable-line react-hooks/exhaustive-deps
   // 쓰다듬으면 지금 단계까지 배운 영어 한 마디를 차례로 말한다
   const [spoken, setSpoken] = useState<{ phrase: Phrase; n: number; shown: boolean } | null>(null)
   const speak = () => {
     const n = (spoken?.n ?? 0) + 1
+    // 세 번에 한 번은 오늘 실제로 한 놀이를 기억해 말한다(기록에 없는 말은 하지 않는다)
+    if (growth && isRecallTurn(n)) { setSpoken({ phrase: { en: '', ko: recallLine(growth) }, n, shown: true }); return }
     const phrase = phraseFor(companion.id, stage, n)
     if (phrase) setSpoken({ phrase, n, shown: true })
   }
@@ -286,7 +372,7 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth }
     hour: clock.hour,
   }) : 'calm'
   return <>
-  <button type="button" className="play-dragon-pet play-companion-pet" data-mood={mood} data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} data-eating={eating ? CARE_ITEMS.find(entry => entry.id === eating.item)!.kind : undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfxVoice(companion.voice, stage); speak() }}>
+  <button type="button" className="play-dragon-pet play-companion-pet" data-mood={mood} data-companion={companion.id} data-stage={stage} data-pet={pet || tapped || undefined} data-evolved={evolved || undefined} data-eating={eating ? CARE_ITEMS.find(entry => entry.id === eating.item)!.kind : undefined} data-favourite={favourite || undefined} style={{ '--cp-color': companion.color } as React.CSSProperties} aria-label={`${petName ?? companion.stageNames[stage - 1]} 쓰다듬기`} onClick={() => { setPet(count => count + 1); sfxVoice(companion.voice, stage); speak() }}>
     <span className="play-dragon-glow" aria-hidden="true" />
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img key={`${companion.id}-${stage}`} src={`/kids/${companion.art}-${stage}.webp`} alt="" draggable={false} />
@@ -296,12 +382,16 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth }
     {eating && <span className="play-care-fly" key={eating.n} data-kind={CARE_ITEMS.find(entry => entry.id === eating.item)!.kind} aria-hidden="true"><CareArt id={eating.item} /></span>}
     {said
       ? <span className="play-companion-say break-keep" role="status">{said}</span>
-      : spoken?.shown && <span className="play-companion-say play-companion-say-en break-keep" role="status" lang="en"><b>{spoken.phrase.en}</b><small lang="ko">{spoken.phrase.ko}</small></span>}
+      : spoken?.shown && (spoken.phrase.en
+        ? <span className="play-companion-say play-companion-say-en break-keep" role="status" lang="en"><b>{spoken.phrase.en}</b><small lang="ko">{spoken.phrase.ko}</small></span>
+        : <span className="play-companion-say play-companion-recall break-keep" role="status">{spoken.phrase.ko}</span>)}
+    {favourite && <span className="play-fav-burst" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <Heart key={index} size={18} style={{ '--fv-a': `${index * 60}deg` } as React.CSSProperties} />)}</span>}
     {pet > 0 && <span className="play-dragon-hearts" key={pet} aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Heart key={index} size={20} style={{ '--ht-x': `${10 + index * 18}%`, '--ht-d': `${index * 80}ms` } as React.CSSProperties} />)}</span>}
     {evolveTurn && <PlayBurst big pieces={20} />}
     {evolveTurn && <span className="play-dragon-evolved break-keep" role="status">변신했어요!</span>}
   </button>
   {evolveTurn && <EvolveScene state={state} onDone={() => setEvolved(false)} />}
+  {childId && <PetNamer key={`${companion.id}-${petName ?? ''}`} id={companion.id} fallback={companion.stageNames[stage - 1]} name={petName} onSave={savePetName} />}
   </>
 }
 
@@ -485,28 +575,70 @@ function GiftPick({ growth, childId }: { growth: PlayGrowth; childId?: string })
 
 /** 계절·명절 이벤트: 달력 기간 동안만 열리는 퀘스트. 이번 주에 정해진 만큼 놀면 그 계절 아이템을 받는다(놓쳐도 다음 해에 다시 열림) */
 export function SeasonQuest({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
-  const [claimed, claim] = useGranted(childId, 'events')
-  const [justGot, setJustGot] = useState(false)
+  const [claimed] = useGranted(childId, 'events')
+  const [track, claimTier] = useTrackClaims(childId)
+  const [justGot, setJustGot] = useState<string | null>(null)
   const [today] = useState(() => new Date())
   const events = activeEvents(growth, claimed, today)
   if (!childId || events.length === 0) return null
+  const plays = eventPlays(growth)
+  const take = (tier: TrackTierState) => {
+    if (!tier.reached || tier.claimed) return
+    claimTier(tier.key, tier.reward.kind === 'decor' ? tier.reward.id : null)
+    setJustGot(tier.key)
+    sfx('gift')
+  }
   return <section className="play-season" aria-labelledby="play-season-title">
     <h3 id="play-season-title" className="break-keep">이벤트 모험</h3>
-    <ul className="play-season-list">
-      {events.map(({ event, done, complete, claimed: got }) => <li key={event.id} data-done={got || undefined}>
-        <DecorArt id={event.item} />
-        <div>
-          <b className="break-keep">{event.name}</b>
-          <small className="break-keep">{got ? event.line : event.quest}</small>
-          {!got && <span className="play-season-meter" role="progressbar" aria-valuemin={0} aria-valuemax={event.goal} aria-valuenow={done} aria-label={`${event.name} 이번 주 ${done}/${event.goal}번`}><i style={{ width: `${(done / event.goal) * 100}%` }} /></span>}
-        </div>
-        {got
-          ? <span className="play-season-got"><Check size={16} aria-hidden="true" /> 받음</span>
-          : <button type="button" disabled={!complete} onClick={() => { claim(event.item); setJustGot(true); sfx('gift') }} aria-label={complete ? `${event.name} 선물 ${DECORATIONS_BY_ID[event.item].name} 받기` : `${event.name} — 이번 주 ${event.goal - done}번 더 놀면 받아요`}>{complete ? '받기' : `${event.goal - done}번 더`}</button>}
-      </li>)}
+    <ul className="play-season-list play-track-events">
+      {events.map(({ event }) => {
+        const tiers = trackState(event, plays, track, claimed, today.getFullYear())
+        const last = tiers[tiers.length - 1]
+        const fill = Math.min(1, plays / last.at)
+        const allGot = tiers.every(tier => tier.claimed)
+        return <li key={event.id} data-done={allGot || undefined}>
+          <div className="play-track-head">
+            <DecorArt id={event.item} />
+            <div>
+              <b className="break-keep">{event.name}</b>
+              <small className="break-keep">{allGot ? event.line : `${event.quest} · 지금 ${plays}번`}</small>
+            </div>
+          </div>
+          <div className="play-track" role="progressbar" aria-valuemin={0} aria-valuemax={last.at} aria-valuenow={Math.min(plays, last.at)} aria-label={`${event.name} 보상 길 ${Math.min(plays, last.at)}/${last.at}번`}>
+            <span className="play-track-bar" aria-hidden="true"><i style={{ width: `${fill * 100}%` }} /></span>
+          </div>
+          <ol className="play-track-tiers">
+            {tiers.map(tier => {
+              const label = tier.reward.kind === 'coins' ? `금화 ${tier.reward.amount}개` : DECORATIONS_BY_ID[tier.reward.id].name
+              return <li key={tier.tier} data-reached={tier.reached || undefined} data-claimed={tier.claimed || undefined}>
+                <span className="play-track-node" aria-hidden="true">
+                  {tier.reward.kind === 'coins' ? <CoinMark size={26} /> : <DecorArt id={tier.reward.id} />}
+                </span>
+                <small className="break-keep">{tier.at}번</small>
+                {tier.claimed
+                  ? <span className="play-track-got" data-pop={justGot === tier.key || undefined}><Check size={14} aria-hidden="true" /> 받음</span>
+                  : <button type="button" disabled={!tier.reached} onClick={() => take(tier)} aria-label={tier.reached ? `${tier.tier}단 보상 ${label} 받기` : `${tier.tier}단 ${label}, ${tier.at - plays}번 더 놀면 열려요`}>{tier.reached ? '받기' : <Lock size={14} aria-hidden="true" />}</button>}
+              </li>
+            })}
+          </ol>
+        </li>
+      })}
     </ul>
-    {justGot && <p className="play-season-note break-keep" role="status">계절 아이템을 받았어요! 동료 꾸미기에서 써 보세요</p>}
+    {justGot && <p className="play-season-note break-keep" role="status">보상을 받았어요! 받은 것은 사라지지 않아요</p>}
   </section>
+}
+
+/** 동료 이름 짓기: 보이는 레이블 · 최대 10자 · 비우면 기본 이름 */
+function PetNamer({ id, fallback, name, onSave }: { id: CompanionId; fallback: string; name: string | null; onSave: (name: string) => void }) {
+  const [draft, setDraft] = useState(name ?? '')
+  const inputId = `play-petname-${id}`
+  return <form className="play-petname" onSubmit={event => { event.preventDefault(); onSave(draft) }}>
+    <label htmlFor={inputId} className="break-keep">내 동료 이름 <small>(기본: {fallback})</small></label>
+    <div>
+      <input id={inputId} type="text" value={draft} maxLength={PET_NAME_MAX} onChange={event => setDraft(event.target.value)} autoComplete="off" />
+      <button type="submit" className="break-keep">이름 짓기</button>
+    </div>
+  </form>
 }
 
 /** 금화 숫자를 from → to 로 굴린다(약 0.9초). 움직임 줄이기에서는 바로 바뀐다(페이드만). */

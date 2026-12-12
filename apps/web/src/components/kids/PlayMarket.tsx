@@ -9,42 +9,18 @@ import type { PlayGrowth } from '@/lib/play-content/growth'
 import { shopItems } from '@/lib/play-content/coins'
 import { flowerSellPrice, SEEDS, type SeedId } from '@/lib/play-content/garden'
 import { cleanTrip, EMPTY_TRIP, SOUVENIR_PRICE, type TripState } from '@/lib/play-content/expedition'
-import { cleanMarket, dailyPick, EMPTY_MARKET, flowersLeft, giftFlower, giftMoodToday, sellFlower, sellSouvenir, setWish, souvenirsLeft, wishProgress, type MarketState } from '@/lib/play-content/market'
+import { dailyPick, flowersLeft, giftFlower, giftMoodToday, sellFlower, sellSouvenir, setWish, souvenirsLeft, wishProgress, type MarketState } from '@/lib/play-content/market'
 import { dayNumber } from '@/lib/play-content/pet-care'
 import { sfx } from '@/lib/play-content/sfx'
-import { CoinMark, useGarden, useGranted, useWallet } from './PlayCompanions'
+import { CoinMark, useGarden, useGranted, useMarket, useWallet } from './PlayCompanions'
 import './play-market.css'
 
 const NAME = Object.fromEntries(DECORATIONS.map(item => [item.id, item.name])) as Record<DecorationId, string>
 
-/* ── 장터 저장소: everyen-play-market:<childId> ── */
-const marketListeners = new Set<() => void>()
-const marketCache = new Map<string, { raw: string | null; state: MarketState }>()
-const marketKey = (childId: string) => `everyen-play-market:${childId}`
-function readMarket(childId: string | undefined): MarketState {
-  if (!childId) return EMPTY_MARKET
-  const key = marketKey(childId)
-  let raw: string | null = null
-  try { raw = localStorage.getItem(key) } catch { /* 저장소 없음 */ }
-  const hit = marketCache.get(key)
-  if (hit && hit.raw === raw) return hit.state
-  let state = EMPTY_MARKET
-  try { state = cleanMarket(JSON.parse(raw ?? 'null')) } catch { /* 깨진 값 */ }
-  marketCache.set(key, { raw, state })
-  return state
-}
-/** 장터 상태 — 지갑이 marketEarned(market, garden) 를 수입으로 더하려면 같은 훅을 쓴다 */
-export function useMarket(childId: string | undefined): [MarketState, (next: MarketState) => void] {
-  const state = useSyncExternalStore(listener => { marketListeners.add(listener); return () => { marketListeners.delete(listener) } }, () => readMarket(childId), () => EMPTY_MARKET)
-  const save = (next: MarketState) => {
-    if (!childId) return
-    try { localStorage.setItem(marketKey(childId), JSON.stringify(next)) } catch { /* 저장소 없음 */ }
-    for (const listener of marketListeners) listener()
-  }
-  return [state, save]
-}
+/* 장터 저장소(everyen-play-market:<childId>)는 PlayCompanions 의 useMarket 하나 — 지갑과 같은 값을 본다 */
 
 /* 탐험 앨범은 읽기만 한다(쓰기는 PlayExpedition 소유) */
+const tripListeners = new Set<() => void>()
 const tripCache = new Map<string, { raw: string | null; state: TripState }>()
 function readTrips(childId: string | undefined): TripState {
   if (!childId) return EMPTY_TRIP
@@ -59,7 +35,7 @@ function readTrips(childId: string | undefined): TripState {
   return state
 }
 function useTrips(childId: string | undefined): TripState {
-  return useSyncExternalStore(listener => { marketListeners.add(listener); return () => { marketListeners.delete(listener) } }, () => readTrips(childId), () => EMPTY_TRIP)
+  return useSyncExternalStore(listener => { tripListeners.add(listener); return () => { tripListeners.delete(listener) } }, () => readTrips(childId), () => EMPTY_TRIP)
 }
 
 /** 장터 주인 — 동그란 부엉이(원작 캐릭터, SVG) */

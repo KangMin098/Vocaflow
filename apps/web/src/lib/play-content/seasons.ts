@@ -69,3 +69,82 @@ export function activeEvents(growth: PlayGrowth, claimed: readonly DecorationId[
     claimed: claimed.includes(event.item),
   }))
 }
+
+// ── 이벤트 보상 길(5단) ──────────────────────────────────────────────
+// 이벤트 기간 중 실제 놀이 횟수(위 activeEvents 와 같은 이번 주 네 영역 합, 실제 기록만)로 단을 연다.
+// 단마다 기존 꾸미기 아이템이나 금화를 준다. 받은 것은 영구(이벤트 보관함에 `track:<이벤트>:<해>:<단>` 으로 남는다).
+// 5단 보상은 그 이벤트의 계절 아이템이다. 놓친 단은 다음 해에 다시 열린다.
+
+export type TrackReward = { kind: 'decor'; id: DecorationId } | { kind: 'coins'; amount: number }
+export interface TrackTier { tier: number; at: number; reward: TrackReward }
+export interface TrackTierState extends TrackTier { reached: boolean; claimed: boolean; key: string }
+
+/** 이벤트별 2단·4단 꾸미기 보상(기존 아이템) */
+const TRACK_DECOR: Record<SeasonEventId, readonly [DecorationId, DecorationId]> = {
+  spring: ['flower-pot', 'rainbow-mat'],
+  summer: ['abc-bag', 'explorer-hat'],
+  autumn: ['red-glasses', 'green-scarf'],
+  winter: ['star-lamp', 'ribbon-cushion'],
+  chuseok: ['moon-bell', 'star-lamp'],
+  seollal: ['ribbon-cushion', 'laurel'],
+  holiday: ['star-lamp', 'star-cape'],
+  pumpkin: ['wizard-hat', 'moon-bell'],
+}
+export const TRACK_COINS = [5, 10] as const
+
+/** 5단 문턱: 1번 → … → 목표 횟수, 단마다 반드시 커진다 */
+export function trackThresholds(goal: number): number[] {
+  const raw = [1, Math.ceil(goal * 0.4), Math.ceil(goal * 0.6), Math.ceil(goal * 0.8), goal]
+  const out: number[] = []
+  for (const value of raw) out.push(Math.max(value, (out[out.length - 1] ?? 0) + 1))
+  return out
+}
+
+export function eventTrack(event: SeasonEvent): TrackTier[] {
+  const at = trackThresholds(event.goal)
+  const [decor2, decor4] = TRACK_DECOR[event.id]
+  const rewards: TrackReward[] = [
+    { kind: 'coins', amount: TRACK_COINS[0] },
+    { kind: 'decor', id: decor2 },
+    { kind: 'coins', amount: TRACK_COINS[1] },
+    { kind: 'decor', id: decor4 },
+    { kind: 'decor', id: event.item },
+  ]
+  return rewards.map((reward, index) => ({ tier: index + 1, at: at[index], reward }))
+}
+
+export function trackKey(eventId: SeasonEventId, year: number, tier: number): string { return `track:${eventId}:${year}:${tier}` }
+
+const TRACK_KEY = /^track:([a-z]+):(\d{4}):([1-5])$/
+/** 저장된 보관함 값에서 보상 길 기록만 골라낸다 */
+export function cleanTrackClaims(saved: unknown): string[] {
+  if (!Array.isArray(saved)) return []
+  return [...new Set(saved.filter((item): item is string => typeof item === 'string' && TRACK_KEY.test(item) && SEASON_EVENTS.some(event => event.id === TRACK_KEY.exec(item)![1])))]
+}
+
+/** 보상 길에서 받은 금화 합 */
+export function trackCoins(claims: readonly string[]): number {
+  let total = 0
+  for (const key of cleanTrackClaims(claims)) {
+    const [, id, , tier] = TRACK_KEY.exec(key)!
+    const event = SEASON_EVENTS.find(entry => entry.id === id)!
+    const reward = eventTrack(event)[Number(tier) - 1].reward
+    if (reward.kind === 'coins') total += reward.amount
+  }
+  return total
+}
+
+/** 한 이벤트의 보상 길 상태. plays = 이벤트 기간 이번 주 실제 놀이 횟수 */
+export function trackState(event: SeasonEvent, plays: number, claims: readonly string[], ownedItems: readonly DecorationId[], year: number): TrackTierState[] {
+  return eventTrack(event).map(tier => {
+    const key = trackKey(event.id, year, tier.tier)
+    // 5단은 예전 「받기」로 이미 받은 계절 아이템이면 받은 것으로 본다(하위 호환)
+    const legacy = tier.tier === 5 && tier.reward.kind === 'decor' && ownedItems.includes(tier.reward.id)
+    return { ...tier, key, reached: plays >= tier.at, claimed: claims.includes(key) || legacy }
+  })
+}
+
+/** 놀이 횟수(네 영역 이번 주 합) */
+export function eventPlays(growth: PlayGrowth): number {
+  return growth.skills.listen.week + growth.skills.speak.week + growth.skills.read.week + growth.skills.write.week
+}

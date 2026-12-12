@@ -3,6 +3,8 @@
 // 성장이 「영어가 늘었다」로 보이게 하는 장치다. 쓰다듬으면 배운 말을 차례로 말한다(무작위 아님). 성장에 산입하지 않는다.
 
 import type { CompanionId } from './companions'
+import { SKILLS, type PlayGrowth, type Skill } from './growth'
+import { CARE_ITEMS, type CareId } from './pet-care'
 
 export interface Phrase { en: string; ko: string }
 
@@ -32,3 +34,38 @@ export function phraseFor(id: CompanionId, stage: number, n: number): Phrase | n
   if (learned.length === 0) return null
   return learned[(learned.length - 1 - ((n - 1) % learned.length) + learned.length) % learned.length]
 }
+
+// ── 동료 성격: 이름 · 좋아하는 간식 · 오늘 기억 ─────────────────────────
+
+/** 동료 이름 최대 글자 수 */
+export const PET_NAME_MAX = 10
+
+/** 이름 입력 정리: 앞뒤 공백 제거 · 10자 · 비면 null(기본 이름 사용) */
+export function cleanPetName(input: unknown): string | null {
+  if (typeof input !== 'string') return null
+  const name = [...input.trim().replace(/\s+/g, ' ')].slice(0, PET_NAME_MAX).join('')
+  return name.length > 0 ? name : null
+}
+
+/** 동료마다 정해진 제일 좋아하는 간식(id 로 결정, 무작위 없음) */
+export function favouriteSnack(id: CompanionId): CareId {
+  const snacks = CARE_ITEMS.filter(item => item.kind === 'snack')
+  let hash = 0
+  for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0
+  return snacks[hash % snacks.length].id
+}
+
+export const FAVOURITE_LINE = '제일 좋아하는 거야!'
+
+const SKILL_KO: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
+
+/** 오늘 실제 기록으로만 만드는 기억 한 마디 — 오늘 가장 많이 한 영역. 아무것도 안 했으면 탓하지 않는 초대 */
+export function recallLine(growth: Pick<PlayGrowth, 'skills'>): string {
+  let best: Skill | null = null
+  for (const skill of SKILLS) if (growth.skills[skill].today > 0 && (!best || growth.skills[skill].today > growth.skills[best].today)) best = skill
+  if (!best) return '오늘은 뭐 하고 놀까? 같이 해 보자!'
+  return `오늘 ${SKILL_KO[best]} ${growth.skills[best].today}번 같이 했지!`
+}
+
+/** n번째 쓰다듬기에 기억을 말할 차례인지(세 번에 한 번, 무작위 없음) */
+export function isRecallTurn(n: number): boolean { return n > 0 && n % 3 === 0 }
