@@ -3,7 +3,7 @@
 // 「나의 영어 나무」: 듣기·말하기·읽기·쓰기 네 가지가 실제 기록으로 자라는 모습.
 // 매일 보이는 것은 「오늘 한 만큼」(학습량), 능력 변화(듣기 첫 시도·기억 낱말)는 주 단위로만 보여 준다.
 // 다른 아이와 비교하지 않고, 기록이 모자라면 재지 않는다(없는 성장을 그리지 않는다). 설계: docs/vocaflow-2.0/PLAY_GROWTH_DESIGN.md
-import { BookOpen, Droplets, Ear, FlaskConical, Mic, PenLine, Sprout, Sun } from 'lucide-react'
+import { BookOpen, Check, Droplets, Ear, FlaskConical, Mic, PenLine, Sprout, Sun } from 'lucide-react'
 import { itemCount, itemTotal, TREE_ITEMS, type TreeItem, type TreeItemId } from '@/lib/play-content/tree-items'
 import { useEffect, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
@@ -11,7 +11,7 @@ import { nextSpecies, speciesArt, speciesForLevel } from '@/lib/play-content/tre
 import { courseGrowth, growthCelebrations, growthMarks, nextSkillToGrow, skillStage, STAGE_AT, STAGE_NAMES, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { PlayBurst } from './PlayBurst'
-import { PlayDragon } from './PlayDragon'
+import { DragonPet, PlayDragon } from './PlayDragon'
 import { sfx } from '@/lib/play-content/sfx'
 
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
@@ -114,6 +114,7 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
     const timer = setTimeout(() => setShake(0), 1100)
     return () => clearTimeout(timer)
   }, [shake])
+  const missionsDone = TREE_ITEMS.filter(item => item.skills.some(skill => growth.skills[skill].today > 0)).length
   const fill = ((stage - 1 + ahead / SKILLS.length) / (STAGE_NAMES.length - 1)) * 100
   const applyItem = (item: TreeItem) => {
     const given = itemCount(item, growth, used[item.id]); const total = itemTotal(item, growth)
@@ -123,9 +124,9 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
     setActive({ id: item.id, given, skills }); setFed(skills); setShake(count => count + 1); sfx(item.id)
   }
   return <div className="play-tree-live" data-item={active?.id} data-species={species.id} style={{ '--sp-petal': species.petal, '--sp-fruit': species.fruit, '--sp-glow': species.glow } as React.CSSProperties} data-stage={stage} data-grew={grewToday || undefined} data-watered={watered || undefined}>
+    <p className="play-tree-species break-keep"><b>레벨 {species.level}</b> {species.name}{upcoming && <small>다음 레벨: {upcoming.name}</small>}</p>
     <div className="play-tree-stage-box">
       <span className="play-tree-sky" aria-hidden="true" />
-      <p className="play-tree-species break-keep"><b>레벨 {species.level}</b> {species.name}{upcoming && <small>다음 레벨: {upcoming.name}</small>}</p>
       <span className="play-tree-rays" aria-hidden="true" />
       <span className="play-tree-aura" aria-hidden="true" />
       <span className="play-tree-hill" aria-hidden="true"><i /><i /><i /><i /><i /></span>
@@ -147,6 +148,7 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
       {active?.id === 'feed' && <span className="play-tree-bottle" aria-hidden="true"><FlaskConical size={56} /></span>}
       {active?.id === 'feed' && <span className="play-tree-glitter" aria-hidden="true">{Array.from({ length: 16 }, (_, index) => <i key={index} style={{ '--gl-x': `${20 + ((index * 41) % 60)}%`, '--gl-d': `${index * 70}ms` } as React.CSSProperties} />)}</span>}
       {watered && <span className="play-tree-rain" aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} style={{ '--rain-x': `${30 + index * 5}%`, '--rain-d': `${index * 90}ms` } as React.CSSProperties} />)}</span>}
+      <DragonPet growth={growth} childId={childId} levelOrder={levelOrder} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="play-tree-pip" data-pose={watered ? 'cheer' : grewToday ? 'point' : 'think'} data-form={stage} src={`/kids/pip-evo-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
       <ul className="play-tree-orbs" aria-label="오늘 자란 가지 — 눌러서 나무에 주기">
@@ -177,7 +179,14 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
         })}
       </div>
     </div>
-    <p className="play-tree-week" aria-label={`이번 주 ${growth.daysThisWeek}일 물 줬어요`}>{Array.from({ length: 7 }, (_, index) => <span key={index} data-on={index < growth.daysThisWeek || undefined} aria-hidden="true"><Droplets size={18} /></span>)}<b aria-hidden="true">이번 주 {growth.daysThisWeek}일</b></p>
+    <div className="play-tree-missions" aria-label={`오늘의 미션 ${TREE_ITEMS.length}개 중 ${missionsDone}개 완료 · 이번 주 ${growth.daysThisWeek}일`}>
+      <b className="break-keep">오늘의 미션 <em>{missionsDone}/{TREE_ITEMS.length}</em></b>
+      <ul>{TREE_ITEMS.map(item => {
+        const done = item.skills.some(skill => growth.skills[skill].today > 0)
+        return <li key={item.id} data-item={item.id} data-done={done || undefined} className="break-keep">{done ? <Check size={18} aria-hidden /> : ITEM_ICON[item.id]}{MISSION_TEXT[item.id]}</li>
+      })}</ul>
+      <p className="play-tree-week" aria-hidden="true">{Array.from({ length: 7 }, (_, index) => <span key={index} data-on={index < growth.daysThisWeek || undefined}><Droplets size={14} /></span>)}<small>이번 주 {growth.daysThisWeek}일</small></p>
+    </div>
     <ol className="play-growth-stage-path" aria-label="나무가 자라는 다섯 단계" style={{ '--path-fill': `${fill}%` } as React.CSSProperties}>
       {STAGE_NAMES.map((name, index) => <li key={name} data-state={index + 1 < stage ? 'done' : index + 1 === stage ? 'now' : 'next'} aria-current={index + 1 === stage ? 'step' : undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -186,6 +195,9 @@ export function GrowthStageArt({ growth, childId, levelOrder }: { growth: PlayGr
     </ol>
   </div>
 }
+
+/** 오늘의 미션 — 아이템을 얻는 놀이 그대로(실제 오늘 기록으로 체크) */
+const MISSION_TEXT: Record<TreeItemId, string> = { water: '듣기·쓰기 1번 → 물', sun: '말하기 1번 → 햇빛', feed: '책 읽기 1번 → 영양제' }
 
 const SKILL_COLOR: Record<Skill, string> = { listen: '#2f80ed', speak: '#ff8a1f', read: '#22b573', write: '#7b3fe4' }
 

@@ -49,6 +49,13 @@ describe('나의 영어 나무', () => {
     expect(localStorage.getItem('everyen-play-tree-feed:kid-items')).toBe('12')
     expect(host.querySelector('.play-tree-live')?.getAttribute('data-item')).toBe('feed')
   })
+  it('checks today missions only from real plays today and puts the dragon in the scene', async () => {
+    await act(async () => root.render(<PlayGrowthTree growth={growth()} childId="kid-mission" />))
+    const missions = [...host.querySelectorAll<HTMLLIElement>('.play-tree-missions li')]
+    expect(missions.map(li => [li.dataset.item, li.dataset.done !== undefined])).toEqual([['water', true], ['sun', false], ['feed', true]])
+    expect(host.querySelector('.play-tree-missions > b')?.textContent).toBe('오늘의 미션 2/3')
+    expect(host.querySelector('.play-tree-stage-box .play-dragon-pet')).not.toBeNull()
+  })
   it('hides the listening rate when it was not measured', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ listening: { week: null, lastWeek: null } })} />))
     expect(host.querySelector('.play-growth-listen')).toBeNull()
