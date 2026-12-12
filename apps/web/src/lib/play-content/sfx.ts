@@ -9,7 +9,7 @@ export const PLAY_SFX_KEY = 'everyen-play-sfx'
 export type SfxName =
   | 'tap' | 'correct' | 'retry' | 'hint' | 'combo' | 'combo-hot' | 'start' | 'half' | 'last'
   | 'burst' | 'best' | 'star' | 'finish' | 'again' | 'open' | 'stamp' | 'mail' | 'gift' | 'flip'
-  | 'water' | 'sun' | 'feed' | 'rustle' | 'grow' | 'chirp' | 'hatch' | 'roar' | 'chime' | 'page' | 'swish'
+  | 'water' | 'sun' | 'feed' | 'rustle' | 'grow' | 'chirp' | 'hatch' | 'roar' | 'chime' | 'page' | 'swish' | 'evolve'
 
 type Note = { f: number; at: number; d: number; wave?: OscillatorType; g?: number; slide?: number }
 
@@ -45,6 +45,8 @@ export const SFX: Record<SfxName, Note[]> = {
   roar: [{ f: 220, at: 0, d: 0.3, wave: 'sawtooth', g: 0.05, slide: 330 }, { f: 440, at: 0.25, d: 0.3, wave: 'triangle', slide: 660 }],
   chime: [{ f: 1568, at: 0, d: 0.18, wave: 'sine' }, { f: 2093, at: 0.12, d: 0.24, wave: 'sine' }],
   page: [{ f: 3000, at: 0, d: 0.06, wave: 'square', g: 0.01, slide: 1200 }, { f: 880, at: 0.1, d: 0.14 }],
+  // 진화 징글: 아르페지오(C·E·G·C)를 화음으로 쌓아 올린 뒤 높은 C 장3화음으로 맺는다(0.7초 안)
+  evolve: [{ f: 523, at: 0, d: 0.12 }, { f: 659, at: 0.08, d: 0.12 }, { f: 784, at: 0.16, d: 0.12 }, { f: 1047, at: 0.24, d: 0.14 }, { f: 1319, at: 0.32, d: 0.14 }, { f: 1047, at: 0.44, d: 0.26, g: 0.05 }, { f: 1319, at: 0.44, d: 0.26, g: 0.04 }, { f: 1568, at: 0.44, d: 0.26, g: 0.04 }],
   swish: [{ f: 600, at: 0, d: 0.16, wave: 'triangle', slide: 1800 }, { f: 1320, at: 0.16, d: 0.12 }],
 }
 
@@ -71,6 +73,41 @@ export function suspendSfx(): void {
   if (context && context.state === 'running') void context.suspend().catch(() => {})
 }
 
+/**
+ * 출력 체인: 음마다 → 저역 통과(거친 고음 깎기) → 마스터 압축기 → 스피커,
+ * 그리고 짧은 메아리(0.11초·되먹임 0.28)를 살짝 섞어 「방 안에서 울리는」 질감을 준다.
+ */
+let master: AudioNode | null = null
+function bus(ctx: AudioContext): AudioNode {
+  if (master && master.context === ctx) return master
+  const comp = ctx.createDynamicsCompressor()
+  comp.threshold.value = -18; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.15
+  const tone = ctx.createBiquadFilter()
+  tone.type = 'lowpass'; tone.frequency.value = 5200; tone.Q.value = 0.4
+  const echo = ctx.createDelay(0.5), feedback = ctx.createGain(), wet = ctx.createGain()
+  echo.delayTime.value = 0.11; feedback.gain.value = 0.28; wet.gain.value = 0.22
+  tone.connect(comp)
+  tone.connect(echo); echo.connect(feedback).connect(echo); echo.connect(wet).connect(comp)
+  comp.connect(ctx.destination)
+  master = tone
+  return tone
+}
+
+/** 한 음: 부드러운 시작(8ms)·짧은 유지·지수 감쇠, 사인·삼각파에는 한 옥타브 위 배음을 얇게 겹쳐 반짝임을 더한다. */
+function voice(ctx: AudioContext, out: AudioNode, note: Note, now: number, f: number, peak: number, wave: OscillatorType): void {
+  const osc = ctx.createOscillator(), gain = ctx.createGain()
+  const start = now + note.at, end = start + note.d
+  osc.type = wave
+  osc.frequency.setValueAtTime(f, start)
+  if (note.slide) osc.frequency.exponentialRampToValueAtTime(note.slide * (f / note.f), end)
+  gain.gain.setValueAtTime(0.0001, start)
+  gain.gain.exponentialRampToValueAtTime(peak, start + 0.008)
+  gain.gain.setValueAtTime(peak, start + Math.min(0.03, note.d * 0.3))
+  gain.gain.exponentialRampToValueAtTime(0.0001, end)
+  osc.connect(gain).connect(out)
+  osc.start(start); osc.stop(end + 0.02)
+}
+
 /** 효과음 하나를 낸다. 꺼져 있거나 소리를 낼 수 없는 기기면 조용히 넘어간다(오류를 아이에게 보이지 않는다). */
 export function sfx(name: SfxName): void {
   if (!sfxEnabled()) return
@@ -78,17 +115,12 @@ export function sfx(name: SfxName): void {
   if (!ctx) return
   try {
     const now = ctx.currentTime
+    const out = bus(ctx)
     for (const note of SFX[name]) {
-      const osc = ctx.createOscillator(), gain = ctx.createGain()
-      osc.type = note.wave ?? 'sine'
-      osc.frequency.setValueAtTime(note.f, now + note.at)
-      if (note.slide) osc.frequency.exponentialRampToValueAtTime(note.slide, now + note.at + note.d)
+      const wave = note.wave ?? 'sine'
       const peak = note.g ?? 0.07
-      gain.gain.setValueAtTime(0.0001, now + note.at)
-      gain.gain.exponentialRampToValueAtTime(peak, now + note.at + 0.012)
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + note.at + note.d)
-      osc.connect(gain).connect(ctx.destination)
-      osc.start(now + note.at); osc.stop(now + note.at + note.d + 0.02)
+      voice(ctx, out, note, now, note.f, peak, wave)
+      if ((wave === 'sine' || wave === 'triangle') && note.f * 2 < 4200) voice(ctx, out, note, now, note.f * 2, peak * 0.22, 'sine')
     }
   } catch { /* 소리 실패는 놀이를 막지 않는다 */ }
 }

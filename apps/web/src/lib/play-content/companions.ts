@@ -7,10 +7,12 @@ import { DRAGON_STAGES, dragonNext, dragonStage } from './dragon'
 import type { PlayGrowth, Skill } from './growth'
 import type { SfxName } from './sfx'
 
-export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko' | 'nova' | 'sera' | 'jun'
+export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko' | 'nova' | 'sera' | 'jun' | 'mina' | 'doha'
 
-/** 어울리는 나이대: little = 초등 저학년(귀여운 동물형) · older = 고학년(또래 파트너형) */
-export type CompanionAge = 'little' | 'older'
+/** 어울리는 나이대: little = 귀여운 동물형 꼬마 동료 · junior = 저학년(7~8세) 친구 · older = 고학년(10~12세) 파트너 */
+export type CompanionAge = 'little' | 'junior' | 'older'
+
+export const AGE_LABEL: Record<CompanionAge, string> = { little: '꼬마 동료', junior: '저학년 친구', older: '고학년 파트너' }
 
 export interface Companion {
   id: CompanionId
@@ -45,6 +47,8 @@ export const COMPANIONS: readonly Companion[] = [
   { id: 'kiko', name: '키코', intro: '쓰기 놀이를 할수록 붓이 커져요', skill: 'write', training: '쓰기 훈련', stageNames: ['붓끝 알', '아기 키코', '꼬마 키코', '글씨 키코', '마법 붓 키코'], color: '#ff8fb1', art: 'kiko', hasArt: true, voice: 'swish', age: 'little' },
   { id: 'nova', name: '노바', intro: '낱말을 기억할수록 별빛이 모여요', skill: 'listen', measure: 'words', training: '낱말 기억', stageNames: ['별똥 알', '아기 노바', '꼬마 노바', '별자리 노바', '은하 노바'], color: '#5ec8ff', art: 'nova', hasArt: true, voice: 'star', age: 'little' },
   { id: 'sera', name: '세라', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '레인저', '낱말 마스터'], color: '#2ec4b6', art: 'sera', hasArt: true, voice: 'chime', age: 'older' },
+  { id: 'mina', name: '미나', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '스티커 수집가', '꼬마 탐험가', '꼬마 마법사', '무지개 낱말 별'], color: '#ff8fc8', art: 'mina', hasArt: true, voice: 'chime', age: 'junior' },
+  { id: 'doha', name: '도하', intro: '어떤 놀이든 할수록 반짝 별이 늘어요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['새내기', '공룡 수집가', '꼬마 탐험가', '꼬마 기사', '번개 낱말 별'], color: '#4fb3ff', art: 'doha', hasArt: false, voice: 'swish', age: 'junior' },
   { id: 'jun', name: '준', intro: '네 가지 놀이를 모두 할수록 모험 랭크가 올라요', skill: 'speak', measure: 'all', training: '모험', stageNames: ['신입 모험가', '정찰대', '탐험가', '기사', '낱말 마스터'], color: '#ff7a45', art: 'jun', hasArt: true, voice: 'swish', age: 'older' },
 ]
 
@@ -89,8 +93,9 @@ export function companionState(companion: Companion, growth: PlayGrowth, levelOr
     const all = Object.values(growth.skills)
     const total = all.reduce((sum, item) => sum + item.total, 0)
     const today = all.reduce((sum, item) => sum + item.today, 0)
-    const stage = PARTNER_STAGE_AT.filter(at => total >= at).length
-    const nextAt = PARTNER_STAGE_AT[stage]
+    const steps = companion.age === 'junior' ? COMPANION_STAGE_AT : PARTNER_STAGE_AT
+    const stage = steps.filter(at => total >= at).length
+    const nextAt = steps[stage]
     const next = nextAt === undefined ? null : stage === 0 ? '어떤 놀이든 1번이면 함께해요' : `모험 ${nextAt - total}번 더`
     return { companion, stage, trained: total, next, today }
   }

@@ -29,9 +29,10 @@ describe('애니풍 동료 — 담당 기능의 실제 놀이(훈련)로만 자�
     expect(companionState(byId('sera'), growth({ listen: 10, speak: 5, read: 3, write: 2 }), 1)).toMatchObject({ stage: 2, trained: 20, next: '모험 40번 더' })
     expect(companionState(byId('jun'), growth(), 1)).toMatchObject({ stage: 0, next: '어떤 놀이든 1번이면 함께해요' })
   })
-  it('아기형만 두지 않는다 — 저학년·고학년 동료가 모두 있다', () => {
+  it('아기형만 두지 않는다 — 꼬마 동료·저학년 친구·고학년 파트너가 모두 있다', () => {
     const ages = new Set(COMPANIONS.map(companion => companion.age))
-    expect(ages).toEqual(new Set(['little', 'older']))
+    expect(ages).toEqual(new Set(['little', 'junior', 'older']))
+    expect(companionState(byId('mina'), growth({ read: 10 }), 1).stage).toBe(2)
   })
   it('드래곤은 길들이기 규칙을 그대로 쓴다', () => {
     expect(companionState(byId('dragon'), growth({ speak: 5, listen: 1 }), 1).stage).toBe(2)
