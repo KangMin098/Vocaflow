@@ -6,7 +6,7 @@ import { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlayExpedition } from '../PlayExpedition'
 import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
-import { arrivalQuiz, GRAND_BADGE, packList, packThing, PLACE_BADGES, PLACE_SHOTS, PLACES, postcardWordCheck, tripVisitor, WORLD_BADGE, type AlbumCard, type PackItem } from '@/lib/play-content/expedition'
+import { arrivalQuiz, GRAND_BADGE, packList, packThing, PLACE_BADGES, PLACE_SHOTS, PLACES, postcardWordCheck, tripVisitor, metCompanionIds, WORLD_BADGE, type AlbumCard, type PackItem } from '@/lib/play-content/expedition'
 import { PlayRecallProvider } from '../PlayRecall'
 import { SOUVENIR_ART_IDS } from '../PlayExpeditionArt'
 import type { PlayGrowth } from '@/lib/play-content/growth'
@@ -386,7 +386,7 @@ describe('PlayExpedition packing (T9) and the guest at home (T10)', () => {
     act(() => { root.unmount() }); host.remove()
     render(<PlayExpedition growth={growth(2)} childId="kid-1" companion={buddy} today={TODAY} />)
     expect(host.querySelector('.play-trip-story')?.textContent).toContain(`가방에서 ${packThing(list.need[0]).name}`)
-    const guest = tripVisitor({ companionId: 'momo' }, [])!
+    const guest = tripVisitor({ companionId: 'momo' }, [], metCompanionIds(growth(2)))!
     expect(guest.id).not.toBe('momo')
     const card = host.querySelector('.play-trip-guest-card')!
     expect(card.textContent).toContain(guest.name)
@@ -412,7 +412,7 @@ describe('PlayExpedition packing (T9) and the guest at home (T10)', () => {
     expect(prop.getAttribute('data-prop')).toBe(list.need[1])
     expect(prop.hasAttribute('data-packed')).toBe(true)
     expect(fresh.querySelector('.play-postcard-pack')?.textContent).toBe(`I used my ${packThing(list.need[1]).en}.`)
-    const guest = tripVisitor({ companionId: 'momo' }, [])!
+    const guest = tripVisitor({ companionId: 'momo' }, [], metCompanionIds(growth(5)))!
     expect(fresh.querySelector('.play-postcard-guest')?.textContent).toContain(guest.note.en)
     const saved = JSON.parse(localStorage.getItem(KEY)!).album[0] as AlbumCard
     expect(saved).toMatchObject({ packed: [list.need[1]], guest: guest.id })

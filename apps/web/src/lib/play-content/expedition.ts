@@ -12,7 +12,7 @@
 // 맞게 챙긴 물건은 엽서 소품·엽서 영어 한 줄에 나온다. 틀리게 담거나 비워도 그대로 떠난다(벌 없음, 엽서 소품만 기본값).
 // 집에 남은 손님: 여행 중 GUEST_STEP 걸음부터 다른 동료가 집에 들러 영어 쪽지 한 줄과 엽서 스티커를 두고 간다 — 여행 순번으로 결정(확률 없음), 엽서에 붙어 앨범에 쌓인다. 금화는 없다.
 
-import { COMPANIONS } from './companions'
+import { availableCompanions, COMPANIONS } from './companions'
 import { eul, euro, iga, josa } from './josa'
 import { SKILLS, type PlayGrowth, type Skill, learnedCount, thenAndNow } from './growth'
 
@@ -551,11 +551,21 @@ function guestGift(n: number): { note: GuestNote; sticker: GuestSticker } {
 }
 
 /**
- * 이번 여행에 집에 들르는 손님 — 여행 순번(이번에 받을 엽서 번호)으로 정한다(확률 없음).
- * 여행 떠난 동료가 아닌 다른 동료 중 순번 차례. 걸음이 GUEST_STEP 이상일 때 화면에 보인다(보일지는 부르는 쪽이 걸음으로 판단).
+ * 아이가 이미 만난 동료 id — 실제 기록으로 알 이상(stage ≥ 1)이고 원화가 있는 동료만(COMPANIONS 순서).
+ * 「만났는지」는 첫 단계라 레벨과 무관하다(드래곤도 첫 놀이면 알) — 그래서 레벨 없이 growth 만으로 정한다.
  */
-export function tripVisitor(trip: Pick<Trip, 'companionId'>, album: readonly AlbumCard[]): TripGuest | null {
-  const others = COMPANIONS.filter(item => item.id !== trip.companionId)
+export function metCompanionIds(growth: PlayGrowth): string[] {
+  return availableCompanions(growth, null).map(state => state.companion.id)
+}
+
+/**
+ * 이번 여행에 집에 들르는 손님 — 여행 순번(이번에 받을 엽서 번호)으로 정한다(확률 없음).
+ * 여행 떠난 동료가 아닌, 아이가 이미 만난 동료(met — metCompanionIds) 중 순번 차례. 아직 못 만난 동료는 손님으로 오지 않는다
+ * (해금 전에 얼굴을 미리 보여 주지 않고 「누구지?」 하게 만들지 않는다). 만난 다른 동료가 없으면 손님 없음(null).
+ * 걸음이 GUEST_STEP 이상일 때 화면에 보인다(보일지는 부르는 쪽이 걸음으로 판단).
+ */
+export function tripVisitor(trip: Pick<Trip, 'companionId'>, album: readonly AlbumCard[], met: readonly string[]): TripGuest | null {
+  const others = COMPANIONS.filter(item => item.id !== trip.companionId && met.includes(item.id))
   if (!others.length) return null
   const n = nextCardNumber(album)
   const who = others[(n - 1) % others.length]
@@ -661,8 +671,8 @@ export function collectTrip(state: TripState, growth: PlayGrowth, today: number 
   if (plays) card.plays = plays
   const right = packedRight(trip, visits)
   if (right.length) card.packed = right
-  // 다 돌아온 여행은 늘 GUEST_STEP 걸음을 지났다 — 그때 다녀간 손님의 쪽지·스티커를 엽서에 붙여 앨범에 쌓는다
-  const guest = tripVisitor(trip, state.album)
+  // 다 돌아온 여행은 늘 GUEST_STEP 걸음을 지났다 — 그때 다녀간 손님의 쪽지·스티커를 엽서에 붙여 앨범에 쌓는다(만난 동료만)
+  const guest = tripVisitor(trip, state.album, metCompanionIds(growth))
   if (guest) card.guest = guest.id
   if (last) { card.pathEn = last.en; card.pathKo = last.ko; card.stickers = trails.map(trail => trail.sticker) }
   return { state: { ...state, trip: null, album: [...state.album, card] }, card }

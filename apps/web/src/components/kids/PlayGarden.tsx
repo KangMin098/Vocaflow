@@ -21,6 +21,7 @@
 // 지나간 차례대로 하나씩 이어서 듣는다. 누르기(키보드 포함)는 목마른 밭을 화면 차례로. 밭마다 「물 주기」 단추도 그대로(대안 흐름).
 // 살아 있는 정원: 핀 꽃 수 · 별 3 꽃 · 오늘 영어 놀이 · 날씨(gardenVisitors)가 부른 나비·벌·무당벌레가 핀 꽃 밭에 찾아와
 // 날갯짓한다. 누르면 영어 이름(butterfly 등)을 들려준다 — 기록·성장·금화에는 넣지 않는다.
+// 손님 단추는 밭 아래 띠(.play-garden-band)의 손님 줄에만 앉는다 — 밭 그림(거두기 단추) 위에 겹쳐 꽃 누르기를 가로채지 않는다.
 import { eul, josa } from '@/lib/play-content/josa'
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { BookOpen, Check, ChevronDown, Droplets, Ear, Mic, PenLine, Plus, Star, Volume2, X } from 'lucide-react'
@@ -787,7 +788,6 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
                 <b>{hueOf(popped.flower) ? '도감 +1' : <><CoinMark size={14} />+{harvestCoins(popped.flower as SeedId, popped.stars)}</>}</b></span>}
             </button>
             {canStep > 0 && <span className="play-garden-can-step" aria-hidden="true"><Droplets size={14} />{canStep}</span>}
-            {ripe && visitorsAt(index)}
             {/* 아래 띠: 식물 그림 밖. 자라는 중이면 물 주기(아이콘 + 짧은 말 한 줄), 다 피면 거두기 안내, 빈 밭이면 심기 안내.
                 조용한 빈 밭은 작은 「심기」 표시만(심을 수 있을 때) — 누르는 곳은 위 밭 그림 단추 하나다 */}
             <div className="play-garden-band">
@@ -799,6 +799,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
                 : quiet
                   ? canPlant && <span className="play-garden-plant-cue" aria-hidden="true"><Plus size={14} />심기</span>
                   : <span className="play-garden-band-note break-keep" aria-hidden="true">{plot ? (pair ? '다음 논 날 새 색 꽃' : '눌러서 거두기') : room ? '새 색 꽃 자리' : ready ? '눌러서 심기' : '빈 밭'}</span>}
+              {ripe && visitorsAt(index)}
             </div>
           </li>
         })}

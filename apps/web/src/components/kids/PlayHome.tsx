@@ -29,7 +29,7 @@ import {
   type FurnitureId, type FurnitureUse, type HomeItemId, type HomeSnapshot, type HomeState, type Layer, type PaintChoice, type Paper, type PaperKind, type PetPlace, type RoomId, type Surface,
 } from '@/lib/play-content/home'
 import { decorationsFor } from '@/lib/play-content/decorations'
-import type { CompanionState } from '@/lib/play-content/companions'
+import { availableCompanions, type CompanionState } from '@/lib/play-content/companions'
 import { learnedCount, type PlayGrowth } from '@/lib/play-content/growth'
 import { sfx, sfxTone } from '@/lib/play-content/sfx'
 import { speakEnglish } from '@/lib/play-content/speak'
@@ -98,7 +98,7 @@ function operateHint(use: FurnitureUse, on: boolean): string {
   if (use === 'keys') return '피아노 치기'
   if (use === 'spin') return '지구본 돌리기'
   const now = use === 'sky' ? (on ? '밤하늘이에요' : '낮 하늘이에요') : use === 'fish' ? (on ? '물고기가 헤엄쳐요' : '물고기가 자요') : on ? '켜져 있어요' : '꺼져 있어요'
-  return `${now}, 누르면 ${USE_BUTTON[use](on).text}`
+  return `${now}, 고른 뒤 ${USE_BUTTON[use](on).text} 단추로 바꿔요`
 }
 
 /** 수족관 물고기(원작 SVG) — 켜면 어항 안을 헤엄친다 */
@@ -228,8 +228,8 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
   const itemAt = (cell: number, layer: Layer) => (layer === 'top' ? cells[cell] : under[cell])
   const inBag = bag(home, decor)
   const forSale = SHOP_ORDER.filter(item => !home.owned.includes(item.id))
-  // 손님 주문 — 열린 방에서만. 집 주인 동료는 손님으로 오지 않는다
-  const request = open ? visitorRequest(today, room, home, learnedCount(growth), visitorLog, companion?.companion.id ?? null) : null
+  // 손님 주문 — 열린 방에서만. 집 주인 동료와 아직 못 만난 동료는 손님으로 오지 않는다
+  const request = open ? visitorRequest(today, room, home, learnedCount(growth), visitorLog, companion?.companion.id ?? null, availableCompanions(growth, null).map(state => state.companion.id)) : null
   const requestKey = request ? `${request.round}:${request.room}` : ''
   const guestHeard = request && heard && heard.key === requestKey ? heard.n : 0
   const guestDone = !!request && hasVisitorSticker(visitorLog, request)
@@ -383,8 +383,10 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
     // 주문한 가구를 누르면 손님에게 보여 준 것으로 친다(이미 방에 있던 가구로도, 고르기를 그만두는 누름으로도 들어줄 수 있다)
     const shownId = request?.kind === 'items' ? [top, low].find(item => item && request.wants.some(want => want.id === baseItem(item))) : null
     const thanks = shownId ? serveGuest(home, { cell, id: shownId }) : ''
-    // 위층 가구를 고르거나(첫 누름) 고르기를 그만두는 누름마다 그 가구를 쓴다 — 등은 누를 때마다 켜졌다 꺼졌다(러그를 고르는 누름은 빼고)
-    const usedLine = top && (next?.layer === 'top' || (!next && chosen?.layer === 'top')) ? operateItem(cell) : ''
+    // 위층 가구를 고르는 첫 누름에 그 가구를 쓴다(피아노 화음·지구본 돌기). 켜기/끄기 가구(등·창문·수족관)는 고르기만 한다 —
+    // 옮기거나 치우려고 고를 때 불이 켜졌다 꺼지지 않게, 켜기/끄기는 도구 줄의 쓰기 단추(aria-pressed)로만 한다
+    const topUse = top ? furnitureUse(top) : null
+    const usedLine = top && next?.layer === 'top' && topUse && !isSwitchUse(topUse) ? operateItem(cell) : ''
     if (!next) { const text = lines(usedLine, thanks); if (text) speakEnglish(text); return }
     const id = itemAt(cell, next.layer)!
     // 동료가 있으면 그 가구 옆으로 가서 쓰고 영어 한마디를 한다(이름 다음에 이어서 들려준다 — 가구를 쓴 한마디가 있으면 그것이 먼저)

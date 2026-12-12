@@ -120,6 +120,24 @@ function useHubAlerts(growth: PlayGrowth | undefined, childId: string | undefine
   return alerts
 }
 
+/** 탭 알림을 셀 시각. now 를 주입하면 그 값만 쓴다(시험·서버). 아니면 시계는 이 경계에서만 읽고 순수 함수(hubAlertCounts)에 넘긴다 —
+ * 허브를 켜 둔 채 날이 바뀌어도 알림 수가 낡지 않게 1분마다·화면으로 돌아올 때·패널을 누른 뒤(poke) 다시 읽고, 날(dayNumber)이 바뀐 때만 바꾼다(불필요한 다시 그리기 없음). */
+const HUB_CLOCK_MS = 60_000
+function useHubClock(now: Date | undefined, poke: number): Date {
+  const [clock, setClock] = useState(() => now ?? new Date())
+  useEffect(() => {
+    if (now) return
+    const tick = () => { const next = new Date(); setClock(previous => (dayNumber(previous) === dayNumber(next) ? previous : next)) }
+    tick()
+    const id = window.setInterval(tick, HUB_CLOCK_MS)
+    const onVisible = () => { if (document.visibilityState !== 'hidden') tick() }
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('focus', onVisible)
+    return () => { window.clearInterval(id); document.removeEventListener('visibilitychange', onVisible); window.removeEventListener('focus', onVisible) }
+  }, [now, poke])
+  return now ?? clock
+}
+
 /** 금화 숫자를 바뀐 쪽으로 세어 간다(약 0.8초 · 늘면 위로, 줄면 아래로). 처음 그릴 때와 움직임 줄이기에서는 바로 바뀐다. */
 const COUNT_MS = 800
 function reducedMotion(): boolean {
@@ -168,8 +186,8 @@ export function GrowthTabs({ childId, panels, growth, now }: { childId?: string;
   const wide = useWide()
   const [sheet, setSheet] = useState(false)
   const sheetRef = useRef<HTMLDivElement>(null)
-  const [today] = useState(() => now ?? new Date())
   const [poke, setPoke] = useState(0)
+  const today = useHubClock(now, poke)
   const alerts = useHubAlerts(growth, childId, today, poke)
   // 패널 안에서 받기·심기·엽서 받기 등을 누르면 저장 직후 알림 수를 다시 센다(각 장르의 저장 알림을 따로 듣지 않는다)
   const recount = () => { window.setTimeout(() => setPoke(n => n + 1), 0) }

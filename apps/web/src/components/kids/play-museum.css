@@ -1,7 +1,8 @@
 /* apps/web/src/components/kids/play-museum.css */
 .play-museum { display: grid; gap: 12px; padding: 16px; border-radius: 20px; background: #f7efe1; color: #3b2a1a; }
 .play-museum h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.1rem; }
-.play-museum-counter { margin-left: auto; font-style: normal; font-size: .85rem; font-weight: 700; color: #8a5a1f; }
+/* 전체 수는 보조 정보: 가까운 목표 아래, 미터 바로 위에 작게 */
+.play-museum-counter { justify-self: end; margin: 0 0 -6px; font-size: .8rem; font-weight: 600; color: #8a5a1f; }
 .play-museum-meter { height: 10px; border-radius: 999px; background: #e6d6bc; overflow: hidden; }
 .play-museum-meter span { display: block; height: 100%; background: linear-gradient(90deg, #d9a441, #f1c96a); transition: width var(--dur-slow, 400ms) var(--ease, ease); }
 /* 전시실 칩: 한 줄 가로 띠(감기지 않는다). 넘치면 옆으로 밀어 본다 */

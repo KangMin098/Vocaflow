@@ -56,9 +56,9 @@
 @keyframes play-mood-sway-low { 0%, 100% { rotate: -1deg; } 50% { rotate: 1deg; } }
 
 /* 문질러 쓰다듬기(data-stroke = head|body · data-stroke-level 1 눈 감기 · 2 하트 · 3 뒹굴기).
-   끌어서 문지를 수 있게 동료 위에서는 화면 끌기(스크롤)를 하지 않는다 — 무대 옆 빈 곳으로는 그대로 스크롤된다.
+   옆으로 문지르기만 쓰다듬기다 — 패드에서 동료 위에 손가락을 대고 위아래로 끌면 화면이 그대로 스크롤된다(pan-y).
    머리·몸은 버튼째(눈 감은 곡선·하트·말풍선이 함께) translate·rotate 개별 속성으로 기울고, 뒹굴기만 원화(img)를 굴린다. */
-.play-companion-pet { touch-action: none; -webkit-user-select: none; user-select: none; }
+.play-companion-pet { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .play-companion-pet[data-stroke='head'] { --mood-anim: play-stroke-lean 0.9s ease-in-out infinite; }
 .play-companion-pet[data-stroke='body'] { --mood-anim: play-stroke-wiggle 0.5s ease-in-out infinite; }
 .play-companion-pet[data-stroke-level='3'] { --mood-anim: none; }

@@ -511,6 +511,29 @@ describe('성장 허브 묶음 B — 배지판 · 막힌 단계 바로 연습 ·
     expect(tab('museum').querySelector('.play-hub-tab-dot')).toBeNull()
   })
 
+  it('V10: without an injected now, the tab alerts follow the clock — a postcard arrives after midnight while the hub stays open (minute tick · coming back)', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] })
+    try {
+      vi.setSystemTime(new Date('2026-12-13T23:59:30'))
+      const kid = 'kid-clock'
+      const trip = (startDay: number) => JSON.stringify({ trip: { place: 'word-forest', companionId: 'lumi', stage: 1, startDays: 10, startPlays: 30, startDay }, album: [] })
+      localStorage.setItem(`everyen-play-trip:${kid}`, trip(dayNumber(new Date('2026-12-13T12:00:00'))))
+      await act(async () => root.render(<GrowthTabs childId={kid} growth={growth({ playDays: 10 })} panels={panels} />))
+      expect(tab('trip').hasAttribute('aria-label')).toBe(false) // 떠난 날 밤: 아직 엽서 없음
+      // 같은 날 안의 1분 틱은 바꾸지 않는다 · 자정을 넘긴 틱에서 다시 센다
+      vi.setSystemTime(new Date('2026-12-14T00:00:30'))
+      await act(async () => { vi.advanceTimersByTime(60_000) })
+      expect(tab('trip').getAttribute('aria-label')).toBe('탐험 — 도착한 엽서 1')
+      // 다른 날 떠난 여행으로 바꾸고 하루를 건너 화면으로 돌아오면(틱 전) 바로 다시 센다
+      localStorage.setItem(`everyen-play-trip:${kid}`, trip(dayNumber(new Date('2026-12-15T09:00:00'))))
+      await act(async () => tab('home').click())
+      expect(tab('trip').hasAttribute('aria-label')).toBe(false)
+      vi.setSystemTime(new Date('2026-12-16T08:00:00'))
+      await act(async () => { document.dispatchEvent(new Event('visibilitychange')) })
+      expect(tab('trip').getAttribute('aria-label')).toBe('탐험 — 도착한 엽서 1')
+    } finally { vi.useRealTimers() }
+  })
+
   it('V10: hubAlertCounts reads garden (fully bloomed), expedition (arrived postcard) and museum with the genre functions only', () => {
     const now = new Date('2026-12-13T10:00:00')
     const today = dayNumber(now)

@@ -735,9 +735,8 @@ export function PlayMuseum({ growth, childId, knownWords = null, today, companio
   const fadedOrder = new Map(current.slots.filter(slot => slot.dim).map((slot, index) => [slot.id, index + 1]))
   const counted = museum.mode === 'count'
   return <section className="play-museum" aria-labelledby="play-museum-title" data-mode={museum.mode}>
-    <h3 id="play-museum-title" className="break-keep"><Landmark size={18} aria-hidden="true" /> 낱말 박물관
-      <em className="play-museum-counter">{counted ? `켜진 받침대 ${museum.donated}/${museum.total}` : `기증 ${museum.donated}/${museum.total} · 완성 ${badges.done}/${badges.total}`}</em>
-    </h3>
+    {/* 제목은 이름만 — 먼 전체 수는 가까운 목표 아래 작은 보조 줄로(목표 기울기: 가까운 수가 주인공) */}
+    <h3 id="play-museum-title" className="break-keep"><Landmark size={18} aria-hidden="true" /> 낱말 박물관</h3>
     {goal && <div className="play-museum-goal" data-kind={goal.kind} data-hall={goal.hall.id} data-current={goal.current || undefined}>
       <span className="play-museum-goal-icon" aria-hidden="true">{goal.kind === 'locked' ? <Lock size={24} /> : <Sparkles size={24} />}</span>
       <p className="play-museum-goal-line break-keep"><small>가까운 목표</small><strong>{goalLine(goal, counted)}</strong></p>
@@ -745,6 +744,7 @@ export function PlayMuseum({ growth, childId, knownWords = null, today, companio
       {goal.kind === 'fill' && !goal.current && <button type="button" className="break-keep" onClick={() => go(goal.hall.id)}>{goal.hall.name} 가 보기 <ChevronRight size={20} aria-hidden="true" /></button>}
       {goal.kind === 'donate' && !ritualOn && <button type="button" className="break-keep" onClick={() => { if (!goal.current) go(goal.hall.id); openRitual() }}>기증 카드 놓기 <ChevronRight size={20} aria-hidden="true" /></button>}
     </div>}
+    <p className="play-museum-counter break-keep">{counted ? `켜진 받침대 ${museum.donated}/${museum.total}` : `기증 ${museum.donated}/${museum.total} · 완성 ${badges.done}/${badges.total}`}</p>
     <div className="play-museum-meter" role="progressbar" aria-label="기증한 낱말" aria-valuemin={0} aria-valuemax={museum.total} aria-valuenow={museum.donated}>
       <span style={{ width: `${(museum.donated / museum.total) * 100}%` }} />
     </div>

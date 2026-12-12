@@ -29,6 +29,8 @@ const growth: PlayGrowth = {
   words: { known: 0, met: 0, next: 10, previous: 0 }, listening: { week: null, lastWeek: null }, daysThisWeek: 0, playDays: 1,
 }
 const rich: PlayGrowth = { ...growth, skills: { ...growth.skills, listen: { total: 200, today: 0, week: 0 } } }
+/** 네 기능을 한 번씩 놀고 낱말 하나를 기억한 아이 — 원화 손님 동료를 모두 만났다(손님은 만난 동료만 온다) */
+const friends: PlayGrowth = { ...growth, skills: { listen: { total: 1, today: 0, week: 0 }, speak: { total: 1, today: 0, week: 0 }, read: { total: 1, today: 0, week: 0 }, write: { total: 1, today: 0, week: 0 } }, words: { ...growth.words, known: 1 } }
 const cell = (n: number) => host.querySelector<HTMLButtonElement>(`[data-cell="${n}"]`)!
 const button = (label: string | RegExp) => [...host.querySelectorAll<HTMLButtonElement>('button')].find(el => typeof label === 'string' ? el.getAttribute('aria-label') === label || el.textContent === label : label.test(el.getAttribute('aria-label') ?? ''))!
 const stored = () => JSON.parse(localStorage.getItem('everyen-play-home:kid')!)
@@ -239,7 +241,7 @@ describe('동료의 집 — 영어 손님 주문', () => {
 
   it('처음엔 듣기만(글자 숨김) — 듣기 전에 놓으면 스티커가 없고, 들은 뒤 놓으면 스티커·아늑함·고마움 한마디', async () => {
     localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: ['cloud-bed'], placed: {} }))
-    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} day={0} />))
+    await act(async () => root.render(<PlayHome growth={friends} childId="kid" companion={null} day={0} />))
     expect(guest().querySelector('.play-home-guest-line')).toBeNull()
     expect(guest().querySelector('.play-home-guest-wants')).toBeNull()
     expect(guest().textContent).toContain('가구 낱말 하나 주문')
@@ -271,7 +273,7 @@ describe('동료의 집 — 영어 손님 주문', () => {
 
   it('두 번 들으면 글자 보기를 고를 수 있고, 가방에서 들어 놓아도(키보드 대체) 들어준다', async () => {
     localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: ['bookshelf'], placed: {} }))
-    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} day={3} />))
+    await act(async () => root.render(<PlayHome growth={friends} childId="kid" companion={null} day={3} />))
     await act(async () => listen().click())
     expect(button('손님 주문을 영어 글자로 보기')).toBeUndefined()
     await act(async () => listen().click())
@@ -301,7 +303,7 @@ describe('동료의 집 — 영어 손님 주문', () => {
     const { item, anchor } = request.spot!
     saved.placed.room = Array.from({ length: 16 }, (_, index) => (index === 12 ? anchor : null))
     localStorage.setItem('everyen-play-home:kid', JSON.stringify(saved))
-    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} day={day} />))
+    await act(async () => root.render(<PlayHome growth={friends} childId="kid" companion={null} day={day} />))
     expect(guest().textContent).toContain('어디에 놓을지 듣는 자리 주문')
     await act(async () => listen().click())
     expect(spoken.at(-1)).toContain(`the ${request.wants[0].en} ${request.spot!.en}`)
@@ -337,7 +339,7 @@ describe('동료의 집 — 영어 손님 주문', () => {
 
   it('방이 먼저 — 방(stage) 바로 아래 dock 에 안내·가방·손님 주문, 상점·벽지는 그 뒤(side)', async () => {
     localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: ['cloud-bed'], placed: {} }))
-    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} day={0} />))
+    await act(async () => root.render(<PlayHome growth={friends} childId="kid" companion={null} day={0} />))
     const stage = host.querySelector('.play-home-stage')!
     const side = host.querySelector('.play-home-side')!
     const dock = stage.querySelector<HTMLElement>('.play-home-dock')!
@@ -350,6 +352,13 @@ describe('동료의 집 — 영어 손님 주문', () => {
     expect(side.querySelector('.play-home-shop')).not.toBeNull()
     expect(side.querySelector('.play-home-papers')).not.toBeNull()
     expect(stage.compareDocumentPosition(side) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('아직 아무 동료도 만나지 않았으면(놀이 기록 없음) 가구가 있어도 손님이 오지 않는다', async () => {
+    localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: ['cloud-bed'], placed: {} }))
+    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} day={0} />))
+    expect(host.querySelector('.play-home-stage .play-home-dock')!.hasAttribute('data-guest')).toBe(false)
+    expect(host.querySelector('.play-home-guest')).toBeNull()
   })
 
   it('손님이 없으면 dock 은 안내·가방 한 칸으로 남는다(data-guest 없음)', async () => {
@@ -387,20 +396,34 @@ describe('동료의 집 — 가구 쓰기(H7)', () => {
   const room = () => host.querySelector<HTMLElement>('.play-home-room')!
   const saved = { layout: 2, owned: ['star-lamp-tall', 'moon-window', 'aquarium', 'mini-piano', 'word-globe'], placed: { room: [null, 'moon-window', null, null, null, 'star-lamp-tall', null, 'aquarium', 'mini-piano', 'word-globe'] } }
 
-  it('별 스탠드를 누를 때마다 켜지고 꺼지며 방 불빛 색조가 바뀌고, 방마다 저장된다', async () => {
+  it('별 스탠드를 고르기만 해서는 켜지지 않고, 도구 줄 단추로 켜고 끄며 방 불빛 색조가 바뀌고, 방마다 저장된다', async () => {
     localStorage.setItem('everyen-play-home:kid', JSON.stringify(saved))
     await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} />))
     expect(room().hasAttribute('data-lamp')).toBe(false)
-    expect(cell(5).getAttribute('aria-label')).toContain('꺼져 있어요, 누르면 불 켜기')
+    expect(cell(5).getAttribute('aria-label')).toContain('꺼져 있어요, 고른 뒤 불 켜기 단추로 바꿔요')
+    // 첫 누름은 고르기만(옮기기·치우기용) — 켜지지 않는다
     await act(async () => cell(5).click())
+    expect(cell(5).getAttribute('data-selected')).toBe('top')
+    expect(room().hasAttribute('data-lamp')).toBe(false)
+    expect(cell(5).hasAttribute('data-on')).toBe(false)
+    expect(spoken.at(-1)).toBe('en-US:lamp')
+    expect(stored().switches).toBeUndefined()
+    const use = () => host.querySelector<HTMLButtonElement>('.play-home-use')!
+    expect([use().getAttribute('aria-pressed'), use().textContent]).toEqual(['false', '불 켜기'])
+    // 쓰기 단추로 켠다
+    await act(async () => use().click())
     expect(room().hasAttribute('data-lamp')).toBe(true)
     expect(cell(5).hasAttribute('data-on')).toBe(true)
     expect(cell(5).querySelector('.play-home-glow')).not.toBeNull()
-    expect(spoken.at(-1)).toBe('en-US:lamp. Lights on!')
+    expect(spoken.at(-1)).toBe('en-US:Lights on!')
     expect(stored().switches).toEqual({ room: { 'star-lamp-tall': true } })
-    // 도구 줄의 쓰기 단추도 같은 일을 한다(키보드 대체)
-    const use = () => host.querySelector<HTMLButtonElement>('.play-home-use')!
     expect([use().getAttribute('aria-pressed'), use().textContent]).toEqual(['true', '불 끄기'])
+    // 고르기를 그만두는 누름도 끄지 않는다
+    await act(async () => cell(5).click())
+    expect(cell(5).hasAttribute('data-selected')).toBe(false)
+    expect(room().hasAttribute('data-lamp')).toBe(true)
+    expect(stored().switches).toEqual({ room: { 'star-lamp-tall': true } })
+    await act(async () => cell(5).click())
     await act(async () => use().click())
     expect(room().hasAttribute('data-lamp')).toBe(false)
     expect(spoken.at(-1)).toBe('en-US:Lights off!')
@@ -417,16 +440,21 @@ describe('동료의 집 — 가구 쓰기(H7)', () => {
   it('창문은 낮 하늘 ↔ 밤하늘(방이 어두워진다), 수족관은 켜면 물고기가 헤엄친다', async () => {
     localStorage.setItem('everyen-play-home:kid', JSON.stringify(saved))
     await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} />))
+    const use = () => host.querySelector<HTMLButtonElement>('.play-home-use')!
     expect(cell(1).querySelector('.play-home-sky')?.getAttribute('data-sky')).toBe('day')
     await act(async () => cell(1).click())
+    expect(room().hasAttribute('data-sky')).toBe(false)
+    await act(async () => use().click())
     expect(room().getAttribute('data-sky')).toBe('night')
     expect(cell(1).querySelector('.play-home-sky')?.getAttribute('data-sky')).toBe('night')
-    expect(spoken.at(-1)).toBe('en-US:window. Good night, moon!')
-    expect(host.querySelector('.play-home-use')?.textContent).toBe('낮 하늘로')
+    expect(spoken.at(-1)).toBe('en-US:Good night, moon!')
+    expect(use().textContent).toBe('낮 하늘로')
     expect(cell(7).querySelector('.play-home-fish')).toBeNull()
     await act(async () => cell(7).click())
+    expect(cell(7).querySelector('.play-home-fish')).toBeNull()
+    await act(async () => use().click())
     expect(cell(7).querySelectorAll('.play-home-fish svg')).toHaveLength(2)
-    expect(spoken.at(-1)).toBe('en-US:fish tank. Swim, fish, swim!')
+    expect(spoken.at(-1)).toBe('en-US:Swim, fish, swim!')
     expect(stored().switches).toEqual({ room: { 'moon-window': true, aquarium: true } })
   })
 
@@ -483,7 +511,7 @@ describe('동료의 집 — 손님이 방에 들어온다(H10)', () => {
     const home = { layout: 2, owned: ['cloud-bed'], placed: { room: [null, null, null, null, null, null, null, null, null, null, 'cloud-bed'] } }
     localStorage.setItem('everyen-play-home:kid', JSON.stringify(home))
     const request = visitorRequest(0, 'room', cleanHome(home), 0)!
-    await act(async () => root.render(<PlayHome growth={growth} childId="kid" companion={null} day={0} />))
+    await act(async () => root.render(<PlayHome growth={friends} childId="kid" companion={null} day={0} />))
     const listen = [...host.querySelectorAll<HTMLButtonElement>('.play-home-guest button')].find(el => /주문 듣기$/.test(el.getAttribute('aria-label') ?? ''))!
     await act(async () => listen.click())
     expect(host.querySelector('.play-home-walker')).toBeNull()

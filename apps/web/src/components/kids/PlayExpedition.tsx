@@ -26,7 +26,7 @@ import {
   arrivalQuiz, cardGuest, cardSouvenir, chooseFork, cleanTrip, collectTrip, dayDate, EMPTY_TRIP, expeditionBadges, forkAt, GRAND_BADGE, GUEST_STEP, guestBook, isPostcardVoiceMeta, keepPostcardVoices, newBadges,
   nextFarPlace, PACK_SLOTS, packList, packThing, packTrip, pendingFork, PLACE_SCENES, PLACES, placeOf, placeUnlock, placeVisits, placeVoiceCompare, placeVoices, postcardPackLine, postcardShot, postcardVoiceKey, postcardWordCheck, postcardWordLine, rememberOpened, souvenirFor,
   souvenirShelf, SOUVENIR_RULE_HINT, SOUVENIR_RULE_SHORT, startTrip, storyLine, TRIP_LENGTH, tripCuts, tripDone, tripLeadSkill, tripProgress, tripReturnNote,
-  tripSkillCounts, tripVisitor, VOICE_MAX_BYTES, WORLD_BADGE, WORLD_PLACES, type AlbumCard, type PackItem, type PathChoice, type PlaceBadge, type PlaceId, type PostcardVoiceMeta,
+  tripSkillCounts, tripVisitor, metCompanionIds, VOICE_MAX_BYTES, WORLD_BADGE, WORLD_PLACES, type AlbumCard, type PackItem, type PathChoice, type PlaceBadge, type PlaceId, type PostcardVoiceMeta,
   type Trip, type TripGuest, type TripState,
 } from '@/lib/play-content/expedition'
 import type { PlayGrowth, Skill } from '@/lib/play-content/growth'
@@ -984,7 +984,7 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
   const art = trip && companion?.companion.id === trip.companionId ? buddyArt : null
   const placeName = trip ? placeOf(trip.place).name : ''
   const far = nextFarPlace(growth, opened)
-  const visitor = trip && progress >= GUEST_STEP ? tripVisitor(trip, state.album) : null
+  const visitor = trip && progress >= GUEST_STEP ? tripVisitor(trip, state.album, metCompanionIds(growth)) : null
   const visitorArt = visitor ? companionArt(visitor.id) : null
   /** 곳마다 가장 최근 엽서 — 앨범에서는 이 엽서에만 녹음·「그때 vs 지금」을 둔다(같은 곳 비교가 여러 번 반복되지 않게) */
   const latest = new Set(PLACES.map(place => [...state.album].reverse().find(card => card.place === place.id && !card.folded)?.n).filter((n): n is number => n !== undefined))

@@ -26,7 +26,7 @@ import { cleanHome, EMPTY_HOME, homeSpent, type HomeState } from '@/lib/play-con
 import { appendCare, CARE_HEARTS, CARE_ITEMS, careHeartsLabel, careToSave, careTotalSpent, cleanCareStore, dayNumber, EMPTY_CARE, moodToday, ownedToys as toysOwned, type CareId, type CareRecord, type CareStore } from '@/lib/play-content/pet-care'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayBurst } from './PlayBurst'
-import { ACTION_MS, commandsFor, IDLE_ACT_MS, idleAct, idleDelay, isSnack, isToy, keyStrokeReaction, snackPhrase, STROKE_HOLD_MS, STROKE_PHRASES, strokeReaction, TOY_GAMES, type IdleAct, type PetAction, type Point, type StrokeLevel, type StrokePart, type StrokeReaction, type ToyId } from '@/lib/play-content/pet-play'
+import { ACTION_MS, commandsFor, IDLE_ACT_MS, idleAct, idleDelay, isSnack, isToy, keyStrokeReaction, snackPhrase, STROKE_HOLD_MS, STROKE_PHRASES, strokeAxis, strokeReaction, TOY_GAMES, type IdleAct, type PetAction, type Point, type StrokeLevel, type StrokePart, type StrokeReaction, type ToyId } from '@/lib/play-content/pet-play'
 import { speakEnglish } from '@/lib/play-content/speak'
 import { josa } from '@/lib/play-content/josa'
 import { PetCommandPlay, PetRecallPlay, PetToyPlay } from './PetPlay'
@@ -413,6 +413,7 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth, 
   const [keyBeat, setKeyBeat] = useState(0)
   const strokePath = useRef<Point[] | null>(null)
   const stroked = useRef(false)
+  const strokeAcross = useRef(false)
   const keyPresses = useRef(0)
   const keyTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => () => { if (keyTimer.current) clearTimeout(keyTimer.current) }, [])
@@ -465,12 +466,20 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth, 
     stroked.current = false
     if (event.pointerType === 'mouse' && event.button !== 0) return
     strokePath.current = [relPoint(event)]
+    strokeAcross.current = false
     try { event.currentTarget.setPointerCapture?.(event.pointerId) } catch { /* 포인터 잡기 없음 */ }
   }
   const onPointerMove = (event: React.PointerEvent<HTMLButtonElement>) => {
     const path = strokePath.current
     if (!path) return
     if (path.length < 2_000) path.push(relPoint(event))
+    // 방향은 처음 한 번만 정한다: 주로 위아래로 끌면 쓰다듬기가 아니라 화면 스크롤(손을 뗀 click 도 탭으로 치지 않는다)
+    if (!strokeAcross.current) {
+      const axis = strokeAxis(path)
+      if (axis === 'pending') return
+      if (axis === 'scroll') { strokePath.current = null; stroked.current = true; setRubbing(false); return }
+      strokeAcross.current = true
+    }
     const reaction = strokeReaction(path)
     if (reaction.kind !== 'stroke') return
     if (!stroked.current) { stroked.current = true; setRubbing(true) }

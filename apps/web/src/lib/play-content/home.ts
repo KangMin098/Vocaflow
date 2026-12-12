@@ -1041,12 +1041,14 @@ const THANKS: readonly string[] = ['Thank you! I love it!', 'Wow, so cozy! Thank
  * - 낱말: 아이가 가진 가구(원래 가구 기준, 목록 순서)에서 고른다. 다시 온 손님은 지난번 주문한 가구를 되도록 피한다.
  * - 단계: learned(기억한 낱말 수)로 1개 → 2개 → 하나에 색 낱말. 색은 손님이 좋아하는 색(칠할 수 있으면), 아니면 그 가구에 칠할 수 있는 색.
  * - log: 받은 스티커 기록. 가구가 하나도 없으면 손님이 오지 않는다(null).
+ * - met: 아이가 이미 만난 동료 id(availableCompanions). 넘기면 그 동료만 손님으로 온다 — 아직 못 만난 동료를 미리 보여 주지 않는다.
+ *   만난 손님 후보가 없으면 손님이 오지 않는다(null). null 이면 거르지 않는다(옛 호출).
  */
-export function visitorRequest(day: number, room: RoomId, home: HomeState, learned: number, log: readonly unknown[] = [], host: CompanionId | null = null): VisitorRequest | null {
+export function visitorRequest(day: number, room: RoomId, home: HomeState, learned: number, log: readonly unknown[] = [], host: CompanionId | null = null, met: readonly string[] | null = null): VisitorRequest | null {
   const round = visitorRound(day)
   const pool = FURNITURE.filter(item => home.owned.some(id => baseItem(id) === item.id)).map(item => item.id)
   if (pool.length === 0) return null
-  const guests = GUESTS.filter(item => item.id !== host)
+  const guests = GUESTS.filter(item => item.id !== host && (met === null || met.includes(item.id)))
   if (guests.length === 0) return null
   const history = visitorStickers(log).filter(sticker => sticker.round < round)
   const roomSeed = ROOM_ORDER.indexOf(room) * 7

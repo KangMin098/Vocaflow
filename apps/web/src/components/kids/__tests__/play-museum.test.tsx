@@ -133,6 +133,13 @@ describe('낱말 박물관', () => {
     expect(host.querySelectorAll('.play-museum-tabs [role=tab]')).toHaveLength(1)
     expect(host.querySelector('.play-museum-tab-locked')?.textContent).toContain('음식관')
     expect(host.querySelector('.play-museum-counter')?.textContent).toMatch(/기증 1\/\d{3}/)
+    // 목표 기울기: 제목은 이름만, 먼 전체 수는 가까운 목표 뒤의 보조 줄(읽는 순서도 목표 → 전체)
+    const title = host.querySelector('#play-museum-title')!
+    expect(title.textContent?.trim()).toBe('낱말 박물관')
+    expect(title.querySelector('.play-museum-counter')).toBeNull()
+    const goal = host.querySelector('.play-museum-goal')!
+    const counter = host.querySelector('.play-museum-counter')!
+    expect(goal.compareDocumentPosition(counter) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 })
 

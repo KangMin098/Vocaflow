@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { COMPANIONS } from '../companions'
 import type { PlayGrowth } from '../growth'
 import {
-  ALBUM_FULL, cardGuest, cleanTrip, collectTrip, EMPTY_TRIP, GUEST_NOTES, GUEST_STICKERS, guestBook, PACK_ITEMS, PACK_NEEDS, PACK_OPTIONS, PACK_SLOTS, packList,
+  ALBUM_FULL, cardGuest, cleanTrip, collectTrip, EMPTY_TRIP, GUEST_NOTES, GUEST_STICKERS, guestBook, metCompanionIds, PACK_ITEMS, PACK_NEEDS, PACK_OPTIONS, PACK_SLOTS, packList,
   packThing, packTrip, PLACE_SHOTS, PLACES, placeVisits, postcardPackLine, postcardShot, startTrip, storyLine, tripVisitor, type AlbumCard, type PackItem, type TripState,
 } from '../expedition'
 
@@ -123,19 +123,23 @@ describe('packing before a trip (T9)', () => {
 })
 
 describe('guest at home while travelling (T10)', () => {
-  it('tripVisitor(trip, album): another companion chosen by the trip number, no draws', () => {
+  it('tripVisitor(trip, album, met): another met companion chosen by the trip number, no draws', () => {
     const trip = startTrip(EMPTY_TRIP, 'word-forest', 'momo', 2, growth(0, 0), DAY0).trip!
-    const guest = tripVisitor(trip, [])!
+    const everyone = COMPANIONS.map(item => item.id)
+    const guest = tripVisitor(trip, [], everyone)!
     expect(guest).toMatchObject({ n: 1, note: GUEST_NOTES[0], sticker: GUEST_STICKERS[0] })
     expect(guest.id).not.toBe('momo')
     expect(COMPANIONS.some(item => item.id === guest.id && item.name === guest.name)).toBe(true)
-    expect(tripVisitor(trip, [])).toEqual(guest)
-    const others = COMPANIONS.filter(item => item.id !== 'lumi')
+    expect(tripVisitor(trip, [], everyone)).toEqual(guest)
+    // 손님은 엽서를 받는 날의 기록으로 만난 동료 중에서 — 이 기록(듣기만)으로는 모모·키코·노바를 아직 못 만났다
+    const met = metCompanionIds(growth(5, 0))
+    expect(met).not.toContain('momo'); expect(met).not.toContain('kiko'); expect(met).not.toContain('nova')
+    const others = COMPANIONS.filter(item => item.id !== 'lumi' && met.includes(item.id))
     let state: TripState = EMPTY_TRIP
     for (let i = 0; i < 30; i++) {
       const place = PLACES[i % 6].id
       const start = startTrip(state, place, 'lumi', 2, growth(i * 5, 0), DAY0 + i * 2)
-      const expected = tripVisitor(start.trip!, state.album)!
+      const expected = tripVisitor(start.trip!, state.album, met)!
       expect(expected.id).toBe(others[i % others.length].id)
       expect(expected.id).not.toBe('lumi')
       expect(expected.note).toEqual(GUEST_NOTES[i % GUEST_NOTES.length])
@@ -152,6 +156,39 @@ describe('guest at home while travelling (T10)', () => {
     expect(book.total).toBe(30)
     expect(book.stickers.reduce((sum, item) => sum + item.count, 0)).toBe(30)
     expect(book.stickers.map(item => item.count)).toEqual(GUEST_STICKERS.map((_, k) => Array.from({ length: 30 }, (_, i) => i % GUEST_STICKERS.length).filter(i => i === k).length))
+  })
+
+  it('never sends a companion the child has not met yet; no met friend → no guest', () => {
+    const trip = { companionId: 'lumi' }
+    // 노는 기록이 없으면 아무도 못 만났다 — 손님 없음
+    expect(metCompanionIds(growth(0, 0))).toEqual([])
+    expect(tripVisitor(trip, [], [])).toBeNull()
+    // 여행 떠난 동료만 만났으면 손님 없음
+    expect(tripVisitor(trip, [], ['lumi'])).toBeNull()
+    // 만난 동료가 하나면 늘 그 동료 — 엽서 번호가 바뀌어도 못 만난 동료는 오지 않는다
+    const album: AlbumCard[] = []
+    for (let n = 1; n <= 12; n++) {
+      expect(tripVisitor(trip, album, ['lumi', 'momo'])!.id).toBe('momo')
+      album.push({ place: 'star-sky', companionId: 'lumi', souvenir: '', en: 'a', ko: 'b', n })
+    }
+    // 여러 엽서 번호에 걸쳐 고른 손님은 모두 met 안 — 집합 밖 동료는 한 번도 나오지 않는다
+    const met = ['dragon', 'kiko', 'sera']
+    const seen = new Set<string>()
+    const cards: AlbumCard[] = []
+    for (let n = 1; n <= 20; n++) {
+      const guest = tripVisitor({ companionId: 'kiko' }, cards, met)!
+      seen.add(guest.id)
+      cards.push({ place: 'star-sky', companionId: 'kiko', souvenir: '', en: 'a', ko: 'b', n })
+    }
+    expect([...seen].sort()).toEqual(['dragon', 'sera'])
+    // 엽서를 받을 때도 같은 규칙 — 그날 기록으로 만난 동료만 엽서 손님이 된다(듣기만 했으면 모모·키코·노바는 안 온다)
+    let state: TripState = EMPTY_TRIP
+    for (let i = 0; i < 12; i++) {
+      const back = collectTrip(startTrip(state, PLACES[i % 6].id, 'lumi', 2, growth(i * 5, 0), DAY0 + i * 2), growth(i * 5 + 5, 0), DAY0 + i * 2 + 1)
+      expect(metCompanionIds(growth(i * 5 + 5, 0))).toContain(back.card!.guest)
+      expect(['lumi', 'momo', 'kiko', 'nova']).not.toContain(back.card!.guest)
+      state = back.state
+    }
   })
 
   it('reads old cards without a guest, and keeps guest stickers through album folding (they only pile up)', () => {

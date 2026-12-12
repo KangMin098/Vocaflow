@@ -1,5 +1,7 @@
 // apps/web/src/components/kids/__tests__/play-garden.test.tsx
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -630,6 +632,48 @@ describe('살아 있는 정원 손님(G10)', () => {
     expect(visitors()[2].getAttribute('aria-label')).toContain('오늘 영어 놀이를 해서')
     expect(visitors()[0].getAttribute('aria-label')).toContain('별 3 꽃을 보러')
     expect(visitors()[0].querySelector('svg.play-garden-visitor-art .play-garden-wing')).not.toBeNull()
+  })
+
+  it('손님 단추는 밭 아래 띠의 손님 줄에만 앉는다 — 핀 꽃(거두기 단추) 위를 덮지 않는다', async () => {
+    seedGarden()
+    await act(async () => root.render(<PlayGarden growth={played} childId="kid-g" day={dayOf('sunny')} />))
+    const plot = host.querySelector<HTMLLIElement>('li[data-plot="0"]')!
+    const art = plot.querySelector<HTMLButtonElement>('.play-garden-plot-art')!
+    const band = plot.querySelector<HTMLDivElement>('.play-garden-band')!
+    expect(visitors()).toHaveLength(3)
+    for (const button of visitors()) {
+      // 거두기 단추와 겹치지 않는 형제 영역(띠) 안 — 거두기 단추 안이나 밭 칸 전체를 덮는 층이 아니다
+      expect(button.closest('.play-garden-band')).toBe(band)
+      expect(art.contains(button)).toBe(false)
+      expect(button.closest('.play-garden-visitors')?.parentElement).toBe(band)
+      // 띠는 거두기 단추 뒤에 오는 별도 칸(그림 위 절대 배치 층이 아니다)
+      expect(art.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    }
+    expect([...plot.children].some(child => child.classList.contains('play-garden-visitors'))).toBe(false)
+    // 핀 꽃 거두기 단추는 그대로 누를 수 있다
+    expect(art.getAttribute('aria-label')).toContain('거두기')
+  })
+
+  it('손님 CSS: 단추 상자는 띠 안에 흐름 배치, 움직임은 눌림을 받지 않는 그림에만 — 움직임 줄이기는 제자리 페이드', () => {
+    const css = readFileSync(join(__dirname, '..', 'play-garden.css'), 'utf8').replace(/\r\n/g, '\n')
+    const rule = (selector: string) => {
+      const at = css.indexOf(`${selector} {`)
+      expect(at, selector).toBeGreaterThanOrEqual(0)
+      return css.slice(at, css.indexOf('}', at))
+    }
+    const visitor = rule('.play-garden .play-garden-visitor')
+    expect(visitor).not.toMatch(/position:\s*absolute/)
+    expect(visitor).not.toMatch(/animation/)
+    expect(visitor).toMatch(/width:\s*44px/)
+    expect(visitor).toMatch(/height:\s*44px/)
+    expect(rule('.play-garden-visitors')).not.toMatch(/position:\s*absolute/)
+    const art = rule('.play-garden-visitor-art')
+    expect(art).toMatch(/pointer-events:\s*none/)
+    expect(art).toMatch(/animation:\s*play-garden-flutter/)
+    expect(css).not.toMatch(/\.play-garden-visitor\[data-slot='\d'\]\s*\{\s*(left|right|top)/)
+    expect(css).toMatch(/\.kids-root \.play-garden \.play-garden-visitor:focus-visible \{ outline: 3px/)
+    const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
+    expect(reduced).toMatch(/\.play-garden-visitor-art[^{]*\{ animation: play-garden-soft/)
   })
 
   it('오늘 놀지 않은 날은 벌이 오지 않는다', async () => {

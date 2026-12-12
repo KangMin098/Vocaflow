@@ -6,7 +6,7 @@ import {
   BALL_HOME, chaserX, clampPoint, COMMAND_WORDS, commandsFor, FAVOURITE_PHRASE, FETCH_STEPS, freshTrick, heardCommand, inZone, isHeard, isSnack, isToy, landingFor, LISTEN_MIN_TRICKS, listenTarget, nextPower, nextStar, nextTrick,
   matchesOrder, ORDER_PRAISE, PET_HOME, rolledOut, rollStep, rollTo, SNACK_PHRASES, snackPhrase, spokenWords, STAR_POINTS, starHit, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_ORDERS, TOY_SESSION_MS, toyOrder, toySessionMs, TRICKS, tricksFor, TUB,
   WORD_ACTIONS, wordAct, YARN_END, YARN_NEAR, YARN_START, yarnGoal, yarnSpin, type ToyId,
-  HEAD_LINE, IDLE_ACT_MS, IDLE_MAX_MS, IDLE_MIN_MS, IDLE_TALK, idleAct, idleDelay, KEY_STROKE_STEP, keyStrokeReaction, STROKE_MIN, STROKE_PHRASES, STROKE_STEPS, strokeDistance, strokeReaction, type Point,
+  HEAD_LINE, IDLE_ACT_MS, IDLE_MAX_MS, IDLE_MIN_MS, IDLE_TALK, idleAct, idleDelay, KEY_STROKE_STEP, keyStrokeReaction, STROKE_MIN, STROKE_AXIS_SLOP, STROKE_PHRASES, STROKE_STEPS, strokeAxis, strokeDistance, strokeReaction, type Point,
 } from '../pet-play'
 import { PLAY_WORDS } from '../words'
 
@@ -326,6 +326,15 @@ describe('문질러 쓰다듬기 — strokeReaction(path)', () => {
     expect(strokeDistance([{ x: 0, y: 0.5 }, { x: 5, y: 0.5 }])).toBeCloseTo(1)
     expect(strokeDistance([{ x: 0.2, y: 0.5 }, { x: Number.NaN, y: 0.5 }, { x: 0.6, y: 0.5 }])).toBeCloseTo(0.4)
     expect(strokeReaction(rub(0.3, 3))).toEqual(strokeReaction(rub(0.3, 3)))
+  })
+  it('방향: 조금 움직이면 아직 모름, 주로 위아래면 스크롤, 옆이면 쓰다듬기', () => {
+    expect(strokeAxis([])).toBe('pending')
+    expect(strokeAxis([{ x: 0.5, y: 0.5 }])).toBe('pending')
+    expect(strokeAxis([{ x: 0.5, y: 0.5 }, { x: 0.5, y: 0.5 + STROKE_AXIS_SLOP - 0.01 }])).toBe('pending')
+    expect(strokeAxis([{ x: 0.5, y: 0.2 }, { x: 0.53, y: 0.4 }, { x: 0.55, y: 0.7 }])).toBe('scroll')
+    expect(strokeAxis([{ x: 0.5, y: 0.7 }, { x: 0.52, y: 0.3 }])).toBe('scroll')
+    expect(strokeAxis([{ x: 0.2, y: 0.5 }, { x: 0.4, y: 0.55 }])).toBe('across')
+    expect(strokeAxis([{ x: 0.8, y: 0.5 }, { x: Number.NaN, y: 0.9 }, { x: 0.6, y: 0.52 }])).toBe('across')
   })
   it('키보드는 Enter 반복: 첫 번은 탭, 그 뒤로 누를수록 눈 감기 → 하트 → 뒹굴기', () => {
     expect(keyStrokeReaction(1)).toMatchObject({ kind: 'tap', level: 0 })

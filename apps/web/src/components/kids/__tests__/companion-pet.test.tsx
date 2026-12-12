@@ -84,6 +84,21 @@ describe('문질러 쓰다듬기', () => {
     expect(STROKE_PHRASES.body[1].en).not.toBe(STROKE_PHRASES.head[1].en)
   })
 
+  it('동료 위에서 주로 위아래로 끌면 화면 스크롤로 양보하고 쓰다듬기·탭이 되지 않는다(패드 스크롤)', () => {
+    act(() => root.render(<CompanionPet state={lumi} childId={KID} equipped={[]} growth={growth} />))
+    pointer('pointerdown', 100, 40)
+    pointer('pointermove', 106, 80)
+    pointer('pointermove', 112, 140)
+    // 방향이 세로로 정해진 뒤 옆으로 움직여도 쓰다듬기로 바뀌지 않는다
+    pointer('pointermove', 30, 150)
+    pointer('pointermove', 170, 150)
+    expect(pet().dataset.stroke).toBeUndefined()
+    expect(pet().dataset.rubbing).toBeUndefined()
+    pointer('pointerup', 170, 150)
+    clickWith(1)
+    expect(pet().dataset.pet).toBeUndefined()
+  })
+
   it('탭은 지금처럼 한 번 반응(쓰다듬기 단계 없음)', () => {
     act(() => root.render(<CompanionPet state={lumi} childId={KID} equipped={[]} growth={growth} />))
     pointer('pointerdown', 100, 40)

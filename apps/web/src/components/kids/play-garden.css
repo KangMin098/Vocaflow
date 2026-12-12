@@ -435,15 +435,17 @@
 .play-garden-can-step { position: absolute; top: -10px; left: 50%; z-index: 3; display: inline-flex; align-items: center; gap: 2px; padding: 2px 8px; border-radius: 999px; background: #1f5582; color: #fff; font-size: .8rem; font-weight: 700; transform: translateX(-50%); pointer-events: none; animation: play-garden-step-pop .3s cubic-bezier(.2, 1.4, .4, 1) both; }
 .play-garden-pour { z-index: 3; }
 
-/* 살아 있는 정원 손님(핀 꽃 밭 위): 나비는 꽃 둘레를 팔랑, 벌은 윙윙 지그재그, 무당벌레는 잎 위를 기어간다. 누르면 영어 이름 말풍선 */
-.play-garden-visitors { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.play-garden .play-garden-visitor { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; padding: 2px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; pointer-events: auto; animation: play-garden-flutter 6s ease-in-out infinite; }
-.play-garden-visitor[data-slot='0'] { left: 2px; top: 30%; }
-.play-garden-visitor[data-slot='1'] { right: 2px; top: 22%; animation-delay: -2.2s; }
-.play-garden-visitor[data-slot='2'] { left: 34%; top: 2px; animation-delay: -4s; }
-.play-garden .play-garden-visitor[data-kind='bee'] { animation: play-garden-buzz 1.8s ease-in-out infinite; }
-.play-garden .play-garden-visitor[data-kind='ladybug'] { top: auto; bottom: 58px; animation: none; }
-.play-garden-visitor-art { width: 36px; height: 34px; overflow: visible; filter: drop-shadow(0 2px 1px rgba(40, 30, 10, .25)); }
+/* 살아 있는 정원 손님(핀 꽃 밭 아래 띠의 손님 줄): 나비는 꽃 둘레를 팔랑, 벌은 윙윙 지그재그, 무당벌레는 잎 위를 기어간다. 누르면 영어 이름 말풍선 */
+/* 손님 줄: 밭 아래 띠 안(밭 그림 = 거두기 단추 밖)에 흐름 배치. 단추 상자는 움직이지 않고(누르는 자리 고정),
+   날아다니는 움직임은 그림(svg)에만 준다 — 그림은 눌림을 받지 않아 위 밭 그림으로 삐져나가도 꽃 누르기를 가로채지 않는다 */
+.play-garden-plot[data-ripe] .play-garden-band { flex-wrap: wrap; gap: 2px 6px; }
+.play-garden-visitors { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-width: 0; }
+.play-garden .play-garden-visitor { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 2px; border: 0; border-radius: 50%; background: rgba(255, 251, 239, .22); cursor: pointer; }
+.play-garden-visitor-art { width: 36px; height: 34px; overflow: visible; pointer-events: none; filter: drop-shadow(0 2px 1px rgba(40, 30, 10, .25)); animation: play-garden-flutter 6s ease-in-out infinite; }
+.play-garden-visitor[data-slot='1'] .play-garden-visitor-art { animation-delay: -2.2s; }
+.play-garden-visitor[data-slot='2'] .play-garden-visitor-art { animation-delay: -4s; }
+.play-garden-visitor[data-kind='bee'] .play-garden-visitor-art { animation: play-garden-buzz 1.8s ease-in-out infinite; }
+.play-garden-visitor[data-kind='ladybug'] .play-garden-visitor-art { animation: none; }
 .play-garden-wing { transform-box: view-box; transform-origin: 0 0; animation: play-garden-flap .36s ease-in-out infinite alternate; }
 .play-garden-visitor[data-kind='bee'] .play-garden-wing { animation-duration: .12s; }
 .play-garden-crawl { animation: play-garden-crawl 5s ease-in-out infinite alternate; }
@@ -451,8 +453,8 @@
 .kids-root .play-garden .play-garden-visitor:focus-visible { outline: 3px solid #183e60; outline-offset: 0; }
 @keyframes play-garden-can-ready { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-8deg); } 90% { transform: rotate(6deg); } }
 @keyframes play-garden-step-pop { from { transform: translateX(-50%) scale(.4); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
-@keyframes play-garden-flutter { 0%, 100% { transform: translate(0, 0) rotate(-6deg); } 25% { transform: translate(14px, -12px) rotate(8deg); } 50% { transform: translate(26px, 2px) rotate(-4deg); } 75% { transform: translate(10px, 10px) rotate(6deg); } }
-@keyframes play-garden-buzz { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(8px, -5px); } 40% { transform: translate(14px, 3px); } 60% { transform: translate(6px, 6px); } 80% { transform: translate(-3px, -2px); } }
+@keyframes play-garden-flutter { 0%, 100% { transform: translate(0, 0) rotate(-6deg); } 25% { transform: translate(4px, -6px) rotate(8deg); } 50% { transform: translate(6px, 1px) rotate(-4deg); } 75% { transform: translate(2px, 4px) rotate(6deg); } }
+@keyframes play-garden-buzz { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(3px, -3px); } 40% { transform: translate(5px, 2px); } 60% { transform: translate(2px, 3px); } 80% { transform: translate(-2px, -1px); } }
 @keyframes play-garden-flap { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
 @keyframes play-garden-crawl { from { transform: translateX(-3px); } to { transform: translateX(4px); } }
 @keyframes play-garden-word-up { 0% { transform: translate(-50%, 6px); opacity: 0; } 15% { transform: translate(-50%, 0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(-50%, -10px); opacity: 0; } }
@@ -497,7 +499,7 @@
   .play-garden-can-tool[data-over]::after { animation: play-garden-drip-soft .9s ease-out infinite; }
   .play-garden-can-step { animation: play-garden-fade .3s ease-out both; }
   /* 손님: 날아다니기·날갯짓·기어가기 대신 제자리에서 은은하게 밝아졌다 어두워진다 · 말풍선은 페이드 */
-  .play-garden .play-garden-visitor, .play-garden .play-garden-visitor[data-kind='bee'], .play-garden .play-garden-visitor[data-kind='ladybug'] { animation: play-garden-soft 2.4s ease-in-out infinite alternate; }
+  .play-garden-visitor-art, .play-garden-visitor[data-kind='bee'] .play-garden-visitor-art, .play-garden-visitor[data-kind='ladybug'] .play-garden-visitor-art { animation: play-garden-soft 2.4s ease-in-out infinite alternate; }
   .play-garden-wing, .play-garden-crawl { animation: none; }
   .play-garden-visitor-word { animation: play-garden-fade-out 1.8s ease-out forwards; }
 }

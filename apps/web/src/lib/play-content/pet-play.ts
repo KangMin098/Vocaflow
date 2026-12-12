@@ -432,6 +432,22 @@ export function strokeReaction(path: readonly Point[]): StrokeReaction {
   return { kind: level === 0 ? 'tap' : 'stroke', part: y < HEAD_LINE ? 'head' : 'body', level, distance }
 }
 
+/** 손가락이 처음 이만큼(칸 비율) 움직이면 방향을 정한다 — 그 전에는 아직 모름 */
+export const STROKE_AXIS_SLOP = 0.06
+
+/**
+ * 끈 방향: 'pending' 아직 모름 · 'across' 옆으로(쓰다듬기) · 'scroll' 주로 위아래(화면 스크롤에 양보).
+ * 처음 점과 마지막 점의 변위로 가른다 — 세로가 가로보다 크면 스크롤. 쓰다듬기는 옆으로 문지르는 손짓이다.
+ */
+export function strokeAxis(path: readonly Point[]): 'pending' | 'across' | 'scroll' {
+  const points = Array.isArray(path) ? path.filter(finitePoint) : []
+  if (points.length < 2) return 'pending'
+  const dx = points[points.length - 1].x - points[0].x
+  const dy = points[points.length - 1].y - points[0].y
+  if (Math.hypot(dx, dy) < STROKE_AXIS_SLOP) return 'pending'
+  return Math.abs(dy) > Math.abs(dx) ? 'scroll' : 'across'
+}
+
 /** 키보드로 쓰다듬기: 잇따라 누른 횟수(presses) → 반응. 첫 번은 탭, 그 뒤로 누를수록 단계가 오른다. 키보드는 머리를 쓰다듬는다 */
 export function keyStrokeReaction(presses: number): StrokeReaction {
   const count = Number.isFinite(presses) && presses > 0 ? Math.floor(presses) : 0
