@@ -51,7 +51,7 @@ export function PlayGhostRun({ mode, run, done, onAgain, play, next }: { mode: s
       {run.got > 0 && <PlayBurst big={newBest || better || perfect} pieces={perfect ? 22 : 14} />}
       {perfect && <span className="play-ghost-perfect break-keep" aria-hidden="true">퍼펙트!</span>}
       {newBest && <span className="play-ghost-crown break-keep" aria-hidden="true"><Crown size={22} />최고 기록!</span>}
-      <img className="play-ghost-pip" src="/kids/pip-happy.svg" alt="" width={132} height={132} />
+      <img className="play-ghost-pip" src="/kids/pip-pose-cheer.webp" alt="" width={132} height={132} />
       <p className="play-ghost-title break-keep">{done}</p>
       <p className="play-ghost-praise break-keep" aria-hidden="true">{praiseOf(run)}</p>
       {today > 1 && <span className="play-ghost-today break-keep" aria-hidden="true">오늘 {today}판째!</span>}

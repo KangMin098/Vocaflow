@@ -40,7 +40,7 @@ export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childI
   return <section className="play-growth" aria-labelledby="play-growth-title">
     {childId && <GrowthCelebration childId={childId} growth={growth} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
-    <GrowthTreeArt growth={growth} />
+    <GrowthStageArt growth={growth} />
     <ul className="play-growth-branches">
       {SKILLS.map(skill => {
         const view = SKILL_VIEW[skill]
@@ -66,6 +66,29 @@ export function PlayGrowthTree({ growth, childId }: { growth: PlayGrowth; childI
     {suggest && <div className="play-buddy-say"><PlayBuddy size={88} mood="cheer" /><p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} 이번 주는 <b>{SKILL_VIEW[suggest].label}</b> 가지를 키워 볼까요? {SUGGEST_HINT[suggest]}</p></div>}
     {lines.length > 0 && <ul className="play-growth-cando" aria-label="할 수 있게 된 것">{lines.map(line => <li key={line}>{line}</li>)}</ul>}
   </section>
+}
+
+
+/** 나무 전체 단계 = 네 가지(듣기·말하기·읽기·쓰기) 단계의 평균(내림). 한 기능만 늘려서는 나무가 자라지 않는다. */
+export function treeStage(growth: PlayGrowth): number {
+  const sum = SKILLS.reduce((total, skill) => total + skillStage(skill, growth).stage, 0)
+  return Math.max(1, Math.min(STAGE_NAMES.length, Math.floor(sum / SKILLS.length)))
+}
+
+/** 단계 원화(ChatGPT 생성 · scripts/kids/play-art-image-prompts.json): 지금 단계를 크게, 다섯 단계 길을 아래에. */
+export function GrowthStageArt({ growth }: { growth: PlayGrowth }) {
+  const stage = treeStage(growth)
+  const grewToday = SKILLS.some(skill => growth.skills[skill].today > 0)
+  return <div className="play-growth-stage-art" data-stage={stage} data-grew={grewToday || undefined}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img className="play-growth-stage-now" src={`/kids/tree-stage-${stage}.webp`} alt={`나무 ${stage}단계 ${STAGE_NAMES[stage - 1]}`} draggable={false} />
+    <ol className="play-growth-stage-path" aria-label="나무가 자라는 다섯 단계">
+      {STAGE_NAMES.map((name, index) => <li key={name} data-state={index + 1 < stage ? 'done' : index + 1 === stage ? 'now' : 'next'} aria-current={index + 1 === stage ? 'step' : undefined}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/kids/tree-stage-${index + 1}.webp`} alt="" aria-hidden="true" draggable={false} /><span>{name}</span>
+      </li>)}
+    </ol>
+  </div>
 }
 
 const SKILL_COLOR: Record<Skill, string> = { listen: '#2f80ed', speak: '#ff8a1f', read: '#22b573', write: '#7b3fe4' }

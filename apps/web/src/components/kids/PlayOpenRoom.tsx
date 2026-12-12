@@ -36,7 +36,7 @@ export function PlayOpenRoom({ words, play, childId }: { words: readonly KidsWor
     <div className="play-open-room-floor" role="group" aria-label={`방에 놓인 소품 ${placed.length}개`}>
       {placed.map((item, index) => <button key={item.id} type="button" className="kids-button play-open-room-prop" data-slot={index} aria-label={`${item.word.ko} 소리 듣기`} onClick={() => play(item.word.audio)}><Figure word={item.word} size={96} /></button>)}
       {/* eslint-disable-next-line @next/next/no-img-element -- 정적 장식 원화 */}
-      <img className="play-open-room-pip" src="/kids/pip-happy.svg" alt="" aria-hidden="true" width={120} height={140} draggable={false} />
+      <img className="play-open-room-pip" src="/kids/pip-pose-cheer.webp" alt="" aria-hidden="true" width={120} height={140} draggable={false} />
       {placed.length === 0 && <span className="play-open-room-hint" aria-hidden="true"><span className="play-open-room-ghost" /><span className="play-open-room-ghost" /><span className="play-open-room-ghost" /></span>}
       {placed.length > 0 && <button type="button" className="kids-button play-open-room-clear" aria-label="소품 모두 치우기" onClick={() => setPlaced([])}><Eraser aria-hidden /></button>}
     </div>
