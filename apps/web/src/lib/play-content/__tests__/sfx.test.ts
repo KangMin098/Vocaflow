@@ -1,5 +1,5 @@
 // apps/web/src/lib/play-content/__tests__/sfx.test.ts
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SFX, voiceNotes, type Note, type SfxName } from '../sfx'
 
 const VOICES = ['voice-sera', 'voice-jun', 'voice-mina', 'voice-doha', 'voice-ara', 'voice-rio'] as const satisfies readonly SfxName[]
@@ -42,5 +42,69 @@ describe('richer synthesized sounds', () => {
       const shimmering = SFX[name].filter(n => n.vib)
       expect(shimmering.length, name).toBeGreaterThanOrEqual(3)
     }
+  })
+})
+
+describe('sfxTone — 원하는 높이 한 음(집 피아노 건반)', () => {
+  /** 소리 장치 대역: 만든 음의 높이·시작 시각과 연결 대상을 모은다 */
+  function fakeAudio(currentTime: number) {
+    const tones: { f: number; at: number; type: string; stop: number; to: unknown }[] = []
+    class FakeContext {
+      state = 'running'
+      currentTime = currentTime
+      destination = { kind: 'destination' }
+      createOscillator() {
+        const tone = { f: 0, at: 0, type: '', stop: 0, to: null as unknown }
+        tones.push(tone)
+        return {
+          set type(value: string) { tone.type = value },
+          frequency: { setValueAtTime: (f: number, at: number) => { tone.f = f; tone.at = at } },
+          connect: () => ({ connect: (to: unknown) => { tone.to = to; return to } }),
+          start: () => {},
+          stop: (at: number) => { tone.stop = at },
+        }
+      }
+      createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: (to: unknown) => to } }
+      resume() { return Promise.resolve() }
+    }
+    return { tones, FakeContext }
+  }
+  const store: Record<string, string> = {}
+  beforeEach(() => {
+    vi.resetModules()
+    for (const key of Object.keys(store)) delete store[key]
+    vi.stubGlobal('localStorage', { getItem: (key: string) => store[key] ?? null, setItem: (key: string, value: string) => { store[key] = value } })
+  })
+  afterEach(() => { vi.unstubAllGlobals() })
+
+  it('그 높이의 삼각파 한 음을 소리 장치 시계(currentTime + delay)에 맞춰 바로 스피커로 낸다', async () => {
+    const { tones, FakeContext } = fakeAudio(12.5)
+    vi.stubGlobal('window', { AudioContext: FakeContext })
+    const { sfxTone } = await import('../sfx')
+    sfxTone(523.25)
+    sfxTone(659.25, 0.36)
+    expect(tones.map(tone => [tone.f, tone.type])).toEqual([[523.25, 'triangle'], [659.25, 'triangle']])
+    expect(tones[0]!.at).toBe(12.5)
+    expect(tones[1]!.at).toBeCloseTo(12.86, 6)
+    expect(tones.every(tone => tone.stop - tone.at <= 0.7)).toBe(true)
+    expect(tones.every(tone => (tone.to as { kind?: string }).kind === 'destination')).toBe(true)
+  })
+
+  it('효과음을 끈 기기·소리 장치가 없는 기기·잘못된 높이는 조용히 넘어간다', async () => {
+    const { tones, FakeContext } = fakeAudio(0)
+    vi.stubGlobal('window', { AudioContext: FakeContext })
+    const { sfxTone, setSfxEnabled, PLAY_SFX_KEY } = await import('../sfx')
+    setSfxEnabled(false)
+    expect(store[PLAY_SFX_KEY]).toBe('off')
+    sfxTone(440)
+    sfxTone(0)
+    expect(tones).toHaveLength(0)
+    setSfxEnabled(true)
+    sfxTone(-1)
+    expect(tones).toHaveLength(0)
+    vi.stubGlobal('window', {})
+    vi.resetModules()
+    const fresh = await import('../sfx')
+    expect(() => fresh.sfxTone(440)).not.toThrow()
   })
 })

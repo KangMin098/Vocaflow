@@ -15,6 +15,7 @@ import { PlayCurriculumPreview } from './PlayCurriculumPreview'
 import { PlayAccessibilitySettings } from './PlayAccessibilitySettings'
 import { PlayGuardianWorksheets } from './PlayGuardianWorksheets'
 import { PlayWeeklyReport } from './PlayWeeklyReport'
+import { PlayHomeGuardianAlbum } from './PlayHome'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import './play-guardian-planning.css'
 
@@ -39,6 +40,7 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
     <section><h3>그림 낱말과 첫 응답</h3><ul>{bindings.words.map(word=><li key={word.word}><span lang="en">{word.word}</span> · {word.ko} · {independentlySelected.has(word.word)?'이달·지난주 첫 퀴즈에서 스스로 고름':'그림과 소리로 만나는 낱말'}</li>)}</ul><p>철자 정답·기억 상태의 근거가 없는 낱말은 그 상태를 추정해 표시하지 않습니다.</p></section>
     <section><h3>칭찬 보내기</h3><p>아이의 우편함에 그림과 미리 준비한 음성으로 전달됩니다.</p><div className="play-praise-choices">{([{kind:'sun',Icon:Sun,label:'햇살 응원'},{kind:'heart',Icon:Heart,label:'사랑해'},{kind:'hug',Icon:Sparkles,label:'꼭 안아 줄게'}] as const).map(({kind,Icon,label})=><button key={kind} aria-label={label} disabled={busy} onClick={()=>void save(`praise-${kind}`,id=>bindings.onPraise(kind,id))}><Icon/><span>{label}</span></button>)}</div></section>
     <section><h3>여행 위치 조정</h3><p>학습 난이도는 V-Level을 따릅니다. 소리 섬 안의 다섯 묶음은 코스 위치입니다. 위치를 옮겨도 이전 응답을 지우거나 완료 기록을 만들지 않습니다.</p><label>시작할 코스 묶음<select value={level} onChange={event=>setLevel(event.target.value)} disabled={busy}><option value="">선택하세요</option>{bindings.islands.flatMap(i=>i.levels).map(item=><option key={item.id} value={item.id}>{item.title} · V{item.vLevel}</option>)}</select></label><button disabled={busy||!level} onClick={()=>void save(`level-${level}`,id=>bindings.onLevel(level,id))}>이 위치에서 이어가기</button><button disabled={busy} onClick={()=>router.push(`${PLAY_APP_PATH}/assessment?kind=placement`)}>배치 소리 찾기 다시 하기</button></section>
+    <PlayHomeGuardianAlbum childId={bindings.childId}/>
     <PlayLocalRecordingPanel/>
     <PlayPraiseRecorder childId={bindings.childId}/>
     <PlayInterestPicker childId={bindings.childId}/>

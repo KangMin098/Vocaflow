@@ -18,21 +18,23 @@
 // 자리 주문("Put the lamp next to the bed.")은 들은 뒤 가구를 그 자리에 놓아야(끌기·들고 칸 누르기 — 키보드 가능) 들어준다. 이미 그 자리에 있으면 들어서 다시 놓는다.
 // 화면: 방·도구·가방(stage)이 먼저, 손님·미션·아늑함·상점·벽지(side)는 그다음 — 패드 가로에서는 방이 왼쪽 큰 칸, 나머지는 오른쪽 열(play-home.css).
 import { eul, eun, iga, euro, josa } from '@/lib/play-content/josa'
-import { Check, ChevronDown, Eye, FlipHorizontal2, Hand, Lock, Package, Paintbrush, Volume2, X } from 'lucide-react'
+import { Camera, Check, ChevronDown, Eye, Fish, FlipHorizontal2, Globe, Hand, Heart, Lightbulb, Lock, Moon, Music, Package, Paintbrush, Sun, Volume2, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import {
   addVisitorSticker, bag, baseItem, buyFurniture, buyPaper, cellCol, cellDepth, cellPose, cellSurface, cleanVisitorLog, colorDex, companionSpots, companionUse, cozinessTotal, cozyRank,
-  fitsCell, flipItem, FLOOR_CELLS, FLOOR_COLS, FURNITURE, hasVisitorSticker, homeItemArt, homeItemEnglish, homeItemHue, homeItemName, homeItemPaint, homeItemSurface, isFlat, isFurniture,
-  markVisit, missionProgress, paintColor, paintItem, paletteFor, PAPERS, petCenter, petRest, pickUp, place, poseTransform, recordMissions, ROOMS, roomCells, roomItems, roomStyle,
-  roomTheme, roomUnder, setProgress, setRoomPaper, shouldVisit, spotMatch, SURFACE_LABEL, visitComment, visitorAlbum, visitorRequest, visitorStatus, visitorStickers, VISITOR_LEVEL_LABEL,
-  WALL_CELLS, type FurnitureId, type HomeItemId, type HomeState, type Layer, type PaintChoice, type Paper, type PaperKind, type PetPlace, type RoomId, type Surface,
+  fitsCell, flipItem, FLOOR_CELLS, FLOOR_COLS, FURNITURE, furnitureOn, furnitureUse, guestSpot, hasVisitorSticker, HOME_ALBUM_MAX, homeAlbum, homeItemArt, homeItemEnglish, homeItemHue,
+  homeItemName, homeItemPaint, homeItemSurface, isFlat, isFurniture, isSwitchUse, markVisit, missionProgress, paintColor, paintItem, paletteFor, PAPERS, petCenter, petRest, PIANO_KEYS,
+  pickUp, place, poseTransform, recordMissions, roomLight, ROOMS, roomCells, roomItems, roomStyle, roomTheme, roomUnder, setProgress, setRoomPaper, shouldVisit, snapshotHome, spotMatch,
+  SURFACE_LABEL, takeSnapshot, toggleFurniture, furnitureLine, visitComment, visitorAlbum, visitorRequest, visitorStatus, visitorStickers, VISITOR_LEVEL_LABEL, WALL_CELLS,
+  type FurnitureId, type FurnitureUse, type HomeItemId, type HomeSnapshot, type HomeState, type Layer, type PaintChoice, type Paper, type PaperKind, type PetPlace, type RoomId, type Surface,
 } from '@/lib/play-content/home'
 import { decorationsFor } from '@/lib/play-content/decorations'
 import type { CompanionState } from '@/lib/play-content/companions'
 import { learnedCount, type PlayGrowth } from '@/lib/play-content/growth'
-import { sfx } from '@/lib/play-content/sfx'
+import { sfx, sfxTone } from '@/lib/play-content/sfx'
 import { speakEnglish } from '@/lib/play-content/speak'
 import { CoinMark, useGranted, useHome, useWallet } from './PlayCompanions'
+import { useHubWallet } from './HubWalletContext'
 import { PlayBurst } from './PlayBurst'
 import './play-home.css'
 
@@ -82,6 +84,74 @@ function useVisitorLog(childId: string | undefined): [string[], (next: string[])
   return [log, save]
 }
 
+
+/** 쓰기 단추 — 등·창문·수족관은 지금 상태의 반대로, 지구본은 돌리기 */
+const USE_BUTTON: Record<Exclude<FurnitureUse, 'keys'>, (on: boolean) => { text: string; Icon: typeof Lightbulb }> = {
+  light: on => ({ text: on ? '불 끄기' : '불 켜기', Icon: Lightbulb }),
+  sky: on => ({ text: on ? '낮 하늘로' : '밤하늘로', Icon: on ? Sun : Moon }),
+  fish: on => ({ text: on ? '물고기 재우기' : '물고기 깨우기', Icon: Fish }),
+  spin: () => ({ text: '지구본 돌리기', Icon: Globe }),
+}
+
+/** 칸 이름표에 붙이는 쓰기 안내(색만으로 전하지 않는다) */
+function operateHint(use: FurnitureUse, on: boolean): string {
+  if (use === 'keys') return '피아노 치기'
+  if (use === 'spin') return '지구본 돌리기'
+  const now = use === 'sky' ? (on ? '밤하늘이에요' : '낮 하늘이에요') : use === 'fish' ? (on ? '물고기가 헤엄쳐요' : '물고기가 자요') : on ? '켜져 있어요' : '꺼져 있어요'
+  return `${now}, 누르면 ${USE_BUTTON[use](on).text}`
+}
+
+/** 수족관 물고기(원작 SVG) — 켜면 어항 안을 헤엄친다 */
+function SwimFish() {
+  return <span className="play-home-fish" aria-hidden="true">
+    {['#ff8a3d', '#4fb3ff'].map((color, index) => <svg key={color} className="play-home-fish-one" data-n={index} viewBox="0 0 40 24" width="40" height="24">
+      <path d="M30 12 L40 3 L40 21 Z" fill={color} />
+      <ellipse cx="17" cy="12" rx="15" ry="9" fill={color} />
+      <circle cx="9" cy="10" r="2.2" fill="#fff" /><circle cx="8.6" cy="10" r="1.1" fill="#1d2a44" />
+      <path d="M17 5 Q21 12 17 19" stroke="rgba(255,255,255,0.55)" strokeWidth="1.6" fill="none" />
+    </svg>)}
+    <i className="play-home-bubble" /><i className="play-home-bubble" data-n="1" />
+  </span>
+}
+
+/** 집 사진 한 장 — 저장한 배치 데이터로 작은 방을 다시 그린다(이미지 파일 아님) */
+export function PlayHomeSnapshot({ shot }: { shot: HomeSnapshot }) {
+  const state = snapshotHome(shot)
+  const top = roomCells(state, shot.room)
+  const low = roomUnder(state, shot.room)
+  const light = roomLight(state, shot.room)
+  const roomName = ROOMS.find(item => item.id === shot.room)?.name ?? ''
+  const names = [...new Set(shot.items.map(([, id]) => homeItemName(id)).filter(Boolean))]
+  const art = (cell: number) => <li key={cell}>
+    {low[cell] && <span className="play-home-snap-under"><FurnitureArt id={low[cell]!} home={state} /></span>}
+    {top[cell] && <FurnitureArt id={top[cell]!} home={state} transform={poseTransform(cellPose(state, shot.room, cell))} />}
+  </li>
+  return <figure className="play-home-snap" aria-label={`${roomName} 사진 — ${names.join(', ')}`}>
+    <span className="play-home-snap-room" data-room={shot.room} data-theme={shot.theme} data-lamp={light.lamps > 0 || undefined} data-sky={light.night ? 'night' : undefined} aria-hidden="true">
+      <span className="play-home-snap-wall play-home-paper" data-kind="wall" data-paper={shot.wall ?? 'plain'} />
+      <span className="play-home-snap-floor play-home-paper" data-kind="floor" data-paper={shot.floor ?? 'plain'} />
+      <i className="play-home-snap-light" />
+      <ol className="play-home-snap-row" data-depth="wall">{WALL_CELLS.map(art)}</ol>
+      <ol className="play-home-snap-row" data-depth="back">{FLOOR_CELLS.filter(cell => cellDepth(cell) === 'back').map(art)}</ol>
+      <ol className="play-home-snap-row" data-depth="front">{FLOOR_CELLS.filter(cell => cellDepth(cell) === 'front').map(art)}</ol>
+    </span>
+    <figcaption className="break-keep">{roomName}{shot.played > 0 ? ` · 논 날 ${shot.played}일째` : ''}</figcaption>
+  </figure>
+}
+
+/** 보호자 화면 — 아이가 찍은 집 사진(이 기기에 있는 집 기록에서 읽기만 한다. 바깥으로 보내거나 다른 아이와 견주지 않는다) */
+export function PlayHomeGuardianAlbum({ childId }: { childId: string }) {
+  const [home] = useHome(childId)
+  const photos = homeAlbum(home)
+  return <section className="play-home-guardian-album" aria-label="아이가 꾸민 집 사진">
+    <h3>아이가 꾸민 집 사진</h3>
+    {photos.length > 0
+      ? <ul>{photos.map(shot => <li key={shot.id}><PlayHomeSnapshot shot={shot} /></li>)}</ul>
+      : <p className="break-keep">아직 찍은 집 사진이 없어요. 아이가 동료의 집에서 「사진 찍기」를 누르면 최근 {HOME_ALBUM_MAX}장이 여기에 보여요.</p>}
+    <p className="break-keep">사진은 가구 배치 기록으로 다시 그린 그림이에요. 얼굴·목소리 같은 개인 정보는 담지 않고, 다른 아이와 견주거나 바깥으로 공유하지 않아요.</p>
+  </section>
+}
+
 /** 칸 이름 — 벽 1~4, 바닥 뒤 1~6, 바닥 앞 1~6 */
 function cellName(cell: number): string {
   const depth = cellDepth(cell)
@@ -93,6 +163,8 @@ function cellName(cell: number): string {
 export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrowth; childId?: string; companion: CompanionState | null; day?: number }) {
   const [home, save] = useHome(childId)
   const balance = useWallet(growth, childId)
+  // 성장 허브 안이면 머리 지갑이 잔액을 보인다 — 상점 이름 옆 잔액 칩은 그리지 않는다(가격표·부족 안내는 그대로)
+  const hubWallet = useHubWallet()
   const [room, setRoom] = useState<RoomId>('room')
   const [gifts] = useGranted(childId)
   const [events] = useGranted(childId, 'events')
@@ -121,7 +193,19 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
   const [reveal, setReveal] = useState<string | null>(null)
   const [guestJoy, setGuestJoy] = useState<{ key: string; n: number } | null>(null)
   /** 손님이 기뻐하는 칸(들어준 가구·자리) — 칸 위에 손님이 폴짝 나타나고 색종이가 퍼진다 */
-  const [cheer, setCheer] = useState<{ room: RoomId; cells: number[]; n: number } | null>(null)
+  const [cheer, setCheer] = useState<{ room: RoomId; cells: number[]; n: number; walk: boolean } | null>(null)
+  /** 주문을 들어준 손님 — 방 바닥 빈 칸으로 걸어 들어와 고마움 한마디 + 하트, 잠시 뒤 걸어 나간다 */
+  const [walker, setWalker] = useState<{ room: RoomId; place: PetPlace; art: string; line: string; n: number; leaving: boolean } | null>(null)
+  /** 방금 쓴 가구(켜기·끄기·건반·돌리기) — 그 칸의 짧은 움직임을 다시 틀려고 센다 */
+  const [playing, setPlaying] = useState<{ room: RoomId; cell: number; use: FurnitureUse; key: number | null; n: number } | null>(null)
+  const [photo, setPhoto] = useState<{ n: number; text: string } | null>(null)
+  useEffect(() => {
+    // 손님이 머무는 시간 → 걸어 나가는 시간(시계를 읽지 않고 간격만 잰다)
+    if (!walker) return
+    const n = walker.n
+    const timer = setTimeout(() => setWalker(prev => (prev?.n !== n ? prev : prev.leaving ? null : { ...prev, leaving: true })), walker.leaving ? 1000 : 4200)
+    return () => clearTimeout(timer)
+  }, [walker])
   useEffect(() => {
     // 동료가 가구로 갔다가 다시 거니는 주기(시계를 읽지 않고 간격만 센다)
     const timer = setInterval(() => setTick(value => value + 1), 7000)
@@ -166,6 +250,9 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
   const chosenDex = chosenId && isFurniture(chosenId) ? dex.items.find(item => item.id === baseItem(chosenId)) ?? null : null
   const theme = open ? roomTheme(home, room) : null
   const style = roomStyle(home, room)
+  const light = roomLight(home, room)
+  const chosenUse = chosen?.layer === 'top' && chosenId ? furnitureUse(chosenId) : null
+  const photos = homeAlbum(home)
   const mission = missionProgress(home, room)
   const spots = open ? companionSpots(home, room) : []
   // 누른 가구 옆에서 노는 중(다음 주기까지, 그 가구가 그 칸에 그대로 있을 때만)
@@ -205,8 +292,38 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
     saveVisitors(addVisitorSticker(readVisitors(childId), request))
     setGuestJoy(prev => ({ key: requestKey, n: (prev?.n ?? 0) + 1 })); sfx('correct')
     const cellsHere = spotCells ?? (at ? [at.cell] : [])
-    if (cellsHere.length > 0) setCheer(prev => ({ room, cells: cellsHere, n: (prev?.n ?? 0) + 1 }))
+    // 손님이 주문한 가구 옆 빈 바닥 칸으로 걸어 들어온다(동료가 선 칸은 비켜 선다). 설 칸이 없으면 가구 칸 위에 폴짝 나타난다
+    const place = guestSpot(next, room, cellsHere, visitor ? stand?.cell ?? null : null)
+    if (place) setWalker(prev => ({ room, place, art: request.guest.art, line: request.thanks, n: (prev?.n ?? 0) + 1, leaving: false }))
+    if (cellsHere.length > 0) setCheer(prev => ({ room, cells: cellsHere, n: (prev?.n ?? 0) + 1, walk: !!place }))
     return request.thanks
+  }
+  /** 가구 쓰기 — 등·창문·수족관은 켜기/끄기(방마다 저장), 피아노는 건반 넷, 지구본은 돌기. 들려줄 영어 한마디를 돌려준다(금화·성장 없음) */
+  const operateItem = (cell: number, key: number | null = null): string => {
+    const id = cells[cell]
+    const kind = id ? furnitureUse(id) : null
+    if (!id || !kind) return ''
+    let on = true
+    if (isSwitchUse(kind)) {
+      const next = toggleFurniture(home, room, cell)
+      save(next)
+      on = furnitureOn(next, room, id)
+      sfx(kind === 'light' ? 'tap' : kind === 'sky' ? 'chime' : 'water')
+    } else if (kind === 'keys') {
+      if (key === null) PIANO_KEYS.forEach((note, index) => sfxTone(note.f, index * 0.18))
+      else sfxTone(PIANO_KEYS[key].f)
+    } else sfx('swish')
+    setPlaying(prev => ({ room, cell, use: kind, key, n: (prev?.n ?? 0) + 1 }))
+    return key === null ? furnitureLine(kind, on) : ''
+  }
+  /** 사진 찍기 — 지금 방 배치를 앨범에 데이터로 남긴다(같은 날 같은 모습은 한 장) */
+  const snap = () => {
+    if (!open) return
+    const next = takeSnapshot(home, room, today, growth.playDays ?? 0)
+    const fresh = next !== home
+    if (fresh) save(next)
+    sfx(fresh ? 'page' : 'tap')
+    setPhoto(prev => ({ n: (prev?.n ?? 0) + 1, text: fresh ? `찰칵! 집 사진 앨범에 붙였어요 (${homeAlbum(next).length}/${HOME_ALBUM_MAX})` : '이 모습은 오늘 벌써 찍었어요. 가구를 바꾸고 다시 찍어 봐요' }))
   }
   const lines = (...parts: string[]) => parts.filter(Boolean).join(' ')
   /** 칸에 놓기 — 맞지 않는 면이면 놓지 않고 false. 방 미션을 새로 완성하면 동료의 새 대사를 함께 들려준다 */
@@ -266,11 +383,13 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
     // 주문한 가구를 누르면 손님에게 보여 준 것으로 친다(이미 방에 있던 가구로도, 고르기를 그만두는 누름으로도 들어줄 수 있다)
     const shownId = request?.kind === 'items' ? [top, low].find(item => item && request.wants.some(want => want.id === baseItem(item))) : null
     const thanks = shownId ? serveGuest(home, { cell, id: shownId }) : ''
-    if (!next) { if (thanks) speakEnglish(thanks); return }
+    // 위층 가구를 고르거나(첫 누름) 고르기를 그만두는 누름마다 그 가구를 쓴다 — 등은 누를 때마다 켜졌다 꺼졌다(러그를 고르는 누름은 빼고)
+    const usedLine = top && (next?.layer === 'top' || (!next && chosen?.layer === 'top')) ? operateItem(cell) : ''
+    if (!next) { const text = lines(usedLine, thanks); if (text) speakEnglish(text); return }
     const id = itemAt(cell, next.layer)!
-    // 동료가 있으면 그 가구 옆으로 가서 쓰고 영어 한마디를 한다(이름 다음에 이어서 들려준다)
+    // 동료가 있으면 그 가구 옆으로 가서 쓰고 영어 한마디를 한다(이름 다음에 이어서 들려준다 — 가구를 쓴 한마디가 있으면 그것이 먼저)
     const use = visitor ? companionUse(home, room, cell, next.layer) : null
-    say(id, cell, home, lines(use?.line ?? '', thanks))
+    say(id, cell, home, lines(usedLine, usedLine ? '' : use?.line ?? '', thanks))
     const layer = next.layer
     if (use) setUsing(prev => ({ room, cell, layer, id, tick, n: (prev?.n ?? 0) + 1 }))
   }
@@ -320,29 +439,40 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
     const low = under[cell]
     const fits = held ? fitsCell(held, cell) : null
     const name = cellName(cell)
+    const useKind = id ? furnitureUse(id) : null
+    const on = !!id && isSwitchUse(useKind) && furnitureOn(home, room, id)
     const label = holding
       ? fits
         ? holdLabel(name, id, low, holding)
         : `${name} 칸 — ${eun(homeItemName(holding))} ${SURFACE_LABEL[cellSurface(cell)]}에 못 놓아요`
       : id || low
-        ? `${name} 칸 ${itemLine((id ?? low)!)}${id && low ? `, 아래에 ${itemLine(low)}` : ''} — 눌러서 고르고 듣기`
+        ? `${name} 칸 ${itemLine((id ?? low)!)}${id && low ? `, 아래에 ${itemLine(low)}` : ''} — 눌러서 고르고 듣기${useKind ? `, ${operateHint(useKind, on)}` : ''}`
         : `${name} 빈칸`
     const pick = chosen?.cell === cell ? chosen.layer : undefined
     const cheerHere = cheer?.room === room && cheer.cells.includes(cell)
+    const moving = playing?.room === room && playing.cell === cell && playing.use === useKind ? playing : null
     return <li key={cell}>
       <button type="button" className="play-home-cell" onClick={() => tapCell(cell)} data-cell={cell} disabled={!!holding && !fits}
         data-fit={fits === true || undefined} data-nofit={fits === false || undefined} data-filled={id ? true : undefined} data-rug={low ? true : undefined}
         data-over={(drag?.over === cell && fits) || undefined} data-dropped={(dropped?.cell === cell) || undefined}
-        data-selected={pick} data-cheer={cheerHere || undefined} aria-label={label}>
+        data-selected={pick} data-cheer={cheerHere || undefined} data-use={useKind ?? undefined} data-on={on || undefined}
+        data-playing={moving ? moving.n : undefined} aria-label={label}>
         {!id && <span className="play-home-slot" aria-hidden="true" />}
         {low && <span className="play-home-under" aria-hidden="true"><FurnitureArt key={dropped?.cell === cell ? dropped.n : 0} id={low} home={home} /></span>}
-        {id && <FurnitureArt key={dropped?.cell === cell ? dropped.n : 0} id={id} home={home} transform={poseTransform(cellPose(home, room, cell))} />}
+        {useKind === 'sky' && <span className="play-home-sky" data-sky={on ? 'night' : 'day'} aria-hidden="true" key={`s${on}`}><i /></span>}
+        {useKind === 'light' && on && <span className="play-home-glow" aria-hidden="true" />}
+        {id && <FurnitureArt key={`${dropped?.cell === cell ? dropped.n : 0}-${moving?.use === 'spin' ? moving.n : 0}`} id={id} home={home} transform={poseTransform(cellPose(home, room, cell))} />}
+        {useKind === 'fish' && on && <SwimFish />}
+        {moving?.use === 'keys' && <span className="play-home-notes" aria-hidden="true" key={`k${moving.n}`}>
+          {[0, 1, 2].map(index => <Music key={index} size={18} data-n={index} />)}
+        </span>}
         {drag?.over === cell && fits && <span className="play-home-ghost" data-flat={isFlat(drag.id) || undefined} aria-hidden="true"><FurnitureArt id={drag.id} home={home} /></span>}
         {word?.cell === cell && (id || low) && <b className="play-home-word" lang="en" aria-hidden="true" key={`w${word.n}`}>{word.en}</b>}
         {dropped?.cell === cell && (id || low) && <span className="play-home-puff" aria-hidden="true" key={`p${dropped.n}`} />}
-        {cheerHere && request && <span className="play-home-cheer" aria-hidden="true" key={`c${cheer!.n}`}>
+        {cheerHere && request && <span className="play-home-cheer" data-walk={cheer!.walk || undefined} aria-hidden="true" key={`c${cheer!.n}`}>
+          {/* 손님이 바닥으로 걸어 들어오면 칸에는 색종이만 — 설 칸이 없을 때만 칸 위에 손님이 폴짝 */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/kids/${request.guest.art}-3.webp`} alt="" draggable={false} /><PlayBurst pieces={8} />
+          {!cheer!.walk && <img src={`/kids/${request.guest.art}-3.webp`} alt="" draggable={false} />}<PlayBurst pieces={8} />
         </span>}
       </button>
     </li>
@@ -373,10 +503,20 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
           </button>
         })}
       </div>
+      {/* 동료 방문 말풍선 — 방 바로 위(방 밖)에 둔다. 방 안에 띄우면 벽 칸을 가린다 */}
+      {visit && companion && room === 'room' && open && <div className="play-home-visit" role="status">
+        <p className="break-keep"><b>{companion.companion.name}</b> {visit}</p>
+        <button type="button" onClick={() => setVisit(null)} aria-label="말풍선 닫기"><X size={16} aria-hidden="true" /></button>
+      </div>}
       <div className="play-home-room" data-room={room} data-locked={!open || undefined} data-holding={held ? heldSurface ?? undefined : undefined}
         data-glow={(open && doneHere.length > 0) || undefined} data-theme={theme || undefined} data-dragging={drag ? true : undefined}
-        data-wallpaper={(open && style.wall) || undefined} data-floor={(open && style.floor) || undefined}>
-        <span className="play-home-scene" aria-hidden="true"><i className="play-home-light" /></span>
+        data-wallpaper={(open && style.wall) || undefined} data-floor={(open && style.floor) || undefined}
+        data-lamp={(open && light.lamps > 0) || undefined} data-sky={(open && light.night && 'night') || undefined} data-flash={photo ? photo.n : undefined}>
+        <span className="play-home-scene" aria-hidden="true"><i className="play-home-light" /><i className="play-home-lamplight" /><i className="play-home-night" /></span>
+        {open && !roomEmpty && <button type="button" className="play-home-snap-take" onClick={snap} aria-label={`${current.name} 사진 찍기 — 지금 배치를 집 사진 앨범에 남겨요`}>
+          <Camera size={24} aria-hidden="true" />
+        </button>}
+        {photo && <span className="play-home-flash" aria-hidden="true" key={`f${photo.n}`} />}
         {!open
           ? <p className="play-home-locked break-keep"><Lock size={18} aria-hidden="true" /> {current.need}이면 열려요</p>
           : <>
@@ -391,6 +531,14 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
                   {FLOOR_CELLS.filter(cell => cellDepth(cell) === 'front').map(renderCell)}
                 </ol>
                 {pet}
+                {walker && walker.room === room && <span className="play-home-walker" aria-hidden="true" key={`walker-${walker.n}`}
+                  data-depth={walker.place.depth} data-face={walker.place.face} data-stand={walker.place.cell} data-leaving={walker.leaving || undefined}
+                  data-from={walker.place.col < FLOOR_COLS / 2 ? 'start' : 'end'} data-edge={walker.place.col === 0 ? 'start' : walker.place.col === FLOOR_COLS - 1 ? 'end' : undefined}
+                  style={{ ['--col' as string]: walker.place.col, ['--cols' as string]: FLOOR_COLS }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <span className="play-home-walker-body"><img src={`/kids/${walker.art}-3.webp`} alt="" draggable={false} /></span>
+                  {!walker.leaving && <b className="play-home-walker-say" lang="en">{walker.line}<Heart size={16} className="play-home-walker-heart" aria-hidden="true" /></b>}
+                </span>}
                 {roomEmpty && !held && inBag.length > 0 && <div className="play-home-invite" role="group" aria-label={`가방에 ${inBag.length}개 — 골라서 ${current.name}에 놓아 봐요`}>
                   <p className="break-keep">가방에 {inBag.length}개가 기다려요. 하나 골라 놓아 볼까요?</p>
                   <ul>{inBag.slice(0, 3).map(id => <li key={id}>
@@ -400,10 +548,6 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
                   </li>)}</ul>
                 </div>}
               </div>
-              {visit && companion && room === 'room' && <div className="play-home-visit" role="status">
-                <p className="break-keep"><b>{companion.companion.name}</b> {visit}</p>
-                <button type="button" onClick={() => setVisit(null)} aria-label="말풍선 닫기"><X size={16} aria-hidden="true" /></button>
-              </div>}
               {reward?.room === room && <p className="play-home-reward break-keep" role="status" key={`reward-${reward.n}`}>
                 미션 완성! {iga(petName)} {eul(mission.mission.reward)} 배웠어요 <span lang="en">{mission.mission.line}</span>
               </p>}
@@ -419,6 +563,21 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
         {colors.length > 0 && <button type="button" aria-expanded={painting} onClick={() => { setPainting(value => !value); sfx('tap') }} aria-label={`${homeItemName(chosenId)} 색칠하기`}>
           <Paintbrush size={18} aria-hidden="true" /><span className="break-keep">색칠하기</span>
         </button>}
+        {chosenUse && chosenUse !== 'keys' && (() => {
+          const on = isSwitchUse(chosenUse) && furnitureOn(home, room, chosenId)
+          const { text, Icon } = USE_BUTTON[chosenUse](on)
+          return <button type="button" className="play-home-use" data-use={chosenUse} aria-pressed={isSwitchUse(chosenUse) ? on : undefined}
+            onClick={() => { const line = operateItem(chosen.cell); if (line) speakEnglish(line) }} aria-label={`${homeItemName(chosenId)} ${text}`}>
+            <Icon size={18} aria-hidden="true" /><span className="break-keep">{text}</span>
+          </button>
+        })()}
+        {chosenUse === 'keys' && <span className="play-home-keys" role="group" aria-label={`${homeItemName(chosenId)} 건반 넷`}>
+          {PIANO_KEYS.map((note, index) => <button key={note.en} type="button" data-n={index}
+            data-hit={(playing?.use === 'keys' && playing.cell === chosen.cell && playing.key === index && playing.n) || undefined}
+            onClick={() => operateItem(chosen.cell, index)} aria-label={`건반 ${note.en}(${note.ko}) 치기`}>
+            <span lang="en">{note.en}</span><small className="break-keep">{note.ko}</small>
+          </button>)}
+        </span>}
         {chosen.layer === 'top' && <button type="button" aria-pressed={cellPose(home, room, chosen.cell).flip} onClick={() => { save(flipItem(home, room, chosen.cell)); sfx('tap') }}
           aria-label={`${homeItemName(chosenId)} 좌우로 뒤집기(무료)`}><FlipHorizontal2 size={18} aria-hidden="true" /><span className="break-keep">뒤집기</span></button>}
         <button type="button" onClick={lift}><Hand size={18} aria-hidden="true" /><span className="break-keep">들기</span></button>
@@ -440,79 +599,83 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
           {dexFresh ? '새 색을 모았어요! ' : ''}색 도감 {dex.have}/{dex.total}
         </small>
       </div>}
-      <p className="play-home-hint break-keep" role="status">
-        {holding
-          ? <>{isFlat(holding)
-              ? `${eun(homeItemName(holding))} 바닥에 깔아요. 가구가 있는 칸에도 그 아래에 깔 수 있어요`
-              : `${eun(homeItemName(holding))} ${SURFACE_LABEL[homeItemSurface(holding)]} 칸에 놓아요. 밝은 칸을 눌러요`} <button type="button" className="play-home-cancel" onClick={() => setHolding(null)}><X size={14} aria-hidden="true" /> 그만 들기</button></>
-          : inBag.length > 0
-            ? `가방에 ${inBag.length}개가 기다려요. 끌어 칸에 놓거나, 눌러 든 뒤 칸을 눌러요. 벽걸이는 벽에, 가구는 바닥에, 러그는 가구 아래에도 깔아요`
-            : `가구를 누르면 영어 이름을 듣고${visitor ? ` ${iga(petName)} 그 가구로 놀러 가요.` : '.'} 색칠하기·뒤집기·들기도 할 수 있어요. 러그가 깔린 칸은 한 번 더 누르면 러그를 골라요`}
-      </p>
-      {inBag.length > 0 && <div className="play-home-bag" data-wait={(open && !held) || undefined}>
-        <b className="break-keep"><Package size={16} aria-hidden="true" /> 가방</b>
-        <ul>{inBag.map(id => <li key={id}><button type="button" aria-pressed={holding === id} data-lifted={drag?.id === id || undefined}
-          onPointerDown={event => dragStart(event, id)} onPointerMove={dragMove} onPointerUp={event => dragEnd(event, true)} onPointerCancel={event => dragEnd(event, false)}
-          onClick={() => { if (justDragged.current) { justDragged.current = false; return } holdFromBag(id) }}
-          aria-label={`${homeItemName(id)} 들기 — ${SURFACE_LABEL[homeItemSurface(id)]}에 ${isFlat(id) ? '깔아요' : '놓아요'}`}>
-          <span className="play-home-bag-art"><FurnitureArt id={id} home={home} /></span><small className="break-keep">{homeItemName(id)}</small><SurfaceTag surface={homeItemSurface(id)} flat={isFlat(id)} />
-        </button></li>)}</ul>
-      </div>}
+      {/* 방 바로 아래 — 안내·가방·손님 주문. 가로(패드)에서는 가방 옆에 손님 주문이 붙어 놓기 전에 함께 보인다 */}
+      <div className="play-home-dock" data-guest={(request && guestStatus) ? true : undefined}>
+        <p className="play-home-hint break-keep" role="status">
+          {holding
+            ? <>{isFlat(holding)
+                ? `${eun(homeItemName(holding))} 바닥에 깔아요. 가구가 있는 칸에도 그 아래에 깔 수 있어요`
+                : `${eun(homeItemName(holding))} ${SURFACE_LABEL[homeItemSurface(holding)]} 칸에 놓아요. 밝은 칸을 눌러요`} <button type="button" className="play-home-cancel" onClick={() => setHolding(null)}><X size={14} aria-hidden="true" /> 그만 들기</button></>
+            : inBag.length > 0
+              ? `가방에 ${inBag.length}개가 기다려요. 끌어 칸에 놓거나, 눌러 든 뒤 칸을 눌러요. 벽걸이는 벽에, 가구는 바닥에, 러그는 가구 아래에도 깔아요`
+              : `가구를 누르면 영어 이름을 듣고${visitor ? ` ${iga(petName)} 그 가구로 놀러 가요.` : '.'} 등·창문·수족관은 누를 때마다 켜고 꺼요. 러그가 깔린 칸은 한 번 더 누르면 러그를 골라요`}
+        </p>
+        {photo && <p className="play-home-photo-say break-keep" role="status" key={`ps${photo.n}`}>{photo.text}</p>}
+        {inBag.length > 0 && <div className="play-home-bag" data-wait={(open && !held) || undefined}>
+          <b className="break-keep"><Package size={16} aria-hidden="true" /> 가방</b>
+          <ul>{inBag.map(id => <li key={id}><button type="button" aria-pressed={holding === id} data-lifted={drag?.id === id || undefined}
+            onPointerDown={event => dragStart(event, id)} onPointerMove={dragMove} onPointerUp={event => dragEnd(event, true)} onPointerCancel={event => dragEnd(event, false)}
+            onClick={() => { if (justDragged.current) { justDragged.current = false; return } holdFromBag(id) }}
+            aria-label={`${homeItemName(id)} 들기 — ${SURFACE_LABEL[homeItemSurface(id)]}에 ${isFlat(id) ? '깔아요' : '놓아요'}`}>
+            <span className="play-home-bag-art"><FurnitureArt id={id} home={home} /></span><small className="break-keep">{homeItemName(id)}</small><SurfaceTag surface={homeItemSurface(id)} flat={isFlat(id)} />
+          </button></li>)}</ul>
+        </div>}
+        {request && guestStatus && <div className="play-home-guest" role="group" aria-labelledby="play-home-guest-title" data-done={guestDone || undefined} data-heard={guestHeard > 0 || undefined}>
+          <span className="play-home-guest-art" aria-hidden="true" key={`g-${requestKey}-${guestJoy?.key === requestKey ? guestJoy.n : 0}`}
+            data-joy={(guestJoy?.key === requestKey) || undefined}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/kids/${request.guest.art}-3.webp`} alt="" draggable={false} />
+          </span>
+          <div className="play-home-guest-body">
+            <b id="play-home-guest-title" className="break-keep">
+              손님 {request.guest.name}의 주문{request.returning > 0 ? ` — 또 왔어요(스티커 ${request.returning}장)` : ''}
+            </b>
+            <small className="play-home-guest-level break-keep">{request.spot ? '어디에 놓을지 듣는 자리 주문' : `${VISITOR_LEVEL_LABEL[request.level]} 주문`} · 기억한 낱말이 늘면 주문이 길어져요</small>
+            {guestText && <p className="play-home-guest-line" lang="en">{request.line}</p>}
+            <p className="play-home-guest-say break-keep" role="status">
+              {guestDone
+                ? <>{request.ko} — 들어줬어요! 손님 스티커를 받았어요</>
+                : guestHeard === 0
+                  ? request.spot
+                    ? <>손님이 영어로 가구 자리를 말해요. 듣고 {current.name}의 그 자리에 놓아 주세요</>
+                    : <>손님이 영어로 주문해요. 듣고 맞는 가구를 {current.name}에 놓아 주세요</>
+                  : request.spot
+                    ? guestStatus.done
+                      ? <>벌써 그 자리에 있어요! 들어서 그 자리에 다시 놓아 손님에게 보여 주세요</>
+                      : <>들은 자리에 가구를 놓아 주세요 — 끌거나, 눌러 든 뒤 칸을 눌러요</>
+                    : guestStatus.done
+                      ? <>주문한 가구가 다 있어요! 그 가구를 눌러 손님에게 보여 주세요</>
+                      : <>들은 가구를 {current.name}에 놓아 주세요{request.wants.some(want => want.color) ? '. 들은 색으로 칠해야 하는 것도 있어요' : ''}</>}
+            </p>
+            {(guestHeard > 0 || guestDone) && <ul className="play-home-guest-wants" data-spot={request.spot ? true : undefined}
+              aria-label={request.spot ? `자리 주문 — ${guestDone || guestStatus.done ? '말한 자리에 있어요' : '아직 그 자리가 아니에요'}` : `주문 ${request.wants.length}가지 중 ${guestStatus.have.filter(Boolean).length}가지가 방에 있어요`}>
+              {request.wants.map((want, index) => {
+                const have = guestDone || guestStatus.have[index]
+                return <li key={want.id} data-have={have || undefined}>
+                  {have ? <Check size={16} aria-hidden="true" /> : <b aria-hidden="true">{index + 1}</b>}
+                  {want.color && <Paintbrush size={14} aria-hidden="true" />}
+                  {guestText && <span lang="en">{request.spot ? `${want.en} ${request.spot.en}` : want.en}</span>}
+                  <span className="sr-only">{request.spot ? `자리 주문 — ${have ? '말한 자리에 있어요' : '아직 그 자리가 아니에요'}` : `주문 ${index + 1}${want.color ? '(색 포함)' : ''} — ${have ? '방에 있어요' : '아직 없어요'}`}</span>
+                </li>
+              })}
+            </ul>}
+            <div className="play-home-guest-actions">
+              <button type="button" onClick={hearGuest} aria-label={`손님 ${request.guest.name}의 영어 주문 ${guestHeard > 0 ? '다시 듣기' : '듣기'}`}>
+                <Volume2 size={18} aria-hidden="true" /><span className="break-keep">{guestHeard > 0 ? '다시 듣기' : '주문 듣기'}</span>
+              </button>
+              {guestHeard >= 2 && !guestText && <button type="button" onClick={() => { setReveal(requestKey); sfx('tap') }} aria-label="손님 주문을 영어 글자로 보기">
+                <Eye size={18} aria-hidden="true" /><span className="break-keep">글자 보기</span>
+              </button>}
+            </div>
+          </div>
+          {guestJoy?.key === requestKey && <p className="play-home-guest-joy break-keep" key={`j-${guestJoy.n}`}>
+            손님 스티커 +1 · 아늑함 +1 <span lang="en">{request.thanks}</span>
+            <span className="play-home-guest-burst" aria-hidden="true"><PlayBurst pieces={10} /></span>
+          </p>}
+        </div>}
+      </div>
     </div>
     <div className="play-home-side">
-      {request && guestStatus && <div className="play-home-guest" role="group" aria-labelledby="play-home-guest-title" data-done={guestDone || undefined} data-heard={guestHeard > 0 || undefined}>
-        <span className="play-home-guest-art" aria-hidden="true" key={`g-${requestKey}-${guestJoy?.key === requestKey ? guestJoy.n : 0}`}
-          data-joy={(guestJoy?.key === requestKey) || undefined}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/kids/${request.guest.art}-3.webp`} alt="" draggable={false} />
-        </span>
-        <div className="play-home-guest-body">
-          <b id="play-home-guest-title" className="break-keep">
-            손님 {request.guest.name}의 주문{request.returning > 0 ? ` — 또 왔어요(스티커 ${request.returning}장)` : ''}
-          </b>
-          <small className="play-home-guest-level break-keep">{request.spot ? '어디에 놓을지 듣는 자리 주문' : `${VISITOR_LEVEL_LABEL[request.level]} 주문`} · 기억한 낱말이 늘면 주문이 길어져요</small>
-          {guestText && <p className="play-home-guest-line" lang="en">{request.line}</p>}
-          <p className="play-home-guest-say break-keep" role="status">
-            {guestDone
-              ? <>{request.ko} — 들어줬어요! 손님 스티커를 받았어요</>
-              : guestHeard === 0
-                ? request.spot
-                  ? <>손님이 영어로 가구 자리를 말해요. 듣고 {current.name}의 그 자리에 놓아 주세요</>
-                  : <>손님이 영어로 주문해요. 듣고 맞는 가구를 {current.name}에 놓아 주세요</>
-                : request.spot
-                  ? guestStatus.done
-                    ? <>벌써 그 자리에 있어요! 들어서 그 자리에 다시 놓아 손님에게 보여 주세요</>
-                    : <>들은 자리에 가구를 놓아 주세요 — 끌거나, 눌러 든 뒤 칸을 눌러요</>
-                  : guestStatus.done
-                    ? <>주문한 가구가 다 있어요! 그 가구를 눌러 손님에게 보여 주세요</>
-                    : <>들은 가구를 {current.name}에 놓아 주세요{request.wants.some(want => want.color) ? '. 들은 색으로 칠해야 하는 것도 있어요' : ''}</>}
-          </p>
-          {(guestHeard > 0 || guestDone) && <ul className="play-home-guest-wants" data-spot={request.spot ? true : undefined}
-            aria-label={request.spot ? `자리 주문 — ${guestDone || guestStatus.done ? '말한 자리에 있어요' : '아직 그 자리가 아니에요'}` : `주문 ${request.wants.length}가지 중 ${guestStatus.have.filter(Boolean).length}가지가 방에 있어요`}>
-            {request.wants.map((want, index) => {
-              const have = guestDone || guestStatus.have[index]
-              return <li key={want.id} data-have={have || undefined}>
-                {have ? <Check size={16} aria-hidden="true" /> : <b aria-hidden="true">{index + 1}</b>}
-                {want.color && <Paintbrush size={14} aria-hidden="true" />}
-                {guestText && <span lang="en">{request.spot ? `${want.en} ${request.spot.en}` : want.en}</span>}
-                <span className="sr-only">{request.spot ? `자리 주문 — ${have ? '말한 자리에 있어요' : '아직 그 자리가 아니에요'}` : `주문 ${index + 1}${want.color ? '(색 포함)' : ''} — ${have ? '방에 있어요' : '아직 없어요'}`}</span>
-              </li>
-            })}
-          </ul>}
-          <div className="play-home-guest-actions">
-            <button type="button" onClick={hearGuest} aria-label={`손님 ${request.guest.name}의 영어 주문 ${guestHeard > 0 ? '다시 듣기' : '듣기'}`}>
-              <Volume2 size={18} aria-hidden="true" /><span className="break-keep">{guestHeard > 0 ? '다시 듣기' : '주문 듣기'}</span>
-            </button>
-            {guestHeard >= 2 && !guestText && <button type="button" onClick={() => { setReveal(requestKey); sfx('tap') }} aria-label="손님 주문을 영어 글자로 보기">
-              <Eye size={18} aria-hidden="true" /><span className="break-keep">글자 보기</span>
-            </button>}
-          </div>
-        </div>
-        {guestJoy?.key === requestKey && <p className="play-home-guest-joy break-keep" key={`j-${guestJoy.n}`}>
-          손님 스티커 +1 · 아늑함 +1 <span lang="en">{request.thanks}</span>
-          <span className="play-home-guest-burst" aria-hidden="true"><PlayBurst pieces={10} /></span>
-        </p>}
-      </div>}
       {open && <div className="play-home-mission" data-earned={mission.earned || undefined}>
         <b className="break-keep">{current.name} 미션</b>
         <ul aria-label={`${current.name} 미션 — 영어 낱말 가구 셋을 이 방에 놓아요`}>
@@ -567,6 +730,12 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
           })}
         </ul>}
       </div>
+      {photos.length > 0 && <div className="play-home-photos">
+        <b className="break-keep"><Camera size={16} aria-hidden="true" /> 집 사진 {photos.length}/{HOME_ALBUM_MAX}</b>
+        <ul aria-label={`찍은 집 사진 — 최근 ${HOME_ALBUM_MAX}장까지, 보호자 화면에서도 볼 수 있어요`}>
+          {photos.map(shot => <li key={shot.id}><PlayHomeSnapshot shot={shot} /></li>)}
+        </ul>
+      </div>}
       {album.length > 0 && <div className="play-home-album">
         <b className="break-keep">손님 스티커 {stickers}장</b>
         <ul aria-label="손님마다 받은 스티커와 좋아하는 색 — 다음 주문에 이어져요">
@@ -580,7 +749,7 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
         </ul>
       </div>}
       {forSale.length > 0 && <div className="play-home-shop">
-        <b className="break-keep">가구 상점 <span className="play-shop-price"><CoinMark size={16} />{balance}</span></b>
+        <b className="break-keep">가구 상점{!hubWallet && <> <span className="play-shop-price" data-wallet-chip=""><CoinMark size={16} />{balance}</span></>}</b>
         <ul>{forSale.map(item => <li key={item.id} data-tier={item.tier}>
           <button type="button" disabled={balance < item.price} onClick={() => buy(item.id)} aria-label={`${item.name}(${item.en}, ${SURFACE_LABEL[item.surface]}) ${balance >= item.price ? `금화 ${item.price}개로 사기` : `— 금화 ${item.price - balance}개 더 모으면 살 수 있어요`}`}>
             <span className="play-home-shop-art"><FurnitureArt id={item.id} /></span>

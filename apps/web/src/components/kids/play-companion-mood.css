@@ -54,3 +54,47 @@
   .play-mood-sleep b { animation-duration: 4s; }
 }
 @keyframes play-mood-sway-low { 0%, 100% { rotate: -1deg; } 50% { rotate: 1deg; } }
+
+/* 문질러 쓰다듬기(data-stroke = head|body · data-stroke-level 1 눈 감기 · 2 하트 · 3 뒹굴기).
+   끌어서 문지를 수 있게 동료 위에서는 화면 끌기(스크롤)를 하지 않는다 — 무대 옆 빈 곳으로는 그대로 스크롤된다.
+   머리·몸은 버튼째(눈 감은 곡선·하트·말풍선이 함께) translate·rotate 개별 속성으로 기울고, 뒹굴기만 원화(img)를 굴린다. */
+.play-companion-pet { touch-action: none; -webkit-user-select: none; user-select: none; }
+.play-companion-pet[data-stroke='head'] { --mood-anim: play-stroke-lean 0.9s ease-in-out infinite; }
+.play-companion-pet[data-stroke='body'] { --mood-anim: play-stroke-wiggle 0.5s ease-in-out infinite; }
+.play-companion-pet[data-stroke-level='3'] { --mood-anim: none; }
+.play-companion-pet.play-dragon-pet[data-stroke][data-stroke-level='3'] > img { animation: play-stroke-roll 1s ease-in-out infinite; transform-origin: 50% 60%; }
+.play-stroke-eyes { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.play-stroke-eyes i { position: absolute; top: 30%; width: 14%; height: 6%; border-bottom: 3px solid rgba(40, 30, 60, 0.75); border-radius: 0 0 50% 50%; background: color-mix(in srgb, var(--cp-color) 35%, transparent); animation: play-stroke-blink 0.25s ease-out both; }
+.play-stroke-eyes i:first-child { left: 34%; }
+.play-stroke-eyes i:nth-child(2) { right: 34%; }
+.play-companion-pet[data-stroke-level='3'] .play-stroke-eyes { display: none; }
+.play-stroke-say { background: #ffe2ef; }
+@keyframes play-stroke-lean { 0%, 100% { rotate: 0deg; translate: 0 0; } 50% { rotate: -7deg; translate: -2px -3px; } }
+@keyframes play-stroke-wiggle { 0%, 100% { rotate: 0deg; translate: 0 0; } 25% { rotate: -3deg; translate: -4px 0; } 75% { rotate: 3deg; translate: 4px 0; } }
+@keyframes play-stroke-roll { 0% { transform: none; } 45% { transform: translateX(-8%) rotate(-180deg); } 100% { transform: rotate(-360deg); } }
+@keyframes play-stroke-blink { from { opacity: 0; } to { opacity: 1; } }
+
+/* 혼자 사는 동료(data-idle = toy|trick|talk): 가진 장난감을 꺼내 톡톡 · 배운 재주 혼자 연습(재주 동작 그대로) · 혼잣말 말풍선 */
+.play-idle-toy { position: absolute; left: -4%; bottom: 2%; z-index: 3; width: 30%; aspect-ratio: 1; pointer-events: none; animation: play-idle-toy-in 0.3s ease-out both, play-idle-toy-bounce 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) 0.3s 4 alternate; }
+.play-idle-toy .play-care-art { width: 100%; height: 100%; object-fit: contain; }
+.play-companion-pet.play-dragon-pet[data-idle='toy'][data-mood] > img { animation: play-idle-hop 0.55s ease-in-out 0.3s 4 alternate; transform-origin: 50% 100%; }
+.play-companion-pet.play-dragon-pet[data-idle='trick'][data-idle-act='sit'] > img { animation: play-act-sit 1.4s ease-in-out; transform-origin: 50% 100%; }
+.play-companion-pet.play-dragon-pet[data-idle='trick'][data-idle-act='spin'] > img { animation: play-act-spin 1.4s ease-in-out; }
+.play-companion-pet.play-dragon-pet[data-idle='trick'][data-idle-act='jump'] > img { animation: play-act-jump 1.4s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.play-companion-pet.play-dragon-pet[data-idle='trick'][data-idle-act='fly'] > img { animation: play-act-fly 1.4s ease-in-out; }
+.play-companion-pet.play-dragon-pet[data-idle='trick'][data-idle-act='bow'] > img { animation: play-act-bow 1.4s ease-in-out; transform-origin: 50% 100%; }
+.play-companion-pet.play-dragon-pet[data-idle='trick'][data-idle-act='wave'] > img { animation: play-act-wave 1.4s ease-in-out; transform-origin: 50% 100%; }
+.play-companion-pet.play-dragon-pet[data-idle='trick'][data-idle-act='dance'] > img { animation: play-act-dance 1.4s ease-in-out; transform-origin: 50% 100%; }
+.play-idle-say { background: #f1edff; }
+.play-idle-say[data-idle='talk'] { font-style: italic; }
+@keyframes play-idle-toy-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes play-idle-toy-bounce { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-30%) rotate(18deg); } }
+@keyframes play-idle-hop { from { transform: none; } to { transform: translateY(-5%) rotate(-3deg); } }
+
+/* 움직임 줄이기: 기울기·굴리기·튀기는 빼고 페이드만 남긴다 */
+@media (prefers-reduced-motion: reduce) {
+  .play-companion-pet[data-stroke] { --mood-anim: none; }
+  .play-companion-pet.play-dragon-pet[data-stroke][data-stroke-level='3'] > img,
+  .play-companion-pet.play-dragon-pet[data-idle][data-mood] > img { animation: play-stroke-blink 0.6s ease-out; }
+  .play-idle-toy { animation: play-idle-toy-in 0.4s ease-out both; }
+}

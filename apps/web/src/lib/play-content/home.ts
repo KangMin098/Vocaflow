@@ -285,6 +285,10 @@ export interface HomeState {
   layout?: typeof HOME_LAYOUT
   /** 동료가 마지막으로 놀러 온 날 번호 */
   visitDay?: number
+  /** 방마다 켜 둔 가구(원래 가구·꾸미기 id → 켬). 끈 것도 false 로 적어 두어 두 기기를 합칠 때 칸마다 맞춘다. 옛 저장값에는 없다 */
+  switches?: Partial<Record<RoomId, Partial<Record<string, boolean>>>>
+  /** 집 사진 — 찍은 순서대로 최근 HOME_ALBUM_MAX 장(배치 데이터만, 이미지 파일 아님) */
+  album?: HomeSnapshot[]
 }
 
 export const EMPTY_HOME: HomeState = { owned: [], placed: {}, layout: HOME_LAYOUT }
@@ -678,6 +682,8 @@ export function cleanHome(saved: unknown): HomeState {
   }
   const missions = [...new Set(list(raw.missions).filter((id): id is RoomId => typeof id === 'string' && ROOM_IDS.has(id)))]
   const visitDay = typeof raw.visitDay === 'number' && Number.isFinite(raw.visitDay) ? raw.visitDay : undefined
+  const switches = cleanSwitches(raw.switches)
+  const album = cleanAlbum(raw.album)
   return {
     owned, placed, layout: HOME_LAYOUT,
     ...(Object.keys(under).length > 0 ? { under } : {}),
@@ -689,6 +695,8 @@ export function cleanHome(saved: unknown): HomeState {
     ...(missions.length > 0 ? { missions } : {}),
     ...(priceAdjust !== 0 ? { priceAdjust } : {}),
     ...(visitDay !== undefined ? { visitDay } : {}),
+    ...(Object.keys(switches).length > 0 ? { switches } : {}),
+    ...(album.length > 0 ? { album } : {}),
   }
 }
 
@@ -763,11 +771,12 @@ function standPenalty(cells: readonly (HomeItemId | null)[], cell: number): numb
   return !near ? 0 : depth === 'front' ? 0.5 : 0.3
 }
 /** x(0~1)·깊이에 가장 가까운 빈 바닥 칸 — 다른 줄이면 멀게, 가구를 가리거나 가려지는 칸은 더 멀게 친다. 같으면 앞 번호 */
-function nearestFree(home: HomeState, room: RoomId, x: number, depth: FloorDepth): number | null {
+function nearestFree(home: HomeState, room: RoomId, x: number, depth: FloorDepth, avoid: number | null = null): number | null {
   const cells = roomCells(home, room)
   let best: number | null = null
   let bestScore = Infinity
   for (const cell of freeFloorCells(home, room)) {
+    if (cell === avoid) continue
     const score = Math.abs(cellX(cell) - x) + (cellDepth(cell) === depth ? 0 : 0.2) + standPenalty(cells, cell)
     if (score < bestScore - 1e-9) { best = cell; bestScore = score }
   }
@@ -810,6 +819,78 @@ export function petRest(home: HomeState, room: RoomId, seed: number): PetPlace |
 export function petCenter(home: HomeState, room: RoomId): PetPlace | null {
   const cell = nearestFree(home, room, 0.5, 'front')
   return cell === null ? null : petPlace(cell, cellX(cell) > 0.5 ? 'left' : 'right')
+}
+
+/** 손님이 걸어 들어와 설 자리 — 들어준 가구 칸들(near) 가운데에서 가장 가까운 빈 바닥 칸(동료가 선 칸 avoid 는 뺀다).
+ *  가구를 가리지 않는 빈 칸만 쓰고(freeFloorCells), 그 가구 쪽을 바라본다. 설 칸이 없으면 null */
+export function guestSpot(home: HomeState, room: RoomId, near: readonly number[], avoid: number | null = null): PetPlace | null {
+  const targets = near.filter(cell => Number.isInteger(cell) && cell >= 0 && cell < CELLS)
+  if (targets.length === 0) return null
+  const x = targets.reduce((sum, cell) => sum + cellX(cell), 0) / targets.length
+  const cell = nearestFree(home, room, x, cellDepth(targets[0]) ?? 'back', avoid)
+  return cell === null ? null : petPlace(cell, cellX(cell) - x > 1e-9 ? 'left' : 'right')
+}
+
+// ── 가구 쓰기 — 켜기·끄기, 낮·밤 하늘, 물고기, 건반, 지구본 ─────────────────────
+// 놓인 가구를 누르면 그 가구를 쓴다(금화·성장 없음). 등·창문·수족관은 상태가 방마다 남고(switches — hub-sync 로 기기 사이를 맞춘다),
+// 피아노·지구본은 누를 때만 움직인다. 쓸 때마다 짧은 영어 한마디(furnitureLine)를 들려준다.
+
+/** light: 등(켜면 방 불빛이 따뜻해진다) · sky: 창문(낮 하늘 ↔ 밤하늘, 밤이면 방이 어두워진다) · fish: 수족관(켜면 물고기가 헤엄) · keys: 피아노 건반 4음 · spin: 지구본 돌기 */
+export type FurnitureUse = 'light' | 'sky' | 'fish' | 'keys' | 'spin'
+export type SwitchUse = 'light' | 'sky' | 'fish'
+const FURNITURE_USE: Readonly<Record<string, FurnitureUse>> = {
+  'star-lamp-tall': 'light', 'star-lamp': 'light', 'moon-lantern': 'light',
+  'moon-window': 'sky', 'aquarium': 'fish', 'mini-piano': 'keys', 'word-globe': 'spin',
+}
+/** 그 가구의 쓰기(옛 색 가구는 원래 가구로) — 없으면 null */
+export function furnitureUse(id: HomeItemId): FurnitureUse | null {
+  return FURNITURE_USE[baseItem(id)] ?? null
+}
+/** 상태가 남는 쓰기인지(등·창문·수족관) */
+export function isSwitchUse(use: FurnitureUse | null): use is SwitchUse {
+  return use === 'light' || use === 'sky' || use === 'fish'
+}
+/** 켰는지 — 등은 켬, 창문은 밤하늘, 수족관은 헤엄. 저장값이 없으면 꺼짐(창문은 낮) */
+export function furnitureOn(home: HomeState, room: RoomId, id: HomeItemId): boolean {
+  return home.switches?.[room]?.[baseItem(id)] === true
+}
+/** 칸 위층 가구 켜기/끄기 — 켜 두는 가구가 아니거나 빈칸이면 그대로. 끈 것도 false 로 적는다(두 기기를 합칠 때 칸마다 맞추려고) */
+export function toggleFurniture(home: HomeState, room: RoomId, cell: number): HomeState {
+  const id = roomCells(home, room)[cell]
+  if (!id || !isSwitchUse(furnitureUse(id))) return home
+  const current = home.switches?.[room] ?? {}
+  return { ...home, switches: { ...home.switches, [room]: { ...current, [baseItem(id)]: !furnitureOn(home, room, id) } } }
+}
+/** 방 불빛 — 지금 그 방에 놓인 것만 센다: 켠 등 수 · 밤하늘 창문이 있는지 · 헤엄치는 수족관이 있는지 */
+export interface RoomLight { lamps: number; night: boolean; fish: boolean }
+export function roomLight(home: HomeState, room: RoomId): RoomLight {
+  const top = roomCells(home, room).filter((id): id is HomeItemId => !!id)
+  const count = (use: SwitchUse) => top.filter(id => furnitureUse(id) === use && furnitureOn(home, room, id)).length
+  return { lamps: count('light'), night: count('sky') > 0, fish: count('fish') > 0 }
+}
+/** 쓸 때 들려주는 영어 한마디(on: 쓴 뒤 상태) */
+export function furnitureLine(use: FurnitureUse, on: boolean): string {
+  if (use === 'light') return on ? 'Lights on!' : 'Lights off!'
+  if (use === 'sky') return on ? 'Good night, moon!' : 'Good morning, sun!'
+  if (use === 'fish') return on ? 'Swim, fish, swim!' : 'Sleep tight, fish!'
+  if (use === 'keys') return "Let's play music!"
+  return 'Round and round!'
+}
+/** 피아노 건반 4음 — 도·레·미·솔(Hz) */
+export const PIANO_KEYS: readonly { en: string; ko: string; f: number }[] = [
+  { en: 'C', ko: '도', f: 523.25 }, { en: 'D', ko: '레', f: 587.33 }, { en: 'E', ko: '미', f: 659.26 }, { en: 'G', ko: '솔', f: 783.99 },
+]
+/** 저장값 정리 — 아는 방·켜 두는 가구·참/거짓만 */
+function cleanSwitches(saved: unknown): NonNullable<HomeState['switches']> {
+  const raw = record(saved)
+  const out: NonNullable<HomeState['switches']> = {}
+  for (const room of ROOMS) {
+    const value = record(raw[room.id])
+    const next: Partial<Record<string, boolean>> = {}
+    for (const [id, on] of Object.entries(value)) if (typeof on === 'boolean' && isSwitchUse(FURNITURE_USE[id] ?? null)) next[id] = on
+    if (Object.keys(next).length > 0) out[room.id] = next
+  }
+  return out
 }
 
 // ── 영어 손님 주문 ─────────────────────────────────────────────
@@ -1109,4 +1190,132 @@ export function visitorAlbum(log: readonly unknown[]): VisitorAlbumItem[] {
   const order: CompanionId[] = []
   for (const sticker of stickers) if (!order.includes(sticker.guest)) order.push(sticker.guest)
   return order.map(id => ({ guest: GUEST_BY_ID.get(id)!, count: stickers.filter(sticker => sticker.guest === id).length, favorite: favoriteOf(id, stickers) }))
+}
+
+// ── 집 사진(집 자랑) ─────────────────────────────────────────────
+// 「사진 찍기」는 지금 방 배치(칸·가구·칠한 색·뒤집기·벽지·바닥재·켠 가구)를 데이터로 남긴다 — 이미지 파일을 만들지 않고
+// 작은 방으로 다시 그린다(snapshotHome). 최근 HOME_ALBUM_MAX 장, 보호자 화면에서도 같은 기록을 읽는다. 다른 아이와 비교·공유하지 않는다.
+
+export const HOME_ALBUM_MAX = 6
+/** 사진 속 한 칸: [칸, 아이템, 칠한 색('' 이면 처음 색), 표지(1 좌우 뒤집기 · 2 아래층 러그·매트)] */
+export type SnapItem = [number, HomeItemId, PaintId | '', number]
+export interface HomeSnapshot {
+  /** 같은 사진을 두 번 세지 않는 표지 — 날 번호·방·배치로 정한다(두 기기에서 합쳐 와도 한 장) */
+  id: string
+  /** 찍은 날 번호(정렬용) */
+  day: number
+  /** 찍을 때까지 논 날 수(「논 날 n일째」) */
+  played: number
+  room: RoomId
+  wall?: WallpaperId
+  floor?: FloorId
+  theme?: FurnitureSet['id']
+  items: SnapItem[]
+  /** 켜 둔 가구(등·밤하늘 창문·헤엄치는 수족관) */
+  on?: string[]
+}
+
+const SNAP_ID = /^-?\d{1,9}:[a-z]{1,20}:[0-9a-z]{1,13}$/
+
+/** 지금 방의 사진 — 빈 방이면 null */
+export function snapshotOf(home: HomeState, room: RoomId, day: number, played = 0): HomeSnapshot | null {
+  const top = roomCells(home, room)
+  const low = roomUnder(home, room)
+  const items: SnapItem[] = []
+  top.forEach((id, cell) => { if (id) items.push([cell, id, homeItemPaint(id, home) ?? '', cellPose(home, room, cell).flip ? 1 : 0]) })
+  low.forEach((id, cell) => { if (id) items.push([cell, id, homeItemPaint(id, home) ?? '', 2]) })
+  if (items.length === 0) return null
+  const style = roomStyle(home, room)
+  const theme = roomTheme(home, room)
+  const on = [...new Set(top.filter((id): id is HomeItemId => !!id && isSwitchUse(furnitureUse(id)) && furnitureOn(home, room, id)).map(id => baseItem(id) as string))]
+  const at = vday(day)
+  const id = `${at}:${room}:${vseed(JSON.stringify([style.wall ?? '', style.floor ?? '', theme ?? '', items, on])).toString(36)}`
+  return {
+    id, day: at, played: Number.isFinite(played) ? Math.max(0, Math.floor(played)) : 0, room,
+    ...(style.wall ? { wall: style.wall } : {}), ...(style.floor ? { floor: style.floor } : {}), ...(theme ? { theme } : {}),
+    items, ...(on.length > 0 ? { on } : {}),
+  }
+}
+
+/** 사진 찍기 — 빈 방이거나 이미 찍은 모습(같은 날·같은 배치)이면 그대로. 최근 HOME_ALBUM_MAX 장만 남긴다 */
+export function takeSnapshot(home: HomeState, room: RoomId, day: number, played = 0): HomeState {
+  const shot = snapshotOf(home, room, day, played)
+  if (!shot || (home.album ?? []).some(item => item.id === shot.id)) return home
+  return { ...home, album: cleanAlbum([...(home.album ?? []), shot]) }
+}
+
+/** 앨범 — 최근 사진부터 */
+export function homeAlbum(home: HomeState): HomeSnapshot[] {
+  return [...(home.album ?? [])].reverse()
+}
+
+/** 사진을 다시 그릴 집 상태(그 방 한 칸짜리) — 방 그리기 함수(roomCells·cellPose·homeItemHue·furnitureOn)를 그대로 쓴다 */
+export function snapshotHome(shot: HomeSnapshot): HomeState {
+  const top: (HomeItemId | null)[] = Array.from({ length: CELLS }, () => null)
+  const low: (HomeItemId | null)[] = Array.from({ length: CELLS }, () => null)
+  const pose: (CellPose | null)[] = Array.from({ length: CELLS }, () => null)
+  const paint: Partial<Record<FurnitureId, PaintChoice>> = {}
+  const owned: FurnitureId[] = []
+  for (const [cell, id, color, flags] of shot.items) {
+    if (flags & 2) low[cell] = id
+    else { top[cell] = id; if (flags & 1) pose[cell] = { flip: true } }
+    if (isFurniture(id)) { owned.push(id); if (color) paint[id] = color }
+  }
+  const style: RoomStyle = { ...(shot.wall ? { wall: shot.wall } : {}), ...(shot.floor ? { floor: shot.floor } : {}) }
+  return {
+    owned, layout: HOME_LAYOUT, placed: { [shot.room]: top },
+    ...(low.some(Boolean) ? { under: { [shot.room]: low } } : {}),
+    ...(pose.some(Boolean) ? { pose: { [shot.room]: pose } } : {}),
+    ...(Object.keys(paint).length > 0 ? { paint } : {}),
+    ...(style.wall || style.floor ? { style: { [shot.room]: style } } : {}),
+    ...(shot.on?.length ? { switches: { [shot.room]: Object.fromEntries(shot.on.map(id => [id, true])) } } : {}),
+  }
+}
+
+/** 사진 한 장 정리 — 모양이 어긋난 칸은 빼고, 남은 칸이 없으면 null */
+function cleanSnapshot(saved: unknown): HomeSnapshot | null {
+  const raw = record(saved)
+  if (typeof raw.id !== 'string' || !SNAP_ID.test(raw.id) || typeof raw.room !== 'string' || !ROOM_IDS.has(raw.room)) return null
+  if (typeof raw.day !== 'number' || !Number.isFinite(raw.day)) return null
+  const room = raw.room as RoomId
+  const taken = new Set<string>()
+  const items: SnapItem[] = []
+  for (const entry of list(raw.items)) {
+    if (!Array.isArray(entry) || entry.length !== 4) continue
+    const [cell, id, color, flags] = entry as unknown[]
+    if (typeof cell !== 'number' || !Number.isInteger(cell) || typeof id !== 'string' || typeof flags !== 'number' || !Number.isInteger(flags) || flags < 0 || flags > 3) continue
+    if (!(isFurniture(id) || isHomeDecor(id)) || !fitsCell(id, cell)) continue
+    const under = (flags & 2) === 2
+    if (under !== isFlat(id) || (under && (flags & 1))) continue
+    const slot = `${cell}:${under ? 'u' : 't'}`
+    if (taken.has(slot) || taken.has(id)) continue
+    const paint: PaintId | '' = typeof color === 'string' && PAINT_BY_ID.has(color) && isFurniture(id) ? color as PaintId : ''
+    taken.add(slot); taken.add(id)
+    items.push([cell, id, paint, flags])
+  }
+  if (items.length === 0) return null
+  const wall = typeof raw.wall === 'string' && isPaper(raw.wall) && paperOf(raw.wall).kind === 'wall' ? raw.wall as WallpaperId : undefined
+  const floor = typeof raw.floor === 'string' && isPaper(raw.floor) && paperOf(raw.floor).kind === 'floor' ? raw.floor as FloorId : undefined
+  const theme = FURNITURE_SETS.find(set => set.id === raw.theme)?.id
+  const on = [...new Set(list(raw.on).filter((id): id is string => typeof id === 'string' && isSwitchUse(FURNITURE_USE[id] ?? null)))]
+  const played = typeof raw.played === 'number' && Number.isFinite(raw.played) ? Math.max(0, Math.floor(raw.played)) : 0
+  return {
+    id: raw.id, day: Math.floor(raw.day), played, room,
+    ...(wall ? { wall } : {}), ...(floor ? { floor } : {}), ...(theme ? { theme } : {}),
+    items, ...(on.length > 0 ? { on } : {}),
+  }
+}
+
+/** 앨범 저장값 정리 — 모양이 맞는 사진만, 같은 표지는 한 장(hub-sync 로 두 기기 사진이 겹쳐 와도), 찍은 날 순서, 최근 HOME_ALBUM_MAX 장. 여러 번 해도 같다 */
+export function cleanAlbum(saved: unknown): HomeSnapshot[] {
+  const seen = new Set<string>()
+  const out: HomeSnapshot[] = []
+  for (const entry of list(saved)) {
+    const shot = cleanSnapshot(entry)
+    if (!shot || seen.has(shot.id)) continue
+    seen.add(shot.id)
+    out.push(shot)
+  }
+  // 같은 날 사진은 찍은(저장된) 순서 그대로 — 정렬은 안정적이다
+  return out.sort((a, b) => a.day - b.day).slice(-HOME_ALBUM_MAX)
 }

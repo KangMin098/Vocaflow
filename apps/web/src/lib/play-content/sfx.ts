@@ -204,6 +204,28 @@ export function sfxVoice(name: SfxName, stage: number): void {
   play(voiceNotes(name, stage))
 }
 
+/**
+ * 원하는 높이의 한 음(악기 건반 등): 삼각파로 짧게 울리고 0.55초에 걸쳐 잦아든다.
+ * 효과음을 끈 기기·소리를 낼 수 없는 기기는 조용히 넘어간다. 시각은 소리 장치의 시계(currentTime)만 쓴다 — delay 는 그 시계 기준 초.
+ * 다른 효과음과 같은 소리 장치를 쓰지만 효과음 출력 체인(압축·메아리)은 거치지 않는다(기존 효과음 소리를 바꾸지 않는다).
+ */
+export function sfxTone(f: number, delay = 0): void {
+  if (!sfxEnabled() || !(f > 0)) return
+  const ctx = audio()
+  if (!ctx) return
+  try {
+    const start = ctx.currentTime + Math.max(0, delay)
+    const osc = ctx.createOscillator(), gain = ctx.createGain()
+    osc.type = 'triangle'
+    osc.frequency.setValueAtTime(f, start)
+    gain.gain.setValueAtTime(0.0001, start)
+    gain.gain.exponentialRampToValueAtTime(0.09, start + 0.012)
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55)
+    osc.connect(gain).connect(ctx.destination)
+    osc.start(start); osc.stop(start + 0.6)
+  } catch { /* 소리 실패는 놀이를 막지 않는다 */ }
+}
+
 function play(notes: readonly Note[]): void {
   if (!sfxEnabled()) return
   const ctx = audio()

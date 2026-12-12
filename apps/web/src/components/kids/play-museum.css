@@ -1,7 +1,7 @@
 /* apps/web/src/components/kids/play-museum.css */
 .play-museum { display: grid; gap: 12px; padding: 16px; border-radius: 20px; background: #f7efe1; color: #3b2a1a; }
 .play-museum h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.1rem; }
-.play-museum-counter { margin-left: auto; font-style: normal; font-weight: 700; color: #8a5a1f; }
+.play-museum-counter { margin-left: auto; font-style: normal; font-size: .85rem; font-weight: 700; color: #8a5a1f; }
 .play-museum-meter { height: 10px; border-radius: 999px; background: #e6d6bc; overflow: hidden; }
 .play-museum-meter span { display: block; height: 100%; background: linear-gradient(90deg, #d9a441, #f1c96a); transition: width var(--dur-slow, 400ms) var(--ease, ease); }
 /* 전시실 칩: 한 줄 가로 띠(감기지 않는다). 넘치면 옆으로 밀어 본다 */
@@ -303,4 +303,127 @@ button.play-museum-case-art:focus-visible { outline: 3px solid #1f6feb; outline-
   .play-museum-find-cue { animation-name: play-museum-owl-glow; }
   .play-museum-find-tokens button:hover:not(:disabled) { transform: none; }
   .play-museum-find-tokens button[data-state="right"] { animation-name: play-museum-glow; }
+}
+/* 가까운 목표(맨 위): 먼 수(기증 n/전체)보다 크게 — 지금 전시실 또는 완성에 가장 가까운 전시실 */
+.play-museum-goal { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 12px 16px; border-radius: 16px; background: linear-gradient(135deg, #fff3c9, #ffe2a8); box-shadow: inset 0 0 0 2px #e9c56b, 0 4px 0 #d8b66a; }
+.play-museum-goal-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: #8a5a1f; color: #ffe7a6; animation: play-museum-goal-glow 2.4s ease-in-out infinite; }
+.play-museum-goal-line { display: grid; flex: 1 1 200px; min-width: 0; margin: 0; }
+.play-museum-goal-line small { font-size: .85rem; font-weight: 700; color: #8a5a1f; }
+.play-museum-goal-line strong { font-size: 1.5rem; line-height: 1.25; color: #3b2a1a; }
+.play-museum-goal-bar { flex: 1 1 140px; height: 14px; border-radius: 999px; background: #f1dcae; overflow: hidden; box-shadow: inset 0 0 0 2px #e0c27e; }
+.play-museum-goal-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #d9a441, #f1c96a); transition: width var(--dur-slow, 400ms) var(--ease, ease); }
+.play-museum-goal button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; min-width: 44px; padding: 0 16px; border: 2px solid #c99a3a; border-radius: 14px; background: #fffaf1; color: #3b2a1a; font-weight: 800; cursor: pointer; }
+.play-museum-goal button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+@keyframes play-museum-goal-glow { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 197, 107, .7) } 50% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(233, 197, 107, 0) } }
+@keyframes play-museum-goal-fade { 0%, 100% { opacity: 1 } 50% { opacity: .75 } }
+@media (orientation: landscape) and (min-width: 1000px) {
+  .play-museum-goal-line strong { font-size: 1.7rem; }
+}
+/* 직접 기증: 카드를 집어 빈 받침대로 끌어 놓는다(카드 → 받침대 차례 누르기 · 키보드도 같다) */
+.play-museum-ritual-box { display: grid; gap: 12px; }
+.play-museum-ritual-box:empty { display: none; }
+.play-museum-ritual-gift[data-held] > button { box-shadow: 0 0 0 4px #ffe7a6, 0 10px 18px rgba(0, 0, 0, .35); transform: translateY(-6px) rotate(-3deg); }
+.play-museum-ritual-gift > button { touch-action: none; cursor: grab; }
+.play-museum-ritual-gift[data-drag] { position: relative; z-index: 5; translate: var(--dx, 0) var(--dy, 0); animation: none; }
+.play-museum-ritual-gift[data-drag] > button { cursor: grabbing; transition: none; }
+.play-museum-ritual-stands { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.play-museum-ritual-stand { position: relative; display: grid; justify-items: center; min-width: 132px; }
+.play-museum-ritual-slot { display: grid; justify-items: center; min-width: 44px; min-height: 44px; padding: 4px; border: 0; border-radius: 16px; background: none; color: #f4e6cf; font: inherit; cursor: pointer; }
+.play-museum-ritual-slot:focus-visible { outline: 3px solid #8fc1ff; outline-offset: 2px; }
+.play-museum-ritual-slot small { margin-top: 8px; font-weight: 700; }
+.play-museum-ritual-hole { display: block; width: 112px; height: 112px; border: 4px dashed rgba(255, 231, 166, .55); border-radius: 50% 50% 16px 16px; background: rgba(255, 255, 255, .06); transition: background var(--dur-fast, 150ms) var(--ease, ease), border-color var(--dur-fast, 150ms) var(--ease, ease); }
+.play-museum-ritual-stand[data-ready] .play-museum-ritual-hole { border-color: #ffe7a6; animation: play-museum-ready 1.2s ease-in-out infinite; }
+.play-museum-ritual-stand[data-over] .play-museum-ritual-hole { border-style: solid; border-color: #ffe7a6; background: rgba(255, 231, 166, .32); }
+.play-museum-ritual-placed { position: relative; display: grid; justify-items: center; }
+.play-museum-ritual-placed .play-museum-ritual-art { position: relative; }
+.play-museum-ritual-beam { position: absolute; z-index: 0; top: -34px; left: 50%; width: 170px; height: 190px; translate: -50% 0; background: linear-gradient(rgba(255, 240, 190, .75), rgba(255, 240, 190, 0)); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); opacity: .55; pointer-events: none; }
+.play-museum-ritual-placed > :not(.play-museum-ritual-beam) { position: relative; z-index: 1; }
+.play-museum-glass { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(120deg, rgba(255, 255, 255, .55) 0 16%, rgba(255, 255, 255, .1) 16% 38%, rgba(255, 255, 255, .32) 38% 44%, rgba(255, 255, 255, .06) 44%); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .75); pointer-events: none; }
+.play-museum-ritual-stand[data-landed] .play-museum-glass { animation: play-museum-glass 700ms cubic-bezier(.3, 1.3, .5, 1) both; }
+.play-museum-ritual-stand[data-landed] .play-museum-ritual-beam { animation: play-museum-beam 1.4s var(--ease, ease) both; }
+.play-museum-ritual-stand[data-landed] .play-museum-ritual-art { animation: play-museum-settle 600ms var(--ease, ease) both; }
+.play-museum-ritual-guide { position: relative; margin: 0; padding: 8px 14px; border-radius: 12px; background: rgba(255, 250, 241, .14); color: #ffe7a6; font-weight: 800; text-align: center; }
+.play-museum-ritual[data-done] .play-museum-ritual-guide { background: #fffaf1; color: #2e7d5a; }
+@keyframes play-museum-ready { 0%, 100% { transform: scale(1); opacity: .8 } 50% { transform: scale(1.05); opacity: 1 } }
+@keyframes play-museum-ready-fade { 0%, 100% { opacity: .65 } 50% { opacity: 1 } }
+@keyframes play-museum-glass { from { transform: translateY(-115%); opacity: .4 } to { transform: none; opacity: 1 } }
+@keyframes play-museum-beam { 0% { opacity: 0 } 35% { opacity: 1 } 100% { opacity: .55 } }
+@keyframes play-museum-settle { 0% { transform: translateY(-14px) scale(1.08) } 60% { transform: translateY(3px) scale(.97) } 100% { transform: none } }
+/* 아직 받침대에 놓지 않은 기증 카드(진열 확정 전) */
+.play-museum-case[data-pending] .play-museum-case-art { border-style: dashed; border-color: #ffe7a6; background: rgba(255, 255, 255, .12); cursor: pointer; animation: play-museum-wait 1.8s ease-in-out infinite; }
+.play-museum-case[data-pending] .play-museum-case-art > * { opacity: .55; }
+.play-museum-case[data-pending] .play-museum-label { display: grid; }
+.play-museum-case[data-pending] .play-museum-label .play-museum-ko { color: #ffe7a6; }
+.play-museum-await { display: inline-flex; align-items: center; justify-self: start; gap: 8px; min-height: 48px; min-width: 44px; padding: 0 18px; border: 2px solid #c99a3a; border-radius: 14px; background: linear-gradient(#f6dc8f, #e2b552); color: #3b2a1a; font-weight: 800; cursor: pointer; animation: play-museum-wait 1.8s ease-in-out infinite; }
+.play-museum-await:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+@keyframes play-museum-wait { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+/* 걷는 관람: 좌우로 끌면 앞·뒤 전시실, 옮길 때 문을 지나간다 */
+.play-museum-hall { touch-action: pan-y; }
+.play-museum-cases { transition: translate 220ms var(--ease, ease); }
+.play-museum-hall[data-pull] .play-museum-cases { translate: calc(var(--pull, 0px) * .4) 0; transition: none; }
+.play-museum-pull { position: absolute; z-index: 3; top: 44%; display: inline-flex; align-items: center; gap: 4px; padding: 10px 16px; border: 3px solid #c99a3a; border-radius: 22px 22px 8px 8px; background: #fffaf1; color: #2a1e16; font-weight: 800; box-shadow: 0 4px 0 rgba(0, 0, 0, .3); pointer-events: none; animation: play-museum-fade 200ms var(--ease, ease) both; }
+.play-museum-pull[data-dir="next"] { right: 10px; }
+.play-museum-pull[data-dir="prev"] { left: 10px; }
+.play-museum-door { position: absolute; inset: 0; z-index: 4; display: flex; pointer-events: none; animation: play-museum-door-out 900ms var(--ease, ease) forwards; }
+.play-museum-door i { flex: 1; background: linear-gradient(#6b4a2a, #3b2a1a); box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .25), inset 0 0 0 10px rgba(201, 154, 58, .35); }
+.play-museum-door i:first-child { border-radius: 0 6px 6px 0; animation: play-museum-door-l 800ms var(--ease, ease) forwards; }
+.play-museum-door i:last-child { border-radius: 6px 0 0 6px; animation: play-museum-door-r 800ms var(--ease, ease) forwards; }
+.play-museum-hall[data-walk="next"] .play-museum-cases { animation: play-museum-walk-next 650ms var(--ease, ease) both; }
+.play-museum-hall[data-walk="prev"] .play-museum-cases { animation: play-museum-walk-prev 650ms var(--ease, ease) both; }
+@keyframes play-museum-door-l { from { transform: none } to { transform: translateX(-102%) } }
+@keyframes play-museum-door-r { from { transform: none } to { transform: translateX(102%) } }
+@keyframes play-museum-door-out { 0%, 75% { opacity: 1 } 100% { opacity: 0; visibility: hidden } }
+@keyframes play-museum-door-fade { 0% { opacity: .9 } 100% { opacity: 0; visibility: hidden } }
+@keyframes play-museum-walk-next { from { opacity: 0; transform: translateX(70px) scale(.96) } to { opacity: 1; transform: none } }
+@keyframes play-museum-walk-prev { from { opacity: 0; transform: translateX(-70px) scale(.96) } to { opacity: 1; transform: none } }
+/* 동료와 관람: 바닥에 선 동료가 진열품 낱말 몸짓을 따라 한다 */
+.play-museum-buddy { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 10px; margin-top: 10px; }
+.play-museum-buddy-body { display: block; flex: none; width: 96px; height: 96px; filter: drop-shadow(0 8px 0 rgba(0, 0, 0, .25)); }
+.play-museum-buddy-body img { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 100%; animation: play-museum-buddy-breathe 3s ease-in-out infinite; }
+.play-museum-buddy-say { position: relative; display: grid; gap: 2px; max-width: 420px; margin: 0 0 34px; padding: 8px 12px; border-radius: 14px; background: #fffaf1; color: #2a1e16; box-shadow: inset 0 0 0 2px #e9c56b; animation: play-museum-plaque 400ms var(--ease, ease) both; }
+.play-museum-buddy-say::before { content: ''; position: absolute; left: -9px; bottom: 14px; border: 9px solid transparent; border-left: 0; border-right-color: #e9c56b; }
+.play-museum-buddy-say b { font-size: 1.15rem; line-height: 1.3; }
+.play-museum-buddy-say small { font-size: .9rem; font-weight: 700; color: #5e3d14; }
+.play-museum-buddy[data-act="sit"] img { animation: play-museum-act-sit 1.4s ease-in-out; }
+.play-museum-buddy[data-act="jump"] img { animation: play-museum-act-jump 1.4s cubic-bezier(.3, 1.3, .5, 1); }
+.play-museum-buddy[data-act="fly"] img { animation: play-museum-act-fly 1.4s ease-in-out; }
+.play-museum-buddy[data-act="bow"] img { animation: play-museum-act-bow 1.4s ease-in-out; }
+.play-museum-buddy[data-act="wave"] img { animation: play-museum-act-wave 1.4s ease-in-out; }
+.play-museum-buddy[data-act="spin"] img { animation: play-museum-act-spin 1.4s ease-in-out; }
+.play-museum-buddy[data-act="dance"] img { animation: play-museum-act-dance 1.4s ease-in-out; }
+.play-museum-buddy[data-act="look"] img { animation: play-museum-act-look 1.4s ease-in-out; }
+@keyframes play-museum-buddy-breathe { 0%, 100% { transform: scale(1, 1) } 50% { transform: scale(1.03, .97) } }
+@keyframes play-museum-act-sit { 0%, 100% { transform: none } 30%, 70% { transform: translateY(12px) scale(1.06, .86) } }
+@keyframes play-museum-act-jump { 0%, 100% { transform: none } 20% { transform: scale(1.08, .9) } 45% { transform: translateY(-42px) } 70% { transform: translateY(0) scale(1.06, .92) } }
+@keyframes play-museum-act-fly { 0%, 100% { transform: none } 30% { transform: translateY(-46px) rotate(-6deg) } 60% { transform: translateY(-38px) rotate(6deg) } }
+@keyframes play-museum-act-bow { 0%, 100% { transform: none } 35%, 65% { transform: rotate(18deg) translateY(6px) } }
+@keyframes play-museum-act-wave { 0%, 100% { transform: none } 20%, 60% { transform: rotate(-10deg) } 40%, 80% { transform: rotate(10deg) } }
+@keyframes play-museum-act-spin { 0% { transform: none } 100% { transform: rotate(360deg) } }
+@keyframes play-museum-act-dance { 0%, 100% { transform: none } 25% { transform: translateX(-10px) rotate(-8deg) } 50% { transform: translateY(-14px) } 75% { transform: translateX(10px) rotate(8deg) } }
+@keyframes play-museum-act-look { 0%, 100% { transform: none } 40%, 70% { transform: rotate(-12deg) translateY(-4px) } }
+@keyframes play-museum-act-fade { 0%, 100% { opacity: 1 } 45% { opacity: .55 } }
+/* 칸은 찼지만 기증 카드가 기다리는 전시실: 완성 대신 「카드를 놓으면 완성」 — 받침대로 가는 단추가 살짝 손짓한다 */
+.play-museum-curator[data-state="awaiting"] { flex-wrap: wrap; background: rgba(0, 0, 0, .5); color: #fffaf1; box-shadow: inset 0 0 0 2px rgba(255, 231, 166, .6); }
+.play-museum-curator[data-state="awaiting"] p { flex: 1 1 220px; margin: 0; font-weight: 600; line-height: 1.5; }
+.play-museum-curator[data-state="awaiting"] b { margin-right: 6px; color: #ffe7a6; }
+.play-museum-curator[data-state="awaiting"] .play-museum-curator-actions button,
+.play-museum-goal[data-kind="donate"] button { animation: play-museum-wait 1.8s ease-in-out infinite; }
+.play-museum-goal[data-kind="donate"] button { border-color: #c99a3a; background: linear-gradient(#f6dc8f, #e2b552); }
+/* 낮추기: 이동·회전·스케일을 빼고 페이드만 남긴다 */
+@media (prefers-reduced-motion: reduce) {
+  .play-museum-curator[data-state="awaiting"] .play-museum-curator-actions button,
+  .play-museum-goal[data-kind="donate"] button { animation-name: play-museum-goal-fade; }
+  .play-museum-goal-icon { animation-name: play-museum-goal-fade; }
+  .play-museum-goal-bar span { transition: none; }
+  .play-museum-ritual-gift[data-held] > button { transform: none; }
+  .play-museum-ritual-stand[data-ready] .play-museum-ritual-hole { animation-name: play-museum-ready-fade; }
+  .play-museum-ritual-stand[data-landed] .play-museum-glass { animation-name: play-museum-fade; }
+  .play-museum-ritual-stand[data-landed] .play-museum-ritual-art { animation-name: play-museum-fade; }
+  .play-museum-case[data-pending] .play-museum-case-art, .play-museum-await { animation-name: play-museum-goal-fade; }
+  .play-museum-cases, .play-museum-hall[data-pull] .play-museum-cases { translate: none; transition: none; }
+  .play-museum-door { animation-name: play-museum-door-fade; }
+  .play-museum-door i:first-child, .play-museum-door i:last-child { animation: none; }
+  .play-museum-hall[data-walk] .play-museum-cases { animation-name: play-museum-fade; }
+  .play-museum-buddy-body img { animation-name: play-museum-goal-fade; }
+  .play-museum-buddy[data-act] img { animation: play-museum-act-fade 1.4s ease-in-out; }
 }

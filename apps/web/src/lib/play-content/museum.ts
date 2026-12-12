@@ -207,20 +207,32 @@ export const hallSeenId = (hallId: string, size?: number) =>
   size === undefined || LEGACY_SIZE[hallId] === size ? `hall:${hallId}` : `hall:${hallId}:${size}`
 
 /**
- * 「전시실 완성」을 주장해도 되는가: 낱말 방식에서 모든 칸이 실제 낱말로 찼을 때만.
- * 수 방식은 칸이 다 켜져도 어떤 낱말인지 모르므로 완성 패·명판·의식을 보이지 않는다(낱말 이름 없이 완성을 주장하지 않는다).
+ * 전시실에서 아직 받침대에 놓지 않은 기증 카드 수. waiting: 기증 의식을 기다리는 낱말(새로 기억했지만 아이가 아직
+ * 받침대에 놓지 않은 낱말 — 「나중에 놓기」로 닫은 카드 포함). 그 칸은 기억으로는 찼지만 진열(기증)은 확정 전이다.
  */
-export const hallClaimable = (museum: Pick<Museum, 'mode'>, hall: Pick<MuseumHall, 'complete'>) => museum.mode === 'words' && hall.complete
-
-/** 완성됐지만 아직 완성 의식을 보지 않은 전시실(수 방식은 없다 — hallClaimable) */
-export function newlyCompleted(museum: Museum, seen: readonly string[]): MuseumHallId[] {
-  const had = new Set(seen)
-  return museum.halls.filter(hall => hallClaimable(museum, hall) && !had.has(hallSeenId(hall.id, hall.slots.length))).map(hall => hall.id)
+export function hallAwaiting(hall: Pick<MuseumHall, 'slots'>, waiting: readonly string[]): number {
+  if (!waiting.length) return 0
+  const set = new Set(waiting)
+  return hall.slots.filter(slot => slot.filled && !!slot.word && set.has(slot.word)).length
 }
 
-/** 완성한 전시실 수 / 전체(수 방식은 완성을 세지 않는다) */
-export function completedHalls(museum: Museum): { done: number; total: number } {
-  return { done: museum.halls.filter(hall => hallClaimable(museum, hall)).length, total: museum.halls.length }
+/**
+ * 「전시실 완성」을 주장해도 되는가: 낱말 방식에서 모든 칸이 실제 낱말로 찼고, 기다리는 기증 카드(waiting)가 그 전시실에 없을 때만.
+ * 기증되지 않은 칸이 남았는데 완성을 축하하면 거짓 진행 표시다 — 카드를 모두 놓은 뒤에 완성 패·명판·의식을 연다.
+ * 수 방식은 칸이 다 켜져도 어떤 낱말인지 모르므로 완성 패·명판·의식을 보이지 않는다(낱말 이름 없이 완성을 주장하지 않는다).
+ */
+export const hallClaimable = (museum: Pick<Museum, 'mode'>, hall: Pick<MuseumHall, 'complete'> & Partial<Pick<MuseumHall, 'slots'>>, waiting: readonly string[] = []) =>
+  museum.mode === 'words' && hall.complete && (!hall.slots || hallAwaiting({ slots: hall.slots }, waiting) === 0)
+
+/** 완성됐지만 아직 완성 의식을 보지 않은 전시실(수 방식은 없다 · 기다리는 기증 카드가 있는 전시실은 아직 아니다 — hallClaimable) */
+export function newlyCompleted(museum: Museum, seen: readonly string[], waiting: readonly string[] = []): MuseumHallId[] {
+  const had = new Set(seen)
+  return museum.halls.filter(hall => hallClaimable(museum, hall, waiting) && !had.has(hallSeenId(hall.id, hall.slots.length))).map(hall => hall.id)
+}
+
+/** 완성한 전시실 수 / 전체(수 방식은 완성을 세지 않는다 · 기다리는 기증 카드가 있는 전시실은 세지 않는다) */
+export function completedHalls(museum: Museum, waiting: readonly string[] = []): { done: number; total: number } {
+  return { done: museum.halls.filter(hall => hallClaimable(museum, hall, waiting)).length, total: museum.halls.length }
 }
 
 /** 열린 전시실: 첫 전시실, 한 칸이라도 채운 전시실, 또는 기증 수가 문턱에 닿은 전시실 */
@@ -607,4 +619,86 @@ export function museumQuiz(hallId: MuseumHallId, word: string, meaning: (word: s
   const choices = [...others]
   choices.splice(slot, 0, answer)
   return { word, answer, choices }
+}
+
+// ── 가까운 목표 · 걷는 관람 · 직접 기증(화면이 쓰는 결정적 판정) ─────────────────────────
+
+/**
+ * 머리줄 「가까운 목표」: 열린 전시실 중 완성까지 남은 일(빈 칸 + 기다리는 기증 카드)이 가장 적은 전시실(같으면 지금 전시실 → 전시실 차례).
+ * 빈 칸은 없고 기증 카드만 기다리면 donate(카드를 놓으면 완성), 빈 칸이 있으면 fill(left = 빈 칸 수).
+ * 열린 전시실이 모두 완성이면 다음 잠긴 전시실의 문 열기까지 낱말 수. 둘 다 없으면 null(없는 목표를 지어내지 않는다).
+ * current: 그 목표가 지금 보고 있는 전시실인지(아니면 화면이 「가 보기」를 단다). waiting: hallAwaiting 과 같다.
+ */
+export type MuseumGoal =
+  | { kind: 'fill'; hall: MuseumHall; left: number; current: boolean }
+  | { kind: 'donate'; hall: MuseumHall; cards: number; current: boolean }
+  | { kind: 'locked'; hall: MuseumHall; need: number; current: false }
+
+export function museumGoal(museum: Museum, currentId: MuseumHallId, waiting: readonly string[] = []): MuseumGoal | null {
+  const left = (hall: MuseumHall) => hall.complete ? 0 : hall.slots.length - hall.filled
+  const rest = (hall: MuseumHall) => left(hall) + hallAwaiting(hall, waiting)
+  const pending = openHalls(museum).filter(hall => rest(hall) > 0)
+  if (pending.length) {
+    const best = pending.reduce((a, b) => rest(b) < rest(a) || (rest(b) === rest(a) && b.id === currentId && a.id !== currentId) ? b : a)
+    const current = best.id === currentId
+    return left(best) === 0
+      ? { kind: 'donate', hall: best, cards: hallAwaiting(best, waiting), current }
+      : { kind: 'fill', hall: best, left: left(best), current }
+  }
+  const preview = museumPreview(museum)
+  return preview?.kind === 'locked' ? { kind: 'locked', hall: preview.hall, need: preview.need, current: false } : null
+}
+
+/**
+ * 가까운 목표 한 줄. 수 방식은 어떤 낱말인지 모르므로 「완성」을 말하지 않고 빈 받침대 수로만 알린다(hallClaimable 과 같은 원칙).
+ */
+export function goalLine(goal: MuseumGoal, counted: boolean): string {
+  if (goal.kind === 'locked') return `${goal.hall.name} 문 열기까지 낱말 ${goal.need}개`
+  if (goal.kind === 'donate') return `기증 카드 ${goal.cards}장을 놓으면 ${goal.hall.name} 완성!`
+  return counted ? `${goal.hall.name} 빈 받침대 ${goal.left}칸` : `${goal.hall.name} 완성까지 ${goal.left}칸`
+}
+
+/** 걷는 관람 끌기 문턱(px): 이보다 짧게 끌면 제자리로 돌아온다 */
+export const SWIPE_MIN = 56
+
+/**
+ * 전시실 좌우 끌기 판정: 가로로 SWIPE_MIN 이상, 세로보다 1.5배 넘게 끌었을 때만 이동한다(세로 스크롤과 헷갈리지 않게).
+ * 왼쪽으로 끌면 다음 전시실(1), 오른쪽으로 끌면 앞 전시실(-1), 아니면 0.
+ */
+export function swipeStep(dx: number, dy: number, min = SWIPE_MIN): 1 | -1 | 0 {
+  if (!Number.isFinite(dx) || !Number.isFinite(dy)) return 0
+  if (Math.abs(dx) < min || Math.abs(dx) <= Math.abs(dy) * 1.5) return 0
+  return dx < 0 ? 1 : -1
+}
+
+/** 전시실을 옮길 때 걷는 방향: 열린 전시실 차례에서 뒤로 가면 next, 앞으로 가면 prev, 같거나 모르면 null */
+export function walkDirection(open: readonly Pick<MuseumHall, 'id'>[], from: MuseumHallId, to: MuseumHallId): 'next' | 'prev' | null {
+  const a = open.findIndex(hall => hall.id === from)
+  const b = open.findIndex(hall => hall.id === to)
+  if (a < 0 || b < 0 || a === b) return null
+  return b > a ? 'next' : 'prev'
+}
+
+export interface DropRect { left: number; top: number; right: number; bottom: number }
+
+/**
+ * 끌어 놓기 판정: 손가락(포인터) 자리가 든 받침대 차례. pad 만큼 둘레를 넓혀 잡는다(아이 손가락).
+ * 크기가 0인 상자(아직 그려지지 않은 받침대)와 비어 있지 않은 받침대(rect null)는 건너뛴다. 없으면 null.
+ */
+export function dropTarget(x: number, y: number, rects: readonly (DropRect | null)[], pad = 12): number | null {
+  for (const [index, rect] of rects.entries()) {
+    if (!rect || (rect.right - rect.left <= 0 && rect.bottom - rect.top <= 0)) continue
+    if (x >= rect.left - pad && x <= rect.right + pad && y >= rect.top - pad && y <= rect.bottom + pad) return index
+  }
+  return null
+}
+
+/**
+ * 직접 기증: 아이가 받침대에 놓은 낱말(placed)을 더해 이번에 기증 기록에 쓸 낱말. 보이는 카드(앞 3개)를 모두 놓으면
+ * 「외 n개」 낱말도 관장 부엉이가 함께 놓아 준다(그때 묶음 전체). 아직 남았으면 방금 놓은 낱말만.
+ */
+export function donationPlaced(gifts: readonly string[], placed: readonly string[], word: string): { placed: string[]; record: string[]; done: boolean } {
+  const next = [...new Set([...placed, word])].filter(item => gifts.includes(item))
+  const done = donationBatch(gifts).shown.every(item => next.includes(item))
+  return done ? { placed: [...gifts], record: [...gifts], done } : { placed: next, record: gifts.includes(word) ? [word] : [], done }
 }

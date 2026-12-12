@@ -356,3 +356,32 @@
   .play-recall-pet[data-act] img { animation: play-act-fade 1.4s ease-in-out; }
   .play-recall-record { animation: play-toy-fade-a 0.3s ease-out; }
 }
+
+/* 돌봄 독(동료 탭 첫 화면): 무대 바로 아래 큰 단추 넷 — 간식 · 장난감 · 재주 · 부탁. 누른 칸 하나만 바로 아래에 열린다.
+   패드 가로(1180×820)·세로(820×1180) 모두 한 줄 4칸(높이 92px), 좁은 휴대폰(≤420px)만 2칸씩. 단추 그림은 천천히 들썩인다. */
+.play-care-dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
+.play-care-dock-btn { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; min-height: 92px; padding: 8px 6px; border: 0; border-radius: 18px; background: #fff; color: #2b2118; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14); transition: transform var(--dur-fast, 0.15s) ease, box-shadow var(--dur-fast, 0.15s) ease, background-color var(--dur-fast, 0.15s) ease; }
+.play-care-dock-btn b { font-size: 18px; line-height: 1.2; color: #2b2118; }
+.play-care-dock-btn small { font-size: 13px; font-weight: 700; line-height: 1.2; color: #5c4a36; }
+.play-care-dock-art { display: grid; place-items: center; width: 44px; height: 44px; color: #c2417a; animation: play-dock-bob 2.4s ease-in-out infinite; }
+.play-care-dock-art .play-care-art { width: 100%; height: 100%; object-fit: contain; }
+.play-care-dock-btn[data-dock='toy'] .play-care-dock-art { animation-delay: 0.3s; }
+.play-care-dock-btn[data-dock='trick'] .play-care-dock-art { color: #7a4fd6; animation-delay: 0.6s; }
+.play-care-dock-btn[data-dock='wish'] .play-care-dock-art { color: #d9822b; animation-delay: 0.9s; }
+.play-care-dock-btn[data-open] { background: #ffe58a; box-shadow: inset 0 0 0 3px #f2b23e, 0 2px 0 rgba(0, 0, 0, 0.14); transform: translateY(2px); }
+.play-care-dock-btn[data-open] .play-care-dock-art { animation: play-dock-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.play-care-dock-btn[data-done] small { color: #1d6b48; }
+.play-care-dock-btn:disabled { opacity: 0.55; cursor: default; }
+.kids-root .play-care-dock-btn:focus-visible { outline: 3px solid #1f6feb; outline-offset: 3px; }
+.play-care-pane { animation: play-dock-pane 0.3s ease-out; }
+.play-care-pane[hidden] { display: none; }
+.play-care-pane > .play-toy-shelf { margin-top: 10px; }
+@keyframes play-dock-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes play-dock-pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes play-dock-pane { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 420px) { .play-care-dock { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) {
+  .play-care-dock-btn, .play-care-dock-btn[data-open] { transform: none; }
+  .play-care-dock-art, .play-care-dock-btn[data-open] .play-care-dock-art { animation: play-toy-fade-a 0.4s ease-out; }
+  .play-care-pane { animation: play-toy-fade-a 0.3s ease-out; }
+}

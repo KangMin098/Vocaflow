@@ -6,6 +6,7 @@ import {
   BALL_HOME, chaserX, clampPoint, COMMAND_WORDS, commandsFor, FAVOURITE_PHRASE, FETCH_STEPS, freshTrick, heardCommand, inZone, isHeard, isSnack, isToy, landingFor, LISTEN_MIN_TRICKS, listenTarget, nextPower, nextStar, nextTrick,
   matchesOrder, ORDER_PRAISE, PET_HOME, rolledOut, rollStep, rollTo, SNACK_PHRASES, snackPhrase, spokenWords, STAR_POINTS, starHit, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_ORDERS, TOY_SESSION_MS, toyOrder, toySessionMs, TRICKS, tricksFor, TUB,
   WORD_ACTIONS, wordAct, YARN_END, YARN_NEAR, YARN_START, yarnGoal, yarnSpin, type ToyId,
+  HEAD_LINE, IDLE_ACT_MS, IDLE_MAX_MS, IDLE_MIN_MS, IDLE_TALK, idleAct, idleDelay, KEY_STROKE_STEP, keyStrokeReaction, STROKE_MIN, STROKE_PHRASES, STROKE_STEPS, strokeDistance, strokeReaction, type Point,
 } from '../pet-play'
 import { PLAY_WORDS } from '../words'
 
@@ -293,5 +294,90 @@ describe('낱말 몸짓(기억 놀이 반응)', () => {
     expect(wordAct('bird', 'dragon')).toMatchObject({ action: 'fly', phrase: { en: 'Bird! Fly high!' } })
     expect(wordAct('bird', 'sera')).toMatchObject({ action: 'jump', phrase: { en: 'Bird! Jump high!' } })
     expect(wordAct('bird')!.action).toBe('fly')
+  })
+})
+
+describe('문질러 쓰다듬기 — strokeReaction(path)', () => {
+  /** y 높이에서 x 를 0.2 ↔ 0.8 로 n 번 오가는 문지르기(한 번 = 0.6) */
+  const rub = (y: number, moves: number): Point[] => Array.from({ length: moves + 1 }, (_, index) => ({ x: index % 2 === 0 ? 0.2 : 0.8, y }))
+  it('거의 안 움직이면 탭(지금처럼 한 번 반응) — 단계 0', () => {
+    expect(strokeReaction([{ x: 0.5, y: 0.3 }])).toMatchObject({ kind: 'tap', level: 0, part: 'head' })
+    expect(strokeReaction([{ x: 0.5, y: 0.7 }, { x: 0.55, y: 0.72 }])).toMatchObject({ kind: 'tap', level: 0, part: 'body' })
+    expect(strokeReaction([])).toMatchObject({ kind: 'tap', level: 0, distance: 0 })
+  })
+  it('끈 거리(포인터 이동 거리)가 문턱을 넘으면 쓰다듬기로 인식한다', () => {
+    expect(STROKE_MIN).toBe(STROKE_STEPS[0])
+    expect(strokeReaction([{ x: 0.3, y: 0.6 }, { x: 0.3 + STROKE_MIN - 0.01, y: 0.6 }]).kind).toBe('tap')
+    expect(strokeReaction([{ x: 0.3, y: 0.6 }, { x: 0.3 + STROKE_MIN, y: 0.6 }])).toMatchObject({ kind: 'stroke', level: 1 })
+  })
+  it('머리(위쪽)와 몸(아래쪽)은 다른 부위로 반응하고, 부위마다 다른 영어 한 마디', () => {
+    expect(strokeReaction(rub(HEAD_LINE - 0.2, 1)).part).toBe('head')
+    expect(strokeReaction(rub(HEAD_LINE + 0.2, 1)).part).toBe('body')
+    for (const level of [1, 2, 3] as const) expect(STROKE_PHRASES.head[level].en).not.toBe(STROKE_PHRASES.body[level].en)
+  })
+  it('계속 문지르면 단계가 오른다: 눈 감기(1) → 하트(2) → 뒹굴기(3)', () => {
+    expect(strokeReaction(rub(0.2, 1))).toMatchObject({ kind: 'stroke', level: 1 })
+    expect(strokeReaction(rub(0.2, 2))).toMatchObject({ level: 2 })
+    expect(strokeReaction(rub(0.2, 3))).toMatchObject({ level: 3 })
+    expect(strokeReaction(rub(0.2, 30))).toMatchObject({ level: 3 })
+    expect(strokeReaction(rub(0.8, 40))).toMatchObject({ part: 'body', level: 3 })
+  })
+  it('칸 밖으로 나간 점은 칸 끝으로 잘라 재고, 깨진 점은 버린다(무작위 없음)', () => {
+    expect(strokeDistance([{ x: 0, y: 0.5 }, { x: 5, y: 0.5 }])).toBeCloseTo(1)
+    expect(strokeDistance([{ x: 0.2, y: 0.5 }, { x: Number.NaN, y: 0.5 }, { x: 0.6, y: 0.5 }])).toBeCloseTo(0.4)
+    expect(strokeReaction(rub(0.3, 3))).toEqual(strokeReaction(rub(0.3, 3)))
+  })
+  it('키보드는 Enter 반복: 첫 번은 탭, 그 뒤로 누를수록 눈 감기 → 하트 → 뒹굴기', () => {
+    expect(keyStrokeReaction(1)).toMatchObject({ kind: 'tap', level: 0 })
+    expect(keyStrokeReaction(2)).toMatchObject({ kind: 'stroke', level: 1, part: 'head' })
+    expect(keyStrokeReaction(3)).toMatchObject({ level: 2 })
+    expect(keyStrokeReaction(Math.ceil(STROKE_STEPS[2] / KEY_STROKE_STEP) + 1)).toMatchObject({ level: 3 })
+    expect(keyStrokeReaction(0).kind).toBe('tap')
+    expect(keyStrokeReaction(Number.NaN).kind).toBe('tap')
+  })
+})
+
+describe('혼자 사는 동료 — idleAct(turn, owned, tricks)', () => {
+  const tricks = commandsFor('dragon', 30)
+  it('조용히 기다리는 시간은 8 · 10 · 12초를 차례로(8~12초 안)', () => {
+    expect([0, 1, 2, 3].map(idleDelay)).toEqual([8_000, 10_000, 12_000, 8_000])
+    for (let turn = 0; turn < 30; turn++) {
+      expect(idleDelay(turn)).toBeGreaterThanOrEqual(IDLE_MIN_MS)
+      expect(idleDelay(turn)).toBeLessThanOrEqual(IDLE_MAX_MS)
+    }
+    expect(idleDelay(-3)).toBe(IDLE_MIN_MS)
+    expect(IDLE_ACT_MS).toBeLessThan(IDLE_MIN_MS)
+  })
+  it('장난감 놀기 → 재주 연습 → 영어 혼잣말을 차례로, 같은 종류 안에서는 다음 것으로', () => {
+    const owned = ['ball', 'duck'] as const
+    expect(idleAct(0, owned, tricks)).toEqual({ kind: 'toy', toy: 'ball', phrase: TOY_GAMES.ball.cheer })
+    expect(idleAct(1, owned, tricks)).toMatchObject({ kind: 'trick', action: 'sit', phrase: { en: 'Sit!' } })
+    expect(idleAct(2, owned, tricks)).toEqual({ kind: 'talk', phrase: IDLE_TALK[0] })
+    expect(idleAct(3, owned, tricks)).toMatchObject({ kind: 'toy', toy: 'duck' })
+    expect(idleAct(4, owned, tricks)).toMatchObject({ kind: 'trick', action: 'spin' })
+    expect(idleAct(5, owned, tricks)).toEqual({ kind: 'talk', phrase: IDLE_TALK[1] })
+    expect(idleAct(7, owned, tricks)).toMatchObject({ kind: 'trick', action: 'fly', phrase: { en: 'Fly high!' } })
+  })
+  it('가진 장난감만 꺼내고(간식은 장난감이 아니다), 없으면 그 차례는 재주로 넘어간다', () => {
+    expect(idleAct(0, ['cookie', 'milk'], tricks)).toMatchObject({ kind: 'trick', action: 'sit' })
+    expect(idleAct(0, new Set(['yarn', 'cake'] as const), tricks)).toMatchObject({ kind: 'toy', toy: 'yarn' })
+    // 저장 순서와 상관없이 장난감 표 순서로 고른다
+    expect(idleAct(3, ['wand', 'ball'], tricks)).toMatchObject({ toy: 'wand' })
+    expect(idleAct(0, ['wand', 'ball'], tricks)).toMatchObject({ toy: 'ball' })
+  })
+  it('배운 재주만 연습한다 — 재주가 없으면 혼잣말, 혼잣말은 늘 있다', () => {
+    expect(idleAct(1, [], [])).toMatchObject({ kind: 'talk' })
+    expect(idleAct(0, [], [])).toMatchObject({ kind: 'talk' })
+    const sitOnly = commandsFor('sera', 0)
+    for (let turn = 0; turn < 12; turn++) {
+      const act = idleAct(turn, [], sitOnly)
+      if (act.kind === 'trick') expect(act.action).toBe('sit')
+      expect(act.kind).not.toBe('toy')
+    }
+  })
+  it('무작위 없음: 같은 차례 · 같은 기록이면 늘 같은 행동, 깨진 차례 번호는 0번으로', () => {
+    for (let turn = 0; turn < 20; turn++) expect(idleAct(turn, ['ball'], tricks)).toEqual(idleAct(turn, ['ball'], tricks))
+    expect(idleAct(-1, ['ball'], tricks)).toEqual(idleAct(0, ['ball'], tricks))
+    expect(idleAct(1.5, ['ball'], tricks)).toEqual(idleAct(0, ['ball'], tricks))
   })
 })

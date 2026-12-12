@@ -379,3 +379,141 @@ export function wordAct(word: unknown, companionId?: CompanionId): WordAct | nul
   const trick = action === 'fly' ? FLY_HIGH : TRICKS.find(entry => entry.action === action)!
   return { word: key, action, phrase: { en: `${key[0].toUpperCase()}${key.slice(1)}! ${trick.en}`, ko: trick.ko } }
 }
+
+// ── 문질러 쓰다듬기 ─────────────────────────────────────
+// 동료 위를 끌면(포인터 이동 거리) 쓰다듬기, 거의 안 움직이면 탭(지금처럼 한 번 반응). 머리·몸은 끈 자리의 평균 높이로 가른다.
+// 계속 문지르면 단계가 오른다: 1 눈 감기 → 2 하트 → 3 뒹굴기. 좌표는 동료 칸 안의 비율(0~1) — 칸 크기와 상관없이 같은 손맛.
+// 성장·금화·기분(하트)에는 산입하지 않는다(반응만). 무작위 없음.
+
+export type StrokePart = 'head' | 'body'
+/** 1 눈 감기 · 2 하트 · 3 뒹굴기 */
+export type StrokeLevel = 1 | 2 | 3
+
+/** 이만큼 끌어야 쓰다듬기 — 그 아래는 탭 */
+export const STROKE_MIN = 0.12
+/** 단계 문턱(누적 이동 거리): 눈 감기 · 하트 · 뒹굴기 */
+export const STROKE_STEPS: readonly [number, number, number] = [STROKE_MIN, 0.7, 1.6]
+/** 이 높이(칸 위에서부터 비율)보다 위를 문지르면 머리 */
+export const HEAD_LINE = 0.45
+/** 키보드: Enter(또는 Space) 한 번이 이만큼 문지른 것과 같다 — 첫 번은 탭, 2번째부터 쓰다듬기 */
+export const KEY_STROKE_STEP = 0.35
+/** 손을 뗀(또는 키를 멈춘) 뒤 반응을 남겨 두는 시간(밀리초) */
+export const STROKE_HOLD_MS = 1_600
+
+export interface StrokeReaction {
+  kind: 'tap' | 'stroke'
+  part: StrokePart
+  /** 0 = 탭(쓰다듬기 아님) */
+  level: 0 | StrokeLevel
+  /** 누적 이동 거리(칸 비율) */
+  distance: number
+}
+
+const finitePoint = (point: Point | null | undefined): point is Point => !!point && Number.isFinite(point.x) && Number.isFinite(point.y)
+
+/** 끈 길이(칸 비율) — 칸 밖으로 나간 점은 칸 끝으로 자른다 */
+export function strokeDistance(path: readonly Point[]): number {
+  const points = Array.isArray(path) ? path.filter(finitePoint).map(point => clampPoint(point, 0)) : []
+  let total = 0
+  for (let index = 1; index < points.length; index++) total += Math.hypot(points[index].x - points[index - 1].x, points[index].y - points[index - 1].y)
+  return total
+}
+
+function levelFor(distance: number): 0 | StrokeLevel {
+  return distance >= STROKE_STEPS[2] ? 3 : distance >= STROKE_STEPS[1] ? 2 : distance >= STROKE_STEPS[0] ? 1 : 0
+}
+
+/** 문지른 자리(점들)로 반응: 탭/쓰다듬기 · 머리/몸 · 단계. 빈 경로는 몸 탭 */
+export function strokeReaction(path: readonly Point[]): StrokeReaction {
+  const points = Array.isArray(path) ? path.filter(finitePoint).map(point => clampPoint(point, 0)) : []
+  const distance = strokeDistance(points)
+  const level = levelFor(distance)
+  const y = points.length === 0 ? 1 : level === 0 ? points[0].y : points.reduce((sum, point) => sum + point.y, 0) / points.length
+  return { kind: level === 0 ? 'tap' : 'stroke', part: y < HEAD_LINE ? 'head' : 'body', level, distance }
+}
+
+/** 키보드로 쓰다듬기: 잇따라 누른 횟수(presses) → 반응. 첫 번은 탭, 그 뒤로 누를수록 단계가 오른다. 키보드는 머리를 쓰다듬는다 */
+export function keyStrokeReaction(presses: number): StrokeReaction {
+  const count = Number.isFinite(presses) && presses > 0 ? Math.floor(presses) : 0
+  const distance = Math.max(0, count - 1) * KEY_STROKE_STEP
+  const level = levelFor(distance)
+  return { kind: level === 0 ? 'tap' : 'stroke', part: 'head', level, distance }
+}
+
+/** 쓰다듬기 단계마다 동료의 영어 한 마디 — 머리와 몸이 다르다 */
+export const STROKE_PHRASES: Record<StrokePart, Record<StrokeLevel, Phrase>> = {
+  head: {
+    1: { en: 'Mmm, nice.', ko: '음, 좋다.' },
+    2: { en: 'I love you!', ko: '사랑해!' },
+    3: { en: 'Wheee!', ko: '야호, 데굴데굴!' },
+  },
+  body: {
+    1: { en: 'That tickles!', ko: '간지러워!' },
+    2: { en: 'Hee hee!', ko: '히히!' },
+    3: { en: 'Roll over!', ko: '뒹굴뒹굴!' },
+  },
+}
+
+// ── 혼자 사는 동료(조용할 때 자발 행동) ─────────────────────────
+// 8~12초 동안 아무도 만지지 않으면 동료가 혼자 무언가를 한다: 가진 장난감 꺼내 놀기 → 배운 재주 혼자 연습 → 영어 혼잣말 한 줄.
+// 차례 번호(turn)로만 정한다(무작위 없음). 가진 장난감·배운 재주가 없으면 그 차례는 다음 종류로 넘어간다. 성장·금화에 산입하지 않는다.
+
+export type IdleKind = 'toy' | 'trick' | 'talk'
+
+export interface IdleAct {
+  kind: IdleKind
+  /** kind = toy: 꺼내 노는 장난감 */
+  toy?: ToyId
+  /** kind = trick: 혼자 연습하는 재주 동작 */
+  action?: PetAction
+  phrase: Phrase
+}
+
+/** 조용히 기다리는 시간: 8초 · 10초 · 12초를 차례로 */
+export const IDLE_MIN_MS = 8_000
+export const IDLE_MAX_MS = 12_000
+/** 자발 행동 한 번 길이(밀리초) */
+export const IDLE_ACT_MS = 2_600
+
+const IDLE_KINDS: readonly IdleKind[] = ['toy', 'trick', 'talk']
+
+/** 혼잣말(쉬운 낱말 · 짧은 문장) */
+export const IDLE_TALK: readonly Phrase[] = [
+  { en: 'What a nice day!', ko: '정말 좋은 날이야!' },
+  { en: 'I am so happy.', ko: '나는 정말 행복해.' },
+  { en: 'La la la, I can sing!', ko: '랄랄라, 나 노래할 수 있어!' },
+  { en: 'Where is my friend?', ko: '내 친구는 어디 있지?' },
+  { en: 'I want to play.', ko: '놀고 싶다.' },
+]
+
+const safeTurn = (turn: number) => (Number.isInteger(turn) && turn >= 0 ? turn : 0)
+
+/** turn 번째(0부터) 자발 행동까지 기다리는 시간 — 8 · 10 · 12초 */
+export function idleDelay(turn: number): number {
+  return IDLE_MIN_MS + (safeTurn(turn) % 3) * ((IDLE_MAX_MS - IDLE_MIN_MS) / 2)
+}
+
+/**
+ * turn 번째 자발 행동. owned = 가진 장난감, tricks = 배운 재주(commandsFor 결과).
+ * 종류는 장난감 → 재주 → 혼잣말 순으로 돌고, 같은 종류 안에서는 turn/3 번째 것을 고른다. 없는 종류는 건너뛴다(혼잣말은 늘 있다).
+ */
+export function idleAct(turn: number, owned: Iterable<CareId>, tricks: readonly PetCommand[]): IdleAct {
+  const safe = safeTurn(turn)
+  const have = new Set<CareId>(owned ?? [])
+  const toys = (Object.keys(TOY_GAMES) as ToyId[]).filter(id => have.has(id))
+  const known = Array.isArray(tricks) ? tricks.filter(trick => trick && trick.action in COMMAND_WORDS) : []
+  const round = Math.floor(safe / IDLE_KINDS.length)
+  for (let step = 0; step < IDLE_KINDS.length; step++) {
+    const kind = IDLE_KINDS[(safe + step) % IDLE_KINDS.length]
+    if (kind === 'toy' && toys.length > 0) {
+      const toy = toys[round % toys.length]
+      return { kind, toy, phrase: TOY_GAMES[toy].cheer }
+    }
+    if (kind === 'trick' && known.length > 0) {
+      const trick = known[round % known.length]
+      return { kind, action: trick.action, phrase: { en: trick.en, ko: `혼자 연습 중 — ${trick.ko}` } }
+    }
+    if (kind === 'talk') break
+  }
+  return { kind: 'talk', phrase: IDLE_TALK[round % IDLE_TALK.length] }
+}
