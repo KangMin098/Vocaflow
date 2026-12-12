@@ -55,3 +55,53 @@
   .play-postcard[data-fresh] { animation: play-postcard-fade 400ms ease both; }
   @keyframes play-postcard-fade { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* 섬 지도 — 패널을 채우는 6곳 표지 */
+.play-isle { position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 340px; margin-top: 8px; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 3px #9fd3e8; }
+.play-isle-sea { position: absolute; inset: 0; width: 100%; height: 100%; }
+.play-isle-spot {
+  position: absolute; transform: translate(-50%, -50%); width: clamp(120px, 27%, 200px); min-height: 44px;
+  display: grid; justify-items: center; gap: 2px; padding: 8px 6px; border: 3px solid var(--trip-color); border-radius: 18px;
+  background: rgb(255 253 247 / 0.94); color: #2c2418; font: inherit; cursor: pointer; text-align: center;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--trip-color) 55%, #6b5a3a); transition: transform var(--dur-base, 300ms) var(--ease, ease), box-shadow var(--dur-base, 300ms);
+}
+.play-isle-spot strong { font-size: 1.05rem; color: #2c2418; white-space: nowrap; word-break: keep-all; }
+.play-isle-spot small { font-size: 0.78rem; line-height: 1.3; color: #5c5040; word-break: keep-all; }
+.play-isle-pic { position: relative; display: block; width: 64px; height: 60px; }
+.play-isle-art { width: 100%; height: 100%; display: block; }
+.play-isle-spot:not([data-locked]):not([aria-disabled='true']) .play-isle-art { animation: play-isle-bob 2.4s ease-in-out infinite; }
+@keyframes play-isle-bob { 50% { translate: 0 -3px; } }
+.play-isle-spot:not([aria-disabled='true']):hover { transform: translate(-50%, -54%); }
+.play-isle-spot[data-locked] { border-style: dashed; border-color: #b9b0a2; box-shadow: 0 4px 0 #cfc6b6; background: rgb(246 242 234 / 0.95); cursor: not-allowed; }
+.play-isle-spot[data-locked] strong { color: #4a4036; }
+.play-isle-spot[aria-disabled='true']:not([data-locked]) { cursor: default; }
+.play-isle-lock { position: absolute; right: -6px; bottom: -2px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: #4a4036; color: #fff; }
+.play-isle-spot:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .play-isle { aspect-ratio: auto; min-height: 0; padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .play-isle-spot { position: relative; transform: none; left: auto !important; top: auto !important; width: 100%; }
+  .play-isle-spot:not([aria-disabled='true']):hover { transform: translateY(-2px); }
+}
+/* 엽서 도착 순간 */
+.play-trip-arrive { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 14px; background: #fff3d6; }
+.play-trip-arrive p { font-weight: 700; color: #3a2e1c; }
+.play-trip-envelope { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: #f0a92e; color: #3a2a10; animation: play-trip-arrive 900ms var(--ease, ease) both, play-trip-wiggle 1.8s 900ms ease-in-out infinite; }
+@keyframes play-trip-arrive { from { opacity: 0; transform: translate(60px, -40px) rotate(20deg) scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes play-trip-wiggle { 50% { rotate: -6deg; } }
+.play-trip-hint b { color: #3a2e1c; }
+/* 앨범 미리보기 */
+.play-trip-shelf { display: grid; gap: 8px; padding: 12px; border-radius: 14px; background: #f7efe0; }
+.play-trip-shelf-title { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #3a2e1c; }
+.play-trip-shelf-empty { color: #6a5a42; font-size: 0.9rem; }
+.play-trip-shelf ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 0; list-style: none; }
+.play-trip-shelf li { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 10px; background: #fff; border: 2px dashed var(--trip-color); font-size: 0.8rem; color: #3a2e1c; text-align: center; word-break: keep-all; rotate: -2deg; }
+.play-trip-shelf li:nth-child(even) { rotate: 2deg; }
+.play-trip-thumb { display: block; width: 44px; height: 42px; }
+.play-trip-thumb svg { width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .play-isle-spot:not([data-locked]):not([aria-disabled='true']) .play-isle-art { animation-duration: 6s; }
+  @keyframes play-isle-bob { 50% { translate: 0 0; opacity: 0.85; } }
+  .play-isle-spot:not([aria-disabled='true']):hover { transform: translate(-50%, -50%); }
+  .play-trip-envelope { animation: play-trip-fade 500ms ease both; }
+  @keyframes play-trip-fade { from { opacity: 0; } to { opacity: 1; } }
+}

@@ -205,3 +205,41 @@ export const SOUVENIR_PRICE = 4
 export function souvenirIds(state: TripState): number[] {
   return state.album.map(card => card.n).filter(n => Number.isInteger(n) && n > 0)
 }
+
+/** 장소를 여는 학습 조건 — 실제 성장 기록(논 횟수·논 날·기억 낱말)으로만 판정한다. */
+export type UnlockMetric = 'plays' | 'days' | 'words'
+export interface PlaceUnlock { metric: UnlockMetric; need: number }
+export const PLACE_UNLOCKS: Readonly<Record<PlaceId, PlaceUnlock>> = {
+  'word-forest': { metric: 'plays', need: 0 },
+  'sound-beach': { metric: 'plays', need: 3 },
+  'song-village': { metric: 'days', need: 2 },
+  'letter-mountain': { metric: 'words', need: 10 },
+  'story-castle': { metric: 'days', need: 4 },
+  'star-sky': { metric: 'words', need: 30 },
+}
+const METRIC_LABEL: Record<UnlockMetric, (n: number) => string> = {
+  plays: n => `놀이 ${n}번`,
+  days: n => `${n}일 놀기`,
+  words: n => `기억 낱말 ${n}개`,
+}
+
+export function unlockHave(metric: UnlockMetric, growth: PlayGrowth): number {
+  if (metric === 'plays') return totalPlays(growth)
+  if (metric === 'days') return growth.playDays ?? 0
+  return growth.words.known
+}
+
+/** 장소 열림 상태 — 조건 문구와 현재 값(have는 need를 넘지 않게 자른다) */
+export function placeUnlock(place: PlaceId, growth: PlayGrowth): { open: boolean; have: number; need: number; label: string } {
+  const rule = PLACE_UNLOCKS[place]
+  const raw = unlockHave(rule.metric, growth)
+  return { open: raw >= rule.need, have: Math.min(raw, rule.need), need: rule.need, label: rule.need === 0 ? '처음부터 열려 있어요' : METRIC_LABEL[rule.metric](rule.need) }
+}
+
+/** 남은 길 — 놀이 횟수와 논 날 중 먼저 채워지는 쪽 기준 */
+export function tripRemaining(trip: Trip, growth: PlayGrowth): { steps: number; plays: number; days: number } {
+  const steps = TRIP_LENGTH - tripProgress(trip, growth)
+  const plays = Math.max(0, trip.startPlays + TRIP_LENGTH - totalPlays(growth))
+  const days = Math.max(0, trip.startDays + TRIP_LENGTH - (growth.playDays ?? 0))
+  return { steps, plays: Math.min(plays, steps), days: Math.min(days, steps) }
+}

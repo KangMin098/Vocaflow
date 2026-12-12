@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/expedition.test.ts
 import { describe, expect, it } from 'vitest'
 import type { PlayGrowth } from '../growth'
-import { chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACES, postcardFor, startTrip, storyLine, TRIP_LENGTH, tripProgress } from '../expedition'
+import { chooseFork, cleanTrip, collectTrip, EMPTY_TRIP, forkAt, pendingFork, PLACE_UNLOCKS, PLACES, placeUnlock, postcardFor, startTrip, storyLine, TRIP_LENGTH, tripProgress, tripRemaining } from '../expedition'
 
 function growth(plays: number, playDays: number): PlayGrowth {
   const s = { total: 0, today: 0, week: 0 }
@@ -89,5 +89,26 @@ describe('expedition crossroads', () => {
     expect(storyLine('word-forest', 0, '루미')).toContain('출발')
     expect(storyLine('word-forest', TRIP_LENGTH, '루미')).toContain('도착')
     expect(storyLine('word-forest', 2, '루미')).toBe(storyLine('word-forest', 2, '루미'))
+  })
+})
+
+describe('expedition unlocks', () => {
+  it('opens places only by real growth data', () => {
+    const fresh = growth(0, 0)
+    expect(placeUnlock('word-forest', fresh).open).toBe(true)
+    expect(placeUnlock('sound-beach', fresh)).toMatchObject({ open: false, have: 0, need: 3, label: '놀이 3번' })
+    expect(placeUnlock('sound-beach', growth(3, 0)).open).toBe(true)
+    expect(placeUnlock('song-village', growth(0, 2)).open).toBe(true)
+    const words = { ...fresh, words: { ...fresh.words, known: 12 } }
+    expect(placeUnlock('letter-mountain', words).open).toBe(true)
+    expect(placeUnlock('star-sky', words)).toMatchObject({ open: false, have: 12, need: 30 })
+    expect(placeUnlock('star-sky', { ...fresh, words: { ...fresh.words, known: 99 } }).have).toBe(30)
+    for (const place of PLACES) expect(PLACE_UNLOCKS[place.id]).toBeDefined()
+  })
+
+  it('reports remaining steps', () => {
+    const state = startTrip(EMPTY_TRIP, 'sound-beach', 'lumi', 2, growth(10, 3))
+    expect(tripRemaining(state.trip!, growth(12, 3))).toEqual({ steps: 3, plays: 3, days: 3 })
+    expect(tripRemaining(state.trip!, growth(20, 3)).steps).toBe(0)
   })
 })
