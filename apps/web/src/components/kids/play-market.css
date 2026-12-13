@@ -300,3 +300,20 @@
   .play-market-card-art { animation: play-market-glow 3.2s ease-in-out infinite; }
   .play-market-fly { animation: play-market-fade 0.9s ease forwards; }
 }
+
+/* 목표 금화를 다 모으면 — 막대가 금빛으로 반짝이고 갖고 싶던 물건이 들썩여 이제 살 차례임을 보여 준다(체크 표시 함께) */
+.play-market-goal:has(.play-market-save-text[data-ready]) .play-market-bar i {
+  background: linear-gradient(90deg, #f2b632 0%, #ffe9a3 45%, #f2b632 60%, #e0a526 100%); background-size: 220% 100%;
+  animation: play-market-shine 2.4s linear infinite;
+}
+.play-market-goal:has(.play-market-save-text[data-ready]) .play-market-wish-art {
+  box-shadow: 0 0 0 3px #f2b632, 0 0 12px 2px rgba(242, 182, 50, .55);
+  animation: play-market-hop 1.8s cubic-bezier(0.3, 1.4, 0.5, 1) infinite;
+}
+.play-market-save-text[data-ready]::before { content: '\2713  '; }
+@keyframes play-market-shine { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+@keyframes play-market-hop { 0%, 60%, 100% { transform: none; } 75% { transform: translateY(-6px) rotate(-4deg); } 88% { transform: translateY(0) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .play-market-goal:has(.play-market-save-text[data-ready]) :is(.play-market-bar i, .play-market-wish-art) { animation: play-market-glow 3s ease-in-out infinite; }
+}
+html[data-reduced-motion=on] .play-market-goal:has(.play-market-save-text[data-ready]) :is(.play-market-bar i, .play-market-wish-art) { animation: play-market-glow 3s ease-in-out infinite; }

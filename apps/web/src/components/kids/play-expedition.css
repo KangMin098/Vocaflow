@@ -583,3 +583,29 @@ span.play-trip-folded-word { cursor: default; }
   .play-trip-pack-option:hover, .play-trip-pack-option[aria-pressed='true'] { transform: none; }
   .play-postcard-guest-sticker { rotate: none; }
 }
+
+/* 원화 장면 위 합성 — 그린 장소 그림과 동료가 한 장의 사진처럼 붙도록: 발밑 그림자 · 그림이 보이는 크기 · 원화용 약한 시간대 색조 */
+.play-postcard-photo[data-art] .play-postcard-buddy-wrap { width: 40%; bottom: 2%; }
+.play-postcard-photo[data-art][data-pose='center'] .play-postcard-buddy-wrap { width: 38%; }
+.play-postcard-photo[data-art] .play-postcard-buddy-wrap::before {
+  content: ''; position: absolute; left: 18%; right: 18%; bottom: 2%; height: 9%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(40 28 12 / 0.42), transparent); pointer-events: none;
+}
+.play-postcard-photo[data-art] .play-postcard-buddy { filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.85)) drop-shadow(0 4px 0 rgb(0 0 0 / 0.16)); }
+.play-postcard-photo[data-art] .play-postcard-prop { right: -16%; width: 28%; }
+.play-postcard-photo[data-art][data-pose='right'] .play-postcard-prop { right: auto; left: -16%; }
+.play-postcard-photo[data-art][data-time='sunset'] .play-postcard-scene { filter: saturate(1.12) brightness(0.98); }
+.play-postcard-photo[data-art][data-time='sunset'] .play-postcard-scene::after { background: linear-gradient(to bottom, rgb(255 150 90 / 0.26), transparent 70%); }
+.play-postcard-photo[data-art][data-time='night']:not([data-dark]) .play-postcard-scene { filter: brightness(0.8) saturate(0.92); }
+.play-postcard-photo[data-art][data-time='night'] .play-postcard-buddy { filter: brightness(0.96) drop-shadow(0 0 3px rgb(255 236 170 / 0.9)) drop-shadow(0 0 12px rgb(255 226 122 / 0.4)); }
+.play-postcard-photo[data-art][data-time='night'] .play-postcard-buddy-wrap::before { background: radial-gradient(closest-side, rgb(255 226 122 / 0.32), transparent); }
+
+/* 장소 도장 — 톱니 우표 테두리, 새 엽서에서는 쾅 찍힌다 */
+.play-postcard-stamp { border: 2px dashed color-mix(in srgb, var(--trip-color) 70%, #6b5a3a); border-radius: 8px; transform: rotate(-4deg); }
+.play-postcard[data-fresh] .play-postcard-stamp { animation: play-postcard-stamp 520ms 650ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes play-postcard-stamp { from { opacity: 0; transform: rotate(-14deg) scale(1.8); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+@keyframes play-postcard-stamp-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .play-postcard[data-fresh] .play-postcard-stamp { animation: play-postcard-stamp-fade 400ms 500ms ease both; }
+}
+html[data-reduced-motion=on] .play-postcard[data-fresh] .play-postcard-stamp { animation: play-postcard-stamp-fade 400ms 500ms ease both; }

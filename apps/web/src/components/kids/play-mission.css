@@ -13,3 +13,13 @@
 .play-guardian-mission>summary:focus-visible { outline:4px solid #173c52; outline-offset:4px; border-radius:12px; }
 .play-guardian-mission .play-mission { justify-content:flex-start; width:fit-content; }
 @media (max-width:560px) { .play-home-heading .play-mission { gap:6px; padding:4px 6px; } .play-home-heading .play-mission-steps { gap:2px; } .play-home-heading .play-mission-steps>span { width:22px; } }
+/* 오늘 미션 — 받은 칸은 톡 튀어 채워지고, 다 채우면 오늘 표시가 반짝인다(색 + 아이콘 함께) */
+.play-mission-steps>span[data-earned=true] { animation: play-mission-pop 480ms cubic-bezier(.3,1.6,.5,1) both; }
+.play-mission-steps>span[data-earned=true]:nth-child(2) { animation-delay: 90ms; }
+.play-mission-steps>span[data-earned=true]:nth-child(3) { animation-delay: 180ms; }
+.play-mission-today[data-complete=true] { animation: play-mission-glow 2.8s ease-in-out infinite; }
+@keyframes play-mission-pop { from { transform: scale(.4); opacity: .3; } to { transform: none; opacity: 1; } }
+@keyframes play-mission-glow { 50% { box-shadow: 0 0 0 4px rgba(110,156,115,.35), 0 0 10px 2px rgba(255,224,151,.8); } }
+@keyframes play-mission-fade { from { opacity: .3; } to { opacity: 1; } }
+@media (prefers-reduced-motion:reduce) { .play-mission-steps>span[data-earned=true] { animation-name: play-mission-fade; } .play-mission-today[data-complete=true] { animation-duration: 6s; } }
+html[data-reduced-motion=on] .play-mission-steps>span[data-earned=true] { animation-name: play-mission-fade; }

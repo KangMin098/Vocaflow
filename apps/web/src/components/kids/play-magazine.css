@@ -22,3 +22,14 @@
 .play-magazine-mail > img { width:120px; height:100px; object-fit:contain; }
 @media (orientation:portrait) { .play-magazine-picks { gap:20px; }.play-magazine-picks > button { min-height:0; }.play-magazine-theme { gap:12px; }.play-magazine-theme .kids-figure { max-width:18vw; } }
 @media (max-height:780px) and (orientation:landscape) { .play-magazine-picks > button { min-height:120px; padding:8px; gap:6px; }.play-magazine-theme { padding:4px; }.play-magazine-theme svg,.play-magazine-theme img { max-height:58px; }.play-magazine-book > img { height:72px; }.play-magazine-picks .play-magazine-parent { min-height:64px; }.play-magazine-spread { gap:12px; } }
+/* 잡지 고르기 카드 — 눌리는 게임 버튼 감각(눌림 깊이) · 이야기 표지는 천천히 떠 있다 */
+.play-magazine-picks > button, .play-magazine-mail { transition: transform var(--dur-fast,150ms) var(--ease,ease), box-shadow var(--dur-fast,150ms) var(--ease,ease); }
+.play-magazine-picks > button:hover, .play-magazine-mail:hover { transform: translateY(-3px); }
+.play-magazine-picks > button:active { transform: translateY(5px); box-shadow: 0 2px 0 #a4b7ae; }
+.play-magazine-mail:active { transform: translateY(5px); box-shadow: 0 2px 0 #9db8a8; }
+.play-magazine-story-crop { animation: play-magazine-float 4.2s ease-in-out infinite; }
+@keyframes play-magazine-float { 50% { translate: 0 -5px; } }
+@keyframes play-magazine-breathe { 50% { opacity: .85; } }
+@media (prefers-reduced-motion:reduce) { .play-magazine-picks > button:is(:hover,:active), .play-magazine-mail:is(:hover,:active) { transform: none; } .play-magazine-story-crop { animation: play-magazine-breathe 6s ease-in-out infinite; } }
+html[data-reduced-motion=on] .play-magazine-story-crop { animation: play-magazine-breathe 6s ease-in-out infinite; }
+html[data-reduced-motion=on] :is(.play-magazine-picks > button, .play-magazine-mail):is(:hover, :active) { transform: none; }

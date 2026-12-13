@@ -428,3 +428,19 @@ button.play-museum-case-art:focus-visible { outline: 3px solid #1f6feb; outline-
   .play-museum-buddy-body img { animation-name: play-museum-goal-fade; }
   .play-museum-buddy[data-act] img { animation: play-museum-act-fade 1.4s ease-in-out; }
 }
+
+/* 채운 진열장 유리에 빛이 천천히 지나간다 — 모은 낱말이 보물처럼 반짝인다(빈 칸은 그대로) */
+.play-museum-case[data-filled] .play-museum-case-art::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .7) 48%, transparent 60%);
+  background-size: 260% 100%; background-position: 120% 0;
+  animation: play-museum-glint 5.5s ease-in-out infinite;
+}
+.play-museum-case[data-filled]:nth-child(3n + 1) .play-museum-case-art::after { animation-delay: .8s; }
+.play-museum-case[data-filled]:nth-child(3n + 2) .play-museum-case-art::after { animation-delay: 2.1s; }
+@keyframes play-museum-glint { 0%, 55% { background-position: 120% 0; } 85%, 100% { background-position: -40% 0; } }
+@keyframes play-museum-glint-soft { 0%, 100% { opacity: 0; } 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) {
+  .play-museum-case[data-filled] .play-museum-case-art::after { background-position: 50% 0; animation: play-museum-glint-soft 6s ease-in-out infinite; }
+}
+html[data-reduced-motion=on] .play-museum-case[data-filled] .play-museum-case-art::after { background-position: 50% 0; animation: play-museum-glint-soft 6s ease-in-out infinite; }

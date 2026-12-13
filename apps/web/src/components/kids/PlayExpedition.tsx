@@ -409,7 +409,7 @@ function PostcardView({ card, album, fresh, canSpeak, voice }: { card: AlbumCard
   const english = [card.en, card.pathEn, pack?.en].filter(Boolean).join(' ')
   const listen = (rate: number) => { speakEnglish(english, rate); setHeard(true) }
   return <article className="play-postcard" data-fresh={fresh || undefined} style={{ ['--trip-color' as string]: place.color }}>
-    <figure className="play-postcard-photo" data-fit={scene.fit} data-time={shot.time} data-pose={shot.pose} data-dark={scene.dark || undefined}
+    <figure className="play-postcard-photo" data-fit={scene.fit} data-time={shot.time} data-pose={shot.pose} data-dark={scene.dark || undefined} data-art={scene.art || undefined}
       aria-label={`${place.name} ${TIME_NAME[shot.time]} 사진`}>
       <span className="play-postcard-scene" style={{ backgroundColor: scene.sky, backgroundImage: `url(${scene.src})` }}>
         {!scene.art && <PlaceScenery place={card.place} time={shot.time} color={place.color} />}
