@@ -97,8 +97,17 @@ describe('curriculum plan v2', () => {
   })
 
   it('uses the specified new-word counts per island', () => {
-    const expected: Record<number, number> = { 3: 12, 4: 12, 5: 15, 6: 15 }
-    for (const unit of CURRICULUM_UNITS.filter(u => u.island > 2 && u.kind === 'teach')) expect(unit.newWords, unit.id).toHaveLength(expected[unit.island])
+    const expected: Record<number, number> = { 5: 15, 6: 15 }
+    for (const unit of CURRICULUM_UNITS.filter(u => u.island > 4 && u.kind === 'teach')) expect(unit.newWords, unit.id).toHaveLength(expected[unit.island])
+    // 섬 3은 소리 규칙이 맞는 낱말만 둔다(최대 12 · 최소 5) — 남은 낱말은 섬 4 주제 유닛(12~14)으로 갔다(2026-12-13 후속).
+    for (const unit of CURRICULUM_UNITS.filter(u => u.island === 3 && u.kind === 'teach')) {
+      expect(unit.newWords.length, unit.id).toBeGreaterThanOrEqual(5)
+      expect(unit.newWords.length, unit.id).toBeLessThanOrEqual(12)
+    }
+    for (const unit of CURRICULUM_UNITS.filter(u => u.island === 4 && u.kind === 'teach')) {
+      expect(unit.newWords.length, unit.id).toBeGreaterThanOrEqual(12)
+      expect(unit.newWords.length, unit.id).toBeLessThanOrEqual(14)
+    }
     // 섬 2는 소리가 맞는 낱말이 모자라면 8개를 채우지 않는다(최소 3).
     for (const unit of CURRICULUM_UNITS.filter(u => u.island === 2 && u.kind === 'teach')) {
       expect(unit.newWords.length, unit.id).toBeGreaterThanOrEqual(3)
@@ -193,9 +202,36 @@ describe('curriculum plan v2', () => {
     for (const w of list1After4) expect(CURRICULUM_UNITS.some(u => u.sightWords?.includes(w)), w).toBe(true)
   })
 
+  it('places every island 3 word under a unit whose spelling pattern makes that sound (IPA)', () => {
+    const P = (w: string) => (ipaOf.get(w) ?? '').replace(/[/ˈˌ.]/g, '')
+    const R: Record<string, (w: string) => boolean> = {
+      sh: w => /sh/.test(w) && /ʃ/.test(P(w)), ch: w => /ch/.test(w) && /tʃ/.test(P(w)), th: w => /th/.test(w) && /[θð]/.test(P(w)),
+      k: w => /(ck|^c[aou]|^k)/.test(w) && /k/.test(P(w)), ng: w => /n[gk]/.test(w) && /ŋ/.test(P(w)),
+      l: w => /^(bl|cl|fl|gl|pl|sl)/.test(w), r: w => /^(br|cr|dr|fr|gr|pr|tr)/.test(w), s: w => /^(sk|sc|sm|sn|sp|st|sw)/.test(w) && /^s[kmnptw]/.test(P(w)),
+      end: w => /(nd|nt|mp|st|lk|ft)s?$/.test(w),
+      a_e: w => /a[^aeiouy]e$/.test(w) && /eɪ/.test(P(w)), i_e: w => /i[^aeiouy]e$/.test(w) && /aɪ/.test(P(w)), o_e: w => /o[^aeiouy]e$/.test(w) && /oʊ/.test(P(w)),
+      u_e: w => /[ue][^aeiouy]e$/.test(w) && /(ju|u|i)/.test(P(w)),
+      ai: w => /(ai|ay)/.test(w) && /eɪ/.test(P(w)), ee: w => !['beauty', 'area'].includes(w) && /(ee|ea)/.test(w) && /i(?!ə)/.test(P(w)) && !/ɝ/.test(P(w)),
+      oa: w => /(oa|ow|o$|old|o[^aeiouy]e)/.test(w) && /oʊ/.test(P(w)) && !/oʊ[ɹr]/.test(P(w)), oo: w => /(oo|ew|ui|ou)/.test(w) && /[uʊ]/.test(P(w)) && !/ʌ/.test(P(w)),
+      ou: w => /(ou|ow)/.test(w) && /aʊ/.test(P(w)), ar: w => /ar/.test(w) && /ɑ[ɹr]/.test(P(w)), or: w => /(or|oar|ar|our)/.test(w) && /ɔ[ɹr]/.test(P(w)),
+      er: w => /(er|ir|ur|or|ear)/.test(w) && /(ɝ|ɚ)/.test(P(w)), oi: w => /(oi|oy|aw|au|al)/.test(w) && /(ɔɪ|ɔ)/.test(P(w)) && !/ɔ[ɹr]/.test(P(w)),
+      y: w => /y$/.test(w) && /(i|aɪ)$/.test(P(w)),
+    }
+    const mix1 = (w: string) => R.sh(w) || R.ch(w) || R.th(w) || R.ng(w) || /ck/.test(w)
+    const mixe = (w: string) => R.a_e(w) || R.i_e(w) || R.o_e(w) || R.u_e(w)
+    const rule: Record<string, (w: string) => boolean> = {
+      'i3-l11-u1': R.sh, 'i3-l11-u2': R.ch, 'i3-l11-u3': R.th, 'i3-l11-u4': mix1, 'i3-l11-u5': R.k, 'i3-l12-u1': R.ng, 'i3-l12-u2': R.l, 'i3-l12-u3': R.r,
+      'i3-l12-u4': R.s, 'i3-l12-u5': R.end, 'i3-l13-u1': R.a_e, 'i3-l13-u2': R.i_e, 'i3-l13-u3': R.o_e, 'i3-l13-u4': R.u_e, 'i3-l13-u5': mixe, 'i3-l14-u1': R.ai,
+      'i3-l14-u2': R.ee, 'i3-l14-u3': R.oa, 'i3-l14-u4': R.oo, 'i3-l14-u5': R.ou, 'i3-l15-u1': R.ar, 'i3-l15-u2': R.or, 'i3-l15-u3': R.er, 'i3-l15-u4': R.oi, 'i3-l15-u5': R.y,
+    }
+    const teach = CURRICULUM_UNITS.filter(u => u.island === 3 && u.kind === 'teach')
+    expect(teach.map(u => u.id).sort()).toEqual(Object.keys(rule).sort())
+    for (const unit of teach) for (const w of unit.newWords) expect(rule[unit.id](w), `${unit.id} ${w} /${P(w)}/`).toBe(true)
+  })
+
   it('totals the plan near the 2,000-word rung', () => {
     const totals = curriculumTotals()
-    expect(totals.perIsland).toEqual([74, 173, 300, 300, 375, 375])
+    expect(totals.perIsland).toEqual([74, 173, 251, 349, 375, 375])
     expect(totals.total).toBe(1597)
     expect(totals.total).toBeGreaterThan(1500)
     expect(totals.total).toBeLessThanOrEqual(2000)
