@@ -107,6 +107,8 @@
 .kids-scene-slot { inline-size: clamp(96px, 15vw, 150px); aspect-ratio: 4 / 3; border-radius: 18px; border: 3px dashed #b9a98c; background: #fffaf0; display: grid; place-items: center; font-size: 2rem; color: #8a7a5c; overflow: hidden; }
 .kids-scene-slot[data-filled] { border-style: solid; border-color: #fff; }
 .kids-scene-slot img { inline-size: 100%; block-size: 100%; object-fit: contain; background: #fff; }
+.kids-scene-replay { inline-size: 100%; block-size: 100%; min-block-size: 72px; padding: 0; border: 0; background: none; cursor: pointer; }
+.kids-scene-replay:focus-visible { outline: 5px solid #2f6fd6; outline-offset: -5px; }
 /* 책 그림은 가로로 긴 펼침면이 많다 — 잘라내면 빈 구석만 남아 장면을 알아볼 수 없다. */
 .kids-scene-order .kids-scene-art img { inline-size: clamp(150px, 22vw, 240px); aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .kids-scene-order .kids-hint { animation: none; } }
