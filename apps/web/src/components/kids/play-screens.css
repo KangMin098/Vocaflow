@@ -84,7 +84,7 @@
 /* 듣고 고르기: 풀밭 위 나무 판 */
 .kids-root .kids-course[data-scene="listen"]{background:radial-gradient(ellipse 70% 38% at 50% 40%,#d9a066 0 60%,#b97a43 60.5% 64%,transparent 64.5%),linear-gradient(180deg,#8fd16a 0 100%)}
 /* 글자 그리기: 나무 책상 위 줄 공책 */
-.kids-root .kids-course[data-scene="trace"]{background:linear-gradient(90deg,transparent 0 9%,#7b5a3a 9% 9.6%,transparent 9.6%),repeating-linear-gradient(180deg,#fffaf0 0 46px,#bfd8f2 46px 48px),linear-gradient(#fffaf0,#fffaf0);background-size:auto;box-shadow:inset 0 0 0 clamp(14px,2.4vw,28px) #c98b4f}
+.kids-root .kids-course[data-scene="trace"]{background:url(/kids/scene/trace-desk.webp) center/cover no-repeat #e8a35a}
 /* 첫소리·끝소리·대소문자: 바다(물결 띠 + 모래) */
 .kids-root .kids-course:is([data-scene="initial"],[data-scene="final"],[data-scene="case-match"]),.kids-root .kids-unit-quiz{background:radial-gradient(circle at 12% 30%,#ffffff40 0 10px,transparent 11px),radial-gradient(circle at 86% 22%,#ffffff40 0 14px,transparent 15px),radial-gradient(circle at 74% 58%,#ffffff33 0 8px,transparent 9px),linear-gradient(180deg,#1fa3e8 0 78%,#f6d58a 78% 100%)}
 /* 따라 말하기·챈트: 우주(행성 + 별) */
