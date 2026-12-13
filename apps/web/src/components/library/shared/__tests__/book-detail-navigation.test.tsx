@@ -138,7 +138,7 @@ beforeAll(async () => {
     + (result.outputFiles.find(file => file.path.endsWith('.css'))?.text ?? '')
   const html = `<html lang="ko" data-skin="tines" class="vf-font-ui vf-font-ko-display vf-font-serif vf-font-mono vf-font-tines-sans vf-font-tines-serif vf-font-tines-mono"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><body class="font-body"><div id="root" data-learner-pc-color="tines"></div><script>${result.outputFiles.find(file => file.path.endsWith('.js'))!.text}</script></body></html>`
   server = http.createServer((req, res) => {
-    if (req.url?.startsWith('/reading-illustrations/') || req.url?.startsWith('/library/book-skin/') || req.url === '/sounds/paper-turn.wav') {
+    if (req.url?.startsWith('/reading-illustrations/') || req.url === '/sounds/paper-turn.wav') {
       try { res.end(readFileSync(resolve(WEB, 'public', '.' + req.url))); return } catch { res.statusCode = 404; res.end(); return }
     }
     res.setHeader('content-type', 'text/html'); res.end(html)

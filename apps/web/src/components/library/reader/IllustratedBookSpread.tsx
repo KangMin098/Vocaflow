@@ -3,7 +3,7 @@
 
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, ChevronDown, Volume2, VolumeX } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { illustratedPageHref, illustratedSceneFocusBox, SCARLET_FIRST_ILLUSTRATED_PAGE, type IllustratedPage } from '@/lib/reader/illustrated-pages'
 import styles from './IllustratedBookSpread.module.css'
 import { pageTurnTiming, playPaperSound, reducedPageMotion, type PageTurnDirection } from '@/lib/reader/page-turn'
@@ -158,106 +158,12 @@ function leafCopy(element: HTMLElement) {
   return copy
 }
 
-/** Vertical strips chained hinge-outward; each strip bends a little so the sheet curls like paper. */
-const LEAF_STRIPS = 6
-
-function stripFace(source: HTMLElement, className: string, offset: number, width: number, height: number, scroll: number, scrolled: [HTMLElement, number][]) {
-  const face = document.createElement('div')
-  face.className = className
-  const copy = source.cloneNode(true) as HTMLElement
-  copy.removeAttribute('id')
-  copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'))
-  copy.style.cssText = `position:absolute;top:0;left:${-offset}px;width:${width}px;height:${height}px;margin:0;overflow:hidden;`
-  face.append(copy)
-  if (scroll) scrolled.push([copy, scroll])
-  return face
-}
-
-function buildCurledLeaf(leaf: HTMLElement, front: HTMLElement, back: HTMLElement, direction: PageTurnDirection, width: number, height: number, frontScroll: number, strips: number) {
-  const span = width / strips
-  const scrolled: [HTMLElement, number][] = []
-  let parent = leaf
-  for (let i = 0; i < strips; i++) {
-    const strip = document.createElement('div')
-    strip.className = i === 0 ? styles.strip : `${styles.strip} ${styles.bend}`
-    strip.style.width = `${span}px`
-    // `next` hinges on the strip's left edge (gutter), `previous` on its right edge.
-    strip.style.left = direction === 'next' ? (i === 0 ? '0px' : `${span}px`) : (i === 0 ? `${width - span}px` : `${-span}px`)
-    strip.style.setProperty('--k', String(strips === 1 ? 1 : i / (strips - 1)))
-    const frontOffset = direction === 'next' ? i * span : width - (i + 1) * span
-    const backOffset = direction === 'next' ? width - (i + 1) * span : i * span
-    strip.append(
-      stripFace(front, styles.leafFront, frontOffset, width, height, frontScroll, scrolled),
-      stripFace(back, styles.leafBack, backOffset, width, height, 0, scrolled),
-    )
-    parent.append(strip)
-    parent = strip
-  }
-  return () => scrolled.forEach(([node, top]) => { node.scrollTop = top })
-}
-
-function restartAnimations(leaf: HTMLElement) {
-  const animations = typeof leaf.getAnimations === 'function' ? leaf.getAnimations({ subtree: true }) : []
-  if (animations.length) { animations.forEach(animation => { animation.cancel(); animation.play() }); return }
-  leaf.style.animation = 'none'
-  void leaf.offsetWidth
-  leaf.style.animation = ''
-}
-
-const COVER_OPEN_MS = 1500
-/** ChatGPT-generated surfaces (scripts/library/book-skin); passed as variables so CSS bundlers never resolve them. */
-const BOOK_SKIN = {
-  '--book-skin-leather': "url('/library/book-skin/leather.webp')",
-  '--book-skin-mat': "url('/library/book-skin/desk-mat.webp')",
-  '--book-skin-shade': "url('/library/book-skin/leaf-shade.webp')",
-} as CSSProperties
-
-/** Closed hardcover that swings open once on arrival; its inside face carries the left page. */
-function openCover(book: HTMLElement, host: HTMLElement, painting: HTMLElement, prose: HTMLElement, cover: { title: string; author?: string | null }) {
-  const rootRect = book.getBoundingClientRect()
-  const rect = prose.getBoundingClientRect()
-  const left = painting.getBoundingClientRect()
-  const board = document.createElement('div')
-  board.className = styles.cover
-  Object.assign(board.style, { left: `${rect.left - rootRect.left}px`, top: `${rect.top - rootRect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` })
-  board.style.setProperty('--cover-open', `${COVER_OPEN_MS}ms`)
-  const front = document.createElement('div')
-  front.className = styles.coverFront
-  const title = document.createElement('p')
-  title.className = styles.coverTitle
-  title.textContent = cover.title
-  front.append(title)
-  if (cover.author) {
-    const author = document.createElement('p')
-    author.className = styles.coverAuthor
-    author.textContent = cover.author
-    front.append(author)
-  }
-  const band = document.createElement('span')
-  band.className = styles.coverBand
-  front.append(band)
-  const inside = document.createElement('div')
-  inside.className = styles.coverInside
-  const copy = leafCopy(painting)
-  copy.style.width = `${left.width}px`
-  inside.append(copy)
-  board.append(front, inside)
-  host.append(board)
-  book.dataset.intro = 'closed'
-  book.style.setProperty('--cover-open', `${COVER_OPEN_MS}ms`)
-  const finish = () => { clearTimeout(timer); board.remove(); delete book.dataset.intro; book.style.removeProperty('--cover-open') }
-  const timer = setTimeout(finish, COVER_OPEN_MS + 40)
-  return finish
-}
-
-export function IllustratedBookSpread({ textId, page, children, fullscreen = false, sceneMotionOff = false, cover }: {
+export function IllustratedBookSpread({ textId, page, children, fullscreen = false, sceneMotionOff = false }: {
   textId: string
   page: IllustratedPage
   children: ReactNode
   fullscreen?: boolean
   sceneMotionOff?: boolean
-  /** Preview only: show the closed book first, then open it. */
-  cover?: { title: string; author?: string | null }
 }) {
   const imageRef = useRef<HTMLImageElement>(null)
   const paintingRef = useRef<HTMLDivElement>(null)
@@ -265,19 +171,6 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
   const leafHost = useRef<HTMLDivElement>(null)
   const snapshot = useRef<SpreadSnapshot>()
   const cancelTurn = useRef<() => void>(() => {})
-  const cancelIntro = useRef<() => void>(() => {})
-  useEffect(() => {
-    const book = spreadRef.current?.querySelector<HTMLElement>('[data-book-spread]')
-    const prose = book?.querySelector<HTMLElement>('[data-reader-text-scroll]')
-    const painting = paintingRef.current?.parentElement
-    const host = leafHost.current
-    if (!cover || !book || !prose || !painting || !host || sceneMotionOff || reducedPageMotion()) return
-    if (!window.matchMedia('(min-width: 1024px)').matches) return
-    cancelIntro.current = openCover(book, host, painting, prose, cover)
-    return () => { cancelIntro.current(); cancelIntro.current = () => {} }
-    // The cover opens once per mounted preview, not on every page.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
   useLayoutEffect(() => {
     if (page.imageBase === null) {
       cancelTurn.current()
@@ -300,7 +193,6 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
     if (matches) { pendingPageTurn = null; departingSpread = undefined }
     snapshot.current = { key, number: page.number, painting: leafCopy(painting), prose: leafCopy(prose) }
     if (!old || old.key === key) return
-    cancelIntro.current()
     cancelTurn.current()
     const oldScroll = prose.scrollTop
     prose.scrollTop = 0
@@ -319,41 +211,23 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
     const rect = (mobile ? painting : direction === 'next' ? prose : painting).getBoundingClientRect()
     const rootRect = book.getBoundingClientRect()
     Object.assign(leaf.style, { left: `${rect.left - rootRect.left}px`, top: `${rect.top - rootRect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` })
-    const frontSource = mobile ? old.painting : direction === 'next' ? old.prose : old.painting
-    const backSource = mobile ? painting : direction === 'next' ? painting : prose
-    const restoreScroll = buildCurledLeaf(leaf, frontSource, backSource, direction, rect.width, rect.height,
-      !mobile && direction === 'next' ? oldScroll : 0, reduced ? 1 : LEAF_STRIPS)
-    // The page being uncovered sits in the lifting sheet's shadow; the facing page darkens as the sheet lands.
-    const casts = reduced ? [] : [mobile ? null : 'land', 'under'].filter(Boolean).map(kind => {
-      const cast = document.createElement('div')
-      cast.className = `${styles.cast} ${kind === 'under' ? styles.castUnder : styles.castLand} ${(kind === 'under') === (direction === 'next') ? styles.castFromLeft : styles.castFromRight}`
-      const target = kind === 'under' ? rect : (direction === 'next' ? painting : prose).getBoundingClientRect()
-      Object.assign(cast.style, { left: `${target.left - rootRect.left}px`, top: `${target.top - rootRect.top}px`, width: `${target.width}px`, height: `${target.height}px` })
-      cast.style.setProperty('--paper-turn-duration', `${duration}ms`)
-      return cast
-    })
-    // Until the sheet lands, the facing page still shows what was there before (as in a real book).
-    const underlay = reduced || mobile ? null : document.createElement('div')
-    if (underlay) {
-      const facing = (direction === 'next' ? painting : prose).getBoundingClientRect()
-      underlay.className = styles.underlay
-      Object.assign(underlay.style, { left: `${facing.left - rootRect.left}px`, top: `${facing.top - rootRect.top}px`, width: `${facing.width}px`, height: `${facing.height}px` })
-      const previous = (direction === 'next' ? old.painting : old.prose).cloneNode(true) as HTMLElement
-      underlay.append(previous)
-    }
-    host.append(...[underlay, ...casts].filter(Boolean) as HTMLElement[], leaf)
-    if (underlay && direction === 'previous') (underlay.firstElementChild as HTMLElement).scrollTop = oldScroll
-    restoreScroll()
+    const front = document.createElement('div'), back = document.createElement('div')
+    front.className = styles.leafFront; back.className = styles.leafBack
+    front.append(mobile ? old.painting : direction === 'next' ? old.prose : old.painting)
+    back.append(mobile ? leafCopy(painting) : direction === 'next' ? leafCopy(painting) : leafCopy(prose))
+    leaf.append(front, back); host.append(leaf)
+    if (!mobile && direction === 'next') (front.firstElementChild as HTMLElement).scrollTop = oldScroll
     let muted = false
     try { muted = localStorage.getItem('vocaflow:paper-muted') === '1' } catch { /* optional */ }
     if (!reduced) playPaperSound(muted)
     let completed = 0, timer: ReturnType<typeof setTimeout>
-    const finish = () => { clearTimeout(timer); leaf.remove(); underlay?.remove(); casts.forEach(cast => cast?.remove()); delete book.dataset.turning }
+    const finish = () => { clearTimeout(timer); leaf.remove(); delete book.dataset.turning }
     const run = () => {
       book.dataset.turning = direction
       leaf.dataset.leaf = String(++completed)
-      restartAnimations(leaf)
-      casts.forEach(cast => cast && restartAnimations(cast))
+      leaf.style.animation = 'none'
+      void leaf.offsetWidth
+      leaf.style.animation = ''
       timer = setTimeout(() => { if (completed < leaves) run(); else finish() }, duration)
     }
     run()
@@ -400,7 +274,7 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
     }
   }, [fullscreen])
   return (
-    <div ref={spreadRef} data-illustrated-book style={BOOK_SKIN} className={fullscreen ? `${styles.fullscreen} ${styles.desk} min-h-0 min-w-0 flex-1 p-2 lg:px-4` : `${styles.regular} ${styles.desk} mx-auto max-w-[1200px] px-4 md:px-6`}>
+    <div ref={spreadRef} data-illustrated-book className={fullscreen ? `${styles.fullscreen} min-h-0 min-w-0 flex-1 p-2 lg:px-4` : `${styles.regular} mx-auto max-w-[1200px] px-4 md:px-6`}>
       <div data-book-spread data-text-only={page.imageBase === null || undefined} className={`${styles.spread} ${page.imageBase === null ? styles.textOnly : ''} mx-auto grid w-full max-w-[1200px] overflow-hidden rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--t1)_14%,transparent)] bg-[var(--reading-bg)] ${
         fullscreen ? 'h-full grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] shadow-[var(--sh-sm)]' : ''
       }`}>
@@ -421,7 +295,6 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
         </div>
         <div ref={leafHost} className={styles.leafHost} aria-hidden="true" />
       </div>
-      <div className={styles.dappleFrame} aria-hidden="true"><div className={styles.dapple} /></div>
     </div>
   )
 }

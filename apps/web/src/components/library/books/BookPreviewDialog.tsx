@@ -23,7 +23,7 @@ type PreviewState =
   | { status: 'loading' | 'error' }
   | { status: 'ready'; chapters: ChapterListItem[]; content: ChapterContent | null; pages: IllustratedPage[]; edition?: string; attribution?: BookAttributionData }
 
-export function BookPreviewDialog({ bookId, title, author, onClose }: Props) {
+export function BookPreviewDialog({ bookId, title, onClose }: Props) {
   const [state, setState] = useState<PreviewState>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
 
@@ -57,7 +57,7 @@ export function BookPreviewDialog({ bookId, title, author, onClose }: Props) {
       {state.status === 'ready' && (state.content ? (
         <>
           {state.edition === 'public-sample' && <p className="mb-3 break-keep text-xs text-[var(--t2)]">검수된 공개 샘플판{state.attribution?.sources[0] && <> · <a href={state.attribution.sources[0].url} target="_blank" rel="noopener noreferrer" className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">원문 출처</a></>}</p>}
-          <IllustratedBookPreview bookId={bookId} content={state.content} pages={state.pages} title={title} author={author} />
+          <IllustratedBookPreview bookId={bookId} content={state.content} pages={state.pages} />
           <BookAttribution attribution={state.attribution} />
         </>
       ) : <p role="status" className="break-keep text-[var(--t2)]">이 도서의 공개 본문을 지금 불러올 수 없어요. 도서 상세에서 읽기 가능 여부를 확인해 주세요.</p>)}
