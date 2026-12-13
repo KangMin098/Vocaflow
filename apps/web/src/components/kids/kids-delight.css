@@ -56,8 +56,8 @@
   .kids-complete-tools .kids-complete-choice[data-destination=hello] { height:88px; width:88px; }
 }
 @media (max-height:650px) and (orientation:landscape) { .kids-invitation-art { width:210px; height:210px; } .kids-complete { gap:14px; } .kids-complete-tools .kids-complete-choice { height:88px; } .kids-complete>.kids-character { max-height:27dvh; } }
-@media (prefers-reduced-motion:reduce) { .kids-guide[data-feedback] .kids-character,.kids-choice-scene[data-state=solved] .kids-next { animation-name:kids-gentle-feedback; } .kids-invitation-book { transform:none; } }
-html[data-reduced-motion=on] .kids-guide[data-feedback] .kids-character,html[data-reduced-motion=on] .kids-choice-scene[data-state=solved] .kids-next { animation-name:kids-gentle-feedback; }
+@media (prefers-reduced-motion:reduce) { .kids-guide[data-feedback] .kids-character,.kids-activity-board[data-state=solved] .kids-next { animation-name:kids-gentle-feedback; } .kids-invitation-book { transform:none; } }
+html[data-reduced-motion=on] .kids-guide[data-feedback] .kids-character,html[data-reduced-motion=on] .kids-activity-board[data-state=solved] .kids-next { animation-name:kids-gentle-feedback; }
 html[data-reduced-motion=on] .kids-invitation-book { transform:none; }
 
 /* Audio recovery stays at the outer left edge, apart from central next/home controls. */
