@@ -60,6 +60,12 @@ describe('글자 섬(섬 2) 유닛 생성기', () => {
     expect(same / answers.length).toBeLessThanOrEqual(0.7)
   })
 
+  it('그림 잇기(read-match)는 그림 순서가 늘 같지 않아 자리로 맞힐 수 없다', () => {
+    const orders = bundle.courses.flatMap(c => c.activities).filter(a => a.kind === 'read-match').map(a => (a as { shown: number[] }).shown.join(','))
+    expect(orders.length).toBeGreaterThan(1)
+    expect(new Set(orders).size).toBeGreaterThan(1)
+  })
+
   it('가르침 유닛은 새 낱말을 모두 쓰고, 되짚기 유닛은 같은 레벨 낱말만 다시 만난다', () => {
     for (const [i, plan] of plans.entries()) {
       const used = new Set(specs[i].words)

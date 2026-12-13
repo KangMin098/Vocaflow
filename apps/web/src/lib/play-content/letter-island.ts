@@ -294,7 +294,7 @@ function activityFor(kind: Kind, ctx: UnitContext, day: number, slot: number): K
       return { ...made, instruction: base.instruction, tiles: made.tiles.map(withLetterAudio) }
     }
     case 'read-pick': { const made = readPickActivity(reading[0] ?? a, pool, base.id, base.instructionAudio); if (!made) break; return { ...made, instruction: base.instruction } }
-    case 'read-match': { const made = readMatchActivity(rotate(pool.filter(w => /^[a-z]{2,8}$/.test(w.word)), turn), base.id, base.instructionAudio); if (!made) break; return { ...made, instruction: base.instruction } }
+    case 'read-match': { const made = readMatchActivity(rotate(pool.filter(w => /^[a-z]{2,8}$/.test(w.word)), turn), base.id, base.instructionAudio, ctx.index); if (!made) break; return { ...made, instruction: base.instruction } }
     case 'rhyme-match': {
       for (const target of [...reading, ...rotate(core, day + slot), ...pool]) { const made = fitsFrame(target.word) ? rhymeMatchActivity(target, pool, base.id, base.instructionAudio) : null; if (made) return { ...made, instruction: base.instruction } }
       break

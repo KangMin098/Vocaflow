@@ -3,7 +3,7 @@
   "tool": "ChatGPT image generation (user's ChatGPT session via Claude in Chrome), one conversation for all 11 sheets",
   "style": "flat vector illustration matching the Play Pip art: NO black outlines (shapes defined by color only, darker shade of the same color if needed), flat solid fills, at most one soft flat shadow, no gradients, no glossy highlights, no texture, rounded friendly shapes, bright palette, big-head cartoon people with simple dot eyes, no text",
   "layout_prompt": "square 4x4 grid sprite sheet of 16 separate icons on a pure white background, wide white gaps, nothing crossing cell borders, no grid lines, no text or letters; order left to right, top to bottom = LETTER_ISLAND_ART_ORDER (apps/web/src/lib/play-content/letter-island.ts); sheet 11 fills 13 cells",
-  "word_prompts": "each word given with a short picturable description (e.g. van = a small friendly minivan, bad = kid frowning with thumbs down, wife = smiling bride holding flowers, tell = kid whispering into a friend's ear)",
+  "word_prompts": "each word given with a short picturable description (e.g. van = a small friendly minivan, bad = kid frowning with thumbs down, wife = (patched) adult woman in everyday clothes at home, tell = kid whispering into a friend's ear)",
   "postprocess": "scripts/kids/letter-island/compose-word-sheet.py: edge flood-fill near-white (>232) to alpha, row gutters then per-row column gutters, bbox trim, fit 180px in 200px cells, 800x800 lossless webp",
   "review": "each sheet checked visually for word order and picture meaning before use (AI_REVIEWED by the producing session, not independent)",
   "outputs": {
@@ -21,7 +21,15 @@
     },
     "words-04.webp": {
       "source_png_sha256": "b2f4081e668619a435349b1058e1f775e48178d6d40e80b00d8dfc5720d970d1",
-      "sha256": "517ef60ddedbe41611702fd0c0c5b09fed25cf331aa049cfb52e54d7fd8173ad"
+      "sha256": "2d53f0bc403ac24357a5706d47688d75ba138d2f5f1540320e90ece86534f515",
+      "patched": {
+        "cell": "row1 col1",
+        "word": "husband",
+        "source_png_sha256": "a597956d7a4c9221b092508579a3404c4cf2f3ad01e55cabfc1706fa5cb2d9dd",
+        "why": "2026-12-13 Codex 검수: 결혼식 차림(신부·신랑)이 가족 애정을 넘는 연애 장면 — 집 앞 일상 옷차림 어른으로 교체",
+        "prompt": "2x1 sheet: husband = adult man in everyday clothes with grocery bag by house door; wife = adult woman in everyday clothes with watering can by same door; no wedding clothes, flowers or hearts",
+        "postprocess": "split-icon-sheet.py --cols 2 --rows 1 --size 200 --pad 10, pasted into the 200px cell"
+      }
     },
     "words-05.webp": {
       "source_png_sha256": "bcad4f673a4eb73f544fdf90ac32856c85dcb5933be714bbb609ab3e9eb8c1c3",
@@ -37,7 +45,15 @@
     },
     "words-08.webp": {
       "source_png_sha256": "d3deaea3c01506a20957f996f3fdd0b32a1e2d7f248e082295a4967d9fd5927b",
-      "sha256": "cbadaba1b8ba8503d8a1f0ba734bcfc89d9eaab84465277270e82e72a97da9a9"
+      "sha256": "48c3894f6dee90c1cd3e70c620d91360aab5ec31ec1492f98d7d8a1da7e3750b",
+      "patched": {
+        "cell": "row1 col2",
+        "word": "wife",
+        "source_png_sha256": "a597956d7a4c9221b092508579a3404c4cf2f3ad01e55cabfc1706fa5cb2d9dd",
+        "why": "2026-12-13 Codex 검수: 결혼식 차림(신부·신랑)이 가족 애정을 넘는 연애 장면 — 집 앞 일상 옷차림 어른으로 교체",
+        "prompt": "2x1 sheet: husband = adult man in everyday clothes with grocery bag by house door; wife = adult woman in everyday clothes with watering can by same door; no wedding clothes, flowers or hearts",
+        "postprocess": "split-icon-sheet.py --cols 2 --rows 1 --size 200 --pad 10, pasted into the 200px cell"
+      }
     },
     "words-09.webp": {
       "source_png_sha256": "28641d7031e393d6bdba55efef5cc59dda9ba384cd732ef6f0a03aca8350911c",

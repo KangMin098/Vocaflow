@@ -157,10 +157,11 @@ export function sentenceBuildActivity(page: { audio: string; line?: { text: stri
 }
 
 /** 읽고 그림 잇기: 서로 다른 낱말 3개(없으면 2개), 그림 순서는 돌려서 처음부터 맞지 않게. */
-export function readMatchActivity(words: readonly KidsWord[], id: string, instructionAudio: string): Extract<KidsActivity, { kind: 'read-match' }> | null {
+export function readMatchActivity(words: readonly KidsWord[], id: string, instructionAudio: string, turn = 0): Extract<KidsActivity, { kind: 'read-match' }> | null {
   const picked = [...new Map(words.filter(word => /^[a-z]{2,8}$/.test(word.word)).map(word => [word.word, word])).values()].slice(0, 3)
   if (picked.length < 2) return null
-  const shown = picked.length === 3 ? [2, 0, 1] : [1, 0]
+  // 그림 순서는 낱말 자리와 하나도 겹치지 않는 두 순열을 turn 으로 번갈아 쓴다(늘 같은 순서면 자리로 맞힌다 — Codex 검수 2026-12-13)
+  const shown = picked.length === 3 ? (turn % 2 === 0 ? [2, 0, 1] : [1, 2, 0]) : [1, 0]
   return { id, kind: 'read-match', instruction: '빛나는 낱말을 읽고 그림을 골라 이어요.', instructionAudio, words: picked, shown }
 }
 
