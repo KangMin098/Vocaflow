@@ -1,0 +1,101 @@
+{
+  "committed_at": "2026-12-13T04:43:41.500Z",
+  "seed": [
+    {
+      "source": "storyweaver",
+      "inserted": 0,
+      "skipped": 11,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "it s all the cat s fault|ravishankar",
+      "title": "It's All the Cat's Fault!",
+      "source": "storyweaver",
+      "source_id": "1281-it-s-all-the-cat-s-fault",
+      "book_id": "525cf461-a7cf-403d-b519-a11181784f68",
+      "state": "신규"
+    },
+    {
+      "key": "nanammal and kamalathal travel by air|raman",
+      "title": "Nanammal and Kamalathal Travel by Air",
+      "source": "storyweaver",
+      "source_id": "371473-nanammal-and-kamalathal-travel-by-air",
+      "book_id": "bdb63f80-d74f-451e-9f8d-5b6ad6582ee0",
+      "state": "신규"
+    },
+    {
+      "key": "annual haircut day once again|nilekani",
+      "title": "Annual Haircut Day- ONCE AGAIN!",
+      "source": "storyweaver",
+      "source_id": "162976-annual-haircut-day-once-again",
+      "book_id": "61548251-eaca-42fc-888b-aa9eb6fc48e3",
+      "state": "신규"
+    },
+    {
+      "key": "kaushik the kind detective|chokkan",
+      "title": "Kaushik, the Kind Detective",
+      "source": "storyweaver",
+      "source_id": "2171-kaushik-the-kind-detective",
+      "book_id": "a615de74-0c16-49bb-ab3d-187f747bff9d",
+      "state": "신규"
+    },
+    {
+      "key": "smarty pod curious pod in the case of the missing diary|mehta",
+      "title": "Smarty Pod & Curious Pod in The Case of the Missing Diary",
+      "source": "storyweaver",
+      "source_id": "295641-smarty-pod-curious-pod-in-the-case-of-the-missing-diary",
+      "book_id": "8505fb21-65c9-49e9-ae5e-e8c205e090db",
+      "state": "신규"
+    },
+    {
+      "key": "damayanti the detective|subramaniam",
+      "title": "Damayanti the Detective",
+      "source": "storyweaver",
+      "source_id": "517435-damayanti-the-detective",
+      "book_id": "9148f9a4-ba26-40b1-871c-a4a6b1e15eec",
+      "state": "신규"
+    },
+    {
+      "key": "maths at the mela|mandana",
+      "title": "Maths at the Mela",
+      "source": "storyweaver",
+      "source_id": "28736-maths-at-the-mela",
+      "book_id": "7863c473-4296-4675-b7b3-0081e98ea102",
+      "state": "신규"
+    },
+    {
+      "key": "stick your tongue out|ram",
+      "title": "Stick Your Tongue Out!",
+      "source": "storyweaver",
+      "source_id": "25932-stick-your-tongue-out",
+      "book_id": "9df8ffa3-31e3-4757-87a0-03d9d779fb02",
+      "state": "신규"
+    },
+    {
+      "key": "catch a ride on raindrops|vaidya",
+      "title": "Catch a Ride on Raindrops",
+      "source": "storyweaver",
+      "source_id": "66391-catch-a-ride-on-raindrops",
+      "book_id": "02e7a845-905c-4786-a539-bea87ffaa684",
+      "state": "신규"
+    },
+    {
+      "key": "once upon a coin|kumar",
+      "title": "Once upon a Coin",
+      "source": "storyweaver",
+      "source_id": "361246-once-upon-a-coin",
+      "book_id": "3795960b-45d8-4c82-b575-22c5e25ff56c",
+      "state": "신규"
+    },
+    {
+      "key": "kaka and munni|sharma",
+      "title": "Kaka and Munni: A Folktale from Punjab",
+      "source": "storyweaver",
+      "source_id": "207-kaka-and-munni-a-folktale-from-punjab",
+      "book_id": "5484d849-f7ea-48b8-9f73-b1a58e53d1a0",
+      "state": "신규"
+    }
+  ]
+}

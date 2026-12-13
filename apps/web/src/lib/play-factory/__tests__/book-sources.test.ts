@@ -10,8 +10,10 @@ import { PICTURE_BOOK_FILTER, tallyBank } from '../book-sources-server'
 describe('Play picture-book sources', () => {
   it('lists representative sources beyond StoryWeaver and says which importers keep page pictures', () => {
     expect(PLAY_BOOK_SOURCES.map(s => s.id)).toEqual(expect.arrayContaining(['storyweaver', 'book_dash', 'african_storybook', 'lets_read', 'gdl', 'room_to_read']))
-    expect(PLAY_BOOK_SOURCES.filter(s => s.ingest === 'pages').map(s => s.id)).toEqual(['storyweaver', 'room_to_read'])
-    expect(bookSourceOf('book_dash')?.ingest).toBe('text_only')
+    // 2026-12-13 쪽 그림 입고기 — Book Dash(PDF 렌더)·African Storybook·Let's Read·GDL(EPUB 그림)
+    expect(PLAY_BOOK_SOURCES.filter(s => s.ingest === 'pages').map(s => s.id)).toEqual(['storyweaver', 'book_dash', 'african_storybook', 'lets_read', 'gdl', 'room_to_read'])
+    expect(PLAY_BOOK_SOURCES.filter(s => s.ingest === 'text_only').map(s => s.id)).toEqual(['bloom', 'gutenberg'])
+    expect(bookSourceOf('book_dash')?.ingest).toBe('pages')
     expect(bookSourceOf('nope')).toBeNull()
   })
 
@@ -23,7 +25,8 @@ describe('Play picture-book sources', () => {
 
   it('blocks a book only when it has no page pictures', () => {
     expect(pagesBlocker('book_dash', 3)).toBeNull()
-    expect(pagesBlocker('book_dash', 0)).toContain('글만 저장')
+    expect(pagesBlocker('bloom', 0)).toContain('글만 저장')
+    expect(pagesBlocker('book_dash', 0)).toContain('다시 입고')
     expect(pagesBlocker('storyweaver', 0)).toContain('다시 입고')
     expect(pagesBlocker('mystery', 0)).toContain('mystery')
   })

@@ -169,6 +169,12 @@ export interface EpubContributor {
   role: string | null
 }
 
+/** 쪽 xhtml 의 <img> — path 는 zip 안 경로(쪽 파일 기준으로 풀었다). */
+export interface EpubImageRef {
+  path: string
+  alt: string | null
+}
+
 export interface EpubBook {
   title: string | null
   description: string | null
@@ -176,6 +182,26 @@ export interface EpubBook {
   contributors: EpubContributor[]
   /** spine 순서의 페이지별 문단 */
   pages: string[][]
+  /** spine 순서의 페이지별 <img>(pages 와 같은 길이). 없으면 삽화를 모른다. */
+  pageImages?: EpubImageRef[][]
+  /** OPF 가 표지(properties="cover-image")로 지정한 그림의 zip 경로 */
+  coverImagePath?: string | null
+  /** zip 안 그림 바이트(경로 → 바이트) — parseEpub 만 채운다(텍스트 고정 자료에는 없다). */
+  images?: ReadonlyMap<string, Uint8Array>
+}
+
+function pageImageRefs(html: string, pagePath: string): EpubImageRef[] {
+  const out: EpubImageRef[] = []
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    const src = m[0].match(/\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i)
+    const href = src?.[1] ?? src?.[2]
+    // 바깥 주소·data: 는 zip 항목이 아니다
+    if (!href || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) continue
+    const alt = m[0].match(/\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
+    const altText = tidyText(decodeEntities(alt?.[1] ?? alt?.[2] ?? ''))
+    out.push({ path: resolvePath(pagePath, href), alt: altText || null })
+  }
+  return out
 }
 
 function xmlTag(xml: string, name: string): string | null {
@@ -215,29 +241,47 @@ export function parseEpubFiles(files: ReadonlyMap<string, string>): EpubBook {
     if (name) contributors.push({ name, role: (m[1] && roles.get(m[1])) || null })
   }
   const pages: string[][] = []
-  for (const m of opf.matchAll(/<itemref\b[^>]*idref="([^"]+)"/g)) {
+  const pageImages: EpubImageRef[][] = []
+  const navIds = new Set(
+    [...opf.matchAll(/<item\b[^>]*>/g)]
+      .map((m) => m[0])
+      .filter((t) => /\bproperties="[^"]*\bnav\b/.test(t))
+      .map((t) => t.match(/\bid="([^"]+)"/)?.[1]),
+  )
+  for (const m of opf.matchAll(/<itemref\b[^>]*idref="([^"]+)"[^>]*>/g)) {
+    // 목차(nav · linear="no")는 책 쪽이 아니다 — 옛 GDL 정적 EPUB 은 spine 첫 항목이 목차라 표지가 본문으로 밀렸다(2026-12-13 실측)
+    if (navIds.has(m[1]!) || /\blinear="no"/.test(m[0])) continue
     const path = manifest.get(m[1]!)
     const html = path ? files.get(path) : undefined
-    if (html != null) pages.push(htmlToParagraphs(html))
+    if (html != null && path) {
+      pages.push(htmlToParagraphs(html))
+      pageImages.push(pageImageRefs(html, path))
+    }
   }
+  const coverItem = [...opf.matchAll(/<item\b[^>]*>/g)].map((m) => m[0]).find((t) => /\bproperties="[^"]*\bcover-image\b/.test(t))
+  const coverHref = coverItem?.match(/\bhref="([^"]+)"/)?.[1]
   return {
     title: xmlTag(opf, 'dc:title'),
     description: xmlTag(opf, 'dc:description'),
     publisher: xmlTag(opf, 'dc:publisher'),
     contributors,
     pages,
+    pageImages,
+    coverImagePath: coverHref ? resolvePath(opfPath, coverHref) : null,
   }
 }
 
-/** EPUB 바이트 → EpubBook. 텍스트(xml·xhtml·opf)만 읽는다. */
+/** EPUB 바이트 → EpubBook. 텍스트(xml·xhtml·opf)는 해석하고, 그림(jpg·png·webp·gif)은 바이트로 둔다. */
 export async function parseEpub(buf: Uint8Array): Promise<EpubBook> {
   const zip = await readZip(buf)
   const dec = new TextDecoder()
   const files = new Map<string, string>()
+  const images = new Map<string, Uint8Array>()
   for (const [name, data] of zip) {
     if (/\.(?:xml|opf|x?html?|ncx)$/i.test(name)) files.set(name, dec.decode(data))
+    else if (/\.(?:jpe?g|png|webp|gif)$/i.test(name)) images.set(name, data)
   }
-  return parseEpubFiles(files)
+  return { ...parseEpubFiles(files), images }
 }
 
 // ── 표기 보관 ──────────────────────────────────────────────────────────

@@ -272,18 +272,19 @@ Play 도서 큐레이션 대상은 StoryWeaver 만이 아니다. 판·그림 산
 
 | 원천 | 라이선스 | 입고기 | 은행(쪽 그림) | 카탈로그(권리 보류·거부) | Play 에서 |
 |---|---|---|---|---|---|
-| StoryWeaver | CC BY 4.0(책마다) | 쪽 그림+글 | 51(46) | 19,828(288) | 작업대에서 판·꾸러미 |
-| Book Dash | CC BY 4.0 전권 | **글만**(PDF 텍스트 층) | 5(0) | 214(0) | 쪽 그림 입고기 필요 — 편집 품질이 높아 1순위 |
-| African Storybook | CC BY 3.0/4.0 | 없음 | 0 | 994(73) | 입고기 필요 |
-| Let's Read Asia | CC BY · 일부 NC | 없음 | 0 | 1,287(758) | 입고기 필요, 권리 통과분만 |
-| Global Digital Library | CC BY·NC 섞임 | **글만**(EPUB) | 0 | 1,313(376) | 쪽 그림 입고 필요 |
+| StoryWeaver | CC BY 4.0(책마다) | 쪽 그림+글 — **12-13 본문 401 전면**(로그인 세션 필요) | 51(46) | 19,828(288) | 작업대에서 판·꾸러미 · 새 입고는 막힘 — 같은 Pratham 책은 Let's Read·GDL 판으로 |
+| Book Dash | CC BY 4.0 전권 | 쪽 그림+글(e-book PDF 쪽 WebP 렌더 · 그림 안에 글 인쇄) | 5(0) | 214(0) | 원문·그림 산책 · 옛 5권은 다시 처리 |
+| African Storybook | CC BY 3.0/4.0 | 쪽 그림+글(리더 HTML · 뒷표지 라이선스 재확인) | 0 | 994(73) | 카탈로그 CC BY 3.0 일부가 실제 NC — 입고기가 거부 |
+| Let's Read Asia | CC BY · 일부 NC | 쪽 그림+글(공개 API) | 0 | 1,287(758) | CC BY 만 |
+| Global Digital Library | CC BY·NC 섞임 | 쪽 그림+글(EPUB 안 그림을 바이트로 보관) | 0 | 1,313(376) | 옛 입고본은 다시 처리 |
 | Bloom Library | CC BY/SA·NC 섞임 | **글만** | 0 | 0 | 카탈로그 없음 |
 | Room to Read | StoryWeaver 판권 | 쪽 그림+글(StoryWeaver 입고기) | 0 | 192(192) | 권리 판정 보류 해제가 먼저 |
 | Gutenberg 아동 그림책 | 퍼블릭 도메인 | **글만** | 0(kids·그림책 표시분만) | — | 쪽 그림 입고 필요 |
 
 - 허브 「그림책·Play 판·꾸러미」 탭 맨 위 **그림책 원천** 표가 이 수를 조회 때 센다. 작업대·보드는 위 원천 전부의 은행 책을 다루고, 쪽 그림이 없는 책은 「쪽 그림 없음 — 판 불가」로 표시한다(내용 판정과 별개).
 - 원천 레벨이 없는 책은 V 레벨로 쓰임을 정한다: V0~1 원문 · V2 Play 판 · V3+ 그림 산책.
-- 다음 공급 확장의 병목은 주문이 아니라 **입고기의 쪽 그림 저장**이다(Book Dash PDF 쪽 이미지 · GDL EPUB 이미지). 이 표의 도서 수집 화면(/admin/curation)은 바뀌지 않았다.
+- 2026-12-13 쪽 그림 입고기 4종을 더했다(`packages/library-pipeline/src/ingest/` lets-read · african-storybook · gdl · book-dash). 모두 StoryWeaver 와 같은 계약 — 쪽 하나 = 문단 하나, `illustrations[].idx` = 문단 번호, 그림만 있는 쪽은 `' '` 자리 — 이고 `book-reader-assets` 에 SHA-256 내용 주소로 보관한다(`ARCHIVED_IMAGE_SOURCES`). GDL 은 EPUB 안 그림이라 `RawBook.image_bytes` 로 바이트를 넘기고, Book Dash 는 PDF 쪽 렌더를 `data:` URL 로 넘긴다(원천 주소로 남기지 않음).
+- 같은 날 Play 도서 슬레이트(밴드 V0·V1·V1~V2 × 24권)를 이 원천들로 골랐다 — `scripts/lcp/sourcing/runs/20261213-play-slate/report.md`.
 
 ## 출처
 

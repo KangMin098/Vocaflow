@@ -1,0 +1,166 @@
+// packages/library-pipeline/src/ingest/lets-read.test.ts
+// Let's Read ingester — 녹화한 실제 /v5/book/preview 응답(__fixtures__/lets-read-books.json, 2026-12-13)으로
+// 쪽·삽화 정합, 라이선스 거부, 표기, 표지를 본다.
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { ingestFromLetsRead, letsReadLicense, letsReadRawBook, type LetsReadDetail } from './lets-read'
+
+const NOW = new Date('2026-12-13T00:00:00Z')
+const fix = JSON.parse(readFileSync(join(__dirname, '__fixtures__', 'lets-read-books.json'), 'utf8')) as {
+  books: Record<string, LetsReadDetail>
+}
+const book = (id: string): LetsReadDetail => structuredClone(fix.books[id]!)
+const MY_FISH = '90b97600-dbac-447c-8f9e-9110e11e60a8' // Pratham Books 원작 · CC BY 4.0 · 11쪽
+const BEAUTIFUL_DAY = '4f793981-7e0b-467c-aad3-860e4d1a116b' // Book Dash · 글 없는 그림 쪽 · back.jpg
+const BROTHERS = '0670ebad-be5d-48ec-bb7e-ce786ed7629d' // Let's Read 원작 · 뒷표지 Questions
+const KABUGWASON = '5fb223fa-799b-4f2c-8f63-22bc597ec41c' // CC BY-NC 4.0
+
+function assertAligned(raw: ReturnType<typeof letsReadRawBook>) {
+  const paras = raw.raw_content.split('\n\n')
+  for (const ill of raw.illustrations ?? []) {
+    expect(ill.idx).toBeGreaterThanOrEqual(0)
+    expect(ill.idx).toBeLessThan(paras.length)
+    if (ill.alt) expect(paras[ill.idx]).toBe(ill.alt)
+    else expect(paras[ill.idx]).toBe(' ')
+  }
+  return paras
+}
+
+describe("Let's Read", () => {
+  it('쪽마다 한 문단 + 삽화 하나 — idx 가 문단 순서와 맞는다', () => {
+    const raw = letsReadRawBook(book(MY_FISH), NOW)
+    expect(raw.source).toBe('lets_read')
+    expect(raw.source_id).toBe(MY_FISH)
+    expect(raw.license).toBe('CC BY 4.0')
+    expect(raw.fetched_at).toEqual(NOW)
+    const paras = assertAligned(raw)
+    expect(paras).toHaveLength(11)
+    expect(raw.illustrations).toHaveLength(11)
+    expect(paras[0]).toBe('Kicchu woke up early one morning."It is time to catch some fish," he said yawning.')
+    expect(paras[10]).toMatch(/^What had happened\?/)
+    expect(raw.raw_content).not.toMatch(/<|&nbsp;|&amp;/)
+    expect(raw.illustrations![0]).toEqual({
+      idx: 0,
+      url: 'https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_2.jpg',
+      alt: paras[0],
+    })
+  })
+
+  it('글 없는 그림 쪽은 자리표시로 idx 를 지키고, 앞 표제 쪽·끝 빈 쪽·back.jpg 는 뺀다', () => {
+    const raw = letsReadRawBook(book(BEAUTIFUL_DAY), NOW)
+    const paras = assertAligned(raw)
+    // p-3(글·설명 없는 표제 그림) 제외, p-5…p-16 본문(p-8·p-16 은 그림만), p-17(설명 없음)·p-18 은 끝 정리 규칙대로, back.jpg 제외
+    expect(paras[0]).toMatch(/^"What a beautiful day," says Mom\./)
+    expect(paras[3]).toBe(' ')
+    expect(raw.illustrations!.find((i) => i.idx === 3)).toMatchObject({ url: expect.stringMatching(/\/p-8\.jpg$/) })
+    expect(raw.illustrations!.find((i) => i.idx === 3)!.alt).toBeUndefined()
+    expect(raw.illustrations!.some((i) => /back\.jpg$/.test(i.url))).toBe(false)
+    expect(raw.illustrations!.some((i) => /\/p-3\.jpg$/.test(i.url))).toBe(false)
+    expect(raw.illustrations!.some((i) => /\/p-16\.jpg$/.test(i.url))).toBe(true)
+    expect(paras.length).toBe(raw.illustrations!.length)
+    expect(paras.length).toBe(14) // p-5 … p-18
+  })
+
+  it('뒷표지 질문 쪽은 본문이 아니다', () => {
+    const raw = letsReadRawBook(book(BROTHERS), NOW)
+    const paras = assertAligned(raw)
+    expect(paras).toHaveLength(12)
+    expect(paras[11]).toBe('We go meet Dany, Sokha, and their older and younger brothers.')
+    expect(raw.raw_content).not.toMatch(/Questions|How many brothers/)
+    expect(raw.illustrations!.every((i) => /\/Images\/p-\d+\.png$/.test(i.url))).toBe(true)
+  })
+
+  it('표기 — 제목·글·그림·출판사·출처 주소·라이선스, 원작 주소가 다른 곳이면 함께', () => {
+    const raw = letsReadRawBook(book(MY_FISH), NOW)
+    const pa = raw.publication_attribution!
+    expect(pa.schema).toBe('vocaflow/book-attribution@1')
+    expect(pa.authors).toEqual(['Suraj J Menon'])
+    expect(pa.illustrators).toEqual(['Soumya Menon'])
+    expect(pa.publisher).toBe('Pratham Books')
+    expect(pa.license).toBe('CC BY 4.0')
+    expect(raw.attribution).toBe(pa.credit)
+    expect(pa.credit).toBe(
+      '"My fish!" "No, my fish!" (English), written by Suraj J Menon, illustrated by Soumya Menon, published by Pratham Books, ' +
+        "under a CC BY 4.0 license, via Let's Read (The Asia Foundation), " +
+        'https://www.letsreadasia.org/book/90b97600-dbac-447c-8f9e-9110e11e60a8?bookLang=4846240843956224, ' +
+        'originally published at https://storyweaver.org.in/stories/49-my-fish-no-my-fish.',
+    )
+    expect(pa.sources.map((s) => s.url)).toEqual([
+      'https://www.letsreadasia.org/book/90b97600-dbac-447c-8f9e-9110e11e60a8?bookLang=4846240843956224',
+      'https://storyweaver.org.in/stories/49-my-fish-no-my-fish',
+    ])
+    expect(raw.author).toBe('Suraj J Menon')
+    // Let's Read 원작은 원작 주소를 따로 남기지 않는다
+    const own = letsReadRawBook(book(BROTHERS), NOW).publication_attribution!
+    expect(own.sources).toHaveLength(1)
+    expect(own.illustrators).toEqual(['Sorn Srey Nuch', 'May Sak'])
+    expect(own.publisher).toBe("The Asia Foundation - Let's Read")
+  })
+
+  it('표지 = coverImageUrl, 설명 = description', () => {
+    const raw = letsReadRawBook(book(MY_FISH), NOW)
+    expect(raw.cover_image_url).toBe(
+      'http://storage.googleapis.com/lets-read-asia/assets/images/f5688df2-af13-4ca2-83ea-b2d0a16dfaa3.jpg',
+    )
+    expect(raw.description).toBe('A funny little story about three friends and three clever fish!')
+  })
+
+  it('NC 책은 거부한다(실제 응답)', () => {
+    expect(() => letsReadRawBook(book(KABUGWASON), NOW)).toThrow(/CC BY·CC0 만/)
+  })
+
+  it('라이선스 없음·Copyright·ND·SA·두 표기 불일치·뒷부분 NC 문구는 거부한다', () => {
+    const none = book(MY_FISH)
+    none.license = null
+    none.masterBookMetaData = { license: null }
+    expect(() => letsReadRawBook(none, NOW)).toThrow(/라이선스 표기 없음/)
+    for (const term of ['Copyright', 'All rights reserved', 'CC-BY-ND-4.0', 'CC-BY-SA-4.0', 'CC-BY-NC-ND-4.0']) {
+      const b = book(MY_FISH)
+      b.license = term
+      b.masterBookMetaData = { license: term }
+      expect(() => letsReadRawBook(b, NOW), term).toThrow(/lets_read/)
+    }
+    const mismatch = book(MY_FISH)
+    mismatch.masterBookMetaData = { license: 'CC-BY-NC-4.0' }
+    expect(() => letsReadRawBook(mismatch, NOW)).toThrow(/서로 다르다/)
+    const backNc = book(BROTHERS)
+    backNc.pages![backNc.pages!.length - 1]!.extractedLongContentValue = 'Illustrations licensed under CC BY-NC 4.0. NonCommercial use only.'
+    expect(() => letsReadRawBook(backNc, NOW)).toThrow(/NC·ND/)
+  })
+
+  it('license 용어 해석', () => {
+    expect(letsReadLicense('CC-BY-4.0')).toBe('CC BY 4.0')
+    expect(letsReadLicense('CC-BY-3.0')).toBe('CC BY 3.0')
+    expect(letsReadLicense('CC-BY-NC-SA-4.0')).toBe('CC BY-NC-SA 4.0')
+    expect(letsReadLicense('CC0')).toBe('CC0 1.0')
+    expect(letsReadLicense('Copyright')).toBeNull()
+    expect(letsReadLicense('')).toBeNull()
+  })
+
+  it('작가·출판사가 없으면 표기를 만들 수 없어 멈춘다 · 영어판이 아니면 멈춘다', () => {
+    const noPub = book(MY_FISH)
+    noPub.collaboratorsByRole = { ...noPub.collaboratorsByRole, PUBLISHER: [] }
+    expect(() => letsReadRawBook(noPub, NOW)).toThrow(/출처를 만들 수 없다/)
+    const other = book(MY_FISH)
+    other.languageId = '5018465005993984'
+    expect(() => letsReadRawBook(other, NOW)).toThrow(/영어 판본이 아니다/)
+  })
+
+  it('ingestFromLetsRead — 주입 fetch, 접두사 허용, 다른 책 응답은 거부', async () => {
+    const seen: string[] = []
+    const raw = await ingestFromLetsRead(`lets_read:${MY_FISH}`, {
+      fetchPreview: async (id) => {
+        seen.push(id)
+        return book(MY_FISH)
+      },
+      now: () => NOW,
+    })
+    expect(seen).toEqual([MY_FISH])
+    expect(raw.fetched_at).toEqual(NOW)
+    expect(raw.illustrations).toHaveLength(11)
+    await expect(ingestFromLetsRead(MY_FISH, { fetchPreview: async () => book(BROTHERS) })).rejects.toThrow(/요청과 다르다/)
+    await expect(ingestFromLetsRead('  ')).rejects.toThrow(/empty source_id/)
+    await expect(ingestFromLetsRead(KABUGWASON, { fetchPreview: async () => book(KABUGWASON) })).rejects.toThrow(/CC BY·CC0 만/)
+  })
+})

@@ -1,0 +1,37 @@
+{
+  "utterance": "Play 도서 슬레이트 밴드 A V0(소리·글자 섬) — african_storybook·gdl·book_dash·lets_read · 레벨·장르·유형 균형, 재미 우선",
+  "kind": "picture_book",
+  "genres": [],
+  "audience": "any",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "fit",
+  "count": 17,
+  "sources": [
+    "african_storybook",
+    "gdl",
+    "book_dash",
+    "lets_read"
+  ],
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": false
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}

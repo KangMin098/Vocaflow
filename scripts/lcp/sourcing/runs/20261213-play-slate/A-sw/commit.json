@@ -1,0 +1,69 @@
+{
+  "committed_at": "2026-12-13T04:43:17.445Z",
+  "seed": [
+    {
+      "source": "storyweaver",
+      "inserted": 0,
+      "skipped": 7,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "mango lick|goyal",
+      "title": "Mango Lick!",
+      "source": "storyweaver",
+      "source_id": "14160-mango-lick",
+      "book_id": "23474a9f-f41a-47db-8d8c-508acb54b65e",
+      "state": "신규"
+    },
+    {
+      "key": "see you tomorrow|agarwal",
+      "title": "See You Tomorrow",
+      "source": "storyweaver",
+      "source_id": "14511-see-you-tomorrow",
+      "book_id": "b37b96b2-c85a-4142-b7c3-472547b8a1c7",
+      "state": "신규"
+    },
+    {
+      "key": "let s count legs|cambodia",
+      "title": "Let's Count Legs",
+      "source": "storyweaver",
+      "source_id": "103141-let-s-count-legs",
+      "book_id": "f01d4d39-38bb-47c2-96a4-15d0edd4a9db",
+      "state": "신규"
+    },
+    {
+      "key": "guess the sound|kushwaha",
+      "title": "Guess The Sound",
+      "source": "storyweaver",
+      "source_id": "212811-guess-the-sound",
+      "book_id": "ed471b4b-de66-4a3f-8336-b0bb94d60d62",
+      "state": "신규"
+    },
+    {
+      "key": "ears|bannerjee",
+      "title": "Ears",
+      "source": "storyweaver",
+      "source_id": "446322-ears",
+      "book_id": "aa7b12ae-4aef-48ec-b062-422d2a14992c",
+      "state": "신규"
+    },
+    {
+      "key": "haathibhai|meghani",
+      "title": "Haathibhai",
+      "source": "storyweaver",
+      "source_id": "41026-haathibhai",
+      "book_id": "84980ce2-b25a-43ab-8840-4434d3337ada",
+      "state": "신규"
+    },
+    {
+      "key": "there you are|sonar",
+      "title": "There You Are! - A Spotting Book",
+      "source": "storyweaver",
+      "source_id": "641028-there-you-are-a-spotting-book",
+      "book_id": "b45b05f7-5028-4a40-9a84-cdcd7ce3c535",
+      "state": "신규"
+    }
+  ]
+}

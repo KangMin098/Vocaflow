@@ -50,7 +50,9 @@ describe('reviewBookForPlay', () => {
     const dash = { ...base, source: 'book_dash', publisher: 'Book Dash', swLevel: null, pageTexts: [], pageImages: 0 }
     const r = reviewBookForPlay({ ...dash, vLevel: 1 })
     expect(r).toMatchObject({ verdict: 'proceed', plan: 'original', communityBook: false })
-    expect(r.blocker).toContain('Book Dash 입고기는 글만 저장')
+    // 입고기가 쪽 그림을 내게 된 뒤(2026-12-13) 그림 없는 옛 입고본은 「다시 입고」
+    expect(r.blocker).toContain('다시 입고')
+    expect(reviewBookForPlay({ ...dash, source: 'bloom', vLevel: 1 }).blocker).toContain('글만 저장')
     expect(reviewBookForPlay({ ...dash, vLevel: 2 }).plan).toBe('play_edition')
     expect(reviewBookForPlay({ ...dash, vLevel: 5 }).plan).toBe('picture_walk')
     expect(reviewBookForPlay({ ...base, source: 'storyweaver', pageImages: 2 }).blocker).toBeNull()

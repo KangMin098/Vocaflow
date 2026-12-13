@@ -47,6 +47,10 @@ export const LIBRARY_BOOK_SOURCES = [
   'bloom',
   // 20261205120000 이전 CHECK 확장에 이미 포함(DB 허용 목록 확인 2026-12-05)
   'faded_page',
+  // Let's Read — DB source CHECK 에 이미 포함(2026-12-13 확인)
+  'lets_read',
+  // library_books_source_check 에 이미 포함(DB 허용 목록 확인 2026-12-13)
+  'african_storybook',
 ] as const satisfies readonly string[]
 const LIBRARY_SOURCES = LIBRARY_BOOK_SOURCES
 

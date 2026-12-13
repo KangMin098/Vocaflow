@@ -1,0 +1,880 @@
+{
+ "recorded_at": "2026-12-13",
+ "endpoint": "https://letsreadasia.org/api/v5/book/preview/language/4846240843956224/book/{masterBookId}",
+ "note": "Trimmed real responses (fields the ingester reads). Images not stored.",
+ "books": {
+  "90b97600-dbac-447c-8f9e-9110e11e60a8": {
+   "id": "90b97600-dbac-447c-8f9e-9110e11e60a8",
+   "masterBookId": "90b97600-dbac-447c-8f9e-9110e11e60a8",
+   "name": "\"My fish!\" \"No, my fish!\"",
+   "description": "A funny little story about three friends and three clever fish!",
+   "coverImageUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/f5688df2-af13-4ca2-83ea-b2d0a16dfaa3.jpg",
+   "languageId": "4846240843956224",
+   "signLanguageId": null,
+   "signLanguage": null,
+   "license": "CC-BY-4.0",
+   "masterBookMetaData": {
+    "license": "CC-BY-4.0",
+    "originalUrl": "https://storyweaver.org.in/stories/49-my-fish-no-my-fish"
+   },
+   "collaboratorsByRole": {
+    "EDITOR": [],
+    "AUTHOR": [
+     {
+      "name": "Suraj J Menon"
+     }
+    ],
+    "CONTRIBUTOR": [],
+    "ILLUSTRATOR": [
+     {
+      "name": "Soumya Menon"
+     }
+    ],
+    "NARRATOR": [],
+    "PUBLISHER": [
+     {
+      "name": "Pratham Books"
+     }
+    ],
+    "DESIGNER": [],
+    "ORGANIZATION": [],
+    "SIGNER": [],
+    "AMBASSADOR": []
+   },
+   "readingLevel": "1",
+   "totalPages": 11,
+   "originalUrl": "https://storyweaver.org.in/stories/49-my-fish-no-my-fish",
+   "slug": null,
+   "notes": null,
+   "pages": [
+    {
+     "pageNum": 2,
+     "extractedLongContentValue": "Kicchu woke up early one morning.\"It is time to catch some fish,\" he said yawning.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_2.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-2.jpg",
+     "imageWidth": 959,
+     "imageHeight": 944,
+     "alttext": "A boy stretches and yawns as big as he can. The sun shines through the window and a field mouse sits next to his bed.",
+     "deleted": false
+    },
+    {
+     "pageNum": 3,
+     "extractedLongContentValue": "He met Choru on the way to the pond. They were best friends who played all day long.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_3.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-3.jpg",
+     "imageWidth": 959,
+     "imageHeight": 945,
+     "alttext": "Kicchu walks up to a friend along a dirt path. Both boys carry a fishing pole.",
+     "deleted": false
+    },
+    {
+     "pageNum": 4,
+     "extractedLongContentValue": "Munia saw them marching with their fishing rods. \"We are going to the pond to catch fish. Come along Munia, if you wish.\"<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_4.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-4.jpg",
+     "imageWidth": 959,
+     "imageHeight": 944,
+     "alttext": "The boys look back and see a girl with braids and a flower-patterned dress standing next to a palm tree. Her cat is by her feet.",
+     "deleted": false
+    },
+    {
+     "pageNum": 5,
+     "extractedLongContentValue": "Little Munia thought for sometime. \"Please don’t do that,\" she said, \"without water, the fish will die.\"<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_5.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-5.jpg",
+     "imageWidth": 959,
+     "imageHeight": 944,
+     "alttext": "The boys look surprised as the girl shouts and wave at them. Her cat looks worried.",
+     "deleted": false
+    },
+    {
+     "pageNum": 6,
+     "extractedLongContentValue": "They did not listen to what Munia had to say. They headed to the pond straight away.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_6.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-6.jpg",
+     "imageWidth": 959,
+     "imageHeight": 944,
+     "alttext": "Kicchu and Choru laugh and walk away as Munia and her cat run after them. Their village is seen in the background.",
+     "deleted": false
+    },
+    {
+     "pageNum": 7,
+     "extractedLongContentValue": "Kicchu and Choru sat waiting by the pond. Two fish swam across, one thin and another round.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_7.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-7.jpg",
+     "imageWidth": 959,
+     "imageHeight": 944,
+     "alttext": "Kicchu, Choru, Munia, and the cat sit on top of a rock to fish. A crab, snake, and a few fish are seen in and around the rock.",
+     "deleted": false
+    },
+    {
+     "pageNum": 8,
+     "extractedLongContentValue": "Then came the third fish, the biggest one they had seen. Munia said laughing, \"It is bigger than Appa’s feet!\"<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_8.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-8.jpg",
+     "imageWidth": 959,
+     "imageHeight": 944,
+     "alttext": "The three children shout and laugh as a big fish swims toward their fishing lines.",
+     "deleted": false
+    },
+    {
+     "pageNum": 9,
+     "extractedLongContentValue": "Kicchu and Choru held on tight to their rods. Kicchu screamed, \"MY FISH!\" Choru also screamed, \"NO... MY FISH!\"<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_9.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-9.jpg",
+     "imageWidth": 959,
+     "imageHeight": 944,
+     "alttext": "Kicchu and Choru argue with each other. Munia and the cat watch worried.",
+     "deleted": false
+    },
+    {
+     "pageNum": 10,
+     "extractedLongContentValue": "Kicchu pulled hard... Choru pulled harder...<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_10.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-10.jpg",
+     "imageWidth": 959,
+     "imageHeight": 944,
+     "alttext": "Kicchu and Choru have caught something. They lean back and pull their fishing poles with all their strength.",
+     "deleted": false
+    },
+    {
+     "pageNum": 11,
+     "extractedLongContentValue": "PHAAATTT! Both the rods broke. THUDDD! Kicchu fell to the ground. SSSPPLAASH! Choru fell into the water.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_11.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-11.jpg",
+     "imageWidth": 959,
+     "imageHeight": 944,
+     "alttext": "The poles break in half. Kicchu boy hits his head and Choru falls into the water.",
+     "deleted": false
+    },
+    {
+     "pageNum": 12,
+     "extractedLongContentValue": "What had happened? What do you think? The fish had tied up both the strings!<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/90b97600-dbac-447c-8f9e-9110e11e60a8/image_12.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-12.jpg",
+     "imageWidth": 959,
+     "imageHeight": 944,
+     "alttext": "Under the water, the fish smile and laugh. They have wrapped the fishing lines around rocks and tangled everything together.",
+     "deleted": false
+    }
+   ]
+  },
+  "4f793981-7e0b-467c-aad3-860e4d1a116b": {
+   "id": "4f793981-7e0b-467c-aad3-860e4d1a116b",
+   "masterBookId": "4f793981-7e0b-467c-aad3-860e4d1a116b",
+   "name": "A Beautiful Day",
+   "description": "It’s a beautiful day for a picnic. Everyone wants to join in the fun.",
+   "coverImageUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/ade7a932-3a5a-41e4-9146-ee14695fabdc.jpg",
+   "languageId": "4846240843956224",
+   "signLanguageId": null,
+   "signLanguage": null,
+   "license": "CC-BY-4.0",
+   "masterBookMetaData": {
+    "license": "CC-BY-4.0",
+    "originalUrl": "http://bookdash.org/a-beautiful-day-by-lindy-pelzl-elana-bregin-and-raeesah-vawda/"
+   },
+   "collaboratorsByRole": {
+    "EDITOR": [],
+    "AUTHOR": [
+     {
+      "name": "Elana Bregin"
+     }
+    ],
+    "CONTRIBUTOR": [],
+    "ILLUSTRATOR": [
+     {
+      "name": "Liny Pelzl"
+     }
+    ],
+    "NARRATOR": [],
+    "PUBLISHER": [
+     {
+      "name": "Book Dash"
+     }
+    ],
+    "DESIGNER": [],
+    "ORGANIZATION": [],
+    "SIGNER": [],
+    "AMBASSADOR": []
+   },
+   "readingLevel": "1",
+   "totalPages": 16,
+   "originalUrl": "http://bookdash.org/a-beautiful-day-by-lindy-pelzl-elana-bregin-and-raeesah-vawda/",
+   "slug": null,
+   "notes": null,
+   "pages": [
+    {
+     "pageNum": 3,
+     "extractedLongContentValue": "",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-3.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-3.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 5,
+     "extractedLongContentValue": "\"What a beautiful day,\" says Mom. <br/>\"Wake up Nicholas.\" <br/>\"Hello sun,\" says Nicholas. <br/>\"Good morning birds.\"<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-5.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-5.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "A little boy stretches with the sun rising outside the window next to his bed. His mother waves at him with her younger daughter on her back.",
+     "deleted": false
+    },
+    {
+     "pageNum": 6,
+     "extractedLongContentValue": "\"It’s a lovely day,\" says Dad. <br/>\"Let’s have a picnic by the river.\" <br/>\"Can my friend Jacob come?\" asks Nicholas.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-6.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-6.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "Nicholas and his father sit at their table and have breakfast. A friend of the boy waves at him through the window.",
+     "deleted": false
+    },
+    {
+     "pageNum": 7,
+     "extractedLongContentValue": "\"Don’t forget me. I love picnics!\" says Donkey. <br/>\"And me. I want to come too!\" says Dog. <br/>\"Follow us,\" say the birds.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-7.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-7.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "Nicholas and Jacob hug. They stand surrounded by a laughing donkey, a jumping dog, a monkey, and a flock of red birds.",
+     "deleted": false
+    },
+    {
+     "pageNum": 8,
+     "extractedLongContentValue": "",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-8.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-8.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "The father carries the picnic basket on his head. He is followed by the mother, the baby, Nicholas, Jacob, the donkey, and the dog.",
+     "deleted": false
+    },
+    {
+     "pageNum": 9,
+     "extractedLongContentValue": "\"I’ll race you to that tree,\" Nicholas says.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-9.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-9.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "Nicholas and Jacob stand next to a giant fern and the jumping dog. Nicolas points toward a large tree at the top of the hill.",
+     "deleted": false
+    },
+    {
+     "pageNum": 10,
+     "extractedLongContentValue": "\"I won, I won,\" says Donkey. <br/>\"Not fair,\" says Nicholas. \"You’ve got four legs.\"<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-10.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-10.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "The donkey laughs next to Nicholas who is breathing heavily next to the tree. The monkey sits on a branch and the birds fly around them.",
+     "deleted": false
+    },
+    {
+     "pageNum": 11,
+     "extractedLongContentValue": "\"Look what I can do,\" says Nicholas. <br/>\"I bet you can’t do this,\" says Jacob.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-11.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-11.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "Everyone starts to play. The boys practice handstands. The dog rolls around. The monkey hangs from the tree branch upside down.",
+     "deleted": false
+    },
+    {
+     "pageNum": 12,
+     "extractedLongContentValue": "\"Here’s our picnic spot,\" says Dad.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-12.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-12.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "The mother and father smile and stand next to a beautiful stream with fish swimming in it. A toucan sits on a tree behind them.",
+     "deleted": false
+    },
+    {
+     "pageNum": 13,
+     "extractedLongContentValue": "\"Race you to the water!\" says Jacob.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-13.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-13.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "Nicholas, Jacob, the donkey, and the dog all jump into the water and start playing.",
+     "deleted": false
+    },
+    {
+     "pageNum": 14,
+     "extractedLongContentValue": "\"Come and eat, boys and girls,\" says Mom.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-14.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-14.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "The family sit on a blanket to eat lunch. The donkey eats grass nearby.",
+     "deleted": false
+    },
+    {
+     "pageNum": 15,
+     "extractedLongContentValue": "\"Time to go home,\" says Mom. <br/>\"Say goodbye to Jacob.\"<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-15.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-15.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "As the sun sets, Nicolas and Jacob wave goodbye as Nicolas and his mom drop Jacob off at his home.",
+     "deleted": false
+    },
+    {
+     "pageNum": 16,
+     "extractedLongContentValue": "",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-16.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-16.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "Nicholas sleeps in his bed with his dog. Outside the donkey sleeps underneath a tree and a sky filled with stars.",
+     "deleted": false
+    },
+    {
+     "pageNum": 17,
+     "extractedLongContentValue": "",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-17.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-17.jpg",
+     "imageWidth": 1200,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 18,
+     "extractedLongContentValue": "",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/p-18.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-18.jpg",
+     "imageWidth": 600,
+     "imageHeight": 600,
+     "alttext": "A monkey runs across the ground.",
+     "deleted": false
+    },
+    {
+     "pageNum": 19,
+     "extractedLongContentValue": "",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/4f793981-7e0b-467c-aad3-860e4d1a116b/Images/back.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-19.jpg",
+     "imageWidth": 534,
+     "imageHeight": 600,
+     "alttext": "Logo of Book Dash",
+     "deleted": false
+    }
+   ]
+  },
+  "0670ebad-be5d-48ec-bb7e-ce786ed7629d": {
+   "id": "29ee2dbf-1542-4d51-a667-3748cb93b2b0",
+   "masterBookId": "0670ebad-be5d-48ec-bb7e-ce786ed7629d",
+   "name": "Older and Younger Brother",
+   "description": "The girls in the story have older and younger brothers. What are their names? Do you have any brothers?",
+   "coverImageUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/1ee8651d-cd8e-4269-a9d7-832a45bf64f5.png",
+   "languageId": "4846240843956224",
+   "signLanguageId": null,
+   "signLanguage": null,
+   "license": "CC-BY-4.0",
+   "masterBookMetaData": {
+    "license": "CC-BY-4.0",
+    "originalUrl": "https://www.letsreadasia.org/"
+   },
+   "collaboratorsByRole": {
+    "EDITOR": [],
+    "AUTHOR": [
+     {
+      "name": "All Children Reading - Cambodia"
+     }
+    ],
+    "CONTRIBUTOR": [],
+    "ILLUSTRATOR": [
+     {
+      "name": "Sorn Srey Nuch"
+     },
+     {
+      "name": "May Sak"
+     }
+    ],
+    "NARRATOR": [],
+    "PUBLISHER": [
+     {
+      "name": "The Asia Foundation - Let's Read"
+     }
+    ],
+    "DESIGNER": [],
+    "ORGANIZATION": [],
+    "SIGNER": [],
+    "AMBASSADOR": []
+   },
+   "readingLevel": "2",
+   "totalPages": 13,
+   "originalUrl": "https://www.letsreadasia.org/",
+   "slug": "older-and-younger-brother",
+   "notes": "The original work of this book was made possible through the collaboration between The Asia Foundation's Let's Read Cambodia and The All Children Reading- Cambodia for the national program called Komar Rien Komar Cheh, a program of the Ministry of Education, Youth and Sport (MoEYS) that is designed to ensure all students gain a solid foundation in Khmer literacy and maths during their first years at school. ",
+   "pages": [
+    {
+     "pageNum": 1,
+     "extractedLongContentValue": "Dany has two younger brothers.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-1.png",
+     "imageType": null,
+     "imageName": "p-1.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 2,
+     "extractedLongContentValue": "Dany is the oldest child.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-2.png",
+     "imageType": null,
+     "imageName": "p-2.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 3,
+     "extractedLongContentValue": "Dany’s younger brothers are Daro and Dara.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-3.png",
+     "imageType": null,
+     "imageName": "p-3.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 4,
+     "extractedLongContentValue": "Dany and her younger brothers play soccer.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-4.png",
+     "imageType": null,
+     "imageName": "p-4.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 5,
+     "extractedLongContentValue": "Sokha has two older brothers.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-5.png",
+     "imageType": null,
+     "imageName": "p-5.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 6,
+     "extractedLongContentValue": "Sokha is the youngest child.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-6.png",
+     "imageType": null,
+     "imageName": "p-6.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 7,
+     "extractedLongContentValue": "Sokha’s older brothers are Sokhom and Sokhorn.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-7.png",
+     "imageType": null,
+     "imageName": "p-7.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 8,
+     "extractedLongContentValue": "Sokha and her older brothers go swimming.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-8.png",
+     "imageType": null,
+     "imageName": "p-8.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 9,
+     "extractedLongContentValue": "I have a younger brother and an older brother.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-9.png",
+     "imageType": null,
+     "imageName": "p-9.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 10,
+     "extractedLongContentValue": "My older brother’s name is Pros.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-10.png",
+     "imageType": null,
+     "imageName": "p-10.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 11,
+     "extractedLongContentValue": "My younger brother’s name is Vitou.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-11.png",
+     "imageType": null,
+     "imageName": "p-11.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 12,
+     "extractedLongContentValue": "We go meet Dany, Sokha, and their older and younger brothers.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/p-12.png",
+     "imageType": null,
+     "imageName": "p-12.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 13,
+     "extractedLongContentValue": "<strong>Questions</strong><br/>1. How many brothers does Dany have? <br/>2. What game do Dany and her brothers like to play? <br/>3. What are the names of Sokha's older brothers? <br/>4. Do you have brothers or sisters? If you do, how many do you have? What are their names? If you don't have brothers or sisters, who do you know who does?<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/0670ebad-be5d-48ec-bb7e-ce786ed7629d/Images/back.png",
+     "imageType": null,
+     "imageName": "p-13.jpg",
+     "imageWidth": 424,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    }
+   ]
+  },
+  "5fb223fa-799b-4f2c-8f63-22bc597ec41c": {
+   "id": "d16e6e00-5019-4432-9efe-30df16d365b0",
+   "masterBookId": "5fb223fa-799b-4f2c-8f63-22bc597ec41c",
+   "name": "  Kabugwason and the Stars",
+   "description": "  Ason isn't sure why she always feels sad when she looks at the stars at night. Her grandmother teaches her all about the stars and why they're so important to their family.",
+   "coverImageUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/f95b5dba-6eae-4ce8-85d4-dd53322013be.jpg",
+   "languageId": "4846240843956224",
+   "signLanguageId": null,
+   "signLanguage": null,
+   "license": "CC-BY-NC-4.0",
+   "masterBookMetaData": {
+    "license": "CC-BY-NC-4.0",
+    "originalUrl": "https://www.letsreadasia.org"
+   },
+   "collaboratorsByRole": {
+    "EDITOR": [],
+    "AUTHOR": [
+     {
+      "name": "Kea Chiva"
+     }
+    ],
+    "CONTRIBUTOR": [
+     {
+      "name": "USAID's ABC+: Advancing Basic Education in the Philippines"
+     }
+    ],
+    "ILLUSTRATOR": [
+     {
+      "name": "DK Terbio"
+     }
+    ],
+    "NARRATOR": [],
+    "PUBLISHER": [
+     {
+      "name": "The Asia Foundation - Let's Read"
+     }
+    ],
+    "DESIGNER": [],
+    "ORGANIZATION": [],
+    "SIGNER": [],
+    "AMBASSADOR": []
+   },
+   "readingLevel": "4",
+   "totalPages": 22,
+   "originalUrl": "https://www.letsreadasia.org",
+   "slug": "kabugwasun-and-the-stars",
+   "notes": null,
+   "pages": [
+    {
+     "pageNum": 1,
+     "extractedLongContentValue": "One night, while the moon shines so bright, Ason frowns while looking at the stars. <br/>",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-1.png",
+     "imageType": null,
+     "imageName": "p-1.png",
+     "imageWidth": 1200,
+     "imageHeight": 602,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 2,
+     "extractedLongContentValue": "\"Ason, why are you frowning?\" asked <em>Ulang</em> Bayi as she sat on a hammock and opened her <em>maskada</em>.",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-2.png",
+     "imageType": null,
+     "imageName": "p-2.png",
+     "imageWidth": 1200,
+     "imageHeight": 1187,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 3,
+     "extractedLongContentValue": "Ason turned to her grandmother and answered, \"I get sad every time I see the full moon and the stars.\"",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-3.png",
+     "imageType": null,
+     "imageName": "p-3.png",
+     "imageWidth": 1200,
+     "imageHeight": 1187,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 4,
+     "extractedLongContentValue": "Ulang Bayi looked at her granddaughter and smiled, \"Come sit here in the hammock. I'll tell you the story of the different constellations.\" <br/>\"Okay, Ulang! I'm excited to hear your story!\" Ason replied.<br/>\"Whenever the sun sets, and the moon starts to rise, the stars slowly begin to appear in the night skies,\" said Ulang Bayi as she started the story.",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-4.png",
+     "imageType": null,
+     "imageName": "p-4.png",
+     "imageWidth": 1200,
+     "imageHeight": 589,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 5,
+     "extractedLongContentValue": "\"The constellation that forms a circle is called <em>Moroporo</em>. It's composed of seven stars, and serves as a basis of our yearly calendar.\"",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-5.png",
+     "imageType": null,
+     "imageName": "p-5.png",
+     "imageWidth": 525,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 6,
+     "extractedLongContentValue": "\"<em>Balatik</em> is the constellation that's shaped like a weapon used to hunt wild boars.\"",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-6.png",
+     "imageType": null,
+     "imageName": "p-6.png",
+     "imageWidth": 508,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 7,
+     "extractedLongContentValue": "\"There's also a constellation which is really hard to find. They call it <em>Sampuk-maya</em>. It's always found between Balatik and Moroporo.\"",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-7.png",
+     "imageType": null,
+     "imageName": "p-7.png",
+     "imageWidth": 481,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 8,
+     "extractedLongContentValue": "\"<em>Krus-nga-Nagatabuli</em> is considered the <em>tumanduk</em>'s clock. If it looks reversed in the sky, it means that it's three in the morning.\"",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-8.png",
+     "imageType": null,
+     "imageName": "p-8.png",
+     "imageWidth": 508,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 9,
+     "extractedLongContentValue": "\"These constellations are all considered guides for the tumanduk whenever they farm, fish, and hunt,\" Ulang Bayi shared.",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-9.png",
+     "imageType": null,
+     "imageName": "p-9.png",
+     "imageWidth": 590,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 10,
+     "extractedLongContentValue": "\"So Ason, I have a question for you. What's the name of the star that's closest to Earth? Can you guess?\" <br/>\"Hmmm. I don't have any idea, Ulang,\" Ason responded.",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-10.png",
+     "imageType": null,
+     "imageName": "p-10.png",
+     "imageWidth": 590,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 11,
+     "extractedLongContentValue": "\"It's the sun. The sun is considered a star, and it's the closest one to Earth. There are different kinds of stars. They have different colors, seasons, sizes, brightness, and heat,\" Ulang explained.",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-11.png",
+     "imageType": null,
+     "imageName": "p-11.png",
+     "imageWidth": 590,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 12,
+     "extractedLongContentValue": "\"Really, Ulang? The sun's also a star?!\"<br/>\"Yes, Ason. It's a yellow-reddish star which brings light to our world!\"<br/>",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-12.png",
+     "imageType": null,
+     "imageName": "p-12.png",
+     "imageWidth": 1200,
+     "imageHeight": 1182,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 13,
+     "extractedLongContentValue": "\"Whoa!\" Ason shouted all of a sudden. \"Did you see that, Ulang? Why are those stars falling?\" Ason's eyes grew wide in wonder.",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-13.png",
+     "imageType": null,
+     "imageName": "p-13.png",
+     "imageWidth": 1200,
+     "imageHeight": 1224,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 14,
+     "extractedLongContentValue": "\"Ah, what you just saw are called <i>Burolakaw</i>. Burolakaw are also called shooting stars. Once they reach the ground, they're called <i>Dulis</i>, or meteorites\" explained Ulang Bayi.&nbsp;<br/>",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-14.png",
+     "imageType": null,
+     "imageName": "p-14.png",
+     "imageWidth": 572,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 15,
+     "extractedLongContentValue": "\"Wow, I'm learning a lot tonight. What else, Ulang? I want to learn more from you!\" Ason exclaimed.<br/>\"Before we sleep, Ason, you should also know that you...\"<br/>",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-15.png",
+     "imageType": null,
+     "imageName": "p-15.png",
+     "imageWidth": 598,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 16,
+     "extractedLongContentValue": "\"What is it, Ulang?\" Ason asked excitedly.<br/>\"That you are also a star,\" Ulang replied. <br/>\"What? How am I also a star, Ulang?\" Ason asked.",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-16.png",
+     "imageType": null,
+     "imageName": "p-16.png",
+     "imageWidth": 1200,
+     "imageHeight": 1193,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 17,
+     "extractedLongContentValue": "\"Your nickname is Ason, but your full name is <i>Kabugwason</i>. <i>​</i><i>Kabugwason</i> is the bright star that's seen every day at dawn. You're my beloved star given to me by your <i>Nanay</i> and <i>Tatay</i>,\" explained Ulang Bayi.&nbsp;<br/>Kabugsawan: Jupiter<br/>nanay: mother<br/>tatay: father",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-17.png",
+     "imageType": null,
+     "imageName": "p-17.png",
+     "imageWidth": 1200,
+     "imageHeight": 1178,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 18,
+     "extractedLongContentValue": "\"I really miss Nanay and Tatay. Now I know why I always feel sad whenever I see the moon and the stars,\" said Kabugwason.  <br/>",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-18.png",
+     "imageType": null,
+     "imageName": "p-18.png",
+     "imageWidth": 1200,
+     "imageHeight": 1178,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 19,
+     "extractedLongContentValue": "\"Ason, whenever you feel sad always remember that your Nanay and Tatay are guiding you.  They're one amongst the millions of stars shining in our night sky,\" explained Ulang Bayi. <br/>\"Thank you, Ulang. Even if Nanay and Tatay are gone, you're still here with me, loving me, always,\" Kabugawson said while tightly hugging her Ulang Bayi.",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-19.png",
+     "imageType": null,
+     "imageName": "p-19.png",
+     "imageWidth": 1200,
+     "imageHeight": 596,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 20,
+     "extractedLongContentValue": "&nbsp;<br/>",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-20.png",
+     "imageType": null,
+     "imageName": "p-20.png",
+     "imageWidth": 484,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 21,
+     "extractedLongContentValue": "<b>Wonderful Words</b><br/><br/>​<i>nanay</i>: mother<br/>​<i>tatay</i>: father<br/><i>Kabugwasun</i>: Jupiter<br/><i>burolakaw:</i> shooting stars<br/><i>dulis</i>: meteorites",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5fb223fa-799b-4f2c-8f63-22bc597ec41c/Images/p-21.png",
+     "imageType": null,
+     "imageName": "p-21.png",
+     "imageWidth": 474,
+     "imageHeight": 600,
+     "alttext": "",
+     "deleted": false
+    },
+    {
+     "pageNum": 24,
+     "extractedLongContentValue": "This book was developed as part of the ABC+: Advancing Basic Education in the Philippines project. ABC+ is a partnership of USAID and the Department of Education (DepEd), implemented by RTI International together with The Asia Foundation, SIL LEAD, and Florida State University. <br/>This book was quality assured by Donald T. Genine, EPS-LRMS, Celestino S. Dalumpines IV, EPS-Filipino, and Schubert Anthony C. Sialongo, EPS-LRMS, and was approved for publishing by the Department of Education Region VI - Western Visayas Learning Resource Management Section (LRMS) of the Curriculum and Learning Management Division (CLMD). <br/>This book was also evaluated by Joven Guion, Glenn Marion Encila and Ma. Adrilyn Lacurom, and field tested by Fatima Rafols.<br/>If you copy and distribute this work in its entirety, without making changes to content or illustrations, please label the work as follows: “Reproduced on the basis of an original work developed under the USAID ABC+: Advancing Basic Education in the Philippines project and licensed under the Creative Commons Attribution-NonCommercial 4. 0 International License.” <br/>If you create a translation of this work, please use the following label on your work: “Translated from an original work developed under the USAID ABC+: Advancing Basic Education in the Philippines project and licensed under the Creative Commons Attribution-NonCommercial 4. 0 International License.” <br/>If you create an adaptation of this work, please use the following label on your work: “This is an adaptation of an original work developed under the USAID ABC+: Advancing Basic Education in the Philippines project and licensed under the Creative Commons Attribution-NonCommercial 4. 0 International License.”<br/><br/>",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/assets/images/acf765f0-68bf-4eaf-9cca-c1d9eb38235f.jpg",
+     "imageType": null,
+     "imageName": "p-24.jpg",
+     "imageWidth": 3300,
+     "imageHeight": 1044,
+     "alttext": "",
+     "deleted": false
+    }
+   ]
+  }
+ }
+}

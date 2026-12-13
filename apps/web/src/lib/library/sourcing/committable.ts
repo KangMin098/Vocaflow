@@ -89,7 +89,7 @@ export interface CommittableSplit {
 }
 
 /** 로컬 도서 처리 경로가 실제로 지원하는 소스. CHECK 허용은 본문 수집 구현을 뜻하지 않는다. */
-export const BOOK_BODY_SOURCES = ['gutenberg', 'standard_ebooks', 'wikibooks', 'wikisource', 'librivox', 'openstax', 'simple_wikipedia', 'storyweaver', 'pressbooks', 'gdl', 'book_dash', 'faded_page', 'bloom'] as const
+export const BOOK_BODY_SOURCES = ['gutenberg', 'standard_ebooks', 'wikibooks', 'wikisource', 'librivox', 'openstax', 'simple_wikipedia', 'storyweaver', 'pressbooks', 'gdl', 'book_dash', 'faded_page', 'bloom', 'lets_read', 'african_storybook'] as const
 
 /**
  * 선정한 판본들의 소스를 적재 가능/거부로 가른다. commit 은 refused 가 하나라도 있으면 쓰지 않는다.

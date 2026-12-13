@@ -10,7 +10,7 @@
 // 라이선스: 목록 license 용어(CC-BY-4.0 …)가 CC BY·CC0 여야 하고, 책 안 표기가 NC·ND·저작권 유보를 말하면 멈춘다.
 // 표기: 표지 크레디트 + Story Attribution 구간 → raw.attribution(curation_metadata.attribution 로 보관).
 
-import type { RawBook } from '../types'
+import type { BookIllustration, RawBook } from '../types'
 import { assertPictureBookLicense, fetchBytes, mentionsRestrictedTerms, parseEpub, type EpubBook } from './_picture-book'
 
 export const GDL_BOOKS_URL = 'https://content.digitallibrary.io/wp-json/content-api/v1/books/en'
@@ -39,6 +39,8 @@ export interface GdlDeps {
 }
 
 const BACK_MATTER = /Attribution:|This book was made possible|Some rights reserved|licen[cs]ed|Creative Commons/i
+/** 쪽 그림이 아닌 출판사·후원 로고(GDL 생성 EPUB 의 alt: 「Room to Read logo. Screenshot」 · 「The asia foundation logo」). */
+const DECORATIVE_IMAGE = /\blogo\b|screenshot/i
 
 async function defaultListBooks(): Promise<GdlListBook[]> {
   const res = await fetch(GDL_BOOKS_URL, { headers: { Accept: 'application/json' } })
@@ -62,11 +64,30 @@ export function gdlRawBook(item: GdlListBook, epub: EpubBook, fetchedAt: Date): 
   if (mentionsRestrictedTerms(backText)) {
     throw new Error(`gdl: 책 안 표기가 NC·ND·저작권 유보를 말한다(목록 ${license}) — 검수 필요: ${id}`)
   }
-  const paragraphs = pages
-    .slice(1, end)
-    .map((p) => p.join(' ').trim())
-    .filter(Boolean)
-  if (paragraphs.length === 0) throw new Error(`gdl: 본문 쪽 없음 — ${id}`)
+  // 쪽 = 그림 + 글. 그림 바이트는 EPUB zip 안에만 있다(공개 주소 없음 — h5p content.json 은 옛 EPUB 에서 404, 2026-12-13 실측)
+  // → 원천 표시 주소(epubUrl#zip경로)를 url 로 두고 바이트는 image_bytes 로 넘긴다. archiveBookImages 가 자체 저장소에 올린다.
+  const origin = item.epubUrl ?? item.postLink
+  const images = epub.images
+  const imageBytes = new Map<string, Uint8Array>()
+  const pageArt = (i: number): { url: string; alt: string | null } | null => {
+    if (!images) return null
+    const ref = (epub.pageImages?.[i] ?? []).find((r) => !DECORATIVE_IMAGE.test(r.alt ?? '') && images.has(r.path))
+    if (!ref) return null
+    const url = `${origin}#${ref.path}`
+    imageBytes.set(url, images.get(ref.path)!)
+    return { url, alt: ref.alt }
+  }
+  const paragraphs: string[] = []
+  const illustrations: BookIllustration[] = []
+  for (let i = 1; i < end; i++) {
+    const text = (pages[i] ?? []).join(' ').trim()
+    const art = pageArt(i)
+    // 글도 그림도 없는 쪽 · 로고만 있는 쪽은 뺀다. 그림만 있는 쪽은 ' ' 자리표시(StoryWeaver 와 같은 계약 — 문단 idx == 쪽).
+    if (!text && !art) continue
+    if (art) illustrations.push({ idx: paragraphs.length, url: art.url, ...(text || art.alt ? { alt: text || art.alt! } : {}) })
+    paragraphs.push(text || ' ')
+  }
+  if (!paragraphs.some((p) => p.trim())) throw new Error(`gdl: 본문 쪽 없음 — ${id}`)
 
   const coverCredits = (pages[0] ?? []).join(' ')
   const credit = (role: string) => coverCredits.match(new RegExp(`${role}:\\s*(.+?)(?=\\s+(?:Author|Illustrator|Translator|Editor):|$)`, 'i'))?.[1]?.trim()
@@ -93,7 +114,12 @@ export function gdlRawBook(item: GdlListBook, epub: EpubBook, fetchedAt: Date): 
     .filter(Boolean)
     .join('. ')
 
-  const cover = (item.h5pFiles ?? []).find((f) => /coverImage\./i.test(f))
+  // 표지: h5p 공개 주소가 있으면 그것(내려받아 보관), 없으면 OPF cover-image 의 zip 바이트.
+  let cover = (item.h5pFiles ?? []).find((f) => /coverImage\./i.test(f))
+  if (!cover && images && epub.coverImagePath && images.has(epub.coverImagePath)) {
+    cover = `${origin}#${epub.coverImagePath}`
+    imageBytes.set(cover, images.get(epub.coverImagePath)!)
+  }
   const description = epub.description ?? item.description?.trim() ?? undefined
   return {
     source: 'gdl',
@@ -106,7 +132,9 @@ export function gdlRawBook(item: GdlListBook, epub: EpubBook, fetchedAt: Date): 
     raw_content: paragraphs.join('\n\n'),
     fetched_at: fetchedAt,
     attribution,
+    ...(illustrations.length > 0 ? { illustrations } : {}),
     ...(cover ? { cover_image_url: cover } : {}),
+    ...(imageBytes.size > 0 ? { image_bytes: imageBytes } : {}),
     ...(description ? { description } : {}),
   }
 }

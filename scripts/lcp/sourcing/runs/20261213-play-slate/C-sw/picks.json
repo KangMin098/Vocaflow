@@ -1,0 +1,256 @@
+{
+  "band": "C",
+  "band_label": "V1~V2(문장·이야기 섬)",
+  "picks": [
+    {
+      "source": "storyweaver",
+      "source_id": "1281-it-s-all-the-cat-s-fault",
+      "title": "It's All the Cat's Fault!",
+      "source_url": "https://storyweaver.org.in/stories/1281-it-s-all-the-cat-s-fault",
+      "source_level": "SW L2",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny"
+      ],
+      "play_space": "하루 코스",
+      "unit_theme": "탓하기·원인과 결과",
+      "fun": 5,
+      "why": "SW 레벨 2 최다 조회(17.6만) Funny 작품으로, '다 고양이 탓!'이라는 억울한 외침이 아이들 웃음 포인트다. 원인→결과 문장(because/so)을 짚으며 줄거리 다시 말하기에 좋다.",
+      "cautions": []
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "283-annual-haircut-day",
+      "title": "Annual Haircut Day",
+      "source_url": "https://storyweaver.org.in/stories/283-annual-haircut-day",
+      "source_level": "SW L2",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "series"
+      ],
+      "play_space": "함께 읽기",
+      "unit_theme": "연례 행사·가족",
+      "fun": 5,
+      "why": "15만 회 넘게 읽힌 Funny·Series 대표작으로, 일 년에 한 번 머리 깎는 날이라는 설정 자체가 웃기다. 속편과 짝지어 읽으며 두 이야기를 비교해 다시 말하기 활동이 가능하다.",
+      "cautions": [
+        "저학년 느낌일 수 있음 — 속편 비교 활동으로 난도 보완"
+      ]
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "162976-annual-haircut-day-once-again",
+      "title": "Annual Haircut Day- ONCE AGAIN!",
+      "source_url": "https://storyweaver.org.in/stories/162976-annual-haircut-day-once-again",
+      "source_level": "SW L2",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "series"
+      ],
+      "play_space": "도서관",
+      "unit_theme": "연례 행사·가족",
+      "fun": 4,
+      "why": "'또다시!' 돌아온 이발의 날 — 1편을 읽은 아이가 다음 전개를 예측하며 읽는 재미가 있다. 시리즈 짝으로 같은·다른 점을 영어 문장으로 비교하기 좋다.",
+      "cautions": []
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "2171-kaushik-the-kind-detective",
+      "title": "Kaushik, the Kind Detective",
+      "source_url": "https://storyweaver.org.in/stories/2171-kaushik-the-kind-detective",
+      "source_level": "SW L2",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "mystery"
+      ],
+      "play_space": "놀이터",
+      "unit_theme": "탐정·단서 찾기",
+      "fun": 4,
+      "why": "'친절한 탐정'이라는 제목부터 궁금증을 부르는 Adventure & Mystery 작품이다. 단서→추리 순서로 사건을 영어로 정리하는 다시 말하기에 맞다.",
+      "cautions": []
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "295641-smarty-pod-curious-pod-in-the-case-of-the-missing-diary",
+      "title": "Smarty Pod & Curious Pod in The Case of the Missing Diary",
+      "source_url": "https://storyweaver.org.in/stories/295641-smarty-pod-curious-pod-in-the-case-of-the-missing-diary",
+      "source_level": "SW L2",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "mystery",
+        "funny",
+        "series"
+      ],
+      "play_space": "놀이터",
+      "unit_theme": "탐정·단서 찾기",
+      "fun": 5,
+      "why": "사라진 일기장 사건을 두 콤비가 푸는 Funny·Mystery 시리즈물로 고학년 취향에 딱 맞다. 사건 경위를 시간 순서 문장(first, then, finally)으로 쓰는 짧은 글쓰기로 이어진다.",
+      "cautions": []
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "517435-damayanti-the-detective",
+      "title": "Damayanti the Detective",
+      "source_url": "https://storyweaver.org.in/stories/517435-damayanti-the-detective",
+      "source_level": "SW L2",
+      "shelf": "과학·자연",
+      "info": false,
+      "types": [
+        "mystery",
+        "STEM"
+      ],
+      "play_space": "과학 탐험 주간",
+      "unit_theme": "생물 관찰·추리",
+      "fun": 4,
+      "why": "수상(Award Winning) 작품으로, 탐정 놀이와 생물(Living Things) 관찰이 합쳐져 과학 탐험 주간에 맞다. 관찰한 것을 근거 문장으로 말하는 연습이 된다.",
+      "cautions": []
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "28736-maths-at-the-mela",
+      "title": "Maths at the Mela",
+      "source_url": "https://storyweaver.org.in/stories/28736-maths-at-the-mela",
+      "source_level": "SW L2",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "STEM",
+        "math"
+      ],
+      "play_space": "하루 코스",
+      "unit_theme": "장터·셈하기",
+      "fun": 4,
+      "why": "5.4만 회 읽힌 Math·STEM 이야기로, 인도 장터(mela)에서 수학을 쓰는 장면이 생활 속 수학을 보여 준다. 수·값 표현(how many, how much)을 문장으로 익히기 좋다.",
+      "cautions": []
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "25932-stick-your-tongue-out",
+      "title": "Stick Your Tongue Out!",
+      "source_url": "https://storyweaver.org.in/stories/25932-stick-your-tongue-out",
+      "source_level": "SW L2",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "STEM",
+        "funny",
+        "nonfiction"
+      ],
+      "play_space": "과학 탐험 주간",
+      "unit_theme": "동물의 몸",
+      "fun": 5,
+      "why": "'혀를 내밀어 봐!' — 동물 혀를 다룬 Non-fiction·Funny 과학책이라 놀라운 사실과 웃음이 함께 온다. 동물 비교 문장(A's tongue is longer than…)을 만들기 좋다.",
+      "cautions": []
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "66391-catch-a-ride-on-raindrops",
+      "title": "Catch a Ride on Raindrops",
+      "source_url": "https://storyweaver.org.in/stories/66391-catch-a-ride-on-raindrops",
+      "source_level": "SW L2",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "STEM",
+        "adventure"
+      ],
+      "play_space": "과학 탐험 주간",
+      "unit_theme": "물·날씨",
+      "fun": 4,
+      "why": "빗방울을 '타고' 떠나는 STEM 모험이라는 발상이 신선하다. 과학 탐험 주간에서 물·날씨 순서를 영어로 설명하는 활동에 쓴다.",
+      "cautions": []
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "361246-once-upon-a-coin",
+      "title": "Once upon a Coin",
+      "source_url": "https://storyweaver.org.in/stories/361246-once-upon-a-coin",
+      "source_level": "SW L2",
+      "shelf": "생활",
+      "info": true,
+      "types": [
+        "STEM",
+        "history",
+        "series"
+      ],
+      "play_space": "도서관",
+      "unit_theme": "돈·물건의 역사",
+      "fun": 4,
+      "why": "History·STEM 시리즈로, 매일 쓰는 동전에 '옛날 옛적'이 있었다는 사실이 놀라움을 준다. 과거형 문장으로 변화 과정을 다시 말하기 좋다.",
+      "cautions": []
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "207-kaka-and-munni-a-folktale-from-punjab",
+      "title": "Kaka and Munni: A Folktale from Punjab",
+      "source_url": "https://storyweaver.org.in/stories/207-kaka-and-munni-a-folktale-from-punjab",
+      "source_level": "SW L2",
+      "shelf": "세계·사람",
+      "info": false,
+      "types": [
+        "folktale"
+      ],
+      "play_space": "함께 읽기",
+      "unit_theme": "세계 옛이야기",
+      "fun": 3,
+      "why": "인도 펀자브 지방의 옛이야기로, 세계 민담 묶음에서 아시아 쪽을 맡는다. 부모와 소리 내어 읽고 다른 나라 민담과 비교하는 활동에 쓴다.",
+      "cautions": []
+    }
+  ],
+  "runners_up": [
+    {
+      "source": "storyweaver",
+      "source_id": "329919-nanammal-and-kamalathal-travel-by-road",
+      "title": "Nanammal and Kamalathal Travel by Road",
+      "reason": "STEM·모험 시리즈(바다·하늘 편 있음)로 훌륭하지만 SW 상한·시리즈 짝(이발의 날)과 겹쳐 보류."
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "28951-amma-there-is-a-bat-in-my-sambar",
+      "title": "Amma, There is a Bat in My Sambar!",
+      "reason": "웃긴 소동극이지만 SW 내 동명 판본(80351)과 중복되고 SW 슬롯 부족."
+    },
+    {
+      "source": "lets_read",
+      "source_id": "78df1e93-7da4-42a5-972b-b394d25a1fc6",
+      "title": "Jadav and The Tree-Place",
+      "reason": "숲을 만든 실존 인물 이야기로 좋지만 세계·사람 칸(5)이 이미 찼다. 위인 교체 1순위."
+    },
+    {
+      "source": "african_storybook",
+      "source_id": "13025",
+      "title": "Keeper and his nursery",
+      "reason": "구조된 아기 동물 보육원 실화형 정보책 — 과학·자연 칸이 6으로 차서 예비."
+    },
+    {
+      "source": "african_storybook",
+      "source_id": "51686",
+      "title": "Leo's Planetary Parade",
+      "reason": "로켓을 만들어 행성을 만나는 이야기 — 우주 주제가 Blast Off와 겹쳐 보류."
+    },
+    {
+      "source": "gdl",
+      "source_id": "inside-the-world-wide-web",
+      "title": "Inside the World Wide Web",
+      "reason": "인터넷 원리 정보책으로 고학년 STEM에 적합하나 STEM 수가 충분해 예비."
+    },
+    {
+      "source": "gdl",
+      "source_id": "the-missing-bat",
+      "title": "The Missing Bat",
+      "reason": "사라진 크리켓 방망이 범인 찾기 미스터리 — 미스터리 수가 충분해 예비."
+    },
+    {
+      "source": "book_dash",
+      "source_id": "the-cottonwool-doctor",
+      "title": "The Cottonwool Doctor",
+      "reason": "여자가 의사가 될 수 없던 시대의 실존 인물 전기 — 전기 3편으로 충분해 예비(SW 동명 판본 있음)."
+    }
+  ]
+}

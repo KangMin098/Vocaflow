@@ -27,6 +27,9 @@ export { ingestFromPressbooks } from './ingest/pressbooks'
 export { ingestFromGdl } from './ingest/gdl'
 export { ingestFromBookDash } from './ingest/book-dash'
 export { ingestFromBloom } from './ingest/bloom'
+// 그림책 쪽 그림 입고기(2026-12-13) — Let's Read API · African Storybook 리더 HTML
+export { ingestFromLetsRead } from './ingest/lets-read'
+export { ingestFromAfricanStorybook } from './ingest/african-storybook'
 export { mergeAttributionMetadata } from './ingest/_picture-book'
 export { prepareReviewedLocalBook, type ReviewedLocalBookInput } from './ingest/reviewed-local'
 

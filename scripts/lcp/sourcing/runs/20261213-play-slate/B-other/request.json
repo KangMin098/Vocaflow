@@ -1,0 +1,38 @@
+{
+  "utterance": "Play 도서 슬레이트 밴드 B V1(파닉스·낱말 섬) — lets_read·african_storybook·gdl · 레벨·장르·유형 균형, 재미 우선",
+  "kind": "picture_book",
+  "genres": [],
+  "originBranch": null,
+  "audience": "any",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "fit",
+  "count": 14,
+  "sources": [
+    "lets_read",
+    "african_storybook",
+    "gdl"
+  ],
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": false,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}

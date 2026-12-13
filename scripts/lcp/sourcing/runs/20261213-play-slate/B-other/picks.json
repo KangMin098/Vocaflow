@@ -1,0 +1,311 @@
+{
+  "band": "B",
+  "band_label": "V1(파닉스·낱말 섬)",
+  "picks": [
+    {
+      "source": "lets_read",
+      "source_id": "58b0cb02-0d34-4dfd-bd99-5466dfc0f634",
+      "title": "Who Threw the Shoe?",
+      "source_url": "https://www.letsreadasia.org/book/58b0cb02-0d34-4dfd-bd99-5466dfc0f634?bookLang=4846240843956224",
+      "source_level": "LR reading level 2",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "mystery_adventure_twist",
+        "funny"
+      ],
+      "play_space": "도서관",
+      "unit_theme": "animals",
+      "fun": 5,
+      "why": "악어 머리에 신발이 날아왔다 — 범인을 찾는 베트남 동물 추리 이야기다. Who ~? 의문문과 동물 이름을 자연스럽게 반복한다.",
+      "cautions": []
+    },
+    {
+      "source": "lets_read",
+      "source_id": "9b6722ab-f47a-48a2-b6e1-4c7c02e96e8e",
+      "title": "The Hat Seller",
+      "source_url": "https://www.letsreadasia.org/book/9b6722ab-f47a-48a2-b6e1-4c7c02e96e8e?bookLang=4846240843956224",
+      "source_level": "LR reading level 2",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "mystery_adventure_twist"
+      ],
+      "play_space": "함께 읽기",
+      "unit_theme": "jobs",
+      "fun": 5,
+      "why": "원숭이들이 모자를 몽땅 가져가 버린 네팔 이야기로, 모자 장수가 어떻게 되찾을지 궁금해 끝까지 읽게 된다. hat·monkey·tree 등 기초 낱말과 동작 흉내 놀이로 이어진다.",
+      "cautions": [
+        "275단어 — 밴드 B 상단 길이"
+      ]
+    },
+    {
+      "source": "african_storybook",
+      "source_id": "13922",
+      "title": "Namu's bicycle",
+      "source_url": "https://www.africanstorybook.org/read/readbook.php?id=13922",
+      "source_level": "ASB level 2",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "mystery_adventure_twist"
+      ],
+      "play_space": "하루 코스",
+      "unit_theme": "vehicles",
+      "fun": 5,
+      "why": "원숭이가 나무의 자전거를 타고 달아났다! 짧고 유쾌한 추격 이야기라 탈것·동물 낱말을 웃으며 익힌다.",
+      "cautions": [
+        "GDL에도 같은 책(namus-bicycle) 있음 — ASB판만 선택"
+      ]
+    },
+    {
+      "source": "african_storybook",
+      "source_id": "35433",
+      "title": "I Dabble, waddle, wiggle, quack",
+      "source_url": "https://www.africanstorybook.org/read/readbook.php?id=35433",
+      "source_level": "ASB level 2",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "rhyme_repetition"
+      ],
+      "play_space": "놀이터",
+      "unit_theme": "animals",
+      "fun": 4,
+      "why": "노란 아기 오리의 소리와 움직임을 dabble·waddle·wiggle·quack 같은 말로 따라 하는 책이라 몸으로 흉내 내며 외치게 된다. 소리 나는 동사와 파닉스 감각을 기르기에 좋다.",
+      "cautions": []
+    },
+    {
+      "source": "lets_read",
+      "source_id": "49c12fab-2a6d-40c6-b620-75cf88f2f7a8",
+      "title": "Cube Cat, Cone Cat",
+      "source_url": "https://www.letsreadasia.org/book/49c12fab-2a6d-40c6-b620-75cf88f2f7a8?bookLang=4846240843956224",
+      "source_level": "LR reading level 2",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "stem_math",
+        "spotting",
+        "rhyme_repetition"
+      ],
+      "play_space": "과학 탐험 주간",
+      "unit_theme": "school",
+      "fun": 4,
+      "why": "고양이와 친구를 따라 정육면체·원뿔 같은 입체 모양을 찾아다니는 책이라 '모양 찾기' 게임이 된다. Cube Cat/Cone Cat처럼 운율 있는 이름으로 도형 낱말을 익힌다.",
+      "cautions": [
+        "반복 구문은 제목 기준 추정 — 본문 확인"
+      ]
+    },
+    {
+      "source": "lets_read",
+      "source_id": "5cceb970-aa14-43ba-adc3-535223cc3bc2",
+      "title": "How Do You Sleep?",
+      "source_url": "https://www.letsreadasia.org/book/how-do-you-sleep?bookLang=4846240843956224",
+      "source_level": "LR reading level 2",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "stem_math",
+        "rhyme_repetition"
+      ],
+      "play_space": "과학 탐험 주간",
+      "unit_theme": "animals",
+      "fun": 4,
+      "why": "\"한쪽 눈을 뜨고 잘 수 있을까?\" 동물마다 다른 잠자는 방법을 비교하는 Non-fiction이라 아이가 직접 흉내 내 보고 싶어진다. How do you ~? 질문 문형을 반복한다.",
+      "cautions": []
+    },
+    {
+      "source": "african_storybook",
+      "source_id": "13562",
+      "title": "Can We Count Our Cats?",
+      "source_url": "https://www.africanstorybook.org/read/readbook.php?id=13562",
+      "source_level": "ASB level 2",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "stem_math",
+        "rhyme_repetition",
+        "counting_game"
+      ],
+      "play_space": "과학 탐험 주간",
+      "unit_theme": "numbers",
+      "fun": 4,
+      "why": "0부터 9까지 고양이를 세어 보는 책이라 장마다 손가락으로 세는 놀이가 된다. 숫자 낱말과 복수형 cats를 익히는 수학 탐구 주간용이다.",
+      "cautions": []
+    },
+    {
+      "source": "lets_read",
+      "source_id": "75c3c3f0-c5b8-4c03-8afb-ff9bfb38bedb",
+      "title": "Different Occupations",
+      "source_url": "https://www.letsreadasia.org/book/different-occupations?bookLang=4846240843956224",
+      "source_level": "LR reading level 2",
+      "shelf": "세계·사람",
+      "info": true,
+      "types": [
+        "guessing_game"
+      ],
+      "play_space": "하루 코스",
+      "unit_theme": "jobs",
+      "fun": 3,
+      "why": "자기 일을 좋아하는 캄보디아 사람들을 만나며 \"너는 어떤 직업이 제일 재미있어 보여?\"를 묻는 지식책이다. 직업 낱말과 I want to be ~ 첫 문장 쓰기에 쓰인다.",
+      "cautions": []
+    },
+    {
+      "source": "lets_read",
+      "source_id": "35bdab55-38fe-44f8-b60b-29a807ad8057",
+      "title": "Different Houses",
+      "source_url": "https://www.letsreadasia.org/book/different-houses?bookLang=4846240843956224",
+      "source_level": "LR reading level 2",
+      "shelf": "세계·사람",
+      "info": true,
+      "types": [
+        "spotting"
+      ],
+      "play_space": "도서관",
+      "unit_theme": "home",
+      "fun": 3,
+      "why": "아이들이 사는 집이 얼마나 다양한지 구경하는 캄보디아 지식 그림책이라 우리 집과 비교하는 재미가 있다. home·house 관련 낱말과 장소 표현을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source": "african_storybook",
+      "source_id": "9700",
+      "title": "Teacher Akinyi",
+      "source_url": "https://www.africanstorybook.org/read/readbook.php?id=9700",
+      "source_level": "ASB level 2",
+      "shelf": "세계·사람",
+      "info": false,
+      "types": [],
+      "play_space": "하루 코스",
+      "unit_theme": "school",
+      "fun": 3,
+      "why": "멋진 아키니 선생님과 선생님이 가르쳐 주는 것들을 짧게 보여 주는 아프리카 학교 이야기다. 학교·과목 낱말과 She can ~ 문장에 쓰인다.",
+      "cautions": [
+        "재미 요소는 약한 편 — 학교 유닛 보조용"
+      ]
+    },
+    {
+      "source": "african_storybook",
+      "source_id": "34288",
+      "title": "Eat fruit of all colours!",
+      "source_url": "https://www.africanstorybook.org/read/readbook.php?id=34288",
+      "source_level": "ASB level 2",
+      "shelf": "생활",
+      "info": true,
+      "types": [
+        "stem_math"
+      ],
+      "play_space": "하루 코스",
+      "unit_theme": "food",
+      "fun": 3,
+      "why": "여러 색 과일을 먹어 보자며 과일과 채소의 차이를 알려 주는 책이라 색깔·음식 유닛을 한 번에 잇는다. 색 낱말과 과일 이름을 짝지어 익힌다.",
+      "cautions": []
+    },
+    {
+      "source": "african_storybook",
+      "source_id": "32408",
+      "title": "Soccer skills",
+      "source_url": "https://www.africanstorybook.org/read/readbook.php?id=32408",
+      "source_level": "ASB level 2",
+      "shelf": "생활",
+      "info": true,
+      "types": [],
+      "play_space": "놀이터",
+      "unit_theme": "sports",
+      "fun": 4,
+      "why": "공 다루는 법을 배우며 축구 용어와 몸의 부위 낱말을 함께 익히는 책이라 따라 움직이며 읽게 된다. body·sports 유닛 연결이 좋다.",
+      "cautions": []
+    },
+    {
+      "source": "gdl",
+      "source_id": "opposite-day",
+      "title": "Opposite Day",
+      "source_url": "https://content.digitallibrary.io/en/book/opposite-day/",
+      "source_level": "GDL Level 2",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "funny",
+        "mystery_adventure_twist",
+        "opposites"
+      ],
+      "play_space": "놀이터",
+      "unit_theme": "body",
+      "fun": 5,
+      "why": "손에는 신발, 발에는 장갑! 모든 걸 거꾸로 하는 날이라 아이가 \"틀렸어!\" 하며 깔깔 웃게 된다. 옷·몸 낱말과 반대말을 놀이처럼 익힌다.",
+      "cautions": []
+    },
+    {
+      "source": "gdl",
+      "source_id": "samir-is-hungry",
+      "title": "Samir is Hungry",
+      "source_url": "https://content.digitallibrary.io/en/book/samir-is-hungry/",
+      "source_level": "GDL Level 2",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "guessing_game",
+        "rhyme_repetition"
+      ],
+      "play_space": "함께 읽기",
+      "unit_theme": "food",
+      "fun": 4,
+      "why": "배고픈 사미르가 가족의 힌트로 음식을 맞히는 책이라 부모와 함께 정답 맞히기 게임을 하며 읽을 수 있다. 음식 낱말과 힌트 문장을 반복해 듣는다.",
+      "cautions": [
+        "반복 구문은 설명 기준 추정 — 본문 확인"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "source": "storyweaver",
+      "source_id": "369-the-red-raincoat",
+      "title": "The Red Raincoat",
+      "reason": "SW 최다 조회(42만)·날씨 유닛에 딱이지만 이야기 칸이 꽉 차 다음 순번. 날씨 책은 It's Going to Rain!이 STEM 몫까지 맡음."
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "45754-toast",
+      "title": "Toast",
+      "reason": "글 없는 Funny·Mystery 그림책. 글 없는 책 몫은 Goldfish Genius가 수학까지 겸해 우선."
+    },
+    {
+      "source": "lets_read",
+      "source_id": "94fe8e55-bbef-4349-a373-4764571d0584",
+      "title": "The Magic Block",
+      "reason": "자석으로 펜을 꺼내는 과학 이야기로 STEM 주간 후보 1순위지만 400단어로 밴드 B엔 다소 김."
+    },
+    {
+      "source": "lets_read",
+      "source_id": "83ec0801-78b7-4126-96f9-f8570ad04d43",
+      "title": "Stick Your Tongue Out",
+      "reason": "동물 혀를 비교하는 재미있는 지식책. 과학·자연 칸 상한(7) 때문에 제외."
+    },
+    {
+      "source": "gdl",
+      "source_id": "did-you-steal-my-chestnuts",
+      "title": "Did You Steal My Chestnuts?",
+      "reason": "다람쥐 밤 도둑 찾기 추리물(StoryWeaver 원작, SW L1 풀엔 없음). 추리 몫은 Who Threw the Shoe?가 우선."
+    },
+    {
+      "source": "african_storybook",
+      "source_id": "22681",
+      "title": "Where Is...?",
+      "reason": "그림 속 숨은 동물 찾기 책으로 놀이터용 후보. 찾기 유형은 Cube Cat, Cone Cat·Different Houses가 이미 맡음."
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "54-susheela-s-kolams",
+      "title": "Susheela's Kolams",
+      "reason": "인도 콜람 문화(Place & Culture)로 세계·사람 4번째 후보. 본문 정보가 없어 학교 유닛과 직결된 Teacher Akinyi를 먼저 고름."
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "60812-the-roti-roll",
+      "title": "The Roti Roll",
+      "reason": "Funny·Read-Aloud 음식 이야기(조회 5.8만). Funny 몫이 충분해 다음 순번."
+    }
+  ]
+}

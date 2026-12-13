@@ -1,0 +1,93 @@
+{
+  "committed_at": "2026-12-13T04:43:30.354Z",
+  "seed": [
+    {
+      "source": "storyweaver",
+      "inserted": 0,
+      "skipped": 10,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "fat king thin dog|parismita",
+      "title": "Fat King Thin Dog",
+      "source": "storyweaver",
+      "source_id": "7-fat-king-thin-dog",
+      "book_id": "f60b1354-c464-46e3-b0be-b5a44aefdefe",
+      "state": "신규"
+    },
+    {
+      "key": "my fish no my fish|menon",
+      "title": "My fish! No, my fish!",
+      "source": "storyweaver",
+      "source_id": "49-my-fish-no-my-fish",
+      "book_id": "bf00028c-1b57-4bb2-a7ab-884faf0dd584",
+      "state": "신규"
+    },
+    {
+      "key": "now i ve got you|berger",
+      "title": "Now I've Got You!",
+      "source": "storyweaver",
+      "source_id": "42291-now-i-ve-got-you",
+      "book_id": "39633cca-8a2a-4ada-91ad-79b208c6a16c",
+      "state": "신규"
+    },
+    {
+      "key": "what is it|agarwal",
+      "title": "What is it?",
+      "source": "storyweaver",
+      "source_id": "16939-what-is-it",
+      "book_id": "f41335e9-fdd0-44b6-8f99-afe76efe7542",
+      "state": "신규"
+    },
+    {
+      "key": "goldfish genius|wilson",
+      "title": "Goldfish Genius",
+      "source": "storyweaver",
+      "source_id": "18763-goldfish-genius",
+      "book_id": "7f3a51ea-df1b-4267-8f05-e4769277f0a5",
+      "state": "신규"
+    },
+    {
+      "key": "it s going to rain|sriram",
+      "title": "It's Going to Rain!",
+      "source": "storyweaver",
+      "source_id": "669133-it-s-going-to-rain",
+      "book_id": "9658ca20-73b6-441d-8540-8ee33fef6273",
+      "state": "신규"
+    },
+    {
+      "key": "busy ants|bannerjee",
+      "title": "Busy Ants",
+      "source": "storyweaver",
+      "source_id": "1052-busy-ants",
+      "book_id": "1e7ca343-e579-42e7-a4d6-6614af0f8059",
+      "state": "신규"
+    },
+    {
+      "key": "clean cat|bannerjee",
+      "title": "Clean Cat",
+      "source": "storyweaver",
+      "source_id": "1057-clean-cat",
+      "book_id": "bfc2c526-1e9b-4867-a682-b17fd3d375a0",
+      "state": "신규"
+    },
+    {
+      "key": "posto please clean your desk|ghosh",
+      "title": "Posto, Please Clean Your Desk!",
+      "source": "storyweaver",
+      "source_id": "342703-posto-please-clean-your-desk",
+      "book_id": "8f33482d-2ff4-47d6-bdc7-c93374d81b47",
+      "state": "신규"
+    },
+    {
+      "key": "miss laya s fantastic motorbike does not like fruits|kumar",
+      "title": "Miss Laya's Fantastic Motorbike Does Not Like Fruits!",
+      "source": "storyweaver",
+      "source_id": "26690-miss-laya-s-fantastic-motorbike-does-not-like-fruits",
+      "book_id": "303a5ec9-2b2d-4a81-8af8-c669ea9cd45f",
+      "state": "신규"
+    }
+  ]
+}

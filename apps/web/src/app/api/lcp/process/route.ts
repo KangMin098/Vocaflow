@@ -18,6 +18,8 @@ import {
   ingestFromGdl,
   ingestFromBookDash,
   ingestFromBloom,
+  ingestFromLetsRead,
+  ingestFromAfricanStorybook,
   mergeAttributionMetadata,
   normalizeBook,
   segmentBook,
@@ -137,6 +139,10 @@ export async function POST(request: Request): Promise<NextResponse> {
       raw = await ingestFromFadedPage(book.source_id as string)
     } else if (book.source === 'bloom') {
       raw = await ingestFromBloom(book.source_id as string) // BLOOM_API_KEY 없으면 명확한 오류
+    } else if (book.source === 'lets_read') {
+      raw = await ingestFromLetsRead(book.source_id as string)
+    } else if (book.source === 'african_storybook') {
+      raw = await ingestFromAfricanStorybook(book.source_id as string)
     } else {
       throw new Error(`Source not implemented: ${book.source}`)
     }

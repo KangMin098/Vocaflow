@@ -70,12 +70,14 @@ describe('picture-book sources beyond StoryWeaver', () => {
     expect(board.tasks.find(t => t.key === 'book:s')?.detail).toContain('StoryWeaver (Pratham Books)')
   })
 
-  it('parks catalog-only sources and rights-held Room to Read with the reason instead of asking to order', () => {
+  it('asks to order sources whose importer now keeps page pictures, and parks rights-held Room to Read', () => {
     const board = buildCurationBoard({ ...empty, bookSources })
     const why = (name: string) => board.parked.find(p => p.source.startsWith(name))?.why ?? ''
-    expect(why('African Storybook')).toContain('입고기 없음')
-    expect(why('Let')).toContain('입고기 없음')
-    expect(why('Global Digital Library')).toContain('글만 저장')
+    // 2026-12-13 쪽 그림 입고기 — 카탈로그만 있던 원천은 보류가 아니라 주문 할 일
+    for (const id of ['african_storybook', 'lets_read', 'gdl']) {
+      expect(board.tasks.find(t => t.key === `source:${id}`)).toMatchObject({ stage: 'source', action: '그림책 주문' })
+    }
+    expect(board.parked.some(p => /African|Let|Global/.test(p.source))).toBe(false)
     expect(why('Room to Read')).toContain('권리 판정 보류')
     expect(board.parked.some(p => p.source === 'Bloom Library')).toBe(false)
     expect(board.tasks.some(t => t.key.startsWith('source:gutenberg'))).toBe(false)

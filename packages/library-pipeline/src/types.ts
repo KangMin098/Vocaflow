@@ -17,6 +17,9 @@ export type LibrarySource =
   | 'book_dash'
   | 'bloom'
   | 'faded_page'
+  // Let's Read (The Asia Foundation) — DB source CHECK 에 이미 있다(2026-12-13 확인)
+  | 'lets_read'
+  | 'african_storybook'
 
 /** 그림책 페이지(=문단)별 삽화 (링크 방식). idx = 본문 문단 인덱스. */
 export interface BookIllustration {
@@ -61,6 +64,12 @@ export interface RawBook {
   illustrations?: BookIllustration[]
   /** 원천 표지 이미지 URL (소스가 직접 제공 시 — resolveCoverImageUrl 우회). */
   cover_image_url?: string
+  /**
+   * 공개 주소가 없는 그림(EPUB zip 안 삽화 등)의 바이트 — 키는 illustrations[].url · cover_image_url 의 원천 표시 주소.
+   * archiveBookImages 가 내려받는 대신 이 바이트를 자체 저장소에 올린다. Map 이라 JSON 직렬화에 실리지 않는다({}).
+   * 이 값을 가진 소스는 반드시 보관 대상(ARCHIVED_IMAGE_SOURCES)이어야 한다 — 원천 표시 주소는 화면이 열 수 없다.
+   */
+  image_bytes?: ReadonlyMap<string, Uint8Array>
   /** 단일 스트림 낭독 오디오 URL (StoryWeaver readalong mp3 등). */
   audio_url?: string
   /** 짧은 줄거리/시놉시스 (소스 제공 시 — library_books.description). */

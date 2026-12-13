@@ -2,12 +2,14 @@
 // 그림책 자산(삽화·표지·낭독) 저장 — /api/lcp/process 와 dev-process 가 같은 규칙을 쓴다.
 // StoryWeaver: 삽화·표지는 자체 저장소(book-reader-assets)에 SHA-256 내용 주소로 보관하고,
 // Readalong 낭독(CC BY-NC-ND)은 저장하지 않는다(2026-12-08 StoryWeaver 설계 §5).
+// 2026-12-13: Let's Read·African Storybook(원천 주소) · GDL(EPUB 안 바이트) · Book Dash(PDF 쪽 렌더 data: URL)도
+// 쪽 그림을 내므로 같은 규칙으로 보관한다 — GDL·Book Dash 는 보관하지 않으면 화면이 열 수 없는 값이 DB 에 남는다.
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { archiveBookImages, type ImageUploader, type RawBook } from '@vocaflow/library-pipeline'
 
 export const PICTURE_BOOK_BUCKET = 'book-reader-assets'
 /** 원천 저장소를 화면이 직접 부르지 않도록 보관이 필수인 소스. */
-export const ARCHIVED_IMAGE_SOURCES: ReadonlySet<string> = new Set(['storyweaver'])
+export const ARCHIVED_IMAGE_SOURCES: ReadonlySet<string> = new Set(['storyweaver', 'lets_read', 'african_storybook', 'gdl', 'book_dash'])
 /** 원천 라이선스가 수집을 허용하지 않는 낭독. */
 const NO_AUDIO_SOURCES: ReadonlySet<string> = new Set(['storyweaver'])
 
@@ -21,7 +23,7 @@ export function storageUploader(client: SupabaseClient, bucket = PICTURE_BOOK_BU
 
 /** 저장할 자산 열. 보관 실패는 throw — 호출자가 책을 failed 로 멈춘다. */
 export async function pictureBookAssetColumns(
-  raw: Pick<RawBook, 'source' | 'source_id' | 'illustrations' | 'cover_image_url' | 'audio_url'>,
+  raw: Pick<RawBook, 'source' | 'source_id' | 'illustrations' | 'cover_image_url' | 'audio_url' | 'image_bytes'>,
   upload: ImageUploader,
   fetchBytes?: (url: string) => Promise<Uint8Array>,
 ): Promise<Record<string, unknown>> {

@@ -44,27 +44,27 @@ export const PLAY_BOOK_SOURCES: readonly PlayBookSource[] = [
   {
     id: 'storyweaver', name: 'StoryWeaver (Pratham Books)', license: 'CC BY 4.0 — 책마다 판권 확인, Readalong·영상은 NC-ND 라 제외',
     ingest: 'pages', orderHref: COLLECT('storyweaver'), orderLabel: '도서 수집 › StoryWeaver ID',
-    note: '쪽 그림까지 들어오는 유일한 입고기. Pratham 출판 책 우선, Community 원고는 기본 제외·확인.',
+    note: '쪽 그림+글. Pratham 출판 책 우선, Community 원고는 기본 제외·확인. 2026-12-13 실측: 본문(/read)이 책마다 401(로그인 세션 필요)이라 새 입고가 전부 실패 — 같은 Pratham 책은 Let\'s Read·GDL 판으로 받는다.',
   },
   {
     id: 'book_dash', name: 'Book Dash', license: 'CC BY 4.0 전권(판권면 문장으로 확인)',
-    ingest: 'text_only', orderHref: SOURCING, orderLabel: '도서 수집 › 소싱 요청',
-    note: '편집된 아동 그림책이라 내용 품질이 높다. 입고기가 PDF 글만 읽어 쪽 그림이 없음 — 그림 추출 전엔 판 불가.',
+    ingest: 'pages', orderHref: SOURCING, orderLabel: '도서 수집 › 소싱 요청',
+    note: '편집된 아동 그림책이라 내용 품질이 높다. 쪽 그림은 e-book PDF 쪽을 그대로 렌더해 글이 그림 안에 인쇄돼 있다 — 원문·그림 산책은 되지만 Play 판(다시 쓴 글)은 그림 속 글과 겹친다. 2026-12-13 이전 입고본은 다시 처리해야 그림이 생긴다.',
   },
   {
     id: 'african_storybook', name: 'African Storybook', license: 'CC BY 3.0/4.0(책마다 다름)',
-    ingest: 'none', orderHref: null, orderLabel: '입고기 없음',
-    note: '카탈로그만 있다. 입고기를 만들어야 은행에 들어온다.',
+    ingest: 'pages', orderHref: SOURCING, orderLabel: '도서 수집 › 소싱 요청',
+    note: '리더 화면(readbook.php)에서 쪽 그림+글을 받는다. 뒷표지 라이선스가 CC BY 가 아니거나 그림 이용 문구가 없으면 입고 거부 — 카탈로그의 CC BY 3.0 일부는 실제 NC 다.',
   },
   {
     id: 'lets_read', name: "Let's Read Asia", license: 'CC BY 3.0/4.0 · 일부 CC BY-NC(제외)',
-    ingest: 'none', orderHref: null, orderLabel: '입고기 없음',
-    note: '카탈로그만 있다. NC 책이 많아 권리 통과분만 대상.',
+    ingest: 'pages', orderHref: SOURCING, orderLabel: '도서 수집 › 소싱 요청',
+    note: '공개 API 로 쪽 그림+글을 받는다. NC 책이 많아 CC BY 만 입고(입고기가 책마다 라이선스를 다시 확인).',
   },
   {
     id: 'gdl', name: 'Global Digital Library', license: '책마다 CC BY·CC BY-NC 섞임 — NC 는 거부',
-    ingest: 'text_only', orderHref: SOURCING, orderLabel: '도서 수집 › 소싱 요청',
-    note: '영어판 EPUB 글만 입고 — 쪽 그림 미저장.',
+    ingest: 'pages', orderHref: SOURCING, orderLabel: '도서 수집 › 소싱 요청',
+    note: '영어판 EPUB 안의 쪽 그림을 글과 맞춰 보관한다(공개 주소가 없어 바이트로). 2026-12-13 이전 입고본은 다시 처리해야 그림이 생긴다.',
   },
   {
     id: 'bloom', name: 'Bloom Library', license: '책마다 CC BY/BY-SA/NC 섞임 — NC 는 거부',
