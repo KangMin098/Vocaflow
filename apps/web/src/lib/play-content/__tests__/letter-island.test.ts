@@ -51,6 +51,15 @@ describe('글자 섬(섬 2) 유닛 생성기', () => {
     }
   })
 
+  it('「같아요/달라요」 소리 비교는 두 답이 고르게 섞여 한쪽만 눌러도 맞히는 일이 없다', () => {
+    const answers = bundle.courses.flatMap(c => c.activities).filter(a => a.kind === 'sound-compare').map(a => expectedActivityResponse(a)![0])
+    expect(answers.length).toBeGreaterThan(0)
+    const same = answers.filter(r => r === 'same').length
+    // 2026-12-13 Codex 검수: 30개 모두 「다름」이었다
+    expect(same / answers.length).toBeGreaterThanOrEqual(0.3)
+    expect(same / answers.length).toBeLessThanOrEqual(0.7)
+  })
+
   it('가르침 유닛은 새 낱말을 모두 쓰고, 되짚기 유닛은 같은 레벨 낱말만 다시 만난다', () => {
     for (const [i, plan] of plans.entries()) {
       const used = new Set(specs[i].words)

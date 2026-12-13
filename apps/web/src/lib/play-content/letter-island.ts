@@ -257,7 +257,9 @@ function activityFor(kind: Kind, ctx: UnitContext, day: number, slot: number): K
     case 'listen-order': { const choices = choicesFor(a, pool, turn); return { ...base, kind, sequence: [choices[(turn + 1) % 3], choices[turn % 3]], choices } }
     case 'picture-match': case 'word-bingo': { const choices = choicesFor(a, pool, turn, 4); return { ...base, kind, sequence: rotate(choices, turn + 1).slice(0, 3), choices } }
     case 'sound-compare': {
-      const same = (turn + ctx.index) % 2 === 0
+      // 같음/다름이 유닛마다 번갈아 나오게 유닛 순서로 정한다. 예전 (turn + index) 는 turn 에 index 가 이미 들어 있어
+      // 짝수 배가 되고, 이 활동이 늘 같은 날·칸에 놓여 30개 모두 「다름」이었다(Codex 검수 2026-12-13).
+      const same = (ctx.index + day) % 2 === 0
       const other = pool.find(w => w.word !== a.word && w.word[0] !== a.word[0]) ?? pool.find(w => w.word !== a.word)!
       return { ...base, kind, pair: same ? [a, a] : [a, other] }
     }
