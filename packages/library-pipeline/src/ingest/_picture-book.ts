@@ -85,6 +85,20 @@ export function tidyText(s: string): string {
   return out.join(' ')
 }
 
+/**
+ * 원천 글에 이미 들어 있는 숫자 쪼개짐을 잇는다 — Let's Read API 쪽 글 자체가 「20 17」 「10 4s atellites」
+ * 「35 0y ears」 로 온다(2026-12-13 API 원 응답 실측 — 조각 이어붙이기가 아니라 원문 손상).
+ *   1) 연도: 「19 18」 「20 06」 → 1918 · 2006(앞 두 자리 10~20 · 뒤 두 자리, 앞뒤가 숫자·콜론이 아닐 때만).
+ *   2) 경계 밀림: 「10 4s atellites」 → 「104 satellites」(두 자리 이상 수 + 한 자리 숫자에 붙은 소문자 한 글자 + 소문자 낱말).
+ * 서수(4th)·단위(10 4kg)처럼 글자가 둘 이상 붙은 경우는 건드리지 않는다.
+ */
+export function repairSplitNumbers(s: string): string {
+  return s
+    // 수 세기(「17 18 19 20」)는 앞뒤에 다른 수가 붙어 있으므로 건드리지 않는다
+    .replace(/(?<!\d[ ,:.]*|[:.])\b(1\d|20) (\d{2})\b(?![ ,]*\d|:)/g, '$1$2')
+    .replace(/(?<![\d:.,])\b(\d{2,}) (\d)([a-z]) ([a-z]{2,})\b/g, '$1$2 $3$4')
+}
+
 /** xhtml 조각 → 문단 배열(블록 태그 경계에서 나눈다). */
 export function htmlToParagraphs(html: string): string[] {
   const t = html

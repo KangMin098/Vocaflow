@@ -47,6 +47,12 @@ export interface ReflowOptions {
    *   현재 ACP 소스 12곳은 전부 HTML/API 다.
    */
   joinHyphenLineBreaks?: boolean
+  /**
+   * 그림책 문단 자리(' ' — 그림만 있는 쪽)를 지킨다. 기본 trim() 은 처음·끝의 ' ' 문단을 지워
+   * illustrations[].idx 가 문단 수와 같아지는 off-by-one 을 만들었다(2026-12-13 QA · Let's Count Legs 등).
+   * true 면 바깥 줄바꿈만 걷어 문단 수를 그대로 둔다.
+   */
+  preserveParagraphSlots?: boolean
 }
 
 export function reflowSoftHyphens(s: string, options: ReflowOptions = {}): string {
@@ -57,9 +63,9 @@ export function reflowSoftHyphens(s: string, options: ReflowOptions = {}): strin
   const step2 = join
     ? step1.replace(/(\w)[-‐‑][ \t]*\n[ \t]*(\w)/g, '$1$2') // 줄 끝 hyphen + 다음 줄 결합
     : step1
-  return step2
+  const step3 = step2
     .replace(/(\w)\n(\w)/g, '$1 $2') //         단어 줄바꿈을 공백으로
     .replace(/\n{3,}/g, '\n\n') //              빈 줄 3개 이상은 2개로
     .replace(/[ \t]+/g, ' ') //                 다중 공백 정리
-    .trim()
+  return options.preserveParagraphSlots ? step3.replace(/^\n+|\n+$/g, '') : step3.trim()
 }

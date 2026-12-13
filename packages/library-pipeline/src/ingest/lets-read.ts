@@ -14,7 +14,7 @@
 // 쪽 삽화 라이선스는 API 가 따로 주지 않는다 — 책 라이선스와 같다고 보되, 뒷부분 글이 다른 조건을 말하면 멈춘다.
 
 import type { BookIllustration, BookPublicationAttribution, RawBook } from '../types'
-import { assertPictureBookLicense, decodeEntities, mentionsRestrictedTerms, tidyText } from './_picture-book'
+import { assertPictureBookLicense, decodeEntities, mentionsRestrictedTerms, repairSplitNumbers, tidyText } from './_picture-book'
 
 /** 영어 언어 id (letsreadasia.org api/language/by_type). */
 export const LETS_READ_ENGLISH_LID = '4846240843956224'
@@ -79,8 +79,18 @@ export function letsReadPageText(html: string | null | undefined): string {
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<br\s*\/?>|<\/(?:p|div|li|h[1-6])>/gi, ' ')
     .replace(/<[^>]+>/g, '')
-  return tidyText(decodeEntities(t))
+  return repairSplitNumbers(tidyText(decodeEntities(t)))
 }
+
+/**
+ * 끝쪽 구간에서만 보는 뒷장 표제(본문 오탐을 피해 쪽 글 머리에서만, 마지막 구간에서만). 실측(2026-12-13):
+ * 「A Note on the Book」 「Life & Times of Anna: A Timeline」 「Wonderful Weather Words」 「Use your imagination and colour this picture」 「FIND OUT MORE」.
+ */
+const TAIL_BACK_MATTER =
+  /^(?:A Note (?:on|about) (?:the|this) (?:Book|Story)\b|Use your imagination\b|Colou?r (?:in )?(?:this|the) (?:picture|page)\b|Find out more\b|Fun facts?\b|Word ?list\b|Words to know\b|Wonderful(?: [\w’']+){1,2} Words\b|More (?:about|facts)\b|[^.!?\n]{0,60}\bTime ?line\b)/i
+
+/** 끝쪽 구간 = 마지막 5쪽 또는 뒤 1/4 중 넓은 쪽. */
+const inTail = (i: number, n: number) => i >= n - Math.max(5, Math.ceil(n / 4))
 
 /**
  * 뒷부분(또는 앞쪽 교재 안내) 쪽 — 본문이 아니다. 실측 표제: 「Questions」 「Wonderful Words」 「Let’s explore the world!」
@@ -119,9 +129,11 @@ export function letsReadRawBook(detail: LetsReadDetail, fetchedAt: Date): RawBoo
   const license = assertPictureBookLicense('lets_read', id, normalized)
 
   const pages = [...(detail.pages ?? [])].filter((p) => !p.deleted).sort((a, b) => a.pageNum - b.pageNum)
-  const rows = pages.map((p) => {
+  const rows = pages.map((p, i) => {
     const text = letsReadPageText(p.extractedLongContentValue)
-    return { page: p, text, img: httpUrl(p.imageUrl), back: isBackCoverImage(p) || BACK_MATTER.test(text) }
+    const back =
+      isBackCoverImage(p) || BACK_MATTER.test(text) || (inTail(i, pages.length) && TAIL_BACK_MATTER.test(text))
+    return { page: p, text, img: httpUrl(p.imageUrl), back }
   })
   const start = rows.findIndex((r) => r.text && !r.back)
   if (start < 0) throw new Error(`lets_read: 본문 쪽 없음 — ${id}`)
