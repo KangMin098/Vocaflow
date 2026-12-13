@@ -243,6 +243,9 @@ describe('허용 이벤트 목록', () => {
     'reading_lab_action',
     'track_viewed',
     'track_purpose_chosen',
+    // Growth(/dashboard) 「오늘 할 일」 주 행동 · 보조 구획 펼침 — 행동 종류·단어 수·불리언만
+    'growth_today_action',
+    'growth_more_toggled',
   ]
 
   it('정의된 이벤트가 모두 허용 목록에 있다 — 빠지면 조용히 버려진다', () => {

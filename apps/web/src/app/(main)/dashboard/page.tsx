@@ -42,6 +42,9 @@ import { LexicalReach, hasLexicalReach } from '@/components/dashboard/LexicalRea
 import { ManageSection } from '@/components/dashboard/ManageSection'
 import { RecentActivity } from '@/components/dashboard/RecentActivity'
 import { RescuedWords } from '@/components/dashboard/RescuedWords'
+import { TodayFocus } from '@/components/dashboard/TodayFocus'
+import { GrowthMore } from '@/components/dashboard/GrowthMore'
+import { fetchGrowthStats } from '@/lib/learner/growth-stats'
 import { RecordLadder } from '@/components/dashboard/RecordLadder'
 import { ManageReadRetry } from '@/components/dashboard/ManageReadRetry'
 import { fetchManageOverviewResult } from '@/lib/learner/manage-overview'
@@ -56,8 +59,8 @@ export const metadata = {
   description: '기억이 얼마나 오래 버티는지 돌아보세요',
 }
 
-function kstDateLabel(): string {
-  return new Date().toLocaleDateString('ko-KR', {
+function kstDateLabel(now: Date): string {
+  return now.toLocaleDateString('ko-KR', {
     timeZone: 'Asia/Seoul',
     month: 'long',
     day: 'numeric',
@@ -66,10 +69,18 @@ function kstDateLabel(): string {
 }
 
 /** 참조 도서관 「Featured stories」 구간 제목 — 번호 괘선(01 · 02 …) 대신 큰 제목과 여백으로 가른다(2026-10-19). */
-function SectionTitle({ children, icon: Icon }: { children: React.ReactNode; icon: LucideIcon }) {
+/** 위계 — primary(기억이 버티는 시간)만 큰 제목, 나머지는 한 단계 작게: 일곱 구획이 같은 무게로 서지 않게 한다. */
+function SectionTitle({ children, icon: Icon, tier = 'secondary' }: { children: React.ReactNode; icon: LucideIcon; tier?: 'primary' | 'secondary' }) {
   return (
-    <h2 className="mt-12 break-keep font-display text-[28px] font-[500] leading-[1.15] tracking-[-0.02em] text-[var(--ju-ink)] md:text-[32px]">
-      <Icon aria-hidden className="mr-3 hidden h-7 w-7 shrink-0 align-middle lg:inline-block" strokeWidth={1.4} />{children}
+    <h2
+      data-tier={tier}
+      className={
+        tier === 'primary'
+          ? 'mt-12 break-keep font-display text-[28px] font-[500] leading-[1.15] tracking-[-0.02em] text-[var(--ju-ink)] md:text-[32px]'
+          : 'mt-10 break-keep font-display text-[20px] font-[600] leading-[1.25] tracking-[-0.01em] text-[var(--t1)] md:text-[22px]'
+      }
+    >
+      <Icon aria-hidden className={`mr-3 hidden shrink-0 align-middle lg:inline-block ${tier === 'primary' ? 'h-7 w-7' : 'h-5 w-5'}`} strokeWidth={1.4} />{children}
     </h2>
   )
 }
@@ -113,6 +124,10 @@ export default async function DashboardPage() {
   }
 
   const overview = overviewResult.overview
+  // 요청 시각 하나를 주입한다 — 날짜 표시와 리포트 나이가 같은 「지금」을 쓴다
+  const now = new Date()
+  // 기억 4상태 — 셸이 이미 부른 cache() 결과(추가 조회 0). 읽지 못하면 「오늘 할 일」만 사라진다
+  const growth = await fetchGrowthStats().catch(() => null)
   // 4막 M — 사다리 기록. 신원이 확인된 뒤에만 조회한다(T-0413: 신원 실패 시 다른 조회 0회). 실패하면 이 구획만 사라진다(null)
   const record = await fetchRecordLadder()
   const courseProgress = await getCourseProgressSnapshot()
@@ -130,7 +145,7 @@ export default async function DashboardPage() {
         <header className="flex items-end justify-between gap-6">
           <div className="min-w-0">
             <span className="font-display text-[14px] font-[700] tracking-[0.04em] text-[var(--ju)]">
-              {kstDateLabel()}
+              {kstDateLabel(now)}
             </span>
             <h1 className="mt-3 break-keep font-display text-[36px] font-[400] leading-[1.06] tracking-[-0.03em] text-[var(--t1)] md:text-[52px]">
               <span className="text-[var(--ju-ink)]">{overview.userName}</span>
@@ -155,6 +170,9 @@ export default async function DashboardPage() {
             그래서 상자를 더 꾸미는 대신 **판면의 구획**을 얹는다 — 번호 붙은 괘선이
             "여기서부터 다른 이야기" 를 말하고, 블록 자체는 그대로 둔다. ─────────────── */}
 
+        {/* 오늘 할 일 — 화면의 유일한 주 행동. 회고 블록보다 먼저 선다 */}
+        {growth && <TodayFocus memory={growth.memory} />}
+
         {horizonFailed && (
           <div role="status" data-testid="dashboard-horizon-failed" className="mt-12 flex flex-col items-start gap-3 font-body text-[14px] text-[var(--t2)]">
             <p className="break-keep">기억 기록을 지금 불러오지 못했어요. 기록이 없어진 게 아니에요.</p>
@@ -173,7 +191,7 @@ export default async function DashboardPage() {
         {/* 2. 히어로 — 기억이 버티는 시간 */}
         {horizon && (
           <div className="dashboard-reference__memory">
-            <SectionTitle icon={Hourglass}>기억이 버티는 시간</SectionTitle>
+            <SectionTitle icon={Hourglass} tier="primary">기억이 버티는 시간</SectionTitle>
             <DurabilityLadder ladder={horizon.ladder} />
           </div>
         )}
@@ -196,20 +214,25 @@ export default async function DashboardPage() {
           </div>
         )}
 
-        {/* 5. 어휘의 무게중심 — 순위를 아는 단어가 없으면 제목까지 같이 사라진다 */}
-        {horizon && hasLexicalReach(horizon.reach) && (
-          <div className="dashboard-reference__reach">
-            <SectionTitle icon={ChartNoAxesCombined}>어휘의 무게중심</SectionTitle>
-            <LexicalReach reach={horizon.reach} />
-          </div>
-        )}
-
         {/* 6·7. 학습 관리 + 최근 학습 — 회고가 아니라 **조작**이라 한 구획으로 묶는다 */}
         <div className="dashboard-reference__manage">
           <SectionTitle icon={PanelsTopLeft}>학습 관리</SectionTitle>
-          <ManageSection overview={overview} />
-          <RecentActivity data={recent} />
+          <ManageSection overview={overview} now={now} />
         </div>
+
+        {/* 5·7. 덜 자주 보는 블록 — 기본으로 접어 「오늘 할 일」과 경쟁하지 않게 한다.
+            어휘 무게중심은 순위를 아는 단어가 없으면 제목까지 같이 사라진다 */}
+        <GrowthMore summary={horizon && hasLexicalReach(horizon.reach) ? '최근 학습 · 어휘의 무게중심' : '최근 학습'}>
+          <RecentActivity data={recent} />
+          {horizon && hasLexicalReach(horizon.reach) && (
+            <div className="dashboard-reference__reach">
+              <h3 className="mt-2 flex items-center gap-2 break-keep font-display text-[17px] font-[700] text-[var(--t1)]">
+                <ChartNoAxesCombined aria-hidden className="h-4 w-4" strokeWidth={1.6} />어휘의 무게중심
+              </h3>
+              <LexicalReach reach={horizon.reach} />
+            </div>
+          )}
+        </GrowthMore>
 
         <div className="pb-20 md:pb-8" />
       </div>

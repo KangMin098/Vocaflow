@@ -35,6 +35,7 @@ vi.mock('@/lib/learner/memory-horizon', () => ({
     return null
   },
 }))
+vi.mock('@/lib/learner/growth-stats', () => ({ fetchGrowthStats: async () => null }))
 vi.mock('@/lib/learner/recent-activity-query', () => ({ fetchRecentActivity: async () => null }))
 vi.mock('@/components/dashboard/RecentActivity', () => ({ RecentActivity: () => null }))
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => {} }) }))

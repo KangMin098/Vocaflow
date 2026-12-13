@@ -23,7 +23,7 @@ const base = (over: Partial<ManageOverview> = {}): ManageOverview => ({
   readFailed: { level: false, plan: false, report: false },
   ...over,
 })
-const html = (o: ManageOverview) => renderToStaticMarkup(<ManageSection overview={o} />)
+const html = (o: ManageOverview) => renderToStaticMarkup(<ManageSection overview={o} now={new Date('2026-08-16T09:00:00Z')} />)
 
 const EMPTY_LEVEL = '5분이면 나에게 맞는 단어가 추천돼요.'
 const EMPTY_PLAN = '자료를 골라 요일별 계획을 세워요.'

@@ -23,7 +23,9 @@
 // 색: 단일 액센트(--p)의 밝기 변조만 — 사다리는 순서가 있는 축이라 4색 상태 토큰을 쓰면
 // 안 된다(그 토큰은 R(t) 4상태 전용이고, 여기 5칸과 의미가 다르다).
 
+import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { RUNGS, formatDuration, type Ladder } from '@/lib/learner/growth-math'
 
@@ -57,6 +59,15 @@ export function DurabilityLadder({ ladder }: { ladder: Ladder }) {
             ? `담아 둔 ${unseen.toLocaleString()}개를 한 번 복습하면, 그때부터 단어마다 "며칠을 버티는지"가 기록되기 시작해요.`
             : '글을 읽고 모르는 단어를 담는 것이 첫걸음이에요.'}
         </p>
+        {/* 빈 상태는 다음 한 걸음을 직접 준다 — 문장만 두면 학습자가 어디로 갈지 다시 찾아야 한다 */}
+        <Link
+          href={unseen > 0 ? '/flashcard' : '/library'}
+          data-testid="durability-empty-next"
+          className="group mt-5 inline-flex min-h-[44px] w-fit items-center gap-2 rounded-[var(--r-md)] bg-[var(--bg)] px-4 font-display text-[14px] font-[700] text-[var(--p)] no-underline transition-colors duration-[var(--dur-normal)] hover:text-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+        >
+          {unseen > 0 ? '첫 복습 시작하기' : '읽을 글 고르기'}
+          <ArrowRight size={14} aria-hidden className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
+        </Link>
       </section>
     )
   }

@@ -21,11 +21,11 @@ function fmtKDate(iso: string): string {
  * 리포트가 언제 것인지 날짜만 적으면 학습자는 그게 최신인지 알 수 없다. 주차 차이를
  * 함께 말해야 "안 만들어지고 있다" 는 사실이 화면에 드러난다.
  */
-export function weeksAgo(weekStartIso: string): number {
+export function weeksAgo(weekStartIso: string, now: Date): number {
   const start = new Date(`${weekStartIso}T00:00:00Z`).getTime()
   if (Number.isNaN(start)) return 0
   const WEEK = 7 * 24 * 60 * 60 * 1000
-  return Math.max(0, Math.floor((Date.now() - start) / WEEK))
+  return Math.max(0, Math.floor((now.getTime() - start) / WEEK))
 }
 
 /** T-0396 — 읽지 못한 카드의 문구. 「없음」을 말하지 않는다 */
@@ -37,7 +37,8 @@ function ReadFailed({ card, what }: { card: 'level' | 'plan' | 'report'; what: s
   )
 }
 
-export function ManageSection({ overview }: { overview: ManageOverview }) {
+/** `now` 는 페이지가 주입한다 — 시계를 여기서 읽지 않는다(고정 시각 테스트가 저절로 떨어지지 않게). */
+export function ManageSection({ overview, now }: { overview: ManageOverview; now: Date }) {
   const failed = overview.readFailed ?? { level: false, plan: false, report: false }
   // 읽지 못한 경우는 미진단이 아니다 — 강조 · 「수준 측정」 유도를 하지 않는다
   const undiagnosed = !failed.level && overview.vLevel == null
@@ -113,8 +114,13 @@ export function ManageSection({ overview }: { overview: ManageOverview }) {
               {fmtKDate(overview.latestReport.week_start)} 주 · 단어{' '}
               {overview.latestReport.total_words}
               {(() => {
-                const weeks = weeksAgo(overview.latestReport.week_start)
-                return weeks >= 2 ? <span className="text-[var(--t3)]"> · {weeks}주 전</span> : null
+                const weeks = weeksAgo(overview.latestReport.week_start, now)
+                // 낡은 리포트는 흐린 글씨 한 조각이 아니라 이름 붙은 표식으로 — 색만으로 알리지 않는다
+                return weeks >= 2 ? (
+                  <span data-report-stale className="ml-1 inline-flex items-center rounded-[var(--r-sm)] border border-dashed border-[var(--bd)] px-1.5 font-display text-[11px] font-[700] text-[var(--t2)]">
+                    {weeks}주 전 · 지난 리포트
+                  </span>
+                ) : null
               })()}
             </p>
           ) : (

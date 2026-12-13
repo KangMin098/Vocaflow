@@ -25,6 +25,10 @@ type LevelValue = 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | null
  */
 export type PublicEvent =
   | { name: 'course_viewed'; props: { surface: 'map' | 'growth'; enrolled: boolean } }
+  /** Growth(/dashboard) 「오늘 할 일」 주 행동 — 어떤 행동이 골라졌고 몇 단어였나 */
+  | { name: 'growth_today_action'; props: { action: 'review' | 'learn' | 'read'; count: number } }
+  /** Growth 보조 구획(어휘 무게중심·최근 학습) 펼침/접힘 */
+  | { name: 'growth_more_toggled'; props: { open: boolean } }
   | { name: 'course_action'; props: { surface: 'map' | 'growth'; action: 'unit' | 'evidence' | 'continue' | 'catalog' } }
   | { name: 'course_viewed'; props: { enrolled: boolean; priority: 'plan' | 'course' | 'unavailable' } }
   | { name: 'course_action'; props: { action: 'register' | 'open' | 'next' | 'pause' | 'skip'; budget: 20 | 40 | 60 } }
@@ -951,6 +955,8 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   screen_viewed: true,
   video_started: true,
   video_completed: true,
+  growth_today_action: true,
+  growth_more_toggled: true,
 }
 
 export const ALLOWED_EVENTS: readonly PublicEventName[] = Object.keys(
