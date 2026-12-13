@@ -943,7 +943,7 @@ html[data-reduced-motion=on] .kids-root .play-buddy-body{animation:none}
 .kids-root .kids-course .kids-book-scene :is(img,.kids-book-page){max-width:min(760px,90%);width:100%}
 .kids-root .kids-course-header .kids-activity-trail{margin-left:8px;overflow:visible}
 /* 루프 10 — 따라 말하기: 떠 있는 장식 원 대신 밤 언덕 장면, 말하기 버튼 크게 */
-.kids-root .kids-course[data-scene=repeat]{background:#2c2a4a url(/kids/scene/night-hills.svg) center bottom/cover}
+.kids-root .kids-course[data-scene=repeat]{background:#2c2a4a url(/kids/scene/repeat-stage.webp) center 70%/cover no-repeat}
 .kids-root .kids-course[data-scene=repeat] .kids-repeat-scene>[aria-hidden=true]:not(svg):not(img){opacity:.25}
 .kids-root .kids-course[data-scene=repeat] .kids-prompt{transform:scale(1.25);margin-bottom:28px}
 .kids-root .kids-course[data-scene=repeat] .kids-repeat-scene button:not(.kids-prompt){min-width:88px;min-height:88px;border-radius:24px}
