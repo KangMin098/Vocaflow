@@ -38,7 +38,18 @@ export interface GdlDeps {
   now?: () => Date
 }
 
-const BACK_MATTER = /Attribution:|This book was made possible|Some rights reserved|licen[cs]ed|Creative Commons/i
+const BACK_MATTER =
+  /Attribution:|This book was made possible|Some rights reserved|licen[cs]ed|Creative Commons|Brought to you by|letsreadasia\.org|Room to Read|©|The Asia Foundation/i
+/**
+ * 본문 끝 부록(학습 활동 · 과학 설명 · 퀴즈) — 이야기가 아니다(2026-12-13 AI QA: 「CAN YOU FIND OUT?」 · 자석 설명 · 위생 안내 · 반죽 실험).
+ * 책 뒤쪽 절반에서 이 머리로 시작하는 쪽(또는 「•」 목록 쪽)을 처음 만나면 거기서부터 본문을 끝낸다.
+ */
+const APPENDIX_HEAD =
+  /^(?:CAN YOU FIND OUT|DID YOU KNOW|Did you know\b|The Secret of\b|Experiment\b|Activit(?:y|ies)\b|Glossary\b|Fun facts?\b|Things to (?:do|think about)\b|Find out more\b|Try this\b|(?:\S+ ){0,3}facts from\b)/
+/** 표지 뒤 「이 책의 주인」 쪽 — 원천이 공백 없이 「Thisbookbelongsto」 로 담기도 한다. */
+const OWNER_PAGE = /^this\s*book\s*belongs\s*to\b/i
+/** 쪽 끝 각주 줄(「*Cicada : A large insect」). */
+const FOOTNOTE = /^\*\s*[\p{L}' -]{1,40}\s*:\s/u
 /** 쪽 그림이 아닌 출판사·후원 로고(GDL 생성 EPUB 의 alt: 「Room to Read logo. Screenshot」 · 「The asia foundation logo」). */
 const DECORATIVE_IMAGE = /\blogo\b|screenshot/i
 
@@ -53,13 +64,64 @@ async function defaultFetchEpub(url: string): Promise<EpubBook> {
   return parseEpub(await fetchBytes(url, { Accept: 'application/epub+zip' }))
 }
 
+/** 책 본문에 쓰인 낱말(쓰인 꼴 그대로) → 횟수. */
+function bookVocabulary(pages: string[][]): Map<string, number> {
+  const vocab = new Map<string, number>()
+  for (const w of pages.flat().join(' ').match(/[\p{L}’']+/gu) ?? []) vocab.set(w, (vocab.get(w) ?? 0) + 1)
+  return vocab
+}
+
+/** 붙어 버린 낱말의 앞 조각이 될 수 있는 기능어(대문자로 문장 첫머리에 온다). */
+const GLUE_HEADS = ['But', 'Then', 'When', 'The', 'He', 'She', 'They', 'There', 'Did', 'And', 'His', 'Her', 'It', 'Was', 'We']
+const GLUE_TAILS = new Set(['you', 'was', 'when', 'there', 'the', 'is', 'are', 'had', 'has', 'said', 'asked', 'saw', 'went', 'did', 'were', 'will', 'can'])
+/** 기능어와 붙으면 실제 낱말이 되는 뒷조각 — 쪼개지 않는다(Whenever · Itself · Herself · Thereafter …). */
+const GLUE_KEEP = new Set(['ever', 'self', 'selves', 'after', 'fore', 'by', 'in', 'on', 'of', 'upon', 'with', 'art', 'arts', 'lid', 'ton', 'ter'])
+
+/**
+ * GDL 옛 정적 EPUB 은 글 조각 경계의 공백을 잃은 채 담겨 있다(2026-12-13 실측 — 원천 xhtml 자체가
+ * 「Butwhen autumn came」 「Hewas very upset」 「ThenSquirrel」 「it sticks.Does」). 책 안 어휘로 확인되는 것만 가른다:
+ *   1) 문장부호 뒤 대문자(「sticks.Does」) → 공백.
+ *   2) 소문자 뒤 대문자(「ThenSquirrel」 「fromSquirrel」) — 두 조각이 모두 책 안에 따로 쓰였을 때.
+ *   3) 문장 첫머리 기능어 + 소문자 낱말(「Butwhen」 「Thebees」) — 붙은 꼴은 책 안에 따로 없고 뒷조각은 따로 쓰였을 때.
+ */
+export function repairGluedWords(s: string, vocab: ReadonlyMap<string, number>): string {
+  const lower = (w: string) => vocab.get(w.toLowerCase()) ?? 0
+  const known = (w: string) => lower(w) + (vocab.get(w[0]!.toUpperCase() + w.slice(1).toLowerCase()) ?? 0) > 0
+  return s
+    .replace(/(\p{Ll}{2,}[.!?])(\p{Lu}\p{Ll})/gu, '$1 $2')
+    .replace(/[\p{L}’']+/gu, (tok) => {
+      const camel = tok.match(/^(\p{L}[\p{Ll}’']+)(\p{Lu}\p{Ll}+)([’']s)?$/u)
+      if (camel && (known(camel[1]!) || GLUE_HEADS.includes(camel[1]!)) && known(camel[2]!)) return `${camel[1]} ${camel[2]}${camel[3] ?? ''}`
+      // 소문자 꼴로 문장 가운데 쓰인 적이 있으면 실제 낱말이다(「Heart」 ↔ 「heart」)
+      if (lower(tok) > 0) return tok
+      // 등장인물 이름 + 소문자 낱말(「Squirrelspent」) — 이름이 따로 세 번 이상 쓰였고 뒷조각도 책 안에 따로 쓰였을 때
+      const name = tok.match(/^(\p{Lu}\p{Ll}{2,}?)(\p{Ll}[\p{Ll}’']{2,})$/u)
+      for (let cut = 3; name && cut <= tok.length - 3; cut++) {
+        const head = tok.slice(0, cut)
+        const tail = tok.slice(cut)
+        if ((vocab.get(head) ?? 0) >= 3 && lower(tail) > 0 && !GLUE_KEEP.has(tail)) return `${head} ${tail}`
+      }
+      for (const head of GLUE_HEADS) {
+        if (!tok.startsWith(head)) continue
+        const tail = tok.slice(head.length)
+        if (!/^\p{Ll}[\p{Ll}’']{2,}$/u.test(tail) || GLUE_KEEP.has(tail)) continue
+        if (known(tail) || GLUE_TAILS.has(tail)) return `${head} ${tail}`
+      }
+      return tok
+    })
+}
+
 /** GDL 목록 항목 + 해석한 EPUB → RawBook. 순수 함수(고정 자료로 시험). */
 export function gdlRawBook(item: GdlListBook, epub: EpubBook, fetchedAt: Date): RawBook {
   const id = item.post_name
   const license = assertPictureBookLicense('gdl', id, item.license?.[0]?.name)
   const pages = epub.pages
   const firstBack = pages.findIndex((p, i) => i > 0 && BACK_MATTER.test(p.join(' ')))
-  const end = firstBack < 0 ? pages.length : firstBack
+  const backStart = firstBack < 0 ? pages.length : firstBack
+  const appendix = pages.findIndex(
+    (p, i) => i > 1 && i >= backStart / 2 && i < backStart && (APPENDIX_HEAD.test(p[0] ?? '') || p.some((l) => /^•/.test(l))),
+  )
+  const end = appendix < 0 ? backStart : appendix
   const backText = pages.slice(end).map((p) => p.join(' ')).join(' ')
   if (mentionsRestrictedTerms(backText)) {
     throw new Error(`gdl: 책 안 표기가 NC·ND·저작권 유보를 말한다(목록 ${license}) — 검수 필요: ${id}`)
@@ -79,8 +141,14 @@ export function gdlRawBook(item: GdlListBook, epub: EpubBook, fetchedAt: Date): 
   }
   const paragraphs: string[] = []
   const illustrations: BookIllustration[] = []
+  const vocab = bookVocabulary(pages.slice(1, end))
   for (let i = 1; i < end; i++) {
-    const text = (pages[i] ?? []).join(' ').trim()
+    const lines = pages[i] ?? []
+    // 「이 책의 주인」 쪽은 그 쪽 그림째 뺀다(문단 · 그림 idx 가 함께 밀리지 않게 쪽 단위로)
+    if (OWNER_PAGE.test(lines.join(' '))) continue
+    const footnoted = lines.some((l) => FOOTNOTE.test(l))
+    const kept = footnoted ? lines.filter((l) => !FOOTNOTE.test(l)).map((l) => l.replace(/(\p{L})\*/gu, '$1')) : lines
+    const text = repairGluedWords(kept.join(' ').trim(), vocab)
     const art = pageArt(i)
     // 글도 그림도 없는 쪽 · 로고만 있는 쪽은 뺀다. 그림만 있는 쪽은 ' ' 자리표시(StoryWeaver 와 같은 계약 — 문단 idx == 쪽).
     if (!text && !art) continue
