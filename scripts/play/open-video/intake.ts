@@ -18,7 +18,7 @@ import { resolve, relative } from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { parseEnv } from 'node:util'
-import { onOfficialDomain } from '../../../apps/web/src/lib/play-video-sources/model'
+import { onMediaHost } from '../../../apps/web/src/lib/play-video-sources/model'
 import type { PlayVideoSourceId } from '../../../apps/web/src/lib/play-video-sources/registry'
 import {
   ENCODE, FRAME_WIDTH, MAX_DURATION_SEC, MAX_ORIGINAL_BYTES, MAX_PLAY_BYTES, SHEET_COLUMNS, SHEET_SIZE, USAGE,
@@ -93,7 +93,7 @@ async function download(source: PlayVideoSourceId, url: string, dest: string): P
     lastModified = head.headers.get('last-modified')
     ranges = (head.headers.get('accept-ranges') ?? '').includes('bytes')
   }
-  if (!onOfficialDomain(source, finalUrl)) throw new Error(`이동한 주소가 공식 도메인이 아닙니다: ${finalUrl}`)
+  if (!onMediaHost(source, finalUrl)) throw new Error(`이동한 주소가 공식 도메인이 아닙니다: ${finalUrl}`)
   if (total !== null && total > MAX_ORIGINAL_BYTES) throw new Error(`원본이 2GB 를 넘습니다(${fmtMB(total)}).`)
 
   if (total !== null && existsSync(dest) && statSync(dest).size === total) {
@@ -104,7 +104,7 @@ async function download(source: PlayVideoSourceId, url: string, dest: string): P
   let offset = existsSync(part) ? statSync(part).size : 0
   if (offset > 0 && (!ranges || total === null || offset >= total)) { rmSync(part); offset = 0 }
   const res = await fetch(url, { redirect: 'follow', headers: offset > 0 ? { Range: `bytes=${offset}-` } : {} })
-  if (!onOfficialDomain(source, res.url || url)) throw new Error(`이동한 주소가 공식 도메인이 아닙니다: ${res.url}`)
+  if (!onMediaHost(source, res.url || url)) throw new Error(`이동한 주소가 공식 도메인이 아닙니다: ${res.url}`)
   if (offset > 0 && res.status !== 206) { offset = 0; if (existsSync(part)) rmSync(part) }
   if (!(res.status === 200 || res.status === 206) || !res.body) throw new Error(`받기 실패: HTTP ${res.status}`)
   if (offset > 0) log(`  이어받기 ${fmtMB(offset)} 부터`)

@@ -53,6 +53,11 @@ export interface PlayVideoSourcePolicy {
   licenseUrl: string
   /** 자료·근거 URL 이 속해야 하는 공식 도메인 */
   domains: readonly string[]
+  /**
+   * 원본 파일만 받는 배포 호스트(정확한 호스트명 일치 · 하위 도메인 불허). 공식 회차 페이지가 직접 링크하는
+   * CDN 파일 주소용이며, 자료·라이선스 근거 주소는 여전히 `domains` 에 있어야 한다.
+   */
+  mediaHosts?: readonly string[]
   licenses: readonly string[]
   mediaKinds: readonly PlayVideoMediaKind[]
   useModes: readonly PlayVideoUseMode[]
@@ -77,6 +82,9 @@ export const PLAY_VIDEO_SOURCES: Record<PlayVideoSourceId, PlayVideoSourcePolicy
     homeUrl: 'https://learningenglish.voanews.com/',
     licenseUrl: 'https://learningenglish.voanews.com/p/6861.html',
     domains: ['learningenglish.voanews.com', 'voanews.com', 'usagm.gov'],
+    // 회차 페이지(learningenglish.voanews.com/a/…)의 동영상 받기 링크가 가리키는 VOA 동영상 배포 호스트와
+    // 그 주소가 이동하는 VOA 자체 배포 호스트(2026-12-13 확인).
+    mediaHosts: ['voa-video-ns.akamaized.net', 'voa-video.voanews.eu'],
     licenses: ['VOA-public-domain'],
     mediaKinds: ['video', 'audio', 'image'],
     useModes: ['as_is', 'overlay', 'footage'],
@@ -90,7 +98,7 @@ export const PLAY_VIDEO_SOURCES: Record<PlayVideoSourceId, PlayVideoSourcePolicy
       { id: 'voa_page_live', label: '해당 회차 페이지가 아직 열리고, 원본은 그 페이지 또는 USAGM Direct 에서 받았다' },
     ],
     starters: [
-      { externalId: 'voa-lle-anna-kids', title: "Let's Learn English with Anna", series: 'LLE with Anna', url: 'https://learningenglish.voanews.com/p/8326.html', mediaKind: 'video', useMode: 'overlay', license: 'VOA-public-domain', episodes: 40, kidNote: '8~12세 공식 어린이 시리즈 40편. 회차별 원본 확보는 따로 확인.' },
+      { externalId: 'voa-lle-anna-kids', title: "Let's Learn English with Anna", series: 'LLE with Anna', url: 'https://learningenglish.voanews.com/p/8326.html', mediaKind: 'video', useMode: 'overlay', license: 'VOA-public-domain', episodes: 40, kidNote: '8~12세 공식 어린이 시리즈 40편. 원본은 회차 페이지의 동영상 링크(mediaHosts)로 받는다. 2026-12-13 Lesson 1(301초) 검토 보류: 영어 자막이 화면에 이미 박혀 있어 Play 자막과 겹치고, 스톡 사진·영상으로 보이는 장면(1m12s 세 인물, 0m04s 콜라주, 3m56s 부엉이)이 VOA 자체 제작인지 페이지에 크레디트가 없어 voa_own 을 확인할 수 없으며, 실제 아이 참여자 얼굴이 나온다.' },
       { externalId: 'voa-lle-anna-ko', title: "Let's Learn English with Anna (한국어 해설판)", series: 'LLE with Anna', url: 'https://learningenglish.voanews.com/p/8325.html', mediaKind: 'video', useMode: 'overlay', license: 'VOA-public-domain', episodes: 40, kidNote: '한국어 해설판 — 공개 회차 수는 페이지에 명시 없음.' },
       { externalId: 'voa-lle-level-1', title: "Let's Learn English Level 1", series: 'LLE Level 1', url: 'https://learningenglish.voanews.com/p/5644.html', mediaKind: 'video', useMode: 'overlay', license: 'VOA-public-domain', episodes: 52, kidNote: '성인 초급(Anna 의 직장 생활) — 초등 고학년 이상.' },
       { externalId: 'voa-lle-level-2', title: "Let's Learn English Level 2", series: 'LLE Level 2', url: 'https://learningenglish.voanews.com/p/6765.html', mediaKind: 'video', useMode: 'overlay', license: 'VOA-public-domain', episodes: 30, kidNote: '30과 + 복습 5편, 성인 일상 맥락 — 고학년 이상.' },

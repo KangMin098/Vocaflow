@@ -86,6 +86,6 @@ stateDiagram-v2
 
 ## 8. 후속
 
-- 원본 확보: VOA 전체 회차 원본 파일은 USAGM Direct 등록 등 공식 배포 경로로 확보한다(현재 미확보).
+- 원본 확보: VOA 회차 원본은 회차 페이지(learningenglish.voanews.com/a/…)가 링크하는 동영상 파일(배포 호스트 `voa-video-ns.akamaized.net` → `voa-video.voanews.eu`, 레지스트리 `mediaHosts`)로 받는다 — 자료·라이선스 근거 주소는 여전히 voanews.com 이어야 한다. 페이지가 닫힌 회차·고해상도는 USAGM Direct 등록 경로(미확보).
 - 영상 제작 공정 연결: 승인 후보 → 학습판 덧입히기·움직이는 그림책·장면 소재 편집을 영상 공장(VFP) 작업으로 잇는다. 크레디트 자막·출처 표기의 자동 삽입도 그때 정한다.
 - 원천 정책 재조사 주기와 승인 항목 재판정 절차.

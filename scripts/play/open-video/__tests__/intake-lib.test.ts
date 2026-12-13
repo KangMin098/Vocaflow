@@ -57,6 +57,10 @@ test('checkOfficialUrl: 하위 도메인 허용 · 닮은 도메인·계정 정�
   assert.throws(() => checkOfficialUrl('blender', 'https://blender.org.evil.com/a.mp4'))
   assert.throws(() => checkOfficialUrl('blender', 'https://user:pw@download.blender.org/a.mp4'))
   assert.throws(() => checkOfficialUrl('blender', 'https://download.blender.org/demo/'), /폴더/)
+  // VOA 회차 페이지가 링크하는 배포 호스트는 정확한 호스트명만
+  assert.equal(checkOfficialUrl('voa', 'https://voa-video-ns.akamaized.net/p/x_720p.mp4?cb=1'), 'https://voa-video-ns.akamaized.net/p/x_720p.mp4?cb=1')
+  assert.throws(() => checkOfficialUrl('voa', 'https://evil.akamaized.net/p/x.mp4'), /voa-video-ns\.akamaized\.net/)
+  assert.throws(() => checkOfficialUrl('blender', 'https://voa-video-ns.akamaized.net/p/x.mp4'))
 })
 
 test('originalExtension', () => {

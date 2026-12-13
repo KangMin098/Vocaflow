@@ -7,6 +7,7 @@ import {
   draftAttribution,
   evaluateGates,
   normalizeCandidateInput,
+  onMediaHost,
   onOfficialDomain,
   statusAfterEdit,
   type CandidateInput,
@@ -352,6 +353,27 @@ describe('onOfficialDomain', () => {
       }
     }
     expect(onOfficialDomain('nasa', 'https://studio.blender.org/films/spring/')).toBe(false)
+  })
+})
+
+describe('onMediaHost', () => {
+  it('accepts official domains and the exact registered media host only', () => {
+    const cdn = 'https://voa-video-ns.akamaized.net/pangeavideo/2022/07/1/10/x_720p.mp4?cb=1'
+    expect(onMediaHost('voa', cdn)).toBe(true)
+    expect(onMediaHost('voa', 'https://learningenglish.voanews.com/a/1.html')).toBe(true)
+    expect(onMediaHost('voa', 'https://other.akamaized.net/x.mp4')).toBe(false)
+    expect(onMediaHost('voa', 'https://x.voa-video-ns.akamaized.net/x.mp4')).toBe(false)
+    expect(onMediaHost('voa', 'http://voa-video-ns.akamaized.net/x.mp4')).toBe(false)
+    expect(onMediaHost('voa', 'https://u:p@voa-video-ns.akamaized.net/x.mp4')).toBe(false)
+    expect(onMediaHost('nasa', cdn)).toBe(false)
+  })
+
+  it('never lets a media host pass as rights evidence', () => {
+    for (const id of PLAY_VIDEO_SOURCE_IDS) {
+      for (const host of PLAY_VIDEO_SOURCES[id].mediaHosts ?? []) {
+        expect(onOfficialDomain(id, `https://${host}/item`)).toBe(false)
+      }
+    }
   })
 })
 

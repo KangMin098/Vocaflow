@@ -106,6 +106,19 @@ export function onOfficialDomain(sourceId: PlayVideoSourceId, raw: string): bool
   return sourcePolicy(sourceId).domains.some(d => host === d || host.endsWith(`.${d}`))
 }
 
+/**
+ * 원본 파일을 받아도 되는 주소인가 — 공식 도메인이거나, 그 원천이 등록한 배포 호스트와 호스트명이 정확히 같다.
+ * 후보의 자료·근거 주소 판정에는 쓰지 않는다(그것은 `onOfficialDomain`).
+ */
+export function onMediaHost(sourceId: PlayVideoSourceId, raw: string): boolean {
+  if (onOfficialDomain(sourceId, raw)) return true
+  let url: URL
+  try { url = new URL(raw) } catch { return false }
+  if (url.protocol !== 'https:' || url.username || url.password) return false
+  const host = url.hostname.toLowerCase()
+  return (sourcePolicy(sourceId).mediaHosts ?? []).includes(host)
+}
+
 function httpsUrl(value: unknown, label: string): string {
   const v = text(value, label, 12, 600)
   let url: URL

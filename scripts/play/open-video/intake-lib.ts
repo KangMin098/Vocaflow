@@ -9,7 +9,7 @@
 // 만 다룬다. 수령증의 영상 기록은 `apps/web/src/lib/play-video-sources/lesson.ts` 의 LessonMedia 계약과 같다.
 
 import { PLAY_VIDEO_SOURCES, type PlayVideoSourceId } from '../../../apps/web/src/lib/play-video-sources/registry'
-import { onOfficialDomain } from '../../../apps/web/src/lib/play-video-sources/model'
+import { onMediaHost } from '../../../apps/web/src/lib/play-video-sources/model'
 import type { LessonMedia } from '../../../apps/web/src/lib/play-video-sources/lesson'
 
 export const SLUG = /^ov-[a-z0-9][a-z0-9-]{1,58}$/
@@ -109,10 +109,11 @@ export function checkSlug(slug: string): string {
   return slug
 }
 
-/** https 이고 그 원천 공식 도메인(하위 도메인 포함)의 파일 주소인가. 정규화한 주소를 돌려준다. */
+/** https 이고 그 원천 공식 도메인(하위 도메인 포함) 또는 등록된 배포 호스트의 파일 주소인가. 정규화한 주소를 돌려준다. */
 export function checkOfficialUrl(source: PlayVideoSourceId, raw: string): string {
-  if (!onOfficialDomain(source, raw)) {
-    throw new Error(`공식 도메인의 https 주소가 아닙니다(${PLAY_VIDEO_SOURCES[source].domains.join(' · ')}): ${raw}`)
+  if (!onMediaHost(source, raw)) {
+    const hosts = [...PLAY_VIDEO_SOURCES[source].domains, ...(PLAY_VIDEO_SOURCES[source].mediaHosts ?? [])]
+    throw new Error(`공식 도메인의 https 주소가 아닙니다(${hosts.join(' · ')}): ${raw}`)
   }
   const url = new URL(raw)
   if (url.pathname === '/' || url.pathname.endsWith('/')) throw new Error('파일 주소가 아니라 폴더 주소입니다.')
