@@ -4,9 +4,10 @@
 import type { KidsActivity } from '@/components/kids/contracts'
 import manifest from './sight-words.json'
 
-export type SightWord = { word: string; audio: string }
-const WORDS = manifest.words as Record<string, { audio: string; sha256: string }>
-export const SIGHT_WORD_LIST: readonly SightWord[] = Object.entries(WORDS).map(([word, item]) => ({ word, audio: item.audio }))
+/** tier: 1(가장 쉬움)~5. 목록은 쉬운 단계부터 정렬돼 있다(scripts/kids/sight-words.mts SIGHT_TIERS). */
+export type SightWord = { word: string; audio: string; tier?: number }
+const WORDS = manifest.words as Record<string, { audio: string; sha256: string; tier?: number }>
+export const SIGHT_WORD_LIST: readonly SightWord[] = Object.entries(WORDS).map(([word, item]) => ({ word, audio: item.audio, ...(item.tier ? { tier: item.tier } : {}) }))
 
 const seed = (value: string) => [...value].reduce((sum, char) => sum + char.charCodeAt(0), 0)
 

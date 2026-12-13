@@ -10,8 +10,21 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-/** Dolch pre-primer 중 아이 첫 읽기에 가장 먼저 나오는 16낱말(공개 목록). */
-export const SIGHT_WORDS = ['a', 'the', 'and', 'is', 'I', 'see', 'can', 'go', 'to', 'my', 'we', 'you', 'it', 'in', 'look', 'here']
+/**
+ * 쉬운 순 5단계 자주 쓰는 낱말(Dolch·Fry 첫 목록 공통 기능어 중심).
+ * 모든 낱말은 2022 개정 초등 목록(shared_dictionary.list_tags 'kcurr2022_1')에 있는 것만 넣는다.
+ * 목록이 표제어 기준이라 빠진 굴절·대명사형(is·my·me·said·was·are·has·am·an·did·had·her·him·his·our·then·them·went·your·
+ * funny·ride·saw·ate·came·were·would·us·their·been·these·its·soon)은 넣지 않았다(2026-12-13 조회).
+ */
+export const SIGHT_TIERS: readonly (readonly string[])[] = [
+  ['a', 'the', 'I', 'you', 'it', 'in', 'and', 'to', 'we', 'see', 'can', 'go', 'look', 'here', 'up', 'no'],
+  ['on', 'down', 'yes', 'he', 'she', 'like', 'big', 'little', 'come', 'play', 'red', 'blue', 'do', 'not', 'this', 'at'],
+  ['have', 'for', 'with', 'of', 'that', 'what', 'they', 'all', 'be', 'get', 'one', 'two', 'three', 'run', 'jump', 'help'],
+  ['how', 'into', 'out', 'so', 'some', 'want', 'who', 'will', 'from', 'make', 'now', 'find', 'good', 'new', 'put', 'say'],
+  ['there', 'where', 'when', 'as', 'by', 'but', 'just', 'too', 'under', 'away', 'please', 'eat', 'again', 'could', 'because', 'very'],
+]
+export const SIGHT_WORDS = SIGHT_TIERS.flat()
+const tierOf = (word: string) => SIGHT_TIERS.findIndex(tier => tier.includes(word)) + 1
 const ROOT = resolve('apps/web/public/kids/media/sight')
 const REQUEST = resolve('scripts/kids/sight-words.request.json')
 const OUTPUT = resolve('scripts/kids/sight-words.out.json')
@@ -23,12 +36,12 @@ if (!process.argv.includes('--write')) {
   console.log(`요청 ${SIGHT_WORDS.length}개 → ${REQUEST}`)
 } else {
   const baked = JSON.parse(readFileSync(OUTPUT, 'utf8').replace(/^﻿/, '')) as { voice: string; clips: { file: string; sha256: string }[] }
-  const words: Record<string, { audio: string; sha256: string }> = {}
+  const words: Record<string, { audio: string; sha256: string; tier: number }> = {}
   let skipped = 0
   for (const word of SIGHT_WORDS) {
     const file = fileOf(word), clip = baked.clips.find(item => resolve(item.file) === resolve(file))
     if (!clip || !existsSync(file) || createHash('sha256').update(readFileSync(file)).digest('hex') !== clip.sha256) { skipped += 1; continue }
-    words[word] = { audio: `/kids/media/sight/${word.toLowerCase()}.mp3`, sha256: clip.sha256 }
+    words[word] = { audio: `/kids/media/sight/${word.toLowerCase()}.mp3`, sha256: clip.sha256, tier: tierOf(word) }
   }
   writeFileSync(MANIFEST, JSON.stringify({ schema: 'vocaflow/play-sight-words@1', voice: baked.voice, words }, null, 2) + '\n')
   console.log(`목록 ${Object.keys(words).length}개 기록 · 건너뜀 ${skipped}개 → ${MANIFEST}`)
