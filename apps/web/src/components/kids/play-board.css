@@ -110,3 +110,15 @@
 .kids-home.play-board :is(.play-practice-launchers,.play-world-tools) .kids-button::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 50%),linear-gradient(0deg,rgba(0,0,0,.16) 0,rgba(0,0,0,0) 6px)}
 .play-mission-label,.play-mission-count{font:900 13px/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;color:#cfc6ff;white-space:nowrap}
 .play-mission-count{color:#ffd23f;font-variant-numeric:tabular-nums}
+/* 2026-12-13: 가로 보드 홈의 큰 시작 단추(왼쪽 위 절대 위치)가 「나의 영어 나무」 제목을 덮었다 — 제목을 단추 오른쪽으로 비킨다 */
+@media(orientation:landscape){.kids-home.play-board .kids-island .play-growth-title{min-height:clamp(96px,10vw,120px);padding-left:calc(clamp(96px,10vw,120px) + 14px);box-sizing:border-box}}
+/* 2026-12-13: 도구·연습 단추는 색 아이콘이 주인공 — 색 알약 대신 보드 위 반투명 판(심플·고급), 아래에 이름 */
+.kids-home.play-board .play-world-tools .kids-button,.kids-home.play-board .play-world-tools .kids-button:nth-child(2n),.kids-home.play-board .play-practice-launchers .kids-button,.kids-home.play-board .play-practice-launchers .kids-button:last-child{background:rgba(255,255,255,.1);color:#fff;border-radius:18px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background var(--dur-fast,.15s) var(--ease,ease-out),transform var(--dur-fast,.15s) var(--ease,ease-out)}
+.kids-home.play-board .play-world-tools .kids-button:hover:not(:disabled),.kids-home.play-board .play-practice-launchers .kids-button:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.kids-home.play-board .play-world-tools .kids-button:active:not(:disabled),.kids-home.play-board .play-practice-launchers .kids-button:active:not(:disabled){transform:scale(.96)}
+.kids-home.play-board .play-world-tools .kids-button{width:64px;min-width:64px;height:64px;min-height:64px}
+.kids-home.play-board .play-world-tools .play-art-icon{width:32px;height:32px}
+.kids-home.play-board .play-practice-launchers .play-art-icon{width:40px;height:40px}
+.kids-home.play-board .play-world-tools .kids-button:focus-visible,.kids-home.play-board .play-practice-launchers .kids-button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.kids-home.play-board .play-world-tools .kids-button:active,.kids-home.play-board .play-practice-launchers .kids-button:active{transform:none}}
+.kids-home.play-board :is(.play-practice-launchers,.play-world-tools) .kids-button::before{display:none}

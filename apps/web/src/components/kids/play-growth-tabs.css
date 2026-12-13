@@ -429,3 +429,22 @@ html[data-reduced-motion=on] .kids-root .play-badges-cheer { animation-name: pla
 @media (min-width: 701px) {
   .kids-root .play-hub-main[data-layout=wide] .play-hub-tab-dot { top: -4px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; font-size: 12px; }
 }
+
+/* 2026-12-13: 낮은 창의 보드 홈에서 두 칸 규칙이 오른쪽 칸을 52px 로 눌렀다(금화 상점 글자가 한 낱말씩 세로로 쌓임).
+   보드 홈의 성장 칸은 가운데 카드 안에 있고 카드 폭 = min(1060, 100vw − 32, (100svh − 290) × 1.5) 이다.
+   두 칸(왼쪽 최소 360 + 오른쪽 300 이상)에는 카드 734px 이상 = 화면 높이 780px 이상이 필요하다 → 그보다 낮으면 한 칸으로 쌓고 허브가 한 번만 스크롤한다.
+   패드 가로 1180×820 은 두 칸 그대로. (컨테이너 쿼리는 성장 장면의 크기 측정과 맞물려 프레임이 17 → 2 로 떨어져 쓰지 않는다.) */
+@media (min-width: 1024px) and (max-height: 779.98px) {
+  .kids-home:has(.play-expansion-dock) .play-hub { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; max-height: none; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .3) transparent; }
+  .kids-home:has(.play-expansion-dock) .play-hub-hero, .kids-home:has(.play-expansion-dock) .play-hub-main, .kids-home:has(.play-expansion-dock) .play-hub-main > .play-hub-panel { overflow: visible; min-height: auto; }
+  .kids-home:has(.play-expansion-dock) .play-hub-main[data-layout=wide][data-wallet] { grid-template-rows: auto auto; }
+}
+
+/* 2026-12-13: 성장 탭·도구 줄의 선 아이콘을 납작 원화 아이콘(/kids/icons)으로 바꿨다 — 넓은 화면에서도 아이콘 + 글자로 보인다 */
+.kids-root .play-art-icon { display: block; flex: none; object-fit: contain; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.kids-root .play-hub-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.kids-root .play-hub-tab-icon { display: inline-flex; }
+.kids-root .play-hub-tab-icon .play-art-icon { width: 26px; height: 26px; }
+.kids-root .play-hub-tab[aria-selected=true] .play-hub-tab-icon .play-art-icon { transform: scale(1.12); transition: transform var(--dur-fast, .15s) var(--ease, ease-out); }
+@media (max-width: 1023.98px) { .kids-root .play-hub-main[data-layout=scene] .play-hub-tab-icon .play-art-icon { width: 30px; height: 30px; } }
+@media (prefers-reduced-motion: reduce) { .kids-root .play-hub-tab[aria-selected=true] .play-hub-tab-icon .play-art-icon { transform: none; } }

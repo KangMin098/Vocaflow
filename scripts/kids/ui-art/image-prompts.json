@@ -1,0 +1,70 @@
+{
+  "generated": "2026-12-13",
+  "tool": "ChatGPT 이미지 생성(사용자 브라우저 세션) → scripts/kids/split-icon-sheet.py 로 칸 분할·투명화",
+  "style": "PLAY_VISUAL_STYLE 납작 벡터 · 외곽선 없음 · 채도 높은 단색 · 둥근 형태 · 글자 없음 — 글자 섬 낱말 시트(v2)와 같은 스타일",
+  "sheets": [
+    {
+      "name": "play-icons-01",
+      "grid": "4x4",
+      "out": "apps/web/public/kids/icons/<name>.webp (256px 무손실)",
+      "cells": [
+        "map",
+        "chant",
+        "stickers",
+        "friends",
+        "mail",
+        "compass",
+        "level-up",
+        "free-play",
+        "sound-challenge",
+        "companions",
+        "home",
+        "garden",
+        "market",
+        "expedition",
+        "museum",
+        "event"
+      ],
+      "prompt": "4x4 sheet of 16 app menu icons, same flat no-outline style: map, music notes, star sticker, sea turtle head / heart envelope, compass, steps with star, toy blocks / flag with sound waves, egg with creature, house, sprout in pot / market stall, backpack, museum, gift box. White background, wide gutters, no text."
+    },
+    {
+      "name": "island-friends-01",
+      "grid": "3x2 (5칸) --cols 3 --rows 2",
+      "out": "apps/web/public/kids/media/friends/friend-sound-1..5.webp",
+      "cells": [
+        "토토(소라 거북)",
+        "모니(찻잔 소라게·아침 해)",
+        "퍼피(잎모자·날개 지느러미)",
+        "마나(하트 꽃 나누는 불가사리)",
+        "오리(모래 메달 문어)"
+      ],
+      "prompt": "3x2 grid, first 5 cells: sea turtle listening to a conch; hermit crab with a teacup shell and rising sun; flying fish-puppy with a leaf hat; starfish sharing red heart flowers; purple octopus with a golden sand medal. Same flat style, original designs, child-friendly not babyish, no text."
+    }
+  ],
+  "known_limits": [
+    "가장자리 흰색 flood-fill 로 투명화 — 칸 가장자리에 닿은 흰 부분은 투명해질 수 있다(두 시트 모두 경계 비율 0)"
+  ],
+  "sha256": {
+    "apps/web/public/kids/icons/chant.webp": "bd2ae8423c61605539b340d5039c531e2593ae5aa4397bfefd47c209138c7d13",
+    "apps/web/public/kids/icons/companions.webp": "aeb4ffdd0e9c76eba4dc03e79015068bcdfcc1a7bb040b126e6edc4196e68d72",
+    "apps/web/public/kids/icons/compass.webp": "738bbd093d09c1d55c85f50af1193c55786b44c35ce6a60a12c3e89eedd3965d",
+    "apps/web/public/kids/icons/event.webp": "fe9d44656753001bad64c24e258029c14c28e0b211231c1bb1ddd513d4592cbe",
+    "apps/web/public/kids/icons/expedition.webp": "bdbb2748462a79d587aa081ead789bd4d45524fc9a81189e02015905615f9502",
+    "apps/web/public/kids/icons/free-play.webp": "a0a5c0c2e8d6d545469f6dbcf6d95274d523bd672dbbe89e6d6b82a0acefb000",
+    "apps/web/public/kids/icons/friends.webp": "64dd43eb2b63b3bccac06b61ae20d1c4eb1ce2c3bf478f3945f5fe79d3875eaa",
+    "apps/web/public/kids/icons/garden.webp": "533a46001c6d5c53d2555e34bbca9479aa69fdedac2b55d7b9cb288f4bb2335e",
+    "apps/web/public/kids/icons/home.webp": "830abfd4d3cd620b85fc1ffbe392495f2f7cb0cf2711d136351192a849528e4b",
+    "apps/web/public/kids/icons/level-up.webp": "811c3eb4416c85be0e16d4a31d2fe003496f8ff6128b53944445a6d7c68ee865",
+    "apps/web/public/kids/icons/mail.webp": "f47bc1c9881e66adbca338e9aa9d484c42f58c1248a8c1f1c32061505c4b29b0",
+    "apps/web/public/kids/icons/map.webp": "1b3b477b792913b10a5af4898221d70dd6c3b63b05849af4aa193ac06a8c78cf",
+    "apps/web/public/kids/icons/market.webp": "d36286f5cb4d0692eff6dd40f736636748ae08a4e4d58f3c8c46ce02e0be0d17",
+    "apps/web/public/kids/icons/museum.webp": "f2b8a277f8f165d3fd4195b9c18ff7ac591a0e4431628dc2c52cfe80121d7e54",
+    "apps/web/public/kids/icons/sound-challenge.webp": "ff3e9caaee70a620978db8c55627c9512f086a63202e8a45a0eeec0bec04e247",
+    "apps/web/public/kids/icons/stickers.webp": "e69091082ba2ff87b9af8863e0fe6c9dbb38f55b70c3a85c5434a8ce08588383",
+    "apps/web/public/kids/media/friends/friend-sound-1.webp": "0ecc57f85d8d0fe52d1bf08db3143d7b0cbd54999b063789f6e109f9293ef2c9",
+    "apps/web/public/kids/media/friends/friend-sound-2.webp": "834230e7da96a6c03c153b98ecc5580a5147bcd070932e52bbcf76ce91408f88",
+    "apps/web/public/kids/media/friends/friend-sound-3.webp": "fb242e64eb38e05d73494d24f8db71ad112d277ca1fa71d6b0ece6f6045b0da9",
+    "apps/web/public/kids/media/friends/friend-sound-4.webp": "46b04448fde9ff2f54f4b6edb0b0655253740a7e45d956b0e3eff451cbcde040",
+    "apps/web/public/kids/media/friends/friend-sound-5.webp": "b0a84fa356602263b0653bc3a6cc8de4027d2276d88e625c8ff86f8e5f3c0e81"
+  }
+}

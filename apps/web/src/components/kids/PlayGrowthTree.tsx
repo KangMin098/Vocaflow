@@ -3,7 +3,7 @@
 // 「나의 영어 나무」: 듣기·말하기·읽기·쓰기 네 가지가 실제 기록으로 자라는 모습.
 // 매일 보이는 것은 「오늘 한 만큼」(학습량), 능력 변화(듣기 첫 시도·기억 낱말)는 주 단위로만 보여 준다.
 // 다른 아이와 비교하지 않고, 기록이 모자라면 재지 않는다(없는 성장을 그리지 않는다). 설계: docs/vocaflow-2.0/PLAY_GROWTH_DESIGN.md
-import { Award, BookOpen, CalendarDays, Check, Compass, Droplets, Ear, FlaskConical, Flower2, Gift, Heart, Home, Landmark, Lock, Mic, PenLine, Play, Sparkles, Sprout, Store, Sun, X } from 'lucide-react'
+import { Award, BookOpen, CalendarDays, Check, Droplets, Ear, FlaskConical, Flower2, Lock, Mic, PenLine, Play, Sparkles, Sprout, Sun, X } from 'lucide-react'
 import { itemCount, itemTotal, TREE_ITEMS, type TreeItem, type TreeItemId } from '@/lib/play-content/tree-items'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
@@ -34,8 +34,8 @@ import './play-growth-tabs.css'
 import { HubWalletProvider } from './HubWalletContext'
 
 const GROWTH_TABS = [
-  { id: 'buddy', label: '동료', icon: <Heart size={24} aria-hidden /> }, { id: 'home', label: '집', icon: <Home size={24} aria-hidden /> }, { id: 'garden', label: '정원', icon: <Flower2 size={24} aria-hidden /> }, { id: 'market', label: '시장', icon: <Store size={24} aria-hidden /> },
-  { id: 'trip', label: '탐험', icon: <Compass size={24} aria-hidden /> }, { id: 'museum', label: '박물관', icon: <Landmark size={24} aria-hidden /> }, { id: 'event', label: '이벤트', icon: <Gift size={24} aria-hidden /> },
+  { id: 'buddy', label: '동료', icon: <img className="play-art-icon" src="/kids/icons/companions.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'home', label: '집', icon: <img className="play-art-icon" src="/kids/icons/home.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'garden', label: '정원', icon: <img className="play-art-icon" src="/kids/icons/garden.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'market', label: '시장', icon: <img className="play-art-icon" src="/kids/icons/market.webp" alt="" width={28} height={28} draggable={false} /> },
+  { id: 'trip', label: '탐험', icon: <img className="play-art-icon" src="/kids/icons/expedition.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'museum', label: '박물관', icon: <img className="play-art-icon" src="/kids/icons/museum.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'event', label: '이벤트', icon: <img className="play-art-icon" src="/kids/icons/event.webp" alt="" width={28} height={28} draggable={false} /> },
 ] as const
 type GrowthTabId = typeof GROWTH_TABS[number]['id']
 const tabKey = (childId?: string) => `everyen-play-growth-tab:${childId ?? 'guest'}`
