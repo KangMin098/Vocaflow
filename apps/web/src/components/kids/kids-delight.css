@@ -25,7 +25,7 @@
 .kids-guide[data-feedback=retry] .kids-character,.kids-guide[data-feedback=help] .kids-character { animation:kids-pip-listen var(--dur-slower,500ms) var(--ease-out,cubic-bezier(0,0,.2,1)) both; }
 .kids-guide[data-feedback=help] .kids-button { box-shadow:0 0 0 7px #fff1b4,0 6px 0 #a9c6b9; }
 .kids-prompt[data-speaking=true] { outline:5px solid #8abda9; outline-offset:6px; }
-.kids-choice-scene[data-state=solved] .kids-next { animation:kids-next-hello var(--dur-slower,500ms) var(--ease-out,cubic-bezier(0,0,.2,1)) both; }
+.kids-activity-board[data-state=solved] .kids-next { animation:kids-next-hello var(--dur-slower,500ms) var(--ease-out,cubic-bezier(0,0,.2,1)) both; }
 .kids-choice-scene[data-state=retry] .kids-answer[data-choice-state=retry] { opacity:.9; transform:none; border-color:#a9c9bc; background:#f1f3df; }
 .kids-course[data-saving=true] .kids-next { outline:4px solid #b6d2c4; outline-offset:5px; }
 .kids-complete { position:relative; gap:24px; overflow:hidden; background:radial-gradient(ellipse at 50% 32%,#fff8d5 0%,#e9f2d5 46%,#d1eae0 100%); }
