@@ -1,0 +1,125 @@
+{
+  "published_at": "2026-12-13T23:25:26.551Z",
+  "books": [
+    {
+      "book_id": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+      "title": "Fat King Thin Dog",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "eb63308c-0e32-42be-9ff2-1870ed8b5001",
+      "title": "\"My Fish!\" \"No, My Fish!\"",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+      "title": "Now I've Got You!",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+      "title": "What Is It?",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "1dc0b57b-de90-44db-ad60-21d8595224fb",
+      "title": "Goldfish Genius",
+      "before": "failed",
+      "result": "skipped:failed",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 0,
+        "published": 0
+      },
+      "learner_visible": false
+    },
+    {
+      "book_id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+      "title": "Busy Ants",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+      "title": "Clean Cat",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+      "title": "The Magic Block",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "a3f51da8-8d50-4b22-a311-ac996c5f448c",
+      "title": "Did You Steal My Chestnuts?",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+      "title": "Where Is...?",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    }
+  ]
+}

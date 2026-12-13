@@ -1,0 +1,89 @@
+{
+  "published_at": "2026-12-13T23:22:56.155Z",
+  "books": [
+    {
+      "book_id": "56e61952-168e-4cac-9345-39441ed2ca89",
+      "title": "Mango Lick!",
+      "before": "failed",
+      "result": "skipped:failed",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 0,
+        "published": 0
+      },
+      "learner_visible": false
+    },
+    {
+      "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+      "title": "Let's Count Legs",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "e690cc6e-ebfa-4c3f-b767-1d117a95df18",
+      "title": "Who Ate My Hat?",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+      "title": "Tikky! Boom! Tish!",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+      "title": "Seven Colours in a Rainbow",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "1b54159a-0540-405b-9557-3e46ee833f32",
+      "title": "Little Caterpillar",
+      "before": "failed",
+      "result": "skipped:failed",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 0,
+        "published": 0
+      },
+      "learner_visible": false
+    },
+    {
+      "book_id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+      "title": "Muna and Milan's Game",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    }
+  ]
+}

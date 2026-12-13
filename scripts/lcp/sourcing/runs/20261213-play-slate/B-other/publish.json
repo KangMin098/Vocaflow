@@ -1,0 +1,173 @@
+{
+  "published_at": "2026-12-13T23:23:09.250Z",
+  "books": [
+    {
+      "book_id": "a307dc4e-b92d-44e1-bea1-0c6cb298294e",
+      "title": "Who Threw the Shoe?",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "eede8127-0c75-4323-bba4-1f18cacc260c",
+      "title": "The Hat Seller",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+      "title": "Namu's bicycle",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
+      "title": "I Dabble, Waddle, Wiggle, Quack",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+      "title": "Cube Cat, Cone Cat",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+      "title": "How Do You Sleep?",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+      "title": "Can We Count Our Cats?",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+      "title": "Different Occupations",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+      "title": "Different Houses",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+      "title": "Teacher Akinyi",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "1b061424-e11b-4b1b-955c-c09efff60681",
+      "title": "Eat Fruit of All Colours!",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "b5366dbb-5e51-446c-80cd-0466948b0f62",
+      "title": "Soccer skills",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "aa0fe171-7e67-47dd-927c-50fc27f9b838",
+      "title": "Opposite Day",
+      "before": "failed",
+      "result": "skipped:failed",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 0,
+        "published": 0
+      },
+      "learner_visible": false
+    },
+    {
+      "book_id": "f0b70e9a-bb37-446e-9e5e-ea26399192b5",
+      "title": "Samir is Hungry",
+      "before": "failed",
+      "result": "skipped:failed",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 0,
+        "published": 0
+      },
+      "learner_visible": false
+    }
+  ]
+}

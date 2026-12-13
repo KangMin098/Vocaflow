@@ -1,0 +1,167 @@
+{
+  "committed_at": "2026-12-13T05:35:04.401Z",
+  "seed": [
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 4,
+      "insertedIds": []
+    },
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 2,
+      "insertedIds": []
+    },
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 7,
+      "insertedIds": []
+    },
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 4,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "very tall man|gulere",
+      "title": "A very tall man",
+      "source": "african_storybook",
+      "source_id": "918",
+      "book_id": "86ce7c31-1d05-4bc5-9a5e-3f51cf3bb77a",
+      "state": "신규"
+    },
+    {
+      "key": "walugo and the fishes|walugo",
+      "title": "Walugo and the fishes (Wordless)",
+      "source": "african_storybook",
+      "source_id": "34182",
+      "book_id": "927235de-ae96-4e16-85ad-2955bfffeaaa",
+      "state": "신규"
+    },
+    {
+      "key": "cat dog|",
+      "title": "Cat & Dog: Dog Is Cold",
+      "source": "gdl",
+      "source_id": "cat-dog-dog-is-cold",
+      "book_id": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+      "state": "신규"
+    },
+    {
+      "key": "cat dog and the hat|",
+      "title": "Cat & Dog and the Hat",
+      "source": "gdl",
+      "source_id": "cat-dog-and-the-hat",
+      "book_id": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+      "state": "신규"
+    },
+    {
+      "key": "that s not thabi that s a hippopotamus|",
+      "title": "That’s not Thabi, That’s a hippopotamus",
+      "source": "book_dash",
+      "source_id": "thats-not-thabi-thats-a-hippopotamus",
+      "book_id": "9409cb46-cce8-4572-abbb-d423daa5a7de",
+      "state": "신규"
+    },
+    {
+      "key": "can we eat a rainbow|",
+      "title": "Can we eat a rainbow?",
+      "source": "book_dash",
+      "source_id": "can-we-eat-a-rainbow",
+      "book_id": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+      "state": "신규"
+    },
+    {
+      "key": "hello baby|",
+      "title": "Hello, baby!",
+      "source": "book_dash",
+      "source_id": "hello-baby",
+      "book_id": "0c4abf18-feb7-45f0-b960-a684754dde32",
+      "state": "신규"
+    },
+    {
+      "key": "egg|",
+      "title": "Egg",
+      "source": "book_dash",
+      "source_id": "egg",
+      "book_id": "64cadb30-5c3c-48f1-9809-a28ce8a54c63",
+      "state": "신규"
+    },
+    {
+      "key": "can duck jump|cheh",
+      "title": "Can Duck Jump?",
+      "source": "lets_read",
+      "source_id": "d88cf65e-287b-4ade-a730-890f1bae2a69",
+      "book_id": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+      "state": "신규"
+    },
+    {
+      "key": "counting cats|orange",
+      "title": "Counting cats",
+      "source": "african_storybook",
+      "source_id": "12156",
+      "book_id": "6b2d15d8-7080-41b4-964b-fdfa4e41236b",
+      "state": "신규"
+    },
+    {
+      "key": "how do you eat|",
+      "title": "How do you eat?",
+      "source": "book_dash",
+      "source_id": "how-do-you-eat",
+      "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+      "state": "신규"
+    },
+    {
+      "key": "cheep cheep drip drip|bandukwala",
+      "title": "Cheep Cheep Drip Drip",
+      "source": "lets_read",
+      "source_id": "9bdf9589-e1ae-45d5-b10b-eac5d79ea44c",
+      "book_id": "a2b28136-e43a-44f0-bba5-a86c5c6f0eb1",
+      "state": "신규"
+    },
+    {
+      "key": "lazy anansi|storybook",
+      "title": "Lazy Anansi",
+      "source": "african_storybook",
+      "source_id": "19765",
+      "book_id": "8a44f75f-f1c5-4e8f-8437-49a7f841979d",
+      "state": "신규"
+    },
+    {
+      "key": "we visit siem reap|cheh",
+      "title": "We Visit Siem Reap",
+      "source": "lets_read",
+      "source_id": "81adfb9f-9f09-4505-8e86-3fca8e531ade",
+      "book_id": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+      "state": "신규"
+    },
+    {
+      "key": "shhhhh|",
+      "title": "Shhhhh!",
+      "source": "book_dash",
+      "source_id": "shhhhh",
+      "book_id": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
+      "state": "신규"
+    },
+    {
+      "key": "how do you feel|ramen",
+      "title": "How Do You Feel?",
+      "source": "lets_read",
+      "source_id": "8875a98e-f9d5-423d-9faa-935e18c31736",
+      "book_id": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+      "state": "신규"
+    },
+    {
+      "key": "tlotlego s tea party|",
+      "title": "Tlotlego’s Tea Party",
+      "source": "book_dash",
+      "source_id": "tlotlegos-tea-party",
+      "book_id": "99fcd964-56bf-41a4-8959-b1c2504fcdba",
+      "state": "신규"
+    }
+  ]
+}

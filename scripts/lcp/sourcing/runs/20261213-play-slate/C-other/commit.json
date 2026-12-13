@@ -1,0 +1,135 @@
+{
+  "committed_at": "2026-12-13T05:35:16.936Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 4,
+      "insertedIds": []
+    },
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 5,
+      "insertedIds": []
+    },
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 3,
+      "insertedIds": []
+    },
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 1,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "ann s extraordinary experiment|jayaraj",
+      "title": "Ann's Extraordinary Experiment",
+      "source": "lets_read",
+      "source_id": "5b07b88f-5740-444e-a801-675ac70523a7",
+      "book_id": "ef7302a3-bc1f-4ea7-a090-78f1ac683132",
+      "state": "신규"
+    },
+    {
+      "key": "sister sister why don t things fall up|pai",
+      "title": "Sister, Sister, Why Don't Things Fall Up?",
+      "source": "lets_read",
+      "source_id": "40976079-a32d-490e-b2bf-1079a8907301",
+      "book_id": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+      "state": "신규"
+    },
+    {
+      "key": "3 2 1 blast off|sheelapreuitt",
+      "title": "3…2…1… Blast Off",
+      "source": "lets_read",
+      "source_id": "52077cd2-7fe5-4f1d-8bf8-eff3867a449c",
+      "book_id": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+      "state": "신규"
+    },
+    {
+      "key": "hare the tortoise|gowda",
+      "title": "The Hare & the Tortoise (Again!)",
+      "source": "lets_read",
+      "source_id": "ac2bb174-d934-4220-9856-e4a818c4efa5",
+      "book_id": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+      "state": "신규"
+    },
+    {
+      "key": "cockroaches fighting humans|mashaba",
+      "title": "Cockroaches fighting humans",
+      "source": "african_storybook",
+      "source_id": "50577",
+      "book_id": "6485f1e5-3c3f-409e-9a22-67caabaac3cb",
+      "state": "신규"
+    },
+    {
+      "key": "chameleon races rabbit|books",
+      "title": "Chameleon Races Rabbit",
+      "source": "african_storybook",
+      "source_id": "31355",
+      "book_id": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+      "state": "신규"
+    },
+    {
+      "key": "flying cake|inauen",
+      "title": "The flying cake",
+      "source": "african_storybook",
+      "source_id": "37034",
+      "book_id": "0374a2d8-1260-4198-b510-78abe4c318aa",
+      "state": "신규"
+    },
+    {
+      "key": "esuuk builds a bridge|ikpoko",
+      "title": "Esuuk builds a bridge",
+      "source": "african_storybook",
+      "source_id": "50345",
+      "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+      "state": "신규"
+    },
+    {
+      "key": "houses that grew from the earth|werna",
+      "title": "The houses that grew from the earth",
+      "source": "african_storybook",
+      "source_id": "53177",
+      "book_id": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+      "state": "신규"
+    },
+    {
+      "key": "boink mystery|",
+      "title": "The Boink Mystery",
+      "source": "gdl",
+      "source_id": "the-boink-mystery",
+      "book_id": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
+      "state": "신규"
+    },
+    {
+      "key": "why does a poori puff up|",
+      "title": "Why Does A Poori Puff Up?",
+      "source": "gdl",
+      "source_id": "why-does-a-poori-puff-up",
+      "book_id": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+      "state": "신규"
+    },
+    {
+      "key": "writer and philanthropist|",
+      "title": "The Writer and Philanthropist: Nawab Faizunnesa",
+      "source": "gdl",
+      "source_id": "the-writer-and-philanthropist-nawab-faizunnesa",
+      "book_id": "ea5f1811-24f1-4328-9d79-935df0f633a5",
+      "state": "신규"
+    },
+    {
+      "key": "zanele situ|",
+      "title": "Zanele Situ: My Story",
+      "source": "book_dash",
+      "source_id": "zanele-situ-my-story",
+      "book_id": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+      "state": "신규"
+    }
+  ]
+}

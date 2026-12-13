@@ -1,0 +1,137 @@
+{
+  "committed_at": "2026-12-13T05:35:12.117Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 3,
+      "insertedIds": []
+    },
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 5,
+      "insertedIds": []
+    },
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 6,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "who threw the shoe|",
+      "title": "Who Threw the Shoe?",
+      "source": "gdl",
+      "source_id": "who-threw-the-shoe",
+      "book_id": "a307dc4e-b92d-44e1-bea1-0c6cb298294e",
+      "state": "신규"
+    },
+    {
+      "key": "hat seller|wagle",
+      "title": "The Hat Seller",
+      "source": "lets_read",
+      "source_id": "9b6722ab-f47a-48a2-b6e1-4c7c02e96e8e",
+      "book_id": "eede8127-0c75-4323-bba4-1f18cacc260c",
+      "state": "신규"
+    },
+    {
+      "key": "namu s bicycle|teachers",
+      "title": "Namu\\'s bicycle",
+      "source": "african_storybook",
+      "source_id": "13922",
+      "book_id": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+      "state": "신규"
+    },
+    {
+      "key": "i dabble waddle wiggle quack|werna",
+      "title": "I Dabble, waddle, wiggle, quack",
+      "source": "african_storybook",
+      "source_id": "35433",
+      "book_id": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
+      "state": "신규"
+    },
+    {
+      "key": "cube cat cone cat|sheelapreuitt",
+      "title": "Cube Cat, Cone Cat",
+      "source": "lets_read",
+      "source_id": "49c12fab-2a6d-40c6-b620-75cf88f2f7a8",
+      "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+      "state": "신규"
+    },
+    {
+      "key": "how do you sleep|awerbuck",
+      "title": "How Do You Sleep?",
+      "source": "lets_read",
+      "source_id": "5cceb970-aa14-43ba-adc3-535223cc3bc2",
+      "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+      "state": "신규"
+    },
+    {
+      "key": "can we count our cats|school",
+      "title": "Can We Count Our Cats?",
+      "source": "african_storybook",
+      "source_id": "13562",
+      "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+      "state": "신규"
+    },
+    {
+      "key": "different occupations|cambodia",
+      "title": "Different Occupations",
+      "source": "lets_read",
+      "source_id": "75c3c3f0-c5b8-4c03-8afb-ff9bfb38bedb",
+      "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+      "state": "신규"
+    },
+    {
+      "key": "different houses|cambodia",
+      "title": "Different Houses",
+      "source": "lets_read",
+      "source_id": "35bdab55-38fe-44f8-b60b-29a807ad8057",
+      "book_id": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+      "state": "신규"
+    },
+    {
+      "key": "teacher akinyi|konjuro",
+      "title": "Teacher Akinyi",
+      "source": "african_storybook",
+      "source_id": "9700",
+      "book_id": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+      "state": "신규"
+    },
+    {
+      "key": "eat fruit of all colours|storybook",
+      "title": "Eat fruit of all colours!",
+      "source": "african_storybook",
+      "source_id": "34288",
+      "book_id": "1b061424-e11b-4b1b-955c-c09efff60681",
+      "state": "신규"
+    },
+    {
+      "key": "soccer skills|storybook",
+      "title": "Soccer skills",
+      "source": "african_storybook",
+      "source_id": "32408",
+      "book_id": "b5366dbb-5e51-446c-80cd-0466948b0f62",
+      "state": "신규"
+    },
+    {
+      "key": "opposite day|",
+      "title": "Opposite Day",
+      "source": "gdl",
+      "source_id": "opposite-day",
+      "book_id": "aa0fe171-7e67-47dd-927c-50fc27f9b838",
+      "state": "신규"
+    },
+    {
+      "key": "samir is hungry|",
+      "title": "Samir is Hungry",
+      "source": "gdl",
+      "source_id": "samir-is-hungry",
+      "book_id": "f0b70e9a-bb37-446e-9e5e-ea26399192b5",
+      "state": "신규"
+    }
+  ]
+}

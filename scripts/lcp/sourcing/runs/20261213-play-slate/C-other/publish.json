@@ -1,0 +1,161 @@
+{
+  "published_at": "2026-12-13T23:23:42.765Z",
+  "books": [
+    {
+      "book_id": "ef7302a3-bc1f-4ea7-a090-78f1ac683132",
+      "title": "Ann's Extraordinary Experiment",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+      "title": "Sister, Sister, Why Don't Things Fall Up?",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+      "title": "3…2…1… Blast Off",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+      "title": "The Hare & the Tortoise (Again!)",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "6485f1e5-3c3f-409e-9a22-67caabaac3cb",
+      "title": "Cockroaches Fighting Humans",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+      "title": "Chameleon Races Rabbit",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "0374a2d8-1260-4198-b510-78abe4c318aa",
+      "title": "The Flying Cake",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+      "title": "Esuuk Builds a Bridge",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+      "title": "The Houses That Grew from the Earth",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
+      "title": "The Boink Mystery",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+      "title": "Why Does A Poori Puff Up?",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "ea5f1811-24f1-4328-9d79-935df0f633a5",
+      "title": "The Writer and Philanthropist: Nawab Faizunnesa",
+      "before": "failed",
+      "result": "skipped:failed",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 0,
+        "published": 0
+      },
+      "learner_visible": false
+    },
+    {
+      "book_id": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+      "title": "Zanele Situ: My Story",
+      "before": "ready",
+      "result": "published",
+      "cover": "present",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    }
+  ]
+}

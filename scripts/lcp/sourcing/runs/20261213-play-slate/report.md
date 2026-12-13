@@ -101,3 +101,12 @@
 
 차순위: Nanammal and Kamalathal Travel by Road(StoryWeaver) · Amma, There is a Bat in My Sambar!(StoryWeaver) · Jadav and The Tree-Place(Let's Read) · Keeper and his nursery(African Storybook) · Leo's Planetary Parade(African Storybook) · Inside the World Wide Web(GDL) · The Missing Bat(GDL) · The Cottonwool Doctor(Book Dash)
 
+
+## 결과 (2026-12-14)
+
+- **게시 63권** — A 19(A-other 14 · A-sub 5) · B 21(B-other 12 · B-sub 9) · C 23(C-other 12 · C-sub 11). 모두 표지 있음·단어장 1/1·학습자 노출 확인(`publish.json`).
+- 입고기 수정(`0750e4b0e` Let's Read·공용 정규화 · `3b8c343f0` GDL · `34ba79faf` Book Dash) 뒤 22권 재처리 → 본문 재확인(ai_review, 사람 검수 아님). 네트워크 끊김(ECONNRESET)으로 실패한 3권은 재대기·재처리로 해결.
+- **게시 못 함 9권**: 글 없는 책 3(Walugo · Mango Lick! · Goldfish Genius) · 책 안에 NC 표기 3(Opposite Day · Little Caterpillar · Nawab Faizunnesa) · EPUB 없음 1(Samir is Hungry) · 보관 2(Hello, baby! 비영어 · Counting cats 중복). 보관은 상태 변경만.
+- 남은 결함: GDL Chestnuts 근거 없는 붙은 낱말 5 · Zanele 말풍선 2개 순서 · Tikky 효과음 「Boom!」 본문 잔류 · Egg 첫 쪽 제목 「Egg」가 본문에 남음.
+- StoryWeaver 본문 401(로그인 세션 필요)은 그대로 — 같은 책의 다른 원천 판·차순위로 대체했다(A/B/C-sub).
+- Play 화면 실제 확인은 하지 않았다(LIVE_UNVERIFIED).
