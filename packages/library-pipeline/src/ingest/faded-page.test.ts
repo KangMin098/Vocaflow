@@ -3,7 +3,8 @@
 import { describe, expect, it } from 'vitest'
 import { parseFadedPageText } from './faded-page'
 
-const para = 'Mr. Jones, of the Manor Farm, had locked the hen-houses for the night, but was too drunk to remember to shut the pop-holes. '.repeat(6)
+const para = 'Mr. Jones, of the Manor Farm, had locked the hen-houses for the night, but was too drunk to remember to shut the pop-holes. '.repeat(14)
+// 장 하나가 1,500자를 넘어야 본문 시작으로 본다(faded-page.ts — 목차의 「CHAPTER I」 줄을 건너뛰려고).
 const FIXTURE = `
 * A Distributed Proofreaders Canada Ebook *
 
@@ -18,6 +19,10 @@ Faded Page ebook#201410E7
 This ebook was produced by Al Haines
 
 ANIMAL FARM
+
+CONTENTS
+CHAPTER I
+CHAPTER II
 
 COPYRIGHT, 1946, BY
 HARCOURT, BRACE AND COMPANY, INC.
@@ -44,7 +49,7 @@ describe('parseFadedPageText', () => {
     expect(p.translators).toEqual([])
     expect(p.body.startsWith('CHAPTER I')).toBe(true)
     expect(p.body).toContain('CHAPTER II')
-    expect(p.body).not.toMatch(/COPYRIGHT|produced by|\[End of/)
+    expect(p.body).not.toMatch(/COPYRIGHT|produced by|CONTENTS|\[End of/)
   })
 
   it('번역자 줄을 모은다', () => {

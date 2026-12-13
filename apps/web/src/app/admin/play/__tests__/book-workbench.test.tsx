@@ -9,12 +9,12 @@ vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
 import { PlayBookWorkbench } from '../PlayBookWorkbench'
 import type { WorkbenchBook, WorkbenchBookDetail } from '@/lib/play-factory/book-workbench-server'
 
-const review = (verdict: 'proceed' | 'check' | 'exclude', reasons: string[] = ['권리·출판사·내용 신호 이상 없음']) =>
-  ({ verdict, reasons, plan: 'picture_walk' as const, planLabel: '그림 산책(그림만)', riskWords: [], learningPages: [], communityBook: verdict === 'exclude' })
+const review = (verdict: 'proceed' | 'check' | 'exclude', reasons: string[] = ['권리·출판사·내용 신호 이상 없음'], blocker: string | null = null) =>
+  ({ verdict, reasons, plan: 'picture_walk' as const, planLabel: '그림 산책(그림만)', riskWords: [], learningPages: [], communityBook: verdict === 'exclude', blocker })
 const book = (id: string, verdict: 'proceed' | 'check' | 'exclude'): WorkbenchBook =>
-  ({ id, title: `Book ${id}`, status: 'published', vLevel: 2, ageBand: 'kids', swLevel: '2', emergent: false, publisher: 'Pratham Books', pageCount: 2, review: review(verdict), edition: null, bundle: null })
+  ({ id, title: `Book ${id}`, source: 'storyweaver', sourceName: 'StoryWeaver (Pratham Books)', status: 'published', vLevel: 2, ageBand: 'kids', swLevel: '2', emergent: false, publisher: 'Pratham Books', pageCount: 2, review: review(verdict), edition: null, bundle: null })
 const detail: WorkbenchBookDetail = {
-  id: 'b1', title: 'Book b1', status: 'published', license: 'CC BY 4.0', ageBand: 'kids', review: review('proceed'),
+  id: 'b1', title: 'Book b1', sourceName: 'StoryWeaver (Pratham Books)', status: 'published', license: 'CC BY 4.0', ageBand: 'kids', review: review('proceed'),
   fits: [{ unit: 'animals', knownRatio: 0.5, unitHits: ['dog'], recommend: 'picture_walk' }, { unit: 'colors', knownRatio: 0.5, unitHits: [], recommend: 'picture_walk' }],
   unit: 'animals', kind: 'picture_walk',
   pages: [
@@ -67,5 +67,16 @@ describe('PlayBookWorkbench', () => {
     await mount('b3')
     expect(host.querySelector('[role="alert"]')?.textContent).toContain('Play 제외 판정 책')
     expect(host.querySelectorAll('[data-page]')).toHaveLength(0)
+  })
+
+  it('marks a book whose source stored no page pictures and does not open page editing (Book Dash 2026-12-13)', async () => {
+    const blocker = 'Book Dash 입고기는 글만 저장 — 쪽 그림 입고 전엔 Play 판·그림 산책 불가'
+    const dash: WorkbenchBook = { ...book('d1', 'proceed'), source: 'book_dash', sourceName: 'Book Dash', pageCount: 0, review: review('proceed', [blocker], blocker) }
+    fetchMock.mockResolvedValueOnce(ok({ books: [dash] })).mockResolvedValueOnce(ok({ book: { ...detail, id: 'd1', sourceName: 'Book Dash', pages: [], review: review('proceed', [blocker], blocker) } }))
+    await mount('d1')
+    expect(host.querySelector('[data-book-blocked]')?.textContent).toContain('쪽 그림 없음')
+    expect(host.textContent).toContain('Book Dash')
+    expect(host.querySelector('[data-detail-blocked]')?.textContent).toContain('글만 저장')
+    expect(byText('button', '범위 검사')).toBeUndefined()
   })
 })

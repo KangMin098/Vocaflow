@@ -15,6 +15,7 @@ import { assessStarter, type PlayInventory } from '@/lib/play-video-sources/play
 import { PLAY_VIDEO_SOURCES, PLAY_VIDEO_SOURCE_IDS, type PlayVideoSourceId } from '@/lib/play-video-sources/registry'
 
 import type { BookVerdict } from './book-curation-labels'
+import { PLAY_BOOK_SOURCES, type BookSourceCounts, type PlayBookSourceId } from './book-sources'
 
 export type CurationStage = 'source' | 'screen' | 'approve' | 'make' | 'review' | 'publish' | 'served'
 
@@ -51,6 +52,10 @@ export interface BoardBook {
   verdict?: BookVerdict
   /** 판정 이유 첫 줄 */
   why?: string
+  /** 원천 이름(book-sources.ts) — 없으면 StoryWeaver */
+  sourceName?: string
+  /** 판을 만들 수 없게 막는 것(쪽 그림 없음) — 내용 판정과 별개 */
+  blocker?: string | null
 }
 export interface BoardEdition { id: string; bookId: string; status: string }
 export interface BoardBundle { id: string; bookId: string; status: string }
@@ -59,8 +64,10 @@ export interface CurationBoardInput {
   inventory: PlayInventory | null
   videoCandidates: readonly BoardVideoCandidate[]
   lessons: readonly BoardLesson[]
-  /** StoryWeaver 은행 책(발행·대기) */
+  /** 은행 그림책(발행·대기) — 원천 목록 book-sources.ts 의 원천 전부 */
   books: readonly BoardBook[]
+  /** 원천별 은행·카탈로그 수(book-sources-server.ts). 못 읽었으면 null — 원천 할 일을 만들지 않는다 */
+  bookSources?: Readonly<Record<PlayBookSourceId, BookSourceCounts>> | null
   editions: readonly BoardEdition[]
   bundles: readonly BoardBundle[]
 }
@@ -121,6 +128,7 @@ export function bookRow(book: BoardBook, edition: string | null, bundle: string 
   const base = { ...book, edition, bundle }
   const v = book.vLevel
   if (book.verdict === 'exclude') return { ...base, stage: 'screen', next: `Play 제외 — ${book.why ?? '책 단위 판정'}`, href: hubHref('books', { book: book.id }, 'play-workbench') }
+  if (book.blocker && !edition && !bundle) return { ...base, stage: 'source', next: book.blocker, href: hubHref('books', {}, 'play-sources') }
   if (book.ageBand !== 'kids') return { ...base, stage: 'screen', next: '아이 적합성 검수(kids) 먼저', href: AGE_REVIEW }
   if (book.verdict === 'check' && !edition && !bundle) return { ...base, stage: 'screen', next: `내용 확인 — ${book.why ?? '전 쪽 확인'}`, href: hubHref('books', { book: book.id }, 'play-workbench') }
   if (bundle === 'approved') {
@@ -179,13 +187,37 @@ export function buildCurationBoard(input: CurationBoardInput): CurationBoard {
   for (const r of books) {
     if (r.stage === 'served') { counts.served += 1; continue }
     if (r.verdict === 'exclude') { excludedBooks += 1; continue }
-    push({ key: `book:${r.id}`, stage: r.stage, kind: 'book', title: r.title, action: r.next, detail: `StoryWeaver · ${r.status === 'published' ? '발행' : '대기'} · V${r.vLevel ?? '?'}`, href: r.href })
+    // 쪽 그림이 없는 책은 책마다가 아니라 원천 할 일 하나(아래)로 묶는다 — 같은 원인을 n번 적지 않는다.
+    if (r.blocker && r.stage === 'source') continue
+    push({ key: `book:${r.id}`, stage: r.stage, kind: 'book', title: r.title, action: r.next, detail: `${r.sourceName ?? 'StoryWeaver'} · ${r.status === 'published' ? '발행' : '대기'} · V${r.vLevel ?? '?'}`, href: r.href })
   }
 
   // ── 원천 확보: Play 원문 수준 책이 없으면 주문이 첫 할 일
   const sw = input.inventory?.storyweaver
   if (sw && sw.booksV01 === 0) {
     push({ key: 'source:storyweaver-v01', stage: 'source', kind: 'source', title: 'StoryWeaver Emergent·Level 1 책', action: '그림책 주문(Emergent·Level 1)', detail: `은행 ${sw.booksPublished + sw.booksReady}권이 모두 V2 이상 · 카탈로그 Emergent ${sw.catalogEmergent.toLocaleString('ko-KR')} · Level 1 ${sw.catalogLevel1.toLocaleString('ko-KR')}`, href: ORDER_STORYWEAVER })
+  }
+
+  // ── 다른 그림책 원천: 입고기가 그림을 저장하는가 · 카탈로그만 있는가
+  const counts$ = input.bookSources
+  if (counts$) {
+    for (const src of PLAY_BOOK_SOURCES) {
+      if (src.id === 'storyweaver') continue
+      const c = counts$[src.id]
+      if (!c) continue
+      const noPages = c.bank - c.bankWithPages
+      const cat = c.catalog === null ? '' : `카탈로그 ${c.catalog.toLocaleString('ko-KR')}권${c.catalogBlocked ? `(권리 보류·거부 ${c.catalogBlocked.toLocaleString('ko-KR')})` : ''}`
+      if (noPages > 0) {
+        push({ key: `source:${src.id}-pages`, stage: 'source', kind: 'source', title: `${src.name} 은행 ${noPages}권 — 쪽 그림 없음`, action: src.ingest === 'pages' ? '쪽 그림 다시 입고' : '쪽 그림 입고기 필요(지금은 글만 저장)', detail: [src.note, cat].filter(Boolean).join(' · '), href: hubHref('books', {}, 'play-sources') })
+      } else if (c.bank === 0 && c.catalog) {
+        const why = src.ingest === 'none' ? `입고기 없음 — ${cat}`
+          : src.ingest === 'text_only' ? `입고기가 글만 저장 — 그림 입고기 전엔 주문 보류 · ${cat}`
+          : c.catalogBlocked && c.catalogBlocked >= c.catalog ? `권리 판정 보류 — ${src.orderLabel} 로 입고 가능, 권리 확인 먼저 · ${cat}`
+          : null
+        if (why) parked.push({ title: `${src.name} 그림책`, source: src.name, decision: 'hold', why })
+        else push({ key: `source:${src.id}`, stage: 'source', kind: 'source', title: `${src.name} 그림책`, action: '그림책 주문', detail: cat, href: src.orderHref ?? hubHref('books', {}, 'play-sources') })
+      }
+    }
   }
 
   const order = new Map(CURATION_STAGES.map((s, i) => [s.id, i]))

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { PlayInventory } from '@/lib/play-video-sources/play-readiness'
 
+import type { BookSourceCounts, PlayBookSourceId } from '../book-sources'
 import { CURATION_STAGES, bookRow, buildCurationBoard, hubHref, type BoardBook, type CurationBoardInput } from '../curation-board'
 
 const inventory: PlayInventory = {
@@ -43,6 +44,46 @@ describe('bookRow', () => {
     expect(bookRow(book('a'), 'approved', 'in_review').stage).toBe('review')
     expect(bookRow(book('a', { status: 'ready' }), 'approved', 'approved')).toMatchObject({ stage: 'publish', href: '/admin/curation?view=library&selected=a' })
     expect(bookRow(book('a'), null, 'approved').stage).toBe('served')
+  })
+})
+
+const zero: BookSourceCounts = { bank: 0, bankWithPages: 0, bankV01: 0, catalog: 0, catalogBlocked: 0 }
+// 2026-12-13 개발 DB 실측 모양
+const bookSources: Record<PlayBookSourceId, BookSourceCounts> = {
+  storyweaver: { bank: 51, bankWithPages: 46, bankV01: 0, catalog: 19828, catalogBlocked: 288 },
+  book_dash: { bank: 5, bankWithPages: 0, bankV01: 1, catalog: 214, catalogBlocked: 0 },
+  african_storybook: { ...zero, catalog: 994, catalogBlocked: 73 },
+  lets_read: { ...zero, catalog: 1287, catalogBlocked: 758 },
+  gdl: { ...zero, catalog: 1313, catalogBlocked: 376 },
+  bloom: zero,
+  room_to_read: { ...zero, catalog: 192, catalogBlocked: 192 },
+  gutenberg: { ...zero, catalog: null, catalogBlocked: null },
+}
+
+describe('picture-book sources beyond StoryWeaver', () => {
+  it('turns books without page pictures into one source task instead of one task per book', () => {
+    const blocker = 'Book Dash 입고기는 글만 저장 — 쪽 그림 입고 전엔 Play 판·그림 산책 불가'
+    expect(bookRow(book('d', { blocker, sourceName: 'Book Dash' }), null, null)).toMatchObject({ stage: 'source', next: blocker, href: hubHref('books', {}, 'play-sources') })
+    const board = buildCurationBoard({ ...empty, bookSources, books: [book('d1', { blocker }), book('d2', { blocker }), book('s', { sourceName: 'StoryWeaver (Pratham Books)' })] })
+    expect(board.tasks.filter(t => t.key.startsWith('book:d'))).toHaveLength(0)
+    expect(board.tasks.find(t => t.key === 'source:book_dash-pages')).toMatchObject({ stage: 'source', title: 'Book Dash 은행 5권 — 쪽 그림 없음' })
+    expect(board.tasks.find(t => t.key === 'book:s')?.detail).toContain('StoryWeaver (Pratham Books)')
+  })
+
+  it('parks catalog-only sources and rights-held Room to Read with the reason instead of asking to order', () => {
+    const board = buildCurationBoard({ ...empty, bookSources })
+    const why = (name: string) => board.parked.find(p => p.source.startsWith(name))?.why ?? ''
+    expect(why('African Storybook')).toContain('입고기 없음')
+    expect(why('Let')).toContain('입고기 없음')
+    expect(why('Global Digital Library')).toContain('글만 저장')
+    expect(why('Room to Read')).toContain('권리 판정 보류')
+    expect(board.parked.some(p => p.source === 'Bloom Library')).toBe(false)
+    expect(board.tasks.some(t => t.key.startsWith('source:gutenberg'))).toBe(false)
+  })
+
+  it('makes no source tasks when the counts could not be read', () => {
+    const board = buildCurationBoard({ ...empty, bookSources: null, inventory: null })
+    expect(board.tasks.some(t => t.stage === 'source')).toBe(false)
   })
 })
 

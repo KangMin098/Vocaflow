@@ -1,6 +1,8 @@
 // apps/web/src/lib/play-factory/book-curation.ts
 //
-// **StoryWeaver 책 한 권을 Play 에 들일지 — 책 단위 큐레이션 판정(순수 함수).**
+// **그림책 한 권을 Play 에 들일지 — 책 단위 큐레이션 판정(순수 함수).** 원천은 StoryWeaver 만이 아니다
+// (book-sources.ts — Book Dash·GDL·Bloom·Gutenberg 그림책 …). 원천 레벨이 없는 책은 V 레벨로 쓰임을 정하고,
+// 쪽 그림이 없는 책은 내용 판정과 별개로 「막힘(blocker)」을 단다.
 //
 // 2026-12-13 실측: 은행 StoryWeaver 46권 = Pratham Books 21 + StoryWeaver Community 25.
 // Community 25권은 전부 StoryWeaver 레벨 4, 대다수가 「Created by Children」이고 죽음·피·칼·총·위저보드
@@ -13,11 +15,16 @@
 import { playAdaptationAllowed } from '@vocaflow/library-pipeline/story'
 
 import { BOOK_PLAN_LABEL, type BookPlan, type BookVerdict } from './book-curation-labels'
+import { pagesBlocker } from './book-sources'
 
 export { BOOK_PLAN_LABEL, BOOK_VERDICT_LABEL, type BookPlan, type BookVerdict } from './book-curation-labels'
 
 export interface BookCurationInput {
   title: string
+  /** library_books.source — 없으면 StoryWeaver 로 본다(옛 호출) */
+  source?: string | null
+  /** 쪽 그림 수 — 없으면 쪽 글 수로 본다(옛 호출) */
+  pageImages?: number
   license: string | null
   ageBand: string | null
   vLevel: number | null
@@ -43,6 +50,8 @@ export interface BookCurationReview {
   /** 책 속 학습 쪽(만들기·사실·해 보기·그려 보기) — 0부터 센 쪽 번호. 책 글이라 CC BY 로 쓸 수 있다 */
   learningPages: number[]
   communityBook: boolean
+  /** 판을 만들 수 없게 막는 것(쪽 그림 없음 등) — 내용 판정과 별개. 없으면 null */
+  blocker: string | null
 }
 
 
@@ -67,6 +76,11 @@ function normalizeRisk(word: string): string {
 
 export function planFor(input: Pick<BookCurationInput, 'swLevel' | 'emergent' | 'vLevel'>): BookPlan {
   if (input.emergent) return 'original'
+  // 원천 레벨이 없는 책(Book Dash·GDL·Gutenberg …)은 우리 V 레벨로 — V0~1 원문 · V2 Play 판 · V3+ 그림 산책.
+  if (input.swLevel === null) {
+    if (input.vLevel === null) return 'picture_walk'
+    return input.vLevel <= 1 ? 'original' : input.vLevel === 2 ? 'play_edition' : 'picture_walk'
+  }
   if (input.swLevel === '1') return input.vLevel !== null && input.vLevel <= 1 ? 'original' : 'play_edition'
   if (input.swLevel === '2') return 'play_edition'
   return 'picture_walk'
@@ -82,6 +96,7 @@ export function reviewBookForPlay(input: BookCurationInput): BookCurationReview 
   const learningPages = input.pageTexts.flatMap((t, i) => (LEARNING.test(t) ? [i] : []))
   const communityBook = /community/i.test(input.publisher ?? '')
   const plan = planFor(input)
+  const blocker = pagesBlocker(input.source ?? 'storyweaver', input.pageImages ?? input.pageTexts.length)
 
   const scary = input.categories.filter(c => EXCLUDE_CATEGORIES.includes(c))
   if (scary.length) { lower('exclude'); reasons.push(`분류 ${scary.join('·')} — 기본 제외`) }
@@ -100,8 +115,9 @@ export function reviewBookForPlay(input: BookCurationInput): BookCurationReview 
   if (!input.emergent && (input.swLevel === '3' || input.swLevel === '4')) {
     reasons.push(`StoryWeaver 레벨 ${input.swLevel} — V0 아이에게는 그림 산책만`)
   }
+  if (blocker) reasons.push(blocker)
   if (learningPages.length) reasons.push(`책 속 학습 쪽 ${learningPages.map(i => i + 1).join('·')}쪽 — 꾸러미 「해 보기」 재료`)
   if (verdict === 'proceed' && reasons.length === 0) reasons.push('권리·출판사·내용 신호 이상 없음')
 
-  return { verdict, reasons, plan, planLabel: BOOK_PLAN_LABEL[plan], riskWords, learningPages, communityBook }
+  return { verdict, reasons, plan, planLabel: BOOK_PLAN_LABEL[plan], riskWords, learningPages, communityBook, blocker }
 }

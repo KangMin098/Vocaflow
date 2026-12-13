@@ -104,14 +104,15 @@ export function PlayBookWorkbench({ initialBookId = null }: { initialBookId?: st
   }
 
   const excluded = detail?.review.verdict === 'exclude'
+  const blocked = detail?.review.blocker ?? null
   const included = pages.filter(p => p.include).length
 
   return <section aria-labelledby="play-workbench" id="play-workbench" className="scroll-mt-4 space-y-4 rounded-lg border border-[var(--bd)] p-4 break-keep">
     <div className="flex flex-wrap items-baseline justify-between gap-2">
       <h2 id="play-workbench" className="text-lg font-semibold">책 작업대</h2>
-      <p className="text-sm text-[var(--t2)]">은행 StoryWeaver 책 {books?.length ?? '—'}권 · 진행 {counts.proceed} · 확인 {counts.check} · 제외 {counts.exclude}</p>
+      <p className="text-sm text-[var(--t2)]">은행 그림책 {books?.length ?? '—'}권 · 진행 {counts.proceed} · 확인 {counts.check} · 제외 {counts.exclude}</p>
     </div>
-    <p className="text-sm text-[var(--t2)]">책마다 출판사·원천 레벨·분류·본문 신호로 Play 에 들일지 판정합니다(조회 때 계산). 책을 열면 쪽마다 가리킬 낱말 후보와 판 초안이 채워져 있습니다 — 그림을 보며 고치고 범위 검사 뒤 검수 대기로 보냅니다.</p>
+    <p className="text-sm text-[var(--t2)]">원천(StoryWeaver·Book Dash·GDL·Bloom·Room to Read·Gutenberg 그림책)마다 출판사·원천 레벨·분류·본문 신호로 Play 에 들일지 판정합니다(조회 때 계산). 책을 열면 쪽마다 가리킬 낱말 후보와 판 초안이 채워져 있습니다 — 그림을 보며 고치고 범위 검사 뒤 검수 대기로 보냅니다.</p>
     <div role="group" aria-label="판정 거르기" className="flex flex-wrap gap-2">
       {FILTERS.map(f => <button key={f.id} type="button" className={`${button} ${filter === f.id ? 'border-[var(--p)] font-semibold' : ''}`} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.label}</button>)}
     </div>
@@ -124,8 +125,9 @@ export function PlayBookWorkbench({ initialBookId = null }: { initialBookId?: st
             <button type="button" data-book-verdict={b.review.verdict} aria-current={detail?.id === b.id ? 'true' : undefined} disabled={busy} onClick={() => void open(b.id)}
               className={`w-full rounded-lg border px-3 py-2 text-left text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] ${detail?.id === b.id ? 'border-[var(--p)]' : 'border-[var(--bd)]'}`}>
               <span lang="en" className="block font-medium">{b.title}</span>
-              <span className="block text-xs text-[var(--t2)]">{BOOK_VERDICT_LABEL[b.review.verdict]} · {b.review.planLabel} · {b.emergent ? 'Emergent' : `SW L${b.swLevel ?? '?'}`} · V{b.vLevel ?? '?'} · {b.pageCount}쪽</span>
+              <span className="block text-xs text-[var(--t2)]">{BOOK_VERDICT_LABEL[b.review.verdict]} · {b.review.planLabel} · <span lang="en">{b.sourceName}</span>{b.source === 'storyweaver' ? (b.emergent ? ' Emergent' : ` L${b.swLevel ?? '?'}`) : ''} · V{b.vLevel ?? '?'} · {b.pageCount}쪽</span>
               <span className="block text-xs text-[var(--t2)]">판 {STATUS[b.edition ?? ''] ?? '없음'} · 꾸러미 {STATUS[b.bundle ?? ''] ?? '없음'}{b.review.learningPages.length ? ` · 학습 쪽 ${b.review.learningPages.length}` : ''}{b.review.communityBook ? ' · 커뮤니티' : ''}</span>
+              {b.review.blocker ? <span data-book-blocked className="block text-xs font-semibold">쪽 그림 없음 — 판 불가</span> : null}
             </button>
           </li>
         ))}
@@ -136,9 +138,10 @@ export function PlayBookWorkbench({ initialBookId = null }: { initialBookId?: st
           <div className="space-y-1">
             <h3 className="text-lg font-semibold"><span lang="en">{detail.title}</span> · <span data-detail-verdict={detail.review.verdict}>{BOOK_VERDICT_LABEL[detail.review.verdict]}</span></h3>
             <ul className="list-disc pl-5 text-sm">{detail.review.reasons.map(r => <li key={r}>{r}</li>)}</ul>
-            <p className="text-xs text-[var(--t2)]">{detail.license ?? '라이선스 미상'} · {detail.status === 'published' ? '도서 발행' : '도서 대기'} · 원천 쓰임 {detail.review.planLabel}</p>
+            <p className="text-xs text-[var(--t2)]"><span lang="en">{detail.sourceName}</span> · {detail.license ?? '라이선스 미상'} · {detail.status === 'published' ? '도서 발행' : '도서 대기'} · 원천 쓰임 {detail.review.planLabel}</p>
           </div>
-          {excluded ? <p role="alert" className="text-sm">Play 제외 판정 책입니다. 판·꾸러미를 만들지 않습니다. 판정이 틀렸다고 보면 연령 적합성 검수에서 내용을 확인한 뒤 다시 여세요.</p> : <>
+          {excluded ? <p role="alert" className="text-sm">Play 제외 판정 책입니다. 판·꾸러미를 만들지 않습니다. 판정이 틀렸다고 보면 연령 적합성 검수에서 내용을 확인한 뒤 다시 여세요.</p>
+          : blocked ? <p role="alert" data-detail-blocked className="text-sm">{blocked}. 쪽 그림이 들어오기 전에는 판을 편집하지 않습니다 — 위 「그림책 원천」 표에서 입고 경로를 확인하세요.</p> : <>
             <div className="flex flex-wrap items-end gap-3">
               <label className="space-y-1 text-sm"><span className="block">유닛</span>
                 <select className={button} value={detail.unit} disabled={busy} onChange={e => void open(detail.id, e.target.value)}>

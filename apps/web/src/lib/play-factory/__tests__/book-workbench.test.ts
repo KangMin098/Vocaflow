@@ -46,6 +46,17 @@ describe('reviewBookForPlay', () => {
     expect(reviewBookForPlay({ ...base, license: 'CC BY-SA 4.0', emergent: true }).verdict).toBe('proceed')
   })
 
+  it('judges books from other picture-book sources by V level and blocks those without page pictures', () => {
+    const dash = { ...base, source: 'book_dash', publisher: 'Book Dash', swLevel: null, pageTexts: [], pageImages: 0 }
+    const r = reviewBookForPlay({ ...dash, vLevel: 1 })
+    expect(r).toMatchObject({ verdict: 'proceed', plan: 'original', communityBook: false })
+    expect(r.blocker).toContain('Book Dash 입고기는 글만 저장')
+    expect(reviewBookForPlay({ ...dash, vLevel: 2 }).plan).toBe('play_edition')
+    expect(reviewBookForPlay({ ...dash, vLevel: 5 }).plan).toBe('picture_walk')
+    expect(reviewBookForPlay({ ...base, source: 'storyweaver', pageImages: 2 }).blocker).toBeNull()
+    expect(reviewBookForPlay({ ...base, source: 'storyweaver', pageImages: 0 }).blocker).toContain('다시 입고')
+  })
+
   it('maps StoryWeaver levels to the Play plan', () => {
     expect(planFor({ emergent: true, swLevel: null, vLevel: 2 })).toBe('original')
     expect(planFor({ emergent: false, swLevel: '1', vLevel: 1 })).toBe('original')

@@ -1,6 +1,7 @@
 // apps/web/src/app/admin/play/curation/page.tsx
 //
-// 「Play 큐레이션」 허브 — Play 로 가는 자료(영상 원천·열린 영상 수업·StoryWeaver 그림책·Play 판·책 꾸러미)를
+// 「Play 큐레이션」 허브 — Play 로 가는 자료(영상 원천·열린 영상 수업·그림책 원천 전부(StoryWeaver·Book Dash·
+// GDL·Bloom·Room to Read …)·Play 판·책 꾸러미)를
 // 한 줄의 단계(원천 확보 → 후보 검토 → 승인 → 제작 → 검수 → 제공 시작 → 제공 중)로 보고, 할 일을 누르면
 // 같은 화면의 작업 탭(영상 · 그림책)이 그 항목을 연 채로 열린다. 단계 판정은 조회 때 계산한다(저장 없음).
 
@@ -12,6 +13,7 @@ import { CURATION_STAGES, buildCurationBoard, hubHref, type CurationStage, type 
 import { loadCurationBoardInput } from '@/lib/play-factory/curation-board-server'
 
 import { PlayBookBundleEditor } from '../PlayBookBundleEditor'
+import { PlayBookSources } from '../PlayBookSources'
 import { PlayBookShelf } from '../PlayBookShelf'
 import { PlayBookWorkbench } from '../PlayBookWorkbench'
 import { PlayPublishReadiness } from '../PlayPublishReadiness'
@@ -47,7 +49,7 @@ export default async function PlayCurationPage({ searchParams = {} }: { searchPa
     </nav>
     {tab === 'board' ? <Board stage={isStage(searchParams.stage) ? searchParams.stage : null} /> : null}
     {tab === 'video' ? <PlayVideoSourceCuration /> : null}
-    {tab === 'books' ? <div className="space-y-6"><PlayBookWorkbench initialBookId={book} /><PlayBookBundleEditor initialBookId={bundle} /><PlayBookShelf /></div> : null}
+    {tab === 'books' ? <div className="space-y-6"><PlayBookSources /><PlayBookWorkbench initialBookId={book} /><PlayBookBundleEditor initialBookId={bundle} /><PlayBookShelf /></div> : null}
   </main>
 }
 
@@ -89,13 +91,14 @@ async function Board({ stage }: { stage: CurationStage | null }) {
     </section>
 
     <section aria-labelledby="curation-books" className="space-y-2">
-      <h2 id="curation-books" className="text-lg font-semibold">StoryWeaver 은행 책 <span className="tabular-nums">{board.books.length}</span>{board.excludedBooks ? <span className="text-sm font-normal text-[var(--t2)]"> · Play 제외 {board.excludedBooks}권(할 일에서 뺌)</span> : null}</h2>
+      <h2 id="curation-books" className="text-lg font-semibold">은행 그림책 <span className="tabular-nums">{board.books.length}</span>{board.excludedBooks ? <span className="text-sm font-normal text-[var(--t2)]"> · Play 제외 {board.excludedBooks}권(할 일에서 뺌)</span> : null}</h2>
       <p className="text-sm text-[var(--t2)]">원문 수준이 V2 이상이면 V0 아이에게는 원문 그대로가 아니라 Play 판(그림 산책)부터 만듭니다. 꾸러미가 승인되고 책이 발행되면 제공 중입니다.</p>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-left text-sm">
-          <thead><tr className="border-b border-[var(--bd)]"><th scope="col" className="py-2 pr-3">책</th><th scope="col" className="py-2 pr-3">도서</th><th scope="col" className="py-2 pr-3">원문</th><th scope="col" className="py-2 pr-3">Play 판</th><th scope="col" className="py-2 pr-3">꾸러미</th><th scope="col" className="py-2">다음</th></tr></thead>
+        <table className="w-full min-w-[840px] text-left text-sm">
+          <thead><tr className="border-b border-[var(--bd)]"><th scope="col" className="py-2 pr-3">책</th><th scope="col" className="py-2 pr-3">원천</th><th scope="col" className="py-2 pr-3">도서</th><th scope="col" className="py-2 pr-3">원문</th><th scope="col" className="py-2 pr-3">Play 판</th><th scope="col" className="py-2 pr-3">꾸러미</th><th scope="col" className="py-2">다음</th></tr></thead>
           <tbody>{board.books.map(b => <tr key={b.id} data-book-stage={b.stage} className="border-b border-[var(--bd)] align-top">
             <th scope="row" className="py-2 pr-3 font-medium" lang="en">{b.title}</th>
+            <td className="py-2 pr-3" lang="en">{b.sourceName ?? 'StoryWeaver'}</td>
             <td className="py-2 pr-3">{b.status === 'published' ? '발행' : '대기'}</td>
             <td className="py-2 pr-3">V{b.vLevel ?? '?'}</td>
             <td className="py-2 pr-3">{STATUS_KO[b.edition ?? ''] ?? '없음'}</td>
@@ -109,7 +112,7 @@ async function Board({ stage }: { stage: CurationStage | null }) {
     <PlayPublishReadiness inventory={loaded.input.inventory} error={loaded.inventoryError} />
 
     {board.parked.length ? <details className="rounded-lg border border-[var(--bd)] p-3 text-sm">
-      <summary className="cursor-pointer py-2 font-semibold">보류·제외한 시작 후보 {board.parked.length}</summary>
+      <summary className="cursor-pointer py-2 font-semibold">보류·제외한 시작 후보·원천 {board.parked.length}</summary>
       <ul className="space-y-1">{board.parked.map(p => <li key={`${p.source}:${p.title}`}><strong>{p.title}</strong> · {p.source} · {p.decision === 'hold' ? '보류' : '제외'} — {p.why}</li>)}</ul>
     </details> : null}
   </div>

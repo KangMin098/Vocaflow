@@ -266,6 +266,25 @@ Admin 의 「Play 발행 가능 원천·목록」(PLAY_VIDEO_SOURCES §7)에서 
 
 **책 속 학습 쪽** — 책 본문에 들어 있는 만들기·사실 상자·해 보기 쪽은 책 글이라 CC BY 4.0 이다(Readalong·수업안과 다르다). 은행에서 4권: A Butterfly Smile(나비 쉼터 만들기) · Angry Akku(화날 때 할 일 10가지) · The Night the Moon Went Missing(빛을 내는 동물 사실 상자) · When Will Amma Be Back?(내 하루 그려 보기). 작업대는 이 쪽을 판에 넣지 않고 **꾸러미 「해 보기」 재료**로 표시한다. 카탈로그에는 「Activity Books」 분류가 1,392권(그중 Emergent·Level 1 909권), Science & Nature Emergent·Level 1 497권 — 다음 주문에서 학습 쪽이 있는 V0~1 책을 고를 신호다.
 
+### 8.6 StoryWeaver 밖의 그림책 원천(2026-12-13 실측 · 정본 코드 `lib/play-factory/book-sources.ts`)
+
+Play 도서 큐레이션 대상은 StoryWeaver 만이 아니다. 판·그림 산책은 「쪽 = 그림 + 글」이 단위라 **입고기가 쪽 그림을 저장하는가**가 먼저 갈린다.
+
+| 원천 | 라이선스 | 입고기 | 은행(쪽 그림) | 카탈로그(권리 보류·거부) | Play 에서 |
+|---|---|---|---|---|---|
+| StoryWeaver | CC BY 4.0(책마다) | 쪽 그림+글 | 51(46) | 19,828(288) | 작업대에서 판·꾸러미 |
+| Book Dash | CC BY 4.0 전권 | **글만**(PDF 텍스트 층) | 5(0) | 214(0) | 쪽 그림 입고기 필요 — 편집 품질이 높아 1순위 |
+| African Storybook | CC BY 3.0/4.0 | 없음 | 0 | 994(73) | 입고기 필요 |
+| Let's Read Asia | CC BY · 일부 NC | 없음 | 0 | 1,287(758) | 입고기 필요, 권리 통과분만 |
+| Global Digital Library | CC BY·NC 섞임 | **글만**(EPUB) | 0 | 1,313(376) | 쪽 그림 입고 필요 |
+| Bloom Library | CC BY/SA·NC 섞임 | **글만** | 0 | 0 | 카탈로그 없음 |
+| Room to Read | StoryWeaver 판권 | 쪽 그림+글(StoryWeaver 입고기) | 0 | 192(192) | 권리 판정 보류 해제가 먼저 |
+| Gutenberg 아동 그림책 | 퍼블릭 도메인 | **글만** | 0(kids·그림책 표시분만) | — | 쪽 그림 입고 필요 |
+
+- 허브 「그림책·Play 판·꾸러미」 탭 맨 위 **그림책 원천** 표가 이 수를 조회 때 센다. 작업대·보드는 위 원천 전부의 은행 책을 다루고, 쪽 그림이 없는 책은 「쪽 그림 없음 — 판 불가」로 표시한다(내용 판정과 별개).
+- 원천 레벨이 없는 책은 V 레벨로 쓰임을 정한다: V0~1 원문 · V2 Play 판 · V3+ 그림 산책.
+- 다음 공급 확장의 병목은 주문이 아니라 **입고기의 쪽 그림 저장**이다(Book Dash PDF 쪽 이미지 · GDL EPUB 이미지). 이 표의 도서 수집 화면(/admin/curation)은 바뀌지 않았다.
+
 ## 출처
 
 - https://storyweaver.org.in/v0/terms_and_conditions · https://storyweaver.org.in/attributions · https://storyweaver.org.in/open_content · https://storyweaver.org.in/reading_levels · https://storyweaver.org.in/robots.txt

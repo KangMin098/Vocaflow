@@ -50,6 +50,7 @@ export const LIBRARY_BOOKS_SOURCES = [
   'gutenberg',
   'standard_ebooks',
   'wikibooks',
+  'wikisource',
   'simple_wikipedia',
   'openstax',
   'open_library',
