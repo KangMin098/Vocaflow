@@ -46,6 +46,8 @@ jobs:
       # 두 에이전트 설정 불변식(AGENTS.md 단일 출처 · MCP 생성물 드리프트 · 비밀값 0) + 훅·잠금·인수인계 회귀
       - run: node agents/scripts/check.mjs
       - run: node --test agents/scripts/__tests__/*.test.mjs
+      # 디자인 체계 래칫 — 주 플랫폼의 색 리터럴·임의 글자 크기·!important 가 기준선보다 늘지 않게(docs/design/root-cause-20261214.md)
+      - run: node --test scripts/design/__tests__/design-health.test.mjs
       - run: node --test scripts/db/factory-i1/deploy.test.mjs
       - run: node --test scripts/ci/factory-i1-prerequisites.test.mjs
       # Factory I2: source choices are ordinal, and the entire current item revision must stay bound.

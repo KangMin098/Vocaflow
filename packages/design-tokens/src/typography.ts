@@ -37,3 +37,16 @@ export const breakpoints = {
   tablet: 768,
   desktop: 1280,
 } as const;
+
+// 타입 스케일 — tokens.css 의 --fs-* 와 같은 값(DESIGN.md §0 · 2026-12-14).
+// 한국어 글자는 13 미만 금지(12 는 영문 대문자·숫자 라벨).
+export const fontSize = {
+  12: 12,
+  13: 13,
+  15: 15,
+  17: 17,
+  20: 20,
+  24: 24,
+  32: 32,
+  44: 44,
+} as const;

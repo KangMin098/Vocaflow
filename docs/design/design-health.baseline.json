@@ -1,0 +1,43 @@
+{
+  "measuredAt": "2026-12-14",
+  "note": "래칫 기준선 — learner·admin·csat 의 hexLiterals·arbitraryFontSize·importantRules 가 늘면 scripts/design/__tests__/design-health.test.mjs 가 실패한다. 줄였으면 node scripts/design/design-health.mjs --json 으로 다시 재 이 파일을 낮춘다(measuredAt·note 유지). play 는 보고만 한다.",
+  "files": 3107,
+  "hexLiterals": 7233,
+  "arbitraryFontSize": 110,
+  "arbitraryRadius": 33,
+  "arbitrarySpacing": 31,
+  "importantRules": 188,
+  "overrideCss": {
+    "count": 9,
+    "lines": 537
+  },
+  "fontFamilies": 8,
+  "canonDirectives": 35,
+  "canonReferences": 4,
+  "byArea": {
+    "admin": {
+      "files": 492,
+      "hexLiterals": 92,
+      "arbitraryFontSize": 28,
+      "importantRules": 1
+    },
+    "csat": {
+      "files": 792,
+      "hexLiterals": 941,
+      "arbitraryFontSize": 48,
+      "importantRules": 17
+    },
+    "learner": {
+      "files": 1547,
+      "hexLiterals": 1225,
+      "arbitraryFontSize": 54,
+      "importantRules": 36
+    },
+    "play": {
+      "files": 276,
+      "hexLiterals": 4975,
+      "arbitraryFontSize": 78,
+      "importantRules": 134
+    }
+  }
+}
