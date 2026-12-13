@@ -8,6 +8,8 @@
 //   3. 책 본문은 이미지 위 글자라 웹 페이지에 없다 — e-book PDF 의 텍스트 층을 쪽마다 읽는다(pdfjs-dist).
 //   판권면(「This work is licensed under a Creative Commons Attribution 4.0 Licence」 + Written/Illustrated by …)
 //   에서 라이선스·크레디트를 읽고, 표지·「This book belongs to」·Book Dash 소개 쪽은 본문에서 뺀다.
+//   텍스트 층에는 그림 속 글(효과음·손글씨·숫자)도 있다(2026-12-13 AI QA) — 본문 글꼴·크기만 남기고 펼침면은
+//   왼쪽 면 → 오른쪽 면 순서로 읽는다(bookDashPageTexts). 영어 본문이 아닌 다국어 책은 멈춘다(isMostlyEnglish).
 //   4. 쪽 그림(2026-12-13): 이미 받은 같은 PDF 의 본문 쪽만 렌더해(pdfjs + @napi-rs/canvas) WebP data: URL 로 낸다 —
 //      요청이 늘지 않는다. 원천의 images/ 폴더(쪽 JPG)는 쓰지 않는다: robots.txt 가 /book-source-files/ 를 막고,
 //      책마다 번호 규칙(cover+page1..N 이 PDF 1쪽에 맞는지 2쪽에 맞는지)이 다르며, 원본 해상도(4724px·4MB)가 크다.
@@ -80,7 +82,7 @@ export function bookDashStoryPages(pdfPages: readonly string[], opts: { imageOnl
   const candidates = pdfPages
     .map((p, i) => ({ page: i + 1, text: tidyText(p) }))
     .slice(1)
-    .filter((p) => !NON_STORY.test(p.text))
+    .filter((p) => !isNonStory(p.text))
   const withText = candidates.filter((p) => p.text)
   if (!opts.imageOnlyPages || withText.length === 0) return withText
   const first = withText[0]!.page
@@ -107,6 +109,10 @@ export function bookDashRawBook(
   const license = assertPictureBookLicense('book_dash', id, bookDashLicense(legal))
   const story = bookDashStoryPages(pdfPages, { imageOnlyPages: pageImages != null })
   if (!story.some((p) => p.text)) throw new Error(`book_dash: 본문 쪽 없음 — ${id}`)
+  if (!isMostlyEnglish(story.map((p) => p.text))) {
+    const share = englishWordShare(story.map((p) => p.text).join(' '))
+    throw new Error(`book_dash: 영어 본문 아님(영어 기능어 ${(share * 100).toFixed(1)}%) — 다국어·번역본은 적재하지 않는다: ${id}`)
+  }
   const paragraphs = story.map((p) => p.text || ' ')
   const illustrations: BookIllustration[] = []
   if (pageImages) {
@@ -193,24 +199,189 @@ export async function fetchBookDashPdf(slug: string): Promise<Uint8Array> {
   return fetchBytes(location.replace(/"/g, '%22'), { 'User-Agent': UA, Referer: `${base}?book=${slug}` })
 }
 
-/** PDF 바이트 → 쪽별 텍스트(pdfjs-dist legacy 빌드 — node 에서 워커 없이). */
-export async function pdfPageTexts(data: Uint8Array): Promise<string[]> {
+/** pdfjs 텍스트 항목 하나(쪽 좌표 · y 는 아래에서 위). */
+export interface PdfTextItem {
+  str: string
+  font: string
+  /** 글자 크기(변환 행렬 a·b 의 길이) */
+  size: number
+  x: number
+  y: number
+  width: number
+  /** 기울기(도) — 0 이 아니면 곡선·회전 글(효과음·그림 속 글) */
+  angle: number
+  eol?: boolean
+}
+export interface PdfTextPage {
+  width: number
+  height: number
+  items: PdfTextItem[]
+}
+
+/** PDF 바이트 → 쪽별 텍스트 항목(pdfjs-dist legacy 빌드 — node 에서 워커 없이). */
+export async function pdfTextPages(data: Uint8Array): Promise<PdfTextPage[]> {
   const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
   // pdfjs 는 넘긴 버퍼를 넘겨받아(transfer) 비울 수 있다 — 같은 바이트로 다시 렌더하므로 사본을 넘긴다.
   const task = pdfjs.getDocument({ data: data.slice(), verbosity: 0 })
-  const doc = await task.promise
-  const out: string[] = []
-  for (let i = 1; i <= doc.numPages; i++) {
-    const page = await doc.getPage(i)
-    const content = await page.getTextContent()
-    out.push(
-      content.items
-        .map((it) => ('str' in it ? it.str + (it.hasEOL ? '\n' : ' ') : ''))
-        .join(''),
-    )
+  try {
+    const doc = await task.promise
+    const out: PdfTextPage[] = []
+    for (let i = 1; i <= doc.numPages; i++) {
+      const page = await doc.getPage(i)
+      const vp = page.getViewport({ scale: 1 })
+      const content = await page.getTextContent()
+      const items: PdfTextItem[] = []
+      for (const it of content.items) {
+        if (!('str' in it)) continue
+        const [a, b, , , e, f] = it.transform as number[]
+        items.push({
+          str: it.str,
+          font: it.fontName,
+          size: Math.hypot(a!, b!),
+          x: e!,
+          y: f!,
+          width: it.width,
+          angle: (Math.atan2(b!, a!) * 180) / Math.PI,
+          ...(it.hasEOL ? { eol: true } : {}),
+        })
+      }
+      out.push({ width: vp.width, height: vp.height, items })
+    }
+    return out
+  } finally {
+    await task.destroy()
   }
-  await task.destroy()
-  return out
+}
+
+/** 곡선·회전 글로 보는 기울기(도). 본문은 0° 이고, 그림 속 글은 0.3°(호의 끝 글자)·2°(손글씨)부터 있다. */
+const ROTATED_DEG = 0.1
+
+/**
+ * 항목 → 읽는 순서의 글. 펼침면(가로 > 세로×1.3)은 왼쪽 면을 다 읽고 오른쪽 면을 읽는다(면마다 위→아래).
+ * 같은 줄(높이 차 < 글자 크기×0.5)은 왼→오른으로 잇고, 앞 글 끝과의 간격이 글자 크기×0.15 보다 크면 공백을 둔다 —
+ * 글자 단위로 쪼개 놓은 낱말(「M U SI C」)은 붙고 낱말 사이는 띈다. hasEOL 뒤는 늘 띈다.
+ */
+export function layoutPdfText(items: readonly PdfTextItem[], pageWidth: number, pageHeight: number): string {
+  const spread = pageWidth > pageHeight * 1.3
+  const col = (it: PdfTextItem) => (spread && it.x >= pageWidth / 2 ? 1 : 0)
+  const sorted = items.filter((it) => it.str.length > 0).sort((p, q) => col(p) - col(q) || q.y - p.y || p.x - q.x)
+  const lines: PdfTextItem[][] = []
+  for (const it of sorted) {
+    const line = lines[lines.length - 1]
+    const head = line?.[0]
+    if (line && head && col(head) === col(it) && Math.abs(head.y - it.y) < Math.min(head.size, it.size) * 0.5) line.push(it)
+    else lines.push([it])
+  }
+  return lines
+    .map((line) => {
+      line.sort((p, q) => p.x - q.x)
+      let s = ''
+      line.forEach((it, i) => {
+        const prev = line[i - 1]
+        if (prev) {
+          const gap = it.x - (prev.x + prev.width)
+          if (prev.eol || gap > Math.min(prev.size, it.size) * 0.15) s += ' '
+        }
+        s += it.str
+      })
+      return s
+    })
+    .join('\n')
+}
+
+const ENGLISH_WORDS = new Set(
+  ('a an the and or but if so of to in on at by for from with into up out over under is am are was were be been do does did ' +
+    'have has had i you he she it we they me him her us them my your his its our their this that these those what where who ' +
+    'when why how not no yes can will would could should there here all one two three some very too look see go come said says')
+    .split(' '),
+)
+
+/** 영어 기능어 비율(0~1) — 낱말 중 흔한 영어 낱말의 몫. 영어 그림책은 0.25 안팎, 다른 언어는 0.05 아래. */
+export function englishWordShare(text: string): number {
+  const words = text.toLowerCase().match(/\p{L}+(?:['’]\p{L}+)?/gu) ?? []
+  if (words.length === 0) return 0
+  return words.filter((w) => ENGLISH_WORDS.has(w.replace(/['’].*$/, ''))).length / words.length
+}
+/** 영어 기능어 비율 기준 — 책 전체가 이 아래이고 이 비율 이상인 글 쪽이 절반 미만이면 영어 책이 아니다. */
+export const BOOK_DASH_MIN_ENGLISH_SHARE = 0.2
+
+/**
+ * 영어 본문 책인지. 다국어 책(「Hello, baby!」 — 인사말을 여러 언어로, 영어는 한 쪽)은 아니다.
+ * 짧은 영어 문장 책(「Shhhhh! Baby is sleeping!」 0.21)·효과음 쪽이 많은 책(「Tikky! Boom! Tish!」 쪽의 절반이 「Boom!」)도
+ * 영어로 남도록 책 전체 비율 또는 쪽 다수결 중 하나만 넘으면 된다.
+ */
+export function isMostlyEnglish(pageTexts: readonly string[]): boolean {
+  const texts = pageTexts.filter((t) => t.trim())
+  if (texts.length === 0) return false
+  if (englishWordShare(texts.join(' ')) >= BOOK_DASH_MIN_ENGLISH_SHARE) return true
+  return texts.filter((t) => englishWordShare(t) >= BOOK_DASH_MIN_ENGLISH_SHARE).length * 2 >= texts.length
+}
+
+const compact = (s: string) => s.replace(/\s+/g, '')
+/** 앞장·판권·뒷장 쪽인지(글자 단위로 흩어진 「T h i s b o o k …」 도 본다). */
+function isNonStory(text: string): boolean {
+  return NON_STORY.test(text) || /Thisbookbelongsto/i.test(compact(text))
+}
+
+/**
+ * 쪽 항목 → 쪽별 텍스트. 앞장·판권·뒷장 쪽은 모든 글을 그대로(판권면 판독용), 본문 쪽은 본문 글꼴만 남긴다.
+ * 본문 크기 S = 본문 후보 쪽(1쪽 표지·앞뒷장 제외)에서 기울지 않은 글자가 가장 많은 크기.
+ * 본문 글꼴 = 크기 [0.6S, 1.5S] 의 기울지 않은 글자 중 3% 이상을 차지하는 글꼴(굵게·강조 글꼴 포함).
+ * 그 밖 — 큰 효과음(「DOOF!」 91pt), 곡선·회전 글(「1 2 3 4 5」·「best dad」), 그림 속 다른 글꼴 — 은 버린다.
+ */
+export function bookDashPageTexts(pages: readonly PdfTextPage[]): string[] {
+  const raw = pages.map((p) => layoutPdfText(p.items, p.width, p.height))
+  const storyIdx = pages.map((_, i) => i).filter((i) => i > 0 && !isNonStory(raw[i]!))
+  const flat = (it: PdfTextItem) => Math.abs(it.angle) <= ROTATED_DEG
+  const chars = (s: string) => s.replace(/\s/g, '').length
+  const bySize = new Map<number, number>()
+  for (const i of storyIdx) for (const it of pages[i]!.items) if (flat(it)) bySize.set(Math.round(it.size), (bySize.get(Math.round(it.size)) ?? 0) + chars(it.str))
+  const size = [...bySize].sort((p, q) => q[1] - p[1])[0]?.[0]
+  if (size == null) return raw
+  const inBand = (it: PdfTextItem) => flat(it) && it.size >= size * 0.6 && it.size <= size * 1.5
+  const byFont = new Map<string, number>()
+  let total = 0
+  for (const i of storyIdx) {
+    for (const it of pages[i]!.items) {
+      if (!inBand(it)) continue
+      byFont.set(it.font, (byFont.get(it.font) ?? 0) + chars(it.str))
+      total += chars(it.str)
+    }
+  }
+  const fonts = new Set([...byFont].filter(([, n]) => n >= total * 0.03).map(([f]) => f))
+  return pages.map((p, i) => {
+    if (!storyIdx.includes(i)) return raw[i]!
+    const kept = new Set(p.items.filter((it) => inBand(it) && fonts.has(it.font) && it.str.trim()))
+    const spread = p.width > p.height * 1.3
+    const side = (it: PdfTextItem) => (spread && it.x >= p.width / 2 ? 1 : 0)
+    // 본문에 붙은 글을 되살린다(고정점까지):
+    //  · 같은 줄에 바로 이어진 기울지 않은 글 — 강조로 키운 낱말(「rainbow」 32pt · 「M U SI C!」)
+    //  · 같은 크기로 바로 아래·위 줄에 이어진 글 — 한 말풍선 안에서 글꼴만 바뀐 줄(「tests to find out.」)
+    for (let grew = true; grew; ) {
+      grew = false
+      for (const it of p.items) {
+        if (kept.has(it) || !flat(it) || !it.str.trim() || it.size > size * 2.5) continue
+        const joins = [...kept].some((k) => {
+          if (side(k) !== side(it)) return false
+          const sameLine = Math.abs(k.y - it.y) < Math.min(k.size, it.size) * 0.5
+          const gap = Math.max(it.x - (k.x + k.width), k.x - (it.x + it.width))
+          if (sameLine) return gap < size * 2
+          const nextLine = Math.abs(k.size - it.size) < 0.5 && Math.abs(k.y - it.y) < k.size * 1.6
+          return nextLine && inBand(it) && gap < 0
+        })
+        if (joins) {
+          kept.add(it)
+          grew = true
+        }
+      }
+    }
+    return layoutPdfText(p.items.filter((it) => kept.has(it)), p.width, p.height)
+  })
+}
+
+/** PDF 바이트 → 쪽별 텍스트(본문 글꼴만 · 읽는 순서 — bookDashPageTexts). */
+export async function pdfPageTexts(data: Uint8Array): Promise<string[]> {
+  return bookDashPageTexts(await pdfTextPages(data))
 }
 
 /** 쪽 그림 기본 크기 — 긴 변 픽셀. 펼침면(2:1)은 1600×800, 한 면(1:1)은 1600×1600. */
