@@ -65,6 +65,8 @@ export function LadderRibbon({ data }: LadderRibbonProps) {
                     ? 'color-mix(in srgb, var(--p) 22%, var(--bg2))'
                     : 'var(--bg2)',
                   borderTop: c.inBand ? '3px solid var(--p)' : '3px solid transparent',
+                  // 바탕(--bg)과 --bg2 가 거의 같아 구간 밖 칸이 「깨진 회색 띠」로 보였다 — 얇은 테두리로 열두 칸을 사다리로 읽히게 한다.
+                  boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--p) 28%, transparent)',
                 }}
               >
                 {c.mine && (
