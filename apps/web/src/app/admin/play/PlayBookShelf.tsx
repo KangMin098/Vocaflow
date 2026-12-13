@@ -19,7 +19,8 @@ function editionTemplate(fit: ShelfBookFit, unit: string) {
   return JSON.stringify({ schema: 'vocaflow/play-edition@1', kind: fit.recommend === 'picture_walk' ? 'picture_walk' : 'play_edition', book_id: fit.bookId, target_unit: unit, title: fit.title, pages: [{ illustration: 0, text: '', point: [] }] }, null, 2)
 }
 
-export function PlayBookShelf() {
+/** initialBookId — 큐레이션 보드의 「Play 판 만들기·검수」 링크가 넘긴 은행 책을 바로 잰다. */
+export function PlayBookShelf({ initialBookId = null }: { initialBookId?: string | null } = {}) {
   const [unit, setUnit] = useState('sky-things')
   const [candidates, setCandidates] = useState<ShelfCandidate[] | null>(null)
   const [fit, setFit] = useState<ShelfBookFit | null>(null)
@@ -54,6 +55,8 @@ export function PlayBookShelf() {
   }
   const loadEditions = async () => setEditions((await getJson('/api/admin/play/shelf?editions=1')).editions)
   useEffect(() => { void loadEditions().catch(() => setNotice('판 목록을 읽지 못했습니다. DB 준비 상태를 확인하세요.')) }, [])
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- 첫 진입 때 한 번만 잰다
+  useEffect(() => { if (initialBookId) void measure(initialBookId) }, [initialBookId])
 
   const loadShelf = () => guarded('shelf_search', async () => {
     setFit(null)

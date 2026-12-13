@@ -249,7 +249,7 @@ export function PlayOpenVideoLessons() {
     if (saved && alive.current) { setWithdraw(null); setNotice(`${saved.slug} r${saved.revision} 제공 중지 — 현재 상태 ${LESSON_STATUS_LABEL[saved.status] ?? saved.status}.`) }
   }
 
-  return <section className="space-y-5 break-keep rounded-xl border border-[var(--bd)] p-4" aria-label="열린 영상 수업">
+  return <section id="play-open-video-lessons" className="scroll-mt-4 space-y-5 break-keep rounded-xl border border-[var(--bd)] p-4" aria-label="열린 영상 수업">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h3 className="text-lg font-semibold">열린 영상 수업</h3>
       <AdminScreenHelp screen="play-video-sources" tab="열린 영상 수업" />

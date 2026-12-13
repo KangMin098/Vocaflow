@@ -15,8 +15,9 @@ const input = 'min-h-11 w-full rounded-lg border border-[var(--bd)] bg-[var(--bg
 const TRY_LABEL: Record<string, string> = { hidden_picture: '숨은그림', order: '순서 놓기', repeat: '따라 말하기' }
 const STATUS: Record<string, string> = { draft: '초안', in_review: '검수 대기', approved: '승인', rejected: '반려', retired: '내림' }
 
-export function PlayBookBundleEditor() {
-  const [bookId, setBookId] = useState('')
+/** initialBookId — 큐레이션 보드의 「꾸러미 만들기·검수」 링크가 넘긴 책을 바로 연다(기존 개정이 있으면 그 개정). */
+export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?: string | null } = {}) {
+  const [bookId, setBookId] = useState(initialBookId ?? '')
   const [book, setBook] = useState<BookPages | null>(null)
   const [el, setEl] = useState<PlayBookBundleElements>(bundleTemplate())
   const [revision, setRevision] = useState(0)
@@ -41,8 +42,19 @@ export function PlayBookBundleEditor() {
     if (!r.ok && !data.check) throw new Error(data.error ?? '요청 실패')
     return data
   }
-  const loadBundles = async () => setBundles((await getJson('/api/admin/play/shelf?bundles=1')).bundles)
-  useEffect(() => { void loadBundles().catch(() => setNotice('꾸러미 목록을 읽지 못했습니다.')) }, [])
+  const loadBundles = async () => {
+    const list: (BundleRow & { book_title: string })[] = (await getJson('/api/admin/play/shelf?bundles=1')).bundles
+    setBundles(list)
+    return list
+  }
+  useEffect(() => {
+    void loadBundles().then((list) => {
+      if (!initialBookId) return
+      const mine = list.filter((b) => b.book_id === initialBookId && !b.edition_id).sort((x, y) => y.revision - x.revision)[0]
+      void openBook(initialBookId, mine)
+    }).catch(() => setNotice('꾸러미 목록을 읽지 못했습니다.'))
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 첫 진입 때 한 번만 연다
+  }, [initialBookId])
 
   const openBook = (id: string, existing?: BundleRow) => guarded('bundle_book', async () => {
     const data = await getJson(`/api/admin/play/shelf?bundle_book=${encodeURIComponent(id.trim())}`)

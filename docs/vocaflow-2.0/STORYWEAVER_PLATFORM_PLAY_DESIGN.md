@@ -234,8 +234,27 @@ Admin 의 「Play 발행 가능 원천·목록」(PLAY_VIDEO_SOURCES §7)에서 
 | 유닛 맞춤 | 제목 낱말 겹침 또는 유닛 주제 분류 | 둘 다 없으면 선반에 안 나옴 |
 | 출구 | 원작·판·꾸러미(살아 있음) | 영상은 렌더러가 생길 때까지 보류 |
 
+### 8.4 StoryWeaver 학습 자료 — 쓸 수 있나, 큐레이션하나(2026-12-13 조사)
+
+근거: 이용약관(구판 서버 렌더 `/v0/terms_and_conditions`) — 책은 CC BY 4.0, **「CC BY-NC-ND 4.0 … shall apply only to the Read Along Feature including all videos showcased on YouTube and the Story Weaver website」**. 현행 사이트 문구도 같다(「The Readalongs and videos … are licensed under the CC BY-NC-ND 4.0 license」). 별도 라이선스 표시가 없는 문서는 「informational or personal use only … no modifications」. 출처 표기는 저자·그림 작가·번역자·출판사·후원처 + StoryWeaver + 라이선스(`/attributions`).
+
+| 자료 | 이용 | 큐레이션 | 이유 · 방법 |
+| --- | --- | --- | --- |
+| 그림책 본문·삽화 | **가능**(CC BY 4.0, 상업·개작 허용) | **한다** — 8.3 기준으로 책마다 | 지금 도서 공정이 들이는 것. 출처 5요소 표기 |
+| Readalong 낭독 음성·글자 강조 | **불가**(CC BY-NC-ND) | 하지 않음 | 상업 서비스·편집·우리 영상 혼합 모두 금지. 같은 책 글에 **자체 TTS 낭독**을 새로 입힌다(`scripts/kids/book-adapter.mts` 방식). 2026-12-13 실측: StoryWeaver 책 51권 `audio_url` 0건 — 들인 낭독 없음 |
+| StoryWeaver 영상(사이트·YouTube) | **불가**(CC BY-NC-ND) | 하지 않음 | 영상 원천 레지스트리의 StoryWeaver 는 `remake`(삽화로 우리가 만드는 것)만 둔다 |
+| 우리가 만드는 움직이는 그림책 | **조건부 가능** | 렌더러가 생기면 | CC BY 본문·삽화만 원료로, 변경 사실과 출처를 표기. 낭독은 자체 음성 |
+| 수업 계획·워크시트(Foundational / STEM Literacy Programme) | **보류**(라이선스 미표시 → 「개인용·수정 금지」 문서 조항에 걸릴 수 있음, 로그인 필요) | 하지 않음 | 인도 NIPUN Bharat 교육과정 기준이라 한국 초급 영어와도 거리가 있다. **구조만 참고**해 꾸러미 일곱 요소를 자체 집필(4.5 · 5장 그대로) |
+| Early Learning Resources(대화 포스터 등) | 미확인 | 보류 | 라이선스 확인 전 쓰지 않음 |
+| 기관 Lists(큐레이션 목록 236개) | 메타데이터 | **선정 신호로만** | 목록을 복제하지 않고 책 고르기의 참고 신호로 쓴다 |
+| 삽화 라이브러리 | CC BY 4.0 | 책 단위로만 | `robots.txt` 가 `/illustrations/` 크롤링을 막는다 — 책 API 로 받은 삽화만 보관 |
+| 읽기 레벨 정의 | 참고 | — | Emergent(Level 1 표기): 50어 이하·쪽당 낱말 몇 개 → **V0**. Level 1(0–250어) → **V1**. Level 2(250–600) 부터는 Play 판 대상 |
+
+남은 확인: 조사 중 `stories/{slug}/read?embed=true` 가 비로그인 401 을 돌려준 기록이 있다(수집기 주석은 2026-09-24 에 embed 로 통과했다고 적는다). 다음 주문 전에 수집기 한 권 dry-run 으로 확인하고, 막혔으면 카탈로그 288행 「/read 401」 보류와 함께 다룬다.
+
 ## 출처
 
+- https://storyweaver.org.in/v0/terms_and_conditions · https://storyweaver.org.in/attributions · https://storyweaver.org.in/open_content · https://storyweaver.org.in/reading_levels · https://storyweaver.org.in/robots.txt
 - https://storyweaver.org.in/en/stem-literacy-programme?language=en
 - https://storyweaver.org.in/en/stem-literacy-programme/science/lesson-plan/375?language=en
 - https://storyweaver.org.in/en/reading-levels

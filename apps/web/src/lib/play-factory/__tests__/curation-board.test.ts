@@ -1,0 +1,105 @@
+// apps/web/src/lib/play-factory/__tests__/curation-board.test.ts
+import { describe, expect, it } from 'vitest'
+
+import type { PlayInventory } from '@/lib/play-video-sources/play-readiness'
+
+import { CURATION_STAGES, bookRow, buildCurationBoard, hubHref, type BoardBook, type CurationBoardInput } from '../curation-board'
+
+const inventory: PlayInventory = {
+  lessonsPublished: { blender: 4 },
+  servedCandidates: ['blender:blender-caminandes-2', 'blender:blender-caminandes-3', 'blender:blender-daily-dweebs', 'blender:blender-wing-it'],
+  storyweaver: { booksPublished: 20, booksReady: 26, booksV01: 0, catalogTotal: 19828, catalogEmergent: 2856, catalogLevel1: 5331, catalogImported: 50 },
+  editionsByStatus: { in_review: 1 },
+  bundlesByStatus: { approved: 1 },
+}
+const book = (id: string, over: Partial<BoardBook> = {}): BoardBook => ({ id, title: `Book ${id}`, status: 'published', vLevel: 2, ageBand: 'kids', ...over })
+const empty: CurationBoardInput = { inventory, videoCandidates: [], lessons: [], books: [], editions: [], bundles: [] }
+
+describe('bookRow', () => {
+  it('asks for the age check before anything else', () => {
+    expect(bookRow(book('a', { ageBand: null }), null, null)).toMatchObject({ stage: 'screen', href: '/admin/curriculum/age-band?asset=play' })
+  })
+  it('sends a V2+ book without an edition to the Play edition shelf with the book preselected', () => {
+    const r = bookRow(book('a', { vLevel: 3 }), null, null)
+    expect(r.stage).toBe('make')
+    expect(r.next).toContain('V3')
+    expect(r.href).toBe(hubHref('books', { book: 'a' }, 'play-shelf'))
+  })
+  it('sends a V0-1 book straight to the bundle editor', () => {
+    expect(bookRow(book('a', { vLevel: 1 }), null, null)).toMatchObject({ stage: 'make', href: hubHref('books', { bundle: 'a' }, 'play-bundle') })
+  })
+  it('follows editions and bundles through review, publish and serving', () => {
+    expect(bookRow(book('a'), 'in_review', null).stage).toBe('review')
+    expect(bookRow(book('a'), 'approved', null)).toMatchObject({ stage: 'make', href: hubHref('books', { bundle: 'a' }, 'play-bundle') })
+    expect(bookRow(book('a'), 'approved', 'in_review').stage).toBe('review')
+    expect(bookRow(book('a', { status: 'ready' }), 'approved', 'approved')).toMatchObject({ stage: 'publish', href: '/admin/curation?view=library&selected=a' })
+    expect(bookRow(book('a'), null, 'approved').stage).toBe('served')
+  })
+})
+
+describe('buildCurationBoard', () => {
+  it('puts StoryWeaver ordering first when no bank book is at Play level', () => {
+    const board = buildCurationBoard(empty)
+    expect(board.tasks[0]).toMatchObject({ stage: 'source', key: 'source:storyweaver-v01' })
+    expect(board.tasks[0].detail).toContain('46권')
+  })
+
+  it('does not ask to order when the inventory is missing or a V0-1 book exists', () => {
+    expect(buildCurationBoard({ ...empty, inventory: null }).tasks.some(t => t.stage === 'source')).toBe(false)
+    expect(buildCurationBoard({ ...empty, inventory: { ...inventory, storyweaver: { ...inventory.storyweaver, booksV01: 3 } } }).tasks.some(t => t.stage === 'source')).toBe(false)
+  })
+
+  it('lists starters still to capture, skips served or captured ones and parks hold/exclude', () => {
+    const board = buildCurationBoard(empty)
+    const starterKeys = board.tasks.filter(t => t.kind === 'starter').map(t => t.key)
+    expect(starterKeys).not.toContain('starter:blender:blender-wing-it')
+    expect(starterKeys).toContain('starter:blender:blender-hero')
+    expect(board.parked.some(p => p.source.includes('VOA') && p.decision === 'hold')).toBe(true)
+    expect(board.parked.some(p => p.decision === 'exclude')).toBe(true)
+    const captured = buildCurationBoard({ ...empty, videoCandidates: [{ id: 'c', sourceId: 'blender', externalId: 'blender-hero', title: 'Hero', status: 'held', approvalCurrent: false }] })
+    expect(captured.tasks.some(t => t.key === 'starter:blender:blender-hero')).toBe(false)
+  })
+
+  it('walks video candidates and lessons through the stages', () => {
+    const board = buildCurationBoard({
+      ...empty,
+      videoCandidates: [
+        { id: 'c1', sourceId: 'nasa', externalId: 'n1', title: 'N1', status: 'candidate', approvalCurrent: false },
+        { id: 'c2', sourceId: 'nasa', externalId: 'n2', title: 'N2', status: 'rights_ok', approvalCurrent: false },
+        { id: 'c3', sourceId: 'nasa', externalId: 'n3', title: 'N3', status: 'approved', approvalCurrent: true },
+        { id: 'c4', sourceId: 'nasa', externalId: 'n4', title: 'N4', status: 'approved', approvalCurrent: false },
+        { id: 'c5', sourceId: 'nasa', externalId: 'n5', title: 'N5', status: 'approved', approvalCurrent: true },
+        { id: 'c6', sourceId: 'nasa', externalId: 'n6', title: 'N6', status: 'approved', approvalCurrent: true },
+      ],
+      lessons: [
+        { id: 'l5', candidateId: 'c5', title: 'L5', status: 'in_review' },
+        { id: 'l6', candidateId: 'c6', title: 'L6', status: 'published' },
+        { id: 'l6b', candidateId: 'c6', title: 'L6 old', status: 'withdrawn' },
+      ],
+    })
+    const stageOf = (key: string) => board.tasks.find(t => t.key === key)?.stage
+    expect(stageOf('video:c1')).toBe('screen')
+    expect(stageOf('video:c2')).toBe('approve')
+    expect(stageOf('video:c3')).toBe('make')
+    expect(board.tasks.find(t => t.key === 'video:c4')?.action).toContain('다시 승인')
+    expect(stageOf('video:c5')).toBeUndefined()
+    expect(stageOf('lesson:l5')).toBe('review')
+    expect(stageOf('video:c6')).toBeUndefined()
+    expect(board.counts.served).toBe(1)
+  })
+
+  it('counts every task in its stage and keeps stage order', () => {
+    const board = buildCurationBoard({ ...empty, books: [book('a'), book('b', { status: 'ready' }), book('c')], bundles: [{ id: 'x', bookId: 'b', status: 'approved' }, { id: 'y', bookId: 'c', status: 'approved' }] })
+    const total = CURATION_STAGES.filter(s => s.id !== 'served').reduce((n, s) => n + board.counts[s.id], 0)
+    expect(total).toBe(board.tasks.length)
+    expect(board.counts.served).toBe(1)
+    expect(board.counts.publish).toBe(1)
+    const idx = board.tasks.map(t => CURATION_STAGES.findIndex(s => s.id === t.stage))
+    expect([...idx].sort((p, q) => p - q)).toEqual(idx)
+  })
+
+  it('uses the most advanced revision when a book has several', () => {
+    const board = buildCurationBoard({ ...empty, books: [book('a')], editions: [{ id: '1', bookId: 'a', status: 'rejected' }, { id: '2', bookId: 'a', status: 'in_review' }] })
+    expect(board.books[0]).toMatchObject({ edition: 'in_review', stage: 'review' })
+  })
+})

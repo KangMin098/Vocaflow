@@ -229,7 +229,7 @@ export function PlayVideoSourceCuration() {
   const selectedCard = sourceFilter === 'all' ? null : PLAY_VIDEO_SOURCES[sourceFilter]
   const starterPolicy = selectedCard ?? policy
 
-  return <section className="mt-4 space-y-5 break-keep rounded-xl border border-[var(--bd)] p-4" aria-label="Play 영상 원천 큐레이션">
+  return <section id="play-video-sources" className="mt-4 scroll-mt-4 space-y-5 break-keep rounded-xl border border-[var(--bd)] p-4" aria-label="Play 영상 원천 큐레이션">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h3 className="text-lg font-semibold">Play 영상 원천 큐레이션</h3>
       <AdminScreenHelp screen="play-video-sources" />

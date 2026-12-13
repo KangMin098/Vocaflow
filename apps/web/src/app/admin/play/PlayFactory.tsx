@@ -42,7 +42,7 @@ export function PlayFactory({ initialDraftId = null }: { initialDraftId?: string
     } catch (e) { setNotice(e instanceof Error ? e.message : '처리 실패') } finally { sending.current = false; setBusy(false) }
   }
   return <main className="mx-auto max-w-6xl space-y-6 p-6 break-keep">
-    <header className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-sm text-[var(--t2)]">everyEn Play · 콘텐츠 공장</p><h1 className="text-2xl font-semibold">5일을 만드는 작업대</h1></div><AdminScreenHelp screen="play" /></header>
+    <header className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-sm text-[var(--t2)]">everyEn Play · 콘텐츠 공장</p><h1 className="text-2xl font-semibold">5일을 만드는 작업대</h1></div><div className="flex flex-wrap gap-2"><Link className={button} href="/admin/play/curation">Play 큐레이션 보드</Link><AdminScreenHelp screen="play" /></div></header>
     <ol className="flex flex-wrap gap-3 text-sm" aria-label="발행 순서">{['명세·낱말 관문', '미디어', '5일·퀴즈 조립', 'AI 검수', '패드 미리보기', '개정 발행'].map((step, i) => <li key={step} className="rounded-full bg-[var(--bg2)] px-3 py-2">{i + 1}. {step}</li>)}</ol>
     <p role="status" className="min-h-6 text-sm text-[var(--t2)]">{notice}</p>
     <PlayBookShelf />

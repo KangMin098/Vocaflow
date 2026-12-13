@@ -128,6 +128,11 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
         "href": "/admin/play"
       },
       {
+        "id": "factory.play-curation",
+        "label": "Play 큐레이션",
+        "href": "/admin/play/curation"
+      },
+      {
         "id": "factory.overview",
         "label": "제작 현황",
         "href": "/admin/csat",
@@ -618,6 +623,7 @@ const OWNERS: readonly [string, string][] = [
     (value): [string, string] => [`/admin/${value}`, 'content']
   ),
   ['/admin/csat', 'factory'],
+  ['/admin/play', 'factory'],
   ...['vocabulary', 'vocab', 'pending-words', 'vrl', 'topic-corpus'].map((value): [string, string] => [
     `/admin/${value}`,
     'words',

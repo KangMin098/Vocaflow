@@ -34,11 +34,13 @@ import { WORKFLOW_HELP } from './workflow'
 import { LEARNING_MAP_HELP } from './learning-map'
 import { CURRICULUM_HELP } from './curriculum'
 import { PLAY_HELP } from './play'
+import { PLAY_CURATION_HELP } from './play-curation'
 import { PLAY_PLATFORM_HELP } from './play-platform'
 import { PLAY_VIDEO_SOURCES_HELP } from './play-video-sources'
 
 export const HELP_REGISTRY: HelpRegistry = {
   ...PLAY_PLATFORM_HELP,
+  ...PLAY_CURATION_HELP,
   ...PLAY_VIDEO_SOURCES_HELP,
   ...PLAY_HELP,
   ...LEARNING_MAP_HELP,

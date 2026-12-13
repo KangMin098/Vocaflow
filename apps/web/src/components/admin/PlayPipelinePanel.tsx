@@ -34,7 +34,7 @@ export async function PlayPipelinePanel({pipeline}: {pipeline:keyof typeof PLAY_
       <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold">everyEn Play · {rule.title}</h2><AdminScreenHelp screen="play-platform" /></div>
       <p className="my-2 text-sm text-[var(--t2)]">이 공정에서 판정·발행한 원천 ID를 유닛에 연결합니다. 조립·검수·발행 시 원천 상태를 다시 확인합니다.</p>
       {pipeline === 'compose' && <><PlayStoryRequests /><PlayStoryAssetIntake /></>}
-      {pipeline === 'video' && <PlayVideoSourceCuration />}
+      {pipeline === 'video' && <><p className="text-sm"><Link className="inline-flex min-h-[44px] items-center underline focus-visible:outline focus-visible:outline-2" href="/admin/play/curation">Play 큐레이션 보드에서 단계별 할 일 보기</Link></p><PlayVideoSourceCuration /></>}
       {rows.length === 0 ? <p>연결을 요청한 Play 유닛이 없습니다.</p> : <ul className="divide-y divide-[var(--bd)]">{rows.map(({draft,sources}) => <li key={draft.id} className="py-3">
         <Link className="inline-flex min-h-[44px] items-center underline focus-visible:outline focus-visible:outline-2" href={`/admin/play?draft=${encodeURIComponent(draft.id)}`}>{draft.spec.title}</Link>
         <p className="text-sm">{draft.spec.id} · {draft.state} · V{draft.spec.vLevel}</p>
