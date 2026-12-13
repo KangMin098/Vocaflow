@@ -29,7 +29,9 @@
   "sources": [
     { "manifest": "scripts/kids/expansion/media.json", "media": "/kids/media/expansion", "roles": { "en": "model", "quiz": "quiz", "ko": "pip" } },
     { "manifest": "scripts/kids/curriculum/media.json", "media": "/kids/media/curriculum", "roles": { "en": "model", "quiz": "quiz", "ko": "pip" }, "exclude": "^[a-z]+-page-[0-9]+$", "excludeWhy": "따라 읽기 낱말 시각(read-along.json)이 기존 녹음에 묶여 있다" },
-    { "manifest": "scripts/kids/sun-moon/media.json", "media": "/kids/media/sun-moon", "roles": { "en": "model", "ko": "pip" } }
+    { "manifest": "scripts/kids/sun-moon/media.json", "media": "/kids/media/sun-moon", "roles": { "en": "model", "ko": "pip" } },
+    { "manifest": "scripts/kids/letter-island/media.json", "media": "/kids/media/letter-island", "roles": { "word": "model", "book": "model", "quiz": "quiz", "ko": "pip" }, "why": "섬 2 낱말·짝 낱말·듣기 확인·한국어 안내 — 클립 role 로 배역을 고른다(2026-12-13 플랫폼 소리 전체 적용)" },
+    { "manifest": "scripts/kids/letters/media.json", "media": "/kids/media/letters", "roles": { "en": "model" }, "why": "알파벳 이름·대표 낱말(따라 쓰기·대소문자 활동)" }
   ],
   "cheers": [
     { "id": "finish-1", "moment": "finish", "text": "You did it!" },

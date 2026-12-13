@@ -37,12 +37,14 @@ export function inventory() {
     const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, source.manifest), 'utf8'))
     const exclude = source.exclude ? new RegExp(source.exclude) : null
     for (const clip of manifest.clips ?? []) {
-      const role = source.roles[clip.lang]
+      // 클립에 role 이 있으면(글자 섬 등 섬 생성기 목록) 그 배역 키를 먼저 본다 — quiz 는 lang 이 en 이어도 듣기 확인 목소리.
+      const role = (clip.role && source.roles[clip.role]) || source.roles[clip.lang]
       if (!role || (exclude && exclude.test(clip.id))) continue
-      const original = `${source.media}/${clip.id}.wav`
+      const original = clip.path ?? `${source.media}/${clip.id}.wav`
       if (!fs.existsSync(path.join(ROOT, 'apps/web/public', original))) continue
       const set = source.media.split('/').pop()
-      clips.push({ key: original, id: `${set}/${clip.id}`, role, text: clip.text, lang: role === 'pip' ? 'ko' : 'en', out: `/kids/media/${cast.revision}/${set}/${clip.id}.wav` })
+      const file = original.slice(source.media.length + 1).replace(/\.wav$/, '')
+      clips.push({ key: original, id: `${set}/${file}`, role, text: clip.text, lang: role === 'pip' ? 'ko' : 'en', out: `/kids/media/${cast.revision}/${set}/${file}.wav` })
     }
   }
   for (const cheer of cast.cheers) clips.push({ key: `cheer:${cheer.id}`, id: `cheers/${cheer.id}`, role: 'cheer', text: cheer.text, lang: 'en', moment: cheer.moment, out: `/kids/media/${cast.revision}/cheers/${cheer.id}.wav` })
