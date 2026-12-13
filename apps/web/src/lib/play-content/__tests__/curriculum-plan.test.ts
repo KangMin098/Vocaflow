@@ -4,11 +4,73 @@ import { describe, expect, it } from 'vitest'
 import { ACTIVITY_REGISTRY } from '@/components/kids/activities/registry'
 import { KIDS_UNITS } from '@/app/kids/_data/catalog'
 import { ISLAND_ONE_THEMES } from '../island-one'
-import { CURRICULUM_ISLANDS, CURRICULUM_UNITS, KCURR1_EXCLUSIONS, KCURR2_DEFERRED, KCURR2_EXCLUSIONS, curriculumTotals, todoLevelFor, wordsIntroducedThrough } from '../curriculum-plan'
+import { CURRICULUM_ISLANDS, CURRICULUM_UNITS, ISLAND2_UNPICTURABLE, KCURR1_EXCLUSIONS, KCURR2_DEFERRED, KCURR2_EXCLUSIONS, curriculumTotals, todoLevelFor, wordsIntroducedThrough } from '../curriculum-plan'
 
-type KcurrWord = { word: string; list: 1 | 2 }
+type KcurrWord = { word: string; list: 1 | 2; ipa: string | null }
 const kcurr = JSON.parse(readFileSync(new URL('../../../../../../scripts/kids/curriculum-v2/kcurr2022.json', import.meta.url), 'utf8')) as { words: KcurrWord[] }
 const listOf = new Map(kcurr.words.map(w => [w.word, w.list]))
+const ipaOf = new Map(kcurr.words.map(w => [w.word, w.ipa]))
+
+/** IPA(/sˈʌn/ 꼴, 미국식 우선)를 음소 배열로. 이중 문자 음소(tʃ dʒ aɪ aʊ ɔɪ eɪ oʊ)는 하나로 센다. */
+const DIGRAPHS = ['tʃ', 'dʒ', 'aɪ', 'aʊ', 'ɔɪ', 'eɪ', 'oʊ']
+function phonemes(word: string): string[] {
+  const ipa = ipaOf.get(word)
+  if (!ipa) throw new Error(`no ipa for ${word}`)
+  const s = ipa.replace(/[/ˈˌː]/g, '')
+  const out: string[] = []
+  for (let i = 0; i < s.length;) {
+    const d = DIGRAPHS.find(x => s.startsWith(x, i))
+    out.push(d ?? s[i])
+    i += d ? d.length : 1
+  }
+  return out
+}
+const VOWEL_PHONEMES = new Set(['æ', 'ɛ', 'ɪ', 'ɑ', 'ɒ', 'ɔ', 'ʌ', 'ʊ', 'ə', 'ɝ', 'ɚ', 'i', 'u', 'e', 'o', 'a', 'aɪ', 'aʊ', 'ɔɪ', 'eɪ', 'oʊ'])
+/** 글자의 기본 소리(섬 2 합성 파닉스). 모음은 짧은 모음. */
+const BASIC: Record<string, readonly string[]> = {
+  s: ['s'], a: ['æ'], t: ['t'], p: ['p'], i: ['ɪ'], n: ['n'], c: ['k'], k: ['k'], e: ['ɛ'], h: ['h'], r: ['ɹ'], m: ['m'], d: ['d'],
+  g: ['ɡ'], o: ['ɑ', 'ɒ'], u: ['ʌ'], l: ['l'], f: ['f'], b: ['b'], j: ['dʒ'], z: ['z'], w: ['w'], v: ['v'], y: ['j'],
+}
+const isVowelLetter = (l: string) => 'aeiou'.includes(l)
+/** 첫 음소가 그 글자의 기본 소리이고 철자도 그 글자로 시작한다. */
+const startsWithSound = (word: string, letter: string) => word.startsWith(letter) && BASIC[letter].includes(phonemes(word)[0])
+/** o·u 보충 규칙: 첫 모음 음소가 그 짧은 모음이고, 철자의 첫 모음 글자가 그 글자다. */
+const firstVowelIs = (word: string, letter: string) =>
+  BASIC[letter].includes(phonemes(word).find(p => VOWEL_PHONEMES.has(p)) ?? '') && word.match(/[aeiou]/)?.[0] === letter
+/** 짧은 모음 CVC: 음소 3개 = 자음 · 짧은 모음 · 자음, 철자도 자음+그 모음+자음(겹자음 허용). */
+const isCvc = (word: string, letter: string) => {
+  const p = phonemes(word)
+  return p.length === 3 && !VOWEL_PHONEMES.has(p[0]) && BASIC[letter].includes(p[1]) && !VOWEL_PHONEMES.has(p[2]) &&
+    new RegExp(`^[b-df-hj-np-tv-z]${letter}[b-df-hj-np-tv-z]{1,2}$`).test(word)
+}
+type Island2Rule = { kind: 'initial'; letters: string; medialFallback?: boolean } | { kind: 'yxqu' } | { kind: 'cvc'; vowel: string }
+const ISLAND2_RULES: Record<string, Island2Rule> = {
+  'i2-l06-u1': { kind: 'initial', letters: 's' }, 'i2-l06-u2': { kind: 'initial', letters: 'a' }, 'i2-l06-u3': { kind: 'initial', letters: 't' },
+  'i2-l06-u4': { kind: 'initial', letters: 'p' }, 'i2-l06-u5': { kind: 'initial', letters: 'in' },
+  'i2-l07-u1': { kind: 'initial', letters: 'ck' }, 'i2-l07-u2': { kind: 'initial', letters: 'e' }, 'i2-l07-u3': { kind: 'initial', letters: 'h' },
+  'i2-l07-u4': { kind: 'initial', letters: 'rm' }, 'i2-l07-u5': { kind: 'initial', letters: 'd' },
+  'i2-l08-u1': { kind: 'initial', letters: 'g' }, 'i2-l08-u2': { kind: 'initial', letters: 'o', medialFallback: true },
+  'i2-l08-u3': { kind: 'initial', letters: 'u', medialFallback: true }, 'i2-l08-u4': { kind: 'initial', letters: 'lf' }, 'i2-l08-u5': { kind: 'initial', letters: 'b' },
+  'i2-l09-u1': { kind: 'initial', letters: 'jz' }, 'i2-l09-u2': { kind: 'initial', letters: 'wv' }, 'i2-l09-u3': { kind: 'yxqu' },
+  'i2-l09-u4': { kind: 'initial', letters: 'abcdefghijklm' }, 'i2-l09-u5': { kind: 'initial', letters: 'nopqrstuvwxyz' },
+  'i2-l10-u1': { kind: 'cvc', vowel: 'a' }, 'i2-l10-u2': { kind: 'cvc', vowel: 'i' }, 'i2-l10-u3': { kind: 'cvc', vowel: 'o' },
+  'i2-l10-u4': { kind: 'cvc', vowel: 'u' }, 'i2-l10-u5': { kind: 'cvc', vowel: 'e' },
+}
+const fitsIsland2Rule = (word: string, rule: Island2Rule): boolean => {
+  if (rule.kind === 'cvc') return isCvc(word, rule.vowel)
+  if (rule.kind === 'yxqu') {
+    const p = phonemes(word)
+    return startsWithSound(word, 'y') || (word.endsWith('x') && p.slice(-2).join('') === 'ks') || (word.startsWith('qu') && p.slice(0, 2).join('') === 'kw')
+  }
+  return [...rule.letters].some(l => BASIC[l] && (startsWithSound(word, l) || (rule.medialFallback === true && firstVowelIs(word, l))))
+}
+/** practiceWords(섬 1 낱말): 자음은 같은 첫소리, 모음·CVC는 그 짧은 모음을 그 글자로 품는다. */
+const practiceFits = (word: string, rule: Island2Rule): boolean => {
+  const has = (l: string) => word.includes(l) && phonemes(word).some(p => BASIC[l].includes(p))
+  if (rule.kind === 'cvc') return has(rule.vowel)
+  if (rule.kind === 'yxqu') return fitsIsland2Rule(word, rule)
+  return [...rule.letters].some(l => BASIC[l] && (isVowelLetter(l) ? has(l) : startsWithSound(word, l)))
+}
 
 describe('curriculum plan v2', () => {
   it('has 6 islands, 30 levels and 180 units with six units per level', () => {
@@ -35,8 +97,13 @@ describe('curriculum plan v2', () => {
   })
 
   it('uses the specified new-word counts per island', () => {
-    const expected: Record<number, number> = { 2: 8, 3: 12, 4: 12, 5: 15, 6: 15 }
-    for (const unit of CURRICULUM_UNITS.filter(u => u.island > 1 && u.kind === 'teach')) expect(unit.newWords, unit.id).toHaveLength(expected[unit.island])
+    const expected: Record<number, number> = { 3: 12, 4: 12, 5: 15, 6: 15 }
+    for (const unit of CURRICULUM_UNITS.filter(u => u.island > 2 && u.kind === 'teach')) expect(unit.newWords, unit.id).toHaveLength(expected[unit.island])
+    // 섬 2는 소리가 맞는 낱말이 모자라면 8개를 채우지 않는다(최소 3).
+    for (const unit of CURRICULUM_UNITS.filter(u => u.island === 2 && u.kind === 'teach')) {
+      expect(unit.newWords.length, unit.id).toBeGreaterThanOrEqual(3)
+      expect(unit.newWords.length, unit.id).toBeLessThanOrEqual(8)
+    }
     for (const unit of CURRICULUM_UNITS) for (const w of unit.sightWords ?? []) expect(unit.newWords).toContain(w)
     expect(CURRICULUM_UNITS.filter(u => u.island === 4 && u.kind === 'teach').every(u => u.sightWords?.length === 4)).toBe(true)
   })
@@ -51,6 +118,45 @@ describe('curriculum plan v2', () => {
     })
     KIDS_UNITS.forEach(base => expect(island.find(u => u.id === base.id)!.practiceWords).toEqual([...base.wordIds]))
     expect(new Set(island.flatMap(u => u.practiceWords ?? [])).size).toBe(curriculumTotals().perIsland[0])
+  })
+
+  it('teaches island-2 letter sounds with words whose IPA matches the letter sound', () => {
+    const teach = CURRICULUM_UNITS.filter(u => u.island === 2 && u.kind === 'teach')
+    expect(teach.map(u => u.id).sort()).toEqual(Object.keys(ISLAND2_RULES).sort())
+    for (const unit of teach) {
+      const rule = ISLAND2_RULES[unit.id]
+      for (const w of unit.newWords) expect(fitsIsland2Rule(w, rule), `${unit.id} ${w} /${phonemes(w).join('')}/`).toBe(true)
+      // 보충 규칙(첫 모음)은 첫소리 낱말을 먼저 다 쓴 뒤에만 쓴다.
+      if (rule.kind === 'initial' && rule.medialFallback) {
+        const initial = unit.newWords.map(w => [...rule.letters].some(l => startsWithSound(w, l)))
+        expect(initial.indexOf(false) === -1 || initial.slice(initial.indexOf(false)).every(x => !x), unit.id).toBe(true)
+      }
+    }
+    // 자음·모음 첫소리 유닛은 보충 없이 첫 음소로만 맞춘다(o·u 만 예외).
+    for (const unit of teach) {
+      const rule = ISLAND2_RULES[unit.id]
+      if (rule.kind === 'initial' && !rule.medialFallback) for (const w of unit.newWords) expect([...rule.letters].some(l => startsWithSound(w, l)), `${unit.id} ${w}`).toBe(true)
+    }
+  })
+
+  it('keeps hard-to-picture words out of island 2 and places them elsewhere', () => {
+    const island2New = CURRICULUM_UNITS.filter(u => u.island === 2).flatMap(u => u.newWords)
+    expect(island2New.filter(w => ISLAND2_UNPICTURABLE.includes(w))).toEqual([])
+    const placed = new Set(CURRICULUM_UNITS.flatMap(u => u.newWords))
+    for (const w of ISLAND2_UNPICTURABLE) expect(placed.has(w) || KCURR1_EXCLUSIONS[w] !== undefined, w).toBe(true)
+  })
+
+  it('reuses only island-1 words as island-2 practiceWords, matching the unit sound', () => {
+    const island1 = new Set(CURRICULUM_UNITS.filter(u => u.island === 1).flatMap(u => u.newWords))
+    const island2New = new Set(CURRICULUM_UNITS.filter(u => u.island === 2).flatMap(u => u.newWords))
+    for (const w of island1) expect(island2New.has(w), w).toBe(false)
+    for (const unit of CURRICULUM_UNITS.filter(u => u.island === 2 && u.kind === 'teach')) {
+      expect(unit.practiceWords, unit.id).toBeDefined()
+      for (const w of unit.practiceWords ?? []) {
+        expect(island1.has(w), `${unit.id} ${w}`).toBe(true)
+        expect(practiceFits(w, ISLAND2_RULES[unit.id]), `${unit.id} ${w} /${phonemes(w).join('')}/`).toBe(true)
+      }
+    }
   })
 
   it('uses only registered activity kinds, five days per unit', () => {
@@ -89,8 +195,8 @@ describe('curriculum plan v2', () => {
 
   it('totals the plan near the 2,000-word rung', () => {
     const totals = curriculumTotals()
-    expect(totals.perIsland).toEqual([74, 200, 300, 300, 375, 375])
-    expect(totals.total).toBe(1624)
+    expect(totals.perIsland).toEqual([74, 173, 300, 300, 375, 375])
+    expect(totals.total).toBe(1597)
     expect(totals.total).toBeGreaterThan(1500)
     expect(totals.total).toBeLessThanOrEqual(2000)
   })

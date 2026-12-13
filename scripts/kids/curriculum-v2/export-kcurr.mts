@@ -52,9 +52,9 @@ function all<T>(path: string): T[] {
   }
 }
 
-type Row = { word: string; meaning_ko: string | null; pos: string | null; primary_pos: string | null; cefr_level: string | null; frequency_rank: number | null; kid_safe: boolean | null; archived: boolean | null; list_tags: string[] | null }
+type Row = { word: string; meaning_ko: string | null; ipa_us: string | null; ipa: string | null; pos: string | null; primary_pos: string | null; cefr_level: string | null; frequency_rank: number | null; kid_safe: boolean | null; archived: boolean | null; list_tags: string[] | null }
 
-const select = 'word,meaning_ko,pos,primary_pos,cefr_level,frequency_rank,kid_safe,archived,list_tags'
+const select = 'word,meaning_ko,ipa_us,ipa,pos,primary_pos,cefr_level,frequency_rank,kid_safe,archived,list_tags'
 const byWord = new Map<string, Row>()
 for (const tag of TAGS) {
   for (const row of all<Row>(`shared_dictionary?select=${select}&list_tags=cs.%7B${tag}%7D&order=word.asc`)) {
@@ -69,7 +69,7 @@ const kidCore = new Map(all<{ word: string; kid_v_level: number | null }>('dicti
 const words = [...byWord.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([word, r]) => {
   const tags = (r.list_tags ?? []).filter(t => t.startsWith('kcurr2022_')).sort()
   return {
-    word, meaningKo: r.meaning_ko, pos: r.pos, primaryPos: r.primary_pos, cefr: r.cefr_level, frequencyRank: r.frequency_rank,
+    word, meaningKo: r.meaning_ko, ipa: r.ipa_us ?? r.ipa ?? null, pos: r.pos, primaryPos: r.primary_pos, cefr: r.cefr_level, frequencyRank: r.frequency_rank,
     kidSafe: r.kid_safe === true, archived: r.archived === true,
     list: tags.includes('kcurr2022_1') ? 1 : 2,
     tags, kidCore: kidCore.has(word), kidVLevel: kidCore.get(word) ?? null,
