@@ -1,0 +1,113 @@
+{
+  "committed_at": "2026-12-13T05:35:31.206Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 5,
+      "insertedIds": []
+    },
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 3,
+      "insertedIds": []
+    },
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 3,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "it s all the cat s fault|ravishankar",
+      "title": "It's All the Cat's Fault!",
+      "source": "lets_read",
+      "source_id": "e656833a-587d-4bb9-841e-c36fded011df",
+      "book_id": "87dd160c-4b51-45f1-ba6c-ee1c8243eb51",
+      "state": "신규"
+    },
+    {
+      "key": "annual haircut day|",
+      "title": "Annual Haircut Day",
+      "source": "gdl",
+      "source_id": "annual-haircut-day",
+      "book_id": "e7439829-20fa-44d8-8938-88d67b4beffe",
+      "state": "신규"
+    },
+    {
+      "key": "kaushik the kind detective|chokkan",
+      "title": "Kaushik, the Kind Detective",
+      "source": "lets_read",
+      "source_id": "b2b102ff-0998-4dd2-ac3d-1154dc1c63bd",
+      "book_id": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+      "state": "신규"
+    },
+    {
+      "key": "stick your tongue out|sheelapreuitt",
+      "title": "Stick Your Tongue Out",
+      "source": "lets_read",
+      "source_id": "83ec0801-78b7-4126-96f9-f8570ad04d43",
+      "book_id": "0d6f3491-56cc-4553-b223-b70ee5488561",
+      "state": "신규"
+    },
+    {
+      "key": "let s ride on raindrops|mutsila",
+      "title": "Let\\'s ride on raindrops",
+      "source": "african_storybook",
+      "source_id": "36034",
+      "book_id": "72e4f5b5-e8ae-4bdb-a70a-7d03d7ed5bcc",
+      "state": "신규"
+    },
+    {
+      "key": "kaka and munni|sharma",
+      "title": "Kaka and Munni: A Folktale from Punjab",
+      "source": "lets_read",
+      "source_id": "a2f210ca-4b52-4dd1-b3c2-6ceaabb1beac",
+      "book_id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d",
+      "state": "신규"
+    },
+    {
+      "key": "jadav and the tree place|varma",
+      "title": "Jadav and The Tree-Place",
+      "source": "lets_read",
+      "source_id": "78df1e93-7da4-42a5-972b-b394d25a1fc6",
+      "book_id": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+      "state": "신규"
+    },
+    {
+      "key": "keeper and his nursery|orange",
+      "title": "Keeper and his nursery",
+      "source": "african_storybook",
+      "source_id": "13025",
+      "book_id": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+      "state": "신규"
+    },
+    {
+      "key": "leo s planetary parade|thomashoff",
+      "title": "Leo\\'s Planetary Parade",
+      "source": "african_storybook",
+      "source_id": "51686",
+      "book_id": "e09451b5-9d35-4b54-9481-694b2cac9951",
+      "state": "신규"
+    },
+    {
+      "key": "inside the world wide web|",
+      "title": "Inside the World Wide Web",
+      "source": "gdl",
+      "source_id": "inside-the-world-wide-web",
+      "book_id": "4922e16a-0030-4027-afeb-4843e414758a",
+      "state": "신규"
+    },
+    {
+      "key": "missing bat|",
+      "title": "The Missing Bat",
+      "source": "gdl",
+      "source_id": "the-missing-bat",
+      "book_id": "63da0bb6-8d1b-4401-ba91-cdf57f18776d",
+      "state": "신규"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "committed_at": "2026-12-13T05:35:21.703Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 3,
+      "insertedIds": []
+    },
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 2,
+      "insertedIds": []
+    },
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 1,
+      "insertedIds": []
+    },
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 1,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "mango lick|sonalgoyal",
+      "title": "Mango Lick!",
+      "source": "lets_read",
+      "source_id": "932076a4-cd25-4ade-8cef-595c8f6bd53b",
+      "book_id": "56e61952-168e-4cac-9345-39441ed2ca89",
+      "state": "신규"
+    },
+    {
+      "key": "let s count legs|cheh",
+      "title": "Let's Count Legs",
+      "source": "lets_read",
+      "source_id": "10937fd4-86dc-4672-9033-2e8089f4cfe8",
+      "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+      "state": "신규"
+    },
+    {
+      "key": "who ate my hat|",
+      "title": "Who ate my hat?",
+      "source": "book_dash",
+      "source_id": "who-ate-my-hat",
+      "book_id": "e690cc6e-ebfa-4c3f-b767-1d117a95df18",
+      "state": "신규"
+    },
+    {
+      "key": "tikky boom tish|",
+      "title": "Tikky! Boom! Tish!",
+      "source": "book_dash",
+      "source_id": "tikky-boom-tish",
+      "book_id": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+      "state": "신규"
+    },
+    {
+      "key": "seven colours in a rainbow|storybook",
+      "title": "Seven colours in a rainbow",
+      "source": "african_storybook",
+      "source_id": "19760",
+      "book_id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+      "state": "신규"
+    },
+    {
+      "key": "little caterpillar|",
+      "title": "Little Caterpillar",
+      "source": "gdl",
+      "source_id": "little-caterpillar",
+      "book_id": "1b54159a-0540-405b-9557-3e46ee833f32",
+      "state": "신규"
+    },
+    {
+      "key": "muna and milan s game|anuradha",
+      "title": "Muna and Milan's Game",
+      "source": "lets_read",
+      "source_id": "6a87ea07-765f-4afd-a8ca-e7a060404c48",
+      "book_id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+      "state": "신규"
+    }
+  ]
+}

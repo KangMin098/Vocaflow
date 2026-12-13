@@ -267,6 +267,8 @@ const nextConfig = {
   // DataCloneError/OOM이 난다(2026-10-21 격리 빌드 실측). 빌드 병렬도를 제한한다.
   experimental: {
     cpus: 2,
+    // pdfjs 는 워커 파일을 상대 경로로 찾는다 — 번들하면 .next 안에서 못 찾아 Book Dash 입고가 실패한다(2026-12-13).
+    serverComponentsExternalPackages: ['pdfjs-dist', '@napi-rs/canvas'],
     // Private worksheet originals must accompany the authenticated delivery and
     // existing press admission routes; they are never copied into public/.
     outputFileTracingIncludes: {

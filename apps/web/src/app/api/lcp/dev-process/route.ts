@@ -186,8 +186,11 @@ export async function POST(request: Request): Promise<NextResponse> {
 
     // 그림책 자산(삽화·표지·낭독). StoryWeaver 는 삽화를 자체 저장소에 SHA-256 으로 보관하고 낭독은 저장하지 않는다.
     //   보관 실패는 throw → 아래 catch 가 failed 로 멈춘다(외부 주소가 섞인 책을 은행에 넣지 않는다).
+    // 표지를 자체 저장소에 보관했으면 아래 시드 표지 해결이 원천 주소로 덮지 않는다(2026-12-13 GDL 표지가 원천 주소로 남던 결함).
+    let coverArchived = false
     if (ARCHIVED_IMAGE_SOURCES.has(raw.source) || raw.illustrations || raw.cover_image_url || raw.audio_url) {
       const assets = await pictureBookAssetColumns(raw, storageUploader(client))
+      coverArchived = ARCHIVED_IMAGE_SOURCES.has(raw.source) && typeof assets.cover_image_url === 'string'
       if (Object.keys(assets).length > 0) {
         const { error } = await client.from('library_books').update(assets).eq('id', book_id)
         if (error) throw new Error(`그림책 자산 저장 실패: ${error.message}`)
@@ -247,7 +250,7 @@ export async function POST(request: Request): Promise<NextResponse> {
 
     // 표지 이미지 URL 해결 — **시드 우선, 원천 폴백** (process 와 같은 규칙).
     //   StoryWeaver 는 ingester 가 표지를 직접 제공(위 자산 persist) → 우회.
-    if (book.source !== 'storyweaver') {
+    if (book.source !== 'storyweaver' && !coverArchived) {
       try {
         const { url: coverUrl } = await resolveCoverImageUrlWithSeed(client, {
           source: book.source as string,

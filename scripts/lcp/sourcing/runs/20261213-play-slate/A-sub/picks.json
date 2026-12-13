@@ -1,0 +1,143 @@
+{
+  "band": "A",
+  "band_label": "V0(소리·글자 섬)",
+  "picks": [
+    {
+      "source": "lets_read",
+      "source_id": "932076a4-cd25-4ade-8cef-595c8f6bd53b",
+      "title": "Mango Lick!",
+      "source_level": "emergent",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "wordless",
+        "funny"
+      ],
+      "play_space": "놀이터",
+      "unit_theme": "food",
+      "fun": 5,
+      "why": "글 없이 그림만으로 망고의 여행을 따라가며 다음 장면을 맞혀 보는 재미가 크다. 그림 산책에서 아이가 직접 낱말을 말해 보는 첫 책으로 좋다.",
+      "cautions": [
+        "Let's Read에 같은 책 있음 — StoryWeaver판만 사용",
+        "StoryWeaver 본문 401(로그인 세션 필요, 2026-12-13) — 같은 책의 lets_read 판으로 대체"
+      ]
+    },
+    {
+      "source": "lets_read",
+      "source_id": "10937fd4-86dc-4672-9033-2e8089f4cfe8",
+      "title": "Let's Count Legs",
+      "source_level": "emergent",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "counting",
+        "STEM"
+      ],
+      "play_space": "과학 탐험 주간",
+      "unit_theme": "numbers",
+      "fun": 4,
+      "why": "이건 누구 다리일까? 동물 다리를 세며 수와 동물 이름을 함께 익히는 게임형 지식책.",
+      "cautions": [
+        "Let's Read에 같은 책 있음 — StoryWeaver판만 사용",
+        "StoryWeaver 본문 401(로그인 세션 필요, 2026-12-13) — 같은 책의 lets_read 판으로 대체"
+      ]
+    },
+    {
+      "source": "book_dash",
+      "source_id": "who-ate-my-hat",
+      "title": "Who ate my hat?",
+      "shelf": "차순위",
+      "info": false,
+      "types": [],
+      "play_space": "",
+      "fun": "",
+      "why": "모자 범인 찾기 유머가 좋지만 Book Dash 7권으로 이미 최다.",
+      "cautions": [
+        "StoryWeaver 본문 401(로그인 세션 필요, 2026-12-13) — 밴드 A 차순위로 대체(5권 빈자리)"
+      ]
+    },
+    {
+      "source": "book_dash",
+      "source_id": "tikky-boom-tish",
+      "title": "Tikky! Boom! Tish!",
+      "shelf": "차순위",
+      "info": false,
+      "types": [],
+      "play_space": "",
+      "fun": "",
+      "why": "소리·리듬 챈트 책 — 반복형 칸이 이미 충족돼 보류, 소리 섬 보강 시 우선.",
+      "cautions": [
+        "StoryWeaver 본문 401(로그인 세션 필요, 2026-12-13) — 밴드 A 차순위로 대체(5권 빈자리)"
+      ]
+    },
+    {
+      "source": "african_storybook",
+      "source_id": "19760",
+      "title": "Seven colours in a rainbow",
+      "shelf": "차순위",
+      "info": false,
+      "types": [],
+      "play_space": "",
+      "fun": "",
+      "why": "무지개 일곱 색을 세는 색·수 결합 책이나 색 주제 중복.",
+      "cautions": [
+        "StoryWeaver 본문 401(로그인 세션 필요, 2026-12-13) — 밴드 A 차순위로 대체(5권 빈자리)"
+      ]
+    },
+    {
+      "source": "gdl",
+      "source_id": "little-caterpillar",
+      "title": "Little Caterpillar",
+      "shelf": "차순위",
+      "info": false,
+      "types": [],
+      "play_space": "",
+      "fun": "",
+      "why": "먹고 또 먹는 애벌레의 성장 — 과학 칸 상한으로 보류.",
+      "cautions": [
+        "StoryWeaver 본문 401(로그인 세션 필요, 2026-12-13) — 밴드 A 차순위로 대체(5권 빈자리)"
+      ]
+    },
+    {
+      "source": "lets_read",
+      "source_id": "6a87ea07-765f-4afd-a8ca-e7a060404c48",
+      "title": "Muna and Milan's Game",
+      "shelf": "차순위",
+      "info": false,
+      "types": [],
+      "play_space": "",
+      "fun": "",
+      "why": "동물 흉내 맞히기 놀이(네팔) — 생활 칸 균형상 보류, 놀이터 보강 후보.",
+      "cautions": [
+        "StoryWeaver 본문 401(로그인 세션 필요, 2026-12-13) — 밴드 A 차순위로 대체(5권 빈자리)"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "source": "storyweaver",
+      "source_id": "36481-colours",
+      "title": "Colours",
+      "reason": "읽기 3만 회 이상 인기 색깔 책이지만 색 칸은 Can we eat a rainbow?로 채우고 StoryWeaver 비중을 줄이려 보류."
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "362498-where-is-number-5",
+      "title": "Where Is Number 5?",
+      "reason": "숫자 찾기 미스터리로 재미있지만 과학·자연 칸 7권 상한에 걸림 — 1순위 교체 후보."
+    },
+    {
+      "source": "storyweaver",
+      "source_id": "233090-so-much-to-see",
+      "title": "So Much to See",
+      "reason": "찾기 그림책(가족) — There You Are!와 유형이 겹쳐 하나만 선택."
+    }
+  ],
+  "dropped_storyweaver": [
+    "See You Tomorrow",
+    "Guess The Sound",
+    "Ears",
+    "Haathibhai",
+    "There You Are! - A Spotting Book"
+  ]
+}

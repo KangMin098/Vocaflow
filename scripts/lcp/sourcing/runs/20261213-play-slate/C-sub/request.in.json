@@ -1,0 +1,36 @@
+{
+  "utterance": "Play 도서 슬레이트 밴드 C V1~V2(문장·이야기 섬) — StoryWeaver 본문 401 로 막힌 책의 같은 책 다른 원천 판 + 차순위 대체",
+  "kind": "picture_book",
+  "genres": [],
+  "audience": "any",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "fit",
+  "count": 11,
+  "sources": [
+    "lets_read",
+    "gdl",
+    "african_storybook"
+  ],
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": false
+  },
+  "exclude": {
+    "alreadyInLibrary": false,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}
