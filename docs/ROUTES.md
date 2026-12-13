@@ -1,4 +1,6 @@
 # Routes Map
+Play 화면 갤러리(2026-12-13): `/admin/play/gallery`는 실제 Play 컴포넌트(동료 11명 1~5단계·진화 연출·핍 포즈·성장 나무·집·정원·시장·박물관·탐험·계절 이벤트·상점/보상/돌봄·아이템 전체·모션(@keyframes) 목록·글자 섬 낱말 그림)를 성장 예시 5단계(`lib/play-content/gallery-presets.ts`, 고정 값)로 그려 패드 세로/가로 틀에서 검토한다. 활성 admin/curator 전용이며 API·DB·학습 기록 쓰기가 없다. 기기 저장은 `gallery-preview-<예시>` 이름으로만 쓰고 화면의 「기기 저장 비우기」로 지운다.
+
 
 Play 큐레이션 허브(2026-12-13): `/admin/play/curation?tab=board|video|books[&stage=<단계>][&book=<uuid>][&bundle=<uuid>]`는 Play 로 가는 자료(영상 원천 후보·열린 영상 수업·StoryWeaver 은행 책·Play 판·책 꾸러미)를 원천 확보 → 후보 검토 → 승인 → 제작 → 검수 → 제공 시작 → 제공 중 단계로 보고(`lib/play-factory/curation-board.ts`, 조회 때 계산·저장 없음), 할 일을 누르면 같은 화면의 작업 탭이 그 항목을 연 채로 열린다(`book`=책 작업대에서 그 책 열기, `bundle`=꾸러미 불러오기). 책 작업대는 `GET /api/admin/play/shelf?workbench=1`(은행 StoryWeaver 책 · 책 단위 큐레이션 판정 · 판/꾸러미 상태)과 `GET …?workbench_book=<uuid>[&unit=<id>]`(쪽 · 유닛 맞춤 · 가리킬 낱말 후보 · 판 초안, 읽기만)를 쓰고 저장은 기존 `submit_edition` 이다. 쓰기 API 는 새로 없고 기존 `/api/admin/play/video-sources` · `open-video-lessons` · `shelf` 를 그대로 쓴다. 활성 admin/curator 전용. [설계](./vocaflow-2.0/STORYWEAVER_PLATFORM_PLAY_DESIGN.md#8-2026-12-13-현황과-학습-내용-활용-방안).
 
