@@ -2,11 +2,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { NextRequest, NextResponse } from 'next/server'
 
-const mocks = vi.hoisted(() => ({ guard: vi.fn(), bypass: vi.fn(), list: vi.fn(), create: vi.fn(), update: vi.fn(), decide: vi.fn() }))
+const mocks = vi.hoisted(() => ({ guard: vi.fn(), bypass: vi.fn(), list: vi.fn(), create: vi.fn(), update: vi.fn(), decide: vi.fn(), inventory: vi.fn() }))
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: vi.fn() }))
 vi.mock('@/lib/auth/require-admin-api', () => ({ requireAdminApi: mocks.guard }))
 vi.mock('@/lib/auth/dev-bypass', () => ({ devAdminBypass: mocks.bypass }))
+vi.mock('@/lib/play-video-sources/inventory-server', () => ({ loadPlayInventory: mocks.inventory }))
 vi.mock('@/lib/play-video-sources/server', async importOriginal => ({
   ...await importOriginal<typeof import('@/lib/play-video-sources/server')>(),
   listVideoSourceCandidates: mocks.list,
@@ -48,9 +49,25 @@ describe('admin Play video source curation API', () => {
     mocks.create.mockResolvedValue(candidate)
     mocks.update.mockResolvedValue(candidate)
     mocks.decide.mockResolvedValue({ ...candidate, status: 'rights_ok' })
+    mocks.inventory.mockResolvedValue(inventory)
   })
 
+  const inventory = {
+    lessonsPublished: { blender: 4 }, servedCandidates: ['blender:blender-wing-it'],
+    storyweaver: { booksPublished: 20, booksReady: 26, booksV01: 0, catalogTotal: 19828, catalogEmergent: 2856, catalogLevel1: 5331, catalogImported: 50 },
+    editionsByStatus: { in_review: 1 }, bundlesByStatus: { approved: 1 },
+  }
+
   describe('GET', () => {
+    it('adds the Play inventory, and reports a failed inventory read without failing the list', async () => {
+      expect((await (await GET()).json())).toMatchObject({ inventory, inventoryError: null })
+      mocks.inventory.mockRejectedValue(new Error('down'))
+      const body = await (await GET()).json()
+      expect(body.inventory).toBeNull()
+      expect(body.inventoryError).toBe('Play 발행 재고를 읽지 못했습니다.')
+      expect(body.candidates).toEqual([candidate])
+    })
+
     it('returns sources in priority order, candidates, gates by ID and the actor', async () => {
       const response = await GET()
       expect(response.status).toBe(200)

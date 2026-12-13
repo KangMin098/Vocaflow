@@ -76,7 +76,37 @@ stateDiagram-v2
 - **독립 검수 러너** `scripts/play/open-video/codex-review.mjs`: 제작(Claude)과 다른 모델(Codex)이 전편 표본 접촉 인화 + 자막별 시작·가운데·멈춤 프레임 장을 직접 보고 후보(아이 적합·폭력/공포·로고/제3자)와 수업(자막-화면 일치·멈춤 정답 유일성)을 JSON 으로 판정한다. 결과는 초안·후보 파일 SHA 에 묶이고 실행마다 `codex-runs.jsonl` 에 남는다. **AI 검수로만 기록하며 사람 검수가 아니다. 음성은 보지 않는다.**
 - **파일럿 진행기** `scripts/play/open-video/pilot.ts`(`prepare → register → approve → lesson → review → publish`): 중앙 개발 검수 계정(제작 = curator, 검수 = admin)으로 실제 로그인해 신원·역할을 확인한 뒤 관리자 API 와 같은 서버 함수를 그 계정 ID 로 부른다. Codex 판정이 approve 이고 Codex 가 본 SHA 와 지금 파일 SHA 가 같을 때만 승인·검수 단계를 진행한다. 정의는 `scripts/play/open-video/pilots/<slug>.json`.
 
-## 7. 하지 않는 것
+## 7. Play 발행 가능성 식별 · 큐레이션 검토 (2026-12-13)
+
+화면 맨 위 「Play 발행 가능 원천·목록」 표와 시작 후보마다의 판정이다. 규칙 정본은 [`play-readiness.ts`](../../apps/web/src/lib/play-video-sources/play-readiness.ts)(순수 함수), 수치는 [`inventory-server.ts`](../../apps/web/src/lib/play-video-sources/inventory-server.ts)가 열 때마다 DB 에서 센다(저장 없음 · 못 읽으면 0 이 아니라 경고).
+
+**출구** — 자료가 아이에게 닿는 길. 살아 있는 출구로만 지금 발행할 수 있다.
+
+| 출구 | 아이가 만나는 곳 | 도구 | 원천 |
+|---|---|---|---|
+| 열린 영상 수업 | 열린 영상관 | 살아 있음 — §6 intake → pilot → Codex 검수 → publish | VOA · NASA · Blender |
+| 원작 그림책 | Play 「원작 그림책」 · 도서관 | 살아 있음 — 도서 공정 발행 | StoryWeaver |
+| Play 판 · 책 꾸러미 | 코스 책 활동 | 살아 있음 — /admin/play 도서 선반 · 꾸러미 검수 | StoryWeaver |
+| 움직이는 그림책 영상 | 열린 영상관 | **없음** — 보관 삽화 + Play 판 문장 + 자체 TTS 렌더러 | StoryWeaver · Book Dash |
+| 장면 소재 | 자체 제작 영상의 한 장면 | **없음** — 승인 후보 → VFP 장면 슬롯 | NASA · Smithsonian · Pexels |
+
+**원천 상태** — 제공 중(아이에게 나가는 수업·원작 그림책이 있다) · 발행 가능(살아 있는 출구) · 원천 차단(`registry.playBlocker`) · 도구 대기(살아 있는 출구 없음).
+
+2026-12-13 판정: Blender·NASA·StoryWeaver **제공 중**. VOA **원천 차단** — 영상에 크레디트 없는 스톡 사진·CG 가 섞여 `voa_own` 을 근거 있게 체크할 수 없다(Anna Lesson 1 · How to Pronounce 「Clapping」 프레임 전수 검토). VOA 에 사용 범위를 확인(외부 문의 — 사용자 승인)하기 전에는 담지 않는다. Book Dash **원천 차단** — 공식 재사용 온보딩 제출(외부 — 사용자 승인) 전 · 렌더러도 없음. Smithsonian·Pexels **도구 대기**.
+
+**시작 후보 큐레이션 판정** — 시간을 쓰기 전에 네 칸을 겹친다: 권리(원천 차단 · 허용 라이선스) · 아이 적합(`StarterItem.review` 판정과 날짜, 사유는 `kidNote`) · 제작 출구(활용 방식 → 출구, 도구 유무) · 진행(제공 중 수업 결속).
+
+| 판정 | 조건 | 할 일 |
+|---|---|---|
+| 제공 중 | 그 후보에 제공 중 수업이 붙어 있다 | 근거가 바뀌면 다시 연다 |
+| 제외 | 아이 부적합 판정 · 허용하지 않는 라이선스 | 담지 않는다(담기 버튼 없음) |
+| 보류 | 원천 차단 · 검토 보류 · 살아 있는 출구 없음 | 사유가 풀릴 때만 다시 본다 |
+| 검토 필요 | 권리·출구는 되지만 아이 적합 검토 전 | 전편 프레임(책은 전 쪽)을 보고 판정 |
+| 큐레이션 진행 | 적합 판정 + 살아 있는 출구, 아직 제공 전 | 개별 회차·책 주소로 등록 → 관문 → 승인 → 출구 제작 |
+
+이 판정은 큐레이션에 시간을 쓸지 정하는 안내다. 실제 통과는 여전히 §3 관문 · 다른 계정 승인 · §6 수업 검수가 정한다.
+
+## 8. 하지 않는 것
 
 - 후보 단계의 파일 다운로드·미러링 — 후보는 공식 주소와 근거 주소만 저장한다(파일은 §6 수업 단계에서만).
 - 시작 후보·검색 결과의 자동 적재 — 행은 작업자가 저장할 때만 생긴다.
@@ -84,8 +114,8 @@ stateDiagram-v2
 - 교육 효과 주장 — 승인은 권리·연령 적합성 기록일 뿐 학습 효과를 입증하지 않는다.
 - 원천 단위 일괄 승인 — 라이선스는 항목마다 확인한다.
 
-## 8. 후속
+## 9. 후속
 
 - 원본 확보: VOA 회차 원본은 회차 페이지(learningenglish.voanews.com/a/…)가 링크하는 동영상 파일(배포 호스트 `voa-video-ns.akamaized.net` → `voa-video.voanews.eu`, 레지스트리 `mediaHosts`)로 받는다 — 자료·라이선스 근거 주소는 여전히 voanews.com 이어야 한다. 페이지가 닫힌 회차·고해상도는 USAGM Direct 등록 경로(미확보).
-- 영상 제작 공정 연결: 승인 후보 → 학습판 덧입히기·움직이는 그림책·장면 소재 편집을 영상 공장(VFP) 작업으로 잇는다. 크레디트 자막·출처 표기의 자동 삽입도 그때 정한다.
+- 영상 제작 공정 연결: 승인 후보 → 움직이는 그림책 렌더러(§7 도구 없는 출구, StoryWeaver 활용 방안은 [STORYWEAVER_PLATFORM_PLAY_DESIGN §8](./STORYWEAVER_PLATFORM_PLAY_DESIGN.md)) · 장면 소재 편집을 영상 공장(VFP) 작업으로 잇는다. 크레디트 자막·출처 표기의 자동 삽입도 그때 정한다.
 - 원천 정책 재조사 주기와 승인 항목 재판정 절차.

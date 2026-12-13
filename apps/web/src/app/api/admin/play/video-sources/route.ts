@@ -1,7 +1,7 @@
 // apps/web/src/app/api/admin/play/video-sources/route.ts
 //
 // everyEn Play 영상 원천 큐레이션 API(관리자·큐레이터 전용).
-//   GET   → 원천 정책 · 후보 목록 · 후보별 관문 판정 · 현재 작업자 ID
+//   GET   → 원천 정책 · 후보 목록 · 후보별 관문 판정 · 현재 작업자 ID · Play 발행 재고(못 읽으면 inventory=null + inventoryError)
 //   POST  { input }                      → 후보 등록(201)
 //   PATCH { id, input }                  → 내용 수정(권리 지문이 바뀌면 후보로 되돌아간다)
 //   PATCH { id, action, reason? }        → 판정(screen · approve · hold · reject · reopen)
@@ -13,6 +13,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { devAdminBypass } from '@/lib/auth/dev-bypass'
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
 import type { CandidateAction, CandidateInput } from '@/lib/play-video-sources/model'
+import { loadPlayInventory } from '@/lib/play-video-sources/inventory-server'
+import type { PlayInventory } from '@/lib/play-video-sources/play-readiness'
 import { PLAY_VIDEO_SOURCES, PLAY_VIDEO_SOURCE_IDS } from '@/lib/play-video-sources/registry'
 import {
   VideoSourceConflict,
@@ -95,8 +97,13 @@ export async function GET() {
   const admin = await requireAdminApi()
   if (admin instanceof NextResponse) return admin
   try {
-    const candidates = await listVideoSourceCandidates()
+    const [candidates, inventory] = await Promise.all([
+      listVideoSourceCandidates(),
+      loadPlayInventory().then((value): PlayInventory | null => value, () => null),
+    ])
     return json({
+      inventory,
+      inventoryError: inventory ? null : 'Play 발행 재고를 읽지 못했습니다.',
       sources: PLAY_VIDEO_SOURCE_IDS.map(id => PLAY_VIDEO_SOURCES[id]),
       candidates,
       gates: candidateGates(candidates),

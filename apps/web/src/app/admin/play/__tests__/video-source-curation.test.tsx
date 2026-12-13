@@ -169,4 +169,39 @@ describe('Play video source curation', () => {
     expect(host.querySelector('[role="alert"]')!.textContent).toContain('관리자 권한이 필요합니다.')
     expect(host.querySelector('[data-source-card="voa"]')!.textContent).toContain('집계 실패')
   })
+
+  it('shows which sources can reach Play, the StoryWeaver stock and a curation decision per starter', async () => {
+    const inventory = {
+      lessonsPublished: { blender: 4, nasa: 2 }, servedCandidates: ['blender:blender-wing-it'],
+      storyweaver: { booksPublished: 20, booksReady: 26, booksV01: 0, catalogTotal: 19828, catalogEmergent: 2856, catalogLevel1: 5331, catalogImported: 50 },
+      editionsByStatus: { in_review: 1 }, bundlesByStatus: { approved: 1 },
+    }
+    fetchMock.mockResolvedValueOnce(ok({ sources: Object.values(PLAY_VIDEO_SOURCES), candidates: [], gates: {}, actorId: 'me', inventory, inventoryError: null }))
+    host = document.createElement('div'); document.body.append(host); root = createRoot(host)
+    await act(async () => { root.render(<PlayVideoSourceCuration />) })
+    const state = (id: string) => host.querySelector(`[data-readiness="${id}"]`)!.getAttribute('data-state')
+    expect(state('blender')).toBe('serving')
+    expect(state('voa')).toBe('blocked')
+    expect(state('pexels')).toBe('needs_tool')
+    expect(host.querySelector('[data-readiness="voa"]')!.textContent).toContain('voa_own')
+    expect(host.querySelector('[data-storyweaver-stock]')!.textContent).toContain('Emergent 2,856')
+    expect(host.querySelector('[data-source-card="voa"] [data-source-blocker]')).not.toBeNull()
+    // VOA 카드의 시작 후보는 모두 보류
+    expect([...host.querySelectorAll('[data-starter]')].every(li => li.getAttribute('data-decision') === 'hold')).toBe(true)
+    act(() => button('6. Blender Studio Open Movies').click())
+    const spring = host.querySelector('[data-starter="blender-spring"]')!
+    expect(spring.getAttribute('data-decision')).toBe('exclude')
+    expect(buttons('후보로 담기', spring)).toHaveLength(0)
+    expect(host.querySelector('[data-starter="blender-wing-it"]')!.getAttribute('data-decision')).toBe('serving')
+    expect(host.querySelector('[data-starter="blender-hero"]')!.getAttribute('data-decision')).toBe('review')
+  })
+
+  it('still judges sources from the registry when the inventory cannot be read', async () => {
+    fetchMock.mockResolvedValueOnce(ok({ sources: Object.values(PLAY_VIDEO_SOURCES), candidates: [], gates: {}, actorId: 'me', inventory: null, inventoryError: 'Play 발행 재고를 읽지 못했습니다.' }))
+    host = document.createElement('div'); document.body.append(host); root = createRoot(host)
+    await act(async () => { root.render(<PlayVideoSourceCuration />) })
+    expect(host.querySelector('[data-play-readiness] [role="alert"]')!.textContent).toContain('재고를 읽지 못했습니다')
+    expect(host.querySelector('[data-readiness="blender"]')!.getAttribute('data-state')).toBe('ready')
+    expect(host.querySelector('[data-storyweaver-stock]')).toBeNull()
+  })
 })

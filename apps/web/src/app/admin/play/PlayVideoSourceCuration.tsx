@@ -9,6 +9,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { PlayOpenVideoLessons } from './PlayOpenVideoLessons'
+import { PlayPublishReadiness } from './PlayPublishReadiness'
+import { DECISION_LABEL, assessStarter, type PlayInventory } from '@/lib/play-video-sources/play-readiness'
 import { MEDIA_KIND_LABEL, PLAY_VIDEO_SOURCES, PLAY_VIDEO_SOURCE_IDS, USE_MODE_LABEL, type PlayVideoMediaKind, type PlayVideoSourceId, type PlayVideoSourcePolicy, type PlayVideoUseMode, type StarterItem } from '@/lib/play-video-sources/registry'
 import { CANDIDATE_STATUSES, STATUS_LABEL, approvalIsCurrent, draftAttribution, evaluateGates, normalizeCandidateInput, type CandidateAction, type CandidateInput, type CandidateStatus, type GateReport, type KidFit, type VideoSourceCandidate } from '@/lib/play-video-sources/model'
 
@@ -40,7 +42,7 @@ interface FormState {
   note: string
 }
 
-interface Loaded { candidates: VideoSourceCandidate[]; gates: Record<string, GateReport>; actorId: string | null }
+interface Loaded { candidates: VideoSourceCandidate[]; gates: Record<string, GateReport>; actorId: string | null; inventory: PlayInventory | null; inventoryError: string | null }
 
 function emptyForm(sourceId: PlayVideoSourceId): FormState {
   const policy = PLAY_VIDEO_SOURCES[sourceId]
@@ -119,7 +121,7 @@ export function PlayVideoSourceCuration() {
       const data = await readJson(response)
       if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : '후보 목록을 읽지 못했습니다.')
       if (!Array.isArray(data.candidates)) throw new Error('후보 목록 응답을 확인하지 못했습니다.')
-      if (alive.current) setLoaded({ candidates: data.candidates as VideoSourceCandidate[], gates: (data.gates ?? {}) as Record<string, GateReport>, actorId: typeof data.actorId === 'string' ? data.actorId : null })
+      if (alive.current) setLoaded({ candidates: data.candidates as VideoSourceCandidate[], gates: (data.gates ?? {}) as Record<string, GateReport>, actorId: typeof data.actorId === 'string' ? data.actorId : null, inventory: data.inventory && typeof data.inventory === 'object' ? data.inventory as PlayInventory : null, inventoryError: typeof data.inventoryError === 'string' ? data.inventoryError : null })
     } catch (error) { if (alive.current) setLoadError(error instanceof Error ? error.message : '후보 목록을 읽지 못했습니다.') }
   }, [])
 
@@ -175,7 +177,7 @@ export function PlayVideoSourceCuration() {
 
   function applyCandidate(candidate: VideoSourceCandidate) {
     setLoaded(current => {
-      const base = current ?? { candidates: [], gates: {}, actorId: null }
+      const base: Loaded = current ?? { candidates: [], gates: {}, actorId: null, inventory: null, inventoryError: null }
       const exists = base.candidates.some(c => c.id === candidate.id)
       const list = exists ? base.candidates.map(c => c.id === candidate.id ? candidate : c) : [candidate, ...base.candidates]
       const gates = { ...base.gates }
@@ -234,6 +236,8 @@ export function PlayVideoSourceCuration() {
     </div>
     <p className="text-sm text-[var(--t2)]">공개 라이선스 원천의 자료를 후보로 담고 권리 관문 → 아이 관문 → 다른 검수자의 승인을 거쳐 Play 유닛에 연결합니다. 아래 관문 미리보기는 입력 중 안내이며 서버 판정이 정본입니다.</p>
 
+    {loaded ? <PlayPublishReadiness inventory={loaded.inventory} error={loaded.inventoryError} /> : null}
+
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="font-semibold">원천 7종 (검증 우선순위)</h4>
@@ -249,6 +253,7 @@ export function PlayVideoSourceCuration() {
             <p className="text-sm">허용 라이선스: {p.licenses.join(' · ')}</p>
             <p className="flex flex-wrap gap-1 text-sm" aria-label="활용 방식">{p.useModes.map(mode => <span key={mode} className="rounded border border-[var(--bd)] px-2 py-0.5">{USE_MODE_LABEL[mode]}</span>)}</p>
             <p className="text-sm">출처 표기: {p.attributionRequired ? '필수' : '권장(의무 아님)'}</p>
+            {p.playBlocker ? <p className="text-sm" data-source-blocker>원천 차단: {p.playBlocker}</p> : null}
             <a className="inline-flex min-h-11 items-center text-sm underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" href={p.licenseUrl} target="_blank" rel="noopener noreferrer">공식 라이선스 안내 열기</a>
             <p className="text-sm" aria-label={`${p.name} 상태별 후보 수`}>{loaded ? CANDIDATE_STATUSES.map(s => `${STATUS_LABEL[s]} ${counts[id][s]}`).join(' · ') : loadError ? '집계 실패 — 목록을 읽지 못했습니다' : '집계 중'}</p>
           </div>
@@ -258,12 +263,18 @@ export function PlayVideoSourceCuration() {
 
     <div>
       <h4 className="font-semibold">시작 후보 — {starterPolicy.name}</h4>
-      <p className="text-sm text-[var(--t2)]">공식 시리즈·목록 페이지입니다. 담기만으로는 저장되지 않으며, 개별 회차 주소와 권리 확인을 채워 저장해야 후보가 됩니다.</p>
+      <p className="text-sm text-[var(--t2)]">공식 시리즈·목록 페이지입니다. 담기만으로는 저장되지 않으며, 개별 회차 주소와 권리 확인을 채워 저장해야 후보가 됩니다. 항목마다 권리 · 아이 적합 · 제작 출구 · 진행을 겹쳐 큐레이션 여부를 판정합니다 — 제외 항목은 담지 않습니다.</p>
       <ul className="mt-2 divide-y divide-[var(--bd)]">{starterPolicy.starters.map(starter => {
         const registered = candidates.some(c => c.sourceId === starterPolicy.id && c.externalId === starter.externalId)
-        return <li key={starter.externalId} className="flex flex-wrap items-center justify-between gap-2 py-2" data-starter={starter.externalId}>
-          <div className="min-w-0"><p className="font-medium">{starter.title}{starter.series ? ` · ${starter.series}` : ''}</p><p className="text-sm text-[var(--t2)]">{MEDIA_KIND_LABEL[starter.mediaKind]} · {USE_MODE_LABEL[starter.useMode]} · {starter.license} — {starter.kidNote}</p></div>
-          {registered ? <span className="rounded border border-[var(--bd)] px-3 py-2 text-sm">등록됨</span> : <button type="button" className={control} disabled={busy} onClick={() => takeStarter(starterPolicy, starter)}>후보로 담기</button>}
+        const assessment = assessStarter(starterPolicy, starter, loaded?.inventory ?? null)
+        return <li key={starter.externalId} className="flex flex-wrap items-center justify-between gap-2 py-2" data-starter={starter.externalId} data-decision={assessment.decision}>
+          <div className="min-w-0">
+            <p className="font-medium">{starter.title}{starter.series ? ` · ${starter.series}` : ''} <span className="ml-1 rounded border border-[var(--bd)] px-2 py-0.5 text-sm font-normal">{DECISION_LABEL[assessment.decision]}</span></p>
+            <p className="text-sm text-[var(--t2)]">{MEDIA_KIND_LABEL[starter.mediaKind]} · {USE_MODE_LABEL[starter.useMode]} · {starter.license} — {starter.kidNote}</p>
+            <p className="text-sm" aria-label="큐레이션 검토">{assessment.checks.map(c => `${c.label} ${c.level === 'pass' ? '통과' : c.level === 'warn' ? '확인' : '불가'}(${c.note})`).join(' · ')}</p>
+            <p className="text-sm text-[var(--t2)]">다음: {assessment.next}</p>
+          </div>
+          {registered ? <span className="rounded border border-[var(--bd)] px-3 py-2 text-sm">등록됨</span> : assessment.decision === 'exclude' ? <span className="rounded border border-[var(--bd)] px-3 py-2 text-sm">담지 않음</span> : <button type="button" className={control} disabled={busy} onClick={() => takeStarter(starterPolicy, starter)}>후보로 담기</button>}
         </li>
       })}</ul>
     </div>
