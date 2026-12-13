@@ -13,7 +13,7 @@ import { WordLookupPopover } from './WordLookupPopover'
 const control = 'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-[var(--bd)] px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-40'
 
 /** Public first-chapter experience. No learning identity, enrollment, progress or word persistence. */
-export function IllustratedBookPreview({ bookId, content, pages }: { bookId: string; content: ChapterContent; pages: IllustratedPage[] }) {
+export function IllustratedBookPreview({ bookId, content, pages, title, author }: { bookId: string; content: ChapterContent; pages: IllustratedPage[]; title?: string; author?: string | null }) {
   const [index, setIndex] = useState(0)
   const [fontSize, setFontSize] = useState(19)
   const [fullscreen, setFullscreen] = useState(false)
@@ -83,7 +83,7 @@ export function IllustratedBookPreview({ bookId, content, pages }: { bookId: str
         <button type="button" className={control} aria-pressed={fullscreen} onClick={() => { if (document.fullscreenElement === root.current) void document.exitFullscreen(); else void root.current?.requestFullscreen?.().catch(() => {}) }}>{fullscreen ? '전체 화면 닫기' : '전체 화면'}</button>
       </div>
     </header>
-    {page ? <IllustratedBookSpread textId={`preview:${bookId}`} page={page}>{reading}</IllustratedBookSpread> : reading}
+    {page ? <IllustratedBookSpread textId={`preview:${bookId}`} page={page} cover={title ? { title, author } : undefined}>{reading}</IllustratedBookSpread> : reading}
     <nav aria-label="미리보기 페이지" className="flex flex-wrap items-center justify-center gap-2 px-4 py-2">
       {pages.length > 0 && <><button type="button" className={control} disabled={index === 0} onClick={() => select(pending.current - 1)}>이전 장면</button>
       <label className="flex min-h-11 items-center gap-2 text-sm">장면
