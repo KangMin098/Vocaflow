@@ -70,3 +70,45 @@ html[data-reduced-motion=on] .kids-invitation-book { transform:none; }
 @media (max-height:650px) { .kids-audio-error.kids-audio-recovery { left:16px; bottom:16px; } .kids-audio-recovery .kids-audio-recovery-button { width:72px; height:72px; } }
 @media (prefers-reduced-motion:reduce) { .kids-audio-recovery .kids-audio-recovery-button { animation:none; transform:none; transition:opacity var(--dur-normal,200ms) var(--ease),filter var(--dur-normal,200ms) var(--ease); } }
 html[data-reduced-motion=on] .kids-audio-recovery .kids-audio-recovery-button { animation:none; transform:none; }
+
+/* Activity stage readability + immediate feedback (2026-12-14). */
+/* 1. Cards float on the painted stage: warm halo + grounded shadow keep them legible over art. */
+.kids-course[data-scene] .kids-prompt,.kids-course[data-scene] .kids-picture { box-shadow:0 0 0 6px #fffdf2b3,0 6px 0 #c6d8d0,0 14px 26px #173c5240; }
+.kids-course[data-scene] .kids-answer { filter:drop-shadow(0 10px 14px #173c5233); }
+.kids-course[data-scene] .kids-sr~.kids-response-dock,.kids-course[data-scene] .kids-tools { filter:drop-shadow(0 6px 10px #173c5226); }
+/* 2. Answers pop onto the stage one after another so eyes move across every choice. */
+.kids-choices .kids-answer { animation:kids-card-in var(--dur-slower,500ms) var(--ease-out,cubic-bezier(0,0,.2,1)) both; }
+.kids-choices .kids-answer:nth-child(2) { animation-delay:90ms; }
+.kids-choices .kids-answer:nth-child(3) { animation-delay:180ms; }
+.kids-choices .kids-answer:nth-child(4) { animation-delay:270ms; }
+/* 3. Wrong pick is never silent: shake once, then a visible X mark (shape, not colour only). */
+.kids-answer { position:relative; }
+.kids-answer[data-choice-state=out] { animation:kids-card-nope var(--dur-slow,300ms) var(--ease,cubic-bezier(.4,0,.2,1)) both; opacity:.55; filter:grayscale(.6); }
+.kids-wrong-mark { position:absolute; top:6px; right:6px; width:44px; height:44px; padding:6px; border:3px solid #fff; border-radius:50%; background:#9c3a30; color:#fff; stroke-width:3.5; animation:kids-badge-pop var(--dur-slow,300ms) var(--ease-out,cubic-bezier(0,0,.2,1)) both; }
+/* 4. Hint after a miss: the correct card breathes a ring and a pointer bounces above it. */
+.kids-answer[data-choice-state=hint] { animation:kids-hint-glow var(--dur-loop-fast,2s) var(--ease,cubic-bezier(.4,0,.2,1)) infinite; }
+.kids-answer[data-choice-state=hint]::after { content:''; position:absolute; top:-30px; left:50%; width:0; height:0; border:14px solid transparent; border-top:20px solid #237e9b; transform:translateX(-50%); animation:kids-hint-point var(--dur-loop-fast,2s) var(--ease,cubic-bezier(.4,0,.2,1)) infinite; pointer-events:none; }
+/* 5. Correct: card bounces up with a green ring and the check badge pops in. */
+.kids-answer[data-choice-state=solved] { animation:kids-card-yes var(--dur-slower,500ms) var(--ease-out,cubic-bezier(0,0,.2,1)) both; box-shadow:0 0 0 8px #bfe6c9,0 9px 0 #3e8a60,0 16px 22px #2e7d5a40; }
+.kids-answer .kids-correct { background:#2e7d5a; color:#fff; border-radius:50%; animation:kids-badge-pop var(--dur-slow,300ms) var(--ease-out,cubic-bezier(0,0,.2,1)) 120ms both; }
+/* 6. While a sound plays, ripples spread from the prompt so learners see where to listen. */
+.kids-prompt { position:relative; }
+.kids-prompt[data-speaking=true]::after,.kids-picture[data-speaking=true]::after { content:''; position:absolute; inset:-6px; border:4px solid #8abda9; border-radius:inherit; animation:kids-sound-ripple var(--dur-loop-fast,2s) var(--ease-out,cubic-bezier(0,0,.2,1)) infinite; pointer-events:none; }
+.kids-picture { position:relative; }
+.kids-answer:focus-visible,.kids-prompt:focus-visible { outline:5px solid #246fa8; outline-offset:6px; }
+@keyframes kids-card-in { from { opacity:0; transform:translateY(18px) scale(.92); } to { opacity:1; transform:none; } }
+@keyframes kids-card-nope { 0%,100% { transform:translateX(0) scale(.96); } 25% { transform:translateX(-9px) scale(.96); } 60% { transform:translateX(7px) scale(.96); } }
+@keyframes kids-card-yes { 0% { transform:scale(1); } 45% { transform:translateY(-12px) scale(1.07); } 100% { transform:scale(1.03); } }
+@keyframes kids-badge-pop { 0% { opacity:0; transform:scale(.3); } 70% { opacity:1; transform:scale(1.15); } 100% { opacity:1; transform:scale(1); } }
+@keyframes kids-hint-glow { 0%,100% { box-shadow:0 0 0 7px #cceaf3,0 9px 0 #71aaa9; } 50% { box-shadow:0 0 0 14px #cceaf3aa,0 9px 0 #71aaa9; } }
+@keyframes kids-hint-point { 0%,100% { transform:translate(-50%,0); } 50% { transform:translate(-50%,-10px); } }
+@keyframes kids-sound-ripple { from { opacity:.9; transform:scale(1); } to { opacity:0; transform:scale(1.14); } }
+@keyframes kids-fade-only { from { opacity:0; } to { opacity:1; } }
+@keyframes kids-fade-pulse { 0%,100% { opacity:1; } 50% { opacity:.55; } }
+@media (prefers-reduced-motion:reduce) {
+  .kids-choices .kids-answer,.kids-answer[data-choice-state=solved],.kids-answer[data-choice-state=out],.kids-wrong-mark,.kids-answer .kids-correct { animation-name:kids-fade-only; }
+  .kids-answer[data-choice-state=hint],.kids-answer[data-choice-state=hint]::after,.kids-prompt[data-speaking=true]::after,.kids-picture[data-speaking=true]::after { animation-name:kids-fade-pulse; transform:none; }
+  .kids-answer[data-choice-state=hint]::after { transform:translateX(-50%); }
+}
+html[data-reduced-motion=on] .kids-choices .kids-answer,html[data-reduced-motion=on] .kids-answer[data-choice-state=solved],html[data-reduced-motion=on] .kids-answer[data-choice-state=out],html[data-reduced-motion=on] .kids-wrong-mark,html[data-reduced-motion=on] .kids-answer .kids-correct { animation-name:kids-fade-only; }
+html[data-reduced-motion=on] .kids-answer[data-choice-state=hint],html[data-reduced-motion=on] .kids-answer[data-choice-state=hint]::after,html[data-reduced-motion=on] .kids-prompt[data-speaking=true]::after { animation-name:kids-fade-pulse; }
