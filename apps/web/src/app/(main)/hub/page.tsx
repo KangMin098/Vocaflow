@@ -89,16 +89,16 @@ export default async function HubPage() {
                 href={`/library/books/${newest.id}`}
                 slot="hero"
                 index={0}
-                className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--ju)] text-[14px] text-[var(--ju)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--tint-lavender)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--ju)] text-[length:var(--fs-15)] text-[var(--ju)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--tint-lavender)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
               >
-                <span className="border-r border-[var(--ju)] px-3 font-mono text-[12px] font-[700] uppercase tracking-[0.05em]">New</span>
+                <span className="border-r border-[var(--ju)] px-3 font-mono text-[length:var(--fs-13)] font-[700] uppercase tracking-[0.05em]">New</span>
                 <span className="inline-flex items-center gap-1.5 px-3 font-display font-[500]">
                   새로 들어온 고전 · {newest.title} <ArrowRight size={14} aria-hidden />
                 </span>
               </PromoLink>
             )}
             <h1
-              className="vf-rise mt-7 max-w-[22ch] break-keep font-display text-[40px] font-[400] leading-[1.06] tracking-[-0.03em] text-[var(--t1)] md:text-[64px]"
+              className="vf-rise mt-7 max-w-[22ch] break-keep font-display text-[length:var(--fs-44)] font-[400] leading-[1.06] tracking-[-0.03em] text-[var(--t1)] md:text-[64px]"
               style={{ '--rise-delay': '50ms' } as CSSProperties}
             >
               <span className="lg:hidden">읽을 것, 외울 것, <br className="sm:hidden" />
@@ -108,7 +108,7 @@ export default async function HubPage() {
               <span className="hidden lg:inline">읽고, 담고,<br />다시 만나요.</span>
             </h1>
             <p
-              className="vf-rise mt-6 max-w-[56ch] break-keep font-serif text-[20px] leading-[1.35] text-[var(--ju)] md:text-[26px]"
+              className="vf-rise mt-6 max-w-[56ch] break-keep font-serif text-[length:var(--fs-20)] leading-[1.35] text-[var(--ju)] md:text-[length:var(--fs-32)]"
               style={{ '--rise-delay': '100ms' } as CSSProperties}
             >
               {model ? model.now.headline : 'everyEn은 내가 아는 비율을 재고, 지금 읽을 수 있는 것부터 꺼내 줍니다.'}

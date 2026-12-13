@@ -41,7 +41,7 @@ const fmt = (n: number) => n.toLocaleString('ko-KR')
 const readTime = (m: number) => (m < 60 ? `${m}분` : `${fmt(Math.round(m / 60))}시간`)
 
 /** 참조 `HomeSectionKicker` — 모노 13px/700 대문자. */
-export const KICKER = 'font-mono text-[13px] font-[700] uppercase tracking-[0.08em]'
+export const KICKER = 'font-mono text-[length:var(--fs-13)] font-[700] uppercase tracking-[0.08em]'
 
 // ── 구획 머리 ─────────────────────────────────────────────────────────
 
@@ -59,12 +59,12 @@ export function SectionHead({ kicker, title, byline, desktopTitle, desktopByline
     <header className={`hub-reference__section-head ${center ? 'mx-auto max-w-[44rem] text-center' : 'max-w-[52rem]'}`}>
       <div>
       <p className={`${KICKER} text-[var(--ju)]`}>{kicker}</p>
-      <h2 className="mt-6 whitespace-pre-line break-keep font-display text-[36px] font-[400] leading-[1.08] tracking-[-0.03em] text-[var(--t1)] md:text-[56px]">
+      <h2 className="mt-6 whitespace-pre-line break-keep font-display text-[length:var(--fs-44)] font-[400] leading-[1.08] tracking-[-0.03em] text-[var(--t1)] md:text-[56px]">
         <span className={desktopTitle ? 'lg:hidden' : undefined}>{title}</span>
         {desktopTitle && <span className="hidden lg:inline">{desktopTitle}</span>}
       </h2>
       {byline && (
-        <p className={`mt-6 break-keep font-serif text-[20px] leading-[1.3] text-[var(--ju)] md:text-[24px] ${center ? '' : 'max-w-[40rem]'}`}><span className={desktopByline ? 'lg:hidden' : undefined}>{byline}</span>{desktopByline && <span className="hidden lg:inline">{desktopByline}</span>}</p>
+        <p className={`mt-6 break-keep font-serif text-[length:var(--fs-20)] leading-[1.3] text-[var(--ju)] md:text-[length:var(--fs-24)] ${center ? '' : 'max-w-[40rem]'}`}><span className={desktopByline ? 'lg:hidden' : undefined}>{byline}</span>{desktopByline && <span className="hidden lg:inline">{desktopByline}</span>}</p>
       )}
       </div>
       <Image src={editorialScene(`scene-${scene}-v4`)} alt="" width={1536} height={1024} sizes="300px" className="hidden shrink-0 lg:block" />
@@ -111,8 +111,8 @@ function FrameRail({ model, facts }: { model: WayfinderModel | null; facts: HubP
       {model && model.steps.length > 0 && (
         <>
           <div className="flex items-center justify-between px-2 pb-1 pt-1">
-            <span className="font-display text-[12px] font-[600] text-[var(--ju)]">오늘의 흐름</span>
-            <span data-today-flow className="font-mono text-[12px] font-[700] tabular-nums text-[var(--ju)]">
+            <span className="font-display text-[length:var(--fs-13)] font-[600] text-[var(--ju)]">오늘의 흐름</span>
+            <span data-today-flow className="font-mono text-[length:var(--fs-13)] font-[700] tabular-nums text-[var(--ju)]">
               {model.done}/{model.total}
             </span>
           </div>
@@ -129,7 +129,7 @@ function FrameRail({ model, facts }: { model: WayfinderModel | null; facts: HubP
                   href={s.href}
                   slot="panel"
                   index={2}
-                  className={`flex min-h-[44px] items-center gap-2.5 rounded-[8px] px-2 font-display text-[14px] ${
+                  className={`flex min-h-[44px] items-center gap-2.5 rounded-[8px] px-2 font-display text-[length:var(--fs-15)] ${
                     s.current ? 'bg-[var(--tint-lavender)] font-[600] text-[var(--t1)]' : 'font-[500] text-[var(--ju)] hover:bg-[var(--tint-lavender)]'
                   } ${FOCUS}`}
                 >
@@ -157,7 +157,7 @@ function FrameRail({ model, facts }: { model: WayfinderModel | null; facts: HubP
           <hr className="mx-2 my-3 border-[var(--bd)]" />
         </>
       )}
-      <span className="px-2 pb-1 font-display text-[12px] font-[600] text-[var(--ju)]">서가</span>
+      <span className="px-2 pb-1 font-display text-[length:var(--fs-13)] font-[600] text-[var(--ju)]">서가</span>
       <ul className="flex flex-col gap-0.5">
         {shelves.map((s, i) => (
           <li key={s.href}>
@@ -165,12 +165,12 @@ function FrameRail({ model, facts }: { model: WayfinderModel | null; facts: HubP
               href={s.href}
               slot="panel"
               index={10 + i}
-              className={`flex min-h-[40px] items-center gap-2.5 rounded-[8px] px-2 font-display text-[14px] font-[500] text-[var(--ju)] hover:bg-[var(--tint-lavender)] ${FOCUS}`}
+              className={`flex min-h-[40px] items-center gap-2.5 rounded-[8px] px-2 font-display text-[length:var(--fs-15)] font-[500] text-[var(--ju)] hover:bg-[var(--tint-lavender)] ${FOCUS}`}
             >
               <Hash size={14} aria-hidden className="shrink-0 lg:hidden" />
               <s.icon size={18} aria-hidden className="hidden shrink-0 lg:block" strokeWidth={1.4} />
               <span className="flex-1">{s.label}</span>
-              {s.count !== null && <span className="font-mono text-[11px] tabular-nums">{fmt(s.count)}</span>}
+              {s.count !== null && <span className="font-mono text-[length:var(--fs-13)] tabular-nums">{fmt(s.count)}</span>}
             </PromoLink>
           </li>
         ))}
@@ -195,10 +195,10 @@ function KpiRow({ model }: { model: WayfinderModel }) {
       <dl className="flex flex-wrap gap-x-8 gap-y-3">
         {kpis.map((k, i) => (
           <div key={k.label}>
-            <dt className="font-display text-[12px] text-[var(--ju)]">{k.label}</dt>
+            <dt className="font-display text-[length:var(--fs-13)] text-[var(--ju)]">{k.label}</dt>
             {/* 숫자가 아래에서 올라와 앉는다 — 창(`overflow-hidden`) 덕에 「굴러 들어온」 것처럼 읽힌다.
                 뜻이 있는 연출이다: 이 값은 **방금 계산된 것**이고(`buildWayfinder`), 실제로 그렇다. */}
-            <dd className="overflow-hidden font-display text-[22px] font-[500] tabular-nums leading-tight tracking-[-0.01em] text-[var(--t1)]">
+            <dd className="overflow-hidden font-display text-[length:var(--fs-24)] font-[500] tabular-nums leading-tight tracking-[-0.01em] text-[var(--t1)]">
               <span className="vf-rise block" style={{ '--rise-y': '100%', '--rise-delay': `${250 + i * 60}ms` } as CSSProperties}>
                 {k.value}
               </span>
@@ -207,7 +207,7 @@ function KpiRow({ model }: { model: WayfinderModel }) {
         ))}
       </dl>
       {reach.vLevel !== null && (
-        <span className="inline-flex h-9 items-center rounded-[8px] border border-[var(--bd)] px-3 font-display text-[13px] font-[500] text-[var(--ju)]">
+        <span className="inline-flex h-9 items-center rounded-[8px] border border-[var(--bd)] px-3 font-display text-[length:var(--fs-13)] font-[500] text-[var(--ju)]">
           내 수준 V{reach.vLevel}
         </span>
       )}
@@ -259,8 +259,8 @@ function MemoryCard({ model }: { model: WayfinderModel }) {
     <section data-hub-memory aria-label="기억 상태" className={`${FRAME_CARD} p-4`}>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="font-display text-[13px] font-[600] text-[var(--ju)]">기억 상태</h3>
-          <p className="font-display text-[22px] font-[500] tabular-nums tracking-[-0.01em] text-[var(--t1)]">단어 {fmt(total)}</p>
+          <h3 className="font-display text-[length:var(--fs-13)] font-[600] text-[var(--ju)]">기억 상태</h3>
+          <p className="font-display text-[length:var(--fs-24)] font-[500] tabular-nums tracking-[-0.01em] text-[var(--t1)]">단어 {fmt(total)}</p>
         </div>
         <span className={CHIP.soft}>지금</span>
       </div>
@@ -297,7 +297,7 @@ function MemoryCard({ model }: { model: WayfinderModel }) {
       </div>
       <ul className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
         {MEMORY.map((m) => (
-          <li key={m.key} className="inline-flex items-center gap-1.5 font-display text-[12px] text-[var(--ju)]">
+          <li key={m.key} className="inline-flex items-center gap-1.5 font-display text-[length:var(--fs-13)] text-[var(--ju)]">
             <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: m.color }} />
             {m.label} <span className="tabular-nums">{fmt(values[m.key])}</span>
           </li>
@@ -321,8 +321,8 @@ function ForecastCard({ model }: { model: WayfinderModel }) {
   const sum = parts.reduce((s, p) => s + p.v, 0)
   return (
     <section data-hub-forecast aria-label={`${forecast.horizonDays}일 예보`} className={`${FRAME_CARD} p-4`}>
-      <h3 className="font-display text-[13px] font-[600] text-[var(--ju)]">{forecast.horizonDays}일 안에 흐려질 단어</h3>
-      <p className="font-display text-[22px] font-[500] tabular-nums tracking-[-0.01em] text-[var(--t1)]">{fmt(forecast.fadingSoon)}</p>
+      <h3 className="font-display text-[length:var(--fs-13)] font-[600] text-[var(--ju)]">{forecast.horizonDays}일 안에 흐려질 단어</h3>
+      <p className="font-display text-[length:var(--fs-24)] font-[500] tabular-nums tracking-[-0.01em] text-[var(--t1)]">{fmt(forecast.fadingSoon)}</p>
       {sum > 0 && (
         <>
           {/* 막대가 왼쪽에서 자란다(`.vf-grow`) — 「7일 뒤」라는 예보가 지금 그려지는 중이라는 뜻. */}
@@ -331,10 +331,10 @@ function ForecastCard({ model }: { model: WayfinderModel }) {
               p.v > 0 ? <span key={p.label} className="rounded-full" style={{ flexGrow: p.v, background: p.color }} /> : null,
             )}
           </div>
-          <p className="mt-2 font-display text-[12px] text-[var(--ju)]">{forecast.horizonDays}일 뒤 기억 분포</p>
+          <p className="mt-2 font-display text-[length:var(--fs-13)] text-[var(--ju)]">{forecast.horizonDays}일 뒤 기억 분포</p>
           <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
             {parts.map((p) => (
-              <li key={p.label} className="inline-flex items-center gap-1.5 font-display text-[12px] text-[var(--ju)]">
+              <li key={p.label} className="inline-flex items-center gap-1.5 font-display text-[length:var(--fs-13)] text-[var(--ju)]">
                 <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: p.color }} />
                 {p.label} <span className="tabular-nums">{fmt(p.v)}</span>
               </li>
@@ -356,15 +356,15 @@ function NewBooksTable({ books, tall }: { books: PortalBook[]; tall: boolean }) 
   return (
     <section data-hub-books aria-label="새로 들어온 고전" className={`${FRAME_CARD} p-4 ${tall ? 'xl:col-start-2 xl:row-span-2 xl:row-start-2' : 'xl:col-span-2'}`}>
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="font-display text-[13px] font-[600] text-[var(--t1)]">새로 들어온 고전</h3>
-        <PromoLink href="/library/books" slot="shelf" index={99} className={`${BTN.text} text-[13px]`}>
+        <h3 className="font-display text-[length:var(--fs-13)] font-[600] text-[var(--t1)]">새로 들어온 고전</h3>
+        <PromoLink href="/library/books" slot="shelf" index={99} className={`${BTN.text} text-[length:var(--fs-13)]`}>
           서가 전체 <ArrowRight size={13} aria-hidden />
         </PromoLink>
       </div>
-      <p className="-mt-2 font-display text-[12px] text-[var(--ju)]">최근 발행된 책 — 수준과 읽는 시간</p>
+      <p className="-mt-2 font-display text-[length:var(--fs-13)] text-[var(--ju)]">최근 발행된 책 — 수준과 읽는 시간</p>
       <table className="mt-3 w-full border-collapse text-left">
         <thead>
-          <tr className="border-b border-[var(--bd)] font-display text-[12px] text-[var(--ju)]">
+          <tr className="border-b border-[var(--bd)] font-display text-[length:var(--fs-13)] text-[var(--ju)]">
             <th scope="col" className="py-2 font-[500]">책</th>
             <th scope="col" className="py-2 text-right font-[500]">수준</th>
             <th scope="col" className="hidden py-2 text-right font-[500] sm:table-cell">읽는 시간</th>
@@ -383,13 +383,13 @@ function NewBooksTable({ books, tall }: { books: PortalBook[]; tall: boolean }) 
                 <PromoLink href={`/library/books/${b.id}`} slot="shelf" index={i} className={`group flex min-h-[44px] items-center gap-3 rounded-[6px] ${FOCUS}`}>
                   <ReferenceBookImage src={b.cover} title={b.title} compact className="h-10 w-7 shrink-0 rounded-[3px] border border-[var(--bd)]" />
                   <span className="min-w-0">
-                    <span className="block truncate font-display text-[14px] font-[500] text-[var(--t1)] group-hover:underline">{b.title}</span>
-                    {b.author && <span className="block truncate font-display text-[12px] text-[var(--ju)]">{b.author}</span>}
+                    <span className="block truncate font-display text-[length:var(--fs-15)] font-[500] text-[var(--t1)] group-hover:underline">{b.title}</span>
+                    {b.author && <span className="block truncate font-display text-[length:var(--fs-13)] text-[var(--ju)]">{b.author}</span>}
                   </span>
                 </PromoLink>
               </td>
-              <td className="py-2 text-right font-mono text-[12px] tabular-nums text-[var(--t1)]">{b.cefr ?? '—'}</td>
-              <td className="hidden py-2 text-right font-mono text-[12px] tabular-nums text-[var(--t1)] sm:table-cell">
+              <td className="py-2 text-right font-mono text-[length:var(--fs-13)] tabular-nums text-[var(--t1)]">{b.cefr ?? '—'}</td>
+              <td className="hidden py-2 text-right font-mono text-[length:var(--fs-13)] tabular-nums text-[var(--t1)] sm:table-cell">
                 {b.minutes ? readTime(b.minutes) : '—'}
               </td>
             </tr>
@@ -409,8 +409,8 @@ const PANEL_INNER = 'rounded-[12px] bg-[var(--on-deep)] p-4 md:p-5'
 function PanelCopy({ title, body, cta, href, index }: { title: string; body: string; cta: string; href: string; index: number }) {
   return (
     <div>
-      <h3 className="break-keep font-display text-[30px] font-[400] leading-[1.1] tracking-[-0.02em] md:text-[40px]">{title}</h3>
-      <p className="mt-4 max-w-[34ch] break-keep font-serif text-[19px] leading-[1.45] md:text-[21px]">{body}</p>
+      <h3 className="break-keep font-display text-[length:var(--fs-32)] font-[400] leading-[1.1] tracking-[-0.02em] md:text-[length:var(--fs-44)]">{title}</h3>
+      <p className="mt-4 max-w-[34ch] break-keep font-serif text-[length:var(--fs-20)] leading-[1.45] md:text-[length:var(--fs-20)]">{body}</p>
       <PromoLink href={href} slot="bento" index={index} className={`${BTN.onDeep} mt-8`}>
         {cta}
       </PromoLink>
@@ -443,7 +443,7 @@ export function platformTabs(p: HubPortal): ToneTab[] {
                 <li key={b.id} className={i >= 6 ? 'hidden sm:block' : ''}>
                   <PromoLink href={`/library/books/${b.id}`} slot="bento" index={20 + i} className={`group block rounded-[6px] ${FOCUS}`}>
                     <ReferenceBookImage src={b.cover} title={b.title} className="aspect-[2/3] w-full rounded-[6px] border border-[var(--bd)]" />
-                    <span className="mt-1.5 block truncate font-display text-[12px] font-[500] text-[var(--on-ju)] group-hover:underline">{b.title}</span>
+                    <span className="mt-1.5 block truncate font-display text-[length:var(--fs-13)] font-[500] text-[var(--on-ju)] group-hover:underline">{b.title}</span>
                   </PromoLink>
                 </li>
               ))}
@@ -471,7 +471,7 @@ export function platformTabs(p: HubPortal): ToneTab[] {
                 <li key={c.href}>
                   <PromoLink href={c.href} slot="bento" index={30 + i} className={`group block rounded-[6px] ${FOCUS}`}>
                     <ReferenceBookImage src={c.cover!} title={c.title} kind="comic" className="aspect-[3/4] w-full rounded-[6px] border border-[var(--bd)]" />
-                    <span className="mt-1.5 block truncate font-display text-[12px] font-[500] text-[var(--on-ju)] group-hover:underline">{c.title}</span>
+                    <span className="mt-1.5 block truncate font-display text-[length:var(--fs-13)] font-[500] text-[var(--on-ju)] group-hover:underline">{c.title}</span>
                   </PromoLink>
                 </li>
               ))}
@@ -521,8 +521,8 @@ export function platformTabs(p: HubPortal): ToneTab[] {
                   className="vf-float aspect-square w-full select-none rounded-[10px] object-cover"
                   style={{ '--float-y': '4%', '--float-delay': `${i * 0.35}s` } as CSSProperties}
                 />
-                <span className="mt-2 px-1 break-keep font-serif text-[16px] font-[700] text-[var(--on-ju)] md:text-[18px]">{g.name}</span>
-                <span className="mb-1 hidden px-1 break-keep font-body text-[13px] leading-snug text-[var(--on-ju)] sm:block">{g.body}</span>
+                <span className="mt-2 px-1 break-keep font-serif text-[length:var(--fs-17)] font-[700] text-[var(--on-ju)] md:text-[length:var(--fs-20)]">{g.name}</span>
+                <span className="mb-1 hidden px-1 break-keep font-body text-[length:var(--fs-13)] leading-snug text-[var(--on-ju)] sm:block">{g.body}</span>
               </PromoLink>
             </li>
           ))}
@@ -550,10 +550,10 @@ export function platformTabs(p: HubPortal): ToneTab[] {
                 <li key={c.id}>
                   <PromoLink href="/library/vocab" slot="vocab" index={i} className={`flex min-h-[48px] items-center gap-3 ${FOCUS}`}>
                     <span className="flex-1">
-                      <span className="font-display text-[15px] font-[600] text-[var(--on-ju)]">{c.meta.label}</span>
-                      <span className="ml-2 font-display text-[12px] text-[var(--on-ju)]">{c.meta.hint}</span>
+                      <span className="font-display text-[length:var(--fs-15)] font-[600] text-[var(--on-ju)]">{c.meta.label}</span>
+                      <span className="ml-2 font-display text-[length:var(--fs-13)] text-[var(--on-ju)]">{c.meta.hint}</span>
                     </span>
-                    <span className="font-mono text-[13px] font-[700] tabular-nums text-[var(--on-ju)]">{fmt(c.count)}세트</span>
+                    <span className="font-mono text-[length:var(--fs-13)] font-[700] tabular-nums text-[var(--on-ju)]">{fmt(c.count)}세트</span>
                   </PromoLink>
                 </li>
               ))}
@@ -595,7 +595,7 @@ export function SolutionSlab({ facts }: { facts: HubPortal['facts'] }) {
       <div className="relative z-10 grid gap-12 px-6 pb-10 pt-12 md:px-14 lg:grid-cols-[1fr_1.15fr] lg:pb-14">
         <div className="flex flex-col">
           <p className={KICKER}>지금 서가에는</p>
-          <h2 className="mt-10 whitespace-pre-line break-keep font-display text-[40px] font-[400] leading-[1.08] tracking-[-0.03em] md:text-[56px]">
+          <h2 className="mt-10 whitespace-pre-line break-keep font-display text-[length:var(--fs-44)] font-[400] leading-[1.08] tracking-[-0.03em] md:text-[56px]">
             {lines.length > 0 ? lines.join('\n') : '읽을 것, 외울 것,\n풀 것이 한 곳에.'}
           </h2>
           {/* 참조 통판 왼쪽 아래 삽화 자리. 꽃밭은 랜딩 전용이라(tines-mapping §20) 서가의 물건 — 플랫폼 타일 — 을 세운다. */}
@@ -626,20 +626,20 @@ export function SolutionSlab({ facts }: { facts: HubPortal['facts'] }) {
             {PROPS.map((p, index) => (
               <article key={p.title}>
                 <Image src={`${ILLO}/${SLAB_TILES[index].illo}.webp`} alt="" width={1328} height={1328} sizes="56px" className="mb-4 hidden h-14 w-14 object-contain lg:block" />
-                <h3 className="break-keep font-serif text-[24px] font-[700] leading-[1.12] tracking-[-0.01em]">{p.title}</h3>
-                <p className="mt-4 break-keep font-body text-[15px] leading-[1.6]">{p.body}</p>
+                <h3 className="break-keep font-serif text-[length:var(--fs-24)] font-[700] leading-[1.12] tracking-[-0.01em]">{p.title}</h3>
+                <p className="mt-4 break-keep font-body text-[length:var(--fs-15)] leading-[1.6]">{p.body}</p>
               </article>
             ))}
           </div>
           <div className="mt-14 flex flex-col items-start gap-5 lg:pl-[50%]">
-            <p className="break-keep font-serif text-[19px] leading-[1.35]">
+            <p className="break-keep font-serif text-[length:var(--fs-20)] leading-[1.35]">
               <strong className="font-[700]">한 글</strong>에서 시작해 읽기 · 단어 · 복습 · 퀴즈로 이어집니다.
             </p>
             <PromoLink
               href="/library/books"
               slot="bento"
               index={40}
-              className={`inline-flex min-h-[44px] items-center rounded-full border border-[var(--on-ju)] px-5 font-display text-[14px] font-[700] tracking-[0.02em] text-[var(--on-ju)] transition-colors hover:bg-[color-mix(in_srgb,var(--on-ju)_14%,transparent)] ${FOCUS}`}
+              className={`inline-flex min-h-[44px] items-center rounded-full border border-[var(--on-ju)] px-5 font-display text-[length:var(--fs-15)] font-[700] tracking-[0.02em] text-[var(--on-ju)] transition-colors hover:bg-[color-mix(in_srgb,var(--on-ju)_14%,transparent)] ${FOCUS}`}
             >
               서가 둘러보기
             </PromoLink>
@@ -671,7 +671,7 @@ export function ReadingSection({ portal }: { portal: HubPortal }) {
         <div>
           <div className="flex items-baseline justify-between gap-4 border-b-2 border-[var(--t1)] pb-3">
             <h3 className={`${KICKER} text-[var(--t1)]`}>새로 올라온 글</h3>
-            {facts.articles !== null && <span className="font-mono text-[12px] font-[700] tabular-nums text-[var(--ju)]">전체 {fmt(facts.articles)}편</span>}
+            {facts.articles !== null && <span className="font-mono text-[length:var(--fs-13)] font-[700] tabular-nums text-[var(--ju)]">전체 {fmt(facts.articles)}편</span>}
           </div>
           <PortalArticles articles={articles} />
           <PromoLink href="/library/scripts" slot="reading" index={99} className={`${BTN.text} mt-4`}>
@@ -695,8 +695,8 @@ export function ReadingSection({ portal }: { portal: HubPortal }) {
               >
                 <Image src={`${ILLO}/${TRACK_SPOT[t.key] ?? 'spot-reading'}.webp`} alt="" width={1328} height={1328} sizes="56px" className="h-14 w-14 shrink-0 select-none object-contain" />
                 <span className="min-w-0">
-                  <span className="block break-keep font-serif text-[16px] font-[700] leading-snug text-[var(--t1)]">{t.title}</span>
-                  <span className="mt-1 line-clamp-2 block break-keep font-body text-[13px] leading-snug text-[var(--t1)]">{t.oneLine}</span>
+                  <span className="block break-keep font-serif text-[length:var(--fs-17)] font-[700] leading-snug text-[var(--t1)]">{t.title}</span>
+                  <span className="mt-1 line-clamp-2 block break-keep font-body text-[length:var(--fs-13)] leading-snug text-[var(--t1)]">{t.oneLine}</span>
                 </span>
               </PromoLink>
             </li>
@@ -728,7 +728,7 @@ export function UspCards() {
             index={50 + i}
             className={`group flex h-full min-h-[320px] flex-col rounded-[14px] bg-[var(--ju)] p-6 text-[var(--on-ju)] transition-[filter] duration-[var(--dur-quick)] hover:brightness-110 lg:min-h-[400px] ${FOCUS}`}
           >
-            <p className="break-keep font-serif text-[23px] leading-[1.22] md:text-[25px]">
+            <p className="break-keep font-serif text-[length:var(--fs-24)] leading-[1.22] md:text-[length:var(--fs-24)]">
               <strong className="font-[700]">{u.lead}</strong> {u.rest}
             </p>
             <Image
@@ -777,7 +777,7 @@ export function FinalCta({ primary }: { primary: { label: string; href: string }
       <div className="relative mx-auto flex min-h-[360px] max-w-[460px] items-center py-10 md:min-h-[560px]">
         <div className="w-full rounded-[14px] border border-[var(--bd)] bg-[var(--bg)] px-7 py-10 text-center">
           <p className={`${KICKER} text-[var(--ju)]`}>Start today</p>
-          <h2 className="mt-4 break-keep font-serif text-[32px] font-[400] leading-[1.12] text-[var(--t1)] md:text-[40px]">오늘 읽을 글부터.</h2>
+          <h2 className="mt-4 break-keep font-serif text-[length:var(--fs-32)] font-[400] leading-[1.12] text-[var(--t1)] md:text-[length:var(--fs-44)]">오늘 읽을 글부터.</h2>
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             <PromoLink href={primary.href} slot="hero" index={9} className={BTN.primary}>
               {primary.label}
