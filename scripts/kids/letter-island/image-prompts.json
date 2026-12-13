@@ -1,55 +1,57 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-13 (v2)",
   "tool": "ChatGPT image generation (user's ChatGPT session via Claude in Chrome), one conversation for all 11 sheets",
-  "style": "flat vector illustration, crisp dark outlines, solid fills, one subtle shading step, bright lively mobile game-app look for elementary school kids, no texture, no gradients, no text",
+  "style": "flat vector illustration matching the Play Pip art: NO black outlines (shapes defined by color only, darker shade of the same color if needed), flat solid fills, at most one soft flat shadow, no gradients, no glossy highlights, no texture, rounded friendly shapes, bright palette, big-head cartoon people with simple dot eyes, no text",
   "layout_prompt": "square 4x4 grid sprite sheet of 16 separate icons on a pure white background, wide white gaps, nothing crossing cell borders, no grid lines, no text or letters; order left to right, top to bottom = LETTER_ISLAND_ART_ORDER (apps/web/src/lib/play-content/letter-island.ts); sheet 11 fills 13 cells",
-  "word_prompts": "each word given with a short picturable description (e.g. fat = a very chubby round orange cat, bad = a rotten apple with a worm, end = checkered finish flag, ask = child raising hand with an empty speech bubble)",
+  "word_prompts": "each word given with a short picturable description (e.g. van = a small friendly minivan, bad = kid frowning with thumbs down, wife = smiling bride holding flowers, tell = kid whispering into a friend's ear)",
   "postprocess": "scripts/kids/letter-island/compose-word-sheet.py: edge flood-fill near-white (>232) to alpha, row gutters then per-row column gutters, bbox trim, fit 180px in 200px cells, 800x800 lossless webp",
   "review": "each sheet checked visually for word order and picture meaning before use (AI_REVIEWED by the producing session, not independent)",
   "outputs": {
     "words-01.webp": {
-      "source_png_sha256": "010759272876d77b82a41d71688c53468c04bb767cf5c6b633faaefde422fb5e",
-      "sha256": "c513aa8362cfc33c0c620df379ffed36911b1eeafecf1b78cfa6ecaf6c0e78cc"
+      "source_png_sha256": "45f7ef3cd66fb37ad763544dd190ff42a04326b0a5808a45c7f00061a43596c8",
+      "sha256": "8522ff8ecb488853546087c3521dfb464e078f8eccd78ab93e1f76e936c6195b"
     },
     "words-02.webp": {
-      "source_png_sha256": "04ebf7b1eee80472a14fc1cafd59b9d9dc205e3cf3d11bfe136cceb2fb11cc79",
-      "sha256": "90d79d846534f04160077afd6a2a88067e329ae91a7e216ae67478d9ec73a662"
+      "source_png_sha256": "6e9cdcd4b970f6c5a6c78397b7462d5195d4b6a1fa23a124c2ba3ba8d51eb18b",
+      "sha256": "ffdbbb2cd96369337a25ac9444bb35ff7a45bdd499fa3354c178d13d2377b423"
     },
     "words-03.webp": {
-      "source_png_sha256": "be5f9290ba25db8d0ef1b2c99b76c96d5a9a9dfefbc454a74e52d8a65f1d6939",
-      "sha256": "62ed1fa03bc5663e55b8666850a7fb801b422e014a4c7e981664c3b185f57e38"
+      "source_png_sha256": "569c52c50897826891f6e6905f29c97a7851cbad75f3dfe797fa8975563101b9",
+      "sha256": "c4261d8afa7e4d1e4d8c84d4603b2affbb46773aef1b779689c2cd50a7268db8"
     },
     "words-04.webp": {
-      "source_png_sha256": "a3ff2c091f1f005806af185ab4ec621ade2134aea26537be787367d9fe32113b",
-      "sha256": "017a9f22c367fcb0ccf8167ece7f53e220b3a4db35f02f7aa74bced97c50af62"
+      "source_png_sha256": "b2f4081e668619a435349b1058e1f775e48178d6d40e80b00d8dfc5720d970d1",
+      "sha256": "517ef60ddedbe41611702fd0c0c5b09fed25cf331aa049cfb52e54d7fd8173ad"
     },
     "words-05.webp": {
-      "source_png_sha256": "1934b9b70f33f9ab03d8bf1023da17470d2b1add9ec27c032c11f6b675287dfc",
-      "sha256": "043457e2396afa5ad302b2befe82b65eda7d0a440506238385e2d7d64d0ee45a"
+      "source_png_sha256": "bcad4f673a4eb73f544fdf90ac32856c85dcb5933be714bbb609ab3e9eb8c1c3",
+      "sha256": "3a705089a676be1b695ec57ff0062bd0cf729b6e959a7eb27c307cea1e5a799c"
     },
     "words-06.webp": {
-      "source_png_sha256": "789efdb45e54b2fc7011e7c10fe00a3e9694bf51256fb51bcd5a27d46800df6d",
-      "sha256": "21a74c5b0aacb530d7b538688f120a0f6bdcaea17d1f7580f8f6f51340aac680"
+      "source_png_sha256": "ee44b7cfc7856bc47238b67aa0119be1e02acd48a63523cadb38d53599846b99",
+      "sha256": "eae1046a8551cebe6d161c22e4f29c911052135b94d95dfc3f3ad3e98b15fa90"
     },
     "words-07.webp": {
-      "source_png_sha256": "0f65838ff59e16238b9d176a1f8e7b26f1bac93115849f898365a6a1c4f80b0c",
-      "sha256": "da5b9242c04d462b3100997fbcd082f65c05c6c92956d4953db02e1a878bc2b1"
+      "source_png_sha256": "2c4d7af5ccafec04c1503b382d9a724a35820e2bba4acaf70219517c92715013",
+      "sha256": "5bb3addb2f796aead3f51719e5344b37cf076152efc036a074612c9fba0e91d3"
     },
     "words-08.webp": {
-      "source_png_sha256": "6e0f2420c69a5f8ea6676f210f037305746d57d17a006d0d1828a5ce25b13c84",
-      "sha256": "610b36a8567585cd77a9a0d217b2dada3d17fb50b808206c082577e3237a6f2f"
+      "source_png_sha256": "d3deaea3c01506a20957f996f3fdd0b32a1e2d7f248e082295a4967d9fd5927b",
+      "sha256": "cbadaba1b8ba8503d8a1f0ba734bcfc89d9eaab84465277270e82e72a97da9a9"
     },
     "words-09.webp": {
-      "source_png_sha256": "ac3435d412353b05eaf0c2f8848b2e885f6801ebd244376a4120d5507e7497eb",
-      "sha256": "89d0da13a7600c328418bdc4b0f6728694d9af0ce00af3c4d3aaf9fc1481cadc"
+      "source_png_sha256": "28641d7031e393d6bdba55efef5cc59dda9ba384cd732ef6f0a03aca8350911c",
+      "sha256": "12bc1075ee80629588f2d6883c5f6092b5f35478d053e5666879ff8df4972c8f"
     },
     "words-10.webp": {
-      "source_png_sha256": "4b57f968fb33b6716b2a5fd494a39de36408266b557c5b7f04c3235425e1421e",
-      "sha256": "d390ac895983c2151a7c86e849767307a9a8d3027a3e00886134ba3cf5a8df60"
+      "source_png_sha256": "86e888eaaedb2fce4a8a163dc37c2f0e1cf6bb2f558e86436cf4c8a67255035b",
+      "sha256": "e9f0ffd0d6036b5f86a9f2c6bed388f1c8e2840d1f92e7d66c55a9899795bde2"
     },
     "words-11.webp": {
-      "source_png_sha256": "4aa234007fb3103ccf7c9969130f865d052b1912930dee4aa07a9440ff40517a",
-      "sha256": "a935cf8d1d953050ca665a8adf3144779d8ef2891bf15c3c81550e0eeadb6d63"
+      "source_png_sha256": "7ad625f68e5d96eab61fe16d29d5fa6004fcbf19f3fc969b0715703e5141ea11",
+      "sha256": "d52cdad06ecf2c1e03063707eb834f1104e66e90a785da6089d8d3d80e79985a"
     }
-  }
+  },
+  "supersedes": "v1 (crisp dark outlines) — replaced after the 2026-12-13 Codex independent review flagged character_style (outlines/gradients did not match the Pip art) and child_safety (fat -> replaced by van)",
+  "known_limits": "white parts touching the icon edge (soccer ball panels, sock stripes) become transparent in post-processing; they show the card colour behind"
 }

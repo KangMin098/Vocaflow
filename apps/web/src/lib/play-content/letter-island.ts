@@ -52,7 +52,7 @@ kitchen:부엌 chicken:닭 curtain:커튼 biscuit:비스킷 football:축구공 m
 ask:묻다 add:더하다 answer:대답 act:행동하다 inside:안쪽 internet:인터넷 invite:초대하다 image:모습
 end:끝 energy:힘 enter:들어가다 exercise:운동 hero:영웅 dance:춤 dress:원피스 dinner:저녁밥
 comic:만화 hobby:취미 model:모형 bottom:바닥 ugly:못생긴 understand:알다 jump:뛰다 join:함께하다
-year:해 young:어린 fix:고치다 quick:빠른 quiet:조용한 quiz:퀴즈 fan:선풍기 fat:통통한 bad:나쁜 mad:화난
+year:해 young:어린 fix:고치다 quick:빠른 quiet:조용한 quiz:퀴즈 fan:선풍기 van:승합차 bad:나쁜 mad:화난
 hit:치다 win:이기다 kiss:뽀뽀하다 fill:채우다 bill:지폐 top:꼭대기 job:일 cut:자르다 fun:재미 luck:행운
 wet:젖은 get:얻다 set:놓다 sell:팔다 tell:말하다`
   .split(/\s+/).filter(Boolean).map(pair => pair.split(':') as [string, string]))

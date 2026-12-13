@@ -185,10 +185,10 @@ describe('curriculum plan v2', () => {
   it('brings in middle-school words only after the elementary list is used up', () => {
     // 초등 목록 내용어 719개 < 섬 2~4 칸 800개 — 중학 낱말은 섬 4 둘째 레벨부터 빈칸을 채우고,
     // 그 뒤의 초등 낱말은 섬 4 주제 유닛(때·자리·학교…)과 사이트 워드 칸에만 남는다.
-    const firstList2 = CURRICULUM_UNITS.find(u => u.island > 1 && u.newWords.some(w => listOf.get(w) === 2))!
+    const firstList2 = CURRICULUM_UNITS.find(u => u.island > 1 && u.newWords.some(w => listOf.get(w) === 2 && w !== 'van'))!
     expect(firstList2.island).toBe(4)
     expect(firstList2.levelOrder).toBeGreaterThanOrEqual(17)
-    expect(CURRICULUM_UNITS.filter(u => u.island <= 3).flatMap(u => u.newWords).every(w => listOf.get(w) !== 2 || w === 'rice')).toBe(true)
+    expect(CURRICULUM_UNITS.filter(u => u.island <= 3).flatMap(u => u.newWords).every(w => listOf.get(w) !== 2 || w === 'rice' || w === 'van')).toBe(true)
     const list1After4 = CURRICULUM_UNITS.filter(u => u.island > 4).flatMap(u => u.newWords).filter(w => listOf.get(w) === 1)
     for (const w of list1After4) expect(CURRICULUM_UNITS.some(u => u.sightWords?.includes(w)), w).toBe(true)
   })
