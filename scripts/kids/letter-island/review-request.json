@@ -1,0 +1,39 @@
+{
+  "release": {
+    "id": "letter-island-release",
+    "revision": "1",
+    "manifest_sha256": "3e69e9e67e4aa74fefab1d503dbdb2434eda8a9f6ed44c3cf0f8a5f19f12906a"
+  },
+  "base": {
+    "id": "colors-race-01-release",
+    "revision": "1",
+    "manifest_sha256": "2d2784836db01431315231bb3e19c92b9f4bd60daa15a0bf7f284509976b25a2"
+  },
+  "added": {
+    "units": 30,
+    "courses": 150,
+    "quizzes": 30
+  },
+  "totals": {
+    "units": 61,
+    "courses": 305,
+    "quizzes": 61,
+    "words": 247
+  },
+  "reviewer_must_differ_from": "claude (producer session of letter-island.ts, art, audio)",
+  "checks": [
+    "word_picture",
+    "audio",
+    "unique_answers",
+    "child_safety",
+    "character_style"
+  ],
+  "inputs": [
+    "apps/web/src/lib/play-content/letter-island.ts",
+    "apps/web/public/kids/media/letter-island/words-*.webp",
+    "scripts/kids/letter-island/media.json",
+    "scripts/kids/letter-island/image-prompts.json",
+    "scripts/kids/letter-island/letter-island-release.bundle.json"
+  ],
+  "output": "scripts/kids/letter-island/review.json = { kind:'ai_review', model, manifest_sha256, checks:{5 booleans}, notes }"
+}
