@@ -63,11 +63,11 @@ export function HubStartCard({
         >
           <SettingsIcon size={13} strokeWidth={2} />
         </span>
-        <h2 className="font-display text-[14px] font-[700] text-[var(--t1)]">{title}</h2>
+        <h2 className="font-display text-[length:var(--fs-15)] font-[700] text-[var(--t1)]">{title}</h2>
         {description && (
           <>
-            <span className="font-body text-[12px] text-[var(--t2)]">·</span>
-            <p className="font-body text-[12px] text-[var(--t2)]">{description}</p>
+            <span className="font-body text-[length:var(--fs-13)] text-[var(--t2)]">·</span>
+            <p className="font-body text-[length:var(--fs-13)] text-[var(--t2)]">{description}</p>
           </>
         )}
       </header>
@@ -77,7 +77,7 @@ export function HubStartCard({
         <div className="mb-4">
           <label
             htmlFor={`vocab-${vocabulary.label}`}
-            className="mb-1.5 block font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]"
+            className="mb-1.5 block font-display text-[length:var(--fs-13)] font-[600] text-[var(--t2)]"
           >
             {vocabulary.label}
           </label>
@@ -85,7 +85,7 @@ export function HubStartCard({
             id={`vocab-${vocabulary.label}`}
             value={vocabulary.value}
             onChange={(e) => vocabulary.onChange(e.target.value)}
-            className="w-full rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 py-2 font-body text-[13px] text-[var(--t1)] focus:border-[var(--bdf)] focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--p)_20%,transparent)]"
+            className="w-full rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 py-2 font-body text-[length:var(--fs-15)] text-[var(--t1)] focus:border-[var(--bdf)] focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--p)_20%,transparent)]"
           >
             {vocabulary.options.map((o) => (
               <option key={o.value} value={o.value}>
@@ -101,7 +101,7 @@ export function HubStartCard({
       <div className="space-y-4">
         {choices.map((c) => (
           <fieldset key={c.label} className="flex flex-wrap items-center gap-3">
-            <legend className="contents font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]">
+            <legend className="contents font-display text-[length:var(--fs-13)] font-[600] text-[var(--t2)]">
               {c.label}
             </legend>
             <div className="flex flex-wrap items-center gap-1 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-1">
@@ -116,7 +116,7 @@ export function HubStartCard({
                     onClick={() => c.onChange(opt.value)}
                     // 44px 하한 — 실측 30px(`10장`·`20장`·`전체 50장`). 이 컴포넌트는
                     // Flashcard·SpellForge·ScriptQuiz 허브가 공유하므로 한 곳이 세 화면을 정한다.
-                    className={`inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] px-3 py-2 font-display text-[12px] font-[600] transition-all duration-[var(--dur-normal)] ${
+                    className={`inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] px-3 py-2 font-display text-[length:var(--fs-13)] font-[600] transition-all duration-[var(--dur-normal)] ${
                       active
                         ? 'bg-[var(--bg)] text-[var(--t1)] shadow-[var(--sh-xs)]'
                         : 'text-[var(--t2)] hover:text-[var(--t1)]'
@@ -137,9 +137,9 @@ export function HubStartCard({
       {/* CTA */}
       <div className="mt-6 flex flex-col items-start gap-2 border-t border-[var(--bd)] pt-5 sm:flex-row sm:items-center sm:justify-between">
         {cta.disabled && cta.disabledReason ? (
-          <p className="font-body text-[12px] italic text-[var(--t2)]">{cta.disabledReason}</p>
+          <p className="font-body text-[length:var(--fs-13)] italic text-[var(--t2)]">{cta.disabledReason}</p>
         ) : (
-          <p className="font-body text-[12px] text-[var(--t2)]">
+          <p className="font-body text-[length:var(--fs-13)] text-[var(--t2)]">
             준비됐어요. 시작 버튼을 눌러주세요.
           </p>
         )}
@@ -149,7 +149,7 @@ export function HubStartCard({
             type="button"
             disabled
             aria-disabled
-            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--r-md)] bg-[var(--bg3)] px-6 py-3 font-display text-[14px] font-[700] text-[var(--t2)] sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--r-md)] bg-[var(--bg3)] px-6 py-3 font-display text-[length:var(--fs-15)] font-[700] text-[var(--t2)] sm:w-auto"
           >
             <Play size={14} strokeWidth={2.5} aria-hidden />
             {cta.label}
@@ -157,7 +157,7 @@ export function HubStartCard({
         ) : (
           <a
             href={cta.href}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--r-md)] px-6 py-3 font-display text-[14px] font-[700] shadow-[var(--sh-sm)] transition-all duration-[var(--dur-normal)] hover:scale-[1.02] hover:shadow-[var(--sh-md)] active:scale-[0.97] sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-[var(--r-md)] px-6 py-3 font-display text-[length:var(--fs-15)] font-[700] shadow-[var(--sh-sm)] transition-all duration-[var(--dur-normal)] hover:scale-[1.02] hover:shadow-[var(--sh-md)] active:scale-[0.97] sm:w-auto"
             style={{ backgroundColor: accent, color: accentText }}
           >
             <Play size={14} strokeWidth={2.5} aria-hidden />

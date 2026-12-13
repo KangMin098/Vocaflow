@@ -38,6 +38,9 @@ export function ModuleBanner({ slot = 'main' }: { slot?: 'main' | 'library' }) {
   if (slot === 'library' && (pathname === '/library/stories' || pathname.startsWith('/library/stories/'))) return null
   const art = routeArt(pathname)!
   const stage = stageOf(pathname)
+  // 말할 단계가 없으면(연습 도구 허브처럼 사이드바 `owns` 로만 묶인 화면) 글자 없는 128px 장식 상자만 남아
+  // 그 화면의 시작 행동을 첫 화면 밖으로 민다 — DESIGN.md §0 첫 화면 행(P6, 2026-12-14 3인 채점 공통 1위 결함).
+  if (!stage) return null
   const desktopArt = getLearnerPalette(pathname) !== null ? editorialModuleArtwork(art.tile) : undefined
   return (
     <div data-module-banner className={`mx-auto w-full max-w-[var(--ios-content-wide-max)] ${slot === 'library' ? '' : 'px-4 pt-4 md:px-6 md:pt-5'}`}>

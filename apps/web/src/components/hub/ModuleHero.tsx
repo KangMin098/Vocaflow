@@ -96,17 +96,17 @@ export function ModuleHero({
               className="shrink-0 opacity-80"
             />
           )}
-          <span className="font-display text-[11px] font-[600] tracking-[0.04em] opacity-80">
+          <span className="font-display text-[length:var(--fs-13)] font-[600] opacity-80">
             {eyebrow}
           </span>
           <span className="opacity-30" aria-hidden>·</span>
-          <h1 className="font-editorial text-[15px] font-[700] leading-tight md:text-[16px]">
+          <h1 className="font-editorial text-[length:var(--fs-17)] font-[700] leading-tight md:text-[length:var(--fs-20)]">
             {title}
           </h1>
           {subText && (
             <>
               <span className="hidden opacity-30 sm:inline" aria-hidden>·</span>
-              <p className="hidden truncate font-body text-[12px] opacity-80 sm:block">
+              <p className="hidden truncate font-body text-[length:var(--fs-13)] text-[var(--t2)] sm:block">
                 {subText}
               </p>
             </>
@@ -118,7 +118,7 @@ export function ModuleHero({
 
       {/* 좁은 화면 — subText 줄바꿈 */}
       {subText && (
-        <p className="mt-1 truncate font-body text-[12px] opacity-80 sm:hidden">
+        <p className="mt-1 truncate font-body text-[length:var(--fs-13)] text-[var(--t2)] sm:hidden">
           {subText}
         </p>
       )}
@@ -128,7 +128,7 @@ export function ModuleHero({
       {/* Stats — 인라인 가로 pill row */}
       {stats && stats.length > 0 && (
         <ul
-          className="mt-2 flex flex-wrap gap-x-3 gap-y-1 border-t border-white/15 pt-2"
+          className="mt-2 flex flex-wrap gap-x-4 gap-y-1 border-t border-white/15 pt-2"
           aria-label="hub stats"
         >
           {stats.map((s, i) => (
@@ -146,7 +146,7 @@ export function ModuleHero({
                   Best·최고 콤보·게임 이 안 보였다). 값은 상속된 `text-*` 를 쓰므로 무사했고,
                   라벨만 죽어서 **숫자가 무엇의 숫자인지 알 수 없는** 상태가 됐다. */}
               <span
-                className={`text-[11px] font-[700] ${
+                className={`text-[length:var(--fs-13)] font-[700] ${
                   quiet
                     ? s.emphasis
                       ? 'text-[var(--t1)]'
@@ -160,12 +160,12 @@ export function ModuleHero({
               </span>
               <span
                 className={`${
-                  s.emphasis ? 'text-[15px] font-[800]' : 'text-[13px] font-[700]'
+                  s.emphasis ? 'text-[length:var(--fs-17)] font-[800]' : 'text-[length:var(--fs-15)] font-[700]'
                 }`}
               >
                 {s.value}
                 {s.unit && (
-                  <span className="ml-0.5 text-[10px] font-[600] opacity-70">
+                  <span className="ml-0.5 text-[length:var(--fs-13)] font-[600] opacity-70">
                     {s.unit}
                   </span>
                 )}

@@ -53,6 +53,10 @@ export function LadderRibbon({ data }: LadderRibbonProps) {
           aria-label={`${model.label} — 지도 열기`}
           className={`group flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-[var(--r-md)] px-1.5 transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] ${FOCUS}`}
         >
+          {/* 칸만 있으면 무엇의 칸인지 읽히지 않았다(2026-12-14 3인 채점 공통) — 이름을 먼저 말한다. */}
+          <span aria-hidden className="shrink-0 break-keep font-display text-[length:var(--fs-13)] font-[700] text-[var(--t2)]">
+            어휘 단계
+          </span>
           <span aria-hidden className="flex shrink-0 items-end gap-[3px]">
             {model.cells.map((c) => (
               <span
@@ -80,7 +84,7 @@ export function LadderRibbon({ data }: LadderRibbonProps) {
             ))}
           </span>
           {model.line && (
-            <span className="min-w-0 truncate break-keep font-display text-[14px] font-[600] text-[var(--ju)]">
+            <span className="min-w-0 truncate break-keep font-display text-[length:var(--fs-15)] font-[600] text-[var(--ju)]">
               {model.line}
             </span>
           )}
@@ -89,7 +93,7 @@ export function LadderRibbon({ data }: LadderRibbonProps) {
         {model.needsDiagnosis && (
           <Link
             href="/diagnostic"
-            className={`inline-flex min-h-11 shrink-0 items-center gap-1 break-keep rounded-full px-2 font-display text-[14px] font-[700] text-[var(--p)] underline-offset-4 hover:underline ${FOCUS}`}
+            className={`inline-flex min-h-11 shrink-0 items-center gap-1 break-keep rounded-full px-2 font-display text-[length:var(--fs-15)] font-[700] text-[var(--p)] underline-offset-4 hover:underline ${FOCUS}`}
           >
             내 위치 찾기
             <span aria-hidden>→</span>

@@ -63,6 +63,18 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
         // PRACTICE 그룹은 조용한 변형 — 형제 4화면이 서로 다른 고채도 면으로 소리치던 것을 멈춘다
         quiet
         icon={Layers}
+        // 첫 화면에서 바로 시작한다(DESIGN.md §0 첫 화면 행) — 아래 「세션 길이」 카드와 같은 href·같은 길이를 쓴다.
+        primaryAction={
+          empty ? undefined : (
+            <Link
+              href={href}
+              className="inline-flex min-h-11 items-center rounded-[var(--r-md)] px-5 font-display text-[length:var(--fs-15)] font-[700] text-white shadow-[var(--sh-sm)] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+              style={{ background: FLASHCARD_INK }}
+            >
+              {sessionSize}장 시작하기
+            </Link>
+          )
+        }
         stats={[
           // 라벨을 영어로 바꾸면 단위도 같이 가야 한다 — 'This Session 12장' 은 어느 쪽도 아니다.
           { label: 'This Session', value: sessionSize, unit: 'cards', emphasis: true },

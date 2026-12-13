@@ -81,11 +81,11 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
         >
           <Gwonjeom size={13} strokeWidth={2} />
         </span>
-        <h2 className="font-display text-[14px] font-[700] text-[var(--t1)]">오늘의 큐</h2>
-        <span className="font-body text-[12px] text-[var(--t2)]">·</span>
-        <p className="font-body text-[12px] text-[var(--t2)]">기억 상태별 추천</p>
+        <h2 className="font-display text-[length:var(--fs-15)] font-[700] text-[var(--t1)]">오늘의 큐</h2>
+        <span className="font-body text-[length:var(--fs-13)] text-[var(--t2)]">·</span>
+        <p className="font-body text-[length:var(--fs-13)] text-[var(--t2)]">기억 상태별 추천</p>
         <span
-          className="ml-auto font-mono text-[11px] tabular-nums text-[var(--t2)]"
+          className="ml-auto font-mono text-[length:var(--fs-13)] tabular-nums text-[var(--t2)]"
         >
           {totalLabel ?? `${total}개`}
         </span>
@@ -140,18 +140,18 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
                   style={{ backgroundColor: meta.color }}
                   aria-hidden
                 />
-                <p className="font-display text-[11px] font-[600] tracking-[0.04em]" style={{ color: dim ? 'var(--t2)' : meta.ink }}>
+                <p className="font-display text-[length:var(--fs-13)] font-[600]" style={{ color: dim ? 'var(--t2)' : meta.ink }}>
                   {meta.label}
                 </p>
               </div>
-              <p className="mt-1.5 font-display text-[22px] font-[800] tabular-nums leading-none text-[var(--t1)]">
+              <p className="mt-1.5 font-display text-[length:var(--fs-24)] font-[800] tabular-nums leading-none text-[var(--t1)]">
                 {count}
               </p>
-              <p className="mt-1 font-body text-[11px] leading-tight text-[var(--t2)]">
+              <p className="mt-1 font-body text-[length:var(--fs-13)] leading-tight text-[var(--t2)]">
                 {meta.description}
               </p>
               {b?.preview && b.preview.length > 0 && (
-                <p className="mt-2 truncate font-english text-[10.5px] text-[var(--t2)]">
+                <p className="mt-2 truncate font-english text-[length:var(--fs-13)] text-[var(--t2)]">
                   {b.preview.slice(0, 3).join(' · ')}
                 </p>
               )}
@@ -162,7 +162,7 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
 
       {/* 빈 상태 (전체 큐 0) */}
       {visibleBuckets.length === 0 && (
-        <p className="mt-3 text-center font-body text-[12px] italic text-[var(--t2)]">
+        <p className="mt-3 text-center font-body text-[length:var(--fs-13)] italic text-[var(--t2)]">
           오늘 만날 단어가 없어요. 단어장을 추가하거나 새 라운드를 시작해보세요.
         </p>
       )}
