@@ -33,35 +33,278 @@
   background: linear-gradient(90deg, transparent 15%, rgba(255, 248, 220, .55) 50%, transparent 85%);
 }
 
+/* ── Book shell (reader + preview): thin leather board, stacked paper edges, stitched gutter. ── */
+.regular, .fullscreen {
+  --book-leather: #2b3a7a;
+  --book-leather-deep: #1b2552;
+  --book-radius: 4px;
+  --book-paper-edge: color-mix(in srgb, var(--reading-bg) 55%, #e6dcc6);
+  --book-paper-edge-shade: color-mix(in srgb, var(--reading-bg) 40%, #b9ad94);
+  /* Vertical room the board needs outside the measured page block. */
+  --book-chrome: 16px;
+}
+.regular { padding-block: 8px; }
 .spread { position: relative; perspective: 1800px; isolation: isolate; }
-.leafHost { position: absolute; inset: 0; pointer-events: none; z-index: 5; perspective: 1800px; }
+.regular > .spread, .fullscreen > .spread {
+  overflow: visible;
+  border-radius: var(--book-radius);
+  border-color: transparent;
+  box-shadow:
+    -2px 0 0 -1px var(--book-paper-edge), 2px 0 0 -1px var(--book-paper-edge),
+    -3px 0 0 -1px var(--book-paper-edge-shade), 3px 0 0 -1px var(--book-paper-edge-shade),
+    -4px 0 0 -2px var(--book-paper-edge), 4px 0 0 -2px var(--book-paper-edge),
+    0 0 0 6px var(--book-leather),
+    0 0 0 7px var(--book-leather-deep),
+    0 10px 24px rgb(20 16 12 / 22%);
+}
+.regular > .spread > .figure, .fullscreen > .spread > .figure { border-radius: var(--book-radius) var(--book-radius) 0 0; }
+@media (min-width: 1024px) {
+  .regular > .spread > .figure, .fullscreen > .spread > .figure { border-radius: var(--book-radius) 0 0 var(--book-radius); }
+  .regular > .spread:not(.textOnly)::after, .fullscreen > .spread:not(.textOnly)::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 8%;
+    transform: translateX(-50%);
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgb(40 28 16 / 5%) 30%, rgb(40 28 16 / 18%) 49%, rgb(40 28 16 / 18%) 51%, rgb(40 28 16 / 5%) 70%, transparent);
+  }
+  .regular > .spread:not(.textOnly)::before, .fullscreen > .spread:not(.textOnly)::before {
+    content: '';
+    position: absolute;
+    inset-block: 6%;
+    left: calc(50% - 1px);
+    width: 2px;
+    z-index: 4;
+    pointer-events: none;
+    opacity: .55;
+    background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 70%) 0 10px, transparent 10px 22px);
+  }
+}
+
+/* ── Preview only: the book lies on a cutting mat; leaf shade falls on the mat, never on the page. ── */
+.desk {
+  --book-chrome: 40px;
+  position: relative;
+  isolation: isolate;
+  padding-block: 20px;
+  border-radius: var(--r-lg);
+  background-color: #2f6a4c;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 15%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 15%) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px),
+    radial-gradient(120% 90% at 50% 40%, rgb(120 200 150 / 18%), rgb(0 30 12 / 26%) 80%),
+    var(--book-skin-mat, none);
+  background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px, 100% 100%, 420px 420px;
+  background-position: 30px 30px, 30px 30px, 30px 30px, 30px 30px, center, 0 0;
+}
+.desk > .spread { z-index: 1; }
+.desk > .spread { box-shadow:
+    -2px 0 0 -1px var(--book-paper-edge), 2px 0 0 -1px var(--book-paper-edge),
+    -3px 0 0 -1px var(--book-paper-edge-shade), 3px 0 0 -1px var(--book-paper-edge-shade),
+    -4px 0 0 -2px var(--book-paper-edge), 4px 0 0 -2px var(--book-paper-edge),
+    0 0 0 6px var(--book-leather),
+    0 0 0 7px var(--book-leather-deep),
+    0 18px 34px 4px rgb(8 28 16 / 42%),
+    0 4px 10px rgb(0 0 0 / 25%); }
+.dappleFrame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  /* Blend from the frame: a blended child of an isolated frame would paint its white, not multiply. */
+  mix-blend-mode: multiply;
+  opacity: .4;
+}
+.dapple {
+  position: absolute;
+  inset: -3%;
+  background: var(--book-skin-shade, none) center / cover no-repeat;
+  transform-origin: 60% 10%;
+  animation: dapple-sway 16s ease-in-out infinite alternate;
+}
+@keyframes dapple-sway {
+  from { transform: translate3d(-.8%, -.6%, 0) rotate(-.6deg); }
+  to { transform: translate3d(.8%, .6%, 0) rotate(.6deg); }
+}
+
+/* ── Page turn: the sheet lifts, curls through its strips and lands. ── */
+.leafHost { position: absolute; inset: 0; pointer-events: none; z-index: 5; perspective: 1700px; perspective-origin: 50% 45%; }
+.underlay { position: absolute; overflow: hidden; background: var(--reading-bg); }
 .leaf {
   position: absolute;
   transform-style: preserve-3d;
   transform-origin: left center;
-  animation: turn-next var(--paper-turn-duration) cubic-bezier(.35,.05,.25,1) both;
+  animation: turn-next var(--paper-turn-duration) cubic-bezier(.42,.02,.22,1) both;
 }
 .leaf[data-direction='previous'] { transform-origin: right center; animation-name: turn-previous; }
+.strip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+}
+.leaf[data-direction='previous'] .strip { transform-origin: right center; }
+.bend { --bend: 7deg; animation: leaf-bend var(--paper-turn-duration) cubic-bezier(.42,.02,.22,1) both; }
+.leaf[data-direction='previous'] .bend { --bend: -7deg; }
 .leafFront, .leafBack {
-  position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden;
-  background: var(--reading-bg); box-shadow: 0 4px 24px rgb(36 27 21 / 22%);
+  position: absolute; inset: 0 -.5px; overflow: hidden; backface-visibility: hidden;
+  background: var(--reading-bg);
 }
 .leafFront::after, .leafBack::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgb(36 27 21 / 15%), transparent 20%, transparent 75%, rgb(36 27 21 / 9%));
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: rgb(28 20 12);
+  animation: shade-front var(--paper-turn-duration) linear both;
 }
+.leafBack::after { animation-name: shade-back; }
 .leafBack { transform: rotateY(180deg); }
-@keyframes turn-next { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
-@keyframes turn-previous { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+@keyframes turn-next {
+  0% { transform: rotateY(0deg) translateZ(0); }
+  50% { transform: rotateY(-92deg) translateZ(2px); }
+  100% { transform: rotateY(-180deg) translateZ(0); }
+}
+@keyframes turn-previous {
+  0% { transform: rotateY(0deg) translateZ(0); }
+  50% { transform: rotateY(92deg) translateZ(2px); }
+  100% { transform: rotateY(180deg) translateZ(0); }
+}
+/* The free edge trails while the sheet rises, then overtakes it as it falls flat. */
+@keyframes leaf-bend {
+  0% { transform: rotateY(0deg); }
+  32% { transform: rotateY(var(--bend)); }
+  70% { transform: rotateY(calc(var(--bend) * -.45)); }
+  100% { transform: rotateY(0deg); }
+}
+@keyframes shade-front {
+  0% { opacity: 0; }
+  50% { opacity: calc(.08 + var(--k, 1) * .26); }
+  100% { opacity: .3; }
+}
+@keyframes shade-back {
+  0% { opacity: .3; }
+  50% { opacity: calc(.32 - var(--k, 1) * .22); }
+  100% { opacity: 0; }
+}
+.cast { position: absolute; pointer-events: none; animation: cast-under var(--paper-turn-duration) ease-out both; }
+.castFromLeft { background: linear-gradient(90deg, rgb(20 14 8 / 55%), rgb(20 14 8 / 18%) 35%, transparent 75%); }
+.castFromRight { background: linear-gradient(270deg, rgb(20 14 8 / 55%), rgb(20 14 8 / 18%) 35%, transparent 75%); }
+.castLand { animation-name: cast-land; }
+@keyframes cast-under { 0% { opacity: .1; } 25% { opacity: .55; } 100% { opacity: 0; } }
+@keyframes cast-land { 0%, 45% { opacity: 0; } 85% { opacity: .45; } 100% { opacity: 0; } }
+
+/* ── Arrival: closed leather cover, book glides to centre while the cover swings open. ── */
+.cover {
+  position: absolute;
+  z-index: 2;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  animation: cover-open var(--cover-open) cubic-bezier(.5,.02,.2,1) both;
+}
+.coverFront, .coverInside {
+  position: absolute;
+  inset: -6px -6px -6px 0;
+  backface-visibility: hidden;
+  border-radius: 0 8px 8px 0;
+  overflow: hidden;
+}
+.coverFront {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12% 14%;
+  text-align: center;
+  color: rgb(233 224 200);
+  background-color: var(--book-leather);
+  background-image:
+    linear-gradient(90deg, rgb(0 0 0 / 32%) 0 4%, rgb(255 255 255 / 8%) 4.6%, transparent 6%),
+    var(--book-skin-leather, none);
+  background-size: 100% 100%, 320px 320px;
+  background-blend-mode: normal, normal;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%), inset 0 -30px 60px rgb(0 0 0 / 22%), 0 22px 40px 6px rgb(8 28 16 / 45%);
+}
+.coverTitle {
+  margin: 0;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(22px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .01em;
+  text-wrap: balance;
+  word-break: keep-all;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 18%), 0 -1px 0 rgb(0 0 0 / 45%);
+}
+.coverAuthor {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+.coverBand {
+  position: absolute;
+  inset-block: 0;
+  right: 9%;
+  width: 7px;
+  background: linear-gradient(90deg, rgb(10 14 32), rgb(40 48 84) 45%, rgb(10 14 32));
+  box-shadow: 2px 0 4px rgb(0 0 0 / 35%);
+}
+.coverInside {
+  inset: -6px 0 -6px -6px;
+  border-radius: 8px 0 0 8px;
+  transform: rotateY(180deg);
+  padding: 6px 0 6px 6px;
+  background: var(--book-leather);
+}
+.coverInside > * { border-radius: var(--book-radius) 0 0 var(--book-radius); background: var(--bg2); }
+@keyframes cover-open {
+  0%, 18% { transform: rotateY(0deg); }
+  60% { transform: rotateY(-96deg) translateZ(6px); }
+  100% { transform: rotateY(-180deg); }
+}
+.spread[data-intro] {
+  box-shadow: none;
+  background: transparent;
+  border-color: transparent;
+  animation: book-glide var(--cover-open) cubic-bezier(.5,.02,.2,1) both;
+}
+.spread[data-intro]::before, .spread[data-intro]::after { opacity: 0; }
+.spread[data-intro] > .figure { visibility: hidden; }
+.spread[data-intro] > :global([data-reader-text-scroll]) {
+  background: var(--reading-bg);
+  border-radius: 0 var(--book-radius) var(--book-radius) 0;
+  box-shadow: 0 0 0 6px var(--book-leather), 0 18px 34px 4px rgb(8 28 16 / 42%);
+}
+@keyframes book-glide {
+  0%, 18% { transform: translateX(-25%); }
+  100% { transform: translateX(0); }
+}
+
+/* ── Reduced motion: a soft cross-fade instead of travel. ── */
 @keyframes paper-fade { from { opacity: .8; } to { opacity: 0; } }
 .leaf[data-reduced='true'] { animation: paper-fade var(--dur-fast) linear both !important; transform: none; }
 .leaf[data-reduced='true'] .leafBack { display: none; }
+.leaf[data-reduced='true'] .strip { animation: none; transform: none; }
+.leaf[data-reduced='true'] .leafFront::after { animation: none; opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .leaf { animation: paper-fade var(--dur-fast) linear both !important; transform: none; }
   .leafBack { display: none; }
+  .strip, .bend { animation: none !important; transform: none !important; }
+  .leafFront::after, .cast { display: none; }
+  .dapple { animation: none; }
 }
 :global(html[data-reduced-motion='on']) .leaf { animation: paper-fade var(--dur-fast) linear both !important; transform: none; }
 :global(html[data-reduced-motion='on']) .leafBack { display: none; }
+:global(html[data-reduced-motion='on']) .strip, :global(html[data-reduced-motion='on']) .bend { animation: none !important; transform: none !important; }
+:global(html[data-reduced-motion='on']) .dapple { animation: none; }
 
 .fullscreen {
   width: 100%;
@@ -78,7 +321,7 @@
     max-height: clamp(240px, var(--spread-available-height, calc(100dvh - 180px)), 900px);
   }
   :global([data-public-book-preview]) .regular > .spread {
-    height: clamp(360px, var(--spread-available-height, 60dvh), 760px);
+    height: clamp(360px, calc(var(--spread-available-height, 60dvh) - var(--book-chrome)), 760px);
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, .9fr) minmax(0, 1fr);
   }
@@ -89,7 +332,7 @@
 /* Fit the book to the complete painting, so letterboxing stays outside its frame. */
 @media (min-width: 1024px) {
   .regular > .spread {
-    --spread-height: clamp(320px, var(--spread-available-height, calc(100dvh - 220px)), 900px);
+    --spread-height: clamp(320px, calc(var(--spread-available-height, calc(100dvh - 220px)) - var(--book-chrome)), 900px);
     --painting-width: calc((var(--spread-height) - 2px) * 2 / 3);
     width: min(100%, calc(var(--painting-width) * 2));
     height: var(--spread-height);

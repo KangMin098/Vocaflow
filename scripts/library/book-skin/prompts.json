@@ -1,0 +1,26 @@
+{
+  "$comment": "Book-skin surfaces for IllustratedBookSpread, generated in the ChatGPT web UI on 2026-12-13 and composed with compose-book-skin.py. Decorative only: no characters, logos or text.",
+  "assets": [
+    {
+      "kind": "leather",
+      "output": "apps/web/public/library/book-skin/leather.webp",
+      "prompt": "웹 텍스처용 정사각형 1024x1024. 깊은 남색(인디고, #2d3f8a 근처) 소가죽 하드커버 표지 표면을 정면에서 평평하게 찍은 클로즈업. 잔잔한 페블 가죽 결, 고르고 부드러운 확산광, 그림자·주름·로고·글자·가장자리·박음질 없음. 심리스 타일, 사실적, 고해상도.",
+      "source_sha256": "3c8c3c4096d7d2d25fae2603757e31e52c75b0fc0f316533f1e4cd7f98e649f3",
+      "output_sha256": "a9034af3f46cf9f9e10014eef19a597b18a10a70fc2099172cab116790721370"
+    },
+    {
+      "kind": "leaf-shade",
+      "output": "apps/web/public/library/book-skin/leaf-shade.webp",
+      "prompt": "가로 1536x1024. 순백색 바탕 위에 창가 나뭇잎과 가지가 드리운 그림자만 있는 이미지. 몬스테라·무화과류의 큰 잎 그림자가 네 모서리와 가장자리 쪽에 몰려 있고 중앙은 밝게 비어 있음. 부드럽게 흐릿한 가장자리, 녹회색~회색 톤. 글자·테두리 없음. 사실적인 자연광 그림자 오버레이용.",
+      "source_sha256": "c8569b22ccdb9bbf3731480cff27c3c3c890f706507bf3f4862a7729f8750442",
+      "output_sha256": "5414ee4302b8a6b340db0ae7d08755c92f9a8d4dd1a466c31f28fdda04a992c5"
+    },
+    {
+      "kind": "desk-mat",
+      "output": "apps/web/public/library/book-skin/desk-mat.webp",
+      "prompt": "책상 위에 놓인 초록색 고무 커팅매트의 빈 표면을 바로 위에서 내려다 본 클로즈업, 화면 전체가 매트 표면. 중간 초록색, 미세한 고무 입자감과 아주 엷은 칼자국 몇 개, 고른 확산광. 격자선·눈금·숫자·글자·물건·그림자 없음. 정사각형.",
+      "source_sha256": "0d474c465e17051a8cc5820679ea05861ee3679bbb7fdb5013b3fdaa60000520",
+      "output_sha256": "d1937c2dbec61e8d983974209b30b1a2ce8c933057c71242394a3a50b7ce6555"
+    }
+  ]
+}
