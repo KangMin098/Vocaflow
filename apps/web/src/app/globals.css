@@ -23,12 +23,17 @@
 
 /* The illustrated reader owns its book tools; keep the global way out compact. */
 body:has([data-illustrated-book]) [data-app-nav-row] {
-  height: 48px;
+  height: 44px;
   max-width: 1200px;
   padding-inline: 16px;
 }
-body:has([data-illustrated-book]) [data-compass-ribbon] {
+/* The book gets the height: the level ladder and compass stay on every other screen. */
+body:has([data-illustrated-book]) [data-compass-ribbon],
+body:has([data-illustrated-book]) [data-ladder-ribbon] {
   display: none;
+}
+body:has([data-illustrated-book]) [data-reader-book-header] > div {
+  height: 44px;
 }
 
 /* ══════════════════════════════════════════════════════════════

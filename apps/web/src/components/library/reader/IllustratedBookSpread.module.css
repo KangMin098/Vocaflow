@@ -43,7 +43,7 @@
   /* Vertical room the board needs outside the measured page block. */
   --book-chrome: 16px;
 }
-.regular { padding-block: 8px; }
+.regular { padding-block: 10px 8px; }
 .spread { position: relative; perspective: 1800px; isolation: isolate; }
 .regular > .spread, .fullscreen > .spread {
   overflow: visible;
