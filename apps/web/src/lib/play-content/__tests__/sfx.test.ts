@@ -108,3 +108,44 @@ describe('sfxTone — 원하는 높이 한 음(집 피아노 건반)', () => {
     expect(() => fresh.sfxTone(440)).not.toThrow()
   })
 })
+
+describe('학습 효과 소리 규칙', () => {
+  it('연속 정답은 5음 사다리로 한 칸씩 오르고 다시 해 보기에서 처음으로 돌아간다', async () => {
+    const { shapeSfx, createSfxState } = await import('../sfx')
+    const st = createSfxState()
+    const top = (t: number) => shapeSfx('correct', SFX.correct, t, st)![0]!.f
+    const a = top(0), b = top(1), c = top(2)
+    expect(b).toBeGreaterThan(a); expect(c).toBeGreaterThan(b)
+    for (let i = 3; i < 9; i++) top(i)
+    expect(top(10) / a).toBeCloseTo(5 / 3, 5)
+    shapeSfx('retry', SFX.retry, 11, st)
+    expect(top(12)).toBeCloseTo(a, 5)
+  })
+
+  it('60ms 안 같은 소리는 한 번만, 1초 4개 넘으면 장식음은 빠지되 판정음은 남는다', async () => {
+    const { shapeSfx, createSfxState } = await import('../sfx')
+    const st = createSfxState()
+    expect(shapeSfx('tap', SFX.tap, 0, st)).not.toBeNull()
+    expect(shapeSfx('tap', SFX.tap, 0.03, st)).toBeNull()
+    shapeSfx('flip', SFX.flip, 0.1, st); shapeSfx('open', SFX.open, 0.2, st); shapeSfx('page', SFX.page, 0.3, st)
+    expect(shapeSfx('star', SFX.star, 0.4, st)).toBeNull()
+    expect(shapeSfx('correct', SFX.correct, 0.5, st)).not.toBeNull()
+  })
+
+  it('같은 소리를 반복하면 ±30센트로 돌아가며 바뀐다', async () => {
+    const { shapeSfx, createSfxState } = await import('../sfx')
+    const st = createSfxState()
+    const d = [0, 1, 2].map(t => shapeSfx('tap', SFX.tap, t, st)![0]!.detune)
+    expect(new Set(d).size).toBe(3)
+  })
+
+  it('다시 해 보기 소리는 내려가는 슬라이드·버저 없이 짧고 낮다', () => {
+    for (const n of SFX.retry) { expect(n.slide).toBeUndefined(); expect(n.wave === 'square' || n.wave === 'sawtooth').toBe(false) }
+  })
+
+  it('음량: 작게는 절반, 말소리 중에는 낮추고, 끄기는 0', async () => {
+    const { sfxGain } = await import('../sfx')
+    expect(sfxGain('on', false)).toBe(1); expect(sfxGain('soft', false)).toBe(0.5)
+    expect(sfxGain('on', true)).toBeLessThan(0.5); expect(sfxGain('off', false)).toBe(0)
+  })
+})

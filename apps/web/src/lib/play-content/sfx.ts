@@ -33,7 +33,8 @@ function shimmer(root: number, at: number, d: number, g = 0.025): Note[] {
 export const SFX: Record<SfxName, Note[]> = {
   tap: [{ f: 880, at: 0, d: 0.05, wave: 'triangle', g: 0.05 }],
   correct: [{ f: 784, at: 0, d: 0.1 }, { f: 1047, at: 0.09, d: 0.12 }, { f: 1319, at: 0.19, d: 0.2 }],
-  retry: [{ f: 392, at: 0, d: 0.12, wave: 'triangle', g: 0.06, slide: 330 }],
+  // 다시 해 보기: 벌주는 버저 대신 낮고 부드러운 나무 두 번 두드림(같은 음 반복 = 「한 번 더」), 하강·불협 없음
+  retry: [{ f: 392, at: 0, d: 0.07, wave: 'triangle', g: 0.05, env: { a: 0.003, dcy: 0.03, s: 0.3 } }, { f: 392, at: 0.11, d: 0.09, wave: 'triangle', g: 0.04, env: { a: 0.003, dcy: 0.04, s: 0.3 } }, { f: 900, at: 0, d: 0.03, noise: true, g: 0.02 }],
   hint: [{ f: 1568, at: 0, d: 0.08, g: 0.05 }, { f: 1319, at: 0.07, d: 0.08, g: 0.05 }, { f: 1568, at: 0.14, d: 0.1, g: 0.05 }],
   combo: [{ f: 659, at: 0, d: 0.08 }, { f: 880, at: 0.07, d: 0.08 }, { f: 1319, at: 0.14, d: 0.14 }],
   'combo-hot': [{ f: 784, at: 0, d: 0.07 }, { f: 1047, at: 0.06, d: 0.07 }, { f: 1319, at: 0.12, d: 0.07 }, { f: 1568, at: 0.18, d: 0.2 }],
@@ -88,13 +89,75 @@ export const SFX: Record<SfxName, Note[]> = {
   coin: [{ f: 1976, at: 0, d: 0.07, g: 0.05 }, { f: 2637, at: 0.06, d: 0.18, g: 0.05 }, { f: 7000, at: 0, d: 0.06, noise: true, g: 0.02 }, { f: 2637, at: 0.2, d: 0.14, g: 0.03 }, ...shimmer(1976, 0.12, 0.2, 0.02)],
 }
 
+/** 보호자 음량 단계: 켜기 · 작게(절반) · 끄기 */
+export type SfxLevel = 'on' | 'soft' | 'off'
+
+export function sfxLevel(): SfxLevel {
+  try { const v = localStorage.getItem(PLAY_SFX_KEY); return v === 'off' || v === 'soft' ? v : 'on' } catch { return 'on' }
+}
+
+export function setSfxLevel(level: SfxLevel): boolean {
+  try { localStorage.setItem(PLAY_SFX_KEY, level); return true } catch { return false }
+}
+
 export function sfxEnabled(): boolean {
-  try { return localStorage.getItem(PLAY_SFX_KEY) !== 'off' } catch { return true }
+  return sfxLevel() !== 'off'
 }
 
 export function setSfxEnabled(on: boolean): boolean {
-  try { localStorage.setItem(PLAY_SFX_KEY, on ? 'on' : 'off'); return true } catch { return false }
+  return setSfxLevel(on ? 'on' : 'off')
 }
+
+/**
+ * 학습 효과를 위한 소리 규칙(PLAY_SOUND_DESIGN §2-1) — 순수 함수로 두어 시험한다.
+ *
+ * ① 연속 정답 사다리: 틀리지 않고 맞힐 때마다 정답음이 C장조 5음 한 칸씩 올라간다(최대 4칸).
+ *    아이는 화면을 보지 않아도 「잘 이어 가고 있다」를 귀로 안다. 다시 해 보기·새 시작이면 처음으로.
+ * ② 익숙해짐 방지: 같은 소리를 연달아 낼 때 ±30센트를 돌려 가며 살짝 바꾼다(무작위가 아닌 순환).
+ * ③ 소리 홍수 방지: 같은 소리 60ms 안 중복은 한 번만, 1초에 4개를 넘기지 않는다 — 단 판정음(정답·다시)은 늘 낸다.
+ */
+const LADDER = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3] as const // 도·레·미·솔·라
+const FEEDBACK: ReadonlySet<SfxName> = new Set(['correct', 'retry'])
+const RESET: ReadonlySet<SfxName> = new Set(['retry', 'start', 'again', 'finish'])
+const JITTER = [0, 30, -30] as const
+
+export type SfxShapeState = { streak: number; last: Partial<Record<SfxName, number>>; turns: Partial<Record<SfxName, number>>; recent: number[] }
+export function createSfxState(): SfxShapeState { return { streak: 0, last: {}, turns: {}, recent: [] } }
+
+/** 이번 소리를 낼지·어떤 음으로 낼지 정한다. 시각 t(초)는 소리 장치 시계로 주입한다. 내지 않으면 null. */
+export function shapeSfx(name: SfxName, notes: readonly Note[], t: number, state: SfxShapeState): Note[] | null {
+  const prev = state.last[name]
+  if (prev !== undefined && t - prev < 0.06) return null
+  state.recent = state.recent.filter(at => t - at < 1)
+  if (!FEEDBACK.has(name) && state.recent.length >= 4) return null
+  state.last[name] = t
+  state.recent.push(t)
+  const turn = state.turns[name] ?? 0
+  state.turns[name] = turn + 1
+  const cents = JITTER[turn % JITTER.length]!
+  let ratio = 1
+  if (name === 'correct') { ratio = LADDER[Math.min(state.streak, LADDER.length - 1)]!; state.streak += 1 }
+  else if (RESET.has(name)) state.streak = 0
+  return notes.map(n => n.noise ? n : { ...n, f: n.f * ratio, slide: n.slide ? n.slide * ratio : undefined, detune: (n.detune ?? 0) + cents })
+}
+
+/** 낱말 소리·안내 음성이 나오는 동안 효과음을 낮춘다(영어 소리를 가리지 않는다) */
+function speechPlaying(): boolean {
+  try {
+    if (typeof window !== 'undefined' && window.speechSynthesis?.speaking) return true
+    if (typeof document === 'undefined') return false
+    for (const el of Array.from(document.querySelectorAll('audio'))) if (!el.paused && !el.ended && !el.muted) return true
+  } catch { /* 판정 실패면 낮추지 않는다 */ }
+  return false
+}
+
+/** 최종 음량: 보호자 단계(작게 = 절반) × 말소리 중 낮추기(약 −9dB) */
+export function sfxGain(level: SfxLevel, speaking: boolean): number {
+  if (level === 'off') return 0
+  return (level === 'soft' ? 0.5 : 1) * (speaking ? 0.35 : 1)
+}
+
+const shapeState = createSfxState()
 
 let context: AudioContext | null = null
 function audio(): AudioContext | null {
@@ -116,8 +179,12 @@ export function suspendSfx(): void {
  * 그리고 짧은 메아리(0.11초·되먹임 0.28)를 살짝 섞어 「방 안에서 울리는」 질감을 준다.
  */
 let master: AudioNode | null = null
+let volume: GainNode | null = null
 function bus(ctx: AudioContext): AudioNode {
-  if (master && master.context === ctx) return master
+  if (master && master.context === ctx && volume) {
+    volume.gain.setValueAtTime(sfxGain(sfxLevel(), speechPlaying()), ctx.currentTime)
+    return volume
+  }
   const comp = ctx.createDynamicsCompressor()
   comp.threshold.value = -18; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.15
   const tone = ctx.createBiquadFilter()
@@ -128,7 +195,10 @@ function bus(ctx: AudioContext): AudioNode {
   tone.connect(echo); echo.connect(feedback).connect(echo); echo.connect(wet).connect(comp)
   comp.connect(ctx.destination)
   master = tone
-  return tone
+  volume = ctx.createGain()
+  volume.gain.value = sfxGain(sfxLevel(), speechPlaying())
+  volume.connect(tone)
+  return volume
 }
 
 /** 움직임 줄이기 설정이면 떨림·겹배음을 빼 차분하게 낸다(소리 자체는 낸다) */
@@ -187,7 +257,11 @@ function noise(ctx: AudioContext, out: AudioNode, note: Note, now: number): void
 
 /** 효과음 하나를 낸다. 꺼져 있거나 소리를 낼 수 없는 기기면 조용히 넘어간다(오류를 아이에게 보이지 않는다). */
 export function sfx(name: SfxName): void {
-  play(SFX[name])
+  if (!sfxEnabled()) return
+  const ctx = audio()
+  if (!ctx) return
+  const notes = shapeSfx(name, SFX[name], ctx.currentTime, shapeState)
+  if (notes) play(notes)
 }
 
 /**
@@ -219,7 +293,7 @@ export function sfxTone(f: number, delay = 0): void {
     osc.type = 'triangle'
     osc.frequency.setValueAtTime(f, start)
     gain.gain.setValueAtTime(0.0001, start)
-    gain.gain.exponentialRampToValueAtTime(0.09, start + 0.012)
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, 0.09 * sfxGain(sfxLevel(), false)), start + 0.012)
     gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55)
     osc.connect(gain).connect(ctx.destination)
     osc.start(start); osc.stop(start + 0.6)

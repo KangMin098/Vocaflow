@@ -1,9 +1,9 @@
 // apps/web/src/components/kids/PlayAccessibilitySettings.tsx
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { Download, Hand, Mic, MicOff, Smartphone, SmartphoneNfc, Sparkles, Volume2, VolumeX } from 'lucide-react'
+import { Download, Hand, Mic, MicOff, Smartphone, SmartphoneNfc, Sparkles, Volume1, Volume2, VolumeX } from 'lucide-react'
 import { haptic, hapticsEnabled, hapticsSupported, setHapticsEnabled } from '@/lib/play-device/haptics'
-import { setSfxEnabled, sfx, sfxEnabled } from '@/lib/play-content/sfx'
+import { setSfxLevel, sfx, sfxLevel, type SfxLevel } from '@/lib/play-content/sfx'
 import { installVoiceCommandsOnDevice, setVoiceCommandsEnabled, voiceCommandsEnabled, voiceCommandsInstallSupported, voiceCommandsOnDeviceStatus, VOICE_COMMANDS_ON_DEVICE_UNAVAILABLE } from '@/lib/play-device/voice-commands'
 import type { OnDeviceRecognitionStatus } from '@/lib/workspace/speech-recognition'
 import { applyMotionPreference, readMotionPreference, MOTION_CHANGE_EVENT, MOTION_STORAGE_KEY, type MotionPreference } from '@/components/layout/DevicePreferences'
@@ -14,7 +14,7 @@ import { usePlayAccessibility, type PlayHand } from './PlayAccessibility'
 /** Rendered only inside the existing guardian gate. Applies immediately and reports storage failures honestly. */
 export function PlayAccessibilitySettings() {
   const { hand, ready, setHand } = usePlayAccessibility()
-  const [effects, setEffects] = useState(true)
+  const [effects, setEffects] = useState<SfxLevel>('on')
   const [buzz, setBuzz] = useState(true), [canBuzz, setCanBuzz] = useState(false)
   const [talk, setTalk] = useState(false), [onDevice, setOnDevice] = useState<OnDeviceRecognitionStatus | null>(null)
   const [canInstall, setCanInstall] = useState(false), [pack, setPack] = useState<'idle' | 'working' | 'done' | 'failed'>('idle')
@@ -33,9 +33,9 @@ export function PlayAccessibilitySettings() {
       setOnDevice(status); setPack(installed && status === 'available' ? 'done' : status === 'downloading' ? 'idle' : 'failed')
     }, () => { if (live.current) setPack('failed') })
   }
-  useEffect(() => { setEffects(sfxEnabled()); setBuzz(hapticsEnabled()); setCanBuzz(hapticsSupported()); setTalk(voiceCommandsEnabled()) }, [])
+  useEffect(() => { setEffects(sfxLevel()); setBuzz(hapticsEnabled()); setCanBuzz(hapticsSupported()); setTalk(voiceCommandsEnabled()) }, [])
   function changeTalk(on: boolean) { const saved = setVoiceCommandsEnabled(on); setTalk(on); feedback(saved) }
-  function changeEffects(on: boolean) { const saved = setSfxEnabled(on); setEffects(on); if (on) sfx('correct'); feedback(saved) }
+  function changeEffects(level: SfxLevel) { const saved = setSfxLevel(level); setEffects(level); if (level !== 'off') sfx('correct'); feedback(saved) }
   function changeBuzz(on: boolean) { const saved = setHapticsEnabled(on); setBuzz(on); if (on) haptic('correct'); feedback(saved) }
   const [motion, setMotion] = useState<MotionPreference>('system'), [message, setMessage] = useState(''), [error, setError] = useState('')
   const osReduced = useReduceMotion()
@@ -64,9 +64,10 @@ export function PlayAccessibilitySettings() {
       <button type="button" aria-pressed={motion === 'on'} onClick={() => changeMotion('on')}><Sparkles aria-hidden />움직임 더 줄이기</button>
     </div><p>{motion === 'on' || osReduced ? '이동·회전·확대를 줄이고 부드러운 밝기 변화는 남깁니다.' : '기기의 움직임 줄이기 설정을 따릅니다.'} 움직임 설정은 이 기기의 everyEn 화면에 함께 적용됩니다.</p></fieldset>
     <fieldset disabled={!ready}><legend>놀이 효과음</legend><div className="play-accessibility-options" role="group" aria-label="효과음 선택">
-      <button type="button" aria-pressed={effects} onClick={() => changeEffects(true)}><Volume2 aria-hidden />효과음 켜기</button>
-      <button type="button" aria-pressed={!effects} onClick={() => changeEffects(false)}><VolumeX aria-hidden />효과음 끄기</button>
-    </div><p>누를 때·맞힐 때·축하할 때 짧은 소리를 냅니다. 낱말 소리와 안내 음성은 그대로 나옵니다.</p></fieldset>
+      <button type="button" aria-pressed={effects === 'on'} onClick={() => changeEffects('on')}><Volume2 aria-hidden />효과음 켜기</button>
+      <button type="button" aria-pressed={effects === 'soft'} onClick={() => changeEffects('soft')}><Volume1 aria-hidden />작게</button>
+      <button type="button" aria-pressed={effects === 'off'} onClick={() => changeEffects('off')}><VolumeX aria-hidden />효과음 끄기</button>
+    </div><p className="break-keep">맞힐수록 정답 소리가 한 칸씩 높아져 아이가 귀로 흐름을 느끼고, 틀리면 벌주는 소리 대신 부드럽게 「한 번 더」를 알립니다. 낱말 소리·안내 음성이 나올 때는 효과음이 저절로 작아져 영어 소리를 가리지 않습니다. 「작게」는 함께 있는 공간에서 쓰기 좋습니다.</p></fieldset>
     <fieldset disabled={!ready}><legend>손끝 진동</legend><div className="play-accessibility-options" role="group" aria-label="진동 선택">
       <button type="button" aria-pressed={buzz} onClick={() => changeBuzz(true)}><SmartphoneNfc aria-hidden />진동 켜기</button>
       <button type="button" aria-pressed={!buzz} onClick={() => changeBuzz(false)}><Smartphone aria-hidden />진동 끄기</button>
