@@ -62,12 +62,12 @@ export function letterIslandUnits(units: readonly CurriculumUnitPlan[] = CURRICU
   return units.filter(unit => unit.islandId === LETTER_ISLAND_ID)
 }
 
-/** 그림 시트 순서: 섬 2 유닛 순서 → newWords 순서로 처음 나온 낱말. 16개씩 4×4 시트 words-01.svg, words-02.svg … */
+/** 그림 시트 순서: 섬 2 유닛 순서 → newWords 순서로 처음 나온 낱말. 16개씩 4×4 시트 words-01.webp, words-02.webp … */
 export const LETTER_ISLAND_ART_ORDER: readonly string[] = [...new Set(letterIslandUnits().flatMap(unit => unit.newWords))]
 
 export type LetterIslandPicture = { src: string; x: number; y: number; columns: 4; rows: 4 }
 export function letterIslandWordArt(order: readonly string[] = LETTER_ISLAND_ART_ORDER): Record<string, LetterIslandPicture> {
-  return Object.fromEntries(order.map((word, index) => [word, { src: `${LETTER_ISLAND_MEDIA}/words-${String(Math.floor(index / 16) + 1).padStart(2, '0')}.svg`, x: index % 4, y: Math.floor((index % 16) / 4), columns: 4, rows: 4 } satisfies LetterIslandPicture]))
+  return Object.fromEntries(order.map((word, index) => [word, { src: `${LETTER_ISLAND_MEDIA}/words-${String(Math.floor(index / 16) + 1).padStart(2, '0')}.webp`, x: index % 4, y: Math.floor((index % 16) / 4), columns: 4, rows: 4 } satisfies LetterIslandPicture]))
 }
 const ART = letterIslandWordArt()
 

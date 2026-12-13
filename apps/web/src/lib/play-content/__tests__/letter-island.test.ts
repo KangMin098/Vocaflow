@@ -67,16 +67,18 @@ describe('글자 섬(섬 2) 유닛 생성기', () => {
     expect([...LETTER_ISLAND_ART_ORDER]).toEqual(firstSeen)
     expect(new Set(LETTER_ISLAND_ART_ORDER).size).toBe(LETTER_ISLAND_ART_ORDER.length)
     LETTER_ISLAND_ART_ORDER.forEach((word, index) => {
-      expect(art[word]).toEqual({ src: `/kids/media/letter-island/words-${String(Math.floor(index / 16) + 1).padStart(2, '0')}.svg`, x: index % 4, y: Math.floor((index % 16) / 4), columns: 4, rows: 4 })
+      expect(art[word]).toEqual({ src: `/kids/media/letter-island/words-${String(Math.floor(index / 16) + 1).padStart(2, '0')}.webp`, x: index % 4, y: Math.floor((index % 16) / 4), columns: 4, rows: 4 })
     })
   })
 
-  it('꾸러미가 부르는 파일은 모두 디스크에 있거나 음성 목록·그림 시트에 있다', () => {
-    const planned = new Set([...audio.map(c => c.path), ...Object.values(art).map(p => p.src)])
-    const missing = factoryAssets(bundle).filter(asset => !planned.has(asset) && !existsSync(path.join(publicDir, asset)))
+  it('꾸러미가 부르는 파일(음성 452 · 그림 시트 11)은 모두 디스크에 있다', () => {
+    const missing = factoryAssets(bundle).filter(asset => !existsSync(path.join(publicDir, asset)))
     expect(missing).toEqual([])
+    const sheets = new Set(Object.values(art).map(p => p.src))
+    expect(sheets.size).toBe(Math.ceil(LETTER_ISLAND_ART_ORDER.length / 16))
+    for (const src of sheets) expect(existsSync(path.join(publicDir, src)), src).toBe(true)
     expect(factoryAssets(bundle).every(isKidsAsset)).toBe(true)
-    // 목록은 아직 없는 글자 섬 음성만 — 이미 있는 파일을 다시 만들라고 하지 않는다.
+    // 목록은 글자 섬 음성 전부 — 생성 스크립트는 이미 있는 파일을 건너뛴다.
     expect(audio.every(c => c.path.startsWith('/kids/media/letter-island/'))).toBe(true)
     expect(new Set(audio.map(c => c.id)).size).toBe(audio.length)
     expect(new Set(audio.map(c => c.path)).size).toBe(audio.length)
