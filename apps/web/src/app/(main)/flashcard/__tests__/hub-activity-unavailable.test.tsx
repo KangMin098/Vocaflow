@@ -41,9 +41,9 @@ async function render() {
 /** 히어로 지표 중 Streak 칸의 텍스트(라벨 제외 값+단위) */
 function streakCell(html: string): string {
   // node 환경 — 마크업 문자열에서 Streak 라벨 다음 값 칸만 잘라 태그를 벗긴다
-  const at = html.indexOf('>Streak</span>')
-  if (at < 0) throw new Error('Streak 지표가 없다')
-  const rest = html.slice(at + '>Streak</span>'.length)
+  const at = html.indexOf('>연속</span>')
+  if (at < 0) throw new Error('연속 지표가 없다')
+  const rest = html.slice(at + '>연속</span>'.length)
   const end = rest.indexOf('</li>')
   return rest.slice(0, end).replace(/<[^>]*>/g, '').trim()
 }
@@ -58,17 +58,17 @@ describe('Flashcard 허브 — 활동을 읽지 못한 연속 학습은 0일이 
     st.growth = { streak: 0, activityUnavailable: true }
     const cell = streakCell(await render())
     expect(cell).toBe('—')
-    expect(cell).not.toMatch(/0\s*days/)
+    expect(cell).not.toMatch(/0\s*일/)
   })
 
   it('(b) 활동을 읽었고 실제 연속 0 → 「0 days」 그대로', async () => {
     st.growth = { streak: 0, activityUnavailable: false }
-    expect(streakCell(await render())).toBe('0days')
+    expect(streakCell(await render())).toBe('0일')
   })
 
   it('(c) 활동을 읽었고 연속 3 → 「3 days」', async () => {
     st.growth = { streak: 3, activityUnavailable: false }
-    expect(streakCell(await render())).toBe('3days')
+    expect(streakCell(await render())).toBe('3일')
   })
 
   it('(d) 비로그인(성장 통계 null) → 「—」', async () => {
@@ -96,7 +96,7 @@ describe.runIf(!!CSS)('Flashcard 허브 「—」 연속 학습 — 실제 앱 C
         await page.route('**/*', (r) => r.abort())
         await page.setContent(`<!doctype html><html lang="ko"><head><meta charset="utf-8"></head><body><main id="main-content">${html}</main></body></html>`)
         await page.addStyleTag({ path: CSS as string })
-        const streak = page.locator('li', { has: page.locator('span', { hasText: /^Streak$/ }) })
+        const streak = page.locator('li', { has: page.locator('span', { hasText: /^연속$/ }) })
         expect(await streak.count()).toBe(1)
         expect((await streak.locator(':scope > span').nth(1).innerText()).trim()).toBe('—')
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)

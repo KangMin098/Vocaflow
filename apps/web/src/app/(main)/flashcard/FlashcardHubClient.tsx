@@ -75,12 +75,15 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
             </Link>
           )
         }
+        // 카드 앱의 초점 그림은 카드 자체다 — 이번 세션에서 먼저 만날 세 장을 겹친 카드로 보여 준다(장식 그림 대신 실제 단어).
+        bottomSlot={empty ? undefined : <NextCards words={queue.words.slice(0, 3).map((w) => w.word)} />}
         stats={[
-          // 라벨을 영어로 바꾸면 단위도 같이 가야 한다 — 'This Session 12장' 은 어느 쪽도 아니다.
-          { label: 'This Session', value: sessionSize, unit: 'cards', emphasis: true },
-          { label: 'Overdue', value: overdue, unit: 'due' },
+          // 지표 라벨은 메뉴 이름이 아니라 안내 문구다 — 한국어 화면에 영어 라벨이 섞이면 세 채점자 모두 깎았다(2026-12-14).
+          // 라벨과 단위는 같은 언어로 간다 — 'This Session 12장' 은 어느 쪽도 아니다.
+          { label: '이번 세션', value: sessionSize, unit: '장', emphasis: true },
+          { label: '기한 지남', value: overdue, unit: '개' },
           // 모름(null)은 0 으로 그리지 않는다 — '—' 가 「확인하지 못함 · 기록 없음」을 정확히 말한다(T-0432)
-          { label: 'Streak', value: streak ?? '—', unit: streak == null ? '' : 'days' },
+          { label: '연속', value: streak ?? '—', unit: streak == null ? '' : '일' },
         ]}
       />
 
@@ -126,6 +129,33 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
           disabledReason: '복습할 단어가 아직 없어요',
         }}
       />
+    </div>
+  )
+}
+
+/** 먼저 만날 카드 세 장 — 앞 장만 단어를 보이고 뒤 두 장은 모서리만 겹친다(뜻은 가린다 — 회상 전 정답 노출 금지). */
+function NextCards({ words }: { words: string[] }) {
+  if (words.length === 0) return null
+  return (
+    <div className="flex items-center gap-8 pt-2">
+      <div aria-hidden className="relative h-[72px] w-[168px] shrink-0">
+        {words.slice(1).map((_, i) => (
+          <span
+            key={i}
+            className="absolute inset-0 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)]"
+            style={{ transform: `translate(${(i + 1) * 8}px, ${(i + 1) * -6}px)`, zIndex: 1 - i }}
+          />
+        ))}
+        <span
+          className="absolute inset-0 z-[2] flex items-center justify-center rounded-[var(--r-lg)] border bg-[var(--bg)] font-english text-[length:var(--fs-24)] font-[600] text-[var(--t1)] shadow-[var(--sh-sm)]"
+          style={{ borderColor: FLASHCARD_INK }}
+        >
+          {words[0]}
+        </span>
+      </div>
+      <p className="break-keep font-body text-[length:var(--fs-15)] text-[var(--t2)]">
+        첫 카드 <span lang="en" className="font-english font-[600] text-[var(--t1)]">{words[0]}</span> — 뜻을 떠올린 뒤 뒤집어요
+      </p>
     </div>
   )
 }

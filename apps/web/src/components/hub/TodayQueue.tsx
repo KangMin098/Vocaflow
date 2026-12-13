@@ -85,7 +85,7 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
         <span className="font-body text-[length:var(--fs-13)] text-[var(--t2)]">·</span>
         <p className="font-body text-[length:var(--fs-13)] text-[var(--t2)]">기억 상태별 추천</p>
         <span
-          className="ml-auto font-mono text-[length:var(--fs-13)] tabular-nums text-[var(--t2)]"
+          className="ml-auto font-body text-[length:var(--fs-13)] tabular-nums text-[var(--t2)]"
         >
           {totalLabel ?? `${total}개`}
         </span>
@@ -126,7 +126,7 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
               className="rounded-[var(--r-md)] border p-3 transition-all duration-[var(--dur-normal)]"
               style={
                 dim
-                  ? { borderColor: 'var(--bd)', background: 'var(--bg2)', opacity: 0.55 }
+                  ? { borderColor: 'var(--bd)', background: 'var(--bg2)', opacity: 0.8 }
                   : {
                       // 카드 active: color wash + border tint (Memory Decay 정체성)
                       borderColor: meta.edge,
