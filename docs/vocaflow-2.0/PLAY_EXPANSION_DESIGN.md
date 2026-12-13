@@ -93,6 +93,7 @@
 - 섬 2 소리 규칙(2026-12-13 후속): 첫 글자만 맞춘 배치(shop·ship을 s, airplane을 짧은 a, ice를 i에 둔 것 등)를 IPA(`kcurr2022.json` `ipa` = `ipa_us`, 없으면 `ipa`)로 다시 맞췄다. 자음 글자 = 첫 음소가 그 글자의 기본 소리(c·k /k/, g /ɡ/, y /j/, qu /kw/, x는 /ks/로 끝남), 모음 글자 = 첫 음소가 짧은 모음, 레벨 10 = 짧은 모음 CVC. o로 시작하는 짧은 o 낱말은 목록에 없고(on은 사이트 워드) u로 시작하는 /ʌ/ 낱말은 3개뿐이라 o·u 유닛은 첫 모음이 그 짧은 모음인 낱말로 보충한다. 섬 2는 그림 고르기가 중심이라 그림으로 그리기 어려운 낱말 17개(`ISLAND2_UNPICTURABLE`: add·answer·act·invite·image·energy·enter·understand·ugly·luck·year·get·set·bill·quiz·internet·young)는 섬 5 문형 칸(사이트 워드 표시)으로 옮기고, 그 자리의 중학 추상어 17개(quarter·post·law·society·manner·cop·through·concentrate·foreign·stage·reason·topic·bother·self·produce·receive·provide)는 예비로 돌렸다. 모자란 유닛은 8개를 채우지 않는다(a 5 · i·n 5 · e 3 · u 6 · j·z 6 · y·x·qu 5 · CVC i 7 · CVC o 5 · CVC u 5 · CVC e 6). 섬 1에서 배운 낱말은 새 낱말로 다시 넣지 않고 유닛마다 `practiceWords`(sun·cat·dog·bed…)로 활동에 다시 쓴다. 섬 2에서 나간 초등 낱말은 섬 3 소리 유닛·섬 4 주제 유닛으로 옮겼고, 그 자리를 비운 섬 4 중학 낱말 10개는 섬 5 레벨 21로, 거기서 밀린 추상어 10개(period·social·either·technology·due·site·role·item·article·section)는 예비로 돌렸다.
 - 토도 비교는 26레벨(A~Z)을 30레벨에 선형 대응한 근사치다.
 - 생산 관문 격차: 계획 낱말 1,597 중 `dictionary_kid_core`(197행)에 있는 것 146 → 1,451개 미등록(섬 2 154 · 3 290 · 4 289 · 5 359 · 6 359). `kid_safe`가 참이 아닌 것 1,045개. 발행 전에 이 두 관문을 채워야 한다(이 계획은 DB에 쓰지 않음).
+  - 섬 2 완료(2026-12-13 · `20261213150000_play_letter_island_words`): 꾸러미 낱말 228개 전부 관문 통과 — core 추가 154(`source=play_curriculum`) · 층2→0 18(이전 층은 `evidence`에 보관) · `kid_safe` NULL→true 112. 섬 3~6은 같은 방식으로 섬별로 채운다.
 
 ## 3. 기능 추가
 

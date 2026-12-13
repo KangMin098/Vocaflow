@@ -1,0 +1,18 @@
+-- supabase/migrations/_rollback_20261213150000_play_letter_island_words.sql
+-- 복구: 20261213150000 이 바꾼 것만 되돌린다.
+-- 주의: 되돌리면 글자 섬 꾸러미의 낱말 관문이 다시 막힌다. 데이터 삭제 포함(play_curriculum 행) — 별도 승인 후 실행.
+DO $$
+DECLARE w text[] := ARRAY['album','animal','apple','ask','aunt','baby','bad','bag','ball','banana','bank','bat','bear','bed','bee','bell','belt','big','bike','bird','black','boat','body','bone','book','bottle','bottom','box','boy','brush','bus','butter','button','cake','camera','camp','candy','cap','car','card','carrot','cat','clock','coat','cold','comic','cookie','cow','cup','cut','dance','daughter','desk','dinner','doctor','dog','doll','door','doughnut','down','dress','drum','duck','egg','elephant','end','exercise','face','family','fan','farm','fat','father','fill','finger','fire','fish','five','fix','food','foot','fork','four','fox','fun','garden','girl','glass','gold','grape','grass','green','ground','guitar','gum','hamburger','hand','happy','hat','head','heart','helmet','hero','hill','hit','hobby','horse','hospital','hot','house','husband','inside','jacket','jam','job','join','juice','jump','key','kid','king','kiss','kitchen','lady','lake','leg','letter','lion','lip','mad','mail','man','map','meat','medal','milk','model','monkey','moon','mother','mountain','mouse','mouth','neck','newspaper','nine','nose','notebook','nurse','page','paper','park','pen','pencil','piano','pig','pilot','pink','pizza','potato','puppy','queen','quick','quiet','rabbit','radio','rain','red','rice','ring','river','road','robot','rock','room','rose','run','sad','salad','salt','sand','sea','sell','seven','sister','sit','six','ski','sky','snow','soccer','sock','son','soup','spoon','stone','sun','table','tail','tape','taxi','tell','ten','tent','tiger','tire','top','toy','train','tree','truck','two','uncle','up','vegetable','violin','wall','water','wet','white','wife','win','wind','window','woman','wood','yellow','zoo'];
+BEGIN
+  -- kid_safe: 이 마이그레이션이 true 로 바꾼 행 목록은 따로 남지 않으므로, 적용 전 NULL 이던 112어를 명시해 되돌린다.
+  UPDATE public.shared_dictionary SET kid_safe = NULL
+   WHERE kid_safe = true AND word = ANY(ARRAY['album','apple','ball','banana','bank','bat','bee','bell','belt','bone','bottle','bottom','brush','butter','button','camera','camp','candy','cap','carrot','clock','coat','comic','cookie','doll','doughnut','drum','duck','elephant','end','fan','farm','fat','finger','fire','fix','fork','fox','gold','grape','grass','ground','guitar','gum','hamburger','helmet','hero','hill','hobby','jacket','jam','juice','jump','key','kid','king','kiss','lady','lake','lion','lip','mad','mail','meat','medal','model','monkey','neck','nose','notebook','page','park','pen','piano','pig','pilot','pizza','potato','puppy','queen','rabbit','radio','road','robot','rock','rose','salad','salt','sand','ski','sky','snow','soccer','sock','soup','spoon','stone','tail','tape','taxi','tent','tiger','tire','toy','truck','uncle','vegetable','violin','wet','wind','wood','zoo']);
+  UPDATE public.dictionary_kid_core
+     SET kid_v_level = (evidence->'play_letter_island'->>'prev_kid_v_level')::smallint,
+         evidence = nullif(evidence - 'play_letter_island', '{}'::jsonb)
+   WHERE evidence ? 'play_letter_island';
+  DELETE FROM public.dictionary_kid_core WHERE source = 'play_curriculum' AND evidence->>'migration' = '20261213150000';
+  ALTER TABLE public.dictionary_kid_core DROP CONSTRAINT IF EXISTS dictionary_kid_core_source_check;
+  ALTER TABLE public.dictionary_kid_core ADD CONSTRAINT dictionary_kid_core_source_check CHECK (source = ANY (ARRAY[
+    'v0_fill_report','picture_book_audit','hand_picked','dispersion_corpus','dolch','fry','aoa']));
+END $$;
