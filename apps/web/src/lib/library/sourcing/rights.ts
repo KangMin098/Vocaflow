@@ -76,10 +76,11 @@ export function classifyLicense(license: string | null): LicenseClass {
     // 'PD; SE editorial contributions CC0' — 본문은 PD(저자 사망연도로 판정), 편집분만 CC0
     return /public domain|^PD/i.test(s) ? 'pd' : 'cc0'
   }
-  if (/CC[ -]?BY|creative commons attribution/i.test(s)) {
-    if (/\bNC\b|non-?commercial/i.test(s)) return 'cc_nc'
-    if (/\bND\b|no-?deriv/i.test(s)) return 'cc_nd'
-    if (/\bSA\b|share-?alike/i.test(s)) return 'cc_by_sa'
+  if (/CC[ -]?BY|creative commons:?\s*attribution/i.test(s)) {
+    // 띄어 쓴 표기(「Attribution-Non Commercial 3.0」 · ASB id 2707)도 같은 요소로 읽는다
+    if (/\bNC\b|non[\s-]*commercial/i.test(s)) return 'cc_nc'
+    if (/\bND\b|no[\s-]*deriv/i.test(s)) return 'cc_nd'
+    if (/\bSA\b|share[\s-]*alike/i.test(s)) return 'cc_by_sa'
     return 'cc_by'
   }
   if (/public domain|^PD\b|^PD-/i.test(s)) return 'pd'
