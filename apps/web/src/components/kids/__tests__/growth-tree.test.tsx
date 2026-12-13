@@ -125,7 +125,7 @@ describe('나의 영어 나무', () => {
   })
   it('shows the next tree species progress only from real course completion', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth()} levelOrder={3} levelProgress={{ done: 3, total: 10, left: 7, percent: 30 }} />))
-    expect(host.querySelector('.play-tree-level-text')?.textContent).toBe('귤나무까지 코스 7개3/10')
+    expect(host.querySelector('.play-tree-level-text')?.textContent).toBe('귤나무까지3/10')
     const bar = host.querySelector<HTMLElement>('.play-tree-level-bar[role=progressbar]')!
     expect([bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemax'), bar.getAttribute('aria-label')]).toEqual(['3', '10', '다음 레벨 귤나무까지 코스'])
     expect(bar.style.getPropertyValue('--level')).toBe('30%')

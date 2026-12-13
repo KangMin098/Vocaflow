@@ -719,14 +719,14 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
       </p>
       <ul className="play-today-missions">{TREE_ITEMS.map(item => {
         const done = item.skills.some(skill => growth.skills[skill].today > 0)
-        return <li key={item.id} data-item={item.id} data-done={done || undefined} className="break-keep">{done ? <Check size={18} aria-hidden /> : ITEM_ICON[item.id]}{MISSION_TEXT[item.id]}</li>
+        return <li key={item.id} data-item={item.id} data-done={done || undefined} className="break-keep">{done ? <Check size={18} aria-hidden /> : ITEM_ICON[item.id]}{MISSION_TEXT[item.id].play}<span className="kids-sr"> 1번 하면 {MISSION_TEXT[item.id].item}</span></li>
       })}</ul>
       {glance}
       {goalTurn && <p className="play-today-goal-cheer break-keep" role="status">오늘 미션을 다 했어요! 나무가 기뻐해요</p>}
     </div>
     <p className="play-tree-species break-keep"><b>레벨 {species.level}</b> {species.name}{upcoming && <small>다음 레벨: {upcoming.name}</small>}</p>
     {upcoming && levelProgress && <div className="play-tree-level">
-      <p className="play-tree-level-text break-keep">{levelProgress.left > 0 ? <>{upcoming.name}까지 코스 <b>{levelProgress.left}</b>개</> : <>레벨 {species.level} 코스를 모두 마쳤어요</>}<small>{levelProgress.done}/{levelProgress.total}</small></p>
+      <p className="play-tree-level-text break-keep">{levelProgress.left > 0 ? <>{upcoming.name}까지</> : <>레벨 {species.level} 코스를 모두 마쳤어요</>}<small>{levelProgress.done}/{levelProgress.total}</small></p>
       <span className="play-tree-level-bar" role="progressbar" aria-label={`다음 레벨 ${upcoming.name}까지 코스`} aria-valuemin={0} aria-valuemax={levelProgress.total} aria-valuenow={levelProgress.done} style={{ '--level': `${levelProgress.percent}%` } as React.CSSProperties}><i /></span>
     </div>}
     <div className="play-tree-stage-box" data-tapped={shake || undefined}>
@@ -813,7 +813,8 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
 const josaIGa = (word: string) => (((word.charCodeAt(word.length - 1) - 0xac00) % 28) ? '이' : '가')
 
 /** 오늘의 미션 — 아이템을 얻는 놀이 그대로(실제 오늘 기록으로 체크) */
-const MISSION_TEXT: Record<TreeItemId, string> = { water: '듣기·쓰기 1번 → 물', sun: '말하기 1번 → 햇빛', feed: '책 읽기 1번 → 영양제' }
+// 보이는 글은 놀이 이름만(아이템은 앞 아이콘이 보여 준다) — 「1번 → 아이템」 설명은 화면 읽기에만 남긴다.
+const MISSION_TEXT: Record<TreeItemId, { play: string; item: string }> = { water: { play: '듣기·쓰기', item: '물' }, sun: { play: '말하기', item: '햇빛' }, feed: { play: '책 읽기', item: '영양제' } }
 
 const SKILL_COLOR: Record<Skill, string> = { listen: '#2f80ed', speak: '#ff8a1f', read: '#22b573', write: '#7b3fe4' }
 
