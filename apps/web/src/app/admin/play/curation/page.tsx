@@ -13,6 +13,7 @@ import { loadCurationBoardInput } from '@/lib/play-factory/curation-board-server
 
 import { PlayBookBundleEditor } from '../PlayBookBundleEditor'
 import { PlayBookShelf } from '../PlayBookShelf'
+import { PlayBookWorkbench } from '../PlayBookWorkbench'
 import { PlayPublishReadiness } from '../PlayPublishReadiness'
 import { PlayVideoSourceCuration } from '../PlayVideoSourceCuration'
 
@@ -46,7 +47,7 @@ export default async function PlayCurationPage({ searchParams = {} }: { searchPa
     </nav>
     {tab === 'board' ? <Board stage={isStage(searchParams.stage) ? searchParams.stage : null} /> : null}
     {tab === 'video' ? <PlayVideoSourceCuration /> : null}
-    {tab === 'books' ? <div className="space-y-6"><PlayBookShelf initialBookId={book} /><PlayBookBundleEditor initialBookId={bundle} /></div> : null}
+    {tab === 'books' ? <div className="space-y-6"><PlayBookWorkbench initialBookId={book} /><PlayBookBundleEditor initialBookId={bundle} /><PlayBookShelf /></div> : null}
   </main>
 }
 
@@ -88,7 +89,7 @@ async function Board({ stage }: { stage: CurationStage | null }) {
     </section>
 
     <section aria-labelledby="curation-books" className="space-y-2">
-      <h2 id="curation-books" className="text-lg font-semibold">StoryWeaver 은행 책 <span className="tabular-nums">{board.books.length}</span></h2>
+      <h2 id="curation-books" className="text-lg font-semibold">StoryWeaver 은행 책 <span className="tabular-nums">{board.books.length}</span>{board.excludedBooks ? <span className="text-sm font-normal text-[var(--t2)]"> · Play 제외 {board.excludedBooks}권(할 일에서 뺌)</span> : null}</h2>
       <p className="text-sm text-[var(--t2)]">원문 수준이 V2 이상이면 V0 아이에게는 원문 그대로가 아니라 Play 판(그림 산책)부터 만듭니다. 꾸러미가 승인되고 책이 발행되면 제공 중입니다.</p>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">

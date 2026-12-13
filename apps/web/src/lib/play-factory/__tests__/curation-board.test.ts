@@ -23,10 +23,19 @@ describe('bookRow', () => {
     const r = bookRow(book('a', { vLevel: 3 }), null, null)
     expect(r.stage).toBe('make')
     expect(r.next).toContain('V3')
-    expect(r.href).toBe(hubHref('books', { book: 'a' }, 'play-shelf'))
+    expect(r.href).toBe(hubHref('books', { book: 'a' }, 'play-workbench'))
   })
   it('sends a V0-1 book straight to the bundle editor', () => {
     expect(bookRow(book('a', { vLevel: 1 }), null, null)).toMatchObject({ stage: 'make', href: hubHref('books', { bundle: 'a' }, 'play-bundle') })
+  })
+  it('keeps excluded books out of the work and sends check books to a content check', () => {
+    expect(bookRow(book('a', { verdict: 'exclude', why: '분류 Scary — 기본 제외' }), null, null)).toMatchObject({ stage: 'screen', next: 'Play 제외 — 분류 Scary — 기본 제외' })
+    expect(bookRow(book('a', { verdict: 'check' }), null, null).stage).toBe('screen')
+    expect(bookRow(book('a', { verdict: 'check' }), 'in_review', null).stage).toBe('review')
+    const board = buildCurationBoard({ ...empty, books: [book('a', { verdict: 'exclude' }), book('b', { verdict: 'proceed' })] })
+    expect(board.excludedBooks).toBe(1)
+    expect(board.tasks.some(t => t.key === 'book:a')).toBe(false)
+    expect(board.tasks.some(t => t.key === 'book:b')).toBe(true)
   })
   it('follows editions and bundles through review, publish and serving', () => {
     expect(bookRow(book('a'), 'in_review', null).stage).toBe('review')

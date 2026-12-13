@@ -252,6 +252,20 @@ Admin 의 「Play 발행 가능 원천·목록」(PLAY_VIDEO_SOURCES §7)에서 
 
 남은 확인: 조사 중 `stories/{slug}/read?embed=true` 가 비로그인 401 을 돌려준 기록이 있다(수집기 주석은 2026-09-24 에 embed 로 통과했다고 적는다). 다음 주문 전에 수집기 한 권 dry-run 으로 확인하고, 막혔으면 카탈로그 288행 「/read 401」 보류와 함께 다룬다.
 
+### 8.5 은행 책 46권 책 단위 판정과 책 속 학습 쪽(2026-12-13 실측)
+
+은행 StoryWeaver 46권 = **Pratham Books 21 + StoryWeaver Community 25**. Community 25권은 전부 StoryWeaver 레벨 4, 대다수가 Created by Children 이고 본문에 죽음·피·칼·총·전쟁·위저보드가 나오는데도 `age_band=kids` 로 들어와 있다. 「kids 라서 통과」를 막으려고 책 작업대가 책마다 출판사·원천 레벨·분류·본문 신호를 겹쳐 판정한다(`apps/web/src/lib/play-factory/book-curation.ts`, 조회 때 계산·저장 없음).
+
+| 판정 | 기준 | 은행 46권 적용 |
+| --- | --- | --- |
+| Play 제외 | Scary · 커뮤니티 Created by Children · 서로 다른 부적합 신호 2+ · 개작 불가 라이선스 + 높은 원문 수준 | 커뮤니티 21권 |
+| 내용 확인 후 | 부적합 신호 1(문맥 확인) · 분류 없는 커뮤니티 원고 · kids 판정 전 | Pratham 1(「dead」 — 물 없는 식물) + 커뮤니티 4 |
+| 큐레이션 진행 | 그 밖 | Pratham 20 |
+
+(적용 열은 같은 규칙을 2026-12-13 DB 본문에 SQL 로 대 본 값이다.) Play 판 재고는 사실상 Pratham 21권이다. `age_band` 를 바꾸는 것은 도서관 전체에 걸리는 데이터 쓰기라 이 판정이 하지 않는다 — 커뮤니티 25권의 연령 재판정은 별도 작업으로 남긴다.
+
+**책 속 학습 쪽** — 책 본문에 들어 있는 만들기·사실 상자·해 보기 쪽은 책 글이라 CC BY 4.0 이다(Readalong·수업안과 다르다). 은행에서 4권: A Butterfly Smile(나비 쉼터 만들기) · Angry Akku(화날 때 할 일 10가지) · The Night the Moon Went Missing(빛을 내는 동물 사실 상자) · When Will Amma Be Back?(내 하루 그려 보기). 작업대는 이 쪽을 판에 넣지 않고 **꾸러미 「해 보기」 재료**로 표시한다. 카탈로그에는 「Activity Books」 분류가 1,392권(그중 Emergent·Level 1 909권), Science & Nature Emergent·Level 1 497권 — 다음 주문에서 학습 쪽이 있는 V0~1 책을 고를 신호다.
+
 ## 출처
 
 - https://storyweaver.org.in/v0/terms_and_conditions · https://storyweaver.org.in/attributions · https://storyweaver.org.in/open_content · https://storyweaver.org.in/reading_levels · https://storyweaver.org.in/robots.txt

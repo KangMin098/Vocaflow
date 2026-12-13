@@ -3,11 +3,14 @@
 // GET ?unit=<id>&book=<uuid>  → 은행 책의 아는 낱말 비율·판 추천(조회 때 계산, 저장 없음)
 // GET ?editions=1             → 판 목록(검수 대기 포함)
 // GET ?bundles=1              → 책 꾸러미 목록
+// GET ?workbench=1            → 책 작업대 목록(은행 StoryWeaver 책 · 책 단위 큐레이션 판정 · 판/꾸러미 상태)
+// GET ?workbench_book=<uuid>[&unit=<id>] → 책 한 권(쪽·유닛 맞춤·가리킬 낱말 후보·판 초안) — 읽기만
 // POST {action:'check_bundle'|'save_bundle'|'submit_bundle', book_id, revision, elements} · {action:'review_bundle', id, revision, decision, note}
 // POST {action:'check_edition'|'submit_edition', artifact} · {action:'review_edition', id, decision, note}
 import { NextResponse } from 'next/server'
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
 import { checkBundleAgainstBook, checkEditionAgainstBook, listPlayBundles, listPlayEditions, loadBundleBook, reviewPlayBundle, savePlayBundle, loadBookFit, loadShelfCandidates, playUnitIds, reviewPlayEdition, submitPlayEdition } from '@/lib/play-factory/book-shelf-server'
+import { listWorkbenchBooks, openWorkbenchBook } from '@/lib/play-factory/book-workbench-server'
 import type { PlayEditionArtifact } from '@vocaflow/library-pipeline/story'
 import type { PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
 
@@ -25,6 +28,24 @@ export async function GET(request: Request): Promise<NextResponse> {
       return NextResponse.json({ editions: await listPlayEditions() })
     } catch (e) {
       return NextResponse.json({ error: e instanceof Error ? e.message : '판 목록을 읽지 못했습니다.' }, { status: 500 })
+    }
+  }
+  if (params.get('workbench') === '1') {
+    try {
+      return NextResponse.json({ books: await listWorkbenchBooks() })
+    } catch (e) {
+      return NextResponse.json({ error: e instanceof Error ? e.message : '책 작업대 목록을 읽지 못했습니다.' }, { status: 500 })
+    }
+  }
+  const workbenchBook = params.get('workbench_book')
+  if (workbenchBook !== null) {
+    if (!UUID.test(workbenchBook)) return NextResponse.json({ error: '책 id 형식이 아닙니다.' }, { status: 400 })
+    const unitHint = params.get('unit')
+    if (unitHint !== null && !playUnitIds().includes(unitHint as never)) return NextResponse.json({ error: '알 수 없는 유닛입니다.' }, { status: 400 })
+    try {
+      return NextResponse.json({ book: await openWorkbenchBook(workbenchBook, unitHint) })
+    } catch (e) {
+      return NextResponse.json({ error: e instanceof Error ? e.message : '책을 읽지 못했습니다.' }, { status: 404 })
     }
   }
   const bundleBook = params.get('bundle_book')

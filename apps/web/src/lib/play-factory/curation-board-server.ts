@@ -14,6 +14,7 @@ import { listLessons } from '@/lib/play-video-sources/lesson-server'
 import { approvalIsCurrent } from '@/lib/play-video-sources/model'
 import { listVideoSourceCandidates } from '@/lib/play-video-sources/server'
 
+import { listWorkbenchBooks } from './book-workbench-server'
 import type { CurationBoardInput } from './curation-board'
 
 type Rows = { data: Record<string, unknown>[] | null; error: { message: string } | null }
@@ -28,7 +29,7 @@ export async function loadCurationBoardInput(client: SupabaseClient = createAdmi
   const [candidates, lessons, books, editions, bundles, inventory] = await Promise.all([
     listVideoSourceCandidates(),
     listLessons(),
-    client.from('library_books').select('id,title,status,book_v_level,age_band').eq('source', 'storyweaver').in('status', ['published', 'ready']).order('book_v_level', { ascending: true }).limit(500) as unknown as Promise<Rows>,
+    listWorkbenchBooks(client),
     client.from('play_book_editions').select('id,book_id,status').limit(1000) as unknown as Promise<Rows>,
     client.from('play_book_bundles').select('id,book_id,status').limit(1000) as unknown as Promise<Rows>,
     loadPlayInventory(client).then(v => ({ ok: true as const, v }), () => ({ ok: false as const })),
@@ -37,7 +38,7 @@ export async function loadCurationBoardInput(client: SupabaseClient = createAdmi
     inventory: inventory.ok ? inventory.v : null,
     videoCandidates: candidates.map(c => ({ id: c.id, sourceId: c.sourceId, externalId: c.externalId, title: c.title, status: c.status, approvalCurrent: approvalIsCurrent(c) })),
     lessons: lessons.map(l => ({ id: l.id, candidateId: l.candidateId, title: l.titleKo, status: l.status })),
-    books: rows('StoryWeaver 책', books).map(b => ({ id: str(b.id), title: str(b.title), status: str(b.status), vLevel: typeof b.book_v_level === 'number' ? b.book_v_level : null, ageBand: typeof b.age_band === 'string' ? b.age_band : null })),
+    books: books.map(b => ({ id: b.id, title: b.title, status: b.status, vLevel: b.vLevel, ageBand: b.ageBand, verdict: b.review.verdict, why: b.review.reasons[0] })),
     editions: rows('Play 판', editions).map(e => ({ id: str(e.id), bookId: str(e.book_id), status: str(e.status) })),
     bundles: rows('책 꾸러미', bundles).map(b => ({ id: str(b.id), bookId: str(b.book_id), status: str(b.status) })),
   }

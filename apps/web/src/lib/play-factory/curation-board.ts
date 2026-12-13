@@ -14,6 +14,8 @@
 import { assessStarter, type PlayInventory } from '@/lib/play-video-sources/play-readiness'
 import { PLAY_VIDEO_SOURCES, PLAY_VIDEO_SOURCE_IDS, type PlayVideoSourceId } from '@/lib/play-video-sources/registry'
 
+import type { BookVerdict } from './book-curation-labels'
+
 export type CurationStage = 'source' | 'screen' | 'approve' | 'make' | 'review' | 'publish' | 'served'
 
 export const CURATION_STAGES: readonly { id: CurationStage; label: string; who: string }[] = [
@@ -39,7 +41,17 @@ export interface BoardVideoCandidate {
   approvalCurrent: boolean
 }
 export interface BoardLesson { id: string; candidateId: string; title: string; status: string }
-export interface BoardBook { id: string; title: string; status: string; vLevel: number | null; ageBand: string | null }
+export interface BoardBook {
+  id: string
+  title: string
+  status: string
+  vLevel: number | null
+  ageBand: string | null
+  /** 책 단위 큐레이션 판정(book-curation.ts). 없으면 판정 전으로 보고 진행처럼 다룬다 */
+  verdict?: BookVerdict
+  /** 판정 이유 첫 줄 */
+  why?: string
+}
 export interface BoardEdition { id: string; bookId: string; status: string }
 export interface BoardBundle { id: string; bookId: string; status: string }
 
@@ -77,6 +89,8 @@ export interface CurationBoard {
   counts: Record<CurationStage, number>
   tasks: CurationTask[]
   books: BookRow[]
+  /** Play 제외 판정 책 수 — 할 일에 넣지 않는다 */
+  excludedBooks: number
   /** 보류·제외로 판정된 시작 후보 — 할 일이 아니라 기록 */
   parked: { title: string; source: string; decision: 'hold' | 'exclude'; why: string }[]
 }
@@ -106,17 +120,19 @@ const latestBy = <T extends { status: string }>(rows: readonly T[], key: (r: T) 
 export function bookRow(book: BoardBook, edition: string | null, bundle: string | null): BookRow {
   const base = { ...book, edition, bundle }
   const v = book.vLevel
+  if (book.verdict === 'exclude') return { ...base, stage: 'screen', next: `Play 제외 — ${book.why ?? '책 단위 판정'}`, href: hubHref('books', { book: book.id }, 'play-workbench') }
   if (book.ageBand !== 'kids') return { ...base, stage: 'screen', next: '아이 적합성 검수(kids) 먼저', href: AGE_REVIEW }
+  if (book.verdict === 'check' && !edition && !bundle) return { ...base, stage: 'screen', next: `내용 확인 — ${book.why ?? '전 쪽 확인'}`, href: hubHref('books', { book: book.id }, 'play-workbench') }
   if (bundle === 'approved') {
     return book.status === 'published'
       ? { ...base, stage: 'served', next: '원작 그림책·꾸러미 제공 중', href: hubHref('books', { bundle: book.id }, 'play-bundle') }
       : { ...base, stage: 'publish', next: '도서 발행(대기 → 발행)', href: `/admin/curation?view=library&selected=${book.id}` }
   }
   if (bundle === 'in_review') return { ...base, stage: 'review', next: '꾸러미 검수(다른 계정)', href: hubHref('books', { bundle: book.id }, 'play-bundle') }
-  if (edition === 'in_review') return { ...base, stage: 'review', next: 'Play 판 검수(다른 계정)', href: hubHref('books', { book: book.id }, 'play-shelf') }
+  if (edition === 'in_review') return { ...base, stage: 'review', next: 'Play 판 검수(다른 계정)', href: hubHref('books', {}, 'play-shelf') }
   if (edition === 'approved') return { ...base, stage: 'make', next: bundle ? '꾸러미 고쳐 다시 보내기' : '판 승인됨 — 꾸러미 만들기', href: hubHref('books', { bundle: book.id }, 'play-bundle') }
   if (v !== null && v > 1) {
-    return { ...base, stage: 'make', next: `원문 V${v} — Play 판(그림 산책) 먼저${edition === 'rejected' ? ' · 반려 판 고치기' : ''}`, href: hubHref('books', { book: book.id }, 'play-shelf') }
+    return { ...base, stage: 'make', next: `원문 V${v} — Play 판(그림 산책) 먼저${edition === 'rejected' ? ' · 반려 판 고치기' : ''}`, href: hubHref('books', { book: book.id }, 'play-workbench') }
   }
   return { ...base, stage: 'make', next: bundle ? '꾸러미 고쳐 다시 보내기' : '원문 그대로 — 꾸러미 만들기', href: hubHref('books', { bundle: book.id }, 'play-bundle') }
 }
@@ -159,8 +175,10 @@ export function buildCurationBoard(input: CurationBoardInput): CurationBoard {
   const editionOf = latestBy(input.editions, e => e.bookId)
   const bundleOf = latestBy(input.bundles, b => b.bookId)
   const books = input.books.map(b => bookRow(b, editionOf.get(b.id) ?? null, bundleOf.get(b.id) ?? null))
+  let excludedBooks = 0
   for (const r of books) {
     if (r.stage === 'served') { counts.served += 1; continue }
+    if (r.verdict === 'exclude') { excludedBooks += 1; continue }
     push({ key: `book:${r.id}`, stage: r.stage, kind: 'book', title: r.title, action: r.next, detail: `StoryWeaver · ${r.status === 'published' ? '발행' : '대기'} · V${r.vLevel ?? '?'}`, href: r.href })
   }
 
@@ -172,5 +190,5 @@ export function buildCurationBoard(input: CurationBoardInput): CurationBoard {
 
   const order = new Map(CURATION_STAGES.map((s, i) => [s.id, i]))
   tasks.sort((a, b) => (order.get(a.stage)! - order.get(b.stage)!))
-  return { counts, tasks, books, parked }
+  return { counts, tasks, books, parked, excludedBooks }
 }
