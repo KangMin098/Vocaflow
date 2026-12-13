@@ -106,7 +106,8 @@ export function validSentencePicture(activity: Extract<KidsActivity, { kind: 'se
 
 /** 라임: 마지막 모음 덩어리부터 끝까지(cat→at, moon→oon). 모음이 없으면 null. */
 export function rime(word: string): string | null {
-  const match = /[aeiou]+[^aeiou]*$/.exec(word)
+  // 자음 뒤 끝 e(bake·home·change)는 소리 나지 않아 앞 모음부터가 끝소리다 — 「e」만 잡으면 bake·same·change·chance 가 라임이 된다.
+  const match = /[aeiou]+[^aeiou]+e$/.exec(word) ?? /[aeiou]+[^aeiou]*$/.exec(word)
   return match ? match[0] : null
 }
 const uniqueWords = (words: readonly KidsWord[]) => new Set(words.map(word => word.word)).size === words.length
