@@ -122,3 +122,6 @@
 .kids-home.play-board .play-world-tools .kids-button:focus-visible,.kids-home.play-board .play-practice-launchers .kids-button:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.kids-home.play-board .play-world-tools .kids-button:active,.kids-home.play-board .play-practice-launchers .kids-button:active{transform:none}}
 .kids-home.play-board :is(.play-practice-launchers,.play-world-tools) .kids-button::before{display:none}
+/* 2026-12-13: 학습 보드 카드는 섬 지도(3:2)가 아니라 내용 카드다 — 폭을 화면 높이에 묶으면 가로 화면 양옆이 빈 남색으로 남는다(1536×695 에서 608px).
+   가로 화면에서는 양옆 도구 줄(왼쪽 연습 · 오른쪽 세계 도구) 자리만 남기고 폭을 쓴다. */
+@media(orientation:landscape){.kids-home.play-board:has(.play-expansion-dock) .kids-island{width:min(1180px,calc(100vw - 260px))}}
