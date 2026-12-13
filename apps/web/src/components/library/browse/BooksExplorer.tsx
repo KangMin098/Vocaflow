@@ -505,14 +505,7 @@ export function BooksExplorer({ books: catalog, showcase = [], userVLevel, userD
         </Link>
       )}
 
-      {/* Curated shelves share the same introduction and preview flow. */}
-      <BookShelfRail title="삽화와 함께 읽기" hint="완료·진행 중인 작품을 한눈에" books={illustrated}
-        userVLevel={userVLevel} onOpen={openDetail} onBrowse={() => browseCategory({ illustration: 'available' })} />
-      <div className="books-reference__section">
-        <BookShelfRail title="추천 도서" icon={<BookOpen aria-hidden size={22} />} books={spotlight}
-          userVLevel={userVLevel} reasonsByBook={reasonsByBook} onOpen={openDetail} />
-      </div>
-
+      {/* 「나에게 다음 읽을 책」이 먼저 — 이어서 학습·지금 딱 맞아요를 큐레이션 선반보다 위에 둔다. */}
       {/* ② Rails */}
       <BookShelfRail
         title="이어서 학습"
@@ -533,6 +526,14 @@ export function BooksExplorer({ books: catalog, showcase = [], userVLevel, userD
         reasonsByBook={reasonsByBook}
         onOpen={openDetail}
       />
+      {/* Curated shelves share the same introduction and preview flow. */}
+      <BookShelfRail title="삽화와 함께 읽기" hint="완료·진행 중인 작품을 한눈에" books={illustrated}
+        userVLevel={userVLevel} onOpen={openDetail} onBrowse={() => browseCategory({ illustration: 'available' })} />
+      <div className="books-reference__section">
+        <BookShelfRail title="추천 도서" icon={<BookOpen aria-hidden size={22} />} books={spotlight}
+          userVLevel={userVLevel} reasonsByBook={reasonsByBook} onOpen={openDetail} />
+      </div>
+
       {startHere.length > 0 && (
         <BookShelfRail
           title="이 책은 여기부터"
@@ -564,7 +565,9 @@ export function BooksExplorer({ books: catalog, showcase = [], userVLevel, userD
       {/* ③ Browse — 전체 탐색 */}
       {/* id=browse — 서가 머리의 「전체 탐색 ↓」 링크 목적지. scroll-mt 는 고정 헤더(88px)에 제목이 가리지 않게 */}
       <section id="browse" className="books-reference__catalogue flex scroll-mt-[96px] flex-col gap-4" aria-label="전체 도서 탐색">
-        <h2 className="font-display text-[15px] font-[700] text-[var(--t1)]">전체 탐색</h2>
+        <h2 className="font-display text-[15px] font-[700] text-[var(--t1)]">
+          전체 탐색 <span className="books-reference__catalogue-count">{books.length}권</span>
+        </h2>
 
         {/* 왼쪽 조건 레일 + 오른쪽 결과 — 참조 tines.com/library 의 「검색·분류 레일 288px + 본문」(1440 실측: 레일 x40 w288,
             본문 x400). 이전에는 조건 8줄(약 630px)이 결과 위를 막아 책 격자가 세 번째 화면에서야 시작했다(y 3137). */}

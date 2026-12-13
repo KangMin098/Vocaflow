@@ -49,8 +49,8 @@ export function BookQuickPicks({ filters, sort, diagnosed, hasAudio, hasComic, o
   if (visible.length === 0) return null
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]">
+    <div className="book-quick-picks flex flex-wrap items-center gap-2" role="group" aria-label="빠른 선택">
+      <span className="book-quick-picks__label break-keep font-display text-[12px] font-[700] text-[var(--t1)]" aria-hidden>
         빠른 선택
       </span>
       {visible.map((p) => {
@@ -63,7 +63,7 @@ export function BookQuickPicks({ filters, sort, diagnosed, hasAudio, hasComic, o
             type="button"
             aria-pressed={active}
             onClick={() => onApply(t.filters, t.sort)}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-[var(--r-full)] border px-3 py-2 font-display text-[12.5px] font-[700] transition-all active:scale-[0.97] ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-[var(--r-full)] border px-3 py-2 font-display text-[12.5px] font-[700] break-keep whitespace-nowrap transition-all active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ${
               active
                 ? 'border-[var(--p)] bg-[var(--p)] text-[var(--on-p)] shadow-[var(--sh-sm)]'
                 : 'border-[var(--bd)] bg-[var(--bg)] text-[var(--t1)] hover:border-[var(--p)] hover:bg-[var(--p-light)]'

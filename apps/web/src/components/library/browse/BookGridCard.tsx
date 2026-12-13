@@ -49,7 +49,11 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
             <GradientBookCover title={book.title} author={book.author} textTone={cover.textTone} compact />
           </div>}
           {state === 'completed' && <span className="book-title-card__status"><Check size={13} aria-hidden />완독</span>}
-          {state === 'in_progress' && <span className="book-title-card__status">읽는 중 · {book.progress_pct ?? 0}%</span>}
+          {state === 'in_progress' && <>
+            <span className="book-title-card__status">읽는 중 · {book.progress_pct ?? 0}%</span>
+            {/* 진행률을 표지 하단 막대로도 보여 여러 권의 진도를 한눈에 비교한다(숫자 라벨이 함께 있어 색만으로 전달하지 않는다). */}
+            <span className="book-title-card__progress" aria-hidden><span style={{ width: `${Math.max(0, Math.min(100, book.progress_pct ?? 0))}%` }} /></span>
+          </>}
           {state === 'enrolled' && <span className="book-title-card__status">내 학습</span>}
         </div>
         <div className="book-title-card__copy">
@@ -64,8 +68,8 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
             {book.has_audio && <span><Volume2 size={12} aria-hidden />오디오</span>}
             {book.has_comic && <ComicBadge variant="tile" />}
           </p>
-          {fit ? <p className="book-title-card__fit" style={{ color: fit.color }} title={`V${userVLevel} 학습자가 아는 단어 ${fit.coverage}%`}>
-            {fit.label} · 아는 단어 {fit.coverage}%
+          {fit ? <p className="book-title-card__fit book-title-card__fit--pill" data-fit={fit.tier} style={{ color: fit.color }} title={`V${userVLevel} 학습자가 아는 단어 ${fit.coverage}%`}>
+            <strong>{fit.label}</strong> · 아는 단어 {fit.coverage}%
           </p> : readable && readable.count > 0 ? <p className="book-title-card__fit">지금 읽을 수 있는 장 {readable.count}개</p>
             : reasons.length > 0 ? <p className="book-title-card__fit">{reasons[0]}</p> : null}
         </div>

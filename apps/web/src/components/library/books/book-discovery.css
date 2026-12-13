@@ -271,3 +271,17 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
   .book-spotlight__mural-track { animation-name: book-spotlight-reveal; animation-duration: var(--dur-loop-slow); animation-direction: alternate; will-change: opacity; }
   .book-spotlight__pagination { transform: none; left: auto; position: static; }
 }
+/* 디자인 개선(2026-12-14) — 카드 표지 일관성·진도 막대·적합도 배지·빠른 선택·전체 탐색 수 */
+.book-title-card__fallback { border-radius: inherit; }
+.book-title-card__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #0000002e; }
+.book-title-card__progress > span { display: block; height: 100%; background: #1d1d1f; border-radius: 0 2px 2px 0; }
+.book-title-card__status { bottom: 14px; }
+.book-title-card__fit--pill { display: inline-flex; flex-wrap: wrap; gap: 0 4px; align-items: baseline; margin-top: 8px; padding: 3px 8px; border-radius: 999px; background: #f5f5f7; border: 1px solid currentColor; word-break: keep-all; }
+.book-title-card__fit--pill strong { font-weight: 700; }
+.books-reference__catalogue-count { margin-left: 6px; font-weight: 400; color: #626267; font-size: .8em; }
+@media (max-width: 700px) {
+  .book-title-card__illustration span { display: none; }
+  .book-title-card__copy { padding-top: 10px; }
+  .book-quick-picks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .book-quick-picks > * { flex: 0 0 auto; }
+}
