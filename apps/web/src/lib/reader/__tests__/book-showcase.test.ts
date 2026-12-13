@@ -23,4 +23,10 @@ describe('discovery artwork selection', () => {
     }
     expect(new Set(images.map(image => image.src)).size).toBe(images.length)
   })
+
+  it('keeps technical-book diagrams out of the story mural', () => {
+    const CODE = 'e3691325-9f31-4265-9f6f-62568d27d4c8', AOSA = '9e5e497e-f7bd-47ec-820d-2a52003311a6'
+    expect(reviewedBookShowcase([CODE, AOSA])).toEqual([])
+    expect(reviewedBookShowcase([CODE, ANNE]).every(image => image.bookId === ANNE)).toBe(true)
+  })
 })

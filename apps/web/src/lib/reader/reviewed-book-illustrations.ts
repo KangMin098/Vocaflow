@@ -101,10 +101,13 @@ export function reviewedBookIllustrationStatus(bookId: string, chapterCount: num
   return summarizeBookIllustrations(editions, chapterCount)
 }
 
+/** 기술서(도표·다이어그램 삽화)는 이야기 그림 콜라주와 화풍이 맞지 않아 둘러보기 벽화에서 뺀다. 읽기 화면 삽화는 그대로다. */
+const SHOWCASE_EXCLUDED: ReadonlySet<string> = new Set([codeV2Reviewed.bookId, aosaVolume1.bookId])
+
 /** Lightweight discovery artwork from published book IDs; chapter text and hashes stay on the server. */
 export function reviewedBookShowcase(bookIds: readonly string[], metadataByBook?: ReadonlyMap<string, unknown>): BookShowcaseImage[] {
   const published = new Set(bookIds)
-  return books.filter(book => published.has(book.bookId)).slice(0, 12).flatMap(book =>
+  return books.filter(book => published.has(book.bookId) && !SHOWCASE_EXCLUDED.has(book.bookId)).slice(0, 12).flatMap(book =>
     book.chapters.slice(0, 2).flatMap(chapter => chapter.pages.filter(page => page.imageBase !== null).slice(0, 1).map(page => ({
       bookId: book.bookId,
       src: `${illustrationAssetBase(page.imageBase, metadataByBook?.get(book.bookId))}-720.webp`,
