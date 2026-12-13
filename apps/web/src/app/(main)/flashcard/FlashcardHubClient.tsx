@@ -68,8 +68,8 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
           empty ? undefined : (
             <Link
               href={href}
-              className="inline-flex min-h-11 items-center rounded-[var(--r-md)] px-5 font-display text-[length:var(--fs-15)] font-[700] text-white shadow-[var(--sh-sm)] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
-              style={{ background: FLASHCARD_INK }}
+              className="inline-flex min-h-11 items-center rounded-[var(--r-md)] px-5 font-display text-[length:var(--fs-15)] font-[700] bg-[var(--p)] text-[var(--on-p)] shadow-[var(--sh-sm)] hover:bg-[var(--p-hover)] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+              // 행동 색은 하나 — 보라 채움이 그 화면의 주 행동이다(DESIGN.md §0 색 행). 자홍은 모듈 표식(카드 테두리)에만 남긴다.
             >
               {sessionSize}장 시작하기
             </Link>
@@ -124,7 +124,8 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
         cta={{
           label: '시작하기',
           href,
-          accent: FLASHCARD_INK,
+          accent: 'var(--p)',
+          accentText: 'var(--on-p)',
           disabled: empty,
           disabledReason: '복습할 단어가 아직 없어요',
         }}
@@ -138,7 +139,7 @@ function NextCards({ words }: { words: string[] }) {
   if (words.length === 0) return null
   return (
     <div className="flex items-center gap-8 pt-2">
-      <div aria-hidden className="relative h-[72px] w-[168px] shrink-0">
+      <div aria-hidden className="relative h-[96px] w-[220px] shrink-0">
         {words.slice(1).map((_, i) => (
           <span
             key={i}
@@ -147,7 +148,7 @@ function NextCards({ words }: { words: string[] }) {
           />
         ))}
         <span
-          className="absolute inset-0 z-[2] flex items-center justify-center rounded-[var(--r-lg)] border bg-[var(--bg)] font-english text-[length:var(--fs-24)] font-[600] text-[var(--t1)] shadow-[var(--sh-sm)]"
+          className="absolute inset-0 z-[2] flex items-center justify-center rounded-[var(--r-lg)] border bg-[var(--bg)] font-english text-[length:var(--fs-32)] font-[600] text-[var(--t1)] shadow-[var(--sh-sm)]"
           style={{ borderColor: FLASHCARD_INK }}
         >
           {words[0]}

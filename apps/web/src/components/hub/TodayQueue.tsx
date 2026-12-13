@@ -65,6 +65,8 @@ const KIND_META: Record<
   },
 }
 
+const ORDER = ['risk', 'shaky', 'new', 'stable'] as const
+
 export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
   const total = buckets.reduce((s, b) => s + b.count, 0)
   const visibleBuckets = buckets.filter((b) => b.count > 0)
@@ -94,6 +96,8 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
       {/* 4단계 분포 가로 바 */}
       {/* 막대 전체를 하나의 그림으로 읽히게 한다 — 조각 div 에 aria-label 을 다는 것은
           role 없는 요소에 금지된 속성이라 axe(aria-prohibited-attr) 위반이었다. */}
+      {/* 한 상태뿐이면 막대는 한 색으로 꽉 찬 띠일 뿐 아무것도 말하지 않는다(2026-12-14 3인 채점) — 둘 이상일 때만 그린다. */}
+      {visibleBuckets.length > 1 && (
       <div
         className="mb-4 flex h-2 w-full overflow-hidden rounded-full bg-[var(--bg3)]"
         role="img"
@@ -112,10 +116,11 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
           )
         })}
       </div>
+      )}
 
-      {/* 4 카드 */}
-      <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
-        {(['risk', 'shaky', 'new', 'stable'] as const).map((kind) => {
+      {/* 단어가 있는 상태만 카드로 세운다 — 0 칸 셋이 화면 절반을 차지하던 것을(2026-12-14) 아래 한 줄로 접는다. */}
+      <ul className={`grid gap-2 ${visibleBuckets.length > 1 ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-1'}`}>
+        {ORDER.filter((kind) => visibleBuckets.length === 0 || (buckets.find((x) => x.kind === kind)?.count ?? 0) > 0).map((kind) => {
           const b = buckets.find((x) => x.kind === kind)
           const meta = KIND_META[kind]
           const count = b?.count ?? 0
@@ -159,6 +164,18 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
           )
         })}
       </ul>
+
+      {/* 0 인 상태는 한 줄 범례로 — 네 상태가 있다는 사실(기억 4색)은 남기고 면적은 쓰지 않는다 */}
+      {visibleBuckets.length > 0 && visibleBuckets.length < ORDER.length && (
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-[length:var(--fs-13)] text-[var(--t2)]">
+          {ORDER.filter((kind) => (buckets.find((x) => x.kind === kind)?.count ?? 0) === 0).map((kind) => (
+            <span key={kind} className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: KIND_META[kind].color }} aria-hidden />
+              {KIND_META[kind].label} 0
+            </span>
+          ))}
+        </p>
+      )}
 
       {/* 빈 상태 (전체 큐 0) */}
       {visibleBuckets.length === 0 && (
