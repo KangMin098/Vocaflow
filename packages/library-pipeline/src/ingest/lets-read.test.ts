@@ -164,3 +164,44 @@ describe("Let's Read", () => {
     await expect(ingestFromLetsRead(KABUGWASON, { fetchPreview: async () => book(KABUGWASON) })).rejects.toThrow(/CC BY·CC0 만/)
   })
 })
+
+describe("Let's Read — 2026-12-13 QA 결함(녹화한 실제 응답)", () => {
+  const BLAST_OFF = '52077cd2-7fe5-4f1d-8bf8-eff3867a449c' // API 글 자체에 「20 17」 「10 4s atellites」
+  const COUNT_LEGS = '10937fd4-86dc-4672-9033-2e8089f4cfe8' // 끝쪽이 그림만(alttext 있음)
+  const ANN = '5b07b88f-5740-444e-a801-675ac70523a7' // 연표·「Wonderful Weather Words」·「A Note on the Book」 뒷장
+
+  it('쪼개진 숫자를 잇는다 — 2017 · 104 satellites · 2006', () => {
+    const raw = letsReadRawBook(book(BLAST_OFF), NOW)
+    expect(raw.raw_content).toContain('in 2017 when it launched 104 satellites from a single rocket')
+    expect(raw.raw_content).toContain('in 2006')
+    expect(raw.raw_content).not.toMatch(/\b20 17\b|10 4s|atellites\b(?<!satellites)/)
+    // 수 세기 그림책의 머리 숫자는 그대로
+    expect(raw.raw_content).toContain('12 dreamy constellations')
+    assertAligned(raw)
+  })
+
+  it('그림만 있는 끝쪽은 \' \' 문단으로 남고 그림 idx 가 문단 수보다 작다', () => {
+    const raw = letsReadRawBook(book(COUNT_LEGS), NOW)
+    const paras = assertAligned(raw)
+    expect(paras.at(-1)).toBe(' ')
+    expect(raw.illustrations!.at(-1)!.idx).toBe(paras.length - 1)
+  })
+
+  it('끝쪽 뒷장(연표·낱말 풀이·책 소개 글)을 본문에서 뺀다', () => {
+    const raw = letsReadRawBook(book(ANN), NOW)
+    const paras = assertAligned(raw)
+    expect(raw.raw_content).not.toMatch(/A Timeline|Wonderful Weather Words|A Note on the Book|19 18|1918 - Anna/)
+    expect(paras.at(-1)).toMatch(/^Anna Mani became one of the wisest weather scientists/)
+  })
+})
+
+describe('repairSplitNumbers', () => {
+  it('연도·경계 밀림만 잇고 수 세기·서수·시각은 두다', async () => {
+    const { repairSplitNumbers } = await import('./_picture-book')
+    expect(repairSplitNumbers('23 August, 19 18 - born')).toBe('23 August, 1918 - born')
+    expect(repairSplitNumbers('after 35 0y ears')).toBe('after 350 years')
+    expect(repairSplitNumbers('17 18 19 20')).toBe('17 18 19 20')
+    expect(repairSplitNumbers('the 10 4th time')).toBe('the 10 4th time')
+    expect(repairSplitNumbers('at 10:15 20 cats')).toBe('at 10:15 20 cats')
+  })
+})

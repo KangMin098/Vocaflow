@@ -875,6 +875,1102 @@
      "deleted": false
     }
    ]
+  },
+  "52077cd2-7fe5-4f1d-8bf8-eff3867a449c": {
+   "id": "52077cd2-7fe5-4f1d-8bf8-eff3867a449c",
+   "masterBookId": "52077cd2-7fe5-4f1d-8bf8-eff3867a449c",
+   "name": "3…2…1… Blast Off",
+   "description": "This count-down book introduces readers to fascinating celestial objects, to space concepts and to the people involved in the various facets of astronomy. It may just inspire them to take a step towards a career in astronomy. Come, let us go space travelling!",
+   "coverImageUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/e5535e2d-8143-4588-ad47-1c0e3d207bf7.jpeg",
+   "languageId": "4846240843956224",
+   "signLanguageId": null,
+   "signLanguage": null,
+   "license": "CC-BY-4.0",
+   "masterBookMetaData": {
+    "title": "3…2…1… Blast Off",
+    "readingLevel": "3",
+    "description": "This count-down book introduces readers to fascinating celestial objects, to space concepts and to the people involved in the various facets of astronomy. It may just inspire them to take a step towards a career in astronomy. Come, let us go space travelling!",
+    "publisher": null,
+    "authors": [],
+    "illustrator": "",
+    "collaboratorsByRole": {
+     "EDITOR": [],
+     "AUTHOR": [
+      {
+       "createdDate": 0,
+       "lastUpdated": 1634636525764,
+       "id": 5714529418739712,
+       "name": "Sheela Preuitt",
+       "localizedName": "Sheela Preuitt",
+       "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/6e3ad9de-b290-48d4-870c-79d744348ff7.png",
+       "imgServingUrl": null,
+       "country": "",
+       "bio": "",
+       "roles": [
+        "AUTHOR"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      },
+      {
+       "createdDate": 0,
+       "lastUpdated": 1634636639987,
+       "id": 6538297834733568,
+       "name": "Praba Ram",
+       "localizedName": "Praba Ram",
+       "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/6e3ad9de-b290-48d4-870c-79d744348ff7.png",
+       "imgServingUrl": null,
+       "country": "",
+       "bio": "",
+       "roles": [
+        "AUTHOR"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      }
+     ],
+     "CONTRIBUTOR": [],
+     "ILLUSTRATOR": [
+      {
+       "createdDate": 0,
+       "lastUpdated": 1634636600025,
+       "id": 6199143664975872,
+       "name": "Vidyun Sabhaney",
+       "localizedName": "Vidyun Sabhaney",
+       "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/6e3ad9de-b290-48d4-870c-79d744348ff7.png",
+       "imgServingUrl": null,
+       "country": "India",
+       "bio": "",
+       "roles": [
+        "ILLUSTRATOR"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      }
+     ],
+     "NARRATOR": [],
+     "PUBLISHER": [
+      {
+       "createdDate": 0,
+       "lastUpdated": 1634636519346,
+       "id": 5706515423952896,
+       "name": "Pratham Books",
+       "localizedName": "Pratham Books",
+       "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/cfc6a6bf-18df-46c9-ac9c-7ce3645cdf65.png",
+       "imgServingUrl": null,
+       "country": "India",
+       "bio": "",
+       "roles": [
+        "PUBLISHER"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      }
+     ],
+     "DESIGNER": [],
+     "ORGANIZATION": [],
+     "SIGNER": [],
+     "AMBASSADOR": []
+    },
+    "license": "CC-BY-4.0",
+    "originalUrl": "https://storyweaver.org.in/stories/25462-3-2-1-blast-off",
+    "languageName": "English"
+   },
+   "collaboratorsByRole": {
+    "EDITOR": [],
+    "AUTHOR": [
+     {
+      "createdDate": 0,
+      "lastUpdated": 1634636525764,
+      "id": 5714529418739712,
+      "name": "Sheela Preuitt",
+      "localizedName": "Sheela Preuitt",
+      "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/6e3ad9de-b290-48d4-870c-79d744348ff7.png",
+      "imgServingUrl": null,
+      "country": "",
+      "bio": "",
+      "roles": [
+       "AUTHOR"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     },
+     {
+      "createdDate": 0,
+      "lastUpdated": 1634636639987,
+      "id": 6538297834733568,
+      "name": "Praba Ram",
+      "localizedName": "Praba Ram",
+      "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/6e3ad9de-b290-48d4-870c-79d744348ff7.png",
+      "imgServingUrl": null,
+      "country": "",
+      "bio": "",
+      "roles": [
+       "AUTHOR"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     }
+    ],
+    "CONTRIBUTOR": [],
+    "ILLUSTRATOR": [
+     {
+      "createdDate": 0,
+      "lastUpdated": 1634636600025,
+      "id": 6199143664975872,
+      "name": "Vidyun Sabhaney",
+      "localizedName": "Vidyun Sabhaney",
+      "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/6e3ad9de-b290-48d4-870c-79d744348ff7.png",
+      "imgServingUrl": null,
+      "country": "India",
+      "bio": "",
+      "roles": [
+       "ILLUSTRATOR"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     }
+    ],
+    "NARRATOR": [],
+    "PUBLISHER": [
+     {
+      "createdDate": 0,
+      "lastUpdated": 1634636519346,
+      "id": 5706515423952896,
+      "name": "Pratham Books",
+      "localizedName": "Pratham Books",
+      "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/cfc6a6bf-18df-46c9-ac9c-7ce3645cdf65.png",
+      "imgServingUrl": null,
+      "country": "India",
+      "bio": "",
+      "roles": [
+       "PUBLISHER"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     }
+    ],
+    "DESIGNER": [],
+    "ORGANIZATION": [],
+    "SIGNER": [],
+    "AMBASSADOR": []
+   },
+   "readingLevel": "3",
+   "totalPages": 24,
+   "originalUrl": "https://storyweaver.org.in/stories/25462-3-2-1-blast-off",
+   "slug": null,
+   "notes": null,
+   "pages": [
+    {
+     "pageNum": 2,
+     "extractedLongContentValue": "12 dreamy constellations floating in space\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_2.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-2.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 3,
+     "extractedLongContentValue": "A CONSTELLATION is a group of stars that forms a pattern in the sky.  <br/>It sometimes looks like a mythological character or an animal  if you have a good imagination. <br/>Cygnus, Lacerta, Triangulum, Cepheus, the Little Dipper, Lynx, Draco, Hercules, the Big Dipper, Scutum and Orion are names of the constellations on the previous page.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_3.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-3.jpg",
+     "imageWidth": 959,
+     "imageHeight": 687,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 4,
+     "extractedLongContentValue": "11 shiny satellites up in the sky\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_4.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-4.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 5,
+     "extractedLongContentValue": "A SATELLITE is an object that goes around a planet or a star.  Earth has a natural satellite -- the moon. Artificial satellites are launched into space for communications, astronomy,  and weather studies.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_5.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-5.jpg",
+     "imageWidth": 959,
+     "imageHeight": 687,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 6,
+     "extractedLongContentValue": "10 busy engineers working on a rocket\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_6.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-6.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 7,
+     "extractedLongContentValue": "Mechanical ENGINEERS, electrical ENGINEERS,  and electronics ENGINEERS work together  to assemble a rocket.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_7.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-7.jpg",
+     "imageWidth": 959,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 8,
+     "extractedLongContentValue": "9  expert scientists calculating the orbit <br/>SCIENTISTS figure out what path the satellite will take when it is in space.  The path was called orbit.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_8.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-8.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 9,
+     "extractedLongContentValue": "8  stable planets going around the sun\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_9.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-9.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 10,
+     "extractedLongContentValue": "Four rocky inner PLANETS -- Mercury, Venus, Earth, Mars -- and four gassy outer PLANETS -- Jupiter, Saturn, Uranus,  Neptune -- make up the eight major PLANETS of our solar system.  <br/>Pluto used to be the ninth planet but in 20 06 ,International Astronomical Union (IAU)  decided that Pluto was a dwarf planet.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_10.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-10.jpg",
+     "imageWidth": 959,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 11,
+     "extractedLongContentValue": "7  icy comets passing through\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_11.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-11.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 12,
+     "extractedLongContentValue": "COMETS are large chunks of ice, rock and gas. They orbit the Sun, but are usually far from Earth. As they pass, they leave a trail that looks like a tail. Some famous comets are Hale-Bopp, Halley,  Hyakutake and Shoemaker-Levy.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_12.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-12.jpg",
+     "imageWidth": 959,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 13,
+     "extractedLongContentValue": "6  curious people looking through telescopes\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_13.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-13.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 14,
+     "extractedLongContentValue": "TELESCOPES help us see objects that are far, far away like the comets, stars, planets, and moons.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_14.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-14.jpg",
+     "imageWidth": 959,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 15,
+     "extractedLongContentValue": "5  small dwarf planets hanging around\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_15.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-15.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 16,
+     "extractedLongContentValue": "DWARF PLANETS are like planets but they are much smaller and they do not yet have a clear path around the Sun. This means that objects like asteroids and comets litter their path. Pluto, Ceres, Eris, Makemake and Haumea make up the five recognized dwarf planets of our solar system.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_16.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-16.jpg",
+     "imageWidth": 959,
+     "imageHeight": 687,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 17,
+     "extractedLongContentValue": "4  careful workers fueling the rocket\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_17.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-17.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 18,
+     "extractedLongContentValue": "Just like cars need petrol to run, rockets need FUEL to take off and do their job. Rockets can use both liquid fuel and solid fuel.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_18.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-18.jpg",
+     "imageWidth": 959,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 19,
+     "extractedLongContentValue": "3  skilled astronauts in their spacesuits\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_19.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-19.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 20,
+     "extractedLongContentValue": "SPACESUITS protect astronauts in space.  Suits have oxygen supplies for astronauts to breathe,  and also water to drink.  <br/>They prevent astronauts from getting too hot or too cold, and keep them safe from space dust.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_20.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-20.jpg",
+     "imageWidth": 959,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 21,
+     "extractedLongContentValue": "2  eager kids at the mission control centre...\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_21.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-21.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 22,
+     "extractedLongContentValue": "MISSION CONTROL CENTRE is a room where team leaders  get together and make sure the launch goes smoothly and everything works as designed till the mission is complete.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_22.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-22.jpg",
+     "imageWidth": 959,
+     "imageHeight": 687,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 23,
+     "extractedLongContentValue": "1  roaring rocket ready to soar! <br/>A ROCKET is a self-propelled vehicle that can shoot into space.  It is used to launch man-made satellites into space.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_23.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-23.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 24,
+     "extractedLongContentValue": "Blast-off!\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_24.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-24.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 25,
+     "extractedLongContentValue": "India created a world record in 20 17 when it launched 10 4s atellites from a single rocket, PSLV-C37 . <br/>Scientists at the Indian Space Research Organisation (ISRO)  launched the rocket from the Satish Dhawan Space Centre in Sriharikota, Andhra Pradesh.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/52077cd2-7fe5-4f1d-8bf8-eff3867a449c/image_25.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-25.jpg",
+     "imageWidth": 959,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    }
+   ]
+  },
+  "10937fd4-86dc-4672-9033-2e8089f4cfe8": {
+   "id": "3137f9b1-a8b4-4b5c-8f7b-a7ee03ea9505",
+   "masterBookId": "10937fd4-86dc-4672-9033-2e8089f4cfe8",
+   "name": "Let's Count Legs",
+   "description": "Whose legs are these? Let's count them!",
+   "coverImageUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/1b2a5f27-c733-4ee6-bd74-f76bd0f9a50e.jpg",
+   "languageId": "4846240843956224",
+   "signLanguageId": null,
+   "signLanguage": null,
+   "license": "CC-BY-4.0",
+   "masterBookMetaData": {
+    "title": "តស់យើងរាប់ជើង",
+    "readingLevel": "1",
+    "description": "ជើ់ងអ្នកណាខ្លះហ្នឹង តោះយើងនាំគ្នារាប់ជើង។",
+    "publisher": null,
+    "authors": [],
+    "illustrator": "",
+    "collaboratorsByRole": {
+     "EDITOR": [],
+     "AUTHOR": [
+      {
+       "createdDate": 0,
+       "lastUpdated": 1634636238754,
+       "id": 5096850923192320,
+       "name": "Komar Rien Komar Cheh",
+       "localizedName": "Komar Rien Komar Cheh",
+       "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/b78d9d48-80af-4eef-9df4-577d374f032a.png",
+       "imgServingUrl": null,
+       "country": "Cambodia",
+       "bio": "",
+       "roles": [
+        "AUTHOR",
+        "ORGANIZATION"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      }
+     ],
+     "CONTRIBUTOR": [],
+     "ILLUSTRATOR": [
+      {
+       "createdDate": 0,
+       "lastUpdated": 1634636510285,
+       "id": 5694267049639936,
+       "name": "Meas SovannaraI",
+       "localizedName": "Meas SovannaraI",
+       "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/9284e202-bc45-4e47-96e0-0cc2bb3c42f5.jpg",
+       "imgServingUrl": null,
+       "country": "Cambodia",
+       "bio": "",
+       "roles": [
+        "ILLUSTRATOR"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      }
+     ],
+     "NARRATOR": [],
+     "PUBLISHER": [
+      {
+       "createdDate": 0,
+       "lastUpdated": 1634636530298,
+       "id": 5720038195593216,
+       "name": "The Asia Foundation - Let's Read",
+       "localizedName": "The Asia Foundation - Let's Read",
+       "photoUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/db659bd8-7886-491c-b365-a3048617da94.jpg",
+       "imgServingUrl": null,
+       "country": "United States",
+       "bio": "",
+       "roles": [
+        "PUBLISHER",
+        "AUTHOR"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      }
+     ],
+     "DESIGNER": [],
+     "ORGANIZATION": [],
+     "SIGNER": [
+      {
+       "createdDate": 1645231233223,
+       "lastUpdated": 1645231233251,
+       "id": 5244354038857728,
+       "name": "Kumar Regmi",
+       "localizedName": "कुमार रेग्मी",
+       "photoUrl": "",
+       "imgServingUrl": null,
+       "country": "Nepal",
+       "bio": "",
+       "roles": [
+        "SIGNER"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      }
+     ],
+     "AMBASSADOR": []
+    },
+    "license": "CC-BY-4.0",
+    "originalUrl": "https://www.letsreadasia.org",
+    "languageName": "ភាសាខ្មែរ"
+   },
+   "collaboratorsByRole": {
+    "EDITOR": [],
+    "AUTHOR": [
+     {
+      "createdDate": 0,
+      "lastUpdated": 1634636238754,
+      "id": 5096850923192320,
+      "name": "Komar Rien Komar Cheh",
+      "localizedName": "Komar Rien Komar Cheh",
+      "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/b78d9d48-80af-4eef-9df4-577d374f032a.png",
+      "imgServingUrl": null,
+      "country": "Cambodia",
+      "bio": "",
+      "roles": [
+       "AUTHOR",
+       "ORGANIZATION"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     }
+    ],
+    "CONTRIBUTOR": [],
+    "ILLUSTRATOR": [
+     {
+      "createdDate": 0,
+      "lastUpdated": 1634636510285,
+      "id": 5694267049639936,
+      "name": "Meas SovannaraI",
+      "localizedName": "Meas SovannaraI",
+      "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/9284e202-bc45-4e47-96e0-0cc2bb3c42f5.jpg",
+      "imgServingUrl": null,
+      "country": "Cambodia",
+      "bio": "",
+      "roles": [
+       "ILLUSTRATOR"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     }
+    ],
+    "NARRATOR": [],
+    "PUBLISHER": [
+     {
+      "createdDate": 0,
+      "lastUpdated": 1634636530298,
+      "id": 5720038195593216,
+      "name": "The Asia Foundation - Let's Read",
+      "localizedName": "The Asia Foundation - Let's Read",
+      "photoUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/db659bd8-7886-491c-b365-a3048617da94.jpg",
+      "imgServingUrl": null,
+      "country": "United States",
+      "bio": "",
+      "roles": [
+       "PUBLISHER",
+       "AUTHOR"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     }
+    ],
+    "DESIGNER": [],
+    "ORGANIZATION": [],
+    "SIGNER": [
+     {
+      "createdDate": 1645231233223,
+      "lastUpdated": 1645231233251,
+      "id": 5244354038857728,
+      "name": "Kumar Regmi",
+      "localizedName": "कुमार रेग्मी",
+      "photoUrl": "",
+      "imgServingUrl": null,
+      "country": "Nepal",
+      "bio": "",
+      "roles": [
+       "SIGNER"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     }
+    ],
+    "AMBASSADOR": []
+   },
+   "readingLevel": "1",
+   "totalPages": 9,
+   "originalUrl": "https://www.letsreadasia.org",
+   "slug": "lets-count-legs",
+   "notes": null,
+   "pages": [
+    {
+     "pageNum": 1,
+     "extractedLongContentValue": "Bird has two legs.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/10937fd4-86dc-4672-9033-2e8089f4cfe8/Images/p-3.jpg",
+     "imageType": null,
+     "imageName": "p-1.jpg",
+     "imageWidth": 425,
+     "imageHeight": 600,
+     "alttext": "A brown bird with two legs sitting on a branch.",
+     "deleted": false
+    },
+    {
+     "pageNum": 2,
+     "extractedLongContentValue": "Egret has two legs too.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/10937fd4-86dc-4672-9033-2e8089f4cfe8/Images/p-4.jpg",
+     "imageType": null,
+     "imageName": "p-2.jpg",
+     "imageWidth": 425,
+     "imageHeight": 600,
+     "alttext": "A white egret with two legs.",
+     "deleted": false
+    },
+    {
+     "pageNum": 3,
+     "extractedLongContentValue": "Cow has four legs.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/10937fd4-86dc-4672-9033-2e8089f4cfe8/Images/p-5.jpg",
+     "imageType": null,
+     "imageName": "p-3.jpg",
+     "imageWidth": 425,
+     "imageHeight": 600,
+     "alttext": "A cow with four legs and an egret on his back.",
+     "deleted": false
+    },
+    {
+     "pageNum": 4,
+     "extractedLongContentValue": "Elephant has four legs too.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/10937fd4-86dc-4672-9033-2e8089f4cfe8/Images/p-6.jpg",
+     "imageType": null,
+     "imageName": "p-4.jpg",
+     "imageWidth": 425,
+     "imageHeight": 600,
+     "alttext": "An elephant with four legs and a fly on his back.",
+     "deleted": false
+    },
+    {
+     "pageNum": 5,
+     "extractedLongContentValue": "Cicada has six legs.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/10937fd4-86dc-4672-9033-2e8089f4cfe8/Images/p-7.jpg",
+     "imageType": null,
+     "imageName": "p-5.jpg",
+     "imageWidth": 425,
+     "imageHeight": 600,
+     "alttext": "A grasshopper with six legs lying on his back on a branch.",
+     "deleted": false
+    },
+    {
+     "pageNum": 6,
+     "extractedLongContentValue": "Firefly has six legs too.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/10937fd4-86dc-4672-9033-2e8089f4cfe8/Images/p-8.jpg",
+     "imageType": null,
+     "imageName": "p-6.jpg",
+     "imageWidth": 425,
+     "imageHeight": 600,
+     "alttext": "A firefly with six legs glowing in the dark.",
+     "deleted": false
+    },
+    {
+     "pageNum": 7,
+     "extractedLongContentValue": "Spider has eight legs.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/10937fd4-86dc-4672-9033-2e8089f4cfe8/Images/p-9.jpg",
+     "imageType": null,
+     "imageName": "p-7.jpg",
+     "imageWidth": 425,
+     "imageHeight": 600,
+     "alttext": "A spider with eight legs in his web.",
+     "deleted": false
+    },
+    {
+     "pageNum": 8,
+     "extractedLongContentValue": "Octopus has eight legs too.<br/>\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/10937fd4-86dc-4672-9033-2e8089f4cfe8/Images/p-10.jpg",
+     "imageType": null,
+     "imageName": "p-8.jpg",
+     "imageWidth": 425,
+     "imageHeight": 600,
+     "alttext": "An octopus with eight legs holding a pencil and a ruler.",
+     "deleted": false
+    },
+    {
+     "pageNum": 9,
+     "extractedLongContentValue": "",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/10937fd4-86dc-4672-9033-2e8089f4cfe8/Images/p-11.jpg",
+     "imageType": null,
+     "imageName": "p-9.jpg",
+     "imageWidth": 425,
+     "imageHeight": 600,
+     "alttext": "A cow, a spider, a bird, a firefly, an egret, an elephant, an octopus and a grasshopper.",
+     "deleted": false
+    }
+   ]
+  },
+  "5b07b88f-5740-444e-a801-675ac70523a7": {
+   "id": "5b07b88f-5740-444e-a801-675ac70523a7",
+   "masterBookId": "5b07b88f-5740-444e-a801-675ac70523a7",
+   "name": "Ann's Extraordinary Experiment",
+   "description": "Anna Mani was an Indian scientist who loved to read about the world around her. Peek into her eighth birthday party and follow her through her extraordinary scientific adventures.",
+   "coverImageUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/ec777cba-e55f-406d-897c-ed1f6dece376.jpeg",
+   "languageId": "4846240843956224",
+   "signLanguageId": null,
+   "signLanguage": null,
+   "license": "CC-BY-4.0",
+   "masterBookMetaData": {
+    "title": "Ann's Extraordinary Experiment",
+    "readingLevel": "3",
+    "description": "Anna Mani was an Indian scientist who loved to read about the world around her. Peek into her eighth birthday party and follow her through her extraordinary scientific adventures.",
+    "publisher": null,
+    "authors": [],
+    "illustrator": "",
+    "collaboratorsByRole": {
+     "EDITOR": [],
+     "AUTHOR": [
+      {
+       "createdDate": 0,
+       "lastUpdated": 1634636225956,
+       "id": 5037372728147968,
+       "name": "Nandita Jayaraj",
+       "localizedName": "Nandita Jayaraj",
+       "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/6e3ad9de-b290-48d4-870c-79d744348ff7.png",
+       "imgServingUrl": null,
+       "country": "India",
+       "bio": "",
+       "roles": [
+        "AUTHOR"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      }
+     ],
+     "CONTRIBUTOR": [],
+     "ILLUSTRATOR": [
+      {
+       "createdDate": 0,
+       "lastUpdated": 1634636619154,
+       "id": 6297527806590976,
+       "name": "Priya Kuriyan",
+       "localizedName": "Priya Kuriyan",
+       "photoUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/f99948ee-faf0-4e58-ad73-6fdcfaeecee1.png",
+       "imgServingUrl": null,
+       "country": "India",
+       "bio": "",
+       "roles": [
+        "ILLUSTRATOR"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      }
+     ],
+     "NARRATOR": [],
+     "PUBLISHER": [
+      {
+       "createdDate": 0,
+       "lastUpdated": 1634636519346,
+       "id": 5706515423952896,
+       "name": "Pratham Books",
+       "localizedName": "Pratham Books",
+       "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/cfc6a6bf-18df-46c9-ac9c-7ce3645cdf65.png",
+       "imgServingUrl": null,
+       "country": "India",
+       "bio": "",
+       "roles": [
+        "PUBLISHER"
+       ],
+       "deleted": false,
+       "isDeleted": false
+      }
+     ],
+     "DESIGNER": [],
+     "ORGANIZATION": [],
+     "SIGNER": [],
+     "AMBASSADOR": []
+    },
+    "license": "CC-BY-4.0",
+    "originalUrl": "https://storyweaver.org.in/stories/28270-anna-s-extraordinary-experiments-with-weather",
+    "languageName": "English"
+   },
+   "collaboratorsByRole": {
+    "EDITOR": [],
+    "AUTHOR": [
+     {
+      "createdDate": 0,
+      "lastUpdated": 1634636225956,
+      "id": 5037372728147968,
+      "name": "Nandita Jayaraj",
+      "localizedName": "Nandita Jayaraj",
+      "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/6e3ad9de-b290-48d4-870c-79d744348ff7.png",
+      "imgServingUrl": null,
+      "country": "India",
+      "bio": "",
+      "roles": [
+       "AUTHOR"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     }
+    ],
+    "CONTRIBUTOR": [],
+    "ILLUSTRATOR": [
+     {
+      "createdDate": 0,
+      "lastUpdated": 1634636619154,
+      "id": 6297527806590976,
+      "name": "Priya Kuriyan",
+      "localizedName": "Priya Kuriyan",
+      "photoUrl": "http://storage.googleapis.com/lets-read-asia/assets/images/f99948ee-faf0-4e58-ad73-6fdcfaeecee1.png",
+      "imgServingUrl": null,
+      "country": "India",
+      "bio": "",
+      "roles": [
+       "ILLUSTRATOR"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     }
+    ],
+    "NARRATOR": [],
+    "PUBLISHER": [
+     {
+      "createdDate": 0,
+      "lastUpdated": 1634636519346,
+      "id": 5706515423952896,
+      "name": "Pratham Books",
+      "localizedName": "Pratham Books",
+      "photoUrl": "http://storage.googleapis.com/lets-read-asia//image/cfc6a6bf-18df-46c9-ac9c-7ce3645cdf65.png",
+      "imgServingUrl": null,
+      "country": "India",
+      "bio": "",
+      "roles": [
+       "PUBLISHER"
+      ],
+      "deleted": false,
+      "isDeleted": false
+     }
+    ],
+    "DESIGNER": [],
+    "ORGANIZATION": [],
+    "SIGNER": [],
+    "AMBASSADOR": []
+   },
+   "readingLevel": "3",
+   "totalPages": 18,
+   "originalUrl": "https://storyweaver.org.in/stories/28270-anna-s-extraordinary-experiments-with-weather",
+   "slug": null,
+   "notes": null,
+   "pages": [
+    {
+     "pageNum": 2,
+     "extractedLongContentValue": "\"Foooo! Foooo!\" Anna Mani blew out all eight candles on her birthday cake. <br/>\"Happy Birthday, Anna!\" shouted her brothers and sisters. <br/>Anna had a big family and a big house on a hill. But on her birthday, she had only one small wish.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_2.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-2.jpg",
+     "imageWidth": 959,
+     "imageHeight": 459,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 3,
+     "extractedLongContentValue": "Anna tore open her birthday gift and peered in. <br/>There was something sparkling inside. <br/>\"Diamond earrings? Aiyye!\" She did not want diamond earrings. <br/>They were expensive and useless! <br/>Do you know what Anna really wished for? <br/>Books, books and more books!\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_3.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-3.jpg",
+     "imageWidth": 959,
+     "imageHeight": 459,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 4,
+     "extractedLongContentValue": "\"We have books at home!\" said her brother. But Anna had already read those. <br/>\"There are more in the library!\" pointed out her grandfather. But Anna had read those too! <br/>She marched into her room. \"Hmmph!\"\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_4.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-4.jpg",
+     "imageWidth": 639,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 5,
+     "extractedLongContentValue": "Later that day, there was a knock on Anna’s door. But there was nobody outside! <br/>Instead, there lay a big box at her doorstep. <br/>\"This better not be more jewellery!\" she said loudly. It wasn’t. It was a brand new set of Encyclopaedia books! <br/>\"So many books. Hurray!\" Anna ran around her house, hugging everyone.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_5.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-5.jpg",
+     "imageWidth": 639,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 6,
+     "extractedLongContentValue": "Many years later, and many, many, many books later, Anna found a job in the laboratory of a famous scientist. <br/>\"What should I do here?\" asked Anna. The scientist pointed to a box. <br/>What do you think she found inside?\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_6.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-6.jpg",
+     "imageWidth": 959,
+     "imageHeight": 459,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 7,
+     "extractedLongContentValue": "\"Diamonds? Aiyyyye!\" said Anna. <br/>But this time, the diamonds were not to be worn. They were for experiments. <br/>The scientist wanted Anna to find out what makes diamonds shine. So she read books about diamonds. <br/>Books, books and more books!\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_7.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-7.jpg",
+     "imageWidth": 639,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 8,
+     "extractedLongContentValue": "Being a scientist was the best! She could study anything she wanted. <br/>Anna did like things that shine. And what shines brighter than diamonds? <br/>The sun! <br/>So Anna read books about the sun, sunlight and the weather. <br/>Books, books and more books!\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_8.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-8.jpg",
+     "imageWidth": 959,
+     "imageHeight": 459,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 9,
+     "extractedLongContentValue": "Anna did hundreds of experiments. <br/>She built many gadgets that could measure the weather of a place.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_9.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-9.jpg",
+     "imageWidth": 959,
+     "imageHeight": 516,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 10,
+     "extractedLongContentValue": "How sunny is it in Bombay? <br/>Anna built a gadget to measure that. <br/>How windy is it in Madras? <br/>Anna built a gadget for that too.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_10.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-10.jpg",
+     "imageWidth": 959,
+     "imageHeight": 459,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 11,
+     "extractedLongContentValue": "Her favourite gadget took many months to build. <br/>It is a special balloon called an ozonesonde. It has a small machine fixed to it. The machine can measure a gas found in air called ozone. <br/>It can fly really high. <br/>Look, there goes Anna’s ozonesonde!\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_11.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-11.jpg",
+     "imageWidth": 959,
+     "imageHeight": 687,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 12,
+     "extractedLongContentValue": "",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_12.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-12.jpg",
+     "imageWidth": 959,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 13,
+     "extractedLongContentValue": "Guess how many gadgets Anna Mani built in all? <br/>Nearly one hundred weather gadgets! <br/>She even had her own factory where these were made. It was as if she could build anything!\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_13.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-13.jpg",
+     "imageWidth": 959,
+     "imageHeight": 693,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 14,
+     "extractedLongContentValue": "",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_14.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-14.jpg",
+     "imageWidth": 959,
+     "imageHeight": 689,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 15,
+     "extractedLongContentValue": "Anna Mani became one of the wisest weather scientists in India. <br/>Even as she grew older and more well known, her best friends remained the same. <br/>Books, books and more books!\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_15.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-15.jpg",
+     "imageWidth": 639,
+     "imageHeight": 687,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 16,
+     "extractedLongContentValue": "Life &amp; Times of Anna: A Timeline<br/>\t<br/>23 August, 19 18 - Anna Mani is born in Peermedu in Kerala. <br/>19 40 - She gets a scholarship to work at CV Raman’s laboratory in Bangalore. <br/>19 45 - She leaves for England to study Meteorology. <br/>19 48 - She returns and joins the Indian Meteorological Department in Pune.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_16.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-16.jpg",
+     "imageWidth": 479,
+     "imageHeight": 688,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 17,
+     "extractedLongContentValue": "19 62 - She starts work on the ozonesonde project. <br/>19 76 - She retires as Deputy Director General of the Indian Meteorological department. <br/>In the 19 80 s(exact year unknown) - She starts her own company to manufacture her gadgets. <br/>16 August, 20 01 - Anna Mani passes away in Kerala.\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_17.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-17.jpg",
+     "imageWidth": 479,
+     "imageHeight": 688,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 18,
+     "extractedLongContentValue": "Wonderful Weather Words  <br/> Meteorologist (say it like this: ‘meet-your-all-o-jist’): <br/>A meteorologist is a scientist who studies the weather and climate of a region. Anna Mani was one of the best meteorologists there ever was!<br/>\t<br/>Ozonesonde (say it like this: ‘oh-zone-sond’): <br/>Ozonesondes are balloons which fly high up into the sky. The balloons have gadgets fixed to them which measure the amount of ozone present in the air. Ozone is important because it blocks out harmful light coming from the sun. Too little ozone high up in in the sky means we are in trouble!<br/>\t<br/>If you could be a scientist, what would you want to study?\n",
+     "imageUrl": "https://storage.googleapis.com/lets-read-asia/5b07b88f-5740-444e-a801-675ac70523a7/image_18.jpg",
+     "imageType": "image/jpeg",
+     "imageName": "p-18.jpg",
+     "imageWidth": 479,
+     "imageHeight": 688,
+     "alttext": null,
+     "deleted": false
+    },
+    {
+     "pageNum": 19,
+     "extractedLongContentValue": "A Note on the Book <br/>This story is a work of creative non-fiction based on the life of Anna Mani.\n",
+     "imageUrl": "",
+     "imageType": null,
+     "imageName": "p-19.jpg",
+     "imageWidth": 0,
+     "imageHeight": 0,
+     "alttext": null,
+     "deleted": false
+    }
+   ]
   }
  }
 }

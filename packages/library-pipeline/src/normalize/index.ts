@@ -18,7 +18,10 @@ export function normalizeBook(raw: RawBook): NormalizedBook {
             stripIllustrations(removeTableOfContents(extractBody(raw.raw_content))),
           ),
         )
-      : reflowSoftHyphens(normalizePunctuation(raw.raw_content))
+      : // 쪽 그림(illustrations[].idx = 문단 번호)이 있는 책은 ' ' 문단 자리를 지우면 안 된다
+        reflowSoftHyphens(normalizePunctuation(raw.raw_content), {
+          preserveParagraphSlots: (raw.illustrations?.length ?? 0) > 0,
+        })
 
   return {
     raw,
