@@ -412,9 +412,9 @@ function PostcardView({ card, album, fresh, canSpeak, voice }: { card: AlbumCard
     <figure className="play-postcard-photo" data-fit={scene.fit} data-time={shot.time} data-pose={shot.pose} data-dark={scene.dark || undefined}
       aria-label={`${place.name} ${TIME_NAME[shot.time]} 사진`}>
       <span className="play-postcard-scene" style={{ backgroundColor: scene.sky, backgroundImage: `url(${scene.src})` }}>
-        <PlaceScenery place={card.place} time={shot.time} color={place.color} />
+        {!scene.art && <PlaceScenery place={card.place} time={shot.time} color={place.color} />}
       </span>
-      <span className="play-postcard-landmark"><PlaceLandmark place={card.place} color={place.color} /></span>
+      {!scene.art && <span className="play-postcard-landmark"><PlaceLandmark place={card.place} color={place.color} /></span>}
       <span className="play-postcard-buddy-wrap">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {buddy && <img className="play-postcard-buddy" src={buddy} alt="" width={120} height={120} draggable={false} />}

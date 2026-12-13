@@ -858,7 +858,7 @@ html[data-reduced-motion=on] .kids-root .play-paper-word>span{animation:none!imp
 .kids-root :is(.kids-answer,.play-open-room,.play-duo-half,.play-word-card,.play-space-card) :is(.kids-word-art,.kids-word-picture){background-color:transparent!important}
 
 /* 디자인 루프 Cycle 2: 코드로 그린 밤 언덕 장면(public/kids/scene/night-hills.svg)을 놀이판 바탕으로 — 목록 대신 「세계」 */
-.kids-root .play-space,.kids-root .play-growth{background:#2c2a4a url(/kids/scene/night-hills.svg) center bottom/cover no-repeat}
+.kids-root .play-space,.kids-root .play-growth{background:#2c2a4a url(/kids/scene/space-night.webp) center bottom/100% auto no-repeat}
 .kids-root .play-growth{border-radius:28px;padding-bottom:120px}
 .kids-root .play-game-group{background:transparent;box-shadow:none;padding:6px 0}
 .kids-root .play-game-group-title{display:inline-block;background:var(--tile)!important;border-radius:999px;padding:6px 20px!important;box-shadow:0 5px 0 var(--tile-base)!important;margin-bottom:12px}
@@ -1019,7 +1019,7 @@ html[data-reduced-motion=on] .kids-root .play-game-named[data-pick]{animation:no
 html[data-reduced-motion=on] .kids-root .play-chant-beat::after{animation:none;opacity:.6}
 
 /* 비교 우위 5 (2026-12-11): 낱말 놀이 방 — 직접 그린 방 장면(창밖 하늘·선반·화분·램프·깔개), 방을 더 높게 */
-.kids-root .play-open-room-floor{background:url(/kids/scene/play-room.svg) center 15%/cover no-repeat #7b3fe4;min-height:clamp(380px,56vh,560px)}
+.kids-root .play-open-room-floor{background:url(/kids/scene/play-room-art.webp) center bottom/cover no-repeat #8a5ad6;min-height:clamp(380px,56vh,560px)}
 .kids-root .play-open-room-floor::before,.kids-root .play-open-room-floor::after{content:none}
 
 /* 비교 우위 6 (2026-12-11): 따라 말하기 — 녹음 전에는 마이크가 주인공(분홍 큰 원 + 맥박 고리), 「다음」은 보조. 녹음 뒤에는 다음이 노랗게 살아난다 */
@@ -1164,7 +1164,7 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-space[data-space="inbox"]{background:url(/kids/scene/meadow-band.svg) center bottom/100% auto no-repeat,linear-gradient(180deg,#6a3fd0 0%,#5230a8 100%)}
 /* 비교 우위 50 — 단어·노래 장소 창의 빈 하단도 장면 띠로 채운다 */
 .kids-root .play-space[data-space="words"]{background:url(/kids/scene/meadow-band.svg) center bottom/100% auto no-repeat,linear-gradient(180deg,#178a80 0%,#0f6e66 100%)}
-.kids-root .play-space[data-space="chant"]{background:url(/kids/scene/meadow-band.svg) center bottom/100% auto no-repeat,linear-gradient(180deg,#b4307a 0%,#8e2361 100%)}
+.kids-root .play-space[data-space="chant"]{background:url(/kids/scene/space-chant.webp) center bottom/100% auto no-repeat,linear-gradient(180deg,#b4307a 0%,#8e2361 100%)}
 /* 비교 우위 51 — 노래 장소: 무엇을 하는지 한 줄 안내(채점 3인 공통 지적) */
 .kids-root .play-chant-hint{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:4px auto 0;padding:8px 18px;border-radius:999px;background:#fff;color:#b4307a;font-size:18px;font-weight:900;box-shadow:0 4px 0 #00000026;word-break:keep-all}
 /* 비교 우위 52 — 스티커북: 다음 스티커를 흐린 그림자 대신 실제 색 미리보기로, 첫 빈 칸은 금빛 「다음」 칸 */
@@ -1944,3 +1944,7 @@ html[data-reduced-motion=on] .kids-root .play-growth-party *{animation:none!impo
   .play-home-room[data-holding] .play-home-grid button { animation: none; background: rgba(255, 255, 255, 0.5); }
   .play-home-shop button:hover:not(:disabled) { transform: none; }
 }
+/* 2026-12-14 장면 원화(ChatGPT) — 노래 따라하기는 노을 무대, 단원 퀴즈는 섬 모래 마당 */
+.kids-root .kids-course[data-scene="chant"]{background:url(/kids/scene/chant-stage.webp) center 70%/cover no-repeat #f39a6b}
+.kids-root .kids-unit-quiz{background:url(/kids/scene/quiz-island.webp) center 70%/cover no-repeat #43b8f0}
+.kids-root .kids-course[data-scene="chant"] .kids-progress span:not([data-active=true]):not([data-done=true]){background:#5a2a1a33}

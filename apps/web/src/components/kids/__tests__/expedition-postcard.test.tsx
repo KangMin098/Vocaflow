@@ -65,8 +65,10 @@ describe('PlayExpedition photo postcards', () => {
     localStorage.setItem(KEY, JSON.stringify(old))
     render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
     const photo = host.querySelector<HTMLElement>('.play-trip-album .play-postcard-photo')!
-    expect(photo.querySelector<HTMLElement>('.play-postcard-scene')!.style.backgroundImage).toContain('/kids/scene/letter-beach.svg')
-    expect(photo.querySelector('.play-postcard-scenery')).not.toBeNull()
+    expect(photo.querySelector<HTMLElement>('.play-postcard-scene')!.style.backgroundImage).toContain('/kids/scene/place-sound-beach.webp')
+    // 전용 장면 원화가 이미 그 곳이라 SVG 풍경·랜드마크를 겹치지 않는다
+    expect(photo.querySelector('.play-postcard-scenery')).toBeNull()
+    expect(photo.querySelector('.play-postcard-landmark')).toBeNull()
     expect(photo.getAttribute('data-time')).toBe('morning')
     expect(photo.querySelector('.play-postcard-prop')).not.toBeNull()
     expect(photo.querySelector('img.play-postcard-buddy')?.getAttribute('src')).toBe('/kids/momo-2.webp')

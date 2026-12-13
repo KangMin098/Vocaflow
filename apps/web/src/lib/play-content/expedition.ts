@@ -217,21 +217,22 @@ export const PLACES: readonly Place[] = [
 
 /**
  * 사진 엽서 바탕 — 이미 있는 장면 원화(public/kids/scene). band는 아래 띠 그림이라 하늘색 위에 깐다.
- * 장소 전용 장면 원화는 아직 없다(2026-12-12 확인) — 그 위에 장소마다 자체 SVG 풍경(나무·파도·성벽·봉우리·구름·지붕)을 겹쳐 그 곳답게 만든다.
+ * 2026-12-14 장소마다 전용 장면 원화(ChatGPT, public/kids/scene/place-*.webp)를 둔다 — art:true 면 원화가 이미 그 곳이라
+ *   자체 SVG 풍경·랜드마크를 겹치지 않는다(겹치면 성이 두 채가 된다).
  * dark: 바탕 원화가 이미 밤이면 밤 색조를 다시 덧입히지 않는다.
  */
-export interface PlaceScene { src: string; sky: string; fit: 'cover' | 'band'; dark?: boolean }
+export interface PlaceScene { src: string; sky: string; fit: 'cover' | 'band'; dark?: boolean; art?: boolean }
 export const PLACE_SCENES: Readonly<Record<PlaceId, PlaceScene>> = {
-  'word-forest': { src: '/kids/scene/listen-meadow.svg', sky: '#5ec8f2', fit: 'cover' },
-  'sound-beach': { src: '/kids/scene/letter-beach.svg', sky: '#5ec8f2', fit: 'cover' },
-  'story-castle': { src: '/kids/scene/band-story.webp', sky: '#cfe4ff', fit: 'band' },
-  'letter-mountain': { src: '/kids/scene/meadow-band.svg', sky: '#ffe7ad', fit: 'band' },
-  'star-sky': { src: '/kids/scene/night-hills.svg', sky: '#2c2a4a', fit: 'cover', dark: true },
-  'song-village': { src: '/kids/scene/band-playground.webp', sky: '#ffd8c2', fit: 'band' },
-  'rainbow-garden': { src: '/kids/scene/listen-meadow.svg', sky: '#8fd8f4', fit: 'cover' },
-  'echo-cave': { src: '/kids/scene/meadow-band.svg', sky: '#a9bccb', fit: 'band' },
-  'dino-valley': { src: '/kids/scene/meadow-band.svg', sky: '#ffdca6', fit: 'band' },
-  'moon-library': { src: '/kids/scene/night-hills.svg', sky: '#2c2a4a', fit: 'cover', dark: true },
+  'word-forest': { src: '/kids/scene/place-word-forest.webp', sky: '#5ec8f2', fit: 'cover', art: true },
+  'sound-beach': { src: '/kids/scene/place-sound-beach.webp', sky: '#5ec8f2', fit: 'cover', art: true },
+  'story-castle': { src: '/kids/scene/place-story-castle.webp', sky: '#cfe4ff', fit: 'cover', art: true },
+  'letter-mountain': { src: '/kids/scene/place-letter-mountain.webp', sky: '#ffe7ad', fit: 'cover', art: true },
+  'star-sky': { src: '/kids/scene/place-star-sky.webp', sky: '#2c2a4a', fit: 'cover', dark: true, art: true },
+  'song-village': { src: '/kids/scene/place-song-village.webp', sky: '#ffd8c2', fit: 'cover', art: true },
+  'rainbow-garden': { src: '/kids/scene/place-rainbow-garden.webp', sky: '#8fd8f4', fit: 'cover', art: true },
+  'echo-cave': { src: '/kids/scene/place-echo-cave.webp', sky: '#a9bccb', fit: 'cover', art: true },
+  'dino-valley': { src: '/kids/scene/place-dino-valley.webp', sky: '#ffdca6', fit: 'cover', art: true },
+  'moon-library': { src: '/kids/scene/place-moon-library.webp', sky: '#2c2a4a', fit: 'cover', dark: true, art: true },
 }
 
 /** 엽서 구도 — 동료 자리·기분 표시·소품·시간대(아침·노을·밤 색조). 같은 곳을 다시 가면 다음 구도로(결정적). */
