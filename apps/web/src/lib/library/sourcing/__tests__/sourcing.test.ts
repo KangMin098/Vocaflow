@@ -77,6 +77,12 @@ describe('rightsVerdict — §5.2 판정표', () => {
     expect(cc('').verdict).toBe('reject')
     expect(rightsVerdict({ license: null, author: null, translated: null, translators: [], publishedYear: null }, STRICT, NOW).verdict).toBe('reject')
   })
+  it('띄어 쓴 NC·ND·SA 표기도 잡는다(ASB 2707)', () => {
+    expect(classifyLicense('Creative Commons: Attribution-Non Commercial 3.0')).toBe('cc_nc')
+    expect(classifyLicense('Creative Commons: Attribution-No Derivatives 4.0')).toBe('cc_nd')
+    expect(classifyLicense('Creative Commons: Attribution-Share Alike 4.0')).toBe('cc_by_sa')
+    expect(classifyLicense('Creative Commons: Attribution 4.0')).toBe('cc_by')
+  })
   it('SE 편집분 CC0 + 본문 PD 는 PD 로 판정', () => {
     expect(classifyLicense('PD; Standard Ebooks editorial contributions CC0 1.0 Universal')).toBe('pd')
   })

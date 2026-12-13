@@ -6,6 +6,7 @@
 // 사용: node scripts/lcp/sourcing/tools/harvest-picturebooks-lr-asb.mjs [lets_read|african_storybook|all] [--limit N]
 import fs from 'node:fs'
 import path from 'node:path'
+import { asbLicense } from './asb-license.mjs'
 
 const UA = 'VocaflowCatalog/1.0 (research)'
 const DELAY_MS = 1100
@@ -147,16 +148,6 @@ const decode = (s) => String(s ?? '')
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
   .replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 const ASB_LEVELS = { 1: 'First words', 2: 'First sentences', 3: 'First paragraphs', 4: 'Longer paragraphs', 5: 'Read aloud' }
-function asbLicense(txt) {
-  const m = txt.match(/Creative Commons:\s*([A-Za-z -]+?)\s*(\d\.\d)/)
-  if (!m) return null
-  const parts = m[1].toLowerCase()
-  const code = ['by']
-  if (/non-?commercial/.test(parts)) code.push('nc')
-  if (/share-?alike/.test(parts)) code.push('sa')
-  if (/no-?deriv/.test(parts)) code.push('nd')
-  return { raw: m[0], label: `CC ${code.join('-').toUpperCase()} ${m[2]}`, url: `https://creativecommons.org/licenses/${code.join('-')}/${m[2]}/` }
-}
 async function harvestAsb() {
   const html = await (await http('https://www.africanstorybook.org/lists/booklist.approved.php')).text()
   const items = []
