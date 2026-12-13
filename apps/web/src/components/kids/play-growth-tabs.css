@@ -448,3 +448,14 @@ html[data-reduced-motion=on] .kids-root .play-badges-cheer { animation-name: pla
 .kids-root .play-hub-tab[aria-selected=true] .play-hub-tab-icon .play-art-icon { transform: scale(1.12); transition: transform var(--dur-fast, .15s) var(--ease, ease-out); }
 @media (max-width: 1023.98px) { .kids-root .play-hub-main[data-layout=scene] .play-hub-tab-icon .play-art-icon { width: 30px; height: 30px; } }
 @media (prefers-reduced-motion: reduce) { .kids-root .play-hub-tab[aria-selected=true] .play-hub-tab-icon .play-art-icon { transform: none; } }
+/* 2026-12-14 ⑥ 「다음 놀이 1번」 단추: 놀이 화살표가 앞으로 톡톡 — 오늘 할 한 가지로 눈이 가게. 줄이기 설정이면 단추 밝기만 천천히. */
+@keyframes play-next-nudge { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(5px); } 90% { transform: translateX(-2px); } }
+@keyframes play-next-glow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.08); } }
+@media (prefers-reduced-motion: no-preference) {
+  .kids-root .play-hub-next-play > svg { animation: play-next-nudge 2.4s var(--ease, ease-in-out) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kids-root .play-hub-next-play { animation: play-next-glow 4s linear infinite; }
+}
+html[data-reduced-motion=on] .kids-root .play-hub-next-play > svg { animation: none; transform: none; }
+html[data-reduced-motion=on] .kids-root .play-hub-next-play { animation: play-next-glow 4s linear infinite; }

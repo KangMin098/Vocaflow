@@ -125,3 +125,47 @@
 /* 2026-12-13: 학습 보드 카드는 섬 지도(3:2)가 아니라 내용 카드다 — 폭을 화면 높이에 묶으면 가로 화면 양옆이 빈 남색으로 남는다(1536×695 에서 608px).
    가로 화면에서는 양옆 도구 줄(왼쪽 연습 · 오른쪽 세계 도구) 자리만 남기고 폭을 쓴다. */
 @media(orientation:landscape){.kids-home.play-board:has(.play-expansion-dock) .kids-island{width:min(1180px,calc(100vw - 260px))}}
+/* 2026-12-14 홈 디자인 6개 개선 — 오늘의 한 활동이 주인공 · 장소는 장소답게 · 중요한 것은 움직임(줄이기 설정이면 페이드만) */
+/* ① 지금 할 활동 카드가 어느 순서에 있든 2칸×2줄로 가장 크게. 다른 카드는 빈자리를 메운다(dense). */
+.kids-home.play-board .kids-course-cards{grid-auto-flow:row dense}
+.kids-home.play-board .kids-course-cards:has(.kids-course-card[data-state="current"]) .kids-course-card:first-child:not([data-state="current"]){grid-row:auto}
+.kids-home.play-board .kids-course-card[data-state="current"]{grid-column:span 2;grid-row:span 2}
+.kids-home.play-board .kids-course-card[data-state="current"] .kids-card-thumb{min-height:clamp(180px,24vh,260px)}
+.kids-home.play-board .kids-course-card[data-state="current"] .kids-card-label{padding:14px 18px;font-size:clamp(20px,2.2vw,28px)}
+.kids-home.play-board .kids-course-card[data-state="current"] .kids-card-order{width:44px;height:44px;font-size:22px;background:#ffc93c;color:#22203a}
+@media(orientation:portrait){.kids-home.play-board .kids-course-card[data-state="current"]{grid-column:1/-1}}
+/* ② 끝낸 카드는 낮고 조용하게 — 체크 배지와 번호가 완료를 알린다(색만으로 전달하지 않음). 카드 높이를 줄여 지금 할 카드가 커 보인다. */
+.kids-home.play-board .kids-course-card[data-state="done"] button{min-height:112px}
+.kids-home.play-board .kids-course-card[data-state="done"] .kids-card-thumb{min-height:68px;opacity:.82}
+.kids-home.play-board .kids-course-card[data-state="done"] .kids-card-label{padding:8px 12px;font-size:clamp(14px,1.3vw,17px)}
+/* ③ 지금 할 카드 움직임: 썸네일이 둥실, 「지금!」 배지가 통통. 줄이기 설정이면 이동 없이 테두리 색만 천천히. */
+@media(prefers-reduced-motion:no-preference){
+  .kids-home.play-board .kids-course-card[data-state="current"] .kids-card-thumb>*{animation:play-now-float 3.2s var(--ease,ease-in-out) infinite}
+  .kids-home.play-board .kids-course-card[data-state="current"] button::before{animation:play-now-pop 1.6s var(--ease,ease-in-out) infinite;transform-origin:center}
+}
+@keyframes play-now-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes play-now-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.kids-home.play-board .kids-course-card[data-state="current"] button{animation:play-now-breathe 4s linear infinite}}
+@keyframes play-now-breathe{0%,100%{outline-color:#ffd23f}50%{outline-color:#fff3b8}}
+/* ④ 장소 타일은 목록이 아니라 장소 — 위가 둥근 문(아치) 모양 + 바닥 띠 + 문지방 그림자 */
+.kids-home.play-board .play-expansion-dock .play-dock-place{border-radius:48px 48px 14px 14px!important}
+.kids-home.play-board .play-expansion-dock .play-dock-place::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:rgba(0,0,0,.2);pointer-events:none}
+.kids-home.play-board .play-expansion-dock .play-dock-place .play-tile-title{top:18px;left:16px}
+/* ⑤ 장소 타일이 차례로 떠오르고, 흰 실루엣 기호가 제자리에서 살랑. 줄이기 설정이면 페이드만. */
+@media(prefers-reduced-motion:no-preference){
+  .kids-home.play-board .play-expansion-dock .play-dock-place{animation:play-place-rise .5s var(--ease-out,ease-out) backwards}
+  .kids-home.play-board .play-expansion-dock .play-dock-place:not(:disabled)>svg.play-tile-mark{animation:play-place-sway 4.8s var(--ease,ease-in-out) infinite}
+  .kids-home.play-board .play-expansion-dock .play-dock-place[data-place="1"]{animation-delay:60ms}
+  .kids-home.play-board .play-expansion-dock .play-dock-place[data-place="2"]{animation-delay:120ms}
+  .kids-home.play-board .play-expansion-dock .play-dock-place[data-place="3"]{animation-delay:180ms}
+  .kids-home.play-board .play-expansion-dock .play-dock-place[data-place="4"]{animation-delay:240ms}
+  .kids-home.play-board .play-expansion-dock .play-dock-place[data-place="5"]{animation-delay:300ms}
+}
+@keyframes play-place-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes play-place-sway{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(-3deg) translateY(-3px)}}
+@keyframes play-place-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.kids-home.play-board .play-expansion-dock .play-dock-place{animation:play-place-fade .3s linear backwards}}
+/* 앱 안 「움직임 줄이기」(html[data-reduced-motion=on])도 기기 설정과 같게 — 이동·회전 제거, 페이드·색만 */
+html[data-reduced-motion=on] .kids-home.play-board .kids-course-card[data-state="current"] .kids-card-thumb>*,html[data-reduced-motion=on] .kids-home.play-board .kids-course-card[data-state="current"] button::before,html[data-reduced-motion=on] .kids-home.play-board .play-expansion-dock .play-dock-place>svg.play-tile-mark{animation:none;transform:none}
+html[data-reduced-motion=on] .kids-home.play-board .kids-course-card[data-state="current"] button{animation:play-now-breathe 4s linear infinite}
+html[data-reduced-motion=on] .kids-home.play-board .play-expansion-dock .play-dock-place{animation:play-place-fade .3s linear backwards}
