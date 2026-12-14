@@ -10,8 +10,8 @@
 // 라이선스: 목록 license 용어(CC-BY-4.0 …)가 CC BY·CC0 여야 하고, 책 안 표기가 NC·ND·저작권 유보를 말하면 멈춘다.
 // 표기: 표지 크레디트 + Story Attribution 구간 → raw.attribution(curation_metadata.attribution 로 보관).
 
-import type { BookIllustration, RawBook } from '../types'
-import { assertPictureBookLicense, fetchBytes, mentionsRestrictedTerms, parseEpub, type EpubBook } from './_picture-book'
+import type { BookIllustration, BookPublicationAttribution, RawBook } from '../types'
+import { assertPictureBookLicense, attributionLicenseName, splitNames, fetchBytes, mentionsRestrictedTerms, parseEpub, type EpubBook } from './_picture-book'
 
 export const GDL_BOOKS_URL = 'https://content.digitallibrary.io/wp-json/content-api/v1/books/en'
 
@@ -182,6 +182,20 @@ export function gdlRawBook(item: GdlListBook, epub: EpubBook, fetchedAt: Date): 
     .filter(Boolean)
     .join('. ')
 
+  // 출처 표기 — Play 「원작 그림책」·도서관이 책 끝에 보여 준다(없으면 Play 가 책을 내보내지 않는다).
+  const publication_attribution: BookPublicationAttribution = {
+    schema: 'vocaflow/book-attribution@1',
+    credit: attribution,
+    license: attributionLicenseName(license),
+    changes: 'No changes to the text. Illustrations are stored by everyEN for display.',
+    sources: [{ title: epub.title ?? item.title, url: item.postLink }],
+    authors: splitNames(author),
+    ...(credit('Translator') ? { translators: splitNames(credit('Translator')) } : {}),
+    illustrators: splitNames(credit('Illustrator')),
+    publisher,
+    donors: [],
+  }
+
   // 표지: h5p 공개 주소가 있으면 그것(내려받아 보관), 없으면 OPF cover-image 의 zip 바이트.
   let cover = (item.h5pFiles ?? []).find((f) => /coverImage\./i.test(f))
   if (!cover && images && epub.coverImagePath && images.has(epub.coverImagePath)) {
@@ -200,6 +214,7 @@ export function gdlRawBook(item: GdlListBook, epub: EpubBook, fetchedAt: Date): 
     raw_content: paragraphs.join('\n\n'),
     fetched_at: fetchedAt,
     attribution,
+    publication_attribution,
     ...(illustrations.length > 0 ? { illustrations } : {}),
     ...(cover ? { cover_image_url: cover } : {}),
     ...(imageBytes.size > 0 ? { image_bytes: imageBytes } : {}),

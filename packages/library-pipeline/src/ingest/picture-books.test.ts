@@ -183,6 +183,7 @@ describe('공용', () => {
     const m = mergeAttributionMetadata({ age_band: 'child' }, raw)!
     expect(m['age_band']).toBe('child')
     expect(m['attribution']).toMatchObject({ license: 'CC BY 4.0', source: 'book_dash', fetched_at: NOW.toISOString() })
-    expect(mergeAttributionMetadata({}, { ...raw, attribution: undefined })).toBeNull()
+    expect(m['publication_attribution']).toMatchObject({ schema: 'vocaflow/book-attribution@1', license: 'CC BY 4.0', publisher: 'Book Dash' })
+    expect(mergeAttributionMetadata({}, { ...raw, attribution: undefined, publication_attribution: undefined })).toBeNull()
   })
 })

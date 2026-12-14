@@ -14,6 +14,17 @@ const PICTURE_BOOK_LOADABLE: ReadonlySet<LicenseClass> = new Set(['cc0', 'cc_by'
  * 라이선스 표기를 확인한다. 없거나 CC BY·CC0 가 아니면 throw — 허용으로 채우지 않는다.
  * @returns 원 표기 그대로(덮지 않는다)
  */
+/** 출처 표기(book-attribution@1)용 라이선스 이름 — 'CC-BY-4.0' 같은 목록 용어를 'CC BY 4.0' 으로 맞춘다. */
+export function attributionLicenseName(license: string): string {
+  const m = license.trim().match(/^CC[\s-]*(BY(?:[\s-]*SA)?)[\s-]*(\d\.\d)$/i)
+  return m ? `CC ${m[1].toUpperCase().replace(/[\s-]+/, '-')} ${m[2]}` : license.trim()
+}
+
+/** 이름 목록 — 쉼표·and·& 로 나눈다. */
+export function splitNames(value: string | null | undefined): string[] {
+  return (value ?? '').split(/\s*(?:,|\band\b|&)\s*/i).map((s) => s.trim()).filter(Boolean)
+}
+
 export function assertPictureBookLicense(source: string, sourceId: string, license: string | null | undefined): string {
   const l = license?.trim()
   if (!l) throw new Error(`${source}: 라이선스 표기 없음 — 적재하지 않는다: ${sourceId}`)

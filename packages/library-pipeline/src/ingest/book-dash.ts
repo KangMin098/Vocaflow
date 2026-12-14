@@ -16,8 +16,8 @@
 //      data: URL 은 archiveBookImages 가 내용 주소로 저장소에 올려 바꾼다 — 보관 없이 DB 에 넣으면 안 된다
 //      (apps/web picture-book-assets 의 ARCHIVED_IMAGE_SOURCES 에 book_dash 필수).
 
-import type { BookIllustration, RawBook } from '../types'
-import { assertPictureBookLicense, fetchBytes, mentionsRestrictedTerms, tidyText } from './_picture-book'
+import type { BookIllustration, BookPublicationAttribution, RawBook } from '../types'
+import { assertPictureBookLicense, attributionLicenseName, splitNames, fetchBytes, mentionsRestrictedTerms, tidyText } from './_picture-book'
 
 const SITE = 'https://bookdash.org'
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
@@ -130,6 +130,18 @@ export function bookDashRawBook(
   }).filter(Boolean)
   const author = credit(legal, 'Written') ?? undefined
   const attribution = [`“${title}”`, ...credits, `Book Dash (${post.link}) — ${license}`].join('. ')
+  const publication_attribution: BookPublicationAttribution = {
+    schema: 'vocaflow/book-attribution@1',
+    credit: attribution,
+    license: attributionLicenseName(license),
+    changes: 'No changes to the text. Page images are rendered from the Book Dash e-book PDF by everyEN for display.',
+    sources: [{ title, url: post.link }],
+    authors: splitNames(author),
+    ...(credit(legal, 'Translated') ? { translators: splitNames(credit(legal, 'Translated')) } : {}),
+    illustrators: splitNames(credit(legal, 'Illustrated')),
+    publisher: 'Book Dash',
+    donors: [],
+  }
   const cover = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
   const description = post.excerpt?.rendered ? tidyText(post.excerpt.rendered.replace(/<[^>]+>/g, ' ')) : ''
   return {
@@ -143,6 +155,7 @@ export function bookDashRawBook(
     raw_content: paragraphs.join('\n\n'),
     fetched_at: fetchedAt,
     attribution,
+    publication_attribution,
     ...(illustrations.length > 0 ? { illustrations } : {}),
     ...(cover ? { cover_image_url: cover } : {}),
     ...(description ? { description } : {}),

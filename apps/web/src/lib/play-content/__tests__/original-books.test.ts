@@ -18,4 +18,12 @@ describe('projectPlayOriginalBook', () => {
   it('drops books with an unarchived illustration', () => {
     expect(projectPlayOriginalBook({ id: 'b', title: 'T', license: null, curation_metadata: meta, illustrations: [{ idx: 0, url: url(0) }, { idx: 1, url: 'https://storage.googleapis.com/x.jpg' }] })).toBeNull()
   })
+  it('reads band, shelf and source name from play_slate', () => {
+    const book = projectPlayOriginalBook({ id: 'b', title: 'T', source: 'book_dash', license: 'CC BY 4.0', curation_metadata: { ...meta, play_slate: { band: 'B', shelf: '과학·자연' } }, illustrations: [{ idx: 0, url: url(0), alt: 'x' }] })
+    expect(book).toMatchObject({ band: 'B', shelf: '과학·자연', sourceName: 'Book Dash' })
+  })
+  it('ignores unknown band and shelf values', () => {
+    const book = projectPlayOriginalBook({ id: 'b', title: 'T', license: null, curation_metadata: { ...meta, play_slate: { band: 'Z', shelf: 'misc' } }, illustrations: [{ idx: 0, url: url(0) }] })
+    expect(book).toMatchObject({ band: null, shelf: null, sourceName: 'StoryWeaver' })
+  })
 })
