@@ -186,8 +186,8 @@ export function AppHeader({ band = null }: AppHeaderProps) {
             aria-current={role.kind === 'link' && current === role.item.href ? 'page' : undefined}
             aria-label={role.kind === 'link' ? role.item.ariaLabel : undefined}
             onMouseEnter={close}
-            /* 참조 「BOOK A DEMO」 — 진한 보라 채움 · 모노 대문자 · 넓은 자간 */
-            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 break-keep rounded-full bg-[var(--p)] px-5 font-display text-[13.5px] font-[700] text-[var(--on-p)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--ju)] ${FOCUS}`}
+            /* 학습자 화면의 주 버튼과 경쟁했다(2026-12-14 10회차 3인 공통) — 채움 보라는 화면의 주 행동 하나에만 두고 여기는 외곽선. */
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 break-keep rounded-full border border-[var(--bd)] px-5 font-display text-[length:var(--fs-13)] font-[700] text-[var(--t1)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg2)] ${FOCUS}`}
           >
             {role.label}
             <ArrowUpRight size={14} aria-hidden className="shrink-0" />

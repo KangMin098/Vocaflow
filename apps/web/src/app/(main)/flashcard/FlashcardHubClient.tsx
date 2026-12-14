@@ -173,7 +173,7 @@ function CardStage({ words, total }: { words: QueuedWord[]; total: number }) {
               <span
                 key={i}
                 aria-hidden
-                className="absolute inset-0 rounded-[var(--r-xl)] bg-[var(--bg2)] shadow-[var(--sh-sm)]"
+                className="absolute inset-0 rounded-[var(--r-xl)] border border-[var(--bd)] bg-[var(--bg3)] shadow-[var(--sh-md)]"
                 style={{ transform: `translate(${(i + 1) * 14}px, ${(i + 1) * -12}px) rotate(${(i + 1) * 2.5}deg)`, zIndex: 1 - i }}
               />
             ))}
