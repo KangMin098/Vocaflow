@@ -52,6 +52,14 @@ describe('archiveBookImages', () => {
     expect(out.illustrations[0]?.source_url).toBe('https://sw.example/c/size7/a.gif')
   })
 
+  it('shrinks an oversized image with the injected shrinker when no smaller crop exists', async () => {
+    const shrink = vi.fn(async () => png(0))
+    const one = { source: 'book_dash' as const, source_id: 'x', illustrations: [], cover_image_url: 'https://bd.example/cover.jpg' }
+    const out = await archiveBookImages(one, { upload: async (key) => key, fetchBytes: async () => new Uint8Array([...png(0), ...new Uint8Array(20)]), maxBytes: 12, shrink })
+    expect(shrink).toHaveBeenCalledOnce()
+    expect(out.cover_image_url).toMatch(/\.png$/)
+  })
+
   it('recognises the supported image signatures only', () => {
     expect(imageKind(jpg)?.ext).toBe('jpg')
     expect(imageKind(png(0))?.ext).toBe('png')

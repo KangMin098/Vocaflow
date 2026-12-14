@@ -21,6 +21,17 @@ export function storageUploader(client: SupabaseClient, bucket = PICTURE_BOOK_BU
   }
 }
 
+/** 한도를 넘는 그림을 WebP 로 줄인다(긴 변 2400→1200px, 움직이는 그림은 움직임 유지). 끝까지 크면 마지막 결과를 돌려 호출자가 크기 오류를 낸다. */
+export async function shrinkImage(bytes: Uint8Array, maxBytes: number): Promise<Uint8Array> {
+  const sharp = (await import('sharp')).default
+  let out = bytes
+  for (const edge of [2400, 1800, 1200]) {
+    out = new Uint8Array(await sharp(bytes, { animated: true }).resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer())
+    if (out.byteLength <= maxBytes) break
+  }
+  return out
+}
+
 /** 저장할 자산 열. 보관 실패는 throw — 호출자가 책을 failed 로 멈춘다. */
 export async function pictureBookAssetColumns(
   raw: Pick<RawBook, 'source' | 'source_id' | 'illustrations' | 'cover_image_url' | 'audio_url' | 'image_bytes'>,
@@ -29,7 +40,7 @@ export async function pictureBookAssetColumns(
 ): Promise<Record<string, unknown>> {
   const assets: Record<string, unknown> = {}
   if (ARCHIVED_IMAGE_SOURCES.has(raw.source)) {
-    const archived = await archiveBookImages(raw, { upload, ...(fetchBytes ? { fetchBytes } : {}) })
+    const archived = await archiveBookImages(raw, { upload, shrink: shrinkImage, ...(fetchBytes ? { fetchBytes } : {}) })
     if (archived.illustrations.length > 0) assets.illustrations = archived.illustrations
     if (archived.cover_image_url) assets.cover_image_url = archived.cover_image_url
   } else {

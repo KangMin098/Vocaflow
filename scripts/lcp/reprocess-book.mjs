@@ -145,8 +145,6 @@ const { error: upErr } = await db
     reading_minutes: result.reading_minutes,
     // 계보 전방 기록(C1-01) — 없으면 발행 트리거가 막는다(dev-process·reprocess-all-se 와 같은 값).
     source_fetched_at: pipeline.bookSourceFetchedAt(raw),
-    status: 'ready',
-    status_message: null,
     // 비어 있을 때만 채운다(새로 적재한 책) — 있으면 보존. 비면 enroll_library_book 이 'invalid cefr_level' 로 막는다.
     ...(book.cefr_level ? {} : { cefr_level: result.cefr_level, cefr_confidence: result.cefr_confidence }),
   })
@@ -162,6 +160,12 @@ if (upErr) { console.error('meta update failed:', upErr.message); process.exit(1
     if (error) { console.error('assets update failed:', error.message); process.exit(1) }
     console.log(`[assets] ${Array.isArray(assets.illustrations) ? assets.illustrations.length : 0} pages${assets.cover_image_url ? ' + cover' : ''}`)
   }
+}
+
+// ready 는 자산 보관까지 성공한 뒤에만 — 삽화 실패로 멈추면 그림 없는 ready 가 남았다(2026-12-14 Amo).
+{
+  const { error } = await db.from('library_books').update({ status: 'ready', status_message: null }).eq('id', bookId)
+  if (error) { console.error('status update failed:', error.message); process.exit(1) }
 }
 
 // 그림책 소스 표기 — curation_metadata.attribution 키 하나만 더한다(기존 키 보존)

@@ -34,4 +34,4 @@ StoryWeaver 34권(A11·B11·C12)은 선정만 하고 보류 — 본문 API 가 �
   - 본문 글 없는 책 4 — GDL goldfish-genius · ASB 32491(Out in the garden) · 32509(Crossing the river) · Let's Read Snip
   - ASB 읽기 화면 비공개/승인 전 3 — 110601 · 320401 · 441801
   - Let's Read 영어 판본 아님 1 — Counting Animals
-- Book Dash 《Amo and the missing mielies》는 처리 로그에 표지 10.5MB(> 버킷 5MB) 오류가 남았으나 DB 상태는 ready — 표지 이미지 확인 필요.
+- Book Dash 《Amo》: 표지 10.5MB 로 실패했는데 ready 가 먼저 박혀 있었다 → ready 를 자산 보관 뒤로 옮기고, 한도 초과 그림은 sharp 로 WebP 축소 → 표지+12쪽으로 ready. 《There’s an alien in my house!》는 원천에 표지가 없어 12쪽만.

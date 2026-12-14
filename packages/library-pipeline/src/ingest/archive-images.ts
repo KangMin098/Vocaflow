@@ -28,7 +28,7 @@ export function imageKind(bytes: Uint8Array): { type: string; ext: string } | nu
 
 export async function archiveBookImages(
   raw: Pick<RawBook, 'source' | 'source_id' | 'illustrations' | 'cover_image_url' | 'image_bytes'>,
-  deps: { upload: ImageUploader; fetchBytes?: (url: string) => Promise<Uint8Array>; maxBytes?: number },
+  deps: { upload: ImageUploader; fetchBytes?: (url: string) => Promise<Uint8Array>; maxBytes?: number; shrink?: (bytes: Uint8Array, maxBytes: number) => Promise<Uint8Array> },
 ): Promise<ArchivedBookImages> {
   const maxBytes = deps.maxBytes ?? 5_000_000
   // 원천이 바이트를 함께 준 그림(GDL EPUB 안 삽화 — 공개 주소 없음)은 내려받지 않고 그 바이트를 올린다.
@@ -52,6 +52,8 @@ export async function archiveBookImages(
       for (let size = Number(url.match(/\/size(\d)\//)?.[1] ?? 0) - 1; bytes.byteLength > maxBytes && size >= 1; size--) {
         bytes = await get(url.replace(/\/size\d\//, `/size${size}/`))
       }
+      // 작은 판이 없는 원천(Book Dash 원본 표지 10MB 등)은 주입된 축소기로 줄인다 — 없으면 아래에서 크기 오류.
+      if (bytes.byteLength > maxBytes && deps.shrink) bytes = await deps.shrink(bytes, maxBytes)
     } catch (e) {
       throw new Error(`삽화 보관 실패(내려받기): ${label} — ${e instanceof Error ? e.message : String(e)}`)
     }
