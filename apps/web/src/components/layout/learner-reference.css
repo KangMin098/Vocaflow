@@ -126,7 +126,7 @@
     overflow: visible;
     background: transparent;
   }
-  [data-vault-hero="hub"] > header > .grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; text-align: left; }
+  [data-vault-hero="hub"] > header > .grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; text-align: left; padding-right: 56px; }
   [data-vault-hero="hub"] > header > .grid > div > p:first-child { display: none; }
   [data-vault-hero="hub"] > header > .grid .reference-scene { position: static; width: 100%; max-width: 220px; height: 120px; object-fit: contain; justify-self: end; }
   [data-vault-hero="hub"] h1 { font: 400 40px/1.1 var(--font-serif); }
