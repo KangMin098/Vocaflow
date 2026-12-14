@@ -12,7 +12,6 @@ import { Layers, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
-import { TodayQueue } from '@/components/hub/TodayQueue'
 import { MEMORY_LABEL } from '@/lib/framework/memory-labels'
 import { bucketsOf, overdueOf, type QueuedWord, type SessionQueue } from '@/lib/learner/session-queue'
 
@@ -61,7 +60,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
       <section
         aria-label="복습 카드"
-        className="grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14"
+        className="grid items-center gap-8 lg:min-h-[calc(100dvh-200px)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14"
       >
         <CardStage words={queue.words.slice(0, 3)} total={sessionSize} />
 
@@ -123,21 +122,36 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
             ))}
           </ul>
 
-          {/* 제거한 단어장 선택기가 하던 약속(자료를 골라 학습)은 자료 화면에 있다 — 링크로 남긴다. */}
-          <p className="break-keep font-body text-[length:var(--fs-15)] leading-relaxed text-[var(--t2)]">
-            특정 도서·챕터·단어장으로 학습하려면{' '}
-            <Link href="/text" className="font-[600] text-[var(--t1)] underline decoration-dotted">
-              내 자료
-            </Link>
-            에서 그 자료를 열고 카드로 들어오세요.
-          </p>
+          {/* 큐 요약 — 아래 따로 있던 「오늘의 큐」 판은 위 지표를 되풀이했다(9회차 3인 공통 1순위). 상태별 수와 먼저 만날 단어를 한 줄로. */}
+          <div aria-label="이번 세션 구성" className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-display text-[length:var(--fs-15)] font-[600] text-[var(--t1)]">
+                {buckets.filter((b) => b.count > 0).map((b) => (
+                  <span key={b.kind} className="inline-flex items-center gap-1.5">
+                    <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: `var(--memory-${b.kind})` }} />
+                    {MEMORY_LABEL[b.kind].label} <span className="tabular-nums">{b.count}</span>
+                  </span>
+                ))}
+              </p>
+              <p className="font-body text-[length:var(--fs-13)] text-[var(--t2)]">
+                {empty ? '0개' : totalKnown ? `내 단어 ${queue.vocabTotal}개 중 ${sessionSize}장` : `${sessionSize}장`}
+              </p>
+            </div>
+            {!empty && (
+              <p lang="en" className="truncate font-english text-[length:var(--fs-15)] text-[var(--t2)]">
+                {queue.words.slice(0, Math.min(sessionSize, 6)).map((w) => w.word).join(' · ')}
+                {sessionSize > 6 ? ' …' : ''}
+              </p>
+            )}
+          </div>
+
+          {/* 제거한 단어장 선택기가 하던 약속(자료를 골라 학습)은 자료 화면에 있다 — 링크 한 줄로 남긴다. */}
+          <Link href="/text" className="self-start font-display text-[length:var(--fs-15)] font-[600] text-[var(--t2)] underline decoration-dotted underline-offset-4 hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">
+            도서·단어장을 골라 학습하려면 내 자료로
+          </Link>
         </div>
       </section>
 
-      <TodayQueue
-        buckets={buckets}
-        totalLabel={empty ? '0개' : totalKnown ? `내 단어 ${queue.vocabTotal}개 중 ${sessionSize}장` : `${sessionSize}장`}
-      />
     </div>
   )
 }
