@@ -35,7 +35,7 @@
 .kids-root .play-today-missions li { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 8px; border-radius: 14px; background: rgba(255, 255, 255, .12); color: #fff; font-size: 15px; font-weight: 800; line-height: 1.2; text-align: center; word-break: keep-all; }
 .kids-root .play-today-missions li[data-done] { background: rgba(34, 181, 115, .45); }
 .kids-root .play-today-missions li svg { flex: none; }
-.kids-root .play-today-goal-cheer { position: absolute; z-index: 3; left: 50%; top: 100%; translate: -50% 6px; width: max-content; max-width: calc(100% - 16px); margin: 0; padding: 8px 16px; border-radius: 999px; background: #ffc93c; color: #2c2a4a; font-size: 17px; font-weight: 900; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); pointer-events: none; animation: play-week-pop var(--dur-slow, .6s) var(--ease, ease-out) both; }
+.kids-root .play-today-goal-cheer { position: relative; z-index: 3; display: block; width: max-content; max-width: calc(100% - 16px); margin: 8px auto 0; padding: 8px 16px; border-radius: 999px; background: #ffc93c; color: #2c2a4a; font-size: 17px; font-weight: 900; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); pointer-events: none; animation: play-week-pop var(--dur-slow, .6s) var(--ease, ease-out) both; }
 
 /* 오늘 미션을 다 채운 날 한 번: 나무가 펄쩍 뛰고 빛 고리가 퍼진다(움직임 줄이기 = 제자리 빛만) */
 .kids-root .play-tree-live[data-goal-cheer] .play-tree-tap { animation: play-goal-hop 1.2s cubic-bezier(.3, 1.4, .5, 1) both; transform-origin: 50% 100%; }
