@@ -1,5 +1,510 @@
 {
  "source": "play-guide-pack",
  "media": "/kids/media/guide",
- "clips": []
+ "clips": [
+  {
+   "id": "0793464b-8211-455e-963f-045fc98ce301-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is a tall tree?",
+   "new": true
+  },
+  {
+   "id": "0793464b-8211-455e-963f-045fc98ce301-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Which is tall?",
+   "new": true
+  },
+  {
+   "id": "0793464b-8211-455e-963f-045fc98ce301-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "기린처럼 쭉 늘려 봤어? 알려 줘!",
+   "new": true
+  },
+  {
+   "id": "0793464b-8211-455e-963f-045fc98ce301-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "기린이 클까, 나무가 클까? 너는 어떻게 생각해?",
+   "new": true
+  },
+  {
+   "id": "0793464b-8211-455e-963f-045fc98ce301-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "누가 더 높이 올라가는지 대어 봐!",
+   "new": true
+  },
+  {
+   "id": "0793464b-8211-455e-963f-045fc98ce301-point",
+   "role": "model",
+   "lang": "en",
+   "text": "The tree is tall.",
+   "new": true
+  },
+  {
+   "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is the same shape?",
+   "new": true
+  },
+  {
+   "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Which is the same?",
+   "new": true
+  },
+  {
+   "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "집에서 뾰족한 친구를 찾으면 나한테 알려 줘!",
+   "new": true
+  },
+  {
+   "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "콘이랑 같은 편 찾기! 너는 뭐라고 생각해?",
+   "new": true
+  },
+  {
+   "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "뾰족한 친구끼리 모아 줘! 누가 콘이랑 같아?",
+   "new": true
+  },
+  {
+   "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Cone and pyramid are the same.",
+   "new": true
+  },
+  {
+   "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is brown?",
+   "new": true
+  },
+  {
+   "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the coconuts the same?",
+   "new": true
+  },
+  {
+   "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "갈색 친구를 찾으면 나한테 알려 줘!",
+   "new": true
+  },
+  {
+   "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "코코넛 색, 다 같을까? 너는 뭐라고 생각해?",
+   "new": true
+  },
+  {
+   "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "갈색 코코넛만 모아 줘!",
+   "new": true
+  },
+  {
+   "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Brown coconuts are the same.",
+   "new": true
+  },
+  {
+   "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is the different one?",
+   "new": true
+  },
+  {
+   "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the ducks the same?",
+   "new": true
+  },
+  {
+   "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "누가 지키는지 그림으로 보여 줘!",
+   "new": true
+  },
+  {
+   "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "오리들이 다 자는 것 같아. 너는 어떻게 생각해?",
+   "new": true
+  },
+  {
+   "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "눈 뜬 오리를 찾아서 따로 모아 줘!",
+   "new": true
+  },
+  {
+   "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Which duck is different?",
+   "new": true
+  },
+  {
+   "id": "5a487be3-9e43-4535-9898-d63e8ad68a01-link",
+   "role": "model",
+   "lang": "en",
+   "text": "How many? One, two, three!",
+   "new": true
+  },
+  {
+   "id": "5a487be3-9e43-4535-9898-d63e8ad68a01-open",
+   "role": "model",
+   "lang": "en",
+   "text": "How many fish?",
+   "new": true
+  },
+  {
+   "id": "5a487be3-9e43-4535-9898-d63e8ad68a01-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "집에서 여러 개 있는 걸 찾아 같이 세자!",
+   "new": true
+  },
+  {
+   "id": "5a487be3-9e43-4535-9898-d63e8ad68a01-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "물고기, 몇 개일까? 나는 궁금해! 너는 몇 개 같아?",
+   "new": true
+  },
+  {
+   "id": "5a487be3-9e43-4535-9898-d63e8ad68a01-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "하나씩 눌러 보자. 하나, 둘, 셋…",
+   "new": true
+  },
+  {
+   "id": "5a487be3-9e43-4535-9898-d63e8ad68a01-point",
+   "role": "model",
+   "lang": "en",
+   "text": "How many fish here?",
+   "new": true
+  },
+  {
+   "id": "8eac6478-452e-48ab-8373-567159745c22-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Which is long? Which is short?",
+   "new": true
+  },
+  {
+   "id": "8eac6478-452e-48ab-8373-567159745c22-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Which is long?",
+   "new": true
+  },
+  {
+   "id": "8eac6478-452e-48ab-8373-567159745c22-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "끈으로 대어 보고 뭐가 더 긴지 알려 줘!",
+   "new": true
+  },
+  {
+   "id": "8eac6478-452e-48ab-8373-567159745c22-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "혀일까, 다리일까? 너는 뭐가 더 길 것 같아?",
+   "new": true
+  },
+  {
+   "id": "8eac6478-452e-48ab-8373-567159745c22-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "혀랑 다리를 나란히 놓아 줘! 뭐가 더 길어?",
+   "new": true
+  },
+  {
+   "id": "8eac6478-452e-48ab-8373-567159745c22-point",
+   "role": "model",
+   "lang": "en",
+   "text": "The tongue is long.",
+   "new": true
+  },
+  {
+   "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-link",
+   "role": "model",
+   "lang": "en",
+   "text": "How many? One, two, three!",
+   "new": true
+  },
+  {
+   "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-open",
+   "role": "model",
+   "lang": "en",
+   "text": "How many cats?",
+   "new": true
+  },
+  {
+   "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "집에 있는 동물을 찾아 같이 세자!",
+   "new": true
+  },
+  {
+   "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "고양이, 몇 개일까? 나는 궁금해! 너는 몇 개 같아?",
+   "new": true
+  },
+  {
+   "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "하나씩 눌러 보자. 하나, 둘, 셋…",
+   "new": true
+  },
+  {
+   "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-point",
+   "role": "model",
+   "lang": "en",
+   "text": "How many cats here?",
+   "new": true
+  },
+  {
+   "id": "ac5eecf0-c1ce-440d-8b11-16725c042677-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Same hand or different hand?",
+   "new": true
+  },
+  {
+   "id": "ac5eecf0-c1ce-440d-8b11-16725c042677-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Is Gappu the same?",
+   "new": true
+  },
+  {
+   "id": "ac5eecf0-c1ce-440d-8b11-16725c042677-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "그린 손 보여 줘! 어느 쪽이 같아?",
+   "new": true
+  },
+  {
+   "id": "ac5eecf0-c1ce-440d-8b11-16725c042677-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "갭푸 손, 친구들이랑 같아? 너는 어떻게 생각해?",
+   "new": true
+  },
+  {
+   "id": "ac5eecf0-c1ce-440d-8b11-16725c042677-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "손 모양이 다른 친구를 찾아 줘!",
+   "new": true
+  },
+  {
+   "id": "ac5eecf0-c1ce-440d-8b11-16725c042677-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Gappu is different.",
+   "new": true
+  },
+  {
+   "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8-link",
+   "role": "model",
+   "lang": "en",
+   "text": "How many legs? Two!",
+   "new": true
+  },
+  {
+   "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8-open",
+   "role": "model",
+   "lang": "en",
+   "text": "How many legs?",
+   "new": true
+  },
+  {
+   "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "내 다리도 세어 볼래? 하나, 둘! 깡충!",
+   "new": true
+  },
+  {
+   "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "거미 다리, 몇 개일까? 나는 궁금해! 너는 몇 개 같아?",
+   "new": true
+  },
+  {
+   "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "하나씩 눌러 보자. 하나, 둘, 셋…",
+   "new": true
+  },
+  {
+   "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8-point",
+   "role": "model",
+   "lang": "en",
+   "text": "How many legs here?",
+   "new": true
+  },
+  {
+   "id": "e298f9cb-03f5-4cec-b11f-080a00207e40-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Which is the same?",
+   "new": true
+  },
+  {
+   "id": "e298f9cb-03f5-4cec-b11f-080a00207e40-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Purple crow. Which is the same?",
+   "new": true
+  },
+  {
+   "id": "e298f9cb-03f5-4cec-b11f-080a00207e40-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "무슨 색으로 그렸는지 보여 줘!",
+   "new": true
+  },
+  {
+   "id": "e298f9cb-03f5-4cec-b11f-080a00207e40-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "까마귀랑 같은 편 찾기! 너는 뭐라고 생각해?",
+   "new": true
+  },
+  {
+   "id": "e298f9cb-03f5-4cec-b11f-080a00207e40-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "까마귀랑 같은 색을 모아 줘!",
+   "new": true
+  },
+  {
+   "id": "e298f9cb-03f5-4cec-b11f-080a00207e40-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Purple crow, purple crayon. Same!",
+   "new": true
+  },
+  {
+   "id": "e4886200-0a88-4863-9324-b004f98238be-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is a blue bird?",
+   "new": true
+  },
+  {
+   "id": "e4886200-0a88-4863-9324-b004f98238be-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the birds the same?",
+   "new": true
+  },
+  {
+   "id": "e4886200-0a88-4863-9324-b004f98238be-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "새를 찾으면 무슨 색인지 알려 줘!",
+   "new": true
+  },
+  {
+   "id": "e4886200-0a88-4863-9324-b004f98238be-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "새들이 다 같아 보여? 너는 어떻게 생각해?",
+   "new": true
+  },
+  {
+   "id": "e4886200-0a88-4863-9324-b004f98238be-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "파란 새 친구들을 모아 줘!",
+   "new": true
+  },
+  {
+   "id": "e4886200-0a88-4863-9324-b004f98238be-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Blue birds are the same.",
+   "new": true
+  },
+  {
+   "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Long cat, short cat!",
+   "new": true
+  },
+  {
+   "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Which cat is long?",
+   "new": true
+  },
+  {
+   "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e-pip-link",
+   "role": "pip",
+   "lang": "ko",
+   "text": "길게 쭉 해 봤어? 알려 줘!",
+   "new": true
+  },
+  {
+   "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e-pip-open",
+   "role": "pip",
+   "lang": "ko",
+   "text": "어느 고양이가 길까? 너는 뭐라고 생각해?",
+   "new": true
+  },
+  {
+   "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e-pip-point",
+   "role": "pip",
+   "lang": "ko",
+   "text": "꼬리 끝까지 따라가 봐!",
+   "new": true
+  },
+  {
+   "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e-point",
+   "role": "model",
+   "lang": "en",
+   "text": "The grey cat is long.",
+   "new": true
+  }
+ ]
 }
