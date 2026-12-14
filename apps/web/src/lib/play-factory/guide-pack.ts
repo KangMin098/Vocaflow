@@ -1,0 +1,285 @@
+// apps/web/src/lib/play-factory/guide-pack.ts
+// 이끎 꾸러미(guide pack) 공용 계약 — 정본 docs/vocaflow-2.0/PLAY_GUIDE_PACK_CURATION_DESIGN.md §2·§3·§6·§7.
+// play_book_bundles.elements.guide 에 붙는다(마이그레이션 없음). 없는 꾸러미는 그대로 유효하다 —
+// bundleTemplate 에 넣지 않아 손대지 않은 옛 꾸러미의 해시가 바뀌지 않는다.
+
+/** 출발값(설계서 §3·§6·§8). 실측과 어긋나면 진행 기록에 적고 여기서만 고친다. */
+export const GUIDE_DEFAULTS = {
+  enSentenceWords: 6, // 영어 한 문장 길이(안팎)
+  enSentenceMaxWords: 9, // 「안팎」의 상한
+  cSampleRate: 0.1, // C 등급 표본 검수 비율
+  feedbackMinChildren: 20, // 되먹임 판단 최소 아이 수
+  choiceSkewLimit: 0.9, // 열기 보기 쏠림 상한
+  levelTargets: { A: 6, B: 45 }, // 레벨당 목표 수
+} as const
+
+export type GuideGrade = 'A' | 'B' | 'C'
+export type MomentKey = 'open' | 'point' | 'link'
+export const MOMENTS: readonly MomentKey[] = ['open', 'point', 'link']
+
+/** 교사 자료의 활동 유형 8(설계서 §5). */
+export const ACTIVITY_KINDS = ['discuss', 'predict', 'draw', 'observe', 'experiment', 'move', 'write', 'research'] as const
+export type ActivityKind = (typeof ACTIVITY_KINDS)[number]
+/** 잇기 유형 — 찾아보기 / 그리기 / 몸으로 / 같이 해 보기. */
+export const LINK_KINDS = ['find', 'draw', 'move', 'together'] as const
+export type LinkKind = (typeof LINK_KINDS)[number]
+export const SAFETY_HAZARDS = ['fire', 'knife', 'small_parts', 'chemical'] as const
+export type SafetyHazard = (typeof SAFETY_HAZARDS)[number]
+export const ABILITY_TAGS = ['observe', 'classify', 'infer', 'compare', 'count', 'measure', 'predict', 'sequence'] as const
+export type AbilityTag = (typeof ABILITY_TAGS)[number]
+
+/** 아이의 답 자리 — 그림 2~3장 고르기(쪽 번호) 또는 「해 봤어요」. */
+export type AnswerSlot = { kind: 'pick'; pictures: number[] } | { kind: 'did_it' }
+
+export interface GuideMoment {
+  parentKo: string // 부모 대본 — 아이에게 하는 말
+  parentTipKo: string // 부모 도움말 한 줄
+  en: string // 영어 한 문장
+  pipKo: string // 핍 대사(한국어). 영어 문장은 en 을 그대로 쓴다
+  answer: AnswerSlot
+  laterLineKo?: string // 부모에게 가는 한 줄 틀 — 「○○는 처음에 [그림 A]…」
+  replies?: string[] // 돌려줄 말 보기 3
+}
+
+export interface GuideQuestion {
+  promptKo: string
+  promptEn?: string
+  pictures: number[] // 보기 그림 — 그 책의 쪽 번호 2~3
+  answer: number // pictures 안의 하나
+  evidencePages: number[] // 답이 나오는 쪽
+}
+
+export interface GuideMisconception {
+  childEn: string // 「정말일까?」 문장
+  parentKo: string
+  evidencePages: number[] // 바로잡는 문장이 있는 쪽
+}
+
+export interface GuideVoice {
+  // 클립 id(voice 색인 키). 검증 통과한 것만 채운다.
+  open?: string; point?: string; link?: string
+  pipOpen?: string; pipPoint?: string; pipLink?: string
+  misconception?: string
+}
+
+export type ReviewRole = 'english' | 'fact' | 'tone_safety'
+export interface GuideReview {
+  role: ReviewRole
+  actor: string // auth user id
+  at: string // ISO
+  decision: 'approved' | 'changes_requested'
+  revision: number // 검수한 꾸러미 revision
+  changed?: string[] // 고친 칸
+  note?: string
+  safetyChecklist?: boolean // tone_safety 만
+  similarityOk?: boolean // 수업안 유사도 검사 통과(tone_safety 또는 english)
+}
+
+export interface PlayGuidePack {
+  version: 1
+  grade: GuideGrade
+  island: number // 1~6
+  learnKo: string // 배우는 것 한 줄
+  question?: GuideQuestion
+  misconception?: GuideMisconception
+  linkKind?: LinkKind
+  hazards?: SafetyHazard[]
+  materialsKo?: string
+  abilities?: AbilityTag[]
+  hasFacts?: boolean // 사실 내용이 있는 책
+  moments?: Partial<Record<MomentKey, GuideMoment>>
+  voice?: GuideVoice
+  producer?: string // 초안을 고친 계정
+  reviews?: GuideReview[]
+  explorationSteps?: number // 탐험 유닛 다섯 걸음(A·탐험 유닛일 때)
+  isExplorationUnit?: boolean
+}
+
+const nonEmpty = (s: unknown): s is string => typeof s === 'string' && s.trim().length > 0
+const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length
+
+/** 금지 문구(설계서·지시문 §2): 죄책감, 「최초」·「유일」, 효과 주장. */
+export const BANNED_PHRASES: readonly RegExp[] = [
+  /최초/, /유일/, /사고력이?\s*(오르|올라|향상|좋아)/, /과학\s*(실력|점수|능력)이?\s*(오르|올라|향상)/,
+  /(못|안)\s*해\s*주(면|시면)/, /부모(님)?\s*탓/, /미안해\s*하/, /늦(었|어요)/,
+]
+export function bannedPhrases(text: string): string[] {
+  return BANNED_PHRASES.filter((r) => r.test(text)).map((r) => r.source)
+}
+
+export interface ReadinessVariants { parentEn: boolean; parentKo: boolean; pip: boolean; later: boolean }
+export interface Readiness { ok: boolean; missing: string[]; variants: ReadinessVariants }
+
+const needsMoments = (g: GuideGrade) => g === 'A' || g === 'B'
+
+/** 등급별 필수 재료와 세 판(§2.4) 성립 판정. pageCount 를 주면 근거 쪽 범위도 본다. */
+export function guideReadiness(guide: PlayGuidePack | undefined, opts: { pageCount?: number } = {}): Readiness {
+  const missing: string[] = []
+  const variants: ReadinessVariants = { parentEn: false, parentKo: false, pip: false, later: false }
+  if (!guide) return { ok: false, missing: ['guide'], variants }
+  const g = guide.grade
+  const inPage = (p: number) => Number.isInteger(p) && p >= 0 && (opts.pageCount === undefined || p < opts.pageCount)
+  if (!nonEmpty(guide.learnKo)) missing.push('learnKo')
+  if (!needsMoments(g)) return { ok: missing.length === 0, missing, variants }
+
+  const m = guide.moments ?? {}
+  for (const k of MOMENTS) {
+    const x = m[k]
+    if (!x) { missing.push(`moments.${k}`); continue }
+    if (!nonEmpty(x.parentKo)) missing.push(`moments.${k}.parentKo`)
+    if (!nonEmpty(x.parentTipKo)) missing.push(`moments.${k}.parentTipKo`)
+    if (!nonEmpty(x.en)) missing.push(`moments.${k}.en`)
+    else if (wordCount(x.en) > GUIDE_DEFAULTS.enSentenceMaxWords) missing.push(`moments.${k}.en.too_long`)
+    if (!nonEmpty(x.pipKo)) missing.push(`moments.${k}.pipKo`)
+    const a = x.answer
+    if (!a) missing.push(`moments.${k}.answer`)
+    else if (k === 'link' ? a.kind !== 'did_it' : a.kind !== 'pick' || a.pictures.length < 2 || a.pictures.length > 3 || !a.pictures.every(inPage))
+      missing.push(`moments.${k}.answer`)
+    if (!nonEmpty(x.laterLineKo)) missing.push(`moments.${k}.laterLineKo`)
+    if (!x.replies || x.replies.length !== 3 || !x.replies.every(nonEmpty)) missing.push(`moments.${k}.replies`)
+  }
+  const q = guide.question
+  if (!q) missing.push('question')
+  else {
+    if (!nonEmpty(q.promptKo)) missing.push('question.promptKo')
+    if (q.pictures.length < 2 || q.pictures.length > 3 || !q.pictures.every(inPage)) missing.push('question.pictures')
+    if (!q.pictures.includes(q.answer)) missing.push('question.answer')
+    if (!q.evidencePages.length || !q.evidencePages.every(inPage)) missing.push('question.evidencePages')
+  }
+  const mc = guide.misconception
+  if (mc) {
+    if (!nonEmpty(mc.childEn) || !nonEmpty(mc.parentKo)) missing.push('misconception')
+    if (!mc.evidencePages.length || !mc.evidencePages.every(inPage)) missing.push('misconception.evidencePages')
+  } else if (g === 'A' && guide.island >= 4) missing.push('misconception')
+  if (!guide.linkKind) missing.push('linkKind')
+  if (guide.linkKind === 'together' && !nonEmpty(guide.materialsKo)) missing.push('materialsKo')
+  const v = guide.voice ?? {}
+  for (const k of ['open', 'point', 'link', 'pipOpen', 'pipPoint', 'pipLink'] as const) if (!v[k]) missing.push(`voice.${k}`)
+  if (mc && !v.misconception) missing.push('voice.misconception')
+
+  const all = MOMENTS.map((k) => m[k]).filter((x): x is GuideMoment => !!x)
+  const full = all.length === 3
+  variants.parentEn = full && all.every((x) => nonEmpty(x.en) && nonEmpty(x.parentTipKo))
+  variants.parentKo = full && all.every((x) => nonEmpty(x.parentKo) && nonEmpty(x.en)) && !!(v.open && v.point && v.link)
+  variants.pip = full && all.every((x) => nonEmpty(x.pipKo) && !!x.answer) && !!(v.pipOpen && v.pipPoint && v.pipLink)
+  variants.later = full && all.every((x) => nonEmpty(x.laterLineKo) && !!x.answer)
+  for (const [k, ok] of Object.entries(variants)) if (!ok) missing.push(`variant.${k}`)
+  return { ok: missing.length === 0, missing: [...new Set(missing)], variants }
+}
+
+/** 모든 사람이 읽는 문장 — 금지 문구·안전 검사 대상. */
+export function guideTexts(g: PlayGuidePack): string[] {
+  const out = [g.learnKo, g.materialsKo, g.question?.promptKo, g.question?.promptEn, g.misconception?.childEn, g.misconception?.parentKo]
+  for (const k of MOMENTS) {
+    const x = g.moments?.[k]
+    if (x) out.push(x.parentKo, x.parentTipKo, x.en, x.pipKo, x.laterLineKo, ...(x.replies ?? []))
+  }
+  return out.filter(nonEmpty)
+}
+
+/** 잇기 안전 — 불·칼·삼킬 수 있는 작은 물건·약품 표시나 낱말이 있으면 막는다. */
+const HAZARD_WORDS = /불|성냥|라이터|촛불|칼|가위|구슬|단추|동전|건전지|콩|약품|세제|표백|락스|fire|match|candle|knife|scissors|marble|button|coin|battery|bleach|chemical/i
+export function linkHazards(g: PlayGuidePack): string[] {
+  const out: string[] = [...(g.hazards ?? [])]
+  const linkText = [g.materialsKo, g.moments?.link?.parentKo, g.moments?.link?.pipKo, g.moments?.link?.en].filter(nonEmpty).join(' ')
+  if (HAZARD_WORDS.test(linkText)) out.push('hazard_word')
+  return out
+}
+
+export interface GateInput {
+  guide: PlayGuidePack | undefined
+  revision: number
+  pageCount?: number
+  rightsOk: boolean // 권리·출처
+  usageOk: boolean // 쓰임 판정 확정
+  wordsOk: boolean // 새 낱말 관문
+  inCSample?: boolean // C 등급 표본에 든 책
+}
+export interface GateResult { ok: boolean; reasons: string[] }
+
+/** 승인된 현재 revision 검수만 센다. */
+export function currentApprovals(g: PlayGuidePack, revision: number): GuideReview[] {
+  return (g.reviews ?? []).filter((r) => r.revision === revision && r.decision === 'approved')
+}
+
+/** 검수 계정 분리 — 제작자 ≠ 검수자, 영어 ≠ 사실. 위반 사유를 돌려준다. */
+export function reviewSeparation(g: PlayGuidePack, revision: number): string[] {
+  const out: string[] = []
+  const ap = currentApprovals(g, revision)
+  for (const r of ap) if (g.producer && r.actor === g.producer) out.push(`self_review.${r.role}`)
+  const en = ap.filter((r) => r.role === 'english').map((r) => r.actor)
+  const fact = ap.filter((r) => r.role === 'fact').map((r) => r.actor)
+  if (en.some((a) => fact.includes(a))) out.push('english_equals_fact')
+  return out
+}
+
+/** 검수 하나를 더할 수 있는지(기록 쓰기 전 서버 검사). */
+export function canReview(g: PlayGuidePack, actor: string, role: ReviewRole, revision: number): string | null {
+  if (!g.producer) return '제작자 기록이 없습니다'
+  if (actor === g.producer) return '제작자와 다른 검수자가 필요합니다'
+  const ap = currentApprovals(g, revision)
+  if (role === 'fact' && ap.some((r) => r.role === 'english' && r.actor === actor)) return '영어 검수와 다른 계정이어야 합니다'
+  if (role === 'english' && ap.some((r) => r.role === 'fact' && r.actor === actor)) return '사실 검수와 다른 계정이어야 합니다'
+  return null
+}
+
+/** 발행 관문(설계서 §7). */
+export function guidePublishGate(input: GateInput): GateResult {
+  const reasons: string[] = []
+  const g = input.guide
+  if (!g) return { ok: false, reasons: ['guide'] }
+  if (!input.rightsOk) reasons.push('rights')
+  if (!input.usageOk) reasons.push('usage')
+  if (!input.wordsOk) reasons.push('words')
+  const rd = guideReadiness(g, { pageCount: input.pageCount })
+  reasons.push(...rd.missing.map((m) => `ready.${m}`))
+  const banned = guideTexts(g).flatMap(bannedPhrases)
+  if (banned.length) reasons.push('banned_phrase')
+  if (g.grade !== 'C') {
+    const hz = linkHazards(g)
+    if (hz.length) reasons.push(...hz.map((h) => `hazard.${h}`))
+  }
+  reasons.push(...reviewSeparation(g, input.revision))
+  const ap = currentApprovals(g, input.revision).filter((r) => r.actor !== g.producer)
+  const has = (role: ReviewRole) => ap.some((r) => r.role === role)
+  const toneOk = ap.some((r) => r.role === 'tone_safety' && r.safetyChecklist === true)
+  const simOk = ap.some((r) => r.similarityOk === true)
+  if (g.grade === 'C') {
+    if (input.inCSample && !(has('english') && toneOk)) reasons.push('review.sample')
+  } else {
+    if (!has('english')) reasons.push('review.english')
+    if (!toneOk) reasons.push('review.tone_safety')
+    if (!simOk) reasons.push('review.similarity')
+    if ((g.grade === 'A' || g.hasFacts) && !has('fact')) reasons.push('review.fact')
+    if (g.grade === 'A' && g.isExplorationUnit && (g.explorationSteps ?? 0) < 5) reasons.push('exploration_steps')
+  }
+  return { ok: reasons.length === 0, reasons: [...new Set(reasons)] }
+}
+
+/** 옛 guardian 값 → guide 칸 보기용(옛 값은 지우지 않는다). */
+export function guardianToGuideView(guardian: { talkKo?: string; answerEn?: string; missionKo?: string } | undefined): Partial<Record<MomentKey, Partial<GuideMoment>>> {
+  if (!guardian) return {}
+  return {
+    point: { parentKo: guardian.talkKo, en: guardian.answerEn },
+    link: { parentKo: guardian.missionKo },
+  }
+}
+
+/** 되먹임 값 계약(설계서 §8) — Play 가 책마다 보낼 집계. 아이 이름과 묶지 않는다. */
+export interface GuideFeedbackAggregate {
+  bookId: string
+  children: number
+  leadShare: { parent: number; pip: number; later: number }
+  openChoiceShare: Record<string, number> // 그림 쪽 번호 → 비율
+  pointChangedShare: number
+  linkDidItShare: number
+  parentReplyShare: number
+  finishedShare: number
+  prelearnedFirstCorrect: number
+}
+export type FeedbackStatus = 'unmeasured' | 'too_few' | 'ok' | 'skewed'
+export function feedbackStatus(a: GuideFeedbackAggregate | undefined): FeedbackStatus {
+  if (!a) return 'unmeasured'
+  if (a.children < GUIDE_DEFAULTS.feedbackMinChildren) return 'too_few'
+  return Object.values(a.openChoiceShare).some((s) => s > GUIDE_DEFAULTS.choiceSkewLimit) ? 'skewed' : 'ok'
+}

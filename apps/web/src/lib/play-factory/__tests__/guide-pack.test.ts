@@ -1,0 +1,95 @@
+// apps/web/src/lib/play-factory/__tests__/guide-pack.test.ts
+import { describe, expect, it } from 'vitest'
+import { bannedPhrases, canReview, feedbackStatus, guardianToGuideView, guidePublishGate, guideReadiness, linkHazards, type GuideMoment, type PlayGuidePack } from '../guide-pack'
+
+const moment = (pick: boolean): GuideMoment => ({
+  parentKo: '이 고양이는 무엇을 할까?', parentTipKo: '틀리게 골라도 고쳐 주지 마세요.', en: 'The cat can jump.', pipKo: '고양이가 뭘 할까?',
+  answer: pick ? { kind: 'pick', pictures: [1, 3] } : { kind: 'did_it' },
+  laterLineKo: '○○는 처음에 [그림 A]라고 생각했어요', replies: ['멋져!', '잘 찾았어!', '고마워!'],
+})
+const full = (over: Partial<PlayGuidePack> = {}): PlayGuidePack => ({
+  version: 1, grade: 'B', island: 3, learnKo: '이 책으로 세는 법을 만나요', producer: 'p1',
+  question: { promptKo: '몇 마리일까?', pictures: [1, 3], answer: 3, evidencePages: [4] },
+  linkKind: 'find', moments: { open: moment(true), point: moment(true), link: moment(false) },
+  voice: { open: 'a', point: 'b', link: 'c', pipOpen: 'd', pipPoint: 'e', pipLink: 'f' },
+  reviews: [
+    { role: 'english', actor: 'r1', at: 't', decision: 'approved', revision: 2, similarityOk: true },
+    { role: 'tone_safety', actor: 'r2', at: 't', decision: 'approved', revision: 2, safetyChecklist: true },
+  ],
+  ...over,
+})
+const gate = (g: PlayGuidePack | undefined, extra = {}) => guidePublishGate({ guide: g, revision: 2, pageCount: 8, rightsOk: true, usageOk: true, wordsOk: true, ...extra })
+
+describe('guideReadiness', () => {
+  it('passes a complete B pack with all three variants', () => {
+    const r = guideReadiness(full(), { pageCount: 8 })
+    expect(r.missing).toEqual([])
+    expect(r.variants).toEqual({ parentEn: true, parentKo: true, pip: true, later: true })
+  })
+  it('fails the pip variant when a pip line or its voice is missing', () => {
+    const g = full({ voice: { open: 'a', point: 'b', link: 'c', pipOpen: 'd', pipPoint: 'e' } })
+    const r = guideReadiness(g)
+    expect(r.ok).toBe(false)
+    expect(r.variants.pip).toBe(false)
+  })
+  it('needs evidence pages inside the book', () => {
+    expect(guideReadiness(full({ question: { promptKo: 'q', pictures: [1, 3], answer: 3, evidencePages: [] } })).missing).toContain('question.evidencePages')
+    expect(guideReadiness(full(), { pageCount: 3 }).missing).toContain('question.pictures')
+  })
+  it('C only needs learnKo', () => {
+    expect(guideReadiness({ version: 1, grade: 'C', island: 2, learnKo: 'x' }).ok).toBe(true)
+  })
+  it('A from island 4 requires a misconception', () => {
+    expect(guideReadiness(full({ grade: 'A', island: 4 })).missing).toContain('misconception')
+  })
+})
+
+describe('guidePublishGate', () => {
+  it('passes a complete reviewed B pack', () => expect(gate(full())).toEqual({ ok: true, reasons: [] }))
+  it('blocks self review and english = fact', () => {
+    const g = full({ hasFacts: true, reviews: [
+      { role: 'english', actor: 'p1', at: 't', decision: 'approved', revision: 2, similarityOk: true },
+      { role: 'fact', actor: 'r1', at: 't', decision: 'approved', revision: 2 },
+      { role: 'english', actor: 'r1', at: 't', decision: 'approved', revision: 2 },
+      { role: 'tone_safety', actor: 'r2', at: 't', decision: 'approved', revision: 2, safetyChecklist: true },
+    ] })
+    const r = gate(g)
+    expect(r.reasons).toEqual(expect.arrayContaining(['self_review.english', 'english_equals_fact']))
+  })
+  it('ignores reviews of an older revision', () => expect(gate(full(), { revision: 3 }).reasons).toContain('review.english'))
+  it('blocks hazards in the link moment', () => {
+    const g = full({ linkKind: 'together', materialsKo: '촛불과 성냥' })
+    expect(gate(g).reasons).toContain('hazard.hazard_word')
+    expect(linkHazards(full({ hazards: ['knife'] }))).toContain('knife')
+  })
+  it('blocks banned phrases', () => {
+    expect(bannedPhrases('국내 최초의 책')).not.toEqual([])
+    const g = full({ learnKo: '사고력이 올라요' })
+    expect(gate(g).reasons).toContain('banned_phrase')
+  })
+  it('requires fact review for A', () => expect(gate(full({ grade: 'A', island: 2 })).reasons).toContain('review.fact'))
+  it('rejects a missing guide or rights', () => {
+    expect(gate(undefined).ok).toBe(false)
+    expect(gate(full(), { rightsOk: false }).reasons).toContain('rights')
+  })
+})
+
+describe('reviews, guardian, feedback', () => {
+  it('canReview enforces separation', () => {
+    const g = full()
+    expect(canReview(g, 'p1', 'english', 2)).toMatch(/제작자/)
+    expect(canReview(g, 'r1', 'fact', 2)).toMatch(/영어/)
+    expect(canReview(g, 'r3', 'fact', 2)).toBeNull()
+  })
+  it('maps old guardian without changing it', () => {
+    const old = { talkKo: 'a', answerEn: 'b', missionKo: 'c' }
+    expect(guardianToGuideView(old).point).toEqual({ parentKo: 'a', en: 'b' })
+    expect(old).toEqual({ talkKo: 'a', answerEn: 'b', missionKo: 'c' })
+  })
+  it('reports unmeasured / too few / skewed', () => {
+    expect(feedbackStatus(undefined)).toBe('unmeasured')
+    const base = { bookId: 'x', leadShare: { parent: 0, pip: 1, later: 0 }, pointChangedShare: 0, linkDidItShare: 0, parentReplyShare: 0, finishedShare: 1, prelearnedFirstCorrect: 1 }
+    expect(feedbackStatus({ ...base, children: 5, openChoiceShare: {} })).toBe('too_few')
+    expect(feedbackStatus({ ...base, children: 30, openChoiceShare: { '1': 0.95 } })).toBe('skewed')
+  })
+})

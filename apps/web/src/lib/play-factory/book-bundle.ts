@@ -3,6 +3,7 @@
 // 꾸러미 글(질문·미션·카드)은 자체 집필한다. 수업안 문장은 가져오지 않는다. 원문 책 글은 바꾸지 않는다.
 
 import type { BookMaterials, BookQuestion } from '@/lib/play-content/motto'
+import type { PlayGuidePack } from './guide-pack'
 
 export const BUNDLE_SCHEMA = 'vocaflow/play-book-bundle@1'
 export const TRY_KINDS = ['hidden_picture', 'order', 'repeat'] as const
@@ -44,6 +45,8 @@ export interface PlayBookBundleElements {
   guardian?: BookMaterials['guardian']
   /** 섬(1~6) — 레벨 열이 없어 elements 안에 둔다(PROGRESS R5). */
   level?: number
+  /** 이끎 꾸러미(PLAY_GUIDE_PACK_CURATION_DESIGN §2) — 선택. bundleTemplate 에 넣지 않는다(옛 해시 보존). */
+  guide?: PlayGuidePack
 }
 
 /** 꾸러미 → 공용 계약 BookMaterials(materialReadiness 입력). 이해 질문 칸은 motto_questions 를 쓴다. */
@@ -75,6 +78,15 @@ export function checkBookMaterials(e: Partial<PlayBookBundleElements>, pageCount
   if (e.patterns !== undefined && (!Array.isArray(e.patterns) || e.patterns.length < 1 || e.patterns.length > 2 || e.patterns.some(p => !str(p?.frame, 120) || !p.frame.includes('___') || !Array.isArray(p?.slot) || p.slot.length === 0))) issues.push('문형: 1~2개, 빈칸(___)과 자리 낱말')
   if (e.allowed_sentences !== undefined && (!Array.isArray(e.allowed_sentences) || e.allowed_sentences.length === 0 || !e.allowed_sentences.every(x => str(x, 120)))) issues.push('허용 문장: 1개 이상')
   if (e.guardian !== undefined && (typeof e.guardian !== 'object' || e.guardian === null || (e.guardian.talkKo !== undefined && !str(e.guardian.talkKo, 120)) || (e.guardian.missionKo !== undefined && !str(e.guardian.missionKo, 120)))) issues.push('보호자 한 줄: 120자 이내')
+  if (e.guide !== undefined) {
+    const g = e.guide
+    if (typeof g !== 'object' || g === null || g.version !== 1 || !['A', 'B', 'C'].includes(g.grade)) issues.push('이끎: 판 1·등급 A/B/C')
+    else {
+      if (!(Number.isInteger(g.island) && g.island >= 1 && g.island <= 6)) issues.push('이끎: 섬 1~6')
+      const pages = [...(g.question?.pictures ?? []), ...(g.question?.evidencePages ?? []), ...(g.misconception?.evidencePages ?? [])]
+      if (!pages.every(page)) issues.push('이끎: 그림·근거 쪽 번호가 책 범위 밖')
+    }
+  }
   return issues
 }
 
