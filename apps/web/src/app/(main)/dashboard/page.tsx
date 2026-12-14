@@ -184,7 +184,7 @@ export default async function DashboardPage() {
         {/* 4막 M — 열두 칸 사다리 위 지나온 칸 · 읽은 책·글 수 */}
         {record && (
           <div className="dashboard-reference__ladder">
-            <SectionTitle icon={Signpost}>지나온 칸</SectionTitle>
+            <SectionTitle icon={Signpost}>어휘 수준 사다리 · V0–V11</SectionTitle>
             <RecordLadder data={record} />
           </div>
         )}
