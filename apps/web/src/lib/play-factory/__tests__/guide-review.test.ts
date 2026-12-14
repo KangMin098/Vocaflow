@@ -36,12 +36,20 @@ describe('mergeGuideOnSave', () => {
     expect(out.contentRevision).toBe(3)
     expect(out.reviews).toEqual(stored.reviews)
   })
+  it('세탁 차단 — 검수자가 고쳐 제작자가 바뀌어도 원 저자는 검수할 수 없다', () => {
+    const edited = mergeGuideOnSave(stored, { ...base, learnKo: '살짝 고침', editors: [] }, 'r1', 3)!
+    expect(edited.producer).toBe('r1')
+    expect(edited.editors).toEqual(['p1', 'r1'])
+    expect(appendGuideReview(edited, { role: 'english', decision: 'approved' }, { actor: 'p1', at: 't', bundleRevision: 3, similarity: okSim })).toHaveProperty('error')
+    expect(appendGuideReview(edited, { role: 'english', decision: 'approved' }, { actor: 'r9', at: 't', bundleRevision: 3, similarity: okSim })).toHaveProperty('guide')
+    expect(guideContentKey(edited)).toBe(guideContentKey({ ...edited, editors: ['x'] }))
+  })
   it('guide 가 없으면 손대지 않는다 · 클라이언트가 빼도 저장된 guide 를 지키지 않고 잃지 않는다', () => {
     expect(mergeGuideOnSave(undefined, undefined, 'p', 1)).toBeUndefined()
     expect(mergeGuideOnSave(stored, undefined, 'p', 3)).toBe(stored)
   })
   it('새 guide 는 저장한 계정이 제작자', () => {
-    expect(mergeGuideOnSave(undefined, base, 'p9', 1)).toEqual({ ...base, producer: 'p9', contentRevision: 1 })
+    expect(mergeGuideOnSave(undefined, base, 'p9', 1)).toEqual({ ...base, producer: 'p9', editors: ['p9'], contentRevision: 1 })
   })
   it('내용 키는 키 순서와 기록 칸에 무관', () => {
     expect(guideContentKey({ ...stored })).toBe(guideContentKey({ learnKo: base.learnKo, island: 2, grade: 'B', version: 1 }))
@@ -53,7 +61,7 @@ describe('appendGuideReview', () => {
   const g: PlayGuidePack = { ...base, producer: 'p1', contentRevision: 2 }
   const ctx = (actor: string) => ({ actor, at: '2026-12-14T00:00:00Z', bundleRevision: 4, similarity: okSim })
   it('제작자 자기 검수를 거부한다', () => {
-    expect(appendGuideReview(g, { role: 'english', decision: 'approved' }, ctx('p1'))).toEqual({ error: '제작자와 다른 검수자가 필요합니다' })
+    expect(appendGuideReview(g, { role: 'english', decision: 'approved' }, ctx('p1'))).toEqual({ error: expect.stringContaining('제작자와 다른 검수자') })
   })
   it('제작자 기록이 없으면 거부', () => {
     expect('error' in appendGuideReview(base, { role: 'english', decision: 'approved' }, ctx('r1'))).toBe(true)

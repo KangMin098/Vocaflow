@@ -62,8 +62,8 @@ export function inCSample(bookId: string, rate: number = GUIDE_DEFAULTS.cSampleR
 /** 검수 대상 내용(제작자·검수 기록·내용 개정 제외) — 바뀌었는지 비교용. 키 순서 무관. */
 export function guideContentKey(g: PlayGuidePack | undefined): string {
   if (!g) return ''
-  const { producer: _p, reviews: _r, contentRevision: _c, ...rest0 } = g as PlayGuidePack & { contentRevision?: number }
-  void _p; void _r; void _c
+  const { producer: _p, reviews: _r, contentRevision: _c, editors: _e, ...rest0 } = g as PlayGuidePack & { contentRevision?: number }
+  void _p; void _r; void _c; void _e
   // 쪽 주석 확정(confirmed_*)은 서버 기록이라 내용에서 뺀다 — 확정만으로 검수가 옛 개정이 되지 않는다.
   const rest = rest0.page_notes ? { ...rest0, page_notes: stripNotesConfirmation(rest0.page_notes) } : rest0
   const canon = (v: unknown): unknown => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v as object).sort().filter((k) => (v as Record<string, unknown>)[k] !== undefined).map((k) => [k, canon((v as Record<string, unknown>)[k])])) : v
@@ -84,14 +84,15 @@ export function guideContentRevision(g: PlayGuidePack, bundleRevision: number): 
  */
 export function mergeGuideOnSave(stored: PlayGuidePack | undefined, incoming: PlayGuidePack | undefined, actor: string, newRevision: number): PlayGuidePack | undefined {
   if (!incoming) return stored
-  const { producer: _p, reviews: _r, contentRevision: _c, page_notes: inNotes, ...rest } = incoming
-  void _p; void _r; void _c
+  const { producer: _p, reviews: _r, contentRevision: _c, editors: _e, page_notes: inNotes, ...rest } = incoming
+  void _p; void _r; void _c; void _e
   const notes = carryNotesConfirmation(stored?.page_notes, inNotes)
-  const content: Omit<PlayGuidePack, 'producer' | 'reviews' | 'contentRevision'> = notes ? { ...rest, page_notes: notes } : rest
+  const content: Omit<PlayGuidePack, 'producer' | 'reviews' | 'contentRevision' | 'editors'> = notes ? { ...rest, page_notes: notes } : rest
   if (stored && guideContentKey(stored) === guideContentKey(incoming)) {
-    return { ...content, ...(stored.producer ? { producer: stored.producer } : {}), ...(stored.reviews ? { reviews: stored.reviews } : {}), ...(stored.contentRevision !== undefined ? { contentRevision: stored.contentRevision } : {}) }
+    return { ...content, ...(stored.producer ? { producer: stored.producer } : {}), ...(stored.editors?.length ? { editors: stored.editors } : {}), ...(stored.reviews ? { reviews: stored.reviews } : {}), ...(stored.contentRevision !== undefined ? { contentRevision: stored.contentRevision } : {}) }
   }
-  return { ...content, producer: actor, contentRevision: newRevision, ...(stored?.reviews?.length ? { reviews: stored.reviews } : {}) }
+  const editors = [...new Set([...(stored?.editors ?? []), ...(stored?.producer ? [stored.producer] : []), actor])]
+  return { ...content, producer: actor, editors, contentRevision: newRevision, ...(stored?.reviews?.length ? { reviews: stored.reviews } : {}) }
 }
 
 export interface GuideReviewInput {

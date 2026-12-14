@@ -175,7 +175,9 @@ export interface PlayGuidePack {
   hasFacts?: boolean // 사실 내용이 있는 책
   moments?: Partial<Record<MomentKey, GuideMoment>>
   voice?: GuideVoice
-  producer?: string // 초안을 고친 계정
+  producer?: string // 초안을 고친 계정(마지막)
+  /** 내용을 한 번이라도 고친 모든 계정(서버 기록). 이 중 누구도 검수할 수 없다 — 검수자가 고쳐 제작자를 바꾸는 세탁 차단. */
+  editors?: string[]
   reviews?: GuideReview[]
   /** 내용 개정 — 서버가 guide 내용이 바뀐 저장의 꾸러미 revision 을 적는다. 검수·관문은 이 번호에 묶인다(guide-review.ts). */
   contentRevision?: number
@@ -359,6 +361,11 @@ export interface GateInput {
 }
 export interface GateResult { ok: boolean; reasons: string[]; warnings?: string[] }
 
+/** 제작에 손댄 모든 계정 — producer 와 editors. */
+export function guideAuthors(g: PlayGuidePack): Set<string> {
+  return new Set([...(g.editors ?? []), ...(g.producer ? [g.producer] : [])])
+}
+
 /** 승인된 현재 revision 검수만 센다. */
 export function currentApprovals(g: PlayGuidePack, revision: number): GuideReview[] {
   return (g.reviews ?? []).filter((r) => r.revision === revision && r.decision === 'approved')
@@ -368,7 +375,8 @@ export function currentApprovals(g: PlayGuidePack, revision: number): GuideRevie
 export function reviewSeparation(g: PlayGuidePack, revision: number): string[] {
   const out: string[] = []
   const ap = currentApprovals(g, revision)
-  for (const r of ap) if (g.producer && r.actor === g.producer) out.push(`self_review.${r.role}`)
+  const authors = guideAuthors(g)
+  for (const r of ap) if (authors.has(r.actor)) out.push(`self_review.${r.role}`)
   const en = ap.filter((r) => r.role === 'english').map((r) => r.actor)
   const fact = ap.filter((r) => r.role === 'fact').map((r) => r.actor)
   if (en.some((a) => fact.includes(a))) out.push('english_equals_fact')
@@ -378,7 +386,7 @@ export function reviewSeparation(g: PlayGuidePack, revision: number): string[] {
 /** 검수 하나를 더할 수 있는지(기록 쓰기 전 서버 검사). */
 export function canReview(g: PlayGuidePack, actor: string, role: ReviewRole, revision: number): string | null {
   if (!g.producer) return '제작자 기록이 없습니다'
-  if (actor === g.producer) return '제작자와 다른 검수자가 필요합니다'
+  if (guideAuthors(g).has(actor)) return '제작자와 다른 검수자가 필요합니다(내용을 고친 계정은 검수할 수 없습니다)'
   const ap = currentApprovals(g, revision)
   if (role === 'fact' && ap.some((r) => r.role === 'english' && r.actor === actor)) return '영어 검수와 다른 계정이어야 합니다'
   if (role === 'english' && ap.some((r) => r.role === 'fact' && r.actor === actor)) return '사실 검수와 다른 계정이어야 합니다'
@@ -402,7 +410,8 @@ export function guidePublishGate(input: GateInput): GateResult {
   const hz = linkHazards(g)
   if (hz.length) reasons.push(...hz.map((h) => `hazard.${h}`))
   reasons.push(...reviewSeparation(g, input.revision))
-  const ap = currentApprovals(g, input.revision).filter((r) => r.actor !== g.producer)
+  const authors = guideAuthors(g)
+  const ap = currentApprovals(g, input.revision).filter((r) => !authors.has(r.actor))
   const has = (role: ReviewRole) => ap.some((r) => r.role === role)
   const toneOk = ap.some((r) => r.role === 'tone_safety' && r.safetyChecklist === true)
   const simOk = ap.some((r) => r.similarityOk === true)
