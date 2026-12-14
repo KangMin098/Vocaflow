@@ -9,12 +9,10 @@
 'use client'
 
 import { Layers } from 'lucide-react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
 import { TodayQueue } from '@/components/hub/TodayQueue'
-import { editorialModuleArtwork } from '@/lib/design/editorial-art'
 import { bucketsOf, overdueOf, type SessionQueue } from '@/lib/learner/session-queue'
 
 
@@ -47,7 +45,6 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
       : queue.capped
         ? `내 단어 ${queue.vocabTotal}개 중 복습이 급한 것부터 담았어요`
         : `내 단어 ${queue.vocabTotal}개를 급한 순서로 담았어요`
-  const art = editorialModuleArtwork('tile-flashcard')
   const stats: { label: string; value: number | string; unit: string; emphasis?: boolean }[] = [
     // 지표 라벨은 메뉴 이름이 아니라 안내 문구다 — 라벨과 단위는 같은 언어로 간다(2026-12-14 3인 채점).
     { label: '이번 세션', value: sessionSize, unit: '장', emphasis: true },
@@ -63,9 +60,9 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
       <section
         aria-label="복습 카드"
-        className="grid items-center gap-8 rounded-[var(--r-xl)] border border-[var(--bd)] bg-[var(--bg)] p-6 shadow-[var(--sh-xs)] md:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12 lg:p-10"
+        className="grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14"
       >
-        <CardStage words={queue.words.slice(0, 3).map((w) => w.word)} art={art} />
+        <CardStage words={queue.words.slice(0, 3).map((w) => w.word)} />
 
         <div className="flex min-w-0 flex-col gap-5">
           <div>
@@ -126,7 +123,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
           </ul>
 
           {/* 제거한 단어장 선택기가 하던 약속(자료를 골라 학습)은 자료 화면에 있다 — 링크로 남긴다. */}
-          <p className="break-keep font-body text-[length:var(--fs-13)] leading-relaxed text-[var(--t2)]">
+          <p className="break-keep font-body text-[length:var(--fs-15)] leading-relaxed text-[var(--t2)]">
             특정 도서·챕터·단어장으로 학습하려면{' '}
             <Link href="/text" className="font-[600] text-[var(--t1)] underline decoration-dotted">
               내 자료
@@ -146,26 +143,15 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
 
 /**
  * 카드 무대 — 이번 세션에서 먼저 만날 카드를 실제 크기에 가깝게 세운다. 앞 장은 단어만(뜻은 가린다 — 회상 전 정답 노출 금지),
- * 뒤 두 장은 모서리만 겹친다. 승인된 v5 장면(§0 삽화 행)을 무대 바닥에 옅게 깐다 — 그림체를 새로 정하지 않는다(P5).
+ * 뒤 두 장은 모서리만 겹친다. 장면 그림은 두지 않는다 — 5회차 3인 모두 「카드 학습과 무관한 장식」으로 읽었다. 카드 더미 자체가 그림이다.
  */
-function CardStage({ words, art }: { words: string[]; art: string | undefined }) {
+function CardStage({ words }: { words: string[] }) {
   return (
-    <div className="relative flex min-h-[300px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[var(--r-lg)] bg-[var(--bg2)] px-6 py-10 md:min-h-[360px] lg:min-h-[460px] lg:flex-row lg:items-end lg:justify-between lg:px-10">
-      {art && (
-        <Image
-          src={art}
-          alt=""
-          width={1536}
-          height={1024}
-          sizes="(min-width: 1024px) 260px, 56vw"
-          // 장면은 카드와 겹치지 않는 온전한 그림이다 — 겹치면 잘린 기계로 읽혔다(4회차 3인 채점 공통).
-          className="pointer-events-none order-2 h-auto w-[56%] max-w-[260px] select-none lg:w-[34%]"
-        />
-      )}
+    <div className="relative flex min-h-[300px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[var(--r-lg)] bg-[var(--bg2)] px-6 py-10 md:min-h-[360px] lg:min-h-[400px] lg:px-10">
       {words.length === 0 ? (
         <p className="relative break-keep text-center font-body text-[length:var(--fs-17)] text-[var(--t2)]">단어를 담으면 첫 카드가 여기에 놓여요</p>
       ) : (
-        <div className="relative order-1 w-full max-w-[420px] lg:mb-6">
+        <div className="relative w-full max-w-[520px]">
           <div aria-hidden className="relative aspect-[5/3] w-full">
             {words.slice(1).map((_, i) => (
               <span
@@ -178,7 +164,7 @@ function CardStage({ words, art }: { words: string[]; art: string | undefined })
               <span lang="en" className="font-english text-[length:var(--fs-44)] font-[600] leading-none text-[var(--t1)]">
                 {words[0]}
               </span>
-              <span className="font-body text-[length:var(--fs-13)] text-[var(--t2)]">뜻을 떠올린 뒤 뒤집어요</span>
+              <span className="font-body text-[length:var(--fs-15)] text-[var(--t2)]">뜻을 떠올린 뒤 뒤집어요</span>
             </span>
           </div>
           <p className="mt-5 text-center font-body text-[length:var(--fs-15)] text-[var(--t2)]">
