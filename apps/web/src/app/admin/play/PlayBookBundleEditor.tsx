@@ -6,8 +6,19 @@ import { useEffect, useRef, useState } from 'react'
 import { track } from '@/lib/analytics/client'
 import { TRY_KINDS, bundleTemplate, type BundleCheck, type PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
 import type { BundleRow } from '@/lib/play-factory/book-shelf-server'
+import type { PlayGuidePack } from '@/lib/play-factory/guide-pack'
+import { GuideEditor } from './guide/GuideEditor'
+import { GuidePreview } from './guide/GuidePreview'
+import { GuideReviewPanel } from './guide/GuideReviewPanel'
 
 type Interaction = 'bundle_book' | 'check_bundle' | 'save_bundle' | 'submit_bundle' | 'bundle_review'
+
+/** 서버가 정한 제작자·검수 기록·내용 개정만 편집 중인 guide 에 옮긴다(내용은 편집 중인 값 유지). */
+function withServerGuideMeta(local: PlayGuidePack | undefined, saved: PlayGuidePack | undefined): PlayGuidePack | undefined {
+  if (!local) return saved
+  if (!saved) return local
+  return { ...local, producer: saved.producer, reviews: saved.reviews, contentRevision: saved.contentRevision }
+}
 interface BookPages { id: string; title: string; ageBand: string | null; pages: { image: string; text: string }[] }
 
 const button = 'min-h-11 rounded-lg border border-[var(--bd)] px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-40'
@@ -69,6 +80,7 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
     setCheck(data.check)
     if (data.bundle) {
       setRevision(data.bundle.revision)
+      setEl((prev) => ({ ...prev, ...(prev.guide || data.bundle.elements?.guide ? { guide: withServerGuideMeta(prev.guide, data.bundle.elements?.guide) } : {}) }))
       setNotice(action === 'submit_bundle' ? `검수 대기로 보냈습니다 · r${data.bundle.revision}` : `초안을 저장했습니다 · r${data.bundle.revision}`)
       await loadBundles()
     }
@@ -80,6 +92,14 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
   })
 
   const set = (patch: Partial<PlayBookBundleElements>) => setEl({ ...el, ...patch })
+  const savedRow = book ? bundles.find((b) => b.book_id === book.id && !b.edition_id && b.revision === revision) : undefined
+  const afterGuideReview = async () => {
+    const list = await loadBundles()
+    const row = list.find((b) => b.id === savedRow?.id)
+    if (!row) return
+    setRevision(row.revision)
+    setEl((prev) => ({ ...prev, guide: withServerGuideMeta(prev.guide, row.elements.guide) }))
+  }
   const pageCount = book?.pages.length ?? 0
   const pageOptions = Array.from({ length: pageCount }, (_, i) => <option key={i} value={i}>{i + 1}쪽</option>)
 
@@ -162,6 +182,17 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
             <label className="space-y-1 text-sm"><span className="block">대화 카드 — 아이 답(영어 한 문장)</span><input className={input} lang="en" value={el.talk_card.answer_en} onChange={(e) => set({ talk_card: { ...el.talk_card, answer_en: e.target.value } })} /></label>
           </fieldset>
 
+          <GuideEditor guide={el.guide} onChange={(guide) => set({ guide })} pageCount={pageCount} guardian={el.guardian} level={el.level} disabled={busy} />
+          {el.guide && (
+            <div className="space-y-3 rounded-lg border border-[var(--bd)] p-3">
+              <h3 className="font-semibold">세 판 미리보기</h3>
+              <GuidePreview guide={el.guide} pageCount={pageCount} />
+              {savedRow?.elements.guide
+                ? <GuideReviewPanel bundleId={savedRow.id} bundleRevision={savedRow.revision} status={savedRow.status} guide={savedRow.elements.guide} onReviewed={afterGuideReview} />
+                : <p className="text-sm text-[var(--t2)]">이끎 검수는 초안을 저장한 뒤 다른 계정이 합니다.</p>}
+            </div>
+          )}
+
           <div className="flex flex-wrap gap-2">
             <button className={button} disabled={busy} onClick={() => void post('check_bundle')}>검사</button>
             <button className={button} disabled={busy} onClick={() => void post('save_bundle')}>초안 저장</button>
@@ -182,7 +213,7 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
             </div>
             {b.status === 'in_review' && (
               <div className="flex flex-wrap items-end gap-2">
-                <label className="flex-1 space-y-1"><span className="block">검수 근거(제작자와 다른 계정)</span>
+                <label className="flex-1 space-y-1"><span className="block">검수 근거(제작자와 다른 계정{b.elements.guide ? ' · 이끎 발행 관문을 넘어야 승인됩니다' : ''})</span>
                   <input className={input} value={notes[b.id] ?? ''} disabled={busy} onChange={(ev) => setNotes({ ...notes, [b.id]: ev.target.value })} />
                 </label>
                 <button className={button} disabled={busy || !(notes[b.id] ?? '').trim()} onClick={() => void review(b, 'approved')}>승인</button>

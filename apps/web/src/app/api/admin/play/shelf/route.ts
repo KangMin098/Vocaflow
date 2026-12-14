@@ -7,10 +7,14 @@
 // GET ?workbench=1            → 책 작업대 목록(은행 StoryWeaver 책 · 책 단위 큐레이션 판정 · 판/꾸러미 상태)
 // GET ?workbench_book=<uuid>[&unit=<id>] → 책 한 권(쪽·유닛 맞춤·가리킬 낱말 후보·판 초안) — 읽기만
 // POST {action:'check_bundle'|'save_bundle'|'submit_bundle', book_id, revision, elements} · {action:'review_bundle', id, revision, decision, note}
+// POST {action:'guide_status', id} → 이끎 발행 관문·C 표본(읽기만)
+// POST {action:'review_guide', id, revision, role:'english'|'fact'|'tone_safety', decision:'approved'|'changes_requested', note, changed?, checklist?}
+//   — 검수자 = 인증된 관리자(서버), 제작자와 다른 계정 · 영어≠사실(canReview), 기록은 elements.guide.reviews
 // POST {action:'check_edition'|'submit_edition', artifact} · {action:'review_edition', id, decision, note}
 import { NextResponse } from 'next/server'
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
-import { checkBundleAgainstBook, checkEditionAgainstBook, listPlayBundles, listPlayEditions, loadBundleBook, reviewPlayBundle, savePlayBundle, loadBookFit, loadShelfCandidates, playUnitIds, reviewPlayEdition, submitPlayEdition } from '@/lib/play-factory/book-shelf-server'
+import { SAFETY_CHECKS } from '@/lib/play-factory/guide-review'
+import { checkBundleAgainstBook, checkEditionAgainstBook, guideStatus, reviewPlayGuide, listPlayBundles, listPlayEditions, loadBundleBook, reviewPlayBundle, savePlayBundle, loadBookFit, loadShelfCandidates, playUnitIds, reviewPlayEdition, submitPlayEdition } from '@/lib/play-factory/book-shelf-server'
 import { listWorkbenchBooks, openWorkbenchBook } from '@/lib/play-factory/book-workbench-server'
 import type { PlayEditionArtifact } from '@vocaflow/library-pipeline/story'
 import type { PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
@@ -88,7 +92,7 @@ export async function GET(request: Request): Promise<NextResponse> {
 export async function POST(request: Request): Promise<NextResponse> {
   const admin = await requireAdminApi()
   if (admin instanceof NextResponse) return admin
-  let body: { action?: string; artifact?: PlayEditionArtifact; id?: string; decision?: string; note?: string; book_id?: string; revision?: number; elements?: PlayBookBundleElements }
+  let body: { action?: string; artifact?: PlayEditionArtifact; id?: string; decision?: string; note?: string; book_id?: string; revision?: number; elements?: PlayBookBundleElements; role?: string; checklist?: unknown; changed?: unknown[] }
   try {
     body = await request.json()
   } catch {
@@ -115,6 +119,22 @@ export async function POST(request: Request): Promise<NextResponse> {
       if (!Number.isInteger(revision) || revision < 0) return NextResponse.json({ error: '개정 번호가 올바르지 않습니다.' }, { status: 400 })
       const result = await savePlayBundle(admin.id, body.book_id!, revision, body.elements, body.action === 'submit_bundle')
       return NextResponse.json(result, { status: result.bundle ? 200 : 422 })
+    }
+    if (body.action === 'guide_status') {
+      if (!UUID.test(String(body.id ?? ''))) return NextResponse.json({ error: '꾸러미 id가 필요합니다.' }, { status: 400 })
+      return NextResponse.json(await guideStatus(body.id!))
+    }
+    if (body.action === 'review_guide') {
+      const revision = Number(body.revision)
+      if (!UUID.test(String(body.id ?? '')) || !Number.isInteger(revision) || revision < 1) return NextResponse.json({ error: '꾸러미 id·개정이 필요합니다.' }, { status: 400 })
+      if (body.role !== 'english' && body.role !== 'fact' && body.role !== 'tone_safety') return NextResponse.json({ error: '검수 종류(english·fact·tone_safety)가 필요합니다.' }, { status: 400 })
+      if (body.decision !== 'approved' && body.decision !== 'changes_requested') return NextResponse.json({ error: '결정(approved·changes_requested)이 필요합니다.' }, { status: 400 })
+      const note = String(body.note ?? '').trim()
+      if (note.length < 1 || note.length > 2000) return NextResponse.json({ error: '검수 근거를 1~2000자로 적으세요.' }, { status: 400 })
+      const checklist = body.checklist && typeof body.checklist === 'object' ? Object.fromEntries(SAFETY_CHECKS.map((k) => [k, (body.checklist as Record<string, unknown>)[k] === true])) : undefined
+      const changed = Array.isArray(body.changed) ? body.changed.filter((c): c is string => typeof c === 'string') : undefined
+      // actor 는 인증된 관리자 id 만 쓴다(본문의 actor·producer 는 받지 않는다).
+      return NextResponse.json(await reviewPlayGuide(admin.id, body.id!, revision, { role: body.role, decision: body.decision, note, changed, checklist }))
     }
     if (body.action === 'review_bundle') {
       const revision = Number(body.revision)

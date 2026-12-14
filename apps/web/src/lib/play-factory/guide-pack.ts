@@ -91,6 +91,8 @@ export interface PlayGuidePack {
   voice?: GuideVoice
   producer?: string // 초안을 고친 계정
   reviews?: GuideReview[]
+  /** 내용 개정 — 서버가 guide 내용이 바뀐 저장의 꾸러미 revision 을 적는다. 검수·관문은 이 번호에 묶인다(guide-review.ts). */
+  contentRevision?: number
   explorationSteps?: number // 탐험 유닛 다섯 걸음(A·탐험 유닛일 때)
   isExplorationUnit?: boolean
 }

@@ -7,6 +7,8 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { checkPlayEdition, playEditionSha256, type PlayEditionArtifact, type PlayEditionCheck, type PlayEditionKind } from '@vocaflow/library-pipeline/story'
 import { bundleSha256 } from './book-bundle-hash'
 import { checkBookBundle, type BundleCheck, type PlayBookBundleElements } from './book-bundle'
+import { guidePublishGate, guideTexts, type GateResult, type GuideReview, type PlayGuidePack } from './guide-pack'
+import { appendGuideReview, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes, type GuideReviewInput } from './guide-review'
 import { PLAY_SHELF_LEVELS, PLAY_SHELF_TOPICS, measureBookFit, rankShelfCandidates, type BookFit, type ShelfCandidate, type ShelfCatalogRow } from './book-shelf'
 
 /** 「그 레벨까지의 낱말」 — Play V0 아이 기준으로 사전 V1 이하 kid_safe 낱말을 함께 안다고 본다. */
@@ -171,13 +173,40 @@ export async function checkBundleAgainstBook(bookId: string, elements: PlayBookB
   return checkBookBundle(elements, await bundleContext(bookId, elements, client))
 }
 
-/** 검사 통과 시에만 저장. submit=true 면 검수 대기(in_review). expectedRevision 0 = 새 꾸러미. */
-export async function savePlayBundle(actor: string, bookId: string, expectedRevision: number, elements: PlayBookBundleElements, submit: boolean, client = createAdminClient() as unknown as SupabaseClient): Promise<{ bundle: BundleRow | null; check: BundleCheck }> {
-  const check = await checkBundleAgainstBook(bookId, elements, client)
+/** guide 를 바꿔 끼운 꾸러미. guide 가 없으면 키 자체를 뺀다(옛 꾸러미 바이트 보존). */
+function withGuide(elements: PlayBookBundleElements, guide: PlayGuidePack | undefined): PlayBookBundleElements {
+  const { guide: _old, ...rest } = elements
+  void _old
+  return guide ? { ...rest, guide } : rest
+}
+
+/** 저장된 책 원문 꾸러미 한 행(개정 일치) — 없으면 null. */
+async function storedBundle(bookId: string, revision: number, client: SupabaseClient): Promise<BundleRow | null> {
+  if (revision === 0) return null
+  const { data, error } = await client.from('play_book_bundles').select('*').eq('book_id', bookId).is('edition_id', null).eq('revision', revision).maybeSingle()
+  if (error) throw new Error(`저장된 꾸러미를 읽지 못했다: ${error.message}`)
+  return (data as BundleRow | null) ?? null
+}
+
+/**
+ * 검사 통과 시에만 저장. submit=true 면 검수 대기(in_review). expectedRevision 0 = 새 꾸러미.
+ * guide 의 producer·reviews·contentRevision 은 서버가 정한다(mergeGuideOnSave — 클라이언트 값은 버린다).
+ * guide 가 없던 꾸러미는 받은 그대로 저장된다. submit 때 guide 가 있으면 발행 관문을 통과해야 한다.
+ */
+export async function savePlayBundle(actor: string, bookId: string, expectedRevision: number, elements: PlayBookBundleElements, submit: boolean, client = createAdminClient() as unknown as SupabaseClient): Promise<{ bundle: BundleRow | null; check: BundleCheck; gate?: GateResult }> {
+  const stored = await storedBundle(bookId, expectedRevision, client)
+  const guide = mergeGuideOnSave(stored?.elements.guide, elements.guide, actor, expectedRevision + 1)
+  const merged = withGuide(elements, guide)
+  const check = await checkBundleAgainstBook(bookId, merged, client)
   if (!check.passed) return { bundle: null, check }
-  const { data, error } = await client.rpc('play_book_bundle_save', { p_actor: actor, p_book: bookId, p_edition: null, p_expected_revision: expectedRevision, p_elements: elements, p_hash: bundleSha256(elements), p_submit: submit })
+  let gate: GateResult | undefined
+  if (submit && guide) {
+    gate = await guideGateFor(bookId, merged, expectedRevision + 1, client, check)
+    if (!gate.ok) return { bundle: null, check: { passed: false, issues: gate.reasons.map((r) => `이끎 발행 관문: ${r}`) }, gate }
+  }
+  const { data, error } = await client.rpc('play_book_bundle_save', { p_actor: actor, p_book: bookId, p_edition: null, p_expected_revision: expectedRevision, p_elements: merged, p_hash: bundleSha256(merged), p_submit: submit })
   if (error || !data) throw new Error(`꾸러미를 저장하지 못했다: ${error?.message ?? 'no data'}`)
-  return { bundle: data as BundleRow, check }
+  return { bundle: data as BundleRow, check, gate }
 }
 
 export async function listPlayBundles(client = createAdminClient() as unknown as SupabaseClient): Promise<(BundleRow & { book_title: string })[]> {
@@ -187,9 +216,80 @@ export async function listPlayBundles(client = createAdminClient() as unknown as
 }
 
 export async function reviewPlayBundle(actor: string, id: string, revision: number, decision: 'approved' | 'rejected', note: string, client = createAdminClient() as unknown as SupabaseClient): Promise<BundleRow> {
+  if (decision === 'approved') {
+    const row = await bundleById(id, client)
+    if (row.elements.guide) {
+      const gate = await guideGateFor(row.book_id, row.elements, row.revision, client)
+      if (!gate.ok) throw new Error(`이끎 발행 관문을 통과하지 못해 승인할 수 없습니다: ${gate.reasons.join(', ')}`)
+    }
+  }
   const { data, error } = await client.rpc('play_book_bundle_review', { p_actor: actor, p_id: id, p_revision: revision, p_decision: decision, p_note: note })
   if (error || !data) throw new Error(`꾸러미 검수를 저장하지 못했다: ${error?.message ?? 'no data'}`)
   return data as BundleRow
+}
+
+// ── 이끎 꾸러미(PLAY_GUIDE_PACK_CURATION_DESIGN §6·§7) — 검수 기록은 elements.guide.reviews(마이그레이션 없음) ──
+
+async function bundleById(id: string, client: SupabaseClient): Promise<BundleRow> {
+  const { data, error } = await client.from('play_book_bundles').select('*').eq('id', id).single()
+  if (error || !data) throw new Error('꾸러미를 찾지 못했다')
+  return data as BundleRow
+}
+
+/** 발행 관문 입력을 DB 에서 모아 guidePublishGate 를 부른다. 권리 = kids + CC BY(개작 가능) · 쓰임 = kids + 섬 1~6 · 낱말 = 꾸러미 검사 통과. */
+export async function guideGateFor(bookId: string, elements: PlayBookBundleElements, bundleRevision: number, client = createAdminClient() as unknown as SupabaseClient, check?: BundleCheck): Promise<GateResult> {
+  const g = elements.guide
+  if (!g) return { ok: false, reasons: ['guide'] }
+  const { data: book, error } = await client.from('library_books').select('license,age_band,illustrations').eq('id', bookId).single()
+  if (error || !book) throw new Error('책을 찾지 못했다')
+  const kids = book.age_band === 'kids'
+  const wordsOk = (check ?? (await checkBundleAgainstBook(bookId, elements, client))).passed
+  const pageCount = Array.isArray(book.illustrations) ? book.illustrations.length : undefined
+  return guidePublishGate({
+    guide: g,
+    revision: guideContentRevision(g, bundleRevision),
+    pageCount,
+    rightsOk: kids && /^CC BY [0-9.]+$/.test(String(book.license ?? '')),
+    usageOk: kids && Number.isInteger(g.island) && g.island >= 1 && g.island <= 6,
+    wordsOk,
+    inCSample: inCSample(bookId),
+  })
+}
+
+/** 화면용 — 저장된 꾸러미의 관문 결과·C 표본 여부. 읽기만. */
+export async function guideStatus(id: string, client = createAdminClient() as unknown as SupabaseClient): Promise<{ gate: GateResult; inCSample: boolean; contentRevision: number | null }> {
+  const row = await bundleById(id, client)
+  const g = row.elements.guide
+  return { gate: await guideGateFor(row.book_id, row.elements, row.revision, client), inCSample: inCSample(row.book_id), contentRevision: g ? guideContentRevision(g, row.revision) : null }
+}
+
+/** 교사 안내(usage_en) — 검수 때 유사도 계산에만 읽는다. 저장·반환하지 않는다. */
+async function teacherNotes(bookId: string, client: SupabaseClient): Promise<string[]> {
+  const { data, error } = await client.from('library_books').select('tg:curation_metadata->teacher_guide->usage_en').eq('id', bookId).single()
+  if (error) throw new Error(`교사 안내를 읽지 못했다: ${error.message}`)
+  const raw = (data as { tg?: unknown } | null)?.tg
+  return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === 'string') : []
+}
+
+/**
+ * 이끎 검수 하나를 덧붙인다. actor = 인증된 관리자 id(라우트가 requireAdminApi 로 넘김). 개정이 다르면 거부.
+ * 기록은 play_book_bundle_save 로 저장한다 — 꾸러미 revision 은 오르지만 guide 내용 개정(contentRevision)은 그대로라 검수가 유효하다.
+ * 상태는 유지한다(draft·in_review 만 받는다 — 승인된 꾸러미를 되돌리지 않는다).
+ */
+export async function reviewPlayGuide(actor: string, id: string, bundleRevision: number, input: GuideReviewInput, client = createAdminClient() as unknown as SupabaseClient): Promise<{ bundle: BundleRow; review: GuideReview; similarity: { score: number; ok: boolean } }> {
+  const row = await bundleById(id, client)
+  if (row.edition_id) throw new Error('판에 붙은 꾸러미는 이 화면에서 검수하지 않습니다')
+  if (row.revision !== bundleRevision) throw new Error('꾸러미가 그 사이 바뀌었습니다 — 다시 불러오세요')
+  if (row.status !== 'draft' && row.status !== 'in_review') throw new Error('초안·검수 대기 꾸러미만 이끎 검수를 받습니다')
+  const g = row.elements.guide
+  if (!g) throw new Error('이끎 꾸러미가 없습니다')
+  const sim = similarityToTeacherNotes(guideTexts(g), await teacherNotes(row.book_id, client))
+  const out = appendGuideReview(g, input, { actor, at: new Date().toISOString(), bundleRevision: row.revision, similarity: sim })
+  if ('error' in out) throw new Error(out.error)
+  const elements = withGuide(row.elements, out.guide)
+  const { data, error } = await client.rpc('play_book_bundle_save', { p_actor: actor, p_book: row.book_id, p_edition: null, p_expected_revision: row.revision, p_elements: elements, p_hash: bundleSha256(elements), p_submit: row.status === 'in_review' })
+  if (error || !data) throw new Error(`이끎 검수를 저장하지 못했다: ${error?.message ?? 'no data'}`)
+  return { bundle: data as BundleRow, review: out.review, similarity: { score: sim.score, ok: sim.ok } }
 }
 
 /** 꾸러미 편집용 — 책 쪽(보관 삽화 주소·원문 글). 쓰기 없음. */
