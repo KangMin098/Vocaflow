@@ -151,7 +151,7 @@
   .hub-reference__intro { grid-column: 1; grid-row: 1; }
   .hub-reference__intro h1 { font-size: 48px; }
   .hub-reference__intro > p { font-size: 20px; }
-  .hub-reference__art { grid-column: 2; grid-row: 1; height: 400px; margin: 0; overflow: hidden; }
+  .hub-reference__art { grid-column: 2; grid-row: 1; height: 300px; margin: 0; overflow: hidden; }
   .hub-reference__art img { object-fit: contain; }
   .hub-reference > div:first-child > :not(.hub-reference__intro):not(.hub-reference__art) { grid-column: 1 / -1; }
   .hub-reference > section { position: relative; }
