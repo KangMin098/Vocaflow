@@ -1,0 +1,86 @@
+[
+  {
+    "source": "gdl",
+    "source_id": "mango-lick",
+    "title": "Mango Lick!",
+    "band": "A",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "wordless",
+      "guessing"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "my-trip-to-the-market",
+    "title": "My Trip to the Market",
+    "band": "A",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "spotting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "my-red-skirt",
+    "title": "My Red Skirt",
+    "band": "B",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "funny",
+      "colours",
+      "guessing"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "what-shall-i-wear-today",
+    "title": "What Shall I Wear Today?",
+    "band": "B",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "funny",
+      "rhyme_repetition"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "the-scavenger-hunt-2",
+    "title": "The Scavenger Hunt",
+    "band": "C",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "spotting",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "rhyming-grandpa",
+    "title": "Rhyming Grandpa",
+    "band": "C",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "rhyme_repetition",
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  }
+]

@@ -1,0 +1,13 @@
+{"source":"book_dash","picks":[
+{"source_id":"my-special-hair","title":"My Special Hair","band":"A","shelf":"세계·사람","info":false,"types":["spotting"],"fun":4,"why":"곱슬머리·땋은 머리·짧은 머리 등 여러 머리 모양을 둘러보며 내 주변에서 찾아보게 한다. hair 와 모양 낱말을 짧은 문장으로 익힌다.","cautions":[]},
+{"source_id":"dudus-hat","title":"Dudu’s Hat","band":"B","shelf":"세계·사람","info":false,"types":["funny"],"fun":5,"why":"두두와 두미사니가 선생님 몰래 만든 모자 놀이가 '쉿!' 하는 비밀스러운 재미를 준다. hat·친구·학교 낱말과 짧은 명령 문형을 익힌다.","cautions":[]},
+{"source_id":"samoosas","title":"Samoosas!","band":"B","shelf":"세계·사람","info":false,"types":["funny","sound"],"fun":5,"why":"Chop! Shake! Fold! 소리를 따라 하며 할머니와 사모사를 만드는데 모양이 반듯하지 않아도 맛있다는 유쾌한 책이다. 요리 동작 낱말과 삼각형 같은 모양 낱말을 익힌다.","cautions":[]},
+{"source_id":"mina-and-the-birthday-dress","title":"Mina and the Birthday Dress","band":"C","shelf":"세계·사람","info":false,"types":["funny","feelings"],"fun":4,"why":"생일 드레스를 고르지 못해 엄마를 애먹이던 미나가 결국 무엇을 고를지 궁금하게 만든다. 옷·생일·가족 낱말과 choose 문형을 익힌다.","cautions":[]},
+{"source_id":"auntie-bois-gift","title":"Auntie Boi’s Gift","band":"C","shelf":"세계·사람","info":false,"types":["mystery_twist"],"fun":5,"why":"케냐의 이모가 보낸 선물을 찾으러 시내로 가는 길이 대단한 여정이 되고 선물이 무엇인지 끝까지 궁금하다. 여행·도시·가족 낱말을 익힌다.","cautions":[]},
+{"source_id":"a-trip-to-the-tap","title":"A trip to the tap","band":"C","shelf":"세계·사람","info":false,"types":["mystery_twist","colours"],"fun":4,"why":"매일 물을 길으러 가던 올루흘레가 아끼는 분홍 양동이를 잃어버려 어디 있는지 찾는 이야기다. 생활·색깔 낱말과 lost·find 문형을 익힌다.","cautions":[]}
+],
+"runners_up":[
+{"source_id":"lonwabos-recipes","title":"Lonwabo’s Recipes","reason":"할머니와 요리하는 이야기지만 Samoosas! 와 주제가 겹친다"},
+{"source_id":"the-best-thing-ever","title":"The best thing ever","reason":"할머니 댁 여행 이야기로 재미 근거가 desc 에 약하다"}
+],
+"notes":"AI 선정 6권 — A 1 · B 2 · C 3, 서가 모두 세계·사람. 레벨 없음 — 설명으로 섬 판정"}

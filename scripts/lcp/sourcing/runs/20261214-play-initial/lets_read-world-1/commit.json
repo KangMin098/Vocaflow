@@ -1,0 +1,69 @@
+{
+  "committed_at": "2026-12-14T07:17:12.499Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 7,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "gagan visits kamal|manandhar",
+      "title": "Gagan Visits Kamal",
+      "source": "lets_read",
+      "source_id": "e313d594-83a3-4f75-a1d5-02b1fa50b9e1",
+      "book_id": "12433c33-ce84-42e4-b4fe-0ba71822c59f",
+      "state": "신규"
+    },
+    {
+      "key": "toto imitates grandpa|cheh",
+      "title": "Toto Imitates Grandpa",
+      "source": "lets_read",
+      "source_id": "f07cac38-6f12-487c-bb02-ff1b273e8dad",
+      "book_id": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+      "state": "신규"
+    },
+    {
+      "key": "my aunt sells fish|nampheung",
+      "title": "My Aunt Sells Fish",
+      "source": "lets_read",
+      "source_id": "efce4a5a-7563-4e35-a42b-ae15ec7c900d",
+      "book_id": "68763f98-394f-43eb-bff6-3b5c1387e806",
+      "state": "신규"
+    },
+    {
+      "key": "knock knock knock|cheh",
+      "title": "Knock! Knock! Knock!",
+      "source": "lets_read",
+      "source_id": "b12792a9-16a3-43e8-97e1-6de8555fb70a",
+      "book_id": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+      "state": "신규"
+    },
+    {
+      "key": "festival food|thokar",
+      "title": "Festival Food: Aalum",
+      "source": "lets_read",
+      "source_id": "909d42fa-2fb3-49ec-9fad-d0b9c7fb3281",
+      "book_id": "11d3c43c-25fe-494b-b1f7-78cb4ac10dce",
+      "state": "신규"
+    },
+    {
+      "key": "ok om bok festival|hai",
+      "title": "The Ok Om Bok Festival",
+      "source": "lets_read",
+      "source_id": "c16c0d76-7c03-4f06-a31c-1b82904869fb",
+      "book_id": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+      "state": "신규"
+    },
+    {
+      "key": "i spy|venkatesh",
+      "title": "I Spy!",
+      "source": "lets_read",
+      "source_id": "ac34d957-64be-4f18-9012-b2de972fcb6c",
+      "book_id": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+      "state": "신규"
+    }
+  ]
+}

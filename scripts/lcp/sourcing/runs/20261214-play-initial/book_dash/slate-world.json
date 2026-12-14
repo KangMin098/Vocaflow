@@ -1,0 +1,83 @@
+[
+  {
+    "source": "book_dash",
+    "source_id": "my-special-hair",
+    "title": "My Special Hair",
+    "band": "A",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "spotting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "dudus-hat",
+    "title": "Dudu’s Hat",
+    "band": "B",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "samoosas",
+    "title": "Samoosas!",
+    "band": "B",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "funny",
+      "sound"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "mina-and-the-birthday-dress",
+    "title": "Mina and the Birthday Dress",
+    "band": "C",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "funny",
+      "feelings"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "auntie-bois-gift",
+    "title": "Auntie Boi’s Gift",
+    "band": "C",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "a-trip-to-the-tap",
+    "title": "A trip to the tap",
+    "band": "C",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "mystery_twist",
+      "colours"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  }
+]

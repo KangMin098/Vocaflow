@@ -35,3 +35,9 @@ StoryWeaver 34권(A11·B11·C12)은 선정만 하고 보류 — 본문 API 가 �
   - ASB 읽기 화면 비공개/승인 전 3 — 110601 · 320401 · 441801
   - Let's Read 영어 판본 아님 1 — Counting Animals
 - Book Dash 《Amo》: 표지 10.5MB 로 실패했는데 ready 가 먼저 박혀 있었다 → ready 를 자산 보관 뒤로 옮기고, 한도 초과 그림은 sharp 로 WebP 축소 → 표지+12쪽으로 ready. 《There’s an alien in my house!》는 원천에 표지가 없어 12쪽만.
+
+## 2회차 — 「세계·사람」 서가 (slate `20261214-play-initial-world`)
+- 1회차에서 비었던 서가만 따로 선정(AI 선정): 25권 적재 → **ready 24** (A 6 · B 9 · C 9), 모두 표지 있음.
+- 거부 1: GDL my-trip-to-the-market — 책 안 NC·ND 표기(권리 보호).
+- 주의: Let's Read 《I Spy!》(700낱말)·GDL 《Rhyming Grandpa》(672낱말)는 C 낱말 상한 초과 — 재미 5라 포함.
+- `select.mjs <원천들> world` 로 picks-world.json → `<원천>-world-1/` · slate-world.json.

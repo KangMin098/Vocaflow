@@ -1,0 +1,99 @@
+[
+  {
+    "source": "lets_read",
+    "source_id": "e313d594-83a3-4f75-a1d5-02b1fa50b9e1",
+    "title": "Gagan Visits Kamal",
+    "band": "A",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "sound",
+      "spotting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "lets_read",
+    "source_id": "f07cac38-6f12-487c-bb02-ff1b273e8dad",
+    "title": "Toto Imitates Grandpa",
+    "band": "A",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "funny",
+      "rhyme_repetition"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "lets_read",
+    "source_id": "efce4a5a-7563-4e35-a42b-ae15ec7c900d",
+    "title": "My Aunt Sells Fish",
+    "band": "B",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "counting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "lets_read",
+    "source_id": "b12792a9-16a3-43e8-97e1-6de8555fb70a",
+    "title": "Knock! Knock! Knock!",
+    "band": "B",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "guessing",
+      "rhyme_repetition",
+      "sound"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "lets_read",
+    "source_id": "909d42fa-2fb3-49ec-9fad-d0b9c7fb3281",
+    "title": "Festival Food: Aalum",
+    "band": "C",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "feelings"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "lets_read",
+    "source_id": "c16c0d76-7c03-4f06-a31c-1b82904869fb",
+    "title": "The Ok Om Bok Festival",
+    "band": "C",
+    "shelf": "세계·사람",
+    "info": true,
+    "types": [
+      "spotting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "lets_read",
+    "source_id": "ac34d957-64be-4f18-9012-b2de972fcb6c",
+    "title": "I Spy!",
+    "band": "C",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "funny",
+      "spotting",
+      "guessing"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  }
+]

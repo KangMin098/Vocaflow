@@ -1,0 +1,61 @@
+{
+  "committed_at": "2026-12-14T07:17:27.238Z",
+  "seed": [
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 6,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "my special hair|",
+      "title": "My Special Hair",
+      "source": "book_dash",
+      "source_id": "my-special-hair",
+      "book_id": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+      "state": "신규"
+    },
+    {
+      "key": "dudu s hat|",
+      "title": "Dudu’s Hat",
+      "source": "book_dash",
+      "source_id": "dudus-hat",
+      "book_id": "38ceb721-7061-417e-a224-bafe783e78ba",
+      "state": "신규"
+    },
+    {
+      "key": "samoosas|",
+      "title": "Samoosas!",
+      "source": "book_dash",
+      "source_id": "samoosas",
+      "book_id": "377135ae-9190-43dd-8583-6846a180ed57",
+      "state": "신규"
+    },
+    {
+      "key": "mina and the birthday dress|",
+      "title": "Mina and the Birthday Dress",
+      "source": "book_dash",
+      "source_id": "mina-and-the-birthday-dress",
+      "book_id": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+      "state": "신규"
+    },
+    {
+      "key": "auntie boi s gift|",
+      "title": "Auntie Boi’s Gift",
+      "source": "book_dash",
+      "source_id": "auntie-bois-gift",
+      "book_id": "8e39e46a-c228-4a3e-ae32-beea952019a8",
+      "state": "신규"
+    },
+    {
+      "key": "trip to the tap|",
+      "title": "A trip to the tap",
+      "source": "book_dash",
+      "source_id": "a-trip-to-the-tap",
+      "book_id": "a6811909-b026-4dc1-9369-02ec2988f750",
+      "state": "신규"
+    }
+  ]
+}

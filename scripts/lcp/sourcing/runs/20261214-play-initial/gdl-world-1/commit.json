@@ -1,0 +1,61 @@
+{
+  "committed_at": "2026-12-14T07:17:18.105Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 6,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "mango lick|",
+      "title": "Mango Lick!",
+      "source": "gdl",
+      "source_id": "mango-lick",
+      "book_id": "e4887731-f54e-4a29-9bf3-a0cca32e7301",
+      "state": "신규"
+    },
+    {
+      "key": "my trip to the market|",
+      "title": "My Trip to the Market",
+      "source": "gdl",
+      "source_id": "my-trip-to-the-market",
+      "book_id": "f0de8c8d-feb5-4799-911f-79b44b587d96",
+      "state": "신규"
+    },
+    {
+      "key": "my red skirt|",
+      "title": "My Red Skirt",
+      "source": "gdl",
+      "source_id": "my-red-skirt",
+      "book_id": "5f21e71c-8555-4c88-9dc5-4781f569b964",
+      "state": "신규"
+    },
+    {
+      "key": "what shall i wear today|",
+      "title": "What Shall I Wear Today?",
+      "source": "gdl",
+      "source_id": "what-shall-i-wear-today",
+      "book_id": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
+      "state": "신규"
+    },
+    {
+      "key": "scavenger hunt|",
+      "title": "The Scavenger Hunt",
+      "source": "gdl",
+      "source_id": "the-scavenger-hunt-2",
+      "book_id": "03c8ab1a-1c26-4b24-93fb-0f22effeaf0b",
+      "state": "신규"
+    },
+    {
+      "key": "rhyming grandpa|",
+      "title": "Rhyming Grandpa",
+      "source": "gdl",
+      "source_id": "rhyming-grandpa",
+      "book_id": "9596ecf5-efe0-4044-9519-f08e1e5b8ad6",
+      "state": "신규"
+    }
+  ]
+}

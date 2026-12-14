@@ -1,0 +1,80 @@
+[
+  {
+    "source": "african_storybook",
+    "source_id": "21398",
+    "title": "Going to the city",
+    "band": "A",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "spotting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "21448",
+    "title": "Visiting grandmother",
+    "band": "A",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "spotting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "11843",
+    "title": "What shall I use to travel?",
+    "band": "B",
+    "shelf": "세계·사람",
+    "info": true,
+    "types": [
+      "guessing"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "31612",
+    "title": "Nema buys thread",
+    "band": "B",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "spotting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "49696",
+    "title": "African Day at my School",
+    "band": "B",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "guessing"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "2109",
+    "title": "My first day at the market",
+    "band": "C",
+    "shelf": "세계·사람",
+    "info": false,
+    "types": [
+      "spotting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  }
+]

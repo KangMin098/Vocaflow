@@ -1,0 +1,108 @@
+{
+  "picks": [
+    {
+      "key": "mango lick|",
+      "why": "[A V0(소리·글자 섬) · 세계·사람 · wordless/guessing · 재미 5] 모험을 좋아하는 망고가 세계 여행을 떠나는 글자 없는 그림책이라 어디에 도착할지 맞히는 재미가 크다. 그림을 보며 나라·장소 낱말을 말해 보는 데 쓴다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/mango-lick/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "my trip to the market|",
+      "why": "[A V0(소리·글자 섬) · 세계·사람 · spotting · 재미 4] 볼거리 가득한 시장에서 무엇이 보이는지 찾아보는 책이라 그림 찾기 놀이가 된다. 시장 물건 낱말과 I can see 같은 짧은 문형을 익힌다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/my-trip-to-the-market/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "my red skirt|",
+      "why": "[B V1(파닉스·낱말 섬) · 세계·사람 · funny/colours/guessing · 재미 4] 외출 준비를 하던 소녀가 온갖 옷을 꺼내 입어 보지만 빨간 치마는 어디 있는지 궁금하게 만든다. 옷·색깔 낱말과 Where is 질문 문형을 익힌다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/my-red-skirt/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "what shall i wear today|",
+      "why": "[B V1(파닉스·낱말 섬) · 세계·사람 · funny/rhyme_repetition · 재미 4] 옷 고르기가 너무 어려운 소녀가 여러 옷을 입어 보는 모습에 아이가 공감하며 웃는다. 옷 낱말과 What shall I wear 질문 문형을 반복해 익힌다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/what-shall-i-wear-today/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "scavenger hunt|",
+      "why": "[C V1~V2(문장·이야기 섬) · 세계·사람 · spotting/mystery_twist · 재미 5] 할아버지가 낸 보물찾기 목록을 모두 찾아야 하는데 가족 모두 왜 이런 놀이를 하는지 어리둥절해 하는 수수께끼가 있다. 집 안 물건 낱말과 find 문형을 익힌다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/the-scavenger-hunt-2/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "rhyming grandpa|",
+      "why": "[C V1~V2(문장·이야기 섬) · 세계·사람 · rhyme_repetition/funny · 재미 5] 보는 것마다 운율을 붙이는 할아버지가 모두를 웃게 만드는 말놀이 책이다. 운율 낱말을 짝지어 소리 감각과 어휘를 함께 익힌다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/rhyming-grandpa/"
+      },
+      "cautions": [
+        "672낱말로 C 섬 상한보다 길다",
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "samira goes shopping|",
+      "title": "Samira Goes Shopping",
+      "reason": "특별한 장보기라 재미있지만 설명 정보가 적어 판단 근거가 약하다"
+    },
+    {
+      "key": "little tortoise s trip to market|",
+      "title": "Little Tortoise's Trip to Market",
+      "reason": "사계절 걸린 거북 여행은 재미있으나 동물 이야기에 더 가깝다"
+    },
+    {
+      "key": "different occupations|",
+      "title": "Different Occupations",
+      "reason": "직업 소개 나열형이라 재미 점수가 낮다"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "Play 초기 물량 — 적합도 점수 순위가 아니라 재미 최우선 + 섬(A/B/C)·서가·유형 균형으로 골랐다(BRIEF.md)."
+}

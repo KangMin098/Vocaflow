@@ -1,0 +1,61 @@
+{
+  "committed_at": "2026-12-14T07:17:21.936Z",
+  "seed": [
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 6,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "going to the city|storybook",
+      "title": "Going to the city",
+      "source": "african_storybook",
+      "source_id": "21398",
+      "book_id": "e596178a-4034-4e84-b328-20eea27e73ee",
+      "state": "신규"
+    },
+    {
+      "key": "visiting grandmother|storybook",
+      "title": "Visiting grandmother",
+      "source": "african_storybook",
+      "source_id": "21448",
+      "book_id": "022d4269-e51f-41d3-a3f0-a69b397521ee",
+      "state": "신규"
+    },
+    {
+      "key": "what shall i use to travel|nafula",
+      "title": "What shall I use to travel?",
+      "source": "african_storybook",
+      "source_id": "11843",
+      "book_id": "ded52abe-9fa2-4255-a315-c618b288b397",
+      "state": "신규"
+    },
+    {
+      "key": "nema buys thread|books",
+      "title": "Nema buys thread",
+      "source": "african_storybook",
+      "source_id": "31612",
+      "book_id": "81d6bbec-84f2-4495-ae80-e98247108071",
+      "state": "신규"
+    },
+    {
+      "key": "african day at my school|msaka",
+      "title": "African Day at my School",
+      "source": "african_storybook",
+      "source_id": "49696",
+      "book_id": "aa647f87-3aff-488b-94b8-4b8e84fa6c60",
+      "state": "신규"
+    },
+    {
+      "key": "my first day at the market|nafula",
+      "title": "My first day at the market",
+      "source": "african_storybook",
+      "source_id": "2109",
+      "book_id": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+      "state": "신규"
+    }
+  ]
+}

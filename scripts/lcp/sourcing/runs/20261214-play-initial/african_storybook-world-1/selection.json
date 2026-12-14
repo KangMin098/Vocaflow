@@ -1,0 +1,107 @@
+{
+  "picks": [
+    {
+      "key": "going to the city|storybook",
+      "why": "[A V0(소리·글자 섬) · 세계·사람 · spotting · 재미 4] 처음으로 큰 도시의 삼촌 집에 가는 소년에게 모든 것이 새로워서 함께 두리번거리며 구경하는 재미가 있다. First words 수준의 낱말로 도시 풍경 낱말을 익힌다.",
+      "rights_basis": {
+        "author": "African Storybook",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.africanstorybook.org/read/readbook.php?id=21398"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "visiting grandmother|storybook",
+      "why": "[A V0(소리·글자 섬) · 세계·사람 · spotting · 재미 4] 마을의 할머니 댁에 가서 즐거운 시간을 보내는 길에 무엇을 보고 누구를 만나는지 따라가는 책이다. First words 수준으로 가족·마을 낱말을 익힌다.",
+      "rights_basis": {
+        "author": "African Storybook",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.africanstorybook.org/read/readbook.php?id=21448"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "what shall i use to travel|nafula",
+      "why": "[B V1(파닉스·낱말 섬) · 세계·사람·정보책 · guessing · 재미 4] 어디론가 가려는 아이가 어떤 탈것이 가장 좋을지 고민하는 과정을 함께 맞혀 본다. 탈것 낱말과 What shall I 질문 문형을 익힌다.",
+      "rights_basis": {
+        "author": "Ursula Nafula",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.africanstorybook.org/read/readbook.php?id=11843"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "nema buys thread|books",
+      "why": "[B V1(파닉스·낱말 섬) · 세계·사람 · spotting · 재미 4] 실을 사러 가는 네마를 따라 시장 길을 걸으며 가게와 물건을 구경하는 책이다. 시장·물건 낱말과 buy 문형을 익힌다.",
+      "rights_basis": {
+        "author": "Little Zebra Books",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.africanstorybook.org/read/readbook.php?id=31612"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "african day at my school|msaka",
+      "why": "[B V1(파닉스·낱말 섬) · 세계·사람 · guessing · 재미 4] 아프리카의 날에 소년들이 저마다 무엇을 입고 올지 궁금하게 만드는 학교 행사 이야기다. 옷·학교 낱말을 익힌다.",
+      "rights_basis": {
+        "author": "Peter Msaka",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.africanstorybook.org/read/readbook.php?id=49696"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "my first day at the market|nafula",
+      "why": "[C V1~V2(문장·이야기 섬) · 세계·사람 · spotting · 재미 4] 여섯 번째 생일에 처음 시장에 간 에타보가 무엇을 보게 될지 기대하며 읽는 이야기다. 시장·생일·가족 낱말과 과거형 문장을 익힌다.",
+      "rights_basis": {
+        "author": "Ursula Nafula",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.africanstorybook.org/read/readbook.php?id=2109"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "ghana s delicious foods|sarfo",
+      "title": "Ghana\\'s delicious foods",
+      "reason": "가나 음식 소개는 좋지만 설명 위주일 가능성이 크다"
+    },
+    {
+      "key": "festival of umbrellas|korleteytene",
+      "title": "Festival of Umbrellas",
+      "reason": "지역 축제 체험이지만 Longer paragraphs 로 길다"
+    },
+    {
+      "key": "mrs rubandama the tailor|tumuhiirwe",
+      "title": "Mrs Rubandama, the tailor",
+      "reason": "재단사 직업 소개로 재미 요소가 약하다"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "Play 초기 물량 — 적합도 점수 순위가 아니라 재미 최우선 + 섬(A/B/C)·서가·유형 균형으로 골랐다(BRIEF.md)."
+}

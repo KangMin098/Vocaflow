@@ -6,11 +6,14 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const ROOT = 'scripts/lcp/sourcing/runs/20261214-play-initial/'
 const LABEL = { A: 'V0(소리·글자 섬)', B: 'V1(파닉스·낱말 섬)', C: 'V1~V2(문장·이야기 섬)' }
+// 두 번째 인자: 회차 이름(예 world) — picks-<회차>.json 을 읽고 <원천>-<회차>-N/ · slate-<회차>.json 에 쓴다.
+const ROUND = process.argv[3] ?? ''
+const SUF = ROUND ? '-' + ROUND : ''
 let bad = 0
 for (const src of (process.argv[2] ?? 'african_storybook,gdl,lets_read,book_dash,storyweaver').split(',')) {
   const dir = ROOT + src + '/'
   const cand = JSON.parse(readFileSync(dir + 'candidates.json', 'utf8'))
-  const P = JSON.parse(readFileSync(dir + 'picks.json', 'utf8'))
+  const P = JSON.parse(readFileSync(dir + `picks${SUF}.json`, 'utf8'))
   const pool = [...cand.ranked, ...cand.held]
   const picks = []
   const slate = []
@@ -44,7 +47,7 @@ for (const src of (process.argv[2] ?? 'african_storybook,gdl,lets_read,book_dash
   // request.mjs commit 은 한 묶음 최대 20권(MAX_COUNT) — 20권 이하 묶음 폴더(<원천>-1, -2 …)로 나눠 쓴다.
   for (let i = 0, part = 1; i < picks.length; i += 20, part++) {
     const chunk = picks.slice(i, i + 20)
-    const out = `${ROOT}${src}-${part}/`
+    const out = `${ROOT}${src}${SUF}-${part}/`
     mkdirSync(out, { recursive: true })
     writeFileSync(out + 'candidates.json', JSON.stringify({ ...cand, request: { ...cand.request, count: chunk.length } }))
     const req = JSON.parse(readFileSync(dir + 'request.json', 'utf8'))
@@ -54,7 +57,7 @@ for (const src of (process.argv[2] ?? 'african_storybook,gdl,lets_read,book_dash
       override_reason: 'Play 초기 물량 — 적합도 점수 순위가 아니라 재미 최우선 + 섬(A/B/C)·서가·유형 균형으로 골랐다(BRIEF.md).',
     }, null, 2) + '\n')
   }
-  writeFileSync(dir + 'slate.json', JSON.stringify(slate, null, 2) + '\n')
+  writeFileSync(dir + `slate${SUF}.json`, JSON.stringify(slate, null, 2) + '\n')
   if (problems.length) bad++
   const bands = slate.reduce((m, s) => ((m[s.band] = (m[s.band] ?? 0) + 1), m), {})
   console.log(`${src}: picks ${picks.length}/${P.picks.length} ${JSON.stringify(bands)}${problems.length ? '\n  ' + problems.join('\n  ') : ''}`)
