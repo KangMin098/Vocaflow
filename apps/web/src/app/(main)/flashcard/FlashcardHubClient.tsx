@@ -41,6 +41,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
   // 세션이 전부 새 단어인데 「복습이 급한 것부터」라고 말하면 거짓이다(2026-12-14 12회차 3인 공통 1순위 — 문구와 내용 불일치).
   const allNew = queue.words.slice(0, sessionSize).every((w) => w.state === 'new')
   const order = allNew ? '새 단어부터' : '복습이 급한 것부터'
+  const mixedStates = new Set(queue.words.slice(0, sessionSize).map((w) => w.state)).size > 1
   const note = empty
     ? '단어장에 단어를 추가하면 여기에 복습 카드가 채워져요'
     : !totalKnown
@@ -119,7 +120,16 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
             {stats.map((s) => (
               <li key={s.label} data-hero-stat={s.label} className="inline-flex items-baseline gap-1.5 font-display tabular-nums">
                 <span className="text-[length:var(--fs-15)] font-[700] text-[var(--t2)]">{s.label}</span>
-                <span className={s.emphasis ? 'text-[length:var(--fs-24)] font-[800] text-[var(--t1)]' : 'text-[length:var(--fs-20)] font-[700] text-[var(--t1)]'}>
+                {/* 0 이 큰 먹 글자로 서 있으면 첫인상이 「못 한 것」이 된다(10~12회차 3인 공통) — 값은 그대로 말하되 무게를 낮춘다. */}
+                <span
+                  className={
+                    s.emphasis
+                      ? 'text-[length:var(--fs-24)] font-[800] text-[var(--t1)]'
+                      : s.value === 0 || s.value === '—'
+                        ? 'text-[length:var(--fs-17)] font-[600] text-[var(--t3)]'
+                        : 'text-[length:var(--fs-20)] font-[700] text-[var(--t1)]'
+                  }
+                >
                   {s.value}
                   {s.unit && <span className="ml-0.5 text-[length:var(--fs-13)] font-[600] text-[var(--t2)]">{s.unit}</span>}
                 </span>
@@ -167,7 +177,10 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
                 key={`${w.word}-${i}`}
                 className="flex min-h-12 items-center gap-2.5 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3.5"
               >
-                <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: `var(--memory-${w.state})` }} />
+                {/* 모든 칸이 같은 상태면 점은 정보가 없다(12회차 3인 공통) — 상태가 섞일 때만 찍는다. */}
+                {mixedStates && (
+                  <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: `var(--memory-${w.state})` }} />
+                )}
                 <span lang="en" className="min-w-0 truncate font-english text-[length:var(--fs-17)] font-[600] text-[var(--t1)]">
                   {w.word}
                 </span>
