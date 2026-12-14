@@ -1,0 +1,104 @@
+// apps/web/src/app/kids/_data/play-motto-db.ts
+// 오늘의 책 읽기(play_book_reads)·보호자 「들었어요」(play_output_confirmations) DB 구현 — 승인 ① 적용 뒤(2026-12-14).
+// 포트(BookReadsPort·OutputConfirmations)는 그대로, 메모리 구현은 테스트용으로 남긴다.
+// 보호자 소유 확인은 부르는 쪽(guardianClient + ownedChild)이 먼저 하고, 여기서는 guardian_id 를 늘 함께 걸어 RLS 와 겹으로 막는다.
+// 소리는 없다 — 확인 표시(자녀·클립 id·활동·낱말·시각)만 쓴다. 두 표 모두 INSERT/SELECT 만(고치지 않는다).
+import 'server-only'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { countsAsIndependent, GRADUATION } from '@/lib/play-content/motto'
+import { bookReadMottoEvents, type BookReadRecord, type BookReadsPort, type QuestionFirstResponse } from '@/lib/play-content/book-reads'
+import { MOTTO_SKILL_OF } from '@/lib/play-content/growth'
+import type { MottoEvent } from './rewards'
+import type { OutputConfirmation, OutputConfirmations } from '@/lib/play-content/output-confirmations'
+
+const ID = /^[a-zA-Z0-9:_-]{1,120}$/
+const WORD = /^[a-zA-Z' -]{1,40}$/
+/** 한 아이 기록 읽기 상한(쪽 하나) — 책·확인 모두 이 안에서 끝난다(넘으면 가장 최근 것만). */
+const LIST_LIMIT = 1000
+
+type BookReadRow = { child_id: string; guardian_id: string; book_id: string; mode: string; question_first_responses: unknown; coverage: number | string | null; read_at: string }
+type ConfirmationRow = { child_id: string; guardian_id: string; clip_id: string; activity_id: string; word: string | null; confirmed_at: string }
+
+function validResponses(value: unknown): QuestionFirstResponse[] | null {
+  if (!Array.isArray(value) || value.length > GRADUATION.questions) return null
+  const out: QuestionFirstResponse[] = []
+  for (const item of value) {
+    if (!item || typeof item !== 'object') return null
+    const { index, choice, correct } = item as Record<string, unknown>
+    if (!Number.isInteger(index) || (index as number) < 0 || (index as number) >= GRADUATION.questions || typeof choice !== 'string' || typeof correct !== 'boolean') return null
+    out.push({ index: index as number, choice, correct })
+  }
+  return new Set(out.map(r => r.index)).size === out.length ? out : null
+}
+
+function bookRow(row: BookReadRow): BookReadRecord | null {
+  const responses = validResponses(row.question_first_responses)
+  const coverage = row.coverage === null ? undefined : Number(row.coverage)
+  if (!responses || (row.mode !== 'alone' && row.mode !== 'aloud') || !Number.isFinite(Date.parse(row.read_at)) || (coverage !== undefined && !(coverage >= 0 && coverage <= 1))) return null
+  return { childId: row.child_id, bookId: row.book_id, mode: row.mode, questionFirstResponses: responses, at: new Date(row.read_at).toISOString(), ...(coverage !== undefined ? { coverage } : {}) }
+}
+
+export function createSupabaseBookReads(db: SupabaseClient, guardianId: string): BookReadsPort {
+  return {
+    async record(entry) {
+      if (!ID.test(entry.childId) || !ID.test(entry.bookId) || (entry.mode !== 'alone' && entry.mode !== 'aloud') || !Number.isFinite(Date.parse(entry.at))) throw new Error('Invalid book read')
+      const responses = validResponses(entry.questionFirstResponses)
+      if (!responses) throw new Error('Invalid question responses')
+      const coverage = entry.coverage === undefined ? null : Math.round(Math.min(1, Math.max(0, entry.coverage)) * 10000) / 10000
+      const { error } = await db.from('play_book_reads').insert({ child_id: entry.childId, guardian_id: guardianId, book_id: entry.bookId, mode: entry.mode, question_first_responses: responses, coverage, read_at: new Date(entry.at).toISOString() })
+      if (error) throw new Error('Book read not saved')
+      return { ...entry, questionFirstResponses: responses }
+    },
+    async list(childId) {
+      const { data, error } = await db.from('play_book_reads').select('child_id,guardian_id,book_id,mode,question_first_responses,coverage,read_at')
+        .eq('child_id', childId).eq('guardian_id', guardianId).order('read_at', { ascending: false }).limit(LIST_LIMIT)
+      if (error || !Array.isArray(data)) throw new Error('Book reads unavailable')
+      return (data as BookReadRow[]).filter(row => row.child_id === childId && row.guardian_id === guardianId).flatMap(row => { const record = bookRow(row); return record ? [record] : [] }).reverse()
+    },
+  }
+}
+
+function confirmationRow(row: ConfirmationRow): OutputConfirmation {
+  return { childId: row.child_id, clipId: row.clip_id, activityId: row.activity_id, ...(row.word ? { word: row.word } : {}), at: new Date(row.confirmed_at).toISOString() }
+}
+
+/** 같은 클립 두 번 확인은 한 건(UNIQUE(child_id, clip_id) — 중복이면 처음 기록을 돌려준다). */
+export function createSupabaseOutputConfirmations(db: SupabaseClient, guardianId: string): OutputConfirmations {
+  const columns = 'child_id,guardian_id,clip_id,activity_id,word,confirmed_at'
+  async function find(childId: string, clipId: string): Promise<OutputConfirmation | null> {
+    const { data, error } = await db.from('play_output_confirmations').select(columns).eq('child_id', childId).eq('guardian_id', guardianId).eq('clip_id', clipId).maybeSingle()
+    if (error) throw new Error('Confirmation unavailable')
+    const row = data as ConfirmationRow | null
+    return row && row.child_id === childId && row.guardian_id === guardianId ? confirmationRow(row) : null
+  }
+  return {
+    async confirm(entry) {
+      if (!ID.test(entry.childId) || !ID.test(entry.clipId) || !ID.test(entry.activityId) || !Number.isFinite(Date.parse(entry.at))) throw new Error('Invalid confirmation')
+      const word = entry.word && WORD.test(entry.word) ? entry.word : null
+      const { error } = await db.from('play_output_confirmations').insert({ child_id: entry.childId, guardian_id: guardianId, clip_id: entry.clipId, activity_id: entry.activityId, word, confirmed_at: new Date(entry.at).toISOString() })
+      if (error && (error as { code?: string }).code !== '23505') throw new Error('Confirmation not saved')
+      const saved = await find(entry.childId, entry.clipId)
+      if (!saved) throw new Error('Confirmation not saved')
+      return saved
+    },
+    async isConfirmed(childId, clipId) { return ID.test(clipId) ? (await find(childId, clipId)) !== null : false },
+    async list(childId) {
+      const { data, error } = await db.from('play_output_confirmations').select(columns).eq('child_id', childId).eq('guardian_id', guardianId).order('confirmed_at', { ascending: false }).limit(LIST_LIMIT)
+      if (error || !Array.isArray(data)) throw new Error('Confirmations unavailable')
+      return (data as ConfirmationRow[]).filter(row => row.child_id === childId && row.guardian_id === guardianId && Number.isFinite(Date.parse(row.confirmed_at))).map(confirmationRow).reverse()
+    },
+  }
+}
+
+/** 보호자 네 칸(§7.4) 근거 한 건씩 — 듣기·읽기·쓰기는 「스스로」(independent && unseen) 첫 응답이 맞은 기록, 읽기는 혼자 읽은 책(책마다 한 번), 말하기는 보호자 「들었어요」. */
+export interface MottoReceipt { kind: string; correct: boolean | null; independent?: boolean; unseen?: boolean; at: string }
+export function mottoEventsFrom(receipts: readonly MottoReceipt[], bookReads: readonly BookReadRecord[], confirmations: readonly OutputConfirmation[]): MottoEvent[] {
+  const events: MottoEvent[] = []
+  for (const receipt of receipts) {
+    const skill = MOTTO_SKILL_OF[receipt.kind] ?? (receipt.kind.startsWith('write-') ? 'write' : undefined)
+    if ((skill === 'listen' || skill === 'read' || skill === 'write') && receipt.correct === true && countsAsIndependent(receipt) && Number.isFinite(Date.parse(receipt.at))) events.push({ skill, at: new Date(receipt.at).toISOString() })
+  }
+  events.push(...bookReadMottoEvents(bookReads))
+  for (const confirmation of confirmations) events.push({ skill: 'speak', at: confirmation.at })
+  return events.sort((a, b) => a.at.localeCompare(b.at))
+}

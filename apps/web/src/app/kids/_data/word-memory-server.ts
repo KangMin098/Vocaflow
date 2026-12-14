@@ -5,6 +5,7 @@ import type { KidsActivity, KidsWord } from '@/components/kids/contracts'
 import { activityWords, expectedActivityResponse } from '@/components/kids/contracts'
 import { guardianClient, ownedChild } from './profiles'
 import { loadKidsCourse } from './load-course'
+import { createSupabaseOutputConfirmations } from './play-motto-db'
 import { receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
 import { computeGrowth, independentStair, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
@@ -186,10 +187,12 @@ export async function countRecallCorrect(db: SupabaseClient, guardianId: string,
 
 /** 소유 확인을 마친 뒤의 나무 계산. 실패는 던진다(부르는 쪽이 null 로 숨긴다). */
 async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: string, now: Date): Promise<PlayGrowth> {
-  const [{ evidence, missing }, receipts] = await Promise.all([
+  const [{ evidence, missing }, receipts, confirmedActivityIds] = await Promise.all([
     readPlayWordEvidence(db, guardianId, childId),
     readNewestRows<GrowthRow>((from, to) => db.from('play_activity_receipts').select('response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
       .order('created_at', { ascending: false }).order('course_id', { ascending: false }).order('revision', { ascending: false }).order('activity_id', { ascending: false }).range(from, to)),
+    // 보호자 「들었어요」로 확인된 활동 — 못 읽으면 확인 없음(말하기 계단은 오르지 않을 뿐, 나무는 그대로).
+    createSupabaseOutputConfirmations(db, guardianId).list(childId).then(rows => [...new Set(rows.map(row => row.activityId))]).catch(() => [] as string[]),
   ])
   const growthReceipts: GrowthReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
     ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at),
@@ -203,6 +206,6 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
   }
   // 낱말 박물관은 기억한 낱말 이름이 있어야 실제 낱말로 진열한다 — 같은 보호자 소유 확인·같은 기록에서 같은 기준으로만 뽑는다.
   // 읽지 못한 영수증이 있으면 알린다(없으면 필드 생략) — 기기 쪽 바닥값(useGrowthFloor)이 줄어든 수를 그대로 그리지 않는다.
-  // 네 모습 계단 — 말하기 확인(OutputConfirmations)은 보호자 쪽이 생기기 전까지 없음으로 둔다.
-  return { ...growth, stairs: independentStair(growthReceipts), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), ...(missing > 0 ? { degraded: { missing } } : {}) }
+  // 네 모습 계단 — 말하기는 보호자 「들었어요」(play_output_confirmations)로 확인된 활동만 오른다.
+  return { ...growth, stairs: independentStair(growthReceipts, confirmedActivityIds), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), ...(missing > 0 ? { degraded: { missing } } : {}) }
 }

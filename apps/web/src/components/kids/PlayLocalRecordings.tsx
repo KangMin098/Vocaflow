@@ -6,7 +6,15 @@ import { useKidsAudio } from './useKidsAudio'
 import { AudioRecovery } from './AudioRecovery'
 import { thenAndNow } from '@/lib/play-content/growth'
 import { postcardVoiceKey } from '@/lib/play-content/expedition'
-import { memoryOutputConfirmations, type OutputConfirmations } from '@/lib/play-content/output-confirmations'
+import type { OutputConfirmations } from '@/lib/play-content/output-confirmations'
+import { confirmPlayOutput, playOutputConfirmed } from '@/app/kids/_data/output-confirmation-actions'
+
+/** 기본 「들었어요」 포트 — 서버 동작(보호자 소유 확인)으로 확인 표시만 보낸다. 소리·blob 은 보내지 않는다. 목록은 보호자 화면에서 쓰지 않는다. */
+export const serverOutputConfirmations: OutputConfirmations = {
+  async confirm(entry) { await confirmPlayOutput(entry.childId, entry.clipId, entry.activityId, entry.word); return entry },
+  isConfirmed: (childId, clipId) => playOutputConfirmed(childId, clipId),
+  async list() { return [] },
+}
 
 /** activityId·word 는 2026-12-14 추가(선택) — 옛 클립은 없다. 보호자 「들었어요」는 이 둘이 있는 클립에만 붙는다. */
 export interface PlayLocalClip { id: string; createdAt: number; blob: Blob; activityId?: string; word?: string }
@@ -115,7 +123,7 @@ function LocalClip({ clip, play, stop }: { clip: PlayLocalClip; play: (src: stri
   return <button className="kids-button" disabled={!url} aria-label="기기에 보관한 목소리 듣기" onClick={() => { if (url) { stop(); play(url) } }}><Play size={26} />{new Date(clip.createdAt).toLocaleDateString('ko-KR')}</button>
 }
 /** Only render inside the guardian surface. Opt-in is per child and device, off by default. */
-export function PlayLocalRecordingPanel({ play, stop, confirmations = memoryOutputConfirmations }: { play?: (src: string) => void; stop?: () => void; confirmations?: OutputConfirmations } = {}) {
+export function PlayLocalRecordingPanel({ play, stop, confirmations = serverOutputConfirmations }: { play?: (src: string) => void; stop?: () => void; confirmations?: OutputConfirmations } = {}) {
   const state = usePlayLocalRecordings()
   const device = useKidsAudio()
   const playClip = play ?? device.play, stopClip = stop ?? device.stop

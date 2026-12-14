@@ -15,7 +15,7 @@ export function RepeatActivity({ activity, play, stopAudio, onCaptureChange, onC
   const local = usePlayLocalRecordings()
   const saveRecording = local?.saveRecording
   const saved = useRef(new Set<string>())
-  useEffect(() => { if (status !== 'ready' || !recording || !local?.enabled || !saveRecording || saved.current.has(recording)) return; saved.current.add(recording); void saveRecording(recording).then(ok => { if (!ok) saved.current.delete(recording) }) }, [status, recording, local?.enabled, saveRecording])
+  useEffect(() => { if (status !== 'ready' || !recording || !local?.enabled || !saveRecording || saved.current.has(recording)) return; saved.current.add(recording); void saveRecording(recording, { activityId: activity.id, word: activity.target.word }).then(ok => { if (!ok) saved.current.delete(recording) }) }, [status, recording, local?.enabled, saveRecording, activity.id, activity.target.word])
   const [completing, setCompleting] = useState(false)
   const compare = useCompareVoices(play, playingAudio)
   const finishing = useRef(false)

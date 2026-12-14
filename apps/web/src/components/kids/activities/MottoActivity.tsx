@@ -3,10 +3,12 @@
 // 「스스로」 여섯 틀(PLAY_MOTTO_DESIGN §1.1 · §5.3 · §5.4 · §7.3).
 // 모범을 먼저 주지 않는다. 다시 듣기·읽어 주기를 쓰면 independent=false 로 보낸다(연습량으로만 센다).
 // 화면의 맞다/다시는 연습 피드백일 뿐이고, 기록 판정은 서버가 첫 응답으로 한다. 자유 입력·발음 점수는 없다.
-import { useRef, useState } from 'react'
-import { BookOpen, Check, ChevronRight, Ear, Mic, RotateCcw, Volume2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { BookOpen, Check, ChevronRight, Ear, Mic, RotateCcw, Square, Volume2 } from 'lucide-react'
 import { MOTTO_KINDS, type KidsActivity, type KidsPicture, type KidsWord, type MottoActivity } from '../contracts'
 import { KidsFigure as Figure } from '../KidsFigure'
+import { usePlayLocalRecordings } from '../PlayLocalRecordings'
+import { useVoiceRecorder } from '../useVoiceRecorder'
 import { LetterTilesActivity } from './LetterFrames'
 import { Next } from './Next'
 import { SpeakCheck } from './SpeakCheck'
@@ -107,6 +109,7 @@ function SayPicture({ activity, play, onComplete }: Props & { activity: OfKind<'
       {!spoken.spoke && <button type="button" className="kids-button" aria-label="소리 내어 말했어요" onClick={spoken.markSpoke}><Mic size={40} aria-hidden="true" /></button>}
       {spoken.spoke && <button type="button" className="kids-button" aria-label="모루 소리 듣기" onClick={() => play(activity.target.audio)}><Volume2 size={40} aria-hidden="true" /></button>}
       {spoken.spoke && <Next onClick={done} />}
+      <KeepVoice activityId={activity.id} word={activity.target.word} />
     </div>
     <p className="kids-sr" role="status">{spoken.spoke ? '이제 모루 소리를 들어 봐요. 목소리는 이 기기에만 있어요.' : activity.instruction}</p>
   </div>
@@ -124,10 +127,30 @@ function SayFrame({ activity, play, onComplete }: Props & { activity: OfKind<'sa
     {chosen && sentence && <div className="kids-tools">
       <SpeakCheck key={chosen.word} word={sentence} replay={() => play(chosen.audio)} onHeard={spoken.onHeard} />
       {!spoken.spoke && <button type="button" className="kids-button" aria-label="소리 내어 말했어요" onClick={spoken.markSpoke}><Mic size={40} aria-hidden="true" /></button>}
+      <KeepVoice key={chosen.word} activityId={activity.id} word={chosen.word} />
       {spoken.spoke && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'say-frame', firstCorrect: spoken.heard !== 'none' ? true : null, assisted: spoken.heard === 'later', independent: spoken.heard === 'first' })} />}
     </div>}
     <p className="kids-sr" role="status">{chosen ? '고른 낱말을 넣어 문장으로 말해요.' : activity.instruction}</p>
   </div>
+}
+
+/**
+ * 보호자가 이 기기 목소리 보관을 켠 경우에만 보이는 「내 목소리 남기기」(PLAY_MOTTO_DESIGN §7.3).
+ * 기존 반복 녹음과 같은 기기 녹음기를 쓰고, 클립에 활동·낱말만 붙여 이 기기에 둔다 — 서버로 보내지 않는다. 기록 판정과는 무관하다.
+ */
+function KeepVoice({ activityId, word }: { activityId: string; word: string }) {
+  const local = usePlayLocalRecordings()
+  const { status, recording, start, stopRecording } = useVoiceRecorder()
+  const saved = useRef(new Set<string>()), [kept, setKept] = useState(false)
+  const saveRecording = local?.saveRecording, enabled = Boolean(local?.enabled && local.ready)
+  useEffect(() => {
+    if (status !== 'ready' || !recording || !enabled || !saveRecording || saved.current.has(recording)) return
+    saved.current.add(recording)
+    void saveRecording(recording, { activityId, word }).then(ok => { if (ok) setKept(true); else saved.current.delete(recording) })
+  }, [status, recording, enabled, saveRecording, activityId, word])
+  if (!enabled) return null
+  const capturing = status === 'recording'
+  return <button type="button" className={`kids-button kids-record ${capturing ? 'kids-recording' : ''}`} disabled={status === 'requesting' || status === 'finalizing' || kept} aria-pressed={kept} aria-label={kept ? '내 목소리를 이 기기에 남겼어요' : capturing ? '녹음 끝내기' : '내 목소리 이 기기에 남기기'} onClick={() => { if (capturing) stopRecording(); else void start() }}>{capturing ? <Square size={36} aria-hidden="true" /> : kept ? <Check size={36} aria-hidden="true" /> : <Mic size={36} aria-hidden="true" />}</button>
 }
 
 /** 다시 말하기: 그림 3장, 한 장에 한 문장. 그 장면의 핵심 낱말이 들렸는지만 본다. */
