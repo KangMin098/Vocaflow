@@ -70,6 +70,8 @@ const ORDER = ['risk', 'shaky', 'new', 'stable'] as const
 export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
   const total = buckets.reduce((s, b) => s + b.count, 0)
   const visibleBuckets = buckets.filter((b) => b.count > 0)
+  // 상태가 하나뿐이면 카드 한 장이 판 전체 폭을 빈 회색으로 채웠다(2026-12-14 1:1 캡처) — 그때는 큰 수 + 설명을 한 줄로 눕힌다.
+  const single = visibleBuckets.length === 1
 
   return (
     <section
@@ -119,7 +121,7 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
       )}
 
       {/* 단어가 있는 상태만 카드로 세운다 — 0 칸 셋이 화면 절반을 차지하던 것을(2026-12-14) 아래 한 줄로 접는다. */}
-      <ul className={`grid gap-2 ${visibleBuckets.length > 1 ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-1'}`}>
+      <ul className={`grid gap-2 ${visibleBuckets.length > 1 ? 'grid-cols-2 md:grid-cols-4' : single ? 'grid-cols-1 sm:grid-cols-[minmax(0,420px)]' : 'grid-cols-1'}`}>
         {ORDER.filter((kind) => visibleBuckets.length === 0 || (buckets.find((x) => x.kind === kind)?.count ?? 0) > 0).map((kind) => {
           const b = buckets.find((x) => x.kind === kind)
           const meta = KIND_META[kind]
@@ -128,7 +130,7 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
           return (
             <li
               key={kind}
-              className="rounded-[var(--r-md)] border p-3 transition-all duration-[var(--dur-normal)]"
+              className={`rounded-[var(--r-md)] border p-3 transition-all duration-[var(--dur-normal)] ${single ? 'flex items-center gap-5 px-5' : ''}`}
               style={
                 dim
                   ? { borderColor: 'var(--bd)', background: 'var(--bg2)', opacity: 0.8 }
@@ -139,6 +141,8 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
                     }
               }
             >
+              {single && <p className="font-display text-[length:var(--fs-44)] font-[800] tabular-nums leading-none text-[var(--t1)]">{count}</p>}
+              <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span
                   className="h-2 w-2 rounded-full"
@@ -149,9 +153,11 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
                   {meta.label}
                 </p>
               </div>
-              <p className="mt-1.5 font-display text-[length:var(--fs-24)] font-[800] tabular-nums leading-none text-[var(--t1)]">
-                {count}
-              </p>
+              {!single && (
+                <p className="mt-1.5 font-display text-[length:var(--fs-24)] font-[800] tabular-nums leading-none text-[var(--t1)]">
+                  {count}
+                </p>
+              )}
               <p className="mt-1 font-body text-[length:var(--fs-13)] leading-tight text-[var(--t2)]">
                 {meta.description}
               </p>
@@ -160,6 +166,7 @@ export function TodayQueue({ buckets, totalLabel }: TodayQueueProps) {
                   {b.preview.slice(0, 3).join(' · ')}
                 </p>
               )}
+              </div>
             </li>
           )
         })}

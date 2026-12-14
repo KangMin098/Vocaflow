@@ -167,9 +167,6 @@ function CardStage({ words }: { words: string[] }) {
               <span className="font-body text-[length:var(--fs-15)] text-[var(--t2)]">뜻을 떠올린 뒤 뒤집어요</span>
             </span>
           </div>
-          <p className="mt-5 text-center font-body text-[length:var(--fs-15)] text-[var(--t2)]">
-            첫 카드 · <span lang="en" className="font-english font-[600] text-[var(--t1)]">{words[0]}</span>
-          </p>
         </div>
       )}
     </div>
