@@ -12,6 +12,7 @@ import { track } from '@/lib/analytics/client'
 import type { TodayBookMode, TodayBookPick } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
 import { useKidsAudio } from './useKidsAudio'
+import { KidsFigure } from './KidsFigure'
 
 type Answer = { index: number; choice: string }
 export type TodayBookRecorder = (bookId: string, mode: TodayBookMode, responses: Answer[]) => Promise<unknown>
@@ -61,31 +62,35 @@ export function PlayTodayBook({ pick, onRecord }: { pick: TodayBookPick; onRecor
   </button>
 
   const current = book.pages[page]
-  return <section className="kids-today-book" role="dialog" aria-modal="true" aria-label={`오늘의 책 ${book.title}`} data-mode={mode} style={{ position: 'fixed', inset: 0, zIndex: 40, display: 'grid', placeItems: 'center', background: 'var(--kids-bg, #fff8ec)', padding: 16, overflow: 'auto' }}>
+  return <section className="kids-today-book" role="dialog" aria-modal="true" aria-label={`오늘의 책 ${book.title}`} data-mode={mode} style={{ position: 'fixed', inset: 0, zIndex: 40, display: 'grid', placeItems: 'center', background: 'var(--kids-bg, #fff8ec)', color: 'var(--kids-ink, #1f2d3d)', padding: 16, overflow: 'auto' }}>
     <button type="button" className="kids-button" aria-label="오늘의 책 닫기" style={{ position: 'absolute', top: 16, right: 16 }} onClick={() => { stop(); setOpen(false) }}><X size={32} /></button>
     {step === 'read' && <div style={{ display: 'grid', gap: 16, justifyItems: 'center', maxWidth: 720, width: '100%' }}>
-      <Image src={flatArt(current.image)} alt={current.imageAlt} width={640} height={420} style={{ width: '100%', height: 'auto', borderRadius: 24 }} />
-      <p lang="en" style={{ fontSize: 40, fontWeight: 700 }}>{current.text}</p>
+      <div style={{ position: 'relative', width: '100%' }}>
+        <Image src={flatArt(current.image)} alt={current.imageAlt} width={640} height={420} style={{ width: '100%', height: 'auto', borderRadius: 24, display: 'block' }} />
+        {!!current.words?.length && <div aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'flex', justifyContent: 'space-around', alignItems: 'center', pointerEvents: 'none' }}>{current.words.map(word => <KidsFigure key={word.word} word={word} size={150} />)}</div>}
+      </div>
+      <p lang="en" style={{ fontSize: 40, fontWeight: 700, color: 'var(--kids-ink, #1f2d3d)' }}>{current.text}</p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
         <button type="button" className="kids-button" aria-label="앞 쪽" disabled={page === 0} onClick={() => show(page - 1)}><ChevronLeft size={32} /></button>
         <button type="button" className="kids-button" aria-pressed={mode === 'aloud'} aria-label={mode === 'aloud' ? '이 쪽 다시 듣기' : '읽어 줘'} onClick={readToMe}><Volume2 size={32} /><span className="break-keep">{mode === 'aloud' ? '다시 듣기' : '읽어 줘'}</span></button>
         <button type="button" className="kids-button" aria-label={page + 1 < book.pages.length ? '다음 쪽' : '질문으로'} onClick={() => { if (page + 1 < book.pages.length) show(page + 1); else { stop(); setStep('ask'); void play(book.questions[0].promptAudio) } }}><ChevronRight size={32} /></button>
       </div>
-      <p aria-live="polite" className="break-keep">{page + 1} / {book.pages.length}</p>
+      <p aria-live="polite" className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 22, fontWeight: 700 }}>{page + 1} / {book.pages.length}</p>
     </div>}
     {step === 'ask' && question && <div style={{ display: 'grid', gap: 16, justifyItems: 'center', maxWidth: 820, width: '100%' }}>
-      <p className="break-keep">질문 {answers.length + 1} / {book.questions.length}</p>
+      <p className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 22, fontWeight: 700 }}>질문 {answers.length + 1} / {book.questions.length}</p>
+      {question.prompt && <p lang="en" style={{ fontSize: 34, fontWeight: 700, color: 'var(--kids-ink, #1f2d3d)', textAlign: 'center' }}>{question.prompt}</p>}
       <button type="button" className="kids-button" aria-label="질문 듣기" onClick={() => void play(question.promptAudio)}><Ear size={36} /></button>
       <div role="group" aria-label="그림 고르기" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
         {question.choices.map(choice => <button key={choice.image} type="button" className="kids-button" aria-label={choice.imageAlt} disabled={!!picked} data-picked={picked === choice.image} data-correct={picked ? choice.image === question.answer : undefined} style={{ padding: 8, outline: picked && choice.image === question.answer ? '4px solid #2E7D5A' : undefined }} onClick={() => choose(choice.image)}>
           <Image src={flatArt(choice.image)} alt="" width={200} height={140} />
         </button>)}
       </div>
-      <p aria-live="polite" className="break-keep">{picked ? (picked === question.answer ? '맞았어요!' : '이 그림이었어요.') : ''}</p>
+      <p aria-live="polite" className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 24 }}>{picked ? (picked === question.answer ? '맞았어요!' : '이 그림이었어요.') : ''}</p>
     </div>}
     {step === 'done' && <div style={{ display: 'grid', gap: 16, justifyItems: 'center' }}>
       <BookOpen size={64} aria-hidden="true" />
-      <p className="break-keep" style={{ fontSize: 28 }}>오늘의 책을 다 읽었어요!</p>
+      <p className="break-keep" style={{ fontSize: 28, color: 'var(--kids-ink, #1f2d3d)' }}>오늘의 책을 다 읽었어요!</p>
       <button type="button" className="kids-button" onClick={() => { stop(); setOpen(false) }}>닫기</button>
     </div>}
   </section>

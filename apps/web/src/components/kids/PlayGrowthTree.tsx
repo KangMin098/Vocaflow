@@ -604,7 +604,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
           const need = motto.nextNeed
           const needText = !need ? null : need.count > 0 ? `다음 계단까지 ${need.count}개` : '다음 계단까지 한 번에 맞히기 70%'
           return <li key={skill} className="play-growth-branch" data-skill={skill} data-grew={growthOf.today > 0 || undefined} data-stair={motto.ready ? 'ready' : motto.stair} data-measured={motto.measured || undefined}
-            aria-label={`${view.label} ${stairText}: 스스로 ${motto.measured ? `${motto.independentCount}번` : '아직 재지 않음'}, 연습 ${growthOf.total}번${needText ? `, ${needText}` : ''}`}>
+            aria-label={`${view.label} ${stairText}: ${motto.measured ? `스스로 ${motto.independentCount}번, ` : motto.ready ? '' : '스스로 아직 재지 않음, '}연습 ${growthOf.total}번${needText ? `, ${needText}` : ''}`}>
             {view.icon}<span className="play-growth-label">{view.label}</span>
             <b className="play-growth-self" aria-hidden>{motto.measured ? motto.independentCount : '–'}</b>
             <span className="play-growth-stage" aria-hidden>스스로{!motto.measured && !motto.ready ? ' · 아직 재지 않음' : ''} · {stairText}{needText && <span className="play-growth-next"><span className="play-growth-dot"> · </span>{needText}</span>}</span>

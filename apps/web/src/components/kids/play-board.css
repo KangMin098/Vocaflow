@@ -169,3 +169,5 @@
 html[data-reduced-motion=on] .kids-home.play-board .kids-course-card[data-state="current"] .kids-card-thumb>*,html[data-reduced-motion=on] .kids-home.play-board .kids-course-card[data-state="current"] button::before,html[data-reduced-motion=on] .kids-home.play-board .play-expansion-dock .play-dock-place>svg.play-tile-mark{animation:none;transform:none}
 html[data-reduced-motion=on] .kids-home.play-board .kids-course-card[data-state="current"] button{animation:play-now-breathe 4s linear infinite}
 html[data-reduced-motion=on] .kids-home.play-board .play-expansion-dock .play-dock-place{animation:play-place-fade .3s linear backwards}
+/* 세로 패드: 오른쪽 아래 「오늘 코스 시작」 둥근 단추가 성장 단계 줄 끝(「열매」)을 덮지 않게 단추 폭만큼 비운다(2026-12-14 패드 점검). */
+@media(orientation:portrait){.kids-root .kids-home.play-board .play-growth-stage-path{padding-right:calc(clamp(96px,10vw,120px) + 12px)}}

@@ -5,6 +5,7 @@
  * 기록은 승인 ① 전까지 메모리 구현만 쓴다(표 play_book_reads 승인 뒤 같은 포트로 DB 구현).
  */
 import { analyzeTextFit } from '@/lib/textfit/coverage'
+import type { KidsWord } from '@/components/kids/contracts'
 import { COVERAGE, GRADUATION, type BookMaterials, type BookQuestion, type MottoSkill } from './motto'
 
 export type TodayBookMode = 'alone' | 'aloud'
@@ -15,7 +16,8 @@ export interface TodayBook {
   /** 섬(1~6) */
   level: number
   cover: string
-  pages: { image: string; imageAlt: string; text: string; audio: string }[]
+  /** words: 그 쪽 글의 낱말 그림(코스 책 쪽과 같은 그림) — 배경 장면만으로는 「Bear」 쪽에 곰이 보이지 않는다. */
+  pages: { image: string; imageAlt: string; text: string; audio: string; words?: KidsWord[] }[]
   questions: BookQuestion[]
   guardian?: BookMaterials['guardian']
 }

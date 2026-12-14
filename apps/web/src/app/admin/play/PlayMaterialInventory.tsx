@@ -24,7 +24,7 @@ export function PlayMaterialInventory() {
     {error && <p role="alert" className="text-sm">{error}</p>}
     {data && <div className="overflow-x-auto"><table className="w-full text-sm"><caption className="sr-only">섬별 재료 수 / 최소 재고</caption>
       <thead><tr><th scope="col" className="text-left">섬</th>{keys.map(key => <th key={key} scope="col" className="text-left">{LABELS[key]} (최소 {data.minimum[key]})</th>)}</tr></thead>
-      <tbody>{data.levels.map(row => <tr key={row.level}><th scope="row" className="text-left">섬 {row.level}</th>{keys.map(key => { const short = row.shortage.includes(key); return <td key={key} data-shortage={short}>{row.counts[key]}{short ? <strong className="ml-2">부족 {data.minimum[key] - row.counts[key]}</strong> : <span className="ml-2">충분</span>}</td> })}</tr>)}</tbody>
+      <tbody>{data.levels.map(row => <tr key={row.level}><th scope="row" className="text-left">섬 {row.level}</th>{keys.map(key => { const short = row.shortage.includes(key); return <td key={key} data-shortage={short} aria-label={`${row.counts[key]}개 / 최소 ${data.minimum[key]}개 · ${short ? `${data.minimum[key] - row.counts[key]}개 부족` : '충분'}`}><span className="tabular-nums">{row.counts[key]} / {data.minimum[key]}</span><span aria-hidden="true"> · </span>{short ? <strong>{data.minimum[key] - row.counts[key]}개 부족</strong> : <span>충분</span>}</td> })}</tr>)}</tbody>
     </table></div>}
   </section>
 }

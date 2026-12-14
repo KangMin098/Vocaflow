@@ -19,11 +19,15 @@ export function PlayAccessibilitySettings() {
   const [talk, setTalk] = useState(false), [onDevice, setOnDevice] = useState<OnDeviceRecognitionStatus | null>(null)
   const [canInstall, setCanInstall] = useState(false), [pack, setPack] = useState<'idle' | 'working' | 'done' | 'failed'>('idle')
   const live = useRef(true)
+  // 기기 안 인식 확인(SpeechRecognition.available)은 보호자가 이 설정을 펼쳤을 때만 한다 — 일부 Chromium 에서 이 호출이
+  // 렌더러를 멈추게 해(2026-12-14 패드 점검 「Target crashed」) 보호자 문을 여는 것만으로 화면이 죽었다.
+  const [opened, setOpened] = useState(false)
+  useEffect(() => { live.current = true; return () => { live.current = false } }, [])
   useEffect(() => {
-    live.current = true; setCanInstall(voiceCommandsInstallSupported())
+    if (!opened) return
+    setCanInstall(voiceCommandsInstallSupported())
     voiceCommandsOnDeviceStatus().then(status => { if (live.current) setOnDevice(status) }, () => { if (live.current) setOnDevice('unavailable') })
-    return () => { live.current = false }
-  }, [])
+  }, [opened])
   /** 보호자의 클릭 안에서 곧바로 설치를 요청한다(내려받기에는 사용자 동작이 필요). 다시 확인한 상태가 'available' 일 때만 받았다고 말한다. */
   function installPack() {
     if (pack === 'working') return
@@ -52,7 +56,7 @@ export function PlayAccessibilitySettings() {
   }
   function changeHand(next: PlayHand) { feedback(setHand(next)) }
   function changeMotion(next: 'system' | 'on') { const saved = applyMotionPreference(next); setMotion(next); feedback(saved) }
-  return <section className="play-accessibility-settings" aria-label="손과 움직임 설정"><details onToggle={event => { if (event.currentTarget.open) track({ name: 'kids_action', props: { action: 'guardian_accessibility', activity: 'none' } }) }}>
+  return <section className="play-accessibility-settings" aria-label="손과 움직임 설정"><details onToggle={event => { if (event.currentTarget.open) setOpened(true); if (event.currentTarget.open) track({ name: 'kids_action', props: { action: 'guardian_accessibility', activity: 'none' } }) }}>
     <summary><Hand aria-hidden /><span>손에 맞는 배치와 움직임</span><span className="play-accessibility-disclosure" aria-hidden><span className="play-accessibility-expand">펼치기</span><span className="play-accessibility-collapse">접기</span></span></summary>
     <p>이 기기를 함께 쓰는 아이에게 적용됩니다. 글자와 답 그림의 순서는 그대로 두고, 활동의 듣기·도움 단추를 손 가까이 옮깁니다.</p>
     <fieldset disabled={!ready}><legend>활동에서 편한 손</legend><div className="play-accessibility-options" role="group" aria-label="도움 단추 위치">

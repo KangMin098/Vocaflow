@@ -29,7 +29,8 @@ function fakeRecognition(initial: string, opts: { install?: boolean } = {}) {
   return state
 }
 const voiceNote = () => host.querySelector('[data-voice-on-device]')
-async function render(key = 'mount') { await act(async () => root.render(<PlayAccessibilityProvider key={key}><PlayAccessibilitySettings /><div lang="en">S · sun · moon</div></PlayAccessibilityProvider>)) }
+async function render(key = 'mount') { await act(async () => root.render(<PlayAccessibilityProvider key={key}><PlayAccessibilitySettings /><div lang="en">S · sun · moon</div></PlayAccessibilityProvider>))
+  await act(async () => { const details = host.querySelector('details')!; details.open = true; details.dispatchEvent(new Event('toggle')) }) }
 function button(text: string) { return [...host.querySelectorAll<HTMLButtonElement>('button')].find(item => item.textContent?.includes(text))! }
 async function click(text: string) { await act(async () => button(text).click()) }
 function hand() { return host.querySelector('.play-accessibility-scope')?.getAttribute('data-play-hand') }
@@ -97,6 +98,14 @@ describe('Play guardian device accessibility', () => {
     expect(localStorage.getItem('everyen-play-voice-commands')).toBe('on')
     await render('reopen'); expect(talk('켜기').getAttribute('aria-pressed')).toBe('true')
     await act(async () => talk('끄기').click()); expect(localStorage.getItem('everyen-play-voice-commands')).toBe('off')
+  })
+  it('does not ask the browser for on-device recognition until the guardian opens the settings', async () => {
+    const speech = fakeRecognition('available'); const spy = vi.fn(() => Promise.resolve(speech.status))
+    Object.assign((window as unknown as { webkitSpeechRecognition: object }).webkitSpeechRecognition, { available: spy })
+    await act(async () => root.render(<PlayAccessibilityProvider key="closed"><PlayAccessibilitySettings /></PlayAccessibilityProvider>))
+    expect(spy).not.toHaveBeenCalled(); expect(voiceNote()).toBeNull()
+    await act(async () => { const details = host.querySelector('details')!; details.open = true; details.dispatchEvent(new Event('toggle')) })
+    expect(spy).toHaveBeenCalledTimes(1); expect(voiceNote()?.getAttribute('data-voice-on-device')).toBe('available')
   })
   it('shows the on-device state the browser reports, without offering a download when the pack is ready or arriving', async () => {
     fakeRecognition('available'); await render()
