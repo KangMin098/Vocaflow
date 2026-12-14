@@ -5,13 +5,14 @@ import type { KidsActivity, KidsWord } from '@/components/kids/contracts'
 import { activityWords, expectedActivityResponse } from '@/components/kids/contracts'
 import { guardianClient, ownedChild } from './profiles'
 import { loadKidsCourse } from './load-course'
+import { confirmationKey } from '@/lib/play-content/output-confirmations'
 import { createSupabaseOutputConfirmations } from './play-motto-db'
 import { receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
 import { computeGrowth, independentStair, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
 type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: ReceiptResponse | null; created_at: string }
-type GrowthRow = { response: { kind?: unknown; correct?: unknown; assisted?: unknown; activityId?: unknown; independent?: unknown; unseen?: unknown; stair?: unknown; heard?: unknown } | null; created_at: string }
+type GrowthRow = { course_id?: string; revision?: string;  response: { kind?: unknown; correct?: unknown; assisted?: unknown; activityId?: unknown; independent?: unknown; unseen?: unknown; stair?: unknown; heard?: unknown } | null; created_at: string }
 export type ReviewRow = { word: string; correct: boolean; created_at: string }
 export type PlayReviewWeekItem = { word: string; ko: string; correct: boolean; at: string }
 export type PlayReviewState = { due: KidsWord[]; pool: KidsWord[]; week: PlayReviewWeekItem[]; choices?: Record<string, 2 | 3 | 4> }
@@ -189,14 +190,14 @@ export async function countRecallCorrect(db: SupabaseClient, guardianId: string,
 async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: string, now: Date): Promise<PlayGrowth> {
   const [{ evidence, missing }, receipts, confirmedActivityIds] = await Promise.all([
     readPlayWordEvidence(db, guardianId, childId),
-    readNewestRows<GrowthRow>((from, to) => db.from('play_activity_receipts').select('response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
+    readNewestRows<GrowthRow>((from, to) => db.from('play_activity_receipts').select('course_id,revision,response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
       .order('created_at', { ascending: false }).order('course_id', { ascending: false }).order('revision', { ascending: false }).order('activity_id', { ascending: false }).range(from, to)),
     // 보호자 「들었어요」로 확인된 활동 — 못 읽으면 확인 없음(말하기 계단은 오르지 않을 뿐, 나무는 그대로).
-    createSupabaseOutputConfirmations(db, guardianId).list(childId).then(rows => [...new Set(rows.map(row => row.activityId))]).catch(() => [] as string[]),
+    createSupabaseOutputConfirmations(db, guardianId).list(childId).then(rows => [...new Set(rows.map(confirmationKey))]).catch(() => [] as string[]),
   ])
   const growthReceipts: GrowthReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
     ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at),
-      ...(typeof row.response.activityId === 'string' ? { activityId: row.response.activityId } : {}), independent: row.response.independent === true, unseen: row.response.unseen === true, heard: row.response.heard === true, ...(typeof row.response.stair === 'number' ? { stair: row.response.stair } : {}) }]
+      ...(typeof row.response.activityId === 'string' ? { activityId: row.response.activityId } : {}), ...(row.course_id && row.revision ? { courseId: row.course_id, revision: row.revision } : {}), independent: row.response.independent === true, unseen: row.response.unseen === true, heard: row.response.heard === true, ...(typeof row.response.stair === 'number' ? { stair: row.response.stair } : {}) }]
     : [])
   const memory = [...wordMemory(evidence, now).values()]
   const growth = computeGrowth(growthReceipts, memory, now)

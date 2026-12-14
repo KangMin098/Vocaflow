@@ -9,7 +9,7 @@ import { countsAsIndependent, GRADUATION } from '@/lib/play-content/motto'
 import { bookReadMottoEvents, type BookReadRecord, type BookReadsPort, type QuestionFirstResponse } from '@/lib/play-content/book-reads'
 import { MOTTO_SKILL_OF } from '@/lib/play-content/growth'
 import type { MottoEvent } from './rewards'
-import type { OutputConfirmation, OutputConfirmations } from '@/lib/play-content/output-confirmations'
+import { confirmationKey, receiptConfirmKeys, validCoursePair, type OutputConfirmation, type OutputConfirmations } from '@/lib/play-content/output-confirmations'
 
 const ID = /^[a-zA-Z0-9:_-]{1,120}$/
 const WORD = /^[a-zA-Z' -]{1,40}$/
@@ -59,12 +59,12 @@ export function createSupabaseBookReads(db: SupabaseClient, guardianId: string):
 }
 
 function confirmationRow(row: ConfirmationRow): OutputConfirmation {
-  return { childId: row.child_id, clipId: row.clip_id, activityId: row.activity_id, ...(row.word ? { word: row.word } : {}), at: new Date(row.confirmed_at).toISOString() }
+  return { childId: row.child_id, clipId: row.clip_id, activityId: row.activity_id, ...(row.course_id && row.revision ? { courseId: row.course_id, revision: row.revision } : {}), ...(row.word ? { word: row.word } : {}), at: new Date(row.confirmed_at).toISOString() }
 }
 
 /** 같은 클립 두 번 확인은 한 건(UNIQUE(child_id, clip_id) — 중복이면 처음 기록을 돌려준다). */
 export function createSupabaseOutputConfirmations(db: SupabaseClient, guardianId: string): OutputConfirmations {
-  const columns = 'child_id,guardian_id,clip_id,activity_id,word,confirmed_at'
+  const columns = 'child_id,guardian_id,clip_id,activity_id,course_id,revision,word,confirmed_at'
   async function find(childId: string, clipId: string): Promise<OutputConfirmation | null> {
     const { data, error } = await db.from('play_output_confirmations').select(columns).eq('child_id', childId).eq('guardian_id', guardianId).eq('clip_id', clipId).maybeSingle()
     if (error) throw new Error('Confirmation unavailable')
@@ -73,9 +73,10 @@ export function createSupabaseOutputConfirmations(db: SupabaseClient, guardianId
   }
   return {
     async confirm(entry) {
-      if (!ID.test(entry.childId) || !ID.test(entry.clipId) || !ID.test(entry.activityId) || !Number.isFinite(Date.parse(entry.at))) throw new Error('Invalid confirmation')
+      if (!ID.test(entry.childId) || !ID.test(entry.clipId) || !ID.test(entry.activityId) || !validCoursePair(entry) || !Number.isFinite(Date.parse(entry.at))) throw new Error('Invalid confirmation')
       const word = entry.word && WORD.test(entry.word) ? entry.word : null
-      const { error } = await db.from('play_output_confirmations').insert({ child_id: entry.childId, guardian_id: guardianId, clip_id: entry.clipId, activity_id: entry.activityId, word, confirmed_at: new Date(entry.at).toISOString() })
+      const course = entry.courseId && entry.revision ? { course_id: entry.courseId, revision: entry.revision } : {}
+      const { error } = await db.from('play_output_confirmations').insert({ child_id: entry.childId, guardian_id: guardianId, clip_id: entry.clipId, activity_id: entry.activityId, ...course, word, confirmed_at: new Date(entry.at).toISOString() })
       if (error && (error as { code?: string }).code !== '23505') throw new Error('Confirmation not saved')
       const saved = await find(entry.childId, entry.clipId)
       if (!saved) throw new Error('Confirmation not saved')
@@ -91,7 +92,7 @@ export function createSupabaseOutputConfirmations(db: SupabaseClient, guardianId
 }
 
 /** 보호자 네 칸(§7.4) 근거 한 건씩 — 듣기·읽기·쓰기는 「스스로」(independent && unseen) 첫 응답이 맞은 기록, 읽기는 혼자 읽은 책(책마다 한 번), 말하기는 기기 인식기 확인(heard) 또는 보호자 「들었어요」. */
-export interface MottoReceipt { activityId?: string; kind: string; correct: boolean | null; independent?: boolean; unseen?: boolean; heard?: boolean; at: string }
+export interface MottoReceipt { activityId?: string; courseId?: string; revision?: string; kind: string; correct: boolean | null; independent?: boolean; unseen?: boolean; heard?: boolean; at: string }
 export function mottoEventsFrom(receipts: readonly MottoReceipt[], bookReads: readonly BookReadRecord[], confirmations: readonly OutputConfirmation[]): MottoEvent[] {
   const events: MottoEvent[] = []
   for (const receipt of receipts) {
@@ -100,18 +101,24 @@ export function mottoEventsFrom(receipts: readonly MottoReceipt[], bookReads: re
   }
   events.push(...bookReadMottoEvents(bookReads))
   // 말하기는 「들었어요」가 스스로 말하기 영수증(say-*, independent && unseen)과 맞을 때만, 활동마다 한 번 — 따라 말하기·임의 id 는 세지 않는다.
-  const speakable = new Set(receipts.filter(receipt => MOTTO_SKILL_OF[receipt.kind] === 'speak' && receipt.kind !== 'repeat' && countsAsIndependent(receipt) && receipt.activityId).map(receipt => receipt.activityId!))
+  // 열쇠: 코스를 아는 영수증은 「코스:개정:활동」(+ 옛 확인용 활동), 모르면 활동. 세기는 영수증의 첫 열쇠로 한 번.
+  const speakReceipts = receipts.filter(receipt => MOTTO_SKILL_OF[receipt.kind] === 'speak' && receipt.kind !== 'repeat' && countsAsIndependent(receipt) && receipt.activityId)
   const counted = new Set<string>()
   // 1번 길: 기기 인식기가 첫 시도에 알아들은 스스로 말하기 영수증.
-  for (const receipt of receipts) {
-    if (receipt.heard !== true || !receipt.activityId || !speakable.has(receipt.activityId) || counted.has(receipt.activityId) || !Number.isFinite(Date.parse(receipt.at))) continue
-    counted.add(receipt.activityId)
+  for (const receipt of speakReceipts) {
+    const id = receiptConfirmKeys(receipt)[0]
+    if (receipt.heard !== true || counted.has(id) || !Number.isFinite(Date.parse(receipt.at))) continue
+    counted.add(id)
     events.push({ skill: 'speak', at: new Date(receipt.at).toISOString() })
   }
-  // 2번 길: 보호자 「들었어요」.
+  // 2번 길: 보호자 「들었어요」 — 코스를 아는 확인은 같은 코스·개정의 영수증에만, 옛 확인은 활동 id 로.
   for (const confirmation of confirmations) {
-    if (!speakable.has(confirmation.activityId) || counted.has(confirmation.activityId)) continue
-    counted.add(confirmation.activityId)
+    const key = confirmationKey(confirmation)
+    const receipt = speakReceipts.find(item => receiptConfirmKeys(item).includes(key))
+    if (!receipt) continue
+    const id = receiptConfirmKeys(receipt)[0]
+    if (counted.has(id)) continue
+    counted.add(id)
     events.push({ skill: 'speak', at: confirmation.at })
   }
   return events.sort((a, b) => a.at.localeCompare(b.at))

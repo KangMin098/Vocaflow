@@ -1,25 +1,34 @@
 // apps/web/src/components/kids/PlayLocalRecordings.tsx
 'use client'
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Check, Mic, Play, Trash2 } from 'lucide-react'
 import { useKidsAudio } from './useKidsAudio'
 import { AudioRecovery } from './AudioRecovery'
 import { thenAndNow } from '@/lib/play-content/growth'
 import { postcardVoiceKey } from '@/lib/play-content/expedition'
-import type { OutputConfirmations } from '@/lib/play-content/output-confirmations'
+import { validCoursePair, type OutputConfirmations } from '@/lib/play-content/output-confirmations'
 import { confirmPlayOutput, playOutputConfirmed } from '@/app/kids/_data/output-confirmation-actions'
 
 /** 기본 「들었어요」 포트 — 서버 동작(보호자 소유 확인)으로 확인 표시만 보낸다. 소리·blob 은 보내지 않는다. 목록은 보호자 화면에서 쓰지 않는다. */
 export const serverOutputConfirmations: OutputConfirmations = {
-  async confirm(entry) { await confirmPlayOutput(entry.childId, entry.clipId, entry.activityId, entry.word); return entry },
+  async confirm(entry) { await confirmPlayOutput(entry.childId, entry.clipId, entry.activityId, entry.word, entry.courseId && entry.revision ? { courseId: entry.courseId, revision: entry.revision } : undefined); return entry },
   isConfirmed: (childId, clipId) => playOutputConfirmed(childId, clipId),
   async list() { return [] },
 }
 
 /** activityId·word 는 2026-12-14 추가(선택) — 옛 클립은 없다. 보호자 「들었어요」는 이 둘이 있는 클립에만 붙는다. */
-export interface PlayLocalClip { id: string; createdAt: number; blob: Blob; activityId?: string; word?: string }
-export interface PlayClipMeta { activityId: string; word?: string }
-const safeMeta = (meta?: PlayClipMeta): Partial<PlayClipMeta> => meta && /^[a-zA-Z0-9:_-]{1,120}$/.test(meta.activityId) ? { activityId: meta.activityId, ...(meta.word && /^[a-zA-Z' -]{1,40}$/.test(meta.word) ? { word: meta.word } : {}) } : {}
+/** courseId·revision 은 2026-12-14 승인 ③ 뒤 추가(선택) — 보호자 「들었어요」를 그 코스·개정의 영수증에만 맞춘다. */
+export interface PlayLocalClip { id: string; createdAt: number; blob: Blob; activityId?: string; word?: string; courseId?: string; revision?: string }
+export interface PlayClipMeta { activityId: string; word?: string; courseId?: string; revision?: string }
+const safeMeta = (meta?: PlayClipMeta): Partial<PlayClipMeta> => meta && /^[a-zA-Z0-9:_-]{1,120}$/.test(meta.activityId) ? { activityId: meta.activityId, ...(meta.word && /^[a-zA-Z' -]{1,40}$/.test(meta.word) ? { word: meta.word } : {}), ...(meta.courseId && meta.revision && validCoursePair({ courseId: meta.courseId, revision: meta.revision }) ? { courseId: meta.courseId, revision: meta.revision } : {}) } : {}
+
+/** 지금 코스(코스 재생기가 준다). 코스 밖(자유 활동·사전 등)에서는 null — 클립에 코스를 붙이지 않는다. */
+const ClipCourse = createContext<{ courseId: string; revision: string } | null>(null)
+export function PlayClipCourseProvider({ courseId, revision, children }: { courseId: string; revision: string; children: ReactNode }) {
+  const value = useMemo(() => ({ courseId, revision }), [courseId, revision])
+  return <ClipCourse.Provider value={value}>{children}</ClipCourse.Provider>
+}
+export function usePlayClipCourse() { return useContext(ClipCourse) }
 export interface PlayLocalRecordingRecord { childId: string; enabled: boolean; clips: PlayLocalClip[] }
 export interface PlayLocalRecordingStore { read: (childId: string) => Promise<PlayLocalRecordingRecord | null>; write: (record: PlayLocalRecordingRecord) => Promise<void> }
 function database(): Promise<IDBDatabase> {
@@ -63,7 +72,7 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
     let cancelled = false
     void callbacks.current.store.read(childId).then(value => {
       if (cancelled) return
-      if (value && value.childId === childId && typeof value.enabled === 'boolean' && Array.isArray(value.clips)) { const safe = { ...value, clips: value.clips.filter(clip => typeof clip.id === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(clip.id) && Number.isFinite(clip.createdAt) && clip.blob instanceof Blob && clip.blob.type.startsWith('audio/') && clip.blob.size > 0 && clip.blob.size <= 5_000_000).map(clip => ({ ...clip, activityId: typeof clip.activityId === 'string' ? clip.activityId : undefined, word: typeof clip.word === 'string' ? clip.word : undefined })).slice(0, 10) }; current.current = safe; setRecord(safe) }
+      if (value && value.childId === childId && typeof value.enabled === 'boolean' && Array.isArray(value.clips)) { const safe = { ...value, clips: value.clips.filter(clip => typeof clip.id === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(clip.id) && Number.isFinite(clip.createdAt) && clip.blob instanceof Blob && clip.blob.type.startsWith('audio/') && clip.blob.size > 0 && clip.blob.size <= 5_000_000).map(clip => ({ ...clip, activityId: typeof clip.activityId === 'string' ? clip.activityId : undefined, word: typeof clip.word === 'string' ? clip.word : undefined, ...(typeof clip.courseId === 'string' && typeof clip.revision === 'string' && validCoursePair({ courseId: clip.courseId, revision: clip.revision }) ? { courseId: clip.courseId, revision: clip.revision } : { courseId: undefined, revision: undefined }) })).slice(0, 10) }; current.current = safe; setRecord(safe) }
       setReady(true)
     }).catch(() => { if (!cancelled) setFailed(true) })
     return () => { cancelled = true; alive.current = false }
@@ -113,7 +122,7 @@ export function PlayHeardButton({ childId, clip, confirmations }: { childId: str
   if (!clip.activityId) return null
   return <button type="button" className="kids-button" aria-pressed={done} disabled={done || busy} aria-label={done ? '들었다고 표시했어요' : '아이가 한 말을 들었어요'} onClick={async () => {
     setBusy(true)
-    try { await confirmations.confirm({ childId, clipId: clip.id, activityId: clip.activityId!, word: clip.word, at: new Date().toISOString() }); setDone(true) } catch { /* 확인은 선택 — 실패해도 불이익 없음 */ } finally { setBusy(false) }
+    try { await confirmations.confirm({ childId, clipId: clip.id, activityId: clip.activityId!, ...(clip.courseId && clip.revision ? { courseId: clip.courseId, revision: clip.revision } : {}), word: clip.word, at: new Date().toISOString() }); setDone(true) } catch { /* 확인은 선택 — 실패해도 불이익 없음 */ } finally { setBusy(false) }
   }}><Check size={24} />{done ? '들었어요 ✓' : '들었어요'}</button>
 }
 

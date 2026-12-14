@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Check, ChevronRight, Ear, Mic, RotateCcw, Square, Volume2 } from 'lucide-react'
 import { MOTTO_KINDS, type KidsActivity, type KidsPicture, type KidsWord, type MottoActivity } from '../contracts'
 import { KidsFigure as Figure } from '../KidsFigure'
-import { usePlayLocalRecordings } from '../PlayLocalRecordings'
+import { usePlayLocalRecordings, usePlayClipCourse } from '../PlayLocalRecordings'
 import { useVoiceRecorder } from '../useVoiceRecorder'
 import { LetterTilesActivity } from './LetterFrames'
 import { Next } from './Next'
@@ -141,14 +141,15 @@ function SayFrame({ activity, play, onComplete }: Props & { activity: OfKind<'sa
  */
 function KeepVoice({ activityId, word }: { activityId: string; word: string }) {
   const local = usePlayLocalRecordings()
+  const course = usePlayClipCourse()
   const { status, recording, start, stopRecording } = useVoiceRecorder()
   const saved = useRef(new Set<string>()), [kept, setKept] = useState(false)
   const saveRecording = local?.saveRecording, enabled = Boolean(local?.enabled && local.ready)
   useEffect(() => {
     if (status !== 'ready' || !recording || !enabled || !saveRecording || saved.current.has(recording)) return
     saved.current.add(recording)
-    void saveRecording(recording, { activityId, word }).then(ok => { if (ok) setKept(true); else saved.current.delete(recording) })
-  }, [status, recording, enabled, saveRecording, activityId, word])
+    void saveRecording(recording, { activityId, word, ...(course ?? {}) }).then(ok => { if (ok) setKept(true); else saved.current.delete(recording) })
+  }, [status, recording, enabled, saveRecording, activityId, word, course])
   if (!enabled) return null
   const capturing = status === 'recording'
   return <button type="button" className={`kids-button kids-record ${capturing ? 'kids-recording' : ''}`} disabled={status === 'requesting' || status === 'finalizing' || kept} aria-pressed={kept} aria-label={kept ? '내 목소리를 이 기기에 남겼어요' : capturing ? '녹음 끝내기' : '내 목소리 이 기기에 남기기'} onClick={() => { if (capturing) stopRecording(); else void start() }}>{capturing ? <Square size={36} aria-hidden="true" /> : kept ? <Check size={36} aria-hidden="true" /> : <Mic size={36} aria-hidden="true" />}</button>

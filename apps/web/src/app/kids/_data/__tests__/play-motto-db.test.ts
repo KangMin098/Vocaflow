@@ -126,3 +126,29 @@ describe('mottoEventsFrom — speak path 1 (device recognizer)', () => {
     expect(events.filter(event => event.skill === 'speak')).toEqual([{ skill: 'speak', at: '2026-12-14T01:00:00.000Z' }])
   })
 })
+
+describe('mottoEventsFrom — confirmations matched by course + revision + activity (F4)', () => {
+  const say = (courseId: string, revision: string, at: string) => ({ activityId: 'say-1', courseId, revision, kind: 'say-picture', correct: null, independent: true, unseen: true, heard: false, at })
+  it('a course-keyed confirmation counts only for the same course and revision', () => {
+    const events = mottoEventsFrom([say('course-a', '1', '2026-12-14T01:00:00Z'), say('course-b', '1', '2026-12-14T01:05:00Z')], [],
+      [{ childId: child, clipId: 'c1', activityId: 'say-1', courseId: 'course-b', revision: '1', at: '2026-12-14T02:00:00Z' }])
+    expect(events.filter(event => event.skill === 'speak')).toHaveLength(1)
+    const other = mottoEventsFrom([say('course-a', '1', '2026-12-14T01:00:00Z')], [],
+      [{ childId: child, clipId: 'c1', activityId: 'say-1', courseId: 'course-b', revision: '1', at: '2026-12-14T02:00:00Z' }])
+    expect(other.filter(event => event.skill === 'speak')).toHaveLength(0)
+    const oldRevision = mottoEventsFrom([say('course-a', '2', '2026-12-14T01:00:00Z')], [],
+      [{ childId: child, clipId: 'c1', activityId: 'say-1', courseId: 'course-a', revision: '1', at: '2026-12-14T02:00:00Z' }])
+    expect(oldRevision.filter(event => event.skill === 'speak')).toHaveLength(0)
+  })
+  it('a legacy confirmation (no course) still matches by activity id, once', () => {
+    const events = mottoEventsFrom([say('course-a', '1', '2026-12-14T01:00:00Z')], [],
+      [{ childId: child, clipId: 'c1', activityId: 'say-1', at: '2026-12-14T02:00:00Z' }, { childId: child, clipId: 'c2', activityId: 'say-1', at: '2026-12-14T03:00:00Z' }])
+    expect(events.filter(event => event.skill === 'speak')).toHaveLength(1)
+  })
+  it('writes course_id and revision with a course-keyed confirmation and rejects a half pair', async () => {
+    const port = createSupabaseOutputConfirmations(fakeDb(), guardian)
+    await port.confirm({ childId: child, clipId: 'clip-course', activityId: 'say-1', courseId: 'course-a', revision: '1', at: '2026-12-14T02:00:00Z' })
+    expect(inserts.at(-1)?.row).toMatchObject({ course_id: 'course-a', revision: '1', activity_id: 'say-1' })
+    await expect(port.confirm({ childId: child, clipId: 'clip-half', activityId: 'say-1', courseId: 'course-a', at: '2026-12-14T02:00:00Z' })).rejects.toThrow()
+  })
+})

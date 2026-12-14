@@ -5,7 +5,7 @@ import { useAudioSequence } from './useAudioSequence'
 import { ArrowLeftRight, Check, Hourglass, Mic, Play, Square, Volume2, X } from 'lucide-react'
 import { KidsFigure as Figure } from '../KidsFigure'
 import { useVoiceRecorder } from '../useVoiceRecorder'
-import { usePlayLocalRecordings } from '../PlayLocalRecordings'
+import { usePlayLocalRecordings, usePlayClipCourse } from '../PlayLocalRecordings'
 import { Next } from './Next'
 import { SpeakCheck } from './SpeakCheck'
 import type { KidsActivityProps as Props, OfKind } from './types'
@@ -13,9 +13,10 @@ import type { KidsActivityProps as Props, OfKind } from './types'
 export function RepeatActivity({ activity, play, stopAudio, onCaptureChange, onComplete, playingAudio }: Props & { activity: OfKind<'repeat'> }) {
   const { status, recording, start, stopRecording, cancel } = useVoiceRecorder()
   const local = usePlayLocalRecordings()
+  const course = usePlayClipCourse()
   const saveRecording = local?.saveRecording
   const saved = useRef(new Set<string>())
-  useEffect(() => { if (status !== 'ready' || !recording || !local?.enabled || !saveRecording || saved.current.has(recording)) return; saved.current.add(recording); void saveRecording(recording, { activityId: activity.id, word: activity.target.word }).then(ok => { if (!ok) saved.current.delete(recording) }) }, [status, recording, local?.enabled, saveRecording, activity.id, activity.target.word])
+  useEffect(() => { if (status !== 'ready' || !recording || !local?.enabled || !saveRecording || saved.current.has(recording)) return; saved.current.add(recording); void saveRecording(recording, { activityId: activity.id, word: activity.target.word, ...(course ?? {}) }).then(ok => { if (!ok) saved.current.delete(recording) }) }, [status, recording, local?.enabled, saveRecording, activity.id, activity.target.word, course])
   const [completing, setCompleting] = useState(false)
   const compare = useCompareVoices(play, playingAudio)
   const finishing = useRef(false)

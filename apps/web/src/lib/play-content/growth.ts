@@ -1,4 +1,5 @@
 // apps/web/src/lib/play-content/growth.ts
+import { receiptConfirmKeys } from './output-confirmations'
 // 「나의 영어 나무」: 듣기·말하기·읽기·쓰기 네 가지가 나날이 자라는 것을 아이의 실제 기록으로만 보여 준다.
 // 원칙(설계서 PLAY_GROWTH_DESIGN.md):
 // - 매일 보이는 수치는 「실제로 한 학습량」(들은·말한·읽은·쓴 횟수)이다. 능력 점수를 매일 올려 보이지 않는다.
@@ -22,7 +23,7 @@ export const SKILL_OF: Readonly<Record<string, Skill>> = {
 /** 낱말 사다리: 교육과정 권장 어휘 기준의 이정표. 600 = 초등 누계 권장 어휘. */
 export const WORD_MILESTONES = [10, 30, 60, 100, 150, 200, 300, 450, 600] as const
 
-export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date; activityId?: string; independent?: boolean; unseen?: boolean; stair?: number; heard?: boolean }
+export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date; activityId?: string; courseId?: string; revision?: string; independent?: boolean; unseen?: boolean; stair?: number; heard?: boolean }
 /** everKnown 이 없으면(기기 계산 등) 지금 기억 기준만 본다. */
 export interface GrowthMemory { retrievability: number; reviews: number; everKnown?: boolean }
 
@@ -397,7 +398,8 @@ export function independentStair(receipts: readonly GrowthReceipt[], confirmed?:
     let tally: { tasks: number; right: number }
     if (output) {
       // 말하기 확인 두 길(§7.3): 1) 기기 인식기가 첫 시도에 알아들음(heard) 2) 보호자 「들었어요」.
-      const ok = skill === 'speak' ? receipt.heard === true || (!!receipt.activityId && confirmedSet.has(receipt.activityId)) : receipt.correct === true || (!!receipt.activityId && confirmedSet.has(receipt.activityId))
+      const confirmedHere = receiptConfirmKeys(receipt).some(key => confirmedSet.has(key))
+      const ok = skill === 'speak' ? receipt.heard === true || confirmedHere : receipt.correct === true || confirmedHere
       if (!ok) continue
       tally = perStair[skill].get(stair!) ?? { tasks: 0, right: 0 }
       tally.tasks++; tally.right++

@@ -1,4 +1,5 @@
 // apps/web/src/lib/play-content/__tests__/independent-stair.test.ts
+import { confirmationKey } from '../output-confirmations'
 import { describe, expect, it } from 'vitest'
 import { independentStair, type GrowthReceipt } from '../growth'
 
@@ -29,6 +30,11 @@ describe('independentStair', () => {
     expect(independentStair(says, says.map(x => x.activityId!)).speak).toMatchObject({ stair: 3, independentCount: 10 })
     // 1번 길: 기기 인식기가 첫 시도에 알아들은 영수증(heard)도 확인으로 센다.
     expect(independentStair(says.map(x => ({ ...x, heard: true }))).speak).toMatchObject({ stair: 3, independentCount: 10 })
+    // 2번 길의 열쇠: 코스를 아는 확인은 같은 코스·개정의 영수증만 확인한다(다른 코스의 같은 활동 id 는 아니다).
+    const inCourse = says.map(x => ({ ...x, courseId: 'course-a', revision: '1' }))
+    const keyed = (courseId: string) => inCourse.map(x => confirmationKey({ activityId: x.activityId!, courseId, revision: '1' }))
+    expect(independentStair(inCourse, keyed('course-a')).speak).toMatchObject({ stair: 3, independentCount: 10 })
+    expect(independentStair(inCourse, keyed('course-b')).speak).toMatchObject({ stair: 2, independentCount: 0 })
     const writes = many(10, () => r('write-picture', 3, true))
     expect(independentStair(writes).write).toMatchObject({ stair: 4, ready: false, independentCount: 10 })
   })
