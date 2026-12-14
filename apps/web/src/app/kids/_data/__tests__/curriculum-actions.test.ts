@@ -57,7 +57,7 @@ describe('Kids curriculum bounded server mutations', () => {
     expect(mocks.service).not.toHaveBeenCalled()
     mocks.rpc.mockImplementation(async(_name:string,args:Record<string,unknown>)=>{progress=[{course_id:state.courseId!,revision:'1',ordinal:0,activity_index:Number(args.p_activity_index),completed_at:null}];return {error:null}})
     await saveKidsProgress(child,state.courseId!,'1',1,{activityId:activity.id,kind:'listen',firstCorrect:true,assisted:true,firstResponse:['moon']})
-    expect(mocks.rpc).toHaveBeenCalledWith('play_curriculum_write',expect.objectContaining({p_answers:{activityId:activity.id,kind:'listen',firstResponse:['moon'],assisted:true,correct:false}}))
+    expect(mocks.rpc).toHaveBeenCalledWith('play_curriculum_write',expect.objectContaining({p_answers:{activityId:activity.id,kind:'listen',firstResponse:['moon'],assisted:true,correct:false,independent:false,unseen:false}}))
   })
   it('does not accept arbitrary child text or a bare cursor acknowledgement as an activity receipt',async()=>{
     vi.stubEnv('PLAY_BUNDLES_ENABLED','1')

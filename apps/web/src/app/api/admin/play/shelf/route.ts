@@ -3,6 +3,7 @@
 // GET ?unit=<id>&book=<uuid>  → 은행 책의 아는 낱말 비율·판 추천(조회 때 계산, 저장 없음)
 // GET ?editions=1             → 판 목록(검수 대기 포함)
 // GET ?bundles=1              → 책 꾸러미 목록
+// GET ?inventory=1            → 레벨(섬)별 재료 재고 vs 최소 재고(PLAY_MOTTO_DESIGN §8.2) — 읽기만
 // GET ?workbench=1            → 책 작업대 목록(은행 StoryWeaver 책 · 책 단위 큐레이션 판정 · 판/꾸러미 상태)
 // GET ?workbench_book=<uuid>[&unit=<id>] → 책 한 권(쪽·유닛 맞춤·가리킬 낱말 후보·판 초안) — 읽기만
 // POST {action:'check_bundle'|'save_bundle'|'submit_bundle', book_id, revision, elements} · {action:'review_bundle', id, revision, decision, note}
@@ -13,6 +14,7 @@ import { checkBundleAgainstBook, checkEditionAgainstBook, listPlayBundles, listP
 import { listWorkbenchBooks, openWorkbenchBook } from '@/lib/play-factory/book-workbench-server'
 import type { PlayEditionArtifact } from '@vocaflow/library-pipeline/story'
 import type { PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
+import { loadMaterialInventory } from '@/lib/play-factory/material-inventory-server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -23,6 +25,13 @@ export async function GET(request: Request): Promise<NextResponse> {
   const admin = await requireAdminApi()
   if (admin instanceof NextResponse) return admin
   const params = new URL(request.url).searchParams
+  if (params.get('inventory') === '1') {
+    try {
+      return NextResponse.json({ inventory: await loadMaterialInventory() })
+    } catch (e) {
+      return NextResponse.json({ error: e instanceof Error ? e.message : '재고를 읽지 못했습니다.' }, { status: 500 })
+    }
+  }
   if (params.get('editions') === '1') {
     try {
       return NextResponse.json({ editions: await listPlayEditions() })

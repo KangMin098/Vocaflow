@@ -6,6 +6,7 @@ import { loadKidsAccount } from './profiles'
 import { loadKidsProgress } from '../actions'
 import { kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
 import { kidsRewardsEnabled } from './rewards-server'
+import { loadTodayBook } from './today-book-server'
 
 export async function loadPlayComplete(): Promise<PlayCompleteData> {
   const account = await loadKidsAccount()
@@ -19,5 +20,7 @@ export async function loadPlayComplete(): Promise<PlayCompleteData> {
   const completedId = state?.completedCourseIds.at(-1)
   const { course } = completedId ? await loadKidsCourse(completedId) : { course: null }
   if (!course) return { view: 'none' }
-  return { view: 'complete', childId: child, course, rewardsEnabled: kidsRewardsEnabled() && !!child }
+  // 오늘의 책(§5.2) — 실패해도 완료 화면은 그대로 연다.
+  const todayBook = child && state ? await loadTodayBook(child, state.completedCourseIds, new Date()).catch(() => null) : null
+  return { view: 'complete', childId: child, course, rewardsEnabled: kidsRewardsEnabled() && !!child, todayBook }
 }

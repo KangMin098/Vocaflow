@@ -4,6 +4,7 @@ import { activityWords } from '@/components/kids/contracts'
 import { kstDate, type CurriculumProgress, type CurriculumQuizReceipt, type KidsCurriculumState } from './curriculum'
 import { projectGuardianNotifications, unavailableGuardianNotifications, type GuardianNotificationFeed } from './guardian-notifications'
 import { projectPlayMission, type PlayMission } from './missions'
+import { MOTTO_SKILLS, type MottoSkill } from '@/lib/play-content/motto'
 
 export const ROOM_ITEMS = [
   { id: 'shell-seat', title: '조개 의자', slot: 'seat', price: 3 },
@@ -17,11 +18,19 @@ export interface KidsBookReceipt { read_id: string; course_id: string; revision:
 export interface KidsPurchaseReceipt { item_id: string; price: number; purchased_at: string }
 export interface KidsUsageReceipt { session_id: string; sequence: number; active: boolean; received_at: string; interval_start: string | null; interval_end: string | null }
 export interface KidsGuardianSettings { daily_limit: DailyLimit; equipped: Partial<Record<RoomSlot, string>> }
-export interface KidsTimeBudget { limitMinutes: DailyLimit; usedSeconds: number; remainingSeconds: number; limitReached: boolean; mayStartCourse: boolean; mayContinueCourse: boolean; mayStartFreeActivity: boolean }
-export interface KidsReportPeriod { from: string; to: string; activeSeconds: number; completedCourses: number; finishedBooks: number; unitPasses: number; exposedWords: string[]; independentCorrectWords: string[] }
+export interface KidsTimeBudget { limitMinutes: DailyLimit; usedSeconds: number; remainingSeconds: number; limitReached: boolean; mayStartCourse: boolean; mayContinueCourse: boolean; mayStartFreeActivity: boolean; /** 오늘의 책(PLAY_MOTTO_DESIGN §5.2)은 코스 책 칸처럼 자유 활동 시간 문에서 면제 — 하루의 정식 순서다. */ mayStartTodayBook?: boolean }
+export interface KidsReportPeriod { from: string; to: string; activeSeconds: number; completedCourses: number; finishedBooks: number; unitPasses: number; exposedWords: string[]; independentCorrectWords: string[]; /** §7.4 네 칸 — null = 아직 재지 않음(근거 출처 없음). */ motto?: Record<MottoSkill, number | null> }
 export interface KidsGuardianReport { today: KidsReportPeriod; lastWeek: KidsReportPeriod; month?: KidsReportPeriod; calendar?: { date: string; completedCourses: number; finishedBooks: number; activeSeconds: number }[]; bookReadCounts?: Record<string,number>; currentWords: string[]; nextWords: string[]; exposureOnly: true }
 export interface KidsRewardsState { available: boolean; earnedStars: number; spentStars: number; balance: number; purchasedItemIds: string[]; equipped: Partial<Record<RoomSlot, string>>; items: typeof ROOM_ITEMS; timeBudget: KidsTimeBudget; report: KidsGuardianReport; notifications?: GuardianNotificationFeed; mission?: PlayMission }
-export interface KidsRewardInput { courses: readonly KidsCourse[]; progress: readonly CurriculumProgress[]; quizzes: readonly CurriculumQuizReceipt[]; books: readonly KidsBookReceipt[]; purchases: readonly KidsPurchaseReceipt[]; usage: readonly KidsUsageReceipt[]; starts: readonly KidsCourseStart[]; settings: KidsGuardianSettings | null; curriculum: KidsCurriculumState; quizKeys: readonly { unitId: string; revision?: string; questions: readonly { id: string; answer: string }[] }[] }
+export interface KidsRewardInput { courses: readonly KidsCourse[]; progress: readonly CurriculumProgress[]; quizzes: readonly CurriculumQuizReceipt[]; books: readonly KidsBookReceipt[]; purchases: readonly KidsPurchaseReceipt[]; usage: readonly KidsUsageReceipt[]; starts: readonly KidsCourseStart[]; settings: KidsGuardianSettings | null; curriculum: KidsCurriculumState; quizKeys: readonly { unitId: string; revision?: string; questions: readonly { id: string; answer: string }[] }[]; /** 「스스로」 근거 한 건씩(처음 듣고 이해·혼자 읽은 책·확인된 말·맞게 쓴 문장). 없으면 네 칸 모두 「아직 재지 않아요」. */ mottoEvents?: readonly MottoEvent[] }
+export interface MottoEvent { skill: MottoSkill; at: string }
+
+/** §7.4 네 칸 집계 — 출처가 없으면 null(0 으로 꾸미지 않는다). */
+export function mottoCounts(events: readonly MottoEvent[] | undefined, included: (at: string) => boolean): Record<MottoSkill, number | null> {
+  const out = {} as Record<MottoSkill, number | null>
+  for (const skill of MOTTO_SKILLS) out[skill] = events ? events.filter(event => event.skill === skill && included(event.at)).length : null
+  return out
+}
 
 const DAY_MS = 86400000
 const KST_MS = 9 * 3600000
@@ -94,7 +103,7 @@ export function projectKidsRewards(input: KidsRewardInput, now: Date): KidsRewar
   const usedSeconds = usageSeconds(usage, today, today), limitReached = usedSeconds >= limit * 60
   const currentCourse = courses.find(course => course.id === curriculum.courseId)
   const hasStarted = input.starts.some(row => row.course_id === currentCourse?.id && row.revision === currentCourse.revision)
-  const timeBudget: KidsTimeBudget = { limitMinutes: limit, usedSeconds, remainingSeconds: Math.max(0, limit * 60 - usedSeconds), limitReached, mayStartCourse: !limitReached, mayContinueCourse: !limitReached || (curriculum.status === 'course' && (curriculum.activityIndex > 0 || hasStarted)) || ['quiz', 'support'].includes(curriculum.status), mayStartFreeActivity: !limitReached }
+  const timeBudget: KidsTimeBudget = { limitMinutes: limit, usedSeconds, remainingSeconds: Math.max(0, limit * 60 - usedSeconds), limitReached, mayStartCourse: !limitReached, mayContinueCourse: !limitReached || (curriculum.status === 'course' && (curriculum.activityIndex > 0 || hasStarted)) || ['quiz', 'support'].includes(curriculum.status), mayStartFreeActivity: !limitReached, mayStartTodayBook: true }
   function period(from: string, to: string): KidsReportPeriod {
     const included = (at: string | null) => at !== null && kstDate(at) >= from && kstDate(at) <= to
     const courseRows = completed.filter(row => included(row.completed_at))
@@ -105,7 +114,7 @@ export function projectKidsRewards(input: KidsRewardInput, now: Date): KidsRewar
       const keys = input.quizKeys.find(quiz => quiz.unitId === row.unit_id && (!quiz.revision || quiz.revision===row.revision))?.questions ?? []
       return row.answers.flatMap(answer => keys.some(key => key.id === answer.questionId && key.answer === answer.choiceWord) ? [answer.choiceWord] : [])
     }))]
-    return { from, to, activeSeconds: usageSeconds(usage, from, to), completedCourses: new Set(courseRows.map(row => row.course_id)).size, finishedBooks: bookRows.length, unitPasses: [...firstPass.values()].filter(row => included(row.submitted_at)).length, exposedWords, independentCorrectWords }
+    return { from, to, activeSeconds: usageSeconds(usage, from, to), completedCourses: new Set(courseRows.map(row => row.course_id)).size, finishedBooks: bookRows.length, unitPasses: [...firstPass.values()].filter(row => included(row.submitted_at)).length, exposedWords, independentCorrectWords, motto: mottoCounts(input.mottoEvents, included) }
   }
   const index = courses.findIndex(course => course.id === curriculum.courseId)
   const monthStart=`${today.slice(0,7)}-01`

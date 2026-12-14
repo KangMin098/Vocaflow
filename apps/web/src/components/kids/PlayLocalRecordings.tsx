@@ -1,13 +1,17 @@
 // apps/web/src/components/kids/PlayLocalRecordings.tsx
 'use client'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Mic, Play, Trash2 } from 'lucide-react'
+import { Check, Mic, Play, Trash2 } from 'lucide-react'
 import { useKidsAudio } from './useKidsAudio'
 import { AudioRecovery } from './AudioRecovery'
 import { thenAndNow } from '@/lib/play-content/growth'
 import { postcardVoiceKey } from '@/lib/play-content/expedition'
+import { memoryOutputConfirmations, type OutputConfirmations } from '@/lib/play-content/output-confirmations'
 
-export interface PlayLocalClip { id: string; createdAt: number; blob: Blob }
+/** activityId·word 는 2026-12-14 추가(선택) — 옛 클립은 없다. 보호자 「들었어요」는 이 둘이 있는 클립에만 붙는다. */
+export interface PlayLocalClip { id: string; createdAt: number; blob: Blob; activityId?: string; word?: string }
+export interface PlayClipMeta { activityId: string; word?: string }
+const safeMeta = (meta?: PlayClipMeta): Partial<PlayClipMeta> => meta && /^[a-zA-Z0-9:_-]{1,120}$/.test(meta.activityId) ? { activityId: meta.activityId, ...(meta.word && /^[a-zA-Z' -]{1,40}$/.test(meta.word) ? { word: meta.word } : {}) } : {}
 export interface PlayLocalRecordingRecord { childId: string; enabled: boolean; clips: PlayLocalClip[] }
 export interface PlayLocalRecordingStore { read: (childId: string) => Promise<PlayLocalRecordingRecord | null>; write: (record: PlayLocalRecordingRecord) => Promise<void> }
 function database(): Promise<IDBDatabase> {
@@ -31,7 +35,7 @@ export const playLocalRecordingStore: PlayLocalRecordingStore = {
     finally { db.close() }
   },
 }
-type Context = { childId: string; enabled: boolean; ready: boolean; failed: boolean; clips: PlayLocalClip[]; saveRecording: (url: string) => Promise<boolean>; setEnabled: (enabled: boolean) => Promise<void>; clear: () => Promise<void> }
+type Context = { childId: string; enabled: boolean; ready: boolean; failed: boolean; clips: PlayLocalClip[]; saveRecording: (url: string, meta?: PlayClipMeta) => Promise<boolean>; setEnabled: (enabled: boolean) => Promise<void>; clear: () => Promise<void> }
 const LocalRecordings = createContext<Context | null>(null)
 export const usePlayLocalRecordings = () => useContext(LocalRecordings)
 
@@ -51,7 +55,7 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
     let cancelled = false
     void callbacks.current.store.read(childId).then(value => {
       if (cancelled) return
-      if (value && value.childId === childId && typeof value.enabled === 'boolean' && Array.isArray(value.clips)) { const safe = { ...value, clips: value.clips.filter(clip => typeof clip.id === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(clip.id) && Number.isFinite(clip.createdAt) && clip.blob instanceof Blob && clip.blob.type.startsWith('audio/') && clip.blob.size > 0 && clip.blob.size <= 5_000_000).slice(0, 10) }; current.current = safe; setRecord(safe) }
+      if (value && value.childId === childId && typeof value.enabled === 'boolean' && Array.isArray(value.clips)) { const safe = { ...value, clips: value.clips.filter(clip => typeof clip.id === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(clip.id) && Number.isFinite(clip.createdAt) && clip.blob instanceof Blob && clip.blob.type.startsWith('audio/') && clip.blob.size > 0 && clip.blob.size <= 5_000_000).map(clip => ({ ...clip, activityId: typeof clip.activityId === 'string' ? clip.activityId : undefined, word: typeof clip.word === 'string' ? clip.word : undefined })).slice(0, 10) }; current.current = safe; setRecord(safe) }
       setReady(true)
     }).catch(() => { if (!cancelled) setFailed(true) })
     return () => { cancelled = true; alive.current = false }
@@ -67,7 +71,7 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
     queue.current = task
     return task
   }, [])
-  const saveRecording = useCallback(async (url: string) => {
+  const saveRecording = useCallback(async (url: string, meta?: PlayClipMeta) => {
     if (!ready || !current.current.enabled || current.current.clips.length >= 10 || seen.current.has(url)) return false
     const permission = consent.current
     try {
@@ -80,7 +84,7 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
       await mutate(previous => {
         if (!previous.enabled || previous.clips.length >= 10 || permission !== consent.current) return previous
         saved = true
-        return { ...previous, clips: [...previous.clips, { id: crypto.randomUUID(), createdAt: callbacks.current.now(), blob }] }
+        return { ...previous, clips: [...previous.clips, { id: crypto.randomUUID(), createdAt: callbacks.current.now(), blob, ...safeMeta(meta) }] }
       })
       return saved
     } catch { seen.current.delete(url); if (alive.current) setFailed(true); return false }
@@ -94,13 +98,24 @@ function RecordingScope({ childId, children, store, now }: { childId: string; ch
   return <LocalRecordings.Provider value={value}>{children}</LocalRecordings.Provider>
 }
 
+/** 보호자 「들었어요」 — 소리는 기기에 남고 확인 표시(자녀·활동·낱말·시각)만 포트로 간다. 비교·점수 없음. */
+export function PlayHeardButton({ childId, clip, confirmations }: { childId: string; clip: PlayLocalClip; confirmations: OutputConfirmations }) {
+  const [done, setDone] = useState(false), [busy, setBusy] = useState(false)
+  useEffect(() => { let live = true; void confirmations.isConfirmed(childId, clip.id).then(value => { if (live) setDone(value) }).catch(() => {}); return () => { live = false } }, [childId, clip.id, confirmations])
+  if (!clip.activityId) return null
+  return <button type="button" className="kids-button" aria-pressed={done} disabled={done || busy} aria-label={done ? '들었다고 표시했어요' : '아이가 한 말을 들었어요'} onClick={async () => {
+    setBusy(true)
+    try { await confirmations.confirm({ childId, clipId: clip.id, activityId: clip.activityId!, word: clip.word, at: new Date().toISOString() }); setDone(true) } catch { /* 확인은 선택 — 실패해도 불이익 없음 */ } finally { setBusy(false) }
+  }}><Check size={24} />{done ? '들었어요 ✓' : '들었어요'}</button>
+}
+
 function LocalClip({ clip, play, stop }: { clip: PlayLocalClip; play: (src: string) => void; stop: () => void }) {
   const [url, setUrl] = useState<string | null>(null)
   useEffect(() => { const next = URL.createObjectURL(clip.blob); setUrl(next); return () => { stop(); URL.revokeObjectURL(next) } }, [clip.blob, stop])
   return <button className="kids-button" disabled={!url} aria-label="기기에 보관한 목소리 듣기" onClick={() => { if (url) { stop(); play(url) } }}><Play size={26} />{new Date(clip.createdAt).toLocaleDateString('ko-KR')}</button>
 }
 /** Only render inside the guardian surface. Opt-in is per child and device, off by default. */
-export function PlayLocalRecordingPanel({ play, stop }: { play?: (src: string) => void; stop?: () => void } = {}) {
+export function PlayLocalRecordingPanel({ play, stop, confirmations = memoryOutputConfirmations }: { play?: (src: string) => void; stop?: () => void; confirmations?: OutputConfirmations } = {}) {
   const state = usePlayLocalRecordings()
   const device = useKidsAudio()
   const playClip = play ?? device.play, stopClip = stop ?? device.stop
@@ -108,7 +123,7 @@ export function PlayLocalRecordingPanel({ play, stop }: { play?: (src: string) =
   const sending = useRef(false)
   if (!state) return null
   async function run(action: () => Promise<void>) { if (sending.current) return; sending.current = true; setBusy(true); setError(false); try { await action() } catch { setError(true) } finally { sending.current = false; setBusy(false) } }
-  return <section className="kids-guardian-local-voice" aria-label="이 기기의 목소리 보관"><h3><Mic size={24} /> 이 기기의 목소리</h3><p>선택하면 이 자녀의 목소리를 이 브라우저에 최대 10개 보관합니다. 서버로 보내지 않습니다. 브라우저 데이터를 지우면 사라지며 다른 기기와 공유되지 않습니다.</p><label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}><input style={{ width: 44, height: 44, minHeight: 44, flexShrink: 0 }} type="checkbox" checked={state.enabled} disabled={!state.ready || busy} onChange={event => void run(() => state.setEnabled(event.target.checked))} /> 이 자녀의 목소리를 이 기기에 보관</label><p>10개가 차면 추가 보관을 멈춥니다. 탐험 엽서를 읽은 목소리는 곳마다 처음과 최근 두 개만 따로 보관합니다. 보관을 꺼도 기존 목소리는 남고, 아래 지우기는 엽서 목소리까지 모두 지웁니다.</p><PlayThenAndNow clips={state.clips} play={playClip} stop={stopClip} />{state.clips.map(clip => <LocalClip key={clip.id} clip={clip} play={playClip} stop={stopClip} />)}<button className="kids-button" disabled={!state.ready || busy} aria-label="이 자녀의 기기 목소리 모두 지우기" onClick={() => void run(async () => { stopClip(); await state.clear() })}><Trash2 size={24} /> 이 자녀의 기기 목소리 지우기</button>{device.failed && <AudioRecovery onRetry={device.retry} />}{(error || state.failed) && <p role="alert">이 기기의 보관 공간을 사용할 수 없어요. 소리 내어 말하기는 계속할 수 있습니다.</p>}</section>
+  return <section className="kids-guardian-local-voice" aria-label="이 기기의 목소리 보관"><h3><Mic size={24} /> 이 기기의 목소리</h3><p>선택하면 이 자녀의 목소리를 이 브라우저에 최대 10개 보관합니다. 서버로 보내지 않습니다. 브라우저 데이터를 지우면 사라지며 다른 기기와 공유되지 않습니다.</p><label style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}><input style={{ width: 44, height: 44, minHeight: 44, flexShrink: 0 }} type="checkbox" checked={state.enabled} disabled={!state.ready || busy} onChange={event => void run(() => state.setEnabled(event.target.checked))} /> 이 자녀의 목소리를 이 기기에 보관</label><p>10개가 차면 추가 보관을 멈춥니다. 탐험 엽서를 읽은 목소리는 곳마다 처음과 최근 두 개만 따로 보관합니다. 보관을 꺼도 기존 목소리는 남고, 아래 지우기는 엽서 목소리까지 모두 지웁니다.</p><PlayThenAndNow clips={state.clips} play={playClip} stop={stopClip} />{state.clips.map(clip => <div key={clip.id} className="play-local-clip-row" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}><LocalClip clip={clip} play={playClip} stop={stopClip} />{clip.word && <span lang="en">{clip.word}</span>}<PlayHeardButton childId={state.childId} clip={clip} confirmations={confirmations} /></div>)}<button className="kids-button" disabled={!state.ready || busy} aria-label="이 자녀의 기기 목소리 모두 지우기" onClick={() => void run(async () => { stopClip(); await state.clear() })}><Trash2 size={24} /> 이 자녀의 기기 목소리 지우기</button>{device.failed && <AudioRecovery onRetry={device.retry} />}{(error || state.failed) && <p role="alert">이 기기의 보관 공간을 사용할 수 없어요. 소리 내어 말하기는 계속할 수 있습니다.</p>}</section>
 }
 
 /** 「그때 vs 지금」: 가장 오래된 목소리와 가장 최근 목소리를 나란히 — 아이가 자기 변화를 귀로 듣는다(기기 안에서만). */

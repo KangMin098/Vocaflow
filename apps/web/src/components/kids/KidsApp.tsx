@@ -262,7 +262,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
 
 
 
-export function KidsComplete({ course, onBookBegin, onBookPage }: { course: KidsCourse } & BookBindings) {
+export function KidsComplete({ course, onBookBegin, onBookPage, todayBook }: { course: KidsCourse; /** 오늘의 책 입구(코스 밖, 시간 문 면제) */ todayBook?: React.ReactNode } & BookBindings) {
   const { play, stop, retry, failed, playing, activeSrc, position } = useKidsAudio()
   const usage = useKidsUsage()
   const canFree = !usage.enabled || (!usage.failed && !!usage.budget?.mayStartFreeActivity)
@@ -282,6 +282,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage }: { course: Kids
     <div className="kids-complete-tools">
       <button className="kids-button kids-complete-choice" data-destination="hello" aria-label="핍 인사 듣기" onClick={() => void play(course.completeAudio)}><Ear size={40} /></button>
       {book && <button className="kids-button kids-complete-choice" data-destination="book" disabled={!canFree} aria-label="그림책 다시 읽기" onClick={() => { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><span className="kids-complete-book-cover" aria-hidden="true"><Image src={flatArt(book.pages[0].image)} alt="" width={160} height={100} /><BookOpen size={40} /></span></button>}
+      {todayBook}
       {praiseChild && <PlayPraiseButton childId={praiseChild} play={src => void play(src)} />}
       <a className="kids-button kids-complete-choice" data-destination="home" href={PLAY_APP_PATH} aria-label="섬으로 돌아가기"><Home size={40} /></a>
     </div>

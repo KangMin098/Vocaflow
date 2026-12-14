@@ -2,6 +2,8 @@
 // 책 꾸러미(설계서 3.1) — 책 한 권을 일곱 요소로 쓴다. 순수 검사·해시만(쓰기 없음).
 // 꾸러미 글(질문·미션·카드)은 자체 집필한다. 수업안 문장은 가져오지 않는다. 원문 책 글은 바꾸지 않는다.
 
+import type { BookMaterials, BookQuestion } from '@/lib/play-content/motto'
+
 export const BUNDLE_SCHEMA = 'vocaflow/play-book-bundle@1'
 export const TRY_KINDS = ['hidden_picture', 'order', 'repeat'] as const
 export type TryKind = (typeof TRY_KINDS)[number]
@@ -31,6 +33,49 @@ export interface PlayBookBundleElements {
   home_mission_ko: string
   /** 대화 카드 — 보호자 한국어 질문 + 아이가 답할 영어 한 문장 */
   talk_card: { question_ko: string; answer_en: string }
+  // ── 네 기능 재료(PLAY_MOTTO_DESIGN §6, 선택 — DB 변경 없이 elements jsonb 에 더한다) ──
+  narration?: BookMaterials['narration']
+  page_words?: BookMaterials['page_words']
+  /** 내용 질문 3개(그림 선택지). 기존 이해 질문 `questions`(삽화 번호)와 이름이 겹쳐 motto_questions 로 둔다. */
+  motto_questions?: BookQuestion[]
+  retell?: BookMaterials['retell']
+  patterns?: BookMaterials['patterns']
+  allowed_sentences?: BookMaterials['allowed_sentences']
+  guardian?: BookMaterials['guardian']
+  /** 섬(1~6) — 레벨 열이 없어 elements 안에 둔다(PROGRESS R5). */
+  level?: number
+}
+
+/** 꾸러미 → 공용 계약 BookMaterials(materialReadiness 입력). 이해 질문 칸은 motto_questions 를 쓴다. */
+export function bundleMaterials(e: Partial<PlayBookBundleElements>): BookMaterials {
+  return { narration: e.narration, page_words: e.page_words, questions: e.motto_questions, retell: e.retell, patterns: e.patterns, allowed_sentences: e.allowed_sentences, guardian: e.guardian, level: e.level }
+}
+
+/** 선택 재료 형식 검사 — 없으면 통과(재료가 일부만 있어도 발행 가능, §6). */
+export function checkBookMaterials(e: Partial<PlayBookBundleElements>, pageCount: number): string[] {
+  const issues: string[] = []
+  const str = (v: unknown, max = 500) => typeof v === 'string' && v.trim().length > 0 && v.length <= max
+  const page = (n: unknown) => Number.isInteger(n) && (n as number) >= 0 && (n as number) < pageCount
+  if (e.level !== undefined && !(Number.isInteger(e.level) && e.level >= 1 && e.level <= 6)) issues.push('섬(level): 1~6 정수')
+  if (e.narration !== undefined) {
+    if (!Array.isArray(e.narration) || e.narration.some(n => !page(n?.page) || !str(n?.audio))) issues.push('낭독 소리: 쪽 번호와 소리 주소')
+    else if (e.narration.some(n => /readalong|storyweaver/i.test(n.audio))) issues.push('낭독 소리: StoryWeaver Readalong 음성은 쓰지 않는다(자체 음성만)')
+  }
+  if (e.page_words !== undefined && (!Array.isArray(e.page_words) || e.page_words.some(p => !page(p?.page) || !str(p?.text, 2000) || !Array.isArray(p?.words) || !p.words.every(w => str(w, 40))))) issues.push('쪽별 글: 쪽 번호·글·낱말 목록')
+  if (e.motto_questions !== undefined) {
+    if (!Array.isArray(e.motto_questions) || e.motto_questions.length !== 3) issues.push('내용 질문: 3개')
+    else e.motto_questions.forEach((q, i) => {
+      const c = Array.isArray(q?.choices) ? q.choices : []
+      if (!str(q?.promptAudio)) issues.push(`내용 질문 ${i + 1}: 질문 소리 필요`)
+      if (c.length < 2 || c.length > 4 || !c.every(x => str(x?.image) && str(x?.imageAlt, 80))) issues.push(`내용 질문 ${i + 1}: 그림 선택지 2~4개(대체 글 포함)`)
+      else if (!c.some(x => x.image === q.answer)) issues.push(`내용 질문 ${i + 1}: 정답이 선택지에 없다`)
+    })
+  }
+  if (e.retell !== undefined && (!Array.isArray(e.retell) || e.retell.length !== 3 || e.retell.some(x => !str(x?.image) || !str(x?.imageAlt, 80) || !Array.isArray(x?.keywords) || x.keywords.length === 0))) issues.push('다시 말하기: 그림 3장과 장면별 핵심 낱말')
+  if (e.patterns !== undefined && (!Array.isArray(e.patterns) || e.patterns.length < 1 || e.patterns.length > 2 || e.patterns.some(p => !str(p?.frame, 120) || !p.frame.includes('___') || !Array.isArray(p?.slot) || p.slot.length === 0))) issues.push('문형: 1~2개, 빈칸(___)과 자리 낱말')
+  if (e.allowed_sentences !== undefined && (!Array.isArray(e.allowed_sentences) || e.allowed_sentences.length === 0 || !e.allowed_sentences.every(x => str(x, 120)))) issues.push('허용 문장: 1개 이상')
+  if (e.guardian !== undefined && (typeof e.guardian !== 'object' || e.guardian === null || (e.guardian.talkKo !== undefined && !str(e.guardian.talkKo, 120)) || (e.guardian.missionKo !== undefined && !str(e.guardian.missionKo, 120)))) issues.push('보호자 한 줄: 120자 이내')
+  return issues
 }
 
 export interface BundleContext {
@@ -99,6 +144,7 @@ export function checkBookBundle(e: PlayBookBundleElements, ctx: BundleContext): 
     const off = (e.talk_card.answer_en.toLowerCase().match(/[a-z']+/g) ?? []).map((w) => w.replace(/'s$/, '')).filter((w) => !ctx.allowed.has(w) && !ctx.allowed.has(w.replace(/s$/, '')))
     if (off.length) issues.push(`대화 카드: Play 범위 밖 낱말 ${[...new Set(off)].join(', ')}`)
   }
+  issues.push(...checkBookMaterials(e ?? {}, ctx.pageCount))
   return { passed: issues.length === 0, issues }
 }
 

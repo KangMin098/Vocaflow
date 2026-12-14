@@ -4,7 +4,8 @@ import { cookies } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { playRequest } from '@/lib/play-api/context'
 import { PLAY_APP_PATH } from '@/lib/brand'
-import { activityWords, expectedActivityResponse, type KidsAttempt, type KidsProfile } from '@/components/kids/contracts'
+import type { KidsAttempt, KidsCourse, KidsProfile } from '@/components/kids/contracts'
+import { buildReceiptResponse, seenMaterial, stairOfCourse, type PriorReceiptRow } from './_data/receipt-response'
 import { guardianClient, KIDS_PROFILE_COOKIE, ownedChild } from './_data/profiles'
 import { loadKidsCourse } from './_data/load-course'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -80,12 +81,8 @@ export async function saveKidsProgress(childId: string, courseId: string, revisi
   if (playBundlesEnabled()) {
     const activity=course.activities[activityIndex-1]
     if (!attempt || attempt.activityId!==activity.id || attempt.kind!==activity.kind || typeof attempt.assisted!=='boolean') throw new Error(CURRICULUM_ERROR)
-    const expected=expectedActivityResponse(activity)
-    if (expected && (!Array.isArray(attempt.firstResponse)||attempt.firstResponse.some(value=>typeof value!=='string'))) throw new Error(CURRICULUM_ERROR)
-    const allowed=new Set(activity.kind==='initial'||activity.kind==='final'||activity.kind==='case-match'?activity.choices.map(choice=>choice.letter):activity.kind==='sound-compare'?['same','different']:activity.kind==='listen-color'?activity.palette.map(choice=>choice.id):activityWords(activity).map(word=>word.word))
-    if(attempt.firstResponse&&(attempt.firstResponse.length>7||attempt.firstResponse.some(value=>!allowed.has(value)))) throw new Error(CURRICULUM_ERROR)
-    const exposure=['trace','repeat','book','picture-card','picture-match','word-bingo','chant'].includes(activity.kind)
-    activityReceipt={activityId:activity.id,kind:activity.kind,firstResponse:attempt.firstResponse??null,assisted:attempt.assisted,correct:exposure||!expected?null:expected.length===attempt.firstResponse!.length&&expected.every((value,index)=>value===attempt.firstResponse![index])}
+    const seen=await priorMaterial(context.db,guardianId,childId,context.catalog?.courses??[],context.catalog?.history?.flatMap(bundle=>bundle.courses)??[])
+    try { activityReceipt=buildReceiptResponse(activity,attempt,{seen,stair:stairOfCourse(course,context.catalog?.islands)}) } catch { throw new Error(CURRICULUM_ERROR) }
   }
   // Bounded learner writer: normal cookie auth + owned child + canonical current course above.
   const service = createAdminClient() as unknown as SupabaseClient
@@ -101,6 +98,17 @@ export async function saveKidsProgress(childId: string, courseId: string, revisi
     revalidatePath('/kids', 'page')
     revalidatePath(PLAY_APP_PATH, 'page')
   }
+}
+
+/** 그 아이의 이전 활동 영수증 재료(unseen 판정용). 못 읽으면 null — unseen 을 거짓으로 둔다. */
+async function priorMaterial(db: unknown, guardianId: string, childId: string, courses: readonly KidsCourse[], history: readonly KidsCourse[]): Promise<Set<string> | null> {
+  try {
+    const client = db as SupabaseClient | undefined
+    if (!client) return null
+    const result = await client.from('play_activity_receipts').select('course_id,revision,activity_id').eq('child_id', childId).eq('guardian_id', guardianId).range(0, 9999)
+    if (result.error || !Array.isArray(result.data)) return null
+    return seenMaterial(result.data as PriorReceiptRow[], [...courses, ...history])
+  } catch { return null }
 }
 
 export async function submitKidsUnitQuiz(childId: string, unitId: string, revision: string, attemptNo: number, answers: QuizAnswer[]): Promise<KidsCurriculumState> {

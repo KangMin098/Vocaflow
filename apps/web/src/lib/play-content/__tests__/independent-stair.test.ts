@@ -1,0 +1,33 @@
+// apps/web/src/lib/play-content/__tests__/independent-stair.test.ts
+import { describe, expect, it } from 'vitest'
+import { independentStair, type GrowthReceipt } from '../growth'
+
+const at = new Date('2026-12-10T01:00:00Z')
+const r = (kind: string, stair: number, correct: boolean | null, over: Partial<GrowthReceipt> = {}): GrowthReceipt => ({ kind, correct, assisted: false, at, stair, independent: true, unseen: true, ...over })
+const many = (n: number, f: (i: number) => GrowthReceipt) => Array.from({ length: n }, (_, i) => f(i))
+
+describe('independentStair', () => {
+  it('is unmeasured with no independent evidence; speak/write start at 준비', () => {
+    const s = independentStair([r('listen', 1, true, { unseen: false }), r('listen', 1, true, { independent: false })])
+    expect(s.listen).toMatchObject({ stair: 1, ready: false, measured: false, independentCount: 0, nextNeed: { count: 10, rate: null } })
+    expect(s.speak).toMatchObject({ stair: 1, ready: true, nextNeed: null })
+    expect(s.write).toMatchObject({ stair: 1, ready: true })
+  })
+  it('listen climbs only with ≥10 tasks at ≥70% first-response correct', () => {
+    expect(independentStair(many(10, i => r('listen', 1, i < 7))).listen).toMatchObject({ stair: 2, measured: true, independentCount: 10 })
+    expect(independentStair(many(10, i => r('listen', 1, i < 6))).listen).toMatchObject({ stair: 1, nextNeed: { count: 0, rate: 60 } })
+    expect(independentStair(many(9, () => r('listen-story', 1, true))).listen).toMatchObject({ stair: 1, nextNeed: { count: 1, rate: 100 } })
+  })
+  it('does not skip a stair and ignores receipts without stair', () => {
+    const s = independentStair([...many(10, () => r('read-alone', 2, true)), r('read-pick', 0, true)])
+    expect(s.read.stair).toBe(1)
+    expect(s.read.independentCount).toBe(10)
+  })
+  it('ready stairs pass once a higher island is reached; speak needs confirmations', () => {
+    const says = many(10, i => r('say-picture', 2, null, { activityId: `say-${i}` }))
+    expect(independentStair(says).speak).toMatchObject({ stair: 2, ready: false, measured: false, nextNeed: { count: 10 } })
+    expect(independentStair(says, says.map(x => x.activityId!)).speak).toMatchObject({ stair: 3, independentCount: 10 })
+    const writes = many(10, () => r('write-picture', 3, true))
+    expect(independentStair(writes).write).toMatchObject({ stair: 4, ready: false, independentCount: 10 })
+  })
+})

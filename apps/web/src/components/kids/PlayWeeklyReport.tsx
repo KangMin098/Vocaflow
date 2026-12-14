@@ -6,7 +6,22 @@ import type { KidsGuardianReport } from '@/app/kids/_data/rewards'
 import type { PlayReviewWeekItem } from '@/app/kids/_data/word-memory-server'
 import { track } from '@/lib/analytics/client'
 import { learnedCount, nextSkillToGrow, SKILLS, skillStage, type GrowthWeek, STAGE_NAMES, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { MOTTO_SKILLS, type MottoSkill } from '@/lib/play-content/motto'
 import './play-weekly-report.css'
+
+/** §7.4 첫 줄 네 칸 — 비교·등급 없이 수만. 근거 출처가 없으면 「아직 재지 않아요」. */
+export const MOTTO_CELL_LABELS: Record<MottoSkill, { label: string; unit: string }> = {
+  listen: { label: '처음 듣고 이해한 것', unit: '개' },
+  read: { label: '혼자 읽은 책', unit: '권' },
+  speak: { label: '스스로 말한 문장', unit: '개' },
+  write: { label: '스스로 쓴 문장', unit: '개' },
+}
+export function mottoCells(period: KidsGuardianReport['lastWeek']) {
+  return MOTTO_SKILLS.map(skill => {
+    const count = period.motto?.[skill] ?? null
+    return { skill, label: MOTTO_CELL_LABELS[skill].label, value: count === null ? '아직 재지 않아요' : `${count}${MOTTO_CELL_LABELS[skill].unit}`, measured: count !== null }
+  })
+}
 
 /** 지난주 리포트 한 장: 영수증에서 계산한 수치만 쓰고, 기록이 없는 항목은 「기록 없음」으로 둔다(추정하지 않음). */
 export function weeklyReportRows(report: KidsGuardianReport, reviews: readonly PlayReviewWeekItem[]) {
@@ -14,6 +29,7 @@ export function weeklyReportRows(report: KidsGuardianReport, reviews: readonly P
   const minutes = Math.round(week.activeSeconds / 60)
   return {
     period: `${week.from} – ${week.to}`,
+    motto: mottoCells(week),
     stats: [
       { label: '학습 시간', value: week.activeSeconds > 0 ? `${minutes}분` : '기록 없음' },
       { label: '끝낸 코스', value: `${week.completedCourses}개` },
@@ -58,6 +74,7 @@ export function PlayWeeklyReport({ name, report, reviews = [], growth }: { name:
   return <section ref={section} className="play-weekly-report" aria-label="지난주 리포트">
     <header><h3>{name}의 지난주 리포트</h3><p>{rows.period} · 한국 시간</p>
       <button type="button" className="play-weekly-print" onClick={print}><Printer aria-hidden size={22} /><span>인쇄 · PDF 저장</span></button></header>
+    <dl className="play-weekly-stats play-weekly-motto" aria-label="스스로 한 것">{rows.motto.map(cell => <div key={cell.skill} data-measured={cell.measured}><dt>{cell.label}</dt><dd>{cell.value}</dd></div>)}</dl>
     <dl className="play-weekly-stats">{rows.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>
     <h4>첫 퀴즈에서 스스로 고른 낱말 {rows.independent.length}개</h4>
     {rows.independent.length ? <p lang="en">{rows.independent.join(' · ')}</p> : <p>지난주 기록이 없어요.</p>}

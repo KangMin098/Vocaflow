@@ -598,6 +598,20 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
         const view = SKILL_VIEW[skill]
         const growthOf = growth.skills[skill]
         const stage = skillStage(skill, growth)
+        const motto = growth.stairs?.[skill]
+        if (motto) {
+          const stairText = motto.ready ? '준비' : `${motto.stair}계단`
+          const need = motto.nextNeed
+          const needText = !need ? null : need.count > 0 ? `다음 계단까지 ${need.count}개` : '다음 계단까지 한 번에 맞히기 70%'
+          return <li key={skill} className="play-growth-branch" data-skill={skill} data-grew={growthOf.today > 0 || undefined} data-stair={motto.ready ? 'ready' : motto.stair} data-measured={motto.measured || undefined}
+            aria-label={`${view.label} ${stairText}: 스스로 ${motto.measured ? `${motto.independentCount}번` : '아직 재지 않음'}, 연습 ${growthOf.total}번${needText ? `, ${needText}` : ''}`}>
+            {view.icon}<span className="play-growth-label">{view.label}</span>
+            <b className="play-growth-self" aria-hidden>{motto.measured ? motto.independentCount : '–'}</b>
+            <span className="play-growth-stage" aria-hidden>스스로{!motto.measured && !motto.ready ? ' · 아직 재지 않음' : ''} · {stairText}{needText && <span className="play-growth-next"><span className="play-growth-dot"> · </span>{needText}</span>}</span>
+            <small className="play-growth-practice break-keep" aria-hidden>연습 {growthOf.total}</small>
+            {growthOf.today > 0 && <span className="play-growth-today" aria-hidden>오늘 +{growthOf.today}</span>}
+          </li>
+        }
         return <li key={skill} className="play-growth-branch" data-skill={skill} data-grew={growthOf.today > 0 || undefined}
           data-stage={stage.stage} aria-label={`${view.label} ${stage.stage}단계 ${stage.name}: 모두 ${growthOf.total}번${growthOf.today > 0 ? `, 오늘 ${growthOf.today}번 ${view.verb}` : ''}${stage.gated ? ', 다음 단계는 한 번에 듣고 맞히기 70% 넘으면' : ''}`}>
           {view.icon}<span className="play-growth-label">{view.label}</span><b>{growthOf.total}</b><span className="play-growth-stage" aria-hidden>{stage.stage}단계 · {stage.name}{stage.next !== null && !stage.gated && <span className="play-growth-next"><span className="play-growth-dot"> · </span>다음까지 {stage.next - growthOf.total}</span>}</span>

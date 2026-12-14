@@ -10,6 +10,7 @@ import { TraceActivity } from './TraceActivity'
 import { RepeatActivity } from './RepeatActivity'
 import { BookActivity } from './BookActivity'
 import { ExpandedActivity } from './ExpandedActivity'
+import { MottoActivityView, isMottoActivity } from './MottoActivity'
 import { LetterTilesActivity, MissingLetterActivity } from './LetterFrames'
 import { OddOneOutActivity, SightPopActivity, WordSortActivity, ReadMatchActivity, SentenceBuildActivity, WordChangeActivity, ReadPickActivity, RhymeMatchActivity, SceneOrderActivity, SentenceBlankActivity, SentencePictureActivity, SpellPickActivity } from './PickFrames'
 
@@ -35,7 +36,8 @@ function rhymeMatch(props: KidsActivityProps) { return props.activity.kind === '
 function readPick(props: KidsActivityProps) { return props.activity.kind === 'read-pick' ? <ReadPickActivity {...props} activity={props.activity} /> : null }
 function sceneOrder(props: KidsActivityProps) { return props.activity.kind === 'scene-order' ? <SceneOrderActivity {...props} activity={props.activity} /> : null }
 function sentenceBlank(props: KidsActivityProps) { return props.activity.kind === 'sentence-blank' ? <SentenceBlankActivity {...props} activity={props.activity} /> : null }
-function expanded(props: KidsActivityProps) { const activity = props.activity; return activity.kind !== 'listen' && activity.kind !== 'initial' && activity.kind !== 'final' && activity.kind !== 'case-match' && activity.kind !== 'trace' && activity.kind !== 'repeat' && activity.kind !== 'book' && activity.kind !== 'missing-letter' && activity.kind !== 'letter-tiles' && activity.kind !== 'spell-pick' && activity.kind !== 'sentence-picture' && activity.kind !== 'rhyme-match' && activity.kind !== 'read-pick' && activity.kind !== 'scene-order' && activity.kind !== 'sentence-blank' && activity.kind !== 'odd-one-out' && activity.kind !== 'word-change' && activity.kind !== 'sentence-build' && activity.kind !== 'read-match' && activity.kind !== 'word-sort' && activity.kind !== 'sight-pop' ? <ExpandedActivity {...props} activity={activity} /> : null }
+function motto(props: KidsActivityProps) { return isMottoActivity(props.activity) ? <MottoActivityView {...props} activity={props.activity} /> : null }
+function expanded(props: KidsActivityProps) { const activity = props.activity; return !isMottoActivity(activity) && activity.kind !== 'listen' && activity.kind !== 'initial' && activity.kind !== 'final' && activity.kind !== 'case-match' && activity.kind !== 'trace' && activity.kind !== 'repeat' && activity.kind !== 'book' && activity.kind !== 'missing-letter' && activity.kind !== 'letter-tiles' && activity.kind !== 'spell-pick' && activity.kind !== 'sentence-picture' && activity.kind !== 'rhyme-match' && activity.kind !== 'read-pick' && activity.kind !== 'scene-order' && activity.kind !== 'sentence-blank' && activity.kind !== 'odd-one-out' && activity.kind !== 'word-change' && activity.kind !== 'sentence-build' && activity.kind !== 'read-match' && activity.kind !== 'word-sort' && activity.kind !== 'sight-pop' ? <ExpandedActivity {...props} activity={activity} /> : null }
 
 /** Published kinds share their view, preview and trail picture. */
 export const ACTIVITY_REGISTRY: Record<KidsActivity['kind'], Entry> = {
@@ -70,4 +72,10 @@ export const ACTIVITY_REGISTRY: Record<KidsActivity['kind'], Entry> = {
   'read-pick': { name: '읽고 고르기', Icon: BookType, evidence: 'response', View: readPick },
   'scene-order': { name: '장면 순서 놓기', Icon: GalleryHorizontal, evidence: 'response', View: sceneOrder },
   'sentence-blank': { name: '빈칸 낱말', Icon: TextCursorInput, evidence: 'response', View: sentenceBlank },
+  'listen-story': { name: '새 이야기 듣기', Icon: Ear, evidence: 'response', View: motto },
+  'read-alone': { name: '혼자 읽기', Icon: BookOpen, evidence: 'response', View: motto },
+  'say-picture': { name: '그림 보고 말하기', Icon: Mic, evidence: 'response', View: motto },
+  'say-frame': { name: '문장 틀 말하기', Icon: Mic, evidence: 'response', View: motto },
+  'write-picture': { name: '그림 보고 쓰기', Icon: Puzzle, evidence: 'response', View: motto },
+  'write-frame': { name: '문장 틀 쓰기', Icon: Blocks, evidence: 'response', View: motto },
 }

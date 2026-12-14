@@ -11,7 +11,7 @@ import { haptic } from '@/lib/play-device/haptics'
 
 type State = 'off' | 'idle' | 'listening' | 'heard' | 'again'
 
-export function SpeakCheck({ word, replay, disabled }: { word: string; replay: () => void; disabled?: boolean }) {
+export function SpeakCheck({ word, replay, disabled, onHeard }: { word: string; replay: () => void; disabled?: boolean; onHeard?: (heard: boolean) => void }) {
   const [state, setState] = useState<State>('off')
   const alive = useRef(true)
   useEffect(() => {
@@ -29,8 +29,8 @@ export function SpeakCheck({ word, replay, disabled }: { word: string; replay: (
     try {
       const heard = await driver.listen('en-US')
       if (!alive.current) return
-      if (heardTarget(word, heard)) { setState('heard'); sfx('correct'); haptic('correct') }
-      else { setState('again'); sfx('again'); replay() }
+      if (heardTarget(word, heard)) { setState('heard'); sfx('correct'); haptic('correct'); onHeard?.(true) }
+      else { setState('again'); sfx('again'); onHeard?.(false); replay() }
     } catch (error) {
       if (!alive.current) return
       // 마이크 거절·인식기 오류: 녹음해서 다시 듣기만 남긴다.

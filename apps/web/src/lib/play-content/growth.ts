@@ -6,6 +6,8 @@
 // - 비교는 아이 자신과만(다른 아이·미국 기준표와 비교하지 않는다).
 // - 낱말 사다리 기준은 2022 개정 초등 영어 교육과정 권장 어휘(3–4학년 300 · 초등 누계 600).
 
+import { countsAsIndependent, isReadyStair, STAIR_RULE, STAIRS, type Stair } from './motto'
+
 export type Skill = 'listen' | 'speak' | 'read' | 'write'
 export const SKILLS: readonly Skill[] = ['listen', 'speak', 'read', 'write']
 
@@ -20,7 +22,7 @@ export const SKILL_OF: Readonly<Record<string, Skill>> = {
 /** 낱말 사다리: 교육과정 권장 어휘 기준의 이정표. 600 = 초등 누계 권장 어휘. */
 export const WORD_MILESTONES = [10, 30, 60, 100, 150, 200, 300, 450, 600] as const
 
-export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date }
+export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date; activityId?: string; independent?: boolean; unseen?: boolean; stair?: number }
 /** everKnown 이 없으면(기기 계산 등) 지금 기억 기준만 본다. */
 export interface GrowthMemory { retrievability: number; reviews: number; everKnown?: boolean }
 
@@ -51,6 +53,8 @@ export interface PlayGrowth {
   learnedWords?: string[]
   /** 코스·판을 못 읽어 증거에 넣지 못한 영수증이 있었다(missing = 그 수). 이때 낱말 수는 실제보다 작을 수 있다. 없으면 필드가 없다. */
   degraded?: { missing: number }
+  /** 네 모습 계단(PLAY_MOTTO §4·§7.2) — 「스스로」 근거로만 오른다. 서버 기록에서 왔을 때만 있다. */
+  stairs?: Record<Skill, SkillStair>
 }
 export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null }
 
@@ -346,4 +350,85 @@ export function weekSkillGains(growth: PlayGrowth): SkillGain[] | null {
   const now = weeks[weeks.length - 1], last = weeks[weeks.length - 2]
   if (SKILLS.every(skill => last.skills[skill] === 0)) return null
   return SKILLS.map(skill => ({ skill, n: now.skills[skill] - last.skills[skill] })).filter(gain => gain.n > 0)
+}
+
+// ── 네 모습 계단(PLAY_MOTTO_DESIGN §4 · §7.1 · §7.2) ──────────────────────────────
+// 기존 다섯 단계(STAGE_AT·skillStage)는 그대로 두고, 「스스로」(independent && unseen) 근거로만 오르는 여섯 계단을 따로 센다.
+
+/** 계단용 틀 → 기능: 기존 SKILL_OF 에 새 틀을 더한다(연습량 SKILL_OF 는 바꾸지 않는다). */
+export const MOTTO_SKILL_OF: Readonly<Record<string, Skill>> = {
+  ...SKILL_OF,
+  'listen-story': 'listen', 'read-alone': 'read', 'say-picture': 'speak', 'say-frame': 'speak', 'write-picture': 'write', 'write-frame': 'write',
+}
+const mottoSkillOf = (kind: string): Skill | undefined => MOTTO_SKILL_OF[kind] ?? (kind.startsWith('say-') ? 'speak' : kind.startsWith('write-') ? 'write' : undefined)
+
+/** 보호자가 「들었어요」로 확인한 말하기 산출 — 다른 갈래가 채운다. 없으면 확인 없음. */
+export type OutputConfirmations = readonly string[]
+
+export interface SkillStair {
+  /** 지금 계단(1~6). */
+  stair: Stair
+  /** 「준비」 계단(말하기 1, 쓰기 1~2) — 스스로 근거를 쌓지 않는다. */
+  ready: boolean
+  /** 스스로 근거가 하나라도 있으면 참 — 거짓이면 「아직 재지 않음」. */
+  measured: boolean
+  /** 스스로 한 수(듣기·읽기 = 스스로 첫 응답 수, 말하기 = 확인된 말, 쓰기 = 맞게 쓴 것). */
+  independentCount: number
+  /** 다음 계단까지: 남은 과제 수와 지금 계단 첫 응답 정답률(듣기·읽기, %). 준비 계단·맨 위는 null. */
+  nextNeed: { count: number; rate: number | null } | null
+}
+
+/**
+ * 기능마다 지금 계단. 계단 s 는 그 계단에 기록된 스스로 근거가 STAIR_RULE 을 넘으면 지나간다.
+ * 준비 계단은 그보다 위 계단(섬) 기록이 있으면 지나간다. 낮은 계단을 건너뛰지 않는다.
+ */
+export function independentStair(receipts: readonly GrowthReceipt[], confirmed?: OutputConfirmations): Record<Skill, SkillStair> {
+  const confirmedSet = new Set(confirmed ?? [])
+  const perStair = Object.fromEntries(SKILLS.map(skill => [skill, new Map<number, { tasks: number; right: number }>()])) as Record<Skill, Map<number, { tasks: number; right: number }>>
+  const reached = Object.fromEntries(SKILLS.map(skill => [skill, 0])) as Record<Skill, number>
+  const counts = Object.fromEntries(SKILLS.map(skill => [skill, 0])) as Record<Skill, number>
+  for (const receipt of receipts) {
+    const skill = mottoSkillOf(receipt.kind)
+    const stair = receipt.stair
+    if (!skill || !Number.isInteger(stair) || stair! < 1 || stair! > 6) continue
+    reached[skill] = Math.max(reached[skill], stair!)
+    if (!countsAsIndependent({ independent: receipt.independent, unseen: receipt.unseen })) continue
+    const output = skill === 'speak' || skill === 'write'
+    let tally: { tasks: number; right: number }
+    if (output) {
+      const ok = skill === 'speak' ? !!receipt.activityId && confirmedSet.has(receipt.activityId) : receipt.correct === true || (!!receipt.activityId && confirmedSet.has(receipt.activityId))
+      if (!ok) continue
+      tally = perStair[skill].get(stair!) ?? { tasks: 0, right: 0 }
+      tally.tasks++; tally.right++
+    } else {
+      if (receipt.correct === null) continue
+      tally = perStair[skill].get(stair!) ?? { tasks: 0, right: 0 }
+      tally.tasks++; if (receipt.correct) tally.right++
+    }
+    perStair[skill].set(stair!, tally)
+    counts[skill]++
+  }
+  const result = {} as Record<Skill, SkillStair>
+  for (const skill of SKILLS) {
+    const output = skill === 'speak' || skill === 'write'
+    let stair: Stair = 1
+    let nextNeed: SkillStair['nextNeed'] = null
+    for (const s of STAIRS) {
+      stair = s
+      if (isReadyStair(skill, s)) {
+        if (reached[skill] > s) continue
+        nextNeed = null
+        break
+      }
+      const tally = perStair[skill].get(s) ?? { tasks: 0, right: 0 }
+      const passed = output ? tally.right >= STAIR_RULE.minConfirmed : tally.tasks >= STAIR_RULE.minTasks && tally.right / tally.tasks >= STAIR_RULE.minRate
+      if (passed && s < 6) continue
+      nextNeed = passed ? null : output
+        ? { count: STAIR_RULE.minConfirmed - tally.right, rate: null }
+        : { count: Math.max(0, STAIR_RULE.minTasks - tally.tasks), rate: tally.tasks ? Math.round((tally.right / tally.tasks) * 100) : null }
+      break
+    }
+    result[skill] = { stair, ready: isReadyStair(skill, stair), measured: counts[skill] > 0, independentCount: counts[skill], nextNeed }
+  }
+  return result
 }

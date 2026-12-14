@@ -3,13 +3,14 @@ import 'server-only'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve, sep } from 'node:path'
-import { activityWords, courseAssets, expectedActivityResponse, isKidsAsset, type KidsActivity, type KidsAttempt } from '@/components/kids/contracts'
+import { courseAssets, isKidsAsset, type KidsActivity, type KidsAttempt } from '@/components/kids/contracts'
 import { saveKidsProgress } from '../actions'
 import { kidsCurriculumContext } from './curriculum-server'
 import { kstDate } from './curriculum'
 import { playBundlesEnabled } from './bundle-server'
 import { loadKidsCourse } from './load-course'
 import { UUID } from './profiles'
+import { buildReceiptResponse, equalReceipt } from './receipt-response'
 import { kidsRewardsContext, kidsRewardsEnabled } from './rewards-server'
 import type { PlayOfflinePreparation, PlayOfflineSyncInput, PlayOfflineSyncResult } from './offline-types'
 
@@ -17,24 +18,9 @@ export class PlayOfflineError extends Error {
   constructor(public status: number) { super('Offline records unavailable') }
 }
 
-/** Identical evidence rules to saveKidsProgress; caller grades are never read. */
+/** Identical evidence rules to saveKidsProgress (shared buildReceiptResponse); caller grades are never read. */
 export function offlineReceipt(activity: KidsActivity, attempt: KidsAttempt): Record<string, unknown> {
-  if (!attempt || attempt.activityId !== activity.id || attempt.kind !== activity.kind || typeof attempt.assisted !== 'boolean') throw new PlayOfflineError(400)
-  const expected = expectedActivityResponse(activity)
-  if (expected && !Array.isArray(attempt.firstResponse)) throw new PlayOfflineError(400)
-  const allowed = new Set(activity.kind === 'initial' || activity.kind === 'final' || activity.kind === 'case-match' ? activity.choices.map(choice => choice.letter) : activity.kind === 'sound-compare' ? ['same', 'different'] : activity.kind === 'listen-color' ? activity.palette.map(choice => choice.id) : activityWords(activity).map(word => word.word))
-  if (attempt.firstResponse !== undefined && (!Array.isArray(attempt.firstResponse) || attempt.firstResponse.length > 7 || attempt.firstResponse.some(value => typeof value !== 'string' || !allowed.has(value)))) throw new PlayOfflineError(400)
-  const exposure = ['trace', 'repeat', 'book', 'picture-card', 'picture-match', 'word-bingo', 'chant'].includes(activity.kind)
-  return { activityId: activity.id, kind: activity.kind, firstResponse: attempt.firstResponse ?? null, assisted: attempt.assisted, correct: exposure || !expected ? null : expected.length === attempt.firstResponse!.length && expected.every((value, index) => value === attempt.firstResponse![index]) }
-}
-
-function equalReceipt(actual: unknown, expected: Record<string, unknown>): boolean {
-  if (!actual || typeof actual !== 'object' || Array.isArray(actual)) return false
-  const row = actual as Record<string, unknown>
-  if (Object.keys(row).sort().join(',') !== 'activityId,assisted,correct,firstResponse,kind') return false
-  if (row.activityId !== expected.activityId || row.kind !== expected.kind || row.assisted !== expected.assisted || row.correct !== expected.correct) return false
-  const first = row.firstResponse, wanted = expected.firstResponse
-  return first === null ? wanted === null : Array.isArray(first) && Array.isArray(wanted) && first.length === wanted.length && first.every((value, index) => value === wanted[index])
+  try { return buildReceiptResponse(activity, attempt) } catch { throw new PlayOfflineError(400) }
 }
 
 export async function preparePlayOffline(childId: string, now = new Date()): Promise<PlayOfflinePreparation> {

@@ -10,7 +10,19 @@ type ActivityKinds<K extends string, P> = { [Key in K]: ActivityBase & { kind: K
 export type KidsLetter = { letter: string; audio?: string }
 /** 책 쪽 장면 하나(그림 + 그 쪽 낭독). */
 export type KidsScene = { image: string; imageAlt: string; audio: string }
+/** 그림 선택지 하나(장면 그림 + 대체 글). */
+export type KidsPicture = { image: string; imageAlt: string }
+/** 네 모습 새 틀(PLAY_MOTTO_DESIGN §5.3·§5.4) — 모범 없이 하는 「스스로」 과제. */
+export type MottoActivity =
+  | (ActivityBase & { kind: 'listen-story'; audio: string; withPictures: boolean; scenes: KidsPicture[]; promptAudio: string; choices: KidsPicture[]; answer: string })
+  | (ActivityBase & { kind: 'read-alone'; pages: { image: string; imageAlt: string; text: string; audio: string }[]; promptAudio: string; choices: KidsPicture[]; answer: string })
+  | (ActivityBase & { kind: 'say-picture'; target: KidsWord })
+  | (ActivityBase & { kind: 'say-frame'; frame: string; choices: KidsWord[]; retell?: { image: string; imageAlt: string; keywords: string[] }[] })
+  | (ActivityBase & { kind: 'write-picture'; target: KidsWord; tiles: KidsLetter[] })
+  | (ActivityBase & { kind: 'write-frame'; frame: string; pieces: string[]; shown: number[]; allowed: string[]; picture?: KidsPicture })
+export const MOTTO_KINDS = ['listen-story', 'read-alone', 'say-picture', 'say-frame', 'write-picture', 'write-frame'] as const
 export type KidsActivity =
+  | MottoActivity
   | (ActivityBase & { kind: 'listen'; target: KidsWord; choices: KidsWord[] })
   | (ActivityBase & { kind: 'trace'; letter: string; letterAudio: string })
   | ActivityKinds<'initial' | 'final', { target: KidsWord; choices: { letter: string; audio: string }[]; answer: string }>
@@ -56,7 +68,9 @@ export interface KidsUnitQuiz { id: string; unitId: string; revision: string; qu
 export interface KidsProfile { id: string; name: string; avatar: 'seed' | 'shell' | 'leaf' }
 export interface KidsBookPosition { readId: string; pageIndex: number }
 export type KidsAvailability = { course: KidsCourse | null; reason: 'ready' | 'content_pending' | 'source_unavailable' }
-export type KidsAttempt = { activityId: string; kind: KidsActivity['kind']; firstCorrect: boolean | null; assisted: boolean; firstResponse?: string[] }
+export type KidsAttempt = { activityId: string; kind: KidsActivity['kind']; firstCorrect: boolean | null; assisted: boolean; firstResponse?: string[]; independent?: boolean }
+/** 모범을 먼저 주는 틀 — 서버가 independent 를 거짓으로 강제한다(PLAY_MOTTO §1.1). */
+export const MODEL_FIRST_KINDS: ReadonlySet<KidsActivity['kind']> = new Set(['repeat', 'trace', 'chant', 'picture-card', 'picture-match', 'word-bingo', 'book'])
 
 export function activityWords(activity: KidsActivity): KidsWord[] {
   if (activity.kind === 'listen' || activity.kind === 'listen-find' || activity.kind === 'listen-move' || activity.kind === 'word-find') return [activity.target, ...activity.choices]
@@ -73,6 +87,8 @@ export function activityWords(activity: KidsActivity): KidsWord[] {
   if (activity.kind === 'sentence-picture' || activity.kind === 'scene-order') return []
   if (activity.kind === 'case-match') return []
   if (activity.kind === 'book') return activity.pages.flatMap(page => page.words)
+  if (activity.kind === 'say-picture' || activity.kind === 'write-picture') return [activity.target]
+  if (activity.kind === 'say-frame') return activity.choices
   return []
 }
 
@@ -164,8 +180,34 @@ export function validSentenceBlank(activity: Extract<KidsActivity, { kind: 'sent
   return isKidsAsset(activity.audio) && activity.text.length <= 600 && Number.isInteger(activity.blank) && tokens[activity.blank] === activity.target.word && activity.choices.length >= 2 && activity.choices.length <= 3 && uniqueWords(activity.choices) && activity.choices.some(word => word.word === activity.target.word)
 }
 
+const pictures = (items: readonly KidsPicture[]) => items.map(item => item.image)
+const validPictures = (items: readonly KidsPicture[], min: number, max: number) => items.length >= min && items.length <= max && new Set(items.map(item => item.image)).size === items.length && items.every(item => isKidsAsset(item.image) && item.imageAlt.trim().length > 0)
+/** 처음 듣는 이야기: 낭독 하나, 그림 없는 모드면 장면 0장, 질문 하나에 그림 보기 2~4장. */
+export function validListenStory(activity: Extract<KidsActivity, { kind: 'listen-story' }>): boolean {
+  return isKidsAsset(activity.audio) && isKidsAsset(activity.promptAudio) && (activity.withPictures ? validPictures(activity.scenes, 1, 6) : activity.scenes.length === 0) && validPictures(activity.choices, 2, 4) && activity.choices.some(item => item.image === activity.answer)
+}
+/** 혼자 읽기: 쪽 1~12, 쪽마다 글·그림·(읽어 주기로 바꿀 때만 쓰는) 소리, 질문 그림 2~4장. */
+export function validReadAlone(activity: Extract<KidsActivity, { kind: 'read-alone' }>): boolean {
+  return activity.pages.length >= 1 && activity.pages.length <= 12 && activity.pages.every(page => isKidsAsset(page.image) && isKidsAsset(page.audio) && page.text.trim().length > 0 && page.text.length <= 600) && isKidsAsset(activity.promptAudio) && validPictures(activity.choices, 2, 4) && activity.choices.some(item => item.image === activity.answer)
+}
+/** 문장 틀 말하기: 틀에 빈칸 ___ 하나, 고를 낱말 2~4개. 다시 말하기 모드면 그림 3장·장면별 핵심 낱말. */
+export function validSayFrame(activity: Extract<KidsActivity, { kind: 'say-frame' }>): boolean {
+  const frame = activity.frame.split('___').length === 2 && activity.frame.length <= 80
+  if (activity.retell) return activity.retell.length === 3 && activity.retell.every(scene => isKidsAsset(scene.image) && scene.imageAlt.trim().length > 0 && scene.keywords.length > 0 && scene.keywords.every(word => /^[a-z']+$/.test(word)))
+  return frame && activity.choices.length >= 2 && activity.choices.length <= 4 && uniqueWords(activity.choices)
+}
+/** 그림 보고 쓰기: 글자 타일과 같은 규칙(글자는 화면에 미리 보이지 않는다). */
+export function validWritePicture(activity: Extract<KidsActivity, { kind: 'write-picture' }>): boolean {
+  return validLetterFrame({ ...activity, kind: 'letter-tiles' })
+}
+/** 문장 틀 쓰기: 조각 3~8개, 보이는 순서는 처음부터 맞지 않고, 허용 문장 1~12개 모두 조각으로 만들 수 있다. */
+export function validWriteFrame(activity: Extract<KidsActivity, { kind: 'write-frame' }>): boolean {
+  const bag = [...activity.pieces].sort().join(' ')
+  return activity.pieces.length >= 3 && activity.pieces.length <= 8 && activity.pieces.every(piece => piece.trim().length > 0 && !/\s/.test(piece)) && isPermutation(activity.shown, activity.pieces.length) && activity.allowed.length >= 1 && activity.allowed.length <= 12 && new Set(activity.allowed).size === activity.allowed.length && activity.allowed.every(sentence => sentence.split(' ').sort().join(' ') === bag) && (!activity.picture || validPictures([activity.picture], 1, 1))
+}
+
 export function courseAssets(course: KidsCourse): string[] {
-  return [...new Set([course.welcomeAudio, course.completeAudio, ...course.activities.flatMap(activity => [activity.instructionAudio, ...activityWords(activity).flatMap(word => [word.audio, ...(word.picture ? [word.picture.src] : [])]), ...(activity.kind === 'trace' ? [activity.letterAudio] : activity.kind === 'initial' || activity.kind === 'final' ? activity.choices.map(choice => choice.audio) : activity.kind === 'case-match' ? [activity.letterAudio, ...activity.choices.map(choice => choice.audio)] : activity.kind === 'listen-color' ? activity.palette.map(color => color.audio) : activity.kind === 'book' ? activity.pages.flatMap(page => [page.image, page.audio]) : activity.kind === 'missing-letter' ? letterAudio(activity.choices) : activity.kind === 'letter-tiles' ? letterAudio(activity.tiles) : activity.kind === 'sentence-picture' ? [activity.audio, ...activity.choices.map(choice => choice.image)] : activity.kind === 'scene-order' ? activity.scenes.flatMap(scene => [scene.image, scene.audio]) : activity.kind === 'sentence-blank' || activity.kind === 'sentence-build' ? [activity.audio] : activity.kind === 'word-change' ? letterAudio(activity.choices) : activity.kind === 'sight-pop' ? [activity.audio] : [])])])]
+  return [...new Set([course.welcomeAudio, course.completeAudio, ...course.activities.flatMap(activity => [activity.instructionAudio, ...activityWords(activity).flatMap(word => [word.audio, ...(word.picture ? [word.picture.src] : [])]), ...(activity.kind === 'trace' ? [activity.letterAudio] : activity.kind === 'initial' || activity.kind === 'final' ? activity.choices.map(choice => choice.audio) : activity.kind === 'case-match' ? [activity.letterAudio, ...activity.choices.map(choice => choice.audio)] : activity.kind === 'listen-color' ? activity.palette.map(color => color.audio) : activity.kind === 'book' ? activity.pages.flatMap(page => [page.image, page.audio]) : activity.kind === 'missing-letter' ? letterAudio(activity.choices) : activity.kind === 'letter-tiles' ? letterAudio(activity.tiles) : activity.kind === 'sentence-picture' ? [activity.audio, ...activity.choices.map(choice => choice.image)] : activity.kind === 'scene-order' ? activity.scenes.flatMap(scene => [scene.image, scene.audio]) : activity.kind === 'sentence-blank' || activity.kind === 'sentence-build' ? [activity.audio] : activity.kind === 'word-change' ? letterAudio(activity.choices) : activity.kind === 'sight-pop' ? [activity.audio] : activity.kind === 'listen-story' ? [activity.audio, activity.promptAudio, ...pictures([...activity.scenes, ...activity.choices])] : activity.kind === 'read-alone' ? [activity.promptAudio, ...activity.pages.flatMap(page => [page.image, page.audio]), ...pictures(activity.choices)] : activity.kind === 'write-picture' ? letterAudio(activity.tiles) : activity.kind === 'say-frame' ? (activity.retell ?? []).map(scene => scene.image) : activity.kind === 'write-frame' && activity.picture ? [activity.picture.image] : [])])])]
 }
 
 export function isKidsWordReady(word: KidsWord, safeWords: ReadonlySet<string>): boolean {
@@ -213,6 +255,12 @@ export function isCourseReady(course: KidsCourse, safeWords: ReadonlySet<string>
       case 'read-pick': return activity.choices.length >= 2 && activity.choices.length <= 3 && uniqueWords(activity.choices) && activity.choices.some(word => word.word === activity.target.word)
       case 'scene-order': return validSceneOrder(activity)
       case 'sentence-blank': return validSentenceBlank(activity)
+      case 'listen-story': return validListenStory(activity)
+      case 'read-alone': return validReadAlone(activity)
+      case 'say-picture': return true
+      case 'say-frame': return validSayFrame(activity)
+      case 'write-picture': return validWritePicture(activity)
+      case 'write-frame': return validWriteFrame(activity)
       case 'book': return activity.pages.length > 0 && activity.pages.every(page => page.words.length > 0 && isKidsAsset(page.image) && isKidsAsset(page.audio) && page.hotspots.length > 0 && page.hotspots.every(spot => Number.isInteger(spot.wordIndex) && spot.wordIndex >= 0 && spot.wordIndex < page.words.length && Number.isFinite(spot.x) && Number.isFinite(spot.y) && spot.x >= 10 && spot.x <= 90 && spot.y >= 10 && spot.y <= 90) && (page.line === undefined || validReadAlong(page.line)))
     }
   })
@@ -228,10 +276,18 @@ export function expectedActivityResponse(activity: KidsActivity): string[] | nul
     case 'read-match': return activity.words.map(word => word.word)
     case 'read-pick': case 'sentence-blank': return [activity.target.word]
     case 'scene-order': return activity.scenes.map(scene => scene.image)
-    case 'letter-tiles': return [...activity.target.word]
+    case 'letter-tiles': case 'write-picture': return [...activity.target.word]
+    case 'listen-story': case 'read-alone': return [activity.answer]
     case 'listen-order': case 'picture-match': case 'word-bingo': return activity.sequence.map(word => word.word)
     case 'listen-color': return [activity.answer]
     case 'sound-compare': return [activity.pair[0].word === activity.pair[1].word ? 'same' : 'different']
     default: return null
   }
+}
+
+/** 정답이 여러 개인 틀(문장 틀 쓰기) — 서버는 첫 응답이 이 중 하나와 같으면 정답. 하나뿐인 틀은 expectedActivityResponse. */
+export function allowedActivityResponses(activity: KidsActivity): string[][] | null {
+  if (activity.kind === 'write-frame') return activity.allowed.map(sentence => sentence.split(' '))
+  const one = expectedActivityResponse(activity)
+  return one ? [one] : null
 }

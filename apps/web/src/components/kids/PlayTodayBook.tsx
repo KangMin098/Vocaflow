@@ -1,0 +1,92 @@
+// apps/web/src/components/kids/PlayTodayBook.tsx
+'use client'
+/**
+ * 오늘의 책(PLAY_MOTTO_DESIGN §5.2) — 코스를 끝낸 뒤 여는 별도 순서. 코스 revision 밖이라 섬 1~2 코스는 그대로다.
+ * 혼자 읽기가 기본(맞는 책), 언제든 「읽어 줘」로 바꿀 수 있고 바꾸면 도움 받아 함(aloud)으로 기록한다.
+ * 끝에 질문 3개 — 첫 선택만 기록한다(다시 고른 것은 세지 않음). 시간 문(자유 활동)에서 면제.
+ */
+import { useState } from 'react'
+import Image from 'next/image'
+import { BookOpen, ChevronLeft, ChevronRight, Ear, Volume2, X } from 'lucide-react'
+import { track } from '@/lib/analytics/client'
+import type { TodayBookMode, TodayBookPick } from '@/lib/play-content/book-reads'
+import { flatArt } from '@/lib/play-content/flat-art'
+import { useKidsAudio } from './useKidsAudio'
+
+type Answer = { index: number; choice: string }
+export type TodayBookRecorder = (bookId: string, mode: TodayBookMode, responses: Answer[]) => Promise<unknown>
+
+export function PlayTodayBook({ pick, onRecord }: { pick: TodayBookPick; onRecord?: TodayBookRecorder }) {
+  const { book } = pick
+  const { play, stop } = useKidsAudio()
+  const [open, setOpen] = useState(false)
+  const [mode, setMode] = useState<TodayBookMode>(pick.mode)
+  const [page, setPage] = useState(0)
+  const [step, setStep] = useState<'read' | 'ask' | 'done'>('read')
+  const [answers, setAnswers] = useState<Answer[]>([])
+  const [picked, setPicked] = useState<string | null>(null)
+  const question = book.questions[answers.length]
+
+  function show(next: number) {
+    stop(); setPage(next)
+    if (mode === 'aloud') void play(book.pages[next].audio)
+  }
+  function begin() {
+    setOpen(true); setStep('read'); setPage(0); setAnswers([]); setPicked(null)
+    track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: 'read-alone' } })
+    if (mode === 'aloud') void play(book.pages[0].audio)
+  }
+  function readToMe() {
+    // 한 번 바꾸면 이 책은 「도움 받아 함」 — 혼자 읽은 책으로 세지 않는다.
+    setMode('aloud'); void play(book.pages[page].audio)
+  }
+  function choose(choice: string) {
+    if (!question || picked) return
+    setPicked(choice)
+    const next = [...answers, { index: answers.length, choice }]
+    track({ name: 'kids_action', props: { action: 'answer', activity: 'read-alone' } })
+    window.setTimeout(() => {
+      setPicked(null); setAnswers(next)
+      if (next.length >= book.questions.length) {
+        setStep('done')
+        track({ name: 'kids_action', props: { action: 'complete', activity: 'read-alone' } })
+        void onRecord?.(book.id, mode, next).catch(() => {})
+      } else void play(book.questions[next.length].promptAudio)
+    }, 900)
+  }
+
+  if (!open) return <button type="button" className="kids-button kids-complete-choice" data-destination="today-book" aria-label={`오늘의 책 ${book.title} 읽기`} onClick={begin}>
+    <span className="kids-complete-book-cover" aria-hidden="true"><Image src={flatArt(book.cover)} alt="" width={160} height={100} /><BookOpen size={40} /></span>
+    <span className="break-keep">오늘의 책</span>
+  </button>
+
+  const current = book.pages[page]
+  return <section className="kids-today-book" role="dialog" aria-modal="true" aria-label={`오늘의 책 ${book.title}`} data-mode={mode} style={{ position: 'fixed', inset: 0, zIndex: 40, display: 'grid', placeItems: 'center', background: 'var(--kids-bg, #fff8ec)', padding: 16, overflow: 'auto' }}>
+    <button type="button" className="kids-button" aria-label="오늘의 책 닫기" style={{ position: 'absolute', top: 16, right: 16 }} onClick={() => { stop(); setOpen(false) }}><X size={32} /></button>
+    {step === 'read' && <div style={{ display: 'grid', gap: 16, justifyItems: 'center', maxWidth: 720, width: '100%' }}>
+      <Image src={flatArt(current.image)} alt={current.imageAlt} width={640} height={420} style={{ width: '100%', height: 'auto', borderRadius: 24 }} />
+      <p lang="en" style={{ fontSize: 40, fontWeight: 700 }}>{current.text}</p>
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+        <button type="button" className="kids-button" aria-label="앞 쪽" disabled={page === 0} onClick={() => show(page - 1)}><ChevronLeft size={32} /></button>
+        <button type="button" className="kids-button" aria-pressed={mode === 'aloud'} aria-label={mode === 'aloud' ? '이 쪽 다시 듣기' : '읽어 줘'} onClick={readToMe}><Volume2 size={32} /><span className="break-keep">{mode === 'aloud' ? '다시 듣기' : '읽어 줘'}</span></button>
+        <button type="button" className="kids-button" aria-label={page + 1 < book.pages.length ? '다음 쪽' : '질문으로'} onClick={() => { if (page + 1 < book.pages.length) show(page + 1); else { stop(); setStep('ask'); void play(book.questions[0].promptAudio) } }}><ChevronRight size={32} /></button>
+      </div>
+      <p aria-live="polite" className="break-keep">{page + 1} / {book.pages.length}</p>
+    </div>}
+    {step === 'ask' && question && <div style={{ display: 'grid', gap: 16, justifyItems: 'center', maxWidth: 820, width: '100%' }}>
+      <p className="break-keep">질문 {answers.length + 1} / {book.questions.length}</p>
+      <button type="button" className="kids-button" aria-label="질문 듣기" onClick={() => void play(question.promptAudio)}><Ear size={36} /></button>
+      <div role="group" aria-label="그림 고르기" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+        {question.choices.map(choice => <button key={choice.image} type="button" className="kids-button" aria-label={choice.imageAlt} disabled={!!picked} data-picked={picked === choice.image} data-correct={picked ? choice.image === question.answer : undefined} style={{ padding: 8, outline: picked && choice.image === question.answer ? '4px solid #2E7D5A' : undefined }} onClick={() => choose(choice.image)}>
+          <Image src={flatArt(choice.image)} alt="" width={200} height={140} />
+        </button>)}
+      </div>
+      <p aria-live="polite" className="break-keep">{picked ? (picked === question.answer ? '맞았어요!' : '이 그림이었어요.') : ''}</p>
+    </div>}
+    {step === 'done' && <div style={{ display: 'grid', gap: 16, justifyItems: 'center' }}>
+      <BookOpen size={64} aria-hidden="true" />
+      <p className="break-keep" style={{ fontSize: 28 }}>오늘의 책을 다 읽었어요!</p>
+      <button type="button" className="kids-button" onClick={() => { stop(); setOpen(false) }}>닫기</button>
+    </div>}
+  </section>
+}

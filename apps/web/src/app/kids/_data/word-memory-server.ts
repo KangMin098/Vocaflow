@@ -6,11 +6,11 @@ import { activityWords, expectedActivityResponse } from '@/components/kids/contr
 import { guardianClient, ownedChild } from './profiles'
 import { loadKidsCourse } from './load-course'
 import { receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
-import { computeGrowth, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { computeGrowth, independentStair, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
 type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: ReceiptResponse | null; created_at: string }
-type GrowthRow = { response: { kind?: unknown; correct?: unknown; assisted?: unknown } | null; created_at: string }
+type GrowthRow = { response: { kind?: unknown; correct?: unknown; assisted?: unknown; activityId?: unknown; independent?: unknown; unseen?: unknown; stair?: unknown } | null; created_at: string }
 export type ReviewRow = { word: string; correct: boolean; created_at: string }
 export type PlayReviewWeekItem = { word: string; ko: string; correct: boolean; at: string }
 export type PlayReviewState = { due: KidsWord[]; pool: KidsWord[]; week: PlayReviewWeekItem[]; choices?: Record<string, 2 | 3 | 4> }
@@ -192,7 +192,8 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
       .order('created_at', { ascending: false }).order('course_id', { ascending: false }).order('revision', { ascending: false }).order('activity_id', { ascending: false }).range(from, to)),
   ])
   const growthReceipts: GrowthReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
-    ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at) }]
+    ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at),
+      ...(typeof row.response.activityId === 'string' ? { activityId: row.response.activityId } : {}), independent: row.response.independent === true, unseen: row.response.unseen === true, ...(typeof row.response.stair === 'number' ? { stair: row.response.stair } : {}) }]
     : [])
   const memory = [...wordMemory(evidence, now).values()]
   const growth = computeGrowth(growthReceipts, memory, now)
@@ -202,5 +203,6 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
   }
   // 낱말 박물관은 기억한 낱말 이름이 있어야 실제 낱말로 진열한다 — 같은 보호자 소유 확인·같은 기록에서 같은 기준으로만 뽑는다.
   // 읽지 못한 영수증이 있으면 알린다(없으면 필드 생략) — 기기 쪽 바닥값(useGrowthFloor)이 줄어든 수를 그대로 그리지 않는다.
-  return { ...growth, knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), ...(missing > 0 ? { degraded: { missing } } : {}) }
+  // 네 모습 계단 — 말하기 확인(OutputConfirmations)은 보호자 쪽이 생기기 전까지 없음으로 둔다.
+  return { ...growth, stairs: independentStair(growthReceipts), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), ...(missing > 0 ? { degraded: { missing } } : {}) }
 }
