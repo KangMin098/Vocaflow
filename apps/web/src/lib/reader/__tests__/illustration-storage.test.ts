@@ -19,7 +19,7 @@ describe('reviewed illustration CDN selection', () => {
   })
 
   it('keeps local assets for missing or malformed deployment settings and digests', () => {
-    vi.stubEnv('READER_ILLUSTRATION_CDN_ORIGIN', undefined)
+    vi.stubEnv('READER_ILLUSTRATION_CDN_ORIGIN', undefined as unknown as string)
     expect(illustrationAssetBase(image, metadata)).toBe(image)
     vi.stubEnv('READER_ILLUSTRATION_CDN_ORIGIN', 'https://images.example.test/redirect')
     expect(illustrationAssetBase(image, metadata)).toBe(image)
@@ -28,7 +28,7 @@ describe('reviewed illustration CDN selection', () => {
   })
 
   it('serves verified Supabase assets from the configured project without an R2 origin', () => {
-    vi.stubEnv('READER_ILLUSTRATION_CDN_ORIGIN', undefined)
+    vi.stubEnv('READER_ILLUSTRATION_CDN_ORIGIN', undefined as unknown as string)
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://example.supabase.co')
     const supabase = { ...metadata, reader_illustration_provider: 'supabase' }
     expect(illustrationAssetBase(image, supabase))

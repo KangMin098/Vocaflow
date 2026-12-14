@@ -23,7 +23,7 @@ vi.mock('@/app/(main)/library/books/[bookId]/UserPreviewClient', () => ({ UserPr
 vi.mock('@/components/book-reading-scenes/AliceFixturePreview', () => ({ default: () => <main data-fixture="alice">LOCAL_FIXTURE</main> }))
 import Page, { generateMetadata } from '@/app/(main)/library/books/[bookId]/page'
 beforeEach(() => { vi.stubEnv('NODE_ENV', 'development'); state.signedIn = false; state.enrolled = false; state.databaseReads = 0; state.filters = [] })
-afterEach(() => vi.unstubAllEnvs())
+afterEach(() => { vi.unstubAllEnvs() })
 describe('public book route fixture boundary and Scarlet body access', () => {
   it('branches only exact development Alice requests before DB/Auth and marks metadata noindex', async () => {
     expect(renderToStaticMarkup(await Page({ params: { bookId: alice }, searchParams: exact }))).toContain('LOCAL_FIXTURE')

@@ -30,6 +30,7 @@ import type {
 export const STORY_KIND_LABEL: Record<StoryEditionKind, string> = {
   story_edition: '서사 보존판',
   easy_reader: '쉬운 읽기판',
+  source_reader: '원문 캡션판',
 }
 
 export const STORY_COVERAGE_LABEL: Record<StoryCoverage, string> = {
