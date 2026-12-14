@@ -7,6 +7,7 @@
 // 섬 낱말·주제·활동 유형 후보·능력 표시 후보뿐. 수업안·교사 안내 문장은 읽지도 넣지도 않는다
 // (카탈로그 curation_meta 에서는 유형·표시 같은 신호 낱말만 고른다).
 // 이미 elements.guide 가 있는 꾸러미는 뽑지 않는다(덮어쓰지 않는다).
+// 2판: 항목마다 고리 유형 판정 초안(loopGuess: kind·signals·reason)과 그 유형의 틀, 섬 1~3 이면 섬 낱말을 싣는다.
 //
 // 재실행 안전: DB 는 읽기만 한다. 청크 파일은 덮어쓴다.
 //
@@ -17,9 +18,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { buildGuideDraftInput } from '../../../apps/web/src/lib/play-factory/guide-draft-input.ts'
+import { buildGuideDraftInput, classifyLoop } from '../../../apps/web/src/lib/play-factory/guide-draft-input.ts'
 import { ABILITY_TAGS, ACTIVITY_KINDS } from '../../../apps/web/src/lib/play-factory/guide-pack.ts'
-import { pickTemplate } from '../../../apps/web/src/lib/play-factory/guide-templates.ts'
+import { ISLAND_WORDS, pickLoopTemplate } from '../../../apps/web/src/lib/play-factory/guide-templates.ts'
 
 function loadEnv() {
   const f = path.resolve('apps/web/.env.local')
@@ -89,8 +90,11 @@ for (const b of todo) {
       activityKinds: kinds.length ? kinds : ['observe'],
       abilityTags: tags,
     })
-    const templates = input.activityKinds.map((k) => pickTemplate(k, input.island))
-    items.push({ bundleId: b.id, revision: b.revision, input, templates })
+    // 2판(C3): 고리 유형 판정이 먼저 — 세 순간은 import 가 이 고리의 틀에서 끌어낸다.
+    const loopGuess = classifyLoop(input)
+    const template = pickLoopTemplate(loopGuess.kind)
+    const islandWords = input.island <= 3 ? ISLAND_WORDS[input.island] : null
+    items.push({ bundleId: b.id, revision: b.revision, input, loopGuess, template, islandWords })
   } catch (err) {
     skipped.push({ bookId: b.book_id, why: String(err.message ?? err) })
   }
