@@ -33,6 +33,7 @@
 // 이 화면은 "얼마나 오래 가나"(backward)를 맡는다.
 
 import Image from 'next/image'
+import { editorialScene } from '@/lib/design/editorial-art'
 import { ChartNoAxesCombined, History, Hourglass, PanelsTopLeft, Signpost, type LucideIcon } from 'lucide-react'
 
 import { Screen } from '@/components/ui/ios'
@@ -160,7 +161,7 @@ export default async function DashboardPage() {
             priority
             className="hidden w-[120px] shrink-0 select-none md:block lg:hidden"
           />
-          <Image src="/illustrations/tines/scene-growth-v5.png" alt="" width={1200} height={800} priority sizes="400px" className="reference-scene hidden h-auto w-[400px] shrink-0 select-none lg:block" />
+          <Image src={editorialScene('scene-growth-v4')} alt="" width={1448} height={1086} priority sizes="400px" className="reference-scene hidden h-auto w-[400px] [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)] shrink-0 select-none lg:block" />
         </header>
 
         {/* ── v07 「주묵 판면」 ────────────────────────────────────────────────
