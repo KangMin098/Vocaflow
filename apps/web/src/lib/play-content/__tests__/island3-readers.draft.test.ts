@@ -37,11 +37,11 @@ describe('island 3 reader drafts (levels 11–15)', () => {
 })
 
 describe('island 3 reader drafts — today-book fit', () => {
-  it('every draft reaches COVERAGE.today with only the words taught through its level', () => {
+  it('every draft reaches COVERAGE.independent (and so today) with only the words taught through its level', () => {
     for (const d of ISLAND3_READER_DRAFTS) {
       const level = CURRICULUM_UNITS.find(u => u.id === d.unitId)!.levelOrder
       const coverage = bookCoverage({ pages: d.pages.map(p => ({ text: p.text })) } as never, [...wordsIntroducedThrough(level), 'pip'], new Date('2026-12-14T00:00:00Z'))
-      expect(coverage, d.unitId).toBeGreaterThanOrEqual(COVERAGE.today)
+      expect(coverage, d.unitId).toBeGreaterThanOrEqual(COVERAGE.independent)
     }
   })
   it('bookWordBases maps -s, -es and -ies endings to base candidates', () => {
