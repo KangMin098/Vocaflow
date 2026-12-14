@@ -24,7 +24,8 @@ export const ISLAND_WORDS: Readonly<Record<1 | 2 | 3, readonly string[]>> = {
 
 export const englishTokens = (text: string) => (text.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [])
 /** 복수·3인칭 -s/-es 를 걷은 후보(cats → cat, buses → bus). */
-const stems = (w: string) => [w, w.replace(/es$/, ''), w.replace(/s$/, ''), w.replace(/ies$/, 'y')]
+// 걷은 꼴은 3글자 이상만 — 「ises」→「is」 같은 꼼수를 막는다(독립 검토 V2-3).
+const stems = (w: string) => [w, ...[w.replace(/es$/, ''), w.replace(/s$/, ''), w.replace(/ies$/, 'y')].filter((s) => s !== w && s.length >= 3)]
 
 /**
  * 섬 1~3 영어 문장에서 그 섬 낱말·이야기 낱말 밖의 낱말을 돌려준다(겹침 없이, 나온 순서).

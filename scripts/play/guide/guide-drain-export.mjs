@@ -62,7 +62,9 @@ function pickSignals(meta) {
 
 function topicOf(meta, title) {
   const t = meta?.storyweaver_stem?.topic ?? meta?.storyweaver_stem?.topic_ko ?? meta?.topic
-  return typeof t === 'string' && t.trim() ? t.trim() : title
+  // 주제는 짧은 꼬리표만 — 자유 문장(수업안 문장이 섞일 수 있음)은 넣지 않는다.
+  const s = typeof t === 'string' ? t.trim() : ''
+  return s && s.length <= 40 && !/[.!?。]/.test(s) ? s : title
 }
 
 let q = db.from('play_book_bundles').select('id,book_id,revision,elements').order('book_id').limit(1000)

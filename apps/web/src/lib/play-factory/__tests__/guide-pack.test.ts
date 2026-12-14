@@ -128,6 +128,14 @@ describe('safety and wording (독립 검토 V1-5 · V2-3)', () => {
     expect(linkHazards({ ...g, materialsKo: 'beads and a lighter' })).toContain('hazard_word')
     expect(gate({ version: 1, grade: 'C', island: 2, learnKo: 'x', materialsKo: '칼' }).reasons).toContain('hazard.hazard_word')
   })
+  it('blocks a missing producer or unknown page count, cord without a neck tip, and stem tricks', () => {
+    expect(gate(full({ producer: undefined })).reasons).toContain('producer')
+    expect(gate(full(), { pageCount: undefined }).reasons).toContain('page_count_unknown')
+    const g = full({ linkKind: 'together', materialsKo: '끈 한 줄' })
+    expect(linkHazards(g)).toContain('cord_without_neck_tip')
+    expect(linkHazards({ ...g, moments: { ...g.moments!, link: { ...g.moments!.link!, parentTipKo: '끈은 목에 감지 마세요' } } })).not.toContain('cord_without_neck_tip')
+    expect(gate(full({ island: 1, loop: { ...full().loop!, question_en: 'How many ises?' } })).reasons).toContain('english_outside_island:ises')
+  })
   it('catches more banned phrases', () => {
     for (const t of ['사고력이 쑥쑥', '두뇌 발달', '창의력이 향상', '틀렸어']) expect(bannedPhrases(t)).not.toEqual([])
   })

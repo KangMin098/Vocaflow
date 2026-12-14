@@ -352,6 +352,8 @@ export function linkHazards(g: PlayGuidePack): string[] {
   const l = g.moments?.link
   const linkText = [g.materialsKo, l?.parentKo, l?.parentTipKo, l?.pipKo, l?.en, ...(l?.replies ?? [])].filter(nonEmpty).join(' ')
   if (HAZARD_WORDS.test(linkText)) out.push('hazard_word')
+  // 끈·줄은 목 감김 위험 — 「목」 안전 도움말이 함께 있어야 한다.
+  if (/끈|줄넘기|노끈|리본|string|rope|ribbon/i.test(linkText) && !/목/.test(l?.parentTipKo ?? '')) out.push('cord_without_neck_tip')
   return out
 }
 
@@ -407,6 +409,9 @@ export function guidePublishGate(input: GateInput): GateResult {
   if (!input.rightsOk) reasons.push('rights')
   if (!input.usageOk) reasons.push('usage')
   if (!input.wordsOk) reasons.push('words')
+  // 제작자 기록·쪽 수가 없으면 계정 분리·근거 쪽 범위를 잴 수 없다(독립 검토 V1-2·V1-3).
+  if (g.grade !== 'C' && !g.producer) reasons.push('producer')
+  if (g.grade !== 'C' && !(typeof input.pageCount === 'number' && input.pageCount > 0)) reasons.push('page_count_unknown')
   const rd = guideReadiness(g, { pageCount: input.pageCount, bookWords: input.bookWords })
   // 섬 낱말 밖 영어는 ready. 없이 그대로 싣는다(english_outside_island:<낱말>).
   reasons.push(...rd.missing.map((m) => (m.startsWith('english_outside_island:') ? m : `ready.${m}`)))

@@ -53,7 +53,7 @@
       "learnKo": "뾰족한 꼭짓점이 있는 모양끼리 모아 같은 모양을 알아봐요",
       "loop": {
         "kind": "sort_pattern",
-        "question_en": "Cone. Which is the same?",
+        "question_en": "Which is the same?",
         "options": [
           "pyramid",
           "cube",
@@ -123,7 +123,7 @@
         "open": {
           "parentKo": "아이스크림 콘 모양이랑 같은 편은 누굴까? 피라미드, 상자, 공 중에 골라 봐.",
           "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
-          "en": "Cone. Which is the same?",
+          "en": "Which is the same?",
           "pipKo": "콘이랑 같은 편 찾기! 너는 뭐라고 생각해?",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
           "replies": [
