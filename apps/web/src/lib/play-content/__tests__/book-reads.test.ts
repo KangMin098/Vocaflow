@@ -1,13 +1,13 @@
 // apps/web/src/lib/play-content/__tests__/book-reads.test.ts
 import { describe, expect, it } from 'vitest'
-import { bookCoverage, bookReadMottoEvents, createMemoryBookReads, isIndependentRead, pickTodayBook, type TodayBook } from '../book-reads'
+import { bookCoverage, bookReadMottoEvents, createMemoryBookReads, defaultModeForIsland, easierModes, isIndependentRead, pickTodayBook, questionCountForIsland, storedBookMode, todayBookQuestions, todayBookSlot, type TodayBook } from '../book-reads'
 import { createMemoryOutputConfirmations } from '../output-confirmations'
 import { TODAY_BOOKS_FIXTURE } from '../today-books.fixture'
 import { materialReadiness } from '../motto'
 
 const now = new Date('2026-12-14T00:00:00Z')
 const q = { promptAudio: '/a.wav', choices: [{ image: '/x.webp', imageAlt: 'x' }, { image: '/y.webp', imageAlt: 'y' }], answer: '/x.webp' }
-const book = (id: string, texts: string[]): TodayBook => ({ id, title: id, level: 1, cover: '/c.webp', pages: texts.map(text => ({ image: '/p.webp', imageAlt: 'p', text, audio: '/p.wav' })), questions: [q, q, q] })
+const book = (id: string, texts: string[], level = 5): TodayBook => ({ id, title: id, level, cover: '/c.webp', pages: texts.map(text => ({ image: '/p.webp', imageAlt: 'p', text, audio: '/p.wav' })), questions: [q, q, q] })
 const cats = book('cats', ['The cat is big.', 'The cat can run.'])
 const zoo = book('zoo', ['The zebra and the yak.', 'A big cat.'])
 
@@ -75,5 +75,57 @@ describe('output confirmations port', () => {
     expect(await port.isConfirmed('c1', 'clip-1')).toBe(true)
     expect(await port.isConfirmed('c2', 'clip-1')).toBe(false)
     await expect(port.confirm({ childId: 'c1', clipId: 'bad id!', activityId: 'x', at: '2026-12-10T00:00:00Z' })).rejects.toThrow()
+  })
+})
+
+describe('today book modes by island (§5.2)', () => {
+  it('defaults: islands 1-2 aloud, 3-4 together, 5-6 alone', () => {
+    expect([1, 2, 3, 4, 5, 6].map(defaultModeForIsland)).toEqual(['aloud', 'aloud', 'together', 'together', 'alone', 'alone'])
+    for (const [level, mode] of [[1, 'aloud'], [3, 'together'], [5, 'alone']] as const) {
+      const pick = pickTodayBook([book('cats', ['The cat is big.', 'The cat can run.'], level)], { learnedWords: ['cat', 'big', 'run'], readBookIds: [], now })
+      expect(pick).toMatchObject({ mode, independentEligible: mode === 'alone' })
+    }
+  })
+  it('only easier modes are offered', () => {
+    expect(easierModes('alone')).toEqual(['aloud', 'together', 'alone'])
+    expect(easierModes('together')).toEqual(['aloud', 'together'])
+    expect(easierModes('aloud')).toEqual(['aloud'])
+  })
+  it('switching easier than the island default records assisted; together stored as aloud', () => {
+    expect(storedBookMode('alone', 5)).toBe('alone')
+    expect(storedBookMode('together', 5)).toBe('aloud')
+    expect(storedBookMode('aloud', 6)).toBe('aloud')
+    expect(storedBookMode('together', 3)).toBe('aloud')
+    expect(storedBookMode('alone', 3)).toBe('aloud')
+    const read = { childId: 'c', bookId: 'b', mode: storedBookMode('together', 5), at: now.toISOString(), coverage: 1, questionFirstResponses: [0, 1, 2].map(index => ({ index, choice: 'x', correct: true })) }
+    expect(isIndependentRead(read)).toBe(false)
+  })
+  it('question count: islands 1-2 one, 3-6 three', () => {
+    expect([1, 2, 3, 6].map(questionCountForIsland)).toEqual([1, 1, 3, 3])
+    expect(todayBookQuestions(book('a', ['A cat.'], 2))).toHaveLength(1)
+    expect(todayBookQuestions(book('a', ['A cat.'], 4))).toHaveLength(3)
+  })
+})
+
+describe('today book daily budget carry-over (§5.2)', () => {
+  const at = (iso: string) => new Date(iso)
+  // KST 12-14 10:00 = 12-14T01:00Z
+  const nowKst = at('2026-12-14T01:00:00Z')
+  const yesterday = '2026-12-13T05:00:00Z'
+  it('30/45 minutes: after the course, never on home', () => {
+    expect(todayBookSlot({ limitMinutes: 30, courseCompletedAt: [yesterday], bookReadAt: [], now: nowKst }, 'complete')).toBe('after-course')
+    expect(todayBookSlot({ limitMinutes: 45, courseCompletedAt: [yesterday], bookReadAt: [], now: nowKst }, 'home')).toBe('none')
+  })
+  it('15 minutes: not after the course; first slot next day when unread', () => {
+    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: [yesterday], bookReadAt: [], now: nowKst }, 'complete')).toBe('none')
+    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: [yesterday], bookReadAt: [], now: nowKst }, 'home')).toBe('next-day-first')
+  })
+  it('15 minutes: nothing carried when the book was read after that course, or the course was today, or no course', () => {
+    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: [yesterday], bookReadAt: ['2026-12-14T00:30:00Z'], now: nowKst }, 'home')).toBe('none')
+    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: ['2026-12-14T00:10:00Z'], bookReadAt: [], now: nowKst }, 'home')).toBe('none')
+    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: [], bookReadAt: [], now: nowKst }, 'home')).toBe('none')
+  })
+  it('15 minutes: yesterday book still first even after finishing a course today', () => {
+    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: [yesterday, '2026-12-14T00:10:00Z'], bookReadAt: ['2026-12-12T05:00:00Z'], now: nowKst }, 'home')).toBe('next-day-first')
   })
 })

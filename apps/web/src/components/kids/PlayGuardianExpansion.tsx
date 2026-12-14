@@ -15,6 +15,7 @@ import { PlayCurriculumPreview } from './PlayCurriculumPreview'
 import { PlayAccessibilitySettings } from './PlayAccessibilitySettings'
 import { PlayGuardianWorksheets } from './PlayGuardianWorksheets'
 import { PlayWeeklyReport } from './PlayWeeklyReport'
+import { PlayMonthlyCollection } from './PlayMonthlyCollection'
 import { PlayHomeGuardianAlbum } from './PlayHome'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import './play-guardian-planning.css'
@@ -28,6 +29,7 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
   const independentlySelected=new Set([...(month?.independentCorrectWords??[]),...(rewards?.report.lastWeek.independentCorrectWords??[])])
   return <div className="play-guardian-expansion" aria-label="보호자 추가 관리">
     {rewards?.available && <PlayWeeklyReport name={childName ?? '우리 아이'} report={rewards.report} reviews={bindings.reviewWeek} growth={growth} />}
+    <PlayMonthlyCollection key={`month-${bindings.childId}`} childId={bindings.childId}/>
     <PlayAccessibilitySettings />
     <PlayOfflinePreparationPanel key={`offline-${bindings.childId}`} childId={bindings.childId}/>
     <PlayLearningPlan state={bindings.learningSchedule} onSave={bindings.onSaveSchedule}/>

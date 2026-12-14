@@ -8,7 +8,44 @@ import { analyzeTextFit } from '@/lib/textfit/coverage'
 import type { KidsWord } from '@/components/kids/contracts'
 import { COVERAGE, GRADUATION, type BookMaterials, type BookQuestion, type MottoSkill } from './motto'
 
-export type TodayBookMode = 'alone' | 'aloud'
+/** 읽기 방식 — 쉬운 순: aloud(읽어 주기) < together(같이 읽기: 줄을 누르면 소리) < alone(혼자 읽기). */
+export type TodayBookMode = 'alone' | 'together' | 'aloud'
+/**
+ * 기록(play_book_reads.mode)에 남는 방식. DB CHECK 가 'alone'·'aloud' 만 허용하므로 'together' 는 'aloud' 로 저장한다
+ * — 같이 읽기는 혼자 읽은 책 근거가 아니라(§5.2 「도움 받아 함」) 이 둘을 구분할 필요가 없다. DB 는 바꾸지 않는다.
+ */
+export type StoredBookMode = 'alone' | 'aloud'
+
+const MODE_RANK: Record<TodayBookMode, number> = { aloud: 0, together: 1, alone: 2 }
+
+/** §5.2 섬별 기본 방식: 섬 1~2 읽어 주기 · 3~4 같이 읽기 · 5~6 혼자 읽기. */
+export function defaultModeForIsland(level: number): TodayBookMode {
+  return level <= 2 ? 'aloud' : level <= 4 ? 'together' : 'alone'
+}
+
+/** 아이가 고를 수 있는 방식 — 기본 방식과 그보다 쉬운 방식만(어려운 쪽으로는 못 바꾼다). 쉬운 순. */
+export function easierModes(base: TodayBookMode): TodayBookMode[] {
+  return (['aloud', 'together', 'alone'] as const).filter(mode => MODE_RANK[mode] <= MODE_RANK[base])
+}
+
+/**
+ * 끝낸 방식 → 저장 방식. 섬 기본보다 쉬운 방식으로 바꿨으면 「도움 받아 함」(aloud).
+ * 섬 기본보다 어려운 방식(클라이언트 조작)도 aloud 로 내려 혼자 읽은 책으로 세지 않는다.
+ */
+export function storedBookMode(used: TodayBookMode, level: number): StoredBookMode {
+  const base = defaultModeForIsland(level)
+  return used === 'alone' && base === 'alone' ? 'alone' : 'aloud'
+}
+
+/** §5.2 책 끝 질문 수: 섬 1~2 그림 고르기 1개, 섬 3~6 3개. */
+export function questionCountForIsland(level: number): number {
+  return level <= 2 ? 1 : GRADUATION.questions
+}
+
+/** 보여 줄 질문(섬별 개수만큼 앞에서부터). */
+export function todayBookQuestions(book: Pick<TodayBook, 'level' | 'questions'>): BookQuestion[] {
+  return book.questions.slice(0, questionCountForIsland(book.level))
+}
 
 export interface TodayBook {
   id: string
@@ -28,8 +65,8 @@ export interface QuestionFirstResponse { index: number; choice: string; correct:
 export interface BookReadRecord {
   childId: string
   bookId: string
-  /** 마지막 방식 — 한 번이라도 읽어 주기로 바꾸면 'aloud'(도움 받아 함). */
-  mode: TodayBookMode
+  /** 저장 방식 — 섬 기본보다 쉬운 방식(같이 읽기 포함)으로 바꾸면 'aloud'(도움 받아 함). */
+  mode: StoredBookMode
   questionFirstResponses: QuestionFirstResponse[]
   at: string
   /** 고를 때 잰 적합도(0~1) — 혼자 읽기 근거(98%) 판정에 쓴다. */
@@ -47,7 +84,7 @@ export function createMemoryBookReads(): BookReadsPort {
   const rows: BookReadRecord[] = []
   return {
     async record(entry) {
-      if (!ID.test(entry.childId) || !ID.test(entry.bookId) || (entry.mode !== 'alone' && entry.mode !== 'aloud') || !Number.isFinite(Date.parse(entry.at))) throw new Error('Invalid book read')
+      if (!ID.test(entry.childId) || !ID.test(entry.bookId) || (entry.mode !== 'alone' && entry.mode !== 'aloud') /* 저장 방식만 — together 는 storedBookMode 로 aloud */ || !Number.isFinite(Date.parse(entry.at))) throw new Error('Invalid book read')
       if (entry.questionFirstResponses.length > GRADUATION.questions || entry.questionFirstResponses.some(r => !Number.isInteger(r.index) || r.index < 0 || r.index >= GRADUATION.questions)) throw new Error('Invalid question responses')
       if (new Set(entry.questionFirstResponses.map(r => r.index)).size !== entry.questionFirstResponses.length) throw new Error('Duplicate first response')
       const row: BookReadRecord = { ...entry, questionFirstResponses: entry.questionFirstResponses.map(r => ({ ...r })) }
@@ -106,7 +143,7 @@ export function bookCoverage(book: Pick<TodayBook, 'pages'>, learned: Iterable<s
 export interface TodayBookPick {
   book: TodayBook
   coverage: number
-  /** 기본 방식 — 맞는 책은 혼자 읽기, 기준 미달 책은 읽어 주기. */
+  /** 기본 방식 — 맞는 책은 섬별 기본(§5.2), 기준 미달 책은 읽어 주기(§8.3). */
   mode: TodayBookMode
   /** 혼자 읽기로 끝내면 「혼자 읽은 책」 근거가 될 수 있는가(98%). */
   independentEligible: boolean
@@ -126,5 +163,28 @@ export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords
   const best = scored[0]
   if (!best) return null
   const fits = best.coverage >= COVERAGE.today
-  return { book: best.book, coverage: best.coverage, mode: fits ? 'alone' : 'aloud', independentEligible: fits && best.coverage >= COVERAGE.independent, levelShortage: !fits }
+  const mode = fits ? defaultModeForIsland(best.book.level) : 'aloud'
+  return { book: best.book, coverage: best.coverage, mode, independentEligible: mode === 'alone' && best.coverage >= COVERAGE.independent, levelShortage: !fits }
+}
+
+// ── 하루 예산 15분: 다음 날 첫 순서로 넘기기 ─────────────────────────────────
+
+const kstDay = (at: string | Date) => new Date(new Date(at).getTime() + 9 * 3600000).toISOString().slice(0, 10)
+
+/**
+ * 오늘의 책을 어디에 둘지(§5.2 하루 시간 예산).
+ * - 예산 30·45분: 코스 완료 화면 뒤('after-course').
+ * - 예산 15분: 완료 화면에는 두지 않고, 전날(이전 KST 날짜)에 끝낸 코스 뒤로 책을 읽지 않았으면 다음 날 홈 첫 순서('next-day-first').
+ *   그 밖에는 'none'(오늘 코스를 막 끝냄 → 내일로, 또는 이미 읽음).
+ * now 는 주입한다(로직 안에서 시계를 읽지 않는다).
+ */
+export function todayBookSlot(input: { limitMinutes: number; courseCompletedAt: readonly string[]; bookReadAt: readonly string[]; now: Date }, place: 'complete' | 'home'): 'after-course' | 'next-day-first' | 'none' {
+  if (input.limitMinutes !== 15) return place === 'complete' ? 'after-course' : 'none'
+  if (place === 'complete') return 'none'
+  const today = kstDay(input.now)
+  // 오늘 이전에 끝낸 마지막 코스(오늘 끝낸 코스의 책은 내일로 넘어간다).
+  const last = input.courseCompletedAt.filter(at => kstDay(at) < today).map(at => Date.parse(at)).sort((a, b) => b - a)[0]
+  if (last === undefined) return 'none'
+  if (input.bookReadAt.some(at => Date.parse(at) >= last)) return 'none'
+  return 'next-day-first'
 }

@@ -2,14 +2,15 @@
 'use client'
 /**
  * 오늘의 책(PLAY_MOTTO_DESIGN §5.2) — 코스를 끝낸 뒤 여는 별도 순서. 코스 revision 밖이라 섬 1~2 코스는 그대로다.
- * 혼자 읽기가 기본(맞는 책), 언제든 「읽어 줘」로 바꿀 수 있고 바꾸면 도움 받아 함(aloud)으로 기록한다.
- * 끝에 질문 3개 — 첫 선택만 기록한다(다시 고른 것은 세지 않음). 시간 문(자유 활동)에서 면제.
+ * 섬별 기본 방식: 1~2 읽어 주기 · 3~4 같이 읽기(줄을 누르면 소리) · 5~6 혼자 읽기. 언제든 더 쉬운 방식으로 바꿀 수 있고,
+ * 바꾸면 도움 받아 함으로 기록한다(서버 storedBookMode). 끝에 질문 — 섬 1~2 그림 고르기 1개, 3~6 3개.
+ * 첫 선택만 기록한다(다시 고른 것은 세지 않음). 시간 문(자유 활동)에서 면제.
  */
 import { useState } from 'react'
 import Image from 'next/image'
-import { BookOpen, ChevronLeft, ChevronRight, Ear, Volume2, X } from 'lucide-react'
+import { BookOpen, ChevronLeft, ChevronRight, Ear, Hand, Volume2, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
-import type { TodayBookMode, TodayBookPick } from '@/lib/play-content/book-reads'
+import { easierModes, todayBookQuestions, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
 import { useKidsAudio } from './useKidsAudio'
 import { KidsFigure } from './KidsFigure'
@@ -26,7 +27,9 @@ export function PlayTodayBook({ pick, onRecord }: { pick: TodayBookPick; onRecor
   const [step, setStep] = useState<'read' | 'ask' | 'done'>('read')
   const [answers, setAnswers] = useState<Answer[]>([])
   const [picked, setPicked] = useState<string | null>(null)
-  const question = book.questions[answers.length]
+  const questions = todayBookQuestions(book)
+  const question = questions[answers.length]
+  const switchable = easierModes(pick.mode).filter(item => item !== mode && easierModes(mode).includes(item))
 
   function show(next: number) {
     stop(); setPage(next)
@@ -37,9 +40,11 @@ export function PlayTodayBook({ pick, onRecord }: { pick: TodayBookPick; onRecor
     track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: 'read-alone' } })
     if (mode === 'aloud') void play(book.pages[0].audio)
   }
-  function readToMe() {
-    // 한 번 바꾸면 이 책은 「도움 받아 함」 — 혼자 읽은 책으로 세지 않는다.
-    setMode('aloud'); void play(book.pages[page].audio)
+  function switchTo(next: TodayBookMode) {
+    // 더 쉬운 쪽으로만 — 한 번 바꾸면 이 책은 「도움 받아 함」, 혼자 읽은 책으로 세지 않는다.
+    setMode(next)
+    track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: 'read-alone' } })
+    if (next === 'aloud') void play(book.pages[page].audio)
   }
   function choose(choice: string) {
     if (!question || picked) return
@@ -48,11 +53,11 @@ export function PlayTodayBook({ pick, onRecord }: { pick: TodayBookPick; onRecor
     track({ name: 'kids_action', props: { action: 'answer', activity: 'read-alone' } })
     window.setTimeout(() => {
       setPicked(null); setAnswers(next)
-      if (next.length >= book.questions.length) {
+      if (next.length >= questions.length) {
         setStep('done')
         track({ name: 'kids_action', props: { action: 'complete', activity: 'read-alone' } })
         void onRecord?.(book.id, mode, next).catch(() => {})
-      } else void play(book.questions[next.length].promptAudio)
+      } else void play(questions[next.length].promptAudio)
     }, 900)
   }
 
@@ -69,16 +74,20 @@ export function PlayTodayBook({ pick, onRecord }: { pick: TodayBookPick; onRecor
         <Image src={flatArt(current.image)} alt={current.imageAlt} width={640} height={420} style={{ width: '100%', height: 'auto', borderRadius: 24, display: 'block' }} />
         {!!current.words?.length && <div aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'flex', justifyContent: 'space-around', alignItems: 'center', pointerEvents: 'none' }}>{current.words.map(word => <KidsFigure key={word.word} word={word} size={150} />)}</div>}
       </div>
-      <p lang="en" style={{ fontSize: 40, fontWeight: 700, color: 'var(--kids-ink, #1f2d3d)' }}>{current.text}</p>
+      {mode === 'together'
+        ? <button type="button" lang="en" className="kids-button" aria-label={`${current.text} 듣기`} onClick={() => void play(current.audio)} style={{ fontSize: 40, fontWeight: 700, color: 'var(--kids-ink, #1f2d3d)', background: 'transparent', minHeight: 44 }}>{current.text}</button>
+        : <p lang="en" style={{ fontSize: 40, fontWeight: 700, color: 'var(--kids-ink, #1f2d3d)' }}>{current.text}</p>}
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
         <button type="button" className="kids-button" aria-label="앞 쪽" disabled={page === 0} onClick={() => show(page - 1)}><ChevronLeft size={32} /></button>
-        <button type="button" className="kids-button" aria-pressed={mode === 'aloud'} aria-label={mode === 'aloud' ? '이 쪽 다시 듣기' : '읽어 줘'} onClick={readToMe}><Volume2 size={32} /><span className="break-keep">{mode === 'aloud' ? '다시 듣기' : '읽어 줘'}</span></button>
-        <button type="button" className="kids-button" aria-label={page + 1 < book.pages.length ? '다음 쪽' : '질문으로'} onClick={() => { if (page + 1 < book.pages.length) show(page + 1); else { stop(); setStep('ask'); void play(book.questions[0].promptAudio) } }}><ChevronRight size={32} /></button>
+        {mode === 'aloud' && <button type="button" className="kids-button" aria-label="이 쪽 다시 듣기" onClick={() => void play(current.audio)}><Volume2 size={32} /><span className="break-keep">다시 듣기</span></button>}
+        {switchable.includes('together') && <button type="button" className="kids-button" data-switch="together" aria-label="같이 읽기로 바꾸기" onClick={() => switchTo('together')}><Hand size={32} /><span className="break-keep">같이 읽어</span></button>}
+        {switchable.includes('aloud') && <button type="button" className="kids-button" data-switch="aloud" aria-label="읽어 주기로 바꾸기" onClick={() => switchTo('aloud')}><Volume2 size={32} /><span className="break-keep">읽어 줘</span></button>}
+        <button type="button" className="kids-button" aria-label={page + 1 < book.pages.length ? '다음 쪽' : '질문으로'} onClick={() => { if (page + 1 < book.pages.length) show(page + 1); else { stop(); setStep('ask'); void play(questions[0].promptAudio) } }}><ChevronRight size={32} /></button>
       </div>
       <p aria-live="polite" className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 22, fontWeight: 700 }}>{page + 1} / {book.pages.length}</p>
     </div>}
     {step === 'ask' && question && <div style={{ display: 'grid', gap: 16, justifyItems: 'center', maxWidth: 820, width: '100%' }}>
-      <p className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 22, fontWeight: 700 }}>질문 {answers.length + 1} / {book.questions.length}</p>
+      <p className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 22, fontWeight: 700 }}>질문 {answers.length + 1} / {questions.length}</p>
       {question.prompt && <p lang="en" style={{ fontSize: 34, fontWeight: 700, color: 'var(--kids-ink, #1f2d3d)', textAlign: 'center' }}>{question.prompt}</p>}
       <button type="button" className="kids-button" aria-label="질문 듣기" onClick={() => void play(question.promptAudio)}><Ear size={36} /></button>
       <div role="group" aria-label="그림 고르기" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>

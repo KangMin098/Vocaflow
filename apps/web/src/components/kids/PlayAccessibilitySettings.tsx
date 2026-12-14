@@ -19,15 +19,15 @@ export function PlayAccessibilitySettings() {
   const [talk, setTalk] = useState(false), [onDevice, setOnDevice] = useState<OnDeviceRecognitionStatus | null>(null)
   const [canInstall, setCanInstall] = useState(false), [pack, setPack] = useState<'idle' | 'working' | 'done' | 'failed'>('idle')
   const live = useRef(true)
-  // 기기 안 인식 확인(SpeechRecognition.available)은 보호자가 이 설정을 펼쳤을 때만 한다 — 일부 Chromium 에서 이 호출이
-  // 렌더러를 멈추게 해(2026-12-14 패드 점검 「Target crashed」) 보호자 문을 여는 것만으로 화면이 죽었다.
-  const [opened, setOpened] = useState(false)
+  // 기기 안 인식 확인(SpeechRecognition.available)은 보호자가 「이 기기에서 확인」을 눌렀을 때만 한다 — 일부 Chromium 에서
+  // 이 호출이 렌더러를 멈추게 해(2026-12-14 패드 점검 「Target crashed」) 마운트·펼치기만으로는 절대 부르지 않는다.
+  const [probe, setProbe] = useState<'idle' | 'checking' | 'done'>('idle')
   useEffect(() => { live.current = true; return () => { live.current = false } }, [])
-  useEffect(() => {
-    if (!opened) return
-    setCanInstall(voiceCommandsInstallSupported())
-    voiceCommandsOnDeviceStatus().then(status => { if (live.current) setOnDevice(status) }, () => { if (live.current) setOnDevice('unavailable') })
-  }, [opened])
+  function checkOnDevice() {
+    if (probe === 'checking') return
+    setProbe('checking'); setCanInstall(voiceCommandsInstallSupported())
+    voiceCommandsOnDeviceStatus().then(status => { if (live.current) { setOnDevice(status); setProbe('done') } }, () => { if (live.current) { setOnDevice('unavailable'); setProbe('done') } })
+  }
   /** 보호자의 클릭 안에서 곧바로 설치를 요청한다(내려받기에는 사용자 동작이 필요). 다시 확인한 상태가 'available' 일 때만 받았다고 말한다. */
   function installPack() {
     if (pack === 'working') return
@@ -56,7 +56,7 @@ export function PlayAccessibilitySettings() {
   }
   function changeHand(next: PlayHand) { feedback(setHand(next)) }
   function changeMotion(next: 'system' | 'on') { const saved = applyMotionPreference(next); setMotion(next); feedback(saved) }
-  return <section className="play-accessibility-settings" aria-label="손과 움직임 설정"><details onToggle={event => { if (event.currentTarget.open) setOpened(true); if (event.currentTarget.open) track({ name: 'kids_action', props: { action: 'guardian_accessibility', activity: 'none' } }) }}>
+  return <section className="play-accessibility-settings" aria-label="손과 움직임 설정"><details onToggle={event => { if (event.currentTarget.open) track({ name: 'kids_action', props: { action: 'guardian_accessibility', activity: 'none' } }) }}>
     <summary><Hand aria-hidden /><span>손에 맞는 배치와 움직임</span><span className="play-accessibility-disclosure" aria-hidden><span className="play-accessibility-expand">펼치기</span><span className="play-accessibility-collapse">접기</span></span></summary>
     <p>이 기기를 함께 쓰는 아이에게 적용됩니다. 글자와 답 그림의 순서는 그대로 두고, 활동의 듣기·도움 단추를 손 가까이 옮깁니다.</p>
     <fieldset disabled={!ready}><legend>활동에서 편한 손</legend><div className="play-accessibility-options" role="group" aria-label="도움 단추 위치">
@@ -80,6 +80,9 @@ export function PlayAccessibilitySettings() {
       <button type="button" aria-pressed={!talk} onClick={() => changeTalk(false)}><MicOff aria-hidden />끄기</button>
       <button type="button" aria-pressed={talk} onClick={() => changeTalk(true)}><Mic aria-hidden />켜기</button>
     </div><p className="break-keep">켜면 동료 놀이에 「말해서 부르기」 단추가 생겨, 아이가 「Sit!」처럼 영어로 말해 동료를 움직입니다. 음성은 이 기기 안에서만 글자로 바뀌고, 기기 안 인식을 쓸 수 없는 기기에서는 단추가 나타나지 않습니다. everyEn은 목소리를 저장하거나 보내지 않습니다. 기본은 꺼져 있고, 꺼 두어도 카드를 눌러 똑같이 놀 수 있습니다.</p>
+      <div className="play-accessibility-options"><button type="button" className="play-voice-probe" onClick={checkOnDevice} disabled={probe === 'checking'} aria-busy={probe === 'checking'} data-voice-probe={probe}><Mic aria-hidden />{probe === 'checking' ? '확인하는 중' : '이 기기에서 확인'}</button></div>
+      {probe === 'idle' && <p className="break-keep" data-voice-probe-note="unchecked">이 기기에서 영어를 기기 안에서 알아들을 수 있는지 아직 확인하지 않았어요. 「이 기기에서 확인」을 눌러 주세요.</p>}
+      {probe === 'checking' && <p className="break-keep" role="status">이 기기에서 확인하고 있어요.</p>}
       {onDevice === 'available' && <p className="break-keep" role={pack === 'done' ? 'status' : 'note'} data-voice-on-device="available">{pack === 'done' ? '영어 음성 인식 팩을 받았어요. 이제 이 기기 안에서 인식해요.' : '이 기기 안에서 인식해요.'}</p>}
       {onDevice === 'downloadable' && <div data-voice-on-device="downloadable">
         <p className="break-keep">{canInstall ? '영어 음성 인식 팩(약 60MB)을 이 기기에 받으면 쓸 수 있어요. 받을 때 마이크는 쓰지 않아요.' : '이 기기에 영어 음성 인식 팩이 아직 없어 지금은 쓸 수 없어요.'}</p>

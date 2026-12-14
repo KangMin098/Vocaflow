@@ -12,7 +12,8 @@ import { projectKidsRewards } from '@/app/kids/_data/rewards'
 const mocks = vi.hoisted(() => ({ refresh: vi.fn(), push: vi.fn() }))
 vi.mock('next/navigation', () => ({ useRouter: () => mocks }))
 vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
-vi.mock('../PlayLocalRecordings', () => ({ PlayLocalRecordingPanel: () => <section aria-label="기기에만 있는 녹음" /> }))
+vi.mock('../PlayLocalRecordings', () => ({ PlayLocalRecordingPanel: () => <section aria-label="기기에만 있는 녹음" />, usePlayLocalRecordings: () => null }))
+vi.mock('@/app/kids/_data/monthly-collection-actions', () => ({ readMonthlyCollection: async () => ({ monthStart: '2026-11-30T15:00:00.000Z', books: [], sentences: [], sayActivityIds: [] }) }))
 const state = { available: true, favorites: [], praise: [], assessments: [], adjustments: [] }
 function bindings(): PlayExpansionBindings { return { childId: 'child-a', state, islands: [{ id: 'sound-island', title: '소리 섬', vLevel: 0, levels: [{ id: 'level-one', title: '첫 소리', order: 1, vLevel: 0, unitIds: ['sky-things'] }, { id: 'level-two', title: '다음 소리', order: 2, vLevel: 0, unitIds: ['colors'] }] }], words: [{ word: 'sun', ko: '해', kind: 'shape', value: 'sun', audio: '/kids/media/curriculum/sun.wav' }], currentUnitId: 'sky-things', completedUnitIds: [], onFavorite: vi.fn().mockResolvedValue(state), onPraise: vi.fn().mockResolvedValue(state), onOpenPraise: vi.fn().mockResolvedValue(state), onLoadAssessment: vi.fn().mockResolvedValue(null), onSubmitAssessment: vi.fn().mockResolvedValue(state), onLevel: vi.fn().mockResolvedValue(state) } }
 const now = new Date('2026-12-08T03:00:00Z')

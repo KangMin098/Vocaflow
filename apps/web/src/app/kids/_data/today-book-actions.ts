@@ -5,9 +5,8 @@
 import { guardianClient, ownedChild, UUID } from './profiles'
 import { loadKidsCurriculum } from './curriculum-server'
 import { learnedWordsOf } from './today-book-server'
-import { bookCoverage, type TodayBookMode } from '@/lib/play-content/book-reads'
+import { bookCoverage, questionCountForIsland, storedBookMode, type TodayBookMode } from '@/lib/play-content/book-reads'
 import { createSupabaseBookReads } from './play-motto-db'
-import { GRADUATION } from '@/lib/play-content/motto'
 import { TODAY_BOOKS_FIXTURE } from '@/lib/play-content/today-books.fixture'
 
 export async function recordTodayBookRead(childId: string, bookId: string, mode: TodayBookMode, responses: { index: number; choice: string }[]): Promise<{ recorded: true }> {
@@ -15,10 +14,11 @@ export async function recordTodayBookRead(childId: string, bookId: string, mode:
   const { db, guardianId } = await guardianClient()
   await ownedChild(db, guardianId, childId)
   const book = TODAY_BOOKS_FIXTURE.find(item => item.id === bookId)
-  if (!book || (mode !== 'alone' && mode !== 'aloud') || !Array.isArray(responses) || responses.length > GRADUATION.questions) throw new Error('잘못된 요청이에요.')
+  if (!book || !['alone', 'together', 'aloud'].includes(mode) || !Array.isArray(responses) || responses.length > questionCountForIsland(book.level)) throw new Error('잘못된 요청이에요.')
   const questionFirstResponses = responses.map(({ index, choice }) => ({ index: Number(index), choice: String(choice), correct: book.questions[Number(index)]?.answer === choice }))
+  // 섬 기본보다 쉬운 방식은 「도움 받아 함」. 같이 읽기는 DB CHECK(alone·aloud)에 맞춰 aloud 로 저장한다(혼자 읽기 근거가 아님).
   const now = new Date()
   const coverage = bookCoverage(book, await learnedWordsOf((await loadKidsCurriculum(childId)).completedCourseIds), now)
-  await createSupabaseBookReads(db, guardianId).record({ childId, bookId, mode, questionFirstResponses, at: now.toISOString(), coverage })
+  await createSupabaseBookReads(db, guardianId).record({ childId, bookId, mode: storedBookMode(mode, book.level), questionFirstResponses, at: now.toISOString(), coverage })
   return { recorded: true }
 }

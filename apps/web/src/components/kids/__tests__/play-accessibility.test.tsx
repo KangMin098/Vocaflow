@@ -29,8 +29,10 @@ function fakeRecognition(initial: string, opts: { install?: boolean } = {}) {
   return state
 }
 const voiceNote = () => host.querySelector('[data-voice-on-device]')
-async function render(key = 'mount') { await act(async () => root.render(<PlayAccessibilityProvider key={key}><PlayAccessibilitySettings /><div lang="en">S · sun · moon</div></PlayAccessibilityProvider>))
-  await act(async () => { const details = host.querySelector('details')!; details.open = true; details.dispatchEvent(new Event('toggle')) }) }
+async function render(key = 'mount', probe = true) { await act(async () => root.render(<PlayAccessibilityProvider key={key}><PlayAccessibilitySettings /><div lang="en">S · sun · moon</div></PlayAccessibilityProvider>))
+  await act(async () => { const details = host.querySelector('details')!; details.open = true; details.dispatchEvent(new Event('toggle')) })
+  // 기기 안 인식 확인은 보호자가 「이 기기에서 확인」을 누를 때만 일어난다
+  if (probe) await act(async () => { [...host.querySelectorAll<HTMLButtonElement>('button')].find(item => item.textContent?.includes('이 기기에서 확인'))!.click() }) }
 function button(text: string) { return [...host.querySelectorAll<HTMLButtonElement>('button')].find(item => item.textContent?.includes(text))! }
 async function click(text: string) { await act(async () => button(text).click()) }
 function hand() { return host.querySelector('.play-accessibility-scope')?.getAttribute('data-play-hand') }
@@ -99,13 +101,18 @@ describe('Play guardian device accessibility', () => {
     await render('reopen'); expect(talk('켜기').getAttribute('aria-pressed')).toBe('true')
     await act(async () => talk('끄기').click()); expect(localStorage.getItem('everyen-play-voice-commands')).toBe('off')
   })
-  it('does not ask the browser for on-device recognition until the guardian opens the settings', async () => {
+  it('never asks the browser for on-device recognition on mount or open — only when the guardian presses the check button', async () => {
     const speech = fakeRecognition('available'); const spy = vi.fn(() => Promise.resolve(speech.status))
     Object.assign((window as unknown as { webkitSpeechRecognition: object }).webkitSpeechRecognition, { available: spy })
-    await act(async () => root.render(<PlayAccessibilityProvider key="closed"><PlayAccessibilitySettings /></PlayAccessibilityProvider>))
+    await render('closed', false)
+    // 펼쳐도 부르지 않는다(Chromium 렌더러 중단 회피)
     expect(spy).not.toHaveBeenCalled(); expect(voiceNote()).toBeNull()
-    await act(async () => { const details = host.querySelector('details')!; details.open = true; details.dispatchEvent(new Event('toggle')) })
+    expect(host.querySelector('[data-voice-probe-note=unchecked]')?.textContent).toContain('이 기기에서 확인')
+    const probe = button('이 기기에서 확인')
+    expect(probe.type).toBe('button'); expect(probe.closest('.play-accessibility-options')).not.toBeNull()
+    await act(async () => probe.click())
     expect(spy).toHaveBeenCalledTimes(1); expect(voiceNote()?.getAttribute('data-voice-on-device')).toBe('available')
+    expect(host.querySelector('[data-voice-probe-note]')).toBeNull()
   })
   it('shows the on-device state the browser reports, without offering a download when the pack is ready or arriving', async () => {
     fakeRecognition('available'); await render()
