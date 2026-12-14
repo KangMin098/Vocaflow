@@ -46,87 +46,124 @@
       "question_ko": "새는 다리가 몇 개야?",
       "answer_en": "A bird has two legs."
     },
-    "level": 2,
+    "level": 1,
     "guide": {
       "version": 1,
       "grade": "A",
-      "island": 2,
-      "learnKo": "동물마다 다리 수가 다르고, 세어 보면 알 수 있어.",
-      "question": {
-        "promptKo": "다리가 여덟 개인 동물은 누구일까?",
-        "promptEn": "Who has eight legs?",
-        "pictures": [
+      "island": 1,
+      "learnKo": "동물마다 다리 수가 다르고, 세어 보면 알 수 있어요.",
+      "loop": {
+        "kind": "find_count",
+        "question_en": "How many legs?",
+        "options": [
           4,
-          6
-        ],
-        "answer": 6,
-        "evidencePages": [
           6,
-          7
-        ]
+          8
+        ],
+        "evidence_page": 6,
+        "check": {
+          "method": "tap_count",
+          "answer": 8
+        },
+        "estimate_scored": false,
+        "signals": [
+          "title_count",
+          "number_words:two,four,six",
+          "one_animal_per_page"
+        ],
+        "reason": "책 전체가 동물 다리 세기다. 6쪽 거미는 한 그림에 다리 8개가 또렷이 떨어져 있어 눌러 세기에 맞다(표지 아님)."
+      },
+      "page_notes": {
+        "page": 6,
+        "items": [
+          {
+            "label": "leg1",
+            "x": 0.33,
+            "y": 0.43
+          },
+          {
+            "label": "leg2",
+            "x": 0.28,
+            "y": 0.52
+          },
+          {
+            "label": "leg3",
+            "x": 0.33,
+            "y": 0.66
+          },
+          {
+            "label": "leg4",
+            "x": 0.38,
+            "y": 0.73
+          },
+          {
+            "label": "leg5",
+            "x": 0.65,
+            "y": 0.4
+          },
+          {
+            "label": "leg6",
+            "x": 0.72,
+            "y": 0.5
+          },
+          {
+            "label": "leg7",
+            "x": 0.69,
+            "y": 0.64
+          },
+          {
+            "label": "leg8",
+            "x": 0.61,
+            "y": 0.71
+          }
+        ],
+        "count": 8
       },
       "linkKind": "move",
       "abilities": [
         "count",
-        "compare",
-        "classify"
+        "observe"
       ],
       "hasFacts": true,
       "isExplorationUnit": false,
       "moments": {
         "open": {
-          "parentKo": "이 책은 다리를 세는 책이야. 다리가 제일 많을 것 같은 동물을 골라 볼래?",
-          "parentTipKo": "왜 골랐는지 들어만 주고 맞고 틀림은 따지지 않아요.",
-          "en": "Who has the most legs?",
-          "pipKo": "나는 이 동물을 골랐어! 너는 어떤 동물이야?",
-          "answer": {
-            "kind": "pick",
-            "pictures": [
-              0,
-              2,
-              6
-            ]
-          },
-          "laterLineKo": "{child}는 처음에 [그림]의 동물이 다리가 제일 많을 거라고 골랐어요.",
+          "parentKo": "거미 다리가 몇 개일 것 같아? 4, 6, 8 중에 하나 골라 봐.",
+          "parentTipKo": "어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.",
+          "en": "How many legs?",
+          "pipKo": "거미 다리, 몇 개일까? 나는 궁금해! 너는 몇 개 같아?",
+          "laterLineKo": "{child}는 [어림]이라고 어림했고, 세어 보니 [확인]이었어요.",
           "replies": [
-            "그 동물 골랐구나!",
-            "다리를 같이 세어 보자.",
-            "나도 궁금했어."
+            "좋은 어림이야!",
+            "이제 세어 보자.",
+            "나도 궁금해."
           ]
         },
         "point": {
-          "parentKo": "아까 고른 동물을 다시 찾아서 다리를 하나씩 같이 세어 보자.",
-          "parentTipKo": "같은 그림을 다시 찾아 세기만 해도 충분해요.",
+          "parentKo": "6쪽에서 거미 다리를 하나씩 눌러 세어 보자. 아까 어림이랑 같아?",
+          "parentTipKo": "어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.",
           "en": "Let's count the legs.",
-          "pipKo": "하나, 둘… 나랑 같이 세자!",
-          "answer": {
-            "kind": "pick",
-            "pictures": [
-              0,
-              2,
-              6
-            ]
-          },
-          "laterLineKo": "{child}는 [그림]을 다시 찾아서 다리를 하나씩 세어 봤어요.",
+          "pipKo": "하나씩 눌러 보자. 하나, 둘, 셋…",
+          "laterLineKo": "{child}는 [어림]이라고 어림했고, 세어 보니 [확인]이었어요.",
           "replies": [
             "끝까지 셌네!",
-            "다리가 몇 개였어?",
-            "같이 세어서 좋았어."
+            "세어 보니 알겠지?",
+            "천천히 잘 셌어."
           ]
         },
         "link": {
-          "parentKo": "우리 다리는 몇 개일까? 새처럼 두 다리로 깡충깡충 걸어 보자.",
-          "parentTipKo": "넓고 미끄럽지 않은 곳에서 해요. 몇 걸음이면 충분해요.",
-          "en": "I have two legs.",
-          "pipKo": "나도 두 다리로 깡충! 너도 해 봐!",
+          "parentKo": "우리 다리는 몇 개일까? 하나씩 짚으며 세고, 두 다리로 깡충 뛰어 보자.",
+          "parentTipKo": "어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.",
+          "en": "How many legs? Two!",
+          "pipKo": "내 다리도 세어 볼래? 하나, 둘! 깡충!",
           "answer": {
             "kind": "did_it"
           },
-          "laterLineKo": "{child}는 새처럼 두 다리로 깡충깡충 걸어 봤어요.",
+          "laterLineKo": "{child}는 자기 다리를 세고 두 다리로 깡충 뛰어 봤어요.",
           "replies": [
-            "정말 새 같았어!",
-            "우리 다리는 두 개구나.",
-            "같이 해서 재미있었어."
+            "잘 세었어!",
+            "몇 개였는지 말해 줘.",
+            "같이 해서 좋았어."
           ]
         }
       }

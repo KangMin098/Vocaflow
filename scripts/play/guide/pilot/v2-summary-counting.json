@@ -1,0 +1,132 @@
+{
+  "generated": "2026-12-15",
+  "contract": "guide-pack v2 loop",
+  "books": [
+    {
+      "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+      "title": "Let's Count Legs",
+      "loop": {
+        "kind": "find_count",
+        "question_en": "How many legs?",
+        "options": [
+          4,
+          6,
+          8
+        ],
+        "evidence_page": 6,
+        "check": {
+          "method": "tap_count",
+          "answer": 8
+        },
+        "estimate_scored": false,
+        "signals": [
+          "title_count",
+          "number_words:two,four,six",
+          "one_animal_per_page"
+        ],
+        "reason": "책 전체가 동물 다리 세기다. 6쪽 거미는 한 그림에 다리 8개가 또렷이 떨어져 있어 눌러 세기에 맞다(표지 아님)."
+      },
+      "verdict": "SAME — open「How many legs?」(어림 4, 6, 8) = point 6쪽 거미 다리 눌러 세기(8) = link 집에서 세기(move)",
+      "missing": [
+        "page_notes.unconfirmed",
+        "voice.open",
+        "voice.point",
+        "voice.link",
+        "voice.pipOpen",
+        "voice.pipPoint",
+        "voice.pipLink",
+        "variant.parentKo",
+        "variant.pip"
+      ],
+      "unexpected_missing": [],
+      "image_count": 8,
+      "answer": 8,
+      "count_match": true,
+      "notes_minutes": 3
+    },
+    {
+      "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+      "title": "How Many?",
+      "loop": {
+        "kind": "find_count",
+        "question_en": "How many fish?",
+        "options": [
+          4,
+          5,
+          6
+        ],
+        "evidence_page": 4,
+        "check": {
+          "method": "tap_count",
+          "answer": 5
+        },
+        "estimate_scored": false,
+        "signals": [
+          "title_how_many",
+          "repeated_fish_scenes",
+          "word:many"
+        ],
+        "reason": "제목·본문이 「How many」 세기다. 4쪽은 주황 2·분홍 3, 다섯 마리가 겹치지 않아 눌러 세기에 맞다. 1판의 더하기(2+3)는 섬 1 밖이라 세기로 줄였다."
+      },
+      "verdict": "SAME — open「How many fish?」(어림 4, 5, 6) = point 4쪽 물고기 눌러 세기(5) = link 집에서 세기(find)",
+      "missing": [
+        "page_notes.unconfirmed",
+        "voice.open",
+        "voice.point",
+        "voice.link",
+        "voice.pipOpen",
+        "voice.pipPoint",
+        "voice.pipLink",
+        "variant.parentKo",
+        "variant.pip"
+      ],
+      "unexpected_missing": [],
+      "image_count": 5,
+      "answer": 5,
+      "count_match": true,
+      "notes_minutes": 2
+    },
+    {
+      "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+      "title": "Can We Count Our Cats?",
+      "loop": {
+        "kind": "find_count",
+        "question_en": "How many cats?",
+        "options": [
+          2,
+          3,
+          4
+        ],
+        "evidence_page": 3,
+        "check": {
+          "method": "tap_count",
+          "answer": 3
+        },
+        "estimate_scored": false,
+        "signals": [
+          "title_count",
+          "number_words:one,two,three",
+          "word:cat"
+        ],
+        "reason": "세기 책이다. 1판 근거(9쪽)는 고양이 1마리뿐이고 「아홉 마리가 된 까닭」은 까닭 유형(섬 4)이라 섬 1에 맞지 않는다. 3쪽 부엌 그림의 고양이 3마리로 바꿨다(상자 위 생쥐는 세지 않는다)."
+      },
+      "verdict": "SAME — open「How many cats?」(어림 2, 3, 4) = point 3쪽 고양이 눌러 세기(3) = link 집에서 세기(find)",
+      "missing": [
+        "page_notes.unconfirmed",
+        "voice.open",
+        "voice.point",
+        "voice.link",
+        "voice.pipOpen",
+        "voice.pipPoint",
+        "voice.pipLink",
+        "variant.parentKo",
+        "variant.pip"
+      ],
+      "unexpected_missing": [],
+      "image_count": 3,
+      "answer": 3,
+      "count_match": true,
+      "notes_minutes": 2
+    }
+  ]
+}

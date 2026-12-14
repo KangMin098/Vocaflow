@@ -47,25 +47,68 @@
       "question_ko": "물고기는 모두 몇 마리였어?",
       "answer_en": "I see five fish."
     },
-    "level": 3,
+    "level": 1,
     "guide": {
       "version": 1,
       "grade": "B",
-      "island": 3,
-      "learnKo": "두 무리를 더하면 모두 몇인지 셀 수 있어.",
-      "question": {
-        "promptKo": "물고기 두 마리에 세 마리가 더 오면, 모두 몇 마리인 그림일까?",
-        "promptEn": "How many fish?",
-        "pictures": [
-          2,
+      "island": 1,
+      "learnKo": "물고기가 몇 마리인지 하나씩 세어 봐요.",
+      "loop": {
+        "kind": "find_count",
+        "question_en": "How many fish?",
+        "options": [
           4,
+          5,
           6
         ],
-        "answer": 4,
-        "evidencePages": [
-          3,
-          4
-        ]
+        "evidence_page": 4,
+        "check": {
+          "method": "tap_count",
+          "answer": 5
+        },
+        "estimate_scored": false,
+        "signals": [
+          "title_how_many",
+          "repeated_fish_scenes",
+          "word:many"
+        ],
+        "reason": "제목·본문이 「How many」 세기다. 4쪽은 주황 2·분홍 3, 다섯 마리가 겹치지 않아 눌러 세기에 맞다. 1판의 더하기(2+3)는 섬 1 밖이라 세기로 줄였다."
+      },
+      "page_notes": {
+        "page": 4,
+        "items": [
+          {
+            "label": "fish1",
+            "x": 0.26,
+            "y": 0.28,
+            "group": "orange"
+          },
+          {
+            "label": "fish2",
+            "x": 0.28,
+            "y": 0.55,
+            "group": "orange"
+          },
+          {
+            "label": "fish3",
+            "x": 0.62,
+            "y": 0.25,
+            "group": "pink"
+          },
+          {
+            "label": "fish4",
+            "x": 0.75,
+            "y": 0.48,
+            "group": "pink"
+          },
+          {
+            "label": "fish5",
+            "x": 0.57,
+            "y": 0.8,
+            "group": "pink"
+          }
+        ],
+        "count": 5
       },
       "linkKind": "find",
       "abilities": [
@@ -73,60 +116,45 @@
         "observe"
       ],
       "hasFacts": false,
+      "isExplorationUnit": false,
       "moments": {
         "open": {
-          "parentKo": "이 책은 동물을 세는 책이야. 동물이 제일 많이 모인 그림을 골라 볼래?",
-          "parentTipKo": "고른 그림을 칭찬하고, 세는 것은 다음 순간에 같이 해요.",
-          "en": "How many can you see?",
-          "pipKo": "나는 이 그림에 동물이 제일 많은 것 같아! 너는?",
-          "answer": {
-            "kind": "pick",
-            "pictures": [
-              2,
-              6,
-              12
-            ]
-          },
-          "laterLineKo": "{child}는 처음에 [그림]에 동물이 제일 많다고 골랐어요.",
+          "parentKo": "물고기가 몇 개일 것 같아? 4, 5, 6 중에 하나 골라 봐.",
+          "parentTipKo": "어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.",
+          "en": "How many fish?",
+          "pipKo": "물고기, 몇 개일까? 나는 궁금해! 너는 몇 개 같아?",
+          "laterLineKo": "{child}는 [어림]이라고 어림했고, 세어 보니 [확인]이었어요.",
           "replies": [
-            "그 그림 골랐구나!",
-            "몇 마리인지 같이 세어 보자.",
-            "나도 그 그림이 궁금했어."
+            "좋은 어림이야!",
+            "이제 세어 보자.",
+            "나도 궁금해."
           ]
         },
         "point": {
-          "parentKo": "아까 고른 그림을 다시 찾아서 하나씩 손가락으로 같이 세어 보자.",
-          "parentTipKo": "같은 그림을 다시 찾아 세기만 해도 충분해요. 천천히 함께 세어 주세요.",
-          "en": "Let's count them!",
-          "pipKo": "하나, 둘, 셋… 나랑 같이 세자!",
-          "answer": {
-            "kind": "pick",
-            "pictures": [
-              2,
-              6,
-              12
-            ]
-          },
-          "laterLineKo": "{child}는 [그림]을 다시 찾아서 동물을 하나씩 세어 봤어요.",
+          "parentKo": "4쪽에서 물고기를 하나씩 눌러 세어 보자. 아까 어림이랑 같아?",
+          "parentTipKo": "어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.",
+          "en": "Let's count the fish.",
+          "pipKo": "하나씩 눌러 보자. 하나, 둘, 셋…",
+          "laterLineKo": "{child}는 [어림]이라고 어림했고, 세어 보니 [확인]이었어요.",
           "replies": [
             "끝까지 셌네!",
-            "손가락으로 잘 짚었어.",
-            "같이 세니까 재미있었어."
+            "세어 보니 알겠지?",
+            "천천히 잘 셌어."
           ]
         },
         "link": {
-          "parentKo": "집에서 양말을 두 무리로 나눠 놓고, 모두 몇 개인지 같이 세어 보자.",
-          "parentTipKo": "숫자가 커지지 않게 열 개 안쪽으로 해요. 세어 본 것으로 충분해요.",
-          "en": "I can see ten.",
-          "pipKo": "모두 몇 개였어? 나한테 알려 줘!",
+          "parentKo": "우리 집에서 같은 것이 여러 개 있는 걸 찾아서 하나씩 세어 보자. 컵이나 신발도 좋아.",
+          "parentTipKo": "어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.",
+          "en": "How many? Let us count!",
+          "pipKo": "집에서 여러 개 있는 걸 찾아 같이 세자!",
           "answer": {
             "kind": "did_it"
           },
-          "laterLineKo": "{child}는 집에서 양말 두 무리를 모아 모두 몇 개인지 세어 봤어요.",
+          "laterLineKo": "{child}는 집에서 같은 것을 찾아 하나씩 세어 봤어요.",
           "replies": [
-            "와, 다 셌구나!",
-            "몇 개였는지 영어로 말해 볼까?",
-            "같이 세어서 좋았어."
+            "잘 세었어!",
+            "몇 개였는지 말해 줘.",
+            "같이 해서 좋았어."
           ]
         }
       }

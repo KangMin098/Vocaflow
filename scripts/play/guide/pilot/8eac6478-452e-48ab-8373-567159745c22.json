@@ -60,83 +60,97 @@
       "version": 1,
       "grade": "B",
       "island": 3,
-      "learnKo": "동물마다 먹는 방법이 저마다 달라.",
-      "question": {
-        "promptKo": "작은 돌을 삼켜서 먹이를 잘게 부수는 동물은 누구일까?",
-        "promptEn": "Who swallows little stones?",
-        "pictures": [
-          9,
-          10,
-          7
+      "learnKo": "천산갑의 혀와 다리를 대어 보며 무엇이 더 긴지 견줘요",
+      "loop": {
+        "kind": "compare_order",
+        "question_en": "Which is long, tongue or leg?",
+        "options": [
+          "tongue",
+          "leg"
         ],
-        "answer": 10,
-        "evidencePages": [
-          10
+        "evidence_page": 3,
+        "check": {
+          "method": "side_by_side",
+          "answer": "tongue"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p3 「my long, sticky tongue」 — 책 낱말 long",
+          "혀가 개미 굴까지 길게 뻗은 그림",
+          "다리는 짧고 굵음"
+        ],
+        "reason": "3쪽 한 그림 안에 길이가 확 다른 혀와 다리가 있어 두 부분을 대어 보기로 확인할 수 있다. 섬 3 견주기·차례. 다른 쪽은 동물 하나씩이라 모으기 근거가 약함."
+      },
+      "page_notes": {
+        "page": 3,
+        "items": [
+          {
+            "label": "tongue",
+            "x": 0.83,
+            "y": 0.53
+          },
+          {
+            "label": "leg",
+            "x": 0.49,
+            "y": 0.5
+          }
+        ],
+        "pairs": [
+          [
+            "tongue",
+            "leg"
+          ]
         ]
       },
-      "linkKind": "move",
+      "linkKind": "together",
       "abilities": [
         "observe",
-        "compare"
+        "compare",
+        "measure"
       ],
       "hasFacts": true,
       "moments": {
         "open": {
-          "parentKo": "이 책에는 신기하게 먹는 동물이 많이 나와. 제일 신기하게 먹을 것 같은 동물을 골라 볼래?",
-          "parentTipKo": "왜 골랐는지 들어만 주고 맞고 틀림은 따지지 않아요.",
-          "en": "How do you eat?",
-          "pipKo": "나는 이 동물이 궁금해! 너는 어떤 동물을 골랐어?",
-          "answer": {
-            "kind": "pick",
-            "pictures": [
-              1,
-              3,
-              9
-            ]
-          },
-          "laterLineKo": "{child}는 처음에 [그림]의 동물이 제일 신기하게 먹을 것 같다고 골랐어요.",
+          "parentKo": "천산갑 혀랑 다리 중에 뭐가 더 길까? 하나 골라 봐.",
+          "parentTipKo": "틀리게 골라도 고쳐 주지 마세요. 짚기에서 직접 대어 봐요.",
+          "en": "Which is long, tongue or leg?",
+          "pipKo": "혀일까, 다리일까? 너는 뭐가 더 길 것 같아?",
+          "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
           "replies": [
-            "와, 그 동물 골랐구나!",
-            "어떻게 먹는지 같이 보자.",
-            "나도 그 동물이 궁금했어."
+            "재밌는 생각이다!",
+            "같이 대어 보자.",
+            "잘 골랐어."
           ]
         },
         "point": {
-          "parentKo": "아까 고른 동물을 다시 찾아보자. 그 동물은 어떻게 먹는다고 했지?",
-          "parentTipKo": "같은 그림을 다시 찾기만 해도 충분해요. 책 글을 함께 짚어 읽어 주세요.",
-          "en": "I eat upside down!",
-          "pipKo": "찾았다! 이 동물은 이렇게 먹는대!",
-          "answer": {
-            "kind": "pick",
-            "pictures": [
-              1,
-              3,
-              9
-            ]
-          },
-          "laterLineKo": "{child}는 [그림]을 다시 찾아서 그 동물이 어떻게 먹는지 알아봤어요.",
+          "parentKo": "3쪽 그림에서 혀랑 다리를 나란히 대어 보자. 어느 쪽이 더 길어?",
+          "parentTipKo": "손가락 두 개로 길이를 재서 옮겨 보면 쉬워요.",
+          "en": "The tongue is long.",
+          "pipKo": "혀랑 다리를 나란히 놓아 줘! 뭐가 더 길어?",
+          "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
           "replies": [
-            "다시 찾았네!",
-            "그렇게 먹는구나, 신기하다.",
-            "같이 읽어서 좋았어."
+            "대어 보니 알겠지?",
+            "눈으로 잘 견줬어!",
+            "꼼꼼하다!"
           ]
         },
         "link": {
-          "parentKo": "기린처럼 목을 쭉 뻗어서 높은 곳까지 손을 뻗어 보자.",
-          "parentTipKo": "넘어지지 않게 넓은 곳에서 해요. 한 번만 해도 충분해요.",
-          "en": "I stretch my neck up high.",
-          "pipKo": "나도 기린처럼 쭉 뻗어 볼게! 너도 해 봐!",
+          "parentKo": "끈을 혀처럼 쭉 펴고, 우리 팔이랑 다리에 대어 보자. 뭐가 더 길까?",
+          "parentTipKo": "끈은 목에 감지 말고 바닥에서만 대어 보세요.",
+          "en": "Which is long, arm or leg?",
+          "pipKo": "끈으로 대어 보고 뭐가 더 긴지 알려 줘!",
+          "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
+          "replies": [
+            "우와, 직접 재 봤구나!",
+            "또 뭘 대어 볼까?",
+            "길이 박사네!"
+          ],
           "answer": {
             "kind": "did_it"
-          },
-          "laterLineKo": "{child}는 기린처럼 목을 쭉 뻗어 높은 곳에 손을 뻗어 봤어요.",
-          "replies": [
-            "와, 정말 기린 같았어!",
-            "어디까지 닿았어?",
-            "같이 해서 재미있었어."
-          ]
+          }
         }
-      }
+      },
+      "materialsKo": "끈 한 줄(또는 종이띠)"
     }
   }
 }
