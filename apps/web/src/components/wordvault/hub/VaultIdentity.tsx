@@ -137,7 +137,7 @@ export function VaultIdentity({
                 <Icon aria-hidden size={22} strokeWidth={1.4} style={{ color: BUCKET_META[state].color }} />
                 {BUCKET_META[state].label}
               </dt>
-              <dd className="mt-3 flex items-baseline gap-3 font-display text-[40px] font-[400] leading-none">
+              <dd className={`mt-3 flex items-baseline gap-3 font-display text-[40px] font-[400] leading-none ${buckets[state] === 0 ? 'opacity-55' : ''}`}>
                 {NF.format(buckets[state])}
                 <span className="text-[13px]">{total > 0 ? Math.round(buckets[state] / total * 100) : 0}%</span>
               </dd>
