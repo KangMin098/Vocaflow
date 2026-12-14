@@ -119,7 +119,7 @@
     --on-ju: var(--ju-ink);
     --ju: var(--p);
     --on-deep: var(--ju-ink);
-    min-height: 300px;
+    min-height: 0;
     padding: 0;
     border: 0;
     border-radius: 0;
