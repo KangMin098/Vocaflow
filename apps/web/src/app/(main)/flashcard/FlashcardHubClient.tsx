@@ -25,7 +25,20 @@ const ALL = 'all'
 /** 아래 세션 카드 미리보기 칸 수 — 20칸 전부는 표처럼 길었다(13회차 3인 공통). 두 줄(5×2)에서 하나는 「+N장」. */
 const DECK_PREVIEW = 9
 
-export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; streak: number | null }) {
+export interface FirstCard {
+  pos: string | null
+  example: string | null
+}
+
+export function FlashcardHubClient({
+  queue,
+  streak,
+  firstCard = null,
+}: {
+  queue: SessionQueue
+  streak: number | null
+  firstCard?: FirstCard | null
+}) {
   const total = queue.words.length
   const steps = useMemo(() => LENGTH_STEPS.filter((n) => n < total), [total])
   // 기본은 20장 — 있으면 그것, 없으면 전체. (Cognitive Load: 한 번에 20장이 기존 권장값)
@@ -71,7 +84,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
         aria-label="복습 카드"
         className="grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14"
       >
-        <CardStage words={queue.words.slice(0, 3)} total={sessionSize} />
+        <CardStage words={queue.words.slice(0, 3)} total={sessionSize} detail={firstCard} />
 
         <div className="flex min-w-0 flex-col gap-5">
           <div>
@@ -207,7 +220,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
  * 카드 무대 — 이번 세션에서 먼저 만날 카드를 실제 크기에 가깝게 세운다. 앞 장은 단어만(뜻은 가린다 — 회상 전 정답 노출 금지),
  * 뒤 두 장은 모서리만 겹친다. 장면 그림은 두지 않는다 — 5회차 3인 모두 「카드 학습과 무관한 장식」으로 읽었다. 카드 더미 자체가 그림이다.
  */
-function CardStage({ words, total }: { words: QueuedWord[]; total: number }) {
+function CardStage({ words, total, detail }: { words: QueuedWord[]; total: number; detail: FirstCard | null }) {
   const first = words[0]
   return (
     <div className="relative flex min-h-[300px] flex-col items-center justify-center px-2 py-8 md:min-h-[360px] lg:min-h-[400px]">
@@ -237,7 +250,17 @@ function CardStage({ words, total }: { words: QueuedWord[]; total: number }) {
                 <span lang="en" className="font-english text-[length:var(--fs-44)] font-[600] leading-none text-[var(--t1)]">
                   {first.word}
                 </span>
-                <span className="font-body text-[length:var(--fs-15)] text-[var(--t2)]">뜻을 떠올린 뒤 뒤집어요</span>
+                {detail?.pos && (
+                  <span className="font-english text-[length:var(--fs-15)] italic text-[var(--t2)]">{detail.pos}</span>
+                )}
+                {/* 예문은 단어 자리를 비워 보여 준다 — 뜻을 말하지 않고 맥락만 준다(앞면이 인출 단서로 남는다). */}
+                {detail?.example ? (
+                  <span lang="en" className="max-w-[420px] text-center font-english text-[length:var(--fs-17)] leading-snug text-[var(--t2)]">
+                    {blankOut(detail.example, first.word)}
+                  </span>
+                ) : (
+                  <span className="font-body text-[length:var(--fs-15)] text-[var(--t2)]">뜻을 떠올린 뒤 뒤집어요</span>
+                )}
               </div>
               <span className="inline-flex items-center justify-center gap-1.5 self-center font-display text-[length:var(--fs-13)] font-[600] text-[var(--t2)]">
                 <RotateCcw size={14} aria-hidden strokeWidth={2.25} />
@@ -249,4 +272,11 @@ function CardStage({ words, total }: { words: QueuedWord[]; total: number }) {
       )}
     </div>
   )
+}
+
+/** 예문 속 표제어(와 흔한 굴절형)를 밑줄 칸으로 바꾼다. 못 찾으면 예문 그대로 — 지어내지 않는다. */
+export function blankOut(sentence: string, word: string): string {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const re = new RegExp(`\\b${escaped}(s|es|ed|d|ing)?\\b`, 'gi')
+  return sentence.replace(re, '_____')
 }

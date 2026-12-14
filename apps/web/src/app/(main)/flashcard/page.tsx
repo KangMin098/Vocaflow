@@ -68,6 +68,26 @@ function FlashcardHubUnavailable() {
   )
 }
 
+/** 첫 카드의 품사 · 대표 예문. 사전 조회 실패는 「없음」으로 — 허브를 막지 않는다. */
+async function readFirstCard(
+  client: SupabaseClient<Database>,
+  word: string | undefined,
+): Promise<{ pos: string | null; example: string | null } | null> {
+  if (!word) return null
+  try {
+    const { data, error } = await client
+      .from('shared_dictionary')
+      .select('primary_pos, example_en')
+      .eq('word', word.toLowerCase())
+      .maybeSingle()
+    if (error || !data) return null
+    const example = typeof data.example_en === 'string' && data.example_en.length <= 140 ? data.example_en : null
+    return { pos: data.primary_pos ?? null, example }
+  } catch {
+    return null
+  }
+}
+
 export default async function FlashcardHubPage() {
   const client = (await createClient()) as unknown as SupabaseClient<Database>
   const viewer = await readViewer(client)
@@ -79,6 +99,10 @@ export default async function FlashcardHubPage() {
     fetchGrowthStats(),
   ])
 
+  // 첫 카드 앞면 — 비교 채점 3인이 「빈 카드」를 반복 지적(13회차). 품사와 대표 예문 한 줄을 사전에서 읽는다.
+  // 없거나 실패하면 그 줄만 비운다 — 앞면은 단어만으로도 성립한다.
+  const firstCard = await readFirstCard(client, queue.words[0]?.word)
+
   // 활동(daily_activity)을 읽지 못했으면 streak 0 은 측정값이 아니다 — null 로 넘겨 「—」(T-0432). 비로그인(growth null)도 같다.
-  return <FlashcardHubClient queue={queue} streak={growth && !growth.activityUnavailable ? growth.streak : null} />
+  return <FlashcardHubClient queue={queue} firstCard={firstCard} streak={growth && !growth.activityUnavailable ? growth.streak : null} />
 }
