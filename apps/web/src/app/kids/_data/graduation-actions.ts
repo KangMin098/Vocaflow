@@ -18,7 +18,13 @@ import { guardianClient, ownedChild } from './profiles'
 import { loadPlayCatalog } from './bundle-server'
 import { seenMaterial, type PriorReceiptRow } from './receipt-response'
 import { loadPlayGrowth } from './word-memory-server'
-import { graduationStore } from './graduation-store'
+import { createAdminClient } from '@/lib/supabase/admin'
+import { graduationStoreOverride, supabaseGraduationStore, type GraduationStore } from './graduation-store'
+
+/** 보호자 소유 확인(ownedChild) 뒤에만 만든다. service_role 클라이언트는 서버 안에서만 쓰기에 쓴다. */
+function storeFor(db: SupabaseClient): GraduationStore {
+  return graduationStoreOverride() ?? supabaseGraduationStore(db, createAdminClient() as unknown as SupabaseClient)
+}
 
 export type PlayGraduationView =
   | { state: 'locked' }
@@ -45,24 +51,25 @@ async function resolve(childId: string, preview: boolean, now: Date) {
   const { db, guardianId } = await guardianClient()
   await ownedChild(db, guardianId, childId)
   if (preview && !(await getAdminUser())) throw new Error(ERROR)
-  const attempts = await graduationStore().list(guardianId, childId)
+  const store = storeFor(db)
+  const attempts = await store.list(guardianId, childId)
   const used = attempts.filter(item => !item.preview).map(item => item.setId)
   const outcome = graduationOutcome(attempts)
   if (preview) {
     const set = pickUnseenSet(GRADUATION_MATERIAL_SETS, [], []) ?? GRADUATION_MATERIAL_SETS[0]
-    return { db, guardianId, view: { state: 'ready', preview: true, attemptNo: 0, set, outcome } as PlayGraduationView }
+    return { db, guardianId, store, view: { state: 'ready', preview: true, attemptNo: 0, set, outcome } as PlayGraduationView }
   }
   const growth = await loadPlayGrowth(childId, now)
-  if (!graduationEligible(growth?.stairs)) return { db, guardianId, view: { state: 'locked' } as PlayGraduationView }
+  if (!graduationEligible(growth?.stairs)) return { db, guardianId, store, view: { state: 'locked' } as PlayGraduationView }
   const start = canStartAttempt(attempts, now)
-  if (!start.ok) return { db, guardianId, view: { state: start.reason === 'done' ? 'done' : 'wait', outcome } as PlayGraduationView }
+  if (!start.ok) return { db, guardianId, store, view: { state: start.reason === 'done' ? 'done' : 'wait', outcome } as PlayGraduationView }
   const reviewed = GRADUATION_MATERIAL_SETS.filter(runnableForReal)
-  if (!reviewed.length) return { db, guardianId, view: { state: 'unavailable', reason: 'no-reviewed-materials' } as PlayGraduationView }
+  if (!reviewed.length) return { db, guardianId, store, view: { state: 'unavailable', reason: 'no-reviewed-materials' } as PlayGraduationView }
   const seen = await seenFor(db, guardianId, childId)
-  if (!seen) return { db, guardianId, view: { state: 'unavailable', reason: 'unreadable' } as PlayGraduationView }
+  if (!seen) return { db, guardianId, store, view: { state: 'unavailable', reason: 'unreadable' } as PlayGraduationView }
   const set = pickUnseenSet(reviewed, seen, used)
-  if (!set) return { db, guardianId, view: { state: 'unavailable', reason: 'no-unseen-materials' } as PlayGraduationView }
-  return { db, guardianId, view: { state: 'ready', preview: false, attemptNo: start.attemptNo, set, outcome } as PlayGraduationView }
+  if (!set) return { db, guardianId, store, view: { state: 'unavailable', reason: 'no-unseen-materials' } as PlayGraduationView }
+  return { db, guardianId, store, view: { state: 'ready', preview: false, attemptNo: start.attemptNo, set, outcome } as PlayGraduationView }
 }
 
 export async function loadPlayGraduation(childId: string, preview = false): Promise<PlayGraduationView> {
@@ -72,10 +79,10 @@ export async function loadPlayGraduation(childId: string, preview = false): Prom
 /** 첫 응답을 받아 서버가 채점·저장한다. 세트는 지금 서버가 고르는 세트와 같아야 한다(다른 세트·본 재료로 바꿔 내지 못한다). */
 export async function submitPlayGraduation(childId: string, setId: string, preview: boolean, responses: GraduationResponses): Promise<PlayGraduationSubmitResult> {
   const now = new Date()
-  const { guardianId, view } = await resolve(childId, preview === true, now)
+  const { guardianId, store, view } = await resolve(childId, preview === true, now)
   if (view.state !== 'ready' || view.set.id !== setId) throw new Error(ERROR)
   const results = gradeGraduation(view.set, responses)
-  const saved = await graduationStore().insert(guardianId, { id: crypto.randomUUID(), childId, setId, day: seoulDay(now), at: now.toISOString(), results, preview: view.preview })
+  const saved = await store.insert(guardianId, { id: crypto.randomUUID(), childId, setId, day: seoulDay(now), at: now.toISOString(), results, preview: view.preview }, responses)
   if (!saved) throw new Error(ERROR)
-  return { results, preview: view.preview, outcome: graduationOutcome(await graduationStore().list(guardianId, childId)) }
+  return { results, preview: view.preview, outcome: graduationOutcome(await store.list(guardianId, childId)) }
 }
