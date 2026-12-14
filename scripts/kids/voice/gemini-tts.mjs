@@ -102,7 +102,8 @@ async function pickModels(key) {
   const listed = await call(`${API}/models?pageSize=200`, null, key)
   const names = (listed.models ?? []).map(m => m.name.replace(/^models\//, ''))
   const tts = names.filter(n => /tts/.test(n))
-  const rank = n => (/pro/.test(n) ? 0 : 10) + (/preview/.test(n) ? 1 : 0) - (Number((n.match(/(\d+(?:\.\d+)?)/) ?? [0, 0])[1]) || 0)
+  // 기본은 비용·한도가 낮은 flash TTS(2026-12-15 사용자 지시). pro 는 --model 로 명시할 때만.
+  const rank = n => (/flash/.test(n) ? 0 : 10) + (/pro/.test(n) ? 20 : 0) + (/preview/.test(n) ? 1 : 0) - (Number((n.match(/(\d+(?:\.\d+)?)/) ?? [0, 0])[1]) || 0)
   const ttsModel = arg('model') || tts.sort((a, b) => rank(a) - rank(b))[0]
   const listen = names.filter(n => /^gemini-[\d.]+-flash$/.test(n)).sort().reverse()[0] || names.find(n => /flash/.test(n) && !/tts|image|live|audio/.test(n))
   if (!ttsModel) throw new Error(`TTS 모델을 찾지 못했다. 사용 가능: ${names.slice(0, 20).join(', ')}`)
