@@ -187,7 +187,7 @@ export function DurabilityLadder({ ladder }: { ladder: Ladder }) {
             <strong className="font-display font-[700] text-[var(--t1)]">
               {formatDuration(champion.days)}
             </strong>
-            을 버텨요.
+            {' '}동안 버텨요.
           </p>
         </aside>
       )}
