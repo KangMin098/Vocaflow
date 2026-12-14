@@ -83,7 +83,7 @@
    "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-point",
    "role": "model",
    "lang": "en",
-   "text": "Cone and pyramid are the same.",
+   "text": "Cone and pyramid have the same point.",
    "new": true
   },
   {
@@ -195,7 +195,7 @@
    "id": "5a487be3-9e43-4535-9898-d63e8ad68a01-pip-open",
    "role": "pip",
    "lang": "ko",
-   "text": "물고기, 몇 개일까? 나는 궁금해! 너는 몇 개 같아?",
+   "text": "물고기, 몇 마리일까? 나는 궁금해! 너는 몇 마리 같아?",
    "new": true
   },
   {
@@ -279,7 +279,7 @@
    "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-pip-open",
    "role": "pip",
    "lang": "ko",
-   "text": "고양이, 몇 개일까? 나는 궁금해! 너는 몇 개 같아?",
+   "text": "고양이, 몇 마리일까? 나는 궁금해! 너는 몇 마리 같아?",
    "new": true
   },
   {

@@ -119,10 +119,10 @@
       "isExplorationUnit": false,
       "moments": {
         "open": {
-          "parentKo": "물고기가 몇 개일 것 같아? 4, 5, 6 중에 하나 골라 봐.",
+          "parentKo": "물고기가 몇 마리일 것 같아? 4, 5, 6 중에 하나 골라 봐.",
           "parentTipKo": "어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.",
           "en": "How many fish?",
-          "pipKo": "물고기, 몇 개일까? 나는 궁금해! 너는 몇 개 같아?",
+          "pipKo": "물고기, 몇 마리일까? 나는 궁금해! 너는 몇 마리 같아?",
           "laterLineKo": "{child}는 [어림]이라고 어림했고, 세어 보니 [확인]이었어요.",
           "replies": [
             "좋은 어림이야!",
