@@ -93,7 +93,7 @@ export function FlashcardHubClient({
               Flashcard
             </p>
             <h1 className="mt-2 break-keep font-editorial text-[length:var(--fs-32)] font-[700] leading-tight text-[var(--t1)]">
-              복습 카드
+              {allNew && !empty ? '새 단어 카드' : '복습 카드'}
             </h1>
             <p className="mt-2 break-keep font-body text-[length:var(--fs-17)] leading-relaxed text-[var(--t2)]">{note}</p>
           </div>
@@ -154,6 +154,8 @@ export function FlashcardHubClient({
           </ul>
 
           {/* 큐 요약 — 아래 따로 있던 「오늘의 큐」 판은 위 지표를 되풀이했다(9회차 3인 공통 1순위). 상태별 수와 먼저 만날 단어를 한 줄로. */}
+          {/* 한 상태뿐이면 위 문구와 같은 말이다 — 섞였거나 비었을 때만 보인다(15회차). */}
+          {(mixedStates || empty) && (
           <div aria-label="이번 세션 구성" className="flex flex-col gap-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-display text-[length:var(--fs-15)] font-[600] text-[var(--t1)]">
@@ -169,10 +171,11 @@ export function FlashcardHubClient({
               </p>
             </div>
           </div>
+          )}
 
           {/* 제거한 단어장 선택기가 하던 약속(자료를 골라 학습)은 자료 화면에 있다 — 링크 한 줄로 남긴다. */}
           <Link href="/text" className="self-start font-display text-[length:var(--fs-15)] font-[600] text-[var(--t2)] underline decoration-dotted underline-offset-4 hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">
-            도서·단어장을 골라 학습하려면 내 자료로
+            도서·단어장에서 골라 학습하기 →
           </Link>
         </div>
       </section>
