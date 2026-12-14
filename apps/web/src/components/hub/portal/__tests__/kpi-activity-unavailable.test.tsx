@@ -53,8 +53,8 @@ describe('/hub KPI — 연속 학습 (T-0409)', () => {
     expect(streakValue(out)).toBe('확인 못 함')
     expect(out).not.toMatch(/연속 학습<\/dt><dd[^>]*><span[^>]*>0일/)
   })
-  it('정말 기록이 없으면 기존처럼 「0일」', () => {
-    expect(streakValue(html({ activeDays: 0, prevActiveDays: 0, streak: 0 }))).toBe('0일')
+  it('정말 기록이 없으면 0 대신 다음 한 걸음 「오늘 시작」(2026-12-15 사용자 결정)', () => {
+    expect(streakValue(html({ activeDays: 0, prevActiveDays: 0, streak: 0 }))).toBe('오늘 시작')
   })
   it('9일 연속이면 「9일」, 다른 KPI 는 그대로', () => {
     const out = html({ activeDays: 7, prevActiveDays: 2, streak: 9 })

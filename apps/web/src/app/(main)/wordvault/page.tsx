@@ -70,10 +70,11 @@ export default async function WordVaultPage({ searchParams }: PageProps) {
     <WordVaultHubChrome activeView="hub">
       {/* 메인은 셸이 칠해진 **뒤에** 흘러 들어온다 — 아래 주석 참조 */}
       <main className="flex-1 overflow-y-auto bg-[var(--canvas,var(--bg2))] pb-12">
-        <div className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-6"><FlowGate kind="wordvault" /></div>
         <Suspense fallback={<WordVaultHubSkeleton />}>
           <HubSection />
         </Suspense>
+        {/* 첫 방문 안내 — 단어장 첫 화면을 실제 자산에 내주고 아래로(2026-12-15 사용자 결정) */}
+        <div className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-6"><FlowGate kind="wordvault" /></div>
       </main>
     </WordVaultHubChrome>
   )
