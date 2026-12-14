@@ -153,7 +153,7 @@ export function TodayFocus({ memory, words = [] }: { memory: TodayMemory; words?
           {words.map((w) => (
             <li key={w.word} className="flex min-w-0 items-baseline gap-2 rounded-[var(--r-md)] bg-[var(--bg2)] px-3 py-2">
               <span className="font-editorial text-[16px] font-[500] text-[var(--t1)]">{w.word}</span>
-              <span className="max-w-[18ch] truncate break-keep font-body text-[12px] text-[var(--t2)]">{w.meaning}</span>
+              <span className="max-w-[12ch] truncate break-keep font-body text-[12px] text-[var(--t2)]">{w.meaning}</span>
             </li>
           ))}
         </ul>
