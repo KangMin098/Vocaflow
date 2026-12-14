@@ -1,0 +1,181 @@
+{
+  "styleGuide": "docs/vocaflow-2.0/PLAY_VISUAL_STYLE.md §5",
+  "status": "draft",
+  "outDir": "apps/web/public/kids/media/phonics-island/readers",
+  "sheets": [
+    {
+      "id": "island3-readers-01",
+      "words": [
+        "shop",
+        "ship",
+        "fish",
+        "cash",
+        "cat",
+        "bus",
+        "chair",
+        "bed",
+        "chocolate",
+        "milk",
+        "catch",
+        "wash",
+        "sing",
+        "grandfather",
+        "mom",
+        "map"
+      ],
+      "prompt": "Create a production vocabulary sprite atlas for our own original everyEn Play English app for elementary children (ages 6-10). Style: clean FLAT VECTOR illustration, crisp outlines, solid color fills with one soft shade step, bright saturated colors, game-app clarity; no felt, clay, watercolor or texture, not toddler-like. Pure WHITE background. EXACT 4 columns by 4 rows of EQUAL cells, no visible grid lines, each picture centered with 14% margin and fully inside its cell. No writing, letters, digits, labels, logos, UI, border, or commercial characters. Original art. Row 1 from left: a small friendly corner SHOP building with awning; a red toy SHIP boat on a little wave; one orange FISH; a few green paper bills and two coins (CASH), no numbers. Row 2 from left: a small orange CAT sitting; a red city BUS side view; a wooden CHAIR; a cozy BED with pillow. Row 3 from left: a brown CHOCOLATE bar partly unwrapped; a glass of MILK; a child's two hands CATCHING a ball in the air; hands WASHING with soap bubbles under a tap. Row 4 from left: a child SINGING with music notes (no letters); a smiling GRANDFATHER with gray hair and glasses; a smiling MOM, upper body; a folded paper MAP with a dotted path."
+    },
+    {
+      "id": "island3-readers-02",
+      "words": [
+        "hat",
+        "north",
+        "south",
+        "think",
+        "morning",
+        "lunch",
+        "month",
+        "kick",
+        "bath",
+        "long",
+        "ticket",
+        "chicken",
+        "ball",
+        "stick",
+        "call",
+        "song"
+      ],
+      "prompt": "Create a production vocabulary sprite atlas for our own original everyEn Play English app for elementary children (ages 6-10). Style: clean FLAT VECTOR illustration, crisp outlines, solid color fills with one soft shade step, bright saturated colors, game-app clarity; no felt, clay, watercolor or texture, not toddler-like. Pure WHITE background. EXACT 4 columns by 4 rows of EQUAL cells, no visible grid lines, each picture centered with 14% margin and fully inside its cell. No writing, letters, digits, labels, logos, UI, border, or commercial characters. Original art. Row 1 from left: a yellow sun HAT; a compass with the needle pointing straight UP (NORTH), no letters; a compass with the needle pointing straight DOWN (SOUTH), no letters; a child THINKING with a hand on chin and a thought bubble. Row 2 from left: a sun rising over hills (MORNING); a lunch tray with rice, soup and fruit (LUNCH); a wall calendar page with blank grid squares (MONTH), no digits; a child's foot KICKING a ball. Row 3 from left: a bathtub with bubbles (BATH); a very LONG green snake stretched out; a paper TICKET stub with a star, no text; a white CHICKEN hen. Row 4 from left: a red and white BALL; a wooden STICK; a child CALLING with hands cupped around the mouth; a few colorful music notes floating (SONG)."
+    },
+    {
+      "id": "island3-readers-03",
+      "words": [
+        "drink",
+        "cake",
+        "wedding",
+        "plan",
+        "bird",
+        "glad",
+        "sad",
+        "shy",
+        "clean",
+        "climb",
+        "draw",
+        "swim",
+        "tree",
+        "rain",
+        "cry",
+        "brave"
+      ],
+      "prompt": "Create a production vocabulary sprite atlas for our own original everyEn Play English app for elementary children (ages 6-10). Style: clean FLAT VECTOR illustration, crisp outlines, solid color fills with one soft shade step, bright saturated colors, game-app clarity; no felt, clay, watercolor or texture, not toddler-like. Pure WHITE background. EXACT 4 columns by 4 rows of EQUAL cells, no visible grid lines, each picture centered with 14% margin and fully inside its cell. No writing, letters, digits, labels, logos, UI, border, or commercial characters. Original art. Row 1 from left: a cup of juice with a straw (DRINK); a birthday CAKE with one candle; a wedding cake and two rings (WEDDING), no people; a notebook page with a drawn plan of boxes and arrows, no letters. Row 2 from left: a small blue BIRD; a child's face very GLAD with a big smile; a child's face SAD with a tear; a child SHY, hiding a blushing face behind hands. Row 3 from left: a sparkling CLEAN plate with shine stars; a child CLIMBING a ladder; a hand DRAWING with a crayon on paper; a child SWIMMING in blue water. Row 4 from left: a leafy green TREE; a gray cloud with RAIN drops; a child CRYING with tears; a child standing BRAVE with fists on hips and a small cape."
+    },
+    {
+      "id": "island3-readers-04",
+      "words": [
+        "fly",
+        "drive",
+        "spaghetti",
+        "smile",
+        "sleep",
+        "friend",
+        "soft",
+        "wet",
+        "big",
+        "fast",
+        "late",
+        "night",
+        "bread",
+        "name",
+        "wake",
+        "bake"
+      ],
+      "prompt": "Create a production vocabulary sprite atlas for our own original everyEn Play English app for elementary children (ages 6-10). Style: clean FLAT VECTOR illustration, crisp outlines, solid color fills with one soft shade step, bright saturated colors, game-app clarity; no felt, clay, watercolor or texture, not toddler-like. Pure WHITE background. EXACT 4 columns by 4 rows of EQUAL cells, no visible grid lines, each picture centered with 14% margin and fully inside its cell. No writing, letters, digits, labels, logos, UI, border, or commercial characters. Original art. Row 1 from left: a butterfly FLYING; a child DRIVING a toy car with steering wheel; a plate of SPAGHETTI with tomato sauce; a big SMILE mouth on a round face. Row 2 from left: a child SLEEPING in bed with Zz-like moon (no letters); two children side by side as FRIENDS, arms around shoulders; a SOFT fluffy pillow; a WET umbrella dripping. Row 3 from left: a BIG elephant next to a tiny mouse; a running shoe with speed lines (FAST); an alarm clock ringing (LATE), no digits; a moon and stars in a dark sky (NIGHT). Row 4 from left: a loaf of BREAD; a blank name tag sticker shape (NAME), no letters; a child WAKING up, stretching arms in bed; an oven with a tray of cookies (BAKE)."
+    },
+    {
+      "id": "island3-readers-05",
+      "words": [
+        "hike",
+        "ice",
+        "note",
+        "top",
+        "write",
+        "home",
+        "school",
+        "telephone",
+        "bell",
+        "clock",
+        "phone",
+        "robot",
+        "compute",
+        "class",
+        "box",
+        "game"
+      ],
+      "prompt": "Create a production vocabulary sprite atlas for our own original everyEn Play English app for elementary children (ages 6-10). Style: clean FLAT VECTOR illustration, crisp outlines, solid color fills with one soft shade step, bright saturated colors, game-app clarity; no felt, clay, watercolor or texture, not toddler-like. Pure WHITE background. EXACT 4 columns by 4 rows of EQUAL cells, no visible grid lines, each picture centered with 14% margin and fully inside its cell. No writing, letters, digits, labels, logos, UI, border, or commercial characters. Original art. Row 1 from left: a child HIKING with a backpack and walking stick on a hill; three blue ICE cubes; a small folded paper NOTE with a heart; a mountain TOP with a little flag. Row 2 from left: a hand WRITING with a pencil, squiggly lines (no letters); a small house HOME with a chimney; a SCHOOL building with a bell tower; an old-style desk TELEPHONE. Row 3 from left: a golden BELL; a round wall CLOCK with hands, no digits; a smartphone PHONE with blank screen; a friendly boxy toy ROBOT. Row 4 from left: a laptop computer (COMPUTE) with blank screen; a CLASSroom with desks and a chalkboard (blank); an open cardboard BOX; a board GAME with dice and pieces (no digits on board)."
+    },
+    {
+      "id": "island3-readers-06",
+      "words": [
+        "sale",
+        "skate",
+        "base",
+        "line",
+        "gray",
+        "hot",
+        "snow",
+        "airplane",
+        "paint",
+        "way",
+        "beach",
+        "sea",
+        "cheese",
+        "street",
+        "goal",
+        "tomato"
+      ],
+      "prompt": "Create a production vocabulary sprite atlas for our own original everyEn Play English app for elementary children (ages 6-10). Style: clean FLAT VECTOR illustration, crisp outlines, solid color fills with one soft shade step, bright saturated colors, game-app clarity; no felt, clay, watercolor or texture, not toddler-like. Pure WHITE background. EXACT 4 columns by 4 rows of EQUAL cells, no visible grid lines, each picture centered with 14% margin and fully inside its cell. No writing, letters, digits, labels, logos, UI, border, or commercial characters. Original art. Row 1 from left: a shopping bag with a tag (SALE), no text; a roller SKATE; a white square baseball BASE pad; three children standing in a LINE. Row 2 from left: a GRAY cloud; a red thermometer and sun (HOT), no digits; a snowman with SNOW flakes; an AIRPLANE in the sky. Row 3 from left: a paint brush and paint pots (PAINT); a road sign with an arrow (WAY), no text; a sandy BEACH with an umbrella; blue SEA waves. Row 4 from left: a wedge of yellow CHEESE with holes; a city STREET with a crosswalk; a soccer GOAL net with a ball inside; a red TOMATO."
+    },
+    {
+      "id": "island3-readers-07",
+      "words": [
+        "textbook",
+        "fruit",
+        "afternoon",
+        "cook",
+        "tooth",
+        "town",
+        "cloud",
+        "flower",
+        "sound",
+        "apartment",
+        "market",
+        "part",
+        "forest",
+        "board",
+        "store",
+        "watermelon"
+      ],
+      "prompt": "Create a production vocabulary sprite atlas for our own original everyEn Play English app for elementary children (ages 6-10). Style: clean FLAT VECTOR illustration, crisp outlines, solid color fills with one soft shade step, bright saturated colors, game-app clarity; no felt, clay, watercolor or texture, not toddler-like. Pure WHITE background. EXACT 4 columns by 4 rows of EQUAL cells, no visible grid lines, each picture centered with 14% margin and fully inside its cell. No writing, letters, digits, labels, logos, UI, border, or commercial characters. Original art. Row 1 from left: a closed school TEXTBOOK with a plain cover; a bowl of FRUIT (apple, banana, grapes); a high bright sun over a park (AFTERNOON); a pot on a stove with steam (COOK). Row 2 from left: a white TOOTH with a smile; a small TOWN of several houses; a white fluffy CLOUD; a pink FLOWER. Row 3 from left: a speaker with sound waves (SOUND); a tall APARTMENT building; an outdoor MARKET stall with fruit and vegetables; a single toy gear PART. Row 4 from left: a FOREST of several pine trees; a skateboard BOARD; a STORE front with a big window; a slice of WATERMELON."
+    },
+    {
+      "id": "island3-readers-08",
+      "words": [
+        "hurry",
+        "center",
+        "shirt",
+        "cover",
+        "autumn",
+        "spring",
+        "winter",
+        "football",
+        "piano",
+        "point",
+        "party",
+        "race",
+        "library",
+        "toy"
+      ],
+      "prompt": "Create a production vocabulary sprite atlas for our own original everyEn Play English app for elementary children (ages 6-10). Style: clean FLAT VECTOR illustration, crisp outlines, solid color fills with one soft shade step, bright saturated colors, game-app clarity; no felt, clay, watercolor or texture, not toddler-like. Pure WHITE background. EXACT 4 columns by 4 rows of EQUAL cells, no visible grid lines, each picture centered with 14% margin and fully inside its cell. No writing, letters, digits, labels, logos, UI, border, or commercial characters. Original art. Row 1 from left: a child HURRYING, running with speed lines; a target with a dot in the CENTER; a blue T-SHIRT; a cloth COVERING a bowl. Row 2 from left: orange and red AUTUMN leaves; blossoming pink SPRING branches; a WINTER scene with snowy pine; a black and white soccer FOOTBALL. Row 3 from left: a small upright PIANO; a child POINTING with a finger at a star; PARTY balloons and confetti; a running RACE finish ribbon with two runners. Row 4 from left: a LIBRARY bookshelf full of books (no text); a TOY teddy bear. Leave the last 2 cells empty white."
+    }
+  ]
+}
