@@ -138,7 +138,9 @@
   .vault-reference > section { min-width: 0; border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; }
   .vault-reference > section > header h2 { font-size: 32px; font-weight: 500; }
   .vault-reference__identity > .grid > div:last-child > div > span:first-child { font-size: 76px; }
-  .vault-reference__identity { grid-column: 1 / -1; }
+  .vault-reference__identity { grid-column: 1; }
+  .vault-reference > section { order: 1; }
+  .vault-reference > .vault-reference__identity, .vault-reference > section[aria-label="학습 자산"] { order: 0; }
   .vault-reference__identity > .grid { grid-template-columns: 136px 1fr; }
   .vault-reference__identity > a { width: fit-content; gap: 24px; padding-right: 24px; }
   .vault-reference [data-vault-book-cover] { border-radius: 8px; box-shadow: none; }
