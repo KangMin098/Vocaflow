@@ -1,0 +1,53 @@
+{ "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d", "title": "Can We Count Our Cats?", "pageCount": 11,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": { "illustration": 1, "word": "cat" },
+    "story": { "source": "original" },
+    "words": ["cat", "one", "two", "three", "tree", "kitchen"],
+    "questions": [
+      { "prompt_ko": "고양이 세 마리가 부엌에서 노는 그림은?", "choices": [2, 3, 7], "answer": 1 },
+      { "prompt_ko": "나무에 아기 고양이가 걸린 그림은?", "choices": [9, 5], "answer": 0 }
+    ],
+    "try": { "kind": "repeat", "note_ko": "쪽마다 고양이를 손가락으로 세며 one, two, three 를 따라 말해요" },
+    "home_mission_ko": "집에 있는 컵이나 신발을 영어로 하나, 둘, 셋 세어 봐요",
+    "talk_card": { "question_ko": "부엌에서 고양이 몇 마리가 놀았어?", "answer_en": "I see three cats." },
+    "level": 3,
+    "guide": {
+      "version": 1, "grade": "B", "island": 3,
+      "learnKo": "그림 속 고양이를 하나씩 세며 영어 숫자를 말해요",
+      "question": { "promptKo": "마지막에 고양이가 아홉 마리가 된 건 어떤 일 때문일까?", "promptEn": "How many cats?", "pictures": [9, 5, 3], "answer": 9, "evidencePages": [9, 10] },
+      "linkKind": "find",
+      "abilities": ["count", "sequence"],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "고양이가 점점 많아지네. 어떤 그림의 고양이를 세어 보고 싶어?",
+          "parentTipKo": "아이가 고른 그림의 고양이를 손가락으로 같이 세면 돼요.",
+          "en": "How many cats?",
+          "pipKo": "나는 고양이 많은 그림이 좋아! 너는 어떤 그림 골랐어?",
+          "answer": { "kind": "pick", "pictures": [2, 3, 8] },
+          "laterLineKo": "○○는 처음에 [그림 A]를 골랐어요. 고양이가 몇 마리였는지 물어봐 주세요.",
+          "replies": ["같이 세어 보자!", "고양이가 많네.", "그 그림 재밌다."]
+        },
+        "point": {
+          "parentKo": "아까 고른 그림을 다시 찾아볼까? 고양이를 하나씩 다시 세어 보자.",
+          "parentTipKo": "숫자가 틀려도 다시 세어 보는 것으로 충분해요.",
+          "en": "One, two, three cats!",
+          "pipKo": "아까 그 그림 어디 있지? 나랑 같이 세어 줘!",
+          "answer": { "kind": "pick", "pictures": [2, 3, 8] },
+          "laterLineKo": "○○는 [그림 A]를 다시 찾아 고양이를 셌어요. 몇 마리였는지 들어 보세요.",
+          "replies": ["하나씩 잘 셌네.", "맞아, 거기 있었지.", "한 번 더 세어 볼까?"]
+        },
+        "link": {
+          "parentKo": "책에서 고양이를 셌지? 우리 집에서 신발을 찾아 영어로 세어 보자.",
+          "parentTipKo": "셋까지만 세어도 충분해요.",
+          "en": "One, two, three!",
+          "pipKo": "몇 개 찾았어? 나한테도 영어로 세어 줘!",
+          "answer": { "kind": "did_it" },
+          "laterLineKo": "○○는 집에서 [물건]을 찾아 영어로 셌어요. 같이 다시 세어 보세요.",
+          "replies": ["우와, 그렇게 많았어?", "같이 또 세어 보자.", "숫자 박사네!"]
+        }
+      }
+    }
+  }
+}

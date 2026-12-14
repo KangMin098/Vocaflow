@@ -1,0 +1,135 @@
+{
+  "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+  "title": "How Many?",
+  "pageCount": 15,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 3,
+      "word": "fish"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "fish",
+      "sun",
+      "fun",
+      "see",
+      "more",
+      "many"
+    ],
+    "questions": [
+      {
+        "prompt_ko": "달팽이가 모두 세 마리가 된 그림은 어디야?",
+        "choices": [
+          2,
+          4
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "돼지가 모두 일곱 마리가 된 그림은 어디야?",
+        "choices": [
+          10,
+          6,
+          8
+        ],
+        "answer": 1
+      }
+    ],
+    "try": {
+      "kind": "repeat",
+      "note_ko": "그림 속 동물을 하나씩 가리키며 How many 를 따라 말해요"
+    },
+    "home_mission_ko": "집에서 같은 물건 두 무리를 모아 모두 몇 개인지 세어 봐요",
+    "talk_card": {
+      "question_ko": "물고기는 모두 몇 마리였어?",
+      "answer_en": "I see five fish."
+    },
+    "level": 3,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 3,
+      "learnKo": "두 무리를 더하면 모두 몇인지 셀 수 있어.",
+      "question": {
+        "promptKo": "물고기 두 마리에 세 마리가 더 오면, 모두 몇 마리인 그림일까?",
+        "promptEn": "How many fish?",
+        "pictures": [
+          2,
+          4,
+          6
+        ],
+        "answer": 4,
+        "evidencePages": [
+          3,
+          4
+        ]
+      },
+      "linkKind": "find",
+      "abilities": [
+        "count",
+        "observe"
+      ],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "이 책은 동물을 세는 책이야. 동물이 제일 많이 모인 그림을 골라 볼래?",
+          "parentTipKo": "고른 그림을 칭찬하고, 세는 것은 다음 순간에 같이 해요.",
+          "en": "How many can you see?",
+          "pipKo": "나는 이 그림에 동물이 제일 많은 것 같아! 너는?",
+          "answer": {
+            "kind": "pick",
+            "pictures": [
+              2,
+              6,
+              12
+            ]
+          },
+          "laterLineKo": "{child}는 처음에 [그림]에 동물이 제일 많다고 골랐어요.",
+          "replies": [
+            "그 그림 골랐구나!",
+            "몇 마리인지 같이 세어 보자.",
+            "나도 그 그림이 궁금했어."
+          ]
+        },
+        "point": {
+          "parentKo": "아까 고른 그림을 다시 찾아서 하나씩 손가락으로 같이 세어 보자.",
+          "parentTipKo": "같은 그림을 다시 찾아 세기만 해도 충분해요. 천천히 함께 세어 주세요.",
+          "en": "Let's count them!",
+          "pipKo": "하나, 둘, 셋… 나랑 같이 세자!",
+          "answer": {
+            "kind": "pick",
+            "pictures": [
+              2,
+              6,
+              12
+            ]
+          },
+          "laterLineKo": "{child}는 [그림]을 다시 찾아서 동물을 하나씩 세어 봤어요.",
+          "replies": [
+            "끝까지 셌네!",
+            "손가락으로 잘 짚었어.",
+            "같이 세니까 재미있었어."
+          ]
+        },
+        "link": {
+          "parentKo": "집에서 양말을 두 무리로 나눠 놓고, 모두 몇 개인지 같이 세어 보자.",
+          "parentTipKo": "숫자가 커지지 않게 열 개 안쪽으로 해요. 세어 본 것으로 충분해요.",
+          "en": "I can see ten.",
+          "pipKo": "모두 몇 개였어? 나한테 알려 줘!",
+          "answer": {
+            "kind": "did_it"
+          },
+          "laterLineKo": "{child}는 집에서 양말 두 무리를 모아 모두 몇 개인지 세어 봤어요.",
+          "replies": [
+            "와, 다 셌구나!",
+            "몇 개였는지 영어로 말해 볼까?",
+            "같이 세어서 좋았어."
+          ]
+        }
+      }
+    }
+  }
+}

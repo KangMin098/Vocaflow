@@ -1,0 +1,53 @@
+{ "bookId": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb", "title": "How Do You Sleep?", "pageCount": 11,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": { "illustration": 0, "word": "bird" },
+    "story": { "source": "original" },
+    "words": ["bird", "sleep", "water", "land", "side"],
+    "questions": [
+      { "prompt_ko": "거꾸로 매달려 자는 동물은?", "choices": [1, 2, 9], "answer": 0 },
+      { "prompt_ko": "손을 잡고 자는 동물은?", "choices": [8, 6], "answer": 1 }
+    ],
+    "try": { "kind": "repeat", "note_ko": "How do you sleep? 를 따라 말하고 동물처럼 자는 흉내를 내요" },
+    "home_mission_ko": "잠자기 전에 오늘 본 동물처럼 자는 흉내를 내 봐요",
+    "talk_card": { "question_ko": "바다코끼리는 어디에서 자?", "answer_en": "I sleep on the land." },
+    "level": 3,
+    "guide": {
+      "version": 1, "grade": "B", "island": 3,
+      "learnKo": "동물마다 자는 모습이 다른 것을 그림으로 비교해요",
+      "question": { "promptKo": "땅 위에서도 물속에서도 자는 동물은 누구일까?", "promptEn": "Who can sleep in the water?", "pictures": [7, 0, 9], "answer": 7, "evidencePages": [7] },
+      "linkKind": "move",
+      "abilities": ["observe", "compare"],
+      "hasFacts": true,
+      "moments": {
+        "open": {
+          "parentKo": "동물들이 다 다르게 자네. 어떤 동물이 자는 모습이 제일 신기해?",
+          "parentTipKo": "아이가 고른 동물 이름만 같이 말해도 충분해요.",
+          "en": "How do you sleep?",
+          "pipKo": "나는 거꾸로 자는 동물이 신기해! 너는 누구 골랐어?",
+          "answer": { "kind": "pick", "pictures": [1, 6, 9] },
+          "laterLineKo": "○○는 처음에 [그림 A]의 동물을 골랐어요. 그 동물이 어떻게 자는지 물어봐 주세요.",
+          "replies": ["정말 신기하다!", "그렇게 자는구나.", "같이 다시 보자."]
+        },
+        "point": {
+          "parentKo": "아까 고른 동물을 다시 찾아볼까? 그 동물은 어떻게 자고 있었지?",
+          "parentTipKo": "몸짓으로 따라 해도 대답이 돼요.",
+          "en": "I sleep upside down.",
+          "pipKo": "아까 그 동물 어디 있지? 나랑 같이 찾아 줘!",
+          "answer": { "kind": "pick", "pictures": [1, 6, 9] },
+          "laterLineKo": "○○는 [그림 A]를 다시 찾았어요. 그 동물 흉내를 내 달라고 해 보세요.",
+          "replies": ["찾았네! 잘 봤어.", "그렇게 자고 있었지.", "흉내 내 볼까?"]
+        },
+        "link": {
+          "parentKo": "오늘 밤 잘 때 책 속 동물처럼 옆으로 누워 자는 흉내를 내 보자.",
+          "parentTipKo": "이불 위에서 천천히 따라 하면 충분해요.",
+          "en": "I sleep on my side.",
+          "pipKo": "어떤 동물처럼 잤어? 내일 나한테 알려 줘!",
+          "answer": { "kind": "did_it" },
+          "laterLineKo": "○○는 [동물]처럼 자는 흉내를 냈어요. 어떤 동물이었는지 물어봐 주세요.",
+          "replies": ["오늘은 나도 따라 할래!", "진짜 그 동물 같다.", "잘 자, 좋은 꿈 꿔."]
+        }
+      }
+    }
+  }
+}

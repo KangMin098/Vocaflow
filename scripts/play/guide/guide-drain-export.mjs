@@ -74,16 +74,16 @@ console.log(`꾸러미 ${bundles?.length ?? 0} · guide 없음 ${todo.length}`)
 const items = []
 const skipped = []
 for (const b of todo) {
-  const { data: book, error: e2 } = await db.from('library_books').select('id,title,illustrations,curation_meta').eq('id', b.book_id).single()
+  const { data: book, error: e2 } = await db.from('library_books').select('id,title,illustrations,curation_metadata').eq('id', b.book_id).single()
   if (e2 || !book) { skipped.push({ bookId: b.book_id, why: e2?.message ?? 'book_missing' }); continue }
   const ills = Array.isArray(book.illustrations) ? [...book.illustrations].sort((x, y) => (x.idx ?? 0) - (y.idx ?? 0)) : []
   const island = Number(b.elements?.level)
-  const { kinds, tags } = pickSignals(book.curation_meta)
+  const { kinds, tags } = pickSignals(book.curation_metadata?.play_slate ?? book.curation_metadata)
   try {
     const input = buildGuideDraftInput({
       bookId: book.id,
       island,
-      topic: topicOf(book.curation_meta, book.title),
+      topic: topicOf(book.curation_metadata, book.title),
       pages: ills.map((x, i) => ({ page: i, text: String(x.text ?? x.alt ?? ''), alt: String(x.alt ?? '') })),
       islandWords: Array.isArray(b.elements?.words) ? b.elements.words.map(String) : [],
       activityKinds: kinds.length ? kinds : ['observe'],

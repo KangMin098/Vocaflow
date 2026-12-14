@@ -1,0 +1,44 @@
+[
+  {
+    "bookId": "8eac6478-452e-48ab-8373-567159745c22",
+    "dropped": [],
+    "missing": [
+      "voice.open",
+      "voice.point",
+      "voice.link",
+      "voice.pipOpen",
+      "voice.pipPoint",
+      "voice.pipLink",
+      "variant.parentKo",
+      "variant.pip"
+    ]
+  },
+  {
+    "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+    "dropped": [],
+    "missing": [
+      "voice.open",
+      "voice.point",
+      "voice.link",
+      "voice.pipOpen",
+      "voice.pipPoint",
+      "voice.pipLink",
+      "variant.parentKo",
+      "variant.pip"
+    ]
+  },
+  {
+    "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+    "dropped": [],
+    "missing": [
+      "voice.open",
+      "voice.point",
+      "voice.link",
+      "voice.pipOpen",
+      "voice.pipPoint",
+      "voice.pipLink",
+      "variant.parentKo",
+      "variant.pip"
+    ]
+  }
+]
