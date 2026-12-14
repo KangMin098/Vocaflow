@@ -6,11 +6,19 @@ import { sfxEnabled } from './sfx'
  * everyEn Play 원어 음성 voice-g1(Gemini TTS · scripts/kids/voice/cast.json).
  * 받아쓰기 검증을 통과한 클립만 색인에 있고, 없는 소리는 원래 녹음을 그대로 쓴다.
  */
-type VoiceIndex = { swap: Record<string, string>; cheers: Record<string, string[]> }
+type VoiceIndex = { swap: Record<string, string>; cheers: Record<string, string[]>; guide?: Record<string, string> }
 const VOICE = index as unknown as VoiceIndex
 
 export function voiceSrc(src: string, voice: VoiceIndex = VOICE): string {
   return voice.swap[src] ?? src
+}
+
+/**
+ * 책별 이끎 소리(guide/<bookId>-open 꼴 · GuideVoice 의 값). 원래 녹음이 없는 새 소리라
+ * 바꿔 끼우지 않고 색인 guide 에서 바로 찾는다. 검증 통과한 클립이 없으면 null(소리 없이 글로).
+ */
+export function guideClipSrc(id: string | undefined, voice: VoiceIndex = VOICE): string | null {
+  return (id && voice.guide?.[id]) || null
 }
 
 export type CheerMoment = 'finish' | 'best' | 'combo' | 'gift'

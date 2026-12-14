@@ -34,21 +34,57 @@ function loadKey() {
 export function inventory() {
   const clips = []
   for (const source of cast.sources) {
-    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, source.manifest), 'utf8'))
+    const manifestFile = path.join(ROOT, source.manifest)
+    // 새 소스(new)는 빌더가 목록을 만들기 전이면 비어 있을 수 있다.
+    if (source.new && !fs.existsSync(manifestFile)) continue
+    const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'))
     const exclude = source.exclude ? new RegExp(source.exclude) : null
     for (const clip of manifest.clips ?? []) {
       // 클립에 role 이 있으면(글자 섬 등 섬 생성기 목록) 그 배역 키를 먼저 본다 — quiz 는 lang 이 en 이어도 듣기 확인 목소리.
       const role = (clip.role && source.roles[clip.role]) || source.roles[clip.lang]
       if (!role || (exclude && exclude.test(clip.id))) continue
       const original = clip.path ?? `${source.media}/${clip.id}.wav`
-      if (!fs.existsSync(path.join(ROOT, 'apps/web/public', original))) continue
+      const isNew = Boolean(source.new || clip.new)
+      // 새 소리(new)는 바꿔 끼울 원래 SAPI 녹음이 없다 — 색인 guide 로 직접 찾는다.
+      if (!isNew && !fs.existsSync(path.join(ROOT, 'apps/web/public', original))) continue
       const set = source.media.split('/').pop()
       const file = original.slice(source.media.length + 1).replace(/\.wav$/, '')
-      clips.push({ key: original, id: `${set}/${file}`, role, text: clip.text, lang: role === 'pip' ? 'ko' : 'en', out: `/kids/media/${cast.revision}/${set}/${file}.wav` })
+      const id = `${set}/${file}`
+      clips.push({ key: isNew ? `new:${id}` : original, id, role, text: clip.text, lang: role === 'pip' ? 'ko' : 'en', out: `/kids/media/${cast.revision}/${set}/${file}.wav`, source: source.manifest, ...(isNew ? { new: true } : {}) })
     }
   }
   for (const cheer of cast.cheers) clips.push({ key: `cheer:${cheer.id}`, id: `cheers/${cheer.id}`, role: 'cheer', text: cheer.text, lang: 'en', moment: cheer.moment, out: `/kids/media/${cast.revision}/cheers/${cheer.id}.wav` })
   return clips
+}
+
+/** 클립 하나의 호출 수: 생성+받아쓰기 한 쌍 × 1~3번 시도. */
+export const CALLS_PER_CLIP = { min: 2, max: 6 }
+
+/**
+ * 생성 계획과 스위치 판정(순수 함수). `approved` 키가 있는 소스는 잠긴 소스다 —
+ * cast.json 에서 approved: true 이고 환경 VOICE_GEN_APPROVED=1 일 때만 실제 생성한다.
+ * approved 키가 없는 기존 소스는 지금처럼 그대로 돈다.
+ */
+export function generationPlan(clips, sources, env = {}) {
+  const bySource = new Map(sources.map(s => [s.manifest, s]))
+  const roles = {}
+  for (const c of clips) { const r = (roles[c.role] ??= { clips: 0, chars: 0 }); r.clips++; r.chars += c.text.length }
+  const envOk = env.VOICE_GEN_APPROVED === '1'
+  const locked = []
+  for (const s of sources) {
+    if (!('approved' in s)) continue
+    const n = clips.filter(c => c.source === s.manifest).length
+    if (!n) continue
+    if (s.approved !== true || !envOk) locked.push({ manifest: s.manifest, clips: n, approved: s.approved === true, env: envOk })
+  }
+  const unknown = clips.filter(c => c.source && !bySource.has(c.source)).length
+  return { clips: clips.length, roles, calls: { min: clips.length * CALLS_PER_CLIP.min, max: clips.length * CALLS_PER_CLIP.max }, locked, ok: locked.length === 0 && unknown === 0 }
+}
+
+export function printPlan(plan, log = console.log) {
+  log(`계획: 클립 ${plan.clips} · 예상 호출 ${plan.calls.min}~${plan.calls.max}(클립당 ${CALLS_PER_CLIP.min}~${CALLS_PER_CLIP.max})`)
+  for (const [role, r] of Object.entries(plan.roles)) log(`  ${role}: 클립 ${r.clips} · 글자 ${r.chars}`)
+  for (const l of plan.locked) log(`  잠김 ${l.manifest}: 클립 ${l.clips} · cast approved=${l.approved} · VOICE_GEN_APPROVED=${l.env ? '1' : '없음'}`)
 }
 
 const API = 'https://generativelanguage.googleapis.com/v1beta'
@@ -130,7 +166,10 @@ async function main() {
   const todo = clips.filter(c => { const done = index.clips[c.id]; const file = path.join(ROOT, 'apps/web/public', c.out); return !(done && fs.existsSync(file) && crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') === done.sha256 && done.text === c.text && done.voice === cast.roles[c.role].voice) })
   const limit = Number(arg('limit', 0)) || todo.length
   console.log(`대상 ${clips.length} · 남은 ${todo.length} · 이번 ${Math.min(limit, todo.length)}`)
-  if (arg('dry')) { for (const role of Object.keys(cast.roles)) console.log(role, clips.filter(c => c.role === role).length); return }
+  if (arg('dry')) { for (const role of Object.keys(cast.roles)) console.log(role, clips.filter(c => c.role === role).length); printPlan(generationPlan(todo.slice(0, limit), cast.sources, process.env)); return }
+  // 하드 스위치: 잠긴 소스가 이번 대상에 있으면 키를 읽거나 네트워크를 부르기 전에 계획만 보이고 멈춘다.
+  const plan = generationPlan(todo.slice(0, limit), cast.sources, process.env)
+  if (!plan.ok) { printPlan(plan); console.error('생성 잠김: 승인된 소스가 아니다(cast.json approved: true + VOICE_GEN_APPROVED=1 필요). --only 로 다른 클립만 고를 수 있다.'); process.exit(4) }
   const key = loadKey()
   if (!key) { console.error('Gemini 키 없음: 셸 환경 GEMINI_API_KEY 또는 .env.local 의 GEMINI_API_KEY= 로 넣어 주세요(https://aistudio.google.com/apikey).'); process.exit(3) }
   const models = await pickModels(key)
@@ -138,7 +177,7 @@ async function main() {
   const queue = todo.slice(0, limit)
   const failed = []
   let done = 0
-  const save = () => { const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b))); fs.writeFileSync(indexFile, JSON.stringify({ revision: cast.revision, provider: cast.provider, model: models.ttsModel, swap: sorted(index.swap), cheers: index.cheers, clips: sorted(index.clips) }, null, 1) + '\n') }
+  const save = () => { const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b))); fs.writeFileSync(indexFile, JSON.stringify({ revision: cast.revision, provider: cast.provider, model: models.ttsModel, swap: sorted(index.swap), cheers: index.cheers, ...(index.guide ? { guide: sorted(index.guide) } : {}), clips: sorted(index.clips) }, null, 1) + '\n') }
   async function worker() {
     for (let clip = queue.shift(); clip; clip = queue.shift()) {
       let ok = false, last = ''
@@ -152,13 +191,14 @@ async function main() {
           const file = path.join(ROOT, 'apps/web/public', clip.out)
           fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, wav)
           index.clips[clip.id] = { text: clip.text, role: clip.role, voice: cast.roles[clip.role].voice, seconds: Number(seconds.toFixed(2)), sha256: crypto.createHash('sha256').update(wav).digest('hex') }
-          if (clip.role === 'cheer') (index.cheers[clip.moment] ??= []).includes(clip.out) || index.cheers[clip.moment].push(clip.out)
+          if (clip.new) (index.guide ??= {})[clip.id] = clip.out
+          else if (clip.role === 'cheer') (index.cheers[clip.moment] ??= []).includes(clip.out) || index.cheers[clip.moment].push(clip.out)
           else index.swap[clip.key] = clip.out
           ok = true
         } catch (error) { last = String(error.message ?? error) }
       }
       done++
-      if (!ok) { failed.push({ id: clip.id, text: clip.text, why: last }); delete index.swap[clip.key] }
+      if (!ok) { failed.push({ id: clip.id, text: clip.text, why: last }); if (clip.new) delete index.guide?.[clip.id]; else delete index.swap[clip.key] }
       if (done % 10 === 0) { save(); console.log(`${done} 처리 · 실패 ${failed.length}`) }
     }
   }

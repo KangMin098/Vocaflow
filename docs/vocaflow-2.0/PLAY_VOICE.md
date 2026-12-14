@@ -27,6 +27,13 @@
 - **대상(2026-12-13 플랫폼 소리 전체 적용)**: 확장(expansion) · 교과(curriculum, 책 쪽 제외) · 해와 달(sun-moon) · **글자 섬(letter-island 454)** · **알파벳(letters 52)** · 응원 11 = 909 클립. 섬 생성기 목록은 클립 `role`(word·book·quiz)로 배역을 고른다 — 듣기 확인(quiz)은 lang 이 en 이어도 Achird. 새 섬(섬 3~6)은 media.json 을 만들면 `cast.json` `sources` 에 한 줄 더한다. 재생은 `useKidsAudio` 한 곳에서 `voiceSrc` 로 바꿔 끼우므로 화면 코드는 고치지 않는다.
 - **제외**: 따라 읽기 책 쪽(`curriculum/*-page-*`), 챈트, 도서 낭독 — 낱말 시각(cue)이 원래 녹음에 묶여 있다. 바꾸려면 cue 를 다시 맞추는 별도 작업.
 
-## 4. 아직 아닌 것
+## 4. 책별 이끎 소리(새 소스 · 잠김)
+
+- 대본: 이끎 꾸러미(`PLAY_GUIDE_PACK_CURATION_DESIGN.md` §2.3) 책마다 영어 문장 3(`model`) · 핍 대사 3(`pip`, 한국어) · 「정말일까?」 1(`model`) = 7 클립. 부모 도움말은 소리로 만들지 않는다.
+- 목록: `node scripts/play/guide/voice-lines-export.mjs <packs.json...> [--merge]` → `scripts/kids/voice/book-guide-lines.json`. 입력은 `{ bookId, guide }` · 배열 · `{ books }`. 클립 id `guide/<bookId>-open|point|link|pip-open|pip-point|pip-link|misconception` = `GuideVoice` 값.
+- 새 소리(`new: true`)라 원래 SAPI 녹음이 필요 없다. 색인 `voice-g1.json` 의 `guide` 에 들어가고, 화면은 `guideClipSrc(id)`(`lib/play-content/voice.ts`)로 찾는다 — 없으면 null(글로만). swap·응원 동작은 그대로다.
+- **하드 스위치**: `cast.json` 소스에 `approved` 키가 있으면 잠긴 소스다. `approved: true` **그리고** 환경 `VOICE_GEN_APPROVED=1` 일 때만 생성한다. 아니면 계획(클립 수·배역별 글자 수·예상 호출 클립당 2~6)만 출력하고 **키를 읽거나 네트워크를 부르기 전에 종료 코드 4**. `--dry` 는 언제나 계획만 출력한다. 현재 `approved: false`.
+
+## 5. 아직 아닌 것
 
 받아쓰기 일치는 기계 확인이다. 사람·아이의 청취 평가와 학습 효과는 확인되지 않았다.

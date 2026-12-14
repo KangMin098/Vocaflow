@@ -1,0 +1,346 @@
+{
+ "books": [
+  {
+   "bookId": "cat-jump",
+   "guide": {
+    "version": 1,
+    "grade": "A",
+    "island": 4,
+    "learnKo": "이 책으로 만나요",
+    "moments": {
+     "open": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "The cat can jump high.",
+      "pipKo": "고양이가 어디로 뛰었을까?",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "point": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Look at page four.",
+      "pipKo": "4쪽을 같이 볼까?",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "link": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Find one at home.",
+      "pipKo": "집에서 하나 찾아보자!",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     }
+    },
+    "misconception": {
+     "childEn": "Cats can fly.",
+     "parentKo": "정말일까?",
+     "evidencePages": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "bookId": "seed-grow",
+   "guide": {
+    "version": 1,
+    "grade": "A",
+    "island": 4,
+    "learnKo": "이 책으로 만나요",
+    "moments": {
+     "open": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "A seed needs water.",
+      "pipKo": "씨앗은 뭘 먹고 자랄까?",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "point": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Look at page four.",
+      "pipKo": "4쪽을 같이 볼까?",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "link": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Find one at home.",
+      "pipKo": "집에서 하나 찾아보자!",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     }
+    },
+    "misconception": {
+     "childEn": "Seeds grow in the dark only.",
+     "parentKo": "정말일까?",
+     "evidencePages": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "bookId": "moon-shape",
+   "guide": {
+    "version": 1,
+    "grade": "A",
+    "island": 4,
+    "learnKo": "이 책으로 만나요",
+    "moments": {
+     "open": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "The moon looks round tonight.",
+      "pipKo": "달 모양이 바뀌었네!",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "point": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Look at page four.",
+      "pipKo": "4쪽을 같이 볼까?",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "link": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Find one at home.",
+      "pipKo": "집에서 하나 찾아보자!",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     }
+    },
+    "misconception": {
+     "childEn": "The moon really changes size.",
+     "parentKo": "정말일까?",
+     "evidencePages": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "bookId": "frog-life",
+   "guide": {
+    "version": 1,
+    "grade": "A",
+    "island": 4,
+    "learnKo": "이 책으로 만나요",
+    "moments": {
+     "open": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "A tadpole becomes a frog.",
+      "pipKo": "올챙이는 커서 뭐가 될까?",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "point": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Look at page four.",
+      "pipKo": "4쪽을 같이 볼까?",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "link": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Find one at home.",
+      "pipKo": "집에서 하나 찾아보자!",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     }
+    },
+    "misconception": {
+     "childEn": "Frogs hatch from big eggs like birds.",
+     "parentKo": "정말일까?",
+     "evidencePages": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "bookId": "rain-cloud",
+   "guide": {
+    "version": 1,
+    "grade": "A",
+    "island": 4,
+    "learnKo": "이 책으로 만나요",
+    "moments": {
+     "open": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Rain falls from gray clouds.",
+      "pipKo": "구름이 비를 품고 있대!",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "point": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Look at page four.",
+      "pipKo": "4쪽을 같이 볼까?",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "link": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Find one at home.",
+      "pipKo": "집에서 하나 찾아보자!",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     }
+    },
+    "misconception": {
+     "childEn": "Clouds are made of cotton.",
+     "parentKo": "정말일까?",
+     "evidencePages": [
+      4
+     ]
+    }
+   }
+  },
+  {
+   "bookId": "count-ducks",
+   "guide": {
+    "version": 1,
+    "grade": "A",
+    "island": 4,
+    "learnKo": "이 책으로 만나요",
+    "moments": {
+     "open": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Five ducks swim in a row.",
+      "pipKo": "오리가 몇 마리일까?",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "point": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Look at page four.",
+      "pipKo": "4쪽을 같이 볼까?",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     },
+     "link": {
+      "parentKo": "뭘까?",
+      "parentTipKo": "고쳐 주지 마세요.",
+      "en": "Find one at home.",
+      "pipKo": "집에서 하나 찾아보자!",
+      "answer": {
+       "kind": "pick",
+       "pictures": [
+        1,
+        3
+       ]
+      }
+     }
+    },
+    "misconception": {
+     "childEn": "Ducks cannot swim at night.",
+     "parentKo": "정말일까?",
+     "evidencePages": [
+      4
+     ]
+    }
+   }
+  }
+ ]
+}
