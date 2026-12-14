@@ -8,12 +8,13 @@
 
 'use client'
 
-import { Layers } from 'lucide-react'
+import { Layers, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
 import { TodayQueue } from '@/components/hub/TodayQueue'
-import { bucketsOf, overdueOf, type SessionQueue } from '@/lib/learner/session-queue'
+import { MEMORY_LABEL } from '@/lib/framework/memory-labels'
+import { bucketsOf, overdueOf, type QueuedWord, type SessionQueue } from '@/lib/learner/session-queue'
 
 
 /** 세션 길이 후보 — 세션에 담긴 것보다 많은 길이는 제안하지 않는다(없는 카드를 약속하지 않게). */
@@ -62,7 +63,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
         aria-label="복습 카드"
         className="grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14"
       >
-        <CardStage words={queue.words.slice(0, 3).map((w) => w.word)} />
+        <CardStage words={queue.words.slice(0, 3)} total={sessionSize} />
 
         <div className="flex min-w-0 flex-col gap-5">
           <div>
@@ -88,7 +89,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
                     aria-pressed={on}
                     onClick={() => setLength(o.value)}
                     className={`inline-flex min-h-11 items-center rounded-full border px-4 font-display text-[length:var(--fs-15)] font-[600] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 ${
-                      on ? 'border-[var(--t1)] bg-[var(--t1)] text-[var(--bg)]' : 'border-[var(--bd)] text-[var(--t2)] hover:border-[var(--t1)]'
+                      on ? 'border-[var(--p)] bg-[var(--p-light)] font-[700] text-[var(--t1)]' : 'border-[var(--bd)] text-[var(--t2)] hover:border-[var(--t1)]'
                     }`}
                   >
                     {o.label}
@@ -145,27 +146,43 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
  * 카드 무대 — 이번 세션에서 먼저 만날 카드를 실제 크기에 가깝게 세운다. 앞 장은 단어만(뜻은 가린다 — 회상 전 정답 노출 금지),
  * 뒤 두 장은 모서리만 겹친다. 장면 그림은 두지 않는다 — 5회차 3인 모두 「카드 학습과 무관한 장식」으로 읽었다. 카드 더미 자체가 그림이다.
  */
-function CardStage({ words }: { words: string[] }) {
+function CardStage({ words, total }: { words: QueuedWord[]; total: number }) {
+  const first = words[0]
   return (
-    <div className="relative flex min-h-[300px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[var(--r-lg)] bg-[var(--bg2)] px-6 py-10 md:min-h-[360px] lg:min-h-[400px] lg:px-10">
-      {words.length === 0 ? (
+    <div className="relative flex min-h-[300px] flex-col items-center justify-center px-2 py-8 md:min-h-[360px] lg:min-h-[400px]">
+      {!first ? (
         <p className="relative break-keep text-center font-body text-[length:var(--fs-17)] text-[var(--t2)]">단어를 담으면 첫 카드가 여기에 놓여요</p>
       ) : (
-        <div className="relative w-full max-w-[520px]">
-          <div aria-hidden className="relative aspect-[5/3] w-full">
+        <div className="relative w-full max-w-[540px]">
+          <div className="relative aspect-[5/3] w-full">
             {words.slice(1).map((_, i) => (
               <span
                 key={i}
-                className="absolute inset-0 rounded-[var(--r-xl)] border border-[var(--bd)] bg-[var(--bg)]"
-                style={{ transform: `translate(${(i + 1) * 12}px, ${(i + 1) * -10}px) rotate(${(i + 1) * 2}deg)`, zIndex: 1 - i }}
+                aria-hidden
+                className="absolute inset-0 rounded-[var(--r-xl)] bg-[var(--bg2)] shadow-[var(--sh-sm)]"
+                style={{ transform: `translate(${(i + 1) * 14}px, ${(i + 1) * -12}px) rotate(${(i + 1) * 2.5}deg)`, zIndex: 1 - i }}
               />
             ))}
-            <span className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-3 rounded-[var(--r-xl)] border-2 border-[var(--p)] bg-[var(--bg)] shadow-[var(--sh-md)]">
-              <span lang="en" className="font-english text-[length:var(--fs-44)] font-[600] leading-none text-[var(--t1)]">
-                {words[0]}
+            {/* 앞 장 = 실제 카드의 앞면. 뜻은 가린다(회상 전 정답 노출 금지) — 대신 이 카드의 기억 상태와 순서를 말한다. */}
+            <div className="absolute inset-0 z-[2] flex flex-col rounded-[var(--r-xl)] border border-[var(--bd)] bg-[var(--bg)] px-7 py-6 shadow-[var(--sh-lg)]">
+              <div className="flex items-center justify-between font-display text-[length:var(--fs-13)] font-[700] text-[var(--t2)]">
+                <span className="inline-flex items-center gap-2">
+                  <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: `var(--memory-${first.state})` }} />
+                  {MEMORY_LABEL[first.state].label}
+                </span>
+                <span className="tabular-nums">1 / {total}</span>
+              </div>
+              <div className="flex flex-1 flex-col items-center justify-center gap-3">
+                <span lang="en" className="font-english text-[length:var(--fs-44)] font-[600] leading-none text-[var(--t1)]">
+                  {first.word}
+                </span>
+                <span className="font-body text-[length:var(--fs-15)] text-[var(--t2)]">뜻을 떠올린 뒤 뒤집어요</span>
+              </div>
+              <span className="inline-flex items-center justify-center gap-1.5 self-center font-display text-[length:var(--fs-13)] font-[600] text-[var(--t2)]">
+                <RotateCcw size={14} aria-hidden strokeWidth={2.25} />
+                뒤집으면 뜻
               </span>
-              <span className="font-body text-[length:var(--fs-15)] text-[var(--t2)]">뜻을 떠올린 뒤 뒤집어요</span>
-            </span>
+            </div>
           </div>
         </div>
       )}
