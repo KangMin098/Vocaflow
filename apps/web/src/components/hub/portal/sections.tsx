@@ -321,8 +321,13 @@ function ForecastCard({ model }: { model: WayfinderModel }) {
   const sum = parts.reduce((s, p) => s + p.v, 0)
   return (
     <section data-hub-forecast aria-label={`${forecast.horizonDays}일 예보`} className={`${FRAME_CARD} p-4`}>
-      <h3 className="font-display text-[length:var(--fs-13)] font-[600] text-[var(--ju)]">{forecast.horizonDays}일 안에 흐려질 단어</h3>
-      <p className="font-display text-[length:var(--fs-24)] font-[500] tabular-nums tracking-[-0.01em] text-[var(--t1)]">{fmt(forecast.fadingSoon)}</p>
+      {/* 새로 흐려질 단어가 0이면 「0」을 세우지 않는다 — 이미 흐려진 단어가 있으면 그 수를, 없으면 안심 문장을 준다. */}
+      <h3 className="font-display text-[length:var(--fs-13)] font-[600] text-[var(--ju)]">
+        {forecast.fadingSoon > 0 ? `${forecast.horizonDays}일 안에 흐려질 단어` : last.risk > 0 ? '먼저 되찾을 단어' : `${forecast.horizonDays}일 예보`}
+      </h3>
+      <p className="font-display text-[length:var(--fs-24)] font-[500] tabular-nums tracking-[-0.01em] text-[var(--t1)]">
+        {forecast.fadingSoon > 0 ? fmt(forecast.fadingSoon) : last.risk > 0 ? fmt(last.risk) : '모두 버텨요'}
+      </p>
       {sum > 0 && (
         <>
           {/* 막대가 왼쪽에서 자란다(`.vf-grow`) — 「7일 뒤」라는 예보가 지금 그려지는 중이라는 뜻. */}
