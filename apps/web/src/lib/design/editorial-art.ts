@@ -5,6 +5,7 @@ const ROOT = '/illustrations/tines/'
 /** 한 화풍(잉크+수채) 원화 — docs/design/compare/platform-benchmark.md §9. 값이 '/' 로 시작하면 ROOT 를 붙이지 않는다. */
 const WATERCOLOR_VAULT = '/art/vault-hero.webp'
 const WATERCOLOR_GROWTH = '/art/growth-hero.webp'
+const WATERCOLOR_JOURNEY = '/art/journey-hero.webp'
 const at = (file: string) => (file.startsWith('/') ? file : ROOT + file)
 
 /** Decorative PC artwork. Content covers, answer illustrations and small icons stay independent. */
@@ -21,7 +22,7 @@ const REVISIONS: Record<string, string> = {
   'scene-library-v4': 'scene-library-v5.png',
   'scene-vault-v4': WATERCOLOR_VAULT,
   'scene-growth-v4': WATERCOLOR_GROWTH,
-  'scene-journey-v4': 'scene-journey-v5.png',
+  'scene-journey-v4': WATERCOLOR_JOURNEY,
 }
 
 const MODULE_SCENES: Record<string, string> = {
@@ -31,7 +32,7 @@ const MODULE_SCENES: Record<string, string> = {
   'tile-vault': WATERCOLOR_VAULT,
   'tile-decks': WATERCOLOR_VAULT,
   'tile-dashboard': WATERCOLOR_GROWTH,
-  'tile-hub': 'scene-journey-v5.png',
+  'tile-hub': WATERCOLOR_JOURNEY,
   'tile-about': 'scene-journey-v5.png',
   'tile-flashcard': 'scene-recall-v5.png',
   'tile-pairflip': 'scene-recall-v5.png',

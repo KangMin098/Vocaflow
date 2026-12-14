@@ -23,6 +23,7 @@
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { editorialScene } from '@/lib/design/editorial-art'
 import type { CSSProperties } from 'react'
 
 import { Screen } from '@/components/ui/ios'
@@ -125,7 +126,7 @@ export default async function HubPage() {
 
           <TitleMarquee books={portal.newBooks} />
           <div aria-hidden className="hub-reference__art hidden lg:block">
-            <Image src="/illustrations/tines/scene-journey-v5.png" alt="" width={1200} height={800} sizes="(min-width: 1440px) 700px, 50vw" className="h-full w-full object-contain" priority />
+            <Image src={editorialScene('scene-journey-v4')} alt="" width={660} height={346} sizes="(min-width: 1440px) 700px, 50vw" className="h-full w-full object-contain [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)]" priority />
           </div>
 
           <ProductFrame model={model} books={portal.newBooks} facts={portal.facts} />
