@@ -111,12 +111,12 @@ export interface GuideReviewInput {
 export function appendGuideReview(
   g: PlayGuidePack,
   input: GuideReviewInput,
-  ctx: { actor: string; at: string; bundleRevision: number; similarity: SimilarityResult },
+  ctx: { actor: string; at: string; bundleRevision: number; similarity: SimilarityResult; aiModel?: string },
 ): { guide: PlayGuidePack; review: GuideReview } | { error: string } {
   const revision = guideContentRevision(g, ctx.bundleRevision)
   const refused = canReview(g, ctx.actor, input.role, revision)
   if (refused) return { error: refused }
-  const review: GuideReview = { role: input.role, actor: ctx.actor, at: ctx.at, decision: input.decision, revision }
+  const review: GuideReview = { role: input.role, actor: ctx.actor, at: ctx.at, decision: input.decision, revision, ...(ctx.aiModel ? { reviewer_kind: 'ai_review' as const, ai_model: ctx.aiModel } : {}) }
   const note = input.note?.trim()
   if (note) review.note = note.slice(0, 2000)
   const changed = (input.changed ?? []).map((c) => String(c).trim()).filter(Boolean).slice(0, 40)
@@ -139,8 +139,8 @@ export function appendGuideReview(
 
 /** confirmed_by·confirmed_at 을 뺀 쪽 주석(클라이언트 값은 믿지 않는다). */
 export function stripNotesConfirmation(n: PageNotes): PageNotes {
-  const { confirmed_by: _b, confirmed_at: _a, ...rest } = n
-  void _b; void _a
+  const { confirmed_by: _b, confirmed_at: _a, confirmed_kind: _k, ...rest } = n
+  void _b; void _a; void _k
   return rest
 }
 
@@ -164,7 +164,7 @@ export function carryNotesConfirmation(stored: PageNotes | undefined, incoming: 
 }
 
 /** 쪽 주석을 확정한다 — actor 는 서버가 인증한 관리자 id, at 은 서버 시각. 확정할 수 없으면 사유. */
-export function confirmPageNotes(g: PlayGuidePack, ctx: { actor: string; at: string }): { guide: PlayGuidePack } | { error: string } {
+export function confirmPageNotes(g: PlayGuidePack, ctx: { actor: string; at: string; kind?: 'human' | 'ai_review' }): { guide: PlayGuidePack } | { error: string } {
   if (!ctx.actor) return { error: '확정할 계정이 없습니다' }
   const loop = g.loop
   if (!loop) return { error: '고리가 없습니다 — 고리를 먼저 저장하세요' }
@@ -173,7 +173,7 @@ export function confirmPageNotes(g: PlayGuidePack, ctx: { actor: string; at: str
   if (!n || n.items.length === 0) return { error: '쪽 주석이 비어 있습니다 — 점을 찍고 저장하세요' }
   if (n.page !== loop.evidence_page) return { error: '쪽 주석의 쪽이 고리의 근거 쪽과 다릅니다' }
   if (!n.items.every((i) => i.label.trim() && Number.isFinite(i.x) && Number.isFinite(i.y) && i.x >= 0 && i.x <= 100 && i.y >= 0 && i.y <= 100)) return { error: '이름 없는 점이나 그림 밖 점이 있습니다' }
-  return { guide: { ...g, page_notes: { ...stripNotesConfirmation(n), confirmed_by: ctx.actor, confirmed_at: ctx.at } } }
+  return { guide: { ...g, page_notes: { ...stripNotesConfirmation(n), confirmed_by: ctx.actor, confirmed_at: ctx.at, ...(ctx.kind === 'ai_review' ? { confirmed_kind: 'ai_review' as const } : {}) } } }
 }
 
 /** 화면·검수에 쓰는 꾸러미 문장(유사도 검사 대상). */

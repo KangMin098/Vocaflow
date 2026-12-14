@@ -100,6 +100,8 @@ export interface PageNotes {
   order?: string[]
   confirmed_by?: string // 사람 계정 — 없으면 미확정
   confirmed_at?: string
+  /** 'ai_review' 면 AI 가 그림을 보고 확정한 것 — 기록은 남기되 사람 확정으로 세지 않는다. */
+  confirmed_kind?: 'human' | 'ai_review'
 }
 
 /** 정답이 쪽 주석과 맞는가(사유 문자열 또는 null). */
@@ -108,6 +110,7 @@ export function checkAnswerAgainstNotes(loop: GuideLoop, notes: PageNotes | unde
   if (!notes) return 'page_notes.missing'
   if (notes.page !== loop.evidence_page) return 'page_notes.page'
   if (!notes.confirmed_by || !notes.confirmed_at) return 'page_notes.unconfirmed'
+  if (notes.confirmed_kind === 'ai_review') return 'page_notes.ai_confirmed_only'
   const labels = notes.items.map((i) => i.label)
   const a = loop.check.answer
   switch (loop.check.method) {
@@ -155,6 +158,9 @@ export interface GuideReview {
   note?: string
   safetyChecklist?: boolean // tone_safety 만
   similarityOk?: boolean // 수업안 유사도 검사 통과(tone_safety 또는 english)
+  /** 'ai_review' 면 AI 검수(ai_model 기록) — 관문의 사람 검수로 세지 않는다. */
+  reviewer_kind?: 'human' | 'ai_review'
+  ai_model?: string
 }
 
 export interface PlayGuidePack {
@@ -368,7 +374,7 @@ export function guideAuthors(g: PlayGuidePack): Set<string> {
 
 /** 승인된 현재 revision 검수만 센다. */
 export function currentApprovals(g: PlayGuidePack, revision: number): GuideReview[] {
-  return (g.reviews ?? []).filter((r) => r.revision === revision && r.decision === 'approved')
+  return (g.reviews ?? []).filter((r) => r.revision === revision && r.decision === 'approved' && r.reviewer_kind !== 'ai_review')
 }
 
 /** 검수 계정 분리 — 제작자 ≠ 검수자, 영어 ≠ 사실. 위반 사유를 돌려준다. */
