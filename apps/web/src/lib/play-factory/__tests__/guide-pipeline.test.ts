@@ -7,13 +7,12 @@ import { buildFeedbackBoard, buildGuidePipelineBoard, guidePipelineStage, guideR
 const book = (o: Partial<GuidePipelineBook> = {}): GuidePipelineBook => ({ id: 'b1', title: 'Book', status: 'published', license: 'CC BY 4.0', ageBand: 'kids', vLevel: 1, verdict: 'proceed', blocker: null, pageCount: 10, edition: null, ...o })
 
 const moment = (k: 'open' | 'point' | 'link') => ({
-  parentKo: '같이 볼까?', parentTipKo: '천천히', en: 'I see a cat.', pipKo: '핍이 물어요', laterLineKo: '나중에 한 줄',
+  parentKo: k === 'point' ? '3쪽 고양이를 세어 볼까?' : '같이 볼까?', parentTipKo: '천천히', en: k === 'open' ? 'How many cats?' : 'I see a cat.', pipKo: '핍이 물어요', laterLineKo: '나중에 한 줄',
   ...(k === 'link' ? { answer: { kind: 'did_it' } as const } : {}), replies: ['a', 'b', 'c'],
 })
 const voice = { open: 'o.mp3', point: 'p.mp3', link: 'l.mp3', pipOpen: 'po.mp3', pipPoint: 'pp.mp3', pipLink: 'pl.mp3' }
 const guide = (o: Partial<PlayGuidePack> = {}): PlayGuidePack => ({
   version: 1, grade: 'B', island: 2, learnKo: '고양이를 안다', producer: 'u1',
-  question: { promptKo: '어디?', pictures: [1, 2], answer: 1, evidencePages: [3] } as PlayGuidePack['question'],
   loop: { kind: 'find_count', question_en: 'How many cats?', options: [2, 3, 4], evidence_page: 3, check: { method: 'tap_count', answer: 3 }, estimate_scored: false },
   page_notes: { page: 3, items: [{ label: 'cat', x: 10, y: 20 }, { label: 'cat', x: 40, y: 20 }, { label: 'cat', x: 70, y: 20 }], count: 3, confirmed_by: 'u1', confirmed_at: '2026-12-15T00:00:00Z' },
   linkKind: 'find', moments: { open: moment('open'), point: moment('point'), link: moment('link') } as PlayGuidePack['moments'], voice: voice as PlayGuidePack['voice'],

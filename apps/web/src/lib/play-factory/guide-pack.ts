@@ -112,7 +112,8 @@ export function checkAnswerAgainstNotes(loop: GuideLoop, notes: PageNotes | unde
   const a = loop.check.answer
   switch (loop.check.method) {
     case 'tap_count':
-      return Number(a) === (notes.count ?? notes.items.length) ? null : 'page_notes.count_mismatch'
+      if (notes.count !== undefined && notes.count !== notes.items.length) return 'page_notes.count_items'
+      return Number(a) === notes.items.length ? null : 'page_notes.count_mismatch'
     case 'tap_find':
     case 'page_turn':
     case 'side_by_side':
@@ -187,7 +188,8 @@ const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length
 
 /** 금지 문구(설계서·지시문 §2): 죄책감, 「최초」·「유일」, 효과 주장. */
 export const BANNED_PHRASES: readonly RegExp[] = [
-  /최초/, /유일/, /사고력이?\s*(오르|올라|향상|좋아)/, /과학\s*(실력|점수|능력)이?\s*(오르|올라|향상)/,
+  /최초/, /유일/, /사고력이?\s*(오르|올라|향상|좋아|쑥쑥)/, /과학\s*(실력|점수|능력)이?\s*(오르|올라|향상)/,
+  /(두뇌|뇌)\s*발달/, /(창의력|집중력|지능)이?\s*(오르|올라|향상|쑥쑥|좋아)/, /틀렸(어|다|네)/,
   /(못|안)\s*해\s*주(면|시면)/, /부모(님)?\s*탓/, /미안해\s*하/, /늦(었|어요)/,
 ]
 export function bannedPhrases(text: string): string[] {
@@ -210,13 +212,49 @@ export interface ReadinessOpts {
 export function islandEnglishCheck(g: PlayGuidePack, bookWords: readonly string[] = []): { blocking: string[]; warnings: string[] } {
   const blocking: string[] = []
   const warnings: string[] = []
-  const lines = [g.loop?.question_en, ...MOMENTS.map((k) => g.moments?.[k]?.en)].filter(nonEmpty)
+  const lines = [g.loop?.question_en, g.misconception?.childEn, g.question?.promptEn, ...MOMENTS.map((k) => g.moments?.[k]?.en)].filter(nonEmpty)
   const outside = [...new Set(lines.flatMap((l) => englishOutsideIsland(l, g.island)))]
   for (const w of outside) {
     if (englishOutsideIsland(w, g.island, bookWords).length === 0) warnings.push(`story_word_unverified:${w}`)
     else blocking.push(`english_outside_island:${w}`)
   }
   return { blocking, warnings }
+}
+
+const STOP = new Set(['a', 'an', 'the', 'is', 'are', 'do', 'does', 'you', 'which', 'what', 'where', 'who', 'how', 'many', 'and', 'or', 'here', 'there', 'it', 'this', 'that', 'i', 'can', 'see', 'one', 'two', 'three'])
+const keyWords = (s: string | undefined) => new Set((s ?? '').toLowerCase().match(/[a-z]+/g)?.filter((w) => !STOP.has(w)).map((w) => w.replace(/s$/, '')) ?? [])
+
+/**
+ * 세 순간이 같은 고리를 묻는가(2판 C2-2). 기계로 잴 수 있는 것만 본다.
+ * 열기 영어 = 고리 질문 · 짚기 영어가 고리 질문의 핵심 낱말을 하나 이상 공유 · 짚기 안내가 근거 쪽을 가리킴 ·
+ * 어림 보기가 확인 결과로 판정 가능(세기·견주기는 정답이 보기 안, 모으기는 보기가 주석 이름이거나 same/different) ·
+ * 1판 자유 질문(question)이 고리 옆에 남아 있지 않음.
+ */
+export function loopCoherence(g: PlayGuidePack): string[] {
+  const out: string[] = []
+  const loop = g.loop
+  if (!loop) return out
+  const norm = (s: string | undefined) => (s ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
+  const open = g.moments?.open
+  const point = g.moments?.point
+  if (open && norm(open.en) !== norm(loop.question_en)) out.push('coherence.open_not_loop')
+  if (point) {
+    const q = keyWords(loop.question_en)
+    const p = keyWords(point.en)
+    if (q.size && ![...p].some((w) => q.has(w))) out.push('coherence.point_not_loop')
+    if (LOOP_RULES[loop.kind]?.needsNotes && !(point.parentKo ?? '').includes(String(loop.evidence_page) + '쪽')) out.push('coherence.point_page')
+  }
+  const opts = (loop.options ?? []).map((o) => String(o).toLowerCase())
+  const ans = loop.check?.answer
+  if (loop.kind === 'find_count' || loop.kind === 'compare_order') {
+    if (typeof ans !== 'object' && ans !== undefined && !opts.includes(String(ans).toLowerCase())) out.push('coherence.answer_not_in_options')
+  } else if (loop.kind === 'sort_pattern' && g.page_notes) {
+    const labels = new Set(g.page_notes.items.map((i) => i.label.toLowerCase()))
+    const sameDiff = opts.every((o) => o === 'same' || o === 'different')
+    if (!sameDiff && !opts.every((o) => labels.has(o))) out.push('coherence.options_not_in_notes')
+  }
+  if (g.question) out.push('coherence.legacy_question')
+  return out
 }
 
 const needsMoments = (g: GuideGrade) => g === 'A' || g === 'B'
@@ -263,6 +301,7 @@ export function guideReadiness(guide: PlayGuidePack | undefined, opts: Readiness
       if (guide.island < rule.lowestIsland) missing.push('loop.island_too_low')
       if (guide.linkKind && !rule.links.includes(guide.linkKind)) missing.push('loop.link_kind')
       if (loop.check) { const n = checkAnswerAgainstNotes(loop, guide.page_notes); if (n) missing.push(n) }
+      missing.push(...loopCoherence(guide))
     }
   }
   const mc = guide.misconception
@@ -299,10 +338,11 @@ export function guideTexts(g: PlayGuidePack): string[] {
 }
 
 /** 잇기 안전 — 불·칼·삼킬 수 있는 작은 물건·약품 표시나 낱말이 있으면 막는다. */
-const HAZARD_WORDS = /불|성냥|라이터|촛불|칼|가위|구슬|단추|동전|건전지|콩|약품|세제|표백|락스|fire|match|candle|knife|scissors|marble|button|coin|battery|bleach|chemical/i
+const HAZARD_WORDS = /불|성냥|라이터|촛불|칼|가위|바늘|구슬|단추|동전|건전지|콩|약|세제|표백|락스|가스|fire|flame|lighter|match|candle|knife|scissors|needle|bead|marble|button|coin|battery|medicine|pill|bleach|chemical|gas/i
 export function linkHazards(g: PlayGuidePack): string[] {
   const out: string[] = [...(g.hazards ?? [])]
-  const linkText = [g.materialsKo, g.moments?.link?.parentKo, g.moments?.link?.pipKo, g.moments?.link?.en].filter(nonEmpty).join(' ')
+  const l = g.moments?.link
+  const linkText = [g.materialsKo, l?.parentKo, l?.parentTipKo, l?.pipKo, l?.en, ...(l?.replies ?? [])].filter(nonEmpty).join(' ')
   if (HAZARD_WORDS.test(linkText)) out.push('hazard_word')
   return out
 }
@@ -358,10 +398,9 @@ export function guidePublishGate(input: GateInput): GateResult {
   reasons.push(...rd.missing.map((m) => (m.startsWith('english_outside_island:') ? m : `ready.${m}`)))
   const banned = guideTexts(g).flatMap(bannedPhrases)
   if (banned.length) reasons.push('banned_phrase')
-  if (g.grade !== 'C') {
-    const hz = linkHazards(g)
-    if (hz.length) reasons.push(...hz.map((h) => `hazard.${h}`))
-  }
+  // 안전은 등급과 무관하다(C 도 잇기 재료를 보여 줄 수 있다).
+  const hz = linkHazards(g)
+  if (hz.length) reasons.push(...hz.map((h) => `hazard.${h}`))
   reasons.push(...reviewSeparation(g, input.revision))
   const ap = currentApprovals(g, input.revision).filter((r) => r.actor !== g.producer)
   const has = (role: ReviewRole) => ap.some((r) => r.role === role)

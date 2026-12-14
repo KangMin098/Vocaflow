@@ -11,7 +11,7 @@ const full = (over: Partial<PlayGuidePack> = {}): PlayGuidePack => ({
   version: 1, grade: 'B', island: 3, learnKo: '이 책으로 세는 법을 만나요', producer: 'p1',
   loop: { kind: 'find_count', question_en: 'How many cats?', options: [3, 5, 7], evidence_page: 4, check: { method: 'tap_count', answer: 5 }, estimate_scored: false },
   page_notes: { page: 4, items: [1, 2, 3, 4, 5].map((i) => ({ label: 'cat', x: i * 10, y: 50 })), count: 5, confirmed_by: 'p2', confirmed_at: 't' },
-  linkKind: 'find', moments: { open: moment(true), point: moment(true), link: moment(false) },
+  linkKind: 'find', moments: { open: { ...moment(true), en: 'How many cats?' }, point: { ...moment(true), parentKo: '4쪽 고양이를 세어 보자.', en: 'How many cats here?' }, link: moment(false) },
   voice: { open: 'a', point: 'b', link: 'c', pipOpen: 'd', pipPoint: 'e', pipLink: 'f' },
   reviews: [
     { role: 'english', actor: 'r1', at: 't', decision: 'approved', revision: 2, similarityOk: true },
@@ -84,6 +84,56 @@ describe('guidePublishGate', () => {
   it('warns when counting evidence is the first page', () => {
     const g = full({ loop: { kind: 'find_count', question_en: 'How many cats?', options: [3, 5], evidence_page: 0, check: { method: 'tap_count', answer: 5 }, estimate_scored: false } })
     expect(gate({ ...g, page_notes: { ...g.page_notes!, page: 0 } }).warnings).toContain('loop.evidence_on_first_page')
+  })
+})
+
+describe('loop coherence (2판 C2-2 · 독립 검토 V2-1)', () => {
+  const coherent = () => full({ moments: {
+    open: { ...moment(true), en: 'How many cats?' },
+    point: { ...moment(true), parentKo: '4쪽에서 고양이를 눌러 세어 보자.', en: 'How many cats here?' },
+    link: moment(false),
+  } })
+  it('passes when open = loop question and point checks the same thing on the evidence page', () => {
+    expect(guideReadiness(coherent()).missing.filter((m) => m.startsWith('coherence'))).toEqual([])
+  })
+  it('blocks moments that ask different things', () => {
+    const g = coherent()
+    const bad = { ...g, moments: { ...g.moments!, open: { ...g.moments!.open!, en: 'Where is the dog?' }, point: { ...g.moments!.point!, en: 'Is the bird red?' } } }
+    expect(gate(bad).reasons).toEqual(expect.arrayContaining(['ready.coherence.open_not_loop', 'ready.coherence.point_not_loop']))
+  })
+  it('blocks a point that does not name the evidence page, an answer outside options, and a leftover v1 question', () => {
+    const g = coherent()
+    expect(guideReadiness({ ...g, moments: { ...g.moments!, point: { ...g.moments!.point!, parentKo: '고양이를 세어 보자.' } } }).missing).toContain('coherence.point_page')
+    expect(guideReadiness({ ...g, loop: { ...g.loop!, options: [1, 2] } }).missing).toContain('coherence.answer_not_in_options')
+    expect(guideReadiness({ ...g, question: { promptKo: 'x', pictures: [1, 2], answer: 1, evidencePages: [] } }).missing).toContain('coherence.legacy_question')
+  })
+  it('sort options must be note labels or same/different', () => {
+    const g = full({ island: 2, linkKind: 'find', loop: { kind: 'sort_pattern', question_en: 'Same or different?', options: ['cone', 'cube'], evidence_page: 4, check: { method: 'drag_group', answer: 'point' }, estimate_scored: false },
+      page_notes: { page: 4, items: [{ label: 'cone', x: 1, y: 1, group: 'point' }, { label: 'cube', x: 2, y: 2, group: 'flat' }], confirmed_by: 'p2', confirmed_at: 't' } })
+    expect(guideReadiness(g).missing).not.toContain('coherence.options_not_in_notes')
+    expect(guideReadiness({ ...g, loop: { ...g.loop!, options: ['dog', 'cube'] } }).missing).toContain('coherence.options_not_in_notes')
+    expect(guideReadiness({ ...g, loop: { ...g.loop!, options: ['same', 'different'] } }).missing).not.toContain('coherence.options_not_in_notes')
+  })
+  it('count must equal the number of marked items', () => {
+    const g = coherent()
+    expect(guideReadiness({ ...g, page_notes: { ...g.page_notes!, count: 6 }, loop: { ...g.loop!, options: [5, 6], check: { method: 'tap_count', answer: 6 } } }).missing).toContain('page_notes.count_items')
+  })
+})
+
+describe('safety and wording (독립 검토 V1-5 · V2-3)', () => {
+  it('scans link tips and replies, more hazard words, and every grade', () => {
+    const g = full()
+    expect(linkHazards({ ...g, moments: { ...g.moments!, link: { ...g.moments!.link!, parentTipKo: '칼로 잘라 주세요' } } })).toContain('hazard_word')
+    expect(linkHazards({ ...g, moments: { ...g.moments!, link: { ...g.moments!.link!, replies: ['바늘', 'a', 'b'] } } })).toContain('hazard_word')
+    expect(linkHazards({ ...g, materialsKo: 'beads and a lighter' })).toContain('hazard_word')
+    expect(gate({ version: 1, grade: 'C', island: 2, learnKo: 'x', materialsKo: '칼' }).reasons).toContain('hazard.hazard_word')
+  })
+  it('catches more banned phrases', () => {
+    for (const t of ['사고력이 쑥쑥', '두뇌 발달', '창의력이 향상', '틀렸어']) expect(bannedPhrases(t)).not.toEqual([])
+  })
+  it('checks misconception English on islands 1~3', () => {
+    const g = full({ island: 1, misconception: { childEn: 'Dolphins swim fast?', parentKo: 'x', evidencePages: [1] } })
+    expect(gate(g).reasons).toContain('english_outside_island:dolphins')
   })
 })
 

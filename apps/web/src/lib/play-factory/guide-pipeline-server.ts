@@ -34,8 +34,15 @@ export async function loadGuidePipelineInput(client: SupabaseClient = createAdmi
     if (prev && prev.revision >= rev) continue
     bundle.set(k, { status: String(r.status ?? ''), revision: rev, elements: (r.elements && typeof r.elements === 'object' ? r.elements : {}) as Partial<PlayBookBundleElements> })
   }
+  const withBundle = [...bundle.keys()]
+  const alt = new Map<string, string[]>()
+  if (withBundle.length) {
+    const ill = (await (client.from('library_books').select('id,illustrations').in('id', withBundle) as unknown as Promise<Rows>))
+    if (ill.error || !ill.data) throw new Error('책 쪽 글을 읽지 못했습니다.')
+    for (const r of ill.data) alt.set(String(r.id), Array.isArray(r.illustrations) ? (r.illustrations as { alt?: unknown }[]).map((i) => (typeof i?.alt === 'string' ? i.alt : '')).filter(Boolean) : [])
+  }
   return books.map((b) => ({
-    book: { id: b.id, title: b.title, status: b.status, license: license.get(b.id) ?? null, ageBand: b.ageBand, vLevel: b.vLevel, verdict: b.review.verdict, blocker: b.review.blocker, pageCount: b.pageCount, edition: b.edition, loop: loop.get(b.id) ?? null },
+    book: { id: b.id, title: b.title, status: b.status, license: license.get(b.id) ?? null, ageBand: b.ageBand, vLevel: b.vLevel, verdict: b.review.verdict, blocker: b.review.blocker, pageCount: b.pageCount, edition: b.edition, loop: loop.get(b.id) ?? null, bookWords: alt.get(b.id) },
     bundle: bundle.get(b.id) ?? null,
   }))
 }

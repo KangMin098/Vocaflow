@@ -33,6 +33,8 @@ export interface GuidePipelineBook {
   edition: string | null // 가장 앞선 Play 판 상태
   /** 책의 고리 유형 판정(curation_metadata.play_loop) — 재고 판의 「후보」 수 */
   loop?: PlayLoopMeta | null
+  /** 책 쪽 글(illustrations[].alt) — 섬 1~3 영어 검사의 이야기 낱말. 꾸러미가 있는 책만 채운다. */
+  bookWords?: string[]
 }
 export interface GuidePipelineBundle {
   status: string
@@ -68,7 +70,7 @@ export function guidePipelineStage(book: GuidePipelineBook, bundle: GuidePipelin
   const loopFirst = (m: string) => (m.startsWith('loop') || m.startsWith('page_notes') ? 0 : 1)
   const draftMissing = rd.missing.filter((m) => !isVoice(m)).sort((a, b) => loopFirst(a) - loopFirst(b))
   if (draftMissing.length) return { stage: 6, why: `초안 부족: ${draftMissing.slice(0, 3).join(', ')}${draftMissing.length > 3 ? ' 외' : ''}` }
-  const gate = guidePublishGate({ guide, revision: bundle.revision, pageCount: book.pageCount, rightsOk: true, usageOk: true, wordsOk: true })
+  const gate = guidePublishGate({ guide, revision: bundle.revision, pageCount: book.pageCount, bookWords: book.bookWords, rightsOk: true, usageOk: true, wordsOk: true })
   const review = gate.reasons.filter(isReview)
   if (review.length) return { stage: 7, why: `검수 남음: ${review.join(', ')}` }
   const voice = rd.missing.filter(isVoice)
