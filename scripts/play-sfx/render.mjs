@@ -19,7 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const OUT = join(ROOT, 'apps/web/public/audio/play-sfx')
 const LEDGER = join(OUT, 'LEDGER.json')
 const SR = 48000
-const VERSION = 2
+const VERSION = 3
 const force = process.argv.includes('--force')
 
 // 음 높이 — C장조 5음
@@ -37,19 +37,19 @@ const INSTR = {
 //  { i: 악기, f: Hz, at: 초, g: 음량 }  ·  { noise: 'paper'|'thump', at, d, g, hz }
 const RECIPES = {
   tap: { layer: 'ui', len: 0.18, ev: [{ i: 'wood', f: 1250, at: 0, g: 0.8 }] },
-  open: { layer: 'ui', len: 0.6, ev: [{ i: 'kalimba', f: N.E5, at: 0, g: 0.7 }, { i: 'kalimba', f: N.A5, at: 0.07, g: 0.8 }] },
+  open: { layer: 'ui', len: 0.32, ev: [{ i: 'kalimba', f: N.E5, at: 0, g: 0.7 }, { i: 'kalimba', f: N.A5, at: 0.07, g: 0.8 }] },
   flip: { layer: 'ui', len: 0.25, ev: [{ noise: 'paper', at: 0, d: 0.07, g: 0.55, hz: 3200, sweep: 1.8 }, { i: 'wood', f: 1600, at: 0.05, g: 0.3 }] },
-  page: { layer: 'ui', len: 0.4, ev: [{ noise: 'paper', at: 0, d: 0.22, g: 0.6, hz: 2600, sweep: 0.7, grain: true }, { i: 'kalimba', f: N.A5, at: 0.16, g: 0.35 }] },
+  page: { layer: 'ui', len: 0.3, ev: [{ noise: 'paper', at: 0, d: 0.16, g: 0.6, hz: 2400, sweep: 0.7, grain: true }, { i: 'kalimba', f: N.A5, at: 0.11, g: 0.35 }] },
   correct: { layer: 'feedback', len: 0.75, ev: [{ i: 'marimba', f: N.G5, at: 0, g: 0.75 }, { i: 'marimba', f: N.C6, at: 0.085, g: 0.9 }, { i: 'bell', f: N.C7, at: 0.09, g: 0.12 }] },
-  retry: { layer: 'feedback', peak: -12, len: 0.35, ev: [{ i: 'wood', f: 520, at: 0, g: 0.7 }, { i: 'wood', f: 520, at: 0.12, g: 0.55 }] },
+  retry: { layer: 'feedback', peak: -12, len: 0.35, ev: [{ i: 'wood', f: 300, at: 0, g: 0.7 }, { i: 'wood', f: 300, at: 0.12, g: 0.55 }] },
   hint: { layer: 'feedback', len: 0.9, ev: [{ i: 'bell', f: N.E6, at: 0, g: 0.55 }, { i: 'bell', f: N.G6, at: 0.11, g: 0.4 }] },
   combo: { layer: 'reward', len: 0.8, ev: [{ i: 'marimba', f: N.E5, at: 0, g: 0.7 }, { i: 'marimba', f: N.G5, at: 0.07, g: 0.75 }, { i: 'marimba', f: N.C6, at: 0.14, g: 0.9 }, { i: 'bell', f: N.E6, at: 0.15, g: 0.18 }] },
   finish: { layer: 'reward', len: 1.4, ev: [
     { i: 'marimba', f: N.C5, at: 0, g: 0.7 }, { i: 'marimba', f: N.E5, at: 0.08, g: 0.72 }, { i: 'marimba', f: N.G5, at: 0.16, g: 0.75 },
     { i: 'marimba', f: N.A5, at: 0.24, g: 0.78 }, { i: 'marimba', f: N.C6, at: 0.32, g: 0.9 },
     { i: 'bell', f: N.C6, at: 0.42, g: 0.25 }, { i: 'bell', f: N.E6, at: 0.45, g: 0.2 }, { i: 'bell', f: N.G6, at: 0.48, g: 0.18 }] },
-  coin: { layer: 'reward', len: 0.8, ev: [{ i: 'bell', f: N.E6, at: 0, g: 0.5 }, { i: 'bell', f: N.A6, at: 0.06, g: 0.55 }, { noise: 'paper', at: 0, d: 0.03, g: 0.15, hz: 7000, sweep: 1 }] },
-  star: { layer: 'reward', len: 0.9, ev: [{ i: 'bell', f: N.C7, at: 0, g: 0.45 }, { i: 'kalimba', f: N.G6, at: 0.03, g: 0.25 }] },
+  coin: { layer: 'reward', len: 0.8, ev: [{ i: 'bell', f: N.E6, at: 0, g: 0.5 }, { i: 'bell', f: N.A6, at: 0.06, g: 0.55 }, { i: 'bell', f: N.C7, at: 0.13, g: 0.45 }, { noise: 'paper', at: 0, d: 0.03, g: 0.15, hz: 7000, sweep: 1 }] },
+  star: { layer: 'reward', len: 0.9, ev: [{ i: 'bell', f: N.G6, at: 0, g: 0.32 }, { i: 'bell', f: N.C7, at: 0.05, g: 0.36 }, { i: 'bell', f: 2637, at: 0.1, g: 0.4 }] },
   stamp: { layer: 'reward', len: 0.55, ev: [{ noise: 'thump', at: 0, d: 0.09, g: 0.9, hz: 160 }, { i: 'wood', f: 300, at: 0, g: 0.6 }, { noise: 'paper', at: 0.01, d: 0.06, g: 0.3, hz: 2200, sweep: 0.8 }, { i: 'kalimba', f: N.C6, at: 0.15, g: 0.45 }] },
 }
 
@@ -64,31 +64,31 @@ const tweet = (f, at, g) => ({ fx: 'chirp', f, at, g })
 
 Object.assign(RECIPES, {
   // 정답: 마림바 두 음 + 톡 방울 + 작은 반짝 꼬리(밝고 짧게 — 다음 문제를 막지 않는다)
-  correct: { layer: 'feedback', len: 0.8, ev: [{ i: 'marimba', f: N.G5, at: 0, g: 0.75 }, { i: 'marimba', f: N.C6, at: 0.085, g: 0.9 }, pop(N.C6, 0.085, 0.25), ...gl([N.E6, N.G6], 0.17, 0.05, 0.12)] },
+  correct: { layer: 'feedback', len: 0.62, ev: [{ i: 'marimba', f: N.G5, at: 0, g: 0.75 }, { i: 'marimba', f: N.C6, at: 0.085, g: 0.9 }, pop(N.C6, 0.085, 0.25), ...gl([N.E6, N.G6], 0.15, 0.045, 0.12)] },
   combo: { layer: 'reward', len: 0.85, ev: [bub(N.E5, 0, 0.5), bub(N.G5, 0.06, 0.55), bub(N.C6, 0.12, 0.6), { i: 'marimba', f: N.C6, at: 0.14, g: 0.8 }, ...gl([N.E6, N.G6, N.C7], 0.2, 0.04, 0.14)] },
   'combo-hot': { layer: 'reward', len: 1.0, ev: [...gl([N.G5, N.A5, N.C6, N.D6], 0, 0.05, 0.75, 'marimba'), pop(N.E6, 0.2, 0.35), ...gl([N.E6, N.G6, N.A6, N.C7], 0.22, 0.035, 0.18), whoosh(0.16, 0.18, 0.18, 1400, 3)] },
   best: { layer: 'reward', len: 1.4, ev: [...gl([N.C5, N.E5, N.G5, N.C6], 0, 0.1, 0.8, 'marimba'), { i: 'kalimba', f: N.E6, at: 0.42, g: 0.4 }, { i: 'bell', f: N.C6, at: 0.42, g: 0.25 }, { i: 'bell', f: N.G6, at: 0.45, g: 0.2 }, ...gl([N.C7, N.E6, N.G6, N.C7], 0.55, 0.06, 0.1)] },
   burst: { layer: 'reward', len: 1.0, ev: [whoosh(0, 0.16, 0.35, 700, 4), pop(N.G5, 0.12, 0.6), ...gl([N.C6, N.E6, N.G6, N.A6, N.C7], 0.16, 0.03, 0.2)] },
-  start: { layer: 'ui', len: 0.7, ev: [whoosh(0, 0.12, 0.2, 800, 2.5), { i: 'kalimba', f: N.C5, at: 0.08, g: 0.7 }, { i: 'kalimba', f: N.G5, at: 0.18, g: 0.8 }] },
-  half: { layer: 'feedback', len: 0.7, ev: gl([N.E5, N.G5, N.C6], 0, 0.09, 0.8, 'marimba') },
+  start: { layer: 'feedback', len: 0.55, ev: [{ i: 'kalimba', f: N.C5, at: 0, g: 0.7 }, whoosh(0.03, 0.1, 0.15, 900, 2.5), { i: 'kalimba', f: N.G5, at: 0.09, g: 0.8 }, pop(N.C6, 0.2, 0.3)] },
+  half: { layer: 'feedback', len: 0.6, ev: [...gl([N.E5, N.G5, N.C6], 0, 0.09, 0.8, 'marimba'), pop(N.E6, 0.2, 0.2)] },
   last: { layer: 'feedback', len: 0.7, ev: [{ i: 'marimba', f: N.G5, at: 0, g: 0.7 }, { i: 'marimba', f: N.G5, at: 0.11, g: 0.7 }, { i: 'marimba', f: N.C6, at: 0.22, g: 0.9 }, pop(N.C6, 0.22, 0.2)] },
-  again: { layer: 'ui', len: 0.6, ev: [boing(N.C5, 0, 0.7), { i: 'kalimba', f: N.G5, at: 0.18, g: 0.45 }] },
+  again: { layer: 'ui', len: 0.3, ev: [{ i: 'marimba', f: N.C5, at: 0, g: 0.5 }, { i: 'kalimba', f: N.G5, at: 0.08, g: 0.7 }, bub(N.C6, 0.1, 0.3)] },
   gift: { layer: 'reward', len: 1.2, ev: [{ noise: 'paper', at: 0, d: 0.14, g: 0.45, hz: 2400, sweep: 1.5, grain: true }, pop(N.G5, 0.16, 0.7), ...gl([N.C6, N.E6, N.G6, N.A6, N.C7], 0.2, 0.045, 0.25), { i: 'kalimba', f: N.C6, at: 0.24, g: 0.5 }] },
-  mail: { layer: 'reward', len: 0.7, ev: [{ noise: 'paper', at: 0, d: 0.06, g: 0.35, hz: 3000, sweep: 1.6 }, { i: 'kalimba', f: N.C6, at: 0.05, g: 0.65 }, { i: 'kalimba', f: N.E6, at: 0.14, g: 0.7 }] },
+  mail: { layer: 'reward', len: 0.7, ev: [{ i: 'kalimba', f: N.C6, at: 0, g: 0.65 }, { noise: 'paper', at: 0, d: 0.05, g: 0.3, hz: 3000, sweep: 1.6 }, { i: 'kalimba', f: N.E6, at: 0.1, g: 0.7 }, { i: 'bell', f: N.G6, at: 0.2, g: 0.35 }] },
   water: { layer: 'reward', len: 0.9, ev: [bub(N.E6, 0, 0.45), bub(N.C6, 0.1, 0.5), bub(N.A5, 0.19, 0.5), bub(N.D6, 0.3, 0.45), bub(N.G5, 0.42, 0.55)] },
   sun: { layer: 'reward', len: 1.1, ev: [whoosh(0, 0.3, 0.12, 2000, 2), ...gl([N.C6, N.D6, N.E6, N.G6, N.A6, N.C7], 0.05, 0.06, 0.3)] },
   feed: { layer: 'reward', len: 0.8, ev: [bub(N.C5, 0, 0.5), bub(N.E5, 0.07, 0.5), bub(N.G5, 0.14, 0.55), bub(N.C6, 0.21, 0.6), { i: 'kalimba', f: N.C6, at: 0.3, g: 0.5 }] },
-  rustle: { layer: 'ui', len: 0.35, ev: [{ noise: 'paper', at: 0, d: 0.2, g: 0.5, hz: 2200, sweep: 1.4, grain: true }] },
+  rustle: { layer: 'ui', len: 0.3, ev: [{ noise: 'paper', at: 0, d: 0.17, g: 0.5, hz: 1600, sweep: 1.2, grain: true }] },
   grow: { layer: 'reward', len: 1.2, ev: [...gl([N.G4, N.C5, N.E5, N.G5, N.C6], 0, 0.09, 0.8, 'marimba'), whoosh(0.3, 0.2, 0.12, 1500, 2), ...gl([N.E6, N.G6, N.C7], 0.48, 0.05, 0.15)] },
   evolve: { layer: 'reward', len: 1.4, ev: [whoosh(0, 0.3, 0.3, 500, 5), ...gl([N.C5, N.E5, N.G5, N.C6, N.E6], 0.12, 0.07, 0.8, 'marimba'), pop(N.C6, 0.45, 0.5), { i: 'bell', f: N.C6, at: 0.48, g: 0.3 }, { i: 'bell', f: N.E6, at: 0.5, g: 0.25 }, { i: 'bell', f: N.G6, at: 0.52, g: 0.22 }, ...gl([N.C7, N.G6, N.C7], 0.62, 0.07, 0.1)] },
-  hatch: { layer: 'reward', len: 0.9, ev: [{ i: 'wood', f: 1700, at: 0, g: 0.5 }, { i: 'wood', f: 1500, at: 0.12, g: 0.55 }, pop(N.G5, 0.26, 0.6), tweet(N.C6, 0.34, 0.45), tweet(N.E6, 0.46, 0.4)] },
+  hatch: { layer: 'reward', len: 0.9, ev: [{ i: 'wood', f: 900, at: 0, g: 0.5 }, { i: 'wood', f: 800, at: 0.12, g: 0.55 }, pop(N.G5, 0.26, 0.6), tweet(N.C6, 0.34, 0.45), tweet(N.G6, 0.46, 0.45)] },
   chirp: { layer: 'ui', len: 0.45, ev: [tweet(N.E6, 0, 0.55), tweet(N.G6, 0.12, 0.5)] },
-  chime: { layer: 'reward', len: 1.0, ev: [{ i: 'bell', f: N.G6, at: 0, g: 0.5 }, { i: 'bell', f: N.C7, at: 0.12, g: 0.45 }] },
-  swish: { layer: 'ui', len: 0.6, ev: [whoosh(0, 0.18, 0.4, 600, 4), { i: 'kalimba', f: N.E6, at: 0.16, g: 0.5 }] },
+  chime: { layer: 'reward', len: 1.0, ev: gl([N.E6, N.G6, N.C7], 0, 0.09, 0.5) },
+  swish: { layer: 'ui', len: 0.32, ev: [{ i: 'wood', f: 1400, at: 0, g: 0.35 }, whoosh(0, 0.14, 0.35, 700, 4), { i: 'kalimba', f: N.E6, at: 0.12, g: 0.5 }] },
   'wear-1': { layer: 'ui', len: 0.35, ev: [pop(N.E5, 0, 0.7)] },
-  'wear-2': { layer: 'reward', len: 0.7, ev: [pop(N.G5, 0, 0.6), { i: 'bell', f: N.E6, at: 0.06, g: 0.4 }] },
+  'wear-2': { layer: 'reward', len: 0.7, ev: [pop(N.G5, 0, 0.6), { i: 'bell', f: N.E6, at: 0.06, g: 0.4 }, { i: 'bell', f: N.G6, at: 0.13, g: 0.35 }] },
   'wear-3': { layer: 'reward', len: 0.9, ev: [pop(N.G5, 0, 0.6), ...gl([N.C6, N.E6, N.G6, N.C7], 0.06, 0.045, 0.3)] },
-  'wear-4': { layer: 'reward', len: 1.3, ev: [whoosh(0, 0.2, 0.25, 700, 4), pop(N.C6, 0.14, 0.6), ...gl([N.C6, N.E6, N.G6, N.A6, N.C7], 0.18, 0.04, 0.3), { i: 'bell', f: N.C6, at: 0.4, g: 0.3 }, { i: 'bell', f: N.E6, at: 0.42, g: 0.25 }, { i: 'bell', f: N.G6, at: 0.44, g: 0.22 }] },
+  'wear-4': { layer: 'reward', len: 1.2, ev: [whoosh(0, 0.15, 0.2, 700, 4), pop(N.C6, 0.08, 0.6), { i: 'bell', f: N.C6, at: 0.1, g: 0.3 }, { i: 'bell', f: N.E6, at: 0.12, g: 0.25 }, ...gl([N.G6, N.A6, N.C7, 2637], 0.24, 0.06, 0.32)] },
   unwear: { layer: 'ui', len: 0.35, ev: [{ fx: 'pop', f: N.C5, at: 0, g: 0.5, down: true }] },
 })
 
@@ -156,7 +156,7 @@ function fxEv(buf, e) {
     const start = Math.round(e.at * SR), len = Math.min(buf.length - start, Math.round(0.4 * SR))
     let phase = 0
     for (let n = 0; n < len; n++) {
-      const t = n / SR, f = e.f * (1 + 0.35 * Math.exp(-t / 0.12) * Math.sin(2 * Math.PI * 11 * t)) * (1 + 0.5 * Math.min(1, t / 0.25))
+      const t = n / SR, f = e.f * (1 + 0.35 * Math.exp(-t / 0.07) * Math.sin(2 * Math.PI * 9 * t)) * (1 + 0.5 * Math.min(1, t / 0.25))
       phase += 2 * Math.PI * f / SR
       buf[start + n] += e.g * Math.exp(-t / 0.13) * (1 - Math.exp(-t / 0.002)) * Math.sin(phase)
     }
