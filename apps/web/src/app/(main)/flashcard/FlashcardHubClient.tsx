@@ -60,7 +60,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
       <section
         aria-label="복습 카드"
-        className="grid items-center gap-8 lg:min-h-[calc(100dvh-200px)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14"
+        className="grid items-center gap-8 lg:min-h-[calc(100dvh-340px)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14"
       >
         <CardStage words={queue.words.slice(0, 3)} total={sessionSize} />
 

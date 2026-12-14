@@ -57,34 +57,40 @@ export function LadderRibbon({ data }: LadderRibbonProps) {
           <span aria-hidden className="shrink-0 break-keep font-display text-[length:var(--fs-13)] font-[700] text-[var(--t2)]">
             어휘 단계
           </span>
-          <span aria-hidden className="flex shrink-0 items-end gap-[3px]">
-            {model.cells.map((c) => (
-              <span
-                key={c.level}
-                data-ladder-cell={c.level}
-                data-in-band={c.inBand ? 'true' : undefined}
-                className="relative flex h-[18px] w-[14px] items-center justify-center rounded-[3px] sm:w-[18px]"
-                style={{
-                  background: c.inBand
-                    ? 'color-mix(in srgb, var(--p) 22%, var(--bg2))'
-                    : 'var(--bg2)',
-                  borderTop: c.inBand ? '3px solid var(--p)' : '3px solid transparent',
-                  // 바탕(--bg)과 --bg2 가 거의 같아 구간 밖 칸이 「깨진 회색 띠」로 보였다 — 얇은 테두리로 열두 칸을 사다리로 읽히게 한다.
-                  boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--p) 28%, transparent)',
-                }}
-              >
-                {c.mine && (
-                  <span
-                    data-ladder-mine
-                    className="h-[8px] w-[8px] rounded-full"
-                    style={{ background: 'var(--ju)', boxShadow: '0 0 0 2px var(--bg)' }}
-                  />
-                )}
-              </span>
-            ))}
+          {/* 열두 칸이 빈 체크박스 줄로 읽혔다(2026-12-14 10회차 3인 공통) — 한 줄로 이어진 얇은 트랙으로 그린다.
+              구간은 진한 면, 내 칸은 트랙 위로 솟은 점(형태)으로 말한다 — 색만으로 구분하지 않는다. */}
+          <span aria-hidden className="relative flex h-[18px] w-[132px] shrink-0 items-center sm:w-[168px]">
+            <span className="flex h-[6px] w-full overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--t1)_10%,transparent)]">
+              {model.cells.map((c) => (
+                <span
+                  key={c.level}
+                  data-ladder-cell={c.level}
+                  data-in-band={c.inBand ? 'true' : undefined}
+                  className="relative h-full flex-1"
+                  style={{
+                    background: c.inBand ? 'color-mix(in srgb, var(--ju) 55%, transparent)' : undefined,
+                    borderRight: '1px solid var(--bg)',
+                  }}
+                />
+              ))}
+            </span>
+            {model.cells.map((c, i) =>
+              c.mine ? (
+                <span
+                  key={`mine-${c.level}`}
+                  data-ladder-mine
+                  className="absolute top-1/2 h-[12px] w-[12px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  style={{
+                    left: `${((i + 0.5) / model.cells.length) * 100}%`,
+                    background: 'var(--ju)',
+                    boxShadow: '0 0 0 2px var(--bg)',
+                  }}
+                />
+              ) : null,
+            )}
           </span>
           {model.line && (
-            <span className="min-w-0 truncate break-keep font-display text-[length:var(--fs-15)] font-[600] text-[var(--ju)]">
+            <span className="min-w-0 truncate break-keep font-display text-[length:var(--fs-15)] font-[600] text-[var(--t1)]">
               {model.line}
             </span>
           )}
