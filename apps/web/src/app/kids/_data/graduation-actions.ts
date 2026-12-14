@@ -16,7 +16,7 @@ import { MOTTO_PILOT_COURSE } from '@/lib/play-content/motto-pilot'
 import type { MottoSkill } from '@/lib/play-content/motto'
 import { guardianClient, ownedChild } from './profiles'
 import { loadPlayCatalog } from './bundle-server'
-import { seenMaterial, type PriorReceiptRow } from './receipt-response'
+import { PRIOR_RECEIPT_COLUMNS, seenMaterial, type PriorReceiptRow } from './receipt-response'
 import { loadPlayGrowth } from './word-memory-server'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
 import { createSupabaseOutputConfirmations } from './play-motto-db'
@@ -45,7 +45,7 @@ const ERROR = '졸업 평가를 확인하지 못했어요. 다시 열어 주세�
 /** 그 아이가 만난 재료. 못 읽으면 null — 「만나지 않은 재료」를 증명할 수 없으므로 실제 평가는 열지 않는다. */
 async function seenFor(db: SupabaseClient, guardianId: string, childId: string): Promise<Set<string> | null> {
   try {
-    const result = await db.from('play_activity_receipts').select('course_id,revision,activity_id').eq('child_id', childId).eq('guardian_id', guardianId).range(0, 19999)
+    const result = await db.from('play_activity_receipts').select(PRIOR_RECEIPT_COLUMNS).eq('child_id', childId).eq('guardian_id', guardianId).range(0, 19999)
     if (result.error || !Array.isArray(result.data) || result.data.length >= 20000) return null
     const catalog = await loadPlayCatalog()
     return seenMaterial(result.data as PriorReceiptRow[], [...catalog.courses, MOTTO_PILOT_COURSE])

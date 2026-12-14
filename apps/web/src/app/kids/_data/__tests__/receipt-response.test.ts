@@ -1,17 +1,19 @@
 // apps/web/src/app/kids/_data/__tests__/receipt-response.test.ts
 import { describe, expect, it } from 'vitest'
 import { KIDS_COURSES } from '../catalog'
-import { expectedActivityResponse, type KidsActivity } from '@/components/kids/contracts'
+import { activityWords, expectedActivityResponse, type KidsActivity } from '@/components/kids/contracts'
 import { activityMaterial, buildReceiptResponse, equalReceipt, ReceiptInputError, seenMaterial, stairOfCourse } from '../receipt-response'
 
 const course = KIDS_COURSES[0]
 const listen = course.activities.find(item => item.kind === 'listen')!
 const modelFirst = KIDS_COURSES.flatMap(c => c.activities).find(item => item.kind === 'repeat')!
+/** 서울 날짜: DAY1 = 2026-12-14, DAY2 = 2026-12-15. */
+const DAY1 = new Date('2026-12-14T03:00:00Z'), DAY2 = new Date('2026-12-15T03:00:00Z')
 const attempt = (activity: KidsActivity, over = {}) => ({ activityId: activity.id, kind: activity.kind, firstCorrect: true, assisted: false, firstResponse: expectedActivityResponse(activity) ?? undefined, independent: true, ...over })
 
 describe('buildReceiptResponse', () => {
   it('keeps correct/assisted meaning and adds independent·unseen·stair', () => {
-    const r = buildReceiptResponse(listen, attempt(listen), { seen: new Set(), stair: 2 })
+    const r = buildReceiptResponse(listen, attempt(listen), { seen: new Set(), stair: 2, now: DAY2 })
     expect(r).toEqual({ activityId: listen.id, kind: 'listen', firstResponse: expectedActivityResponse(listen), assisted: false, correct: true, independent: true, unseen: true, stair: 2 })
   })
   it('forces independent false when assisted, client says no, or model-first kind', () => {
@@ -19,13 +21,31 @@ describe('buildReceiptResponse', () => {
     expect(buildReceiptResponse(listen, attempt(listen, { independent: undefined })).independent).toBe(false)
     expect(buildReceiptResponse(modelFirst, attempt(modelFirst)).independent).toBe(false)
   })
-  it('unseen only when no material overlaps the child’s previous receipts; unknown history → false', () => {
-    expect(buildReceiptResponse(listen, attempt(listen)).unseen).toBe(false)
+  it('unknown history or unknown date → unseen false (no guessing)', () => {
+    expect(buildReceiptResponse(listen, attempt(listen), { now: DAY2 }).unseen).toBe(false)
+    expect(buildReceiptResponse(listen, attempt(listen), { seen: new Set() }).unseen).toBe(false)
+  })
+  it('§1.2 word task: first day new word → false; next-day revisit → true; same day second time → false', () => {
+    const word = activityWords(listen)[0].word
+    const intro: KidsActivity = { id: 'intro-1', kind: 'repeat', instruction: 'x', instructionAudio: 'x', target: activityWords(listen)[0] }
+    const introCourse = { ...course, id: 'intro-course', revision: 'r1', activities: [intro] }
+    const metToday = seenMaterial([{ course_id: 'intro-course', revision: 'r1', activity_id: 'intro-1', created_at: '2026-12-14T00:30:00Z' }], [introCourse])
+    expect(buildReceiptResponse(listen, attempt(listen), { seen: metToday, now: DAY1 }).unseen).toBe(false)
+    expect(buildReceiptResponse(listen, attempt(listen), { seen: metToday, now: DAY2 }).unseen).toBe(true)
+    const listenedToday = seenMaterial([{ course_id: course.id, revision: course.revision, activity_id: listen.id, created_at: '2026-12-15T01:00:00Z' }], KIDS_COURSES)
+    expect(buildReceiptResponse(listen, attempt(listen), { seen: listenedToday, now: DAY2 }).unseen).toBe(false)
+    expect(activityMaterial(listen, 5)).toContain(`word:5:${word.toLowerCase()}`)
+  })
+  it('a row without created_at adds only its activity id, not dated words', () => {
     const seen = seenMaterial([{ course_id: course.id, revision: course.revision, activity_id: listen.id }], KIDS_COURSES)
-    expect(buildReceiptResponse(listen, attempt(listen), { seen }).unseen).toBe(false)
-    const word = activityMaterial(listen)[0]
-    expect(buildReceiptResponse(listen, attempt(listen), { seen: new Set([word]) }).unseen).toBe(false)
-    expect(buildReceiptResponse(listen, attempt(listen), { seen: new Set(['word:zzz']) }).unseen).toBe(true)
+    expect([...seen]).toEqual([`activity:${listen.id}`])
+  })
+  it('§1.2 sentence task: a new sentence made of learned words → true; the same sentence again → false', () => {
+    const sentence = (id: string, text: string): KidsActivity => ({ id, kind: 'sentence-build', instruction: 'x', instructionAudio: 'x', audio: `/a/${id}.wav`, text, pieces: text.split(' '), shown: text.split(' ').map((_, i) => i) })
+    const old = sentence('s-old', 'I like cake.')
+    const seen = seenMaterial([{ course_id: 'c', revision: 'r', activity_id: 's-old', created_at: '2026-12-14T00:00:00Z' }], [{ ...course, id: 'c', revision: 'r', activities: [old] }])
+    expect(buildReceiptResponse(sentence('s-new', 'I like milk.'), attempt(sentence('s-new', 'I like milk.')), { seen, now: DAY1 }).unseen).toBe(true)
+    expect(buildReceiptResponse(sentence('s-again', 'I  like cake.'), attempt(sentence('s-again', 'I  like cake.')), { seen, now: DAY2 }).unseen).toBe(false)
   })
   it('grades multi-answer frames any-of and rejects foreign responses', () => {
     const frame = { id: 'wf', instruction: '', instructionAudio: '', kind: 'write-frame', frame: 'I like ___', pieces: ['I', 'like', 'cats'], shown: [0, 1], allowed: ['I like cats', 'I like dogs'] } as unknown as KidsActivity

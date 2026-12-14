@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { playRequest } from '@/lib/play-api/context'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import type { KidsAttempt, KidsCourse, KidsProfile } from '@/components/kids/contracts'
-import { buildReceiptResponse, seenMaterial, stairOfCourse, type PriorReceiptRow } from './_data/receipt-response'
+import { buildReceiptResponse, PRIOR_RECEIPT_COLUMNS, seenMaterial, stairOfCourse, type PriorReceiptRow } from './_data/receipt-response'
 import { guardianClient, KIDS_PROFILE_COOKIE, ownedChild } from './_data/profiles'
 import { loadKidsCourse } from './_data/load-course'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -82,7 +82,7 @@ export async function saveKidsProgress(childId: string, courseId: string, revisi
     const activity=course.activities[activityIndex-1]
     if (!attempt || attempt.activityId!==activity.id || attempt.kind!==activity.kind || typeof attempt.assisted!=='boolean') throw new Error(CURRICULUM_ERROR)
     const seen=await priorMaterial(context.db,guardianId,childId,context.catalog?.courses??[],context.catalog?.history?.flatMap(bundle=>bundle.courses)??[])
-    try { activityReceipt=buildReceiptResponse(activity,attempt,{seen,stair:stairOfCourse(course,context.catalog?.islands)}) } catch { throw new Error(CURRICULUM_ERROR) }
+    try { activityReceipt=buildReceiptResponse(activity,attempt,{seen,stair:stairOfCourse(course,context.catalog?.islands),now:new Date()}) } catch { throw new Error(CURRICULUM_ERROR) }
   }
   // Bounded learner writer: normal cookie auth + owned child + canonical current course above.
   const service = createAdminClient() as unknown as SupabaseClient
@@ -105,7 +105,7 @@ async function priorMaterial(db: unknown, guardianId: string, childId: string, c
   try {
     const client = db as SupabaseClient | undefined
     if (!client) return null
-    const result = await client.from('play_activity_receipts').select('course_id,revision,activity_id').eq('child_id', childId).eq('guardian_id', guardianId).range(0, 9999)
+    const result = await client.from('play_activity_receipts').select(PRIOR_RECEIPT_COLUMNS).eq('child_id', childId).eq('guardian_id', guardianId).range(0, 9999)
     if (result.error || !Array.isArray(result.data)) return null
     return seenMaterial(result.data as PriorReceiptRow[], [...courses, ...history])
   } catch { return null }

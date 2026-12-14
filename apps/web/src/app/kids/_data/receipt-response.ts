@@ -3,12 +3,15 @@
  * 활동 응답 영수증 한 곳(PLAY_MOTTO_DESIGN §1.1·§7.1). 온라인 저장(actions.ts)과 오프라인 재전송(offline-server.ts)이 같은 함수로 만든다.
  * - 정답(correct)·도움(assisted)·첫 응답만 근거라는 뜻은 그대로다. 여러 정답 틀(문장 틀 쓰기)은 그중 하나와 같으면 정답.
  * - independent = 클라이언트 값 AND !assisted. 모범을 먼저 주는 틀(MODEL_FIRST_KINDS)은 서버가 거짓으로 강제한다.
- * - unseen = 서버가 정한다: 그 아이의 이전 영수증 재료와 겹치는 것이 없을 때만 참. 이전 기록을 못 읽었으면 거짓(추측하지 않는다).
+ * - unseen = 서버가 정한다(§1.2 「처음」= 과제가 처음): 낱말 과제는 같은 서울 날짜에 그 낱말을 먼저 만나지 않았으면 참(다른 날 만난 것은 상관없다),
+ *   문장 과제는 그 문장을 만난 적 없으면 참(낱말은 보지 않는다), 이야기·책·산출 과제는 과제·이야기가 처음일 때 참.
+ *   이전 기록을 못 읽었거나 지금 날짜를 모르면 거짓(추측하지 않는다).
  * - stair = 코스가 속한 섬 번호(1~6). 섬 정보가 없으면 키를 넣지 않는다.
  * 이미 저장된 영수증은 바꾸지 않는다 — 새 키는 새로 쓰는 영수증에만 붙는다.
  */
 import { activityWords, allowedActivityResponses, MODEL_FIRST_KINDS, type KidsActivity, type KidsAttempt, type KidsCourse } from '@/components/kids/contracts'
 import type { Stair } from '@/lib/play-content/motto'
+import { seoulDay } from '@/lib/play-content/growth'
 
 export class ReceiptInputError extends Error {
   constructor() { super('Invalid activity receipt') }
@@ -18,28 +21,45 @@ const EXPOSURE_KINDS = new Set(['trace', 'repeat', 'book', 'picture-card', 'pict
 /** 이야기·산출 틀 — 낱말은 배운 것을 다시 쓰는 것이 정상이라, 재료는 이야기(소리)·과제 자체로 본다. */
 const STORY_OR_OUTPUT_KINDS = new Set(['listen-story', 'read-alone', 'say-picture', 'say-frame', 'write-picture', 'write-frame'])
 
-/** 활동 하나의 재료 열쇠: 이야기·산출 틀은 과제 id(+이야기 소리), 나머지는 낱말(소문자). */
-export function activityMaterial(activity: KidsActivity): string[] {
+/** 문장 과제 — 재료는 문장 본문(또는 소리)이다. */
+const SENTENCE_KINDS = new Set(['sentence-picture', 'sentence-build', 'sentence-blank'])
+
+/**
+ * 활동 하나의 재료 열쇠: 이야기·산출 틀은 과제 id(+이야기 소리), 문장 틀은 문장, 나머지는 「그날의 낱말」(서울 날짜 + 소문자 낱말).
+ * day 는 그 응답의 서울 날짜(growth.seoulDay). 낱말 과제인데 day 가 없으면 열쇠를 낼 수 없어 null — 호출부가 unseen 을 거짓으로 둔다.
+ */
+export function activityMaterial(activity: KidsActivity, day?: number): string[] | null {
   if (STORY_OR_OUTPUT_KINDS.has(activity.kind)) {
     const keys = [`activity:${activity.id}`]
     if (activity.kind === 'listen-story') keys.push(`story:${activity.audio}`)
     if (activity.kind === 'read-alone') keys.push(`story:${activity.pages.map(page => page.audio).join('|')}`)
     return keys
   }
-  const words = activityWords(activity).map(word => `word:${word.word.toLowerCase()}`)
-  return words.length ? [...new Set(words)] : [`activity:${activity.id}`]
+  if (SENTENCE_KINDS.has(activity.kind)) {
+    const sentence = activity as Extract<KidsActivity, { kind: 'sentence-picture' | 'sentence-build' | 'sentence-blank' }>
+    const text = 'text' in sentence && sentence.text ? sentence.text.trim().toLowerCase().replace(/\s+/g, ' ') : null
+    return [text ? `sentence:${text}` : `sentence-audio:${sentence.audio}`]
+  }
+  const words = activityWords(activity).map(word => word.word.toLowerCase())
+  if (!words.length) return [`activity:${activity.id}`]
+  if (day === undefined) return null
+  return [...new Set(words)].map(word => `word:${day}:${word}`)
 }
 
-export type PriorReceiptRow = { course_id: string; revision: string; activity_id: string }
+export type PriorReceiptRow = { course_id: string; revision: string; activity_id: string; created_at?: string | null }
+/** 이전 영수증을 읽을 열 — created_at 이 있어야 낱말 과제의 날짜를 안다. */
+export const PRIOR_RECEIPT_COLUMNS = 'course_id,revision,activity_id,created_at'
 
-/** 이전 영수증 행 → 그 아이가 이미 만난 재료. 코스를 못 찾은 행은 과제 id 만 더한다. */
+/** 이전 영수증 행 → 그 아이가 이미 만난 재료. 코스를 못 찾은 행은 과제 id 만 더한다. 날짜가 없는 행의 낱말은 더하지 않는다(그 과제 id 는 더한다). */
 export function seenMaterial(rows: readonly PriorReceiptRow[], courses: readonly KidsCourse[]): Set<string> {
   const byKey = new Map(courses.map(course => [`${course.id}:${course.revision}`, course]))
   const seen = new Set<string>()
   for (const row of rows) {
     seen.add(`activity:${row.activity_id}`)
     const activity = byKey.get(`${row.course_id}:${row.revision}`)?.activities.find(item => item.id === row.activity_id)
-    if (activity) for (const key of activityMaterial(activity)) seen.add(key)
+    const at = row.created_at ? new Date(row.created_at) : null
+    const day = at && Number.isFinite(at.getTime()) ? seoulDay(at) : undefined
+    if (activity) for (const key of activityMaterial(activity, day) ?? []) seen.add(key)
   }
   return seen
 }
@@ -53,7 +73,7 @@ export function stairOfCourse(course: Pick<KidsCourse, 'unitId'>, islands: reado
   return index < 0 ? undefined : Math.min(6, index + 1) as Stair
 }
 
-export type ReceiptContext = { seen?: ReadonlySet<string> | null; stair?: Stair }
+export type ReceiptContext = { seen?: ReadonlySet<string> | null; stair?: Stair; now?: Date }
 
 /** 서버가 새로 만드는 영수증. 클라이언트 채점은 읽지 않는다. 잘못된 입력은 ReceiptInputError. */
 export function buildReceiptResponse(activity: KidsActivity, attempt: KidsAttempt, context: ReceiptContext = {}): Record<string, unknown> {
@@ -72,7 +92,8 @@ export function buildReceiptResponse(activity: KidsActivity, attempt: KidsAttemp
   const correct = exposure || !answers ? null : answers.some(answer => answer.length === first!.length && answer.every((value, index) => value === first![index]))
   const independent = attempt.independent === true && !attempt.assisted && !MODEL_FIRST_KINDS.has(activity.kind)
   const seen = context.seen
-  const unseen = !!seen && activityMaterial(activity).every(key => !seen.has(key))
+  const keys = activityMaterial(activity, context.now ? seoulDay(context.now) : undefined)
+  const unseen = !!seen && !!keys && keys.every(key => !seen.has(key))
   return { activityId: activity.id, kind: activity.kind, firstResponse: first ?? null, assisted: attempt.assisted, correct, independent, unseen, ...(context.stair ? { stair: context.stair } : {}) }
 }
 
