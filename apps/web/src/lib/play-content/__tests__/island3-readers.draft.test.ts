@@ -1,14 +1,17 @@
 // apps/web/src/lib/play-content/__tests__/island3-readers.draft.test.ts
 import { describe, expect, it } from 'vitest'
-import { ISLAND3_READER_DRAFTS, toBookMaterials } from '../island3-readers.draft'
+import { ISLAND3_READER_DRAFTS as L11, toBookMaterials } from '../island3-readers.draft'
+import { ISLAND3_READER_DRAFTS_12_15 } from '../island3-readers-12-15.draft'
 import { CURRICULUM_UNITS } from '../curriculum-plan'
 import { GRADUATION, materialReadiness } from '../motto'
 
 const pic = (word: string) => ({ image: `/x/${word}.webp`, imageAlt: word })
+const ISLAND3_READER_DRAFTS = [...L11, ...ISLAND3_READER_DRAFTS_12_15]
 
-describe('island 3 level 11 reader drafts', () => {
+describe('island 3 reader drafts (levels 11–15)', () => {
   it('covers each teach unit once with its planned reader title', () => {
-    const units = CURRICULUM_UNITS.filter(u => u.levelOrder === 11 && u.kind === 'teach')
+    const units = CURRICULUM_UNITS.filter(u => u.levelOrder >= 11 && u.levelOrder <= 15 && u.kind === 'teach')
+    expect(units).toHaveLength(25)
     expect(ISLAND3_READER_DRAFTS.map(d => d.unitId)).toEqual(units.map(u => u.id))
     for (const d of ISLAND3_READER_DRAFTS) expect(d.title).toBe(units.find(u => u.id === d.unitId)!.reader!.title)
   })
