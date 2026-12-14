@@ -95,11 +95,23 @@ describe('mottoEventsFrom', () => {
       { kind: 'listen-story', correct: true, independent: false, unseen: true, at: '2026-12-14T01:01:00Z' },
       { kind: 'read-alone', correct: false, independent: true, unseen: true, at: '2026-12-14T01:02:00Z' },
       { kind: 'write-picture', correct: true, independent: true, unseen: true, at: '2026-12-14T01:03:00Z' },
-      { kind: 'say-picture', correct: true, independent: true, unseen: true, at: '2026-12-14T01:04:00Z' },
+      { activityId: 'say-1', kind: 'say-picture', correct: true, independent: true, unseen: true, at: '2026-12-14T01:04:00Z' },
     ], [
       { childId: child, bookId: 'b', mode: 'alone', coverage: 0.99, questionFirstResponses: [0, 1, 2].map(index => ({ index, choice: 'x', correct: true })), at: '2026-12-14T02:00:00Z' },
       { childId: child, bookId: 'b', mode: 'alone', coverage: 0.99, questionFirstResponses: [0, 1, 2].map(index => ({ index, choice: 'x', correct: true })), at: '2026-12-14T03:00:00Z' },
     ], [{ childId: child, clipId: 'c', activityId: 'say-1', at: '2026-12-14T04:00:00Z' }])
     expect(events.map(event => event.skill)).toEqual(['listen', 'write', 'read', 'speak'])
+  })
+  it('speak counts only confirmations matching an independent unseen say-* receipt, once per activity', () => {
+    const events = mottoEventsFrom([
+      { activityId: 'rep-1', kind: 'repeat', correct: null, independent: false, unseen: true, at: '2026-12-14T01:00:00Z' },
+      { activityId: 'say-1', kind: 'say-picture', correct: null, independent: true, unseen: true, at: '2026-12-14T01:01:00Z' },
+    ], [], [
+      { childId: child, clipId: 'c1', activityId: 'rep-1', at: '2026-12-14T02:00:00Z' },
+      { childId: child, clipId: 'c2', activityId: 'say-1', at: '2026-12-14T02:01:00Z' },
+      { childId: child, clipId: 'c3', activityId: 'say-1', at: '2026-12-14T02:02:00Z' },
+      { childId: child, clipId: 'c4', activityId: 'made-up', at: '2026-12-14T02:03:00Z' },
+    ])
+    expect(events.filter(event => event.skill === 'speak')).toHaveLength(1)
   })
 })
