@@ -30,7 +30,7 @@ export const CURATION_STAGES: readonly { id: CurationStage; label: string; who: 
 ]
 
 /** 허브 화면의 작업 탭. 할 일 링크가 같은 허브의 탭으로 바로 연다. */
-export type CurationTab = 'board' | 'video' | 'books' | 'teacher'
+export type CurationTab = 'board' | 'video' | 'books' | 'teacher' | 'guide'
 
 export interface BoardVideoCandidate {
   id: string

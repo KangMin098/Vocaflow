@@ -20,6 +20,8 @@ import { PlayPublishReadiness } from '../PlayPublishReadiness'
 import { PlayTeacherResources } from '../PlayTeacherResources'
 import { PlayVideoSourceCuration } from '../PlayVideoSourceCuration'
 
+import { GuideBoards } from './GuideBoards'
+
 export const dynamic = 'force-dynamic'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -28,6 +30,7 @@ const TABS: readonly { id: CurationTab; label: string }[] = [
   { id: 'video', label: '영상 원천·수업' },
   { id: 'books', label: '그림책·Play 판·꾸러미' },
   { id: 'teacher', label: '교사용 자료' },
+  { id: 'guide', label: '이끎 파이프라인' },
 ]
 const tabClass = (on: boolean) => `inline-flex min-h-11 items-center rounded-lg border px-4 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] ${on ? 'border-[var(--p)] font-semibold' : 'border-[var(--bd)]'}`
 const linkClass = 'inline-flex min-h-11 items-center rounded-lg border border-[var(--bd)] px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
@@ -53,6 +56,7 @@ export default async function PlayCurationPage({ searchParams = {} }: { searchPa
     {tab === 'video' ? <PlayVideoSourceCuration /> : null}
     {tab === 'books' ? <div className="space-y-6"><PlayBookSources /><PlayBookWorkbench initialBookId={book} /><PlayBookBundleEditor initialBookId={bundle} /><PlayBookShelf /></div> : null}
     {tab === 'teacher' ? <PlayTeacherResources kind={searchParams.kind} bank={searchParams.bank} /> : null}
+    {tab === 'guide' ? <GuideBoards /> : null}
   </main>
 }
 
