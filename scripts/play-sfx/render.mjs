@@ -19,7 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const OUT = join(ROOT, 'apps/web/public/audio/play-sfx')
 const LEDGER = join(OUT, 'LEDGER.json')
 const SR = 48000
-const VERSION = 3
+const VERSION = 5
 const force = process.argv.includes('--force')
 
 // 음 높이 — C장조 5음
@@ -77,11 +77,11 @@ Object.assign(RECIPES, {
   mail: { layer: 'reward', len: 0.7, ev: [{ i: 'kalimba', f: N.C6, at: 0, g: 0.65 }, { noise: 'paper', at: 0, d: 0.05, g: 0.3, hz: 3000, sweep: 1.6 }, { i: 'kalimba', f: N.E6, at: 0.1, g: 0.7 }, { i: 'bell', f: N.G6, at: 0.2, g: 0.35 }] },
   water: { layer: 'reward', len: 0.9, ev: [bub(N.E6, 0, 0.45), bub(N.C6, 0.1, 0.5), bub(N.A5, 0.19, 0.5), bub(N.D6, 0.3, 0.45), bub(N.G5, 0.42, 0.55)] },
   sun: { layer: 'reward', len: 1.1, ev: [whoosh(0, 0.3, 0.12, 2000, 2), ...gl([N.C6, N.D6, N.E6, N.G6, N.A6, N.C7], 0.05, 0.06, 0.3)] },
-  feed: { layer: 'reward', len: 0.8, ev: [bub(N.C5, 0, 0.5), bub(N.E5, 0.07, 0.5), bub(N.G5, 0.14, 0.55), bub(N.C6, 0.21, 0.6), { i: 'kalimba', f: N.C6, at: 0.3, g: 0.5 }] },
-  rustle: { layer: 'ui', len: 0.3, ev: [{ noise: 'paper', at: 0, d: 0.17, g: 0.5, hz: 1600, sweep: 1.2, grain: true }] },
+  feed: { layer: 'reward', peak: -8, len: 0.8, ev: [bub(N.C5, 0, 0.5), bub(N.E5, 0.07, 0.5), bub(N.G5, 0.14, 0.55), bub(N.C6, 0.21, 0.6), { i: 'kalimba', f: N.C6, at: 0.3, g: 0.5 }] },
+  rustle: { layer: 'ui', peak: -4, len: 0.3, ev: [{ noise: 'paper', at: 0, d: 0.17, g: 1.0, hz: 1600, sweep: 1.2, grain: true }] },
   grow: { layer: 'reward', len: 1.2, ev: [...gl([N.G4, N.C5, N.E5, N.G5, N.C6], 0, 0.09, 0.8, 'marimba'), whoosh(0.3, 0.2, 0.12, 1500, 2), ...gl([N.E6, N.G6, N.C7], 0.48, 0.05, 0.15)] },
   evolve: { layer: 'reward', len: 1.4, ev: [whoosh(0, 0.3, 0.3, 500, 5), ...gl([N.C5, N.E5, N.G5, N.C6, N.E6], 0.12, 0.07, 0.8, 'marimba'), pop(N.C6, 0.45, 0.5), { i: 'bell', f: N.C6, at: 0.48, g: 0.3 }, { i: 'bell', f: N.E6, at: 0.5, g: 0.25 }, { i: 'bell', f: N.G6, at: 0.52, g: 0.22 }, ...gl([N.C7, N.G6, N.C7], 0.62, 0.07, 0.1)] },
-  hatch: { layer: 'reward', len: 0.9, ev: [{ i: 'wood', f: 900, at: 0, g: 0.5 }, { i: 'wood', f: 800, at: 0.12, g: 0.55 }, pop(N.G5, 0.26, 0.6), tweet(N.C6, 0.34, 0.45), tweet(N.G6, 0.46, 0.45)] },
+  hatch: { layer: 'reward', len: 0.9, ev: [{ i: 'wood', f: N.G5, at: 0, g: 0.5 }, { i: 'wood', f: N.E5, at: 0.12, g: 0.55 }, pop(N.G5, 0.26, 0.6), tweet(N.C6, 0.34, 0.45), tweet(N.G6, 0.46, 0.45)] },
   chirp: { layer: 'ui', len: 0.45, ev: [tweet(N.E6, 0, 0.55), tweet(N.G6, 0.12, 0.5)] },
   chime: { layer: 'reward', len: 1.0, ev: gl([N.E6, N.G6, N.C7], 0, 0.09, 0.5) },
   swish: { layer: 'ui', len: 0.32, ev: [{ i: 'wood', f: 1400, at: 0, g: 0.35 }, whoosh(0, 0.14, 0.35, 700, 4), { i: 'kalimba', f: N.E6, at: 0.12, g: 0.5 }] },
@@ -142,15 +142,15 @@ function sweepTone(buf, f0, f1, at, glide, tau, g, attack = 0.002) {
 function fxEv(buf, e) {
   if (e.fx === 'pop') {
     // 톡: 위에서 떨어지며 터지는 방울(down 이면 아래로 빠지는 「쏙」)
-    if (e.down) sweepTone(buf, e.f * 1.6, e.f * 0.6, e.at, 0.05, 0.08, e.g)
-    else sweepTone(buf, e.f * 2.2, e.f, e.at, 0.012, 0.07, e.g)
+    if (e.down) sweepTone(buf, e.f * 1.6, e.f * 0.75, e.at, 0.02, 0.08, e.g)
+    else sweepTone(buf, e.f * 2.2, e.f, e.at, 0.007, 0.07, e.g)
   } else if (e.fx === 'bubble') {
     // 보글: 아래에서 위로 올라가는 짧은 거품
-    sweepTone(buf, e.f * 0.6, e.f * 1.5, e.at, 0.03, 0.05, e.g, 0.004)
+    sweepTone(buf, e.f * 0.6, e.f, e.at, 0.006, 0.05, e.g, 0.004)
   } else if (e.fx === 'chirp') {
     // 짹: 아주 빠르게 오르는 고음 두 번
-    sweepTone(buf, e.f * 0.8, e.f * 1.35, e.at, 0.025, 0.04, e.g, 0.003)
-    sweepTone(buf, e.f, e.f * 1.5, e.at + 0.045, 0.02, 0.035, e.g * 0.8, 0.003)
+    sweepTone(buf, e.f * 0.75, e.f, e.at, 0.01, 0.04, e.g, 0.003)
+    sweepTone(buf, e.f * 0.8, e.f, e.at + 0.045, 0.008, 0.035, e.g * 0.8, 0.003)
   } else if (e.fx === 'boing') {
     // 통: 출렁이며 잦아드는 스프링
     const start = Math.round(e.at * SR), len = Math.min(buf.length - start, Math.round(0.4 * SR))

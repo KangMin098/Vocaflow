@@ -103,7 +103,16 @@ export function analyse(x) {
   const third = Math.max(1, Math.floor(oct.length / 3))
   const avg = a => a.reduce((s, v) => s + v, 0) / Math.max(1, a.length)
   const rise = oct.length >= 3 ? avg(oct.slice(-third)) - avg(oct.slice(0, third)) : 0
-  return { peakDb: 20 * Math.log10(peak || 1e-9), clip, attack, audible, onsets, centroid, harsh: hi / Math.max(e, 1e-12), mud: lo / Math.max(e, 1e-12), motion, rise }
+  // 들리는 대표 음: 에너지가 가장 큰 4096점 구간의 최대 봉우리(미끄러지는 방울·거품은 도착음이 귀에 남는다)
+  const P = 4096; let best = first, bestE = -1
+  for (let i = first; i + P <= x.length; i += 1024) { let e2 = 0; for (let j = i; j < i + P; j += 4) e2 += x[j] * x[j]; if (e2 > bestE) { bestE = e2; best = i } }
+  const seg = new Float32Array(P); seg.set(x.subarray(best, Math.min(x.length, best + P)))
+  const pm = spectrum(seg); let kb = 3; for (let k = 3; k < pm.length; k++) if (pm[k] > pm[kb]) kb = k
+  const a0 = Math.log(pm[kb - 1] + 1e-20), b0 = Math.log(pm[kb] + 1e-20), c0 = Math.log(pm[kb + 1] + 1e-20)
+  const pitch = (kb + 0.5 * (a0 - c0) / (a0 - 2 * b0 + c0)) * SR / P
+  let ss = 0, cnt = 0; for (let i = first; i < Math.min(x.length, Math.round(audible * SR)); i++) { ss += x[i] * x[i]; cnt++ }
+  const rmsDb = 10 * Math.log10(ss / Math.max(1, cnt) + 1e-12)
+  return { pitch, rmsDb, peakDb: 20 * Math.log10(peak || 1e-9), clip, attack, audible, onsets, centroid, harsh: hi / Math.max(e, 1e-12), mud: lo / Math.max(e, 1e-12), motion, rise }
 }
 
 const lin = (v, good, bad) => Math.max(0, Math.min(5, 5 * (bad - v) / (bad - good))) // good 이하 5점 → bad 이상 0점
@@ -147,6 +156,19 @@ function main() {
     if (shas.size < rs.length || Math.max(...cs) / Math.min(...cs) < 1.005) problems.push(`${name}: 변주 3개가 거의 같다`)
     return { name, layer: rs[0].layer, quality: +q.toFixed(2), fun: +f.toFixed(2), weak, ...Object.fromEntries(['attack', 'audible', 'onsets', 'centroid', 'harsh', 'mud', 'motion', 'rise', 'peakDb'].map(k => [k, +rs[0].m[k].toFixed(3)])) }
   })
+  // 음계 정확도: 악기음(나무·종이 위주 소리 제외)의 첫 음이 C장조 5음에서 ±50센트 안(변주 ±30 + FFT 측정 오차 약 ±15)
+  const NONTONAL = new Set(['tap', 'flip', 'page', 'rustle', 'retry', 'swish', 'stamp'])
+  const PENTA = [0, 2, 4, 7, 9]
+  for (const r of rows) if (!NONTONAL.has(r.name)) {
+    const midi = 69 + 12 * Math.log2(r.m.pitch / 440), pc = ((midi % 12) + 12) % 12
+    const off = Math.min(...PENTA.flatMap(p => [Math.abs(pc - p), Math.abs(pc - p - 12), Math.abs(pc - p + 12)])) * 100
+    if (off > 50) problems.push(`${r.file}: 첫 음 ${r.m.pitch.toFixed(0)}Hz 가 음계에서 ${off.toFixed(0)}센트 벗어남`)
+  }
+  // 층 안 음량 고르기: 들리는 구간 RMS 가 층 중앙값에서 ±4dB 안(상용 UI 사운드 팩의 일관성 기준)
+  for (const l of ['ui', 'feedback', 'reward']) {
+    const rs = rows.filter(r => r.layer === l && r.variant === 1), v = rs.map(r => r.m.rmsDb).sort((a, b) => a - b), med = v[Math.floor(v.length / 2)]
+    for (const r of rs) if (Math.abs(r.m.rmsDb - med) > 4 && r.name !== 'retry') problems.push(`${r.name}: 층(${l}) 음량 중앙값 대비 ${(r.m.rmsDb - med).toFixed(1)}dB`)
+  }
   // 층 음량 순서
   const layerPeak = l => { const a = rows.filter(r => r.layer === l).map(r => r.m.peakDb); return a.reduce((s, v) => s + v, 0) / a.length }
   const P = { ui: layerPeak('ui'), feedback: layerPeak('feedback'), reward: layerPeak('reward') }
