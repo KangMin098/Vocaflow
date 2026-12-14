@@ -433,23 +433,25 @@ function WeekGoalCheer({ childId, growth }: { childId: string; growth: PlayGrowt
   const days = growth.daysThisWeek
   const weekStart = growth.weeks?.at(-1)?.start ?? null
   const [cheer, setCheer] = useState(false)
+  const pending = useRef<WeekGoalSeen | null>(null)
   useEffect(() => {
     if (weekStart === null) return
     const key = `everyen-play-week-goal:${childId}`
     try {
       const raw = localStorage.getItem(key)
       const found = weekGoalCheer(raw ? JSON.parse(raw) as WeekGoalSeen : null, days, weekStart)
-      localStorage.setItem(key, JSON.stringify(found.next))
-      if (found.cheer) setCheer(true)
+      // 축하할 주는 띠가 실제로 뜬 뒤에 「함」을 남긴다(아래 turn) — 먼저 남기면 다시 그려질 때 축하가 사라진다.
+      if (found.cheer) { pending.current = found.next; setCheer(true) } else localStorage.setItem(key, JSON.stringify(found.next))
     } catch { /* 저장 못 하면 축하하지 않는다 — 같은 주에 여러 번 터지지 않게 */ }
   }, [childId, days, weekStart])
   const turn = useCelebrationTurn('week-goal', cheer, 2)
   useEffect(() => {
     if (!turn) return
+    if (pending.current) try { localStorage.setItem(`everyen-play-week-goal:${childId}`, JSON.stringify(pending.current)); pending.current = null } catch { /* 못 남기면 다음에 한 번 더 */ }
     sfx('chime')
     const timer = setTimeout(() => setCheer(false), 2800)
     return () => clearTimeout(timer)
-  }, [turn])
+  }, [turn, childId])
   if (!cheer || !turn) return null
   return <div className="play-week-cheer" role="status">
     <PlayBurst pieces={16} />

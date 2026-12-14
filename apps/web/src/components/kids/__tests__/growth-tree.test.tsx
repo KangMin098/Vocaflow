@@ -229,6 +229,21 @@ describe('나의 영어 나무', () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks, daysThisWeek: 4 })} childId="kid-week" />))
     expect(host.querySelector('.play-week-cheer')).toBeNull()
   })
+  it('keeps the weekly cheer when the tree redraws before its turn comes', async () => {
+    try {
+      localStorage.setItem('everyen-play-week-goal:kid-week-redraw', JSON.stringify({ week: 100, met: false }))
+      resetCelebrations(); enqueue('blocker', 0)
+      const weeks = [{ start: 93, skills: { listen: 1, speak: 0, read: 0, write: 0 }, listening: null }, { start: 100, skills: { listen: 3, speak: 0, read: 1, write: 0 }, listening: null }]
+      await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks, daysThisWeek: 3 })} childId="kid-week-redraw" />))
+      expect(host.querySelector('.play-week-cheer')).toBeNull()
+      expect(JSON.parse(localStorage.getItem('everyen-play-week-goal:kid-week-redraw')!)).toEqual({ week: 100, met: false })
+      await act(async () => root.unmount()); root = createRoot(host)
+      await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks, daysThisWeek: 3 })} childId="kid-week-redraw" />))
+      await act(async () => finish('blocker'))
+      expect(host.querySelector('.play-week-cheer')?.textContent).toContain('이번 주 목표 3일 달성!')
+      expect(JSON.parse(localStorage.getItem('everyen-play-week-goal:kid-week-redraw')!)).toEqual({ week: 100, met: true })
+    } finally { resetCelebrations() }
+  })
   it('keeps the care buttons and the next-play button together right after the scene (one dock)', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth()} onNextPlay={() => undefined} />))
     const dock = host.querySelector<HTMLElement>('.play-tree-live > .play-hub-dock')!
