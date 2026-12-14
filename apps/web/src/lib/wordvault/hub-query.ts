@@ -478,15 +478,18 @@ async function buildResources(
   }
 
   // 구독 세트 메타 — 여기서 한 번만 읽는다.
-  let setRows: SetRow[] = []
+  const setRows: SetRow[] = []
   if (subscribedSetIds.length > 0) {
-    const res = await supabase
-      .from('shared_word_sets')
-      .select('id, title, category, curation_query, cefr_level, cover_emoji')
-      .in('id', subscribedSetIds)
-    throwIfReadError(res, 'shared_word_sets')
-    const { data } = res
-    setRows = (data ?? []) as SetRow[]
+    // id 수백 개를 한 URL 에 넣으면 게이트웨이가 400 을 낸다(805개 ≈ 31KB) — 묶음으로 나눠 읽는다.
+    const CHUNK = 100
+    for (let i = 0; i < subscribedSetIds.length; i += CHUNK) {
+      const res = await supabase
+        .from('shared_word_sets')
+        .select('id, title, category, curation_query, cefr_level, cover_emoji')
+        .in('id', subscribedSetIds.slice(i, i + CHUNK))
+      throwIfReadError(res, 'shared_word_sets')
+      setRows.push(...((res.data ?? []) as SetRow[]))
+    }
   }
 
   const setBookGroups = new Map<string, SetRow[]>()
