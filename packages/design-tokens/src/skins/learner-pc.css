@@ -1,6 +1,6 @@
 /* packages/design-tokens/src/skins/learner-pc.css */
 /* 2026-10-31: measured tines.com home, Library, University, Security and demo form.
-   Preserve authored Display P3 colors instead of approximating them with gray text or diluted tints.
+   (2026-12-14) 글자는 중립 먹으로 바꿨다 — 아래 --t1~--t4 주석. 면 · 행동 색의 P3 값은 그대로 둔다.
    This PC overlay also reaches body portals. CSAT uses its separate 3B reference. */
 @media screen and (min-width: 1024px) {
   :root[data-skin="tines"]:has([data-learner-pc-color="tines"]) {
@@ -24,10 +24,12 @@
     --ju-light: var(--tines-purple-5);
     --ju-wash: color-mix(in srgb, var(--tines-purple-55) 13%, transparent);
     --on-ju: var(--tines-cream);
-    --t1: var(--tines-purple-65);
-    --t2: var(--tines-purple-55);
-    --t3: var(--tines-purple-55);
-    --t4: color-mix(in srgb, var(--tines-purple-55) 20%, transparent);
+    /* 2026-12-14 사용자 결정 · 벤치마크 4~8회차 3인 공통: 글자까지 보라면 「보라 하나가 모든 역할」이 된다.
+       글자는 중립 먹(살짝 보랏빛 회색), 보라는 행동(--p)·선택·브랜드에만. tines 를 근거로 되돌리지 않는다. */
+    --t1: #1f1b2b;
+    --t2: #4f4a5c;
+    --t3: #625d70;
+    --t4: color-mix(in srgb, #4f4a5c 20%, transparent);
     --bd: var(--tines-purple-20);
     --bd-input: var(--tines-purple-10);
     --bd-strong: var(--tines-purple-15);
@@ -111,7 +113,7 @@
   :root:has([data-learner-pc-color="tines"]) :is(.tone-lavender, .tone-green, .tone-peach, .tone-yellow, .tone-pink, .tone-teal, .tone-deep-purple, .tone-deep-green, .tone-deep-orange, .tone-deep-magenta, .tone-deep-ink, .tone-deep-charcoal) { color: var(--t1); }
 
   /* Home uses acc55 for both headline and copy; Library/University use acc65. */
-  :root[data-skin="tines"]:not([data-theme="dark"]):has(.hub-reference) { --t1: var(--tines-purple-55); }
+  /* hub-reference 의 보라 본문 재정의는 2026-12-14 제거 — 글자는 중립 먹(위 --t1). */
   /* Book a demo uses a lavender page and a white form surface. */
   :root[data-skin="tines"]:not([data-theme="dark"]):has(.auth-reference) { --bg: #ebe8fc; --canvas: var(--bg); --t1: #5d38ae; }
   :root[data-skin="tines"]:not([data-theme="dark"]) .auth-reference__form { background: #fff; }
