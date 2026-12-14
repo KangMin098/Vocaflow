@@ -272,6 +272,8 @@ export function sfx(name: SfxName): void {
  */
 export const SFX_FILES: Partial<Record<SfxName, number>> = {
   tap: 3, open: 3, flip: 3, page: 3, correct: 3, retry: 3, hint: 3, combo: 3, finish: 3, coin: 3, star: 3, stamp: 3,
+  'combo-hot': 3, best: 3, burst: 3, start: 3, half: 3, last: 3, again: 3, gift: 3, mail: 3, water: 3, sun: 3, feed: 3,
+  rustle: 3, grow: 3, evolve: 3, hatch: 3, chirp: 3, chime: 3, swish: 3, 'wear-1': 3, 'wear-2': 3, 'wear-3': 3, 'wear-4': 3, unwear: 3,
 }
 export const sfxFileUrl = (name: SfxName, variant: number) => `/audio/play-sfx/${name}-${variant}.m4a`
 
