@@ -17,7 +17,7 @@ const WORD = /^[a-zA-Z' -]{1,40}$/
 const LIST_LIMIT = 1000
 
 type BookReadRow = { child_id: string; guardian_id: string; book_id: string; mode: string; question_first_responses: unknown; coverage: number | string | null; read_at: string }
-type ConfirmationRow = { child_id: string; guardian_id: string; clip_id: string; activity_id: string; word: string | null; confirmed_at: string }
+type ConfirmationRow = { child_id: string; guardian_id: string; clip_id: string; activity_id: string; course_id?: string | null; revision?: string | null; word: string | null; confirmed_at: string }
 
 function validResponses(value: unknown): QuestionFirstResponse[] | null {
   if (!Array.isArray(value) || value.length > GRADUATION.questions) return null
