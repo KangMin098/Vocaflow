@@ -190,14 +190,16 @@ function BookCard({
             aria-hidden
           />
         )}
-        {/* 표지 위 darken + 제목 fallback (no image only) */}
+        {/* 표지가 없는 책 — 활판 재킷(제목 · 가는 줄 · 저자 · 책등 그림자). 실측 2026-12-15: 권장 6권 중 5권이 표지 없음 */}
         {!coverUrl && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center">
-            <span
-              className={`line-clamp-3 font-display text-[12px] font-[700] leading-tight tracking-[-0.01em] ${coverInk}`}
-              style={{ textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}
-            >
+          <div className={`absolute inset-0 flex flex-col justify-between px-3 pb-3 pt-6 text-left ${coverInk}`}>
+            <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-[7px] bg-[linear-gradient(90deg,rgba(0,0,0,0.22),rgba(0,0,0,0))]" />
+            <span className="line-clamp-4 break-keep font-display text-[17px] font-[600] leading-[1.1] tracking-[-0.02em]">
               {book.title}
+            </span>
+            <span className="flex flex-col gap-1.5">
+              <span aria-hidden className="h-px w-8 bg-current opacity-60" />
+              {book.author && <span className="line-clamp-2 font-body text-[10.5px] font-[600] uppercase tracking-[0.06em] opacity-85">{book.author}</span>}
             </span>
           </div>
         )}
