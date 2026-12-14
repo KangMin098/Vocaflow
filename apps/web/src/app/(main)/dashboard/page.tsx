@@ -161,7 +161,7 @@ export default async function DashboardPage() {
             priority
             className="hidden w-[120px] shrink-0 select-none md:block lg:hidden"
           />
-          <Image src={editorialScene('scene-growth-v4')} alt="" width={1448} height={1086} priority sizes="400px" className="reference-scene hidden h-auto w-[400px] [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)] shrink-0 select-none lg:block" />
+          <Image src={editorialScene('scene-growth-v4')} alt="" width={1448} height={1086} priority sizes="280px" className="reference-scene hidden h-auto w-[280px] [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)] shrink-0 select-none lg:block" />
         </header>
 
         {/* ── v07 「주묵 판면」 ────────────────────────────────────────────────
