@@ -229,12 +229,12 @@ function CardStage({ words, total, detail }: { words: QueuedWord[]; total: numbe
         src="/art/flashcard-hero.webp"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute inset-0 h-full w-full rounded-[var(--r-xl)] object-cover opacity-50"
+        className="pointer-events-none absolute inset-0 h-full w-full rounded-[var(--r-xl)] object-cover object-left opacity-80"
       />
       {!first ? (
         <p className="relative break-keep text-center font-body text-[length:var(--fs-17)] text-[var(--t2)]">단어를 담으면 첫 카드가 여기에 놓여요</p>
       ) : (
-        <div className="relative w-full max-w-[540px]">
+        <div className="relative w-full max-w-[430px] md:ml-auto md:mr-6">
           <div className="relative aspect-[5/3] w-full">
             {words.slice(1).map((_, i) => (
               <span
