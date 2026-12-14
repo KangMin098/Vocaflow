@@ -23,8 +23,8 @@ export function PlayMaterialInventory() {
     <p className="text-sm text-[var(--t2)]">책 꾸러미의 elements.level 과 네 기능 재료로 셉니다. 최소 재고보다 적으면 「부족」입니다.{data && data.unleveled > 0 ? ` 섬이 정해지지 않은 꾸러미 ${data.unleveled}개는 세지 않았습니다.` : ''}</p>
     {error && <p role="alert" className="text-sm">{error}</p>}
     {data && <div className="overflow-x-auto"><table className="w-full text-sm"><caption className="sr-only">섬별 재료 수 / 최소 재고</caption>
-      <thead><tr><th scope="col" className="text-left">섬</th>{keys.map(key => <th key={key} scope="col" className="text-left">{LABELS[key]} (최소 {data.minimum[key]})</th>)}</tr></thead>
-      <tbody>{data.levels.map(row => <tr key={row.level}><th scope="row" className="text-left">섬 {row.level}</th>{keys.map(key => { const short = row.shortage.includes(key); return <td key={key} data-shortage={short} aria-label={`${row.counts[key]}개 / 최소 ${data.minimum[key]}개 · ${short ? `${data.minimum[key] - row.counts[key]}개 부족` : '충분'}`}><span className="tabular-nums">{row.counts[key]} / {data.minimum[key]}</span><span aria-hidden="true"> · </span>{short ? <strong>{data.minimum[key] - row.counts[key]}개 부족</strong> : <span>충분</span>}</td> })}</tr>)}</tbody>
+      <thead><tr><th scope="col" className="whitespace-nowrap pr-3 text-left">섬</th>{keys.map(key => <th key={key} scope="col" className="text-left">{LABELS[key]} (최소 {data.minimum[key]})</th>)}</tr></thead>
+      <tbody>{data.levels.map(row => <tr key={row.level}><th scope="row" className="whitespace-nowrap pr-3 text-left">섬 {row.level}</th>{keys.map(key => { const short = row.shortage.includes(key); return <td key={key} data-shortage={short} aria-label={`${row.counts[key]}개 / 최소 ${data.minimum[key]}개 · ${short ? `${data.minimum[key] - row.counts[key]}개 부족` : '충분'}`}><span className="tabular-nums">{row.counts[key]} / {data.minimum[key]}</span><span aria-hidden="true"> · </span>{short ? <strong>{data.minimum[key] - row.counts[key]}개 부족</strong> : <span>충분</span>}</td> })}</tr>)}</tbody>
     </table></div>}
   </section>
 }
