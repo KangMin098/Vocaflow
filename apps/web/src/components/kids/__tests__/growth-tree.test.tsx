@@ -5,6 +5,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { canDoLines, GrowthTabs, hubAlertCounts, nextPlaySkill, PlayGrowthTree, useCountTo } from '../PlayGrowthTree'
 import { seoulDay, type PlayGrowth } from '@/lib/play-content/growth'
+import { enqueue, finish, resetCelebrations } from '@/lib/play-content/celebrate-queue'
 import { calendarDay, cleanSeasonStarts, cleanWeekLog, mondayOf, nextSeasonStarts, nextWeekLog, pendingSeasonRewards, SEASON_EVENTS, seasonView } from '@/lib/play-content/seasons'
 import { EMPTY_GARDEN, plant } from '@/lib/play-content/garden'
 import { dayNumber } from '@/lib/play-content/pet-care'
@@ -119,6 +120,23 @@ describe('나의 영어 나무', () => {
       await act(async () => root.render(<PlayGrowthTree growth={all} childId="kid-goal-done" />))
       expect(host.querySelector('.play-tree-live')?.hasAttribute('data-goal-cheer')).toBe(false) // 같은 날 다시 열면 반응하지 않는다
     } finally { vi.useRealTimers() }
+  })
+  it('keeps today’s cheer when the tree redraws before its turn comes', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-10T15:00:00+09:00'))
+    try {
+      localStorage.removeItem('everyen-play-today-goal:kid-redraw')
+      resetCelebrations(); enqueue('blocker', 0) // 더 앞선 축하가 차례를 쥐고 있다
+      const all = growth({ skills: { listen: { total: 20, today: 3, week: 8 }, speak: { total: 5, today: 1, week: 2 }, read: { total: 12, today: 1, week: 4 }, write: { total: 2, today: 0, week: 1 } } })
+      await act(async () => root.render(<PlayGrowthTree growth={all} childId="kid-redraw" />))
+      expect(host.querySelector('.play-today-goal-cheer')).toBeNull()
+      expect(localStorage.getItem('everyen-play-today-goal:kid-redraw')).toBeNull() // 뜨기 전에는 「함」으로 남기지 않는다
+      await act(async () => root.unmount()); root = createRoot(host)
+      await act(async () => root.render(<PlayGrowthTree growth={all} childId="kid-redraw" />))
+      await act(async () => finish('blocker'))
+      expect(host.querySelector('.play-today-goal-cheer')?.textContent).toBe('오늘 미션을 다 했어요! 나무가 기뻐해요')
+      expect(localStorage.getItem('everyen-play-today-goal:kid-redraw')).toBe(String(seoulDay(new Date('2026-12-10T15:00:00+09:00'))))
+    } finally { resetCelebrations(); vi.useRealTimers() }
   })
   it('lets the child pick a companion that grew from real plays and dress it with unlocked wearables only', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 25, met: 40, next: 30, previous: 10 } })} childId="kid-friends" />))

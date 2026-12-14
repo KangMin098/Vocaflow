@@ -718,18 +718,18 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
     const key = `everyen-play-today-goal:${childId}`
     try {
       const raw = localStorage.getItem(key)
-      const found = todayGoalCheer(raw === null ? null : Number(raw), goal.complete, seoulDay(new Date()))
-      if (found.next !== null) localStorage.setItem(key, String(found.next))
-      if (found.cheer) setGoalCheer(true)
+      // 기록은 띠가 실제로 뜬 뒤에 남긴다(아래 goalTurn) — 먼저 남기면 나무가 다시 그려질 때 축하가 사라진 채 「이미 함」이 된다.
+      if (todayGoalCheer(raw === null ? null : Number(raw), goal.complete, seoulDay(new Date())).cheer) setGoalCheer(true)
     } catch { /* 저장 못 하면 반응하지 않는다 — 같은 날 여러 번 터지지 않게 */ }
   }, [childId, goal.complete])
   const goalTurn = useCelebrationTurn('today-goal', goalCheer, 3)
   useEffect(() => {
     if (!goalTurn) return
+    if (childId) try { localStorage.setItem(`everyen-play-today-goal:${childId}`, String(seoulDay(new Date()))) } catch { /* 못 남기면 다음에 한 번 더 반응할 뿐 */ }
     sfx('grow')
     const timer = setTimeout(() => setGoalCheer(false), 1800)
     return () => clearTimeout(timer)
-  }, [goalTurn])
+  }, [goalTurn, childId])
   const fill = ((stage - 1 + ahead / SKILLS.length) / (STAGE_NAMES.length - 1)) * 100
   const applyItem = (item: TreeItem) => {
     const given = itemCount(item, growth, used[item.id]); const total = itemTotal(item, growth)
