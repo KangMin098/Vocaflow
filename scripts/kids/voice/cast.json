@@ -32,7 +32,7 @@
     { "manifest": "scripts/kids/sun-moon/media.json", "media": "/kids/media/sun-moon", "roles": { "en": "model", "ko": "pip" } },
     { "manifest": "scripts/kids/letter-island/media.json", "media": "/kids/media/letter-island", "roles": { "word": "model", "book": "model", "quiz": "quiz", "ko": "pip" }, "why": "섬 2 낱말·짝 낱말·듣기 확인·한국어 안내 — 클립 role 로 배역을 고른다(2026-12-13 플랫폼 소리 전체 적용)" },
     { "manifest": "scripts/kids/letters/media.json", "media": "/kids/media/letters", "roles": { "en": "model" }, "why": "알파벳 이름·대표 낱말(따라 쓰기·대소문자 활동)" },
-    { "manifest": "scripts/kids/voice/book-guide-lines.json", "media": "/kids/media/guide", "roles": { "model": "model", "pip": "pip" }, "new": true, "approved": false, "why": "책별 이끎 꾸러미 소리(영어 3·핍 3·「정말일까?」 1) — 원래 녹음 없는 새 소리. 생성은 approved: true + VOICE_GEN_APPROVED=1 둘 다 있어야 한다(PLAY_GUIDE_PACK_CURATION_DESIGN §2.3)" }
+    { "manifest": "scripts/kids/voice/book-guide-lines.json", "media": "/kids/media/guide", "roles": { "model": "model", "pip": "pip" }, "new": true, "approved": true, "approved_at": "2026-12-15", "approved_scope": "시범 12권 72클립(사용자 대화 승인)", "why": "책별 이끎 꾸러미 소리(영어 3·핍 3·「정말일까?」 1) — 원래 녹음 없는 새 소리. 생성은 approved: true + VOICE_GEN_APPROVED=1 둘 다 있어야 한다(PLAY_GUIDE_PACK_CURATION_DESIGN §2.3)" }
   ],
   "cheers": [
     { "id": "finish-1", "moment": "finish", "text": "You did it!" },
