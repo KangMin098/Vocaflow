@@ -60,7 +60,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
       <section
         aria-label="복습 카드"
-        className="grid items-center gap-8 lg:min-h-[calc(100dvh-340px)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14"
+        className="grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14"
       >
         <CardStage words={queue.words.slice(0, 3)} total={sessionSize} />
 
@@ -137,12 +137,6 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
                 {empty ? '0개' : totalKnown ? `내 단어 ${queue.vocabTotal}개 중 ${sessionSize}장` : `${sessionSize}장`}
               </p>
             </div>
-            {!empty && (
-              <p lang="en" className="truncate font-english text-[length:var(--fs-15)] text-[var(--t2)]">
-                {queue.words.slice(0, Math.min(sessionSize, 6)).map((w) => w.word).join(' · ')}
-                {sessionSize > 6 ? ' …' : ''}
-              </p>
-            )}
           </div>
 
           {/* 제거한 단어장 선택기가 하던 약속(자료를 골라 학습)은 자료 화면에 있다 — 링크 한 줄로 남긴다. */}
@@ -151,6 +145,33 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
           </Link>
         </div>
       </section>
+
+      {/* 아래 3분의 1이 비어 미완성으로 읽혔다(2026-12-14 11회차 3인 공통 1순위) — 이번 세션에 담긴 카드 전부를 펼쳐 둔다.
+          뜻은 일부러 보이지 않는다 — 시작 전에 뜻을 보여 주면 세션의 인출(능동 회상)이 재인으로 바뀐다. */}
+      {sessionSize > 0 && (
+        <section aria-labelledby="fc-deck-title" className="border-t border-[var(--bd)] pt-6">
+          <div className="mb-4 flex items-baseline justify-between gap-4">
+            <h2 id="fc-deck-title" className="break-keep font-display text-[length:var(--fs-17)] font-[700] text-[var(--t1)]">
+              이번 세션 카드 {Math.min(sessionSize, queue.words.length)}장
+            </h2>
+            <span className="break-keep font-body text-[length:var(--fs-15)] text-[var(--t2)]">뜻은 카드를 뒤집을 때 나와요</span>
+          </div>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            {queue.words.slice(0, sessionSize).map((w, i) => (
+              <li
+                key={`${w.word}-${i}`}
+                className="flex min-h-12 items-center gap-2.5 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3.5"
+              >
+                <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: `var(--memory-${w.state})` }} />
+                <span lang="en" className="min-w-0 truncate font-english text-[length:var(--fs-17)] font-[600] text-[var(--t1)]">
+                  {w.word}
+                </span>
+                <span className="sr-only">{MEMORY_LABEL[w.state].label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
     </div>
   )
