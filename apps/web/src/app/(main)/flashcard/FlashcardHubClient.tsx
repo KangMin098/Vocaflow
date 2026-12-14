@@ -22,6 +22,9 @@ const LENGTH_STEPS = [10, 20, 30] as const
 /** '전체' 선택값 — 쿼리스트링에 limit 을 붙이지 않는다는 뜻. */
 const ALL = 'all'
 
+/** 아래 세션 카드 미리보기 칸 수 — 20칸 전부는 표처럼 길었다(13회차 3인 공통). 두 줄(5×2)에서 하나는 「+N장」. */
+const DECK_PREVIEW = 9
+
 export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; streak: number | null }) {
   const total = queue.words.length
   const steps = useMemo(() => LENGTH_STEPS.filter((n) => n < total), [total])
@@ -172,7 +175,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
             <span className="break-keep font-body text-[length:var(--fs-15)] text-[var(--t2)]">뜻은 카드를 뒤집을 때 나와요</span>
           </div>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-            {queue.words.slice(0, sessionSize).map((w, i) => (
+            {queue.words.slice(0, Math.min(sessionSize, DECK_PREVIEW)).map((w, i) => (
               <li
                 key={`${w.word}-${i}`}
                 className="flex min-h-12 items-center gap-2.5 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3.5"
@@ -187,6 +190,11 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
                 <span className="sr-only">{MEMORY_LABEL[w.state].label}</span>
               </li>
             ))}
+            {sessionSize > DECK_PREVIEW && (
+              <li className="flex min-h-12 items-center justify-center rounded-[var(--r-md)] border border-dashed border-[var(--bd)] px-3.5 font-display text-[length:var(--fs-15)] font-[700] text-[var(--t2)]">
+                +{Math.min(sessionSize, queue.words.length) - DECK_PREVIEW}장
+              </li>
+            )}
           </ul>
         </section>
       )}
@@ -212,8 +220,8 @@ function CardStage({ words, total }: { words: QueuedWord[]; total: number }) {
               <span
                 key={i}
                 aria-hidden
-                className="absolute inset-0 rounded-[var(--r-xl)] border border-[var(--bd)] bg-[var(--bg3)] shadow-[var(--sh-md)]"
-                style={{ transform: `translate(${(i + 1) * 14}px, ${(i + 1) * -12}px) rotate(${(i + 1) * 2.5}deg)`, zIndex: 1 - i }}
+                className="absolute inset-0 rounded-[var(--r-xl)] bg-[var(--bg3)] shadow-[var(--sh-sm)]"
+                style={{ transform: `translate(${(i + 1) * 10}px, ${(i + 1) * -10}px) rotate(${(i + 1) * 1.2}deg)`, zIndex: 1 - i }}
               />
             ))}
             {/* 앞 장 = 실제 카드의 앞면. 뜻은 가린다(회상 전 정답 노출 금지) — 대신 이 카드의 기억 상태와 순서를 말한다. */}
