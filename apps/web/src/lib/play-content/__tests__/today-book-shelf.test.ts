@@ -47,3 +47,14 @@ describe('pickTodayBook on islands 1–2 (§8.3 picture-led)', () => {
     expect(pickTodayBook(todayBookShelf([row()], [book]), { learnedWords: [], readBookIds: [], now: NOW, island: 1 })).toBeNull()
   })
 })
+
+describe('withoutAnswers — 아이 화면으로 나가는 오늘의 책', () => {
+  it('clears every question answer and keeps choices', async () => {
+    const { withoutAnswers } = await import('../book-reads')
+    const pick = { mode: 'aloud', book: { id: 'b', title: 't', level: 1, cover: 'c', pages: [], questions: [{ promptAudio: 'a', choices: [{ image: 'x', imageAlt: 'x' }, { image: 'y', imageAlt: 'y' }], answer: 'x' }] } } as never
+    const out = withoutAnswers(pick) as { book: { questions: { answer: string; choices: unknown[] }[] } }
+    expect(out.book.questions.every(q => q.answer === '')).toBe(true)
+    expect(out.book.questions[0].choices).toHaveLength(2)
+    expect(JSON.stringify(out)).not.toContain('"answer":"x"')
+  })
+})

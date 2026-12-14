@@ -2,7 +2,7 @@
 // 오늘의 책 고르기(서버) — 아이가 끝낸 코스의 낱말을 known 으로 TextFit 적합도를 잰다(PROGRESS R4 어댑터).
 import 'server-only'
 import { activityWords } from '@/components/kids/contracts'
-import { pickTodayBook, todayBookSlot, type TodayBookPick } from '@/lib/play-content/book-reads'
+import { pickTodayBook, todayBookSlot, withoutAnswers, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { todayBookShelf, type ShelfBook, type ShelfBundleRow } from '@/lib/play-content/today-book-shelf'
 import { createAdminClient } from '@/lib/supabase/admin'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -40,11 +40,6 @@ export async function loadTodayBookShelf(): Promise<ReturnType<typeof todayBookS
   } catch { return [] }
 }
 
-export async function loadTodayBook(childId: string, completedCourseIds: readonly string[], now: Date, island?: number): Promise<TodayBookPick | null> {
-  const [learnedWords, reads, shelf] = await Promise.all([learnedWordsOf(completedCourseIds), loadBookReads(childId), loadTodayBookShelf()])
-  return pickTodayBook(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island })
-}
-
 /** 보호자 하루 예산(15·30·45분, 없으면 30). 읽지 못하면 30 으로 본다(책을 숨기지 않는 쪽). */
 async function dailyLimitOf(childId: string): Promise<number> {
   const { db, guardianId } = await guardianClient()
@@ -64,5 +59,7 @@ export async function loadTodayBookFor(place: 'complete' | 'home', childId: stri
   if (slot === 'none') return null
   const [learnedWords, shelf] = await Promise.all([learnedWordsOf(context.state.completedCourseIds), loadTodayBookShelf()])
   const island = context.state.unitId ? stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands) : undefined
-  return pickTodayBook(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: island ?? (context.catalog.islands.length ? undefined : 1) })
+  // 아이 화면으로 나가는 값 — 정답은 지운다(채점·정답 보여 주기는 서버 액션).
+  const pick = pickTodayBook(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: island ?? (context.catalog.islands.length ? undefined : 1) })
+  return pick ? withoutAnswers(pick) : null
 }

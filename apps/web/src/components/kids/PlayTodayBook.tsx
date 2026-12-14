@@ -17,8 +17,10 @@ import { KidsFigure } from './KidsFigure'
 
 type Answer = { index: number; choice: string }
 export type TodayBookRecorder = (bookId: string, mode: TodayBookMode, responses: Answer[]) => Promise<unknown>
+/** 고른 뒤 정답 그림을 서버에 묻는다 — 아이 화면 값에는 정답이 없다(withoutAnswers). 없으면(미리보기) 책 값의 정답을 쓴다. */
+export type TodayBookChecker = (bookId: string, index: number, choice: string) => Promise<{ answer: string }>
 
-export function PlayTodayBook({ pick, onRecord }: { pick: TodayBookPick; onRecord?: TodayBookRecorder }) {
+export function PlayTodayBook({ pick, onRecord, onCheck }: { pick: TodayBookPick; onRecord?: TodayBookRecorder; onCheck?: TodayBookChecker }) {
   const { book } = pick
   const { play, stop } = useKidsAudio()
   const [open, setOpen] = useState(false)
@@ -27,6 +29,7 @@ export function PlayTodayBook({ pick, onRecord }: { pick: TodayBookPick; onRecor
   const [step, setStep] = useState<'read' | 'ask' | 'done'>('read')
   const [answers, setAnswers] = useState<Answer[]>([])
   const [picked, setPicked] = useState<string | null>(null)
+  const [shown, setShown] = useState<string | null>(null)
   const questions = todayBookQuestions(book)
   const question = questions[answers.length]
   const switchable = easierModes(pick.mode).filter(item => item !== mode && easierModes(mode).includes(item))
@@ -51,8 +54,10 @@ export function PlayTodayBook({ pick, onRecord }: { pick: TodayBookPick; onRecor
     setPicked(choice)
     const next = [...answers, { index: answers.length, choice }]
     track({ name: 'kids_action', props: { action: 'answer', activity: 'read-alone' } })
+    const reveal = onCheck ? onCheck(book.id, answers.length, choice).then(result => result.answer, () => null) : Promise.resolve(question.answer || null)
+    void reveal.then(answer => setShown(answer))
     window.setTimeout(() => {
-      setPicked(null); setAnswers(next)
+      setPicked(null); setShown(null); setAnswers(next)
       if (next.length >= questions.length) {
         setStep('done')
         track({ name: 'kids_action', props: { action: 'complete', activity: 'read-alone' } })
@@ -91,11 +96,11 @@ export function PlayTodayBook({ pick, onRecord }: { pick: TodayBookPick; onRecor
       {question.prompt && <p lang="en" style={{ fontSize: 34, fontWeight: 700, color: 'var(--kids-ink, #1f2d3d)', textAlign: 'center' }}>{question.prompt}</p>}
       <button type="button" className="kids-button" aria-label="질문 듣기" onClick={() => void play(question.promptAudio)}><Ear size={36} /></button>
       <div role="group" aria-label="그림 고르기" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-        {question.choices.map(choice => <button key={choice.image} type="button" className="kids-button" aria-label={choice.imageAlt} disabled={!!picked} data-picked={picked === choice.image} data-correct={picked ? choice.image === question.answer : undefined} style={{ padding: 8, outline: picked && choice.image === question.answer ? '4px solid #2E7D5A' : undefined }} onClick={() => choose(choice.image)}>
+        {question.choices.map(choice => <button key={choice.image} type="button" className="kids-button" aria-label={choice.imageAlt} disabled={!!picked} data-picked={picked === choice.image} data-correct={picked && shown ? choice.image === shown : undefined} style={{ padding: 8, outline: picked && shown && choice.image === shown ? '4px solid #2E7D5A' : undefined }} onClick={() => choose(choice.image)}>
           <Image src={flatArt(choice.image)} alt="" width={200} height={140} />
         </button>)}
       </div>
-      <p aria-live="polite" className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 24 }}>{picked ? (picked === question.answer ? '맞았어요!' : '이 그림이었어요.') : ''}</p>
+      <p aria-live="polite" className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 24 }}>{picked && shown ? (picked === shown ? '맞았어요!' : '이 그림이었어요.') : ''}</p>
     </div>}
     {step === 'done' && <div style={{ display: 'grid', gap: 16, justifyItems: 'center' }}>
       <BookOpen size={64} aria-hidden="true" />

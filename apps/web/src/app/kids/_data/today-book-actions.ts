@@ -9,6 +9,16 @@ import { bookCoverage, questionCountForIsland, storedBookMode, type TodayBookMod
 import { createSupabaseBookReads } from './play-motto-db'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
 
+/** 질문 하나를 고른 뒤 정답 그림을 돌려준다(화면 표시용). 기록은 recordTodayBookRead 가 첫 응답으로 따로 한다. */
+export async function checkTodayBookAnswer(childId: string, bookId: string, index: number, choice: string): Promise<{ correct: boolean; answer: string }> {
+  if (!UUID.test(childId) || typeof bookId !== 'string' || !Number.isInteger(index) || index < 0 || index >= 10 || typeof choice !== 'string' || choice.length > 500) throw new Error('잘못된 요청이에요.')
+  const { db, guardianId } = await guardianClient()
+  await ownedChild(db, guardianId, childId)
+  const answer = (await loadTodayBookShelf()).find(item => item.id === bookId)?.questions[index]?.answer
+  if (!answer) throw new Error('잘못된 요청이에요.')
+  return { correct: answer === choice, answer }
+}
+
 export async function recordTodayBookRead(childId: string, bookId: string, mode: TodayBookMode, responses: { index: number; choice: string }[]): Promise<{ recorded: true }> {
   if (!UUID.test(childId) || responseTooLarge(responses) || !Array.isArray(responses) || responses.length > 10) throw new Error('잘못된 요청이에요.')
   const { db, guardianId } = await guardianClient()

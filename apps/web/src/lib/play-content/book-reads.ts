@@ -61,6 +61,14 @@ export interface TodayBook {
   pictureLed?: boolean
 }
 
+/**
+ * 아이 화면으로 보낼 오늘의 책 — 질문 정답(answer)을 빈 값으로 지운다. 정답은 서버만 안다(채점은 today-book-actions).
+ * 화면은 고른 뒤 checkTodayBookAnswer 로 정답 그림을 받아 보여 준다.
+ */
+export function withoutAnswers(pick: TodayBookPick): TodayBookPick {
+  return { ...pick, book: { ...pick.book, questions: pick.book.questions.map(question => ({ ...question, answer: '' })) } }
+}
+
 /** 질문에 낸 첫 응답 — 다시 고른 것은 세지 않는다(§1 「스스로」). */
 export interface QuestionFirstResponse { index: number; choice: string; correct: boolean }
 

@@ -29,6 +29,15 @@ async function render(b = bindings(), data = rewards()) { await act(async () => 
 function button(label: string) { const b = [...host.querySelectorAll<HTMLButtonElement>('button')].find(b => b.getAttribute('aria-label') === label || b.textContent === label); if (!b) throw new Error(`Missing ${label}`); return b }
 async function click(label: string) { await act(async () => button(label).click()) }
 describe('guardian expansion reports and writes', () => {
+  it('asks before moving to the first island level (처음부터 시작하기) and cancels without saving', async () => {
+    const b = bindings(); await render(b)
+    await click('처음부터 시작하기')
+    expect(b.onLevel).not.toHaveBeenCalled()
+    await click('그대로 둘게요')
+    expect(b.onLevel).not.toHaveBeenCalled()
+    await click('처음부터 시작하기'); await click('네, 처음부터')
+    expect(b.onLevel).toHaveBeenCalledWith('level-one', expect.anything())
+  })
   it('retains save feedback and the open draft across same-child server refreshes', async () => {
     const b = bindings()
     b.learningSchedule = { available: true, reason: 'ready', schedule: { days: [1, 2, 3, 4, 5, 6, 7], startMinute: null, endMinute: null } }
