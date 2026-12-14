@@ -97,3 +97,11 @@
 - **play_loop 초안 기록**: 은행 판정 129권(판정 보류 112권 제외)에 `curation_metadata.play_loop`(status draft) — 확정된 값은 덮지 않음.
 - **유형 판정 초안 일치(AI 판정 기준, 사람 확정 아님)**: 1차 6권 중 4 일치, 2차는 판정이 있는 4권 중 1 일치(Hugs) — 모으기를 세기·견주기로 오판하는 경향. 합 5/10. 사람 확정 일치율은 미측정.
 - 음성 줄 목록(`book-guide-lines.json`) 12권 72클립(영어 774자·핍 786자)로 갱신 — 생성 안 함(승인 ②).
+
+### AI 역할 검수·저장·음성 (2026-12-15)
+
+- **역할 배정(사용자 지시 「사람 검수는 Claude·Codex 에 역할 부여」)**: 영어·사실 = Codex(`ai:codex:english`·`ai:codex:fact`), 말투·안전 = 제작에 참여하지 않은 별도 Claude 에이전트(`ai:claude-subagent:tone_safety`), 쪽 주석 = AI 확정(`confirmed_kind: ai_review`). 모두 `reviewer_kind: ai_review`·`ai_model` 로 기록 — 관문은 사람 검수로 세지 않는다.
+- **1차 결과**: Codex 12권 중 11 승인 — Cube Cat 「Cone and pyramid are the same.」(같은 모양이라는 사실 오류). 말투·안전 11 승인 — Cube Cat 집 활동의 「연필 끝」 예시(날카로운 물건).
+- **조치 4권**: Cube Cat 문장 → 「have the same point」·안전한 물건만 · 고양이·물고기 세기 「몇 개→몇 마리」(집 물건 대답은 「몇 개」 유지) · Legs 집 활동 팁 교체. 재검수에서 Codex 가 Legs 의 「책 전체가 동물 다리 세기다」(근거 없음)를 다시 짚어 삭제 → 재검수 승인.
+- **최종**: 12권 영어·사실·말투안전 모두 AI 승인, 개발 DB revision 2(draft) 저장·해시 일치. 남은 관문: `ready.page_notes.ai_confirmed_only`·`review.*`(사람)·음성.
+- **음성**: cast guide 소스 승인 기록 후 생성 — 48/72 클립 완료. 24클립 미생성 = Gemini API 사용량 한도(HTTP 429) 21 + 문장 바뀐 3클립 삭제. 한도 회복 후 `--only "$(cat <scratch>/voice-missing.txt)"` 로 재실행. 색인 `voice-g1.json` 은 다른 작업 변경과 섞여 있어 아직 커밋하지 않음.
