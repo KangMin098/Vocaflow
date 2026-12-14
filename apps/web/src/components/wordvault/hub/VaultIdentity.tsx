@@ -80,9 +80,9 @@ export function VaultIdentity({
         <ActivityRing
           pct={goalPct}
           reached={goalReached}
-          capLabel="이번 주"
-          centerValue={weeklyDone}
-          centerSub={`/ ${weeklyTarget}`}
+          capLabel={weeklyDone === 0 ? '이번 주 목표' : '이번 주'}
+          centerValue={weeklyDone === 0 ? weeklyTarget : weeklyDone}
+          centerSub={weeklyDone === 0 ? '개' : `/ ${weeklyTarget}`}
           ariaLabel={`이번 주 ${weeklyDone} / ${weeklyTarget}`}
         />
 
