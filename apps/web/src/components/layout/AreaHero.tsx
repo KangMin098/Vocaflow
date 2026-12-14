@@ -109,7 +109,7 @@ export function AreaHero({
           sizes="(min-width: 768px) 240px, 50vw"
           className={`hidden w-[50%] max-w-[240px] select-none justify-self-end rounded-[var(--r-xl)] sm:block md:w-[210px] ${desktopScene ? 'lg:hidden' : 'lg:w-[240px]'}`}
         />
-        {desktopScene && <Image src={editorialScene(desktopScene)} alt="" width={1536} height={1024} priority sizes="(min-width: 1440px) 500px, 42vw" className={`reference-scene hidden h-auto w-full select-none lg:block ${editorialScene(desktopScene).startsWith('/art/') ? '[mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)]' : ''}`} />}
+        {desktopScene && <Image src={editorialScene(desktopScene)} alt="" width={1536} height={1024} priority sizes="(min-width: 1440px) 500px, 42vw" className={`reference-scene hidden h-auto w-full select-none lg:block ${editorialScene(desktopScene).startsWith('/art/') ? 'max-h-[220px] object-contain [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)]' : ''}`} />}
       </div>
       {hasTabs && (
         <nav aria-label="보기" className="mt-6 flex flex-wrap items-end gap-1.5">
