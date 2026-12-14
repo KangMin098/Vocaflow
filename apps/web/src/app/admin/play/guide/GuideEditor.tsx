@@ -137,7 +137,7 @@ export function GuideEditor({ guide, onChange, pageCount, guardian, level, disab
                 <label className="space-y-1 text-sm"><span className="block">핍 대사(한국어)</span><input className={input} disabled={disabled} value={m.pipKo} onChange={(e) => setMoment(k, { pipKo: e.target.value })} /></label>
                 {k === 'link'
                   ? <p className="text-sm">아이의 답 자리: 「해 봤어요」(녹음·사진 없음)</p>
-                  : <PageList label="아이의 답 자리 — 고를 그림 쪽(2~3)" value={m.answer.kind === 'pick' ? m.answer.pictures : []} disabled={disabled} onChange={(p) => setMoment(k, { answer: { kind: 'pick', pictures: p } })} />}
+                  : <PageList label="아이의 답 자리 — 고를 그림 쪽(2~3)" value={m.answer?.kind === 'pick' ? m.answer.pictures : []} disabled={disabled} onChange={(p) => setMoment(k, { answer: { kind: 'pick', pictures: p } })} />}
                 <label className="space-y-1 text-sm"><span className="block">부모에게 가는 한 줄 틀</span><input className={input} disabled={disabled} value={m.laterLineKo ?? ''} onChange={(e) => setMoment(k, { laterLineKo: e.target.value })} /></label>
                 <div className="grid gap-2 md:col-span-2 md:grid-cols-3">
                   {[0, 1, 2].map((i) => (

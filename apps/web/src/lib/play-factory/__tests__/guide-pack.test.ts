@@ -4,12 +4,13 @@ import { bannedPhrases, canReview, feedbackStatus, guardianToGuideView, guidePub
 
 const moment = (pick: boolean): GuideMoment => ({
   parentKo: '이 고양이는 무엇을 할까?', parentTipKo: '틀리게 골라도 고쳐 주지 마세요.', en: 'The cat can jump.', pipKo: '고양이가 뭘 할까?',
-  answer: pick ? { kind: 'pick', pictures: [1, 3] } : { kind: 'did_it' },
+  ...(pick ? {} : { answer: { kind: 'did_it' as const } }),
   laterLineKo: '○○는 처음에 [그림 A]라고 생각했어요', replies: ['멋져!', '잘 찾았어!', '고마워!'],
 })
 const full = (over: Partial<PlayGuidePack> = {}): PlayGuidePack => ({
   version: 1, grade: 'B', island: 3, learnKo: '이 책으로 세는 법을 만나요', producer: 'p1',
-  question: { promptKo: '몇 마리일까?', pictures: [1, 3], answer: 3, evidencePages: [4] },
+  loop: { kind: 'find_count', question_en: 'How many cats?', options: [3, 5, 7], evidence_page: 4, check: { method: 'tap_count', answer: 5 }, estimate_scored: false },
+  page_notes: { page: 4, items: [1, 2, 3, 4, 5].map((i) => ({ label: 'cat', x: i / 10, y: 0.5 })), count: 5, confirmed_by: 'p2', confirmed_at: 't' },
   linkKind: 'find', moments: { open: moment(true), point: moment(true), link: moment(false) },
   voice: { open: 'a', point: 'b', link: 'c', pipOpen: 'd', pipPoint: 'e', pipLink: 'f' },
   reviews: [
@@ -32,9 +33,8 @@ describe('guideReadiness', () => {
     expect(r.ok).toBe(false)
     expect(r.variants.pip).toBe(false)
   })
-  it('needs evidence pages inside the book', () => {
-    expect(guideReadiness(full({ question: { promptKo: 'q', pictures: [1, 3], answer: 3, evidencePages: [] } })).missing).toContain('question.evidencePages')
-    expect(guideReadiness(full(), { pageCount: 3 }).missing).toContain('question.pictures')
+  it('needs the evidence page inside the book', () => {
+    expect(guideReadiness(full(), { pageCount: 3 }).missing).toContain('loop.evidence_page')
   })
   it('C only needs learnKo', () => {
     expect(guideReadiness({ version: 1, grade: 'C', island: 2, learnKo: 'x' }).ok).toBe(true)
@@ -45,7 +45,7 @@ describe('guideReadiness', () => {
 })
 
 describe('guidePublishGate', () => {
-  it('passes a complete reviewed B pack', () => expect(gate(full())).toEqual({ ok: true, reasons: [] }))
+  it('passes a complete reviewed B pack', () => expect(gate(full())).toMatchObject({ ok: true, reasons: [] }))
   it('blocks self review and english = fact', () => {
     const g = full({ hasFacts: true, reviews: [
       { role: 'english', actor: 'p1', at: 't', decision: 'approved', revision: 2, similarityOk: true },
@@ -71,6 +71,19 @@ describe('guidePublishGate', () => {
   it('rejects a missing guide or rights', () => {
     expect(gate(undefined).ok).toBe(false)
     expect(gate(full(), { rightsOk: false }).reasons).toContain('rights')
+  })
+  it('v2 loop: blocks free per-moment questions, island too low, unconfirmed or mismatched notes', () => {
+    const g = full()
+    expect(guideReadiness({ ...g, moments: { ...g.moments, open: { ...g.moments!.open!, answer: { kind: 'pick', pictures: [1, 2] } } } }).missing).toContain('moments.open.free_question')
+    expect(guideReadiness({ ...g, island: 2, loop: { ...g.loop!, kind: 'compare_order', check: { method: 'side_by_side', answer: 'cat' } } }).missing).toContain('loop.island_too_low')
+    expect(guideReadiness({ ...g, page_notes: { ...g.page_notes!, confirmed_by: undefined } }).missing).toContain('page_notes.unconfirmed')
+    expect(guideReadiness({ ...g, loop: { ...g.loop!, check: { method: 'tap_count', answer: 6 } } }).missing).toContain('page_notes.count_mismatch')
+    expect(guideReadiness({ ...g, loop: undefined }).missing).toContain('loop')
+    expect(guideReadiness({ ...g, linkKind: 'draw' }).missing).toContain('loop.link_kind')
+  })
+  it('warns when counting evidence is the first page', () => {
+    const g = full({ loop: { kind: 'find_count', question_en: 'How many cats?', options: [3, 5], evidence_page: 0, check: { method: 'tap_count', answer: 5 }, estimate_scored: false } })
+    expect(gate({ ...g, page_notes: { ...g.page_notes!, page: 0 } }).warnings).toContain('loop.evidence_on_first_page')
   })
 })
 

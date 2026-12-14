@@ -36,7 +36,8 @@ export interface GuideMoment {
   parentTipKo: string // 부모 도움말 한 줄
   en: string // 영어 한 문장
   pipKo: string // 핍 대사(한국어). 영어 문장은 en 을 그대로 쓴다
-  answer: AnswerSlot
+  /** 2판: 열기·짚기는 loop 를 쓴다. 순간별 고르기(pick)는 1판의 자유 질문 — 읽기만, 관문에서 막힌다. 잇기는 did_it. */
+  answer?: AnswerSlot
   laterLineKo?: string // 부모에게 가는 한 줄 틀 — 「○○는 처음에 [그림 A]…」
   replies?: string[] // 돌려줄 말 보기 3
 }
@@ -47,6 +48,84 @@ export interface GuideQuestion {
   pictures: number[] // 보기 그림 — 그 책의 쪽 번호 2~3
   answer: number // pictures 안의 하나
   evidencePages: number[] // 답이 나오는 쪽
+}
+
+// ── 2판: 고리(설계서 §2.1a) ──────────────────────────────────────────────
+export const LOOP_KINDS = ['find_count', 'sort_pattern', 'compare_order', 'why', 'compare_explain', 'investigate'] as const
+export type LoopKind = (typeof LOOP_KINDS)[number]
+export const CHECK_METHODS = ['tap_count', 'tap_find', 'drag_group', 'page_turn', 'side_by_side', 'order_scenes', 'rechoose', 'table_place'] as const
+export type CheckMethod = (typeof CHECK_METHODS)[number]
+
+/** 고리 유형별 가장 낮은 섬·허용 확인 방법·허용 잇기(§2.1a 표). */
+export const LOOP_RULES: Record<LoopKind, { lowestIsland: number; methods: readonly CheckMethod[]; links: readonly LinkKind[]; needsNotes: boolean }> = {
+  find_count: { lowestIsland: 1, methods: ['tap_count', 'tap_find'], links: ['find', 'move'], needsNotes: true },
+  sort_pattern: { lowestIsland: 2, methods: ['drag_group', 'page_turn'], links: ['find', 'draw'], needsNotes: true },
+  compare_order: { lowestIsland: 3, methods: ['side_by_side', 'order_scenes'], links: ['find', 'move', 'together'], needsNotes: true },
+  why: { lowestIsland: 4, methods: ['rechoose'], links: ['find', 'draw'], needsNotes: false },
+  compare_explain: { lowestIsland: 5, methods: ['table_place', 'tap_count'], links: ['find', 'together'], needsNotes: true },
+  investigate: { lowestIsland: 6, methods: ['order_scenes', 'page_turn'], links: ['together', 'find'], needsNotes: true },
+}
+
+/** 부모에게 가는 한 줄 틀 — 고리 유형별(§2.2). [어림]·[확인]·[처음]·[바꾼 답] 자리. */
+export const LATER_LINE_TEMPLATES: Record<LoopKind, string> = {
+  find_count: '○○는 [어림]이라고 어림했고, 세어 보니 [확인]이었어요.',
+  sort_pattern: '○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.',
+  compare_order: '○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.',
+  why: '○○는 처음에 [처음]이라고 생각했고, 읽은 뒤 [바꾼 답]으로 바꿨어요.',
+  compare_explain: '○○는 [어림]이 더 많다고 했고, 세어 보니 [확인]이었어요.',
+  investigate: '○○는 [어림]일 거라고 했고, 이야기를 따라가 보니 [확인]이었어요.',
+}
+
+export type LoopValue = number | string
+export interface GuideLoop {
+  kind: LoopKind
+  question_en: string
+  options: LoopValue[] // 미리 답할 보기 2~3(수·그림 쪽·낱말)
+  evidence_page: number
+  check: { method: CheckMethod; answer: LoopValue | LoopValue[] }
+  estimate_scored: false // 어림은 채점하지 않는다
+  signals?: string[] // 유형 판정 신호(초안)
+  reason?: string // 판정 사유
+}
+
+/** 쪽 주석 — 근거 쪽 그림의 셀 것·찾을 것·견줄 것(hotspots 와 같은 0~1 좌표계). */
+export interface PageNoteItem { label: string; x: number; y: number; group?: string }
+export interface PageNotes {
+  page: number
+  items: PageNoteItem[]
+  count?: number
+  pairs?: [string, string][]
+  order?: string[]
+  confirmed_by?: string // 사람 계정 — 없으면 미확정
+  confirmed_at?: string
+}
+
+/** 정답이 쪽 주석과 맞는가(사유 문자열 또는 null). */
+export function checkAnswerAgainstNotes(loop: GuideLoop, notes: PageNotes | undefined): string | null {
+  if (!LOOP_RULES[loop.kind].needsNotes) return null
+  if (!notes) return 'page_notes.missing'
+  if (notes.page !== loop.evidence_page) return 'page_notes.page'
+  if (!notes.confirmed_by || !notes.confirmed_at) return 'page_notes.unconfirmed'
+  const labels = notes.items.map((i) => i.label)
+  const a = loop.check.answer
+  switch (loop.check.method) {
+    case 'tap_count':
+      return Number(a) === (notes.count ?? notes.items.length) ? null : 'page_notes.count_mismatch'
+    case 'tap_find':
+    case 'page_turn':
+    case 'side_by_side':
+      return typeof a !== 'object' && labels.includes(String(a)) ? null : 'page_notes.answer_not_found'
+    case 'drag_group': {
+      const groups = new Set(notes.items.map((i) => i.group).filter(Boolean))
+      return typeof a !== 'object' && groups.has(String(a)) ? null : 'page_notes.group_not_found'
+    }
+    case 'order_scenes':
+      return Array.isArray(a) && notes.order && a.join('|') === notes.order.join('|') ? null : 'page_notes.order_mismatch'
+    case 'table_place':
+      return notes.items.length > 0 ? null : 'page_notes.empty'
+    default:
+      return null
+  }
 }
 
 export interface GuideMisconception {
@@ -80,7 +159,11 @@ export interface PlayGuidePack {
   grade: GuideGrade
   island: number // 1~6
   learnKo: string // 배우는 것 한 줄
+  /** 1판 미리 고르는 질문 — 읽기만. 2판은 loop. */
   question?: GuideQuestion
+  /** 2판 고리 — 세 순간이 모두 이것을 가리킨다(A·B 필수). */
+  loop?: GuideLoop
+  page_notes?: PageNotes
   misconception?: GuideMisconception
   linkKind?: LinkKind
   hazards?: SafetyHazard[]
@@ -133,20 +216,30 @@ export function guideReadiness(guide: PlayGuidePack | undefined, opts: { pageCou
     if (!nonEmpty(x.en)) missing.push(`moments.${k}.en`)
     else if (wordCount(x.en) > GUIDE_DEFAULTS.enSentenceMaxWords) missing.push(`moments.${k}.en.too_long`)
     if (!nonEmpty(x.pipKo)) missing.push(`moments.${k}.pipKo`)
-    const a = x.answer
-    if (!a) missing.push(`moments.${k}.answer`)
-    else if (k === 'link' ? a.kind !== 'did_it' : a.kind !== 'pick' || a.pictures.length < 2 || a.pictures.length > 3 || !a.pictures.every(inPage))
-      missing.push(`moments.${k}.answer`)
+    // 2판: 열기·짚기는 고리에서 나온다. 순간별 고르기(1판 자유 질문)가 남아 있으면 불가.
+    if (k !== 'link' && x.answer?.kind === 'pick') missing.push(`moments.${k}.free_question`)
+    if (k === 'link' && x.answer?.kind !== 'did_it') missing.push('moments.link.answer')
     if (!nonEmpty(x.laterLineKo)) missing.push(`moments.${k}.laterLineKo`)
     if (!x.replies || x.replies.length !== 3 || !x.replies.every(nonEmpty)) missing.push(`moments.${k}.replies`)
   }
-  const q = guide.question
-  if (!q) missing.push('question')
+  const loop = guide.loop
+  if (!loop) missing.push('loop')
   else {
-    if (!nonEmpty(q.promptKo)) missing.push('question.promptKo')
-    if (q.pictures.length < 2 || q.pictures.length > 3 || !q.pictures.every(inPage)) missing.push('question.pictures')
-    if (!q.pictures.includes(q.answer)) missing.push('question.answer')
-    if (!q.evidencePages.length || !q.evidencePages.every(inPage)) missing.push('question.evidencePages')
+    const rule = LOOP_RULES[loop.kind]
+    if (!rule) missing.push('loop.kind')
+    else {
+      if (!nonEmpty(loop.question_en)) missing.push('loop.question_en')
+      else if (wordCount(loop.question_en) > GUIDE_DEFAULTS.enSentenceMaxWords) missing.push('loop.question_en.too_long')
+      if (!Array.isArray(loop.options) || loop.options.length < 2 || loop.options.length > 3) missing.push('loop.options')
+      if (!inPage(loop.evidence_page)) missing.push('loop.evidence_page')
+      if (!loop.check || !rule.methods.includes(loop.check.method)) missing.push('loop.check.method')
+      const ans = loop.check?.answer
+      if (ans === undefined || ans === '' || (Array.isArray(ans) && ans.length === 0)) missing.push('loop.check.answer')
+      if (loop.estimate_scored !== false) missing.push('loop.estimate_scored')
+      if (guide.island < rule.lowestIsland) missing.push('loop.island_too_low')
+      if (guide.linkKind && !rule.links.includes(guide.linkKind)) missing.push('loop.link_kind')
+      if (loop.check) { const n = checkAnswerAgainstNotes(loop, guide.page_notes); if (n) missing.push(n) }
+    }
   }
   const mc = guide.misconception
   if (mc) {
@@ -160,18 +253,18 @@ export function guideReadiness(guide: PlayGuidePack | undefined, opts: { pageCou
   if (mc && !v.misconception) missing.push('voice.misconception')
 
   const all = MOMENTS.map((k) => m[k]).filter((x): x is GuideMoment => !!x)
-  const full = all.length === 3
+  const full = all.length === 3 && !!loop
   variants.parentEn = full && all.every((x) => nonEmpty(x.en) && nonEmpty(x.parentTipKo))
   variants.parentKo = full && all.every((x) => nonEmpty(x.parentKo) && nonEmpty(x.en)) && !!(v.open && v.point && v.link)
-  variants.pip = full && all.every((x) => nonEmpty(x.pipKo) && !!x.answer) && !!(v.pipOpen && v.pipPoint && v.pipLink)
-  variants.later = full && all.every((x) => nonEmpty(x.laterLineKo) && !!x.answer)
+  variants.pip = full && all.every((x) => nonEmpty(x.pipKo)) && !!(v.pipOpen && v.pipPoint && v.pipLink)
+  variants.later = full && all.every((x) => nonEmpty(x.laterLineKo))
   for (const [k, ok] of Object.entries(variants)) if (!ok) missing.push(`variant.${k}`)
   return { ok: missing.length === 0, missing: [...new Set(missing)], variants }
 }
 
 /** 모든 사람이 읽는 문장 — 금지 문구·안전 검사 대상. */
 export function guideTexts(g: PlayGuidePack): string[] {
-  const out = [g.learnKo, g.materialsKo, g.question?.promptKo, g.question?.promptEn, g.misconception?.childEn, g.misconception?.parentKo]
+  const out = [g.learnKo, g.materialsKo, g.question?.promptKo, g.question?.promptEn, g.loop?.question_en, g.misconception?.childEn, g.misconception?.parentKo]
   for (const k of MOMENTS) {
     const x = g.moments?.[k]
     if (x) out.push(x.parentKo, x.parentTipKo, x.en, x.pipKo, x.laterLineKo, ...(x.replies ?? []))
@@ -197,7 +290,7 @@ export interface GateInput {
   wordsOk: boolean // 새 낱말 관문
   inCSample?: boolean // C 등급 표본에 든 책
 }
-export interface GateResult { ok: boolean; reasons: string[] }
+export interface GateResult { ok: boolean; reasons: string[]; warnings?: string[] }
 
 /** 승인된 현재 revision 검수만 센다. */
 export function currentApprovals(g: PlayGuidePack, revision: number): GuideReview[] {
@@ -255,7 +348,11 @@ export function guidePublishGate(input: GateInput): GateResult {
     if ((g.grade === 'A' || g.hasFacts) && !has('fact')) reasons.push('review.fact')
     if (g.grade === 'A' && g.isExplorationUnit && (g.explorationSteps ?? 0) < 5) reasons.push('exploration_steps')
   }
-  return { ok: reasons.length === 0, reasons: [...new Set(reasons)] }
+  // 경고(발행은 막지 않음) — 근거 쪽이 표지·첫 쪽이면 세기·찾기의 답이 미리 보인다.
+  const warnings: string[] = []
+  if (g.loop && g.loop.evidence_page === 0 && (g.loop.kind === "find_count" || g.loop.kind === "sort_pattern")) warnings.push("loop.evidence_on_first_page")
+  // 섬 1~3: 생각 바꾸기·「정말일까?」를 필수로 걸지 않는다(readiness 가 요구하지 않음을 확인).
+  return { ok: reasons.length === 0, reasons: [...new Set(reasons)], warnings }
 }
 
 /** 옛 guardian 값 → guide 칸 보기용(옛 값은 지우지 않는다). */
@@ -273,7 +370,13 @@ export interface GuideFeedbackAggregate {
   children: number
   leadShare: { parent: number; pip: number; later: number }
   openChoiceShare: Record<string, number> // 그림 쪽 번호 → 비율
+  /** 답을 바꾼 비율 — why 이상 유형에만 쓴다. */
   pointChangedShare: number
+  loopKind?: LoopKind
+  /** 어림과 확인이 달랐던 비율 */
+  estimateDiffShare?: number
+  /** 확인을 한 번에 맞힌 비율 */
+  checkFirstTryShare?: number
   linkDidItShare: number
   parentReplyShare: number
   finishedShare: number

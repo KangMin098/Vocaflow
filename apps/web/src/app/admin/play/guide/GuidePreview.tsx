@@ -7,7 +7,7 @@ import { MOMENTS, guideReadiness, type GuideMoment, type PlayGuidePack } from '@
 import { MOMENT_LABEL } from './GuideEditor'
 
 const Empty = () => <span className="text-[var(--t2)]">(비어 있음)</span>
-const pics = (m: GuideMoment) => (m.answer.kind === 'pick' ? `그림 ${m.answer.pictures.map((p) => p + 1).join('·')}쪽 중 고르기` : '「해 봤어요」')
+const pics = (m: GuideMoment) => (m.answer?.kind === 'pick' ? `그림 ${m.answer.pictures.map((p: number) => p + 1).join('·')}쪽 중 고르기` : '「해 봤어요」')
 
 export function GuidePreview({ guide, pageCount }: { guide: PlayGuidePack; pageCount: number }) {
   if (guide.grade === 'C') return <p className="text-sm text-[var(--t2)]">C 등급은 세 순간이 없어 세 판 미리보기가 해당 없습니다. 배우는 것: {guide.learnKo || <Empty />}</p>
