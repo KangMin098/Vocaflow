@@ -90,7 +90,13 @@ export function MemoryShape({ state, size = 12 }: { state: MemoryState; size?: n
   return <svg {...common} data-shape="dashed"><circle cx="6" cy="6" r="4.5" fill="none" stroke={color} strokeWidth="1.5" strokeDasharray="2 2" /></svg>
 }
 
-export function TodayFocus({ memory }: { memory: TodayMemory }) {
+/** 첫 화면에 세울 실제 단어(가장 멀리 온 단어 · 되찾은 단어 표본). 없으면 줄을 세우지 않는다. */
+export interface TodayWord {
+  word: string
+  meaning: string
+}
+
+export function TodayFocus({ memory, words = [] }: { memory: TodayMemory; words?: TodayWord[] }) {
   const action = pickTodayAction(memory)
   const counts: Record<MemoryState, number> = {
     stable: memory.stable,
@@ -136,6 +142,18 @@ export function TodayFocus({ memory }: { memory: TodayMemory }) {
               <span className={`ml-auto font-display text-[17px] font-[800] tabular-nums sm:ml-1 ${counts[state] > 0 ? 'text-[var(--t1)]' : 'text-[var(--t3)]'}`}>
                 {counts[state].toLocaleString()}
               </span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* 실제 단어 — 수치만 있고 단어가 없는 회고를 피한다. 표본이 없으면 세우지 않는다. */}
+      {words.length > 0 && (
+        <ul aria-label="내 단어" data-testid="dashboard-today-words" className="mt-4 flex flex-wrap gap-2">
+          {words.map((w) => (
+            <li key={w.word} className="flex min-w-0 items-baseline gap-2 rounded-[var(--r-md)] bg-[var(--bg2)] px-3 py-2">
+              <span className="font-editorial text-[16px] font-[500] text-[var(--t1)]">{w.word}</span>
+              <span className="max-w-[18ch] truncate break-keep font-body text-[12px] text-[var(--t2)]">{w.meaning}</span>
             </li>
           ))}
         </ul>

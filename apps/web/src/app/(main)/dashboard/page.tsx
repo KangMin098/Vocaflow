@@ -172,7 +172,12 @@ export default async function DashboardPage() {
             "여기서부터 다른 이야기" 를 말하고, 블록 자체는 그대로 둔다. ─────────────── */}
 
         {/* 오늘 할 일 — 화면의 유일한 주 행동. 회고 블록보다 먼저 선다 */}
-        {growth && <TodayFocus memory={growth.memory} />}
+        {growth && (
+          <TodayFocus
+            memory={growth.memory}
+            words={horizon ? [...(horizon.ladder.champion ? [{ word: horizon.ladder.champion.word, meaning: horizon.ladder.champion.meaning }] : []), ...horizon.rescued.sample].filter((w, i, a) => a.findIndex((x) => x.word === w.word) === i).slice(0, 5) : []}
+          />
+        )}
 
         {horizonFailed && (
           <div role="status" data-testid="dashboard-horizon-failed" className="mt-12 flex flex-col items-start gap-3 font-body text-[14px] text-[var(--t2)]">
