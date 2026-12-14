@@ -106,13 +106,14 @@ export default async function HubPage() {
               풀 것이
               <br />
               한 서가에 있습니다.</span>
-              <span className="hidden lg:inline">읽고, 담고,<br />다시 만나요.</span>
+              {/* 로그인 학습자에겐 오늘 할 일이 제목이다 — 슬로건은 행동이 아니다(20회차 3관점: 115개가 작은 부제에 묻힘). */}
+              <span className="hidden lg:inline">{model ? model.now.headline : <>읽고, 담고,<br />다시 만나요.</>}</span>
             </h1>
             <p
               className="vf-rise mt-6 max-w-[56ch] break-keep font-serif text-[length:var(--fs-20)] leading-[1.35] text-[var(--ju)] md:text-[length:var(--fs-32)]"
               style={{ '--rise-delay': '100ms' } as CSSProperties}
             >
-              {model ? model.now.headline : 'everyEn은 내가 아는 비율을 재고, 지금 읽을 수 있는 것부터 꺼내 줍니다.'}
+              {model ? <><span className="lg:hidden">{model.now.headline}</span><span className="hidden lg:inline">읽고, 담고, 다시 만나요.</span></> : 'everyEn은 내가 아는 비율을 재고, 지금 읽을 수 있는 것부터 꺼내 줍니다.'}
             </p>
             <div className="vf-rise mt-8 flex flex-wrap gap-3" style={{ '--rise-delay': '150ms' } as CSSProperties}>
               <PromoLink href={primary.href} slot="hero" index={1} className={BTN.primary}>
