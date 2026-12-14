@@ -171,3 +171,15 @@ export const GRADUATION_SKILL_LINE: Record<MottoSkill, { passed: string; notYet:
   speak: { passed: '읽은 이야기를 그림을 보며 세 문장으로 다시 말했어요.', notYet: '세 문장으로 다시 말하기는 아직 연습 중이에요.' },
   write: { passed: '그림과 질문을 보고 세 문장을 썼어요.', notYet: '세 문장 쓰기는 아직 연습 중이에요.' },
 }
+
+/** 졸업 다시 말하기 과제 id — 세트는 실제 시도마다 한 번만 쓰이므로 이 id 가 곧 그 시도의 과제다. */
+export const graduationRetellActivityId = (setId: string) => `${setId}:speak`
+
+/**
+ * §7.3 보호자 「들었어요」: 확인된 활동 id 가 이 시도의 다시 말하기 과제 id 와 같을 때만 세 장면을 확인으로 센다.
+ * 다른 활동의 확인·미리보기는 반영하지 않는다(인식기 결과만).
+ */
+export function withGuardianRetell(set: GraduationMaterialSet, responses: GraduationResponses, confirmedActivityIds: readonly string[], preview: boolean): GraduationResponses {
+  if (preview || !confirmedActivityIds.includes(graduationRetellActivityId(set.id))) return responses
+  return { ...responses, speak: { confirmed: set.speak.scenes.map(() => true) } }
+}

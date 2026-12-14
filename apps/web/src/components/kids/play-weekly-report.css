@@ -53,3 +53,7 @@
 .play-weekly-report{font-family:var(--font-kids-display,inherit);font-size:16px}
 .play-weekly-report :is(td,th,dt,.play-weekly-note,p,li){font-size:15px;color:#3a3560}
 .play-weekly-report :is(h3){font-size:26px}
+/* 네 칸이 3+1 로 갈라지지 않게 — 패드 세로 대화상자에서는 2×2, 넓은 화면에서는 한 줄 4칸(2026-12-14) */
+.play-weekly-report .play-weekly-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (min-width:1000px) { .play-weekly-report .play-weekly-stats { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.play-weekly-report .play-weekly-stats dt { word-break:keep-all; }

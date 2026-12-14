@@ -13,6 +13,7 @@ import { LetterTilesActivity } from './LetterFrames'
 import { Next } from './Next'
 import { SpeakCheck } from './SpeakCheck'
 import type { KidsActivityProps as Props, OfKind } from './types'
+import '../kids-motto.css'
 
 const MOTTO = new Set<string>(MOTTO_KINDS)
 export function isMottoActivity(activity: KidsActivity): activity is MottoActivity { return MOTTO.has(activity.kind) }
@@ -171,6 +172,7 @@ function SayRetell({ activity, onComplete }: Props & { activity: OfKind<'say-fra
     <span className="kids-picture" role="img" aria-label={`${index + 1}번째 장면: ${scene.imageAlt}`}><Scene picture={scene} /></span>
     <div className="kids-tools">
       <SpeakCheck key={index} word={scene.keywords[0]} replay={() => {}} onHeard={onHeard} />
+      <KeepVoice key={`keep-${index}`} activityId={activity.id} word={scene.keywords[0]} />
       {!spoke && <button type="button" className="kids-button" aria-label="소리 내어 말했어요" onClick={() => setSpoke(true)}><Mic size={40} aria-hidden="true" /></button>}
       {spoke && <Next label={index + 1 < scenes.length ? '다음 장면' : '다음 활동'} onClick={advance} />}
     </div>

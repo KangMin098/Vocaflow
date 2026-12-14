@@ -6,6 +6,7 @@ import { readMonthlyCollection } from '@/app/kids/_data/monthly-collection-actio
 import { pickRetellClip, type MonthlyCollection } from '@/app/kids/_data/monthly-collection'
 import { usePlayLocalRecordings } from './PlayLocalRecordings'
 import { useKidsAudio } from './useKidsAudio'
+import './kids-motto.css'
 
 const defaultNow = () => new Date()
 
@@ -35,11 +36,11 @@ export function PlayMonthlyCollection({ childId, load = readMonthlyCollection, n
     <h3>한 달 모음</h3>
     {empty ? <p className="break-keep" data-monthly-empty>아직 모인 것이 없어요</p> : <>
       {data.books.length > 0 && <div data-monthly="books"><h4><BookOpen aria-hidden size={20} /> 혼자 읽은 책</h4>
-        <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 12, listStyle: 'none', padding: 0 }}>{data.books.map(book => <li key={book.bookId} style={{ width: 120 }}>
+        <ul className="play-monthly-books">{data.books.map(book => <li key={book.bookId} className="play-monthly-book">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={book.cover} alt={`${book.title} 표지`} width={120} height={120} style={{ objectFit: 'cover', borderRadius: 12 }} /><span className="break-keep">{book.title}</span></li>)}</ul></div>}
+          <img src={book.cover} alt={`${book.title} 표지`} width={120} height={120} /><span className="break-keep">{book.title}</span></li>)}</ul></div>}
       {clip && <div data-monthly="voice"><h4><Mic aria-hidden size={20} /> 다시 말한 목소리</h4>
-        <button type="button" className="kids-button" style={{ minHeight: 44 }} disabled={!url} aria-label="아이가 다시 말한 목소리 듣기(이 기기 안에서만)" onClick={() => { if (url) { stopClip(); playClip(url) } }}><Play aria-hidden size={24} />{clip.word ? <span lang="en">{clip.word}</span> : '듣기'}</button>
+        <button type="button" className="kids-button play-monthly-voice" disabled={!url} aria-label="아이가 다시 말한 목소리 듣기(이 기기 안에서만)" onClick={() => { if (url) { stopClip(); playClip(url) } }}><Play aria-hidden size={24} />{clip.word ? <span lang="en">{clip.word}</span> : '듣기'}</button>
         <p className="break-keep">목소리는 이 기기에만 있어요.</p></div>}
       {data.sentences.length > 0 && <div data-monthly="sentences"><h4><PencilLine aria-hidden size={20} /> 아이가 쓴 문장</h4><ul>{data.sentences.map(sentence => <li key={sentence} lang="en">{sentence}</li>)}</ul></div>}
     </>}

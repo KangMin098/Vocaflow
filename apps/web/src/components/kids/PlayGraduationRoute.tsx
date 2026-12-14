@@ -14,6 +14,7 @@ import type { KidsAttempt, MottoActivity } from './contracts'
 import { MottoActivityView, PicturePick } from './activities/MottoActivity'
 import { useKidsAudio } from './useKidsAudio'
 import { AudioRecovery } from './AudioRecovery'
+import './kids-motto.css'
 
 type Step =
   | { skill: 'listen' | 'read'; question: 0 | 1 | 2 }
@@ -26,6 +27,7 @@ const STEPS: Step[] = [
   { skill: 'write', sentence: 0 }, { skill: 'write', sentence: 1 }, { skill: 'write', sentence: 2 },
 ]
 
+export const ALREADY_TODAY = '오늘은 이미 했어요. 내일 다시 만나요'
 const GUIDE = '/kids/media/expansion'
 function firstActivity(set: GraduationMaterialSet, step: Step): MottoActivity | null {
   if (step.skill === 'listen' && step.question === 0) {
@@ -50,7 +52,7 @@ export function PlayGraduationRoute({ view, onSubmit }: { view: PlayGraduationVi
   const home = <button type="button" className="kids-button" aria-label="홈으로" onClick={close}><Home size={46} aria-hidden="true" /></button>
   if (view.state !== 'ready') {
     const line = view.state === 'locked' ? '네 계단을 모두 오르면 이곳이 열려요.'
-      : view.state === 'wait' ? '오늘은 이미 했어요. 다른 날 다시 만나요.'
+      : view.state === 'wait' ? ALREADY_TODAY
       : view.state === 'done' ? '졸업 평가를 모두 마쳤어요.'
       : view.reason === 'no-reviewed-materials' ? '아직 준비 중이에요.' : '지금은 열 수 없어요. 나중에 다시 와요.'
     return <main className="play-assessment" aria-label="졸업 평가"><p className="break-keep" role="status">{line}</p>{home}</main>
@@ -61,14 +63,14 @@ export function PlayGraduationRoute({ view, onSubmit }: { view: PlayGraduationVi
 function GraduationRun({ view, onSubmit, play, stop, home, audioRecovery }: { view: Extract<PlayGraduationView, { state: 'ready' }>; onSubmit: (setId: string, preview: boolean, responses: GraduationResponses) => Promise<PlayGraduationSubmitResult>; play: (src: string) => void; stop: () => void; home: React.ReactNode; audioRecovery: React.ReactNode }) {
   const { set, preview } = view
   const [begun, setBegun] = useState(false), [index, setIndex] = useState(0), [busy, setBusy] = useState(false), [error, setError] = useState(false)
-  const [result, setResult] = useState<GraduationResults | null>(null)
+  const [result, setResult] = useState<GraduationResults | null>(null), [alreadyToday, setAlreadyToday] = useState(false)
   const answers = useRef<GraduationResponses>({ listen: { independent: true, first: [] }, read: { independent: true, first: [] }, speak: { confirmed: [] }, write: { first: [] } })
   const sending = useRef(false)
 
   async function submit() {
     if (sending.current) return
     sending.current = true; setBusy(true); setError(false)
-    try { const saved = await onSubmit(set.id, preview, answers.current); setResult(saved.results); stop() }
+    try { const saved = await onSubmit(set.id, preview, answers.current); stop(); if (saved.state === 'already-today') setAlreadyToday(true); else setResult(saved.results) }
     catch { setError(true) }
     finally { sending.current = false; setBusy(false) }
   }
@@ -76,11 +78,15 @@ function GraduationRun({ view, onSubmit, play, stop, home, audioRecovery }: { vi
   function onAttempt(attempt: KidsAttempt) {
     const step = STEPS[index], a = answers.current
     if (step.skill === 'listen' || step.skill === 'read') { a[step.skill].first[step.question] = attempt.firstResponse ?? []; a[step.skill].independent = attempt.independent === true }
-    // §7.3: 세 장면 모두 인식기가 알아들은 때만 확인. 보호자 「들었어요」 확인은 이 화면에 아직 연결하지 않았다(미통과로 셈).
+    // §7.3: 세 장면 모두 인식기가 알아들은 때 확인. 보호자 「들었어요」는 서버가 이 시도의 다시 말하기 과제 id 확인만 더한다.
     if (step.skill === 'speak') a.speak.confirmed = set.speak.scenes.map(() => attempt.firstCorrect === true)
     if (step.skill === 'write') a.write.first[step.sentence] = attempt.firstResponse ?? []
     advance()
   }
+
+  if (alreadyToday) return <main className="play-assessment" aria-label="졸업 평가">
+    <p className="break-keep" role="status">{ALREADY_TODAY}</p>{home}
+  </main>
 
   if (result) return <main className="play-assessment play-graduation-result" aria-label="졸업 평가 결과">
     {preview && <p className="break-keep" role="note">어드민 미리보기 — 초안 재료로 돌린 것이라 아이의 기록에 들어가지 않아요.</p>}

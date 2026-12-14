@@ -12,6 +12,7 @@ import { Moru } from './Moru'
 import { useKidsAudio } from './useKidsAudio'
 import { AudioRecovery } from './AudioRecovery'
 import { track } from '@/lib/analytics/client'
+import './kids-motto.css'
 
 export interface KidsQuizView { id: string; unitId: string; revision: string; questions: KidsUnitQuizQuestion[] }
 

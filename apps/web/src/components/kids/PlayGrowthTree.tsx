@@ -11,6 +11,8 @@ import { nextSpecies, speciesArt, speciesForLevel, type LevelProgress } from '@/
 import { courseGrowth, LISTEN_STAGE_GATE, growthCelebrations, growthMarks, learnedCount, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, todayGoal, todayGoalCheer, treeNext, weekActivity, weekGoalCheer, weekSkillGains, weekTrend, wordsSinceLastWeek, wordsSinceYesterday, type WeekGoalSeen, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { stairLabel } from '@/lib/play-content/motto'
+import { graduationEligible } from '@/lib/play-content/graduation'
+import { PLAY_APP_PATH } from '@/lib/brand'
 import { PlayBurst } from './PlayBurst'
 import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayHome } from './PlayHome'
@@ -33,6 +35,7 @@ import { buildMuseum, donatedFromSeenSlots, museumDonatedKey, museumSeenKey, new
 import { dayNumber } from '@/lib/play-content/pet-care'
 import './play-growth-tabs.css'
 import { HubWalletProvider } from './HubWalletContext'
+import './kids-motto.css'
 
 const GROWTH_TABS = [
   { id: 'buddy', label: '동료', icon: <img className="play-art-icon" src="/kids/icons/companions.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'home', label: '집', icon: <img className="play-art-icon" src="/kids/icons/home.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'garden', label: '정원', icon: <img className="play-art-icon" src="/kids/icons/garden.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'market', label: '시장', icon: <img className="play-art-icon" src="/kids/icons/market.webp" alt="" width={28} height={28} draggable={false} /> },
@@ -589,6 +592,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
         ? <button type="button" className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} onClick={onNextPlay}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</button>
         : <a className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} href={nextPlayHref ?? KIDS_PLAY_ROUTE}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</a>}
     </div>} />
+    <GraduationEntry growth={growth} />
     <HubStats growth={growth} childId={childId} onMeetAgain={meetAgain} />
     <WeekTrend growth={growth} />
     <GrowthBadges growth={growth} childId={childId} recallCorrect={recallCorrect} />
@@ -659,6 +663,13 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
 
 
 /** 나무 전체 단계 = 네 가지(듣기·말하기·읽기·쓰기) 단계의 평균(내림). 한 기능만 늘려서는 나무가 자라지 않는다. */
+export const GRADUATION_ENTRY_HREF = `${PLAY_APP_PATH}/assessment?kind=graduation`
+/** 졸업 평가 입구 — 네 계단이 모두 6일 때만 보인다(PLAY_MOTTO_DESIGN §3). 등급·학년 이름은 쓰지 않는다. */
+export function GraduationEntry({ growth }: { growth: PlayGrowth }) {
+  if (!graduationEligible(growth.stairs)) return null
+  return <a className="kids-button play-graduation-entry break-keep" href={GRADUATION_ENTRY_HREF}><Award size={30} aria-hidden /><span>네 계단을 모두 올랐어요 · 졸업 도전</span></a>
+}
+
 export function treeStage(growth: PlayGrowth): number {
   const sum = SKILLS.reduce((total, skill) => total + skillStage(skill, growth).stage, 0)
   return Math.max(1, Math.min(STAGE_NAMES.length, Math.floor(sum / SKILLS.length)))

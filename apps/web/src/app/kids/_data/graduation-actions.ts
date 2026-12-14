@@ -10,7 +10,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getAdminUser } from '@/lib/auth/require-admin'
-import { canStartAttempt, gradeGraduation, graduationEligible, graduationOutcome, pickUnseenSet, runnableForReal, seoulDay, type GraduationMaterialSet, type GraduationResponses, type GraduationResults, type SkillOutcome } from '@/lib/play-content/graduation'
+import { canStartAttempt, gradeGraduation, graduationEligible, graduationOutcome, pickUnseenSet, runnableForReal, seoulDay, withGuardianRetell, type GraduationMaterialSet, type GraduationResponses, type GraduationResults, type SkillOutcome } from '@/lib/play-content/graduation'
 import { GRADUATION_MATERIAL_SETS } from '@/lib/play-content/graduation-fixtures'
 import { MOTTO_PILOT_COURSE } from '@/lib/play-content/motto-pilot'
 import type { MottoSkill } from '@/lib/play-content/motto'
@@ -18,6 +18,8 @@ import { guardianClient, ownedChild } from './profiles'
 import { loadPlayCatalog } from './bundle-server'
 import { seenMaterial, type PriorReceiptRow } from './receipt-response'
 import { loadPlayGrowth } from './word-memory-server'
+import { responseTooLarge } from '@/lib/play-content/response-limits'
+import { createSupabaseOutputConfirmations } from './play-motto-db'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { graduationStoreOverride, supabaseGraduationStore, type GraduationStore } from './graduation-store'
 
@@ -33,7 +35,10 @@ export type PlayGraduationView =
   | { state: 'done'; outcome: Record<MottoSkill, SkillOutcome> }
   | { state: 'ready'; preview: boolean; attemptNo: number; set: GraduationMaterialSet; outcome: Record<MottoSkill, SkillOutcome> }
 
-export type PlayGraduationSubmitResult = { results: GraduationResults; preview: boolean; outcome: Record<MottoSkill, SkillOutcome> }
+export type PlayGraduationSubmitResult =
+  | { state: 'saved'; results: GraduationResults; preview: boolean; outcome: Record<MottoSkill, SkillOutcome> }
+  /** 같은 서울 날짜에 실제 시도가 이미 저장돼 있다(저장소가 거절). */
+  | { state: 'already-today' }
 
 const ERROR = '졸업 평가를 확인하지 못했어요. 다시 열어 주세요.'
 
@@ -78,11 +83,19 @@ export async function loadPlayGraduation(childId: string, preview = false): Prom
 
 /** 첫 응답을 받아 서버가 채점·저장한다. 세트는 지금 서버가 고르는 세트와 같아야 한다(다른 세트·본 재료로 바꿔 내지 못한다). */
 export async function submitPlayGraduation(childId: string, setId: string, preview: boolean, responses: GraduationResponses): Promise<PlayGraduationSubmitResult> {
+  if (responseTooLarge(responses)) throw new Error(ERROR)
   const now = new Date()
-  const { guardianId, store, view } = await resolve(childId, preview === true, now)
+  const { db, guardianId, store, view } = await resolve(childId, preview === true, now)
+  if (view.state === 'wait') return { state: 'already-today' }
   if (view.state !== 'ready' || view.set.id !== setId) throw new Error(ERROR)
-  const results = gradeGraduation(view.set, responses)
+  const confirmed = view.preview ? [] : await retellConfirmations(db, guardianId, childId)
+  const results = gradeGraduation(view.set, withGuardianRetell(view.set, responses, confirmed, view.preview))
   const saved = await store.insert(guardianId, { id: crypto.randomUUID(), childId, setId, day: seoulDay(now), at: now.toISOString(), results, preview: view.preview }, responses)
-  if (!saved) throw new Error(ERROR)
-  return { results, preview: view.preview, outcome: graduationOutcome(await store.list(guardianId, childId)) }
+  if (!saved) return { state: 'already-today' }
+  return { state: 'saved', results, preview: view.preview, outcome: graduationOutcome(await store.list(guardianId, childId)) }
+}
+
+/** 보호자 「들었어요」 확인의 활동 id. 못 읽으면 빈 목록(인식기 결과만으로 채점). */
+async function retellConfirmations(db: SupabaseClient, guardianId: string, childId: string): Promise<string[]> {
+  try { return (await createSupabaseOutputConfirmations(db, guardianId).list(childId)).map(row => row.activityId) } catch { return [] }
 }
