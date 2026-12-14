@@ -1,3 +1,4 @@
+- **2026-12-15** Play 오늘 미션·주간 목표 축하가 나무 다시 그리기에 사라지던 결함 수정(띠가 뜬 뒤에 기록) · 홈 도크 그림 1.7MB→45KB · 걷기 도구 `scripts/play/walk/`.
 - **2026-12-15** Play 「네 모습」 보완 F1~F5 — 「처음」 판정 기록, 오늘의 책 실제 묶음 읽기·정답은 고른 뒤 서버 확인, 영어 처음 아이의 첫 주(실력 확인 건너뜀·보호자 재확인), 말하기 확인을 코스·판·활동으로 결속(`play_output_confirmations.course_id·revision` · `20261214124023`), 일반 활동의 「혼자 해냄」 미전송 결함 수정. 패드 가로·세로 실제 저장 걷기와 DB 확인.
 - **2026-12-14** StoryWeaver 교사용 자료 큐레이션 — 교육자 목록 94개의 책별 수업 활용 안내를 활동 유형 8종으로 판정해 카탈로그(`curation_meta.storyweaver_teacher`) 289권·은행(`teacher_guide`) 20권에 적재(`catalog.mjs sw-teacher`), Play 큐레이션 「교사용 자료」 탭과 Play 활용 설계(`STORYWEAVER_TEACHER_RESOURCES.md`).
 - **2026-12-14** 디자인 2회차 — 연습 도구 허브(Flashcard·SpellForge 등)의 글자 없는 장식 머리띠를 걷고, Flashcard 머리 오른쪽에 「N장 시작하기」를 올려 첫 화면에서 바로 시작하게 했다. 공통 머리(ModuleHero)·오늘의 큐·시작 카드의 10~12px 글자를 타입 스케일 `--fs-13` 이상으로 올리고, 어휘 단계 띠에 「어휘 단계」 이름을 붙였다.
