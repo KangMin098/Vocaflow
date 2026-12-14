@@ -50,6 +50,9 @@ interface RecommendedBooksProps {
  * 지금은 `lib/wordvault/hub-query.ts` 가 서버에서 한 벌로 읽고 내려준다. 여기서 다시
  * 조회를 붙이면 그 낭비가 되살아난다 — 필요한 데이터가 없으면 **props 를 늘려라.**
  */
+/** 실제 표지 이미지가 있으면 1 — 정렬 동점 깨기용 */
+const hasCover = (b: object): number => ((b as { cover_image_url?: string | null }).cover_image_url ? 1 : 0)
+
 export function RecommendedBooks({ books, vLevel, failed = false }: RecommendedBooksProps) {
   const ranked = useMemo(() => {
     if (vLevel == null) return []
@@ -60,7 +63,8 @@ export function RecommendedBooks({ books, vLevel, failed = false }: RecommendedB
         return { book: b, score: s.score, reasons: s.reasons, fit }
       })
       .filter((r) => r.score > 0)
-      .sort((a, b) => b.score - a.score)
+      // 같은 점수면 실제 표지가 있는 책을 앞에 — 서가 첫인상이 같은 색 판으로 채워지지 않게(점수 순서는 그대로)
+      .sort((a, b) => b.score - a.score || hasCover(b.book) - hasCover(a.book))
       .slice(0, 6)
   }, [books, vLevel])
 
