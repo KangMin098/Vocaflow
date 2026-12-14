@@ -593,6 +593,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
         : <a className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} href={nextPlayHref ?? KIDS_PLAY_ROUTE}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</a>}
     </div>} />
     <GraduationEntry growth={growth} />
+    {growth.stairs && !SKILLS.some(skill => growth.stairs?.[skill]?.measured) && <p className="play-growth-firstday break-keep" role="status">{(growth.playDays ?? 0) <= 1 ? '오늘 만난 낱말' : '지금까지 만난 낱말'} <b>{growth.words.met}</b>개</p>}
     <HubStats growth={growth} childId={childId} onMeetAgain={meetAgain} />
     <WeekTrend growth={growth} />
     <GrowthBadges growth={growth} childId={childId} recallCorrect={recallCorrect} />
@@ -606,13 +607,15 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
         const motto = growth.stairs?.[skill]
         if (motto) {
           const stairText = motto.ready ? '준비' : stairLabel(motto.stair)
+          // §4.1 첫 일주일: 1계단은 「1계단 · 씨앗」으로만 보인다(「아직 재지 않음」은 2계단부터).
+          const unmeasured = !motto.measured && !motto.ready && motto.stair > 1
           const need = motto.nextNeed
           const needText = !need ? null : need.count > 0 ? `다음 계단까지 ${need.count}개` : '다음 계단까지 한 번에 맞히기 70%'
           return <li key={skill} className="play-growth-branch" data-skill={skill} data-grew={growthOf.today > 0 || undefined} data-stair={motto.ready ? 'ready' : motto.stair} data-measured={motto.measured || undefined}
-            aria-label={`${view.label} ${stairText}: ${motto.measured ? `스스로 ${motto.independentCount}번, ` : motto.ready ? '' : '스스로 아직 재지 않음, '}연습 ${growthOf.total}번${needText ? `, ${needText}` : ''}`}>
+            aria-label={`${view.label} ${stairText}: ${motto.measured ? `스스로 ${motto.independentCount}번, ` : unmeasured ? '스스로 아직 재지 않음, ' : ''}연습 ${growthOf.total}번${needText ? `, ${needText}` : ''}`}>
             {view.icon}<span className="play-growth-label">{view.label}</span>
             <b className="play-growth-self" aria-hidden>{motto.measured ? motto.independentCount : '–'}</b>
-            <span className="play-growth-stage" aria-hidden>스스로{!motto.measured && !motto.ready ? ' · 아직 재지 않음' : ''} · {stairText}{needText && <span className="play-growth-next"><span className="play-growth-dot"> · </span>{needText}</span>}</span>
+            <span className="play-growth-stage" aria-hidden>{motto.measured || unmeasured || motto.ready ? `스스로${unmeasured ? ' · 아직 재지 않음' : ''} · ` : ''}{stairText}{needText && <span className="play-growth-next"><span className="play-growth-dot"> · </span>{needText}</span>}</span>
             <small className="play-growth-practice break-keep" aria-hidden>연습 {growthOf.total}</small>
             {growthOf.today > 0 && <span className="play-growth-today" aria-hidden>오늘 +{growthOf.today}</span>}
           </li>

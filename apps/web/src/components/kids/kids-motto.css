@@ -34,3 +34,11 @@
 .kids-motto.kids-write-frame .kids-build-piece{width:auto;height:auto;min-width:120px;min-height:72px;aspect-ratio:auto;padding:10px 22px;font:700 clamp(24px,3vw,32px)/1.2 Lora,Georgia,serif}
 .kids-motto.kids-write-frame .kids-build-piece:focus-visible{outline:4px solid #1b4566;outline-offset:3px}
 .kids-motto.kids-write-frame .kids-build-line{min-height:60px;font:700 clamp(24px,3vw,32px)/1.3 Lora,Georgia,serif}
+/* §4.1 첫 일주일 — 스스로 0 대신 만난 낱말을 크게 */
+.play-growth-firstday{margin:8px 0;text-align:center;color:var(--kids-ink,#183e60);font:800 clamp(18px,2.4vw,24px)/1.3 ui-rounded,'Arial Rounded MT Bold',sans-serif}
+.play-growth-firstday b{font-size:1.6em;color:#22b573}
+.play-complete-met{text-align:center;color:#fff;font:800 clamp(20px,2.6vw,28px)/1.3 ui-rounded,'Arial Rounded MT Bold',sans-serif}
+.play-complete-met-line{display:block;margin:4px 0}
+.play-complete-met b{font-size:1.6em;color:#ffc93c}
+.play-complete-met ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.play-complete-met li{padding:6px 14px;border-radius:14px;background:#fff;color:#2c2a4a;font-size:.8em}

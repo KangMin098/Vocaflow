@@ -9,7 +9,7 @@ import { track } from '@/lib/analytics/client'
 import { BRAND_NAME, PLAY_APP_NAME, PLAY_APP_PATH } from '@/lib/brand'
 import { PlayReview } from './PlayReview'
 import { PlayOnceMore, onceMoreWords } from './PlayOnceMore'
-import type { KidsAvailability, KidsAttempt, KidsCourse, KidsProfile, KidsWord } from './contracts'
+import { activityWords, type KidsAvailability, type KidsAttempt, type KidsCourse, type KidsProfile, type KidsWord } from './contracts'
 import type { KidsCurriculumState } from '@/app/kids/_data/curriculum'
 import { KidsActivityView } from './Activities'
 import { PlayCombo } from './PlayCombo'
@@ -172,7 +172,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
       {course && (expansion ? <KidsCourseCards course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} /> : <KidsJourney course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />)}
       <div className="kids-moru-home"><Moru mood={complete ? 'happy' : playing ? 'wonder' : 'welcome'} />{course && <button className="kids-button kids-home-ear" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</div>
       <div className="kids-start-wrap">
-        {canPlay ? <Link className="kids-button kids-start" href={expansion && !expansion.state.assessments.some(item => item.kind === 'placement') ? `${PLAY_APP_PATH}/assessment?kind=placement` : curriculum?.promotionLevelId ? `${PLAY_APP_PATH}/assessment?kind=promotion&level=${encodeURIComponent(curriculum.promotionLevelId)}` : `${PLAY_APP_PATH}/course`} aria-label={quizReady ? curriculum.status === 'support' ? '소리 함께 다시 만나기' : '유닛 소리 찾기' : cursor ? '오늘 코스 이어하기' : '오늘 코스 시작'} onClick={() => { track({ name: 'kids_action', props: { action: cursor ? 'resume' : 'start', activity: 'none' } }) }}><Play fill="currentColor" size={65} /></Link> : timeBlocked ? <button className="kids-button kids-start" aria-label="오늘은 여기까지. 핍 인사 듣기" onClick={() => void play('/kids/media/curriculum/time-goodbye.wav')}><Moon size={70} /></button> : complete ? <button className="kids-button kids-start" aria-label="오늘 코스를 마쳤어요. 그림책 다시 읽기" onClick={openBook}><Check size={70} /></button> : <button className="kids-button kids-start" aria-label={course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'} onClick={openAdult}>{course ? <Play fill="currentColor" size={65} /> : <Sprout size={70} />}</button>}
+        {canPlay ? <Link className="kids-button kids-start" href={expansion && !expansion.state.assessments.some(item => item.kind === 'placement') && !expansion.state.adjustments.length ? `${PLAY_APP_PATH}/assessment?kind=placement` : curriculum?.promotionLevelId ? `${PLAY_APP_PATH}/assessment?kind=promotion&level=${encodeURIComponent(curriculum.promotionLevelId)}` : `${PLAY_APP_PATH}/course`} aria-label={quizReady ? curriculum.status === 'support' ? '소리 함께 다시 만나기' : '유닛 소리 찾기' : cursor ? '오늘 코스 이어하기' : '오늘 코스 시작'} onClick={() => { track({ name: 'kids_action', props: { action: cursor ? 'resume' : 'start', activity: 'none' } }) }}><Play fill="currentColor" size={65} /></Link> : timeBlocked ? <button className="kids-button kids-start" aria-label="오늘은 여기까지. 핍 인사 듣기" onClick={() => void play('/kids/media/curriculum/time-goodbye.wav')}><Moon size={70} /></button> : complete ? <button className="kids-button kids-start" aria-label="오늘 코스를 마쳤어요. 그림책 다시 읽기" onClick={openBook}><Check size={70} /></button> : <button className="kids-button kids-start" aria-label={course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'} onClick={openAdult}>{course ? <Play fill="currentColor" size={65} /> : <Sprout size={70} />}</button>}
         <h1 className="kids-sr">{complete ? '오늘도 반가웠어!' : course ? '소리 섬으로 출발!' : '핍이 준비하고 있어요'}</h1>
       </div>
     </section>
@@ -262,6 +262,16 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
 
 
 
+/** §4.1: 코스 끝에서는 스스로 한 수(첫 주에는 0)가 아니라 오늘 만난 낱말을 크게 보여 준다. */
+function TodayMetWords({ course }: { course: KidsCourse }) {
+  const words = [...new Map(course.activities.flatMap(activityWords).map(word => [word.word.toLowerCase(), word])).values()]
+  if (!words.length) return null
+  return <section className="play-complete-met break-keep" aria-label={`오늘 만난 낱말 ${words.length}개`}>
+    <span className="play-complete-met-line" aria-hidden="true">오늘 만난 낱말 <b>{words.length}</b>개</span>
+    <ul aria-hidden="true">{words.slice(0, 8).map(word => <li key={word.word} lang="en">{word.word}</li>)}</ul>
+  </section>
+}
+
 export function KidsComplete({ course, onBookBegin, onBookPage, todayBook }: { course: KidsCourse; /** 오늘의 책 입구(코스 밖, 시간 문 면제) */ todayBook?: React.ReactNode } & BookBindings) {
   const { play, stop, retry, failed, playing, activeSrc, position } = useKidsAudio()
   const usage = useKidsUsage()
@@ -276,6 +286,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage, todayBook }: { c
     <span className="play-complete-ribbon break-keep" aria-hidden="true">핍과 한 바퀴!</span>
     <KidsRewardStars earned={stars} /><Moru mood="happy" />
     <TodayGrowthStrip kinds={course.activities.map(activity => activity.kind)} />
+    <TodayMetWords course={course} />
     {!bookOpen && failed && <AudioRecovery onRetry={retry} />}
     <h1 className="kids-sr">핍과 한 바퀴!</h1>
     <p className="kids-sr">오늘 놀이를 마쳤어요. 맞힌 개수와 관계없이 코스 완료 별 세 개예요.</p>

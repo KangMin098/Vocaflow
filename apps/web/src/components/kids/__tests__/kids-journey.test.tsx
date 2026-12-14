@@ -407,6 +407,8 @@ describe('Kids island journey', () => {
     expect(host.querySelectorAll('.kids-reward-stars svg[data-earned="true"]')).toHaveLength(3)
     expect(host.querySelector('h1')?.className).toBe('kids-sr')
     expect(host.querySelector('p')?.textContent).toContain('맞힌 개수와 관계없이')
+    // §4.1: 코스 끝은 스스로 한 수가 아니라 오늘 만난 낱말을 크게 보여 준다.
+    expect(host.querySelector('.play-complete-met')?.getAttribute('aria-label')).toMatch(/^오늘 만난 낱말 [0-9]+개$/)
     expect(control('섬으로 돌아가기').getAttribute('href')).toBe('/everyen/play')
   })
 })

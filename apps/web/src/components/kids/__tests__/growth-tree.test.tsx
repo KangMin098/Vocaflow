@@ -19,6 +19,16 @@ const growth = (over: Partial<PlayGrowth> = {}): PlayGrowth => ({
 })
 
 describe('나의 영어 나무', () => {
+  it('first week: no branch measured → shows met words big, stair 1 as 씨앗 and 2+ unmeasured as 아직 재지 않음', async () => {
+    const none = { stair: 1 as const, ready: false, measured: false, independentCount: 0, nextNeed: { count: 10, rate: null } }
+    const stairs = { listen: none, read: { ...none, stair: 2 as const }, speak: { ...none, ready: true, nextNeed: null }, write: { ...none, ready: true, nextNeed: null } }
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ stairs, playDays: 1 })} />))
+    expect(host.querySelector('.play-growth-firstday')?.textContent).toMatch(/^오늘 만난 낱말 \d+개$/)
+    const branches = [...host.querySelectorAll('.play-growth-branch')]
+    expect(branches[0].querySelector('.play-growth-stage')?.textContent).toContain('1계단 · 씨앗')
+    expect(branches[0].querySelector('.play-growth-stage')?.textContent).not.toContain('아직 재지 않음')
+    expect(branches[2].querySelector('.play-growth-stage')?.textContent).toContain('아직 재지 않음')
+  })
   it('shows 스스로 count, practice, stair or 준비, and 아직 재지 않음 when motto stairs exist', async () => {
     const stairs = {
       listen: { stair: 2 as const, ready: false, measured: true, independentCount: 12, nextNeed: { count: 4, rate: 80 } },
@@ -32,8 +42,12 @@ describe('나의 영어 나무', () => {
     expect(branches[0].querySelector('.play-growth-practice')?.textContent).toBe('연습 20')
     expect(branches[0].getAttribute('aria-label')).toBe('듣기 2계단 · 새싹: 스스로 12번, 연습 20번, 다음 계단까지 4개')
     expect(branches[1].querySelector('.play-growth-stage')?.textContent).toBe('스스로 · 준비')
-    expect(branches[2].querySelector('.play-growth-stage')?.textContent).toContain('아직 재지 않음')
+    // §4.1 첫 일주일: 1계단은 「1계단 · 씨앗」으로만 보인다.
+    expect(branches[2].querySelector('.play-growth-stage')?.textContent).toBe('1계단 · 씨앗 · 다음 계단까지 10개')
+    expect(branches[2].getAttribute('aria-label')).not.toContain('아직 재지 않음')
     expect(branches[3].getAttribute('aria-label')).toContain('다음 계단까지 한 번에 맞히기 70%')
+    // 아무 가지도 재지 않은 것은 아니므로 첫날 안내는 없다.
+    expect(host.querySelector('.play-growth-firstday')).toBeNull()
     expect(host.textContent).not.toMatch(/등수|순위/)
   })
   it('shows the four skills with today growth only where the child practised today', async () => {
