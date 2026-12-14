@@ -131,12 +131,21 @@ export function bookTokens(book: Pick<TodayBook, 'pages'>): { counts: Record<str
   return { counts, totalTokens }
 }
 
-/** 배운 낱말을 known 으로 넣은 TextFit 적합도. 복수형 -s 는 원형으로도 본다. */
+/** 낱말과 그 원형 후보 — 복수·3인칭 -s · -es · -ies(tries→try). */
+export function bookWordBases(word: string): string[] {
+  const bases = [word]
+  if (word.endsWith('ies') && word.length > 4) bases.push(`${word.slice(0, -3)}y`)
+  if (word.endsWith('es') && word.length > 3) bases.push(word.slice(0, -2))
+  if (word.endsWith('s') && word.length > 2) bases.push(word.slice(0, -1))
+  return bases
+}
+
+/** 배운 낱말을 known 으로 넣은 TextFit 적합도. 복수·3인칭 어미는 원형으로도 본다. */
 export function bookCoverage(book: Pick<TodayBook, 'pages'>, learned: Iterable<string>, now: Date): number {
   const known = new Set([...learned].map(word => word.toLowerCase()))
   const { counts, totalTokens } = bookTokens(book)
   const familiarity = new Map<string, 'known' | 'unknown'>()
-  for (const word of Object.keys(counts)) if (known.has(word) || (word.endsWith('s') && known.has(word.slice(0, -1)))) familiarity.set(word, 'known')
+  for (const word of Object.keys(counts)) if (bookWordBases(word).some(base => known.has(base))) familiarity.set(word, 'known')
   return analyzeTextFit({ counts, totalTokens, userVLevel: null, familiarity, fsrs: new Map(), dictVLevel: new Map(), now }).coverage
 }
 

@@ -25,7 +25,7 @@ const page = (text: string) => ({ text, words: words(text) })
 export const ISLAND3_READER_DRAFTS: readonly IslandReaderDraft[] = [
   {
     unitId: 'i3-l11-u1', title: 'Pip and the Shop', level: 3,
-    pages: ['Pip is a shy cat.', 'Pip has a little cash.', 'Pip goes to the shop.', 'The shop has a red ship.', 'The shop has fresh fish.', 'Pip wants the ship.', 'Pip makes a wish.', 'Pip gets the ship. Pip is not shy now!'].map(page),
+    pages: ['Pip is a shy cat.', 'Pip has cash.', 'Pip is at the shop.', 'The shop has a red ship.', 'The shop has fresh fish.', 'The ship is big.', 'Pip has a wish.', 'Pip has the ship. Pip is not shy!'].map(page),
     questions: [
       { prompt: 'Where does Pip go?', answer: 'shop', others: ['ship', 'fish'] },
       { prompt: 'What does Pip want?', answer: 'ship', others: ['fish', 'cash'] },
@@ -38,7 +38,7 @@ export const ISLAND3_READER_DRAFTS: readonly IslandReaderDraft[] = [
   },
   {
     unitId: 'i3-l11-u2', title: 'Pip and the Chocolate', level: 3,
-    pages: ['Pip sits on a chair.', 'It is time for lunch.', 'Pip can choose.', 'Pip can have fish.', 'Pip can have chocolate.', 'Pip picks the chocolate.', 'Mom says, "Catch!"', 'Pip can catch it. Yum!'].map(page),
+    pages: ['Pip sits on a chair.', 'It is lunch.', 'Pip can choose.', 'Pip can have fish.', 'Pip can have chocolate.', 'Pip picks the chocolate.', 'Mom: "Catch!"', 'Pip can catch it.'].map(page),
     questions: [
       { prompt: 'Where does Pip sit?', answer: 'chair', others: ['bed', 'bus'] },
       { prompt: 'What does Pip pick?', answer: 'chocolate', others: ['fish', 'milk'] },
@@ -51,11 +51,11 @@ export const ISLAND3_READER_DRAFTS: readonly IslandReaderDraft[] = [
   },
   {
     unitId: 'i3-l11-u3', title: 'Pip and the Grandfather', level: 3,
-    pages: ['Pip has a grandfather.', 'Grandfather has a thing.', 'What is the thing?', 'Pip has to think.', 'Is it a hat? No.', 'Is it a map? Yes!', 'The map shows north and south.', 'Pip and Grandfather go north.'].map(page),
+    pages: ['Pip has a grandfather.', 'Grandfather has a thing.', 'Is it a cup? No.', 'Pip has to think.', 'Is it a hat? No.', 'Is it a map? Yes!', 'The map shows north and south.', 'Pip and Grandfather run north.'].map(page),
     questions: [
       { prompt: 'Who has a thing?', answer: 'grandfather', others: ['cat', 'mom'] },
-      { prompt: 'What is the thing?', answer: 'map', others: ['hat', 'bus'] },
-      { prompt: 'Where do they go?', answer: 'north', others: ['south', 'shop'] },
+      { prompt: 'Is it a cup? No.', answer: 'map', others: ['hat', 'bus'] },
+      { prompt: 'Where do they run?', answer: 'north', others: ['south', 'shop'] },
     ],
     retell: [{ word: 'grandfather', keywords: ['grandfather', 'thing'] }, { word: 'think', keywords: ['think', 'hat'] }, { word: 'map', keywords: ['map', 'north'] }],
     patterns: [{ frame: 'Is it a ___?', slot: ['hat', 'map', 'cup'] }],
@@ -64,20 +64,20 @@ export const ISLAND3_READER_DRAFTS: readonly IslandReaderDraft[] = [
   },
   {
     unitId: 'i3-l11-u4', title: 'Pip and the Bath', level: 3,
-    pages: ['It is morning.', 'Pip is a child cat.', 'Pip likes to sing.', 'Mom says, "Bath time!"', 'Pip runs a long way.', 'Mom is strong.', 'Mom brings Pip to the bath.', 'Pip sings in the bath!'].map(page),
+    pages: ['It is morning.', 'Pip is a child cat.', 'Pip can sing.', 'Mom: "Bath!"', 'Pip runs a long run.', 'Mom is strong.', 'Mom brings Pip to the bath.', 'Pip sings in the bath!'].map(page),
     questions: [
       { prompt: 'When is it?', answer: 'morning', others: ['lunch', 'month'] },
-      { prompt: 'What does Pip like to do?', answer: 'sing', others: ['wash', 'kick'] },
+      { prompt: 'What can Pip do?', answer: 'sing', others: ['wash', 'kick'] },
       { prompt: 'Where does Pip sing?', answer: 'bath', others: ['shop', 'chair'] },
     ],
     retell: [{ word: 'sing', keywords: ['morning', 'sing'] }, { word: 'long', keywords: ['run', 'long'] }, { word: 'bath', keywords: ['bath', 'sing'] }],
     patterns: [{ frame: 'Pip likes to ___.', slot: ['sing', 'run', 'swim'] }],
-    allowed_sentences: ['Pip likes to sing.', 'Pip likes to run.', 'Pip likes to swim.', 'It is morning.', 'Mom is strong.'],
+    allowed_sentences: ['Pip can sing.', 'Pip likes to run.', 'Pip likes to swim.', 'It is morning.', 'Mom is strong.'],
     guardian: { talkKo: '아이가 좋아하는 일을 「I like to ___.」로 말해 보게 해 주세요.', missionKo: '목욕 시간에 짧은 영어 노래를 한 줄 함께 불러 보세요.' },
   },
   {
     unitId: 'i3-l11-u5', title: 'Pip and the Track', level: 3,
-    pages: ['Pip has a ticket.', 'The ticket is for the track.', 'Pip can kick a ball.', 'Pip can pick up a stick.', 'A chicken is on the track!', 'Pip calls, "Come back!"', 'The chicken runs to Pip.', 'Pip and the chicken run on the track.'].map(page),
+    pages: ['Pip has a ticket.', 'The ticket is for the track.', 'Pip can kick a ball.', 'Pip can pick up a pen.', 'A chicken is on the track!', 'Pip calls, "Come!"', 'The chicken runs to Pip.', 'Pip and the chicken run on the track.'].map(page),
     questions: [
       { prompt: 'What does Pip have?', answer: 'ticket', others: ['map', 'cash'] },
       { prompt: 'Who is on the track?', answer: 'chicken', others: ['cat', 'fish'] },
