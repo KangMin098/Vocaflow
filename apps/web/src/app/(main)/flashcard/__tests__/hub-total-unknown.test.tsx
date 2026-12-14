@@ -15,7 +15,8 @@ vi.mock('next/link', async () => {
 import { FlashcardHubClient } from '../FlashcardHubClient'
 import type { SessionQueue } from '@/lib/learner/session-queue'
 
-const words = (n: number) => Array.from({ length: n }, (_, i) => ({ word: `w${i}`, state: 'new' as const, overdue: false }))
+// 첫 카드는 복습 대상 — 「복습이 급한 것부터」가 사실인 큐. 전부 새 단어인 큐는 아래 별도 검사.
+const words = (n: number) => Array.from({ length: n }, (_, i) => ({ word: `w${i}`, state: (i === 0 ? 'risk' : 'new') as 'risk' | 'new', overdue: i === 0 }))
 const q = (o: Partial<SessionQueue> & { n: number }): SessionQueue => ({ words: words(o.n), vocabTotal: o.vocabTotal ?? o.n, vocabTotalKnown: o.vocabTotalKnown, capped: o.capped ?? false })
 const render = (queue: SessionQueue) => renderToStaticMarkup(<FlashcardHubClient queue={queue} streak={3} />)
 
@@ -46,5 +47,19 @@ describe('전체 수 앎 — 그대로', () => {
     const html = render(q({ n: 0, vocabTotal: 0, vocabTotalKnown: false }))
     expect(html).toContain('단어장에 단어를 추가하면 여기에 복습 카드가 채워져요')
     expect(html).toContain('0개')
+  })
+})
+
+describe('세션이 전부 새 단어 — 「복습이 급한 것부터」라고 말하지 않는다', () => {
+  it('capped · known · all new → 「내 단어 225개 중 새 단어부터」', () => {
+    const queue: SessionQueue = {
+      words: Array.from({ length: 50 }, (_, i) => ({ word: `n${i}`, state: 'new' as const, overdue: false })),
+      vocabTotal: 225,
+      vocabTotalKnown: true,
+      capped: true,
+    }
+    const html = render(queue)
+    expect(html).toContain('내 단어 225개 중 새 단어부터 담았어요')
+    expect(html).not.toContain('복습이 급한')
   })
 })

@@ -38,13 +38,18 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
   const totalKnown = queue.vocabTotalKnown !== false
   const href = limit === undefined ? '/flashcard/play' : `/flashcard/play?limit=${limit}`
 
+  // 세션이 전부 새 단어인데 「복습이 급한 것부터」라고 말하면 거짓이다(2026-12-14 12회차 3인 공통 1순위 — 문구와 내용 불일치).
+  const allNew = queue.words.slice(0, sessionSize).every((w) => w.state === 'new')
+  const order = allNew ? '새 단어부터' : '복습이 급한 것부터'
   const note = empty
     ? '단어장에 단어를 추가하면 여기에 복습 카드가 채워져요'
     : !totalKnown
-      ? '복습이 급한 것부터 담았어요'
+      ? `${order} 담았어요`
       : queue.capped
-        ? `내 단어 ${queue.vocabTotal}개 중 복습이 급한 것부터 담았어요`
-        : `내 단어 ${queue.vocabTotal}개를 급한 순서로 담았어요`
+        ? `내 단어 ${queue.vocabTotal}개 중 ${order} 담았어요`
+        : allNew
+          ? `내 단어 ${queue.vocabTotal}개를 새 단어부터 담았어요`
+          : `내 단어 ${queue.vocabTotal}개를 급한 순서로 담았어요`
   const stats: { label: string; value: number | string; unit: string; emphasis?: boolean }[] = [
     // 지표 라벨은 메뉴 이름이 아니라 안내 문구다 — 라벨과 단위는 같은 언어로 간다(2026-12-14 3인 채점).
     { label: '이번 세션', value: sessionSize, unit: '장', emphasis: true },
