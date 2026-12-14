@@ -92,6 +92,8 @@ export interface MemoryHorizon {
   /** days28 의 날짜(KST) 안에서 리뷰한 **서로 다른** 내 단어 수 — 날짜별 수를 더하면 같은 단어가 날마다 다시 세진다 */
   uniqueWords28: number
   reach: Reach
+  /** 최근 담은 단어(뜻 있는 것, 최신순 최대 4) — 첫 화면에 수치가 아닌 단어를 세우는 표본 */
+  recent?: { word: string; meaning: string }[]
 }
 
 const KST_MS = 9 * 3_600_000
@@ -289,7 +291,13 @@ export const fetchMemoryHorizon = cache(async (): Promise<MemoryHorizon | null> 
   // ── 빈도 밴드 ──
   const reach = await fetchReach(lc, vocab)
 
-  return { ladder, rescued, days28, streak, activeDays, uniqueWords28, reach }
+  const recent = vocab
+    .filter((v): v is typeof v & { word: string; meaning: string; created_at: string } => !!v.word && !!v.meaning && !!v.created_at)
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .slice(0, 4)
+    .map((v) => ({ word: v.word, meaning: v.meaning }))
+
+  return { ladder, rescued, days28, streak, activeDays, uniqueWords28, reach, recent }
 })
 
 /**

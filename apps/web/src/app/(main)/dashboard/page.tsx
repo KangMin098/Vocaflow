@@ -175,7 +175,7 @@ export default async function DashboardPage() {
         {growth && (
           <TodayFocus
             memory={growth.memory}
-            words={horizon ? [...(horizon.ladder.champion ? [{ word: horizon.ladder.champion.word, meaning: horizon.ladder.champion.meaning }] : []), ...horizon.rescued.sample].filter((w, i, a) => a.findIndex((x) => x.word === w.word) === i).slice(0, 5) : []}
+            words={horizon ? [...(horizon.ladder.champion ? [{ word: horizon.ladder.champion.word, meaning: horizon.ladder.champion.meaning }] : []), ...horizon.rescued.sample, ...(horizon.recent ?? [])].filter((w, i, a) => a.findIndex((x) => x.word === w.word) === i).slice(0, 5) : []}
           />
         )}
 
