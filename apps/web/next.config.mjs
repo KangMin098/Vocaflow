@@ -317,6 +317,12 @@ const nextConfig = {
         hostname: 'storage.googleapis.com',
         pathname: '/static.storyweaver.org.in/**',
       },
+      // 보관한 표지(a733cd371 이후 시드 표지보다 우선) = 프로젝트 공개 스토리지. 없으면 /library/books 가 통째로 오류 화면.
+      {
+        protocol: 'https',
+        hostname: 'jajenrevcbmrpaliomxv.supabase.co',
+        pathname: '/storage/v1/object/public/**',
+      },
     ],
   },
   // v06.32 — Windows dev server watchpack 가 시스템 파일 (pagefile/hiberfil/swapfile)
