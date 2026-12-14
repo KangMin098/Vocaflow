@@ -44,7 +44,7 @@ export function pickTodayAction(m: TodayMemory): TodayAction {
     return {
       kind: 'review',
       href: '/flashcard',
-      label: `${MEMORY_ATTENTION_LABEL} 단어 ${due.toLocaleString()}개 다시 만나기`,
+      label: `${MEMORY_ATTENTION_LABEL} 단어 ${due.toLocaleString()}개 만나기`,
       why:
         m.risk > 0
           ? `${MEMORY_LABEL.risk.label} 단어 ${m.risk.toLocaleString()}개가 곧 잊힐 수 있어요. 지금 한 번 만나면 다시 오래 버텨요.`
@@ -153,7 +153,7 @@ export function TodayFocus({ memory, words = [] }: { memory: TodayMemory; words?
           {words.map((w) => (
             <li key={w.word} className="flex min-w-0 items-baseline gap-2 rounded-[var(--r-md)] bg-[var(--bg2)] px-3 py-2">
               <span className="font-editorial text-[16px] font-[500] text-[var(--t1)]">{w.word}</span>
-              <span className="max-w-[12ch] truncate break-keep font-body text-[12px] text-[var(--t2)]">{w.meaning}</span>
+              <span className="max-w-[20ch] break-keep lg:max-w-[12ch] lg:truncate font-body text-[12px] text-[var(--t2)]">{w.meaning}</span>
             </li>
           ))}
         </ul>

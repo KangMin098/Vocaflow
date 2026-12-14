@@ -782,7 +782,7 @@ export function FinalCta({ primary }: { primary: { label: string; href: string }
             <PromoLink href={primary.href} slot="hero" index={9} className={BTN.primary}>
               {primary.label}
             </PromoLink>
-            <PromoLink href="/library/books" slot="hero" index={10} className={BTN.secondary}>
+            <PromoLink href="/library/books" slot="hero" index={10} className={BTN.text}>
               서가 둘러보기
             </PromoLink>
           </div>

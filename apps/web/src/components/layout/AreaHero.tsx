@@ -3,7 +3,7 @@
 // 앱 구역 머리(DD-68 · tines-mapping §8 · §13 · §24) — 참조 도서관 머리(「What will you build?」)를 앱 안 크기로:
 // **진한 면 둥근 판** 한 장 안에 왼쪽 눈썹 · 큰 제목 · 부제 · 수치 알약, 오른쪽 타일, 그리고 판 **아랫변에 붙은
 // 폴더 탭**(참조 Featured · All stories 1213). 고른 탭은 화면 바탕색(--bg2 · `Screen background="bg2"`)이라 판 밖 본문과 이어져 보인다.
-// 판 색은 구역의 범주 색(`tint` → `DEEP_OF`)을 따른다 — 같은 자료는 어느 화면에서나 같은 색.
+// 판 색은 모든 구역이 같은 연보라 한 벌이다(2026-12-15 — 화면마다 진한 색이 달라 다른 앱처럼 보였다). 범주 색은 data-area-deep 로만 남긴다.
 // 서버 컴포넌트 — 삽화는 장식(alt="")이고, 제목·수치는 서버 HTML 에 남는다.
 //
 // ⚠️ **390px 에서는 타일을 숨긴다.** 참조는 모바일에서도 큰 그림을 싣지만 우리 서가는 매대다 —
@@ -13,7 +13,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { DEEP_CLASS, type Deep, type Tint } from '@/lib/design/tone'
+import { type Deep, type Tint } from '@/lib/design/tone'
 import { editorialScene } from '@/lib/design/editorial-art'
 
 /** 면 색 — 구역의 범주 색(`lib/design/tone.ts` MATERIAL_TONE · MODULE_TONE)을 넘긴다. */
@@ -75,7 +75,7 @@ export function AreaHero({
 }) {
   const hasTabs = !!tabs && tabs.length > 0
   return (
-    <header data-area-hero className={`${DEEP_CLASS[deep ?? DEEP_OF[tint]]} relative overflow-hidden rounded-[var(--r-2xl)] px-6 pt-8 text-[var(--t1)] md:px-12 md:pt-10 ${hasTabs ? '' : 'pb-8 md:pb-10'}`}>
+    <header data-area-hero data-area-deep={deep ?? DEEP_OF[tint]} style={{ '--on-deep': 'var(--tint-lavender-ink)', '--on-ju': 'var(--tint-lavender-ink)' } as React.CSSProperties} className={`tone-lavender relative overflow-hidden rounded-[var(--r-2xl)] px-6 pt-8 text-[var(--t1)] md:px-12 md:pt-10 ${hasTabs ? '' : 'pb-8 md:pb-10'}`}>
       {trailing && <div className="absolute right-3 top-3 z-10 md:right-4 md:top-4">{trailing}</div>}
       <div className="grid items-center gap-6 md:grid-cols-[1fr_auto] md:gap-10">
         <div className="flex flex-col justify-center py-2">

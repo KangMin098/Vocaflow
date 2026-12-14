@@ -119,7 +119,7 @@ export default async function HubPage() {
               <PromoLink href={primary.href} slot="hero" index={1} className={`${BTN.primary} lg:min-h-[52px] lg:px-7 lg:text-[16px]`}>
                 {primary.label}
               </PromoLink>
-              <Link href="/library/books" className={BTN.secondary}>
+              <Link href="/library/books" className={BTN.text}>
                 서가 둘러보기
               </Link>
             </div>
