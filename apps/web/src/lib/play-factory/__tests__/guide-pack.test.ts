@@ -126,6 +126,8 @@ describe('safety and wording (독립 검토 V1-5 · V2-3)', () => {
     expect(linkHazards({ ...g, moments: { ...g.moments!, link: { ...g.moments!.link!, parentTipKo: '칼로 잘라 주세요' } } })).toContain('hazard_word')
     expect(linkHazards({ ...g, moments: { ...g.moments!, link: { ...g.moments!.link!, replies: ['바늘', 'a', 'b'] } } })).toContain('hazard_word')
     expect(linkHazards({ ...g, materialsKo: 'beads and a lighter' })).toContain('hazard_word')
+    expect(linkHazards({ ...g, materialsKo: '이불 위에서, 불편하지 않게' })).not.toContain('hazard_word')
+    expect(linkHazards({ ...g, materialsKo: '불을 켜요' })).toContain('hazard_word')
     expect(gate({ version: 1, grade: 'C', island: 2, learnKo: 'x', materialsKo: '칼' }).reasons).toContain('hazard.hazard_word')
   })
   it('blocks a missing producer or unknown page count, cord without a neck tip, and stem tricks', () => {

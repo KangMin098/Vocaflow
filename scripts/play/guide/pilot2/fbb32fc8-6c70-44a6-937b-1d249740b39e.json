@@ -1,0 +1,115 @@
+{
+  "bookId": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+  "title": "Hugs in the City",
+  "pageCount": 12,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 6,
+      "word": "cat"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "cat",
+      "long",
+      "short"
+    ],
+    "level": 3,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 3,
+      "learnKo": "고양이 두 마리를 나란히 견주어 어느 쪽이 긴지 알아봐요",
+      "loop": {
+        "kind": "compare_order",
+        "question_en": "Which cat is long?",
+        "options": [
+          "grey cat",
+          "black cat"
+        ],
+        "evidence_page": 6,
+        "check": {
+          "method": "side_by_side",
+          "answer": "grey cat"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p6 「I hugged a long cat.」·「I hugged a short cat.」",
+          "회색 점박이 고양이는 질리 발목까지 늘어짐",
+          "검은 고양이는 품 안에 쏙"
+        ],
+        "reason": "6쪽 왼쪽 면에 긴 고양이와 짧은 고양이를 안은 장면이 나란히 있어 두 고양이를 대어 보기로 확인할 수 있다 — 섬 3 견주기(책 낱말 long·short)."
+      },
+      "page_notes": {
+        "page": 6,
+        "items": [
+          {
+            "label": "grey cat",
+            "x": 37,
+            "y": 33
+          },
+          {
+            "label": "black cat",
+            "x": 15,
+            "y": 63
+          }
+        ],
+        "pairs": [
+          [
+            "grey cat",
+            "black cat"
+          ]
+        ]
+      },
+      "linkKind": "move",
+      "abilities": [
+        "observe",
+        "compare"
+      ],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "회색 고양이랑 검은 고양이 중에 누가 더 길까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 괜찮아요. 짚기에서 나란히 대어 봐요.",
+          "pipKo": "어느 고양이가 길까? 너는 뭐라고 생각해?",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 대어 보자.",
+            "잘 골랐어."
+          ],
+          "en": "Which cat is long?",
+          "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "6쪽 왼쪽 그림 봐. 고양이 머리에서 꼬리 끝까지 손가락으로 따라가 길이를 대어 보자.",
+          "parentTipKo": "두 고양이를 손가락 한 뼘으로 재어 견주면 쉬워요.",
+          "en": "The grey cat is long.",
+          "pipKo": "꼬리 끝까지 따라가 봐!",
+          "replies": [
+            "대어 보니 알겠지?",
+            "꼬리까지 잘 봤네!",
+            "눈이 좋다!"
+          ],
+          "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "바닥에 누워 몸을 길게 쭉, 다시 동그랗게 짧게 웅크려 보자.",
+          "parentTipKo": "넓은 바닥이나 이불 위에서 해요.",
+          "en": "Long cat, short cat!",
+          "pipKo": "길게 쭉 해 봤어? 알려 줘!",
+          "replies": [
+            "우와, 진짜 긴 고양이다!",
+            "한 번 더 해 볼까?",
+            "고양이 같아!"
+          ],
+          "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
+          "answer": {
+            "kind": "did_it"
+          }
+        }
+      }
+    }
+  }
+}

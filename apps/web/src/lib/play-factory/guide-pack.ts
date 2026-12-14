@@ -346,7 +346,8 @@ export function guideTexts(g: PlayGuidePack): string[] {
 }
 
 /** 잇기 안전 — 불·칼·삼킬 수 있는 작은 물건·약품 표시나 낱말이 있으면 막는다. */
-const HAZARD_WORDS = /불|성냥|라이터|촛불|칼|가위|바늘|구슬|단추|동전|건전지|콩|약|세제|표백|락스|가스|fire|flame|lighter|match|candle|knife|scissors|needle|bead|marble|button|coin|battery|medicine|pill|bleach|chemical|gas/i
+// 「이불」「불편」 같은 낱말 속 「불」은 위험이 아니다.
+const HAZARD_WORDS = /(?<!이)불(?!편)|성냥|라이터|촛불|칼|가위|바늘|구슬|단추|동전|건전지|콩|약|세제|표백|락스|가스|fire|flame|lighter|match|candle|knife|scissors|needle|bead|marble|button|coin|battery|medicine|pill|bleach|chemical|gas/i
 export function linkHazards(g: PlayGuidePack): string[] {
   const out: string[] = [...(g.hazards ?? [])]
   const l = g.moments?.link

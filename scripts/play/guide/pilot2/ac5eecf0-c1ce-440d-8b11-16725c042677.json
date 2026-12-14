@@ -1,0 +1,129 @@
+{
+  "bookId": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+  "title": "Gappu Can't Dance",
+  "pageCount": 12,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 2,
+      "word": "hand"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "hand",
+      "dance",
+      "leg"
+    ],
+    "level": 2,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "친구들 손 모양을 견주어 같은 것과 다른 것을 나눠 봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Is Gappu the same?",
+        "options": [
+          "same",
+          "different"
+        ],
+        "evidence_page": 2,
+        "check": {
+          "method": "drag_group",
+          "answer": "open_hand"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p2 「Gappu lifts her right hand.」",
+          "친구 넷은 손가락을 동그랗게 모음",
+          "가운데 갭푸만 손바닥을 쫙 폄"
+        ],
+        "reason": "2쪽 한 그림에 다섯 아이가 손을 들고 있고 갭푸 하나만 손 모양이 달라, 다른 하나를 끌어 따로 모으는 확인이 된다 — 섬 2 모으기."
+      },
+      "page_notes": {
+        "page": 2,
+        "items": [
+          {
+            "label": "purple kid",
+            "x": 15,
+            "y": 48,
+            "group": "circle_hand"
+          },
+          {
+            "label": "pink kid",
+            "x": 81,
+            "y": 46,
+            "group": "circle_hand"
+          },
+          {
+            "label": "green kid",
+            "x": 18,
+            "y": 81,
+            "group": "circle_hand"
+          },
+          {
+            "label": "orange kid",
+            "x": 80,
+            "y": 88,
+            "group": "circle_hand"
+          },
+          {
+            "label": "gappu",
+            "x": 53,
+            "y": 69,
+            "group": "open_hand"
+          }
+        ]
+      },
+      "linkKind": "draw",
+      "abilities": [
+        "observe",
+        "classify"
+      ],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "갭푸 손 모양이 친구들이랑 같을까, 다를까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "갭푸 손, 친구들이랑 같아? 너는 어떻게 생각해?",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 살펴보자.",
+            "잘 골랐어."
+          ],
+          "en": "Is Gappu the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "2쪽 친구들 손을 봐. 손가락을 동그랗게 모은 친구끼리 모으고, 다른 손은 따로 옮겨 보자.",
+          "parentTipKo": "아이 손으로 동그라미 손과 편 손을 직접 따라 해 보면 쉬워요.",
+          "en": "Gappu is different.",
+          "pipKo": "손 모양이 다른 친구를 찾아 줘!",
+          "replies": [
+            "모아 보니 알겠지?",
+            "다른 손을 잘 찾았네!",
+            "눈이 좋다!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "종이에 동그라미 손과 편 손을 그려 보고, 가족 손 모양이 어느 쪽인지 나눠 보자.",
+          "parentTipKo": "손 둘레를 따라 그리기만 해도 충분해요.",
+          "en": "Same hand or different hand?",
+          "pipKo": "그린 손 보여 줘! 어느 쪽이 같아?",
+          "replies": [
+            "우와, 멋진 그림이다!",
+            "하나 더 그려 볼까?",
+            "손 모양 탐정이네!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": {
+            "kind": "did_it"
+          }
+        }
+      }
+    }
+  }
+}

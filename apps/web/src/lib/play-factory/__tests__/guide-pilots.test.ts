@@ -6,17 +6,20 @@ import { guidePublishGate, loopCoherence, type PlayGuidePack } from '../guide-pa
 import { SAFETY_CHECKS, appendGuideReview, confirmPageNotes } from '../guide-review'
 
 /** 시범 6권(scripts/play/guide/pilot)이 「세 순간이 같은 고리를 묻는가」 검사를 통과하는지 — 2판 §2 점검을 회귀로 고정. */
-const dir = join(__dirname, '../../../../../../scripts/play/guide/pilot')
-const pilots = readdirSync(dir).filter((f) => f.endsWith('.json') && !f.includes('summary'))
+const load = (sub: string) => { const dir = join(__dirname, '../../../../../../scripts/play/guide', sub); return readdirSync(dir).filter((f) => f.endsWith('.json') && !f.includes('summary'))
   .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as { title?: string; elements?: { guide?: PlayGuidePack } })
-  .filter((p) => p.elements?.guide?.loop)
+  .filter((p) => p.elements?.guide?.loop) }
+const pilots = load('pilot')
+/** 2차 초안(섬 2 모으기 4 · 섬 3 견주기 2) — 같은 점검·자동 검수 길을 돈다. */
+const drafts = [...pilots, ...load('pilot2')]
 
 describe('pilot guide packs', () => {
   it('finds the six pilots', () => expect(pilots.length).toBe(6))
   it('covers all three island 1~3 loop kinds', () => {
     expect(new Set(pilots.map((p) => p.elements!.guide!.loop!.kind))).toEqual(new Set(['find_count', 'sort_pattern', 'compare_order']))
   })
-  for (const p of pilots) it(`${p.title}: three moments ask the same loop`, () => expect(loopCoherence(p.elements!.guide!)).toEqual([]))
+  it('second batch adds island 2·3 drafts', () => expect(drafts.length).toBe(12))
+  for (const p of drafts) it(`${p.title}: three moments ask the same loop`, () => expect(loopCoherence(p.elements!.guide!)).toEqual([]))
 })
 
 /**
@@ -30,7 +33,7 @@ describe('pilot automatic AI review path', () => {
   const humanOnly = (r: string) =>
     r === 'ready.page_notes.ai_confirmed_only' || /^review\./.test(r) || r === 'tone_safety_checklist' || r === 'similarity' ||
     /^ready\.voice\./.test(r) || /^ready\.variant\.(parentKo|pip)$/.test(r) || /^english_outside_island:/.test(r)
-  for (const p of pilots) it(`${p.title}: only human/voice steps remain`, () => {
+  for (const p of drafts) it(`${p.title}: only human/voice steps remain`, () => {
     let g: PlayGuidePack = { ...p.elements!.guide!, producer: 'curator-1' }
     const c = confirmPageNotes(g, { actor: AI, at: '2026-12-15T00:00:00Z', kind: 'ai_review' })
     if ('error' in c) throw new Error(c.error)

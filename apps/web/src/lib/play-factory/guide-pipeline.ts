@@ -66,10 +66,13 @@ export function guidePipelineStage(book: GuidePipelineBook, bundle: GuidePipelin
   if (!bundle || !e || !guide) return { stage: 3, why: '등급(A/B/C) 미배정 — 이끎 꾸러미 없음' }
   if (!Array.isArray(e.words) || e.words.length < 3) return { stage: 4, why: '새 낱말 3개 이상 필요' }
   if (!e.narration?.length || !e.page_words?.length || e.motto_questions?.length !== 3) return { stage: 5, why: '낭독 소리·쪽별 글·내용 질문 3개 필요' }
-  const rd = guideReadiness(guide, { pageCount: book.pageCount })
+  const rd = guideReadiness(guide, { pageCount: book.pageCount, bookWords: book.bookWords })
   const loopFirst = (m: string) => (m.startsWith('loop') || m.startsWith('page_notes') ? 0 : 1)
-  const draftMissing = rd.missing.filter((m) => !isVoice(m)).sort((a, b) => loopFirst(a) - loopFirst(b))
+  // 주석 확정은 사람 단계 — 초안이 아니라 검수(7)에 둔다. AI 확정만 있으면 그렇다고 밝힌다.
+  const notesHuman = rd.missing.filter((m) => m === 'page_notes.unconfirmed' || m === 'page_notes.ai_confirmed_only')
+  const draftMissing = rd.missing.filter((m) => !isVoice(m) && !notesHuman.includes(m)).sort((a, b) => loopFirst(a) - loopFirst(b))
   if (draftMissing.length) return { stage: 6, why: `초안 부족: ${draftMissing.slice(0, 3).join(', ')}${draftMissing.length > 3 ? ' 외' : ''}` }
+  if (notesHuman.length) return { stage: 7, why: notesHuman.includes('page_notes.ai_confirmed_only') ? '사람 쪽 주석 확정 대기 — AI 확정만 있음' : '사람 쪽 주석 확정 대기' }
   const gate = guidePublishGate({ guide, revision: bundle.revision, pageCount: book.pageCount, bookWords: book.bookWords, rightsOk: true, usageOk: true, wordsOk: true })
   const review = gate.reasons.filter(isReview)
   if (review.length) return { stage: 7, why: `검수 남음: ${review.join(', ')}` }

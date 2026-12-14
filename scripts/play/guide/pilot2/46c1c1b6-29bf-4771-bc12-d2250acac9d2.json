@@ -1,0 +1,135 @@
+{
+  "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+  "title": "Ammachi's Amazing Machines",
+  "pageCount": 14,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 3,
+      "word": "coconut"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "coconut",
+      "brown",
+      "tree"
+    ],
+    "level": 2,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "갈색 코코넛과 초록 코코넛을 색깔로 나눠 같은 것을 알아봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Are the coconuts the same?",
+        "options": [
+          "same",
+          "different"
+        ],
+        "evidence_page": 3,
+        "check": {
+          "method": "drag_group",
+          "answer": "brown"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p3 「The ones that are brown all over」",
+          "나무 위 초록 코코넛 무리",
+          "떨어지는·그물·바구니 코코넛은 갈색"
+        ],
+        "reason": "3쪽 한 그림에 나무에 달린 초록 코코넛과 따서 내린 갈색 코코넛이 함께 있어 색으로 끌어 모으기가 된다 — 섬 2 모으기(색)."
+      },
+      "page_notes": {
+        "page": 3,
+        "items": [
+          {
+            "label": "tree coconuts",
+            "x": 17,
+            "y": 36,
+            "group": "green"
+          },
+          {
+            "label": "falling coconut",
+            "x": 23,
+            "y": 46,
+            "group": "brown"
+          },
+          {
+            "label": "cloth coconut",
+            "x": 53,
+            "y": 72,
+            "group": "brown"
+          },
+          {
+            "label": "net coconut",
+            "x": 88,
+            "y": 57,
+            "group": "brown"
+          },
+          {
+            "label": "basket coconut 1",
+            "x": 82,
+            "y": 82,
+            "group": "brown"
+          },
+          {
+            "label": "basket coconut 2",
+            "x": 93,
+            "y": 82,
+            "group": "brown"
+          }
+        ]
+      },
+      "linkKind": "find",
+      "abilities": [
+        "observe",
+        "classify"
+      ],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "코코넛들이 다 같은 색일까, 다른 색도 있을까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 괜찮아요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "코코넛 색, 다 같을까? 너는 뭐라고 생각해?",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
+          "en": "Are the coconuts the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "3쪽 그림 봐. 갈색 코코넛끼리 바구니 쪽으로 모으고, 나무에 달린 초록 코코넛은 따로 두자.",
+          "parentTipKo": "색 이름을 같이 말하며 하나씩 옮기면 좋아요.",
+          "en": "Brown coconuts are the same.",
+          "pipKo": "갈색 코코넛만 모아 줘!",
+          "replies": [
+            "모아 보니 알겠지?",
+            "갈색을 잘 찾았네!",
+            "눈이 좋다!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "집에서 갈색 물건과 초록 물건을 찾아 색깔끼리 나눠 보자.",
+          "parentTipKo": "양말·컵처럼 손에 잡히는 물건이면 충분해요.",
+          "en": "Where is brown?",
+          "pipKo": "갈색 친구를 찾으면 나한테 알려 줘!",
+          "replies": [
+            "우와, 그런 것도 있구나!",
+            "하나 더 찾아볼까?",
+            "색깔 탐정이네!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": {
+            "kind": "did_it"
+          }
+        }
+      }
+    }
+  }
+}

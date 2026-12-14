@@ -1,0 +1,147 @@
+{
+  "bookId": "e4886200-0a88-4863-9324-b004f98238be",
+  "title": "The Mango Tree",
+  "pageCount": 6,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 1,
+      "word": "bird"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "bird",
+      "mango",
+      "tree"
+    ],
+    "level": 2,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "망고나무 새들을 색깔로 나눠 같은 새끼리 모아 봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Are the birds the same?",
+        "options": [
+          "same",
+          "different"
+        ],
+        "evidence_page": 1,
+        "check": {
+          "method": "drag_group",
+          "answer": "blue"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p1 「Many birds come there.」",
+          "파란 새 3 · 빨간 새 2 · 주황 새 3",
+          "회색 쥐 1(새 아님)"
+        ],
+        "reason": "1쪽 한 나무에 색이 다른 새 여덟 마리가 흩어져 있어 파란 새끼리 끌어 모으는 확인이 된다 — 섬 2 모으기(색)."
+      },
+      "page_notes": {
+        "page": 1,
+        "items": [
+          {
+            "label": "blue bird 1",
+            "x": 2,
+            "y": 42,
+            "group": "blue"
+          },
+          {
+            "label": "blue bird 2",
+            "x": 74,
+            "y": 39,
+            "group": "blue"
+          },
+          {
+            "label": "blue bird 3",
+            "x": 33,
+            "y": 64,
+            "group": "blue"
+          },
+          {
+            "label": "red bird 1",
+            "x": 21,
+            "y": 8,
+            "group": "red"
+          },
+          {
+            "label": "red bird 2",
+            "x": 89,
+            "y": 13,
+            "group": "red"
+          },
+          {
+            "label": "orange bird 1",
+            "x": 68,
+            "y": 8,
+            "group": "orange"
+          },
+          {
+            "label": "orange bird 2",
+            "x": 41,
+            "y": 27,
+            "group": "orange"
+          },
+          {
+            "label": "orange bird 3",
+            "x": 45,
+            "y": 46,
+            "group": "orange"
+          }
+        ]
+      },
+      "linkKind": "find",
+      "abilities": [
+        "observe",
+        "classify"
+      ],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "망고나무에 온 새들이 다 같을까, 다를까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "새들이 다 같아 보여? 너는 어떻게 생각해?",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
+          "en": "Are the birds the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "1쪽 나무를 봐. 파란 새만 골라 한쪽으로 모아 보자. 회색 쥐는 새가 아니야.",
+          "parentTipKo": "왼쪽 끝 나무줄기에 숨은 파란 새도 있어요.",
+          "en": "Blue birds are the same.",
+          "pipKo": "파란 새 친구들을 모아 줘!",
+          "replies": [
+            "모아 보니 알겠지?",
+            "숨은 새도 찾았네!",
+            "눈이 좋다!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "창밖이나 그림책에서 새를 찾아 색이 같은 새끼리 나눠 보자.",
+          "parentTipKo": "사진이나 그림 속 새여도 충분해요.",
+          "en": "Where is a blue bird?",
+          "pipKo": "새를 찾으면 무슨 색인지 알려 줘!",
+          "replies": [
+            "우와, 그런 새도 있구나!",
+            "하나 더 찾아볼까?",
+            "새 탐정이네!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": {
+            "kind": "did_it"
+          }
+        }
+      }
+    }
+  }
+}

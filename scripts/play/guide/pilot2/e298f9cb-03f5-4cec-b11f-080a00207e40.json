@@ -1,0 +1,124 @@
+{
+  "bookId": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+  "title": "Angry Akku",
+  "pageCount": 16,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 11,
+      "word": "crow"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "crow",
+      "crayons",
+      "brick"
+    ],
+    "level": 2,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "그림과 크레용 색을 견주어 같은 색끼리 모아 봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Purple crow. Which is the same?",
+        "options": [
+          "green crayon",
+          "purple crayon",
+          "red brick"
+        ],
+        "evidence_page": 11,
+        "check": {
+          "method": "drag_group",
+          "answer": "purple"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p11 「Akku drew a crow」",
+          "보라 까마귀 그림 옆에 보라 크레용",
+          "초록 크레용·빨간 벽돌 그림도 같은 쪽"
+        ],
+        "reason": "11쪽 한 그림에 보라 까마귀, 보라·초록 크레용, 빨간 벽돌 그림 모서리가 함께 있어 같은 색끼리 끌어 모으기가 된다 — 섬 2 모으기(색)."
+      },
+      "page_notes": {
+        "page": 11,
+        "items": [
+          {
+            "label": "crow",
+            "x": 49,
+            "y": 32,
+            "group": "purple"
+          },
+          {
+            "label": "purple crayon",
+            "x": 54,
+            "y": 75,
+            "group": "purple"
+          },
+          {
+            "label": "green crayon",
+            "x": 14,
+            "y": 58,
+            "group": "green"
+          },
+          {
+            "label": "red brick",
+            "x": 30,
+            "y": 6,
+            "group": "red"
+          }
+        ]
+      },
+      "linkKind": "draw",
+      "abilities": [
+        "observe",
+        "classify"
+      ],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "보라색 까마귀랑 같은 편은 누굴까? 초록 크레용, 보라 크레용, 빨간 벽돌 중에 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 괜찮아요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "까마귀랑 같은 편 찾기! 너는 뭐라고 생각해?",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
+          "en": "Purple crow. Which is the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "11쪽 그림 봐. 까마귀랑 색이 같은 것을 까마귀 옆으로 끌어 모아 보자.",
+          "parentTipKo": "크레용 끝 색과 그림 선 색을 손가락으로 번갈아 짚어 보세요.",
+          "en": "Purple crow, purple crayon. Same!",
+          "pipKo": "까마귀랑 같은 색을 모아 줘!",
+          "replies": [
+            "모아 보니 알겠지?",
+            "같은 색을 잘 찾았네!",
+            "눈이 좋다!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "크레용 하나를 골라 그 색으로 동물을 그리고, 같은 색 크레용 옆에 놓아 보자.",
+          "parentTipKo": "좋아하는 동물 하나면 충분해요.",
+          "en": "Which is the same?",
+          "pipKo": "무슨 색으로 그렸는지 보여 줘!",
+          "replies": [
+            "우와, 멋진 그림이다!",
+            "하나 더 그려 볼까?",
+            "색깔 화가네!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": {
+            "kind": "did_it"
+          }
+        }
+      }
+    }
+  }
+}

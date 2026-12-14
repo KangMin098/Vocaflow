@@ -57,8 +57,10 @@ describe('guidePipelineStage', () => {
     expect(noLoop.why).toContain('loop')
     const g = guide(); g.page_notes = { ...g.page_notes!, confirmed_by: undefined }
     const unconfirmed = guidePipelineStage(book(), bundle(g))
-    expect(unconfirmed.stage).toBe(6)
-    expect(unconfirmed.why).toContain('page_notes.unconfirmed')
+    expect(unconfirmed.stage).toBe(7)
+    expect(unconfirmed.why).toContain('사람 쪽 주석 확정 대기')
+    const ai = guide(); ai.page_notes = { ...ai.page_notes!, confirmed_kind: 'ai_review' }
+    expect(guidePipelineStage(book(), bundle(ai)).why).toContain('AI 확정만')
     expect(guidePipelineStage(book(), bundle(guide({ reviews: [] }))).stage).toBe(7)
     expect(guidePipelineStage(book(), bundle(guide({ voice: {} as PlayGuidePack['voice'] }))).stage).toBe(8)
   })

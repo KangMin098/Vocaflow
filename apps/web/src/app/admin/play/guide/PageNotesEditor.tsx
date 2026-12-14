@@ -125,7 +125,7 @@ export function PageNotesEditor({ notes, savedNotes, evidencePage, imageUrl, met
       </div>
 
       <div role="status" aria-live="polite" className="space-y-2 rounded-lg border border-[var(--bd)] p-2">
-        <p className="font-semibold">{confirmed ? `확정됨 · ${notes!.confirmed_by!.slice(0, 8)} · ${notes!.confirmed_at!.slice(0, 16).replace('T', ' ')}` : '미확정 — 사람이 그림을 보고 확정하기 전에는 확인 활동과 정답이 서지 않습니다'}</p>
+        <p className="font-semibold">{confirmed ? `${notes!.confirmed_kind === 'ai_review' ? 'AI 확정(사람 확정 아님 — 관문은 사람 확정을 기다립니다)' : '확정됨'} · ${notes!.confirmed_by!.slice(0, 8)} · ${notes!.confirmed_at!.slice(0, 16).replace('T', ' ')}` : '미확정 — 사람이 그림을 보고 확정하기 전에는 확인 활동과 정답이 서지 않습니다'}</p>
         {onConfirm
           ? <button type="button" className={button} disabled={disabled || busy || dirty || !savedNotes?.items.length || confirmed} onClick={() => void confirm()}>확정</button>
           : <p className="text-[var(--t2)]">초안을 저장한 뒤 확정할 수 있습니다.</p>}

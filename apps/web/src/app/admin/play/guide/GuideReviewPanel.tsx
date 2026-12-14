@@ -105,7 +105,7 @@ export function GuideReviewPanel({ bundleId, bundleRevision, status, guide, onRe
 
       {(guide.reviews?.length ?? 0) > 0 && (
         <details><summary className="min-h-11 cursor-pointer py-2">검수 기록 {guide.reviews!.length}건</summary>
-          <ul className="space-y-1">{guide.reviews!.map((r, i) => <li key={i}>r{r.revision} · {ROLE_LABEL[r.role]} · {r.decision === 'approved' ? '승인' : '고침 요청'} · {r.actor.slice(0, 8)} · {r.at.slice(0, 16).replace('T', ' ')}{r.similarityOk === false ? ' · 수업안 겹침' : ''}{r.safetyChecklist ? ' · 점검표 통과' : ''}{r.note ? ` — ${r.note}` : ''}{r.changed?.length ? ` (고칠 칸: ${r.changed.join(', ')})` : ''}</li>)}</ul>
+          <ul className="space-y-1">{guide.reviews!.map((r, i) => <li key={i}>r{r.revision} · {ROLE_LABEL[r.role]}{r.reviewer_kind === 'ai_review' ? ` · AI 검수(${r.ai_model ?? '모델 미상'}) — 관문에 세지 않음` : ''} · {r.decision === 'approved' ? '승인' : '고침 요청'} · {r.actor.slice(0, 8)} · {r.at.slice(0, 16).replace('T', ' ')}{r.similarityOk === false ? ' · 수업안 겹침' : ''}{r.safetyChecklist ? ' · 점검표 통과' : ''}{r.note ? ` — ${r.note}` : ''}{r.changed?.length ? ` (고칠 칸: ${r.changed.join(', ')})` : ''}</li>)}</ul>
         </details>
       )}
     </section>
