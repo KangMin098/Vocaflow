@@ -104,6 +104,9 @@ export function VaultIdentity({
             <span className="inline-flex items-center gap-2"><Library size={17} aria-hidden strokeWidth={1.5} />단어장 {NF.format(collections)}권</span>
             <span>누적 {NF.format(accumulatedDays)}일</span>
           </p>
+          <PrimaryButton href={ctaHref} tone="brand" count={ctaCount} className="hidden self-start lg:inline-flex">
+            {ctaLabel}
+          </PrimaryButton>
         </div>
       </div>
 
@@ -144,7 +147,7 @@ export function VaultIdentity({
       </dl>
 
       {/* 이 화면의 1차 행동 — 상태와 무관하게 항상 브랜드 색(위 주석 참조) */}
-      <PrimaryButton href={ctaHref} tone="brand" count={ctaCount} className="mt-5">
+      <PrimaryButton href={ctaHref} tone="brand" count={ctaCount} className="mt-5 lg:hidden">
         {ctaLabel}
       </PrimaryButton>
     </Card>
