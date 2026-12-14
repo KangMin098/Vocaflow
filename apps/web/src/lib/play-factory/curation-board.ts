@@ -16,6 +16,7 @@ import { PLAY_VIDEO_SOURCES, PLAY_VIDEO_SOURCE_IDS, type PlayVideoSourceId } fro
 
 import type { BookVerdict } from './book-curation-labels'
 import { PLAY_BOOK_SOURCES, type BookSourceCounts, type PlayBookSourceId } from './book-sources'
+import type { PlayLoopMeta } from './loop-classify'
 
 export type CurationStage = 'source' | 'screen' | 'approve' | 'make' | 'review' | 'publish' | 'served'
 
@@ -56,6 +57,8 @@ export interface BoardBook {
   sourceName?: string
   /** 판을 만들 수 없게 막는 것(쪽 그림 없음) — 내용 판정과 별개 */
   blocker?: string | null
+  /** 고리 유형 판정(curation_metadata.play_loop — loop-classify.ts). 없으면 판정 전 */
+  loop?: PlayLoopMeta | null
 }
 export interface BoardEdition { id: string; bookId: string; status: string }
 export interface BoardBundle { id: string; bookId: string; status: string }

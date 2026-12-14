@@ -12,6 +12,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import type { PlayBookBundleElements } from './book-bundle'
 import { listWorkbenchBooks } from './book-workbench-server'
 import type { GuidePipelineBook, GuidePipelineBundle } from './guide-pipeline'
+import { parsePlayLoop } from './loop-classify'
 
 type Rows = { data: Record<string, unknown>[] | null; error: { message: string } | null }
 
@@ -19,11 +20,12 @@ export async function loadGuidePipelineInput(client: SupabaseClient = createAdmi
   const books = await listWorkbenchBooks(client)
   const ids = books.map((b) => b.id)
   const [lic, bun] = await Promise.all([
-    ids.length ? (client.from('library_books').select('id,license').in('id', ids) as unknown as Promise<Rows>) : Promise.resolve({ data: [], error: null } as Rows),
+    ids.length ? (client.from('library_books').select('id,license,play_loop:curation_metadata->play_loop').in('id', ids) as unknown as Promise<Rows>) : Promise.resolve({ data: [], error: null } as Rows),
     client.from('play_book_bundles').select('book_id,status,revision,elements').neq('status', 'retired').limit(2000) as unknown as Promise<Rows>,
   ])
   if (lic.error || !lic.data) throw new Error('도서 권리를 읽지 못했습니다.')
   if (bun.error || !bun.data) throw new Error('책 꾸러미를 읽지 못했습니다.')
+  const loop = new Map(lic.data.map((r) => [String(r.id), parsePlayLoop(r.play_loop)]))
   const license = new Map(lic.data.map((r) => [String(r.id), typeof r.license === 'string' ? r.license : null]))
   const bundle = new Map<string, GuidePipelineBundle>()
   for (const r of bun.data) {
@@ -33,7 +35,7 @@ export async function loadGuidePipelineInput(client: SupabaseClient = createAdmi
     bundle.set(k, { status: String(r.status ?? ''), revision: rev, elements: (r.elements && typeof r.elements === 'object' ? r.elements : {}) as Partial<PlayBookBundleElements> })
   }
   return books.map((b) => ({
-    book: { id: b.id, title: b.title, status: b.status, license: license.get(b.id) ?? null, ageBand: b.ageBand, vLevel: b.vLevel, verdict: b.review.verdict, blocker: b.review.blocker, pageCount: b.pageCount, edition: b.edition },
+    book: { id: b.id, title: b.title, status: b.status, license: license.get(b.id) ?? null, ageBand: b.ageBand, vLevel: b.vLevel, verdict: b.review.verdict, blocker: b.review.blocker, pageCount: b.pageCount, edition: b.edition, loop: loop.get(b.id) ?? null },
     bundle: bundle.get(b.id) ?? null,
   }))
 }

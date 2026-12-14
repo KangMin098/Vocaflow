@@ -17,6 +17,7 @@ import { listVideoSourceCandidates } from '@/lib/play-video-sources/server'
 import { loadBookSourceCounts } from './book-sources-server'
 import { listWorkbenchBooks } from './book-workbench-server'
 import type { CurationBoardInput } from './curation-board'
+import { parsePlayLoop } from './loop-classify'
 
 type Rows = { data: Record<string, unknown>[] | null; error: { message: string } | null }
 
@@ -36,11 +37,15 @@ export async function loadCurationBoardInput(client: SupabaseClient = createAdmi
     loadPlayInventory(client).then(v => ({ ok: true as const, v }), () => ({ ok: false as const })),
     loadBookSourceCounts(client).then(v => ({ ok: true as const, v }), () => ({ ok: false as const })),
   ])
+  // 고리 유형(C6) — 못 읽으면 열만 비운다(보드를 막지 않는다).
+  const ids = books.map(b => b.id)
+  const loopRes = ids.length ? await (client.from('library_books').select('id,play_loop:curation_metadata->play_loop').in('id', ids) as unknown as Promise<Rows>) : { data: [], error: null }
+  const loops = new Map((loopRes.error ? [] : loopRes.data ?? []).map(r => [str(r.id), parsePlayLoop(r.play_loop)]))
   const input: CurationBoardInput = {
     inventory: inventory.ok ? inventory.v : null,
     videoCandidates: candidates.map(c => ({ id: c.id, sourceId: c.sourceId, externalId: c.externalId, title: c.title, status: c.status, approvalCurrent: approvalIsCurrent(c) })),
     lessons: lessons.map(l => ({ id: l.id, candidateId: l.candidateId, title: l.titleKo, status: l.status })),
-    books: books.map(b => ({ id: b.id, title: b.title, status: b.status, vLevel: b.vLevel, ageBand: b.ageBand, verdict: b.review.verdict, why: b.review.reasons[0], sourceName: b.sourceName, blocker: b.review.blocker })),
+    books: books.map(b => ({ id: b.id, title: b.title, status: b.status, vLevel: b.vLevel, ageBand: b.ageBand, verdict: b.review.verdict, why: b.review.reasons[0], sourceName: b.sourceName, blocker: b.review.blocker, loop: loops.get(b.id) ?? null })),
     bookSources: bookSources.ok ? bookSources.v : null,
     editions: rows('Play 판', editions).map(e => ({ id: str(e.id), bookId: str(e.book_id), status: str(e.status) })),
     bundles: rows('책 꾸러미', bundles).map(b => ({ id: str(b.id), bookId: str(b.book_id), status: str(b.status) })),

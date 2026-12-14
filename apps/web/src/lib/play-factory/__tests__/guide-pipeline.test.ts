@@ -8,12 +8,14 @@ const book = (o: Partial<GuidePipelineBook> = {}): GuidePipelineBook => ({ id: '
 
 const moment = (k: 'open' | 'point' | 'link') => ({
   parentKo: '같이 볼까?', parentTipKo: '천천히', en: 'I see a cat.', pipKo: '핍이 물어요', laterLineKo: '나중에 한 줄',
-  answer: k === 'link' ? ({ kind: 'did_it' } as const) : ({ kind: 'pick', pictures: [1, 2] } as const), replies: ['a', 'b', 'c'],
+  ...(k === 'link' ? { answer: { kind: 'did_it' } as const } : {}), replies: ['a', 'b', 'c'],
 })
 const voice = { open: 'o.mp3', point: 'p.mp3', link: 'l.mp3', pipOpen: 'po.mp3', pipPoint: 'pp.mp3', pipLink: 'pl.mp3' }
 const guide = (o: Partial<PlayGuidePack> = {}): PlayGuidePack => ({
   version: 1, grade: 'B', island: 2, learnKo: '고양이를 안다', producer: 'u1',
   question: { promptKo: '어디?', pictures: [1, 2], answer: 1, evidencePages: [3] } as PlayGuidePack['question'],
+  loop: { kind: 'find_count', question_en: 'How many cats?', options: [2, 3, 4], evidence_page: 3, check: { method: 'tap_count', answer: 3 }, estimate_scored: false },
+  page_notes: { page: 3, items: [{ label: 'cat', x: 0.1, y: 0.2 }, { label: 'cat', x: 0.4, y: 0.2 }, { label: 'cat', x: 0.7, y: 0.2 }], count: 3, confirmed_by: 'u1', confirmed_at: '2026-12-15T00:00:00Z' },
   linkKind: 'find', moments: { open: moment('open'), point: moment('point'), link: moment('link') } as PlayGuidePack['moments'], voice: voice as PlayGuidePack['voice'],
   reviews: [
     { role: 'english', actor: 'u2', revision: 1, decision: 'approved', similarityOk: true },
@@ -51,6 +53,13 @@ describe('guidePipelineStage', () => {
   })
   it('초안 → 6, 검수 → 7, 소리 → 8', () => {
     expect(guidePipelineStage(book(), bundle(guide({ learnKo: '' }))).stage).toBe(6)
+    const noLoop = guidePipelineStage(book(), bundle(guide({ loop: undefined })))
+    expect(noLoop.stage).toBe(6)
+    expect(noLoop.why).toContain('loop')
+    const g = guide(); g.page_notes = { ...g.page_notes!, confirmed_by: undefined }
+    const unconfirmed = guidePipelineStage(book(), bundle(g))
+    expect(unconfirmed.stage).toBe(6)
+    expect(unconfirmed.why).toContain('page_notes.unconfirmed')
     expect(guidePipelineStage(book(), bundle(guide({ reviews: [] }))).stage).toBe(7)
     expect(guidePipelineStage(book(), bundle(guide({ voice: {} as PlayGuidePack['voice'] }))).stage).toBe(8)
   })
@@ -91,5 +100,19 @@ describe('buildGuidePipelineBoard · buildFeedbackBoard', () => {
     expect(fb.byBook.every(s => s.status === 'unmeasured')).toBe(true)
     expect(fb.byLevel.map(s => s.key)).toEqual(['2'])
     expect(fb.byType.map(s => s.key)).toEqual(['find'])
+    expect(fb.byLoop.map(s => s.key)).toEqual(['find_count'])
+  })
+  it('고리 유형별 재고 — 꾸러미 고리(제공·진행)와 책 판정(후보)', () => {
+    const board = buildGuidePipelineBoard([
+      { book: book({ id: 'a' }), bundle: bundle() },
+      { book: book({ id: 'b', status: 'ready' }), bundle: bundle() },
+      { book: book({ id: 'c', loop: { kind: 'sort_pattern', lowest_island: 2, signals: [], status: 'draft' } }), bundle: null },
+      { book: book({ id: 'd', license: null, loop: { kind: 'compare_order', lowest_island: 3, signals: [], status: 'draft' } }), bundle: null },
+    ])
+    const by = Object.fromEntries(board.loopStock.map(l => [l.kind, l]))
+    expect(board.loopStock.map(l => [l.kind, l.island])).toEqual([['find_count', 1], ['sort_pattern', 2], ['compare_order', 3]])
+    expect(by.find_count).toMatchObject({ served: 1, inPipe: 1, candidates: 0, target: 51, shortage: 49 })
+    expect(by.sort_pattern).toMatchObject({ candidates: 1, shortage: 50 })
+    expect(by.compare_order).toMatchObject({ candidates: 0, shortage: 51 }) // 권리 막힘은 세지 않는다
   })
 })

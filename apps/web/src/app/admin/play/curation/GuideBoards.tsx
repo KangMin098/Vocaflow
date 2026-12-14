@@ -6,6 +6,7 @@
 import { GUIDE_DEFAULTS } from '@/lib/play-factory/guide-pack'
 import { FEEDBACK_METRICS, FEEDBACK_STATUS_KO, GUIDE_STAGES, buildFeedbackBoard, buildGuidePipelineBoard, type FeedbackSlot } from '@/lib/play-factory/guide-pipeline'
 import { loadGuidePipelineInput } from '@/lib/play-factory/guide-pipeline-server'
+import { LOOP_KIND_KO } from '@/lib/play-factory/loop-classify'
 
 export async function GuideBoards() {
   let items: Awaited<ReturnType<typeof loadGuidePipelineInput>>
@@ -40,6 +41,21 @@ export async function GuideBoards() {
         </table>
       </div>
 
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-sm" data-loop-stock>
+          <caption className="py-2 text-left font-semibold">고리 유형별 재고 — 섬 1~3 첫 유형(목표는 그 섬의 A+B)</caption>
+          <thead><tr className="border-b border-[var(--bd)]"><th scope="col" className="py-2 pr-3">유형</th><th scope="col" className="py-2 pr-3">섬</th><th scope="col" className="py-2 pr-3">제공 중</th><th scope="col" className="py-2 pr-3">진행 중</th><th scope="col" className="py-2 pr-3">판정 후보</th><th scope="col" className="py-2">모자람</th></tr></thead>
+          <tbody>{board.loopStock.map(l => <tr key={l.kind} data-loop-shortage={l.shortage} className="border-b border-[var(--bd)]">
+            <th scope="row" className="py-2 pr-3">{LOOP_KIND_KO[l.kind]}</th>
+            <td className="py-2 pr-3">섬 {l.island}</td>
+            <td className="py-2 pr-3 tabular-nums">{l.served}</td>
+            <td className="py-2 pr-3 tabular-nums">{l.inPipe}</td>
+            <td className="py-2 pr-3 tabular-nums">{l.candidates}</td>
+            <td className="py-2 tabular-nums">{l.shortage > 0 ? <strong>부족 {l.shortage}</strong> : '충분'} <span className="text-xs text-[var(--t2)]">/ 목표 {l.target}</span></td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+
       {board.rows.length === 0 ? <p className="text-sm text-[var(--t2)]">은행 그림책이 없습니다.</p> : <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead><tr className="border-b border-[var(--bd)]"><th scope="col" className="py-2 pr-3">책</th><th scope="col" className="py-2 pr-3">등급</th><th scope="col" className="py-2 pr-3">섬</th><th scope="col" className="py-2 pr-3">단계</th><th scope="col" className="py-2">멈춘 이유</th></tr></thead>
@@ -56,8 +72,9 @@ export async function GuideBoards() {
 
     <section aria-labelledby="guide-feedback" className="space-y-3">
       <h2 id="guide-feedback" className="text-lg font-semibold">되먹임 판</h2>
-      <p className="text-sm text-[var(--t2)]">Play 가 책마다 보낼 집계 수의 자리입니다: {FEEDBACK_METRICS.map(m => m.label).join(' · ')}. 아이 이름과 묶지 않은 집계만 받고, 아이 {GUIDE_DEFAULTS.feedbackMinChildren}명 미만이면 판단하지 않습니다. 지금은 보내는 값이 없어 모두 「{FEEDBACK_STATUS_KO.unmeasured}」입니다.</p>
+      <p className="text-sm text-[var(--t2)]">Play 가 책마다 보낼 집계 수의 자리입니다: {FEEDBACK_METRICS.map(m => m.label).join(' · ')}. 아이 이름과 묶지 않은 집계만 받고, 아이 {GUIDE_DEFAULTS.feedbackMinChildren}명 미만이면 판단하지 않습니다. 「답을 바꾼 비율」은 까닭 이상 유형에만 씁니다. 지금은 보내는 값이 없어 모두 「{FEEDBACK_STATUS_KO.unmeasured}」입니다.</p>
       <SlotList title="레벨별" slots={feedback.byLevel} />
+      <SlotList title="고리 유형별" slots={feedback.byLoop.map(sl => ({ ...sl, label: LOOP_KIND_KO[sl.key as keyof typeof LOOP_KIND_KO] ?? sl.label }))} />
       <SlotList title="유형별(잇기)" slots={feedback.byType} />
       <SlotList title="책별" slots={feedback.byBook} />
     </section>

@@ -3,7 +3,8 @@
 // 책 한 권이 단계 1~10 중 어디에 멈춰 있는지 조회 때 계산한다(저장 없음). 단계는 「아직 못 넘은 첫 관문」이다.
 
 import type { PlayBookBundleElements } from './book-bundle'
-import { GUIDE_DEFAULTS, feedbackStatus, guidePublishGate, guideReadiness, type FeedbackStatus, type GuideFeedbackAggregate, type GuideGrade } from './guide-pack'
+import { GUIDE_DEFAULTS, LOOP_RULES, feedbackStatus, guidePublishGate, guideReadiness, type FeedbackStatus, type GuideFeedbackAggregate, type GuideGrade, type LoopKind } from './guide-pack'
+import type { PlayLoopMeta } from './loop-classify'
 
 export const GUIDE_STAGES = [
   { n: 1, label: '후보' },
@@ -30,6 +31,8 @@ export interface GuidePipelineBook {
   blocker: string | null
   pageCount: number
   edition: string | null // 가장 앞선 Play 판 상태
+  /** 책의 고리 유형 판정(curation_metadata.play_loop) — 재고 판의 「후보」 수 */
+  loop?: PlayLoopMeta | null
 }
 export interface GuidePipelineBundle {
   status: string
@@ -62,7 +65,8 @@ export function guidePipelineStage(book: GuidePipelineBook, bundle: GuidePipelin
   if (!Array.isArray(e.words) || e.words.length < 3) return { stage: 4, why: '새 낱말 3개 이상 필요' }
   if (!e.narration?.length || !e.page_words?.length || e.motto_questions?.length !== 3) return { stage: 5, why: '낭독 소리·쪽별 글·내용 질문 3개 필요' }
   const rd = guideReadiness(guide, { pageCount: book.pageCount })
-  const draftMissing = rd.missing.filter((m) => !isVoice(m))
+  const loopFirst = (m: string) => (m.startsWith('loop') || m.startsWith('page_notes') ? 0 : 1)
+  const draftMissing = rd.missing.filter((m) => !isVoice(m)).sort((a, b) => loopFirst(a) - loopFirst(b))
   if (draftMissing.length) return { stage: 6, why: `초안 부족: ${draftMissing.slice(0, 3).join(', ')}${draftMissing.length > 3 ? ' 외' : ''}` }
   const gate = guidePublishGate({ guide, revision: bundle.revision, pageCount: book.pageCount, rightsOk: true, usageOk: true, wordsOk: true })
   const review = gate.reasons.filter(isReview)
@@ -80,9 +84,12 @@ export function guideLevel(bundle: GuidePipelineBundle | null): number | null {
   return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 6 ? v : null
 }
 
-export interface GuidePipelineRow { id: string; title: string; grade: GuideGrade | null; level: number | null; linkKind: string | null; stage: GuideStage; why: string }
+export interface GuidePipelineRow { id: string; title: string; grade: GuideGrade | null; level: number | null; linkKind: string | null; loopKind: LoopKind | null; stage: GuideStage; why: string }
 export interface LevelStock { level: number; A: { served: number; inPipe: number; target: number }; B: { served: number; inPipe: number; target: number } }
-export interface GuidePipelineBoard { rows: GuidePipelineRow[]; counts: Record<GuideStage, number>; stock: LevelStock[] }
+/** 고리 유형별 재고(C6) — 섬 1 찾기·세기, 섬 2 모으기·잇기, 섬 3 견주기·차례. 목표는 그 섬의 A+B 목표. */
+export const STOCK_LOOP_KINDS = ['find_count', 'sort_pattern', 'compare_order'] as const satisfies readonly LoopKind[]
+export interface LoopStock { kind: LoopKind; island: number; candidates: number; inPipe: number; served: number; target: number; shortage: number }
+export interface GuidePipelineBoard { rows: GuidePipelineRow[]; counts: Record<GuideStage, number>; stock: LevelStock[]; loopStock: LoopStock[] }
 
 export function buildGuidePipelineBoard(items: readonly { book: GuidePipelineBook; bundle: GuidePipelineBundle | null }[]): GuidePipelineBoard {
   const counts = Object.fromEntries(GUIDE_STAGES.map((s) => [s.n, 0])) as Record<GuideStage, number>
@@ -91,27 +98,39 @@ export function buildGuidePipelineBoard(items: readonly { book: GuidePipelineBoo
     A: { served: 0, inPipe: 0, target: GUIDE_DEFAULTS.levelTargets.A },
     B: { served: 0, inPipe: 0, target: GUIDE_DEFAULTS.levelTargets.B },
   }))
+  const loopStock: LoopStock[] = STOCK_LOOP_KINDS.map((kind) => ({ kind, island: LOOP_RULES[kind].lowestIsland, candidates: 0, inPipe: 0, served: 0, target: GUIDE_DEFAULTS.levelTargets.A + GUIDE_DEFAULTS.levelTargets.B, shortage: 0 }))
   const rows = items.map(({ book, bundle }) => {
     const r = guidePipelineStage(book, bundle)
     const g = bundle?.elements.guide
     const level = guideLevel(bundle)
     counts[r.stage]++
+    // 꾸러미 고리가 있으면 그것을, 없으면 책 판정(초안·확정)을 후보로 센다. 제외·권리 막힘(1·2단계)은 세지 않는다.
+    const packKind = g?.loop?.kind
+    const ls = loopStock.find((x) => x.kind === (packKind ?? book.loop?.kind))
+    if (ls && r.stage >= 3) {
+      if (packKind && r.stage === 10) ls.served++
+      else if (packKind) ls.inPipe++
+      else ls.candidates++
+    }
     if (g && level && (g.grade === 'A' || g.grade === 'B')) {
       const slot = stock[level - 1][g.grade]
       if (r.stage === 10) slot.served++
       else slot.inPipe++
     }
-    return { id: book.id, title: book.title, grade: g?.grade ?? null, level, linkKind: g?.linkKind ?? null, stage: r.stage, why: r.why }
+    return { id: book.id, title: book.title, grade: g?.grade ?? null, level, linkKind: g?.linkKind ?? null, loopKind: g?.loop?.kind ?? null, stage: r.stage, why: r.why }
   })
   rows.sort((a, b) => a.stage - b.stage || a.title.localeCompare(b.title))
-  return { rows, counts, stock }
+  for (const ls of loopStock) ls.shortage = Math.max(0, ls.target - ls.served - ls.inPipe - ls.candidates)
+  return { rows, counts, stock, loopStock }
 }
 
 /** 되먹임 판(§8) — 책별·유형별·레벨별 칸. 집계가 없으면 「아직 재지 않음」. */
 export const FEEDBACK_METRICS = [
   { key: 'leadShare', label: '이끈 이 비율' },
   { key: 'openChoiceShare', label: '열기 답 분포' },
-  { key: 'pointChangedShare', label: '짚기에서 바꾼 비율' },
+  { key: 'estimateDiffShare', label: '어림과 확인이 달랐던 비율' },
+  { key: 'checkFirstTryShare', label: '확인을 한 번에 맞힌 비율' },
+  { key: 'pointChangedShare', label: '답을 바꾼 비율(까닭 이상 유형만)' },
   { key: 'linkDidItShare', label: '잇기 「해 봤어요」' },
   { key: 'parentReplyShare', label: '돌려준 말' },
   { key: 'finishedShare', label: '끝까지 본 비율' },
@@ -119,16 +138,18 @@ export const FEEDBACK_METRICS = [
 export const FEEDBACK_STATUS_KO: Record<FeedbackStatus, string> = { unmeasured: '아직 재지 않음', too_few: `아이 ${GUIDE_DEFAULTS.feedbackMinChildren}명 미만 — 판단 안 함`, ok: '판단 가능', skewed: '열기 보기 쏠림' }
 
 export interface FeedbackSlot { key: string; label: string; status: FeedbackStatus }
-export interface FeedbackBoard { byBook: FeedbackSlot[]; byType: FeedbackSlot[]; byLevel: FeedbackSlot[] }
+export interface FeedbackBoard { byBook: FeedbackSlot[]; byType: FeedbackSlot[]; byLoop: FeedbackSlot[]; byLevel: FeedbackSlot[] }
 
 /** 지금은 Play 가 보내는 집계가 없다 — aggregates 가 비면 모든 칸이 unmeasured. 유형·레벨 칸은 아직 합산 규칙을 정하지 않아 집계가 생길 때 채운다. */
 export function buildFeedbackBoard(rows: readonly GuidePipelineRow[], aggregates: ReadonlyMap<string, GuideFeedbackAggregate> = new Map()): FeedbackBoard {
   const byBook = rows.filter((r) => r.grade).map((r) => ({ key: r.id, label: r.title, status: feedbackStatus(aggregates.get(r.id)) }))
   const types = [...new Set(rows.map((r) => r.linkKind).filter((k): k is string => !!k))].sort()
+  const loops = [...new Set(rows.map((r) => r.loopKind).filter((k): k is LoopKind => !!k))].sort()
   const levels = [...new Set(rows.map((r) => r.level).filter((l): l is number => l !== null))].sort((a, b) => a - b)
   return {
     byBook,
     byType: types.map((t) => ({ key: t, label: t, status: feedbackStatus(undefined) })),
+    byLoop: loops.map((k) => ({ key: k, label: k, status: feedbackStatus(undefined) })),
     byLevel: levels.map((l) => ({ key: String(l), label: `섬 ${l}`, status: feedbackStatus(undefined) })),
   }
 }

@@ -11,6 +11,8 @@ import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { CURATION_STAGES, buildCurationBoard, hubHref, type CurationStage, type CurationTab } from '@/lib/play-factory/curation-board'
 import { loadCurationBoardInput } from '@/lib/play-factory/curation-board-server'
+import { LOOP_KINDS } from '@/lib/play-factory/guide-pack'
+import { LOOP_KIND_KO, matchesLoopFilter, type LoopFilter } from '@/lib/play-factory/loop-classify'
 
 import { PlayBookBundleEditor } from '../PlayBookBundleEditor'
 import { PlayBookSources } from '../PlayBookSources'
@@ -36,7 +38,7 @@ const tabClass = (on: boolean) => `inline-flex min-h-11 items-center rounded-lg 
 const linkClass = 'inline-flex min-h-11 items-center rounded-lg border border-[var(--bd)] px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 const isStage = (v: string | undefined): v is CurationStage => CURATION_STAGES.some(s => s.id === v)
 
-type Search = { tab?: string; stage?: string; book?: string; bundle?: string; kind?: string; bank?: string }
+type Search = { tab?: string; stage?: string; book?: string; bundle?: string; kind?: string; bank?: string; loop?: string; island?: string }
 
 export default async function PlayCurationPage({ searchParams = {} }: { searchParams?: Search }) {
   await requireAdmin('/admin/play/curation')
@@ -52,7 +54,7 @@ export default async function PlayCurationPage({ searchParams = {} }: { searchPa
     <nav aria-label="큐레이션 작업 탭" className="flex flex-wrap gap-2">
       {TABS.map(t => <Link key={t.id} className={tabClass(t.id === tab)} aria-current={t.id === tab ? 'page' : undefined} href={hubHref(t.id)}>{t.label}</Link>)}
     </nav>
-    {tab === 'board' ? <Board stage={isStage(searchParams.stage) ? searchParams.stage : null} /> : null}
+    {tab === 'board' ? <Board stage={isStage(searchParams.stage) ? searchParams.stage : null} loopFilter={parseLoopFilter(searchParams)} /> : null}
     {tab === 'video' ? <PlayVideoSourceCuration /> : null}
     {tab === 'books' ? <div className="space-y-6"><PlayBookSources /><PlayBookWorkbench initialBookId={book} /><PlayBookBundleEditor initialBookId={bundle} /><PlayBookShelf /></div> : null}
     {tab === 'teacher' ? <PlayTeacherResources kind={searchParams.kind} bank={searchParams.bank} /> : null}
@@ -60,7 +62,13 @@ export default async function PlayCurationPage({ searchParams = {} }: { searchPa
   </main>
 }
 
-async function Board({ stage }: { stage: CurationStage | null }) {
+const LOOP_FILTER_VALUES = new Set<string>([...LOOP_KINDS, 'none', 'draft', 'confirmed'])
+function parseLoopFilter(sp: Search): LoopFilter {
+  const island = Number(sp.island)
+  return { loop: sp.loop && LOOP_FILTER_VALUES.has(sp.loop) ? sp.loop : null, island: Number.isInteger(island) && island >= 1 && island <= 6 ? island : null }
+}
+
+async function Board({ stage, loopFilter }: { stage: CurationStage | null; loopFilter: LoopFilter }) {
   let loaded: Awaited<ReturnType<typeof loadCurationBoardInput>>
   try {
     loaded = await loadCurationBoardInput()
@@ -69,6 +77,7 @@ async function Board({ stage }: { stage: CurationStage | null }) {
   }
   const board = buildCurationBoard(loaded.input)
   const tasks = stage ? board.tasks.filter(t => t.stage === stage) : board.tasks
+  const books = board.books.filter(b => matchesLoopFilter(b.loop, loopFilter))
   const stageLabel = (id: CurationStage) => CURATION_STAGES.find(s => s.id === id)!.label
 
   return <div className="space-y-6" data-curation-board>
@@ -98,18 +107,39 @@ async function Board({ stage }: { stage: CurationStage | null }) {
     </section>
 
     <section aria-labelledby="curation-books" className="space-y-2">
-      <h2 id="curation-books" className="text-lg font-semibold">은행 그림책 <span className="tabular-nums">{board.books.length}</span>{board.excludedBooks ? <span className="text-sm font-normal text-[var(--t2)]"> · Play 제외 {board.excludedBooks}권(할 일에서 뺌)</span> : null}</h2>
+      <h2 id="curation-books" className="text-lg font-semibold">은행 그림책 <span className="tabular-nums">{books.length}</span>{books.length !== board.books.length ? <span className="text-sm font-normal text-[var(--t2)]"> / 전체 {board.books.length}</span> : null}{board.excludedBooks ? <span className="text-sm font-normal text-[var(--t2)]"> · Play 제외 {board.excludedBooks}권(할 일에서 뺌)</span> : null}</h2>
       <p className="text-sm text-[var(--t2)]">원문 수준이 V2 이상이면 V0 아이에게는 원문 그대로가 아니라 Play 판(그림 산책)부터 만듭니다. 꾸러미가 승인되고 책이 발행되면 제공 중입니다.</p>
+      <form method="get" action="/admin/play/curation" aria-label="고리 유형 필터" className="flex flex-wrap items-end gap-3 text-sm">
+        <input type="hidden" name="tab" value="board" />
+        {stage ? <input type="hidden" name="stage" value={stage} /> : null}
+        <label className="flex flex-col gap-1">고리 유형
+          <select name="loop" defaultValue={loopFilter.loop ?? ''} className="min-h-11 rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">
+            <option value="">전체</option>
+            <option value="draft">초안만</option>
+            <option value="confirmed">확정만</option>
+            <option value="none">판정 없음</option>
+            {LOOP_KINDS.map(k => <option key={k} value={k}>{LOOP_KIND_KO[k]}</option>)}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1">가장 낮은 섬
+          <select name="island" defaultValue={loopFilter.island ? String(loopFilter.island) : ''} className="min-h-11 rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">
+            <option value="">전체</option>
+            {[1, 2, 3, 4, 5, 6].map(n => <option key={n} value={n}>섬 {n}</option>)}
+          </select>
+        </label>
+        <button type="submit" className={linkClass}>거르기</button>
+      </form>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[840px] text-left text-sm">
-          <thead><tr className="border-b border-[var(--bd)]"><th scope="col" className="py-2 pr-3">책</th><th scope="col" className="py-2 pr-3">원천</th><th scope="col" className="py-2 pr-3">도서</th><th scope="col" className="py-2 pr-3">원문</th><th scope="col" className="py-2 pr-3">Play 판</th><th scope="col" className="py-2 pr-3">꾸러미</th><th scope="col" className="py-2">다음</th></tr></thead>
-          <tbody>{board.books.map(b => <tr key={b.id} data-book-stage={b.stage} className="border-b border-[var(--bd)] align-top">
+        <table className="w-full min-w-[960px] text-left text-sm">
+          <thead><tr className="border-b border-[var(--bd)]"><th scope="col" className="py-2 pr-3">책</th><th scope="col" className="py-2 pr-3">원천</th><th scope="col" className="py-2 pr-3">도서</th><th scope="col" className="py-2 pr-3">원문</th><th scope="col" className="py-2 pr-3">Play 판</th><th scope="col" className="py-2 pr-3">꾸러미</th><th scope="col" className="py-2 pr-3">고리 유형</th><th scope="col" className="py-2">다음</th></tr></thead>
+          <tbody>{books.map(b => <tr key={b.id} data-book-stage={b.stage} data-loop-kind={b.loop?.kind ?? 'none'} className="border-b border-[var(--bd)] align-top">
             <th scope="row" className="py-2 pr-3 font-medium" lang="en">{b.title}</th>
             <td className="py-2 pr-3" lang="en">{b.sourceName ?? 'StoryWeaver'}</td>
             <td className="py-2 pr-3">{b.status === 'published' ? '발행' : '대기'}</td>
             <td className="py-2 pr-3">V{b.vLevel ?? '?'}</td>
             <td className="py-2 pr-3">{STATUS_KO[b.edition ?? ''] ?? '없음'}</td>
             <td className="py-2 pr-3">{STATUS_KO[b.bundle ?? ''] ?? '없음'}</td>
+            <td className="py-2 pr-3">{b.loop?.kind ? <>{LOOP_KIND_KO[b.loop.kind]} · 섬 {b.loop.lowest_island ?? '?'}~ <span className="text-xs text-[var(--t2)]">({b.loop.status === 'confirmed' ? '확정' : '초안'})</span></> : <span className="text-[var(--t2)]">판정 전</span>}</td>
             <td className="py-2"><Link className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" href={b.href}>{b.next}</Link></td>
           </tr>)}</tbody>
         </table>
