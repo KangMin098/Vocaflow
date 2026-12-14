@@ -1,0 +1,871 @@
+{
+  "mode": "commit",
+  "stats": {
+    "lists": 94,
+    "failed": 0,
+    "books": 292,
+    "with_usage": 276,
+    "catalog_hit": 289,
+    "catalog_written": 289,
+    "bank_hit": 20,
+    "bank_written": 20,
+    "network": 0
+  },
+  "kinds": {
+    "discuss": 254,
+    "research": 31,
+    "predict": 24,
+    "write": 56,
+    "draw": 51,
+    "observe": 5,
+    "experiment": 3,
+    "move": 4
+  },
+  "lists": [
+    {
+      "id": 22068,
+      "title": "Stories from Diverse Places Within India for Middle Readers",
+      "categories": [
+        "History and Culture"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 8
+    },
+    {
+      "id": 22073,
+      "title": "Wordless Stories for Middle Readers",
+      "categories": [
+        "Wordless Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 4
+    },
+    {
+      "id": 22075,
+      "title": "Primary Maths- Calculations for Middle Readers",
+      "categories": [
+        "STEM"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 5
+    },
+    {
+      "id": 22076,
+      "title": "Maths Stories for Middle Readers",
+      "categories": [
+        "STEM"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 5
+    },
+    {
+      "id": 22080,
+      "title": "Read Aloud for Beginner Readers",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 13
+    },
+    {
+      "id": 22081,
+      "title": "Read Aloud for Middle Readers",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 7
+    },
+    {
+      "id": 22082,
+      "title": "Favourite Read Aloud Books for Beginner Readers",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 6
+    },
+    {
+      "id": 22083,
+      "title": "My World for Beginner Readers",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 11
+    },
+    {
+      "id": 22084,
+      "title": "My Home, Family and Friends for Beginner Readers",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 10
+    },
+    {
+      "id": 22085,
+      "title": "Myself and Others for Advanced Readers",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 12
+    },
+    {
+      "id": 22086,
+      "title": "My Community for Beginner Readers",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 4
+    },
+    {
+      "id": 22087,
+      "title": "Myself and Others for Advanced Readers",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 15
+    },
+    {
+      "id": 22089,
+      "title": "Developing Good Habits for Middle Readers",
+      "categories": [
+        "Life Skills"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 12
+    },
+    {
+      "id": 22093,
+      "title": "Inspiring Stories for Beginner Readers",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 16
+    },
+    {
+      "id": 22094,
+      "title": "Inspiring Stories for Middle Readers",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 16
+    },
+    {
+      "id": 22095,
+      "title": "Professions and Aspirations for Advanced Readers",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 11
+    },
+    {
+      "id": 22096,
+      "title": "Inspiring Stories for Advanced Readers",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 10
+    },
+    {
+      "id": 22098,
+      "title": "Flora, Fauna and Ecosystems for Middle Readers",
+      "categories": [
+        "Environment"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 19
+    },
+    {
+      "id": 22099,
+      "title": "Funny Stories for Beginner Readers",
+      "categories": [
+        "Humour"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 18
+    },
+    {
+      "id": 22100,
+      "title": "Funny Stories for Middle Readers",
+      "categories": [
+        "Humour"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 8
+    },
+    {
+      "id": 22101,
+      "title": "Grammar Concepts for Beginner Readers",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 16
+    },
+    {
+      "id": 22103,
+      "title": "Phonics for Beginner Readers",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 10
+    },
+    {
+      "id": 22104,
+      "title": "Poetry and Rhyme for Middle Readers",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 6
+    },
+    {
+      "id": 22105,
+      "title": "Learning to Read for Beginner Readers",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 18
+    },
+    {
+      "id": 36109,
+      "title": "Everyday Inventors for Middle Readers",
+      "categories": [
+        "STEM"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 7
+    },
+    {
+      "id": 72462,
+      "title": "प्रारंभिक स्तर के पाठकों के लिए भारतीय मौसम और पर्व-त्यौहार",
+      "categories": [
+        "History and Culture"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72471,
+      "title": "प्राथमिक गणित- प्रारंभिक स्तर के पाठकों के लिए स्थान और आकार",
+      "categories": [
+        "STEM"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72477,
+      "title": "प्रारंभिक स्तर के पाठकों के लिए ऊँची आवाज़ में पढ़ी जानेवाली कहानियाँ",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72478,
+      "title": "माध्यमिक स्तर के पाठकों के लिए ऊँची आवाज़ में पढ़ी जानेवाली कहानियाँ",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72479,
+      "title": "प्रारंभिक स्तर के पाठकों के लिए ऊँची आवाज़ में पढ़ने के लिये पसंदीदा कहानियाँ",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72481,
+      "title": "प्रारंभिक स्तर के पाठकों के लिए मेरा घर, परिवार और दोस्त",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72482,
+      "title": "प्रारंभिक स्तर के पाठकों के लिए: मेरा समाज",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72489,
+      "title": "प्रारंभिक स्तर के पाठकों के लिए प्रेरक कहानियाँ",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72490,
+      "title": "माध्यमिक स्तर के पाठकों के लिए प्रेरक कहानियाँ",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72491,
+      "title": "उन्नत स्तर के पाठकों के लिए व्यवसाय और आकांक्षाएं",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72492,
+      "title": "उन्नत स्तर के पाठकों के लिए प्रेरक कहानियाँ",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72494,
+      "title": "माध्यमिक स्तर के पाठकों के लिए वनस्पति, जीव और पारिस्थितिकी तंत्र",
+      "categories": [
+        "Environment"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72495,
+      "title": "प्रारंभिक स्तर के पाठकों के लिए व्याकरण की अवधारणाएँ",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72496,
+      "title": "प्रारंभिक स्तर के पाठकों के लिए शब्दावली बनाना",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72498,
+      "title": "माध्यमिक स्तर के पाठकों के लिए कविता और छंद",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72499,
+      "title": "प्रारंभिक स्तर के पाठकों के लिए पढ़ना सीखना",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 72505,
+      "title": "माध्यमिक स्तर के पाठकों के लिए मेरा घर, परिवार और दोस्त",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 74757,
+      "title": "Grammar and Vocabulary",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "Chippersage Education Pvt. Ltd",
+      "english_books": 8
+    },
+    {
+      "id": 74758,
+      "title": "Vocabulary",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "Chippersage Education Pvt. Ltd",
+      "english_books": 9
+    },
+    {
+      "id": 74759,
+      "title": "Good for Reading Aloud",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "Chippersage Education Pvt. Ltd",
+      "english_books": 11
+    },
+    {
+      "id": 74760,
+      "title": "Read Aloud and Read Alone Stories",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "Chippersage Education Pvt. Ltd",
+      "english_books": 9
+    },
+    {
+      "id": 74761,
+      "title": "Creative Writing and Picture Comprehension",
+      "categories": [],
+      "publisher": "Chippersage Education Pvt. Ltd",
+      "english_books": 10
+    },
+    {
+      "id": 74766,
+      "title": "Language & Grammar",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "Meghshala",
+      "english_books": 5
+    },
+    {
+      "id": 74767,
+      "title": "Comprehension for Intermediate Readers",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "Mindspark",
+      "english_books": 10
+    },
+    {
+      "id": 74768,
+      "title": "Comprehension for Fluent Readers",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "Mindspark",
+      "english_books": 5
+    },
+    {
+      "id": 74770,
+      "title": "Stories that Help Make Connections to Yourself and the World",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "Mantra 4 Change",
+      "english_books": 6
+    },
+    {
+      "id": 74771,
+      "title": "Stories that Build Inference and Prediction Skills",
+      "categories": [],
+      "publisher": "Mantra 4 Change",
+      "english_books": 6
+    },
+    {
+      "id": 74772,
+      "title": "Stories for Developing Read Aloud Fluency",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "Mantra 4 Change",
+      "english_books": 11
+    },
+    {
+      "id": 81244,
+      "title": "प्रगत वाचन: वैज्ञानिक संकल्पना",
+      "categories": [
+        "STEM"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81246,
+      "title": "प्रारंभिक वाचन: मोठ्याने वाचायची पुस्तके",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81247,
+      "title": "मध्यम पातळी वाचन: मोठ्याने वाचायची पुस्तके",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81248,
+      "title": "प्रारंभिक वाचन: मोठ्याने वाचायची छान छान पुस्तके",
+      "categories": [
+        "Read Aloud"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81250,
+      "title": "प्रारंभिक वाचन: माझे घर, कुटुंब आणि मित्र",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81251,
+      "title": "प्रारंभिक वाचन: माझा समाज",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81252,
+      "title": "प्रगत वाचन: मी आणि इतर लोक",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81255,
+      "title": "माध्यम पातळी वाचन: मोठे होताना",
+      "categories": [
+        "Life Skills"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81257,
+      "title": "मध्यम पातळी वाचन: आपल्या भावना जाणून घेणे",
+      "categories": [
+        "Life Skills"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81258,
+      "title": "प्रारंभिक वाचन: प्रेरणादायक गोष्टी",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81259,
+      "title": "मध्यम पातळी वाचन: प्रेरणादायक गोष्टी",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81261,
+      "title": "प्रगत वाचन: प्रेरणादायक गोष्टी",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81264,
+      "title": "प्रारंभिक वाचन: व्याकरणाच्या संकल्पना",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81265,
+      "title": "प्रारंभिक वाचन: शब्दसंपदा वाढविणे",
+      "categories": [
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81269,
+      "title": "प्रगत वाचन: गमतीदार शोध",
+      "categories": [
+        "STEM"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 81272,
+      "title": "मध्यम पातळी वाचन: माझे घर, कुटुंब आणि मित्र",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 165753,
+      "title": "ಮಧ್ಯಮ ಹಂತದ ಓದುಗರಿಗೆ ಸ್ಫೂರ್ತಿದಾಯಕ ಕಥೆಗಳು",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 165754,
+      "title": "ಪ್ರಾಥಮಿಕ ಓದುಗರಿಗೆ ಸ್ಫೂರ್ತಿದಾಯಕ ಕಥೆಗಳು",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 165755,
+      "title": "ಮುಂದುವರಿದ ಓದುಗರಿಗಾಗಿ ನಾನು ಮತ್ತು ಇತರರು",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 165757,
+      "title": "ಮಧ್ಯಮ ಹಂತದ ಓದುಗರಿಗಾಗಿ ನನ್ನ ಮನೆ, ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರು",
+      "categories": [
+        "My World"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 165759,
+      "title": "ಸುಧಾರಿತ ಓದುಗರಿಗೆ ವೃತ್ತಿಗಳು ಮತ್ತು ಆಕಾಂಕ್ಷೆಗಳು",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 179441,
+      "title": "Professions et Aspirations pour lecteurs avancés",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 182257,
+      "title": "உயர்நிலை வாசகர்களுக்கான தொழில்களும் நோக்கங்களும்",
+      "categories": [
+        "Inspiring Stories"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 182259,
+      "title": "இடைநிலை வாசகர்களுக்கான வேடிக்கைக் கதைகள்",
+      "categories": [
+        "Humour"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 194016,
+      "title": "Inventores cotidianos para lectores medios",
+      "categories": [
+        "STEM"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    },
+    {
+      "id": 229349,
+      "title": "Marvellous Maths for Middle Readers",
+      "categories": [
+        "STEM"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 13
+    },
+    {
+      "id": 229350,
+      "title": "Introduce Poetry to Beginner Readers",
+      "categories": [
+        "Read Aloud",
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 13
+    },
+    {
+      "id": 229351,
+      "title": "Playing with Poetry for Middle Readers",
+      "categories": [
+        "Read Aloud",
+        "Language and Grammar"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 10
+    },
+    {
+      "id": 229353,
+      "title": "Fascinating Science for Middle Readers",
+      "categories": [
+        "STEM"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 16
+    },
+    {
+      "id": 243025,
+      "title": "Understanding Food Security - for Advanced Readers | SDG 2: Zero Hunger",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 1
+    },
+    {
+      "id": 243026,
+      "title": "Healthy Living - for Middle Readers | SDG 3: Good Health and Well-Being",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 8
+    },
+    {
+      "id": 243028,
+      "title": "Let's Talk About School - for Middle Readers | SDG 4: Quality Education",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 9
+    },
+    {
+      "id": 243030,
+      "title": "Challenging Stereotypes - for Middle Readers | SDG 5: Gender Equality",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 12
+    },
+    {
+      "id": 243032,
+      "title": "Green Living - for Middle Readers | SDG 7: Affordable and Clean Energy",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 2
+    },
+    {
+      "id": 243034,
+      "title": "Different is Good - for Advanced Readers | SDG 10: Reduced Inequalities",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 4
+    },
+    {
+      "id": 243035,
+      "title": "Sustainable Living - for Middle Readers | SDG 11: Sustainable Cities and Communities",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 3
+    },
+    {
+      "id": 243036,
+      "title": "Reduce, Reuse, Recycle - for Advanced Readers | SDG 12: Responsible Consumption and Production",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 1
+    },
+    {
+      "id": 243037,
+      "title": "A Pledge for the Planet - for Middle Readers | SDG 13: Climate Action",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 8
+    },
+    {
+      "id": 243038,
+      "title": "Protect the Underwater Universe - for Middle Readers | SDG 14: Life Below Water",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 7
+    },
+    {
+      "id": 243039,
+      "title": "Conserve our Flora, Fauna and Forests - for Middle Readers | SDG 15: Life on Land",
+      "categories": [
+        "Sustainable Development Goals (SDGs)"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 12
+    },
+    {
+      "id": 300639,
+      "title": "स्वप्न, ध्येय आणि लिंगभाव",
+      "categories": [
+        "Gender"
+      ],
+      "publisher": "StoryWeaver",
+      "english_books": 0
+    }
+  ],
+  "failed": []
+}

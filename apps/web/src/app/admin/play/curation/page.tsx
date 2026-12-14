@@ -17,6 +17,7 @@ import { PlayBookSources } from '../PlayBookSources'
 import { PlayBookShelf } from '../PlayBookShelf'
 import { PlayBookWorkbench } from '../PlayBookWorkbench'
 import { PlayPublishReadiness } from '../PlayPublishReadiness'
+import { PlayTeacherResources } from '../PlayTeacherResources'
 import { PlayVideoSourceCuration } from '../PlayVideoSourceCuration'
 
 export const dynamic = 'force-dynamic'
@@ -26,12 +27,13 @@ const TABS: readonly { id: CurationTab; label: string }[] = [
   { id: 'board', label: '할 일 보드' },
   { id: 'video', label: '영상 원천·수업' },
   { id: 'books', label: '그림책·Play 판·꾸러미' },
+  { id: 'teacher', label: '교사용 자료' },
 ]
 const tabClass = (on: boolean) => `inline-flex min-h-11 items-center rounded-lg border px-4 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] ${on ? 'border-[var(--p)] font-semibold' : 'border-[var(--bd)]'}`
 const linkClass = 'inline-flex min-h-11 items-center rounded-lg border border-[var(--bd)] px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 const isStage = (v: string | undefined): v is CurationStage => CURATION_STAGES.some(s => s.id === v)
 
-type Search = { tab?: string; stage?: string; book?: string; bundle?: string }
+type Search = { tab?: string; stage?: string; book?: string; bundle?: string; kind?: string; bank?: string }
 
 export default async function PlayCurationPage({ searchParams = {} }: { searchParams?: Search }) {
   await requireAdmin('/admin/play/curation')
@@ -50,6 +52,7 @@ export default async function PlayCurationPage({ searchParams = {} }: { searchPa
     {tab === 'board' ? <Board stage={isStage(searchParams.stage) ? searchParams.stage : null} /> : null}
     {tab === 'video' ? <PlayVideoSourceCuration /> : null}
     {tab === 'books' ? <div className="space-y-6"><PlayBookSources /><PlayBookWorkbench initialBookId={book} /><PlayBookBundleEditor initialBookId={bundle} /><PlayBookShelf /></div> : null}
+    {tab === 'teacher' ? <PlayTeacherResources kind={searchParams.kind} bank={searchParams.bank} /> : null}
   </main>
 }
 

@@ -44,6 +44,7 @@ export const PLAY_CURATION_HELP: HelpRegistry = {
         'VOA 는 원천 차단입니다(크레디트 없는 스톡 장면). VOA 문의 회신 전에는 시작 후보를 담지 않습니다.',
       ],
       seeAlso: [
+        { label: 'StoryWeaver 교사용 자료 설계', doc: 'docs/vocaflow-2.0/STORYWEAVER_TEACHER_RESOURCES.md' },
         { label: '영상 원천 정본', doc: 'docs/vocaflow-2.0/PLAY_VIDEO_SOURCES.md' },
         { label: 'StoryWeaver Play 설계', doc: 'docs/vocaflow-2.0/STORYWEAVER_PLATFORM_PLAY_DESIGN.md' },
       ],
@@ -63,6 +64,22 @@ export const PLAY_CURATION_HELP: HelpRegistry = {
           { label: '원천 쓰임', detail: 'StoryWeaver: Emergent(또는 Level 1 이면서 V0~1) → 원문 그대로, Level 1·2 → Play 판(다시 쓰기), Level 3·4 → 그림 산책(그림만). 원천 레벨이 없는 책(Book Dash·GDL·Gutenberg 등)은 V0~1 → 원문, V2 → Play 판, V3 이상 → 그림 산책. 작업대가 판 종류를 이 쓰임으로 미리 고릅니다.' },
           { label: '쪽별 편집', detail: '책을 열면 유닛 낱말이 가장 많이 겹치는 유닛으로 초안이 채워집니다. 쪽마다 후보 단추(+ 낱말)는 그 쪽 원문에 나온 Play 범위 낱말(핵심 + 사전 V1 이하 kid_safe, 기능어 제외)이고 유닛 낱말이 앞입니다. 넣기 확인란·가리킬 낱말·새로 쓴 글을 고칩니다. 원문 문장은 옮기지 않습니다. 책 속 학습 쪽(만들기·사실 상자·그려 보기)은 판에 넣지 않고 꾸러미 「해 보기」 재료로 표시합니다.' },
           { label: '범위 검사 · 검수 대기로 보내기', detail: '기존 판 관문과 같습니다 — 범위 밖 낱말·쪽당 낱말 수·가리킬 낱말·라이선스·kids 를 서버가 다시 봅니다. 내용 확인 판정 책은 범위 검사를 통과해야 보낼 수 있습니다. 같은 내용 재제출은 기존 판을 돌려줍니다(재실행 안전). 검수는 제작자와 다른 계정이 아래 판 목록에서 합니다.' },
+        ],
+      },
+      '교사용 자료': {
+        summary: 'StoryWeaver 「교육자용 주제 목록(Lists)」에서 모은 책별 수업 활용 안내를 활동 유형(이야기 나누기·예측하기·그리기·관찰·실험·몸으로·쓰기·조사)과 Play 활용으로 봅니다. 읽기 전용입니다 — 아이 화면에 아무것도 보내지 않습니다.',
+        fields: [
+          { label: '활동 유형 칩', detail: '안내문 영어 낱말 규칙으로 판정한 유형(storyweaver-teacher.ts · 맞는 규칙이 없으면 이야기 나누기)과 그 유형의 책 수입니다. 한 책이 여러 유형일 수 있습니다. 「은행 책만」은 library_books 에 들어온 StoryWeaver 책(teacher_guide 있음)만 거릅니다.' },
+          { label: 'Play 활용 표', detail: '유형마다 Play 에서 무엇이 되는지입니다. 예측하기(다음 장면 그림 고르기)와 쓰기(책 낱말 타일 문장 틀)만 사전 정답이 있어 채점할 수 있고, 나머지는 자유 활동이라 숙달에 넣지 않습니다.' },
+          { label: '활용 안내 원문(참고용)', detail: '목록 설명·책별 안내문에는 라이선스 표기가 없습니다(책 본문만 CC BY 4.0). 원문은 큐레이터 참고용으로만 보관하고, 아이·보호자 화면 문구는 우리 말로 새로 씁니다. 낭독(Readalong)·영상은 CC BY-NC-ND 라 가져오지 않습니다.' },
+        ],
+        steps: [
+          { title: '수집', detail: '로그인한 브라우저의 StoryWeaver 목록 화면에서 목록 ID 를 모아 scripts/lcp/sourcing/catalog/data/sw-teacher-list-ids.txt 에 더한 뒤 `pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs sw-teacher` (dry-run) → 수치 확인 → `--commit`. 목록 색인 API 는 로그인 토큰이 필요해 스크립트가 부르지 않고, 목록 상세 API 는 공개입니다. 재실행 안전(내용이 같으면 쓰지 않음 · 행을 지우지 않음) · 목록 94개 기준 약 2분(요청 간 1.1초, 6일 캐시).' },
+          { title: '책 고르기', detail: '예측하기·쓰기 유형이면서 Play 섬 수준(V0~2)인 책을 우선 주문·입고합니다. 카탈로그만인 책은 도서 수집 화면에서 주문합니다.' },
+        ],
+        cautions: [
+          '안내문 원문을 아이 화면·보호자 화면에 그대로 붙이지 마세요 — 라이선스가 없는 글입니다.',
+          '유형은 낱말 규칙 판정이라 틀릴 수 있습니다. 채점 활동을 만들 때는 책을 열어 실제 쪽으로 정답을 만듭니다.',
         ],
       },
     },
