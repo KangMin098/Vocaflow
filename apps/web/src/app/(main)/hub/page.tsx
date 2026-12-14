@@ -116,7 +116,7 @@ export default async function HubPage() {
               {model ? <><span className="lg:hidden">{model.now.headline}</span><span className="hidden lg:inline">읽고, 담고, 다시 만나요.</span></> : 'everyEn은 내가 아는 비율을 재고, 지금 읽을 수 있는 것부터 꺼내 줍니다.'}
             </p>
             <div className="vf-rise mt-8 flex flex-wrap gap-3" style={{ '--rise-delay': '150ms' } as CSSProperties}>
-              <PromoLink href={primary.href} slot="hero" index={1} className={BTN.primary}>
+              <PromoLink href={primary.href} slot="hero" index={1} className={`${BTN.primary} lg:min-h-[52px] lg:px-7 lg:text-[16px]`}>
                 {primary.label}
               </PromoLink>
               <Link href="/library/books" className={BTN.secondary}>
