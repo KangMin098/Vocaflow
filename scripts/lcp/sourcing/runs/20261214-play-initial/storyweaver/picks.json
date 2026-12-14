@@ -1,0 +1,513 @@
+{
+  "source": "storyweaver",
+  "picks": [
+    {
+      "source_id": "11986-who-is-it",
+      "title": "Who is it?",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "guessing",
+        "animal",
+        "funny"
+      ],
+      "fun": 5,
+      "why": "누구일까? 하고 그림 단서로 맞히는 추측 놀이라 아이가 먼저 답을 외치고 싶어진다. Who is it? 질문 문형과 동물 이름을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "139254-ikru-s-first-day-of-school",
+      "title": "Ikru's First Day of School",
+      "band": "A",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "wordless",
+        "feelings"
+      ],
+      "fun": 4,
+      "why": "글 없는 그림으로 첫 등교 날을 따라가며 아이가 스스로 이야기를 만든다. 학교 사물 낱말을 말로 붙여 본다.",
+      "cautions": []
+    },
+    {
+      "source_id": "14209-springloaded",
+      "title": "Springloaded",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "wordless"
+      ],
+      "fun": 4,
+      "why": "글 없는 그림 장면이 이어져 다음 장면을 상상하게 한다. 그림 속 동작을 낱말로 말해 본다.",
+      "cautions": []
+    },
+    {
+      "source_id": "14178-fly-by-bye",
+      "title": "Fly By Bye!",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "wordless",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "글 없는 동물 모험 그림책이라 아이가 주인공이 되어 따라간다. 동물·하늘 낱말을 그림으로 떠올린다.",
+      "cautions": []
+    },
+    {
+      "source_id": "45754-toast",
+      "title": "Toast",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "wordless",
+        "funny",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "글 없이 동물들의 우스운 일을 그림만으로 읽는다. 장면을 보고 짧은 낱말로 설명해 본다.",
+      "cautions": []
+    },
+    {
+      "source_id": "590649-my-yellow-umbrella",
+      "title": "My Yellow Umbrella",
+      "band": "A",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "wordless",
+        "colours"
+      ],
+      "fun": 4,
+      "why": "노란 우산을 따라가는 글 없는 그림책이라 장면 속을 찾아본다. yellow·umbrella 같은 색·사물 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "8040-colours-on-the-street",
+      "title": "Colours on the Street",
+      "band": "A",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "colours",
+        "spotting"
+      ],
+      "fun": 4,
+      "why": "거리에서 여러 색을 찾아보는 책이다. 색 이름 낱말을 그림과 함께 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "24828-scratch-scratch-scratch",
+      "title": "Scratch! Scratch! Scratch!",
+      "band": "A",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "sound",
+        "rhyme_repetition",
+        "funny"
+      ],
+      "fun": 4,
+      "why": "Scratch! 소리가 반복되어 아이가 따라 외치기 좋다. 소리 흉내말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "15458-ting-tong",
+      "title": "Ting Tong",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "sound",
+        "funny"
+      ],
+      "fun": 4,
+      "why": "Ting Tong 소리 흉내가 재미를 만드는 짧고 웃긴 이야기다. 소리 낱말을 따라 말한다.",
+      "cautions": []
+    },
+    {
+      "source_id": "409-colours-of-nature",
+      "title": "Colours of Nature",
+      "band": "A",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "colours",
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "자연 속 색을 하나씩 찾아보는 책이다. 색 이름과 자연 사물 낱말을 짝지어 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "269546-circles-in-the-park",
+      "title": "Circles in the Park",
+      "band": "A",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "spotting",
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "공원에서 동그라미 모양을 찾는 찾기 책이다. circle 같은 모양 낱말과 공원 사물 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "2-smile-please",
+      "title": "Smile Please!",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "animal",
+        "rhyme_repetition"
+      ],
+      "fun": 4,
+      "why": "Smile please! 하는 장면이 반복되며 동물들이 차례로 나온다. 반복 문장과 동물 이름을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "332-bheema-the-sleepyhead",
+      "title": "Bheema, the Sleepyhead",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "animal",
+        "funny"
+      ],
+      "fun": 5,
+      "why": "잠꾸러기 Bheema 이야기가 우습다. 동물 이름과 잠·일어나기 관련 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "137-can-and-can-t",
+      "title": "Can and Can't",
+      "band": "B",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "rhyme_repetition",
+        "opposites",
+        "series"
+      ],
+      "fun": 4,
+      "why": "할 수 있는 것과 없는 것을 대비하며 자기 이야기를 떠올린다. I can / I can't 문형을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "60812-the-roti-roll",
+      "title": "The Roti Roll",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "로티 롤을 둘러싼 동물들의 우스운 이야기다. 음식·동물 낱말을 반복해 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "60809-the-lion-s-howdah",
+      "title": "The Lion's  Howdah",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "사자의 가마(howdah)를 둘러싼 동물들의 우스운 이야기다. 동물 이름을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "21616-who-ate-all-that-up",
+      "title": "Who Ate All That Up?",
+      "band": "B",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "guessing",
+        "animal",
+        "series"
+      ],
+      "fun": 5,
+      "why": "누가 다 먹었는지 맞히는 추측형 지식책이다. Who ate…? 질문과 동물·먹이 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "641131-the-rat-in-the-cat",
+      "title": "The Rat in the Cat",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "rhyme_repetition"
+      ],
+      "fun": 4,
+      "why": "rat·cat 처럼 소리가 닮은 낱말이 제목부터 웃긴다. 짧은 모음 소리와 운이 맞는 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "39695-young-or-old",
+      "title": "Young or Old?",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "opposites",
+        "funny"
+      ],
+      "fun": 4,
+      "why": "젊을까 늙었을까 맞혀 보는 반대말 놀이다. young/old 같은 반대말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "95108-wet-or-dry",
+      "title": "Wet or Dry",
+      "band": "B",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "opposites",
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "젖었을까 말랐을까 하나씩 가려보는 시 형식 지식책이다. wet/dry 반대말과 사물 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "54021-have-you-seen-sundari",
+      "title": "Have You Seen Sundari?",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "spotting",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "Sundari 를 찾아다니는 찾기 이야기다. Have you seen…? 질문 문형을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "61292-animal-homes",
+      "title": "Animal Homes",
+      "band": "B",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "animal",
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "동물마다 어떤 집에 사는지 짝지어 보는 지식책이다. 동물 이름과 집 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "208-too-many-bananas",
+      "title": "Too Many Bananas",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "series"
+      ],
+      "fun": 5,
+      "why": "바나나가 너무 많아 벌어지는 일이 우습고 다음 장면을 예측하게 한다. 수량 표현과 too many 문형을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "876-mouse-in-the-house",
+      "title": "Mouse in the House",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "집 안에 쥐가 나타나 벌어지는 소동이 우습다. 집 안 사물 낱말과 위치 표현을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "122-no-smiles-today",
+      "title": "No Smiles Today",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "feelings"
+      ],
+      "fun": 4,
+      "why": "오늘은 웃음이 없다는 제목이 결말을 궁금하게 만든다. 감정 낱말과 부정문을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "946-too-much-noise",
+      "title": "Too Much Noise",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "sound",
+        "series"
+      ],
+      "fun": 5,
+      "why": "너무 시끄러운 소리가 웃음을 만든다. 소리 흉내말과 too much 표현을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "10115-what-s-neema-eating-today",
+      "title": "What's Neema Eating Today?",
+      "band": "C",
+      "shelf": "세계·사람",
+      "info": true,
+      "types": [
+        "guessing",
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "Neema 가 오늘 무엇을 먹는지 맞혀 보는 책이다. 음식 낱말과 What's…eating? 질문 문형을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "1208-singing-in-the-rain",
+      "title": "Singing in the Rain",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "sound",
+        "feelings"
+      ],
+      "fun": 4,
+      "why": "비 오는 날 노래하는 즐거움을 따라간다. 날씨 낱말과 동작 표현을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "24355-little-ant-s-big-plan",
+      "title": "Little Ant's Big Plan",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "작은 개미의 큰 계획이 어떻게 될지 궁금해진다. little/big 크기 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "56272-the-pig-with-the-runaway-tail",
+      "title": "The Pig With The Runaway Tail",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "꼬리가 도망간 돼지라는 엉뚱한 설정이 웃긴다. 몸·동작 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "10823-i-spy",
+      "title": "I Spy!",
+      "band": "C",
+      "shelf": "생활",
+      "info": true,
+      "types": [
+        "spotting",
+        "counting",
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "I spy 놀이로 그림 속을 찾고 세어 본다. I spy 문형과 수 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "122938-how-to-catch-the-wind",
+      "title": "How to Catch the Wind",
+      "band": "C",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "funny",
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "바람을 잡으려는 시도가 우습다. wind 와 동작 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "51422-one-three-five-help",
+      "title": "One, Three, Five, HELP!",
+      "band": "C",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "counting",
+        "funny",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "수를 세다가 HELP! 를 외치는 제목부터 웃긴다. 수 낱말과 셈 표현을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "103863-tiger-tiger-where-are-you",
+      "title": "Tiger, Tiger, Where Are You?",
+      "band": "C",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "spotting",
+        "animal",
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "호랑이를 찾아 나서는 찾기형 지식책이다. Where are you? 질문과 동물 낱말을 익힌다.",
+      "cautions": []
+    }
+  ],
+  "runners_up": [
+    {
+      "source_id": "1658-ammu-s-puppy",
+      "title": "Ammu's Puppy",
+      "reason": "predict 활동 있으나 C 정원 초과"
+    },
+    {
+      "source_id": "149-timmy-and-pepe",
+      "title": "Timmy and Pepe",
+      "reason": "predict 활동, B 정원 초과"
+    },
+    {
+      "source_id": "8218-sam-s-christmas-present",
+      "title": "Sam's Christmas Present",
+      "reason": "종교 명절 소재라 제외"
+    },
+    {
+      "source_id": "957-topsy-turvy",
+      "title": "Topsy Turvy",
+      "reason": "운율 시, C 예비"
+    }
+  ],
+  "notes": "AI 선정(ai_review) 40권 — 섬 {\"A\":12,\"B\":14,\"C\":14} · 서가 {\"이야기\":22,\"과학·자연\":10,\"생활\":7,\"세계·사람\":1} · 정보책 12",
+  "dedup_note": "원천 간 같은 제목은 우선순위(lets_read>african_storybook>gdl>book_dash>storyweaver) 한 권만"
+}

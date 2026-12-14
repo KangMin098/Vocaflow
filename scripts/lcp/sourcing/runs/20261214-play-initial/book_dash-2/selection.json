@@ -1,0 +1,113 @@
+{
+  "picks": [
+    {
+      "key": "pumpkin chase|",
+      "why": "[C V1~V2(문장·이야기 섬) · 이야기 · funny/animal · 재미 5] 호박파이 도둑을 독자가 함께 쫓는 참여형 추격전이다. catch·thief·pie·run away 같은 동작 낱말을 익힌다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/the-pumpkin-chase/"
+      },
+      "cautions": [
+        "본문이 삽화 안에 인쇄됨",
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "you yes you|",
+      "why": "[C V1~V2(문장·이야기 섬) · 이야기 · funny · 재미 5] 괴물과 싸우던 주인공이 책 밖의 아이에게 직접 도와 달라고 외치는 참여형 이야기다. help·monster와 I need you to ... 문형을 익힌다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/you-yes-you/"
+      },
+      "cautions": [
+        "본문이 삽화 안에 인쇄됨",
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "maddy moona s menagerie|",
+      "why": "[C V1~V2(문장·이야기 섬) · 이야기 · funny/animal · 재미 4] 까다로운 매디가 우스꽝스러운 동물 중 어떤 애완동물을 고를지 궁금하다. pet·birthday·silly와 동물 이름을 익힌다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/maddy-moonas-menagerie/"
+      },
+      "cautions": [
+        "본문이 삽화 안에 인쇄됨",
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "tig s world|",
+      "why": "[C V1~V2(문장·이야기 섬) · 과학·자연·정보책 · STEM/funny · 재미 4] 지구가 둥글면 아래쪽 사람은 왜 안 떨어질까? 엄마 아빠의 서로 다른 답 중 누가 맞는지 따져 본다. round·world·fall off와 why 질문을 익힌다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/tigs-world/"
+      },
+      "cautions": [
+        "본문이 삽화 안에 인쇄됨",
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    },
+    {
+      "key": "tone s big drop|",
+      "why": "[C V1~V2(문장·이야기 섬) · 과학·자연·정보책 · STEM · 재미 4] 빗방울 토네가 땅으로 떨어지는 여행을 따라가며 비의 여정을 본다. raindrop·ground·journey와 색·모양·크기 낱말을 익힌다.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/tones-big-drop/"
+      },
+      "cautions": [
+        "본문이 삽화 안에 인쇄됨",
+        "AI 선정(ai_review) — 사람 검수 아님"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "mama antelope s house|",
+      "title": "Mama Antelope’s House",
+      "reason": "누가 집에 있는지 추리하는 구조가 좋으나 C 자리가 찼다."
+    },
+    {
+      "key": "knight times|",
+      "title": "Knight Times",
+      "reason": "드래곤 추격 모험으로 재미있지만 C 균형상 보류."
+    },
+    {
+      "key": "bounce|",
+      "title": "The Bounce",
+      "reason": "통통 튀는 반복이 좋으나 시작이 외롭고 심술 난 분위기."
+    },
+    {
+      "key": "shongololo s shoes|",
+      "title": "Shongololo’s shoes",
+      "reason": "신발 찾기 반복 구조, B 자리 초과."
+    },
+    {
+      "key": "unathi and the dirty smelly beast|",
+      "title": "Unathi and the Dirty, Smelly Beast",
+      "reason": "정체 맞히기 반전이 좋으나 B/C 자리 초과."
+    },
+    {
+      "key": "monster must go|",
+      "title": "The monster must go!",
+      "reason": "괴물 정체 반전이 웃기나 C 자리 초과."
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "Play 초기 물량 — 적합도 점수 순위가 아니라 재미 최우선 + 섬(A/B/C)·서가·유형 균형으로 골랐다(BRIEF.md)."
+}

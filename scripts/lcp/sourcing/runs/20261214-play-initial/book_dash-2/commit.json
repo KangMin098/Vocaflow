@@ -1,0 +1,53 @@
+{
+  "committed_at": "2026-12-14T04:04:51.232Z",
+  "seed": [
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 5,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "pumpkin chase|",
+      "title": "The Pumpkin Chase",
+      "source": "book_dash",
+      "source_id": "the-pumpkin-chase",
+      "book_id": "5e618b00-0d72-4d43-b74f-c906ceda39dd",
+      "state": "신규"
+    },
+    {
+      "key": "you yes you|",
+      "title": "You! Yes You!",
+      "source": "book_dash",
+      "source_id": "you-yes-you",
+      "book_id": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+      "state": "신규"
+    },
+    {
+      "key": "maddy moona s menagerie|",
+      "title": "Maddy Moona’s Menagerie",
+      "source": "book_dash",
+      "source_id": "maddy-moonas-menagerie",
+      "book_id": "b3faaf04-b3c3-45d7-be61-9850a3de9479",
+      "state": "신규"
+    },
+    {
+      "key": "tig s world|",
+      "title": "Tig’s World",
+      "source": "book_dash",
+      "source_id": "tigs-world",
+      "book_id": "06d57882-16fb-4000-8e44-db64d79e5eba",
+      "state": "신규"
+    },
+    {
+      "key": "tone s big drop|",
+      "title": "Tone’s Big Drop",
+      "source": "book_dash",
+      "source_id": "tones-big-drop",
+      "book_id": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+      "state": "신규"
+    }
+  ]
+}

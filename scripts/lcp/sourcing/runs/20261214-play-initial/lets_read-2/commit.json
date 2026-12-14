@@ -1,0 +1,133 @@
+{
+  "committed_at": "2026-12-14T04:05:08.498Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 15,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "snail speeds up|ramalingam",
+      "title": "Snail Speeds Up!",
+      "source": "lets_read",
+      "source_id": "e211c8bf-9d9e-4170-b376-a59e81a1eef0",
+      "book_id": "3cb09564-f895-4872-b195-bf4208076210",
+      "state": "신규"
+    },
+    {
+      "key": "foxy joxy plays a trick|esmail",
+      "title": "Foxy Joxy Plays a Trick",
+      "source": "lets_read",
+      "source_id": "bded6b10-70cb-4602-afbd-514c9018bee0",
+      "book_id": "ed596b9b-ff98-44fa-8edc-c71ae592e0a4",
+      "state": "신규"
+    },
+    {
+      "key": "day it rained fish|kumar",
+      "title": "The Day It Rained Fish",
+      "source": "lets_read",
+      "source_id": "ae31ac17-7afe-4b73-b8ab-36fccb869dce",
+      "book_id": "1e2448ba-a5b6-432c-8439-04d098209c8b",
+      "state": "신규"
+    },
+    {
+      "key": "topsy turvy|nilekani",
+      "title": "Topsy Turvy",
+      "source": "lets_read",
+      "source_id": "a96c323a-3590-4169-a0a5-b6e9ba224b40",
+      "book_id": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+      "state": "신규"
+    },
+    {
+      "key": "under my bed|lal",
+      "title": "Under My Bed",
+      "source": "lets_read",
+      "source_id": "817a35bb-1e0a-4008-9e5f-82e8a052a749",
+      "book_id": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+      "state": "신규"
+    },
+    {
+      "key": "animal hide and seek|berger",
+      "title": "Animal Hide-and-Seek",
+      "source": "lets_read",
+      "source_id": "4e6a8d74-53f0-46f7-9162-4e44ec20fe7c",
+      "book_id": "93dfbdba-83aa-4034-b100-35b09eed6494",
+      "state": "신규"
+    },
+    {
+      "key": "hatchu ha aaa tchu|kolluru",
+      "title": "Hatchu! Ha-aaa-tchu!",
+      "source": "lets_read",
+      "source_id": "222fab11-87b7-4128-b9e4-4fafac21f9ea",
+      "book_id": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+      "state": "신규"
+    },
+    {
+      "key": "grandma s glasses|nilekani",
+      "title": "Grandma's Glasses",
+      "source": "lets_read",
+      "source_id": "ee3789c5-a78a-40af-8325-2bcaa5932d57",
+      "book_id": "38215e15-e68d-45e1-85d9-31036008d353",
+      "state": "신규"
+    },
+    {
+      "key": "secret owner|godage",
+      "title": "Secret Owner",
+      "source": "lets_read",
+      "source_id": "08cb2e82-5fc3-4a29-bd73-fcbe6939b536",
+      "book_id": "0255fec3-5200-48b9-a7c8-0795c2b87faa",
+      "state": "신규"
+    },
+    {
+      "key": "where is gogo|malakumar",
+      "title": "Where is Gogo?",
+      "source": "lets_read",
+      "source_id": "e4c34958-d112-4c98-9415-c56b612c5cc3",
+      "book_id": "97746e60-ec7d-4432-bd2f-080452c288b9",
+      "state": "신규"
+    },
+    {
+      "key": "colorful birds|jayasooriya",
+      "title": "Colorful Birds",
+      "source": "lets_read",
+      "source_id": "069960e2-8c31-4abe-9037-a66b91a525a6",
+      "book_id": "a8d094fe-f44c-481b-aa70-d0bddce6214b",
+      "state": "신규"
+    },
+    {
+      "key": "why hippos have no hair|basiliogimo",
+      "title": "Why Hippos Have No Hair",
+      "source": "lets_read",
+      "source_id": "493dedac-aee0-4edd-82b4-3b6a65ab373b",
+      "book_id": "98f28883-74ec-4356-8666-dc444f22f4ab",
+      "state": "신규"
+    },
+    {
+      "key": "hippo wants to dance|meganandrews",
+      "title": "Hippo Wants to Dance",
+      "source": "lets_read",
+      "source_id": "09848550-5759-4eda-9bd6-63069729ec1d",
+      "book_id": "4a41bf84-47de-4ea5-a0d5-311d1293eaaa",
+      "state": "신규"
+    },
+    {
+      "key": "look up|dilip",
+      "title": "Look Up",
+      "source": "lets_read",
+      "source_id": "69bd5e94-15cd-4b82-b2e9-04ca819527fd",
+      "book_id": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182",
+      "state": "신규"
+    },
+    {
+      "key": "goby s noisy best friend|dhir",
+      "title": "Goby's Noisy Best Friend",
+      "source": "lets_read",
+      "source_id": "b5c3cbf4-cfc5-49b4-88c6-d7289b2c476e",
+      "book_id": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+      "state": "신규"
+    }
+  ]
+}

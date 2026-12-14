@@ -1,0 +1,562 @@
+{
+  "source": "african_storybook",
+  "picks": [
+    {
+      "source_id": "32491",
+      "title": "Out in the garden",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "wordless",
+        "funny"
+      ],
+      "fun": 5,
+      "why": "글 없는 그림책 — 정원에 비가 오자 이상한 일이 벌어져 아이가 그림을 보고 무슨 일인지 맞히며 웃는다. rain·garden 같은 낱말을 그림과 연결해 말해 본다.",
+      "cautions": []
+    },
+    {
+      "source_id": "9622",
+      "title": "Cow with one horn",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "뿔이 하나뿐이고 꼬리도 없는 소라니 엉뚱해서 웃음이 난다. one·horn·tail 같은 몸 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "34271",
+      "title": "How far?",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "opposites",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "표범 왕이 창을 가장 멀리 던지는 동물을 찾는 시합 이야기다. near·far 반대말을 그림으로 비교한다.",
+      "cautions": []
+    },
+    {
+      "source_id": "13308",
+      "title": "My red ball",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "colours"
+      ],
+      "fun": 4,
+      "why": "커다란 빨간 공이 여행을 떠나며 어디까지 굴러갈지 따라가게 된다. red·big·ball 같은 기초 낱말을 반복한다.",
+      "cautions": []
+    },
+    {
+      "source_id": "31708",
+      "title": "My school clothes",
+      "band": "A",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "funny",
+        "opposites"
+      ],
+      "fun": 5,
+      "why": "너무 큰 옷, 너무 작은 옷을 입어 보다 꼭 맞는 옷을 찾는 장면이 웃기다. too big·too small·just right 문형을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "23135",
+      "title": "Face",
+      "band": "A",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "funny"
+      ],
+      "fun": 4,
+      "why": "익살스럽게 그린 친구들과 함께 얼굴 부위를 배운다. eyes·nose·mouth 등 얼굴 낱말을 짚어 본다.",
+      "cautions": []
+    },
+    {
+      "source_id": "22996",
+      "title": "Body",
+      "band": "A",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "funny"
+      ],
+      "fun": 4,
+      "why": "익살스러운 그림 친구들과 몸 부위를 하나씩 짚는다. 몸 낱말을 그림과 짝지어 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "20907",
+      "title": "Disobedience!",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "말 안 듣는 장난꾸러기 돼지가 농부를 애태우는 모습이 웃기다. 짧은 명령 문장과 동물 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "34275",
+      "title": "Is it salt or sugar",
+      "band": "A",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "guessing"
+      ],
+      "fun": 4,
+      "why": "소금일까 설탕일까 그림을 잘 보고 맞히는 책이다. salty·sweet 맛 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "20888",
+      "title": "Run Rabbit run!",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal",
+        "sound"
+      ],
+      "fun": 5,
+      "why": "자던 토끼 옆에 사과가 툭 떨어지며 소동이 시작되는 연쇄 이야기다. run 같은 동작 낱말을 반복해 외친다.",
+      "cautions": []
+    },
+    {
+      "source_id": "38843",
+      "title": "Bobby falls",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "animal",
+        "rhyme_repetition"
+      ],
+      "fun": 5,
+      "why": "보비가 토끼를 쫓다 큰 구멍에 빠지는 짧은 모험이다. 짧은 문장으로 run·fall·hole을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "32340",
+      "title": "My cat is hiding",
+      "band": "B",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "spotting",
+        "guessing",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "숨은 고양이를 찾아 여기저기 묻는 책이라 아이가 그림을 뒤진다. Where is…? 질문 문형을 연습한다.",
+      "cautions": []
+    },
+    {
+      "source_id": "2615",
+      "title": "Where is my bat?",
+      "band": "B",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "spotting",
+        "guessing"
+      ],
+      "fun": 4,
+      "why": "소년이 크리켓 방망이를 찾아 온 곳을 뒤지는데 아이도 함께 찾는다. Where is my…? 질문과 장소 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "11703",
+      "title": "Who is big?",
+      "band": "B",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "opposites",
+        "guessing",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "개미가 주변보다 자기가 크다고 생각하다 반전을 만난다. big·small 비교 표현을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "8392",
+      "title": "The dancing goat",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal",
+        "mystery_twist"
+      ],
+      "fun": 5,
+      "why": "숲에서 늑대를 만난 염소가 춤으로 위기를 넘기는지 다음 장면이 궁금해진다. 동물 낱말과 dance 동작을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "6993",
+      "title": "The cooking game",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "토끼가 원숭이를 초대해 요리 놀이를 하는데 일이 엉뚱하게 꼬인다. 놀이·요리 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "8554",
+      "title": "The staring game",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal",
+        "mystery_twist"
+      ],
+      "fun": 5,
+      "why": "늘 꾀부리던 토끼가 이번엔 눈싸움 놀이에서 당하는 반전이 웃기다. look·stare 같은 낱말과 짧은 대화문을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "13306",
+      "title": "Funny story",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny"
+      ],
+      "fun": 5,
+      "why": "이상한 동물과 사람들이 줄줄이 나오는 말 그대로 웃긴 이야기다. 동물·사람 낱말과 짧은 서술문을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "12155",
+      "title": "Selemeng\\'s cats",
+      "band": "B",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "counting",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "셀레멩의 고양이가 몇 마리인지 세어 보는 책이다. How many…? 질문과 숫자를 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "16574",
+      "title": "Monkey eats his own tail",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal",
+        "folktale"
+      ],
+      "fun": 5,
+      "why": "토끼의 장난에 원숭이가 자기 꼬리를 먹게 되는 엉뚱한 이야기다. 동물 낱말과 짧은 과거 문장을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "38825",
+      "title": "My Egg",
+      "band": "B",
+      "shelf": "과학·자연",
+      "info": false,
+      "types": [
+        "animal",
+        "guessing"
+      ],
+      "fun": 4,
+      "why": "암탉이 알 낳을 가장 안전한 곳을 찾아다녀 아이가 어디가 좋을지 맞혀 본다. 장소 낱말과 safe를 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "7205",
+      "title": "Why Frog is so ugly",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "folktale",
+        "animal",
+        "funny"
+      ],
+      "fun": 4,
+      "why": "말을 안 들어서 개구리가 못생겨졌다는 옛이야기라 왜 그런지 궁금해진다. ugly·beautiful 같은 꾸밈말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "110601",
+      "title": "Naka and Nala talk about space",
+      "band": "B",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "나카와 날라가 캠핑에서 밤하늘을 보며 우주 이야기를 나눈다. moon·star·sky 낱말과 대화문을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "13202",
+      "title": "Listen to my body",
+      "band": "B",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "STEM",
+        "feelings"
+      ],
+      "fun": 4,
+      "why": "몸이 무엇을 말하는지 귀 기울여 보자는 책이다. hungry·tired 같은 몸 상태 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "1881",
+      "title": "Curious baby elephant",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "folktale",
+        "animal",
+        "funny"
+      ],
+      "fun": 5,
+      "why": "코가 짧던 아기 코끼리가 궁금한 걸 못 참다가 코가 길어지는 옛이야기다. 동물 낱말과 Why…? 질문을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "9299",
+      "title": "The race",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "animal",
+        "mystery_twist"
+      ],
+      "fun": 5,
+      "why": "달팽이와 토끼가 경주하면 누가 이길까 끝까지 조마조마하다. fast·slow 비교와 경주 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "52929",
+      "title": "Who is following Orok?",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "mystery_twist"
+      ],
+      "fun": 5,
+      "why": "누가 오록을 따라오나 했더니 자기 그림자라는 반전이 웃기다. follow·shadow와 질문 문형을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "32509",
+      "title": "Crossing the river",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "wordless",
+        "counting",
+        "guessing"
+      ],
+      "fun": 5,
+      "why": "카누 한 척에 사람과 동물을 몇이나 태울 수 있을까 그림으로 푸는 글 없는 퍼즐이다. 동물 이름과 숫자를 말해 본다.",
+      "cautions": []
+    },
+    {
+      "source_id": "33968",
+      "title": "Have you ever seen?",
+      "band": "C",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "guessing",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "동물에 대한 Have you ever seen…? 질문이 상상력을 자극한다. 경험 묻는 질문 문형과 동물 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "10474",
+      "title": "Rats!",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal",
+        "mystery_twist"
+      ],
+      "fun": 5,
+      "why": "쥐들이 기름을 훔치려고 꾀를 짜는 작전 이야기다. 계획·행동 낱말과 이야기 문장을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "19470",
+      "title": "Pig that wouldn\\'t listen",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "농부 말을 안 듣는 돼지 이야기의 문장판으로 장난이 계속 이어진다. 명령문과 동물 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "32228",
+      "title": "The sticky doll",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "folktale",
+        "funny",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "토끼 브레어 래빗이 끈적한 인형 소동 끝에 또 이기는 꾀 이야기다. stick 같은 동작 낱말과 대화문을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "320401",
+      "title": "I will catch it!",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "mystery_twist",
+        "funny"
+      ],
+      "fun": 5,
+      "why": "누가 말랏지 부부의 밭을 먹어 치우나 범인을 찾는 추리다. catch 같은 동사와 짐작 문장을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "441801",
+      "title": "Frog escapes death",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal",
+        "feelings"
+      ],
+      "fun": 4,
+      "why": "운수 나쁜 날에도 기죽지 않는 개구리의 소동이 재미있다. 감정 낱말과 하루 일과 문장을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "15093",
+      "title": "Elephant\\'s nose",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "folktale",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "코끼리 코는 왜 길까라는 질문에서 시작하는 옛이야기다. long·nose와 Why 질문을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "9830",
+      "title": "Rain for Nomvula",
+      "band": "C",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "STEM",
+        "feelings"
+      ],
+      "fun": 4,
+      "why": "놀고 싶은 놈불라에게 처음엔 너무 덥고 다음엔 너무 젖는 날씨가 이어진다. hot·wet 날씨 낱말과 too 문형을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "13545",
+      "title": "Khalai talks to plants",
+      "band": "C",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "여러 식물과 이야기하는 소녀 칼라이가 귀엽다. 식물 낱말과 말 거는 문장을 익힌다.",
+      "cautions": []
+    }
+  ],
+  "runners_up": [
+    {
+      "source_id": "2154",
+      "title": "The moon and the cap",
+      "reason": "달·모자 짧은 이야기 — A 여유분"
+    },
+    {
+      "source_id": "9885",
+      "title": "My little goat",
+      "reason": "운율 짧은 책 — A 여유분"
+    },
+    {
+      "source_id": "2446",
+      "title": "Mr Fly and Mr Big Head",
+      "reason": "강 건너기 내기 — B 여유분"
+    },
+    {
+      "source_id": "7043",
+      "title": "The hungry crocodile",
+      "reason": "악어 짧은 문장 — B 여유분"
+    },
+    {
+      "source_id": "13455",
+      "title": "Locusts",
+      "reason": "메뚜기 대처 — C 여유분"
+    },
+    {
+      "source_id": "22168",
+      "title": "Why  Donkey cries louder than Horse",
+      "reason": "당나귀 옛이야기 — C 여유분"
+    }
+  ],
+  "notes": "AI 선정(ai_review) 40권 — A 12 · B 14 · C 14 / 이야기 24 · 과학·자연 11 · 생활 5 · 세계·사람 0 / 정보책 10",
+  "dedup_note": "원천 간 같은 제목은 우선순위(lets_read>african_storybook>gdl>book_dash>storyweaver) 한 권만"
+}

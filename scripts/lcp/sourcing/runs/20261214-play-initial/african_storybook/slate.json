@@ -1,0 +1,525 @@
+[
+  {
+    "source": "african_storybook",
+    "source_id": "32491",
+    "title": "Out in the garden",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "wordless",
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "9622",
+    "title": "Cow with one horn",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "34271",
+    "title": "How far?",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "opposites",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "13308",
+    "title": "My red ball",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "colours"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "31708",
+    "title": "My school clothes",
+    "band": "A",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "funny",
+      "opposites"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "23135",
+    "title": "Face",
+    "band": "A",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "funny"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "22996",
+    "title": "Body",
+    "band": "A",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "funny"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "20907",
+    "title": "Disobedience!",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "34275",
+    "title": "Is it salt or sugar",
+    "band": "A",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "guessing"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "20888",
+    "title": "Run Rabbit run!",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "sound"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "38843",
+    "title": "Bobby falls",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "animal",
+      "rhyme_repetition"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "32340",
+    "title": "My cat is hiding",
+    "band": "B",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "spotting",
+      "guessing",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "2615",
+    "title": "Where is my bat?",
+    "band": "B",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "spotting",
+      "guessing"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "11703",
+    "title": "Who is big?",
+    "band": "B",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "opposites",
+      "guessing",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "8392",
+    "title": "The dancing goat",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "6993",
+    "title": "The cooking game",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "8554",
+    "title": "The staring game",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "13306",
+    "title": "Funny story",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "12155",
+    "title": "Selemeng\\'s cats",
+    "band": "B",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "counting",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "16574",
+    "title": "Monkey eats his own tail",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "folktale"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "38825",
+    "title": "My Egg",
+    "band": "B",
+    "shelf": "과학·자연",
+    "info": false,
+    "types": [
+      "animal",
+      "guessing"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "7205",
+    "title": "Why Frog is so ugly",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "folktale",
+      "animal",
+      "funny"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "110601",
+    "title": "Naka and Nala talk about space",
+    "band": "B",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "13202",
+    "title": "Listen to my body",
+    "band": "B",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "STEM",
+      "feelings"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "1881",
+    "title": "Curious baby elephant",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "folktale",
+      "animal",
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "9299",
+    "title": "The race",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "animal",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "52929",
+    "title": "Who is following Orok?",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "32509",
+    "title": "Crossing the river",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "wordless",
+      "counting",
+      "guessing"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "33968",
+    "title": "Have you ever seen?",
+    "band": "C",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "guessing",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "10474",
+    "title": "Rats!",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "19470",
+    "title": "Pig that wouldn\\'t listen",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "32228",
+    "title": "The sticky doll",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "folktale",
+      "funny",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "320401",
+    "title": "I will catch it!",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "mystery_twist",
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "441801",
+    "title": "Frog escapes death",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "feelings"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "15093",
+    "title": "Elephant\\'s nose",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "folktale",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "9830",
+    "title": "Rain for Nomvula",
+    "band": "C",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "STEM",
+      "feelings"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "african_storybook",
+    "source_id": "13545",
+    "title": "Khalai talks to plants",
+    "band": "C",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  }
+]

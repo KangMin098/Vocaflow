@@ -1,0 +1,262 @@
+[
+  {
+    "source": "gdl",
+    "source_id": "dogs-day",
+    "title": "Dog's Day",
+    "band": "A",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "wordless",
+      "animal",
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "goldfish-genius",
+    "title": "Goldfish Genius",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "wordless",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "papa-and-the-snake",
+    "title": "Papa and the Snake",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "wordless",
+      "funny",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "i-want-that-one",
+    "title": "I Want That One!",
+    "band": "B",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "funny",
+      "rhyme_repetition"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "where-is-bonta",
+    "title": "Where Is Bonta?",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "spotting",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "cat-dog-and-the-yam",
+    "title": "Cat & Dog and the Yam",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "series"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "naughty-noodle",
+    "title": "Naughty Noodle",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "the-royal-toothache",
+    "title": "The Royal Toothache",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "noisy-crows",
+    "title": "Noisy Crows",
+    "band": "B",
+    "shelf": "과학·자연",
+    "info": false,
+    "types": [
+      "sound",
+      "funny",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "who-is-faster",
+    "title": "Who is Faster?",
+    "band": "B",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "animal",
+      "guessing",
+      "opposites"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "achoo",
+    "title": "ACHOO!",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "sound"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "the-scissors-ate-your-cake-mommy",
+    "title": "The Scissors Ate Your Cake, Mommy",
+    "band": "C",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "funny",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "the-walking-mountain",
+    "title": "The Walking Mountain",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "who-bit-the-guava",
+    "title": "Who Bit the Guava?",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "mystery_twist",
+      "guessing",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "tok-tok",
+    "title": "Tok Tok",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "mystery_twist",
+      "sound",
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "rabbit-becomes-a-chef",
+    "title": "Rabbit Becomes a Chef",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "dive",
+    "title": "DIVE!",
+    "band": "C",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "STEM",
+      "animal",
+      "spotting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "gdl",
+    "source_id": "how-does-the-toothpaste-get-into-the-tube",
+    "title": "How Does the Toothpaste Get into the Tube?",
+    "band": "C",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "STEM",
+      "guessing"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  }
+]

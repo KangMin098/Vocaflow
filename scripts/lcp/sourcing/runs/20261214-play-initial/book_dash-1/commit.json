@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-14T04:04:44.474Z",
+  "seed": [
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "woof woof|",
+      "title": "Woof-woof!",
+      "source": "book_dash",
+      "source_id": "woof-woof",
+      "book_id": "cecc5f26-cade-4f2a-9623-4c70db9330fe",
+      "state": "신규"
+    },
+    {
+      "key": "i want to|",
+      "title": "I want to!",
+      "source": "book_dash",
+      "source_id": "i-want-to",
+      "book_id": "42f3b6eb-931a-44c9-901f-d4066b8d8098",
+      "state": "신규"
+    },
+    {
+      "key": "baby babble|",
+      "title": "Baby Babble",
+      "source": "book_dash",
+      "source_id": "baby-babble",
+      "book_id": "7d1d7aea-2e30-4ec5-9b06-52462948b18c",
+      "state": "신규"
+    },
+    {
+      "key": "who is our friend|",
+      "title": "Who is our friend?",
+      "source": "book_dash",
+      "source_id": "who-is-our-friend",
+      "book_id": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+      "state": "신규"
+    },
+    {
+      "key": "hello|",
+      "title": "Hello",
+      "source": "book_dash",
+      "source_id": "hello",
+      "book_id": "c57fa0b6-0377-4b20-ba80-aaa4ed5bb67a",
+      "state": "신규"
+    },
+    {
+      "key": "how do you want your eggs|",
+      "title": "How do you want your eggs?",
+      "source": "book_dash",
+      "source_id": "how-do-you-want-your-eggs",
+      "book_id": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+      "state": "신규"
+    },
+    {
+      "key": "3 doof doofs|",
+      "title": "The 3 Doof-Doofs",
+      "source": "book_dash",
+      "source_id": "the-three-doof-doofs",
+      "book_id": "21f776d3-0004-46fd-80f4-e5da72b4e621",
+      "state": "신규"
+    },
+    {
+      "key": "wiggle jiggle|",
+      "title": "Wiggle Jiggle",
+      "source": "book_dash",
+      "source_id": "wiggle-jiggle",
+      "book_id": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+      "state": "신규"
+    },
+    {
+      "key": "catch that cat|",
+      "title": "Catch That Cat!",
+      "source": "book_dash",
+      "source_id": "catch-that-cat",
+      "book_id": "d21a7da3-4ae7-413b-bfbd-fd6659e502f1",
+      "state": "신규"
+    },
+    {
+      "key": "who took my shoe|",
+      "title": "Who Took My Shoe?",
+      "source": "book_dash",
+      "source_id": "who-took-my-shoe",
+      "book_id": "89029426-c127-407f-ba7d-ab1cce075831",
+      "state": "신규"
+    },
+    {
+      "key": "where is thabo|",
+      "title": "Where is Thabo?",
+      "source": "book_dash",
+      "source_id": "where-is-thabo",
+      "book_id": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+      "state": "신규"
+    },
+    {
+      "key": "what s in the pot|",
+      "title": "What’s In The Pot?",
+      "source": "book_dash",
+      "source_id": "whats-in-the-pot",
+      "book_id": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+      "state": "신규"
+    },
+    {
+      "key": "it wasn t me|",
+      "title": "It Wasn’t Me!",
+      "source": "book_dash",
+      "source_id": "it-wasnt-me",
+      "book_id": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+      "state": "신규"
+    },
+    {
+      "key": "house for mouse|",
+      "title": "A house for Mouse",
+      "source": "book_dash",
+      "source_id": "a-house-for-mouse",
+      "book_id": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+      "state": "신규"
+    },
+    {
+      "key": "let s party|",
+      "title": "Let’s Party!",
+      "source": "book_dash",
+      "source_id": "lets-party",
+      "book_id": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
+      "state": "신규"
+    },
+    {
+      "key": "monkey business|",
+      "title": "Monkey business",
+      "source": "book_dash",
+      "source_id": "monkey-business",
+      "book_id": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+      "state": "신규"
+    },
+    {
+      "key": "elephant in the room|",
+      "title": "The Elephant in the Room",
+      "source": "book_dash",
+      "source_id": "the-elephant-in-the-room",
+      "book_id": "70744de7-e574-4399-b392-e3668bdeb9f5",
+      "state": "신규"
+    },
+    {
+      "key": "amo and the missing mielies|",
+      "title": "Amo and the missing mielies",
+      "source": "book_dash",
+      "source_id": "amo-and-the-missing-mielies",
+      "book_id": "ec01da46-45ac-4907-ab42-f4bbf4ae59c7",
+      "state": "신규"
+    },
+    {
+      "key": "there s an alien in my house|",
+      "title": "There’s an alien in my house!",
+      "source": "book_dash",
+      "source_id": "theres-an-alien-in-my-house",
+      "book_id": "d1c234f4-b1ea-41c3-b10f-f667c042faad",
+      "state": "신규"
+    },
+    {
+      "key": "lost laugh|",
+      "title": "The lost laugh",
+      "source": "book_dash",
+      "source_id": "the-lost-laugh",
+      "book_id": "0a2c67d8-01f9-46b4-9735-60d2446cd8d4",
+      "state": "신규"
+    }
+  ]
+}

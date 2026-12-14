@@ -51,6 +51,8 @@ const {
   ingestFromStoryWeaver,
   ingestFromGdl,
   ingestFromBookDash,
+  ingestFromLetsRead,
+  ingestFromAfricanStorybook,
   ingestFromBloom,
   ingestFromFadedPage,
   mergeAttributionMetadata,
@@ -78,6 +80,8 @@ const INGEST = {
   storyweaver: ingestFromStoryWeaver,
   gdl: ingestFromGdl,
   book_dash: ingestFromBookDash,
+  lets_read: ingestFromLetsRead,
+  african_storybook: ingestFromAfricanStorybook,
   bloom: ingestFromBloom, // BLOOM_API_KEY 없으면 명확한 오류
   faded_page: ingestFromFadedPage,
 }

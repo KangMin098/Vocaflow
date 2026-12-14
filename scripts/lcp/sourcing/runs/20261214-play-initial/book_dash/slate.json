@@ -1,0 +1,355 @@
+[
+  {
+    "source": "book_dash",
+    "source_id": "woof-woof",
+    "title": "Woof-woof!",
+    "band": "A",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "sound",
+      "animal",
+      "feelings"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "i-want-to",
+    "title": "I want to!",
+    "band": "A",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "rhyme_repetition"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "baby-babble",
+    "title": "Baby Babble",
+    "band": "A",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "sound",
+      "rhyme_repetition"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "who-is-our-friend",
+    "title": "Who is our friend?",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "guessing",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "hello",
+    "title": "Hello",
+    "band": "A",
+    "shelf": "과학·자연",
+    "info": false,
+    "types": [
+      "rhyme_repetition"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "how-do-you-want-your-eggs",
+    "title": "How do you want your eggs?",
+    "band": "A",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "guessing",
+      "rhyme_repetition"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "the-three-doof-doofs",
+    "title": "The 3 Doof-Doofs",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "sound",
+      "guessing",
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "wiggle-jiggle",
+    "title": "Wiggle Jiggle",
+    "band": "A",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "sound",
+      "rhyme_repetition",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "catch-that-cat",
+    "title": "Catch That Cat!",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "spotting"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "who-took-my-shoe",
+    "title": "Who Took My Shoe?",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "mystery_twist",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "where-is-thabo",
+    "title": "Where is Thabo?",
+    "band": "B",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "spotting",
+      "funny"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "whats-in-the-pot",
+    "title": "What’s In The Pot?",
+    "band": "B",
+    "shelf": "생활",
+    "info": true,
+    "types": [
+      "guessing",
+      "colours"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "it-wasnt-me",
+    "title": "It Wasn’t Me!",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "a-house-for-mouse",
+    "title": "A house for Mouse",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "animal",
+      "rhyme_repetition"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "lets-party",
+    "title": "Let’s Party!",
+    "band": "B",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "funny",
+      "rhyme_repetition"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "monkey-business",
+    "title": "Monkey business",
+    "band": "B",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "animal",
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "the-elephant-in-the-room",
+    "title": "The Elephant in the Room",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "amo-and-the-missing-mielies",
+    "title": "Amo and the missing mielies",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "mystery_twist",
+      "counting",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "theres-an-alien-in-my-house",
+    "title": "There’s an alien in my house!",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "the-lost-laugh",
+    "title": "The lost laugh",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal",
+      "mystery_twist"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "the-pumpkin-chase",
+    "title": "The Pumpkin Chase",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "you-yes-you",
+    "title": "You! Yes You!",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "maddy-moonas-menagerie",
+    "title": "Maddy Moona’s Menagerie",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "tigs-world",
+    "title": "Tig’s World",
+    "band": "C",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "STEM",
+      "funny"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "book_dash",
+    "source_id": "tones-big-drop",
+    "title": "Tone’s Big Drop",
+    "band": "C",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  }
+]

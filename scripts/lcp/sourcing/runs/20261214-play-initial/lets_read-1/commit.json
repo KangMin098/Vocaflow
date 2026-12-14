@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-14T04:05:00.424Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "hide and seek|cheh",
+      "title": "Hide-and-Seek",
+      "source": "lets_read",
+      "source_id": "a936af44-f536-42f9-ab22-296d563ef8c4",
+      "book_id": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+      "state": "신규"
+    },
+    {
+      "key": "whose voice is this|cheh",
+      "title": "Whose Voice is This?",
+      "source": "lets_read",
+      "source_id": "d4fce4e9-e02b-4c53-9040-260a4f3074f3",
+      "book_id": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+      "state": "신규"
+    },
+    {
+      "key": "knight times|makings",
+      "title": "Knight Times",
+      "source": "lets_read",
+      "source_id": "84bd2b1f-ec70-4cd8-9a57-28ca8221978b",
+      "book_id": "3ea0de22-e341-442f-8ec5-b42f6b9ebdc2",
+      "state": "신규"
+    },
+    {
+      "key": "snip|jimo",
+      "title": "Snip",
+      "source": "lets_read",
+      "source_id": "6f9485a0-7162-408c-a099-fe5a8df6e62b",
+      "book_id": "298d5020-e3f5-4ebb-a037-19072d97c100",
+      "state": "신규"
+    },
+    {
+      "key": "run run run|cheh",
+      "title": "Run, Run, Run!",
+      "source": "lets_read",
+      "source_id": "6177f638-5413-4886-a126-0790dee792c6",
+      "book_id": "baddfef6-9fd9-4c2f-826d-869d0b8069d9",
+      "state": "신규"
+    },
+    {
+      "key": "who s that baby|mukuka",
+      "title": "Who's That Baby?",
+      "source": "lets_read",
+      "source_id": "aae0b7af-fa3b-48e4-b7e8-ec8a06bb25f1",
+      "book_id": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
+      "state": "신규"
+    },
+    {
+      "key": "counting animals|thembanidladla",
+      "title": "Counting Animals",
+      "source": "lets_read",
+      "source_id": "d05442a7-c8d1-4851-bf9f-6b8fb1f4179b",
+      "book_id": "ff09f405-789a-4273-bc8c-635c78971fd8",
+      "state": "신규"
+    },
+    {
+      "key": "colours|priyanka",
+      "title": "Colours",
+      "source": "lets_read",
+      "source_id": "7199941e-963c-4ef4-9019-41e93aa35202",
+      "book_id": "ccf10fa6-3428-4225-a34d-ab6417b19199",
+      "state": "신규"
+    },
+    {
+      "key": "lion runs and the cow walks|cheh",
+      "title": "The Lion Runs and the Cow Walks",
+      "source": "lets_read",
+      "source_id": "9ac7f645-d30b-4648-ac91-f140ae479229",
+      "book_id": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d",
+      "state": "신규"
+    },
+    {
+      "key": "everyone eats|cheh",
+      "title": "Everyone Eats",
+      "source": "lets_read",
+      "source_id": "67a76941-f100-46ac-ab00-0c16d4b5c811",
+      "book_id": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+      "state": "신규"
+    },
+    {
+      "key": "what am i|cuellar",
+      "title": "What Am I?",
+      "source": "lets_read",
+      "source_id": "718e5e8a-60d2-4ed5-a5be-7043cff2b9d4",
+      "book_id": "11838814-3021-46a5-a0f4-d3933d683743",
+      "state": "신규"
+    },
+    {
+      "key": "where is the kitten|cambodia",
+      "title": "Where is the kitten?",
+      "source": "lets_read",
+      "source_id": "e439e564-fcfd-4164-a58c-5854ba182db1",
+      "book_id": "8fbde1ce-e6b9-443f-83e4-897cb136e331",
+      "state": "신규"
+    },
+    {
+      "key": "come back cat|rijsdijk",
+      "title": "Come Back, Cat!",
+      "source": "lets_read",
+      "source_id": "d8922e63-fe1a-4a07-9192-bd031ceacea7",
+      "book_id": "bf99600f-a344-422c-80e1-cbbcf966ecae",
+      "state": "신규"
+    },
+    {
+      "key": "it s a ghost|yadav",
+      "title": "It's a Ghost!",
+      "source": "lets_read",
+      "source_id": "18cf346f-3abe-45ba-bd33-21cc670483b9",
+      "book_id": "0d655f86-599e-4073-bf94-a6b5c6857d76",
+      "state": "신규"
+    },
+    {
+      "key": "playtime|sanjay",
+      "title": "Playtime",
+      "source": "lets_read",
+      "source_id": "c97206d4-3362-4670-8443-da9f185a814b",
+      "book_id": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+      "state": "신규"
+    },
+    {
+      "key": "puppy s birthday party|khensonema",
+      "title": "Puppy's Birthday Party",
+      "source": "lets_read",
+      "source_id": "fddde1e5-61ec-410b-b80f-d2e869b52c2e",
+      "book_id": "517afe70-3165-4256-9e04-651f4d7b8b32",
+      "state": "신규"
+    },
+    {
+      "key": "spot and spike|sharma",
+      "title": "Spot and Spike",
+      "source": "lets_read",
+      "source_id": "05b3ad59-591d-437a-b09e-63e28b1c6619",
+      "book_id": "f1e26d10-3c4f-4163-b392-555fa5b20fed",
+      "state": "신규"
+    },
+    {
+      "key": "naughty dog|bannerjee",
+      "title": "Naughty Dog",
+      "source": "lets_read",
+      "source_id": "c93dc3a0-23cd-4a09-b91d-bf14f5253565",
+      "book_id": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+      "state": "신규"
+    },
+    {
+      "key": "put it here|cambodia",
+      "title": "Put it Here",
+      "source": "lets_read",
+      "source_id": "24bd813e-81a4-4c7d-9f38-8f797987c3c4",
+      "book_id": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+      "state": "신규"
+    },
+    {
+      "key": "what s ameena up to|banerjee",
+      "title": "What's Ameena Up To?",
+      "source": "lets_read",
+      "source_id": "1afe889c-1b97-4094-8c3b-f357ff495ae8",
+      "book_id": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+      "state": "신규"
+    }
+  ]
+}

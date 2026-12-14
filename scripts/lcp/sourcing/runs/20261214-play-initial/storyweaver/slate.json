@@ -1,0 +1,486 @@
+[
+  {
+    "source": "storyweaver",
+    "source_id": "11986-who-is-it",
+    "title": "Who is it?",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "guessing",
+      "animal",
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "139254-ikru-s-first-day-of-school",
+    "title": "Ikru's First Day of School",
+    "band": "A",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "wordless",
+      "feelings"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "14209-springloaded",
+    "title": "Springloaded",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "wordless"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "14178-fly-by-bye",
+    "title": "Fly By Bye!",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "wordless",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "45754-toast",
+    "title": "Toast",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "wordless",
+      "funny",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "590649-my-yellow-umbrella",
+    "title": "My Yellow Umbrella",
+    "band": "A",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "wordless",
+      "colours"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "8040-colours-on-the-street",
+    "title": "Colours on the Street",
+    "band": "A",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "colours",
+      "spotting"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "24828-scratch-scratch-scratch",
+    "title": "Scratch! Scratch! Scratch!",
+    "band": "A",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "sound",
+      "rhyme_repetition",
+      "funny"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "15458-ting-tong",
+    "title": "Ting Tong",
+    "band": "A",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "sound",
+      "funny"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "409-colours-of-nature",
+    "title": "Colours of Nature",
+    "band": "A",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "colours",
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "269546-circles-in-the-park",
+    "title": "Circles in the Park",
+    "band": "A",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "spotting",
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "2-smile-please",
+    "title": "Smile Please!",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "animal",
+      "rhyme_repetition"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "332-bheema-the-sleepyhead",
+    "title": "Bheema, the Sleepyhead",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "animal",
+      "funny"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "137-can-and-can-t",
+    "title": "Can and Can't",
+    "band": "B",
+    "shelf": "생활",
+    "info": false,
+    "types": [
+      "rhyme_repetition",
+      "opposites",
+      "series"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "60812-the-roti-roll",
+    "title": "The Roti Roll",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "60809-the-lion-s-howdah",
+    "title": "The Lion's  Howdah",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "21616-who-ate-all-that-up",
+    "title": "Who Ate All That Up?",
+    "band": "B",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "guessing",
+      "animal",
+      "series"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "641131-the-rat-in-the-cat",
+    "title": "The Rat in the Cat",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "rhyme_repetition"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "39695-young-or-old",
+    "title": "Young or Old?",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "opposites",
+      "funny"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "95108-wet-or-dry",
+    "title": "Wet or Dry",
+    "band": "B",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "opposites",
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "54021-have-you-seen-sundari",
+    "title": "Have You Seen Sundari?",
+    "band": "B",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "spotting",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "61292-animal-homes",
+    "title": "Animal Homes",
+    "band": "B",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "animal",
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "208-too-many-bananas",
+    "title": "Too Many Bananas",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "series"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "876-mouse-in-the-house",
+    "title": "Mouse in the House",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "122-no-smiles-today",
+    "title": "No Smiles Today",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "feelings"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "946-too-much-noise",
+    "title": "Too Much Noise",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "sound",
+      "series"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "10115-what-s-neema-eating-today",
+    "title": "What's Neema Eating Today?",
+    "band": "C",
+    "shelf": "세계·사람",
+    "info": true,
+    "types": [
+      "guessing",
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "1208-singing-in-the-rain",
+    "title": "Singing in the Rain",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "sound",
+      "feelings"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "24355-little-ant-s-big-plan",
+    "title": "Little Ant's Big Plan",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "56272-the-pig-with-the-runaway-tail",
+    "title": "The Pig With The Runaway Tail",
+    "band": "C",
+    "shelf": "이야기",
+    "info": false,
+    "types": [
+      "funny",
+      "animal"
+    ],
+    "fun": 5,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "10823-i-spy",
+    "title": "I Spy!",
+    "band": "C",
+    "shelf": "생활",
+    "info": true,
+    "types": [
+      "spotting",
+      "counting",
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "122938-how-to-catch-the-wind",
+    "title": "How to Catch the Wind",
+    "band": "C",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "funny",
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "51422-one-three-five-help",
+    "title": "One, Three, Five, HELP!",
+    "band": "C",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "counting",
+      "funny",
+      "animal"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  },
+  {
+    "source": "storyweaver",
+    "source_id": "103863-tiger-tiger-where-are-you",
+    "title": "Tiger, Tiger, Where Are You?",
+    "band": "C",
+    "shelf": "과학·자연",
+    "info": true,
+    "types": [
+      "spotting",
+      "animal",
+      "STEM"
+    ],
+    "fun": 4,
+    "slate": "20261214-play-initial"
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "committed_at": "2026-12-14T04:04:37.336Z",
+  "seed": [
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 17,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "my egg|baloyi",
+      "title": "My Egg",
+      "source": "african_storybook",
+      "source_id": "38825",
+      "book_id": "db1eaef8-b329-4142-baff-d385b5277043",
+      "state": "신규"
+    },
+    {
+      "key": "why frog is so ugly|folktale",
+      "title": "Why Frog is so ugly",
+      "source": "african_storybook",
+      "source_id": "7205",
+      "book_id": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+      "state": "신규"
+    },
+    {
+      "key": "naka and nala talk about space|ramagoshi",
+      "title": "Naka and Nala talk about space",
+      "source": "african_storybook",
+      "source_id": "110601",
+      "book_id": "045c8f20-290d-4b1b-bf71-0960b8d25a55",
+      "state": "신규"
+    },
+    {
+      "key": "listen to my body|noni",
+      "title": "Listen to my body",
+      "source": "african_storybook",
+      "source_id": "13202",
+      "book_id": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
+      "state": "신규"
+    },
+    {
+      "key": "curious baby elephant|baker",
+      "title": "Curious baby elephant",
+      "source": "african_storybook",
+      "source_id": "1881",
+      "book_id": "59654648-761a-4d26-b9c4-b1a053b2749d",
+      "state": "신규"
+    },
+    {
+      "key": "race|folktale",
+      "title": "The race",
+      "source": "african_storybook",
+      "source_id": "9299",
+      "book_id": "7af5ad7b-d782-4ecd-b955-d29e8d4a437a",
+      "state": "신규"
+    },
+    {
+      "key": "who is following orok|ikpoko",
+      "title": "Who is following Orok?",
+      "source": "african_storybook",
+      "source_id": "52929",
+      "book_id": "d7fbca52-f443-4171-8950-f715744cf912",
+      "state": "신규"
+    },
+    {
+      "key": "crossing the river|storybook",
+      "title": "Crossing the river",
+      "source": "african_storybook",
+      "source_id": "32509",
+      "book_id": "ff36bd2e-428d-4d7a-970d-1822f839d149",
+      "state": "신규"
+    },
+    {
+      "key": "have you ever seen|werna",
+      "title": "Have you ever seen?",
+      "source": "african_storybook",
+      "source_id": "33968",
+      "book_id": "6b7c1520-0214-45be-ae87-86c928e77e50",
+      "state": "신규"
+    },
+    {
+      "key": "rats|books",
+      "title": "Rats!",
+      "source": "african_storybook",
+      "source_id": "10474",
+      "book_id": "129db02b-7be0-4c85-94d1-fac3f0c7824d",
+      "state": "신규"
+    },
+    {
+      "key": "pig that wouldn t listen|mguye",
+      "title": "Pig that wouldn\\'t listen",
+      "source": "african_storybook",
+      "source_id": "19470",
+      "book_id": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
+      "state": "신규"
+    },
+    {
+      "key": "sticky doll|folktale",
+      "title": "The sticky doll",
+      "source": "african_storybook",
+      "source_id": "32228",
+      "book_id": "f7c7c354-2908-411c-ac2e-d67f99f8dc89",
+      "state": "신규"
+    },
+    {
+      "key": "i will catch it|kekana",
+      "title": "I will catch it!",
+      "source": "african_storybook",
+      "source_id": "320401",
+      "book_id": "da9241a2-7b16-49b7-a833-bc90546ae2b5",
+      "state": "신규"
+    },
+    {
+      "key": "frog escapes death|joyce",
+      "title": "Frog escapes death",
+      "source": "african_storybook",
+      "source_id": "441801",
+      "book_id": "df7b4ab9-5a46-4d3d-8d53-da3292cd6393",
+      "state": "신규"
+    },
+    {
+      "key": "elephant s nose|storybook",
+      "title": "Elephant\\'s nose",
+      "source": "african_storybook",
+      "source_id": "15093",
+      "book_id": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+      "state": "신규"
+    },
+    {
+      "key": "rain for nomvula|bikitsha",
+      "title": "Rain for Nomvula",
+      "source": "african_storybook",
+      "source_id": "9830",
+      "book_id": "becf49ab-e277-42ce-a3b0-c29453997c31",
+      "state": "신규"
+    },
+    {
+      "key": "khalai talks to plants|nafula",
+      "title": "Khalai talks to plants",
+      "source": "african_storybook",
+      "source_id": "13545",
+      "book_id": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+      "state": "신규"
+    }
+  ]
+}

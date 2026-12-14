@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-14T04:04:27.612Z",
+  "seed": [
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "out in the garden|team",
+      "title": "Out in the garden",
+      "source": "african_storybook",
+      "source_id": "32491",
+      "book_id": "49546e2d-2652-4008-b46f-2784e4982082",
+      "state": "신규"
+    },
+    {
+      "key": "cow with one horn|ranoosi",
+      "title": "Cow with one horn",
+      "source": "african_storybook",
+      "source_id": "9622",
+      "book_id": "4782384e-d827-4dcd-ba8e-974883e70dfd",
+      "state": "신규"
+    },
+    {
+      "key": "how far|simon",
+      "title": "How far?",
+      "source": "african_storybook",
+      "source_id": "34271",
+      "book_id": "48fec0bc-6451-4e6e-b8c3-991843cd37ef",
+      "state": "신규"
+    },
+    {
+      "key": "my red ball|ranoosi",
+      "title": "My red ball",
+      "source": "african_storybook",
+      "source_id": "13308",
+      "book_id": "9068c946-3273-4d20-9850-ea5a2e941174",
+      "state": "신규"
+    },
+    {
+      "key": "my school clothes|storybook",
+      "title": "My school clothes",
+      "source": "african_storybook",
+      "source_id": "31708",
+      "book_id": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+      "state": "신규"
+    },
+    {
+      "key": "face|books",
+      "title": "Face",
+      "source": "african_storybook",
+      "source_id": "23135",
+      "book_id": "fe881492-7c15-4aaa-8670-4f6d3d79952d",
+      "state": "신규"
+    },
+    {
+      "key": "body|books",
+      "title": "Body",
+      "source": "african_storybook",
+      "source_id": "22996",
+      "book_id": "50b0d840-42a3-40e3-9e54-d92c167367a4",
+      "state": "신규"
+    },
+    {
+      "key": "disobedience|nafula",
+      "title": "Disobedience!",
+      "source": "african_storybook",
+      "source_id": "20907",
+      "book_id": "e71836df-f36a-4724-b618-a8806812fa04",
+      "state": "신규"
+    },
+    {
+      "key": "is it salt or sugar|samson",
+      "title": "Is it salt or sugar",
+      "source": "african_storybook",
+      "source_id": "34275",
+      "book_id": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+      "state": "신규"
+    },
+    {
+      "key": "run rabbit run|storybook",
+      "title": "Run Rabbit run!",
+      "source": "african_storybook",
+      "source_id": "20888",
+      "book_id": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+      "state": "신규"
+    },
+    {
+      "key": "bobby falls|ledwaba",
+      "title": "Bobby falls",
+      "source": "african_storybook",
+      "source_id": "38843",
+      "book_id": "97fe6567-83e1-497e-9531-205a10f40e58",
+      "state": "신규"
+    },
+    {
+      "key": "my cat is hiding|schechter",
+      "title": "My cat is hiding",
+      "source": "african_storybook",
+      "source_id": "32340",
+      "book_id": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+      "state": "신규"
+    },
+    {
+      "key": "where is my bat|chavan",
+      "title": "Where is my bat?",
+      "source": "african_storybook",
+      "source_id": "2615",
+      "book_id": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+      "state": "신규"
+    },
+    {
+      "key": "who is big|saunders",
+      "title": "Who is big?",
+      "source": "african_storybook",
+      "source_id": "11703",
+      "book_id": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+      "state": "신규"
+    },
+    {
+      "key": "dancing goat|folktale",
+      "title": "The dancing goat",
+      "source": "african_storybook",
+      "source_id": "8392",
+      "book_id": "3bc9bf8f-3eaf-4ca5-98c1-84b11b188021",
+      "state": "신규"
+    },
+    {
+      "key": "cooking game|folktale",
+      "title": "The cooking game",
+      "source": "african_storybook",
+      "source_id": "6993",
+      "book_id": "a490d67e-8d62-44ea-920c-add2b80afb33",
+      "state": "신규"
+    },
+    {
+      "key": "staring game|folktale",
+      "title": "The staring game",
+      "source": "african_storybook",
+      "source_id": "8554",
+      "book_id": "3c9e9117-850c-4218-9c85-11d08aa7fef2",
+      "state": "신규"
+    },
+    {
+      "key": "funny story|ranoosi",
+      "title": "Funny story",
+      "source": "african_storybook",
+      "source_id": "13306",
+      "book_id": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+      "state": "신규"
+    },
+    {
+      "key": "selemeng s cats|ranoosi",
+      "title": "Selemeng\\'s cats",
+      "source": "african_storybook",
+      "source_id": "12155",
+      "book_id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+      "state": "신규"
+    },
+    {
+      "key": "monkey eats his own tail|folktale",
+      "title": "Monkey eats his own tail",
+      "source": "african_storybook",
+      "source_id": "16574",
+      "book_id": "0face907-f523-410c-8404-418a678bbe58",
+      "state": "신규"
+    }
+  ]
+}

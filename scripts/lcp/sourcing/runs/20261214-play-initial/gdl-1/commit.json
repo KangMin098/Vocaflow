@@ -1,0 +1,157 @@
+{
+  "committed_at": "2026-12-14T04:04:54.043Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 18,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "dog s day|",
+      "title": "Dog's Day",
+      "source": "gdl",
+      "source_id": "dogs-day",
+      "book_id": "0a567106-bcbe-483a-b62e-4a923ff87783",
+      "state": "신규"
+    },
+    {
+      "key": "goldfish genius|",
+      "title": "Goldfish Genius",
+      "source": "gdl",
+      "source_id": "goldfish-genius",
+      "book_id": "41899eef-9d90-4030-8b87-c00a774842af",
+      "state": "신규"
+    },
+    {
+      "key": "papa and the snake|",
+      "title": "Papa and the Snake",
+      "source": "gdl",
+      "source_id": "papa-and-the-snake",
+      "book_id": "9d7e925c-62ea-4f62-995e-147a074582a7",
+      "state": "신규"
+    },
+    {
+      "key": "i want that one|",
+      "title": "I Want That One!",
+      "source": "gdl",
+      "source_id": "i-want-that-one",
+      "book_id": "1ce22216-9c56-4f0b-96f3-d048822fd7d8",
+      "state": "신규"
+    },
+    {
+      "key": "where is bonta|",
+      "title": "Where Is Bonta?",
+      "source": "gdl",
+      "source_id": "where-is-bonta",
+      "book_id": "7a6f46de-1a51-4122-8e0d-75c6262384c1",
+      "state": "신규"
+    },
+    {
+      "key": "cat dog and the yam|",
+      "title": "Cat & Dog and the Yam",
+      "source": "gdl",
+      "source_id": "cat-dog-and-the-yam",
+      "book_id": "11b79b03-08cb-4343-9306-d1367e051a48",
+      "state": "신규"
+    },
+    {
+      "key": "naughty noodle|",
+      "title": "Naughty Noodle",
+      "source": "gdl",
+      "source_id": "naughty-noodle",
+      "book_id": "6b57fe4b-4871-4641-97c8-4b71d1f7b1e6",
+      "state": "신규"
+    },
+    {
+      "key": "royal toothache|",
+      "title": "The Royal Toothache",
+      "source": "gdl",
+      "source_id": "the-royal-toothache",
+      "book_id": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+      "state": "신규"
+    },
+    {
+      "key": "noisy crows|",
+      "title": "Noisy Crows",
+      "source": "gdl",
+      "source_id": "noisy-crows",
+      "book_id": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
+      "state": "신규"
+    },
+    {
+      "key": "who is faster|",
+      "title": "Who is Faster?",
+      "source": "gdl",
+      "source_id": "who-is-faster",
+      "book_id": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+      "state": "신규"
+    },
+    {
+      "key": "achoo|",
+      "title": "ACHOO!",
+      "source": "gdl",
+      "source_id": "achoo",
+      "book_id": "458dd71c-7055-493d-bc08-16905004d333",
+      "state": "신규"
+    },
+    {
+      "key": "scissors ate your cake mommy|",
+      "title": "The Scissors Ate Your Cake, Mommy",
+      "source": "gdl",
+      "source_id": "the-scissors-ate-your-cake-mommy",
+      "book_id": "8aa87fd0-d5a4-4463-b489-d6d4d6a427f8",
+      "state": "신규"
+    },
+    {
+      "key": "walking mountain|",
+      "title": "The Walking Mountain",
+      "source": "gdl",
+      "source_id": "the-walking-mountain",
+      "book_id": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+      "state": "신규"
+    },
+    {
+      "key": "who bit the guava|",
+      "title": "Who Bit the Guava?",
+      "source": "gdl",
+      "source_id": "who-bit-the-guava",
+      "book_id": "96636938-b991-4d3d-8901-914b8686765c",
+      "state": "신규"
+    },
+    {
+      "key": "tok tok|",
+      "title": "Tok Tok",
+      "source": "gdl",
+      "source_id": "tok-tok",
+      "book_id": "482b9330-12a2-421b-b938-b81b9272caa9",
+      "state": "신규"
+    },
+    {
+      "key": "rabbit becomes a chef|",
+      "title": "Rabbit Becomes a Chef",
+      "source": "gdl",
+      "source_id": "rabbit-becomes-a-chef",
+      "book_id": "295504f6-bf1a-4be7-8af7-63ff1db09f54",
+      "state": "신규"
+    },
+    {
+      "key": "dive|",
+      "title": "DIVE!",
+      "source": "gdl",
+      "source_id": "dive",
+      "book_id": "49114885-94d2-467a-806e-a28d846d81ce",
+      "state": "신규"
+    },
+    {
+      "key": "how does the toothpaste get into the tube|",
+      "title": "How Does the Toothpaste Get into the Tube?",
+      "source": "gdl",
+      "source_id": "how-does-the-toothpaste-get-into-the-tube",
+      "book_id": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+      "state": "신규"
+    }
+  ]
+}

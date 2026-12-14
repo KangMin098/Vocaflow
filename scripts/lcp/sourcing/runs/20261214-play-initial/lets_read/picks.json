@@ -1,0 +1,538 @@
+{
+  "source": "lets_read",
+  "picks": [
+    {
+      "source_id": "a936af44-f536-42f9-ab22-296d563ef8c4",
+      "title": "Hide-and-Seek",
+      "band": "A",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "spotting",
+        "guessing"
+      ],
+      "fun": 5,
+      "why": "엄마와 숨바꼭질하며 무엇을 찾을지 맞히는 25낱말 책이라 아이가 바로 참여한다. 찾기 놀이 속 짧은 낱말을 반복해 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "d4fce4e9-e02b-4c53-9040-260a4f3074f3",
+      "title": "Whose Voice is This?",
+      "band": "A",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "guessing",
+        "sound",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "농장 동물 소리를 듣고 누구인지 맞히는 놀이 책이다. 동물 이름과 울음소리 흉내말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "84bd2b1f-ec70-4cd8-9a57-28ca8221978b",
+      "title": "Knight Times",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "series"
+      ],
+      "fun": 4,
+      "why": "말썽꾸러기 용을 쫓는 추격전이라 35낱말만으로도 신난다. 짧은 동작 낱말을 그림과 함께 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "6f9485a0-7162-408c-a099-fe5a8df6e62b",
+      "title": "Snip",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "wordless",
+        "funny"
+      ],
+      "fun": 4,
+      "why": "가위 하나로 장난꾸러기 남매의 하루가 뒤집히는 글 없는 책이다. 그림을 보며 무슨 일이 생겼는지 말로 꺼내 본다.",
+      "cautions": []
+    },
+    {
+      "source_id": "6177f638-5413-4886-a126-0790dee792c6",
+      "title": "Run, Run, Run!",
+      "band": "A",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "animal",
+        "rhyme_repetition",
+        "guessing"
+      ],
+      "fun": 4,
+      "why": "동물들이 무언가를 피해 달리는데 무엇인지 궁금해진다. Run 반복으로 동작 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "aae0b7af-fa3b-48e4-b7e8-ec8a06bb25f1",
+      "title": "Who's That Baby?",
+      "band": "A",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "guessing"
+      ],
+      "fun": 4,
+      "why": "놀러 온 새 아기가 누구인지 짐작하는 맞히기 책이다. 가족 낱말을 짧게 반복한다.",
+      "cautions": []
+    },
+    {
+      "source_id": "d05442a7-c8d1-4851-bf9f-6b8fb1f4179b",
+      "title": "Counting Animals",
+      "band": "A",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "counting",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "목마른 정글 동물들이 물 마시러 오는 장면을 함께 센다. 숫자와 동물 이름을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "7199941e-963c-4ef4-9019-41e93aa35202",
+      "title": "Colours",
+      "band": "A",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "colours",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "흰곰이 새 색을 하나씩 좋아하게 되며 무지개 세상을 구경한다. 색깔 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "9ac7f645-d30b-4648-ac91-f140ae479229",
+      "title": "The Lion Runs and the Cow Walks",
+      "band": "A",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "animal",
+        "opposites"
+      ],
+      "fun": 4,
+      "why": "뛰는 사자와 걷는 소처럼 동물마다 다른 움직임을 비교한다. run·walk 같은 동작 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "67a76941-f100-46ac-ab00-0c16d4b5c811",
+      "title": "Everyone Eats",
+      "band": "A",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "animal",
+        "guessing"
+      ],
+      "fun": 4,
+      "why": "동물마다 좋아하는 먹이를 찾아 짝지어 본다. 동물·음식 낱말과 eat 문형을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "718e5e8a-60d2-4ed5-a5be-7043cff2b9d4",
+      "title": "What Am I?",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "guessing"
+      ],
+      "fun": 5,
+      "why": "\"나는 무엇일까?\" 수수께끼로 이어져 끝까지 정답을 맞히고 싶어진다. 질문 문형 What am I?를 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "e439e564-fcfd-4164-a58c-5854ba182db1",
+      "title": "Where is the kitten?",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "spotting",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "숨은 새끼 고양이를 페이지마다 같이 찾는 숨바꼭질 책이다. Where is…? 질문과 위치 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "d8922e63-fe1a-4a07-9192-bd031ceacea7",
+      "title": "Come Back, Cat!",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "animal",
+        "funny"
+      ],
+      "fun": 4,
+      "why": "제멋대로 집을 나가는 고양이가 돌아올지 궁금해진다. Come back! 같은 짧은 명령 문형을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "18cf346f-3abe-45ba-bd33-21cc670483b9",
+      "title": "It's a Ghost!",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "mystery_twist"
+      ],
+      "fun": 5,
+      "why": "남을 놀래던 유령이 쉬운 상대를 찾는 반전이 웃기다. 짧은 반복 문장으로 이야기를 따라간다.",
+      "cautions": []
+    },
+    {
+      "source_id": "c97206d4-3362-4670-8443-da9f185a814b",
+      "title": "Playtime",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny"
+      ],
+      "fun": 4,
+      "why": "웃기는 단짝 골루와 초투의 장난 소동이 짧고 유쾌하다. 놀이 관련 동사를 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "fddde1e5-61ec-410b-b80f-d2e869b52c2e",
+      "title": "Puppy's Birthday Party",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal",
+        "mystery_twist"
+      ],
+      "fun": 5,
+      "why": "깜짝 생일파티를 준비했는데 주인공 강아지가 사라지는 소동이다. 생일·찾기 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "05b3ad59-591d-437a-b09e-63e28b1c6619",
+      "title": "Spot and Spike",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "mystery_twist",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "평범해 보이는 스팟의 영리한 계획이 반전을 준다. 비교·성격 낱말을 짧은 문장으로 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "c93dc3a0-23cd-4a09-b91d-bf14f5253565",
+      "title": "Naughty Dog",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "꼬리를 흔들고 싶어진다는 말썽꾸러기 강아지 이야기다. 짧은 반복 문장과 동작 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "24bd813e-81a4-4c7d-9f38-8f797987c3c4",
+      "title": "Put it Here",
+      "band": "B",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "말썽쟁이 원숭이가 물건을 엉뚱한 데 두는 장면마다 웃음이 난다. Put it here 문형과 위치 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "1afe889c-1b97-4094-8c3b-f357ff495ae8",
+      "title": "What's Ameena Up To?",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "guessing",
+        "mystery_twist"
+      ],
+      "fun": 4,
+      "why": "졸린 일요일 아미나가 무엇을 꾸미는지 모두 궁금해 죽겠다는 책이다. 끝까지 추측하며 동작 문장을 읽는다.",
+      "cautions": []
+    },
+    {
+      "source_id": "e211c8bf-9d9e-4170-b376-a59e81a1eef0",
+      "title": "Snail Speeds Up!",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "animal",
+        "funny"
+      ],
+      "fun": 4,
+      "why": "느린 달팽이가 사촌 생일 파티에 제때 갈 수 있을지 조마조마하다. 빠르다·느리다 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "bded6b10-70cb-4602-afbd-514c9018bee0",
+      "title": "Foxy Joxy Plays a Trick",
+      "band": "B",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "folktale",
+        "animal",
+        "mystery_twist"
+      ],
+      "fun": 4,
+      "why": "수박 파는 여우의 속임수에 동물들이 맞서는 꾀 이야기다. 동물 이름과 짧은 대화 문장을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "ae31ac17-7afe-4b73-b8ab-36fccb869dce",
+      "title": "The Day It Rained Fish",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "곰의 생일날 하늘에서 물고기가 쏟아지는 엉뚱한 사건이다. 날씨·사건 문장으로 짧은 줄거리를 읽는다.",
+      "cautions": []
+    },
+    {
+      "source_id": "a96c323a-3590-4169-a0a5-b6e9ba224b40",
+      "title": "Topsy Turvy",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "mystery_twist",
+        "funny"
+      ],
+      "fun": 5,
+      "why": "집에서 모든 게 뒤집히는 이유를 찾는 수수께끼 같은 책이다. 원인 추측과 위치·상태 표현을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "817a35bb-1e0a-4008-9e5f-82e8a052a749",
+      "title": "Under My Bed",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "mystery_twist",
+        "spotting"
+      ],
+      "fun": 5,
+      "why": "침대 밑에 이상한 게 숨어 있다는 설정이 호기심을 끈다. 무엇을 발견했는지 추리하며 문장을 읽는다.",
+      "cautions": []
+    },
+    {
+      "source_id": "4e6a8d74-53f0-46f7-9162-4e44ec20fe7c",
+      "title": "Animal Hide-and-Seek",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "spotting",
+        "funny",
+        "animal"
+      ],
+      "fun": 5,
+      "why": "몸집 큰 코뿔소가 숨바꼭질에 숨을 곳을 찾는 웃긴 상황이다. 숨기·찾기 문장과 동물 이름을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "222fab11-87b7-4128-b9e4-4fafac21f9ea",
+      "title": "Hatchu! Ha-aaa-tchu!",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "sound"
+      ],
+      "fun": 5,
+      "why": "하추람의 재채기가 온 마을을 뒤집는 소동이다. 소리 흉내와 원인-결과 줄거리를 따라간다.",
+      "cautions": []
+    },
+    {
+      "source_id": "ee3789c5-a78a-40af-8325-2bcaa5932d57",
+      "title": "Grandma's Glasses",
+      "band": "C",
+      "shelf": "생활",
+      "info": false,
+      "types": [
+        "mystery_twist",
+        "funny"
+      ],
+      "fun": 5,
+      "why": "늘 안경을 잃어버리는 할머니를 위해 탐정이 나선다. 찾기·추리 표현을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "08cb2e82-5fc3-4a29-bd73-fcbe6939b536",
+      "title": "Secret Owner",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "mystery_twist"
+      ],
+      "fun": 4,
+      "why": "가방 도둑을 아무도 자백하지 않아 진짜 범인을 추리한다. 질문과 단서 문장을 읽는다.",
+      "cautions": []
+    },
+    {
+      "source_id": "e4c34958-d112-4c98-9415-c56b612c5cc3",
+      "title": "Where is Gogo?",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "mystery_twist",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "텅 빈 우리를 보고 사라진 친구 고고를 찾아 나서는 모험이다. Where is…? 질문으로 탐색을 이어 간다.",
+      "cautions": []
+    },
+    {
+      "source_id": "069960e2-8c31-4abe-9037-a66b91a525a6",
+      "title": "Colorful Birds",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "folktale",
+        "colours",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "모든 새가 하얗던 옛날 마법 할아버지가 색을 입혀 주는 옛이야기다. 색깔과 새 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "493dedac-aee0-4edd-82b4-3b6a65ab373b",
+      "title": "Why Hippos Have No Hair",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "folktale",
+        "funny",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "하마에게 털이 없는 이유를 들려주는 엉뚱한 민담이다. 왜-이유 이야기 구조와 동물 낱말을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "09848550-5759-4eda-9bd6-63069729ec1d",
+      "title": "Hippo Wants to Dance",
+      "band": "C",
+      "shelf": "이야기",
+      "info": false,
+      "types": [
+        "funny",
+        "animal"
+      ],
+      "fun": 4,
+      "why": "하마가 춤추면 다른 동물들이 곤란해지는 우스운 상황이다. 동작 낱말과 짧은 대화를 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "69bd5e94-15cd-4b82-b2e9-04ca819527fd",
+      "title": "Look Up",
+      "band": "C",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "spotting",
+        "STEM"
+      ],
+      "fun": 4,
+      "why": "고개를 들어 새·박쥐·비행기를 구분하는 찾기 책이다. 하늘을 나는 것들의 이름과 비교 표현을 익힌다.",
+      "cautions": []
+    },
+    {
+      "source_id": "b5c3cbf4-cfc5-49b4-88c6-d7289b2c476e",
+      "title": "Goby's Noisy Best Friend",
+      "band": "C",
+      "shelf": "과학·자연",
+      "info": true,
+      "types": [
+        "animal",
+        "STEM",
+        "funny"
+      ],
+      "fun": 4,
+      "why": "다리 없는 망둥이와 시끄러운 딱총새우가 바다 밑 굴에서 함께 사는 단짝 이야기다. 바다 생물 낱말과 함께 사는 관계를 익힌다.",
+      "cautions": []
+    }
+  ],
+  "runners_up": [
+    {
+      "source_id": "4f0efc85-110c-498c-89a5-7b163aff105f",
+      "title": "Mouse in the House",
+      "reason": "Mouse in the House — 재미있으나 B 섬 정원 초과"
+    },
+    {
+      "source_id": "cf552701-55ef-49b7-a9ca-dddc7bf1a9ef",
+      "title": "The Day the Vegetables Came to School",
+      "reason": "채소가 학교에 오는 설정이 재밌으나 458낱말로 C 상한 근접"
+    },
+    {
+      "source_id": "e216086b-a4ec-4740-bbfa-25910af4a71c",
+      "title": "Tiger's Delicious Treats",
+      "reason": "Tiger's Delicious Treats — 468낱말"
+    },
+    {
+      "source_id": "3768919d-f491-49d7-bce5-3acbcdcb4b17",
+      "title": "Avani and the Pea Plant",
+      "reason": "Avani and the Pea Plant 범인 찾기 — C 정원 초과"
+    },
+    {
+      "source_id": "b43ab124-2579-4370-939b-d31688eacc4d",
+      "title": "What's In the Pot?",
+      "reason": "What's In the Pot? — C 정원 초과"
+    },
+    {
+      "source_id": "83ff63bb-e9c4-48bb-a165-b9cc3cf98604",
+      "title": "Cat & Dog and the Butterfly",
+      "reason": "Cat & Dog 시리즈 — rights hold"
+    },
+    {
+      "source_id": "c5a79c83-ad97-484e-adf1-01e775aa380c",
+      "title": "Pong Pong! The Amazing Power of Flower Farts",
+      "reason": "Pong Pong! — rights hold"
+    }
+  ],
+  "notes": "AI 선정(ai_review). 섬 {\"A\":10,\"B\":12,\"C\":13} · 서가 {\"생활\":4,\"과학·자연\":7,\"이야기\":24} · 정보책 7/35 (원천 정보책 중 재미 4 이상이 적어 30%에 못 미침). rights hold 책은 제외.",
+  "dedup_note": "원천 간 같은 제목은 우선순위(lets_read>african_storybook>gdl>book_dash>storyweaver) 한 권만"
+}
