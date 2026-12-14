@@ -91,10 +91,10 @@
   .book-feature-card__cover { display: flex; align-items: center; width: 90px; height: 120px; padding: 12px; background: var(--bg); font: 500 14px/1.2 var(--font-serif); }
   /* Growth: 열린 큰 제목 다음, 기억 기록과 최근 흐름을 나란히 읽는다.
      단일 좁은 카드 열과 판 안의 흰 판을 없애고 데이터/조회는 기존 부품을 유지한다. */
-  .dashboard-reference { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px 72px; padding-top: 18px; }
-  .dashboard-reference > header { grid-column: 1 / -1; min-height: 240px; align-items: center; }
+  .dashboard-reference { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px 72px; padding-top: 18px; }
+  .dashboard-reference > header { grid-column: 1 / -1; min-height: 0; align-items: center; }
   .dashboard-reference > header h1 { max-width: 20ch; font-size: 44px; }
-  .dashboard-reference > header .reference-scene { width: 280px; }
+  .dashboard-reference > header .reference-scene { width: 180px; }
   .dashboard-reference > div > h2 { font-size: 26px; }
   .dashboard-reference h2 { margin-top: 0; }
   .dashboard-reference__memory > h2,
