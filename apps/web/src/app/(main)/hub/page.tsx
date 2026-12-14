@@ -99,7 +99,7 @@ export default async function HubPage() {
               </PromoLink>
             )}
             <h1
-              className="vf-rise mt-7 max-w-[22ch] break-keep font-display text-[length:var(--fs-44)] font-[400] leading-[1.06] tracking-[-0.03em] text-[var(--t1)] md:text-[64px]"
+              className="vf-rise mt-7 max-w-[22ch] break-keep [text-wrap:balance] font-display text-[32px] sm:text-[length:var(--fs-44)] font-[400] leading-[1.06] tracking-[-0.03em] text-[var(--t1)] md:text-[64px]"
               style={{ '--rise-delay': '50ms' } as CSSProperties}
             >
               <span className="lg:hidden">읽을 것, 외울 것, <br className="sm:hidden" />
