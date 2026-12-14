@@ -1,0 +1,62 @@
+// apps/web/src/lib/play-content/today-book-shelf.ts
+/**
+ * 승인된 책 꾸러미(play_book_bundles) → 오늘의 책(TodayBook). 순수 함수 — 서버 읽기는 app/kids/_data/today-book-server.ts.
+ * 받는 조건(§6·§8): 꾸러미 status='approved', elements.level(섬 1~6), 오늘의 책 재료(낭독 소리·쪽별 글·내용 질문 3개)가 모두 있고
+ * 쪽마다 삽화(library_books.illustrations)가 있을 것. 하나라도 없으면 그 책은 오늘의 책 후보가 아니다(재고 패널에 부족으로 보인다).
+ * 섬 1~2 의 「그림으로 이해되는 책」 표시는 elements.picture_led === true(큐레이터 표시, DB 변경 없음).
+ */
+import { bundleMaterials, type PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
+import { materialReadiness } from './motto'
+import type { TodayBook } from './book-reads'
+
+export interface ShelfBundleRow {
+  book_id: string
+  status: string
+  elements: Partial<PlayBookBundleElements> & { picture_led?: unknown }
+}
+export interface ShelfBook {
+  id: string
+  title: string
+  illustrations: { url?: string; alt?: string; idx?: number }[]
+}
+
+/** 꾸러미 하나 → 오늘의 책. 조건을 못 채우면 null. */
+export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefined): TodayBook | null {
+  if (row.status !== 'approved' || !book || book.id !== row.book_id) return null
+  const e = row.elements ?? {}
+  const level = e.level
+  if (!Number.isInteger(level) || level! < 1 || level! > 6) return null
+  if (!materialReadiness(bundleMaterials(e)).today) return null
+  const ills = [...(book.illustrations ?? [])].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0))
+  const narration = new Map((e.narration ?? []).map(item => [item.page, item.audio]))
+  const pages = [...(e.page_words ?? [])].sort((a, b) => a.page - b.page).map(item => {
+    const ill = ills[item.page - 1]
+    const audio = narration.get(item.page)
+    return ill?.url && audio ? { image: ill.url, imageAlt: ill.alt?.trim() || `${book.title} ${item.page}쪽`, text: item.text, audio } : null
+  })
+  if (!pages.length || pages.some(page => !page)) return null
+  return {
+    id: row.book_id,
+    title: book.title,
+    level: level!,
+    cover: pages[0]!.image,
+    pages: pages as TodayBook['pages'],
+    questions: e.motto_questions!,
+    ...(e.guardian ? { guardian: e.guardian } : {}),
+    ...(e.picture_led === true ? { pictureLed: true } : {}),
+  }
+}
+
+/** 꾸러미 목록 → 오늘의 책 목록. 같은 책은 처음 것(호출 쪽이 최신 개정 먼저 정렬)만. */
+export function todayBookShelf(rows: readonly ShelfBundleRow[], books: readonly ShelfBook[]): TodayBook[] {
+  const byId = new Map(books.map(book => [book.id, book]))
+  const seen = new Set<string>()
+  const out: TodayBook[] = []
+  for (const row of rows) {
+    if (seen.has(row.book_id)) continue
+    seen.add(row.book_id)
+    const book = bundleToTodayBook(row, byId.get(row.book_id))
+    if (book) out.push(book)
+  }
+  return out
+}

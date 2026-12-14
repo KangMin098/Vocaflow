@@ -57,6 +57,8 @@ export interface TodayBook {
   pages: { image: string; imageAlt: string; text: string; audio: string; words?: KidsWord[] }[]
   questions: BookQuestion[]
   guardian?: BookMaterials['guardian']
+  /** 큐레이터 표시: 그림으로 이해되는 책(섬 1~2 의 고르기 기준, §8.3). */
+  pictureLed?: boolean
 }
 
 /** 질문에 낸 첫 응답 — 다시 고른 것은 세지 않는다(§1 「스스로」). */
@@ -163,11 +165,18 @@ export interface TodayBookPick {
 /**
  * 읽지 않은 책 중 적합도 95% 이상에서 가장 높은 책(동률은 id 순). 없으면 가장 높은 책을 읽어 주기로 주고 부족 표시.
  * 읽지 않은 책이 하나도 없으면 null(부족 표시는 호출 쪽이 재고 패널로).
+ * island 가 1~2 이면 그림 책 표시(pictureLed)만 보고 읽어 주기로 준다 — 맞는 책이 없으면 null(아이 화면은 오늘의 책 순서를 건너뛴다).
  */
-export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords: Iterable<string>; readBookIds: Iterable<string>; now: Date }): TodayBookPick | null {
+export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords: Iterable<string>; readBookIds: Iterable<string>; now: Date; island?: number }): TodayBookPick | null {
   const read = new Set(input.readBookIds)
   const learned = [...input.learnedWords]
-  const scored = books.filter(book => !read.has(book.id)).map(book => ({ book, coverage: bookCoverage(book, learned, input.now) }))
+  const unread = books.filter(book => !read.has(book.id))
+  // §8.3 보완: 섬 1~2 아이는 낱말 비율 대신 「그림으로 이해되는 책」 표시로 고른다 — 읽어 주기, 근거 아님, 부족은 재고 수로만.
+  if (input.island !== undefined && input.island <= 2) {
+    const picture = unread.filter(book => book.pictureLed && book.level <= 2).sort((a, b) => a.level - b.level || a.id.localeCompare(b.id))[0]
+    return picture ? { book: picture, coverage: bookCoverage(picture, learned, input.now), mode: 'aloud', independentEligible: false, levelShortage: false } : null
+  }
+  const scored = unread.map(book => ({ book, coverage: bookCoverage(book, learned, input.now) }))
     .sort((a, b) => b.coverage - a.coverage || a.book.id.localeCompare(b.book.id))
   const best = scored[0]
   if (!best) return null

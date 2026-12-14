@@ -3,7 +3,10 @@
 import 'server-only'
 import { activityWords } from '@/components/kids/contracts'
 import { pickTodayBook, todayBookSlot, type TodayBookPick } from '@/lib/play-content/book-reads'
-import { TODAY_BOOKS_FIXTURE } from '@/lib/play-content/today-books.fixture'
+import { todayBookShelf, type ShelfBook, type ShelfBundleRow } from '@/lib/play-content/today-book-shelf'
+import { createAdminClient } from '@/lib/supabase/admin'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { stairOfCourse } from './receipt-response'
 import { loadKidsCourse } from './load-course'
 import { guardianClient, ownedChild } from './profiles'
 import { createSupabaseBookReads } from './play-motto-db'
@@ -21,9 +24,25 @@ export async function learnedWordsOf(completedCourseIds: readonly string[]): Pro
   return [...new Set(courses.flatMap(course => course ? course.activities.flatMap(activityWords).map(word => word.word.toLowerCase()) : []))]
 }
 
-export async function loadTodayBook(childId: string, completedCourseIds: readonly string[], now: Date): Promise<TodayBookPick | null> {
-  const [learnedWords, reads] = await Promise.all([learnedWordsOf(completedCourseIds), loadBookReads(childId)])
-  return pickTodayBook(TODAY_BOOKS_FIXTURE, { learnedWords, readBookIds: reads.map(read => read.bookId), now })
+/**
+ * 승인된 책 꾸러미에서 오늘의 책 후보를 읽는다(F2 — fixture 대신 실제 재료). 꾸러미에는 정답이 있어 인증된 클라이언트로 직접 읽지 않고,
+ * 보호자 확인 뒤 서버 전용 관리 클라이언트로 읽는다(bundle-server.ts 와 같은 원칙). 못 읽으면 빈 목록 — 아이 화면은 오늘의 책 순서를 건너뛴다.
+ */
+export async function loadTodayBookShelf(): Promise<ReturnType<typeof todayBookShelf>> {
+  try {
+    const db = createAdminClient() as unknown as SupabaseClient
+    const bundles = await db.from('play_book_bundles').select('book_id,status,elements').eq('status', 'approved').order('book_id').order('revision', { ascending: false }).limit(2000)
+    if (bundles.error || !Array.isArray(bundles.data) || !bundles.data.length) return []
+    const ids = [...new Set((bundles.data as ShelfBundleRow[]).map(row => row.book_id))]
+    const books = await db.from('library_books').select('id,title,illustrations').in('id', ids)
+    if (books.error || !Array.isArray(books.data)) return []
+    return todayBookShelf(bundles.data as ShelfBundleRow[], (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] })))
+  } catch { return [] }
+}
+
+export async function loadTodayBook(childId: string, completedCourseIds: readonly string[], now: Date, island?: number): Promise<TodayBookPick | null> {
+  const [learnedWords, reads, shelf] = await Promise.all([learnedWordsOf(completedCourseIds), loadBookReads(childId), loadTodayBookShelf()])
+  return pickTodayBook(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island })
 }
 
 /** 보호자 하루 예산(15·30·45분, 없으면 30). 읽지 못하면 30 으로 본다(책을 숨기지 않는 쪽). */
@@ -43,6 +62,7 @@ export async function loadTodayBookFor(place: 'complete' | 'home', childId: stri
   const courseCompletedAt = context.progress.flatMap(row => row.completed_at ? [row.completed_at] : [])
   const slot = todayBookSlot({ limitMinutes, courseCompletedAt, bookReadAt: reads.map(read => read.at), now }, place)
   if (slot === 'none') return null
-  const learnedWords = await learnedWordsOf(context.state.completedCourseIds)
-  return pickTodayBook(TODAY_BOOKS_FIXTURE, { learnedWords, readBookIds: reads.map(read => read.bookId), now })
+  const [learnedWords, shelf] = await Promise.all([learnedWordsOf(context.state.completedCourseIds), loadTodayBookShelf()])
+  const island = context.state.unitId ? stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands) : undefined
+  return pickTodayBook(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: island ?? (context.catalog.islands.length ? undefined : 1) })
 }

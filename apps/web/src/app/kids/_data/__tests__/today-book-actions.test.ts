@@ -6,7 +6,7 @@ const record = vi.hoisted(() => vi.fn(async () => undefined))
 vi.mock('server-only', () => ({}))
 vi.mock('../profiles', () => ({ guardianClient: async () => ({ db: {}, guardianId: 'g1' }), ownedChild: async () => undefined, UUID: /^[0-9a-f-]{36}$/ }))
 vi.mock('../curriculum-server', () => ({ loadKidsCurriculum: async () => ({ completedCourseIds: [] }) }))
-vi.mock('../today-book-server', () => ({ learnedWordsOf: async () => new Set<string>() }))
+vi.mock('../today-book-server', () => ({ learnedWordsOf: async () => new Set<string>(), loadTodayBookShelf: async () => TODAY_BOOKS_FIXTURE }))
 vi.mock('../play-motto-db', () => ({ createSupabaseBookReads: () => ({ record }) }))
 
 const CHILD = '11111111-1111-4111-8111-111111111111'

@@ -1,0 +1,49 @@
+// apps/web/src/lib/play-content/__tests__/today-book-shelf.test.ts
+import { describe, expect, it } from 'vitest'
+import { bundleToTodayBook, todayBookShelf, type ShelfBook, type ShelfBundleRow } from '../today-book-shelf'
+import { pickTodayBook } from '../book-reads'
+
+const q = (answer: string) => ({ promptAudio: '/a/q.wav', prompt: 'Which?', choices: [{ image: answer, imageAlt: 'a' }, { image: '/x/other.webp', imageAlt: 'b' }], answer })
+const elements = (over: Record<string, unknown> = {}) => ({
+  level: 3,
+  narration: [{ page: 1, audio: '/a/p1.wav' }, { page: 2, audio: '/a/p2.wav' }],
+  page_words: [{ page: 2, text: 'The cat runs.', words: ['cat'] }, { page: 1, text: 'A cat.', words: ['cat'] }],
+  motto_questions: [q('/i/1.webp'), q('/i/2.webp'), q('/i/1.webp')],
+  ...over,
+})
+const book: ShelfBook = { id: 'b1', title: 'Cat Book', illustrations: [{ idx: 1, url: '/i/2.webp', alt: 'cat running' }, { idx: 0, url: '/i/1.webp', alt: 'a cat' }] }
+const row = (over: Partial<ShelfBundleRow> = {}): ShelfBundleRow => ({ book_id: 'b1', status: 'approved', elements: elements(), ...over })
+const NOW = new Date('2026-12-14T00:00:00Z')
+
+describe('bundleToTodayBook', () => {
+  it('builds pages in page order with illustrations and narration', () => {
+    const today = bundleToTodayBook(row(), book)!
+    expect(today).toMatchObject({ id: 'b1', title: 'Cat Book', level: 3, cover: '/i/1.webp' })
+    expect(today.pages.map(page => [page.image, page.text, page.audio])).toEqual([['/i/1.webp', 'A cat.', '/a/p1.wav'], ['/i/2.webp', 'The cat runs.', '/a/p2.wav']])
+    expect(today.pictureLed).toBeUndefined()
+  })
+  it('rejects unapproved, unleveled, incomplete or picture-less bundles', () => {
+    expect(bundleToTodayBook(row({ status: 'in_review' }), book)).toBeNull()
+    expect(bundleToTodayBook(row({ elements: elements({ level: undefined }) }), book)).toBeNull()
+    expect(bundleToTodayBook(row({ elements: elements({ narration: undefined }) }), book)).toBeNull()
+    expect(bundleToTodayBook(row({ elements: elements({ motto_questions: [q('/i/1.webp')] }) }), book)).toBeNull()
+    expect(bundleToTodayBook(row(), { ...book, illustrations: [book.illustrations[1]] })).toBeNull()
+    expect(bundleToTodayBook(row(), undefined)).toBeNull()
+  })
+  it('keeps one book per id and carries the picture-led flag', () => {
+    const shelf = todayBookShelf([row({ elements: elements({ level: 1, picture_led: true }) }), row()], [book])
+    expect(shelf).toHaveLength(1)
+    expect(shelf[0].pictureLed).toBe(true)
+  })
+})
+
+describe('pickTodayBook on islands 1–2 (§8.3 picture-led)', () => {
+  const shelf = todayBookShelf([row({ elements: elements({ level: 1, picture_led: true }) })], [book])
+  it('gives a picture-led book read aloud with no word-ratio shortage', () => {
+    expect(pickTodayBook(shelf, { learnedWords: [], readBookIds: [], now: NOW, island: 1 })).toMatchObject({ mode: 'aloud', independentEligible: false, levelShortage: false, book: { id: 'b1' } })
+  })
+  it('returns null (skip the slot) when no picture-led book is left', () => {
+    expect(pickTodayBook(shelf, { learnedWords: [], readBookIds: ['b1'], now: NOW, island: 2 })).toBeNull()
+    expect(pickTodayBook(todayBookShelf([row()], [book]), { learnedWords: [], readBookIds: [], now: NOW, island: 1 })).toBeNull()
+  })
+})

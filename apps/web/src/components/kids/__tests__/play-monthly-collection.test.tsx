@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/__tests__/play-monthly-collection.test.tsx
 // @vitest-environment happy-dom
+import { TODAY_BOOKS_FIXTURE } from '@/lib/play-content/today-books.fixture'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -21,7 +22,7 @@ describe('monthly collection (pure)', () => {
     expect(kstMonthStart(new Date('2026-11-30T14:59:00Z'))).toBe('2026-10-31T15:00:00.000Z') // 11-30 23:59 KST
   })
   it('keeps only this month’s independent reads, once per book, with fixture cover and title', () => {
-    const result = monthlyCollection({ now: NOW, receipts: [], bookReads: [
+    const result = monthlyCollection({ now: NOW, receipts: [], books: TODAY_BOOKS_FIXTURE, bookReads: [
       read({}), read({ at: '2026-12-11T00:00:00Z' }),
       read({ bookId: 'fixture-colors', at: '2026-11-30T14:59:00Z' }), // 11월(KST)
       read({ bookId: 'fixture-numbers', mode: 'aloud' }),

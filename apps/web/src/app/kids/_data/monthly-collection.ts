@@ -2,7 +2,6 @@
 // 보호자 「한 달 모음」(PLAY_MOTTO_DESIGN §7.4) — 이번 달(Asia/Seoul) 혼자 읽은 책 표지·다시 말한 녹음 하나·쓴 문장 셋.
 // 숫자·비교·등급 없이 실물만 고른다. 시각은 늘 주입(now)한다. 소리는 서버에 없다 — 녹음은 기기 안 클립에서 고른다.
 import { isIndependentRead, type BookReadRecord } from '@/lib/play-content/book-reads'
-import { TODAY_BOOKS_FIXTURE } from '@/lib/play-content/today-books.fixture'
 
 export interface MonthlyBookCover { bookId: string; title: string; cover: string }
 export interface MonthlyCollection { monthStart: string; books: MonthlyBookCover[]; sentences: string[]; sayActivityIds: string[] }
@@ -32,7 +31,7 @@ export function sentenceFromTokens(tokens: unknown): string | null {
 
 export function monthlyCollection(input: { now: Date; bookReads: readonly BookReadRecord[]; receipts: readonly MonthlyReceiptRow[]; books?: readonly { id: string; title: string; cover: string }[] }): MonthlyCollection {
   const { now } = input
-  const monthStart = kstMonthStart(now), shelf = input.books ?? TODAY_BOOKS_FIXTURE
+  const monthStart = kstMonthStart(now), shelf = input.books ?? []
   const books: MonthlyBookCover[] = [], seenBooks = new Set<string>()
   for (const read of [...input.bookReads].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))) {
     if (!inMonth(read.at, monthStart, now) || !isIndependentRead(read) || seenBooks.has(read.bookId)) continue
