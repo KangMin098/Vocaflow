@@ -30,7 +30,7 @@ function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction
     <button ref={promptButton} className="kids-prompt" data-speaking={playingAudio === promptAudio} aria-label="다시 듣기" onClick={() => { if (listenIsHelp && first.current === null) heard.current = true; play(promptAudio) }}>{prompt}<Volume2 size={32} aria-hidden="true" /></button>{extra}
     <div className="kids-choices">{options.map(option => <button key={option.value} className={`kids-answer ${state(option.value) === 'hint' ? 'kids-hint' : ''}`} data-choice-state={state(option.value)} aria-label={option.label} disabled={solved || out.includes(option.value)} onClick={() => choose(option.value)}>{option.content}{solved && option.value === answer && <Check className="kids-correct" size={38} aria-hidden="true" />}</button>)}</div>
     <p className="kids-sr" role="status">{solved ? '찾았어요! 다음 화살표를 눌러요.' : hinting ? '반짝이는 답을 눌러 봐요.' : out.length ? '고른 것을 접었어요. 다시 듣고 남은 것 중에서 골라 봐요.' : instruction}</p>
-    <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ activityId: id, kind, firstCorrect: first.current, assisted: out.length >= 2 || heard.current, firstResponse: firstResponse.current! })} />}</div>
+    <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ independent: true, activityId: id, kind, firstCorrect: first.current, assisted: out.length >= 2 || heard.current, firstResponse: firstResponse.current! })} />}</div>
   </div>
 }
 
@@ -99,7 +99,7 @@ export function SceneOrderActivity({ activity, play, onComplete, onFeedback }: P
     <div className="kids-choices">{activity.shown.map(scene => <button key={scene} className={`kids-answer ${hint === scene ? 'kids-hint' : ''}`} data-choice-state={placed.includes(scene) ? 'out' : hint === scene ? 'hint' : 'idle'} aria-label={`장면 놓기: ${activity.scenes[scene].imageAlt}`} disabled={solved || placed.includes(scene)} onClick={() => place(scene)}><span className="kids-card-art kids-scene-art" aria-hidden="true"><img src={activity.scenes[scene].image} alt="" draggable={false} /></span></button>)}</div>
     {!solved && placed.length > 0 && <button className="kids-button" aria-label="처음부터 다시 놓기" onClick={() => setPlaced([])}><RotateCcw size={30} /></button>}
     <p className="kids-sr" role="status">{solved ? '이야기 순서대로 놓았어요! 다음 화살표를 눌러요.' : hint >= 0 ? '반짝이는 장면을 눌러 봐요.' : mistakes ? '순서를 다시 놓아 봐요.' : activity.instruction}</p>
-    <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'scene-order', firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current! })} />}</div>
+    <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ independent: true, activityId: activity.id, kind: 'scene-order', firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current! })} />}</div>
   </div>
 }
 
@@ -151,7 +151,7 @@ export function SentenceBuildActivity({ activity, play, onComplete, onFeedback }
     <div className="kids-choices kids-build-pieces">{activity.shown.map(index => <button key={index} lang="en" className={`kids-answer kids-build-piece ${hint === index ? 'kids-hint' : ''}`} data-choice-state={placed.includes(index) ? 'out' : hint === index ? 'hint' : 'idle'} aria-label={`조각 ${activity.pieces[index]}`} disabled={solved || placed.includes(index)} onClick={() => place(index)}>{activity.pieces[index]}</button>)}</div>
     {!solved && placed.length > 0 && <button className="kids-button" aria-label="처음부터 다시 놓기" onClick={() => setPlaced([])}><RotateCcw size={30} /></button>}
     <p className="kids-sr" role="status">{solved ? '문장을 만들었어요! 다음 화살표를 눌러요.' : hint >= 0 ? '반짝이는 조각을 눌러 봐요.' : mistakes ? '문장을 다시 듣고 놓아 봐요.' : activity.instruction}</p>
-    <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'sentence-build', firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current! })} />}</div>
+    <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ independent: true, activityId: activity.id, kind: 'sentence-build', firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current! })} />}</div>
   </div>
 }
 
@@ -176,7 +176,7 @@ export function ReadMatchActivity({ activity, play, onComplete, onFeedback }: Pr
     <ol className="kids-match-words" lang="en">{activity.words.map((word, index) => <li key={word.word} data-state={index < current ? 'done' : index === current ? 'now' : 'wait'}>{word.word}{index < current && <Check size={26} aria-hidden="true" />}</li>)}</ol>
     <div className="kids-choices">{activity.shown.map(word => <button key={word} className={`kids-answer ${hint === word ? 'kids-hint' : ''}`} data-choice-state={word < current ? 'solved' : out.includes(word) ? 'out' : hint === word ? 'hint' : 'idle'} aria-label={`${activity.words[word].ko} 그림`} disabled={done || word < current || out.includes(word)} onClick={() => pick(word)}><span className="kids-card-art" aria-hidden="true"><Figure word={activity.words[word]} size={110} /></span></button>)}</div>
     <p className="kids-sr" role="status">{done ? '모두 이었어요! 다음 화살표를 눌러요.' : hint >= 0 ? '반짝이는 그림을 눌러 봐요.' : out.length ? `접힌 그림 말고 다른 그림에서 ${activity.words[current].word} 를 찾아요.` : `${activity.words[current].word} 낱말의 그림을 골라요.`}</p>
-    <div className="kids-response-dock">{done && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'read-match', firstCorrect: firstPicks.current.every((value, index) => value === activity.words[index].word), assisted: helped.current, firstResponse: firstPicks.current })} />}</div>
+    <div className="kids-response-dock">{done && <Next onClick={() => onComplete({ independent: true, activityId: activity.id, kind: 'read-match', firstCorrect: firstPicks.current.every((value, index) => value === activity.words[index].word), assisted: helped.current, firstResponse: firstPicks.current })} />}</div>
   </div>
 }
 
@@ -209,7 +209,7 @@ export function WordSortActivity({ activity, play, onComplete, onFeedback }: Pro
       <span className="kids-sort-filled" aria-hidden="true">{activity.words.slice(0, current).map((item, index) => activity.answer[index] === group.id ? <Figure key={item.word} word={item} size={44} /> : null)}</span>
     </button>)}</div>
     <p className="kids-sr" role="status">{done ? '모두 나눴어요! 다음 화살표를 눌러요.' : hint ? '반짝이는 바구니를 눌러 봐요.' : misses ? '다시 듣고 다른 바구니를 골라 봐요.' : activity.instruction}</p>
-    <div className="kids-response-dock">{done && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'word-sort', firstCorrect: firstPicks.current.every((value, index) => value === activity.answer[index]), assisted: helped.current, firstResponse: firstPicks.current })} />}</div>
+    <div className="kids-response-dock">{done && <Next onClick={() => onComplete({ independent: true, activityId: activity.id, kind: 'word-sort', firstCorrect: firstPicks.current.every((value, index) => value === activity.answer[index]), assisted: helped.current, firstResponse: firstPicks.current })} />}</div>
   </div>
 }
 

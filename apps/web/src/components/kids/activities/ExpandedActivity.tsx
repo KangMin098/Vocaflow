@@ -40,7 +40,7 @@ export function ExpandedActivity({ activity, play, onComplete, onFeedback }: Kid
     else { misses.current += 1; setMistakes(misses.current); responseRef.current = []; setResponse([]); onFeedback?.(misses.current >= 2 ? 'help' : 'retry'); play(activity.instructionAudio) }
   }
   function finish() {
-    const attempt: KidsAttempt = { activityId: activity.id, kind: activity.kind, firstCorrect: exposure || activity.kind === 'picture-match' || activity.kind === 'word-bingo' ? null : firstCorrect.current, assisted: misses.current >= 2 }
+    const attempt: KidsAttempt = { independent: true, activityId: activity.id, kind: activity.kind, firstCorrect: exposure || activity.kind === 'picture-match' || activity.kind === 'word-bingo' ? null : firstCorrect.current, assisted: misses.current >= 2 }
     if (firstResponse.current) attempt.firstResponse = [...firstResponse.current]
     return onComplete(attempt)
   }

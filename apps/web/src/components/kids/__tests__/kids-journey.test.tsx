@@ -230,7 +230,7 @@ describe('Kids island journey', () => {
     expect(control('이어할 위치 다시 저장')).not.toBeNull()
     expect(host.querySelector('.kids-reward-stars')).toBeNull()
     await click('이어할 위치 다시 저장')
-    const submitted = { activityId: 'listen', kind: 'listen', firstCorrect: true, assisted: false, firstResponse: ['sun'] }
+    const submitted = { independent: true, activityId: 'listen', kind: 'listen', firstCorrect: true, assisted: false, firstResponse: ['sun'] }
     expect(save.mock.calls).toEqual([[1, submitted], [1, submitted]])
     expect(host.querySelector('.kids-progress')?.getAttribute('aria-label')).toBe('5개 활동 중 2번째')
     expect(host.querySelector('[data-testid="kids-activity-invitation"]')?.getAttribute('data-kind')).toBe('trace')

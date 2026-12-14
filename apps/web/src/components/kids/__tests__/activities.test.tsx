@@ -235,7 +235,7 @@ describe('Kids activity evidence', () => {
     })
     expect(onFeedback.mock.calls).toEqual([['retry'], ['help'], ['correct']])
     await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-    expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'listen', firstCorrect: false, assisted: true, firstResponse: ['moon'] })
+    expect(complete).toHaveBeenCalledWith({ independent: true, activityId: 'test', kind: 'listen', firstCorrect: false, assisted: true, firstResponse: ['moon'] })
   })
   it('submits a solved choice only once while the completion receipt is pending', async () => {
     let resolve!: () => void
@@ -332,7 +332,7 @@ describe('Kids activity evidence', () => {
     expect(screen.getByRole('button', { name: '해' }).className).toContain('kids-hint')
     fireEvent.click(screen.getByRole('button', { name: '해' }))
     await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-    expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'listen', firstCorrect: false, assisted: true, firstResponse: ['moon'] })
+    expect(complete).toHaveBeenCalledWith({ independent: true, activityId: 'test', kind: 'listen', firstCorrect: false, assisted: true, firstResponse: ['moon'] })
   })
   it('hint ladder: first miss folds that picture, second miss lights the answer', async () => {
     const complete = vi.fn(), star = { ...moon, word: 'star', ko: '별' }
@@ -344,7 +344,7 @@ describe('Kids activity evidence', () => {
     expect(screen.getByRole('button', { name: '해' }).getAttribute('data-choice-state')).toBe('hint')
     fireEvent.click(screen.getByRole('button', { name: '해' }))
     await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-    expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'listen', firstCorrect: false, assisted: true, firstResponse: ['moon'] })
+    expect(complete).toHaveBeenCalledWith({ independent: true, activityId: 'test', kind: 'listen', firstCorrect: false, assisted: true, firstResponse: ['moon'] })
   })
   it('replays the same target audio, marks only the attempted card and returns focus to the picture prompt', async () => {
     const play = vi.fn(), complete = vi.fn()
@@ -367,7 +367,7 @@ describe('Kids activity evidence', () => {
     expect(correct.getAttribute('data-choice-state')).toBe('solved')
     expect(wrong.getAttribute('data-choice-state')).toBe('idle')
     await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-    expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'listen', firstCorrect: false, assisted: false, firstResponse: ['moon'] })
+    expect(complete).toHaveBeenCalledWith({ independent: true, activityId: 'test', kind: 'listen', firstCorrect: false, assisted: false, firstResponse: ['moon'] })
   })
   it('keeps the first response even when several choices occur before React renders again', async () => {
     const complete = vi.fn()
@@ -378,7 +378,7 @@ describe('Kids activity evidence', () => {
       screen.getByRole('button', { name: '달' }).dispatchEvent(new MouseEvent('click', { bubbles: true }))
     })
     await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-    expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'listen', firstCorrect: false, assisted: false, firstResponse: ['moon'] })
+    expect(complete).toHaveBeenCalledWith({ independent: true, activityId: 'test', kind: 'listen', firstCorrect: false, assisted: false, firstResponse: ['moon'] })
   })
   it('keeps intended letter tiles while replaying the target word after an initial-sound retry', async () => {
     const play = vi.fn(), complete = vi.fn()
@@ -393,7 +393,7 @@ describe('Kids activity evidence', () => {
     expect(screen.getByRole('button', { name: '글자 M' }).getAttribute('data-choice-state')).toBe('out')
     fireEvent.click(answer)
     await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-    expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'initial', firstCorrect: false, assisted: true, firstResponse: ['M'] })
+    expect(complete).toHaveBeenCalledWith({ independent: true, activityId: 'test', kind: 'initial', firstCorrect: false, assisted: true, firstResponse: ['M'] })
   })
   it('supports keyboard tracing without treating input as mastery', async () => {
     const complete = vi.fn()

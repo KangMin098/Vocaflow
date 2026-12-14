@@ -54,7 +54,7 @@ describe('final sound and letter case activities', () => {
     expect(play).toHaveBeenCalledWith(bag.audio)
     await act(async () => button('다음 활동').click())
     expect(complete).toHaveBeenCalledTimes(1)
-    expect(complete.mock.calls[0][0]).toEqual({ activityId: 'final-1', kind: 'final', firstCorrect: false, assisted: true, firstResponse: ['B'] })
+    expect(complete.mock.calls[0][0]).toEqual({ independent: true, activityId: 'final-1', kind: 'final', firstCorrect: false, assisted: true, firstResponse: ['B'] })
   })
 
   it('case match plays the capital letter and accepts the matching small letter', async () => {
@@ -63,7 +63,7 @@ describe('final sound and letter case activities', () => {
     expect(play).toHaveBeenCalledWith('/kids/media/test/letter-b.wav')
     click('작은 글자 b')
     await act(async () => button('다음 활동').click())
-    expect(complete.mock.calls[0][0]).toEqual({ activityId: 'case-1', kind: 'case-match', firstCorrect: true, assisted: false, firstResponse: ['b'] })
+    expect(complete.mock.calls[0][0]).toEqual({ independent: true, activityId: 'case-1', kind: 'case-match', firstCorrect: true, assisted: false, firstResponse: ['b'] })
   })
 
   it('validates answers against the word and letter shapes', () => {

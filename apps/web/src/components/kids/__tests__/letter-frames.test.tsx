@@ -64,7 +64,7 @@ describe('letter frame views', () => {
     expect(host.querySelector('[data-choice-state=hint]')?.getAttribute('aria-label')).toBe('글자 d')
     build(['d', 'o', 'g'])
     act(() => host.querySelector<HTMLButtonElement>('.kids-response-dock button:not(.kids-blend)')!.click())
-    expect(onComplete).toHaveBeenCalledWith({ activityId: 't', kind: 'letter-tiles', firstCorrect: false, assisted: true, firstResponse: ['g', 'o', 'd'] })
+    expect(onComplete).toHaveBeenCalledWith({ independent: true, activityId: 't', kind: 'letter-tiles', firstCorrect: false, assisted: true, firstResponse: ['g', 'o', 'd'] })
     expect(host.querySelector('.kids-blend')?.getAttribute('aria-label')).toBe('글자 소리를 이어 붙여 dog 듣기')
   })
   it('missing letter: shows the blank word and records an unassisted first correct pick', () => {
@@ -75,6 +75,6 @@ describe('letter frame views', () => {
     act(() => button('글자 u').click())
     expect(host.querySelector('.kids-missing-word')?.textContent).toBe('sun')
     act(() => host.querySelector<HTMLButtonElement>('.kids-response-dock button')!.click())
-    expect(onComplete).toHaveBeenCalledWith({ activityId: 'm', kind: 'missing-letter', firstCorrect: true, assisted: false, firstResponse: ['u'] })
+    expect(onComplete).toHaveBeenCalledWith({ independent: true, activityId: 'm', kind: 'missing-letter', firstCorrect: true, assisted: false, firstResponse: ['u'] })
   })
 })

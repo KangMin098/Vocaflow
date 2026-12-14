@@ -58,7 +58,7 @@ export function ChoiceActivity({ activity, play, onComplete, onFeedback, playing
       </div>
     </div>
     <p className="kids-sr" role="status">{solved ? '찾았어요! 다음 화살표를 눌러요.' : hinting ? '반짝이는 답을 눌러 봐요.' : mistakes ? '고른 그림을 접었어요. 소리를 다시 듣고 남은 것 중에서 골라 봐요.' : activity.instruction}</p>
-    <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ activityId: activity.id, kind: activity.kind, firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current! })} />}</div>
+    <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ independent: true, activityId: activity.id, kind: activity.kind, firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current! })} />}</div>
   </div>
 }
 
