@@ -171,7 +171,7 @@ export function confirmPageNotes(g: PlayGuidePack, ctx: { actor: string; at: str
   const n = g.page_notes
   if (!n || n.items.length === 0) return { error: '쪽 주석이 비어 있습니다 — 점을 찍고 저장하세요' }
   if (n.page !== loop.evidence_page) return { error: '쪽 주석의 쪽이 고리의 근거 쪽과 다릅니다' }
-  if (!n.items.every((i) => i.label.trim() && Number.isFinite(i.x) && Number.isFinite(i.y) && i.x >= 0 && i.x <= 1 && i.y >= 0 && i.y <= 1)) return { error: '이름 없는 점이나 그림 밖 점이 있습니다' }
+  if (!n.items.every((i) => i.label.trim() && Number.isFinite(i.x) && Number.isFinite(i.y) && i.x >= 0 && i.x <= 100 && i.y >= 0 && i.y <= 100)) return { error: '이름 없는 점이나 그림 밖 점이 있습니다' }
   return { guide: { ...g, page_notes: { ...stripNotesConfirmation(n), confirmed_by: ctx.actor, confirmed_at: ctx.at } } }
 }
 

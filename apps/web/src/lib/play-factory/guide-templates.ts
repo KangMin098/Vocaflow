@@ -20,45 +20,8 @@ import {
 /** 부모 도움말 기본 문장(지시문 C4). */
 export const DEFAULT_PARENT_TIP = '어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.'
 
-// ── 섬 낱말(섬 1~3 영어의 범위) ──────────────────────────────────────────
-/** 문장을 잇는 최소 기능어 — 모든 섬 공통(질문 꼴 How many / Where is / Which is 를 세우는 데 필요한 만큼만). */
-const CORE_WORDS = ['a', 'the', 'is', 'are', 'it', 'how', 'many', 'where', 'which', 'here', 'yes', 'no', 'and', 'or', 'i', 'you', 'see', 'can', 'one', 'more']
-const NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
-const COLORS = ['red', 'blue', 'yellow', 'green', 'orange', 'purple', 'pink', 'black', 'white', 'brown', 'gray', 'grey']
-const ANIMALS = ['cat', 'dog', 'bird', 'fish', 'cow', 'pig', 'duck', 'hen', 'frog', 'ant', 'bee', 'bug', 'lion', 'tiger', 'bear', 'monkey', 'elephant', 'horse', 'sheep', 'goat', 'rabbit', 'mouse', 'snake', 'animal']
-
-/** 섬별 새 낱말 — 섬 n 은 1..n 의 합을 쓴다. */
-const ISLAND_NEW: Record<1 | 2 | 3, readonly string[]> = {
-  1: [...CORE_WORDS, ...NUMBERS, ...COLORS, 'big', 'small', ...ANIMALS],
-  2: ['same', 'different', 'next'],
-  3: ['long', 'short', 'tall', 'first', 'more'],
-}
-
-/** 섬 1~3 에서 쓸 수 있는 영어 낱말(누적). 섬 4 이상은 범위 검사를 하지 않는다. */
-export const ISLAND_WORDS: Readonly<Record<1 | 2 | 3, readonly string[]>> = {
-  1: [...new Set(ISLAND_NEW[1])],
-  2: [...new Set([...ISLAND_NEW[1], ...ISLAND_NEW[2]])],
-  3: [...new Set([...ISLAND_NEW[1], ...ISLAND_NEW[2], ...ISLAND_NEW[3]])],
-}
-
-const tokens = (text: string) => (text.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [])
-/** 복수·3인칭 -s/-es 를 걷은 후보(cats → cat, buses → bus). */
-const stems = (w: string) => [w, w.replace(/es$/, ''), w.replace(/s$/, ''), w.replace(/ies$/, 'y')]
-
-/**
- * 섬 1~3 영어 문장에서 그 섬 낱말·이야기 낱말 밖의 낱말을 돌려준다(겹침 없이, 나온 순서).
- * 섬 4 이상은 늘 빈 배열. storyWords 는 그 책 새 낱말 관문을 통과한 낱말이다.
- */
-export function englishOutsideIsland(text: string, island: number, storyWords: readonly string[] = []): string[] {
-  if (!Number.isInteger(island) || island < 1 || island > 3) return []
-  const allowed = new Set([...ISLAND_WORDS[island as 1 | 2 | 3], ...storyWords.flatMap((s) => tokens(s))])
-  const out: string[] = []
-  for (const w of tokens(text)) {
-    if (stems(w).some((s) => allowed.has(s))) continue
-    if (!out.includes(w)) out.push(w)
-  }
-  return out
-}
+// ── 섬 낱말(섬 1~3 영어의 범위) — guide-words.ts 로 옮겼다(관문과 함께 쓴다) ──
+export { ISLAND_WORDS, englishOutsideIsland } from './guide-words'
 
 // ── 틀 ──────────────────────────────────────────────────────────────────
 export interface TemplateMoment {

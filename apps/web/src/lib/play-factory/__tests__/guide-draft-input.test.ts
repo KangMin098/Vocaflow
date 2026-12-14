@@ -73,7 +73,7 @@ describe('classifyLoop', () => {
 
 describe('draftPageNotes', () => {
   it('언제나 미확정, 세기는 항목 수를 count 로', () => {
-    const n = draftPageNotes('find_count', 3, [{ label: 'leg', x: 0.1, y: 0.2 }, { label: 'leg', x: 0.3, y: 0.2 }])!
+    const n = draftPageNotes('find_count', 3, [{ label: 'leg', x: 10, y: 20 }, { label: 'leg', x: 30, y: 20 }])!
     expect(n.count).toBe(2)
     expect(n.confirmed_by).toBeUndefined()
     expect(n.confirmed_at).toBeUndefined()
@@ -86,7 +86,7 @@ const loopDraft = (island = 1): PlayGuidePack => {
   const loop = { kind: 'find_count' as const, question_en: 'How many legs?', options: [2, 4, 6], evidence_page: 2, check: { method: 'tap_count' as const, answer: 4 }, estimate_scored: false as const }
   return {
     version: 1, grade: 'B', island, learnKo: '다리를 세어 봐요', loop, linkKind: 'find',
-    page_notes: draftPageNotes('find_count', 2, [1, 2, 3, 4].map((i) => ({ label: 'leg', x: i / 5, y: 0.5 }))),
+    page_notes: draftPageNotes('find_count', 2, [1, 2, 3, 4].map((i) => ({ label: 'leg', x: i * 20, y: 50 }))),
     moments: momentsFromLoop(loop, { thing: 'legs', thingKo: '다리' }, 'find').moments,
   }
 }

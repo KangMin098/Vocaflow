@@ -253,6 +253,7 @@ export async function guideGateFor(bookId: string, elements: PlayBookBundleEleme
     usageOk: kids && Number.isInteger(g.island) && g.island >= 1 && g.island <= 6,
     wordsOk,
     inCSample: inCSample(bookId),
+    bookWords: Array.isArray(book.illustrations) ? (book.illustrations as { alt?: unknown }[]).map((i) => (typeof i?.alt === 'string' ? i.alt : '')).filter(Boolean) : [],
   })
 }
 

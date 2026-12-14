@@ -47,25 +47,25 @@
     "island": 2,
     "loop": {
       "kind": "sort_pattern",
-      "question_en": "Do meerkats sleep the same?",
+      "question_en": "Are the ducks the same?",
       "options": [
         "same",
         "different"
       ],
-      "evidence_page": 9,
+      "evidence_page": 4,
       "check": {
         "method": "drag_group",
-        "answer": "heap"
+        "answer": "guard"
       },
       "estimate_scored": false,
       "signals": [
-        "p9 「We sleep in a heap.」",
-        "미어캣 다섯 마리가 한 더미",
-        "책 전체가 동물마다 다른 잠 — 「같다/다르다」 대조"
+        "p4 「We take turns to guard each other.」",
+        "오리 다섯 — 눈 감고 자는 넷 · 눈 뜨고 지키는 하나",
+        "한 그림 안의 두 무리 — 같다/다르다 모으기"
       ],
-      "reason": "책은 동물마다 다른 잠을 늘어놓지만 9쪽은 한 무리가 같은 방법(더미)으로 잔다. 같은 것 끌어 모으기로 확인 가능 — 섬 2. 견주기(크다·길다)로 확인할 근거 그림은 없어 compare_order 는 아님."
+      "reason": "9쪽 미어캣은 다섯 마리가 모두 한 더미라 나눌 무리가 없었다. 4쪽은 한 그림에 자는 오리 넷과 깨어 지키는 오리 하나가 함께 있어, 다른 하나를 끌어 따로 모으는 확인이 된다 — 섬 2 모으기."
     },
-    "verdict": "PASS(약함) — 열기「미어캣은 같게 잘까?」= 짚기 p9 미어캣 5마리 한 더미로 모으기 = 잇기 가족 자는 모습 그려 견주기. 근거 쪽 한 장이라 「다르다」 쪽 대조가 그림 안에 없음 — 검수 때 확인",
+    "verdict": "PASS — 열기「Are the ducks the same?」= 짚기 p4 자는 오리 넷·지키는 오리 하나를 두 무리로 나눠 모으기(정답 guard) = 잇기 깨어 지키는 한 사람 그리기. 2026-12-15 미어캣 한 더미(무리 하나)에서 바꿈",
     "missing": [
       "page_notes.unconfirmed",
       "voice.open",
@@ -78,9 +78,9 @@
       "variant.pip"
     ],
     "notes_check_if_confirmed": null,
-    "image_check": "p9 직접 봄: 미어캣 5마리(머리 기준) 전부 heap 그룹",
+    "image_check": "p4 직접 봄: 눈 감은 오리 4(sleep) · 눈 뜬 오리 1(guard), 좌표 0~100%",
     "minutes_on_notes": 7,
-    "change_from_v1": "섬 3→2, compare_order 근거 그림(길이·크기 대비) 없어 sort_pattern 선택"
+    "change_from_v1": "섬 3→2, sort_pattern. 2026-12-15 근거 쪽 9→4(두 무리가 한 그림에 있는 쪽)"
   },
   {
     "bookId": "8eac6478-452e-48ab-8373-567159745c22",

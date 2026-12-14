@@ -51,59 +51,59 @@
       "version": 1,
       "grade": "B",
       "island": 2,
-      "learnKo": "미어캣들이 모두 같은 방법으로 한데 모여 자는 것을 모아 보며 알아봐요",
+      "learnKo": "오리 다섯 마리 가운데 자는 오리와 깨어 지키는 오리를 나눠 모아 보며 같은 것과 다른 것을 알아봐요",
       "loop": {
         "kind": "sort_pattern",
-        "question_en": "Do meerkats sleep the same?",
+        "question_en": "Are the ducks the same?",
         "options": [
           "same",
           "different"
         ],
-        "evidence_page": 9,
+        "evidence_page": 4,
         "check": {
           "method": "drag_group",
-          "answer": "heap"
+          "answer": "guard"
         },
         "estimate_scored": false,
         "signals": [
-          "p9 「We sleep in a heap.」",
-          "미어캣 다섯 마리가 한 더미",
-          "책 전체가 동물마다 다른 잠 — 「같다/다르다」 대조"
+          "p4 「We take turns to guard each other.」",
+          "오리 다섯 — 눈 감고 자는 넷 · 눈 뜨고 지키는 하나",
+          "한 그림 안의 두 무리 — 같다/다르다 모으기"
         ],
-        "reason": "책은 동물마다 다른 잠을 늘어놓지만 9쪽은 한 무리가 같은 방법(더미)으로 잔다. 같은 것 끌어 모으기로 확인 가능 — 섬 2. 견주기(크다·길다)로 확인할 근거 그림은 없어 compare_order 는 아님."
+        "reason": "9쪽 미어캣은 다섯 마리가 모두 한 더미라 나눌 무리가 없었다. 4쪽은 한 그림에 자는 오리 넷과 깨어 지키는 오리 하나가 함께 있어, 다른 하나를 끌어 따로 모으는 확인이 된다 — 섬 2 모으기."
       },
       "page_notes": {
-        "page": 9,
+        "page": 4,
         "items": [
           {
-            "label": "meerkat_top",
-            "x": 0.71,
-            "y": 0.22,
-            "group": "heap"
+            "label": "duck1",
+            "x": 14,
+            "y": 24,
+            "group": "sleep"
           },
           {
-            "label": "meerkat_left",
-            "x": 0.62,
-            "y": 0.34,
-            "group": "heap"
+            "label": "duck2",
+            "x": 35,
+            "y": 27,
+            "group": "sleep"
           },
           {
-            "label": "meerkat_small",
-            "x": 0.73,
-            "y": 0.35,
-            "group": "heap"
+            "label": "duck3",
+            "x": 51,
+            "y": 40,
+            "group": "sleep"
           },
           {
-            "label": "meerkat_front",
-            "x": 0.6,
-            "y": 0.53,
-            "group": "heap"
+            "label": "duck4",
+            "x": 58,
+            "y": 64,
+            "group": "sleep"
           },
           {
-            "label": "meerkat_right",
-            "x": 0.87,
-            "y": 0.48,
-            "group": "heap"
+            "label": "duck5",
+            "x": 82,
+            "y": 60,
+            "group": "guard"
           }
         ]
       },
@@ -115,10 +115,10 @@
       "hasFacts": true,
       "moments": {
         "open": {
-          "parentKo": "미어캣들은 다 같은 방법으로 잘까, 다르게 잘까? 골라 봐.",
+          "parentKo": "오리들이 모두 똑같이 자고 있을까, 다른 오리가 있을까? 먼저 골라 봐.",
           "parentTipKo": "어떤 답이든 그대로 받아 주세요. 짚기에서 직접 모아 봐요.",
-          "en": "Do meerkats sleep the same?",
-          "pipKo": "미어캣은 같이 잘까, 따로 잘까? 너는 어떻게 생각해?",
+          "en": "Are the ducks the same?",
+          "pipKo": "오리들이 다 자는 것 같아. 너는 어떻게 생각해?",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
           "replies": [
             "재밌는 생각이다!",
@@ -127,26 +127,26 @@
           ]
         },
         "point": {
-          "parentKo": "9쪽 미어캣을 하나씩 끌어서 한 더미로 모아 보자. 다 같은 방법이지?",
-          "parentTipKo": "몇 마리인지 같이 세면서 모으면 더 좋아요.",
-          "en": "They sleep in a heap.",
-          "pipKo": "미어캣을 다 모아 줘! 모두 한 더미야?",
+          "parentKo": "4쪽 오리를 눈 감은 오리와 눈 뜬 오리로 나눠 끌어 모아 보자. 다른 오리는 무엇을 하고 있을까?",
+          "parentTipKo": "눈을 보면 알 수 있어요. 아이가 먼저 찾게 기다려 주세요.",
+          "en": "Which duck is different?",
+          "pipKo": "눈 뜬 오리를 찾아서 따로 모아 줘!",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
           "replies": [
-            "다 모았네!",
-            "한 더미가 됐구나.",
+            "다른 오리를 찾았네!",
+            "나눠서 모았구나.",
             "꼼꼼하게 봤어."
           ]
         },
         "link": {
-          "parentKo": "우리 가족이 같이 자는 모습을 그림으로 그려 보자. 미어캣처럼 같아?",
+          "parentKo": "한 사람은 깨어 지키고 나머지는 자는 모습을 그림으로 그려 보자. 누가 다른 사람일까?",
           "parentTipKo": "잘 그리지 않아도 돼요. 동그라미로 사람을 그려도 충분해요.",
-          "en": "Draw how we sleep.",
-          "pipKo": "너희 가족 자는 그림 그려서 보여 줘!",
+          "en": "Where is the different one?",
+          "pipKo": "누가 지키는지 그림으로 보여 줘!",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
           "replies": [
             "우와, 멋진 그림이야!",
-            "누가 어디서 자?",
+            "누가 지키고 있어?",
             "그림 작가네!"
           ],
           "answer": {

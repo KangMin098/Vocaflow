@@ -1,7 +1,7 @@
 // apps/web/src/app/admin/play/guide/PageNotesEditor.tsx
 'use client'
 // 쪽 주석 편집기(PLAY_GUIDE_PACK_CURATION_DESIGN §2.2 · 지시 C5) — 근거 쪽 그림을 눌러 셀 것·찾을 것·견줄 것을 찍는다.
-// 좌표는 guide-pack PageNoteItem 계약의 0~1(그림 너비·높이 비율). 책 쪽 hotspots 는 같은 자리를 0~100(%)로 적는다 — ×100 이 같은 점이다.
+// 좌표는 guide-pack PageNoteItem 계약의 0~100(그림 너비·높이의 %) — 책 쪽 hotspots 와 같은 좌표계(지시 C1).
 // 확정자·시각은 서버가 적는다(confirm_page_notes). 여기서 주석을 하나라도 고치면 확정 표시를 지운다(서버도 저장 때 푼다).
 import { useState, type MouseEvent } from 'react'
 import { LOOP_RULES, type CheckMethod, type PageNoteItem, type PageNotes } from '@/lib/play-factory/guide-pack'
@@ -9,7 +9,7 @@ import { pageNotesKey, stripNotesConfirmation } from '@/lib/play-factory/guide-r
 
 const input = 'min-h-11 w-full rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 const button = 'min-h-11 rounded-lg border border-[var(--bd)] px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-40'
-const clamp01 = (n: number) => Math.min(1, Math.max(0, Math.round(n * 1000) / 1000))
+const clampPct = (n: number) => Math.min(100, Math.max(0, Math.round(n * 10) / 10))
 const list = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean)
 
 const METHOD_HINT: Partial<Record<CheckMethod, string>> = {
@@ -45,13 +45,13 @@ export function PageNotesEditor({ notes, savedNotes, evidencePage, imageUrl, met
   const setItem = (i: number, patch: Partial<PageNoteItem>) => edit({ items: n.items.map((it, j) => (j === i ? { ...it, ...patch } : it)) })
   const add = (x: number, y: number) => {
     const name = label.trim() || `점${n.items.length + 1}`
-    edit({ items: [...n.items, { label: name, x: clamp01(x), y: clamp01(y), ...(group.trim() ? { group: group.trim() } : {}) }] })
+    edit({ items: [...n.items, { label: name, x: clampPct(x), y: clampPct(y), ...(group.trim() ? { group: group.trim() } : {}) }] })
     setSel(n.items.length)
   }
   const onImage = (e: MouseEvent<HTMLButtonElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
     if (!r.width || !r.height) return
-    add((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height)
+    add(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100)
   }
 
   const pageMismatch = notes && notes.page !== evidencePage
@@ -89,11 +89,11 @@ export function PageNotesEditor({ notes, savedNotes, evidencePage, imageUrl, met
           {n.items.map((it, i) => (
             <button key={i} type="button" onClick={() => setSel(i)} aria-label={`점 ${i + 1} ${it.label}${it.group ? ` · ${it.group}` : ''} 고르기`} aria-pressed={sel === i}
               className={`absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ${sel === i ? 'border-[var(--p)] bg-[var(--p)] text-white' : 'border-white bg-black/60 text-white'}`}
-              style={{ left: `${it.x * 100}%`, top: `${it.y * 100}%` }}>{i + 1}</button>
+              style={{ left: `${it.x}%`, top: `${it.y}%` }}>{i + 1}</button>
           ))}
         </div>
       ) : <p className="text-[var(--t2)]">근거 쪽 그림이 없습니다 — 좌표를 직접 적습니다.</p>}
-      <button type="button" className={button} disabled={disabled || !!pageMismatch} onClick={() => add(0.5, 0.5)}>가운데에 점 추가</button>
+      <button type="button" className={button} disabled={disabled || !!pageMismatch} onClick={() => add(50, 50)}>가운데에 점 추가</button>
 
       {n.items.length > 0 && (
         <ol className="space-y-2" aria-label="찍은 점">
@@ -102,8 +102,8 @@ export function PageNotesEditor({ notes, savedNotes, evidencePage, imageUrl, met
               <span className="font-semibold">{i + 1}</span>
               <label className="space-y-1"><span className="block">이름</span><input className={input} lang="en" disabled={disabled} value={it.label} onChange={(e) => setItem(i, { label: e.target.value })} /></label>
               <label className="space-y-1"><span className="block">묶음</span><input className={input} lang="en" disabled={disabled} value={it.group ?? ''} onChange={(e) => setItem(i, { group: e.target.value.trim() || undefined })} /></label>
-              <label className="space-y-1"><span className="block">x(0~1)</span><input type="number" step={0.01} min={0} max={1} className={input} disabled={disabled} value={it.x} onChange={(e) => setItem(i, { x: clamp01(Number(e.target.value)) })} /></label>
-              <label className="space-y-1"><span className="block">y(0~1)</span><input type="number" step={0.01} min={0} max={1} className={input} disabled={disabled} value={it.y} onChange={(e) => setItem(i, { y: clamp01(Number(e.target.value)) })} /></label>
+              <label className="space-y-1"><span className="block">x(0~100 %)</span><input type="number" step={0.1} min={0} max={100} className={input} disabled={disabled} value={it.x} onChange={(e) => setItem(i, { x: clampPct(Number(e.target.value)) })} /></label>
+              <label className="space-y-1"><span className="block">y(0~100 %)</span><input type="number" step={0.1} min={0} max={100} className={input} disabled={disabled} value={it.y} onChange={(e) => setItem(i, { y: clampPct(Number(e.target.value)) })} /></label>
               <button type="button" className={button} disabled={disabled} onClick={() => { edit({ items: n.items.filter((_, j) => j !== i) }); setSel(null) }}>지우기</button>
             </li>
           ))}

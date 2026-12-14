@@ -41,7 +41,7 @@ export function GuideEditor({ guide, onChange, pageCount, pages, savedGuide, onC
   onChange: (g: PlayGuidePack) => void
   pageCount: number
   /** 책 쪽 그림(보관 삽화 주소) — 쪽 주석 편집기 */
-  pages?: { image: string }[]
+  pages?: { image: string; text?: string }[]
   /** 서버에 저장된 guide — 쪽 주석 확정 가능 여부 */
   savedGuide?: PlayGuidePack
   onConfirmNotes?: () => Promise<void>
@@ -66,7 +66,7 @@ export function GuideEditor({ guide, onChange, pageCount, pages, savedGuide, onC
   const g = guide
   const set = (patch: Partial<PlayGuidePack>) => onChange({ ...g, ...patch })
   const setMoment = (k: MomentKey, patch: Partial<GuideMoment>) => set({ moments: { ...g.moments, [k]: { ...(g.moments?.[k] ?? emptyMoment(k)), ...patch } } })
-  const ready = guideReadiness(g, { pageCount })
+  const ready = guideReadiness(g, { pageCount, bookWords: pages?.map((p) => p.text ?? '') })
   const needsMoments = g.grade !== 'C'
   const toggle = <T,>(list: readonly T[] | undefined, v: T) => (list ?? []).includes(v) ? (list ?? []).filter((x) => x !== v) : [...(list ?? []), v]
 
@@ -187,6 +187,7 @@ export function GuideEditor({ guide, onChange, pageCount, pages, savedGuide, onC
       <div className="rounded-lg border border-[var(--bd)] p-3 text-sm" role="status" aria-live="polite">
         <p className="font-semibold">{ready.ok ? '재료가 모두 있습니다' : `모자란 재료 ${ready.missing.length}개`}</p>
         {!ready.ok && <ul className="mt-1 list-disc pl-5">{ready.missing.map((m) => <li key={m}><code>{m}</code></li>)}</ul>}
+        {!!ready.warnings?.length && <p className="mt-1 text-[var(--t2)]">경고(책 글 낱말 — 이야기 낱말 관문 전 임시 허용): {ready.warnings.map((w) => <code key={w} className="mr-2">{w}</code>)}</p>}
       </div>
     </fieldset>
   )

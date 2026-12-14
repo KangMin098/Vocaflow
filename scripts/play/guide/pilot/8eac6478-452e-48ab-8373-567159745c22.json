@@ -63,7 +63,7 @@
       "learnKo": "천산갑의 혀와 다리를 대어 보며 무엇이 더 긴지 견줘요",
       "loop": {
         "kind": "compare_order",
-        "question_en": "Which is long, tongue or leg?",
+        "question_en": "Which is long?",
         "options": [
           "tongue",
           "leg"
@@ -86,13 +86,13 @@
         "items": [
           {
             "label": "tongue",
-            "x": 0.83,
-            "y": 0.53
+            "x": 83,
+            "y": 53
           },
           {
             "label": "leg",
-            "x": 0.49,
-            "y": 0.5
+            "x": 49,
+            "y": 50
           }
         ],
         "pairs": [
@@ -113,7 +113,7 @@
         "open": {
           "parentKo": "천산갑 혀랑 다리 중에 뭐가 더 길까? 하나 골라 봐.",
           "parentTipKo": "틀리게 골라도 고쳐 주지 마세요. 짚기에서 직접 대어 봐요.",
-          "en": "Which is long, tongue or leg?",
+          "en": "Which is long?",
           "pipKo": "혀일까, 다리일까? 너는 뭐가 더 길 것 같아?",
           "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
           "replies": [
@@ -137,7 +137,7 @@
         "link": {
           "parentKo": "끈을 혀처럼 쭉 펴고, 우리 팔이랑 다리에 대어 보자. 뭐가 더 길까?",
           "parentTipKo": "끈은 목에 감지 말고 바닥에서만 대어 보세요.",
-          "en": "Which is long, arm or leg?",
+          "en": "Which is long? Which is short?",
           "pipKo": "끈으로 대어 보고 뭐가 더 긴지 알려 줘!",
           "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
           "replies": [

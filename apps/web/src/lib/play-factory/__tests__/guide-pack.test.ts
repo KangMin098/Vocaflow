@@ -3,14 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { bannedPhrases, canReview, feedbackStatus, guardianToGuideView, guidePublishGate, guideReadiness, linkHazards, type GuideMoment, type PlayGuidePack } from '../guide-pack'
 
 const moment = (pick: boolean): GuideMoment => ({
-  parentKo: '이 고양이는 무엇을 할까?', parentTipKo: '틀리게 골라도 고쳐 주지 마세요.', en: 'The cat can jump.', pipKo: '고양이가 뭘 할까?',
+  parentKo: '이 고양이는 무엇을 할까?', parentTipKo: '틀리게 골라도 고쳐 주지 마세요.', en: 'I can see the cat.', pipKo: '고양이가 뭘 할까?',
   ...(pick ? {} : { answer: { kind: 'did_it' as const } }),
   laterLineKo: '○○는 처음에 [그림 A]라고 생각했어요', replies: ['멋져!', '잘 찾았어!', '고마워!'],
 })
 const full = (over: Partial<PlayGuidePack> = {}): PlayGuidePack => ({
   version: 1, grade: 'B', island: 3, learnKo: '이 책으로 세는 법을 만나요', producer: 'p1',
   loop: { kind: 'find_count', question_en: 'How many cats?', options: [3, 5, 7], evidence_page: 4, check: { method: 'tap_count', answer: 5 }, estimate_scored: false },
-  page_notes: { page: 4, items: [1, 2, 3, 4, 5].map((i) => ({ label: 'cat', x: i / 10, y: 0.5 })), count: 5, confirmed_by: 'p2', confirmed_at: 't' },
+  page_notes: { page: 4, items: [1, 2, 3, 4, 5].map((i) => ({ label: 'cat', x: i * 10, y: 50 })), count: 5, confirmed_by: 'p2', confirmed_at: 't' },
   linkKind: 'find', moments: { open: moment(true), point: moment(true), link: moment(false) },
   voice: { open: 'a', point: 'b', link: 'c', pipOpen: 'd', pipPoint: 'e', pipLink: 'f' },
   reviews: [
@@ -84,6 +84,29 @@ describe('guidePublishGate', () => {
   it('warns when counting evidence is the first page', () => {
     const g = full({ loop: { kind: 'find_count', question_en: 'How many cats?', options: [3, 5], evidence_page: 0, check: { method: 'tap_count', answer: 5 }, estimate_scored: false } })
     expect(gate({ ...g, page_notes: { ...g.page_notes!, page: 0 } }).warnings).toContain('loop.evidence_on_first_page')
+  })
+})
+
+describe('island English gate (islands 1~3)', () => {
+  const withEn = (island: number, q: string, en: string) => full({ island, loop: { ...full().loop!, question_en: q }, moments: { open: { ...moment(true), en }, point: moment(true), link: moment(false) } })
+  it('blocks words outside the island and outside the book text', () => {
+    const r = gate(withEn(1, "Let's count the cats.", 'How many cats?'))
+    expect(r.reasons).toEqual(expect.arrayContaining(["english_outside_island:let's", 'english_outside_island:count']))
+    expect(r.reasons.some((x) => x.startsWith('ready.english_outside_island'))).toBe(false)
+    expect(guideReadiness(withEn(1, "Let's count the cats.", 'How many cats?')).missing).toContain('english_outside_island:count')
+  })
+  it('book page words pass with a story_word_unverified warning', () => {
+    const g = withEn(1, 'How many legs?', 'Where is the meerkat?')
+    const r = gate(g, { bookWords: ['Spider has eight legs.', 'We sleep in a heap, meerkat.'] })
+    expect(r.reasons.filter((x) => x.startsWith('english_outside_island'))).toEqual([])
+    expect(r.warnings).toEqual(expect.arrayContaining(['story_word_unverified:legs', 'story_word_unverified:meerkat']))
+    expect(gate(g).reasons).toContain('english_outside_island:legs')
+  })
+  it('allows island 2·3 words and skips island 4+', () => {
+    expect(gate(withEn(2, 'Same or different?', 'Which is next?')).reasons.join()).not.toContain('english_outside_island')
+    expect(gate(withEn(2, 'Which is long?', 'How many?')).reasons).toContain('english_outside_island:long')
+    expect(gate(withEn(3, 'Which is long?', 'Which is first?')).reasons.join()).not.toContain('english_outside_island')
+    expect(guideReadiness(withEn(4, 'Why did the ice melt?', 'Let us try.')).missing.join()).not.toContain('english_outside_island')
   })
 })
 

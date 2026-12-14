@@ -15,7 +15,7 @@ const guide = (o: Partial<PlayGuidePack> = {}): PlayGuidePack => ({
   version: 1, grade: 'B', island: 2, learnKo: '고양이를 안다', producer: 'u1',
   question: { promptKo: '어디?', pictures: [1, 2], answer: 1, evidencePages: [3] } as PlayGuidePack['question'],
   loop: { kind: 'find_count', question_en: 'How many cats?', options: [2, 3, 4], evidence_page: 3, check: { method: 'tap_count', answer: 3 }, estimate_scored: false },
-  page_notes: { page: 3, items: [{ label: 'cat', x: 0.1, y: 0.2 }, { label: 'cat', x: 0.4, y: 0.2 }, { label: 'cat', x: 0.7, y: 0.2 }], count: 3, confirmed_by: 'u1', confirmed_at: '2026-12-15T00:00:00Z' },
+  page_notes: { page: 3, items: [{ label: 'cat', x: 10, y: 20 }, { label: 'cat', x: 40, y: 20 }, { label: 'cat', x: 70, y: 20 }], count: 3, confirmed_by: 'u1', confirmed_at: '2026-12-15T00:00:00Z' },
   linkKind: 'find', moments: { open: moment('open'), point: moment('point'), link: moment('link') } as PlayGuidePack['moments'], voice: voice as PlayGuidePack['voice'],
   reviews: [
     { role: 'english', actor: 'u2', revision: 1, decision: 'approved', similarityOk: true },

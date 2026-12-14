@@ -14,7 +14,7 @@
 ## 순서 — 고리가 먼저, 세 순간은 만들지 않는다
 1. **고리 유형** — `loopGuess` 를 본문·그림 설명으로 점검한다. 바꾸면 `loop.reason` 에 까닭을 적는다. 섬보다 가장 낮은 섬이 높은 유형은 쓰지 않는다(`LOOP_RULES`).
 2. **질문과 근거 쪽** — `loop.question_en`(영어 한 문장, 9낱말 이하), `options`(미리 답할 보기 2~3: 수·낱말·그림 쪽), `evidence_page`(답을 손으로 확인할 쪽 — 표지·첫 쪽은 피한다), `check: { method, answer }`(method 는 그 유형에 허용된 것).
-3. **쪽 주석 초안** — 근거 쪽 그림 설명에서 셀 것·모을 것·견줄 것·차례를 `page_notes: { page, items: [{ label, x, y, group? }], count?, pairs?, order? }` 로 적는다. 좌표는 0~1 어림이다. **`confirmed_by`·`confirmed_at` 은 쓰지 않는다** — 사람이 그림을 보고 확정한다(그 전에는 관문이 막는 게 정상). `why` 는 주석이 없다.
+3. **쪽 주석 초안** — 근거 쪽 그림 설명에서 셀 것·모을 것·견줄 것·차례를 `page_notes: { page, items: [{ label, x, y, group? }], count?, pairs?, order? }` 로 적는다. 좌표는 0~100(그림 너비·높이의 %, hotspots 와 같은 좌표계) 어림이다. **`confirmed_by`·`confirmed_at` 은 쓰지 않는다** — 사람이 그림을 보고 확정한다(그 전에는 관문이 막는 게 정상). `why` 는 주석이 없다.
 4. **세 순간은 쓰지 않는다** — import 가 `template` 에서 끌어낸다. 틀 자리를 채울 `fill: { thing, thingKo }` 만 준다(thing = 그 책의 영어 이야기 낱말). 꼭 고쳐야 할 문장만 `moments.<open|point|link>.{parentKo|parentTipKo|en|pipKo}` 로 덮을 수 있다. 순간별 `answer`(그림 고르기)는 쓰지 않는다 — 써도 걷히고 기록된다.
 
 ## 출력

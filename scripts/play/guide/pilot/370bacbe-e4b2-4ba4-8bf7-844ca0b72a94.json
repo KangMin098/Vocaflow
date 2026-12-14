@@ -53,7 +53,7 @@
       "learnKo": "뾰족한 꼭짓점이 있는 모양끼리 모아 같은 모양을 알아봐요",
       "loop": {
         "kind": "sort_pattern",
-        "question_en": "Which is the same as the cone?",
+        "question_en": "Cone. Which is the same?",
         "options": [
           "pyramid",
           "cube",
@@ -77,38 +77,38 @@
         "items": [
           {
             "label": "cone",
-            "x": 0.53,
-            "y": 0.15,
+            "x": 53,
+            "y": 15,
             "group": "point"
           },
           {
             "label": "pyramid",
-            "x": 0.81,
-            "y": 0.22,
+            "x": 81,
+            "y": 22,
             "group": "point"
           },
           {
             "label": "cylinder",
-            "x": 0.25,
-            "y": 0.2,
+            "x": 25,
+            "y": 20,
             "group": "no_point"
           },
           {
             "label": "cube",
-            "x": 0.11,
-            "y": 0.48,
+            "x": 11,
+            "y": 48,
             "group": "no_point"
           },
           {
             "label": "sphere",
-            "x": 0.89,
-            "y": 0.47,
+            "x": 89,
+            "y": 47,
             "group": "no_point"
           },
           {
             "label": "globe",
-            "x": 0.52,
-            "y": 0.68,
+            "x": 52,
+            "y": 68,
             "group": "no_point"
           }
         ]
@@ -123,7 +123,7 @@
         "open": {
           "parentKo": "아이스크림 콘 모양이랑 같은 편은 누굴까? 피라미드, 상자, 공 중에 골라 봐.",
           "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
-          "en": "Which is the same as the cone?",
+          "en": "Cone. Which is the same?",
           "pipKo": "콘이랑 같은 편 찾기! 너는 뭐라고 생각해?",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
           "replies": [
@@ -147,7 +147,7 @@
         "link": {
           "parentKo": "집에서 콘처럼 끝이 뾰족한 물건을 찾아서 같은 것끼리 모아 보자.",
           "parentTipKo": "고깔모자·연필 끝처럼 안전한 물건이면 충분해요.",
-          "en": "Find the same shape at home.",
+          "en": "Where is the same shape?",
           "pipKo": "집에서 뾰족한 친구를 찾으면 나한테 알려 줘!",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
           "replies": [

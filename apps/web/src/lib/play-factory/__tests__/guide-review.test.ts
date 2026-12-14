@@ -93,7 +93,7 @@ describe('inCSample', () => {
 })
 
 describe('쪽 주석 확정(C5)', () => {
-  const notes: PageNotes = { page: 3, items: [{ label: 'cat', x: 0.2, y: 0.5 }, { label: 'cat', x: 0.6, y: 0.5 }], count: 2 }
+  const notes: PageNotes = { page: 3, items: [{ label: 'cat', x: 20, y: 50 }, { label: 'cat', x: 60, y: 50 }], count: 2 }
   const loopG: PlayGuidePack = { ...base, island: 1, loop: { kind: 'find_count', question_en: 'How many cats?', options: [2, 3], evidence_page: 3, check: { method: 'tap_count', answer: 2 }, estimate_scored: false }, page_notes: notes }
 
   it('서버가 확정자·시각을 적는다(보낸 confirmed_* 는 덮어씀)', () => {
@@ -106,7 +106,7 @@ describe('쪽 주석 확정(C5)', () => {
     expect(confirmPageNotes({ ...loopG, loop: undefined }, at)).toHaveProperty('error')
     expect(confirmPageNotes({ ...loopG, page_notes: { page: 3, items: [] } }, at)).toHaveProperty('error')
     expect(confirmPageNotes({ ...loopG, page_notes: { ...notes, page: 4 } }, at)).toHaveProperty('error')
-    expect(confirmPageNotes({ ...loopG, page_notes: { ...notes, items: [{ label: 'cat', x: 1.5, y: 0.5 }] } }, at)).toHaveProperty('error')
+    expect(confirmPageNotes({ ...loopG, page_notes: { ...notes, items: [{ label: 'cat', x: 150, y: 50 }] } }, at)).toHaveProperty('error')
     expect(confirmPageNotes({ ...loopG, loop: { ...loopG.loop!, kind: 'why', check: { method: 'rechoose', answer: 2 } } }, at)).toHaveProperty('error')
     expect(confirmPageNotes(loopG, { actor: '', at: 't' })).toHaveProperty('error')
   })
@@ -120,7 +120,7 @@ describe('쪽 주석 확정(C5)', () => {
   })
   it('주석을 고치면 확정이 풀리고 내용 개정이 오른다', () => {
     const stored = { ...loopG, producer: 'p1', contentRevision: 2, page_notes: { ...notes, confirmed_by: 'admin-1', confirmed_at: 't1' } }
-    for (const edited of [{ ...notes, count: 3 }, { ...notes, items: [...notes.items, { label: 'cat', x: 0.9, y: 0.1 }] }, { ...notes, items: [{ ...notes.items[0], x: 0.25 }, notes.items[1]] }, { ...notes, order: ['cat'] }]) {
+    for (const edited of [{ ...notes, count: 3 }, { ...notes, items: [...notes.items, { label: 'cat', x: 90, y: 10 }] }, { ...notes, items: [{ ...notes.items[0], x: 25 }, notes.items[1]] }, { ...notes, order: ['cat'] }]) {
       const out = mergeGuideOnSave(stored, { ...loopG, page_notes: { ...edited, confirmed_by: 'admin-1', confirmed_at: 't1' } }, 'p2', 6)!
       expect(out.page_notes?.confirmed_by).toBeUndefined()
       expect(out.page_notes?.confirmed_at).toBeUndefined()

@@ -1,7 +1,7 @@
 // apps/web/src/app/admin/play/guide/CheckActivityPreview.tsx
 'use client'
 // 확인 활동 미리보기(지시 C5) — 고리의 check.method 를 쪽 주석으로 실제로 해 보고 정답 판정을 본다.
-// 재료 확인용이다 — 실제 Play 화면이 아니다. 좌표는 PageNoteItem 의 0~1.
+// 재료 확인용이다 — 실제 Play 화면이 아니다. 좌표는 PageNoteItem 의 0~100(%).
 import { useMemo, useState, type DragEvent, type ReactNode } from 'react'
 import type { GuideLoop, LoopValue, PageNoteItem, PageNotes } from '@/lib/play-factory/guide-pack'
 
@@ -25,7 +25,7 @@ function PictureWithItems({ imageUrl, items, isOn, onTap, labelOf }: { imageUrl?
       {items.map((it, i) => (
         <button key={i} type="button" aria-pressed={isOn(i)} aria-label={`${it.label} ${i + 1}`} onClick={() => onTap(i)}
           className={`absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ${isOn(i) ? 'border-[var(--p)] bg-[var(--p)] text-white' : 'border-white bg-black/50 text-white'}`}
-          style={{ left: `${it.x * 100}%`, top: `${it.y * 100}%` }}>{labelOf(it, i)}</button>
+          style={{ left: `${it.x}%`, top: `${it.y}%` }}>{labelOf(it, i)}</button>
       ))}
     </div>
   )
@@ -148,7 +148,7 @@ function SideBySide({ items, notes, image, answer }: { items: PageNoteItem[]; no
           const it = two[k]
           return (
             <button key={l} type="button" aria-pressed={pick === l} onClick={() => setPick(l)} className={`${button} flex flex-col items-center gap-1 ${pick === l ? pressed : ''}`}>
-              {image && it ? <span aria-hidden className="block h-28 w-full rounded bg-no-repeat" style={{ backgroundImage: `url(${JSON.stringify(image)})`, backgroundSize: '300%', backgroundPosition: `${it.x * 100}% ${it.y * 100}%` }} /> : null}
+              {image && it ? <span aria-hidden className="block h-28 w-full rounded bg-no-repeat" style={{ backgroundImage: `url(${JSON.stringify(image)})`, backgroundSize: '300%', backgroundPosition: `${it.x}% ${it.y}%` }} /> : null}
               <span lang="en">{l}</span>
             </button>
           )
