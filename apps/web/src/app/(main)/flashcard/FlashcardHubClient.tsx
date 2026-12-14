@@ -60,10 +60,10 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
   // 오른쪽 한 기둥에 제목 · 길이 · 시작 · 지표를 모은다. 큐 분포는 그 아래 한 판으로 내려간다.
   // 글자·색만 다듬은 2·3회차는 3인 평균 4.93 에서 멈췄다(docs/design/compare/platform-benchmark.md §6).
   return (
-    <div className="mx-auto flex max-w-[var(--ios-content-wide-max)] flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
+    <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
       <section
         aria-label="복습 카드"
-        className="grid items-center gap-8 rounded-[var(--r-xl)] border border-[var(--bd)] bg-[var(--bg)] p-6 shadow-[var(--sh-xs)] md:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12"
+        className="grid items-center gap-8 rounded-[var(--r-xl)] border border-[var(--bd)] bg-[var(--bg)] p-6 shadow-[var(--sh-xs)] md:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12 lg:p-10"
       >
         <CardStage words={queue.words.slice(0, 3).map((w) => w.word)} art={art} />
 
@@ -91,7 +91,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
                     aria-pressed={on}
                     onClick={() => setLength(o.value)}
                     className={`inline-flex min-h-11 items-center rounded-full border px-4 font-display text-[length:var(--fs-15)] font-[600] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 ${
-                      on ? 'border-[var(--p)] bg-[var(--p-light)] text-[var(--t1)]' : 'border-[var(--bd)] text-[var(--t2)] hover:border-[var(--p)]'
+                      on ? 'border-[var(--t1)] bg-[var(--t1)] text-[var(--bg)]' : 'border-[var(--bd)] text-[var(--t2)] hover:border-[var(--t1)]'
                     }`}
                   >
                     {o.label}
@@ -107,7 +107,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
             <Link
               href={href}
               // 행동 색은 하나 — 보라 채움이 이 화면의 주 행동이다(DESIGN.md §0 색 행)
-              className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[var(--r-md)] bg-[var(--p)] px-6 font-display text-[length:var(--fs-17)] font-[700] text-[var(--on-p)] shadow-[var(--sh-sm)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 sm:w-auto sm:self-start"
+              className="inline-flex min-h-14 w-full items-center justify-center rounded-[var(--r-md)] bg-[var(--p)] px-6 font-display text-[length:var(--fs-20)] font-[700] text-[var(--on-p)] shadow-[var(--sh-sm)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
             >
               {sessionSize}장 시작하기
             </Link>
@@ -116,8 +116,8 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
           <ul aria-label="이번 세션 지표" className="flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--bd)] pt-4">
             {stats.map((s) => (
               <li key={s.label} data-hero-stat={s.label} className="inline-flex items-baseline gap-1.5 font-display tabular-nums">
-                <span className="text-[length:var(--fs-13)] font-[700] text-[var(--t2)]">{s.label}</span>
-                <span className={s.emphasis ? 'text-[length:var(--fs-20)] font-[800] text-[var(--t1)]' : 'text-[length:var(--fs-17)] font-[700] text-[var(--t1)]'}>
+                <span className="text-[length:var(--fs-15)] font-[700] text-[var(--t2)]">{s.label}</span>
+                <span className={s.emphasis ? 'text-[length:var(--fs-24)] font-[800] text-[var(--t1)]' : 'text-[length:var(--fs-20)] font-[700] text-[var(--t1)]'}>
                   {s.value}
                   {s.unit && <span className="ml-0.5 text-[length:var(--fs-13)] font-[600] text-[var(--t2)]">{s.unit}</span>}
                 </span>
@@ -150,22 +150,22 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
  */
 function CardStage({ words, art }: { words: string[]; art: string | undefined }) {
   return (
-    <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-[var(--r-lg)] bg-[var(--bg2)] px-6 py-10 md:min-h-[320px]">
+    <div className="relative flex min-h-[300px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[var(--r-lg)] bg-[var(--bg2)] px-6 py-10 md:min-h-[360px] lg:min-h-[460px] lg:flex-row lg:items-end lg:justify-between lg:px-10">
       {art && (
         <Image
           src={art}
           alt=""
           width={1536}
           height={1024}
-          sizes="(min-width: 1024px) 240px, 45vw"
-          // 장면은 카드 뒤 옅은 바탕이 아니라 구석의 온전한 그림이다 — 옅게 깔면 카드 둘레가 지저분한 선으로만 보였다(4회차 캡처).
-          className="pointer-events-none absolute -bottom-2 -right-4 h-auto w-[46%] select-none"
+          sizes="(min-width: 1024px) 260px, 56vw"
+          // 장면은 카드와 겹치지 않는 온전한 그림이다 — 겹치면 잘린 기계로 읽혔다(4회차 3인 채점 공통).
+          className="pointer-events-none order-2 h-auto w-[56%] max-w-[260px] select-none lg:w-[34%]"
         />
       )}
       {words.length === 0 ? (
         <p className="relative break-keep text-center font-body text-[length:var(--fs-17)] text-[var(--t2)]">단어를 담으면 첫 카드가 여기에 놓여요</p>
       ) : (
-        <div className="relative mr-[18%] w-full max-w-[340px]">
+        <div className="relative order-1 w-full max-w-[420px] lg:mb-6">
           <div aria-hidden className="relative aspect-[5/3] w-full">
             {words.slice(1).map((_, i) => (
               <span
