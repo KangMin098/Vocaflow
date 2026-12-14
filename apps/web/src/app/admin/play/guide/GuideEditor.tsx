@@ -4,13 +4,16 @@
 // guide 는 큐레이터가 처음 손댈 때만 만든다(손대지 않은 꾸러미는 같은 바이트로 다시 저장된다).
 // 옛 guardian 값은 읽기 전용으로만 보여 주고 지우지 않는다. 제작자·검수 기록은 서버가 정한다.
 import {
-  ABILITY_TAGS, LINK_KINDS, MOMENTS, SAFETY_HAZARDS, guardianToGuideView, guideReadiness,
-  type AbilityTag, type GuideGrade, type GuideMoment, type LinkKind, type MomentKey, type PlayGuidePack, type SafetyHazard,
+  ABILITY_TAGS, LINK_KINDS, LOOP_KINDS, LOOP_RULES, MOMENTS, SAFETY_HAZARDS, guardianToGuideView, guideReadiness,
+  type AbilityTag, type CheckMethod, type GuideGrade, type GuideLoop, type GuideMoment, type LinkKind, type LoopKind, type LoopValue, type MomentKey, type PlayGuidePack, type SafetyHazard,
 } from '@/lib/play-factory/guide-pack'
+import { PageNotesEditor } from './PageNotesEditor'
 
 const input = 'min-h-11 w-full rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 const button = 'min-h-11 rounded-lg border border-[var(--bd)] px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-40'
 export const MOMENT_LABEL: Record<MomentKey, string> = { open: '열기(읽기 전)', point: '짚기(읽은 뒤)', link: '잇기(화면 밖)' }
+export const LOOP_LABEL: Record<LoopKind, string> = { find_count: '찾기·세기', sort_pattern: '모으기·잇기', compare_order: '견주기·차례', why: '까닭', compare_explain: '견주어 말하기', investigate: '알아보기' }
+export const METHOD_LABEL: Record<CheckMethod, string> = { tap_count: '눌러 세기', tap_find: '눌러 찾기', drag_group: '끌어 모으기', page_turn: '다음 쪽 넘기기', side_by_side: '대어 보기', order_scenes: '차례 놓기', rechoose: '다시 고르기', table_place: '표에 놓기' }
 const LINK_LABEL: Record<LinkKind, string> = { find: '찾아보기', draw: '그리기', move: '몸으로', together: '같이 해 보기' }
 const HAZARD_LABEL: Record<SafetyHazard, string> = { fire: '불', knife: '칼', small_parts: '작은 물건', chemical: '약품' }
 const ABILITY_LABEL: Record<AbilityTag, string> = { observe: '관찰', classify: '분류', infer: '추론', compare: '비교', count: '세기', measure: '재기', predict: '예측', sequence: '순서' }
@@ -24,12 +27,24 @@ export function newGuide(level?: number): PlayGuidePack {
   return { version: 1, grade: 'B', island: level && level >= 1 && level <= 6 ? level : 1, learnKo: '' }
 }
 
-const emptyMoment = (k: MomentKey): GuideMoment => ({ parentKo: '', parentTipKo: '', en: '', pipKo: '', answer: k === 'link' ? { kind: 'did_it' } : { kind: 'pick', pictures: [] }, laterLineKo: '', replies: ['', '', ''] })
+// 2판: 열기·짚기는 고리를 쓰므로 순간별 답 자리를 두지 않는다. 잇기만 「해 봤어요」.
+const emptyMoment = (k: MomentKey): GuideMoment => ({ parentKo: '', parentTipKo: '', en: '', pipKo: '', ...(k === 'link' ? { answer: { kind: 'did_it' as const } } : {}), laterLineKo: '', replies: ['', '', ''] })
 
-export function GuideEditor({ guide, onChange, pageCount, guardian, level, disabled }: {
+export function newLoop(kind: LoopKind, evidencePage = 1): GuideLoop {
+  return { kind, question_en: '', options: [], evidence_page: evidencePage, check: { method: LOOP_RULES[kind].methods[0], answer: '' }, estimate_scored: false }
+}
+/** 「3, 4, 5」 → [3, 4, 5] · 「cat, dog」 → ['cat', 'dog'] — 수처럼 보이면 수로. */
+const toValues = (s: string): LoopValue[] => s.split(',').map((x) => x.trim()).filter(Boolean).map((x) => (/^-?[0-9]+$/.test(x) ? Number(x) : x))
+
+export function GuideEditor({ guide, onChange, pageCount, pages, savedGuide, onConfirmNotes, guardian, level, disabled }: {
   guide: PlayGuidePack | undefined
   onChange: (g: PlayGuidePack) => void
   pageCount: number
+  /** 책 쪽 그림(보관 삽화 주소) — 쪽 주석 편집기 */
+  pages?: { image: string }[]
+  /** 서버에 저장된 guide — 쪽 주석 확정 가능 여부 */
+  savedGuide?: PlayGuidePack
+  onConfirmNotes?: () => Promise<void>
   guardian?: { talkKo?: string; answerEn?: string; missionKo?: string }
   level?: number
   disabled?: boolean
@@ -58,7 +73,7 @@ export function GuideEditor({ guide, onChange, pageCount, guardian, level, disab
   return (
     <fieldset className="space-y-4 rounded-lg border border-[var(--bd)] p-3">
       <legend className="px-2 font-semibold">8. 이끎 꾸러미</legend>
-      <p className="text-sm text-[var(--t2)]">수업안·교사 안내의 문장은 옮기지 않습니다. 질문과 「헷갈리는 생각」에는 근거 쪽이 있어야 합니다. 쪽 번호는 1부터 쉼표로 적습니다.</p>
+      <p className="text-sm text-[var(--t2)]">수업안·교사 안내의 문장은 옮기지 않습니다. 책 한 권에 고리 하나 — 열기는 고리의 질문·보기, 짚기는 고리의 확인, 잇기는 고리에 맞는 잇기만 씁니다. 「헷갈리는 생각」에는 근거 쪽이 있어야 합니다. 쪽 번호는 1부터 적습니다.</p>
 
       <div className="grid gap-3 md:grid-cols-3">
         <label className="space-y-1 text-sm"><span className="block">등급</span>
@@ -79,18 +94,17 @@ export function GuideEditor({ guide, onChange, pageCount, guardian, level, disab
 
       {needsMoments && (
         <>
-          <div className="grid gap-3 rounded-lg border border-[var(--bd)] p-3 md:grid-cols-2">
-            <h4 className="font-semibold md:col-span-2">미리 고르는 질문(열기·짚기 같은 질문)</h4>
-            <label className="space-y-1 text-sm"><span className="block">질문(한국어)</span><input className={input} disabled={disabled} value={g.question?.promptKo ?? ''} onChange={(e) => set({ question: { pictures: [], answer: -1, evidencePages: [], ...g.question, promptKo: e.target.value } })} /></label>
-            <label className="space-y-1 text-sm"><span className="block">질문(영어, 선택)</span><input className={input} lang="en" disabled={disabled} value={g.question?.promptEn ?? ''} onChange={(e) => set({ question: { promptKo: '', pictures: [], answer: -1, evidencePages: [], ...g.question, promptEn: e.target.value || undefined } })} /></label>
-            <PageList label="보기 그림 쪽(2~3)" value={g.question?.pictures} disabled={disabled} onChange={(p) => set({ question: { promptKo: '', answer: -1, evidencePages: [], ...g.question, pictures: p } })} />
-            <label className="space-y-1 text-sm"><span className="block">답 그림</span>
-              <select className={input} disabled={disabled} value={g.question?.answer ?? -1} onChange={(e) => set({ question: { promptKo: '', pictures: [], evidencePages: [], ...g.question, answer: Number(e.target.value) } })}>
-                <option value={-1}>고르세요</option>{(g.question?.pictures ?? []).map((p) => <option key={p} value={p}>{p + 1}쪽</option>)}
-              </select>
-            </label>
-            <PageList label="근거 쪽(답이 나오는 쪽)" value={g.question?.evidencePages} disabled={disabled} onChange={(p) => set({ question: { promptKo: '', pictures: [], answer: -1, ...g.question, evidencePages: p } })} />
-          </div>
+          <LoopEditor guide={g} pageCount={pageCount} disabled={disabled} onLoop={(loop) => set({ loop })} />
+          {g.question && (
+            <div className="rounded-lg border border-dashed border-[var(--bd)] p-3 text-sm">
+              <p className="font-semibold">1판 미리 고르는 질문(읽기 전용 · 2판은 고리)</p>
+              <p>{g.question.promptKo} {g.question.promptEn && <span lang="en">/ {g.question.promptEn}</span>} · 그림 {fromPages(g.question.pictures)}쪽 · 근거 {fromPages(g.question.evidencePages)}쪽</p>
+            </div>
+          )}
+          {g.loop && LOOP_RULES[g.loop.kind]?.needsNotes && (
+            <PageNotesEditor notes={g.page_notes} savedNotes={savedGuide?.page_notes} evidencePage={g.loop.evidence_page} imageUrl={pages?.[g.loop.evidence_page]?.image || undefined}
+              method={g.loop.check?.method} disabled={disabled} onChange={(page_notes) => set({ page_notes })} onConfirm={savedGuide ? onConfirmNotes : undefined} />
+          )}
 
           <div className="grid gap-3 rounded-lg border border-[var(--bd)] p-3 md:grid-cols-2">
             <h4 className="font-semibold md:col-span-2">헷갈리는 생각 {g.grade === 'A' && g.island >= 4 ? '(필수)' : '(있으면)'}</h4>
@@ -108,7 +122,7 @@ export function GuideEditor({ guide, onChange, pageCount, guardian, level, disab
             <h4 className="font-semibold md:col-span-2">잇기 · 준비물 · 능력 표시</h4>
             <label className="space-y-1 text-sm"><span className="block">잇기 유형</span>
               <select className={input} disabled={disabled} value={g.linkKind ?? ''} onChange={(e) => set({ linkKind: (e.target.value || undefined) as LinkKind | undefined })}>
-                <option value="">고르세요</option>{LINK_KINDS.map((k) => <option key={k} value={k}>{LINK_LABEL[k]}</option>)}
+                <option value="">고르세요</option>{LINK_KINDS.filter((k) => !g.loop || LOOP_RULES[g.loop.kind]?.links.includes(k) || g.linkKind === k).map((k) => <option key={k} value={k}>{LINK_LABEL[k]}</option>)}
               </select>
             </label>
             <label className="space-y-1 text-sm"><span className="block">준비물(같이 해 보기일 때)</span><input className={input} disabled={disabled} value={g.materialsKo ?? ''} onChange={(e) => set({ materialsKo: e.target.value || undefined })} /></label>
@@ -136,8 +150,17 @@ export function GuideEditor({ guide, onChange, pageCount, guardian, level, disab
                 <label className="space-y-1 text-sm"><span className="block">영어 한 문장(6낱말 안팎)</span><input className={input} lang="en" disabled={disabled} value={m.en} onChange={(e) => setMoment(k, { en: e.target.value })} /></label>
                 <label className="space-y-1 text-sm"><span className="block">핍 대사(한국어)</span><input className={input} disabled={disabled} value={m.pipKo} onChange={(e) => setMoment(k, { pipKo: e.target.value })} /></label>
                 {k === 'link'
-                  ? <p className="text-sm">아이의 답 자리: 「해 봤어요」(녹음·사진 없음)</p>
-                  : <PageList label="아이의 답 자리 — 고를 그림 쪽(2~3)" value={m.answer?.kind === 'pick' ? m.answer.pictures : []} disabled={disabled} onChange={(p) => setMoment(k, { answer: { kind: 'pick', pictures: p } })} />}
+                  ? <p className="text-sm">아이의 답 자리: 「해 봤어요」(녹음·사진 없음) · 잇기 유형은 고리에 맞는 것만</p>
+                  : (
+                    <div className="text-sm">
+                      <p>아이의 답 자리: {k === 'open' ? '고리의 질문·보기로 어림(채점 안 함)' : '고리의 확인 활동'}</p>
+                      {m.answer?.kind === 'pick' && (
+                        <p className="font-semibold">1판 자유 질문(그림 {fromPages(m.answer.pictures)}쪽)이 남아 있어 관문을 못 넘습니다.{' '}
+                          <button type="button" className={button} disabled={disabled} onClick={() => { const { answer: _a, ...rest } = m; void _a; set({ moments: { ...g.moments, [k]: rest } }) }}>옛 자유 질문 빼기</button>
+                        </p>
+                      )}
+                    </div>
+                  )}
                 <label className="space-y-1 text-sm"><span className="block">부모에게 가는 한 줄 틀</span><input className={input} disabled={disabled} value={m.laterLineKo ?? ''} onChange={(e) => setMoment(k, { laterLineKo: e.target.value })} /></label>
                 <div className="grid gap-2 md:col-span-2 md:grid-cols-3">
                   {[0, 1, 2].map((i) => (
@@ -166,6 +189,72 @@ export function GuideEditor({ guide, onChange, pageCount, guardian, level, disab
         {!ready.ok && <ul className="mt-1 list-disc pl-5">{ready.missing.map((m) => <li key={m}><code>{m}</code></li>)}</ul>}
       </div>
     </fieldset>
+  )
+}
+
+function LoopEditor({ guide, pageCount, disabled, onLoop }: { guide: PlayGuidePack; pageCount: number; disabled?: boolean; onLoop: (l: GuideLoop) => void }) {
+  const loop = guide.loop
+  if (!loop) {
+    return (
+      <div className="space-y-2 rounded-lg border border-[var(--bd)] p-3 text-sm">
+        <h4 className="font-semibold">고리(세 순간이 모두 여기서 나옵니다)</h4>
+        <p>고리가 없습니다 — A·B 등급은 고리가 있어야 합니다.</p>
+        <button type="button" className={button} disabled={disabled} onClick={() => onLoop(newLoop(guide.island >= 3 ? 'compare_order' : guide.island === 2 ? 'sort_pattern' : 'find_count', Math.min(1, Math.max(0, pageCount - 1))))}>고리 시작</button>
+      </div>
+    )
+  }
+  const rule = LOOP_RULES[loop.kind]
+  const method = loop.check?.method ?? rule.methods[0]
+  const ans = loop.check?.answer
+  const set = (patch: Partial<GuideLoop>) => onLoop({ ...loop, ...patch, estimate_scored: false })
+  const setAnswer = (answer: LoopValue | LoopValue[]) => set({ check: { method, answer } })
+  const noteValues = [...new Set((guide.page_notes?.items ?? []).map((i) => (method === 'drag_group' ? i.group ?? '' : i.label)).filter(Boolean))]
+  return (
+    <div className="grid gap-3 rounded-lg border border-[var(--bd)] p-3 text-sm md:grid-cols-2">
+      <h4 className="font-semibold md:col-span-2">고리(세 순간이 모두 여기서 나옵니다)</h4>
+      <label className="space-y-1"><span className="block">고리 유형</span>
+        <select className={input} disabled={disabled} value={loop.kind} onChange={(e) => { const kind = e.target.value as LoopKind; const r = LOOP_RULES[kind]; set({ kind, check: { method: r.methods.includes(method) ? method : r.methods[0], answer: ans ?? '' } }) }}>
+          {LOOP_KINDS.map((k) => <option key={k} value={k}>{LOOP_LABEL[k]} — 섬 {LOOP_RULES[k].lowestIsland}부터</option>)}
+        </select>
+      </label>
+      <label className="space-y-1"><span className="block">확인 방법(이 유형에 허용된 것만)</span>
+        <select className={input} disabled={disabled} value={method} onChange={(e) => { const m = e.target.value as CheckMethod; set({ check: { method: m, answer: m === 'order_scenes' ? [] : '' } }) }}>
+          {rule.methods.map((m) => <option key={m} value={m}>{METHOD_LABEL[m]}</option>)}
+        </select>
+      </label>
+      {guide.island < rule.lowestIsland && <p className="font-semibold md:col-span-2">이 유형은 섬 {rule.lowestIsland}부터입니다 — 지금 섬 {guide.island}에는 배정할 수 없습니다.</p>}
+      <label className="space-y-1 md:col-span-2"><span className="block">질문(영어 · 9낱말 이하 · 열기에서 씁니다)</span><input className={input} lang="en" disabled={disabled} value={loop.question_en} onChange={(e) => set({ question_en: e.target.value })} /></label>
+      <label className="space-y-1"><span className="block">미리 답할 보기 2~3(쉼표 · 수·낱말 · 채점 안 함)</span>
+        <input className={input} lang="en" disabled={disabled} defaultValue={loop.options.join(', ')} key={`opt-${loop.options.join(',')}`} onBlur={(e) => set({ options: toValues(e.target.value) })} />
+      </label>
+      <label className="space-y-1"><span className="block">근거 쪽(확인하는 그림)</span>
+        <select className={input} disabled={disabled} value={loop.evidence_page} onChange={(e) => set({ evidence_page: Number(e.target.value) })}>
+          {Array.from({ length: Math.max(pageCount, loop.evidence_page + 1) }, (_, i) => <option key={i} value={i}>{i + 1}쪽{i === 0 ? '(첫 쪽 — 답이 미리 보일 수 있음)' : ''}</option>)}
+        </select>
+      </label>
+      {method === 'tap_count' ? (
+        <label className="space-y-1"><span className="block">정답(센 수 = 쪽 주석의 수)</span>
+          <input type="number" min={0} className={input} disabled={disabled} value={ans === '' || ans === undefined || Array.isArray(ans) ? '' : Number(ans)} onChange={(e) => setAnswer(e.target.value === '' ? '' : Number(e.target.value))} />
+        </label>
+      ) : method === 'order_scenes' ? (
+        <label className="space-y-1"><span className="block">정답 차례(점 이름을 쉼표로 = 쪽 주석의 차례)</span>
+          <input className={input} lang="en" disabled={disabled} defaultValue={Array.isArray(ans) ? ans.join(', ') : ''} key={`ord-${Array.isArray(ans) ? ans.join(',') : ''}`} onBlur={(e) => setAnswer(e.target.value.split(',').map((x) => x.trim()).filter(Boolean))} />
+        </label>
+      ) : method === 'rechoose' ? (
+        <label className="space-y-1"><span className="block">정답(보기 가운데 하나)</span>
+          <select className={input} disabled={disabled} value={String(ans ?? '')} onChange={(e) => setAnswer(loop.options.find((o) => String(o) === e.target.value) ?? '')}>
+            <option value="">고르세요</option>{loop.options.map((o) => <option key={String(o)} value={String(o)}>{String(o)}</option>)}
+          </select>
+        </label>
+      ) : (
+        <label className="space-y-1"><span className="block">{method === 'drag_group' ? '정답(모을 묶음 이름 = 쪽 주석의 묶음)' : '정답(점 이름 = 쪽 주석의 이름)'}</span>
+          <input className={input} lang="en" disabled={disabled} value={Array.isArray(ans) ? ans.join(', ') : String(ans ?? '')} list="guide-note-values" onChange={(e) => setAnswer(e.target.value)} />
+          <datalist id="guide-note-values">{noteValues.map((v) => <option key={v} value={v} />)}</datalist>
+        </label>
+      )}
+      <p className="text-[var(--t2)] md:col-span-2">허용 잇기: {rule.links.map((l) => LINK_LABEL[l]).join(' · ')}{guide.linkKind && !rule.links.includes(guide.linkKind) ? ` — 지금 잇기(${LINK_LABEL[guide.linkKind]})는 이 고리에 맞지 않습니다` : ''}</p>
+      {loop.signals?.length ? <p className="text-[var(--t2)] md:col-span-2">초안 판정 신호: {loop.signals.join(', ')}{loop.reason ? ` · ${loop.reason}` : ''}</p> : null}
+    </div>
   )
 }
 

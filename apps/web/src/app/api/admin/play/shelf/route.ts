@@ -10,11 +10,12 @@
 // POST {action:'guide_status', id} → 이끎 발행 관문·C 표본(읽기만)
 // POST {action:'review_guide', id, revision, role:'english'|'fact'|'tone_safety', decision:'approved'|'changes_requested', note, changed?, checklist?}
 //   — 검수자 = 인증된 관리자(서버), 제작자와 다른 계정 · 영어≠사실(canReview), 기록은 elements.guide.reviews
+// POST {action:'confirm_page_notes', id, revision} → 저장된 쪽 주석 확정 — 확정자 = 인증된 관리자, 시각 = 서버(본문 confirmed_* 무시)
 // POST {action:'check_edition'|'submit_edition', artifact} · {action:'review_edition', id, decision, note}
 import { NextResponse } from 'next/server'
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
 import { SAFETY_CHECKS } from '@/lib/play-factory/guide-review'
-import { checkBundleAgainstBook, checkEditionAgainstBook, guideStatus, reviewPlayGuide, listPlayBundles, listPlayEditions, loadBundleBook, reviewPlayBundle, savePlayBundle, loadBookFit, loadShelfCandidates, playUnitIds, reviewPlayEdition, submitPlayEdition } from '@/lib/play-factory/book-shelf-server'
+import { checkBundleAgainstBook, checkEditionAgainstBook, confirmPlayGuideNotes, guideStatus, reviewPlayGuide, listPlayBundles, listPlayEditions, loadBundleBook, reviewPlayBundle, savePlayBundle, loadBookFit, loadShelfCandidates, playUnitIds, reviewPlayEdition, submitPlayEdition } from '@/lib/play-factory/book-shelf-server'
 import { listWorkbenchBooks, openWorkbenchBook } from '@/lib/play-factory/book-workbench-server'
 import type { PlayEditionArtifact } from '@vocaflow/library-pipeline/story'
 import type { PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
@@ -135,6 +136,11 @@ export async function POST(request: Request): Promise<NextResponse> {
       const changed = Array.isArray(body.changed) ? body.changed.filter((c): c is string => typeof c === 'string') : undefined
       // actor 는 인증된 관리자 id 만 쓴다(본문의 actor·producer 는 받지 않는다).
       return NextResponse.json(await reviewPlayGuide(admin.id, body.id!, revision, { role: body.role, decision: body.decision, note, changed, checklist }))
+    }
+    if (body.action === 'confirm_page_notes') {
+      const revision = Number(body.revision)
+      if (!UUID.test(String(body.id ?? '')) || !Number.isInteger(revision) || revision < 1) return NextResponse.json({ error: '꾸러미 id·개정이 필요합니다.' }, { status: 400 })
+      return NextResponse.json(await confirmPlayGuideNotes(admin.id, body.id!, revision))
     }
     if (body.action === 'review_bundle') {
       const revision = Number(body.revision)

@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-factory/__tests__/guide-review.test.ts
 import { describe, expect, it } from 'vitest'
-import type { PlayGuidePack } from '../guide-pack'
-import { SAFETY_CHECKS, SIMILARITY_THRESHOLD, appendGuideReview, guideContentKey, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes } from '../guide-review'
+import type { PageNotes, PlayGuidePack } from '../guide-pack'
+import { SAFETY_CHECKS, SIMILARITY_THRESHOLD, appendGuideReview, carryNotesConfirmation, confirmPageNotes, pageNotesKey, stripNotesConfirmation, guideContentKey, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes } from '../guide-review'
 
 const base: PlayGuidePack = { version: 1, grade: 'B', island: 2, learnKo: '이 책으로 비를 만나요' }
 const okSim = { score: 0, ok: true, flagged: [] }
@@ -89,5 +89,47 @@ describe('inCSample', () => {
     const share = ids.filter((id) => inCSample(id)).length / ids.length
     expect(share).toBeGreaterThan(0.05)
     expect(share).toBeLessThan(0.15)
+  })
+})
+
+describe('쪽 주석 확정(C5)', () => {
+  const notes: PageNotes = { page: 3, items: [{ label: 'cat', x: 0.2, y: 0.5 }, { label: 'cat', x: 0.6, y: 0.5 }], count: 2 }
+  const loopG: PlayGuidePack = { ...base, island: 1, loop: { kind: 'find_count', question_en: 'How many cats?', options: [2, 3], evidence_page: 3, check: { method: 'tap_count', answer: 2 }, estimate_scored: false }, page_notes: notes }
+
+  it('서버가 확정자·시각을 적는다(보낸 confirmed_* 는 덮어씀)', () => {
+    const forged = { ...loopG, page_notes: { ...notes, confirmed_by: 'forged', confirmed_at: 'x' } }
+    const out = confirmPageNotes(forged, { actor: 'admin-1', at: '2026-12-15T00:00:00Z' })
+    expect('guide' in out && out.guide.page_notes).toMatchObject({ confirmed_by: 'admin-1', confirmed_at: '2026-12-15T00:00:00Z', count: 2 })
+  })
+  it('고리 없음·주석 없음·쪽 불일치·좌표 밖·까닭 유형은 거부', () => {
+    const at = { actor: 'a', at: 't' }
+    expect(confirmPageNotes({ ...loopG, loop: undefined }, at)).toHaveProperty('error')
+    expect(confirmPageNotes({ ...loopG, page_notes: { page: 3, items: [] } }, at)).toHaveProperty('error')
+    expect(confirmPageNotes({ ...loopG, page_notes: { ...notes, page: 4 } }, at)).toHaveProperty('error')
+    expect(confirmPageNotes({ ...loopG, page_notes: { ...notes, items: [{ label: 'cat', x: 1.5, y: 0.5 }] } }, at)).toHaveProperty('error')
+    expect(confirmPageNotes({ ...loopG, loop: { ...loopG.loop!, kind: 'why', check: { method: 'rechoose', answer: 2 } } }, at)).toHaveProperty('error')
+    expect(confirmPageNotes(loopG, { actor: '', at: 't' })).toHaveProperty('error')
+  })
+  it('저장 때 클라이언트 confirmed_* 는 버리고, 같은 주석이면 저장된 확정을 잇는다', () => {
+    const stored = { ...loopG, producer: 'p1', contentRevision: 2, page_notes: { ...notes, confirmed_by: 'admin-1', confirmed_at: 't1' } }
+    const kept = mergeGuideOnSave(stored, { ...loopG, page_notes: { ...notes, confirmed_by: 'forged', confirmed_at: 'x' } }, 'p2', 5)!
+    expect(kept.page_notes).toMatchObject({ confirmed_by: 'admin-1', confirmed_at: 't1' })
+    expect(kept.contentRevision).toBe(2) // 확정 기록은 내용이 아니다
+    const fresh = mergeGuideOnSave(undefined, { ...loopG, page_notes: { ...notes, confirmed_by: 'forged', confirmed_at: 'x' } }, 'p2', 1)!
+    expect(fresh.page_notes?.confirmed_by).toBeUndefined()
+  })
+  it('주석을 고치면 확정이 풀리고 내용 개정이 오른다', () => {
+    const stored = { ...loopG, producer: 'p1', contentRevision: 2, page_notes: { ...notes, confirmed_by: 'admin-1', confirmed_at: 't1' } }
+    for (const edited of [{ ...notes, count: 3 }, { ...notes, items: [...notes.items, { label: 'cat', x: 0.9, y: 0.1 }] }, { ...notes, items: [{ ...notes.items[0], x: 0.25 }, notes.items[1]] }, { ...notes, order: ['cat'] }]) {
+      const out = mergeGuideOnSave(stored, { ...loopG, page_notes: { ...edited, confirmed_by: 'admin-1', confirmed_at: 't1' } }, 'p2', 6)!
+      expect(out.page_notes?.confirmed_by).toBeUndefined()
+      expect(out.page_notes?.confirmed_at).toBeUndefined()
+      expect(out.contentRevision).toBe(6)
+    }
+  })
+  it('carryNotesConfirmation · pageNotesKey 는 확정 기록·키 순서와 무관', () => {
+    expect(pageNotesKey({ ...notes, confirmed_by: 'a', confirmed_at: 't' })).toBe(pageNotesKey({ count: 2, items: notes.items, page: 3 }))
+    expect(carryNotesConfirmation({ ...notes, confirmed_by: 'a', confirmed_at: 't' }, undefined)).toBeUndefined()
+    expect(stripNotesConfirmation({ ...notes, confirmed_by: 'a', confirmed_at: 't' })).toEqual(notes)
   })
 })

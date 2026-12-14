@@ -8,7 +8,7 @@ import { checkPlayEdition, playEditionSha256, type PlayEditionArtifact, type Pla
 import { bundleSha256 } from './book-bundle-hash'
 import { checkBookBundle, type BundleCheck, type PlayBookBundleElements } from './book-bundle'
 import { guidePublishGate, guideTexts, type GateResult, type GuideReview, type PlayGuidePack } from './guide-pack'
-import { appendGuideReview, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes, type GuideReviewInput } from './guide-review'
+import { appendGuideReview, confirmPageNotes, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes, type GuideReviewInput } from './guide-review'
 import { PLAY_SHELF_LEVELS, PLAY_SHELF_TOPICS, measureBookFit, rankShelfCandidates, type BookFit, type ShelfCandidate, type ShelfCatalogRow } from './book-shelf'
 
 /** 「그 레벨까지의 낱말」 — Play V0 아이 기준으로 사전 V1 이하 kid_safe 낱말을 함께 안다고 본다. */
@@ -290,6 +290,25 @@ export async function reviewPlayGuide(actor: string, id: string, bundleRevision:
   const { data, error } = await client.rpc('play_book_bundle_save', { p_actor: actor, p_book: row.book_id, p_edition: null, p_expected_revision: row.revision, p_elements: elements, p_hash: bundleSha256(elements), p_submit: row.status === 'in_review' })
   if (error || !data) throw new Error(`이끎 검수를 저장하지 못했다: ${error?.message ?? 'no data'}`)
   return { bundle: data as BundleRow, review: out.review, similarity: { score: sim.score, ok: sim.ok } }
+}
+
+/**
+ * 쪽 주석 확정(C5). actor = 인증된 관리자 id(라우트), 시각 = 서버 시각 — 본문의 confirmed_* 는 받지 않는다.
+ * 저장된 꾸러미의 주석을 확정한다(편집 중인 주석은 먼저 저장). 확정은 내용 개정을 바꾸지 않아 검수가 유지된다.
+ */
+export async function confirmPlayGuideNotes(actor: string, id: string, bundleRevision: number, client = createAdminClient() as unknown as SupabaseClient): Promise<{ bundle: BundleRow }> {
+  const row = await bundleById(id, client)
+  if (row.edition_id) throw new Error('판에 붙은 꾸러미는 이 화면에서 확정하지 않습니다')
+  if (row.revision !== bundleRevision) throw new Error('꾸러미가 그 사이 바뀌었습니다 — 다시 불러오세요')
+  if (row.status !== 'draft' && row.status !== 'in_review') throw new Error('초안·검수 대기 꾸러미만 쪽 주석을 확정합니다')
+  const g = row.elements.guide
+  if (!g) throw new Error('이끎 꾸러미가 없습니다')
+  const out = confirmPageNotes(g, { actor, at: new Date().toISOString() })
+  if ('error' in out) throw new Error(out.error)
+  const elements = withGuide(row.elements, out.guide)
+  const { data, error } = await client.rpc('play_book_bundle_save', { p_actor: actor, p_book: row.book_id, p_edition: null, p_expected_revision: row.revision, p_elements: elements, p_hash: bundleSha256(elements), p_submit: row.status === 'in_review' })
+  if (error || !data) throw new Error(`쪽 주석 확정을 저장하지 못했다: ${error?.message ?? 'no data'}`)
+  return { bundle: data as BundleRow }
 }
 
 /** 꾸러미 편집용 — 책 쪽(보관 삽화 주소·원문 글). 쓰기 없음. */

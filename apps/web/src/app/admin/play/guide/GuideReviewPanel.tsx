@@ -16,6 +16,8 @@ const ROLE_HINT: Record<ReviewRole, string> = {
   tone_safety: '부모 대본의 말투, 잇기의 안전, 문화 배경. 점검표를 모두 확인해야 승인됩니다. 수업안 유사도도 함께 검사됩니다.',
 }
 
+const WARNING_LABEL: Record<string, string> = { 'loop.evidence_on_first_page': '근거 쪽이 표지·첫 쪽이라 세기·찾기의 답이 미리 보일 수 있습니다' }
+
 export interface GuideStatus { gate: GateResult; inCSample: boolean; contentRevision: number | null }
 
 export function GuideReviewPanel({ bundleId, bundleRevision, status, guide, onReviewed }: {
@@ -70,6 +72,12 @@ export function GuideReviewPanel({ bundleId, bundleRevision, status, guide, onRe
         <p className="font-semibold">발행 관문: {gs ? (gs.gate.ok ? '통과' : `막힘 ${gs.gate.reasons.length}건`) : '확인 중'}</p>
         {gs && !gs.gate.ok && <ul className="list-disc pl-5">{gs.gate.reasons.map((r) => <li key={r}><code>{r}</code></li>)}</ul>}
         {gs && !gs.gate.ok && <p className="text-[var(--t2)]">관문을 넘기 전에는 검수 대기 보내기·꾸러미 승인이 막힙니다.</p>}
+        {gs && (gs.gate.warnings?.length ?? 0) > 0 && (
+          <div className="mt-2">
+            <p className="font-semibold">경고 {gs.gate.warnings!.length}건(발행은 막지 않음)</p>
+            <ul className="list-disc pl-5">{gs.gate.warnings!.map((w) => <li key={w}><code>{w}</code>{WARNING_LABEL[w] ? ` — ${WARNING_LABEL[w]}` : ''}</li>)}</ul>
+          </div>
+        )}
       </div>
 
       {open ? (

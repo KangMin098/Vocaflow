@@ -3,7 +3,7 @@
 // 정본 docs/vocaflow-2.0/PLAY_GUIDE_PACK_CURATION_DESIGN.md §6·§7. 쓰기·DB 접근 없음(서버 래퍼는 book-shelf-server.ts).
 // 수업안·교사 안내 문장은 검수 때 유사도 계산에만 쓰고 guide 에 넣지 않는다.
 
-import { GUIDE_DEFAULTS, canReview, guideTexts, linkHazards, type GuideReview, type PlayGuidePack, type ReviewRole } from './guide-pack'
+import { GUIDE_DEFAULTS, LOOP_RULES, canReview, guideTexts, linkHazards, type GuideReview, type PageNotes, type PlayGuidePack, type ReviewRole } from './guide-pack'
 
 /** 수업안 유사도 기준 — 꾸러미 문장 하나라도 교사 안내와 3낱말 묶음이 이 비율 이상 겹치면 통과 못 한다. */
 export const SIMILARITY_THRESHOLD = 0.3
@@ -62,8 +62,10 @@ export function inCSample(bookId: string, rate: number = GUIDE_DEFAULTS.cSampleR
 /** 검수 대상 내용(제작자·검수 기록·내용 개정 제외) — 바뀌었는지 비교용. 키 순서 무관. */
 export function guideContentKey(g: PlayGuidePack | undefined): string {
   if (!g) return ''
-  const { producer: _p, reviews: _r, contentRevision: _c, ...rest } = g as PlayGuidePack & { contentRevision?: number }
+  const { producer: _p, reviews: _r, contentRevision: _c, ...rest0 } = g as PlayGuidePack & { contentRevision?: number }
   void _p; void _r; void _c
+  // 쪽 주석 확정(confirmed_*)은 서버 기록이라 내용에서 뺀다 — 확정만으로 검수가 옛 개정이 되지 않는다.
+  const rest = rest0.page_notes ? { ...rest0, page_notes: stripNotesConfirmation(rest0.page_notes) } : rest0
   const canon = (v: unknown): unknown => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v as object).sort().filter((k) => (v as Record<string, unknown>)[k] !== undefined).map((k) => [k, canon((v as Record<string, unknown>)[k])])) : v
   return JSON.stringify(canon(rest))
 }
@@ -82,8 +84,10 @@ export function guideContentRevision(g: PlayGuidePack, bundleRevision: number): 
  */
 export function mergeGuideOnSave(stored: PlayGuidePack | undefined, incoming: PlayGuidePack | undefined, actor: string, newRevision: number): PlayGuidePack | undefined {
   if (!incoming) return stored
-  const { producer: _p, reviews: _r, contentRevision: _c, ...content } = incoming
+  const { producer: _p, reviews: _r, contentRevision: _c, page_notes: inNotes, ...rest } = incoming
   void _p; void _r; void _c
+  const notes = carryNotesConfirmation(stored?.page_notes, inNotes)
+  const content: Omit<PlayGuidePack, 'producer' | 'reviews' | 'contentRevision'> = notes ? { ...rest, page_notes: notes } : rest
   if (stored && guideContentKey(stored) === guideContentKey(incoming)) {
     return { ...content, ...(stored.producer ? { producer: stored.producer } : {}), ...(stored.reviews ? { reviews: stored.reviews } : {}), ...(stored.contentRevision !== undefined ? { contentRevision: stored.contentRevision } : {}) }
   }
@@ -128,6 +132,47 @@ export function appendGuideReview(
     if (input.decision === 'approved' && !ctx.similarity.ok) return { error: `수업안 문장과 겹칩니다(겹침 ${ctx.similarity.score}) — 새로 써야 승인할 수 있습니다` }
   }
   return { guide: { ...g, reviews: [...(g.reviews ?? []), review] }, review }
+}
+
+// ── 쪽 주석 확정(설계서 §2.2 · C5) — 확정자·시각은 서버만 적는다 ─────────────────────────
+
+/** confirmed_by·confirmed_at 을 뺀 쪽 주석(클라이언트 값은 믿지 않는다). */
+export function stripNotesConfirmation(n: PageNotes): PageNotes {
+  const { confirmed_by: _b, confirmed_at: _a, ...rest } = n
+  void _b; void _a
+  return rest
+}
+
+/** 쪽 주석 내용 키(확정 기록 제외·키 순서 무관). */
+export function pageNotesKey(n: PageNotes | undefined): string {
+  if (!n) return ''
+  return guideContentKey({ version: 1, grade: 'C', island: 1, learnKo: '', page_notes: n })
+}
+
+/**
+ * 저장 때 쪽 주석 확정을 정한다. 보낸 confirmed_* 는 버리고, 내용이 저장된 것과 같을 때만 저장된 확정을 잇는다.
+ * 주석을 하나라도 고치면(점·묶음·수·짝·차례·쪽) 확정이 풀린다.
+ */
+export function carryNotesConfirmation(stored: PageNotes | undefined, incoming: PageNotes | undefined): PageNotes | undefined {
+  if (!incoming) return undefined
+  const clean = stripNotesConfirmation(incoming)
+  if (stored?.confirmed_by && stored.confirmed_at && pageNotesKey(stored) === pageNotesKey(clean)) {
+    return { ...clean, confirmed_by: stored.confirmed_by, confirmed_at: stored.confirmed_at }
+  }
+  return clean
+}
+
+/** 쪽 주석을 확정한다 — actor 는 서버가 인증한 관리자 id, at 은 서버 시각. 확정할 수 없으면 사유. */
+export function confirmPageNotes(g: PlayGuidePack, ctx: { actor: string; at: string }): { guide: PlayGuidePack } | { error: string } {
+  if (!ctx.actor) return { error: '확정할 계정이 없습니다' }
+  const loop = g.loop
+  if (!loop) return { error: '고리가 없습니다 — 고리를 먼저 저장하세요' }
+  if (!LOOP_RULES[loop.kind]?.needsNotes) return { error: '이 고리 유형은 쪽 주석이 필요 없습니다' }
+  const n = g.page_notes
+  if (!n || n.items.length === 0) return { error: '쪽 주석이 비어 있습니다 — 점을 찍고 저장하세요' }
+  if (n.page !== loop.evidence_page) return { error: '쪽 주석의 쪽이 고리의 근거 쪽과 다릅니다' }
+  if (!n.items.every((i) => i.label.trim() && Number.isFinite(i.x) && Number.isFinite(i.y) && i.x >= 0 && i.x <= 1 && i.y >= 0 && i.y <= 1)) return { error: '이름 없는 점이나 그림 밖 점이 있습니다' }
+  return { guide: { ...g, page_notes: { ...stripNotesConfirmation(n), confirmed_by: ctx.actor, confirmed_at: ctx.at } } }
 }
 
 /** 화면·검수에 쓰는 꾸러미 문장(유사도 검사 대상). */

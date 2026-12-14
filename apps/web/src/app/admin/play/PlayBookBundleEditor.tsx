@@ -7,6 +7,7 @@ import { track } from '@/lib/analytics/client'
 import { TRY_KINDS, bundleTemplate, type BundleCheck, type PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
 import type { BundleRow } from '@/lib/play-factory/book-shelf-server'
 import type { PlayGuidePack } from '@/lib/play-factory/guide-pack'
+import { carryNotesConfirmation } from '@/lib/play-factory/guide-review'
 import { GuideEditor } from './guide/GuideEditor'
 import { GuidePreview } from './guide/GuidePreview'
 import { GuideReviewPanel } from './guide/GuideReviewPanel'
@@ -17,7 +18,9 @@ type Interaction = 'bundle_book' | 'check_bundle' | 'save_bundle' | 'submit_bund
 function withServerGuideMeta(local: PlayGuidePack | undefined, saved: PlayGuidePack | undefined): PlayGuidePack | undefined {
   if (!local) return saved
   if (!saved) return local
-  return { ...local, producer: saved.producer, reviews: saved.reviews, contentRevision: saved.contentRevision }
+  // 쪽 주석 확정은 서버 기록 — 편집 중인 주석이 저장된 것과 같을 때만 잇는다.
+  const notes = carryNotesConfirmation(saved.page_notes, local.page_notes)
+  return { ...local, producer: saved.producer, reviews: saved.reviews, contentRevision: saved.contentRevision, ...(notes ? { page_notes: notes } : {}) }
 }
 interface BookPages { id: string; title: string; ageBand: string | null; pages: { image: string; text: string }[] }
 
@@ -99,6 +102,11 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
     if (!row) return
     setRevision(row.revision)
     setEl((prev) => ({ ...prev, guide: withServerGuideMeta(prev.guide, row.elements.guide) }))
+  }
+  const confirmNotes = async () => {
+    if (!savedRow) throw new Error('초안을 먼저 저장하세요')
+    await getJson('/api/admin/play/shelf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'confirm_page_notes', id: savedRow.id, revision: savedRow.revision }) })
+    await afterGuideReview()
   }
   const pageCount = book?.pages.length ?? 0
   const pageOptions = Array.from({ length: pageCount }, (_, i) => <option key={i} value={i}>{i + 1}쪽</option>)
@@ -182,11 +190,11 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
             <label className="space-y-1 text-sm"><span className="block">대화 카드 — 아이 답(영어 한 문장)</span><input className={input} lang="en" value={el.talk_card.answer_en} onChange={(e) => set({ talk_card: { ...el.talk_card, answer_en: e.target.value } })} /></label>
           </fieldset>
 
-          <GuideEditor guide={el.guide} onChange={(guide) => set({ guide })} pageCount={pageCount} guardian={el.guardian} level={el.level} disabled={busy} />
+          <GuideEditor guide={el.guide} onChange={(guide) => set({ guide })} pageCount={pageCount} pages={book.pages} savedGuide={savedRow?.elements.guide} onConfirmNotes={savedRow ? confirmNotes : undefined} guardian={el.guardian} level={el.level} disabled={busy} />
           {el.guide && (
             <div className="space-y-3 rounded-lg border border-[var(--bd)] p-3">
               <h3 className="font-semibold">세 판 미리보기</h3>
-              <GuidePreview guide={el.guide} pageCount={pageCount} />
+              <GuidePreview guide={el.guide} pageCount={pageCount} pages={book.pages} />
               {savedRow?.elements.guide
                 ? <GuideReviewPanel bundleId={savedRow.id} bundleRevision={savedRow.revision} status={savedRow.status} guide={savedRow.elements.guide} onReviewed={afterGuideReview} />
                 : <p className="text-sm text-[var(--t2)]">이끎 검수는 초안을 저장한 뒤 다른 계정이 합니다.</p>}
