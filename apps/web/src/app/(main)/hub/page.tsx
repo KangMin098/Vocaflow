@@ -125,7 +125,7 @@ export default async function HubPage() {
             </div>
           </section>
 
-          <TitleMarquee books={portal.newBooks} />
+          {!model && <TitleMarquee books={portal.newBooks} />}
           <div aria-hidden className="hub-reference__art hidden lg:block">
             <Image src={editorialScene('scene-journey-v4')} alt="" width={660} height={346} sizes="(min-width: 1440px) 700px, 50vw" className="h-full w-full object-contain [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)]" priority />
           </div>
