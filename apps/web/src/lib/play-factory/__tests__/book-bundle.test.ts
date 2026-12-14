@@ -33,7 +33,8 @@ describe('checkBookBundle', () => {
     expect(checkBookBundle({ ...good, talk_card: { question_ko: '무엇을 보았니?', answer_en: 'I see an elephant.' } }, ctx).issues.join()).toContain('elephant')
   })
   it('hash ignores key order', () => {
-    const reordered = JSON.parse(JSON.stringify({ talk_card: good.talk_card, ...good }))
+    const { talk_card, ...rest } = good
+    const reordered = JSON.parse(JSON.stringify({ talk_card, ...rest }))
     expect(bundleSha256(reordered)).toBe(bundleSha256(good))
   })
 })
