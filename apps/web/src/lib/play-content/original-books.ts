@@ -31,6 +31,8 @@ export interface PlayOriginalBook {
   changes: string
   sourceUrl: string | null
   sourceName: string
+  /** 원천 쪽 그림 안에 글이 인쇄돼 있다(Book Dash e-book PDF 쪽 렌더) — 글을 화면에 다시 쓰지 않고 읽기 보조(스크린리더)로만 둔다. */
+  textInImage: boolean
   /** 슬레이트에 없는 책(예: 예전 StoryWeaver 발행분)은 null — 「전체」에만 보인다. */
   band: PlayBookBand | null
   shelf: PlayBookShelf | null
@@ -69,6 +71,7 @@ export function projectPlayOriginalBook(row: BookRow): PlayOriginalBook | null {
     changes: attribution.changes ?? '',
     sourceUrl: attribution.sources?.[0]?.url ?? null,
     sourceName: SOURCE_NAMES[row.source ?? 'storyweaver'] ?? row.source ?? '',
+    textInImage: row.source === 'book_dash',
     band: (PLAY_BOOK_BANDS as readonly unknown[]).includes(slate?.band) ? (slate!.band as PlayBookBand) : null,
     shelf: (PLAY_BOOK_SHELVES as readonly unknown[]).includes(slate?.shelf) ? (slate!.shelf as PlayBookShelf) : null,
   }

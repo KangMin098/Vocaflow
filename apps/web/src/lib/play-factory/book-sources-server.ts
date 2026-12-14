@@ -54,7 +54,7 @@ export async function loadBookSourceCounts(client: SupabaseClient = createAdminC
   const banked = tallyBank(bank.data)
   const out = {} as BookSourceTable
   for (const id of PLAY_BOOK_SOURCE_IDS) {
-    const i = catalogIds.indexOf(id)
+    const i = (catalogIds as readonly PlayBookSourceId[]).indexOf(id)
     out[id] = {
       ...(banked[id] ?? { bank: 0, bankWithPages: 0, bankV01: 0 }),
       catalog: i < 0 ? null : num(counts[i * 2], id),

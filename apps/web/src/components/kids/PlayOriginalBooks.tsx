@@ -38,7 +38,7 @@ export function PlayOriginalBooks({ books, canRead }: { books: PlayOriginalBook[
             {/* Archived original illustration of this exact page. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={flatArt(current.image)} alt={`${page + 1}쪽 그림`} className="max-h-[60vh] w-full object-contain" draggable={false} />
-            {current.text && <figcaption lang="en" className="text-lg">{current.text}</figcaption>}
+            {current.text && <figcaption lang="en" className={open.textInImage ? 'sr-only' : 'text-lg'}>{current.text}</figcaption>}
           </figure>
         )}
         <nav className="flex items-center justify-between gap-2" aria-label="쪽 넘기기">

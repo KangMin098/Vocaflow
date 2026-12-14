@@ -48,6 +48,10 @@ export async function archiveBookImages(
     let bytes: Uint8Array
     try {
       bytes = await get(url)
+      // StoryWeaver 크롭은 size1~size7 단계가 있다 — 움직이는 GIF 큰 판이 한도를 넘으면 한 단계씩 작은 판을 쓴다.
+      for (let size = Number(url.match(/\/size(\d)\//)?.[1] ?? 0) - 1; bytes.byteLength > maxBytes && size >= 1; size--) {
+        bytes = await get(url.replace(/\/size\d\//, `/size${size}/`))
+      }
     } catch (e) {
       throw new Error(`삽화 보관 실패(내려받기): ${label} — ${e instanceof Error ? e.message : String(e)}`)
     }

@@ -41,6 +41,17 @@ describe('archiveBookImages', () => {
     await expect(archiveBookImages(raw, { upload, fetchBytes: async () => png(1), maxBytes: 4 })).rejects.toThrow(/크기/)
     await expect(archiveBookImages(raw, { upload, fetchBytes: async () => new TextEncoder().encode('<html>') })).rejects.toThrow(/형식/)
   })
+  it('falls back to a smaller StoryWeaver crop size when a page is over the limit', async () => {
+    const big = new Uint8Array([0x47, 0x49, 0x46, 1, 2, 3, 4, 5, 6, 7])
+    const small = new Uint8Array([0x47, 0x49, 0x46, 1])
+    const seen: string[] = []
+    const fetchBytes = async (url: string) => (seen.push(url), url.includes('/size5/') ? small : big)
+    const one = { source: 'storyweaver' as const, source_id: 'x', illustrations: [{ idx: 0, url: 'https://sw.example/c/size7/a.gif' }] }
+    const out = await archiveBookImages(one, { upload: async (key) => key, fetchBytes, maxBytes: 5 })
+    expect(seen).toEqual(['https://sw.example/c/size7/a.gif', 'https://sw.example/c/size6/a.gif', 'https://sw.example/c/size5/a.gif'])
+    expect(out.illustrations[0]?.source_url).toBe('https://sw.example/c/size7/a.gif')
+  })
+
   it('recognises the supported image signatures only', () => {
     expect(imageKind(jpg)?.ext).toBe('jpg')
     expect(imageKind(png(0))?.ext).toBe('png')
