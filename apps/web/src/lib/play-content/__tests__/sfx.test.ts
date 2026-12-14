@@ -149,3 +149,32 @@ describe('학습 효과 소리 규칙', () => {
     expect(sfxGain('on', true)).toBeLessThan(0.5); expect(sfxGain('off', false)).toBe(0)
   })
 })
+
+describe('렌더한 음원 파일', () => {
+  it('매니페스트의 모든 파일이 있고 원장(자체 제작·해시)에 올라 있다', async () => {
+    const { existsSync, readFileSync } = await import('node:fs')
+    const { join } = await import('node:path')
+    const { SFX_FILES, sfxFileUrl } = await import('../sfx')
+    const pub = join(process.cwd(), 'public')
+    const ledger = JSON.parse(readFileSync(join(pub, 'audio/play-sfx/LEDGER.json'), 'utf8')) as { entries: { file: string; license: string; processed_sha256: string }[] }
+    const names = Object.keys(SFX_FILES) as SfxName[]
+    expect(names.length).toBeGreaterThanOrEqual(12)
+    for (const name of names) for (let v = 1; v <= SFX_FILES[name]!; v++) {
+      const url = sfxFileUrl(name, v)
+      expect(existsSync(join(pub, url)), url).toBe(true)
+      const entry = ledger.entries.find(e => `/audio/play-sfx/${e.file}` === url)
+      expect(entry?.license, url).toBeTruthy()
+      expect(entry?.processed_sha256).toMatch(/^[0-9a-f]{64}$/)
+    }
+  })
+
+  it('파일 재생값은 사다리 배율과 변주 번호를 그대로 따른다', async () => {
+    const { shapeSfx, createSfxState, fileCue } = await import('../sfx')
+    const st = createSfxState()
+    const first = fileCue('correct', shapeSfx('correct', SFX.correct, 0, st)!)
+    const second = fileCue('correct', shapeSfx('correct', SFX.correct, 1, st)!)
+    expect(first).toEqual({ variant: 1, rate: 1 })
+    expect(second.variant).toBe(2)
+    expect(second.rate).toBeCloseTo(9 / 8, 5)
+  })
+})

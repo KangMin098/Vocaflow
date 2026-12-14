@@ -140,8 +140,8 @@ AI 역할 배정 정책에 따라 제작(Claude)과 독립 검수(Codex)를 나�
 
 | 단계 | 내용 | 완료 기준 |
 |---|---|---|
-| P0 엔진 | 매니페스트·로더·층 버스·ducking·변주·폴백·회귀 테스트, 측정 스크립트 | 파일 0개여도 현행과 동일하게 동작(폴백), 테스트 통과 |
-| P1 핵심 12종 | tap·open·flip·page·correct·retry·hint·combo·finish·coin·star·stamp (A·B 갈래 우선) | 원장·해시·음량 기록, 패드 실청 |
+| P0 엔진(2026-12-14 적용: 파일 우선·합성 폴백·사다리 재생 속도) | 매니페스트·로더·층 버스·ducking·변주·폴백·회귀 테스트, 측정 스크립트 | 파일 0개여도 현행과 동일하게 동작(폴백), 테스트 통과 |
+| P1 핵심 12종(2026-12-14 1차: `scripts/play-sfx/render.mjs` 자체 모달 합성 36파일 388KB, 원장 source=self-synth · 패드 실청 전) | tap·open·flip·page·correct·retry·hint·combo·finish·coin·star·stamp (A·B 갈래 우선) | 원장·해시·음량 기록, 패드 실청 |
 | P2 보상·키우기 | gift·mail·water·sun·feed·grow·evolve·wear-1~4 등 | 같은 기준 |
 | P3 정체성 | 파트너 악기 목소리 6종·대표 보상음(D 갈래 또는 C) + 장면 환경 소리 | 사용자 결정 후 |
 | P4 음악 | 배경 음악은 기존 결정대로 나중 일괄(음성·음악 파일 후순위) | 별도 |

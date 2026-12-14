@@ -260,8 +260,62 @@ export function sfx(name: SfxName): void {
   if (!sfxEnabled()) return
   const ctx = audio()
   if (!ctx) return
+  preloadSfxFiles(ctx)
   const notes = shapeSfx(name, SFX[name], ctx.currentTime, shapeState)
-  if (notes) play(notes)
+  if (!notes) return
+  if (!playFile(ctx, name, notes)) play(notes)
+}
+
+/**
+ * 렌더한 음원(PLAY_SOUND_DESIGN §4 · scripts/play-sfx/render.mjs): 이름마다 3변주(0 · +30 · −30센트).
+ * 파일이 있고 다 읽혔으면 파일로, 아직 못 읽었거나 실패하면 합성음으로 낸다(폴백 — 놀이는 멈추지 않는다).
+ */
+export const SFX_FILES: Partial<Record<SfxName, number>> = {
+  tap: 3, open: 3, flip: 3, page: 3, correct: 3, retry: 3, hint: 3, combo: 3, finish: 3, coin: 3, star: 3, stamp: 3,
+}
+export const sfxFileUrl = (name: SfxName, variant: number) => `/audio/play-sfx/${name}-${variant}.m4a`
+
+/** 합성음에 적용된 변주 센트 → 같은 변주의 파일 번호(렌더 순서와 같다) */
+const VARIANT_BY_CENTS: Record<number, number> = { 0: 1, 30: 2, [-30]: 3 }
+
+/** 모양을 잡은 음표에서 파일 재생값을 되읽는다: 사다리 배율(재생 속도)과 변주 번호 */
+export function fileCue(name: SfxName, shaped: readonly Note[]): { variant: number; rate: number } {
+  const base = SFX[name].find(n => !n.noise), now = shaped.find(n => !n.noise)
+  if (!base || !now) return { variant: 1, rate: 1 }
+  const cents = Math.round((now.detune ?? 0) - (base.detune ?? 0))
+  return { variant: VARIANT_BY_CENTS[cents] ?? 1, rate: now.f / base.f }
+}
+
+const buffers = new Map<string, AudioBuffer | 'loading' | 'failed'>()
+let preloaded: AudioContext | null = null
+function preloadSfxFiles(ctx: AudioContext): void {
+  if (preloaded === ctx || typeof fetch !== 'function') return
+  preloaded = ctx
+  for (const [name, count] of Object.entries(SFX_FILES) as [SfxName, number][]) for (let v = 1; v <= count; v++) {
+    const url = sfxFileUrl(name, v)
+    if (buffers.has(url)) continue
+    buffers.set(url, 'loading')
+    fetch(url)
+      .then(res => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(String(res.status)))))
+      .then(data => ctx.decodeAudioData(data))
+      .then(buffer => { buffers.set(url, buffer) }, () => { buffers.set(url, 'failed') })
+  }
+}
+
+function playFile(ctx: AudioContext, name: SfxName, shaped: readonly Note[]): boolean {
+  if (!SFX_FILES[name]) return false
+  const { variant, rate } = fileCue(name, shaped)
+  const buffer = buffers.get(sfxFileUrl(name, variant))
+  if (!buffer || typeof buffer === 'string') return false
+  try {
+    const src = ctx.createBufferSource(), gain = ctx.createGain()
+    src.buffer = buffer
+    src.playbackRate.value = rate
+    gain.gain.value = sfxGain(sfxLevel(), speechPlaying())
+    src.connect(gain).connect(ctx.destination)
+    src.start()
+    return true
+  } catch { return false }
 }
 
 /**
