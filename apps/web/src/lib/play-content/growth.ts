@@ -22,7 +22,7 @@ export const SKILL_OF: Readonly<Record<string, Skill>> = {
 /** 낱말 사다리: 교육과정 권장 어휘 기준의 이정표. 600 = 초등 누계 권장 어휘. */
 export const WORD_MILESTONES = [10, 30, 60, 100, 150, 200, 300, 450, 600] as const
 
-export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date; activityId?: string; independent?: boolean; unseen?: boolean; stair?: number }
+export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date; activityId?: string; independent?: boolean; unseen?: boolean; stair?: number; heard?: boolean }
 /** everKnown 이 없으면(기기 계산 등) 지금 기억 기준만 본다. */
 export interface GrowthMemory { retrievability: number; reviews: number; everKnown?: boolean }
 
@@ -396,7 +396,8 @@ export function independentStair(receipts: readonly GrowthReceipt[], confirmed?:
     const output = skill === 'speak' || skill === 'write'
     let tally: { tasks: number; right: number }
     if (output) {
-      const ok = skill === 'speak' ? !!receipt.activityId && confirmedSet.has(receipt.activityId) : receipt.correct === true || (!!receipt.activityId && confirmedSet.has(receipt.activityId))
+      // 말하기 확인 두 길(§7.3): 1) 기기 인식기가 첫 시도에 알아들음(heard) 2) 보호자 「들었어요」.
+      const ok = skill === 'speak' ? receipt.heard === true || (!!receipt.activityId && confirmedSet.has(receipt.activityId)) : receipt.correct === true || (!!receipt.activityId && confirmedSet.has(receipt.activityId))
       if (!ok) continue
       tally = perStair[skill].get(stair!) ?? { tasks: 0, right: 0 }
       tally.tasks++; tally.right++

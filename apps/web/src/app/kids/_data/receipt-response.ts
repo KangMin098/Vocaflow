@@ -7,6 +7,8 @@
  *   문장 과제는 그 문장을 만난 적 없으면 참(낱말은 보지 않는다), 이야기·책·산출 과제는 과제·이야기가 처음일 때 참.
  *   이전 기록을 못 읽었거나 지금 날짜를 모르면 거짓(추측하지 않는다).
  * - stair = 코스가 속한 섬 번호(1~6). 섬 정보가 없으면 키를 넣지 않는다.
+ * - heard = 말하기 틀(say-*)에서 기기 인식기가 첫 시도에 알아들었다(§7.3 확인의 1번 길). 스스로(independent)일 때만 참으로 남긴다.
+ *   보호자 「들었어요」(2번 길)는 play_output_confirmations 에 따로 있다.
  * 이미 저장된 영수증은 바꾸지 않는다 — 새 키는 새로 쓰는 영수증에만 붙는다.
  */
 import { activityWords, allowedActivityResponses, MODEL_FIRST_KINDS, type KidsActivity, type KidsAttempt, type KidsCourse } from '@/components/kids/contracts'
@@ -23,6 +25,8 @@ const STORY_OR_OUTPUT_KINDS = new Set(['listen-story', 'read-alone', 'say-pictur
 
 /** 문장 과제 — 재료는 문장 본문(또는 소리)이다. */
 const SENTENCE_KINDS = new Set(['sentence-picture', 'sentence-build', 'sentence-blank'])
+/** 스스로 말하기 틀 — 인식기 확인(heard)을 남긴다. */
+const SAY_KINDS = new Set(['say-picture', 'say-frame'])
 
 /**
  * 활동 하나의 재료 열쇠: 이야기·산출 틀은 과제 id(+이야기 소리), 문장 틀은 문장, 나머지는 「그날의 낱말」(서울 날짜 + 소문자 낱말).
@@ -94,11 +98,12 @@ export function buildReceiptResponse(activity: KidsActivity, attempt: KidsAttemp
   const seen = context.seen
   const keys = activityMaterial(activity, context.now ? seoulDay(context.now) : undefined)
   const unseen = !!seen && !!keys && keys.every(key => !seen.has(key))
-  return { activityId: activity.id, kind: activity.kind, firstResponse: first ?? null, assisted: attempt.assisted, correct, independent, unseen, ...(context.stair ? { stair: context.stair } : {}) }
+  const heard = SAY_KINDS.has(activity.kind) ? { heard: independent && attempt.firstCorrect === true } : {}
+  return { activityId: activity.id, kind: activity.kind, firstResponse: first ?? null, assisted: attempt.assisted, correct, independent, unseen, ...heard, ...(context.stair ? { stair: context.stair } : {}) }
 }
 
 const CORE_KEYS = ['activityId', 'assisted', 'correct', 'firstResponse', 'kind']
-const MOTTO_KEYS = new Set(['independent', 'unseen', 'stair'])
+const MOTTO_KEYS = new Set(['independent', 'unseen', 'stair', 'heard'])
 
 /**
  * 저장된 영수증이 다시 보낸 응답과 같은가 — 옛 5키 영수증과 새 키(independent·unseen·stair)가 붙은 영수증 모두 받는다.
@@ -111,6 +116,7 @@ export function equalReceipt(actual: unknown, expected: Record<string, unknown>)
   if (!CORE_KEYS.every(key => keys.includes(key)) || keys.some(key => !CORE_KEYS.includes(key) && !MOTTO_KEYS.has(key))) return false
   if ('independent' in row && typeof row.independent !== 'boolean') return false
   if ('unseen' in row && typeof row.unseen !== 'boolean') return false
+  if ('heard' in row && typeof row.heard !== 'boolean') return false
   if ('stair' in row && !(Number.isInteger(row.stair) && (row.stair as number) >= 1 && (row.stair as number) <= 6)) return false
   if (row.activityId !== expected.activityId || row.kind !== expected.kind || row.assisted !== expected.assisted || row.correct !== expected.correct) return false
   if ('independent' in row && 'independent' in expected && row.independent !== expected.independent) return false

@@ -115,3 +115,14 @@ describe('mottoEventsFrom', () => {
     expect(events.filter(event => event.skill === 'speak')).toHaveLength(1)
   })
 })
+
+describe('mottoEventsFrom — speak path 1 (device recognizer)', () => {
+  it('counts a heard independent unseen say-* receipt once, without a guardian confirmation', () => {
+    const events = mottoEventsFrom([
+      { activityId: 'say-1', kind: 'say-picture', correct: null, independent: true, unseen: true, heard: true, at: '2026-12-14T01:00:00Z' },
+      { activityId: 'say-2', kind: 'say-frame', correct: null, independent: true, unseen: true, heard: false, at: '2026-12-14T01:01:00Z' },
+      { activityId: 'say-3', kind: 'say-frame', correct: null, independent: false, unseen: true, heard: true, at: '2026-12-14T01:02:00Z' },
+    ], [], [{ childId: child, clipId: 'c', activityId: 'say-1', at: '2026-12-14T02:00:00Z' }])
+    expect(events.filter(event => event.skill === 'speak')).toEqual([{ skill: 'speak', at: '2026-12-14T01:00:00.000Z' }])
+  })
+})

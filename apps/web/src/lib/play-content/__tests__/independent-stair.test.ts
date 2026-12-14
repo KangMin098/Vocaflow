@@ -27,6 +27,8 @@ describe('independentStair', () => {
     const says = many(10, i => r('say-picture', 2, null, { activityId: `say-${i}` }))
     expect(independentStair(says).speak).toMatchObject({ stair: 2, ready: false, measured: false, nextNeed: { count: 10 } })
     expect(independentStair(says, says.map(x => x.activityId!)).speak).toMatchObject({ stair: 3, independentCount: 10 })
+    // 1번 길: 기기 인식기가 첫 시도에 알아들은 영수증(heard)도 확인으로 센다.
+    expect(independentStair(says.map(x => ({ ...x, heard: true }))).speak).toMatchObject({ stair: 3, independentCount: 10 })
     const writes = many(10, () => r('write-picture', 3, true))
     expect(independentStair(writes).write).toMatchObject({ stair: 4, ready: false, independentCount: 10 })
   })

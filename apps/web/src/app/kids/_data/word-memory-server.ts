@@ -11,7 +11,7 @@ import { computeGrowth, independentStair, knownWordList, learnedWordList, SKILL_
 
 type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: ReceiptResponse | null; created_at: string }
-type GrowthRow = { response: { kind?: unknown; correct?: unknown; assisted?: unknown; activityId?: unknown; independent?: unknown; unseen?: unknown; stair?: unknown } | null; created_at: string }
+type GrowthRow = { response: { kind?: unknown; correct?: unknown; assisted?: unknown; activityId?: unknown; independent?: unknown; unseen?: unknown; stair?: unknown; heard?: unknown } | null; created_at: string }
 export type ReviewRow = { word: string; correct: boolean; created_at: string }
 export type PlayReviewWeekItem = { word: string; ko: string; correct: boolean; at: string }
 export type PlayReviewState = { due: KidsWord[]; pool: KidsWord[]; week: PlayReviewWeekItem[]; choices?: Record<string, 2 | 3 | 4> }
@@ -196,7 +196,7 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
   ])
   const growthReceipts: GrowthReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
     ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at),
-      ...(typeof row.response.activityId === 'string' ? { activityId: row.response.activityId } : {}), independent: row.response.independent === true, unseen: row.response.unseen === true, ...(typeof row.response.stair === 'number' ? { stair: row.response.stair } : {}) }]
+      ...(typeof row.response.activityId === 'string' ? { activityId: row.response.activityId } : {}), independent: row.response.independent === true, unseen: row.response.unseen === true, heard: row.response.heard === true, ...(typeof row.response.stair === 'number' ? { stair: row.response.stair } : {}) }]
     : [])
   const memory = [...wordMemory(evidence, now).values()]
   const growth = computeGrowth(growthReceipts, memory, now)

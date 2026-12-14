@@ -74,3 +74,19 @@ describe('equalReceipt', () => {
     expect(equalReceipt({ ...expected, stair: 9 }, expected)).toBe(false)
   })
 })
+
+describe('heard (speak confirmation path 1)', () => {
+  const say: KidsActivity = { id: 'say-x', kind: 'say-picture', instruction: 'x', instructionAudio: 'x', target: activityWords(listen)[0] }
+  const base = { activityId: 'say-x', kind: 'say-picture' as const, assisted: false }
+  it('true only when the recognizer heard on the first try and the attempt is independent', () => {
+    expect(buildReceiptResponse(say, { ...base, firstCorrect: true, independent: true }).heard).toBe(true)
+    expect(buildReceiptResponse(say, { ...base, firstCorrect: null, independent: false }).heard).toBe(false)
+    expect(buildReceiptResponse(say, { ...base, firstCorrect: true, assisted: true, independent: false }).heard).toBe(false)
+    expect('heard' in buildReceiptResponse(listen, attempt(listen))).toBe(false)
+  })
+  it('equalReceipt accepts the heard key and rejects a non-boolean one', () => {
+    const expected = buildReceiptResponse(say, { ...base, firstCorrect: true, independent: true })
+    expect(equalReceipt(expected, expected)).toBe(true)
+    expect(equalReceipt({ ...expected, heard: 'yes' }, expected)).toBe(false)
+  })
+})

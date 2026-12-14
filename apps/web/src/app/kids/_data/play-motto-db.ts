@@ -90,8 +90,8 @@ export function createSupabaseOutputConfirmations(db: SupabaseClient, guardianId
   }
 }
 
-/** 보호자 네 칸(§7.4) 근거 한 건씩 — 듣기·읽기·쓰기는 「스스로」(independent && unseen) 첫 응답이 맞은 기록, 읽기는 혼자 읽은 책(책마다 한 번), 말하기는 보호자 「들었어요」. */
-export interface MottoReceipt { activityId?: string; kind: string; correct: boolean | null; independent?: boolean; unseen?: boolean; at: string }
+/** 보호자 네 칸(§7.4) 근거 한 건씩 — 듣기·읽기·쓰기는 「스스로」(independent && unseen) 첫 응답이 맞은 기록, 읽기는 혼자 읽은 책(책마다 한 번), 말하기는 기기 인식기 확인(heard) 또는 보호자 「들었어요」. */
+export interface MottoReceipt { activityId?: string; kind: string; correct: boolean | null; independent?: boolean; unseen?: boolean; heard?: boolean; at: string }
 export function mottoEventsFrom(receipts: readonly MottoReceipt[], bookReads: readonly BookReadRecord[], confirmations: readonly OutputConfirmation[]): MottoEvent[] {
   const events: MottoEvent[] = []
   for (const receipt of receipts) {
@@ -102,6 +102,13 @@ export function mottoEventsFrom(receipts: readonly MottoReceipt[], bookReads: re
   // 말하기는 「들었어요」가 스스로 말하기 영수증(say-*, independent && unseen)과 맞을 때만, 활동마다 한 번 — 따라 말하기·임의 id 는 세지 않는다.
   const speakable = new Set(receipts.filter(receipt => MOTTO_SKILL_OF[receipt.kind] === 'speak' && receipt.kind !== 'repeat' && countsAsIndependent(receipt) && receipt.activityId).map(receipt => receipt.activityId!))
   const counted = new Set<string>()
+  // 1번 길: 기기 인식기가 첫 시도에 알아들은 스스로 말하기 영수증.
+  for (const receipt of receipts) {
+    if (receipt.heard !== true || !receipt.activityId || !speakable.has(receipt.activityId) || counted.has(receipt.activityId) || !Number.isFinite(Date.parse(receipt.at))) continue
+    counted.add(receipt.activityId)
+    events.push({ skill: 'speak', at: new Date(receipt.at).toISOString() })
+  }
+  // 2번 길: 보호자 「들었어요」.
   for (const confirmation of confirmations) {
     if (!speakable.has(confirmation.activityId) || counted.has(confirmation.activityId)) continue
     counted.add(confirmation.activityId)

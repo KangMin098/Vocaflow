@@ -29,7 +29,7 @@ async function ownedRows(db: SupabaseClient, table: 'kids_book_reads' | 'kids_us
 /** 보호자 네 칸 근거(§7.4). 한 출처라도 못 읽으면 undefined — 네 칸은 「아직 재지 않아요」로 남고 별·리포트 나머지는 그대로 간다. */
 async function readMottoEvents(db: SupabaseClient, guardianId: string, childId: string): Promise<MottoEvent[] | undefined> {
   try {
-    type Row = { activity_id: string; response: { kind?: unknown; correct?: unknown; independent?: unknown; unseen?: unknown } | null; created_at: string }
+    type Row = { activity_id: string; response: { kind?: unknown; correct?: unknown; independent?: unknown; unseen?: unknown; heard?: unknown } | null; created_at: string }
     const [receipts, bookReads, confirmations] = await Promise.all([
       readNewestRows<Row>((from, to) => db.from('play_activity_receipts').select('activity_id,response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
         .eq('response->>independent', 'true').eq('response->>unseen', 'true').order('created_at', { ascending: false }).order('activity_id', { ascending: false }).range(from, to)),
@@ -37,7 +37,7 @@ async function readMottoEvents(db: SupabaseClient, guardianId: string, childId: 
       createSupabaseOutputConfirmations(db, guardianId).list(childId),
     ])
     const rows: MottoReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
-      ? [{ activityId: row.activity_id, kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, independent: row.response.independent === true, unseen: row.response.unseen === true, at: row.created_at }]
+      ? [{ activityId: row.activity_id, kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, independent: row.response.independent === true, unseen: row.response.unseen === true, heard: row.response.heard === true, at: row.created_at }]
       : [])
     return mottoEventsFrom(rows, bookReads, confirmations)
   } catch { return undefined }
