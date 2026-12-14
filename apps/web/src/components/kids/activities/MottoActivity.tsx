@@ -32,7 +32,7 @@ export function MottoActivityView(props: Props & { activity: MottoActivity }) {
 const Scene = ({ picture }: { picture: KidsPicture }) => <span className="kids-card-art kids-scene-art" aria-hidden="true"><img src={picture.image} alt="" draggable={false} /></span>
 
 /** 질문 그림 고르기: 첫 선택이 첫 응답. 1번 틀리면 접고, 2번 틀리면 정답을 비춘다(도움 기록 — 첫 응답 뒤라 스스로 여부는 바꾸지 않는다). */
-function PicturePick({ choices, answer, promptAudio, play, onFeedback, onDone }: { choices: KidsPicture[]; answer: string; promptAudio: string; play: Props['play']; onFeedback?: Props['onFeedback']; onDone: (first: { correct: boolean; response: string[]; assisted: boolean }) => void | Promise<void> }) {
+export function PicturePick({ choices, answer, promptAudio, play, onFeedback, onDone }: { choices: KidsPicture[]; answer: string; promptAudio: string; play: Props['play']; onFeedback?: Props['onFeedback']; onDone: (first: { correct: boolean; response: string[]; assisted: boolean }) => void | Promise<void> }) {
   const [out, setOut] = useState<string[]>([]), [solved, setSolved] = useState(false)
   const first = useRef<{ correct: boolean; response: string[] } | null>(null)
   function choose(image: string) {

@@ -33,5 +33,10 @@ export const KIDS_UNIT_QUIZZES: readonly AuthoredKidsQuiz[] = (Object.keys(CHECK
 }))
 
 export function publicKidsQuiz(quiz: AuthoredKidsQuiz): KidsUnitQuiz {
-  return { id: quiz.id, unitId: quiz.unitId, revision: quiz.revision, questions: quiz.questions.map(({ id, promptAudio, choices }) => ({ id, promptAudio, choices })) }
+  return { id: quiz.id, unitId: quiz.unitId, revision: quiz.revision, questions: quiz.questions.map(publicQuizQuestion) }
+}
+
+/** 정답을 뺀 명시 투영 — 네 기능 문항의 선택 필드는 있을 때만 싣는다(섬 1~2 듣기 문항은 예전과 같은 모양). */
+export function publicQuizQuestion({ id, promptAudio, choices, skill, text, target, picture, pieces, join }: KidsUnitQuizQuestion): KidsUnitQuizQuestion {
+  return { id, promptAudio, choices, ...(skill ? { skill } : {}), ...(text !== undefined ? { text } : {}), ...(target ? { target } : {}), ...(picture ? { picture } : {}), ...(pieces ? { pieces } : {}), ...(join ? { join } : {}) }
 }

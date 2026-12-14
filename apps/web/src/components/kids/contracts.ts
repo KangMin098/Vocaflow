@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/contracts.ts
 import { validReadAlong, type ReadAlongLine } from './activities/readAlong'
 import type { KidWord } from '@/lib/play-kid/drawables'
+import type { MottoSkill } from '@/lib/play-content/motto'
 
 /** Content is published only after dictionary, illustration and recorded voice review. */
 export type KidsWord = KidWord & { audio: string; picture?: { src: string; x: number; y: number; columns: 4; rows: 4 } }
@@ -62,7 +63,15 @@ export interface KidsCourse {
 
 export interface KidsUnit { id: string; title: string; courseIds: readonly string[]; wordIds: readonly string[]; quizId: string }
 /** Correct answers stay in the server-only catalog, never in this client contract. */
-export interface KidsUnitQuizQuestion { id: string; promptAudio: string; choices: KidsWord[] }
+/**
+ * 유닛 퀴즈 문항(PLAY_MOTTO_DESIGN §5.1 「유닛 퀴즈는 네 기능을 한 문항 이상씩」).
+ * skill 이 없으면 듣기(섬 1~2 발행 퀴즈 그대로). 새 형식은 섬 3부터 새 개정에만 쓴다.
+ * - listen: promptAudio 를 듣고 choices 그림을 고른다.
+ * - read: text 문장을 읽고(소리 없음) choices 그림을 고른다. promptAudio 는 안내 소리다.
+ * - speak: target 그림을 보고 말한다. 기기 인식기가 확인하면 target.word, 아니면 QUIZ_SPEAK_PRACTICE — 둘 다 틀림이 아니다.
+ * - write: picture 를 보고 pieces(글자 타일·낱말 카드)를 놓는다. 정답은 서버에만 있다(그림에 낱말이 없다).
+ */
+export interface KidsUnitQuizQuestion { id: string; promptAudio: string; choices: KidsWord[]; skill?: MottoSkill; text?: string; target?: KidsWord; picture?: KidsPicture; pieces?: string[]; join?: 'letters' | 'words' }
 export interface KidsUnitQuiz { id: string; unitId: string; revision: string; questions: KidsUnitQuizQuestion[] }
 
 export interface KidsProfile { id: string; name: string; avatar: 'seed' | 'shell' | 'leaf' }
@@ -218,11 +227,40 @@ export function isKidsWordReady(word: KidsWord, safeWords: ReadonlySet<string>):
 }
 
 export function quizAssets(quiz: KidsUnitQuiz): string[] {
-  return [...new Set(quiz.questions.flatMap(question => [question.promptAudio, ...question.choices.flatMap(word => [word.audio, ...(word.picture ? [word.picture.src] : [])])]))]
+  const words = (question: KidsUnitQuizQuestion) => [...question.choices, ...(question.target ? [question.target] : [])]
+  return [...new Set(quiz.questions.flatMap(question => [question.promptAudio, ...words(question).flatMap(word => [word.audio, ...(word.picture ? [word.picture.src] : [])]), ...(question.picture ? [question.picture.image] : [])]))]
+}
+
+/** 말하기 문항에서 인식기가 확인하지 못했을 때 보내는 응답 — 연습으로만 남고 틀림이 아니다. */
+export const QUIZ_SPEAK_PRACTICE = 'practice'
+export const quizSkill = (question: Pick<KidsUnitQuizQuestion, 'skill'>): MottoSkill => question.skill ?? 'listen'
+/** 쓰기 문항 응답 = 놓은 조각을 join 규칙으로 이은 글. 조각을 모두 한 번씩 쓴 글만 응답이다. */
+export const joinQuizPieces = (pieces: readonly string[], join: 'letters' | 'words' | undefined) => pieces.join(join === 'words' ? ' ' : '')
+export function isQuizPieceResponse(question: Pick<KidsUnitQuizQuestion, 'pieces' | 'join'>, response: string): boolean {
+  const pieces = question.pieces ?? []
+  const parts = question.join === 'words' ? response.split(' ') : [...response]
+  return pieces.length > 0 && parts.length === pieces.length && [...parts].sort().join('|') === [...pieces].sort().join('|')
+}
+const choiceRule = (choices: KidsWord[], safeWords: ReadonlySet<string>) => choices.length >= 2 && choices.length <= 4 && new Set(choices.map(word => word.word)).size === choices.length && choices.every(word => isKidsWordReady(word, safeWords))
+function isQuizQuestionReady(question: KidsUnitQuizQuestion, safeWords: ReadonlySet<string>): boolean {
+  if (!question.id || !isKidsAsset(question.promptAudio)) return false
+  switch (quizSkill(question)) {
+    case 'listen': return choiceRule(question.choices, safeWords)
+    case 'read': return typeof question.text === 'string' && question.text.trim().length > 0 && question.text.length <= 120 && choiceRule(question.choices, safeWords)
+    case 'speak': return question.choices.length === 0 && !!question.target && isKidsWordReady(question.target, safeWords)
+    case 'write': {
+      const pieces = question.pieces ?? []
+      return question.choices.length === 0 && !!question.picture && isKidsAsset(question.picture.image) && question.picture.imageAlt.trim().length > 0 && (question.join === 'letters' || question.join === 'words') && pieces.length >= 2 && pieces.length <= 8 && pieces.every(piece => /^[a-zA-Z']+$/.test(piece) && (question.join === 'words' || piece.length === 1))
+    }
+  }
 }
 
 export function isQuizReady(quiz: KidsUnitQuiz, safeWords: ReadonlySet<string>): boolean {
-  return !!quiz.id && !!quiz.unitId && !!quiz.revision && quiz.questions.length === 5 && new Set(quiz.questions.map(question => question.id)).size === 5 && quiz.questions.every(question => !!question.id && isKidsAsset(question.promptAudio) && question.choices.length >= 2 && question.choices.length <= 4 && new Set(question.choices.map(word => word.word)).size === question.choices.length && question.choices.every(word => isKidsWordReady(word, safeWords)))
+  if (!quiz.id || !quiz.unitId || !quiz.revision || quiz.questions.length !== 5 || new Set(quiz.questions.map(question => question.id)).size !== 5) return false
+  // 듣기 아닌 문항이 하나라도 있으면 네 기능 퀴즈 — 네 기능을 한 문항 이상씩 담아야 한다(§5.1).
+  const skills = new Set(quiz.questions.map(quizSkill))
+  if (quiz.questions.some(question => quizSkill(question) !== 'listen') && skills.size !== 4) return false
+  return quiz.questions.every(question => isQuizQuestionReady(question, safeWords))
 }
 
 export function isCourseReady(course: KidsCourse, safeWords: ReadonlySet<string>): boolean {

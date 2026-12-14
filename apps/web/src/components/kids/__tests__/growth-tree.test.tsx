@@ -30,7 +30,7 @@ describe('나의 영어 나무', () => {
     const branches = [...host.querySelectorAll('.play-growth-branch')]
     expect(branches[0].querySelector('.play-growth-self')?.textContent).toBe('12')
     expect(branches[0].querySelector('.play-growth-practice')?.textContent).toBe('연습 20')
-    expect(branches[0].getAttribute('aria-label')).toBe('듣기 2계단: 스스로 12번, 연습 20번, 다음 계단까지 4개')
+    expect(branches[0].getAttribute('aria-label')).toBe('듣기 2계단 · 새싹: 스스로 12번, 연습 20번, 다음 계단까지 4개')
     expect(branches[1].querySelector('.play-growth-stage')?.textContent).toBe('스스로 · 준비')
     expect(branches[2].querySelector('.play-growth-stage')?.textContent).toContain('아직 재지 않음')
     expect(branches[3].getAttribute('aria-label')).toContain('다음 계단까지 한 번에 맞히기 70%')

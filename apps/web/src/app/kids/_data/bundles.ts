@@ -1,6 +1,7 @@
 // apps/web/src/app/kids/_data/bundles.ts
 import type { KidsCourse, KidsUnit } from '@/components/kids/contracts'
 import type { AuthoredKidsQuiz } from './quiz-catalog'
+import { isAuthoredQuizQuestion } from './curriculum'
 
 /** Display positions are content addresses, never an alternative mastery scale. */
 export interface PlayLevel { id: string; title: string; order: number; vLevel: 0 | 1 | 2; unitIds: string[] }
@@ -32,7 +33,7 @@ export function validatePlayBundle(input: unknown): PlayBundle {
       if (!course || course.unitId !== unit.id || course.dayInUnit !== day + 1 || !address(course.revision) || !Array.isArray(course.activities) || course.activities.length < 5 || course.activities.length > 7 || !ids(course.activities)) throw new Error('Invalid Play course')
     })
     const quiz = bundle.quizzes.find(quiz => quiz.id === unit.quizId && quiz.unitId === unit.id)
-    if (!quiz || !address(quiz.revision) || !Array.isArray(quiz.questions) || quiz.questions.length !== 5 || !ids(quiz.questions) || quiz.questions.some(question => !Array.isArray(question.choices) || question.choices.filter(choice => choice.word === question.answer).length !== 1)) throw new Error('Invalid Play quiz')
+    if (!quiz || !address(quiz.revision) || !Array.isArray(quiz.questions) || quiz.questions.length !== 5 || !ids(quiz.questions) || quiz.questions.some(question => !isAuthoredQuizQuestion(question))) throw new Error('Invalid Play quiz')
   }
   if (bundle.quizzes.length !== bundle.units.length) throw new Error('Unbound Play quiz')
   if (bundle.sourceRefs !== undefined && (!Array.isArray(bundle.sourceRefs) || bundle.sourceRefs.some(ref => !ref || !['book','word_set','compose','comic','video','worksheet','open_video'].includes(ref.kind) || typeof ref.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,179}$/.test(ref.id) || !bundle.units.some(unit => unit.id === ref.unitId)) || new Set(bundle.sourceRefs.map(ref => `${ref.unitId}:${ref.kind}:${ref.id}`)).size !== bundle.sourceRefs.length)) throw new Error('Invalid Play source references')

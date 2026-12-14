@@ -1,5 +1,6 @@
 // apps/web/src/app/kids/_data/curriculum.ts
-import type { KidsUnitQuiz } from '@/components/kids/contracts'
+import { QUIZ_SPEAK_PRACTICE, isQuizPieceResponse, quizSkill, type KidsUnitQuiz, type KidsUnitQuizQuestion } from '@/components/kids/contracts'
+import type { MottoSkill } from '@/lib/play-content/motto'
 
 export interface CurriculumUnit { id: string; title: string; courseIds: readonly string[] }
 export interface CurriculumProgress { course_id: string; revision: string; ordinal: number; activity_index: number; completed_at: string | null }
@@ -88,12 +89,58 @@ export function projectCurriculum(units: readonly CurriculumUnit[], progress: re
   return { status: 'complete', unitId: units.at(-1)!.id, dayInUnit: 5, courseId: courses.at(-1)!, activityIndex: byOrdinal.get(courses.length - 1)!.activity_index, completedCourseIds, quizAttemptNo: 1 }
 }
 
-export function gradeKidsQuiz(questions: readonly { id: string; answer: string; choices: readonly { word: string }[] }[], input: unknown): { answers: QuizAnswer[]; score: number } {
+/** 서버가 채점하는 문항 — 공개 문항 + 서버에만 있는 정답. */
+export type GradedQuizQuestion = Pick<KidsUnitQuizQuestion, 'id' | 'skill' | 'pieces' | 'join'> & { answer: string; choices: readonly { word: string }[]; target?: { word: string } }
+
+/**
+ * 응답 한 건의 판정(첫 응답만). valid=false 면 위조·형식 오류.
+ * 말하기는 인식기가 확인(target)했든 연습(QUIZ_SPEAK_PRACTICE)이든 틀림이 아니다 — confirmed 로만 가른다.
+ */
+export function judgeQuizResponse(question: GradedQuizQuestion, choiceWord: string): { valid: boolean; correct: boolean; confirmed?: boolean } {
+  switch (quizSkill(question)) {
+    case 'speak': {
+      const confirmed = !!question.target && choiceWord === question.target.word && choiceWord === question.answer
+      return confirmed || choiceWord === QUIZ_SPEAK_PRACTICE ? { valid: true, correct: true, confirmed } : { valid: false, correct: false }
+    }
+    case 'write': return isQuizPieceResponse(question, choiceWord) ? { valid: true, correct: choiceWord === question.answer } : { valid: false, correct: false }
+    default: return question.choices.some(choice => choice.word === choiceWord) ? { valid: true, correct: choiceWord === question.answer } : { valid: false, correct: false }
+  }
+}
+
+/** 작성된 문항의 정답이 그 기능의 응답으로 낼 수 있는 값인지(발행 전 검사). */
+export function isAuthoredQuizQuestion(question: GradedQuizQuestion): boolean {
+  if (!question || typeof question.answer !== 'string' || !Array.isArray(question.choices)) return false
+  switch (quizSkill(question)) {
+    case 'speak': return question.choices.length === 0 && !!question.target && question.target.word === question.answer
+    case 'write': return question.choices.length === 0 && isQuizPieceResponse(question, question.answer)
+    default: return question.choices.filter(choice => choice.word === question.answer).length === 1
+  }
+}
+
+export function gradeKidsQuiz(questions: readonly GradedQuizQuestion[], input: unknown): { answers: QuizAnswer[]; score: number } {
   if (questions.length !== 5 || !Array.isArray(input) || input.length !== 5) throw new Error('다섯 문항의 응답을 확인해 주세요.')
   const answers = questions.map((question, index) => {
     const answer = input[index]
-    if (!answer || Object.keys(answer).sort().join(',') !== 'choiceWord,questionId' || answer.questionId !== question.id || typeof answer.choiceWord !== 'string' || !question.choices.some(choice => choice.word === answer.choiceWord)) throw new Error('문항과 응답을 확인해 주세요.')
+    if (!answer || Object.keys(answer).sort().join(',') !== 'choiceWord,questionId' || answer.questionId !== question.id || typeof answer.choiceWord !== 'string' || !judgeQuizResponse(question, answer.choiceWord).valid) throw new Error('문항과 응답을 확인해 주세요.')
     return { questionId: question.id, choiceWord: answer.choiceWord }
   })
-  return { answers, score: answers.filter((answer, index) => answer.choiceWord === questions[index].answer).length }
+  return { answers, score: answers.filter((answer, index) => judgeQuizResponse(questions[index], answer.choiceWord).correct).length }
+}
+
+/**
+ * 기능별 퀴즈 결과(보호자·화면 표시용). 계단(independentStair)에는 넣지 않는다 —
+ * 유닛 퀴즈는 그 유닛에서 배운 낱말·문장을 다시 묻기 때문에 unseen 이 아니다(§7.1: independent && unseen 일 때만 근거).
+ */
+export function quizSkillResults(questions: readonly GradedQuizQuestion[], answers: readonly QuizAnswer[]): Partial<Record<MottoSkill, { asked: number; correct: number; confirmed: number }>> {
+  const out: Partial<Record<MottoSkill, { asked: number; correct: number; confirmed: number }>> = {}
+  questions.forEach((question, index) => {
+    const answer = answers[index]
+    if (!answer || answer.questionId !== question.id) return
+    const verdict = judgeQuizResponse(question, answer.choiceWord)
+    const row = out[quizSkill(question)] ??= { asked: 0, correct: 0, confirmed: 0 }
+    row.asked += 1
+    if (verdict.correct) row.correct += 1
+    if (verdict.confirmed) row.confirmed += 1
+  })
+  return out
 }

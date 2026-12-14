@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createClient } from '@/lib/supabase/server'
 import { activityWords, courseAssets, isCourseReady, isKidsAsset, isQuizReady, quizAssets, type KidsAvailability, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
-import { publicKidsQuiz } from './quiz-catalog'
+import { publicKidsQuiz, publicQuizQuestion } from './quiz-catalog'
 import { loadPlayCatalog } from './bundle-server'
 import { catalogCourse, catalogQuiz } from './bundles'
 import { withReadAlong } from './read-along-overlay'
@@ -76,7 +76,7 @@ export async function loadKidsCourse(courseId?: string, revision?: string): Prom
 type QuizAvailability = { quiz: KidsUnitQuiz | null; reason: KidsAvailability['reason'] }
 
 export async function selectSafeQuiz(source: KidsDictionarySource, quiz: KidsUnitQuiz): Promise<QuizAvailability> {
-  const candidates = [...new Set(quiz.questions.flatMap(question => question.choices.map(word => word.word)))]
+  const candidates = [...new Set(quiz.questions.flatMap(question => [...question.choices, ...(question.target ? [question.target] : [])].map(word => word.word)))]
   try {
     const core = await source.from('dictionary_kid_core').select('word').eq('kid_v_level', 0).in('word', candidates)
     if (core.error || !core.data) return { quiz: null, reason: 'source_unavailable' }
@@ -85,7 +85,7 @@ export async function selectSafeQuiz(source: KidsDictionarySource, quiz: KidsUni
     const coreWords = new Set(core.data.map(row => row.word))
     const safeWords = new Set(dictionary.data.filter(row => row.kid_safe === true && coreWords.has(row.word)).map(row => row.word))
     // Explicit projection prevents an authored server question's answer leaking via structural typing.
-    const publicQuiz: KidsUnitQuiz = { id: quiz.id, unitId: quiz.unitId, revision: quiz.revision, questions: quiz.questions.map(({ id, promptAudio, choices }) => ({ id, promptAudio, choices })) }
+    const publicQuiz: KidsUnitQuiz = { id: quiz.id, unitId: quiz.unitId, revision: quiz.revision, questions: quiz.questions.map(publicQuizQuestion) }
     return isQuizReady(publicQuiz, safeWords) ? { quiz: publicQuiz, reason: 'ready' } : { quiz: null, reason: 'content_pending' }
   } catch { return { quiz: null, reason: 'source_unavailable' } }
 }

@@ -10,6 +10,11 @@ export const MOTTO_SKILLS: readonly MottoSkill[] = ['listen', 'read', 'speak', '
 export type Stair = 1 | 2 | 3 | 4 | 5 | 6
 export const STAIRS: readonly Stair[] = [1, 2, 3, 4, 5, 6]
 
+/** §12.1 계단 이름 — 여섯 계단(스스로 근거). 활동 누적 다섯 단계(growth.ts STAGE_AT)의 이름과는 따로다. */
+export const STAIR_NAMES: Record<Stair, string> = { 1: '씨앗', 2: '새싹', 3: '줄기', 4: '잎', 5: '꽃', 6: '열매' }
+/** 화면·리포트 표기: 「3계단 · 줄기」. */
+export const stairLabel = (stair: Stair) => `${stair}계단 · ${STAIR_NAMES[stair]}`
+
 /** §1 모토 — 모습마다 한 문장 정의와 세는 것. */
 export const MOTTO: Record<MottoSkill, { title: string; line: string; counts: string; notCounted: string }> = {
   listen: { title: '듣고 이해하는 아이', line: '처음 듣는 영어를 한 번 듣고 뜻을 안다', counts: '처음 듣는 낱말·문장·이야기에서 도움 없이 낸 첫 응답', notCounted: '다시 듣고 맞힌 것, 들은 횟수' },

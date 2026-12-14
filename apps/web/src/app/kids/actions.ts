@@ -13,7 +13,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { KIDS_UNITS } from './_data/catalog'
 import { KIDS_UNIT_QUIZZES } from './_data/quiz-catalog'
 import { CURRICULUM_ERROR, kidsCurriculumContext, kidsCurriculumEnabled } from './_data/curriculum-server'
-import { gradeKidsQuiz, type KidsCurriculumState, type QuizAnswer } from './_data/curriculum'
+import { gradeKidsQuiz, judgeQuizResponse, type KidsCurriculumState, type QuizAnswer } from './_data/curriculum'
 import { kidsRewardsEnabled } from './_data/rewards-server'
 import { beginKidsCourse } from './_data/rewards-actions'
 import { playBundlesEnabled } from './_data/bundle-server'
@@ -141,13 +141,13 @@ export async function submitKidsQuizSupportStep(childId: string, unitId: string,
   const authored = context.catalog ? catalogQuiz(context.catalog, unitId, receipt.revision) : KIDS_UNIT_QUIZZES.find(quiz => quiz.unitId === unitId && quiz.revision === receipt.revision)
   const index = authored?.questions.findIndex(question => question.id === questionId) ?? -1
   const question = authored?.questions[index]
-  if (!question || !question.choices.some(choice => choice.word === choiceWord) || index > receipt.support_answers.length) throw new Error(CURRICULUM_ERROR)
+  if (!question || !judgeQuizResponse(question, choiceWord).valid || index > receipt.support_answers.length) throw new Error(CURRICULUM_ERROR)
   const replay = receipt.support_answers[index]
   if (replay) {
     if (replay.choiceWord !== choiceWord) throw new Error(CURRICULUM_ERROR)
     return { correct: true, state: context.state }
   }
-  if (question.answer !== choiceWord) return { correct: false, state: context.state }
+  if (!judgeQuizResponse(question, choiceWord).correct) return { correct: false, state: context.state }
   const service = createAdminClient() as unknown as SupabaseClient
   const { error } = await service.rpc(playBundlesEnabled() ? 'play_curriculum_write' : 'kids_curriculum_write', { p_guardian: context.guardianId, p_child: childId, p_operation: 'support', p_ordinal: (context.catalog?.units ?? KIDS_UNITS).findIndex(unit => unit.id === unitId) * 5 + 4, p_revision: receipt.revision, p_attempt_no: receipt.attempt_no, p_activity_index: index + 1, p_answers: { questionId, choiceWord } })
   if (error) throw new Error('함께 연습한 기록을 저장하지 못했어요.')

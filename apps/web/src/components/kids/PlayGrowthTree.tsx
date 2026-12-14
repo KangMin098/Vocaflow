@@ -10,6 +10,7 @@ import { PartyPopper } from 'lucide-react'
 import { nextSpecies, speciesArt, speciesForLevel, type LevelProgress } from '@/lib/play-content/tree-species'
 import { courseGrowth, LISTEN_STAGE_GATE, growthCelebrations, growthMarks, learnedCount, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, todayGoal, todayGoalCheer, treeNext, weekActivity, weekGoalCheer, weekSkillGains, weekTrend, wordsSinceLastWeek, wordsSinceYesterday, type WeekGoalSeen, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
+import { stairLabel } from '@/lib/play-content/motto'
 import { PlayBurst } from './PlayBurst'
 import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayHome } from './PlayHome'
@@ -600,7 +601,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
         const stage = skillStage(skill, growth)
         const motto = growth.stairs?.[skill]
         if (motto) {
-          const stairText = motto.ready ? '준비' : `${motto.stair}계단`
+          const stairText = motto.ready ? '준비' : stairLabel(motto.stair)
           const need = motto.nextNeed
           const needText = !need ? null : need.count > 0 ? `다음 계단까지 ${need.count}개` : '다음 계단까지 한 번에 맞히기 70%'
           return <li key={skill} className="play-growth-branch" data-skill={skill} data-grew={growthOf.today > 0 || undefined} data-stair={motto.ready ? 'ready' : motto.stair} data-measured={motto.measured || undefined}

@@ -299,3 +299,29 @@ describe('Kids assisted comparison support', () => {
     expect(mocks.refresh).not.toHaveBeenCalled()
   })
 })
+
+describe('Kids four-skill unit quiz (island 3+)', () => {
+  const fourSkill: KidsQuizView = { id: 'four', unitId: 'four-unit', revision: '1', questions: [
+    { id: 'q-listen', skill: 'listen', promptAudio: '/kids/media/test/check-1.wav', choices: [sun, moon] },
+    { id: 'q-read', skill: 'read', promptAudio: '/kids/media/test/check-2.wav', text: 'I see the moon.', choices: [sun, moon] },
+    { id: 'q-speak', skill: 'speak', promptAudio: '/kids/media/test/check-3.wav', choices: [], target: sun },
+    { id: 'q-write', skill: 'write', promptAudio: '/kids/media/test/check-4.wav', choices: [], picture: { image: '/kids/media/test/sun.webp', imageAlt: '해' }, pieces: ['n', 's', 'u'], join: 'letters' },
+    { id: 'q-cards', skill: 'write', promptAudio: '/kids/media/test/check-5.wav', choices: [], picture: { image: '/kids/media/test/sky.webp', imageAlt: '하늘' }, pieces: ['moon', 'big'], join: 'words' },
+  ] }
+
+  it('collects read, speech practice and placed pieces without showing an answer', async () => {
+    const submit = vi.fn(async () => ({}))
+    await render(<KidsUnitQuiz quiz={fourSkill} onSubmit={submit} />)
+    await click('소리 찾기 시작'); await click('해'); await click('다음 소리')
+    expect(host.textContent).toContain('I see the moon.')
+    await click('달'); await click('다음 소리')
+    await click('소리 내어 말했어요'); await click('다음 소리')
+    expect(host.textContent).not.toMatch(/\bsun\b/)
+    await click('s 놓기'); await click('처음부터 다시 놓기'); await click('s 놓기'); await click('u 놓기'); await click('n 놓기'); await click('다음 소리')
+    await click('big 놓기'); await click('moon 놓기'); await click('다음 소리')
+    expect(submit).toHaveBeenCalledWith([
+      { questionId: 'q-listen', choiceWord: 'sun' }, { questionId: 'q-read', choiceWord: 'moon' }, { questionId: 'q-speak', choiceWord: 'practice' },
+      { questionId: 'q-write', choiceWord: 'sun' }, { questionId: 'q-cards', choiceWord: 'big moon' },
+    ])
+  })
+})
