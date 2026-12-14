@@ -120,6 +120,7 @@ beforeAll(async () => {
       // 기준 재현용(선택) — T0350_PANEL_SOURCE 로 고정 ref 의 패널 파일을 넣으면 같은 반례가 그 코드에서 실패하는 것을 본다
       ...(process.env.T0350_PANEL_SOURCE ? { '@/components/text-extract/ExtractionPanel': path.resolve(process.env.T0350_PANEL_SOURCE) } : {}),
       'server-only': path.join(web, 'src/test/server-only-stub.ts'),
+      'node:async_hooks': path.join(web, 'src/test/async-hooks-stub.ts'),
       '@': path.join(web, 'src'),
     },
   })

@@ -87,7 +87,7 @@ async function build(css: string): Promise<string> {
     bundle: true, write: false, format: 'iife', jsx: 'automatic',
     define: { 'process.env.NODE_ENV': '"development"' },
     nodePaths: [resolve(WEB, 'node_modules')],
-    loader: { '.tsx': 'tsx', '.ts': 'ts' },
+    loader: { '.tsx': 'tsx', '.ts': 'ts', '.css': 'empty', '.module.css': 'empty' },
     plugins: [{
       name: 'alias',
       setup(b) {

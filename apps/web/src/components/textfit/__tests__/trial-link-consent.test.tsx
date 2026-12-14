@@ -95,6 +95,7 @@ beforeAll(async () => {
   await esbuild.build({
     entryPoints: [path.join(dir, 'entry.tsx')],
     bundle: true,
+    external: ['node:zlib'],
     outfile: path.join(dir, 'app.js'),
     format: 'esm',
     jsx: 'automatic',
@@ -109,6 +110,7 @@ beforeAll(async () => {
       '@/lib/analytics/client': path.join(dir, 'analytics.ts'),
       '@/hooks/useAuth': path.join(dir, 'auth.tsx'),
       'server-only': path.join(web, 'src/test/server-only-stub.ts'),
+      'node:async_hooks': path.join(web, 'src/test/async-hooks-stub.ts'),
       '@': path.join(web, 'src'),
     },
   })

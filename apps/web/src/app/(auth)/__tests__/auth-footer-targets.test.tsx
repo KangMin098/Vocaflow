@@ -44,7 +44,7 @@ describe('(c) 회귀', () => {
     expect(logo).toContain('min-h-[44px]')
     expect(theme).toContain('min-h-[44px]')
     expect(theme).toContain('min-w-[44px]')
-    expect(out).toContain('© 2026 Vocaflow')
+    expect(out).toContain('© 2026 everyEn')
   })
 })
 
