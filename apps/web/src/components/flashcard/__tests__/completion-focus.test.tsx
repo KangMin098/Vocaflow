@@ -34,6 +34,8 @@ const esbuild = createRequire(vitestRequire.resolve('vite'))('esbuild') as {
 const STUBS: Record<string, string> = {
   link: `import { createElement } from 'react'
     export default function Link({ href, prefetch, ...p }) { return createElement('a', { href: typeof href === 'string' ? href : '#', ...p }) }`,
+  image: `import { createElement } from 'react'
+    export default function Image({ priority, fill, sizes, ...p }) { return createElement('img', p) }`,
   score: `export function useRecordGameScore() {}`,
 }
 
@@ -78,6 +80,7 @@ async function build(css: string): Promise<string> {
       setup(b) {
         const stub = (k: string) => ({ path: k, namespace: 'stub' })
         b.onResolve({ filter: /^next\/link$/ }, () => stub('link'))
+        b.onResolve({ filter: /^next\/image$/ }, () => stub('image'))
         b.onResolve({ filter: /^@\/lib\/scores\/record-score$/ }, () => stub('score'))
         b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({ contents: STUBS[a.path], loader: 'jsx', resolveDir: WEB }))
         b.onResolve({ filter: /^@\// }, async (a) => {
