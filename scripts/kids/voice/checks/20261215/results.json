@@ -39,12 +39,13 @@
   "tokensPerSecond": 25,
   "dollarsPerMillion": 9
  },
- "stopped": "attempts",
- "attempts": 100,
+ "stopped": null,
+ "attempts": 147,
+ "generated": 93,
  "spend": {
-  "tokensFromUsage": 3513,
+  "tokensFromUsage": 6375,
   "tokensEstimatedFromSeconds": 0,
-  "dollars": 0.0316,
+  "dollars": 0.0574,
   "usageSample": [
    {
     "total_tokens": 76,
@@ -92,52 +93,80 @@
  },
  "checks": {
   "1": {
-   "pass": null,
-   "narratorClips": 12,
-   "loudnessStdDb": 1.04,
-   "pitchStdSemitones": 2.29,
-   "plainLoudnessStdDb": 0,
-   "plainPitchStdSemitones": 0,
+   "pass": false,
+   "narratorClips": 13,
+   "loudnessStdDb": 1.27,
+   "pitchStdSemitones": 2.37,
+   "plainLoudnessStdDb": 1.29,
+   "plainPitchStdSemitones": 2.17,
    "rule": "이야기 낭독자 문장 크기 표준편차 ≤2dB · 중앙 음높이 표준편차 ≤2반음",
-   "have": "13/18",
-   "status": "INCOMPLETE"
+   "have": "18/18",
+   "status": "FAIL"
   },
   "2": {
-   "pass": null,
-   "matched": "0/4",
+   "pass": true,
+   "matched": "4/4",
    "byKind": {
     "whisper": [
      {
       "id": "c2-whisper-1",
-      "match": false
+      "match": true,
+      "loudnessDb": -17.86
      },
      {
       "id": "c2-whisper-2",
-      "match": false
+      "match": true,
+      "loudnessDb": -17.13
      }
     ],
     "loud": [
      {
       "id": "c2-loud-1",
-      "match": false
+      "match": true,
+      "loudnessDb": -16.6
      },
      {
       "id": "c2-loud-2",
-      "match": false
+      "match": true,
+      "loudnessDb": -16.15
      }
     ]
    },
    "rule": "속삭임 2·큰 소리 2 모두 받아 적기 일치",
-   "have": "0/4",
-   "status": "INCOMPLETE"
+   "have": "4/4",
+   "status": "PASS"
   },
   "3": {
-   "pass": null,
+   "pass": true,
    "hitRate": 1,
-   "marks": 4,
-   "hits": 4,
-   "matched": "2/6",
+   "marks": 12,
+   "hits": 12,
+   "matched": "6/6",
    "detail": [
+    {
+     "id": "c3-pause-1",
+     "match": true,
+     "leak": false,
+     "marks": 2,
+     "hits": 2,
+     "gaps": 6
+    },
+    {
+     "id": "c3-pause-2",
+     "match": true,
+     "leak": false,
+     "marks": 2,
+     "hits": 2,
+     "gaps": 6
+    },
+    {
+     "id": "c3-pause-3",
+     "match": true,
+     "leak": false,
+     "marks": 2,
+     "hits": 2,
+     "gaps": 3
+    },
     {
      "id": "c3-pause-4",
      "match": true,
@@ -153,11 +182,19 @@
      "marks": 2,
      "hits": 2,
      "gaps": 4
+    },
+    {
+     "id": "c3-pause-6",
+     "match": true,
+     "leak": false,
+     "marks": 2,
+     "hits": 2,
+     "gaps": 3
     }
    ],
    "rule": "표시 자리(낱말 비례 예상 시각 ±15%)의 90% 이상에서 0.15초 넘는 무음 + 표시를 읽지 않음",
-   "have": "2/6",
-   "status": "INCOMPLETE"
+   "have": "6/6",
+   "status": "PASS"
   },
   "4": {
    "pass": true,
@@ -231,30 +268,30 @@
    "status": "PASS"
   },
   "5": {
-   "pass": null,
-   "matched": "0/20",
-   "durationMean": 0,
-   "durationCv": null,
-   "pitchStdSemitones": 0,
-   "loudnessStdDb": 0,
-   "concatSeconds": 0,
+   "pass": false,
+   "matched": "20/20",
+   "durationMean": 1.21,
+   "durationCv": 0.25,
+   "pitchStdSemitones": 4.95,
+   "loudnessStdDb": 0.99,
+   "concatSeconds": 24.2,
    "rule": "20개 모두 일치 · 길이 변동계수 ≤0.35 · 음높이 표준편차 ≤2반음",
-   "have": "0/20",
-   "status": "INCOMPLETE"
+   "have": "20/20",
+   "status": "FAIL"
   },
   "6": {
-   "pass": null,
-   "matched": "0/10",
+   "pass": true,
+   "matched": "10/10",
    "leaks": [],
    "note": "받아 적기는 철자만 본다 — 어느 소리로 읽었는지는 사람 듣기",
    "rule": "10문장 받아 적기 일치·지시 노출 없음",
-   "have": "0/10",
-   "status": "INCOMPLETE"
+   "have": "10/10",
+   "status": "PASS"
   },
   "7": {
    "pass": false,
    "storyRiseRate": 0.27,
-   "clearRiseRate": 0.2,
+   "clearRiseRate": 0.18,
    "medianRiseStory": -2.25,
    "medianRiseClear": -5.24,
    "detail": [
@@ -319,6 +356,10 @@
      "rise": -2.62
     },
     {
+     "id": "clear-p08s1",
+     "rise": -3.69
+    },
+    {
      "id": "story-p09s1",
      "rise": -4.4
     },
@@ -348,8 +389,8 @@
    "status": "FAIL"
   },
   "8": {
-   "pass": null,
-   "matched": "21/23",
+   "pass": false,
+   "matched": "23/23",
    "secondsPerWord": {
     "min": 0.502,
     "median": 0.624,
@@ -362,10 +403,10 @@
     }
    ],
    "rule": "또렷한 낭독 전부 받아 적기 일치 · 낱말당 0.25~0.9초",
-   "have": "21/23",
-   "status": "INCOMPLETE"
+   "have": "23/23",
+   "status": "FAIL"
   },
-  "storyTranscript": "22/23"
+  "storyTranscript": "23/23"
  },
  "clips": [
   {
@@ -1156,9 +1197,15 @@
    "speaker": "narrator",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h23m45s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, walrus?",
+   "leak": false,
+   "seconds": 2.611,
+   "loudnessDb": -16.21,
+   "pitchHz": 230.8,
+   "rise": -3.69,
+   "gaps": []
   },
   {
    "id": "story-p08s2",
@@ -1494,9 +1541,20 @@
    "speaker": "narrator",
    "voice": "Sulafat",
    "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h22m2s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "Good night",
+   "leak": false,
+   "seconds": 1.391,
+   "loudnessDb": -14.59,
+   "pitchHz": 289.2,
+   "rise": 0,
+   "gaps": [
+    [
+     0.96,
+     1.22
+    ]
+   ]
   },
   {
    "id": "clear-p11s2",
@@ -1558,9 +1616,24 @@
    "speaker": "narrator",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h21m31s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "Sleep tight",
+   "leak": false,
+   "seconds": 1.651,
+   "loudnessDb": -15.41,
+   "pitchHz": 244.9,
+   "rise": -8.65,
+   "gaps": [
+    [
+     0.54,
+     0.73
+    ],
+    [
+     1.21,
+     1.48
+    ]
+   ]
   },
   {
    "id": "c1-plain-1",
@@ -1589,9 +1662,15 @@
    "text": "How do you sleep, otter?",
    "voice": "Sulafat",
    "style": null,
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h20m49s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep otter",
+   "leak": false,
+   "seconds": 1.861,
+   "loudnessDb": -15.7,
+   "pitchHz": 177.8,
+   "rise": -4.87,
+   "gaps": []
   },
   {
    "id": "c1-plain-3",
@@ -1599,9 +1678,15 @@
    "text": "How do you sleep, meerkat?",
    "voice": "Sulafat",
    "style": null,
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h20m35s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, Meerkat?",
+   "leak": false,
+   "seconds": 2.111,
+   "loudnessDb": -17.32,
+   "pitchHz": 190.5,
+   "rise": -2.57,
+   "gaps": []
   },
   {
    "id": "c1-plain-4",
@@ -1609,9 +1694,15 @@
    "text": "Goodnight!",
    "voice": "Sulafat",
    "style": null,
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h20m5s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "Good night.",
+   "leak": false,
+   "seconds": 0.831,
+   "loudnessDb": -13.97,
+   "pitchHz": 235.3,
+   "rise": 4.89,
+   "gaps": []
   },
   {
    "id": "c1-plain-5",
@@ -1620,8 +1711,14 @@
    "voice": "Sulafat",
    "style": null,
    "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h19m34s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "match": true,
+   "heard": "How do you sleep, Pula?",
+   "leak": false,
+   "seconds": 1.541,
+   "loudnessDb": -14.59,
+   "pitchHz": 212.4,
+   "rise": -11.87,
+   "gaps": []
   },
   {
    "id": "c2-whisper-1",
@@ -1630,9 +1727,28 @@
    "text": "We sleep in a heap.",
    "voice": "Sulafat",
    "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Whisper this softly, as if a baby is asleep nearby, but keep every word clear.",
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h19m22s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "We sleep in a heap.",
+   "leak": false,
+   "seconds": 2.663,
+   "loudnessDb": -17.86,
+   "pitchHz": 186,
+   "rise": -0.93,
+   "gaps": [
+    [
+     0.92,
+     1.25
+    ],
+    [
+     1.95,
+     2.16
+    ],
+    [
+     2.21,
+     2.49
+    ]
+   ]
   },
   {
    "id": "c2-whisper-2",
@@ -1641,9 +1757,32 @@
    "text": "Goodnight! Sleep tight.",
    "voice": "Sulafat",
    "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Whisper this softly, as if a baby is asleep nearby, but keep every word clear.",
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h18m58s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "Good night. Sleep tight.",
+   "leak": false,
+   "seconds": 2.681,
+   "loudnessDb": -17.13,
+   "pitchHz": 282.4,
+   "rise": 2.6,
+   "gaps": [
+    [
+     0.46,
+     0.62
+    ],
+    [
+     0.73,
+     1.29
+    ],
+    [
+     1.94,
+     2.15
+    ],
+    [
+     2.18,
+     2.51
+    ]
+   ]
   },
   {
    "id": "c2-loud-1",
@@ -1652,9 +1791,20 @@
    "text": "I fly in my sleep.",
    "voice": "Puck",
    "style": "Loud, proud and excited, calling out across the sky, every word clear.",
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h18m21s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "I fly in my sleep",
+   "leak": false,
+   "seconds": 2.621,
+   "loudnessDb": -16.6,
+   "pitchHz": 338,
+   "rise": 2.87,
+   "gaps": [
+    [
+     2.26,
+     2.45
+    ]
+   ]
   },
   {
    "id": "c2-loud-2",
@@ -1663,9 +1813,15 @@
    "text": "I change colour in my dreams.",
    "voice": "Leda",
    "style": "Loud, amazed and excited, almost shouting with joy, every word clear.",
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h17m44s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "I change color in my dreams",
+   "leak": false,
+   "seconds": 2.651,
+   "loudnessDb": -16.15,
+   "pitchHz": 320,
+   "rise": -12.25,
+   "gaps": []
   },
   {
    "id": "c3-pause-1",
@@ -1673,9 +1829,40 @@
    "text": "The little bat hangs upside down <short pause> in a dark and quiet cave <short pause> and sleeps all day long.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
-   "tries": 3,
-   "match": false,
-   "error": "fetch failed"
+   "tries": 1,
+   "match": true,
+   "heard": "The little bat hangs upside down in a dark and quiet cave and sleeps all day long.",
+   "leak": false,
+   "seconds": 10.081,
+   "loudnessDb": -18.26,
+   "pitchHz": 203.4,
+   "rise": -4.15,
+   "gaps": [
+    [
+     1.25,
+     1.54
+    ],
+    [
+     3.27,
+     3.81
+    ],
+    [
+     4.75,
+     4.98
+    ],
+    [
+     5.27,
+     5.43
+    ],
+    [
+     6.47,
+     7.1
+    ],
+    [
+     7.96,
+     8.17
+    ]
+   ]
   },
   {
    "id": "c3-pause-2",
@@ -1683,9 +1870,40 @@
    "text": "The two otters float on the water <short pause> and hold hands <short pause> so they do not drift apart.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h17m or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "The two otters float on the water and hold hands so they do not drift apart.",
+   "leak": false,
+   "seconds": 10.151,
+   "loudnessDb": -18.25,
+   "pitchHz": 214.3,
+   "rise": 13.62,
+   "gaps": [
+    [
+     1.75,
+     2.05
+    ],
+    [
+     2.68,
+     2.93
+    ],
+    [
+     4.08,
+     4.71
+    ],
+    [
+     6.41,
+     6.78
+    ],
+    [
+     9.53,
+     9.68
+    ],
+    [
+     9.74,
+     9.98
+    ]
+   ]
   },
   {
    "id": "c3-pause-3",
@@ -1693,9 +1911,28 @@
    "text": "The tall giraffes lie down together <short pause> and rest their long necks <short pause> on each other.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
-   "tries": 3,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h16m24s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "tries": 1,
+   "match": true,
+   "heard": "The tall giraffes lie down together and rest their long necks on each other.",
+   "leak": false,
+   "seconds": 8.541,
+   "loudnessDb": -17.47,
+   "pitchHz": 214.3,
+   "rise": -4.83,
+   "gaps": [
+    [
+     1.89,
+     2.13
+    ],
+    [
+     3.69,
+     4.39
+    ],
+    [
+     6.97,
+     7.25
+    ]
+   ]
   },
   {
    "id": "c3-pause-4",
@@ -1774,8 +2011,27 @@
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
    "tries": 1,
-   "match": false,
-   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h16m24s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+   "match": true,
+   "heard": "All the meerkats pile up in a heap to stay warm until the sun comes up.",
+   "leak": false,
+   "seconds": 7.761,
+   "loudnessDb": -17.32,
+   "pitchHz": 244.9,
+   "rise": 10.64,
+   "gaps": [
+    [
+     1.62,
+     1.87
+    ],
+    [
+     3.63,
+     4.14
+    ],
+    [
+     5.15,
+     5.58
+    ]
+   ]
   },
   {
    "id": "c5-num-01",
@@ -1783,8 +2039,20 @@
    "text": "One.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "One.",
+   "leak": false,
+   "seconds": 1.015,
+   "loudnessDb": -14.03,
+   "pitchHz": 258.1,
+   "rise": -13.35,
+   "gaps": [
+    [
+     0.58,
+     0.84
+    ]
+   ]
   },
   {
    "id": "c5-num-02",
@@ -1792,8 +2060,20 @@
    "text": "Two.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "two",
+   "leak": false,
+   "seconds": 1.091,
+   "loudnessDb": -14.13,
+   "pitchHz": 193.5,
+   "rise": -1.99,
+   "gaps": [
+    [
+     0.62,
+     0.92
+    ]
+   ]
   },
   {
    "id": "c5-num-03",
@@ -1801,8 +2081,20 @@
    "text": "Three.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Three",
+   "leak": false,
+   "seconds": 0.961,
+   "loudnessDb": -13.33,
+   "pitchHz": 338,
+   "rise": -3.29,
+   "gaps": [
+    [
+     0.62,
+     0.79
+    ]
+   ]
   },
   {
    "id": "c5-num-04",
@@ -1810,8 +2102,20 @@
    "text": "Four.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "four",
+   "leak": false,
+   "seconds": 1.171,
+   "loudnessDb": -14.08,
+   "pitchHz": 315.8,
+   "rise": -12.12,
+   "gaps": [
+    [
+     0.71,
+     1
+    ]
+   ]
   },
   {
    "id": "c5-num-05",
@@ -1819,8 +2123,24 @@
    "text": "Five.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Five",
+   "leak": false,
+   "seconds": 1.251,
+   "loudnessDb": -13.82,
+   "pitchHz": 172.7,
+   "rise": -3.56,
+   "gaps": [
+    [
+     0.02,
+     0.32
+    ],
+    [
+     0.89,
+     1.08
+    ]
+   ]
   },
   {
    "id": "c5-num-06",
@@ -1828,8 +2148,20 @@
    "text": "Six.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Six",
+   "leak": false,
+   "seconds": 1.081,
+   "loudnessDb": -14.42,
+   "pitchHz": 347.8,
+   "rise": null,
+   "gaps": [
+    [
+     0.63,
+     0.91
+    ]
+   ]
   },
   {
    "id": "c5-num-07",
@@ -1837,8 +2169,15 @@
    "text": "Seven.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Seven",
+   "leak": false,
+   "seconds": 1.081,
+   "loudnessDb": -15.37,
+   "pitchHz": 171.4,
+   "rise": 6.73,
+   "gaps": []
   },
   {
    "id": "c5-num-08",
@@ -1846,8 +2185,20 @@
    "text": "Eight.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "eight",
+   "leak": false,
+   "seconds": 0.701,
+   "loudnessDb": -13,
+   "pitchHz": 358.2,
+   "rise": null,
+   "gaps": [
+    [
+     0.22,
+     0.39
+    ]
+   ]
   },
   {
    "id": "c5-num-09",
@@ -1855,8 +2206,20 @@
    "text": "Nine.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Nine",
+   "leak": false,
+   "seconds": 1.641,
+   "loudnessDb": -13.15,
+   "pitchHz": 263.7,
+   "rise": -7.4,
+   "gaps": [
+    [
+     1.17,
+     1.47
+    ]
+   ]
   },
   {
    "id": "c5-num-10",
@@ -1864,8 +2227,15 @@
    "text": "Ten.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "10",
+   "leak": false,
+   "seconds": 0.761,
+   "loudnessDb": -14.12,
+   "pitchHz": 183.2,
+   "rise": -2.26,
+   "gaps": []
   },
   {
    "id": "c5-num-11",
@@ -1873,8 +2243,20 @@
    "text": "Eleven.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "11",
+   "leak": false,
+   "seconds": 1.601,
+   "loudnessDb": -15.82,
+   "pitchHz": 172.7,
+   "rise": 7.26,
+   "gaps": [
+    [
+     1.12,
+     1.43
+    ]
+   ]
   },
   {
    "id": "c5-num-12",
@@ -1882,8 +2264,20 @@
    "text": "Twelve.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Twelve",
+   "leak": false,
+   "seconds": 1.041,
+   "loudnessDb": -14.1,
+   "pitchHz": 180.5,
+   "rise": 6.14,
+   "gaps": [
+    [
+     0.65,
+     0.87
+    ]
+   ]
   },
   {
    "id": "c5-num-13",
@@ -1891,8 +2285,20 @@
    "text": "Thirteen.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Thirteen",
+   "leak": false,
+   "seconds": 1.051,
+   "loudnessDb": -15.41,
+   "pitchHz": 173.9,
+   "rise": -11.77,
+   "gaps": [
+    [
+     0.19,
+     0.34
+    ]
+   ]
   },
   {
    "id": "c5-num-14",
@@ -1900,8 +2306,20 @@
    "text": "Fourteen.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Fourteen",
+   "leak": false,
+   "seconds": 1.461,
+   "loudnessDb": -14.72,
+   "pitchHz": 260.9,
+   "rise": 8.09,
+   "gaps": [
+    [
+     0.87,
+     1.29
+    ]
+   ]
   },
   {
    "id": "c5-num-15",
@@ -1909,8 +2327,20 @@
    "text": "Fifteen.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Fifteen",
+   "leak": false,
+   "seconds": 1.151,
+   "loudnessDb": -14.78,
+   "pitchHz": 179.1,
+   "rise": -16.38,
+   "gaps": [
+    [
+     0.78,
+     0.98
+    ]
+   ]
   },
   {
    "id": "c5-num-16",
@@ -1918,8 +2348,20 @@
    "text": "Sixteen.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Sixteen",
+   "leak": false,
+   "seconds": 1.711,
+   "loudnessDb": -15.99,
+   "pitchHz": 164.4,
+   "rise": -5.17,
+   "gaps": [
+    [
+     1.31,
+     1.54
+    ]
+   ]
   },
   {
    "id": "c5-num-17",
@@ -1927,8 +2369,20 @@
    "text": "Seventeen.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "17",
+   "leak": false,
+   "seconds": 1.603,
+   "loudnessDb": -16.82,
+   "pitchHz": 184.6,
+   "rise": -6.49,
+   "gaps": [
+    [
+     1.25,
+     1.43
+    ]
+   ]
   },
   {
    "id": "c5-num-18",
@@ -1936,8 +2390,24 @@
    "text": "Eighteen.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "18",
+   "leak": false,
+   "seconds": 1.565,
+   "loudnessDb": -14.93,
+   "pitchHz": 179.1,
+   "rise": -9.66,
+   "gaps": [
+    [
+     0.55,
+     0.7
+    ],
+    [
+     1.11,
+     1.39
+    ]
+   ]
   },
   {
    "id": "c5-num-19",
@@ -1945,8 +2415,20 @@
    "text": "Nineteen.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Nineteen",
+   "leak": false,
+   "seconds": 1.381,
+   "loudnessDb": -14.68,
+   "pitchHz": 218.2,
+   "rise": -5.62,
+   "gaps": [
+    [
+     0.92,
+     1.21
+    ]
+   ]
   },
   {
    "id": "c5-num-20",
@@ -1954,8 +2436,15 @@
    "text": "Twenty.",
    "voice": "Sulafat",
    "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "20",
+   "leak": false,
+   "seconds": 0.881,
+   "loudnessDb": -13.66,
+   "pitchHz": 338,
+   "rise": -9.04,
+   "gaps": []
   },
   {
    "id": "c6-read-1",
@@ -1965,8 +2454,24 @@
    "text": "I read a book every night.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'read' as REED (present tense).",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "I read a book every night.",
+   "leak": false,
+   "seconds": 3.521,
+   "loudnessDb": -17.86,
+   "pitchHz": 218.2,
+   "rise": -5.71,
+   "gaps": [
+    [
+     1.72,
+     2.14
+    ],
+    [
+     3.15,
+     3.35
+    ]
+   ]
   },
   {
    "id": "c6-read-2",
@@ -1976,8 +2481,24 @@
    "text": "Last night I read a book.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'read' as RED (past tense).",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Last night I read a book",
+   "leak": false,
+   "seconds": 3.831,
+   "loudnessDb": -16.5,
+   "pitchHz": 203.4,
+   "rise": 1.81,
+   "gaps": [
+    [
+     1.28,
+     1.75
+    ],
+    [
+     2.71,
+     2.88
+    ]
+   ]
   },
   {
    "id": "c6-live-1",
@@ -1987,8 +2508,20 @@
    "text": "Owls live in trees.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'live' as LIV (to live somewhere).",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Owls live in trees.",
+   "leak": false,
+   "seconds": 2.621,
+   "loudnessDb": -15.79,
+   "pitchHz": 250,
+   "rise": 7.8,
+   "gaps": [
+    [
+     0.67,
+     0.87
+    ]
+   ]
   },
   {
    "id": "c6-live-2",
@@ -1998,8 +2531,24 @@
    "text": "We saw a live owl.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'live' as LYVE (alive).",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "We saw a live owl.",
+   "leak": false,
+   "seconds": 3.531,
+   "loudnessDb": -16.95,
+   "pitchHz": 203.4,
+   "rise": 5.42,
+   "gaps": [
+    [
+     1.11,
+     1.42
+    ],
+    [
+     3.13,
+     3.36
+    ]
+   ]
   },
   {
    "id": "c6-wind-1",
@@ -2009,8 +2558,28 @@
    "text": "The wind is cold.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'wind' as WIND rhyming with 'pinned' (moving air).",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "The wind is cold.",
+   "leak": false,
+   "seconds": 2.841,
+   "loudnessDb": -18.16,
+   "pitchHz": 189,
+   "rise": -3.5,
+   "gaps": [
+    [
+     0.91,
+     1.15
+    ],
+    [
+     1.41,
+     1.56
+    ],
+    [
+     2.45,
+     2.67
+    ]
+   ]
   },
   {
    "id": "c6-wind-2",
@@ -2020,8 +2589,24 @@
    "text": "Wind the toy clock.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'wind' as WYND rhyming with 'find' (to turn).",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "wind the toy clock",
+   "leak": false,
+   "seconds": 2.831,
+   "loudnessDb": -16.68,
+   "pitchHz": 214.3,
+   "rise": -2.37,
+   "gaps": [
+    [
+     0.74,
+     1
+    ],
+    [
+     1.82,
+     2.05
+    ]
+   ]
   },
   {
    "id": "c6-tear-1",
@@ -2031,8 +2616,20 @@
    "text": "A tear fell from her eye.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'tear' as TEER rhyming with 'ear' (from crying).",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "A tear fell from her eye.",
+   "leak": false,
+   "seconds": 3.327,
+   "loudnessDb": -16.72,
+   "pitchHz": 216.2,
+   "rise": -5.78,
+   "gaps": [
+    [
+     0.89,
+     1.2
+    ]
+   ]
   },
   {
    "id": "c6-tear-2",
@@ -2042,8 +2639,20 @@
    "text": "Do not tear the page.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'tear' as TAIR rhyming with 'bear' (to rip).",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "Do not tear the page.",
+   "leak": false,
+   "seconds": 2.511,
+   "loudnessDb": -17.4,
+   "pitchHz": 206.9,
+   "rise": 4.5,
+   "gaps": [
+    [
+     0.77,
+     0.92
+    ]
+   ]
   },
   {
    "id": "c6-bow-1",
@@ -2053,8 +2662,24 @@
    "text": "The bird takes a bow.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'bow' as BOW rhyming with 'cow' (bending forward).",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "The bird takes a bow.",
+   "leak": false,
+   "seconds": 3.241,
+   "loudnessDb": -17.82,
+   "pitchHz": 216.2,
+   "rise": -4.58,
+   "gaps": [
+    [
+     1,
+     1.19
+    ],
+    [
+     1.77,
+     1.97
+    ]
+   ]
   },
   {
    "id": "c6-bow-2",
@@ -2064,9 +2689,28 @@
    "text": "She has a red bow.",
    "voice": "Sulafat",
    "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'bow' as BOH rhyming with 'go' (a ribbon).",
-   "tries": 0,
-   "match": false
+   "tries": 1,
+   "match": true,
+   "heard": "She has a red bow.",
+   "leak": false,
+   "seconds": 4.021,
+   "loudnessDb": -16.83,
+   "pitchHz": 214.3,
+   "rise": -4.69,
+   "gaps": [
+    [
+     1.53,
+     1.81
+    ],
+    [
+     2.66,
+     2.94
+    ],
+    [
+     3.61,
+     3.85
+    ]
+   ]
   }
- ],
- "generated": 46
+ ]
 }
