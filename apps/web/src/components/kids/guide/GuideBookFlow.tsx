@@ -109,7 +109,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
     {step === 'check' && checked && <GuideCompare estimate={estimate} checked={checked.trim()} kind={guide.kind} island={guide.island} play={play} onSay={result => save({ sayOne: result })} onDone={() => go('check')} />}
     {step === 'end' && !dictating && <div className="play-guide-end" role="status"><p lang="en">The End</p><button type="button" className="kids-button" onClick={() => { save({ ended: true }); if (dictationAt >= 0 && actions.dictation) setDictating(true); else go('end') }}>다음</button></div>}
     {step === 'end' && dictating && <GuideDictation pages={book.pages} page={dictationAt} seed={book.id} play={play}
-      onAnswer={(kind, response, replays) => { const at = readAt.current; return inLine(() => actions.dictation!(book.id, at, kind, response, replays)).catch(() => null) }} onDone={() => go('end')} />}
+      onAnswer={(kind, response, replays) => { const at = readAt.current; return inLine(() => actions.dictation!(book.id, at, kind, response, replays)).catch(() => { keep({ kind: 'dictation', bookId: book.id, readAt: at, dictation: kind, response, replays }); return null }) }} onDone={() => go('end')} />}
     {step === 'link' && <GuideLinkCard guide={guide} lead={lead} play={play} onClose={() => go('link')} />}
     {lead === 'adult' && moment && <AdultBand moment={moment} play={play} onHandToPip={handToPip} korean={korean} />}
   </div>

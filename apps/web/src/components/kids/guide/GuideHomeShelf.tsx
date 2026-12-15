@@ -32,7 +32,7 @@ export function GuideHomeShelf({ childId, actions }: { childId: string; actions:
   const [open, setOpen] = useState<GuideBook | null>(null)
   const refresh = useCallback(() => {
     // 기기 보낼 함(오프라인에서 못 보낸 기록)을 먼저 차례대로 보낸 뒤 우편을 읽는다 — 그래야 그 책의 잇기 카드가 바로 보인다.
-    const flush = (() => { try { return flushOutbox(localStorage, childId, item => withTimeout(item.kind === 'check' ? actions.check(item.bookId, item.readAt, item.response, item.assisted) : actions.save(item.bookId, item.readAt, item.patch as Parameters<GuideHomeActions['save']>[2]))) } catch { return Promise.resolve(null) } })()
+    const flush = (() => { try { return flushOutbox(localStorage, childId, item => withTimeout(item.kind === 'check' ? actions.check(item.bookId, item.readAt, item.response, item.assisted) : item.kind === 'dictation' ? (actions.dictation ? actions.dictation(item.bookId, item.readAt, item.dictation, item.response, item.replays) : Promise.resolve(null)) : actions.save(item.bookId, item.readAt, item.patch as Parameters<GuideHomeActions['save']>[2]))) } catch { return Promise.resolve(null) } })()
     void flush.catch(() => null).then(() => Promise.all([actions.books(), actions.mail()])).then(([b, m]) => { setBooks(b); setMail(m) }).catch(() => undefined)
   }, [actions, childId])
   useEffect(() => {

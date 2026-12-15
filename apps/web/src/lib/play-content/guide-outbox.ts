@@ -4,6 +4,7 @@
 export type GuideOutboxItem = (
   | { kind: 'save'; bookId: string; readAt: string; patch: Record<string, unknown> }
   | { kind: 'check'; bookId: string; readAt: string; response: string[]; assisted: boolean }
+  | { kind: 'dictation'; bookId: string; readAt: string; dictation: 'write-word' | 'build-sentence' | 'fill-blank'; response: string[]; replays: number }
 ) & { tries?: number; id?: string }
 /** 같은 기록이 이만큼 실패하면 버린다(서버가 계속 거절하는 기록이 뒤를 영영 막지 않게) */
 export const GUIDE_OUTBOX_MAX_TRIES = 3
@@ -15,7 +16,7 @@ const key = (childId: string) => `everyen-play-guide-outbox:${childId}`
 function read(storage: OutboxStorage, childId: string): GuideOutboxItem[] {
   try {
     const raw = JSON.parse(storage.getItem(key(childId)) ?? '[]') as unknown
-    return Array.isArray(raw) ? raw.filter((item): item is GuideOutboxItem => !!item && typeof item === 'object' && (item.kind === 'save' || item.kind === 'check') && typeof item.bookId === 'string' && typeof item.readAt === 'string') : []
+    return Array.isArray(raw) ? raw.filter((item): item is GuideOutboxItem => !!item && typeof item === 'object' && (item.kind === 'save' || item.kind === 'check' || item.kind === 'dictation') && typeof item.bookId === 'string' && typeof item.readAt === 'string') : []
   } catch { return [] }
 }
 
