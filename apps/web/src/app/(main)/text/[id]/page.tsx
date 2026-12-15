@@ -23,6 +23,7 @@ import { InsightPanel } from '@/components/workspace/InsightPanel'
 import { KeyboardHints } from '@/components/workspace/KeyboardHints'
 import { Pagination } from '@/components/workspace/Pagination'
 import { ReadingUniverse } from '@/components/workspace/ReadingUniverse'
+import { WordRail, groupRailWords } from '@/components/workspace/WordRail'
 import { RecallCard } from '@/components/workspace/RecallCard'
 import { ShadowReadAlong } from '@/components/workspace/ShadowReadAlong'
 import { IllustratedBookNav, IllustratedBookPlayerNav, IllustratedBookSpread, prepareIllustratedPageTurn } from '@/components/library/reader/IllustratedBookSpread'
@@ -184,6 +185,7 @@ export default function WorkspacePage({ params }: PageProps) {
       ? ctx.textId
       : ctx.libraryBookId === SCARLET_BOOK_ID ? ctx.chapters.find((chapter) => chapter.chapterIdx === SCARLET_ILLUSTRATED_CHAPTER)?.textId : undefined
     : undefined
+  const railGroups = useMemo(() => groupRailWords(paragraphs), [paragraphs])
   const readingParagraphs = useMemo(
     () => illustratedPage ? sliceIllustratedParagraphs(paragraphs, illustratedPage) : paragraphs,
     [paragraphs, illustratedPage],
@@ -368,8 +370,19 @@ export default function WorkspacePage({ params }: PageProps) {
   }, [])
 
   // Word handlers
+  // PC 낱말 레일(≥1280) — 마지막으로 고른 학습 단어. 팝오버가 닫혀도 레일엔 남는다.
+  const [railWord, setRailWord] = useState<Word | null>(null)
+  const handleRailJump = useCallback((word: Word) => {
+    setRailWord(word)
+    const el = document.querySelector<HTMLElement>(`[data-word="${CSS.escape(word.id)}"]`)
+    if (!el) return
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    el.focus({ preventScroll: true })
+  }, [])
+
   const handleWordHover = useCallback(
     (word: Word, anchorRect: DOMRect, illustrationUrl?: string) => {
+      setRailWord(word)
       // 팝오버 상호배타 — 학습 카드 열 때 지원 gloss·사전 lookup 닫기
       setSupportToken(null)
       setSupportAnchor(null)
@@ -818,6 +831,9 @@ export default function WorkspacePage({ params }: PageProps) {
           />
         )}
 
+        {/* xl(≥1280) — 읽기 판 + 비모달 낱말 레일. 전체 화면·그 아래 폭에선 레일이 숨고 기존 팝오버만. */}
+        <div className="xl:flex xl:items-start xl:justify-center xl:gap-6">
+        <div className="min-w-0 xl:flex-1">
         {illustratedPage ? (
           <IllustratedBookSpread
             textId={ctx.textId}
@@ -830,6 +846,9 @@ export default function WorkspacePage({ params }: PageProps) {
         ) : (
           universe
         )}
+        </div>
+        {!isFullscreen && <WordRail selectedWord={railWord} groups={railGroups} onJumpToWord={handleRailJump} />}
+        </div>
 
         {/* R0 — 이 기사의 발췌 연습: 있음 → 링크 · 없음 → 없음 · 조회 실패 → 안내 + 연습 페이지 링크(T-0204) */}
         {!(isFullscreen && illustratedPage) && <ArticlePracticeEntry practice={ctx?.articlePractice} />}
