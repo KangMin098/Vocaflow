@@ -196,7 +196,7 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
               <h3 className="font-semibold">세 판 미리보기</h3>
               <GuidePreview guide={el.guide} pageCount={pageCount} pages={book.pages} />
               {savedRow?.elements.guide
-                ? <GuideReviewPanel bundleId={savedRow.id} bundleRevision={savedRow.revision} status={savedRow.status} guide={savedRow.elements.guide} onReviewed={afterGuideReview} />
+                ? <GuideReviewPanel bundleId={savedRow.id} bundleRevision={savedRow.revision} status={savedRow.status} guide={savedRow.elements.guide} pages={book.pages} onReviewed={afterGuideReview} />
                 : <p className="text-sm text-[var(--t2)]">이끎 검수는 초안을 저장한 뒤 다른 계정이 합니다.</p>}
             </div>
           )}

@@ -6,6 +6,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { currentApprovals, type GateResult, type PlayGuidePack, type ReviewRole } from '@/lib/play-factory/guide-pack'
 import { SAFETY_CHECKS, SAFETY_CHECK_LABEL, type SafetyCheck } from '@/lib/play-factory/guide-review'
+import { restReviews } from '@/lib/play-factory/review-focus'
+import { ReviewFocus } from './ReviewFocus'
 
 const input = 'min-h-11 w-full rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 const button = 'min-h-11 rounded-lg border border-[var(--bd)] px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-40'
@@ -20,8 +22,10 @@ const WARNING_LABEL: Record<string, string> = { 'loop.evidence_on_first_page': '
 
 export interface GuideStatus { gate: GateResult; inCSample: boolean; contentRevision: number | null }
 
-export function GuideReviewPanel({ bundleId, bundleRevision, status, guide, onReviewed }: {
+export function GuideReviewPanel({ bundleId, bundleRevision, status, guide, pages, onReviewed }: {
   bundleId: string
+  /** 책 쪽 그림 — 3분 검수의 근거 쪽 번호 대조 */
+  pages?: { image: string }[]
   bundleRevision: number
   status: string
   guide: PlayGuidePack
@@ -60,12 +64,14 @@ export function GuideReviewPanel({ bundleId, bundleRevision, status, guide, onRe
   const rev = gs?.contentRevision ?? guide.contentRevision ?? bundleRevision
   const approvals = currentApprovals(guide, rev)
   const open = status === 'draft' || status === 'in_review'
+  const rest = restReviews(guide)
 
   return (
-    <section aria-label="이끎 검수" className="space-y-3 rounded-lg border border-[var(--bd)] p-3 text-sm">
+    <section aria-label="이끎 검수" className="break-keep space-y-3 rounded-lg border border-[var(--bd)] p-3 text-sm">
       <h4 className="font-semibold">이끎 검수 · 내용 개정 r{rev} · 등급 {guide.grade}</h4>
       <p>제작자(마지막으로 이끎 내용을 고친 계정): <code>{guide.producer ?? '없음 — 먼저 초안을 저장하세요'}</code></p>
       {guide.grade === 'C' && gs && <p>C 등급 표본: {gs.inCSample ? '이 책은 표본입니다 — 영어·말투·안전 검수가 필요합니다' : '표본이 아닙니다'}</p>}
+      <ReviewFocus guide={guide} revision={rev} bundleId={bundleId} bundleRevision={bundleRevision} open={open} pages={pages} onConfirmed={onReviewed} />
       <p>이 개정의 승인: {approvals.length ? approvals.map((a) => `${ROLE_LABEL[a.role]}(${a.actor.slice(0, 8)})`).join(' · ') : '없음'}</p>
 
       <div role="status" aria-live="polite" className="rounded-lg border border-[var(--bd)] p-2">
@@ -103,9 +109,9 @@ export function GuideReviewPanel({ bundleId, bundleRevision, status, guide, onRe
       ) : <p>초안·검수 대기 꾸러미만 이끎 검수를 받습니다.</p>}
       <p role="status" className="min-h-6">{msg}</p>
 
-      {(guide.reviews?.length ?? 0) > 0 && (
-        <details><summary className="min-h-11 cursor-pointer py-2">검수 기록 {guide.reviews!.length}건</summary>
-          <ul className="space-y-1">{guide.reviews!.map((r, i) => <li key={i}>r{r.revision} · {ROLE_LABEL[r.role]}{r.reviewer_kind === 'ai_review' ? ` · AI 검수(${r.ai_model ?? '모델 미상'}) — 관문에 세지 않음` : ''} · {r.decision === 'approved' ? '승인' : '고침 요청'} · {r.actor.slice(0, 8)} · {r.at.slice(0, 16).replace('T', ' ')}{r.similarityOk === false ? ' · 수업안 겹침' : ''}{r.safetyChecklist ? ' · 점검표 통과' : ''}{r.note ? ` — ${r.note}` : ''}{r.changed?.length ? ` (고칠 칸: ${r.changed.join(', ')})` : ''}</li>)}</ul>
+      {rest.length > 0 && (
+        <details><summary className="min-h-11 cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">나머지 검수 기록 {rest.length}건(짚은 곳은 위에)</summary>
+          <ul className="space-y-1">{rest.map((r, i) => <li key={i}>r{r.revision} · {ROLE_LABEL[r.role]}{r.reviewer_kind === 'ai_review' ? ` · AI 검수(${r.ai_model ?? '모델 미상'}) — 관문에 세지 않음` : ''} · {r.decision === 'approved' ? '승인' : '고침 요청'} · {r.actor.slice(0, 8)} · {r.at.slice(0, 16).replace('T', ' ')}{r.similarityOk === false ? ' · 수업안 겹침' : ''}{r.safetyChecklist ? ' · 점검표 통과' : ''}{r.note ? ` — ${r.note}` : ''}{r.changed?.length ? ` (고칠 칸: ${r.changed.join(', ')})` : ''}</li>)}</ul>
         </details>
       )}
     </section>
