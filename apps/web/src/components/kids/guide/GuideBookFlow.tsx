@@ -17,6 +17,8 @@ import { GuideCompare } from './GuideCompare'
 import { GuideLinkCard } from './GuideLinkCard'
 import { GuideDictation } from './GuideDictation'
 import { dictationPage, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
+import { expectedClipHash, clipIdOf, prefetchClips, verifyClip, type ClipCheck, type ClipVerifyDeps } from '@/lib/play-device/clip-verify'
+import { voiceHashIndex } from '@/lib/play-content/voice'
 import { pushOutbox, type GuideOutboxItem } from '@/lib/play-content/guide-outbox'
 import type { GuideBook, PlayClip } from './guide-types'
 import './guide.css'
@@ -52,7 +54,23 @@ function readLeadDefault(childId: string): GuideLeadDefault | null {
 export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onClose, now = () => new Date() }: { book: GuideBook; childId: string; actions: GuideFlowActions; shortOnTime?: boolean; onClose: () => void; now?: () => Date }) {
   const guide = book.guide!
   const { play: rawPlay, stop, playing, activeSrc, position } = useKidsAudio()
-  const play: PlayClip = (src, options) => { if (src) void rawPlay(src, options) }
+  // B5 해시 대조: 책을 열 때 이끎·낱말·낭독 클립을 미리 받아 대조한다. 어긋나거나 못 받은 클립은 틀지 않는다(기기 음성 없음).
+  // 해시가 있는 클립은 대조가 끝나야 튼다(덜 받았으면 기다림). 튼 주소는 원래 주소 그대로 — 읽기 불빛이 주소로 쪽을 맞춘다.
+  const checks = useRef(new Map<string, ClipCheck>())
+  const hashIndex = useMemo(() => voiceHashIndex(), [])
+  const verifyDeps = useMemo<ClipVerifyDeps>(() => ({ fetch: src => fetch(src), toUrl: () => '', report: (src, reason) => console.warn('[play-clip]', reason, clipIdOf(src) ?? src) }), [])
+  useEffect(() => {
+    const m = book.guide?.moments
+    const srcs = [...book.pages.map(p => p.audio), ...book.meet.map(w => w.sound), ...(m ? [m.open, m.point, m.link].flatMap(x => [x.clip, x.pipClip]) : [])]
+    void prefetchClips(srcs, hashIndex, verifyDeps).then(map => { map.forEach((value, key) => checks.current.set(key, value)) }).catch(() => undefined)
+  }, [book, hashIndex, verifyDeps])
+  const play: PlayClip = (src, options) => {
+    if (!src) return
+    const known = checks.current.get(src)
+    if (known) { if (known.state !== 'bad') void rawPlay(src, options); return }
+    if (!expectedClipHash(clipIdOf(src), hashIndex)) { void rawPlay(src, options); return }
+    void verifyClip(src, hashIndex, verifyDeps).then(result => { checks.current.set(src, result); if (result.state !== 'bad') void rawPlay(src, options) })
+  }
   const leadDefault = useMemo(() => readLeadDefault(childId), [childId])
   const who = useMemo(() => shouldSkipWho(leadDefault, readWhoHistory(childId)), [childId, leadDefault])
   const steps = useMemo(() => guideSteps({ guided: true, hasMeet: book.meet.length > 0, skipWho: who.skip, shortOnTime }), [who.skip, shortOnTime])

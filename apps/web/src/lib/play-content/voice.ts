@@ -26,6 +26,12 @@ export function wordClipSrc(id: string | undefined, voice: VoiceIndex = VOICE): 
   return (id && voice.word?.[id]) || null
 }
 
+/** 해시 대조용 색인(계약 판 3 §7 sha256 맵 · 생성 기록 clips[id].sha256) */
+export function voiceHashIndex(voice: VoiceIndex = VOICE): { sha256?: Record<string, string>; clips?: Record<string, { sha256?: string }> } {
+  const v = voice as VoiceIndex & { sha256?: Record<string, string>; clips?: Record<string, { sha256?: string }> }
+  return { sha256: v.sha256, clips: v.clips }
+}
+
 export type CheerMoment = 'finish' | 'best' | 'combo' | 'gift'
 /** 순간마다 응원 목소리를 돌아가며 고른다(같은 말만 반복하지 않게). */
 export function cheerSrc(moment: CheerMoment, turn: number, voice: VoiceIndex = VOICE): string | null {
