@@ -13,6 +13,7 @@
 //   "이번 주에 다시 만나 맞힌 서로 다른 단어 수" 는 **한 번 벌면 사라지지 않는 값**이라
 //   어떤 주에도 학습자를 탓하지 않는다. 0이면 숫자를 그리지 않고 문장으로 바꾼다.
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
@@ -29,7 +30,7 @@ export function RescuedWords({ rescued }: { rescued: RescuedWordsData }) {
       // 캡처 하네스(91-hub-design-capture)의 균질성 계측에 참여한다 — 오른쪽
       // `ActivityTrace` 와 한 줄에 서는 형제라 높이가 갈리면 곧바로 보인다.
       data-design-card=""
-      className="flex min-w-0 flex-col tone-green rounded-[var(--r-2xl)] px-5 py-5 md:px-6"
+      className="relative flex min-w-0 flex-col overflow-hidden tone-green rounded-[var(--r-2xl)] px-5 py-5 md:px-6"
     >
       <p className="font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t3)]">
         이번 주에 다시 만난 단어
@@ -37,10 +38,12 @@ export function RescuedWords({ rescued }: { rescued: RescuedWordsData }) {
 
       {rescued.count === 0 ? (
         <>
+          {/* 빈 상태 삽화 — PC 에서만(감성 축 격차, platform-benchmark §11). 장식이라 alt="" */}
+          <Image src="/illustrations/tines/spot-memory.webp" alt="" width={120} height={120} className="pointer-events-none absolute bottom-3 right-3 hidden select-none opacity-90 lg:block" />
           <p className="mt-3 max-w-[34ch] font-editorial text-[19px] font-[500] leading-[1.35] tracking-[-0.01em] text-[var(--t1)] [word-break:keep-all]">
             이번 주엔 아직 다시 만난 단어가 없어요.
           </p>
-          <p className="mt-2 font-body text-[13px] leading-[1.7] text-[var(--t2)] [word-break:keep-all]">
+          <p className="mt-2 font-body text-[13px] leading-[1.7] text-[var(--t2)] [word-break:keep-all] lg:pr-[136px]">
             한 번 만난 단어를 다시 만나는 순간부터 기억이 길어져요.
           </p>
           <Link
