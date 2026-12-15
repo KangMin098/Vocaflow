@@ -433,7 +433,7 @@ function FlashcardSessionBody({
         label={recallLabel}
       />
 
-      <div className="w-full max-w-[540px]" style={{ perspective: '1500px' }}>
+      <div className="w-full max-w-[540px] lg:max-w-[680px]" style={{ perspective: '1500px' }}>
         <Card
           word={currentWord}
           phase={phase}
@@ -451,7 +451,7 @@ function FlashcardSessionBody({
 
       {/* 첫 판정과 SRS 평가는 동시에 보이지 않는다 — 한 자리에 겹쳐 두어 숨은 쪽이 세로 공간을 먹지 않게 한다.
           실측 2026-12-15 PC 1440×900: 숨은 첫 판정 줄(72px)까지 쌓여 평가 바가 첫 화면 아래(928px)로 밀렸다. */}
-      <div className="grid w-full max-w-[540px] items-start [&>*]:[grid-area:1/1]">
+      <div className="grid w-full max-w-[540px] lg:max-w-[680px] items-start [&>*]:[grid-area:1/1]">
         <FirstJudge visible={phase === 'flippable'} onJudge={submitFirstJudge} />
         <SRSBar visible={phase === 'flipped'} srs={currentWord.srs} onJudge={handleSRSRating} />
       </div>

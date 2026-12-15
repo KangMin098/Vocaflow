@@ -44,7 +44,7 @@ export function FirstJudge({ visible, onJudge }: FirstJudgeProps) {
   }, [visible])
   return (
     <div
-      className={`mt-4 flex w-full max-w-[540px] gap-2 transition-[opacity,transform] duration-[var(--dur-slow)] ease-[var(--ease)] ${
+      className={`mt-4 flex w-full max-w-[540px] lg:max-w-[680px] gap-2 transition-[opacity,transform] duration-[var(--dur-slow)] ease-[var(--ease)] ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2.5 opacity-0'
       } `}
       aria-hidden={!visible}
