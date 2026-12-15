@@ -21,6 +21,9 @@ export interface GuideHomeActions extends GuideFlowActions {
 }
 
 /** 아직 끝내지 않은 첫 이끎 책(우편에 카드가 있는 책은 읽은 책) */
+/** 홈 우편 자리에 보이는 카드 수 — 읽은 책 판정은 받은 목록 전부로 한다 */
+export const GUIDE_MAIL_SHOWN = 7
+
 export function nextGuideBook(books: readonly GuideBook[], mail: readonly GuideMailView[]): GuideBook | null {
   const read = new Set(mail.map(item => item.bookId))
   return books.find(book => book.guide && !read.has(book.id)) ?? null
@@ -48,7 +51,7 @@ export function GuideHomeShelf({ childId, actions }: { childId: string; actions:
       <span><BookOpen size={28} aria-hidden /> <b lang="en">{next.title}</b></span>
     </button>}
     {mail.length > 0 && <ul className="play-guide-mail" aria-label="우편">
-      {mail.map(item => <li key={`${item.bookId}-${item.readAt}`}><PlayGuideMailCard title={item.title} en={item.en} pipKo={item.pipKo} done={item.done} reply={item.reply ?? null}
+      {mail.slice(0, GUIDE_MAIL_SHOWN).map(item => <li key={`${item.bookId}-${item.readAt}`}><PlayGuideMailCard title={item.title} en={item.en} pipKo={item.pipKo} done={item.done} reply={item.reply ?? null}
         onDidIt={() => { setMail(list => list.map(m => m === item ? { ...m, done: true } : m)); void actions.linkDone(item.bookId, item.readAt).catch(() => undefined) }} /></li>)}
     </ul>}
     {open && <GuideBookFlow book={open} childId={childId} actions={actions} onClose={() => { setOpen(null); refresh() }} />}

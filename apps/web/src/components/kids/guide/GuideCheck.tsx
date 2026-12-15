@@ -34,7 +34,7 @@ export function GuideCheck(props: GuideCheckProps) {
     switch (guide.method) {
       case 'tap_count': return <TapCount {...props} blink={blink} disabled={phase !== 'doing'} onSend={send} />
       case 'tap_find': return <TapFind image={image} imageAlt={imageAlt} items={guide.items} blink={blink} disabled={phase !== 'doing'} onSend={send} />
-      case 'drag_group': return <DragGroup image={image} imageAlt={imageAlt} items={guide.items} basket={guide.groups[0] ?? ''} blink={blink} disabled={phase !== 'doing'} onSend={send} />
+      case 'drag_group': return <DragGroup image={image} imageAlt={imageAlt} items={guide.items} blink={blink} disabled={phase !== 'doing'} onSend={send} />
       case 'page_turn': return <PageTurn pages={pages} from={guide.evidencePage} items={guide.items} disabled={phase !== 'doing'} onSend={send} />
       case 'side_by_side': return <SideBySide image={image} items={guide.items} blink={blink} disabled={phase !== 'doing'} onSend={send} />
       case 'order_scenes': return <OrderScenes items={guide.items} disabled={phase !== 'doing'} onSend={send} />
@@ -82,7 +82,7 @@ function TapFind({ image, imageAlt, items, blink, disabled, onSend }: { image: s
   </div>
 }
 
-function DragGroup({ image, imageAlt, items, basket, blink, disabled, onSend }: { image: string; imageAlt: string; items: GuideCheckProps['guide']['items']; basket: string; blink: boolean } & Common) {
+function DragGroup({ image, imageAlt, items, blink, disabled, onSend }: { image: string; imageAlt: string; items: GuideCheckProps['guide']['items']; blink: boolean } & Common) {
   const [inBasket, setIn] = useState<string[]>([])
   const [held, setHeld] = useState<string | null>(null)
   const basketRef = useRef<HTMLButtonElement>(null)
@@ -98,7 +98,7 @@ function DragGroup({ image, imageAlt, items, basket, blink, disabled, onSend }: 
         style={{ left: `${item.x}%`, top: `${item.y}%` }} disabled={disabled || inBasket.includes(item.id)} aria-label={item.label} aria-pressed={held === item.id}
         onClick={() => setHeld(held === item.id ? null : item.id)} onPointerUp={event => drop(item.id, event)} />)}
     </div>
-    <button ref={basketRef} type="button" className="guide-basket" disabled={disabled} onClick={() => { if (held) { add(held); setHeld(null) } }} aria-label={`바구니${basket ? ` ${basket}` : ''}, ${inBasket.length}개`}>
+    <button ref={basketRef} type="button" className="guide-basket" disabled={disabled} onClick={() => { if (held) { add(held); setHeld(null) } }} aria-label={`바구니, ${inBasket.length}개`}>
       <span aria-hidden>🧺</span><b>{inBasket.length}</b>
     </button>
     <button type="button" className="guide-check-choice" disabled={disabled || inBasket.length === 0} onClick={() => onSend([...inBasket].sort())} aria-label="다 모았어요"><Check size={30} aria-hidden /></button>

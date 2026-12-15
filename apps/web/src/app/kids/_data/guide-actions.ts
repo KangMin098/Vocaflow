@@ -79,12 +79,14 @@ export async function resumeGuide(childId: string, bookId: string): Promise<{ re
   return { readAt: row.readAt, openAnswered: row.moments.estimate !== null, checkDone: !!row.moments.check, ended: false }
 }
 
+const GUIDE_MAIL_MAX = 200
+
 export interface GuideMail { bookId: string; readAt: string; title: string; en: string; pipKo: string; done: boolean; reply: string | null }
 
-/** 홈 우편 자리의 잇기 카드(최근 7개) */
+/** 홈 우편 자리의 잇기 카드(최근 것부터, 최대 GUIDE_MAIL_MAX). 화면은 7개만 보이고, 나머지는 「다음 책」이 읽은 책을 다시 고르지 않게 쓴다. */
 export async function loadGuideMail(childId: string): Promise<GuideMail[]> {
   const { store } = await owned(childId)
-  const rows = (await store.list(childId)).filter(row => row.moments.laterLine).slice(0, 7)
+  const rows = (await store.list(childId)).filter(row => row.moments.laterLine).slice(0, GUIDE_MAIL_MAX)
   const books = new Map((await loadGuideBooks(childId)).map(book => [book.id, book]))
   return rows.flatMap(row => {
     const book = books.get(row.bookId)
