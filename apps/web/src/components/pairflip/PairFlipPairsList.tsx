@@ -59,7 +59,7 @@ export function needsRecall(attempts: number): boolean {
   return attempts >= RECALL_MIN_ATTEMPTS
 }
 
-const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]'
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warning)]'
 
 /** 뜻을 가린 행 — 떠올린 뜻을 (선택으로) 적고 「뜻 확인」 으로 연다(기록 · 채점하지 않는다) */
 export function RecallPairRow({ pair, badge }: { pair: PairFlipPairResult; badge: { label: string; className: string } }) {
@@ -106,7 +106,7 @@ export function RecallPairRow({ pair, badge }: { pair: PairFlipPairResult; badge
           aria-expanded={shown}
           aria-controls={id}
           onClick={() => setShown((v) => !v)}
-          className={`inline-flex min-h-[44px] shrink-0 items-center rounded-[var(--r-md)] border border-[var(--bd)] px-3 font-display text-[12px] font-[700] text-[var(--t1)] hover:border-[#F59E0B] ${FOCUS}`}
+          className={`inline-flex min-h-[44px] shrink-0 items-center rounded-[var(--r-md)] border border-[var(--bd)] px-3 font-display text-[12px] font-[700] text-[var(--t1)] hover:border-[var(--warning)] ${FOCUS}`}
         >
           {shown ? '뜻 가리기' : '뜻 확인'}
         </button>
@@ -147,7 +147,7 @@ export function PairFlipPairsList({ pairs, resultIdentity }: PairsListProps) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[var(--r-lg)] px-4 py-3 text-left transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+        className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[var(--r-lg)] px-4 py-3 text-left transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warning)]"
       >
         <div className="flex items-center gap-2">
           <h3

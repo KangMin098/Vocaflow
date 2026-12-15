@@ -100,7 +100,7 @@ function getActions(accuracy: number): ActionItem[] {
 }
 
 const CARD =
-  'group flex min-h-[64px] items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-3 text-left transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:border-[#F59E0B]/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]'
+  'group flex min-h-[64px] items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-3 text-left transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:border-[var(--warning)]/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warning)]'
 
 function sessionStore(): Storage | null {
   try {
@@ -149,7 +149,7 @@ export function PairFlipNextActionCard({ accuracy, replay = null }: NextActionCa
               </div>
               <ArrowRight
                 size={14}
-                className="shrink-0 text-[var(--t2)] transition-transform duration-[var(--dur-normal)] group-hover:translate-x-0.5 group-hover:text-[#F59E0B]"
+                className="shrink-0 text-[var(--t2)] transition-transform duration-[var(--dur-normal)] group-hover:translate-x-0.5 group-hover:text-[var(--warning)]"
                 aria-hidden
               />
             </>
@@ -168,7 +168,7 @@ export function PairFlipNextActionCard({ accuracy, replay = null }: NextActionCa
       {storeFailed ? (
         <p role="status" data-pairflip-replay-failed className="break-keep font-body text-[12px] text-[var(--t2)]">
           이 브라우저에 설정을 저장하지 못해 같은 난이도로 바로 시작할 수 없어요.{' '}
-          <Link href="/pairflip" className="inline-flex min-h-[44px] items-center font-display font-[700] text-[var(--t1)] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]">
+          <Link href="/pairflip" className="inline-flex min-h-[44px] items-center font-display font-[700] text-[var(--t1)] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warning)]">
             난이도를 직접 골라 시작하기
           </Link>
         </p>
