@@ -460,6 +460,51 @@ function WeekGoalCheer({ childId, growth }: { childId: string; growth: PlayGrowt
   </div>
 }
 
+export type StairSeen = Partial<Record<Skill, number>>
+export type StairRise = { skill: Skill; stair: number; independentCount: number }
+/** 지난번 본 계단보다 오른 기능(스스로 잰 계단만). 처음 보는 기록(null)은 지금 계단을 바닥값으로 삼고 축하하지 않는다. */
+export function stairRises(seen: StairSeen | null, stairs: PlayGrowth['stairs']): { rises: StairRise[]; next: StairSeen } {
+  const next: StairSeen = { ...(seen ?? {}) }
+  const rises: StairRise[] = []
+  for (const skill of SKILLS) {
+    const motto = stairs?.[skill]
+    if (!motto || motto.ready || !motto.measured) continue
+    const before = seen?.[skill]
+    if (seen && typeof before === 'number' && motto.stair > before) rises.push({ skill, stair: motto.stair, independentCount: motto.independentCount })
+    next[skill] = Math.max(before ?? 0, motto.stair)
+  }
+  return { rises, next }
+}
+
+/** 계단이 오른 날 한 번: 무엇을 해내서 올랐는지(스스로 맞힌 수) 보여 준다. 기록은 띠가 실제로 뜬 차례에 남긴다. */
+function StairUpCheer({ childId, growth }: { childId: string; growth: PlayGrowth }) {
+  const [rises, setRises] = useState<StairRise[]>([])
+  const pending = useRef<StairSeen | null>(null)
+  const signature = SKILLS.map(skill => `${growth.stairs?.[skill]?.stair ?? '-'}${growth.stairs?.[skill]?.measured ? 'm' : ''}`).join('')
+  useEffect(() => {
+    const key = `everyen-play-stair:${childId}`
+    try {
+      const raw = localStorage.getItem(key)
+      const found = stairRises(raw ? JSON.parse(raw) as StairSeen : null, growth.stairs)
+      if (found.rises.length > 0) { pending.current = found.next; setRises(found.rises) } else localStorage.setItem(key, JSON.stringify(found.next))
+    } catch { /* 저장 못 하면 축하하지 않는다 */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [childId, signature])
+  const turn = useCelebrationTurn('stair-up', rises.length > 0, 2)
+  useEffect(() => {
+    if (!turn) return
+    if (pending.current) try { localStorage.setItem(`everyen-play-stair:${childId}`, JSON.stringify(pending.current)); pending.current = null } catch { /* 다음에 한 번 더 */ }
+    sfx('chime')
+    const timer = setTimeout(() => setRises([]), 3200)
+    return () => clearTimeout(timer)
+  }, [turn, childId])
+  if (rises.length === 0 || !turn) return null
+  return <div className="play-week-cheer play-stair-cheer" role="status">
+    <PlayBurst pieces={16} />
+    {rises.map(rise => <p key={rise.skill} className="break-keep" data-skill={rise.skill}><b>{SKILL_VIEW[rise.skill].label} {rise.stair}계단으로 올랐어요!</b><small>{stairLabel(rise.stair as Parameters<typeof stairLabel>[0]).split(' · ')[1]} · 스스로 {rise.independentCount}번 해냈어요</small></p>)}
+  </div>
+}
+
 /** 「다음 놀이 1번」이 갈 곳을 받지 못했을 때 가는 곳: 아이 놀이 홈(추천 놀이 타일이 있는 곳) */
 export const KIDS_PLAY_ROUTE = '/kids'
 
@@ -583,6 +628,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
   return <section className="play-growth" aria-labelledby="play-growth-title">
     {childId && <GrowthCelebration childId={childId} growth={growth} levelOrder={levelOrder} />}
     {childId && <WeekGoalCheer childId={childId} growth={growth} />}
+    {childId && <StairUpCheer childId={childId} growth={growth} />}
     <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
     <div className="play-hub">
     <div className="play-hub-hero">
