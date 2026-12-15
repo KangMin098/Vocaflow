@@ -1,0 +1,217 @@
+{
+  "_handoff": {
+    "contract": "PLAY_CONTRACT_HANDOFF 판 1",
+    "source": "play_book_bundles revision 2 (draft, dev DB 2026-12-15)",
+    "loopKind": "find_count",
+    "voiceMissing": [
+      "pipOpen"
+    ],
+    "note": "editors/producer 계정 id 제거. voice 는 실재하는 wav 만."
+  },
+  "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+  "title": "How Many?",
+  "pageCount": 15,
+  "revision": 2,
+  "status": "draft",
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 3,
+      "word": "fish"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "fish",
+      "sun",
+      "fun",
+      "see",
+      "more",
+      "many"
+    ],
+    "questions": [
+      {
+        "prompt_ko": "달팽이가 모두 세 마리가 된 그림은 어디야?",
+        "choices": [
+          2,
+          4
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "돼지가 모두 일곱 마리가 된 그림은 어디야?",
+        "choices": [
+          10,
+          6,
+          8
+        ],
+        "answer": 1
+      }
+    ],
+    "try": {
+      "kind": "repeat",
+      "note_ko": "그림 속 동물을 하나씩 가리키며 How many 를 따라 말해요"
+    },
+    "home_mission_ko": "집에서 같은 물건 두 무리를 모아 모두 몇 개인지 세어 봐요",
+    "talk_card": {
+      "question_ko": "물고기는 모두 몇 마리였어?",
+      "answer_en": "I see five fish."
+    },
+    "level": 1,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 1,
+      "learnKo": "물고기가 몇 마리인지 하나씩 세어 봐요.",
+      "loop": {
+        "kind": "find_count",
+        "question_en": "How many fish?",
+        "options": [
+          4,
+          5,
+          6
+        ],
+        "evidence_page": 4,
+        "check": {
+          "method": "tap_count",
+          "answer": 5
+        },
+        "estimate_scored": false,
+        "signals": [
+          "title_how_many",
+          "repeated_fish_scenes",
+          "word:many"
+        ],
+        "reason": "제목·본문이 「How many」 세기다. 4쪽은 주황 2·분홍 3, 다섯 마리가 겹치지 않아 눌러 세기에 맞다. 1판의 더하기(2+3)는 섬 1 밖이라 세기로 줄였다."
+      },
+      "page_notes": {
+        "page": 4,
+        "count": 5,
+        "items": [
+          {
+            "label": "fish1",
+            "x": 26,
+            "y": 28,
+            "group": "orange"
+          },
+          {
+            "label": "fish2",
+            "x": 28,
+            "y": 55,
+            "group": "orange"
+          },
+          {
+            "label": "fish3",
+            "x": 62,
+            "y": 25,
+            "group": "pink"
+          },
+          {
+            "label": "fish4",
+            "x": 75,
+            "y": 48,
+            "group": "pink"
+          },
+          {
+            "label": "fish5",
+            "x": 57,
+            "y": 80,
+            "group": "pink"
+          }
+        ],
+        "confirmed_at": "2026-12-14T23:42:12.175Z",
+        "confirmed_by": "ai:claude-opus-5-5:notes",
+        "confirmed_kind": "ai_review"
+      },
+      "linkKind": "find",
+      "abilities": [
+        "count",
+        "observe"
+      ],
+      "hasFacts": false,
+      "isExplorationUnit": false,
+      "moments": {
+        "open": {
+          "parentKo": "물고기가 몇 마리일 것 같아? 4, 5, 6 중에 하나 골라 봐.",
+          "parentTipKo": "어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.",
+          "en": "How many fish?",
+          "pipKo": "물고기, 몇 마리일까? 나는 궁금해! 너는 몇 마리 같아?",
+          "laterLineKo": "{child}는 [어림]이라고 어림했고, 세어 보니 [확인]이었어요.",
+          "replies": [
+            "좋은 어림이야!",
+            "이제 세어 보자.",
+            "나도 궁금해."
+          ]
+        },
+        "point": {
+          "parentKo": "4쪽에서 물고기를 하나씩 눌러 세어 보자. 아까 어림이랑 같아?",
+          "parentTipKo": "어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.",
+          "en": "How many fish here?",
+          "pipKo": "하나씩 눌러 보자. 하나, 둘, 셋…",
+          "laterLineKo": "{child}는 [어림]이라고 어림했고, 세어 보니 [확인]이었어요.",
+          "replies": [
+            "끝까지 셌네!",
+            "세어 보니 알겠지?",
+            "천천히 잘 셌어."
+          ]
+        },
+        "link": {
+          "parentKo": "우리 집에서 같은 것이 여러 개 있는 걸 찾아서 하나씩 세어 보자. 컵이나 신발도 좋아.",
+          "parentTipKo": "어림이 틀려도 고쳐 주지 마세요. 세어 보면 스스로 압니다.",
+          "en": "How many? One, two, three!",
+          "pipKo": "집에서 여러 개 있는 걸 찾아 같이 세자!",
+          "answer": {
+            "kind": "did_it"
+          },
+          "laterLineKo": "{child}는 집에서 같은 것을 찾아 하나씩 세어 봤어요.",
+          "replies": [
+            "잘 세었어!",
+            "몇 개였는지 말해 줘.",
+            "같이 해서 좋았어."
+          ]
+        }
+      },
+      "reviews": [
+        {
+          "role": "english",
+          "actor": "ai:codex:english",
+          "at": "2026-12-14T23:42:12.175Z",
+          "decision": "approved",
+          "revision": 2,
+          "reviewer_kind": "ai_review",
+          "ai_model": "codex",
+          "similarityOk": true
+        },
+        {
+          "role": "fact",
+          "actor": "ai:codex:fact",
+          "at": "2026-12-14T23:42:12.175Z",
+          "decision": "approved",
+          "revision": 2,
+          "reviewer_kind": "ai_review",
+          "ai_model": "codex"
+        },
+        {
+          "role": "tone_safety",
+          "actor": "ai:claude-subagent:tone_safety",
+          "at": "2026-12-14T23:42:12.175Z",
+          "decision": "approved",
+          "revision": 2,
+          "reviewer_kind": "ai_review",
+          "ai_model": "claude-opus-5-5",
+          "similarityOk": true,
+          "safetyChecklist": true
+        }
+      ],
+      "contentRevision": 2,
+      "voice": {
+        "open": "guide/5a487be3-9e43-4535-9898-d63e8ad68a01-open",
+        "point": "guide/5a487be3-9e43-4535-9898-d63e8ad68a01-point",
+        "link": "guide/5a487be3-9e43-4535-9898-d63e8ad68a01-link",
+        "pipPoint": "guide/5a487be3-9e43-4535-9898-d63e8ad68a01-pip-point",
+        "pipLink": "guide/5a487be3-9e43-4535-9898-d63e8ad68a01-pip-link"
+      }
+    }
+  }
+}

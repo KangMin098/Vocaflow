@@ -1,0 +1,218 @@
+{
+  "_handoff": {
+    "contract": "PLAY_CONTRACT_HANDOFF 판 1",
+    "source": "play_book_bundles revision 2 (draft, dev DB 2026-12-15)",
+    "loopKind": "sort_pattern",
+    "voiceMissing": [],
+    "note": "editors/producer 계정 id 제거. voice 는 실재하는 wav 만."
+  },
+  "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+  "title": "Cube Cat, Cone Cat",
+  "pageCount": 15,
+  "revision": 2,
+  "status": "draft",
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 0,
+      "word": "cat"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "cat",
+      "window",
+      "tree",
+      "ice"
+    ],
+    "questions": [
+      {
+        "prompt_ko": "고양이가 네모난 창문 안에 있는 그림은?",
+        "choices": [
+          1,
+          6,
+          10
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "고양이가 아이스크림 콘을 먹는 그림은?",
+        "choices": [
+          11,
+          8
+        ],
+        "answer": 1
+      }
+    ],
+    "try": {
+      "kind": "hidden_picture",
+      "note_ko": "그림 속 고양이 옆에 숨은 모양을 손가락으로 따라 그려요"
+    },
+    "home_mission_ko": "집에서 동그라미와 네모 모양을 하나씩 찾아봐요",
+    "talk_card": {
+      "question_ko": "그림에서 고양이 어디 있었어?",
+      "answer_en": "I see a cat in the window."
+    },
+    "level": 2,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "뾰족한 꼭짓점이 있는 모양끼리 모아 같은 모양을 알아봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Which is the same?",
+        "options": [
+          "pyramid",
+          "cube",
+          "sphere"
+        ],
+        "evidence_page": 13,
+        "check": {
+          "method": "drag_group",
+          "answer": "point"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p13 입체 다섯 가지가 한 쪽에 모임",
+          "CONE·PYRAMID 둘 다 뾰족한 끝",
+          "지구(공 모양)도 같은 쪽"
+        ],
+        "reason": "책 끝 쪽(13)에 입체가 한데 있어 뾰족한 것끼리 끌어 모으기로 「같다」를 확인할 수 있다. 섬 2 모으기·잇기."
+      },
+      "page_notes": {
+        "page": 13,
+        "items": [
+          {
+            "label": "cone",
+            "x": 53,
+            "y": 15,
+            "group": "point"
+          },
+          {
+            "label": "pyramid",
+            "x": 81,
+            "y": 22,
+            "group": "point"
+          },
+          {
+            "label": "cylinder",
+            "x": 25,
+            "y": 20,
+            "group": "no_point"
+          },
+          {
+            "label": "cube",
+            "x": 11,
+            "y": 48,
+            "group": "no_point"
+          },
+          {
+            "label": "sphere",
+            "x": 89,
+            "y": 47,
+            "group": "no_point"
+          },
+          {
+            "label": "globe",
+            "x": 52,
+            "y": 68,
+            "group": "no_point"
+          }
+        ],
+        "confirmed_at": "2026-12-14T23:42:12.175Z",
+        "confirmed_by": "ai:claude-opus-5-5:notes",
+        "confirmed_kind": "ai_review"
+      },
+      "linkKind": "find",
+      "abilities": [
+        "observe",
+        "classify"
+      ],
+      "hasFacts": true,
+      "moments": {
+        "open": {
+          "parentKo": "아이스크림 콘 모양이랑 같은 편은 누굴까? 피라미드, 상자, 공 중에 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
+          "en": "Which is the same?",
+          "pipKo": "콘이랑 같은 편 찾기! 너는 뭐라고 생각해?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ]
+        },
+        "point": {
+          "parentKo": "13쪽 모양들 봐. 콘처럼 끝이 뾰족한 것만 콘 옆으로 끌어 모아 보자.",
+          "parentTipKo": "손가락으로 끝을 콕 눌러 보면 뾰족한지 알 수 있어요.",
+          "en": "Cone and pyramid have the same point.",
+          "pipKo": "뾰족한 친구끼리 모아 줘! 누가 콘이랑 같아?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "replies": [
+            "모아 보니 알겠지?",
+            "뾰족한 걸 잘 찾았네!",
+            "눈이 좋다!"
+          ]
+        },
+        "link": {
+          "parentKo": "집에서 고깔모자처럼 위가 콕 솟은 모양의 장난감을 찾아서 같은 것끼리 모아 보자.",
+          "parentTipKo": "고깔모자·장난감 블록처럼 손에 쥐어도 안전한 물건만 골라요.",
+          "en": "Where is the same shape?",
+          "pipKo": "집에서 뾰족한 친구를 찾으면 나한테 알려 줘!",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "replies": [
+            "우와, 그런 것도 있구나!",
+            "하나 더 찾아볼까?",
+            "모양 탐정이네!"
+          ],
+          "answer": {
+            "kind": "did_it"
+          }
+        }
+      },
+      "reviews": [
+        {
+          "role": "english",
+          "actor": "ai:codex:english",
+          "at": "2026-12-14T23:42:12.175Z",
+          "decision": "approved",
+          "revision": 2,
+          "reviewer_kind": "ai_review",
+          "ai_model": "codex",
+          "similarityOk": true
+        },
+        {
+          "role": "fact",
+          "actor": "ai:codex:fact",
+          "at": "2026-12-14T23:42:12.175Z",
+          "decision": "approved",
+          "revision": 2,
+          "reviewer_kind": "ai_review",
+          "ai_model": "codex"
+        },
+        {
+          "role": "tone_safety",
+          "actor": "ai:claude-subagent:tone_safety",
+          "at": "2026-12-14T23:42:12.175Z",
+          "decision": "approved",
+          "revision": 2,
+          "reviewer_kind": "ai_review",
+          "ai_model": "claude-opus-5-5",
+          "similarityOk": true,
+          "safetyChecklist": true
+        }
+      ],
+      "contentRevision": 2,
+      "voice": {
+        "open": "guide/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-open",
+        "point": "guide/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-point",
+        "link": "guide/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-link",
+        "pipOpen": "guide/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-pip-open",
+        "pipPoint": "guide/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-pip-point",
+        "pipLink": "guide/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-pip-link"
+      }
+    }
+  }
+}

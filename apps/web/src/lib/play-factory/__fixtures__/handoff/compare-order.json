@@ -1,0 +1,169 @@
+{
+  "_handoff": {
+    "contract": "PLAY_CONTRACT_HANDOFF 판 1",
+    "source": "play_book_bundles revision 2 (draft, dev DB 2026-12-15)",
+    "loopKind": "compare_order",
+    "voiceMissing": [],
+    "note": "editors/producer 계정 id 제거. voice 는 실재하는 wav 만."
+  },
+  "bookId": "0793464b-8211-455e-963f-045fc98ce301",
+  "title": "Sleepy Mr Sloth",
+  "pageCount": 12,
+  "revision": 2,
+  "status": "draft",
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 11,
+      "word": "tree"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "tree",
+      "giraffe",
+      "branch"
+    ],
+    "level": 3,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 3,
+      "learnKo": "기린과 나무를 나란히 대어 보고 어느 쪽이 더 큰지 견줘 봐요",
+      "loop": {
+        "kind": "compare_order",
+        "question_en": "Which is tall?",
+        "options": [
+          "tree",
+          "giraffe"
+        ],
+        "evidence_page": 11,
+        "check": {
+          "method": "side_by_side",
+          "answer": "tree"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p11 「the giraffe … in their tree」",
+          "기린 머리가 나무 줄기 중간 높이",
+          "나무 꼭대기에 늘보가 잠"
+        ],
+        "reason": "11쪽 한 그림에 기린과 나무가 같은 땅에 나란히 서 있어 키를 대어 보는 확인이 된다. 기린 머리는 나뭇잎 아래에 머문다 — 섬 3 견주기."
+      },
+      "page_notes": {
+        "page": 11,
+        "items": [
+          {
+            "label": "tree",
+            "x": 74,
+            "y": 45
+          },
+          {
+            "label": "giraffe",
+            "x": 66,
+            "y": 68
+          }
+        ],
+        "pairs": [
+          [
+            "tree",
+            "giraffe"
+          ]
+        ],
+        "confirmed_at": "2026-12-14T23:42:12.175Z",
+        "confirmed_by": "ai:claude-opus-5-5:notes",
+        "confirmed_kind": "ai_review"
+      },
+      "linkKind": "move",
+      "abilities": [
+        "observe",
+        "compare",
+        "measure"
+      ],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "기린이랑 나무 중에 누가 더 키가 클까? 먼저 골라 봐.",
+          "parentTipKo": "기린이 크다고 해도 괜찮아요. 짚기에서 나란히 대어 봐요.",
+          "pipKo": "기린이 클까, 나무가 클까? 너는 어떻게 생각해?",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 대어 보자.",
+            "잘 골랐어."
+          ],
+          "en": "Which is tall?",
+          "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "11쪽 그림 봐. 기린 머리 높이에 손가락을 대고 나무 꼭대기까지 올려 보자.",
+          "parentTipKo": "손가락 두 개로 기린 키와 나무 키를 나란히 재 보면 쉬워요.",
+          "en": "The tree is tall.",
+          "pipKo": "누가 더 높이 올라가는지 대어 봐!",
+          "replies": [
+            "대어 보니 알겠지?",
+            "높이를 잘 쟀네!",
+            "눈이 좋다!"
+          ],
+          "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "까치발로 서서 손을 쭉 뻗어 기린처럼 키를 늘려 보고, 문틀이랑 대어 보자.",
+          "parentTipKo": "넘어지지 않게 벽이나 어른 손을 잡고 해요.",
+          "en": "Where is a tall tree?",
+          "pipKo": "기린처럼 쭉 늘려 봤어? 알려 줘!",
+          "replies": [
+            "우와, 키가 쑥 컸다!",
+            "한 번 더 해 볼까?",
+            "기린 같아!"
+          ],
+          "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
+          "answer": {
+            "kind": "did_it"
+          }
+        }
+      },
+      "reviews": [
+        {
+          "role": "english",
+          "actor": "ai:codex:english",
+          "at": "2026-12-14T23:42:12.175Z",
+          "decision": "approved",
+          "revision": 1,
+          "reviewer_kind": "ai_review",
+          "ai_model": "codex",
+          "similarityOk": true
+        },
+        {
+          "role": "fact",
+          "actor": "ai:codex:fact",
+          "at": "2026-12-14T23:42:12.175Z",
+          "decision": "approved",
+          "revision": 1,
+          "reviewer_kind": "ai_review",
+          "ai_model": "codex"
+        },
+        {
+          "role": "tone_safety",
+          "actor": "ai:claude-subagent:tone_safety",
+          "at": "2026-12-14T23:42:12.175Z",
+          "decision": "approved",
+          "revision": 1,
+          "reviewer_kind": "ai_review",
+          "ai_model": "claude-opus-5-5",
+          "similarityOk": true,
+          "safetyChecklist": true
+        }
+      ],
+      "contentRevision": 1,
+      "voice": {
+        "open": "guide/0793464b-8211-455e-963f-045fc98ce301-open",
+        "point": "guide/0793464b-8211-455e-963f-045fc98ce301-point",
+        "link": "guide/0793464b-8211-455e-963f-045fc98ce301-link",
+        "pipOpen": "guide/0793464b-8211-455e-963f-045fc98ce301-pip-open",
+        "pipPoint": "guide/0793464b-8211-455e-963f-045fc98ce301-pip-point",
+        "pipLink": "guide/0793464b-8211-455e-963f-045fc98ce301-pip-link"
+      }
+    }
+  }
+}
