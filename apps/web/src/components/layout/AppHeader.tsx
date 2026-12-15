@@ -45,6 +45,7 @@ import type { AudienceBand } from '@/lib/learner/audience'
 import { DEEP_CLASS } from '@/lib/design/tone'
 
 import { pickCurrent } from './nav-match'
+import { ShortcutsHelp } from './ShortcutsHelp'
 import { shellBandForPath } from './sidebar-config'
 import {
   allEntryItems,
@@ -207,6 +208,7 @@ export function AppHeader({ band = null }: AppHeaderProps) {
               공개 화면과 같은 부품·같은 API(`/api/search`)를 쓴다. 세션 화면은 이 헤더가 통째로
               빠지므로(위 isFullScreenRoute) Ctrl/⌘+K 가 학습 중 단축키를 가로채지 않는다. */}
           <SearchButton />
+          <ShortcutsHelp />
         </div>
       </div>
 
