@@ -1,0 +1,21 @@
+// apps/web/src/components/kids/guide/GuideLinkCard.tsx
+'use client'
+// A5 잇기 카드(책 끝): 그림 하나, 핍의 한국어 한마디, 영어 한 문장. 같이 해 보기는 그림만(준비물은 보호자 화면).
+import { Home, Volume2, X } from 'lucide-react'
+import './guide-moments.css'
+import type { GuideLinkCardProps } from './guide-types'
+
+export function GuideLinkCard({ guide, lead, play, onClose }: GuideLinkCardProps) {
+  const link = guide.moments.link
+  const together = guide.linkKind === 'together'
+  const clip = lead === 'pip' ? link?.pipClip ?? link?.clip : link?.clip
+  return <section className="guide-link-card" aria-label="집에서 해 볼 일">
+    <div className="guide-link-picture" aria-hidden><Home size={72} /></div>
+    {!together && link?.pipKo && <p className="guide-link-pip break-keep">{link.pipKo}</p>}
+    {!together && link?.en && <p className="guide-link-en" lang="en">{link.en}</p>}
+    <div className="guide-link-actions">
+      {clip && <button type="button" className="kids-button guide-listen" onClick={() => play(clip)} aria-label="듣기"><Volume2 size={30} aria-hidden /></button>}
+      <button type="button" className="kids-button guide-close" onClick={onClose} aria-label="닫기"><X size={30} aria-hidden /></button>
+    </div>
+  </section>
+}

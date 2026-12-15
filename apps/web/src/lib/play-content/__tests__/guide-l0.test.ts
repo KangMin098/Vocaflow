@@ -1,0 +1,120 @@
+// apps/web/src/lib/play-content/__tests__/guide-l0.test.ts
+import { describe, expect, it, vi } from 'vitest'
+import { GUIDE_FLOW, guideSteps, nextGuideStep, resumeGuideStep, shouldSkipWho } from '../guide-flow'
+import { checkedValue, guideUsable, judgeGuideCheck, laterLine, toGuideView } from '../guide-view'
+import { memoryGuideMoments, emptyMoments, weekMoments, type GuideMomentsRow } from '../guide-moments'
+import type { PlayGuidePack } from '@/lib/play-factory/guide-pack'
+
+vi.mock('server-only', () => ({}))
+
+const countPack = (): PlayGuidePack => ({
+  version: 1, grade: 'B', island: 1, learnKo: '물고기를 세어 봐요.',
+  loop: { kind: 'find_count', question_en: 'How many fish?', options: [4, 5, 6], evidence_page: 4, check: { method: 'tap_count', answer: 5 }, estimate_scored: false },
+  page_notes: { page: 4, items: [1, 2, 3, 4, 5].map(i => ({ label: 'fish', x: i * 10, y: 50 })), confirmed_kind: 'ai_review' },
+  moments: { link: { parentKo: '', parentTipKo: '', en: 'How many shoes?', pipKo: '신발을 세어 볼까?' } },
+})
+const sortPack = (): PlayGuidePack => ({
+  version: 1, grade: 'B', island: 2, learnKo: '모아 봐요.',
+  loop: { kind: 'sort_pattern', question_en: 'Which are round?', options: ['ball', 'box'], evidence_page: 3, check: { method: 'drag_group', answer: 'round' }, estimate_scored: false },
+  page_notes: { page: 3, items: [{ label: 'ball', x: 1, y: 1, group: 'round' }, { label: 'box', x: 2, y: 2, group: 'square' }, { label: 'sun', x: 3, y: 3, group: 'round' }] },
+})
+
+describe('guide flow (L0)', () => {
+  it('keeps the start values in one place', () => {
+    expect(GUIDE_FLOW).toMatchObject({ echoPauseRatio: 1.3, slowRate: 0.8, sameWhoDaysToSkip: 3, deviceBookLimit: 20, dictationReplays: 1 })
+  })
+  it('unguided books only read and end', () => {
+    expect(guideSteps({ guided: false, hasMeet: false, skipWho: false, shortOnTime: false })).toEqual(['read', 'end', 'closed'])
+  })
+  it('guided order, meet only with words, open+check dropped together when short on time', () => {
+    expect(guideSteps({ guided: true, hasMeet: false, skipWho: false, shortOnTime: false })).toEqual(['who', 'open', 'read', 'check', 'end', 'link', 'closed'])
+    expect(guideSteps({ guided: true, hasMeet: false, skipWho: true, shortOnTime: true })).toEqual(['read', 'end', 'link', 'closed'])
+    expect(nextGuideStep(['who', 'open', 'read'], 'open')).toBe('read')
+  })
+  it('resumes a closed book at check after reading', () => {
+    const steps = guideSteps({ guided: true, hasMeet: false, skipWho: false, shortOnTime: false })
+    expect(resumeGuideStep(steps, { openAnswered: true, readFinished: true, checkDone: false, ended: false })).toBe('check')
+    expect(resumeGuideStep(steps, { openAnswered: true, readFinished: false, checkDone: false, ended: false })).toBe('read')
+    expect(resumeGuideStep(steps, null)).toBe('who')
+  })
+  it('stops asking who after three same days or a pip default', () => {
+    expect(shouldSkipWho(null, ['pip', 'pip', 'pip'])).toEqual({ skip: true, lead: 'pip' })
+    expect(shouldSkipWho(null, ['pip', 'adult', 'pip'])).toEqual({ skip: false, lead: null })
+    expect(shouldSkipWho('pip', [])).toEqual({ skip: true, lead: 'pip' })
+  })
+})
+
+describe('guide view (L0)', () => {
+  it('ships no answer, group or order to the child screen', () => {
+    const view = toGuideView('b', 2, sortPack(), 10)!
+    const text = JSON.stringify(view)
+    expect(text).not.toContain('"answer"')
+    expect(text).not.toContain('"group"')
+    expect(view.items.every(item => !('group' in item))).toBe(true)
+    expect(view.openPage).not.toBe(3)
+  })
+  it('only draws island 1-3 loops the app supports', () => {
+    expect(guideUsable({ ...countPack(), island: 4 })).toBe(false)
+    expect(guideUsable({ ...countPack(), loop: { ...countPack().loop!, kind: 'why' } })).toBe(false)
+  })
+  it('judges counts and groups on the server values only', () => {
+    expect(judgeGuideCheck(countPack(), ['5'])).toBe(true)
+    expect(judgeGuideCheck(countPack(), ['4'])).toBe(false)
+    expect(judgeGuideCheck(sortPack(), ['i2', 'i0'])).toBe(true)
+    expect(judgeGuideCheck(sortPack(), ['i0'])).toBe(false)
+    expect(checkedValue(countPack())).toBe('5')
+  })
+  it('writes the later line from the template and the real answers', () => {
+    expect(laterLine(countPack(), '하나', '4', '5')).toBe('하나는 4이라고 어림했고, 세어 보니 5이었어요.')
+  })
+})
+
+describe('guide moments (L0)', () => {
+  it('stores, resumes and marks the link once', async () => {
+    const port = memoryGuideMoments()
+    const row: GuideMomentsRow = { childId: 'c', bookId: 'b', readAt: '2026-12-15T01:00:00.000Z', moments: { ...emptyMoments(2), estimate: '4' } }
+    await port.save(row)
+    expect((await port.latest('c', 'b'))?.moments.estimate).toBe('4')
+    expect(await port.markLinkDone('c', 'b', row.readAt, '2026-12-15T02:00:00.000Z')).toBe(true)
+    expect(await port.markLinkDone('c', 'b', row.readAt, '2026-12-15T03:00:00.000Z')).toBe(false)
+  })
+  it('puts moments where the estimate differed first', () => {
+    const r = (readAt: string, matched: boolean): GuideMomentsRow => ({ childId: 'c', bookId: readAt, readAt, moments: { ...emptyMoments(1), matched, laterLine: 'x' } })
+    expect(weekMoments([r('2026-12-15', true), r('2026-12-14', false), r('2026-12-13', true), r('2026-12-12', true)]).map(row => row.readAt)).toEqual(['2026-12-14', '2026-12-15', '2026-12-13'])
+  })
+})
+
+describe('dev publish branch', () => {
+  it('is closed in production even for a listed child', async () => {
+    const { devGuideBranchOpen, isDevReviewedDraft } = await import('@/app/kids/_data/guide-server')
+    expect(devGuideBranchOpen('c1', { NODE_ENV: 'production', PLAY_DEV_GUIDE_CHILD_IDS: 'c1' })).toBe(false)
+    expect(devGuideBranchOpen('c1', { NODE_ENV: 'development', VERCEL_ENV: 'production', PLAY_DEV_GUIDE_CHILD_IDS: 'c1' })).toBe(false)
+    expect(devGuideBranchOpen('c2', { NODE_ENV: 'development', PLAY_DEV_GUIDE_CHILD_IDS: 'c1' })).toBe(false)
+    expect(devGuideBranchOpen('c1', { NODE_ENV: 'development', PLAY_DEV_GUIDE_CHILD_IDS: 'c1' })).toBe(true)
+    const reviewed = { ...countPack(), reviews: (['english', 'fact', 'tone_safety'] as const).map(role => ({ role, actor: 'a', at: '', decision: 'approved' as const, revision: 2, reviewer_kind: 'ai_review' as const })) }
+    expect(isDevReviewedDraft(reviewed, 2)).toBe(true)
+    expect(isDevReviewedDraft({ ...reviewed, reviews: reviewed.reviews.slice(0, 2) }, 2)).toBe(false)
+  })
+})
+
+describe('plate 1 reading rule', () => {
+  it('reads release=dev or an AI-reviewed draft only for the test child in development', async () => {
+    const { guideReadable } = await import('@/app/kids/_data/guide-server')
+    const reviewed = { ...countPack(), reviews: (['english', 'fact', 'tone_safety'] as const).map(role => ({ role, actor: 'a', at: '', decision: 'approved' as const, revision: 2, reviewer_kind: 'ai_review' as const })) }
+    const dev = { NODE_ENV: 'development', PLAY_DEV_GUIDE_CHILD_IDS: 'kid' }
+    expect(guideReadable({ status: 'draft', revision: 2, elements: { guide: reviewed } }, 'kid', dev)).toEqual({ ok: true, devOnly: true })
+    expect(guideReadable({ status: 'draft', revision: 2, elements: { guide: reviewed } }, 'other', dev).ok).toBe(false)
+    expect(guideReadable({ status: 'approved', revision: 1, elements: { release: 'dev', guide: reviewed } }, 'kid', { NODE_ENV: 'production', PLAY_DEV_GUIDE_CHILD_IDS: 'kid' }).ok).toBe(false)
+    expect(guideReadable({ status: 'approved', revision: 1, elements: { guide: reviewed } }, 'anyone', { NODE_ENV: 'production' })).toEqual({ ok: true, devOnly: false })
+    expect(guideReadable({ status: 'draft', revision: 2, elements: { guide: reviewed } }, 'kid', { NODE_ENV: 'production', PLAY_DEV_GUIDE_CHILD_IDS: 'kid' }).ok).toBe(false)
+  })
+  it('judges each encoded response with loop-check', () => {
+    const find = { ...countPack(), loop: { ...countPack().loop!, check: { method: 'tap_find' as const, answer: 'fish' } } }
+    expect(judgeGuideCheck(find, ['i2'])).toBe(true)
+    expect(judgeGuideCheck(find, ['x'])).toBe(false)
+    const order: PlayGuidePack = { ...countPack(), loop: { ...countPack().loop!, kind: 'compare_order', check: { method: 'order_scenes', answer: ['b', 'a'] } }, page_notes: { page: 4, items: [{ label: 'a', x: 1, y: 1 }, { label: 'b', x: 2, y: 2 }] } }
+    expect(judgeGuideCheck(order, ['i1', 'i0'])).toBe(true)
+    expect(judgeGuideCheck(order, ['i0', 'i1'])).toBe(false)
+    expect(judgeGuideCheck(sortPack(), ['i0', 'i0'])).toBe(false)
+  })
+})

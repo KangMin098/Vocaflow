@@ -29,7 +29,7 @@ export function useKidsAudio() {
     window.addEventListener('pagehide', stop)
     return () => { mounted.current = false; document.removeEventListener('visibilitychange', visibility); window.removeEventListener('pagehide', stop); stop() }
   }, [stop])
-  const play = useCallback(async (src: string) => {
+  const play = useCallback(async (src: string, options?: { rate?: number }) => {
     if (!mounted.current) return
     stop()
     if (document.visibilityState === 'hidden') return
@@ -40,7 +40,8 @@ export function useKidsAudio() {
     catch { failedSrc.current = src; setFailed(true); return }
     current.current = audio
     setActiveSrc(src)
-    try { audio.playbackRate = listenRate(src, lastPlayed.current, isListenSlow()) } catch { /* 속도를 못 바꾸는 기기는 보통 속도 */ }
+    // 이끎 책의 「느리게」는 정해진 속도(GUIDE_FLOW.slowRate)를 그대로 — 음높이는 브라우저 기본(preservesPitch)을 따른다.
+    try { audio.playbackRate = options?.rate && options.rate > 0 && options.rate <= 2 ? options.rate : listenRate(src, lastPlayed.current, isListenSlow()) } catch { /* 속도를 못 바꾸는 기기는 보통 속도 */ }
     lastPlayed.current = src
     audio.onended = () => { if (current.current === audio) stop() }
     const fail = () => { if (current.current === audio) { stop(); failedSrc.current = src; setFailed(true) } }

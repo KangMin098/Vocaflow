@@ -1,0 +1,19 @@
+/* apps/web/src/components/kids/guide/guide-flow.css */
+/* 이끎 흐름 틀(전체 화면 대화 상자)과 홈의 이끎 책 입구·우편 — 패드 820×1180 / 1180×820 우선 */
+.play-guide-flow{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;overflow-y:auto;padding:76px 16px 0;background:linear-gradient(180deg,#e9f6ff 0%,#fdf7e6 100%);overscroll-behavior:contain}
+.play-guide-flow>*:not(.play-guide-close):not(.guide-band){flex:0 0 auto}
+.play-guide-flow>.guide-band{margin-top:auto}
+.play-guide-close{position:fixed;top:12px;right:12px;z-index:61;display:grid;place-items:center;width:64px;height:64px;border:0;border-radius:50%;background:#fff;color:#183e60;box-shadow:0 4px 0 #0b213326;cursor:pointer}
+.play-guide-close:focus-visible,.play-guide-home-book:focus-visible{outline:4px solid #2a8fc9;outline-offset:3px}
+.play-guide-flow[data-dev-only]::before{content:'개발 발행';position:fixed;top:18px;left:16px;padding:6px 12px;border-radius:999px;background:#fff3c4;color:#7a5200;font:700 14px/1 Hahmlet,serif}
+.play-guide-end{display:grid;justify-items:center;gap:20px;margin:12svh auto 0;font:800 clamp(40px,6vw,64px)/1.1 Lora,Georgia,serif;color:#183e60}
+.play-guide-end p{margin:0}
+.play-guide-end .kids-button{min-width:160px;min-height:72px;font-size:24px}
+
+.play-guide-home{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:16px;padding:16px;max-width:1180px;margin:0 auto}
+.play-guide-home-book{display:flex;align-items:center;gap:16px;min-height:96px;padding:10px 22px 10px 10px;border:0;border-radius:24px;background:#fff;color:#183e60;box-shadow:0 6px 0 #0b213326;font:800 22px/1.2 Hahmlet,serif;cursor:pointer}
+.play-guide-home-book img{width:120px;height:84px;object-fit:cover;border-radius:16px}
+.play-guide-home-book span{display:inline-flex;align-items:center;gap:8px}
+.play-guide-home-book b{font-family:Lora,Georgia,serif}
+.play-guide-mail{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+@media (prefers-reduced-motion:reduce){.play-guide-flow{scroll-behavior:auto}}

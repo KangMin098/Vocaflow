@@ -1,0 +1,28 @@
+/* apps/web/src/components/kids/guide/guide.css */
+/* 이끎 화면(누구랑 할까·어른 띠·열기) — 패드 우선 · 누름 대상 64px 이상 · 보이는 초점 · break-keep */
+.guide-who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:min(100%,720px);margin:0 auto;padding:16px}
+.guide-who-button{display:grid;justify-items:center;gap:10px;min-height:200px;padding:18px;border:0;border-radius:28px;background:#fff;color:var(--kids-ink,#183e60);box-shadow:0 6px 0 #0b213326;font:800 clamp(22px,2.6vw,28px)/1.2 Hahmlet,serif;cursor:pointer;word-break:keep-all}
+.guide-who-button img,.guide-who-button svg{width:min(140px,30vw);height:min(140px,30vw);object-fit:contain}
+.guide-who-button:active{transform:translateY(3px);box-shadow:0 3px 0 #0b213326}
+.guide-who-button:focus-visible,.guide-option:focus-visible,.guide-band button:focus-visible,.guide-next:focus-visible{outline:4px solid #2a8fc9;outline-offset:3px}
+
+.guide-open{display:grid;gap:16px;width:min(100%,720px);margin:0 auto;padding:16px}
+.guide-open-picture{width:100%;max-height:min(42svh,480px);object-fit:contain;border-radius:22px;background:#fff;box-shadow:0 6px 0 #0b213326}
+.guide-question{margin:0;padding:12px 16px;border-radius:18px;background:#fff;color:var(--kids-ink,#183e60);font:700 clamp(24px,3vw,32px)/1.4 Lora,Georgia,serif;text-align:center;overflow-wrap:break-word}
+.guide-question-row{display:flex;align-items:center;justify-content:center;gap:12px}
+.guide-options{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.guide-option{display:inline-grid;place-items:center;min-width:96px;min-height:96px;padding:10px 20px;border:0;border-radius:24px;background:#fff;color:var(--kids-ink,#183e60);box-shadow:0 6px 0 #0b213326;font:800 clamp(30px,4vw,44px)/1 Lora,Georgia,serif;cursor:pointer}
+.guide-option[aria-pressed="true"]{background:var(--kids-yellow,#ffd45f);box-shadow:inset 0 0 0 4px #c9951c}
+.guide-option:disabled{cursor:default}
+.guide-after{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;padding:12px 18px;border-radius:18px;background:#fff8e1;color:var(--kids-ink,#183e60);font:700 clamp(20px,2.4vw,26px)/1.4 Hahmlet,serif;text-align:center;word-break:keep-all}
+.guide-next{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:64px;min-height:64px;padding:8px 22px;border:0;border-radius:999px;background:#2a8fc9;color:#fff;font:800 22px/1 Hahmlet,serif;cursor:pointer}
+
+.guide-band{position:sticky;bottom:0;display:grid;gap:8px;margin-top:12px;padding:14px 16px;border-radius:22px 22px 0 0;background:#183e60;color:#fff;font:600 18px/1.5 Hahmlet,serif;word-break:keep-all}
+.guide-band-script{margin:0;font-size:20px;font-weight:700}
+.guide-band-tip{margin:0;opacity:.85;font-size:16px}
+.guide-band-en{display:flex;align-items:center;gap:12px;margin:0;font:700 20px/1.4 Lora,Georgia,serif}
+.guide-band button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:64px;min-height:64px;padding:6px 16px;border:0;border-radius:16px;background:#fff;color:#183e60;font:800 18px/1 Hahmlet,serif;cursor:pointer}
+.guide-band button:disabled{opacity:.5;cursor:default}
+.guide-band-pip{position:absolute;top:-80px;right:12px;border-radius:999px !important;box-shadow:0 4px 0 #0b213326}
+.guide-band-pip img{width:44px;height:44px}
+@media (prefers-reduced-motion: reduce){.guide-who-button:active{transform:none}}

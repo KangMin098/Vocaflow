@@ -1,0 +1,61 @@
+// apps/web/src/components/kids/guide/__tests__/guide-reader.test.tsx
+// @vitest-environment happy-dom
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { GuideBookReader } from '../GuideBookReader'
+import type { GuideBook } from '../guide-types'
+
+vi.mock('../../useVoiceRecorder', () => ({ useVoiceRecorder: () => ({ status: 'idle', recording: null, start: vi.fn(), stopRecording: vi.fn(), cancel: vi.fn() }) }))
+vi.mock('../../activities/SpeakCheck', () => ({ SpeakCheck: () => null }))
+
+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+const book = (audio: string | null): GuideBook => ({
+  id: 'b', title: 'How Many?', revision: 2, level: 1, devOnly: true, guide: null, narrationMissing: audio === null,
+  pages: [
+    { image: '/p1.jpg', imageAlt: 'p1', text: 'One fish. Two fish.', audio: audio && `${audio}-1` },
+    { image: '/p2.jpg', imageAlt: 'p2', text: 'How many fish?', audio: audio && `${audio}-2` },
+  ],
+})
+let host: HTMLDivElement, root: Root
+beforeEach(() => { host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
+afterEach(() => { act(() => root.unmount()); host.remove() })
+const button = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
+
+describe('GuideBookReader', () => {
+  it('without narration: listen and echo are unavailable and device speech is never used', async () => {
+    const speak = vi.fn()
+    ;(globalThis as { speechSynthesis?: unknown }).speechSynthesis = { speak, cancel: vi.fn() }
+    const play = vi.fn()
+    await act(async () => root.render(<GuideBookReader book={book(null)} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    expect(button('듣기').disabled).toBe(true)
+    expect(button('따라 읽기').disabled).toBe(true)
+    expect(host.querySelector('[role=radio][aria-checked=true]')?.textContent).toContain('같이 읽기')
+    await act(async () => button('One').click())
+    expect(play).not.toHaveBeenCalled()
+    expect(speak).not.toHaveBeenCalled()
+    expect(host.querySelector('.guide-reader')?.getAttribute('data-single-voice')).toBe('true')
+  })
+
+  it('island 1 starts in listen mode and slow passes rate 0.8', async () => {
+    const play = vi.fn()
+    await act(async () => root.render(<GuideBookReader book={book('/a')} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    expect(host.querySelector('[role=radio][aria-checked=true]')?.textContent).toContain('듣기')
+    expect(play).toHaveBeenCalledWith('/a-1', undefined)
+    await act(async () => button('느리게').click())
+    await act(async () => button('이 쪽 다시 듣기').click())
+    expect(play).toHaveBeenLastCalledWith('/a-1', { rate: 0.8 })
+  })
+
+  it('alone mode marks a tapped word as help; finish fires after the last page', async () => {
+    const onFinish = vi.fn(), onHelp = vi.fn(), onPage = vi.fn()
+    await act(async () => root.render(<GuideBookReader book={book('/a')} island={5} play={vi.fn()} stop={vi.fn()} onFinish={onFinish} onHelp={onHelp} onPage={onPage} />))
+    expect(host.querySelector('[role=radio][aria-checked=true]')?.textContent).toContain('혼자 읽기')
+    await act(async () => button('Two').click())
+    expect(onHelp).toHaveBeenCalledWith(0, 'Two')
+    await act(async () => button('다음 쪽').click())
+    expect(onPage).toHaveBeenLastCalledWith(1)
+    await act(async () => button('다 읽었어요').click())
+    expect(onFinish).toHaveBeenCalledTimes(1)
+  })
+})

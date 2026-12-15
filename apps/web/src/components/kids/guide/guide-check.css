@@ -1,0 +1,29 @@
+/* apps/web/src/components/kids/guide/guide-check.css — A3 확인 활동. 누를 것은 64px 이상, 틀림 색(빨강)·가위표 없음. */
+.guide-check { display: grid; gap: 16px; justify-items: center; padding: 16px; }
+.guide-check-question { font-size: 28px; font-weight: 700; margin: 0; text-align: center; }
+.guide-check-picture { position: relative; width: fit-content; max-width: min(100%, 720px); border-radius: 24px; overflow: hidden; }
+/* 그림이 화면을 다 채우면 고르는 칸이 접힌 아래로 밀린다 — 가로 패드에서 높이를 묶고 표시는 그림 크기에 따라간다 */
+.guide-check-picture img { display: block; width: auto; max-width: 100%; height: auto; max-height: 56svh; user-select: none; }
+.guide-spot { position: absolute; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; border: 4px dashed rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .12); color: #2c4a22; font-size: 28px; font-weight: 800; touch-action: none; }
+.guide-spot[data-on] { border-style: solid; border-color: #ffc93c; background: rgba(255, 201, 60, .45); }
+.guide-spot[data-blink] { animation: guide-blink .4s ease-in-out 4; }
+.guide-spot:focus-visible, .guide-check button:focus-visible { outline: 4px solid #2e6bd8; outline-offset: 3px; }
+@keyframes guide-blink { 50% { background: rgba(255, 255, 255, .7); } }
+@media (prefers-reduced-motion: reduce) { .guide-spot[data-blink] { animation: none; background: rgba(255, 255, 255, .6); } }
+.guide-check-tally { font-size: 44px; margin: 0; min-height: 52px; }
+.guide-check-choices { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.guide-check-choice, .guide-check-help-btn, .guide-check-next { min-width: 80px; min-height: 80px; border-radius: 24px; font-size: 32px; font-weight: 800; background: #fff7e0; border: 3px solid #e7c76a; display: inline-flex; align-items: center; justify-content: center; }
+.guide-check-help { display: flex; gap: 12px; }
+.guide-check-help-btn { min-width: 64px; min-height: 64px; background: #eef6ff; border-color: #9cc3f0; }
+.guide-basket { min-width: 140px; min-height: 96px; border-radius: 28px; border: 4px solid #c9a15b; background: #fff3d6; font-size: 36px; display: inline-flex; gap: 10px; align-items: center; justify-content: center; }
+.guide-check-pages { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.guide-check-page { width: 280px; min-height: 64px; padding: 0; border-radius: 20px; border: 3px solid #e7c76a; overflow: hidden; background: #fff; }
+.guide-check-page img { display: block; width: 100%; height: auto; }
+.guide-check-side { display: flex; gap: 24px; align-items: flex-end; }
+.guide-check-side-item { display: grid; gap: 0; padding: 0; border: 3px solid #e7c76a; border-radius: 20px; background: #fff; overflow: hidden; }
+.guide-check-crop { display: block; width: 220px; height: 220px; background-size: 300%; }
+.guide-check-base { display: block; height: 8px; background: #8bb36b; }
+.guide-check-side-item[data-blink] { animation: guide-blink .4s ease-in-out 4; }
+.guide-check-slots { display: flex; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.guide-check-slots li { min-width: 96px; min-height: 72px; border: 3px dashed #c9a15b; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.guide-check-slots li[data-filled] { border-style: solid; background: #fff3d6; }

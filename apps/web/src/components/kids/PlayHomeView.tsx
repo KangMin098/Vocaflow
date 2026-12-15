@@ -1,17 +1,34 @@
 // apps/web/src/components/kids/PlayHomeView.tsx
 'use client'
+import { useMemo } from 'react'
 import { KidsHome } from './KidsApp'
 import { bindHome, type PlayHomeData } from '@/lib/play-port/home'
 import type { PlayCommands } from '@/lib/play-port/contract'
 import { PlayTodayBook } from './PlayTodayBook'
 import { checkTodayBookAnswer, recordTodayBookRead } from '@/app/kids/_data/today-book-actions'
+import { checkGuideFirstResponse, loadGuideBooksFor, loadGuideMail, markGuideLinkDone, resumeGuide, saveGuideMoments } from '@/app/kids/_data/guide-actions'
+import { GuideHomeShelf, type GuideHomeActions } from './guide/GuideHomeShelf'
+
+/** 이끎 흐름의 서버 액션 묶음(웹). 패드 앱은 같은 모양을 HTTP 로 채운다. */
+function guideActions(childId: string): GuideHomeActions {
+  return {
+    books: () => loadGuideBooksFor(childId),
+    mail: () => loadGuideMail(childId),
+    linkDone: (bookId, readAt) => markGuideLinkDone(childId, bookId, readAt),
+    check: (bookId, readAt, response, assisted) => checkGuideFirstResponse(childId, bookId, readAt, response, assisted),
+    save: (bookId, readAt, patch) => saveGuideMoments(childId, bookId, readAt, patch),
+    resume: bookId => resumeGuide(childId, bookId),
+  }
+}
 
 /** 홈 스냅샷 + 데이터 입구(웹: 서버 액션 · 패드 앱: HTTP) → 같은 Play 홈 화면. */
 export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCommands }) {
   const childId = data.selectedProfileId
   // 예산 15분이라 어제 미룬 오늘의 책 — 오늘 홈의 첫 순서(§5.2).
   const todayBook = data.mode === 'curriculum' && data.todayBook ? data.todayBook : null
-  const home = <KidsHome key={childId ?? 'none'} {...bindHome(data, port)} />
+  const actions = useMemo(() => childId ? guideActions(childId) : null, [childId])
+  const guide = data.mode === 'curriculum' && childId && actions ? <GuideHomeShelf key={`guide-${childId}`} childId={childId} actions={actions} /> : null
+  const home = <>{guide}<KidsHome key={childId ?? 'none'} {...bindHome(data, port)} /></>
   if (!todayBook) return home
   return <>
     <div className="kids-today-book-first" data-slot="next-day-first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>

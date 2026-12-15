@@ -1,0 +1,100 @@
+// apps/web/src/components/kids/guide/GuideBookFlow.tsx
+'use client'
+// 이끎이 붙은 책 한 권의 흐름(PLAY_GUIDE_LEARNER_DESIGN §3): 누구랑 → 열기 → 읽기 → 짚기 → 끝 → 잇기.
+// 갈래 화면(A1~A5·B1~B4)을 guide-flow 상태 기계로 잇는다. 기록·채점은 서버 액션(GuideFlowActions).
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { X } from 'lucide-react'
+import { guideSteps, nextGuideStep, resumeGuideStep, shouldSkipWho, type GuideLead, type GuideLeadDefault, type GuideStep } from '@/lib/play-content/guide-flow'
+import type { BookReadMode } from '@/lib/play-content/guide-moments'
+import { useKidsAudio } from '../useKidsAudio'
+import { AdultBand } from './AdultBand'
+import { GuideWho } from './GuideWho'
+import { GuideOpen } from './GuideOpen'
+import { GuideBookReader } from './GuideBookReader'
+import { GuideCheck } from './GuideCheck'
+import { GuideCompare } from './GuideCompare'
+import { GuideLinkCard } from './GuideLinkCard'
+import type { GuideBook, PlayClip } from './guide-types'
+import './guide.css'
+import './guide-flow.css'
+
+export interface GuideFlowActions {
+  check: (bookId: string, readAt: string, response: string[], assisted: boolean) => Promise<{ correct: boolean; checked: string }>
+  save: (bookId: string, readAt: string, patch: { lead?: GuideLead; handedToPip?: boolean; estimate?: string; sayOne?: 'heard' | 'tried' | 'skipped'; readMode?: BookReadMode; ended?: boolean }) => Promise<unknown>
+  resume?: (bookId: string) => Promise<{ readAt: string; openAnswered: boolean; checkDone: boolean } | null>
+}
+
+const WHO_KEY = (childId: string) => `everyen-play-guide-who:${childId}`
+export const LEAD_DEFAULT_KEY = (childId: string) => `everyen-play-guide-lead:${childId}`
+const seoulDay = (at: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(at)
+
+/** 최근 날부터 하루 하나의 이끈 이(기기 기록) */
+function readWhoHistory(childId: string): GuideLead[] {
+  try { const raw = JSON.parse(localStorage.getItem(WHO_KEY(childId)) ?? '[]') as { day: string; lead: GuideLead }[]; return raw.map(item => item.lead) } catch { return [] }
+}
+function rememberWho(childId: string, lead: GuideLead, now: Date) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(WHO_KEY(childId)) ?? '[]') as { day: string; lead: GuideLead }[]
+    const day = seoulDay(now)
+    localStorage.setItem(WHO_KEY(childId), JSON.stringify([{ day, lead }, ...raw.filter(item => item.day !== day)].slice(0, 7)))
+  } catch { /* 못 남기면 다음에 다시 묻는다 */ }
+}
+function readLeadDefault(childId: string): GuideLeadDefault | null {
+  try { const v = localStorage.getItem(LEAD_DEFAULT_KEY(childId)); return v === 'adult_english' || v === 'adult_korean' || v === 'pip' ? v : null } catch { return null }
+}
+
+export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onClose, now = () => new Date() }: { book: GuideBook; childId: string; actions: GuideFlowActions; shortOnTime?: boolean; onClose: () => void; now?: () => Date }) {
+  const guide = book.guide!
+  const { play: rawPlay, stop, playing, activeSrc, position } = useKidsAudio()
+  const play: PlayClip = (src, options) => { if (src) void rawPlay(src, options) }
+  const leadDefault = useMemo(() => readLeadDefault(childId), [childId])
+  const who = useMemo(() => shouldSkipWho(leadDefault, readWhoHistory(childId)), [childId, leadDefault])
+  const steps = useMemo(() => guideSteps({ guided: true, hasMeet: false, skipWho: who.skip, shortOnTime }), [who.skip, shortOnTime])
+  const [step, setStep] = useState<GuideStep>(steps[0])
+  const [lead, setLead] = useState<GuideLead>(who.lead ?? (leadDefault === 'adult_english' || leadDefault === 'adult_korean' ? 'adult' : 'pip'))
+  const [estimate, setEstimate] = useState<string | null>(null)
+  const [checked, setChecked] = useState('')
+  const [page, setPage] = useState(0)
+  const readAt = useRef(now().toISOString())
+  const checkedRef = useRef('')
+  const acted = useRef(false)
+  // 순간 기록은 읽고-고쳐-쓰기라 한 줄로 세운다(겹치면 앞선 기록이 지워진다)
+  const queue = useRef<Promise<unknown>>(Promise.resolve())
+  const inLine = <T,>(task: () => Promise<T>): Promise<T> => { const next = queue.current.catch(() => undefined).then(task); queue.current = next; return next }
+  const korean = leadDefault !== 'adult_english'
+
+  // 같은 책을 닫았다 다시 열면 열기 답은 남고 「이어서」가 짚기까지 데려간다.
+  useEffect(() => {
+    let live = true
+    void actions.resume?.(book.id).then(found => {
+      // 아이가 이미 한 걸음 움직였으면 늦게 온 이어 가기 답으로 되돌리지 않는다
+      if (!live || !found || acted.current) return
+      readAt.current = found.readAt
+      setStep(resumeGuideStep(steps, { openAnswered: found.openAnswered, readFinished: found.openAnswered, checkDone: found.checkDone, ended: false }))
+    }).catch(() => undefined)
+    return () => { live = false }
+  }, [actions, book.id, steps])
+  useEffect(() => { if (who.skip && who.lead) void inLine(() => actions.save(book.id, readAt.current, { lead: who.lead! })).catch(() => undefined) }, [actions, book.id, who]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const go = (from: GuideStep) => { acted.current = true; stop(); setStep(nextGuideStep(steps, from)) }
+  const save = (patch: Parameters<GuideFlowActions['save']>[2]) => { void inLine(() => actions.save(book.id, readAt.current, patch)).catch(() => undefined) }
+  const handToPip = () => { setLead('pip'); save({ handedToPip: true, lead: 'pip' }) }
+  const moment = step === 'open' ? guide.moments.open : step === 'check' ? guide.moments.point : step === 'link' ? guide.moments.link : null
+  const openPage = book.pages[guide.openPage] ?? book.pages[0]
+  const evidence = book.pages[guide.evidencePage] ?? book.pages[0]
+
+  if (step === 'closed') { queueMicrotask(onClose); return null }
+  return <div className="play-guide-flow" role="dialog" aria-modal="true" aria-label={book.title} data-step={step} data-lead={lead} data-dev-only={book.devOnly || undefined}>
+    <button type="button" className="play-guide-close" aria-label="닫기" onClick={() => { stop(); onClose() }}><X size={32} aria-hidden /></button>
+    {step === 'who' && <GuideWho onPick={picked => { setLead(picked); rememberWho(childId, picked, now()); save({ lead: picked }); go('who') }} />}
+    {step === 'open' && <GuideOpen guide={guide} image={openPage.image} imageAlt={openPage.imageAlt} lead={lead} play={play} onEstimate={value => { setEstimate(value); save({ estimate: value }); go('open') }} />}
+    {step === 'read' && <GuideBookReader book={book} island={guide.island} play={play} stop={stop} startPage={page} onPage={setPage} onMode={mode => save({ readMode: mode })} onFinish={() => go('read')}
+      playingAudio={playing ? activeSrc : null} position={position} />}
+    {step === 'check' && !checked && <GuideCheck guide={guide} image={evidence.image} imageAlt={evidence.imageAlt} pages={book.pages.map(p => ({ image: p.image, imageAlt: p.imageAlt }))} lead={lead} play={play}
+      onFirstResponse={async (response, assisted) => { const result = await inLine(() => actions.check(book.id, readAt.current, response, assisted)); checkedRef.current = result.checked; return result }} onDone={() => setChecked(checkedRef.current || ' ')} />}
+    {step === 'check' && checked && <GuideCompare estimate={estimate} checked={checked.trim()} kind={guide.kind} island={guide.island} play={play} onSay={result => save({ sayOne: result })} onDone={() => go('check')} />}
+    {step === 'end' && <div className="play-guide-end" role="status"><p lang="en">The End</p><button type="button" className="kids-button" onClick={() => { save({ ended: true }); go('end') }}>다음</button></div>}
+    {step === 'link' && <GuideLinkCard guide={guide} lead={lead} play={play} onClose={() => go('link')} />}
+    {lead === 'adult' && moment && <AdultBand moment={moment} play={play} onHandToPip={handToPip} korean={korean} />}
+  </div>
+}

@@ -1,0 +1,80 @@
+# Play 앱 세션 진행 기록 (CLAUDE_CODE_PLAY_APP_SESSION_INSTRUCTION)
+
+> 시작 2026-12-15. 출발값은 `apps/web/src/lib/play-content/guide-flow.ts` 한 곳(열기 30~45초 · 짚기 60~90초 · 따라 읽기 멈춤 1.3배 · 느리게 0.8 · 누구랑 사흘 같으면 안 묻기 · 기기 보관 20권 · 받아쓰기 다시 듣기 1번).
+
+## 물결 1 — 실사 (2026-12-15)
+
+| 갈래 | 확인한 것 |
+| --- | --- |
+| R1 오늘의 책 | `PlayTodayBook.tsx`(단계 `read·ask·done`), 승인 꾸러미만(`loadTodayBookShelf`), 정답은 `withoutAnswers`로 빼고 `checkTodayBookAnswer`로 서버 판정. 이어서 읽기는 오늘의 책에 없음(BookActivity 에만). 기록은 책 끝에 한 번 `play_book_reads` INSERT(갱신 권한 없음) |
+| R2 계약·꾸러미 | 계약 판 0. 개발 DB 꾸러미 12권 — 「The Race」 approved(이끎 없음), 11권 draft rev 2 · AI 검수 3종 · 쪽 주석 `ai_review` · **`voice` 전부 null(이끎 소리 0)** · **낭독·쪽 글(page_words) 0**(쪽 글은 삽화 alt 에 원작 본문). `loop-check.ts` 없음 · `narration.ts` 없음 |
+| R3 확인 활동 | 어드민 `CheckActivityPreview` 8종 — 판정이 각 컴포넌트 안(공용 함수 없음). 아이 화면 틀: 장면 순서(PickFrames), 듣고 찾기(ListenFindScene), 끌기+누르기 대체(ListenMoveScene). 세기 틀 없음. 영수증은 서버 재채점(`buildReceiptResponse`) |
+| R4 재생 | `useKidsAudio` URL 재생 · `playbackRate` 있음 · `preservesPitch` 미설정(브라우저 기본). 옛 따라 읽기 = 쪽당 한 문장 · 낱말 시작 시각만(문장 시각 없음). 녹음·이어 듣기 `useCompareVoices`, 인식기 `SpeakCheck`(점수 없음). 패드 웹뷰의 음높이 유지는 **기기 미확인** |
+| R5 받기·오프라인 | `lib/play-device`에 미리 받기·해시·보관 한도 없음. 오프라인은 웹 `/everyen/play` 전용(서비스 워커·암호 IndexedDB). **패드 앱 CSP `media-src 'self' data: blob:` — 스토리지 소리 주소 직접 재생 불가**(받아서 blob 으로 틀어야 함) |
+| R6 보호자 | `KidsGuardian`(오늘/지난주 · 미션 · 알림), 주간 리포트 네 칸(`PlayWeeklyReport`), 칭찬 = `play_praise`(sun·heart·hug 셋, 글 없음) → 아이 우편(`PlaySpaces` inbox). 목소리 칭찬은 기기 안(IndexedDB) |
+
+## 물결 2 — 뼈대 (2026-12-15)
+
+| 갈래 | 파일 | 상태 |
+| --- | --- | --- |
+| L0 | `lib/play-content/guide-flow.ts`(출발값·상태 기계·이어 가기·사흘 규칙) · `guide-view.ts`(꾸러미→화면 값, 정답 제외, 임시 판정·한 줄) · `guide-moments.ts`(순간 기록 타입·포트·메모리 구현·이번 주의 순간) · `app/kids/_data/guide-server.ts`(개발 발행 가지) · `guide-actions.ts`(채점·기록·우편·보호자 한 줄) · `guide-moments-store.ts` | 시험 12 |
+| A1·A2 | `components/kids/guide/GuideWho.tsx` · `AdultBand.tsx` · `GuideOpen.tsx` | 시험 5 |
+| A3 | `GuideCheck.tsx`(눌러 세기·찾기·끌어 모으기+누르기 대체·쪽 넘기기·대어 보기·차례 놓기) | 시험 8 |
+| A4·A5 | `GuideCompare.tsx`(나란히 보기·말 한마디) · `GuideLinkCard.tsx` · `PlayGuideMailCard.tsx` | 시험 4 |
+| B1~B4 | `GuideBookReader.tsx`(네 방식·문장 불빛·눌러 다시 듣기·느리게 0.8·따라 읽기 멈춤·녹음·이어 듣기) · `lib/play-content/sentences.ts` | 시험 8 |
+| 조립 | `GuideBookFlow.tsx`(누구랑→열기→읽기→짚기→끝→잇기) · `GuideHomeShelf.tsx`(홈 입구·우편 카드) · `PlayHomeView` 연결 · `useKidsAudio.play(src, {rate})` | — |
+
+### 개발 발행 가지
+- 서버 한 곳(`guide-server.ts`): `NODE_ENV`·`VERCEL_ENV` 가 production 이면 닫힘(시험 고정). 개발에서 `PLAY_DEV_GUIDE_CHILD_IDS` 에 있는 자녀만 「AI 검수 3종 승인 + 쪽 주석 확정」 draft 를 읽는다. 값은 `.env*` 가 아니라 개발 서버 기동 때 넘긴다.
+- 낭독이 없는 개발 발행 책은 「소리 없음」으로 듣기·따라 읽기를 막고 같이 읽기·혼자 읽기만 연다. 기기 내장 음성으로 읽지 않는다. 운영에서는 낭독 없는 책이 섬 1~2 아이에게 나오지 않는다.
+
+## 물결 3 — 걷기 (2026-12-15, 개발 서버 3001 · 테스트 자녀 · 순간 기록은 메모리)
+
+화면: `output/claude-team/play-guide-walk-20261215/`(가로 `land-*`, 세로 `port-*`, 추가 책 `more-1~5/`, `count/`).
+
+| 걷기 | 짚기 방식 | 결과 | 단계별 시간(ms) 누구·열기·읽기·짚기·끝·잇기 | 우편 |
+| --- | --- | --- | --- | --- |
+| 핍·가로 Sleepy Mr Sloth | 나란히 보기 | 끝까지 · 우편 카드 도착 | 1479 · 2064 · 10241 · 4903 · 1508 · 1982 | 0→1 |
+| 핍·가로 Cube Cat, Cone Cat | 끌어 모으기 | 끝까지 | 1516 · 2118 · 13085 · 5658 · 1674 · 1957 | →2 |
+| 핍·가로·비행기 모드 | — | 화면은 끝까지, 기록은 안 남음(오프라인 줄 세우기 없음 → B5) | 1492 · 1990 · 12038 · 5204 · 1487 · 1972 | 2 유지 |
+| 어른·세로 (코코넛 책) | 끌어 모으기(바구니) | 끝까지 · 어른 띠 표시 | 1532 · 2008 · 11385 · 5091 · 1430 · 1954 | →3 |
+| 어른→핍 넘기기·가로 (오리 책) | 끌어 모으기 | 짚기에서 넘기기 → 띠 사라짐 | 1544 · 2070 · 9647 · 6618 · 1473 · 1974 | →4 |
+| 핍·가로 more-1·4 | 눌러 세기 | 끝까지 | 1608 · 2093 · 13463 · 5857 · 1493 · 1972 | →5·7 |
+
+- 더해진 시간(이끎 순간 = 누구+열기+짚기+끝+잇기, 자동 걷기 기준): 약 12~14초. 사람 걸음은 열기 30~45초·짚기 60~90초 목표값으로 따로 잰다(학습자 실측 없음 — LIVE_UNVERIFIED).
+- 미리 받은 크기: 0(B5 미구현).
+- 걷기에서 고친 것: ① 늦게 온 「이어 가기」 답이 아이가 고른 뒤 흐름을 「누구랑」으로 되돌림 → 아이가 한 걸음 움직이면 무시 ② 순간 기록을 동시에 읽고-고쳐-써 짚기 기록이 지워져 우편 한 줄이 안 생김 → 기기 쪽에서 한 줄로 세움 ③ 나란히 보기·잇기·우편 카드 CSS 미적재 ④ 가로 패드에서 짚기 그림이 화면을 채워 고르는 칸이 접힌 아래로 밀림 → 그림 높이 56svh.
+- 남은 걷기 결함: 어른·세로 Cube Cat 한 번 시간 초과(재현 안 됨), 「How many cats?」 한 번 걷기 스크립트가 고른 뒤 다시 눌러 실패(그림 높이 수정 뒤 그 책 재걷기 못 함 — 홈은 다음 한 권만 보여 책을 고를 수 없음). 우편 목록이 7개로 잘려 8권째부터 읽은 책이 다시 「다음 책」으로 나온다.
+
+## 임시 어댑터 (계약 판이 오면 없앨 것)
+
+| 어댑터 | 자리 | 없앨 때 |
+| --- | --- | --- |
+| 개발 발행 판단 `isDevReviewedDraft`(release 표시 없는 AI 검수 draft) | `app/kids/_data/guide-server.ts guideReadable` | DB 에 `release:'dev'` 꾸러미가 생기면 |
+| 순간 기록 메모리 저장 | `app/kids/_data/guide-moments-store.ts` | 승인 ① 적용 |
+| 쪽 글 = 삽화 alt | `guide-server.ts bundleToGuideBook` | 판 2의 쪽 글·낭독 |
+| 두 벌 소리 = 한 벌(`data-single-voice`) | `GuideBookReader.tsx` | 판 2의 또렷한 낭독 |
+
+## 계약 판 1 반영 (작업 중 도착)
+
+- 판정: `guide-view.ts judgeGuideCheck` 가 `loop-check.ts`(judgeTapCount·judgeTapFind·judgeDragGroup·judgePick·judgeOrderScenes)를 그대로 부른다 — 앱 쪽 판정 로직 0. 앱이 하는 일은 응답 인코딩(["7"]·["i3"]) 풀기만.
+- 넘겨 찾기: 판 1대로 쪽 번호가 아니라 쪽 주석 이름(pageTurnLabels 차례)을 고른다.
+- 개발 발행: `release:'dev'` + 개발 환경(`isReadableRelease`) 위에 테스트 자녀 조건을 더한다.
+- 이끎 소리: `guide.voice` 가 비어 있으면 id 규칙 `guide/<bookId>-<순간>` 으로 색인을 찾는다(6권 전부, 5권 일부).
+
+## 계약 요청 (PLAY_CONTRACT_HANDOFF 「요청」 칸)
+
+1. 이끎 소리 빠진 클립(5권 11클립)과 `guide.voice` 칸 채우기.
+2. 이끎 책 낭독(`narration`)·쪽 글(`page_words`) 0권 — 섬 1~2 아이에게 실제로 열리려면 필요.
+3. 수 낱말 클립(one~ten) — 눌러 세기에서 누를 때마다 수 소리.
+- (철회) loop-check.ts·page_turn 정답 형태 — 판 1로 해결.
+
+## 승인 ① (DB) — 대기
+
+`supabase/migrations/20261215140000_play_guide_moments.sql`(sha256 `72e413419b79efe9905df6394c6f3a3ea907d1dc444c065b5fda05e2041fd2fb`). `play_book_reads` 에 열을 더하는 대신 작은 표 — `play_book_reads` 는 책 끝 한 번 INSERT 표(갱신 권한 없음)라, 도중 이어 가기·「해 봤어요」를 담으면 읽기 시작에 「읽은 책」 행이 생겨 오늘의 책 예산 계산이 바뀐다.
+
+## 남은 것
+
+- 물결 3: V1 실제 저장(승인 뒤) · V2 걷기(패드 가로·세로, 핍·어른·고리 셋·비행기 모드) · V3 시간 재기 · V4 회귀 · 독립 검토 7항목.
+- B5 받기(미리 받기·해시·20권·오프라인, 패드 CSP 때문에 blob 재생) · A6 보호자 화면 한 줄·돌려주기 연결 · A7 스스로 판정의 계단·나무 반영 · 보호자 기본값 설정 화면 · 단계 E·F.
+- 단계 D·G·H: 자리만(만들지 않음).

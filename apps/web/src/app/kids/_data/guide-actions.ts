@@ -1,0 +1,123 @@
+// apps/web/src/app/kids/_data/guide-actions.ts
+'use server'
+// 이끎 흐름의 서버 액션 — 확인 활동 채점(정답은 서버에만), 순간 기록, 잇기 「해 봤어요」, 보호자 한 줄.
+// 순간 기록은 승인 ① 전까지 guideMomentsStore()의 메모리 구현이다(서버를 다시 띄우면 사라진다 — 진행 기록에 명시).
+import { guardianClient, ownedChild, UUID } from './profiles'
+import { loadGuideBooks, loadGuidePack } from './guide-server'
+import { guideMomentsStore } from './guide-moments-store'
+import { checkedValue, judgeGuideCheck, laterLine, replyChoices } from '@/lib/play-content/guide-view'
+import { emptyMoments, weekMoments, type GuideMomentsRecord, type GuideMomentsRow } from '@/lib/play-content/guide-moments'
+import { responseTooLarge } from '@/lib/play-content/response-limits'
+import type { GuideBook } from './guide-server'
+
+const bad = () => new Error('잘못된 요청이에요.')
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/
+
+async function owned(childId: string) {
+  if (!UUID.test(childId)) throw bad()
+  const { db, guardianId } = await guardianClient()
+  await ownedChild(db, guardianId, childId)
+  return { db, guardianId }
+}
+
+export async function loadGuideBooksFor(childId: string): Promise<GuideBook[]> {
+  await owned(childId)
+  return loadGuideBooks(childId)
+}
+
+/** 확인의 첫 응답 채점 — 같은 읽기에서 두 번째부터는 처음 판정을 돌려준다(첫 응답만 센다). */
+export async function checkGuideFirstResponse(childId: string, bookId: string, readAt: string, response: string[], assisted: boolean): Promise<{ correct: boolean; checked: string }> {
+  if (typeof bookId !== 'string' || !ISO.test(readAt) || !Array.isArray(response) || response.length > 40 || responseTooLarge(response) || response.some(v => typeof v !== 'string' || v.length > 60)) throw bad()
+  await owned(childId)
+  const found = await loadGuidePack(bookId, childId)
+  if (!found) throw bad()
+  const store = guideMomentsStore()
+  const row = (await store.latest(childId, bookId))
+  const current: GuideMomentsRow = row && row.readAt === readAt ? row : { childId, bookId, readAt, moments: emptyMoments(found.revision) }
+  const checked = checkedValue(found.pack)
+  if (current.moments.check) return { correct: current.moments.check.correct, checked }
+  const correct = judgeGuideCheck(found.pack, response)
+  const firstAssisted = assisted === true
+  // 처음 보는 책의 확인이므로 처음 만나는 과제(unseen). 도움 없이 한 번에 하면 스스로 근거(PLAY_MOTTO_DESIGN §1.1).
+  const previous = (await store.list(childId)).some(r => r.bookId === bookId && r.readAt !== readAt && r.moments.check)
+  current.moments.check = { method: found.pack.loop!.check.method, firstResponse: response.slice(0, 40), correct, assisted: firstAssisted, independent: !firstAssisted, unseen: !previous }
+  current.moments.matched = current.moments.estimate === null ? null : current.moments.estimate.trim().toLowerCase() === checked.trim().toLowerCase()
+  await store.save(current)
+  return { correct, checked }
+}
+
+type MomentPatch = Partial<Pick<GuideMomentsRecord, 'lead' | 'handedToPip' | 'estimate' | 'sayOne' | 'readMode'>> & { ended?: boolean }
+
+/** 흐름의 순간을 더한다(어림·이끈 이·말 한마디·읽기 방식). 책 끝(ended)이면 부모에게 갈 한 줄을 만든다. */
+export async function saveGuideMoments(childId: string, bookId: string, readAt: string, patch: MomentPatch): Promise<{ laterLine: string | null }> {
+  if (typeof bookId !== 'string' || !ISO.test(readAt) || !patch || typeof patch !== 'object' || responseTooLarge(patch)) throw bad()
+  const { db, guardianId } = await owned(childId)
+  const found = await loadGuidePack(bookId, childId)
+  if (!found) throw bad()
+  const store = guideMomentsStore()
+  const latest = await store.latest(childId, bookId)
+  const row: GuideMomentsRow = latest && latest.readAt === readAt ? latest : { childId, bookId, readAt, moments: emptyMoments(found.revision) }
+  const m = row.moments
+  if (patch.lead === 'adult' || patch.lead === 'pip') m.lead = patch.lead
+  if (patch.handedToPip === true) m.handedToPip = true
+  if (typeof patch.estimate === 'string' && patch.estimate.length <= 40 && m.estimate === null) m.estimate = patch.estimate
+  if (patch.sayOne && ['heard', 'tried', 'skipped'].includes(patch.sayOne)) m.sayOne = patch.sayOne
+  if (patch.readMode && ['listen', 'together', 'echo', 'alone'].includes(patch.readMode)) m.readMode = patch.readMode
+  if (patch.ended && m.estimate !== null && m.check) {
+    const { data } = await db.from('kids_child_profiles').select('display_name').eq('id', childId).eq('guardian_id', guardianId).maybeSingle()
+    const name = (data as { display_name?: unknown } | null)?.display_name
+    m.laterLine = `오늘 《${found.title}》에서 ` + laterLine(found.pack, typeof name === 'string' && name ? name : '아이', m.estimate, checkedValue(found.pack))
+  }
+  await store.save(row)
+  return { laterLine: m.laterLine }
+}
+
+/** 이어 가기 — 같은 책의 마지막 읽기(끝나지 않았으면) */
+export async function resumeGuide(childId: string, bookId: string): Promise<{ readAt: string; openAnswered: boolean; checkDone: boolean; ended: boolean } | null> {
+  await owned(childId)
+  const row = await guideMomentsStore().latest(childId, bookId)
+  if (!row || row.moments.laterLine) return null
+  return { readAt: row.readAt, openAnswered: row.moments.estimate !== null, checkDone: !!row.moments.check, ended: false }
+}
+
+export interface GuideMail { bookId: string; readAt: string; title: string; en: string; pipKo: string; done: boolean }
+
+/** 홈 우편 자리의 잇기 카드(최근 7개) */
+export async function loadGuideMail(childId: string): Promise<GuideMail[]> {
+  await owned(childId)
+  const rows = (await guideMomentsStore().list(childId)).filter(row => row.moments.laterLine).slice(0, 7)
+  const books = new Map((await loadGuideBooks(childId)).map(book => [book.id, book]))
+  return rows.flatMap(row => {
+    const book = books.get(row.bookId)
+    const link = book?.guide?.moments.link
+    return book && link ? [{ bookId: row.bookId, readAt: row.readAt, title: book.title, en: link.en, pipKo: link.pipKo, done: !!row.moments.linkDoneAt }] : []
+  })
+}
+
+export async function markGuideLinkDone(childId: string, bookId: string, readAt: string): Promise<{ done: boolean }> {
+  if (typeof bookId !== 'string' || !ISO.test(readAt)) throw bad()
+  await owned(childId)
+  await guideMomentsStore().markLinkDone(childId, bookId, readAt, new Date().toISOString())
+  return { done: true }
+}
+
+export interface GuardianGuideLine { bookId: string; readAt: string; line: string; replies: string[]; materialsKo: string | null }
+
+/** 보호자 「오늘」 맨 위 한 줄과 이번 주의 순간(최대 셋, 달랐던 것 먼저) */
+export async function loadGuardianGuideLines(childId: string, now = new Date()): Promise<{ today: GuardianGuideLine[]; week: GuardianGuideLine[] }> {
+  await owned(childId)
+  const since = new Date(now.getTime() - 7 * 86400000).toISOString()
+  const rows = await guideMomentsStore().list(childId, since)
+  const packs = new Map<string, Awaited<ReturnType<typeof loadGuidePack>>>()
+  for (const id of new Set(rows.map(row => row.bookId))) packs.set(id, await loadGuidePack(id, childId))
+  const toLine = (row: GuideMomentsRow): GuardianGuideLine[] => {
+    const found = packs.get(row.bookId)
+    return found && row.moments.laterLine ? [{ bookId: row.bookId, readAt: row.readAt, line: row.moments.laterLine, replies: replyChoices(found.pack), materialsKo: found.pack.linkKind === 'together' ? found.pack.materialsKo ?? null : null }] : []
+  }
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' })
+  const today = day.format(now)
+  return {
+    today: rows.filter(row => day.format(new Date(row.readAt)) === today).flatMap(toLine),
+    week: weekMoments(rows).flatMap(toLine),
+  }
+}
