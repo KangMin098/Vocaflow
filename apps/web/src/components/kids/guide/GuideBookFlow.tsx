@@ -9,6 +9,7 @@ import type { BookReadMode } from '@/lib/play-content/guide-moments'
 import { useKidsAudio } from '../useKidsAudio'
 import { AdultBand } from './AdultBand'
 import { GuideWho } from './GuideWho'
+import { GuideStoryMeet } from './GuideStoryMeet'
 import { GuideOpen } from './GuideOpen'
 import { GuideBookReader } from './GuideBookReader'
 import { GuideCheck } from './GuideCheck'
@@ -54,7 +55,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
   const play: PlayClip = (src, options) => { if (src) void rawPlay(src, options) }
   const leadDefault = useMemo(() => readLeadDefault(childId), [childId])
   const who = useMemo(() => shouldSkipWho(leadDefault, readWhoHistory(childId)), [childId, leadDefault])
-  const steps = useMemo(() => guideSteps({ guided: true, hasMeet: false, skipWho: who.skip, shortOnTime }), [who.skip, shortOnTime])
+  const steps = useMemo(() => guideSteps({ guided: true, hasMeet: book.meet.length > 0, skipWho: who.skip, shortOnTime }), [who.skip, shortOnTime])
   const [step, setStep] = useState<GuideStep>(steps[0])
   const [lead, setLead] = useState<GuideLead>(who.lead ?? (leadDefault === 'adult_english' || leadDefault === 'adult_korean' ? 'adult' : 'pip'))
   const [estimate, setEstimate] = useState<string | null>(null)
@@ -97,6 +98,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
   return <div className="play-guide-flow" role="dialog" aria-modal="true" aria-label={book.title} data-step={step} data-lead={lead} data-dev-only={book.devOnly || undefined}>
     <button type="button" className="play-guide-close" aria-label="닫기" onClick={() => { stop(); onClose() }}><X size={32} aria-hidden /></button>
     {step === 'who' && <GuideWho onPick={picked => { setLead(picked); rememberWho(childId, picked, now()); save({ lead: picked }); go('who') }} />}
+    {step === 'meet' && <GuideStoryMeet words={book.meet} pages={book.pages} play={play} onDone={() => go('meet')} />}
     {step === 'open' && <GuideOpen guide={guide} image={openPage.image} imageAlt={openPage.imageAlt} lead={lead} play={play} onEstimate={value => { setEstimate(value); save({ estimate: value }); go('open') }} />}
     {step === 'read' && <GuideBookReader book={book} island={guide.island} play={play} stop={stop} startPage={page} onPage={setPage} onMode={mode => save({ readMode: mode })} onFinish={() => go('read')}
       playingAudio={playing ? activeSrc : null} position={position} />}

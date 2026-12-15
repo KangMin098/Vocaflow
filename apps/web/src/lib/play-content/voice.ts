@@ -6,7 +6,7 @@ import { sfxEnabled } from './sfx'
  * everyEn Play 원어 음성 voice-g1(Gemini TTS · scripts/kids/voice/cast.json).
  * 받아쓰기 검증을 통과한 클립만 색인에 있고, 없는 소리는 원래 녹음을 그대로 쓴다.
  */
-type VoiceIndex = { swap: Record<string, string>; cheers: Record<string, string[]>; guide?: Record<string, string> }
+type VoiceIndex = { swap: Record<string, string>; cheers: Record<string, string[]>; guide?: Record<string, string>; word?: Record<string, string> }
 const VOICE = index as unknown as VoiceIndex
 
 export function voiceSrc(src: string, voice: VoiceIndex = VOICE): string {
@@ -19,6 +19,11 @@ export function voiceSrc(src: string, voice: VoiceIndex = VOICE): string {
  */
 export function guideClipSrc(id: string | undefined, voice: VoiceIndex = VOICE): string | null {
   return (id && voice.guide?.[id]) || null
+}
+
+/** 낱말 클립(계약 판 3 §7: word/<w> · word/<w>@<bookId>). 색인 word 에 없으면 null — 글자만. */
+export function wordClipSrc(id: string | undefined, voice: VoiceIndex = VOICE): string | null {
+  return (id && voice.word?.[id]) || null
 }
 
 export type CheerMoment = 'finish' | 'best' | 'combo' | 'gift'

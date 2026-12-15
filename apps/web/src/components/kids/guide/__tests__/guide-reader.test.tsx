@@ -11,7 +11,7 @@ vi.mock('../../activities/SpeakCheck', () => ({ SpeakCheck: () => null }))
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 const book = (audio: string | null): GuideBook => ({
-  id: 'b', title: 'How Many?', revision: 2, level: 1, devOnly: true, guide: null, narrationMissing: audio === null,
+  id: 'b', title: 'How Many?', revision: 2, level: 1, devOnly: true, guide: null, narrationMissing: audio === null, meet: [],
   pages: [
     { image: '/p1.jpg', imageAlt: 'p1', text: 'One fish. Two fish.', audio: audio && `${audio}-1` },
     { image: '/p2.jpg', imageAlt: 'p2', text: 'How many fish?', audio: audio && `${audio}-2` },
