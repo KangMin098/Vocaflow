@@ -238,6 +238,28 @@ function LeadCard({
         {def.says}
       </p>
 
+      {/* 「왜 이것부터」를 수치로 보인다 — 통과 비율 막대(색만이 아니라 숫자와 함께). */}
+      {progress && (
+        <div className="mt-4 flex max-w-[320px] items-center gap-3" data-testid="practice-lead-meter">
+          <div
+            role="meter"
+            aria-label={`${def.name} 통과율`}
+            aria-valuemin={0}
+            aria-valuemax={progress.tried}
+            aria-valuenow={progress.passed}
+            className="h-2 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--t1)_10%,transparent)]"
+          >
+            <div
+              className="h-full rounded-full bg-[var(--ju)] motion-safe:transition-[width] motion-safe:duration-[var(--dur-slow)]"
+              style={{ width: `${Math.round((progress.passed / progress.tried) * 100)}%` }}
+            />
+          </div>
+          <span className="font-mono text-[12px] font-[700] tabular-nums text-[var(--t1)]">
+            {Math.round((progress.passed / progress.tried) * 100)}%
+          </span>
+        </div>
+      )}
+
       {primary && (
         <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
           <Link
