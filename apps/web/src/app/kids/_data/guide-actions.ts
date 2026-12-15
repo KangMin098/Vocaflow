@@ -78,7 +78,7 @@ export async function resumeGuide(childId: string, bookId: string): Promise<{ re
   return { readAt: row.readAt, openAnswered: row.moments.estimate !== null, checkDone: !!row.moments.check, ended: false }
 }
 
-export interface GuideMail { bookId: string; readAt: string; title: string; en: string; pipKo: string; done: boolean }
+export interface GuideMail { bookId: string; readAt: string; title: string; en: string; pipKo: string; done: boolean; reply: string | null }
 
 /** 홈 우편 자리의 잇기 카드(최근 7개) */
 export async function loadGuideMail(childId: string): Promise<GuideMail[]> {
@@ -88,7 +88,7 @@ export async function loadGuideMail(childId: string): Promise<GuideMail[]> {
   return rows.flatMap(row => {
     const book = books.get(row.bookId)
     const link = book?.guide?.moments.link
-    return book && link ? [{ bookId: row.bookId, readAt: row.readAt, title: book.title, en: link.en, pipKo: link.pipKo, done: !!row.moments.linkDoneAt }] : []
+    return book && link ? [{ bookId: row.bookId, readAt: row.readAt, title: book.title, en: link.en, pipKo: link.pipKo, done: !!row.moments.linkDoneAt, reply: row.moments.reply ?? null }] : []
   })
 }
 
@@ -99,7 +99,7 @@ export async function markGuideLinkDone(childId: string, bookId: string, readAt:
   return { done: true }
 }
 
-export interface GuardianGuideLine { bookId: string; readAt: string; line: string; replies: string[]; materialsKo: string | null }
+export interface GuardianGuideLine { bookId: string; readAt: string; line: string; replies: string[]; materialsKo: string | null; reply: string | null }
 
 /** 보호자 「오늘」 맨 위 한 줄과 이번 주의 순간(최대 셋, 달랐던 것 먼저) */
 export async function loadGuardianGuideLines(childId: string, now = new Date()): Promise<{ today: GuardianGuideLine[]; week: GuardianGuideLine[] }> {
@@ -110,7 +110,7 @@ export async function loadGuardianGuideLines(childId: string, now = new Date()):
   for (const id of new Set(rows.map(row => row.bookId))) packs.set(id, await loadGuidePack(id, childId))
   const toLine = (row: GuideMomentsRow): GuardianGuideLine[] => {
     const found = packs.get(row.bookId)
-    return found && row.moments.laterLine ? [{ bookId: row.bookId, readAt: row.readAt, line: row.moments.laterLine, replies: replyChoices(found.pack), materialsKo: found.pack.linkKind === 'together' ? found.pack.materialsKo ?? null : null }] : []
+    return found && row.moments.laterLine ? [{ bookId: row.bookId, readAt: row.readAt, line: row.moments.laterLine, replies: replyChoices(found.pack), reply: row.moments.reply ?? null, materialsKo: found.pack.linkKind === 'together' ? found.pack.materialsKo ?? null : null }] : []
   }
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' })
   const today = day.format(now)
@@ -118,4 +118,18 @@ export async function loadGuardianGuideLines(childId: string, now = new Date()):
     today: rows.filter(row => day.format(new Date(row.readAt)) === today).flatMap(toLine),
     week: weekMoments(rows).flatMap(toLine),
   }
+}
+
+/** 보호자 돌려주기 — 그 책의 고정 보기 번호만 받는다(자유 글 없음). 한 번 고르면 바꿀 수 있고, 아이 우편 카드에 붙는다. */
+export async function sendGuideReply(childId: string, bookId: string, readAt: string, choice: number): Promise<{ reply: string }> {
+  if (typeof bookId !== 'string' || !ISO.test(readAt) || !Number.isInteger(choice) || choice < 0 || choice > 2) throw bad()
+  const { store } = await owned(childId)
+  const found = await loadGuidePack(bookId, childId)
+  if (!found) throw bad()
+  const row = (await store.list(childId)).find(r => r.bookId === bookId && r.readAt === readAt)
+  if (!row || !row.moments.laterLine) throw bad()
+  const reply = replyChoices(found.pack)[choice]
+  row.moments.reply = reply
+  await store.save(row)
+  return { reply }
 }

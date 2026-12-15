@@ -24,6 +24,8 @@ export interface GuideMomentsRecord {
   linkDoneAt: string | null
   /** 부모에게 간 한 줄 */
   laterLine: string | null
+  /** 보호자가 고른 돌려주기(고정 보기 중 하나 — 자유 글 없음). 옛 행에는 없다. */
+  reply?: string | null
 }
 
 export const emptyMoments = (revision: number): GuideMomentsRecord => ({

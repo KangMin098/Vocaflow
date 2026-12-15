@@ -132,7 +132,30 @@ export function checkedValue(pack: PlayGuidePack): string {
 export function laterLine(pack: PlayGuidePack, name: string, estimate: string, checked: string): string {
   if (!guideUsable(pack)) return ''
   const template = pack.moments?.open?.laterLineKo || pack.moments?.point?.laterLineKo || LATER_LINE_TEMPLATES[pack.loop.kind]
-  return template.replace(/○○/g, name).replace(/\[어림\]|\[처음\]/g, estimate).replace(/\[확인\]|\[바꾼 답\]/g, checked)
+  return withParticle(withParticle(template.replace(/○○/g, name), /\[(?:어림|처음)\]/, estimate), /\[(?:확인|바꾼 답)\]/, checked)
+}
+
+/** 끝소리 받침 — 한글은 글자로, 숫자는 읽는 소리로, 영어는 끝 자음 소리로 어림한다(tree→트리, cat→캣, nine→나인). */
+export function hasFinalConsonant(word: string): boolean {
+  const w = word.trim().toLowerCase()
+  const last = w.at(-1) ?? ''
+  const code = last.charCodeAt(0)
+  if (code >= 0xac00 && code <= 0xd7a3) return (code - 0xac00) % 28 !== 0
+  if (/[0-9]/.test(last)) return '0136780'.includes(last) || /10$/.test(w)
+  const core = /[^aeiou]e$/.test(w) && w.length > 2 ? w.slice(0, -1) : w
+  return /(ng|[lmnkpt]|ck)$/.test(core)
+}
+
+const PAIRS: Record<string, [string, string]> = { 이라고: ['이라고', '라고'], 라고: ['이라고', '라고'], 이었: ['이었', '였'], 였: ['이었', '였'], 이: ['이', '가'], 가: ['이', '가'], 은: ['은', '는'], 는: ['은', '는'], 을: ['을', '를'], 를: ['을', '를'], 과: ['과', '와'], 와: ['과', '와'] }
+
+/** 칸을 값으로 바꾸며 바로 뒤 조사를 값의 받침에 맞춘다 */
+function withParticle(text: string, slot: RegExp, value: string): string {
+  const re = new RegExp(`${slot.source}(이라고|라고|이었|였|이|가|은|는|을|를|과|와)?`, 'g')
+  return text.replace(re, (_m, particle?: string) => {
+    if (!particle) return value
+    const [withBatchim, without] = PAIRS[particle]
+    return value + (hasFinalConsonant(value) ? withBatchim : without)
+  })
 }
 
 /** 돌려줄 말 보기 셋 — 꾸러미에 없으면 기본 셋. */

@@ -9,7 +9,7 @@ import type { GuideBook } from './guide-types'
 import './guide.css'
 import './guide-flow.css'
 
-export interface GuideMailView { bookId: string; readAt: string; title: string; en: string; pipKo: string; done: boolean }
+export interface GuideMailView { bookId: string; readAt: string; title: string; en: string; pipKo: string; done: boolean; reply?: string | null }
 export interface GuideHomeActions extends GuideFlowActions {
   books: () => Promise<GuideBook[]>
   mail: () => Promise<GuideMailView[]>
@@ -38,7 +38,7 @@ export function GuideHomeShelf({ childId, actions }: { childId: string; actions:
       <span><BookOpen size={28} aria-hidden /> <b lang="en">{next.title}</b></span>
     </button>}
     {mail.length > 0 && <ul className="play-guide-mail" aria-label="우편">
-      {mail.map(item => <li key={`${item.bookId}-${item.readAt}`}><PlayGuideMailCard title={item.title} en={item.en} pipKo={item.pipKo} done={item.done}
+      {mail.map(item => <li key={`${item.bookId}-${item.readAt}`}><PlayGuideMailCard title={item.title} en={item.en} pipKo={item.pipKo} done={item.done} reply={item.reply ?? null}
         onDidIt={() => { setMail(list => list.map(m => m === item ? { ...m, done: true } : m)); void actions.linkDone(item.bookId, item.readAt).catch(() => undefined) }} /></li>)}
     </ul>}
     {open && <GuideBookFlow book={open} childId={childId} actions={actions} onClose={() => { setOpen(null); refresh() }} />}

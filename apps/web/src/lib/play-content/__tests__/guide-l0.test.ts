@@ -65,7 +65,8 @@ describe('guide view (L0)', () => {
     expect(checkedValue(countPack())).toBe('5')
   })
   it('writes the later line from the template and the real answers', () => {
-    expect(laterLine(countPack(), '하나', '4', '5')).toBe('하나는 4이라고 어림했고, 세어 보니 5이었어요.')
+    expect(laterLine(countPack(), '하나', '4', '5')).toBe('하나는 4라고 어림했고, 세어 보니 5였어요.')
+    expect(laterLine(countPack(), '하나', '3', '7')).toBe('하나는 3이라고 어림했고, 세어 보니 7이었어요.')
   })
 })
 
@@ -116,5 +117,13 @@ describe('plate 1 reading rule', () => {
     expect(judgeGuideCheck(order, ['i1', 'i0'])).toBe(true)
     expect(judgeGuideCheck(order, ['i0', 'i1'])).toBe(false)
     expect(judgeGuideCheck(sortPack(), ['i0', 'i0'])).toBe(false)
+  })
+})
+
+describe('later line particles', () => {
+  it('matches the particle to the spoken final sound', async () => {
+    const { hasFinalConsonant } = await import('../guide-view')
+    expect(['tree', 'five', 'two', '2', '4', 'blue'].map(hasFinalConsonant)).toEqual([false, false, false, false, false, false])
+    expect(['cat', 'nine', 'long', '3', '7', '10', 'ten', '책'].map(hasFinalConsonant)).toEqual([true, true, true, true, true, true, true, true])
   })
 })

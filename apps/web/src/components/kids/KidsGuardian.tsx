@@ -1,5 +1,7 @@
 // apps/web/src/components/kids/KidsGuardian.tsx
 'use client'
+import { GuardianGuideToday, type GuardianGuideActions } from './guide/GuardianGuideToday'
+import { loadGuardianGuideLines, sendGuideReply } from '@/app/kids/_data/guide-actions'
 import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Check, Clock3, Ear, RefreshCw, Settings2 } from 'lucide-react'
 import { PlayGuardianNotifications } from './PlayGuardianNotifications'
@@ -38,6 +40,14 @@ function WordList({ words, empty }: { words: string[]; empty: string }) {
 }
 
 /** Embedded after the guardian gate. Server receipts supply every report value. */
+const guideActionCache = new Map<string, GuardianGuideActions>()
+/** 보호자 이끎 한 줄의 서버 액션 묶음 — 자녀마다 한 벌(렌더마다 새로 만들면 다시 불러오기가 돈다) */
+function guardianGuideActions(childId: string): GuardianGuideActions {
+  let found = guideActionCache.get(childId)
+  if (!found) { found = { lines: () => loadGuardianGuideLines(childId), reply: (bookId, readAt, choice) => sendGuideReply(childId, bookId, readAt, choice) }; guideActionCache.set(childId, found) }
+  return found
+}
+
 export function KidsGuardian(props: KidsGuardianProps) { return <GuardianPanel key={props.profileId} {...props} /> }
 function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, onChange, onInteraction, selfWeek }: KidsGuardianProps) {
   const [snapshot, setSnapshot] = useState(state)
@@ -72,6 +82,7 @@ function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, on
   return <section className="kids-guardian" aria-label={`${profileName}의 학습 기록`} aria-busy={busy}>
     <header className="kids-guardian-heading"><span className="kids-guardian-symbol"><Ear aria-hidden="true" /></span><div><h3>{profileName}의 소리 발자국</h3><p>스스로 고른 낱말과 함께 만난 낱말</p></div></header>
     <PlayGuardianMission mission={snapshot.mission} />
+    <GuardianGuideToday childId={profileId} actions={guardianGuideActions(profileId)} />
     <SelfWeekLine selfWeek={selfWeek} />
     <PlayGuardianNotifications feed={snapshot.notifications} refreshing={busy} onReload={onReload ? async () => {
       const next = await update('reload')
