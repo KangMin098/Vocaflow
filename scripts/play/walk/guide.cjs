@@ -1,5 +1,5 @@
 // scripts/play/walk/guide.cjs — 이끎 책 한 권을 홈에서 잇기 카드까지 걷는다(CLAUDE_CODE_PLAY_APP_SESSION_INSTRUCTION V2).
-// PLAY_WALK_PROFILE(보호자 로그인된 프로필) · PLAY_WALK_BASE · PLAY_WALK_OUT(화면 저장 폴더) · GUIDE_LEAD=pip|adult · GUIDE_VIEW=land|port · GUIDE_BOOK(제목 일부, 없으면 첫 책) · GUIDE_OFFLINE=1(책을 연 뒤 비행기 모드)
+// PLAY_WALK_PROFILE(보호자 로그인된 프로필) · PLAY_WALK_BASE · PLAY_WALK_OUT(화면 저장 폴더) · GUIDE_LEAD=pip|adult · GUIDE_VIEW=land|port · GUIDE_BOOK(제목 일부, 없으면 첫 책) · GUIDE_OFFLINE=1(책을 연 뒤 비행기 모드) · GUIDE_TAP=1(단계마다 44px 미만 누름 대상 기록)
 const { createRequire } = require('node:module')
 const path = require('node:path')
 const fs = require('node:fs')
@@ -33,7 +33,7 @@ fs.mkdirSync(out, { recursive: true })
     const flow = page.locator('.play-guide-flow')
     if (!(await flow.count())) break
     const step = await flow.getAttribute('data-step')
-    if (step !== last) { if (last) times[last] = (times[last] ?? 0) + (Date.now() - stepStart); stepStart = Date.now(); await page.waitForTimeout(600); await shot(step); last = step }
+    if (step !== last) { if (last) times[last] = (times[last] ?? 0) + (Date.now() - stepStart); stepStart = Date.now(); await page.waitForTimeout(600); await shot(step); last = step; if (process.env.GUIDE_TAP) times['tap-' + step] = await page.evaluate(() => [...document.querySelectorAll('.play-guide-flow button, .play-guide-flow [role=button], .play-guide-flow [role=radio]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.width < 44 || r.height < 44) }).map(el => el.className + ' ' + Math.round(el.getBoundingClientRect().width) + 'x' + Math.round(el.getBoundingClientRect().height))) }
     if (step === 'who') await page.getByRole('button', { name: lead === 'adult' ? /어른/ : /핍/ }).first().click()
     else if (step === 'open') {
       if (await page.locator('.guide-after .guide-next').count()) await page.locator('.guide-after .guide-next').first().click()
