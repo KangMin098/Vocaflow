@@ -37,3 +37,16 @@ describe('GuardianGuideToday', () => {
     expect(host!.querySelector('.guide-mail-reply')!.textContent).toContain('끝까지 알아냈네!')
   })
 })
+
+describe('GuideWeekReport (stage F)', () => {
+  it('shows moments and thoughts without right or wrong marks, and nothing in an empty week', async () => {
+    const { GuideWeekReport } = await import('../GuideWeekReport')
+    await mount(<GuideWeekReport load={async () => ({ week: [{ bookId: 'b', readAt: 'r', line: '하나는 4라고 어림했고, 세어 보니 5였어요.' }], thoughts: [{ bookId: 'b', readAt: 'r', questionEn: 'How many fish?', estimate: '4' }] })} />)
+    expect(host!.textContent).toContain('이번 주의 순간')
+    expect(host!.textContent).toContain('How many fish? → 4')
+    expect(host!.textContent).not.toMatch(/틀렸|정답|맞았|✗|×/)
+    act(() => root?.unmount()); host?.remove()
+    await mount(<GuideWeekReport load={async () => ({ week: [], thoughts: [] })} />)
+    expect(host!.querySelector('.guide-week-report')).toBeNull()
+  })
+})

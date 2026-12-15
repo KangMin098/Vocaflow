@@ -143,3 +143,28 @@ describe('guide growth receipts (A7)', () => {
     expect(guideGrowthReceipts([row(1, { sayOne: 'tried' })]).some(r => r.kind === 'repeat')).toBe(false)
   })
 })
+
+describe('guide feedback aggregate (contract mapping)', () => {
+  it('fills every contract field from moments, one latest read per child', async () => {
+    const { guideFeedbackAggregate } = await import('../guide-feedback')
+    const { feedbackStatus } = await import('@/lib/play-factory/guide-pack')
+    const r = (childId: string, readAt: string, extra: Partial<import('../guide-moments').GuideMomentsRecord>): GuideMomentsRow => ({ childId, bookId: 'b', readAt, moments: { ...emptyMoments(1), ...extra } })
+    const check = (correct: boolean, assisted = false) => ({ method: 'tap_count', firstResponse: ['5'], correct, assisted, independent: !assisted, unseen: true, island: 1 })
+    const rows = [
+      r('a', '2026-12-14T00:00:00Z', { lead: 'pip', estimate: '9' }),
+      r('a', '2026-12-15T00:00:00Z', { lead: 'adult', estimate: '5', matched: true, check: check(true), laterLine: 'x', linkDoneAt: 't' }),
+      r('b', '2026-12-15T00:00:00Z', { lead: 'pip', estimate: '4', matched: false, check: check(true, true), laterLine: 'x', reply: '좋아' }),
+      r('c', '2026-12-15T00:00:00Z', { lead: 'pip', estimate: '5', matched: true, check: check(false) }),
+      { ...r('d', '2026-12-15T00:00:00Z', { lead: 'pip' }), bookId: 'other' },
+    ]
+    const a = guideFeedbackAggregate('b', rows, 'find_count')
+    expect(a.children).toBe(3)
+    expect(a.leadShare).toEqual({ parent: 1 / 3, pip: 1 / 3, later: 1 / 3 })
+    expect(a.openChoiceShare).toEqual({ '5': 2 / 3, '4': 1 / 3 })
+    expect(a.estimateDiffShare).toBeCloseTo(1 / 3)
+    expect(a.checkFirstTryShare).toBeCloseTo(1 / 3)
+    expect([a.finishedShare, a.linkDidItShare, a.parentReplyShare]).toEqual([2 / 3, 0.5, 0.5])
+    expect(feedbackStatus(a)).toBe('too_few')
+    expect(guideFeedbackAggregate('none', rows).children).toBe(0)
+  })
+})

@@ -3,7 +3,7 @@
 // 보호자 「오늘」 맨 위 — 아이가 오늘 이끎 책에서 한 생각 한 줄 + 돌려주기 셋(고정 보기, 자유 글 없음) + 이번 주의 순간 + 이끄는 이 기본값.
 // 기록이 없으면 아무것도 그리지 않는다(부모가 안 봐도 아이 진행·보상은 같다).
 import { useEffect, useState } from 'react'
-import { Heart, Sparkles } from 'lucide-react'
+import { Heart, Mic, Sparkles } from 'lucide-react'
 import './guide-moments.css'
 
 export interface GuardianGuideLineView { bookId: string; readAt: string; line: string; replies: string[]; materialsKo: string | null; reply: string | null }
@@ -27,6 +27,7 @@ function LineCard({ item, onReply }: { item: GuardianGuideLineView; onReply: (ch
         <Heart size={18} aria-hidden /> {text}</button>)}
     </div>
     {picked && <p className="guide-guardian-sent break-keep" role="status">아이 우편함에 「{picked}」가 갔어요.</p>}
+    {picked && <button type="button" className="guide-guardian-reply break-keep" onClick={() => document.getElementById('play-praise-voice')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}><Mic size={18} aria-hidden /> 목소리로도 칭찬하기</button>}
   </article>
 }
 

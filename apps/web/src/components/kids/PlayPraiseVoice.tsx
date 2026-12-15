@@ -49,7 +49,7 @@ export function PlayPraiseRecorder({ childId, store = praiseStore, now = Date.no
     }).catch(() => setFailed(true))
   }, [status, recording, childId, store, now])
   const busy = status === 'requesting' || status === 'finalizing'
-  return <section className="play-praise-recorder" aria-label="보호자 목소리 칭찬">
+  return <section id="play-praise-voice" className="play-praise-recorder" aria-label="보호자 목소리 칭찬">
     <h3><Heart aria-hidden size={24} /> 보호자 목소리 칭찬</h3>
     <p>아이가 코스를 마치면 들려줄 칭찬을 10초 안으로 녹음해 주세요. 결과보다 노력을 칭찬해 주세요(예: 「끝까지 들었구나, 멋지다!」). 이 기기에만 저장합니다.</p>
     <div className="play-praise-tools">

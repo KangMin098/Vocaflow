@@ -99,10 +99,10 @@ export async function markGuideLinkDone(childId: string, bookId: string, readAt:
   return { done: true }
 }
 
-export interface GuardianGuideLine { bookId: string; readAt: string; line: string; replies: string[]; materialsKo: string | null; reply: string | null }
+export interface GuardianGuideLine { bookId: string; readAt: string; line: string; replies: string[]; materialsKo: string | null; reply: string | null; thought: { questionEn: string; estimate: string } | null }
 
 /** 보호자 「오늘」 맨 위 한 줄과 이번 주의 순간(최대 셋, 달랐던 것 먼저) */
-export async function loadGuardianGuideLines(childId: string, now = new Date()): Promise<{ today: GuardianGuideLine[]; week: GuardianGuideLine[] }> {
+export async function loadGuardianGuideLines(childId: string, now = new Date()): Promise<{ today: GuardianGuideLine[]; week: GuardianGuideLine[]; thoughts: { bookId: string; readAt: string; questionEn: string; estimate: string }[] }> {
   const { store } = await owned(childId)
   const since = new Date(now.getTime() - 7 * 86400000).toISOString()
   const rows = await store.list(childId, since)
@@ -110,13 +110,15 @@ export async function loadGuardianGuideLines(childId: string, now = new Date()):
   for (const id of new Set(rows.map(row => row.bookId))) packs.set(id, await loadGuidePack(id, childId))
   const toLine = (row: GuideMomentsRow): GuardianGuideLine[] => {
     const found = packs.get(row.bookId)
-    return found && row.moments.laterLine ? [{ bookId: row.bookId, readAt: row.readAt, line: row.moments.laterLine, replies: replyChoices(found.pack), reply: row.moments.reply ?? null, materialsKo: found.pack.linkKind === 'together' ? found.pack.materialsKo ?? null : null }] : []
+    return found && row.moments.laterLine ? [{ bookId: row.bookId, readAt: row.readAt, line: row.moments.laterLine, replies: replyChoices(found.pack), reply: row.moments.reply ?? null, thought: row.moments.estimate !== null && found.pack.loop ? { questionEn: found.pack.loop.question_en, estimate: row.moments.estimate } : null, materialsKo: found.pack.linkKind === 'together' ? found.pack.materialsKo ?? null : null }] : []
   }
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' })
   const today = day.format(now)
   return {
     today: rows.filter(row => day.format(new Date(row.readAt)) === today).flatMap(toLine),
     week: weekMoments(rows).flatMap(toLine),
+    // 이번 주에 한 생각 — 책을 열기 전에 아이가 미리 고른 것(맞고 틀림 없이, 최근부터 최대 다섯)
+    thoughts: rows.flatMap(toLine).flatMap(item => item.thought ? [{ bookId: item.bookId, readAt: item.readAt, ...item.thought }] : []).slice(0, 5),
   }
 }
 

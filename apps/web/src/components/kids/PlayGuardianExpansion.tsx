@@ -15,6 +15,16 @@ import { PlayCurriculumPreview } from './PlayCurriculumPreview'
 import { PlayAccessibilitySettings } from './PlayAccessibilitySettings'
 import { PlayGuardianWorksheets } from './PlayGuardianWorksheets'
 import { PlayWeeklyReport } from './PlayWeeklyReport'
+import { GuideWeekReport, type GuideWeekData } from './guide/GuideWeekReport'
+import { loadGuardianGuideLines } from '@/app/kids/_data/guide-actions'
+
+const guideWeekLoaders = new Map<string, () => Promise<GuideWeekData>>()
+/** 자녀마다 한 벌(렌더마다 새로 만들면 다시 불러오기가 돈다) */
+function guideWeekLoader(childId: string): () => Promise<GuideWeekData> {
+  let found = guideWeekLoaders.get(childId)
+  if (!found) { found = () => loadGuardianGuideLines(childId); guideWeekLoaders.set(childId, found) }
+  return found
+}
 import { PlayMonthlyCollection } from './PlayMonthlyCollection'
 import { PlayHomeGuardianAlbum } from './PlayHome'
 import type { PlayGrowth } from '@/lib/play-content/growth'
@@ -29,6 +39,7 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
   const independentlySelected=new Set([...(month?.independentCorrectWords??[]),...(rewards?.report.lastWeek.independentCorrectWords??[])])
   return <div className="play-guardian-expansion" aria-label="보호자 추가 관리">
     {rewards?.available && <PlayWeeklyReport name={childName ?? '우리 아이'} report={rewards.report} reviews={bindings.reviewWeek} growth={growth} />}
+    <GuideWeekReport load={guideWeekLoader(bindings.childId)} />
     <PlayMonthlyCollection key={`month-${bindings.childId}`} childId={bindings.childId}/>
     <PlayAccessibilitySettings />
     <PlayOfflinePreparationPanel key={`offline-${bindings.childId}`} childId={bindings.childId}/>

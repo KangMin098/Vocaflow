@@ -74,6 +74,29 @@
 - 검증: 단위 시험(계단 수 듣기 1·읽기 1, tried 는 말하기 아님) · 실제 걷기 행에 island 2 저장 확인.
 - 걷기 스크립트: 끌어 모으기에서 이미 담긴 자리를 다시 누르던 문제 수정, 실패 때 화면 저장. 끌어 모으기 책은 걷기가 가끔 멈춤(재시도로 통과) — 원인 미확정.
 
+## 되먹임 계약 대응표 (PLAY_GUIDE_FEEDBACK_CONTRACT §2 ← 앱 기록)
+
+계산: `lib/play-content/guide-feedback.ts guideFeedbackAggregate` — 한 아이 한 책은 최근 읽기 하나. 보내기는 단계 G.
+
+| 계약 값 | 앱 기록(`play_guide_moments.moments`) | 비고 |
+| --- | --- | --- |
+| `children` | 책별 서로 다른 `child_id` 수 | |
+| `leadShare.parent / pip / later` | `lead`·`handedToPip`·`reply` — 어른이 끝까지 → parent, 핍(넘김 포함) + 보호자 돌려주기 → later, 그 밖 핍 → pip | 「나중에」 해석은 앱 쪽 정의 — 계약 정본 확인 필요 |
+| `openChoiceShare` | `estimate` 값별 비율 | 계약은 「그림 쪽 번호」라 했으나 앱 보기는 값(수·낱말) — 키 형식 확인 요청 |
+| `loopKind` | 꾸러미 `guide.loop.kind` | |
+| `estimateDiffShare` | `matched === false` / 어림 있는 행 | |
+| `checkFirstTryShare` | `check.correct && !check.assisted` / `check` 있는 행 | |
+| `pointChangedShare` | 0(섬 1~3 고리) | 계약대로 어드민이 읽지 않음 |
+| `linkDidItShare` | `linkDoneAt` 있음 / 끝까지 본 행 | |
+| `parentReplyShare` | `reply` 있음 / 끝까지 본 행 | |
+| `finishedShare` | `laterLine` 있음(책 끝 + 짚기) / children | |
+| `prelearnedFirstCorrect` | 0 — 미리 만날 낱말 미구현(STEM L6) | |
+
+## 물결 6 — 리포트 F · 목소리 칭찬 잇기 (2026-12-15)
+
+- F: 지난주 리포트 아래 `GuideWeekReport` — 「이번 주의 순간」(달랐던 것 먼저 셋)·「이번 주에 한 생각」(질문 → 아이가 미리 고른 것, 맞고 틀림 표시 없음).
+- A6 목소리: 돌려주기를 고르면 「목소리로도 칭찬하기」가 보호자 목소리 칭찬 녹음 칸으로 데려간다(기기 안 녹음 그대로).
+
 ## 임시 어댑터 (계약 판이 오면 없앨 것)
 
 | 어댑터 | 자리 | 없앨 때 |
